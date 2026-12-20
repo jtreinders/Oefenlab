@@ -71,6 +71,7 @@
   }
   function nieuweReactie() {
     const R = S.L.reacties[S.volgorde[S.nr]];
+    S.vangMarkering = null;
     S.R = R; S.co = { l: R.l.map(() => 0), r: R.r.map(() => 0) }; S.geschiedenis = [];
     S.min = oplossingCo();
     S.v = (vg.rustig ? 40 : S.L.tempo) * (1 + 0.05 * S.nr);   // valsnelheid (px/s), loopt per reactie op
@@ -177,6 +178,7 @@
     if (S.co[kant][k] >= MAXCO) { zweef('Vol!', x, VAT_Y - 70, '#ffe14d', 22); return; }
     const welNodig = nodig().includes(m.f);
     S.co[kant][k]++; S.geschiedenis.push([kant, k]);
+    S.vangMarkering = { kant, k, tot: S.t + 0.75 };
     if (welNodig) { S.combo++; S.besteCombo = Math.max(S.besteCombo, S.combo); } else S.combo = 0;
     const pt = 10 + (S.combo >= 2 ? 20 * (S.combo - 1) : 0); S.score += pt;
     SH.klank(welNodig ? 'raak' : 'bijna', Math.min(12, S.combo * 2));
@@ -188,6 +190,7 @@
   }
   function eruit() {
     if (!S || fase !== 'spel' || !S.geschiedenis.length || S.afgegaan) return;
+    S.vangMarkering = null;
     const [kant, k] = S.geschiedenis.pop(); S.co[kant][k]--; S.score = Math.max(0, S.score - 50); S.combo = 0; SH.klank('tik');
     const f = S.R[kant][k];
     zweef('−1 ' + mooi(f), S.vat.x, VAT_Y - 70, '#ffe14d', 22);
@@ -195,6 +198,7 @@
   }
   function opnieuw() {
     if (!S || fase !== 'spel' || !S.geschiedenis.length || S.afgegaan) return;
+    S.vangMarkering = null;
     S.co = { l: S.R.l.map(() => 0), r: S.R.r.map(() => 0) }; S.geschiedenis = []; S.score = Math.max(0, S.score - 100);
     zweef('Opnieuw: alles op 0', W / 2, 470, '#ffe14d', 22);
     $('melding').textContent = 'Opnieuw begonnen. Alle getallen staan weer op 0.';
@@ -303,6 +307,70 @@
     const v = vergelijking(); S.co = bewaar; return v;
   }
 
+  /* Modern: tokens tonen de samenstelling, niet de echte molecuulstructuur. */
+  function rrPlaat(x, y, w, h, r, vulling, rand) {
+    g.beginPath(); g.roundRect(x, y, w, h, r);
+    g.fillStyle = vulling; g.fill();
+    if (rand) { g.strokeStyle = rand; g.lineWidth = 2; g.stroke(); }
+  }
+  const rrStippen = new Path2D();
+  for (let x = 14; x < W; x += 24) for (let y = BAAN_TOP; y < H; y += 24) rrStippen.rect(x, y, 2, 2);
+  function rrDek() {
+    const grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#11152d'); grad.addColorStop(.54, '#080f20'); grad.addColorStop(1, '#182139');
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#283250'; g.fill(rrStippen);
+  }
+  function rrBaan(x, b, gekozen) {
+    const h = H - BAAN_TOP - 10;
+    rrPlaat(x + 7, BAAN_TOP, BAAN - 14, h, 13, gekozen ? 'rgba(27,98,126,.38)' : 'rgba(9,17,34,.78)', gekozen ? '#65eeff' : '#263951');
+    for (const kant of [x + 15, x + BAAN - 18]) {
+      g.fillStyle = gekozen ? '#56dff6' : '#354966';
+      for (let y = BAAN_TOP + 44; y < H - 56; y += 31) g.fillRect(kant, y, 3, 10);
+    }
+    const mid = x + BAAN / 2;
+    rrPlaat(mid - 53, 907, 106, 36, 8, gekozen ? '#11566c' : '#15273d', gekozen ? '#65eeff' : '#425774');
+    tekst(gekozen ? '↓  ' + (b + 1) : String(b + 1), mid, 932, gekozen ? '#d4fbff' : '#cddbf1', 22);
+  }
+  function rrToken(m, x, y, licht, gekozen) {
+    const telling = Object.entries(atomen(m.f));
+    const at = telling.flatMap(([el, n]) => Array(n).fill(el));
+    const goud = licht ? '#6dffac' : gekozen ? '#65eeff' : '#6f8eae';
+    rrPlaat(x - 69, y - 45, 138, 106, 14, '#0a1527', goud);
+    rrPlaat(x - 61, y - 38, 122, 57, 8, '#172942');
+    const kol = Math.min(6, at.length), twee = at.length > kol;
+    for (let i = 0; i < at.length; i++) {
+      const rail = i >= kol ? at.length - kol : kol;
+      const dx = ((i % kol) - (rail - 1) / 2) * 19;
+      const dy = twee ? (i >= kol ? 1 : -21) : -10;
+      const el = at[i], kl = KLEUR[el] || '#c9a7ff';
+      g.beginPath(); g.arc(x + dx, y + dy, 9.5, 0, Math.PI * 2);
+      g.fillStyle = kl; g.fill(); g.strokeStyle = RAND[el] || '#101827'; g.lineWidth = 1.5; g.stroke();
+      g.fillStyle = el === 'C' || el === 'N' || el === 'Fe' ? '#fff' : '#131a27';
+      g.font = '700 11px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center'; g.fillText(el, x + dx, y + dy + 4);
+    }
+    tekst(mooi(m.f), x, y + 49, '#fff', 29);
+    if (licht) tekst('dit heb je nodig', x, y - 50, '#6dffac', 16);
+  }
+  function rrVat(vx, open, vat, vloeistof) {
+    const y = VAT_Y;
+    const gl = g.createLinearGradient(vx - 70, y, vx + 70, y + 84);
+    gl.addColorStop(0, '#294760'); gl.addColorStop(.46, '#111b2d'); gl.addColorStop(1, '#304965');
+    g.fillStyle = gl; g.fill(vat);
+    g.fillStyle = S.afgegaan ? '#ffd664' : open ? '#1fb1d3' : '#3a5774'; g.fill(vloeistof);
+    g.strokeStyle = S.afgegaan ? '#ffe180' : open ? '#a7f5ff' : '#96aec7'; g.lineWidth = 3; g.stroke(vat);
+    g.strokeStyle = '#627eaa'; g.lineWidth = 2;
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(vx + 12, y + 39 + i * 10); g.lineTo(vx + 25 + i * 8, y + 39 + i * 10); g.stroke(); }
+    rrPlaat(vx - 29, y - 8, 58, 12, 4, open ? '#142938' : '#405578', open ? '#b9f4ff' : '#8da6c0');
+    if (!S.afgegaan) tekst(open ? 'VANGT' : 'KIES BAAN', vx, y + 67, '#fff', 16);
+  }
+  function rrGeslaagd() {
+    rrPlaat(72, 462, W - 144, 154, 19, '#122734', '#6dffac');
+    tekst('✓  REACTIE KLOPT', W / 2, 522, '#8bffc5', 37);
+    tekst('Elke atoomsoort in balans', W / 2, 554, '#e8f9ff', 21);
+    tekst(S.co.l.concat(S.co.r).reduce(ggd) === 1 ? 'Kleinste getallen  +300' : 'Het kan met kleinere getallen', W / 2, 588, '#ffdc85', 21);
+  }
+
   /* ---------- tekenen ---------- */
   function molecuul(f, x, y, rot) {
     const a = atomen(f), lijst = [];
@@ -340,7 +408,10 @@
       if (d.length === 1) { g.fillStyle = '#b9c3dd'; g.fillText(d[0], x + fs * 0.25, y); x += breed(d); continue; }
       const co = S.co[d[1]][d[2]];
       M.blok(g, x, y - bh / 2, bw, bh, co ? '#3a2f00' : '#3a0d14', 8);
-      g.fillStyle = co ? '#ffe14d' : '#ff8a8a'; g.textAlign = 'center'; g.fillText(co || '?', x + bw / 2, y + 1); g.textAlign = 'left';
+      const gemarkeerd = !M.isRetro() && S.vangMarkering && S.t < S.vangMarkering.tot &&
+        S.vangMarkering.kant === d[1] && S.vangMarkering.k === d[2];
+      if (gemarkeerd) rrPlaat(x, y - bh / 2, bw, bh, 8, '#214b43', '#6dffac');
+      g.fillStyle = gemarkeerd ? '#a8ffd5' : co ? '#ffe14d' : '#ff8a8a'; g.textAlign = 'center'; g.fillText(co || '?', x + bw / 2, y + 1); g.textAlign = 'left';
       g.fillStyle = '#ecf3ff'; g.fillText(mooi(d[0]), x + bw + 6, y);
       x += breed(d);
     }
@@ -389,15 +460,18 @@
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schudder.toepassen(g, dt || 0);
-    M.achtergrond(g, W, H, S.t, '#0d0a26', '#05030f', '#ff9b3d');
+    const modern = !M.isRetro();
+    if (modern) rrDek();
+    else M.achtergrond(g, W, H, S.t, '#0d0a26', '#05030f', '#ff9b3d');
     vergelijkingTekenen();
     weegschaal();
     // hulpregel
     const hulp = hulpTekst();
-    if (hulp) regels(hulp.t, W / 2, 378, hulp.kleur, 17, W - 36, 21);
+    if (hulp && (!modern || !S.afgegaan)) regels(hulp.t, W / 2, 378, hulp.kleur, 17, W - 36, 21);
     // banen
     for (let b = 0; b < 3; b++) {
       const x = b * BAAN, gekozen = S.vat.open && S.vat.baan === b;
+      if (modern) { rrBaan(x, b, gekozen); continue; }
       g.fillStyle = gekozen ? 'rgba(62,232,255,.10)' : 'rgba(255,255,255,.025)';
       g.fillRect(x + 4, BAAN_TOP, BAAN - 8, H - BAAN_TOP - 8);
       if (gekozen) { g.strokeStyle = 'rgba(62,232,255,.55)'; g.lineWidth = 2; g.strokeRect(x + 5, BAAN_TOP + 1, BAAN - 10, H - BAAN_TOP - 10); }
@@ -419,6 +493,11 @@
       const x = m.b * BAAN + BAAN / 2, y = G.y;
       g.globalAlpha = G.gevangen ? Math.max(0, 1 - (G.y - VANG_Y) / 120) : 1;
       const licht = m === beste;
+      if (modern) {
+        rrToken(m, x, y, licht, S.vat.open && S.vat.baan === m.b);
+        g.globalAlpha = 1;
+        continue;
+      }
       if (licht) {
         M.gloed(g, x, y, 110, '#5dff8f', 0.45);
         g.strokeStyle = '#5dff8f'; g.lineWidth = 4; g.setLineDash([10, 6]); g.beginPath(); g.roundRect(x - 82, y - 78, 164, 168, 14); g.stroke(); g.setLineDash([]);
@@ -434,20 +513,24 @@
     M.gloed(g, vx, VAT_Y + 40, 90, S.afgegaan ? '#ffe14d' : open ? '#3ee8ff' : '#556', 0.35);
     const vat = new Path2D();
     vat.moveTo(vx - 20, VAT_Y); vat.lineTo(vx - 20, VAT_Y + 24); vat.lineTo(vx - 66, VAT_Y + 84); vat.lineTo(vx + 66, VAT_Y + 84); vat.lineTo(vx + 20, VAT_Y + 24); vat.lineTo(vx + 20, VAT_Y);
-    g.fillStyle = M.isRetro() ? '#1d2b53' : 'rgba(62,232,255,.12)'; g.fill(vat);
+    if (!modern) { g.fillStyle = M.isRetro() ? '#1d2b53' : 'rgba(62,232,255,.12)'; g.fill(vat); }
     const vloei = new Path2D(); vloei.moveTo(vx - 46, VAT_Y + 58); vloei.lineTo(vx - 66, VAT_Y + 84); vloei.lineTo(vx + 66, VAT_Y + 84); vloei.lineTo(vx + 46, VAT_Y + 58); vloei.closePath();
+    if (modern) rrVat(vx, open, vat, vloei);
+    else {
     g.fillStyle = S.afgegaan ? '#ffe14d' : open ? '#3ee8ff' : '#6b7390'; g.globalAlpha = 0.5; g.fill(vloei); g.globalAlpha = 1;
     M.neon(g, vat, lijn, 3);
     if (!open && !S.afgegaan) {   // dicht: nog geen baan gekozen
       g.fillStyle = '#8f9ab5'; g.fillRect(vx - 28, VAT_Y - 8, 56, 8);
       tekst('kies een baan', vx, VAT_Y + 50, '#ecf3ff', 15);
     }
+    }
     g.restore();
     if (S.combo >= 2) tekst('COMBO ×' + S.combo, W - 80, BAAN_TOP + 26, '#ffe14d', 18);
     deel.teken(g);
-    for (const tx of S.tekst) { g.globalAlpha = Math.min(1, tx.t * 1.5); tekst(tx.tekst, Math.max(130, Math.min(W - 130, tx.x)), tx.y, tx.kleur, tx.px); }
+    if (modern && S.afgegaan) rrGeslaagd();
+    else for (const tx of S.tekst) { g.globalAlpha = Math.min(1, tx.t * 1.5); tekst(tx.tekst, Math.max(130, Math.min(W - 130, tx.x)), tx.y, tx.kleur, tx.px); }
     g.globalAlpha = 1;
-    M.vignet(g, W, H, 0.4);
+    M.vignet(g, W, H, modern ? 0.16 : 0.4);
     g.restore();
     if (S.flits > 0) { g.fillStyle = `rgba(255,60,60,${S.flits * 0.5})`; g.fillRect(0, 0, W, H); }
     // balk

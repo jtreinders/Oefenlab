@@ -99,10 +99,42 @@
   const zweef = (tekst, x, y, kleur) => S.tekst.push({ tekst, x, y, kleur, t: 1.6 });
 
   /* ---------- tekenen ---------- */
+  function modernePoort(X, top, bot, status, kleur) {
+    g.save();
+    g.beginPath(); g.rect(PX0, PY0, PX1 - PX0, PY1 - PY0); g.clip();
+    // Gescheiden, donkere masten laten de echte doorgang vrij.
+    for (const [van, tot] of [[PY0, top], [bot, PY1]]) {
+      if (tot <= van) continue;
+      g.fillStyle = '#0a1422'; g.fillRect(X - 9, van, 18, tot - van);
+      g.fillStyle = '#2c4056'; g.fillRect(X - 6, van, 12, tot - van);
+      g.fillStyle = '#7590a9'; g.fillRect(X - 5, van, 2, tot - van);
+      g.fillStyle = '#132536';
+      for (let y = van + 8; y + 3 < tot; y += 14) g.fillRect(X - 3, y, 7, 3);
+    }
+    for (const y of [top, bot]) {
+      g.fillStyle = '#060b15'; g.fillRect(X - 15, y - 4, 30, 8);
+      g.fillStyle = kleur; g.fillRect(X - 12, y - 2, 24, 4);
+    }
+    if (status) {
+      const cy = (top + bot) / 2;
+      g.fillStyle = '#091221'; g.fillRect(X - 10, cy - 10, 20, 20);
+      g.strokeStyle = kleur; g.lineWidth = 3; g.beginPath();
+      if (status === 'door') { g.moveTo(X - 5, cy); g.lineTo(X - 1, cy + 4); g.lineTo(X + 6, cy - 5); }
+      else { g.moveTo(X - 5, cy - 5); g.lineTo(X + 5, cy + 5); g.moveTo(X - 5, cy + 5); g.lineTo(X + 5, cy - 5); }
+      g.stroke();
+    }
+    g.restore();
+  }
+
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
     M.achtergrond(g, W, H, (S.ronde * 7 + performance.now() / 1000), '#0b1d3a', '#173454', '#3ee8ff');
+    const modern = !M.isRetro();
+    if (modern) {
+      g.fillStyle = '#0b182c'; g.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
+      g.strokeStyle = '#344663'; g.lineWidth = 1; g.strokeRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
+    }
     // raster en assen
     g.lineWidth = 1; g.font = '700 14px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center';
     for (let x = XMIN; x <= XMAX; x++) { g.strokeStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(sx(x), PY0); g.lineTo(sx(x), PY1); g.stroke(); g.fillStyle = '#b9c3dd'; g.fillText(x, sx(x), sy(0) + 16); }
@@ -112,6 +144,7 @@
     for (const p of S.poorten) {
       const X = sx(p.x), top = sy(p.y + MARGE), bot = sy(p.y - MARGE);
       const kl = p.status === 'door' ? '#5dff8f' : p.status === 'mis' ? '#ff6b6b' : '#ffd23f';
+      if (modern) { modernePoort(X, top, bot, p.status, kl); continue; }
       if (top - PY0 > 1) M.blok(g, X - 7, PY0, 14, top - PY0, kl, 4);
       if (PY1 - bot > 1) M.blok(g, X - 7, bot, 14, PY1 - bot, kl, 4);
       M.gloed(g, X, top, 18, kl, 0.6); M.gloed(g, X, bot, 18, kl, 0.6);
@@ -131,6 +164,15 @@
     if (S.vlucht) { const pad = new Path2D(); let b2 = false; for (let x = XMIN; x <= tot + 1e-9; x += 0.05) { const y = S.Wd.f(S.v, x); if (y < YMIN - 1 || y > YMAX + 1) { b2 = false; continue; } b2 ? pad.lineTo(sx(x), sy(y)) : pad.moveTo(sx(x), sy(y)); b2 = true; } M.neon(g, pad, '#3ee8ff', 3); }
     else g.stroke();
     g.setLineDash([]);
+    if (modern && S.vlucht?.crash) {
+      const p = S.poorten.find(p => p.status === 'mis');
+      if (p) {
+        const X = sx(p.x), start = sy(p.y), end = sy(Math.max(YMIN, Math.min(YMAX, S.vlucht.crash.y)));
+        g.save(); g.strokeStyle = '#ff8b89'; g.lineWidth = 2; g.setLineDash([4, 4]);
+        g.beginPath(); g.moveTo(X + 17, start); g.lineTo(X + 17, end); g.stroke();
+        g.setLineDash([]); g.beginPath(); g.moveTo(X + 12, end); g.lineTo(X + 22, end); g.stroke(); g.restore();
+      }
+    }
     // vliegtuig
     if (S.vlucht) {
       const x = Math.min(S.vlucht.x, XMAX), y = S.Wd.f(S.v, x), y2 = S.Wd.f(S.v, x + 0.05);
@@ -166,6 +208,17 @@
     M.gloed(g, x - Math.cos(a) * 16, y - Math.sin(a) * 16, 22, '#ff9b3d', 0.7);
     if (S.vlucht && !S.vlucht.crash && Math.random() < 0.8) deel.spoor(x - Math.cos(a) * 16, y - Math.sin(a) * 16, '#ffb35a', 2.5);
     g.save(); g.translate(x, y); g.rotate(a);
+    if (!M.isRetro()) {
+      g.scale(1.13, 1.13); g.lineJoin = 'round';
+      const romp = new Path2D('M 23 0 L 12 6 L -10 8 L -18 4 L -18 -4 L -10 -8 L 12 -6 Z');
+      const vleugels = new Path2D('M 5 -4 L -7 -19 L -15 -19 L -10 -4 M 5 4 L -7 19 L -15 19 L -10 4');
+      g.strokeStyle = '#081423'; g.lineWidth = 5; g.stroke(vleugels); g.stroke(romp);
+      g.fillStyle = '#ff676b'; g.fill(vleugels);
+      g.fillStyle = '#e8faff'; g.fill(romp);
+      g.fillStyle = '#19495e'; g.beginPath(); g.ellipse(6, 0, 7, 3.6, 0, 0, 2 * Math.PI); g.fill();
+      g.fillStyle = '#ffb86b'; g.fillRect(-21, -2.5, 6, 5);
+      g.restore(); return;
+    }
     g.fillStyle = '#ecf3ff'; g.beginPath(); g.moveTo(18, 0); g.lineTo(-14, -7); g.lineTo(-14, 7); g.closePath(); g.fill();
     g.fillStyle = '#ff4fd8'; g.fillRect(-6, -16, 8, 32); g.fillRect(-16, -8, 5, 16);
     g.restore();

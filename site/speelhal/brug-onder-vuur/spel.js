@@ -488,34 +488,42 @@
   function tekenWater() {
     const retro = M.isRetro(), stil = SH.minderBeweging();
     if (retro) { g.fillStyle = '#0b4d7a'; g.fillRect(-10, WATER, W + 20, H - WATER + 10); }
-    else {
-      const wg = g.createLinearGradient(0, WATER, 0, H);
-      wg.addColorStop(0, '#1d6fa8'); wg.addColorStop(0.35, '#0b4d7a'); wg.addColorStop(1, '#052440');
-      g.fillStyle = wg; g.fillRect(-10, WATER, W + 20, H - WATER + 10);
-      // weerspiegeling van de avondgloed
-      g.save(); g.globalCompositeOperation = 'lighter';
-      for (let k = 0; k < 7; k++) {
-        const y = WATER + 8 + k * 9, b = 180 - k * 20, x = 480 + Math.sin((stil ? 0 : S.t) * 1.3 + k) * 10;
-        g.globalAlpha = 0.28 - k * 0.03; g.fillStyle = '#ff9b3d'; g.fillRect(x - b / 2, y, b, 2);
-      }
-      // glinsteringen die langzaam meedrijven
-      g.fillStyle = '#e8f6ff';
-      for (let k = 0; k < 22; k++) {
-        const x = ((k * 97 + (stil ? 0 : S.t) * 14) % (W + 40)) - 20, y = WATER + 10 + ((k * 37) % (H - WATER - 16));
-        g.globalAlpha = 0.18 + 0.18 * Math.sin(S.t * 1.5 + k);
-        g.fillRect(x, y, 10 + (k % 3) * 6, 1.5);
-      }
-      g.restore();
+    else tekenWaterModern(stil);
+    if (retro) {
+      g.strokeStyle = 'rgba(160,220,255,.5)'; g.lineWidth = 2;
+      for (let x = 0; x < W; x += 24) { const y = WATER + 6 + Math.sin(S.t * 2 + x * 0.05) * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 12, y); g.stroke(); }
     }
-    g.strokeStyle = 'rgba(160,220,255,.5)'; g.lineWidth = 2;
-    for (let x = 0; x < W; x += 24) { const y = WATER + 6 + Math.sin(S.t * 2 + x * 0.05) * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 12, y); g.stroke(); }
-    if (!retro) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, WATER + 0.5); g.lineTo(W, WATER + 0.5); g.stroke(); }
     // kringen van een plons
     for (const r of ringen) {
       g.globalAlpha = Math.max(0, r.t) * 0.8; g.strokeStyle = '#d8f1ff'; g.lineWidth = 2;
       g.beginPath(); g.ellipse(r.x, WATER + 4, r.r, r.r * 0.22, 0, 0, 7); g.stroke();
     }
     g.globalAlpha = 1;
+  }
+  // Subtle surface detail below the gameplay. Slow drift respects reduced motion.
+  function tekenWaterModern(stil) {
+    const t = stil ? 0 : S.t, diep = H - WATER;
+    const wg = g.createLinearGradient(0, WATER, 0, H);
+    wg.addColorStop(0, '#377e9a'); wg.addColorStop(0.35, '#21536e'); wg.addColorStop(1, '#102f49');
+    g.fillStyle = wg; g.fillRect(-10, WATER, W + 20, diep + 10);
+    g.save();
+    g.beginPath(); g.rect(-10, WATER, W + 20, diep + 10); g.clip();
+    const licht = g.createRadialGradient(W * 0.56, WATER - 15, 2, W * 0.56, WATER + 8, W * 0.27);
+    licht.addColorStop(0, 'rgba(255,195,132,.3)'); licht.addColorStop(1, 'rgba(255,195,132,0)');
+    g.fillStyle = licht; g.fillRect(0, WATER, W, diep);
+    for (let k = 0; k < 48; k++) {
+      const d = ((k * 53) % 97) / 97;
+      const x = ((k * 137 + t * (4 + d * 9)) % (W + 140)) - 70;
+      const y = WATER + 5 + d * (diep - 6);
+      const len = 8 + d * 55 + (k % 5) * 3;
+      g.strokeStyle = k % 5 === 0 ? 'rgba(253,190,126,.23)' : k % 2 ? 'rgba(143,216,224,.22)' : 'rgba(13,49,78,.32)';
+      g.lineWidth = 0.9 + d; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + len * 0.52, y - 2 - d * 1.6, x + len, y - 0.6); g.stroke();
+    }
+    g.strokeStyle = 'rgba(221,235,230,.34)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, WATER + 0.65); g.lineTo(W, WATER + 0.65); g.stroke();
+    g.restore();
   }
   /* Kleur: materiaalkleur zonder last, naar blauw (trek) of rood (druk) als de belasting stijgt. */
   function kleurStaaf(s) {
