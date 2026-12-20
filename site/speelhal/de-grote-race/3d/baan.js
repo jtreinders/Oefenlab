@@ -1,5 +1,5 @@
 import * as T from '../../../gedeeld/three/three.module.min.js';
-import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, LANDMARKS, POWERS, POWERUPS, RIVALS, powerKey, HALF_WIDTH, BOOSTS, HINDERS, WHITE_CELLS, whiteX, center, bank, branchOffset, halfWidth, makeRace, passCheckpoint, chooseBranch, stageInfo, routeZone, percent, step, rank, rivalLane } from './model.mjs';
+import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, LANDMARKS, POWERS, POWERUPS, RIVALS, powerKey, HALF_WIDTH, BOOSTS, HINDERS, WHITE_CELLS, whiteX, center, bank, branchOffset, halfWidth, makeRace, passCheckpoint, chooseBranch, stageInfo, routeZone, percent, step, rank, rivalLane } from './model.js';
 
 const $=id=>document.getElementById(id);
 const canvas=$('baan'), start=$('actie'), again=$('nieuw');

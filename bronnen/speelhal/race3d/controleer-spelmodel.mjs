@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import {LANDMARKS,STAGES,LAUNCH_END,JUNCTION,UTERUS,WHITE_CELLS,RIVALS,POWERUPS,whiteX,makeRace,passCheckpoint,chooseBranch,step,rank} from '../../../site/speelhal/de-grote-race/3d/model.mjs';
+import {readFileSync} from 'node:fs';
+// Import the standalone browser .js module without relying on the Node package type.
+const source = readFileSync(new URL('../../../site/speelhal/de-grote-race/3d/model.js', import.meta.url));
+const {LANDMARKS,STAGES,LAUNCH_END,JUNCTION,UTERUS,WHITE_CELLS,RIVALS,POWERUPS,whiteX,makeRace,passCheckpoint,chooseBranch,step,rank} = await import('data:text/javascript;base64,' + source.toString('base64'));
 function cross(autopower,difficulty='normal'){
   const state=makeRace(0,0,1,false,difficulty);
   const hits=[];
