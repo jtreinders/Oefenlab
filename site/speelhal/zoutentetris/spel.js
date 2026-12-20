@@ -13,7 +13,7 @@ const c = document.getElementById('c'), g = c.getContext('2d');
 const $ = id => document.getElementById(id);
 const RUSTIG_BEELD = SH.minderBeweging();
 const OPSLAG = 'zoutentetris_voortgang';
-const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false, vragen: false }, SH.lees(OPSLAG, {}));
 const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
 /* Levels: welke ionen vallen, hoeveel zouten je moet maken en hoe snel het gaat. */
@@ -38,8 +38,13 @@ const ion = (soort, id) => ({ soort, id, q: soort === '+' ? pos(id).q : -neg(id)
 function nieuwLevel(i) {
   const L = LEVELS[i];
   S = { i, L, bord: Array.from({ length: RIJ }, () => Array(KOL).fill(null)), stuk: null, volgend: maakStuk(L), valKlok: 0,
-    zouten: 0, score: 0, combo: 0, lijst: [], tekst: [], flits: [], doelZout: null, herkansing: false, t: 0, klaar: false };
-  nieuwDoel(); nieuwStuk();
+    zouten: 0, score: 0, combo: 0, lijst: [], tekst: [], flits: [], doelZout: null, herkansing: false, t: 0, klaar: false,
+    weg: null, ketens: 0, cue: null };
+  // voorspelbare start: eerst twee positieve, dan twee negatieve van dezelfde soort; daarna willekeurig
+  const P0 = L.pos[0], N0 = L.neg[0];
+  S.reeks = [[ion('+', P0), ion('+', P0)], [ion('-', N0), ion('-', N0)], [ion('+', P0), ion('+', P0)], [ion('-', N0), ion('-', N0)]];
+  S.volgend = S.reeks.shift();
+  S.doelZout = { p: P0, n: N0, naam: zoutNaam(P0, N0) }; nieuwStuk();
   info(L.naam, L.uitleg, 'Bonus ×3 als je het gevraagde zout maakt.');
 }
 function maakStuk(L) {
@@ -50,7 +55,7 @@ function maakStuk(L) {
 }
 function nieuwStuk() {
   S.stuk = { blok: S.volgend, x: (KOL / 2 | 0) - 1, y: 0, rot: 0 };   // rot 0: naast elkaar, 1: boven elkaar
-  S.volgend = maakStuk(S.L);
+  S.volgend = S.reeks && S.reeks.length ? S.reeks.shift() : maakStuk(S.L);
   if (!past(S.stuk.x, S.stuk.y, S.stuk.rot)) gameOver();
 }
 function nieuwDoel() {
@@ -69,8 +74,11 @@ function draai() {
 function zak() {
   const s = S.stuk;
   if (past(s.x, s.y + 1, s.rot)) { s.y++; return true; }
-  cellen(s.x, s.y, s.rot).forEach(([a, b], k) => { S.bord[b][a] = s.blok[k]; });
-  S.combo = 0; zwaartekracht(); losOp(); if (fase === 'spel' && !S.klaar) nieuwStuk();
+  const geland = cellen(s.x, s.y, s.rot);
+  geland.forEach(([a, b], k) => { S.bord[b][a] = s.blok[k]; });
+  S.stuk = null; S.combo = 0; S.keten = 0; zwaartekracht(); SH.klank('tik');
+  losOp();
+  if (!S.weg) { bijna(s.blok); if (fase === 'spel' && !S.klaar) nieuwStuk(); }
   return false;
 }
 function val() { while (zak()); }
@@ -100,31 +108,68 @@ function zoekZouten() {
   return gevonden;
 }
 function losOp() {
-  for (let ronde = 0; ronde < 8; ronde++) {
+  {
     const gev = zoekZouten(); if (!gev.length) return;
+    S.keten = (S.keten || 0) + 1; if (S.keten >= 2) S.ketens++;
     const weg = new Set();
     for (const z of gev) {
       if (z.vakken.some(([x, y]) => weg.has(x + ',' + y))) continue;
       z.vakken.forEach(([x, y]) => weg.add(x + ',' + y));
       S.combo++; S.zouten++;
       const f = formule(z.p, z.n), naam = zoutNaam(z.p, z.n), doel = S.doelZout && S.doelZout.p === z.p && S.doelZout.n === z.n;
-      const punten = 100 * z.vakken.length * S.combo * (doel ? 3 : 1);
+      const punten = 100 * z.vakken.length * S.keten * (doel ? 3 : 1);   // een echte ketting (na het zakken) telt dubbel, driedubbel, …
       S.score += punten;
       const [mx, my] = z.vakken[(z.vakken.length / 2) | 0];
-      zweef(f + '  ' + naam + (doel ? '  ×3!' : ''), BX + mx * VAK + VAK / 2, BY + my * VAK, doel ? '#ffe14d' : '#5dff8f');
+      zweef(f + '  ' + naam + (doel ? '  ×3!' : '') + (S.keten > 1 ? '  KETTING ×' + S.keten : ''), BX + mx * VAK + VAK / 2, BY + my * VAK, doel ? '#ffe14d' : '#5dff8f');
+      SH.klank(S.keten > 1 ? 'raak' : 'goed', 4 * S.keten);
       S.lijst.unshift({ f, naam }); S.lijst.length = Math.min(S.lijst.length, 6);
       $('melding').textContent = 'Zout gevormd: ' + f + ', ' + naam + '.';
       if (doel) nieuwDoel();
-      z.vakken.forEach(([x, y]) => {
-        S.flits.push({ x, y, t: 0.4 });
-        const ionHier = S.bord[y][x]; if (ionHier) deel.knal(BX + x * VAK + VAK / 2, BY + y * VAK + VAK / 2, GLOED[ionHier.soort], 14, 170, 0.75, 3);
-      });
-      if (S.combo > 1) schud.start(Math.min(7, 2 + S.combo), 0.3);
+      const cx = z.vakken.reduce((t, [x]) => t + x, 0) / z.vakken.length, cy = z.vakken.reduce((t, [, y]) => t + y, 0) / z.vakken.length;
+      S.groepen = (S.groepen || []).concat([{ vakken: z.vakken, cx, cy }]);
+      if (S.keten > 1) schud.start(Math.min(7, 2 + S.keten), 0.3);
     }
-    weg.forEach(k => { const [x, y] = k.split(',').map(Number); S.bord[y][x] = null; });
-    zwaartekracht();
-    if (S.zouten >= S.L.doel) return levelKlaar();
+    S.weg = { cellen: weg, t: RUSTIG_BEELD ? 0.5 : 0.42, t0: RUSTIG_BEELD ? 0.5 : 0.42 };
   }
+}
+/* Na de animatie: weg met de groep, alles zakt, en kijk of er een ketting volgt. */
+function wegKlaar() {
+  S.weg.cellen.forEach(k => { const [x, y] = k.split(',').map(Number); const z = S.bord[y][x]; if (z) deel.knal(BX + x * VAK + VAK / 2, BY + y * VAK + VAK / 2, GLOED[z.soort], 10, 150, 0.6, 3); S.bord[y][x] = null; });
+  S.weg = null; S.groepen = [];
+  zwaartekracht();
+  if (S.zouten >= S.L.doel) return levelKlaar();
+  losOp();
+  if (!S.weg && fase === 'spel' && !S.klaar) nieuwStuk();
+}
+/* Bijna neutraal: het stuk landde in een rij of kolom van één soort + en één soort −, maar het klopt nog net niet. */
+function bijna(blok) {
+  let beste = null;
+  const bekijk = vakken => {
+    let run = [], som = 0, P = null, N = null;
+    const sluit = () => { if (run.length >= 2 && P && N && som !== 0 && Math.abs(som) <= 2 && run.some(([x, y]) => blok.includes(S.bord[y][x])) && (!beste || Math.abs(som) < Math.abs(beste))) beste = som; run = []; som = 0; P = N = null; };
+    for (const [x, y] of vakken) {
+      const z = S.bord[y][x]; if (!z) { sluit(); continue; }
+      if ((z.soort === '+' && P && P !== z.id) || (z.soort === '-' && N && N !== z.id)) sluit();
+      if (z.soort === '+') P = z.id; else N = z.id;
+      som += z.q; run.push([x, y]);
+    }
+    sluit();
+  };
+  for (let y = 0; y < RIJ; y++) bekijk(Array.from({ length: KOL }, (_, x) => [x, y]));
+  for (let x = 0; x < KOL; x++) bekijk(Array.from({ length: RIJ }, (_, y) => [x, y]));
+  if (beste == null) return;
+  const nodig = -beste, t = (nodig > 0 ? '+' : '−') + Math.abs(nodig);
+  S.cue = { tekst: 'BIJNA: nog ' + t + ' nodig', t: 1.6 };
+  SH.klank('bijna'); $('melding').textContent = 'Bijna neutraal: er is nog lading ' + t + ' nodig.';
+}
+/* Welke vakken zouden wegvallen als het stuk op de spookplek landt? Die markeren we vooraf. */
+function voorspel(spook, blok) {
+  const kopie = S.bord.map(r => r.slice());
+  spook.forEach(([a, b], k) => { kopie[b][a] = blok[k]; });
+  const echt = S.bord; S.bord = kopie;
+  const gev = zoekZouten(); S.bord = echt;
+  const uit = new Set(); gev.forEach(z => z.vakken.forEach(([x, y]) => uit.add(x + ',' + y)));
+  return uit;
 }
 
 /* Zwevende zoutnaam. Staat er al een tekst op die plek, dan komt de nieuwe erboven (of eronder). */
@@ -142,6 +187,14 @@ function zweef(tekst, x, y, kleur) {
 let snel = false;
 function update(dt) {
   S.t += dt;
+  if (S.cue) { S.cue.t -= dt; if (S.cue.t <= 0) S.cue = null; }
+  if (S.weg) {
+    S.weg.t -= dt;
+    S.tekst.forEach(t => { t.t -= dt; t.y -= 18 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0); deel.update(dt);
+    if (S.weg.t <= 0) wegKlaar();
+    return;
+  }
+  if (!S.stuk) return;
   S.valKlok += dt;
   const tempo = snel ? 0.05 : S.L.val * (vg.rustig ? 1.8 : 1);
   if (S.valKlok >= tempo) { S.valKlok = 0; zak(); }
@@ -188,7 +241,17 @@ function teken(dt) {
   g.strokeStyle = 'rgba(179,140,255,.12)'; g.lineWidth = 1;
   for (let x = 1; x < KOL; x++) { g.beginPath(); g.moveTo(BX + x * VAK, BY); g.lineTo(BX + x * VAK, BY + RIJ * VAK); g.stroke(); }
   for (let y = 1; y < RIJ; y++) { g.beginPath(); g.moveTo(BX, BY + y * VAK); g.lineTo(BX + KOL * VAK, BY + y * VAK); g.stroke(); }
-  for (let y = 0; y < RIJ; y++) for (let x = 0; x < KOL; x++) if (S.bord[y][x]) tekenBlok(S.bord[y][x], BX + x * VAK, BY + y * VAK);
+  const groepVan = new Map(); (S.groepen || []).forEach(gr => gr.vakken.forEach(([x, y]) => groepVan.set(x + ',' + y, gr)));
+  for (let y = 0; y < RIJ; y++) for (let x = 0; x < KOL; x++) {
+    const z = S.bord[y][x]; if (!z) continue;
+    const gr = S.weg && groepVan.get(x + ',' + y);
+    if (gr) {   // de groep trekt samen naar het midden en vervaagt: zo zie je welke ionen samen het zout vormden
+      const k = 1 - S.weg.t / S.weg.t0, px = BX + (x + (gr.cx - x) * k) * VAK, py = BY + (y + (gr.cy - y) * k) * VAK;
+      M.gloed(g, px + VAK / 2, py + VAK / 2, VAK, '#5dff8f', 0.5 * (1 - k));
+      tekenBlok(z, px, py, 1 - 0.6 * k);
+      g.strokeStyle = '#5dff8f'; g.lineWidth = 3; g.strokeRect(px + 2, py + 2, VAK - 4, VAK - 4);
+    } else tekenBlok(z, BX + x * VAK, BY + y * VAK);
+  }
   for (const f of S.flits) { g.fillStyle = `rgba(255,255,255,${f.t * 1.5})`; g.fillRect(BX + f.x * VAK, BY + f.y * VAK, VAK, VAK); }
   let spook = null;
   if (S.stuk) {
@@ -196,12 +259,16 @@ function teken(dt) {
     spook = cellen(s.x, gy, s.rot);
     spook.forEach(([a, b], k) => M.gloed(g, BX + a * VAK + VAK / 2, BY + b * VAK + VAK / 2, VAK * 0.95, GLOED[s.blok[k].soort], 0.35));
     spook.forEach(([a, b], k) => tekenBlok(s.blok[k], BX + a * VAK, BY + b * VAK, 0.3));
+    // precies de ionen die met deze landing een zout vormen: groene stippelrand
+    const reactie = voorspel(spook, s.blok);
+    if (reactie.size) { g.save(); g.strokeStyle = '#5dff8f'; g.lineWidth = 3; g.setLineDash([7, 5]);
+      reactie.forEach(k => { const [x, y] = k.split(',').map(Number); g.strokeRect(BX + x * VAK + 4, BY + y * VAK + 4, VAK - 8, VAK - 8); }); g.restore(); }
     cellen(s.x, s.y, s.rot).forEach(([a, b], k) => tekenBlok(s.blok[k], BX + a * VAK, BY + b * VAK));
   }
   deel.teken(g);
   M.vignet(g, W, H, 0.45);
   g.restore();
-  if (spook) tekenLading(spook, S.stuk.blok);
+  if (spook && S.stuk) tekenLading(spook, S.stuk.blok);
   // zijkolom rechts: level, score, opdracht, volgende, legenda en gemaakte zouten
   const L = S.L; g.textAlign = 'left';
   g.font = '13px ' + PIX; g.fillStyle = '#ffe14d'; g.fillText('LEVEL ' + (S.i + 1), ZX, 44);
@@ -217,6 +284,9 @@ function teken(dt) {
   ['Roze = positief', 'Blauw = negatief', 'Neutraal = zout'].forEach((r, k) => regel(r, 482 + k * 26, '#b9c3dd', 18));
   kop('GEMAAKT:', 582);
   S.lijst.slice(0, 5).forEach((z, k) => { const kl = k ? '#b9c3dd' : '#5dff8f'; regel(z.f, 612 + k * 54, kl, 20); regel(z.naam, 634 + k * 54, kl, 16); });
+  if (S.cue) { g.globalAlpha = Math.min(1, S.cue.t * 2); g.font = '700 22px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center';
+    const bw = g.measureText(S.cue.tekst).width + 24, cx = BX + KOL * VAK / 2; g.fillStyle = 'rgba(7,6,15,.9)'; g.beginPath(); g.roundRect(cx - bw / 2, BY + 10, bw, 36, 8); g.fill();
+    g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#ffe14d'; g.fillText(S.cue.tekst, cx, BY + 36); g.globalAlpha = 1; }
   g.textAlign = 'center'; g.font = ZWEEF_FONT;
   for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
   g.globalAlpha = 1;
@@ -243,18 +313,19 @@ function tekenLading(spook, blok) {
 /* ---------- einde ---------- */
 function levelKlaar() {
   S.klaar = true;
-  const sterren = vg.rustig ? 1 : 1 + (S.t < 120 ? 1 : 0) + (S.herkansing ? 0 : 1);
+  const sterren = vg.rustig ? 1 : 1 + (S.ketens > 0 ? 1 : 0) + (S.herkansing ? 0 : 1); SH.klank('record');
   vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
-  eind('LEVEL GEHAALD!', `Je maakte ${S.zouten} zouten in ${Math.round(S.t)} seconden. Score: ${S.score}.`, sterren, true);
+  eind('LEVEL GEHAALD!', `Je maakte ${S.zouten} zouten in ${Math.round(S.t)} seconden, met ${S.ketens} ketting(en). Score: ${S.score}.`, sterren, true);
 }
 function gameOver() {
-  if (!S.herkansing && VRAGEN.length) return stelVraag();
+  if (vg.vragen && !S.herkansing && VRAGEN.length) return stelVraag();
+  SH.klank('fout');
   S.klaar = true; eind('VOL!', `Het bord liep vol. Je maakte ${S.zouten} zouten. Score: ${S.score}.`, 0, false);
 }
 function eind(titel, tekst, sterren, gehaald) {
   $('eindTitel').textContent = titel; $('eindTekst').textContent = tekst;
   $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
-  $('eindOpname').textContent = 'Sterren: level gehaald · binnen 2 minuten · zonder herkansing. Laatste zouten: ' + S.lijst.map(z => z.f).join(', ');
+  $('eindOpname').textContent = 'Sterren: level gehaald · minstens één ketting (zout na het zakken) · zonder herkansing. Laatste zouten: ' + S.lijst.map(z => z.f).join(', ');
   $('volgende').hidden = !(gehaald && S.i + 1 < LEVELS.length);
   S.eindScore = S.score;
   $('eindRecord').hidden = !SH.isRecord('zoutentetris', S.score);
@@ -293,7 +364,7 @@ function toon(naam) {
   schermen.forEach(s => { $(s).hidden = s !== naam; });
   $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
   if (naam === 'spel') c.focus();
-  else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+  else { const f = naam === 'menu' ? $('start') : naam === 'eind' && $('eindRecord').hidden && $('volgende').hidden ? $('opnieuw') : $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
 }
 function info(kop, tekst, tip) {
   $('info').innerHTML = '<b>' + kop.toUpperCase() + '</b>' + tekst + (tip ? '<span class="tip">▶ ' + tip + '</span>' : '');
@@ -301,7 +372,7 @@ function info(kop, tekst, tip) {
 }
 function vulMenu() {
   M.lookKnoppen();
-  $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+  $('rustig').setAttribute('aria-pressed', String(vg.rustig)); $('vragen').setAttribute('aria-pressed', String(!!vg.vragen));
   const box = $('levelknoppen');
   box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
   box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -309,7 +380,7 @@ function vulMenu() {
   $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
     r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
 }
-function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); }
+function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); SH.klank('start'); }
 function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
 function actie(a) {
   if (fase !== 'spel' || !S || !S.stuk) return;
@@ -321,6 +392,7 @@ addEventListener('keydown', e => {
   const k = { ArrowLeft: 'links', ArrowRight: 'rechts', ArrowUp: 'draai', ArrowDown: 'omlaag', ' ': 'val' }[e.key];
   if (k && fase === 'spel') { e.preventDefault(); if (k === 'omlaag') snel = true; else actie(k); }
   if (e.key === 'p' || e.key === 'P') pauze();
+  if ((e.key === 'r' || e.key === 'R') && fase === 'eind' && S) start(S.i);
 });
 addEventListener('keyup', e => { if (e.key === 'ArrowDown') snel = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
@@ -338,6 +410,9 @@ c.addEventListener('pointerup', e => {
 $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
 $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
 $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+$('vragen').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+SH.geluidKnop($('geluid'));
+if (location.hash === '#test') window.__ZT = { S: () => S, fase: () => fase, actie, ion, gameOver: () => gameOver() };
 $('start').onclick = () => start(vg.level);
 $('opnieuw').onclick = () => start(S.i);
 $('volgende').onclick = () => start(S.i + 1);
