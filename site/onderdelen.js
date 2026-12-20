@@ -2842,6 +2842,16 @@ window.ONDERDELEN = [
     bestand: "biologie/ecosysteemlab.html"
   },
 
+  {
+    vak: "biologie", onderwerp: "ecologie",
+    titel: "Simmier", soort: "Spel",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leid een mierenkolonie: verzamel voedsel, graaf gangen en sticht nieuwe kolonies.",
+    zoektekst: "Mieren, ecologie, sociale insecten, werksters, soldaten, koningin, voedsel, voortplanting, paringsvlucht, tuin en nest.",
+    plaatje: "img/simmier.jpg",
+    bestand: "biologie/simmier/index.html"
+  },
+
   /* ================= Oefentoetsen (alle vakken) ================= */
   {
     vak: "toetslab", onderwerp: "toetsen",
