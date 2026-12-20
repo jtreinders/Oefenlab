@@ -1,11 +1,11 @@
 import * as T from '../../../gedeeld/three/three.module.min.js';
-import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, STOPS, HALF_WIDTH, BOOSTS, HINDERS, WHITE_CELLS, whiteX, center, bank, branchOffset, halfWidth, makeRace, passCheckpoint, releaseStop, chooseBranch, stageInfo, routeZone, percent, step, rank, rivalDistance } from './model.mjs';
+import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, LANDMARKS, POWERS, POWERUPS, RIVALS, powerKey, HALF_WIDTH, BOOSTS, HINDERS, WHITE_CELLS, whiteX, center, bank, branchOffset, halfWidth, makeRace, passCheckpoint, chooseBranch, stageInfo, routeZone, percent, step, rank, rivalLane } from './model.mjs';
 
 const $=id=>document.getElementById(id);
 const canvas=$('baan'), start=$('actie'), again=$('nieuw');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let renderer, scene, camera, figures, rings, hazards, white, ribs, flow, egg, wall;
-let state=makeRace(), mode='menu', last=0, msgUntil=0, timer=0, retryAt=0, pendingBoost=false;
+let renderer, scene, camera, figures, banners, crates, rings, hazards, white, ribs, flow, egg, wall;
+let state=makeRace(), mode='menu', last=0, msgUntil=0, timer=0, retryAt=0, pendingBoost=false, pendingPower=false;
 const held=new Set(), touch=new Set();
 const targetCam=new T.Vector3(), aim=new T.Vector3(), eye=new T.Vector3();
 const mat=(color,emissive=0x000000,emissiveIntensity=0,roughness=.54)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity,roughness});
@@ -65,9 +65,9 @@ function makeSwimmer(color,type){
   return {group,geo,tailDots,type,wake};
 }
 const dummy=new T.Object3D();
-function drawSwimmer(f,s,x,t,veer=0,branch=0,turn=0){
+function drawSwimmer(f,s,x,t,veer=0,branch=0,turn=0,height=0){
   const {group,geo,tailDots,type,wake}=f;
-  group.position.copy(toWorld(s,x,type?.89:1.04,branch));
+  group.position.copy(toWorld(s,x,type?.89+height:1.04,branch));
   const ahead=toWorld(s+5,x,0,branch);
   const now=toWorld(s,x,0,branch);
   group.rotation.set(.07*Math.sin(t*5+type),turn-Math.atan2(ahead.x-now.x,5)-veer*.024,bank(s)-veer*.012,'YXZ');
@@ -190,17 +190,17 @@ function buildLandmarks(){
     const oval=mesh(sphere,shell,p.x,p.y,p.z);oval.scale.set(4.5,6.6,7.4);
     const coil=Array.from({length:33},(_,i)=>toWorld(231+i*3.5,sign*(18+2*Math.cos(i*.63)),4.6+1.55*Math.sin(i*.63)));
     tube(coil,.59,shell);
-    const glandS=STOPS.vesicles+14;
+    const glandS=LANDMARKS[0].s+14;
     const input=Array.from({length:6},(_,i)=>toWorld(glandS-i*3,sign*(17+i*1.72),4.3+Math.sin(i*1.7)*1.5));
     input.forEach(p=>{mesh(sphere,gland,p.x,p.y,p.z).scale.set(2.5,1.34,2.7);});
     // Fluid merges from the side; the player stays in the central route.
     tube([toWorld(glandS-5,sign*24,4.9),toWorld(glandS+5,sign*17,3.25),toWorld(glandS+19,sign*13,1.4),toWorld(glandS+32,sign*8,.42)],.32,fluid);
     for(let i=0;i<3;i++){
-      const p=toWorld(STOPS.prostate+13+i*5,sign*(14.7+i*.48),4.6+i*.6);
+      const p=toWorld(LANDMARKS[1].s+13+i*5,sign*(14.7+i*.48),4.6+i*.6);
       mesh(sphere,gland,p.x,p.y,p.z).scale.set(2.8,4.3,5.4);
     }
     for(let i=0;i<4;i++){
-      tube([toWorld(STOPS.prostate+34+i*4,sign*16,3+i*.3),toWorld(STOPS.prostate+39+i*4,sign*12,1.4),toWorld(STOPS.prostate+44+i*4,sign*8,.38)],.22,fluid);
+      tube([toWorld(LANDMARKS[1].s+34+i*4,sign*16,3+i*.3),toWorld(LANDMARKS[1].s+39+i*4,sign*12,1.4),toWorld(LANDMARKS[1].s+44+i*4,sign*8,.38)],.22,fluid);
     }
   }
   for(let i=0;i<4;i++)loop(CERVIX+8+i*7,0,3.2,9-i*.65,5.6-i*.2,.36,opening);
@@ -222,6 +222,51 @@ function buildLandmarks(){
   const p=toWorld(end,0,0);
   mesh(new T.TorusGeometry(11,.34,10,64,Math.PI),signal(0xb7fff6),p.x,p.y,p.z);
   ribbon(end-.85,end+.15,-13,13,.08,[0x90d3d5,0xe5ffef],true);
+}
+function labelMap(w,h,paint){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  paint(c.getContext('2d'));const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;
+  return new T.MeshBasicMaterial({map:texture,transparent:true,side:T.DoubleSide});
+}
+function makeArcadeSigns(){
+  const glint=signal(0xffdf8f,.52), post=mat(0x474169,0x614d8b,.18,.52);
+  banners=LANDMARKS.map((landmark,i)=>{
+    const g=new T.Group();scene.add(g);g.position.copy(toWorld(landmark.s,0,9.3));
+    const tint=i?'#99ffee':'#ffdd87';
+    const panel=labelMap(1024,224,c=>{
+      c.fillStyle='#160f2e';c.fillRect(0,0,1024,224);
+      c.strokeStyle=tint;c.lineWidth=12;c.strokeRect(7,7,1010,210);
+      for(const x of [38,874]){
+        c.fillStyle=tint;
+        for(let j=0;j<4;j++)c.fillRect(x+j*24,27+(j%2)*19,18,16);
+      }
+      c.fillStyle=tint;c.font='800 79px system-ui';c.textAlign='center';c.fillText(landmark.title,512,117);
+      c.fillStyle='#f9edf8';c.font='600 35px system-ui';c.fillText(landmark.subtitle,512,169);
+      c.fillStyle=tint;c.font='700 25px system-ui';c.fillText('BOOST + POWER-UP',512,207);
+    });
+    mesh(new T.PlaneGeometry(24,5.25),panel,0,0,0,g);
+    for(const x of [-12.1,12.1]){
+      mesh(new T.BoxGeometry(.4,10,.48),post,x,-3.4,0,g);
+      mesh(new T.BoxGeometry(.14,8.5,.15),glint,x,-2.5,.32,g);
+    }
+    return {s:landmark.s,g};
+  });
+  const panels=Object.fromEntries(Object.entries(POWERS).map(([id,p])=>[id,labelMap(128,128,c=>{
+    c.fillStyle='#321644';c.fillRect(0,0,128,128);
+    c.strokeStyle='#ffe7ff';c.lineWidth=7;c.strokeRect(6,6,116,116);
+    c.font='900 83px system-ui';c.textAlign='center';c.fillStyle='#fff3fa';c.fillText(p.glyph,64,92);
+  })]));
+  const box=new T.BoxGeometry(2.8,2.8,2.8);
+  const borders=new T.EdgesGeometry(new T.BoxGeometry(3,3,3));
+  crates=POWERUPS.flatMap(({s,x,power},i)=>routesAt(s).map(branch=>{
+    const g=new T.Group();scene.add(g);g.position.copy(toWorld(s,x,2.1,branch));
+    const tilt=new T.Group();g.add(tilt);tilt.rotation.z=.16;
+    mesh(box,panels[power],0,0,0,tilt);
+    tilt.add(new T.LineSegments(borders,new T.LineBasicMaterial({color:POWERS[power].tint})));
+    const shadow=mesh(new T.RingGeometry(1.68,1.97,24),signal(POWERS[power].tint,.55),0,-2,0,g);
+    shadow.rotation.x=-Math.PI*.5;
+    return {g,tilt,s,branch,key:powerKey(i,branch)};
+  }));
 }
 function makeCourseItems(){
   const ringGeo=new T.TorusGeometry(2.15,.16,10,40);
@@ -294,8 +339,9 @@ function sceneInit(){
   renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});
   renderer.setClearColor(0x21112e);
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-  buildTrack();buildWorld();buildLandmarks();makeCourseItems();
-  figures=[makeSwimmer(0x8effe9,0),makeSwimmer(0xf59ac8,1),makeSwimmer(0xc8adff,2),makeSwimmer(0xffbf94,3)];
+  buildTrack();buildWorld();buildLandmarks();makeCourseItems();makeArcadeSigns();
+  const palette=[0xf59ac8,0xc8adff,0xffbf94,0x96a6ff,0xf5c1e7,0xffc971];
+  figures=[makeSwimmer(0x8effe9,0),...Array.from({length:RIVALS.hard},(_,i)=>makeSwimmer(palette[i%palette.length],i+1))];
 }
 function resize(){
   const w=Math.max(canvas.clientWidth,1),h=Math.max(canvas.clientHeight,1);
@@ -310,13 +356,18 @@ function render(dt){
   const angle=Math.PI*turning, branch=state.branch, heading=Math.cos(angle), cross=Math.sin(angle);
   const launching=state.stage===1&&s<LAUNCH_END;
   drawSwimmer(figures[0],s,x,t,state.vx,branch,angle);
-  for(let i=0;i<3;i++){
-    const rs=Math.min(stageInfo(state).end+9,rivalDistance(state,i));
-    const rx=laneWidth(rs,[-5,6,1.8][i]+2.7*Math.sin(rs*.026+i*2));
-    figures[i+1].group.visible=!launching&&state.direction>0&&rs>s-33&&rs<s+145&&rs<JUNCTION;
-    if(figures[i+1].group.visible)drawSwimmer(figures[i+1],rs,rx,t+i*.24);
+  for(let i=0;i<figures.length-1;i++){
+    const f=figures[i+1], r=state.rivals[i];
+    f.group.visible=Boolean(r&&r.finishAt===Infinity&&r.s>s-42&&r.s<s+145&&(!branch||r.branch===branch||r.s<JUNCTION+150));
+    if(f.group.visible)drawSwimmer(f,r.s,rivalLane(r,t),t+i*.24,0,r.branch,r.dir<0?Math.PI:0,
+      r.level*(launching?1:state.stage&&s<LAUNCH_END+90?.55:.22));
   }
   const near=(p,r)=>state.direction<0?p<s+32&&p>s-r:p>s-25&&p<s+r;
+  banners.forEach(({s:p,g})=>{g.visible=state.stage===0&&near(p,160);});
+  crates.forEach(({s:p,g,tilt,key,branch:route},i)=>{
+    g.visible=near(p,190)&&(!route||route===branch)&&!state.powerCollected.has(key);
+    if(g.visible)tilt.rotation.y=motion.matches?0:t*1.25+i*.42;
+  });
   ribs.forEach(({s:p,rib})=>{rib.visible=near(p,257);});
   rings.forEach(({s:p,g,first,key},i)=>{g.visible=near(p,240)&&!state.collected.has(key);if(g.visible&&!motion.matches)first.scale.setScalar(1+.045*Math.sin(t*4+i));});
   hazards.forEach(({s:p,g,ball},i)=>{g.visible=near(p,230);if(g.visible&&!motion.matches)ball.rotation.set(t*.4+i,t*.31,0);});
@@ -346,7 +397,7 @@ function render(dt){
 }
 function showMenu(heading,description,label,button,canRetry=false){
   $('kop').textContent=heading;$('tekst').textContent=description;$('label').textContent=label;
-  $('keuze-condoom').hidden=true;$('routekeuze').hidden=true;
+  $('keuze-condoom').hidden=true;$('moeilijkheid').hidden=true;$('routekeuze').hidden=true;
   start.textContent=button;start.hidden=false;start.disabled=false;
   $('kaart').hidden=false;again.hidden=!canRetry;
 }
@@ -358,9 +409,9 @@ function showRace(){
 function resume(){
   mode='run';last=0;showRace();
 }
-function clearInputs(){held.clear();touch.clear();pendingBoost=false;state.boosted=false;}
+function clearInputs(){held.clear();touch.clear();pendingBoost=false;pendingPower=false;state.boosted=false;state.usedPower=false;}
 function begin(){
-  clearInputs();state=makeRace();msgUntil=0;timer=0;retryAt=0;$('melding').textContent='';
+  clearInputs();state=makeRace(0,0,undefined,false,document.querySelector('[name="niveau"]:checked').value);msgUntil=0;timer=0;retryAt=0;$('melding').textContent='';
   state.quiet=motion.matches;
   resume();readout();render(0);
 }
@@ -400,7 +451,7 @@ function readMap(){
   $('kaart-speler').setAttribute('cy',point.y);
 }
 function readout(){
-  $('plaats').textContent=state.stage&&state.s>=JUNCTION?'—':rank(state)+' / 4';
+  $('plaats').textContent=state.stage&&state.s<LAUNCH_END?'Gelijk':state.stage&&state.s>=JUNCTION?'—':rank(state)+' / '+(state.rivals.length+1);
   $('tijd').textContent=clock(state.elapsed+state.time);
   $('afstand').value=Math.min(100,percent(state));$('energie').value=Math.round(state.charge);
   $('deel').textContent='Deel '+(state.stage+1)+' van 2';
@@ -413,6 +464,13 @@ function readout(){
   }
   readMap();
   $('boost').setAttribute('aria-label',state.charge<27?'Boost: niet genoeg energie':'Boost');
+  const next=POWERS[state.powers[0]];
+  const powerName=next?next.name:'Power-up';
+  const powerCount=state.powers.length+' '+(state.powers.length===1?'item':'items');
+  if($('power-naam').textContent!==powerName)$('power-naam').textContent=powerName;
+  if($('power-aantal').textContent!==powerCount)$('power-aantal').textContent=powerCount;
+  $('power').disabled=!next||(state.stage===1&&state.s<LAUNCH_END);
+  $('power').setAttribute('aria-label',powerName+' gebruiken, '+powerCount+' beschikbaar (Q)');
 }
 function end(){
   readout();retryAt=performance.now()+300;clearInputs();$('bediening').hidden=true;
@@ -420,7 +478,9 @@ function end(){
   $('zone').hidden=true;
   if(state.stage===0){
     mode='checkpoint';
-    showMenu('Vlak vóór de zaadlozing','Deel 1 zit erop. Deel 2 begint met de zaadlozing: in het spel is dat een snelle boosttunnel. Kies waarmee je verdergaat.','CONTROLEPUNT // DEEL 1 VAN 2','Start deel 2');
+    const gewonnen=state.finishRank===1;
+    const resultaat=gewonnen?'Gewonnen! Je neemt 5 extra power-ups mee.':'Je eindigde als nummer '+state.finishRank+' van '+(state.rivals.length+1)+'.';
+    showMenu('Vlak vóór de zaadlozing',resultaat+' Tijd deel 1: '+clock(state.time)+'. Deel 2 start voor iedereen tegelijk in de boosttunnel.','CONTROLEPUNT // DEEL 1 VAN 2','Start deel 2');
     $('keuze-condoom').hidden=false;
     document.querySelector('[name="condoom"]:checked').focus();
     return;
@@ -431,22 +491,15 @@ function end(){
     mode='finish';
     showMenu('Eicel bereikt',`Totale racetijd: ${clock(state.elapsed+state.time)}. Aankomen bij de eicel is nog geen bevruchting.`,'FINISH // DEEL 2 VAN 2','Opnieuw racen');
   }
+  $('moeilijkheid').hidden=false;
   start.focus();
 }
 function stopAtLandmark(){
   readout();mode='landmark';clearInputs();$('bediening').hidden=true;
-  if(state.stop==='vesicles'){
-    showMenu('Zaadblaasjes','Vocht voegt zich van opzij bij de zaadcellen. Het bevat fructose, een energiebron. In deze race wacht een boostring verderop.','TUSSENSTOP // DEEL 1','Verder');
-  }else if(state.stop==='prostate'){
-    showMenu('Prostaat','De zaadcellen gaan door het zaadlozingskanaal. Prostaatvocht komt via zijgangetjes in de urinebuis.','TUSSENSTOP // DEEL 1','Verder');
-  }else{
-    const visited=state.wrongSide?state.wrongSide===-1?'Links was leeg. ':'Rechts was leeg. ':'';
-    showMenu('Kies een eileider',visited+'Ga bij de splitsing links of rechts. Je kunt terugzwemmen als de eicel aan de andere kant ligt.','SPLITSING // DEEL 2','Verder');
-    start.hidden=true;$('routekeuze').hidden=false;
-    $(state.wrongSide===-1?'eileider-rechts':'eileider-links').focus();
-    return;
-  }
-  start.focus();
+  const visited=state.wrongSide?state.wrongSide===-1?'Links was leeg. ':'Rechts was leeg. ':'';
+  showMenu('Kies een eileider',visited+'Ga bij de splitsing links of rechts. Je kunt terugzwemmen als de eicel aan de andere kant ligt.','SPLITSING // DEEL 2','Verder');
+  start.hidden=true;$('routekeuze').hidden=false;
+  $(state.wrongSide===-1?'eileider-rechts':'eileider-links').focus();
 }
 function takeBranch(branch){
   if(mode==='landmark'&&chooseBranch(state,branch)){
@@ -462,8 +515,8 @@ function frame(now){
     let notice='';
     const slices=Math.max(1,Math.ceil(dt/.025));
     for(let i=0;i<slices;i++){
-      step(state,dt/slices,Number(right)-Number(left),pendingBoost||held.has(' ')||touch.has('boost'));
-      pendingBoost=false;
+      step(state,dt/slices,Number(right)-Number(left),pendingBoost||held.has(' ')||touch.has('boost'),pendingPower);
+      pendingBoost=false;pendingPower=false;
       if(state.message)notice=state.message;
     }
     if(notice){$('melding').textContent=notice;msgUntil=state.time+1.25;}
@@ -480,13 +533,14 @@ start.addEventListener('click',()=>{
   if(mode==='pause'){resume();return;}
   if(retryAt>performance.now())return;
   if(mode==='checkpoint'){nextPart();return;}
-  if(mode==='landmark'){if(releaseStop(state))resume();return;}
+  if(mode==='landmark')return;
   begin();
 });
 $('eileider-links').addEventListener('click',()=>takeBranch(-1));
 $('eileider-rechts').addEventListener('click',()=>takeBranch(1));
 again.addEventListener('click',begin);
 $('pauze').addEventListener('click',pause);
+$('power').addEventListener('click',()=>{if(mode==='run'&&!$('power').disabled)pendingPower=true;});
 for(const id of ['links','rechts','boost']){
   const btn=$(id);
   btn.addEventListener('pointerdown',e=>{touch.add(id);if(id==='boost')pendingBoost=true;btn.setPointerCapture(e.pointerId);e.preventDefault();});
@@ -502,6 +556,7 @@ addEventListener('keydown',e=>{
     return;
   }
   if(['p','P','Escape'].includes(e.key)&&!e.repeat){e.preventDefault();pause();return;}
+  if(mode==='run'&&e.key.toLowerCase()==='q'&&!e.repeat&&!$('power').disabled){e.preventDefault();pendingPower=true;return;}
   if(mode!=='run'||!keys.includes(e.key)||(e.target instanceof HTMLButtonElement&&e.key===' '))return;
   e.preventDefault();held.add(e.key);if(e.key===' '&&!e.repeat)pendingBoost=true;
 });
