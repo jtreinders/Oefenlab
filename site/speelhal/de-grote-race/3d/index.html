@@ -24,12 +24,28 @@
         <div><span>TIJD</span><strong id="tijd">0,0 s</strong></div>
         <div class="energy"><label for="energie">BOOST</label><progress id="energie" max="100" value="63">63%</progress></div>
       </div>
+      <svg class="routekaart" id="routekaart" hidden viewBox="0 0 112 56" role="img" aria-label="Routekaart van de race, zonder aanduiding waar de eicel ligt">
+        <path class="kaartlijn" id="kaart-eerste" d="M8 31 Q24 44 38 29 T69 31 T104 25"></path>
+        <path class="kaartlijn" id="kaart-stam" hidden d="M56 50 L56 31"></path>
+        <path class="kaartlijn" id="kaart-links" hidden d="M56 31 Q32 27 17 10"></path>
+        <path class="kaartlijn" id="kaart-rechts" hidden d="M56 31 Q80 27 95 10"></path>
+        <circle id="kaart-speler" r="3.6" cx="8" cy="31"></circle>
+      </svg>
       <p class="feedback" id="melding" aria-live="polite"></p>
       <p class="zone" id="zone" hidden aria-live="polite"></p>
       <section id="kaart" class="overlay" aria-labelledby="kop">
         <p class="kicker" id="label">MICROWERELD // ARCADE</p>
         <h2 id="kop">Race in twee delen</h2>
-        <p id="tekst">Begin bij de zaadballen en race tot de zaadlozing. In deel 2 start je bij de baarmoedermond en race je naar de eicel. Pak cyaanringen voor boost en ontwijk amberkleurige gel.</p>
+        <p id="tekst">Begin bij de zaadballen en race tot vlak vóór de zaadlozing. Kies in deel 2 een eileider. Pak cyaanringen voor boost en ontwijk amberkleurige gel en witte bloedcellen.</p>
+        <fieldset id="keuze-condoom" hidden>
+          <legend>Kies voor deel 2</legend>
+          <label><input type="radio" name="condoom" value="nee" checked> Zonder condoom</label>
+          <label><input type="radio" name="condoom" value="ja"> Met condoom</label>
+        </fieldset>
+        <div class="routekeuze" id="routekeuze" role="group" aria-label="Kies bij de splitsing" hidden>
+          <button id="eileider-links" type="button">← Links</button>
+          <button id="eileider-rechts" type="button">Rechts →</button>
+        </div>
         <button id="actie" type="button" disabled>3D laden…</button>
         <button id="nieuw" type="button" hidden>Opnieuw</button>
       </section>
@@ -42,7 +58,7 @@
     </div>
     <p id="hint">← → sturen · spatie voor boost · P pauzeert. Op mobiel gebruik je de knoppen.</p>
     <p class="note" id="plekuitleg" hidden></p>
-    <p class="note">Een arcadespel, geen weergave van echte bevruchting. Afstanden, tijden, obstakels en boosts zijn verzonnen. De cyclus- en anticonceptiekeuzes blijven in de oorspronkelijke race.</p>
+    <p class="note">Een arcadespel, geen weergave van echte bevruchting. Afstanden, tijden, obstakels en boosts zijn verzonnen. Met een condoom stopt deze spelroute altijd; in het echt is bescherming niet 100%. Andere anticonceptiemiddelen en de cycluskeuzes zitten in de oorspronkelijke race.</p>
     <noscript><p>JavaScript is nodig voor de 3D-race. <a href="../">Terug naar De Grote Race</a>.</p></noscript>
   </main>
   <script type="module" src="baan.js"></script>

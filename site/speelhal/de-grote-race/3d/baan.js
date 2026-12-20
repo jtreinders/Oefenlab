@@ -1,10 +1,10 @@
 import * as T from '../../../gedeeld/three/three.module.min.js';
-import { LENGTH, STAGES, HALF_WIDTH, BOOSTS, HINDERS, center, bank, makeRace, passCheckpoint, stageInfo, routeZone, percent, step, rank, rivalDistance } from './model.mjs';
+import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, STOPS, HALF_WIDTH, BOOSTS, HINDERS, WHITE_CELLS, whiteX, center, bank, branchOffset, halfWidth, makeRace, passCheckpoint, releaseStop, chooseBranch, stageInfo, routeZone, percent, step, rank, rivalDistance } from './model.mjs';
 
 const $=id=>document.getElementById(id);
 const canvas=$('baan'), start=$('actie'), again=$('nieuw');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let renderer, scene, camera, figures, rings, hazards, ribs, flow;
+let renderer, scene, camera, figures, rings, hazards, white, ribs, flow, egg, wall;
 let state=makeRace(), mode='menu', last=0, msgUntil=0, timer=0, retryAt=0, pendingBoost=false;
 const held=new Set(), touch=new Set();
 const targetCam=new T.Vector3(), aim=new T.Vector3(), eye=new T.Vector3();
@@ -13,11 +13,13 @@ const signal=(hex,opacity=1)=>new T.MeshBasicMaterial({color:hex,opacity,transpa
 function mesh(geometry,material,x,y,z,parent=scene){
   const m=new T.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m;
 }
-function toWorld(s,x=0,lift=0){
+function toWorld(s,x=0,lift=0,branch=0){
   const [a,y,z]=center(s), b=bank(s);
-  return new T.Vector3(a+Math.cos(b)*x,y+Math.sin(b)*x+lift,z);
+  return new T.Vector3(a+Math.cos(b)*x+branchOffset(s,branch),y+Math.sin(b)*x+lift,z);
 }
-function ribbon(sFrom,sEnd,from,to,lift,cols,sheen=false){
+const laneWidth=(s,x)=>x*halfWidth(s)/HALF_WIDTH;
+const routesAt=s=>s>JUNCTION?[-1,1]:[0];
+function ribbon(sFrom,sEnd,from,to,lift,cols,sheen=false,branch=0){
   const pos=[],rgb=[],idx=[];
   const low=new T.Color(cols[0]), high=new T.Color(cols[1]), c=new T.Color();
   const segments=Math.ceil((sEnd-sFrom)/3.4), across=Math.max(1,Math.ceil((to-from)/1.65)),stride=across+1;
@@ -25,7 +27,7 @@ function ribbon(sFrom,sEnd,from,to,lift,cols,sheen=false){
     const s=sFrom+(sEnd-sFrom)*(i/segments);
     for(let j=0;j<=across;j++){
       const x=from+(to-from)*j/across;
-      pos.push(...toWorld(s,x,lift).toArray());
+      pos.push(...toWorld(s,laneWidth(s,x),lift,branch).toArray());
       const edge=Math.abs(x)/HALF_WIDTH;
       c.copy(low).lerp(high,T.MathUtils.clamp(.31+.19*edge+.09*Math.sin(s*.046+x*.24)+.07*Math.sin(s*.21-x*.4)+.06*Math.sin(s*.89+3.1*x),0,1));
       rgb.push(c.r,c.g,c.b);
@@ -63,12 +65,12 @@ function makeSwimmer(color,type){
   return {group,geo,tailDots,type,wake};
 }
 const dummy=new T.Object3D();
-function drawSwimmer(f,s,x,t,veer=0){
+function drawSwimmer(f,s,x,t,veer=0,branch=0,turn=0){
   const {group,geo,tailDots,type,wake}=f;
-  group.position.copy(toWorld(s,x,type?.89:1.04));
-  const ahead=toWorld(s+5,x);
-  const now=toWorld(s,x);
-  group.rotation.set(.07*Math.sin(t*5+type),-Math.atan2(ahead.x-now.x,5)-veer*.024,bank(s)-veer*.012,'YXZ');
+  group.position.copy(toWorld(s,x,type?.89:1.04,branch));
+  const ahead=toWorld(s+5,x,0,branch);
+  const now=toWorld(s,x,0,branch);
+  group.rotation.set(.07*Math.sin(t*5+type),turn-Math.atan2(ahead.x-now.x,5)-veer*.024,bank(s)-veer*.012,'YXZ');
   const strength=motion.matches?.21:.65+Math.abs(veer)*.021;
   for(let i=0;i<18;i++){
     const a=i/17,l=1.18+a*5.25+(!type&&state.burst>0?a*1.1:0);
@@ -84,23 +86,31 @@ function buildTrack(){
     const palette=part
       ? [[0x492c56,0x74365a],[0x6a284d,0xbc597b],[0xd383c7,0xffafdb]]
       : [[0x252c48,0x4d5578],[0x3e334f,0x796180],[0x78b5c3,0xbae9eb]];
-    ribbon(start-28,end+20,-HALF_WIDTH,HALF_WIDTH,0,palette[0]);
-    ribbon(start-28,end+20,-17.4,-12.9,-.08,palette[1]);
-    ribbon(start-28,end+20,12.9,17.4,-.08,palette[1]);
-    for(const x of [-13.28,13.13])ribbon(start-28,end+20,x,x+.15,.04,palette[2],true);
-    for(const x of [-4.78,4.59])ribbon(start-28,end+20,x,x+.12,.02,[0x685487,0x84699c],true);
+    const strokes=part?[[start-28,JUNCTION,0],[JUNCTION,end+18,-1],[JUNCTION,end+18,1]]:[[start-28,end+20,0]];
+    for(const [a,b,branch] of strokes){
+      ribbon(a,b,-HALF_WIDTH,HALF_WIDTH,branch===1?.018:0,palette[0],false,branch);
+      ribbon(a,b,-17.4,-12.9,-.08,palette[1],false,branch);
+      ribbon(a,b,12.9,17.4,-.08,palette[1],false,branch);
+      for(const x of [-13.28,13.13])ribbon(a,b,x,x+.15,.04,palette[2],true,branch);
+      for(const x of [-4.78,4.59])ribbon(a,b,x,x+.12,.02,[0x685487,0x84699c],true,branch);
+    }
   });
   const dot=new T.BufferGeometry(),p=[];
   const m=new T.PointsMaterial({color:0xffb3de,size:.35,opacity:.8,transparent:true});
-  for(let s=5;s<LENGTH;s+=2.6){p.push(...toWorld(s,-12.15,.12).toArray(),...toWorld(s,12.15,.12).toArray());}
+  const onCourse=s=>s<=STAGES[0].end+18||s>=STAGES[1].start-25;
+  for(let s=5;s<LENGTH;s+=2.6)if(onCourse(s))for(const b of routesAt(s)){
+    p.push(...toWorld(s,laneWidth(s,-12.15),.12,b).toArray(),...toWorld(s,laneWidth(s,12.15),.12,b).toArray());
+  }
   dot.setAttribute('position',new T.Float32BufferAttribute(p,3));scene.add(new T.Points(dot,m));
   const marker=new T.Shape();
   marker.moveTo(-2,-1.15);marker.lineTo(0,.78);marker.lineTo(2,-1.15);marker.lineTo(1.55,-1.9);marker.lineTo(0,-.37);marker.lineTo(-1.55,-1.9);marker.closePath();
   const geom=new T.ShapeGeometry(marker), material=signal(0xa6c8e8,.64);
-  const arrows=new T.InstancedMesh(geom,material,Math.floor(LENGTH/19)*2);
+  const indices=[];
+  for(let s=10;s<LENGTH;s+=19)if(onCourse(s))for(const branch of routesAt(s))for(const side of [-1,1])indices.push({s,branch,side});
+  const arrows=new T.InstancedMesh(geom,material,indices.length);
   for(let i=0;i<arrows.count;i++){
-    const s=10+Math.floor(i/2)*19;
-    dummy.position.copy(toWorld(s,i%2===0?-10.2:10.2,.063));
+    const {s,branch,side}=indices[i];
+    dummy.position.copy(toWorld(s,laneWidth(s,side*10.2),.063,branch));
     dummy.rotation.set(-Math.PI/2,0,bank(s));dummy.scale.set(.78,.78,.78);dummy.updateMatrix();arrows.setMatrixAt(i,dummy.matrix);
   }
   scene.add(arrows);
@@ -114,7 +124,7 @@ function buildWorld(){
     position.setXYZ(i,r*x,r*y,r*z);
   }
   const skin=mat(0xbc7c99,0x391430,.46,.67);
-  const cellCount=778,batch=32;
+  const cellCount=1320,batch=32;
   let seed=80721;
   const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)|0)>>>0)/4294967296;
   const c=new T.Color();
@@ -123,17 +133,19 @@ function buildWorld(){
     if(i%batch===0){cells=new T.InstancedMesh(cellShape,skin,Math.min(batch,cellCount-i));scene.add(cells);}
     const s=-30+Math.floor(i/2)*6.32+rnd()*3;
     const side=i%2?-1:1;
-    const a=toWorld(s,side*(17+rnd()*11),-5+rnd()*11);
+    const branch=s>JUNCTION+170?(Math.floor(i/2)%2?-1:1):0;
+    const junction=s>JUNCTION-45&&s<JUNCTION+170;
+    const a=toWorld(s,side*(laneWidth(s,17)+rnd()*11+(junction?54:0)),-5+rnd()*11,branch);
     dummy.position.copy(a);dummy.rotation.set(rnd()*2,rnd()*2,rnd()*2);
     dummy.scale.set(3.2+rnd()*6,1.8+rnd()*5,3.8+rnd()*5);
     dummy.updateMatrix();cells.setMatrixAt(i%batch,dummy.matrix);
     cells.setColorAt(i%batch,c.setHSL((s<STAGES[1].start?.63:.83)+rnd()*.13,.25+rnd()*.27,.36+rnd()*.25));
   }
   const veins=[];
-  for(const k of [-1,1]) for(let s=5;s<LENGTH;s+=15){
-    const from=toWorld(s, k*14.15,.22);
-    const fork=toWorld(s+2.2,k*15.25,.25);
-    for(const to of [toWorld(s+6.6,k*17,.22),toWorld(s+5.9,k*15.68,.22)]){
+  for(const k of [-1,1]) for(let s=5;s<LENGTH;s+=15)for(const branch of routesAt(s)){
+    const from=toWorld(s,laneWidth(s,k*14.15),.22,branch);
+    const fork=toWorld(s+2.2,laneWidth(s+2.2,k*15.25),.25,branch);
+    for(const to of [toWorld(s+6.6,laneWidth(s+6.6,k*17),.22,branch),toWorld(s+5.9,laneWidth(s+5.9,k*15.68),.22,branch)]){
       veins.push(...from.toArray(),...fork.toArray(),...fork.toArray(),...to.toArray());
     }
   }
@@ -149,12 +161,13 @@ function buildWorld(){
   flow=new T.Points(dust,new T.PointsMaterial({vertexColors:true,size:.28,opacity:.55,transparent:true,depthWrite:false}));scene.add(flow);
   ribs=[];
   const arcMats=[mat(0x576b9c,0x304276,.44,.6),mat(0xad617e,0x8e255c,.46,.6)];
-  for(let s=37;s<LENGTH;s+=51){
+  for(let s=37;s<LENGTH;s+=51)for(const branch of routesAt(s)){
+    if((s>STAGES[0].end&&s<STAGES[1].start)||(s>=JUNCTION-18&&s<JUNCTION+155))continue;
     const points=[];
     for(let i=0;i<=20;i++){
       const a=i*Math.PI/20;
-      const wide=s>=1450&&s<1835, tight=s>=1835;
-      points.push(toWorld(s+3*Math.sin(a),(wide?33:24.5)*Math.cos(a),(wide?33:tight?17:23)*Math.sin(a)-3));
+      const wide=s>=UTERUS&&s<JUNCTION, cervix=s>=CERVIX&&s<UTERUS;
+      points.push(toWorld(s+3*Math.sin(a),(wide?33:cervix?10:24.5)*Math.cos(a),(wide?33:cervix?12:branch?17:23)*Math.sin(a)-3,branch));
     }
     const g=new T.TubeGeometry(new T.CatmullRomCurve3(points),28,.85+(.85*rnd()),9,false);
     const rib=mesh(g,arcMats[+(s>=STAGES[1].start)],0,0,0);ribs.push({s,rib});
@@ -173,23 +186,38 @@ function buildLandmarks(){
   };
   // Schematic landmarks are beside the course and are not extra organ interiors.
   for(const sign of [-1,1]){
-    const p=toWorld(62,sign*19,3.8);
+    const p=toWorld(70,sign*19,3.8);
     const oval=mesh(sphere,shell,p.x,p.y,p.z);oval.scale.set(4.5,6.6,7.4);
-    const coil=Array.from({length:33},(_,i)=>toWorld(115+i*2.35,sign*(18+2*Math.cos(i*.63)),4.6+1.55*Math.sin(i*.63)));
+    const coil=Array.from({length:33},(_,i)=>toWorld(231+i*3.5,sign*(18+2*Math.cos(i*.63)),4.6+1.55*Math.sin(i*.63)));
     tube(coil,.59,shell);
-    const input=Array.from({length:6},(_,i)=>toWorld(482-i*3,sign*(17+i*1.72),4.3+Math.sin(i*1.7)*1.5));
+    const glandS=STOPS.vesicles+14;
+    const input=Array.from({length:6},(_,i)=>toWorld(glandS-i*3,sign*(17+i*1.72),4.3+Math.sin(i*1.7)*1.5));
     input.forEach(p=>{mesh(sphere,gland,p.x,p.y,p.z).scale.set(2.5,1.34,2.7);});
     // Fluid merges from the side; the player stays in the central route.
-    tube([toWorld(477,sign*24,4.9),toWorld(487,sign*17,3.25),toWorld(501,sign*13,1.4),toWorld(514,sign*8,.42)],.19,fluid);
+    tube([toWorld(glandS-5,sign*24,4.9),toWorld(glandS+5,sign*17,3.25),toWorld(glandS+19,sign*13,1.4),toWorld(glandS+32,sign*8,.42)],.32,fluid);
     for(let i=0;i<3;i++){
-      const p=toWorld(651+i*5,sign*(14.7+i*.48),4.6+i*.6);
+      const p=toWorld(STOPS.prostate+13+i*5,sign*(14.7+i*.48),4.6+i*.6);
       mesh(sphere,gland,p.x,p.y,p.z).scale.set(2.8,4.3,5.4);
     }
     for(let i=0;i<4;i++){
-      tube([toWorld(673+i*4,sign*16,3+i*.3),toWorld(678+i*4,sign*12,1.4),toWorld(683+i*4,sign*8,.38)],.12,fluid);
+      tube([toWorld(STOPS.prostate+34+i*4,sign*16,3+i*.3),toWorld(STOPS.prostate+39+i*4,sign*12,1.4),toWorld(STOPS.prostate+44+i*4,sign*8,.38)],.22,fluid);
     }
   }
-  for(let i=0;i<4;i++)loop(STAGES[1].start+18+i*5,0,5.0,16-i*.6,8.0-i*.37,.35,opening);
+  for(let i=0;i<4;i++)loop(CERVIX+8+i*7,0,3.2,9-i*.65,5.6-i*.2,.36,opening);
+  const rail=signal(0x87fff2,.8), railOuter=signal(0x7890db,.57);
+  for(let s=STAGES[1].start+35;s<LAUNCH_END;s+=29){
+    loop(s,0,2.0,15.3,9.3,.28,rail);
+    loop(s+.34,0,2.0,16.3,10.05,.10,railOuter);
+  }
+  for(const sign of [-1,1])ribbon(STAGES[1].start-2,LAUNCH_END+1,sign*8.6,sign*8.6+.47,.08,[0x45ebd8,0xb5fff1],true);
+  const wx=toWorld(LAUNCH_END,0,4.2);
+  wall=new T.Group();wall.position.copy(wx);scene.add(wall);
+  const barrier=signal(0xffcf9a,.54);
+  barrier.side=T.DoubleSide;
+  mesh(new T.CircleGeometry(14,48),barrier,0,0,.03,wall).scale.set(1,.69,1);
+  mesh(new T.TorusGeometry(14,.29,10,52),signal(0xffefc6),0,0,.07,wall).scale.set(1,.69,1);
+  for(let x=-10;x<=10;x+=2.5)mesh(new T.BoxGeometry(.17,13, .1),signal(0xffe4ad,.70),x,0,.1,wall).rotation.z=-.42;
+  wall.visible=false;
   const end=STAGES[0].end;
   const p=toWorld(end,0,0);
   mesh(new T.TorusGeometry(11,.34,10,64,Math.PI),signal(0xb7fff6),p.x,p.y,p.z);
@@ -200,21 +228,40 @@ function makeCourseItems(){
   const ringOuter=new T.TorusGeometry(2.42,.09,7,36);
   const gelGeo=new T.IcosahedronGeometry(2,3);
   const gel=mat(0xffa968,0x8f4c27,.63,.3);
-  rings=BOOSTS.map(([s,x])=>{
-    const g=new T.Group();scene.add(g);g.position.copy(toWorld(s,x,2.38));
+  rings=BOOSTS.flatMap(([s,x],i)=>routesAt(s).map(branch=>{
+    const g=new T.Group();scene.add(g);g.position.copy(toWorld(s,x,2.38,branch));
     const first=mesh(ringGeo,signal(0xb9ffef),0,0,0,g);
     mesh(ringOuter,signal(0x2adfdd,.46),0,0,0,g);
-    return {s,g,first};
-  });
-  hazards=HINDERS.map(([s,x])=>{
-    const v=toWorld(s,x,1.32);
+    return {s,g,first,branch,key:branch?i+':'+branch:i};
+  }));
+  hazards=HINDERS.flatMap(([s,x])=>routesAt(s).map(branch=>{
+    const v=toWorld(s,x,1.32,branch);
     const g=new T.Group();g.position.copy(v);scene.add(g);
     const ball=mesh(gelGeo,gel,0,0,0,g);ball.scale.set(1,.79,1.02);
     const floor=mesh(new T.RingGeometry(2.2,2.42,32),signal(0xffbe72,.7),0,-1.23,0,g);
     floor.rotation.x=-Math.PI/2;
-    return {s,g,ball};
+    return {s,g,ball,branch};
+  }));
+  const whiteForm=new T.SphereGeometry(1,20,13), whiteBump=new T.IcosahedronGeometry(.57,2);
+  const membraneWhite=mat(0xfff8ec,0xbec5e7,.23,.55);
+  const nucleus=mat(0xa286d5,0x423484,.35,.61);
+  white=WHITE_CELLS.map(cell=>{
+    const g=new T.Group();scene.add(g);
+    const membrane=mesh(whiteForm,membraneWhite,0,0,0,g);
+    membrane.scale.set(2.42,1.66,2.25);
+    for(let i=0;i<9;i++){
+      const a=i/9*Math.PI*2;
+      const r=2.02+.11*Math.sin(i*2.7);
+      mesh(whiteBump,membraneWhite,r*Math.cos(a),.28*Math.sin(i*2.1),r*Math.sin(a),g);
+    }
+    for(const z of [-1,1]){
+      for(const [x,y,zz,w] of [[-.67,.82,1.43,.68],[0,1.27,1.1,.60],[.65,.78,1.49,.65]]){
+        const lobe=mesh(whiteForm,nucleus,x,y,z*zz,g);lobe.scale.set(w,.54,.69);
+      }
+    }
+    return {cell,g};
   });
-  const egg=new T.Group(), v=toWorld(LENGTH+11,0,11.2);egg.position.copy(v);scene.add(egg);
+  egg=new T.Group();scene.add(egg);
   const membrane=new T.IcosahedronGeometry(11,5), p=membrane.getAttribute('position');
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
@@ -233,9 +280,11 @@ function makeCourseItems(){
   }
   egg.add(granule);
   const gate=new T.TorusGeometry(10.3,.22,10,80,Math.PI);
-  const finish=toWorld(LENGTH,0,0);
-  mesh(gate,signal(0xffedb5),finish.x,finish.y,finish.z);
-  ribbon(LENGTH-.85,LENGTH+.15,-13,13,.08,[0xffd697,0xfff8d3],true);
+  for(const branch of [-1,1]){
+    const finish=toWorld(LENGTH,0,0,branch);
+    mesh(gate,signal(0xc9a6eb),finish.x,finish.y,finish.z);
+    ribbon(LENGTH-.85,LENGTH+.15,-13,13,.08,[0xaf8dd0,0xe5ccff],true,branch);
+  }
 }
 function sceneInit(){
   scene=new T.Scene();scene.background=new T.Color(0x21112e);scene.fog=new T.FogExp2(0x291733,.0069);
@@ -257,36 +306,53 @@ function resize(){
 }
 function render(dt){
   const t=state.time,s=state.s,x=state.x, portrait=camera.aspect<1.1;
-  drawSwimmer(figures[0],s,x,t,state.vx);
+  const turning=state.direction<0?Math.min(1,Math.max(0,(state.turnS-s)/44)):0;
+  const angle=Math.PI*turning, branch=state.branch, heading=Math.cos(angle), cross=Math.sin(angle);
+  const launching=state.stage===1&&s<LAUNCH_END;
+  drawSwimmer(figures[0],s,x,t,state.vx,branch,angle);
   for(let i=0;i<3;i++){
     const rs=Math.min(stageInfo(state).end+9,rivalDistance(state,i));
-    const rx=[-5,6,1.8][i]+2.7*Math.sin(rs*.026+i*2);
-    figures[i+1].group.visible=rs>s-33&&rs<s+145;
+    const rx=laneWidth(rs,[-5,6,1.8][i]+2.7*Math.sin(rs*.026+i*2));
+    figures[i+1].group.visible=!launching&&state.direction>0&&rs>s-33&&rs<s+145&&rs<JUNCTION;
     if(figures[i+1].group.visible)drawSwimmer(figures[i+1],rs,rx,t+i*.24);
   }
-  ribs.forEach(({s:p,rib})=>{rib.visible=p>s-25&&p<s+257;});
-  rings.forEach(({s:p,g,first},i)=>{g.visible=p>s-18&&p<s+240&&!state.collected.has(i);if(g.visible&&!motion.matches)first.scale.setScalar(1+.045*Math.sin(t*4+i));});
-  hazards.forEach(({s:p,g,ball},i)=>{g.visible=p>s-18&&p<s+230;if(g.visible&&!motion.matches)ball.rotation.set(t*.4+i,t*.31,0);});
-  const cam=toWorld(s-(portrait?15.6:12.9),x*.68,portrait?7.4:5.7);
-  const look=toWorld(s+(portrait?19:24),x*.36,portrait?3.9:3.2);
+  const near=(p,r)=>state.direction<0?p<s+32&&p>s-r:p>s-25&&p<s+r;
+  ribs.forEach(({s:p,rib})=>{rib.visible=near(p,257);});
+  rings.forEach(({s:p,g,first,key},i)=>{g.visible=near(p,240)&&!state.collected.has(key);if(g.visible&&!motion.matches)first.scale.setScalar(1+.045*Math.sin(t*4+i));});
+  hazards.forEach(({s:p,g,ball},i)=>{g.visible=near(p,230);if(g.visible&&!motion.matches)ball.rotation.set(t*.4+i,t*.31,0);});
+  white.forEach(({cell,g},i)=>{
+    g.visible=state.stage===1&&near(cell.s,210);
+    if(g.visible){
+      const flex=state.quiet?0:Math.sin(t*2.4+i*.7)*.14;
+      g.position.copy(toWorld(cell.s,whiteX(cell,t,state.quiet),1.71+flex,cell.branch));
+      g.rotation.y=state.quiet?0:.18*Math.sin(t*1.17+i);
+    }
+  });
+  egg.visible=branch===state.eggSide&&s>LENGTH-155;
+  if(egg.visible)egg.position.copy(toWorld(LENGTH+11,0,11.2,branch));
+  wall.visible=state.condom&&state.stage===1&&s<LAUNCH_END+1;
+  const lead=portrait?19:24, chase=portrait?15.6:12.9;
+  const cam=toWorld(s-heading*chase,x*.68-cross*chase,portrait?7.4:5.7,branch);
+  const look=toWorld(s+heading*lead,x*.36+cross*lead,portrait?3.9:3.2,branch);
   if(dt<=0){eye.copy(cam);aim.copy(look);}
   else{eye.lerp(cam,1-Math.exp(-dt*7));aim.lerp(look,1-Math.exp(-dt*8));}
   camera.position.copy(eye);
   targetCam.copy(aim);camera.lookAt(targetCam);
   if(!motion.matches)camera.rotateZ(-.29*bank(s));
-  const fov=(portrait?63:58)+(!motion.matches&&state.burst>0?5:0);
+  const fov=(portrait?63:58)+(!motion.matches&&(state.burst>0||launching)?5:0);
   if(Math.abs(camera.fov-fov)>.02){camera.fov=T.MathUtils.lerp(camera.fov,fov,.16);camera.updateProjectionMatrix();}
   flow.visible=!motion.matches||mode!=='run';
   renderer.render(scene,camera);
 }
 function showMenu(heading,description,label,button,canRetry=false){
   $('kop').textContent=heading;$('tekst').textContent=description;$('label').textContent=label;
+  $('keuze-condoom').hidden=true;$('routekeuze').hidden=true;
   start.textContent=button;start.hidden=false;start.disabled=false;
   $('kaart').hidden=false;again.hidden=!canRetry;
 }
 function showRace(){
   $('kaart').hidden=true;$('hud').hidden=false;$('bediening').hidden=false;
-  $('deel').hidden=false;$('zone').hidden=false;$('plekuitleg').hidden=false;
+  $('deel').hidden=false;$('zone').hidden=false;$('plekuitleg').hidden=false;$('routekaart').removeAttribute('hidden');
   $('pauze').textContent='Pauze';canvas.focus();
 }
 function resume(){
@@ -295,12 +361,15 @@ function resume(){
 function clearInputs(){held.clear();touch.clear();pendingBoost=false;state.boosted=false;}
 function begin(){
   clearInputs();state=makeRace();msgUntil=0;timer=0;retryAt=0;$('melding').textContent='';
+  state.quiet=motion.matches;
   resume();readout();render(0);
 }
 function nextPart(){
-  const second=passCheckpoint(state);
+  const withCondom=document.querySelector('[name="condoom"]:checked').value==='ja';
+  const second=passCheckpoint(state,withCondom);
   if(second===state)return;
   clearInputs();state=second;msgUntil=0;timer=0;retryAt=0;
+  state.quiet=motion.matches;
   $('melding').textContent='';
   resume();readout();render(0);
 }
@@ -312,17 +381,37 @@ function pause(){
   start.focus();
 }
 function fail(){
-  clearInputs();mode='failed';$('hud').hidden=true;$('bediening').hidden=true;$('zone').hidden=true;$('deel').hidden=true;$('plekuitleg').hidden=true;
+  clearInputs();mode='failed';$('hud').hidden=true;$('bediening').hidden=true;$('zone').hidden=true;$('deel').hidden=true;$('plekuitleg').hidden=true;$('routekaart').setAttribute('hidden','');
   showMenu('3D is hier niet beschikbaar','Dit apparaat kan de 3D-stand niet laden. De bestaande race blijft beschikbaar.','3D-RACE','Terug naar De Grote Race');
 }
 function clock(t){return t.toFixed(1).replace('.',',')+' s';}
+function readMap(){
+  const second=state.stage===1;
+  $('kaart-eerste').toggleAttribute('hidden',second);
+  for(const id of ['kaart-stam','kaart-links','kaart-rechts'])$(id).toggleAttribute('hidden',!second);
+  $('kaart-links').classList.toggle('verkend',state.wrongSide===-1);
+  $('kaart-rechts').classList.toggle('verkend',state.wrongSide===1);
+  const path=second?(state.branch<0?'kaart-links':state.branch>0?'kaart-rechts':'kaart-stam'):'kaart-eerste';
+  const {start,end}=stageInfo(state);
+  const ratio=!second?(state.s-start)/(end-start)
+    :state.branch?(state.s-JUNCTION)/(end-JUNCTION):(state.s-start)/(JUNCTION-start);
+  const line=$(path), point=line.getPointAtLength(Math.min(1,Math.max(0,ratio))*line.getTotalLength());
+  $('kaart-speler').setAttribute('cx',point.x);
+  $('kaart-speler').setAttribute('cy',point.y);
+}
 function readout(){
-  $('plaats').textContent=rank(state)+' / 4';$('tijd').textContent=clock(state.elapsed+state.time);
+  $('plaats').textContent=state.stage&&state.s>=JUNCTION?'—':rank(state)+' / 4';
+  $('tijd').textContent=clock(state.elapsed+state.time);
   $('afstand').value=Math.min(100,percent(state));$('energie').value=Math.round(state.charge);
   $('deel').textContent='Deel '+(state.stage+1)+' van 2';
-  $('doel').textContent=state.stage?'NAAR DE EICEL':'ZAADLOZING';
+  $('doel').textContent=state.stage?'NAAR DE EICEL':'VÓÓR ZAADLOZING';
   const zone=routeZone(state);
-  if($('zone').textContent!==zone.name){$('zone').textContent=zone.name;$('plekuitleg').textContent=zone.detail;}
+  const zoneName=state.direction<0?'Terug naar de splitsing':zone.name;
+  if($('zone').textContent!==zoneName){
+    $('zone').textContent=zoneName;
+    $('plekuitleg').textContent=state.direction<0?'Geen eicel aan deze kant. Je zwemt echt terug door dezelfde gang.':zone.detail;
+  }
+  readMap();
   $('boost').setAttribute('aria-label',state.charge<27?'Boost: niet genoeg energie':'Boost');
 }
 function end(){
@@ -331,12 +420,38 @@ function end(){
   $('zone').hidden=true;
   if(state.stage===0){
     mode='checkpoint';
-    showMenu('Zaadlozing','Het sperma verlaat het lichaam via de urinebuis. De vagina wordt in dit spel overgeslagen: deel 2 begint bij de opening van de baarmoederhals.','CONTROLEPUNT // DEEL 1 VAN 2','Verder vanaf de baarmoedermond');
+    showMenu('Vlak vóór de zaadlozing','Deel 1 zit erop. Deel 2 begint met de zaadlozing: in het spel is dat een snelle boosttunnel. Kies waarmee je verdergaat.','CONTROLEPUNT // DEEL 1 VAN 2','Start deel 2');
+    $('keuze-condoom').hidden=false;
+    document.querySelector('[name="condoom"]:checked').focus();
+    return;
+  }else if(state.finishReason==='condom'){
+    mode='finish';
+    showMenu('Tegengehouden door het condoom','In deze spelronde houdt een condoom het sperma tegen aan het einde van de boosttunnel, dus vóór de baarmoedermond. In het echt is bescherming niet 100%.','EINDE // DEEL 2 VAN 2','Opnieuw racen');
   }else{
     mode='finish';
-    showMenu('Eicel bereikt',`Plek ${rank(state)} van 4 in de tweede etappe. Totale racetijd: ${clock(state.elapsed+state.time)}. Aankomen bij de eicel is nog geen bevruchting.`,'FINISH // DEEL 2 VAN 2','Opnieuw racen');
+    showMenu('Eicel bereikt',`Totale racetijd: ${clock(state.elapsed+state.time)}. Aankomen bij de eicel is nog geen bevruchting.`,'FINISH // DEEL 2 VAN 2','Opnieuw racen');
   }
   start.focus();
+}
+function stopAtLandmark(){
+  readout();mode='landmark';clearInputs();$('bediening').hidden=true;
+  if(state.stop==='vesicles'){
+    showMenu('Zaadblaasjes','Vocht voegt zich van opzij bij de zaadcellen. Het bevat fructose, een energiebron. In deze race wacht een boostring verderop.','TUSSENSTOP // DEEL 1','Verder');
+  }else if(state.stop==='prostate'){
+    showMenu('Prostaat','De zaadcellen gaan door het zaadlozingskanaal. Prostaatvocht komt via zijgangetjes in de urinebuis.','TUSSENSTOP // DEEL 1','Verder');
+  }else{
+    const visited=state.wrongSide?state.wrongSide===-1?'Links was leeg. ':'Rechts was leeg. ':'';
+    showMenu('Kies een eileider',visited+'Ga bij de splitsing links of rechts. Je kunt terugzwemmen als de eicel aan de andere kant ligt.','SPLITSING // DEEL 2','Verder');
+    start.hidden=true;$('routekeuze').hidden=false;
+    $(state.wrongSide===-1?'eileider-rechts':'eileider-links').focus();
+    return;
+  }
+  start.focus();
+}
+function takeBranch(branch){
+  if(mode==='landmark'&&chooseBranch(state,branch)){
+    clearInputs();resume();readout();render(0);
+  }
 }
 function frame(now){
   if(mode==='failed')return;
@@ -356,6 +471,7 @@ function frame(now){
     timer+=dt;if(timer>.09){readout();timer=0;}
     render(dt);
     if(state.finished)end();
+    else if(state.stop)stopAtLandmark();
   }
   requestAnimationFrame(frame);
 }
@@ -364,8 +480,11 @@ start.addEventListener('click',()=>{
   if(mode==='pause'){resume();return;}
   if(retryAt>performance.now())return;
   if(mode==='checkpoint'){nextPart();return;}
+  if(mode==='landmark'){if(releaseStop(state))resume();return;}
   begin();
 });
+$('eileider-links').addEventListener('click',()=>takeBranch(-1));
+$('eileider-rechts').addEventListener('click',()=>takeBranch(1));
 again.addEventListener('click',begin);
 $('pauze').addEventListener('click',pause);
 for(const id of ['links','rechts','boost']){
@@ -377,12 +496,18 @@ for(const id of ['links','rechts','boost']){
 }
 const keys=['ArrowLeft','ArrowRight','a','d',' '];
 addEventListener('keydown',e=>{
+  if(mode==='landmark'&&state.stop==='junction'&&!e.repeat){
+    if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();takeBranch(-1);}
+    else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();takeBranch(1);}
+    return;
+  }
   if(['p','P','Escape'].includes(e.key)&&!e.repeat){e.preventDefault();pause();return;}
   if(mode!=='run'||!keys.includes(e.key)||(e.target instanceof HTMLButtonElement&&e.key===' '))return;
   e.preventDefault();held.add(e.key);if(e.key===' '&&!e.repeat)pendingBoost=true;
 });
 addEventListener('keyup',e=>held.delete(e.key));
 addEventListener('blur',()=>{if(mode==='run')pause();else clearInputs();});
+motion.addEventListener('change',()=>{state.quiet=motion.matches;if(renderer&&mode!=='failed')render(0);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')pause();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();});
 try{
