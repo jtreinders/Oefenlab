@@ -125,11 +125,31 @@
   /* ---------- tekenen ---------- */
   const niveauY = n => 500 - (E(n) + 13.6) / 13.6 * 400;   // energiediagram: n=1 onderaan
   const baan = n => 18 + n * n * 3.4;                     // straal van de Bohrbaan (∝ n²)
+  function doelchips(x, y, w) {
+    const doel = S.L.doel;
+    const doelen = doel.soort === 'hoog'
+      ? Array.from({ length: doel.keer }, (_, k) => ({ tekst: `n ≥ ${doel.n}`, klaar: k < S.gedaan.size }))
+      : doel.lijnen.map(([a, b]) => ({ tekst: `${a} → ${b}`, klaar: S.gedaan.has(a + '-' + b) }));
+    const stap = w / doelen.length;
+    doelen.forEach(({ tekst: label, klaar }, k) => {
+      const px = x + k * stap;
+      g.fillStyle = klaar ? '#154135' : '#171d39'; g.fillRect(px + 2, y, stap - 4, 25);
+      g.strokeStyle = klaar ? '#73efa7' : '#a9a9dc'; g.lineWidth = 1.5; g.strokeRect(px + 2.5, y + 0.5, stap - 5, 24);
+      tekst((klaar ? '✓ ' : '') + label, px + stap / 2, y + 18, klaar ? '#8affbb' : '#f1efff', 16);
+    });
+  }
+
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
     M.achtergrond(g, W, H, S.t, '#0a0820', '#03020a', '#b38cff');
     M.gloed(g, AX, AY, 260, '#6b4dff', 0.25);
+    const modern = !M.isRetro();
+    if (modern) {
+      // Rustig vlak achter de energiewaarden; de banden zijn nog exact op energieschaal.
+      g.fillStyle = '#0d1226'; g.fillRect(25, 59, 312, 452);
+      g.strokeStyle = '#41496f'; g.lineWidth = 1; g.strokeRect(25.5, 59.5, 311, 451);
+    }
     // spectrumbalk met de doellijnen
     const sx = 500, sw = 390, sy = 54;
     for (let k = 0; k < sw; k++) { g.fillStyle = kleur(380 + k / sw * 370); g.globalAlpha = M.isRetro() ? 0.8 : 0.4; g.fillRect(sx + k, sy, 1, 26); }
@@ -142,15 +162,22 @@
       const y = nm < 380 || nm > 750 ? sy - 14 - (k % 2) * 14 : sy;
       g.fillStyle = klaar ? kleur(nm) : 'rgba(255,255,255,.25)'; g.fillRect(x - 2, y, 4, nm < 380 || nm > 750 ? 10 : 26);
       if (klaar) M.gloed(g, x, y + 13, 22, kleur(nm), 0.8);
-      tekst(`${a}→${b}${klaar ? ' ✓' : ''}`, x, sy + 64 + (k % 2) * 16, klaar ? '#5dff8f' : '#b9c3dd', 12);
+      if (!modern) tekst(`${a}→${b}${klaar ? ' ✓' : ''}`, x, sy + 64 + (k % 2) * 16, klaar ? '#5dff8f' : '#b9c3dd', 12);
     });
-    else tekst(`Doel: spring ${S.L.doel.keer}× naar n = ${S.L.doel.n} of hoger (${S.gedaan.size}/${S.L.doel.keer})`, sx + sw / 2, sy + 19, '#ffe14d', 15);
+    else if (!modern) tekst(`Doel: spring ${S.L.doel.keer}× naar n = ${S.L.doel.n} of hoger (${S.gedaan.size}/${S.L.doel.keer})`, sx + sw / 2, sy + 19, '#ffe14d', 15);
+    if (modern) {
+      tekst(S.L.doel.soort === 'hoog' ? 'SPRONGEN' : 'DOELLIJNEN', sx - 48, 114, '#d7daf1', 13);
+      doelchips(sx, 97, sw);
+    }
     // energiediagram
     g.textAlign = 'left';
     for (let n = 1; n <= NMAX; n++) {
       const y = niveauY(n);
       const pad = new Path2D(); pad.moveTo(40, y); pad.lineTo(190, y);
-      if (n === S.n) M.neon(g, pad, '#ffe14d', 3); else { g.strokeStyle = '#6f7a92'; g.lineWidth = 1.5; g.stroke(pad); }
+      if (n === S.n) M.neon(g, pad, '#ffe14d', 3);
+      else if (modern && S.L.doel.soort === 'hoog' && n >= S.L.doel.n) {
+        g.setLineDash([6, 4]); g.strokeStyle = '#91b5fe'; g.lineWidth = 1.8; g.stroke(pad); g.setLineDash([]);
+      } else { g.strokeStyle = '#6f7a92'; g.lineWidth = 1.5; g.stroke(pad); }
       g.font = '700 13px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = n === S.n ? '#ffe14d' : '#b9c3dd';
       const ly = n === 4 ? y + 9 : n === 5 ? y + 1 : n === 6 ? y - 8 : y + 4;
       if (ly !== y + 4) { g.strokeStyle = 'rgba(185,195,221,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(190, y); g.lineTo(196, ly - 4); g.stroke(); }
@@ -171,15 +198,27 @@
     g.globalAlpha = 1;
     M.gloed(g, ex, ey, 30, '#3ee8ff', 0.8); M.bol(g, ex, ey, 7, '#3ee8ff');
     // vangcirkel
-    g.strokeStyle = 'rgba(255,225,77,.35)'; g.setLineDash([6, 6]); g.beginPath(); g.arc(AX, AY, 70, 0, 7); g.stroke(); g.setLineDash([]);
+    if (modern) {
+      const bijAtoom = S.fotonen.some(p => Math.abs(p.x - AX) < 70);
+      g.strokeStyle = bijAtoom ? '#ffeb87' : '#a79657'; g.lineWidth = bijAtoom ? 3 : 1.5;
+      g.setLineDash(bijAtoom ? [] : [7, 5]); g.beginPath(); g.arc(AX, AY, 70, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+      if (bijAtoom) tekst('VANGVENSTER', AX, AY + 91, '#ffeb87', 15);
+    } else {
+      g.strokeStyle = 'rgba(255,225,77,.35)'; g.setLineDash([6, 6]); g.beginPath(); g.arc(AX, AY, 70, 0, 7); g.stroke(); g.setLineDash([]);
+    }
     // inkomende fotonen (golfpakketjes)
     for (const f of S.fotonen) {
       const nm = lambda(f.e), kl = kleur(nm);
-      M.gloed(g, f.x, f.y, 40, kl, 0.45);
+      M.gloed(g, f.x, f.y, 40, kl, modern ? 0.22 : 0.45);
+      if (modern) {
+        g.fillStyle = '#12162b';
+        g.fillRect(f.x - 39, f.y - 42, 78, 26);
+        g.strokeStyle = kl; g.lineWidth = 1.5; g.strokeRect(f.x - 38.5, f.y - 41.5, 77, 25);
+      }
       g.strokeStyle = kl; g.lineWidth = 3; g.beginPath();
       for (let k = -30; k <= 30; k += 2) { const y = f.y + Math.sin(k * 0.45 + f.fase + S.t * 8) * 10 * Math.exp(-(k * k) / 400); k === -30 ? g.moveTo(f.x + k, y) : g.lineTo(f.x + k, y); }
       g.stroke();
-      tekst(komma(f.e, 2) + ' eV', f.x, f.y - 22, nm >= 380 && nm < 480 ? '#a9b6ff' : kl, 15);   // donkerblauw is slecht leesbaar op zwart
+      tekst(komma(f.e, 2) + ' eV', f.x, f.y - 22, modern ? '#f5f0ff' : nm >= 380 && nm < 480 ? '#a9b6ff' : kl, 15);   // donkerblauw is slecht leesbaar op zwart
       if (soortLicht(nm) !== 'zichtbaar') tekst(soortLicht(nm), f.x, f.y + 30, kl, 12);
     }
     // uitgezonden fotonen
@@ -194,7 +233,7 @@
     g.fillStyle = '#ff6b9a'; g.fillText('♥ ' + S.levens, 480, 26);
     { // welke fotonen passen nu? (energieverschil naar elk hoger niveau)
       const past = []; for (let k = S.n + 1; k <= NMAX; k++) past.push(`n=${k}: ${komma(dE(S.n, k), 2)}`);
-      if (past.length) tekst('Past nu (eV) → ' + past.slice(0, 4).join(' · '), 700, 128, '#5dff8f', 14);
+      if (past.length) tekst('Past nu (eV) → ' + past.slice(0, 4).join(' · '), 700, modern ? 142 : 128, '#5dff8f', 14);
     }
     if (S.n > 1) { g.fillStyle = '#ff9b3d'; g.textAlign = 'right'; g.fillText('AANGESLAGEN ' + Math.ceil(S.verval) + ' s', W - 12, 26); }
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); tekst(t.tekst, Math.min(W - 230, Math.max(520, t.x + 160)), t.y, t.kleur, 16); }

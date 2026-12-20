@@ -52,7 +52,39 @@
     return steen({ soort: 'element', e, naam: e.naam, x: VX + (gr - 1) * BW + 1, y: VY + (p - 1) * BH + 1, w: BW - 2, h: BH - 2, hp,
       kleur: SOORT[e.soort].kleur, bonus: e.soort === 'edelgas' && hp > 1 ? 100 : 0 });
   }
+  // Modern: the group colour is an edge accent, never the text background.
+  function tekenElementModern(st, dim) {
+    const { x, y, w, h, e } = st, kl = SOORT[e.soort].kleur, pantser = st.max > 1;
+    g.save();
+    g.globalAlpha = dim ? 0.4 : 1;
+    g.beginPath();
+    g.moveTo(x + 4, y + 1); g.lineTo(x + w - 4, y + 1); g.lineTo(x + w - 1, y + 4);
+    g.lineTo(x + w - 1, y + h - 4); g.lineTo(x + w - 4, y + h - 1);
+    g.lineTo(x + 4, y + h - 1); g.lineTo(x + 1, y + h - 4); g.lineTo(x + 1, y + 4); g.closePath();
+    g.fillStyle = st.flits > 0 ? '#3d3150' : tint(kl, -0.78); g.fill();
+    g.strokeStyle = kl; g.lineWidth = pantser ? 2 : 1.25; g.stroke();
+    if (pantser) {
+      // A second rail marks a reinforced tile. Pips count remaining hits; neither depends on colour.
+      g.fillStyle = kl; g.fillRect(x + 7, y + h - 5, w - 14, 1.5);
+      g.lineWidth = 0.85;
+      for (let k = 0; k < st.max; k++) {
+        const px = x + w - 7 - k * 5;
+        if (k < st.hp) { g.fillStyle = '#fff6ff'; g.fillRect(px, y + 4, 3.3, 3.3); }
+        else { g.strokeStyle = kl; g.strokeRect(px, y + 4, 3.3, 3.3); }
+      }
+      if (st.hp < st.max) {
+        g.strokeStyle = kl; g.lineWidth = 1.25;
+        g.beginPath(); g.moveTo(x + w - 4, y + h - 7); g.lineTo(x + w - 9, y + h - 12);
+        g.lineTo(x + w - 6, y + h - 16); g.stroke();
+      }
+    }
+    g.fillStyle = '#fffaff'; g.font = '700 18px ' + LETTER;
+    g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(e.sym, x + w / 2, y + h / 2 + 2.5);
+    g.fillStyle = '#eee8fa'; g.font = '700 10px ' + LETTER; g.textAlign = 'left'; g.fillText(e.z, x + 5, y + 8);
+    g.restore();
+  }
   function tekenElement(st, dim) {
+    if (!M.isRetro()) { tekenElementModern(st, dim); return; }
     const so = SOORT[st.e.soort];
     let kl = so.kleur;
     if (st.max > 1 && st.hp < st.max) kl = tint(kl, -0.25 * (st.max - st.hp));
