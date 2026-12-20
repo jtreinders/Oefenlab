@@ -3,11 +3,13 @@ import { LENGTH, STAGES, LAUNCH_END, CERVIX, UTERUS, JUNCTION, LANDMARKS, POWERS
 
 const $=id=>document.getElementById(id);
 const canvas=$('baan'), start=$('actie'), again=$('nieuw');
+const voorlichting=window.GR;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let renderer, scene, camera, figures, banners, crates, rings, hazards, white, ribs, flow, egg, wall;
-let state=makeRace(), mode='menu', last=0, msgUntil=0, timer=0, retryAt=0, pendingBoost=false, pendingPower=false;
+let renderer, scene, camera, exitScene, figures, banners, crates, rings, hazards, white, ribs, flow, egg, wall;
+let state=makeRace(), mode='menu', last=0, msgUntil=0, timer=0, retryAt=0, blockedFor=0, pendingBoost=false, pendingPower=false;
 const held=new Set(), touch=new Set();
 const targetCam=new T.Vector3(), aim=new T.Vector3(), eye=new T.Vector3();
+const darkFog=new T.Color(0x291733), warmFog=new T.Color(0x5d3046), darkSky=new T.Color(0x21112e), warmSky=new T.Color(0x78495d);
 const mat=(color,emissive=0x000000,emissiveIntensity=0,roughness=.54)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity,roughness});
 const signal=(hex,opacity=1)=>new T.MeshBasicMaterial({color:hex,opacity,transparent:opacity<1});
 function mesh(geometry,material,x,y,z,parent=scene){
@@ -86,12 +88,14 @@ function buildTrack(){
     const palette=part
       ? [[0x492c56,0x74365a],[0x6a284d,0xbc597b],[0xd383c7,0xffafdb]]
       : [[0x252c48,0x4d5578],[0x3e334f,0x796180],[0x78b5c3,0xbae9eb]];
-    const strokes=part?[[start-28,JUNCTION,0],[JUNCTION,end+18,-1],[JUNCTION,end+18,1]]:[[start-28,end+20,0]];
+    const strokes=part?[[start-28,LAUNCH_END,0],[LAUNCH_END,JUNCTION,0],[JUNCTION,end+18,-1],[JUNCTION,end+18,1]]:[[start-28,end+20,0]];
     for(const [a,b,branch] of strokes){
-      ribbon(a,b,-HALF_WIDTH,HALF_WIDTH,branch===1?.018:0,palette[0],false,branch);
-      ribbon(a,b,-17.4,-12.9,-.08,palette[1],false,branch);
-      ribbon(a,b,12.9,17.4,-.08,palette[1],false,branch);
-      for(const x of [-13.28,13.13])ribbon(a,b,x,x+.15,.04,palette[2],true,branch);
+      const colors=part&&b<=LAUNCH_END?[[0x272751,0x353a70],[0x3f265a,0x735893],[0x78ede9,0xc0fff0]]
+        :part&&a===LAUNCH_END?[[0x6a3449,0xa45b5d],[0x7d394e,0xd99078],[0xffb995,0xffe6bc]]:palette;
+      ribbon(a,b,-HALF_WIDTH,HALF_WIDTH,branch===1?.018:0,colors[0],false,branch);
+      ribbon(a,b,-17.4,-12.9,-.08,colors[1],false,branch);
+      ribbon(a,b,12.9,17.4,-.08,colors[1],false,branch);
+      for(const x of [-13.28,13.13])ribbon(a,b,x,x+.15,.04,colors[2],true,branch);
       for(const x of [-4.78,4.59])ribbon(a,b,x,x+.12,.02,[0x685487,0x84699c],true,branch);
     }
   });
@@ -210,13 +214,27 @@ function buildLandmarks(){
     loop(s+.34,0,2.0,16.3,10.05,.10,railOuter);
   }
   for(const sign of [-1,1])ribbon(STAGES[1].start-2,LAUNCH_END+1,sign*8.6,sign*8.6+.47,.08,[0x45ebd8,0xb5fff1],true);
-  const wx=toWorld(LAUNCH_END,0,4.2);
+  // The cervix is deliberately visible through the translucent condom membrane.
+  const entrance=toWorld(CERVIX,0,4.6);
+  const oral=new T.Group();scene.add(oral);oral.position.copy(entrance);
+  const collar=mesh(new T.TorusGeometry(8.15,1.35,16,56),mat(0xe47692,0xb44962,.58),0,0,0,oral);
+  collar.scale.set(1,.79,1);
+  const collarLip=mesh(new T.TorusGeometry(7.7,.29,10,48),signal(0xffc6b5,.78),0,0,.91,oral);
+  collarLip.scale.set(1,.79,1);
+  const name=labelMap(1024,180,c=>{
+    c.fillStyle='#321529';c.fillRect(0,0,1024,180);
+    c.strokeStyle='#ffddb7';c.lineWidth=10;c.strokeRect(6,6,1012,168);
+    c.fillStyle='#ffedd9';c.font='800 79px system-ui';c.textAlign='center';c.fillText('BAARMOEDERMOND',512,116);
+  });
+  mesh(new T.PlaneGeometry(25,4.4),name,0,10.8,0,oral);
+
+  const wx=toWorld(LAUNCH_END+.8,0,8.1);
   wall=new T.Group();wall.position.copy(wx);scene.add(wall);
-  const barrier=signal(0xffcf9a,.54);
-  barrier.side=T.DoubleSide;
-  mesh(new T.CircleGeometry(14,48),barrier,0,0,.03,wall).scale.set(1,.69,1);
-  mesh(new T.TorusGeometry(14,.29,10,52),signal(0xffefc6),0,0,.07,wall).scale.set(1,.69,1);
-  for(let x=-10;x<=10;x+=2.5)mesh(new T.BoxGeometry(.17,13, .1),signal(0xffe4ad,.70),x,0,.1,wall).rotation.z=-.42;
+  const barrier=signal(0xffdfd1,.24);barrier.side=T.DoubleSide;barrier.depthWrite=false;
+  const film=mesh(new T.SphereGeometry(1,48,20,0,Math.PI*2,0,Math.PI*.5),barrier,0,0,0,wall);
+  film.rotation.x=-Math.PI*.5;film.scale.set(23,2.4,11.1);film.renderOrder=5;
+  const edge=mesh(new T.TorusGeometry(23,.28,10,64),signal(0xffe6cc,.77),0,0,.03,wall);
+  edge.scale.set(1,.485,1);
   wall.visible=false;
   const end=STAGES[0].end;
   const p=toWorld(end,0,0);
@@ -227,6 +245,39 @@ function labelMap(w,h,paint){
   const c=document.createElement('canvas');c.width=w;c.height=h;
   paint(c.getContext('2d'));const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;
   return new T.MeshBasicMaterial({map:texture,transparent:true,side:T.DoubleSide});
+}
+function buildExit(){
+  // Vertical cross sections enclose the last part of the urethra.
+  // The mesh physically ends at LAUNCH_END; beyond it the camera looks into open space.
+  const pos=[],rgb=[],idx=[],rows=59,cols=32,first=STAGES[1].start+178;
+  const cool=new T.Color(0x3e245e), light=new T.Color(0xb77eaa), color=new T.Color();
+  for(let i=0;i<=rows;i++){
+    const u=i/rows,s=first+(LAUNCH_END-first)*u;
+    const rx=19+5*Math.pow(u,6), ry=14.75+2.7*Math.pow(u,6);
+    for(let j=0;j<=cols;j++){
+      const a=Math.PI*j/cols;
+      pos.push(...toWorld(s,rx*Math.cos(a),1.6+ry*Math.sin(a)).toArray());
+      color.copy(cool).lerp(light,.12+.53*Math.pow(u,4)+.065*Math.cos(a*18+s*.16));
+      rgb.push(color.r,color.g,color.b);
+      const n=i*(cols+1)+j;
+      if(i<rows&&j<cols)idx.push(n,n+cols+1,n+1,n+1,n+cols+1,n+cols+2);
+    }
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  geo.setIndex(idx);geo.computeVertexNormals();
+  exitScene=new T.Group();scene.add(exitScene);
+  mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72}),0,0,0,exitScene);
+  const lip=Array.from({length:37},(_,i)=>{const a=i/36*Math.PI*2;return toWorld(LAUNCH_END,24*Math.cos(a),1.6+17.45*Math.sin(a));});
+  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(lip),60,.97,9,true),mat(0xdd8caa,0x9a4156,.36),0,0,0,exitScene);
+  const sign=labelMap(1024,180,c=>{
+    c.fillStyle='#321529';c.fillRect(0,0,1024,180);
+    c.strokeStyle='#ffddb7';c.lineWidth=12;c.strokeRect(7,7,1010,166);
+    c.fillStyle='#ffddb7';c.font='800 79px system-ui';c.textAlign='center';c.fillText('UITGANG URINEBUIS',512,116);
+  });
+  const point=toWorld(LAUNCH_END-2,0,13.2);
+  mesh(new T.PlaneGeometry(25,4.4),sign,point.x,point.y,point.z,exitScene);
 }
 function makeArcadeSigns(){
   const glint=signal(0xffdf8f,.52), post=mat(0x474169,0x614d8b,.18,.52);
@@ -339,7 +390,7 @@ function sceneInit(){
   renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});
   renderer.setClearColor(0x21112e);
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-  buildTrack();buildWorld();buildLandmarks();makeCourseItems();makeArcadeSigns();
+  buildTrack();buildWorld();buildLandmarks();makeCourseItems();makeArcadeSigns();buildExit();
   const palette=[0xf59ac8,0xc8adff,0xffbf94,0x96a6ff,0xf5c1e7,0xffc971];
   figures=[makeSwimmer(0x8effe9,0),...Array.from({length:RIVALS.hard},(_,i)=>makeSwimmer(palette[i%palette.length],i+1))];
 }
@@ -351,16 +402,22 @@ function resize(){
   camera.updateProjectionMatrix();
 }
 function render(dt){
-  const t=state.time,s=state.s,x=state.x, portrait=camera.aspect<1.1;
+  const blocked=mode==='blocked';
+  const t=state.time+(blocked&&!motion.matches?blockedFor*.25:0),s=state.s,x=state.x, portrait=camera.aspect<1.1;
   const turning=state.direction<0?Math.min(1,Math.max(0,(state.turnS-s)/44)):0;
   const angle=Math.PI*turning, branch=state.branch, heading=Math.cos(angle), cross=Math.sin(angle);
   const launching=state.stage===1&&s<LAUNCH_END;
-  drawSwimmer(figures[0],s,x,t,state.vx,branch,angle);
+  const leaving=blocked?.9:state.stage===1&&!state.condom?T.MathUtils.smoothstep(s,LAUNCH_END-8,LAUNCH_END+26):0;
+  const warm=leaving*(1-.83*T.MathUtils.smoothstep(s,CERVIX,CERVIX+85));
+  scene.background.copy(darkSky).lerp(warmSky,warm);
+  scene.fog.color.copy(darkFog).lerp(warmFog,warm);
+  exitScene.visible=state.stage===1&&s<LAUNCH_END+45;
+  drawSwimmer(figures[0],blocked?s-1.6:s,x,t,state.vx,branch,angle);
   for(let i=0;i<figures.length-1;i++){
     const f=figures[i+1], r=state.rivals[i];
     f.group.visible=Boolean(r&&r.finishAt===Infinity&&r.s>s-42&&r.s<s+145&&(!branch||r.branch===branch||r.s<JUNCTION+150));
-    if(f.group.visible)drawSwimmer(f,r.s,rivalLane(r,t),t+i*.24,0,r.branch,r.dir<0?Math.PI:0,
-      r.level*(launching?1:state.stage&&s<LAUNCH_END+90?.55:.22));
+    if(f.group.visible)drawSwimmer(f,blocked?Math.min(r.s,s-2.7-(i%6)*.52):r.s,rivalLane(r,t),t+i*.24,0,r.branch,r.dir<0?Math.PI:0,
+      r.level*(launching||blocked?1:state.stage&&s<LAUNCH_END+90?.55:.22));
   }
   const near=(p,r)=>state.direction<0?p<s+32&&p>s-r:p>s-25&&p<s+r;
   banners.forEach(({s:p,g})=>{g.visible=state.stage===0&&near(p,160);});
@@ -383,13 +440,13 @@ function render(dt){
   if(egg.visible)egg.position.copy(toWorld(LENGTH+11,0,11.2,branch));
   wall.visible=state.condom&&state.stage===1&&s<LAUNCH_END+1;
   const lead=portrait?19:24, chase=portrait?15.6:12.9;
-  const cam=toWorld(s-heading*chase,x*.68-cross*chase,portrait?7.4:5.7,branch);
-  const look=toWorld(s+heading*lead,x*.36+cross*lead,portrait?3.9:3.2,branch);
+  const cam=blocked?toWorld(s-25,0,portrait?8.7:7.6):toWorld(s-heading*chase,x*.68-cross*chase,portrait?7.4:5.7,branch);
+  const look=blocked?toWorld(CERVIX,0,5.7):toWorld(s+heading*lead,x*.36+cross*lead,portrait?3.9:3.2,branch);
   if(dt<=0){eye.copy(cam);aim.copy(look);}
   else{eye.lerp(cam,1-Math.exp(-dt*7));aim.lerp(look,1-Math.exp(-dt*8));}
   camera.position.copy(eye);
   targetCam.copy(aim);camera.lookAt(targetCam);
-  if(!motion.matches)camera.rotateZ(-.29*bank(s));
+  if(!motion.matches&&!blocked)camera.rotateZ(-.29*bank(s));
   const fov=(portrait?63:58)+(!motion.matches&&(state.burst>0||launching)?5:0);
   if(Math.abs(camera.fov-fov)>.02){camera.fov=T.MathUtils.lerp(camera.fov,fov,.16);camera.updateProjectionMatrix();}
   flow.visible=!motion.matches||mode!=='run';
@@ -397,7 +454,8 @@ function render(dt){
 }
 function showMenu(heading,description,label,button,canRetry=false){
   $('kop').textContent=heading;$('tekst').textContent=description;$('label').textContent=label;
-  $('keuze-condoom').hidden=true;$('moeilijkheid').hidden=true;$('routekeuze').hidden=true;
+  $('keuze-condoom').hidden=true;$('moeilijkheid').hidden=true;$('soa-keuze').hidden=true;$('routekeuze').hidden=true;
+  $('soa-uitslag').hidden=true;$('soa-uitslag').open=false;
   start.textContent=button;start.hidden=false;start.disabled=false;
   $('kaart').hidden=false;again.hidden=!canRetry;
 }
@@ -412,14 +470,15 @@ function resume(){
 function clearInputs(){held.clear();touch.clear();pendingBoost=false;pendingPower=false;state.boosted=false;state.usedPower=false;}
 function begin(){
   clearInputs();state=makeRace(0,0,undefined,false,document.querySelector('[name="niveau"]:checked').value);msgUntil=0;timer=0;retryAt=0;$('melding').textContent='';
-  state.quiet=motion.matches;
+  state.quiet=motion.matches;state.soa=$('soa-aan').checked;
   resume();readout();render(0);
 }
 function nextPart(){
   const withCondom=document.querySelector('[name="condoom"]:checked').value==='ja';
   const second=passCheckpoint(state,withCondom);
   if(second===state)return;
-  clearInputs();state=second;msgUntil=0;timer=0;retryAt=0;
+  const soa=state.soa;
+  clearInputs();state=second;state.soa=soa;msgUntil=0;timer=0;retryAt=0;
   state.quiet=motion.matches;
   $('melding').textContent='';
   resume();readout();render(0);
@@ -472,6 +531,37 @@ function readout(){
   $('power').disabled=!next||(state.stage===1&&state.s<LAUNCH_END);
   $('power').setAttribute('aria-label',powerName+' gebruiken, '+powerCount+' beschikbaar (Q)');
 }
+function showSoa(){
+  if(!state.soa||!voorlichting)return;
+  const box=$('soa-tekst');box.replaceChildren();
+  const chance=state.condom?false:Math.random()<voorlichting.soaKans;
+  const infection=chance?voorlichting.soas[Math.floor(Math.random()*voorlichting.soas.length)]:null;
+  const add=(text,bold)=>{
+    const p=document.createElement('p');
+    if(bold){const strong=document.createElement('strong');strong.textContent=bold+' ';p.append(strong);}
+    p.append(text);box.append(p);
+  };
+  if(state.condom){
+    $('soa-kop').textContent='Soa: geen in deze spelronde';
+    add(voorlichting.soaVeiligKlein);
+  }else if(infection){
+    $('soa-kop').textContent='Soa in deze spelronde: '+infection.naam;
+    add(infection.wat,'Wat is het?');add(infection.klachten,'Klachten:');
+  }else{
+    $('soa-kop').textContent='Soa: deze ronde niet';
+    add('Geen soa in deze spelronde. Dat betekent niet dat seks zonder condoom veilig is.');
+  }
+  add('Deze speluitkomst staat los van winnen of verliezen. De spelkans is geen medisch risico in het echt.');
+  const info=document.createElement('p'), link=document.createElement('a');
+  link.href='https://sense.info/nl/soas/soa-test';link.textContent='Bij Sense lees je wanneer je kunt testen';
+  info.append('Veel soa’s geven geen klachten. ',link,'.');box.append(info);
+  $('soa-uitslag').hidden=false;
+}
+function showBarrier(){
+  mode='blocked';blockedFor=0;clearInputs();$('bediening').hidden=true;
+  $('hud').hidden=true;$('plekuitleg').hidden=true;$('routekaart').setAttribute('hidden','');
+  $('zone').textContent='ZAADLOZING';$('melding').textContent='';msgUntil=0;
+}
 function end(){
   readout();retryAt=performance.now()+300;clearInputs();$('bediening').hidden=true;
   $('melding').textContent='';
@@ -486,12 +576,15 @@ function end(){
     return;
   }else if(state.finishReason==='condom'){
     mode='finish';
-    showMenu('Tegengehouden door het condoom','In deze spelronde houdt een condoom het sperma tegen aan het einde van de boosttunnel, dus vóór de baarmoedermond. In het echt is bescherming niet 100%.','EINDE // DEEL 2 VAN 2','Opnieuw racen');
+    const condoom=voorlichting?.methoden.condoom;
+    showMenu('Geen bevruchting',condoom?condoom.afloop+' '+condoom.uitleg+' In het echt is bescherming niet 100%.':'Het condoom vangt de zaadcellen op. In deze race bereikt geen zaadcel de eicel.','EINDE // DEEL 2 VAN 2','Opnieuw racen');
   }else{
     mode='finish';
-    showMenu('Eicel bereikt',`Totale racetijd: ${clock(state.elapsed+state.time)}. Aankomen bij de eicel is nog geen bevruchting.`,'FINISH // DEEL 2 VAN 2','Opnieuw racen');
+    const tekst=state.finishRank===1?'Je bereikte de eicel als eerste.':'Een andere zaadcel was je voor. Je eindigde als nummer '+state.finishRank+'.';
+    showMenu(state.finishRank===1?'Gewonnen!':'Net niet…',`${tekst} Totale tijd: ${clock(state.elapsed+state.time)}. Aankomen bij de eicel is nog geen bevruchting.`,'FINISH // DEEL 2 VAN 2','Opnieuw racen');
   }
-  $('moeilijkheid').hidden=false;
+  showSoa();
+  $('moeilijkheid').hidden=false;$('soa-keuze').hidden=false;$('soa-label').textContent='Volgende ronde: kans op soa';
   start.focus();
 }
 function stopAtLandmark(){
@@ -508,7 +601,7 @@ function takeBranch(branch){
 }
 function frame(now){
   if(mode==='failed')return;
-  const dt=last?Math.min((now-last)/1000,.09):0;last=now;
+  const realDt=last?(now-last)/1000:0, dt=Math.min(realDt,.09);last=now;
   if(mode==='run'){
     const left=held.has('ArrowLeft')||held.has('a')||touch.has('links');
     const right=held.has('ArrowRight')||held.has('d')||touch.has('rechts');
@@ -523,8 +616,11 @@ function frame(now){
     else if(msgUntil&&state.time>msgUntil){$('melding').textContent='';msgUntil=0;}
     timer+=dt;if(timer>.09){readout();timer=0;}
     render(dt);
-    if(state.finished)end();
+    if(state.finished){if(state.finishReason==='condom')showBarrier();else end();}
     else if(state.stop)stopAtLandmark();
+  }else if(mode==='blocked'&&!document.hidden){
+    blockedFor+=realDt;render(dt);
+    if(blockedFor>=3.2)end();
   }
   requestAnimationFrame(frame);
 }
@@ -563,7 +659,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>held.delete(e.key));
 addEventListener('blur',()=>{if(mode==='run')pause();else clearInputs();});
 motion.addEventListener('change',()=>{state.quiet=motion.matches;if(renderer&&mode!=='failed')render(0);});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')pause();});
+document.addEventListener('visibilitychange',()=>{if(mode==='blocked')last=0;else if(document.hidden&&mode==='run')pause();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();});
 try{
   sceneInit();new ResizeObserver(()=>{if(mode!=='failed'){resize();render(0);}}).observe(canvas);
