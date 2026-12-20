@@ -10195,5 +10195,26 @@
       "wiskunde/complexe-getallen.html",
       "wiskunde/poolvorm-euler.html"
     ]
+  },
+  {
+    "id": "simmier-bij-biologie",
+    "publicatiedatum": null,
+    "titel": "Leid je eigen mierenkolonie in Simmier",
+    "omschrijving": "Verzamel voedsel, graaf gangen en sticht nieuwe kolonies in huis en tuin. Met Snelle start heb je meteen een paar kolonies.",
+    "vak": "biologie",
+    "lab": "biologie/simmier/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1927
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/simmier/index.html",
+      "img/simmier.jpg",
+      "onderdelen.js"
+    ]
   }
 ]

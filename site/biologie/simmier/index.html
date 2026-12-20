@@ -15,6 +15,9 @@ body{background:#2b2015!important;color:var(--inkt);font:15px/1.4 "Atkinson Hype
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#1d160e;color:#f3e7cc;border-bottom:3px solid #7a5a12}
 header h1{margin:0 8px 0 0;font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.02em}
 header h1 span{color:var(--geel)}
+body > .over-onderdeel{max-width:none!important;margin:0!important;color:#f3e7cc!important;background:#1d160e}
+body > .over-onderdeel summary{padding:3px 0!important}
+body > .over-onderdeel a{color:#ffd21f}
 #terugNaarHal{color:#f3e7cc;white-space:nowrap}
 .via-speelhal > a[aria-label="Terug naar Biologie"]{display:none}
 .groep{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
@@ -302,6 +305,9 @@ html.spelvullend body{position:fixed;inset:0;overflow:auto}
   <h3>Mieren in Nederland</h3>
   <p>In Nederland leven ruim 60 soorten mieren. De bekendste in tuinen is de <b>wegmier</b> (zwart-bruin). De <b>rode bosmier</b> bouwt grote hopen van naalden in het bos.</p>
  </div>
+ <p style="margin-top:12px"><button class="sluit">Sluiten</button></p>
+</dialog>
+
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
@@ -311,8 +317,6 @@ html.spelvullend body{position:fixed;inset:0;overflow:auto}
 <ul><li><a href="../../biologie/ecosysteemlab.html">Ecosystemen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
- <p style="margin-top:12px"><button class="sluit">Sluiten</button></p>
-</dialog>
 <script>
 /* Spelkaarten, eigen kaartlagen; coördinaten genormaliseerd op een veld. */
 const GEBIEDEN = [
