@@ -13,7 +13,13 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'scheidingsfabriek_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false, vragen: false }, SH.lees(OPSLAG, {}));
+  /* Scheidingsdoel bij mengsels met meer dan één goede machine: wat wil je overhouden? Elke machine die dat doel haalt is goed. */
+  const DOEL = {
+    zoutwater: [{ naam: 'het zout', m: ['indamp', 'destil'] }, { naam: 'zuiver water', m: ['destil'] }],
+    suikerwater: [{ naam: 'de suiker', m: ['indamp', 'destil'] }, { naam: 'zuiver water', m: ['destil'] }],
+    zeewater: [{ naam: 'het zout', m: ['indamp', 'destil'] }, { naam: 'drinkwater', m: ['destil'] }]
+  };
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const FONT = '"Atkinson Hyperlegible", sans-serif';
   const test = /test/.test(location.hash);
@@ -32,10 +38,13 @@
       machines: L.machines.map((id, k) => ({ id, x: 12 + k * (mw + gap), w: mw, anim: 0, prod: null, kl: null, goed: true, toon: 0, gloei: 0 })) };
     info(L.naam, L.uitleg, `Kies een fles met ← → of tik erop. Stuur hem met 1–${n} of tik op een machine.`);
   }
-  const bandSnelheid = () => S.L.band * (vg.rustig ? 0.55 : 1);
+  // de eerste twee flessen gaan langzaam: dan kun je rustig kijken. Daarna het gewone tempo.
+  const bandSnelheid = () => S.L.band * (vg.rustig ? 0.55 : 1) * (S.goed + S.fout + S.gevallen < 2 ? 0.6 : 1);
 
   function spawn(id, stap2) {
     const f = { id, x: -40, st: 'band', ph: Math.random() * 100, stap2: !!stap2, t: 0 };
+    const opties = (DOEL[id] || []).map(d => ({ naam: d.naam, m: d.m.filter(x => S.L.machines.includes(x)) })).filter(d => d.m.length);
+    if (opties.length) f.doel = opties[(Math.random() * opties.length) | 0];
     S.flessen.push(f);
     if (stap2) { zweef('↺ ' + MENGSELS[id].naam, 90, BAND_Y - 120, '#5dff8f', 16); deel.knal(20, BAND_Y - 30, '#5dff8f', 14, 120, 0.6, 2.5); }
     return f;
@@ -71,13 +80,13 @@
     S.sel = null; kiesVoorste();
   }
   function verwerk(f) {
-    const m = S.machines[f.mi], mach = MACHINES[m.id], Mg = MENGSELS[f.id], r = Mg.routes[m.id];
+    const m = S.machines[f.mi], mach = MACHINES[m.id], Mg = MENGSELS[f.id], doelMis = f.doel && Mg.routes[m.id] && !f.doel.m.includes(m.id), r = doelMis ? null : Mg.routes[m.id];
     f.st = 'weg';
     m.anim = 1.8; m.toon = 5; m.gloei = 1;
     if (r) {
       S.goed++; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo);
       const mult = Math.min(5, 1 + Math.floor((S.combo - 1) / 3)), punten = (100 + (f.stap2 ? 50 : 0)) * mult;
-      S.score += punten;
+      S.score += punten; SH.klank(mult > 1 ? 'raak' : 'goed', mult * 3);
       m.prod = r.p; m.kl = r.kl; m.goed = true; m.mg = f.id;
       deel.knal(m.x + m.w / 2, MY + 60, mach.kleur, 26, 180, 0.8, 3);
       zweef('+' + punten + (mult > 1 ? '  x' + mult : ''), m.x + m.w / 2, MY - 10, '#ffe14d', 20);
@@ -87,13 +96,14 @@
       S.gezien.add(f.id + m.id);
       info('Zuiver! ' + Mg.naam + ' → ' + mach.naam, r.p.join(' · ') + '.', noot);
     } else {
-      S.fout++; S.combo = 0;
-      const uitleg = (Mg.fout && Mg.fout[m.id] || mach.nietVoor) + ' ' + Mg.tip;
+      S.fout++; S.combo = 0; SH.klank('fout');
+      const uitleg = doelMis ? `${mach.naam} scheidt dit wel, maar het doel was ${f.doel.naam}. Dat krijg je met ${f.doel.m.map(x => MACHINES[x].naam).join(' of ')}.`
+        : (Mg.fout && Mg.fout[m.id] || mach.nietVoor) + ' ' + Mg.tip;
       S.leer.set(f.id + '|' + m.id, { mengsel: Mg.naam, machine: mach.naam, uitleg });
-      m.prod = ['vervuild', Mg.naam]; m.kl = ['#7a6a55', '#7a6a55']; m.goed = false; m.mg = f.id;
+      m.prod = [doelMis ? 'ander doel' : 'vervuild', Mg.naam]; m.kl = ['#7a6a55', '#7a6a55']; m.goed = false; m.mg = f.id;
       schud.start(7, 0.3); deel.knal(m.x + m.w / 2, MY + 100, '#ff6b6b', 20, 160, 0.7, 3);
-      zweef('VERVUILD', m.x + m.w / 2, MY - 10, '#ff8a8a', 22);
-      info('Vervuild: ' + Mg.naam + ' → ' + mach.naam, uitleg, vg.rustig ? 'Rustige instap: de fles komt terug op de band. Probeer het nog eens.' : '');
+      zweef(doelMis ? 'NIET HET DOEL' : 'VERVUILD', m.x + m.w / 2, MY - 10, '#ff8a8a', 22);
+      info((doelMis ? 'Niet het doel: ' : 'Vervuild: ') + Mg.naam + ' → ' + mach.naam, uitleg, vg.rustig ? 'Rustige instap: de fles komt terug op de band. Probeer het nog eens.' : '');
       if (vg.rustig) S.wachtrij.unshift({ id: f.id, wacht: 0.8, stap2: f.stap2 });
       else { S.levens--; if (S.levens <= 0) return gameOver(); }
     }
@@ -127,7 +137,8 @@
         const pool = S.L.mengsels; let id;
         do { id = pool[(Math.random() * pool.length) | 0]; } while (pool.length > 1 && id === S.vorigeId);
         S.vorigeId = id; spawn(id); S.gespawned++;
-        S.klok = S.L.tussen * (vg.rustig ? 1.6 : 1) * (0.85 + Math.random() * 0.3);
+        const ritme = S.gespawned <= 2 ? 1.5 : [0.65, 0.8, 1.55][S.gespawned % 3];
+        S.klok = S.L.tussen * (vg.rustig ? 1.6 : 1) * ritme;
       }
     }
     for (const f of S.flessen) {
@@ -223,6 +234,7 @@
       g.lineWidth = 4; g.strokeStyle = 'rgba(5,4,15,.92)'; g.strokeText(t, x, y);
       g.fillStyle = sel ? '#ffe14d' : '#ecf3ff'; g.fillText(t, x, y);
     });
+    if (f.doel) { const y = yb - 98 - r.length * 17; g.font = '700 13px ' + FONT; g.lineWidth = 4; g.strokeText('doel: ' + f.doel.naam, x, y); g.fillStyle = '#5dff8f'; g.fillText('doel: ' + f.doel.naam, x, y); }
   }
 
   /* ---------- tekenen: machines ---------- */
@@ -618,7 +630,8 @@
           g.fillStyle = j ? '#9fe7ff' : '#ffe9a8'; pasTekst(wat, m.w - 12, 15, '700'); g.fillText(wat, cx, y0 + 16 + j * 34);
         });
       } else {
-        g.fillStyle = '#ff8a8a'; pasTekst('✗ VERVUILD', m.w - 12, 16, '700'); g.fillText('✗ VERVUILD', cx, y0 + 10);
+        const kop = m.prod[0] === 'ander doel' ? '✗ NIET HET DOEL' : '✗ VERVUILD';
+        g.fillStyle = '#ff8a8a'; pasTekst(kop, m.w - 12, 16, '700'); g.fillText(kop, cx, y0 + 10);
         g.fillStyle = '#ecf3ff'; pasTekst(m.prod[1], m.w - 12, 14, '700'); g.fillText(m.prod[1], cx, y0 + 32);
       }
       g.globalAlpha = 1;
@@ -689,7 +702,7 @@
     eind('LEVEL GEHAALD!', `Zuiverheid ${zv} %. Opbrengst ${opbrengst} %. ${S.gevallen} van de band gevallen. Langste reeks: ${S.maxCombo}. Score: ${S.score}.`, sterren, true);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
+    if (vg.vragen && !S.herkansing && VRAGEN.length) return stelVraag();
     S.klaar = true; eind('FABRIEK DICHT', `Te veel vervuilde producten. Zuiverheid ${zuiverheid()} %. Score: ${S.score}.`, 0, false);
   }
   function eind(titel, tekstE, sterren, gehaald) {
@@ -741,7 +754,7 @@
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
     if (naam === 'spel') c.focus();
-    else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+    else { const f = naam === 'menu' ? $('start') : naam === 'eind' ? (!$('eindRecord').hidden ? $('letters') : !$('volgende').hidden ? $('volgende') : $('opnieuw')) : $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
   function info(kop, tekstI, tip) {
     const el = $('info'); el.textContent = '';
@@ -750,7 +763,7 @@
     $('melding').textContent = kop + '. ' + tekstI + (tip ? ' ' + tip : ''); pas();
   }
   function vulMenu() {
-    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig)); $('vragen').setAttribute('aria-pressed', String(!!vg.vragen));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -759,7 +772,7 @@
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
-  function start(i) { SH.groot(); vg.level = Math.max(0, Math.min(i, vg.open - 1, LEVELS.length - 1)); bewaarVg(); nieuwLevel(vg.level); toon('spel'); }
+  function start(i) { SH.klank('start'); SH.groot(); vg.level = Math.max(0, Math.min(i, vg.open - 1, LEVELS.length - 1)); bewaarVg(); nieuwLevel(vg.level); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
@@ -770,6 +783,7 @@
       if (e.key === 'Escape') pauze();
     }
     if (e.key === 'p' || e.key === 'P') pauze();
+    if ((e.key === 'r' || e.key === 'R') && fase === 'eind' && S && e.target !== $('letters')) start(S.i);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
   function punt(e) { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
@@ -809,6 +823,8 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+  $('vragen').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+  SH.geluidKnop($('geluid'));
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
@@ -829,7 +845,8 @@
   requestAnimationFrame(lus);
   if (test) window.__SF = {
     S: () => S, fase: () => fase, zetTempo: t => { tempo = t; },
-    juist: () => { const f = S && geldigeSel(); if (!f) return -1; const r = MENGSELS[f.id].routes; return S.machines.findIndex(m => r[m.id]); },
-    fout: () => { const f = S && geldigeSel(); if (!f) return -1; const r = MENGSELS[f.id].routes; return S.machines.findIndex(m => !r[m.id]); }
+    juist: () => { const f = S && geldigeSel(); if (!f) return -1; const r = MENGSELS[f.id].routes; return S.machines.findIndex(m => r[m.id] && (!f.doel || f.doel.m.includes(m.id))); },
+    fout: () => { const f = S && geldigeSel(); if (!f) return -1; const r = MENGSELS[f.id].routes; return S.machines.findIndex(m => !r[m.id]); },
+    doelMis: () => { const f = S && geldigeSel(); if (!f || !f.doel) return -1; const r = MENGSELS[f.id].routes; return S.machines.findIndex(m => r[m.id] && !f.doel.m.includes(m.id)); }
   };
 })();
