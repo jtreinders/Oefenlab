@@ -2058,6 +2058,15 @@ window.ONDERDELEN = [
     plaatje: "img/natuurwetten-modellen.jpg",
     bestand: "natuurkunde/natuurwetten-modellen/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Impuls en botsingen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Impuls, impulsbehoud, de stoot F·Δt = Δp en elastische botsingen, met een botsingsbaan.", zoektekst: "Impuls p = m·v, impulsbehoud bij botsen en afduwen, samen verder of terugkaatsen, de stoot en het (F,t)-diagram, airbag en kreukelzone, elastische en niet-elastische botsingen, de ballistische slinger, de wieg van Newton en schuine botsingen.",
+    plaatje: "img/impuls-botsingen.jpg",
+    bestand: "natuurkunde/impuls-botsingen/index.html"
+  },
 
   /* ================= Scheikunde ================= */
   {
