@@ -10232,5 +10232,27 @@
       "nederlands/tekstenbank/index.html",
       "nederlands/tekstenbank/tekstenbank.js"
     ]
+  },
+  {
+    "id": "natuurwetten-en-modellen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Natuurwetten en modellen",
+    "omschrijving": "Oefen voor vwo met schaalwetten, grafieken rechtmaken, raaklijnen, behoudswetten en computermodellen in Coach of Excel. Met een modelbouwer en examenopgaven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1935
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/model.js",
+      "img/natuurwetten-modellen.jpg",
+      "onderdelen.js"
+    ]
   }
 ]

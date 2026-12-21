@@ -63,6 +63,7 @@ window.VAKKEN = [
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
     { id: "quantum",       naam: "Quantum en atomen", icoon: "deeltjes" },
     { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
+    { id: "modellen",      naam: "Natuurwetten en modellen", icoon: "grafiek" },
     { id: "heelal",        naam: "Heelal",        icoon: "ster" }
   ]},
   { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
@@ -2047,6 +2048,15 @@ window.ONDERDELEN = [
     tekst: "Gravitatiekracht, cirkelbewegingen, satellieten en ellipsbanen, met een baansimulator.", zoektekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "modellen",
+    titel: "Natuurwetten en modellen",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schaalwetten, grafieken rechtmaken, behoudswetten en computermodellen in Coach of Excel.", zoektekst: "Evenredigheden en schaalwetten, vergelijkingen en eenheden, grafieken rechtmaken met een coördinatentransformatie, raaklijn en afgeleide, behoudswetten, computermodellen in Coach of Excel, de modelleercyclus en atoommodellen. Vwo, met examencontexten.",
+    plaatje: "img/natuurwetten-modellen.jpg",
+    bestand: "natuurkunde/natuurwetten-modellen/index.html"
   },
 
   /* ================= Scheikunde ================= */
