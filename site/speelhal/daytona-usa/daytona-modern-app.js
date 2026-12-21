@@ -18,7 +18,7 @@ var BAAN_INFO = [
     lucht: [0x1747b8, 0xdfe9ff], mist: 0xe6eefc, zon: [-0.5, 1, 0.4], vlak: 0xe9eef8, vlakDiep: 260,
     grond: [0xcf9f63, 0x76913c, 0xbb8850], muur: [0xc47a48, 0xaa6a42, 0xd8935c, 0xb88a5f, 0x8f5a38], plafond: 0x4a3a30 },
   { naam: 'Seaside Street Galaxy', niveau: 'Expert', kleur: '#e03131', ronden: 2, kort: 1, auto: 15, start: [60, -140, 0.78, 0.62], spiegel: true, omdraai: false,
-    lucht: [0x1a3fc4, 0xd7e3ff], mist: 0xd4e2f4, zon: [0.4, 1, -0.5], vlak: 0x1d4f9a, vlakDiep: 2,
+    lucht: [0x126ac9, 0xdce9fb], mist: 0xd4e2f4, zon: [0.4, 1, -0.5], vlak: 0x1d4f9a, vlakDiep: 2,
     grond: [0x468a42, 0xb5b3aa, 0x5f9c4c], muur: [0xf4efe4, 0xeadabc, 0xa9cdee, 0xdd7f55, 0x7696b8, 0xd6d6d6], plafond: 0x5a5a60 }
 ];
 var AUTO_KLEUREN = [
@@ -254,6 +254,10 @@ function bouwBaan(nr) {
       }
     }
   }
+  // The mesh contains below-ground scenery down at -318 m. The harbor
+  // surface belongs below the lowest driveable edge, not at that hidden depth.
+  var waterGrens = nr === 2 ? Math.min(L.YL.reduce(function(a,b){return Math.min(a,b);},Infinity),
+    L.YR.reduce(function(a,b){return Math.min(a,b);},Infinity)) - 2 : minY - info.vlakDiep;
   function geo(pos, extra, naam, n) { var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute(naam, new THREE.Float32BufferAttribute(extra, n)); g.computeVertexNormals(); return g; }
   var restMesh = new THREE.Mesh(geo(restPos, restKl, 'color', 3),
     new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, flatShading: true }));
@@ -262,7 +266,7 @@ function bouwBaan(nr) {
   wegMateriaal.customProgramCacheKey=THREE.Material.prototype.customProgramCacheKey;
   wegMateriaal.needsUpdate=true;
   if(nr===1){CanyonScene.stone(THREE,restMesh);if(!SPIEGEL&&!OMDRAAI){CanyonScene.scenery(THREE,L,baanGroep);CanyonScene.shadeRoad(THREE,L,wegMateriaal);}}
-  else if(!SPIEGEL&&!OMDRAAI&&window.DaytonaExtraScenery) DaytonaExtraScenery.add(THREE,L,baanGroep,nr,{waterY:minY-info.vlakDiep});
+  else if(!SPIEGEL&&!OMDRAAI&&window.DaytonaExtraScenery) DaytonaExtraScenery.add(THREE,L,baanGroep,nr,{waterY:waterGrens});
   var wegMesh = new THREE.Mesh(geo(wegPos, wegUV, 'uv', 2), wegMateriaal);
   wegMesh.renderOrder = 1;
   baanGroep.add(wegMesh);
@@ -289,7 +293,7 @@ function bouwBaan(nr) {
 
   // grondvlak tot aan de horizon (gras, wolkenzee of zee)
   var grond = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ color: info.vlak }));
-  grond.rotation.x = -Math.PI / 2; grond.position.y = minY - info.vlakDiep; baanGroep.add(grond);
+  grond.rotation.x = -Math.PI / 2; grond.position.y = waterGrens; baanGroep.add(grond);
   var waterTijd = finishArt.terrain(THREE, grond, nr);
   // lucht
   var luchtGeo = new THREE.SphereGeometry(3000, 24, 12);
@@ -299,15 +303,7 @@ function bouwBaan(nr) {
   luchtGeo.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3));
   var lucht = new THREE.Mesh(luchtGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   lucht.renderOrder = -1; baanGroep.add(lucht);
-  // wolken
-  var wMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, fog: false });
-  for (i = 0; i < 26; i++) {
-    var w = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), wMat);
-    var hk = i / 26 * Math.PI * 2 + Math.sin(i * 7) * 0.3, af = 1500 + (i * 137 % 700);
-    w.position.set(Math.cos(hk) * af, 260 + (i * 53 % 220), Math.sin(hk) * af);
-    w.scale.set(120 + (i * 31 % 100), 22 + (i * 7 % 18), 60 + (i * 17 % 50)); w.lookAt(0, w.position.y, 0);
-    baanGroep.add(w);
-  }
+  finishArt.skylineClouds(THREE, baanGroep, nr);
   scene.fog = new THREE.Fog(info.mist, 350, 2200);
   renderer.setClearColor(info.mist);
   zon.position.set(info.zon[0] * 100, info.zon[1] * 100, info.zon[2] * 100);

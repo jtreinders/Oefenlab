@@ -263,7 +263,7 @@ function add(T,L,root,nr,settings){
    }
  }
  function dockCrane(s,side,waterY,seed){
-   const p=sample(L,s),q=chunk(s),u=side*(p.w*.5+71),atWater=waterY+.26;
+   const p=sample(L,s),q=chunk(s),u=side*(p.w*.5+35),atWater=waterY+.26;
    if(p.covered||!footprint(p,u-side*1.9,26.8,19,atWater,28))return;
    const beam=seed%2?0xd94e4c:0xedaa38, shade=0x203e53;
    box(q,p,u,0,20,19,atWater,1.14,0x829394);
@@ -326,7 +326,7 @@ function add(T,L,root,nr,settings){
      const corners=[pt(o,u+width*.48,-.114,y+.04),pt(o,u-width*.48,-.114,y+.04),
        pt(o,u-width*.48,-.114,y+height-.04),pt(o,u+width*.48,-.114,y+height-.04)];
      const x=tile%2*.5,y0=tile>1?0:.5;
-     const v=[[x+.009,y0+.018],[x+.491,y0+.018],[x+.491,y0+.482],[x+.009,y0+.482]];
+     const v=[[x+.491,y0+.018],[x+.009,y0+.018],[x+.009,y0+.482],[x+.491,y0+.482]];
      for(const i of [0,1,2,0,2,3]){p.push(...corners[i]);uv.push(...v[i]);}
    }
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));

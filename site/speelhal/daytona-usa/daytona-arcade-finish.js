@@ -70,6 +70,34 @@ function terrain(T,ground,nr){
  material.customProgramCacheKey=()=> 'daytona-water-arcade-v1';
  return time;
 }
+function skylineClouds(T,group,nr){
+ const shapes=[
+   [[61,64,43,19],[91,57,38,28],[129,43,38,35],[166,57,44,28],[198,65,41,20]],
+   [[53,66,33,16],[91,62,47,22],[133,52,48,30],[174,65,40,20],[209,67,30,15]],
+   [[54,71,36,13],[89,60,37,24],[120,44,40,32],[155,51,43,31],[192,61,44,23],[215,73,28,12]]
+ ];
+ const map=canvas(T,256,384,g=>{
+   shapes.forEach((shape,r)=>{
+     const y=r*128;g.beginPath();
+     for(const [x,cy,rx,ry] of shape){g.moveTo(x+rx,y+cy);g.ellipse(x,y+cy,rx,ry,0,0,Math.PI*2);}
+     const d=g.createLinearGradient(0,y+23,0,y+90);
+     d.addColorStop(0,'#fff9ec');d.addColorStop(.52,'#fff4e8');
+     d.addColorStop(1,nr===2?'rgba(246,219,209,.68)':'rgba(203,225,249,.63)');
+     g.fillStyle=d;g.fill();
+   });
+ });
+ const m=new T.MeshBasicMaterial({map,transparent:true,opacity:.91,depthWrite:false,fog:false,side:T.DoubleSide});
+ m.addEventListener('dispose',()=>map.dispose());
+ for(let i=0;i<11;i++){
+   const k=i%3,g=new T.PlaneGeometry(1,1),uv=g.attributes.uv;
+   for(let j=0;j<uv.count;j++)uv.setY(j,(2-k+(uv.getY(j)? .98:.02))/3);
+   const o=new T.Mesh(g,m);
+   const angle=i*Math.PI*2/11+nr*.44,len=1180+((i*57)%600),height=136+((i*153)%280);
+   o.position.set(Math.cos(angle)*len,height,Math.sin(angle)*len);o.lookAt(0,height*.44,0);
+   const size=330+i%5*60;
+   o.scale.set(size,size*.47,1);group.add(o);
+ }
+}
 function contactMaterial(T){
  const map=canvas(T,128,256,g=>{
    function shadow(x,y,rx,ry,opacity){
@@ -148,5 +176,5 @@ function effects(T,scene){
  }
  return {node,clear,frame,resize};
 }
-scope.DaytonaArcadeFinish={gantry,terrain,contactMaterial,brakes,effects};
+scope.DaytonaArcadeFinish={gantry,terrain,contactMaterial,brakes,effects,skylineClouds};
 })(globalThis);
