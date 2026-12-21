@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#130c2d"><title>2048 Turbo · Arcade</title>
+<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="spel.js"></script></head>
+<body><main>
+<header class="top"><a href="../">Speelhal</a><span>GETALLENKAST</span><button type="button" id="sound" aria-pressed="false">Geluid uit</button></header>
+<section class="game" aria-label="2048 Turbo">
+<div class="marquee"><h1>2048 <em>Turbo</em></h1><p>Schuif. Combineer. Haal 2048.</p></div>
+<div class="meters"><div><span>Score</span><strong id="score">0</strong><span id="added" aria-hidden="true"></span></div><div><span>Record</span><strong id="best">0</strong></div><button id="restart" type="button">Nieuw spel</button></div>
+<div id="field" class="field" tabindex="0" role="group" aria-label="Speelbord 2048, gebruik de pijltjestoetsen of veeg" aria-describedby="hint">
+<div class="cells" id="cells" aria-hidden="true"></div><div class="tiles" id="tiles"></div>
+<div class="overlay" id="overlay" hidden><div class="card"><h2 id="message"></h2><p id="detail"></p><button id="continue" type="button">Verder spelen</button><button id="again" type="button">Opnieuw</button></div></div>
+</div>
+<div class="arrows" aria-label="Aanraakknoppen">
+<button type="button" data-dir="left" aria-label="Schuif links">◀</button><button type="button" data-dir="up" aria-label="Schuif omhoog">▲</button><button type="button" data-dir="down" aria-label="Schuif omlaag">▼</button><button type="button" data-dir="right" aria-label="Schuif rechts">▶</button>
+</div>
+<p id="hint">Veeg over het bord of gebruik de pijltjes. Twee gelijke tegels worden één. Elke tegel kan per zet maar één keer samensmelten.</p>
+<p id="status" role="status" class="sr"></p>
+</section>
+</main></body></html>

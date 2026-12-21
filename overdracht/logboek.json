@@ -10214,6 +10214,26 @@
     "bewijsbestanden": []
   },
   {
+    "id": "tekstenbank-leerlingstart-1f",
+    "publicatiedatum": null,
+    "titel": "Begin met korte teksten op 1F",
+    "omschrijving": "De Tekstenbank opent met een korte leesselectie. Met Toon alle teksten zie je weer de hele verzameling.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1933
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
+  },
+  {
     "id": "natuurwetten-en-modellen",
     "publicatiedatum": null,
     "titel": "Nieuw: Natuurwetten en modellen",

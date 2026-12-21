@@ -20,7 +20,7 @@ const typeAt=(file)=>readFileSync(new URL(file,site)).subarray(8,12).toString();
 
 test('landgoed: nieuwe producten volgen prijsvoorstel en bestaande koopcatalogus houdt unieke ID’s',()=>{
  assert.equal(new Set(catalog.map(p=>p.id)).size,catalog.length);
- assert.equal(landgoedAanwinsten.length,38);
+ assert.equal(landgoedAanwinsten.length,39);
  for(const p of landgoedAanwinsten){
   assert.equal(product(p.id),p);
   assert.equal(p.price,prices.get(key(p.id)),p.id);
@@ -32,7 +32,7 @@ test('landgoed: nieuwe producten volgen prijsvoorstel en bestaande koopcatalogus
 
 test('landgoed: koop, plaats en herstel elke nieuwe koopwaar met exact bijbehorend beeld',()=>{
  const seed=newGame();
- while(seed.coins<400)reward(seed,simulate({relation:'above'}));
+ while(seed.coins<650)reward(seed,simulate({relation:'above'}));
  for(const item of landgoedAanwinsten)for(const r of item.rotations){
   const viz=resolveVisual(item,r);
   assert.equal(viz,item.visual.exact[r]);
@@ -40,7 +40,12 @@ test('landgoed: koop, plaats en herstel elke nieuwe koopwaar met exact bijbehore
   assert.ok(viz.size.width>0&&viz.size.height>0&&Number.isFinite(viz.anchor.x)&&Number.isFinite(viz.anchor.y));
   const game=structuredClone(seed),id=buy(game,item.id,'test-id');
   assert.equal(game.coins,seed.coins-item.price);
-  if(item.locations.includes('outdoor'))placeOutdoor(game,id,9,4,r);
+  if(item.spansPond){
+   const pond=buy(game,'garden-pond','test-vijver');
+   placeOutdoor(game,pond,10,9);
+   placeOutdoor(game,id,...(r%2?[10,8]:[9,9]),r);
+  }
+  else if(item.locations.includes('outdoor'))placeOutdoor(game,id,9,4,r);
   else if(item.layer==='wall'){
    assert.deepEqual(item.rotations,[0,3]);
    if(r===3){
@@ -56,8 +61,8 @@ test('landgoed: koop, plaats en herstel elke nieuwe koopwaar met exact bijbehore
 });
 
 test('lange boogbrug: vier draairichtingen, vrije steunpunten, één brug per vijver en opslagherstel',()=>{
- const variant={...product('landgoed-tuinbrug'),id:'test-lange-boogbrug',width:5,depth:2,spansPond:true};
- assert.equal(product(variant.id),undefined);
+ const variant=product('landgoed-lange-boogbrug');
+ assert.deepEqual([variant.width,variant.depth,variant.spansPond],[5,2,true]);
  const seed=newGame();
  const add=(game,id,catalogId)=>{
   const instance={id,catalogId,placement:null};
@@ -70,8 +75,6 @@ test('lange boogbrug: vier draairichtingen, vrije steunpunten, één brug per vi
  assert.equal(fitsOutdoor(seed,short,9,9),false);
  placeOutdoor(seed,short.id,14,9);
  const before=exportGame(seed);
- catalog.push(variant);
- try{
   for(const rotation of [0,1,2,3]){
    const game=importGame(before);
    const vertical=rotation%2===1;
@@ -127,8 +130,5 @@ test('lange boogbrug: vier draairichtingen, vrije steunpunten, één brug per vi
    assert.equal(game.coins,seed.coins);
    assert.deepEqual(game.inventory.find(i=>i.id===short.id),short);
   }
- }finally{
-  catalog.splice(catalog.indexOf(variant),1);
- }
  assert.equal(exportGame(importGame(before)),before);
 });

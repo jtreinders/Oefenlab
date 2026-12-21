@@ -15,6 +15,13 @@ const bk=nv=>niveau(nv).binas;
 // "tabel 35A4" → {nr:'35',deel:'35A4'}; "tabel 7, nr. 8" → {nr:'7',deel:'7'}
 export function tabelCode(t){const m=String(t).match(/(\d+)([A-Z]?\d*)/);return m?{nr:m[1],deel:m[1]+m[2]}:{nr:'',deel:''};}
 export const tabelTitel=(nv,nr)=>(BINAS_TABELLEN[bk(nv)].find(([n])=>n===nr)||[])[1]||'';
+// Alleen de bestaande wegwijzer, geen tabelinhoud. Woorden mogen in elke volgorde.
+export function vindTabellen(nv,zoek=''){
+  const normaal=s=>String(s).normalize('NFD').replace(/\p{Mark}/gu,'').toLowerCase();
+  const woorden=normaal(zoek).replace(/(\d+)[a-z]\d*/g,'$1').split(/[^\p{Letter}\d]+/u).filter(w=>w&&w!=='tabel');
+  return BINAS_TABELLEN[bk(nv)].filter(([nr,titel])=>woorden.every(w=>/^\d+$/.test(w)?nr===w:normaal(titel).includes(w)));
+}
+
 // Goed als het hoofdnummer klopt (35 of 35A4 is allebei goed bij tabel 35A4). Leerlingen typen soms "tabel 7".
 export function kijkTabelNa(antwoord,goed){
   const a=String(antwoord||'').toUpperCase().replace(/TABEL|SCHEMA|NR\.?|\s/g,'');

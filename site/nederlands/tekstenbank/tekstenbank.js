@@ -195,6 +195,8 @@ function voegOpdrachtToe(lezer, record) {
 
 function renders(gekozen = '') {
   const paginaAantal = Math.ceil(gevonden.length / limit);
+  const selectie = el('selectie');
+  el('resultaattitel').textContent = selectie.value ? selectie.selectedOptions[0].textContent : 'Teksten';
   telling.textContent = gedichtenNietGeladen && el('selectie').value === 'gedichten'
     ? 'Gedichten tijdelijk niet beschikbaar'
     : gevonden.length === 1 ? '1 tekst' : gevonden.length + ' teksten';
@@ -271,7 +273,9 @@ async function laad() {
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
     const parameters = new URLSearchParams(location.search);
-    const gewensteSelectie = parameters.get('selectie');
+    // Een gewone start is voor leerlingen; een gekozen route of deellink houdt voorrang.
+    const leerlingstart = ![...parameters].length && !tekstId();
+    const gewensteSelectie = leerlingstart ? 'korte-1f' : parameters.get('selectie');
     const gewenstNiveau = parameters.get('niveau');
     if (gewenstNiveau && [...el('niveau').options].some(o => o.value === gewenstNiveau)) {
       el('niveau').value = gewenstNiveau;
@@ -283,7 +287,7 @@ async function laad() {
     }
     if (gewensteSelectie && [...el('selectie').options].some(o => o.value === gewensteSelectie)) {
       el('selectie').value = gewensteSelectie;
-      el('meer-filters').open = true;
+      if (!leerlingstart) el('meer-filters').open = true;
     }
     const gekozenBron = el('bron').value;
     el('bron').length = 1;
