@@ -56,3 +56,28 @@ test('getal nakijken, ook met de factor uit de kolomkop',()=>{
   assert.equal(K.kijkGetalNa(q,'veel','kg/m³').soort,'geen-getal');
   assert.equal(K.exact(11.35),'11,35');
 });
+
+test('de vrije wegwijzer zoekt op tabelnummer of trefwoorden van de juiste editie',()=>{
+  for(const nv of NV){
+    const lijst=K.BINAS_TABELLEN[K.niveau(nv).binas];
+    assert.deepEqual(K.vindTabellen(nv,''),lijst);
+    assert.deepEqual(K.vindTabellen(nv,'  TABEL '+lijst[0][0]+' '),[lijst[0]]);
+    assert.deepEqual(K.vindTabellen(nv,'niet-in-deze-wegwijzer'),[]);
+  }
+  assert.deepEqual(K.vindTabellen('bb','35A4'),[]);
+  assert.equal(K.vindTabellen('vwo','35A4')[0][0],'35');
+  assert.equal(K.vindTabellen('bb','grootheden').some(([nr])=>nr==='6'),true);
+  assert.equal(K.vindTabellen('vwo','grootheden').some(([nr])=>nr==='4'),true);
+});
+
+test('voorbeeld: dichtheid koper gebruikt de tabel, kolomfactor en eenheid van de gekozen editie',()=>{
+  for(const nv of NV){
+    const q=K.maakVraag('stof',nv,{stof:'koper',stofsoort:'dichtheid'});
+    const hv=nv==='havo'||nv==='vwo';
+    assert.equal(q.tabel,hv?'tabel 8':nv==='bb'?'tabel 13':'tabel 15');
+    assert.equal(q.w,hv?8960:8.96);
+    assert.equal(q.e,hv?'kg/m³':'g/cm³');
+    assert.equal(K.kijkGetalNa(q,'8,96',q.e).soort,hv?'factor':undefined);
+  }
+});
+
