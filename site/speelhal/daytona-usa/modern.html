@@ -231,11 +231,7 @@ try {
 }catch(error){
  console.warn('Daytona: gegevens of beeldmotor niet beschikbaar.', error);
  start.disabled=true;
- notice.replaceChildren(document.createTextNode('De vernieuwde race kon de baaninformatie niet laden. '));
- const link=document.createElement('a');
- link.href='nabouw.html';
- link.textContent='Probeer de bestaande HTML5-nabouw.';
- notice.appendChild(link);
+ notice.textContent='De vernieuwde race kon de baaninformatie niet laden. Vernieuw de pagina om het opnieuw te proberen.';
 }
 </script>
 
