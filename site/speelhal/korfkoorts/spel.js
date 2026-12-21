@@ -456,6 +456,7 @@ function tekenZaal(g) {
     if ((n + rij) % 3 === 0 && wed && wed.na && !zacht()) { g.fillRect(x - 2, y - 10 - spring, 2, 6); g.fillRect(x + 10, y - 10 - spring, 2, 6); }
   }
   g.fillStyle = 'rgba(8,10,24,.5)'; g.fillRect(0, 0, W, 80);   // rustiger tribune: het spel staat op de voorgrond
+  if (!retro && window.SpeelhalOlifant) window.SpeelhalOlifant.bord(g, 'korfkoorts', Math.max(12, Math.min(W - 130, 32 + off * .35)), 46, 117, 33);
   const borden = ['KORF 3,5 M', 'DAME VERDEDIGT DAME', 'SCHOTKLOK 25 S', 'NA 2 DOELPUNTEN: WISSEL'], bw = W / borden.length;
   borden.forEach((t, i) => { const bx = ((i * bw + off * 1.4) % W + W) % W; [bx, bx - W].forEach(xx => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(xx, 80, bw, 14); S.tekst(g, t, xx + bw / 2, 87, 8, '#fff'); }); });
   // vloer
