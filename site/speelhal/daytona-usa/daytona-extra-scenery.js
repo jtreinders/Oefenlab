@@ -262,6 +262,21 @@ function add(T,L,root,nr,settings){
      [-1,1].forEach(d=>box(out,p,u+d*2.526,z,.065,1.75,y+4.51,1.31,0x536d7c));
    }
  }
+ function dockCrane(s,side,waterY,seed){
+   const p=sample(L,s),q=chunk(s),u=side*(p.w*.5+35),atWater=waterY+.26;
+   if(p.covered||!footprint(p,u-side*1.9,26.8,19,atWater,28))return;
+   const beam=seed%2?0xd94e4c:0xedaa38, shade=0x203e53;
+   box(q,p,u,0,20,19,atWater,1.14,0x829394);
+   box(q,p,u,0,6.7,7.2,atWater+1.12,2.1,shade);
+   box(q,p,u,0,2.8,3.8,atWater+3.14,19.1,beam);
+   box(q,p,u+side*2.7,.32,9.3,1.62,atWater+19.2,2.1,beam);
+   box(q,p,u-side*4.5,.32,7.0,1.62,atWater+19.2,2.1,beam);
+   box(q,p,u-side*10.8,.32,5.75,1.32,atWater+19.24,1.91,beam);
+   box(q,p,u-side*13.4,.33,.15,.17,atWater+10.2,9.55,shade);
+   box(q,p,u-side*13.4,.33,1.29,.75,atWater+10.1,.72,beam);
+   box(q,p,u-side*3,1.1,2.1,2.9,atWater+17.6,2.01,0xd1d7bc);
+   box(q,p,u-side*3.0,2.58,1.57,.14,atWater+18.28,.97,0x406d80);
+ }
  if(nr===0){
    rails(0,total,[-1,1],false);
    fences(1417,total+128,1);fences(722,928,1);
@@ -291,6 +306,7 @@ function add(T,L,root,nr,settings){
    rails(1190,1390,[-1],true);rails(5315,5425,[-1],true);
    const w= settings&&Number.isFinite(settings.waterY)?settings.waterY:L.Y.reduce((m,y)=>Math.min(m,y),Infinity)-2;
    [5540,5650,5758,5840,5900].forEach((s,i)=>harbor(s,-1,w,i));
+   [5472,5685,5898].forEach((s,i)=>dockCrane(s,-1,w,i));
    placeSign(32,-1,3.3,6.5,2.7,2,2.16);
    placeSign(4043,1,5.6,8.2,3.2,3,2.2);
    placeSign(5440,-1,3.6,7.4,3.1,2,2.0);
@@ -310,7 +326,7 @@ function add(T,L,root,nr,settings){
      const corners=[pt(o,u+width*.48,-.114,y+.04),pt(o,u-width*.48,-.114,y+.04),
        pt(o,u-width*.48,-.114,y+height-.04),pt(o,u+width*.48,-.114,y+height-.04)];
      const x=tile%2*.5,y0=tile>1?0:.5;
-     const v=[[x+.009,y0+.018],[x+.491,y0+.018],[x+.491,y0+.482],[x+.009,y0+.482]];
+     const v=[[x+.491,y0+.018],[x+.009,y0+.018],[x+.009,y0+.482],[x+.491,y0+.482]];
      for(const i of [0,1,2,0,2,3]){p.push(...corners[i]);uv.push(...v[i]);}
    }
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));

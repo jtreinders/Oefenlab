@@ -106,9 +106,22 @@
   body.aanraak #h-pauze { top:auto; bottom:22px; right:50%; transform:translateX(50%); }
   body.aanraak #h-cam { bottom:auto; top:150px; }
   #aanraak [data-aanraak=rem] { right:140px; }
+  /* Modern cabinet trim; race information stays in the corners. */
+  #menu .paneel { border-top:4px solid #ffbc52; background:linear-gradient(146deg,#132647ee,#0c1027f5 60%); }
+  #menu .baankaart[data-baan="0"] { --baan-accent:#ff675b; }
+  #menu .baankaart[data-baan="1"] { --baan-accent:#ffb361; }
+  #menu .baankaart[data-baan="2"] { --baan-accent:#39dec6; }
+  #menu .baankaart .tekst { border-top:3px solid var(--baan-accent); padding-inline:12px; }
+  #menu .baankaart.gekozen { border-color:var(--baan-accent); box-shadow:0 0 0 2px #090f21,0 0 0 4px var(--baan-accent); }
+  #menu .baankaart .naam { color:var(--baan-accent); }
+  #m-start { background:linear-gradient(165deg,#fc4d42,#c72334); box-shadow:0 4px 0 #811733; }
+  #m-start:disabled { filter:saturate(.55); cursor:not-allowed; }
+  #hb-meter { border:1px solid #4ecae487; border-top:2px solid #83ecffa0; background:linear-gradient(150deg,#07152ade,#102446d9); }
+  .toerenbalk { background:repeating-linear-gradient(90deg,#d9e7ff28 0 8px,#141f37bd 8px 10px); }
+  #h-rondetijd, #h-tijd, #h-positie, #h-snelheid { font-variant-numeric:tabular-nums; }
 </style>
 <link rel="stylesheet" href="race-touch.css"></head>
-<body><a id="race-terug" href="../">‹ Speelhal</a><script src="canyon-scenery.js"></script><script src="canyon-stockcar.js"></script><script src="daytona-extra-scenery.js"></script><script src="race-touch.js"></script>
+<body><a id="race-terug" href="../">‹ Speelhal</a><script src="canyon-scenery.js?v=arcade-2"></script><script src="canyon-stockcar.js"></script><script src="daytona-extra-scenery.js?v=arcade-2"></script><script src="race-touch.js"></script>
 <div id="scherm"></div>
 
 <main id="menu">
@@ -216,7 +229,7 @@
 </div>
 
 <script src="daytona-modern-data.js"></script>
-<script src="daytona-modern-app.js"></script>
+<script src="daytona-arcade-finish.js?v=arcade-2"></script><script src="daytona-modern-app.js?v=arcade-2"></script>
 <script type="module">
 const start=document.getElementById('m-start');
 const notice=document.getElementById('race-laden');
