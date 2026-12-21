@@ -10254,5 +10254,27 @@
       "img/natuurwetten-modellen.jpg",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "impuls-en-botsingen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Impuls en botsingen",
+    "omschrijving": "Laat karretjes botsen, kaats een bal tegen een muur en schiet in een ballistische slinger. Oefen met impulsbehoud, de stoot en elastische botsingen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/impuls-botsingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      PRNUM
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/index.html",
+      "natuurkunde/impuls-botsingen/model.js",
+      "img/impuls-botsingen.jpg",
+      "onderdelen.js"
+    ]
   }
 ]
