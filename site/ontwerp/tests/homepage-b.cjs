@@ -65,6 +65,12 @@ function contrast(foreground, background) {
     const knop = page.locator('#reset-filters');
     if (await knop.isVisible()) await knop.click(); else await page.locator('[data-filter-vak="all"]').click();
   };
+  // Sinds 21-12-2026 staan de filters ingeklapt onder Uitgebreid zoeken (besluit JT). Open ze zoals een leerling.
+  const openFilters = async (p = page) => {
+    const blok = p.locator('#uitgebreid');
+    if (!await blok.count()) return;
+    if (await blok.getAttribute('open') === null) await blok.locator('summary').click();
+  };
   async function checkOverflow(label) {
     await page.evaluate(()=>document.fonts.ready);
     const dimensions=await page.evaluate(()=>({inner:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,zoom:getComputedStyle(document.documentElement).zoom}));
@@ -158,6 +164,7 @@ function contrast(foreground, background) {
     (school === 'all' || DEKT[school].includes(item.schooltype) || (school === 'mbo' && item.mbo === true) || (school === 'hoger' && item.hogeronderwijs === true)) &&
     (bouw === 'all' || item.bouw === bouw || (['onderbouw','bovenbouw'].includes(bouw) && item.bouw === 'beide'));
   await test('Schooltype, bouw en soort: onafhankelijke filters en alle combinaties', async () => {
+    await openFilters();
     if (!finalHome) {
       // Historische ontwerpstudies behouden hun bestaande letterlijke demofilter.
       for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
@@ -218,9 +225,11 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
     // Sinds de nieuwe huisstijl staat de sitenaam in het logo en de paginatitel; er is geen #titel meer.
     assert.match(await page.title(),new RegExp('^'+context.window.SITE.titel));
+    // Besluit JT 21-12-2026: onderwerpen met dezelfde groep staan onder één kop; één groep in beeld = geen kop.
     const topics=await page.locator('.topic-heading').allTextContents();
-    for(const subject of context.window.VAKKEN)for(const topic of subject.onderwerpen||[]){
-      if(opHome(catalog).some(x=>x.vak===subject.id&&x.onderwerp===topic.id))assert.ok(topics.includes(topic.naam),topic.naam);
+    for(const subject of context.window.VAKKEN){
+      const groepen=new Set((subject.onderwerpen||[]).filter(topic=>opHome(catalog).some(x=>x.vak===subject.id&&x.onderwerp===topic.id)).map(topic=>topic.groep||topic.naam));
+      if(groepen.size>1)for(const groep of groepen)assert.ok(topics.includes(groep),subject.naam+': '+groep);
     }
   });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
@@ -269,7 +278,7 @@ function contrast(foreground, background) {
     await checkTitles(catalog);
   });
   await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
-    await page.goto(url);await reset();
+    await page.goto(url);await reset();await openFilters();
     await selectFilter('subject','rekenen');
     await page.locator('#q').fill('rekenhuis');
     await page.locator('#level').selectOption('vmbo');
@@ -386,9 +395,13 @@ function contrast(foreground, background) {
           assert.equal(await page.evaluate(()=>document.activeElement.id),'result-vak-wiskunde');
           await selectFilter('subject','rekenen');
           await page.locator('#q').fill('Bouw je rekenhuis');
-          // Toetsenbordvolgorde sinds de nieuwe zoekbalk: zoekveld, Zoeken, Vak, Soort, Schooltype, Bouw.
+          // Toetsenbordvolgorde sinds 21-12-2026: zoekveld, Zoeken, Uitgebreid zoeken (openen), Vak, Soort, Schooltype, Bouw.
           await page.locator('#q').press('Tab');
           assert.ok(await page.evaluate(()=>document.activeElement.classList.contains('search-submit')));
+          await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+          await page.keyboard.press('Space');
+          assert.equal(await page.locator('#uitgebreid').getAttribute('open'),'');
           for(const id of ['subject','kind','level']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id);}
           await page.keyboard.press('Home');
           await page.keyboard.press('ArrowDown');
@@ -398,11 +411,9 @@ function contrast(foreground, background) {
           await page.locator('#level').press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
           await page.keyboard.press('Tab');
-          assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
-          await page.keyboard.press('Space');
-          assert.equal(await page.locator('.filter-help').getAttribute('open'),'');
-          await checkOverflow(label+' / zoeken, niveau en geopende hulp');
-          // Na de hulp volgen nu eerst de vaktegels en tools; spring daarom direct naar Wis filters.
+          assert.equal(await page.evaluate(()=>document.activeElement.dataset.filterVak),'all');
+          await checkOverflow(label+' / zoeken, niveau en uitgebreid zoeken');
+          // Na de filters volgen de vaktegels en tools; spring daarom direct naar Wis filters.
           await page.locator('#reset-filters').focus();
           await page.keyboard.press('Space');
           await checkTitles(catalog);
@@ -430,6 +441,7 @@ function contrast(foreground, background) {
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
     assert.equal(await page.getByLabel('Zoek een oefening',{exact:true}).count(),1);
+    await openFilters();
     // De keuzelijsten staan in hun label; de toegankelijke naam begint met het labelwoord.
     for(const name of finalHome?['Vak','Soort materiaal','Schooltype','Bouw']:['Niveaulabel'])assert.equal(await page.getByRole('combobox',{name:new RegExp('^'+name+'\\b')}).count(),1,name);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
@@ -440,11 +452,11 @@ function contrast(foreground, background) {
       await page.locator('#q').focus();
       await page.keyboard.press('Tab');
       assert.ok(await page.evaluate(()=>document.activeElement.classList.contains('search-submit')));
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
       for(const id of ['subject','kind','level']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id);}
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
-      await page.keyboard.press('Tab');
-      assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.filterVak),'all');
     }else{
@@ -529,6 +541,7 @@ function contrast(foreground, background) {
     await phone.getByRole('navigation',{name:'Kies een vak'}).getByRole('link',{name:'Rekenen',exact:true}).tap();
     await phone.waitForURL(url+'#vak-rekenen');
     assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
+    await openFilters(phone);
     await phone.locator('#level').selectOption('vmbo');
     await phone.locator('#reset-filters').tap();
     assert.equal(await phone.locator('.app-link').count(),opHome(catalog).length);

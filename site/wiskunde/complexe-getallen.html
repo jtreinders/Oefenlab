@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen met complexe getallen – optellen, vermenigvuldigen, delen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/complexe-getallen.html">
+<meta name="description" content="Tel complexe getallen op, vermenigvuldig en deel ze. Bereken de geconjugeerde, de modulus en het argument, en zie het in het complexe vlak.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/complexe-getallen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rekenen met complexe getallen <small>a + bi in het vlak</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=complexe-getallen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het complexe vlak">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het complexe vlak" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Tweede onderdeel over complexe getallen, voor vwo (wiskunde D) en als opfrisser in het hoger onderwijs. Voorkennis: <a href="imaginaire-getallen.html">Imaginaire getallen</a> (i² = −1, punten a + bi, keer i is een kwartslag). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Afspraken: het argument staat in graden en telt goed op een veelvoud van 360° na (dus −45° en 315° zijn allebei goed), op 0,1° nauwkeurig. De modulus op twee decimalen. Uitkomsten vult de leerling in als reëel deel en imaginair deel. Bij delen zijn de opgaven zo gekozen dat de uitkomst gehele delen heeft; de tussenstappen (noemer w · w̄, teller z · w̄) vallen weg bij <i>Zelfstandig</i>.</p>
+    <p>Elke bewerking staat ook meetkundig in het beeld: optellen als verschuiven (parallellogram), vermenigvuldigen als moduli vermenigvuldigen en argumenten optellen. Dat sluit aan op het volgende onderdeel over de poolvorm en de formule van Euler. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+    <p>Optellen (verschuiven), aftrekken en vermenigvuldigen (draaien en rekken) spelen in Uitleg en na een opgave af als beweging, met <i>Speel opnieuw af</i> en <i>Pauzeren</i> onder het beeld.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Tel complexe getallen op, vermenigvuldig en deel ze. Bereken de geconjugeerde, de modulus en het argument. Zie in het complexe vlak dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.</p>
+<p>Wiskunde · Complexe getallen · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.</li><li>Je kunt complexe getallen vermenigvuldigen met i² = −1.</li><li>Je kunt de geconjugeerde bepalen en z · z̄ berekenen.</li><li>Je kunt de modulus berekenen.</li><li>Je kunt het argument berekenen, ook links van de imaginaire as.</li><li>Je kunt delen door een complex getal.</li><li>Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/imaginaire-getallen.html">Imaginaire getallen</a></li><li><a href="../wiskunde/poolvorm-euler.html">Poolvorm en Euler</a></li><li><a href="../wiskunde/complexe-vergelijkingen.html">Vergelijkingen met complexe oplossingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='complexe-getallen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Rekenen met complexe getallen ---------- */
+/* Gedeeld deel van de labs over complexe getallen: rekenen met C(re, im) en het complexe vlak tekenen (SVG).
+   Gebruikt door Imaginaire getallen en Rekenen met complexe getallen. */
+const U=46,OX=280,OY=260,VAK='var(--green)',AMB='#b45309',INKT='#16233b',ZACHT='#5b6478';
+const C=(re,im=0)=>({re,im});
+const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const absC=z=>Math.hypot(z.re,z.im);
+const argC=z=>Math.atan2(z.im,z.re);
+const gelijk=(a,b)=>Math.abs(a.re-b.re)<1e-9&&Math.abs(a.im-b.im)<1e-9;
+const I=C(0,1);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+// Een complex getal als tekst: 3 + 2i · −2 − i · i · 0
+function cz(z){
+  let a=r2(z.re),b=r2(z.im);if(Math.abs(a)<1e-9)a=0;if(Math.abs(b)<1e-9)b=0;
+  const im=k=>(Math.abs(k)===1?'':nl(Math.abs(k)))+'i';
+  if(b===0)return nl(a);
+  if(a===0)return (b<0?'−':'')+im(b);
+  return `${nl(a)} ${b<0?'−':'+'} ${im(b)}`;
+}
+const haak=z=>(z.re!==0&&z.im!==0)||z.re<0||z.im<0?`(${cz(z)})`:cz(z);
+const graad=g=>`${nl(Math.round(g))}°`;
+// Wat doet vermenigvuldigen met w? In woorden.
+function doet(w){
+  const r=absC(w),g=argC(w)*180/Math.PI,rek=Math.abs(r-1)<1e-9?'':r>1?`rekt uit met factor ${nl(r2(r))}`:`krimpt met factor ${nl(r2(r))}`;
+  if(r<1e-9)return 'maakt alles 0';
+  if(Math.abs(g)<1e-9)return rek||'verandert niets';
+  const draai=Math.abs(Math.abs(g)-180)<1e-9?'draait een halve slag':Math.abs(Math.abs(g)-90)<1e-9?`draait een kwartslag ${g>0?'linksom':'rechtsom'}`:`draait ${graad(Math.abs(g))} ${g>0?'linksom':'rechtsom'}`;
+  return rek?`${draai} en ${rek}`:draai;
+}
+
+/* ---------- het beeld: het complexe vlak ----------
+   o.s     schaal (1 = 46 px per eenheid)
+   o.T     de getallenlijn na vermenigvuldigen met T (null = geen getallenlijn)
+   o.spook de getallenlijn vóór de laatste stap (licht)
+   o.raster het hele vlak na vermenigvuldigen met deze T
+   o.bogen [{a, w, t, tekst, stippel}] de baan van punt a bij vermenigvuldigen met w (t = deel van de baan)
+   o.punten [{z, t, kleur, hulp}]  o.kop  tekst bovenin  o.handle [x,y] */
+function vlak(o={}){
+  const s=o.s||1,u=U*s,X=x=>OX+u*x,Y=y=>OY-u*y;
+  let g=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker>
+    <marker id="pijlv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${VAK}"/></marker>
+    <clipPath id="kader"><rect x="6" y="6" width="548" height="508"/></clipPath></defs><rect x="0" y="0" width="560" height="520" fill="#fff"/>`;
+  // stapgrootte van het raster: de labels mogen elkaar niet raken
+  const st=[1,2,5,10,20,50,100,200,500].find(k=>u*k>=26)||1000,nx=Math.floor(270/u/st)*st,ny=Math.floor(254/u/st)*st;
+  for(let k=-nx;k<=nx;k+=st)g+=`<line x1="${X(k)}" y1="6" x2="${X(k)}" y2="514" stroke="#e5e9f0"/>`;
+  for(let k=-ny;k<=ny;k+=st)g+=`<line x1="6" y1="${Y(k)}" x2="554" y2="${Y(k)}" stroke="#e5e9f0"/>`;
+  g+=`<line x1="8" y1="${OY}" x2="552" y2="${OY}" stroke="#8a94a6" stroke-width="1.6"/><line x1="${OX}" y1="8" x2="${OX}" y2="512" stroke="#8a94a6" stroke-width="1.6"/>`;
+  for(let k=-nx;k<=nx;k+=st)if(k)g+=`<text x="${X(k)}" y="${OY+19}" font-size="13" text-anchor="middle" fill="${ZACHT}">${nl(k)}</text>`;
+  for(let k=-ny;k<=ny;k+=st)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
+  g+=`<text x="550" y="${OY-8}" font-size="13" text-anchor="end" fill="${ZACHT}">reëel</text><text x="${OX+8}" y="${o.kop?76:22}" font-size="13" fill="${ZACHT}">imaginair</text>`;
+  g+='<g clip-path="url(#kader)">';
+  // o.kromme: grafiek y = f(x) in hetzelfde assenstelsel (reële as = x-as), bijvoorbeeld een parabool
+  if(o.kromme){const pts=[];for(let i=0;i<=200;i++){const x=-6/s+i*12/s/200,y=o.kromme(x);if(Number.isFinite(y)&&Math.abs(y)<40/s)pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${AMB}" stroke-width="2.5"/>`;}
+  (o.vlakken||[]).forEach(v=>{g+=`<polygon points="${v.pts.map(z=>`${X(z.re).toFixed(1)},${Y(z.im).toFixed(1)}`).join(' ')}" style="fill:${v.kleur||VAK}" fill-opacity=".1" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;});
+  (o.hoeken||[]).forEach(h=>{const r=(h.r||.9)*u,a=argC(h.z),n=30,pts=[];
+    for(let i=0;i<=n;i++){const q=a*i/n;pts.push(`${(OX+r*Math.cos(q)).toFixed(1)},${(OY-r*Math.sin(q)).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${h.kleur||AMB}" stroke-width="2.5"/>`;
+    if(h.tekst){const q=a/2,rr=r+18;g+=`<text x="${(OX+rr*Math.cos(q)).toFixed(1)}" y="${(OY-rr*Math.sin(q)+5).toFixed(1)}" font-size="15" font-weight="700" text-anchor="middle" fill="${h.kleur||AMB}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.tekst)}</text>`;}});
+  (o.pijlen||[]).forEach(p=>{const v=p.van||C(0),d=Math.hypot((p.z.re-v.re)*u,(p.z.im-v.im)*u),k=d>16?(d-10)/d:1,e=C(v.re+(p.z.re-v.re)*k,v.im+(p.z.im-v.im)*k);
+    g+=`<line x1="${X(v.re)}" y1="${Y(v.im)}" x2="${X(e.re).toFixed(1)}" y2="${Y(e.im).toFixed(1)}" style="stroke:${p.kleur||VAK}" stroke-width="2.5" ${p.stippel?'stroke-dasharray="6 5"':''} marker-end="url(#pijl${p.kleur===AMB?'':'v'})"/>`;});
+  if(o.raster){const T=o.raster,m=8;
+    for(let k=-m;k<=m;k++){const a=mul(T,C(k,-m)),b=mul(T,C(k,m)),c=mul(T,C(-m,k)),d=mul(T,C(m,k));
+      g+=`<line x1="${X(a.re)}" y1="${Y(a.im)}" x2="${X(b.re)}" y2="${Y(b.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/><line x1="${X(c.re)}" y1="${Y(c.im)}" x2="${X(d.re)}" y2="${Y(d.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/>`;}}
+  const lijn=(T,licht)=>{const a=mul(T,C(-9)),b=mul(T,C(9));let h=`<line x1="${X(a.re)}" y1="${Y(a.im)}" x2="${X(b.re)}" y2="${Y(b.im)}" stroke="${INKT}" stroke-width="2.4" ${licht?'stroke-opacity=".18"':''}/>`;
+    const r=klem(.42*u*absC(T),4,12);
+    for(let k=-4;k<=4;k++){const z=mul(T,C(k)),kl=k===1;
+      h+=licht?`<circle cx="${X(z.re)}" cy="${Y(z.im)}" r="${r}" fill="${INKT}" fill-opacity=".14"/>`
+        :`<circle cx="${X(z.re)}" cy="${Y(z.im)}" r="${r}" ${kl?`style="fill:${VAK}"`:`fill="${INKT}"`} stroke="#fff" stroke-width="1.5"/>`+(r>=9||k===0||kl?`<text x="${X(z.re)}" y="${Y(z.im)+4.5}" font-size="${r>=9?13:11}" font-weight="700" text-anchor="middle" fill="#fff">${nl(k)}</text>`:'');}
+    return h;};
+  if(o.spook)g+=lijn(o.spook,true);
+  if(o.T)g+=lijn(o.T,false);
+  (o.bogen||[]).forEach(b=>{const r=absC(b.w),th=argC(b.w),t=b.t??1,n=40,pts=[];
+    for(let i=0;i<=n;i++){const q=t*i/n,f=C(r**q*Math.cos(th*q),r**q*Math.sin(th*q)),z=mul(b.a,f);pts.push([X(z.re),Y(z.im)]);}
+    // de pijlpunt stopt net voor het bolletje, zodat het getal leesbaar blijft
+    const eind=pts.at(-1);while(pts.length>2&&Math.hypot(pts.at(-1)[0]-eind[0],pts.at(-1)[1]-eind[1])<14)pts.pop();
+    if(t>0&&pts.length>1)g+=`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${AMB}" stroke-width="3" ${b.stippel?'stroke-dasharray="7 6"':''} marker-end="url(#pijl)"/>`;
+    if(b.tekst&&t>=1){const q=.5,f=C(r**q*Math.cos(th*q)*1.18,r**q*Math.sin(th*q)*1.18),m=mul(b.a,f);
+      g+=`<text x="${X(m.re)}" y="${Y(m.im)+5}" font-size="16" font-weight="700" text-anchor="middle" fill="${AMB}" paint-order="stroke" stroke="#fff" stroke-width="4">${b.tekst}</text>`;}});
+  (o.punten||[]).forEach(p=>{const kl=p.kleur||VAK;
+    if(p.hulp)g+=`<polyline points="${X(0)},${Y(p.z.im)} ${X(p.z.re)},${Y(p.z.im)} ${X(p.z.re)},${Y(0)}" fill="none" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;
+    g+=`<circle cx="${X(p.z.re)}" cy="${Y(p.z.im)}" r="${p.leeg?9:8}" ${p.leeg?`fill="#fff" stroke-width="3" style="stroke:${kl}"`:`style="fill:${kl}"`}/>`;
+    if(p.t){const bw=p.t.length*9.5,x0=X(p.z.re);let links=!!p.links;if(links&&x0-12-bw<8)links=false;if(!links&&x0+12+bw>552)links=true;const dx=links?-12:12;g+=`<text x="${x0+dx}" y="${Y(p.z.im)-12}" font-size="17" font-weight="700" text-anchor="${links?'end':'start'}" style="fill:${kl}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(p.t)}</text>`;}});
+  g+='</g>';
+  const hs=(o.handles||[]).concat(o.handle?[{k:'p',z:C(o.handle[0],o.handle[1]),naam:'Punt'}]:[]);
+  hs.forEach(h=>{const pt=cz(h.z);g+=`<circle class="handle" data-k="${h.k}" cx="${X(h.z.re)}" cy="${Y(h.z.im)}" r="13" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${h.z.re}" aria-valuetext="${esc(h.naam)} ${pt}" aria-label="${esc(h.naam)}, nu op ${pt}. Verplaats met de pijltjes."/>`;
+    if(h.t)g+=`<text x="${X(h.z.re)+16}" y="${Y(h.z.im)-14}" font-size="17" font-weight="700" style="fill:${VAK}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.t)}</text>`;});
+  if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
+  return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
+}
+
+/* ---------- beweging: een beeld dat zichzelf afspeelt ----------
+   beweeg(fn, duur) geeft het eerste beeld terug en speelt daarna fn(t) af, van t = 0 tot t = 1.
+   Onder het beeld staan "Speel opnieuw af" en "Pauzeren". Bij minder beweging staat meteen het eindbeeld.
+   deelW(w, t): het deel van "keer w" na tijd t (t = 1 is helemaal): draaien én rekken tegelijk. */
+const BW={id:0,raf:null,pauze:false,t:0,sc:null,fn:null,duur:1800};
+const BW_STIL=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+const toonKaal=toon;
+toon=function(sc){toonKaal(sc);bwBalk(!!sc.beweeg);};
+function bwBalk(aan){
+  let b=document.getElementById('bwbalk');
+  if(!b){const st=document.getElementById('stage');if(!st)return;b=document.createElement('div');b.id='bwbalk';b.className='vbar';
+    b.innerHTML='<button type="button" class="chipbtn" id="bwopnieuw">▶ Speel opnieuw af</button><button type="button" class="chipbtn" id="bwpauze" aria-pressed="false">Pauzeren</button>';
+    st.after(b);
+    b.querySelector('#bwopnieuw').onclick=()=>{if(BW.fn)bwStart(BW.fn,BW.duur,true);};
+    b.querySelector('#bwpauze').onclick=()=>{BW.pauze=!BW.pauze;bwKnop();};}
+  b.style.display=aan?'':'none';
+}
+function bwKnop(){const p=document.getElementById('bwpauze');if(p){p.setAttribute('aria-pressed',String(BW.pauze));p.textContent=BW.pauze?'Verder':'Pauzeren';}}
+const zacht=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function bwStart(fn,duur,nu){
+  const id=++BW.id;cancelAnimationFrame(BW.raf);BW.fn=fn;BW.duur=duur;BW.t=BW_STIL?1:0;BW.pauze=false;bwKnop();
+  let vorige=null,wacht=BW_STIL?0:600;
+  const teken=()=>{const sc=fn(zacht(BW.t));sc.beweeg=true;BW.sc=sc;return sc;};
+  const stap=ts=>{
+    if(BW.id!==id||SCENE!==BW.sc)return;
+    if(vorige!=null&&!BW.pauze){const dt=ts-vorige;if(wacht>0)wacht-=dt;else BW.t=Math.min(1,BW.t+dt/duur);}
+    vorige=ts;toon(teken());
+    if(BW.t<1)BW.raf=requestAnimationFrame(stap);};
+  const sc=teken();if(nu)toon(sc);
+  if(BW.t<1)BW.raf=requestAnimationFrame(stap);
+  return sc;
+}
+const beweeg=(fn,duur=1800)=>bwStart(fn,duur,false);
+const deelW=(w,t)=>{const r=absC(w),th=argC(w);return C(r**t*Math.cos(th*t),r**t*Math.sin(th*t));};
+/* Rekenen met complexe getallen: optellen, vermenigvuldigen, geconjugeerde, modulus, argument en delen.
+   Gebruikt delen/complexvlak.js (C, mul, cz, vlak, …). Vervolg op Imaginaire getallen. */
+const min=(a,b)=>C(a.re-b.re,a.im-b.im);
+const som=(a,b)=>C(a.re+b.re,a.im+b.im);
+const conj=z=>C(z.re,-z.im);
+const deel=(a,b)=>{const n=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/n,(a.im*b.re-a.re*b.im)/n);};
+const argD=z=>Math.atan2(z.im,z.re)*180/Math.PI;
+const hoek=g=>`${nl(r1(g))}°`;
+const ZET='Vul het reële deel en het getal voor i in. Bij 4 − i is dat 4 en −1.';
+const VELDEN=z=>[{l:'reëel deel',a:z.re,toon:nl(z.re)},{l:'imaginair deel (het getal voor i)',a:z.im,toon:nl(z.im)}];
+// schaal zodat alle punten in beeld passen
+const past=(...ps)=>Math.min(1,4.6/Math.max(1,...ps.flatMap(p=>[Math.abs(p.re),Math.abs(p.im)])));
+const nz=(lo,hi)=>{let k=0;while(!k)k=rnd(lo,hi);return k;};
+// Een hoek in graden telt goed als hij op een veelvoud van 360° na klopt.
+const hoekVeld=(l,g,tol=.06)=>({l,a:g,toon:nl(r1(g)),e:'°',tekst:true,check:t=>{const w=getal(t);if(w==null)return false;const d=((w-g)%360+540)%360-180;return Math.abs(d)<=tol;}});
+const KWADRANT=z=>z.re>0?(z.im>0?'rechtsboven':'rechtsonder'):(z.im>0?'linksboven':'linksonder');
+const kies2=()=>[C(nz(-3,3),nz(-3,3)),C(nz(-3,3),nz(-3,3))];
+
+/* ---------- Oefenen ---------- */
+function vOptel(){
+  const [z,w]=kies2(),plus=Math.random()<.6,r=plus?som(z,w):min(z,w),op=plus?'+':'−';
+  return {tag:plus?'optellen':'aftrekken',ask:plus?'Optellen is verschuiven: tel de reële delen op en de imaginaire delen.':'Aftrekken: trek de reële delen af en de imaginaire delen.',big:`${haak(z)} ${op} ${haak(w)} = ?`,cap:[plus?'Optellen':'Aftrekken',plus?'z + w: schuif z op met w.':'z − w: de pijl van w naar z.'],
+    scene:fa=>{const klaar=fa>=2,s=past(z,w,r),beeld=t=>{
+      // optellen: w schuift naar de punt van z; aftrekken: de pijl van w naar z schuift naar 0
+      const v=plus?C(z.re*t,z.im*t):C(w.re*(1-t),w.im*(1-t)),e=plus?som(v,w):som(v,min(z,w)),af=klaar&&t>=1;
+      return vlak({s,pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{van:v,z:e,kleur:plus?AMB:INKT,stippel:!af}]:[])],
+      vlakken:af&&plus?[{pts:[C(0),z,r,w]}]:[],punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(af?[{z:r,t:cz(r),kleur:INKT,links:r.re<0}]:[])],
+      alt:klaar?`z ${op} w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});};
+      return klaar?beweeg(beeld,2000):beeld(0);},
+    steps:[{t:'Reken het reële deel uit',tussen:true,type:'getal',hint:`De reële delen zijn ${nl(z.re)} en ${nl(w.re)}.`,velden:[{l:'reëel deel',a:r.re}],tip:`${nl(z.re)} ${op} ${haak(C(w.re))}`,uit:`Reëel deel: ${nl(r.re)}`},
+      {t:'Schrijf de uitkomst op',type:'getal',hint:ZET,velden:VELDEN(r),
+        diagFn:w2=>!plus&&w2[0]===r.re&&w2[1]===z.im+w.im?'Let op: je moet ook de imaginaire delen aftrekken.':'',tip:`(${nl(z.re)} ${op} ${haak(C(w.re))}) + (${nl(z.im)} ${op} ${haak(C(w.im))})i`,uit:`${haak(z)} ${op} ${haak(w)} = ${cz(r)}`}],
+    res:`${haak(z)} ${op} ${haak(w)} = ${cz(r)}`};
+}
+function vMaal(){
+  const [z,w]=kies2(),r=mul(z,w),t2=-z.im*w.im;
+  return {tag:'vermenigvuldigen',ask:'Werk de haakjes uit, net als bij (a + b)(c + d). Gebruik i² = −1.',big:`${haak(z)} · ${haak(w)} = ?`,cap:['Vermenigvuldigen','De afstanden worden vermenigvuldigd, de hoeken opgeteld.'],
+    scene:fa=>{const klaar=fa>=2,s=past(z,w,r),beeld=t=>{const u=mul(z,deelW(w,t));return vlak({s,pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{z:u,kleur:INKT}]:[])],hoeken:klaar?[{z,r:.7},{z:u,r:1.1,kleur:INKT}]:[],
+      punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(klaar?[{z:u,t:t>=1?cz(r):'',kleur:INKT,links:r.re<0}]:[])],alt:klaar?`z · w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});};
+      return klaar?beweeg(beeld,2200):beeld(0);},
+    steps:[{t:'Welk getal geeft de term met i²?',tussen:true,type:'getal',hint:`De term met i² is ${nl(z.im)}i · ${haak(C(0,w.im))} = ${nl(z.im*w.im)}i². Vervang i² door −1.`,velden:[{l:'term met i²',a:t2}],
+        diag:t2?[[-t2,'Vergeet niet: i² = −1. Het teken draait om.']]:[],tip:`${nl(z.im*w.im)} · −1`,uit:`${nl(z.im*w.im)}i² = ${nl(t2)}`},
+      {t:'Schrijf de uitkomst op',type:'getal',hint:`Vier termen: ${nl(z.re)} · ${haak(C(w.re))}, ${nl(z.re)} · ${haak(C(0,w.im))}, ${cz(C(0,z.im))} · ${haak(C(w.re))} en de term met i². Tel de gewone getallen bij elkaar en de termen met i.`,velden:VELDEN(r),
+        diagFn:v=>v[0]===z.re*w.re+z.im*w.im&&v[1]===r.im?'Het reële deel klopt niet. Gebruik i² = −1.':v[0]===z.re*w.re&&v[1]===z.im*w.im?'Je vermenigvuldigde alleen de reële delen en de imaginaire delen. Werk alle vier de termen uit.':'',
+        tip:`(${nl(z.re*w.re)} ${t2<0?'−':'+'} ${nl(Math.abs(t2))}) + (${nl(z.re*w.im)} ${z.im*w.re<0?'−':'+'} ${nl(Math.abs(z.im*w.re))})i`,uit:`${haak(z)} · ${haak(w)} = ${cz(r)}`}],
+    res:`${haak(z)} · ${haak(w)} = ${cz(r)}`};
+}
+function vConj(){
+  const z=C(nz(-4,4),nz(-4,4)),c=conj(z),p=z.re**2+z.im**2;
+  const opts=[[c,true],[C(-z.re,z.im),false],[C(-z.re,-z.im),false],[C(z.im,z.re),false]];
+  const gezien=new Set();
+  return {tag:'geconjugeerde',ask:`De geconjugeerde van z = a + bi is z̄ = a − bi: het spiegelbeeld in de reële as.`,big:`z = ${cz(z)}. Wat is z̄ en wat is z · z̄?`,cap:['Geconjugeerde','Spiegelen in de reële as.'],
+    scene:fa=>vlak({punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},...(fa>=1?[{z:c,t:`z̄ = ${cz(c)}`,kleur:AMB,links:z.re<0}]:[])],vlakken:fa>=1?[{pts:[z,c]}]:[],alt:fa>=1?`z en z̄ = ${cz(c)} gespiegeld in de reële as`:`Het punt z = ${cz(z)}`}),
+    steps:[{t:'Kies z̄',tussen:true,type:'keuze',hint:'Het reële deel blijft gelijk. Het teken van het imaginaire deel draait om.',
+        opts:hussel(opts.filter(([o])=>{const t=cz(o);if(gezien.has(t))return false;gezien.add(t);return true;}).map(([o,ok])=>({t:cz(o),ok,f:'Bij z̄ blijft het reële deel gelijk en draait alleen het teken van het imaginaire deel om.'}))),uit:`z̄ = ${cz(c)}`},
+      {t:'Bereken z · z̄',type:'getal',hint:'(a + bi)(a − bi) = a² − b²i² = a² + b². Er blijft een gewoon getal over.',velden:[{l:'z · z̄',a:p}],
+        diag:[[z.re**2-z.im**2,'Gebruik i² = −1: −b²i² wordt + b².'],[z.re+z.im,'Kwadrateer de delen en tel ze op.']].filter(d=>d[0]!==p),tip:`${nl(z.re)}² + ${haak(C(z.im))}²`,uit:`z · z̄ = ${nl(z.re)}² + ${haak(C(z.im))}² = ${nl(p)}`}],
+    res:`z = ${cz(z)}: z̄ = ${cz(c)}, z · z̄ = ${nl(p)}`};
+}
+function vMod(){
+  const tr=kies([[3,4],[4,3],[6,8],[5,12],[8,6],[1,2],[2,3],[1,3],[2,2],[3,1]]),z=C(tr[0]*kies([1,-1]),tr[1]*kies([1,-1])),m=absC(z),heel=Number.isInteger(m);
+  return {tag:'modulus',ask:'De modulus |z| is de afstand van z tot 0. Reken hem uit met Pythagoras.',big:`Bereken |${cz(z)}|${heel?'':'. Rond af op twee decimalen'}.`,cap:['Modulus','|a + bi| = √(a² + b²)'],
+    scene:fa=>vlak({s:past(z),pijlen:[{z}],vlakken:[{pts:[C(0),C(z.re),z]}],punten:[{z,t:cz(z),links:z.re<0}],hoeken:[],alt:fa>=1?`De afstand van ${cz(z)} tot 0 is ${nl(r2(m))}`:`Het punt ${cz(z)} met een rechthoekige driehoek`}),
+    steps:[{t:'Bereken de modulus',type:'getal',hint:`De rechthoekszijden zijn ${nl(Math.abs(z.re))} en ${nl(Math.abs(z.im))}. De modulus is de schuine zijde.`,velden:[{l:'|z|',a:m,tol:heel?.005:.0051,toon:nl(r2(m))}],
+      diag:[[Math.abs(z.re)+Math.abs(z.im),'Je telde de delen op. Gebruik Pythagoras: kwadrateren, optellen, wortel.'],[m*m,'Neem nog de wortel.']].filter(d=>Math.abs(d[0]-m)>.01),tip:`√(${nl(z.re)}² + ${haak(C(z.im))}²)`,uit:`|${cz(z)}| = √${nl(m*m)}${heel?' = '+nl(m):' ≈ '+nl(r2(m))}`}],
+    res:`|${cz(z)}| ${heel?'=':'≈'} ${nl(r2(m))}`};
+}
+function vArg(){
+  const z=C(nz(-4,4),nz(-4,4)),g=argD(z),ruw=Math.atan(z.im/z.re)*180/Math.PI,kw=KWADRANT(z);
+  return {tag:'argument',ask:'Het argument arg(z) is de hoek tussen de positieve reële as en de pijl naar z. Linksom is positief.',big:`Bereken arg(${cz(z)}) in graden, op één decimaal.`,cap:['Argument','tan(hoek) = b / a, maar let op het kwadrant.'],
+    scene:fa=>vlak({pijlen:[{z}],hoeken:[{z,r:.9,tekst:fa>=2?hoek(g):'?'}],punten:[{z,t:cz(z),links:z.re<0}],alt:fa>=2?`arg(${cz(z)}) = ${hoek(g)}`:`De pijl naar ${cz(z)}`}),
+    steps:[{t:'In welk kwadrant ligt z?',tussen:true,type:'keuze',hint:'Kijk naar de tekens van het reële en het imaginaire deel.',
+        opts:hussel(['rechtsboven','linksboven','linksonder','rechtsonder'].map(t=>({t,ok:t===kw,f:'Reëel deel positief is rechts, negatief is links. Imaginair deel positief is boven.'}))),uit:`${cz(z)} ligt ${kw}.`},
+      {t:'Bereken het argument',type:'getal',hint:z.re>0?'Rechts van de imaginaire as: arg(z) = tan⁻¹(b / a).':'Links van de imaginaire as geeft tan⁻¹(b / a) de verkeerde kant. Tel er 180° bij op (of trek 180° af).',velden:[hoekVeld('arg(z)',g)],
+        diagFn:v=>z.re<0&&Math.abs(v[0]-ruw)<.06?'Je rekenmachine geeft de hoek aan de verkeerde kant van 0. Links van de imaginaire as tel je 180° bij tan⁻¹(b / a).':Math.abs(v[0]-(90-g))<.06?'Je deelde a door b. Het is tan⁻¹(b / a).':'',
+        tip:`tan⁻¹(${nl(z.im)} / ${haak(C(z.re))})${z.re<0?' + 180°':''}`,uit:`arg(${cz(z)}) = ${hoek(g)}${g<0?` (of ${hoek(g+360)})`:''}`}],
+    res:`arg(${cz(z)}) = ${hoek(g)}`};
+}
+function vDeel(){
+  const q=C(nz(-3,3),rnd(-3,3)),w=C(nz(-2,2),nz(-2,2)),z=mul(q,w),n=w.re**2+w.im**2,t=mul(z,conj(w));
+  return {tag:'delen',ask:'Vermenigvuldig teller en noemer met de geconjugeerde van de noemer. Dan wordt de noemer een gewoon getal.',big:`${haak(z)} : ${haak(w)} = ?`,cap:['Delen','Delen: afstanden delen, hoeken aftrekken.'],
+    scene:fa=>{const klaar=fa>=3;return vlak({pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{z:q,kleur:INKT}]:[])],punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(klaar?[{z:q,t:cz(q),kleur:INKT,links:q.re<0}]:[])],
+      s:past(z,w,q),alt:klaar?`z : w = ${cz(q)}`:`z = ${cz(z)} en w = ${cz(w)}`});},
+    steps:[{t:'Bereken de nieuwe noemer w · w̄',tussen:true,type:'getal',hint:`w̄ = ${cz(conj(w))}. w · w̄ = a² + b².`,velden:[{l:'w · w̄',a:n}],diag:[[w.re**2-w.im**2,'Gebruik i² = −1: het wordt a² + b².']].filter(d=>d[0]!==n),tip:`${nl(w.re)}² + ${haak(C(w.im))}²`,uit:`${haak(w)} · ${haak(conj(w))} = ${nl(n)}`},
+      {t:'Bereken de nieuwe teller z · w̄',tussen:true,type:'getal',hint:`Vermenigvuldig ${haak(z)} met ${haak(conj(w))}. Gebruik i² = −1.`,velden:VELDEN(t),tip:`${haak(z)} · ${haak(conj(w))}`,uit:`${haak(z)} · ${haak(conj(w))} = ${cz(t)}`},
+      {t:'Deel door de noemer',type:'getal',hint:`Deel het reële en het imaginaire deel van de teller door ${nl(n)}.`,velden:VELDEN(q),
+        diagFn:v=>v[0]===t.re&&v[1]===t.im?`Deel nog door de noemer ${nl(n)}.`:'',tip:`(${cz(t)}) : ${nl(n)}`,uit:`${haak(z)} : ${haak(w)} = ${cz(q)}. Controle: ${haak(q)} · ${haak(w)} = ${cz(z)}.`}],
+    res:`${haak(z)} : ${haak(w)} = ${cz(q)}`};
+}
+function vPool(){
+  const r1_=kies([1,1.5,2,3]),r2_=kies([1.5,2,2.5,3]),g1=kies([15,30,45,60,75,90,120,135,150]),g2=kies([15,30,45,60,90,120,-30,-45,-60]);
+  const rr=r1_*r2_,gg=((g1+g2+540)%360)-180===-180?180:((g1+g2+540)%360)-180,P=(r,g)=>C(r*Math.cos(g*Math.PI/180),r*Math.sin(g*Math.PI/180)),z=P(r1_,g1),w=P(r2_,g2),u=P(rr,gg);
+  const s=rr>4.5?4.5/rr:1;
+  return {tag:'meetkundig vermenigvuldigen',ask:`|z| = ${nl(r1_)}, arg(z) = ${g1}°. |w| = ${nl(r2_)}, arg(w) = ${g2}°.`,big:'Bereken |z · w| en arg(z · w).',cap:['Vermenigvuldigen in het vlak','Afstanden vermenigvuldigen, hoeken optellen.'],
+    scene:fa=>vlak({s,pijlen:[{z},{z:w,kleur:AMB},...(fa>=1?[{z:u,kleur:INKT}]:[])],hoeken:[{z,r:.6,tekst:`${g1}°`},{z:w,r:.95,kleur:AMB,tekst:`${g2}°`},...(fa>=1?[{z:u,r:1.35,kleur:INKT,tekst:`${gg}°`}]:[])],
+      punten:[{z,t:'z'},{z:w,t:'w',kleur:AMB},...(fa>=1?[{z:u,t:'z · w',kleur:INKT,links:u.re<0}]:[])],alt:fa>=1?`z · w heeft modulus ${nl(rr)} en argument ${gg}°`:'De pijlen naar z en w'}),
+    steps:[{t:'Bereken modulus en argument van z · w',type:'getal',hint:'Vermenigvuldigen: de moduli vermenigvuldigen en de argumenten optellen.',velden:[{l:'|z · w|',a:rr},hoekVeld('arg(z · w)',gg,.5)],
+      diagFn:v=>Math.abs(v[0]-(r1_+r2_))<.01&&r1_+r2_!==rr?'De moduli vermenigvuldig je, niet optellen.':Math.abs(v[1]-g1*g2)<.5?'De argumenten tel je op, niet vermenigvuldigen.':'',tip:`${nl(r1_)} × ${nl(r2_)} en ${g1}° + ${g2<0?'('+g2+'°)':g2+'°'}`,uit:`|z · w| = ${nl(rr)} en arg(z · w) = ${gg}°${g1+g2!==gg?` (${g1+g2}° is dezelfde richting)`:''}`}],
+    res:`|z · w| = ${nl(rr)}, arg = ${gg}°`};
+}
+const LEVELS=[
+  {id:1,title:'Optellen en aftrekken',desc:'Tel de reële delen en de imaginaire delen apart op. In het vlak is dat verschuiven.',ex:'(2 + i) + (1 + 3i) = 3 + 4i',maak:vOptel},
+  {id:2,title:'Vermenigvuldigen',desc:'Werk de haakjes uit en gebruik i² = −1.',ex:'(2 + i)(1 + 3i) = −1 + 7i',maak:vMaal},
+  {id:3,title:'Geconjugeerde',desc:'Spiegel in de reële as. z · z̄ is altijd een gewoon getal.',ex:'z = 3 + 2i, z̄ = 3 − 2i',maak:vConj},
+  {id:4,title:'Modulus',desc:'De afstand tot 0, met Pythagoras.',ex:'|3 + 4i| = 5',maak:vMod},
+  {id:5,title:'Argument',desc:'De hoek met de positieve reële as. Let op het kwadrant.',ex:'arg(−3 + 3i) = 135°',maak:vArg},
+  {id:6,title:'Delen',desc:'Vermenigvuldig teller en noemer met de geconjugeerde van de noemer.',ex:'(5 + 5i) : (1 + 2i) = 3 − i',maak:vDeel},
+  {id:7,title:'Vermenigvuldigen in het vlak',desc:'Moduli vermenigvuldigen, argumenten optellen.',ex:'2 · 3 = 6 en 30° + 45° = 75°',maak:vPool},
+  {id:8,title:'Alles door elkaar',desc:'Kies zelf de goede aanpak.',ex:'mix',maak:()=>kies([vOptel,vMaal,vConj,vMod,vArg,vDeel,vPool])()},
+];
+const startBeeld=()=>{const z=C(2,1),w=C(1,2),r=mul(z,w);return vlak({s:.8,pijlen:[{z},{z:w,kleur:AMB},{z:r,kleur:INKT}],hoeken:[{z,r:.7},{z:r,r:1.1,kleur:INKT}],punten:[{z,t:'2 + i'},{z:w,t:'1 + 2i',kleur:AMB},{z:r,t:'(2 + i)(1 + 2i) = 5i',kleur:INKT}],alt:'2 + i keer 1 + 2i is 5i: de hoeken tellen op'});};
+
+/* ---------- Vrij proberen ---------- */
+const BEW=[['plus','z + w'],['min','z − w'],['maal','z · w'],['deel','z : w'],['conj','z̄']];
+let V=(()=>{const v=lees('vrij',null);return v&&v.z&&v.w&&BEW.some(b=>b[0]===v.b)?v:{z:C(2,1),w:C(1,2),b:'maal'};})();
+function vrijUitkomst(){const {z,w,b}=V;
+  if(b==='deel'&&absC(w)<1e-9)return null;
+  return {plus:som(z,w),min:min(z,w),maal:mul(z,w),deel:b==='deel'?deel(z,w):null,conj:conj(z)}[b];}
+function vrijBeeld(){
+  bewaar('vrij',V);
+  const {z,w,b}=V,u=vrijUitkomst(),eenmaal=b==='conj',hs=[{k:'z',z,naam:'Punt z',t:'z'},...(eenmaal?[]:[{k:'w',z:w,naam:'Punt w',t:'w'}])];
+  const o={handles:hs,pijlen:[{z},...(eenmaal?[]:[{z:w,kleur:AMB}])],punten:[],hoeken:[],vlakken:[]};
+  if(u){o.punten.push({z:u,t:cz(u),kleur:INKT,links:u.re<0});
+    if(b==='plus'){o.vlakken.push({pts:[C(0),z,u,w]});o.pijlen.push({van:z,z:u,kleur:AMB,stippel:true});}
+    if(b==='min')o.pijlen.push({van:w,z,kleur:INKT,stippel:true},{z:u,kleur:INKT});
+    if(b==='maal'||b==='deel'){o.pijlen.push({z:u,kleur:INKT});if(absC(z)>1e-9)o.hoeken.push({z,r:.6});if(absC(w)>1e-9)o.hoeken.push({z:w,r:.9,kleur:AMB});if(absC(u)>1e-9)o.hoeken.push({z:u,r:1.25,kleur:INKT});}
+    if(b==='conj')o.vlakken.push({pts:[z,u]});}
+  o.alt=`z = ${cz(z)}${eenmaal?'':`, w = ${cz(w)}`}. ${u?`Uitkomst ${cz(u)}`:'Delen door 0 kan niet'}`;
+  TK={get:k=>[V[k].re,V[k].im],zet:(k,x,y)=>{V[k]=C(x,y);vrijBeeld();},stap:.5};
+  o.s=Math.max(.35,past(z,w,...(u?[u]:[])));
+  toon(vlak(o));
+  const naam=BEW.find(x=>x[0]===b)[1];
+  caption(esc(`${naam} = ${u?cz(u):'?'}`),u?esc(b==='maal'||b==='deel'?`Modulus ${nl(r2(absC(u)))}, argument ${absC(u)>1e-9?hoek(argD(u)):'—'}.`:'Sleep z en w in het beeld.'):'Delen door 0 kan niet. Verplaats w.');
+  const rw=(a,c)=>`<tr><td>${a}</td><td>${esc(c)}</td></tr>`,info=p=>absC(p)>1e-9?`${cz(p)} · modulus ${nl(r2(absC(p)))} · argument ${hoek(argD(p))}`:'0';
+  if($('#vtab'))$('#vtab').innerHTML=rw('z',info(z))+(eenmaal?'':rw('w',info(w)))+rw(naam,u?info(u):'delen door 0 kan niet');
+  if($('#vuit')){const t={plus:'Tel de reële delen op en de imaginaire delen. In het beeld: schuif z op met w.',min:'Trek de delen af. In het beeld: de pijl van w naar z.',
+    maal:'De moduli worden vermenigvuldigd en de argumenten opgeteld.',deel:'De moduli worden gedeeld en de argumenten afgetrokken.',conj:'Spiegel z in de reële as. z · z̄ = |z|².'}[b];$('#vuit').textContent=t;}
+}
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Sleep de punten z en w in het beeld, of gebruik Tab en de pijltjes. Kies een bewerking. Je ziet de uitkomst als punt, met de modulus en het argument.</p>','Sleep z en w en kies een bewerking.')}
+    <div class="pick"><h3 id="blbl">Kies een bewerking</h3><div class="actions" role="group" aria-labelledby="blbl">${BEW.map(([k,t])=>`<button type="button" class="chipbtn" data-b="${k}" aria-pressed="${V.b===k}">${t}</button>`).join('')}</div>
+      <p class="hand" id="vuit"></p></div>
+    <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{V.b=x.dataset.b;renderVrij();$(`[data-b="${V.b}"]`)?.focus();});
+  $('#vreset').onclick=()=>{V={z:C(2,1),w:C(1,2),b:V.b};vrijBeeld();};
+  vrijBeeld();
+}
+
+/* ---------- Uitleg ---------- */
+const z0=C(2,1),w0=C(1,3);
+const WALKS=[
+  {n:'Optellen',s:[
+    {t:'Optellen is verschuiven',p:'(2 + i) + (1 + 3i): tel de reële delen op (2 + 1 = 3) en de imaginaire delen (1 + 3 = 4). De uitkomst is <b>3 + 4i</b>. In het beeld schuif je de pijl van z op met w.',sc:()=>beweeg(t=>{const v=C(z0.re*t,z0.im*t);return vlak({pijlen:[{z:z0},{z:w0,kleur:AMB},{van:v,z:som(v,w0),kleur:AMB,stippel:true}],vlakken:t>=1?[{pts:[C(0),z0,som(z0,w0),w0]}]:[],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},...(t>=1?[{z:som(z0,w0),t:'3 + 4i',kleur:INKT}]:[])],alt:'2 + i plus 1 + 3i is 3 + 4i, een parallellogram'});},2000)},
+    {t:'Aftrekken',p:'(3 + 2i) − (1 + 3i) = (3 − 1) + (2 − 3)i = <b>2 − i</b>. Trek ook de imaginaire delen af. In het beeld is z − w de pijl van w naar z.',sc:()=>vlak({pijlen:[{z:C(3,2)},{z:w0,kleur:AMB},{van:w0,z:C(3,2),kleur:INKT,stippel:true},{z:C(2,-1),kleur:INKT}],punten:[{z:C(3,2),t:'3 + 2i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:C(2,-1),t:'2 − i',kleur:INKT}],alt:'3 + 2i min 1 + 3i is 2 − i'})}]},
+  {n:'Vermenigvuldigen',s:[
+    {t:'Haakjes uitwerken',p:'(2 + i)(1 + 3i) = 2 + 6i + i + 3i². Omdat i² = −1 wordt 3i² gelijk aan −3. Samen: 2 − 3 + 7i = <b>−1 + 7i</b>.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:mul(z0,w0),t:'−1 + 7i',kleur:INKT,links:true}],alt:'2 + i keer 1 + 3i is −1 + 7i'})},
+    {t:'Hoeken optellen',p:'Kijk naar de hoeken. 2 + i maakt 26,6° met de reële as, 1 + 3i maakt 71,6°. Het product maakt 26,6° + 71,6° = <b>98,1°</b>. Vermenigvuldigen <b>telt de hoeken op</b>.',sc:()=>beweeg(t=>{const u=mul(z0,deelW(w0,t));return vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:u,kleur:INKT}],hoeken:[{z:z0,r:1.2,tekst:'26,6°'},{z:w0,r:2.1,kleur:AMB,tekst:'71,6°'},{z:u,r:3.2,kleur:INKT,tekst:t>=1?'98,1°':''}],alt:'z draait 71,6° verder en rekt: de hoeken tellen op tot 98,1°'});},2400)},
+    {t:'Afstanden vermenigvuldigen',p:'De afstanden tot 0 zijn √5 ≈ 2,24 en √10 ≈ 3,16. Het product ligt op √50 ≈ 7,07 = 2,24 × 3,16. Vermenigvuldigen <b>vermenigvuldigt de afstanden</b>. Dat is precies het draaien en rekken uit Imaginaire getallen.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2,24'},{z:w0,t:'3,16',kleur:AMB},{z:mul(z0,w0),t:'7,07',kleur:INKT,links:true}],alt:'De afstanden 2,24 en 3,16 geven samen 7,07'})}]},
+  {n:'Geconjugeerde en modulus',s:[
+    {t:'Spiegelen',p:'De <b>geconjugeerde</b> van z = 3 + 2i is z̄ = <b>3 − 2i</b>. Het reële deel blijft gelijk, het teken van het imaginaire deel draait om. In het vlak: spiegelen in de reële as.',sc:()=>vlak({punten:[{z:C(3,2),t:'z = 3 + 2i'},{z:C(3,-2),t:'z̄ = 3 − 2i',kleur:AMB}],vlakken:[{pts:[C(3,2),C(3,-2)]}],alt:'3 + 2i en 3 − 2i, gespiegeld in de reële as'})},
+    {t:'z · z̄ is een gewoon getal',p:'(3 + 2i)(3 − 2i) = 9 − 6i + 6i − 4i² = 9 + 4 = <b>13</b>. De termen met i vallen weg. Zo is het altijd: z · z̄ = a² + b².',sc:()=>vlak({punten:[{z:C(3,2),t:'z'},{z:C(3,-2),t:'z̄',kleur:AMB},{z:C(13),t:'13',kleur:INKT}],s:.38,alt:'z keer z̄ is 13, op de reële as'})},
+    {t:'Modulus',p:'De <b>modulus</b> |z| is de afstand van z tot 0. Met Pythagoras: |3 + 4i| = √(3² + 4²) = √25 = <b>5</b>. Ook geldt z · z̄ = |z|².',sc:()=>vlak({pijlen:[{z:C(3,4)}],vlakken:[{pts:[C(0),C(3),C(3,4)]}],punten:[{z:C(3,4),t:'3 + 4i'}],kop:'|3 + 4i| = 5',alt:'Een rechthoekige driehoek met zijden 3 en 4 en schuine zijde 5'})}]},
+  {n:'Argument',s:[
+    {t:'De hoek',p:'Het <b>argument</b> arg(z) is de hoek tussen de positieve reële as en de pijl naar z. Linksom is positief. Bij z = 3 + 2i: tan⁻¹(2 / 3) ≈ <b>33,7°</b>.',sc:()=>vlak({pijlen:[{z:C(3,2)}],hoeken:[{z:C(3,2),r:1.3,tekst:'33,7°'}],punten:[{z:C(3,2),t:'3 + 2i'}],alt:'Het argument van 3 + 2i is 33,7°'})},
+    {t:'Let op het kwadrant',p:'Bij z = −3 + 3i geeft tan⁻¹(3 / −3) = −45°. Maar z ligt linksboven! Links van de imaginaire as tel je <b>180°</b> erbij: arg(z) = −45° + 180° = <b>135°</b>.',sc:()=>vlak({pijlen:[{z:C(-3,3)}],hoeken:[{z:C(-3,3),r:1.3,tekst:'135°'}],punten:[{z:C(-3,3),t:'−3 + 3i',links:true}],alt:'Het argument van −3 + 3i is 135°'})},
+    {t:'Onder de reële as',p:'Onder de reële as is het argument negatief, bijvoorbeeld arg(2 − 2i) = −45°. Je mag ook 315° zeggen: dat is dezelfde richting.',sc:()=>vlak({pijlen:[{z:C(2,-2)}],hoeken:[{z:C(2,-2),r:1.3,tekst:'−45°'}],punten:[{z:C(2,-2),t:'2 − 2i'}],alt:'Het argument van 2 − 2i is −45°'})}]},
+  {n:'Delen',s:[
+    {t:'De truc',p:'Bereken (5 + 5i) : (1 + 2i). Vermenigvuldig teller en noemer met de geconjugeerde van de noemer: <b>1 − 2i</b>. De noemer wordt (1 + 2i)(1 − 2i) = 1 + 4 = <b>5</b>.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB}],s:.75,alt:'De punten 5 + 5i en 1 + 2i'})},
+    {t:'Uitrekenen',p:'De teller: (5 + 5i)(1 − 2i) = 5 − 10i + 5i − 10i² = 15 − 5i. Deel door 5: <b>3 − i</b>. Controle: (3 − i)(1 + 2i) = 3 + 6i − i + 2 = 5 + 5i. Klopt!',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB},{z:C(3,-1),t:'3 − i',kleur:INKT}],s:.75,alt:'5 + 5i gedeeld door 1 + 2i is 3 − i'})},
+    {t:'Delen in het vlak',p:'Delen is het omgekeerde van vermenigvuldigen: de afstanden <b>delen</b> en de hoeken <b>aftrekken</b>. 45° − 63,4° = −18,4°: dat is het argument van 3 − i.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],hoeken:[{z:C(5,5),r:2.2,tekst:'45°'},{z:C(1,2),r:1.2,kleur:AMB,tekst:'63,4°'},{z:C(3,-1),r:3,kleur:INKT,tekst:'−18,4°'}],s:.75,alt:'De hoeken 45° min 63,4° geven −18,4°'})}]}
+];
+
+const LAB={id:'complexe-getallen',titel:'Rekenen met complexe getallen',LEVELS,startBeeld,startCap:'Rekenen met complexe getallen',WALKS,renderVrij,ROUND_LEN:6,MASTER:5,
+  leerpadNoot:'Nieuw met i? Begin bij <a href="imaginaire-getallen.html">Imaginaire getallen</a>.',
+  uitlegInfo:['Wat is een complex getal?','Een complex getal is a + bi, met a en b gewone getallen en i² = −1. a is het reële deel, b het imaginaire deel. Je tekent het als punt in het complexe vlak.'],
+  doelen:['Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.','Je kunt complexe getallen vermenigvuldigen met i² = −1.','Je kunt de geconjugeerde bepalen en z · z̄ berekenen.','Je kunt de modulus berekenen.','Je kunt het argument berekenen, ook links van de imaginaire as.','Je kunt delen door een complex getal.','Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.'],
+  opRij:`<table><thead><tr><th>Bewerking</th><th>Regel</th></tr></thead><tbody>
+    <tr><td>optellen</td><td>(a + bi) + (c + di) = (a + c) + (b + d)i</td></tr>
+    <tr><td>vermenigvuldigen</td><td>(a + bi)(c + di) = (ac − bd) + (ad + bc)i</td></tr>
+    <tr><td>geconjugeerde</td><td>z̄ = a − bi en z · z̄ = a² + b²</td></tr>
+    <tr><td>modulus</td><td>|z| = √(a² + b²)</td></tr>
+    <tr><td>argument</td><td>tan⁻¹(b / a), links van de imaginaire as + 180°</td></tr>
+    <tr><td>delen</td><td>teller en noemer keer de geconjugeerde van de noemer</td></tr></tbody></table>
+    <p class="hand">Vermenigvuldigen: moduli keer, argumenten plus. Delen: moduli delen, argumenten min.</p>`};
+start();
+</script>
+</body>
+</html>

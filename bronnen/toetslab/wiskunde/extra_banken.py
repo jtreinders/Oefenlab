@@ -614,4 +614,269 @@ OPP = dict(
     fams=[op_rechthoek, op_rechthoek_zijde, op_driehoek, op_stomp, op_par, op_trap, op_ruit, op_vlieger, op_verdeel, op_inlijst, op_omtrek, op_cirkelopp,
           op_balk, op_kubus, op_prisma, op_piramide, op_cilinder, op_bol, op_kegel, op_hectare, op_prijs, op_raam])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP]
+# =============================== IMAGINAIRE GETALLEN ===============================
+# Bij het lab Imaginaire getallen: vermenigvuldigen is rekken en draaien, i is een kwartslag.
+SUPC = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+def ig_sup(n): return ''.join(SUPC[int(c)] for c in str(n))
+def ig_cz(a, b):
+    """Complex getal als tekst: 3 + 2i, −2 − i, i, 0."""
+    im = lambda k: ('' if abs(k) == 1 else nl(abs(k))) + 'i'
+    if b == 0: return nl(a)
+    if a == 0: return ('−' if b < 0 else '') + im(b)
+    return f'{nl(a)} {"−" if b < 0 else "+"} {im(b)}'
+def ig_haak(a, b): return f'({ig_cz(a, b)})' if (a and b) or a < 0 or b < 0 else ig_cz(a, b)
+def ig_mc(R, ld, q, goed, fout, uitleg, rtti='T1'):
+    opts = [goed] + fout; R.shuffle(opts)
+    return mc(ld, q, opts, opts.index(goed), uitleg, rtti)
+def ig_doet(a, b):
+    r = math.hypot(a, b); g = round(math.degrees(math.atan2(b, a)))
+    rek = '' if abs(r - 1) < 1e-9 else f'{"rekken" if r > 1 else "krimpen"} met factor {nl(r, 2)}'
+    if g == 0: return (rek[0].upper() + rek[1:]) if rek else 'Niets: alles blijft staan'
+    draai = 'een halve slag' if abs(g) == 180 else f'een kwartslag {"linksom" if g > 0 else "rechtsom"}' if abs(g) == 90 else f'{abs(g)}° {"linksom" if g > 0 else "rechtsom"} draaien'
+    draai = draai[0].upper() + draai[1:]
+    return f'{draai} en {rek}' if rek else draai
+def ig_rek(R):
+    w = R.choice([2, 3, -1, -2, -3]); a = R.choice([x for x in (-4, -3, -2, -1, 2, 3, 4) if abs(x * w) <= 12])
+    return gt('rek', f'Je vermenigvuldigt de hele getallenlijn met {nl(w)}. Waar komt {nl(a)} terecht?', a * w,
+              f'{nl(a)} × {nl(w)} = {nl(a*w)}.' + (' Keer een negatief getal draait de lijn een halve slag.' if w < 0 else ' De lijn rekt uit.'), tol=0.005, rtti='T1', fouten=[[-a*w, 'Let op het teken: keer een negatief getal draait de lijn een halve slag.']])
+def ig_rek_mc(R):
+    w = R.choice([2, 3, 4, 0.5, -1, -2, -3])
+    goed = ig_doet(w, 0)
+    fout = [ig_doet(-w, 0), 'Een kwartslag linksom' + ('' if abs(w) == 1 else f' en {"rekken" if abs(w) > 1 else "krimpen"} met factor {nl(abs(w))}')]
+    return ig_mc(R, 'rek', f'Wat doet vermenigvuldigen met {nl(w)} met de getallenlijn?', goed, fout,
+                 'Een positief getal rekt of krimpt. Een negatief getal draait ook een halve slag om 0.', 'R')
+def ig_kwart(R):
+    k = R.choice([-4, -3, -2, -1, 1, 2, 3, 4]); reel = R.random() < 0.5
+    a, b = (k, 0) if reel else (0, k)
+    ia, ib = -b, a
+    return ig_mc(R, 'kwart', f'Waar komt {ig_cz(a, b)} terecht als je vermenigvuldigt met i?', ig_cz(ia, ib), [ig_cz(-ia, -ib), ig_cz(-a, -b)],
+                 f'Keer i is een kwartslag linksom. {ig_haak(a, b)} · i = {ig_cz(ia, ib)}.', 'T1')
+def ig_ii(R):
+    k = R.choice([2, 3, 4, 5, 6, 7, -2, -3, -5])
+    return gt('kwart', f'Bereken i · i · {ig_haak(k, 0)}.', -k, f'i · i = −1 (twee kwartslagen). −1 · {nl(k)} = {nl(-k)}.', tol=0.005, rtti='T1', fouten=[[k, 'i · i is −1, niet 1.']])
+def ig_macht(R):
+    n = R.randint(3, 30)
+    return mc('macht', f'Hoeveel is i{ig_sup(n)}?', ['1', 'i', '−1', '−i'], n % 4,
+              f'{n} = {n//4} × 4 + {n%4}. Vier kwartslagen is een heel rondje. Dus i{ig_sup(n)} = i{ig_sup(n%4)} = {["1","i","−1","−i"][n%4]}.', 'T1')
+def ig_macht_som(R):
+    p, q = R.sample([2, 4, 6, 8, 10, 12, 14], 2)
+    w = (1 if p % 4 == 0 else -1) + (1 if q % 4 == 0 else -1)
+    return gt('macht', f'Bereken i{ig_sup(p)} + i{ig_sup(q)}.', w, f'i{ig_sup(p)} = {nl(1 if p%4==0 else -1)} en i{ig_sup(q)} = {nl(1 if q%4==0 else -1)}. Samen {nl(w)}.', tol=0.005, rtti='T2')
+def ig_vlak(R):
+    a = R.choice([-4, -3, -2, -1, 1, 2, 3, 4]); b = R.choice([x for x in (-4, -3, -2, -1, 1, 2, 3, 4) if abs(x) != abs(a)])
+    zin = f'{nl(abs(a))} naar {"links" if a < 0 else "rechts"} en {nl(abs(b))} naar {"beneden" if b < 0 else "boven"}'
+    return ig_mc(R, 'vlak', f'Een punt ligt {zin} vanaf 0. Welk getal is dat?', ig_cz(a, b), [ig_cz(b, a), ig_cz(a, -b)],
+                 f'Opzij is het reële deel ({nl(a)}), omhoog of omlaag het imaginaire deel ({nl(b)}).', 'R')
+def ig_imdeel(R):
+    a = R.choice([-5, -3, -2, 2, 3, 4, 6]); b = R.choice([x for x in (-4, -3, -2, 2, 3, 5) if x != a])
+    return gt('vlak', f'Wat is het imaginaire deel van {ig_cz(a, b)}?', b, f'Het imaginaire deel is het getal voor i: {nl(b)}.', tol=0.005, rtti='R', fouten=[[a, 'Dat is het reële deel. Het imaginaire deel staat voor i.']])
+def ig_keeri(R):
+    a = R.choice([-3, -2, -1, 1, 2, 3, 4]); b = R.choice([x for x in (-3, -2, -1, 1, 2, 3, 4) if abs(x) != abs(a)])
+    return ig_mc(R, 'keeri', f'Bereken i · {ig_haak(a, b)}.', ig_cz(-b, a), [ig_cz(b, -a), ig_cz(b, a), ig_cz(-a, -b)],
+                 f'i · {ig_haak(a, b)} = {nl(a)}i {"−" if b < 0 else "+"} {nl(abs(b))}i². Omdat i² = −1 is dat {ig_cz(-b, a)}.', 'T1')
+def ig_keeri_re(R):
+    a = R.choice([-3, -2, 1, 2, 3, 5]); b = R.choice([x for x in (-4, -3, -2, 2, 3, 4) if abs(x) != abs(a)])
+    return gt('keeri', f'Bereken i · {ig_haak(a, b)}. Wat is het reële deel van de uitkomst?', -b,
+              f'i · {ig_haak(a, b)} = {ig_cz(-b, a)}. Het reële deel is {nl(-b)}.', tol=0.005, rtti='T1', fouten=[[b, 'Vergeet niet dat i² = −1.'], [a, 'Dat is het imaginaire deel van de uitkomst.']])
+def ig_draai_mc(R):
+    a, b = R.choice([(1, 1), (1, -1), (-1, 1), (0, 2), (0, -1), (-2, 0)])
+    goed = ig_doet(a, b)
+    kand = [ig_doet(*w) for w in [(1, 1), (1, -1), (-1, 1), (0, 1), (0, -1), (0, 2), (2, 0), (-1, 0), (-2, 0), (1, 0.5)]]
+    fout = [t for t in dict.fromkeys(kand) if t != goed]
+    fout = R.sample(fout, 3)
+    return ig_mc(R, 'eenplusi', f'Wat doet vermenigvuldigen met {ig_cz(a, b)} met de punten van het vlak?', goed, fout,
+                 f'Het punt {ig_cz(a, b)} ligt op afstand {nl(math.hypot(a, b), 2)} van 0, onder een hoek van {round(math.degrees(math.atan2(b, a)))}°. Zo ver draait en rekt het.', 'T2')
+def ig_eenplusi(R):
+    a, b = R.choice([(1, 1), (2, 1), (1, 2), (3, 1), (2, -1), (-1, 2), (3, 2), (1, -3)])
+    re, im = a - b, a + b
+    deel = R.choice(['re', 'im'])
+    return gt('eenplusi', f'Bereken (1 + i) · {ig_haak(a, b)}. Wat is het {"reële" if deel == "re" else "imaginaire"} deel van de uitkomst?', re if deel == 're' else im,
+              f'(1 + i) · {ig_haak(a, b)} = {ig_haak(a, b)} + i · {ig_haak(a, b)} = {ig_haak(a, b)} + {ig_haak(-b, a)} = {ig_cz(re, im)}.', tol=0.005, rtti='T2',
+              fouten=[[im if deel == 're' else re, 'Dat is het andere deel van de uitkomst.'], [a + b if deel == 're' else a - b, 'Let op: i² = −1.']])
+
+IMAG = dict(
+    bid='imaginaire-getallen', titel='Imaginaire getallen', pad='../wiskunde/imaginaire-getallen.html', naam='Imaginaire getallen', oefen='?tab=oefen',
+    jaren=[3, 4, 5, 6], niveaus=['vmbo-gt', 'havo', 'vwo'], doelgroep='instap complexe getallen',
+    oms='Vermenigvuldigen als rekken en draaien, i als kwartslag en i² = −1, machten van i, punten a + bi in het vlak, keer i en keer 1 + i.',
+    lds=[('rek', 'Je kunt vermenigvuldigen met een positief getal zien als rekken of krimpen vanuit 0, en keer −1 als een halve slag om 0.'),
+         ('kwart', 'Je weet dat vermenigvuldigen met i een kwartslag linksom is, en dat i² = −1.'),
+         ('macht', 'Je kunt machten van i uitrekenen met kwartslagen.'),
+         ('vlak', 'Je kunt een complex getal a + bi als punt in het vlak zetten en aflezen.'),
+         ('keeri', 'Je kunt een complex getal met i vermenigvuldigen, in het beeld en met i² = −1.'),
+         ('eenplusi', 'Je weet dat keer (1 + i) 45° draait en rekt met factor √2 ≈ 1,41, en je kunt ermee rekenen.')],
+    fams=[ig_rek, ig_rek_mc, ig_kwart, ig_ii, ig_macht, ig_macht_som, ig_vlak, ig_imdeel, ig_keeri, ig_keeri_re, ig_draai_mc, ig_eenplusi])
+
+# =============================== REKENEN MET COMPLEXE GETALLEN ===============================
+def cg_nz(R, lo=-4, hi=4): return R.choice([k for k in range(lo, hi + 1) if k])
+def cg_optel(R):
+    a, b, c, d = (cg_nz(R) for _ in range(4)); plus = R.random() < 0.6; op = '+' if plus else '−'
+    re, im = (a + c, b + d) if plus else (a - c, b - d); deel = R.choice(['reële', 'imaginaire'])
+    return gt('optel', f'Bereken {ig_haak(a, b)} {op} {ig_haak(c, d)}. Wat is het {deel} deel van de uitkomst?', re if deel == 'reële' else im,
+              f'{ig_haak(a, b)} {op} {ig_haak(c, d)} = {ig_cz(re, im)}.', tol=0.005, rtti='T1',
+              fouten=[[(b + d) if deel == 'imaginaire' and not plus else (a + c), 'Let op: trek ook de imaginaire delen af.']] if not plus else None)
+def cg_maal(R):
+    a, b, c, d = (cg_nz(R, -3, 3) for _ in range(4)); re, im = a*c - b*d, a*d + b*c
+    return ig_mc(R, 'maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}.', ig_cz(re, im), [ig_cz(a*c + b*d, im), ig_cz(a*c, b*d), ig_cz(re, a*d - b*c)],
+                 f'Uitwerken: {nl(a*c)} + {ig_cz(0, a*d)} + {ig_cz(0, b*c)} + {nl(b*d)}i². Met i² = −1 wordt dat {ig_cz(re, im)}.', 'T1')
+def cg_maal_re(R):
+    a, b, c, d = (cg_nz(R, -4, 4) for _ in range(4)); re = a*c - b*d
+    return gt('maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}. Wat is het reële deel van de uitkomst?', re,
+              f'Het reële deel is {nl(a)} · {ig_haak(c, 0)} + {nl(b)}i · {ig_cz(0, d)} = {nl(a*c)} + {nl(b*d)}i² = {nl(re)}.', tol=0.005, rtti='T1', fouten=[[a*c + b*d, 'Gebruik i² = −1.']])
+def cg_conj(R):
+    a, b = cg_nz(R), cg_nz(R)
+    return ig_mc(R, 'conj', f'Wat is de geconjugeerde van {ig_cz(a, b)}?', ig_cz(a, -b), [ig_cz(-a, b), ig_cz(-a, -b), ig_cz(b, a)] if abs(a) != abs(b) else [ig_cz(-a, b), ig_cz(-a, -b)],
+                 'Bij de geconjugeerde blijft het reële deel gelijk en draait het teken van het imaginaire deel om.', 'R')
+def cg_zz(R):
+    a, b = cg_nz(R, -6, 6), cg_nz(R, -6, 6)
+    return gt('conj', f'z = {ig_cz(a, b)}. Bereken z · z̄.', a*a + b*b, f'z · z̄ = {nl(a)}² + {ig_haak(b, 0)}² = {nl(a*a + b*b)}.', tol=0.005, rtti='T1', fouten=[[a*a - b*b, 'Gebruik i² = −1: het wordt a² + b².']])
+def cg_mod(R):
+    x, y = R.choice([(3, 4), (6, 8), (5, 12), (8, 15), (1, 2), (2, 3), (1, 4), (3, 5), (2, 5)])
+    if R.random() < 0.5: x, y = y, x
+    a, b = x * R.choice([1, -1]), y * R.choice([1, -1]); m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
+    return gt('mod', f'Bereken |{ig_cz(a, b)}|.' + ('' if heel else ' Rond af op twee decimalen.'), round(m, 2) if not heel else round(m),
+              f'|{ig_cz(a, b)}| = √({nl(a)}² + {ig_haak(b, 0)}²) = √{nl(a*a + b*b)}' + (f' = {nl(round(m))}.' if heel else f' ≈ {nl(m, 2)}.'), tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras: kwadrateren, optellen en de wortel nemen.']])
+def cg_arg(R):
+    a, b = cg_nz(R), cg_nz(R); g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
+    return gt('arg', f'Bereken arg({ig_cz(a, b)}) in graden, tussen −180° en 180°. Rond af op één decimaal.', round(g, 1),
+              f'tan⁻¹({nl(b)} / {ig_haak(a, 0)}) ≈ {nl(ruw, 1)}°' + (f'. Het punt ligt links van de imaginaire as, dus {"+" if b > 0 else "−"} 180°: {nl(g, 1)}°.' if a < 0 else '.'), tol=0.06, eenheid='°', rtti='T2',
+              fouten=[[round(ruw, 1), 'Kijk naar het kwadrant: links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
+def cg_deel(R):
+    e, f = cg_nz(R, -3, 3), R.randint(-3, 3); c, d = cg_nz(R, -2, 2), cg_nz(R, -2, 2)
+    zr, zi = e*c - f*d, e*d + f*c
+    return ig_mc(R, 'deel', f'Bereken {ig_haak(zr, zi)} : {ig_haak(c, d)}.', ig_cz(e, f), [ig_cz(-e, f), ig_cz(e, -f), ig_cz(zr*c + zi*d, zi*c - zr*d)] if f else [ig_cz(-e, 0), ig_cz(0, e), ig_cz(zr*c + zi*d, zi*c - zr*d)],
+                 f'Vermenigvuldig teller en noemer met {ig_haak(c, -d)}. De noemer wordt {nl(c*c + d*d)}. Uitkomst: {ig_cz(e, f)}. Controle: {ig_haak(e, f)} · {ig_haak(c, d)} = {ig_cz(zr, zi)}.', 'T2')
+def cg_pool(R):
+    r1, r2 = R.choice([2, 3, 1.5, 4]), R.choice([2, 2.5, 3, 0.5]); g1, g2 = R.choice([20, 30, 45, 60, 100]), R.choice([15, 30, 40, 50, 70])
+    if R.random() < 0.5:
+        return gt('pool', f'|z| = {nl(r1)} en arg(z) = {g1}°. |w| = {nl(r2)} en arg(w) = {g2}°. Bereken |z · w|.', r1*r2, f'Moduli vermenigvuldigen: {nl(r1)} × {nl(r2)} = {nl(r1*r2)}.', tol=0.005, rtti='T1', fouten=[[r1 + r2, 'De moduli vermenigvuldig je, niet optellen.']])
+    return gt('pool', f'|z| = {nl(r1)} en arg(z) = {g1}°. |w| = {nl(r2)} en arg(w) = {g2}°. Bereken arg(z · w).', g1 + g2, f'Argumenten optellen: {g1}° + {g2}° = {g1 + g2}°.', tol=0.05, eenheid='°', rtti='T1', fouten=[[g1 * g2, 'De argumenten tel je op.']])
+
+CREK = dict(
+    bid='complexe-getallen', titel='Rekenen met complexe getallen', pad='../wiskunde/complexe-getallen.html', naam='Rekenen met complexe getallen', oefen='?tab=oefen',
+    jaren=[4, 5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D',
+    oms='Optellen, vermenigvuldigen en delen van complexe getallen, geconjugeerde, modulus en argument, en vermenigvuldigen in het vlak.',
+    lds=[('optel', 'Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.'),
+         ('maal', 'Je kunt complexe getallen vermenigvuldigen met i² = −1.'),
+         ('conj', 'Je kunt de geconjugeerde bepalen en z · z̄ berekenen.'),
+         ('mod', 'Je kunt de modulus berekenen.'),
+         ('arg', 'Je kunt het argument berekenen, ook links van de imaginaire as.'),
+         ('deel', 'Je kunt delen door een complex getal.'),
+         ('pool', 'Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.')],
+    fams=[cg_optel, cg_maal, cg_maal_re, cg_conj, cg_zz, cg_mod, cg_arg, cg_deel, cg_pool])
+
+# =============================== POOLVORM EN EULER ===============================
+def pe_pi(g):
+    """Hoek als veelvoud van π (stappen van 15°), anders in graden."""
+    if g == 0: return '0'
+    if g % 15: return f'{nl(g)}°'
+    t = g // 15; k = math.gcd(abs(t), 12); a, n = t // k, 12 // k
+    return f'{"−" if a < 0 else ""}{"" if abs(a) == 1 else abs(a)}π{"" if n == 1 else "/" + str(n)}'
+def pe_pool(r, g): return f'{"" if r == 1 else nl(r) + " · "}e^({"−" if g < 0 else ""}i·{pe_pi(abs(g))})'
+def pe_norm(g):
+    h = g % 360
+    return h - 360 if h > 180 else h
+def pe_r(R):
+    a, b = R.choice([(3, 4), (-3, 4), (5, -12), (-6, -8), (1, 1), (-2, 2), (2, -3), (-1, 3)])
+    m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken r' + ('.' if heel else ' op twee decimalen.'), round(m) if heel else round(m, 2), f'r = √({nl(a)}² + {ig_haak(b, 0)}²) {"=" if heel else "≈"} {nl(m, 2)}.', tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras.']])
+def pe_phi(R):
+    a, b = R.choice([(1, 1), (-1, 1), (-2, -2), (3, -3), (1, 2), (-3, 1), (-2, -5), (4, -1)])
+    g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken φ in graden, tussen −180° en 180°, op één decimaal.', round(g, 1), f'φ = arg({ig_cz(a, b)}) ≈ {nl(g, 1)}°.', tol=0.06, eenheid='°', rtti='T2',
+              fouten=[[round(ruw, 1), 'Links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
+def pe_a(R):
+    r, g = R.choice([2, 3, 4]), R.choice([30, 60, 120, 135, 150, -30, -60, -135])
+    deel = R.choice(['reële', 'imaginaire']); w = r * (math.cos(math.radians(g)) if deel == 'reële' else math.sin(math.radians(g)))
+    return gt('pool', f'Schrijf {pe_pool(r, g)} als a + bi. Wat is het {deel} deel? Rond af op twee decimalen.', round(w, 2), f'{"a = r · cos φ" if deel == "reële" else "b = r · sin φ"} = {nl(r)} · {"cos" if deel == "reële" else "sin"} {nl(g)}° ≈ {nl(w, 2)}.', tol=0.006, rtti='T1')
+def pe_euler(R):
+    k = R.choice([1, 2, 3, 4, 5, 6, -1, -2])
+    return mc('euler', f'Hoeveel is e^({"−" if k < 0 else ""}i·{pe_pi(abs(k) * 90)})?', ['1', 'i', '−1', '−i'], (k % 4),
+              f'e^(iφ) = cos φ + i · sin φ. {pe_pi(k * 90)} is {nl(k * 90)}°: {["1", "i", "−1", "−i"][k % 4]}.', 'T1')
+def pe_euler_cos(R):
+    g = R.choice([30, 45, 60, 120, 135, 150, 210, 300])
+    return gt('euler', f'e^(i·{pe_pi(g)}) = a + bi. Bereken a op twee decimalen.', round(math.cos(math.radians(g)), 2), f'a = cos {pe_pi(g)} = cos {g}° ≈ {nl(math.cos(math.radians(g)), 2)}.', tol=0.006, rtti='T1',
+              fouten=[[round(math.sin(math.radians(g)), 2), 'Dat is sin φ, het imaginaire deel.']])
+def pe_maal(R):
+    r1, r2, g1, g2 = R.choice([2, 3, 4, 6]), R.choice([2, 3, 0.5]), R.choice([30, 45, 60, 120]), R.choice([15, 30, 45, 90])
+    maal = R.random() < 0.5
+    if R.random() < 0.5:
+        return gt('maal', f'Bereken de modulus van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', r1 * r2 if maal else r1 / r2, f'Moduli {"vermenigvuldigen" if maal else "delen"}: {nl(r1)} {"×" if maal else ":"} {nl(r2)} = {nl(r1 * r2 if maal else r1 / r2, 3)}.', tol=0.006, rtti='T1',
+                  fouten=[[r1 + r2 if maal else r1 * r2, 'Vermenigvuldigen: moduli keer. Delen: moduli delen.']])
+    g = g1 + g2 if maal else g1 - g2
+    return gt('maal', f'Bereken het argument (in graden) van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', g, f'Argumenten {"optellen" if maal else "aftrekken"}: {g1}° {"+" if maal else "−"} {g2}° = {g}°.', tol=0.05, eenheid='°', rtti='T1',
+              fouten=[[g1 - g2 if maal else g1 + g2, 'Vermenigvuldigen: argumenten optellen. Delen: aftrekken.']])
+def pe_macht(R):
+    n = R.randint(3, 10)
+    return gt('macht', f'Bereken de modulus van (1 + i){ig_sup(n)}. Rond af op twee decimalen.', round(2 ** (n / 2), 2), f'|1 + i| = √2, dus de modulus is (√2){ig_sup(n)} ≈ {nl(2 ** (n / 2), 2)}.', tol=0.006, rtti='T1', fouten=[[round(n * math.sqrt(2), 2), 'Neem de modulus tot de macht, niet keer n.']])
+def pe_macht_arg(R):
+    r, g, n = R.choice([2, 1, 3]), R.choice([30, 40, 45, 50, 60, 75]), R.randint(3, 9)
+    return gt('macht', f'Bereken het argument van ({pe_pool(r, g)}){ig_sup(n)} in graden, tussen −180° en 180°.', pe_norm(n * g), f'De Moivre: {n} × {g}° = {n * g}°. Tussen −180° en 180° is dat {nl(pe_norm(n * g))}°.', tol=0.05, eenheid='°', rtti='T2')
+def pe_wortel(R):
+    n, ri, g = R.choice([2, 3, 4, 5]), R.choice([2, 3]), R.choice([0, 60, 90, 180])
+    return gt('wortel', f'Los op: z{ig_sup(n)} = {pe_pool(ri ** n, g)}. Wat is de modulus van de oplossingen?', ri, f'De modulus is de {n}e-machtswortel van {nl(ri ** n)}: {nl(ri)}.', tol=0.006, rtti='T1', fouten=[[ri ** n / n, f'Neem de {n}e-machtswortel, niet delen door {n}.']])
+def pe_wortel_hoek(R):
+    n = R.choice([3, 4, 5, 6, 8, 10]); w = R.choice(['1', '−1', 'i', '8', '16i'])
+    return gt('wortel', f'De oplossingen van z{ig_sup(n)} = {w} liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?', 360 / n, f'Er zijn {n} oplossingen, gelijk verdeeld over 360°: 360° : {n} = {nl(360 / n, 1)}°.', tol=0.06, eenheid='°', rtti='T1', fouten=[[n, f'Deel 360° door {n}.']])
+POOL = dict(
+    bid='poolvorm-euler', titel='Poolvorm en Euler', pad='../wiskunde/poolvorm-euler.html', naam='Poolvorm en Euler', oefen='?tab=oefen',
+    jaren=[5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
+    oms='Poolvorm r · e^(iφ), de formule van Euler, vermenigvuldigen en delen in poolvorm, De Moivre en n-de-machtswortels.',
+    lds=[('pool', 'Je kunt een complex getal omzetten naar poolvorm r · e^(iφ) en terug naar a + bi.'),
+         ('euler', 'Je kent de formule van Euler, e^(iφ) = cos φ + i · sin φ, en je weet dat e^(iπ) = −1.'),
+         ('maal', 'Je kunt in poolvorm vermenigvuldigen en delen.'),
+         ('macht', 'Je kunt machten berekenen met De Moivre.'),
+         ('wortel', 'Je kunt de n oplossingen van zⁿ = w vinden.')],
+    fams=[pe_r, pe_phi, pe_a, pe_euler, pe_euler_cos, pe_maal, pe_macht, pe_macht_arg, pe_wortel, pe_wortel_hoek])
+
+# =============================== VERGELIJKINGEN MET COMPLEXE OPLOSSINGEN ===============================
+def cv_kv(a, b, c, x='z'):
+    t = lambda k, s, e: '' if not k else (('−' if k < 0 else '') if e else (' − ' if k < 0 else ' + ')) + ('' if abs(k) == 1 and s else nl(abs(k))) + s
+    return t(a, x + '²', True) + t(b, x, False) + t(c, '', False) + ' = 0'
+def cv_paar(R, metA=False):
+    p, q = R.randint(-3, 3), R.choice([1, 2, 3]); a = R.choice([2, -1, 3]) if metA else 1
+    return p, q, a, -2 * p * a, (p * p + q * q) * a
+def cv_neg(R):
+    k = R.choice([4, 9, 16, 25, 36, 49, 64, 81, 100, 121])
+    return gt('neg', f'Los op: z² = −{k}. Geef het getal voor i bij de oplossing met de plus.', math.isqrt(k), f'(±{math.isqrt(k)}i)² = {k} · i² = −{k}. Dus z = ±{math.isqrt(k)}i.', tol=0.005, rtti='R', fouten=[[k, 'Neem nog de wortel.']])
+def cv_disc(R):
+    p, q, a, b, c = cv_paar(R, R.random() < 0.3)
+    return gt('disc', f'Bereken de discriminant van {cv_kv(a, b, c)}.', b * b - 4 * a * c, f'D = b² − 4ac = {nl(b * b)} − {nl(4 * a * c)} = {nl(b * b - 4 * a * c)}.', tol=0.005, rtti='T1', fouten=[[b * b + 4 * a * c, 'Het is min 4ac.']])
+def cv_disc_mc(R):
+    soort = R.choice(['neg', 'pos', 'nul'])
+    if soort == 'neg': p, q, a, b, c = cv_paar(R)
+    elif soort == 'nul': p = R.choice([-3, -2, -1, 1, 2, 3]); b, c = -2 * p, p * p
+    else: x1 = R.randint(-4, 3); x2 = x1 + R.randint(1, 4); b, c = -(x1 + x2), x1 * x2
+    D = b * b - 4 * c; opts = ['twee reële oplossingen', 'één oplossing', 'twee complexe oplossingen']
+    return mc('disc', f'Wat voor oplossingen heeft {cv_kv(1, b, c)}?', opts, 0 if D > 0 else 1 if D == 0 else 2, f'D = {nl(D)}. {"Positief" if D > 0 else "Nul" if D == 0 else "Negatief"}: {opts[0 if D > 0 else 1 if D == 0 else 2]}.', 'T1')
+def cv_abc(R):
+    p, q, a, b, c = cv_paar(R, R.random() < 0.35); deel = R.choice(['re', 'im'])
+    return gt('abc', f'Los op: {cv_kv(a, b, c)}. Geef ' + ('het reële deel van de oplossingen.' if deel == 're' else 'het imaginaire deel van de oplossing met de plus.'), p if deel == 're' else q,
+              f'D = {nl(b * b - 4 * a * c)}, √D = {nl(math.sqrt(4 * a * a * q * q))}i. z = ({nl(-b)} ± {nl(math.sqrt(4 * a * a * q * q))}i) / {nl(2 * a)} = {ig_cz(p, q)} of {ig_cz(p, -q)}.', tol=0.005, rtti='T2',
+              fouten=[[-p, 'Let op het teken: het reële deel is −b / 2a.']] if deel == 're' and p else ([[2 * abs(a) * q, 'Deel het imaginaire deel ook door 2a.']] if deel == 'im' and abs(a) != 0.5 else None))
+def cv_afsplits(R):
+    p, q, a, b, c = cv_paar(R)
+    h = 'z²' if p == 0 else f'(z {"−" if p > 0 else "+"} {nl(abs(p))})²'
+    return gt('afsplits', f'Schrijf {cv_kv(1, b, c)} als {h} = getal. Welk getal?', -q * q, f'{h} = z² {"−" if p > 0 else "+"} {nl(abs(2 * p))}z + {nl(p * p)}, dus {h} = {nl(p * p)} − {nl(c)} = {nl(-q * q)}.', tol=0.005, rtti='T1', fouten=[[q * q, 'Het is p² − c, en dat is hier negatief.']])
+def cv_paar_mc(R):
+    p, q, a, b, c = cv_paar(R)
+    return ig_mc(R, 'paar', f'{cv_kv(1, b, c)} heeft de oplossing {ig_cz(p, q)}. Wat is de andere oplossing?', ig_cz(p, -q), [ig_cz(-p, q) if p else ig_cz(q, 0), ig_cz(-p, -q) if p else ig_cz(-q, 0)],
+                 'Bij reële coëfficiënten is de andere oplossing de geconjugeerde.', 'R')
+def cv_opstel(R):
+    p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([1, 2, 3, 4])
+    return gt('paar', f'z² + bz + c = 0 heeft de oplossingen {ig_cz(p, q)} en {ig_cz(p, -q)}. Bereken c.', p * p + q * q, f'c = z₁ · z₂ = {nl(p)}² + {nl(q)}² = {nl(p * p + q * q)}.', tol=0.005, rtti='T2', fouten=[[p * p - q * q, 'Gebruik i² = −1: het wordt p² + q².'], [-2 * p, 'Dat is b.']])
+def cv_grafiek(R):
+    p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([2, 3, 4])
+    return gt('grafiek', f'De parabool y = x² + bx + c heeft top ({nl(p)}, {nl(q * q)}). Wat is het imaginaire deel van de oplossing met de plus van x² + bx + c = 0?', q, f'De oplossingen liggen recht boven en onder de top: {nl(p)} ± √{nl(q * q)} · i = {ig_cz(p, q)} en {ig_cz(p, -q)}.', tol=0.005, rtti='I', fouten=[[q * q, 'Neem de wortel van de y van de top.'], [p, 'Dat is het reële deel.']])
+CVGL = dict(
+    bid='complexe-vergelijkingen', titel='Vergelijkingen met complexe oplossingen', pad='../wiskunde/complexe-vergelijkingen.html', naam='Vergelijkingen met complexe oplossingen', oefen='?tab=oefen',
+    jaren=[4, 5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
+    oms='z² = −k, discriminant, abc-formule en kwadraat afsplitsen met complexe uitkomsten, geconjugeerde paren en de koppeling met de parabool.',
+    lds=[('neg', 'Je kunt z² = −k oplossen met i.'),
+         ('disc', 'Je kunt met de discriminant bepalen of de oplossingen reëel of complex zijn.'),
+         ('abc', 'Je kunt de abc-formule gebruiken als D negatief is.'),
+         ('afsplits', 'Je kunt kwadraat afsplitsen met een complexe uitkomst.'),
+         ('paar', 'Je weet dat complexe oplossingen in geconjugeerde paren komen en je kunt de vergelijking opstellen.'),
+         ('grafiek', 'Je kunt de oplossingen koppelen aan de top van de parabool.')],
+    fams=[cv_neg, cv_disc, cv_disc_mc, cv_abc, cv_afsplits, cv_paar_mc, cv_opstel, cv_grafiek])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK, POOL, CVGL]

@@ -52,11 +52,13 @@ const SCENE={
   rijst(c,p,w){
     const n=w??proef('rijst').model(c),r=c.diameter*2.5,k=Number(c.bakjes),y=26+(34-c.diameter)*2.5+r;
     let s=rect(0,372,320,28,0,g('hout'),'#7d5735',1.6)+ballonVorm(160,y,r,'rood')+txt(160,y+6,'He',26,'middle',`fill-opacity=".75" ${vet}`);
-    const yb=y+r+14;s+=p_(`M160 ${r1(yb)}V${340-k*0}`,'none','#8397ab',1.6);
-    s+=rij(k,i=>bakje(160+(k>1?(i?30:-30):0),346,Math.min(1,p)*n/k))+(k>1?p_('M160 322L130 332M160 322L190 332','none','#8397ab',1.6):'');
+    const yb=y+r+14;s+=p_(`M160 ${r1(yb)}V${k>1?322:312}`,'none','#8397ab',1.6)+(k>1?'':draadjes(160,312,336));
+    s+=rij(k,i=>bakje(160+(k>1?(i?30:-30):0),346,Math.min(1,p)*n/k))+(k>1?p_('M160 322L130 336M160 322L190 336','none','#8397ab',1.6):'');
     return s+rect(212,300,100,30,8,'#fff',METAAL,1.5)+txt(262,320,`${Math.round(n*Math.min(1,p))} korrels`,14.5,'middle',vet);
   },
 };
+/* het bakje hangt aan drie draadjes die boven het bakje samenkomen */
+const draadjes=(x,y,yr)=>p_(`M${x} ${y}L${x-22} ${yr}M${x} ${y}L${x} ${yr}M${x} ${y}L${x+22} ${yr}`,'none','#8397ab',1.3);
 function bakje(x,y,n){ // bakje van een waxinelichtje met rijst
   const h=Math.min(15,n/40);return (n>0?p_(`M${x-21} ${y-9}Q${x} ${r1(y-9-h*1.6)} ${x+21} ${y-9}Z`,'#fffdf3','#cfc7ac',1.3)+rij(Math.min(22,Math.ceil(n/14)),i=>`<ellipse cx="${x-17+(i*37%35)}" cy="${r1(y-10-(i*13%10)/10*h*.6)}" rx="3" ry="1.2" fill="#fff" stroke="#b9b08f" stroke-width=".7" transform="rotate(${i*47%180} ${x-17+(i*37%35)} ${r1(y-10-(i*13%10)/10*h*.6)})"/>`):'')
     +p_(`M${x-24} ${y-10}H${x+24}L${x+20} ${y+14}H${x-20}Z`,g('staal'),METAAL,1.5)+rij(7,i=>p_(`M${x-17+i*5.7} ${y-7}v18`,'none','#8d9aa2',.8));
@@ -94,7 +96,7 @@ const BAL={
   },
   rijst(k,p){
     const n=Number(k),zweeft=draagRuimte(28)>n*.022,dy=zweeft?p*70:0;
-    return rect(0,372,320,28,0,g('hout'),'#7d5735',1.6)+`<g transform="translate(0 ${r1(-dy)})">${ballonVorm(160,170,70,'rood')}${txt(160,176,'He',24,'middle',vet)}${p_('M160 254V352','none','#8397ab',1.6)}${bakje(160,358,n)}</g>`+txt(250,352,`${n} korrels`,15,'middle',vet)+(p>=1&&zweeft?p_('M226 330V290m-8 9 8-9 8 9','none',VAK,3.4):'');
+    return rect(0,372,320,28,0,g('hout'),'#7d5735',1.6)+`<g transform="translate(0 ${r1(-dy)})">${ballonVorm(160,170,70,'rood')}${txt(160,176,'He',24,'middle',vet)}${p_('M160 254V326','none','#8397ab',1.6)}${draadjes(160,326,348)}${bakje(160,358,n)}</g>`+txt(250,352,`${n} korrels`,15,'middle',vet)+(p>=1&&zweeft?p_('M226 330V290m-8 9 8-9 8 9','none',VAK,3.4):'');
   },
   prik(k,p){
     const knal=k==='zij'&&p>.55,r=92;let s=el(160,388,80,7,g('schaduw'));

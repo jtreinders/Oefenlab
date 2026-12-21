@@ -45,6 +45,12 @@
   .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
   .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
   .klein { font-size: 15px; color: var(--zacht); }
+  .groot.speel { font-size: 18px; padding: 12px 28px; min-height: 58px; background: var(--geel); color: #07060f; box-shadow: 0 0 16px rgba(255,225,77,.45); }
+  .groot.speel:hover { background: #fff07a; }
+  .groot.twee { border-color: var(--roze); color: #fff; background: rgba(255,79,216,.14); min-height: 58px; }
+  details.meer { margin: 12px auto; border-top: 1px dashed #3a3160; padding-top: 4px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .sterren { font-size: 34px; letter-spacing: 6px; color: var(--geel); }
   .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
   .records td { padding: 2px 10px; }
@@ -81,16 +87,16 @@
     <div class="paneel">
       <h1 id="menuTitel">LICHTPONG</h1>
       <p>De bal is een lichtstraal en jouw batje is een spiegel. De straal kaatst terug volgens de spiegelwet: <b>hoek van inval = hoek van terugkaatsing</b>, gemeten vanaf de normaal (de stippellijn).</p>
-      <p>Kantel je spiegel om de straal een andere kant op te sturen. Wie eerst 5 punten heeft, wint.</p>
-      <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
-      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (tragere straal, makkelijkere computer, max. 1 ster)</button></div>
-      <div class="rij" role="group" aria-label="Spelers">
-        <button class="keuze" data-modus="1" aria-pressed="true">Tegen de computer</button>
-        <button class="keuze" data-modus="2" aria-pressed="false">Twee spelers</button>
-      </div>
-      <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <p class="klein">Links: W/S bewegen, A/D kantelen. Rechts: ↑/↓ bewegen, ←/→ kantelen. Op een tablet: sleep op je eigen helft om te bewegen, de knoppen kantelen (speler links).</p>
+      <div class="rij"><button class="groot speel" id="start">SPEEL ▶</button><button class="groot twee" id="start2">2 SPELERS ▶</button></div>
+      <p class="klein">Wie eerst 5 punten heeft, wint. Tegen de computer: W/S of ↑/↓ bewegen, A/D of ←/→ kantelen. Met z'n tweeën op één toetsenbord: links W/S en A/D, rechts de pijltjes.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
+      <details class="meer">
+        <summary>Levels en instellingen</summary>
+        <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+        <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (tragere straal, makkelijkere computer, max. 1 ster)</button></div>
+        <div class="rij"><button id="geluid" aria-pressed="false">Geluid: uit</button></div>
+        <p class="klein">Op een tablet: sleep op je eigen helft om te bewegen; de knoppen onder het veld kantelen.</p>
+      </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
   </section>
@@ -123,7 +129,7 @@
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../natuurkunde/reflections.html">Leer meer in Reflections</a></p>
     </div>
   </section>

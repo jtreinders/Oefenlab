@@ -9,6 +9,14 @@ window.BR = {
     vracht:  { naam: 'vrachtwagen', last: 440, lengte: 76, v: 55, geld: 240, kleur: '#ff9b3d' },
     tank:    { naam: 'zwaar transport',        last: 760, lengte: 70, v: 40, geld: 500, kleur: '#b38cff' }
   },
+  /* Proefklus: de eerste kennismaking. Eén kleine overspanning, geen klok, licht verkeer (een bus op het eind). */
+  proef: {
+    naam: 'Het slootje', proef: true, links: 400, rechts: 560, dek: 320, budget: 900, bouwtijd: Infinity,
+    ankers: [[400, 320], [400, 400], [560, 320], [560, 400]],
+    golf: ['fiets', 'auto', 'bus'], wacht: 2.6,
+    uitleg: 'Leg een wegdek van oever naar oever, in twee stukken. Zet er een schoor onder vanaf een laag anker: zo maak je een driehoek.',
+    tip: 'Sleep van een geel anker naar een rasterpunt. Er loopt geen klok: test zo vaak als je wilt.'
+  },
   levels: [
     {
       naam: 'De beek', links: 320, rechts: 640, dek: 320, budget: 1400, bouwtijd: 45,

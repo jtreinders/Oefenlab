@@ -1,0 +1,60 @@
+:root{color-scheme:dark;--base:#07151e;--panel:#102730;--edge:#2c5358;--accent:#65fbd4;--gold:#ffce69;--ink:#effff8;--muted:#bad2cb;font:16px/1.35 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 42% 0%,#1d3d47 0%,var(--base) 64%);min-height:100vh}main{width:min(calc(100% - 24px),920px);margin:auto;padding:16px 0 24px}header{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:0 0 11px}h1{font-size:clamp(2rem,7.8vw,4.35rem);font-weight:1000;line-height:.98;margin:3px 0 0;letter-spacing:-.075em;text-shadow:0 4px #235960}h2{font-size:clamp(1.48rem,5vw,2.1rem);line-height:1.04;margin:.25em 0;letter-spacing:-.045em}.label{margin:0;color:var(--accent);font:800 .69rem/1.35 ui-monospace,monospace;letter-spacing:.14em}.styles,.mode,.utility{display:flex;gap:5px}.styles button{padding-inline:10px}
+button{color:var(--ink);background:#193840;border:1px solid #41656c;border-radius:9px;min-height:42px;padding:0 11px;font:750 .88rem system-ui;cursor:pointer;touch-action:manipulation}button:active{translate:0 1px}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#163b3f}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.5;cursor:default}.arcade{display:grid;grid-template-columns:minmax(0,600px) minmax(0,280px);gap:14px}.game{min-width:0}.hud{display:grid;grid-template-columns:repeat(3,1fr) 42px;gap:6px;align-items:center;padding:5px 9px;background:#10282f;border:1px solid var(--edge);border-bottom:0;border-radius:13px 13px 0 0}.hud div{display:grid;padding-left:4px}.hud span{color:var(--muted);font:700 .61rem ui-monospace,monospace;letter-spacing:.1em}.hud strong{font:850 1.18rem ui-monospace,monospace}.gold{color:var(--gold)}.hud button{min-height:36px;font-size:1rem}
+.stage{position:relative;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;border:1px solid var(--edge);border-radius:0 0 13px 13px;overflow:hidden;background:#24566a;box-shadow:0 12px 40px #02070baf}.stage canvas{display:block;width:100%;height:auto;touch-action:none}.cover{position:absolute;inset:0;display:grid;place-items:end center;padding:8px 10px 24px;background:linear-gradient(transparent 25%,#07151e15 47%,#07151ee8 100%);pointer-events:none}.cover article{background:#10232df5;padding:12px 16px 14px;border:1px solid #497e81;border-radius:14px;width:min(100%,407px);box-shadow:0 12px 35px #06141b9e}.cover article p:not(.label){color:#d2e8e4;font-size:.95rem;margin:.47em 0 .7em}.cover button{pointer-events:auto}.primary{background:var(--accent);min-height:44px;color:#0b302d;border:0;padding:0 24px;font-weight:900}.notice{position:absolute;z-index:2;top:8%;left:50%;translate:-50% 0;max-width:90%;width:max-content;padding:6px 12px;border:1px solid #ffc96e;border-radius:10px;background:#351934f0;color:#ffe7ab;font:850 .88rem system-ui;pointer-events:none}.cover[hidden],.notice[hidden],.pad[hidden]{display:none}
+.gesture{margin:8px 0 0;text-align:center;color:#c1d9d3;font-size:.8rem}.gesture span{color:#65fbd4;padding-inline:4px}.pad{display:flex;gap:5px;margin:8px 0}.pad button{flex:1;font-size:1.26rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}aside>div,details{margin:0 0 10px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#10272ee8}.utility{display:flex;flex-wrap:wrap}.options p:not(.label),small,details p{color:var(--muted);font-size:.87rem}.options p:not(.label){margin:7px 0 0}.options .mode{margin-top:7px}.vault p:not(.label){margin:.18em 0 .35em}.vault strong{font-size:1.75rem;color:var(--gold)}.wide{display:block;width:100%;text-align:left;margin-bottom:5px}summary{cursor:pointer;font-size:.93rem;font-weight:750;padding:4px 0}a{color:var(--accent);text-underline-offset:2px}[data-theme=retro]{--base:#0d1023;--accent:#e9fb67;--edge:#606744;--panel:#202537}[data-theme=retro] h1{font-family:ui-monospace,monospace;text-shadow:3px 4px #4f5731}
+@media(max-width:720px){main{width:min(calc(100% - 18px),570px);padding-top:8px}.arcade{display:block}aside{margin-top:12px}.hud{padding-block:3px}.cover{padding-bottom:18px}}
+@media(max-height:520px) and (orientation:landscape){main{width:min(calc(100% - 20px),690px);padding-top:5px}header{margin-bottom:4px}h1{font-size:2rem}.arcade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}aside{margin:0}.stage canvas{max-height:calc(100dvh - 100px);object-fit:contain}.cover{padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep the modern cabinet neutral blue-violet, not the same hue as the course. */
+body[data-theme=modern]{--base:#13203b;--panel:#202e56;--edge:#596ca3;--accent:#ffe084;--gold:#ffdf6e;--ink:#f6f7ff;--muted:#cbd6f5;background:radial-gradient(ellipse at 42% 0%,#384d84 0%,var(--base) 64%)}
+body[data-theme=modern] h1{text-shadow:0 4px #566ab5}
+body[data-theme=modern] button{background:#263b65;border-color:#6375ad}
+body[data-theme=modern] button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#354883}
+body[data-theme=modern] .hud,body[data-theme=modern] aside>div,body[data-theme=modern] details{background:#202f55}
+body[data-theme=modern] .stage{background:#304476}
+body[data-theme=modern] .cover{background:linear-gradient(transparent 25%,#10193412 47%,#101934d9 100%)}
+body[data-theme=modern] .cover article{background:#202d54f5;border-color:#889ad8}
+body[data-theme=modern] .cover article p:not(.label),body[data-theme=modern] .gesture{color:#d7e1fb}
+body[data-theme=modern] .primary{background:var(--accent);color:#322451;border:0}
+body[data-theme=modern] .gesture span{color:var(--accent)}
+body[data-theme=modern] .notice{background:#601a3a;color:#fff4af;border-color:#ffdb58}
+
+/* Only the Modern booth changes; Retro keeps its original panel and palette. */
+[data-theme=modern]{--accent:#f9f56a;--gold:#ffdf53;--panel:#342365;--edge:#7770e2}
+[data-theme=modern] main{filter:none}
+body[data-theme=modern]{background:radial-gradient(ellipse at 82% 13%,#603bd1 0%,transparent 40%),radial-gradient(ellipse at 20% 5%,#1d6eeb 0%,transparent 55%),#170f3e}
+[data-theme=modern] h1{text-shadow:0 3px #9945e3,0 6px #351978;color:#fff4af}
+[data-theme=modern] .hud,[data-theme=modern] aside>div,[data-theme=modern] details{background:#251852ed;border-color:#805cda}
+[data-theme=modern] .stage{box-shadow:0 13px 40px #0f0646bd,0 0 0 1px #8e71e3}
+[data-theme=modern] button:not(.primary){background:#362867;border-color:#785bd0}
+[data-theme=modern] button[aria-pressed=true]:not(.primary){border-color:#faed68;background:#493381;color:#fff883}
+[data-theme=modern] .cover{background:linear-gradient(transparent 46%,#30166720 61%,#1c084dcc 100%)}
+[data-theme=modern] .cover article{background:#291b58f5;border-color:#aa80f0}
+
+/* Keep board, score and touch controls together in either fullscreen mode. */
+.hud{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,42px)}
+.hud button{padding-inline:0}
+#fullscreen{font-size:1.26rem}
+body.oversteek-expanded{overflow:hidden}
+.game:fullscreen,.game.game-expanded{
+ --play-height:100vh;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+ background:var(--bg,#11182d);overflow:hidden;
+}
+@supports(height:100dvh){.game:fullscreen,.game.game-expanded{--play-height:100dvh}}
+.game.game-expanded{position:fixed;inset:0;z-index:10000}
+.game:is(:fullscreen,.game-expanded) :is(.hud,.stage){width:min(100%,calc((var(--play-height) - 61px) * .9091));max-width:760px}
+.game:is(:fullscreen,.game-expanded):has(.pad:not([hidden])) :is(.hud,.stage){width:min(100%,calc((var(--play-height) - 120px) * .9091))}
+.game:is(:fullscreen,.game-expanded) .stage canvas{max-height:none;object-fit:contain}
+.game:is(:fullscreen,.game-expanded) .gesture{display:none}
+.game:is(:fullscreen,.game-expanded) .cover article{padding:7px 10px 9px}
+.game:is(:fullscreen,.game-expanded) .cover h2{font-size:clamp(1rem,3vh,1.45rem)}
+@media(max-height:460px){
+ .game:is(:fullscreen,.game-expanded) .cover{padding:3px;place-items:center}
+ .game:is(:fullscreen,.game-expanded) .cover article p:not(.label){font-size:.77rem}
+}
+
+.hal-back{display:inline-block;margin-bottom:4px;color:var(--ink);font-weight:750}

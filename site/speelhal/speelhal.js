@@ -74,7 +74,13 @@
       'body.vol #veld{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;margin:0!important}' +
       'body.vol .bediening{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:5;padding:4px!important;pointer-events:none;background:none!important}' +
       'body.vol .bediening button,body.vol .bediening input,body.vol .bediening label{pointer-events:auto}' +
-      'body.vol .bediening button{background:rgba(7,6,15,.6)}';
+      'body.vol .bediening button{background:rgba(7,6,15,.6)}' +
+      /* liggend, volledig scherm: knoppen in de zwarte stroken links en rechts van het veld, niet erover */
+      'body.vol.zijknop .bediening{top:0!important;display:grid!important;grid-template-columns:var(--zijB) 1fr var(--zijB);grid-auto-flow:row dense;' +
+      'align-content:center;gap:8px 0;padding:6px 4px!important}' +
+      'body.vol.zijknop .bediening>*{width:calc(var(--zijB) - 10px);min-width:0!important;margin:0 auto!important;white-space:normal;line-height:1.1}' +
+      'body.vol.zijknop .bediening>.kant-l{grid-column:1}body.vol.zijknop .bediening>.kant-r{grid-column:3}' +
+      'body.vol.zijknop .bediening button{font-size:min(10px,3vh)!important;letter-spacing:0;padding-left:2px;padding-right:2px}';
     document.head.appendChild(st);
     const k = document.createElement('button');
     k.id = 'volKnop'; k.type = 'button';
@@ -96,15 +102,48 @@
     tekst();
   }
 
+  /* Verdeelt de knoppen over twee stroken: pijltjes (en data-kant="links") links, de rest rechts.
+     Past het niet in de hoogte, dan blijven de knoppen gewoon onderin liggen. */
+  const PIJL = /^[\s◀▶▲▼⟲⟳←→↑↓]+$/;
+  function zijKnoppen(bed, vh) {
+    let l = 0, r = 0;
+    [...bed.children].forEach(el => {
+      const links = el.dataset.kant ? el.dataset.kant === 'links' : (el.tagName === 'BUTTON' && el.id !== 'volKnop' && PIJL.test(el.textContent));
+      el.classList.toggle('kant-l', links); el.classList.toggle('kant-r', !links);
+      if (!el.hidden) { if (links) l++; else r++; }
+    });
+    return Math.max(l, r) * 52 + 12 <= vh;
+  }
+
   /* Grootte van het speelveld. Liggend op een telefoon (lage hoogte): veld links zo groot mogelijk,
      uitleg in een kolom rechts (breedte --zij), knoppen over de onderkant van het veld. */
+  /* Liggend op een telefoon: de knoppen onderin de kolom rechts, onder de uitleg, in plaats van over het speelveld.
+     Zo blijft het hele veld zichtbaar en zit de duim rechts op de knoppen. (Was eerst alleen zo bij Breukenbouwer.) */
+  const KNOP_STIJL = { left: 'auto', right: '0', width: 'var(--zij, 170px)', gap: '4px', padding: '6px', background: '#07060f', borderLeft: '1px solid #3a3160' };
+  function knoppenRechts(bed, info, aan) {
+    if (!bed) return;
+    for (const k in KNOP_STIJL) bed.style[k] = aan ? KNOP_STIJL[k] : '';
+    // twee knoppen naast elkaar (smal), zodat er boven de knoppen ruimte blijft voor de uitleg
+    [...bed.children].forEach(el => { if (el.tagName !== 'BUTTON') return; el.style.flex = aan ? '1 1 calc(50% - 2px)' : ''; el.style.minWidth = aan ? '0' : ''; el.style.paddingLeft = el.style.paddingRight = aan ? '4px' : ''; el.style.fontSize = '';
+      if (aan && el.textContent.trim().length > 5) el.style.fontSize = /Press Start/.test(getComputedStyle(el).fontFamily) ? '9px' : '13px'; });
+    if (info && info.style) info.style.paddingBottom = aan ? (bed.offsetHeight + 8) + 'px' : '';
+  }
   function pasAan(c, W, H, info, bed) {
     laatste = [c, W, H, info, bed]; volKnop(bed);
     const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
     let cw, ch;
+    document.body.classList.remove('zijknop');
+    const liggend = !document.body.classList.contains('vol') && !window.Speelhal.staand && window.matchMedia && matchMedia('(max-height: 500px)').matches;
+    knoppenRechts(bed, info, liggend);
     if (document.body.classList.contains('vol')) {
       de.style.setProperty('--zij', '0px'); de.style.setProperty('--veldtop', '0px');
       const s = Math.min(vw / W, vh / H); cw = W * s; ch = H * s;
+      if (bed && vw > vh && zijKnoppen(bed, vh)) {
+        // houd links en rechts minstens 76 px vrij voor de knoppen; het veld wordt zo nodig iets kleiner
+        const vrij = Math.max(76, (vw - cw) / 2);
+        if ((vw - cw) / 2 < 76) { cw = vw - 152; ch = cw * H / W; }
+        de.style.setProperty('--zijB', Math.floor(vrij) + 'px'); document.body.classList.add('zijknop');
+      }
     } else if (window.matchMedia && matchMedia('(max-height: 500px)').matches) {
       ch = vh; cw = ch * W / H; let zij = vw - cw;
       if (zij < 170) { zij = 170; cw = vw - zij; ch = cw * H / W; }
@@ -120,5 +159,38 @@
 
   const minderBeweging = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  window.Speelhal = { staand: false, lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan };
+  /* Korte arcadeklanken, in code gemaakt (niets van buiten). Alleen als geluid aan staat; standaard uit.
+     soort: tik (invoer), raak (treffer; n = toonhoogte in halve tonen, bv. de combo), goed, bijna, fout, start, record. */
+  let ac = null, meester = null;
+  function klank(soort, n) {
+    if (!instellingen.geluid) return;
+    try {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); meester = ac.createGain(); meester.gain.value = 0.16; meester.connect(ac.destination); }
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { return; }
+    const t0 = ac.currentTime;
+    const toon = (f, d, type, vol, f2, na) => {
+      const o = ac.createOscillator(), gn = ac.createGain(), t = t0 + (na || 0);
+      o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      gn.gain.setValueAtTime(vol || 0.5, t); gn.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(gn); gn.connect(meester); o.start(t); o.stop(t + d + 0.02);
+    };
+    const k = Math.max(0, Math.min(24, n || 0));
+    if (soort === 'tik') toon(880, 0.04, 'square', 0.25);
+    else if (soort === 'raak') toon(392 * Math.pow(2, k / 12), 0.09, 'square', 0.4);
+    else if (soort === 'goed') { toon(523, 0.08, 'square', 0.4); toon(784, 0.14, 'square', 0.4, null, 0.08); }
+    else if (soort === 'bijna') toon(330, 0.16, 'triangle', 0.5, 280);
+    else if (soort === 'fout') toon(196, 0.3, 'sawtooth', 0.35, 98);
+    else if (soort === 'start') { [392, 523, 659].forEach((f, i) => toon(f, 0.08, 'square', 0.35, null, i * 0.07)); }
+    else if (soort === 'record') { [523, 659, 784, 1047].forEach((f, i) => toon(f, 0.1, 'square', 0.35, null, i * 0.09)); }
+  }
+  /* Knop "Geluid: uit/aan" (geldt voor de hele speelhal). */
+  function geluidKnop(knop) {
+    if (!knop) return;
+    const zetTekst = () => { knop.setAttribute('aria-pressed', String(!!instellingen.geluid)); knop.textContent = instellingen.geluid ? 'Geluid: aan' : 'Geluid: uit'; };
+    knop.addEventListener('click', () => { zet('geluid', !instellingen.geluid); zetTekst(); klank('tik'); });
+    zetTekst();
+  }
+
+  window.Speelhal = { staand: false, lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan, klank, geluidKnop };
 })();

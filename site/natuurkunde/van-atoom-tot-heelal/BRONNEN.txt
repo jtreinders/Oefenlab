@@ -70,7 +70,7 @@ mars.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.s
 venus.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.solarsystemscope.com/textures/
 aarde.webp: Beeld: illustratie van Oefenlab.
 neptunus.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.solarsystemscope.com/textures/
-uranus.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.solarsystemscope.com/textures/
+uranus.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
 saturnus.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.solarsystemscope.com/textures/
 jupiter.webp: Beeld: illustratie van Oefenlab.
 zon.webp: Beeld: Solar System Scope, CC BY 4.0, op een bol gezet. https://www.solarsystemscope.com/textures/
@@ -273,3 +273,36 @@ reuzeninktvis.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
 orka.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
 olifant.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
 neusaap.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+antistof.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+nanobuis.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+blaasje.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+fosfolipide.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+reuzenlibel.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+zeeschorpioen.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+sabeltandkat.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+reuzenvogel.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+dunkleosteus.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+buidelwolf.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+oeros.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+rijstkorrel.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+zonnebloempit.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+koffieboon.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+knikker.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+lucifer.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+ei.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+basketbal.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+theepot.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+gitaar.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+zonnebloem.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+cactus.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+hunebed.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+molen.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+erasmusbrug.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+containerschip.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+spaceshuttle.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+vulkaan.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+eris.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+haumea.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+sedna.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+proximab.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+hetejupiter.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.

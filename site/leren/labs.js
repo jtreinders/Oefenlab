@@ -95,6 +95,12 @@ window.LEREN_LABS = [
     banken: [{ bank: 'metalen', ld: ['eig', 'edel', 'legering', 'zwaar', 'corrosie', 'corrverg', 'beschermen', 'blik', 'erts', 'blokschema', 'elektrolyse', 'hoogoven', 'staal', 'grondstof', 'recycling'] }] },
   { id: 'ontledenlab', titel: 'Ontleden en aantonen', vak: 'scheikunde', bestand: '../scheikunde/ontleden/index.html', oefen: 'tab',
     banken: [{ bank: 'ontleden', ld: ['reactie', 'verschijnsel', 'ontlverbr', 'organisch', 'lyse', 'ontleedbaar', 'dynamiet', 'waterstof', 'aluminium', 'producten', 'aantonengas', 'reagens'] }] },
+  { id: 'periodiek-systeem', titel: 'Periodiek systeem: ontstaan en grenzen', vak: 'scheikunde', bestand: '../scheikunde/periodiek-systeem/index.html', oefen: 'hash',
+    banken: [{ bank: 'periodiek-systeem', ld: ['mendelejev', 'atoomnummer', 'bouw', 'isotopen', 'trends', 'kern', 'maken', 'grenzen'] }] },
+  { id: 'radioactief-verval', titel: 'Radioactief verval', vak: 'natuurkunde', bestand: '../natuurkunde/radioactief-verval/index.html', oefen: 'hash',
+    banken: [{ bank: 'radioactief-verval', ld: ['soorten', 'isotopen', 'vergelijking', 'halvering', 'afscherming', 'dosis', 'veilig', 'toepassing'] }] },
+  { id: 'kernsplijting', titel: 'Kernsplijting en kernfusie', vak: 'natuurkunde', bestand: '../natuurkunde/kernsplijting-kernfusie/index.html', oefen: 'hash',
+    banken: [{ bank: 'kernsplijting', ld: ['splijting', 'keten', 'centrale', 'behoud', 'binding'] }] },
   { id: 'broeikaslab', titel: 'Broeikaseffect', vak: 'scheikunde', bestand: '../scheikunde/broeikaseffect/index.html', oefen: 'tab',
     banken: [{ bank: 'broeikaseffect', ld: ['gassen', 'werking', 'gevolgen', 'maatregelen', 'uitstoot', 'straling'] }] },
   { id: 'koolstoflab', titel: 'Aardolie en kunststoffen', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
@@ -223,6 +229,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'plc', ld: ['io', 'contact', 'logica', 'zelfhouding', 'timer', 'lezen', 'storing'] }] },
   { id: 'laslab', titel: 'Lassen', vak: 'techniek', bestand: '../techniek/laslab/', oefen: 'hash',
     banken: [{ bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
+  { id: 'gereedschap', titel: 'Gereedschap en machines', vak: 'techniek', bestand: '../techniek/gereedschap/index.html', oefen: 'tab',
+    banken: [{ bank: 'gereedschap', ld: ['herkennen', 'kiezen', 'volgorde', 'machines', 'veilig'] }] },
 
   /* ---------- hoger onderwijs ---------- */
   { id: 'orbitallab', titel: 'Orbitalen en elektronenconfiguratie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
@@ -406,6 +414,18 @@ window.LEREN_LABS = [
   { id: 'verbandenlab', titel: 'Periodieke functies en machten', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
     banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] },
 
+  { id: 'imaginaire-getallen', titel: 'Imaginaire getallen', vak: 'wiskunde', bestand: '../wiskunde/imaginaire-getallen.html',
+    banken: [{ bank: 'imaginaire-getallen', ld: ['rek', 'kwart', 'macht', 'vlak', 'keeri', 'eenplusi'] }] },
+
+  { id: 'complexe-getallen', titel: 'Rekenen met complexe getallen', vak: 'wiskunde', bestand: '../wiskunde/complexe-getallen.html',
+    banken: [{ bank: 'complexe-getallen', ld: ['optel', 'maal', 'conj', 'mod', 'arg', 'deel', 'pool'] }] },
+
+  { id: 'poolvorm-euler', titel: 'Poolvorm en Euler', vak: 'wiskunde', bestand: '../wiskunde/poolvorm-euler.html',
+    banken: [{ bank: 'poolvorm-euler', ld: ['pool', 'euler', 'maal', 'macht', 'wortel'] }] },
+
+  { id: 'complexe-vergelijkingen', titel: 'Vergelijkingen met complexe oplossingen', vak: 'wiskunde', bestand: '../wiskunde/complexe-vergelijkingen.html',
+    banken: [{ bank: 'complexe-vergelijkingen', ld: ['neg', 'disc', 'abc', 'afsplits', 'paar', 'grafiek'] }] },
+
   { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
     banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
 
@@ -478,6 +498,9 @@ window.LEREN_LABS = [
 
   { id: 'nederlands-spelling', titel: 'Spelling, grammatica en stijl: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren', 'email'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-woordenschat', ld: ['schooltaal'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }, { bank: 'nederlands-lezen', ld: ['media'] }] },
+
+  { id: 'bronnen-en-reclame', titel: 'Bronnen en reclame', vak: 'nederlands', bestand: '../nederlands/spelling/bronnen-en-reclame.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-lezen', ld: ['media'] }] },
 
   { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },

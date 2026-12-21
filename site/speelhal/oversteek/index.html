@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Eindeloos over wegen, spoor en water. Eén tik, één sprong."><title>Oversteek | Oefenlab</title><link rel="icon" href="asset/avatar-modern.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=6"></head>
+<body><main>
+<header><div><a class="hal-back" href="../" aria-label="Terug naar de Speelhal">← Speelhal</a><p class="label">OEFENLAB · SPEELHAL</p><h1>OVERSTEEK</h1></div><div class="styles" role="group" aria-label="Beeldstijl"><button id="modern" aria-pressed="true">Modern</button><button id="retro" aria-pressed="false">Retro</button></div></header>
+<div class="arcade">
+<div class="game" id="game">
+<div class="hud" aria-label="Spelstand"><div><span>AFSTAND</span><strong id="score">0</strong></div><div><span>MUNTEN</span><strong id="coins" class="gold">0</strong></div><div><span>RECORD</span><strong id="record">0</strong></div><button id="pause" aria-label="Pauze" title="Pauze" disabled>❚❚</button><button id="fullscreen" type="button" aria-label="Volledig scherm" title="Volledig scherm" aria-pressed="false">⛶</button></div>
+<div class="stage" id="stage"><button id="demoStop" style="position:absolute;z-index:3;top:8px;right:8px" hidden>Stop demo</button><canvas id="board" width="600" height="660" aria-label="Eindeloos speelveld. Tik om vooruit te springen; veeg om te sturen. Op een toetsenbord werken de pijltjestoetsen."></canvas>
+<div class="notice" id="notice" hidden></div>
+<section class="cover" id="cover"><article><p class="label" id="coverLabel">EINDELOOS · ARCADE</p><h2 id="heading">Haal de overkant. En de volgende.</h2><p id="message">Tik op het veld om te springen. Veeg om een andere kant op te gaan.</p><button class="primary" id="action">Speel</button></article></section>
+</div>
+<p class="gesture" id="hint">Tik: vooruit <span>·</span> Veeg: sturen <span>·</span> Pijltjestoetsen werken ook</p>
+<p class="sr" id="status" role="status"></p>
+<div id="pad" class="pad" role="group" aria-label="Richtingsknoppen" hidden><button data-move="left" aria-label="Links">←</button><button data-move="up" aria-label="Vooruit">↑</button><button data-move="down" aria-label="Achteruit">↓</button><button data-move="right" aria-label="Rechts">→</button></div>
+</div>
+<aside aria-label="Spelopties">
+<div class="options"><p class="label">KIES JE ROUTE</p><div class="mode" role="group" aria-label="Routekeuze"><button id="random" aria-pressed="true">Willekeurig</button><button id="daily" aria-pressed="false">Dagroute</button></div><p id="modeHint">Elke nieuwe run krijgt een andere route.</p></div>
+<div class="vault"><p class="label">MUNTENKLUIS</p><p><strong id="bank">0</strong> <span>verzameld</span></p><button id="variant" class="wide">Koperen pak · 15 munten</button><small id="vaultHint">Een nieuw uiterlijk, dezelfde besturing.</small></div>
+<div class="utility"><button id="demo" aria-pressed="false">Computer laten spelen</button><button id="sound" aria-pressed="false">Geluid uit</button><button id="buttons" aria-pressed="false" aria-controls="pad">Pijlen tonen</button></div>
+<details><summary>De natuurkunde erachter</summary><p>Bij sneller verkeer blijft hetzelfde gat korter vrij. Op een boomstam sta je stil ten opzichte van het hout, maar niet ten opzichte van de oever.</p><p><a href="../../natuurkunde/bewegingslab/" target="_blank" rel="noopener">Bewegingsdiagrammen</a> · <a href="../../natuurkunde/verkeerslab.html" target="_blank" rel="noopener">Remweg en veiligheid</a></p></details>
+</aside>
+</div>
+</main><script src="model.js?v=6"></script><script src="demo.js?v=4"></script><script src="sprites.js?v=4"></script><script src="music.js?v=4"></script><script src="spel.js?v=6"></script></body></html>

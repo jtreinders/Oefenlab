@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlabrun – Speelhal</title>
+<meta name="description" content="Verborgen arcaderacer: rijd in een rode cabrio door 15 etappes en stuur door de poort met het goede antwoord.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<style>
+  /* Speelhal-uitzondering (AGENTS.md §10): eigen arcadestijl, donker. */
+  @font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(../lettertypen/press-start-2p-latin-400-normal.woff2) format('woff2'); }
+  :root { --tekst: #ecf3ff; --zacht: #b9c3dd; --geel: #ffe14d; --roze: #ff4fd8; --groen: #5dff8f; --cyaan: #3ee8ff; --rood: #ff5a3c;
+          --pixel: 'Press Start 2P', 'Share Tech Mono', monospace; --mono: 'Share Tech Mono', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #07060f; color: var(--tekst); font: 18px/1.5 var(--mono); }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+         -webkit-user-select: none; user-select: none; }
+  #veld { position: relative; }
+  canvas { display: block; touch-action: none; background: #000; border-radius: 6px; outline: none; }
+  :focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
+  canvas:focus-visible { outline: 2px solid rgba(62,232,255,.55); outline-offset: 2px; }
+  .bediening { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px; }
+  button, .knop { font: inherit; color: var(--tekst); background: rgba(62,232,255,.08); border: 2px solid var(--cyaan);
+         border-radius: 6px; min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; text-decoration: none;
+         display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  button:hover, .knop:hover { background: rgba(62,232,255,.2); }
+  button:disabled { opacity: .55; cursor: default; }
+  .bediening button.in { background: #fff; color: #111; }
+  .bediening .gas { border-color: var(--groen); color: var(--groen); min-width: 76px; }
+  .bediening .rem { border-color: var(--rood); color: var(--rood); min-width: 76px; }
+
+  .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
+            background: rgba(7, 6, 15, .78); overflow: auto; }
+  .scherm[hidden] { display: none; }
+  .paneel { max-width: 640px; width: 100%; text-align: center; }
+  h1 { font: 400 clamp(22px, 5.2vw, 46px)/1.2 var(--pixel); margin: 0 0 6px; font-style: italic;
+       background: linear-gradient(#fff6c8 0%, #ffe14d 45%, #ff7a2a 55%, #ff3a6a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+       filter: drop-shadow(3px 3px 0 #2a0a3a); letter-spacing: 2px; }
+  .onder { font: 400 12px var(--pixel); color: var(--cyaan); margin: 0 0 14px; }
+  h2 { font: 400 clamp(14px, 2.6vw, 20px)/1.4 var(--pixel); margin: 0 0 12px; color: var(--geel); }
+  .paneel p { margin: 8px auto; max-width: 60ch; }
+  .rij { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
+  .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
+  .groot.speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .groot.speel:hover { background: #fff07a; }
+  details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
+  .klein { font-size: 15px; color: var(--zacht); }
+  #zenders .keuze { flex-direction: column; min-width: 170px; padding: 10px 14px; }
+  #zenders .titel { font: 400 12px var(--pixel); }
+  #zenders small { font-size: 14px; }
+  .radio { font: 400 11px var(--pixel); color: var(--groen); letter-spacing: 1px; }
+  .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
+  .records caption { color: var(--zacht); font-size: 14px; white-space: nowrap; }
+  .records td { padding: 2px 10px; }
+  .antwoorden { display: grid; gap: 8px; margin: 12px 0; }
+  .antwoorden button { justify-content: flex-start; text-align: left; }
+  .goed { color: var(--groen); } .fout { color: #ff8a8a; }
+  #eindFout { text-align: left; font-size: 15px; } #eindFout ul { margin: 4px 0; padding-left: 20px; } #eindFout i { color: var(--groen); font-style: normal; }
+  input.letters { font: 400 20px var(--pixel); width: 5.5em; text-align: center; text-transform: uppercase;
+                  background: #000; color: var(--geel); border: 2px solid var(--geel); border-radius: 6px; padding: 8px; }
+  #info { width: 100%; max-width: 960px; padding: 6px 12px; font-size: 15px; line-height: 1.45; border-bottom: 1px solid #3a3160; text-align: center; }
+  #info b { font: 400 11px var(--pixel); color: var(--geel); margin-right: 8px; }
+  @media (max-height: 500px) {
+    body { display: block; }
+    #veld { position: fixed; left: 0; top: var(--veldtop, 0); }
+    #info { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: var(--zij, 170px); max-width: none; z-index: 3;
+            background: #07060f; border: 0; border-left: 1px solid #3a3160; font-size: 13px; line-height: 1.35; padding: 8px 10px; overflow-y: auto; text-align: left; }
+    #info b { display: block; margin: 0 0 4px; }
+    .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; justify-content: space-between; }
+    .bediening button { min-width: 56px; pointer-events: auto; background: rgba(7,6,15,.55); }
+  }
+  .bediening .versn { border-color: var(--geel); color: var(--geel); min-width: 64px; font-family: var(--pixel); font-size: 12px; }
+  body.vinger .bediening [data-knop=links], body.vinger .bediening [data-knop=rechts], body.vinger .bediening [data-knop=gas], body.vinger .bediening [data-knop=rem] { display: none; }
+  body:not(.vinger) .bediening .versn { order: 9; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1 class="sr">Outlabrun</h1>
+<p id="melding" class="sr" aria-live="polite"></p>
+<div id="veld">
+  <canvas id="c" width="960" height="672" tabindex="0"
+    aria-label="Outlabrun. De weg. Pijltjes links en rechts sturen, pijltje omhoog is gas, omlaag is remmen. P is pauze. Vragen en antwoorden worden voorgelezen."></canvas>
+
+  <section class="scherm" id="menu" aria-labelledby="menuTitel">
+    <div class="paneel">
+      <h2 class="sr">Menu</h2>
+      <h1 id="menuTitel">OUTLABRUN</h1>
+      <p class="onder">EEN VERBORGEN SPEL VAN OEFENLAB</p>
+      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <p class="klein">Tijdrit: één etappe, zonder vragen. Rijd zo snel mogelijk naar de finish en verbeter je eigen tijd.</p>
+      <table class="records" id="recordTijdrit"></table>
+      <details class="meer">
+        <summary>Volledige rit en instellingen</summary>
+      <p>Rijd in je rode cabrio door 15 etappes vol leerstof. Onderweg hangen <b>poorten</b> over de weg: stuur door de baan met het goede antwoord. Goed = extra tijd.</p>
+      <p>Bij elke splitsing kies je zelf: <b>links</b> is makkelijker, <b>rechts</b> moeilijker. Haal je een checkpoint, dan krijg je extra tijd. Vijf finishes, vijf eindes.</p>
+      <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
+      <div class="rij" role="group" aria-label="Niveau">
+        <button class="keuze" data-niveau="makkelijk" aria-pressed="false">Makkelijk: meer tijd</button>
+        <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
+        <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk: meer verkeer</button></div>
+      <div class="rij" role="group" aria-label="Opties">
+        <button class="keuze" id="leren" aria-pressed="true">Leervragen</button>
+        <button class="keuze" id="vinger" aria-pressed="false">Sturen met je vinger</button>
+        <button class="keuze" id="autogas" aria-pressed="false">Automatisch gas</button></div>
+      <p class="klein">Met <b>Leervragen</b> aan hangen er in de volledige rit vraagpoorten boven de weg. De tijdrit heeft nooit vragen.</p>
+      <div class="rij"><button class="groot" id="start">VOLLEDIGE RIT ▶</button></div>
+      <p class="klein">← → sturen · ↑ gas · ↓ remmen · spatie LOW/HIGH · P pauze.<br>Sturen met je vinger: houd vast voor gas en schuif naar links of rechts.</p>
+      <table class="records" id="records"></table>
+      </details>
+      <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="radio" hidden aria-labelledby="radioTitel">
+    <div class="paneel">
+      <h2 id="radioTitel">KIES JE ZENDER</h2>
+      <p class="radio">FM ♪ OUTLAB RADIO</p>
+      <div class="rij" id="zenders" role="group" aria-label="Zenders"></div>
+      <div class="rij"><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
+      <p class="klein">Alle muziek is speciaal voor dit spel gemaakt.</p>
+      <div class="rij"><button class="groot" id="rijden">RIJDEN! ▶</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="pauze" hidden aria-labelledby="pauzeTitel">
+    <div class="paneel">
+      <h2 id="pauzeTitel">PAUZE</h2>
+      <div class="rij"><button class="groot" id="verder">VERDER ▶</button><button id="stoppen">Stoppen</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="herkansingScherm" hidden aria-labelledby="hkTitel">
+    <div class="paneel">
+      <h2 id="hkTitel">HERKANSING</h2>
+      <p>De tijd is op! Beantwoord deze vraag goed, dan krijg je 20 seconden extra.</p>
+      <p id="hkVraag"></p>
+      <div class="antwoorden" id="hkAntwoorden"></div>
+      <p id="hkUitleg" aria-live="polite"></p>
+      <div class="rij"><button id="hkSla" onclick="this.closest('section').hidden=true;window.__olrGameOver&&window.__olrGameOver()">Overslaan</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="eind" hidden aria-labelledby="eindTitel">
+    <div class="paneel">
+      <h2 id="eindTitel"></h2>
+      <p id="eindTekst"></p>
+      <p id="eindRoute" class="klein"></p>
+      <p id="eindScore"></p>
+      <div id="eindFout"></div>
+      <div id="eindRecord" hidden>
+        <p><b>Nieuw record!</b> Typ drie letters.</p>
+        <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
+      </div>
+      <div class="rij"><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
+      <p class="klein"><a class="knop" href="../../toetslab/">Oefen de vragen in de Oefentoetsen</a></p>
+    </div>
+  </section>
+</div>
+
+<div id="info" aria-hidden="true"><b>OUTLABRUN</b>Stuur door de baan met het goede antwoord. Links afslaan = makkelijker, rechts = moeilijker.</div>
+<div class="bediening" id="bediening">
+  <button data-knop="links" aria-label="Naar links sturen">◀</button>
+  <button data-knop="rechts" aria-label="Naar rechts sturen">▶</button>
+  <button data-knop="pauze" aria-label="Pauze">II</button>
+  <button class="versn" data-knop="versnelling" aria-label="Schakelen tussen LOW en HIGH">HI</button>
+  <button class="rem" data-knop="rem" aria-label="Remmen">REM</button>
+  <button class="gas" data-knop="gas" aria-label="Gas geven">GAS</button>
+</div>
+
+<script src="../speelhal.js"></script>
+<script src="data.js"></script>
+<script src="vragen.js"></script>
+<script src="spel.js"></script>
+</body>
+</html>

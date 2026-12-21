@@ -81,6 +81,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width':1360,'height':1000})
             print(lab,len(modules),'modules gecontroleerd',flush=True)
         page.goto(f'{ROOT}/index.html#vak-techniek')
+        page.locator('#uitgebreid summary').click()  # filters staan sinds 21-12-2026 achter Uitgebreid zoeken
         page.locator('#subject').select_option('techniek')
         page.locator('#level').select_option('hoger')
         titels={'verspaningslab':'Draaien, frezen en CNC','fabricagelab':'Gieten, vormen en 3D-printen','productielab':'Productielijn en kwaliteit'}

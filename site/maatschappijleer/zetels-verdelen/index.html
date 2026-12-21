@@ -70,7 +70,7 @@ table.uitslag tfoot td{font-weight:700;border-bottom:0}
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
-    <p><b>Wat het lab rekent.</b> De zetelverdeling van de Tweede Kamer: kiesdeler = geldige stemmen ÷ 150. Blanco en ongeldige stemmen tellen niet mee. Een partij die de kiesdeler niet haalt, krijgt geen zetel, ook geen restzetel. Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond. Restzetels gaan één voor één naar het grootste gemiddelde: stemmen ÷ (zetels + 1). Dat is het stelsel van de grootste gemiddelden (D'Hondt). Een kandidaat met meer dan 25% van de kiesdeler aan voorkeurstemmen is op eigen kracht gekozen. Een meerderheid is 76 van de 150 zetels.</p>
+    <p><b>Wat het lab rekent.</b> De zetelverdeling van de Tweede Kamer: kiesdeler = geldige stemmen ÷ 150. Blanco en ongeldige stemmen tellen niet mee. Een partij die de kiesdeler niet haalt, krijgt geen zetel, ook geen restzetel. Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond. Restzetels gaan één voor één naar het grootste gemiddelde: stemmen ÷ (zetels + 1). Dat is het stelsel van de grootste gemiddelden (D'Hondt). Voor een voorkeurzetel moet een kandidaat minstens 25% van de kiesdeler halen. Als meer kandidaten de drempel halen dan de lijst zetels heeft, gaan de beschikbare zetels naar de kandidaten met de meeste stemmen. Een meerderheid is 76 van de 150 zetels.</p>
     <p><b>Wat het lab niet doet.</b> Lijstencombinaties bestaan sinds 2017 niet meer en zitten er niet in. Bij precies gelijke gemiddelden beslist in het echt het lot; de oefenvragen vermijden dat, en Vrij proberen meldt het. Gemeenteraden met minder dan 19 zetels gebruiken voor restzetels een andere methode (grootste overschotten) en de Eerste Kamer wordt door de Provinciale Staten gekozen; die horen bij andere onderdelen. Alle partijen zijn verzonnen.</p>
     <p><b>Kanttekening.</b> De Kiesraad merkt op dat het stelsel van de grootste gemiddelden in het voordeel van grote partijen werkt. In Vrij proberen kun je dat laten zien met de uitslag "Kleine partijen rond de kiesdeler".</p>
     <p><b>Bronnen.</b> Tweede Kamer, <i>Stemmen tellen: hoeveel zetels krijgt iedere partij?</i> (tweedekamer.nl); Parlement.com, <i>Zetelverdeling na verkiezingen</i>; Kiesraad, advies over restzetelverdeling bij het afschaffen van lijstencombinaties (2015); Kieswet. Leerdoelen: examenprogramma maatschappijleer (politieke besluitvorming) en de SLO-kerndoelen burgerschap.</p>
@@ -178,7 +178,7 @@ const LEVELS=[
   {id:3,title:'Haalt de partij een zetel?',ex:'minstens één kiesdeler',desc:'Een kleine partij: komt die in de Kamer?',type:'drempel'},
   {id:4,title:'De eerste restzetel',ex:'stemmen ÷ (zetels + 1)',desc:'Welke partij heeft het grootste gemiddelde?',type:'rest1'},
   {id:5,title:'Alle restzetels',ex:'gemiddelde steeds opnieuw',desc:'Verdeel alle restzetels, één voor één.',type:'restalle',havo:true},
-  {id:6,title:'Voorkeurstemmen',ex:'meer dan 25% van de kiesdeler',desc:'Komt een kandidaat lager op de lijst er toch in?',type:'voorkeur'},
+  {id:6,title:'Voorkeurstemmen',ex:'minstens 25% van de kiesdeler',desc:'Komt een kandidaat lager op de lijst er toch in?',type:'voorkeur'},
   {id:7,title:'Een meerderheid',ex:'76 van de 150 zetels',desc:'Hebben deze partijen samen een meerderheid?',type:'meerderheid'},
   {id:8,title:'Alles door elkaar',ex:'gemengd',desc:'Vragen uit alle onderdelen.',type:'mix'},
 ];
@@ -307,20 +307,20 @@ function vraagRestAlle(){
 function vraagVoorkeur(){
   const kd=NIV==='vmbo'?1000*rnd(45,70):rnd(48000,70000)+Math.random();
   const dr=voorkeursdrempel(kd);
-  const f=Math.random()<.5?0.45+Math.random()*0.45:1.05+Math.random()*0.7;
-  const st=Math.round(dr*f/(NIV==='vmbo'?100:1))*(NIV==='vmbo'?100:1),zet=rnd(4,20),plek=zet+rnd(2,12),ja=gekozenMetVoorkeur(st,kd);
+  const f=kd%4===0 && Math.random()<.25 ? 1 : Math.random()<.5 ? 0.45+Math.random()*0.45 : 1.05+Math.random()*0.7;
+  const st=f===1 ? dr : Math.round(dr*f/(NIV==='vmbo'?100:1))*(NIV==='vmbo'?100:1),zet=rnd(4,20),plek=zet+rnd(2,12),ja=gekozenMetVoorkeur(st,kd);
   const kdt=NIV==='vmbo'?nl(kd):nl(kd,2);
-  return {tag:'voorkeurstemmen',ask:`Partij D krijgt ${zet} zetels. Kandidaat nummer ${plek} kreeg ${nl(st)} voorkeurstemmen.`,big:`Is nummer ${plek} gekozen?`,
+  return {tag:'voorkeurstemmen',ask:`Partij D krijgt ${zet} zetels. Kandidaat nummer ${plek} kreeg ${nl(st)} voorkeurstemmen. Geen andere kandidaat van Partij D haalt de voorkeursdrempel.`,big:`Is nummer ${plek} gekozen?`,
     gegevens:[['Kiesdeler',kdt],['Zetels Partij D',zet],[`Stemmen op nummer ${plek}`,nl(st)]],
     stappen:[
       {titel:'Bereken de voorkeursdrempel',alleenMetHulp:true,soort:'getal',label:'Voorkeursdrempel',hint:'De drempel is 25% van de kiesdeler: deel de kiesdeler door 4.',
        check:w=>Math.abs(w-dr)<=0.6?{ok:true,uitleg:`25% van ${kdt} = ${nl2(Math.round(dr*100)/100)}.`}:{ok:false,uitleg:'25% is een kwart. Deel de kiesdeler door 4.'}},
-      {titel:'Gekozen met voorkeurstemmen?',soort:'keuze',hint:'Heeft de kandidaat meer stemmen dan 25% van de kiesdeler? Dan is ze gekozen, ook al staat ze laag op de lijst.',
-       keuzes:['Ja, met voorkeurstemmen gekozen','Nee, niet gekozen'],goed:ja?0:1,goedTekst:ja?`${nl(st)} is meer dan de drempel van ${nl2(Math.round(dr*100)/100)}.`:`${nl(st)} is niet meer dan de drempel van ${nl2(Math.round(dr*100)/100)}.`,
-       fout:ja?['','Ze heeft meer stemmen dan de drempel. Dan is ze op eigen kracht gekozen, ook al staat ze lager dan plek '+zet+'.']
+      {titel:'Gekozen met voorkeurstemmen?',soort:'keuze',hint:'Haalt de kandidaat minstens een kwart van de kiesdeler? Dan is ze gekozen, ook al staat ze laag op de lijst.',
+       keuzes:['Ja, met voorkeurstemmen gekozen','Nee, niet gekozen'],goed:ja?0:1,goedTekst:ja?`${nl(st)} haalt de drempel van ${nl2(Math.round(dr*100)/100)}.`:`${nl(st)} ligt onder de drempel van ${nl2(Math.round(dr*100)/100)}.`,
+       fout:ja?['','Ze haalt de drempel. Dan is ze op eigen kracht gekozen, ook al staat ze lager dan plek '+zet+'.']
               :['Ze heeft minder stemmen dan de drempel. Ze staat op plek '+plek+' en de partij heeft maar '+zet+' zetels.','']}],
     beeld(){kamer({});caption(`Nummer ${plek} op de lijst`,`De partij heeft ${zet} zetels.`);},
-    na(){kamer({});caption(`Drempel: ${nl2(Math.round(dr*100)/100)} stemmen`,ja?'Meer dan de drempel: gekozen met voorkeurstemmen.':'Minder dan de drempel: niet gekozen.');},
+    na(){kamer({});caption(`Drempel: ${nl2(Math.round(dr*100)/100)} stemmen`,ja?'Drempel gehaald: gekozen met voorkeurstemmen.':'Minder dan de drempel: niet gekozen.');},
     samenvatting:`nummer ${plek}: ${ja?'gekozen':'niet gekozen'}`};
 }
 function vraagMeerderheid(){
@@ -551,7 +551,7 @@ const WALK=[
   {t:'5. Geen kiesdeler, geen zetel',p:`Partij H heeft ${nl(UITLEG[7])} stemmen. Dat is minder dan de kiesdeler van ${nl(UKD)}. Partij H krijgt <b>geen zetel</b>, ook geen restzetel. De kiesdeler is dus ook de <b>kiesdrempel</b>.`,b:{zetels:UV.volle}},
   {t:'6. De eerste restzetel',p:`Er zijn nog <b>${UV.restzetels} restzetels</b>. Reken voor elke partij het <b>gemiddelde</b>: stemmen ÷ (zetels + 1). Partij B: ${nl(UITLEG[1])} ÷ ${UV.volle[1]+1} = ${nl(UV.stappen[0].gemiddelden[1],0)}. Dat is het grootste gemiddelde, dus Partij B krijgt de eerste restzetel.`,b:{zetels:UV.volle.map((v,i)=>i===1?v+1:v),rest:UV.volle.map((_,i)=>i===1?1:0),geel:1}},
   {t:'7. Alle restzetels',p:`Na elke restzetel reken je het gemiddelde van die partij opnieuw uit. Zo gaan de restzetels naar: <b>${restVolg}</b>. Nu zijn alle 150 zetels verdeeld.`,b:{zetels:UV.zetels,rest:UV.rest}},
-  {t:'8. Wie komt erin?',p:`Een partij met 20 zetels stuurt de nummers 1 tot en met 20 van haar lijst. Behalve als iemand lager op de lijst veel <b>voorkeurstemmen</b> krijgt: meer dan 25% van de kiesdeler. Hier is dat meer dan ${nl(UKD/4)} stemmen.`,b:{zetels:UV.zetels,rest:UV.rest}},
+  {t:'8. Wie komt erin?',p:`Een partij met 20 zetels stuurt de nummers 1 tot en met 20 van haar lijst. Behalve als iemand lager op de lijst veel <b>voorkeurstemmen</b> krijgt: minstens 25% van de kiesdeler. Hier is dat minstens ${nl(Math.ceil(UKD/4))} stemmen.`,b:{zetels:UV.zetels,rest:UV.rest}},
   {t:'9. Een meerderheid',p:`Een kabinet wil steun van de meerderheid van de Kamer: minstens <b>${MEERDERHEID} zetels</b>. Geen partij heeft dat alleen. Partij A, B en D hebben samen ${UV.zetels[0]+UV.zetels[1]+UV.zetels[3]} zetels. Zij kunnen samen een <b>coalitie</b> vormen.`,b:{zetels:[UV.zetels[0],UV.zetels[1],UV.zetels[3]],kleuren:[KLEUR[0],KLEUR[1],KLEUR[3]]},leg:[0,1,3]},
 ];
 let W=0,wspeel=null;

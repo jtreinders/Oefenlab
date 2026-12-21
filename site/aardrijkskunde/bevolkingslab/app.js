@@ -504,15 +504,3 @@ const initialized = $('#scenario').options.length === SCENARIOS.length
   && activeState().total > 0
   && $('#indicators').childElementCount > 0;
 if (!initialized) throw new Error('De eerste simulatie is onvolledig.');
-
-function mountBackNavigation() {
-  const back = $('.wrap > a');
-  if (!back) return;
-  const navigation = document.createElement('nav');
-  navigation.className = 'back-navigation';
-  navigation.setAttribute('aria-label', 'Vaknavigatie');
-  back.before(navigation);
-  navigation.append(back);
-}
-if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', mountBackNavigation, { once: true });
-else mountBackNavigation();

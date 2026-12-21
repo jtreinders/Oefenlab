@@ -11,7 +11,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'breukenbouwer_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false, vragen: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const FONT = '"Atkinson Hyperlegible", sans-serif';
 
@@ -26,7 +26,8 @@
   function nieuwLevel(i) {
     const L = LEVELS[i];
     S = { i, L, N: L.N, u: BW / (2 * L.N), t: 0, score: 0, blokken: [], P: null, volgend: null, val: 0, groepen: 0, groot: 0,
-      keten: 0, wis: null, herkansing: false, klaar: false, laatste: null, doelX: null, rep: 0, stapT: 0 };
+      keten: 0, wis: null, herkansing: false, klaar: false, laatste: null, doelX: null, rep: 0, stapT: 0,
+      cue: null, klik: null, uitdaging: null, uitdagingN: 0, uitdagingen: 0 };
     S.volgend = kies();
     info(L.naam, L.uitleg, L.tip);
     spawn();
@@ -95,6 +96,8 @@
     S.blokken.push(P);
     zwaartekracht();
     deel.knal(BX + (P.x + P.w / 2) * S.u, BY + (P.row + 1) * RH, '#bff6ff', 8, 90, 0.4, 2);
+    SH.klank('tik'); S.klik = { b: P, t: 0.18 };
+    if (!D.zoekGroep(S.blokken.filter(b => b.row === P.row), S.N)) bijna(P);
     controleer();
   }
   /* Zoek een groep van precies 1 (onderaan eerst). Daarna kettingreacties na het zakken. */
@@ -107,6 +110,26 @@
     if (S.groepen >= S.L.doel) return levelKlaar();
     spawn();
   }
+  /* Kleine combo-uitdagingen na de eerste twee sommen. Zelfde blokken en regels; alleen een extra doel met bonus. */
+  const UITDAGINGEN = [
+    { tekst: 'Maak een som met 3 blokken', kort: '3 blokken', test: (gr, k) => gr.length >= 3 },
+    { tekst: 'Maak een ketting: twee sommen achter elkaar', kort: 'ketting ×2', test: (gr, k) => k >= 2 },
+    { tekst: 'Maak een som met 4 blokken', kort: '4 blokken', test: (gr, k) => gr.length >= 4 },
+    { tekst: 'Maak een som met twee verschillende noemers', kort: '2 noemers', test: gr => new Set(gr.map(b => D.vereenvoudig(b.t, b.n)[1])).size >= 2 }
+  ];
+  function nieuweUitdaging() { S.uitdaging = UITDAGINGEN[S.uitdagingN % UITDAGINGEN.length]; S.uitdagingN++; $('melding').textContent = 'Uitdaging: ' + S.uitdaging.tekst + '.'; }
+  /* Bijna: het stuk waar je blok in landde mist nog een klein beetje tot 1. Zeg wat er nog nodig is. */
+  function bijna(P) {
+    const st = D.stukken(S.blokken.filter(b => b.row === P.row)).find(x => x.includes(P)); if (!st) return;
+    const i = st.indexOf(P); let beste = 0;
+    for (let a = 0; a <= i; a++) { let som = 0; for (let b = a; b < st.length; b++) { som += st[b].w; if (b >= i && som < S.N) beste = Math.max(beste, som); if (som >= S.N) break; } }
+    const rest = S.N - beste;
+    if (beste > 0 && rest > 0 && rest <= S.N / 4) {
+      const [t, n] = D.vereenvoudig(rest, S.N);
+      S.cue = { x: BX + (P.x + P.w / 2) * S.u, y: BY + P.row * RH - 4, tekst: 'BIJNA · NOG ' + D.tekst({ t, n, vorm: 'b' }), t: 1.4 };
+      SH.klank('bijna'); $('melding').textContent = 'Bijna 1: er mist nog ' + t + '/' + n + '.';
+    }
+  }
   function somTekst(groep) { return groep.map(D.tekst).join(' + ') + ' = 1'; }
   function startWis(groep) {
     const [p, q] = D.som(groep);
@@ -115,9 +138,15 @@
     const onvereenvoudigd = groep.filter(b => D.ggd(b.t, b.n) > 1);
     let punten = 100 * groep.length * keten + 50 * onvereenvoudigd.length + (vormen.size > 1 ? 100 * (vormen.size - 1) : 0);
     S.score += punten; S.groepen++; if (groep.length >= 3) S.groot++;
-    S.wis = { groep, t: vg.rustig ? 1.6 : 1.1, t0: vg.rustig ? 1.6 : 1.1, keten };
+    let bonus = '';
+    if (S.uitdaging && S.uitdaging.test(groep, keten)) { S.score += 300; S.uitdagingen++; bonus = '  UITDAGING +300'; S.uitdaging = null; SH.klank('record'); }
+    else SH.klank('goed');
+    if (!S.uitdaging && S.groepen >= 2) nieuweUitdaging();
+    // eerste som: groot in beeld met de som; daarna kort en klein, zodat je meteen verder speelt
+    const eerste = S.groepen === 1, duur = vg.rustig ? 1.4 : eerste ? 1.1 : 0.5;
+    S.wis = { groep, t: duur, t0: duur, keten, groot: eerste || vg.rustig };
     S.laatste = groep.map(b => ({ t: b.t, n: b.n, vorm: b.vorm }));
-    S.wis.punten = '+' + punten + (keten > 1 ? '  ×' + keten : '');
+    S.wis.punten = '+' + punten + (keten > 1 ? '  ×' + keten : '') + bonus;
     schud.start(4 + 2 * keten, 0.25);
     // uitleg: vereenvoudigen of gelijkwaardige schrijfwijzen
     let tip = groep.length >= 3 ? 'Mooi: een som met ' + groep.length + ' blokken.' : 'Probeer ook sommen met 3 of meer blokken.';
@@ -158,6 +187,8 @@
   function update(dt) {
     S.t += dt;
     deel.update(dt);
+    if (S.cue) { S.cue.t -= dt; if (S.cue.t <= 0) S.cue = null; }
+    if (S.klik) { S.klik.t -= dt; if (S.klik.t <= 0) S.klik = null; }
     const glij = Math.min(1, dt * 16);
     for (const b of S.blokken) { if (b.vy == null) b.vy = b.row; b.vy += (b.row - b.vy) * glij; }
     if (S.P) S.P.vy += (S.P.row - S.P.vy) * Math.min(1, dt * 22);
@@ -197,12 +228,54 @@
     g.fillText(s, cx, cy + 1);
     return g.measureText(s).width;
   }
+  // Render only: dimensions and all group/landing tests remain untouched.
+  function bouwProef() { return !M.isRetro(); }
+  function bouwBlok(b, x,y,w,h,kl) {
+    if (w < 4 || h < 4) return;
+    g.save();
+    const rad=Math.min(4, (w-2)/2, (h-2)/2);
+    const v=g.createLinearGradient(0,y,0,y+h);
+    v.addColorStop(0,M.mix(kl,.24));v.addColorStop(.24,kl);
+    v.addColorStop(.80,M.mix(kl,-.06));v.addColorStop(1,M.mix(kl,-.40));
+    g.fillStyle=v;g.strokeStyle=M.mix(kl,-.52);g.lineWidth=1;
+    g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,rad);g.fill();g.stroke();
+    if(h>=14 && w>=15) {
+      // Highlights are inset. Nothing protrudes beyond the measured block width.
+      g.beginPath();g.moveTo(x+4,y+h-5);g.lineTo(x+4,y+4);g.lineTo(x+w-4,y+4);
+      g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.35;g.stroke();
+      g.beginPath();g.moveTo(x+4,y+h-4);g.lineTo(x+w-4,y+h-4);g.lineTo(x+w-4,y+5);
+      g.strokeStyle='rgba(5,9,24,.29)';g.lineWidth=1.4;g.stroke();
+    }
+    const px=Math.min(21,Math.floor(h*.55),b.vorm==='b'?Math.floor((w-6)*.92):99);
+    if(px>=9) label(b,x+w/2,y+h/2,w-8,px,'#090d24');
+    g.restore();
+  }
+  function bouwBord() {
+    const frame=g.createLinearGradient(0,BY-9,0,BY+BH+10);
+    frame.addColorStop(0,'#506389');frame.addColorStop(.22,'#1c2948');frame.addColorStop(1,'#3b5277');
+    g.fillStyle=frame;g.beginPath();g.roundRect(BX-8,BY-8,BW+16,BH+16,12);g.fill();
+    g.fillStyle='#111f38';g.fillRect(BX,BY,BW,BH);
+    for(let i=0;i<RIJEN;i++){
+      const y=BY+i*RH;
+      g.fillStyle=i%2?'#101e38':'#12223e';g.fillRect(BX,y,BW,RH);
+    }
+    g.fillStyle='#060b1480';g.fillRect(BX,BY,BW,3);g.fillRect(BX,BY,3,BH);
+    g.strokeStyle='#7793bd88';g.lineWidth=1;g.strokeRect(BX-.5,BY-.5,BW+1,BH+1);
+    g.strokeStyle='#a1bedb50';g.beginPath();g.moveTo(BX-5,BY+BH+4);g.lineTo(BX+BW+5,BY+BH+4);g.stroke();
+  }
+  function bouwLiniaal(ly){
+    g.fillStyle='#1b2944';g.beginPath();g.roundRect(BX-7,ly-3,BW+14,31,5);g.fill();
+    g.strokeStyle='#647cab88';g.lineWidth=1;g.stroke();
+  }
+
   function tekenBlok(b, x, y, w, h, extra) {
     const kl = kleur(b);
     if (extra && extra.gloed) M.gloed(g, x + w / 2, y + h / 2, Math.max(w, h) * 0.9, kl, extra.gloed);
-    M.blok(g, x + 1, y + 1, w - 2, h - 2, kl, 7);
-    if (extra && extra.rand) { g.strokeStyle = extra.rand; g.lineWidth = 3; g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 7); g.stroke(); }
-    label(b, x + w / 2, y + h / 2, w - 8, 18, '#0a0820');
+    const bouw=bouwProef();
+    if(bouw) bouwBlok(b,x,y,w,h,kl);
+    else M.blok(g, x + 1, y + 1, w - 2, h - 2, kl, 7);
+    if ((!bouw || (w>=4 && h>=4)) && extra && extra.rand) { g.strokeStyle = extra.rand; g.lineWidth = 3; g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 7); g.stroke(); }
+    if(!bouw) label(b, x + w / 2, y + h / 2, w - 8, 18, '#0a0820');
   }
   /* Som met gestapelde breuken, gecentreerd rond cx. */
   function tekenSom(lijst, cx, cy, px) {
@@ -226,19 +299,23 @@
     g.save(); schud.toepassen(g, dt || 0);
     M.achtergrond(g, W, H, S.t, '#0b0f2a', '#05030f', '#3ee8ff');
     // bord
+    const bouw=bouwProef();
+    if(bouw) bouwBord(); else {
     g.fillStyle = M.isRetro() ? '#1d2b53' : 'rgba(10,12,38,.88)'; g.beginPath(); g.roundRect(BX - 6, BY - 6, BW + 12, BH + 12, 10); g.fill();
     g.strokeStyle = 'rgba(62,232,255,.55)'; g.lineWidth = 2; g.stroke();
-    g.strokeStyle = 'rgba(185,195,221,.08)'; g.lineWidth = 1;
+    }
+    g.strokeStyle = bouw ? '#9eb6df28' : 'rgba(185,195,221,.08)'; g.lineWidth = 1;
     for (let r = 1; r < RIJEN; r++) { g.beginPath(); g.moveTo(BX, BY + r * RH + 0.5); g.lineTo(BX + BW, BY + r * RH + 0.5); g.stroke(); }
     // lijnen bij elke halve en hele
     for (let k = 1; k < 4; k++) {
       const x = BX + k * BW / 4;
-      g.strokeStyle = k === 2 ? 'rgba(255,225,77,.35)' : 'rgba(185,195,221,.14)'; g.setLineDash(k === 2 ? [] : [6, 6]);
+      g.strokeStyle = k === 2 ? (bouw ? '#ffe14d91' : 'rgba(255,225,77,.35)') : 'rgba(185,195,221,.14)'; g.setLineDash(k === 2 ? [] : [6, 6]);
       g.beginPath(); g.moveTo(x + 0.5, BY); g.lineTo(x + 0.5, BY + BH); g.stroke();
     }
     g.setLineDash([]);
     // liniaal
     const ly = BY + BH + 12;
+    if(bouw) bouwLiniaal(ly);
     g.strokeStyle = '#b9c3dd'; g.lineWidth = 2; g.beginPath(); g.moveTo(BX, ly); g.lineTo(BX + BW, ly); g.stroke();
     const stapU = S.u >= 14 ? 1 : 3;   // bij heel smalle eenheden: streepjes per achtste
     for (let k = 0; k <= 2 * S.N; k += stapU) {
@@ -247,23 +324,41 @@
       g.beginPath(); g.moveTo(x, ly); g.lineTo(x, ly + (heel ? 14 : half ? 10 : 5)); g.stroke();
     }
     g.font = `700 15px ${FONT}`; g.fillStyle = '#ecf3ff'; g.textAlign = 'center'; g.textBaseline = 'top';
-    ['0', '1', '2'].forEach((s, k) => g.fillText(s, Math.min(BX + BW - 6, Math.max(BX + 6, BX + k * BW / 2)), ly + 16));
+    ['0', '1', '2'].forEach((s, k) => {if(bouw) g.fillStyle=k===1?'#ffe14d':'#ecf3ff';g.fillText(s, Math.min(BX + BW - 6, Math.max(BX + 6, BX + k * BW / 2)), ly + 16);});
     g.fillStyle = '#b9c3dd'; g.fillText('½', BX + BW / 4, ly + 16); g.fillText('1½', BX + 3 * BW / 4, ly + 16);
     // blokken
     const wis = S.wis, puls = wis ? 0.5 + 0.5 * Math.sin((wis.t0 - wis.t) * 6) : 0;
     for (const b of S.blokken) {
       const inWis = wis && wis.groep.includes(b);
-      tekenBlok(b, BX + b.x * S.u, BY + (b.vy == null ? b.row : b.vy) * RH, b.w * S.u, RH, inWis ? { gloed: 0.3 + 0.4 * puls, rand: '#ffffff' } : null);
+      let x = BX + b.x * S.u, y = BY + (b.vy == null ? b.row : b.vy) * RH, w = b.w * S.u, h = RH;
+      if (inWis && !wis.groot) { const k = Math.max(0, wis.t / wis.t0); x += w * (1 - k) / 2; y += h * (1 - k) / 2; w *= k; h *= k; if (w < 6) continue; }
+      if (S.klik && S.klik.b === b) { y += 3 * S.klik.t / 0.18; }
+      tekenBlok(b, x, y, w, h, inWis ? { gloed: 0.3 + 0.4 * puls, rand: '#ffffff' } : null);
     }
     // spookblok en vallend blok
     if (S.P) {
       const P = S.P, lr = landing(), gx = magneet(lr, P.x, P.w);
-      g.setLineDash([5, 5]); g.strokeStyle = 'rgba(236,243,255,.55)'; g.lineWidth = 2;
-      g.beginPath(); g.roundRect(BX + gx * S.u + 2, BY + lr * RH + 2, P.w * S.u - 4, RH - 4, 7); g.stroke(); g.setLineDash([]);
+      g.fillStyle = kleur(P); g.globalAlpha = 0.22; g.beginPath(); g.roundRect(BX + gx * S.u + 2, BY + lr * RH + 2, P.w * S.u - 4, RH - 4, 7); g.fill(); g.globalAlpha = 1;
+      g.setLineDash([5, 5]); g.strokeStyle = 'rgba(236,243,255,.75)'; g.lineWidth = 2; g.stroke(); g.setLineDash([]);
+      // past dit blok daar precies tot 1? Dan een groen randje: dan weet je het vóór je loslaat
+      const proef = S.blokken.filter(b => b.row === lr).concat([{ x: gx, w: P.w, row: lr }]);
+      const gr = D.zoekGroep(proef, S.N);
+      if (gr && gr.some(b => b.row === lr && b.x === gx && b.w === P.w && !b.t)) { g.strokeStyle = '#5dff8f'; g.lineWidth = 3; g.beginPath(); g.roundRect(BX + gx * S.u + 2, BY + lr * RH + 2, P.w * S.u - 4, RH - 4, 7); g.stroke(); }
       tekenBlok(P, BX + P.x * S.u, BY + Math.max(-1, P.vy) * RH, P.w * S.u, RH, { gloed: 0.35 });
     }
     // som bij wegvallen
-    if (wis) {
+    if (wis && !wis.groot) {
+      const cy = BY + wis.groep[0].row * RH + RH / 2, lijn = Math.min(...wis.groep.map(b => b.x)) * S.u + BX, eind = Math.max(...wis.groep.map(b => b.x + b.w)) * S.u + BX;
+      g.strokeStyle = '#ffe14d'; g.lineWidth = 3; g.beginPath(); g.moveTo(lijn, cy); g.lineTo(lijn + (eind - lijn) * (1 - wis.t / wis.t0), cy); g.stroke();
+      g.font = '12px "Press Start 2P", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)';
+      g.strokeText('= 1  ' + wis.punten, (lijn + eind) / 2, cy - RH * 0.75); g.fillStyle = '#5dff8f'; g.fillText('= 1  ' + wis.punten, (lijn + eind) / 2, cy - RH * 0.75);
+    }
+    if (S.cue) {
+      g.globalAlpha = Math.min(1, S.cue.t * 2); g.font = `700 16px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const tw = g.measureText(S.cue.tekst).width + 16, cx = Math.max(BX + tw / 2, Math.min(BX + BW - tw / 2, S.cue.x));
+      g.fillStyle = 'rgba(7,6,15,.88)'; g.beginPath(); g.roundRect(cx - tw / 2, S.cue.y - 32, tw, 22, 6); g.fill(); g.fillStyle = '#ffe14d'; g.fillText(S.cue.tekst, cx, S.cue.y - 21); g.globalAlpha = 1;
+    }
+    if (wis && wis.groot) {
       const y = BY + wis.groep[0].row * RH - 34, cy = Math.max(BY + 30, y);
       g.fillStyle = 'rgba(7,6,15,.85)'; g.beginPath(); g.roundRect(BX + 20, cy - 30, BW - 40, 60, 12); g.fill();
       g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.stroke();
@@ -288,12 +383,16 @@
     // voortgangsbalk
     g.fillStyle = 'rgba(185,195,221,.2)'; g.fillRect(px0 + 14, BY + 148, pw - 28, 8);
     g.fillStyle = '#5dff8f'; g.fillRect(px0 + 14, BY + 148, (pw - 28) * Math.min(1, S.groepen / S.L.doel), 8);
-    g.font = '11px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText('LAATSTE SOM', px0 + 14, BY + 192);
+    if (S.uitdaging) {
+      g.fillStyle = 'rgba(255,225,77,.14)'; g.fillRect(px0 + 8, BY + 162, pw - 16, 22); g.font = `700 14px ${FONT}`; g.fillStyle = '#ffe14d'; g.textAlign = 'left';
+      g.fillText('Uitdaging: ' + S.uitdaging.kort + ' (+300)', px0 + 14, BY + 178);
+    }
+    g.font = '11px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText('LAATSTE SOM', px0 + 14, BY + 202);
     if (S.laatste) {
       let px = 22; g.font = `700 ${px}px ${FONT}`;
       while (px > 12 && S.laatste.length * (px * 2.2) + px * 2 > pw - 10) px--;
-      tekenSom(S.laatste, px0 + pw / 2, BY + 228, px);
-    } else { g.font = `16px ${FONT}`; g.fillStyle = '#b9c3dd'; g.textAlign = 'left'; g.fillText('Nog geen som.', px0 + 14, BY + 228); }
+      tekenSom(S.laatste, px0 + pw / 2, BY + 236, px);
+    } else { g.font = `16px ${FONT}`; g.fillStyle = '#b9c3dd'; g.textAlign = 'left'; g.fillText('Nog geen som.', px0 + 14, BY + 236); }
     // spiekbriefje: gelijke waarden (alleen level 3 en 4)
     if (S.i >= 2) {
       g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = '11px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d';
@@ -319,11 +418,12 @@
     S.klaar = true;
     const sterren = vg.rustig ? 1 : 1 + (S.herkansing ? 0 : 1) + (S.groot >= minGroot() ? 1 : 0);
     vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
-    eind('LEVEL GEHAALD!', `${S.groepen} sommen van precies 1 gemaakt, waarvan ${S.groot} met 3 of meer blokken. Score: ${S.score}.`, sterren, true);
+    SH.klank('record'); eind('LEVEL GEHAALD!', `${S.groepen} sommen van precies 1 gemaakt, waarvan ${S.groot} met 3 of meer blokken. ${S.uitdagingen} uitdaging(en) gehaald. Score: ${S.score}.`, sterren, true);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
-    S.klaar = true; eind('BORD VOL', `Je maakte ${S.groepen} sommen van precies 1. Score: ${S.score}.`, 0, false);
+    if (vg.vragen && !S.herkansing && VRAGEN.length) return stelVraag();
+    SH.klank('fout');
+    S.klaar = true; eind('BORD VOL', `Je maakte ${S.groepen} sommen van precies 1 en haalde ${S.uitdagingen} uitdaging(en). Score: ${S.score}.`, 0, false);
   }
   function eind(titel, tekstE, sterren, gehaald) {
     $('eindTitel').textContent = titel; $('eindTekst').textContent = tekstE;
@@ -367,7 +467,7 @@
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
     if (naam === 'spel') c.focus();
-    else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+    else { const f = naam === 'menu' ? $('start') : naam === 'eind' && $('eindRecord').hidden && $('volgende').hidden ? $('opnieuw') : $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
   function info(kop, tekstI, tip) {
     const el = $('info'); el.textContent = '';
@@ -376,7 +476,7 @@
     $('melding').textContent = kop + '. ' + tekstI; pas();
   }
   function vulMenu() {
-    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig)); $('vragen').setAttribute('aria-pressed', String(!!vg.vragen));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -385,7 +485,7 @@
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${String(x.naam).replace(/[^A-Z0-9]/g, '')}</td><td>${Math.round(x.score)}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
-  function start(i) { SH.groot(); vg.level = Math.min(i, LEVELS.length - 1); bewaarVg(); nieuwLevel(vg.level); toon('spel'); }
+  function start(i) { SH.groot(); vg.level = Math.min(i, LEVELS.length - 1); bewaarVg(); nieuwLevel(vg.level); toon('spel'); SH.klank('start'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
   const toets = { l: false, r: false, d: false };
   addEventListener('keydown', e => {
@@ -397,6 +497,7 @@
       if (k === 'ArrowDown' || k === 's') { e.preventDefault(); toets.d = true; }
       if (k === ' ' || k === 'Spacebar' || k === 'ArrowUp' || k === 'w') { e.preventDefault(); if (!e.repeat) laatVallen(); }
     }
+    if ((e.key === 'r' || e.key === 'R') && fase === 'eind' && S) { start(S.i); return; }
     if (e.key === 'p' || e.key === 'P' || (e.key === 'Escape' && (fase === 'spel' || fase === 'pauze'))) pauze();
   });
   addEventListener('keyup', e => {
@@ -427,6 +528,8 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+  $('vragen').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+  SH.geluidKnop($('geluid'));
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
@@ -445,5 +548,5 @@
   SH.draaiScherm();
   pas(); vulMenu(); toon('menu');
   requestAnimationFrame(lus);
-  if (location.hash === '#test') window.__BB = { S: () => S, laatVallen, beweeg, controleer: () => controleer() };
+  if (location.hash === '#test') window.__BB = { S: () => S, laatVallen, beweeg, controleer: () => controleer(), fase: () => fase, D, gameOver: () => gameOver() };
 })();

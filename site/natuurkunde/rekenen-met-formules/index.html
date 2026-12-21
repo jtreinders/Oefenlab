@@ -71,6 +71,8 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
 .opt.vink{display:inline-flex;align-items:center;gap:6px}
 .opt.vink input{width:20px;height:20px;accent-color:var(--vak)}
 .onderwerpen{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;margin:4px 0 0;padding:0;border:0}
+.onderwerpgroep{margin-top:16px}
+.onderwerpgroep h3{margin:0 0 6px}
 .onderwerpen label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .onderwerpen input{width:22px;height:22px;flex:none;accent-color:var(--vak)}
 .ondknoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -217,21 +219,28 @@ function voorbeeld(l){
   if(l.fam==='mix')return 'welke formule heb je nodig?';
   const F=K.FORMULES[K.FAMILIES.find(f=>f.id===l.fam).formule];return zonderTags(K.basisVorm(F,K.niveau(NV).binas));
 }
+function themaBlokken(items,teken){
+  const blokken=K.ONDERWERPBLOKKEN.map(b=>({titel:b.titel,items:items.filter(i=>b.ids.includes(i.id))}));
+  const overige=items.filter(i=>K.ONDERWERPBLOKKEN.every(b=>!b.ids.includes(i.id)));
+  if(overige.length)blokken.push({titel:'Door elkaar',items:overige});
+  return blokken.filter(b=>b.items.length).map(teken).join('');
+}
 function renderOefen(){
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
   const P=prog(),LV=LEVELS.filter(zichtbaar),next=LV.find(l=>!P[l.id]?.mastered)||LV.at(-1);
+  const rij=l=>{const p=P[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+    <span class="lvnum" aria-hidden="true">${p.mastered?'✓':'•'}</span>
+    <div class="lvtxt"><strong>${l.titel}${geenExamenLabel(l.fam)}</strong><span class="small">${l.desc}</span><span class="ex">${esc(voorbeeld(l))}</span></div>
+    <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}" aria-label="Start ${esc(l.titel)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;};
   blad(null,0,-1);vorigeTot=-1;
   caption('Rekenblad','Hier komen de vijf stappen van je berekening. Elke stap die je goed hebt, verschijnt hier.');
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>
       <details class="info"><summary aria-label="Wat oefen je hier?"><span aria-hidden="true">?</span></summary><div><p>Je oefent steeds dezelfde vijf stappen: <b>gegeven</b>, <b>gevraagd</b>, <b>formule</b>, <b>berekening</b> en <b>antwoord</b>. Je gebruikt ${esc(BN().naam)}. Leg je eigen Binas erbij.</p></div></details></div>
-    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <p class="hand">Kies een thema en start een onderwerp. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}. Ander niveau? Kies het bovenaan.</p>${namenSchakelaar()}
     ${examenKeuze()}
-    <ol class="path">${LV.map((l,i)=>{const p=P[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
-      <span class="lvnum">${p.mastered?'✓':i+1}</span>
-      <div class="lvtxt"><strong>${l.titel}${geenExamenLabel(l.fam)}</strong><span class="small">${l.desc}</span><span class="ex">${esc(voorbeeld(l))}</span></div>
-      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    ${themaBlokken(LV,({titel,items})=>`<section class="onderwerpgroep"><h3>${titel}</h3><ul class="path">${items.map(rij).join('')}</ul></section>`)}
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
   koppelNamen();koppelExamen();
@@ -634,8 +643,9 @@ function renderVrij(){
   let h=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt dit?"><span aria-hidden="true">?</span></summary><div><p>Je krijgt een vraag. Schrijf zelf de vijf stappen op: gegeven, gevraagd, formule, berekening en antwoord. Na elke stap klik je op <b>Controleer</b>. Lukt het niet? Met <b>Laat zien</b> vult het lab die stap voor je in. Er is geen score.</p></div></details></div>
     <p>Hier is geen score. Vink een of meer onderwerpen aan en werk de vraag helemaal zelf uit, stap voor stap.</p>${namenSchakelaar()}${examenKeuze()}
-    <div class="pick"><fieldset class="onderwerpen" id="vond"><legend class="picklabel">Kies een of meer onderwerpen</legend>
-      ${kiesbaar().map(f=>`<label><input type="checkbox" data-ond="${f.id}" ${VKEUZE.includes(f.id)?'checked':''}> ${f.titel}${isB7()&&!K.isExamen(f.id,NV)?' <span class="small">(geen examenformule)</span>':''}</label>`).join('')}</fieldset>
+    <div class="pick" id="vond"><h3 class="picklabel">Kies een of meer onderwerpen</h3>
+      ${themaBlokken(kiesbaar(),({titel,items})=>`<fieldset class="onderwerpen onderwerpgroep"><legend class="picklabel">${titel}</legend>
+        ${items.map(f=>`<label><input type="checkbox" data-ond="${f.id}" ${VKEUZE.includes(f.id)?'checked':''}> ${f.titel}${isB7()&&!K.isExamen(f.id,NV)?' <span class="small">(geen examenformule)</span>':''}</label>`).join('')}</fieldset>`)}
       <p class="small" id="vondtekst" aria-live="polite" style="margin:4px 0">${ondTekst()}</p>
       <div class="ondknoppen"><button type="button" class="btn" id="vnieuw" style="min-width:auto;padding:0 16px;font-size:1rem">Nieuwe vraag</button>
         <button type="button" class="btn sec" id="vondalles" style="min-width:auto;padding:0 14px;font-size:.95rem">Alles aanvinken</button>

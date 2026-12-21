@@ -8,8 +8,14 @@ import { baden, badKort, celToestand, eindVolume, mpaPerMosm, osmoseToestand, ri
 const nl = (n, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d }).replace('-', '−');
 const KEUS = ['zoet', 'gelijk', 'zout'];
 
+// fase: 'start' (volume 1), 'onderweg' (halverwege, het water stroomt nog: dikke pijl zichtbaar) of 'eind' (evenwicht: pijlen even dik).
+const faseVolume = (plant, bad, fase) => {
+  const eind = eindVolume(plant, bad);
+  if (fase === 'eind' || (fase === 'onderweg' && celToestand(plant, eind) === 'gebarsten')) return eind;
+  return fase === 'onderweg' ? 1 + 0.5 * (eind - 1) : 1;
+};
 export const paneel = (plant, k, fase = 'eind', extra = {}) => ({
-  plant, bad: baden[k], volume: fase === 'eind' ? eindVolume(plant, baden[k]) : 1, naam: badKort[k], ...extra
+  plant, bad: baden[k], volume: faseVolume(plant, baden[k], fase), naam: badKort[k], ...extra
 });
 
 // ---------- 1. Voorspellen: zoet, gelijk of zout ----------
@@ -241,7 +247,7 @@ const begrippen = [
     beeld: { soort: 'foto', foto: 'turgor' }
   },
   {
-    id: 'begrip-osmose', v: 'Wat is osmose?', goed: 'Water gaat door een membraan naar de kant met de meeste opgeloste stof',
+    id: 'begrip-osmose', v: 'Wat gebeurt er bij osmose als aan beide kanten de druk gelijk is?', goed: 'Water gaat door een membraan naar de kant met de meeste opgeloste stof',
     fout: [['Opgeloste stof gaat door een membraan naar de kant met het meeste water', 'Bij osmose beweegt juist het water. De opgeloste stof kan niet door het membraan.'],
       ['Water verdampt uit de cel', 'Verdampen is iets anders. Bij osmose gaat vloeibaar water door een membraan.'],
       ['Water gaat naar de kant met de minste opgeloste stof', 'Andersom: water gaat netto naar de kant met de meeste opgeloste stof.']],

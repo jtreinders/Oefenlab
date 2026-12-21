@@ -45,6 +45,9 @@
   body.vrij-actief .stage{height:230px}
   body.vrij-actief .caption,body.vraag-actief .caption{display:none}
   .stage svg{max-height:100%}
+  body.vrij-actief .viewer-card:has(#stage[data-beeld="kmap"]){position:static}
+  body.vrij-actief #stage[data-beeld="kmap"]{height:auto}
+  #stage[data-beeld="kmap"] svg{max-height:none}
 }
 @media (max-width:520px){.top .nivwrap{width:100%}.top .nivwrap .seg{flex:1}}
 </style>
@@ -55,7 +58,7 @@
 if (new URLSearchParams(location.search).get('niveau') === '3') document.body.dataset.terug = 'hoger-onderwijs';</script>
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Logische schakelingen <small>poorten, systeembord en digitale techniek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo"><span id="labnaam">Logische schakelingen</span> <small id="labinhoud">poorten, systeembord en digitale techniek</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau">
       <button type="button" data-n="1" aria-pressed="false">Systeembord</button><button type="button" data-n="2" aria-pressed="false">Booleaanse algebra</button><button type="button" data-n="3" aria-pressed="false">Digitale techniek</button></div></div>
@@ -122,6 +125,7 @@ const NIVNAAM = {1: 'Systeembord', 2: 'Booleaanse algebra', 3: 'Digitale technie
 let BEELD = null, KLIK = null;
 function toon(spec, klik = null) {
   BEELD = spec; KLIK = klik;
+  $('#stage').dataset.beeld = spec?.soort || '';
   $('#stage').innerHTML = spec ? teken(spec, {stijl: INST.stijl, klik: !!klik}) : '<div class="stage-msg">?</div>';
   if (klik) $('#stage').querySelectorAll('[data-klik]').forEach(g => {
     g.addEventListener('click', () => klik(g.dataset.klik));
@@ -154,6 +158,11 @@ tabs.forEach((b, i) => {
 });
 function render() {
   stopAuto();
+  const digitaal = NIV === 3;
+  const titel = digitaal ? 'Digitale techniek' : 'Logische schakelingen';
+  $('#labnaam').textContent = titel;
+  $('#labinhoud').textContent = digitaal ? 'Karnaugh-diagrammen, flipflops, tellers en toestanden' : 'poorten, systeembord en digitale techniek';
+  document.title = titel + ' | Oefenlab';
   const r = RONDE[NIV];
   document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!r?.q);
   document.body.classList.toggle('vrij-actief', TAB === 'vrij');

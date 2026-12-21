@@ -101,3 +101,15 @@ const definities=[
 export const modules=[...definities.map(item=>les(item,vragen[item.id])),sorteercel,cameraModule];
 // Oefenen op het model (zie ../oefenen/LEESMIJ.md).
 modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});
+
+const onderzoek = {
+  "knelpunten": {
+    vraag: "Wat levert het op om het tweede station sneller te maken?",
+    invoer: "tweede", uitvoer: "Goed geproduceerd", punten: [1, 2, 3, 5, 8],
+    constant: "Meet altijd na 120 modelseconden, bij dezelfde aanvoer, afkeur, buffer en bewerkingstijd van station 1.",
+    tijd: 30
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}

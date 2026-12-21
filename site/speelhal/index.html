@@ -72,6 +72,11 @@
   @keyframes knipper { 50% { opacity: .25; } }
 
   main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+  .filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+  .filter button { font: 400 10px/1.4 var(--pixel); color: var(--tekst); background: transparent; border: 2px solid #3a3160;
+                   border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+  .filter button[aria-pressed="true"] { border-color: var(--geel); color: var(--geel); box-shadow: 0 0 10px rgba(255,225,77,.35); }
+  .filter button:hover { border-color: var(--cyaan); }
   .hal { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px;
          grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
 
@@ -81,38 +86,73 @@
           border-radius: 18px 18px 8px 8px; padding: 0 14px 16px;
           box-shadow: 0 0 14px color-mix(in srgb, var(--neon) 55%, transparent), inset 0 0 22px rgba(0,0,0,.6); }
   .kast.binnenkort { --neon: #5b6480; box-shadow: none; }
+  .kast[hidden] { display: none; }
+  .nieuw { position: absolute; top: -12px; right: -8px; z-index: 2; font: 400 10px/1 var(--pixel); color: #1a0a24; background: var(--geel);
+           padding: 6px 8px; border-radius: 6px; transform: rotate(6deg); box-shadow: 0 0 10px rgba(255,225,77,.6); }
   .marquee { margin: 0 -14px; padding: 14px 10px; border-bottom: 3px solid var(--neon); border-radius: 14px 14px 0 0;
              background: linear-gradient(180deg, color-mix(in srgb, var(--neon) 30%, #000), #120d26); text-align: center; }
   .marquee h2 { margin: 0; font: 400 15px/1.5 var(--pixel); color: #fff;
                 text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon); }
   .marquee h2.lang { font-size: clamp(10px, 3.4vw, 12px); }   /* lange titels passen zo in de kast */
   .binnenkort .marquee h2 { text-shadow: none; color: var(--zacht); }
-  .scherm { position: relative; margin: 14px 4px 10px; aspect-ratio: 4 / 3; border-radius: 14px / 18px;
+  .scherm { position: relative; display: block; margin: 14px 4px 10px; aspect-ratio: 4 / 3; border-radius: 14px / 18px;
             background: #000; border: 6px solid #2a2346; overflow: hidden; box-shadow: inset 0 0 26px rgba(62,232,255,.15);
             contain: size layout paint; }   /* het bewegende canvas mag de breedte van de kast nooit beïnvloeden (Safari) */
   .scherm canvas, .scherm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Een licht WebP-spelbeeld, geen ingebed spel. De oorspronkelijke demo blijft de reserve. */
+  .scherm .spelbeeld { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; object-fit: contain; background: #07060f; }
+  .scherm.beeld-klaar .spelbeeld { opacity: 1; }
+  .scherm.beeld-klaar canvas { visibility: hidden; }
+  .scherm.beeld-klaar::before { content: ''; pointer-events: none; position: absolute; z-index: 1; inset: 0;
+    background: linear-gradient(160deg, transparent 34%, rgba(166,230,255,.13) 49%, transparent 62%);
+    background-size: 100% 220%; background-repeat: no-repeat; background-position: 0 170%; }
+  .demo-loopt .scherm.beeld-beweegt.beeld-klaar::before { animation: spelbeeld-licht 9s linear infinite; }
+  @keyframes spelbeeld-licht { from { background-position: 0 170%; } to { background-position: 0 -70%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-loopt .scherm.beeld-beweegt.beeld-klaar::before { animation: none; }
+  }
   .scherm .label { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center;
                    font: 400 11px/1.4 var(--pixel); color: var(--geel); }
   .vak { font-size: 15px; color: var(--zacht); margin: 2px 4px 6px; }
   .uitleg { margin: 0 4px 10px; font-size: 16px; }
+  .leer { margin: auto 4px 0; padding: 4px 10px; border-radius: 8px; background: rgba(62,232,255,.05); border-left: 3px solid #3a3160; }
+  .leer summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 400 9px/1.6 var(--pixel); color: var(--zacht); }
+  .leer summary:hover { color: var(--tekst); }
+  .leer ul { list-style: none; margin: 0 0 6px; padding: 0; }
+  .leer a { display: inline-flex; align-items: center; min-height: 32px; color: #fff; font-size: 15px; text-decoration-color: var(--neon); text-underline-offset: 3px; }
+  .leer a::before { content: '▸'; color: var(--neon); margin-right: 6px; }
+  .leer a:hover { color: var(--geel); }
   .score { margin: 0 4px 10px; font-size: 15px; color: var(--groen); min-height: 1.5em; }
-  .paneel { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto;
-            padding: 10px 8px 0; border-top: 2px dashed #3a3160; }
+  .paneel { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 4px 12px; }
   .stuur { display: flex; gap: 8px; align-items: center; }
   .stuur i { width: 18px; height: 18px; border-radius: 50%; display: block; background: var(--roze); box-shadow: 0 0 6px var(--roze); }
   .stuur i:nth-child(2) { background: var(--geel); box-shadow: 0 0 6px var(--geel); }
   .stuur b { width: 10px; height: 26px; border-radius: 5px; background: #8890aa; position: relative; display: block; }
   .stuur b::before { content: ''; position: absolute; top: -10px; left: -5px; width: 20px; height: 20px; border-radius: 50%; background: #e0384b; }
-  .munt { font: 400 11px/1.4 var(--pixel); white-space: nowrap; text-decoration: none; padding: 12px 12px; min-height: 44px;
-          border: 2px solid var(--geel); border-radius: 6px; color: var(--geel); background: rgba(255,225,77,.08);
-          display: inline-flex; align-items: center; }
-  .munt:hover { background: rgba(255,225,77,.22); }
-  .binnenkort .munt { border-color: #5b6480; color: var(--zacht); background: transparent; }
+  .munt { font: 400 14px/1.4 var(--pixel); white-space: nowrap; text-decoration: none; padding: 12px 16px; min-height: 52px;
+          border: 3px solid var(--geel); border-radius: 8px; color: #1a0a24; background: var(--geel);
+          display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; max-width: 220px;
+          box-shadow: 0 0 12px rgba(255,225,77,.45); }
+  .munt small { font-size: 8px; opacity: .8; }
+  .munt:hover { background: #fff07a; }
+  .munt:active { transform: translateY(2px); box-shadow: 0 0 4px rgba(255,225,77,.45); }
+  .kast:has(.scherm:hover) .munt { background: #fff07a; }
+  .binnenkort .munt { border-color: #5b6480; color: var(--zacht); background: transparent; box-shadow: none; }
+  /* Binnenkomst: de kasten gaan één voor één aan (één keer per bezoek, overslaan met een toets of tik). */
+  .hal.uit .kast { opacity: .12; filter: grayscale(1); box-shadow: none; }
+  .hal.aanzetten .kast { transition: opacity .35s ease-out, filter .35s ease-out, box-shadow .5s ease-out; transition-delay: var(--na, 0s); }
+  header.uit h1 { opacity: .15; text-shadow: none; }
+  header.aanzetten h1 { transition: opacity .5s ease-out, text-shadow .8s ease-out; }
 
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   footer { max-width: 1240px; margin: 0 auto; padding: 10px 16px 30px; color: var(--zacht); font-size: 14px; }
   footer p { max-width: 80ch; }
+  /* Paaseitje in het paaseitje: een klein grijs olifantje, bewust onopvallend. */
+  .olifant { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+             opacity: .55; text-decoration: none; }
+  .olifant:hover, .olifant:focus-visible { opacity: 1; }
 
-  @media (prefers-reduced-motion: reduce) { .start { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .start { animation: none; } .hal.aanzetten .kast, header.aanzetten h1 { transition: none; } }
   @media (max-width: 420px) { body { font-size: 17px; } .hal { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -132,12 +172,25 @@
 </header>
 
 <main>
+  <div class="filter" id="filter" role="group" aria-label="Kies een vak"></div>
   <ul class="hal" id="hal"></ul>
 </main>
 
 <footer>
   <p>Vertel het niet verder… of juist wel. Er staat niets van jou op een server: records en sterren staan alleen in deze browser.</p>
   <p>Lettertype: Press Start 2P (SIL Open Font License).</p>
+  <a class="olifant" href="geheim/index.html" aria-label="Geheime achterkamer: Firepower en Duke Nukem" title="?">
+    <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" focusable="false">
+      <ellipse cx="17" cy="13" rx="11" ry="8" fill="#8a8f99"/>
+      <circle cx="27" cy="10" r="6" fill="#8a8f99"/>
+      <ellipse cx="24" cy="9" rx="4" ry="5" fill="#a3a8b1"/>
+      <path d="M32 11 q3 6 -1 11" stroke="#8a8f99" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="9" y="18" width="4" height="7" rx="1.5" fill="#8a8f99"/>
+      <rect x="20" y="18" width="4" height="7" rx="1.5" fill="#8a8f99"/>
+      <circle cx="29" cy="8" r="1" fill="#07060f"/>
+      <path d="M6 12 q-4 2 -3 6" stroke="#8a8f99" stroke-width="1.5" fill="none"/>
+    </svg>
+  </a>
 </footer>
 
 <script src="speelhal.js"></script>
@@ -148,36 +201,60 @@
 
   /* De kasten. Een spel zonder 'pad' staat er als "binnenkort". */
   const KASTEN = [
-    { id: 'deeltjesstorm', titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
+    { id: 'outlabrun', nieuw: '2026-12-19', leer: [['Oefentoetsen NaSk', 'toetslab/']], titel: 'OUTLABRUN', vak: 'Racespel · NaSk: natuurkunde en scheikunde', cats: ['natuurkunde', 'scheikunde'], neon: 'var(--oranje)', pad: 'outlabrun/',
+      uitleg: 'Scheur in je rode cabrio door 15 etappes. Kies je route en stuur door de poort met het goede antwoord.', demo: 'weg' },
+    { id: 'deeltjesstorm', leer: [['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Zouten', 'scheikunde/zouten/']], titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
-    { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
+    { id: 'elementenbreker', leer: [['Periodiek systeem', 'scheikunde/periodiek-systeem/index.html'], ['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
+      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgasblokken kosten extra treffers. Jaag op combo’s!', icoon: 'breker', demo: 'breker' },
+    { id: 'korfkoorts', nieuw: '2026-12-19', leer: [['Korfbal', 'lo/korfbal/'], ['Tactiek bij teamsporten', 'natuurkunde/tactieklab/'], ['Parabolen', 'wiskunde/parabolenlab.html']], titel: 'KORFKOORTS', vak: 'Sport · korfbal', neon: 'var(--groen)', pad: 'korfkoorts/',
+      uitleg: 'Arcadekorfbal, twee tegen twee. Loop vrij, vraag de bal en schiet alleen als je niet verdedigd staat.', demo: 'korf' },
+    { id: 'cirkelduik', nieuw: '2026-12-19', leer: [['Handbal', 'lo/handbal/'], ['Tactiek bij teamsporten', 'natuurkunde/tactieklab/']], titel: 'CIRKELDUIK', vak: 'Sport · handbal', neon: 'var(--cyaan)', pad: 'cirkelduik/',
+      uitleg: 'Arcadehandbal, drie tegen drie plus keeper. Stuit, pass en duik met een sprongworp over de cirkel.', demo: 'handbal' },
+    { id: 'paraboolpunt', nieuw: '2026-12-19', leer: [['Basketbal', 'lo/basketbal/'], ['Parabolen', 'wiskunde/parabolenlab.html']], titel: 'PARABOOLPUNT', vak: 'Sport · basketbal', neon: 'var(--roze)', pad: 'paraboolpunt/',
+      uitleg: 'Arcadebasketbal, twee tegen twee. Bij het mikken zie je de baan als parabool, met de formule erbij.', demo: 'basket' },
+    { id: 'doorgeslikt', leer: [['Spijsvertering', 'biologie/spijsvertering/spijsverteringslab.html']], titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
-    { id: 'brug-onder-vuur', titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
+    { id: 'brug-onder-vuur', leer: [['Bruggen en constructies', 'natuurkunde/constructielab/']], titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
-    { id: 'kwantumsprong', titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
+    { id: 'baanzoeker', nieuw: '2026-12-20', titel: 'BAANZOEKER', vak: 'Natuurkunde · zwaartekracht', neon: 'var(--cyaan)', pad: 'baanzoeker/',
+      uitleg: 'Buig je sonde langs planeten en zwarte gaten. Vlieg twaalf missies, probeer de dagbaan of daag een tweede speler uit.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'oversteek', nieuw: '2026-12-21', titel: 'OVERSTEEK', vak: 'Natuurkunde · beweging', neon: 'var(--cyaan)', pad: 'oversteek/', leer: [['Bewegingsdiagrammen', 'natuurkunde/bewegingslab/'], ['Remweg en veiligheid', 'natuurkunde/verkeerslab.html']],
+      uitleg: 'Spring tussen auto’s en treinen door, vaar mee op een boomstam en kijk hoe ver je komt.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'knikkerkoorts', nieuw: '2026-12-21', titel: 'KNIKKERKOORTS', vak: 'Natuurkunde · beweging', neon: 'var(--cyaan)', pad: 'knikkerkoorts/',
+      uitleg: 'Rol drie banen tegen de klok. Rem voor de rand, haal de controlepunten en kies bovenaanzicht of 3D.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'vonkenfabriek', nieuw: '2026-12-21', titel: 'VONKENFABRIEK', vak: 'Techniek · platforms', neon: 'var(--oranje)', pad: 'vonkenfabriek/',
+      uitleg: 'Spring over tandwielen, klim langs ladders en zet de fabriek in drie rondes weer aan.', icoon: 'parabool', demo: 'parabool' },
+    { id: '2048-turbo', nieuw: '2026-12-21', titel: '2048 TURBO', vak: 'Rekenen · machten van twee', neon: 'var(--roze)', pad: '2048-turbo/',
+      uitleg: 'Veeg gelijke tegels naar elkaar en haal 2048. Speel door om je record te verbeteren.', icoon: 'ketting' },
+    { id: 'kettingreactie', nieuw: '2026-12-21', titel: 'KETTINGREACTIE', vak: 'Scheikunde · Biologie · Sport', cats: ['scheikunde', 'biologie', 'sport'], neon: 'var(--roze)', pad: 'kettingreactie/',
+      uitleg: 'Match drie, maak kettingen en combineer power-ups. Speel zes levels met proefspullen, cellen, dieren en sport.', icoon: 'ketting' },
+    { id: 'simmier', nieuw: '2026-12-20', titel: 'SIMMIER', vak: 'Biologie · ecologie', neon: 'var(--groen)', pad: '../biologie/simmier/?via=speelhal',
+      uitleg: 'Leid je eigen kolonie. Verzamel voedsel, graaf gangen en win de tuin van de rode mieren.', icoon: 'mier' },
+    { id: 'vrachtkapitein', nieuw: '2026-12-20', titel: 'VRACHTKAPITEIN', vak: 'Economie · ruimtehandel', neon: 'var(--oranje)', pad: 'vrachtkapitein/',
+      uitleg: 'Koop vracht op zeven werelden, vervoer passagiers en bouw je rederij uit. Speel solo of om de beurt met z’n tweeën.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'kwantumsprong', leer: [['Spectrum van waterstof', 'natuurkunde/spectrumlab/'], ['Quantummechanica', 'natuurkunde/quantummechanicalab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
       uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus', demo: 'niveaus' },
-    { id: 'zoutentetris', titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
+    { id: 'zoutentetris', leer: [['Zouten', 'scheikunde/zouten/'], ['Formules en namen', 'scheikunde/formulelab.html']], titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
       uitleg: 'Stapel ionen tot neutrale zouten. Leer ionnamen, ladingen en verhoudingsformules.', icoon: 'tetris', demo: 'tetris' },
-    { id: 'bloedbaan-pac', titel: 'BLOEDBAAN-PAC', vak: 'Biologie · bloedsomloop', neon: 'var(--roze)', pad: 'bloedbaan-pac/',
+    { id: 'bloedbaan-pac', leer: [['Hart en bloedsomloop', 'biologie/bloedsomloop/bloedsomlooplab.html']], titel: 'BLOEDBAAN-PAC', vak: 'Biologie · bloedsomloop', neon: 'var(--roze)', pad: 'bloedbaan-pac/',
       uitleg: 'Breng als rode bloedcel zuurstof van de longen naar de organen. Ontwijk de bacteriën!', icoon: 'pac', demo: 'pac' },
-    { id: 'lichtpong', titel: 'LICHTPONG', vak: 'Natuurkunde · licht', neon: 'var(--cyaan)', pad: 'lichtpong/',
+    { id: 'lichtpong', leer: [['Reflections', 'natuurkunde/reflections.html'], ['Lenzen', 'natuurkunde/lenzenlab/index.html']], titel: 'LICHTPONG', vak: 'Natuurkunde · licht', neon: 'var(--cyaan)', pad: 'lichtpong/',
       uitleg: 'Pong met een lichtstraal. Kantel je spiegel: hoek van inval = hoek van terugkaatsing.', icoon: 'pong', demo: 'pong' },
-    { id: 'grafiekpiloot', titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
+    { id: 'grafiekpiloot', leer: [['Formules en lineaire verbanden', 'rekenen/formules.html'], ['Parabolen', 'wiskunde/parabolenlab.html'], ['Periodieke functies en machten', 'wiskunde/verbandenlab.html']], titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
       uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool', demo: 'parabool' },
-    { id: 'de-grote-race', titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
-      uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race', demo: 'race' },
-    { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
-      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
-    { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
+    { id: 'de-grote-race', leer: [['Voortplanting', 'biologie/voortplanting/voortplantingslab.html']], titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
+      uitleg: 'Race naar de eicel in 2D of 3D. Pak power-ups en kies bij de splitsing de juiste eileider.', icoon: 'race', demo: 'race' },
+    { id: 'reactie-rush', leer: [['Reactievergelijkingen', 'scheikunde/reactielab.html']], titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
       uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' },
-    { id: 'breukenbouwer', titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
+    { id: 'breukenbouwer', leer: [['Breuken', 'rekenen/breuken.html'], ['Rekenen met breuken', 'rekenen/rekenen-met-breuken.html']], titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
       uitleg: 'Vallende breukblokken verdwijnen als ze samen precies één geheel vormen. Ook met kommagetallen en procenten.', icoon: 'breuk', demo: 'breuk' },
-    { id: 'schakelpuzzel', titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
+    { id: 'schakelpuzzel', leer: [['Schakelingen bouwen', 'natuurkunde/schakelingenlab/schakelingenlab.html'], ['Logische schakelingen', 'techniek/logische-schakelingen/']], titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
       uitleg: 'Puzzelkamers vol draden, schakelaars en lampjes. Sluit de kring en de deur gaat open.', icoon: 'schakel', demo: 'schakel' },
-    { id: 'scheidingsfabriek', titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
+    { id: 'scheidingsfabriek', leer: [['Scheidingsmethoden', 'scheikunde/scheidingslab.html']], titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
       uitleg: 'Mengsels op de lopende band. Filtreren, indampen of destilleren? Stuur elk mengsel naar de juiste machine.', icoon: 'fabriek', demo: 'fabriek' },
-    { id: 'vervoegingsinvasie', titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
-      uitleg: 'Werkwoorden vallen aan! Typ of kies de juiste vorm en schiet ze neer. Être, haben, went …', icoon: 'invasie', demo: 'invasie' }
+    { id: 'vervoegingsinvasie', leer: [['Frans: werkwoorden op -er', 'frans/grammatica/werkwoorden-er.html'], ['Duits: Präsens', 'duits/grammatica/praesens.html'], ['Engels: past simple', 'engels/grammatica/past-simple-onregelmatig.html']], titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
+      uitleg: 'Typ of kies de juiste werkwoordsvorm, of speel de Klassieker zonder taalvragen.', icoon: 'invasie', demo: 'invasie' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
@@ -188,6 +265,8 @@
     schakel: '<path d="M40 60 H200 V180 H40 Z" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="120" cy="60" r="16" fill="#ffe14d"/><rect x="30" y="100" width="20" height="40" fill="#ff4fd8"/><text x="40" y="96" fill="#fff" font-size="16" text-anchor="middle">+</text>',
     reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
+    ketting: '<g stroke="#fff4ff" stroke-width="4"><rect x="35" y="72" width="48" height="48" rx="14" fill="#ff43a1"/><circle cx="120" cy="96" r="24" fill="#43f2ff"/><path d="M183 70l25 27-25 26-25-26z" fill="#ffe04f"/><rect x="36" y="140" width="48" height="48" rx="14" fill="#a476ff"/><rect x="96" y="140" width="48" height="48" rx="14" fill="#ff43a1"/><rect x="156" y="140" width="48" height="48" rx="14" fill="#94ef48"/></g>',
+    mier: '<g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linecap="round"><ellipse cx="70" cy="122" rx="38" ry="29"/><ellipse cx="125" cy="122" rx="21" ry="18"/><ellipse cx="165" cy="122" rx="23" ry="20"/><path d="M110 112l-26-29-24-9m61 34-4-31 13-21m4 53 24-27 21 5m-69 45-26 29-24 9m61-34-4 31 13 21m4-53 24 27 21-5m-4-50 15-19 18-3m-33 42 15 19 18 3" fill="none"/></g>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
     brug: '<path d="M20 160 H220 M20 160 L60 110 L100 160 L140 110 L180 160 L220 110 M60 110 H220" fill="none" stroke="#ff9b3d" stroke-width="6"/><path d="M20 160 v40 M220 160 v40" stroke="#ff9b3d" stroke-width="10"/>',
     niveaus: '<path d="M40 190 H200 M40 140 H200 M40 105 H200 M40 85 H200" stroke="#b38cff" stroke-width="5"/><circle cx="120" cy="190" r="10" fill="#3ee8ff"/><path d="M120 178 V118" stroke="#ffe14d" stroke-width="4" stroke-dasharray="6 6"/>',
@@ -211,6 +290,38 @@
     return [hoog ? `HI-SCORE ${hoog}` : '', sterren ? `★ ${sterren}` : ''].filter(Boolean).join('  ·  ');
   }
 
+  /* Bestanden in spelbeelden/ komen uit de Modern-renderer. Ververs bij een nieuwe visuele update.
+     Zie bronnen/speelhal/halbeelden/README.md. Kasten zonder beeld houden de eigen demo. */
+  const SPELBEELDEN = { /* inhoudsversies: automatisch gevuld door maak-webp.py */
+    'baanzoeker': 'ecaec9a703e4',
+    'vonkenfabriek': '9ef8bfb93573',
+    '2048-turbo': '68935878acde',
+    'oversteek': '7cebee3acca2',
+    'knikkerkoorts': '49559e03a16d',
+    'kettingreactie': 'dc607eee10a7',
+    'simmier': 'ce58fe9acd88',
+    'vrachtkapitein': '7d6eb6c5964c',
+    'bloedbaan-pac': '519fe2047ec1',
+    'breukenbouwer': 'a1bff61b12a6',
+    'brug-onder-vuur': 'ee00d2dceaa4',
+    'cirkelduik': '9cab7d1329d8',
+    'de-grote-race': 'e31def33b769',
+    'deeltjesstorm': 'f7f2edad106a',
+    'doorgeslikt': 'c4efd2f9fb88',
+    'elementenbreker': '45c51937954e',
+    'grafiekpiloot': '46db7e41615a',
+    'korfkoorts': '22e3a4805831',
+    'kwantumsprong': '28c002c5fb85',
+    'lichtpong': 'c9d48a29b108',
+    'outlabrun': '72e971d055a9',
+    'paraboolpunt': 'c9fc5b8f3c02',
+    'reactie-rush': '43e1ac5dade3',
+    'schakelpuzzel': 'd2816983d2b3',
+    'scheidingsfabriek': '63e9aa31bc9c',
+    'vervoegingsinvasie': 'ac1be7e73b6a',
+    'zoutentetris': 'c9ec07d91a79'
+  };
+  const modernHal = SH.instellingen.look !== 'retro';
   const hal = document.getElementById('hal');
   KASTEN.forEach(k => {
     const li = document.createElement('li');
@@ -220,16 +331,81 @@
       ? `<canvas width="320" height="240" data-demo="${k.demo}" aria-hidden="true"></canvas>`
       : `<svg viewBox="0 0 240 240" aria-hidden="true">${ICONEN[k.icoon] || ''}</svg>${k.pad ? '' : '<span class="label">BINNENKORT</span>'}`;
     const knop = k.pad
-      ? `<a class="munt" href="${k.pad}" aria-label="Speel ${k.titel.toLowerCase()}">INSERT COIN ▶</a>`
+      ? `<a class="munt" href="${k.pad}" data-kast="${k.id}" ><span><span aria-hidden="true">▶ </span>SPEEL<span class="sr"> ${k.titel.toLowerCase()}</span></span><small aria-hidden="true">INSERT COIN</small></a>`
       : `<span class="munt" aria-hidden="true">BINNENKORT</span>`;
-    li.innerHTML = `<div class="marquee"><h2${k.titel.length > 15 ? ' class="lang"' : ''}>${k.titel}</h2></div>
-      <div class="scherm">${scherm}</div>
+    const spelbeeld = modernHal && SPELBEELDEN[k.id]
+      ? `<img class="spelbeeld" data-bron="spelbeelden/${k.id}.webp?v=${SPELBEELDEN[k.id]}" alt="" loading="lazy" decoding="async">`
+      : '';
+    const schermEl = k.pad ? `<a class="scherm" href="${k.pad}" data-kast="${k.id}" tabindex="-1" aria-hidden="true">${scherm}${spelbeeld}</a>` : `<div class="scherm">${scherm}</div>`;
+    const isNieuw = k.nieuw && (Date.now() - new Date(k.nieuw + 'T00:00:00').getTime()) < 7 * 864e5;   // 7 dagen na publicatie
+    li.innerHTML = `${isNieuw ? '<span class="nieuw">NIEUW</span>' : ''}<div class="marquee"><h2${k.titel.length > 15 ? ' class="lang"' : ''}>${k.titel}</h2></div>
+      ${schermEl}
+      <div class="paneel"><span class="stuur" aria-hidden="true"><b></b><i></i><i></i></span>${knop}</div>
       <p class="vak">${k.vak}</p>
       <p class="uitleg">${k.uitleg}</p>
       <p class="score">${scoreRegel(k)}</p>
-      <div class="paneel"><span class="stuur" aria-hidden="true"><b></b><i></i><i></i></span>${knop}</div>`;
+      ${k.leer ? `<details class="leer"><summary>Leer het in Oefenlab</summary><ul>${k.leer.map(([t, u]) => `<li><a href="../${u}">${t}</a></li>`).join('')}</ul></details>` : ''}`;
+    li.dataset.cat = (k.cats || [categorie(k.vak)]).join(' ');
+    li.id = 'kast-' + k.id;
     hal.appendChild(li);
+    const beeld = li.querySelector('img.spelbeeld');
+    if (beeld) {
+      const laadKlaar = () => {
+        if (!beeld.naturalWidth) return;
+        beeld.parentElement.classList.add('beeld-klaar');
+      };
+      beeld.addEventListener('load', laadKlaar, { once: true });
+      if (beeld.complete) laadKlaar();
+    }
   });
+
+  /* ---------- Filter per vak ---------- */
+  function categorie(vak) {
+    const v = vak.toLowerCase();
+    if (/sport|korfbal|handbal|basketbal|voetbal/.test(v)) return 'sport';
+    if (/kwantum|quantum/.test(v)) return 'kwantum';
+    if (v.startsWith('scheikunde')) return 'scheikunde';
+    if (v.startsWith('natuurkunde')) return 'natuurkunde';
+    if (v.startsWith('economie')) return 'economie';
+    if (v.startsWith('biologie')) return 'biologie';
+    if (v.startsWith('wiskunde') || v.startsWith('rekenen')) return 'rekenen';
+    if (/frans|duits|engels|nederlands/.test(v)) return 'talen';
+    return 'mix';
+  }
+  const hoortBij = (k, c) => (k.cats || [categorie(k.vak)]).includes(c);
+  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['economie', 'Economie'], ['talen', 'Talen'], ['sport', 'Sport'], ['kwantum', 'Kwantum']];
+  const filter = document.getElementById('filter');
+  let gekozen = 'alles';
+  function kiesFilter(c) {
+    if (!filter.querySelector(`[data-cat="${c}"]`)) c = 'alles';
+    gekozen = c;
+    filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cat === c)));
+    hal.querySelectorAll('.kast').forEach(li => { li.hidden = !(c === 'alles' || li.dataset.cat.split(' ').includes(c)); });
+  }
+  CATS.filter(([c]) => c === 'alles' || KASTEN.some(k => hoortBij(k, c))).forEach(([c, naam]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = naam; b.dataset.cat = c; b.setAttribute('aria-pressed', String(c === 'alles'));
+    b.onclick = () => { kiesFilter(c); onthoud(); };
+    filter.appendChild(b);
+  });
+
+  /* ---------- Terugkomen: zelfde vakfilter, zelfde plek, focus op de kast waar je vandaan kwam ----------
+     Alleen in sessionStorage van deze browser (niets naar een server). */
+  const TERUG = 'speelhal_terug';
+  function onthoud(kast) {
+    try { sessionStorage.setItem(TERUG, JSON.stringify({ cat: gekozen, y: Math.round(window.scrollY), kast: kast || null })); } catch (e) {}
+  }
+  hal.addEventListener('click', e => { const a = e.target.closest('a[data-kast]'); if (a) onthoud(a.dataset.kast); });
+  let terug = null;
+  try { terug = JSON.parse(sessionStorage.getItem(TERUG) || 'null'); } catch (e) {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (terug && terug.cat) kiesFilter(terug.cat);
+  function herstelPlek() {
+    if (!terug) return;
+    window.scrollTo(0, terug.y || 0);
+    const knop = terug.kast && document.querySelector(`.munt[data-kast="${terug.kast}"]`);
+    if (knop && !knop.closest('.kast').hidden) { try { knop.focus({ preventScroll: true }); } catch (e) { knop.focus(); } }
+  }
+  addEventListener('scroll', () => { clearTimeout(onthoud.t); onthoud.t = setTimeout(() => onthoud(), 200); }, { passive: true });
 
   /* ---------- Demo op het scherm (attract mode) ---------- */
   let demoAan = SH.instellingen.demo && !SH.minderBeweging();
@@ -270,6 +446,59 @@
   const bol = (g, x, y, r, kl) => { const gr = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, kl); gr.addColorStop(1, '#0008'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   const gloed = (g, x, y, r, kl, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, kl); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a || .5; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
   const DEMOS = {
+    handbal(g, st) { // Cirkelduik: een sprongworp in de hoek van het doel
+      const t = st.t % 3;
+      g.fillStyle = '#241a48'; g.fillRect(0, 0, 320, 240); g.fillStyle = '#c99a55'; g.beginPath(); g.moveTo(20, 80); g.lineTo(300, 80); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.ellipse(160, 90, 110, 60, 0, 0, Math.PI); g.stroke();
+      for (let i = 0; i < 9; i++) { g.strokeStyle = i % 2 ? '#fff' : '#e02a2a'; g.beginPath(); g.moveTo(110 + i * 11, 40); g.lineTo(121 + i * 11, 40); g.stroke(); }
+      [110, 210].forEach(x => { for (let i = 0; i < 5; i++) { g.strokeStyle = i % 2 ? '#fff' : '#e02a2a'; g.beginPath(); g.moveTo(x, 40 + i * 9); g.lineTo(x, 49 + i * 9); g.stroke(); } });
+      const kx = 160 + Math.sin(st.t * 2) * 15; g.fillStyle = '#d03ab0'; g.fillRect(kx - 7, 55, 14, 18); g.fillStyle = '#e8b48c'; g.fillRect(kx - 5, 45, 10, 10);
+      const sp = Math.min(1, t / 0.8), sy = 190 - Math.sin(sp * Math.PI) * 30; g.fillStyle = '#2a62d8'; g.fillRect(150, sy - 30, 16, 20); g.fillStyle = '#e8b48c'; g.fillRect(152, sy - 42, 12, 12); g.fillRect(151, sy - 10, 5, 16); g.fillRect(160, sy - 10, 5, 16);
+      if (t > 0.6) { const p = Math.min(1, (t - 0.6) / 0.5), bx = 160 + (198 - 160) * p, by = (sy - 44) + (52 - (sy - 44)) * p; g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(bx, by, 4, 0, 7); g.fill(); }
+      if (t > 1.2 && t < 2.3) { g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#5dff8f'; g.textAlign = 'center'; g.fillText('GOAL!', 160, 130); }
+    },
+    basket(g, st) { // Paraboolpunt: een worp in een boog, met de parabool in stippels
+      const t = st.t % 3.2;
+      g.fillStyle = '#2a2050'; g.fillRect(0, 0, 320, 240); g.fillStyle = '#c99a55'; g.fillRect(0, 160, 320, 80);
+      g.fillStyle = '#5a5a66'; g.fillRect(290, 60, 6, 100); g.fillRect(262, 62, 30, 5); g.fillStyle = '#eef'; g.fillRect(258, 44, 6, 40);
+      g.strokeStyle = '#e0502a'; g.lineWidth = 3; g.beginPath(); g.ellipse(246, 74, 12, 3, 0, 0, 7); g.stroke();
+      const sx = 60, sy = 150; g.fillStyle = '#1f9d4a'; g.fillRect(sx - 8, sy - 34, 16, 22); g.fillStyle = '#8a5a3a'; g.fillRect(sx - 6, sy - 46, 12, 12); g.fillRect(sx - 6, sy - 12, 5, 20); g.fillRect(sx + 1, sy - 12, 5, 20);
+      g.fillStyle = '#ffe14d'; for (let i = 0; i <= 20; i++) { const x = i / 20, px = sx + (246 - sx) * x, py = (sy - 50) + (74 - (sy - 50)) * x - Math.sin(x * Math.PI) * 70; if (i % 2 === 0) g.fillRect(px - 1, py - 1, 3, 3); }
+      const p = Math.min(1, t / 1.5), bx = sx + (246 - sx) * p, by = (sy - 50) + (74 - (sy - 50)) * p - Math.sin(p * Math.PI) * 70;
+      g.fillStyle = '#ff9a2a'; g.beginPath(); g.arc(bx, by, 5, 0, 7); g.fill();
+      g.font = '8px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.textAlign = 'center'; g.fillText('h = a(x - p)² + q', 150, 24);
+    },
+    korf(g, st) { // Korfkoorts: een speler schiet in een boog op de korf
+      const t = st.t % 3;
+      g.fillStyle = '#2a2050'; g.fillRect(0, 0, 320, 70);
+      for (let i = 0; i < 32; i++) { g.fillStyle = ['#e0342a', '#14a3a0', '#ffe14d', '#f4f4f4'][i % 4]; g.fillRect(i * 10 + 2, 40 + (i % 2) * 10, 6, 6); }
+      g.fillStyle = '#c99a55'; g.beginPath(); g.moveTo(30, 90); g.lineTo(290, 90); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.ellipse(200, 190, 50, 18, 0, 0, 7); g.stroke();
+      g.fillStyle = '#d8dde6'; g.fillRect(238, 100, 4, 90); g.fillStyle = '#ffd23f'; g.fillRect(232, 92, 16, 10);
+      const sx = 90, sy = 200; g.fillStyle = '#e0342a'; g.fillRect(sx - 7, sy - 40, 14, 18); g.fillStyle = '#e8b48c'; g.fillRect(sx - 5, sy - 52, 10, 10); g.fillRect(sx - 6, sy - 22, 4, 20); g.fillRect(sx + 2, sy - 22, 4, 20);
+      g.fillStyle = '#f2cc5c'; g.fillRect(sx - 6, sy - 55, 12, 4);
+      const p = Math.min(1, t / 1.4), bx = sx + (240 - sx) * p, by = (sy - 56) + (95 - (sy - 56)) * p - Math.sin(p * Math.PI) * 70;
+      g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(bx, by, 5, 0, 7); g.fill();
+      if (t > 1.4 && t < 2.4) { g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#5dff8f'; g.textAlign = 'center'; g.fillText('RAAK!', 240, 80); }
+    },
+    weg(g, st) { // Outlabrun: weg naar de zonsondergang
+      const t = st.t, hor = 110, lucht = g.createLinearGradient(0, 0, 0, hor); lucht.addColorStop(0, '#2a1660'); lucht.addColorStop(0.7, '#ff6a7a'); lucht.addColorStop(1, '#ffc05a');
+      g.fillStyle = lucht; g.fillRect(0, 0, 320, hor); g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(160, hor, 26, Math.PI, 0); g.fill();
+      g.fillStyle = '#3a2a6a'; g.beginPath(); g.moveTo(0, hor); for (let x = 0; x <= 320; x += 20) g.lineTo(x, hor - 8 - Math.abs(Math.sin(x * 0.03)) * 14); g.lineTo(320, hor); g.fill();
+      const bocht = Math.sin(t * 0.6) * 60;
+      for (let y = hor; y < 240; y += 2) {
+        const p = (y - hor) / (240 - hor), w = 10 + p * 190, cx = 160 + bocht * (1 - p) * (1 - p), streep = Math.floor((1 / (p + 0.05)) * 3 + t * 14) % 2;
+        g.fillStyle = streep ? '#e8c88a' : '#dcb878'; g.fillRect(0, y, 320, 2);
+        g.fillStyle = streep ? '#e02a2a' : '#f4f4f0'; g.fillRect(cx - w * 1.12, y, w * 2.24, 2);
+        g.fillStyle = streep ? '#5e5e66' : '#56565e'; g.fillRect(cx - w, y, w * 2, 2);
+        if (streep) { g.fillStyle = '#f4f4f0'; g.fillRect(cx - w / 3 - p * 2, y, p * 4 + 1, 2); g.fillRect(cx + w / 3 - p * 2, y, p * 4 + 1, 2); }
+      }
+      for (let i = 0; i < 4; i++) { const p = ((t * 0.8 + i / 4) % 1), y = hor + p * p * 130, s = 0.2 + p * 1.4, cx = 160 + bocht * (1 - p) * (1 - p);
+        [-1, 1].forEach(k => { const x = cx + k * (10 + p * 190) * 1.5; g.fillStyle = '#6a4420'; g.fillRect(x - 2 * s, y - 40 * s, 4 * s, 40 * s); g.fillStyle = '#2f9a3a'; g.beginPath(); g.ellipse(x, y - 40 * s, 18 * s, 7 * s, 0, 0, 7); g.fill(); }); }
+      const ax = 160 + Math.sin(t * 0.6) * 10; g.fillStyle = '#a80d12'; g.fillRect(ax - 34, 206, 68, 20); g.fillStyle = '#e3191b'; g.fillRect(ax - 32, 200, 64, 16);
+      g.fillStyle = '#ff2a1a'; g.fillRect(ax - 28, 206, 16, 5); g.fillRect(ax + 12, 206, 16, 5); g.fillStyle = '#121214'; g.fillRect(ax - 34, 224, 12, 8); g.fillRect(ax + 22, 224, 12, 8);
+      g.fillStyle = '#3a2416'; g.fillRect(ax - 16, 190, 9, 10); g.fillStyle = '#f2cc5c'; g.fillRect(ax + 7, 190, 9, 10);
+    },
     storm: (g, st, dt) => tekenStorm(g.canvas, st, dt),
     darm(g, st) {
       const t = st.t; g.fillStyle = '#2a0710'; g.fillRect(0, 0, 320, 240);
@@ -396,13 +625,28 @@
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (demoAan) doeken.forEach((c, i) => { if (zichtbaar.has(c)) teken(c, i, dt); });
+    if (demoAan) doeken.forEach((c, i) => { if (zichtbaar.has(c) && !c.parentElement.classList.contains('beeld-klaar')) teken(c, i, dt); });
     requestAnimationFrame(lus);
   }
   /* Alleen kasten die in beeld zijn bewegen (scheelt rekenwerk op een telefoon). */
   const zichtbaar = new Set();
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? zichtbaar.add(e.target) : zichtbaar.delete(e.target))); doeken.forEach(c => io.observe(c)); }
-  else doeken.forEach(c => zichtbaar.add(c));
+  function laadSpelbeeld(scherm) {
+    const beeld = scherm.querySelector('img[data-bron]');
+    if (!beeld) return;
+    beeld.src = beeld.dataset.bron;
+    beeld.removeAttribute('data-bron');
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        zichtbaar.add(e.target);
+        laadSpelbeeld(e.target.parentElement);
+      } else zichtbaar.delete(e.target);
+      e.target.parentElement.classList.toggle('beeld-beweegt', e.isIntersecting);
+    }));
+    doeken.forEach(c => io.observe(c));
+  }
+  else doeken.forEach(c => { zichtbaar.add(c); laadSpelbeeld(c.parentElement); });
   function teken(c, i, dt) {
     const g = c.getContext('2d'), st = staat[i]; st.t = (st.t || 0) + (c.dataset.demo === 'storm' ? 0 : dt);
     g.save(); (DEMOS[c.dataset.demo] || DEMOS.storm)(g, st, dt); g.restore();
@@ -413,13 +657,33 @@
 
   /* ---------- Knoppen ---------- */
   const kDemo = document.getElementById('knopDemo'), kScan = document.getElementById('knopScan');
-  function toonDemo() { kDemo.setAttribute('aria-pressed', String(demoAan)); kDemo.textContent = demoAan ? "Demo's pauzeren" : "Demo's afspelen"; }
+  function toonDemo() { hal.classList.toggle('demo-loopt', demoAan); kDemo.setAttribute('aria-pressed', String(demoAan)); kDemo.textContent = demoAan ? "Demo's pauzeren" : "Demo's afspelen"; }
   kDemo.addEventListener('click', () => { demoAan = !demoAan; SH.zet('demo', demoAan); toonDemo(); });
   toonDemo();
   function toonScan() { document.body.classList.toggle('scanlines', !!SH.instellingen.scanlines); kScan.setAttribute('aria-pressed', String(!!SH.instellingen.scanlines)); }
   kScan.addEventListener('click', () => { SH.zet('scanlines', !SH.instellingen.scanlines); toonScan(); });
   toonScan();
-  const klaar = () => document.documentElement.classList.remove('laden');
+  /* Binnenkomst: één keer per bezoek gaan de kasten één voor één aan. Geen extra scherm, geen geluid.
+     Een toets, tik of scroll slaat het over; bij minder beweging staan ze meteen aan. */
+  let eerste = true;
+  try { eerste = !sessionStorage.getItem('speelhal_binnen'); sessionStorage.setItem('speelhal_binnen', '1'); } catch (e) {}
+  const kop = document.querySelector('header.lichtkrant');
+  function aanzetten() {
+    if (!eerste || terug || SH.minderBeweging()) return;
+    const kasten = [...hal.querySelectorAll('.kast:not([hidden])')];
+    kasten.forEach((li, i) => li.style.setProperty('--na', Math.min(i, 12) * 0.06 + 's'));
+    hal.classList.add('uit'); kop.classList.add('uit');
+    void hal.offsetWidth;
+    hal.classList.add('aanzetten'); kop.classList.add('aanzetten');
+    requestAnimationFrame(() => { hal.classList.remove('uit'); kop.classList.remove('uit'); });
+    const SLA = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
+    const klaarMet = () => { hal.classList.remove('aanzetten'); kop.classList.remove('aanzetten'); SLA.forEach(t => removeEventListener(t, klaarMet)); };
+    SLA.forEach(t => addEventListener(t, klaarMet, { passive: true }));   // overslaan: alles staat meteen aan
+    setTimeout(klaarMet, 1600);
+  }
+  let geladen = false;
+  const klaar = () => { if (geladen) return; geladen = true; document.documentElement.classList.remove('laden'); herstelPlek(); aanzetten(); };
+  setTimeout(klaar, 1500);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(klaar); else klaar();
 })();
 </script>

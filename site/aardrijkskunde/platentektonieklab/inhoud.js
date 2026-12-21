@@ -51,7 +51,12 @@ export const modules = [
     research:'Voorspel de afstand na vijf tijdstappen. Verdubbel daarna beide snelheden. Blijft de verhouding gelijk als de platen schuin weg bewegen?',
     recap:'Bij een divergente grens neemt de afstand toe. Bij een rug stolt opwellend magma tot nieuwe oceanische korst.',
     exampleTimes:[0,3,7,12], steps:[
-      ['Wijs de plek aan','IJsland ligt waar de Noord-Amerikaanse en Euraziatische plaat uit elkaar bewegen. De kaart toont dezelfde grens als de doorsnede.'],
+      ['Wijs de plek aan','IJsland ligt waar de Noord-Amerikaanse en Euraziatische plaat uit elkaar bewegen. De kaart toont dezelfde grens als de doorsnede.', {
+        file: 'almannagja.webp', width: 960, height: 640,
+        alt: 'Rotswand naast een dal bij Þingvellir. Mensen op het pad laten zien hoe hoog de wand is.',
+        caption: 'Almannagjá bij Þingvellir. De hoge rotswand is één van de breuken in de brede zone waar de platen uit elkaar bewegen.',
+        author: 'Chris Long', source: 'Thingvellir_National_Park,_Iceland.jpg', license: '2.0'
+      }],
       ['Maak ruimte','De platen bewegen in tegengestelde richting. Met twee keer 1 cm per jaar groeit de afstand met 20 km per miljoen jaar.'],
       ['Vorm nieuwe korst','Heet mantelgesteente welt op. Door lagere druk smelt een deel. Magma stolt bij de rug.'],
       ['Lees de ouderdom','De jongste korst ligt bij de rug. Oudere stukken schuiven aan beide zijden naar buiten. De strepen volgen de uit elkaar bewegende korst.'],
@@ -87,7 +92,12 @@ export const modules = [
     research:'Laat eerst beide snelheden op nul staan. Zet daarna één plaat in beweging. Meet de verplaatsing langs de breuk. Keer de schuifrichting om en kijk waar de markeringen naartoe gaan.',
     recap:'Bij een transforme grens komen de platen niet dichter bij elkaar. De beweging langs de breuk kan spanning opbouwen en plotseling een aardbeving geven.',
     exampleTimes:[0,2,5,9], steps:[
-      ['Zoek de breuk op de kaart','San Andreas ligt op de grens van de Pacifische en Noord-Amerikaanse plaat.'],
+      ['Zoek de breuk op de kaart','San Andreas ligt op de grens van de Pacifische en Noord-Amerikaanse plaat.', {
+        file: 'san-andreas-carrizo.webp', width: 829, height: 768,
+        alt: 'Luchtfoto van de Carrizo Plain, met een lange, bijna rechte lijn langs de voet van de heuvels.',
+        caption: 'De San Andreasbreuk loopt langs de heuvels rechts op de foto. Hier schuiven de platen horizontaal langs elkaar.',
+        author: 'John Wiley', source: 'Aerial-SanAndreas-CarrizoPlain.jpg', license: '3.0'
+      }],
       ['Bekijk de doorsnede','De steile breuk scheidt twee kanten. In deze stand schuiven de platen langs de grens.'],
       ['Bekijk de markeringen','In het bovenaanzicht raken de twee bruine lijnen elkaar eerst bijna. Daarna schuiven ze langs elkaar.'],
       ['Verklaar een beving','Een stuk breuk kan vastzitten terwijl de platen blijven bewegen. Als het los schiet, komt energie vrij als seismische golven.'],

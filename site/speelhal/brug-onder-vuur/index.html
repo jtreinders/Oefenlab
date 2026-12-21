@@ -30,10 +30,16 @@
   .mat[data-mat="weg"] { border-color: #8a90a2; } .mat[data-mat="hout"] { border-color: #d39a5a; }
   .mat[data-mat="staal"] { border-color: #c9d3e2; } .mat[data-mat="kabel"] { border-color: #e8d49a; }
   .slag { font-family: var(--pixel); font-size: 12px; border-color: var(--geel); color: var(--geel); }
+  .groot.speel { font-family: var(--pixel); font-size: 20px; padding: 14px 34px; min-height: 60px; border-color: var(--geel); background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .groot.speel:hover { background: #fff07a; }
+  details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
 
   .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
             background: rgba(7, 6, 15, .88); border-radius: 8px; overflow: auto; }
   .scherm[hidden] { display: none; }
+  [hidden] { display: none !important; }
   .paneel { max-width: 620px; width: 100%; text-align: center; }
   h1 { font: 400 clamp(20px, 4.4vw, 40px)/1.3 var(--pixel); margin: 0 0 10px; color: #fff;
        text-shadow: 0 0 6px #ff9b3d, 0 0 18px #ff9b3d; }
@@ -78,16 +84,22 @@
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">BRUG ONDER VUUR</h1>
-      <p>Bouw een brug voordat het verkeer komt. Daarna rijden er fietsen, auto’s, bussen, vrachtwagens en zwaar transport overheen. Houd je brug overeind: je mag tijdens het verkeer nog bijbouwen met het geld dat je verdient.</p>
-      <p>Blauw = trek (uitgerekt). Rood = druk (ingedrukt). Hoe feller, hoe zwaarder belast. Te zwaar? Dan breekt de staaf.</p>
-      <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
-      <div class="rij" role="group" aria-label="Stand">
-        <button class="keuze" data-stand="rustig" aria-pressed="false">Rustig (meer geld, geen bouwtijd, max. 1 ster)</button>
-        <button class="keuze" data-stand="normaal" aria-pressed="true">Normaal</button>
-      </div>
-      <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <p class="klein">Sleep van een anker (vierkantje) of knoop naar een rasterpunt. Kies het materiaal met de knoppen of 1–4. Slopen: knop Slopen of Delete. Spatie: verkeer starten. P: pauze.</p>
+      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <p class="klein" id="speelWat"></p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
+      <details class="meer">
+        <summary>Levels en instellingen</summary>
+        <p>Bouw een brug voordat het verkeer komt. Daarna rijden er fietsen, auto’s, bussen, vrachtwagens en zwaar transport overheen. Je mag tijdens het verkeer nog bijbouwen met het geld dat je verdient.</p>
+        <p>Blauw = trek (uitgerekt). Rood = druk (ingedrukt). Hoe feller, hoe zwaarder belast. Te zwaar? Dan breekt de staaf.</p>
+        <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+        <div class="rij" role="group" aria-label="Stand">
+          <button class="keuze" data-stand="rustig" aria-pressed="false">Rustig (meer geld, geen bouwtijd, max. 1 ster)</button>
+          <button class="keuze" data-stand="normaal" aria-pressed="true">Normaal</button>
+        </div>
+        <div class="rij"><button class="keuze" id="vragenAan" aria-pressed="false">Herkansingsvraag bij instorten</button><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
+        <div class="rij"><button class="groot" id="start">START GEKOZEN LEVEL ▶</button></div>
+        <p class="klein">Sleep van een anker (geel vierkantje) of knoop naar een rasterpunt. Kies het materiaal met de knoppen of 1–4. Slopen: knop Slopen of Delete. Ongedaan: Z. Spatie: verkeer starten. P: pauze.</p>
+      </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
   </section>
@@ -120,7 +132,7 @@
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="aanpassen" hidden>PAS JE BRUG AAN ▶</button><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw (leeg)</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../natuurkunde/constructielab/">Leer meer in Bruggen en constructies</a></p>
     </div>
   </section>
@@ -136,6 +148,7 @@
   <button id="knopTerug">Ongedaan</button>
   <button id="knopKracht" aria-pressed="false">Krachten</button>
   <button class="slag" id="knopStart">VERKEER ▶</button>
+  <button class="slag" id="knopAanpassen" hidden>PAS AAN</button>
   <button id="knopPauze" aria-label="Pauze (P)">❚❚</button>
 </div>
 <p class="sr" id="melding" aria-live="polite"></p>

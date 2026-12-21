@@ -109,7 +109,11 @@ function mountHome(){
   bouw.value=bouwChoices.includes(saved?.bouw)?saved.bouw:"all";
   kind.value=kinds.includes(saved?.kind)?saved.kind:"all";
   vak.value=fromHash();
+  /* Staan er filters aan (bijvoorbeeld na teruggaan), dan blijft Uitgebreid zoeken open. */
+  if(aantalFilters())$("uitgebreid").open=true;
  }
+ function aantalFilters(){return [kind,level,bouw].filter(f=>f.value!=="all").length}
+ function toonFilters(){const n=aantalFilters();$("filters-aan").textContent=n?" ("+n+(n===1?" filter aan)":" filters aan)"):"";}
  const snapshot=()=>({q:q.value,level:level.value,bouw:bouw.value,kind:kind.value});
  function remember(push=false){
   const hash=!push&&vak.value==="wiskunde"&&location.hash==="#wiskunde"?"#wiskunde":vak.value==="all"?(toonAlles?ALLE_HASH:""):"#vak-"+encodeURIComponent(vak.value);
@@ -173,6 +177,7 @@ function mountHome(){
   focusResult(target.querySelector("h2")||kop);
  }
  const render=()=>{
+  toonFilters();
   if(isStart())return renderStart();
   kop.textContent="Oefenmateriaal";resetKnop.hidden=false;
   const content=document.createDocumentFragment();let count=0;
@@ -182,20 +187,40 @@ function mountHome(){
    const matches=catalog.filter(x=>x.vak===s.id&&(needle||!opTussenpagina.has(x.vak+"/"+x.onderwerp))&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
-   const topics=[...(s.onderwerpen||[])];
-   const known=topics.map(t=>t.id);
-   if(matches.some(x=>!known.includes(x.onderwerp)))topics.push({id:null,naam:"Overig"});
+   /* Groepen (besluit JT 21-12-2026): onderwerpen met dezelfde groep staan samen onder één kop.
+      Zonder groep is de naam van het onderwerp de kop. Eén groep in beeld: geen kop. */
+   const groepen=[];
+   for(const t of (s.onderwerpen||[])){
+    const naam=t.groep||t.naam;let g=groepen.find(x=>x.naam===naam);
+    if(!g){g={naam,ids:new Set()};groepen.push(g)}
+    g.ids.add(t.id);
+   }
+   const known=(s.onderwerpen||[]).map(t=>t.id);
+   if(matches.some(x=>!known.includes(x.onderwerp)))groepen.push({naam:"Overig",ids:null});
+   const gevuld=groepen.map(g=>({...g,list:matches.filter(x=>g.ids===null?!known.includes(x.onderwerp):g.ids.has(x.onderwerp))})).filter(g=>g.list.length);
    const topicList=el("div","topic-list");
-   for(const topic of topics){
-   const list=matches.filter(x=>topic.id===null?!known.includes(x.onderwerp):x.onderwerp===topic.id);
-   if(!list.length)continue;
-   const topicSection=el("div","stack topic-group n"+Math.min(list.length,4)),topicHead=el("h3","topic-heading",topic.naam),grid=el("div","grid app-grid");
-   topicSection.append(topicHead);
+   const metKop=gevuld.length>1;
+   for(const [i,groep] of gevuld.entries()){
+   const list=groep.list;
+   const topicSection=el("div","stack topic-group n"+Math.min(list.length,4)),grid=el("div","grid app-grid");
+   if(metKop){const topicHead=el("h3","topic-heading",groep.naam);topicHead.id="groep-"+s.id+"-"+i;topicHead.tabIndex=-1;topicSection.append(topicHead);topicSection.setAttribute("aria-labelledby",topicHead.id);topicSection.setAttribute("role","group");}
    for(const item of list){
     count++;
     grid.append(maakKaart(item,s));
    }
    topicSection.append(grid);topicList.append(topicSection);
+   }
+   /* Eén vak gekozen: een rij knoppen naar de groepen, zodat je niet hoeft te scrollen om te zien wat er is. */
+   if(vak.value===s.id&&gevuld.length>2){
+    const nav=el("nav","groep-nav");nav.setAttribute("aria-label","Onderwerpen in "+s.naam);
+    const lijst=el("ul");
+    for(const [i,groep] of gevuld.entries()){
+     const li=el("li"),a=el("a","",groep.naam);a.href="#groep-"+s.id+"-"+i;
+     a.append(el("span","groep-aantal"," ("+groep.list.length+")"));
+     a.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const h=document.getElementById("groep-"+s.id+"-"+i);if(h)focusResult(h);});
+     li.append(a);lijst.append(li);
+    }
+    nav.append(lijst);section.append(nav);
    }
    const infoVakken=new Set(["rekenen","wiskunde","natuurkunde","scheikunde","biologie","aardrijkskunde","engels"]);
    if(infoVakken.has(s.id)){

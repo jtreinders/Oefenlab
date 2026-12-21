@@ -58,7 +58,7 @@ export function verdeel(stemmen, zetels = TWEEDE_KAMER) {
 
 /** Voorkeursdrempel Tweede Kamer: 25% van de kiesdeler. Gekozen bij méér dan de drempel. */
 export const voorkeursdrempel = kd => kd / 4;
-export const gekozenMetVoorkeur = (stemmenKandidaat, kd) => stemmenKandidaat * 4 > kd;
+export const gekozenMetVoorkeur = (stemmenKandidaat, kd) => stemmenKandidaat * 4 >= kd;
 
 export const heeftMeerderheid = (zetels, totaal = TWEEDE_KAMER) => zetels > totaal / 2;
 

@@ -27,8 +27,11 @@
     <div class="layout">
       <section class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij"></section>
       <aside class="viewer-card" id="beeld" aria-label="Onderzoeksbeeld">
-        <section id="kaartpaneel" class="kaartpaneel" aria-label="Wereldkaart met plaatgrenzen">
-          <h2>Wereldkaart</h2>
+        <section id="kaartpaneel" class="kaartpaneel" aria-labelledby="kaarttitel">
+          <div class="kaartkop">
+            <h2 id="kaarttitel">Wereldkaart</h2>
+            <button type="button" class="chipbtn" id="kaartzoom" aria-controls="kaart kaartkeuzes" hidden>Toon wereldkaart</button>
+          </div>
           <div class="kaartvak">
             <svg id="kaart" viewBox="0 0 720 360" role="img" aria-label="Wereldkaart van tektonische platen. Donkere lijnen geven plaatgrenzen aan."></svg>
             <div id="kaartkeuzes" role="group" aria-label="Kies een locatie voor de doorsnede"></div>

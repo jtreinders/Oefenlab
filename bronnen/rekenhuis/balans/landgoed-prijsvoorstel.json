@@ -158,6 +158,14 @@
       "klasse": "Object"
     },
     {
+      "id": "voorstel:lange-boogbrug",
+      "naam": "Lange houten boogbrug",
+      "groep": "Tuin & erf",
+      "voorstel": 170,
+      "omschrijving": "Vier steunpunten op droge oevers; overspant de vijver van 3 × 3. Korte brug blijft 120.",
+      "klasse": "Object"
+    },
+    {
       "id": "voorstel:tuinbrug",
       "naam": "Houten boogbrug",
       "groep": "Tuin & erf",

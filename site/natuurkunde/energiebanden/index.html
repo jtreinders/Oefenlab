@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energiebanden en halfgeleiders – geleiders, isolatoren, zonnecel en led | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/energiebanden/index.html">
+<meta name="description" content="Energiebanden en band-gap: geleiders, halfgeleiders en isolatoren, NTC, LDR, zonnecel, led en fotonen tellen. Met het practicum Planck bepalen met leds.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.ctx{font-size:.92rem;color:var(--muted);margin-top:6px}
+.bron{font-size:.85rem;color:var(--muted);font-style:italic}
+.uitw{font-size:.95rem;color:var(--vak);overflow-wrap:anywhere}
+.model{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:.92rem}
+.model>div{padding:8px 10px;min-width:0}
+.model>div+div{border-left:1px solid var(--line);background:var(--paper)}
+.model .mh{font-family:var(--font-body);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.model code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.model code.gat{background:var(--wash);border-radius:4px;font-weight:700}
+.model.excel{grid-template-columns:minmax(0,1fr)}
+.xlkop{font-family:var(--font-body);font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){.model{grid-template-columns:minmax(0,1fr)}.model>div+div{border-left:0;border-top:1px solid var(--line)}}
+.ctlrij{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,7em);gap:6px 10px;align-items:center}
+.ctlrij label{font-weight:700;font-size:.92rem}
+.ctlrij output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
+.telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.taalrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
+.taalvb{font-family:"Share Tech Mono",ui-monospace,monospace;background:var(--wash);border-radius:6px;padding:.25em .6em;font-size:.95rem}
+#voordoenrij{border-top:1px dashed var(--line);padding-top:12px}
+.choice{font-weight:600}
+.choice code{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:.95rem}
+.prompt .big{font-size:clamp(1.25rem,3.2vw,1.8rem)}
+.formules td:first-child{white-space:nowrap}
+.legUit>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;justify-self:start}
+.legUit>summary::-webkit-details-marker{display:none}
+.legUit[open]>summary{background:var(--vak);border-color:var(--vak);color:#fff}
+.legUit .lucontent{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wash);display:grid;gap:6px}
+.legUit ul{margin:0;padding-left:1.3em;display:grid;gap:5px;max-width:68ch}
+#nextwrap{display:grid;gap:10px}
+.knoprij{display:flex;flex-wrap:wrap;gap:6px}
+.knoprij .chipbtn{min-width:3.2em}
+.telling th{text-transform:none;letter-spacing:0}
+.cyclijst{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.cyclijst li[aria-current="step"]{font-weight:700;color:var(--vak)}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Energiebanden en halfgeleiders <small>geleiders, zonnecellen en leds</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij energiebanden en halfgeleiders"></canvas></div>
+      <div class="vbar">
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">⏸ Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw, quantumwereld: vaste stoffen).</b> Benoemen dat in vaste stoffen de discrete atomaire toestanden combineren tot vrijwel continue energiebanden met daartussen band-gaps; materialen en componenten analyseren met het begrip band-gap; geleiders, halfgeleiders en isolatoren onderscheiden; de werking van een zonnecel, LDR en NTC beschrijven. Daarnaast: rekenen met de energie van fotonen en het aantal fotonen of elektronen per seconde, en het practicum <i>de constante van Planck bepalen met leds</i>.</p>
+    <p><b>Model.</b> De banden in <i>Van atomen naar banden</i> zijn schematisch: de breedte groeit als de atomen dichter bij elkaar komen; de energieën hebben geen echte waarde. Het aantal getekende elektronen in de geleidingsband volgt e<sup>−E<sub>gap</sub>/2kT</sup> op een logaritmische schaal. NTC: R = R₂₅·e<sup>B(1/T − 1/298)</sup> met R₂₅ = 10 kΩ en B = 3500 K. LDR: een gangbare benadering R ≈ 5 × 10⁵ · (E + 0,5)<sup>−0,85</sup> Ω (E in lux). De gestapelde zonnecel rekent met tien fotonen van 0,9 tot 3,2 eV; elke laag levert per foton zijn gap. De kniespanning van de leds is h·f/e met een kleine meetfout; echte leds wijken iets meer af.</p>
+    <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,42 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,5 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
+    <p><b>Examens.</b> In eigen woorden en getallen naar vwo 2021-I (gestapelde zonnecel) en vwo 2019-I (zonnebrandcrème).</p>
+    <p><b>Andere labs.</b> Energieniveaus en spectraallijnen: Spectrum van waterstof. Interferentie, golffuncties en tunneling: Quantummechanica. Het optimum van de band-gap: Natuurwetten en modellen (zonnecel). Voortgang blijft alleen in deze browser (localStorage).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.</p>
+<p>Natuurkunde · Quantum en atomen · vwo</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/quantummechanicalab.html">Quantummechanica</a></li><li><a href="../../natuurkunde/spectrumlab/index.html">Spectrum van waterstof</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module">
+import * as M from './model.js';
+const { fmt, fmtE } = M;
+
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'energiebanden';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) { } };
+const RM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const kaal = h => String(h).replace(/<[^>]+>/g, '');
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 300, H = 300, S = { type: 'leeg' }, PAUZE = false, DIRTY = true;
+const cs = getComputedStyle(document.body);
+const K = { vak: cs.getPropertyValue('--vak').trim() || '#c2410c', wash: cs.getPropertyValue('--vak-soft').trim() || '#fbe9df', ink: '#16233b', line: '#c9d4e5', soft: '#5b6578', blauw: '#1d4fd8', groen: '#0f766e', paars: '#6d28d9', rood: '#b3261e', geel: '#c99a06', grijs: '#9aa5b8', achter: 'rgba(255,255,255,.88)' };
+function maat() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(200, r.width); H = Math.max(140, r.height);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); DIRTY = true;
+}
+new ResizeObserver(maat).observe(cv);
+
+function tekst(html, x, y, { kleur = K.ink, grootte = 14, uitlijn = 'left', vet = true, achter = false } = {}) {
+  const delen = String(html).split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>)/).filter(Boolean).map(d => d.startsWith('<sub>') ? { t: kaal(d), sub: 1 } : d.startsWith('<sup>') ? { t: kaal(d), sub: -1 } : { t: kaal(d).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), sub: 0 });
+  const font = sub => `${vet ? 700 : 400} ${sub ? Math.round(grootte * 0.72) : grootte}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+  let breed = 0; delen.forEach(d => { ctx.font = font(d.sub); d.w = ctx.measureText(d.t).width; breed += d.w; });
+  let x0 = uitlijn === 'center' ? x - breed / 2 : uitlijn === 'right' ? x - breed : x;
+  if (achter) { ctx.fillStyle = K.achter; ctx.fillRect(x0 - 3, y - grootte + 1, breed + 6, grootte + 6); }
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  delen.forEach(d => { ctx.font = font(d.sub); ctx.fillStyle = kleur; ctx.fillText(d.t, x0, y + (d.sub === 1 ? grootte * 0.28 : d.sub === -1 ? -grootte * 0.38 : 0)); x0 += d.w; });
+  return breed;
+}
+function pijl(x1, y1, x2, y2, kleur, label, dik = 3) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, kop = Math.min(11, L * 0.45);
+  ctx.strokeStyle = kleur; ctx.fillStyle = kleur; ctx.lineWidth = dik; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * kop * 0.8, y2 - uy * kop * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * kop - uy * kop * 0.5, y2 - uy * kop + ux * kop * 0.5); ctx.lineTo(x2 - ux * kop + uy * kop * 0.5, y2 - uy * kop - ux * kop * 0.5); ctx.closePath(); ctx.fill();
+  if (label) tekst(label, x2 + ux * 8 + (ux >= 0 ? 2 : -2), y2 + uy * 8 + 5, { kleur, uitlijn: ux >= 0 ? 'left' : 'right', achter: true, grootte: 13 });
+}
+function bol(x, y, r, vul, rand = K.ink) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fillStyle = vul; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = rand; ctx.stroke(); }
+function lijn(pts, kleur, dik = 2, stippel = null) { if (pts.length < 2) return; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = kleur; ctx.lineWidth = dik; ctx.setLineDash(stippel || []); ctx.stroke(); ctx.setLineDash([]); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+/* ---------- assenstelsel ---------- */
+function mooiStap(bereik) { const r = bereik / 5, e = 10 ** Math.floor(Math.log10(r)), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
+const tik = v => { const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) return fmt(v, 2); return String(+v.toPrecision(4)).replace('.', ','); };
+function assen(b, o) {
+  const { xmin = 0, xmax, ymin = 0, ymax, xl = '', yl = '' } = o;
+  const X = v => b.x + (v - xmin) / (xmax - xmin) * b.w, Y = v => b.y + b.h - (v - ymin) / (ymax - ymin) * b.h;
+  ctx.save(); ctx.font = '12px "Atkinson Hyperlegible", system-ui'; ctx.fillStyle = K.soft; ctx.strokeStyle = '#e6ebf3'; ctx.lineWidth = 1;
+  const sx = mooiStap(xmax - xmin), sy = mooiStap(ymax - ymin);
+  for (let v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9 * sx; v += sx) { const px = X(v); ctx.beginPath(); ctx.moveTo(px, b.y); ctx.lineTo(px, b.y + b.h); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(tik(v), px, b.y + b.h + 15); }
+  for (let v = Math.ceil(ymin / sy) * sy; v <= ymax + 1e-9 * sy; v += sy) { const py = Y(v); ctx.beginPath(); ctx.moveTo(b.x, py); ctx.lineTo(b.x + b.w, py); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(tik(v), b.x - 5, py + 4); }
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 1.5;
+  const x0 = xmin <= 0 && xmax >= 0 ? X(0) : b.x, y0 = ymin <= 0 && ymax >= 0 ? Y(0) : b.y + b.h;
+  ctx.beginPath(); ctx.moveTo(b.x, y0); ctx.lineTo(b.x + b.w, y0); ctx.moveTo(x0, b.y); ctx.lineTo(x0, b.y + b.h); ctx.stroke();
+  ctx.restore();
+  tekst(xl, b.x + b.w, b.y + b.h + 32, { uitlijn: 'right', grootte: 13 });
+  tekst(yl, b.x + 4, b.y - 8, { grootte: 13 });
+  return { X, Y };
+}
+function plotVak(boven = 0, hoogte = H, links = 58) { return { x: links, y: boven + 26, w: W - links - 20, h: hoogte - 26 - 40 }; }
+
+/* ---------- scène bouwen ---------- */
+function toonScene(d, cap) {
+  S = { ...d, tijd: 0 };
+  if (cap) caption(cap[0], cap[1]);
+  cv.setAttribute('aria-label', beschrijf());
+  legenda(); DIRTY = true;
+}
+function beschrijf() {
+  const m = S.mat ? M.materiaal(S.mat) : null;
+  return { band: `Energiebanden van ${m?.n || 'een materiaal'}, met de elektronen`, splitsen: `Energieniveaus van ${S.N} atomen naast elkaar`, ntc: 'NTC: banden en weerstand bij een temperatuur', ldr: 'LDR: banden en weerstand bij een hoeveelheid licht', zonnecel: 'Een foton valt op een zonnecel: wat wordt elektrische energie en wat warmte', stapel: 'Gestapelde zonnecel met fotonen die door de lagen gaan', zonnebrand: 'Spectrum met het deel dat een stof in zonnebrandcrème absorbeert', fotonen: 'Een lamp die fotonen uitzendt', led: 'Leds van verschillende kleuren', ledgap: 'Een led: een elektron valt over de gap en zendt een foton uit', planck: 'Grafiek van de kniespanning tegen de frequentie' }[S.type] || 'Beeld bij energiebanden en halfgeleiders';
+}
+function legenda() {
+  const dot = (k, t) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`;
+  let h = '';
+  if (['band', 'ntc', 'ldr', 'ledgap'].includes(S.type)) h = dot(K.blauw, 'elektron') + dot('#cfd6e2', 'bezette toestanden') + dot('#f5f7fb', 'vrije toestanden');
+  else if (S.type === 'zonnecel') h = dot(K.groen, 'elektrische energie') + dot('#f4a27a', 'warmte');
+  else if (S.type === 'planck') h = dot(K.blauw, 'meting') + dot(K.vak, 'beste lijn door de oorsprong');
+  $('#legenda').innerHTML = h;
+}
+function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f || ''}</div><div class="hand">${t || ''}</div>`; }
+$('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
+$('#opnieuw').onclick = () => { S.tijd = 0; S.stil = false; DIRTY = true; };
+let laatst = 0;
+function lus(ts) {
+  const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
+  if (!PAUZE && !document.hidden && !S.stil) { S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; }
+  if (DIRTY) { DIRTY = false; teken(); }
+  requestAnimationFrame(lus);
+}
+requestAnimationFrame(lus);
+function teken() {
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ({ band: () => tekenBand(S.mat, { U: S.U ?? 0, T: S.T ?? 300 }), splitsen: tekenSplitsen, ntc: tekenNTC, ldr: tekenLDR, zonnecel: tekenZonnecel, stapel: tekenStapel, zonnebrand: tekenZonnebrand, fotonen: tekenFotonen, led: tekenLeds, ledgap: tekenLedgap, planck: tekenPlanck }[S.type] || (() => {}))();
+}
+
+/* ---------- het bandschema ---------- */
+let RNG = 1; const rr = () => (RNG = (RNG * 1664525 + 1013904223) >>> 0) / 4294967296;
+/* tekent banden in vak b; geeft {yV, yG, Y} terug. opt: extra (aantal elektronen in de geleidingsband), U (stroom), gapVast */
+function bandschema(b, mat, opt = {}) {
+  const m = mat ? M.materiaal(mat) : { soort: 'halfgeleider', gap: opt.gapVast ?? 1.1, n: '' }, gap = opt.gapVast ?? m.gap, Emax = 7;
+  const Y = E => b.y + b.h - (E / Emax) * b.h, xL = b.x, w = b.w;
+  const topV = 2.2, onderG = m.soort === 'geleider' ? (m.overlap ? 1.8 : 2.2) : topV + gap;
+  // assen
+  pijl(xL - 14, b.y + b.h, xL - 14, b.y + 4, K.ink, '', 1.5); tekst('E', xL - 18, b.y + 2, { uitlijn: 'right', grootte: 13 });
+  // banden
+  const band = (E0, E1, vul) => { ctx.fillStyle = vul; ctx.fillRect(xL, Y(E1), w, Y(E0) - Y(E1)); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.strokeRect(xL, Y(E1), w, Y(E0) - Y(E1)); };
+  band(0.4, topV, '#f5f7fb'); band(Math.min(onderG, Emax - 1.2), Math.min(onderG + 1.6, Emax - 0.1), '#f5f7fb');
+  const gevuld = m.soort === 'geleider' && !m.overlap ? topV - (topV - 0.4) * 0.5 : topV;
+  ctx.fillStyle = '#cfd6e2'; ctx.fillRect(xL + 1, Y(gevuld), w - 2, Y(0.4) - Y(gevuld) - 1);
+  // elektronen in de valentieband
+  RNG = 7; const t = S.tijd || 0, stroom = (opt.U || 0) > 0;
+  const nV = Math.round(w / 9) * 4;
+  for (let i = 0; i < nV; i++) { const x = xL + 4 + rr() * (w - 8), E = 0.5 + rr() * (gevuld - 0.6); bol(x, Y(E), 2.6, K.blauw, '#0b2a7a'); }
+  // elektronen die kunnen bewegen
+  const extra = Math.max(0, Math.round(opt.extra ?? 0));
+  const beweeg = (n, Elo, Ehi) => { for (let i = 0; i < n; i++) { const x0 = rr() * w, E = Elo + rr() * (Ehi - Elo), sp = stroom ? 25 + 15 * (opt.U) : 0, x = xL + ((x0 + t * sp * (0.6 + rr() * 0.8)) % w + w) % w; bol(x, Y(E), 3, K.blauw, '#0b2a7a'); } };
+  if (m.soort === 'geleider') beweeg(Math.round(w / 18), gevuld - 0.15, gevuld + 0.05);
+  else beweeg(Math.min(40, extra), onderG + 0.05, onderG + 0.3);
+  // gap
+  if (m.soort !== 'geleider') { ctx.setLineDash([4, 4]); lijn([[xL + w + 10, Y(topV)], [xL + w + 10, Y(onderG)]], K.vak, 2); ctx.setLineDash([]); tekst(`gap ${fmt(gap, 3)} eV`, xL + w + 16, (Y(topV) + Y(onderG)) / 2 + 5, { grootte: 13, kleur: K.vak }); }
+  else if (m.overlap) tekst('banden overlappen', xL + w + 10, Y(2) + 5, { grootte: 12, kleur: K.vak });
+  tekst('valentieband', xL + 6, Y(0.4) + 14, { grootte: 11, kleur: K.soft, vet: false });
+  tekst('geleidingsband', xL + 6, Y(Math.min(onderG + 1.6, Emax - 0.1)) + 14, { grootte: 11, kleur: K.soft, vet: false });
+  if (stroom && (m.soort === 'geleider' || extra > 0)) pijl(xL + w * 0.3, b.y + b.h + 16, xL + w * 0.7, b.y + b.h + 16, K.blauw, 'elektronen stromen', 2);
+  return { Y, topV, onderG, gap, m };
+}
+function tekenBand(mat, { U, T }) {
+  const m = M.materiaal(mat), d = M.dragers(m.gap, T), extra = m.soort === 'geleider' ? 0 : Math.min(40, d === Infinity ? 40 : Math.max(0, Math.log10(d * 10 + 1) * 6));
+  bandschema({ x: 60, y: 46, w: Math.min(W * 0.48, 280), h: H - 110 }, mat, { U, extra: m.gap > 3 ? 0 : extra });
+  tekst(`${m.n} · ${m.soort}`, W / 2, 24, { uitlijn: 'center', grootte: 16, kleur: K.vak });
+  tekst(`U = ${fmt(U, 2)} V`, W - 14, H - 14, { uitlijn: 'right', grootte: 13 });
+}
+function tekenSplitsen() {
+  const N = S.N, d = S.d, bb = M.banden(N, d), b = { x: 70, y: 30, w: W * 0.45, h: H - 80 }, Emax = 9, Y = E => b.y + b.h - E / Emax * b.h;
+  pijl(b.x - 20, b.y + b.h, b.x - 20, b.y + 4, K.ink, '', 1.5); tekst('E', b.x - 24, b.y + 2, { uitlijn: 'right', grootte: 13 });
+  [[bb.b1, K.blauw, 'n = 1'], [bb.b2, K.paars, 'n = 2']].forEach(([lv, kl, n]) => { lv.forEach(E => lijn([[b.x, Y(E)], [b.x + b.w, Y(E)]], kl, N > 30 ? 1 : 2)); tekst(n, b.x + b.w + 8, Y(lv[Math.floor(lv.length / 2)]) + 5, { grootte: 12, kleur: kl }); });
+  if (bb.gap > 0) { ctx.setLineDash([4, 4]); lijn([[b.x + b.w * 0.5, Y(bb.E1 + bb.w1 / 2)], [b.x + b.w * 0.5, Y(bb.E2 - bb.w2 / 2)]], K.vak, 2); ctx.setLineDash([]); tekst('band-gap', b.x + b.w * 0.5 + 6, (Y(bb.E1 + bb.w1 / 2) + Y(bb.E2 - bb.w2 / 2)) / 2 + 5, { grootte: 12, kleur: K.vak, achter: true }); }
+  else tekst('de banden overlappen: geen gap', b.x + b.w / 2, Y(4) + 5, { uitlijn: 'center', grootte: 13, kleur: K.vak, achter: true });
+  // putjes
+  const px = W * 0.66, pw = W * 0.3, n = Math.min(N, 8), yb = H * 0.42, sp = pw / n;
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(px, yb - 50);
+  for (let i = 0; i < n; i++) { const x = px + i * sp, put = sp * (0.35 + 0.4 * (1 - Math.min(1, (d - 0.3) / 0.9))); ctx.lineTo(x + (sp - put) / 2, yb - 50); ctx.lineTo(x + (sp - put) / 2, yb + 40); ctx.lineTo(x + (sp + put) / 2, yb + 40); ctx.lineTo(x + (sp + put) / 2, yb - 50); }
+  ctx.lineTo(px + pw, yb - 50); ctx.stroke();
+  tekst(N > 8 ? `${N} atomen (8 getekend)` : `${N} atoom${N > 1 ? 'en' : ''}: energieputjes`, px + pw / 2, yb + 62, { uitlijn: 'center', grootte: 12 });
+  tekst(`afstand tussen de atomen: ${d < 0.5 ? 'klein' : d < 0.8 ? 'middel' : 'groot'}`, px + pw / 2, yb + 80, { uitlijn: 'center', grootte: 12, vet: false });
+}
+function schema(x, y, soort, R, extraTekst) {
+  // klein schakelschema: bron, component, stroommeter
+  const w = Math.min(W * 0.36, 210), h = 90;
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = '#fff'; ctx.fillRect(x + w / 2 - 28, y - 11, 56, 22); ctx.strokeRect(x + w / 2 - 28, y - 11, 56, 22);
+  ctx.beginPath(); ctx.moveTo(x + w / 2 - 34, y + 18); ctx.lineTo(x + w / 2 + 34, y - 18); ctx.stroke();
+  if (soort === 'ldr') { pijl(x + w / 2 - 30, y - 44, x + w / 2 - 14, y - 22, '#d9a400', '', 2); pijl(x + w / 2 - 14, y - 46, x + w / 2 + 2, y - 24, '#d9a400', '', 2); }
+  if (soort === 'ntc') tekst('−t°', x + w / 2 + 38, y - 14, { grootte: 12 });
+  ctx.fillStyle = '#fff'; ctx.fillRect(x - 10, y + h / 2 - 3, 20, 6); ctx.beginPath(); ctx.moveTo(x - 12, y + h / 2 - 4); ctx.lineTo(x + 12, y + h / 2 - 4); ctx.moveTo(x - 6, y + h / 2 + 4); ctx.lineTo(x + 6, y + h / 2 + 4); ctx.lineWidth = 3; ctx.stroke(); ctx.lineWidth = 2;
+  bol(x + w, y + h / 2, 13, '#fff'); tekst('A', x + w, y + h / 2 + 5, { uitlijn: 'center', grootte: 13 });
+  const I = 5 / R;
+  tekst(`R = ${R >= 1e3 ? fmt(R / 1e3, 3) + ' kΩ' : fmt(R, 3) + ' Ω'}`, x + w / 2, y + h + 22, { uitlijn: 'center', grootte: 14, kleur: K.vak });
+  tekst(`I = ${fmt(I * 1000, 3)} mA bij 5 V`, x + w / 2, y + h + 42, { uitlijn: 'center', grootte: 13 });
+  if (extraTekst) tekst(extraTekst, x + w / 2, y + h + 62, { uitlijn: 'center', grootte: 12, vet: false });
+}
+function tekenNTC() {
+  const T = S.T, R = M.ntcR(T), n = Math.max(0, Math.min(36, Math.log(M.ntcR(250) / R) * 8));
+  bandschema({ x: 50, y: 40, w: Math.min(W * 0.4, 240), h: H - 100 }, null, { gapVast: 0.6, extra: n, U: 1 });
+  schema(W * 0.58, H * 0.22, 'ntc', R, `temperatuur ${fmt(T - 273.15, 3)} °C`);
+  if (!(S.verberg && S.stil)) tekst('warmer → meer elektronen in de geleidingsband → kleinere R', W / 2, 20, { uitlijn: 'center', grootte: 12, kleur: K.vak, achter: true });
+}
+function tekenLDR() {
+  const lux = S.lux, R = M.ldrR(lux), n = Math.max(0, Math.min(36, Math.log(M.ldrR(0) / R) * 4.2)), t = S.tijd || 0;
+  const b = { x: 50, y: 40, w: Math.min(W * 0.4, 240), h: H - 100 }, B = bandschema(b, null, { gapVast: 2.0, extra: n, U: 1 });
+  const k = Math.min(8, Math.round(Math.log10(lux + 1) * 2.6)); RNG = 3;
+  for (let i = 0; i < k; i++) { const x = b.x + 20 + rr() * (b.w - 40), f = ((t * 0.9 + i / k) % 1); const y = 8 + f * (B.Y(2.3) - 8); ctx.strokeStyle = '#d9a400'; ctx.lineWidth = 2; ctx.beginPath(); for (let s = 0; s < 22; s++) { const yy = y - 22 + s, xx = x + Math.sin(s * 0.9) * 4; s ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  schema(W * 0.58, H * 0.22, 'ldr', R, `${fmt(lux, 3)} lux`);
+}
+function tekenZonnecel() {
+  const l = S.l, E = M.fotonEV(l), gap = S.gapVast ?? M.materiaal(S.mat).gap, z = M.zonnecelFoton(E, gap), b = { x: 60, y: 40, w: Math.min(W * 0.36, 210), h: H - 100 };
+  const B = bandschema(b, S.gapVast ? null : S.mat, { gapVast: S.gapVast, extra: 0 });
+  const x = b.x + b.w * 0.55, f = Math.min(1, (S.tijd || 0) / 2.5); if (f < 1 && !S.stil) DIRTY = true;
+  const kl = M.kleurVan(l);
+  // foton komt binnen
+  ctx.strokeStyle = kl; ctx.lineWidth = 2.5; ctx.beginPath(); for (let s = 0; s < 40; s++) { const yy = 6 + s * 1.2, xx = b.x + b.w * 0.1 + s * 1.6 + Math.sin(s * 0.8) * 5; s ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
+  tekst(`foton ${fmt(l, 3)} nm = ${fmt(E, 3)} eV`, b.x + b.w * 0.1, 66, { grootte: 12, achter: true });
+  const verb = S.verberg && S.stil;
+  if (z.geabs && !verb) {
+    const yS = B.Y(B.topV), yH = B.Y(B.topV + E), yO = B.Y(B.onderG), fase = Math.min(1, f * 2), fase2 = Math.max(0, f * 2 - 1);
+    pijl(x, yS, x, yS + (yH - yS) * fase, kl, '', 2.5);
+    if (fase2 > 0) { pijl(x + 14, yH, x + 14, yH + (yO - yH) * fase2, '#f4a27a', 'warmte', 2.5); }
+    bol(x, f < 0.5 ? yS + (yH - yS) * fase : yH + (yO - yH) * fase2, 4, K.blauw, '#0b2a7a');
+  } else if (!z.geabs && !verb) tekst('te weinig energie: het foton gaat erdoor', x - 30, B.Y(B.topV + gap / 2) + 5, { grootte: 12, kleur: K.rood, achter: true });
+  // staafjes
+  const sx = W * 0.62, sw = W * 0.32, sc = sw / Math.max(E, gap, 0.1), y0 = H * 0.3;
+  tekst('energie van het foton', sx, y0 - 10, { grootte: 13 });
+  if (verb) tekst('?', sx, y0 + 18, { grootte: 16 });
+  else if (z.geabs) { ctx.fillStyle = K.groen; ctx.fillRect(sx, y0, z.elek * sc, 22); ctx.fillStyle = '#f4a27a'; ctx.fillRect(sx + z.elek * sc, y0, z.warmte * sc, 22);
+    tekst(`elektrisch ${fmt(z.elek, 3)} eV`, sx, y0 + 42, { grootte: 12, kleur: K.groen }); tekst(`warmte ${fmt(z.warmte, 3)} eV`, sx, y0 + 60, { grootte: 12, kleur: '#b45309' }); }
+  else { ctx.fillStyle = '#cfd6e2'; ctx.fillRect(sx, y0, E * sc, 22); tekst('niet geabsorbeerd', sx, y0 + 42, { grootte: 12, kleur: K.soft }); }
+}
+function tekenStapel() {
+  const lagen = S.lagen.map(id => M.TANDEM.find(t => t.id === id)), r = M.stapel(lagen, M.FOTONEN_ZON), x0 = W * 0.08, w = W * 0.56, y0 = 70, lh = Math.min(60, (H - 150) / lagen.length);
+  const verb = S.verberg && S.stil;
+  lagen.forEach((L, i) => { ctx.fillStyle = ['#c7d2fe', '#bfdbfe', '#a7f3d0', '#fde68a', '#fecaca'][i % 5]; ctx.fillRect(x0, y0 + i * lh, w, lh - 4); ctx.strokeStyle = K.ink; ctx.lineWidth = 1; ctx.strokeRect(x0, y0 + i * lh, w, lh - 4); tekst(`${L.id} · ${fmt(L.gap, 3)} eV`, x0 + 8, y0 + i * lh + lh / 2 + 3, { grootte: 13 }); });
+  const t = S.tijd || 0;
+  M.FOTONEN_ZON.forEach((E, k) => { const x = x0 + 20 + k * (w - 40) / (M.FOTONEN_ZON.length - 1), l = M.lambdaNm(E), idx = lagen.findIndex(L => L.id === r.per[k]), yEind = idx < 0 ? y0 + lagen.length * lh + 30 : y0 + idx * lh + lh / 2;
+    const f = verb ? 0 : Math.min(1, (t % 4) / 2.2), y = 20 + (yEind - 20) * f; ctx.strokeStyle = M.kleurVan(l); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, y); ctx.stroke(); bol(x, y, 4, M.kleurVan(l), K.ink);
+    tekst(fmt(E, 2), x, 14, { uitlijn: 'center', grootte: 10, vet: false }); });
+  tekst('fotonen (eV)', x0, 10 + 0, { grootte: 11, kleur: K.soft });
+  const yt = y0 + lagen.length * lh + 56;
+  tekst(verb ? 'rendement: ?' : `rendement van deze stapel: ${fmt(r.rendement * 100, 3)} %`, x0, yt, { grootte: 15, kleur: K.vak });
+  tekst('elke laag levert per foton zijn eigen gap; bovenaan valt het licht in', x0, yt + 22, { grootte: 12, vet: false });
+}
+function tekenZonnebrand() {
+  const s = M.ZONNEBRAND[S.i], lg = M.lambdaNm(s.gap), x0 = 40, w = W - 80, y = H * 0.38, lmin = 200, lmax = 800, X = l => x0 + (l - lmin) / (lmax - lmin) * w;
+  for (let l = lmin; l < lmax; l += 2) { ctx.fillStyle = l < 380 ? '#5b4b8a' : M.kleurVan(l); ctx.fillRect(X(l), y, X(l + 2) - X(l) + 0.5, 40); }
+  ctx.fillStyle = 'rgba(20,20,20,.55)'; ctx.fillRect(X(lmin), y - 6, X(Math.min(lmax, lg)) - X(lmin), 52);
+  [[280, 320, 'uv-B'], [380, 750, 'zichtbaar licht']].forEach(([a, b_, n]) => { ctx.strokeStyle = K.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(a), y + 56); ctx.lineTo(X(a), y + 64); ctx.lineTo(X(b_), y + 64); ctx.lineTo(X(b_), y + 56); ctx.stroke(); tekst(n, (X(a) + X(b_)) / 2, y + 80, { uitlijn: 'center', grootte: 12 }); });
+  for (let l = 200; l <= 800; l += 100) tekst(String(l), X(l), y - 12, { uitlijn: 'center', grootte: 11, vet: false });
+  tekst('λ (nm)', X(800), y - 26, { uitlijn: 'right', grootte: 12 });
+  tekst(`${s.n} (${s.f}), gap ${fmt(s.gap, 2)} eV: absorbeert tot ${fmt(lg, 3)} nm (donker)`, W / 2, H * 0.2, { uitlijn: 'center', grootte: 14, kleur: K.vak });
+  const ok = lg >= 320 && lg < 380;
+  tekst(ok ? 'geschikt: alle uv-B weg, zichtbaar licht blijft' : lg < 320 ? 'niet geschikt: een deel van het uv-B komt erdoor' : 'niet geschikt: absorbeert ook zichtbaar licht', W / 2, H * 0.78, { uitlijn: 'center', grootte: 14, kleur: ok ? K.groen : K.rood });
+}
+function tekenFotonen() {
+  const l = S.l, P = S.P, E = M.h * M.c / (l * 1e-9), N = P / E, t = S.tijd || 0, cx = W * 0.2, cy = H * 0.45, kl = l > 1e5 ? '#9aa5b8' : M.kleurVan(l);
+  bol(cx, cy, 22, '#fff7cc', K.ink); RNG = 5;
+  for (let i = 0; i < 60; i++) { const a = (rr() - 0.5) * 1.4, sp = (t * 120 + rr() * 400) % (W * 0.75), x = cx + 24 + Math.cos(a) * sp, y = cy + Math.sin(a) * sp; if (x < W - 10) bol(x, y, 2.4, kl, kl); }
+  const verb = S.verberg && S.stil;
+  tekst(l > 1e5 ? `microgolven · ${fmt(P, 3)} W` : `${fmt(l, 3)} nm · ${P < 1 ? fmt(P * 1000, 3) + ' mW' : fmt(P, 3) + ' W'}`, W / 2, 26, { uitlijn: 'center', grootte: 15 });
+  tekst(`één foton: ${verb ? '?' : fmt(E, 3) + ' J'}`, W / 2, H - 46, { uitlijn: 'center', grootte: 13 });
+  tekst(`fotonen per seconde: ${verb ? '?' : fmt(N, 3)}`, W / 2, H - 24, { uitlijn: 'center', grootte: 15, kleur: K.vak });
+  tekst('elk stipje staat voor heel veel fotonen', W / 2, 46, { uitlijn: 'center', grootte: 11, kleur: K.soft, vet: false });
+}
+function ledTekening(x, y, kl, aan) {
+  if (aan) { const g_ = ctx.createRadialGradient(x, y - 18, 2, x, y - 18, 34); g_.addColorStop(0, kl); g_.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g_; ctx.beginPath(); ctx.arc(x, y - 18, 34, 0, 7); ctx.fill(); }
+  ctx.fillStyle = aan ? kl : '#e5e7eb'; ctx.beginPath(); ctx.arc(x, y - 22, 11, Math.PI, 0); ctx.lineTo(x + 11, y); ctx.lineTo(x - 11, y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.lineTo(x - 5, y + 20); ctx.moveTo(x + 5, y); ctx.lineTo(x + 5, y + 14); ctx.stroke();
+}
+function tekenLeds() {
+  const m = M.ledMeting(), n = m.length, sp = (W - 60) / n, verb = S.verberg && S.stil, sel = S.sel ?? -1;
+  m.forEach((d, i) => { const x = 30 + sp * (i + 0.5), y = H * 0.4, kl = d.l > 750 ? '#8b2b2b' : M.kleurVan(d.l);
+    ledTekening(x, y, kl, !verb && (sel < 0 || sel === i)); tekst(d.n, x, y + 40, { uitlijn: 'center', grootte: 12 }); tekst(`${d.l} nm`, x, y + 58, { uitlijn: 'center', grootte: 11, vet: false });
+    tekst(verb ? 'U = ?' : `U = ${fmt(d.U, 3)} V`, x, y + 76, { uitlijn: 'center', grootte: 11, kleur: K.vak }); });
+  tekst('kniespanning: de spanning waarbij de led net licht geeft', W / 2, 26, { uitlijn: 'center', grootte: 13 });
+}
+function tekenLedgap() {
+  const gap = S.gap, l = M.lambdaNm(gap), kl = l > 750 ? '#8b2b2b' : M.kleurVan(l), b = { x: 60, y: 40, w: Math.min(W * 0.4, 230), h: H - 100 }, B = bandschema(b, null, { gapVast: gap, extra: 6 });
+  const f = ((S.tijd || 0) % 2.5) / 2.5, x = b.x + b.w * 0.5, y = B.Y(B.onderG) + (B.Y(B.topV) - B.Y(B.onderG)) * Math.min(1, f * 1.6);
+  bol(x, y, 4, K.blauw, '#0b2a7a');
+  if (f > 0.6) { ctx.strokeStyle = kl; ctx.lineWidth = 2.5; ctx.beginPath(); for (let s = 0; s < 40; s++) { const xx = x + 10 + s * 3 * (f - 0.4) * 2, yy = (B.Y(B.topV) + B.Y(B.onderG)) / 2 + Math.sin(s * 0.9) * 5; s ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  ledTekening(W * 0.78, H * 0.45, kl, true);
+  tekst(`gap ${fmt(gap, 3)} eV → λ = ${fmt(l, 3)} nm (${soortLichtKort(l)})`, W / 2, 22, { uitlijn: 'center', grootte: 14, kleur: K.vak });
+}
+const soortLichtKort = l => M.soortLicht(l);
+function tekenPlanck() {
+  const pts = S.eigen || M.ledMeting().map(d => [d.f, d.U]), rc = M.lijnDoorOorsprong(pts), b = plotVak(0, H, 64), xmax = Math.max(...pts.map(p => p[0])) * 1.15, ymax = Math.max(...pts.map(p => p[1])) * 1.2;
+  const A = assen(b, { xmax: xmax / 1e14, ymax, xl: 'f (× 10¹⁴ Hz)', yl: 'U<sub>k</sub> (V)' });
+  if (S.lijn) lijn([[A.X(0), A.Y(0)], [A.X(xmax / 1e14), A.Y(rc * xmax)]], K.vak, 2.5);
+  if (S.rcEigen != null) lijn([[A.X(0), A.Y(0)], [A.X(xmax / 1e14), A.Y(S.rcEigen * xmax)]], K.groen, 2, [6, 4]);
+  pts.forEach(([x, y]) => { ctx.strokeStyle = K.blauw; ctx.lineWidth = 2.2; const px = A.X(x / 1e14), py = A.Y(y); ctx.beginPath(); ctx.moveTo(px - 5, py - 5); ctx.lineTo(px + 5, py + 5); ctx.moveTo(px - 5, py + 5); ctx.lineTo(px + 5, py - 5); ctx.stroke(); });
+  if (S.punt) { bol(A.X(S.punt[0] / 1e14), A.Y(S.punt[1]), 5, K.vak); tekst(`(${fmt(S.punt[0], 2)} ; ${fmt(S.punt[1], 3)})`, A.X(S.punt[0] / 1e14) - 8, A.Y(S.punt[1]) - 10, { uitlijn: 'right', grootte: 12, kleur: K.vak, achter: true }); }
+}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB = 'vrij';
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
+document.querySelector('nav.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const tabs = [...document.querySelectorAll('nav.tabs button')], i = tabs.findIndex(t => t.dataset.tab === TAB), j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; kiesTab(tabs[j].dataset.tab); tabs[j].focus(); });
+function kiesTab(t) { stopSpelen(); VD++; if (Q) Q.speelt = false; TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); if (t === 'vrij') startVrij(); if (t === 'uitleg') gaWalk(WI, true); if (t === 'oefen' && !Q) oefenBeeld(); render(); }
+function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q); $('#score').hidden = !(TAB === 'oefen' && R && !R.klaar); ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB](); }
+function oefenBeeld() { toonScene({ type: 'band', mat: 'Si', U: 2 }, ['Energiebanden en halfgeleiders', 'Kies een onderdeel. Hier zie je straks het beeld bij elke vraag.']); }
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+let PROG = lees('voortgang', {}), R = null, Q = null;
+function renderOefen() {
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  const next = M.LEVELS.find(l => !PROG[l.id]?.mastered) || M.LEVELS.at(-1);
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>
+      <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Getallen mag je typen als 4,5e3 of 4,5·10^3. Een min-teken geeft de richting: naar links is negatief. Een afwijking tot 3 % door afronden telt als goed.</p></div></details></div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${M.LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+}
+function startRonde(id) { $('#score').textContent = ''; R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
+function nieuweVraag() {
+  VD++;
+  Q = M.maakVraag(R.level, R.i, R.gebruikt || (R.gebruikt = []));
+  R.gebruikt.push(Q.gen);
+  Q.vis = R.support === 'none' ? Q.steps.filter(s => s.kern) : Q.steps.slice();
+  Q.stap = 0; Q.fout = false; Q.pogingen = 0; Q.klaar = false;
+  toonScene({ ...Q.scene, stil: Q.scene.stil ?? false }, [Q.tag, 'Het beeld verandert als je de vraag hebt beantwoord.']);
+  render(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hintHtml(t) { if (!t || R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`; return `<p class="hand">${t}</p>`; }
+const LU_OPEN = {};
+function legUitBlok(titel, regels, id, intro = '') {
+  if (!regels || !regels.length) return '';
+  return `<details class="uitklap legUit" id="${id}" ${LU_OPEN[id] ? 'open' : ''}><summary class="btn sec">${titel}</summary><div class="lucontent">${intro ? `<p>${intro}</p>` : ''}<ul>${regels.map(r => `<li>${r}</li>`).join('')}</ul></div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.classList?.contains('legUit')) LU_OPEN[e.target.id] = e.target.open; }, true);
+function stapHtml(s, i) {
+  const af = i < Q.stap, actief = i === Q.stap;
+  let body = '';
+  if (s.t === 'choice') body = `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''}" data-k="${k}" ${!actief ? 'disabled' : ''}>${s.isModel ? `<code>${esc(o)}</code>` : o}</button>`).join('')}</div>`;
+  else body = `<form class="inrow" data-form="${i}"><label class="small" for="in${i}" style="width:100%">${s.label} … ${s.eenheid}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${!actief ? 'disabled' : ''} value="${af && s.gegeven ? esc(s.gegeven) : ''}"><button class="btn" ${!actief ? 'disabled' : ''}>Controleer</button></form>`;
+  return `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${s.titel}</span></h3>${actief ? hintHtml(s.hint) : ''}${body}
+    <div class="fb" id="fb${i}" aria-live="polite"></div>${af && s.uitw ? `<p class="uitw">${s.isModel ? esc(s.uitw) : s.uitw}</p>` : ''}${actief && s.t === 'num' && Q.pogingen >= 2 ? `<button type="button" class="link" id="toon">Toon de uitwerking (telt als fout)</button>` : ''}</section>`;
+}
+function renderVraag() {
+  const L = M.LEVELS.find(l => l.id === R.level);
+  const code = '';
+  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
+    ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
+    ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { VD++; R = null; Q = null; oefenBeeld(); render(); };
+  $('#voordoen')?.addEventListener('click', voordoen);
+  $('#overslaan')?.addEventListener('click', () => { Q.direct = true; });
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const s = Q.vis[Q.stap]; if (!s || Q.klaar || Q.speelt) return;
+  const fb = $('#fb' + Q.stap);
+  if (s.t === 'choice') $('#left').querySelectorAll(`.step:last-of-type .choice`).forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (k === s.goed) { b.classList.add('ok'); volgendeStap(); }
+    else { b.classList.add('no'); b.disabled = true; Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout?.[k] || 'Lees de hint en probeer het nog eens.'}`; }
+  });
+  else {
+    const f = $(`[data-form="${Q.stap}"]`), inp = f.querySelector('input'); inp.focus({ preventScroll: true });
+    f.onsubmit = e => { e.preventDefault(); const r = M.controleer(s, inp.value);
+      if (r.ok) { s.gegeven = inp.value; volgendeStap(); return; }
+      if (r.leeg) { fb.className = 'fb hint'; fb.textContent = r.melding; return; }
+      Q.fout = true; Q.pogingen++; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${r.melding}`;
+      if (Q.pogingen === 2) { renderVraag(); const f2 = $('#fb' + Q.stap); f2.className = 'fb bad'; f2.innerHTML = `<b>Niet goed.</b> ${r.melding}`; }
+    };
+    $('#toon')?.addEventListener('click', () => { s.gegeven = fmt(s.ans, 3); Q.fout = true; volgendeStap(); });
+  }
+}
+let VD = 0;
+function voordoen() {
+  const gen = ++VD; Q.voorgedaan = true; Q.fout = true; Q.speelt = true; renderVraag();
+  const wacht = ms => new Promise(r => setTimeout(r, RM || Q?.direct ? 0 : ms));
+  (async () => {
+    while (Q && gen === VD && Q.stap < Q.vis.length) {
+      const s = Q.vis[Q.stap], i = Q.stap, fb = $('#fb' + i);
+      document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+      if (fb) { fb.className = 'fb info'; fb.innerHTML = `<b>Zo doe je het.</b> ${s.hint || ''}`; }
+      await wacht(1800); if (gen !== VD || !Q) return;
+      if (s.t === 'choice') $(`.step:last-of-type .choice[data-k="${s.goed}"]`)?.classList.add('ok');
+      else { const t = fmt(s.ans, 3), inp = $('#in' + i); if (inp) inp.value = t; s.gegeven = t; }
+      await wacht(1200); if (gen !== VD || !Q) return;
+      volgendeStap(true);
+    }
+  })();
+}
+function volgendeStap() {
+  Q.stap++; Q.pogingen = 0;
+  if (Q.stap < Q.vis.length) { renderVraag(); document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); return; }
+  Q.klaar = true; Q.speelt = false; const schoon = !Q.fout; R.res.push({ ok: schoon, t: (Q.voorgedaan ? 'voorgedaan: ' : '') + kaal(Q.res) }); schoon ? R.goed++ : R.fout++;
+  const melding = adapt(schoon);
+  toonScene({ ...Q.naScene, stil: false }, ['Zo ziet het eruit', kaal(Q.res)]);
+  renderVraag();
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : Q.voorgedaan ? 'Voorgedaan.' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : Q.voorgedaan ? 'Lees de uitwerking bij elke stap. Probeer de volgende vraag zelf.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus({ preventScroll: true });
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function adapt(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nog">Nog een ronde</button></div></section>`;
+  $('#terug').onclick = () => { R = null; oefenBeeld(); render(); };
+  $('#nog').onclick = () => startRonde(R.level);
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const SIT = [
+  { n: 'Van atomen naar banden', soort: 'splitsen' },
+  { n: 'Geleider, halfgeleider of isolator', soort: 'band' },
+  { n: 'NTC: weerstand en temperatuur', soort: 'ntc' },
+  { n: 'LDR: weerstand en licht', soort: 'ldr' },
+  { n: 'Zonnecel: één foton', soort: 'zonnecel' },
+  { n: 'Gestapelde zonnecel', soort: 'stapel' },
+  { n: 'Zonnebrandcrème', soort: 'zonnebrand' },
+  { n: 'Fotonen tellen', soort: 'fotonen' },
+  { n: 'Practicum: Planck bepalen met leds', soort: 'planck' }
+];
+const LU_SOORT = {
+  splitsen: ['Rechts staan energieputjes: elk atoom is een putje. Links staan de energieniveaus van het geheel.', 'Meer atomen: meer niveaus, dicht bij elkaar. Zo ontstaat een band.', 'Dichter bij elkaar: elektronen tunnelen makkelijker en de banden worden breder. Soms verdwijnt de gap.'],
+  band: ['Grijs = bezette toestanden, wit = vrije toestanden, blauwe bolletjes = elektronen.', 'Zet er spanning op. Alleen elektronen met vrije toestanden vlak boven zich kunnen gaan bewegen.', 'Bij een halfgeleider zitten er door de warmte een paar elektronen in de geleidingsband.'],
+  ntc: ['Hoe warmer, hoe meer elektronen de gap oversteken.', 'Meer elektronen in de geleidingsband: kleinere weerstand. NTC = negatieve temperatuurcoëfficiënt.'],
+  ldr: ['Fotonen geven elektronen genoeg energie om de gap over te steken.', 'Meer licht: meer elektronen in de geleidingsband, kleinere weerstand.'],
+  zonnecel: ['Onder de gap gaat het foton erdoor.', 'Boven de gap komt het elektron hoog in de geleidingsband en valt dan naar de onderkant: dat verschil wordt warmte.', 'Bruikbaar is alleen de gap. Probeer rood, groen en uv op silicium.'],
+  stapel: ['Elke laag absorbeert alle fotonen boven zijn gap, maar levert per foton alleen zijn gap.', 'Zet de grootste gap bovenaan en kijk wat er met het rendement gebeurt.'],
+  zonnebrand: ['Een stof met een band-gap absorbeert alles met een kortere golflengte dan λ = h·c/E<sub>gap</sub>.', 'Goede zonnebrandcrème houdt uv-B tegen, maar geen zichtbaar licht.'],
+  fotonen: ['Eén foton heeft E = h·c/λ.', 'Het vermogen is de energie per seconde: fotonen per seconde = P/E.'],
+  planck: ['Bij de kniespanning krijgt elk elektron net genoeg energie voor één foton: e·U = h·f.', 'Zet U tegen f: een rechte lijn door de oorsprong met rc = h/e.', 'Leg zelf een lijn met de schuif en vergelijk h met Binas.']
+};
+let V = { i: 0, N: 2, d: 0.9, mat: 'Si', U: 0, T: 300, Tc: 20, lux: 50, l: 620, zmat: 'Si', lagen: ['Si', 'CdTe', 'ZnSe'], zb: 1, fl: 'led', rc: null, lijn: false };
+const BRONNEN = { led: { n: 'ledlamp', P: 0.12, l: 630 }, laser: { n: 'laserpointer', P: 0.005, l: 532 }, uv: { n: 'uv-lamp', P: 10, l: 365 }, magnetron: { n: 'magnetron', P: 800, l: 2.998e8 / 2.45e9 * 1e9 } };
+function startVrij(i = V.i) { V.i = i; vrijBeeld(SIT[i]); }
+function vrijBeeld(s) {
+  if (s.soort === 'splitsen') toonScene({ type: 'splitsen', N: V.N, d: V.d }, ['Van atomen naar banden', `${V.N} atomen: elk niveau splitst in ${V.N} toestanden.`]);
+  if (s.soort === 'band') { const m = M.materiaal(V.mat); toonScene({ type: 'band', mat: V.mat, U: V.U, T: 300 }, [m.n, m.uitleg]); }
+  if (s.soort === 'ntc') toonScene({ type: 'ntc', T: V.Tc + 273.15 }, ['NTC', `Bij ${V.Tc} °C: R = ${fmt(M.ntcR(V.Tc + 273.15) / 1000, 3)} kΩ`]);
+  if (s.soort === 'ldr') toonScene({ type: 'ldr', lux: V.lux }, ['LDR', `Bij ${fmt(V.lux, 3)} lux: R = ${fmt(M.ldrR(V.lux) / 1000, 3)} kΩ`]);
+  if (s.soort === 'zonnecel') toonScene({ type: 'zonnecel', l: V.l, mat: V.zmat }, ['Zonnecel', `${V.l} nm (${M.soortLicht(V.l)}) op ${M.materiaal(V.zmat).n}`]);
+  if (s.soort === 'stapel') toonScene({ type: 'stapel', lagen: V.lagen }, ['Gestapelde zonnecel', 'Van boven naar beneden: ' + V.lagen.join(' → ')]);
+  if (s.soort === 'zonnebrand') toonScene({ type: 'zonnebrand', i: V.zb }, ['Zonnebrandcrème', M.ZONNEBRAND[V.zb].n]);
+  if (s.soort === 'fotonen') { const b = BRONNEN[V.fl]; toonScene({ type: 'fotonen', l: b.l, P: b.P }, ['Fotonen tellen', b.n]); }
+  if (s.soort === 'planck') toonScene({ type: 'planck', lijn: V.lijn, rcEigen: V.rc }, ['Practicum: Planck met leds', 'Kniespanning tegen frequentie']);
+}
+const schuif = (id, label, min, max, stap, val, uit) => `<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${val}"><output id="${id}O">${uit}</output>`;
+function renderVrij() {
+  const s = SIT[V.i]; let inhoud = '';
+  if (s.soort === 'splitsen') inhoud = `<p>Atomen in een vaste stof staan dicht bij elkaar. Wat gebeurt er met hun energieniveaus?</p><div class="ctlrij">${schuif('sN', 'aantal atomen', 1, 40, 1, V.N, V.N)}${schuif('sd', 'afstand tussen de atomen', 0.3, 1.2, 0.05, V.d, fmt(V.d, 2))}</div><div class="fb info" id="sfb"></div>`;
+  else if (s.soort === 'band') inhoud = `<p>Kies een materiaal en zet er spanning op. Welke elektronen gaan bewegen?</p><label class="small" for="bmat">Materiaal</label><select id="bmat">${M.MATERIALEN.map(m => `<option value="${m.id}" ${m.id === V.mat ? 'selected' : ''}>${m.n} (${m.soort}${m.gap ? ', ' + fmt(m.gap, 3) + ' eV' : ''})</option>`).join('')}</select><div class="ctlrij" style="margin-top:8px">${schuif('bU', 'spanning', 0, 5, 0.5, V.U, V.U + ' V')}</div><div class="fb info" id="bfb">${M.materiaal(V.mat).uitleg}</div>`;
+  else if (s.soort === 'ntc') inhoud = `<p>Een NTC is een halfgeleider waarvan de weerstand daalt als hij warmer wordt.</p><div class="ctlrij">${schuif('nT', 'temperatuur', -20, 100, 5, V.Tc, V.Tc + ' °C')}</div>`;
+  else if (s.soort === 'ldr') inhoud = `<p>Een LDR is een halfgeleider waarvan de weerstand daalt als er meer licht op valt.</p><div class="ctlrij">${schuif('lx', 'verlichting', 0, 3, 0.1, Math.log10(V.lux + 1).toFixed(1), fmt(V.lux, 3) + ' lux')}</div><p class="small">0 lux: donker · 500 lux: klaslokaal · 1000 lux en meer: daglicht</p>`;
+  else if (s.soort === 'zonnecel') inhoud = `<p>Eén foton valt op een zonnecel. Hoeveel energie wordt elektrische energie?</p><label class="small" for="zmat">Materiaal</label><select id="zmat">${M.MATERIALEN.filter(m => m.gap > 0).map(m => `<option value="${m.id}" ${m.id === V.zmat ? 'selected' : ''}>${m.n} (${fmt(m.gap, 3)} eV)</option>`).join('')}</select><div class="ctlrij" style="margin-top:8px">${schuif('zl', 'golflengte', 250, 1300, 5, V.l, V.l + ' nm')}</div><div class="actions"><button type="button" class="btn" id="zstart">▶ Foton afvuren</button></div>`;
+  else if (s.soort === 'stapel') inhoud = `<p>Stapel drie laagjes op elkaar. Fotonen die een laag niet absorbeert, gaan erdoor. Welke volgorde geeft het hoogste rendement? (Naar examen vwo 2021-I.)</p>${[0, 1, 2].map(k => `<label class="small" for="sl${k}">Laag ${k + 1} (${k === 0 ? 'boven' : k === 2 ? 'onder' : 'midden'})</label><select id="sl${k}">${M.TANDEM.map(t => `<option value="${t.id}" ${V.lagen[k] === t.id ? 'selected' : ''}>${t.id} (${fmt(t.gap, 3)} eV)</option>`).join('')}</select>`).join('')}<div class="fb info" id="stfb"></div>`;
+  else if (s.soort === 'zonnebrand') inhoud = `<p>Welke stof houdt uv-B tegen, maar laat zichtbaar licht door? (Naar examen vwo 2019-I.)</p><div class="knoprij" role="group" aria-label="Stof">${M.ZONNEBRAND.map((z, k) => `<button type="button" class="chipbtn" data-z="${k}" aria-pressed="${k === V.zb}">${z.f} (${fmt(z.gap, 2)} eV)</button>`).join('')}</div>`;
+  else if (s.soort === 'fotonen') inhoud = `<p>Hoeveel fotonen zendt een bron per seconde uit?</p><div class="knoprij" role="group" aria-label="Bron">${Object.entries(BRONNEN).map(([k, b]) => `<button type="button" class="chipbtn" data-f="${k}" aria-pressed="${k === V.fl}">${b.n}</button>`).join('')}</div><table class="telling"><tbody id="ftab"></tbody></table>`;
+  else if (s.soort === 'planck') { const m = M.ledMeting(); inhoud = `<p>Je meet bij leds van verschillende kleuren de kniespanning: de spanning waarbij de led net licht geeft. Uit de grafiek van U<sub>k</sub> tegen f volgt de constante van Planck.</p>
+    <table class="telling"><thead><tr><th>led</th><th>λ (nm)</th><th>f (Hz)</th><th>U<sub>k</sub> (V)</th></tr></thead><tbody>${m.map(d => `<tr><td>${d.n}</td><td>${d.l}</td><td>${fmt(d.f, 3)}</td><td>${fmt(d.U, 3)}</td></tr>`).join('')}</tbody></table>
+    <div class="ctlrij">${schuif('prc', 'jouw lijn: rc (× 10⁻¹⁵ V s)', 2, 6, 0.01, 4, '–')}</div><div class="actions"><button type="button" class="btn sec" id="pbeste">Toon de beste lijn</button><button type="button" class="btn sec" id="pleds">Bekijk de leds</button></div><div class="fb" id="pfb" aria-live="polite"></div>`; }
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie en verander de waarden. Het beeld laat de energiebanden en de elektronen zien.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een situatie en ontdek waarom het ene materiaal geleidt en het andere niet.</p>
+    <div class="pick"><div class="picklabel">Kies een situatie <span>(${SIT.length} situaties)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
+        <select id="vkies" aria-label="Situatie">${SIT.map((x, i) => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${x.n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
+    ${inhoud}${legUitBlok('Leg uit', LU_SOORT[s.soort], 'lu-vrij-' + s.soort)}</section>`;
+  const kies = i => { startVrij(i); renderVrij(); };
+  $('#vkies').onchange = e => kies(+e.target.value);
+  $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
+  const s_ = s;
+  if (s.soort === 'splitsen') { const w = () => { $('#sNO').textContent = V.N; $('#sdO').textContent = fmt(V.d, 2); const b = M.banden(V.N, V.d); $('#sfb').innerHTML = b.gap > 0 ? `Band-gap: ${fmt(b.gap, 2)} eV (in dit model).` : '<b>De banden overlappen:</b> er is geen gap meer.'; vrijBeeld(s_); }; $('#sN').oninput = e => { V.N = +e.target.value; w(); }; $('#sd').oninput = e => { V.d = +e.target.value; w(); }; w(); }
+  if (s.soort === 'band') { $('#bmat').onchange = e => { V.mat = e.target.value; $('#bfb').innerHTML = M.materiaal(V.mat).uitleg; vrijBeeld(s_); }; $('#bU').oninput = e => { V.U = +e.target.value; $('#bUO').textContent = V.U + ' V'; S.U = V.U; DIRTY = true; }; }
+  if (s.soort === 'ntc') $('#nT').oninput = e => { V.Tc = +e.target.value; $('#nTO').textContent = V.Tc + ' °C'; vrijBeeld(s_); };
+  if (s.soort === 'ldr') $('#lx').oninput = e => { V.lux = Math.round(10 ** +e.target.value - 1); $('#lxO').textContent = fmt(V.lux, 3) + ' lux'; vrijBeeld(s_); };
+  if (s.soort === 'zonnecel') { $('#zmat').onchange = e => { V.zmat = e.target.value; vrijBeeld(s_); }; $('#zl').oninput = e => { V.l = +e.target.value; $('#zlO').textContent = V.l + ' nm'; vrijBeeld(s_); }; $('#zstart').onclick = () => vrijBeeld(s_); }
+  if (s.soort === 'stapel') { const w = () => { const r = M.stapel(V.lagen.map(id => M.TANDEM.find(t => t.id === id)), M.FOTONEN_ZON), best = M.stapel(M.TANDEM.filter(t => V.lagen.includes(t.id)).sort((a, b) => b.gap - a.gap), M.FOTONEN_ZON); $('#stfb').innerHTML = `Rendement: <b>${fmt(r.rendement * 100, 3)} %</b>. Met deze drie laagjes kan het hoogstens ${fmt(best.rendement * 100, 3)} % worden.`; vrijBeeld(s_); }; [0, 1, 2].forEach(k => $('#sl' + k).onchange = e => { V.lagen[k] = e.target.value; w(); }); w(); }
+  if (s.soort === 'zonnebrand') document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { V.zb = +b.dataset.z; document.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); vrijBeeld(s_); });
+  if (s.soort === 'fotonen') { const w = () => { const b = BRONNEN[V.fl], E = M.h * M.c / (b.l * 1e-9); $('#ftab').innerHTML = `<tr><td>vermogen</td><td>${fmtE(b.P, 'W')}</td></tr><tr><td>golflengte</td><td>${b.l > 1e5 ? fmt(b.l / 1e7, 3) + ' cm' : b.l + ' nm'}</td></tr><tr><td>energie per foton</td><td>${fmtE(E, 'J')}</td></tr><tr><td>fotonen per seconde</td><td>${fmt(b.P / E, 3)}</td></tr>`; vrijBeeld(s_); }; document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { V.fl = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); w(); }); w(); }
+  if (s.soort === 'planck') { const pts = M.ledMeting().map(d => [d.f, d.U]), best = M.lijnDoorOorsprong(pts); const w = () => { S.rcEigen = V.rc; S.lijn = V.lijn; legenda(); DIRTY = true; const rc = V.rc ?? (V.lijn ? best : null); $('#prcO').textContent = V.rc == null ? '–' : fmt(V.rc * 1e15, 3); const fb = $('#pfb'); if (rc == null) { fb.className = 'fb'; fb.textContent = ''; return; } const hh = rc * M.e; fb.className = Math.abs(hh - M.h) / M.h < 0.04 ? 'fb good' : 'fb info'; fb.innerHTML = `rc = ${fmt(rc, 3)} V s → <b>h = rc · e = ${fmtE(hh, 'J s')}</b>. Binas: 6,626 × 10⁻³⁴ J s (${fmt(Math.abs(hh - M.h) / M.h * 100, 2)} % verschil).`; };
+    $('#prc').oninput = e => { V.rc = +e.target.value * 1e-15; w(); }; $('#pbeste').onclick = () => { V.lijn = !V.lijn; $('#pbeste').textContent = V.lijn ? 'Verberg de beste lijn' : 'Toon de beste lijn'; w(); };
+    $('#pleds').onclick = () => { if (S.type === 'led') { vrijBeeld(s_); $('#pleds').textContent = 'Bekijk de leds'; w(); } else { toonScene({ type: 'led' }, ['Leds', 'Hoe korter de golflengte, hoe groter de kniespanning.']); $('#pleds').textContent = 'Terug naar de grafiek'; } }; w(); }
+}
+
+/* =====================================================================
+   UITLEG: stap voor stap
+   ===================================================================== */
+const REEKSEN = [
+  { n: 'Banden ontstaan', stappen: [
+    { t: 'Eén atoom', p: 'Een elektron in een atoom zit in een energieput. Het kan alleen bepaalde energieën hebben: <b>discrete niveaus</b> (n = 1, n = 2, …).', sc: { type: 'splitsen', N: 1, d: 1.1 } },
+    { t: 'Twee atomen dichtbij', p: 'Staan twee atomen dicht bij elkaar, dan kan het elektron van het ene naar het andere putje <b>tunnelen</b>. Elk niveau splitst in twee toestanden met bijna dezelfde energie.', sc: { type: 'splitsen', N: 2, d: 0.7 } },
+    { t: 'Heel veel atomen', p: 'Bij N atomen splitst elk niveau in N toestanden. In een vaste stof is N ongeveer 10²³: de toestanden liggen zo dicht op elkaar dat het een <b>energieband</b> is. Tussen de banden zit een <b>band-gap</b>.', sc: { type: 'splitsen', N: 40, d: 0.7 } },
+    { t: 'Dichter bij elkaar', p: 'Hoe dichter de atomen, hoe breder de banden. Ze kunnen zelfs <b>overlappen</b>: dan is er geen gap meer.', sc: { type: 'splitsen', N: 40, d: 0.32 } }] },
+  { n: 'Geleider, halfgeleider, isolator', stappen: [
+    { t: 'Geleider', p: 'Bij natrium is de valentieband maar half vol. Vlak boven de bezette toestanden zijn vrije toestanden. Een kleine spanning (energie per lading) is genoeg: er loopt een stroom.', sc: { type: 'band', mat: 'Na', U: 2 } },
+    { t: 'Isolator', p: 'Bij diamant is de valentieband vol en de gap groot (5,5 eV). Er is heel veel energie nodig om een elektron naar de geleidingsband te brengen. Diamant geleidt bijna niet.', sc: { type: 'band', mat: 'C', U: 2 } },
+    { t: 'Halfgeleider', p: 'Silicium is een isolator met een <b>kleine gap</b> (1,1 eV). Door de warmte zitten er al een paar elektronen in de geleidingsband: silicium geleidt een beetje.', sc: { type: 'band', mat: 'Si', U: 2 } },
+    { t: 'Overlappende banden', p: 'Magnesium heeft twee valentie-elektronen: de band zou vol zijn. Toch geleidt het, omdat de valentieband overlapt met de volgende band.', sc: { type: 'band', mat: 'Mg', U: 2 } }] },
+  { n: 'NTC en LDR', stappen: [
+    { t: 'NTC koud', p: 'Een NTC is een halfgeleider. Bij een lage temperatuur zitten er weinig elektronen in de geleidingsband: de weerstand is groot.', sc: { type: 'ntc', T: 263 } },
+    { t: 'NTC warm', p: 'Wordt het warmer, dan krijgen meer elektronen genoeg energie om de gap over te steken. De weerstand <b>daalt</b>: negatieve temperatuurcoëfficiënt.', sc: { type: 'ntc', T: 353 } },
+    { t: 'LDR in het donker', p: 'Een LDR is ook een halfgeleider. In het donker steken er bijna geen elektronen de gap over: de weerstand is groot.', sc: { type: 'ldr', lux: 1 } },
+    { t: 'LDR in het licht', p: 'Fotonen met genoeg energie brengen elektronen naar de geleidingsband. Hoe meer licht, hoe kleiner de weerstand.', sc: { type: 'ldr', lux: 1000 } }] },
+  { n: 'Zonnecel en led', stappen: [
+    { t: 'Te weinig energie', p: 'Een foton met minder energie dan de gap wordt <b>niet geabsorbeerd</b>. Voor silicium: alles boven 1130 nm gaat erdoor.', sc: { type: 'zonnecel', l: 1250, mat: 'Si' } },
+    { t: 'Genoeg energie', p: 'Een rood foton (1,9 eV) brengt een elektron hoog in de geleidingsband. Het elektron valt naar de onderkant van de band: <b>0,8 eV wordt warmte</b>, <b>1,1 eV is bruikbaar</b>.', sc: { type: 'zonnecel', l: 650, mat: 'Si' } },
+    { t: 'Lagen stapelen', p: 'Leg laagjes met een grote gap bovenop. Die pakken de energierijke fotonen en leveren per foton meer. De rest gaat door naar de laag eronder.', sc: { type: 'stapel', lagen: ['ZnSe', 'CdTe', 'Si'] } },
+    { t: 'Zonnebrandcrème', p: 'Een stof met een gap absorbeert alles onder λ = h·c/E<sub>gap</sub>. Titaandioxide (3,3 eV) houdt uv-B tegen en laat zichtbaar licht door.', sc: { type: 'zonnebrand', i: 1 } },
+    { t: 'Een led', p: 'Een led werkt andersom: een elektron valt over de gap en zendt een foton uit. De gap bepaalt de kleur.', sc: { type: 'ledgap', gap: 1.97 } }] },
+  { n: 'Fotonen tellen en h bepalen', stappen: [
+    { t: 'Fotonen per seconde', p: 'Een foton heeft E = h·f = h·c/λ. Een lamp van P watt zendt per seconde <b>N = P/E</b> fotonen uit. Dat zijn er zoveel dat je het quantumkarakter niet merkt.', sc: { type: 'fotonen', l: 630, P: 0.12 } },
+    { t: 'Leds en kniespanning', p: 'Een led geeft pas licht boven de <b>kniespanning</b>. Dan krijgt elk elektron precies genoeg energie voor één foton: e·U<sub>k</sub> = h·f.', sc: { type: 'led' } },
+    { t: 'Planck bepalen', p: 'Zet U<sub>k</sub> uit tegen f. Je krijgt een rechte lijn door de oorsprong met <b>rc = h/e</b>. Dus h = rc · e.', sc: { type: 'planck', lijn: true } }] }
+];
+const REEKS_LU = [
+  ['Links de energieniveaus, rechts de energieputjes van de atomen.', 'Hoe meer putjes, hoe meer niveaus: samen vormen ze een band.'],
+  ['Grijs = bezet, wit = vrij. De blauwe bolletjes zijn elektronen.', 'Bewegen de bolletjes, dan loopt er een stroom.'],
+  ['Links de banden, rechts het schakelschema met de weerstand en de stroom bij 5 V.'],
+  ['De golvende lijn is het foton. Groen is de bruikbare energie, oranje de warmte.'],
+  ['Kruisjes zijn metingen, de oranje lijn de beste lijn door de oorsprong.']
+];
+let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
+function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
+function speel(soort) { stopSpelen(); if (soort === 'alles') WR = 0; gaWalk(0, false, true); SPEELT = soort; renderUitleg(); plan(); }
+function plan() {
+  clearTimeout(SPEEL);
+  SPEEL = setTimeout(() => {
+    if (!SPEELT || TAB !== 'uitleg') { SPEELT = null; return; }
+    if (PAUZE) return plan();
+    if (WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
+    else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
+    else { SPEELT = null; renderUitleg(); return; }
+    plan();
+  }, RM ? 9000 : 8500);
+}
+function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
+  if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];
+  toonScene(w.sc, [w.t, kaal(w.p).split('. ')[0] + '.']);
+  if (!alleenBeeld) renderUitleg();
+}
+function renderUitleg() {
+  const rk = REEKSEN[WR], w = rk.stappen[WI];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <section class="card uitleg"><h2>Formules</h2>
+      <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
+        <tr><td>E<sub>f</sub> = h·f = h·c/λ</td><td>energie van één foton</td></tr>
+        <tr><td>N = P/E<sub>f</sub></td><td>fotonen per seconde</td></tr>
+        <tr><td>N = Q/e = I·t/e</td><td>aantal elektronen</td></tr>
+        <tr><td>λ<sub>max</sub> = h·c/E<sub>gap</sub></td><td>grootste golflengte die nog geabsorbeerd wordt</td></tr>
+        <tr><td>e·U<sub>k</sub> = h·f</td><td>led bij de kniespanning</td></tr></tbody></table></section>
+    <section class="card"><h2>Zo pak je een opgave aan</h2><ol>
+      <li>Reken energieën om: 1 eV = 1,602 × 10⁻¹⁹ J.</li><li>Kijk naar het bandschema: zijn er vrije toestanden vlak boven de bezette?</li>
+      <li>Een foton onder de gap gaat erdoor; erboven is alleen de gap bruikbaar.</li>
+      <li>Meer warmte of licht: meer elektronen in de geleidingsband, kleinere weerstand.</li></ol></section>`;
+  $('#left').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaWalk(0); });
+  $('#wvor').onclick = () => gaWalk(WI - 1); $('#wvol').onclick = () => gaWalk(WI + 1);
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
+  $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
+  $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+}
+document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
+  if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
+
+/* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
+maat();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+</script>
+</body>
+</html>

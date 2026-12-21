@@ -19,6 +19,7 @@ export default {
     slotzin: 'Voor de groet staat een <b>afsluitende zin</b> of vraag: <i>Ik hoor graag van u.</i> of <i>Alvast bedankt voor uw hulp.</i>',
     groet: 'Na de afsluitende zin komt de <b>groet</b>: <i>Met vriendelijke groet</i>.',
     naam: 'Onder de groet zet je je <b>naam</b>. Mail je een docent, zet dan ook je <b>klas</b> erbij: <i>Noor Bos, klas 1A</i>.',
+    'mail-volgorde': 'De aanhef begroet de ontvanger. In de eerste zin staat het doel. De rest geeft details of vraagt om een reactie. De groet en naam staan onderaan.',
     formeel: 'Deze zin is <b>formeel</b>: hele woorden, geen emoji, rustige leestekens. Hij past in een mail aan een bedrijf of docent.',
     afkorting: 'Afkortingen als <i>ff</i>, <i>idd</i> en <i>thnx</i> zijn <b>te informeel</b>. Schrijf het hele woord: <i>even</i>, <i>inderdaad</i>, <i>bedankt</i>.',
     emoji: 'Een <b>emoji</b> hoort niet in een zakelijke e-mail. Zeg het in woorden.',
@@ -47,6 +48,7 @@ export default {
     ],
     letop: [
       '<b>u of jij?</b> Een volwassene die je niet kent, een bedrijf en meestal ook een docent spreek je aan met <i>u</i> en <i>uw</i>. Een klasgenoot of vriend met <i>jij</i>. Zegt iemand <i>zeg maar jij</i>, dan mag dat.',
+      'Probeer zelf: schrijf “Stuur ff de openingstijden” als één zin aan een museum. <details><summary>Vergelijk met een voorbeeld</summary><p>Kunt u mij de openingstijden sturen? De zin behoudt de vraag, gebruikt hele woorden en spreekt de lezer met <i>u</i> aan. Andere formuleringen kunnen ook passen.</p></details>',
       'Wissel niet: schrijf je <i>u</i>, gebruik dan in de hele mail <i>u</i> en <i>uw</i>.',
       'Na <i>Geachte heer</i> of <i>Geachte mevrouw</i> komt de achternaam, niet de voornaam. Je ziet ook <i>Geachte heer, mevrouw</i>: dat betekent hetzelfde als <i>Geachte heer of mevrouw</i>.',
       'Achter de aanhef zet je een komma. Daarna begin je op een nieuwe regel met een hoofdletter.',
@@ -137,6 +139,13 @@ export default {
         'Wollah ik heb het echt ingeleverd. → ___|Te informeel|jongerentaal',
         'Hoi! Is er nog plek voor een stagiair? → ___|Te informeel|groet-hoi',
         'Bedankt voor uw snelle antwoord 👍 → ___|Te informeel|emoji'
+      ] },
+    { id: 'orden-mail', vorm: 'orden', naam: 'Zet de mail in elkaar', kort: 'Orden de tekstblokken van een zakelijke mail.', vraag: 'Zet de delen van het bericht in de goede volgorde.', hint: 'Begroet de ontvanger. Vertel daarna waarom je schrijft. Bewaar de groet met je naam voor het einde.',
+      zinnen: [
+        'Geachte~heer~Jansen, Ik~wil~graag~stagelopen~in~uw~garage. Kunt~u~mij~laten~weten~of~dat~kan? Met~vriendelijke~groet,~Fenna~de~Wit||mail-volgorde',
+        'Beste~mevrouw~Yilmaz, Ik~zoek~informatie~voor~een~werkstuk~over~onze~wijk. Heeft~de~bibliotheek~boeken~over~de~geschiedenis~van~de~wijk? Met~vriendelijke~groet,~Mehdi~Salem||mail-volgorde',
+        'Geachte~heer~of~mevrouw, Ik~heb~een~rode~jas~gekregen~in~plaats~van~een~blauwe. Kunt~u~mij~vertellen~hoe~ik~de~jas~kan~ruilen? Met~vriendelijke~groet,~Mila~Bos||mail-volgorde',
+        'Beste~mevrouw~Kok, Ik~kan~morgen~niet~bij~de~les~zijn. Mag~ik~het~verslag~vrijdag~inleveren? Met~vriendelijke~groet,~Saar~Smit||mail-volgorde',
       ] }
   ]
 };

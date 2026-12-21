@@ -899,27 +899,27 @@ const rond=(x,d=3)=>Math.round(x*10**d)/10**d;
 //   omreken:[{i,naar,w}]  (welke gegevens je moet omrekenen) }
 
 const BEWEGERS=[
-  {wie:'Een fietser',naam:'Sem',voor:'hij',werk:'fietst',v:[4,7],dis:['De fiets heeft een massa van {k}.',12,18],
+  {wie:'Een fietser',naam:'Sem',voor:'hij',werk:'fietst',v:[4,7],t:[360,1800],dis:['De fiets heeft een massa van {k}.',12,18],
     vr:{s:'Bereken hoe ver Sem naar school fietst',v:'Bereken de gemiddelde snelheid van Sem op weg naar school',t:'Bereken hoe lang Sem deze keer over de rit naar school doet'},
     intro:'Sem fietst elke ochtend naar school.',sterk:[['De vorige keer deed {voor} er {k} over.','min',14,30],['Van school fietst {voor} daarna nog {k} door naar de sporthal.','km',1.5,4,0.5]]},
-  {wie:'Een wandelaar',naam:'Lotte',voor:'ze',werk:'loopt',v:[1,2],dis:['In de rugzak zit {k}.',4,9],
+  {wie:'Een wandelaar',naam:'Lotte',voor:'ze',werk:'loopt',v:[1,2],t:[240,2700],dis:['In de rugzak zit {k}.',4,9],
     vr:{s:'Bereken hoe ver Lotte loopt tijdens de wandeling',v:'Bereken de gemiddelde snelheid van Lotte tijdens de wandeling',t:'Bereken hoe lang Lotte over de wandeling doet'},
     intro:'Lotte maakt een wandeling door de duinen.',sterk:[['Na de wandeling rust {voor} {k} uit op een bankje.','min',10,25,5],['Een andere route door de duinen is {k} lang.','km',12,20]]},
-  {wie:'Een trein',naam:'De intercity',voor:'hij',werk:'rijdt',v:[25,40],dis:['De trein heeft {k} wagons.',4,9,true],
-    vr:{s:'Bereken de afstand tussen Utrecht en Amersfoort',v:'Bereken de gemiddelde snelheid van de intercity tussen Utrecht en Amersfoort',t:'Bereken hoe lang de intercity over de rit van Utrecht naar Amersfoort doet'},
-    intro:'Een intercity rijdt van Utrecht naar Amersfoort.',sterk:[['De trein is {k} lang.','m',160,260,20],['In Amersfoort staat de trein {k} stil.','min',2,6],['Op dit traject mag hij maximaal {k} rijden.','km/h',160,160]]},
-  {wie:'Een auto',naam:'De auto',voor:'hij',werk:'rijdt',v:[20,32],dis:['De auto heeft een massa van {k}.',900,1400,false,50],
+  {wie:'Een trein',naam:'De intercity',voor:'hij',werk:'rijdt',v:[25,40],t:[720,1440],dis:['De trein heeft {k} wagons.',4,9,true],
+    vr:{s:'Bereken de afstand tussen de twee stations',v:'Bereken de gemiddelde snelheid van de intercity tussen de twee stations',t:'Bereken hoe lang de intercity over de rit tussen twee stations doet'},
+    intro:'Een intercity rijdt tussen twee stations.',sterk:[['De trein is {k} lang.','m',160,260,20],['Op het eindstation staat de trein {k} stil.','min',2,6],['Op dit traject mag hij maximaal {k} rijden.','km/h',160,160]]},
+  {wie:'Een auto',naam:'De auto',voor:'hij',werk:'rijdt',v:[20,32],t:[240,2700],dis:['De auto heeft een massa van {k}.',900,1400,false,50],
     vr:{s:'Bereken hoe ver de auto over de A28 rijdt',v:'Bereken de gemiddelde snelheid van de auto op de A28',t:'Bereken hoe lang de auto over dat stuk van de A28 doet'},
     intro:'Een auto rijdt over de A28.',sterk:[['De maximumsnelheid op deze weg is {k}.','km/h',130,130],['Daarna rijdt de auto nog {k} over een provinciale weg.','km',8,20]]},
-  {wie:'Een hardloper',naam:'Daan',voor:'hij',werk:'rent',v:[3,6],dis:['Het is {k}.',12,24,false,1,'T'],
+  {wie:'Een hardloper',naam:'Daan',voor:'hij',werk:'rent',v:[2.5,4.5],t:[300,1200],dis:['Het is {k}.',12,24,false,1,'T'],
     vr:{s:'Bereken hoe ver Daan rent',v:'Bereken de gemiddelde snelheid van Daan bij het rennen',t:'Bereken hoe lang Daan deze keer over het rennen doet'},
-    intro:'Daan traint voor een hardloopwedstrijd.',sterk:[['Voor de training doet {voor} {k} aan rekoefeningen.','min',5,15,5],['Zijn record op deze afstand is {k}.','min',10,40]]},
-  {wie:'Een scooter',naam:'Mila',voor:'ze',werk:'rijdt',v:[8,12],dis:['De scooter heeft een massa van {k}.',80,110,false,5],
+    intro:'Daan traint voor een hardloopwedstrijd.',sterk:[['Voor de training doet {voor} {k} aan rekoefeningen.','min',5,15,5],['Voor een andere route is zijn beste tijd {k}.','min',10,40]]},
+  {wie:'Een scooter',naam:'Mila',voor:'ze',werk:'rijdt',v:[8,12],t:[360,1680],dis:['De scooter heeft een massa van {k}.',80,110,false,5],
     vr:{s:'Bereken hoe ver Mila naar haar werk rijdt',v:'Bereken de gemiddelde snelheid van Mila op weg naar haar werk',t:'Bereken hoe lang Mila over de rit naar haar werk doet'},
     intro:'Mila rijdt op haar scooter naar haar werk.',sterk:[['Een scooter mag hier maximaal {k} rijden.','km/h',45,45],['Haar werk ligt nog {k} verder dan haar oude school.','km',2,6]]},
-  {wie:'Een schaatser',naam:'De schaatser',voor:'hij',werk:'schaatst',v:[9,13],dis:['Het ijs is {k}.',-6,-1,false,1,'T'],
+  {wie:'Een schaatser',naam:'De schaatser',voor:'hij',werk:'schaatst',v:[9,13],t:[24,30],dis:['Het ijs is {k}.',-6,-1,false,1,'T'],
     vr:{s:'Bereken hoe ver de schaatser schaatst',v:'Bereken de gemiddelde snelheid van de schaatser op de baan',t:'Bereken hoe lang de schaatser over deze rit op de baan doet'},
-    intro:'Een schaatser rijdt een training op de 400 m-baan.',sterk:[['Na de training fietst {voor} nog {k} naar huis.','km',3,9],['Tussen twee ritten rust {voor} {k}.','min',3,8]]},
+    intro:'Een schaatser schaatst een stuk van de 400 meterbaan.',sterk:[['Na de training fietst {voor} nog {k} naar huis.','km',3,9],['Tussen twee ritten rust {voor} {k}.','min',3,8]]},
 ];
 const SNELHEID_SETS=[
   {s:'m',t:'s',v:'m/s',min:'bb'},
@@ -930,10 +930,14 @@ const SNELHEID_SETS=[
   {s:'m',t:'s',v:'km/h',min:'gt'},
   {s:'km',t:'min',v:'km/h',min:'gt'},
 ];
-function tijdIn(e,nv){
-  if(e==='s')return kies([20,30,40,45,50,60,75,80,90,100,120,150,180,200,240,300]);
-  if(e==='min')return vanaf(nv,'havo')?tussen(3,45):kies([2,3,4,5,6,8,10,12,15,20,25,30]);
-  return kies([0.5,1,1.5,2,2.5,3]);
+// Neem de duur van deze concrete rit als uitgangspunt, pas daarna de rekeneenheid.
+const TIJDSTAPPEN = {s:5,min:60,h:360};
+function duurOpties(wie,eenheid){
+  const [min,max]=wie.t, stap=TIJDSTAPPEN[eenheid];
+  const start=Math.ceil(min/stap)*stap;
+  const opties=[];
+  for(let t=start;t<=max;t+=stap)opties.push(t);
+  return opties;
 }
 // een getal dat je zo in een opgave zet (geen 7 decimalen)
 function netjes(x,e){
@@ -963,11 +967,12 @@ const hoofd=t=>t.charAt(0).toUpperCase()+t.slice(1);
 
 function genSnelheid(nv,onb){
   if(!onb&&rand()<0.25)return genGeluid(nv);
-  const sets=SNELHEID_SETS.filter(x=>vanaf(nv,x.min)),U=kies(sets),wie=kies(BEWEGERS);
+  const wie=kies(BEWEGERS);
+  const sets=SNELHEID_SETS.filter(x=>vanaf(nv,x.min)&&duurOpties(wie,x.t).length),U=kies(sets);
   onb=onb||kies(nv==='bb'?['v','v','s','t']:['v','s','t']);
   let v_si=tussen(wie.v[0]*2,wie.v[1]*2)/2;               // nette snelheid in m/s
   if(U.v==='km/h')v_si=tussen(Math.round(wie.v[0]*3.6),Math.round(wie.v[1]*3.6))/3.6; // nette km/h
-  const tW=tijdIn(U.t,nv),t_si=naarSI(tW,U.t);
+  const t_si=kies(duurOpties(wie,U.t)),tW=rond(vanSI(t_si,U.t),2);
   const sW=netjes(vanSI(v_si*t_si,U.s),U.s);
   const vW=rond(vanSI(v_si,U.v),2);
   const vals={s:{w:sW,e:U.s},t:{w:tW,e:U.t},v:{w:vW,e:U.v}};
@@ -2930,6 +2935,17 @@ export const FAMILIES=[
   {id:'condensator',titel:'Condensator',formule:'condensator',desc:'Capaciteit, lading en energie van een condensator.',gen:genCondensator},
   {id:'smelten',titel:'Smeltwarmte',formule:'smelten',desc:'Energie die nodig is om ijs te laten smelten.',gen:genSmelten},
   {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
+];
+// Presentatiegroepering: familie-IDs en generatorvolgorde veranderen niet.
+export const ONDERWERPBLOKKEN=[
+  {titel:'Beweging en overbrengingen',ids:['snelheid','versnelling','eenparig','omtrek','cirkel','impuls','impulsbehoud','tandwiel']},
+  {titel:'Krachten',ids:['zwaartekracht','kracht','moment','veer','wrijving','luchtweerstand','gravitatie','archimedes']},
+  {titel:'Arbeid, energie en vermogen',ids:['arbeid','vermogen','energie','bewegingsenergie','rendement','chemisch','arbeidHoek','veerenergie','arbeidEk','wind']},
+  {titel:'Stoffen, druk en stroming',ids:['dichtheid','druk','vloeistofdruk','boyle','debiet','gaswet']},
+  {titel:'Warmte',ids:['warmte','mengen','warmtestroom','smelten']},
+  {titel:'Elektriciteit en magnetisme',ids:['elektriciteit','lading','transformator','schakeling','draad','lorentz','coulomb','versnellen','flux','spanning','condensator']},
+  {titel:'Trillingen, golven en licht',ids:['trilling','golf','lens','massaveer','tralie','staand','doppler','slinger']},
+  {titel:'Straling en kernfysica',ids:['halvering','dosis','foton','wien','massaEnergie','stefan','kwadraat']},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
 export const beschikbaar=(fam,nv)=>{const f=FAMILIES.find(x=>x.id===fam);return !f||inBinas(f.formule,nv);};
