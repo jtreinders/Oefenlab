@@ -10363,5 +10363,25 @@
       "img/kern-deeltjesprocessen.jpg",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "osmose-dikke-pijl",
+    "publicatiedatum": null,
+    "titel": "Osmose: de dikke pijl laat zien waar het water heen gaat",
+    "omschrijving": "In de uitleg zie je nu het moment waarop het water nog stroomt. De dikke pijl wijst naar binnen in zoet water en naar buiten in zout water. Een nieuwe stap laat zien dat de pijlen na een tijdje even dik zijn.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1948
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/inhoud.js",
+      "biologie/osmose/vragen.js"
+    ]
   }
 ]
