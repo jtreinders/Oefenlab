@@ -135,8 +135,14 @@ const TEST = { auto: Q.has('auto'), god: Q.has('god'), stage: +Q.get('ronde') ||
 
 /* ---------------- opslag ---------------- */
 const OPSLAG = 'sterrenzwerm-v1';
-let save = { top: [], deluxe: true, geluid: false, muziek: false };
-try { Object.assign(save, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch (e) {}
+let save = { top: [], deluxe: true, geluid: false, muziek: true, allesStil: false };
+try {
+  const eerder = JSON.parse(localStorage.getItem(OPSLAG) || '{}');
+  Object.assign(save, eerder);
+  // Respecteer een uitgeschakelde oude Geluid-instelling. Bij een vers spel
+  // blijft SFX uit totdat de speler het inschakelt; muziek heeft een eigen voorkeur.
+  if (!Object.hasOwn(eerder, 'allesStil') && eerder.geluid === false) save.allesStil = true;
+} catch (e) {}
 const RUSTIG = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function bewaar() { try { localStorage.setItem(OPSLAG, JSON.stringify(save)); } catch (e) {} }
 const hiScore = () => Math.max(20000, ...save.top.map(t => t.s));
@@ -226,7 +232,7 @@ const Geluid = {
     const len = this.ac.sampleRate; this.ruis = this.ac.createBuffer(1, len, this.ac.sampleRate);
     const d = this.ruis.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   },
-  aan(b) { save.geluid = b; bewaar(); if (this.master) this.master.gain.value = b ? 0.28 : 0; },
+  aan(b) { save.geluid = b; save.allesStil = !b; bewaar(); if (this.master) this.master.gain.value = b ? 0.28 : 0; Muziek.sync(); },
   toon(type, f0, f1, dur, vol = 0.3, delay = 0) {
     if (!this.ac) return; const t = this.ac.currentTime + delay;
     const o = this.ac.createOscillator(), g = this.ac.createGain();
@@ -316,7 +322,7 @@ const Muziek = {
   ontgrendel(event) {
     if (!event.isTrusted) return;
     this.vrij = true;
-    if (save.muziek) Geluid.start();
+    if (save.deluxe && save.muziek && !save.allesStil && schermModus === 'spel') Geluid.start();
   },
   maakBuffer(ac) {
     const bpm = 128, tel = 60 / bpm, lengte = Math.round(ac.sampleRate * tel * 16);
@@ -349,7 +355,7 @@ const Muziek = {
   },
   sync() {
     const ac = Geluid.ac;
-    if (!this.vrij || this.verlaten || !save.muziek || document.hidden || schermModus !== 'spel' || !G || G.pauze || !ac || ac.state !== 'running') {
+    if (!this.vrij || this.verlaten || !save.deluxe || !save.muziek || save.allesStil || document.hidden || schermModus !== 'spel' || !G || G.pauze || !ac || ac.state !== 'running') {
       this.stop(); return;
     }
     if (this.bron) return;
@@ -1253,7 +1259,6 @@ function pauze(b) {
 window.addEventListener('keydown', e => {
   if (!document.getElementById('naam').hidden) { if (e.key === 'Enter') document.getElementById('naamOk').click(); return; }
   if (e.target?.id === 'muziekSpel' && (e.code === 'Space' || e.code === 'Enter')) return;
-  if (!e.repeat && schermModus === 'spel' && ['Space','ArrowLeft','ArrowRight','KeyA','KeyD','KeyP'].includes(e.code)) Muziek.ontgrendel(e);
   toets[e.code] = true;
   if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code) && schermModus === 'spel') e.preventDefault();
   if (e.code === 'KeyP' || e.code === 'Escape') pauze();
@@ -1273,7 +1278,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { wis
 
 function veldX(clientX) { const r = cv.getBoundingClientRect(); return (clientX - r.left) / r.width * W; }
 cv.addEventListener('pointerdown', e => {
-  if (schermModus === 'spel') Muziek.ontgrendel(e);
   Geluid.start();
   if (schermModus === 'einde') return eindeVerder();
   if (schermModus !== 'spel') return;
@@ -1306,12 +1310,14 @@ function zetKnoppen() {
   const m = document.getElementById('modusKnop'), g = document.getElementById('geluidKnop');
   m.textContent = save.deluxe ? 'Deluxe' : 'Klassiek'; m.title = 'Modus: ' + m.textContent;
   document.getElementById('menuTop').textContent = 'TOPSCORE ' + fmt(hiScore()); m.setAttribute('aria-pressed', save.deluxe);
-  g.textContent = save.geluid ? 'Geluid aan' : 'Geluid uit'; g.setAttribute('aria-pressed', save.geluid);
+  g.textContent = save.allesStil ? 'Geluid aanzetten' : save.geluid ? 'Alles dempen' : 'Effecten aanzetten';
+  g.removeAttribute('aria-pressed');
   const tekst = save.muziek ? 'Muziek aan' : 'Muziek uit';
   for (const id of ['muziekMenu','muziekSpel']) {
     const knop = document.getElementById(id);
     knop.setAttribute('aria-pressed', String(save.muziek));
-    knop.title = tekst;
+    knop.title = !save.deluxe ? 'Muziek is alleen beschikbaar in Deluxe' : save.allesStil ? tekst + ' (Geluid staat gedempt)' : tekst;
+    knop.setAttribute('aria-label', knop.title);
     knop.textContent = id === 'muziekMenu' ? tekst : '♪';
   }
 }
@@ -1336,7 +1342,8 @@ function lus(nu) {
   while (acc >= STEP) { update(STEP); acc -= STEP; }
   teken();
   const muziekKnop = document.getElementById('muziekSpel');
-  if (muziekKnop.hidden === (schermModus === 'spel')) muziekKnop.hidden = schermModus !== 'spel';
+  const verbergMuziek = schermModus !== 'spel' || !save.deluxe;
+  if (muziekKnop.hidden !== verbergMuziek) muziekKnop.hidden = verbergMuziek;
   Muziek.sync();
   requestAnimationFrame(lus);
 }
