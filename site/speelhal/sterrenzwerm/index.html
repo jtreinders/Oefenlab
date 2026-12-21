@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04050c">
+<title>Sterrenzwerm – Speelhal</title>
+<meta name="description" content="Schiet de zwerm uit de ruimte. Pas op voor de vangstraal van de commandanten!">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<style>
+html,body.sz{margin:0;height:100%;background:#04050c;color:#f2f4ff;overflow:hidden;
+  font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.5;
+  -webkit-user-select:none;user-select:none;touch-action:none}
+#kast{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#10132a 0,#04050c 70%)}
+#scherm{display:block;background:#000;box-shadow:0 0 0 1px #1d2246,0 0 60px rgba(60,80,255,.15)}
+.laag{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:10px;
+  text-align:center;padding:16px;box-sizing:border-box;overflow:auto}
+.laag[hidden]{display:none}
+#menu h1{font-family:"Bricolage Grotesque","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(30px,min(7vh,10.5vw),58px);
+  line-height:1;margin:0 0 4px;letter-spacing:.02em;background:linear-gradient(180deg,#fff 0,#7fe7ff 45%,#6d5bff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(110,140,255,.55))}
+#menu .ondertitel{font-family:"Share Tech Mono",monospace;color:#9fb0ff;margin:0 0 10px;font-size:15px}
+.knoppen{display:flex;flex-direction:column;gap:10px;width:min(300px,80%)}
+.knop{min-height:46px;border-radius:10px;border:2px solid #6d7cff;background:#141a3c;color:#fff;
+  font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;padding:6px 14px}
+.knop.hoofd{background:#5b4dff;border-color:#a99dff}
+.knop:hover{background:#232c66}.knop.hoofd:hover{background:#6e62ff}
+.knop:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
+a.terughal{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#b9c2e8;font-size:15px;text-underline-offset:3px;border-radius:8px}
+a.terughal:hover{color:#fff}a.terughal:focus-visible{outline:3px solid #ffe14a;outline-offset:2px}
+.rij{display:flex;gap:10px}.rij .knop{flex:1}
+.klein{font-size:14px;color:#b9c2e8;max-width:34em;margin:6px 0 0}
+#uitleg .paneel,#naam .paneel,#scores .paneel{background:rgba(10,13,32,.96);border:2px solid #3c4690;border-radius:14px;
+  padding:18px 20px;max-width:min(560px,94%);text-align:left;max-height:92%;overflow:auto}
+#uitleg h2,#naam h2,#scores h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin:0 0 8px;color:#7fe7ff}
+#uitleg p,#uitleg li{max-width:68ch;margin:0 0 8px}
+#uitleg ul{padding-left:20px;margin:0 0 8px}
+kbd{font-family:"Share Tech Mono",monospace;background:#232a55;border:1px solid #4b56a8;border-radius:5px;padding:0 6px}
+.pu{display:inline-block;min-width:22px;text-align:center;border-radius:6px;font-weight:700;color:#000;margin-right:4px}
+#naam input{font:700 22px "Share Tech Mono",monospace;padding:8px 10px;border-radius:8px;border:2px solid #6d7cff;
+  background:#0b0f26;color:#fff;width:100%;box-sizing:border-box;text-transform:uppercase}
+#naam input:focus-visible{outline:3px solid #ffe14a}
+table.top{border-collapse:collapse;font-family:"Share Tech Mono",monospace;font-size:18px;width:100%}
+table.top td{padding:3px 8px}table.top td:last-child{text-align:right}
+#pauzeknop{position:absolute;width:44px;height:44px;border-radius:9px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(0,0,0,.5);color:#fff;font:700 16px system-ui;cursor:pointer;display:none}
+#pauzeknop:focus-visible{outline:3px solid #ffe14a}
+</style>
+</head>
+<body class="sz">
+<div id="kast">
+  <canvas id="scherm" aria-label="Speelveld van Sterrenzwerm"></canvas>
+
+  <div id="menu" class="laag">
+    <h1>STERREN&shy;ZWERM</h1>
+    <p class="ondertitel">een ruimtegevecht tegen de zwerm<br><span id="menuTop" style="color:#ff6b7a"></span></p>
+    <div class="knoppen">
+      <button class="knop hoofd" id="start1">1 speler</button>
+      <button class="knop hoofd" id="start2">2 spelers (om de beurt)</button>
+      <div class="rij">
+        <button class="knop" id="modusKnop" aria-pressed="true">Deluxe</button>
+        <button class="knop" id="geluidKnop" aria-pressed="true">Geluid aan</button>
+      </div>
+      <div class="rij">
+        <button class="knop" id="uitlegKnop">Zo speel je</button>
+        <button class="knop" id="scoresKnop">Topscores</button>
+      </div>
+    </div>
+    <a class="terughal" href="../">← Terug naar de speelhal</a>
+    <p class="klein">Geïnspireerd op Galaga (Namco, 1981) en Deluxe Galaga (Edgar M. Vigdal).
+      Eigen tekeningen en code: opnieuw gemaakt door Jan Tiemen Reinders.</p>
+  </div>
+
+  <div id="uitleg" class="laag" hidden>
+    <div class="paneel" role="dialog" aria-labelledby="uitlegKop">
+      <h2 id="uitlegKop">Zo speel je</h2>
+      <p>De zwerm vliegt in golven binnen en neemt plaats in de formatie. Daarna duiken ze één voor één, of in groepjes, op je af. Schiet ze allemaal neer om naar de volgende ronde te gaan.</p>
+      <ul>
+        <li><b>Toetsenbord:</b> <kbd>←</kbd> <kbd>→</kbd> (of <kbd>A</kbd> <kbd>D</kbd>) bewegen, <kbd>spatie</kbd> schieten, <kbd>P</kbd> pauze, <kbd>M</kbd> geluid.</li>
+        <li><b>Aanraken:</b> houd je vinger op het scherm. Het schip volgt je vinger en schiet vanzelf.</li>
+        <li><b>Gamepad:</b> stick of kruisknoppen bewegen, A schieten, Start pauze.</li>
+      </ul>
+      <p><b>Commandanten</b> (paars) moet je twee keer raken. Soms zetten ze een <b>vangstraal</b> aan. Kom je erin, dan wordt je schip gevangen. Schiet daarna de commandant neer terwijl hij aanvalt: je schip komt terug en je vliegt met een <b>dubbel schip</b>. Raak je het gevangen schip zelf, dan is het weg.</p>
+      <p>Elke vierde ronde (3, 7, 11 …) is een <b>uitdagingsronde</b>. Dan schiet de zwerm niet terug. Raak je ze alle 40, dan krijg je 10.000 bonuspunten.</p>
+      <p><b>Deluxe-modus:</b> neergeschoten aanvallers laten soms een capsule vallen. Vang die op:</p>
+      <ul>
+        <li><span class="pu" style="background:#ffb13b">3</span> drievoudig schot</li>
+        <li><span class="pu" style="background:#5cf2a0">S</span> snelvuur</li>
+        <li><span class="pu" style="background:#59c7ff">O</span> schild (vangt één treffer op)</li>
+        <li><span class="pu" style="background:#ff6bd5">★</span> schokgolf: alle aanvallers en kogels in één keer weg</li>
+        <li><span class="pu" style="background:#fff">+</span> extra schip</li>
+      </ul>
+      <p>In de klassieke modus zijn er geen capsules. Je krijgt een extra schip bij 20.000 en 70.000 punten, en daarna elke 70.000.</p>
+      <p><b>Twee spelers</b> spelen om de beurt, net als in de speelhal. Als je een schip verliest, is de ander aan de beurt.</p>
+      <div class="knoppen" style="margin-top:6px"><button class="knop hoofd" id="uitlegDicht">Terug</button></div>
+    </div>
+  </div>
+
+  <div id="scores" class="laag" hidden>
+    <div class="paneel" role="dialog" aria-labelledby="scoresKop">
+      <h2 id="scoresKop">Topscores</h2>
+      <table class="top" id="scoreTabel"></table>
+      <div class="knoppen" style="margin-top:12px"><button class="knop hoofd" id="scoresDicht">Terug</button></div>
+    </div>
+  </div>
+
+  <div id="naam" class="laag" hidden>
+    <div class="paneel" role="dialog" aria-labelledby="naamKop">
+      <h2 id="naamKop">Nieuwe topscore!</h2>
+      <p id="naamTekst"></p>
+      <label for="naamInvoer">Je naam (max. 10 tekens)</label>
+      <input id="naamInvoer" maxlength="10" autocomplete="off" spellcheck="false">
+      <div class="knoppen" style="margin-top:12px"><button class="knop hoofd" id="naamOk">Opslaan</button></div>
+    </div>
+  </div>
+
+  <button id="pauzeknop" aria-label="Pauze">II</button>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   Sterrenzwerm — eigen HTML5-spel in de stijl van Galaga
+   Eigen code en eigen pixeltekeningen. Jan Tiemen Reinders, 2026.
+   ============================================================ */
+const W = 448, H = 576;            // logisch speelveld
+const STEP = 1 / 120;              // vaste tijdstap
+const cv = document.getElementById('scherm');
+const ctx = cv.getContext('2d');
+const Q = new URLSearchParams(location.search);
+const TEST = { auto: Q.has('auto'), god: Q.has('god'), stage: +Q.get('ronde') || 0 };
+
+/* ---------------- opslag ---------------- */
+const OPSLAG = 'sterrenzwerm-v1';
+let save = { top: [], deluxe: true, geluid: true };
+try { Object.assign(save, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch (e) {}
+const RUSTIG = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function bewaar() { try { localStorage.setItem(OPSLAG, JSON.stringify(save)); } catch (e) {} }
+const hiScore = () => Math.max(20000, ...save.top.map(t => t.s));
+
+/* ---------------- hulpfuncties ---------------- */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndi = (a, b) => Math.floor(rnd(a, b + 1));
+const kies = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const hoekVerschil = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+/* ---------------- sprites (eigen ontwerp) ----------------
+   Halve tekeningen worden gespiegeld: de laatste kolom is het midden. */
+const PAL = {
+  w: '#f4f6ff', W: '#b8c0d8', c: '#55e0ff', C: '#1f8fd0', b: '#3157ff', r: '#ff3d4d', R: '#a3192a',
+  o: '#ff9a24', y: '#ffe24a', g: '#3fe27a', G: '#168a47', t: '#7ff5d9', T: '#2bb3a0', p: '#b463ff',
+  P: '#6526c9', m: '#ff5fd2', k: '#1a1a2a', s: '#8a93b0', n: '#2c3470', B: '#5fa8ff', N: '#1d3f9e'
+};
+function spiegel(half) { return half.map(r => r + r.slice(0, -1).split('').reverse().join('')); }
+function maakSprite(rijen, wissel) {
+  const h = rijen.length, w = rijen[0].length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let ch = rijen[y][x]; if (ch === '.') continue;
+    if (wissel && wissel[ch]) ch = wissel[ch];
+    g.fillStyle = PAL[ch] || ch; g.fillRect(x, y, 1, 1);
+  }
+  return c;
+}
+// Speler: 'Valk' (kijkt omhoog)
+const VALK = spiegel([
+  '.......c', '......cc', '......cw', '.....sww', '.....swb', '....ssww',
+  '..o.swww', '..r.wwww', '.rrwwwrw', 'rrwwwrrw', 'rw.wwr.w', 'r..ww..w',
+  '...s...w', '...o...o', '...y..oy', '.......y']);
+// Zoemer (kleine vijand, kijkt omlaag), twee vleugelstanden
+const ZOEM_A = spiegel([
+  '..t....', '...t...', 'tt..Ggg', 'ttt.gyg', 'tttTggg', '.tTTgGg',
+  '..TTggg', '....gGg', '....ggg', '.....gg', '.....kg', '......y']);
+const ZOEM_B = spiegel([
+  '..t....', '...t...', '....Ggg', '....gyg', 'TttTggg', 'TttTgGg',
+  'TTt.ggg', 'TT..gGg', '....ggg', '.....gg', '.....kg', '......y']);
+// Wesp (middelste vijand)
+const WESP_A = spiegel([
+  '....y...', '.....y..', '......rr', '.oo..rwr', 'oooo.rrr', 'oooRrryr',
+  '.ooRrrrr', '..R.oyoo', '....ooyo', '.....Rrr', '......rr', '.......k', '.......y']);
+const WESP_B = spiegel([
+  '....y...', '.....y..', '......rr', '.....rwr', '.....rrr', 'ooooRryr',
+  'ooooRrrr', '.ooRoyoo', '..R.ooyo', '.....Rrr', '......rr', '.......k', '.......y']);
+// Commandant (grote vijand, twee treffers)
+const CMD_A = spiegel([
+  '...m....', '....m.m.', '.....mmm', '..P..Ppp', '.PP.Pppp', 'PPPPpwpp',
+  'PpPPpkpy', 'pppPpppp', '.ppPpmpp', '..PPpppp', '...Pp.pp', '...p..pp',
+  '..p...Pp', '.......m']);
+const CMD_B = spiegel([
+  '...m....', '....m.m.', '.....mmm', '.....Ppp', '....Pppp', '.PPPpwpp',
+  'PPpPpkpy', 'PppPpppp', 'pppPpmpp', 'pP.Ppppp', 'p..Pp.pp', '...p..pp',
+  '..p...Pp', '.......m']);
+const SPR = {
+  valk: maakSprite(VALK), valkVuur: maakSprite(VALK, { y: 'o', o: 'r' }),
+  gevangen: maakSprite(VALK, { w: 'r', c: 'm', s: 'R', W: 'R' }),
+  zoem: [maakSprite(ZOEM_A), maakSprite(ZOEM_B)],
+  wesp: [maakSprite(WESP_A), maakSprite(WESP_B)],
+  cmd: [maakSprite(CMD_A), maakSprite(CMD_B)],
+  cmdGeraakt: [maakSprite(CMD_A, { p: 'B', P: 'N', m: 'c' }), maakSprite(CMD_B, { p: 'B', P: 'N', m: 'c' })]
+};
+const SOORT = {
+  zoem: { spr: 'zoem', form: 50, duik: 100, kleur: ['#3fe27a', '#7ff5d9', '#ffe24a'], hp: 1 },
+  wesp: { spr: 'wesp', form: 80, duik: 160, kleur: ['#ff3d4d', '#ff9a24', '#ffe24a'], hp: 1 },
+  cmd:  { spr: 'cmd',  form: 150, duik: 400, kleur: ['#b463ff', '#ff5fd2', '#5fa8ff'], hp: 2 }
+};
+function tekenSprite(img, x, y, hoek, schaal = 2) {
+  ctx.save(); ctx.translate(x, y); if (hoek) ctx.rotate(hoek);
+  ctx.drawImage(img, -img.width * schaal / 2, -img.height * schaal / 2, img.width * schaal, img.height * schaal);
+  ctx.restore();
+}
+
+/* ---------------- geluid (WebAudio, alles zelf opgewekt) ---------------- */
+const Geluid = {
+  ac: null, master: null, ruis: null, beamOsc: null,
+  start() {
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    this.ac = new AC(); this.master = this.ac.createGain(); this.master.gain.value = save.geluid ? 0.28 : 0;
+    this.master.connect(this.ac.destination);
+    const len = this.ac.sampleRate; this.ruis = this.ac.createBuffer(1, len, this.ac.sampleRate);
+    const d = this.ruis.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  },
+  aan(b) { save.geluid = b; bewaar(); if (this.master) this.master.gain.value = b ? 0.28 : 0; },
+  toon(type, f0, f1, dur, vol = 0.3, delay = 0) {
+    if (!this.ac) return; const t = this.ac.currentTime + delay;
+    const o = this.ac.createOscillator(), g = this.ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.02);
+  },
+  ruisStoot(dur, vol = 0.4, f0 = 3000, f1 = 200, delay = 0) {
+    if (!this.ac) return; const t = this.ac.currentTime + delay;
+    const s = this.ac.createBufferSource(); s.buffer = this.ruis;
+    const fl = this.ac.createBiquadFilter(); fl.type = 'lowpass';
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = this.ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t); s.stop(t + dur + 0.02);
+  },
+  schot() { this.toon('square', 1500, 380, 0.09, 0.09); },
+  raak() { this.ruisStoot(0.18, 0.35, 5000, 400); this.toon('square', 600, 120, 0.12, 0.08); },
+  cmdRaak() { this.toon('square', 900, 1300, 0.07, 0.12); this.toon('square', 1300, 900, 0.07, 0.1, 0.07); },
+  boem() { this.ruisStoot(0.9, 0.6, 2500, 60); this.toon('sawtooth', 220, 30, 0.8, 0.15); },
+  duik() { this.toon('triangle', 1400, 500, 0.7, 0.05); },
+  capsule() { [660, 880, 1320].forEach((f, i) => this.toon('square', f, f, 0.08, 0.1, i * 0.06)); },
+  extra() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.toon('square', f, f, 0.1, 0.11, i * 0.09)); },
+  gevangen() { [880, 740, 622, 523, 440, 370].forEach((f, i) => this.toon('triangle', f, f * 0.97, 0.16, 0.14, i * 0.15)); },
+  bevrijd() { [392, 523, 659, 784, 1047].forEach((f, i) => this.toon('square', f, f, 0.12, 0.11, i * 0.08)); },
+  schok() { this.ruisStoot(1.2, 0.5, 6000, 80); this.toon('sine', 80, 30, 1.0, 0.3); },
+  // eigen openingsmelodie (geen bestaand deuntje)
+  begin() {
+    const n = [[392, 0], [523, .16], [659, .32], [587, .48], [523, .64], [659, .8], [784, .96], [698, 1.28], [659, 1.44], [587, 1.6], [784, 1.76], [1047, 2.08]];
+    n.forEach(([f, t]) => { this.toon('square', f, f, 0.15, 0.08, t); this.toon('triangle', f / 2, f / 2, 0.15, 0.1, t); });
+  },
+  perfect() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => this.toon('square', f, f, 0.14, 0.1, i * 0.1)); },
+  straal(aan) {
+    if (!this.ac) return;
+    if (aan && !this.beamOsc) {
+      const o = this.ac.createOscillator(), l = this.ac.createOscillator(), lg = this.ac.createGain(), g = this.ac.createGain();
+      o.type = 'triangle'; o.frequency.value = 420; l.frequency.value = 9; lg.gain.value = 160;
+      l.connect(lg); lg.connect(o.frequency); g.gain.value = 0.08; o.connect(g); g.connect(this.master);
+      o.start(); l.start(); this.beamOsc = { o, l, g };
+    } else if (!aan && this.beamOsc) {
+      const b = this.beamOsc; this.beamOsc = null;
+      b.g.gain.setTargetAtTime(0, this.ac.currentTime, 0.03);
+      setTimeout(() => { try { b.o.stop(); b.l.stop(); } catch (e) {} }, 200);
+    }
+  }
+};
+
+/* ---------------- paden (Catmull-Rom) ---------------- */
+function maakPad(pts) {
+  const p = [pts[0], ...pts, pts[pts.length - 1]], uit = [];
+  for (let i = 1; i < p.length - 2; i++) {
+    const [a, b, c, d] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
+    const n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / 5));
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      const f = j => 0.5 * (2 * b[j] + (-a[j] + c[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * t3);
+      uit.push([f(0), f(1)]);
+    }
+  }
+  uit.push(pts[pts.length - 1]);
+  const L = [0];
+  for (let i = 1; i < uit.length; i++) L.push(L[i - 1] + Math.hypot(uit[i][0] - uit[i - 1][0], uit[i][1] - uit[i - 1][1]));
+  return { p: uit, L, len: L[L.length - 1] };
+}
+function padPunt(pad, s, e) {     // e.pi onthoudt waar we waren (sneller)
+  let i = e.pi || 0;
+  while (i < pad.L.length - 2 && pad.L[i + 1] < s) i++;
+  e.pi = i;
+  const a = pad.p[i], b = pad.p[Math.min(i + 1, pad.p.length - 1)];
+  const seg = pad.L[i + 1] - pad.L[i] || 1, t = clamp((s - pad.L[i]) / seg, 0, 1);
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+const N = (pts, spiegelX) => pts.map(([x, y]) => [(spiegelX ? 1 - x : x) * W, y * H]);
+const BINNEN = {
+  boven: [[0.43, -0.06], [0.43, 0.12], [0.37, 0.34], [0.22, 0.55], [0.09, 0.52], [0.08, 0.40], [0.18, 0.33], [0.30, 0.36]],
+  zij:   [[-0.07, 0.88], [0.12, 0.81], [0.33, 0.71], [0.47, 0.56], [0.49, 0.42], [0.41, 0.33], [0.30, 0.37], [0.30, 0.48], [0.38, 0.51]]
+};
+const UITDAGING = {
+  A: [[0.30, -0.05], [0.30, 0.30], [0.45, 0.55], [0.66, 0.60], [0.76, 0.45], [0.63, 0.32], [0.45, 0.40], [0.40, 0.70], [0.40, 1.08]],
+  B: [[-0.06, 0.56], [0.25, 0.50], [0.50, 0.30], [0.70, 0.20], [0.86, 0.30], [0.80, 0.50], [0.55, 0.56], [0.30, 0.40], [0.16, 0.16], [0.10, -0.08]],
+  C: [[0.50, -0.05], [0.50, 0.25], [0.26, 0.45], [0.15, 0.65], [0.30, 0.80], [0.55, 0.70], [0.70, 0.45], [0.90, 0.30], [1.08, 0.30]],
+  D: [[-0.06, 0.20], [0.20, 0.25], [0.40, 0.45], [0.40, 0.65], [0.25, 0.70], [0.20, 0.55], [0.35, 0.40], [0.60, 0.30], [0.80, 0.42], [0.95, 0.70], [1.08, 0.80]]
+};
+
+/* ---------------- formatie ---------------- */
+const SLOTS = [];
+(function () {
+  const add = (rij, kol, soort) => SLOTS.push({ id: SLOTS.length, rij, kol, soort });
+  for (let k = 3; k <= 6; k++) add(0, k, 'cmd');
+  for (let r = 1; r <= 2; r++) for (let k = 1; k <= 8; k++) add(r, k, 'wesp');
+  for (let r = 3; r <= 4; r++) for (let k = 0; k <= 9; k++) add(r, k, 'zoem');
+})();
+const slotVan = (r, k) => SLOTS.find(s => s.rij === r && s.kol === k).id;
+const GOLVEN = [   // 5 golven van 8, zoals in de speelhal
+  [{ pad: 'boven', sp: false, ids: [[1, 4], [1, 5], [2, 4], [2, 5]] }, { pad: 'boven', sp: true, ids: [[3, 4], [3, 5], [4, 4], [4, 5]] }],
+  [{ pad: 'zij', sp: false, ids: [[0, 3], [1, 3], [0, 4], [2, 3], [0, 5], [1, 6], [0, 6], [2, 6]] }],
+  [{ pad: 'zij', sp: true, ids: [[1, 1], [1, 2], [2, 1], [2, 2], [1, 7], [1, 8], [2, 7], [2, 8]] }],
+  [{ pad: 'boven', sp: true, ids: [[3, 2], [3, 3], [4, 2], [4, 3], [3, 6], [3, 7], [4, 6], [4, 7]] }],
+  [{ pad: 'boven', sp: false, ids: [[3, 0], [3, 1], [4, 0], [4, 1], [3, 8], [3, 9], [4, 8], [4, 9]] }]
+].map(g => g.map(s => ({ ...s, ids: s.ids.map(([r, k]) => slotVan(r, k)) })));
+
+const F = { t: 0, zwaai: 1, adem: 0 };
+function slotPos(id) {
+  const s = SLOTS[id];
+  const ad = 1 + 0.13 * F.adem * (0.5 - 0.5 * Math.cos(F.t * 1.7));
+  const x = W / 2 + (s.kol - 4.5) * 34 * ad + Math.sin(F.t * 0.9) * 26 * F.zwaai;
+  const y = 104 + s.rij * 30 * (1 + (ad - 1) * 0.6);
+  return [x, y];
+}
+
+/* ---------------- speltoestand ---------------- */
+let G = null;          // huidig spel
+let schermModus = 'titel';  // titel | spel | einde
+const sterren = [];
+for (let i = 0; i < 110; i++) sterren.push({ x: Math.random() * W, y: Math.random() * H, v: rnd(18, 95), f: Math.random() * 6, k: kies(['#ffffff', '#7fe7ff', '#ffe24a', '#ff7bd5', '#7d8bff', '#9dffb0']) });
+
+function nieuweSpeler(nr) {
+  return { nr, score: 0, levens: 2, ronde: TEST.stage || 1, rest: null, gevangenSlot: null, dubbel: false,
+    volgendeExtra: 20000, schoten: 0, treffers: 0, uit: false, uitRes: null };
+}
+function nieuwSpel(aantal) {
+  Geluid.start();
+  G = {
+    aantal, spelers: [nieuweSpeler(1), nieuweSpeler(2)].slice(0, aantal), cur: 0, deluxe: save.deluxe,
+    vijanden: [], kogels: [], vkogels: [], deeltjes: [], teksten: [], capsules: [], gevangenen: [],
+    speler: null, ronde: null, bericht: null, wacht: 0, tijd: 0, pauze: false, einde: null
+  };
+  schermModus = 'spel';
+  verberg('menu'); document.getElementById('pauzeknop').style.display = 'block';
+  Geluid.begin();
+  startRonde(true);
+}
+const P = () => G.spelers[G.cur];
+
+function maakSchip() {
+  return { x: W / 2, y: H - 64, staat: 'leeft', t: 0, hoek: 0, vuurCd: 0, onkw: TEST.god ? 1e9 : 1.6,
+    drie: 0, snel: 0, schild: false };
+}
+
+function startRonde(metIntro) {
+  const p = P();
+  const uitdaging = p.ronde >= 3 && (p.ronde - 3) % 4 === 0;
+  G.vijanden = []; G.kogels = []; G.vkogels = []; G.capsules = []; G.gevangenen = [];
+  F.t = 0; F.zwaai = 1; F.adem = 0;
+  G.ronde = { nr: p.ronde, uitdaging, fase: 'intro', t: 0, golf: 0, golfT: 0, spawn: [], aanvalT: 2.5,
+    geraakt: 0, totaal: 0, wisselNaEinde: false, klaarT: 0 };
+  const oud = G.speler;
+  G.speler = maakSchip(); G.speler.dubbel = !!p.dubbel;
+  if (oud && oud.staat === 'leeft') { G.speler.drie = oud.drie; G.speler.snel = oud.snel; G.speler.schild = oud.schild; }
+  const naam = G.aantal > 1 ? `SPELER ${p.nr}` : '';
+  G.bericht = { tekst: uitdaging ? 'UITDAGINGSRONDE' : `RONDE ${p.ronde}`, sub: naam, t: metIntro ? 2.6 : 2.0, kleur: uitdaging ? '#ffe24a' : '#7fe7ff' };
+  G.ronde.introDuur = metIntro ? 2.6 : 2.0;
+}
+
+/* ---------------- vijanden ---------------- */
+function maakVijand(soort, slot) {
+  return { soort, slot, hp: SOORT[soort].hp, x: -100, y: -100, hoek: Math.PI / 2, staat: 'wacht', s: 0, pi: 0, pad: null,
+    snelheid: 0, vuurPunten: [], escorts: 0, gevangen: null, t: 0, flap: Math.random(), dood: false };
+}
+function zetOpPad(e, pts, snelheid, volgende) {
+  e.pad = maakPad(pts); e.s = 0; e.pi = 0; e.snelheid = snelheid; e.naPad = volgende;
+  e.x = pts[0][0]; e.y = pts[0][1];
+}
+function snelheidBinnen() { return Math.min(340, 240 + G.ronde.nr * 6); }
+function snelheidDuik() { return Math.min(330, 200 + G.ronde.nr * 8); }
+
+function planGolven() {
+  const r = G.ronde, p = P();
+  const levend = p.rest ? new Set(p.rest) : null;
+  r.spawn = [];
+  if (r.uitdaging) {
+    const ci = Math.floor((r.nr - 3) / 4);
+    const soorten = [['zoem', 'wesp', 'cmd', 'wesp', 'zoem'], ['wesp', 'cmd', 'zoem', 'zoem', 'wesp'], ['cmd', 'zoem', 'wesp', 'cmd', 'zoem']][ci % 3];
+    const plan = [[['A', false], ['A', true]], [['B', false]], [['B', true]], [['C', false], ['C', true]], [['D', false], ['D', true]]];
+    plan.forEach((golf, gi) => {
+      const perStroom = 8 / golf.length;
+      golf.forEach(([naam, sp]) => {
+        for (let i = 0; i < perStroom; i++) r.spawn.push({ t: 1.0 + gi * 3.2 + i * 0.13, soort: soorten[gi], pad: N(UITDAGING[naam], sp), uit: true });
+      });
+    });
+    r.totaal = 40;
+  } else {
+    let t = 0.6;
+    const tussen = Math.max(1.6, 2.6 - r.nr * 0.06);
+    GOLVEN.forEach(golf => {
+      let gebruikt = false;
+      golf.forEach(stroom => {
+        let i = 0;
+        stroom.ids.forEach(id => {
+          if (levend && !levend.has(id)) return;
+          r.spawn.push({ t: t + i * 0.1, soort: SLOTS[id].soort, slot: id, pad: N(BINNEN[stroom.pad], stroom.sp) });
+          i++; gebruikt = true;
+        });
+      });
+      if (gebruikt) t += tussen;
+    });
+  }
+  r.spawn.sort((a, b) => a.t - b.t);
+}
+
+function spawnUpdate(dt) {
+  const r = G.ronde; r.golfT += dt;
+  while (r.spawn.length && r.spawn[0].t <= r.golfT) {
+    const s = r.spawn.shift();
+    const e = maakVijand(s.soort, s.slot ?? null);
+    if (s.uit) { e.uitdaging = true; zetOpPad(e, s.pad, snelheidBinnen() * 0.95, 'weg'); e.staat = 'pad'; }
+    else {
+      zetOpPad(e, s.pad, snelheidBinnen(), 'naarSlot'); e.staat = 'pad';
+      // binnenkomers schieten soms
+      if (r.nr > 1 && Math.random() < Math.min(0.5, 0.08 + r.nr * 0.03)) e.vuurPunten = [rnd(0.25, 0.6)];
+      if (P().gevangenSlot === s.slot) {
+        const g = maakGevangene(e); g.x = e.x; g.y = e.y;
+      }
+    }
+    G.vijanden.push(e);
+  }
+}
+
+function maakGevangene(baas) {
+  const g = { baas, x: baas.x, y: baas.y - 30, staat: 'vast', t: 0, hoek: Math.PI };
+  baas.gevangen = g; G.gevangenen.push(g); return g;
+}
+
+function kanAanvallen() {
+  return G.vijanden.filter(e => !e.dood && ['duik', 'terug', 'straal', 'straalTerug'].includes(e.staat)).length;
+}
+
+function aanvalPlanner(dt) {
+  const r = G.ronde, sp = G.speler;
+  if (r.uitdaging) return;
+  const inForm = G.vijanden.filter(e => !e.dood && e.staat === 'form');
+  const allesBinnen = !r.spawn.length && G.vijanden.every(e => e.dood || e.staat !== 'pad' && e.staat !== 'naarSlot');
+  if (allesBinnen) { F.zwaai = Math.max(0, F.zwaai - dt * 0.5); F.adem = Math.min(1, F.adem + dt * 0.5); }
+  if (sp.staat !== 'leeft') return;
+  if (!inForm.length) return;
+  // tijdens het binnenvliegen pas aanvallen vanaf ronde 2 en alleen af en toe
+  if (r.spawn.length && r.nr < 2) return;
+  const levend = G.vijanden.filter(e => !e.dood).length;
+  const maxDuik = levend <= 6 ? levend : Math.min(7, 2 + Math.floor(r.nr / 2));
+  r.aanvalT -= dt;
+  if (r.aanvalT > 0 || kanAanvallen() >= maxDuik) return;
+  const interval = Math.max(0.55, 2.3 - r.nr * 0.11) * (levend <= 6 ? 0.45 : 1) * (r.spawn.length ? 2 : 1);
+  r.aanvalT = interval * rnd(0.7, 1.3);
+  // kies een aanvaller
+  const bazen = inForm.filter(e => e.soort === 'cmd');
+  const metSchip = bazen.find(e => e.gevangen);
+  if (bazen.length && (Math.random() < 0.28 || (metSchip && Math.random() < 0.35))) {
+    const baas = metSchip && Math.random() < 0.6 ? metSchip : kies(bazen);
+    const straalBezig = G.vijanden.some(e => e.staat === 'straal' || e.staat === 'straalDuik');
+    const magStraal = !baas.gevangen && !G.gevangenen.length && !sp.dubbel && !straalBezig && P().gevangenSlot == null && Math.random() < 0.45;
+    if (magStraal) return straalDuik(baas);
+    // met escorts (wespen naast de commandant)
+    const s = SLOTS[baas.slot];
+    const esc = inForm.filter(e => e.soort === 'wesp' && SLOTS[e.slot].rij === 1 && Math.abs(SLOTS[e.slot].kol - s.kol) <= 1).slice(0, 2);
+    duik(baas, 0);
+    esc.forEach((e, i) => duik(e, i ? 26 : -26, baas.pad));
+    baas.escorts = esc.length; baas.escortLijst = esc;
+    return;
+  }
+  const kandidaten = inForm.filter(e => e.soort !== 'cmd');
+  duik(kies(kandidaten.length ? kandidaten : inForm), 0);
+}
+
+function duik(e, dx, padVanBaas) {
+  const sp = G.speler, [x, y] = [e.x, e.y];
+  const kant = x < W / 2 ? -1 : 1;
+  let pts;
+  if (padVanBaas) {
+    pts = padVanBaas.origPts.map(([a, b], i) => [a + (i ? dx : 0) + (i === 0 ? x - padVanBaas.origPts[0][0] : 0), b + (i ? 6 : 0)]);
+    pts[0] = [x, y]; e.lusTerug = false;
+  } else {
+    const px = clamp(sp.x + rnd(-40, 40), 40, W - 40);
+    pts = [[x, y], [x + kant * 18, y - 30], [x + kant * 44, y - 18], [x + kant * 46, y + 24], [x + kant * 20, y + 70]];
+    if (e.soort === 'wesp' && Math.random() < 0.5) {   // lus en terug naar boven
+      pts.push([px, H * 0.56], [px - kant * 70, H * 0.74], [px - kant * 130, H * 0.62], [px - kant * 120, H * 0.42]);
+      e.lusTerug = true;
+    } else {
+      const zw = e.soort === 'zoem' ? 70 : 40;
+      pts.push([px + rnd(-zw, zw), H * 0.52], [px + rnd(-zw, zw), H * 0.72], [px + rnd(-zw * 1.4, zw * 1.4), H + 40]);
+      e.lusTerug = false;
+    }
+  }
+  zetOpPad(e, pts, snelheidDuik() * (e.soort === 'zoem' ? 1.08 : 1), e.lusTerug ? 'naarSlot' : 'onderUit');
+  e.pad.origPts = pts;
+  e.staat = 'duik'; e.duikWaarde = true;
+  const kans = Math.min(0.95, 0.35 + G.ronde.nr * 0.06);
+  e.vuurPunten = [];
+  if (Math.random() < kans) e.vuurPunten.push(rnd(0.32, 0.45));
+  if (Math.random() < kans * 0.6) e.vuurPunten.push(rnd(0.5, 0.62));
+  Geluid.duik();
+}
+
+function straalDuik(baas) {
+  const sp = G.speler, kant = baas.x < W / 2 ? -1 : 1;
+  const bx = clamp(sp.x + rnd(-20, 20), 60, W - 60);
+  const pts = [[baas.x, baas.y], [baas.x + kant * 18, baas.y - 30], [baas.x + kant * 44, baas.y - 16], [baas.x + kant * 40, baas.y + 30], [bx, H * 0.42], [bx, H * 0.52]];
+  zetOpPad(baas, pts, snelheidDuik() * 0.9, 'straal'); baas.pad.origPts = pts;
+  baas.staat = 'straalDuik'; baas.vuurPunten = [];
+  Geluid.duik();
+}
+
+function vijandVuur(e) {
+  const sp = G.speler; if (sp.staat !== 'leeft' || G.ronde.uitdaging) return;
+  const max = Math.min(10, 2 + Math.floor(G.ronde.nr / 2));
+  if (G.vkogels.length >= max || e.y > sp.y - 90) return;
+  const dx = sp.x + rnd(-24, 24) - e.x, dy = sp.y - e.y, d = Math.hypot(dx, dy);
+  let vx = dx / d, vy = dy / d; if (vy < 0.55) { vy = 0.55; vx = Math.sign(vx) * Math.sqrt(1 - vy * vy); }
+  const v = Math.min(330, 250 + G.ronde.nr * 5);
+  G.vkogels.push({ x: e.x, y: e.y + 12, vx: vx * v, vy: vy * v });
+}
+
+function updateVijand(e, dt) {
+  e.t += dt; e.flap += dt * (e.staat === 'form' ? 1.6 : 4);
+  const vorigX = e.x, vorigY = e.y;
+  switch (e.staat) {
+    case 'pad': case 'duik': case 'straalDuik': {
+      e.s += e.snelheid * dt;
+      const f = e.s / e.pad.len;
+      for (let i = e.vuurPunten.length - 1; i >= 0; i--) if (f >= e.vuurPunten[i]) { vijandVuur(e); e.vuurPunten.splice(i, 1); }
+      if (e.s >= e.pad.len) {
+        const [x, y] = e.pad.p[e.pad.p.length - 1]; e.x = x; e.y = y;
+        if (e.naPad === 'naarSlot') e.staat = 'naarSlot';
+        else if (e.naPad === 'onderUit') { e.staat = 'terug'; e.x = slotPos(e.slot)[0]; e.y = -30; e.duikWaarde = true; }
+        else if (e.naPad === 'weg') { e.dood = true; e.weg = true; }
+        else if (e.naPad === 'straal') { e.staat = 'straal'; e.straalT = 0; e.hoek = Math.PI / 2; Geluid.straal(true); }
+      } else [e.x, e.y] = padPunt(e.pad, e.s, e);
+      break;
+    }
+    case 'naarSlot': case 'terug': case 'straalTerug': {
+      const [tx, ty] = slotPos(e.slot), dx = tx - e.x, dy = ty - e.y, d = Math.hypot(dx, dy);
+      const v = (e.staat === 'naarSlot' ? snelheidBinnen() : snelheidDuik()) * dt;
+      if (d <= v + 0.5) { e.x = tx; e.y = ty; e.staat = 'form'; e.duikWaarde = false; e.escorts = 0; }
+      else { e.x += dx / d * v; e.y += dy / d * v; }
+      break;
+    }
+    case 'form': {
+      [e.x, e.y] = slotPos(e.slot);
+      e.hoek += hoekVerschil(e.hoek, Math.PI / 2) * Math.min(1, dt * 8);
+      break;
+    }
+    case 'straal': {
+      e.straalT += dt;
+      const sp = G.speler;
+      const lengte = straalLengte(e);
+      if (sp.staat === 'leeft' && !sp.dubbel && lengte > H - 80 - e.y && Math.abs(sp.x - e.x) < 30 && !TEST.god) vangSpeler(e);
+      if (e.straalT > 4.2 && !e.vangt) { e.staat = 'straalTerug'; Geluid.straal(false); }
+      break;
+    }
+  }
+  if (e.staat !== 'form' && e.staat !== 'straal') {
+    const dx = e.x - vorigX, dy = e.y - vorigY;
+    if (dx * dx + dy * dy > 0.01) { const doel = Math.atan2(dy, dx); e.hoek += hoekVerschil(e.hoek, doel) * Math.min(1, dt * 14); }
+  }
+}
+function straalLengte(e) {
+  const t = e.straalT || 0;
+  const max = H - 40 - e.y;
+  if (t < 0.4) return 0;
+  if (t < 1.4) return max * (t - 0.4);
+  if (t < 3.6) return max;
+  return Math.max(0, max * (1 - (t - 3.6) / 0.6));
+}
+
+function vangSpeler(baas) {
+  const sp = G.speler; baas.vangt = true;
+  sp.staat = 'gevangen'; sp.t = 0; sp.baas = baas;
+  Geluid.gevangen();
+  G.bericht = { tekst: 'SCHIP GEVANGEN', sub: '', t: 2.4, kleur: '#ff3d4d' };
+}
+
+/* ---------------- speler ---------------- */
+const toets = {};
+let aanraak = null;     // {x} in speelveld-coördinaten
+let padVuur = false, padX = 0;
+
+function spelerUpdate(dt) {
+  const sp = G.speler, p = P();
+  sp.t += dt; sp.vuurCd -= dt; sp.onkw -= dt;
+  if (sp.drie > 0) sp.drie -= dt; if (sp.snel > 0) sp.snel -= dt;
+  if (sp.staat === 'leeft') {
+    let richting = 0, vuur = false;
+    if (toets.ArrowLeft || toets.KeyA) richting -= 1;
+    if (toets.ArrowRight || toets.KeyD) richting += 1;
+    if (Math.abs(padX) > 0.25) richting += padX;
+    vuur = toets.Space || toets.KeyZ || toets.ControlLeft || padVuur;
+    const snelheid = 230;
+    if (aanraak) {
+      const dx = aanraak.x - sp.x; sp.x += clamp(dx, -snelheid * 1.3 * dt, snelheid * 1.3 * dt); vuur = true;
+    } else sp.x += clamp(richting, -1, 1) * snelheid * dt;
+    if (TEST.auto) { const a = autoPiloot(); sp.x += clamp(a - sp.x, -snelheid * dt, snelheid * dt); vuur = true; }
+    const rand = sp.dubbel ? 34 : 18;
+    sp.x = clamp(sp.x, rand, W - rand);
+    if (vuur && sp.vuurCd <= 0) schiet();
+  } else if (sp.staat === 'gevangen') {
+    const b = sp.baas;
+    if (b.dood) { // commandant neergeschoten tijdens het vangen: schip valt terug
+      sp.staat = 'leeft'; sp.hoek = 0; sp.y = H - 64; Geluid.straal(false); return;
+    }
+    const tx = b.x, ty = b.y + 34, dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy), v = 70 * dt;
+    sp.hoek += dt * 9;
+    if (d < v + 1) {
+      // vast aan de commandant
+      maakGevangene(b);
+      b.vangt = false; b.staat = 'straalTerug'; b.straalT = 99; Geluid.straal(false);
+      sp.staat = 'weg'; sp.t = 0;
+      p.gevangenSlot = b.slot;
+      verliesSchip(false);
+    } else { sp.x += dx / d * v; sp.y += dy / d * v; }
+  } else if (sp.staat === 'ontploft') {
+    if (sp.t > 1.4) { sp.staat = 'weg'; sp.t = 0; verliesSchip(true); }
+  }
+}
+
+function schiet() {
+  const sp = G.speler, p = P();
+  const perSalvo = (sp.dubbel ? 2 : 1) * (sp.drie > 0 ? 3 : 1);
+  const limiet = (sp.snel > 0 ? 4 : 2) * perSalvo;
+  if (G.kogels.length + perSalvo > limiet) return;
+  sp.vuurCd = sp.snel > 0 ? 0.1 : 0.17;
+  const lopen = sp.dubbel ? [sp.x - 15, sp.x + 15] : [sp.x];
+  lopen.forEach(lx => {
+    const hoeken = sp.drie > 0 ? [-0.2, 0, 0.2] : [0];
+    hoeken.forEach(h => G.kogels.push({ x: lx, y: sp.y - 16, vx: Math.sin(h) * 640, vy: -Math.cos(h) * 640 }));
+  });
+  p.schoten++;
+  Geluid.schot();
+}
+
+function spelerGeraakt(welke) {
+  const sp = G.speler;
+  if (sp.onkw > 0 || sp.staat !== 'leeft') return false;
+  if (sp.schild) { sp.schild = false; sp.onkw = 0.8; Geluid.cmdRaak(); ontploffing(sp.x, sp.y, ['#59c7ff', '#ffffff'], 14); return true; }
+  if (sp.dubbel) {
+    sp.dubbel = false; P().dubbel = false;
+    const ox = welke < 0 ? sp.x - 15 : sp.x + 15;
+    ontploffing(ox, sp.y, ['#ffffff', '#ff3d4d', '#ffe24a'], 30);
+    sp.x = welke < 0 ? sp.x + 15 : sp.x - 15; sp.onkw = 1.0;
+    Geluid.boem(); return true;
+  }
+  sp.staat = 'ontploft'; sp.t = 0;
+  ontploffing(sp.x, sp.y, ['#ffffff', '#ff3d4d', '#ffe24a', '#55e0ff'], 50, true);
+  Geluid.boem(); Geluid.straal(false);
+  return true;
+}
+function spelerRaakpunten() {
+  const sp = G.speler;
+  return sp.dubbel ? [[sp.x - 15, -1], [sp.x + 15, 1]] : [[sp.x, 0]];
+}
+
+function verliesSchip(ontploft) {
+  const p = P();
+  p.dubbel = false;
+  if (G.ronde.uitdaging) G.ronde.wisselNaEinde = G.aantal > 1;
+  if (p.levens > 0) { p.levens--; G.wacht = 'opnieuw'; }
+  else { p.uit = true; G.wacht = 'opnieuw'; }
+}
+
+/* wanneer mag de volgende speler/het volgende schip komen? */
+function wachtUpdate(dt) {
+  if (G.wacht !== 'opnieuw') return;
+  const bezig = G.vijanden.some(e => !e.dood && !['form', 'pad', 'naarSlot'].includes(e.staat)) ||
+    G.gevangenen.some(g => g.staat !== 'vast') || G.deeltjes.length > 40;
+  G.wachtT = (G.wachtT || 0) + dt;
+  if (bezig && G.wachtT < 9) return;
+  if (G.wachtT < 1.6) return;
+  G.wacht = 0; G.wachtT = 0;
+  const p = P();
+  const ander = G.aantal > 1 ? G.spelers[1 - G.cur] : null;
+  const wissel = ander && !ander.uit && !G.ronde.uitdaging;
+  if (p.uit && (!ander || ander.uit)) return eindeSpel();
+  if (p.uit) G.bericht = { tekst: 'GAME OVER', sub: `SPELER ${p.nr}`, t: 2.4, kleur: '#ff3d4d' };
+  if (wissel || p.uit) {
+    bewaarRest(p);
+    G.cur = 1 - G.cur;
+    const nu = P();
+    if (G.bericht && G.bericht.tekst === 'GAME OVER') { G.uitgesteldeStart = 2.4; }
+    else startRonde(false);
+    void nu;
+  } else if (G.ronde.uitdaging) {
+    G.speler = maakSchip(); G.bericht = { tekst: 'KLAAR?', sub: '', t: 1.0, kleur: '#7fe7ff' };
+  } else {
+    G.speler = maakSchip(); G.speler.dubbel = false;
+    G.bericht = { tekst: 'KLAAR?', sub: G.aantal > 1 ? `SPELER ${p.nr}` : '', t: 1.2, kleur: '#7fe7ff' };
+  }
+}
+function bewaarRest(p) {
+  if (G.ronde.uitdaging) { p.rest = null; return; }
+  const levend = G.vijanden.filter(e => !e.dood && e.slot != null);
+  p.rest = levend.map(e => e.slot).concat(G.ronde.spawn.filter(s => s.slot != null).map(s => s.slot));
+  const baasMet = levend.find(e => e.gevangen);
+  p.gevangenSlot = baasMet ? baasMet.slot : (G.ronde.spawn.some(s => s.slot === p.gevangenSlot) ? p.gevangenSlot : null);
+  if (!p.rest.length) { p.rest = null; p.ronde++; }
+}
+
+/* ---------------- autopiloot (alleen voor testen: ?auto) ---------------- */
+function autoPiloot() {
+  const sp = G.speler;
+  let doel = sp.x;
+  const gevaar = G.vkogels.filter(k => k.y < sp.y && k.y > sp.y - 170 && Math.abs(k.x + k.vx * (sp.y - k.y) / k.vy - sp.x) < 26)
+    .concat(G.vijanden.filter(e => !e.dood && e.staat !== 'form' && e.y > sp.y - 140 && Math.abs(e.x - sp.x) < 36));
+  if (gevaar.length) { const g = gevaar[0]; doel = sp.x + (g.x < sp.x ? 90 : -90); if (doel < 30 || doel > W - 30) doel = sp.x + (g.x < sp.x ? -90 : 90); return doel; }
+  const straal = G.vijanden.find(e => e.staat === 'straal');
+  const doelen = G.vijanden.filter(e => !e.dood && e !== straal);
+  if (doelen.length) { doelen.sort((a, b) => (b.y - a.y)); doel = doelen[0].x; }
+  if (straal && Math.abs(doel - straal.x) < 50) doel = straal.x + (sp.x < straal.x ? -70 : 70);
+  return doel;
+}
+
+/* ---------------- botsingen en punten ---------------- */
+function punten(n, x, y, toon) {
+  const p = P(); p.score += n;
+  if (toon) G.teksten.push({ x, y, t: 0, tekst: String(n), kleur: '#55e0ff' });
+  while (p.score >= p.volgendeExtra) {
+    p.levens++; Geluid.extra();
+    G.teksten.push({ x: W / 2, y: H / 2 + 40, t: 0, tekst: 'EXTRA SCHIP!', kleur: '#ffe24a', groot: true });
+    p.volgendeExtra = p.volgendeExtra === 20000 ? 70000 : p.volgendeExtra + 70000;
+  }
+}
+
+function vijandGeraakt(e) {
+  const p = P(), def = SOORT[e.soort];
+  e.hp--;
+  if (e.hp > 0) { Geluid.cmdRaak(); ontploffing(e.x, e.y, ['#5fa8ff', '#ffffff'], 6); return; }
+  e.dood = true; p.treffers++;
+  if (e.staat === 'straal' || e.staat === 'straalDuik') { Geluid.straal(false); }
+  Geluid.raak();
+  ontploffing(e.x, e.y, def.kleur, e.soort === 'cmd' ? 34 : 22);
+  if (e.uitdaging) { G.ronde.geraakt++; punten(100, e.x, e.y, false); return; }
+  let waarde = e.staat === 'form' ? def.form : def.duik;
+  if (e.soort === 'cmd' && e.staat !== 'form') {
+    const neer = (e.escortLijst || []).filter(x => x.dood).length;
+    waarde = [400, 800, 1600][Math.min(2, (e.escorts || 0) ? neer : 0)];
+  }
+  punten(waarde, e.x, e.y, waarde >= 400);
+  // gevangen schip
+  if (e.gevangen) {
+    const g = e.gevangen; e.gevangen = null;
+    if (e.staat !== 'form' && G.speler.staat === 'leeft' && !G.speler.dubbel) { g.staat = 'bevrijd'; g.t = 0; P().gevangenSlot = null; G.bericht = { tekst: 'SCHIP BEVRIJD!', sub: '', t: 2, kleur: '#3fe27a' }; Geluid.bevrijd(); }
+    else { g.staat = 'vlucht'; g.t = 0; P().gevangenSlot = null; }
+  }
+  // capsule (deluxe)
+  if (G.deluxe && e.staat !== 'form') {
+    const kans = e.soort === 'cmd' ? 0.35 : 0.09;
+    if (Math.random() < kans) maakCapsule(e.x, e.y);
+  }
+}
+
+const CAPS = [
+  { t: '3', k: '#ffb13b', w: 30 }, { t: 'S', k: '#5cf2a0', w: 30 }, { t: 'O', k: '#59c7ff', w: 22 },
+  { t: '★', k: '#ff6bd5', w: 12 }, { t: '+', k: '#ffffff', w: 6 }
+];
+function maakCapsule(x, y) {
+  let r = Math.random() * CAPS.reduce((a, c) => a + c.w, 0), c = CAPS[0];
+  for (const k of CAPS) { if ((r -= k.w) < 0) { c = k; break; } }
+  G.capsules.push({ x, y, soort: c, t: 0 });
+}
+function pakCapsule(c) {
+  const sp = G.speler; Geluid.capsule();
+  let naam = '';
+  switch (c.soort.t) {
+    case '3': sp.drie = 15; naam = 'DRIEVOUDIG SCHOT'; break;
+    case 'S': sp.snel = 15; naam = 'SNELVUUR'; break;
+    case 'O': sp.schild = true; naam = 'SCHILD'; break;
+    case '+': P().levens++; naam = 'EXTRA SCHIP'; Geluid.extra(); break;
+    case '★':
+      naam = 'SCHOKGOLF'; Geluid.schok(); G.flits = 0.35;
+      G.vkogels = [];
+      G.vijanden.filter(e => !e.dood && e.staat !== 'form').forEach(e => { e.hp = 1; vijandGeraakt(e); });
+      break;
+  }
+  G.teksten.push({ x: sp.x, y: sp.y - 40, t: 0, tekst: naam, kleur: c.soort.k });
+}
+
+function botsingen() {
+  const sp = G.speler;
+  // spelerkogels
+  for (let i = G.kogels.length - 1; i >= 0; i--) {
+    const k = G.kogels[i]; let raak = false;
+    for (const e of G.vijanden) {
+      if (e.dood || e.staat === 'wacht') continue;
+      const r = e.soort === 'cmd' ? 15 : 13;
+      if (Math.abs(k.x - e.x) < r && Math.abs(k.y - e.y) < r) { vijandGeraakt(e); raak = true; break; }
+    }
+    if (!raak) for (const g of G.gevangenen) {
+      if (g.staat !== 'vast' && g.staat !== 'volg') continue;
+      if (Math.abs(k.x - g.x) < 12 && Math.abs(k.y - g.y) < 13) {
+        raak = true; ontploffing(g.x, g.y, ['#ff3d4d', '#ffffff'], 26); Geluid.boem();
+        if (g.baas) g.baas.gevangen = null; g.staat = 'stuk'; P().gevangenSlot = null;
+        G.teksten.push({ x: g.x, y: g.y, t: 0, tekst: 'OEPS!', kleur: '#ff3d4d' });
+        break;
+      }
+    }
+    if (raak) G.kogels.splice(i, 1);
+  }
+  G.gevangenen = G.gevangenen.filter(g => g.staat !== 'stuk' && g.staat !== 'klaar');
+  if (sp.staat !== 'leeft') return;
+  const punten_ = spelerRaakpunten();
+  // vijandkogels
+  for (let i = G.vkogels.length - 1; i >= 0; i--) {
+    const k = G.vkogels[i];
+    for (const [px, kant] of punten_) {
+      if (Math.abs(k.x - px) < 10 && Math.abs(k.y - sp.y) < 12) { if (spelerGeraakt(kant)) { G.vkogels.splice(i, 1); } break; }
+    }
+    if (sp.staat !== 'leeft') return;
+  }
+  // vijanden tegen speler
+  for (const e of G.vijanden) {
+    if (e.dood || e.staat === 'form' || e.staat === 'wacht') continue;
+    for (const [px, kant] of spelerRaakpunten()) {
+      if (Math.abs(e.x - px) < 20 && Math.abs(e.y - sp.y) < 20) {
+        if (sp.onkw > 0) break;
+        e.hp = 1; vijandGeraakt(e); spelerGeraakt(kant); break;
+      }
+    }
+    if (sp.staat !== 'leeft') return;
+  }
+  // capsules
+  for (let i = G.capsules.length - 1; i >= 0; i--) {
+    const c = G.capsules[i];
+    if (spelerRaakpunten().some(([px]) => Math.abs(c.x - px) < 22 && Math.abs(c.y - sp.y) < 20)) { pakCapsule(c); G.capsules.splice(i, 1); }
+  }
+}
+
+function gevangenenUpdate(dt) {
+  const sp = G.speler;
+  for (const g of G.gevangenen) {
+    g.t += dt;
+    if (g.staat === 'vast' && g.baas) {
+      const b = g.baas;
+      if (b.dood) { g.staat = 'vlucht'; continue; }
+      if (b.staat === 'form') { g.x = b.x; g.y = b.y - 30; g.hoek = Math.PI; }
+      else {
+        const h = b.hoek - Math.PI / 2;     // achter de commandant aan
+        const tx = b.x - Math.cos(b.hoek) * 30, ty = b.y - Math.sin(b.hoek) * 30;
+        g.x += (tx - g.x) * Math.min(1, dt * 12); g.y += (ty - g.y) * Math.min(1, dt * 12); g.hoek = h + Math.PI;
+      }
+    } else if (g.staat === 'bevrijd') {
+      g.hoek += dt * 12;
+      if (sp.staat !== 'leeft') { g.staat = 'vlucht'; continue; }
+      const tx = sp.x + (sp.x > W / 2 ? -30 : 30), ty = sp.y, dx = tx - g.x, dy = ty - g.y, d = Math.hypot(dx, dy), v = 220 * dt;
+      if (g.t > 0.8 && d < v + 1) {
+        g.staat = 'klaar'; sp.dubbel = true; P().dubbel = true; sp.x = (sp.x + tx) / 2; Geluid.extra();
+      } else if (g.t > 0.8) { g.x += dx / d * v; g.y += dy / d * v; }
+    } else if (g.staat === 'vlucht') {
+      g.y -= 240 * dt; g.hoek = 0; if (g.y < -40) g.staat = 'klaar';
+    }
+  }
+}
+
+/* ---------------- effecten ---------------- */
+function ontploffing(x, y, kleuren, n, groot) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = rnd(40, groot ? 260 : 190);
+    G.deeltjes.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, max: rnd(0.35, groot ? 1.2 : 0.7), k: kies(kleuren), s: rnd(2, groot ? 5 : 4) });
+  }
+  G.deeltjes.push({ ring: true, x, y, t: 0, max: groot ? 0.6 : 0.35, k: kleuren[0], r: groot ? 60 : 26 });
+}
+
+/* ---------------- ronde-verloop ---------------- */
+function rondeUpdate(dt) {
+  const r = G.ronde; r.t += dt; F.t += dt;
+  if (G.uitgesteldeStart) { G.uitgesteldeStart -= dt; if (G.uitgesteldeStart <= 0) { G.uitgesteldeStart = 0; startRonde(false); } return; }
+  if (r.fase === 'intro') {
+    if (r.t >= r.introDuur) { r.fase = 'spel'; planGolven(); }
+    return;
+  }
+  if (r.fase === 'spel') {
+    spawnUpdate(dt);
+    aanvalPlanner(dt);
+    const levend = G.vijanden.some(e => !e.dood);
+    if (!levend && !r.spawn.length && !G.gevangenen.length && G.speler.staat !== 'ontploft' && G.speler.staat !== 'gevangen') {
+      r.fase = 'klaar'; r.klaarT = 0;
+      if (r.uitdaging) {
+        const perfect = r.geraakt === r.totaal;
+        if (perfect) { punten(10000, 0, 0, false); Geluid.perfect(); }
+        G.bericht = { tekst: perfect ? 'PERFECT!' : 'UITDAGING VOORBIJ', sub: `GERAAKT ${r.geraakt} VAN ${r.totaal}` + (perfect ? '  ·  BONUS 10.000' : ''), t: 3.4, kleur: perfect ? '#ffe24a' : '#7fe7ff' };
+      }
+    }
+  }
+  if (r.fase === 'klaar') {
+    r.klaarT += dt;
+    if (r.klaarT > (r.uitdaging ? 3.6 : 1.8) && !G.wacht) {
+      const p = P(); p.ronde++; p.rest = null;
+      if (G.speler.staat === 'leeft') p.dubbel = G.speler.dubbel;
+      const ander = G.aantal > 1 ? G.spelers[1 - G.cur] : null;
+      if (r.wisselNaEinde && ander && !ander.uit) { G.cur = 1 - G.cur; }
+      startRonde(false);
+    }
+  }
+}
+
+function eindeSpel() {
+  schermModus = 'einde'; Geluid.straal(false);
+  G.vijanden = []; G.gevangenen = []; G.kogels = []; G.vkogels = []; G.capsules = []; G.bericht = null;
+  G.einde = { t: 0, stap: 0 };
+  document.getElementById('pauzeknop').style.display = 'none';
+}
+
+/* ---------------- hoofdupdate ---------------- */
+function update(dt) {
+  for (const s of sterren) { s.y += s.v * dt * (G && G.speler && G.speler.staat === 'gevangen' ? -0.6 : 1); s.f += dt * 3; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } if (s.y < 0) s.y = H; }
+  if (schermModus === 'einde') { G.einde.t += dt; deeltjesUpdate(dt); return; }
+  if (schermModus !== 'spel' || G.pauze) return;
+  G.tijd += dt;
+  if (G.bericht) { G.bericht.t -= dt; if (G.bericht.t <= 0) G.bericht = null; }
+  if (G.flits) G.flits = Math.max(0, G.flits - dt);
+  rondeUpdate(dt);
+  if (!G.ronde) return;
+  if (G.speler) spelerUpdate(dt);
+  for (const e of G.vijanden) if (!e.dood) updateVijand(e, dt);
+  G.vijanden = G.vijanden.filter(e => !e.dood);
+  gevangenenUpdate(dt);
+  for (const k of G.kogels) { k.x += k.vx * dt; k.y += k.vy * dt; }
+  G.kogels = G.kogels.filter(k => k.y > -20 && k.x > -20 && k.x < W + 20);
+  for (const k of G.vkogels) { k.x += k.vx * dt; k.y += k.vy * dt; }
+  G.vkogels = G.vkogels.filter(k => k.y < H + 20 && k.x > -20 && k.x < W + 20);
+  for (const c of G.capsules) { c.y += 95 * dt; c.t += dt; }
+  G.capsules = G.capsules.filter(c => c.y < H + 20);
+  botsingen();
+  deeltjesUpdate(dt);
+  wachtUpdate(dt);
+  if (!G.vijanden.some(e => e.staat === 'straal')) Geluid.straal(false);
+}
+function deeltjesUpdate(dt) {
+  for (const d of G.deeltjes) { d.t += dt; if (!d.ring) { d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= 0.985; d.vy *= 0.985; } }
+  G.deeltjes = G.deeltjes.filter(d => d.t < d.max);
+  for (const t of G.teksten) { t.t += dt; t.y -= 18 * dt; }
+  G.teksten = G.teksten.filter(t => t.t < 1.4);
+}
+
+/* ---------------- tekenen ---------------- */
+const FONT = '"Share Tech Mono", ui-monospace, monospace';
+function tekst(t, x, y, kleur, grootte = 16, uitlijn = 'center') {
+  ctx.font = `${grootte}px ${FONT}`; ctx.textAlign = uitlijn; ctx.textBaseline = 'middle';
+  ctx.fillStyle = kleur; ctx.fillText(t, x, y);
+}
+function tekenSterren() {
+  for (const s of sterren) {
+    const a = 0.35 + 0.65 * Math.abs(Math.sin(s.f));
+    ctx.globalAlpha = a; ctx.fillStyle = s.k; ctx.fillRect(Math.round(s.x), Math.round(s.y), s.v > 70 ? 2 : 1.5, s.v > 70 ? 2 : 1.5);
+  }
+  ctx.globalAlpha = 1;
+}
+function tekenSchip(x, y, hoek, img) {
+  tekenSprite(img || (Math.floor(performance.now() / 70) % 2 ? SPR.valk : SPR.valkVuur), x, y, hoek);
+}
+function tekenStraal(e) {
+  const l = straalLengte(e); if (l <= 0) return;
+  const top = e.y + 16, bw = 8, onder = 40;
+  const t = performance.now() / 1000;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(e.x - bw, top); ctx.lineTo(e.x + bw, top);
+  ctx.lineTo(e.x + onder, top + l); ctx.lineTo(e.x - onder, top + l); ctx.closePath(); ctx.clip();
+  for (let yy = 0; yy < l + 16; yy += 8) {
+    const y = top + ((yy + t * 120) % (l + 16));
+    ctx.fillStyle = (Math.floor((yy + t * 120) / 8) % 2) ? 'rgba(85,224,255,.55)' : 'rgba(255,95,210,.5)';
+    ctx.fillRect(e.x - onder, y, onder * 2, 4);
+  }
+  ctx.restore();
+}
+function tekenHUD() {
+  const p0 = G.spelers[0], p1 = G.spelers[1];
+  const knipper = Math.floor(G.tijd * 3) % 2 === 0;
+  tekst('1UP', 60, 14, G.cur === 0 && knipper ? '#ff3d4d' : (G.cur === 0 ? '#ff3d4d' : '#666'), 15);
+  tekst(fmt(p0.score), 60, 32, '#fff', 17);
+  tekst('TOPSCORE', W / 2, 14, '#ff3d4d', 15);
+  tekst(fmt(Math.max(hiScore(), ...G.spelers.map(s => s.score))), W / 2, 32, '#fff', 17);
+  if (p1) { tekst('2UP', W - 60, 14, G.cur === 1 ? '#ff3d4d' : '#666', 15); tekst(fmt(p1.score), W - 60, 32, '#fff', 17); }
+  // reserveschepen
+  const p = P();
+  for (let i = 0; i < Math.min(p.levens, 8); i++) tekenSprite(SPR.valk, 58 + i * 22, H - 14, 0, 1.15);
+  // rondevlaggetjes
+  let n = p.ronde, x = W - 58;
+  const vl = [[50, '#ffe24a', 20], [30, '#ff5fd2', 19], [20, '#3fe27a', 18], [10, '#ff3d4d', 17], [5, '#55e0ff', 15], [1, '#f4f6ff', 12]];
+  for (const [w, k, h] of vl) {
+    while (n >= w && x > W / 2 + 40) {
+      ctx.fillStyle = '#b8c0d8'; ctx.fillRect(x - 1, H - 4 - h * 1.5, 2, h * 1.5);
+      ctx.fillStyle = k; ctx.beginPath(); ctx.moveTo(x - 1, H - 4 - h * 1.5); ctx.lineTo(x - 1 - h * 0.9, H - 4 - h * 1.15); ctx.lineTo(x - 1, H - 4 - h * 0.8); ctx.fill();
+      n -= w; x -= h * 0.9 + 4;
+    }
+  }
+  // actieve power-ups
+  const sp = G.speler; let px = W / 2 - 40;
+  const balk = (lab, k, frac) => { ctx.fillStyle = k; ctx.fillRect(px, H - 20, 26 * frac, 4); tekst(lab, px + 13, H - 30, k, 13); px += 34; };
+  if (sp) { if (sp.drie > 0) balk('3', '#ffb13b', sp.drie / 15); if (sp.snel > 0) balk('S', '#5cf2a0', sp.snel / 15); if (sp.schild) balk('O', '#59c7ff', 1); }
+}
+function teken() {
+  // schalen naar het scherm
+  const k = document.getElementById('kast').getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const cssB = Math.floor(Math.min(k.width, k.height * W / H)), cssH = Math.floor(cssB * H / W);
+  if (cv.width !== Math.round(cssB * dpr) || cv.height !== Math.round(cssH * dpr)) {
+    cv.width = Math.round(cssB * dpr); cv.height = Math.round(cssH * dpr);
+    cv.style.width = cssB + 'px'; cv.style.height = cssH + 'px';
+    plaatsLagen(cssB, cssH);
+  }
+  const sc = cv.width / W;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0); ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  tekenSterren();
+  if (schermModus === 'titel') return tekenTitel();
+  if (!G) return;
+  // vijanden
+  for (const e of G.vijanden) if (e.staat === 'straal') tekenStraal(e);
+  for (const g of G.gevangenen) tekenSchip(g.x, g.y, g.hoek, SPR.gevangen);
+  for (const e of G.vijanden) {
+    if (e.staat === 'wacht') continue;
+    const def = SOORT[e.soort];
+    let set = SPR[def.spr]; if (e.soort === 'cmd' && e.hp === 1) set = SPR.cmdGeraakt;
+    tekenSprite(set[Math.floor(e.flap) % 2], e.x, e.y, e.hoek - Math.PI / 2);
+  }
+  // speler
+  const sp = G.speler;
+  if (sp && (sp.staat === 'leeft' || sp.staat === 'gevangen')) {
+    const knipper = sp.onkw > 0 && sp.onkw < 100 && Math.floor(sp.onkw * 10) % 2 === 0;
+    if (!knipper) {
+      if (sp.staat === 'gevangen') tekenSchip(sp.x, sp.y, sp.hoek, SPR.gevangen);
+      else if (sp.dubbel) { tekenSchip(sp.x - 15, sp.y, 0); tekenSchip(sp.x + 15, sp.y, 0); }
+      else tekenSchip(sp.x, sp.y, 0);
+    }
+    if (sp.schild && sp.staat === 'leeft') {
+      ctx.strokeStyle = `rgba(89,199,255,${0.5 + 0.3 * Math.sin(G.tijd * 8)})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sp.x, sp.y, sp.dubbel ? 40 : 24, 24, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // kogels
+  ctx.fillStyle = '#ffffff';
+  for (const k of G.kogels) { ctx.fillStyle = '#ffe24a'; ctx.fillRect(k.x - 1.5, k.y - 7, 3, 4); ctx.fillStyle = '#ffffff'; ctx.fillRect(k.x - 1, k.y - 3, 2, 9); }
+  for (const k of G.vkogels) {
+    ctx.fillStyle = '#ff9a24'; ctx.beginPath(); ctx.moveTo(k.x, k.y - 6); ctx.lineTo(k.x + 3, k.y); ctx.lineTo(k.x, k.y + 6); ctx.lineTo(k.x - 3, k.y); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillRect(k.x - 1, k.y - 2, 2, 4);
+  }
+  // capsules
+  for (const c of G.capsules) {
+    const z = 1 + 0.1 * Math.sin(c.t * 10);
+    ctx.fillStyle = c.soort.k; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(c.x - 11 * z, c.y - 9 * z, 22 * z, 18 * z, 6) : ctx.rect(c.x - 11, c.y - 9, 22, 18); ctx.fill(); ctx.stroke();
+    tekst(c.soort.t, c.x, c.y + 1, '#000', 15);
+  }
+  // deeltjes
+  for (const d of G.deeltjes) {
+    const a = 1 - d.t / d.max; ctx.globalAlpha = Math.max(0, a);
+    if (d.ring) { ctx.strokeStyle = d.k; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (d.t / d.max), 0, Math.PI * 2); ctx.stroke(); }
+    else { ctx.fillStyle = d.k; ctx.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s); }
+  }
+  ctx.globalAlpha = 1;
+  for (const t of G.teksten) { ctx.globalAlpha = Math.min(1, 2 * (1.4 - t.t)); tekst(t.tekst, t.x, t.y, t.kleur, t.groot ? 22 : 14); }
+  ctx.globalAlpha = 1;
+  if (G.flits && !RUSTIG) { ctx.fillStyle = `rgba(255,107,213,${G.flits})`; ctx.fillRect(0, 0, W, H); }
+  tekenHUD();
+  if (G.bericht) {
+    tekst(G.bericht.tekst, W / 2, H * 0.52, G.bericht.kleur, 26);
+    if (G.bericht.sub) tekst(G.bericht.sub, W / 2, H * 0.52 + 30, '#f4f6ff', 16);
+  }
+  if (G.pauze) {
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H);
+    tekst('PAUZE', W / 2, H / 2 - 10, '#ffe24a', 30);
+    tekst('druk op P, Esc of tik om verder te gaan', W / 2, H / 2 + 26, '#f4f6ff', 14);
+  }
+  if (schermModus === 'einde') tekenEinde();
+}
+function tekenEinde() {
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H);
+  tekst('GAME OVER', W / 2, 120, '#ff3d4d', 34);
+  G.spelers.forEach((p, i) => {
+    const y = 180 + i * 165;
+    const pct = p.schoten ? (100 * p.treffers / p.schoten).toFixed(1).replace('.', ',') : '0,0';
+    tekst(G.aantal > 1 ? `SPELER ${p.nr}` : 'RESULTATEN', W / 2, y, '#ffe24a', 20);
+    [['SCORE', fmt(p.score), '#fff'], ['RONDE', String(p.ronde), '#fff'], ['SCHOTEN', String(p.schoten), '#fff'],
+     ['TREFFERS', String(p.treffers), '#fff'], ['TREFPERCENTAGE', pct + ' %', '#7fe7ff']].forEach(([l, w, k], j) => {
+      tekst(l, W / 2 - 120, y + 30 + j * 21, k, 16, 'left'); tekst(w, W / 2 + 120, y + 30 + j * 21, k, 16, 'right');
+    });
+  });
+  if (G.einde.t > 2) tekst('druk op Enter of tik om verder te gaan', W / 2, H - 70, '#b9c2e8', 14);
+}
+function tekenTitel() {
+  // demo-zwerm op het titelscherm
+  const t = performance.now() / 1000;
+  if (cv.clientHeight < 640) return;
+  const sets = [SPR.cmd, SPR.wesp, SPR.zoem];
+  for (let i = 0; i < 3; i++) {
+    const x = W / 2 + Math.sin(t * 0.8 + i * 2.1) * 150, y = H * 0.84 + Math.cos(t * 1.3 + i) * 20;
+    tekenSprite(sets[i][Math.floor(t * 3) % 2], x, y, Math.cos(t * 0.8 + i * 2.1) * 0.6);
+  }
+  tekenSprite(SPR.valk, W / 2 + Math.sin(t * 0.6) * 60, H - 30, 0);
+}
+
+/* ---------------- lagen boven het canvas ---------------- */
+function plaatsLagen(b, h) {
+  const r = cv.getBoundingClientRect(), k = document.getElementById('kast').getBoundingClientRect();
+  ['menu', 'uitleg', 'naam', 'scores'].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.left = (r.left - k.left) + 'px'; el.style.top = (r.top - k.top) + 'px';
+    el.style.width = b + 'px'; el.style.height = h + 'px';
+  });
+  const pk = document.getElementById('pauzeknop');
+  pk.style.left = (r.left - k.left + b - 48) + 'px'; pk.style.top = (r.top - k.top + h - 48) + 'px';
+}
+window.addEventListener('resize', () => { cv.width = 0; });
+const toon = id => { document.getElementById(id).hidden = false; };
+const verberg = id => { document.getElementById(id).hidden = true; };
+
+function naarTitel() {
+  schermModus = 'titel'; G = null; zetKnoppen();
+  ['uitleg', 'naam', 'scores'].forEach(verberg); toon('menu');
+  document.getElementById('pauzeknop').style.display = 'none';
+  setTimeout(() => document.getElementById('start1').focus(), 30);
+}
+function eindeVerder() {
+  if (!G || !G.einde || G.einde.t < 2 || G.einde.bezig) return;
+  G.einde.bezig = true;
+  const wachtrij = G.spelers.filter(p => p.score > 0 && (save.top.length < 5 || p.score > save.top[save.top.length - 1].s));
+  const volgende = () => {
+    const p = wachtrij.shift();
+    if (!p) { toonScores(true); return; }
+    document.getElementById('naamTekst').textContent = (G.aantal > 1 ? `Speler ${p.nr}: ` : '') + `${fmt(p.score)} punten, tot ronde ${p.ronde}.`;
+    const inp = document.getElementById('naamInvoer'); inp.value = '';
+    toon('naam'); setTimeout(() => inp.focus(), 30);
+    document.getElementById('naamOk').onclick = () => {
+      const n = (inp.value.trim() || 'SPELER ' + p.nr).toUpperCase().slice(0, 10);
+      save.top.push({ n, s: p.score, r: p.ronde }); save.top.sort((a, b) => b.s - a.s); save.top = save.top.slice(0, 5); bewaar();
+      try { if (window.Speelhal) Speelhal.voegToe('sterrenzwerm', n, p.score); } catch (e) {}   // hi-score op de kast in de hal
+      verberg('naam'); volgende();
+    };
+  };
+  volgende();
+}
+function toonScores(naEinde) {
+  const tb = document.getElementById('scoreTabel');
+  tb.innerHTML = save.top.length ? save.top.map((t, i) => `<tr><td>${i + 1}.</td><td>${t.n.replace(/[<&>]/g, '')}</td><td>ronde ${t.r}</td><td>${fmt(t.s)}</td></tr>`).join('')
+    : '<tr><td>Nog geen topscores. Speel een potje!</td></tr>';
+  if (naEinde) { schermModus = 'titel'; G = null; document.getElementById('pauzeknop').style.display = 'none'; }
+  verberg('menu'); toon('scores'); setTimeout(() => document.getElementById('scoresDicht').focus(), 30);
+}
+
+/* ---------------- invoer ---------------- */
+function pauze(b) {
+  if (!G || schermModus !== 'spel') return;
+  G.pauze = b ?? !G.pauze; if (G.pauze) Geluid.straal(false);
+}
+window.addEventListener('keydown', e => {
+  if (!document.getElementById('naam').hidden) { if (e.key === 'Enter') document.getElementById('naamOk').click(); return; }
+  toets[e.code] = true;
+  if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code) && schermModus === 'spel') e.preventDefault();
+  if (e.code === 'KeyP' || e.code === 'Escape') pauze();
+  if (e.code === 'KeyM') { Geluid.aan(!save.geluid); zetKnoppen(); }
+  if (e.code === 'Enter' && schermModus === 'einde') eindeVerder();
+  if (schermModus === 'spel' && G && G.pauze && e.code === 'Space') pauze(false);
+});
+window.addEventListener('keyup', e => { toets[e.code] = false; });
+window.addEventListener('blur', () => { for (const k in toets) toets[k] = false; pauze(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(true); });
+
+function veldX(clientX) { const r = cv.getBoundingClientRect(); return (clientX - r.left) / r.width * W; }
+cv.addEventListener('pointerdown', e => {
+  Geluid.start();
+  if (schermModus === 'einde') return eindeVerder();
+  if (schermModus !== 'spel') return;
+  if (G.pauze) return pauze(false);
+  aanraak = { x: veldX(e.clientX), id: e.pointerId }; cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => { if (aanraak && aanraak.id === e.pointerId) aanraak.x = veldX(e.clientX); });
+const los = e => { if (aanraak && aanraak.id === e.pointerId) aanraak = null; };
+cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+
+function gamepad() {
+  const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g) : null;
+  padX = 0; padVuur = false; if (!gp) return;
+  padX = gp.axes[0] || 0;
+  if (gp.buttons[14]?.pressed) padX = -1; if (gp.buttons[15]?.pressed) padX = 1;
+  padVuur = !!(gp.buttons[0]?.pressed || gp.buttons[1]?.pressed);
+  const start = !!gp.buttons[9]?.pressed;
+  if (start && !gamepad.start) {
+    if (schermModus === 'titel' && !document.getElementById('menu').hidden) nieuwSpel(1);
+    else if (schermModus === 'spel') pauze();
+    else if (schermModus === 'einde') eindeVerder();
+  }
+  gamepad.start = start;
+}
+
+/* ---------------- menu ---------------- */
+function zetKnoppen() {
+  const m = document.getElementById('modusKnop'), g = document.getElementById('geluidKnop');
+  m.textContent = save.deluxe ? 'Deluxe' : 'Klassiek'; m.title = 'Modus: ' + m.textContent;
+  document.getElementById('menuTop').textContent = 'TOPSCORE ' + fmt(hiScore()); m.setAttribute('aria-pressed', save.deluxe);
+  g.textContent = save.geluid ? 'Geluid aan' : 'Geluid uit'; g.setAttribute('aria-pressed', save.geluid);
+}
+document.getElementById('start1').onclick = () => nieuwSpel(1);
+document.getElementById('start2').onclick = () => nieuwSpel(2);
+document.getElementById('modusKnop').onclick = () => { save.deluxe = !save.deluxe; bewaar(); zetKnoppen(); };
+document.getElementById('geluidKnop').onclick = () => { Geluid.start(); Geluid.aan(!save.geluid); zetKnoppen(); };
+document.getElementById('uitlegKnop').onclick = () => { verberg('menu'); toon('uitleg'); document.getElementById('uitlegDicht').focus(); };
+document.getElementById('uitlegDicht').onclick = naarTitel;
+document.getElementById('scoresKnop').onclick = () => toonScores(false);
+document.getElementById('scoresDicht').onclick = naarTitel;
+document.getElementById('pauzeknop').onclick = () => pauze();
+zetKnoppen();
+
+/* ---------------- lus ---------------- */
+let vorige = performance.now(), acc = 0;
+function lus(nu) {
+  acc += Math.min(0.1, (nu - vorige) / 1000); vorige = nu;
+  gamepad();
+  while (acc >= STEP) { update(STEP); acc -= STEP; }
+  teken();
+  requestAnimationFrame(lus);
+}
+(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('16px "Share Tech Mono"'), document.fonts.load('800 40px "Bricolage Grotesque"')]).catch(() => {}) : Promise.resolve())
+  .then(() => { requestAnimationFrame(lus); });
+
+// testhaakje
+window.SZ = { get G() { return G; }, start: nieuwSpel, stap(sec) { const n = Math.round(sec / STEP); for (let i = 0; i < n; i++) update(STEP); teken(); }, get modus() { return schermModus; } };
+if (TEST.auto) setTimeout(() => nieuwSpel(+Q.get('spelers') || 1), 300);
+</script>
+<script src="../speelhal.js"></script>
+</body>
+</html>
