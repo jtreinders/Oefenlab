@@ -10450,5 +10450,25 @@
       "toetslab/banken/relativiteit.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "kern-deeltjes-cern-fotos",
+    "publicatiedatum": null,
+    "titel": "Echte bellenvatfoto's van CERN",
+    "omschrijving": "In Kern- en deeltjesprocessen kun je nu sporen op vier echte bellenvatfoto's van CERN herkennen: welk deeltje is positief, welk is het snelst, en wat gebeurt er als een pion vervalt?",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/media/cern-bellenvat-1.jpg"
+    ]
   }
 ]
