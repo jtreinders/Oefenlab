@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl" data-theme="cyan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Speel Kettingreactie: een kleurrijke match-3-arcadeproef met Practicum, Cellen en Sport.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070a1b">
+<title>Kettingreactie – match drie | Oefenlab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="art.js"></script>
+<script defer src="geluid.js"></script>
+<script defer src="spel.js"></script>
+</head>
+<body>
+<main class="machine">
+<header>
+  <div class="brand"><span class="chain" aria-hidden="true"><i></i><i></i></span><div><h1>Kettingreactie</h1><p>Oefenlab speelhal · Snoepeditie</p></div></div>
+  <div class="utility"><a class="halink" href="../" id="halink">Speelhal</a><button id="geluid" type="button" aria-pressed="false" aria-label="Geluid"><svg class="speaker" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="waves" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/><path class="mute-line" d="M17 10l4 4m0-4-4 4"/></svg> Geluid</button><button id="uitleg" type="button">Spelregels</button></div>
+</header>
+<nav class="worlds" aria-label="Kies een wereld" id="werelden"></nav>
+<label class="level-picker" for="levelkeuze">Kies een level <select id="levelkeuze"></select></label>
+<section class="layout" aria-labelledby="wereldnaam">
+  <div class="deck">
+   <div class="topdeck"><div id="sceneArt" aria-hidden="true"></div><div><p class="label" id="thema"></p><h2 id="wereldnaam">Practicum</h2></div><div class="ready" id="stand">LEVEL 01</div></div>
+   <div class="hud">
+    <div><span class="label">Zetten</span><strong id="zetten"></strong></div>
+    <div class="opdracht"><span class="label" id="doelnaam">IJs breken</span><strong id="doel"></strong><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
+    <div><span class="label">Score</span><strong id="score"></strong></div>
+   </div>
+   <div class="quota" id="quota" aria-label="Doelen per voorwerp" hidden></div>
+   <div class="board-wrap" id="boardWrap">
+    <div id="bord" class="board" aria-label="Speelbord van zes kolommen en zeven rijen" aria-describedby="instruction"></div>
+    <div id="effects" aria-hidden="true"></div>
+    <div id="sparkles" aria-hidden="true"></div>
+    <div id="banner" aria-hidden="true"></div>
+   </div>
+   <div id="goalnet" class="goalnet" hidden><span aria-hidden="true">▾ ▾ ▾</span> <b id="goalLine">Doellijn</b></div>
+   <div class="boardfoot"><button id="hint" type="button">Hint</button><p id="status" role="status" aria-live="polite"></p><button id="opnieuw" type="button">Opnieuw</button></div>
+  </div>
+  <aside class="guide">
+   <p class="label">Jouw missie</p>
+   <h3 id="missie"></h3>
+   <p id="instruction">Wissel twee buren om drie gelijke stukken op een rij te krijgen.</p>
+   <div class="power" id="power"></div>
+   <div class="record"><span>Beste score</span><strong id="record">0</strong></div>
+   <div class="streak" aria-hidden="true"><div class="streak-art" id="streakArt"></div><span>LANGSTE KETTING DEZE RONDE</span><b id="streak">×0</b></div>
+  </aside>
+</section>
+</main>
+<dialog id="regels" aria-labelledby="regeltitel">
+ <h2 id="regeltitel">Zo speel je</h2>
+ <p>Tik op twee buren of sleep één stuk naar een buur. Drie of meer op een rij verdwijnen. Maakt de wissel geen match? Dan schuiven de stukken terug zonder dat het een zet kost.</p>
+ <p>Vier op een rij maakt een lijnwisser. Een T of L maakt een bom. Vijf op een rij maakt een prisma. Neem een lijnwisser of bom mee in een match om die te gebruiken. Wissel twee power-ups met elkaar voor een combinatie. Een prisma mag je tegen elk gewoon stuk wisselen.</p>
+ <p>Met het toetsenbord beweeg je met de pijltjes. Kies een vakje met Enter of spatie, ga naar de buur en bevestig. Escape haalt de selectie weg.</p>
+ <p>Geen tijdslimiet. Elk level heeft zijn eigen opdracht en lokaal record.</p>
+ <fieldset class="settings"><legend>Geluid &amp; effecten</legend><label><input id="muziek" type="checkbox"> Achtergrondmuziek</label><label for="volume">Volume <output id="volumeGetal"></output></label><input id="volume" type="range" min="0" max="100" step="5" value="70"><label><input id="rustig" type="checkbox"> Rustige effecten</label></fieldset>
+ <form method="dialog"><button class="primary">Verder spelen</button></form>
+</dialog>
+<dialog id="resultaat" aria-labelledby="resultaattitel">
+ <div class="trophy" id="trophy" aria-hidden="true"></div><p class="label">Ronde voorbij</p><h2 id="resultaattitel"></h2><p id="resultaattekst"></p>
+ <div class="result-buttons"><button id="herkans" type="button">Opnieuw</button><button id="verder" class="primary" type="button">Volgend level</button></div>
+</dialog>
+</body>
+</html>

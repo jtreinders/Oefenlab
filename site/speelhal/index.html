@@ -219,6 +219,8 @@
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
     { id: 'baanzoeker', nieuw: '2026-12-20', titel: 'BAANZOEKER', vak: 'Natuurkunde · zwaartekracht', neon: 'var(--cyaan)', pad: 'baanzoeker/',
       uitleg: 'Buig je sonde langs planeten en zwarte gaten. Vlieg twaalf missies, probeer de dagbaan of daag een tweede speler uit.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'kettingreactie', nieuw: '2026-12-21', titel: 'KETTINGREACTIE', vak: 'Scheikunde · Biologie · Sport', cats: ['scheikunde', 'biologie', 'sport'], neon: 'var(--roze)', pad: 'kettingreactie/',
+      uitleg: 'Match drie, maak kettingen en combineer power-ups. Speel zes levels met proefspullen, cellen, dieren en sport.', icoon: 'ketting' },
     { id: 'simmier', nieuw: '2026-12-20', titel: 'SIMMIER', vak: 'Biologie · ecologie', neon: 'var(--groen)', pad: '../biologie/simmier/?via=speelhal',
       uitleg: 'Leid je eigen kolonie. Verzamel voedsel, graaf gangen en win de tuin van de rode mieren.', icoon: 'mier' },
     { id: 'vrachtkapitein', nieuw: '2026-12-20', titel: 'VRACHTKAPITEIN', vak: 'Economie · ruimtehandel', neon: 'var(--oranje)', pad: 'vrachtkapitein/',
@@ -255,6 +257,7 @@
     schakel: '<path d="M40 60 H200 V180 H40 Z" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="120" cy="60" r="16" fill="#ffe14d"/><rect x="30" y="100" width="20" height="40" fill="#ff4fd8"/><text x="40" y="96" fill="#fff" font-size="16" text-anchor="middle">+</text>',
     reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
+    ketting: '<g stroke="#fff4ff" stroke-width="4"><rect x="35" y="72" width="48" height="48" rx="14" fill="#ff43a1"/><circle cx="120" cy="96" r="24" fill="#43f2ff"/><path d="M183 70l25 27-25 26-25-26z" fill="#ffe04f"/><rect x="36" y="140" width="48" height="48" rx="14" fill="#a476ff"/><rect x="96" y="140" width="48" height="48" rx="14" fill="#ff43a1"/><rect x="156" y="140" width="48" height="48" rx="14" fill="#94ef48"/></g>',
     mier: '<g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linecap="round"><ellipse cx="70" cy="122" rx="38" ry="29"/><ellipse cx="125" cy="122" rx="21" ry="18"/><ellipse cx="165" cy="122" rx="23" ry="20"/><path d="M110 112l-26-29-24-9m61 34-4-31 13-21m4 53 24-27 21 5m-69 45-26 29-24 9m61-34-4 31 13 21m4-53 24 27 21-5m-4-50 15-19 18-3m-33 42 15 19 18 3" fill="none"/></g>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
     brug: '<path d="M20 160 H220 M20 160 L60 110 L100 160 L140 110 L180 160 L220 110 M60 110 H220" fill="none" stroke="#ff9b3d" stroke-width="6"/><path d="M20 160 v40 M220 160 v40" stroke="#ff9b3d" stroke-width="10"/>',
@@ -283,6 +286,7 @@
      Zie bronnen/speelhal/halbeelden/README.md. Kasten zonder beeld houden de eigen demo. */
   const SPELBEELDEN = { /* inhoudsversies: automatisch gevuld door maak-webp.py */
     'baanzoeker': 'ecaec9a703e4',
+    'kettingreactie': 'dc607eee10a7',
     'simmier': 'ce58fe9acd88',
     'vrachtkapitein': '7d6eb6c5964c',
     'bloedbaan-pac': '519fe2047ec1',
