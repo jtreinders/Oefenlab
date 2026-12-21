@@ -71,8 +71,9 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 $('scherm').appendChild(renderer.domElement);
 var scene = new THREE.Scene();
 var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 4000);
+// Old cached pages may not reference the new visual module. Keep racing.
 var finishArt = window.DaytonaArcadeFinish;
-var rijEffecten = finishArt.effects(THREE, scene);
+var rijEffecten = finishArt ? finishArt.effects(THREE, scene) : {resize:function(){},clear:function(){},frame:function(){}};
 var rustigBewegen = matchMedia('(prefers-reduced-motion: reduce)');
 function maatScherm() {
   var w = window.innerWidth, h = window.innerHeight;
@@ -287,14 +288,14 @@ function bouwBaan(nr) {
   var poort = new THREE.Group();
   [-1, 1].forEach(function (s) { var p = new THREE.Mesh(new THREE.BoxGeometry(0.8, 9, 0.8), wit); p.position.set(s * (fw / 2 + 0.6), 4.5, 0); poort.add(p); });
   var balk = new THREE.Mesh(new THREE.BoxGeometry(fw + 2.2, 1.8, 0.7), poortMat); balk.position.y = 9; poort.add(balk);
-  finishArt.gantry(THREE, nr, poort, fw);
+  if (finishArt) finishArt.gantry(THREE, nr, poort, fw);
   poort.position.set(L.X[0], (L.YL[0] + L.YR[0]) / 2, L.Z[0]); poort.rotation.y = Math.atan2(L.TX[0], L.TZ[0]);
   baanGroep.add(poort);
 
   // grondvlak tot aan de horizon (gras, wolkenzee of zee)
   var grond = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ color: info.vlak }));
   grond.rotation.x = -Math.PI / 2; grond.position.y = waterGrens; baanGroep.add(grond);
-  var waterTijd = finishArt.terrain(THREE, grond, nr);
+  var waterTijd = finishArt ? finishArt.terrain(THREE, grond, nr) : null;
   // lucht
   var luchtGeo = new THREE.SphereGeometry(3000, 24, 12);
   var lc = [], boven = new THREE.Color(info.lucht[0]), onder = new THREE.Color(info.lucht[1]), tmp = new THREE.Color();
@@ -303,7 +304,7 @@ function bouwBaan(nr) {
   luchtGeo.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3));
   var lucht = new THREE.Mesh(luchtGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   lucht.renderOrder = -1; baanGroep.add(lucht);
-  finishArt.skylineClouds(THREE, baanGroep, nr);
+  if (finishArt) finishArt.skylineClouds(THREE, baanGroep, nr);
   scene.fog = new THREE.Fog(info.mist, 350, 2200);
   renderer.setClearColor(info.mist);
   zon.position.set(info.zon[0] * 100, info.zon[1] * 100, info.zon[2] * 100);
@@ -321,8 +322,8 @@ var wegMateriaal = new THREE.MeshLambertMaterial({ map: wegTextuur, side: THREE.
 var wielGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14); wielGeo.rotateZ(Math.PI / 2);
 var wielMat = new THREE.MeshLambertMaterial({ color: 0x1a1a1a });
 var glasMat = new THREE.MeshLambertMaterial({ color: 0x1d2836 });
-var schaduwMat = finishArt.contactMaterial(THREE);
-var remLampen = finishArt.brakes(THREE);
+var schaduwMat = finishArt ? finishArt.contactMaterial(THREE) : new THREE.MeshBasicMaterial({ color:0x000000, transparent:true, opacity:.28, depthWrite:false });
+var remLampen = finishArt ? finishArt.brakes(THREE) : null;
 function profielGeo(pts, breedte) {
   var sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
   var g = new THREE.ExtrudeGeometry(sh, { depth: breedte, bevelEnabled: false });
@@ -355,8 +356,10 @@ function maakAuto(kleur, kleur2, nr) {
   [-0.65, 0.65].forEach(function (x) { var l = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.05), lamp); l.position.set(x, 0.75, -2.52); body.add(l); });
   var sch = new THREE.Mesh(new THREE.PlaneGeometry(2.75, 5.35), schaduwMat); sch.rotation.x = -Math.PI / 2; sch.position.y = 0.04; g.add(sch);
   g.userData.body = body; CanyonArt.detailCar(THREE,g,kleur,kleur2,nr);
-  var remlicht = new THREE.Mesh(remLampen.geometry, remLampen.material);
-  remlicht.visible = false; body.add(remlicht); g.userData.remlicht = remlicht;
+  if (remLampen) {
+    var remlicht = new THREE.Mesh(remLampen.geometry, remLampen.material);
+    remlicht.visible = false; body.add(remlicht); g.userData.remlicht = remlicht;
+  }
   return g;
 }
 
