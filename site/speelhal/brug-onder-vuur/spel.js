@@ -601,6 +601,42 @@
   }
 
   /* ---------- einde ---------- */
+  // Alleen een felicitatie in de uitslag; geen voertuig, gewicht of fysicastap.
+  function olifantOverBrug() {
+    const { links, rechts, dek } = S.L;
+    const marge = 30, x0 = links - marge, breedte = rechts - links + 2 * marge;
+    const y0 = dek - 66, hoogte = 120, schaal = 320 / breedte;
+    const h = Math.round(hoogte * schaal);
+    const punten = [[8, (dek - y0) * schaal]];
+    let vorigY = dek;
+    for (let i = 0; i <= 96; i++) {
+      const weg = wegOp(links + (rechts - links) * i / 96);
+      if (!weg || weg.y > WATER - 8 || Math.abs(weg.y - vorigY) > 22) return '';
+      punten.push([(marge + (rechts - links) * i / 96) * schaal, (weg.y - y0) * schaal]);
+      vorigY = weg.y;
+    }
+    punten.push([312, (dek - y0) * schaal]);
+    // Neem het bestaande speelveld over, met exact de werkelijk gebouwde brug.
+    const uitsnede = document.createElement('canvas');
+    uitsnede.width = 640; uitsnede.height = 2 * h;
+    let beeldUrl;
+    try {
+      uitsnede.getContext('2d').drawImage(c, x0, y0, breedte, hoogte, 0, 0, 640, 2 * h);
+      beeldUrl = uitsnede.toDataURL();
+    } catch { return ''; } // Een onbeschikbaar beeld mag de uitslag nooit vertragen.
+    const eindY = punten[punten.length - 1][1];
+    const route = 'M' + punten.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' L');
+    const wandel = !SH.minderBeweging();
+    return `<svg width="320" height="${h}" viewBox="0 0 320 ${h}" style="display:block;max-width:100%;margin:auto" aria-hidden="true">
+      <image href="${beeldUrl}" width="320" height="${h}"/>
+      <g transform="${wandel ? '' : `translate(310 ${eindY})`}">${wandel ? `<animateMotion path="${route}" dur="3.1s" fill="freeze"/>` : ''}
+        <g transform="translate(-14 -18) scale(.65)"><g stroke="#16253f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M5 18Q0 21 2 25"/><path fill="#fff5e3" d="M4 23Q2 12 16 11Q18 4 25 6Q30 7 31 14Q33 21 37 15Q39 12 37 9L40 8Q44 13 40 20Q37 24 31 22L30 28H26L25 24H16L14 28H10L11 24L8 28H5Z"/><path fill="#70dacf" d="M22 11Q15 9 16 16Q17 24 22 20Q25 16 22 11Z"/><circle cx="27" cy="12" r="1.25" fill="#16253f" stroke="none"/></g>
+          ${wandel ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur=".34s" repeatCount="9" additive="sum"/>' : ''}
+        </g>
+      </g>
+    </svg>`;
+  }
+
   function klaar() {
     if (S.fase === 'einde') return;
     S.fase = 'einde';
@@ -614,6 +650,7 @@
     // het extra startgeld van de rustige stand telt niet mee voor de score
     const score = gehaald ? S.over * 100 + Math.max(0, S.geld - (S.budget - S.L.budget)) + sterren * 500 : 0;
     $('eindTitel').textContent = gehaald ? 'DE BRUG HOUDT!' : 'INGESTORT';
+    $('eindOlifant').innerHTML = gehaald && !M.isRetro() ? olifantOverBrug() : '';
     $('eindSterren').textContent = S.i < 0 ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     const eb = S.eersteBreuk;
     $('eindTekst').textContent = gehaald

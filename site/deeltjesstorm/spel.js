@@ -507,6 +507,8 @@ function startLevel(i) {
   run = { i, L, t: 0, q: [], stand, R, eind: null, dood: null, baasStart: 0,
           s: { gespawnd: 0, gedood: 0, geraakt: 0, gevangen: 0, maxCombo: 0, neutraal: 0, munten: 0, bommen: 0, baasTijd: 0, score: 0, typen: {} }, A, herkansing: false,
           combo: 0, comboT: 0, lastPol: 0, lastKillT: -9, wacht: [], drukT: 4, pool: [] };
+  // Decoratief en onafhankelijk van de level-RNG; niet in de daguitdaging.
+  run.olifant = i >= 0 && !retro && !reduce && Boolean(window.SpeelhalOlifant) && Math.random() < 0.16;
   P = { x: W / 2, y: H - 100, pol: 1, lives: Math.max(1, 3 + up('schil') + A.leven), bombs: 2 + up('bom') + A.bom, wapen: 'na', lvl: 1 + up('start'),
         cd: 0, mcd: 0, inv: 2, shield: 0, roll: 0, rollCd: 0, dx: 0, dy: -1, sup: 0, laserFlash: 0 };
   bullets = []; ebullets = []; enemies = []; parts = []; items = []; rings = []; coins = []; floats = []; torens = []; boss = null; laser = null;
@@ -1690,8 +1692,24 @@ function munten(g, x, y, align) {
 }
 
 /* ---------- scènes ---------- */
+function tekenOlifantBezoek(g) {
+  // Een achtergrondbezoeker in de golf, zonder hitbox, lading of aanpassing van de vijanden.
+  if (!run.olifant || retro || reduce || scherm !== 'spel' || boss) return;
+  const t = run.t - 8, duur = 3.2;
+  if (run.t <= 8 || run.t >= 8 + duur) return;
+  const x = -30 + (W + 60) * t / duur;
+  const y = 110 + 14 * Math.sin(Math.PI * t / duur);
+  g.save();
+  g.globalAlpha = 0.8;
+  g.translate(x, y);
+  g.rotate(0.13 * Math.sin(t * 14));
+  window.SpeelhalOlifant(g, 0, 0, 42);
+  g.restore();
+}
+
 function drawPlayfield(g) {
   g.save();
+  tekenOlifantBezoek(g);
   if (shake > 0 && !reduce) { const k = retro ? 8 : 14; g.translate(Math.round((Math.random() - 0.5) * shake * k), Math.round((Math.random() - 0.5) * shake * k)); }
   items.forEach(it => tile(g, it.x, it.y, it.soort, it.t));
   coins.forEach(c => coinIcon(g, c.x, c.y));

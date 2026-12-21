@@ -169,6 +169,8 @@ function draw(dt){
   g.fillStyle=y%2?'#344869':'#283a5d';g.fillRect(10,y,W-20,12);
   for(let i=0;i<94;i++){g.fillStyle=['#5b74a0','#8495b1','#c78e85','#769bb3'][(i*7+y)%4];g.fillRect(22+i*17+(y%3)*3,y+1,3+(i%4),7);}
  }
+ // Optional venue decoration; Retro and non-opt-in pages draw exactly as before.
+ if(modern&&window.SpeelhalOlifant) for(const x of [154,716,1278]) window.SpeelhalOlifant.bord(g,sport,x,80,148,42);
  let floor=g.createLinearGradient(0,131,0,444);
  floor.addColorStop(0,hand?'#255b79':korf?'#31577e':'#ac7039');floor.addColorStop(1,hand?'#174b68':korf?'#214467':'#da9a53');
  g.fillStyle=floor;g.fillRect(34,131,W-68,309);

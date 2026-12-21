@@ -392,6 +392,7 @@ function tekenZaal(g) {
     g.fillStyle = ['#e8b48c', '#8a5a3a', '#f2cc9c', '#5a3a2a'][(n + rij) % 4]; g.fillRect(x + 2, y - 7 - spring, 6, 6);
     if ((n + rij) % 3 === 0 && wed && wed.na && !zacht()) { g.fillRect(x - 2, y - 10 - spring, 2, 6); g.fillRect(x + 10, y - 10 - spring, 2, 6); }
   }
+  if (!retro && window.SpeelhalOlifant) window.SpeelhalOlifant.bord(g, 'paraboolpunt', Math.max(12, Math.min(W - 130, 32 + off * .35)), 46, 117, 33);
   const borden = ['DRIEPUNTSLIJN 6,75 M', 'RING OP 3,05 M', 'SCHOTKLOK 24 S', 'BUCKET: MAX 3 S'], bw = W / borden.length;
   borden.forEach((t, i) => { const bx = ((i * bw + off * 1.4) % W + W) % W; [bx, bx - W].forEach(xx => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(xx, 80, bw, 14); S.tekst(g, t, xx + bw / 2, 87, 8, '#fff'); }); });
   const a = cam.punt(-0.5, 0), b = cam.punt(BR + 0.5, 0), c = cam.punt(BR + 0.5, LEN), d = cam.punt(-0.5, LEN);
