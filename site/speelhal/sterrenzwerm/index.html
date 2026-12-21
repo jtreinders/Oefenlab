@@ -60,7 +60,7 @@ table.top td{padding:3px 8px}table.top td:last-child{text-align:right}
       <button class="knop hoofd" id="start2">2 spelers (om de beurt)</button>
       <div class="rij">
         <button class="knop" id="modusKnop" aria-pressed="true">Deluxe</button>
-        <button class="knop" id="geluidKnop" aria-pressed="true">Geluid aan</button>
+        <button class="knop" id="geluidKnop" aria-pressed="false">Geluid uit</button>
       </div>
       <div class="rij">
         <button class="knop" id="uitlegKnop">Zo speel je</button>
@@ -133,7 +133,7 @@ const TEST = { auto: Q.has('auto'), god: Q.has('god'), stage: +Q.get('ronde') ||
 
 /* ---------------- opslag ---------------- */
 const OPSLAG = 'sterrenzwerm-v1';
-let save = { top: [], deluxe: true, geluid: true };
+let save = { top: [], deluxe: true, geluid: false };
 try { Object.assign(save, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch (e) {}
 const RUSTIG = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function bewaar() { try { localStorage.setItem(OPSLAG, JSON.stringify(save)); } catch (e) {} }
@@ -345,7 +345,7 @@ function nieuweSpeler(nr) {
     volgendeExtra: 20000, schoten: 0, treffers: 0, uit: false, uitRes: null };
 }
 function nieuwSpel(aantal) {
-  Geluid.start();
+  wisBesturing(); Geluid.start();
   G = {
     aantal, spelers: [nieuweSpeler(1), nieuweSpeler(2)].slice(0, aantal), cur: 0, deluxe: save.deluxe,
     vijanden: [], kogels: [], vkogels: [], deeltjes: [], teksten: [], capsules: [], gevangenen: [],
@@ -1127,7 +1127,7 @@ const toon = id => { document.getElementById(id).hidden = false; };
 const verberg = id => { document.getElementById(id).hidden = true; };
 
 function naarTitel() {
-  schermModus = 'titel'; G = null; zetKnoppen();
+  wisBesturing(); schermModus = 'titel'; G = null; zetKnoppen();
   ['uitleg', 'naam', 'scores'].forEach(verberg); toon('menu');
   document.getElementById('pauzeknop').style.display = 'none';
   setTimeout(() => document.getElementById('start1').focus(), 30);
@@ -1162,7 +1162,7 @@ function toonScores(naEinde) {
 /* ---------------- invoer ---------------- */
 function pauze(b) {
   if (!G || schermModus !== 'spel') return;
-  G.pauze = b ?? !G.pauze; if (G.pauze) Geluid.straal(false);
+  G.pauze = b ?? !G.pauze; if (G.pauze) { wisBesturing(); Geluid.straal(false); }
 }
 window.addEventListener('keydown', e => {
   if (!document.getElementById('naam').hidden) { if (e.key === 'Enter') document.getElementById('naamOk').click(); return; }
@@ -1174,8 +1174,14 @@ window.addEventListener('keydown', e => {
   if (schermModus === 'spel' && G && G.pauze && e.code === 'Space') pauze(false);
 });
 window.addEventListener('keyup', e => { toets[e.code] = false; });
-window.addEventListener('blur', () => { for (const k in toets) toets[k] = false; pauze(true); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(true); });
+function wisBesturing() {
+  for (const k in toets) toets[k] = false;
+  const id = aanraak?.id;
+  aanraak = null;
+  if (id !== undefined && cv.hasPointerCapture(id)) cv.releasePointerCapture(id);
+}
+window.addEventListener('blur', () => { wisBesturing(); pauze(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { wisBesturing(); pauze(true); } });
 
 function veldX(clientX) { const r = cv.getBoundingClientRect(); return (clientX - r.left) / r.width * W; }
 cv.addEventListener('pointerdown', e => {
@@ -1183,11 +1189,13 @@ cv.addEventListener('pointerdown', e => {
   if (schermModus === 'einde') return eindeVerder();
   if (schermModus !== 'spel') return;
   if (G.pauze) return pauze(false);
-  aanraak = { x: veldX(e.clientX), id: e.pointerId }; cv.setPointerCapture(e.pointerId);
+  if (aanraak || e.button !== 0) return;
+  try { cv.setPointerCapture(e.pointerId); } catch (_) { return; }
+  aanraak = { x: veldX(e.clientX), id: e.pointerId };
 });
 cv.addEventListener('pointermove', e => { if (aanraak && aanraak.id === e.pointerId) aanraak.x = veldX(e.clientX); });
 const los = e => { if (aanraak && aanraak.id === e.pointerId) aanraak = null; };
-cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los); cv.addEventListener('lostpointercapture', los);
 
 function gamepad() {
   const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g) : null;
