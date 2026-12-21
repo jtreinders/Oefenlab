@@ -308,6 +308,51 @@
     g.moveTo(ax + kx * T * 0.09, ay + ky * T * 0.09); g.lineTo(ax - ky * T * 0.07 - kx * T * 0.03, ay + kx * T * 0.07 - ky * T * 0.03); g.lineTo(ax + ky * T * 0.07 - kx * T * 0.03, ay - kx * T * 0.07 - ky * T * 0.03); g.closePath(); g.stroke(); g.fill();
   }
 
+
+  // Static cabinet light in the unused space of the score bar.
+  // st.open means the room's goal was reached, not merely that any current flows.
+  function olifantLamp(aan) {
+    g.save();
+    g.translate(386, 4);
+    g.scale(0.52, 0.52);
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+    if (aan) {
+      const licht = g.createRadialGradient(41, 28, 12, 41, 28, 41);
+      licht.addColorStop(0, '#3ee8ff55'); licht.addColorStop(1, '#3ee8ff00');
+      g.fillStyle = licht; g.fillRect(-6, -7, 94, 70);
+    }
+    g.fillStyle = aan ? '#fff5e3' : '#1c273f';
+    g.strokeStyle = aan ? '#16253f' : '#537089'; g.lineWidth = 3.8;
+    g.beginPath();
+    g.moveTo(12, 52); g.quadraticCurveTo(8, 41, 14, 33);
+    g.quadraticCurveTo(24, 21, 37, 24);
+    g.bezierCurveTo(42, 14, 53, 12, 61, 20);
+    g.quadraticCurveTo(64, 23, 67, 29);
+    g.quadraticCurveTo(78, 35, 77, 20); g.lineTo(83, 18);
+    g.quadraticCurveTo(87, 38, 70, 40);
+    g.quadraticCurveTo(64, 44, 58, 42);
+    g.quadraticCurveTo(55, 47, 61, 53); g.lineTo(62, 57);
+    g.lineTo(52, 57); g.lineTo(47, 49); g.lineTo(43, 48);
+    g.lineTo(38, 56); g.lineTo(30, 56); g.lineTo(33, 48);
+    g.quadraticCurveTo(25, 50, 20, 49); g.lineTo(18, 56); g.lineTo(11, 56);
+    g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(13, 37); g.quadraticCurveTo(9, 45, 5, 47); g.stroke();
+    g.fillStyle = aan ? '#70dacf' : '#27394c';
+    g.beginPath(); g.moveTo(53, 25);
+    g.bezierCurveTo(44, 16, 36, 24, 37, 35);
+    g.bezierCurveTo(39, 43, 49, 45, 52, 37);
+    g.fill(); g.stroke();
+    g.fillStyle = aan ? '#16253f' : '#7790a4';
+    g.beginPath(); g.arc(58, 28, 2.2, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(65, 38); g.lineTo(69, 40); g.stroke();
+    if (aan) {
+      g.fillStyle = '#9bfff2';
+      g.fillRect(72, 10, 4, 4); g.fillRect(80, 5, 4, 4); g.fillRect(87, 12, 4, 4);
+    }
+    g.restore();
+  }
+
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
@@ -347,6 +392,7 @@
     g.fillStyle = '#ff6b9a'; g.fillText(vg.rustig ? 'RUSTIG' : '♥ ' + S.levens, 610, 26);
     g.textAlign = 'right'; g.fillStyle = S.st.zetten > S.limiet - 6 ? '#ff6b6b' : '#5dff8f';
     g.fillText('ZETTEN ' + S.st.zetten + (vg.rustig ? '' : '/' + S.limiet), W - 12, 26);
+    if (!isRetro()) olifantLamp(st.open && !st.kort);
     M.naTeken(c);
   }
 
