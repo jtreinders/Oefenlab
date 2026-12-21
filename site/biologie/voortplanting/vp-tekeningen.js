@@ -101,26 +101,31 @@ var EILEIDER_L = 'M' + vx(-44) + ' 150 C' + vx(-58) + ' 142 ' + vx(-70) + ' 126 
 var AMPULLA_L = 'M' + vx(-120) + ' 99 C' + vx(-150) + ' 92 ' + vx(-178) + ' 98 ' + vx(-194) + ' 112 C' + vx(-210) + ' 124 ' + vx(-212) + ' 146 ' + vx(-201) + ' 163';
 /* dezelfde weg andersom: van trechter naar de baarmoederholte (voor de eicel) */
 var EIWEG_L = 'M' + vx(-201) + ' 163 C' + vx(-212) + ' 146 ' + vx(-210) + ' 124 ' + vx(-194) + ' 112 C' + vx(-168) + ' 94 ' + vx(-120) + ' 96 ' + vx(-92) + ' 112 C' + vx(-70) + ' 126 ' + vx(-58) + ' 142 ' + vx(-44) + ' 150 L' + vx(-20) + ' 168';
-/* baarmoederholte met slijmvlies: omgekeerde driehoek met holle zijkanten */
-var SLIJM = 'M' + vx(-52) + ' 146 C' + vx(-24) + ' 141 ' + vx(24) + ' 141 ' + vx(52) + ' 146 C' + vx(38) + ' 172 ' + vx(18) + ' 214 ' + vx(5) + ' 254 L' + vx(-5) + ' 254 C' + vx(-18) + ' 214 ' + vx(-38) + ' 172 ' + vx(-52) + ' 146 Z';
-/* buitenkant baarmoeder: peervorm met bolle bodem (fundus), smalle hals en een
-   baarmoedermond die in de vagina uitsteekt */
-function bmHelft(z) {
-  return 'C' + vx(z * 34) + ' 109 ' + vx(z * 60) + ' 114 ' + vx(z * 68) + ' 132 C' + vx(z * 82) + ' 156 ' + vx(z * 80) + ' 190 ' + vx(z * 66) + ' 214 C' + vx(z * 54) + ' 236 ' + vx(z * 38) + ' 250 ' + vx(z * 32) + ' 262 L' + vx(z * 29) + ' 290 C' + vx(z * 29) + ' 304 ' + vx(z * 22) + ' 312 ' + vx(z * 10) + ' 313';
+/* Baarmoederdoorsnede opnieuw opgebouwd naar Illu cervix (Pixelsquid / US
+   Government, publiek domein): commons.wikimedia.org/wiki/File:Illu_cervix.svg.
+   De routepunten van de eileiders en de uitwendige mond blijven vast. */
+function vrouwPad(d) {
+  return d.replace(/@(-?\d+(?:\.\d+)?)/g, function (_, x) { return vx(Number(x)); });
 }
-var BAARMOEDER = 'M' + VX + ' 111 ' + bmHelft(1) + ' L' + vx(-10) + ' 313 C' + vx(-22) + ' 312 ' + vx(-29) + ' 304 ' + vx(-29) + ' 290 L' + vx(-32) + ' 262 C' + vx(-38) + ' 250 ' + vx(-54) + ' 236 ' + vx(-66) + ' 214 C' + vx(-80) + ' 190 ' + vx(-82) + ' 156 ' + vx(-68) + ' 132 C' + vx(-60) + ' 114 ' + vx(-34) + ' 109 ' + VX + ' 111 Z';
-var BM_LICHAAM = 'M' + VX + ' 111 C' + vx(34) + ' 109 ' + vx(60) + ' 114 ' + vx(68) + ' 132 C' + vx(82) + ' 156 ' + vx(80) + ' 190 ' + vx(66) + ' 214 C' + vx(54) + ' 236 ' + vx(38) + ' 250 ' + vx(32) + ' 262 L' + vx(-32) + ' 262 C' + vx(-38) + ' 250 ' + vx(-54) + ' 236 ' + vx(-66) + ' 214 C' + vx(-80) + ' 190 ' + vx(-82) + ' 156 ' + vx(-68) + ' 132 C' + vx(-60) + ' 114 ' + vx(-34) + ' 109 ' + VX + ' 111 Z';
-var VAGINA = 'M' + vx(-29) + ' 274 C' + vx(-40) + ' 278 ' + vx(-49) + ' 290 ' + vx(-48) + ' 306 C' + vx(-46) + ' 350 ' + vx(-38) + ' 400 ' + vx(-31) + ' 444 L' + vx(31) + ' 444 C' + vx(38) + ' 400 ' + vx(46) + ' 350 ' + vx(48) + ' 306 C' + vx(49) + ' 290 ' + vx(40) + ' 278 ' + vx(29) + ' 274 Z';
-var VAGHOLTE = 'M' + vx(-28) + ' 296 C' + vx(-36) + ' 293 ' + vx(-40) + ' 302 ' + vx(-38) + ' 314 C' + vx(-32) + ' 352 ' + vx(-15) + ' 400 ' + vx(-11) + ' 444 L' + vx(11) + ' 444 C' + vx(15) + ' 400 ' + vx(32) + ' 352 ' + vx(38) + ' 314 C' + vx(40) + ' 302 ' + vx(36) + ' 293 ' + vx(28) + ' 296 Z';
+var SLIJM = vrouwPad('M@-47 148 C@-27 137 @-24 151 @-9 154 C@-4 156 @4 156 @9 154 C@24 151 @27 137 @47 148 C@37 151 @32 160 @30 172 C@27 184 @30 199 @24 214 C@18 228 @10 241 @8 252 C@7 258 @10 264 @8 270 L@4 270 C@3 265 @4 258 @0 254 C@-4 258 @-3 265 @-4 270 L@-8 270 C@-10 264 @-7 258 @-8 252 C@-10 241 @-18 228 @-24 214 C@-30 199 @-27 184 @-30 172 C@-32 160 @-37 151 @-47 148 Z');
+var BM_KROON = vrouwPad('M@-31 264 C@-32 247 @-50 234 @-60 216 C@-70 199 @-72 182 @-72 164 C@-72 150 @-76 142 @-79 139 C@-83 135 @-77 132 @-70 132 C@-52 117 @-25 107 @0 107 C@25 107 @52 117 @70 132 C@77 132 @83 135 @79 139 C@76 142 @72 150 @72 164 C@72 182 @70 199 @60 216 C@50 234 @32 247 @31 264');
+var BM_LICHAAM = BM_KROON + ' Z';
+var BAARMOEDER = BM_KROON + vrouwPad(' C@27 271 @33 276 @30 284 C@27 291 @30 303 @23 309 C@18 315 @8 315 @3 311 Q@0 308 @-3 311 C@-8 315 @-18 315 @-23 309 C@-30 303 @-27 291 @-30 284 C@-33 276 @-27 271 @-31 264 Z');
+var VAGINA = vrouwPad('M@-27 269 C@-35 276 @-36 284 @-40 294 C@-50 311 @-46 337 @-45 363 Q@-44 398 @-40 444 L@40 444 Q@44 398 @45 363 C@46 337 @50 311 @40 294 C@36 284 @35 276 @27 269 Z');
+var VAGHOLTE = vrouwPad('M@-27 295 C@-33 286 @-38 293 @-37 305 C@-36 311 @-40 319 @-39 326 C@-34 343 @-40 354 @-34 372 C@-29 386 @-35 400 @-29 414 L@-27 444 L@27 444 L@29 414 C@35 400 @29 386 @34 372 C@40 354 @34 343 @39 326 C@40 319 @36 311 @37 305 C@38 293 @33 286 @27 295 Z');
 /* Unieke tekenlagen: de figuur kan meermaals op dezelfde pagina staan. */
 var vrouwLaagNr = 0;
 function vrouwLumen(dik) {
   function n(a, b) { return f1(lerp(a, b, dik)); }
   /* Alleen de bekleding wordt dikker; de aansluitingen op de eileiders
      en het halskanaal blijven op dezelfde plaats. */
-  return 'M' + vx(-44) + ' 150 C' + vx(-31) + ' 158 ' + vx(-20) + ' ' + n(158, 171) + ' ' + VX + ' ' + n(159, 173) +
-    ' C' + vx(20) + ' ' + n(158, 171) + ' ' + vx(31) + ' 158 ' + vx(44) + ' 150 C' + vx(n(31, 16)) + ' 174 ' + vx(n(13, 5)) + ' 216 ' + vx(3) + ' 255 L' +
-    vx(-3) + ' 255 C' + vx(-n(13, 5)) + ' 216 ' + vx(-n(31, 16)) + ' 174 ' + vx(-44) + ' 150 Z';
+  var schouder = n(34, 24), zijde = n(26, 18), laag = n(9, 6);
+  return vrouwPad('M@-46 150 C@-30 143 @-25 ' + n(149, 156) + ' @-11 ' + n(155, 162) +
+    ' Q@0 ' + n(160, 169) + ' @11 ' + n(155, 162) +
+    ' C@25 ' + n(149, 156) + ' @30 143 @46 150 C@' + schouder + ' 153 @' + zijde + ' 165 @' + zijde + ' 179 C@' +
+    zijde + ' 200 @' + zijde + ' 215 @' + n(16, 11) + ' 230 C@' + laag + ' 241 @4 248 @3 255 L@-3 255 C@-4 248 @-' +
+    laag + ' 241 @-' + n(16, 11) + ' 230 C@-' + zijde + ' 215 @-' + zijde + ' 200 @-' + zijde + ' 179 C@-' + zijde +
+    ' 165 @-' + schouder + ' 153 @-46 150 Z');
 }
 function vrouwHelft(verf) {
   var tr = vx(-201), ty = 163;
@@ -177,9 +182,9 @@ function vrouwSvg(opt) {
     '<path d="' + VAGHOLTE + '" fill="' + verf.holte + '" stroke="#a95762" stroke-width="1.3" stroke-opacity=".55"/>' + plooi + '</g>';
   s += vrouwHelft(verf) + '<g transform="matrix(-1 0 0 1 ' + (2 * VX) + ' 0)">' + vrouwHelft(verf) + '</g>';
   s += '<g class="vp-p-baarmoeder"><path d="' + BAARMOEDER + '" fill="' + verf.spier + '" stroke="' + K.spierRand + '" stroke-width="1.6"/>' +
-    '<path d="M' + vx(-63) + ' 140 C' + vx(-49) + ' 117 ' + vx(-11) + ' 117 ' + vx(14) + ' 118 M' + vx(-64) + ' 154 C' + vx(-78) + ' 186 ' + vx(-56) + ' 222 ' + vx(-40) + ' 241" fill="none" stroke="#ffe0d3" stroke-width="2.5" opacity=".50" stroke-linecap="round"/>' +
-    '<path d="M' + vx(58) + ' 156 C' + vx(69) + ' 181 ' + vx(56) + ' 214 ' + vx(42) + ' 232 M' + vx(50) + ' 188 Q' + vx(46) + ' 211 ' + vx(35) + ' 227" fill="none" stroke="#a24959" stroke-width="1.5" opacity=".24" stroke-linecap="round"/>' +
-    '<path d="M' + vx(-31) + ' 263 C' + vx(-12) + ' 268 ' + vx(12) + ' 268 ' + vx(31) + ' 263" stroke="' + K.spierRand + '" stroke-width="1" fill="none" opacity=".26"/></g>';
+    '<path d="' + vrouwPad('M@-75 135 C@-51 115 @-19 108 @0 109 C@22 109 @52 117 @72 133 C@49 130 @36 132 @22 137 C@4 145 @-7 146 @-25 137 C@-41 130 @-57 131 @-75 135 Z') + '" fill="#ffe5d9" opacity=".46"/>' +
+    '<path d="' + vrouwPad('M@-64 150 C@-70 184 @-61 212 @-49 225 Q@-36 242 @-34 252 M@62 151 C@69 175 @61 204 @51 218 M@54 166 C@56 187 @52 204 @43 218') + '" fill="none" stroke="#fdd7cc" stroke-width="2.35" opacity=".45" stroke-linecap="round"/>' +
+    '<path d="' + vrouwPad('M@-23 264 C@-27 277 @-21 282 @-24 290 C@-28 300 @-21 308 @-15 309 Q@-8 311 @-4 304 M@23 264 C@27 277 @21 282 @24 290 C@28 300 @21 308 @15 309 Q@8 311 @4 304') + '" fill="none" stroke="#ffe0cc" stroke-width="1.5" opacity=".6" stroke-linecap="round"/></g>';
   s += '<g class="vp-p-slijmvlies"><path d="' + SLIJM + '" fill="' + verf.slijm + '" stroke="#af4d62" stroke-width=".8"/></g>';
   s += '<path class="vp-holte" d="' + vrouwLumen(dik) + '" fill="' + verf.holte + '" stroke="#bd6273" stroke-width=".65"/>';
   /* De twee smalle doorgangen liggen in de spierwand, als verlengde van de
@@ -187,11 +192,13 @@ function vrouwSvg(opt) {
   var doorgang = 'M' + vx(-70) + ' 130 C' + vx(-61) + ' 138 ' + vx(-52) + ' 146 ' + vx(-44) + ' 150';
   s += '<path d="' + doorgang + '" fill="none" stroke="#f8d4c7" stroke-width="2.1" stroke-linecap="round"/>' +
     '<path d="' + doorgang + '" transform="matrix(-1 0 0 1 ' + (2 * VX) + ' 0)" fill="none" stroke="#f8d4c7" stroke-width="2.1" stroke-linecap="round"/>';
-  /* kanaal door de baarmoederhals, met slijmklieren */
-  s += '<path d="M' + vx(-4) + ' 252 L' + vx(-3) + ' 312 L' + vx(3) + ' 312 L' + vx(4) + ' 252 Z" fill="' + verf.holte + '"/>' +
-    '<path d="M' + vx(-4) + ' 270 l-6 -4 M' + vx(-4) + ' 284 l-6 -3 M' + vx(-3) + ' 298 l-6 -3 M' + vx(4) + ' 270 l6 -4 M' + vx(4) + ' 284 l6 -3 M' + vx(3) + ' 298 l6 -3" stroke="' + K.spierRand + '" stroke-width="1.2" opacity=".55"/>';
-  /* baarmoedermond: de opening onderaan de hals */
-  s += '<ellipse cx="' + VX + '" cy="313" rx="6" ry="2.6" fill="#8d3a44"/>';
+  /* Binnenste vernauwing, plooien in het halskanaal en de uitwendige mond. */
+  s += '<path d="' + vrouwPad('M@-3.1 252 C@-2 260 @-5 268 @-4.8 276 C@-7 287 @-4 297 @-3 304 Q@-5 309 @-3.5 313 Q@0 316 @3.5 313 Q@5 309 @3 304 C@4 297 @7 287 @4.8 276 C@5 268 @2 260 @3.1 252 Z') +
+    '" fill="' + verf.holte + '" stroke="#a95767" stroke-opacity=".62" stroke-width=".75"/>';
+  s += '<path d="' + vrouwPad('M@-3.8 270 q-4 -1 -7 -4 M@3.8 270 q4 -1 7 -4 M@-4.7 281 q-4 -1 -7 -4 M@4.7 281 q4 -1 7 -4 M@-4.7 292 q-4 -1 -6 -3 M@4.7 292 q4 -1 6 -3 M@-3.7 303 q-3 -1 -5 -3 M@3.7 303 q3 -1 5 -3') +
+    '" stroke="#a35761" fill="none" stroke-width=".85" stroke-linecap="round" opacity=".59"/>';
+  s += '<path d="' + vrouwPad('M@-10 311 C@-6.5 314 @-3.5 312 @0 313 C@3.5 312 @6.5 314 @10 311 M@-5.8 314 Q@0 318 @5.8 314') +
+    '" fill="none" stroke="#81384f" stroke-width="1.35" stroke-linecap="round"/>';
   return s;
 }
 var VROUW_DELEN = {
@@ -207,9 +214,9 @@ function vrouwLabels() {
   return deel('eileider', 'eileider', lbl(vx(232), 50, 'eileider', 'start', vx(150), 103)) +
     deel('eierstok', 'eierstok', lbl(vx(-232), 236, 'eierstok', 'end', vx(-160), 212)) +
     deel('baarmoeder', 'baarmoeder', lbl(vx(232), 98, 'baarmoeder', 'start', vx(58), 140)) +
-    deel('slijmvlies', 'baarmoederslijmvlies', lbl(vx(232), 192, 'baarmoeder-', 'start', vx(31), 187) + '<text class="halo" x="' + vx(232) + '" y="210">slijmvlies</text>') +
+    deel('slijmvlies', 'baarmoederslijmvlies', lbl(vx(232), 192, 'baarmoeder-', 'start', vx(28), 188) + '<text class="halo" x="' + vx(232) + '" y="210">slijmvlies</text>') +
     deel('baarmoederhals', 'baarmoederhals', lbl(vx(232), 276, 'baarmoederhals', 'start', vx(22), 284)) +
-    deel('baarmoedermond', 'baarmoedermond', lbl(vx(232), 322, 'baarmoedermond', 'start', vx(5), 314)) +
+    deel('baarmoedermond', 'baarmoedermond', lbl(vx(232), 322, 'baarmoedermond', 'start', vx(8), 314)) +
     deel('vagina', 'vagina', lbl(vx(232), 400, 'vagina', 'start', vx(26), 400));
 }
 /* klikvlakken over de organen */
