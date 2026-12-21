@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#100e24"><title>Vonkenfabriek | Speelhal</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="../">Speelhal</a><span class="stamp">KAST 05 <b>✦</b> PLATFORM</span><button id="sound" aria-pressed="false">Geluid uit</button></header>
+<h1>VONKEN<span>FABRIEK</span></h1>
+<div class="stats" aria-label="Spelstand"><strong id="stage">01 / 03</strong><span>Score <b id="score">00000</b></span><span>Levens <b id="lives">3</b></span><span>Record <b id="record">00000</b></span><button id="pause" aria-label="Pauzeren" disabled>Ⅱ <span>Pauze</span></button></div>
+<section class="screen" aria-label="Speelveld">
+<canvas id="game" width="800" height="600">Dit spel heeft een browser met Canvas nodig.</canvas>
+<div class="over" id="over"><div class="panel"><div class="tag" id="tag">NACHTDIENST • 01</div><h2 id="heading">Stroom erop!</h2><p id="subtitle">Spring over gloeiende tandwielen, klim naar boven en zet de fabriek weer aan.</p><button id="primary">Speel</button></div></div>
+</section>
+<div class="touch" aria-label="Spelknoppen">
+<div class="btns"><button data-key="left" aria-label="Links">◀</button><button data-key="right" aria-label="Rechts">▶</button></div>
+<div class="btns ladder"><button data-key="up" aria-label="Klim omhoog">▲</button><button data-key="down" aria-label="Klim omlaag">▼</button></div>
+<div class="btns"><button data-key="jump" class="jump">Spring</button></div>
+</div>
+<p class="keys">← → lopen <b>·</b> ↑ ↓ klimmen <b>·</b> Spatie springen <b>·</b> P pauze</p>
+<p id="status" role="status" aria-live="polite"></p>
+</main><script src="spel.js" defer></script></html>
