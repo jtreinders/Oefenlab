@@ -15,6 +15,43 @@ const plan=[
  [[520,-1,'stroom'],[2275,1,'rem'],[4745,-1,'oefen']]
 ];
 const W=13.8,H=4.05;
+
+function elephant(g,accent){
+ // Cream silhouette, turquoise ear, and the upward curling trunk from the Oefenlab mascot.
+ g.save();
+ g.translate(-65,-57);
+ g.scale(.87,.87);
+ g.fillStyle='#fff5e3';g.strokeStyle='#16253f';g.lineWidth=7;
+ g.beginPath();
+ g.moveTo(20,110);g.quadraticCurveTo(13,93,22,69);
+ g.bezierCurveTo(28,52,47,45,65,48);
+ g.bezierCurveTo(68,31,86,24,101,29);
+ g.quadraticCurveTo(114,32,118,46);
+ g.bezierCurveTo(123,59,135,58,139,49);
+ g.quadraticCurveTo(142,43,139,35);
+ g.lineTo(150,33);
+ g.quadraticCurveTo(155,57,139,68);
+ g.quadraticCurveTo(129,75,117,72);
+ g.quadraticCurveTo(109,79,99,77);
+ g.quadraticCurveTo(96,90,100,95);
+ g.quadraticCurveTo(110,100,113,113);
+ g.lineTo(95,115);g.lineTo(87,101);g.lineTo(79,98);
+ g.lineTo(74,114);g.lineTo(60,114);g.lineTo(65,99);
+ g.quadraticCurveTo(47,104,39,100);g.lineTo(32,114);
+ g.lineTo(20,114);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(21,77);g.quadraticCurveTo(17,92,8,98);g.stroke();
+ g.fillStyle='#70dacf';
+ g.beginPath();g.moveTo(91,49);
+ g.bezierCurveTo(79,32,63,38,64,55);
+ g.bezierCurveTo(64,68,76,80,85,76);
+ g.quadraticCurveTo(93,72,92,63);g.fill();g.stroke();
+ g.fillStyle='#16253f';g.beginPath();g.arc(104,48,3.8,0,Math.PI*2);g.fill();
+ g.lineWidth=3.7;g.beginPath();g.moveTo(113,69);g.quadraticCurveTo(116,72,122,73);g.stroke();
+ // The ring supplies each sponsor's color; matching pixels make a little arcade trumpet.
+ g.fillStyle=accent;g.fillRect(126,19,7,7);g.fillRect(139,12,8,8);g.fillRect(151,21,6,6);
+ g.restore();
+}
+
 function makeArt(T,id){
  const a=cards[id],c=document.createElement('canvas');c.width=768;c.height=224;
  const g=c.getContext('2d'),p=g.createLinearGradient(0,7,700,221);
@@ -32,23 +69,13 @@ function makeArt(T,id){
  g.fillStyle='#151a2e';g.strokeStyle=a.hot;g.lineWidth=7;
  g.beginPath();g.arc(0,0,75,0,2*Math.PI);g.fill();g.stroke();
  g.fillStyle=a.ink;g.strokeStyle=a.ink;g.lineWidth=8;g.lineJoin='round';g.lineCap='round';
- if(a.mark==='rem'){
-   g.beginPath();g.arc(0,0,38,0,2*Math.PI);g.stroke();g.beginPath();g.arc(0,0,14,0,2*Math.PI);g.fill();
-   g.fillStyle=a.hot;g.fillRect(28,-27,22,55);
- }else if(a.mark==='band'){
-   g.beginPath();g.ellipse(0,0,29,53,-.42,0,2*Math.PI);g.stroke();
-   for(let j=0;j<4;j++){g.beginPath();g.moveTo(-25+j*9,-24-j*6);g.lineTo(-2+j*9,2-j*6);g.stroke();}
- }else if(a.mark==='pijl'||a.mark==='grafiek'){
-   g.beginPath();g.moveTo(-44,36);g.lineTo(-16,36);g.lineTo(+4,2);g.lineTo(38,-29);g.stroke();
-   g.beginPath();g.moveTo(15,-28);g.lineTo(38,-29);g.lineTo(39,-7);g.stroke();
-   if(a.mark==='grafiek'){g.lineWidth=5;g.beginPath();g.moveTo(-43,-40);g.lineTo(-43,47);g.lineTo(46,47);g.stroke();}
- }else if(a.mark==='vonk'){
-   g.beginPath();g.moveTo(10,-53);g.lineTo(-31,8);g.lineTo(-4,8);g.lineTo(-14,50);g.lineTo(39,-15);g.lineTo(9,-15);g.fill();
- }else{
+ if(a.site){
    g.beginPath();g.moveTo(-36,50);g.lineTo(-36,-47);g.stroke();
    for(let y=0;y<4;y++)for(let x=0;x<5;x++){
      g.fillStyle=(x+y)%2?a.hot:'#fffcf0';g.fillRect(-32+x*16,-47+y*15,16,15);
    }
+ }else{
+   elephant(g,a.hot);
  }
  g.restore();
  const tex=new T.CanvasTexture(c);tex.anisotropy=4;return tex;
