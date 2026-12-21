@@ -51,7 +51,10 @@ function shadeRoad(T,L,m){
     vec2 d=vCanyonRoad.xz-canyonPortal.xy;
     float f=dot(d,axis1)/dot(axis1,axis1);
     float lim=(1.-smoothstep(14.,21.,length(d-axis1*f)))*smoothstep(.0,.13,f)*(1.-smoothstep(.89,1.,f));
-    diffuseColor.rgb*=mix(vec3(1.),vec3(.39,.34,.34),lim*.68);`);
+    float sec=length(axis1)*f;
+    float pools=pow(.5+.5*cos((sec-.65)*1.65347),3.);
+    float spread=1.-smoothstep(4.,13.5,length(d-axis1*f));
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.49,.39,.39)+pools*spread*vec3(.37,.21,.08),lim*.82);`);
  };
  m.customProgramCacheKey=()=> 'canyon-tunnel-road-2';
  m.needsUpdate=true;
@@ -88,7 +91,7 @@ function scenery(T,L,root){
       const L1=sg*(l-1.6), L2=sg*(l-1.05);
       quad(at(p,L1,8.02),at(p,L2,8.02),at(sample(L,s+1.15),L2,8.02),at(sample(L,s+1.15),L1,8.02),0xffd092,3.8);
       const edge=sg*(l-.15);
-      quad(at(p,edge,1.35),at(q,edge,1.35),at(q,edge,1.55),at(p,edge,1.55),0xe5a25e,1.5);
+      quad(at(p,edge,1.35),at(q,edge,1.35),at(q,edge,1.55),at(p,edge,1.55),0xf7bc54,1.65);
     }
    }
  }

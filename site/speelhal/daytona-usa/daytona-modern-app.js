@@ -71,9 +71,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 $('scherm').appendChild(renderer.domElement);
 var scene = new THREE.Scene();
 var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 4000);
+var finishArt = window.DaytonaArcadeFinish;
+var rijEffecten = finishArt.effects(THREE, scene);
+var rustigBewegen = matchMedia('(prefers-reduced-motion: reduce)');
 function maatScherm() {
   var w = window.innerWidth, h = window.innerHeight;
-  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); rijEffecten.resize(h); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', maatScherm); maatScherm();
 
@@ -280,16 +283,14 @@ function bouwBaan(nr) {
   var poort = new THREE.Group();
   [-1, 1].forEach(function (s) { var p = new THREE.Mesh(new THREE.BoxGeometry(0.8, 9, 0.8), wit); p.position.set(s * (fw / 2 + 0.6), 4.5, 0); poort.add(p); });
   var balk = new THREE.Mesh(new THREE.BoxGeometry(fw + 2.2, 1.8, 0.7), poortMat); balk.position.y = 9; poort.add(balk);
-  var c2 = document.createElement('canvas'); c2.width = 512; c2.height = 64; var g2 = c2.getContext('2d');
-  g2.fillStyle = '#d8231f'; g2.fillRect(0, 0, 512, 64); g2.fillStyle = '#fff'; g2.font = 'italic 900 48px system-ui,sans-serif'; g2.textAlign = 'center'; g2.fillText('START  ·  FINISH', 256, 50);
-  var bord = new THREE.Mesh(new THREE.PlaneGeometry(fw * 0.8, 1.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2), side: THREE.DoubleSide }));
-  bord.position.set(0, 9, -0.4); bord.rotation.y = Math.PI; poort.add(bord);
+  finishArt.gantry(THREE, nr, poort, fw);
   poort.position.set(L.X[0], (L.YL[0] + L.YR[0]) / 2, L.Z[0]); poort.rotation.y = Math.atan2(L.TX[0], L.TZ[0]);
   baanGroep.add(poort);
 
   // grondvlak tot aan de horizon (gras, wolkenzee of zee)
   var grond = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ color: info.vlak }));
   grond.rotation.x = -Math.PI / 2; grond.position.y = minY - info.vlakDiep; baanGroep.add(grond);
+  var waterTijd = finishArt.terrain(THREE, grond, nr);
   // lucht
   var luchtGeo = new THREE.SphereGeometry(3000, 24, 12);
   var lc = [], boven = new THREE.Color(info.lucht[0]), onder = new THREE.Color(info.lucht[1]), tmp = new THREE.Color();
@@ -312,7 +313,7 @@ function bouwBaan(nr) {
   zon.position.set(info.zon[0] * 100, info.zon[1] * 100, info.zon[2] * 100);
 
   var vmaxAI = 84;
-  baan = { nr: nr, info: info, lijn: L, dichtbij: dichtbij, profiel: snelheidsProfiel(L, vmaxAI, 31, 14), lucht: lucht };
+  baan = { nr: nr, info: info, lijn: L, dichtbij: dichtbij, profiel: snelheidsProfiel(L, vmaxAI, 31, 14), lucht: lucht, waterTijd: waterTijd };
   // verwachte rondetijd (voor de tijdslimiet)
   var t = 0; for (i = 0; i < L.n; i++) t += L.LEN[i] / baan.profiel[i];
   baan.rondeTijd = t;
@@ -324,7 +325,8 @@ var wegMateriaal = new THREE.MeshLambertMaterial({ map: wegTextuur, side: THREE.
 var wielGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14); wielGeo.rotateZ(Math.PI / 2);
 var wielMat = new THREE.MeshLambertMaterial({ color: 0x1a1a1a });
 var glasMat = new THREE.MeshLambertMaterial({ color: 0x1d2836 });
-var schaduwMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false });
+var schaduwMat = finishArt.contactMaterial(THREE);
+var remLampen = finishArt.brakes(THREE);
 function profielGeo(pts, breedte) {
   var sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
   var g = new THREE.ExtrudeGeometry(sh, { depth: breedte, bevelEnabled: false });
@@ -355,8 +357,10 @@ function maakAuto(kleur, kleur2, nr) {
   });
   var lamp = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
   [-0.65, 0.65].forEach(function (x) { var l = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.05), lamp); l.position.set(x, 0.75, -2.52); body.add(l); });
-  var sch = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 5.2), schaduwMat); sch.rotation.x = -Math.PI / 2; sch.position.y = 0.04; g.add(sch);
+  var sch = new THREE.Mesh(new THREE.PlaneGeometry(2.75, 5.35), schaduwMat); sch.rotation.x = -Math.PI / 2; sch.position.y = 0.04; g.add(sch);
   g.userData.body = body; CanyonArt.detailCar(THREE,g,kleur,kleur2,nr);
+  var remlicht = new THREE.Mesh(remLampen.geometry, remLampen.material);
+  remlicht.visible = false; body.add(remlicht); g.userData.remlicht = remlicht;
   return g;
 }
 
@@ -521,7 +525,7 @@ function hoogte(i, f, lat) {
   return yl + (yr - yl) * u;
 }
 
-function startRace(nr) { touch.clear();
+function startRace(nr) { touch.clear(); rijEffecten.clear();
   bouwBaan(nr);
   autos.forEach(function (a) { scene.remove(a.mesh); });
   ais = []; autos = [];
@@ -722,6 +726,11 @@ function werkMeshBij(a, dt) {
   else { a.pitch = pitchDoel; a.roll = rollDoel; }
   var m = a.mesh;
   m.position.set(a.x, a.y, a.z);
+  if (m.userData.remlicht) {
+    var remt = a.speler ? spel.toestand === 'race' && spel.inv && spel.inv.rem > .08 : dt > 0 && a.v < a.visualLastV - 9 * dt && a.v > 8;
+    m.userData.remlicht.visible = !!remt;
+    if (dt > 0 && spel.toestand !== 'pauze') a.visualLastV = a.v;
+  }
   m.rotation.order = 'YXZ';
   m.rotation.set(a.pitch, a.kop, -a.roll + (a.speler ? -a.stuur * Math.min(1, a.v / 60) * 0.035 : 0));
 }
@@ -898,7 +907,7 @@ function pauze() { touch.clear();
 
 // ---------- menu ----------
 var keuze = { baan: laad('daytona-baan', 0) };
-function naarMenu() { touch.clear();
+function naarMenu() { touch.clear(); rijEffecten.clear();
   spel.toestand = 'menu'; $('menu').hidden = false; $('hud').hidden = true; $('uitslag').hidden = true; $('pauze').hidden = true; toonAanraak();
   if (audio) audio.motorGain.gain.value = 0;
   tekenMenu();
@@ -995,13 +1004,18 @@ function frame(t) {
   var dt = Math.min(0.1, (t - laatst) / 1000); laatst = t;
   if (spel.toestand === 'test') return;
   if (spel.toestand === 'menu') {
-    menuCam(dt); renderer.render(scene, camera); return;
+    menuCam(dt); if (!rustigBewegen.matches && baan && baan.waterTijd) baan.waterTijd.value += dt;
+    renderer.render(scene, camera); return;
   }
   if (spel.toestand !== 'pauze') {
     acc += dt; var n = 0;
     while (acc >= STAP && n < 12) { stap(STAP); acc -= STAP; n++; }
     if (n === 12) acc = 0;
     updateVonken(dt);
+    if (!rustigBewegen.matches && baan.waterTijd) baan.waterTijd.value += dt;
+    var actief = spel.toestand === 'race' && !rustigBewegen.matches;
+    var opRand = actief && speler.v > 14 && Math.abs(speler.lat) + 2.1 > baan.lijn.W[speler.idx] / 2;
+    rijEffecten.frame(speler, dt, actief && speler.v > 26 && speler.slip > .21, opRand && baan.nr === 1);
   }
   autos.forEach(function (a) { werkMeshBij(a, dt); });
   updateCamera(dt);
