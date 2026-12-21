@@ -10363,5 +10363,27 @@
       "img/kern-deeltjesprocessen.jpg",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "relativiteit",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Relativiteit",
+    "omschrijving": "Zie een bewegende lichtklok langzamer tikken, laat muonen door de atmosfeer vallen en lees ruimtetijddiagrammen af. Voor vwo.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1947
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/index.html",
+      "natuurkunde/relativiteit/model.js",
+      "img/relativiteit.jpg",
+      "onderdelen.js"
+    ]
   }
 ]
