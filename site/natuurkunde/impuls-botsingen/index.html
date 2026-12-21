@@ -163,7 +163,7 @@ function toonScene(d, cap) {
     if (d.vast) { info.u1 = d.vast[0]; info.u2 = d.vast[1]; info.pNa = d.m1 * d.vast[0] + d.m2 * d.vast[1]; info.ENa = M.ek(d.m1, d.vast[0]) + M.ek(d.m2, d.vast[1]); info.raakt = true; }
     S.info = info; S.duur = 4.2; S.tc = 1.7;
   }
-  if (d.type === 'afduw') { S.v2 = M.afduw(d.m1, d.v1, d.m2); S.duur = 3.5; }
+  if (d.type === 'afduw') { S.v2 = d.m1 * d.v1 / d.m2; S.duur = 3.5; }  // A gaat naar links (−v1), B naar rechts (+v2)
   if (d.type === 'stoot') { S.st = M.stoot(d.m, d.vIn, d.vUit, d.dt); S.duur = 3; }
   if (d.type === 'slinger') { S.sl = M.slinger(d.m / 1000, d.M, d.v); S.duur = 4; }
   if (d.type === 'schuin') { S.sc = M.schuin(d.v0, d.b); S.duur = 3.5; }
@@ -208,7 +208,7 @@ function kar(x, y, m, kl, label, voorkant = null, rechtsKant = true) {
   if (voorkant === 'klit') { const x0 = rechtsKant ? x + w / 2 : x - w / 2 - 4; ctx.fillStyle = '#4b5563'; ctx.fillRect(x0, y - h - 4, 4, h - 6); }
   return w;
 }
-function snelPijl(x, y, v, kl, schaal = 26) { if (Math.abs(v) < 0.02) { tekst('v = 0', x, y, { uitlijn: 'center', grootte: 12, kleur: kl }); return; } pijl(x, y - 4, x + v * schaal, y - 4, kl, `${fmt(Math.abs(v), 2)} m/s`, 2.5); }
+function snelPijl(x, y, v, kl, schaal = 26) { if (Math.abs(v) < 0.02) { tekst('v = 0', x, y, { uitlijn: 'center', grootte: 12, kleur: kl }); return; } pijl(x, y - 4, x + v * schaal, y - 4, kl, '', 2.5); tekst(`${fmt(Math.abs(v), 2)} m/s`, Math.max(40, Math.min(W - 40, x + v * schaal / 2)), y - 12, { uitlijn: 'center', grootte: 12, kleur: kl, achter: true }); }
 function impulsStaven(y0, rijen, verberg) {
   const max = Math.max(0.5, ...rijen.flatMap(r => r.p.map(Math.abs))), xm = W * 0.56, half = W * 0.36, rh = 18;
   ctx.strokeStyle = K.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm, y0 - 4); ctx.lineTo(xm, y0 + rijen.length * (rh * 3 + 14)); ctx.stroke();
@@ -249,7 +249,7 @@ function tekenBaan() {
 function tekenAfduw() {
   const ha = H * 0.42, yb = ha - 16, t = S.stil ? 0 : Math.min(S.tijd, S.duur), t0 = 0.8; if (!S.stil && S.tijd < S.duur) DIRTY = true;
   ctx.fillStyle = '#f5f7fb'; ctx.fillRect(0, 0, W, ha); ctx.fillStyle = '#9aa5b8'; ctx.fillRect(10, yb, W - 20, 5);
-  const w1 = 34 + 16 * Math.sqrt(S.m1), w2 = 34 + 16 * Math.sqrt(S.m2), vmax = Math.max(Math.abs(S.v1), Math.abs(S.v2)), sc = (W * 0.38) / (vmax * (S.duur - t0)), los = t > t0;
+  const w1 = 34 + 16 * Math.sqrt(S.m1), w2 = 34 + 16 * Math.sqrt(S.m2), vmax = Math.max(Math.abs(S.v1), Math.abs(S.v2)), sc = (W * 0.3) / (vmax * (S.duur - t0)), los = t > t0;
   const x1 = W / 2 - w1 / 2 - 8 - (los ? S.v1 * (t - t0) * sc : 0), x2 = W / 2 + w2 / 2 + 8 + (los ? S.v2 * (t - t0) * sc : 0);
   kar(x1, yb, S.m1, K.blauw, `A ${fmt(S.m1, 2)} kg`); kar(x2, yb, S.m2, '#c99a06', `B ${fmt(S.m2, 2)} kg`);
   if (!los) { ctx.beginPath(); const a = x1 + w1 / 2, b = x2 - w2 / 2; ctx.moveTo(a, yb - 22); for (let k = 1; k < 8; k++) ctx.lineTo(a + (b - a) * k / 8, yb - 22 + (k % 2 ? -5 : 5)); ctx.lineTo(b, yb - 22); ctx.strokeStyle = K.vak; ctx.lineWidth = 2; ctx.stroke(); }
@@ -310,7 +310,7 @@ function tekenSlinger() {
 function tekenSchuin() {
   const sc = S.sc, t = S.stil ? 0 : Math.min(S.tijd, S.duur), tc = 1.4, ha = H * 0.56, r = 16, cx = W * 0.42, cy = ha * 0.5; if (!S.stil && S.tijd < S.duur) DIRTY = true;
   ctx.fillStyle = '#1f7a4d'; ctx.fillRect(0, 0, W, ha); ctx.strokeStyle = '#7a4a1f'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, W - 8, ha - 8);
-  const off = S.b * 2 * r, k = 60 * (W / 700);
+  const off = S.b * 2 * r, k = Math.min(W * 0.5, ha * 0.4) / (S.v0 * (S.duur - tc));
   // ball 2 staat in het midden; bal 1 raakt hem met verschuiving off (boven het midden)
   const raakX = cx - Math.sqrt(Math.max(0, 4 * r * r - off * off)), raakY = cy - off;
   let x1, y1, x2 = cx, y2 = cy;
@@ -319,11 +319,11 @@ function tekenSchuin() {
   ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(20, raakY); ctx.lineTo(raakX, raakY); ctx.stroke(); ctx.setLineDash([]);
   bol(x1, y1, r, '#fff'); bol(x2, y2, r, '#f5c542');
   // impulsdiagram
-  const bx = W * 0.18, by = ha + (H - ha) * 0.62, L = Math.min(W * 0.5, (H - ha) * 1.2) / Math.max(S.v0, 0.1) * 0.9;
+  const bx = W * 0.15, by = ha + 26, L = Math.min(W * 0.62 / S.v0, (H - ha - 62) / (0.5 * S.v0));
   pijl(bx, by, bx + S.v0 * L, by, K.ink, 'p vóór', 3);
   if (!(S.verberg && S.stil)) {
     const ex = bx + Math.cos(sc.r2) * sc.v2 * L, ey = by - Math.sin(sc.r2) * sc.v2 * L;
-    pijl(bx, by, ex, ey, K.geel, 'p₂', 3); pijl(ex, ey, bx + S.v0 * L, by, K.blauw, 'p₁', 3);
+    pijl(bx, by, ex, ey, K.geel, '', 3); pijl(ex, ey, bx + S.v0 * L, by, K.blauw, '', 3); tekst('p₂', (bx + ex) / 2 - 8, (by + ey) / 2 + 16, { grootte: 13, kleur: K.geel, uitlijn: 'right' }); tekst('p₁', (ex + bx + S.v0 * L) / 2 + 10, (ey + by) / 2 + 4, { grootte: 13, kleur: K.blauw });
     tekst(`hoek tussen de banen: 90° · v₁ = ${fmt(sc.v1, 3)} m/s, v₂ = ${fmt(sc.v2, 3)} m/s`, W / 2, H - 10, { uitlijn: 'center', grootte: 12 });
   }
 }
@@ -499,7 +499,7 @@ function startVrij(i = V.i) { V.i = i; vrijBeeld(SIT[i], true); }
 function vrijBeeld(s, stil = false) {
   const b = V.b, a = V.a;
   if (s.soort === 'baan') { const info = M.botsInfo(b.m1, b.v1, b.m2, b.v2, b.e); toonScene({ type: 'baan', ...b, stil }, ['Botsingsbaan', stil ? 'Stel de karretjes in en druk op ▶ Botsen.' : info.raakt ? `Impuls vóór ${fmt(info.pVoor, 3)} = na ${fmt(info.pNa, 3)} kg m/s` : 'B is sneller dan A: ze botsen niet.']); }
-  if (s.soort === 'afduw') toonScene({ type: 'afduw', ...a, stil }, ['Uit elkaar', stil ? 'Druk op ▶ Loslaten.' : `A: ${fmt(-a.v1, 3)} m/s · B: ${fmt(M.afduw(a.m1, a.v1, a.m2), 3)} m/s`]);
+  if (s.soort === 'afduw') toonScene({ type: 'afduw', ...a, stil }, ['Uit elkaar', stil ? 'Druk op ▶ Loslaten.' : `A: ${fmt(-a.v1, 3)} m/s · B: +${fmt(a.m1 * a.v1 / a.m2, 3)} m/s`]);
   if (s.soort === 'stoot') { const st = M.stoot(V.s.m, V.s.vIn, V.s.vUit, V.s.dt / 1000); toonScene({ type: 'stoot', m: V.s.m, vIn: V.s.vIn, vUit: V.s.vUit, dt: V.s.dt / 1000, stil }, ['Stoot', `Δp = ${fmt(st.dp, 3)} N s · F<sub>gem</sub> = ${fmt(st.Fgem, 3)} N`]); }
   if (s.soort === 'slinger') { const r = M.slinger(V.sl.m / 1000, V.sl.M, V.sl.v); toonScene({ type: 'slinger', ...V.sl, stil }, ['Ballistische slinger', `u = ${fmt(r.u, 3)} m/s · h = ${fmt(r.h * 100, 3)} cm`]); }
   if (s.soort === 'schuin') toonScene({ type: 'schuin', v0: 3, b: V.sch.b, stil }, ['Schuine botsing', `Treffer ${fmt(V.sch.b, 2)} van de diameter naast het midden.`]);
@@ -554,7 +554,7 @@ function bindBaan(s) {
     fb.className = 'fb info'; fb.innerHTML = !i.raakt ? '<b>Geen botsing.</b> B rijdt sneller dan A (of van A weg).' : `<b>Na de botsing: v<sub>A</sub> = ${fmt(i.u1, 3)} m/s, v<sub>B</sub> = ${fmt(i.u2, 3)} m/s.</b>${p ? (p === echt ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet.') : ''}`; $('#vpred').value = ''; };
   werk();
 }
-function bindAfduw(s) { const a = V.a, werk = () => { const v2 = M.afduw(a.m1, a.v1, a.m2); $('#atab').innerHTML = `<tr><td>v<sub>A</sub> · v<sub>B</sub></td><td>${fmt(-a.v1, 3)} · ${fmt(v2, 3)} m/s</td></tr><tr><td>p<sub>A</sub> + p<sub>B</sub></td><td>${fmt(-a.m1 * a.v1, 3)} + ${fmt(a.m2 * v2, 3)} = 0</td></tr>`; };
+function bindAfduw(s) { const a = V.a, werk = () => { const v2 = a.m1 * a.v1 / a.m2; $('#atab').innerHTML = `<tr><td>v<sub>A</sub> · v<sub>B</sub> (rechts positief)</td><td>${fmt(-a.v1, 3)} · ${fmt(v2, 3)} m/s</td></tr><tr><td>p<sub>A</sub> + p<sub>B</sub></td><td>${fmt(-a.m1 * a.v1, 3)} + ${fmt(a.m2 * v2, 3)} = 0</td></tr>`; };
   schuifBind([['am1', 'm1', v => fmt(v, 2) + ' kg'], ['am2', 'm2', v => fmt(v, 2) + ' kg'], ['av1', 'v1', v => fmt(v, 3) + ' m/s']], a, s, werk); $('#start').onclick = () => vrijBeeld(s, false); werk(); }
 function bindStoot(s) { const q = V.s, werk = () => { const st = M.stoot(q.m, q.vIn, q.vUit, q.dt / 1000); $('#stab').innerHTML = `<tr><td>Δp = m·(v<sub>heen</sub> + v<sub>terug</sub>)</td><td>${fmt(st.dp, 3)} N s</td></tr><tr><td>F<sub>gem</sub> = Δp/Δt</td><td>${fmt(st.Fgem, 3)} N</td></tr><tr><td>F<sub>max</sub> (halve sinus)</td><td>${fmt(st.Fmax, 3)} N</td></tr>`; };
   schuifBind([['sm', 'm', v => fmt(v, 3) + ' kg'], ['svi', 'vIn', v => v + ' m/s'], ['svu', 'vUit', v => v + ' m/s'], ['sdt', 'dt', v => v + ' ms']], q, s, werk); $('#start').onclick = () => vrijBeeld(s, false); werk(); }
