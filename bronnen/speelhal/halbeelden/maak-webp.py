@@ -9,6 +9,7 @@ kaders = {
     "deeltjesstorm": (0, .34, 1, .91),
     "reactie-rush": (0, .47, 1, 1),
     "zoutentetris": (0, .38, 1, 1),
+    "sterrenzwerm": (0, .12, 1, .92),
 }
 uitvoer.mkdir(parents=True, exist_ok=True)
 for bron in sorted(frames.glob("*.png")):
