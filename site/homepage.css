@@ -75,7 +75,6 @@ a { color: inherit; text-underline-offset: .2em; }
 
 .search-card { padding: clamp(14px, 1.25vw, 20px) clamp(14px, 2vw, 29px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .search-card h2 { font-size: clamp(1.5rem, 2.25vw, 2.18rem); letter-spacing: -.03em; margin-bottom: 12px; }
-.search-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 19%); gap: clamp(15px, 2vw, 30px); }
 .search-controls { display: grid; gap: 9px; min-width: 0; }
 .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 button, input, select { font: inherit; }
@@ -89,9 +88,12 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
 .filter-grid label { min-width: 0; font-size: .9rem; font-weight: 700; }
 .filter-grid select { margin-top: 3px; appearance: none; background: var(--card) url("img/homepage/chevron.svg") right 10px center / 14px no-repeat; padding-inline-end: 28px; font-weight: 400; text-overflow: ellipsis; }
-.filter-help { border-inline-start: 1px solid var(--line); padding-inline-start: 16px; font-size: .91rem; }
-.filter-help summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-.filter-help p { padding-bottom: 4px; }
+/* Uitgebreid zoeken (besluit JT 21-12-2026): de filters staan standaard ingeklapt. */
+.uitgebreid summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.uitgebreid summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.uitgebreid[open] summary { margin-bottom: 6px; }
+.uitgebreid #filters-aan { display: inline-block; margin-inline-start: 4px; font-weight: 400; text-decoration: none; }
+.filter-uitleg { margin-top: 8px; font-size: .91rem; }
 .secondary:hover { background-color: var(--tool-card); }
 
 .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)); gap: 7px; }
@@ -140,8 +142,6 @@ footer p + p { margin-top: 8px; }
   .subject-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (max-width: 840px) {
-  .search-layout { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-  .filter-help { border: 0; padding-inline-start: 0; }
   .search-card { padding-block-end: 7px; }
   .hero-inner { min-height: 221px; }
 }
@@ -189,6 +189,14 @@ footer p + p { margin-top: 8px; }
 .subject-info-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; width:max-content; max-width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font-weight:700; text-underline-offset:3px; }
 .subject-info-link:hover { border-color:var(--accent,#1d4fd8); }
 .topic-heading { margin:0; font-size:1.05rem; }
+/* Knoppen naar de groepen van een vak (besluit JT 21-12-2026). */
+.groep-nav ul { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.groep-nav a { display:inline-flex; align-items:center; min-height:44px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+.groep-nav a:hover { border-color:var(--accent,#1d4fd8); text-decoration:underline; }
+.groep-nav a:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.groep-aantal { margin-inline-start:4px; font-weight:400; color:var(--muted); }
+.topic-heading:focus { outline:none; }
+.topic-heading:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 .app-card { position:relative; min-width:0; overflow-wrap:anywhere; }
 .app-card h4 { margin:0 0 10px; font-size:1.12rem; }
 .app-card p { margin-bottom:0; }
