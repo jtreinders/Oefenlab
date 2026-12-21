@@ -86,6 +86,7 @@
     <p><b>Zonnecel.</b> Het model rekent met een gelijk aantal fotonen per energie-interval tussen 0 en E<sub>max</sub>. Dan is het deel elektrische energie 2x(1 − x) met x = E<sub>gap</sub>/E<sub>max</sub>, met een optimum van 50 % bij x = ½. Echte zonnecellen halen minder; het model laat alleen zien waarom er een optimum is.</p>
     <p><b>Meetreeksen.</b> De meetpunten in Vrij proberen hebben een vaste, kleine meetfout (enkele procenten); in Oefenen is die willekeurig. ‘Recht door de oorsprong’ betekent hier: de punten wijken gemiddeld minder dan 5 % af van de beste lijn door de oorsprong.</p>
     <p><b>Examens en bronnen.</b> Opgaven in eigen woorden en met eigen getallen naar examencontexten: vwo 2015-I (tokamak/ITER), vwo 2018-I (trillend koord, zonnepaneel en accu, uitrijdende auto). De zonneauto (World Solar Challenge) en het slingerpracticum sluiten aan bij gangbare lesmethoden voor 6 vwo. De examens staan op examenblad.nl.</p>
+    <p><b>Hergebruikte onderdelen.</b> Auto en bal komen uit gedeeld/voertuigen.js (zoals in Bewegingsdiagrammen en Remweg), de zon en planeet uit Gravitatie, de atoommodellen van Rutherford, Chadwick en Schrödinger uit het gedeelde kernbeeld. Krachtpijlen staan op schaal met een vast lijntje in newton.</p>
     <p><b>Niet in dit lab.</b> Impuls en botsingen in detail: zie het lab Impuls en botsingen. Gravitatie en banen: zie Gravitatie. Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
 </div>
@@ -102,6 +103,8 @@
 <script type="module">
 import * as M from './model.js';
 import { maakKernbeeld, PROEF_ELEMENTEN } from '../../gedeeld/kernbeeld.js';
+import { voertuigDefs, teken as tekenVoertuig } from '../../gedeeld/voertuigen.js';
+import { tekenHemellichaam } from '../gravitatielab/planeten.js';
 const { fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -150,6 +153,25 @@ function pijl(x1, y1, x2, y2, kleur, label, dik = 3) {
 function bol(x, y, r, vul, rand = K.ink) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fillStyle = vul; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = rand; ctx.stroke(); }
 function lijn(pts, kleur, dik = 2, stippel = null) { if (pts.length < 2) return; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = kleur; ctx.lineWidth = dik; ctx.setLineDash(stippel || []); ctx.stroke(); ctx.setLineDash([]); }
 function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+/* ---------- tekeningen uit gedeeld/voertuigen.js (zelfde als in Bewegingsdiagrammen en Remweg) ---------- */
+const VT = new Map();
+function voertuig(naam, opties, x, y, s) {
+  const key = naam + JSON.stringify(opties);
+  let im = VT.get(key);
+  if (!im) {
+    im = new Image();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -100 240 120" width="480" height="240">${voertuigDefs()}${tekenVoertuig(naam, { ...opties, x: 0, y: 0, schaal: 1 })}</svg>`;
+    im.onload = () => { DIRTY = true; }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); VT.set(key, im);
+  }
+  if (im.complete && im.naturalWidth) ctx.drawImage(im, x - 120 * s, y - 100 * s, 240 * s, 120 * s);
+}
+const wielStand = a => Math.round(((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 12) / 12 * 2 * Math.PI;
+/* krachtenschaal (afspraak JT 16-12-2026): een vast lijntje met het aantal newton */
+function krachtSchaal(x, y, px, N) {
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.moveTo(x, y); ctx.lineTo(x + px, y); ctx.moveTo(x + px, y - 4); ctx.lineTo(x + px, y + 4); ctx.stroke();
+  tekst(`= ${fmt(N, 2)} N`, x + px + 6, y + 5, { grootte: 12, achter: true });
+}
 
 /* ---------- assenstelsel ---------- */
 function mooiStap(bereik) { const r = bereik / 5, e = 10 ** Math.floor(Math.log10(r)), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
@@ -278,7 +300,10 @@ function tekenObject(id, cx, yb, s, k) {
     ctx.beginPath(); ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx - h * 0.1, yb - 2); ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx + h * 0.1, yb - 2);
     ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx, yb - h * 0.78); ctx.moveTo(cx, yb - h * 0.72); ctx.lineTo(cx - h * 0.16, yb - h * 0.5); ctx.moveTo(cx, yb - h * 0.72); ctx.lineTo(cx + h * 0.16, yb - h * 0.5); ctx.stroke();
     bol(cx, yb - h * 0.78 - r, r, '#f3d6bd');
-    pijl(cx + h * 0.24, yb - h * 0.6, cx + h * 0.24, yb - h * 0.6 + Math.min(90, 9 * k ** 3), K.vak, 'F<sub>z</sub>', 2);
+    const lang = 10 * k ** 3, max = yb - 30;
+    pijl(cx, yb - h * 0.45, cx, yb - h * 0.45 + Math.min(lang, max), K.vak, 'F<sub>z</sub>', 2);
+    if (k !== 1 && lang > max) tekst('pijl ingekort', cx + 8, yb - h * 0.45 + max / 2, { grootte: 11, kleur: K.vak, achter: true });
+    if (k === 1) { ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 60, 34); ctx.lineTo(cx - 50, 34); ctx.stroke(); tekst('= F<sub>z</sub> van de kleuter', cx - 46, 38, { grootte: 11, achter: true }); }
   } else if (id === 'bol') {
     const r = z * 0.42, g_ = ctx.createRadialGradient(cx - r * 0.3, yb - r - r * 0.3, r * 0.1, cx, yb - r, r); g_.addColorStop(0, '#9ec5ff'); g_.addColorStop(1, '#2d5fb3');
     ctx.beginPath(); ctx.arc(cx, yb - r, r, 0, 7); ctx.fillStyle = g_; ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke();
@@ -372,13 +397,13 @@ function tekenModel() {
   tekst(`t = ${fmt(st.t / ts, 3)} ${ts > 1 ? 'h' : 's'} · ${kaal(Mo.vars[v]).split(' ')[0]} = ${fmt(st[v], 3)}`, b.x + b.w, b.y + 10, { uitlijn: 'right', grootte: 12, achter: true });
 }
 function weg(ha) { ctx.fillStyle = '#c9ced8'; ctx.fillRect(0, ha - 24, W, 24); ctx.strokeStyle = '#fff'; ctx.setLineDash([16, 14]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, ha - 12); ctx.lineTo(W, ha - 12); ctx.stroke(); ctx.setLineDash([]); }
-function auto(x, y, kl = K.vak, zon = false) {
-  ctx.fillStyle = kl; rrect(x - 26, y - 16, 52, 12, 5); ctx.fill(); if (!zon) { rrect(x - 14, y - 26, 28, 12, 5); ctx.fill(); } else { ctx.fillStyle = '#1e3a8a'; ctx.fillRect(x - 24, y - 20, 48, 4); }
-  bol(x - 15, y - 3, 5, '#333'); bol(x + 15, y - 3, 5, '#333');
+function auto(x, y, afstand = 0, zon = false) {
+  voertuig('auto', { wiel: wielStand(afstand / 0.32), kleur: zon ? '#0f766e' : K.vak }, x, y, 0.42);
+  if (zon) { ctx.fillStyle = '#1e3a8a'; ctx.fillRect(x - 30, y - 32, 50, 4); ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1; ctx.strokeRect(x - 30, y - 32, 50, 4); }
 }
 function animAuto(st, ha) {
   weg(ha); const schaal = 40, xp = 30 + ((st.x * schaal) % (W - 60) + (W - 60)) % (W - 60);
-  auto(S.M.id === 'uitrijden' ? 30 + ((st.x * 0.6) % (W - 60)) : xp, ha - 18);
+  auto(S.M.id === 'uitrijden' ? 40 + ((st.x * 0.6) % (W - 80)) : xp, ha - 14, st.x);
   tekst(`v = ${fmt(st.v ?? S.p.v, 3)} m/s`, 12, 22, { grootte: 14 });
   tekst(`x = ${fmt(st.x, 3)} m`, 12, 42, { grootte: 13, vet: false });
 }
@@ -394,17 +419,21 @@ function animVeer(st, ha) {
   const x0 = W * 0.5, sc = Math.min(40, (W * 0.4) / 3.2), y = ha * 0.55, xb = x0 + st.u * sc;
   ctx.fillStyle = '#8b95a7'; ctx.fillRect(14, y - 30, 8, 60);
   ctx.beginPath(); ctx.moveTo(22, y); const nZ = 14; for (let k = 1; k < nZ; k++) ctx.lineTo(22 + (xb - 22 - 20) * k / nZ, y + (k % 2 ? -10 : 10)); ctx.lineTo(xb - 20, y); ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = K.blauw; rrect(xb - 20, y - 18, 40, 36, 5); ctx.fill();
+  ctx.fillStyle = K.blauw; rrect(xb - 20, y - 18, 40, 36, 5); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.3; ctx.stroke();
   ctx.setLineDash([3, 4]); ctx.strokeStyle = K.soft; ctx.beginPath(); ctx.moveTo(x0, y - 34); ctx.lineTo(x0, y + 34); ctx.stroke(); ctx.setLineDash([]);
   tekst('evenwicht', x0, y + 48, { uitlijn: 'center', grootte: 11, kleur: K.soft });
-  if (Math.abs(st.F) > 1e-3) pijl(xb, y - 26, xb + Math.max(-60, Math.min(60, st.F * 60)), y - 26, K.vak, 'F', 2.5);
+  const Fmax = S.p.C * S.p.u0, pxN = 60 / Fmax;
+  if (Math.abs(st.F) > 1e-3) pijl(xb, y, xb + st.F * pxN, y, K.vak, 'F', 2.5);
+  krachtSchaal(W - 150, ha - 16, 30, Fmax / 2);
 }
 function animVal(st, ha) {
   const h0 = S.p.h0, x = W * 0.28, top = 16, bod = ha - 10, y = bod - (st.h / h0) * (bod - top);
   ctx.fillStyle = '#9bbf6a'; ctx.fillRect(0, bod, W, ha - bod);
-  bol(x, y, 9, K.blauw);
-  pijl(x + 16, y, x + 16, y + 26, K.vak, 'F<sub>z</sub>', 2.5);
-  const fw = st.Fw ?? 0; if (Math.abs(fw) > 0.02) pijl(x - 16, y, x - 16, y - Math.min(26, 26 * Math.abs(fw) / (S.p.m * 9.81)), K.groen, 'F<sub>w</sub>', 2.5);
+  voertuig('bal', { straal: 16, wiel: wielStand(st.t * 3) }, x, y + 9, 0.6);
+  const px = 30, Fz = S.p.m * 9.81;
+  pijl(x, y, x, y + px, K.vak, 'F<sub>z</sub>', 2.5);
+  const fw = st.Fw ?? 0; if (Math.abs(fw) > 0.02) pijl(x, y, x, y - px * Math.abs(fw) / Fz, K.groen, 'F<sub>w</sub>', 2.5);
+  krachtSchaal(W * 0.52, ha - 26, px / 2, Fz / 2);
   tekst(`h = ${fmt(Math.max(0, st.h), 3)} m`, W * 0.52, 30, { grootte: 14 }); tekst(`v = ${fmt(st.v, 3)} m/s`, W * 0.52, 52, { grootte: 14 });
   tekst(`v<sub>eind</sub> = √(mg/k) = ${fmt(Math.sqrt(S.p.m * 9.81 / S.p.kw), 3)} m/s`, W * 0.52, 74, { grootte: 12, vet: false });
 }
@@ -423,7 +452,7 @@ function animZon(st, ha) {
   const f = Math.min(1, st.t / 50400), sx = 30 + f * (W - 60), sy = ha - 30 - Math.sin(f * Math.PI) * (ha - 60);
   const lucht = ctx.createLinearGradient(0, 0, 0, ha); lucht.addColorStop(0, '#cfe4ff'); lucht.addColorStop(1, '#fff2d9'); ctx.fillStyle = lucht; ctx.fillRect(0, 0, W, ha);
   bol(sx, sy, 13, '#ffd34d', '#e0a800');
-  weg(ha); auto(30 + ((st.x * 0.004) % (W - 60)), ha - 18, K.vak, true);
+  weg(ha); auto(40 + ((st.x * 0.004) % (W - 80)), ha - 14, st.x, true);
   tekst(`P = ${fmt(Math.max(0, st.P), 3)} W · v = ${fmt(st.v, 3)} m/s (${fmt(st.v * 3.6, 3)} km/h)`, 12, 20, { grootte: 13, achter: true });
   tekst(`afgelegd: ${fmt(st.x / 1000, 3)} km`, 12, 40, { grootte: 12, vet: false, achter: true });
 }
@@ -432,7 +461,7 @@ function tekenPlaneet(i) {
   const X = x => cx + x * s, Y = y => cy - y * s;
   ctx.fillStyle = '#0d1628'; ctx.fillRect(0, 0, W, H);
   lijn(pts.slice(0, i + 1).map(p => [X(p.x), Y(p.y)]), 'rgba(255,170,110,.9)', 1.8);
-  bol(cx, cy, 10, '#ffd34d', '#e0a800'); bol(X(pts[i].x), Y(pts[i].y), 5, '#8cbcff', '#fff');
+  try { tekenHemellichaam(ctx, 'zon', cx, cy, 13); const px_ = X(pts[i].x), py_ = Y(pts[i].y); tekenHemellichaam(ctx, 'aarde', px_, py_, 7, { rot: S.tijd * 2, licht: Math.atan2(py_ - cy, cx - px_) }); } catch (e) { bol(cx, cy, 10, '#ffd34d', '#e0a800'); bol(X(pts[i].x), Y(pts[i].y), 5, '#8cbcff', '#fff'); }
   bol(X(0), Y(10), 3, '#fff', '#fff');
   tekst(`macht = ${fmt(S.p.macht, 3)}`, 14, 24, { grootte: 14, kleur: '#eef2f8' });
   tekst(S.p.macht === -2 ? 'gesloten ellips' : 'de ellips draait door: geen gesloten baan', 14, 44, { grootte: 12, kleur: '#b4bfd2', vet: false });
