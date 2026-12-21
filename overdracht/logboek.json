@@ -10296,5 +10296,27 @@
       "natuurkunde/rekenen-met-formules/index.html",
       "natuurkunde/rekenen-met-formules/kern.js"
     ]
+  },
+  {
+    "id": "energiebanden-en-halfgeleiders",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Energiebanden en halfgeleiders",
+    "omschrijving": "Ontdek waarom metalen geleiden en diamant niet. Met NTC, LDR, zonnecel, led en het practicum Planck bepalen met leds.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1942
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/energiebanden/model.js",
+      "img/energiebanden.jpg",
+      "onderdelen.js"
+    ]
   }
 ]
