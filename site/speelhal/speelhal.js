@@ -50,13 +50,40 @@
     d.querySelector('#draaiToch').onclick = () => document.body.classList.add('rechtop');
   }
   const draaiActief = () => { const d = document.getElementById('draai'); return !!d && getComputedStyle(d).display !== 'none'; };
-  /* Op een aanraakscherm: volledig scherm en liggend vastzetten (werkt op Android; iPhone negeert dit). */
+  /* Volledig scherm: de gewone Fullscreen-API, en de oudere webkit-schrijfwijze voor iPad.
+     iPhone kent geen volledig scherm voor webpagina's; daar helpt alleen 'Zet op beginscherm' (zie beginschermTip). */
+  const VS = {
+    element: () => document.fullscreenElement || document.webkitFullscreenElement || null,
+    kan: () => { const el = document.documentElement; return !!(el.requestFullscreen || el.webkitRequestFullscreen); },
+    aan: () => { const el = document.documentElement; try { const r = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null; return r && r.then ? r : Promise.resolve(); } catch (e) { return Promise.reject(e); } },
+    uit: () => { try { const r = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen ? document.webkitExitFullscreen() : null; return r && r.then ? r : Promise.resolve(); } catch (e) { return Promise.reject(e); } }
+  };
+  const alsApp = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches));
+  const isIPhone = () => /iPhone|iPod/.test(navigator.userAgent || '');
+  /* iPhone in Safari: eenmalig per bezoek uitleggen hoe je de Speelhal zonder adresbalk speelt. */
+  function beginschermTip() {
+    if (!isIPhone() || alsApp() || VS.kan()) return;
+    try { if (sessionStorage.getItem('speelhal_tipBeginscherm')) return; sessionStorage.setItem('speelhal_tipBeginscherm', '1'); } catch (e) {}
+    const d = document.createElement('div');
+    d.id = 'tipBeginscherm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'tipKop');
+    d.style.cssText = 'position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(7,6,15,.88);padding:16px';
+    d.innerHTML = '<div style="max-width:420px;background:#14112a;border:2px solid #3ee8ff;border-radius:12px;padding:16px 18px;color:#ecf3ff;font:17px/1.45 \'Atkinson Hyperlegible\',sans-serif">' +
+      '<p id="tipKop" style="margin:0 0 8px;font-weight:700;color:#ffe14d">Volledig scherm op een iPhone</p>' +
+      '<p style="margin:0 0 8px">Safari laat een webpagina niet het hele scherm vullen. Zo kan het wel:</p>' +
+      '<ol style="margin:0 0 8px;padding-left:22px"><li>Tik op <b>Delen</b>: het vierkantje met de pijl omhoog. Zie je dat niet, tik dan eerst op <b>···</b>.</li><li>Kies <b>Zet op beginscherm</b>.</li><li>Open de Speelhal vanaf je beginscherm.</li></ol>' +
+      '<p style="margin:0 0 12px;color:#b9c3dd;font-size:15px">Let op: in die app begin je met lege records. Je scores in Safari blijven in Safari.</p>' +
+      '<button type="button" style="min-height:44px;padding:6px 18px;border-radius:8px;border:2px solid #ffe14d;background:#ffe14d;color:#07060f;font:700 16px \'Atkinson Hyperlegible\',sans-serif;cursor:pointer">Oké, nu even zo</button></div>';
+    const knop = d.querySelector('button'), terug = document.activeElement;
+    const sluit = () => { d.remove(); if (terug && terug.focus) terug.focus(); };
+    knop.onclick = sluit; d.addEventListener('keydown', e => { if (e.key === 'Escape') sluit(); });
+    document.body.appendChild(d); knop.focus();
+  }
+  /* Op een aanraakscherm: volledig scherm en liggend vastzetten (Android en iPad; iPhone negeert dit). */
   function groot() {
     try {
       if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
-      const el = document.documentElement;
-      if (!document.fullscreenElement && el.requestFullscreen) {
-        el.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock(window.Speelhal.staand ? 'portrait' : 'landscape').catch(() => {})).catch(() => {});
+      if (!VS.element() && VS.kan()) {
+        VS.aan().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock(window.Speelhal.staand ? 'portrait' : 'landscape').catch(() => {})).catch(() => {});
       }
     } catch (e) {}
   }
@@ -89,14 +116,16 @@
       document.body.classList.toggle('vol', v); zet('vol', v); tekst();
       try {
         const el = document.documentElement;
-        if (v && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
-        if (!v && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        if (v && !VS.element() && VS.kan()) VS.aan().catch(() => {});
+        if (!v && VS.element()) VS.uit().catch(() => {});
+        if (v) beginschermTip();
       } catch (e) {}
       if (laatste) pasAan(...laatste);
       setTimeout(() => { if (laatste) pasAan(...laatste); dispatchEvent(new Event('resize')); }, 250);
     };
     k.onclick = () => zetVol(!document.body.classList.contains('vol'));
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('vol') && laatste) setTimeout(() => pasAan(...laatste), 100); });
+    const naWissel = () => { if (!VS.element() && document.body.classList.contains('vol') && laatste) setTimeout(() => pasAan(...laatste), 100); };
+    document.addEventListener('fullscreenchange', naWissel); document.addEventListener('webkitfullscreenchange', naWissel);
     (bed || document.body).appendChild(k);   // in de knoppenbalk van het spel, anders rechtsboven
     if (instellingen.vol) document.body.classList.add('vol');
     tekst();

@@ -1,0 +1,16 @@
+{
+  "name": "Speelhal",
+  "short_name": "Speelhal",
+  "description": "Arcadekasten van Oefenlab.",
+  "start_url": "../",
+  "scope": "../../",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#07060f",
+  "theme_color": "#07060f",
+  "lang": "nl",
+  "icons": [
+    { "src": "icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icoon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
