@@ -58,10 +58,52 @@ function path(ps,col,dashed){
  if(ps.length<2)return;g.save();g.lineWidth=dashed?2.2:3;g.strokeStyle=col;if(dashed)g.setLineDash([2,7]);g.lineCap='round';
  g.beginPath();ps.forEach(([x,y],i)=>{if(i)g.lineTo(x,y);else g.moveTo(x,y);});g.stroke();g.restore();
 }
+function elephantPilot(){
+ // Cream silhouette, turquoise ear, and the upward curling trunk from the Oefenlab mascot.
+ g.save();
+ g.translate(-11,-17);
+ g.scale(.16,.16);
+ g.fillStyle='#fff5e3';g.strokeStyle='#16253f';g.lineWidth=7;
+ g.beginPath();
+ g.moveTo(20,110);g.quadraticCurveTo(13,93,22,69);
+ g.bezierCurveTo(28,52,47,45,65,48);
+ g.bezierCurveTo(68,31,86,24,101,29);
+ g.quadraticCurveTo(114,32,118,46);
+ g.bezierCurveTo(123,59,135,58,139,49);
+ g.quadraticCurveTo(142,43,139,35);
+ g.lineTo(150,33);
+ g.quadraticCurveTo(155,57,139,68);
+ g.quadraticCurveTo(129,75,117,72);
+ g.quadraticCurveTo(109,79,99,77);
+ g.quadraticCurveTo(96,90,100,95);
+ g.quadraticCurveTo(110,100,113,113);
+ g.lineTo(95,115);g.lineTo(87,101);g.lineTo(79,98);
+ g.lineTo(74,114);g.lineTo(60,114);g.lineTo(65,99);
+ g.quadraticCurveTo(47,104,39,100);g.lineTo(32,114);
+ g.lineTo(20,114);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(21,77);g.quadraticCurveTo(17,92,8,98);g.stroke();
+ g.fillStyle='#70dacf';
+ g.beginPath();g.moveTo(91,49);
+ g.bezierCurveTo(79,32,63,38,64,55);
+ g.bezierCurveTo(64,68,76,80,85,76);
+ g.quadraticCurveTo(93,72,92,63);g.fill();g.stroke();
+ g.fillStyle='#16253f';g.beginPath();g.arc(104,48,3.8,0,Math.PI*2);g.fill();
+ g.lineWidth=3.7;g.beginPath();g.moveTo(113,69);g.quadraticCurveTo(116,72,122,73);g.stroke();
+
+ g.restore();
+}
+const still=window.matchMedia('(prefers-reduced-motion: reduce)');
 function probe(x,y,a){
  g.save();g.translate(x,y);g.rotate(a);g.shadowColor='#7affee';g.shadowBlur=14;
+ if(mission.daily&&mode==='vlucht'&&flight.t<.24&&!still.matches){
+  const fuel=1-flight.t/.24;
+  g.save();g.globalAlpha=fuel;g.fillStyle='#5dfff1';
+  g.beginPath();g.moveTo(-7,-3);g.lineTo(-8-20*fuel,0);g.lineTo(-7,3);g.closePath();g.fill();g.restore();
+ }
  g.fillStyle='#bafff4';g.strokeStyle='#e2ffff';g.lineWidth=1.7;g.beginPath();g.moveTo(12,0);g.lineTo(1,-6.8);g.lineTo(-8,-6.8);g.lineTo(-6,0);g.lineTo(-8,6.8);g.lineTo(1,6.8);g.closePath();g.fill();g.stroke();
- g.fillStyle='#2c73a8';arc(2,0,3.8);g.fill();g.restore();
+ g.fillStyle='#2c73a8';arc(2,0,3.8);g.fill();
+ if(mission.daily){g.shadowBlur=0;elephantPilot();}
+ g.restore();
 }
 function draw(){
  backdrop();l.planets.forEach(planet);
