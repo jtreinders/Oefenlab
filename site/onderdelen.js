@@ -476,7 +476,8 @@ window.ONDERDELEN = [
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
-  },  {
+  },
+  {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Energiebanden en halfgeleiders",
     schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
