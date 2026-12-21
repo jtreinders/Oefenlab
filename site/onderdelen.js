@@ -2088,7 +2088,16 @@ window.ONDERDELEN = [
     tekst: "Impuls, impulsbehoud, de stoot F·Δt = Δp en elastische botsingen, met een botsingsbaan.", zoektekst: "Impuls p = m·v, impulsbehoud bij botsen en afduwen, samen verder of terugkaatsen, de stoot en het (F,t)-diagram, airbag en kreukelzone, elastische en niet-elastische botsingen, de ballistische slinger, de wieg van Newton en schuine botsingen.",
     plaatje: "img/impuls-botsingen.jpg",
     bestand: "natuurkunde/impuls-botsingen/index.html"
+  },  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Relativiteit",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Tijdrek, lengtekrimp en ruimtetijd: wat er gebeurt bij snelheden dicht bij c.", zoektekst: "Speciale relativiteitstheorie: relativiteitsbeginsel en galileitransformatie, de lichtsnelheid, Michelson en Morley, postulaten van Einstein, lichtklok, gammafactor, tijdrek, lengtekrimp, muonen door de atmosfeer, ruimtetijddiagrammen, gelijktijdigheid, lorentztransformatie, magnetisme als relativistisch effect, relativistische massa en energie. Vwo.",
+    plaatje: "img/relativiteit.jpg",
+    bestand: "natuurkunde/relativiteit/index.html"
   },
+
 
   /* ================= Scheikunde ================= */
   {
