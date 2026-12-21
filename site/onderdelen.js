@@ -476,7 +476,16 @@ window.ONDERDELEN = [
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
+  },  {
+    vak: "natuurkunde", onderwerp: "quantum",
+    titel: "Energiebanden en halfgeleiders",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: NTC, LDR, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
+    plaatje: "img/energiebanden.jpg",
+    bestand: "natuurkunde/energiebanden/index.html"
   },
+
   {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Spectrum van waterstof", schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw",
