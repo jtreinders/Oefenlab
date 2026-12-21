@@ -10318,5 +10318,28 @@
       "img/energiebanden.jpg",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "vakken-per-groep",
+    "publicatiedatum": null,
+    "titel": "Sneller vinden wat je zoekt",
+    "omschrijving": "Kies je een vak, dan staan de onderdelen in een paar duidelijke groepen, met knoppen om er meteen heen te springen. De filters staan nu onder Uitgebreid zoeken.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefenlab",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      1943
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "onderdelen.js",
+      "img/homepage/geschiedenis.svg"
+    ]
   }
 ]
