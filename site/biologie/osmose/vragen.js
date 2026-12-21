@@ -8,8 +8,14 @@ import { baden, badKort, celToestand, eindVolume, mpaPerMosm, osmoseToestand, ri
 const nl = (n, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d }).replace('-', '−');
 const KEUS = ['zoet', 'gelijk', 'zout'];
 
+// fase: 'start' (volume 1), 'onderweg' (halverwege, het water stroomt nog: dikke pijl zichtbaar) of 'eind' (evenwicht: pijlen even dik).
+const faseVolume = (plant, bad, fase) => {
+  const eind = eindVolume(plant, bad);
+  if (fase === 'eind' || (fase === 'onderweg' && celToestand(plant, eind) === 'gebarsten')) return eind;
+  return fase === 'onderweg' ? 1 + 0.5 * (eind - 1) : 1;
+};
 export const paneel = (plant, k, fase = 'eind', extra = {}) => ({
-  plant, bad: baden[k], volume: fase === 'eind' ? eindVolume(plant, baden[k]) : 1, naam: badKort[k], ...extra
+  plant, bad: baden[k], volume: faseVolume(plant, baden[k], fase), naam: badKort[k], ...extra
 });
 
 // ---------- 1. Voorspellen: zoet, gelijk of zout ----------
