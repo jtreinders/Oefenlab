@@ -44,7 +44,7 @@ function torsoBeeld(b,kleding){
  (winter?path('M98 91q-4-31 16-43 26-18 60-7 25 6 29 38l-4 15q-46-14-101 3Z',layer('winter'),'#364e66',1.65)+path('M103 82q43-14 92-4m-86 7q40-11 81-4','none','#94acc2',1.2):'')+
  path('M104 84q21-24 47-24m-44 29q18-20 38-23m11-6q24 5 38 25','none','#866250',.9)+ell(183,109,8,3.8,layer('eye'),'#865f4e',.85)+ell(186,109,1.9,3,'#554c3c')+path('M175 104q8-5 16-2 M191 135q5 1 11-2 M177 149q10 3 19-2','none','#916555',1.05)+
  ell(120,119,8,12,layer('skin'),'#926a55',1.1)+path('M117 123q-4-8 3-10 4 2 1 7','none','#986a55',1.2)+
- calcArm(66,21)+calcArm(210,-21)+
+ '<g opacity=".8">'+calcArm(66,21)+calcArm(210,-21)+'</g>'+
  (b.koud>.02?path('M42 228l-7 6 7 6-7 6 M88 277l7 6-7 6 7 6 M187 230l-7 6 7 6-7 6 M238 273l7 6-7 6 7 6','none','#725229',2.45):'');
 }
 function hersenInzet(){
@@ -98,8 +98,8 @@ function huidBeeld(b,s,labels=true){
    h+=many(Math.max(1,Math.min(4,Math.round(zweetAfvoer/105))),i=>`<path data-verdampingspijl="" d="M${526+i*19} 83q${i%2?5:-5}-8 1-13" fill="none" stroke="#38758c" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#tr-air)"/>`);
  }
  if(labels){
- h+=txt(423,151,'Opperhuid',14,true)+line(490,146,474,130);
- h+=txt(425,181,'Lederhuid',14,true);
+ h+=txt(419,71,'Opperhuid',13,true)+line(482,68,493,124);
+ h+=txt(423,190,'Lederhuid',13,true);
  h+=txt(612,210,'Zweetklier',14,true)+line(607,206,575,coilY);
  h+=txt(493,330,'Huidbloedvat',14,true)+line(551,316,536,rand-24);
  h+=txt(660,327,'Vetlaag',14,true,'end')+line(640,314,629,rand+11);
@@ -115,7 +115,7 @@ export function lichaam(b,s={}){
  ${txt(22,39,'Lichaam',19,true)}${txt(426,39,'Huid van dichtbij',19,true)}
  <g transform="scale(.96)">${torsoBeeld(b,kleding)}</g>
  <rect x="253" y="56" width="148" height="190" rx="10" fill="#fbf4eb" stroke="#d4b9a7" stroke-width="1.2"/>
- ${txt(262,77,'Hersenen van opzij',13,true)}
+ ${txt(262,73,'Hersenen van opzij',12.5,true)}
  <g transform="translate(88 -20) scale(1.65)">${hersenInzet()}</g>
  ${txt(262,215,'Hypothalamus',13,true)}${path('M353 211L374 201L321 163','none','#536b73',1.05)}${ell(321,163,1.8,1.8,'#79468d')}
  ${txt(262,233,'hypofyse',13)}${path('M320 229L332 221L322 186','none','#536b73',1.05)}${ell(322,186,1.65,1.65,'#bd7686')}
