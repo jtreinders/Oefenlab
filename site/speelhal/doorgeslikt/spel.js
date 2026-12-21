@@ -931,7 +931,7 @@
     const score = Math.round(S.score);
     // ster 1: uitgang gehaald · ster 2: minstens de helft heel · ster 3: geen onderdeel helemaal kwijt
     const sterren = gehaald ? 1 + (totaal >= 1.5 * p.max ? 1 : 0) + (DELEN.every(d => p.hp[d] > 0) ? 1 : 0) : 0;
-    $('eindBeeld').innerHTML = gehaald ? FINISH : '';
+    $('eindBeeld').innerHTML = gehaald ? finishBeeld() : '';
     $('eindTitel').textContent = gehaald ? 'JE BENT ERUIT!' : 'HELEMAAL VERTEERD';
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindTekst').textContent = gehaald
@@ -947,6 +947,12 @@
     toon('eind');
     meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent);
   }
+
+  function finishBeeld() {
+    // De mascotte kijkt toe vanaf de zijlijn; geen onderdeel van het lichaam of resultaat.
+    return retro() ? FINISH : FINISH.replace('</svg>', OLIFANT_FINISH + '</svg>');
+  }
+  const OLIFANT_FINISH = `<g transform="translate(13 163) scale(1.05)" aria-hidden="true"><g stroke="#16253f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M5 18Q0 21 2 25"/><path fill="#fff5e3" d="M4 23Q2 12 16 11Q18 4 25 6Q30 7 31 14Q33 21 37 15Q39 12 37 9L40 8Q44 13 40 20Q37 24 31 22L30 28H26L25 24H16L14 28H10L11 24L8 28H5Z"/><path fill="#70dacf" d="M22 11Q15 9 16 16Q17 24 22 20Q25 16 22 11Z"/><circle cx="27" cy="12" r="1.25" fill="#16253f" stroke="none"/></g></g>`;
 
   /* Eindbeeld: jij als drol in de wc, met finishvlag. */
   const FINISH = `<svg viewBox="0 0 320 230" role="img" aria-label="Finish: een drol in de wc">
@@ -1253,7 +1259,7 @@
     if (fase !== 'spel') return;
     const score = Math.round(S.score), pct = S.totaal ? S.opg / S.totaal : 0;
     const sterren = pct >= 0.85 ? 3 : pct >= 0.65 ? 2 : pct >= 0.4 ? 1 : 0;
-    $('eindBeeld').innerHTML = FINISH;
+    $('eindBeeld').innerHTML = finishBeeld();
     $('eindTitel').textContent = 'MAALTIJD VERTEERD!';
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindTekst').textContent = `Je nam ${S.opg} van de ${S.totaal} voedingsstoffen op (${Math.round(pct * 100)}%). Score: ${score}. ${sterren}/3 sterren.`;
