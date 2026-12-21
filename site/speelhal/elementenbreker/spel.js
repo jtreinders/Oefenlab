@@ -680,6 +680,9 @@
       laatste: null, doorbraak: false, kogelKlok: 0, combo: 0, kaart: null, kaartGezien: {} };
     S.stenen = L.bouw();
     S.totaal = over();
+    // Apart van het periodiek systeem, zonder invloed op score, balbaan of leveldoelen.
+    S.olifant = !run && L === L_PS && !M.isRetro() && window.SpeelhalOlifant && Math.random() < 0.24
+      ? { x: W / 2 - 43, y: 48, w: 86, h: 16 } : null;
     nieuweBal(true);
     info(run ? 'Veld ' + (S.velden + 1) + ': ' + L.naam : L.naam, L.uitleg, L.tip || 'Spatie of LANCEER om de bal weg te schieten. Mik met de plek waar de bal je batje raakt.');
     if (L.start) L.start();
@@ -828,6 +831,15 @@
     return false;
   }
 
+  function raakOlifant(x, y, rx = 0, ry = rx) {
+    const o = S.olifant;
+    if (!o || M.isRetro() || x + rx < o.x || x - rx > o.x + o.w || y + ry < o.y || y - ry > o.y + o.h) return;
+    S.olifant = null;
+    $('melding').textContent = 'Geheim mascotteblok geraakt!';
+    zweef('Mascotte gevonden!', x, o.y + 32, '#ffe18a', 14);
+    if (!zacht()) deel.knal(x, o.y + o.h / 2, '#70dacf', 12, 72, 0.42, 2);
+  }
+
   /* ---------- update ---------- */
   function update(dt) {
     S.t += dt;
@@ -860,6 +872,7 @@
           deel.knal(b.x, 494, '#ecf3ff', 5, 80, 0.3, 2);
           if (S.macht.plak > 0) { b.vast = b.x - bat.x; break; }
         }
+        raakOlifant(b.x, b.y, r);
         if (botsSteen(b, r)) break;
       }
       if (S.klaar) return;
@@ -883,7 +896,9 @@
     });
     // laser
     for (const l of S.lasers) {
+      const vorigY = l.y;
       l.y -= 700 * dt;
+      raakOlifant(l.x, (l.y + vorigY) / 2, 1.5, (vorigY - l.y) / 2);
       const st = S.stenen.find(s => !s.weg && !(s.groei > 0) && l.x > s.x && l.x < s.x + s.w && l.y > s.y && l.y < s.y + s.h);
       if (st) { raak(st, null, true); l.weg = true; if (S.klaar) return; }
     }
@@ -937,6 +952,16 @@
       g.fillStyle = `rgba(255,225,77,${0.4 + a * 0.4})`; g.fillRect(VX + 900, 470, W - VX - 900, 50);
       M.gloed(g, VX + 915, 495, 50, '#ffe14d', 0.6);
       tekst('UIT →', VX + 870, 462, '#ffe14d', 14);
+    }
+    const o = S.olifant;
+    if (o && !M.isRetro()) {
+      g.save();
+      g.fillStyle = '#211836'; g.strokeStyle = '#ffe18a'; g.lineWidth = 1;
+      g.fillRect(o.x, o.y, o.w, o.h); g.strokeRect(o.x + 0.5, o.y + 0.5, o.w - 1, o.h - 1);
+      window.SpeelhalOlifant(g, o.x + 13, o.y + 8, 21);
+      g.font = '700 11px ' + LETTER; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff5e3'; g.fillText('BONUS', o.x + 26, o.y + 8);
+      g.restore();
     }
     if (S.L.tekenOnder) S.L.tekenOnder();
     for (const st of S.stenen) if (!st.weg) tekenSteen(st);

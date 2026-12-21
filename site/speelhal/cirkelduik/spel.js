@@ -408,6 +408,7 @@ function tekenZaal(g) {
     if ((n + rij + 9) % 3 === 0 && wed && wed.na && !zacht()) { g.fillRect(x - 2, y - 10 - spring, 2, 6); g.fillRect(x + 10, y - 10 - spring, 2, 6); }
   }
   g.fillStyle = 'rgba(8,10,24,.5)'; g.fillRect(0, -70, W, 150);   // rustiger tribune: het spel staat op de voorgrond
+  if (!retro && window.SpeelhalOlifant) window.SpeelhalOlifant.bord(g, 'cirkelduik', W - 131, 46, 117, 33);
   const borden = ['DOELGEBIED 6 M', 'HOOGUIT 3 PASSEN', 'HOOGUIT 3 SECONDEN', '7-METERWORP'], bw = W / borden.length;
   borden.forEach((t, i) => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(i * bw, 80, bw, 14); S.tekst(g, t, i * bw + bw / 2, 87, 8, '#fff'); });
   g.fillStyle = retro ? '#3a5aa0' : '#2f4f90'; g.fillRect(0, 94, W, H);

@@ -51,6 +51,8 @@ function bouwEtappe(nr, metSplitsing) {
   // checkpoint of start
   stuk(0, nr === 1 ? 110 : 30, 0, 0, 0, nr);   // etappe 1: eerst een lang recht stuk om te wennen
   segs[start + 6].boog = nr === 1 ? 'start' : 'checkpoint';
+  // Het eerste beeld staat wat verder op de rechte aanloop en is meteen zichtbaar.
+  segs[start + (nr === 1 ? 23 : 10)].olifant = nr === 1 ? 'start' : 'checkpoint';
   while (segs.length - start < ETAPPE_LEN) {
     const k = R(), b = E.bochten, h = E.heuvels, len = 40 + Math.floor(R() * 60);
     const mild = nr === 1 && segs.length - start < 900 ? 0.45 : 1;   // de eerste bochten zijn flauw
@@ -734,6 +736,12 @@ function tekenWereld(g) {
     });
     seg.cars.forEach(c => tekenSprite(g, (!retro && MODERN_AUTO[c.soort]) || SPR[c.soort], s.scale, s.x + s.scale * (c.off * ROADW + verschuif) * W / 2, s.y, seg.clip));
     if (seg.tunnel) tekenTunnel(g, seg);
+    if (!retro && seg.olifant && window.SpeelhalOlifant) {
+      const beeld = window.SpeelhalOlifant.standbeeld(seg.olifant === 'start');
+      const half = beeld.wereldB * s.scale * H / 4;
+      const kant = seg.olifant === 'start' || seg.et % 2 === 0 ? -1 : 1;
+      tekenSprite(g, beeld, s.scale, s.x + kant * (s.w * 1.18 + half), s.y, seg.clip);
+    }
     if (seg.boog) tekenBoog(g, seg, seg.boog);
     if (seg.poort) tekenPoort(g, seg);
     if (seg.splitsbord) tekenSplitsbord(g, seg);
