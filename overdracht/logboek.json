@@ -10195,5 +10195,215 @@
       "wiskunde/complexe-getallen.html",
       "wiskunde/poolvorm-euler.html"
     ]
+  },
+  {
+    "id": "simmier-bij-biologie",
+    "publicatiedatum": "2026-12-20",
+    "titel": "Leid je eigen mierenkolonie in Simmier",
+    "omschrijving": "Verzamel voedsel, graaf gangen en sticht nieuwe kolonies in huis en tuin. Met Snelle start heb je meteen een paar kolonies.",
+    "vak": "biologie",
+    "lab": "biologie/simmier/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1927
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 738b8479d321777bb5a91f7ad007e9fdf7be48fb, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tekstenbank-leerlingstart-1f",
+    "publicatiedatum": null,
+    "titel": "Begin met korte teksten op 1F",
+    "omschrijving": "De Tekstenbank opent met een korte leesselectie. Met Toon alle teksten zie je weer de hele verzameling.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1933
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
+  },
+  {
+    "id": "natuurwetten-en-modellen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Natuurwetten en modellen",
+    "omschrijving": "Oefen voor vwo met schaalwetten, grafieken rechtmaken, raaklijnen, behoudswetten en computermodellen in Coach of Excel. Met een modelbouwer en examenopgaven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1935
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/model.js",
+      "img/natuurwetten-modellen.jpg",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "impuls-en-botsingen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Impuls en botsingen",
+    "omschrijving": "Laat karretjes botsen, kaats een bal tegen een muur en schiet in een ballistische slinger. Oefen met impulsbehoud, de stoot en elastische botsingen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/impuls-botsingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1937
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/index.html",
+      "natuurkunde/impuls-botsingen/model.js",
+      "img/impuls-botsingen.jpg",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "rekenen-met-formules-themablokken",
+    "publicatiedatum": null,
+    "titel": "Rekenen met formules per thema",
+    "omschrijving": "Vind sneller het onderwerp dat je wilt oefenen. De oefeningen staan nu per thema bij elkaar, en snelheidsopgaven gebruiken afstanden en reistijden die passen bij de situatie.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/rekenen-met-formules/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1941
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/rekenen-met-formules/index.html",
+      "natuurkunde/rekenen-met-formules/kern.js"
+    ]
+  },
+  {
+    "id": "energiebanden-en-halfgeleiders",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Energiebanden en halfgeleiders",
+    "omschrijving": "Ontdek waarom metalen geleiden en diamant niet. Met NTC, LDR, zonnecel, led en het practicum Planck bepalen met leds.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1942
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/energiebanden/model.js",
+      "img/energiebanden.jpg",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "vakken-per-groep",
+    "publicatiedatum": null,
+    "titel": "Sneller vinden wat je zoekt",
+    "omschrijving": "Kies je een vak, dan staan de onderdelen in een paar duidelijke groepen, met knoppen om er meteen heen te springen. De filters staan nu onder Uitgebreid zoeken.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefenlab",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      1943
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "onderdelen.js",
+      "img/homepage/geschiedenis.svg"
+    ]
+  },
+  {
+    "id": "kern-en-deeltjesprocessen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kern- en deeltjesprocessen",
+    "omschrijving": "Bekijk sporen in een bellenvat, versnel deeltjes, reken met het massadefect en ontdek met behoudswetten en quarks welke deeltjesprocessen kunnen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1944
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/model.js",
+      "img/kern-deeltjesprocessen.jpg",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "relativiteit",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Relativiteit",
+    "omschrijving": "Zie een bewegende lichtklok langzamer tikken, laat muonen door de atmosfeer vallen en lees ruimtetijddiagrammen af. Voor vwo.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1947
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/index.html",
+      "natuurkunde/relativiteit/model.js",
+      "img/relativiteit.jpg",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "osmose-dikke-pijl",
+    "publicatiedatum": null,
+    "titel": "Osmose: de dikke pijl laat zien waar het water heen gaat",
+    "omschrijving": "In de uitleg zie je nu het moment waarop het water nog stroomt. De dikke pijl wijst naar binnen in zoet water en naar buiten in zout water. Een nieuwe stap laat zien dat de pijlen na een tijdje even dik zijn.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1948
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/inhoud.js",
+      "biologie/osmose/vragen.js"
+    ]
   }
 ]

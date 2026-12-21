@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Speel Korfkoorts over het hele veld in een wedstrijd.">
+<title>Korfkoorts · Wedstrijd | Oefenlab</title><link rel="stylesheet" href="../sport/wedstrijd.css"></head>
+<body data-sport="korfkoorts"><main>
+<div class="balk"><a href="./">← Training</a><h1>Korfkoorts · Wedstrijd</h1><button id="pauze">Pauze</button></div>
+<p class="standen" id="stand"></p><p id="melding" role="status"></p>
+<div class="arena">
+<canvas width="940" height="500" tabindex="0" aria-label="Korfbal · twee korven. De camera volgt de actieve speler."></canvas>
+<section data-state="menu"><div class="kaart"><h2>Heel veld</h2><p>Korfbal · twee korven · twee helften van 90 seconden</p>
+<div class="opties"><button id="solo">Solo ▶</button><button id="samen">2 spelers ▶</button><label>Stijl <select id="stijl"><option value="modern">Modern</option><option value="retro">Retro</option></select></label></div></div></section>
+<section data-state="pause" hidden><div class="kaart"><h2>Pauze</h2><button id="verder">Verder</button></div></section>
+<section data-state="break" hidden><div class="kaart"><h2>Rust</h2><button id="hervat">Tweede helft ▶</button></div></section>
+<section data-state="end" hidden><div class="kaart"><h2>Einde wedstrijd</h2><button id="opnieuw">Opnieuw ▶</button></div></section>
+</div>
+<div class="bediening" id="touch" hidden><div><button data-key="KeyA" aria-label="Links">←</button><button data-key="KeyW" aria-label="Omhoog">↑</button><button data-key="KeyS" aria-label="Omlaag">↓</button><button data-key="KeyD" aria-label="Rechts">→</button></div><div><button id="passen">Pass</button><button id="schot">Schiet</button></div></div>
+<details class="uitleg"><summary>Besturing</summary><p>Speler 1: WASD, F voor passen of verdedigen, G om te schieten. Solo kan ook met de pijltjes. Speler 2: pijltjes, K voor passen of verdedigen, L om te schieten.</p><p id="hint">Dribbel richting het doel aan de overkant. Zoek ruimte voor je schot. Staat de tegenstander te dichtbij, pass dan naar je medespeler.</p></details>
+</main><script src="../sport/wedstrijd.js?v=1" defer></script></body></html>

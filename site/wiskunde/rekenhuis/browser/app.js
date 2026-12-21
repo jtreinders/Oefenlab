@@ -256,6 +256,7 @@ function renderLists(){
   const purchase=button('Koop '+item.name,async()=>{const tx=await transact(s=>buy(s,item.id),{requiresVerifiedStorage:!!item.finish});if(tx.ok)tell(item.name+' gekocht voor '+item.price+' munten. '+(item.finish?'Kies deze afwerking bij Kamer inrichten.':'Open je eigen inventaris om het te plaatsen.'));},'buy:'+item.id);purchase.disabled=state.coins<item.price||!!item.finish&&count>0;
   const price=document.createElement('span');price.className='shop-price';price.id='price-'+item.id;price.textContent=item.price+' munten';
   const availability=document.createElement('span');availability.className='shop-availability';availability.id='availability-'+item.id;availability.textContent=item.finish&&count?'In bezit · kies bij Kamer inrichten':state.coins<item.price?'! Je mist nog '+(item.price-state.coins)+' munten.':'Beschikbaar';
+  if(item.spansPond)availability.textContent+=' · Alleen over een vijver van 3 × 3, met vrije oevers.';
   const buyPrice=document.createElement('span');buyPrice.setAttribute('aria-hidden','true');buyPrice.className='buy-price';buyPrice.textContent=' · '+item.price+' munten';purchase.append(buyPrice);purchase.setAttribute('aria-describedby',price.id+' '+availability.id);purchase.classList.add('shop-buy');
   card.append(image,name,price,owned,availability,purchase);$('shop').append(card);
   if(detailOpen&&item.id===previewItem){

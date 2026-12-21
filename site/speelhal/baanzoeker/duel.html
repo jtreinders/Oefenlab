@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b1c">
+<title>Baanzoeker: Duel | Speelhal</title>
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="duel.css">
+<script type="module" src="duel.js"></script>
+</head>
+<body>
+<main class="duel">
+<a class="hal-link" href="../">← Terug naar de Speelhal</a>
+<header class="kop"><div><p class="eyebrow">Oefenlab / Speelhal</p><h1>Baanzoeker: Duel</h1></div><div class="emblem" aria-hidden="true">◈</div></header>
+<p class="intro">Twee spelers op één scherm. Buig je testpuls langs de planeten naar het andere schip. Wie het eerst drie punten haalt, wint.</p>
+<nav class="duel-nav" aria-label="Spelstanden"><a href="./">Solomissies</a><a href="duel.html" aria-current="page">2 spelers</a></nav>
+<section class="game" aria-labelledby="veld">
+ <div class="duel-score">
+  <div class="team jade" id="team0"><span>▲ Speler 1</span><strong id="score0">0</strong></div>
+  <div class="arena"><p class="eyebrow">Speelveld</p><h2 id="veld"></h2></div>
+  <div class="team magenta" id="team1"><span>◆ Speler 2</span><strong id="score1">0</strong></div>
+ </div>
+ <div class="radar"><canvas id="duelkaart" width="720" height="440" tabindex="0" aria-label="Speelveld. Gebruik de koers- en snelheidknoppen of de pijltjestoetsen om je puls te richten."></canvas></div>
+ <div class="paneel">
+  <p id="status" role="status" aria-atomic="true"></p>
+  <div class="instellen">
+   <fieldset><legend>Koers</legend><div class="stappen"><button type="button" data-angle="-1" aria-label="Verlaag de koers één graad">−</button><output id="hoek"></output><button type="button" data-angle="1" aria-label="Verhoog de koers één graad">+</button></div></fieldset>
+   <fieldset><legend>Startsnelheid</legend><div class="stappen"><button type="button" data-speed="-3" aria-label="Verlaag de startsnelheid">−</button><output id="snelheid"></output><button type="button" data-speed="3" aria-label="Verhoog de startsnelheid">+</button></div></fieldset>
+  </div>
+  <div class="knoppen duel-actions">
+   <button id="lanceer" class="primary" type="button">Lanceer puls</button>
+   <button id="beurt" class="primary" type="button" hidden>Volgende beurt</button>
+   <button id="rematch" type="button">Nieuwe match</button>
+   <button id="nieuwveld" type="button">Ander veld</button>
+  </div>
+ </div>
+</section>
+<details><summary>Bediening &amp; natuurkunde</summary><p>Sleep vanaf je schip in de gewenste richting, of gebruik de koers- en snelheidknoppen. Op de kaart werken links/rechts voor de koers en boven/onder voor de startsnelheid. Gebruik spatie voor lanceren of doorgeven. De stippellijn toont alleen het begin van de nieuwe baan; de dunne lijn bewaart je vorige volledige baan. Het andere schip levert één punt op. Een planeet raken of wegvliegen levert niets op.</p><p>De planeten staan in dit spel stil. Je stuurt een klein spelobject, geen lichtstraal. De aantrekkingskracht verandert de richting en snelheid onderweg, maar geven hem geen blijvende extra snelheid na het passeren bij dezelfde afstand.</p></details>
+</main>
+</body>
+</html>

@@ -14,10 +14,12 @@ const plantInstap = {
     ['Drie baden', '<p>We zetten dezelfde cel in drie baden: zoet water, water dat even zout is als de cel, en zout water. Bij de start zien de cellen er hetzelfde uit.</p>',
       { soort: 'baden', panelen: drie(true, 'start', { pijlen: false }) }],
     ['Zoet water: stevig', '<p>In zoet water gaat er netto water de cel in. De vacuole zwelt op en de celinhoud <strong>drukt tegen de celwand</strong>. De cel wordt stevig. De wand voorkomt dat de cel barst.</p>',
-      { soort: 'baden', panelen: [paneel(true, 'zoet')] }],
+      { soort: 'baden', panelen: [paneel(true, 'zoet', 'onderweg')] }],
     ['Zout water: de celinhoud laat los', '<p>In zout water gaat er netto water de cel uit. De celinhoud krimpt en <strong>laat los van de celwand</strong>. Tussen wand en celinhoud komt zout buitenwater.</p>',
-      { soort: 'dichtbij', paneel: paneel(true, 'zout') }],
-    ['Alle drie naast elkaar', '<p>Dikke pijl = de richting waarin netto water gaat. In het middelste bad gaat er evenveel water in als uit. Daar verandert de cel niet.</p>',
+      { soort: 'dichtbij', paneel: paneel(true, 'zout', 'onderweg') }],
+    ['Alle drie naast elkaar', '<p>Zo ziet het eruit terwijl het water nog stroomt. De <strong>dikke pijl</strong> wijst de richting waarin netto water gaat: in zoet water naar binnen, in zout water naar buiten. In het middelste bad zijn de pijlen even dik. Daar verandert de cel niet.</p>',
+      { soort: 'baden', panelen: drie(true, 'onderweg') }],
+    ['Na een tijdje', '<p>Na een tijdje verandert de cel niet meer. Nu zijn in elk bad de pijlen <strong>even dik</strong>: er gaat evenveel water in als uit. De cel in zoet water blijft stevig, de cel in zout water blijft gekrompen.</p>',
       { soort: 'baden', panelen: drie(true) }]
   ]
 };
@@ -27,11 +29,11 @@ const dierInstap = {
     ['Een dierlijke cel', '<p>Een dierlijke cel heeft een <strong>celmembraan</strong>, maar <strong>geen celwand</strong>. Niets houdt de cel tegen als hij water opneemt.</p>',
       { soort: 'dichtbij', paneel: paneel(false, 'gelijk', 'start', { pijlen: false }) }],
     ['Zout water: krimpen', '<p>In zout water gaat er netto water de cel uit. De hele cel <strong>krimpt</strong> en krijgt een rimpelige rand. Zo gaat het ook met rode bloedcellen in zout water.</p>',
-      { soort: 'dichtbij', paneel: paneel(false, 'zout') }],
+      { soort: 'dichtbij', paneel: paneel(false, 'zout', 'onderweg') }],
     ['Zoet water: barsten', '<p>In zoet water gaat er netto water de cel in. De cel zwelt op. Er is geen celwand die tegendruk geeft. Daarom kan de cel <strong>barsten</strong>.</p>',
       { soort: 'baden', panelen: [{ ...paneel(false, 'zoet'), volume: 1.3, naam: 'Zwelt op' }, { ...paneel(false, 'zoet'), naam: 'Barst' }] }],
-    ['Alle drie naast elkaar', '<p>Vergelijk met de plantencel: die wordt in zoet water stevig, de dierlijke cel barst. Ons bloed is daarom even zout als de cellen.</p>',
-      { soort: 'baden', panelen: drie(false) }]
+    ['Alle drie naast elkaar', '<p>Vergelijk met de plantencel: die wordt in zoet water stevig, de dierlijke cel barst. Ons bloed is daarom even zout als de cellen. In zout water wijst de dikke pijl naar buiten: de cel verliest nog water.</p>',
+      { soort: 'baden', panelen: drie(false, 'onderweg') }]
   ]
 };
 
@@ -43,9 +45,9 @@ const begrippenLes = {
     ['Osmose', '<p><strong>Osmose</strong> is de netto beweging van water door een semipermeabel membraan. Bij gelijke druk gaat water netto naar de kant met de hoogste concentratie opgeloste stof.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 600 }],
     ['Turgor', '<p>In zoet water neemt de vacuole water op. De celinhoud drukt tegen de celwand. Die druk heet <strong>turgor</strong>. Door turgor staat een plant stevig.</p>',
-      { soort: 'dichtbij', paneel: paneel(true, 'zoet') }],
+      { soort: 'dichtbij', paneel: paneel(true, 'zoet', 'onderweg') }],
     ['Plasmolyse', '<p>In zout water verliest de cel water. Het celmembraan laat los van de celwand. Dat heet <strong>plasmolyse</strong>.</p>',
-      { soort: 'dichtbij', paneel: paneel(true, 'zout') }],
+      { soort: 'dichtbij', paneel: paneel(true, 'zout', 'onderweg') }],
     ['Echte cellen', '<p>Zo ziet plasmolyse eruit onder de microscoop. Tussen de roze celinhoud en de wand zit ruimte.</p>',
       { soort: 'foto', foto: 'plasmolyse' }]
   ]

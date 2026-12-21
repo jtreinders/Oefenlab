@@ -185,7 +185,7 @@
 <footer>
   <p>Vertel het niet verder… of juist wel. Er staat niets van jou op een server: records en sterren staan alleen in deze browser.</p>
   <p>Lettertype: Press Start 2P (SIL Open Font License).</p>
-  <a class="olifant" href="firepower/index.html" aria-label="Geheim spel: Firepower" title="?">
+  <a class="olifant" href="geheim/index.html" aria-label="Geheime achterkamer: Firepower en Duke Nukem" title="?">
     <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" focusable="false">
       <ellipse cx="17" cy="13" rx="11" ry="8" fill="#8a8f99"/>
       <circle cx="27" cy="10" r="6" fill="#8a8f99"/>
@@ -223,6 +223,22 @@
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
     { id: 'brug-onder-vuur', leer: [['Bruggen en constructies', 'natuurkunde/constructielab/']], titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
+    { id: 'baanzoeker', nieuw: '2026-12-20', titel: 'BAANZOEKER', vak: 'Natuurkunde · zwaartekracht', neon: 'var(--cyaan)', pad: 'baanzoeker/',
+      uitleg: 'Buig je sonde langs planeten en zwarte gaten. Vlieg twaalf missies, probeer de dagbaan of daag een tweede speler uit.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'oversteek', nieuw: '2026-12-21', titel: 'OVERSTEEK', vak: 'Natuurkunde · beweging', neon: 'var(--cyaan)', pad: 'oversteek/', leer: [['Bewegingsdiagrammen', 'natuurkunde/bewegingslab/'], ['Remweg en veiligheid', 'natuurkunde/verkeerslab.html']],
+      uitleg: 'Spring tussen auto’s en treinen door, vaar mee op een boomstam en kijk hoe ver je komt.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'knikkerkoorts', nieuw: '2026-12-21', titel: 'KNIKKERKOORTS', vak: 'Natuurkunde · beweging', neon: 'var(--cyaan)', pad: 'knikkerkoorts/',
+      uitleg: 'Rol drie banen tegen de klok. Rem voor de rand, haal de controlepunten en kies bovenaanzicht of 3D.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'vonkenfabriek', nieuw: '2026-12-21', titel: 'VONKENFABRIEK', vak: 'Techniek · platforms', neon: 'var(--oranje)', pad: 'vonkenfabriek/',
+      uitleg: 'Spring over tandwielen, klim langs ladders en zet de fabriek in drie rondes weer aan.', icoon: 'parabool', demo: 'parabool' },
+    { id: '2048-turbo', nieuw: '2026-12-21', titel: '2048 TURBO', vak: 'Rekenen · machten van twee', neon: 'var(--roze)', pad: '2048-turbo/',
+      uitleg: 'Veeg gelijke tegels naar elkaar en haal 2048. Speel door om je record te verbeteren.', icoon: 'ketting' },
+    { id: 'kettingreactie', nieuw: '2026-12-21', titel: 'KETTINGREACTIE', vak: 'Scheikunde · Biologie · Sport', cats: ['scheikunde', 'biologie', 'sport'], neon: 'var(--roze)', pad: 'kettingreactie/',
+      uitleg: 'Match drie, maak kettingen en combineer power-ups. Speel zes levels met proefspullen, cellen, dieren en sport.', icoon: 'ketting' },
+    { id: 'simmier', nieuw: '2026-12-20', titel: 'SIMMIER', vak: 'Biologie · ecologie', neon: 'var(--groen)', pad: '../biologie/simmier/?via=speelhal',
+      uitleg: 'Leid je eigen kolonie. Verzamel voedsel, graaf gangen en win de tuin van de rode mieren.', icoon: 'mier' },
+    { id: 'vrachtkapitein', nieuw: '2026-12-20', titel: 'VRACHTKAPITEIN', vak: 'Economie · ruimtehandel', neon: 'var(--oranje)', pad: 'vrachtkapitein/',
+      uitleg: 'Koop vracht op zeven werelden, vervoer passagiers en bouw je rederij uit. Speel solo of om de beurt met z’n tweeën.', icoon: 'parabool', demo: 'parabool' },
     { id: 'kwantumsprong', leer: [['Spectrum van waterstof', 'natuurkunde/spectrumlab/'], ['Quantummechanica', 'natuurkunde/quantummechanicalab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
       uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus', demo: 'niveaus' },
     { id: 'zoutentetris', leer: [['Zouten', 'scheikunde/zouten/'], ['Formules en namen', 'scheikunde/formulelab.html']], titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
@@ -234,7 +250,7 @@
     { id: 'grafiekpiloot', leer: [['Formules en lineaire verbanden', 'rekenen/formules.html'], ['Parabolen', 'wiskunde/parabolenlab.html'], ['Periodieke functies en machten', 'wiskunde/verbandenlab.html']], titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
       uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool', demo: 'parabool' },
     { id: 'de-grote-race', leer: [['Voortplanting', 'biologie/voortplanting/voortplantingslab.html']], titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
-      uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race', demo: 'race' },
+      uitleg: 'Race naar de eicel in 2D of 3D. Pak power-ups en kies bij de splitsing de juiste eileider.', icoon: 'race', demo: 'race' },
     { id: 'reactie-rush', leer: [['Reactievergelijkingen', 'scheikunde/reactielab.html']], titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
       uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' },
     { id: 'breukenbouwer', leer: [['Breuken', 'rekenen/breuken.html'], ['Rekenen met breuken', 'rekenen/rekenen-met-breuken.html']], titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
@@ -244,7 +260,7 @@
     { id: 'scheidingsfabriek', leer: [['Scheidingsmethoden', 'scheikunde/scheidingslab.html']], titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
       uitleg: 'Mengsels op de lopende band. Filtreren, indampen of destilleren? Stuur elk mengsel naar de juiste machine.', icoon: 'fabriek', demo: 'fabriek' },
     { id: 'vervoegingsinvasie', leer: [['Frans: werkwoorden op -er', 'frans/grammatica/werkwoorden-er.html'], ['Duits: Präsens', 'duits/grammatica/praesens.html'], ['Engels: past simple', 'engels/grammatica/past-simple-onregelmatig.html']], titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
-      uitleg: 'Werkwoorden vallen aan! Typ of kies de juiste vorm en schiet ze neer. Être, haben, went …', icoon: 'invasie', demo: 'invasie' }
+      uitleg: 'Typ of kies de juiste werkwoordsvorm, of speel de Klassieker zonder taalvragen.', icoon: 'invasie', demo: 'invasie' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
@@ -255,6 +271,8 @@
     schakel: '<path d="M40 60 H200 V180 H40 Z" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="120" cy="60" r="16" fill="#ffe14d"/><rect x="30" y="100" width="20" height="40" fill="#ff4fd8"/><text x="40" y="96" fill="#fff" font-size="16" text-anchor="middle">+</text>',
     reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
+    ketting: '<g stroke="#fff4ff" stroke-width="4"><rect x="35" y="72" width="48" height="48" rx="14" fill="#ff43a1"/><circle cx="120" cy="96" r="24" fill="#43f2ff"/><path d="M183 70l25 27-25 26-25-26z" fill="#ffe04f"/><rect x="36" y="140" width="48" height="48" rx="14" fill="#a476ff"/><rect x="96" y="140" width="48" height="48" rx="14" fill="#ff43a1"/><rect x="156" y="140" width="48" height="48" rx="14" fill="#94ef48"/></g>',
+    mier: '<g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linecap="round"><ellipse cx="70" cy="122" rx="38" ry="29"/><ellipse cx="125" cy="122" rx="21" ry="18"/><ellipse cx="165" cy="122" rx="23" ry="20"/><path d="M110 112l-26-29-24-9m61 34-4-31 13-21m4 53 24-27 21 5m-69 45-26 29-24 9m61-34-4 31 13 21m4-53 24 27 21-5m-4-50 15-19 18-3m-33 42 15 19 18 3" fill="none"/></g>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
     brug: '<path d="M20 160 H220 M20 160 L60 110 L100 160 L140 110 L180 160 L220 110 M60 110 H220" fill="none" stroke="#ff9b3d" stroke-width="6"/><path d="M20 160 v40 M220 160 v40" stroke="#ff9b3d" stroke-width="10"/>',
     niveaus: '<path d="M40 190 H200 M40 140 H200 M40 105 H200 M40 85 H200" stroke="#b38cff" stroke-width="5"/><circle cx="120" cy="190" r="10" fill="#3ee8ff"/><path d="M120 178 V118" stroke="#ffe14d" stroke-width="4" stroke-dasharray="6 6"/>',
@@ -281,24 +299,32 @@
   /* Bestanden in spelbeelden/ komen uit de Modern-renderer. Ververs bij een nieuwe visuele update.
      Zie bronnen/speelhal/halbeelden/README.md. Kasten zonder beeld houden de eigen demo. */
   const SPELBEELDEN = { /* inhoudsversies: automatisch gevuld door maak-webp.py */
+    'baanzoeker': 'ecaec9a703e4',
+    'vonkenfabriek': '9ef8bfb93573',
+    '2048-turbo': '68935878acde',
+    'oversteek': '7cebee3acca2',
+    'knikkerkoorts': '49559e03a16d',
+    'kettingreactie': 'dc607eee10a7',
+    'simmier': 'ce58fe9acd88',
+    'vrachtkapitein': '7d6eb6c5964c',
     'bloedbaan-pac': '519fe2047ec1',
     'breukenbouwer': 'a1bff61b12a6',
     'brug-onder-vuur': 'ee00d2dceaa4',
-    'cirkelduik': '0857289189ac',
-    'de-grote-race': 'd8f0651cac95',
+    'cirkelduik': '9cab7d1329d8',
+    'de-grote-race': 'e31def33b769',
     'deeltjesstorm': 'f7f2edad106a',
     'doorgeslikt': 'c4efd2f9fb88',
     'elementenbreker': '45c51937954e',
     'grafiekpiloot': '46db7e41615a',
-    'korfkoorts': '18a134b993e6',
+    'korfkoorts': '22e3a4805831',
     'kwantumsprong': '28c002c5fb85',
     'lichtpong': 'c9d48a29b108',
     'outlabrun': '72e971d055a9',
-    'paraboolpunt': '9f722ec63445',
+    'paraboolpunt': 'c9fc5b8f3c02',
     'reactie-rush': '43e1ac5dade3',
     'schakelpuzzel': 'd2816983d2b3',
     'scheidingsfabriek': '63e9aa31bc9c',
-    'vervoegingsinvasie': '7f40ce9613f6',
+    'vervoegingsinvasie': 'ac1be7e73b6a',
     'zoutentetris': 'c9ec07d91a79'
   };
   const modernHal = SH.instellingen.look !== 'retro';
@@ -346,13 +372,14 @@
     if (/kwantum|quantum/.test(v)) return 'kwantum';
     if (v.startsWith('scheikunde')) return 'scheikunde';
     if (v.startsWith('natuurkunde')) return 'natuurkunde';
+    if (v.startsWith('economie')) return 'economie';
     if (v.startsWith('biologie')) return 'biologie';
     if (v.startsWith('wiskunde') || v.startsWith('rekenen')) return 'rekenen';
     if (/frans|duits|engels|nederlands/.test(v)) return 'talen';
     return 'mix';
   }
   const hoortBij = (k, c) => (k.cats || [categorie(k.vak)]).includes(c);
-  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['talen', 'Talen'], ['sport', 'Sport'], ['kwantum', 'Kwantum']];
+  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['economie', 'Economie'], ['talen', 'Talen'], ['sport', 'Sport'], ['kwantum', 'Kwantum']];
   const filter = document.getElementById('filter');
   let gekozen = 'alles';
   function kiesFilter(c) {

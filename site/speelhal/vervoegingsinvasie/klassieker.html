@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invallers Klassieker – Speelhal | Oefenlab</title>
+<meta name="description" content="Speel Invallers Klassieker: bestuur je ruimteschip en haal een record zonder taalvragen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<style>
+@font-face{font-family:Arcade;src:url(../lettertypen/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--cyan:#3ee8ff;--geel:#ffe14d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#ecf3ff;background:#07060f;font:16px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{width:min(100%,570px);margin:auto;padding:8px;display:grid;gap:6px}
+header,.hud,.controls,.acties{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1,h2,.hud strong{font-family:Arcade,monospace}
+h1{font-size:clamp(11px,3vw,16px);text-align:right;margin:0;color:var(--cyan)}
+h2{font-size:clamp(15px,4vw,22px);line-height:1.55;color:var(--geel);margin:0}
+a{color:var(--cyan);text-underline-offset:.18em}
+header a{display:grid;align-content:center;min-height:44px}
+.hud{margin:0;padding:5px 8px;list-style:none;border:1px solid #403a64;border-radius:6px;background:#140e29;font-size:.81rem}
+.hud span,.hud strong{display:block}
+.hud strong{color:var(--geel);font-size:.77rem;margin-top:3px}
+#veld{position:relative;margin-inline:auto;width:min(100%,calc(max(160px,100vh - 163px) * 1.12));border:1px solid #514878;border-radius:8px;background:#080717}
+@supports(height:100dvh){#veld{width:min(100%,calc(max(160px,100dvh - 163px) * 1.12))}}
+canvas{display:block;width:100%;height:auto;border-radius:7px}
+#kaart{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:8px;background:#070613c7}
+#kaart[hidden]{display:none}
+.paneel{max-width:330px;width:100%;background:#160e2df5;border:1px solid #8968bc;border-radius:8px;padding:12px;text-align:center}
+.paneel p{margin:8px 0}
+.acties{justify-content:center;flex-wrap:wrap}
+button,.acties a{min-width:44px;min-height:44px;padding:5px 10px;color:#ecf3ff;background:#142340;border:1px solid var(--cyan);border-radius:6px;font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.acties a{display:grid;align-content:center}
+button:active,button[data-ingedrukt]{background:#36518b}
+button:disabled{opacity:.55}
+:focus-visible{outline:2px solid var(--geel);outline-offset:2px}
+.primary{color:#1a1025;background:var(--geel);border-color:#ffef83}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.3fr auto}
+.controls button{touch-action:none;user-select:none}
+#tip{margin:0;color:#c9c4e1}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (orientation:landscape) and (max-height:430px){
+ header a{min-height:32px}
+ .paneel{padding:7px}
+ #tip{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./">‹ Vervoegingsinvasie</a><h1>INVALLERS: KLASSIEKER</h1></header>
+<ul class="hud" aria-label="Spelstand">
+<li><span>Score</span><strong id="score">0</strong></li>
+<li><span>Golf</span><strong id="golf">1</strong></li>
+<li><span>Levens</span><strong id="levens">3</strong></li>
+<li><span>Record</span><strong id="record">0</strong></li>
+</ul>
+<div id="veld">
+<canvas id="baan" width="480" height="428" tabindex="0" aria-label="Speelveld met invallers. Beweeg met de pijltjes, vuur met spatie en pauzeer met Escape." aria-describedby="tip"></canvas>
+<section id="kaart" aria-labelledby="kop">
+<div class="paneel">
+<h2 id="kop">Klassieker</h2>
+<p id="uitleg">Ontwijk de pulsen en stop de invallers. Geen taalvragen.</p>
+<div class="acties"><button id="actie" type="button" class="primary">Start ▶</button><a id="stop" href="./" hidden>Terug naar menu</a></div>
+</div>
+</section>
+</div>
+<div class="controls" role="group" aria-label="Spelbediening">
+<button id="links" type="button" aria-label="Links" disabled>◀</button>
+<button id="rechts" type="button" aria-label="Rechts" disabled>▶</button>
+<button id="vuur" type="button" disabled>Vuur</button>
+<button id="pauze" type="button" aria-label="Pauze" disabled>❚❚</button>
+</div>
+<p id="tip">← → bewegen · spatie vuurt · Esc pauzeert. Op mobiel gebruik je de knoppen.</p>
+<p id="melding" class="sr" role="status"></p>
+</main>
+<script src="klassieker.js" defer></script>
+</body>
+</html>

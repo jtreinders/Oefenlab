@@ -569,3 +569,37 @@ test('impulsbehoud, gaswet, condensator en smeltwarmte (kolom overige)',()=>{
   // gaswet: een fietsband heeft een paar bar, een ballon iets meer dan 1 bar
   for(let i=0;i<50;i++){const q=K.maakVraag('gaswet','vwo',{onb:'p'});const pa=K.naarSI(q.antwoord,q.gevraagd.e);assert.ok(pa>0.9e5&&pa<2.2e7,K.vraagTekst(q));}
 });
+
+test('thema’s groeperen iedere bestaande formulefamilie precies één keer',()=>{
+  const ids=K.ONDERWERPBLOKKEN.flatMap(b=>b.ids);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.deepEqual([...ids].sort(),K.FAMILIES.map(f=>f.id).sort());
+});
+test('snelheidsopgaven gebruiken per persoon een geloofwaardige duur en blijven omrekenvragen aanbieden',()=>{
+  const gevallen=[
+    [/fietser|sem/i,360,1800],[/wandelaar|lotte/i,240,2700],[/trein|intercity/i,720,1440],
+    [/auto/i,240,2700],[/hardloper|daan/i,300,1200],[/scooter|mila/i,360,1680],[/schaatser/i,24,30]
+  ];
+  let seed=180562;
+  const gezien=new Set(),eenheden=new Set();
+  K.zetToeval(()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;});
+  try {
+    for(const nv of NV) for(const onb of ['s','t','v']) for(let i=0;i<130;i++){
+      const q=K.maakVraag('snelheid',nv,{onb});
+      const index=gevallen.findIndex(([p])=>p.test(q.zin[0]));
+      assert.ok(index>=0,q.zin[0]);gezien.add(index);
+      const [,min,max]=gevallen[index],t=q.data.find(d=>d.g==='t');
+      const sec=t?K.naarSI(t.w,t.e):q.antwoordSI;
+      if(t)eenheden.add(t.e);
+      // Bij onbekende t is het antwoord opnieuw bepaald uit afgeronde opgavegetallen.
+      assert.ok(sec>=min*.98&&sec<=max*1.02,q.zin[0]+' '+sec);
+      if(index===6){
+        const s=q.data.find(d=>d.g==='s');
+        assert.ok((s?K.naarSI(s.w,s.e):q.antwoordSI)<=400);
+      }
+    }
+  } finally {K.zetToeval();}
+  assert.equal(gezien.size,7);
+  assert.deepEqual([...eenheden].sort(),['h','min','s']);
+});
+

@@ -27,22 +27,25 @@ window.SITE = {
 
    Een vak of onderwerp zonder onderdelen wordt niet getoond.
 
+   - groep     (mag weg) kop waaronder dit onderwerp staat als je een vak kiest. Onderwerpen met dezelfde
+               groep staan samen onder één kop; zonder groep is de naam van het onderwerp de kop.
+               Heeft een vak maar één groep, dan staat er geen kop (besluit JT 21-12-2026).
    - tussenpagina  (mag weg) de onderdelen van dit onderwerp staan niet los op de startpagina,
                    maar op deze pagina. Zoeken vindt ze wel. Draai na een wijziging
                    python3 bronnen/tussenpaginas/bouw.py (besluit JT 17-12-2026).
    --------------------------------------------------------------------- */
 window.VAKKEN = [
   { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
-    { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
-    { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
-    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
-    { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
-    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" },
-    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" },
-    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" },
-    { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek" },
-    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" },
-    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek" }
+    { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans", groep: "Getallen en vergelijkingen" },
+    { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek", groep: "Meetkunde" },
+    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek", groep: "Meetkunde" },
+    { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek", groep: "Meetkunde" },
+    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent", groep: "Procenten en statistiek" },
+    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek", groep: "Functies en grafieken" },
+    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek", groep: "Meetkunde" },
+    { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek", groep: "Meetkunde" },
+    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine", groep: "Getallen en vergelijkingen" },
+    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek", groep: "Complexe getallen" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Start", icoon: "rekenmachine" },
@@ -53,46 +56,47 @@ window.VAKKEN = [
     { id: "klassiek", naam: "Klassiek rekenen", icoon: "rekenmachine" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
-    { id: "basis", naam: "NaSk basis", icoon: "kolf" },
-    { id: "elektriciteit", naam: "Elektriciteit", icoon: "bliksem" },
-    { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
-    { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
-    { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
-    { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek" },
-    { id: "straling",      naam: "Straling",      icoon: "straling" },
-    { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
-    { id: "quantum",       naam: "Quantum en atomen", icoon: "deeltjes" },
-    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
-    { id: "heelal",        naam: "Heelal",        icoon: "ster" }
+    { id: "basis", naam: "NaSk basis", icoon: "kolf", groep: "NaSk basis" },
+    { id: "elektriciteit", naam: "Elektriciteit", icoon: "bliksem", groep: "Elektriciteit" },
+    { id: "beweging",      naam: "Beweging",      icoon: "pijl", groep: "Beweging en krachten" },
+    { id: "krachten",      naam: "Krachten",      icoon: "pijl", groep: "Beweging en krachten" },
+    { id: "licht",         naam: "Licht",         icoon: "lichtstraal", groep: "Licht, geluid en golven" },
+    { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek", groep: "Licht, geluid en golven" },
+    { id: "straling",      naam: "Straling",      icoon: "straling", groep: "Straling, atomen en quantum" },
+    { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes", groep: "Warmte, gassen en materialen" },
+    { id: "quantum",       naam: "Quantum en atomen", icoon: "deeltjes", groep: "Straling, atomen en quantum" },
+    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster", groep: "Heelal en gravitatie" },
+    { id: "modellen",      naam: "Natuurwetten en modellen", icoon: "grafiek", groep: "Heelal en gravitatie" },
+    { id: "heelal",        naam: "Heelal",        icoon: "ster", groep: "Heelal en gravitatie" }
   ]},
   { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
-    { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
-    { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
-    { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
-    { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
-    { id: "zouten",      naam: "Zouten",              icoon: "kolf" },
-    { id: "metalen",     naam: "Metalen",             icoon: "kolf" },
-    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
-    { id: "koolstof",    naam: "Koolstofchemie",      icoon: "kolf" },
-    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
-    { id: "biochemie", naam: "Biochemie", icoon: "blad" }
+    { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes", groep: "Stoffen en mengsels" },
+    { id: "formules",    naam: "Formules en namen",   icoon: "kolf", groep: "Formules en reacties" },
+    { id: "reacties",    naam: "Reacties",            icoon: "reactie", groep: "Formules en reacties" },
+    { id: "rekenen",     naam: "Rekenen",             icoon: "procent", groep: "Chemisch rekenen" },
+    { id: "zouten",      naam: "Zouten",              icoon: "kolf", groep: "Zouten, zuren en basen" },
+    { id: "metalen",     naam: "Metalen",             icoon: "kolf", groep: "Metalen en elektrochemie" },
+    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel", groep: "Zouten, zuren en basen" },
+    { id: "koolstof",    naam: "Koolstofchemie",      icoon: "kolf", groep: "Koolstof- en biochemie" },
+    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem", groep: "Metalen en elektrochemie" },
+    { id: "biochemie", naam: "Biochemie", icoon: "blad", groep: "Koolstof- en biochemie" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
-    { id: "cellen",         naam: "Cellen",         icoon: "blad" },
-    { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
-    { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
-    { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
-    { id: "voortplanting",  naam: "Voortplanting", icoon: "blad" },
-    { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
+    { id: "cellen",         naam: "Cellen",         icoon: "blad", groep: "Cellen" },
+    { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad", groep: "De mens" },
+    { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel", groep: "De mens" },
+    { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad", groep: "De mens" },
+    { id: "voortplanting",  naam: "Voortplanting", icoon: "blad", groep: "De mens" },
+    { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
-    { id: "topografie", naam: "Topografie", icoon: "wereldbol" },
-    { id: "landbouw", naam: "Landbouw", icoon: "plant" },
-    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
-    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
-    { id: "landschappen", naam: "Landschappen", icoon: "plant" },
-    { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol" },
-    { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel" }
+    { id: "topografie", naam: "Topografie", icoon: "wereldbol", groep: "Topografie" },
+    { id: "landbouw", naam: "Landbouw", icoon: "plant", groep: "Mens en samenleving" },
+    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel", groep: "Aarde en klimaat" },
+    { id: "bevolking", naam: "Bevolking", icoon: "grafiek", groep: "Mens en samenleving" },
+    { id: "landschappen", naam: "Landschappen", icoon: "plant", groep: "Aarde en klimaat" },
+    { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol", groep: "Aarde en klimaat" },
+    { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel", groep: "Aarde en klimaat" }
   ]},
   { id: "geschiedenis", naam: "Geschiedenis", kleur: "#8a4826", onderwerpen: [
     { id: "geschiedenis", naam: "Tijd, samenleving en handel", icoon: "boek" }
@@ -101,20 +105,20 @@ window.VAKKEN = [
     { id: "lichamelijke-opvoeding", naam: "Bewegen, tactiek en trainen", icoon: "pijl" }
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
-    { id: "basis", naam: "Basis techniek", icoon: "hoek" },
-    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
-    { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
-    { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
-    { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
-    { id: "automatisering", naam: "Automatiseren en regelen", icoon: "rekenmachine" },
-    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
-    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" },
-    { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf" }
+    { id: "basis", naam: "Basis techniek", icoon: "hoek", groep: "Basis techniek" },
+    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem", groep: "Motoren, voertuigen en aandrijving" },
+    { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl", groep: "Motoren, voertuigen en aandrijving" },
+    { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek", groep: "Bouwen en verbinden" },
+    { id: "installaties", naam: "Energie en installaties", icoon: "druppel", groep: "Energie en installaties" },
+    { id: "automatisering", naam: "Automatiseren en regelen", icoon: "rekenmachine", groep: "Automatiseren en regelen" },
+    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster", groep: "Bouwen en verbinden" },
+    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine", groep: "Productie en procesindustrie" },
+    { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf", groep: "Productie en procesindustrie" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
-    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
-    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" },
-    { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine" }
+    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf", groep: "Hoger onderwijs" },
+    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes", groep: "Hoger onderwijs" },
+    { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine", groep: "Hoger onderwijs" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -129,42 +133,42 @@ window.VAKKEN = [
     { id: "examens", naam: "Centrale examens", icoon: "ster" }
   ]},
   { id: "maatschappijleer", naam: "Maatschappijleer", kleur: "#86198f", onderwerpen: [
-    { id: "politiek", naam: "Politiek en democratie", icoon: "balans" },
-    { id: "media", naam: "Media", icoon: "wereldbol" }
+    { id: "politiek", naam: "Politiek en democratie", icoon: "balans", groep: "Maatschappijleer" },
+    { id: "media", naam: "Media", icoon: "wereldbol", groep: "Maatschappijleer" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "schrijven", naam: "Spelling en stijl", icoon: "boek" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "nederlands/overzicht/woordsoorten.html" },
-    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek", tussenpagina: "nederlands/overzicht/zinsbouw.html" },
-    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek", tussenpagina: "nederlands/overzicht/werkwoorden.html" },
-    { id: "spelling", naam: "Spelling", icoon: "boek", tussenpagina: "nederlands/overzicht/spelling.html" },
-    { id: "formuleren", naam: "Formuleren", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html" },
-    { id: "stijl", naam: "Woorden en stijl", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "nederlands/overzicht/woordsoorten.html", groep: "Grammatica" },
+    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek", tussenpagina: "nederlands/overzicht/zinsbouw.html", groep: "Grammatica" },
+    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek", tussenpagina: "nederlands/overzicht/werkwoorden.html", groep: "Spelling en stijl" },
+    { id: "spelling", naam: "Spelling", icoon: "boek", tussenpagina: "nederlands/overzicht/spelling.html", groep: "Spelling en stijl" },
+    { id: "formuleren", naam: "Formuleren", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html", groep: "Spelling en stijl" },
+    { id: "stijl", naam: "Woorden en stijl", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html", groep: "Spelling en stijl" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
     { id: "nt2", naam: "Nederlands als tweede taal", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]}
 ];
@@ -476,6 +480,16 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
   },
+  {
+    vak: "natuurkunde", onderwerp: "quantum",
+    titel: "Energiebanden en halfgeleiders",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: NTC, LDR, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
+    plaatje: "img/energiebanden.jpg",
+    bestand: "natuurkunde/energiebanden/index.html"
+  },
+
   {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Spectrum van waterstof", schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw",
@@ -1993,6 +2007,15 @@ window.ONDERDELEN = [
     plaatje: "img/kernsplijting-kernfusie.jpg",
     bestand: "natuurkunde/kernsplijting-kernfusie/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Kern- en deeltjesprocessen",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Deeltjessporen, versnellers, massadefect, behoudswetten en quarks.", zoektekst: "Deeltjes in een bellenvat en de lorentzkracht, detectoren, kosmische straling, lineaire en circulaire versnellers, kernkracht, massadefect en E = mc², bindingsenergie per nucleon, behoudswetten (lading, baryongetal, leptongetal), antideeltjes, omkeerbaarheid en kruisingssymmetrie, quarks, het standaardmodel en feynmandiagrammen. Vwo.",
+    plaatje: "img/kern-deeltjesprocessen.jpg",
+    bestand: "natuurkunde/kern-deeltjesprocessen/index.html"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "materie",
@@ -2048,6 +2071,33 @@ window.ONDERDELEN = [
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "modellen",
+    titel: "Natuurwetten en modellen",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schaalwetten, grafieken rechtmaken, behoudswetten en computermodellen in Coach of Excel.", zoektekst: "Evenredigheden en schaalwetten, vergelijkingen en eenheden, grafieken rechtmaken met een coördinatentransformatie, raaklijn en afgeleide, behoudswetten, computermodellen in Coach of Excel, de modelleercyclus en atoommodellen. Vwo, met examencontexten.",
+    plaatje: "img/natuurwetten-modellen.jpg",
+    bestand: "natuurkunde/natuurwetten-modellen/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Impuls en botsingen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Impuls, impulsbehoud, de stoot F·Δt = Δp en elastische botsingen, met een botsingsbaan.", zoektekst: "Impuls p = m·v, impulsbehoud bij botsen en afduwen, samen verder of terugkaatsen, de stoot en het (F,t)-diagram, airbag en kreukelzone, elastische en niet-elastische botsingen, de ballistische slinger, de wieg van Newton en schuine botsingen.",
+    plaatje: "img/impuls-botsingen.jpg",
+    bestand: "natuurkunde/impuls-botsingen/index.html"
+  },  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Relativiteit",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Tijdrek, lengtekrimp en ruimtetijd: wat er gebeurt bij snelheden dicht bij c.", zoektekst: "Speciale relativiteitstheorie: relativiteitsbeginsel en galileitransformatie, de lichtsnelheid, Michelson en Morley, postulaten van Einstein, lichtklok, gammafactor, tijdrek, lengtekrimp, muonen door de atmosfeer, ruimtetijddiagrammen, gelijktijdigheid, lorentztransformatie, magnetisme als relativistisch effect, relativistische massa en energie. Vwo.",
+    plaatje: "img/relativiteit.jpg",
+    bestand: "natuurkunde/relativiteit/index.html"
+  },
+
 
   /* ================= Scheikunde ================= */
   {
@@ -2840,6 +2890,16 @@ window.ONDERDELEN = [
     tekst: "Bestuur het bos, de Noordzee of een weide met sloot. Ontdek hoe het voedselweb samenhangt.", zoektekst: "Onderzoek het bos, de Noordzee en weide met sloot. Verander licht, water en menselijk beheer en ontdek hoe voedselweb en kringlopen samenhangen.",
     plaatje: "img/ecosysteemlab.jpg",
     bestand: "biologie/ecosysteemlab.html"
+  },
+
+  {
+    vak: "biologie", onderwerp: "ecologie",
+    titel: "Simmier", soort: "Spel",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leid een mierenkolonie: verzamel voedsel, graaf gangen en sticht nieuwe kolonies.",
+    zoektekst: "Mieren, ecologie, sociale insecten, werksters, soldaten, koningin, voedsel, voortplanting, paringsvlucht, tuin en nest.",
+    plaatje: "img/simmier.jpg",
+    bestand: "biologie/simmier/index.html"
   },
 
   /* ================= Oefentoetsen (alle vakken) ================= */
