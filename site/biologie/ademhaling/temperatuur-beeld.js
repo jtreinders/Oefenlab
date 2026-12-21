@@ -64,7 +64,7 @@ function haar(x,koud){
  piloSebum(x+14,139);
 }
 const piloSebum=(x,y)=>ell(x+1,y,5,5,'#e7b973','#bf8961',.7)+ell(x+6,y-3,4,4,'#e7b973','#bf8961',.7)+ell(x+8,y+3,4,3.3,'#e7b973','#bf8961',.7);
-function huidBeeld(b,s,labels=true){
+function huidBeeld(b,s,labels=true,vlak=false){
  const koud=b.koud>.02, warm=b.warm>.02;
  const genoeg=lim(1-.86*(s.vocht??50)/100), zweetAfvoer=b.zweet*genoeg;
  const vet={dun:22,gemiddeld:37,dik:58}[s.vet]||37, onder=312, rand=onder-vet;
@@ -73,7 +73,7 @@ function huidBeeld(b,s,labels=true){
  const huidvlak=lip+'L663 312H415Z';
  const buik=lip+'V138h-248Z';
  const hoofdBloed=`M428 ${n(rand-15)}Q468 ${n(rand-29)} 502 ${n(rand-24)}T583 ${n(rand-15)}Q625 ${n(rand-8)} 648 ${n(rand-19)}`;
- let h=path('M415 119l17-19h238l-7 19Z',layer('epidermis'),'#956d63',1.25)+path('M663 119l7-19v187l-7 25Z',layer('side'),'#976355',1.4);
+ let h=vlak?'':path('M415 119l17-19h238l-7 19Z',layer('epidermis'),'#956d63',1.25)+path('M663 119l7-19v187l-7 25Z',layer('side'),'#976355',1.4);
  h+=path(huidvlak,layer('dermis'),'#986659',1.5)+`<g data-vetdikte="${vet}">${path(`M415 ${rand}Q447 ${rand-5} 475 ${rand}T536 ${rand}T598 ${rand}T663 ${rand}L663 312H415Z`,layer('fat'),'#af8e53',1.15)}</g>`;
  h+=many(vet>50?26:vet>30?18:11,i=>{
    const row=i<11?0:i<21?1:2, x=425+(i%11)*21.5+(row%2?7:0), y=rand+9+row*14+(i%3)*1.25;
@@ -106,25 +106,60 @@ function huidBeeld(b,s,labels=true){
  }
  return h;
 }
-export function lichaam(b,s={}){
- const koud=b.koud>.02,warm=b.warm>.02, kleding=s.kleding||'zomer';
- const intake=warm?(s.vocht??50)>=75?'Zweten, weinig verdamping bij hoge luchtvochtigheid':'Zweten en verdamping':koud?'Kippenvel en rillen':'Dicht bij de streefwaarde';
- return svg(`Temperatuurregeling. Hypothalamus boven de hypofyse, spieren in de armen en een uitvergrote huid met opperhuid, lederhuid, vetlaag, haarspiertje, zweetklier en porie. ${intake}. Huidvaten ${warm?'wijder':koud?'smaller':'ongeveer normaal'}.`,`
- ${defs}<rect width="700" height="380" rx="14" fill="#f3f5ef"/>
- <rect x="11" y="12" width="678" height="330" rx="12" fill="#fffdf8" stroke="#d6e0d9"/>
- ${txt(22,39,'Lichaam',19,true)}${txt(426,39,'Huid van dichtbij',19,true)}
- <g transform="scale(.96)">${torsoBeeld(b,kleding)}</g>
- <rect x="253" y="56" width="148" height="190" rx="10" fill="#fbf4eb" stroke="#d4b9a7" stroke-width="1.2"/>
- ${txt(262,73,'Hersenen van opzij',12.5,true)}
- <g transform="translate(88 -20) scale(1.65)">${hersenInzet()}</g>
- ${txt(262,215,'Hypothalamus',13,true)}${path('M353 211L374 201L321 163','none','#536b73',1.05)}${ell(321,163,1.8,1.8,'#79468d')}
- ${txt(262,233,'hypofyse',13)}${path('M320 229L332 221L322 186','none','#536b73',1.05)}${ell(322,186,1.65,1.65,'#bd7686')}
- <path d="M194 88L251 112 M322 163Q370 174 407 186" stroke="#396b61" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
- <path d="M321 164Q388 267 246 264 M389 174L409 183" stroke="#396b61" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#tr-signal)" fill="none"/>
- ${txt(24,350,koud?'Spieren rillen':'Spieren',14,true)}${line(91,345,60,261)}
- ${huidBeeld(b,s)}
- ${txt(350,370,intake,16,true,'middle')}
- `,700,380).replaceAll("tr-",`tr${++plaatNr}-`);
+/* Nieuwe overzichtsplaat. Geen gezichtsdetails of open spier-vensters:
+   alleen structuur die in de regelkring een functie heeft. */
+const atlasBronnen = 'Ontwerp naar anatomische referenties op Wikimedia Commons: Blausen 0536 HypothalamusLocation en Human skin anatomy numbered. Eigen paden.';
+const paneel=(nummer,titel,sub)=>`<rect x=".75" y=".75" width="258.5" height="284.5" rx="13" fill="#fffffc" stroke="#cdd8d8" stroke-width="1.5"/>${ell(26,26,13,13,'#244c52')}${labelAtlas(26,30,nummer,12,'#fff','middle')}${txt(48,31,titel,19,true)}${txt(15,57,sub,13)}`;
+const labelAtlas=(x,y,t,grootte,kleur,anker='start')=>`<text x="${x}" y="${y}" font-size="${grootte}" font-weight="700" fill="${kleur}" text-anchor="${anker}">${t}</text>`;
+const markeer=(nummer,x,y)=>ell(x,y,8,8,'#264e57','#fff',1.5)+labelAtlas(x,y+3.7,nummer,9.5,'#fff','middle');
+function atlasLichaam(kleding,koud,warm){
+  const huid='#d4a686',rand='#786961';
+  const stof=kleding==='winter'?'#55707e':kleding==='zomer'?'#688d8c':'#d4a686';
+  const hoofd='M102 129 C93 119 89 107 91 93 C91 76 101 62 116 57 C134 51 149 55 158 65 C166 74 168 84 166 94 C167 99 173 104 177 111 Q178 114 171 116 L170 123 Q175 131 166 136 C161 143 154 143 145 141 Q139 148 140 157 C125 163 112 158 103 151 Q106 142 102 129 Z';
+  const romp='M104 146 C96 157 85 163 70 169 C56 176 50 190 44 208 L32 240 H66 L78 208 L79 246 H185 L181 208 L194 240 H227 L216 205 C209 183 204 176 188 169 C171 161 152 156 143 146 C132 158 119 159 104 146 Z';
+  const spieren=path('M67 184 C74 187 67 210 57 224 C53 226 51 222 53 215 C56 201 60 190 67 184 Z M196 185 C203 188 209 202 211 214 C212 222 208 226 205 222 C196 209 192 192 196 185 Z',koud?'#963d43':'#966367','#72373e',.8);
+  return '<g transform="translate(13 23) scale(.9)">'+path(romp,stof,rand,1.3)+path(hoofd,huid,rand,1.25)+
+    path('M93 100 C88 90 91 78 99 67 C112 53 133 50 151 59 C163 67 168 78 165 88 C155 75 140 73 127 77 C115 80 110 89 107 100 Z','#51473e',rand,1)+
+    (kleding==='winter'?path('M91 91 C86 72 101 56 119 51 C141 46 163 57 168 83 L167 94 C146 86 119 85 91 94Z','#55707e','#425d6a',1.25):'')+
+    path('M104 155 Q124 171 145 153 M77 191 L71 208 M186 190 L192 209','none','#f8f0e2',1.2)+
+    ell(109,108,5,8,huid,rand,1)+path('M111 104q-4 2-2 7','none',rand,.9)+
+    ' <g opacity="'+(koud?.91:.43)+'">'+spieren+'</g>'+
+
+    (koud?path('M43 198l-5 5 5 5m177-11 5 5-5 5','none','#963d43',1.8):'')+
+    '</g>'+txt(130,271,koud?'Spieren rillen':warm?'Afvoer van warmte neemt toe':'Geen extra rillen',13,true,'middle');
+}
+function atlasHersenen(){
+  const buiten='M50 161 C39 140 47 108 66 90 C89 70 123 67 154 73 C187 78 209 102 210 128 C213 147 200 163 186 172 C172 180 157 179 143 177 L131 186 C112 188 86 188 70 180 C61 175 55 169 50 161 Z';
+  let s=path(buiten,'#e6b9aa','#946568',1.25)+path('M194 155 C214 153 220 165 217 174 C210 188 192 189 175 182 Q166 178 168 172 Q180 163 194 155 Z','#c98e84','#946568',1.15)+
+    path('M153 153 C157 159 161 168 157 173 L153 191 Q148 197 141 193 L139 174 Q133 166 137 157Z','#bf827b','#946568',1.1);
+  const groeven=['M54 128 C65 121 69 132 81 126 S95 110 95 100','M65 103 Q78 105 85 96 T107 86','M69 153 Q86 154 92 141 L103 127','M85 169 C96 162 106 164 112 154','M102 111 Q121 107 124 90','M119 77 Q128 86 137 86 T150 77','M145 83 Q152 94 166 98 T185 91','M175 110 Q198 110 200 122','M167 123 Q181 128 177 139 T191 156','M114 172 Q128 167 131 158','M183 170 Q194 165 210 169 M185 176 Q198 173 213 177 M185 182 Q197 180 206 183'];
+  s+=groeven.map(d=>path(d,'none','#a67875',1.08)).join('');
+  s+=path('M86 147 C93 127 109 118 130 118 C149 119 163 129 171 141 L166 146 C157 139 145 132 130 132 C112 131 101 141 95 151 Z','#f2d4c2','#b88482',1.1);
+  s+=path('M111 151 C117 147 125 147 132 151 Q136 154 132 161 L124 164 114 160 Z','#744563','#fff2e5',1.1)+path('M126 162l-3 13','none','#91526d',1.3)+ell(120,176,6,3.8,'#d7899b','#9a4f6c',1);
+  return s+path('M103 211 L103 172 L122 155','none','#536b73',1.25)+ell(122,155,2,2,'#536b73')+line(155,226,121,176)+txt(32,223,'Hypothalamus',13,true)+txt(162,233,'hypofyse',12)+txt(130,267,'Stuurt via zenuwen reacties aan',13,true,'middle');
+}
+function atlasHuid(b,s){
+  const keys=['Opperhuid','Lederhuid','Haarspiertje','Bloedvat','Zweetklier','Vetlaag'];
+  const vet={dun:22,gemiddeld:37,dik:58}[s.vet]||37, onder=312-vet;
+  const punten=[[81,101],[31,124],[65,112],[71,n(.68*(onder-24)+13)],[124,n(.68*Math.min(248,onder-23)+13)],[42,n(.68*(onder+10)+13)]];
+  return `<g transform="translate(-263 13) scale(.68)">${huidBeeld(b,s,false,true)}</g>`+
+     punten.map((pt,i)=>markeer(i+1,pt[0],pt[1])).join('')+
+     keys.map((k,i)=>{const x=i<3?22:142,y=244+(i%3)*15;return markeer(i+1,x,y-4)+txt(x+13,y,k,11.4);}).join('');
+}
+export function lichaam(b,s={},smal=globalThis.matchMedia?.('(max-width: 600px)').matches ?? false){
+ const koud=b.koud>.02,warm=b.warm>.02;
+ const toestand=warm?(s.vocht??50)>=75?'Zweten · verdamping geremd':'Zweten en verdamping':koud?'Kippenvel en rillen':'Dicht bij de streefwaarde';
+ const w=smal?288:826, h=smal?934:350, centers=smal?[[14,17],[14,312],[14,607]]:[[12,16],[283,16],[554,16]];
+ const panels=[
+   paneel('1','Waarnemen','Receptoren meten temperatuur')+atlasLichaam(s.kleding||'zomer',koud,warm),
+   paneel('2','Regelen','Hersenen van opzij · schematisch')+atlasHersenen(),
+   paneel('3','Reageren','Huid in doorsnede')+atlasHuid(b,s)
+ ];
+ return svg(`Temperatuurregeling. Eerst waarnemen, dan regelen via de hypothalamus, dan reageren. Hypothalamus boven de hypofyse. Huid in doorsnede met opperhuid, lederhuid, haarspiertje, zweetklier, vetlaag en bloedvat. ${toestand}. Huidvaten ${warm?'wijder':koud?'smaller':'ongeveer normaal'}.`,`
+ ${defs}<desc>${atlasBronnen}</desc><rect width="${w}" height="${h}" rx="14" fill="#eef3ef"/>
+ ${panels.map((p,i)=>`<g transform="translate(${centers[i].join(' ')})">${p}</g>`).join('')}
+ ${txt(w/2,h-16,toestand,15,true,'middle')}
+ `,w,h).replaceAll("tr-",`tr${++plaatNr}-`);
 }
 
 export function tegelSVG(){
