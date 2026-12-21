@@ -507,6 +507,8 @@ function startLevel(i) {
   run = { i, L, t: 0, q: [], stand, R, eind: null, dood: null, baasStart: 0,
           s: { gespawnd: 0, gedood: 0, geraakt: 0, gevangen: 0, maxCombo: 0, neutraal: 0, munten: 0, bommen: 0, baasTijd: 0, score: 0, typen: {} }, A, herkansing: false,
           combo: 0, comboT: 0, lastPol: 0, lastKillT: -9, wacht: [], drukT: 4, pool: [] };
+  // Decoratief en onafhankelijk van de level-RNG; niet in de daguitdaging.
+  run.olifant = i >= 0 && !retro && !reduce && Boolean(window.SpeelhalOlifant) && Math.random() < 0.16;
   P = { x: W / 2, y: H - 100, pol: 1, lives: Math.max(1, 3 + up('schil') + A.leven), bombs: 2 + up('bom') + A.bom, wapen: 'na', lvl: 1 + up('start'),
         cd: 0, mcd: 0, inv: 2, shield: 0, roll: 0, rollCd: 0, dx: 0, dy: -1, sup: 0, laserFlash: 0 };
   bullets = []; ebullets = []; enemies = []; parts = []; items = []; rings = []; coins = []; floats = []; torens = []; boss = null; laser = null;
@@ -2195,7 +2197,19 @@ function scene(g) {
   hits = []; primary = null; back = null;
   background(g);
   if (run && (scherm === 'spel' || scherm === 'pauze' || scherm === 'uitslag' || scherm === 'vraag')) drawPlayfield(g);
-  if (scherm === 'spel') hudSpel(g);
+  if (scherm === 'spel') {
+    // De mascotte zwaait in de HUD, niet tussen vijanden of projectielen.
+    if (run.olifant && !retro && !reduce && run.t >= 8 && run.t < 10.4) {
+      const t = run.t - 8;
+      g.save();
+      g.globalAlpha = Math.min(1, t * 5, (2.4 - t) * 5);
+      g.translate(W / 2 + 38, 23);
+      g.rotate(Math.sin(t * 15) * 0.16);
+      window.SpeelhalOlifant(g, 0, 0, 31);
+      g.restore();
+    }
+    hudSpel(g);
+  }
   else if (scherm === 'pauze') { hudSpel(g); hits = []; schermPauze(g); }
   else if (scherm === 'titel') { schermTitel(g); iconBtns(g); }
   else if (scherm === 'kaart') { schermKaart(g); iconBtns(g); }
