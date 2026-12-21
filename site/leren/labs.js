@@ -162,6 +162,16 @@ window.LEREN_LABS = [
 
   { id: 'gravitatielab', titel: 'Gravitatie', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html',
     banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'energie', 'cirkel', 'satelliet', 'ellips'] }] },
+  { id: 'natuurwetten-modellen', titel: 'Natuurwetten en modellen', vak: 'natuurkunde', bestand: '../natuurkunde/natuurwetten-modellen/index.html', oefen: 'tab',
+    banken: [{ bank: 'natuurwetten-modellen', ld: ['verband', 'vergelijking', 'rechtmaken', 'afgeleide', 'behoud', 'model', 'grenzen'] }] },
+  { id: 'impuls-botsingen', titel: 'Impuls en botsingen', vak: 'natuurkunde', bestand: '../natuurkunde/impuls-botsingen/index.html', oefen: 'tab',
+    banken: [{ bank: 'impuls-botsingen', ld: ['impuls', 'samen', 'uiteen', 'stoot', 'elastisch', 'combineren'] }] },
+  { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
+    banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'zonnecel'] }] },
+  { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',
+    banken: [{ bank: 'kern-deeltjesprocessen', ld: ['zien', 'versnellen', 'massadefect', 'binding', 'behoud', 'kruisen', 'quarks'] }] },
+  { id: 'relativiteit', titel: 'Relativiteit', vak: 'natuurkunde', bestand: '../natuurkunde/relativiteit/index.html', oefen: 'tab',
+    banken: [{ bank: 'relativiteit', ld: ['klassiek', 'licht', 'gamma', 'tijdrek', 'ruimtetijd', 'energie'] }] },
 
   { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },

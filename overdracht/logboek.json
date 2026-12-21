@@ -10426,5 +10426,29 @@
       "nederlands/spelling/beelden/bronnen-en-reclame/zoemr-productbeeld.webp",
       "img/nederlands-bronnen-en-reclame.jpg"
     ]
+  },
+  {
+    "id": "toetslab-natuurkunde-vwo",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen bij vijf natuurkundelabs",
+    "omschrijving": "Natuurwetten en modellen, Impuls en botsingen, Energiebanden, Kern- en deeltjesprocessen en Relativiteit hebben nu een oefentoets en een knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1953
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/natuurwetten-modellen.vragen.js",
+      "toetslab/banken/impuls-botsingen.vragen.js",
+      "toetslab/banken/energiebanden.vragen.js",
+      "toetslab/banken/kern-deeltjesprocessen.vragen.js",
+      "toetslab/banken/relativiteit.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
