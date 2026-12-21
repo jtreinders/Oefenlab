@@ -1692,8 +1692,24 @@ function munten(g, x, y, align) {
 }
 
 /* ---------- scènes ---------- */
+function tekenOlifantBezoek(g) {
+  // Een achtergrondbezoeker in de golf, zonder hitbox, lading of aanpassing van de vijanden.
+  if (!run.olifant || retro || reduce || scherm !== 'spel' || boss) return;
+  const t = run.t - 8, duur = 3.2;
+  if (run.t <= 8 || run.t >= 8 + duur) return;
+  const x = -30 + (W + 60) * t / duur;
+  const y = 110 + 14 * Math.sin(Math.PI * t / duur);
+  g.save();
+  g.globalAlpha = 0.8;
+  g.translate(x, y);
+  g.rotate(0.13 * Math.sin(t * 14));
+  window.SpeelhalOlifant(g, 0, 0, 42);
+  g.restore();
+}
+
 function drawPlayfield(g) {
   g.save();
+  tekenOlifantBezoek(g);
   if (shake > 0 && !reduce) { const k = retro ? 8 : 14; g.translate(Math.round((Math.random() - 0.5) * shake * k), Math.round((Math.random() - 0.5) * shake * k)); }
   items.forEach(it => tile(g, it.x, it.y, it.soort, it.t));
   coins.forEach(c => coinIcon(g, c.x, c.y));
@@ -2197,19 +2213,7 @@ function scene(g) {
   hits = []; primary = null; back = null;
   background(g);
   if (run && (scherm === 'spel' || scherm === 'pauze' || scherm === 'uitslag' || scherm === 'vraag')) drawPlayfield(g);
-  if (scherm === 'spel') {
-    // De mascotte zwaait in de HUD, niet tussen vijanden of projectielen.
-    if (run.olifant && !retro && !reduce && run.t >= 8 && run.t < 10.4) {
-      const t = run.t - 8;
-      g.save();
-      g.globalAlpha = Math.min(1, t * 5, (2.4 - t) * 5);
-      g.translate(W / 2 + 38, 23);
-      g.rotate(Math.sin(t * 15) * 0.16);
-      window.SpeelhalOlifant(g, 0, 0, 31);
-      g.restore();
-    }
-    hudSpel(g);
-  }
+  if (scherm === 'spel') hudSpel(g);
   else if (scherm === 'pauze') { hudSpel(g); hits = []; schermPauze(g); }
   else if (scherm === 'titel') { schermTitel(g); iconBtns(g); }
   else if (scherm === 'kaart') { schermKaart(g); iconBtns(g); }
