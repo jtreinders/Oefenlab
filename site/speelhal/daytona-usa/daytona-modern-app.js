@@ -474,7 +474,8 @@ function leesInvoer() {
     padVorig = nu;
   }
   if(rem>.05)gas=0;else if(instel.autogas && spel.toestand==='race')gas=1;
-  return { stuur: klem(stuur, -1, 1), gas: gas, rem: rem };
+  // Scherm-rechts is negatieve gier: de volgcamera kijkt mee langs +Z.
+  return { stuur: klem(-stuur, -1, 1), gas: gas, rem: rem };
 }
 
 // ---------- spelstaat ----------
