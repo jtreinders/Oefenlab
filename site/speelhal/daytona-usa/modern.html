@@ -220,7 +220,10 @@
 <script type="module">
 const start=document.getElementById('m-start');
 const notice=document.getElementById('race-laden');
-try {
+// De oorspronkelijke baanbundel is een losse upload en zit niet in de repository.
+if (!['jtreinders.nl', 'www.jtreinders.nl'].includes(location.hostname)) {
+ notice.textContent='Deze versie gebruikt baanbestanden die alleen op de Oefenlab-site staan.';
+} else try {
  const [THREE,data]=await Promise.all([
    import('../../gedeeld/three/three.module.min.js'),
    window.DaytonaModernData.load(new URL('nabouw.html',location.href))
