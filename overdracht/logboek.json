@@ -10341,5 +10341,27 @@
       "onderdelen.js",
       "img/homepage/geschiedenis.svg"
     ]
+  },
+  {
+    "id": "kern-en-deeltjesprocessen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kern- en deeltjesprocessen",
+    "omschrijving": "Bekijk sporen in een bellenvat, versnel deeltjes, reken met het massadefect en ontdek met behoudswetten en quarks welke deeltjesprocessen kunnen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1944
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/model.js",
+      "img/kern-deeltjesprocessen.jpg",
+      "onderdelen.js"
+    ]
   }
 ]

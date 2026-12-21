@@ -2007,6 +2007,15 @@ window.ONDERDELEN = [
     plaatje: "img/kernsplijting-kernfusie.jpg",
     bestand: "natuurkunde/kernsplijting-kernfusie/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Kern- en deeltjesprocessen",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Deeltjessporen, versnellers, massadefect, behoudswetten en quarks.", zoektekst: "Deeltjes in een bellenvat en de lorentzkracht, detectoren, kosmische straling, lineaire en circulaire versnellers, kernkracht, massadefect en E = mc², bindingsenergie per nucleon, behoudswetten (lading, baryongetal, leptongetal), antideeltjes, omkeerbaarheid en kruisingssymmetrie, quarks, het standaardmodel en feynmandiagrammen. Vwo.",
+    plaatje: "img/kern-deeltjesprocessen.jpg",
+    bestand: "natuurkunde/kern-deeltjesprocessen/index.html"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "materie",
