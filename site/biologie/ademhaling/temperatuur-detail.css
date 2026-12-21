@@ -52,8 +52,24 @@
   from { transform: translateX(-8px); }
   to { transform: translateX(200px); }
 }
+/* Bij pauze en minder beweging tonen we de eindstand van het model. */
+.thermo-detail-svg .td-hair-frames { display: none; }
+.thermo-scene[data-stil="false"] .thermo-detail-svg[data-detail-motion="play"] .td-hair-frames { display: inline; }
+.thermo-scene[data-stil="false"] .thermo-detail-svg[data-detail-motion="play"] .td-hair-frames ~ .td-hair-still { display: none; }
+.thermo-detail-svg .td-hair-frame { opacity: 0; animation-name: td-hair-stap; }
+.thermo-detail-svg .td-hair-eind { animation-name: td-hair-eindstand; }
+@keyframes td-hair-stap {
+  0%, 5.34% { opacity: 1; animation-timing-function: step-end; }
+  5.345%, 100% { opacity: 0; }
+}
+@keyframes td-hair-eindstand {
+  0%, 67.92% { opacity: 1; animation-timing-function: step-end; }
+  67.94%, 100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .thermo-detail-svg .td-animated { animation: none !important; }
+  .thermo-scene[data-stil="false"] .thermo-detail-svg[data-detail-motion="play"] .td-hair-frames { display: none; }
+  .thermo-scene[data-stil="false"] .thermo-detail-svg[data-detail-motion="play"] .td-hair-frames ~ .td-hair-still { display: inline; }
   .thermo-detail-svg .td-duct-bead { display: none; }
   /* Leave the flow arrows and lumen readable even if all cells stop at their origin. */
   .thermo-detail-svg .td-blood-cell { display: none; }
