@@ -10278,6 +10278,26 @@
     ]
   },
   {
+    "id": "rekenen-met-formules-themablokken",
+    "publicatiedatum": null,
+    "titel": "Rekenen met formules per thema",
+    "omschrijving": "Vind sneller het onderwerp dat je wilt oefenen. De oefeningen staan nu per thema bij elkaar, en snelheidsopgaven gebruiken afstanden en reistijden die passen bij de situatie.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/rekenen-met-formules/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1941
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/rekenen-met-formules/index.html",
+      "natuurkunde/rekenen-met-formules/kern.js"
+    ]
+  },
+  {
     "id": "energiebanden-en-halfgeleiders",
     "publicatiedatum": null,
     "titel": "Nieuw: Energiebanden en halfgeleiders",
