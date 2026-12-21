@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kern- en deeltjesprocessen – bellenvat, massadefect, behoudswetten en quarks | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/kern-deeltjesprocessen/index.html">
+<meta name="description" content="Deeltjes in een bellenvat, versnellers, massadefect en bindingsenergie, behoudswetten bij deeltjesprocessen, quarks en feynmandiagrammen (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;position:relative}
+.kernlaag{position:absolute;left:0;top:44px;width:100%;height:calc(100% - 100px)}
+.ctx{font-size:.92rem;color:var(--muted);margin-top:6px}
+.bron{font-size:.85rem;color:var(--muted);font-style:italic}
+.uitw{font-size:.95rem;color:var(--vak);overflow-wrap:anywhere}
+.ctlrij{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,7em);gap:6px 10px;align-items:center}
+.ctlrij label{font-weight:700;font-size:.92rem}
+.ctlrij output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
+.telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.telling th{text-transform:none;letter-spacing:0}
+#voordoenrij{border-top:1px dashed var(--line);padding-top:12px}
+.choice{font-weight:600}
+.prompt .big{font-size:clamp(1.25rem,3.2vw,1.8rem)}
+.formules td:first-child{white-space:nowrap}
+.legUit>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;justify-self:start}
+.legUit>summary::-webkit-details-marker{display:none}
+.legUit[open]>summary{background:var(--vak);border-color:var(--vak);color:#fff}
+.legUit .lucontent{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wash);display:grid;gap:6px}
+.legUit ul{margin:0;padding-left:1.3em;display:grid;gap:5px;max-width:68ch}
+#nextwrap{display:grid;gap:10px}
+.knoprij{display:flex;flex-wrap:wrap;gap:6px}
+.knoprij .chipbtn{min-width:3.2em}
+.bouwrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:6px;margin:6px 0}
+.bouwrij select{min-width:0}
+.vglregel{font-size:1.15rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kern- en deeltjesprocessen <small>van bellenvat tot quarks</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij kern- en deeltjesprocessen"></canvas><canvas id="cvk" class="kernlaag" role="img" aria-label="Atoomkern" hidden></canvas></div>
+      <div class="vbar">
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">⏸ Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo, Nova natuurkunde 6 vwo, hoofdstuk 16; keuzestof voor het SE).</b> Subatomaire deeltjes en detectiemethoden benoemen (bellenvat, dradenkamer, halfgeleiderdetector, scintillator, calorimeter); de lorentzkracht gebruiken om lading en snelheid uit een spoor te bepalen; de rol van kosmische straling en versnellers uitleggen, het verschil tussen lineaire en circulaire versnellers; de kernkracht; het verband tussen massa, energie en bindingsenergie; het massadefect berekenen; splijting en fusie; behoudswetten (lading, baryongetal, leptongetal per generatie, massa-energie, impuls) toepassen; omkeerbaarheid en kruisingssymmetrie; quarks, baryonen, mesonen en het standaardmodel; feynmandiagrammen lezen.</p>
+    <p><b>Model.</b> Banen in het magneetveld zijn klassiek (r = m·v/(B·q)); met <i>energieverlies</i> neemt de straal geleidelijk af. Atoommassa's komen uit de gedeelde nuclidentabel van Oefenlab (dezelfde als in Radioactief verval); Kr-92 is aangevuld (91,926173 u). Constanten: m<sub>p</sub> = 1,007276 u, m<sub>n</sub> = 1,008665 u, m<sub>e</sub> = 0,000549 u, 1 u ≙ 931,49 MeV. De grafiek van de bindingsenergie per nucleon gebruikt per massagetal de sterkst gebonden stabiele kern. Feynmandiagrammen voor annihilatie en paarproductie zijn vereenvoudigd tot één voorbeeld.</p>
+    <p><b>Opgaven.</b> In de stijl van het boek: bellenvatfoto analyseren, lineaire versneller, massadefect, bindingsenergie, kerncentrale, de zon, K-vangst bij waterstof, drie generaties, quarks en feynmandiagrammen.</p>
+    <p><b>Andere labs.</b> Vervalvergelijkingen, halveringstijd en dosis: Radioactief verval. Kettingreactie, kerncentrale en fusiereactor: Kernsplijting en kernfusie. Botsingen en impuls: Impuls en botsingen. Atoommodellen: Natuurwetten en modellen. Voortgang blijft alleen in deze browser (localStorage).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Deeltjes in een bellenvat en de lorentzkracht, detectoren, kosmische straling, lineaire en circulaire versnellers, kernkracht, massadefect en E = mc², bindingsenergie per nucleon, behoudswetten (lading, baryongetal, leptongetal), antideeltjes, omkeerbaarheid en kruisingssymmetrie, quarks, het standaardmodel en feynmandiagrammen. Vwo.</p>
+<p>Natuurkunde · Straling · vwo</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/straling/index.html">Straling</a></li><li><a href="../../natuurkunde/radioactief-verval/index.html">Radioactief verval</a></li><li><a href="../../natuurkunde/kernsplijting-kernfusie/index.html">Kernsplijting en kernfusie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module">
+import * as M from './model.js';
+import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
+import { atoomVoor } from '../../gedeeld/kernhulp.js';
+const { fmt, fmtE } = M;
+
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'kern-deeltjesprocessen';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) { } };
+const RM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const kaal = h => String(h).replace(/<[^>]+>/g, '');
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 300, H = 300, S = { type: 'leeg' }, PAUZE = false, DIRTY = true;
+const cs = getComputedStyle(document.body);
+const K = { vak: cs.getPropertyValue('--vak').trim() || '#c2410c', wash: cs.getPropertyValue('--vak-soft').trim() || '#fbe9df', ink: '#16233b', line: '#c9d4e5', soft: '#5b6578', blauw: '#1d4fd8', groen: '#0f766e', paars: '#6d28d9', rood: '#b3261e', geel: '#c99a06', grijs: '#9aa5b8', achter: 'rgba(255,255,255,.88)' };
+function maat() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(200, r.width); H = Math.max(140, r.height);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); DIRTY = true;
+}
+new ResizeObserver(maat).observe(cv);
+
+function tekst(html, x, y, { kleur = K.ink, grootte = 14, uitlijn = 'left', vet = true, achter = false } = {}) {
+  const delen = String(html).split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>)/).filter(Boolean).map(d => d.startsWith('<sub>') ? { t: kaal(d), sub: 1 } : d.startsWith('<sup>') ? { t: kaal(d), sub: -1 } : { t: kaal(d).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), sub: 0 });
+  const font = sub => `${vet ? 700 : 400} ${sub ? Math.round(grootte * 0.72) : grootte}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+  let breed = 0; delen.forEach(d => { ctx.font = font(d.sub); d.w = ctx.measureText(d.t).width; breed += d.w; });
+  let x0 = uitlijn === 'center' ? x - breed / 2 : uitlijn === 'right' ? x - breed : x;
+  if (achter) { ctx.fillStyle = K.achter; ctx.fillRect(x0 - 3, y - grootte + 1, breed + 6, grootte + 6); }
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  delen.forEach(d => { ctx.font = font(d.sub); ctx.fillStyle = kleur; ctx.fillText(d.t, x0, y + (d.sub === 1 ? grootte * 0.28 : d.sub === -1 ? -grootte * 0.38 : 0)); x0 += d.w; });
+  return breed;
+}
+function pijl(x1, y1, x2, y2, kleur, label, dik = 3) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, kop = Math.min(11, L * 0.45);
+  ctx.strokeStyle = kleur; ctx.fillStyle = kleur; ctx.lineWidth = dik; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * kop * 0.8, y2 - uy * kop * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * kop - uy * kop * 0.5, y2 - uy * kop + ux * kop * 0.5); ctx.lineTo(x2 - ux * kop + uy * kop * 0.5, y2 - uy * kop - ux * kop * 0.5); ctx.closePath(); ctx.fill();
+  if (label) tekst(label, x2 + ux * 8 + (ux >= 0 ? 2 : -2), y2 + uy * 8 + 5, { kleur, uitlijn: ux >= 0 ? 'left' : 'right', achter: true, grootte: 13 });
+}
+function bol(x, y, r, vul, rand = K.ink) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fillStyle = vul; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = rand; ctx.stroke(); }
+function lijn(pts, kleur, dik = 2, stippel = null) { if (pts.length < 2) return; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = kleur; ctx.lineWidth = dik; ctx.setLineDash(stippel || []); ctx.stroke(); ctx.setLineDash([]); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+/* ---------- assenstelsel ---------- */
+function mooiStap(bereik) { const r = bereik / 5, e = 10 ** Math.floor(Math.log10(r)), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
+const tik = v => { const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) return fmt(v, 2); return String(+v.toPrecision(4)).replace('.', ','); };
+function assen(b, o) {
+  const { xmin = 0, xmax, ymin = 0, ymax, xl = '', yl = '' } = o;
+  const X = v => b.x + (v - xmin) / (xmax - xmin) * b.w, Y = v => b.y + b.h - (v - ymin) / (ymax - ymin) * b.h;
+  ctx.save(); ctx.font = '12px "Atkinson Hyperlegible", system-ui'; ctx.fillStyle = K.soft; ctx.strokeStyle = '#e6ebf3'; ctx.lineWidth = 1;
+  const sx = mooiStap(xmax - xmin), sy = mooiStap(ymax - ymin);
+  for (let v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9 * sx; v += sx) { const px = X(v); ctx.beginPath(); ctx.moveTo(px, b.y); ctx.lineTo(px, b.y + b.h); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(tik(v), px, b.y + b.h + 15); }
+  for (let v = Math.ceil(ymin / sy) * sy; v <= ymax + 1e-9 * sy; v += sy) { const py = Y(v); ctx.beginPath(); ctx.moveTo(b.x, py); ctx.lineTo(b.x + b.w, py); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(tik(v), b.x - 5, py + 4); }
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 1.5;
+  const x0 = xmin <= 0 && xmax >= 0 ? X(0) : b.x, y0 = ymin <= 0 && ymax >= 0 ? Y(0) : b.y + b.h;
+  ctx.beginPath(); ctx.moveTo(b.x, y0); ctx.lineTo(b.x + b.w, y0); ctx.moveTo(x0, b.y); ctx.lineTo(x0, b.y + b.h); ctx.stroke();
+  ctx.restore();
+  tekst(xl, b.x + b.w, b.y + b.h + 32, { uitlijn: 'right', grootte: 13 });
+  tekst(yl, b.x + 4, b.y - 8, { grootte: 13 });
+  return { X, Y };
+}
+function plotVak(boven = 0, hoogte = H, links = 58) { return { x: links, y: boven + 26, w: W - links - 20, h: hoogte - 26 - 40 }; }
+function krachtSchaal(x, y, px, N, wat = 'F<sub>L</sub>') {
+  ctx.strokeStyle = K.rood; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.moveTo(x, y); ctx.lineTo(x + px, y); ctx.moveTo(x + px, y - 4); ctx.lineTo(x + px, y + 4); ctx.stroke();
+  tekst(`krachtschaal: ${wat} = ${fmt(N, 2)} N`, x + px + 6, y + 5, { grootte: 12, achter: true });
+}
+function lengteSchaal(x, y, pxPerM) {
+  let L = 10 ** Math.floor(Math.log10(90 / pxPerM)); if (L * pxPerM < 40) L *= 5; else if (L * pxPerM < 60) L *= 2;
+  const px = L * pxPerM, t = L >= 1 ? fmt(L, 2) + ' m' : L >= 0.01 ? fmt(L * 100, 2) + ' cm' : fmt(L * 1000, 2) + ' mm';
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x, y); ctx.lineTo(x + px, y); ctx.lineTo(x + px, y - 5); ctx.stroke();
+  tekst(t, x + px / 2, y + 16, { uitlijn: 'center', grootte: 12 });
+}
+
+/* ---------- scène bouwen ---------- */
+function toonScene(d, cap) {
+  S = { ...d, tijd: 0 }; PAD = null;
+  kernLaag(d);
+  if (cap) caption(cap[0], cap[1]);
+  cv.setAttribute('aria-label', beschrijf());
+  legenda(); DIRTY = true;
+}
+/* Het gedeelde kernbeeld (zoals in Radioactief verval en Kernsplijting) bij het massadefect van verval. */
+let KERN = null;
+function kernLaag(d) {
+  const c = $('#cvk'), r = d.type === 'massa' && d.toonKern ? M.reactie(d.r) : null;
+  if (!r || !['a', 'b-', 'b+'].includes(r.soort)) { c.hidden = true; return; }
+  const o = M.ontleed(r.L[0]), el = atoomVoor(o.Z, o.A);
+  c.hidden = false;
+  try { if (!KERN) KERN = maakKernbeeld(c, { element: el, banen: false }); else KERN.zet(el); }
+  catch (e) { c.hidden = true; }
+}
+function laatVervallen() {
+  const r = M.reactie(S.r); if (!r) return;
+  if (S.toonKern) { S.toonKern = false; S.na = false; kernLaag(S); DIRTY = true; return false; }
+  S.toonKern = true; S.na = false; kernLaag(S); DIRTY = true; if (!KERN) return true;
+  KERN.verval(r.soort, () => { const o = M.ontleed(r.R[0]); KERN.zet(atoomVoor(o.Z, o.A)); S.na = true; DIRTY = true; });
+  return true;
+}
+function beschrijf() {
+  const t = S.type, g = M.GELADEN[S.id];
+  if (t === 'bellenvat') return S.paar ? 'Bellenvat met een magneetveld: een foton maakt een elektron en een positron, die de andere kant op spiraliseren' : `Bellenvat met een magneetveld het papier ${S.Bd}: het spoor van een ${g?.n || 'deeltje'}`;
+  if (t === 'detector') return 'Doorsnede van een deeltjesdetector met spoorkamer, calorimeters en muonkamers';
+  if (t === 'linac') return 'Lineaire versneller: buizen met daartussen spleten met spanning';
+  if (t === 'shower') return 'Kosmische straling: een deeltje uit de ruimte maakt in de atmosfeer een regen van nieuwe deeltjes';
+  if (t === 'krachten') return 'Grafiek van de coulombkracht en de kernkracht tussen twee protonen tegen de afstand';
+  if (t === 'massa') return `Massa vóór en na: ${M.reactie(S.r)?.n || ''}`;
+  if (t === 'curve') return 'Grafiek van de bindingsenergie per nucleon tegen het massagetal';
+  if (t === 'behoud') return `Deeltjesvergelijking ${kaal(M.vgl(S.L, S.R))} met een tabel van lading, baryongetal en leptongetallen`;
+  if (t === 'hadron') return `Deeltje van de quarks ${S.q.map(M.qSym).join(' ')}`;
+  if (t === 'standaard') return 'Het standaardmodel: quarks, leptonen en wisselwerkingsdeeltjes';
+  if (t === 'feynman') return `Feynmandiagram: ${M.FEYNMAN.find(f => f.id === S.f)?.n || ''}`;
+  return 'Beeld bij kern- en deeltjesprocessen';
+}
+function legenda() {
+  const dot = (k, t) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`;
+  let h = '';
+  if (S.type === 'bellenvat') h = dot(K.blauw, 'snelheid v') + dot(K.rood, 'lorentzkracht F<sub>L</sub>') + dot(K.vak, 'spoor');
+  else if (S.type === 'detector') h = dot('#dbeafe', 'spoorkamer') + dot('#fde68a', 'elektromagnetische calorimeter') + dot('#fecaca', 'hadronische calorimeter') + dot('#ddd6fe', 'muonkamers');
+  else if (S.type === 'massa') h = dot('#93c5fd', 'massa vóór') + dot('#fdba74', 'massa na') + dot(K.vak, 'massadefect');
+  else if (S.type === 'hadron') h = dot('#ef4444', 'rood') + dot('#22c55e', 'groen') + dot('#3b82f6', 'blauw') + '<span>Kleur is een soort lading, geen echte kleur.</span>';
+  else if (S.type === 'krachten') h = dot(K.blauw, 'coulombkracht (afstoting)') + dot(K.rood, 'kernkracht (aantrekking)') + dot(K.ink, 'samen');
+  $('#legenda').innerHTML = h;
+}
+function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f || ''}</div><div class="hand">${t || ''}</div>`; }
+$('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
+$('#opnieuw').onclick = () => { S.tijd = 0; S.stil = false; S.na = false; PAD = null; if (S.type === 'massa') kernLaag(S); DIRTY = true; };
+let laatst = 0;
+function lus(ts) {
+  const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
+  if (!PAUZE && !document.hidden && !S.stil) { S.tijd = RM ? 1e6 : S.tijd + dt; DIRTY = true; }
+  if (DIRTY) { DIRTY = false; teken(); }
+  requestAnimationFrame(lus);
+}
+requestAnimationFrame(lus);
+function teken() {
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ({ bellenvat: tekenBellenvat, detector: tekenDetector, linac: tekenLinac, shower: tekenShower, krachten: tekenKrachten, massa: tekenMassa, curve: tekenCurve, behoud: tekenBehoud, hadron: tekenHadron, standaard: tekenStandaard, feynman: tekenFeynman }[S.type] || (() => {}))();
+}
+let RNG = 1; const rr = () => (RNG = (RNG * 1664525 + 1013904223) >>> 0) / 4294967296;
+
+/* ---------- bellenvat ---------- */
+let PAD = null;
+/* Integreert een baan: begin p0, richting h (rad, schermhoeken), kromming ±1/R alleen waar veld is. R kan afnemen (energieverlies). */
+function maakPad(p0, h, Rpx, zin, { grens = -1e9, verlies = 0, volledig = false } = {}) {
+  const pts = [[...p0, h, Rpx]]; let [x, y] = p0, s = 0, R = Rpx; const ds = 2, max = volledig ? 2 * Math.PI * Rpx + 4 : 8000;
+  while (s < max) {
+    if (x >= grens) { h += zin * ds / R; if (verlies) R = Rpx * Math.max(0, 1 - s / (verlies * Rpx)); }
+    x += Math.cos(h) * ds; y += Math.sin(h) * ds; s += ds;
+    pts.push([x, y, h, R]);
+    if (x < -20 || x > W + 20 || y < -20 || y > H + 20 || R < 3) break;
+  }
+  return pts;
+}
+function bvAchtergrond(Bd, grens = 0) {
+  ctx.fillStyle = '#f3f6fb'; ctx.fillRect(grens, 0, W - grens, H);
+  ctx.strokeStyle = '#b8c3d6'; ctx.fillStyle = '#b8c3d6'; ctx.lineWidth = 1.2;
+  for (let x = grens + 18; x < W; x += 36) for (let y = 18; y < H; y += 36) {
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.stroke();
+    if (Bd === 'in') { ctx.beginPath(); ctx.moveTo(x - 3.5, y - 3.5); ctx.lineTo(x + 3.5, y + 3.5); ctx.moveTo(x + 3.5, y - 3.5); ctx.lineTo(x - 3.5, y + 3.5); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill(); }
+  }
+  if (grens > 0) lijn([[grens, 0], [grens, H]], K.grijs, 1.5, [6, 4]);
+  tekst(`B ${Bd === 'in' ? 'het papier in (⊗)' : 'het papier uit (⊙)'}`, W - 10, H - 10, { uitlijn: 'right', grootte: 12, achter: true });
+}
+function tekenBellenvat() {
+  if (S.paar) return tekenPaar();
+  const g = M.GELADEN[S.id], r = M.straal(g.m, g.q, S.v, S.B), zin = M.draairichting(g.q, S.Bd) === 'linksom' ? -1 : 1;
+  const ring = !!S.ring, grens = ring ? -1e9 : W * 0.22;
+  const Rpx = S.schaal ? r * S.schaal : Math.min((H - 100) / 2, W * 0.42), schaal = Rpx / r;
+  bvAchtergrond(S.Bd, ring ? 0 : grens);
+  if (!PAD) {
+    if (ring) { const cx = W / 2, cy = H / 2 + 6; PAD = maakPad([cx, cy - zin * Rpx], 0, Rpx, zin, { volledig: true }); }
+    else { const y0 = Math.max(40, Math.min(H - 40, H / 2 - zin * Math.min(Rpx, (H - 100) / 2))); PAD = maakPad([8, y0], 0, Rpx, zin, { grens, verlies: S.verlies ? 7 : 0 }); }
+  }
+  const verb = S.verberg && S.stil, n = PAD.length, sp = 260, k = verb ? Math.min(n - 1, Math.round((grens > 0 ? grens : 40) / 2)) : Math.min(n - 1, Math.floor((S.tijd || 0) * sp / 2) % (n + 60));
+  const kk = Math.min(k, n - 1);
+  if (!verb && kk < n - 1 && !S.stil) DIRTY = true;
+  lijn(PAD.slice(0, kk + 1).map(p => [p[0], p[1]]), K.vak, 2.5);
+  const [x, y, h, R] = PAD[kk], inVeld = x >= grens, lv = 42, lf = inVeld ? 42 * (S.verlies ? R / Rpx : 1) : 0;
+  pijl(x, y, x + Math.cos(h) * lv, y + Math.sin(h) * lv, K.blauw, 'v', 2.5);
+  if (!verb && lf > 4) pijl(x, y, x + Math.cos(h + zin * Math.PI / 2) * lf, y + Math.sin(h + zin * Math.PI / 2) * lf, K.rood, 'F<sub>L</sub>', 2.5);
+  bol(x, y, 6, g.q > 0 ? '#fca5a5' : '#93c5fd'); tekst(g.q > 0 ? '+' : '−', x, y + 4, { uitlijn: 'center', grootte: 11 });
+  if (verb) tekst('?', x + 60, y - 20, { grootte: 22, kleur: K.vak });
+  tekst(`${g.n} (${g.s}) · v = ${fmt(S.v, 2)} m/s · B = ${fmt(S.B * 1000, 3)} mT`, 10, 22, { grootte: 13, achter: true });
+  if (!verb) tekst(S.verlies ? `beginstraal r = ${fmt(r * 100, 3)} cm` : `r = m·v/(B·q) = ${r >= 1 ? fmt(r, 3) + ' m' : fmt(r * 100, 3) + ' cm'}`, 10, 42, { grootte: 13, kleur: K.vak, achter: true });
+  lengteSchaal(14, H - 30, schaal);
+  if (!verb) krachtSchaal(W * 0.42, H - 34, 42, M.lorentzF(g.q, S.v, S.B));
+}
+function tekenPaar() {
+  bvAchtergrond('in', 0);
+  const t = S.tijd || 0, A = [W * 0.42, H * 0.62], f = Math.min(1, t / 1.2);
+  lijn([[A[0], H + 5], [A[0], H + 5 - (H + 5 - A[1]) * f]], K.grijs, 2, [5, 5]);
+  tekst('foton (geen spoor)', A[0] + 8, H - 40, { grootte: 12, kleur: K.soft, achter: true });
+  if (t > 1.2) {
+    if (!PAD) { const R0 = Math.min(H, W) * 0.3; PAD = { pos: maakPad(A, -Math.PI / 2 - 0.25, R0, -1, { verlies: 6 }), neg: maakPad(A, -Math.PI / 2 + 0.25, R0 * 0.8, 1, { verlies: 6 }) }; }
+    const k = Math.floor((t - 1.2) * 220 / 2);
+    [['pos', '#b45309', 'e⁺ (linksom)'], ['neg', K.blauw, 'e⁻ (rechtsom)']].forEach(([w, kl, lab]) => { const p = PAD[w], kk = Math.min(p.length - 1, k); lijn(p.slice(0, kk + 1).map(q => [q[0], q[1]]), kl, 2.5); if (kk > 30) tekst(lab, p[30][0] + (w === 'pos' ? -12 : 12), p[30][1], { uitlijn: w === 'pos' ? 'right' : 'left', grootte: 13, kleur: kl, achter: true }); if (kk < p.length - 1) DIRTY = true; });
+    bol(A[0], A[1], 4, K.ink); tekst('A', A[0] + 8, A[1] + 16, { grootte: 14 });
+  } else DIRTY = true;
+  tekst('paarproductie: γ → e⁻ + e⁺ (bij een kern)', 10, 22, { grootte: 14, kleur: K.vak, achter: true });
+  tekst('de banen worden kleiner: de deeltjes verliezen energie', 10, 42, { grootte: 12, vet: false, achter: true });
+}
+/* ---------- detector ---------- */
+const LAGEN = [['spoorkamer', 0.2, '#dbeafe'], ['EM-calorimeter', 0.36, '#fde68a'], ['hadronische calorimeter', 0.56, '#fecaca'], ['muonkamers', 0.8, '#ddd6fe']];
+const STOP = { 'e-': 1, g: 1, p: 2, n: 2, 'mu-': 9, ve: 9 };
+function tekenDetector() {
+  const cx = W * 0.4, cy = H / 2, Rm = Math.min(W * 0.38, H * 0.46);
+  for (let i = LAGEN.length - 1; i >= 0; i--) { ctx.fillStyle = LAGEN[i][2]; ctx.beginPath(); ctx.arc(cx, cy, LAGEN[i][1] * Rm / 0.8, 0, 7); ctx.fill(); ctx.strokeStyle = K.line; ctx.lineWidth = 1; ctx.stroke(); }
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill(); ctx.strokeStyle = K.ink; ctx.stroke();
+  LAGEN.forEach(([n, r], i) => tekst(n, W * 0.8, 40 + i * 22, { grootte: 12, kleur: K.ink }));
+  LAGEN.forEach(([n, r, kl], i) => { ctx.fillStyle = kl; ctx.fillRect(W * 0.8 - 16, 30 + i * 22, 11, 11); });
+  const id = S.id || 'e-', d = M.deeltje(id), geladen = d.Q !== 0, verb = S.verberg && S.stil, laag = STOP[id];
+  const rStop = laag > 3 ? Rm * 1.2 : (LAGEN[laag][1] - 0.06) * Rm / 0.8, t = verb ? 0.25 : Math.min(1, (S.tijd || 0) / 2.2), rNu = Math.max(8, rStop * t), a = -0.6;
+  if (!verb && t < 1 && !S.stil) DIRTY = true;
+  const pts = []; for (let r = 6; r <= rNu; r += 3) { const buig = geladen && r < LAGEN[0][1] * Rm / 0.8 ? 0.0009 * r * r / Rm * (d.Q > 0 ? 1 : -1) * 3 : geladen ? 0.0009 * (LAGEN[0][1] * Rm / 0.8) ** 2 / Rm * 3 * (d.Q > 0 ? 1 : -1) : 0; pts.push([cx + Math.cos(a + buig) * r, cy + Math.sin(a + buig) * r]); }
+  lijn(pts, geladen ? K.vak : K.soft, 2.5, geladen ? null : [6, 5]);
+  if (!verb && t >= 1 && laag <= 2) { const [x, y] = pts.at(-1); RNG = 4; for (let i = 0; i < 18; i++) bol(x + (rr() - 0.5) * 22, y + (rr() - 0.5) * 22, 2, laag === 1 ? '#d97706' : K.rood, 'transparent'); tekst('hier gestopt', x + 14, y - 12, { grootte: 12, achter: true }); }
+  if (!verb && t >= 1 && id === 've') tekst('niet gemeten: ontbrekende energie', pts.at(-1)[0] - 10, pts.at(-1)[1] + 18, { uitlijn: 'right', grootte: 12, achter: true });
+  if (!verb && t >= 1 && id === 'mu-') tekst('door alles heen', pts.at(-1)[0] - 6, pts.at(-1)[1] + 18, { uitlijn: 'right', grootte: 12, achter: true });
+  tekst(`${d.n} (${d.s}) · ${geladen ? 'geladen: spoor' : 'ongeladen: geen spoor'}`, 10, 22, { grootte: 14, kleur: K.vak, achter: true });
+  if (verb) tekst('?', pts.at(-1)[0] + 14, pts.at(-1)[1], { grootte: 22, kleur: K.vak });
+}
+/* ---------- lineaire versneller ---------- */
+function tekenLinac() {
+  const g = M.GELADEN[S.id], n = S.n, x0 = 30, w = W - 60, y = H * 0.42, t = S.tijd || 0;
+  const v = k => Math.sqrt(k + 0.6), som = Array.from({ length: n + 1 }, (_, k) => v(k)).reduce((a, b) => a + b, 0), sp = 14, schaal = (w - sp * n) / som;
+  let x = x0; const buizen = [];
+  for (let k = 0; k <= n; k++) { const L = v(k) * schaal; buizen.push([x, L]); x += L + sp; }
+  const T = 1.4, fase = Math.floor(t / (T / 2)) % 2, tot = n * T / 2 + 0.6, p = Math.min(1, t / tot);
+  if (p < 1 && !S.stil) DIRTY = true;
+  buizen.forEach(([bx, L], k) => { ctx.fillStyle = '#e5e7eb'; rrect(bx, y - 18, L, 36, 6); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke(); const plus = (k + fase) % 2 === 0; tekst(plus ? '+' : '−', bx + L / 2, y - 24, { uitlijn: 'center', grootte: 16, kleur: plus ? K.rood : K.blauw }); });
+  // positie: per buis even lang (halve periode)
+  const kNu = Math.min(n, Math.floor(p * (n + 0.999))), f = p * (n + 0.999) - kNu, [bx, L] = buizen[kNu], px = bx + L * Math.min(1, f);
+  bol(px, y, 6, g.q > 0 ? '#fca5a5' : '#93c5fd'); tekst(g.s, px, y + 34, { uitlijn: 'center', grootte: 13 });
+  const E = M.ekNaSpanning(M.e, S.U, kNu);
+  tekst(`${g.n} · ${fmt(S.U / 1000, 3)} kV per spleet · ${n} spleten`, 10, 24, { grootte: 14, kleur: K.vak });
+  tekst(`na ${kNu} spleten: E<sub>k</sub> = ${kNu} × ${fmt(S.U / 1000, 3)} keV = ${fmt(kNu * S.U / 1000, 3)} keV`, 10, H - 40, { grootte: 13 });
+  const vk = kNu ? M.vKlassiek(E, g.m) : 0;
+  tekst(`klassiek: v = ${kNu ? fmt(vk, 3) + ' m/s' + (vk > M.c ? ' > c ?!' : '') : '0'}`, 10, H - 18, { grootte: 13, kleur: vk > M.c ? K.rood : K.ink });
+  tekst('de buizen worden langer: het deeltje gaat steeds sneller', W / 2, y + 62, { uitlijn: 'center', grootte: 12, vet: false });
+}
+/* ---------- kosmische straling ---------- */
+function tekenShower() {
+  const t = S.tijd || 0, top = 30, grond = H - 30;
+  const lucht = ctx.createLinearGradient(0, 0, 0, H); lucht.addColorStop(0, '#e0e7ff'); lucht.addColorStop(1, '#f0f9ff'); ctx.fillStyle = lucht; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#d9f99d'; ctx.fillRect(0, grond, W, 30); lijn([[0, grond], [W, grond]], '#65a30d', 2);
+  [[0.15, '30 km'], [0.55, '10 km']].forEach(([f, l]) => { const y = top + f * (grond - top); lijn([[0, y], [W, y]], '#c7d2fe', 1, [4, 4]); tekst(l, 6, y - 4, { grootte: 11, kleur: K.soft, vet: false }); });
+  RNG = S.zaad || 11; const takken = [];
+  const groei = (x, y, a, d, soort) => { const L = (grond - top) * (0.2 - d * 0.025) * (0.8 + rr() * 0.4), x2 = x + Math.sin(a) * L, y2 = y + Math.cos(a) * L; takken.push([x, y, x2, y2, d, soort]); if (d < 4 && y2 < grond - 10) { const k = soort === 'mu' ? 1 : 2 + (rr() < 0.4 ? 1 : 0); for (let i = 0; i < k; i++) { const s2 = d >= 1 && rr() < 0.3 ? 'mu' : d >= 2 && rr() < 0.4 ? 'e' : soort === 'p' ? 'pi' : soort; groei(x2, y2, a + (rr() - 0.5) * 0.9, d + 1, s2); } } };
+  groei(W / 2, top - 30, (rr() - 0.5) * 0.3, 0, 'p');
+  const kl = { p: K.rood, pi: K.paars, mu: K.blauw, e: '#b45309' }, f = Math.min(5, t * 1.6);
+  if (f < 5 && !S.stil) DIRTY = true;
+  takken.forEach(([x, y, x2, y2, d, s]) => { const g_ = Math.max(0, Math.min(1, f - d)); if (g_ <= 0) return; const ex = Math.min(grond, y + (y2 - y) * g_); lijn([[x, y], [x + (x2 - x) * g_, ex]], kl[s], d === 0 ? 3 : 1.8); });
+  tekst('primair deeltje (proton)', W / 2 + 10, 20, { grootte: 12, kleur: K.rood, achter: true });
+  const lg = [['pion', K.paars], ['muon', K.blauw], ['elektron/positron', '#b45309']]; lg.forEach(([n, k], i) => tekst(n, W - 10, 40 + i * 18, { uitlijn: 'right', grootte: 12, kleur: k, achter: true }));
+  tekst('secundaire kosmische straling bereikt de grond', W / 2, grond + 20, { uitlijn: 'center', grootte: 12 });
+}
+/* ---------- coulombkracht en kernkracht ---------- */
+function tekenKrachten() {
+  const b = plotVak(0, H, 64), A = assen(b, { xmin: 0, xmax: 4, ymin: -3, ymax: 3, xl: 'afstand (fm)', yl: 'kracht tussen twee protonen (schematisch)' });
+  const fc = r => 0.9 / (r * r), fk = r => -60 * Math.exp(-r / 0.45) * (1 - 0.5 * Math.exp(-(r - 0.5) * 6)), p = [];
+  const curve = (f, kl, dik = 2.2) => { const pts = []; for (let r = 0.35; r <= 4; r += 0.02) { const y = f(r); if (y > -3.2 && y < 3.2) pts.push([A.X(r), A.Y(y)]); } lijn(pts, kl, dik); };
+  curve(fc, K.blauw); curve(fk, K.rood); curve(r => fc(r) + fk(r), K.ink, 2.8);
+  tekst('afstoting ↑', b.x + 6, A.Y(2.6), { grootte: 12, kleur: K.soft }); tekst('aantrekking ↓', b.x + 6, A.Y(-2.6), { grootte: 12, kleur: K.soft });
+  tekst('kernkracht: heel sterk, maar alleen tot ongeveer 2 fm', A.X(1.6), A.Y(-1.4), { grootte: 13, kleur: K.rood, achter: true });
+}
+/* ---------- massa vóór en na ---------- */
+function tekenMassa() {
+  const r = M.reactie(S.r), d = M.massadefect(r), verb = S.verberg && S.stil, kern = !$('#cvk').hidden;
+  const x0 = W * 0.18, w = W * 0.64;
+  tekst(M.reactieTekst(r), W / 2, 26, { uitlijn: 'center', grootte: 16, kleur: K.vak });
+  if (kern) { tekst(S.na ? 'na het verval: de dochterkern' : 'de moederkern vervalt…', W / 2, H - 34, { uitlijn: 'center', grootte: 13, kleur: K.soft }); tekst(`Δm = ${fmt(d.dm, 4)} u → E = ${fmt(d.MeV, 3)} MeV`, W / 2, H - 14, { uitlijn: 'center', grootte: 14, kleur: K.vak }); return; }
+  const yb = 70, hb = H - 170, bw = Math.min(70, w * 0.28);
+  const kol = (x, m, kl, label, deelM) => { ctx.fillStyle = kl; ctx.fillRect(x, yb + hb * 0.05, bw, hb * 0.95); ctx.strokeStyle = K.ink; ctx.lineWidth = 1; ctx.strokeRect(x, yb + hb * 0.05, bw, hb * 0.95); tekst(label, x + bw / 2, yb + hb + 20, { uitlijn: 'center', grootte: 13 }); tekst(`${fmt(m, 7)} u`, x + bw / 2, yb + hb + 38, { uitlijn: 'center', grootte: 12, vet: false }); };
+  kol(x0, d.mL, '#93c5fd', 'vóór'); kol(x0 + w - bw, d.mR + d.extra, '#fdba74', 'na');
+  // vergrootglas op het verschil
+  const zy = yb + hb * 0.05, zx = x0 + bw + 10, zw = w - 2 * bw - 20;
+  ctx.strokeStyle = K.vak; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.strokeRect(zx, zy - 4, zw, 70); ctx.setLineDash([]);
+  tekst('ingezoomd op de top', zx + zw / 2, zy - 10, { uitlijn: 'center', grootte: 11, kleur: K.soft, vet: false });
+  const sch = 46 / Math.max(Math.abs(d.dm), 1e-6); ctx.fillStyle = '#93c5fd'; ctx.fillRect(zx + 8, zy + 10, zw / 2 - 16, 56); ctx.fillStyle = '#fdba74'; ctx.fillRect(zx + zw / 2 + 8, zy + 10 + Math.max(0, d.dm * sch), zw / 2 - 16, 56 - Math.max(0, d.dm * sch));
+  if (!verb) { ctx.fillStyle = K.vak; ctx.fillRect(zx + zw / 2 + 8, zy + 10, zw / 2 - 16, Math.max(2, d.dm * sch)); }
+  tekst(verb ? 'Δm = ?' : `Δm = ${fmt(d.dm, 4)} u`, W / 2, H - 52, { uitlijn: 'center', grootte: 15, kleur: K.vak });
+  tekst(verb ? 'E = ?' : `E = Δm · 931,49 MeV/u = ${fmt(d.MeV, 3)} MeV`, W / 2, H - 30, { uitlijn: 'center', grootte: 14 });
+  if (r.soort === 'b+') tekst('na: inclusief 2 elektronmassa\'s', x0 + w - bw / 2, yb + hb + 54, { uitlijn: 'center', grootte: 11, vet: false });
+  if (r.soort === 'zon') tekst('met de annihilatie van de positronen', W / 2, 46, { uitlijn: 'center', grootte: 12, vet: false });
+}
+/* ---------- bindingsenergie per nucleon ---------- */
+function tekenCurve() {
+  const b = plotVak(0, H, 56), A = assen(b, { xmin: 0, xmax: 250, ymin: 0, ymax: 10, xl: 'massagetal A', yl: 'E<sub>b</sub> per nucleon (MeV)' });
+  M.CURVE.forEach(([a, e_]) => bol(A.X(a), A.Y(e_), 2.4, K.blauw, K.blauw));
+  const top = M.CURVE.reduce((m, x) => x[1] > m[1] ? x : m);
+  tekst(`top: ${top[2]} (${fmt(top[1], 3)} MeV)`, A.X(top[0]) + 6, A.Y(top[1]) - 10, { grootte: 12, achter: true });
+  if (S.k) { const bb = M.bindingsenergie(S.k), verb = S.verberg && S.stil; bol(A.X(bb.A), A.Y(bb.perN), 6, K.vak); tekst(verb ? `${S.k}: ?` : `${S.k}: ${fmt(bb.perN, 3)} MeV`, A.X(bb.A) + (bb.A > 180 ? -10 : 10), A.Y(bb.perN) + 22, { uitlijn: bb.A > 180 ? 'right' : 'left', grootte: 13, kleur: K.vak, achter: true }); }
+  if (S.pijl === 'fusie' || S.pijl === 'beide') { pijl(A.X(2.5), A.Y(1.4), A.X(4), A.Y(6.9), K.rood, 'fusie', 2.5); }
+  if (S.pijl === 'splijting' || S.pijl === 'beide') { pijl(A.X(236), A.Y(7.55), A.X(118), A.Y(8.45), K.rood, 'splijting', 2.5); }
+  if (S.pijl === 'ijzer') { pijl(A.X(56), A.Y(8.75), A.X(112), A.Y(8.5), K.rood, 'kost energie', 2.5); }
+}
+/* ---------- behoudswetten ---------- */
+function tekenBehoud() {
+  const L = S.L, R = S.R.concat(S.mis ? ['?'] : []), alle = L.concat(['→'], R), verb = S.verberg && S.stil;
+  const kolW = Math.min(64, (W - 120) / (alle.length + 2)), x0 = 110, yv = 46;
+  alle.forEach((id, i) => tekst(id === '→' ? '→' : id === '?' ? '?' : M.sym(id), x0 + kolW * (i + 0.5), yv, { uitlijn: 'center', grootte: 20, kleur: id === '?' ? K.vak : K.ink }));
+  const rijen = S.tabel ? [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>'], ['m', 'massa (MeV/c²)']] : [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>']];
+  const b = M.behoud(S.L, S.R, { kern: S.kern });
+  rijen.forEach(([k, n], j) => {
+    const y = yv + 40 + j * 30; tekst(n, x0 - 8, y, { uitlijn: 'right', grootte: 13 });
+    lijn([[x0 - 100, y + 9], [W - 10, y + 9]], '#e6ebf3', 1);
+    alle.forEach((id, i) => { if (id === '→') return; const v = id === '?' ? '?' : k === 'm' ? fmt(M.deeltje(id).m, 4) : M.breuk(M.deeltje(id)[k]); tekst(v, x0 + kolW * (i + 0.5), y, { uitlijn: 'center', grootte: 14, vet: false, kleur: id === '?' ? K.vak : K.ink }); });
+    if (k !== 'm' && !S.mis && !S.tabel) { const w = b.wetten.find(x => x.k === k); tekst(verb ? '?' : w.ok ? '✓' : '✗', x0 + kolW * (alle.length + 0.6), y, { grootte: 16, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); }
+  });
+  if (!S.mis && !S.tabel) {
+    const y = yv + 40 + rijen.length * 30 + 16;
+    [[b.energie, 'massa-energie'], [b.impuls, 'impuls']].forEach(([w, n], j) => { tekst(`${verb ? '?' : w.ok ? '✓' : '✗'} ${n}: ${verb ? '' : w.tekst}`, 14, y + j * 22, { grootte: 12, vet: false, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); });
+    if (!verb) tekst(b.ok ? 'Dit proces kan.' : `Dit proces kan niet: ${kaal(b.fout)} is niet behouden.`, W / 2, H - 18, { uitlijn: 'center', grootte: 15, kleur: b.ok ? K.groen : K.rood });
+  }
+}
+/* ---------- quarks ---------- */
+function tekenHadron() {
+  const q = S.q, h = M.hadron(q), cx = W * 0.4, cy = H * 0.5, R = Math.min(W, H) * 0.3, t = S.tijd || 0, verb = S.verberg && S.stil;
+  ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = K.line; ctx.lineWidth = 2; ctx.stroke();
+  const kl = ['#ef4444', '#22c55e', '#3b82f6'], anti = ['#22d3ee', '#e879f9', '#facc15'];
+  const pos = q.map((_, i) => { const a = i / q.length * Math.PI * 2 - Math.PI / 2 + Math.sin(t * 0.7 + i) * 0.15; return [cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.48]; });
+  if (!S.stil && !RM) DIRTY = true;
+  for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) { const [a, b_] = [pos[i], pos[j]], L = Math.hypot(b_[0] - a[0], b_[1] - a[1]), ux = (b_[0] - a[0]) / L, uy = (b_[1] - a[1]) / L, pts = []; for (let s = 0; s <= L; s += 2) { const w = Math.sin(s * 0.5 + t * 6) * 4; pts.push([a[0] + ux * s - uy * w, a[1] + uy * s + ux * w]); } lijn(pts, '#a3a3a3', 1.5); }
+  pos.forEach(([x, y], i) => { const a = q[i].startsWith('a'), c_ = q.length === 2 ? (a ? anti[0] : kl[0]) : (a ? anti[i] : kl[i]); bol(x, y, R * 0.17, c_); tekst(M.qSym(q[i]), x, y + 6, { uitlijn: 'center', grootte: 18 }); tekst(M.breuk(M.qLading(q[i])), x, y + R * 0.17 + 16, { uitlijn: 'center', grootte: 12 }); });
+  tekst(`quarks: ${q.map(M.qSym).join(' ')}`, W * 0.72, 60, { grootte: 15 });
+  tekst(verb ? 'lading: ?' : `lading: ${M.breuk(h.Q)} e`, W * 0.72, 90, { grootte: 14, kleur: K.vak });
+  tekst(verb ? 'soort: ?' : `baryongetal: ${M.breuk(h.B, false)}`, W * 0.72, 114, { grootte: 14 });
+  if (!verb) tekst(h.soort === 'geen' ? 'niet kleurloos: bestaat niet' : `${h.soort}${h.naam ? ': ' + h.naam + ' (' + h.s + ')' : ''}`, W * 0.72, 138, { grootte: 14, kleur: h.soort === 'geen' ? K.rood : K.groen });
+  tekst(q.length === 2 ? 'kleur + antikleur = wit' : 'rood + groen + blauw = wit', W * 0.72, 166, { grootte: 12, vet: false });
+  tekst('de golflijnen zijn gluonen', W * 0.72, 186, { grootte: 12, vet: false });
+}
+/* ---------- standaardmodel ---------- */
+const SM = [
+  [['u', 'up', '+⅔', '2,2 MeV'], ['c', 'charm', '+⅔', '1,27 GeV'], ['t', 'top', '+⅔', '173 GeV'], ['gluon', 'g', 'gluon', '0', '0']],
+  [['d', 'down', '−⅓', '4,7 MeV'], ['s', 'strange', '−⅓', '96 MeV'], ['b', 'bottom', '−⅓', '4,18 GeV'], ['foton', 'γ', 'foton', '0', '0']],
+  [['e-', 'elektron', '−1', '0,511 MeV'], ['mu-', 'muon', '−1', '106 MeV'], ['tau-', 'tau', '−1', '1,78 GeV'], ['Z', 'Z⁰', 'Z-deeltje', '0', '91 GeV']],
+  [['ve', 'ν<sub>e</sub>-neutrino', '0', '< 1 eV'], ['vm', 'ν<sub>μ</sub>-neutrino', '0', '< 0,17 MeV'], ['vt', 'ν<sub>τ</sub>-neutrino', '0', '< 18 MeV'], ['W', 'W<sup>±</sup>', 'W-deeltje', '±1', '80 GeV']]];
+function tekenStandaard() {
+  const x0 = 10, y0 = 40, cw = Math.min(112, (W - 30) / 5), ch = Math.min(78, (H - 70) / 4.3), sel = S.sel;
+  ['I', 'II', 'III'].forEach((g, i) => tekst(`generatie ${g}`, x0 + cw * (i + 0.5), y0 - 10, { uitlijn: 'center', grootte: 12, kleur: K.soft }));
+  tekst('wisselwerking', x0 + cw * 3.5 + 6, y0 - 10, { uitlijn: 'center', grootte: 12, kleur: K.soft });
+  SM.forEach((rij, j) => rij.forEach((c_, i) => {
+    const x = x0 + cw * i + (i === 3 ? 12 : 0), y = y0 + ch * j, boson = i === 3, quark = j < 2 && !boson, aan = sel && (c_[0] === sel);
+    ctx.fillStyle = aan ? K.wash : boson ? '#fef3c7' : quark ? '#ede9fe' : '#dcfce7'; rrect(x + 3, y + 3, cw - 6, ch - 6, 8); ctx.fill(); ctx.strokeStyle = aan ? K.vak : K.line; ctx.lineWidth = aan ? 3 : 1; ctx.stroke();
+    const s_ = boson ? c_[1] : c_[0].startsWith('v') ? c_[1].split('-')[0] : quark ? c_[0] : M.sym(c_[0]);
+    tekst(s_, x + cw / 2, y + ch * 0.45, { uitlijn: 'center', grootte: 19 });
+    tekst(boson ? c_[2] : c_[1].replace(/ν<sub>.<\/sub>-/, ''), x + cw / 2, y + ch * 0.68, { uitlijn: 'center', grootte: 11, vet: false });
+    tekst(`${boson ? c_[3] : c_[2]} · ${boson ? c_[4] : c_[3]}`, x + cw / 2, y + ch * 0.88, { uitlijn: 'center', grootte: 10, vet: false, kleur: K.soft });
+  }));
+  const yh = y0 + ch * 4 + 4;
+  tekst('quarks (paars) · leptonen (groen) · wisselwerkingsdeeltjes (geel) · higgsdeeltje: 125 GeV', x0, yh + 14, { grootte: 12, vet: false });
+}
+/* ---------- feynmandiagram ---------- */
+function tekenFeynman() {
+  const f = M.FEYNMAN.find(x => x.id === S.f), b = { x: 70, y: 40, w: Math.min(W - 140, 360), h: H - 110 }, P = ([u_, v]) => [b.x + u_ * b.w, b.y + b.h - v * b.h];
+  pijl(30, b.y + b.h, 30, b.y, K.soft, '', 2); tekst('tijd', 26, b.y - 8, { grootte: 12, kleur: K.soft });
+  const knopen = new Set();
+  f.lijnen.forEach(([id, a, z]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(z), golf = id === 'g' || id === 'W-';
+    if (golf) { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, pts = []; for (let s = 0; s <= L; s += 1.5) { const w = Math.sin(s / 5) * 5; pts.push([x1 + ux * s - uy * w, y1 + uy * s + ux * w]); } lijn(pts, id === 'W-' ? K.paars : '#b45309', 2.2); }
+    else { lijn([[x1, y1], [x2, y2]], K.ink, 2.4); const terug = id === 'e+'; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ux = (x2 - x1), uy = (y2 - y1), L = Math.hypot(ux, uy); const d = terug ? -1 : 1; pijl(mx - d * ux / L * 7, my - d * uy / L * 7, mx + d * ux / L * 7, my + d * uy / L * 7, K.ink, '', 2.4); }
+    [a, z].forEach(p => { if (p[1] > 0.02 && p[1] < 0.98 && p[0] > 0.02 && p[0] < 0.98) knopen.add(p.join()); });
+    const lab = id === 'd' || id === 'u' ? id + '-quark' : M.sym(id), [lx, ly] = z[1] >= 0.98 ? [x2, y2 - 10] : a[1] <= 0.02 ? [x1, y1 + 20] : [(x1 + x2) / 2 + 10, (y1 + y2) / 2 - 8];
+    tekst(lab, lx, ly, { uitlijn: 'center', grootte: 14, kleur: golf ? (id === 'W-' ? K.paars : '#b45309') : K.ink, achter: true });
+  });
+  knopen.forEach(k => { const [u_, v] = k.split(',').map(Number); bol(...P([u_, v]), 4.5, K.ink); });
+  tekst(f.n, W / 2, 22, { uitlijn: 'center', grootte: 15, kleur: K.vak });
+  if (!(S.verberg && S.stil)) tekst(`${f.proces} · ${f.kracht}`, W / 2, H - 18, { uitlijn: 'center', grootte: 13 });
+  if (f.vereenvoudigd) tekst('één van de mogelijke diagrammen', W - 10, H - 40, { uitlijn: 'right', grootte: 11, kleur: K.soft, vet: false });
+}
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB = 'vrij';
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
+document.querySelector('nav.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const tabs = [...document.querySelectorAll('nav.tabs button')], i = tabs.findIndex(t => t.dataset.tab === TAB), j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; kiesTab(tabs[j].dataset.tab); tabs[j].focus(); });
+function kiesTab(t) { stopSpelen(); VD++; if (Q) Q.speelt = false; TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); if (t === 'vrij') startVrij(); if (t === 'uitleg') gaWalk(WI, true); if (t === 'oefen' && !Q) oefenBeeld(); render(); }
+function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q); $('#score').hidden = !(TAB === 'oefen' && R && !R.klaar); ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB](); }
+function oefenBeeld() { toonScene({ type: 'standaard' }, ['Kern- en deeltjesprocessen', 'Kies een onderdeel. Hier zie je straks het beeld bij elke vraag.']); }
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+let PROG = lees('voortgang', {}), R = null, Q = null;
+function renderOefen() {
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  const next = M.LEVELS.find(l => !PROG[l.id]?.mastered) || M.LEVELS.at(-1);
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>
+      <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Getallen mag je typen als 4,5e3 of 4,5·10^3. Een min-teken geeft de richting: naar links is negatief. Een afwijking tot 3 % door afronden telt als goed.</p></div></details></div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${M.LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+}
+function startRonde(id) { $('#score').textContent = ''; R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
+function nieuweVraag() {
+  VD++;
+  Q = M.maakVraag(R.level, R.i, R.gebruikt || (R.gebruikt = []));
+  R.gebruikt.push(Q.gen);
+  Q.vis = R.support === 'none' ? Q.steps.filter(s => s.kern) : Q.steps.slice();
+  Q.stap = 0; Q.fout = false; Q.pogingen = 0; Q.klaar = false;
+  toonScene({ ...Q.scene, stil: Q.scene.stil ?? false }, [Q.tag, 'Het beeld verandert als je de vraag hebt beantwoord.']);
+  render(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hintHtml(t) { if (!t || R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`; return `<p class="hand">${t}</p>`; }
+const LU_OPEN = {};
+function legUitBlok(titel, regels, id, intro = '') {
+  if (!regels || !regels.length) return '';
+  return `<details class="uitklap legUit" id="${id}" ${LU_OPEN[id] ? 'open' : ''}><summary class="btn sec">${titel}</summary><div class="lucontent">${intro ? `<p>${intro}</p>` : ''}<ul>${regels.map(r => `<li>${r}</li>`).join('')}</ul></div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.classList?.contains('legUit')) LU_OPEN[e.target.id] = e.target.open; }, true);
+function stapHtml(s, i) {
+  const af = i < Q.stap, actief = i === Q.stap;
+  let body = '';
+  if (s.t === 'choice') body = `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''}" data-k="${k}" ${!actief ? 'disabled' : ''}>${s.isModel ? `<code>${esc(o)}</code>` : o}</button>`).join('')}</div>`;
+  else body = `<form class="inrow" data-form="${i}"><label class="small" for="in${i}" style="width:100%">${s.label} … ${s.eenheid}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${!actief ? 'disabled' : ''} value="${af && s.gegeven ? esc(s.gegeven) : ''}"><button class="btn" ${!actief ? 'disabled' : ''}>Controleer</button></form>`;
+  return `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${s.titel}</span></h3>${actief ? hintHtml(s.hint) : ''}${body}
+    <div class="fb" id="fb${i}" aria-live="polite"></div>${af && s.uitw ? `<p class="uitw">${s.isModel ? esc(s.uitw) : s.uitw}</p>` : ''}${actief && s.t === 'num' && Q.pogingen >= 2 ? `<button type="button" class="link" id="toon">Toon de uitwerking (telt als fout)</button>` : ''}</section>`;
+}
+function renderVraag() {
+  const L = M.LEVELS.find(l => l.id === R.level);
+  const code = '';
+  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
+    ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
+    ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { VD++; R = null; Q = null; oefenBeeld(); render(); };
+  $('#voordoen')?.addEventListener('click', voordoen);
+  $('#overslaan')?.addEventListener('click', () => { Q.direct = true; });
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const s = Q.vis[Q.stap]; if (!s || Q.klaar || Q.speelt) return;
+  const fb = $('#fb' + Q.stap);
+  if (s.t === 'choice') $('#left').querySelectorAll(`.step:last-of-type .choice`).forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (k === s.goed) { b.classList.add('ok'); volgendeStap(); }
+    else { b.classList.add('no'); b.disabled = true; Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout?.[k] || 'Lees de hint en probeer het nog eens.'}`; }
+  });
+  else {
+    const f = $(`[data-form="${Q.stap}"]`), inp = f.querySelector('input'); inp.focus({ preventScroll: true });
+    f.onsubmit = e => { e.preventDefault(); const r = M.controleer(s, inp.value);
+      if (r.ok) { s.gegeven = inp.value; volgendeStap(); return; }
+      if (r.leeg) { fb.className = 'fb hint'; fb.textContent = r.melding; return; }
+      Q.fout = true; Q.pogingen++; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${r.melding}`;
+      if (Q.pogingen === 2) { renderVraag(); const f2 = $('#fb' + Q.stap); f2.className = 'fb bad'; f2.innerHTML = `<b>Niet goed.</b> ${r.melding}`; }
+    };
+    $('#toon')?.addEventListener('click', () => { s.gegeven = fmt(s.ans, 3); Q.fout = true; volgendeStap(); });
+  }
+}
+let VD = 0;
+function voordoen() {
+  const gen = ++VD; Q.voorgedaan = true; Q.fout = true; Q.speelt = true; renderVraag();
+  const wacht = ms => new Promise(r => setTimeout(r, RM || Q?.direct ? 0 : ms));
+  (async () => {
+    while (Q && gen === VD && Q.stap < Q.vis.length) {
+      const s = Q.vis[Q.stap], i = Q.stap, fb = $('#fb' + i);
+      document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+      if (fb) { fb.className = 'fb info'; fb.innerHTML = `<b>Zo doe je het.</b> ${s.hint || ''}`; }
+      await wacht(1800); if (gen !== VD || !Q) return;
+      if (s.t === 'choice') $(`.step:last-of-type .choice[data-k="${s.goed}"]`)?.classList.add('ok');
+      else { const t = fmt(s.ans, 3), inp = $('#in' + i); if (inp) inp.value = t; s.gegeven = t; }
+      await wacht(1200); if (gen !== VD || !Q) return;
+      volgendeStap(true);
+    }
+  })();
+}
+function volgendeStap() {
+  Q.stap++; Q.pogingen = 0;
+  if (Q.stap < Q.vis.length) { renderVraag(); document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); return; }
+  Q.klaar = true; Q.speelt = false; const schoon = !Q.fout; R.res.push({ ok: schoon, t: (Q.voorgedaan ? 'voorgedaan: ' : '') + kaal(Q.res) }); schoon ? R.goed++ : R.fout++;
+  const melding = adapt(schoon);
+  toonScene({ ...Q.naScene, stil: false }, ['Zo ziet het eruit', kaal(Q.res)]);
+  renderVraag();
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : Q.voorgedaan ? 'Voorgedaan.' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : Q.voorgedaan ? 'Lees de uitwerking bij elke stap. Probeer de volgende vraag zelf.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus({ preventScroll: true });
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function adapt(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nog">Nog een ronde</button></div></section>`;
+  $('#terug').onclick = () => { R = null; oefenBeeld(); render(); };
+  $('#nog').onclick = () => startRonde(R.level);
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const SIT = [
+  { n: 'Bellenvat: de lorentzkracht', soort: 'bellenvat' },
+  { n: 'Bellenvatfoto: paarproductie', soort: 'paar' },
+  { n: 'Detector: waar stopt welk deeltje?', soort: 'detector' },
+  { n: 'Lineaire versneller', soort: 'linac' },
+  { n: 'Kosmische straling', soort: 'shower' },
+  { n: 'Massadefect bij verval en fusie', soort: 'massa' },
+  { n: 'Bindingsenergie per nucleon', soort: 'curve' },
+  { n: 'Behoudswetten: bouw een proces', soort: 'behoud' },
+  { n: 'Quarks combineren', soort: 'hadron' },
+  { n: 'Het standaardmodel', soort: 'standaard' },
+  { n: 'Feynmandiagrammen', soort: 'feynman' }
+];
+const LU_SOORT = {
+  bellenvat: ['De rode pijl is de lorentzkracht. Die staat altijd loodrecht op de snelheid: het deeltje gaat in een cirkel.', 'Maak B groter: de cirkel wordt kleiner. Maak v groter: de cirkel wordt groter. r = m·v/(B·q).', 'Zet energieverlies aan: het deeltje ioniseert, wordt langzamer en de baan wordt een spiraal.', 'Vergelijk een elektron met een proton bij dezelfde snelheid: het proton is 1836 keer zo zwaar.'],
+  paar: ['Het foton laat geen spoor achter: het is ongeladen.', 'Bij A ontstaan een elektron en een positron. Ze buigen de andere kant op: tegengestelde lading.', 'De banen worden kleiner: de deeltjes verliezen energie.'],
+  detector: ['Een detector bestaat uit lagen. Elk soort deeltje stopt in een andere laag.', 'Geladen deeltjes laten een spoor achter in de spoorkamer, ongeladen niet.', 'Muonen gaan overal doorheen; neutrino\'s worden niet gemeten.'],
+  linac: ['In elke spleet krijgt het deeltje e·U aan energie.', 'In de buizen is geen veld. De spanning wisselt precies als het deeltje in een buis zit.', 'Het deeltje gaat steeds sneller, dus de buizen worden steeds langer.'],
+  shower: ['Een proton uit de ruimte botst hoog in de atmosfeer op een kern.', 'Daarbij ontstaan pionen, die weer vervallen in muonen, elektronen en neutrino\'s.', 'Op de grond meet je vooral muonen.'],
+  massa: ['Na de reactie is de massa iets kleiner: het massadefect.', 'Het verschil is omgezet in energie: 931,49 MeV per u.', 'Bij verval kun je de kern laten vervallen; dat beeld komt uit Radioactief verval.'],
+  curve: ['Hoe hoger in de grafiek, hoe sterker de nucleonen gebonden zijn.', 'Lichte kernen: fusie gaat omhoog. Zware kernen: splijting gaat omhoog. Beide leveren energie.', 'De top ligt bij ijzer en nikkel.'],
+  behoud: ['Kies een proces of bouw er zelf een.', 'Onder elk deeltje staan lading, baryongetal en leptongetallen. Rechts zie je of ze behouden zijn.', 'Probeer omkeren en kruisen: de wetten blijven kloppen.'],
+  hadron: ['Drie quarks met drie kleuren samen zijn kleurloos: een baryon.', 'Een quark met een antiquark is ook kleurloos: een meson.', 'Twee quarks samen kan niet: niet kleurloos.'],
+  standaard: ['Drie generaties quarks en leptonen, en de wisselwerkingsdeeltjes.', 'Alle gewone materie bestaat uit de eerste generatie: up, down en het elektron.'],
+  feynman: ['De tijd loopt omhoog. Een rechte lijn met pijl is een quark of lepton, een golflijn een wisselwerkingsdeeltje.', 'Een pijl naar beneden is een antideeltje.', 'In elk knooppunt is de lading behouden.']
+};
+const VOORBEELDEN = M.PROCESSEN;
+let V = { i: 0, id: 'e-', B: 20, v: 2, Bd: 'in', verlies: false, did: 'e-', lid: 'p', U: 50, n: 6, zaad: 11, r: 'U233', k: 'U-235', pijl: null, L: ['n'], R: ['p', 'e-', 'vbe'], pr: 'bmin', q: ['u', 'u', 'd'], sel: null, f: 'beta' };
+const KEUZE_L = ['', 'n', 'p', 'e-', 'e+', 'mu-', 'pi+', 'pi-', 'g', 've', 'vbe', 'pb', 'L0'], KEUZE_R = ['', 'p', 'n', 'e-', 'e+', 'mu-', 'mu+', 've', 'vbe', 'vm', 'vbm', 'g', 'pi-', 'pi0', 'pb'];
+const SCHAAL_BV = { 'e-': 1, 'e+': 1, 'mu-': 1, p: 1, a: 1 };
+function startVrij(i = V.i) { V.i = i; vrijBeeld(SIT[i]); }
+function vrijBeeld(s) {
+  if (s.soort === 'bellenvat') { const g = M.GELADEN[V.id], v = V.v * (g.m > 1e-28 ? 1e6 : 1e7), B = V.B / 1000, r = M.straal(g.m, g.q, v, B), ref = M.straal(g.m, g.q, g.m > 1e-28 ? 2e6 : 2e7, 0.02);
+    toonScene({ type: 'bellenvat', id: V.id, Bd: V.Bd, B, v, verlies: V.verlies, schaal: Math.min((H - 100) / 2, W * 0.42) / ref }, [`${g.n} in een magneetveld`, `r = ${r >= 1 ? fmt(r, 3) + ' m' : fmt(r * 100, 3) + ' cm'}, ${M.draairichting(g.q, V.Bd)}`]); }
+  if (s.soort === 'paar') toonScene({ type: 'bellenvat', paar: true }, ['Paarproductie', 'Een foton maakt bij een kern een elektron en een positron.']);
+  if (s.soort === 'detector') toonScene({ type: 'detector', id: V.did }, ['Detector', M.deeltje(V.did).n]);
+  if (s.soort === 'linac') { const g = M.GELADEN[V.lid]; toonScene({ type: 'linac', id: V.lid, U: V.U * 1000, n: V.n }, ['Lineaire versneller', `${g.n}: na ${V.n} spleten ${fmt(V.n * V.U, 3)} keV`]); }
+  if (s.soort === 'shower') toonScene({ type: 'shower', zaad: V.zaad }, ['Kosmische straling', 'Een regen van secundaire deeltjes']);
+  if (s.soort === 'massa') { const r = M.reactie(V.r); toonScene({ type: 'massa', r: V.r }, [groot(r.n), `Δm = ${fmt(M.massadefect(r).dm, 4)} u → ${fmt(M.massadefect(r).MeV, 3)} MeV`]); }
+  if (s.soort === 'curve') { const b = M.bindingsenergie(V.k); toonScene({ type: 'curve', k: V.k, pijl: V.pijl }, ['Bindingsenergie per nucleon', `${V.k}: ${fmt(b.Eb, 4)} MeV, ${fmt(b.perN, 3)} MeV per nucleon`]); }
+  if (s.soort === 'behoud') { const b = M.behoud(V.L, V.R, { kern: V.kern }); toonScene({ type: 'behoud', L: V.L, R: V.R, kern: V.kern }, ['Behoudswetten', b.ok ? 'Dit proces kan.' : 'Dit proces kan niet: ' + kaal(b.fout)]); }
+  if (s.soort === 'hadron') { const h = M.hadron(V.q); toonScene({ type: 'hadron', q: V.q }, ['Quarks', h.soort === 'geen' ? 'Niet kleurloos: bestaat niet los.' : `${h.soort}${h.naam ? ': ' + h.naam : ''}, lading ${M.breuk(h.Q)} e`]); }
+  if (s.soort === 'standaard') toonScene({ type: 'standaard', sel: V.sel }, ['Het standaardmodel', 'Kies een deeltje voor meer uitleg.']);
+  if (s.soort === 'feynman') { const f = M.FEYNMAN.find(x => x.id === V.f); toonScene({ type: 'feynman', f: V.f }, ['Feynmandiagram', `${f.proces}: ${f.kracht}`]); }
+}
+const groot = t => t[0].toUpperCase() + t.slice(1);
+const schuif = (id, label, min, max, stap, val, uit) => `<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${val}"><output id="${id}O">${uit}</output>`;
+const knoppen = (attr, lijst, actief, label) => `<div class="knoprij" role="group" aria-label="${label}">${lijst.map(([k, t]) => `<button type="button" class="chipbtn" data-${attr}="${k}" aria-pressed="${k === actief}">${t}</button>`).join('')}</div>`;
+const SM_INFO = { u: 'Up-quark: +⅔ e. Zit in protonen (uud) en neutronen (udd).', d: 'Down-quark: −⅓ e. Bij bètaverval verandert een d-quark in een u-quark.', c: 'Charm-quark: tweede generatie, +⅔ e.', s: 'Strange-quark: tweede generatie, −⅓ e. Zit in kaonen en het lambdadeeltje.', t: 'Top-quark: het zwaarste elementaire deeltje (173 GeV/c²).', b: 'Bottom-quark: derde generatie, −⅓ e.', 'e-': 'Elektron: het lichtste geladen lepton, stabiel.', 'mu-': 'Muon: 207 keer zo zwaar als een elektron, vervalt in 2,2 μs. Je vindt het in kosmische straling.', 'tau-': 'Tau: het zwaarste lepton.', ve: 'Elektronneutrino: geen lading, bijna geen massa. Ontstaat bij bètaverval.', vm: 'Muonneutrino: hoort bij het muon (eigen leptongetal L<sub>μ</sub>).', vt: 'Tauneutrino: hoort bij het tau.', gluon: 'Gluon: brengt de sterke kracht over tussen quarks (kleurlading).', foton: 'Foton: brengt de elektromagnetische kracht over.', Z: 'Z⁰-deeltje: zwakke kracht zonder lading-uitwisseling.', W: 'W⁺ en W⁻: zwakke kracht; kunnen de soort quark veranderen (bètaverval).' };
+function renderVrij() {
+  const s = SIT[V.i]; let inhoud = '';
+  if (s.soort === 'bellenvat') { const zwaar = M.GELADEN[V.id].m > 1e-28; inhoud = `<p>Een geladen deeltje komt van links een magneetveld in. Kies het deeltje en verander het veld en de snelheid.</p>${knoppen('bid', Object.entries(M.GELADEN).map(([k, g]) => [k, `${g.n} (${g.s})`]), V.id, 'Deeltje')}
+    <div class="ctlrij" style="margin-top:8px">${schuif('bB', 'magneetveld B', 5, 60, 5, V.B, V.B + ' mT')}${schuif('bv', 'snelheid v', 0.5, 4, 0.1, V.v, fmt(V.v * (zwaar ? 1e6 : 1e7), 2) + ' m/s')}</div>
+    ${knoppen('bd', [['in', 'B het papier in ⊗'], ['uit', 'B het papier uit ⊙']], V.Bd, 'Richting van het veld')}
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="bverlies" ${V.verlies ? 'checked' : ''}> energieverlies (spiraal, zoals in een bellenvat)</label>
+    <div class="fb info" id="bfb"></div>`; }
+  else if (s.soort === 'paar') inhoud = `<p>Op deze bellenvatfoto komt een foton van onderen binnen. Bij A gebeurt er iets. Het magneetveld staat het papier in.</p><div class="actions"><button type="button" class="btn" id="pspeel">▶ Speel af</button></div>`;
+  else if (s.soort === 'detector') inhoud = `<p>Bij een botsing in het midden ontstaan deeltjes. Waar in de detector stopt elk deeltje?</p>${knoppen('did', [['e-', 'elektron'], ['g', 'foton'], ['p', 'proton'], ['n', 'neutron'], ['mu-', 'muon'], ['ve', 'neutrino']], V.did, 'Deeltje')}`;
+  else if (s.soort === 'linac') inhoud = `<p>In een lineaire versneller gaat een deeltje door spleten met een spanning. Daartussen zitten buizen zonder veld.</p>${knoppen('lid', [['p', 'proton'], ['e-', 'elektron']], V.lid, 'Deeltje')}<div class="ctlrij" style="margin-top:8px">${schuif('lU', 'spanning per spleet', 10, 200, 10, V.U, V.U + ' kV')}${schuif('ln', 'aantal spleten', 2, 14, 1, V.n, V.n)}</div><div class="actions"><button type="button" class="btn" id="lstart">▶ Versnel</button></div>`;
+  else if (s.soort === 'shower') inhoud = `<p>Kosmische straling: deeltjes uit de ruimte botsen op kernen in de atmosfeer.</p><div class="actions"><button type="button" class="btn" id="snieuw">▶ Nieuw deeltje uit de ruimte</button></div>`;
+  else if (s.soort === 'massa') inhoud = `<p>Na een kernreactie is de massa iets kleiner. Kies een reactie.</p><label class="small" for="mr">Reactie</label><select id="mr">${M.REACTIES.map(r => `<option value="${r.id}" ${r.id === V.r ? 'selected' : ''}>${groot(r.n)}</option>`).join('')}</select>
+    <p class="vglregel">${M.reactieTekst(M.reactie(V.r))}</p><table class="telling"><tbody id="mtab"></tbody></table>${['a', 'b-', 'b+'].includes(M.reactie(V.r).soort) ? '<div class="actions"><button type="button" class="btn" id="mverval">▶ Laat de kern vervallen</button></div>' : ''}`;
+  else if (s.soort === 'curve') inhoud = `<p>Kies een kern. De stip laat zijn bindingsenergie per nucleon zien.</p><label class="small" for="ck">Kern</label><select id="ck">${['H-2', 'He-4', 'Li-6', 'C-12', 'O-16', 'Fe-56', 'Ni-62', 'Kr-89', 'Ba-141', 'Pb-208', 'U-235', 'Pu-239'].map(k => `<option ${k === V.k ? 'selected' : ''}>${k}</option>`).join('')}</select>
+    <table class="telling" style="margin-top:8px"><tbody id="ctab"></tbody></table>${knoppen('cp', [['fusie', 'Toon fusie'], ['splijting', 'Toon splijting'], ['ijzer', 'Voorbij ijzer']], V.pijl, 'Pijlen')}`;
+  else if (s.soort === 'behoud') inhoud = `<p>Kies een bekend proces, of bouw er zelf een. Kan het?</p><label class="small" for="bpr">Voorbeeld</label><select id="bpr"><option value="">– zelf bouwen –</option>${VOORBEELDEN.map(p => `<option value="${p.id}" ${p.id === V.pr ? 'selected' : ''}>${p.n}</option>`).join('')}</select>
+    <p class="small" style="margin:8px 0 0">Links (vóór)</p><div class="bouwrij">${[0, 1].map(k => `<select id="bl${k}" aria-label="Links, deeltje ${k + 1}">${KEUZE_L.map(id => `<option value="${id}" ${V.L[k] === id ? 'selected' : ''}>${id ? kaal(M.sym(id)) : '–'}</option>`).join('')}</select>`).join('')}</div>
+    <p class="small" style="margin:4px 0 0">Rechts (na)</p><div class="bouwrij">${[0, 1, 2, 3].map(k => `<select id="br${k}" aria-label="Rechts, deeltje ${k + 1}">${KEUZE_R.map(id => `<option value="${id}" ${(V.R[k] || '') === id ? 'selected' : ''}>${id ? kaal(M.sym(id)) : '–'}</option>`).join('')}</select>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn sec" id="bom">⇄ Omkeren</button><label class="small" for="bkr">Kruis</label><select id="bkr">${V.L.concat(V.R).map(id => `<option value="${id}">${kaal(M.sym(id))}</option>`).join('')}</select><button type="button" class="btn sec" id="bkruis">Naar de andere kant</button></div><div class="fb" id="bfb2" aria-live="polite"></div>`;
+  else if (s.soort === 'hadron') inhoud = `<p>Kies twee of drie quarks of antiquarks. Is het een bestaand deeltje?</p><div class="bouwrij">${[0, 1, 2].map(k => `<select id="hq${k}" aria-label="Quark ${k + 1}"><option value="" ${!V.q[k] ? 'selected' : ''}>–</option>${['u', 'd', 's', 'c', 'au', 'ad', 'as', 'ac'].map(x => `<option value="${x}" ${V.q[k] === x ? 'selected' : ''}>${M.qSym(x)} (${M.breuk(M.qLading(x))})</option>`).join('')}</select>`).join('')}</div>
+    ${knoppen('hv', [['u,u,d', 'proton'], ['u,d,d', 'neutron'], ['u,ad', 'π⁺'], ['u,as', 'K⁺'], ['u,u', 'twee quarks']], V.q.join(), 'Voorbeelden')}`;
+  else if (s.soort === 'standaard') inhoud = `<p>Het standaardmodel ordent alle elementaire deeltjes. Kies een deeltje.</p>${knoppen('sm', [['u', 'up'], ['d', 'down'], ['s', 'strange'], ['t', 'top'], ['e-', 'elektron'], ['mu-', 'muon'], ['ve', 'neutrino'], ['gluon', 'gluon'], ['foton', 'foton'], ['W', 'W'], ['Z', 'Z']], V.sel, 'Deeltje')}<div class="fb info" id="smfb">${V.sel ? SM_INFO[V.sel] : 'Higgsdeeltje: geeft de andere deeltjes massa; in 2012 gevonden bij CERN.'}</div>`;
+  else if (s.soort === 'feynman') inhoud = `<p>Een feynmandiagram tekent een deeltjesproces. De tijd loopt van onder naar boven.</p>${knoppen('fy', M.FEYNMAN.map(f => [f.id, f.n]), V.f, 'Diagram')}`;
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie en verander de waarden. Het beeld laat zien wat er gebeurt.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een situatie en ontdek hoe natuurkundigen deeltjes onderzoeken.</p>
+    <div class="pick"><div class="picklabel">Kies een situatie <span>(${SIT.length} situaties)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
+        <select id="vkies" aria-label="Situatie">${SIT.map((x, i) => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${x.n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
+    ${inhoud}${legUitBlok('Leg uit', LU_SOORT[s.soort], 'lu-vrij-' + s.soort)}</section>`;
+  const kiesS = i => { startVrij(i); renderVrij(); };
+  $('#vkies').onchange = e => kiesS(+e.target.value);
+  $('#vvor').onclick = () => kiesS((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kiesS((V.i + 1) % SIT.length);
+  const s_ = s, druk = (attr, f) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.onclick = () => { document.querySelectorAll(`[data-${attr}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); f(b.dataset[attr]); });
+  if (s.soort === 'bellenvat') {
+    const w = () => { const g = M.GELADEN[V.id], zwaar = g.m > 1e-28, v = V.v * (zwaar ? 1e6 : 1e7), B = V.B / 1000, r = M.straal(g.m, g.q, v, B); $('#bBO').textContent = V.B + ' mT'; $('#bvO').textContent = fmt(v, 2) + ' m/s'; $('#bfb').innerHTML = `F<sub>L</sub> = B·q·v = ${fmtE(M.lorentzF(g.q, v, B), 'N')} · r = m·v/(B·q) = ${r >= 1 ? fmt(r, 3) + ' m' : fmt(r * 100, 3) + ' cm'} · ${M.draairichting(g.q, V.Bd)}`; vrijBeeld(s_); };
+    druk('bid', k => { V.id = k; renderVrij(); }); druk('bd', k => { V.Bd = k; w(); });
+    $('#bB').oninput = e => { V.B = +e.target.value; w(); }; $('#bv').oninput = e => { V.v = +e.target.value; w(); }; $('#bverlies').onchange = e => { V.verlies = e.target.checked; w(); }; w();
+  }
+  if (s.soort === 'paar') $('#pspeel').onclick = () => vrijBeeld(s_);
+  if (s.soort === 'detector') druk('did', k => { V.did = k; vrijBeeld(s_); });
+  if (s.soort === 'linac') { druk('lid', k => { V.lid = k; vrijBeeld(s_); }); $('#lU').oninput = e => { V.U = +e.target.value; $('#lUO').textContent = V.U + ' kV'; vrijBeeld(s_); }; $('#ln').oninput = e => { V.n = +e.target.value; $('#lnO').textContent = V.n; vrijBeeld(s_); }; $('#lstart').onclick = () => vrijBeeld(s_); }
+  if (s.soort === 'shower') $('#snieuw').onclick = () => { V.zaad = Math.floor(Math.random() * 1e6) + 1; vrijBeeld(s_); };
+  if (s.soort === 'massa') { const d = M.massadefect(M.reactie(V.r)); $('#mtab').innerHTML = `<tr><td>massa vóór</td><td>${fmt(d.mL, 7)} u</td></tr><tr><td>massa na${d.extra ? ' (+ 2 mₑ)' : ''}</td><td>${fmt(d.mR + d.extra, 7)} u</td></tr><tr><td>massadefect Δm</td><td>${fmt(d.dm, 4)} u</td></tr><tr><td>energie</td><td>${fmt(d.MeV, 3)} MeV</td></tr>`;
+    $('#mr').onchange = e => { V.r = e.target.value; startVrij(); renderVrij(); }; $('#mverval')?.addEventListener('click', () => { const aan = laatVervallen(); $('#mverval').textContent = aan ? 'Toon de massa\'s' : '▶ Laat de kern vervallen'; }); }
+  if (s.soort === 'curve') { const w = () => { const b = M.bindingsenergie(V.k); $('#ctab').innerHTML = `<tr><td>protonen, neutronen</td><td>${b.Z}, ${b.N}</td></tr><tr><td>kernmassa</td><td>${fmt(b.mKern, 7)} u</td></tr><tr><td>losse nucleonen</td><td>${fmt(b.mLos, 7)} u</td></tr><tr><td>bindingsenergie</td><td>${fmt(b.Eb, 4)} MeV</td></tr><tr><td>per nucleon</td><td>${fmt(b.perN, 3)} MeV</td></tr>`; vrijBeeld(s_); };
+    $('#ck').onchange = e => { V.k = e.target.value; w(); }; druk('cp', k => { V.pijl = V.pijl === k ? null : k; if (!V.pijl) document.querySelectorAll('[data-cp]').forEach(x => x.setAttribute('aria-pressed', 'false')); w(); }); w(); }
+  if (s.soort === 'behoud') {
+    const w = () => { const b = M.behoud(V.L, V.R, { kern: V.kern }), fb = $('#bfb2'); fb.className = b.ok ? 'fb good' : 'fb bad'; fb.innerHTML = V.L.length && V.R.length ? `<b>${b.ok ? '✓ Dit kan.' : '✗ Dit kan niet.'}</b> ${M.vgl(V.L, V.R)}${b.ok ? '' : ': ' + kaal(b.fout) + ' is niet behouden.'}` : 'Kies links en rechts minstens één deeltje.'; vrijBeeld(s_); };
+    const leesKeuze = () => { V.L = [0, 1].map(k => $('#bl' + k).value).filter(Boolean); V.R = [0, 1, 2, 3].map(k => $('#br' + k).value).filter(Boolean); V.pr = ''; V.kern = false; $('#bpr').value = ''; w(); };
+    $('#bpr').onchange = e => { const p = M.proces(e.target.value); if (p) { V.L = p.L.slice(); V.R = p.R.slice(); V.pr = p.id; V.kern = !!p.kern; } renderVrij(); };
+    [0, 1].forEach(k => $('#bl' + k).onchange = leesKeuze); [0, 1, 2, 3].forEach(k => $('#br' + k).onchange = leesKeuze);
+    $('#bom').onclick = () => { [V.L, V.R] = M.omkeren([V.L, V.R]); V.pr = ''; V.kern = false; renderVrij(); };
+    $('#bkruis').onclick = () => { if (V.L.length + V.R.length < 2) return; const [l, r] = M.kruis([V.L, V.R], $('#bkr').value); if (l.length > 2 || r.length > 4 || !l.length || !r.length) return; V.L = l; V.R = r; V.pr = ''; V.kern = false; renderVrij(); };
+    w();
+  }
+  if (s.soort === 'hadron') { const w = () => { V.q = [0, 1, 2].map(k => $('#hq' + k).value).filter(Boolean); if (V.q.length < 2) V.q = ['u', 'u', 'd']; vrijBeeld(s_); }; [0, 1, 2].forEach(k => $('#hq' + k).onchange = w); druk('hv', k => { V.q = k.split(','); renderVrij(); vrijBeeld(s_); }); }
+  if (s.soort === 'standaard') druk('sm', k => { V.sel = k; $('#smfb').innerHTML = SM_INFO[k]; vrijBeeld(s_); });
+  if (s.soort === 'feynman') druk('fy', k => { V.f = k; vrijBeeld(s_); });
+}
+
+/* =====================================================================
+   UITLEG: stap voor stap
+   ===================================================================== */
+const REEKSEN = [
+  { n: 'Deeltjes zien', stappen: [
+    { t: 'Sporen in een bellenvat', p: 'Geladen deeltjes <b>ioniseren</b> de atomen waar ze langs gaan. In een bellenvat ontstaat dan een spoor van belletjes. Ongeladen deeltjes laten geen spoor achter.', sc: { type: 'bellenvat', id: 'e-', Bd: 'in', B: 0.02, v: 2e7, verlies: true } },
+    { t: 'De lorentzkracht', p: 'In een magneetveld werkt op een bewegend geladen deeltje de <b>lorentzkracht</b> F<sub>L</sub> = B·q·v, loodrecht op de snelheid. Het deeltje gaat in een cirkel. Met de linkerhandregel vind je de richting; positief en negatief buigen de andere kant op.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.2, v: 2e7 } },
+    { t: 'De straal van de baan', p: 'De lorentzkracht is de middelpuntzoekende kracht: B·q·v = m·v²/r. Dus <b>r = m·v/(B·q)</b>. Uit de straal op een foto bepaal je de snelheid of de lading.', sc: { type: 'bellenvat', id: 'e+', Bd: 'in', B: 0.02, v: 2e7 } },
+    { t: 'Paarproductie', p: 'Een foton laat geen spoor achter. Bij een kern kan het een <b>elektron en een positron</b> maken. Het positron is het antideeltje van het elektron: dezelfde massa, tegengestelde lading.', sc: { type: 'bellenvat', paar: true } },
+    { t: 'Moderne detectoren', p: 'Een detector heeft lagen: een <b>spoorkamer</b> (dradenkamer of halfgeleiderdetector) voor de baan, <b>calorimeters</b> die alle energie opvangen, en <b>muonkamers</b> buiten. Scintillatoren geven lichtflitsjes en starten de meting.', sc: { type: 'detector', id: 'p' } }] },
+  { n: 'Versnellers en kosmische straling', stappen: [
+    { t: 'Kosmische straling', p: 'Deeltjes uit de ruimte (vooral protonen) botsen hoog in de atmosfeer op kernen. Er ontstaat een <b>regen van secundaire deeltjes</b>. Zo zijn het positron en het muon ontdekt. Nadeel: je hebt er geen controle over.', sc: { type: 'shower', zaad: 11 } },
+    { t: 'Lineaire versneller', p: 'In een <b>lineaire versneller</b> krijgt het deeltje in elke spleet de energie q·U. De buizen worden steeds langer, omdat het deeltje steeds sneller gaat. De lengte van de versneller begrenst de energie.', sc: { type: 'linac', id: 'p', U: 100e3, n: 8 } },
+    { t: 'Grenzen van de klassieke mechanica', p: 'Reken je de snelheid van een elektron na 10 MV uit met ½mv², dan vind je meer dan de lichtsnelheid. Dat kan niet: bij zulke energieën heb je de <b>relativiteitstheorie</b> nodig.', sc: { type: 'linac', id: 'e-', U: 1.6e6, n: 6 } },
+    { t: 'Circulaire versneller', p: 'In een <b>circulaire versneller</b>, zoals de LHC van CERN (27 km), houden magneten de deeltjes in een cirkel. Ze gaan vele rondjes en krijgen elke ronde meer energie.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.5, v: 5e7, ring: true } },
+    { t: 'De kernkracht', p: 'Protonen in een kern stoten elkaar af. Toch blijft de kern bij elkaar: tussen alle nucleonen werkt de <b>kernkracht</b>. Die is veel sterker dan de coulombkracht, maar werkt alleen op heel korte afstand.', sc: { type: 'krachten' } }] },
+  { n: 'Massa en energie', stappen: [
+    { t: 'Massadefect', p: 'Bij het alfaverval van uranium-233 is de massa na het verval 0,00528 u kleiner. Dat heet het <b>massadefect</b>. Reken met atoommassa\'s uit Binas 25: de elektronen vallen links en rechts weg.', sc: { type: 'massa', r: 'U233' } },
+    { t: 'E = m·c²', p: 'Volgens Einstein zijn massa en energie gelijkwaardig: <b>E = m·c²</b>. 1 u komt overeen met 931,49 MeV. Het massadefect van uranium-233 levert 4,9 MeV: het alfadeeltje krijgt 4,83 MeV, de thoriumkern de rest.', sc: { type: 'massa', r: 'U233' } },
+    { t: 'Bindingsenergie', p: 'De losse protonen en neutronen wegen samen meer dan de kern. Het verschil × 931,49 MeV is de <b>bindingsenergie</b>: de energie die je nodig hebt om de kern helemaal uit elkaar te halen.', sc: { type: 'curve', k: 'U-235' } },
+    { t: 'De grafiek per nucleon', p: 'Per nucleon is de bindingsenergie enkele MeV. Tot ijzer-56 stijgt de grafiek, daarna daalt hij. Hoe hoger, hoe sterker gebonden.', sc: { type: 'curve', k: 'Fe-56' } },
+    { t: 'Splijting en fusie', p: 'Splijt je een zware kern of fuseer je lichte kernen, dan ga je <b>omhoog</b> in de grafiek: er komt energie vrij. Een kerncentrale splijt uranium-235; de zon en ITER gebruiken fusie.', sc: { type: 'curve', pijl: 'beide' } }] },
+  { n: 'Behoudswetten', stappen: [
+    { t: 'Geen legosteentjes', p: 'Bij bètamin-verval verandert een neutron in een proton en een elektron. Het neutron bestaat niet uit een proton en een elektron: er ontstaan nieuwe deeltjes. Welke processen kunnen? Dat bepalen <b>behoudswetten</b>.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-', 'vbe'] } },
+    { t: 'Lading en baryongetal', p: 'Een neutron vervalt nooit in een elektron en een positron, hoewel de lading klopt. Protonen en neutronen hebben <b>baryongetal</b> B = +1, elektronen 0. Het baryongetal moet behouden blijven.', sc: { type: 'behoud', L: ['n'], R: ['e-', 'e+'] } },
+    { t: 'Leptongetal en het neutrino', p: 'Bij bètaverval heeft het elektron geen vaste energie. Er moet dus een derde deeltje zijn: het <b>antineutrino</b>. Het elektron heeft leptongetal +1, dus het antineutrino −1. Zo blijft het leptongetal behouden.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-'] } },
+    { t: 'Impuls', p: 'Eén foton alleen kan geen elektron-positronpaar maken: energie en impuls kunnen dan niet allebei kloppen. Er is een tweede foton of een kern nodig.', sc: { type: 'behoud', L: ['g'], R: ['e-', 'e+'] } },
+    { t: 'Omkeren', p: 'Elk proces kan ook omgekeerd. Keer bètamin-verval om en je krijgt <b>K-vangst</b>: p + e⁻ → n + ν<sub>e</sub>. Komt er de ene kant op energie vrij, dan kost de andere kant energie.', sc: { type: 'behoud', L: ['p', 'e-'], R: ['n', 've'] } },
+    { t: 'Kruisingssymmetrie', p: 'Haal het elektron links weg en zet rechts een positron neer: dan krijg je <b>bètaplus-verval</b>. Een deeltje dat naar de andere kant gaat, wordt zijn antideeltje. Een vrij proton heeft daarvoor te weinig massa; in een kern kan het wel.', sc: { type: 'behoud', L: ['p'], R: ['n', 'e+', 've'], kern: true } }] },
+  { n: 'Het standaardmodel', stappen: [
+    { t: 'Quarks', p: 'Protonen en neutronen zijn geen elementaire deeltjes. Ze bestaan uit drie <b>quarks</b>: proton uud, neutron udd. Een up-quark heeft +⅔ e, een down-quark −⅓ e.', sc: { type: 'hadron', q: ['u', 'u', 'd'] } },
+    { t: 'Kleur', p: 'Quarks hebben een <b>kleurlading</b>: rood, groen of blauw. Een baryon is kleurloos: drie kleuren samen. Een <b>meson</b> is een quark met een antiquark: kleur en antikleur.', sc: { type: 'hadron', q: ['u', 'ad'] } },
+    { t: 'Wisselwerkingsdeeltjes', p: 'Krachten worden overgebracht door deeltjes: het <b>foton</b> (elektromagnetisch), het <b>gluon</b> (sterk) en de <b>W- en Z-deeltjes</b> (zwak). Het W-deeltje kan een d-quark in een u-quark veranderen.', sc: { type: 'standaard', sel: 'W' } },
+    { t: 'Drie generaties', p: 'Het muon lijkt op het elektron, maar is 207 keer zo zwaar. Het heeft een eigen neutrino en een eigen leptongetal. Er zijn <b>drie generaties</b> quarks en leptonen.', sc: { type: 'standaard', sel: 'mu-' } },
+    { t: 'Feynmandiagrammen', p: 'Een <b>feynmandiagram</b> tekent een proces. De tijd loopt omhoog. Bij bètamin-verval zendt een d-quark een W⁻ uit en wordt een u-quark; de W⁻ vervalt in een elektron en een antineutrino.', sc: { type: 'feynman', f: 'beta' } }] }
+];
+const REEKS_LU = [
+  ['Blauw is de snelheid, rood de lorentzkracht. Het oranje spoor is de baan.', 'Onderaan staan een lengteschaal en een krachtschaal.'],
+  ['De lijnen in de regen zijn verschillende deeltjes. In de versneller zie je + en − op de buizen wisselen.'],
+  ['Links de massa vóór, rechts na. In het kader is het verschil sterk vergroot.', 'In de grafiek is elke stip een stabiele kern.'],
+  ['Onder elk deeltje staan zijn lading, baryongetal en leptongetallen.', 'Een ✓ betekent: links en rechts gelijk.'],
+  ['Elke bol is een quark. De golflijnen zijn gluonen.', 'In het feynmandiagram loopt de tijd omhoog; een golflijn is een wisselwerkingsdeeltje.']
+];
+let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
+function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
+function speel(soort) { stopSpelen(); if (soort === 'alles') WR = 0; gaWalk(0, false, true); SPEELT = soort; renderUitleg(); plan(); }
+function plan() {
+  clearTimeout(SPEEL);
+  SPEEL = setTimeout(() => {
+    if (!SPEELT || TAB !== 'uitleg') { SPEELT = null; return; }
+    if (PAUZE) return plan();
+    if (WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
+    else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
+    else { SPEELT = null; renderUitleg(); return; }
+    plan();
+  }, RM ? 9000 : 8500);
+}
+function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
+  if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];
+  toonScene(w.sc, [w.t, kaal(w.p).split('. ')[0] + '.']);
+  if (!alleenBeeld) renderUitleg();
+}
+function renderUitleg() {
+  const rk = REEKSEN[WR], w = rk.stappen[WI];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <section class="card uitleg"><h2>Formules en gegevens</h2>
+      <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
+        <tr><td>F<sub>L</sub> = B·q·v</td><td>lorentzkracht op een bewegend geladen deeltje</td></tr>
+        <tr><td>r = m·v/(B·q)</td><td>straal van de baan in een magneetveld</td></tr>
+        <tr><td>E<sub>k</sub> = q·U</td><td>energie na versnellen over een spanning U</td></tr>
+        <tr><td>E = m·c²</td><td>massa en energie; 1 u ≙ 931,49 MeV</td></tr>
+        <tr><td>Δm = m<sub>vóór</sub> − m<sub>na</sub></td><td>massadefect (met atoommassa's)</td></tr>
+        <tr><td>E<sub>b</sub> = (Z·m<sub>p</sub> + N·m<sub>n</sub> − m<sub>kern</sub>)·c²</td><td>bindingsenergie van een kern</td></tr></tbody></table>
+      <p class="small">m<sub>p</sub> = 1,007276 u · m<sub>n</sub> = 1,008665 u · m<sub>e</sub> = 0,000549 u (Binas 7). Atoommassa's: Binas 25. Deeltjes: Binas 26.</p></section>
+    <section class="card"><h2>Zo pak je een opgave aan</h2><ol>
+      <li>Spoor in een magneetveld: bepaal met de linkerhandregel het teken van de lading, en met r = m·v/(B·q) de snelheid.</li>
+      <li>Massadefect: atoommassa's vóór min na. Alleen bij bètaplus trek je nog 2 elektronmassa's af.</li>
+      <li>Deeltjesproces: zet lading, baryongetal en leptongetallen links en rechts onder elkaar.</li>
+      <li>Eén deeltje links: de massa links moet groter zijn dan rechts.</li>
+      <li>Antideeltje: dezelfde massa, alle ladingen tegengesteld.</li></ol></section>`;
+  $('#left').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaWalk(0); });
+  $('#wvor').onclick = () => gaWalk(WI - 1); $('#wvol').onclick = () => gaWalk(WI + 1);
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
+  $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
+  $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+}
+document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
+  if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
+
+/* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
+maat();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+</script>
+</body>
+</html>
