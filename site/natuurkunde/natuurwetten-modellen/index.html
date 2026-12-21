@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natuurwetten en modellen – schaalwetten, grafieken en computermodellen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/natuurwetten-modellen/index.html">
+<meta name="description" content="Schaalwetten, grafieken rechtmaken, raaklijnen, behoudswetten en computermodellen in Coach of Excel voor vwo, met examencontexten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.ctx{font-size:.92rem;color:var(--muted);margin-top:6px}
+.bron{font-size:.85rem;color:var(--muted);font-style:italic}
+.uitw{font-size:.95rem;color:var(--vak);overflow-wrap:anywhere}
+.model{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:.92rem}
+.model>div{padding:8px 10px;min-width:0}
+.model>div+div{border-left:1px solid var(--line);background:var(--paper)}
+.model .mh{font-family:var(--font-body);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.model code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.model code.gat{background:var(--wash);border-radius:4px;font-weight:700}
+.model.excel{grid-template-columns:minmax(0,1fr)}
+.xlkop{font-family:var(--font-body);font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){.model{grid-template-columns:minmax(0,1fr)}.model>div+div{border-left:0;border-top:1px solid var(--line)}}
+.ctlrij{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,7em);gap:6px 10px;align-items:center}
+.ctlrij label{font-weight:700;font-size:.92rem}
+.ctlrij output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+@media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
+.telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.taalrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
+.taalvb{font-family:"Share Tech Mono",ui-monospace,monospace;background:var(--wash);border-radius:6px;padding:.25em .6em;font-size:.95rem}
+#voordoenrij{border-top:1px dashed var(--line);padding-top:12px}
+.choice{font-weight:600}
+.choice code{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:.95rem}
+.prompt .big{font-size:clamp(1.25rem,3.2vw,1.8rem)}
+.formules td:first-child{white-space:nowrap}
+.legUit>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;justify-self:start}
+.legUit>summary::-webkit-details-marker{display:none}
+.legUit[open]>summary{background:var(--vak);border-color:var(--vak);color:#fff}
+.legUit .lucontent{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wash);display:grid;gap:6px}
+.legUit ul{margin:0;padding-left:1.3em;display:grid;gap:5px;max-width:68ch}
+#nextwrap{display:grid;gap:10px}
+.knoprij{display:flex;flex-wrap:wrap;gap:6px}
+.knoprij .chipbtn{min-width:3.2em}
+.telling th{text-transform:none;letter-spacing:0}
+.cyclijst{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.cyclijst li[aria-current="step"]{font-weight:700;color:var(--vak)}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Natuurwetten en modellen <small>verbanden, behoud en computermodellen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij natuurwetten en modellen"></canvas></div>
+      <div class="vbar">
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">⏸ Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model, opdrachttypen en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw, natuurwetten en modellen).</b> Redeneren met recht en omgekeerd evenredige verbanden en de kwadratenwet; verbanden afleiden door substitutie; schaalwetten opstellen en gebruiken; de oplossingsmethode kiezen bij kwadratische en exponentiële vergelijkingen; de SI-eenheid van een grootheid of constante afleiden; met een coördinatentransformatie controleren of een verband geldt en uit de richtingscoëfficiënt een grootheid bepalen; de relatie tussen raaklijn en afgeleide; behoudswetten gebruiken bij het opstellen van modellen en de regels voor stroom en spanning zien als behoudswetten; computermodellen opstellen en lezen (Als…Dan…EindAls, OF/EN, Stop, Abs, Teken, tijdstap); verval en bewegingen met krachten modelleren; bewegingen in twee dimensies ontbinden; rekentijd bij veel deeltjes (∝ N²); atoom en zonnestelsel vergelijken en atoommodellen door de tijd; de relatie tussen aannamen en geldigheid; de modelleercyclus.</p>
+    <p><b>Opdrachttypen.</b> Verband herkennen, schaalwet opstellen (stap voor stap: oppervlak, volume, combinatie), rekenen met factoren, vergelijkingen oplossen, eenheden afleiden, assen kiezen bij een coördinatentransformatie, rc bepalen en omrekenen, raaklijn en afgeleide, behoudswetten toepassen en controleren, een ontbrekende modelregel kiezen in Coach of Excel, voorwaarden en functies, tijdstap kiezen, model opstellen met aannamen, modelleercyclus, beperkingen van een model. Elke vraag gaat in stappen; bij minder hulp vallen tussenstappen weg. Foute antwoorden krijgen een gerichte melding bij bekende denkfouten.</p>
+    <p><b>De modellen.</b> De modelbouwer rekent precies de getoonde modelregels door (eerst kracht en a, dan v := v + a·dt, dan x := x + v·dt). In Excel staan dezelfde regels als kolomformules met Nederlandse functienamen (ALS, TEKEN, WORTEL, SIN) en een puntkomma als scheidingsteken. De uitrijdende auto heeft een ‘meting’ die het lab zelf maakt met k = 0,40 kg/m en F<sub>rol</sub> = 150 N, plus kleine meetfouten. De zonneauto start met 1 m/s (aanduwen), omdat F = P/v anders bij v = 0 niet bestaat.</p>
+    <p><b>Zonnecel.</b> Het model rekent met een gelijk aantal fotonen per energie-interval tussen 0 en E<sub>max</sub>. Dan is het deel elektrische energie 2x(1 − x) met x = E<sub>gap</sub>/E<sub>max</sub>, met een optimum van 50 % bij x = ½. Echte zonnecellen halen minder; het model laat alleen zien waarom er een optimum is.</p>
+    <p><b>Meetreeksen.</b> De meetpunten in Vrij proberen hebben een vaste, kleine meetfout (enkele procenten); in Oefenen is die willekeurig. ‘Recht door de oorsprong’ betekent hier: de punten wijken gemiddeld minder dan 5 % af van de beste lijn door de oorsprong.</p>
+    <p><b>Examens en bronnen.</b> Opgaven in eigen woorden en met eigen getallen naar examencontexten: vwo 2015-I (tokamak/ITER), vwo 2018-I (trillend koord, zonnepaneel en accu, uitrijdende auto). De zonneauto (World Solar Challenge) en het slingerpracticum sluiten aan bij gangbare lesmethoden voor 6 vwo. De examens staan op examenblad.nl.</p>
+    <p><b>Niet in dit lab.</b> Impuls en botsingen in detail: zie het lab Impuls en botsingen. Gravitatie en banen: zie Gravitatie. Voortgang blijft alleen in deze browser (localStorage).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Evenredigheden en schaalwetten, vergelijkingen en eenheden, grafieken rechtmaken met een coördinatentransformatie, raaklijn en afgeleide, behoudswetten, computermodellen in Coach of Excel, de modelleercyclus en atoommodellen. Vwo, met examencontexten.</p>
+<p>Natuurkunde · Natuurwetten en modellen · vwo</p>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module">
+import * as M from './model.js';
+const { fmt, fmtE } = M;
+
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'natuurwetten';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) { } };
+const INST = lees('instellingen', { taal: 'coach' });
+const zetTaal = t => { INST.taal = t; bewaar('instellingen', INST); };
+const RM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const kaal = h => String(h).replace(/<[^>]+>/g, '');
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 300, H = 300, S = { type: 'leeg' }, PAUZE = false, DIRTY = true;
+const cs = getComputedStyle(document.body);
+const K = { vak: cs.getPropertyValue('--vak').trim() || '#c2410c', wash: cs.getPropertyValue('--vak-soft').trim() || '#fbe9df', ink: '#16233b', line: '#c9d4e5', soft: '#5b6578', blauw: '#1d4fd8', groen: '#0f766e', paars: '#6d28d9', rood: '#b3261e', geel: '#d9a400', grijs: '#9aa5b8', achter: 'rgba(255,255,255,.88)' };
+function maat() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(200, r.width); H = Math.max(140, r.height);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); DIRTY = true;
+}
+new ResizeObserver(maat).observe(cv);
+
+function tekst(html, x, y, { kleur = K.ink, grootte = 14, uitlijn = 'left', vet = true, achter = false } = {}) {
+  const delen = String(html).split(/(<sub>.*?<\/sub>|<sup>.*?<\/sup>)/).filter(Boolean).map(d => d.startsWith('<sub>') ? { t: kaal(d), sub: 1 } : d.startsWith('<sup>') ? { t: kaal(d), sub: -1 } : { t: kaal(d).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), sub: 0 });
+  const font = sub => `${vet ? 700 : 400} ${sub ? Math.round(grootte * 0.72) : grootte}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+  let breed = 0; delen.forEach(d => { ctx.font = font(d.sub); d.w = ctx.measureText(d.t).width; breed += d.w; });
+  let x0 = uitlijn === 'center' ? x - breed / 2 : uitlijn === 'right' ? x - breed : x;
+  if (achter) { ctx.fillStyle = K.achter; ctx.fillRect(x0 - 3, y - grootte + 1, breed + 6, grootte + 6); }
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  delen.forEach(d => { ctx.font = font(d.sub); ctx.fillStyle = kleur; ctx.fillText(d.t, x0, y + (d.sub === 1 ? grootte * 0.28 : d.sub === -1 ? -grootte * 0.38 : 0)); x0 += d.w; });
+  return breed;
+}
+function pijl(x1, y1, x2, y2, kleur, label, dik = 3) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+  const ux = (x2 - x1) / L, uy = (y2 - y1) / L, kop = Math.min(11, L * 0.45);
+  ctx.strokeStyle = kleur; ctx.fillStyle = kleur; ctx.lineWidth = dik; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * kop * 0.8, y2 - uy * kop * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * kop - uy * kop * 0.5, y2 - uy * kop + ux * kop * 0.5); ctx.lineTo(x2 - ux * kop + uy * kop * 0.5, y2 - uy * kop - ux * kop * 0.5); ctx.closePath(); ctx.fill();
+  if (label) tekst(label, x2 + ux * 8 + (ux >= 0 ? 2 : -2), y2 + uy * 8 + 5, { kleur, uitlijn: ux >= 0 ? 'left' : 'right', achter: true, grootte: 13 });
+}
+function bol(x, y, r, vul, rand = K.ink) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fillStyle = vul; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = rand; ctx.stroke(); }
+function lijn(pts, kleur, dik = 2, stippel = null) { if (pts.length < 2) return; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = kleur; ctx.lineWidth = dik; ctx.setLineDash(stippel || []); ctx.stroke(); ctx.setLineDash([]); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+/* ---------- assenstelsel ---------- */
+function mooiStap(bereik) { const r = bereik / 5, e = 10 ** Math.floor(Math.log10(r)), f = r / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
+const tik = v => { const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) return fmt(v, 2); return String(+v.toPrecision(4)).replace('.', ','); };
+function assen(b, o) {
+  const { xmin = 0, xmax, ymin = 0, ymax, xl = '', yl = '' } = o;
+  const X = v => b.x + (v - xmin) / (xmax - xmin) * b.w, Y = v => b.y + b.h - (v - ymin) / (ymax - ymin) * b.h;
+  ctx.save(); ctx.font = '12px "Atkinson Hyperlegible", system-ui'; ctx.fillStyle = K.soft; ctx.strokeStyle = '#e6ebf3'; ctx.lineWidth = 1;
+  const sx = mooiStap(xmax - xmin), sy = mooiStap(ymax - ymin);
+  for (let v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9 * sx; v += sx) { const px = X(v); ctx.beginPath(); ctx.moveTo(px, b.y); ctx.lineTo(px, b.y + b.h); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(tik(v), px, b.y + b.h + 15); }
+  for (let v = Math.ceil(ymin / sy) * sy; v <= ymax + 1e-9 * sy; v += sy) { const py = Y(v); ctx.beginPath(); ctx.moveTo(b.x, py); ctx.lineTo(b.x + b.w, py); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(tik(v), b.x - 5, py + 4); }
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 1.5;
+  const x0 = xmin <= 0 && xmax >= 0 ? X(0) : b.x, y0 = ymin <= 0 && ymax >= 0 ? Y(0) : b.y + b.h;
+  ctx.beginPath(); ctx.moveTo(b.x, y0); ctx.lineTo(b.x + b.w, y0); ctx.moveTo(x0, b.y); ctx.lineTo(x0, b.y + b.h); ctx.stroke();
+  ctx.restore();
+  tekst(xl, b.x + b.w, b.y + b.h + 32, { uitlijn: 'right', grootte: 13 });
+  tekst(yl, b.x + 4, b.y - 8, { grootte: 13 });
+  return { X, Y };
+}
+function plotVak(boven = 0, hoogte = H, links = 58) { return { x: links, y: boven + 26, w: W - links - 20, h: hoogte - 26 - 40 }; }
+
+/* ---------- scène bouwen ---------- */
+function toonScene(d, cap) {
+  S = { ...d, tijd: 0, klaar: false };
+  if (d.type === 'model') {
+    const Mo = M.modelVan(d.id); S.M = Mo; S.p = { ...M.standaard(Mo), ...(d.p || {}) }; S.res = M.draai(Mo, S.p); S.var = d.var || Mo.plot;
+    if (Mo.meting || d.meting) S.meting = M.uitrijMeting();
+    S.duur = Mo.id === 'planeet' ? 14 : Mo.id === 'zonneauto' ? 10 : 7;
+  }
+  if (d.type === 'systeem') S.w = M.worp(d.v0 || 12, 0.5, d.k ?? 0.012);
+  if (d.type === 'biljart') S.duur = 4;
+  if (cap) caption(cap[0], cap[1]);
+  cv.setAttribute('aria-label', beschrijf());
+  legenda(); DIRTY = true;
+}
+function beschrijf() {
+  const t = S.type;
+  if (t === 'schaal') return `Schaalwet: ${M.SCHAAL.find(o => o.id === S.obj)?.n || ''}, vergroot met factor ${fmt(S.k, 2)}`;
+  if (t === 'verband') { const d = M.DATA.find(x => x.id === S.data); return `Grafiek: ${d.n}, met ${asNaam(d, S.ty, 'y')} tegen ${asNaam(d, S.tx, 'x')}`; }
+  if (t === 'raak') return `Grafiek met raaklijn: ${M.FUNS.find(f => f.id === S.fun).n}`;
+  if (t === 'model') return `Computermodel: ${S.M.n}, met animatie en grafiek`;
+  if (t === 'biljart') return 'Twee biljartballen en het vlak met de snelheden na de botsing';
+  if (t === 'systeem') return 'Een bal recht omhoog en de energieën in het systeem';
+  if (t === 'kring') return 'Schakeling met een spanningsbron en drie weerstanden';
+  if (t === 'cyclus') return `Modelleercyclus, stap ${S.stap + 1}: ${M.CYCLUS[S.stap]}`;
+  if (t === 'bandgap') return 'Zonnecel: verdeling van de energie van het licht';
+  if (t === 'atoom') return `Atoommodel van ${M.ATOMEN[S.i].n}`;
+  if (t === 'deeltjes') return `${S.N} deeltjes die allemaal aan elkaar trekken`;
+  if (t === 'drieverbanden') return 'Drie verbanden: recht evenredig, omgekeerd evenredig en de kwadratenwet';
+  if (t === 'vergelijking') return 'Een balans: links en rechts van het =-teken hetzelfde doen';
+  return 'Beeld bij natuurwetten en modellen';
+}
+function legenda() {
+  let h = '';
+  const dot = (k, t) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`;
+  if (S.type === 'verband') h = dot(K.blauw, 'meetpunten') + (S.lijn ? dot(K.vak, 'beste lijn door de oorsprong') : '') + (S.rcEigen != null ? dot(K.groen, 'jouw lijn') : '');
+  else if (S.type === 'raak') h = dot(K.blauw, 'grafiek') + (S.raak ? dot(K.vak, 'raaklijn') : '') + (S.afgeleide ? dot(K.groen, 'afgeleide') : '');
+  else if (S.type === 'biljart') h = (S.toonE ? dot(K.vak, 'toegestaan door energiebehoud') : '') + (S.toonP ? dot(K.blauw, 'toegestaan door impulsbehoud') : '');
+  else if (S.type === 'systeem') h = dot(K.groen, 'E<sub>k</sub>') + dot(K.blauw, 'E<sub>z</sub>') + dot(K.rood, 'warmte Q');
+  else if (S.type === 'model' && S.meting) h = dot(K.blauw, 'model') + dot(K.vak, 'meting');
+  else if (S.type === 'bandgap') h = dot('#cdd5e1', 'niet geabsorbeerd') + dot(K.groen, 'elektrische energie') + dot('#f4a27a', 'warmte');
+  else if (S.type === 'drieverbanden') h = dot(K.blauw, 'recht evenredig') + dot(K.groen, 'omgekeerd evenredig') + dot(K.vak, 'kwadratenwet');
+  $('#legenda').innerHTML = h;
+}
+function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f || ''}</div><div class="hand">${t || ''}</div>`; }
+$('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
+$('#opnieuw').onclick = () => { S.tijd = 0; S.klaar = false; S.stil = false; S.wacht = false; if (S.type === 'schaal') S.kVan = 1; DIRTY = true; };
+
+/* ---------- lus ---------- */
+let laatst = 0;
+function lus(ts) {
+  const dt = Math.min(0.05, (ts - laatst) / 1000 || 0); laatst = ts;
+  if (!PAUZE && !document.hidden && !S.stil && !S.wacht) { S.tijd = RM ? 1e6 : S.tijd + dt; if (['model', 'biljart', 'systeem', 'kring', 'atoom', 'schaal', 'cyclus', 'deeltjes'].includes(S.type)) DIRTY = true; }
+  if (DIRTY) { DIRTY = false; teken(); }
+  requestAnimationFrame(lus);
+}
+requestAnimationFrame(lus);
+
+function teken() {
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ({ schaal: tekenSchaal, verband: tekenVerband, raak: tekenRaak, model: tekenModel, biljart: tekenBiljart, systeem: tekenSysteem, kring: tekenKring, cyclus: tekenCyclus, bandgap: tekenBandgap, atoom: tekenAtoom, deeltjes: tekenDeeltjes, drieverbanden: tekenDrie, vergelijking: tekenBalans }[S.type] || (() => {}))();
+}
+
+/* ---------- 1. schaalwetten ---------- */
+function tekenSchaal() {
+  const ob = M.SCHAAL.find(o => o.id === S.obj), kDoel = S.k ?? 1, van = S.kVan ?? 1, f = S.stil ? 1 : Math.min(1, S.tijd / 1.2), k = van + (kDoel - van) * (1 - (1 - f) ** 3);
+  S.kNu = k; if (f < 1) DIRTY = true;
+  const bovenH = H * 0.56, kMax = Math.max(3, kDoel), basis = Math.min(bovenH * 0.78 / kMax, (W * 0.4) / kMax), yb = bovenH - 6;
+  ctx.fillStyle = '#f5f7fb'; ctx.fillRect(0, 0, W, bovenH);
+  const xA = W * 0.2, xB = W * 0.62;
+  tekenObject(ob.id, xA, yb, basis, 1); tekenObject(ob.id, xB, yb, basis, k);
+  tekst('origineel', xA, 18, { uitlijn: 'center', grootte: 13, kleur: K.soft });
+  tekst(`× ${fmt(k, 2)}`, xB, 18, { uitlijn: 'center', grootte: 15, kleur: K.vak });
+  const rijen = ob.rijen, top = bovenH + 8, rh = Math.min(30, (H - top - 6) / rijen.length), xm = W * 0.5, half = Math.min(W * 0.16, 110);
+  ctx.strokeStyle = K.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm, top); ctx.lineTo(xm, top + rh * rijen.length); ctx.stroke();
+  rijen.forEach(([n, m], i) => {
+    const y = top + i * rh, fac = k ** m, laatste = i === rijen.length - 1, len = Math.max(-half, Math.min(half, Math.log2(fac) * half / 3.2));
+    let kort = n.split(' (')[0].split(':')[0]; ctx.font = '12px "Atkinson Hyperlegible", system-ui'; while (ctx.measureText(kort).width > xm - 18 && kort.length > 4) kort = kort.slice(0, -2);
+    if (kort !== n.split(' (')[0].split(':')[0]) kort += '…';
+    tekst(kort, 8, y + rh * 0.65, { grootte: 12, vet: laatste });
+    ctx.fillStyle = laatste ? K.vak : K.blauw; ctx.globalAlpha = 0.85; ctx.fillRect(Math.min(xm, xm + len), y + 4, Math.max(2, Math.abs(len)), rh - 9); ctx.globalAlpha = 1;
+    tekst(`${m === 1 ? 'l' : m === 0.25 ? 'l^¼' : 'l' + M.supStr(m)}: × ${fmt(fac, 3)}`, W - 6, y + rh * 0.65, { uitlijn: 'right', grootte: 12, kleur: laatste ? K.vak : K.ink, achter: true });
+  });
+}
+function tekenObject(id, cx, yb, s, k) {
+  const z = s * k;
+  if (id === 'persoon') {
+    const h = z, r = h * 0.11; ctx.fillStyle = '#dfe6f1';
+    for (let i = -3; i <= 3; i++) bol(cx + i * Math.max(4, h * 0.05), yb + 1, Math.max(1.5, s * 0.035), '#b8b2a7', '#8a8479');
+    ctx.strokeStyle = K.ink; ctx.lineWidth = Math.max(1.5, h * 0.05); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx - h * 0.1, yb - 2); ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx + h * 0.1, yb - 2);
+    ctx.moveTo(cx, yb - h * 0.45); ctx.lineTo(cx, yb - h * 0.78); ctx.moveTo(cx, yb - h * 0.72); ctx.lineTo(cx - h * 0.16, yb - h * 0.5); ctx.moveTo(cx, yb - h * 0.72); ctx.lineTo(cx + h * 0.16, yb - h * 0.5); ctx.stroke();
+    bol(cx, yb - h * 0.78 - r, r, '#f3d6bd');
+    pijl(cx + h * 0.24, yb - h * 0.6, cx + h * 0.24, yb - h * 0.6 + Math.min(90, 9 * k ** 3), K.vak, 'F<sub>z</sub>', 2);
+  } else if (id === 'bol') {
+    const r = z * 0.42, g_ = ctx.createRadialGradient(cx - r * 0.3, yb - r - r * 0.3, r * 0.1, cx, yb - r, r); g_.addColorStop(0, '#9ec5ff'); g_.addColorStop(1, '#2d5fb3');
+    ctx.beginPath(); ctx.arc(cx, yb - r, r, 0, 7); ctx.fillStyle = g_; ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke();
+  } else if (id === 'tokamak') {
+    const rx = z * 0.45, ry = z * 0.17, cy = yb - ry * 1.6;
+    ctx.lineWidth = Math.max(4, z * 0.16); ctx.strokeStyle = '#8b5cf6'; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.2; ctx.strokeStyle = K.ink; ctx.beginPath(); ctx.ellipse(cx, cy, rx + z * 0.08, ry + z * 0.08, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(2, rx - z * 0.08), Math.max(1, ry - z * 0.08), 0, 0, 7); ctx.stroke();
+    tekst('plasma', cx, cy - ry - z * 0.12, { uitlijn: 'center', grootte: 11, kleur: '#6d28d9' });
+  } else if (id === 'satelliet') {
+    const r = z * 0.35, cy = yb - r - z * 0.12, g_ = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r); g_.addColorStop(0, '#d9b28a'); g_.addColorStop(1, '#8a5a32');
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = g_; ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(cx, cy, r * 1.08, 0, 7); ctx.strokeStyle = K.soft; ctx.stroke(); ctx.setLineDash([]);
+    const a = (S.tijd || 0) * 1.6; bol(cx + Math.cos(a) * r * 1.08, cy + Math.sin(a) * r * 1.08, 4, K.vak);
+  } else if (id === 'draad') {
+    const d = Math.max(3, z * 0.12), l = s * 1.4, T = k ** 0.25, kl = T > 1.15 ? '#ffb347' : '#ff6b3d';
+    ctx.fillStyle = kl; ctx.shadowColor = kl; ctx.shadowBlur = 10 * T; ctx.fillRect(cx - l / 2, yb - s * 0.5 - d / 2, l, d); ctx.shadowBlur = 0;
+    ctx.strokeStyle = K.ink; ctx.lineWidth = 1; ctx.strokeRect(cx - l / 2, yb - s * 0.5 - d / 2, l, d);
+    tekst(`T × ${fmt(T, 3)}`, cx, yb - s * 0.5 + d / 2 + 18, { uitlijn: 'center', grootte: 12, kleur: K.vak });
+  }
+}
+
+/* ---------- drie verbanden ---------- */
+function tekenDrie() {
+  const b = plotVak(0, H), A = assen(b, { xmax: 5, ymax: 15, xl: 'x', yl: 'y' });
+  const f = { 'recht evenredig': [x => 3 * x, K.blauw], 'omgekeerd evenredig': [x => 3 / x, K.groen], 'kwadratenwet (∝ 1/r²)': [x => 3 / (x * x), K.vak] };
+  for (const [n, [fn, kl]] of Object.entries(f)) { const pts = []; for (let x = 0.05; x <= 5; x += 0.02) { const y = fn(x); if (y <= 15) pts.push([A.X(x), A.Y(y)]); } lijn(pts, kl, S.markeer && S.markeer !== n ? 1.5 : 3); }
+  [[1, 2]].forEach(([x1, x2]) => { ctx.setLineDash([3, 4]); ctx.strokeStyle = K.soft; ctx.beginPath(); ctx.moveTo(A.X(x1), b.y); ctx.lineTo(A.X(x1), b.y + b.h); ctx.moveTo(A.X(x2), b.y); ctx.lineTo(A.X(x2), b.y + b.h); ctx.stroke(); ctx.setLineDash([]); });
+  tekst('x → 2x:  recht ×2 · omgekeerd ×½ · kwadratenwet ×¼', b.x + b.w, b.y + 10, { uitlijn: 'right', grootte: 12, achter: true });
+}
+function tekenBalans() {
+  const cx = W / 2, cy = H * 0.5, L = Math.min(W * 0.36, 220);
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy + 90); ctx.lineTo(cx, cy - 20); ctx.moveTo(cx - L, cy - 20); ctx.lineTo(cx + L, cy - 20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - 40, cy + 90); ctx.lineTo(cx + 40, cy + 90); ctx.stroke();
+  [[-1, 'links'], [1, 'rechts']].forEach(([s, n]) => { ctx.beginPath(); ctx.moveTo(cx + s * L, cy - 20); ctx.lineTo(cx + s * L - 30, cy + 30); ctx.lineTo(cx + s * L + 30, cy + 30); ctx.closePath(); ctx.strokeStyle = K.soft; ctx.lineWidth = 1.5; ctx.stroke(); rrect(cx + s * L - 34, cy + 30, 68, 8, 3); ctx.fillStyle = K.wash; ctx.fill(); tekst(n, cx + s * L, cy + 58, { uitlijn: 'center', grootte: 13 }); });
+  tekst({ kwadratisch: 'E<sub>k</sub> = ½·m·v²  →  v = √(2E<sub>k</sub>/m)', eenheid: '[k] = [F]/[v²] = kg m⁻¹', vrijmaken: 'doe links en rechts hetzelfde' }[S.soort] || '', cx, cy - 60, { uitlijn: 'center', grootte: 16, kleur: K.vak });
+}
+
+/* ---------- 2. verband zoeken ---------- */
+const asNaam = (d, t, as) => { const s = as === 'x' ? d.x.s : d.y.s; return t.replace('y₀', s + '₀').replace(as, s); };
+function tekenVerband() {
+  const d = M.DATA.find(x => x.id === S.data), ruw = S.ruw || M.meetpunten(d), pts = S.eigen || M.transformeer(d, ruw, S.tx, S.ty);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const xmax = Math.max(...xs) * 1.15, ymax = Math.max(...ys) * 1.18, xmin = Math.min(0, Math.min(...xs)), ymin = Math.min(0, Math.min(...ys) * 1.1);
+  const b = plotVak(0, H, 64), A = assen(b, { xmin, xmax, ymin, ymax, xl: asNaam(d, S.tx, 'x') + (S.tx === 'x' ? ` (${d.x.e})` : ''), yl: asNaam(d, S.ty, 'y') + (S.ty === 'y' ? ` (${d.y.e})` : '') });
+  const fit = M.lijnDoorOorsprong(pts);
+  if (S.lijn) lijn([[A.X(0), A.Y(0)], [A.X(xmax), A.Y(fit.rc * xmax)]], K.vak, 2.5);
+  if (S.rcEigen != null) lijn([[A.X(0), A.Y(0)], [A.X(xmax), A.Y(S.rcEigen * xmax)]], K.groen, 2, [6, 4]);
+  pts.forEach(([x, y]) => { ctx.strokeStyle = K.blauw; ctx.lineWidth = 2.2; const px = A.X(x), py = A.Y(y); ctx.beginPath(); ctx.moveTo(px - 5, py - 5); ctx.lineTo(px + 5, py + 5); ctx.moveTo(px - 5, py + 5); ctx.lineTo(px + 5, py - 5); ctx.stroke(); });
+  if (S.punt) { bol(A.X(S.punt[0]), A.Y(S.punt[1]), 5, K.vak); tekst(`(${fmt(S.punt[0], 3)} ; ${fmt(S.punt[1], 3)})`, A.X(S.punt[0]) - 8, A.Y(S.punt[1]) - 10, { uitlijn: 'right', grootte: 12, kleur: K.vak, achter: true }); }
+}
+
+/* ---------- 3. raaklijn ---------- */
+function tekenRaak() {
+  const f = M.FUNS.find(x => x.id === S.fun), ys = []; for (let t = 0; t <= f.tmax; t += f.tmax / 300) ys.push(f.f(t));
+  const twee = !!S.afgeleide, hb = twee ? H * 0.56 : H;
+  let ymin = Math.min(0, ...ys), ymax = Math.max(...ys); const pad = (ymax - ymin) * 0.12; ymin = ymin < 0 ? ymin - pad : 0; ymax += pad;
+  const b = plotVak(0, hb), A = assen(b, { xmax: f.tmax, ymin, ymax, xl: 't (s)', yl: f.yl });
+  const pts = []; for (let t = 0; t <= f.tmax + 1e-9; t += f.tmax / 300) pts.push([A.X(t), A.Y(f.f(t))]); lijn(pts, K.blauw, 2.5);
+  const t0 = S.t, y0 = f.f(t0), s = f.df(t0);
+  if (S.raak) { const span = f.tmax / 4; const p = [[A.X(t0 - span), A.Y(y0 - s * span)], [A.X(t0 + span), A.Y(y0 + s * span)]]; ctx.save(); ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip(); lijn(p, K.vak, 2.5); ctx.restore();
+    if (S.stippen) S.stippen.forEach(([x, y]) => bol(A.X(x), A.Y(y), 4.5, '#fff', K.vak)); }
+  bol(A.X(t0), A.Y(y0), 5, K.vak);
+  if (S.raak && !S.verberg) tekst(`steilheid = ${fmt(s, 3)}`, A.X(t0) + 10, A.Y(y0) - 10, { grootte: 13, kleur: K.vak, achter: true });
+  if (twee) {
+    const ds = []; for (let t = 0; t <= f.tmax; t += f.tmax / 300) ds.push(f.df(t));
+    let a = Math.min(0, ...ds), c = Math.max(0, ...ds); const pd = (c - a) * 0.15; a -= a < 0 ? pd : 0; c += pd;
+    const b2 = plotVak(hb, H - hb), A2 = assen(b2, { xmax: f.tmax, ymin: a, ymax: c, xl: 't (s)', yl: f.dl });
+    const p2 = []; for (let t = 0; t <= f.tmax + 1e-9; t += f.tmax / 300) p2.push([A2.X(t), A2.Y(f.df(t))]); lijn(p2, K.groen, 2.5);
+    bol(A2.X(t0), A2.Y(s), 5, K.vak);
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = K.soft; ctx.beginPath(); ctx.moveTo(A.X(t0), A.Y(y0)); ctx.lineTo(A2.X(t0), A2.Y(s)); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+/* ---------- 5. modellen ---------- */
+function modelIndex() { const n = S.res.pts.length; if (S.wacht) return 0; if (S.stil) return n - 1; return Math.min(n - 1, Math.floor(S.tijd / S.duur * (n - 1))); }
+function tekenModel() {
+  const Mo = S.M, r = S.res, i = modelIndex(), st = r.pts[i]; if (i < r.pts.length - 1) DIRTY = true;
+  if (Mo.id === 'planeet') return tekenPlaneet(i);
+  const ha = Math.min(H * 0.36, 160);
+  ctx.fillStyle = '#f5f7fb'; ctx.fillRect(0, 0, W, ha);
+  ({ auto: animAuto, kernen: animKernen, veer: animVeer, val: animVal, kabel: animKabel, zonneauto: animZon }[Mo.anim])(st, ha);
+  const v = S.var, ts = Mo.tSchaal || 1, serie = r.pts.map(p => [p.t / ts, p[v]]);
+  const vals = serie.map(p => p[1]).concat(S.meting && v === 'v' ? S.meting.map(p => p[1]) : []);
+  let ymin = Math.min(0, ...vals), ymax = Math.max(0, ...vals); const pad = (ymax - ymin) * 0.1 || 1; if (ymin < 0) ymin -= pad; ymax += pad;
+  const tmax = Math.max(r.pts.at(-1).t, S.meting ? S.meting.at(-1)[0] : 0) / ts;
+  const b = plotVak(ha + 4, H - ha - 4), A = assen(b, { xmax: tmax, ymin, ymax, xl: Mo.tLabel || 't (s)', yl: Mo.vars[v] });
+  if (!S.wacht) lijn(serie.map(([t, y]) => [A.X(t), A.Y(y)]), K.ink, 1, [2, 4]);
+  lijn(serie.slice(0, i + 1).map(([t, y]) => [A.X(t), A.Y(y)]), K.blauw, 2.6);
+  if (S.meting && v === 'v') S.meting.forEach(([t, y]) => { ctx.strokeStyle = K.vak; ctx.lineWidth = 2; const px = A.X(t), py = A.Y(y); ctx.beginPath(); ctx.moveTo(px - 4, py - 4); ctx.lineTo(px + 4, py + 4); ctx.moveTo(px - 4, py + 4); ctx.lineTo(px + 4, py - 4); ctx.stroke(); });
+  bol(A.X(serie[i][0]), A.Y(serie[i][1]), 4.5, K.blauw);
+  tekst(`t = ${fmt(st.t / ts, 3)} ${ts > 1 ? 'h' : 's'} · ${kaal(Mo.vars[v]).split(' ')[0]} = ${fmt(st[v], 3)}`, b.x + b.w, b.y + 10, { uitlijn: 'right', grootte: 12, achter: true });
+}
+function weg(ha) { ctx.fillStyle = '#c9ced8'; ctx.fillRect(0, ha - 24, W, 24); ctx.strokeStyle = '#fff'; ctx.setLineDash([16, 14]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, ha - 12); ctx.lineTo(W, ha - 12); ctx.stroke(); ctx.setLineDash([]); }
+function auto(x, y, kl = K.vak, zon = false) {
+  ctx.fillStyle = kl; rrect(x - 26, y - 16, 52, 12, 5); ctx.fill(); if (!zon) { rrect(x - 14, y - 26, 28, 12, 5); ctx.fill(); } else { ctx.fillStyle = '#1e3a8a'; ctx.fillRect(x - 24, y - 20, 48, 4); }
+  bol(x - 15, y - 3, 5, '#333'); bol(x + 15, y - 3, 5, '#333');
+}
+function animAuto(st, ha) {
+  weg(ha); const schaal = 40, xp = 30 + ((st.x * schaal) % (W - 60) + (W - 60)) % (W - 60);
+  auto(S.M.id === 'uitrijden' ? 30 + ((st.x * 0.6) % (W - 60)) : xp, ha - 18);
+  tekst(`v = ${fmt(st.v ?? S.p.v, 3)} m/s`, 12, 22, { grootte: 14 });
+  tekst(`x = ${fmt(st.x, 3)} m`, 12, 42, { grootte: 13, vet: false });
+}
+let VOLG = null;
+function animKernen(st, ha) {
+  const n = 200, cols = 25, rows = 8, gap = Math.min((W - 40) / cols, (ha - 30) / rows);
+  if (!VOLG) { VOLG = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = (i * 7919 + 13) % (i + 1); [VOLG[i], VOLG[j]] = [VOLG[j], VOLG[i]]; } }
+  const over = Math.round(n * st.N / 1e6), weg_ = new Set(VOLG.slice(0, n - over));
+  for (let k = 0; k < n; k++) { const c = k % cols, r = Math.floor(k / cols); bol(20 + c * gap + gap / 2, 24 + r * gap + gap / 2, gap * 0.32, weg_.has(k) ? '#e3e7ee' : '#ef8a4c', weg_.has(k) ? '#b9c1cf' : K.ink); }
+  tekst(`N = ${fmt(st.N, 3)} · 1 bolletje = 5000 kernen`, 12, 16, { grootte: 12, achter: true });
+}
+function animVeer(st, ha) {
+  const x0 = W * 0.5, sc = Math.min(40, (W * 0.4) / 3.2), y = ha * 0.55, xb = x0 + st.u * sc;
+  ctx.fillStyle = '#8b95a7'; ctx.fillRect(14, y - 30, 8, 60);
+  ctx.beginPath(); ctx.moveTo(22, y); const nZ = 14; for (let k = 1; k < nZ; k++) ctx.lineTo(22 + (xb - 22 - 20) * k / nZ, y + (k % 2 ? -10 : 10)); ctx.lineTo(xb - 20, y); ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = K.blauw; rrect(xb - 20, y - 18, 40, 36, 5); ctx.fill();
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = K.soft; ctx.beginPath(); ctx.moveTo(x0, y - 34); ctx.lineTo(x0, y + 34); ctx.stroke(); ctx.setLineDash([]);
+  tekst('evenwicht', x0, y + 48, { uitlijn: 'center', grootte: 11, kleur: K.soft });
+  if (Math.abs(st.F) > 1e-3) pijl(xb, y - 26, xb + Math.max(-60, Math.min(60, st.F * 60)), y - 26, K.vak, 'F', 2.5);
+}
+function animVal(st, ha) {
+  const h0 = S.p.h0, x = W * 0.28, top = 16, bod = ha - 10, y = bod - (st.h / h0) * (bod - top);
+  ctx.fillStyle = '#9bbf6a'; ctx.fillRect(0, bod, W, ha - bod);
+  bol(x, y, 9, K.blauw);
+  pijl(x + 16, y, x + 16, y + 26, K.vak, 'F<sub>z</sub>', 2.5);
+  const fw = st.Fw ?? 0; if (Math.abs(fw) > 0.02) pijl(x - 16, y, x - 16, y - Math.min(26, 26 * Math.abs(fw) / (S.p.m * 9.81)), K.groen, 'F<sub>w</sub>', 2.5);
+  tekst(`h = ${fmt(Math.max(0, st.h), 3)} m`, W * 0.52, 30, { grootte: 14 }); tekst(`v = ${fmt(st.v, 3)} m/s`, W * 0.52, 52, { grootte: 14 });
+  tekst(`v<sub>eind</sub> = √(mg/k) = ${fmt(Math.sqrt(S.p.m * 9.81 / S.p.kw), 3)} m/s`, W * 0.52, 74, { grootte: 12, vet: false });
+}
+function animKabel(st, ha) {
+  const L = S.p.L, rand = W * 0.55, y0 = 40, sc = Math.min((W * 0.5) / L, (ha - y0 - 6) / L);
+  ctx.fillStyle = '#b9a58a'; ctx.fillRect(0, y0, rand, ha - y0);
+  const over = Math.min(st.x, L), opRand = L - over, val = Math.max(0, st.x - L);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, ha); ctx.clip();
+  ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+  if (opRand > 0) { ctx.moveTo(rand - opRand * sc, y0 - 3); ctx.lineTo(rand, y0 - 3); ctx.lineTo(rand + 4, y0 + 2); } else ctx.moveTo(rand + 4, y0 + 2 + val * sc);
+  ctx.lineTo(rand + 4, y0 + 2 + (over + val) * sc); ctx.stroke(); ctx.restore();
+  tekst(`over de rand: ${fmt(over, 3)} van ${fmt(L, 2)} m`, 12, 22, { grootte: 13 });
+  tekst(`a = ${fmt(st.a, 3)} m/s²`, W - 12, 22, { grootte: 13, uitlijn: 'right' });
+}
+function animZon(st, ha) {
+  const f = Math.min(1, st.t / 50400), sx = 30 + f * (W - 60), sy = ha - 30 - Math.sin(f * Math.PI) * (ha - 60);
+  const lucht = ctx.createLinearGradient(0, 0, 0, ha); lucht.addColorStop(0, '#cfe4ff'); lucht.addColorStop(1, '#fff2d9'); ctx.fillStyle = lucht; ctx.fillRect(0, 0, W, ha);
+  bol(sx, sy, 13, '#ffd34d', '#e0a800');
+  weg(ha); auto(30 + ((st.x * 0.004) % (W - 60)), ha - 18, K.vak, true);
+  tekst(`P = ${fmt(Math.max(0, st.P), 3)} W · v = ${fmt(st.v, 3)} m/s (${fmt(st.v * 3.6, 3)} km/h)`, 12, 20, { grootte: 13, achter: true });
+  tekst(`afgelegd: ${fmt(st.x / 1000, 3)} km`, 12, 40, { grootte: 12, vet: false, achter: true });
+}
+function tekenPlaneet(i) {
+  const pts = S.res.pts, R = 32, b = { x: 20, y: 20, w: W - 40, h: H - 40 }, s = Math.min(b.w, b.h) / (2 * R), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  const X = x => cx + x * s, Y = y => cy - y * s;
+  ctx.fillStyle = '#0d1628'; ctx.fillRect(0, 0, W, H);
+  lijn(pts.slice(0, i + 1).map(p => [X(p.x), Y(p.y)]), 'rgba(255,170,110,.9)', 1.8);
+  bol(cx, cy, 10, '#ffd34d', '#e0a800'); bol(X(pts[i].x), Y(pts[i].y), 5, '#8cbcff', '#fff');
+  bol(X(0), Y(10), 3, '#fff', '#fff');
+  tekst(`macht = ${fmt(S.p.macht, 3)}`, 14, 24, { grootte: 14, kleur: '#eef2f8' });
+  tekst(S.p.macht === -2 ? 'gesloten ellips' : 'de ellips draait door: geen gesloten baan', 14, 44, { grootte: 12, kleur: '#b4bfd2', vet: false });
+}
+
+/* ---------- 4. behoudswetten ---------- */
+function tekenBiljart() {
+  const m1 = 1, m2 = S.m2 ?? 1, v0 = S.v0 ?? 3, ha = H * 0.34;
+  ctx.fillStyle = '#1f7a4d'; ctx.fillRect(0, 0, W, ha); ctx.strokeStyle = '#7a4a1f'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, W - 8, ha - 8);
+  const r = 11, xc = W * 0.55, y = ha / 2, f = Math.min(1, S.tijd / S.duur); if (f < 1 && !S.stil) DIRTY = true;
+  const heeft = S.v1 != null, sc = (W * 0.3) / v0;
+  let x1, x2, y1 = y, y2 = y;
+  if (f < 0.4 || !heeft) { const g_ = heeft ? f / 0.4 : Math.min(1, f / 0.4); x1 = xc - 2 * r - (1 - g_) * v0 * sc; x2 = xc; }
+  else { const g_ = (f - 0.4) / 0.6; if (S.schamp) { const t1 = Math.acos(Math.min(1, S.v1 / v0)), t2 = Math.PI / 2 - t1; x1 = xc - 2 * r + Math.cos(t1) * S.v1 * sc * g_; y1 = y - Math.sin(t1) * S.v1 * sc * g_ * 0.6; x2 = xc + Math.cos(t2) * S.v2 * sc * g_; y2 = y + Math.sin(t2) * S.v2 * sc * g_ * 0.6; } else { x1 = xc - 2 * r + S.v1 * sc * g_; x2 = xc + S.v2 * sc * g_; } }
+  bol(x1, y1, r, '#fff'); bol(x2, y2, r * Math.cbrt(m2), '#f5c542');
+  tekst(`m₂/m₁ = ${fmt(m2, 2)}`, 14, 22, { kleur: '#fff', grootte: 13 });
+  // (v1,v2)-vlak
+  const top = ha + 6, b = { x: W / 2 - Math.min(W * 0.4, (H - top - 50) / 2), y: top + 20, w: 0, h: 0 }; b.w = b.h = Math.min(W * 0.8, H - top - 62); b.x = W / 2 - b.w / 2;
+  const lim = v0 * Math.max(1.25, 2 / (1 + m2) * 1.15, Math.sqrt(1 / m2) * 1.1), A = assen(b, { xmin: -lim, xmax: lim, ymin: -lim, ymax: lim, xl: 'v₁ na (m/s)', yl: 'v₂ na (m/s)' });
+  if (S.toonE) { const pts = []; for (let a = 0; a <= 2 * Math.PI + 0.01; a += 0.02) pts.push([A.X(v0 * Math.cos(a)), A.Y(v0 * Math.sqrt(m1 / m2) * Math.sin(a))]); lijn(pts, K.vak, 2.5); }
+  if (S.toonP) { const p = []; for (let x = -lim; x <= lim; x += lim / 50) p.push([A.X(x), A.Y((m1 * v0 - m1 * x) / m2)]); ctx.save(); ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip(); lijn(p, K.blauw, 2.5); ctx.restore(); }
+  if (S.toonE && S.toonP) { const o = M.botsing(m1, m2, v0); [o.mis, o.raak].forEach(([a, c], k) => { bol(A.X(a), A.Y(c), 6, '#fff', k ? K.groen : K.soft); tekst(k ? 'botsing' : 'geen botsing', A.X(a) + 9, A.Y(c) - 8, { grootte: 12, kleur: k ? K.groen : K.soft, achter: true }); }); }
+  if (heeft) { bol(A.X(S.v1), A.Y(S.v2), 6, K.ink); }
+}
+function tekenSysteem() {
+  const w_ = S.w, n = w_.uit.length, dur = 4, f = S.stil ? 1 : Math.min(1, S.tijd / dur); if (f < 1) DIRTY = true;
+  const i = Math.min(n - 1, Math.floor(f * (n - 1))), p = w_.uit[i], hmax = Math.max(...w_.uit.map(q => q.h)), d = S.delen;
+  const xb = W * 0.18, bod = H - 40, top = 40, y = bod - (p.h / hmax) * (bod - top - 20);
+  ctx.fillStyle = '#9bbf6a'; ctx.fillRect(0, bod, W * 0.36, H - bod);
+  bol(xb, y - 10, 10, '#f97316');
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = K.soft; ctx.lineWidth = 1.5; rrect(8, 14, W * 0.36 - 16, H - 22, 10); if (d.ez) ctx.stroke(); ctx.setLineDash([]);
+  tekst(d.ez ? 'systeem: bal + aarde' + (d.q ? ' + lucht' : '') : 'systeem: alleen de bal', 14, 30, { grootte: 12, achter: true });
+  // balken
+  const bx = W * 0.45, bw = W * 0.5, bh = 34, E0 = w_.E0, sc = bw / E0;
+  const rij = (yy, label, waarde, kl, aan) => { tekst(label, bx, yy - 6, { grootte: 13, kleur: aan ? K.ink : K.grijs }); ctx.fillStyle = aan ? kl : '#e6e9ef'; ctx.fillRect(bx, yy, Math.max(1, waarde * sc), bh * 0.6); tekst(`${fmt(waarde, 3)} J`, bx + bw, yy + 14, { uitlijn: 'right', grootte: 12, kleur: aan ? K.ink : K.grijs }); };
+  const y0 = 50; rij(y0, 'E<sub>k</sub>', p.Ek, K.groen, d.ek); rij(y0 + 52, 'E<sub>z</sub>', p.Ez, K.blauw, d.ez); rij(y0 + 104, 'warmte Q', p.Q, K.rood, d.q);
+  const tot = (d.ek ? p.Ek : 0) + (d.ez ? p.Ez : 0) + (d.q ? p.Q : 0), yt = y0 + 170;
+  tekst('totaal in het systeem', bx, yt - 6, { grootte: 13 });
+  let x = bx; [[d.ek, p.Ek, K.groen], [d.ez, p.Ez, K.blauw], [d.q, p.Q, K.rood]].forEach(([aan, v, kl]) => { if (!aan) return; ctx.fillStyle = kl; ctx.fillRect(x, yt, v * sc, bh * 0.6); x += v * sc; });
+  ctx.strokeStyle = K.ink; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(bx + E0 * sc, yt - 6); ctx.lineTo(bx + E0 * sc, yt + bh); ctx.stroke(); ctx.setLineDash([]);
+  tekst(`${fmt(tot, 3)} J ${Math.abs(tot - E0) / E0 < 0.01 ? '= constant' : '≠ begin (' + fmt(E0, 3) + ' J)'}`, bx + bw, yt + bh + 16, { uitlijn: 'right', grootte: 13, kleur: Math.abs(tot - E0) / E0 < 0.01 ? K.groen : K.rood });
+}
+function tekenKring() {
+  const { U, R1, R2, R3 } = S, k = M.kring(U, R1, R2, R3), x1 = W * 0.14, x2 = W * 0.86, y1 = H * 0.2, y2 = H * 0.78, xm = W * 0.5, xp = W * 0.7, xq = W * 0.86;
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(x1, y2); ctx.lineTo(x1, y1); ctx.lineTo(xp - 40, y1); ctx.moveTo(xp - 40, y1); ctx.lineTo(xq, y1); ctx.lineTo(xq, y2); ctx.lineTo(x1, y2); ctx.moveTo(xp, y1); ctx.lineTo(xp, y2); ctx.stroke();
+  const weerstand = (x, y, hor, label) => { ctx.fillStyle = '#fff'; if (hor) { ctx.fillRect(x - 30, y - 10, 60, 20); ctx.strokeRect(x - 30, y - 10, 60, 20); } else { ctx.fillRect(x - 10, y - 30, 20, 60); ctx.strokeRect(x - 10, y - 30, 20, 60); } tekst(label, hor ? x : x + 16, hor ? y - 16 : y + 4, { uitlijn: hor ? 'center' : 'left', grootte: 13 }); };
+  ctx.fillStyle = '#fff'; ctx.fillRect(x1 - 14, (y1 + y2) / 2 - 8, 28, 16); ctx.beginPath(); ctx.moveTo(x1 - 14, (y1 + y2) / 2 - 6); ctx.lineTo(x1 + 14, (y1 + y2) / 2 - 6); ctx.moveTo(x1 - 7, (y1 + y2) / 2 + 6); ctx.lineTo(x1 + 7, (y1 + y2) / 2 + 6); ctx.lineWidth = 3; ctx.stroke(); ctx.lineWidth = 2.2;
+  tekst(`${U} V`, x1 - 18, (y1 + y2) / 2 + 4, { uitlijn: 'right', grootte: 13 });
+  weerstand(xm - 40, y1, true, `R₁ = ${R1} Ω`); weerstand(xp, (y1 + y2) / 2, false, `R₂ = ${R2} Ω`); weerstand(xq, (y1 + y2) / 2, false, `R₃ = ${R3} Ω`);
+  const v = x => S.verberg ? '?' : fmt(x, 3);
+  tekst(`I₁ = ${fmt(k.I, 3)} A · U₁ = ${v(k.U1)} V`, xm - 40, y1 + 30, { uitlijn: 'center', grootte: 12, kleur: K.blauw, achter: true });
+  tekst(`I₂ = ${fmt(k.I2, 3)} A`, xp - 14, (y1 + y2) / 2 + 50, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
+  tekst(`I₃ = ${v(k.I3)} A`, xq - 14, (y1 + y2) / 2 + 70, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
+  // ladingen die stromen: snelheid ∝ I
+  const omtrek = [[x1, y2], [x1, y1], [xp, y1]], spd = 120 * k.I / Math.max(k.I, 0.2);
+  const pos = (pad, s) => { let L = 0; for (let j = 1; j < pad.length; j++) L += Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); s = ((s % L) + L) % L; for (let j = 1; j < pad.length; j++) { const l = Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); if (s <= l) return [pad[j - 1][0] + (pad[j][0] - pad[j - 1][0]) * s / l, pad[j - 1][1] + (pad[j][1] - pad[j - 1][1]) * s / l]; s -= l; } return pad.at(-1); };
+  const t = S.tijd;
+  for (let j = 0; j < 10; j++) { const [a, c] = pos(omtrek, t * spd + j * 40); bol(a, c, 3, K.blauw, K.blauw); }
+  [[xp, k.I2], [xq, k.I3]].forEach(([x, I]) => { for (let j = 0; j < 4; j++) { const s = ((t * 120 * I / Math.max(k.I, 0.2) + j * 40) % (y2 - y1)); bol(x, y1 + s, 3, K.blauw, K.blauw); } });
+  tekst('knooppunt: I₁ = I₂ + I₃ · kring: U = U₁ + U₂', W / 2, H - 14, { uitlijn: 'center', grootte: 12, kleur: K.soft });
+}
+
+/* ---------- 6. modellen en hun grenzen ---------- */
+const CYC_KORT = ['Probleem', 'Begrijpen', 'Vereenvoudigen', 'Mathematiseren', 'Oplossen', 'Evalueren', 'Reflecteren'];
+function tekenCyclus() {
+  const cx = W / 2, cy = H / 2 + 4, R = Math.min(W, H) * 0.36;
+  ctx.strokeStyle = K.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  const pos = k => { const a = -Math.PI / 2 + k * 2 * Math.PI / 7; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+  for (let k = 0; k < 7; k++) { const [a1] = [-Math.PI / 2 + (k + 0.5) * 2 * Math.PI / 7]; pijl(cx + R * Math.cos(a1 - 0.08), cy + R * Math.sin(a1 - 0.08), cx + R * Math.cos(a1 + 0.08), cy + R * Math.sin(a1 + 0.08), K.soft, '', 2); }
+  for (let k = 0; k < 7; k++) { const [x, y] = pos(k), aan = k === S.stap; bol(x, y, aan ? 18 : 14, aan ? K.vak : '#fff', aan ? K.vak : K.ink); tekst(String(k + 1), x, y + 5, { uitlijn: 'center', grootte: 13, kleur: aan ? '#fff' : K.ink });
+    const l = CYC_KORT[k], rechts = x >= cx; tekst(l, x + (rechts ? 24 : -24), y + 5, { uitlijn: Math.abs(x - cx) < 5 ? 'center' : rechts ? 'left' : 'right', grootte: 12, kleur: aan ? K.vak : K.ink, achter: true }); }
+  // midden: blad dat dwarrelt
+  const t = S.tijd || 0, by = cy - 30 + ((t * 18) % 60), bx = cx + Math.sin(t * 2) * 14;
+  ctx.save(); ctx.translate(bx, by); ctx.rotate(Math.sin(t * 2) * 0.4); ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(0, 0, 16, 8, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+}
+function tekenBandgap() {
+  const x = S.x ?? 0.5, z = M.zonnecel(x), b = plotVak(0, H * 0.82), A = assen(b, { xmax: 1, ymax: 1.1, xl: 'E<sub>foton</sub>/E<sub>max</sub>', yl: 'energie per foton-interval' });
+  const vul = (pts, kl) => { ctx.beginPath(); pts.forEach(([a, c], i) => i ? ctx.lineTo(A.X(a), A.Y(c)) : ctx.moveTo(A.X(a), A.Y(c))); ctx.closePath(); ctx.fillStyle = kl; ctx.fill(); };
+  vul([[0, 0], [x, x], [x, 0]], '#cdd5e1'); vul([[x, 0], [x, x], [1, x], [1, 0]], 'rgba(15,118,110,.75)'); vul([[x, x], [1, 1], [1, x]], '#f4a27a');
+  lijn([[A.X(0), A.Y(0)], [A.X(1), A.Y(1)]], K.ink, 2);
+  ctx.setLineDash([5, 4]); lijn([[A.X(x), A.Y(0)], [A.X(x), A.Y(1.05)]], K.vak, 2); ctx.setLineDash([]);
+  tekst('E<sub>gap</sub>', A.X(x), A.Y(1.06) - 4, { uitlijn: 'center', grootte: 13, kleur: K.vak });
+  const toon = S.toon !== false;
+  const yt = H * 0.86 + 6;
+  tekst(toon ? `elektrisch ${fmt(z.elek * 100, 2)} % · warmte ${fmt(z.warmte * 100, 2)} % · niet geabsorbeerd ${fmt(z.nietGeabs * 100, 2)} %` : 'elektrisch ? % · warmte ? % · niet geabsorbeerd ? %', W / 2, yt + 10, { uitlijn: 'center', grootte: 13 });
+}
+function tekenAtoom() {
+  const a = M.ATOMEN[S.i], cx = W / 2, cy = H * 0.44, R = Math.min(W, H) * 0.3, t = S.tijd || 0;
+  if (a.beeld === 'deeltjes') { for (let k = 0; k < 9; k++) bol(cx + (k % 3 - 1) * R * 0.5, cy + (Math.floor(k / 3) - 1) * R * 0.5, R * 0.18, '#c9ced8'); }
+  else if (a.beeld === 'bol') { const g_ = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R * 0.7); g_.addColorStop(0, '#e8ecf3'); g_.addColorStop(1, '#8b95a7'); ctx.beginPath(); ctx.arc(cx, cy, R * 0.7, 0, 7); ctx.fillStyle = g_; ctx.fill(); ctx.strokeStyle = K.ink; ctx.stroke(); }
+  else if (a.beeld === 'krentenbol') { bol(cx, cy, R * 0.8, 'rgba(244,163,163,.6)'); for (let k = 0; k < 10; k++) { const an = k * 2.4, rr = R * 0.6 * Math.sqrt((k + 0.5) / 10); bol(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 6, '#1d4fd8'); tekst('−', cx + Math.cos(an) * rr, cy + Math.sin(an) * rr + 4, { uitlijn: 'center', grootte: 10, kleur: '#fff' }); } tekst('+', cx + R * 0.55, cy - R * 0.55, { grootte: 18, kleur: K.rood }); }
+  else if (a.beeld === 'kern' || a.beeld === 'schillen' || a.beeld === 'neutron') {
+    const n = a.beeld === 'neutron' ? 7 : 1; for (let k = 0; k < n; k++) bol(cx + (k ? Math.cos(k) * 6 : 0), cy + (k ? Math.sin(k * 2) * 6 : 0), a.beeld === 'neutron' ? 5 : 6, k % 2 ? '#9aa5b8' : '#ef6a6a');
+    for (let s = 1; s <= 3; s++) { const rr = a.beeld === 'kern' ? R * (0.3 + 0.22 * s) : R * 0.25 * s * s / 2.2 + R * 0.12; ctx.beginPath(); if (a.beeld === 'kern') ctx.ellipse(cx, cy, rr, rr * 0.45, s * 0.9, 0, 7); else ctx.arc(cx, cy, rr, 0, 7); ctx.strokeStyle = K.line; ctx.lineWidth = 1.4; ctx.stroke();
+      const an = t * (2.2 / s) + s; const ex = a.beeld === 'kern' ? cx + Math.cos(an) * rr * Math.cos(s * 0.9) - Math.sin(an) * rr * 0.45 * Math.sin(s * 0.9) : cx + Math.cos(an) * rr, ey = a.beeld === 'kern' ? cy + Math.cos(an) * rr * Math.sin(s * 0.9) + Math.sin(an) * rr * 0.45 * Math.cos(s * 0.9) : cy + Math.sin(an) * rr; bol(ex, ey, 5, K.blauw); }
+    if (a.beeld === 'schillen') { const sx = W * 0.12, sw = W * 0.76, sy = H * 0.8; const grd = ctx.createLinearGradient(sx, 0, sx + sw, 0); ['#7b2cbf', '#3a0ca3', '#4361ee', '#4cc9f0', '#2dc653', '#ffd60a', '#f77f00', '#d00000'].forEach((c, k, l) => grd.addColorStop(k / (l.length - 1), c)); ctx.fillStyle = '#111'; ctx.fillRect(sx, sy, sw, 16);
+      [656, 486, 434, 410].forEach(l => { const px = sx + (700 - l) / 320 * sw; ctx.fillStyle = l > 600 ? '#ff4d4d' : l > 470 ? '#2ec4ff' : '#7b5cff'; ctx.fillRect(px, sy, 3, 16); }); tekst('lijnenspectrum van waterstof', W / 2, sy + 32, { uitlijn: 'center', grootte: 12, kleur: K.soft }); }
+  } else if (a.beeld === 'wolk') { let z_ = 7; const rnd = () => (z_ = (z_ * 1664525 + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 900; k++) { const rr = -Math.log(1 - rnd() * 0.999) * R * 0.22, an = rnd() * 7; ctx.fillStyle = 'rgba(29,79,216,.28)'; ctx.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 2, 2); } bol(cx, cy, 4, '#ef6a6a'); }
+  // tijdlijn
+  const ty = H - 26, x0 = 30, x1 = W - 30; lijn([[x0, ty], [x1, ty]], K.line, 3);
+  M.ATOMEN.forEach((q, k) => { const x = x0 + (x1 - x0) * k / (M.ATOMEN.length - 1); bol(x, ty, k === S.i ? 7 : 4, k === S.i ? K.vak : '#fff', k === S.i ? K.vak : K.ink); });
+  tekst(`${a.n} (${a.j})`, W / 2, 26, { uitlijn: 'center', grootte: 16, kleur: K.vak });
+}
+function tekenDeeltjes() {
+  const N = S.N, cx = W / 2, cy = H / 2 - 10, R = Math.min(W, H) * 0.34, t = S.tijd || 0, p = [];
+  for (let k = 0; k < N; k++) { const a = k * 2 * Math.PI / N + t * 0.15; p.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.85]); }
+  ctx.strokeStyle = 'rgba(194,65,12,.22)'; ctx.lineWidth = 1; for (let a = 0; a < N; a++) for (let c = a + 1; c < N; c++) { ctx.beginPath(); ctx.moveTo(...p[a]); ctx.lineTo(...p[c]); ctx.stroke(); }
+  p.forEach(q => bol(q[0], q[1], 6, '#ffd34d', K.ink));
+  tekst(`${N} sterren → ${N}·${N - 1} = ${M.rekenstappen(N)} krachten per tijdstap`, W / 2, H - 16, { uitlijn: 'center', grootte: 14 });
+}
+
+/* ---------- het model als tekst (Coach of Excel) ---------- */
+function modelHtml(id, taal, p, leeg = null) {
+  const Mo = M.modelVan(id), a = Mo.afgeleid ? Mo.afgeleid(p) : { dt: Mo.dt };
+  if (taal === 'coach') return `<div class="model" aria-label="Coach-model"><div><div class="mh">Modelregels</div>${Mo.coach.map(r => `<code class="${r[0] === leeg ? 'gat' : ''}">${r[0] === leeg ? '(?)' : esc(r[1])}</code>`).join('')}</div><div><div class="mh">Startwaarden</div>${Mo.startC(p, a).map(r => `<code>${esc(r)}</code>`).join('')}</div></div>`;
+  const x = Mo.excel;
+  return `<div class="model excel" aria-label="Excel-model"><div><div class="mh">Excel</div><p class="xlkop">Kolommen: ${x.kol}. Constanten: ${x.cons(p, a)}. Rij 2: ${x.rij2(p)}. De formules in rij 2 en 3 kopieer je omlaag.${x.noot ? ' ' + x.noot : ''}</p>${x.regels.map(r => `<code class="${r[0] === leeg ? 'gat' : ''}">${r[0] === leeg ? r[1].split(':')[0] + ': (?)' : esc(r[1])}</code>`).join('')}</div></div>`;
+}
+const taalKnop = id => `<span class="seg" role="group" aria-label="Modelleeromgeving" id="${id}"><button type="button" data-taal="coach" aria-pressed="${INST.taal === 'coach'}">Coach</button><button type="button" data-taal="excel" aria-pressed="${INST.taal === 'excel'}">Excel</button></span>`;
+function bindTaal(id, opnieuw) { document.querySelectorAll(`#${id} [data-taal]`).forEach(b => b.onclick = () => { zetTaal(b.dataset.taal); opnieuw(); }); }
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB = 'vrij';
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
+document.querySelector('nav.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const tabs = [...document.querySelectorAll('nav.tabs button')], i = tabs.findIndex(t => t.dataset.tab === TAB), j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; kiesTab(tabs[j].dataset.tab); tabs[j].focus(); });
+function kiesTab(t) { stopSpelen(); VD++; if (Q) Q.speelt = false; TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); if (t === 'vrij') startVrij(); if (t === 'uitleg') gaWalk(WI, true); if (t === 'oefen' && !Q) oefenBeeld(); render(); }
+function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q); $('#score').hidden = !(TAB === 'oefen' && R && !R.klaar); ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB](); }
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+let PROG = lees('voortgang', {}), R = null, Q = null;
+function oefenBeeld() { toonScene({ type: 'model', id: 'zonneauto' }, ['Natuurwetten en modellen', 'Kies een onderdeel. Hier zie je straks het beeld bij elke vraag.']); }
+function renderOefen() {
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  const next = M.LEVELS.find(l => !PROG[l.id]?.mastered) || M.LEVELS.at(-1);
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>
+      <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Getallen mag je typen als 1,24e-3 of 1,24·10^-3. Een afwijking tot 3 % door afronden telt als goed.</p></div></details></div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${M.LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <div class="taalrij"><span>Computermodellen in:</span>${taalKnop('taalO')}<code class="taalvb">${esc(INST.taal === 'coach' ? 'v := v + a*dt' : 'C3: =C2+E2*$G$4')}</code></div>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  bindTaal('taalO', renderOefen);
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+}
+function startRonde(id) { $('#score').textContent = ''; R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
+function nieuweVraag() {
+  VD++;
+  Q = M.maakVraag(R.level, R.i, INST.taal, R.gebruikt || (R.gebruikt = []));
+  R.gebruikt.push(Q.gen);
+  Q.vis = R.support === 'none' ? Q.steps.filter(s => s.kern) : Q.steps.slice();
+  Q.stap = 0; Q.fout = false; Q.pogingen = 0; Q.klaar = false;
+  toonScene({ ...Q.scene, stil: Q.scene.stil ?? false }, [Q.tag, 'Het beeld verandert als je de vraag hebt beantwoord.']);
+  render(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hintHtml(t) { if (!t || R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`; return `<p class="hand">${t}</p>`; }
+const LU_OPEN = {};
+function legUitBlok(titel, regels, id, intro = '') {
+  if (!regels || !regels.length) return '';
+  return `<details class="uitklap legUit" id="${id}" ${LU_OPEN[id] ? 'open' : ''}><summary class="btn sec">${titel}</summary><div class="lucontent">${intro ? `<p>${intro}</p>` : ''}<ul>${regels.map(r => `<li>${r}</li>`).join('')}</ul></div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.classList?.contains('legUit')) LU_OPEN[e.target.id] = e.target.open; }, true);
+function stapHtml(s, i) {
+  const af = i < Q.stap, actief = i === Q.stap;
+  let body = '';
+  if (s.t === 'choice') body = `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''}" data-k="${k}" ${!actief ? 'disabled' : ''}>${s.isModel ? `<code>${esc(o)}</code>` : o}</button>`).join('')}</div>`;
+  else body = `<form class="inrow" data-form="${i}"><label class="small" for="in${i}" style="width:100%">${s.label} … ${s.eenheid}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${!actief ? 'disabled' : ''} value="${af && s.gegeven ? esc(s.gegeven) : ''}"><button class="btn" ${!actief ? 'disabled' : ''}>Controleer</button></form>`;
+  return `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${s.titel}</span></h3>${actief ? hintHtml(s.hint) : ''}${body}
+    <div class="fb" id="fb${i}" aria-live="polite"></div>${af && s.uitw ? `<p class="uitw">${s.isModel ? esc(s.uitw) : s.uitw}</p>` : ''}${actief && s.t === 'num' && Q.pogingen >= 2 ? `<button type="button" class="link" id="toon">Toon de uitwerking (telt als fout)</button>` : ''}</section>`;
+}
+function renderVraag() {
+  const L = M.LEVELS.find(l => l.id === R.level);
+  if (Q.taal !== INST.taal && (Q.code || Q.gen === 'e6Voorwaarde')) M.wisselTaal(Q, INST.taal);
+  const code = Q.code ? `<div class="taalrij"><span>Model in:</span>${taalKnop('taalQ')}</div>${modelHtml(Q.code.model, INST.taal, Q.code.p, Q.code.leeg)}` : Q.gen === 'e6Voorwaarde' ? `<div class="taalrij"><span>Model in:</span>${taalKnop('taalQ')}</div>` : '';
+  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
+    ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
+    ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { VD++; R = null; Q = null; oefenBeeld(); render(); };
+  bindTaal('taalQ', renderVraag);
+  $('#voordoen')?.addEventListener('click', voordoen);
+  $('#overslaan')?.addEventListener('click', () => { Q.direct = true; });
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const s = Q.vis[Q.stap]; if (!s || Q.klaar || Q.speelt) return;
+  const fb = $('#fb' + Q.stap);
+  if (s.t === 'choice') $('#left').querySelectorAll(`.step:last-of-type .choice`).forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (k === s.goed) { b.classList.add('ok'); volgendeStap(); }
+    else { b.classList.add('no'); b.disabled = true; Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout?.[k] || 'Lees de hint en probeer het nog eens.'}`; }
+  });
+  else {
+    const f = $(`[data-form="${Q.stap}"]`), inp = f.querySelector('input'); inp.focus({ preventScroll: true });
+    f.onsubmit = e => { e.preventDefault(); const r = M.controleer(s, inp.value);
+      if (r.ok) { s.gegeven = inp.value; volgendeStap(); return; }
+      if (r.leeg) { fb.className = 'fb hint'; fb.textContent = r.melding; return; }
+      Q.fout = true; Q.pogingen++; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${r.melding}`;
+      if (Q.pogingen === 2) { renderVraag(); const f2 = $('#fb' + Q.stap); f2.className = 'fb bad'; f2.innerHTML = `<b>Niet goed.</b> ${r.melding}`; }
+    };
+    $('#toon')?.addEventListener('click', () => { s.gegeven = fmt(s.ans, 3); Q.fout = true; volgendeStap(); });
+  }
+}
+let VD = 0;
+function voordoen() {
+  const gen = ++VD; Q.voorgedaan = true; Q.fout = true; Q.speelt = true; renderVraag();
+  const wacht = ms => new Promise(r => setTimeout(r, RM || Q?.direct ? 0 : ms));
+  (async () => {
+    while (Q && gen === VD && Q.stap < Q.vis.length) {
+      const s = Q.vis[Q.stap], i = Q.stap, fb = $('#fb' + i);
+      document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+      if (fb) { fb.className = 'fb info'; fb.innerHTML = `<b>Zo doe je het.</b> ${s.hint || ''}`; }
+      await wacht(1800); if (gen !== VD || !Q) return;
+      if (s.t === 'choice') $(`.step:last-of-type .choice[data-k="${s.goed}"]`)?.classList.add('ok');
+      else { const t = fmt(s.ans, 3), inp = $('#in' + i); if (inp) inp.value = t; s.gegeven = t; }
+      await wacht(1200); if (gen !== VD || !Q) return;
+      volgendeStap(true);
+    }
+  })();
+}
+function volgendeStap() {
+  Q.stap++; Q.pogingen = 0;
+  if (Q.stap < Q.vis.length) { renderVraag(); document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); return; }
+  Q.klaar = true; Q.speelt = false; const schoon = !Q.fout; R.res.push({ ok: schoon, t: (Q.voorgedaan ? 'voorgedaan: ' : '') + kaal(Q.res) }); schoon ? R.goed++ : R.fout++;
+  const melding = adapt(schoon);
+  toonScene({ ...Q.naScene, stil: false }, ['Zo ziet het eruit', kaal(Q.res)]);
+  renderVraag();
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : Q.voorgedaan ? 'Voorgedaan.' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : Q.voorgedaan ? 'Lees de uitwerking bij elke stap. Probeer de volgende vraag zelf.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus({ preventScroll: true });
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function adapt(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nog">Nog een ronde</button></div></section>`;
+  $('#terug').onclick = () => { R = null; oefenBeeld(); render(); };
+  $('#nog').onclick = () => startRonde(R.level);
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const SIT = [
+  { g: '1. Schaalwetten', n: 'Drie belangrijke verbanden', soort: 'drie' },
+  ...M.SCHAAL.map(o => ({ g: '1. Schaalwetten', n: o.n, soort: 'schaal', obj: o.id })),
+  ...M.DATA.map(d => ({ g: '2. Verband zoeken', n: d.n, soort: 'verband', data: d.id })),
+  ...M.FUNS.map(f => ({ g: '3. Raaklijn en afgeleide', n: f.n, soort: 'raak', fun: f.id })),
+  { g: '4. Behoudswetten', n: 'Biljart: welke uitkomsten kunnen?', soort: 'biljart' },
+  { g: '4. Behoudswetten', n: 'Systeem kiezen: bal recht omhoog', soort: 'systeem' },
+  { g: '4. Behoudswetten', n: 'Stroomkring: behoud van lading en energie', soort: 'kring' },
+  ...M.MODELLEN.map(m => ({ g: '5. Modelbouwer', n: m.n, soort: 'model', id: m.id })),
+  { g: '6. Modellen en hun grenzen', n: 'Modelleercyclus: het vallende blad', soort: 'cyclus' },
+  { g: '6. Modellen en hun grenzen', n: 'Zonnecel: de beste energiekloof', soort: 'bandgap' },
+  { g: '6. Modellen en hun grenzen', n: 'Atoommodellen door de tijd', soort: 'atoom' },
+  { g: '6. Modellen en hun grenzen', n: 'Veel deeltjes: rekentijd', soort: 'deeltjes' }
+];
+const LU_SOORT = {
+  drie: ['Recht evenredig: de grafiek is een rechte lijn door de oorsprong.', 'Omgekeerd evenredig: x twee keer zo groot, y twee keer zo klein (hyperbool).', 'Kwadratenwet: x twee keer zo groot, y vier keer zo klein. Die daalt sneller.'],
+  schaal: ['Bij vergroten met factor k: lengtes ×k, oppervlakken ×k², volumes en massa ×k³.', 'Bij een verhouding trek je de machten af.', 'De onderste balk is de uitkomst van de schaalwet.'],
+  verband: ['Alleen een rechte lijn door de oorsprong kun je met het oog controleren.', 'Kies de assen zo dat de formule de vorm y = rc·x krijgt.', 'Uit de richtingscoëfficiënt reken je een grootheid uit, zoals g of f.'],
+  raak: ['De raaklijn raakt de grafiek in één punt. Haar steilheid is de snelheid (of de verandering per seconde) op dat moment.', 'Met de knop Afgeleide zie je de afgeleide functie: haar waarde is steeds de steilheid van de raaklijn.', 'Waar de grafiek een top heeft, is de raaklijn horizontaal en de afgeleide nul.'],
+  biljart: ['Elk punt in het vlak is een denkbare uitkomst: v₁ en v₂ na de botsing.', 'Energiebehoud laat alleen de punten op de oranje ellips over (bij gelijke massa’s een cirkel).', 'Impulsbehoud laat alleen de punten op de blauwe lijn over. Waar ze snijden: de echte uitkomst (of ‘geen botsing’).'],
+  systeem: ['Kies welke energiesoorten in je systeem zitten.', 'Alleen als alle energiesoorten meedoen (ook de warmte), blijft het totaal gelijk.'],
+  kring: ['De blauwe bolletjes zijn ladingen. Ze raken niet op: bij een knooppunt splitst de stroom.', 'Elke lading krijgt in de bron energie en geeft die af in de weerstanden: U = U₁ + U₂.'],
+  model: ['De modelbouwer rekent precies de regels door die je ziet.', 'Verander een waarde en kijk wat er met de grafiek gebeurt.', 'Wissel tussen Coach en Excel: het is hetzelfde model.'],
+  cyclus: ['Een model maak je in een kringloop: probleem, vereenvoudigen, vergelijkingen, oplossen, beoordelen.', 'Klopt een nieuwe waarneming niet, dan pas je het model aan.'],
+  bandgap: ['Fotonen onder E<sub>gap</sub> gaan erdoor (grijs).', 'Elk geabsorbeerd foton levert E<sub>gap</sub> aan elektrische energie (groen). De rest wordt warmte (oranje).', 'Zoek de gap met het meeste groen.'],
+  atoom: ['Elk nieuw atoommodel verklaarde een nieuwe waarneming.', 'Het nieuwste model omvat de oudere: die zijn niet fout, maar gelden in een kleiner gebied.'],
+  deeltjes: ['Elk deeltje trekt aan elk ander deeltje. Elke lijn is een kracht die je moet uitrekenen.', 'Twee keer zoveel deeltjes geeft ongeveer vier keer zoveel lijnen: de rekentijd groeit met N².']
+};
+let V = { i: 0, k: 2, tx: 'x', ty: 'y', rc: null, lijn: false, t: 2, raak: true, afg: false, m2: 1, phi: 90, toonE: true, toonP: false, delen: { ek: true, ez: false, q: false }, kr: { U: 12, R1: 20, R2: 30, R3: 60 }, mp: {}, mvar: {}, cstap: 0, gap: 0.3, ai: 3, N: 8, drieX: 1 };
+function startVrij(i = V.i) { V.i = i; const s = SIT[i]; V.rc = null; V.lijn = false; V.tx = 'x'; V.ty = 'y'; vrijBeeld(s, true); }
+function vrijBeeld(s, nieuw = false) {
+  if (s.soort === 'drie') toonScene({ type: 'drieverbanden' }, ['Drie verbanden', 'Vergelijk wat er gebeurt als x twee keer zo groot wordt.']);
+  if (s.soort === 'schaal') { const o = M.SCHAAL.find(x => x.id === s.obj); toonScene({ type: 'schaal', obj: s.obj, k: V.k }, [o.n, o.vraag]); }
+  if (s.soort === 'verband') { const d = M.DATA.find(x => x.id === s.data); toonScene({ type: 'verband', data: s.data, tx: V.tx, ty: V.ty, lijn: V.lijn, rcEigen: V.rc }, [d.n, `Formule: ${d.formule}`]); }
+  if (s.soort === 'raak') { const f = M.FUNS.find(x => x.id === s.fun); if (nieuw) V.t = f.tmax / 4; toonScene({ type: 'raak', fun: s.fun, t: V.t, raak: V.raak, afgeleide: V.afg }, [f.n, V.raak ? `Steilheid op t = ${fmt(V.t, 3)} s: ${fmt(f.df(V.t), 3)}` : 'Zet de raaklijn aan.']); }
+  if (s.soort === 'biljart') toonScene({ type: 'biljart', m2: V.m2, v0: 3, v1: V.ok ? V.ok[0] : null, v2: V.ok ? V.ok[1] : null, toonE: V.toonE, toonP: V.toonP }, ['Biljart: centrale botsing', 'Bal 1 komt met 3,0 m/s op bal 2 af.']);
+  if (s.soort === 'systeem') toonScene({ type: 'systeem', delen: { ...V.delen } }, ['Een bal recht omhoog, met luchtweerstand', 'Kies welke energiesoorten in het systeem zitten.']);
+  if (s.soort === 'kring') toonScene({ type: 'kring', ...V.kr }, ['Stroomkring', 'Lading en energie blijven behouden.']);
+  if (s.soort === 'model') { const Mo = M.modelVan(s.id); if (!V.mp[s.id]) V.mp[s.id] = M.standaard(Mo); toonScene({ type: 'model', id: s.id, p: V.mp[s.id], var: V.mvar[s.id] || Mo.plot, meting: !!Mo.meting, wacht: nieuw }, [Mo.n, nieuw ? 'Druk op ▶ Start om het model door te rekenen.' : M.modelVan(s.id).patroon]); }
+  if (s.soort === 'cyclus') toonScene({ type: 'cyclus', stap: V.cstap, geval: 'blad' }, [`${V.cstap + 1}. ${M.CYCLUS[V.cstap]}`, M.CYCLUS_BLAD[V.cstap]]);
+  if (s.soort === 'bandgap') toonScene({ type: 'bandgap', x: V.gap }, ['Zonnecel', 'Schuif met de energiekloof E<sub>gap</sub>.']);
+  if (s.soort === 'atoom') { const a = M.ATOMEN[V.ai]; toonScene({ type: 'atoom', i: V.ai }, [`${a.n} (${a.j})`, a.wel]); }
+  if (s.soort === 'deeltjes') toonScene({ type: 'deeltjes', N: V.N }, ['Veel deeltjes', `${V.N} deeltjes: ${M.rekenstappen(V.N)} krachten per stap.`]);
+}
+const schuif = (id, label, min, max, stap, val, uit) => `<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${val}"><output id="${id}O">${uit}</output>`;
+function renderVrij() {
+  const s = SIT[V.i], groepen = [...new Set(SIT.map(x => x.g))];
+  let inhoud = '';
+  if (s.soort === 'drie') inhoud = `<p>Drie verbanden die je moet herkennen. Kies een x en kijk wat er bij 2x gebeurt.</p><div class="ctlrij">${schuif('dx', 'x', 0.5, 2.5, 0.25, V.drieX, fmt(V.drieX, 3))}</div><table class="telling"><tbody id="drietab"></tbody></table>`;
+  else if (s.soort === 'schaal') { const o = M.SCHAAL.find(x => x.id === s.obj); inhoud = `<p>${o.vraag}</p><div class="ctlrij">${schuif('sk', 'Vergroting k', 0.5, 3, 0.25, V.k, '× ' + fmt(V.k, 3))}</div><table class="telling"><tbody id="schaaltab"></tbody></table><div class="fb info" id="schaaluit"></div>`; }
+  else if (s.soort === 'verband') { const d = M.DATA.find(x => x.id === s.data);
+    inhoud = `<p>Je hebt gemeten: ${d.y.s} (${d.y.e}) bij verschillende ${d.x.s} (${d.x.e}). De theorie zegt: <b>${d.formule}</b>. Klopt dat? Kies de assen zo dat de punten op een rechte lijn door de oorsprong liggen.</p>
+      <table class="telling"><thead><tr><th>${d.x.s} (${d.x.e})</th><th>${d.y.s} (${d.y.e})</th></tr></thead><tbody>${M.meetpunten(d).map(([x, y]) => `<tr><td>${fmt(x, 3)}</td><td>${fmt(y, 3)}</td></tr>`).join('')}</tbody></table>
+      <p><b>Horizontaal:</b></p><span class="seg" role="group" aria-label="Horizontale as" id="txk">${Object.keys(M.TX).map(t => `<button type="button" data-v="${t}" aria-pressed="${t === V.tx}">${asNaam(d, t, 'x')}</button>`).join('')}</span>
+      <p><b>Verticaal:</b></p><span class="seg" role="group" aria-label="Verticale as" id="tyk">${Object.keys(M.TY).filter(t => t !== 'log(y₀/y)' || d.y0).map(t => `<button type="button" data-v="${t}" aria-pressed="${t === V.ty}">${asNaam(d, t, 'y')}</button>`).join('')}</span>
+      <div class="ctlrij" style="margin-top:10px">${schuif('vrc', 'Jouw lijn: rc', 0, 1, 0.001, 0.5, '–')}</div>
+      <div class="actions"><button type="button" class="btn sec" id="beste">Toon de beste lijn</button></div><div class="fb" id="verbuit" aria-live="polite"></div>`; }
+  else if (s.soort === 'raak') { const f = M.FUNS.find(x => x.id === s.fun); inhoud = `<p>${f.n}. Schuif met de tijd. De raaklijn laat de steilheid op dat moment zien.</p><div class="ctlrij">${schuif('rt', 'tijd t', 0, f.tmax, f.tmax / 200, V.t, fmt(V.t, 3) + ' s')}</div>
+      <div class="actions"><button type="button" class="chipbtn" id="rraak" aria-pressed="${V.raak}">Raaklijn</button><button type="button" class="chipbtn" id="rafg" aria-pressed="${V.afg}">Afgeleide</button></div>
+      <table class="telling"><tbody><tr><td>Steilheid van de raaklijn</td><td id="rst"></td></tr><tr><td>Afgeleide: ${f.afg}</td><td id="raf"></td></tr></tbody></table>`; }
+  else if (s.soort === 'biljart') inhoud = `<p>Bal 1 rolt met 3,0 m/s recht op bal 2 af. Welke snelheden v₁ en v₂ kunnen de ballen na de botsing hebben? Zet de behoudswetten aan en uit.</p>
+      <div class="ctlrij">${schuif('bm', 'massa-verhouding m₂/m₁', 0.25, 4, 0.25, V.m2, fmt(V.m2, 3))}</div>
+      <div class="actions"><button type="button" class="chipbtn" id="be" aria-pressed="${V.toonE}">Energiebehoud</button><button type="button" class="chipbtn" id="bp" aria-pressed="${V.toonP}">Impulsbehoud</button></div>
+      <div class="actions"><button type="button" class="btn" id="bbots">▶ Laat botsen</button></div><div class="fb" id="bfb" aria-live="polite"></div>`;
+  else if (s.soort === 'systeem') inhoud = `<p>Een bal van 0,5 kg gaat met 12 m/s recht omhoog. Er is luchtweerstand. Welke energiesoorten horen in je systeem, zodat de totale energie gelijk blijft?</p>
+      <div class="actions"><button type="button" class="chipbtn" data-d="ek" aria-pressed="${V.delen.ek}">E<sub>k</sub> (de bal)</button><button type="button" class="chipbtn" data-d="ez" aria-pressed="${V.delen.ez}">E<sub>z</sub> (bal + aarde)</button><button type="button" class="chipbtn" data-d="q" aria-pressed="${V.delen.q}">warmte (lucht)</button></div>`;
+  else if (s.soort === 'kring') inhoud = `<p>R₁ staat in serie met R₂ en R₃, die parallel staan. Verander de waarden en kijk naar de stromen en spanningen.</p><div class="ctlrij">${schuif('kU', 'U<sub>bron</sub>', 2, 24, 1, V.kr.U, V.kr.U + ' V')}${schuif('k1', 'R₁', 5, 100, 5, V.kr.R1, V.kr.R1 + ' Ω')}${schuif('k2', 'R₂', 5, 100, 5, V.kr.R2, V.kr.R2 + ' Ω')}${schuif('k3', 'R₃', 5, 100, 5, V.kr.R3, V.kr.R3 + ' Ω')}</div><table class="telling"><tbody id="krtab"></tbody></table>`;
+  else if (s.soort === 'model') { const Mo = M.modelVan(s.id), p = V.mp[s.id] || M.standaard(Mo);
+    inhoud = `<p>${Mo.patroon}</p><div class="ctlrij">${Mo.params.map(q => schuif('mp_' + q.k, q.l, q.min, q.max, q.stap, p[q.k], `${fmt(p[q.k], 3)} ${q.e}`)).join('')}</div>
+      ${Mo.plot !== 'xy' && Object.keys(Mo.vars).length > 1 ? `<p class="small">Grafiek van:</p><span class="seg" role="group" aria-label="Grafiek van" id="mvar">${Object.entries(Mo.vars).map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${(V.mvar[s.id] || Mo.plot) === k}">${kaal(l).split(' ')[0]}</button>`).join('')}</span>` : ''}
+      <div class="actions"><button type="button" class="btn" id="mstart">▶ Start</button></div>${Mo.meting ? '<div class="fb" id="mfit" aria-live="polite"></div>' : ''}
+      <div class="taalrij">${taalKnop('taalV')}</div><div id="mcode">${modelHtml(s.id, INST.taal, p)}</div>`; }
+  else if (s.soort === 'cyclus') inhoud = `<p>Waarom dalen herfstbladeren zo langzaam? Doorloop de modelleercyclus.</p><ol class="cyclijst">${M.CYCLUS.map((c, k) => `<li ${k === V.cstap ? 'aria-current="step"' : ''}>${c}</li>`).join('')}</ol><div class="fb info" id="cyctekst">${M.CYCLUS_BLAD[V.cstap]}</div><div class="actions"><button type="button" class="btn sec" id="cvor" ${V.cstap === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="cvol" ${V.cstap === 6 ? 'disabled' : ''}>Volgende →</button></div>`;
+  else if (s.soort === 'bandgap') inhoud = `<p>Een zonnecel absorbeert alleen fotonen met een energie boven de energiekloof E<sub>gap</sub>. Per geabsorbeerd foton is E<sub>gap</sub> bruikbaar; de rest wordt warmte. Welke gap is het best?</p><div class="ctlrij">${schuif('bg', 'E<sub>gap</sub>/E<sub>max</sub>', 0.05, 0.95, 0.01, V.gap, fmt(V.gap, 2))}</div><div class="fb info" id="bguit"></div>`;
+  else if (s.soort === 'atoom') inhoud = `<p>Kies een atoommodel. Wat kon het verklaren, en wat nog niet?</p><div class="knoprij" role="group" aria-label="Atoommodel">${M.ATOMEN.map((a, k) => `<button type="button" class="chipbtn" data-a="${k}" aria-pressed="${k === V.ai}">${a.n}</button>`).join('')}</div><table class="telling"><tbody><tr><td><b>Verklaarde</b></td><td style="text-align:left">${M.ATOMEN[V.ai].wel}</td></tr><tr><td><b>Nog niet</b></td><td style="text-align:left">${M.ATOMEN[V.ai].niet}</td></tr></tbody></table>`;
+  else if (s.soort === 'deeltjes') inhoud = `<p>In een sterrenstelsel trekt elke ster aan elke andere ster. Hoeveel krachten moet een computer per tijdstap uitrekenen?</p><div class="ctlrij">${schuif('dn', 'aantal sterren N', 2, 30, 1, V.N, V.N)}</div><table class="telling"><tbody><tr><td>Krachten per tijdstap N·(N − 1)</td><td id="dnk"></td></tr><tr><td>Bij 2000 sterren</td><td>${fmt(M.rekenstappen(2000), 3)}</td></tr></tbody></table>`;
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie uit de zes onderdelen. Verander de waarden en kijk wat er in het beeld gebeurt.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een situatie en probeer uit hoe natuurwetten en modellen werken.</p>
+    <div class="pick"><div class="picklabel">Kies een situatie <span>(${SIT.length} situaties)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
+        <select id="vkies" aria-label="Situatie">${groepen.map(g_ => `<optgroup label="${g_}">${SIT.map((x, i) => x.g === g_ ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${x.n}</option>` : '').join('')}</optgroup>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
+    ${inhoud}${legUitBlok('Leg uit', LU_SOORT[s.soort], 'lu-vrij-' + s.soort)}</section>`;
+  const kies = i => { startVrij(i); renderVrij(); };
+  $('#vkies').onchange = e => kies(+e.target.value);
+  $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
+  ({ drie: bindDrie, schaal: bindSchaal, verband: bindVerband, raak: bindRaak, biljart: bindBiljart, systeem: bindSysteem, kring: bindKring, model: bindModel, cyclus: bindCyclus, bandgap: bindBandgap, atoom: bindAtoom, deeltjes: bindDeeltjes }[s.soort])(s);
+}
+function bindDrie() { const werk = () => { const x = V.drieX; $('#dxO').textContent = fmt(x, 3); $('#drietab').innerHTML = [['recht evenredig y = 3x', v => 3 * v], ['omgekeerd evenredig y = 3/x', v => 3 / v], ['kwadratenwet y = 3/x²', v => 3 / v / v]].map(([n, f]) => `<tr><td>${n}</td><td>y(${fmt(x, 3)}) = ${fmt(f(x), 3)} → y(${fmt(2 * x, 3)}) = ${fmt(f(2 * x), 3)} (× ${fmt(f(2 * x) / f(x), 2)})</td></tr>`).join(''); }; $('#dx').oninput = e => { V.drieX = +e.target.value; werk(); }; werk(); }
+function bindSchaal(s) { const o = M.SCHAAL.find(x => x.id === s.obj); const werk = (anim = true) => { $('#skO').textContent = '× ' + fmt(V.k, 3); $('#schaaltab').innerHTML = o.rijen.map(([n, m], i) => `<tr><td>${i === o.rijen.length - 1 ? '<b>' + n + '</b>' : n}</td><td>∝ ${m === 1 ? 'l' : m === 0.25 ? 'l^¼' : 'l' + M.supStr(m)} → × ${fmt(V.k ** m, 3)}</td></tr>`).join(''); $('#schaaluit').innerHTML = o.uitkomst; if (anim) { S.kVan = S.kNu ?? 1; S.k = V.k; S.tijd = 0; DIRTY = true; } }; $('#sk').oninput = e => { V.k = +e.target.value; werk(); }; werk(false); }
+function bindVerband(s) {
+  const d = M.DATA.find(x => x.id === s.data);
+  const werk = () => {
+    const pts = M.transformeer(d, M.meetpunten(d), V.tx, V.ty), fit = M.lijnDoorOorsprong(pts), sl = $('#vrc');
+    const max = Math.max(...pts.map(p => p[1] / p[0])) * 1.6; sl.max = max; sl.step = max / 400; if (V.rc == null || V.rc > max) { V.rc = null; sl.value = max / 2; }
+    $('#vrcO').textContent = V.rc == null ? '–' : fmt(V.rc, 3);
+    S.tx = V.tx; S.ty = V.ty; S.lijn = V.lijn; S.rcEigen = V.rc; legenda(); DIRTY = true; cv.setAttribute('aria-label', beschrijf());
+    const sleutel = `${V.tx}|${V.ty}`, c = d.combos[sleutel], fb = $('#verbuit');
+    if (!fit.recht) { fb.className = 'fb hint'; fb.innerHTML = `<b>Nog geen rechte lijn door de oorsprong.</b> Probeer andere assen. Kijk naar de formule: ${d.formule}.`; return; }
+    const juist = V.rc != null && Math.abs(V.rc - fit.rc) / fit.rc < 0.04, rc = V.rc ?? (V.lijn ? fit.rc : null);
+    fb.className = 'fb good'; fb.innerHTML = `<b>Recht door de oorsprong!</b> ${c ? c.uitleg : ''} ${rc != null && c ? `Met rc = ${fmt(rc, 3)}: <b>${c.naam} = ${fmtE(c.uit(rc), c.e)}</b>.` : 'Leg nu zelf een lijn met de schuif, of toon de beste lijn.'} ${V.rc != null && !juist ? ' Jouw lijn wijkt nog af van de beste lijn.' : ''}`;
+  };
+  document.querySelectorAll('#txk [data-v]').forEach(b => b.onclick = () => { V.tx = b.dataset.v; V.rc = null; document.querySelectorAll('#txk [data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); werk(); });
+  document.querySelectorAll('#tyk [data-v]').forEach(b => b.onclick = () => { V.ty = b.dataset.v; V.rc = null; document.querySelectorAll('#tyk [data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); werk(); });
+  $('#vrc').oninput = e => { V.rc = +e.target.value; werk(); };
+  $('#beste').onclick = () => { V.lijn = !V.lijn; $('#beste').textContent = V.lijn ? 'Verberg de beste lijn' : 'Toon de beste lijn'; werk(); };
+  werk();
+}
+function bindRaak(s) { const f = M.FUNS.find(x => x.id === s.fun); const werk = () => { $('#rtO').textContent = fmt(V.t, 3) + ' s'; $('#rst').textContent = V.raak ? fmt(f.df(V.t), 3) : '–'; $('#raf').textContent = V.afg ? fmt(f.df(V.t), 3) : '–'; vrijBeeld(s); };
+  $('#rt').oninput = e => { V.t = +e.target.value; werk(); };
+  $('#rraak').onclick = () => { V.raak = !V.raak; $('#rraak').setAttribute('aria-pressed', String(V.raak)); werk(); };
+  $('#rafg').onclick = () => { V.afg = !V.afg; $('#rafg').setAttribute('aria-pressed', String(V.afg)); werk(); }; werk(); }
+function bindBiljart(s) {
+  const werk = () => { $('#bmO').textContent = fmt(V.m2, 3); V.ok = null; vrijBeeld(s); $('#bfb').className = 'fb'; $('#bfb').textContent = ''; };
+  $('#bm').oninput = e => { V.m2 = +e.target.value; werk(); };
+  $('#be').onclick = () => { V.toonE = !V.toonE; $('#be').setAttribute('aria-pressed', String(V.toonE)); werk(); };
+  $('#bp').onclick = () => { V.toonP = !V.toonP; $('#bp').setAttribute('aria-pressed', String(V.toonP)); werk(); };
+  $('#bbots').onclick = () => { const o = M.botsing(1, V.m2, 3); V.ok = o.raak; vrijBeeld(s);
+    const fb = $('#bfb'); fb.className = 'fb info'; fb.innerHTML = `<b>Na de botsing: v₁ = ${fmt(o.raak[0], 3)} m/s, v₂ = ${fmt(o.raak[1], 3)} m/s.</b> Dit is het tweede snijpunt van de ellips (energie) en de lijn (impuls). Het eerste snijpunt (3 ; 0) is: geen botsing. ${V.m2 === 1 ? 'Bij gelijke massa’s ligt bal 1 daarna stil: een stop shot.' : V.m2 > 1 ? 'Bal 2 is zwaarder: bal 1 kaatst terug.' : 'Bal 2 is lichter: bal 1 rolt door.'}`; };
+}
+function bindSysteem(s) { document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { V.delen[b.dataset.d] = !V.delen[b.dataset.d]; b.setAttribute('aria-pressed', String(V.delen[b.dataset.d])); vrijBeeld(s); }); }
+function bindKring(s) { const werk = () => { const k = M.kring(V.kr.U, V.kr.R1, V.kr.R2, V.kr.R3); ['kU', 'k1', 'k2', 'k3'].forEach((id, j) => $('#' + id + 'O').textContent = [V.kr.U + ' V', V.kr.R1 + ' Ω', V.kr.R2 + ' Ω', V.kr.R3 + ' Ω'][j]);
+  $('#krtab').innerHTML = `<tr><td>I₁ = I₂ + I₃</td><td>${fmt(k.I, 3)} = ${fmt(k.I2, 3)} + ${fmt(k.I3, 3)} A</td></tr><tr><td>U<sub>bron</sub> = U₁ + U₂</td><td>${V.kr.U} = ${fmt(k.U1, 3)} + ${fmt(k.Up, 3)} V</td></tr>`; vrijBeeld(s); };
+  [['kU', 'U'], ['k1', 'R1'], ['k2', 'R2'], ['k3', 'R3']].forEach(([id, k]) => $('#' + id).oninput = e => { V.kr[k] = +e.target.value; werk(); }); werk(); }
+function bindModel(s) {
+  const Mo = M.modelVan(s.id), p = V.mp[s.id];
+  const fit = () => { if (!Mo.meting) return; const r = M.draai(Mo, p), m = M.uitrijMeting(); let som = 0; m.forEach(([t, v]) => { const q = r.pts.reduce((b, x) => Math.abs(x.t - t) < Math.abs(b.t - t) ? x : b); som += (q.v - v) ** 2; }); const rms = Math.sqrt(som / m.length);
+    const fb = $('#mfit'); fb.className = rms < 0.6 ? 'fb good' : 'fb hint'; fb.innerHTML = rms < 0.6 ? `<b>Het model past bij de meting.</b> Gemiddelde afwijking ${fmt(rms, 2)} m/s.` : `<b>Gemiddelde afwijking: ${fmt(rms, 2)} m/s.</b> Begin bij hoge snelheid (k), daarna bij lage snelheid (F<sub>rol</sub>).`; };
+  Mo.params.forEach(q => $('#mp_' + q.k).oninput = e => { p[q.k] = +e.target.value; $('#mp_' + q.k + 'O').textContent = `${fmt(p[q.k], 3)} ${q.e}`; $('#mcode').innerHTML = modelHtml(s.id, INST.taal, p); toonScene({ type: 'model', id: s.id, p, var: V.mvar[s.id] || Mo.plot, meting: !!Mo.meting, wacht: true }, [Mo.n, 'Druk op ▶ Start.']); fit(); });
+  document.querySelectorAll('#mvar [data-v]').forEach(b => b.onclick = () => { V.mvar[s.id] = b.dataset.v; document.querySelectorAll('#mvar [data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); S.var = b.dataset.v; DIRTY = true; });
+  $('#mstart').onclick = () => toonScene({ type: 'model', id: s.id, p, var: V.mvar[s.id] || Mo.plot, meting: !!Mo.meting }, [Mo.n, Mo.patroon]);
+  bindTaal('taalV', () => { $('#mcode').innerHTML = modelHtml(s.id, INST.taal, p); document.querySelectorAll('#taalV [data-taal]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.taal === INST.taal))); });
+  fit();
+}
+function bindCyclus(s) { $('#cvor').onclick = () => { V.cstap--; vrijBeeld(s); renderVrij(); }; $('#cvol').onclick = () => { V.cstap++; vrijBeeld(s); renderVrij(); }; }
+function bindBandgap(s) { const werk = () => { const z = M.zonnecel(V.gap); $('#bgO').textContent = fmt(V.gap, 2); $('#bguit').innerHTML = `<b>Elektrisch: ${fmt(z.elek * 100, 3)} %</b> van de energie. ${V.gap < 0.4 ? 'Kleine gap: veel fotonen, maar elk levert weinig energie (lage spanning).' : V.gap > 0.6 ? 'Grote gap: weinig fotonen worden geabsorbeerd (kleine stroom).' : 'Hier ligt het optimum: P = U·I is het grootst.'}`; S.x = V.gap; DIRTY = true; }; $('#bg').oninput = e => { V.gap = +e.target.value; werk(); }; werk(); }
+function bindAtoom(s) { document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { V.ai = +b.dataset.a; vrijBeeld(s); renderVrij(); }); }
+function bindDeeltjes(s) { const werk = () => { $('#dnO').textContent = V.N; $('#dnk').textContent = M.rekenstappen(V.N); S.N = V.N; DIRTY = true; caption('Veel deeltjes', `${V.N} deeltjes: ${M.rekenstappen(V.N)} krachten per stap.`); }; $('#dn').oninput = e => { V.N = +e.target.value; werk(); }; werk(); }
+
+/* =====================================================================
+   UITLEG: stap voor stap
+   ===================================================================== */
+const REEKSEN = [
+  { n: 'Verbanden en schaalwetten', stappen: [
+    { t: 'Drie verbanden', p: 'Bij <b>recht evenredig</b> wordt y twee keer zo groot als x twee keer zo groot wordt. Bij <b>omgekeerd evenredig</b> twee keer zo klein. Bij de <b>kwadratenwet</b> vier keer zo klein: y ∝ 1/x².', sc: { type: 'drieverbanden' } },
+    { t: 'Een schaalwet', p: 'Vergroot je iets in alle richtingen met factor k, dan worden oppervlakken k² en volumes k³ keer zo groot. Een <b>schaalwet</b> zegt met welke macht van de lengte een grootheid groeit.', sc: { type: 'schaal', obj: 'bol', k: 2 } },
+    { t: 'Kiezelsteentjes', p: 'Een volwassene is een vergrote kleuter. De massa groeit met l³, de voetzolen met l². De druk p = F/A groeit dus met l³/l² = <b>l</b>. Daarom doen de steentjes een volwassene meer pijn.', sc: { type: 'schaal', obj: 'persoon', k: 2 } },
+    { t: 'Substitutie', p: 'Vul de ene formule in de andere in: <b>substitutie</b>. Satelliet vlak boven een planeet: r³/T² = GM/4π² met M = ρ·4/3·πR³ en r ≈ R. R³ valt weg: T hangt alleen af van de dichtheid.', sc: { type: 'schaal', obj: 'satelliet', k: 2.5 } },
+    { t: 'Kernfusie op grote schaal', p: 'In een tokamak groeit de energieproductie met het volume (k³) en het verlies met het buitenoppervlak (k²). De verhouding groeit met <b>k</b>: daarom wordt ITER zo groot gebouwd.', sc: { type: 'schaal', obj: 'tokamak', k: 2 } }] },
+  { n: 'Grafiek rechtmaken', stappen: [
+    { t: 'Een kromme', p: 'Je meet de periode T van een slinger bij verschillende lengtes l. De punten liggen op een kromme. Is het een wortelverband? Dat zie je niet met het oog.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y' } },
+    { t: 'Coördinatentransformatie', p: 'De theorie: T = 2π·√(l/g), dus T² = (4π²/g)·l. Zet je <b>T² tegen l</b> uit, dan hoort er een rechte lijn door de oorsprong uit te komen.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²' } },
+    { t: 'De richtingscoëfficiënt', p: 'Trek de beste lijn door de oorsprong. De rc is 4π²/g. Bepaal de rc met een punt ver op de lijn (niet met een losse meetwaarde) en reken g uit.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²', lijn: true } },
+    { t: 'Exponentieel: neem de log', p: 'Onder water neemt rood licht exponentieel af: I = I₀·(½)^(d/d½). Neem links en rechts de log: log(I₀/I) = (log 2/d½)·d. Dat is weer een rechte lijn door de oorsprong.', sc: { type: 'verband', data: 'water', tx: 'x', ty: 'log(y₀/y)', lijn: true } },
+    { t: 'Vergelijkingen oplossen', p: 'Doe links en rechts van het =-teken steeds hetzelfde, in kleine stapjes. Een kwadraat haal je weg met een wortel, een exponent met de log. Reken eerst om naar SI-eenheden.', sc: { type: 'vergelijking', soort: 'kwadratisch' } }] },
+  { n: 'Raaklijn en afgeleide', stappen: [
+    { t: 'De raaklijn', p: 'In een (u,t)-diagram is de snelheid op één moment de <b>steilheid van de raaklijn</b>: Δu/Δt van die lijn. Kies twee punten ver uit elkaar op de raaklijn.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true } },
+    { t: 'De afgeleide', p: 'Met de afgeleide reken je die steilheid uit. Bij u(t) = A·sin(2π·t/T) is v(t) = (2π·A/T)·cos(2π·t/T). De groene grafiek is de afgeleide.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true, afgeleide: true } },
+    { t: 'De top', p: 'In een top van de grafiek is de raaklijn horizontaal. Daar is de afgeleide nul: de trilling staat even stil.', sc: { type: 'raak', fun: 'sinus', t: 1, raak: true, afgeleide: true } },
+    { t: 'Optrekken', p: 'Bij x(t) = 0,75·t² is v(t) = 1,5·t: de raaklijn wordt steeds steiler. De afgeleide van een kwadratisch verband is een rechte lijn.', sc: { type: 'raak', fun: 'kwadraat', t: 4, raak: true, afgeleide: true } }] },
+  { n: 'Behoudswetten', stappen: [
+    { t: 'Alle uitkomsten', p: 'Bal 1 botst met 3 m/s op bal 2. Zonder natuurwetten zou elk punt (v₁, v₂) kunnen. Een <b>behoudswet</b> perkt de mogelijkheden in.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null } },
+    { t: 'Behoud van energie', p: 'Gaat er geen energie verloren, dan is ½mv₁² + ½mv₂² = ½mv₀². Bij gelijke massa’s: v₁² + v₂² = 9. Dat is een <b>cirkel</b>: nog steeds oneindig veel mogelijkheden.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null, toonE: true } },
+    { t: 'Een tweede behoudswet', p: 'Ook de <b>impuls</b> m·v blijft behouden: v₁ + v₂ = 3. Dat is een rechte lijn. Cirkel en lijn snijden in twee punten: geen botsing, of bal 1 ligt stil en bal 2 rolt met 3 m/s verder (stop shot).', sc: { type: 'biljart', m2: 1, v0: 3, v1: 0, v2: 3, toonE: true, toonP: true } },
+    { t: 'Het systeem kiezen', p: 'Een behoudswet geldt alleen in een gesloten systeem. Kijk je alleen naar E<sub>k</sub> van een opgegooide bal, dan lijkt energie te verdwijnen. Neem E<sub>z</sub> en de warmte mee: dan is het totaal constant.', sc: { type: 'systeem', delen: { ek: true, ez: true, q: true } } },
+    { t: 'Lading en energie in een kring', p: 'Bij een knooppunt geldt I₁ = I₂ + I₃: <b>behoud van lading</b>. In een kring tellen de spanningen op tot de bronspanning: <b>behoud van energie</b> (spanning is energie per lading).', sc: { type: 'kring', U: 12, R1: 20, R2: 30, R3: 60 } }] },
+  { n: 'Computermodellen', stappen: [
+    { t: 'Kleine stapjes', p: 'Een computermodel rekent in kleine tijdstapjes dt. Bij een eenparige beweging: x := x + v·dt. Elke stap dezelfde verandering: een rechte lijn.', sc: { type: 'model', id: 'eenparig' }, model: 'eenparig' },
+    { t: 'Verval', p: 'Bij radioactief verval is de afname per stap evenredig met N zelf: dN := k·N·dt. Dat geeft exponentiële afname. Wat zit er niet in? Het toeval.', sc: { type: 'model', id: 'verval' }, model: 'verval' },
+    { t: 'Krachten: twee stappen', p: 'Bij een kracht reken je eerst a = F/m, dan de nieuwe v, dan de nieuwe x. Bij een veer is F = −C·u: de tweede afgeleide is evenredig met −u. Dat geeft een trilling.', sc: { type: 'model', id: 'veer' }, model: 'veer' },
+    { t: 'Teken en Als … Dan', p: 'Luchtweerstand werkt altijd tegen v in: F<sub>w</sub> := −Teken(v)·k·v². Met <b>Als h ≤ 0 Dan Stop EindAls</b> stopt het model op de grond. Gebruik ≤, want precies 0 haal je met stapjes nooit.', sc: { type: 'model', id: 'val' }, model: 'val' },
+    { t: 'Twee dimensies', p: 'In een vlak behandel je x en y apart: a<sub>x</sub> = −(x/r)·a en a<sub>y</sub> = −(y/r)·a. Alleen met de kwadratenwet (macht −2) sluit de ellips.', sc: { type: 'model', id: 'planeet', p: { macht: -2 } }, model: 'planeet' },
+    { t: 'Een beetje anders', p: 'Met macht −1,96 draait de baan steeds een stukje door. Zo kun je met een model testen of een natuurwet precies klopt.', sc: { type: 'model', id: 'planeet', p: { macht: -1.96 } }, model: 'planeet' }] },
+  { n: 'Modellen en hun grenzen', stappen: [
+    { t: 'De modelleercyclus', p: 'Een model maak je in stappen: probleem, begrijpen, <b>vereenvoudigen</b> (aannamen), vergelijkingen opstellen, oplossen, beoordelen, en een nieuwe vraag.', sc: { type: 'cyclus', stap: 0, geval: 'blad' } },
+    { t: 'Aannamen bepalen de geldigheid', p: 'Vallend blad: constante snelheid, horizontaal, C<sub>w</sub> ≈ 1. Dan volgt d = C<sub>w</sub>·ρ<sub>lucht</sub>·v²/(2·ρ<sub>blad</sub>·g). Het model werkt niet meer als het blad dwarrelt.', sc: { type: 'cyclus', stap: 2, geval: 'blad' } },
+    { t: 'Twee ingrediënten: de zonnecel', p: 'Energiebanden met een kloof E<sub>gap</sub> en fotonen met E = h·f. Kleine gap: kleine spanning. Grote gap: kleine stroom. Daartussen ligt een optimum.', sc: { type: 'bandgap', x: 0.5 } },
+    { t: 'Atoommodellen', p: 'Rutherford zag het atoom als mini-zonnestelsel. De kracht heeft dezelfde vorm als bij planeten (∝ 1/r²), maar elektronen gedragen zich als golven: alleen vaste energieën. Bohr verklaarde zo de lijnenspectra.', sc: { type: 'atoom', i: 4 } },
+    { t: 'Het beste model nu', p: 'Schrödinger: het elektron is een golfpatroon rond de kern. Dit model omvat de oudere. Die zijn niet fout, maar hebben een kleiner <b>geldigheidsgebied</b>.', sc: { type: 'atoom', i: 6 } },
+    { t: 'Veel deeltjes', p: 'Bij N sterren reken je per stap N·(N − 1) krachten uit. Tien keer zoveel sterren kost honderd keer zoveel rekentijd. Slim rekenen is een vak apart.', sc: { type: 'deeltjes', N: 10 } }] }
+];
+const REEKS_LU = [
+  ['In het beeld staan het origineel en de vergrote versie. De balken laten zien met welke factor elke grootheid groeit.', 'De onderste balk is de schaalwet waar het om gaat.'],
+  ['De kruisjes zijn meetpunten met kleine meetfouten.', 'De oranje lijn is de beste rechte lijn door de oorsprong. Liggen de punten daar netjes omheen, dan klopt het verband.'],
+  ['De oranje lijn is de raaklijn; de stip is het moment t.', 'In de onderste grafiek (groen) staat de afgeleide. De stip daar heeft dezelfde waarde als de steilheid van de raaklijn.'],
+  ['De oranje kromme: alle uitkomsten met behoud van energie. De blauwe lijn: alle uitkomsten met behoud van impuls.', 'De zwarte stip is de uitkomst. Bij gelijke massa’s ligt bal 1 daarna stil.'],
+  ['Boven zie je wat het model doet, onder de grafiek die het model uitrekent.', 'De stippellijn is de hele uitkomst; de blauwe lijn groeit mee met de animatie.', 'Bij de planeetbaan is de oranje lijn het spoor van de planeet.'],
+  ['In de cyclus licht de stap op waar je bent.', 'Bij de zonnecel: grijs gaat erdoor, groen wordt elektrische energie, oranje wordt warmte.']
+];
+let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
+function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
+function speel(soort) { stopSpelen(); if (soort === 'alles') WR = 0; gaWalk(0, false, true); SPEELT = soort; renderUitleg(); plan(); }
+function plan() {
+  clearTimeout(SPEEL);
+  SPEEL = setTimeout(() => {
+    if (!SPEELT || TAB !== 'uitleg') { SPEELT = null; return; }
+    if (PAUZE) return plan();
+    if (WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
+    else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
+    else { SPEELT = null; renderUitleg(); return; }
+    plan();
+  }, RM ? 9000 : 8500);
+}
+function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
+  if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];
+  toonScene(w.sc, [w.t, kaal(w.p).split('. ')[0] + '.']);
+  if (!alleenBeeld) renderUitleg();
+}
+function renderUitleg() {
+  const rk = REEKSEN[WR], w = rk.stappen[WI];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(w.model, INST.taal, { ...M.standaard(M.modelVan(w.model)), ...(w.sc.p || {}) })}` : ''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <section class="card uitleg"><h2>Formules en regels</h2>
+      <table class="formules"><thead><tr><th>Regel</th><th>Betekenis</th></tr></thead><tbody>
+        <tr><td>A ∝ l² · V ∝ l³</td><td>oppervlak en volume bij vergroten</td></tr>
+        <tr><td>y = rc · x</td><td>rechte lijn door de oorsprong na transformatie</td></tr>
+        <tr><td>v = dx/dt</td><td>steilheid van de raaklijn = afgeleide</td></tr>
+        <tr><td>I₁ = I₂ + I₃ · U = U₁ + U₂</td><td>behoud van lading en van energie</td></tr>
+        <tr><td>v := v + a·dt · x := x + v·dt</td><td>één stap van een computermodel</td></tr>
+        <tr><td>Als … Dan … EindAls</td><td>voorwaarde in een model (Excel: ALS)</td></tr></tbody></table></section>
+    <section class="card"><h2>Zo pak je een opgave aan</h2><ol>
+      <li>Schrijf op welke grootheden vastliggen en welke veranderen.</li><li>Zoek het verband in de formule: welke macht, boven of onder de deelstreep?</li>
+      <li>Reken om naar SI-eenheden en controleer de eenheid van je antwoord.</li>
+      <li>Bij een model: welke kracht, dan a, dan v, dan x. En: welke aannamen doe je?</li></ol></section>`;
+  bindTaal('taalU', renderUitleg);
+  $('#left').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaWalk(0); });
+  $('#wvor').onclick = () => gaWalk(WI - 1); $('#wvol').onclick = () => gaWalk(WI + 1);
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
+  $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
+  $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+}
+document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
+  if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
+
+/* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
+maat();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+</script>
+</body>
+</html>

@@ -10212,5 +10212,25 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 738b8479d321777bb5a91f7ad007e9fdf7be48fb, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "natuurwetten-en-modellen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Natuurwetten en modellen",
+    "omschrijving": "Oefen voor vwo met schaalwetten, grafieken rechtmaken, raaklijnen, behoudswetten en computermodellen in Coach of Excel. Met een modelbouwer en examenopgaven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/model.js",
+      "img/natuurwetten-modellen.jpg",
+      "onderdelen.js"
+    ]
   }
 ]
