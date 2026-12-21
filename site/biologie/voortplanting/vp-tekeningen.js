@@ -112,7 +112,7 @@ var BM_KROON = vrouwPad('M@-31 264 C@-32 247 @-50 234 @-60 216 C@-70 199 @-72 18
 var BM_LICHAAM = BM_KROON + ' Z';
 var BAARMOEDER = BM_KROON + vrouwPad(' C@27 271 @33 276 @30 284 C@27 291 @30 303 @23 309 C@18 315 @8 315 @3 311 Q@0 308 @-3 311 C@-8 315 @-18 315 @-23 309 C@-30 303 @-27 291 @-30 284 C@-33 276 @-27 271 @-31 264 Z');
 var VAGINA = vrouwPad('M@-27 269 C@-35 276 @-36 284 @-40 294 C@-50 311 @-46 337 @-45 363 Q@-44 398 @-40 444 L@40 444 Q@44 398 @45 363 C@46 337 @50 311 @40 294 C@36 284 @35 276 @27 269 Z');
-var VAGHOLTE = vrouwPad('M@-27 295 C@-33 286 @-38 293 @-37 305 C@-36 311 @-40 319 @-39 326 C@-34 343 @-40 354 @-34 372 C@-29 386 @-35 400 @-29 414 L@-27 444 L@27 444 L@29 414 C@35 400 @29 386 @34 372 C@40 354 @34 343 @39 326 C@40 319 @36 311 @37 305 C@38 293 @33 286 @27 295 Z');
+var VAGHOLTE = vrouwPad('M@-27 295 C@-33 286 @-38 293 @-37 305 C@-38 327 @-34 351 @-33 371 C@-32 393 @-29 422 @-28 444 L@28 444 C@29 422 @32 393 @33 371 C@34 351 @38 327 @37 305 C@38 293 @33 286 @27 295 Z');
 /* Unieke tekenlagen: de figuur kan meermaals op dezelfde pagina staan. */
 var vrouwLaagNr = 0;
 function vrouwLumen(dik) {
@@ -172,14 +172,11 @@ function vrouwSvg(opt) {
     holte: grad('holte', [[0, '#fff1e9'], [.55, '#f5cbba'], [1, '#de9c98']], 85, 100)
   };
   s += '</defs>';
-  /* vagina met plooien in de wand; de baarmoedermond steekt er bovenin uit */
-  var plooi = '';
-  for (var y = 322; y < 440; y += 17) {
-    var b = lerp(37, 13, (y - 288) / 156) , w = lerp(10, 16, (y - 322) / 118);
-    plooi += '<path d="M' + vx(-b - w) + ' ' + y + ' q' + f1(w / 2) + ' -4 ' + w + ' 0 M' + vx(b) + ' ' + y + ' q' + f1(w / 2) + ' -4 ' + w + ' 0" stroke="' + K.spierRand + '" stroke-width="1.3" fill="none" opacity=".45"/>';
-  }
+  /* Doorlopende binnenrand; oppervlakkige, zachte plooien blijven in de wand. */
+  var plooi = vrouwPad('M@-43 343 Q@-40 340 @-38 342 M@40 350 Q@42 348 @44 350 M@-42 374 Q@-39 371 @-36 373 M@37 384 Q@40 381 @43 383 M@-40 410 Q@-36 407 @-33 409 M@33 418 Q@37 415 @40 417');
   s += '<g class="vp-p-vagina"><path d="' + VAGINA + '" fill="' + verf.hals + '" stroke="' + K.spierRand + '" stroke-width="1.7"/>' +
-    '<path d="' + VAGHOLTE + '" fill="' + verf.holte + '" stroke="#a95762" stroke-width="1.3" stroke-opacity=".55"/>' + plooi + '</g>';
+    '<path d="' + VAGHOLTE + '" fill="' + verf.holte + '" stroke="#a95762" stroke-width="1" stroke-opacity=".42"/>' +
+    '<path d="' + plooi + '" stroke="#f8c7bb" stroke-width="1.75" stroke-linecap="round" fill="none" opacity=".39"/></g>';
   s += vrouwHelft(verf) + '<g transform="matrix(-1 0 0 1 ' + (2 * VX) + ' 0)">' + vrouwHelft(verf) + '</g>';
   s += '<g class="vp-p-baarmoeder"><path d="' + BAARMOEDER + '" fill="' + verf.spier + '" stroke="' + K.spierRand + '" stroke-width="1.6"/>' +
     '<path d="' + vrouwPad('M@-75 135 C@-51 115 @-19 108 @0 109 C@22 109 @52 117 @72 133 C@49 130 @36 132 @22 137 C@4 145 @-7 146 @-25 137 C@-41 130 @-57 131 @-75 135 Z') + '" fill="#ffe5d9" opacity=".46"/>' +
