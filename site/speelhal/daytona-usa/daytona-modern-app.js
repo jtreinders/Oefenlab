@@ -291,6 +291,7 @@ function bouwBaan(nr) {
   if (finishArt) finishArt.gantry(THREE, nr, poort, fw);
   poort.position.set(L.X[0], (L.YL[0] + L.YR[0]) / 2, L.Z[0]); poort.rotation.y = Math.atan2(L.TX[0], L.TZ[0]);
   baanGroep.add(poort);
+  if (window.DaytonaArcadeBorden && !SPIEGEL && !OMDRAAI) window.DaytonaArcadeBorden.add(THREE, L, baanGroep, nr);
 
   // grondvlak tot aan de horizon (gras, wolkenzee of zee)
   var grond = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshLambertMaterial({ color: info.vlak }));
