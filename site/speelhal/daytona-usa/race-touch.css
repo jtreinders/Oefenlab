@@ -1,0 +1,48 @@
+#race-terug{position:fixed;z-index:20;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));padding:9px 13px;border:1px solid #496996;border-radius:10px;background:#102042;color:#fff4db;text-decoration:none}
+body.aan-race #race-terug{display:none}
+#scherm canvas{touch-action:none}
+#race-webgl{background:#321d2d;border:1px solid #f99f80;padding:12px;border-radius:8px;color:#ffe9d0}
+#race-webgl a{color:#ffdc81}
+#aanraak #racestuur{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));width:clamp(104px,30vw,141px);height:auto;aspect-ratio:1;border:2px solid #b5e7ff;border-radius:50%;touch-action:none;pointer-events:auto;background:radial-gradient(circle,#304369eb,#101c36f2);box-shadow:0 6px 24px #060e25a8,inset 0 0 0 6px #65bbfc2b;display:grid;place-items:center;color:#daefff;padding:0;user-select:none;outline-offset:3px}
+#racestuur .schijf{pointer-events:none;width:39%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#c9f3ff;color:#152844;font:800 14px system-ui;box-shadow:0 3px 6px #000b,inset 0 -4px 0 #75bad7;transform:translateX(var(--pin,0px))}
+#racestuur .rim-links,#racestuur .rim-rechts{position:absolute;top:calc(50% - .55em);line-height:1;font-size:15px;pointer-events:none;color:#f8df84}
+#racestuur .rim-links{left:10px}#racestuur .rim-rechts{right:10px}
+#racestuur.ingedrukt .schijf{background:#ffde61;box-shadow:0 3px 6px #000b,inset 0 -4px 0 #b9923d}
+#aanraak [data-aanraak]{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));width:clamp(63px,20vw,86px);height:auto;aspect-ratio:1;border-radius:50%;touch-action:none;pointer-events:auto;color:#fff;font:900 15px system-ui;box-shadow:0 5px 16px #071326aa;user-select:none}
+#aanraak [data-aanraak=rem]{left:auto;right:max(14px,env(safe-area-inset-right));background:#982d44ed;border:2px solid #ffc1af}
+#aanraak [data-aanraak=gas]{left:auto;right:max(14px,env(safe-area-inset-right));transform:translateY(calc(-100% - 7px));background:#206548ed;border:2px solid #b9fbca}
+#aanraak [data-aanraak].in{filter:brightness(1.45)}
+body.race-autogas #aanraak [data-aanraak=gas],body.race-vegen #aanraak #racestuur{display:none}
+#race-auto{pointer-events:auto;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);min-height:44px;background:#142442;color:#ffefb7;border:1px solid #9bb9e1;border-radius:8px;padding:7px 10px;font:800 13px system-ui;white-space:nowrap}
+#race-auto[aria-pressed=true]{background:#263c49;color:#fff3b7}
+body.aanraak #race-auto{bottom:71px}
+body.aanraak #h-pauze{bottom:max(13px,env(safe-area-inset-bottom))}
+@media (max-width:575px){
+ body.aanraak #hb-meter{right:10px;top:87px;width:132px}
+ body.aanraak #minikaart{top:116px;left:10px;width:65px;height:65px}
+ body.aanraak #h-cam{top:151px;right:13px}
+}
+@media (orientation:landscape) and (max-height:505px){
+ #aanraak #racestuur{width:clamp(95px,27vh,124px)}
+ body.aanraak #minikaart{top:65px;width:50px;height:50px}
+ body.aanraak #hb-meter{top:62px;width:105px}body.aanraak #h-cam{top:125px}
+}
+html,body{touch-action:auto}
+#menu{align-items:safe center;padding-top:max(48px,env(safe-area-inset-top));touch-action:pan-y}
+#menu .groep button{min-height:44px}
+#menu .race-uitgebreid{margin-top:11px}
+#menu .race-uitgebreid .rij{margin-top:10px}
+#menu .paneel{flex:0 1 980px}
+#race-terug{font-size:13px;font-weight:800}
+body.aanraak #h-pauze{height:44px}
+@media (max-width:720px){
+ #menu{padding-right:12px;padding-left:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #menu .paneel{padding:15px 13px}
+ #menu .kaarten{gap:7px}
+ #menu .baankaart{display:grid;grid-template-columns:88px 1fr;align-items:center}
+ #menu .baankaart canvas{height:100%;min-height:61px;object-fit:contain}
+ #menu .baankaart .tekst{padding:6px 8px}
+ #menu .baankaart .naam{margin-top:1px;font-size:15px}
+ #menu .baankaart .info{font-size:11px}
+ #menu #m-start{width:100%;margin-top:12px}
+}

@@ -207,6 +207,8 @@
 
   /* De kasten. Een spel zonder 'pad' staat er als "binnenkort". */
   const KASTEN = [
+    { id: 'daytona-usa', nieuw: '2026-12-21', titel: 'DAYTONA USA', vak: 'Arcade · racen', cats: ['natuurkunde'], neon: 'var(--oranje)', pad: 'daytona-usa/modern.html',
+      uitleg: 'Race op drie circuits, van de tribunes van Speedway tot de kades van Seaside. Op touch stuur je met de joystick en rem je apart.', demo: 'weg' },
     { id: 'outlabrun', nieuw: '2026-12-19', leer: [['Oefentoetsen NaSk', 'toetslab/']], titel: 'OUTLABRUN', vak: 'Racespel · NaSk: natuurkunde en scheikunde', cats: ['natuurkunde', 'scheikunde'], neon: 'var(--oranje)', pad: 'outlabrun/',
       uitleg: 'Scheur in je rode cabrio door 15 etappes. Kies je route en stuur door de poort met het goede antwoord.', demo: 'weg' },
     { id: 'deeltjesstorm', leer: [['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Zouten', 'scheikunde/zouten/']], titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
@@ -301,6 +303,7 @@
   /* Bestanden in spelbeelden/ komen uit de Modern-renderer. Ververs bij een nieuwe visuele update.
      Zie bronnen/speelhal/halbeelden/README.md. Kasten zonder beeld houden de eigen demo. */
   const SPELBEELDEN = { /* inhoudsversies: automatisch gevuld door maak-webp.py */
+    'daytona-usa': 'd2800954aedd',
     'baanzoeker': 'ecaec9a703e4',
     'vonkenfabriek': '9ef8bfb93573',
     '2048-turbo': '68935878acde',

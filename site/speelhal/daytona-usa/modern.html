@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daytona USA · browsernabouw – HTML5-nabouw</title>
+<style>
+  :root { --rood:#d8231f; --geel:#ffd400; --blauw:#0d2b6e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#000; color:#fff;
+    font:16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select:none; user-select:none; touch-action:none; }
+  #scherm, #scherm canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  [hidden] { display:none !important; }
+  .arcade { font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif; font-weight:900; font-style:italic; letter-spacing:.02em; }
+  .rand { text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+
+  /* ---------- menu ---------- */
+  #menu { position:fixed; inset:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:18px;
+    background: linear-gradient(180deg, rgba(5,10,30,.35), rgba(5,10,30,.82)); }
+  .paneel { width:min(980px,100%); background:rgba(8,14,34,.86); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px 26px;
+    box-shadow:0 24px 70px rgba(0,0,0,.55); }
+  h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:.95; color:#fff; text-shadow:3px 3px 0 var(--rood), 6px 6px 0 rgba(0,0,0,.45); }
+  .ondertitel { color:var(--geel); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:13px; margin:8px 0 16px; }
+  .kaarten { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:720px) { .kaarten { grid-template-columns:1fr; } }
+  .baankaart { all:unset; cursor:pointer; display:block; background:#13204a; border:3px solid rgba(255,255,255,.12); border-radius:14px; overflow:hidden; }
+  .baankaart:hover { border-color:rgba(255,255,255,.4); }
+  .baankaart.gekozen { border-color:var(--geel); box-shadow:0 0 0 3px rgba(255,212,0,.25); }
+  .baankaart:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .baankaart canvas { display:block; width:100%; height:auto; background:radial-gradient(circle at 50% 40%, #2a4a8f, #0e1a3d); }
+  .baankaart .tekst { padding:10px 12px 12px; }
+  .niveau { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:6px; }
+  .baankaart .naam { font-weight:800; font-size:17px; margin-top:6px; }
+  .baankaart .info { font-size:13px; color:#b9c6e6; }
+  .rij { display:flex; flex-wrap:wrap; gap:18px; margin:18px 0 6px; align-items:flex-start; }
+  .groep { display:flex; flex-direction:column; gap:6px; }
+  .groep > span { font-size:12px; color:#9fb2dd; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+  .knoppen { display:flex; gap:6px; }
+  .keus { font:700 14px system-ui,sans-serif; color:#fff; background:#1c2b5c; border:2px solid rgba(255,255,255,.15); border-radius:9px; padding:8px 12px; cursor:pointer; }
+  .keus.gekozen { background:#fff; color:#0b1a44; border-color:#fff; }
+  .keus:focus-visible, button:focus-visible { outline:3px solid var(--geel); outline-offset:2px; }
+  #m-start { font:900 italic 22px "Arial Black", system-ui, sans-serif; color:#fff; background:var(--rood); border:0; border-radius:12px; padding:14px 30px; cursor:pointer; margin-top:16px; box-shadow:0 4px 0 #8c1410; }
+  #m-start:hover { background:#f0362d; }
+  #m-record { color:#ffe680; font-weight:600; font-size:14px; margin-top:10px; }
+  details { margin-top:14px; font-size:14px; color:#c9d4ef; }
+  summary { cursor:pointer; font-weight:700; color:#fff; }
+  table.toetsen { border-collapse:collapse; margin-top:8px; }
+  table.toetsen th, table.toetsen td { text-align:left; padding:3px 10px 3px 0; vertical-align:top; }
+  table.toetsen th { color:#9fb2dd; font-weight:600; }
+  kbd { display:inline-block; min-width:22px; padding:1px 6px; border-radius:5px; text-align:center; background:#1b2a55; border:1px solid #3c5397; border-bottom-width:3px; font:600 13px ui-monospace,monospace; color:#fff; }
+  .klein { font-size:12px; color:#8ea0c9; margin-top:14px; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; inset:0; pointer-events:none; }
+  .hud-blok { position:absolute; }
+  #hb-ronde { left:46px; top:10px; }
+  #hb-tijd { left:50%; top:6px; transform:translateX(-50%); text-align:center; }
+  #hb-positie { right:16px; top:10px; text-align:right; }
+  .label { font-size:13px; font-weight:900; font-style:italic; color:#fff; letter-spacing:.08em; }
+  .groot { font-size:clamp(30px,5vw,52px); line-height:1; color:#7dff5a; }
+  #h-tijd { font-size:clamp(48px,8vw,84px); line-height:1; color:#ffd400; }
+  #h-tijd.laag { color:#ff3b30; }
+  #h-rondetijd { font-size:16px; color:#fff; }
+  #h-rondes { white-space:pre; font:700 13px ui-monospace,monospace; color:#fff; margin-top:6px; text-shadow:1px 1px 0 #000; }
+  #hb-meter { right:16px; bottom:14px; width:220px; background:rgba(0,0,0,.45); border-radius:12px; padding:8px 12px 10px; }
+  #h-snelheid { font-size:44px; line-height:1; }
+  .eenheid { font-size:14px; font-weight:800; }
+  #h-versn { position:absolute; right:12px; top:10px; font-size:24px; color:#ffd400; }
+  .toerenbalk { height:10px; background:rgba(255,255,255,.18); border-radius:5px; margin-top:6px; overflow:hidden; }
+  #h-toeren { height:100%; width:0; border-radius:5px; }
+  #minikaart { position:absolute; left:12px; bottom:12px; width:170px; height:170px; background:rgba(0,20,60,.35); border-radius:12px; }
+  #h-cam { position:absolute; right:16px; bottom:118px; font-size:15px; color:#fff; background:rgba(0,0,0,.45); padding:2px 8px; border-radius:6px; }
+  #h-pauze { position:absolute; right:16px; top:84px; pointer-events:auto; font:700 13px system-ui; color:#fff; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:6px 10px; cursor:pointer; }
+  #melding { position:fixed; left:50%; top:34%; transform:translate(-50%,-50%); font-size:clamp(26px,5vw,52px); color:#ffd400; text-align:center; white-space:nowrap; pointer-events:none; }
+  #melding.klein { font-size:24px; }
+  #lichten { position:fixed; left:50%; top:20%; transform:translateX(-50%); display:flex; gap:14px; background:#111; padding:12px 16px; border-radius:16px; border:3px solid #333; }
+  #lichten i { width:44px; height:44px; border-radius:50%; background:#3a0b0b; display:block; }
+  #lichten[data-stand="1"] i:nth-child(-n+1), #lichten[data-stand="2"] i:nth-child(-n+2), #lichten[data-stand="3"] i:nth-child(-n+3) { background:#ff2a1f; box-shadow:0 0 22px #ff2a1f; }
+  #lichten[data-stand="groen"] i { background:#3dff5a; box-shadow:0 0 22px #3dff5a; }
+
+  /* ---------- uitslag en pauze ---------- */
+  .venster { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,10,.6); padding:16px; }
+  .venster .paneel { width:min(560px,100%); }
+  .venster h2 { margin:0 0 12px; font-size:40px; color:#fff; text-shadow:3px 3px 0 var(--rood); }
+  .venster table { width:100%; border-collapse:collapse; margin-bottom:10px; }
+  .venster th, .venster td { text-align:left; padding:6px 4px; border-bottom:1px solid rgba(255,255,255,.12); }
+  .venster th { color:#9fb2dd; font-weight:600; width:45%; }
+  .venster ol { margin:6px 0 0; padding-left:0; list-style:none; }
+  .venster li { padding:3px 0; } .venster li span { color:#9fb2dd; }
+  .vknop { font:800 16px system-ui,sans-serif; color:#fff; background:#1c2b5c; border:2px solid rgba(255,255,255,.25); border-radius:10px; padding:10px 18px; cursor:pointer; margin:12px 8px 0 0; }
+  .vknop.hoofd { background:var(--rood); border-color:var(--rood); }
+  #u-naam { font:700 18px system-ui; padding:8px 10px; border-radius:8px; border:2px solid #3c5397; background:#0b1430; color:#fff; width:12ch; text-transform:uppercase; }
+  #u-record { color:#ffe680; font-weight:700; min-height:1.4em; }
+
+  /* ---------- aanraken ---------- */
+  #aanraak { position:fixed; inset:auto 0 0 0; height:42%; pointer-events:none; }
+  #aanraak div { position:absolute; bottom:16px; width:96px; height:96px; border-radius:50%; background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.45);
+    display:flex; align-items:center; justify-content:center; font:900 18px system-ui; pointer-events:auto; touch-action:none; text-shadow:0 1px 3px #000; }
+  #aanraak div.in { background:rgba(255,212,0,.45); }
+  #aanraak [data-aanraak=links] { left:16px; } #aanraak [data-aanraak=rechts] { left:124px; }
+  #aanraak [data-aanraak=rem] { right:124px; } #aanraak [data-aanraak=gas] { right:16px; width:110px; height:110px; background:rgba(60,220,90,.25); }
+  body.aanraak #minikaart { bottom:auto; top:112px; width:96px; height:96px; }
+  body.aanraak #h-rondes { display:none; }
+  body.aanraak #hb-meter { bottom:auto; top:86px; right:16px; width:160px; }
+  body.aanraak #h-snelheid { font-size:32px; }
+  body.aanraak #h-pauze { top:auto; bottom:22px; right:50%; transform:translateX(50%); }
+  body.aanraak #h-cam { bottom:auto; top:150px; }
+  #aanraak [data-aanraak=rem] { right:140px; }
+</style>
+<link rel="stylesheet" href="race-touch.css"></head>
+<body><a id="race-terug" href="../">‹ Speelhal</a><script src="canyon-scenery.js"></script><script src="canyon-stockcar.js"></script><script src="daytona-extra-scenery.js"></script><script src="race-touch.js"></script>
+<div id="scherm"></div>
+
+<main id="menu">
+  <div class="paneel">
+    <h1 class="arcade">DAYTONA USA</h1>
+    <div class="ondertitel">HTML5-nabouw · de drie banen uit het origineel</div>
+    <div class="kaarten">
+      <button class="baankaart" data-baan="0" type="button"><canvas width="300" height="170"></canvas>
+        <div class="tekst"><span class="niveau">Beginner</span><div class="naam">Three Seven Speedway</div><div class="info">Ovaal · 1,5 km · 8 ronden</div></div></button>
+      <button class="baankaart" data-baan="1" type="button"><canvas width="300" height="170"></canvas>
+        <div class="tekst"><span class="niveau">Gevorderd</span><div class="naam">Dinosaur Canyon</div><div class="info">Canyon met tunnel · 3,8 km · 4 ronden</div></div></button>
+      <button class="baankaart" data-baan="2" type="button"><canvas width="300" height="170"></canvas>
+        <div class="tekst"><span class="niveau">Expert</span><div class="naam">Seaside Street Galaxy</div><div class="info">Stad en kust · 8 km · 2 ronden</div></div></button>
+    </div>
+
+    <button id="m-start" type="button" disabled>▶ START RACE</button>
+    <p id="race-laden" role="status">Baaninformatie laden…</p>
+    <div id="m-record"></div>
+    <details class="race-uitgebreid">
+      <summary>Race-instellingen</summary>
+      <div class="rij">
+      <div class="groep"><span>Versnellingsbak</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="bak" data-waarde="auto">Automaat</button>
+        <button class="keus" type="button" data-instel="bak" data-waarde="hand">Handbak (4)</button></div></div>
+      <div class="groep"><span>Ronden</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="ronden" data-waarde="normaal">Zoals origineel</button>
+        <button class="keus" type="button" data-instel="ronden" data-waarde="kort">Kort</button></div></div>
+      <div class="groep"><span>Tijdslimiet</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="tijd" data-waarde="true">Aan</button>
+        <button class="keus" type="button" data-instel="tijd" data-waarde="false">Uit</button></div></div>
+      <div class="groep"><span>Automatisch gas</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="autogas" data-waarde="true">Aan</button>
+        <button class="keus" type="button" data-instel="autogas" data-waarde="false">Uit</button></div></div>
+      <div class="groep"><span>Touchstuur</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="sturen" data-waarde="ring">Joystick</button>
+        <button class="keus" type="button" data-instel="sturen" data-waarde="slepen">Vegen</button></div></div>
+      <div class="groep"><span>Touchgevoel</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="gevoel" data-waarde="precies">Precies</button>
+        <button class="keus" type="button" data-instel="gevoel" data-waarde="direct">Direct</button></div></div>
+      <div class="groep"><span>Geluid</span><div class="knoppen">
+        <button class="keus" type="button" data-instel="geluid" data-waarde="true">Aan</button>
+        <button class="keus" type="button" data-instel="geluid" data-waarde="false">Uit</button></div></div>
+      </div>
+    </details>
+    <details>
+      <summary>Besturing</summary><p>Op touch: houd de joystick links vast en beweeg je duim horizontaal. Kleine bewegingen sturen minder scherp; loslaten zet het stuur recht. De rode REM blijft apart. Automatisch gas hervat zodra je REM loslaat. Kies Vegen om direct op het wegdek te sturen.</p>
+      <table class="toetsen">
+        <tr><th>Sturen</th><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><th>Gas</th><td><kbd>↑</kbd> of <kbd>X</kbd></td></tr>
+        <tr><th>Remmen</th><td><kbd>↓</kbd> of <kbd>Z</kbd></td></tr>
+        <tr><th>Schakelen (handbak)</th><td><kbd>A</kbd> lager · <kbd>S</kbd> hoger</td></tr>
+        <tr><th>Camera V1–V4</th><td><kbd>C</kbd> of <kbd>1</kbd>–<kbd>4</kbd></td></tr>
+        <tr><th>Pauze · geluid</th><td><kbd>P</kbd>/<kbd>Esc</kbd> · <kbd>M</kbd></td></tr>
+        <tr><th>Gamepad</th><td>stick sturen, RT gas, LT rem, LB/RB schakelen, Y camera</td></tr>
+      </table>
+      <p>Tip: laat in een scherpe bocht heel even het gas los of tik de rem aan, dan glijdt de auto de bocht door (powerslide). Elke ronde krijg je extra tijd.</p>
+    </details>
+    <p class="klein">Geïnspireerd op Daytona USA (SEGA, 1994). De baanvormen komen uit de pc-versie (1996); auto's, besturing, tegenstanders en code zijn nieuw gemaakt door Jan Tiemen Reinders.</p>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <div class="hud-blok" id="hb-ronde"><div class="label rand">LAP</div><div class="groot arcade rand" id="h-ronde">1/8</div>
+    <div class="arcade rand" id="h-rondetijd">0'00"00</div><div id="h-rondes"></div></div>
+  <div class="hud-blok" id="hb-tijd"><div class="label rand">TIME</div><div class="arcade rand" id="h-tijd">60</div></div>
+  <div class="hud-blok" id="hb-positie"><div class="label rand">POSITION</div><div class="groot arcade rand" id="h-positie">20/20</div></div>
+  <canvas id="minikaart" width="170" height="170"></canvas>
+  <div class="hud-blok" id="hb-meter"><span class="arcade" id="h-snelheid">0</span> <span class="eenheid">km/h</span><span class="arcade" id="h-versn">A1</span>
+    <div class="toerenbalk"><div id="h-toeren"></div></div></div>
+  <div id="h-cam" class="arcade">V2</div><button id="race-auto" type="button" aria-pressed="false">Auto-gas</button>
+  <button id="h-pauze" type="button">❚❚ Pauze</button>
+</div>
+<div id="melding" class="arcade rand" hidden></div>
+<div id="lichten" hidden><i></i><i></i><i></i></div>
+
+<div id="aanraak" hidden>
+  <button type="button" id="racestuur" tabindex="-1" aria-label="Joystick: beweeg naar links of rechts"><span class="rim-links" aria-hidden="true">‹</span><span class="schijf" aria-hidden="true">↔</span><span class="rim-rechts" aria-hidden="true">›</span></button>
+  <button type="button" data-aanraak="rem" tabindex="-1">REM</button><button type="button" data-aanraak="gas" tabindex="-1">GAS</button>
+</div>
+
+<div id="uitslag" class="venster" hidden>
+  <div class="paneel" role="dialog" aria-labelledby="u-titel">
+    <h2 class="arcade" id="u-titel">Finish!</h2>
+    <table id="u-regels"></table>
+    <div id="u-record"></div>
+    <div id="u-naam-blok" hidden>
+      <label for="u-naam">Je staat in de top 5! Naam:</label>
+      <input id="u-naam" maxlength="10" autocomplete="off"> <button class="vknop hoofd" id="u-naam-bewaar" type="button">Bewaar</button>
+    </div>
+    <h3 style="margin:16px 0 0">Beste races op deze baan</h3>
+    <ol id="u-top"></ol>
+    <p style="margin:8px 0 0;color:#9fb2dd">Ronderecord: <b id="u-ronde-record" style="color:#fff">--</b></p>
+    <button class="vknop hoofd" id="u-opnieuw" type="button">Nog een keer</button>
+    <button class="vknop" id="u-menu" type="button">Andere baan</button>
+  </div>
+</div>
+
+<div id="pauze" class="venster" hidden>
+  <div class="paneel" role="dialog" aria-label="Pauze">
+    <h2 class="arcade">Pauze</h2>
+    <button class="vknop hoofd" id="p-door" type="button">Doorgaan</button>
+    <button class="vknop" id="p-opnieuw" type="button">Opnieuw starten</button>
+    <button class="vknop" id="p-menu" type="button">Andere baan</button>
+  </div>
+</div>
+
+<script src="daytona-modern-data.js"></script>
+<script src="daytona-modern-app.js"></script>
+<script type="module">
+const start=document.getElementById('m-start');
+const notice=document.getElementById('race-laden');
+try {
+ const [THREE,data]=await Promise.all([
+   import('../../gedeeld/three/three.module.min.js'),
+   window.DaytonaModernData.load(new URL('nabouw.html',location.href))
+ ]);
+ start.disabled=false;
+ window.DaytonaModernStart(THREE,data);
+ notice.hidden=true;
+}catch(error){
+ console.warn('Daytona: gegevens of beeldmotor niet beschikbaar.', error);
+ start.disabled=true;
+ notice.replaceChildren(document.createTextNode('De vernieuwde race kon de baaninformatie niet laden. '));
+ const link=document.createElement('a');
+ link.href='nabouw.html';
+ link.textContent='Probeer de bestaande HTML5-nabouw.';
+ notice.appendChild(link);
+}
+</script>
+
+
+</body>
+</html>
