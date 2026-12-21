@@ -73,6 +73,7 @@
     <p><b>Model.</b> Banen in het magneetveld zijn klassiek (r = m·v/(B·q)); met <i>energieverlies</i> neemt de straal geleidelijk af. Atoommassa's komen uit de gedeelde nuclidentabel van Oefenlab (dezelfde als in Radioactief verval); Kr-92 is aangevuld (91,926173 u). Constanten: m<sub>p</sub> = 1,007276 u, m<sub>n</sub> = 1,008665 u, m<sub>e</sub> = 0,000549 u, 1 u ≙ 931,49 MeV. De grafiek van de bindingsenergie per nucleon gebruikt per massagetal de sterkst gebonden stabiele kern. Feynmandiagrammen voor annihilatie en paarproductie zijn vereenvoudigd tot één voorbeeld.</p>
     <p><b>Opgaven.</b> In de stijl van het boek: bellenvatfoto analyseren, lineaire versneller, massadefect, bindingsenergie, kerncentrale, de zon, K-vangst bij waterstof, drie generaties, quarks en feynmandiagrammen.</p>
     <p><b>Andere labs.</b> Vervalvergelijkingen, halveringstijd en dosis: Radioactief verval. Kettingreactie, kerncentrale en fusiereactor: Kernsplijting en kernfusie. Botsingen en impuls: Impuls en botsingen. Atoommodellen: Natuurwetten en modellen. Voortgang blijft alleen in deze browser (localStorage).</p>
+    <p><b>Bronnen.</b> De vier bellenvatfoto's (2-meterbellenvat van CERN, 1972; sporen achteraf gekleurd) komen uit J. Woithe, R. Schmidt en F. Naumann, <i>Track inspection: how to spot subatomic particles</i>, Science in School 46 (2019), © CERN, licentie CC BY 4.0. De vragen bij de foto's volgen de activiteiten uit dat artikel.</p>
   </details>
 </div>
 
@@ -207,6 +208,7 @@ function beschrijf() {
   if (t === 'behoud') return `Deeltjesvergelijking ${kaal(M.vgl(S.L, S.R))} met een tabel van lading, baryongetal en leptongetallen`;
   if (t === 'hadron') return `Deeltje van de quarks ${S.q.map(M.qSym).join(' ')}`;
   if (t === 'standaard') return 'Het standaardmodel: quarks, leptonen en wisselwerkingsdeeltjes';
+  if (t === 'foto') return `Echte bellenvatfoto van CERN: ${FOTOS[S.i].alt}`;
   if (t === 'feynman') return `Feynmandiagram: ${M.FEYNMAN.find(f => f.id === S.f)?.n || ''}`;
   return 'Beeld bij kern- en deeltjesprocessen';
 }
@@ -233,7 +235,7 @@ function lus(ts) {
 requestAnimationFrame(lus);
 function teken() {
   ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  ({ bellenvat: tekenBellenvat, detector: tekenDetector, linac: tekenLinac, shower: tekenShower, krachten: tekenKrachten, massa: tekenMassa, curve: tekenCurve, behoud: tekenBehoud, hadron: tekenHadron, standaard: tekenStandaard, feynman: tekenFeynman }[S.type] || (() => {}))();
+  ({ bellenvat: tekenBellenvat, detector: tekenDetector, linac: tekenLinac, shower: tekenShower, krachten: tekenKrachten, massa: tekenMassa, curve: tekenCurve, behoud: tekenBehoud, hadron: tekenHadron, standaard: tekenStandaard, feynman: tekenFeynman, foto: tekenFoto }[S.type] || (() => {}))();
 }
 let RNG = 1; const rr = () => (RNG = (RNG * 1664525 + 1013904223) >>> 0) / 4294967296;
 
@@ -600,6 +602,54 @@ function renderResultaat() {
   $('#nog').onclick = () => startRonde(R.level);
 }
 
+/* ---------- echte bellenvatfoto's (CERN, CC BY 4.0) ---------- */
+const FOTOS = [
+  { src: 'media/cern-bellenvat-1.jpg', naam: 'Foto 1: twee spiralen', alt: 'een rood en een blauw gekleurd spoor dat spiraliseert', crop: [170, 0, 600, 335],
+    vragen: [
+      { q: 'Welk gekleurd spoor is van een positief geladen deeltje?', o: ['het blauwe spoor', 'het rode spoor'], a: 0, u: 'Blauw buigt omlaag. Linkerhandregel: B komt uit het papier je handpalm in, vingers naar rechts (de beweging), dan wijst je duim omlaag. Dat klopt voor positief. Rood buigt omhoog: negatief.' },
+      { q: 'Waarom zijn de sporen spiralen en geen cirkels?', o: ['Het deeltje verliest energie door te ioniseren; langzamer geeft een kleinere straal.', 'Het magneetveld wordt naar het midden toe zwakker.', 'Het deeltje wordt onderweg zwaarder.'], a: 0, u: 'r = m·v/(B·q): als v kleiner wordt, wordt r kleiner.' }] },
+  { src: 'media/cern-bellenvat-2.jpg', naam: 'Foto 2: vier sporen vergelijken', alt: 'vier gekleurde sporen met de nummers 1 tot en met 4', crop: [180, 40, 1160, 300],
+    labels: [[1, 253, 100], [2, 337, 110], [3, 537, 205], [4, 857, 232]],
+    vragen: [
+      { q: 'Welk genummerd spoor is van een positief geladen deeltje?', o: ['spoor 4', 'spoor 1', 'spoor 2', 'spoor 3'], a: 0, u: 'Spoor 4 buigt omlaag: positief. Sporen 1, 2 en 3 buigen omhoog: negatief.' },
+      { q: 'Sporen 1, 2 en 3 zijn van elektronen. Welk elektron was het snelst?', o: ['het elektron van spoor 2', 'het elektron van spoor 1', 'het elektron van spoor 3'], a: 0, u: 'Spoor 2 heeft de grootste straal. Bij dezelfde massa en lading geldt: grotere r, grotere v. Daarna volgt 1, dan 3.' }] },
+  { src: 'media/cern-bellenvat-3.jpg', naam: 'Foto 3: sporen herkennen', alt: 'een groen, twee blauwe en een paars gekleurd spoor', crop: [360, 20, 1180, 330],
+    vragen: [
+      { q: 'Het paarse spoor buigt omlaag, begint aan een ander spoor en is maar weinig gekromd. Van welk deeltje is het?', o: ['een proton', 'een elektron', 'een positron'], a: 0, u: 'Omlaag: positief. Weinig gekromd bij een lage snelheid: zwaar. Het is een proton uit het vloeibare waterstof, dat werd weggestoten.' },
+      { q: 'De twee blauwe sporen beginnen in hetzelfde punt: één buigt omhoog, één omlaag. Waar komen ze vandaan?', o: ['Een foton zonder spoor maakte een elektron en een positron (paarproductie).', 'Een proton viel uit elkaar in twee elektronen.', 'Een neutron maakte twee protonen.'], a: 0, u: 'Een elektron (omhoog) en een positron (omlaag) samen: paarproductie. Het foton zelf is ongeladen en laat geen spoor achter.' },
+      { q: 'Het groene spoor buigt omhoog en spiraliseert. Wat is het?', o: ['een elektron', 'een positron', 'een proton'], a: 0, u: 'Omhoog: negatief. Een kleine spiraal: licht en het verliest snel energie. Een elektron.' }] },
+  { src: 'media/cern-bellenvat-4.jpg', naam: 'Foto 4: een pion vervalt', alt: 'een groen spoor, een kort blauw spoor en een bruine cirkel', crop: null,
+    vragen: [
+      { q: 'Het groene spoor is van een pion: π⁺, π⁻ of π⁰. Welke?', o: ['π⁺', 'π⁻', 'π⁰'], a: 0, u: 'Het spoor buigt omlaag: positief. Een π⁰ laat geen spoor achter.' },
+      { q: 'Aan het eind van het groene spoor ontstaan een antimuon en een muonneutrino. Waarom zie je maar één nieuw spoor (blauw)?', o: ['Het neutrino is ongeladen en ioniseert niet.', 'Het neutrino is te zwaar.', 'Het antimuon laat geen spoor achter.'], a: 0, u: 'π⁺ → μ⁺ + ν<sub>μ</sub>. Alleen het geladen antimuon laat een spoor achter.' },
+      { q: 'Het antimuon vervalt in een lichter, positief deeltje: het bruine spoor. Welk deeltje is dat?', o: ['een positron', 'een proton', 'een elektron'], a: 0, u: 'Het buigt omlaag: positief. Lichter dan een muon (207 mₑ), dus geen proton: een positron.' }] }
+];
+const FOTO_IMG = FOTOS.map(f => { const im = new Image(); im.onload = () => { DIRTY = true; }; im.src = f.src; return im; });
+function tekenFoto() {
+  const f = FOTOS[S.i], im = FOTO_IMG[S.i];
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  if (!im.complete || !im.naturalWidth) { tekst('foto laden…', W / 2, H / 2, { uitlijn: 'center', grootte: 14, kleur: K.soft }); return; }
+  const iw = im.naturalWidth, ih = im.naturalHeight, sx = iw / 1200;
+  const teken = (cx, cy, cw, ch, x, y, w, h) => {
+    ctx.drawImage(im, cx * sx, cy * sx, cw * sx, ch * sx, x, y, w, h); ctx.strokeStyle = K.line; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+    (f.labels || []).forEach(([n, lx, ly]) => { if (lx < cx || lx > cx + cw || ly < cy || ly > cy + ch) return; const px = x + (lx - cx) / cw * w, py = y + (ly - cy) / ch * h; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(px, py - 5, 11, 0, 7); ctx.fill(); tekst(String(n), px, py, { uitlijn: 'center', grootte: 15, kleur: K.vak }); });
+  };
+  const vol = [0, 0, 1200, ih / sx], top = 30;
+  tekst(f.naam, 10, 20, { grootte: 14, kleur: K.vak });
+  if (f.crop) {
+    const h1 = Math.min((W - 20) * vol[3] / 1200, H * 0.26);
+    teken(...vol, 10, top, (W - 20), h1);
+    const [cx, cy, x1, y1] = f.crop, cw = x1 - cx, ch = y1 - cy, y2 = top + h1 + 26, hmax = H - y2 - 44, w2 = Math.min(W - 20, hmax * cw / ch), h2 = w2 * ch / cw;
+    tekst('ingezoomd', 10, y2 - 6, { grootte: 12, kleur: K.soft, vet: false });
+    ctx.strokeStyle = K.vak; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.strokeRect(10 + cx / 1200 * (W - 20), top + cy / vol[3] * h1, cw / 1200 * (W - 20), ch / vol[3] * h1); ctx.setLineDash([]);
+    teken(cx, cy, cw, ch, (W - w2) / 2, y2, w2, h2);
+  } else {
+    const w = Math.min(W - 20, (H - 100) * 1200 / vol[3]), h = w * vol[3] / 1200; teken(...vol, (W - w) / 2, top + 10, w, h);
+  }
+  tekst('Deeltjes komen van links · B uit het papier (⊙)', 10, H - 26, { grootte: 13 });
+  tekst('Foto: CERN, 2-meterbellenvat (1972), CC BY 4.0', 10, H - 8, { grootte: 11, kleur: K.soft, vet: false });
+}
+
 /* =====================================================================
    VRIJ PROBEREN
    ===================================================================== */
@@ -614,7 +664,8 @@ const SIT = [
   { n: 'Behoudswetten: bouw een proces', soort: 'behoud' },
   { n: 'Quarks combineren', soort: 'hadron' },
   { n: 'Het standaardmodel', soort: 'standaard' },
-  { n: 'Feynmandiagrammen', soort: 'feynman' }
+  { n: 'Feynmandiagrammen', soort: 'feynman' },
+  { n: 'Echte bellenvatfoto\'s van CERN', soort: 'foto' }
 ];
 const LU_SOORT = {
   bellenvat: ['De rode pijl is de lorentzkracht. Die staat altijd loodrecht op de snelheid: het deeltje gaat in een cirkel.', 'Maak B groter: de cirkel wordt kleiner. Maak v groter: de cirkel wordt groter. r = m·v/(B·q).', 'Zet energieverlies aan: het deeltje ioniseert, wordt langzamer en de baan wordt een spiraal.', 'Vergelijk een elektron met een proton bij dezelfde snelheid: het proton is 1836 keer zo zwaar.'],
@@ -627,10 +678,11 @@ const LU_SOORT = {
   behoud: ['Kies een proces of bouw er zelf een.', 'Onder elk deeltje staan lading, baryongetal en leptongetallen. Rechts zie je of ze behouden zijn.', 'Probeer omkeren en kruisen: de wetten blijven kloppen.'],
   hadron: ['Drie quarks met drie kleuren samen zijn kleurloos: een baryon.', 'Een quark met een antiquark is ook kleurloos: een meson.', 'Twee quarks samen kan niet: niet kleurloos.'],
   standaard: ['Drie generaties quarks en leptonen, en de wisselwerkingsdeeltjes.', 'Alle gewone materie bestaat uit de eerste generatie: up, down en het elektron.'],
+  foto: ['Dit zijn echte foto\'s uit het 2-meterbellenvat van CERN. De sporen zijn achteraf gekleurd.', 'Deeltjes komen van links en het magneetveld komt uit het papier. Positief buigt dan omlaag, negatief omhoog.', 'Een kleine, strakke spiraal hoort bij een licht deeltje dat energie verliest; een zwak gekromd spoor bij een snel of zwaar deeltje.'],
   feynman: ['De tijd loopt omhoog. Een rechte lijn met pijl is een quark of lepton, een golflijn een wisselwerkingsdeeltje.', 'Een pijl naar beneden is een antideeltje.', 'In elk knooppunt is de lading behouden.']
 };
 const VOORBEELDEN = M.PROCESSEN;
-let V = { i: 0, id: 'e-', B: 20, v: 2, Bd: 'in', verlies: false, did: 'e-', lid: 'p', U: 50, n: 6, zaad: 11, r: 'U233', k: 'U-235', pijl: null, L: ['n'], R: ['p', 'e-', 'vbe'], pr: 'bmin', q: ['u', 'u', 'd'], sel: null, f: 'beta' };
+let V = { foto: 0, i: 0, id: 'e-', B: 20, v: 2, Bd: 'in', verlies: false, did: 'e-', lid: 'p', U: 50, n: 6, zaad: 11, r: 'U233', k: 'U-235', pijl: null, L: ['n'], R: ['p', 'e-', 'vbe'], pr: 'bmin', q: ['u', 'u', 'd'], sel: null, f: 'beta' };
 const KEUZE_L = ['', 'n', 'p', 'e-', 'e+', 'mu-', 'pi+', 'pi-', 'g', 've', 'vbe', 'pb', 'L0'], KEUZE_R = ['', 'p', 'n', 'e-', 'e+', 'mu-', 'mu+', 've', 'vbe', 'vm', 'vbm', 'g', 'pi-', 'pi0', 'pb'];
 const SCHAAL_BV = { 'e-': 1, 'e+': 1, 'mu-': 1, p: 1, a: 1 };
 function startVrij(i = V.i) { V.i = i; vrijBeeld(SIT[i]); }
@@ -646,6 +698,7 @@ function vrijBeeld(s) {
   if (s.soort === 'behoud') { const b = M.behoud(V.L, V.R, { kern: V.kern }); toonScene({ type: 'behoud', L: V.L, R: V.R, kern: V.kern }, ['Behoudswetten', b.ok ? 'Dit proces kan.' : 'Dit proces kan niet: ' + kaal(b.fout)]); }
   if (s.soort === 'hadron') { const h = M.hadron(V.q); toonScene({ type: 'hadron', q: V.q }, ['Quarks', h.soort === 'geen' ? 'Niet kleurloos: bestaat niet los.' : `${h.soort}${h.naam ? ': ' + h.naam : ''}, lading ${M.breuk(h.Q)} e`]); }
   if (s.soort === 'standaard') toonScene({ type: 'standaard', sel: V.sel }, ['Het standaardmodel', 'Kies een deeltje voor meer uitleg.']);
+  if (s.soort === 'foto') toonScene({ type: 'foto', i: V.foto }, ['Echte bellenvatfoto', FOTOS[V.foto].naam]);
   if (s.soort === 'feynman') { const f = M.FEYNMAN.find(x => x.id === V.f); toonScene({ type: 'feynman', f: V.f }, ['Feynmandiagram', `${f.proces}: ${f.kracht}`]); }
 }
 const groot = t => t[0].toUpperCase() + t.slice(1);
@@ -658,8 +711,8 @@ function renderVrij() {
     <div class="ctlrij" style="margin-top:8px">${schuif('bB', 'magneetveld B', 5, 60, 5, V.B, V.B + ' mT')}${schuif('bv', 'snelheid v', 0.5, 4, 0.1, V.v, fmt(V.v * (zwaar ? 1e6 : 1e7), 2) + ' m/s')}</div>
     ${knoppen('bd', [['in', 'B het papier in ⊗'], ['uit', 'B het papier uit ⊙']], V.Bd, 'Richting van het veld')}
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="bverlies" ${V.verlies ? 'checked' : ''}> energieverlies (spiraal, zoals in een bellenvat)</label>
-    <div class="fb info" id="bfb"></div>`; }
-  else if (s.soort === 'paar') inhoud = `<p>Op deze bellenvatfoto komt een foton van onderen binnen. Bij A gebeurt er iets. Het magneetveld staat het papier in.</p><div class="actions"><button type="button" class="btn" id="pspeel">▶ Speel af</button></div>`;
+    <div class="fb info" id="bfb"></div><div class="actions"><button type="button" class="btn sec" id="echt">Echt bekeken: een foto uit een bellenvat</button></div>`; }
+  else if (s.soort === 'paar') inhoud = `<p>Op deze bellenvatfoto komt een foton van onderen binnen. Bij A gebeurt er iets. Het magneetveld staat het papier in.</p><div class="actions"><button type="button" class="btn" id="pspeel">▶ Speel af</button><button type="button" class="btn sec" id="echt">Echt bekeken: paarproductie op een foto</button></div>`;
   else if (s.soort === 'detector') inhoud = `<p>Bij een botsing in het midden ontstaan deeltjes. Waar in de detector stopt elk deeltje?</p>${knoppen('did', [['e-', 'elektron'], ['g', 'foton'], ['p', 'proton'], ['n', 'neutron'], ['mu-', 'muon'], ['ve', 'neutrino']], V.did, 'Deeltje')}`;
   else if (s.soort === 'linac') inhoud = `<p>In een lineaire versneller gaat een deeltje door spleten met een spanning. Daartussen zitten buizen zonder veld.</p>${knoppen('lid', [['p', 'proton'], ['e-', 'elektron']], V.lid, 'Deeltje')}<div class="ctlrij" style="margin-top:8px">${schuif('lU', 'spanning per spleet', 10, 200, 10, V.U, V.U + ' kV')}${schuif('ln', 'aantal spleten', 2, 14, 1, V.n, V.n)}</div><div class="actions"><button type="button" class="btn" id="lstart">▶ Versnel</button></div>`;
   else if (s.soort === 'shower') inhoud = `<p>Kosmische straling: deeltjes uit de ruimte botsen op kernen in de atmosfeer.</p><div class="actions"><button type="button" class="btn" id="snieuw">▶ Nieuw deeltje uit de ruimte</button></div>`;
@@ -674,6 +727,9 @@ function renderVrij() {
   else if (s.soort === 'hadron') inhoud = `<p>Kies twee of drie quarks of antiquarks. Is het een bestaand deeltje?</p><div class="bouwrij">${[0, 1, 2].map(k => `<select id="hq${k}" aria-label="Quark ${k + 1}"><option value="" ${!V.q[k] ? 'selected' : ''}>–</option>${['u', 'd', 's', 'c', 'au', 'ad', 'as', 'ac'].map(x => `<option value="${x}" ${V.q[k] === x ? 'selected' : ''}>${M.qSym(x)} (${M.breuk(M.qLading(x))})</option>`).join('')}</select>`).join('')}</div>
     ${knoppen('hv', [['u,u,d', 'proton'], ['u,d,d', 'neutron'], ['u,ad', 'π⁺'], ['u,as', 'K⁺'], ['u,u', 'twee quarks']], V.q.join(), 'Voorbeelden')}`;
   else if (s.soort === 'standaard') inhoud = `<p>Het standaardmodel ordent alle elementaire deeltjes. Kies een deeltje.</p>${knoppen('sm', [['u', 'up'], ['d', 'down'], ['s', 'strange'], ['t', 'top'], ['e-', 'elektron'], ['mu-', 'muon'], ['ve', 'neutrino'], ['gluon', 'gluon'], ['foton', 'foton'], ['W', 'W'], ['Z', 'Z']], V.sel, 'Deeltje')}<div class="fb info" id="smfb">${V.sel ? SM_INFO[V.sel] : 'Higgsdeeltje: geeft de andere deeltjes massa; in 2012 gevonden bij CERN.'}</div>`;
+  else if (s.soort === 'foto') { const f = FOTOS[V.foto]; inhoud = `<p>Echte foto's uit een bellenvat van CERN. Bepaal met wat je weet welk deeltje welk spoor maakte.</p>${knoppen('ft', FOTOS.map((x, i) => [String(i), x.naam]), String(V.foto), 'Foto')}
+    ${f.vragen.map((v, j) => `<div class="card" style="margin-top:10px;padding:12px"><p style="margin:0 0 6px"><b>${j + 1}.</b> ${v.q}</p><div class="knoprij" role="group" aria-label="Antwoord op vraag ${j + 1}">${v.o.map((o, k) => [o, k]).sort((x, y) => ((x[1] + j + V.foto + 1) % v.o.length) - ((y[1] + j + V.foto + 1) % v.o.length)).map(([o, k]) => `<button type="button" class="chipbtn" data-fq="${j}" data-fo="${k}" aria-pressed="false">${o}</button>`).join('')}</div><div class="fb" id="ffb${j}" aria-live="polite" hidden></div></div>`).join('')}
+    <p class="small">Bron: CERN, CC BY 4.0. Uit: J. Woithe e.a., <i>Track inspection: how to spot subatomic particles</i>, Science in School 46 (2019).</p>`; }
   else if (s.soort === 'feynman') inhoud = `<p>Een feynmandiagram tekent een deeltjesproces. De tijd loopt van onder naar boven.</p>${knoppen('fy', M.FEYNMAN.map(f => [f.id, f.n]), V.f, 'Diagram')}`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie en verander de waarden. Het beeld laat zien wat er gebeurt.</p></div></details></div>
@@ -711,6 +767,13 @@ function renderVrij() {
   }
   if (s.soort === 'hadron') { const w = () => { V.q = [0, 1, 2].map(k => $('#hq' + k).value).filter(Boolean); if (V.q.length < 2) V.q = ['u', 'u', 'd']; vrijBeeld(s_); }; [0, 1, 2].forEach(k => $('#hq' + k).onchange = w); druk('hv', k => { V.q = k.split(','); renderVrij(); vrijBeeld(s_); }); }
   if (s.soort === 'standaard') druk('sm', k => { V.sel = k; $('#smfb').innerHTML = SM_INFO[k]; vrijBeeld(s_); });
+  if (s.soort === 'foto') {
+    druk('ft', k => { V.foto = +k; renderVrij(); vrijBeeld(s_); });
+    document.querySelectorAll('[data-fq]').forEach(b => b.onclick = () => { const j = +b.dataset.fq, k = +b.dataset.fo, v = FOTOS[V.foto].vragen[j], ok = k === v.a, fb = $('#ffb' + j);
+      document.querySelectorAll(`[data-fq="${j}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      fb.hidden = false; fb.className = ok ? 'fb good' : 'fb bad'; fb.innerHTML = ok ? `<b>✓ Goed.</b> ${v.u}` : `<b>✗ Nog niet.</b> Kijk welke kant het spoor op buigt en hoe sterk. Probeer het nog eens.`; });
+  }
+  if (s.soort === 'bellenvat' || s.soort === 'paar') $('#echt').onclick = () => { V.foto = s.soort === 'paar' ? 2 : 0; kiesS(SIT.findIndex(x => x.soort === 'foto')); };
   if (s.soort === 'feynman') druk('fy', k => { V.f = k; vrijBeeld(s_); });
 }
 
