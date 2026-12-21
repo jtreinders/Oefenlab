@@ -45,10 +45,12 @@
 .knoprij{display:flex;flex-wrap:wrap;gap:6px}
 .knoprij .chipbtn{min-width:3.2em}
 .telling th{text-transform:none;letter-spacing:0}
+.kernlaag{position:absolute;left:0;top:44px;width:100%;height:calc(100% - 92px)}
 .cyclijst{margin:0;padding-left:1.4em;display:grid;gap:4px}
 .cyclijst li[aria-current="step"]{font-weight:700;color:var(--vak)}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js"></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
@@ -65,7 +67,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Het beeld">
-      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij natuurwetten en modellen"></canvas></div>
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij natuurwetten en modellen"></canvas><canvas id="cvk" class="kernlaag" role="img" aria-label="Atoommodel" hidden></canvas></div>
       <div class="vbar">
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button>
@@ -99,6 +101,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import { maakKernbeeld, PROEF_ELEMENTEN } from '../../gedeeld/kernbeeld.js';
 const { fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -178,9 +181,24 @@ function toonScene(d, cap) {
   }
   if (d.type === 'systeem') S.w = M.worp(d.v0 || 12, 0.5, d.k ?? 0.012);
   if (d.type === 'biljart') S.duur = 4;
+  kernLaag(d);
   if (cap) caption(cap[0], cap[1]);
   cv.setAttribute('aria-label', beschrijf());
   legenda(); DIRTY = true;
+}
+/* Rutherford, Bohr, Chadwick en Schrödinger: het gedeelde kernbeeld (zoals in Periodiek systeem en Radioactief verval). */
+let KERN = null;
+const KERN_EL = { kern: 79, neutron: 2, wolk: 1 };
+function kernLaag(d) {
+  const c = $('#cvk'), b = d.type === 'atoom' ? M.ATOMEN[d.i].beeld : null, Z = KERN_EL[b];
+  if (!Z) { c.hidden = true; return; }
+  const el = { ...PROEF_ELEMENTEN.find(e => e.Z === Z), stof: 'geen' };
+  c.hidden = false;
+  try {
+    if (!KERN) KERN = maakKernbeeld(c, { element: el, banen: b === 'kern' });
+    else { KERN.zet(el); KERN.banen(b === 'kern'); }
+    KERN.weergave(b === 'wolk' ? 'wolk' : 'schillen');
+  } catch (e) { c.hidden = true; }
 }
 function beschrijf() {
   const t = S.type;
@@ -212,7 +230,7 @@ function legenda() {
   $('#legenda').innerHTML = h;
 }
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f || ''}</div><div class="hand">${t || ''}</div>`; }
-$('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
+$('#pauze').onclick = () => { PAUZE = !PAUZE; window.OefenlabAnimatie?.pause(PAUZE); $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
 $('#opnieuw').onclick = () => { S.tijd = 0; S.klaar = false; S.stil = false; S.wacht = false; if (S.type === 'schaal') S.kVan = 1; DIRTY = true; };
 
 /* ---------- lus ---------- */
@@ -507,13 +525,13 @@ function tekenAtoom() {
   if (a.beeld === 'deeltjes') { for (let k = 0; k < 9; k++) bol(cx + (k % 3 - 1) * R * 0.5, cy + (Math.floor(k / 3) - 1) * R * 0.5, R * 0.18, '#c9ced8'); }
   else if (a.beeld === 'bol') { const g_ = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R * 0.7); g_.addColorStop(0, '#e8ecf3'); g_.addColorStop(1, '#8b95a7'); ctx.beginPath(); ctx.arc(cx, cy, R * 0.7, 0, 7); ctx.fillStyle = g_; ctx.fill(); ctx.strokeStyle = K.ink; ctx.stroke(); }
   else if (a.beeld === 'krentenbol') { bol(cx, cy, R * 0.8, 'rgba(244,163,163,.6)'); for (let k = 0; k < 10; k++) { const an = k * 2.4, rr = R * 0.6 * Math.sqrt((k + 0.5) / 10); bol(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 6, '#1d4fd8'); tekst('−', cx + Math.cos(an) * rr, cy + Math.sin(an) * rr + 4, { uitlijn: 'center', grootte: 10, kleur: '#fff' }); } tekst('+', cx + R * 0.55, cy - R * 0.55, { grootte: 18, kleur: K.rood }); }
-  else if (a.beeld === 'kern' || a.beeld === 'schillen' || a.beeld === 'neutron') {
+  else if ($('#cvk').hidden && (a.beeld === 'kern' || a.beeld === 'schillen' || a.beeld === 'neutron')) {
     const n = a.beeld === 'neutron' ? 7 : 1; for (let k = 0; k < n; k++) bol(cx + (k ? Math.cos(k) * 6 : 0), cy + (k ? Math.sin(k * 2) * 6 : 0), a.beeld === 'neutron' ? 5 : 6, k % 2 ? '#9aa5b8' : '#ef6a6a');
     for (let s = 1; s <= 3; s++) { const rr = a.beeld === 'kern' ? R * (0.3 + 0.22 * s) : R * 0.25 * s * s / 2.2 + R * 0.12; ctx.beginPath(); if (a.beeld === 'kern') ctx.ellipse(cx, cy, rr, rr * 0.45, s * 0.9, 0, 7); else ctx.arc(cx, cy, rr, 0, 7); ctx.strokeStyle = K.line; ctx.lineWidth = 1.4; ctx.stroke();
       const an = t * (2.2 / s) + s; const ex = a.beeld === 'kern' ? cx + Math.cos(an) * rr * Math.cos(s * 0.9) - Math.sin(an) * rr * 0.45 * Math.sin(s * 0.9) : cx + Math.cos(an) * rr, ey = a.beeld === 'kern' ? cy + Math.cos(an) * rr * Math.sin(s * 0.9) + Math.sin(an) * rr * 0.45 * Math.cos(s * 0.9) : cy + Math.sin(an) * rr; bol(ex, ey, 5, K.blauw); }
     if (a.beeld === 'schillen') { const sx = W * 0.12, sw = W * 0.76, sy = H * 0.8; const grd = ctx.createLinearGradient(sx, 0, sx + sw, 0); ['#7b2cbf', '#3a0ca3', '#4361ee', '#4cc9f0', '#2dc653', '#ffd60a', '#f77f00', '#d00000'].forEach((c, k, l) => grd.addColorStop(k / (l.length - 1), c)); ctx.fillStyle = '#111'; ctx.fillRect(sx, sy, sw, 16);
       [656, 486, 434, 410].forEach(l => { const px = sx + (700 - l) / 320 * sw; ctx.fillStyle = l > 600 ? '#ff4d4d' : l > 470 ? '#2ec4ff' : '#7b5cff'; ctx.fillRect(px, sy, 3, 16); }); tekst('lijnenspectrum van waterstof', W / 2, sy + 32, { uitlijn: 'center', grootte: 12, kleur: K.soft }); }
-  } else if (a.beeld === 'wolk') { let z_ = 7; const rnd = () => (z_ = (z_ * 1664525 + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 900; k++) { const rr = -Math.log(1 - rnd() * 0.999) * R * 0.22, an = rnd() * 7; ctx.fillStyle = 'rgba(29,79,216,.28)'; ctx.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 2, 2); } bol(cx, cy, 4, '#ef6a6a'); }
+  } else if (a.beeld === 'wolk' && $('#cvk').hidden) { let z_ = 7; const rnd = () => (z_ = (z_ * 1664525 + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 900; k++) { const rr = -Math.log(1 - rnd() * 0.999) * R * 0.22, an = rnd() * 7; ctx.fillStyle = 'rgba(29,79,216,.28)'; ctx.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 2, 2); } bol(cx, cy, 4, '#ef6a6a'); }
   // tijdlijn
   const ty = H - 26, x0 = 30, x1 = W - 30; lijn([[x0, ty], [x1, ty]], K.line, 3);
   M.ATOMEN.forEach((q, k) => { const x = x0 + (x1 - x0) * k / (M.ATOMEN.length - 1); bol(x, ty, k === S.i ? 7 : 4, k === S.i ? K.vak : '#fff', k === S.i ? K.vak : K.ink); });
@@ -845,7 +863,7 @@ const REEKSEN = [
     { t: 'Lading en energie in een kring', p: 'Bij een knooppunt geldt I₁ = I₂ + I₃: <b>behoud van lading</b>. In een kring tellen de spanningen op tot de bronspanning: <b>behoud van energie</b> (spanning is energie per lading).', sc: { type: 'kring', U: 12, R1: 20, R2: 30, R3: 60 } }] },
   { n: 'Computermodellen', stappen: [
     { t: 'Kleine stapjes', p: 'Een computermodel rekent in kleine tijdstapjes dt. Bij een eenparige beweging: x := x + v·dt. Elke stap dezelfde verandering: een rechte lijn.', sc: { type: 'model', id: 'eenparig' }, model: 'eenparig' },
-    { t: 'Verval', p: 'Bij radioactief verval is de afname per stap evenredig met N zelf: dN := k·N·dt. Dat geeft exponentiële afname. Wat zit er niet in? Het toeval.', sc: { type: 'model', id: 'verval' }, model: 'verval' },
+    { t: 'Verval', p: 'Bij radioactief verval is de afname per stap evenredig met N zelf: dN := k·N·dt. Dat geeft exponentiële afname. Wat zit er niet in? Het toeval: welke kern vervalt, is kans.', sc: { type: 'model', id: 'verval' }, model: 'verval' },
     { t: 'Krachten: twee stappen', p: 'Bij een kracht reken je eerst a = F/m, dan de nieuwe v, dan de nieuwe x. Bij een veer is F = −C·u: de tweede afgeleide is evenredig met −u. Dat geeft een trilling.', sc: { type: 'model', id: 'veer' }, model: 'veer' },
     { t: 'Teken en Als … Dan', p: 'Luchtweerstand werkt altijd tegen v in: F<sub>w</sub> := −Teken(v)·k·v². Met <b>Als h ≤ 0 Dan Stop EindAls</b> stopt het model op de grond. Gebruik ≤, want precies 0 haal je met stapjes nooit.', sc: { type: 'model', id: 'val' }, model: 'val' },
     { t: 'Twee dimensies', p: 'In een vlak behandel je x en y apart: a<sub>x</sub> = −(x/r)·a en a<sub>y</sub> = −(y/r)·a. Alleen met de kwadratenwet (macht −2) sluit de ellips.', sc: { type: 'model', id: 'planeet', p: { macht: -2 } }, model: 'planeet' },
