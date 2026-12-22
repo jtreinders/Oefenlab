@@ -10924,5 +10924,26 @@
       "aardrijkskunde/hoogwater/lab.js",
       "aardrijkskunde/hoogwater/model.js"
     ]
+  },
+  {
+    "id": "wereld-in-cijfers-landen",
+    "publicatiedatum": null,
+    "titel": "Wereld in cijfers: twee landen vergelijken",
+    "omschrijving": "Zet twee landen naast elkaar en vergelijk inwoners, verstedelijking, welvaart, water en CO2-uitstoot.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldcijferslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2020
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldcijferslab/index.html",
+      "aardrijkskunde/wereldcijferslab/landen.js",
+      "aardrijkskunde/wereldcijferslab/landen.json"
+    ]
   }
 ]

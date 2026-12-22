@@ -2,6 +2,7 @@ import {formatNumber, history, recentHistory, showValue, yearLabel} from './bere
 import {bevolkingslabHref, mountPopulationModel, populationMonitor} from './bevolking.js';
 import {getIndicator, loadData} from './data.js';
 import {historyGraph, sparkline} from './grafieken.js';
+import {mountLanden} from './landen.js';
 import {mountResearch} from './onderzoek.js';
 import {button, element, sourceLink} from './interface.js';
 import {counterReading, currentPopulationReading, estimateDescription, makeClock} from './tellers.js';
@@ -77,7 +78,7 @@ function start(data) {
     const hash = window.location.hash;
     if (hash === '#onderzoek') showTab('onderzoek');
     if (hash === '#uitleg' || hash === '#bevolkingsmodel') showTab('uitleg');
-    if (hash === '#cijfers' || hash === '#vergelijken') showTab('cijfers');
+    if (hash === '#cijfers' || hash === '#vergelijken' || hash === '#landen') showTab('cijfers');
   }
 
   function areaControls() {
@@ -273,6 +274,9 @@ function start(data) {
   categoryControls();
   render();
   $('#vergelijking').append(comparison(data, () => getIndicator(data, 'co2'), true));
+  mountLanden($('#landenvergelijking')).then(() => {
+    if (window.location.hash === '#landen') $('#landen').scrollIntoView();
+  });
   mountResearch($('#opdrachten'), data, showIndicator);
   mountPopulationModel();
   $('#bronversie').textContent = `Gegevensmomentopname van ${data.snapshot.retrieved}.`;
@@ -283,6 +287,7 @@ function start(data) {
     for (const row of liveRows) updateMeter(row, now);
   }, pause);
   $('a[href="#vergelijken"]').addEventListener('click', () => comparisonTitle.focus({preventScroll: true}));
+  $('a[href="#landen"]').addEventListener('click', () => $('#landen-title').focus({preventScroll: true}));
   showTab('cijfers');
   showHash();
   window.addEventListener('hashchange', showHash);
