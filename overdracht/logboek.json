@@ -10841,5 +10841,26 @@
       "examentrainer/data/frans-vwo.json",
       "examentrainer/data/wiskunde-b-vwo.json"
     ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Van berg tot zandkorrel",
+    "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2016
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/model.js"
+    ]
   }
 ]
