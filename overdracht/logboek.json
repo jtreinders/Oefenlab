@@ -10819,5 +10819,27 @@
       "natuurkunde/natuurwetten-modellen/index.html",
       "natuurkunde/natuurwetten-modellen/media/geiger-marsden-opstelling.jpg"
     ]
+  },
+  {
+    "id": "examentrainer-scheikunde-frans-vwo",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: scheikunde vwo en Frans vwo erbij",
+    "omschrijving": "Oefen nu ook met examens scheikunde en Frans voor vwo, van 1999 tot en met 2026. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2013
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/data/index.json",
+      "examentrainer/data/scheikunde-vwo.json",
+      "examentrainer/data/frans-vwo.json",
+      "examentrainer/data/wiskunde-b-vwo.json"
+    ]
   }
 ]
