@@ -10709,5 +10709,26 @@
       "techniek/scheepvaarttechnieklab/ballastbeeld.js",
       "techniek/scheepvaarttechnieklab/lessen.js"
     ]
+  },
+  {
+    "id": "spoorweg-pneumatische-remroutes",
+    "publicatiedatum": null,
+    "titel": "Volg de lucht bij remmen en lossen",
+    "omschrijving": "De verdeelkleppen hebben zichtbare aanvoer- en uitlaatpoorten. Je ziet per rijtuig hoe het hulpreservoir de remcilinder voedt of lucht naar buiten ontsnapt en hoe de remreactie door de trein loopt.",
+    "vak": "techniek",
+    "lab": "techniek/spoorwegtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1997
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/spoorwegtechnieklab/luchtrem-routes.js",
+      "techniek/spoorwegtechnieklab/proeven.js"
+    ]
   }
 ]
