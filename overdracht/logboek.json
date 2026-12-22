@@ -10624,5 +10624,26 @@
       "techniek/procesindustrielab/model.js",
       "techniek/procesindustrielab/inhoud.js"
     ]
+  },
+  {
+    "id": "turbines-verbonden-stromen",
+    "publicatiedatum": null,
+    "titel": "Volg water, stoom en lucht door turbines",
+    "omschrijving": "De doorsneden van de waterturbines, stoomturbine en gasturbine laten de in- en uitlaat en de stroming langs de as duidelijker zien. Bekijk ook de draaiende lopers van boven.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1992
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/beeld.js",
+      "techniek/turbinelab/doorstroming.js",
+      "techniek/turbinelab/modules.js"
+    ]
   }
 ]

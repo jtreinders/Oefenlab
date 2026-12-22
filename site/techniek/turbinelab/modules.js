@@ -49,7 +49,7 @@ export const modules = [
     inputs:[C('type','Trappenprincipe',['Impuls','Reactie']),R('inlet','Inlaatdruk','bar absoluut',18,6,36,0.5),R('outlet','Uitlaatdruk','bar absoluut',2,1.1,5,0.1),R('temp','Inlaattemperatuur','°C',490,440,620,5),R('flow','Stoommassastroom','kg/s',18,0,36)],
     overlays:['Geen','Druk','Temperatuur'],
     steps:[
-      ['Inlaat en uitlaat','De inlaat voert warme stoom aan onder hoge druk. De doorsnede wordt ruimer per trap, omdat de stoom bij expansie meer ruimte inneemt.',0.2,'Druk'],
+      ['Inlaat en uitlaat','De inlaat voert warme stoom aan onder hoge druk. De doorsnede wordt ruimer per trap, omdat de stoom bij expansie meer ruimte inneemt. De stoom passeert de schoepkanalen rond de as en verlaat de behuizing via de uitlaat; de massieve aandrijfas voert zelf geen stoom.',0.2,'Druk'],
       ['Impuls en reactie','In een impulstrap valt de druk vooral over de vaste leidschoepen. In een reactietrap zet stoom ook verder uit in de rotorkanalen. Bij beide ontwerpen verandert de impuls van de stoom.',0.6],
       ['Naar de generator','Het stromende gas levert koppel op de rotor. De aandrijfas brengt het vermogen naar de generator. De stoom verlaat de laatste trap met een lagere temperatuur en druk.',0.9,'Temperatuur']
     ],
@@ -79,9 +79,9 @@ export const modules = [
     inputs:[C('site','Locatie',['Eigen instellingen',...Object.keys(locations)]),C('type','Turbinetype',['Pelton','Francis','Kaplan']),R('head','Vervalhoogte','m',80,3,500),R('flow','Beschikbaar debiet','m³/s',6,0,50,0.1),R('blade','Schoepopening of stand','%',100,15,100),R('load','Belasting','%',85,0,100)],
     overlays:['Geen'],
     steps:[
-      ['Pelton','Een straalpijp zet druk om in snelheid. De vrije waterstraal raakt de dubbele bakjes en wordt afgebogen. Pelton past bij groot verval en relatief klein debiet.',0.25,undefined,{type:'Pelton',head:260}],
-      ['Francis','Het spiraalhuis verdeelt water rondom de loper. Het stroomt ongeveer radiaal naar binnen en axiaal weg via de zuigbuis. Francis past bij middelgroot verval.',0.55,undefined,{type:'Francis',head:75}],
-      ['Kaplan','Water stroomt langs de as door de propellervormige loper. Verstelbare schoepen verbeteren de werking bij wisselend debiet. Kaplan past bij klein verval en groot debiet.',0.8,undefined,{type:'Kaplan',head:12}]
+      ['Pelton','Een straalpijp zet druk om in snelheid. De vrije waterstraal raakt de dubbele bakjes en wordt afgebogen. Het water valt daarna naar de bodemafvoer. Pelton past bij groot verval en relatief klein debiet.',0.25,undefined,{type:'Pelton',head:260}],
+      ['Francis','Het spiraalhuis verdeelt water rondom de loper. De twee zijkanten in de doorsnede horen bij dezelfde ringvormige toevoer. Het stroomt ongeveer radiaal naar binnen en axiaal weg via de zuigbuis. Francis past bij middelgroot verval.',0.55,undefined,{type:'Francis',head:75}],
+      ['Kaplan','Water stroomt langs de as door de propellervormige loper, niet door de as zelf. Beide zichtbare kanten zijn één ringvormig waterkanaal. Verstelbare schoepen verbeteren de werking bij wisselend debiet. Kaplan past bij klein verval en groot debiet.',0.8,undefined,{type:'Kaplan',head:12}]
     ],
     change:(p,id)=>{
       if(id==='site'&&locations[p.site]) {Object.assign(p,locations[p.site]);return true;}
