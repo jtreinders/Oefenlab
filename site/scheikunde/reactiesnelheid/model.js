@@ -7,9 +7,10 @@
    Eén getekend deeltje = een hoeveelheid stof; één belletje = een beetje gas. Geen echte aantallen.
    Watermoleculen (oplosmiddel) vullen de vloeistof aan tot een vast aantal deeltjes. Zo zie je bij een
    hoge concentratie méér reagerende deeltjes tussen minder water. Water reageert hier niet.
-   Poeder: losse korreltjes die langzaam door de vloeistof zweven; elke korrel is helemaal buitenkant.
+   Poeder: losse korreltjes die langzaam door de vloeistof zweven. Elke schematische korrel is één bereikbaar modeldeeltje; echte korrels bestaan uit veel atomen.
    ===================================================================== */
 export const W = 360, H = 230, BODEM = H - 12;
+// v en p zijn kwalitatieve illustratiefactoren, geen werkelijke verhoudingen tussen de deeltjessnelheden.
 export const TEMP = {koud: {v: .45, p: .45, t: '10 °C'}, kamer: {v: 1, p: 1, t: '20 °C'}, warm: {v: 2.1, p: 2.1, t: '40 °C'}};
 export const STOF = {mg: {p: 1.3, naam: 'magnesium', kleur: '#a9d86e', sym: 'Mg'}, fe: {p: .09, naam: 'ijzer', kleur: '#9aa3ad', sym: 'Fe'}};
 export const VLOEISTOF = 60; // aantal bewegende deeltjes in de vloeistof (reagerend + water)

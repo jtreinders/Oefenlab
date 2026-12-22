@@ -10734,5 +10734,25 @@
       "techniek/spoorwegtechnieklab/luchtrem-routes.js",
       "techniek/spoorwegtechnieklab/proeven.js"
     ]
+  },
+  {
+    "id": "reactiesnelheid-oppervlak-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Reactiesnelheid: oppervlak en temperatuur duidelijker",
+    "omschrijving": "Leer waarom fijner poeder sneller reageert bij dezelfde hoeveelheid stof en waarom hogere temperatuur de kans op reactie per botsing vergroot. De animatie is een schematische weergave.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiesnelheid/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1998
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/index.html",
+      "scheikunde/reactiesnelheid/model.js"
+    ]
   }
 ]
