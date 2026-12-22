@@ -36,8 +36,28 @@ export const CLIP = {
     "knop": "Bekijk de animatie: platen botsen",
     "zie": "Animatie: twee stukken aardkorst bewegen naar elkaar toe. De gesteentelagen buigen en worden omhoog geduwd tot een gebergte.",
     "t": "Twee platen bewegen naar elkaar toe. De lagen buigen en komen omhoog. De bergen groeien hier in een paar seconden; in het echt duurt dat miljoenen jaren.",
-    "maker": "ZDF/Terra X/Bilderfest/Florian Breier, Christian Stiefenhofer/Klaus Wache",
+    "maker": "ZDF/Terra X/Bilderfest/Florian Breier, Christian Stiefenhofer/Michi Kern/Klaus Wache/Tobias Forth/Maik Siegle/Peter Riegel/Lilly Wagner/Jochen Schmidt",
     "lic": "CC BY 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Entstehung_der_Alpen_CC_BY_4.0_Terra_X_plus.webm"
+  },
+  "meander": {
+    "f": "meander.mp4",
+    "titel": "Een rivier gaat slingeren",
+    "knop": "Bekijk de animatie: een rivier gaat slingeren",
+    "zie": "Animatie: een bijna rechte rivier krijgt bochten. In de buitenbocht verdwijnt land, in de binnenbocht komt zand te liggen.",
+    "t": "In de buitenbocht schuurt het water land weg. In de binnenbocht blijft zand liggen. Zo wordt de bocht steeds groter.",
+    "maker": "ZDF/Terra X/Bilderfest/Florian Breier, Christian Stiefenhofer/Michi Kern/Klaus Wache/Tobias Forth/Maik Siegle/Peter Riegel/Lilly Wagner/Jochen Schmidt",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Warum_m%C3%A4andern_Fl%C3%BCsse%3F.webm"
+  },
+  "vorst": {
+    "f": "vorst.mp4",
+    "titel": "Vorst maakt een gat in de weg",
+    "knop": "Bekijk de animatie: vorst in een weg",
+    "zie": "Animatie: water loopt door scheuren onder een weg en bevriest. Het ijs duwt de weg omhoog. Na de dooi blijft een holte over.",
+    "t": "Water loopt door een scheur en bevriest. Het ijs duwt de weg omhoog. Als het smelt, blijft een holte over. In rots werkt vorst net zo.",
+    "maker": "ZDF TerraX/Ionna Engel/Anna-Lena Neidlinger",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:So_entsteht_ein_Schlagloch.webm"
   }
 };
