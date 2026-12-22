@@ -1,0 +1,24 @@
+{
+  "beeld_browser": {
+    "startscherm lokaal geopend": 479,
+    "lokale test inconclusief": 18
+  },
+  "beeld_startschermen_met_lokale_img_fout": 0,
+  "uitleg_browser": {
+    "Uitleg-paneel geopend en tekst aangetroffen": 71,
+    "geen expliciete zichtbare bediening bij start": 3,
+    "klik voltooid; resultaat niet automatisch vastgesteld": 132,
+    "Uitleg geactiveerd; apart tekstpaneel niet automatisch gekoppeld": 126,
+    "lokale test inconclusief": 1
+  },
+  "uitleg_hercontrole": 258,
+  "uitleg_hercontrole_extra_zichtbare_tekst": 255,
+  "uitleg_gerichte_controles": 66,
+  "uitleg_dossiers": {
+    "02-uitleg-beoordeling.md": 31,
+    "Exact-uitlegaudit.md": 8,
+    "03-LO-en-mvt.md": 18,
+    "Exact-aanvulling.md": 11
+  },
+  "uitleg_per_pagina_inventaris": 497
+}

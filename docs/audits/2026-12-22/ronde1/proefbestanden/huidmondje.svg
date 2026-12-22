@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+<title id="t">Huidmondje: gesloten en open in bovenaanzicht</title><desc id="d">Links ligt het paar sluitcellen bijna tegen elkaar. Rechts buigen de sluitcellen van elkaar af en blijft een opening vrij voor gaswisseling. De bewegende stippen tonen verspreiding in beide richtingen, geen pomp.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#123624}.flux{animation:lopen 2.4s linear infinite}.flux2{animation:terug 2.4s linear infinite}@keyframes lopen{0%{transform:translateY(-56px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(56px);opacity:0}}@keyframes terug{0%{transform:translateY(56px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(-56px);opacity:0}}@media(prefers-reduced-motion:reduce){.flux,.flux2{animation:none}}</style>
+<rect width="640" height="420" fill="#f3f6eb"/>
+<text x="320" y="46" text-anchor="middle" font-size="26" font-weight="700">Huidmondje van bovenaf</text>
+<text x="160" y="91" text-anchor="middle" font-size="22">Gesloten</text><text x="480" y="91" text-anchor="middle" font-size="22">Open</text>
+<g fill="#cbdca8" stroke="#375832" stroke-width="3">
+<path d="M155 112C85 131 85 269 155 288C145 252 144 151 155 112Z"/><path d="M165 112C235 131 235 269 165 288C175 252 176 151 165 112Z"/>
+<path d="M475 112C385 125 379 265 475 288C444 251 442 153 475 112Z"/><path d="M485 112C575 125 581 265 485 288C516 251 518 153 485 112Z"/>
+</g>
+<g fill="#3c7435"><circle cx="128" cy="158" r="6"/><circle cx="118" cy="200" r="6"/><circle cx="128" cy="240" r="6"/><circle cx="192" cy="158" r="6"/><circle cx="202" cy="200" r="6"/><circle cx="192" cy="240" r="6"/><circle cx="434" cy="154" r="6"/><circle cx="421" cy="200" r="6"/><circle cx="434" cy="246" r="6"/><circle cx="526" cy="154" r="6"/><circle cx="539" cy="200" r="6"/><circle cx="526" cy="246" r="6"/></g>
+<circle class="flux" cx="472" cy="201" r="4" fill="#15658a"/><circle class="flux2" cx="488" cy="201" r="4" fill="#ad5435"/>
+<text x="160" y="333" text-anchor="middle" font-size="17">Sluitcellen naderen elkaar</text><text x="480" y="333" text-anchor="middle" font-size="17">Een opening tussen de sluitcellen</text>
+<text x="320" y="386" text-anchor="middle" font-size="15">Schema, niet op schaal · Stippen: gasdeeltjes bewegen door de opening</text>
+</svg>

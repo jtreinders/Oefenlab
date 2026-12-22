@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="titel uitleg">
+<title id="titel">Stopafstand uit een snelheid-tijdgrafiek</title>
+<desc id="uitleg">De auto rijdt één seconde lang tien meter per seconde; de rechthoek stelt tien meter reactieafstand voor. Daarna remt de auto in twee seconden af tot stilstand; de driehoek stelt tien meter remweg voor. Samen twintig meter.</desc>
+<defs><pattern id="schuin" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#984913" stroke-width="2"/></pattern></defs>
+<rect width="640" height="360" rx="18" fill="#fafbff"/>
+<g font-family="system-ui,sans-serif" fill="#17243a">
+<text x="40" y="46" font-weight="bold" font-size="26">Van STOP-signaal tot stilstand</text>
+<text x="95" y="85" font-size="18">Snelheid (m/s)</text>
+<rect x="95" y="110" width="145" height="140" fill="#d1e8fa"/>
+<path d="M240 110 L530 250 H240 Z" fill="#fff1d2"/>
+<path d="M240 110 L530 250 H240 Z" fill="url(#schuin)" opacity=".37"/>
+<path d="M95 110 H240 L530 250 M95 90 V250 H555" fill="none" stroke="#17243a" stroke-width="3"/>
+<path d="M240 110 V250 M385 250v8 M530 250v8 M95 110h-8" fill="none" stroke="#17243a" stroke-width="2" stroke-dasharray="4 3"/>
+<g font-size="19" text-anchor="middle">
+<text x="72" y="116">10</text>
+<text x="95" y="276">0</text><text x="240" y="276">1</text><text x="385" y="276">2</text><text x="530" y="276">3</text>
+<text x="167" y="182" font-weight="bold">Reageren</text><text x="167" y="209">10 m</text>
+<text x="320" y="208" font-weight="bold">Remmen</text><text x="328" y="235">10 m</text>
+</g>
+<text x="558" y="254" font-size="18">Tijd (s)</text>
+<text x="48" y="302" font-size="17">STOP-signaal</text>
+<text x="240" y="302" font-size="17" text-anchor="middle">Begin remmen</text>
+<text x="530" y="302" font-size="17" text-anchor="end">Stilstand</text>
+<text x="95" y="335" font-size="20" font-weight="bold">Stopafstand = 10 m + 10 m = 20 m</text>
+</g></svg>

@@ -1,0 +1,18 @@
+{
+  "commit": "8d3ee4776143dcbbee0919a3a81aad0174d2b496",
+  "html_paginas": 497,
+  "html_met_noindex": 55,
+  "html_svg": 127,
+  "html_canvas": 71,
+  "assets": 13452,
+  "beeldreferenties": 2394,
+  "asset_formaten": {
+    "webp": 12547,
+    "jpg": 440,
+    "png": 32,
+    "svg": 432,
+    "ico": 1
+  },
+  "dynamische_codebestanden": 258,
+  "uitgesloten_privé_of_extern_origineel": 1
+}

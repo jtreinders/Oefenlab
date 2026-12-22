@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="340" viewBox="0 0 510 340" role="img" aria-labelledby="titel uitleg">
+  <title id="titel">Buret aflezen op ooghoogte</title>
+  <desc id="uitleg">Een waterige, heldere oplossing vormt een holle meniscus. De onderkant ligt halverwege de streepjes 12,3 en 12,4 milliliter: 12,35 milliliter. De schaal loopt naar beneden op.</desc>
+  <defs>
+    <linearGradient id="glas" x1="0%" x2="100%"><stop stop-color="#b6dadd" stop-opacity=".85"/><stop offset=".21" stop-color="#edf8f7"/><stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#b6dadd"/></linearGradient>
+    <linearGradient id="vloeistof" x1="0%" x2="100%"><stop stop-color="#8ec2d2"/><stop offset=".5" stop-color="#daf2f5"/><stop offset="1" stop-color="#8ec2d2"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="508" height="338" rx="18" fill="#faf8f3" stroke="#dedbd1"/>
+  <g font-family="system-ui,sans-serif" fill="#253738">
+    <text x="24" y="36" font-weight="700" font-size="21">Buret aflezen</text>
+    <text x="24" y="60" font-size="15" fill="#415458">Afleesvoorbeeld voor een heldere oplossing</text>
+  </g>
+  <path d="M259 82h91v194h-91z" fill="url(#glas)" stroke="#566f78" stroke-width="2"/>
+  <path d="M261 158Q304.5 265 348 158V275H261Z" fill="url(#vloeistof)"/>
+  <path d="M261 158Q304.5 265 348 158" fill="none" stroke="#164357" stroke-width="2.5"/>
+  <path d="M265 86v64m78-64v64m-78 93v26m78-26v26" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <g stroke="#20393e" stroke-width="1.5">
+    <path d="M350 108h20m-20 30h20m-20 30h20m-20 30h20m-20 30h20m-20 30h20"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#23363a" font-size="15">
+    <text x="379" y="113">12,0</text><text x="379" y="143">12,1</text>
+    <text x="379" y="173">12,2</text><text x="379" y="203">12,3</text>
+    <text x="379" y="233">12,4</text><text x="379" y="263">12,5</text>
+    <text x="446" y="113">mL</text>
+  </g>
+  <path d="M95 211.5H369" fill="none" stroke="#8d462e" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="304.5" cy="211.5" r="3.2" fill="#8d462e"/>
+  <path d="M44 210Q65 190 89 210Q65 230 44 210Z" fill="#fff" stroke="#284148" stroke-width="1.8"/>
+  <circle cx="67" cy="210" r="6.5" fill="#284148"/>
+  <text x="44" y="185" fill="#253738" font-size="15" font-weight="650" font-family="system-ui,sans-serif">Oog op gelijke hoogte</text>
+  <text x="44" y="250" fill="#253738" font-size="14" font-family="system-ui,sans-serif">Lees de onderkant af.</text>
+  <rect x="24" y="297" width="462" height="27" rx="7" fill="#e9eee9"/>
+  <text x="41" y="316" fill="#253738" font-size="14" font-weight="650" font-family="system-ui,sans-serif">Halverwege 12,3 en 12,4 → 12,35 mL</text>
+</svg>
