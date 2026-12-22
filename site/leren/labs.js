@@ -465,6 +465,9 @@ window.LEREN_LABS = [
   { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html', oefen: 'tab',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 
+  { id: 'van-berg-tot-zandkorrel', titel: 'Van berg tot zandkorrel', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/van-berg-tot-zandkorrel/index.html', oefen: 'tab',
+    banken: [{ bank: 'van-berg-tot-zandkorrel', ld: ['verwering', 'afbraak', 'reis', 'landschap', 'gesteente', 'gebergte'] }] },
+
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
     banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },
   { id: 'energie', titel: 'Energie bij reacties', vak: 'scheikunde', bestand: '../scheikunde/energie/index.html', oefen: 'hash',

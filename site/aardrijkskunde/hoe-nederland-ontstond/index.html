@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe Nederland ontstond – ijs, zee, veen en mensen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/hoe-nederland-ontstond/index.html">
+<meta name="description" content="Schuif door 11.000 jaar Nederland. Zie hoe ijs, wind, zee, veen en mensen het landschap maakten en herken landschappen op luchtfoto en hoogtekaart.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:8px;touch-action:manipulation;text-align:center}
+.vlak{position:relative;display:inline-block;max-width:100%;line-height:0}
+.vlak img{display:block;max-width:100%;max-height:min(66vh,620px);width:auto;height:auto;border-radius:6px}
+.vlak canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.vlak.klik img{cursor:crosshair}
+.speld{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #111;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.bron{font-size:.85rem;color:var(--ol-soft);padding:6px 14px 10px;margin:0;line-height:1.4}
+.jaar{font-family:Kalam,cursive;font-size:1.7rem;font-weight:700;margin:4px 0}
+.legenda{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px;font-size:.95rem}
+.legenda i{display:inline-block;width:18px;height:14px;border:1px solid #555;margin-right:7px;vertical-align:-2px}
+.lijn{list-style:none;padding:0;margin:6px 0}
+.lijn li{display:grid;grid-template-columns:7em 20px 1fr;gap:8px;padding:3px 4px;align-items:center;font-size:.95rem}
+.lijn li i{width:18px;height:14px;border:1px solid #555}
+.lijn li.nu{background:var(--vak-soft);font-weight:700;border-radius:5px}
+.graf{width:100%;height:auto;display:block}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}.vlak img{max-height:46vh}body.vraag-actief .vlak img{max-height:34vh}}
+.viewer-card[hidden]{display:none}
+.choices.kolom{display:grid;grid-template-columns:1fr}.ask:focus{outline:none}
+.graf text{font-size:13px;fill:#40382a}
+#proef>label{display:block;margin-top:12px;font-weight:700}#proef>select{width:100%;min-height:44px}
+#proef .seg button{min-height:44px}#proef .actions{margin:12px 0}#proef h3{margin-top:14px}.bron a{color:inherit}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Hoe Nederland ontstond <small>ijs, zee, veen en mensen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefenen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Kaart of foto">
+      <div class="stage"><div class="vlak" id="vlak"><img id="beeld" alt=""><canvas id="licht" width="138" height="160" aria-hidden="true"></canvas><span class="speld" id="speld" hidden></span></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <p class="bron" id="bron"></p>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: kaarten, modelgrenzen en bronnen</summary>
+    <p><b>Kaarten.</b> De dertien kaarten zijn de <a href="https://www.cultureelerfgoed.nl/onderwerpen/b/bronnen-en-kaarten/overzicht/paleogeografische-kaarten">paleogeografische kaarten van Nederland 2.1</a>, Rijksdienst voor het Cultureel Erfgoed, CC BY 4.0. Het zijn reconstructies uit boringen en vondsten, geen metingen. De grenzen zijn dus onzeker, zeker bij de oudste kaarten. De namen in het lab zijn vereenvoudigd. Kwelders en riviervlakten hebben op de kaart dezelfde kleur, net als hoge duinen en rivierduinen.</p>
+    <p><b>Klikken en grafiek.</b> Een klik geeft het landschap dat in een blok van 2 bij 2 kilometer het meest voorkomt. De oppervlakten zijn geteld in het kaartbeeld en afgerond: gebruik ze om te vergelijken, niet als exacte cijfers. De afstand tussen de tijdstappen is niet gelijk.</p>
+    <p><b>IJstijden.</b> De kaarten beginnen na de laatste ijstijd. Het landijs (ongeveer 150.000 jaar geleden) zie je daarom alleen terug in de vormen op de hoogtekaart. Jaartallen van ijs, terpen en dijken zijn afgerond.</p>
+    <p><b>Luchtfoto’s en hoogtekaarten.</b> Luchtfoto: Beeldmateriaal.nl via PDOK, CC BY 4.0. Hoogte: Actueel Hoogtebestand Nederland (AHN), maaiveld, via PDOK, CC0. Van laag naar hoog: blauw, groen, geel, oranje, rood. De kleuren zijn per plek gelijk, maar het hoogteverschil is niet in meters af te lezen. Wit is water of bebouwing zonder maaiveldmeting.</p>
+    <p><b>Grens Hoog en Laag.</b> Duinen en stuwwallen in het lage deel maken de grens ingewikkelder dan de gewone regel ‘hoger of lager dan 1 meter boven NAP’.</p>
+    <p><b>Verder.</b> De proef <a href="../verdieping/index.html?proef=bodem">Bodem en landbouw</a> past bij Zuid-Limburg. Over dijken en sluizen gaat <a href="../waterbouwlab/index.html">Sluizen, dijken en polders</a>.</p>
+    <h3>Foto’s</h3><ul id="fotolijst"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.</p>
+<p>Aardrijkskunde · Landschappen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/van-berg-tot-zandkorrel/index.html">Van berg tot zandkorrel</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Aardrijkskunde onderzoeken</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

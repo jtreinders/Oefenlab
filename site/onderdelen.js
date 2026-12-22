@@ -221,6 +221,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/waterbouwlab/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Hoogwater",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat het regenen op bos, akkers of stad. Bescherm de stad, maar denk ook aan het dorp.",
+    zoektekst: "Laat een bui vallen op bos, akkers of stad en voorspel de piekafvoer. Kies vasthouden, bergen, ruimte voor de rivier of een hogere dijk en kijk wat er stroomafwaarts gebeurt. Met luchtfoto’s van Reevediep, Spiegelwaal en Zandmotor, de overstroming van de Geul in 2021, uiterwaarden, wadi en zandsuppletie.",
+    plaatje: "img/hoogwater.jpg",
+    bestand: "aardrijkskunde/hoogwater/index.html"
+  },
+  {
     vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide",
@@ -2764,6 +2774,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/topografie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Kaarten lezen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees hoogtelijnen op echte kaarten, maak een doorsnede en reken met schaal.",
+    zoektekst: "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.",
+    plaatje: "img/kaarten-lezen.jpg",
+    bestand: "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen",
@@ -2807,6 +2827,26 @@ window.ONDERDELEN = [
     tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Zet twee landen naast elkaar.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk twee landen: inwoners, bevolkingsdichtheid, verstedelijking, geboorte en sterfte, bbp, neerslag, zoet water en CO₂. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Van berg tot zandkorrel",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting.",
+    zoektekst: "Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.",
+    plaatje: "img/van-berg-tot-zandkorrel.jpg",
+    bestand: "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Hoe Nederland ontstond",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif door 11.000 jaar Nederland. Zie hoe ijs, zee, veen en mensen het land maakten.",
+    zoektekst: "Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.",
+    plaatje: "img/hoe-nederland-ontstond.jpg",
+    bestand: "aardrijkskunde/hoe-nederland-ontstond/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",

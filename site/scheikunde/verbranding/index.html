@@ -60,7 +60,7 @@
 .telt{border-collapse:collapse;font-size:.95rem}
 .telt th,.telt td{padding:3px 10px;border-bottom:1px solid #d9e2d3;text-align:center}
 .ctlrij{display:flex;flex-wrap:wrap;gap:8px}
-.luchtbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:.85rem;text-align:center}
+.luchtbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:.85rem;text-align:center}
 .luchtbar div{border:1.5px solid #1d211c;border-radius:4px;padding:4px 2px}
 @media (max-width:560px){.beeld{grid-template-columns:1fr}}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}.brhost{max-width:150px}}
@@ -117,6 +117,7 @@
     <summary>Voor de docent: aansluiting en model</summary>
     <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat bij Massa en massapercentage, §8.6 (reactiesnelheid) bij Reactiesnelheid.</p>
     <p><b>Model.</b> Bij de explosie is koolstof de brandstof (C + O₂ → CO₂). Elk bolletje stelt een klein beetje koolstof voor. Beide bakken bevatten evenveel brandstof en zuurstof; alleen de verdeling verschilt. In het echt loopt er een vlamfront door het stof. De stikstof is weggelaten en de tijd is niet op schaal. De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De brandklassen worden als lesvoorbeelden getoond, niet als noodinstructie. Bekijk bij noodsituaties de informatie van de <a href="https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/">Brandweer over blusmiddelen</a> en <a href="https://www.brandweer.nl/onderwerpen/koolmonoxide/">over koolmonoxide</a>.</p>
+    <p><b>Samenstelling lucht.</b> De afgeronde verdeling (78%, 21%, 1%) geldt voor droge lucht. Bron: <a href="https://www.noaa.gov/jetstream/atmosphere">NOAA, The Atmosphere</a>; CO₂ behoort tot de overige gassen.</p>
     <details class="uitklap">
       <summary>Beeldbronnen en licenties</summary>
       <ul>
@@ -209,7 +210,7 @@ function toonExplosieEcht(){ leegBeeld(); const f=(b,alt,t)=>`<figure><img src="
 
 function toonProducten(){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Reactieproducten van een koolwaterstof</h3>
   <p><b>Volledige verbranding</b> (genoeg zuurstof): koolstofdioxide (CO<sub>2</sub>) en water (H<sub>2</sub>O).</p>
-  <p><b>Onvolledige verbranding</b> (te weinig zuurstof): ook koolstofmonoxide (CO) en roet (C).</p></div>`; }
+  <p><b>Onvolledige verbranding</b> (bijvoorbeeld bij te weinig zuurstof): er kan ook koolstofmonoxide (CO) en/of roet (C) ontstaan.</p></div>`; }
 /* branddriehoek: weg = welke zijde ontbreekt ('brandstof','zuurstof','temperatuur' of '') */
 const VB_BRON={
   hout:['Burning_Wood.jpg','K. Härtling','by-sa/3.0','CC BY-SA 3.0'],
@@ -307,20 +308,20 @@ const BLUS=[ // [brand, klasse, goed, foute opties, uitleg]
 ];
 const VOL=[ // [vraag (html), brander-lucht of null, goed (0 volledig, 1 onvolledig), uitleg]
  ['De luchtschijf van de brander is dicht. Is de verbranding volledig of onvolledig?',0,1,'Met de luchtschijf dicht komt er te weinig zuurstof bij het gas. De gele vlam bevat gloeiend roet.'],
- ['De brander heeft een rustige blauwe vlam. Is de verbranding volledig of onvolledig?',.5,0,'Een blauwe vlam: genoeg zuurstof, de verbranding is volledig.'],
+ ['De brander heeft een rustige blauwe vlam. Is de verbranding volledig of onvolledig?',.5,0,'In dit brandermodel toont de blauwe vlam volledige verbranding. In het echt is de vlamkleur geen betrouwbare CO-meting.'],
  [`CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O`,null,0,'Alleen koolstofdioxide en water: volledig.'],
  [`2 CH<sub>4</sub> + 3 O<sub>2</sub> → 2 CO + 4 H<sub>2</sub>O`,null,1,'Er ontstaat koolstofmonoxide (CO): onvolledig.'],
  [`CH<sub>4</sub> + O<sub>2</sub> → C + 2 H<sub>2</sub>O`,null,1,'Er ontstaat roet (C): onvolledig.'],
  [`C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O`,null,0,'Alleen koolstofdioxide en water: volledig.'],
  ['Uit de uitlaat van een slecht afgestelde auto komt zwarte rook.',null,1,'Zwarte rook is roet. Er komt te weinig zuurstof bij de brandstof.'],
- ['In een cv-ketel brandt een gele vlam.',.08,1,'Een gele vlam betekent te weinig zuurstof. Laat de ketel nakijken.'],
+ ['In een cv-ketel brandt een gele vlam.',.08,1,'Een gele gasvlam kan wijzen op onvolledige verbranding. Laat de ketel nakijken; de vlamkleur alleen is geen CO-meting.'],
  ['Bij een brand met plastic komt dikke zwarte rook vrij.',null,1,'Zwarte rook bevat roet en giftige stoffen: een onvolledige verbranding.'],
 ];
 const CO=[ // [vraag, opties, goed, uitleg]
  ['Waarom noemt de brandweer koolstofmonoxide een sluipmoordenaar?',['Het is giftig, kleurloos en geurloos.','Het brandt heel snel.','Het is zwaarder dan lucht en zakt naar de vloer.'],0,'Je ziet en ruikt CO niet. Daarom merk je een vergiftiging pas laat.'],
  ['Wat is vaak het eerste teken van een CO-vergiftiging?',['hoofdpijn','jeuk','honger'],0,'Eerst hoofdpijn, dan moeheid. Wie in slaap valt, kan in coma raken.'],
  ['De CO-melder gaat af. Wat doe je eerst?',['Zo snel mogelijk naar buiten gaan en buiten 112 bellen.','Even gaan liggen.','De melder uitzetten.'],0,'Wacht niet op klachten. Ga zo snel mogelijk naar buiten en bel daar 112.'],
- ['Welke stoffen ontstaan bij een onvolledige verbranding van aardgas?',['koolstofmonoxide, roet en water','alleen koolstofdioxide en water','zuurstof en stikstof'],0,'Bij te weinig zuurstof ontstaan CO en roet (C), en ook water.'],
+ ['Welke stoffen kunnen bij een onvolledige verbranding van aardgas ontstaan?',['water en koolstofmonoxide en/of roet','alleen koolstofdioxide en water','zuurstof en stikstof'],0,'Bij te weinig zuurstof kan naast water ook CO en/of roet ontstaan.'],
  ['Wat doet koolstofmonoxide in je lichaam?',['Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren.','Het maakt je longen zwart.','Het verdunt je bloed.'],0,'CO bindt aan de rode bloedcellen. Ze kunnen dan geen zuurstof meer vervoeren.'],
  ['Hoe ontstaat zure regen vooral?',['Door uitstoot van zwaveldioxide en stikstofoxiden.','Door koolstofmonoxide uit kachels.','Door zout uit zee.'],0,'SO₂ en NOₓ vormen met water zure stoffen: zure regen.'],
  ['Waarom worden brandstoffen ontzwaveld?',['Zodat er bij verbranden geen zwaveldioxide ontstaat.','Zodat ze beter ruiken.','Zodat ze sneller branden.'],0,'Zwavel verbrandt tot SO₂, dat zure regen geeft.'],
@@ -357,7 +358,7 @@ function maakVraag(type,g){
     steps:[{vraag:'Welke brandklasse is dit?',opts:KLASSEN.map(([k,t])=>`${k}: ${t}`),goed:KLASSEN.findIndex(([k])=>k===s[1]),hint:'Kijk naar wat er brandt: een vaste stof, een vloeistof, een gas, een metaal of frituurvet?',uitleg:'Brandklasse '+s[1]+'.'},
      {vraag:'Wat is de beste manier om te blussen?',opts,goed:opts.indexOf(s[2]),hint:'Gebruik de tabel rechts. Water nooit op vet, benzine of metaal.',uitleg:s[4]}]};}
   if(type==='vol'){const s=uit(g,VOL);return {type,tekst:s[0],beeld:()=>s[1]!=null?toonBrander({lucht:s[1],extra:false}):toonProducten(),na:()=>s[1]!=null&&toonBrander({lucht:s[1]}),
-    steps:[{vraag:'Volledig of onvolledig?',opts:['volledige verbranding','onvolledige verbranding'],goed:s[2],hint:'Volledig: alleen CO₂ en H₂O, een blauwe vlam. Onvolledig: CO of roet, een gele vlam, zwarte rook.',uitleg:s[3]}]};}
+    steps:[{vraag:'Volledig of onvolledig?',opts:['volledige verbranding','onvolledige verbranding'],goed:s[2],hint:'Bij koolwaterstoffen: volledig levert CO₂ en H₂O; onvolledig kan CO of roet opleveren. In deze gasbrander wijst een gele vlam op onvolledige verbranding.',uitleg:s[3]}]};}
   if(type==='co'){const s=uit(g,CO),opts=shuffle(s[1]);return {type,tekst:'',beeld:()=>toonBrander({lucht:.05}),na:null,
     steps:[{vraag:s[0],opts,goed:opts.indexOf(s[1][s[2]]),hint:'Denk aan wat er bij een onvolledige verbranding ontstaat.',uitleg:s[3]}]};}
   // opstellen
@@ -496,15 +497,15 @@ function renderVrij(){
    UITLEG: stap voor stap
    ============================================================ */
 const WALK=[
- {t:'1. Wat is een verbranding?',p:'Een verbranding is een reactie van een brandstof met zuurstof. Je ziet <b>verbrandingsverschijnselen</b>: vlammen, vonken, rook en asresten.',b:()=>toonBrander({lucht:.5,labels:true,extra:false})},
+ {t:'1. Wat is een verbranding?',p:'Een verbranding is een reactie van een brandstof met zuurstof. Je kunt <b>verbrandingsverschijnselen</b> zien, zoals vlammen, vonken, rook of asresten. Je ziet ze niet bij elke verbranding allemaal.',b:()=>toonBrander({lucht:.5,labels:true,extra:false})},
  {t:'2. De branddriehoek',p:'Voor een verbranding zijn drie dingen nodig: <b>brandstof</b>, <b>zuurstof</b> en de <b>ontbrandingstemperatuur</b>. Ontbreekt er één, dan is er geen brand.',b:()=>toonDriehoek()},
- {t:'3. Lucht',p:'Lucht bestaat uit 78% stikstof, 21% zuurstof, 1% edelgassen (vooral argon) en 0,04% koolstofdioxide. Alleen de zuurstof doet mee met de verbranding.',b:()=>{leegBeeld();$('#stage').innerHTML=`<div class="paneel"><h3>Samenstelling van droge lucht</h3><div class="luchtbar"><div style="background:#e9eef2">stikstof<br><b>78%</b></div><div style="background:#fbe5e4">zuurstof<br><b>21%</b></div><div>edelgassen<br><b>1%</b></div><div>CO<sub>2</sub><br><b>0,04%</b></div></div><svg viewBox="0 0 300 26" style="width:100%" role="img" aria-label="staaf: 78% stikstof, 21% zuurstof, 1% overig"><rect x="0" y="2" width="234" height="22" fill="#cfd6de" stroke="#1d211c"/><rect x="234" y="2" width="63" height="22" fill="#ef6a6a" stroke="#1d211c"/><rect x="297" y="2" width="3" height="22" fill="#fff" stroke="#1d211c"/></svg></div>`;}},
+ {t:'3. Lucht',p:'Droge lucht bestaat uit ongeveer 78% stikstof, 21% zuurstof en 1% andere gassen. Bij die andere gassen hoort vooral argon. Ook de ongeveer 0,04% koolstofdioxide in droge lucht zit al in die 1%. De zuurstof reageert met de brandstof.',b:()=>{leegBeeld();$('#stage').innerHTML=`<div class="paneel"><h3>Samenstelling van droge lucht</h3><div class="luchtbar"><div style="background:#e9eef2">stikstof<br><b>78%</b></div><div style="background:#fbe5e4">zuurstof<br><b>21%</b></div><div>andere gassen<br><b>1%</b></div></div><svg viewBox="0 0 300 26" style="width:100%" role="img" aria-label="Afgeronde samenstelling droge lucht: 78% stikstof, 21% zuurstof en 1% andere gassen, inclusief koolstofdioxide"><rect x="0" y="2" width="234" height="22" fill="#cfd6de" stroke="#1d211c"/><rect x="234" y="2" width="63" height="22" fill="#ef6a6a" stroke="#1d211c"/><rect x="297" y="2" width="3" height="22" fill="#fff" stroke="#1d211c"/></svg><p class="small">De 1% andere gassen bestaat vooral uit argon en bevat ook CO<sub>2</sub> (ongeveer 0,04% van alle droge lucht). In echte lucht zit meestal ook waterdamp.</p></div>`;}},
  {t:'4. Brandstoffen',p:'De bekendste brandstoffen: <b>aardgas</b> (verwarmen, koken), <b>steenkool</b> (centrales), <b>benzine</b> (auto’s), <b>diesel</b> (vrachtwagens), <b>kerosine</b> (vliegtuigen) en <b>lpg</b>. Aardolie, aardgas en steenkool zijn <b>fossiele brandstoffen</b>: ze komen uit de aardkorst en raken op. Bij verbranding ontstaat CO₂, dat het broeikaseffect versterkt.',b:()=>toonBrandstoffen()},
  {t:'5. Een groot stuk brandt langzaam',ms:15000,p:'Je ziet een stuk steenkool in een bak met lucht. Steenkool bestaat vooral uit koolstof. De zuurstof komt alleen bij de <b>buitenkant</b>. Daar verbrandt de koolstof. De binnenkant moet wachten. Daarom brandt een groot stuk langzaam.',b:()=>toonExplosie(['blok'])},
  {t:'6. Een explosie',ms:15000,p:'Rechts is evenveel steenkool fijn stof geworden. Rond elk stofje zit zuurstof. Na één vonk verbrandt <b>bijna alle brandstof tegelijk</b>. Alle warmte komt in één klap vrij. De gassen worden heet en zetten heel snel uit. Dat is een <b>explosie</b>. Ook meel of zaagsel in de lucht kan zo’n <b>stofexplosie</b> geven. Gas dat met lucht is gemengd, kan ook exploderen.',b:()=>toonExplosie(['blok','stof'])},
  {t:'7. Explosies in het echt',p:'In een molen, silo of houtfabriek zweeft soms veel <b>fijn stof</b> in de lucht. Bij het eerste beeld is het meel goed gemengd met zuurstof. Er is nog geen brand. Eén vonk kan genoeg zijn voor een <b>stofexplosie</b>, zoals bij de silo. Daarom zuigen bedrijven het stof weg en is open vuur daar verboden.',b:()=>toonExplosieEcht()},
  {t:'8. Blussen',p:'Blussen = een verbrandingsvoorwaarde wegnemen. Koelen met water haalt de temperatuur weg. Een deken of schuim sluit de zuurstof af. De gaskraan dichtdraaien haalt de brandstof weg. Kies het blusmiddel bij de brandklasse.',b:()=>toonTabel()},
- {t:'9. Volledig of onvolledig',p:'Met genoeg zuurstof verbrandt een koolwaterstof <b>volledig</b>: er ontstaan alleen koolstofdioxide en water. Met te weinig zuurstof verbrandt hij <b>onvolledig</b>: dan ontstaan ook <b>koolstofmonoxide</b> (CO) en <b>roet</b> (C). Bij de brander zie je dat aan de gele vlam.',b:()=>toonBrander({lucht:.05})},
+ {t:'9. Volledig of onvolledig',p:'Bij <b>volledige</b> verbranding van een koolwaterstof ontstaan koolstofdioxide en water. Bij zuurstoftekort kan de verbranding <b>onvolledig</b> zijn: er kan onder meer <b>koolstofmonoxide</b> (CO) en/of <b>roet</b> (C) ontstaan. Bij deze gasbrander wijst de gele vlam op onvolledige verbranding, maar de vlamkleur is geen betrouwbare CO-meting.',b:()=>toonBrander({lucht:.05})},
  {t:'10. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
  {t:'11. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
 ];

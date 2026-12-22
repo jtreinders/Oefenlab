@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 from email.message import Message
 from io import BytesIO
 import functools
+import io
 import paramiko
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -563,6 +564,45 @@ class Tests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join()
+
+    def test_http_smoke_wachtpagina_host_is_waarschuwing_geen_fout(self):
+        """#1704: de wachtpagina van de host geeft een waarschuwing; een echte fout blijft een fout."""
+        wacht = (b'<!DOCTYPE html><html lang="en"><head><title>One moment, please...</title>'
+                 b'</head><body>Please wait</body></html>')
+        thuis = b'<html><title>Oefenlab</title><script src="homepage.js"></script><script src="onderdelen.js"></script></html>'
+
+        class Antwoord(io.BytesIO):
+            def __init__(self, data, status=200, soort='text/html'):
+                super().__init__(data)
+                self.status = status
+                self.headers = {'Content-Type': soort}
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+
+        (self.local / 'index.html').write_bytes(thuis)
+
+        def server(reeks):
+            antwoorden = iter(reeks)
+            return lambda opener, req, timeout=20: next(antwoorden)
+
+        with patch.object(h, 'PADEN', ('',)), patch.object(h.time, 'sleep') as slaap:
+            # Steeds de wachtpagina: geen SystemExit, wel het adres terug als niet gecontroleerd.
+            with patch.object(h, 'open_gecontroleerd', server([Antwoord(wacht) for _ in range(5)])):
+                self.assertEqual(h.controleer('https://jtreinders.nl', self.local, SHA), ['https://jtreinders.nl/'])
+            self.assertEqual([c.args[0] for c in slaap.call_args_list], list(h.WACHTPAUZES))
+            # Eerst de wachtpagina, daarna de echte homepage: gewoon geslaagd.
+            with patch.object(h, 'open_gecontroleerd', server([Antwoord(wacht), Antwoord(thuis)])):
+                self.assertEqual(h.controleer('https://jtreinders.nl', self.local, SHA), [])
+            # Een andere pagina zonder Oefenlab blijft een fout.
+            with patch.object(h, 'open_gecontroleerd', server([Antwoord(b"<html><title>Parked</title></html>") for _ in range(3)])):
+                with self.assertRaisesRegex(SystemExit, 'Geen herkenbare Oefenlab-homepage'):
+                    h.controleer('https://jtreinders.nl', self.local, SHA)
+            # Een HTTP-fout (zoals 404) blijft een fout.
+            with patch.object(h, 'open_gecontroleerd', server([Antwoord(thuis, status=404) for _ in range(3)])):
+                with self.assertRaisesRegex(SystemExit, 'geen 200'):
+                    h.controleer('https://jtreinders.nl', self.local, SHA)
 
     def test_http_smoke_checks_bytes_commit_and_favicon(self):
         for route in h.PADEN:
