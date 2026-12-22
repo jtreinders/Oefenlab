@@ -2830,6 +2830,16 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Hoe Nederland ontstond",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif door 11.000 jaar Nederland. Zie hoe ijs, zee, veen en mensen het land maakten.",
+    zoektekst: "Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.",
+    plaatje: "img/hoe-nederland-ontstond.jpg",
+    bestand: "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

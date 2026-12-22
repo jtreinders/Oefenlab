@@ -10883,5 +10883,25 @@
       "aardrijkskunde/kaarten-lezen/lab.js",
       "aardrijkskunde/kaarten-lezen/model.js"
     ]
+  },
+  {
+    "id": "hoe-nederland-ontstond",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2018
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
+    ]
   }
 ]
