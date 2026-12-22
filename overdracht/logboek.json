@@ -10537,5 +10537,25 @@
       "techniek/procesindustrielab/beelden/praktijk-mengreactor.webp",
       "techniek/procesindustrielab/beelden/praktijk-appelsap.webp"
     ]
+  },
+  {
+    "id": "hydrauliek-verbonden-leidingen",
+    "publicatiedatum": null,
+    "titel": "Volg de olie door het stuurventiel",
+    "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. De olie volgt de leidingen naar de cilinder of via het overdrukventiel terug naar één tank.",
+    "vak": "techniek",
+    "lab": "techniek/hydraulieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1985
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/leidingen.js"
+    ]
   }
 ]
