@@ -10542,7 +10542,7 @@
     "id": "hydrauliek-verbonden-leidingen",
     "publicatiedatum": null,
     "titel": "Volg de olie door het stuurventiel",
-    "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. Volg de olie naar de cilinder of via het overdrukventiel terug naar één tank en bekijk in de doorsnede hoe de veer en klep bewegen.",
+    "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. Volg de olie naar de cilinder of terug naar één tank en kijk in de doorsneden hoe de schuif, veer en overdrukklep bewegen.",
     "vak": "techniek",
     "lab": "techniek/hydraulieklab/",
     "onderdeel": null,
@@ -10550,14 +10550,16 @@
     "type": "verbeterd",
     "prs": [
       1985,
-      1987
+      1987,
+      1989
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "techniek/hydraulieklab/index.html",
       "techniek/hydraulieklab/leidingen.js",
-      "techniek/hydraulieklab/overdrukbeeld.js"
+      "techniek/hydraulieklab/overdrukbeeld.js",
+      "techniek/hydraulieklab/stuurventielbeeld.js"
     ]
   },
   {
