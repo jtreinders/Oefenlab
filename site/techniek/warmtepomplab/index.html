@@ -41,6 +41,15 @@
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
 
+/* Compressor: dezelfde rustige leskaart, met voldoende ruimte op mobiele schermen. */
+.cp-panel svg{display:block;width:100%;height:auto;max-width:620px;margin:12px auto;border-radius:8px}
+.cp-panel .knoprij .btn[aria-pressed=true]{background:var(--vak);color:white;border-color:var(--vak)}
+.cp-panel .cp-stand{font-weight:700;margin:5px 0}
+.cp-panel .cp-metingen{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0}
+.cp-panel .cp-metingen span{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cp-panel .cp-knoppen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.cp-panel .cp-knoppen button{white-space:normal;min-height:44px}
+@media(max-width:400px){.cp-panel .cp-knoppen{grid-template-columns:1fr}}
 /* Doorsnede van de vierwegklep: meters en COP blijven het koelschema tonen. */
 .vk-panel svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .vk-panel figure{margin:12px 0}
@@ -116,6 +125,7 @@
     <p><b>Beeld.</b> Volle bolletjes zijn vloeistof, lichte bolletjes damp. De kleur geeft de temperatuur (blauw koud, oranje warm, rood heet). De verhouding vloeistof en damp is schematisch.</p>
     <p><b>Foto’s in het lab en op de tegel.</b> Buitenunit: <a href="https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg">Wärmepumpe Außeneinheit</a>, Mueller felix. Binnenkant: <a href="https://commons.wikimedia.org/wiki/File:Ecodan_outdoor_unit_Internal_view.jpg">Ecodan outdoor unit Internal view</a>, PeterEastern. Beide <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Foto’s verkleind, in het lab met aanwijspunten en op de tegel uitgesneden en samengevoegd (bewerking ook CC BY-SA 4.0).</p>
     <p><b>Vierwegklep.</b> Zelfgetekende functionele doorsnede naar de vaste pers- en zuigaansluitingen en de drukverschilbediende schuif uit <a href="https://www.danfoss.com/en/service-and-support/case-stories/dcs/components-for-heat-pumps-part-5-four-way-reversing-valves/" target="_blank" rel="noopener">Danfoss, Components for heat pumps – four-way reversing valves</a> en <a href="https://assets.danfoss.com/documents/latest/85729/AI204886421755en-000801.pdf" target="_blank" rel="noopener">VHV/STF, Principles of operation</a>. De omkeerbare klep, de twee eindstanden en een expansieorgaan voor beide richtingen worden kwalitatief getoond; de bestaande getallen en oefeningen voor de airco gaan over koelen.</p>
+    <p><b>Zuigercompressor.</b> Zelfgetekende doorsnede met vier kwalitatieve eind-/tussenstanden (restgasexpansie, aanzuigen, compressie, uitpersen). De drukgestuurde kleppen zijn schematisch getekend; de krukas en drijfstang zijn geometrisch gekoppeld. De druk en temperatuur tijdens de cyclus worden niet berekend. Bron: <a href="https://media.copeland.com/d77c4664-49aa-4b08-b0fb-b16d00375c17/AE102-Refrigeration%20System%20Components.pdf#page=5" target="_blank" rel="noopener">Copeland, Refrigeration Manual, Section 4: Compressors</a>.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
   </details>
 </div>
@@ -135,6 +145,7 @@
 import * as K from './kern.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 import {valveImage,circuitImage,modeExplanation} from './vierwegklep.js';
+import {COMPRESSOR_FASEN,compressorState,compressorImage} from './compressor.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -297,9 +308,9 @@ function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#pan
 /* ---------- animatie ---------- */
 let laatst=null;
 function stap(ts){const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
-  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenBeeld();}
+  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenBeeld();if($('#cp-panel')){cpTijd+=dt;tekenCompressor();}}
   requestAnimationFrame(stap);}
-function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';syncKlepAnimatie();}
+function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';syncKlepAnimatie();syncCompressorAnimatie();}
 $('#speel').onclick=()=>zetSpelen(!A.speelt);
 const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
 function syncChips(){[['#chipNamen','namen'],['#chipEnergie','energie'],['#chipCop','cop']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(A[k])));
@@ -390,6 +401,50 @@ function bindKlep(){
   tekenKlep();
 }
 
+/* ---------- Doorsnede zuigercompressor ---------- */
+// Eigen cyclus voor de lesdoorsnede, niet voor het bestaande COP-model.
+const CP_CYCLUS=8;
+let cpTijd=COMPRESSOR_FASEN[1].voorbeeld*CP_CYCLUS;
+function compressorPanel(){
+  return `<section class="card cp-panel" id="cp-panel">
+    <h2>De compressor van binnen</h2>
+    <p>Een zuigercompressor trekt koude koudemiddeldamp aan, perst die samen en voert de hete damp af. Bekijk de vier stappen van één omwenteling van de krukas. Er bestaan ook andere compressortypen, zoals de scrollcompressor.</p>
+    <div class="cp-knoppen knoprij" role="group" aria-label="Kies een stap van de compressor">${COMPRESSOR_FASEN.map(f=>`<button type="button" class="btn sec" data-cp-fase="${f.id}" aria-pressed="false">${f.naam}</button>`).join('')}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="cp-pauze" aria-pressed="false">Pauzeren</button><button type="button" class="btn sec" id="cp-volgende">Volgende stap</button></div>
+    <div id="cp-uitleg" aria-live="polite"><p class="cp-stand" id="cp-stand"></p><p id="cp-tekst"></p></div>
+    <svg id="cp-beeld" viewBox="0 0 460 397" role="img"></svg>
+    <div class="cp-metingen" aria-label="Kwalitatieve toestand van de koudemiddeldamp"><span>Druk: <b id="cp-druk"></b></span><span>Temperatuur: <b id="cp-temp"></b></span><span>Ruimte voor damp: <b id="cp-ruimte"></b></span></div>
+    <p class="small">De stippen stellen dampdeeltjes voor. Bij het samendrukken blijven ze even groot en even talrijk; alleen hun onderlinge afstand en gemiddelde snelheid veranderen. De klepstanden, deeltjesaantallen en veranderingen zijn schematisch; dit is geen berekening van de werkelijke druk of temperatuur in een compressor.</p>
+  </section>`;
+}
+function syncCompressorAnimatie(){
+  const b=$('#cp-pauze');if(!b)return;
+  const actief=A.speelt&&!MINDER;
+  b.textContent=MINDER?'Beweging uit':actief?'Pauzeren':'Afspelen';
+  b.disabled=MINDER;b.setAttribute('aria-pressed',String(!actief));
+}
+function tekenCompressor(){
+  const svg=$('#cp-beeld');if(!svg)return;
+  const s=compressorState(cpTijd/CP_CYCLUS), f=s.fase;
+  svg.innerHTML=compressorImage(cpTijd/CP_CYCLUS,cpTijd);
+  const el=$('#cp-stand');
+  if(el.textContent!==f.naam){
+    el.textContent=f.naam;$('#cp-tekst').textContent=f.tekst;
+    $('#cp-druk').textContent=s.druk;$('#cp-temp').textContent=s.temperatuur;
+    $('#cp-ruimte').textContent=f.id==='expansie'||f.id==='aanzuigen'?'wordt groter':'wordt kleiner';
+    svg.setAttribute('aria-label','Doorsnede van een zuigercompressor. '+f.naam+'. Zuigklep '+(f.zuig?'open':'dicht')+', persklep '+(f.pers?'open':'dicht')+'. '+f.tekst);
+    $('#cp-panel').querySelectorAll('[data-cp-fase]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.cpFase===f.id)));
+  }
+}
+function bindCompressor(){
+  const panel=$('#cp-panel');if(!panel)return;
+  const kies=f=>{cpTijd=f.voorbeeld*CP_CYCLUS;zetSpelen(false);tekenCompressor();};
+  panel.querySelectorAll('[data-cp-fase]').forEach(b=>b.onclick=()=>kies(COMPRESSOR_FASEN.find(f=>f.id===b.dataset.cpFase)));
+  $('#cp-volgende').onclick=()=>kies(COMPRESSOR_FASEN[(COMPRESSOR_FASEN.indexOf(compressorState(cpTijd/CP_CYCLUS).fase)+1)%COMPRESSOR_FASEN.length]);
+  $('#cp-pauze').onclick=()=>zetSpelen(!A.speelt);
+  tekenCompressor();syncCompressorAnimatie();
+}
+
 /* ---------- Vrij proberen ---------- */
 let STAPDEEL=-1;
 function statusBij(){
@@ -423,6 +478,7 @@ function renderVrij(){
     <p class="small">De COP is die van een ideaal toestel. Een echt toestel haalt minder.</p>
   </section>
   ${t.id==='airco'?klepPanel():''}
+  ${compressorPanel()}
   <section class="card"><h2>Drie toestellen, één kringloop</h2>${TOESTELTABEL}</section>
   ${t.id==='warmtepomp'?'<details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>':''}`;
   const kies=id=>{A.toestel=id;STAPDEEL=-1;bewaarInst();renderVrij();tekenAlles();};
@@ -433,7 +489,7 @@ function renderVrij(){
   const tempBij=()=>{const k=+$('#vk').value,w=+$('#vw').value;zetTemp(k,w);$('#vkw').textContent=`${k} °C`;$('#vww').textContent=`${w} °C`;bewaarInst();tekenAlles();};
   $('#vk').oninput=tempBij;$('#vw').oninput=tempBij;
   if ($('#onderzoek')) onderzoekWarmtepomp(t);
-  bindKlep();statusBij();
+  bindKlep();bindCompressor();statusBij();
 }
 
 const meetblad = lees('onderzoek', {});
@@ -484,6 +540,7 @@ function renderUitleg(){
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${w.x==='airco'?klepPanel():''}
+    ${w.markeer==='compressor'?compressorPanel():''}
     <section class="card"><h2>Samengevat</h2>
       <h3>De kringloop</h3>
       <table class="telling"><thead><tr><th>Onderdeel</th><th>Wat gebeurt er</th><th>Druk</th></tr></thead><tbody>
@@ -497,13 +554,13 @@ function renderUitleg(){
       <tr><td>Hoogste COP koelen</td><td class="formule">T<sub>k</sub> : (T<sub>w</sub> − T<sub>k</sub>)</td></tr>
       <tr><td>Energie</td><td class="formule">E = P · t &nbsp;(kW × h = kWh)</td></tr></tbody></table>
       <h3>Drie toestellen</h3>${TOESTELTABEL}</section>`;
-  bindKlep();
+  bindKlep();bindCompressor();
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
 }
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab],#cp-panel'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
 
 /* ---------- Oefenen ---------- */
