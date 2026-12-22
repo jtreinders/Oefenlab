@@ -10515,5 +10515,27 @@
       "techniek/procesindustrielab/beeld.js",
       "techniek/procesindustrielab/app.js"
     ]
+  },
+  {
+    "id": "procestechniek-praktijkbeelden",
+    "publicatiedatum": null,
+    "titel": "Bekijk procestechniek in de praktijk",
+    "omschrijving": "Alle dertien onderdelen hebben nu een praktijkvoorbeeld met foto of schema en uitleg. Bekijk echte reactoren, fabrieken en scheidingsinstallaties naast de simulaties.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": "techniek/procesindustrielab/",
+    "type": "verbeterd",
+    "prs": [
+      1984
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/praktijkbeelden.js",
+      "techniek/procesindustrielab/app.js",
+      "techniek/procesindustrielab/beelden/praktijk-mengreactor.webp",
+      "techniek/procesindustrielab/beelden/praktijk-appelsap.webp"
+    ]
   }
 ]

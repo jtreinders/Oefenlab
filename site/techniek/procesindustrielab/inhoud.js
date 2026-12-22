@@ -43,7 +43,7 @@ export const modules = [
     id: 'raffinage', group: 0, name: 'Aardolieraffinage',
     intro: 'Volg ruwe olie door de oven naar zeven productstromen. Bekijk waar de kooktrajecten elkaar overlappen.',
     controls: [range('heater', 'Ovenuitlaat ingesteld', '°C', 230, 405, 5, 350), feed(300, 1400, 20, 800),
-      range('cut', 'Bovengrens kerosinesnede', '°C', 210, 275, 5, 240, 1),
+      range('cut', 'Bovengrens kerosinesnede', '°C', 210, 275, 5, 240),
       range('recovery', 'Teruggewonnen voelbare warmte', '%', 0, 65, 5, 35, 2)],
     fault: ['oven', 'Oven levert minder warmte', 'De voeding komt 70 °C kouder binnen. Minder zware bestanddelen bereiken de gasoliesnede. Meer blijft in het residu.'],
     parts: ['Verhittingsoven', 'Fractioneerkolom', 'Productstromen', 'Verder verwerken', 'Kooktrajecten'],
