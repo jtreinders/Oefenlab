@@ -2820,6 +2820,16 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Van berg tot zandkorrel",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting.",
+    zoektekst: "Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.",
+    plaatje: "img/van-berg-tot-zandkorrel.jpg",
+    bestand: "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
