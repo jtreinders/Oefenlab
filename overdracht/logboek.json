@@ -10798,6 +10798,29 @@
     ]
   },
   {
+    "id": "nevelvat-positron-geiger-marsden",
+    "publicatiedatum": null,
+    "titel": "Nevelvatfilm, eerste positron en de proef van Geiger en Marsden",
+    "omschrijving": "In Kern- en deeltjesprocessen zie je nu een film van alfasporen in een nevelvat en de foto van het eerste positron uit 1932, met vragen. Bij de atoommodellen in Natuurwetten en modellen zie je hoe de opstelling van Geiger en Marsden eruitzag.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2014
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/media/nevelvat-alfa.mp4",
+      "natuurkunde/kern-deeltjesprocessen/media/positron-anderson-1932.jpg",
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/media/geiger-marsden-opstelling.jpg"
+    ]
+  },
+  {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": null,
     "titel": "Examentrainer: scheikunde vwo en Frans vwo erbij",
