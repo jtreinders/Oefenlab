@@ -1,6 +1,7 @@
 import {zuigerweg,arbeidsslagenPerMinuut} from '../motorenlab/kern.js';
-import {gear, motor, pipe, shaft, bolt} from '../machines/beeld.js';
+import {gear, motor, shaft, bolt} from '../machines/beeld.js';
 import {repeat,frame,label,arrow,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {tankView,ballastChannel,ballastDirection,ballastPitch,ballastShift} from './ballastbeeld.js';
 
 const outlines = {
   Vrachtschip:'M97 171H507Q531 168 548 157L528 202Q510 244 473 254H171Q123 252 107 224Q91 202 97 171Z',
@@ -73,18 +74,16 @@ function stability(p,r,t) {
     arrow(fx,fy-9,fx,fy-69,'#005d79',2.4)+label(60,194,'Vrije waterspiegel');
 }
 function ballast(p,r,t) {
-  const tank = (x,level) => `<path d="M${x} 199h103l-9 41h-88Z" fill="#eaf3f3" stroke="#2f5266"/><path d="M${x+4} ${237-level*35}h95l-7 ${level*35}h-82Z" fill="#57a9ba" opacity="${level>0?1:0}"/>`;
-  const pitch=-r.trim*2.7;
-  return frame('sea',237)+group(`translate(0 ${(r.draft-6)*4}) rotate(${pitch} 320 225)`,ship({...p,type:'Vrachtschip'},
+  const pitch=ballastPitch(r.trim);
+  const caption=(q)=>ballastDirection(q)>0?'Vullen':ballastDirection(q)<0?'Legen':'Stil';
+  return frame('sea',237)+exteriorWater(237,t)+group(`translate(0 ${ballastShift(r.draft)}) rotate(${pitch} 320 225)`,ship({...p,type:'Vrachtschip'},
     `<path d="M117 186H510L480 246H150Z" fill="url(#staal)" stroke="#3d586b"/>
-    ${tank(136,r.aft)}${tank(397,r.fore)}
-    ${pipe('M181 231V244H446V229',7,'#c7e4ee')}
-    <circle cx="319" cy="242" r="13" fill="#e4b584" stroke="#5c4a3e"/>
-    <path d="M319 234L327 243 315 250Z" fill="#644338" transform="rotate(${t*135*(Math.abs(r.qFore)+Math.abs(r.qAft)>0)} 319 242)"/>
-    ${Math.abs(r.qFore)>.01?stream(r.qFore>0?'M336 244H446V217':'M446 217V244H336',t):''}
-    ${Math.abs(r.qAft)>.01?stream(r.qAft>0?'M302 244H181V217':'M181 217V244H302',t):''}
-    <path d="M243 244h23m-11-8v16m122-8h23m-11-8v16" stroke="#774539" stroke-width="3"/>`))+
-    exteriorWater(237,t)+label(150,294,'Achtertank')+label(320,307,'Pomp en kleppen','middle')+label(455,294,'Voortank','middle');
+    ${tankView('aft',136,r.aft,pitch)}${tankView('fore',397,r.fore,pitch)}`) +
+    ballastChannel('aft',r.qAft,t)+ballastChannel('fore',r.qFore,t))+
+    label(150,308,'Achtertank · '+caption(r.qAft),'middle')+
+    label(490,308,'Voortank · '+caption(r.qFore),'middle')+
+    label(320,304,'Zee','middle')+
+    label(320,341,'Twee aparte pompkanalen naar zee','middle');
 }
 function screw(p,r,t) {
   const radius = 62+p.diameter*8;

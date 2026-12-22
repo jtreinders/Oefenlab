@@ -10688,5 +10688,26 @@
       "techniek/warmtepomplab/vierwegklep.js",
       "techniek/warmtepomplab/beelden/vierwegklep-w4kda.jpg"
     ]
+  },
+  {
+    "id": "ballast-verbonden-routes",
+    "publicatiedatum": null,
+    "titel": "Zie water de ballasttanks in en uit stromen",
+    "omschrijving": "De twee ballasttanks hebben nu elk hun eigen schematische pomp- en kleproute naar zee. Pijlen tonen vullen, legen of stilstand; ook de richting van de trim en de waterspiegel bij scheefstand zijn gecorrigeerd.",
+    "vak": "techniek",
+    "lab": "techniek/scheepvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1996
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/scheepvaarttechnieklab/ballastbeeld.js",
+      "techniek/scheepvaarttechnieklab/lessen.js"
+    ]
   }
 ]
