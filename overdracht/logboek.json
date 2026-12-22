@@ -10777,5 +10777,24 @@
       "natuurkunde/relativiteit/index.html",
       "natuurkunde/relativiteit/media/michelson-morley-1887-meting.png"
     ]
+  },
+  {
+    "id": "verbranding-droge-lucht-en-co",
+    "publicatiedatum": null,
+    "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
+    "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html"
+    ]
   }
 ]
