@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van berg tot zandkorrel – verwering, erosie en afzetting | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/van-berg-tot-zandkorrel/index.html">
+<meta name="description" content="Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting met echte foto's en oefen in zes onderdelen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort: foto, grafiek en balken. */
+.stage{height:auto;min-height:0;aspect-ratio:3/2;touch-action:auto;background:#1c1a17}
+.stage img,.stage video{display:block;width:100%;height:100%;object-fit:contain}
+.bron{margin:0;padding:6px 14px;font-size:.85rem;color:var(--ol-soft)}
+.bron a{color:inherit}
+#grafiek{padding:6px 10px 0;border-top:1px solid var(--line)}
+#grafiek svg{display:block;width:100%;height:auto}
+#grafiek text{font-size:13px;fill:#40382a}
+#grafiek .zt{font-weight:700}
+.as{stroke:#7d7465;stroke-width:1.5}.lijn{fill:none;stroke:var(--vak);stroke-width:3}.land{fill:var(--vak-soft)}
+.punt{fill:#b3261e;stroke:#fff;stroke-width:2.5}
+.zone.los{fill:#fbe3dd}.zone.mee{fill:#e3eefb}.zone.neer{fill:#efe6cf}
+.schuif{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}
+.schuif input{grid-column:1/-1;min-height:44px}.schuif output{font-weight:700;text-align:right}
+.keuze{margin:12px 0;display:grid;gap:5px}.keuze .seg{flex-wrap:wrap}.keuze .seg button{min-height:44px}
+.vink{display:flex;align-items:center;gap:10px;min-height:44px}.vink input{width:22px;height:22px}
+.balken{display:grid;gap:8px;margin:12px 0}
+.balken>div{display:grid;grid-template-columns:minmax(0,10.5em) 1fr 5.4em;gap:10px;align-items:center}
+.balken i{height:14px;background:var(--vak-soft);border-radius:7px;overflow:hidden}.balken b{display:block;height:100%;background:#a08a55}
+.balken .top{font-weight:700}.balken .top b{background:var(--vak)}.balken em{font-style:normal}
+.porie{display:flex;height:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0}
+.porie b{background:var(--vak);color:#fff;display:grid;place-items:center;white-space:nowrap}.porie span{flex:1;display:grid;place-items:center;white-space:nowrap;background:#e3eefb;font-size:.85rem;overflow:hidden}
+.viewer-card[hidden]{display:none}
+.verder{margin:0;padding:0;list-style:none}.verder a{display:block;padding:10px 0;color:var(--vak)}
+.actions+.fb{margin-top:10px}
+.choices.kolom{display:grid;grid-template-columns:1fr}
+.ask:focus{outline:none}
+.telling th[scope=row]{text-align:left}
+#beeldbronnen{font-size:.92rem;columns:2 300px}
+@media (max-width:880px){.stage{height:auto}body.vraag-actief .stage{height:210px;aspect-ratio:auto}.balken>div{grid-template-columns:minmax(0,7.5em) 1fr 4.6em}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Van berg tot zandkorrel <small>verwering, erosie en afzetting</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=van-berg-tot-zandkorrel">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Foto en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>De reis van de steen.</b> De rivier is verzonnen: 800 km lang, van 3000 meter hoogte naar zee. De horizontale as is uitgerekt bij de bergen (wortelschaal). De foto's komen van verschillende plekken in de wereld. Eén steen wordt niet altijd helemaal klei: in het echt spelen slijten én sorteren samen, en in een meer kan grind blijven steken.</p>
+    <p><b>Rots breekt af.</b> De balken zijn indexen van 0 tot 100, geen gemeten waarden. Ze volgen vuistregels: vorst werkt rond 0 °C met water, oplossen vraagt vloeibaar water, en de meeste chemische verwering gaat sneller bij warmte. Kalksteen lost ook in een koel klimaat goed op. Over de rol van alleen temperatuurwisseling in woestijnen is discussie; zout en een beetje vocht doen vaak mee.</p>
+    <p><b>Meenemen of laten liggen.</b> Vereenvoudigd naar het diagram van Hjulström, op dubbellogaritmische schaal en voor water van ongeveer een meter diep. Lees er geen exacte snelheden uit af.</p>
+    <p><b>Jong en oud gebergte.</b> Een schematische kromme: vijftig miljoen jaar omhoog, daarna een steeds langzamere daling. Echte gebergten kunnen later opnieuw omhoogkomen. De Himalaya wordt nog steeds omhoog geduwd.</p>
+    <p><b>Van korrel tot steen.</b> De ruimte tussen de korrels volgt de wet van Athy met waarden voor klei, zand en kalk zoals in de vakliteratuur (Sclater en Christie, 1980). De waarden voor grind zijn een schatting. De grens van 2000 meter voor ‘gesteente’ is een afspraak in dit lab: in het echt hangt die af van druk, temperatuur, tijd en opgeloste stoffen.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Vragen, volgorde en antwoorden wisselen. Er wordt niets verstuurd.</p>
+    <h3>Foto's en animaties</h3>
+    <p>De foto's zijn verkleind. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.</p>
+<p>Aardrijkskunde · Landschappen · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt mechanische en chemische verwering uitleggen en bedenken welke soort bij een klimaat en gesteente past.</li><li>Je kunt verwering, massabeweging, erosie en afzetting uit elkaar houden.</li><li>Je kunt uitleggen waarom materiaal van de bergen naar de zee steeds kleiner, ronder en fijner wordt.</li><li>Je kunt een V-dal, U-dal, fjord, delta en zandkust herkennen en hun ontstaan uitleggen.</li><li>Je kunt uitleggen hoe los materiaal verandert in sedimentgesteente en voorbeelden noemen.</li><li>Je kunt een jong en een oud gebergte herkennen en het verschil verklaren.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/verdieping/index.html">Aardrijkskunde onderzoeken</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
