@@ -2804,7 +2804,7 @@ window.ONDERDELEN = [
     titel: "Wereld in cijfers",
     schooltype: "beide", bouw: "beide",
     soort: "Hulpmiddel",
-    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Zet twee landen naast elkaar.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk twee landen: inwoners, bevolkingsdichtheid, verstedelijking, geboorte en sterfte, bbp, neerslag, zoet water en CO₂. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
   },
