@@ -2,6 +2,7 @@ import {zuigerweg} from '../motorenlab/kern.js';
 import {color} from '../fietstechnieklab/tekenen.js';
 import {traction,diesel,supply,contact,headway} from './proeven.js';
 import {clamp} from '../fietstechnieklab/model.js';
+import {rijtuigen,luchtremRoutes,luchtremStroompaden,UITLAAT,waardeKlein} from './luchtrem-routes.js';
 const {ink,metal,dark,paper,motion,force,electric,air,gold}=color;
 const TAU=Math.PI*2;
 const steel='#7992a8';
@@ -137,25 +138,50 @@ function power(d,p,s,outside){
 }
 
 function pneumatic(d,p,s,outside){
-  const xs=[205,335,465,595];
+  const xs=rijtuigen;
+  const gray='#a5b3be', duct='#edf3f7', steel='#7992a8';
+  const steady={leiding:0,laden:0,remmen:0,lossen:0};
+  const flux=s.stromen??xs.map(()=>steady), phase=(s.tijd??0)*15;
+  const buis=(pad,w=10,k=duct)=>{d.stroke(pad,ink,w);d.stroke(pad,k,w-3);};
+  const stroom=(pad,k,w=2.3)=>{
+    d.flow(pad,phase,k,w);
+    // Direction stays visible even when the animation is paused.
+    const [a,b]=pad.slice(-2);const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+    if(l>1){const ux=dx/l,uy=dy/l,ex=b[0]-ux*2,ey=b[1]-uy*2;
+      d.stroke([[ex-ux*7+uy*3,ey-uy*7-ux*3],[ex,ey],[ex-ux*7-uy*3,ey-uy*7+ux*3]],k,2);}
+  };
   d.part(0,()=>{
-    d.motor(62,228,18,s.phase);
-    d.stroke([[62,224],[77,211+Math.sin(s.phase)*5]],dark,3);
-    d.at(73,208,-Math.PI/2,()=>d.actuator(0,-9,24,7+Math.sin(s.phase)*5,air));
-    d.box(95,213,74,30,'#d9e8f4',air,14);
-    d.stroke([[84,227],[95,227],[169,227],[181,227],[181,123]],air,3);
-    d.label(69,211,36,181,'Compressor',air);
-    d.label(135,242,80,330,'Hoofdreservoir',air);
+    // Compressor → hoofdreservoir → remkraan, of remleiding via kraan naar buiten.
+    const supply=[[80,174],[80,139],[116,139],[116,119]],driverOut=[[116,105],[94,105],[77,105],[77,77]],mainEnd=[[116,105],[136,105]];
+    buis([[48,222],[48,189],[36,189]],10);
+    d.motor(48,229,17,s.phase);
+    d.at(63,230,-Math.PI/2,()=>d.actuator(0,-8,22,6+Math.sin(s.phase)*3,air));
+    d.box(34,174,79,31,'#d9e8f4',ink,13);d.box(42,180,63,19,'#9cc8e7',steel,8);
+    buis(supply,11);buis(driverOut,9);buis(mainEnd,12);
+    d.box(101,94,30,27,metal,ink,4);
+    d.box(105,98,22,19,paper,steel,4);
+    d.stroke([[73,79],[73,75]],ink,2);d.stroke([[81,79],[81,75]],ink,2);
+    d.label(48,229,24,262,'Compressor',air);
+    d.label(71,190,24,161,'Hoofdreservoir',air);
+    d.label(116,108,31,63,'Remkraan',air);
+    const front=flux[0]?.leiding??0;
+    if(front>waardeKlein){stroom([[80,173],[80,139],[116,139],[116,119],[116,105],[136,105]],air);}
+    else if(front<-waardeKlein){stroom([[136,105],[116,105],[94,105],[77,105],[77,77],[77,65]],UITLAAT);}
   });
   d.part(1,()=>{
     s.pipe.forEach((value,i)=>{
-      const x=xs[i];
-      d.stroke([[i?x-130:180,123],[x,123]],'#c5dce9',16);
-      d.stroke([[i?x-130:180,123],[x,123]],air,2+value*2.35);
-      d.stroke([[x,123],[x,188]],air,2+value*0.8);
-      d.text(x-8,99,value.toLocaleString('nl',{maximumFractionDigits:1})+' bar',air,15);
+      const x=xs[i],left=i?xs[i-1]:136;
+      const main=[[left,105],[x,105]];
+      buis(main,15,'#cbdeec');d.stroke(main,air,1.5+value*1.6);
+      d.text(x-18,83,value.toLocaleString('nl',{maximumFractionDigits:1})+' bar',air,14);
+      buis(luchtremRoutes(x).main,9);
+      const change=flux[i]?.leiding??0;
+      if(change>waardeKlein)stroom(main,'#ffffff');
+      else if(change<-waardeKlein)stroom([...main].reverse(),UITLAAT);
     });
-    d.label(387,123,378,68,'Doorgaande remleiding',air);
+    buis([[xs.at(-1),105],[692,105]],15,'#cbdeec');d.stroke([[xs.at(-1),105],[692,105]],air,1.5+s.pipe[3]*1.6);
+    d.stroke([[692,98],[692,112]],ink,2.5);
+    d.label(394,105,347,55,'Doorgaande remleiding',air);
   });
   xs.forEach((x,i)=>{
     if(outside){
@@ -163,18 +189,54 @@ function pneumatic(d,p,s,outside){
       d.box(x-10,162,28,21,paper);d.box(x+31,162,28,21,paper);
     }else{
       d.part(2,()=>{
-        d.box(x-15,178,38,38,metal,ink,5);
-        d.stroke([[x-8,196],[x+12,196-7*clamp((5-s.pipe[i])/2,0,1)]],air,4);
-        d.box(x+40,185,51,25,'#d9e8f4',air,12);
-        d.stroke([[x+23,197],[x+43,197]],air,2+0.6*s.tank[i]);
-        d.stroke([[x,215],[x,244]],air,2+s.cyl[i]);
+        const r=luchtremRoutes(x), f=flux[i]??steady;
+        buis(r.tank,10);buis(r.cylinder,9);buis(r.exhaust,9);
+        d.box(x-16,155,39,46,metal,ink,4);
+        d.box(x-12,159,31,38,paper,steel,3);
+        // Vier vaste aansluitingen. Alleen de werkelijk gekozen, verbonden kanalen krijgen kleur.
+        for(const [a,b] of [ [r.main.at(-1),[x,162]], [r.tank[0],[x+16,177]],
+          [r.cylinder[0],[x,194]], [r.exhaust[0],[x-9,186]] ])buis([a,b],5);
+        for(const [a,b] of [[[x-6,165],[x+6,165]],[[x+14,171],[x+14,183]],[[x-6,194],[x+6,194]],[[x-9,180],[x-9,192]]])d.stroke([a,b],gray,1.4);
+        d.box(x+44,162,46,30,'#d9e8f4',ink,12);
+        const width=clamp(s.tank[i]/5,0,1)*36;
+        if(width>0.5)d.box(x+49,167,width,20,'#88b7d8',steel,5);
+        d.stroke([[x-40,222],[x-40,226]],ink,2);d.stroke([[x-32,222],[x-32,226]],ink,2);
+        // Charge/apply/release follow the same channel coordinates used to draw the cross-section.
+        for(const path of luchtremStroompaden(x,f)){
+          const k=path.soort==='lossen'?UITLAAT:air;
+          const internal=r[path.soort];buis(internal,5,path.soort==='lossen'?'#f4ccb6':'#b8daed');
+          stroom(path.pad,k,2.4);
+          if(path.soort==='lossen'){
+            stroom([[x-36,225],[x-36,237]],k,2.2);
+            d.stroke([[x-42,231],[x-48,237]],k,1.7);d.stroke([[x-30,231],[x-24,237]],k,1.7);
+          }
+        }
+        if(i===1){d.label(x+2,181,x-40,141,'Verdeelklep');}
+        if(i===2){d.label(x+64,178,x+37,149,'Hulpreservoir',air);}
+        if(i===0){d.label(x-36,225,x-31,246,'Uitlaat',UITLAAT);}
       });
-      d.part(3,()=>{d.actuator(x-10,244,42,s.cyl[i]*4.4);d.box(x+42+s.cyl[i]*1.8,243,10,24,'#c19c80');});
+      d.part(3,()=>{
+        const travel=clamp(s.cyl[i],0,3.8)*4.4;
+        d.actuator(x-10,262,42,travel);
+        // De boor loopt door de wand van de cilinder tot de drukkamer.
+        const tip=[[x-5,260],[x-5,268]];buis(tip,6);
+        const local=flux[i]??steady;
+        if(local.remmen>waardeKlein)d.stroke(tip,air,2.4);
+        if(local.lossen>waardeKlein)d.stroke(tip,UITLAAT,2.4);
+        const padX=x+37+Math.min(7,s.cyl[i]*1.9);
+        d.stroke([[x+32+travel/2,272],[padX,272]],dark,3.5);
+        d.box(padX,260,6,24,'#c19c80',ink,2);
+      });
     }
-    d.wheel(x+72,281,22,0,true);
+    d.wheel(x+72,272,22,0,true);
   });
-  rail(d,57,305,689);
-  if(!outside){d.label(332,198,301,155,'Verdeelklep');d.label(506,251,468,330,'Remcilinder');}
+  rail(d,53,298,694);
+  if(!outside){d.label(xs[2]+10,274,465,323,'Remcilinder');}
+  if(!outside){
+    d.stroke([[69,340],[92,340]],air,3);d.text(98,344,'Luchttoevoer',air,13);
+    d.stroke([[242,340],[265,340]],UITLAAT,3);d.text(271,344,'Uitlaat naar buitenlucht',UITLAAT,13);
+    d.stroke([[501,340],[524,340]],gray,3);d.text(530,344,'Gesloten / geen stroom',ink,12);
+  }
 }
 
 function wheelRail(d,p,s,outside){
