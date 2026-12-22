@@ -10645,5 +10645,26 @@
       "techniek/turbinelab/doorstroming.js",
       "techniek/turbinelab/modules.js"
     ]
+  },
+  {
+    "id": "stoomcentrale-koelkring",
+    "publicatiedatum": null,
+    "titel": "Twee gescheiden waterkringlopen in de stoomcentrale",
+    "omschrijving": "Volg de stoom langs de turbine, zie hoe deze buiten de koelwaterbuis condenseert en bekijk hoe het afzonderlijke koelwater via de koeltoren terugkeert. Er is een extra uitlegstap met een vergrote doorsnede en een echte praktijkfoto.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1994
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/centraleroutes.js",
+      "techniek/stoomlab/beelden/condensor-bolton.jpg"
+    ]
   }
 ]
