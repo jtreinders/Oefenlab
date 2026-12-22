@@ -39,6 +39,8 @@
       if (m) opties.push({ l: m[1], t: m[2] }); else stam.push(r);
     });
     var cvLetter = (String(q.cv || "").trim().match(/^\**\s*([A-H])\b/) || [])[1];
+    /* twee letters goed volgens het cv ("D en/of B"): niet automatisch nakijken, de leerling kijkt zelf na */
+    if (/^\**\s*[A-H]\**\s*(en\/of|of|en|\/)\s*\**[A-H]\b(?!\s*[a-z])/.test(String(q.cv || "").trim())) cvLetter = undefined;
     var letters = opties.map(function (o) { return o.l; }).join("");
     if (opties.length >= 2 && "ABCDEFGH".indexOf(letters) === 0 && cvLetter && letters.indexOf(cvLetter) >= 0) {
       return (q._soort = { type: "mk", stam: stam.join("\n"), opties: opties, goed: cvLetter });
