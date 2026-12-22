@@ -12,6 +12,7 @@ export const ROUTES = Object.freeze({
   product: [[690,236],[706,258],[737,258]]
 });
 const col = { ink:'#243c51', seam:'#546d80', metal:'#c4d2de', blue:'#186993', vapor:'#7757a0', steam:'#bf531f', condensate:'#257bb6', concentrate:'#a66e16', hotAir:'#bb5a25', moistAir:'#1c767d' };
+export const INDAMP_LEGENDA = Object.freeze([[col.blue,'Natte voeding'],[col.steam,'Verwarmingsstoom'],[col.condensate,'Condensaat'],[col.vapor,'Waterdamp uit voeding'],[col.concentrate,'Concentraat en product'],[col.hotAir,'Warme lucht'],[col.moistAir,'Vochtige lucht']]);
 const mix=(a,b,f)=>a+(b-a)*f;
 export function drawIndampen(d,v,tank,pump){
   const {feed,vapor,steam,condensate,concentrate,air,moistAir,product}=ROUTES;
