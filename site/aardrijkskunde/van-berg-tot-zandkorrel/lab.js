@@ -233,7 +233,7 @@ function start(i) {
   const L = ONDERDELEN[i], pot = L.id === 'mix' ? [...hussel(L.vragen), ...hussel(ONDERDELEN.filter(x => x !== L).flatMap(x => x.vragen))] : hussel(L.vragen);
   Rn = { L, i: 0, goed: 0, fout: 0, hints: 0, hulp: 'veel', reeks: 0, res: [], vragen: hussel(pot.slice(0, RONDE)) }; volgende();
 }
-function volgende() { const v = Rn.vragen[Rn.i]; Q = { v, opties: hussel(v.opties), fout: false, klaar: false }; render(); $('.ask').focus(); }
+function volgende() { const v = Rn.vragen[Rn.i]; Q = { v, opties: hussel(v.opties), fout: false, klaar: false }; render(); scrollTo(0, 0); $('.ask').focus({ preventScroll: true }); }
 function renderVraag() {
   const { v } = Q, h = HULP.indexOf(Rn.hulp);
   toon(v.foto, { vraag: true });
