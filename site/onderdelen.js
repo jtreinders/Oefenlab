@@ -2764,6 +2764,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/topografie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Kaarten lezen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees hoogtelijnen op echte kaarten, maak een doorsnede en reken met schaal.",
+    zoektekst: "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.",
+    plaatje: "img/kaarten-lezen.jpg",
+    bestand: "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen",
@@ -2807,6 +2817,16 @@ window.ONDERDELEN = [
     tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Van berg tot zandkorrel",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting.",
+    zoektekst: "Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.",
+    plaatje: "img/van-berg-tot-zandkorrel.jpg",
+    bestand: "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
