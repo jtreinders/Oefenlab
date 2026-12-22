@@ -273,3 +273,28 @@ test('Praktijkbeelden · alle modules hebben een bijschrift en lokaal rechtenvri
   }
   assert.equal(modules.find(m=>m.id==='raffinage').controls.find(c=>c.id==='cut').level,0);
 });
+
+test('Indampen · verbonden hulpstromen en productroute; stilstaande droger', async () => {
+  const {ROUTES,drawIndampen}=await import('../../../site/techniek/procesindustrielab/indampbeeld.js');
+  assert.deepEqual(ROUTES.steam.at(-1),ROUTES.condensate[0]);
+  const inVat=([x,y])=>x>193&&x<335&&y>=188&&y<=303;
+  for(const key of ['steam','condensate']) for(const point of ROUTES[key].slice(1,-1)) assert.ok(inVat(point)||point[0]===183);
+  assert.ok(ROUTES.vapor[0][1]<150 && ROUTES.concentrate[0][1]>290);
+  assert.ok(ROUTES.air.at(-1)[1]>256 && ROUTES.moistAir[0][1]<216);
+  for (const pressure of [20,45,95]) for (const dryer of [0,35,95]) for(const fault of ['', 'aanslag']) {
+    const r=model('indampen',{pressure,dryer},fault); const v=r.view;
+    assert.ok(v.productMoisture<=v.concentrateMoisture+1e-10);
+    close(v.productFlow*400,r.output[0].mass);
+    close(v.concentrateFlow*400,r.output[0].mass+r.output[2].mass);
+    close(v.airFlow,dryer/95);
+    if(!dryer){close(v.drying,0);close(v.productMoisture,v.concentrateMoisture);}
+    const calls=[];
+    const d=new Proxy({phase:1.3,pipe:(route,color,flow)=>calls.push({route,color,flow})},{get:(target,key)=>target[key]??(()=>{})});
+    drawIndampen(d,v,()=>{},()=>{});
+    for (const [key,expected] of [['feed',v.flow],['steam',v.heatFlow],['condensate',v.heatFlow],['vapor',v.evaporation*2],['air',v.airFlow],['moistAir',v.airFlow],['product',v.productFlow]]) {
+      const p=calls.find(c=>c.route===ROUTES[key]); assert.ok(p,key);close(p.flow,expected);
+    }
+    const contiguous=calls.filter(c=>c.route[0]===ROUTES.concentrate[0]||c.route.at(-1)===ROUTES.concentrate.at(-1));
+    assert.equal(contiguous.length,2);assert.deepEqual(contiguous[0].route.at(-1),contiguous[1].route[0]);
+  }
+});

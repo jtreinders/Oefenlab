@@ -187,16 +187,16 @@ export const modules = [
     fault: ['aanslag', 'Aanslag op verwarmingsbuizen', 'Aanslag verlaagt de warmtedoorgang. Bij dezelfde druk en hetzelfde drogervermogen verlaat meer vocht de lijn in het product.'],
     parts: ['Verwarmingsbundel', 'Dampafvoer', 'Banddroger'],
     steps: [
-      'De buizen brengen warmte over naar natte voeding. Bij lagere absolute druk kookt water op lagere temperatuur.',
-      'De damp verlaat de verdamper. De droge stof blijft in het concentraat. Verdampen vraagt veel energie door de faseovergang.',
-      'De band voert concentraat door verwarmde lucht. Het product verliest nog meer water en koelt later af buiten het model.'
+      'Verwarmingsstoom gaat door gesloten buizen en condenseert daarin; het condensaat loopt apart weg. De warmte gaat door de buiswand naar de voeding, zonder dat beide stromen mengen. Bij lagere absolute druk kookt water op lagere temperatuur.',
+      'Waterdamp uit de voeding verlaat de verdamper bovenaan, apart van het condensaat uit de verwarmingsbuizen. De droge stof blijft in het concentraat. De vacuüm- en condensatie-installatie buiten het vat is niet getekend.',
+      'De pomp voert concentraat naar de geperforeerde band. Verwarmde lucht stroomt door de band en het product: water verdampt en verlaat de droger met de vochtige lucht. Het product verlaat de band en koelt later af buiten het model.'
     ],
     formula: 'Q = UAΔT. De Antoine-relatie uit Pompen geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
-    limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve.',
+    limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve. Stoom, condensaat en lucht zijn hulpstromen: het model berekent hun debieten niet. De luchtpijlen tonen het verwarmen/drogen kwalitatief.',
     task: ['Verlaag de absolute druk. Bekijk de kooktemperatuur en de waterdamp uit de verdamper.', 'De kooktemperatuur daalt. In dit model kan de verdamper meer water afvoeren.', 'Bij een lagere kooktemperatuur is het temperatuurverschil met de buizen groter en kost de voorverwarming minder warmte.'],
     concept: ['Welke massa blijft bij beide stappen in het product?', 'De droge stof uit de voeding', 'Al het voedingswater', 'Alle damp uit de verdamper'],
     measure: ['Productvocht (natte basis)', 'Kooktemperatuur water'],
-    source: 'ops'
+    source: 'verdamping'
   },
   {
     id: 'gaswassing', group: 2, name: 'Absorptie en gaswassing',
@@ -292,6 +292,7 @@ export const sources = {
   raffinage: ['EIA, Refining crude oil', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php'],
   reactor: ['University of Michigan, Elements of Chemical Reaction Engineering', 'https://websites.umich.edu/~elements/'],
   ops: ['LearnChemE, Separations', 'https://learncheme.com/simulations/separations/'],
+  verdamping: ['GEA, steam-heated evaporation', 'https://www.gea.com/en/campaigns/thermal-separation-heating-options/'],
   regeling: ['Åström en Murray, Feedback Systems', 'https://fbsbook.org/']
 };
 
