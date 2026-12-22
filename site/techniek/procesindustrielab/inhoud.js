@@ -28,9 +28,9 @@ export const modules = [
     fault: ['koeling', 'Minder terugvoer uit de condensor', 'De terugvoerklep laat minder condensaat teruglopen. Minder vloeistof ontmoet de damp, waardoor de productsamenstellingen dichter bij elkaar komen.'],
     parts: ['Voedingsleiding', 'Schotels', 'Condensor'],
     steps: [
-      'De voeding komt halverwege binnen. De ketel verwarmt vloeistof onderaan. De damp stijgt naar koelere delen van de kolom.',
-      'Op elke schotel raken vloeistof en damp elkaar. In de damp zit bij evenwicht meer lichte stof dan in de vloeistof op diezelfde schotel.',
-      'Bovenaan condenseert de damp. Een deel gaat terug als reflux en de rest verlaat de kolom als destillaat. Een hogere reflux kost extra warmte.'
+      'De voeding (1) stroomt vanuit een voorraadvat op de middenschotel. Vloeistof uit de kolombodem (6) gaat naar de verdamper (3). Stoom verwarmt de vloeistof door een afgesloten buis (4) en condenseert daarin tot water. De procesdamp stijgt vanuit de verdamper (2) terug naar de kolom. De twee vloeistoffen mengen niet.',
+      'De procesdamp stroomt omhoog door de openingen in de schotels; de procesvloeistof loopt via de neerlaatkanalen naar beneden. Op elke schotel raken ze elkaar. In de damp zit bij evenwicht meer lichte stof dan in de vloeistof op diezelfde schotel.',
+      'Bovenaan koelt de procesdamp af in de condensor en wordt vloeistof. Koelwater uit een apart koelsysteem (5) neemt warmte op en stroomt terug zonder met het procesmengsel te mengen. Het condensaat verzamelt in het refluxvat. Via een verdeling gaat een deel terug naar de bovenste schotel als reflux; de rest verlaat de installatie als destillaat (7). Een hogere reflux kost extra warmte. Het bodemproduct gaat via de aparte leiding (8) weg.'
     ],
     formula: 'y = αx / [1 + (α − 1)x] met α = 2,2. De twee producten voldoen aan Fz = Dxᴅ + Bxʙ. De effectieve scheiding groeit met 0,32 N R/(1+R) als exponent.',
     limit: 'Een fictief binair mengsel op vaste druk. Het schotelprofiel is een interpolatie tussen productpunten. Ketelvermogen en condensorwarmte zijn schattingen. Geen hydrauliek, azeotroop of rigoureuze schotelberekening.',

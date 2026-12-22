@@ -10470,5 +10470,27 @@
       "natuurkunde/kern-deeltjesprocessen/index.html",
       "natuurkunde/kern-deeltjesprocessen/media/cern-bellenvat-1.jpg"
     ]
+  },
+  {
+    "id": "procesindustrie-destillatie-aansluitingen",
+    "publicatiedatum": null,
+    "titel": "Volg de stromen in een destillatiekolom",
+    "omschrijving": "Bekijk waar voeding, procesdamp, reflux, koelwater en verwarmingsstoom vandaan komen en naartoe gaan. De leidingen en animaties laten de gescheiden kringen duidelijk zien.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": "techniek/procesindustrielab/#destillatie/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1982
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/destillatiebeeld.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/procesindustrielab/inhoud.js",
+      "techniek/procesindustrielab/app.js"
+    ]
   }
 ]

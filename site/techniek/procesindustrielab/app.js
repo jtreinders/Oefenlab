@@ -36,9 +36,9 @@ let simulationElapsed = 0;
 let previousTime = 0;
 let savePending = false;
 let paused = reduced.matches;
-const legendColors = { blue: '#186993', orange: '#bd551f', green: '#147c73', purple: '#674d9a', gold: '#a66b21' };
+const legendColors = { blue: '#186993', orange: '#bd551f', green: '#147c73', purple: '#674d9a', gold: '#a66b21', procesvloeistof: '#26807d', procesdamp: '#d0782e', koelkring: '#17699c', stoomkring: '#8557aa' };
 const legends = {
-  destillatie: [['blue', 'Reflux en voeding'], ['orange', 'Warme damp en warmtetoevoer'], ['gold', 'Producten']],
+  destillatie: [['procesvloeistof', 'Procesvloeistof (voeding, reflux en producten)'], ['procesdamp', 'Procesdamp'], ['koelkring', 'Koelwater'], ['stoomkring', 'Verwarmingsstoom en condensaat']],
   raffinage: [['orange', 'Verhitte olie en damp'], ['gold', 'Lichte afname en residu'], ['green', 'Kerosinesnede']],
   mengreactor: [['blue', 'Voeding A'], ['orange', 'Mantelwarmte'], ['purple', 'Product B']],
   buisreactor: [['blue', 'Koude instroom'], ['orange', 'Opwarming'], ['purple', 'Resterende stof A']],
@@ -586,6 +586,7 @@ function showTeacher() {
     <p class="formula"><strong>Rekenrelatie.</strong> ${module.formula}</p>${ranges}
     <p>De pijlen laten richting en relatieve intensiteit zien. De getekende merktekens staan voor proceszones en illustratieve relatieve concentraties, zonder vaste omzetting naar aantallen moleculen.</p>
     <ul><li><a href="${source[1]}">${source[0]}</a></li>
+    ${module.id === 'destillatie' ? '<li><a href="https://chemengvirtual.uwaterloo.ca/distillation-lab/media/documents/image-descriptions.html">University of Waterloo · schema van een destillatiekolom (figuur 2.2)</a></li>' : ''}
     ${separations.includes(module.id) ? '<li><a href="../../scheikunde/scheidingslab.html">Scheidingslab · scheidingsprincipes op labschaal</a></li>' : ''}
     ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompen</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechniek</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Sluizen, dijken en polders · afvalwaterzuivering</a></li>' : ''}
     ${module.id === 'indampen' ? '<li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=4">NIST Chemistry WebBook · dampdruk van water</a></li>' : ''}

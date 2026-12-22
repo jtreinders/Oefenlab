@@ -186,3 +186,33 @@ test('filtercasus: gelijke druk bij lager debiet, schoon filter herstelt het deb
   assert.ok(defect.waarde.value < defect.referentie.value);
   assert.equal(herstel.waarde.value, defect.referentie.value);
 });
+
+test('Destillatiekolom · aansluitingen en reflux tekenen dezelfde doorlopende routes', async () => {
+  const { destillatieRoutes } = await import('../../../site/techniek/procesindustrielab/destillatiebeeld.js');
+  const first = route => route.points[0];
+  const last = route => route.points.at(-1);
+  for (const trays of [3, 8, 12]) for (const reflux of [0, 2, 5]) for (const fault of ['', 'koeling']) {
+    const { view } = model('destillatie', { trays, reflux }, fault);
+    const { rows, feedY, routes } = destillatieRoutes(view);
+    const r = Object.fromEntries(routes.map(route => [route.id, route]));
+    assert.equal(rows.length, trays);
+    assert.ok(rows.some(y => y === feedY + 16));
+    assert.deepEqual(last(r.voeding), [345, feedY]);
+    assert.deepEqual(last(r.topdamp), first(r.condensor));
+    assert.deepEqual(last(r.condensor), first(r['naar-vat']));
+    assert.deepEqual(last(r['uit-vat']), first(r.reflux));
+    assert.deepEqual(last(r['uit-vat']), first(r.destillaat));
+    assert.deepEqual(last(r.reflux), [415, 176]);
+    assert.deepEqual(first(r['naar-verdamper']), [302,505]);
+    assert.deepEqual(last(r['naar-verdamper']), [220,505]);
+    assert.deepEqual(first(r['damp-terug']), [222,449]);
+    assert.deepEqual(last(r['damp-terug']), [300,407]);
+    assert.deepEqual(last(r.stoom), first(r.condensaat));
+    assert.notEqual(r.stoom.color, r['naar-verdamper'].color);
+    assert.notEqual(r.koelwater.color, r.condensor.color);
+    assert.deepEqual(first(r.koelwater), [785,165]);
+    assert.deepEqual(last(r.koelwater), [785,118]);
+    assert.equal(r.reflux.flow === 0, reflux === 0);
+    assert.ok(routes.every(route=>route.flow>=0 && route.points.flat().every(Number.isFinite)));
+  }
+});
