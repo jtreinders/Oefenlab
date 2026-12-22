@@ -2764,6 +2764,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/topografie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Kaarten lezen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees hoogtelijnen op echte kaarten, maak een doorsnede en reken met schaal.",
+    zoektekst: "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.",
+    plaatje: "img/kaarten-lezen.jpg",
+    bestand: "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen",
