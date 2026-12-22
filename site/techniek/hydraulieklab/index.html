@@ -403,7 +403,7 @@ function renderUitleg(){
   const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>${W===6?`<div class="knoprij" role="group" aria-label="Overdruk demonstreren"><button class="btn sec" type="button" id="ovlicht">Lichte last</button><button class="btn sec" type="button" id="ovzwaar">Te zware last</button></div>${overdrukKaart()}`:}
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>${W===6?`<div class="knoprij" role="group" aria-label="Overdruk demonstreren"><button class="btn sec" type="button" id="ovlicht">Lichte last</button><button class="btn sec" type="button" id="ovzwaar">Te zware last</button></div>${overdrukKaart()}`:''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>

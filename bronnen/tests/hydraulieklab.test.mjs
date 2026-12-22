@@ -73,3 +73,13 @@ test('doorsnede van overdrukventiel toont alleen een retourroute bij geopende mo
     assert.equal(overdrukSvg(open,false).includes('class="ov-stroom"'),false);
   }
 });
+
+test('het inline modulescript van de leerlingpagina is geldige JavaScript', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {spawnSync}=await import('node:child_process');
+  const html=readFileSync(new URL('../../site/techniek/hydraulieklab/index.html',import.meta.url),'utf8');
+  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/);
+  assert.ok(script,'inline module ontbreekt');
+  const resultaat=spawnSync(process.execPath,['--input-type=module','--check'],{input:script[1],encoding:'utf8'});
+  assert.equal(resultaat.status,0,resultaat.stderr);
+});
