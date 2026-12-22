@@ -61,6 +61,12 @@ function toonFig(doos, naam, opt, opKlik) {
   function info(id) { if (uit) uit.innerHTML = deelInfo(id); }
   function klikker(id, g) { $$('.cd-deel', doos).forEach(function (x) { x.classList.toggle('gekozen', x === g); }); (opKlik || info)(id, g); }
   if (naam === 'foto') { doos.innerHTML = foto(opt.src, opt.alt, opt.bij); return null; }
+  if (naam === 'fotopaar') {
+    doos.innerHTML = '<div class="naast">' + opt.fotos.map(function (f) {
+      return '<div><p class="ol-label">' + esc(f.titel) + '</p>' + foto(f.src, f.alt, f.bij) + '</div>';
+    }).join('') + '</div>';
+    return null;
+  }
   if (naam === 'grootte') { doos.innerHTML = schaal(opt.kies); return null; }
   if (naam === 'inzoom') { doos.innerHTML = CT.inzoom(opt.soort, opt.n, {extra: opt.extra}); return null; }
   if (naam === 'deling') {
