@@ -83,3 +83,22 @@ test('het inline modulescript van de leerlingpagina is geldige JavaScript', asyn
   const resultaat=spawnSync(process.execPath,['--input-type=module','--check'],{input:script[1],encoding:'utf8'});
   assert.equal(resultaat.status,0,resultaat.stderr);
 });
+
+test('stuurventieldoorsnede toont de drie werkelijke poortparen en blokkeert de bypass buiten midden',async()=>{
+  const {stuurventielSvg,stuurventielToestand}=await import('../../site/techniek/hydraulieklab/stuurventielbeeld.js');
+  const cases=[['uit',-25,[['P','A'],['B','T']]],['midden',0,[['P','T']]],['in',25,[['P','B'],['A','T']]]];
+  for(const [stand,shift,links] of cases){
+    const g=stuurventielToestand(stand),svg=stuurventielSvg(stand,true,true);
+    assert.deepEqual(g.links,links);assert.equal(g.shift,shift);
+    for(const path of g.paths)assert.ok(svg.includes(path));
+    assert.equal(svg.includes('middenbypass · open'),stand==='midden');
+    assert.ok(!stuurventielSvg(stand,false,false).includes('class="ov-stroom"'));
+    assert.ok(!stuurventielSvg(stand,false,true,true).includes('class="ov-stroom"'));
+    // Werkpoorten hebben in midden volledig dezelfde afdichtkanten, op werkstand vrije doorgang.
+    for(const port of [150,270]){
+      const land=port+shift;
+      if(stand==='midden')assert.ok(land-14<=port-10&&land+14>=port+10);
+      else assert.ok(Math.abs(land-port)>=24);
+    }
+  }
+});
