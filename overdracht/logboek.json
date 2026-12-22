@@ -10582,5 +10582,25 @@
       "techniek/pompenlab/tandwielroutes.js",
       "techniek/pompenlab/modules.js"
     ]
+  },
+  {
+    "id": "pneumatiek-luchtroutes",
+    "publicatiedatum": null,
+    "titel": "Kijk in pneumatische cilinders en ventielen",
+    "omschrijving": "Volg de aan- en afvoer van lucht bij beide bewegingsrichtingen, zie de retourveer en bekijk welke poorten de schuif in elke stand opent of sluit.",
+    "vak": "techniek",
+    "lab": "techniek/pneumatieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1990
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pneumatieklab/beeld.js",
+      "techniek/pneumatieklab/modules.js"
+    ]
   }
 ]
