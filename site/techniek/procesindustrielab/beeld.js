@@ -47,11 +47,11 @@ class Drawing {
     if (stroke) { g.lineWidth = 2; g.strokeStyle = stroke; g.stroke(); }
   }
 
-  line(points, color, width = 2, dash = []) {
+  line(points, color, width = 2, dash = [], cap = 'round') {
     const g = this.ctx;
     g.beginPath();
     g.lineJoin = 'round';
-    g.lineCap = 'round';
+    g.lineCap = cap;
     g.moveTo(...points[0]);
     points.slice(1).forEach(point => g.lineTo(...point));
     g.strokeStyle = color;
@@ -136,10 +136,11 @@ class Drawing {
     }
   }
 
-  pipe(points, color = C.blue, flow = 0.65, width = 16) {
-    this.line(points, C.ink, width + 3);
-    this.line(points, '#e1ebf2', width);
-    this.line(points, flow > 0 ? color : '#9aabb8', width - 7);
+  pipe(points, color = C.blue, flow = 0.65, width = 16, open = false) {
+    const cap = open ? 'butt' : 'round';
+    this.line(points, C.ink, width + 3, [], cap);
+    this.line(points, '#e1ebf2', width, [], cap);
+    this.line(points, flow > 0 ? color : '#9aabb8', width - 7, [], cap);
     this.arrow(points, '#fff', flow, 43, 4);
   }
 
