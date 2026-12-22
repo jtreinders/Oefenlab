@@ -10754,5 +10754,28 @@
       "scheikunde/reactiesnelheid/index.html",
       "scheikunde/reactiesnelheid/model.js"
     ]
+  },
+  {
+    "id": "gravitatie-relativiteit-echte-beelden",
+    "publicatiedatum": null,
+    "titel": "Echte beelden bij Gravitatie en Relativiteit",
+    "omschrijving": "Bij Gravitatie zie je nu een foto van het ISS en van komeet 67P vlak na zijn dichtste nadering tot de zon. Bij Relativiteit zie je de opstelling en de meting uit het originele artikel van Michelson en Morley (1887).",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2011
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/index.html",
+      "natuurkunde/gravitatielab/media/iss-2011-nasa.jpg",
+      "natuurkunde/gravitatielab/media/komeet-67p-2015-esa.jpg",
+      "natuurkunde/relativiteit/index.html",
+      "natuurkunde/relativiteit/media/michelson-morley-1887-meting.png"
+    ]
   }
 ]

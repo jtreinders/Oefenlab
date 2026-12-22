@@ -42,6 +42,11 @@
 .legUit .lucontent{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wash);display:grid;gap:6px}
 .legUit ul{margin:0;padding-left:1.3em;display:grid;gap:5px;max-width:68ch}
 #nextwrap{display:grid;gap:10px}
+.echtbeeld{position:absolute;inset:0;margin:0;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;padding:10px;z-index:2}
+.echtbeeld img{width:100%;height:100%;object-fit:contain;min-height:0;background:#fff}
+.echtbeeld figcaption{font-size:.95rem;max-width:68ch}
+.echtbeeld .bron{font-size:.8rem;color:var(--muted)}
+@media (max-width:700px){.stage.echt-aan{height:auto!important;aspect-ratio:auto!important;min-height:0!important}.stage.echt-aan>canvas,.stage.echt-aan>.stage-msg{display:none}.echtbeeld{position:static;grid-template-rows:auto auto auto auto}.echtbeeld img{height:auto;max-height:60vh}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -61,7 +66,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Het beeld">
-      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Baan van een satelliet"></canvas><div class="stage-msg" id="stagemsg" hidden></div></div>
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Baan van een satelliet"></canvas><div class="stage-msg" id="stagemsg" hidden></div><figure class="echtbeeld" id="echt" hidden aria-label="Echt beeld"><div class="knoprij" id="echtkeuze"></div><img id="echtimg" alt=""><figcaption id="echtcap"></figcaption><div><button type="button" class="chipbtn" id="echtsluit">← Terug naar het beeld</button></div></figure></div>
       <div class="vbar">
         <span class="seg" role="group" aria-label="Weergave"><button type="button" data-view="baan" aria-pressed="true">Baan</button><button type="button" data-view="energie" aria-pressed="false">Energie</button></span>
         <button type="button" class="chipbtn" id="pijlen" aria-pressed="true">Pijlen</button>
@@ -78,6 +83,7 @@
     <summary>Voor de docent: model, opdrachttypen en bronnen</summary>
     <p><b>Leerdoelen (vwo bovenbouw, gravitatie).</b> Gravitatiekracht en valversnelling aan een planeetoppervlak; derde wet van Newton en krachtenparen; gravitatie-energie en ontsnappingssnelheid; eenparige cirkelbeweging en middelpuntzoekende kracht; satellietbanen, geostationaire baan en de derde wet van Kepler; snelheid en energie in een ellipsbaan; banen analyseren met een numeriek model. Niveau 5 bevat ook een opgave met twee krachten (verticale draaimolen); in het centraal examen levert volgens de syllabus maar één kracht F<sub>mpz</sub>.</p>
     <p><b>Opdrachttypen.</b> Zoals in gangbare lesmethoden: berekenen (de meeste vragen), uitleggen en beredeneren (keuze met een reden), afleiden (stap voor stap kiezen), ordenen, en een computermodel aanvullen in Coach- of Excel-vorm. Elke vraag gaat in stappen; bij minder hulp vallen tussenstappen weg. Foute antwoorden krijgen een gerichte melding bij bekende denkfouten (h in plaats van R + h, kwadraat vergeten, km niet omgerekend, de 2 in v<sub>ontsnap</sub> vergeten, T in uren).</p>
+    <p><b>Bronnen van de foto's.</b> ISS: NASA, S133-E-010480, gemaakt door de bemanning van STS-133 (publiek domein). Komeet 67P: ESA/Rosetta/NAVCAM, 22 augustus 2015, CC BY-SA 3.0 IGO.</p>
     <p><b>Het model.</b> De simulator rekent met het computermodel dat leerlingen zelf maken: eerst a = F<sub>g</sub>/m, dan v := v + a·dt, dan x := x + v·dt (semi-impliciete Euler). Met de keuze voor de tijdstap zie je wat een te grote dt doet. De centrale massa staat stil; luchtweerstand, de draaiing van de aarde en de aantrekking van andere hemellichamen tellen niet mee. Kleine hemellichamen worden vergroot getekend; dat staat dan in het beeld. Bij de zwaartekrachtslinger beweegt Jupiter eenparig rechtdoor (geen zon in het model).</p>
     <p><b>Beeld.</b> Banen worden getekend tegen een donkere sterrenhemel; dat is een bewuste afwijking van ‘altijd licht’ (besluit 31-10-2026), omdat planeten daar beter uitkomen. Het energiediagram, de krachtenparen en de cirkelbewegingen op aarde blijven licht. De hemellichamen zijn belichte, draaiende bollen met een eigen oppervlak; ze zijn niet op schaal.</p>
     <p><b>Constructies.</b> In onderdeel 5 tekent de leerling de schuine kracht (zweefmolen, racemotor) zo dat de som met F<sub>z</sub> horizontaal is, meet F<sub>mpz</sub> met de geodriehoek en rekent v uit. Geodriehoek en vergrootglas zijn overgenomen uit Krachten tekenen. Goed bij een richting binnen 3° en een verticaal deel binnen 1,2 mm van F<sub>z</sub>; meten binnen 6 %.</p>
@@ -614,7 +620,7 @@ function renderResultaat() {
    ===================================================================== */
 const km = 1e3, kmps = 1e3;
 const SIT = [
-  { n: 'Satelliet om de aarde (zoals het ISS)', body: 'aarde', a: 410, aMax: 3000, v: null, vMax: 13, label: 'satelliet' },
+  { n: 'Satelliet om de aarde (zoals het ISS)', body: 'aarde', a: 410, aMax: 3000, v: null, vMax: 13, label: 'satelliet', echt: [{ kort: 'ISS', src: 'media/iss-2011-nasa.jpg', alt: 'Foto van het internationale ruimtestation ISS boven de aarde, met grote zonnepanelen', tekst: 'Het ISS boven de aarde, gefotografeerd door de bemanning van de spaceshuttle Discovery na het loskoppelen (7 maart 2011). Het station vliegt op ongeveer 400 km hoogte met 7,7 km/s en doet ongeveer 92 minuten over een rondje.', bron: 'Foto: NASA, S133-E-010480 (publiek domein).' }] },
   { n: 'Newtons kanon: horizontaal schieten', body: 'aarde', a: 400, aMax: 3000, v: 6.0, vMax: 13, label: 'kogel', uitleg: 'Schiet de kogel horizontaal weg. Hoe snel moet hij gaan om niet meer neer te komen?' },
   { n: 'Geostationaire satelliet', body: 'aarde', a: 35786, aMax: 60000, v: null, vMax: 6, label: 'satelliet', draai: true },
   { n: 'Recht omhoog: ontsnappen?', body: 'aarde', a: 0, aMax: 3000, v: 10, vMax: 14, hoek: 90, label: 'raket' },
@@ -622,7 +628,7 @@ const SIT = [
   { n: 'Satelliet om Mars', body: 'mars', a: 300, aMax: 3000, v: null, vMax: 7, label: 'satelliet' },
   { n: 'Een rotsblok op Phobos', body: 'phobos', a: 0, aMax: 20, v: 9, vMax: 15, ms: true, label: 'rotsblok', m: 1000 },
   { n: 'De aarde om de zon', body: 'zon', ae: true, a: 1, aMax: 5, v: 29.8, vMax: 60, label: 'aarde', m: HL.aarde.M, satKl: HL.aarde.kl, satHL: 'aarde' },
-  { n: 'Komeet 67P om de zon', body: 'zon', ae: true, a: 1.243, aMax: 6, v: 34.2, vMax: 60, label: 'komeet', m: 1.0e13, satKl: '#8f8a80', satHL: 'komeet' },
+  { n: 'Komeet 67P om de zon', body: 'zon', ae: true, a: 1.243, aMax: 6, v: 34.2, vMax: 60, label: 'komeet', m: 1.0e13, satKl: '#8f8a80', satHL: 'komeet', echt: [{ kort: 'Komeet 67P', src: 'media/komeet-67p-2015-esa.jpg', alt: 'Zwart-witfoto van komeet 67P: een donkere kern met twee lobben en een heldere straal gas en stof', tekst: 'Komeet 67P, gefotografeerd door de Rosetta-sonde op 22 augustus 2015, negen dagen nadat de komeet het dichtst bij de zon was. Ijs verdampt en er is een uitbarsting van gas en stof te zien. De kern is ongeveer 4 km groot.', bron: 'Foto: ESA/Rosetta/NAVCAM, licentie CC BY-SA 3.0 IGO.' }] },
   { n: 'Zwaartekrachtslinger langs Jupiter', slinger: true },
   { n: 'Steen aan een touw (proef)', touw: true }
 ];
@@ -686,7 +692,7 @@ function renderVrij() {
      <div class="actions"><button type="button" class="btn sec" id="bc">Cirkelbaan-snelheid</button><button type="button" class="btn sec" id="bo">Ontsnappingssnelheid</button></div>
      <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
      <select id="vpred"><option value="">Wat gebeurt er?</option><option value="neer">Hij stort neer</option><option value="cirkel">Een cirkelbaan</option><option value="ellips">Een ellipsbaan</option><option value="weg">Hij ontsnapt</option></select>
-     <div class="actions"><button type="button" class="btn" id="lanceer">▶ Lanceer</button></div>
+     <div class="actions"><button type="button" class="btn" id="lanceer">▶ Lanceer</button>${s.echt ? '<button type="button" class="btn sec" id="echtknop">Echt bekeken: foto</button>' : ''}</div>
      <div class="fb" id="vfb" aria-live="polite"></div>
      <table class="telling" aria-label="Meetwaarden bij de start"><tbody>
        <tr><td>Afstand tot het middelpunt r</td><td id="o_r"></td></tr><tr><td>Gravitatiekracht F<sub>g</sub> (m = ${fmtE(s.m || 1000, 'kg', 3)})</td><td id="o_f"></td></tr>
@@ -707,6 +713,7 @@ function renderVrij() {
     ${inhoud}${legUitBlok('Leg uit', SIT_LU[V.i], 'lu-vrij-' + V.i)}</section>`;
   const kies = i => { startVrij(i); renderVrij(); };
   $('#vkies').onchange = e => kies(+e.target.value);
+  verbergEcht(); if ($('#echtknop')) $('#echtknop').onclick = () => toonEcht(s.echt);
   $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
   if (s.slinger) return bindSlinger();
   if (s.touw) return bindTouw();
@@ -862,6 +869,19 @@ document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.clo
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 maat(); render();
+
+/* ---------- Echt bekeken: een echt beeld over de tekening (bestanden in media/, bron eronder) ---------- */
+function toonEcht(lijst, i = 0) {
+  const f = $('#echt'), b = lijst[i];
+  $('#echtkeuze').innerHTML = lijst.length > 1 ? lijst.map((x, k) => `<button type="button" class="chipbtn" data-echt="${k}" aria-pressed="${k === i}">${x.kort}</button>`).join('') : '';
+  $('#echtimg').src = b.src; $('#echtimg').alt = b.alt;
+  $('#echtcap').innerHTML = `${b.tekst}<div class="bron">${b.bron}</div>`;
+  f.hidden = false; $('#stage').classList.add('echt-aan'); $('#echtsluit').focus();
+  f.querySelectorAll('[data-echt]').forEach(k => k.onclick = () => toonEcht(lijst, +k.dataset.echt));
+}
+function verbergEcht() { const f = $('#echt'); if (f && !f.hidden) { f.hidden = true; $('#stage').classList.remove('echt-aan'); if (typeof maat === 'function') maat(); $('#echtknop')?.focus(); } }
+$('#echtsluit').onclick = verbergEcht;
+$('#echt').addEventListener('keydown', e => { if (e.key === 'Escape') verbergEcht(); });
 </script>
 </body>
 </html>
