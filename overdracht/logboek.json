@@ -10666,5 +10666,27 @@
       "techniek/stoomlab/centraleroutes.js",
       "techniek/stoomlab/beelden/condensor-bolton.jpg"
     ]
+  },
+  {
+    "id": "warmtepomp-vierwegklep",
+    "publicatiedatum": null,
+    "titel": "Bekijk binnenin een omkeerbare warmtepomp",
+    "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vier aansluitingen van de klep. De binnen- en buitenunit wisselen van functie; de compressor blijft in dezelfde richting werken.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1995
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "techniek/warmtepomplab/kern.js",
+      "techniek/warmtepomplab/vierwegklep.js",
+      "techniek/warmtepomplab/beelden/vierwegklep-w4kda.jpg"
+    ]
   }
 ]

@@ -209,8 +209,8 @@ export const BEGRIP = [
    fout: ['zo kan het niet bevriezen', 'zo is het niet giftig'], w: 'Verdampen kost veel warmte. Het koudemiddel moet koken bij een temperatuur onder die van de koude kant.', t: 'koelkast'},
   {v: 'Waarom is een warmtepomp zuiniger dan een elektrische kachel?', goed: 'hij verplaatst warmte die er al is; de stroom is alleen nodig om te pompen',
    fout: ['hij maakt warmte uit niets', 'hij gebruikt geen stroom'], w: 'Een kachel maakt van 1 kJ stroom 1 kJ warmte. Een warmtepomp met COP 4 levert 4 kJ warmte: 1 kJ stroom plus 3 kJ uit de buitenlucht.', t: 'warmtepomp'},
-  {v: 'Hoe kan een airco in de zomer ook verwarmen in de winter?', goed: 'de kringloop draait om: binnen wordt de condensor en buiten de verdamper',
-   fout: ['hij krijgt dan een extra verwarmingselement', 'dat kan een airco niet'], w: 'Met een vierwegklep stroomt het koudemiddel de andere kant op. Dan is het een warmtepomp.', t: 'airco'},
+  {v: 'Hoe kan een omkeerbare airco ook in de winter verwarmen?', goed: 'de vierwegklep wisselt de route: binnen wordt de condensor en buiten de verdamper',
+   fout: ['hij krijgt dan een extra verwarmingselement', 'dat kan een airco niet'], w: 'Een vierwegklep wisselt de route door de binnen- en buitenunit. De compressor blijft in dezelfde richting werken.', t: 'airco'},
   {v: 'Waarom voelt de achterkant van een koelkast warm aan?', goed: 'daar zit de condensor, die de warmte uit de koelkast afgeeft',
    fout: ['daar zit een verwarming tegen bevriezen', 'de motor wordt heet door wrijving'], w: 'Alle warmte uit de koelkast, plus de energie van de compressor, komt achterop weer vrij.', t: 'koelkast'},
 ];
