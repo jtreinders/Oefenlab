@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="title uitleg">
+<title id="title">Stopafstand bij vijftig kilometer per uur</title><desc id="uitleg">Bij één seconde reactietijd rijdt de auto ongeveer veertien meter voordat hij remt. Bij zeven meter per seconde kwadraat remvertraging volgt nog circa veertien meter. Samen circa achtentwintig meter. De afstandsbalk en vaste markeringen blijven altijd zichtbaar.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#162633}.car{animation:rit 4.2s both}@keyframes rit{0%{transform:translateX(0px)}23.81%{transform:translateX(238px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}71.06%,100%{transform:translateX(474px)}}@media(prefers-reduced-motion:reduce){.car{animation:none;transform:translateX(474px)}}</style>
+<rect width="720" height="336" rx="14" fill="#f3f6fa"/>
+<text x="34" y="46" font-size="27" font-weight="700">Reactieafstand + remweg = stopafstand</text>
+<text x="34" y="76" font-size="17">Voorbeeld: 50 km/u · 1 seconde reactietijd · constante remvertraging</text>
+<rect x="34" y="148" width="652" height="46" rx="8" fill="#343a44"/>
+<path d="M37 178 H683" stroke="#fff9d1" stroke-dasharray="14 12" stroke-width="2"/>
+<path d="M126 136V220 M364 136V220 M600 136V220" stroke="#1b2f3c" stroke-width="2" stroke-dasharray="4 4"/>
+<g class="car" aria-hidden="true"><path d="M60 159L65 148L80 146L89 135L107 135L114 147L123 151L126 165H60Z" fill="#3ba5d6" stroke="#073c57" stroke-width="2"/><path d="M89 138H106L111 147H83Z" fill="#eefaff"/><circle cx="75" cy="164" r="6" fill="#172532"/><circle cx="111" cy="164" r="6" fill="#172532"/></g>
+<rect x="126" y="207" width="238" height="38" rx="3" fill="#ffda87"/><rect x="364" y="207" width="236" height="38" rx="3" fill="#aee1f7"/>
+<text x="245" y="232" text-anchor="middle" font-size="17" font-weight="700">Reageren · ca. 14 m</text>
+<text x="482" y="232" text-anchor="middle" font-size="17" font-weight="700">Remmen · ca. 14 m</text>
+<text x="126" y="268" text-anchor="middle" font-size="16">Gevaar gezien</text><text x="364" y="268" text-anchor="middle" font-size="16">Rem ingedrukt</text><text x="600" y="268" text-anchor="middle" font-size="16">Stilstand</text>
+<text x="34" y="308" font-size="16">Bij remvertraging 7 m/s². Werkelijke stopafstand hangt af van bestuurder, voertuig en weg.</text>
+</svg>
