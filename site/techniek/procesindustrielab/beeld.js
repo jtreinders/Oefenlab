@@ -1,4 +1,5 @@
 import { drawDestillatie } from './destillatiebeeld.js';
+import { drawRaffinage } from './raffinagebeeld.js';
 
 const C = {
   ink: '#243c51', seam: '#546d80', metal: '#c4d2de', light: '#edf3f7', paper: '#f5f9fc',
@@ -208,81 +209,6 @@ function plates(d, x, y, w, h, flow = 0.8, transfer = 1) {
   d.pipe([[x + w + 13, y + h * 0.73], [x - 13, y + h * 0.73]], C.blue, flow * transfer, 10);
   d.flange(x - 4, y - 2, w + 8, 8);
   d.flange(x - 4, y + h - 5, w + 8, 8);
-}
-
-function column(d, v, refinery) {
-  const x = 292;
-  const y = 59;
-  const w = 152;
-  const h = 306;
-  const bottom = y + h;
-  const floor = 404;
-  const levels = v.trays;
-  const flow = v.flow;
-  d.floor(55, floor, 641);
-  d.pipe([[62, 226], [x + 6, 226]], refinery ? C.orange : C.blue, flow);
-  d.label(refinery ? 'Ruwe olie' : 'Voeding', 56, 205, { strong: true });
-  valve(d, 99, 226);
-  if (refinery) {
-    d.rect(135, 192, 83, 106, d.gradient(135, 192, 83), C.ink, 7);
-    d.rect(145, 203, 63, 83, '#ffe1be', C.seam, 5);
-    d.line([[146, 226], [198, 226], [198, 246], [155, 246], [155, 260], [206, 260]], C.orange, 6);
-    for (let i = 0; i < 3; i++) d.poly([[151 + i * 19, 278], [159 + i * 19, 270 - 3 * Math.sin(d.phase * 4 + i)], [167 + i * 19, 278]], '#e7a14e', null);
-    d.tag('Oven', 140, 324, [176, 281]);
-  }
-  d.pipe([[x + w / 2, y + 16], [x + w / 2, 35], [578, 35], [578, 79]], C.orange, flow);
-  tank(d, x, y, w, h, 0.1, heatColor(v.temperature[0]));
-  const top = y + 39;
-  const delta = (h - 87) / levels;
-  for (let i = 0; i < levels; i++) {
-    const row = top + i * delta;
-    const isLeft = i % 2 === 0;
-    const left = isLeft ? x + 15 : x + 40;
-    const right = isLeft ? x + w - 40 : x + w - 15;
-    const temp = v.temperature[Math.round((levels - i) / levels * (v.temperature.length - 1))];
-    const liquid = v.x?.[levels - i] ?? (levels - i) / levels;
-    const color = heatColor(refinery ? 20 + temp / 4 : temp);
-    d.rect(left, row - 6, right - left, 7, color, C.seam, 3);
-    for (let j = 0; j < 5; j++) {
-      const px = mix(left + 8, right - 8, j / 4);
-      const f = (d.phase * (0.50 + 0.3 * flow) + j * 0.43 + i * 0.26) % 1;
-      d.ball(px + Math.sin(f * 3) * 4, row - 9 - f * Math.min(delta - 4, 17), 2 + liquid * 1.7,
-        j / 5 < liquid ? '#efca83' : '#93ccdf', C.seam, 0.8);
-    }
-    const edge = isLeft ? right : left;
-    d.line([[edge, row - 10], [edge, row + delta * 0.86]], C.ink, 2);
-    d.arrow([[edge + (isLeft ? 7 : -7), row - 4], [edge + (isLeft ? 7 : -7), row + delta]], C.blue, v.reflux ?? flow, 15, 3);
-  }
-  d.pipe([[x + w / 2, bottom], [x + w / 2, 391], [658, 391]], C.gold, flow);
-  d.label(refinery ? 'Residu' : 'Bodemproduct', 694, 367, { align: 'right', strong: true });
-  d.tag('Schotels', 69, 125, [x + 33, top + delta]);
-  d.tag('Ketelbodem', 175, 368, [x + 63, 350], 'right');
-  if (refinery) {
-    d.rect(522, 64, 113, 41, d.gradient(522, 64, 113), C.ink, 13);
-    d.pipe([[633, 83], [679, 83]], C.gold, v.products[0].mass / 200, 13);
-    d.label('Gas en lichte nafta', 694, 110, { align: 'right' });
-    v.products.slice(1, 4).forEach((product, i) => {
-      const py = 145 + i * 69;
-      d.pipe([[x + w - 2, py], [676, py]], [C.gold, C.green, C.orange][i], product.mass / 230, 14);
-      valve(d, 619, py);
-      d.label(product.name, 682, py + 24, { align: 'right' });
-    });
-  } else {
-    plates(d, 522, 65, 117, 55, flow);
-    d.pipe([[578, 120], [578, 154], [x + w, 154]], C.blue, v.reflux / 2);
-    d.pipe([[577, 156], [577, 205], [692, 205]], C.gold, flow);
-    valve(d, 502, 154);
-    d.tag('Condensor', 697, 48, [625, 75], 'right');
-    d.label('Reflux', 485, 181, { color: C.blue });
-    d.label('Destillaat', 695, 232, { align: 'right', strong: true });
-    d.pipe([[x + 15, 344], [244, 344], [244, 299], [202, 299]], C.gold, flow * 0.75, 12);
-    d.pipe([[210, 274], [255, 274], [255, 310], [x + 5, 310]], C.orange, flow, 12);
-    d.rect(156, 268, 64, 54, d.gradient(156, 268, 64), C.ink, 9);
-    d.pipe([[87, 293], [165, 293], [174, 280], [195, 309], [211, 293]], C.orange, flow, 10);
-    d.tag('Verdamper', 128, 252, [174, 274], 'right');
-    d.label('(reboiler)', 128, 271, { align: 'right' });
-  }
-  return [[45, 187, 252, 138], [277, 84, 182, 245], [508, 23, 205, refinery ? 305 : 216]];
 }
 
 function stirred(d, v, kind) {
@@ -640,7 +566,7 @@ function food(d, v) {
 }
 
 const layouts = {
-  destillatie: drawDestillatie, raffinage: (d, v) => column(d, v, true),
+  destillatie: drawDestillatie, raffinage: drawRaffinage,
   mengreactor: (d, v) => stirred(d, v, 'mengreactor'), batchreactor: (d, v) => stirred(d, v, 'batchreactor'),
   kristallisatie: (d, v) => stirred(d, v, 'kristallisatie'), buisreactor: tube,
   centrifuge, filtratie: filtration, indampen: evaporation, gaswassing: scrubber,

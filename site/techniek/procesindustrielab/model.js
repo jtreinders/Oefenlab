@@ -57,43 +57,52 @@ function column(p, fault) {
   };
 }
 
+// Didactische, fictieve oliesamenstelling. De grenzen zijn geen BINAS-tabel
+// en geen bedrijfsinstellingen voor een werkelijke raffinaderij.
 const fractions = [
-  { name: 'Gas en lichte nafta', min: 30, max: 95, share: 0.17 },
-  { name: 'Zware nafta', min: 80, max: 175, share: 0.21 },
-  { name: 'Kerosine', min: 155, max: 250, share: 0.22 },
-  { name: 'Gasolie', min: 230, max: 355, share: 0.24 },
-  { name: 'Residu', min: 345, max: 480, share: 0.16 }
+  { id: 'gas', name: 'Raffinaderijgas', min: -40, max: 40, share: 0.06 },
+  { id: 'benzine', name: 'Benzinefractie', min: 30, max: 110, share: 0.11 },
+  { id: 'nafta', name: 'Nafta', min: 80, max: 175, share: 0.21 },
+  { id: 'kerosine', name: 'Kerosine', min: 155, max: 250, share: 0.22 },
+  { id: 'gasolie', name: 'Gasolie', min: 230, max: 355, share: 0.24 },
+  { id: 'zwaar', name: 'Zware destillaten', min: 320, max: 400, share: 0.10 },
+  { id: 'residu', name: 'Residu', min: 395, max: 480, share: 0.06 }
 ];
 function refinery(p, fault) {
   const heater = p.heater - (fault === 'oven' ? 70 : 0);
-  const cuts = [30, 95, 175, p.cut, 480];
+  const cuts = [-40, 35, 95, 175, p.cut, 325, 405];
   const cumulative = (fraction, t) => clamp((Math.min(t, heater) - fraction.min) / (fraction.max - fraction.min));
   const rows = cuts.slice(1).map((end, i) => {
     const portions = fractions.map(f => f.share * (cumulative(f, end) - cumulative(f, cuts[i])));
     return { ...fractions[i], mass: p.feed * sum(portions), portions };
   });
-  const residue = { ...fractions[4], mass: p.feed - sum(rows.map(r => r.mass)) };
+  const remainder = fractions.map((f, index) => Math.max(0, f.share - sum(rows.map(r => r.portions[index]))));
+  const residue = { ...fractions.at(-1), portions: remainder, mass: p.feed * sum(remainder) };
+  const products = [...rows, residue];
+  const kerIndex = fractions.findIndex(f => f.id === 'kerosine');
+  const kerosene = products[kerIndex];
   const distilled = p.feed - residue.mass;
   const sensible = p.feed * 2.1 * (heater - 25) / 3600;
   const latent = distilled * 245 / 3600;
   const load = sensible + latent;
   const recovered = sensible * p.recovery / 100;
   const fuel = (load - recovered) / (fault === 'oven' ? 0.72 : 0.88);
+  const temps = samples(27, i => -40 + 20 * i);
   return {
     input: [stream('Ruwe olie', p.feed)],
-    output: [...rows, residue].map(({ name, mass }) => stream(name, mass)),
-    readings: [...metrics('Terugwinning kerosinefamilie', rows[2].portions[2] / fractions[2].share,
-      'Kerosinefamilie in kerosinefractie', rows[2].mass ? rows[2].portions[2] * p.feed / rows[2].mass : 0),
+    output: products.map(({ name, mass }) => stream(name, mass)),
+    readings: [...metrics('Terugwinning kerosinefamilie', kerosene.portions[kerIndex] / fractions[kerIndex].share,
+      'Kerosinefamilie in kerosinefractie', kerosene.mass ? kerosene.portions[kerIndex] * p.feed / kerosene.mass : 0),
       percent('Nuttig deel ovenwarmte', (load - recovered) / fuel), reading('Ovenuitlaat', heater, '°C'),
       reading('Warmteterugwinning', recovered, 'kW'), reading('Kolomdruk', 101.3, 'kPa abs')],
     energy: energy(fuel, load - recovered, fuel - (load - recovered), 'Netto warmte naar olie', 'Ovenverlies'),
-    charts: [chart('Kooktemperatuur (°C)', samples(24, i => 30 + 20 * i),
-      curve('Cumulatief verdampt', '%', samples(24, i => pct(sum(fractions.map(f => f.share * cumulative(f, 30 + 20 * i))))))),
-    chart('Aftappunt (1 = boven, 5 = bodem)', [1, 2, 3, 4, 5],
-      curve('Productdebiet', 'kg/h', [...rows, residue].map(row => row.mass)))],
+    charts: [chart('Kooktemperatuur (°C)', temps,
+      curve('Cumulatief verdampt', '%', temps.map(t => pct(sum(fractions.map(f => f.share * cumulative(f, t))))))),
+      chart('Productstroom (1 = gas, 7 = residu)', products.map((_, i) => i + 1),
+      curve('Productdebiet', 'kg/h', products.map(row => row.mass)))],
     ranges: fractions,
-    view: { trays: 9, temperature: samples(11, i => heater - (heater - 62) * i / 10),
-      products: [...rows, residue], flow: p.feed / 800 }
+    view: { trays: 10, temperature: samples(11, i => heater - (heater - 62) * i / 10),
+      ovenTemperature: heater, products, flow: p.feed / 800, distilled: distilled / p.feed }
   };
 }
 

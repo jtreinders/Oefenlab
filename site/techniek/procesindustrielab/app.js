@@ -36,10 +36,10 @@ let simulationElapsed = 0;
 let previousTime = 0;
 let savePending = false;
 let paused = reduced.matches;
-const legendColors = { blue: '#186993', orange: '#bd551f', green: '#147c73', purple: '#674d9a', gold: '#a66b21', procesvloeistof: '#26807d', procesdamp: '#d0782e', koelkring: '#17699c', stoomkring: '#8557aa' };
+const legendColors = { blue: '#186993', orange: '#bd551f', green: '#147c73', purple: '#674d9a', gold: '#a66b21', procesvloeistof: '#26807d', procesdamp: '#d0782e', koelkring: '#17699c', stoomkring: '#8557aa', olie: '#503527', verhit: '#af6135', raffgas: '#82719c', benzine: '#dfb642', nafta: '#b49b35', kerosine: '#c88a29', gasolie: '#a85a37', zwaar: '#824737', residu: '#59413a' };
 const legends = {
   destillatie: [['procesvloeistof', 'Procesvloeistof (voeding, reflux en producten)'], ['procesdamp', 'Procesdamp'], ['koelkring', 'Koelwater'], ['stoomkring', 'Verwarmingsstoom en condensaat']],
-  raffinage: [['orange', 'Verhitte olie en damp'], ['gold', 'Lichte afname en residu'], ['green', 'Kerosinesnede']],
+  raffinage: [['olie', 'Ruwe aardolie'], ['verhit', 'Warme voeding'], ['raffgas', 'Gas / topdamp'], ['benzine', 'Benzinefractie'], ['nafta', 'Nafta'], ['kerosine', 'Kerosine'], ['gasolie', 'Gasolie'], ['zwaar', 'Zware destillaten'], ['residu', 'Residu']],
   mengreactor: [['blue', 'Voeding A'], ['orange', 'Mantelwarmte'], ['purple', 'Product B']],
   buisreactor: [['blue', 'Koude instroom'], ['orange', 'Opwarming'], ['purple', 'Resterende stof A']],
   batchreactor: [['blue', 'Vloeistof en koeling'], ['orange', 'Toegevoerde warmte'], ['purple', 'Product B']],
@@ -138,7 +138,7 @@ function renderFree() {
         <p>Verander één instelling per keer en lees de uitkomst af. Met de pijltjestoetsen verander je een schuifregelaar in kleine stappen.</p>
       </details>
       <div class="controls">${controls(state)}</div>
-      ${module.id === 'raffinage' ? '<details><summary>Bekijk vijf kooktrajecten</summary><div id="cut-ranges"></div></details>' : ''}
+      ${module.id === 'raffinage' ? '<details><summary>Bekijk zeven kooktrajecten</summary><div id="cut-ranges"></div></details>' : ''}
       <div id="controls-reading" class="controls-reading"></div>
       <div class="work-actions">${btn('reset', 'Begininstellingen')}</div>
     </article>
@@ -587,6 +587,7 @@ function showTeacher() {
     <p>De pijlen laten richting en relatieve intensiteit zien. De getekende merktekens staan voor proceszones en illustratieve relatieve concentraties, zonder vaste omzetting naar aantallen moleculen.</p>
     <ul><li><a href="${source[1]}">${source[0]}</a></li>
     ${module.id === 'destillatie' ? '<li><a href="https://chemengvirtual.uwaterloo.ca/distillation-lab/media/documents/image-descriptions.html">University of Waterloo · schema van een destillatiekolom (figuur 2.2)</a></li>' : ''}
+    ${module.id === 'raffinage' ? '<li>BINAS vmbo-kgt, schema van destilleerkolom met producten en toepassingen (terminologie). De getekende doorsnede en fictieve modelgetallen zijn zelfstandig gemaakt.</li>' : ''}
     ${separations.includes(module.id) ? '<li><a href="../../scheikunde/scheidingslab.html">Scheidingslab · scheidingsprincipes op labschaal</a></li>' : ''}
     ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompen</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechniek</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Sluizen, dijken en polders · afvalwaterzuivering</a></li>' : ''}
     ${module.id === 'indampen' ? '<li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=4">NIST Chemistry WebBook · dampdruk van water</a></li>' : ''}
@@ -613,7 +614,8 @@ function refresh(automatic = false, updateOptions = false) {
   const detail = mode === 'vrij' && model.time ? ` ${model.time.phase}.` : '';
   const caption = lead + detail;
   if ($('caption').textContent !== caption) $('caption').textContent = caption;
-  $('stage').setAttribute('aria-label', `Doorsnede van ${module.name}. ${module.parts.join(', ')}.${detail}`);
+  const routeDesc = module.id === 'raffinage' ? ' Ruwe olie door de oven naar de flashzone; gas en benzine via topkoeling, nafta, kerosine, gasolie en zware destillaten via zijafnames, residu onderaan.' : '';
+  $('stage').setAttribute('aria-label', `Doorsnede van ${module.name}. ${module.parts.join(', ')}.${routeDesc}${detail}`);
   if (mode !== 'oefenen') {
     const selected = model.readings.slice(0, 3);
     const summary = $('controls-reading');
