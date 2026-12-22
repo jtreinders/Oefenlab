@@ -187,9 +187,9 @@ export const modules = [
     fault: ['aanslag', 'Aanslag op verwarmingsbuizen', 'Aanslag verlaagt de warmtedoorgang. Bij dezelfde druk en hetzelfde drogervermogen verlaat meer vocht de lijn in het product.'],
     parts: ['Verwarmingsbundel', 'Dampafvoer', 'Banddroger'],
     steps: [
-      'Verwarmingsstoom gaat door gesloten buizen en condenseert daarin; het condensaat loopt apart weg. De warmte gaat door de buiswand naar de voeding, zonder dat beide stromen mengen. Bij lagere absolute druk kookt water op lagere temperatuur.',
+      'Verwarmingsstoom gaat door één gesloten buizentraject. Op de buiswand condenseert de stoom en stroomt als vloeibaar condensaat verder door dezelfde buis; het condensaat verlaat het vat apart. De warmte gaat door de buiswand naar de voeding, zonder dat beide stromen mengen. Bij lagere absolute druk kookt water op lagere temperatuur.',
       'Waterdamp uit de voeding verlaat de verdamper bovenaan, apart van het condensaat uit de verwarmingsbuizen. De droge stof blijft in het concentraat. De vacuüm- en condensatie-installatie buiten het vat is niet getekend.',
-      'De pomp voert concentraat naar de geperforeerde band. Verwarmde lucht stroomt door de band en het product: water verdampt en verlaat de droger met de vochtige lucht. Het product verlaat de band en koelt later af buiten het model.'
+      'De pomp voert concentraat naar de bewegende band. Koude lucht passeert de verwarmingsweerstand, wordt warm en komt onder de band. De lucht gaat door openingen in de band en langs de natte productkorrels. Water verdampt uit de korrels en verlaat bovenlangs de droger met de vochtige lucht. De band voert het product af. Bij 0 kW droogt het product in dit model niet verder.'
     ],
     formula: 'Q = UAΔT. De Antoine-relatie uit Pompen geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
     limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve. Stoom, condensaat en lucht zijn hulpstromen: het model berekent hun debieten niet. De luchtpijlen tonen het verwarmen/drogen kwalitatief.',

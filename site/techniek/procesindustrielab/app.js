@@ -1,3 +1,4 @@
+import { INDAMP_LEGENDA } from './indampbeeld.js';
 import { praktijkbeelden } from './praktijkbeelden.js';
 import { groups, modules, sources, parameters } from './inhoud.js';
 import { simulate } from './model.js';
@@ -47,7 +48,7 @@ const legends = {
   centrifuge: [['blue', 'Vloeistof'], ['gold', 'Vaste fractie']],
   filtratie: [['blue', 'Filtraat'], ['gold', 'Suspensie en koek'], ['purple', 'Drukmeting']],
   kristallisatie: [['blue', 'Koelmiddel'], ['green', 'Kristalafvoer'], ['purple', 'Niveaumeting']],
-  indampen: [['blue', 'Natte voeding'], ['orange', 'Warmte en waterdamp'], ['gold', 'Concentraat']],
+  indampen: INDAMP_LEGENDA,
   gaswassing: [['blue', 'Waswater neerwaarts'], ['orange', 'Gas opwaarts'], ['green', 'Gewassen gas']],
   extractie: [['blue', 'Raffinaat'], ['green', 'Oplosmiddel en extract']],
   fabriek: [['blue', 'Procesvloeistof'], ['orange', 'Warmtestroom'], ['green', 'Product'], ['gold', 'Koek'], ['purple', 'Sensorsignaal']],
@@ -668,7 +669,7 @@ function render() {
   $('log').hidden = mode !== 'vrij';
   $('log-info').textContent = 'Bewaar een beginmeting en vergelijk die met je volgende proef.';
   $('legend').innerHTML = legends[module.id].map(([color, text]) =>
-    `<span><i style="background:${legendColors[color]}" aria-hidden="true"></i>${text}</span>`).join('');
+    `<span><i style="background:${legendColors[color] ?? color}" aria-hidden="true"></i>${text}</span>`).join('');
   if (mode === 'vrij') renderFree();
   else if (mode === 'uitleg') renderLesson();
   else renderPractice();

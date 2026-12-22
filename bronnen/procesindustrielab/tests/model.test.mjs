@@ -275,7 +275,7 @@ test('Praktijkbeelden · alle modules hebben een bijschrift en lokaal rechtenvri
 });
 
 test('Indampen · verbonden hulpstromen en productroute; stilstaande droger', async () => {
-  const {ROUTES,drawIndampen}=await import('../../../site/techniek/procesindustrielab/indampbeeld.js');
+  const {ROUTES,drawIndampen,INDAMP_LEGENDA}=await import('../../../site/techniek/procesindustrielab/indampbeeld.js');
   assert.deepEqual(ROUTES.steam.at(-1),ROUTES.condensate[0]);
   const inVat=([x,y])=>x>193&&x<335&&y>=188&&y<=303;
   for(const key of ['steam','condensate']) for(const point of ROUTES[key].slice(1,-1)) assert.ok(inVat(point)||point[0]===183);
@@ -288,13 +288,22 @@ test('Indampen · verbonden hulpstromen en productroute; stilstaande droger', as
     close(v.concentrateFlow*400,r.output[0].mass+r.output[2].mass);
     close(v.airFlow,dryer/95);
     if(!dryer){close(v.drying,0);close(v.productMoisture,v.concentrateMoisture);}
-    const calls=[];
-    const d=new Proxy({phase:1.3,pipe:(route,color,flow)=>calls.push({route,color,flow})},{get:(target,key)=>target[key]??(()=>{})});
+    const calls=[], colors=[];
+    const d=new Proxy({phase:1.3,pipe:(route,color,flow,width,open)=>calls.push({route,color,flow,width,open}),line:(route,color,width,dash,cap)=>colors.push({route,color,width,dash,cap})},{get:(target,key)=>target[key]??(()=>{})});
     drawIndampen(d,v,()=>{},()=>{});
-    for (const [key,expected] of [['feed',v.flow],['steam',v.heatFlow],['condensate',v.heatFlow],['vapor',v.evaporation*2],['air',v.airFlow],['moistAir',v.airFlow],['product',v.productFlow]]) {
-      const p=calls.find(c=>c.route===ROUTES[key]); assert.ok(p,key);close(p.flow,expected);
+    for (const [key,expected] of [['feed',v.flow],['vapor',v.evaporation*2],['moistAir',v.airFlow],['product',v.productFlow],['concentrate',v.concentrateFlow]]) {
+      const p=calls.find(c=>c.route===ROUTES[key]); assert.ok(p,key);close(p.flow,expected); assert.ok(p.open,key); assert.ok(INDAMP_LEGENDA.some(([color])=>color===p.color),key);
     }
-    const contiguous=calls.filter(c=>c.route[0]===ROUTES.concentrate[0]||c.route.at(-1)===ROUTES.concentrate.at(-1));
-    assert.equal(contiguous.length,2);assert.deepEqual(contiguous[0].route.at(-1),contiguous[1].route[0]);
+    const continuous=(a,b)=>{assert.deepEqual(a.at(-1),b[0]);return [...a,...b.slice(1)];};
+    for(const [a,b,expected] of [[ROUTES.steam,ROUTES.condensate,v.heatFlow],[ROUTES.coldAir,ROUTES.air,v.airFlow]]){
+      const route=continuous(a,b),p=calls.find(c=>JSON.stringify(c.route)===JSON.stringify(route));
+      assert.ok(p,'één doorlopende buiswand');close(p.flow,expected);assert.ok(p.open);
+      assert.ok(INDAMP_LEGENDA.some(([color])=>color===p.color));
+    }
+    const condens=colors.find(c=>c.route===ROUTES.condensate);assert.equal(condens.cap,'butt');assert.ok(INDAMP_LEGENDA.some(([color])=>color===condens.color));
+    const cool=colors.find(c=>c.route===ROUTES.coldAir);assert.equal(cool.cap,'butt');if(dryer)assert.ok(INDAMP_LEGENDA.some(([color])=>color===cool.color));
+    assert.deepEqual(ROUTES.feed.at(-1),[205,164]);assert.ok(ROUTES.concentrate[0][1]<329);
+    // Perforaties: bij geen droogvermogen mogen er geen luchttrajecten getekend zijn.
+    assert.equal(colors.filter(c=>c.color==='#d39062').length,dryer?5:0);
   }
 });
