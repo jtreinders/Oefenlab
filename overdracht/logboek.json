@@ -10862,5 +10862,26 @@
       "aardrijkskunde/van-berg-tot-zandkorrel/lab.js",
       "aardrijkskunde/van-berg-tot-zandkorrel/model.js"
     ]
+  },
+  {
+    "id": "kaarten-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Kaarten lezen",
+    "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2017
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/index.html",
+      "aardrijkskunde/kaarten-lezen/lab.js",
+      "aardrijkskunde/kaarten-lezen/model.js"
+    ]
   }
 ]
