@@ -10492,5 +10492,28 @@
       "techniek/procesindustrielab/inhoud.js",
       "techniek/procesindustrielab/app.js"
     ]
+  },
+  {
+    "id": "procesindustrie-raffinage-zeven-fracties",
+    "publicatiedatum": null,
+    "titel": "Volg zeven fracties van aardolie",
+    "omschrijving": "Volg ruwe olie door de oven naar de fractioneerkolom. Bekijk zeven afzonderlijke productstromen, toepassingen en veranderende debieten.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": "techniek/procesindustrielab/#raffinage/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1983
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/raffinagebeeld.js",
+      "techniek/procesindustrielab/model.js",
+      "techniek/procesindustrielab/inhoud.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/procesindustrielab/app.js"
+    ]
   }
 ]
