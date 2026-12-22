@@ -1,3 +1,5 @@
+import { drawDestillatie } from './destillatiebeeld.js';
+
 const C = {
   ink: '#243c51', seam: '#546d80', metal: '#c4d2de', light: '#edf3f7', paper: '#f5f9fc',
   purple: '#674d9a', blue: '#186993', cyan: '#39aeca', orange: '#bd551f', gold: '#c5832c',
@@ -638,7 +640,7 @@ function food(d, v) {
 }
 
 const layouts = {
-  destillatie: (d, v) => column(d, v, false), raffinage: (d, v) => column(d, v, true),
+  destillatie: drawDestillatie, raffinage: (d, v) => column(d, v, true),
   mengreactor: (d, v) => stirred(d, v, 'mengreactor'), batchreactor: (d, v) => stirred(d, v, 'batchreactor'),
   kristallisatie: (d, v) => stirred(d, v, 'kristallisatie'), buisreactor: tube,
   centrifuge, filtratie: filtration, indampen: evaporation, gaswassing: scrubber,
