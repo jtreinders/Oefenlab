@@ -45,3 +45,18 @@ test('hefplatformproef: last verhoogt de persdruk tot de ingestelde begrenzing',
   assert.equal(meet(65).p, 160);
   assert.equal(meet(65).beweegt, false);
 });
+
+test('alle hydraulische stromingsroutes lopen over daadwerkelijk verbonden leidingpunten', async()=>{
+  const {PORT,LEIDINGEN:l,stroomroutes}=await import('../../site/techniek/hydraulieklab/leidingen.js');
+  const eq=(x,y)=>assert.deepEqual(x,y);
+  eq(l.P.at(-1),PORT.P);eq(l.T[0],PORT.T);eq(l.A[0],PORT.A);eq(l.B[0],PORT.B);
+  const geoorloofd=new Set(Object.values(l).flatMap(p=>p.slice(1).flatMap((q,i)=>[JSON.stringify([p[i],q]),JSON.stringify([q,p[i]])])));
+  const routes=(s,o)=>stroomroutes(s,o).map(({id,punten,kleur})=>{
+    for(let i=1;i<punten.length;i++)assert.ok(geoorloofd.has(JSON.stringify([punten[i-1],punten[i]])),id+JSON.stringify(punten.slice(i-1,i+1)));
+    return {id,punten,kleur};
+  });
+  const heffen=routes('uit',false);eq(heffen[1].punten.at(-1),l.A.at(-1));eq(heffen[2].punten[0],l.B.at(-1));eq(heffen[2].punten.at(-1),l.T.at(-1));
+  const zakken=routes('in',false);eq(zakken[1].punten.at(-1),l.B.at(-1));eq(zakken[2].punten[0],l.A.at(-1));
+  const midden=routes('midden',false);eq(midden[1].punten.at(-1),l.T.at(-1));assert.ok(!midden[1].punten.includes(PORT.A)&&!midden[1].punten.includes(PORT.B));
+  for(const stand of ['uit','in']){const open=routes(stand,true);eq(open.map(x=>x.id),['zuig','overdruk','overdrukretour']);eq(open[1].punten.at(-1),l.overdrukUit[0]);eq(open[2].punten.at(-1),l.overdrukUit.at(-1));}
+});
