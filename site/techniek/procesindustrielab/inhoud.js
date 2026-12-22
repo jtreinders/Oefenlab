@@ -41,19 +41,21 @@ export const modules = [
   },
   {
     id: 'raffinage', group: 0, name: 'Aardolieraffinage',
-    intro: 'Verwarm ruwe olie en volg de vijf productstromen. Bekijk waar de kooktrajecten elkaar overlappen.',
+    intro: 'Volg ruwe olie door de oven naar zeven productstromen. Bekijk waar de kooktrajecten elkaar overlappen.',
     controls: [range('heater', 'Ovenuitlaat ingesteld', '°C', 230, 405, 5, 350), feed(300, 1400, 20, 800),
       range('cut', 'Bovengrens kerosinesnede', '°C', 210, 275, 5, 240, 1),
       range('recovery', 'Teruggewonnen voelbare warmte', '%', 0, 65, 5, 35, 2)],
     fault: ['oven', 'Oven levert minder warmte', 'De voeding komt 70 °C kouder binnen. Minder zware bestanddelen bereiken de gasoliesnede. Meer blijft in het residu.'],
-    parts: ['Verhittingsoven', 'Fractioneerkolom', 'Zijafnames'],
+    parts: ['Verhittingsoven', 'Fractioneerkolom', 'Productstromen', 'Verder verwerken', 'Kooktrajecten'],
     steps: [
-      'De oven verwarmt ruwe olie. Een deel verdampt. Een warmtewisselaar kan de voeding voorverwarmen met hete productstromen.',
-      'In de kolom zijn de hoge schotels koeler. Zwaardere fracties worden lager afgetapt. De lichtste fractie gaat bovenlangs.',
-      'Elke fractie bestaat uit meerdere stoffen. Als kooktrajecten overlappen, kan een ruimere kerosinesnede meer materiaal opleveren met een lagere zuiverheid.'
+      'Ruwe aardolie stroomt door gesloten buizen in de oven. De olie raakt de vlammen niet. De verhitte voeding komt onder in de kolom: een deel verdampt, een deel blijft vloeibaar. In de praktijk kunnen hete producten de voeding vooraf verwarmen.',
+      'In de kolom stijgt damp op en loopt vloeistof omlaag over schotels. Bovenin is het koeler. De topdamp gaat naar een koeler en scheiding voor gas en de benzinefractie. Lager volgen nafta, kerosine, gasolie en zware destillaten. Wat niet verdampt, gaat onderaan weg als residu.',
+      'Gas kan bijvoorbeeld worden verwerkt tot LPG. De benzinefractie kan na behandeling autobenzine leveren; kerosine is een grondstof voor vliegtuigbrandstof. Uit gasolie kan diesel worden gemaakt. Zware destillaten leveren na verwerking bijvoorbeeld smeerolie en was; het residu kan worden verwerkt tot bitumen.',
+      'Destilleren is scheiden. Bij kraken splits je juist grote moleculen in kleinere moleculen. Zo kan nafta via kraken etheen en propeen leveren. Bij polymerisatie verbind je veel kleine moleculen tot lange ketens: kunststof. Reformeren is een ander proces waarbij de structuur van moleculen verandert.',
+      'Elke fractie is een mengsel van stoffen met een kooktraject. Kooktrajecten kunnen elkaar overlappen. Verhoog bij Vrij proberen de bovengrens van de kerosinesnede. Een ruimere snede kan meer materiaal opleveren, maar een lager aandeel kerosinefamilie.'
     ],
     formula: 'Verdeel elke pseudofractie uniform over haar kooktraject. Qᵥ = ṁ cₚ ΔT en Qₗ = ṁᵈ λ. De balans van de oven gebruikt de netto warmte na terugwinning.',
-    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Destilleren, kraken en nabehandeling (zoals ontzwavelen) zijn in een raffinaderij verschillende bewerkingen.',
+    limit: 'Fictieve ruwe olie met zeven overlappende kooktrajecten en één verdampingswarmte. De waarden zijn modelwaarden, geen universele kooktrajecten of BINAS-tabel. Topkoeling, reflux, warmtewisselaars en eventuele verdere scheiding zijn vereenvoudigd of niet afzonderlijk getekend. Kraken, reformeren en nabehandeling zijn aparte processen; de fracties zijn geen kant-en-klare brandstoffen.',
     task: ['Verhoog de bovengrens van de kerosinesnede boven 250 °C. Volg het kerosinedebiet en de kerosinefamilie daarin.', 'Het debiet groeit en de zuiverheid daalt.', 'Boven 250 °C levert het model geen extra kerosinefamilie. Er komt wel meer gasolie in de snede.'],
     concept: ['Waarom heeft een aardoliefractie een kooktraject?', 'De fractie bevat verschillende stoffen.', 'Een zuivere stof heeft altijd vijf kookpunten.', 'De kolom houdt de druk overal op nul.'],
     measure: ['Warmteterugwinning', 'Ovenuitlaat'],
@@ -287,7 +289,7 @@ export const modules = [
 
 export const sources = {
   destillatie: ['LearnChemE, Distillation', 'https://learncheme.com/simulations/separations/'],
-  raffinage: ['EIA, Refining crude oil', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php'],
+  raffinage: ['EIA, Refining crude oil', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php'],
   reactor: ['University of Michigan, Elements of Chemical Reaction Engineering', 'https://websites.umich.edu/~elements/'],
   ops: ['LearnChemE, Separations', 'https://learncheme.com/simulations/separations/'],
   regeling: ['Åström en Murray, Feedback Systems', 'https://fbsbook.org/']

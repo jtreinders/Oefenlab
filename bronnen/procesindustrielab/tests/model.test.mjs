@@ -216,3 +216,41 @@ test('Destillatiekolom · aansluitingen en reflux tekenen dezelfde doorlopende r
     assert.ok(routes.every(route=>route.flow>=0 && route.points.flat().every(Number.isFinite)));
   }
 });
+
+test('Raffinage · zeven echte modelproductstromen, componentbalansen, nuldebiet en ovenroute', async () => {
+  const { raffinageRoutes, productStyles } = await import('../../../site/techniek/procesindustrielab/raffinagebeeld.js');
+  const ids = ['gas','benzine','nafta','kerosine','gasolie','zwaar','residu'];
+  const first = r => r.points[0], last = r => r.points.at(-1);
+  for (const heater of [230, 325, 350, 405]) for (const cut of [210, 240, 250, 275])
+    for (const feed of [300, 800, 1400]) for (const fault of ['', 'oven']) {
+      const result = model('raffinage', {heater, cut, feed}, fault);
+      const products = result.view.products;
+      assert.deepEqual(products.map(p=>p.id), ids);
+      assert.deepEqual(result.output.map(p=>p.label),productStyles.map(p=>p[2]));
+      assert.equal(result.ranges.length,7);
+      assert.equal(result.charts[1].series[0].values.length,7);
+      close(result.massOut,feed);
+      result.ranges.forEach((f,i)=>close(products.reduce((sum,p)=>sum+p.portions[i],0),f.share));
+      products.forEach(p=>close(p.mass,feed*p.portions.reduce((a,b)=>a+b,0)));
+      const r = Object.fromEntries(raffinageRoutes(result.view).map(route=>[route.id,route]));
+      assert.deepEqual(last(r.toevoer),first(r.ovenspiraal));
+      assert.deepEqual(last(r.ovenspiraal),first(r['warme-voeding']));
+      assert.deepEqual(last(r['warme-voeding']),[568,600]);
+      assert.ok(r.ovenspiraal.points.length>6);
+      assert.deepEqual(last(r.topdamp),[865,152]);
+      assert.ok(r.gas.points[0][1]<r.benzine.points[0][1]);
+      products.forEach(p=>{close(r[p.id].mass,p.mass);assert.equal(r[p.id].flow===0,p.mass===0);});
+      const side = ids.slice(2,6).map(id=>first(r[id]));
+      assert.ok(side.every(([x,y],i)=>x===762 && (!i||y>side[i-1][1])));
+      assert.ok(ids.map(id=>r[id].color).every((color,i,colors)=>colors.indexOf(color)===i));
+      close(read(result,'Kerosinefamilie in kerosinefractie'), products[3].mass?products[3].portions[3]*feed/products[3].mass*100:0);
+    }
+  const base = model('raffinage'), cold = model('raffinage',{heater:230},'oven');
+  assert.ok(base.view.products.every(p=>p.mass>0));
+  close(cold.view.products.find(p=>p.id==='zwaar').mass,0);
+  assert.ok(cold.output.at(-1).mass>base.output.at(-1).mass);
+  const {application} = await import('../../../site/techniek/procesindustrielab/verdieping.js');
+  const m=modules.find(m=>m.id==='raffinage');
+  const round = x=>Math.round(x*100)/100;
+  close(application(m,parameters(m),base).answer, round(base.output[3].mass)*round(read(base,'Kerosinefamilie in kerosinefractie'))/100);
+});
