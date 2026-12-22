@@ -121,6 +121,24 @@ for (const map of MAPPEN) {
   }
 }
 
+test('nakijken: aanvullingen op het correctievoorschrift tellen mee', () => {
+  const map = path.join(__dirname, '../../site/examentrainer/data');
+  const vraag = (vak, id) => JSON.parse(fs.readFileSync(path.join(map, vak + '.json'), 'utf8')).vragen.find((q) => q.id === id);
+  for (const [vak, id, goed] of [
+    ['frans-vwo', 'FR-VWO-2019-1-33', 'DB'], ['frans-vwo', 'FR-VWO-2018-2-22', 'AB'], ['frans-vwo', 'FR-VWO-2017-1-38', 'CD'],
+    ['frans-vwo', 'FR-VWO-2017-2-40', 'A'], ['nederlands-vwo', 'NE-VWO-2018-2-04', 'CD'], ['nederlands-vwo', 'NE-VWO-2019-1-33', 'CD'],
+    ['biologie-gt', 'BI-GT-2022-1-10', 'CD'], ['biologie-vwo', 'BI-VWO-2015-1-29', 'EF'], ['biologie-vwo', 'BI-VWO-2017-1-10', 'DB'],
+    ['biologie-vwo', 'BI-VWO-2021-2-30', 'DB'], ['biologie-vwo', 'BI-VWO-2022-2-22', 'AB'], ['economie-gt', 'EC-GT-2021-1-17', 'BC'],
+    ['nask1-kb', 'NA1-KB-2013-2-32', 'A'],
+  ]) assert.equal(K.goedeLetters(vraag(vak, id).cv), goed, id);
+  for (const [vak, id, ja] of [
+    ['scheikunde-vwo', 'SK-VWO-2011-1-12', true], ['scheikunde-vwo', 'SK-VWO-2026-2-08', true], ['scheikunde-vwo', 'SK-VWO-2010-1-04', true],
+    ['scheikunde-vwo', 'SK-VWO-2021-2-19', false], ['scheikunde-vwo', 'SK-VWO-2022-1-07', false],   // alleen een deelscore
+    ['frans-vwo', 'FR-VWO-2013-1-02', false], ['frans-vwo', 'FR-VWO-2013-1-03', true],              // aanvulling later vervangen: 3, niet 2
+    ['nederlands-vwo', 'NE-VWO-2022-3-13', true], ['biologie-gt', 'BI-GT-2012-1-16', false], ['aardrijkskunde-gt', 'AK-GT-2011-1-10', true],
+  ]) assert.equal(K.altijdPunten(vraag(vak, id)), ja, id);
+});
+
 test('versies achter de eigen bestanden kloppen (geen oude bestanden uit de cache)', () => {
   const uit = require('node:child_process').spawnSync('python3', [path.join(__dirname, '../../bronnen/examentrainer/versie.py'), '--check'], { encoding: 'utf8' });
   assert.equal(uit.status, 0, uit.stdout + uit.stderr);

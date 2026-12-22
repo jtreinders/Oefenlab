@@ -10777,5 +10777,131 @@
       "natuurkunde/relativiteit/index.html",
       "natuurkunde/relativiteit/media/michelson-morley-1887-meting.png"
     ]
+  },
+  {
+    "id": "verbranding-droge-lucht-en-co",
+    "publicatiedatum": null,
+    "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
+    "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html"
+    ]
+  },
+  {
+    "id": "nevelvat-positron-geiger-marsden",
+    "publicatiedatum": null,
+    "titel": "Nevelvatfilm, eerste positron en de proef van Geiger en Marsden",
+    "omschrijving": "In Kern- en deeltjesprocessen zie je nu een film van alfasporen in een nevelvat en de foto van het eerste positron uit 1932, met vragen. Bij de atoommodellen in Natuurwetten en modellen zie je hoe de opstelling van Geiger en Marsden eruitzag.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2014
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/media/nevelvat-alfa.mp4",
+      "natuurkunde/kern-deeltjesprocessen/media/positron-anderson-1932.jpg",
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/media/geiger-marsden-opstelling.jpg"
+    ]
+  },
+  {
+    "id": "examentrainer-scheikunde-frans-vwo",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: scheikunde vwo en Frans vwo erbij",
+    "omschrijving": "Oefen nu ook met examens scheikunde en Frans voor vwo, van 1999 tot en met 2026. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2013
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/data/index.json",
+      "examentrainer/data/scheikunde-vwo.json",
+      "examentrainer/data/frans-vwo.json",
+      "examentrainer/data/wiskunde-b-vwo.json"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Van berg tot zandkorrel",
+    "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2016
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/model.js"
+    ]
+  },
+  {
+    "id": "kaarten-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Kaarten lezen",
+    "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2017
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/index.html",
+      "aardrijkskunde/kaarten-lezen/lab.js",
+      "aardrijkskunde/kaarten-lezen/model.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2018
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
+    ]
   }
 ]
