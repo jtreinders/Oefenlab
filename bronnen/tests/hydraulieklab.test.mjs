@@ -60,3 +60,16 @@ test('alle hydraulische stromingsroutes lopen over daadwerkelijk verbonden leidi
   const midden=routes('midden',false);eq(midden[1].punten.at(-1),l.T.at(-1));assert.ok(!midden[1].punten.includes(PORT.A)&&!midden[1].punten.includes(PORT.B));
   for(const stand of ['uit','in']){const open=routes(stand,true);eq(open.map(x=>x.id),['zuig','overdruk','overdrukretour']);eq(open[1].punten.at(-1),l.overdrukUit[0]);eq(open[2].punten.at(-1),l.overdrukUit.at(-1));}
 });
+
+test('doorsnede van overdrukventiel toont alleen een retourroute bij geopende modelklep',async()=>{
+  const {overdrukSvg,OVERDRUK_ROUTE}=await import('../../site/techniek/hydraulieklab/overdrukbeeld.js');
+  const o={D:63,Q:20,pmax:160,F:20};
+  for(const [stand,x,F,open] of [['uit',.4,20,false],['uit',.4,90,true],['uit',1,20,true],['in',0,20,true],['midden',.4,90,false]]){
+    const r=K.hef({...o,F},stand,x),svg=overdrukSvg(r.overdruk,true);
+    assert.equal(r.overdruk,open);
+    assert.equal(svg.includes(OVERDRUK_ROUTE),open);
+    assert.equal(svg.includes('data-klep="open" transform="translate(24 0)"'),open);
+    assert.equal(svg.includes('class="ov-stroom"'),open);
+    assert.equal(overdrukSvg(open,false).includes('class="ov-stroom"'),false);
+  }
+});
