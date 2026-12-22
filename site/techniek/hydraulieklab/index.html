@@ -81,7 +81,7 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>Doelgroep.</b> Mbo (werktuigbouw, mechatronica, mobiele werktuigen) en als verdieping bij natuurkunde en NaSk over druk en kracht. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (cluster Hydrauliek en pneumatiek).</p>
     <p><b>Krik.</b> Wet van Pascal: de druk is overal gelijk. F₂ = F₁ · A₂ : A₁ en s₂ = s₁ · A₁ : A₂. Slag van de kleine zuiger: 50 mm. De hefboom van de pomphendel zit niet in het model: de kracht in het lab is de kracht op de kleine zuiger.</p>
-    <p><b>Hefplatform.</b> Pomp met een vast debiet, overdrukventiel, 4/3-stuurventiel met tandem-middenstand (P naar T, A en B dicht) en een dubbelwerkende cilinder (stang = helft van de zuigerdiameter, slag 500 mm). Druk bij heffen: p = F : A. Is die hoger dan de instelling van het overdrukventiel, of is de cilinder aan het eind, dan gaat al het debiet over het overdrukventiel. Bij zakken: een vaste tegendruk van 5 bar (model). Olie is onsamendrukbaar. Geen leidingverliezen, lekkage of rendement van de pomp. De symbolen volgen in grote lijnen NEN-ISO 1219. Het lichtgrijze ventielvak is de gekozen stand; de andere vakken tonen de alternatieven. Kruisende kanalen zonder stip zijn niet verbonden. De stippellijn is de stuurdruk voor het overdrukventiel. Het detailbeeld toont het principe van een directwerkende veerbelaste klep. <a href="https://www.hydraforce.com/products/cartridge-valves/pressure-control-valves/rv08-29/">Technische bron overdrukventiel: HydraForce</a>. Technische referentie: <a href="https://cedidactica.cl/wp-content/uploads/2018/11/Rexroth-Training-systems-for-hydraulics_EN.pdf#page=141">Bosch Rexroth, Training systems for hydraulics, type G</a>.</p>
+    <p><b>Hefplatform.</b> Pomp met een vast debiet, overdrukventiel, 4/3-stuurventiel met tandem-middenstand (P naar T, A en B dicht) en een dubbelwerkende cilinder (stang = helft van de zuigerdiameter, slag 500 mm). Druk bij heffen: p = F : A. Is die hoger dan de instelling van het overdrukventiel, of is de cilinder aan het eind, dan gaat al het debiet over het overdrukventiel. Bij zakken: een vaste tegendruk van 5 bar (model). Olie is onsamendrukbaar. Geen leidingverliezen, lekkage of rendement van de pomp. De symbolen volgen in grote lijnen NEN-ISO 1219. Het lichtgrijze ventielvak is de gekozen stand; de andere vakken tonen de alternatieven. Kruisende kanalen zonder stip zijn niet verbonden. De stippellijn is de stuurdruk voor het overdrukventiel. Het detailbeeld toont het principe van een directwerkende veerbelaste klep. <a href="https://www.hydraforce.com/products/cartridge-valves/pressure-control-valves/rv08-29/">Technische bron overdrukventiel: HydraForce</a>. <a href="https://assets.danfoss.com/documents/latest/236335/AX440077144053en-000101.pdf#page=9">Technische bron tandemmiddenstand: Danfoss, typen 4 en 8</a>. Technische referentie: <a href="https://cedidactica.cl/wp-content/uploads/2018/11/Rexroth-Training-systems-for-hydraulics_EN.pdf#page=141">Bosch Rexroth, Training systems for hydraulics, type G</a>.</p>
     <p><b>Eenheden.</b> 1 bar = 10 N/cm² = 100 000 Pa. Vuistregel: P (kW) = p (bar) · Q (L/min) : 600.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
   </details>
@@ -102,6 +102,7 @@
 import * as K from './kern.js';
 import {PORT, LEIDINGEN as LDN, stroomroutes} from './leidingen.js';
 import {overdrukSvg} from './overdrukbeeld.js';
+import {stuurventielSvg} from './stuurventielbeeld.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 
 /* ---------- hulpjes ---------- */
@@ -268,7 +269,15 @@ function overdrukDetail(){
     <p>${r.overdruk?'De oliedruk drukt de klep van de zitting. De veer wordt samengedrukt en de olie krijgt een open route naar de tank. In dit model blijft de druk op de ingestelde grens.':'De veer houdt de klep op de zitting; er loopt geen olie via deze bypass. De pomp levert olie aan het stuurventiel.'}</p>`;
 }
 const overdrukKaart=()=>`<p>De pomp levert debiet. Als de olie voldoende druk op de klep uitoefent, gaat de klep tegen de veer in open. Zodra de druk daalt, drukt de veer de klep terug. Dit is een vereenvoudigd directwerkend ventiel, niet op schaal.</p><div id="overdrukdetail"></div><p><a href="../pompenlab/index.html">Bekijk ook hoe de tandwielpomp werkt.</a></p>`;
-function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();overdrukDetail();}
+function stuurventielDetail(){
+  const mount=$('#stuurventieldetail');if(!mount||A.inst!=='hef')return;
+  const r=K.hef(A.hef,A.stand,A.x),speelt=A.speelt&&!MINDER;
+  const key=[A.stand,r.overdruk,r.beweegt,speelt].join('/');
+  if(mount.dataset.key===key)return;mount.dataset.key=key;
+  mount.innerHTML=`${stuurventielSvg(A.stand,r.beweegt,speelt,r.overdruk)}<p>${r.overdruk?'De schuif staat op een werkstand, maar de cilinder beweegt niet. Alle pompstroom gaat via het aparte overdrukventiel naar de tank.':K.STANDEN[A.stand].wat+'.'}</p>`;
+}
+const stuurventielKaart=()=>`<p>De schuif beweegt links of rechts in het ventielhuis en opent of sluit de poorten. De veren zetten hem terug naar het midden. De middenbypass is apart getekend: zo zie je de verbinding P–T. Dit is een functionele doorsnede; bij echte ventielen kan de precieze opbouw verschillen.</p><div id="stuurventieldetail"></div>`;
+function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();overdrukDetail();stuurventielDetail();}
 
 /* ---------- animatie ---------- */
 let laatst=null,demoT=0;
@@ -346,7 +355,7 @@ function renderVrij(){
     <section class="card"><h2>Twee regels</h2><table class="telling"><tbody>
       <tr><td>De <b>last</b> bepaalt de <b>druk</b></td><td class="formule">p = F : A</td></tr>
       <tr><td>Het <b>debiet</b> bepaalt de <b>snelheid</b></td><td class="formule">v = Q : A</td></tr></tbody></table></section>
-    ${A.inst==='hef'?`<details class="card uitklap"><summary>Bekijk het overdrukventiel van binnen</summary><p>Kies heffen en verhoog de last of verlaag de drukgrens. Kijk wanneer de klep opent.</p>${overdrukKaart()}</details><details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>`:''}`;
+    ${A.inst==='hef'?`<details class="card uitklap"><summary>Bekijk het overdrukventiel van binnen</summary><p>Kies heffen en verhoog de last of verlaag de drukgrens. Kijk wanneer de klep opent.</p>${overdrukKaart()}</details><details class="card uitklap"><summary>Bekijk het stuurventiel van binnen</summary><p>Probeer de drie standen met de knoppen hierboven. Volg de geopende kanalen van P naar de cilinder en T terug naar de tank.</p>${stuurventielKaart()}</details><details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>`:''}`;
   if ($('#onderzoek')) onderzoekHefplatform();
   const kies=id=>{A.inst=id;bewaarInst();renderVrij();legenda();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
@@ -403,7 +412,7 @@ function renderUitleg(){
   const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>${W===6?`<div class="knoprij" role="group" aria-label="Overdruk demonstreren"><button class="btn sec" type="button" id="ovlicht">Lichte last</button><button class="btn sec" type="button" id="ovzwaar">Te zware last</button></div>${overdrukKaart()}`:''}
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>${W===4?`<div class="knoprij" role="group" aria-label="Stuurventiel demonstreren"><button class="btn sec" id="svuit" type="button">Heffen</button><button class="btn sec" id="svmid" type="button">Middenstand</button><button class="btn sec" id="svin" type="button">Zakken</button></div>${stuurventielKaart()}` : ''}${W===6?`<div class="knoprij" role="group" aria-label="Overdruk demonstreren"><button class="btn sec" type="button" id="ovlicht">Lichte last</button><button class="btn sec" type="button" id="ovzwaar">Te zware last</button></div>${overdrukKaart()}`:''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>
@@ -416,6 +425,7 @@ function renderUitleg(){
       <h3>Symbolen (NEN-ISO 1219)</h3><table class="telling"><tbody><tr><td>cirkel met dicht driehoekje</td><td>pomp</td></tr><tr><td>cirkel met M</td><td>elektromotor</td></tr><tr><td>open bak</td><td>tank</td></tr><tr><td>vierkant met schuine pijl en veer</td><td>overdrukventiel</td></tr><tr><td>ruit</td><td>filter</td></tr><tr><td>cirkel met wijzer</td><td>manometer</td></tr><tr><td>rijtje vakjes met pijlen</td><td>stuurventiel: één vakje per stand</td></tr><tr><td>bolletje tegen een zitting</td><td>terugslagklep</td></tr></tbody></table>
       <h3>Het stuurventiel (4/3)</h3>
       <table class="telling"><tbody>${Object.values(K.STANDEN).map(x=>`<tr><td>${x.naam}</td><td>${x.wat}</td></tr>`).join('')}</tbody></table></section>`;
+  if($('#svuit')){const probeer=stand=>{A.demo=false;A.stand=stand;A.x=.4;tekenAlles();};$('#svuit').onclick=()=>probeer('uit');$('#svmid').onclick=()=>probeer('midden');$('#svin').onclick=()=>probeer('in');}
   if($('#ovlicht')){const probeer=F=>{A.hef.F=F;A.stand='uit';A.x=.25;tekenAlles();};$('#ovlicht').onclick=()=>probeer(20);$('#ovzwaar').onclick=()=>probeer(90);}
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
