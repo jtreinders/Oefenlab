@@ -121,3 +121,20 @@ test('vraag over de stoommachine: de gevraagde kant krijgt echt stoom',()=>{
   for(let i=0;i<300;i++){const q=K.maakVraag(2,r);if(q.beeld.machine!=='stoommachine')continue;
     const z=q.kort.endsWith('links')?'links':'rechts';assert.equal(K.fase(z,q.beeld.hoek,s),'stoom');}
 });
+
+test('Centrale: gesloten werkstoftraject, gescheiden koelwaterroute, asvrij',async()=>{
+ const {CENTRALE:c,condensorDetail}=await import('../../site/techniek/stoomlab/centraleroutes.js');
+ const equal=(a,b)=>assert.deepEqual(a.at(-1),b[0]);
+ equal(c.stoom,c.turbine);equal(c.turbine,c.uit);equal(c.uit,c.condensorStoom);equal(c.condensorStoom,c.condensorWater);equal(c.condensorWater,c.water);equal(c.water,c.pomp);equal(c.pomp,c.terug);
+ equal(c.koelHeen,c.koeltoren);equal(c.koeltoren,c.koelTerug);equal(c.koelTerug,c.koelBundel);equal(c.koelBundel,c.koelHeen);
+ assert.ok(c.turbine.every(([,y])=>y>100));
+ assert.ok(c.koelBundel.every(([x,y])=>x>=216&&x<=340&&y>=214&&y<=262));
+ assert.ok(c.uit.at(-1)[1]<214 && c.water[0][1]>262); const detail=condensorDetail();for(const phrase of ['Stoom uit turbine','Koelwater in buis','Warm naar toren','Koud uit toren','Water terug naar ketel'])assert.ok(detail.includes(phrase));
+});
+test('Centrale: werkelijk inline modulescript syntactisch geldig',async()=>{
+ const {readFileSync}=await import('node:fs');const {spawnSync}=await import('node:child_process');
+ const html=readFileSync(new URL('../../site/techniek/stoomlab/index.html',import.meta.url),'utf8');
+ const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+ const r=spawnSync(process.execPath,['--input-type=module','--check'],{input:script,encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+ assert.ok(script.includes('stroom(turboPad'));assert.ok(html.includes('condensor-bolton.jpg'));assert.ok(html.includes('Alex Liivet'));assert.ok(html.includes('https://creativecommons.org/publicdomain/zero/1.0/'));const pic=readFileSync(new URL('../../site/techniek/stoomlab/beelden/condensor-bolton.jpg',import.meta.url));assert.equal(pic.subarray(0,2).toString('hex'),'ffd8');assert.ok(script.includes('stroom(koelBundel'));assert.ok(script.includes('buis(koelBundel'));assert.ok(!script.includes('stroom([[200,95],[318,95]]'));
+});

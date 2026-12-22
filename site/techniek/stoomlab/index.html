@@ -29,6 +29,7 @@
 .tabelvak{overflow-x:auto;max-width:100%}
 .tabelvak .telling td:first-child{font-weight:700;white-space:nowrap}
 .card h3{margin-top:6px}
+.condensor-detail{display:block;width:100%;height:auto;max-width:460px;margin:12px auto}.praktijkcondensor{margin:12px 0 0;padding:10px;border:1px solid var(--ol-line,#c6d1de);border-radius:8px}.praktijkcondensor img{display:block;width:auto;max-width:100%;height:auto;max-height:300px;margin:0 auto 8px;border-radius:4px}.praktijkcondensor figcaption{font-size:.9rem;line-height:1.45}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
   #ketelmeting:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0;padding:4px 8px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -83,7 +84,7 @@
     <p><b>Stoommachine.</b> Liggende, dubbelwerkende cilinder (boring 100 mm, slag 150 mm, drijfstang 300 mm, dode ruimte 8% van het slagvolume) met een D-schuif op een excentriek. De schuifstand is u = E · sin(θ + δ). De schuif laat de stoom 5° vóór het dode punt binnen (voorloop). De vulling stel je in met de uitslag E en de hoek δ van de excentriek, zoals bij een omsturing. Daarom gaan bij een kleine vulling ook de uitlaat en de compressie eerder in. Dat is echt zo. De schuif heeft geen uitlaatoverdekking. De zuigerstang is niet van het volume afgetrokken.</p>
     <p><b>Druk.</b> Expansie en compressie volgen pV = constant (een vereenvoudiging: echte stoom zet uit met n ≈ 1,0 tot 1,1, en een deel condenseert tegen de koude wand). Na het openen van de uitlaat daalt de druk in ongeveer 12° krukhoek naar de uitlaatdruk. Drukken zijn absoluut. Stoomverbruik: de stoom die bij elke vulling binnenkomt, min de stoom die al in de dode ruimte zat. De dichtheid komt uit afgeronde waarden van de stoomtabel voor verzadigde stoom (IAPWS-IF97). Leidingverliezen, lekken en wrijving zitten niet in het model. De getallen zijn daarom hoger dan bij een echte machine.</p>
     <p><b>Stirlingmotor.</b> Alfa-type: een hete en een koude cilinder op één kruk, de hete zuiger loopt 90° voor. Berekend volgens de isotherme analyse van Schmidt met een ideale regenerator (gemiddelde temperatuur (T<sub>h</sub> − T<sub>k</sub>) : ln(T<sub>h</sub>/T<sub>k</sub>)). In dat model is het rendement precies het Carnot-rendement. Een echte Stirlingmotor haalt duidelijk minder. De vier fasen (verwarmen, uitzetten, afkoelen, samenpersen) zijn per kwart omwenteling benoemd. Bij een echte motor lopen ze in elkaar over.</p>
-    <p><b>Centrale.</b> Alleen de kringloop en de energiestroom. Het lab rekent geen Rankine-kringloop uit, maar toont het Carnot-maximum bij de gekozen temperaturen. Er staat bewust geen getal bij voor het werkelijke rendement.</p>
+    <p><b>Centrale.</b> Alleen de kringloop en de energiestroom. Het lab rekent geen Rankine-kringloop uit, maar toont het Carnot-maximum bij de gekozen temperaturen. Er staat bewust geen getal bij voor het werkelijke rendement. Beide waterkringen zijn schematisch; de hulpstroomdebieten worden niet berekend. Zie <a href="https://www.energy.gov/sites/prod/files/2019/02/f60/draft-eis-0455-genesis-solar-2010-03.PDF" target="_blank" rel="noopener">US Department of Energy, Steam Cycle Heat Rejection System</a> voor het principe van een oppervlaktecondensor en koeltoren.</p>
     <p><b>Afrondingen.</b> T (K) = t (°C) + 273. Stoom bij 1 bar: 1 g neemt ongeveer 1,67 L in (stoomtabel bij 100 °C: 1,673 m³/kg).</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis (thermodynamica, werktuigbouw) en is nog niet door een collega techniek gelezen.</p>
   </details>
@@ -102,6 +103,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import {CENTRALE as CR,condensorDetail} from './centraleroutes.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -293,21 +295,20 @@ function stirlingSvg(th){
 function centraleSvg(th){
   let o='';const rot=th*Math.PI/180*4;
   // leidingen: ketel → oververhitter → turbine → condensor → pomp → ketel; koelwater naar de koeltoren
-  const stoomPad=[[70,64],[70,44],[176,44],[176,95],[196,95]],uitPad=[[300,128],[300,190]],waterPad=[[270,280],[270,334],[168,334]],terug=[[132,334],[8,334],[8,210],[20,210]];
-  const koelHeen=[[340,214],[398,214],[398,300]],koelTerug=[[386,366],[360,366],[360,262],[340,262]];
+  const {stoom:stoomPad,turbine:turboPad,uit:uitPad,water:waterPad,terug,koelHeen,koelTerug,koelBundel,koeltoren}=CR;
   const buis=(pt,k,w=12)=>`<path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${ink}" stroke-width="${w}"/><path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${k}" stroke-width="${w-4}"/>`;
-  o+=buis(stoomPad,'#fdf0e9')+buis(uitPad,'#eef2f7')+buis(waterPad,'#d6e8fa')+buis(terug,'#d6e8fa')+buis(koelHeen,'#d6e8fa',10)+buis(koelTerug,'#d6e8fa',10);
+  o+=buis([[70,79],[70,44],[92,44]],'#fdf0e9')+buis([[150,44],[176,44],[176,108],[204,108]],'#fdf0e9')+buis(uitPad,'#eef2f7')+buis(waterPad,'#d6e8fa')+buis(terug,'#d6e8fa')+buis(koelHeen,'#fae3d3',10)+buis(koelTerug,'#cbdcf8',10);
   // ketel
   o+=`<g data-deel="ketel"><rect x="20" y="64" width="100" height="190" rx="10" fill="#eef4fa" stroke="${ink}" stroke-width="2.5"/><rect x="22" y="160" width="96" height="92" rx="8" fill="#cfe3f7"/>`;
   for(let i=0;i<5;i++)o+=`<line x1="${34+i*18}" y1="90" x2="${34+i*18}" y2="246" stroke="#9aa6b8" stroke-width="3"/>`;
-  o+=`</g>`+wolk(26,168,88,80,14,KL.water,0,2.6)+wolk(28,80,84,70,10,KL.vers,30,2.6);
+  o+=`</g>`+wolk(26,168,88,80,14,KL.water,0,2.6)+wolk(28,80,84,70,10,KL.vers,30,2.6)+buis([[70,56],[70,79]],'#fdf0e9',10)+buis([[13,210],[34,210]],'#d6e8fa',10);
   o+=`<g data-deel="vuur-c"><rect x="24" y="258" width="92" height="40" rx="4" fill="#3f3a36" stroke="${ink}" stroke-width="2"/>${A.verberg?'':vlammen(30,110,296,30)}</g>`;
   // oververhitter: buizen in de hete rookgassen maken de stoom nog heter
-  o+=`<g data-deel="oververhitter"><rect x="92" y="31" width="64" height="26" rx="4" fill="#fde7da" stroke="${ink}" stroke-width="2"/><path d="M96 44 l6 -8 l6 16 l6 -16 l6 16 l6 -16 l6 16 l6 -16 l6 16 l4 -8" fill="none" stroke="#c2410c" stroke-width="2.5"/></g>`;
+  o+=`<g data-deel="oververhitter"><rect x="92" y="29" width="64" height="30" rx="4" fill="#fde7da" stroke="${ink}" stroke-width="2"/>${buis(stoomPad.slice(2,12),'#d98a4f',6)}</g>`;
   // turbine
-  o+=`<g data-deel="turbine"><path d="M196 75 L320 52 L320 138 L196 115 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/>`;
+  o+=`<g data-deel="turbine"><path d="M196 75 L320 52 L320 138 L196 115 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/><path d="M202 81 L314 60 V131 L202 109Z" fill="#dbeef9" stroke="#8193a6"/>${buis([[187,108],[204,108]],'#fdf0e9',10)}${buis([[300,125],[300,147]],'#eef2f7',10)}`;
   for(let i=0;i<6;i++){const x=208+i*19,h=20+(x-196)/124*23-4;
-    const off=((rot*12+i*5)%8+8)%8;o+=`<line x1="${x}" y1="${95-h}" x2="${x}" y2="${95+h}" stroke="#5b6470" stroke-width="5" stroke-dasharray="5 3" stroke-dashoffset="${off}"/>`;}
+    const off=((rot*12+i*5)%8+8)%8;o+=`<line x1="${x}" y1="${95-h}" x2="${x}" y2="${95-4}" stroke="#5b6470" stroke-width="5" stroke-dasharray="5 3" stroke-dashoffset="${off}"/><line x1="${x}" y1="${95+4}" x2="${x}" y2="${95+h}" stroke="#5b6470" stroke-width="5" stroke-dasharray="5 3" stroke-dashoffset="${off}"/>`;}
   o+=`<line x1="196" y1="95" x2="320" y2="95" stroke="${ink}" stroke-width="6"/></g><line x1="320" y1="95" x2="345" y2="95" stroke="${ink}" stroke-width="6"/>`;
   // generator
   o+=`<g data-deel="generator"><rect x="345" y="70" width="90" height="50" rx="8" fill="#e8edf4" stroke="${ink}" stroke-width="2.5"/>`;
@@ -318,20 +319,24 @@ function centraleSvg(th){
   o+=`<path d="M404 149 H436" stroke="#a16207" stroke-width="3"/><g data-deel="net"><path d="M436 182 L446 130 L456 182 M440 160 H452 M442 146 H450 M434 138 H458" fill="none" stroke="${ink}" stroke-width="2"/></g>`;
   // condensor
   o+=`<g data-deel="condensor"><rect x="200" y="190" width="140" height="90" rx="8" fill="#eef6fd" stroke="${ink}" stroke-width="2.5"/>`;
-  for(let r=0;r<3;r++)for(let c=0;c<6;c++)o+=`<circle cx="${218+c*21}" cy="${212+r*20}" r="5" fill="${KL.water}" stroke="${ink}" stroke-width="1"/>`;
-  o+=`</g>`;
+  o+=`<rect x="204" y="266" width="132" height="10" rx="3" fill="${KL.water}" opacity=".65"/>${buis(koelBundel,'#b3d5eb',8)}${buis([[300,182],[300,202]],'#eef2f7',10)}${buis([[270,269],[270,288]],'#d6e8fa',10)}<text x="205" y="204" font-size="9" fill="#445569">stoomruimte</text><text x="244" y="249" font-size="9" fill="#1e4e8c">koelwaterbuis</text></g>`;
   // koeltoren
-  o+=`<g data-deel="koeltoren"><path d="M378 372 Q396 330 390 296 H446 Q440 330 458 372 Z" fill="#eef2f7" stroke="${ink}" stroke-width="2.5"/><rect x="384" y="356" width="68" height="14" fill="#cfe3f7"/></g>`;
+  o+=`<g data-deel="koeltoren"><path d="M378 372 Q396 330 390 296 H446 Q440 330 458 372 Z" fill="#eef2f7" stroke="${ink}" stroke-width="2.5"/><rect x="384" y="356" width="68" height="14" fill="#cfe3f7"/>${buis([[398,292],[398,300],[418,309],[432,314]],'#fae3d3',8)}<path d="M400 320 H441 M405 320 V326 M417 320 V326 M429 320 V326 M440 320 V326" stroke="#708195" stroke-width="2"/>${buis([[394,364],[386,364],[374,364]],'#cbdcf8',8)}<path d="M402 352 Q409 338 410 325" stroke="#8298a7" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/><path d="M407 328 L410 322 L413 328" fill="none" stroke="#8298a7"/><text x="400" y="346" font-size="8" fill="#445569">lucht</text></g>`;
   if(!A.verberg)for(let i=0;i<3;i++){const f=((tijd*0.25+i/3)%1+1)%1;o+=`<circle cx="${410+i*9+f*8}" cy="${290-f*26}" r="${5+f*5}" fill="#fff" stroke="#aab4c3" opacity="${(1-f).toFixed(2)}"/>`;}
-  // pomp
+  // Koelwaterpomp in de aparte retourleiding. Geen koppeling met ketelwater.
   const pa=rot*2;
+  o+=`<g><circle cx="360" cy="337" r="10" fill="#e8edf4" stroke="${ink}" stroke-width="2"/><path d="M360 337 L${360+6*Math.cos(pa)} ${337+6*Math.sin(pa)} M360 337 L${360+6*Math.cos(pa+2.1)} ${337+6*Math.sin(pa+2.1)} M360 337 L${360+6*Math.cos(pa+4.2)} ${337+6*Math.sin(pa+4.2)}" stroke="${ink}" stroke-width="1.8"/></g>`+tekst(349,351,'koelpomp',{a:'end',s:9,k:'#1e4e8c'});
+  // voedingspomp in de proceskringloop.
   o+=`<g data-deel="pomp"><circle cx="150" cy="334" r="18" fill="#e8edf4" stroke="${ink}" stroke-width="2.5"/><path d="M150 334 L${150+12*Math.cos(pa)} ${334+12*Math.sin(pa)} M150 334 L${150+12*Math.cos(pa+2.1)} ${334+12*Math.sin(pa+2.1)} M150 334 L${150+12*Math.cos(pa+4.2)} ${334+12*Math.sin(pa+4.2)}" stroke="${ink}" stroke-width="3"/></g>`;
+  // Vaste richtingpijltjes in de mantelruimte, zodat de faseovergang
+  // ook zonder afspelen te volgen is. De druppels lopen buiten de buizen.
+  if(!A.verberg){o+=`<path d="M295 204 L244 220 L224 232" fill="none" stroke="#92877c" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M224 232 L208 232 L208 267 L270 269" fill="none" stroke="#4d8fe0" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M224 226 Q217 235 224 238 Q231 235 224 226Z" fill="#91c6ee" stroke="#1e4e8c" stroke-width=".7"/>`;o+=tekst(248,216,'stoom',{s:8,k:'#74685e'})+tekst(216,270,'condensaat',{s:8,k:'#1e4e8c'});}
   // stroming
-  if(!A.verberg){o+=stroom(stoomPad,7,KL.vers,0.5,3)+stroom([[200,95],[318,95]],6,KL.vers,1.1,3)+stroom(uitPad,3,KL.gebruikt,0.6,3)+stroom([[220,198],[320,270]],5,i=>i<2?KL.gebruikt:KL.water,0.4,2.8)+stroom(waterPad,4,KL.water,0.35,3)+stroom(terug,5,KL.water,0.35,3)+
-    stroom(koelHeen,4,'#e08a5a',0.4,2.4)+stroom(koelTerug,5,KL.water,0.4,2.4);}
+  if(!A.verberg){o+=stroom(stoomPad,8,KL.vers,0.5,2.5)+stroom(turboPad,6,KL.vers,1.1,2.2)+stroom(uitPad,3,KL.gebruikt,0.6,2.5)+stroom(CR.condensorStoom,4,KL.gebruikt,.35,1.9)+stroom(CR.condensorWater,4,KL.water,.35,1.8)+wolk(235,268,22,6,3,KL.water,45,1.6)+stroom(waterPad,4,KL.water,0.35,2.5)+stroom(CR.pomp,2,KL.water,0.35,2)+stroom(terug,5,KL.water,0.35,2.5)+
+    stroom(koelHeen,4,'#e08a5a',0.4,2.1)+stroom(koelBundel,8,i=>((tijd*.4+i/8)%1+1)%1<.52?'#4f91cc':'#dc8b55',0.4,1.8)+stroom(koeltoren,6,i=>((tijd*.4+i/6)%1+1)%1<.52?'#dc8b55':'#4f91cc',0.4,2)+stroom(koelTerug,5,'#4f91cc',0.4,2.1);}
   // temperaturen en energie
   o+=tekst(182,26,`${A.cth} °C`,{s:13,b:true,k:'#9a3412'})+tekst(282,300,`${A.ctk} °C`,{s:13,b:true,k:'#1e4e8c'});
-  o+=tekst(122,290,'Q_in',{s:12,b:true})+tekst(418,284,'Q_uit',{a:'middle',s:12,b:true})+tekst(332,124,'W',{a:'middle',s:12,b:true});
+  o+=tekst(350,203,'warm',{s:10,k:'#a45b25'})+tekst(349,276,'koud',{s:10,k:'#1e4e8c'})+tekst(122,290,'Q_in',{s:12,b:true})+tekst(418,284,'Q_uit',{a:'middle',s:12,b:true})+tekst(332,124,'W',{a:'middle',s:12,b:true});
   return o;
 }
 
@@ -523,7 +528,7 @@ function renderVrij(){
       <details class="info"><summary aria-label="Wat is het Carnot-rendement?"><span aria-hidden="true">?</span></summary><div><p>Geen enkele warmtemotor haalt meer dan <span class="formule">η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub></span>. De temperaturen moeten in kelvin.</p></div></details></div>
       <div class="schuif"><label for="vcth">Temperatuur van de stoom <span class="waarde" id="vcthw">${A.cth} °C</span></label><input type="range" id="vcth" min="${K.CTR_TH_MIN}" max="${K.CTR_TH_MAX}" step="10" value="${A.cth}"></div>
       <div class="schuif"><label for="vctk">Temperatuur in de condensor <span class="waarde" id="vctkw">${A.ctk} °C</span></label><input type="range" id="vctk" min="${K.CTR_TK_MIN}" max="${K.CTR_TK_MAX}" step="5" value="${A.ctk}"></div>
-      <p class="small">Zet <b>Energie</b> aan onder het beeld. Het lab toont alleen het maximum. Een echte centrale haalt minder door verliezen in de ketel, de turbine en de generator.</p></section>`;
+      <p class="small">Zet <b>Energie</b> aan onder het beeld. Het lab toont alleen het maximum. Een echte centrale haalt minder door verliezen in de ketel, de turbine en de generator.</p></section><details class="card"><summary>Bekijk de condensor van binnen</summary>${condensorDetail()}<p class="small">Het koelwater blijft in gesloten buizen. De stoom condenseert erbuiten; het condensaat gaat apart naar de voedingspomp.</p></details>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een machine. Laat hem draaien of ga een kwart omwenteling verder. Zet <b>Namen</b>, het <b>pV-diagram</b> of de <b>Energie</b> aan onder het beeld.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een machine en kijk hoe warmte arbeid wordt.</p>
@@ -575,7 +580,8 @@ const WALK=[
   {t:'12. De Stirlingmotor',m:'stirling',lus:[0,360],namen:true,p:'Een <b>Stirlingmotor</b> heeft een vaste hoeveelheid gas die altijd in de motor blijft. Hij wordt van buiten verwarmd door een <b>brander</b>, de zon of iets anders heets. Er is een <b>hete</b> en een <b>koude cilinder</b>. De zuigers zitten met <b>drijfstangen</b> op dezelfde <b>kruk</b>, een kwart omwenteling na elkaar. De hoeveelheid gas blijft gelijk. Hoe dichter de bolletjes bij elkaar zitten, hoe hoger de druk.'},
   {t:'13. Vier stappen',m:'stirling',lus:[0,360],pv:true,p:'1. <b>Verwarmen</b>: het gas schuift naar de hete kant. 2. <b>Uitzetten</b>: het hete gas heeft een hoge druk en duwt de zuigers weg. 3. <b>Afkoelen</b>: het gas schuift naar de koude kant. 4. <b>Samenpersen</b>: het koude gas heeft een lage druk en is makkelijk samen te persen. Uitzetten levert meer arbeid dan samenpersen kost. De <b>regenerator</b> bewaart warmte tussen stap 3 en stap 1.'},
   {t:'14. Rendement en Carnot',m:'stirling',lus:[0,360],energie:true,p:'Het <b>rendement</b> is het deel van de warmte dat arbeid wordt: <span class="formule">η = W : Q<sub>in</sub></span>. Er is een grens: <span class="formule">η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub></span>, met de temperaturen in <b>kelvin</b> (T = t + 273). Dat is het <b>Carnot-rendement</b>. Hoe heter de hete kant en hoe kouder de koude kant, hoe hoger. Een ideale Stirlingmotor haalt precies dit maximum.'},
-  {t:'15. De stoomturbine in een centrale',m:'centrale',lus:[0,3600],namen:true,energie:true,p:'In een centrale stroomt stoom langs de schoepen van een <b>turbine</b>. De turbine drijft een <b>generator</b> aan. In de <b>condensor</b> wordt de stoom weer water, en de <b>pomp</b> brengt dat water terug naar de ketel. Een <b>oververhitter</b> in de hete rookgassen maakt de stoom eerst nog heter, zodat er geen druppels tegen de schoepen slaan. Een <b>transformator</b> maakt de spanning hoog voor het <b>stroomnet</b>. De warmte uit de condensor gaat met koelwater naar een rivier of een <b>koeltoren</b>. Ook een perfecte centrale moet die warmte kwijt: dat zegt het Carnot-rendement.'},
+  {t:'15. De stoomturbine in een centrale',m:'centrale',lus:[0,3600],namen:true,energie:true,p:'In een centrale stroomt stoom langs de schoepen van een <b>turbine</b>. De turbine drijft een <b>generator</b> aan. In de <b>condensor</b> wordt de stoom weer water, en de <b>pomp</b> brengt dat water terug naar de ketel. Een <b>oververhitter</b> in de hete rookgassen maakt de stoom eerst nog heter, zodat er geen druppels tegen de schoepen slaan. Een <b>transformator</b> maakt de spanning hoog voor het <b>stroomnet</b>. <b>Volg de bolletjes:</b> hete stoom → turbine → condensor → pomp → ketel.'},
+  {t:'16. Twee waterkringlopen',foto:true,m:'centrale',lus:[0,3600],namen:true,energie:true,p:'In de condensor condenseert de stoom buiten de gesloten koelwaterbuizen. Het koelwater zelf blijft gescheiden van het proceswater en gaat verwarmd naar de <b>koeltoren</b>; het afgekoelde water keert via de onderste leiding terug. Een aparte koelwaterpomp houdt deze kringloop in beweging. Een deel van het koelwater verdampt in de koeltoren; suppletiewater is in dit vereenvoudigde schema niet getekend. In een echte installatie kan ook een rivier voor koeling zorgen. Ook een perfecte centrale moet die warmte kwijt: dat zegt het Carnot-rendement.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){
@@ -589,7 +595,7 @@ function renderUitleg(){
   const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p>${w.foto?`${condensorDetail()}<figure class="praktijkcondensor"><img src="beelden/condensor-bolton.jpg" alt="Grote metalen stoomcondensor met een ronde, met bouten vastgezette eindkap." width="825" height="1100" loading="lazy"><figcaption><b>In de praktijk.</b> Condensor uit een centrale in Bolton (1923). Rivierwater liep door duizenden buizen; stoom condenseerde buiten die buizen. Dit is een voorbeeld met rivierwater, niet met een koeltoren. Foto: <a href="https://commons.wikimedia.org/wiki/File:Steam_Condenser_(24863937941).jpg">Alex Liivet, Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · verkleind.</figcaption></figure>`:''}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <h3>Druk en kookpunt van water</h3><table class="telling"><tbody>${[1,2,4,8,16].map(p=>`<tr><td>${p} bar</td><td>${Math.round(K.kookpunt(p))} °C</td></tr>`).join('')}</tbody></table>
