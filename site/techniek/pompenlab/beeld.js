@@ -1,5 +1,6 @@
 import {bearing, bolt, chart, flow, gear, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange} from '../machines/beeld.js';
 import {reciprocating} from './model.js';
+import {TANDWIEL, KAMER, TANDWIELROUTES, pad} from './tandwielroutes.js';
 
 export function centrifugalView(p, r, phase, view) {
   const angle = 360 * (phase % 1);
@@ -40,12 +41,12 @@ export function centrifugalView(p, r, phase, view) {
 export function gearView(p, r, phase, view) {
   return `<path d="M170 169 Q178 147 205 138 Q207 52 280 41 Q354 52 356 139 Q385 147 393 169 V215 Q385 238 355 248 Q349 320 280 326 Q211 320 205 248 Q177 238 170 215Z" fill="url(#gietwerk)" stroke="#263b4e" stroke-width="4" filter="url(#diepte)"/>
     ${pipe('M48 193 H218 M342 193 H589',42)}
-    <path d="M279 62 C342 62 355 132 333 167 L393 177 V208 L333 222 C359 269 330 304 280 305 C228 304 203 267 227 221 L169 209 V176 L228 166 C205 130 219 62 279 62Z" fill="${view.overlay==='Druk'?'url(#water)':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
-    ${gear(280,137,61,14,phase*360)}${gear(280,247,61,14,-phase*360+180/14)}
+    <path d="${KAMER}" fill="${view.overlay==='Druk'?'url(#water)':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
+    ${gear(TANDWIEL.x,TANDWIEL.boven,TANDWIEL.tandtop,14,phase*360)}${gear(TANDWIEL.x,TANDWIEL.onder,TANDWIEL.tandtop,14,-phase*360+180/14)}
     ${[219,341].map(x=>bolt(x,87)+bolt(x,293)).join('')}
-    ${view.flow && r.q>0 ? flow('M60 193 H205 Q219 175 219 137 Q222 74 280 72 Q338 75 342 136 Q340 170 363 193 H571',phase,blue)+flow('M60 193 H206 Q217 217 217 246 Q226 298 280 309 Q339 295 343 247 Q336 215 362 193 H571',phase,cyan):''}
+    ${view.flow && r.q>0 ? flow(pad(TANDWIELROUTES[0]),phase,blue)+flow(pad(TANDWIELROUTES[1]),phase,cyan):''}
     ${label('Zuigzijde',58,143,78,176)}${label('Perszijde',573,142,551,176,'end')}
-    ${label('Tandruimte',155,64,222,128)}${label('Ingrijping sluit de middenroute',610,308,280,191,'end')}`;
+    ${label('Tandruimte',155,64,216,120)}${label('Ingrijping sluit de middenroute',610,308,280,191,'end')}`;
 }
 
 export function pistonView(p,r,phase,view,diaphragm=false) {

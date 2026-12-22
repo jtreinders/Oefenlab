@@ -58,7 +58,7 @@ export const modules = [
     overlays:pressureOverlay.slice(0,2),
     steps:[
       ['Vullen van tandruimtes','Aan de zuigzijde gaan tanden uit elkaar. Vloeistof vult de vrijgekomen ruimtes bij de wand.',0.1],
-      ['Twee buitenroutes','De tanden sluiten in het midden op elkaar aan. De vloeistof reist bovenlangs of onderlangs en wordt aan de perszijde verdrongen.',0.4,'Druk'],
+      ['Twee buitenroutes','De tanden sluiten in het midden op elkaar aan. De vloeistof wordt in de tandruimtes bovenlangs of onderlangs meegenomen en aan de perszijde verdrongen. De stippellijn toont de route schematisch; de kleine speling bij de wand is in de tekening vergroot.',0.4,'Druk'],
       ['Lekkage onder druk','Een hogere tegendruk drijft meer interne lekstroom terug door de kleine spelingen. Tandwielpompen komen vaak voor in smeer- en hydraulische oliekringen.',0.8]
     ],
     model:gear,

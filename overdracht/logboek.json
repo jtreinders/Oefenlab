@@ -10557,5 +10557,26 @@
       "techniek/hydraulieklab/index.html",
       "techniek/hydraulieklab/leidingen.js"
     ]
+  },
+  {
+    "id": "pompen-tandwielroutes",
+    "publicatiedatum": null,
+    "titel": "Volg de vloeistof in een tandwielpomp",
+    "omschrijving": "De twee buitenroutes door de tandwielpomp zijn duidelijker getekend. Volg hoe de vloeistof langs beide tandwielen wordt meegenomen, niet door het metaal of het midden.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1986
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/beeld.js",
+      "techniek/pompenlab/tandwielroutes.js",
+      "techniek/pompenlab/modules.js"
+    ]
   }
 ]
