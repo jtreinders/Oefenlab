@@ -4,13 +4,13 @@ export const CENTRALE = {
   stoom:[[70,79],[70,44],[96,44],[102,36],[108,52],[114,36],[120,52],[126,36],[132,52],[138,36],[144,52],[150,44],[176,44],[176,108],[204,108]],
   turbine:[[204,108],[230,112],[254,116],[276,121],[300,125]],
   uit:[[300,125],[300,190],[300,202]],
-  condensorStoom:[[300,202],[278,208],[244,220],[224,232]],
-  condensorWater:[[224,232],[208,232],[208,267],[270,269]],
-  water:[[270,269],[270,334],[168,334]],
+  condensorStoom:[[300,202],[278,208],[244,219],[224,225]],
+  condensorWater:[[224,225],[208,229],[208,273],[270,273]],
+  water:[[270,273],[270,334],[168,334]],
   pomp:[[168,334],[150,334],[132,334]],
   terug:[[132,334],[8,334],[8,210],[34,210]],
   koelHeen:[[340,214],[398,214],[398,300],[418,309]],
-  koeltoren:[[418,309],[432,314],[432,350],[418,364],[386,364]],
+  koeltoren:[[418,309],[432,314],[432,320],[432,350],[418,364],[386,364]],
   koelTerug:[[386,364],[360,364],[360,262],[340,262]],
   koelBundel:[[340,262],[216,262],[216,238],[318,238],[318,214],[340,214]]
 };
@@ -26,7 +26,7 @@ export function condensorDetail(){
   <path d="M289 153 H82 M76 148 V121 M82 116 H211 M217 110 V87 M224 82 H286" stroke="#375c7a" stroke-width="1.7" stroke-dasharray="5 5" fill="none" marker-end="url(#cond-pijl)"/>
   <path d="M217 82 H289" stroke="#eda974" stroke-width="5" fill="none"/><path d="M223 82 H285" stroke="#375c7a" stroke-dasharray="5 5" stroke-width="1.7" marker-end="url(#cond-pijl)"/>
   <path d="M124 73 L108 87 L88 102 L65 108" stroke="#a58b73" stroke-dasharray="4 4" stroke-width="1.8" fill="none" marker-end="url(#cond-pijl)"/>
-  <path d="M66 110 Q59 120 66 124 Q73 120 66 110Z" fill="#60a8d5" stroke="#315d83"/>
+  <path d="M63 111 Q57 118 63 122 Q69 118 63 111Z" fill="#60a8d5" stroke="#315d83"/>
   <path d="M63 127 V174 H145" stroke="#2b83bd" stroke-dasharray="4 4" stroke-width="1.8" fill="none" marker-end="url(#cond-pijl)"/>
   <path d="M145 184 V229" stroke="#30495d" stroke-width="14" fill="none"/><path d="M145 184 V229" stroke="#91c6ee" stroke-width="10" fill="none"/><path d="M145 190 V226" stroke="#375c7a" stroke-dasharray="4 4" stroke-width="1.7" marker-end="url(#cond-pijl)"/>
   <g fill="#243c51" font-family="Atkinson Hyperlegible,sans-serif" font-size="11" font-weight="600"><text x="124" y="13" text-anchor="middle">Stoom uit turbine</text><text x="150" y="59">Stoomruimte</text><text x="98" y="104">Koelwater in buis</text><text x="306" y="70" text-anchor="end">Warm naar toren</text><text x="306" y="143" text-anchor="end">Koud uit toren</text><text x="94" y="139">Stoom condenseert</text><text x="210" y="186" text-anchor="end">Condensaat</text><text x="145" y="244" text-anchor="middle">Water terug naar ketel</text></g>
