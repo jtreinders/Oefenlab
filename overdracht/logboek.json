@@ -10602,5 +10602,27 @@
       "techniek/pneumatieklab/beeld.js",
       "techniek/pneumatieklab/modules.js"
     ]
+  },
+  {
+    "id": "procestechniek-indampen-drogen",
+    "publicatiedatum": null,
+    "titel": "Volg de stromen bij indampen en drogen",
+    "omschrijving": "Bekijk hoe stoom in de buizen condenseert zonder de voeding te mengen en hoe de warme lucht door de droogband en het product stroomt. De afzonderlijke afvoeren zijn zichtbaar.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1991
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/indampbeeld.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/procesindustrielab/model.js",
+      "techniek/procesindustrielab/inhoud.js"
+    ]
   }
 ]

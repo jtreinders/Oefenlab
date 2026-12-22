@@ -1,3 +1,4 @@
+import { drawIndampen } from './indampbeeld.js';
 import { drawDestillatie } from './destillatiebeeld.js';
 import { drawRaffinage } from './raffinagebeeld.js';
 
@@ -381,38 +382,8 @@ function filtration(d, v) {
   return [[64, 110, 185, 111], [239, 87, 307, 256], [481, 250, 216, 112]];
 }
 
-function evaporation(d, v) {
-  d.floor(55, 390, 653);
-  d.pipe([[65, 169], [195, 169]], C.blue, v.flow);
-  d.label('Natte voeding', 65, 143, { strong: true });
-  d.pipe([[262, 82], [262, 46], [402, 46], [402, 85]], C.orange, v.evaporation + 0.02);
-  d.label('Waterdamp', 466, 44, { strong: true });
-  tank(d, 183, 79, 159, 234, 0.55, heatColor(v.temp));
-  d.pipe([[82, 241], [194, 241]], C.orange, 0.8);
-  d.pipe([[203, 241], [319, 241], [319, 260], [207, 260], [207, 281], [321, 281]], C.orange, 0.7, 10);
-  for (let i = 0; i < 17; i++) {
-    const f = (i * 0.171 + d.phase * 0.4) % 1;
-    if (i / 17 > v.evaporation * 1.4 + 0.12) continue;
-    d.ball(207 + i * 29 % 111, 240 - f * 131, 2.4 + f * 3, '#fcfaf0', C.orange, 0.8);
-  }
-  d.tag('Verwarmingsbundel', 56, 319, [210, 268]);
-  d.code('PT', 344, 110);
-  d.pipe([[263, 315], [263, 345], [424, 345], [424, 248]], C.gold, v.flow);
-  d.rect(409, 144, 269, 150, d.gradient(409, 144, 269), C.ink, 16);
-  d.rect(421, 156, 245, 124, '#f9e3ca', C.seam, 9);
-  d.pipe([[622, 111], [484, 111], [484, 161]], C.orange, v.drying * 3, 14);
-  motor(d, 601, 88, 59, 47, d.phase * v.drying * 5);
-  d.pipe([[578, 160], [578, 126], [698, 126]], C.orange, v.drying * 2, 12);
-  d.line([[424, 248], [685, 248]], C.ink, 16);
-  for (let i = 0; i < 13; i++) {
-    const x = 424 + ((i * 20 + d.phase * 25 * v.flow) % 243);
-    d.ball(x, 245, mix(6.7, 2.8, (x - 424) / 243 * (0.35 + v.drying * 4)), '#b87d4a', C.ink, 0.7);
-  }
-  for (let i = 0; i < 4; i++) d.arrow([[471 + i * 49, 246], [471 + i * 49, 163]], C.orange, v.drying * 3, 28);
-  d.label('Warme lucht', 637, 185, { align: 'right' });
-  d.label('Banddroger', 679, 316, { align: 'right', strong: true });
-  d.tag('Concentraat', 317, 374, [371, 345]);
-  return [[64, 216, 278, 104], [179, 34, 239, 110], [406, 85, 297, 226]];
+function evaporation(d,v) {
+  return drawIndampen(d,v,tank,pump);
 }
 
 function scrubber(d, v) {

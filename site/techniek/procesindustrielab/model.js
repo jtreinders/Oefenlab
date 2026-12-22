@@ -315,7 +315,10 @@ function evaporation(p, fault) {
     charts: [chart('Processtap (0 = voeding, 1 = indamper, 2 = droger)', [0, 1, 2],
       curve('Vochtgehalte op natte basis', '%', [pct(water / p.feed), pct(available / (dry + available)), pct((available - drying) / product)]),
       curve('Waterdebiet in product', 'kg/h', [water, available, available - drying]))],
-    view: { flow: p.feed / 400, evaporation: evaporated / water, drying: drying / water, temp: boiling }
+    view: { flow: p.feed / 400, evaporation: evaporated / water, drying: drying / water, temp: boiling,
+      heatFlow: heat / 180, airFlow: p.dryer / 95,
+      concentrateFlow: (p.feed - evaporated) / 400, productFlow: product / 400,
+      concentrateMoisture: available / (dry + available), productMoisture: (available - drying) / product }
   };
 }
 
