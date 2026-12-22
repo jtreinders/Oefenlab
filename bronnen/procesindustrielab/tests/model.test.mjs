@@ -254,3 +254,22 @@ test('Raffinage · zeven echte modelproductstromen, componentbalansen, nuldebiet
   const round = x=>Math.round(x*100)/100;
   close(application(m,parameters(m),base).answer, round(base.output[3].mass)*round(read(base,'Kerosinefamilie in kerosinefractie'))/100);
 });
+
+test('Praktijkbeelden · alle modules hebben een bijschrift en lokaal rechtenvrij beeld bij de eerste uitleg', async () => {
+  const { praktijkbeelden } = await import('../../../site/techniek/procesindustrielab/praktijkbeelden.js');
+  const { existsSync } = await import('node:fs');
+  const seen=new Set();
+  for(const module of modules){
+    const photos=[...(module.photo?[{...module.photo,step:0}]:[]),...(praktijkbeelden[module.id]??[])];
+    assert.ok(photos.some(p=>p.step===0), module.id);
+    for(const photo of photos){
+      assert.ok(photo.step>=0&&photo.step<module.steps.length,photo.file);
+      assert.ok(photo.width>0&&photo.height>0&&photo.alt&&photo.caption&&photo.author,photo.file);
+      assert.ok(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(photo.source),photo.file);
+      assert.ok(/^(CC BY(?:-SA)? [234]\.0|CC0 1\.0|Publiek domein)$/.test(photo.license),photo.file);
+      assert.ok(existsSync(new URL('../../../site/techniek/procesindustrielab/beelden/'+photo.file, import.meta.url)),photo.file);
+      assert.ok(!seen.has(photo.file),photo.file);seen.add(photo.file);
+    }
+  }
+  assert.equal(modules.find(m=>m.id==='raffinage').controls.find(c=>c.id==='cut').level,0);
+});

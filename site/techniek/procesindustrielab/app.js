@@ -1,3 +1,4 @@
+import { praktijkbeelden } from './praktijkbeelden.js';
 import { groups, modules, sources, parameters } from './inhoud.js';
 import { simulate } from './model.js';
 import { draw } from './beeld.js';
@@ -198,12 +199,16 @@ function faultStatus() {
 function renderLesson() {
   const state = stateFor(module);
   const focus = state.step;
-  const photo = focus === 0 ? module.photo : null;
-  const photoHtml = photo ? `<figure class="procesfoto">
+  const photos = [
+    ...(focus === 0 && module.photo ? [module.photo] : []),
+    ...(praktijkbeelden[module.id] ?? []).filter(photo => photo.step === focus)
+  ];
+  const photoHtml = photos.map(photo => `<figure class="procesfoto">
+    <strong class="praktijk-label">In de praktijk</strong>
     <img src="beelden/${photo.file}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" decoding="async">
     <figcaption>${photo.caption}<small><a href="${photo.source}">${photo.author}</a> ·
       <a href="${photo.licenseUrl}">${photo.license}</a> · verkleind.</small></figcaption>
-  </figure>` : '';
+  </figure>`).join('');
   $('werkblad').innerHTML = `<article class="card walk">
     <h2>${module.name}</h2>
     <p class="lead">${module.intro}</p>
