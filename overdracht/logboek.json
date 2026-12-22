@@ -10903,5 +10903,26 @@
       "aardrijkskunde/hoe-nederland-ontstond/index.html",
       "aardrijkskunde/hoe-nederland-ontstond/lab.js"
     ]
+  },
+  {
+    "id": "hoogwater",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hoogwater",
+    "omschrijving": "Laat het regenen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en ontdek wat het dorp stroomafwaarts merkt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2019
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/index.html",
+      "aardrijkskunde/hoogwater/lab.js",
+      "aardrijkskunde/hoogwater/model.js"
+    ]
   }
 ]

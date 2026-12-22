@@ -221,6 +221,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/waterbouwlab/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Hoogwater",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat het regenen op bos, akkers of stad. Bescherm de stad, maar denk ook aan het dorp.",
+    zoektekst: "Laat een bui vallen op bos, akkers of stad en voorspel de piekafvoer. Kies vasthouden, bergen, ruimte voor de rivier of een hogere dijk en kijk wat er stroomafwaarts gebeurt. Met luchtfoto’s van Reevediep, Spiegelwaal en Zandmotor, de overstroming van de Geul in 2021, uiterwaarden, wadi en zandsuppletie.",
+    plaatje: "img/hoogwater.jpg",
+    bestand: "aardrijkskunde/hoogwater/index.html"
+  },
+  {
     vak: "geschiedenis", onderwerp: "geschiedenis",
     titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide",
