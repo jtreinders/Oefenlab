@@ -1,5 +1,7 @@
 import { LETTERS, KLEUR, RASTER, OPP } from './kaartdata.js';
 import { TIJD, LAND, VOLG, PLEKKEN, UITLEG, ONDERDELEN } from './inhoud.js';
+import { filmvak, film, legenda } from '../beweging.js';
+import { veen } from './veen.js';
 import { FOTO } from './foto.js';
 
 /* ---------- hulpjes ---------- */
@@ -128,10 +130,11 @@ const VEEN = [['Vroeger', 'Het veen is nat en ligt hoger dan het water.', 'Er zi
 const DIKTE = [100, 88, 51]; // dikte van de veenlaag in de beelden, in procenten van het begin
 function proefVeen() {
   $('#proef').innerHTML = `<p>Mensen willen op het veen wonen en boeren. Schuif door de tijd. Wat zakt er wel en wat niet?</p>
-    <p class="jaar" id="jaar"></p><input type="range" id="veen" min="0" max="2" value="${V.veen}" aria-label="Tijd" style="min-height:44px"><div id="uit" aria-live="polite"></div>`;
+    <p class="jaar" id="jaar"></p><input type="range" id="veen" min="0" max="2" value="${V.veen}" aria-label="Tijd" style="min-height:44px"><div id="uit" aria-live="polite"></div><div id="grafiek"></div>`;
   const f = () => { const [kop, kort, t] = VEEN[V.veen]; $('#jaar').textContent = kop; $('#veen').setAttribute('aria-valuetext', kop);
     $('#uit').innerHTML = `<div class="fb info"><b>${kort}</b> ${t}</div><h3>Dikte van het veen in dit beeld: ${DIKTE[V.veen]}%</h3><div style="height:16px;border-radius:4px;background:var(--vak-soft)"><div style="height:100%;width:${DIKTE[V.veen]}%;border-radius:4px;background:#4a2f1c"></div></div>`;
-    toon('f:veen' + (V.veen + 1), { kop, onder: 'Bruin is veen, geel is zand. Let op het huis, de palen en het water rechts. In het echt duurt dit honderden jaren.' }); };
+    toon('f:veen' + (V.veen + 1), { kop, onder: 'Bruin is veen, geel is zand. Let op het huis, de palen en het water rechts. In het echt duurt dit honderden jaren.' });
+    $('#grafiek').innerHTML = `<h3>Wat gebeurt er in de grond?</h3>${filmvak(`Doorsnede van het veen: ${kop.toLowerCase()}. ${kort}`, 430)}${legenda(V.veen ? [['#5aa9cf', 'water'], ['#fff', 'lucht gaat erin'], ['#5b5f63', 'CO₂ komt eruit']] : [['#5aa9cf', 'water'], ['#d2b06a', 'plantenresten']])}`; film(t => veen(V.veen, DIKTE[V.veen], t)); };
   $('#veen').oninput = e => { V.veen = +e.target.value; f(); }; f();
 }
 
