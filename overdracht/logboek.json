@@ -10987,5 +10987,26 @@
       "aardrijkskunde/voetafdruk/lab.js",
       "aardrijkskunde/voetafdruk/model.js"
     ]
+  },
+  {
+    "id": "energietransitie",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Energietransitie",
+    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt, vergelijk zes bronnen en maak zelf een plan voor de stroom van de toekomst.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2026
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/lab.js",
+      "aardrijkskunde/energietransitie/model.js"
+    ]
   }
 ]

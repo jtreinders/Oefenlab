@@ -2868,6 +2868,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/voetafdruk/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Energietransitie",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk waar onze energie vandaan komt en maak zelf een plan voor de stroom van Nederland.", zoektekst: "Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
+    plaatje: "img/energietransitie.jpg",
+    bestand: "aardrijkskunde/energietransitie/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
