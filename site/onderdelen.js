@@ -2887,6 +2887,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/waterbalans/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "De stad",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zie een echte stad groeien van 1900 tot nu en herken wijken op luchtfoto’s.", zoektekst: "Schuif door de tijd en zie Groningen groeien, gebouw voor gebouw. Herken op luchtfoto’s een oude binnenstad, wijken van rond 1900, flats, woonerven en nieuwbouw. Vergelijk verstedelijking in elf landen, met primate city en zelfbouwwijken, en knap een wijk op zonder gentrificatie.",
+    plaatje: "img/de-stad.jpg",
+    bestand: "aardrijkskunde/de-stad/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",

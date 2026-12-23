@@ -487,6 +487,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
   { id: 'waterbalans', titel: 'Waterbalans en watertekort', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbalans/index.html', oefen: 'tab',
     banken: [{ bank: 'waterbalans', ld: ['balans', 'irrigatie', 'dammen', 'tekort'] }] },
+  { id: 'de-stad', titel: 'De stad', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/de-stad/index.html', oefen: 'tab',
+    banken: [{ bank: 'de-stad', ld: ['opbouw', 'groei', 'wereld', 'wonen'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
     banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },
