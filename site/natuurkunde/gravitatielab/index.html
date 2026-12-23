@@ -319,7 +319,7 @@ function tekenBaan() {
       pijl(sx, sy, sx - st.x / r * Fl, sy + st.y / r * Fl, K.vak, 'F<sub>g</sub>');
       if (oefen) tekst('Krachtpijl niet op schaal', W - 10, H - 10, { uitlijn: 'right', grootte: 12, kleur: K.soft, achter: true });
       else krachtenschaal(W - 10, H - 14, pxG, 'N per kg');
-      if (!oefen && Fl < 6) tekst('F<sub>g</sub> is hier bijna 0', sx + 10, sy + 20, { grootte: 12, kleur: K.vak, achter: true });
+      if (!oefen && Fl < 6) tekst('F<sub>g</sub> is hier veel kleiner', sx + 10, sy + 20, { grootte: 12, kleur: K.vak, achter: true });
     }
     const v = Math.hypot(st.vx, st.vy);
     if (!S.stil && v > 0 && S.status !== 'neer') { const Lv = Math.max(12, basis * v / S.vmax); pijl(sx, sy, sx + st.vx / v * Lv, sy - st.vy / v * Lv, K.v, 'v'); }

@@ -329,7 +329,7 @@ function tekenLinac() {
   for (let k = 0; k <= n; k++) { const L = v(k) * schaal; buizen.push([x, L]); x += L + sp; }
   const T = 1.4, fase = Math.floor(t / (T / 2)) % 2, tot = n * T / 2 + 0.6, p = Math.min(1, t / tot);
   if (p < 1 && !S.stil) DIRTY = true;
-  buizen.forEach(([bx, L], k) => { ctx.fillStyle = '#e5e7eb'; rrect(bx, y - 18, L, 36, 6); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke(); const plus = (k + fase) % 2 === 0; tekst(plus ? '+' : '−', bx + L / 2, y - 24, { uitlijn: 'center', grootte: 16, kleur: plus ? K.rood : K.blauw }); });
+  buizen.forEach(([bx, L], k) => { ctx.fillStyle = '#e5e7eb'; rrect(bx, y - 18, L, 36, 6); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke(); const plus = ((k + fase) % 2 === 0) === (g.q > 0); tekst(plus ? '+' : '−', bx + L / 2, y - 24, { uitlijn: 'center', grootte: 16, kleur: plus ? K.rood : K.blauw }); });
   // positie: per buis even lang (halve periode)
   const kNu = Math.min(n, Math.floor(p * (n + 0.999))), f = p * (n + 0.999) - kNu, [bx, L] = buizen[kNu], px = bx + L * Math.min(1, f);
   bol(px, y, 6, g.q > 0 ? '#fca5a5' : '#93c5fd'); tekst(g.s, px, y + 34, { uitlijn: 'center', grootte: 13 });
@@ -347,14 +347,14 @@ function tekenShower() {
   ctx.fillStyle = '#d9f99d'; ctx.fillRect(0, grond, W, 30); lijn([[0, grond], [W, grond]], '#65a30d', 2);
   [[0.15, '30 km'], [0.55, '10 km']].forEach(([f, l]) => { const y = top + f * (grond - top); lijn([[0, y], [W, y]], '#c7d2fe', 1, [4, 4]); tekst(l, 6, y - 4, { grootte: 11, kleur: K.soft, vet: false }); });
   RNG = S.zaad || 11; const takken = [];
-  const groei = (x, y, a, d, soort) => { const L = (grond - top) * (0.2 - d * 0.025) * (0.8 + rr() * 0.4), x2 = x + Math.sin(a) * L, y2 = y + Math.cos(a) * L; takken.push([x, y, x2, y2, d, soort]); if (d < 4 && y2 < grond - 10) { const k = soort === 'mu' ? 1 : 2 + (rr() < 0.4 ? 1 : 0); for (let i = 0; i < k; i++) { const s2 = d >= 1 && rr() < 0.3 ? 'mu' : d >= 2 && rr() < 0.4 ? 'e' : soort === 'p' ? 'pi' : soort; groei(x2, y2, a + (rr() - 0.5) * 0.9, d + 1, s2); } } };
+  const groei = (x, y, a, d, soort) => { if (soort === 'mu') { takken.push([x, y, x + Math.tan(a) * (grond - y), grond, d, 'mu']); return; } const L = (grond - top) * (0.2 - d * 0.025) * (0.8 + rr() * 0.4), x2 = x + Math.sin(a) * L, y2 = y + Math.cos(a) * L; takken.push([x, y, x2, y2, d, soort]); if (d < 4 && y2 < grond - 10) { const k = 2 + (rr() < 0.4 ? 1 : 0); for (let i = 0; i < k; i++) { const s2 = soort === 'p' ? (i ? 'pi' : 'p') : soort === 'pi' ? (rr() < 0.55 ? 'mu' : 'e') : 'e'; groei(x2, y2, a + (rr() - 0.5) * 0.9, d + 1, s2); } } };
   groei(W / 2, top - 30, (rr() - 0.5) * 0.3, 0, 'p');
   const kl = { p: K.rood, pi: K.paars, mu: K.blauw, e: '#b45309' }, f = Math.min(5, t * 1.6);
   if (f < 5 && !S.stil) DIRTY = true;
   takken.forEach(([x, y, x2, y2, d, s]) => { const g_ = Math.max(0, Math.min(1, f - d)); if (g_ <= 0) return; const ex = Math.min(grond, y + (y2 - y) * g_); lijn([[x, y], [x + (x2 - x) * g_, ex]], kl[s], d === 0 ? 3 : 1.8); });
   tekst('primair deeltje (proton)', W / 2 + 10, 20, { grootte: 12, kleur: K.rood, achter: true });
   const lg = [['pion', K.paars], ['muon', K.blauw], ['elektron/positron', '#b45309']]; lg.forEach(([n, k], i) => tekst(n, W - 10, 40 + i * 18, { uitlijn: 'right', grootte: 12, kleur: k, achter: true }));
-  tekst('secundaire kosmische straling bereikt de grond', W / 2, grond + 20, { uitlijn: 'center', grootte: 12 });
+  tekst('vooral muonen bereiken de grond', W / 2, grond + 20, { uitlijn: 'center', grootte: 12 });
 }
 /* ---------- coulombkracht en kernkracht ---------- */
 function tekenKrachten() {
@@ -460,7 +460,7 @@ function tekenFeynman() {
   f.lijnen.forEach(([id, a, z]) => {
     const [x1, y1] = P(a), [x2, y2] = P(z), golf = id === 'g' || id === 'W-';
     if (golf) { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, pts = []; for (let s = 0; s <= L; s += 1.5) { const w = Math.sin(s / 5) * 5; pts.push([x1 + ux * s - uy * w, y1 + uy * s + ux * w]); } lijn(pts, id === 'W-' ? K.paars : '#b45309', 2.2); }
-    else { lijn([[x1, y1], [x2, y2]], K.ink, 2.4); const terug = id === 'e+'; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ux = (x2 - x1), uy = (y2 - y1), L = Math.hypot(ux, uy); const d = terug ? -1 : 1; pijl(mx - d * ux / L * 7, my - d * uy / L * 7, mx + d * ux / L * 7, my + d * uy / L * 7, K.ink, '', 2.4); }
+    else { lijn([[x1, y1], [x2, y2]], K.ink, 2.4); const terug = id === 'e+' || id === 'vbe'; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ux = (x2 - x1), uy = (y2 - y1), L = Math.hypot(ux, uy); const d = terug ? -1 : 1; pijl(mx - d * ux / L * 7, my - d * uy / L * 7, mx + d * ux / L * 7, my + d * uy / L * 7, K.ink, '', 2.4); }
     [a, z].forEach(p => { if (p[1] > 0.02 && p[1] < 0.98 && p[0] > 0.02 && p[0] < 0.98) knopen.add(p.join()); });
     const lab = id === 'd' || id === 'u' ? id + '-quark' : M.sym(id), [lx, ly] = z[1] >= 0.98 ? [x2, y2 - 10] : a[1] <= 0.02 ? [x1, y1 + 20] : [(x1 + x2) / 2 + 10, (y1 + y2) / 2 - 8];
     tekst(lab, lx, ly, { uitlijn: 'center', grootte: 14, kleur: golf ? (id === 'W-' ? K.paars : '#b45309') : K.ink, achter: true });

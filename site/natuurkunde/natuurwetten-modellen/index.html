@@ -219,7 +219,7 @@ function toonScene(d, cap) {
 }
 /* Rutherford, Bohr, Chadwick en Schrödinger: het gedeelde kernbeeld (zoals in Periodiek systeem en Radioactief verval). */
 let KERN = null;
-const KERN_EL = { kern: 79, neutron: 2, wolk: 1 };
+const KERN_EL = { neutron: 2, wolk: 1 }; // Rutherford (1911) krijgt een eigen tekening: nog geen neutronen of elektronenwolk
 function kernLaag(d) {
   const c = $('#cvk'), b = d.type === 'atoom' ? M.ATOMEN[d.i].beeld : null, Z = KERN_EL[b];
   if (!Z) { c.hidden = true; return; }
@@ -526,11 +526,14 @@ function tekenKring() {
   tekst(`I₂ = ${fmt(k.I2, 3)} A`, xp - 14, (y1 + y2) / 2 + 50, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
   tekst(`I₃ = ${v(k.I3)} A`, xq - 14, (y1 + y2) / 2 + 70, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
   // ladingen die stromen: snelheid ∝ I
-  const omtrek = [[x1, y2], [x1, y1], [xp, y1]], spd = 120 * k.I / Math.max(k.I, 0.2);
-  const pos = (pad, s) => { let L = 0; for (let j = 1; j < pad.length; j++) L += Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); s = ((s % L) + L) % L; for (let j = 1; j < pad.length; j++) { const l = Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); if (s <= l) return [pad[j - 1][0] + (pad[j][0] - pad[j - 1][0]) * s / l, pad[j - 1][1] + (pad[j][1] - pad[j - 1][1]) * s / l]; s -= l; } return pad.at(-1); };
+  const sp = I => 120 * I / Math.max(k.I, 0.2), lengte = pad => pad.slice(1).reduce((L, p, j) => L + Math.hypot(p[0] - pad[j][0], p[1] - pad[j][1]), 0);
+  const pos = (pad, s) => { for (let j = 1; j < pad.length; j++) { const l = Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); if (s <= l) return [pad[j - 1][0] + (pad[j][0] - pad[j - 1][0]) * s / l, pad[j - 1][1] + (pad[j][1] - pad[j - 1][1]) * s / l]; s -= l; } return pad.at(-1); };
   const t = S.tijd;
-  for (let j = 0; j < 10; j++) { const [a, c] = pos(omtrek, t * spd + j * 40); bol(a, c, 3, K.blauw, K.blauw); }
-  [[xp, k.I2], [xq, k.I3]].forEach(([x, I]) => { for (let j = 0; j < 4; j++) { const s = ((t * 120 * I / Math.max(k.I, 0.2) + j * 40) % (y2 - y1)); bol(x, y1 + s, 3, K.blauw, K.blauw); } });
+  // hele kring: hoofdtak van het onderste naar het bovenste knooppunt, daarna de twee takken terug; overal even dicht, snelheid ∝ I
+  [[[[xp, y2], [x1, y2], [x1, y1], [xp, y1]], k.I], [[[xp, y1], [xp, y2]], k.I2], [[[xp, y1], [xq, y1], [xq, y2], [xp, y2]], k.I3]].forEach(([pad, I]) => {
+    const L = lengte(pad), n = Math.max(1, Math.round(L / 40));
+    for (let j = 0; j < n; j++) { const [a, c] = pos(pad, (t * sp(I) + j * L / n) % L); bol(a, c, 3, K.blauw, K.blauw); }
+  });
   tekst('knooppunt: I₁ = I₂ + I₃ · kring: U = U₁ + U₂', W / 2, H - 14, { uitlijn: 'center', grootte: 12, kleur: K.soft });
 }
 
@@ -567,6 +570,7 @@ function tekenAtoom() {
     const n = a.beeld === 'neutron' ? 7 : 1; for (let k = 0; k < n; k++) bol(cx + (k ? Math.cos(k) * 6 : 0), cy + (k ? Math.sin(k * 2) * 6 : 0), a.beeld === 'neutron' ? 5 : 6, k % 2 ? '#9aa5b8' : '#ef6a6a');
     for (let s = 1; s <= 3; s++) { const rr = a.beeld === 'kern' ? R * (0.3 + 0.22 * s) : R * 0.25 * s * s / 2.2 + R * 0.12; ctx.beginPath(); if (a.beeld === 'kern') ctx.ellipse(cx, cy, rr, rr * 0.45, s * 0.9, 0, 7); else ctx.arc(cx, cy, rr, 0, 7); ctx.strokeStyle = K.line; ctx.lineWidth = 1.4; ctx.stroke();
       const an = t * (2.2 / s) + s; const ex = a.beeld === 'kern' ? cx + Math.cos(an) * rr * Math.cos(s * 0.9) - Math.sin(an) * rr * 0.45 * Math.sin(s * 0.9) : cx + Math.cos(an) * rr, ey = a.beeld === 'kern' ? cy + Math.cos(an) * rr * Math.sin(s * 0.9) + Math.sin(an) * rr * 0.45 * Math.cos(s * 0.9) : cy + Math.sin(an) * rr; bol(ex, ey, 5, K.blauw); }
+    if (a.beeld === 'kern') { bol(cx, cy, 9, '#ef6a6a'); tekst('+', cx, cy + 5, { uitlijn: 'center', grootte: 14, kleur: '#fff' }); }
     if (a.beeld === 'schillen') { const sx = W * 0.12, sw = W * 0.76, sy = H * 0.8; const grd = ctx.createLinearGradient(sx, 0, sx + sw, 0); ['#7b2cbf', '#3a0ca3', '#4361ee', '#4cc9f0', '#2dc653', '#ffd60a', '#f77f00', '#d00000'].forEach((c, k, l) => grd.addColorStop(k / (l.length - 1), c)); ctx.fillStyle = '#111'; ctx.fillRect(sx, sy, sw, 16);
       [656, 486, 434, 410].forEach(l => { const px = sx + (700 - l) / 320 * sw; ctx.fillStyle = l > 600 ? '#ff4d4d' : l > 470 ? '#2ec4ff' : '#7b5cff'; ctx.fillRect(px, sy, 3, 16); }); tekst('lijnenspectrum van waterstof', W / 2, sy + 32, { uitlijn: 'center', grootte: 12, kleur: K.soft }); }
   } else if (a.beeld === 'wolk' && $('#cvk').hidden) { let z_ = 7; const rnd = () => (z_ = (z_ * 1664525 + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 900; k++) { const rr = -Math.log(1 - rnd() * 0.999) * R * 0.22, an = rnd() * 7; ctx.fillStyle = 'rgba(29,79,216,.28)'; ctx.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 2, 2); } bol(cx, cy, 4, '#ef6a6a'); }

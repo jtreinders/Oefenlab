@@ -203,7 +203,7 @@ function vrijProef(){
   const erbij=w=>{s.basis||={...s.c};s.m.push({c:{...s.c},w});};
   const einde=(w,foc)=>{V.bezig=false;const ok=isEerlijk({c:s.c},s.basis,s.fid);s.fb=ok?['info',`Gemeten bij ${toonFactor(f,s.c[f.id])}: <b>${w.map(x=>nl(x,P.meet.d)).join(' · ')} ${P.meet.eenheid}</b>.`]:['hint','Deze meting telt niet mee. Je hebt meer dan één ding veranderd.'];vrijProef(w.at(-1));$(foc)?.focus({preventScroll:true});};
   const doe=(aantal,foc)=>{if(V.bezig)return;V.bezig=true;V.toonG=false;beeldProef(0);const c={...s.c},id=V.id,w=Array.from({length:aantal},()=>meet(P,c));$('#meet').disabled=$('#drie').disabled=true;$$('#vrij [data-f],#pk,#fk').forEach(x=>x.disabled=true);
-    speelProef({stuiterbal:1500,slinger:4200,oplossen:2600,rijst:2000}[id],p=>proefBeeld(id,c,p,w.at(-1)),()=>{w.forEach(erbij);einde(w,foc);});};
+    speelProef({stuiterbal:1500,slinger:5000*Math.sqrt((c.lengte||50)/50),oplossen:2600,rijst:2000}[id],p=>proefBeeld(id,c,p,w.at(-1)),()=>{w.forEach(erbij);einde(w,foc);});};
   $('#meet').onclick=()=>doe(1,'#meet');$('#drie').onclick=()=>doe(3,'#drie');
   if($('#wis'))$('#wis').onclick=()=>{V.P[V.id]={...nieuw(V.id,s.fid),c:{...s.c},voor:s.voor};opnieuw('#meet');};
   $$('#vrij [data-c]').forEach(b=>b.onclick=()=>{s.concl=b.dataset.c;V.toonG=true;opnieuw(`#vrij [data-c="${s.concl}"]`);});

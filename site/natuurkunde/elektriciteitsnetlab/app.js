@@ -158,7 +158,7 @@ function updateModel() {
   $('scene').setAttribute('aria-label', `Schema · ${module().title}`);
   $('scene-help').textContent = module().help;
   $('scene-caption').textContent = module().caption;
-  $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux' :
+  $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux · 1 lus = 50 windingen' :
     id === 'driefasen' ? 'L1, L2, L3 = fasen' : '» Richting van energieoverdracht';
   const timed = hasDay() || id === 'driefasen';
   const canPlay = !reduced.matches && (!timed || mode === 'vrij');

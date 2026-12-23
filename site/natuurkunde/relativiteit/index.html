@@ -383,8 +383,8 @@ function tekenDraad() {
   for (let k = -2; k < H / eSp + 2; k++) { const y = ((k * eSp + eV * t + 17) % (H + 2 * eSp) + H + 2 * eSp) % (H + 2 * eSp) - eSp; bol(xD + 9, y, 5, '#93c5fd'); tekst('−', xD + 9, y + 4, { uitlijn: 'center', grootte: 11 }); }
   const xe = W * 0.68, ye = H * 0.5; bol(xe, ye, 8, '#93c5fd'); tekst('−', xe, ye + 4, { uitlijn: 'center', grootte: 12 });
   if (!el) { pijl(xe + 22, ye + 20, xe + 22, ye - 20, K.blauw, 'v', 2); tekst('vanuit de draad: elektronen en los elektron gaan omhoog', W / 2, 22, { uitlijn: 'center', grootte: 13, kleur: K.vak });
-    for (let y = 40; y < H; y += 40) tekst('⊗', W * 0.55, y, { uitlijn: 'center', grootte: 14, kleur: K.grijs, vet: false });
-    tekst('magneetveld (⊗) en lorentzkracht: het elektron beweegt naar de draad', W / 2, H - 14, { uitlijn: 'center', grootte: 12, vet: false }); }
+    for (let y = 40; y < H; y += 40) tekst('⊙', W * 0.55, y, { uitlijn: 'center', grootte: 14, kleur: K.grijs, vet: false });
+    tekst('magneetveld (⊙) en lorentzkracht: het elektron beweegt naar de draad', W / 2, H - 14, { uitlijn: 'center', grootte: 12, vet: false }); }
   else { tekst('vanuit het elektron: het rooster beweegt omlaag en is gekrompen', W / 2, 22, { uitlijn: 'center', grootte: 13, kleur: K.vak });
     tekst('meer + dan − per meter: de draad is positief en trekt het elektron aan', W / 2, H - 14, { uitlijn: 'center', grootte: 12, vet: false }); }
   pijl(xe - 14, ye, xe - 54, ye, K.rood, 'naar de draad', 2);
