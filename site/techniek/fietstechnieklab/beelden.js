@@ -58,11 +58,9 @@ function drivetrain(d,p,s,outside,derailleur){
   d.part(derailleur?2:3,()=>{
     const shift=(s.rear-18)*1.05;
     if(derailleur){
-      d.stroke([[176,207],[194,246],[213,278+shift],[266,258+shift]],dark,9);
-      d.gear(213,278+shift,12,11,-s.angle);
-      d.gear(266,258+shift,12,11,-s.angle);
-      d.label(214,283+shift,237,318,'Derailleur');
-      d.arrow(296,285,296,285+shift,motion);
+      // De arm (parallellogram) schuift de kooi onder het gekozen kransje.
+      d.stroke([[176,207],[194,246],[213,278+shift]],dark,9);
+      d.label(187,232,62,250,'Derailleur');
     }
     d.label(349,derailleur?267+shift*0.6:244,376,309,'Retourzijde',motion);
   });
@@ -72,6 +70,15 @@ function drivetrain(d,p,s,outside,derailleur){
     const trek=gearing(s.front,s.rear,0,0.7,p.pedal).pull*(derailleur?1:1.04);
     d.krachten([trek],90)(305,106,trek,0);
     d.label(343,135,301,72,'Trekzijde',force);
+  });
+  if(derailleur)d.part(4,()=>{
+    // De kooi met twee wieltjes: boven het leidwieltje, onder het spanwieltje.
+    const shift=(s.rear-18)*1.05;
+    d.stroke([[213,278+shift],[266,258+shift]],dark,9);
+    d.gear(213,278+shift,12,11,-s.angle);
+    d.gear(266,258+shift,12,11,-s.angle);
+    d.label(240,270+shift,237,318,'Kooi');
+    d.arrow(296,285,296,285+shift,motion);
   });
 }
 

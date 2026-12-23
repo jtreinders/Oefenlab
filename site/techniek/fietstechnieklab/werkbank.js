@@ -13,6 +13,13 @@ const unit=(x,u,decimals)=>fmt(x,decimals)+(u&&x!==null?' '+u:'');
 const btn=(label,action,style='sec')=>'<button type="button" class="btn '+style+'" data-action="'+action+'">'+label+'</button>';
 const option=(text,value)=>'<option value="'+value+'">'+text+'</option>';
 
+// Foto of tekening bij een uitlegstap, met genummerde punten en een legenda eronder.
+function demoFoto(f){
+  if(!f)return '';
+  return '<figure class="demofoto"><div class="demofoto-beeld"><img src="'+attr(f.src)+'" width="'+f.w+'" height="'+f.h+'" alt="'+attr(f.alt)+'" loading="lazy">'+
+    (f.punten||[]).map(([x,y,n])=>'<span class="punt" aria-hidden="true" style="left:'+x+'%;top:'+y+'%">'+n+'</span>').join('')+'</div>'+
+    '<figcaption>'+(f.legenda?'<ol>'+f.legenda.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'')+'<p class="bron">'+f.bron+'</p></figcaption></figure>';
+}
 function modelPreset(module,params,step){
   return {...defaults(module),...params,...module.demo[step][1]};
 }
@@ -303,10 +310,10 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
         '</div></section><section class="card"><h3>Onderzoek</h3><p id="research-task">'+module.research[levels.indexOf(level)]+
         '</p><p>Voorspel de uitkomst. Herhaal je meting en verklaar het verschil.</p></section>';
     }else if(mode==='uitleg'){
-      const step=entry().demo, [title,,desc]=module.demo[step];
+      const step=entry().demo, [title,,desc,extra={}]=module.demo[step];
       work.innerHTML='<section class="card walk"><h2>Stap voor stap</h2><p>Stap '+(step+1)+' van '+module.demo.length+'</p>'+
         '<div class="actions">'+module.demo.map(([label],i)=>'<button type="button" class="btn sec" aria-pressed="'+(i===step)+'" data-demo="'+i+'">'+label+'</button>').join('')+
-        '</div><div class="demotext"><h3>'+title+'</h3><p>'+desc+'</p></div><div class="actions">'+btn('← Vorige','demo-prev')+btn('Volgende →','demo-next','')+
+        '</div><div class="demotext"><h3>'+title+'</h3><p>'+desc+'</p>'+(extra.meer||'')+demoFoto(extra.foto)+'</div><div class="actions">'+btn('← Vorige','demo-prev')+btn('Volgende →','demo-next','')+
         btn(autorun?'Stop afspelen':'Speel alles af','demo-play')+(module.action?btn(module.action[0],'experiment'):'')+
         '</div></section><section class="card"><h3>Zo rekent de proef</h3><p>'+module.formula+'</p></section>';
       work.querySelector('[data-action="demo-prev"]').disabled=step===0;
@@ -317,6 +324,9 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
     const module=current();
     entry().demo=Math.max(0,Math.min(module.demo.length-1,i));
     params=modelPreset(module,{},entry().demo);
+    // Een uitlegstap kan zelf een onderdeel uitlichten (vierde element van de stap).
+    const licht=module.demo[entry().demo][3]?.licht;
+    if(licht!==undefined){component=licht;$('parts').value=String(licht);}
     if(!module.keepState)reset();
     demoAt=elapsed;render();draw();report(true);
   }
