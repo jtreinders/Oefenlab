@@ -10823,15 +10823,16 @@
   {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": null,
-    "titel": "Examentrainer: scheikunde vwo en Frans vwo erbij",
-    "omschrijving": "Oefen nu ook met examens scheikunde en Frans voor vwo, van 1999 tot en met 2026. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd.",
+    "titel": "Examentrainer: vijf vakken erbij voor havo en vwo",
+    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, en scheikunde en Frans voor vwo, van 1999 tot en met 2026. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2013
+      2013,
+      2025
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -10839,7 +10840,10 @@
       "examentrainer/data/index.json",
       "examentrainer/data/scheikunde-vwo.json",
       "examentrainer/data/frans-vwo.json",
-      "examentrainer/data/wiskunde-b-vwo.json"
+      "examentrainer/data/wiskunde-b-vwo.json",
+      "examentrainer/data/natuurkunde-havo.json",
+      "examentrainer/data/scheikunde-havo.json",
+      "examentrainer/data/biologie-havo.json"
     ]
   },
   {
