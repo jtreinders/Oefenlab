@@ -11036,5 +11036,26 @@
       "toetslab/banken/voetafdruk.vragen.js",
       "toetslab/banken/energietransitie.vragen.js"
     ]
+  },
+  {
+    "id": "nask-start-oplossen",
+    "publicatiedatum": null,
+    "titel": "Starten met NaSk: suiker oplossen",
+    "omschrijving": "Bekijk wat er met de deeltjes gebeurt als suiker oplost in water. Beslis daarna zelf: is het nog dezelfde stof of een nieuwe stof?",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2031
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/index.html",
+      "natuurkunde/nask-startlab/kern.js",
+      "natuurkunde/nask-startlab/beeld.js"
+    ]
   }
 ]
