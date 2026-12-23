@@ -4,20 +4,22 @@ import { FOTO } from './foto.js';
 import { STOF, MIJN, CHINA, FABRIEK, ROTTERDAM, ACCRA, ZEE, FASEN, PERJAAR, ACCU } from './data.js';
 import { lengte, kring } from './model.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
+import { filmvak, film, echt, legenda, vaart, vaartknop } from '../beweging.js';
+import { zuiver, kringbeeld } from './beeld.js';
 
 const V = { stof: 'koper', stap: 0, welk: 'kobalt', deel: 'mijn', uitval: 0, jaren: 3, duur: 3, inzamel: 22 };
 const K1 = '#7a5a12', K2 = '#1f6f8b', GROEN = '#3f7d3a', ROOD = '#b3261e';
 
 /* ---------- kaart: gewone lengte-breedtekaart van 1440 bij 720 ---------- */
 const X = lon => (lon + 180) * 4, Y = lat => (90 - lat) * 4;
-const lijn = (r, aan) => `<path d="M${r.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${aan ? ROOD : '#8a8172'}" stroke-width="${aan ? 7 : 4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const lijn = (r, aan) => `<path d="M${r.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${aan ? ROOD : '#8a8172'}" stroke-width="${aan ? 7 : 4}" stroke-linejoin="round" stroke-linecap="round"/>${aan ? `<path class="vaart" d="M${r.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="1 45" stroke-linecap="round"/><path class="vaart" d="M${r.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" fill="none" stroke="#111" stroke-width="9" stroke-dasharray="1 45" stroke-linecap="round"/>` : ''}`;
 const stip = ([lon, lat], naam, links, dy = 14) => `<circle cx="${X(lon)}" cy="${Y(lat)}" r="12" fill="#fff" stroke="#111" stroke-width="6"/><text style="font-size:50px;font-weight:700;fill:#111;stroke:#fff;stroke-width:9px;paint-order:stroke" x="${X(lon) + (links ? -22 : 22)}" y="${Y(lat) + dy}" text-anchor="${links ? 'end' : 'start'}">${naam}</text>`;
 const wereld = (binnen, naam) => `<svg viewBox="0 60 1440 540" role="img" aria-label="${naam}"><rect y="60" width="1440" height="540" fill="#dbe8ee"/><path d="${WERELDDATA.land.join('')}" fill="#e6dfcc" stroke="#b9ad92" stroke-width="1"/>${binnen}</svg>`;
 
 /* ---------- 1. De reis van een telefoon ---------- */
 const REIS = [
   { naam: 'De mijn', foto: s => s, t: s => `Mensen en machines halen gesteente of zout water met ${s.naam} erin uit de grond. ${s.waarvoor}` },
-  { naam: 'Zuiver maken', foto: () => 'smelter', t: () => 'Uit het erts of het zout haal je zuiver metaal. Dat heet raffineren. Het kost veel energie en geeft afval. Veel fabrieken hiervoor staan in China. De foto is van een kopersmelterij in Chili.' },
+  { naam: 'Zuiver maken', foto: () => 'smelter', t: () => 'Uit het erts of het zout haal je zuiver metaal. Dat heet raffineren. Het kost veel energie en geeft afval. Veel fabrieken hiervoor staan in China.' },
   { naam: 'Onderdelen maken', foto: () => 'onderdelen', t: () => 'Van metalen, glas en plastic maken fabrieken de batterij, het scherm, de chips en de camera. Die fabrieken staan vaak in verschillende landen.' },
   { naam: 'In elkaar zetten', foto: () => 'fabriek', t: () => 'In een fabriek komen de onderdelen samen. In deze hal in Shenzhen werken veel mensen naast elkaar. Hier maken ze onderdelen voor elektronica.' },
   { naam: 'Naar de winkel', foto: () => 'schip', t: () => 'Producten gaan met een containerschip of een vliegtuig naar de klant. Telefoons zijn licht en duur. Daarom gaan ze vaak met het vliegtuig. Grote, zware spullen gaan per schip.' },
@@ -37,7 +39,10 @@ function reis(el) {
     ${seg('stof', Object.entries(STOF).map(([k, s]) => [k, s.naam]), 'Grondstof', V.stof)}${schuif('stap', 'Stap in de keten', 0, REIS.length - 1, 1, V.stap)}<div class="fb info" id="zin" aria-live="polite"></div><div id="uit"></div>`;
   const f = () => { const s = REIS[V.stap], g = STOF[V.stof], k = reiskaart(); $('#o-stap').textContent = `${V.stap + 1}. ${s.naam}`;
     $('#zin').innerHTML = `<b>${s.naam}.</b> ${s.t(g)}`; $('#uit').innerHTML = `<h3 style="margin-top:16px">Afgelegd: ${k.km ? `ongeveer ${nl(Math.round(k.km / 1000) * 1000)} km` : '0 km'}</h3><p class="small">${k.km > 42000 ? 'Dat is verder dan een rondje om de aarde (40\u202f000 km).' : k.km > 38000 ? 'Dat is ongeveer een rondje om de aarde.' : 'Een rondje om de aarde is 40\u202f000 km.'}</p>`;
-    const foto = s.foto(V.stof); toon(foto, { kop: FOTO[foto].titel, onder: 'De route is een voorbeeld en gaat over zee. De rode lijn is de laatste stap.', grafiek: k.svg }); };
+    const foto = s.foto(V.stof), route = 'De route is een voorbeeld en gaat over zee. De rode lijn is de laatste stap.', kaart = V.stap === 1 ? k.svg.replaceAll('class="vaart"', '') : k.svg + (V.stap ? vaartknop() : '');
+    if (V.stap === 1) { toon('', { kop: `Zo krijg je ${g.naam}`, onder: `Schematische tekening. ${route}`, grafiek: filmvak(`Van ${V.stof === 'lithium' ? 'zout water' : 'gesteente'} naar bijna zuiver ${g.naam}.`, 430) + kaart + (V.stof === 'koper' ? echt(FOTO[foto]) : '') }); film(t => zuiver(V.stof, t)); }
+    else toon(foto, { kop: FOTO[foto].titel, onder: route, grafiek: kaart });
+    vaart(); };
   koppel(V, ['stof', 'stap'], f); f();
 }
 
@@ -73,7 +78,7 @@ function rond(el) {
     $('#o-duur').textContent = `${V.duur} jaar`; $('#o-inzamel').textContent = `${V.inzamel}%`;
     $('#uit').innerHTML = `<h3>Porties metaal per jaar</h3>${balken([['nodig', r.nodig, i(r.nodig), '#8a8172'], ['uit de mijn', r.mijn, i(r.mijn), K1], ['uit oude telefoons', r.terug, i(r.terug), GROEN]], Math.max(350, r.nodig))}`;
     $('#zin').innerHTML = V.inzamel === 100 ? '<b>Zelfs nu is er nog een mijn nodig.</b> Bij recyclen gaat altijd wat metaal verloren.' : r.mijn < 60 ? '<b>Bijna rond!</b> Lang gebruiken én goed inzamelen werken samen het best.' : `<b>${i(r.weg)} porties metaal gaan elk jaar verloren.</b> ${V.duur < 5 ? 'Wat gebeurt er als telefoons langer meegaan?' : 'Kun je meer inzamelen?'}`;
-    toon(V.inzamel < 40 ? 'kabels' : 'oud', { kop: V.inzamel < 40 ? 'Zonder goede inzameling' : 'Ingezameld', onder: V.inzamel < 40 ? 'In Accra, in Ghana, verbranden mensen kabels om koper te verkopen. De rook is giftig.' : 'Uit deze telefoons kun je weer metaal halen. Het model rekent met 10% verlies.' }); };
+    toon('', { kop: V.inzamel < 40 ? 'Zonder goede inzameling' : 'Ingezameld', onder: V.inzamel < 40 ? 'In Accra, in Ghana, verbranden mensen kabels om koper te verkopen. De rook is giftig.' : 'Uit deze telefoons kun je weer metaal halen. Het model rekent met 10% verlies.', grafiek: filmvak(`Per jaar ${i(r.mijn)} porties metaal uit de mijn, ${i(r.terug)} uit oude telefoons.`, 430) + legenda([['#7a5a12', 'uit de mijn'], ['#3f7d3a', 'terug in de kring'], ['#b3261e', 'verloren']]) + echt(FOTO[V.inzamel < 40 ? 'kabels' : 'oud']) }); film(t => kringbeeld(r, V.inzamel, V.duur, t)); };
   koppel(V, ['duur', 'inzamel'], f); f();
 }
 
