@@ -10823,8 +10823,8 @@
   {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": "2026-12-23",
-    "titel": "Examentrainer: zeven vakken erbij",
-    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
+    "titel": "Examentrainer: zeven vakken erbij en invullen zoals in Facet",
+    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. Bij NaSk1 KB vul je de uitwerkbijlage in de Facet-versie nu in met keuzelijsten, invulvakken en kruisjes.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
@@ -10833,10 +10833,11 @@
     "prs": [
       2013,
       2025,
-      2027
+      2027,
+      2078
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling #2078: Git-versie 41bd9b2d6bb924f595af4eb58c799dfb542efd88, publicatierun 51310611789, live bestanden vergeleken op 23-12-2026.",
     "bewijsbestanden": []
   },
   {
@@ -11396,26 +11397,6 @@
       "aardrijkskunde/hoe-nederland-ontstond/lab.js",
       "aardrijkskunde/hoe-nederland-ontstond/foto/veen-3.webp",
       "aardrijkskunde/van-berg-tot-zandkorrel/lab.js"
-    ]
-  },
-  {
-    "id": "examentrainer-facetstijl-invulvelden",
-    "publicatiedatum": null,
-    "titel": "Examens KB NaSk1: invullen zoals in het echte digitale examen",
-    "omschrijving": "In de Examentrainer in Facet-stijl vul je de uitwerkbijlage nu in met keuzelijsten, invulvakken en kruisjes. Veel vragen worden meteen nagekeken. Nieuw is ook de markeerstift.",
-    "vak": "examentrainer",
-    "lab": "examentrainer/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2078
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/digitaal-vormen.js",
-      "examentrainer/vormen/nask1-kb.json"
     ]
   },
   {
