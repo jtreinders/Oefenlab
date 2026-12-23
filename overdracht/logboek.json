@@ -11602,5 +11602,25 @@
       "biologie/hormonen/beeld.js",
       "biologie/processen.js"
     ]
+  },
+  {
+    "id": "ontstaan-toetsenbord",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: kaart met het toetsenbord bedienen",
+    "omschrijving": "Bij Geschiedenis van één plek kun je de stip nu ook met de pijltjestoetsen over de kaart verplaatsen. Een schermlezer leest voor welk landschap daar lag.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2114
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
+    ]
   }
 ]
