@@ -1,4 +1,30 @@
-# Amfolyten 6 vwo – publiceerbare proefversie
+# Amfolyten 6 vwo
+
+## Stand 23 december 2026 (#982)
+
+- Labstijl: werkblad links, één beeld rechts. Vrij proberen heeft vier weergaven voor negen amfolyten.
+- Ook #1582 is hierin verwerkt: één leerpad, vakjargon naar *Voor de docent*, en het verdelingsdiagram als kaartplaatje (480 × 240).
+- Leerpad van acht stappen: zes met gemaakte vragen, dan negen rekenopgaven en vijf casussen. Oude voortgang gaat mee.
+- Uitleg: zeven stappen voor elke amfolyt, met getallen uit het model.
+- Nieuwe stelsels: oxaalzuur, zwaveligzuur en citroenzuur. HS⁻ staat niet meer bij de amfolyten in het leerpad, omdat *Zuren en basen* het tot de basen rekent.
+
+### pKz-waarden en controle
+
+| Stelsel | pKz-waarden | Bron | Binas |
+|---|---|---|---|
+| Fosforzuur | 2,16 · 7,21 · 12,32 | Binas tabel 49 (screenshots JT, oktober) | gecontroleerd |
+| Koolzuur | 6,35 · 10,33 | Binas tabel 49 (screenshots JT, oktober) | gecontroleerd |
+| Oxaalzuur | 1,25 · 3,81 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Zwaveligzuur | 1,85 · 7,20 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Citroenzuur | 3,13 · 4,76 · 6,40 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Glycine | 2,34 · 9,60 | uit #991, bron niet vastgelegd | akkoord JT 23-12-2026 |
+| Zwavelzuur | −3 (schatting) · 1,99 | pKz₂: CRC; pKz₁: uit #991 | 1,99 akkoord JT 23-12-2026 |
+
+Wijkt een waarde af, pas dan `STELSELS` in `bronnen/amfolyten/stelsels.mjs` aan en zoek de waarde ook in `casussen.mjs`, `rekenen.mjs` en de tabel in `index.html`. Zet daarna `binas` op `true`.
+
+---
+
+*Hieronder: geschiedenis van de eerste versie (oktober 2026). Het scherm en de bestandslijst zijn daarna veranderd.*
 
 ## Status op 25 oktober 2026
 
