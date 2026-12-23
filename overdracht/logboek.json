@@ -11463,44 +11463,46 @@
     ]
   },
   {
-<<<<<<< HEAD
-    "id": "hart-en-bloeddruk",
-    "publicatiedatum": null,
-    "titel": "Nieuw lab: Hart en bloeddruk",
-    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
-    "vak": "biologie",
-    "lab": "biologie/hart-en-bloeddruk/index.html",
-=======
     "id": "grondstof-tot-product",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Van grondstof tot product",
     "omschrijving": "Volg een telefoon van de mijn tot het afval op de wereldkaart. Je ontdekt welke landen de grondstoffen leveren en wat langer gebruiken en inzamelen opleveren.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/grondstof-tot-product/index.html",
->>>>>>> origin/main
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-<<<<<<< HEAD
-      2083
-=======
       2082
->>>>>>> origin/main
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-<<<<<<< HEAD
+      "aardrijkskunde/grondstof-tot-product/index.html",
+      "aardrijkskunde/grondstof-tot-product/lab.js",
+      "aardrijkskunde/grondstof-tot-product/model.js"
+    ]
+  },
+  {
+    "id": "hart-en-bloeddruk",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hart en bloeddruk",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2083
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
       "biologie/hart-en-bloeddruk/index.html",
       "biologie/hart-en-bloeddruk/lab.js",
       "biologie/hart-en-bloeddruk/vragen.js",
       "biologie/hart-en-bloeddruk/inhoud.js"
-=======
-      "aardrijkskunde/grondstof-tot-product/index.html",
-      "aardrijkskunde/grondstof-tot-product/lab.js",
-      "aardrijkskunde/grondstof-tot-product/model.js"
->>>>>>> origin/main
     ]
   }
 ]

@@ -1309,10 +1309,9 @@
     <loc>https://jtreinders.nl/biologie/afweer/index.html</loc>
   </url>
   <url>
-<<<<<<< HEAD
-    <loc>https://jtreinders.nl/biologie/hart-en-bloeddruk/index.html</loc>
-=======
     <loc>https://jtreinders.nl/aardrijkskunde/grondstof-tot-product/index.html</loc>
->>>>>>> origin/main
+  </url>
+  <url>
+    <loc>https://jtreinders.nl/biologie/hart-en-bloeddruk/index.html</loc>
   </url>
 </urlset>
