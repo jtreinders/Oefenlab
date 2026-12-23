@@ -301,3 +301,35 @@ td .dg-snij{margin:auto}
   .dg-num.is-buiten{display:none}
   .dg-puntjes:not(.is-buiten){display:block}
 }
+
+/* vragen uit digitale examens (digitaal-facet.js) */
+
+.fq-img{max-width:100%;height:auto}.fq-film{max-width:100%;height:auto;background:#000;display:block}
+.is-facet #dg-vraaginhoud table,.is-facet #dg-bron table{border-collapse:collapse;margin:8px 0}.is-facet #dg-vraaginhoud td,.is-facet #dg-bron td{padding:4px 8px}
+.is-facet #dg-vraaginhoud p,.is-facet #dg-bron p,.is-facet #dg-vraaginhoud td p,.is-facet #dg-bron td p{margin:0 0 .8em}.is-facet #dg-vraaginhoud td p,.is-facet #dg-bron td p{margin:0}
+.fq-tekst{line-height:1.6}.fq-in{font:inherit;min-height:36px;border:1px solid #555;padding:3px 6px;max-width:100%;box-sizing:border-box}
+.fq-in.is-goed{border:2px solid #17703f}.fq-in.is-fout{border:2px solid #b3261e}
+.fq-gat{display:inline-flex;align-items:center;justify-content:center;min-width:130px;min-height:40px;border:2px dashed #6b5a80;background:#faf8fc;cursor:pointer;vertical-align:middle;box-sizing:border-box}
+.fq-gat:focus-visible,.fq-chip:focus-visible{outline:3px solid #1d4fd8;outline-offset:2px}
+.fq-gat.is-vol{border-style:solid;background:#fff}.fq-gat.is-goed{border:3px solid #17703f}.fq-gat.is-fout{border:3px solid #b3261e}
+.fq-kaart{position:relative;max-width:none}.fq-kaart>img{display:block;max-width:none}.fq-plek{position:absolute;min-width:0;min-height:0}.fq-plek img{height:100%;width:auto}
+.fq-sleep{overflow-x:auto;padding:3px}.fq-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;max-width:440px}
+.fq-chip{font:inherit;min-height:44px;padding:6px 10px;border:1px solid #6b5a80;background:#fff;color:#222;cursor:grab;touch-action:none}.fq-chip img,.fq-gat img{pointer-events:none;display:block}
+.fq-chip[aria-pressed=true]{outline:3px solid #46145a;background:#efe6f5}.fq-chip.is-weg{opacity:.3}
+.fq-zweef{position:fixed;z-index:99;pointer-events:none;opacity:.85}
+.fq-beeldmk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fq-optie{display:flex;gap:10px;align-items:center;min-height:40px;padding:2px 4px;cursor:pointer}.fq-optie p{margin:0!important}
+.fq-optie.is-goed{outline:2px solid #17703f}.fq-optie.is-fout{outline:2px solid #b3261e}
+.fq-cv{margin:0 0 8px}.fq-scoop svg{display:block;width:100%;max-width:420px;border:2px solid #333}.fq-scoop label{display:block;max-width:420px;margin-top:10px}.fq-scoop input{width:100%;min-height:32px;accent-color:#46145a}
+.is-facet #dg-bron td{padding:4px 5px;white-space:nowrap;font-size:.92em}
+.fq-oordeel img{display:inline-block;vertical-align:middle}
+.is-facet #dg-bron table{display:block;overflow-x:auto;max-width:100%}
+.fq-kruis{overflow-x:auto}.is-facet .fq-kruis th{border:1px solid #333;padding:6px 10px;font-weight:400;text-align:left}.is-facet .fq-kruis thead th{text-align:center}.fq-kruis p{margin:0!important}
+
+.is-facet .fq-kruis td{border:1px solid #333}.is-facet .fq-kruis tbody td{padding:0!important;text-align:center}.fq-kruis td label{display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}.fq-kruis input{width:18px;height:18px}
+.is-facet .fq-kruis td.is-goed{outline:3px solid #17703f;outline-offset:-3px}.is-facet .fq-kruis td.is-fout{outline:3px solid #b3261e;outline-offset:-3px}
+.met-maat .fq-tekst{overflow-x:auto}.met-maat .fq-img{max-width:none}
+.fq-bakken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0;max-width:440px}.fq-bakken:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.fq-bakken b{display:block;text-align:center}.fq-bakken .fq-gat{width:100%;min-width:0;min-height:84px}
+.fq-sim,.fq-meter,.fq-batterij,.fq-kompas{border:1px solid #ccc;padding:10px;margin:10px 0;max-width:460px;box-sizing:border-box}.fq-sim svg,.fq-batterij svg,.fq-kompas svg{display:block;width:100%;height:auto}.fq-meter svg{display:block;width:300px;max-width:100%;height:auto}.fq-meter img{max-width:100%;height:auto;display:block}
+.fq-sim label,.fq-meter>label,.fq-batterij>label,.fq-kompas label{display:block;margin-top:8px}.fq-sim select,.fq-batterij select{font:inherit;min-height:44px;margin-left:8px}.fq-sim [type=range],.fq-meter [type=range],.fq-kompas [type=range]{display:block;width:100%;min-height:32px;accent-color:#46145a}
+.fq-meter [role=radiogroup],.fq-batterij [role=radiogroup]{margin-top:10px}.fq-meter [role=radiogroup] label,.fq-batterij [role=radiogroup] label{display:inline-flex;gap:5px;align-items:center;min-height:44px;margin-right:10px}
+.dg-rubric .fq-img{display:block}.dg-beeldbron td{border:1px solid #ccc;padding:3px 6px;overflow-wrap:anywhere}.dg-beeldbron table{border-collapse:collapse}

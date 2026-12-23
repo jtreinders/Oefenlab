@@ -11463,5 +11463,25 @@
       "aardrijkskunde/grondstof-tot-product/lab.js",
       "aardrijkskunde/grondstof-tot-product/model.js"
     ]
+  },
+  {
+    "id": "examentrainer-digitale-examens-nask1-kb",
+    "publicatiedatum": null,
+    "titel": "Digitale examens NaSk1 KB van 2021 tot en met 2026",
+    "omschrijving": "In Digitaal examen oefenen staan nu tien echte digitale examens NaSk1 KB. Je sleept, tekent, bekijkt filmpjes en meet, net als bij het examen zelf. De computer kijkt ongeveer de helft van de vragen na.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/digitaal-facet.js",
+      "examentrainer/facet/nask1-kb.json"
+    ]
   }
 ]
