@@ -1856,9 +1856,9 @@ window.ONDERDELEN = [
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen",
     soort: "Lab",
-    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en de koolborstels. Oefen met de draairichting, vermogen en rendement en zoek storingen in een gelijkstroommotor.",
     plaatje: "img/elektromotorlab.jpg",
-    bestand: "techniek/elektromotorlab/"
+    bestand: "techniek/elektromotorlab/?route=nask"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
@@ -2586,7 +2586,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",
-    bestand: "natuurkunde/veilig-werken/index.html?vak=techniek"
+    bestand: "natuurkunde/veilig-werken/index.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2595,7 +2595,7 @@ window.ONDERDELEN = [
     soort: "Simulatie",
     tekst: "Bouw een schakeling met batterijen, lampjes, weerstanden en meters. Zie de stroom lopen.", zoektekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
     plaatje: "img/schakelingenlab.jpg",
-    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2604,7 +2604,7 @@ window.ONDERDELEN = [
     soort: "Oefenen",
     tekst: "Opdrachten bij Schakelingen bouwen: bouw na, ontwerp zelf en meet spanning en stroom.", zoektekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
-    bestand: "natuurkunde/schakelingenlab/practicum.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2613,7 +2613,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
-    bestand: "natuurkunde/materialenlab.html?vak=techniek"
+    bestand: "natuurkunde/materialenlab.html"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2622,7 +2622,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Bouw een brug of balk. Zie welke delen op trek en op druk worden belast.", zoektekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
     plaatje: "img/constructielab.jpg",
-    bestand: "natuurkunde/constructielab/?vak=techniek"
+    bestand: "natuurkunde/constructielab/"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2631,7 +2631,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
-    bestand: "natuurkunde/hefbomen-katrollen.html?vak=techniek"
+    bestand: "natuurkunde/hefbomen-katrollen.html"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",

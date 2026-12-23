@@ -295,6 +295,9 @@ Regels:
   met een blok `site-afspraken`; die zetten we per lab om.
 - Bewegende deeltjes: `import {maakBuffervenster, Box} from '../gedeeld/deeltjes.js'` (zie de uitleg bovenin dat bestand).
   Bouw geen eigen deeltjesvat. Een nieuw soort deeltje voeg je toe in dezelfde tekenstijl.
+- Klein beeld op de telefoon tijdens een vraag, met alleen de pauzeknop in de hoek: zet `beeld-klein` op `.viewer-card` en `pauzeknop`
+  op de knop in `.vbar` (`knop-links` = linksboven). Laad `gedeeld/vraag-in-beeld.js` en roep `vraagInBeeld()` aan na elke nieuwe vraag.
+- Getallen nakijken: `import {getalGoed} from '../../gedeeld/nakijken.js'`. Een goed afgerond antwoord is dan ook goed. Bouw geen eigen versie.
 - Animaties met tijdstappen (`setTimeout`, reeksen): gebruik `gedeeld/animatie-bediening.js`, dan krijg je pauze en opnieuw.
 - `localStorage` per lab met een eigen voorvoegsel, altijd in `try{}catch{}`; de app werkt ook zonder.
 - Niets van buiten laden. Lettertypen via `oefenlab.css`; three.js uit `gedeeld/three/`.

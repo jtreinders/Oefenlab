@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from unittest.mock import MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from logboek import HOSTS, PAUZES, PUBLIEK, bevestig, digest, haal_op, projecteer
+from logboek import HOSTS, PAUZES, PUBLIEK, bevestig, digest, haal_op, laad_catalogus, projecteer
 
 
 class LogboekTest(unittest.TestCase):
@@ -202,6 +202,44 @@ class LogboekTest(unittest.TestCase):
                          ['algemeen', 'eerste', 'ouder'])
         with self.assertRaisesRegex(ValueError, 'voeg berichten'):
             self.projecteer(zelfde_dag, zelfde_dag | {'id': 'dubbel'})
+
+    def twee_vakken(self):
+        self.catalogus['v'] += [{'id': 'techniek'}, {'id': 'biologie'}]
+        self.catalogus['o'].append({'vak': 'techniek', 'bestand': 'lab.html', 'titel': 'Lab bij techniek'})
+
+    def test_lab_met_tegels_bij_twee_vakken(self):
+        self.twee_vakken()
+        bevestigd, = self.publiceer([self.concept], [self.concept])
+        for tegels in (self.catalogus['o'], self.catalogus['o'][::-1]):
+            self.catalogus['o'] = tegels
+            for vak, titel in [('rekenen', 'Lab'), ('techniek', 'Lab bij techniek')]:
+                with self.subTest(vak=vak, eerste=tegels[0]['vak']):
+                    openbaar, = self.projecteer(bevestigd | {'vak': vak})
+                    self.assertEqual((openbaar['vak'], openbaar['onderdeel'], openbaar['url']),
+                                     (vak, titel, 'lab.html'))
+
+    def test_vak_zonder_tegel_blijft_geweigerd(self):
+        self.twee_vakken()
+        for vak in ('biologie', None):
+            with self.subTest(vak=vak), self.assertRaisesRegex(ValueError, 'onbekend lab voor dit vak'):
+                self.projecteer(self.concept | {'vak': vak})
+
+    def test_een_bericht_per_lab_per_dag_ook_bij_twee_vakken(self):
+        self.twee_vakken()
+        bevestigd, = self.publiceer([self.concept], [self.concept])
+        with self.assertRaisesRegex(ValueError, 'voeg berichten'):
+            self.projecteer(bevestigd, bevestigd | {'id': 'ander-vak', 'vak': 'techniek'})
+
+    def test_echte_catalogus_werkt_zonder_omweg(self):
+        site = Path(__file__).resolve().parents[2] / 'site'
+        catalogus = laad_catalogus(site)
+        for tegel in catalogus['o']:
+            if not tegel.get('bestand'):
+                continue
+            with self.subTest(vak=tegel['vak'], bestand=tegel['bestand']):
+                self.assertNotRegex(tegel['bestand'], r'[?&]vak=')
+                projecteer([self.concept | {'vak': tegel['vak'], 'lab': tegel['bestand'],
+                                           'bewijsbestanden': ['index.html']}], site, catalogus)
 
     def test_ongeldige_bron(self):
         gevallen = [

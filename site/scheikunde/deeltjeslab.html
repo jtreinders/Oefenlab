@@ -295,6 +295,12 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
 <link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">
+<style>
+/* Kernbeeld in Vrij proberen (#1840): het gedeelde beeld heeft minstens 280 px hoogte nodig. */
+#view:has(.kerncan){height:380px}
+#view canvas.kerncan{display:block;width:100%;height:360px;max-height:none}
+@media (max-width:880px){#view:has(.kerncan){height:310px;padding:5px}#view canvas.kerncan{height:300px}}
+</style>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -324,6 +330,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 <p><b>Nakijken.</b> Aantallen protonen, neutronen en elektronen moeten precies kloppen. De gemiddelde atoommassa moet op twee decimalen kloppen. Bij het percentage van een isotoop is 0,3 procentpunt verschil goed.</p>
 <p><b>Hulp.</b> Een ronde is 6 opgaven; 5 foutloos is gehaald. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app de opgave stap voor stap af. Die telt als <i>antwoord bekeken</i>. Onder <i>Eigen mix</i> kies je zelf de onderdelen, de hulp en het aantal opgaven. Daar zet je ook de vraag vooraf uit.</p>
 <p><b>Model.</b> De elektronen zitten in ringen (schillenmodel): 2 in de eerste, daarna 8. Bij atomen met meer dan 20 protonen zijn alleen de buitenste elektronen getekend. Kern, elektronen en afstanden zijn niet op schaal. Het model zegt niets over orbitalen.</p>
+<p><b>Van stof naar kern.</b> Bij <i>Atoommodel</i> in <i>Vrij proberen</i> kies je tussen <i>ringen</i> en <i>van stof naar kern</i>. Dat tweede beeld is hetzelfde als in het lab Periodiek systeem. Je ziet steeds het meest voorkomende atoom van het element, neutraal. De kleuren zijn daar anders: neutronen oranje en elektronen groen.</p>
 <p><b>Waarden.</b> Isotoopmassa en voorkomen komen van NIST, de standaard atoommassa van IUPAC. In Binas kunnen ze anders zijn afgerond.</p>
 <p><b>Links.</b> <code>?niveau=vmbo</code> of <code>havo</code> kiest het niveau, <code>?tab=oefenen</code> of <code>uitleg</code> het tabblad en <code>?onderdeel=</code> het onderdeel: <code>sv</code> elementen, <code>ps</code> periodiek systeem, <code>at</code> atoommodel, <code>iso</code> isotopen, <code>gam</code> gemiddelde atoommassa (havo/vwo), <code>io</code> ionen, <code>sz</code> soorten stoffen. Voortgang staat alleen in deze browser.</p>
 </div></details>
@@ -4815,6 +4822,40 @@ EXTRA_WALKS.oopl=()=>[
   {h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>obIndampKijk(vSVG(obIndamp({t:1,labels:true}),cap('Indampen: het zout blijft over.')))},
   {h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
 ];
+
+/* ============================================================
+   ATOMEN EN IONEN: kernbeeld als extra weergave (#1840)
+   Alleen in Vrij proberen, bij het onderdeel Atoommodel. Alleen deeltjeslab.html krijgt dit bestand (zie build.py).
+   Het beeld komt uit gedeeld/kernbeeld.js, de aantallen uit gedeeld/kernhulp.js (meest voorkomende isotoop).
+   ============================================================ */
+const KERN_EL=['H','He','C','O','Na','Al','Cl','Fe','Cu','Ag','Au','Pb'];
+Object.assign(dlSt,{atb:'ring',kern:'C'});
+let KERN_MOD=null, KERN_NU=null;
+const laadKern=()=>KERN_MOD||(KERN_MOD=Promise.all([import('../gedeeld/kernbeeld.js'),import('../gedeeld/kernhulp.js')]).catch(()=>{ KERN_MOD=null; return null; }));
+/* Een ander beeld in de kaart: stop het kernbeeld en geef de knop Opnieuw terug. */
+function stopKern(){ if(!KERN_NU) return; KERN_NU.beeld.stop(); window.OefenlabAnimatie.restart=KERN_NU.opnieuw; KERN_NU=null; }
+showView=(function(oud){ return function(v){ stopKern(); oud(v); }; })(showView);
+const aantal=(n,een,meer)=>`${n} ${n===1?een:meer}`;
+function kernTekst(s,N){ const E=EL[s];
+  return `Een <b>${E.n}atoom</b> (${s}). In de kern: ${aantal(E.z,'proton','protonen')} en ${aantal(N,'neutron','neutronen')}. In de wolk om de kern: ${aantal(E.z,'elektron','elektronen')}. Atoomnummer ${E.z}, massagetal ${E.z+N}.`; }
+async function labKern(ui){
+  ui.innerHTML=`<label class="partsel"><span class="small">Kies een element</span><select id="kernsel">${KERN_EL.map(s=>`<option value="${s}" ${s===dlSt.kern?'selected':''}>${EL[s].n} (${s})</option>`).join('')}</select></label><div class="fb good" id="kernfb" role="status"></div>`;
+  showView({html:'<canvas class="kerncan" role="img" aria-label="Van stof naar atoom naar atoomkern"></canvas>',
+    cap:cap('Volg de stippellijnen: van de stof naar één atoom, en dan naar de kern.','Hier: blauw = proton · oranje = neutron · groen = elektron. <b>Let op:</b> bij <i>ringen</i> zijn de neutronen groen en de elektronen rood.')});
+  const canvas=$('#view .kerncan'), sel=$('#kernsel'), M=await laadKern();
+  if(!canvas.isConnected||!sel.isConnected) return;   // intussen iets anders gekozen
+  if(!M){ $('#kernfb').className='fb bad'; $('#kernfb').textContent='Dit beeld kan nu niet laden. Kies ringen, of laad de pagina opnieuw.'; return; }
+  const [{maakKernbeeld},{atoomVoor}]=M, atoom=()=>atoomVoor(EL[dlSt.kern].z,undefined,{info:''});
+  const tekst=a=>{ $('#kernfb').innerHTML=kernTekst(dlSt.kern,a.N); };
+  const opnieuw=window.OefenlabAnimatie.restart, a=atoom();
+  KERN_NU={beeld:maakKernbeeld(canvas,{element:a}),opnieuw}; tekst(a);
+  sel.onchange=()=>{ dlSt.kern=sel.value; const b=atoom(); KERN_NU.beeld.zet(b); tekst(b); };
+}
+LABFN.at=[function(ui){
+  ui.innerHTML=`<div>${segHTML('atb',[['ring','ringen'],['kern','van stof naar kern']],dlSt.atb)}</div><div id="atsub" style="display:grid;gap:12px"></div>`;
+  const toon=()=>dlSt.atb==='kern'?labKern($('#atsub')):labAtoom($('#atsub'));
+  wireSeg('atb',k=>{ dlSt.atb=k; toon(); }); toon();
+},'Bouw zelf een atoom met <i>ringen</i>. Of zoom in: <i>van stof naar kern</i>.'];
 
 paintNiv(); paintTabs(); render();
 window.SL={GEN,LEVELS,num,sci};

@@ -222,5 +222,13 @@ details.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:f
   body.vraag-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vraag-actief .stage{height:150px;min-height:0}
   body.vraag-actief .caption,body.vraag-actief .legend{display:none}
+  /* Klein beeld met alleen de pauzeknop, in de hoek (#1578). Zet .beeld-klein op .viewer-card en .pauzeknop op de knop in .vbar;
+     .knop-links zet de knop linksboven. Gebruik daarbij vraagInBeeld() uit vraag-in-beeld.js. */
+  body.vraag-actief .beeld-klein .stage{aspect-ratio:auto}
+  body.vraag-actief .beeld-klein .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .beeld-klein.knop-links .vbar{right:auto;left:4px}
+  body.vraag-actief .beeld-klein .vbar>:not(.pauzeknop){display:none}
+  body.vraag-actief .beeld-klein .vbar .pauzeknop{background:var(--card)}
+  body.vraag-actief .layout:has(.beeld-klein) .left :is(input,.choice,button){scroll-margin-top:170px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wdots button.on::before{box-shadow:none}}
