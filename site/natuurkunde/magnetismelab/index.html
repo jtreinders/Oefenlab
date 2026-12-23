@@ -30,13 +30,8 @@
   body.vrij-actief .stage{height:220px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
-@media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
-  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
-}
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -54,10 +49,10 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Beeld">
+    <aside class="viewer-card beeld-klein" aria-label="Beeld">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 600 400" role="img" aria-label="Magnetisme"></svg></div>
       <div class="vbar">
-        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipLijnen" aria-pressed="true">Veldlijnen</button>
         <button type="button" class="chipbtn" id="chipKompas" aria-pressed="false">Kompasjes</button>
@@ -509,14 +504,6 @@ function nieuweVraag(){
   Q=K.maakVraag(R.level);Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
   Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);Q.stap=Q.zicht.indexOf(true);
   beeldVoorVraag();render();$('#left .choice, #left input')?.focus({preventScroll:true});vraagInBeeld();
-}
-// Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld.
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(tx){if(!tx||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(tx)}</p></div>`;return `<p class="hand">${esc(tx)}</p>`;}

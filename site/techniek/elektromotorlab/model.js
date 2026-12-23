@@ -1,5 +1,7 @@
 /* Elektromotorlab — de natuurkunde en de opgaven. Geen DOM: dit bestand is ook met node te testen. */
 
+import {getalGoed} from '../../gedeeld/nakijken.js';
+
 /* ---------- richtingen en de rechterhandregel ----------
    Assen in het beeld: x naar rechts, y omhoog, z uit het scherm (naar je toe).
    Rechterhandregel: vingers langs B, duim langs I, de kracht komt uit je handpalm: F = I × B. */
@@ -167,7 +169,7 @@ export function nl(x, d = 2) { return Number(x).toFixed(d).replace('.', ','); }
 /** Klopt een antwoord? Marge 2% of de afrondingsmarge van het antwoord. */
 export function klopt(invoer, goed, rel = 0.02) {
   const v = typeof invoer === 'number' ? invoer : leesGetal(invoer);
-  return Number.isFinite(v) && Math.abs(v - goed) <= Math.max(Math.abs(goed) * rel, 0.006);
+  return getalGoed({antwoord: goed, tol: rel, minMarge: 0.006}, v);
 }
 
 /* ---------- opgaven ---------- */
