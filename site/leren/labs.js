@@ -135,6 +135,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'hart-en-bloeddruk', ld: ['cyclus', 'druk', 'ecg', 'meten', 'inspanning', 'geboorte'] }] },
   { id: 'kringlopen', titel: 'Kringlopen en omslagpunten', vak: 'biologie', bestand: '../biologie/kringlopen/index.html', oefen: 'tab',
     banken: [{ bank: 'kringlopen', ld: ['koolstof', 'broeikas', 'stikstof', 'teveel', 'water', 'omslag'] }] },
+  { id: 'gaswisseling', titel: 'Gaswisseling en hemoglobine', vak: 'biologie', bestand: '../biologie/ademhaling/ademhaling-vwo.html', oefen: 'tab',
+    banken: [{ bank: 'gaswisseling', ld: ['ventilatie', 'volumes', 'fick', 'hemoglobine', 'co2', 'regeling'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

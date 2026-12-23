@@ -11707,5 +11707,27 @@
       "examentrainer/data/nask1-bb.json",
       "examentrainer/digitaal.js"
     ]
+  },
+  {
+    "id": "gaswisseling-vernieuwd",
+    "publicatiedatum": null,
+    "titel": "Gaswisseling en hemoglobine flink uitgebreid",
+    "omschrijving": "Kijk in een longblaasje, meet longvolumes en zie wat astma en COPD met de gaswisseling doen. Volg O₂ en CO₂ door een rode bloedcel en ontdek wat je ademhaling regelt. Met acht oefenonderdelen op vwo-niveau.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhaling-vwo.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhaling-vwo.html",
+      "biologie/gaswisseling/lab.js",
+      "biologie/gaswisseling/processen.js",
+      "biologie/gaswisseling/beeld.js",
+      "biologie/gaswisseling/inhoud.js",
+      "biologie/gaswisseling/vragen.js"
+    ]
   }
 ]

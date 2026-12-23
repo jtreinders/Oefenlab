@@ -10,6 +10,7 @@
      positief: true             plus: de afwijking wordt groter
      venster: {waarde: (x, y, w, h) => …, …}   tekent in het blok wat daar gebeurt (biologie/processen.js)
      signaalbeeld: (x, y) => …  tekent één hormoon in het bloedvat tussen centrum en effector
+     zenuw: true                signaal via een zenuw in plaats van bloed: axon met impulsen
      tik: true                  toont een loep: dit blok kun je openen
    })
    blokBij(x, y) geeft het blok op die plek (in het vlak van VLAK).
@@ -26,7 +27,7 @@ export function regelkring(g, o) {
     const pijl = (p, dood) => { g.ctx.globalAlpha = dood ? .3 : 1; g.pijl(...p, dood ? K.soft : kl, 4); g.ctx.globalAlpha = 1; };
     pijl([204, 78, 256, 78]); pijl([359, 182, 359, 242], stuk <= 1); pijl([101, 242, 101, 182], stuk <= 4);
     // bloedvat tussen centrum en effector
-    const y = 296, dood = stuk <= 3, c = g.ctx; c.save(); c.beginPath(); c.rect(200, y - 16, 60, 32); c.clip(); g.vak(190, y - 14, 80, 28, 0, '#fdeae6', '#b9675d', 2.5); if (!dood && o.signaalbeeld && !weg('signaal')) for (let i = 0; i < 3; i++) { const x = 268 - ((g.t * 16 + i * 26) % 78); o.signaalbeeld(x, y - 3 + (i % 2) * 7); } c.restore(); pijl([248, y + 26, 210, y + 26], dood);
+    const y = 296, dood = stuk <= 3, c = g.ctx; c.save(); c.beginPath(); c.rect(200, y - 16, 60, 32); c.clip(); if (o.zenuw) { g.vak(190, y - 9, 80, 18, 0, '#f7d9a8', K.ink, 2); if (!dood && !weg('signaal')) for (let i = 0; i < 3; i++) g.bol(268 - ((g.t * 46 + i * 27) % 81), y, 6, '#f0b41e', K.ink, 1.2); } else g.vak(190, y - 14, 80, 28, 0, '#fdeae6', '#b9675d', 2.5); if (!dood && o.signaalbeeld && !weg('signaal')) for (let i = 0; i < 3; i++) { const x = 268 - ((g.t * 16 + i * 26) % 78); o.signaalbeeld(x, y - 3 + (i % 2) * 7); } c.restore(); pijl([248, y + 26, 210, y + 26], dood);
     if (o.signaal) g.tekst(weg('signaal') ? '?' : o.signaal, 230, 238, { uitlijn: 'center', grootte: 15, kleur: K.paars, achter: true, max: 110 }); if (o.stuk === 'signaal') kruis(g, 230, y);
     Object.entries(PLAATS).forEach(([id, [x, yy]]) => {
       const st = o.stuk === id; let t = weg(id) ? '?' : id === 'waarde' ? o.waarde : o[id]; const rand = st ? K.rood : id === 'waarde' ? '#c99a06' : K.vak; g.vak(x, yy, w, h, 12, st ? '#fbe5e4' : id === 'waarde' ? '#fff8e1' : '#fff', rand, 2.5);
