@@ -63,3 +63,24 @@ export const MENU = {
   bij: { aardappel: ['aardappelen', .25, 287, .88], rijst: ['rijst', .075, 2172, 2.8], brood: ['brood', .1, 1608, 3.85] },
   drink: { water: ['water', 0, 0, 0], melk: ['een glas melk', .2, 1000, 8.95] }
 };
+
+/* Voetafdruktest. Uitstoot in kg CO2-equivalent per persoon per jaar.
+   Gemiddelden: Milieu Centraal, factsheet CO2-voetafdruk (augustus 2024), per huishouden van 2,15 personen.
+   vast = wat je als leerling niet zelf kiest: collectieve voorzieningen, het gebouw waarin je woont, sport en cultuur.
+   Een keuze met een * is een aanname van Oefenlab, geen cijfer uit de bron. */
+export const VAST = Math.round((1400 + 1100 + 600) / 2.15);
+export const TEST = [
+  { id: 'eten', kort: 'eten', vraag: 'Hoe vaak eet je vlees of vis?', over: 'Hoe vaak eet # vlees of vis?', keuzes: [['Elke dag', 2013], ['Bijna elke dag', 1907], ['Een paar dagen per week', 1589], ['Bijna nooit', 1324], ['Nooit, alleen plantaardig eten', 791]], gem: 1 },
+  { id: 'auto', kort: 'auto en ov', vraag: 'Hoe vaak ga je met de auto? Meerijden telt ook.', over: 'Hoe vaak gaat # met de auto? Meerijden telt ook.', keuzes: [['Bijna nooit', 326], ['Soms', 1093], ['Vaak', 1860], ['Bijna elke dag een lange rit *', 2790]], gem: 2 },
+  { id: 'vliegen', kort: 'vliegen', vraag: 'Hoe vaak ga je met het vliegtuig?', over: 'Hoe vaak gaat # met het vliegtuig?', keuzes: [['Nooit', 0], ['Eens in de paar jaar *', 250], ['Elk jaar een keer binnen Europa *', 791], ['Elk jaar een verre reis *', 2500]], gem: 2 },
+  { id: 'huis', kort: 'verwarmen en stroom', vraag: 'Hoe is het huis waar je woont?', over: 'Hoe is het huis van #?', keuzes: [['Nieuw of goed geïsoleerd *', 770], ['Gewoon, of ik weet het niet', 1535], ['Oud, het tocht er *', 2150]], gem: 1 },
+  { id: 'zuinig', kort: 'verwarmen en stroom', factor: true, vraag: 'Hoe ga je om met warmte en warm water?', over: 'Hoe gaat # om met warmte en warm water?', keuzes: [['Trui aan, kort douchen', .85], ['Gewoon', 1], ['Verwarming hoog, lang douchen *', 1.15]], gem: 1 },
+  { id: 'kleding', kort: 'kleding', vraag: 'Hoeveel nieuwe kleding krijg je?', over: 'Hoeveel nieuwe kleding krijgt #?', keuzes: [['Bijna niets, of tweedehands', 37], ['Af en toe iets', 370], ['Heel vaak iets nieuws *', 740]], gem: 1 },
+  { id: 'spullen', kort: 'spullen', vraag: 'Hoelang doe je met je telefoon en andere spullen?', over: 'Hoelang doet # met een telefoon en andere spullen?', keuzes: [['Tot het echt stuk is', 350], ['Een paar jaar', 700], ['Graag steeds het nieuwste *', 1050]], gem: 1 }
+];
+// Verzonnen leerlingen, zodat niemand over thuis hoeft te vertellen.
+export const WIE = {
+  zelf: null,
+  sam: { naam: 'Sam', tekst: 'Sam woont in een oud huis waar het tocht. Hij eet bijna elke dag vlees. Zijn vader brengt hem vaak met de auto. Vliegen doet het gezin nooit. Sam doucht lang. Hij krijgt af en toe nieuwe kleren en doet met zijn telefoon tot die echt stuk is.' },
+  noor: { naam: 'Noor', tekst: 'Noor woont in een nieuw huis. Ze eet bijna nooit vlees en pakt altijd de fiets. Elk jaar maakt ze met haar ouders een verre vliegreis. Ze doucht kort. Ze krijgt heel vaak nieuwe kleren en heeft graag de nieuwste telefoon.' }
+};
