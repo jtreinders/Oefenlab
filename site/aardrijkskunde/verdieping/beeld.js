@@ -467,8 +467,14 @@ function handel(ctx, r, input, time) {
   const loc = ([, lon, lat]) => coord([lon, lat]);
   const { mine, alt, refinery, market } = r.chain;
   const [a, b, factory, end] = [mine, alt, refinery, market].map(loc);
-  if (r.delivered) arrow(ctx, [a, [(a[0] + factory[0]) / 2, Math.max(a[1], factory[1]) + 13], factory], GOLD, 2 + r.delivered / 11, time);
-  if (r.fromAlt) arrow(ctx, [b, [(b[0] + factory[0]) / 2 - 12, Math.max(b[1], factory[1]) + 25], factory], '#b0743d', 2 + r.fromAlt / 11, time);
+  // Vanuit Zuid-Amerika varen schepen over de Grote Oceaan: links de kaart uit en rechts weer erin.
+  function mijnroute(land, van, dy, dx, kleur, breedte) {
+    if (land[1] > -30) return arrow(ctx, [van, [(van[0] + factory[0]) / 2 + dx, Math.max(van[1], factory[1]) + dy], factory], kleur, breedte, time);
+    arrow(ctx, [van, [8, van[1] - 14]], kleur, breedte, time);
+    arrow(ctx, [[719, factory[1] + 34 + dy], factory], kleur, breedte, time);
+  }
+  if (r.delivered) mijnroute(mine, a, 13, 0, GOLD, 2 + r.delivered / 11);
+  if (r.fromAlt) mijnroute(alt, b, 25, -12, '#b0743d', 2 + r.fromAlt / 11);
   const crossing = input.route === 'suez'
     ? [[103, 4], [68, 11], [48, 13], [43, 15], [33, 30], [14, 37], [-5, 36], [-11, 43]]
     : [[103, 4], [78, -8], [51, -29], [24, -36], [0, -33], [-15, 5], [-18, 27], [-13, 42]];
