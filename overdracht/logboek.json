@@ -11008,5 +11008,29 @@
       "aardrijkskunde/energietransitie/lab.js",
       "aardrijkskunde/energietransitie/model.js"
     ]
+  },
+  {
+    "id": "toetslab-aardrijkskunde-klas2",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
+    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2028
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/kaarten-lezen.vragen.js",
+      "toetslab/banken/hoe-nederland-ontstond.vragen.js",
+      "toetslab/banken/hoogwater.vragen.js",
+      "toetslab/banken/zeestromen.vragen.js",
+      "toetslab/banken/voetafdruk.vragen.js",
+      "toetslab/banken/energietransitie.vragen.js"
+    ]
   }
 ]
