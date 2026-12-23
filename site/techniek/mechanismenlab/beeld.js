@@ -56,7 +56,7 @@ export function cardanBeeld(p,s,t,v) {
   return `${blok(maal(as,-1))}${blok(u)}${delen.sort((a,b)=>a.z-b.z).map(d=>d.svg).join('')}
   ${label('Ingaande as met vork',34,92,ix,iy)}${label('Uitgaande as met vork',610,322,ox,oy,'end')}
   ${label('Kruisstuk',330,64,330,196)}
-  ${text('Beide vorken en het kruisstuk draaien mee',170,346)}`;
+  ${text('Beide vorken en het kruisstuk draaien mee',205,346)}`;
 }
 
 export function vierstangBeeld(p,s,t,v) {

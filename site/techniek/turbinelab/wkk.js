@@ -48,7 +48,7 @@ function teken(p,s,t,v){
     ${label('Compressor',64,84,120,139)}${label('Verbranding',163,62,207,142)}
     ${label('Turbine',268,84,290,137)}${label('Generator',342,56,380,124)}${label('Lucht',12,130,46,166)}
     ${label('Rookgas naar schoorsteen',632,30,490,66,'end')}${label('Warmtewisselaar',430,334,470,290)}
-    ${text('Koud',636,106,'end')}${text('water in',636,124,'end')}${text('Warm',636,288,'end')}${text('water uit',636,306,'end')}
+    ${text('Koud',628,106,'end')}${text('water in',628,124,'end')}${text('Warm',628,288,'end')}${text('water uit',628,306,'end')}
     ${text(`Rookgas ${Math.round(s.uitlaat)} → ${Math.round(s.gasNa)} °C`,192,334)}`;
 }
 

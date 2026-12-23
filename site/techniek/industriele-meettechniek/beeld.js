@@ -299,6 +299,51 @@ function thermal(d, id, p, time) {
   text('Proceswater', 562, 299, 'center');
 }
 
+// Uitslag (-1 tot 1) bij beide opnemers, vertraagd en met een sterk vergroot faseverschil.
+export function coriolisUitslag(flow, time) {
+  const verschil = clamp(flow / 6, 0, 1) * 1.2;
+  return { links: Math.sin(5 * time - verschil / 2), rechts: Math.sin(5 * time + verschil / 2), verschil };
+}
+
+// Dwarsdoorsnede. Veld omlaag en stroming naar de kijker: positieve ionen gaan naar rechts.
+function magDrawing(d, p, time) {
+  const { box, line, circle, path, metal, callout, arrow, text } = d;
+  const x = 320, y = 196;
+  for (const kant of [-1, 1]) {
+    const top = kant < 0 ? 76 : 284;
+    box(262, top, 116, 32, metal(262, top, 32));
+    for (let i = 0; i < 9; i++) box(269 + i * 12, top - 4, 8, 40, '#dc9967', copper, 3);
+  }
+  circle(x, y, 84, '#8da5b3', ink, 3);
+  circle(x, y, 74, '#f1ede0', ink, 2);
+  circle(x, y, 68, '#b1e0e9', blue, 2);
+  for (const off of [-45, -15, 15, 45]) {
+    const h = Math.sqrt(66 ** 2 - off ** 2);
+    line([[x + off, y - h], [x + off, y + h - 6]], '#5b46a0', 2, [6, 5]);
+    arrow(x + off, y + h - 8, Math.PI / 2, '#5b46a0');
+  }
+  // Stroming naar je toe: bellen worden groter terwijl ze dichterbij komen.
+  for (let i = 0; i < 14; i++) {
+    const hoek = i * 2.4, s = p.flow > 0 ? wrap(time * clamp(p.flow, 0.5, 8) * 0.12 + i * 0.37, 1) : 0.45;
+    const r = (12 + 46 * Math.sqrt((i + 0.5) / 14)) * (0.8 + 0.2 * s);
+    circle(x + r * Math.cos(hoek), y + r * Math.sin(hoek), 1.5 + 3.5 * s, '#f4fbfd', blue, 1.2);
+  }
+  for (const kant of [-1, 1]) {
+    line([[x + kant * 70, y], [x + kant * 118, y], [x + kant * 118, 345], [x + kant * 34, 345]], copper, 3);
+    box(kant < 0 ? x - 88 : x + 64, y - 9, 24, 18, '#e6ab67', ink);
+    if (p.flow > 0) text(kant < 0 ? '−' : '+', x + kant * 50, y + 1, 'center', 26, copper);
+  }
+  box(286, 329, 68, 32, '#fff', ink);
+  text('mV', x, 346, 'center', 15);
+  callout('Spoel', 176, 82, 262, 92);
+  callout('Magneetveld', 508, 118, x + 45, y - 40);
+  callout('Elektrode', 118, 168, x - 84, y - 4);
+  callout('Elektrode', 520, 168, x + 84, y - 4);
+  text('Dwarsdoorsnede', 92, 250, 'center', 15);
+  text(p.flow > 0 ? 'water stroomt' : 'water staat', 92, 270, 'center', 14);
+  text(p.flow > 0 ? 'naar je toe' : 'stil', 92, 288, 'center', 14);
+}
+
 function flowDrawing(d, id, p, raw, time) {
   const { box, line, circle, path, flange, metal, callout, arrow } = d;
   if (id === 'rota') {
@@ -314,19 +359,31 @@ function flowDrawing(d, id, p, raw, time) {
     callout('Taps toelopende buis', 470, 113, 357, 151);
     return;
   }
+  if (id === 'mag') return magDrawing(d, p, time);
   if (id === 'coriolis') {
     box(67, 67, 506, 270, metal(67, 67, 270), ink, 25);
     box(82, 82, 475, 240, '#fff', ink, 18);
-    const phase = p.flow ? time * 12 : 0;
-    for (const offset of [-11, 11]) {
-      const a = (p.flow ? 4 * Math.sin(phase + offset / 20) : 0);
-      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + a} 258 ${111 + offset + a}H382Q435 ${111 + offset - a} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#426276', 14);
+    // De buizen trillen altijd, tegen elkaar in. Stroming laat de inlaatkant iets na-ijlen.
+    const { links, rechts } = coriolisUitslag(p.flow, time);
+    for (const kant of [-1, 1]) {
+      const offset = 11 * kant, l = 5 * kant * links, r = 5 * kant * rechts;
+      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + l} 258 ${111 + offset + l}C300 ${111 + offset + l} 340 ${111 + offset + r} 382 ${111 + offset + r}Q435 ${111 + offset + r} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#426276', 14);
+      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + l} 258 ${111 + offset + l}C300 ${111 + offset + l} 340 ${111 + offset + r} 382 ${111 + offset + r}Q435 ${111 + offset + r} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#b1e0e9', 8);
     }
+    if (p.flow > 0) for (const y of [247, 269]) for (const x of [90, 500]) arrow(x + wrap(time * p.flow * 0.5, 1) * 50, y, 0, blue, 5);
+    // Wat de opnemers zien: twee golven die door stroming uit elkaar schuiven.
+    box(226, 156, 190, 84, '#fff', steel);
+    const golf = (kant, color, dash) => line(Array.from({ length: 60 }, (_, i) => [232 + i * 3, 198 - 24 * coriolisUitslag(p.flow, time - (59 - i) / 25)[kant]]), color, 2.6, dash);
+    golf('links', copper, []);
+    golf('rechts', teal, [7, 5]);
+    d.text('links', 236, 170, 'left', 13, copper);
+    d.text('rechts', 408, 170, 'right', 13, teal);
     for (const x of [241, 397]) box(x, 101, 34, 39, '#e7aa64');
     box(298, 103, 44, 31, '#8bc6d1');
     callout('Linkeropnemer', 185, 56, 253, 111);
     callout('Rechteropnemer', 456, 56, 413, 111);
-    callout('Trilbuis', 317, 290, 207, 220);
+    callout('Trilbuis', 140, 176, 206, 195);
+    d.text(p.flow > 0 ? 'Tijdverschil door stroming (sterk vergroot)' : 'Geen stroming: beide kanten tegelijk', 320, 304, 'center', 15);
     return;
   }
   box(54, 133, 532, 125, metal(54, 133, 125), ink, 13);
@@ -339,19 +396,7 @@ function flowDrawing(d, id, p, raw, time) {
     box(305, 211, 25, 55, steel);
     callout('Meetplaat', 320, 307, 319, 237);
   }
-  if (id === 'mag') {
-    for (let i = 0; i < 10; i++) {
-      box(224 + i * 18, 123, 12, 27, '#dc9967', copper);
-      box(224 + i * 18, 242, 12, 27, '#dc9967', copper);
-    }
-    for (const x of [267, 319, 370]) {
-      line([[x, 154], [x, 237]], blue, 1.8, [5, 5]);
-      arrow(x, 228, Math.PI / 2);
-    }
-    for (const x of [206, 428]) circle(x, 195, 9, '#e6ab67');
-    callout('Spoelen', 246, 93, 248, 129);
-    callout('Elektroden', 452, 95, 428, 192);
-  } else {
+  {
     const x2 = id === 'venturi' ? 294 : 375;
     line([[154, 156], [154, 94], [x2, 94], [x2, id === 'venturi' ? 179 : 156]], ink, 9);
     line([[154, 156], [154, 94], [x2, 94], [x2, id === 'venturi' ? 179 : 156]], blue, 4);
