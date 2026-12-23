@@ -15,7 +15,7 @@ export function beweging(P, { dt = .025, grens = 24, o = {} } = {}) {
   const uit = []; let nu = ''; const g = nep(() => nu);
   for (const [id, p] of Object.entries(P)) { let oud = null; for (let t = 0; t < p.l; t += dt) {
     nu = `${id} ${t.toFixed(2)}`; g.bollen = []; g.t = t; p.teken(g, t, o); assert.equal(g.ctx.globalAlpha, 1, nu); const B = g.bollen;
-    if (oud?.length === B.length) B.forEach((b, i) => { const a = oud[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]), in_ = q => q[4] > .25 && q[0] > 0 && q[0] < 460 && q[1] > 0 && q[1] < 330; if (d > grens && b[2] === a[2] && b[3] === a[3] && in_(a) && in_(b)) uit.push(`${nu} ${Math.round(d)}px`); }); oud = B;
+    if (oud?.length === B.length) B.forEach((b, i) => { const a = oud[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]), in_ = q => q[4] > .25 && q[0] > 0 && q[0] < 460 && q[1] > 0 && q[1] < 330; if (d > grens && b[2] === a[2] && b[3] === a[3] && in_(a) && in_(b) && !oud.some(q => q[2] === b[2] && q[3] === b[3] && Math.hypot(b[0] - q[0], b[1] - q[1]) <= grens / 2)) uit.push(`${nu} ${Math.round(d)}px`); }); oud = B;
   } }
   return uit;
 }
