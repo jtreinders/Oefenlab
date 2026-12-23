@@ -1,5 +1,55 @@
 [
   {
+    "id": "dag-van-een-appje",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: De dag van een appje",
+    "omschrijving": "Reis mee met een appje, een filmpje of een vraag aan AI naar het datacentrum en terug. Schat daarna hoeveel er passen in de stroom van een waterkoker, en zie wat heel Nederland samen nodig heeft.",
+    "onderdeel": "De dag van een appje",
+    "url": "aardrijkskunde/dag-van-een-appje/index.html"
+  },
+  {
+    "id": "waar-zet-je-het",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Waar zet je het neer?",
+    "omschrijving": "Zet windmolens, zonneparken en een kerncentrale op een kaart van Nederland. Zes mensen reageren op elke keuze. Test je plan daarna bij storm, zon en een donkere windstille dag.",
+    "onderdeel": "Waar zet je het neer?",
+    "url": "aardrijkskunde/waar-zet-je-het/index.html"
+  },
+  {
+    "id": "warm-huis",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Het warme huis",
+    "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
+    "onderdeel": "Het warme huis",
+    "url": "natuurkunde/warm-huis/index.html"
+  },
+  {
+    "id": "klimaattop",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Klimaattop",
+    "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
+    "onderdeel": "Klimaattop",
+    "url": "aardrijkskunde/klimaattop/index.html"
+  },
+  {
+    "id": "voetafdruk-interactief",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Voetafdruk: land op ware grootte en voetafdruktest",
+    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Doe ook de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
+    "onderdeel": "Voetafdruk en verborgen water",
+    "url": "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
     "id": "hart-en-bloeddruk",
     "publicatiedatum": "2026-12-23",
     "vak": "biologie",
@@ -8,6 +58,16 @@
     "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
     "onderdeel": "Hart en bloeddruk",
     "url": "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    "id": "grondstof-tot-product",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Van grondstof tot product",
+    "omschrijving": "Volg een telefoon van de mijn tot het afval op de wereldkaart. Je ontdekt welke landen de grondstoffen leveren en wat langer gebruiken en inzamelen opleveren.",
+    "onderdeel": "Van grondstof tot product",
+    "url": "aardrijkskunde/grondstof-tot-product/index.html"
   },
   {
     "id": "afweer",
@@ -28,6 +88,26 @@
     "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
     "onderdeel": "Nieren",
     "url": "biologie/nieren/index.html"
+  },
+  {
+    "id": "aardrijkskunde-doorsneden",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
+    "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
+    "onderdeel": "Hoe Nederland ontstond",
+    "url": "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    "id": "de-stad",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: De stad",
+    "omschrijving": "Zie Groningen groeien van 1900 tot nu, schat op luchtfoto's hoe oud een wijk is en ontdek hoe steden in de wereld veranderen.",
+    "onderdeel": "De stad",
+    "url": "aardrijkskunde/de-stad/index.html"
   },
   {
     "id": "hormonen",
