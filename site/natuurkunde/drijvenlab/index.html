@@ -144,6 +144,16 @@ function kracht(x,y,len,dir,clr,label,type){
     pad('M'+f1(x-half)+' '+f1(end-tip*dir)+'L'+f1(x)+' '+f1(end)+'L'+f1(x+half)+' '+f1(end-tip*dir)+'Z',clr,0,clr)+
     tekst(x+8,(y+end)/2+4,label,clr,'start',12,'font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="2.5"'));
 }
+/* Krachtenschaal zoals in Druk: een vast lijntje met het aantal newton (1, 2 of 5 × 10^n). pxN = pixels per newton. */
+function schaalLijn(pxN){
+  const m=10**Math.floor(Math.log10(60/pxN)),n=[5,2,1].map(k=>Number((k*m).toPrecision(3))).find(v=>v*pxN<=60+1e-9);
+  return {n,px:n*pxN};
+}
+function krachtenschaal(x,y,pxN){
+  const {n,px}=schaalLijn(pxN);
+  return el('g',{class:'krachtenschaal'},pad('M'+x+' '+(y-5)+'V'+(y+5)+'M'+x+' '+y+'H'+f1(x+px)+'M'+f1(x+px)+' '+(y-5)+'V'+(y+5),INK,2.5)+tekst(x+px+7,y+4,komma(n)+' N',INK,'start',13,'font-weight="700"'));
+}
+const BLOKVOLUME=100;  // cm³: afspraak voor de krachtpijlen in de bak, alle blokken zijn even groot
 /* d is werkelijk ondergedompelde hoogte / blokhoogte, of positie voorbij het oppervlak
    als het blok geheel onder water is. Zo loopt de animatie zonder sprongen door de waterlijn. */
 const bodemD=(BAK.o-BAK.w-2)/BAK.h;
@@ -189,7 +199,7 @@ function tekenBak(){
     }
   });
   const bijschrift=toonKracht&&(B.los||B.klaar)
-    ? tekst(320,352,'Krachtpijlen onderling op schaal bij gelijk blokvolume.',INK,'middle',13)
+    ? tekst(326,346,(blokken.length>1?'Elk blok is ':'Het blok is ')+BLOKVOLUME+' cm³. Krachten:',INK,'end',13)+krachtenschaal(338,342,schaal/(BLOKVOLUME/1000*K.gVan(NIV)))
     : '';
   svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+tekst(R-7,O+17,esc(k),GRIJS,'end',12)+bijschrift;
   const id=blokken[0],uit=id==='duikboot'?zwevenTekst():K.drijft(dichtVoor(id),rf);
@@ -299,7 +309,7 @@ function tekenMeter(){
   g+=rect(420,44,147,65,'#edf6f9',{rx:8,stroke:'#c0d3de'})+
     tekst(493,65,voorbeeld?'Vloeistof':'Krachtmeter',GRIJS,'middle',12)+
     tekst(493,90,voorbeeld?k:zicht?komma(Math.round(F*100)/100)+' N':'? N',INK,'middle',19,'font-weight="700"');
-  g+=tekst(615,320,voorbeeld?'Krachtpijl niet op schaal.':'Krachtpijlen onderling op schaal.',INK,'end',12);
+  g+=zicht?krachtenschaal(500,320,maat):tekst(615,320,voorbeeld?'Krachtpijl niet op schaal.':'Krachtpijlen onderling op schaal.',INK,'end',12);
   svg.innerHTML=g;
   svg.setAttribute('aria-label',voorbeeld?'Schematisch beeld: een blok geheel ondergedompeld in '+k+'.':'Een blok '+B.metaal+' aan een krachtmeter, '+Math.round(d*100)+' procent onder water.'+(zicht?' De meter wijst '+komma(Math.round(F*100)/100)+' newton aan.':' De aflezing is verborgen.'));
 }
