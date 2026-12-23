@@ -40,12 +40,14 @@ function nefron(g, S) {
     g.lijn([[14, 40], [44, 58]], '#d5524a', 9); g.lijn([[44, 90], [14, 108]], '#d5524a', 5); g.bol(62, 74, 35, '#fffbe0', K.ink, 2);
     for (let i = 0; i < 7; i++) { const a = i * .9; g.bol(58 + Math.cos(a) * 12, 74 + Math.sin(a) * 13, 9, '#e98a80', '#a83a33', 1.2); }
     g.pijl(4, 34, 20, 44, '#a83a33', 2);
-    PAD.forEach(p => g.lijn(p, K.ink, 19)); PAD.forEach((p, i) => g.lijn(p, geel(i === 0 ? 300 : i === 3 ? (r.osmo[2] + r.osmo[3]) / 2 : r.osmo[i]), 15));
+    PAD.forEach(p => g.lijn(p, K.ink, 19)); PAD.forEach((p, i) => g.lijn(p, r.voor < 1 ? '#fffdf5' : geel(i === 0 ? 300 : i === 3 ? (r.osmo[2] + r.osmo[3]) / 2 : r.osmo[i]), 15));
     const sel = IDS.indexOf(S.deel); if (sel >= 0) { if (sel === 0) g.lijn(Array.from({ length: 41 }, (_, i) => [62 + 39 * Math.cos(i * Math.PI / 20), 74 + 39 * Math.sin(i * Math.PI / 20)]), K.oranje, 5); else { c.globalAlpha = .55; g.lijn(PAD[sel], K.oranje, 27); c.globalAlpha = 1; g.lijn(PAD[sel], geel(300), 15); } }
     // deeltjes
     if (!stil) {
-      const N = 46, v = .045, vol = r.volume.map(x => Math.sqrt(x / 100));
+      const N = 69, v = .045, deel = r.voor / 270, vol = r.volume.map(x => Math.sqrt(x / 100));
+      // Bij 180 L voorurine zijn er ongeveer 46 deeltjes; zonder voorurine geen enkel.
       for (let i = 0; i < N; i++) {
+        if ((i * .7549) % 1 >= deel) continue;
         const soort = i % 5 === 1 ? 'glucose' : i % 5 === 3 ? 'ureum' : i % 23 === 5 && S.lek ? 'eiwit' : 'water', rang = (i * .618) % 1, tt = g.t * v + 1 + i / N, s = tt % 1; if (g.t < 1e3 && tt < 1) continue;
         // waar verlaat dit deeltje het buisje?
         let uit = 9; const q = soort === 'water' ? vol : soort === 'glucose' ? [1, ...Array(5).fill(Math.sqrt(r.voor ? r.glucose / (r.voor * (S.glucose || 5)) : 0))] : soort === 'ureum' ? [1, .75, .75, .75, .75, .72 - .1 * (S.adh ?? .5)] : [1, 1, 1, 1, 1, 1];
@@ -54,12 +56,13 @@ function nefron(g, S) {
         if (a <= 0) continue; c.globalAlpha = a; soort === 'water' ? g.bol(x, y, 4, '#3d8fe0', '#1c5fa8', 1) : deeltje(g, x, y, soort, soort === 'eiwit' ? 8 : 6); c.globalAlpha = 1;
       }
     }
+    if (r.voor < 1) g.tekst('geen voorurine', 230, 190, { uitlijn: 'center', grootte: 15, kleur: K.oranje, achter: true });
     if (S.nummers) PLEK.forEach(([x, y], i) => { g.bol(x, y, 13, '#fff', K.ink, 2); g.tekst(String(i + 1), x, y + 6, { uitlijn: 'center', grootte: 16 }); });
     else if (S.vraag) return;
     else if (S.namen) [['kapsel van', 'Bowman', 28, 18], ['eerste', 'nierbuisje', 112, 18], ['tweede', 'nierbuisje', 222, 18]].forEach(([a, b, x, y]) => { g.tekst(a, x, y, { grootte: 12.5 }); g.tekst(b, x, y + 14, { grootte: 12.5 }); });
     if (S.namen && !S.nummers) { g.tekst('lis van Henle', 74, 300, { grootte: 14, achter: true }); g.tekst('dalend', 122, 226, { grootte: 12.5, achter: true }); g.tekst('stijgend', 230, 226, { grootte: 12.5, achter: true }); g.tekst('verzamel-', 328, 200, { grootte: 13 }); g.tekst('buisje', 328, 215, { grootte: 13 }); g.tekst('naar het nierbekken', 328, 390, { grootte: 12 }); }
     if (S.meting && !S.vraag) {
-      const V = r.volume, w = v => fmt(v, v < 1 ? 1 : 2) + '%'; [[128, 24, 0], [150, 136, 1], [198, 384, 2], [262, 142, 4]].forEach(([x, y, i]) => g.tekst(w(V[i]), x, y, { uitlijn: 'center', grootte: 14, kleur: K.blauw, achter: true })); g.tekst(w(V[5]), 330, 372, { grootte: 14, kleur: K.blauw });
+      const V = r.volume, w = v => fmt(v, v < 1 ? 1 : 2) + '%'; if (r.voor >= 1) [[128, 24, 0], [150, 136, 1], [198, 384, 2], [262, 142, 4]].forEach(([x, y, i]) => g.tekst(w(V[i]), x, y, { uitlijn: 'center', grootte: 14, kleur: K.blauw, achter: true })); if (r.voor >= 1) g.tekst(w(V[5]), 330, 372, { grootte: 14, kleur: K.blauw });
       g.tekst('urine per dag', 392, 34, { uitlijn: 'center', grootte: 13 }); beker(g, 356, 44, 72, 120, r); g.tekst(`${fmt(r.urine, 2)} L`, 392, 186, { uitlijn: 'center', grootte: 18, kleur: K.vak, achter: true });
     }
   });
