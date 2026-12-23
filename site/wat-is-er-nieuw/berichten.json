@@ -20,6 +20,36 @@
     "url": null
   },
   {
+    "id": "techniek-thermodynamica-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg gas en stoom bij warmte en arbeid",
+    "omschrijving": "Bekijk een zuiger tijdens vier gasprocessen, volg een Carnotcyclus en meet waar water overgaat in stoom.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/#gasprocessen/vrij"
+  },
+  {
+    "id": "techniek-lucht-warmte-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek vochtige lucht en warmte",
+    "omschrijving": "Ontdek wanneer een raam beslaat, wat een vuil filter doet en hoe lucht, straling en een warmtewisselaar energie doorgeven.",
+    "onderdeel": "Installaties in huis",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "techniek-stromingsleer-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Zie wat er in een leiding gebeurt",
+    "omschrijving": "Verander diameter, druk en klepstand. Volg stromend water, een drukgolf of de verdeling over twee leidingen.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/#bernoulli/vrij"
+  },
+  {
     "id": "kringlopen",
     "publicatiedatum": "2026-12-23",
     "vak": "biologie",
