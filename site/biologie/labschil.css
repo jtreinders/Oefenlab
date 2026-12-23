@@ -23,3 +23,5 @@
 .telling th{text-transform:none;letter-spacing:0}
 .telling td{vertical-align:top}
 .tabelvak{overflow-x:auto}
+@media (max-width:880px){body:not(.vraag-actief) .stage.hoog{height:min(62vh,360px)}}
+.stage.tikbaar canvas{cursor:pointer}
