@@ -11,6 +11,7 @@ export function toon(sleutel, { vraag = false, onder = '', kop = '', grafiek = '
   const f = FOTO[sleutel], stage = $('#stage');
   $('.viewer-card').hidden = !f && !grafiek; stage.hidden = !f;
   if (f && nu !== sleutel) { stage.innerHTML = '<img id="foto" width="960" height="640" alt="">'; $('#foto').src = 'foto/' + f.f; nu = sleutel; }
+  stage.querySelector('svg.op')?.remove(); // een laag op de kaart hoort bij de vorige proef
   if (f) $('#foto').alt = f.zie;
   $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
   $('#grafiek').innerHTML = grafiek; $('#grafiek').hidden = !grafiek;
