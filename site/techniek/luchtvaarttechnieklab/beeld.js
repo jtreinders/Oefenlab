@@ -86,7 +86,8 @@ const aircraftMesh = [
 ];
 function controls(p,r,t) {
   // Orthografische camera: schuin van boven (28°), zodat het toestel niet vervormt.
-  const yaw=(r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
+  // Het richtingsroer naar rechts (+y, naar de kijker) draait ook de neus naar rechts.
+  const yaw=(-r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
   function view([x,y,z]) {
     const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
     const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
@@ -220,7 +221,7 @@ function landing(p,r,t) {
       <g transform="rotate(${rotation} 345 ${272-compression})">${repeat(6,i=>`<circle cx="345" cy="${261-compression}" r="2" fill="#315671" transform="rotate(${i*60} 345 ${272-compression})"/>`)}</g>
       <circle cx="345" cy="${272-compression}" r="6" fill="${braking?'#ae613f':'#3e5b72'}"/>`)}
     ${r.deploy>.8?`<path d="M0 302H640V360H0Z" fill="#d2dbe1"/><path d="M0 302H640" stroke="#5b7286" stroke-width="2"/>
-      <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${-(r.distance*4)%63}"/>`:''}
+      <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${(r.distance*28*12*rad)%63}"/>`:''}
     ${braking?schaal.pijl(345,304,Math.PI,r.brake,'#a34525',2.4)+schaal.lijntje(572,50):''}
     ${label(84,205,'Hydraulische cilinder')}${label(384,209,'Gasveer en oliedemper')}${label(590,280,p.runway+' baan','end')}`;
 }

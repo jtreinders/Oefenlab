@@ -4,6 +4,17 @@ const TAU=Math.PI*2;
 let opSchaal=true;
 export const toonSchaal=aan=>{opSchaal=aan;};
 
+// Binnenkant van een ratelring: per tand een steile kant en daarna een schuine kant (rechtsom gezien).
+// Een pal die rechtsom duwt, staat tegen de steile kant; draait de ring sneller, dan glijdt hij over de schuine kant.
+const RATEL=[[0.03,0],[0.09,1],[0.2,1],[0.97,0]];
+const ratelhoogte=teeth=>Math.min(11,900/teeth);
+export function ratelstraal(rad,teeth,f){
+  const g=(f+1-0.03)%1+0.03;
+  const i=RATEL.findIndex(([x],j)=>g>=x&&g<=(RATEL[j+1]?.[0]??1.03));
+  const [x0,h0]=RATEL[i],[x1,h1]=RATEL[i+1]??[1.03,0];
+  return rad-ratelhoogte(teeth)*(h0+(h1-h0)*(g-x0)/(x1-x0));
+}
+
 export function drawing(ctx, focus) {
   function stroke(points, ink=color.ink, width=2, close=false, fill=null) {
     ctx.beginPath();
@@ -66,9 +77,9 @@ export function drawing(ctx, focus) {
   function gear(x,y,rad,teeth,angle,fill=color.metal,inside=false,ratchet=false){
     at(x,y,angle,()=>{
       const points=[];
-      const depth=Math.min(5,rad*0.18);
+      const depth=ratchet?ratelhoogte(teeth):Math.min(5,rad*0.18);
       for(let tooth=0;tooth<teeth;tooth++){
-        for(const [f,d] of (ratchet?[[0,0],[0.72,1],[0.86,1],[0.94,0]]:[[0,0],[0.2,1],[0.65,1],[0.86,0]])){
+        for(const [f,d] of (ratchet?RATEL:[[0,0],[0.2,1],[0.65,1],[0.86,0]])){
           const a=(tooth+f)*TAU/teeth;
           const radius=rad+(inside?-1:1)*depth*d;
           points.push([radius*Math.cos(a),radius*Math.sin(a)]);

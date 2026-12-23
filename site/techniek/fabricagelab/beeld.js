@@ -102,17 +102,17 @@ export function smeden(p,s,t,v) {
 
 export function walsen(p,s,t,v) {
   const midden=191, voor=p.invoer*1.35, na=p.spleet*1.35;
-  const lengte=68+s.voortgang*235;
-  const x=331+lengte*.62;
+  // Wat links verdwijnt, komt rechts dunner en langer tevoorschijn. De rollen draaien met de plaat mee.
+  const uit=s.voortgang*146, x=373+uit, begin=86+uit*na/voor, draai=uit/41*180/Math.PI;
   const kleur=s.warm?'url(#heet)':stuk;
   return werkvloer()+bed(83,264,486)+
     pad('M242 263v-173l19-32h137l23 32v173h-28V92H271v171Z',frame)+
-    rol(320,midden-na/2-41,41,t*95)+rol(320,midden+na/2+41,41,-t*95)+
+    rol(320,midden-na/2-41,41,-draai)+rol(320,midden+na/2+41,41,draai)+
     (p.vorm==='Profiel'?r(313,midden-na/2-39,14,40,snede)+r(313,midden+na/2,14,40,snede):'')+
-    pad(`M86 ${midden-voor/2}H275L323 ${midden-na/2}H${x}v${na}H323L275 ${midden+voor/2}H86Z`,kleur)+
-    repeat(5,i=>lijn(`M96 ${midden+voor*(i-2)/6}H269 L329 ${midden+na*(i-2)/6}H${x-6}`,s.warm?'#a86146':'#d4f5ef',1))+
+    pad(`M${begin} ${midden-voor/2}H275L323 ${midden-na/2}H${x}v${na}H323L275 ${midden+voor/2}H${begin}Z`,kleur)+
+    repeat(5,i=>lijn(`M${begin+10} ${midden+voor*(i-2)/6}H269 L329 ${midden+na*(i-2)/6}H${x-6}`,s.warm?'#a86146':'#d4f5ef',1))+
     stroom(v,'M97 230H239',t)+stroom(v,`M352 230H${Math.max(382,x)}`,t)+
-    metLabels([['Invoerplaat',139,121,160,midden-voor/2],['Tegengesteld draaiende rollen',324,40,320,124,'middle'],['Uitloop',540,121,x,midden,'end'],['Rolopening',550,225,323,midden,'end']]);
+    metLabels([['Invoerplaat',139,121,Math.max(160,begin+12),midden-voor/2],['Tegengesteld draaiende rollen',324,40,320,124,'middle'],['Uitloop',540,121,x,midden,'end'],['Rolopening',550,225,323,midden,'end']]);
 }
 
 export function plaat(p,s,t,v) {

@@ -186,13 +186,16 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
   balk(c,573,324,37,8,'#a5bacd','#647c91',2);
   rotor(c,668,305,hoek*p.i);
   balk(c,728,292,53,43,'#a9c1d1','#456680',10);
-  for (const [x,y,r] of [[742,308,9],[759,315,12]]) {
-    cirkel(c,x,y,r,'#dce7ed','#485e72',2);
-    for(let i=0;i<8;i++) {
-      const a=i*Math.PI/4+hoek;
-      cirkel(c,x+r*Math.cos(a),y+r*Math.sin(a),2.3,'#526d82');
+  // Eerste trap van de reductie: 8 tanden op de motoras, 20 tanden op de tussenas. Ze draaien tegengesteld.
+  const motorhoek=hoek*p.i;
+  for (const [x,y,r,tanden,a0] of [[737,306,5.6,8,motorhoek],[756,314,14,20,-motorhoek*8/20]]) {
+    cirkel(c,x,y,r,'#dce7ed','#485e72',1.6);
+    for(let i=0;i<tanden;i++) {
+      const a=i*Math.PI*2/tanden+a0;
+      cirkel(c,x+(r+1)*Math.cos(a),y+(r+1)*Math.sin(a),1.3,'#526d82');
     }
-    cirkel(c,x,y,3,'#486579');
+    pad(c,`M${x} ${y} L${x+r*Math.cos(a0)} ${y+r*Math.sin(a0)}`,null,'#a9470c',2);
+    cirkel(c,x,y,2.2,'#486579');
   }
   stroompad(c,[[522,330],[545,330],[545,315],[563,315]],f.accuKW,elektrisch,klok);
   for(let i=0;i<3;i++) stroompad(c,[[624,301+i*7],[635,301+i*7]],f.inverterKW,elektrisch,klok+i*0.12);
@@ -292,11 +295,14 @@ export function bmsBeeld(canvas, f, klok) {
     if(cel.bleed) {
       pad(c,`M${x+24} 317 l8 7 l8 -7 l8 7 l8 -7 l8 7 l8 -7`,null,mechanisch,3);
     }
-    if(i>0) stroompad(c,[[x-11,318],[x,318]],f.stroom,elektrisch,klok);
+    // Laden (positief): de stroom loopt van plus rechts door de groepen naar min links.
+    if(i>0) stroompad(c,[[x,318],[x-11,318]],f.stroom,elektrisch,klok);
   });
   pad(c,'M 100 318 H 67 V 406 H 388 M 510 406 H 827 V 318 H 791',null,'#54768f',3);
   const toestand=f.fout?'Relais open':'Relais dicht';
-  stroompad(c,[[388,405],[510,405],[827,405],[827,319],[791,319]],f.stroom,elektrisch,klok);
+  stroompad(c,[[100,318],[67,318],[67,406],[388,406],[510,406],[827,406],[827,318],[791,318]],f.stroom,elektrisch,klok);
+  tekst(c,'−',76,304,28,700,inkt,'center');
+  tekst(c,'+',812,304,28,700,inkt,'center');
   balk(c,391,377,115,55,'#fff','#7390a9',8);
   pad(c,`M 408 406 H 426 L 472 ${f.fout?385:406} M 472 406 H 490`,null,f.fout?rem:groen,4);
   tekst(c,toestand,450,461,25,700,f.fout?rem:groen,'center');
