@@ -2880,6 +2880,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "De dag van een appje",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Reis mee van je telefoon naar het datacentrum. Hoeveel stroom kost een vraag aan AI?", zoektekst: "Volg een appje, een vraag aan AI, een AI-plaatje, een filmpje of een AI-video van je telefoon via wifi, zendmast en kabel naar het datacentrum en de elektriciteitscentrale. Schat hoeveel er passen in de stroom van een waterkoker, telefoon of wasmachine en bereken hoeveel windmolens heel Nederland nodig heeft. Over energie, internet, datacentra, AI en duurzaamheid.",
+    plaatje: "img/dag-van-een-appje.jpg",
+    bestand: "aardrijkskunde/dag-van-een-appje/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
     titel: "Van grondstof tot product",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
