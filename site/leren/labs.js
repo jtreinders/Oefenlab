@@ -479,6 +479,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voetafdruk', ld: ['begrippen', 'vergelijken', 'water', 'kiezen'] }] },
   { id: 'energietransitie', titel: 'Energietransitie', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/energietransitie/index.html', oefen: 'tab',
     banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
+  { id: 'waterbalans', titel: 'Waterbalans en watertekort', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbalans/index.html', oefen: 'tab',
+    banken: [{ bank: 'waterbalans', ld: ['balans', 'irrigatie', 'dammen', 'tekort'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
     banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },
