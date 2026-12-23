@@ -11565,6 +11565,53 @@
     ]
   },
   {
+    "id": "klimaattop",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Klimaattop",
+    "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/klimaattop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2102
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/klimaattop/index.html",
+      "aardrijkskunde/klimaattop/app.js",
+      "aardrijkskunde/klimaattop/top.js",
+      "aardrijkskunde/klimaattop/schip.js",
+      "aardrijkskunde/klimaattop/hulp.js",
+      "aardrijkskunde/klimaattop/land.js",
+      "aardrijkskunde/klimaattop/stijl.css"
+    ]
+  },
+  {
+    "id": "warm-huis",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Het warme huis",
+    "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warm-huis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2103
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warm-huis/index.html",
+      "natuurkunde/warm-huis/spel.js",
+      "natuurkunde/warm-huis/model.js",
+      "natuurkunde/warm-huis/stijl.css"
+    ]
+  },
+  {
     "id": "waar-zet-je-het",
     "publicatiedatum": null,
     "titel": "Nieuw spel: Waar zet je het neer?",

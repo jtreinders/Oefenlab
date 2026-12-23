@@ -479,6 +479,15 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "materie",
+    titel: "Het warme huis",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zoek met een warmtecamera waar een oud huis lekt en maak het warm met zo min mogelijk geld.", zoektekst: "Isoleer een oud huis met een vast budget: dak, spouwmuur, HR++ glas, vloer en kieren. Sleep het materiaal naar de goede plek, laat het vriezen en kijk hoeveel gas je bespaart. Over warmtetransport, warmteverlies, isolatie, geleiding, U-waarde, terugverdientijd, energiebesparing en duurzaamheid.",
+    plaatje: "img/warm-huis.jpg",
+    bestand: "natuurkunde/warm-huis/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
@@ -2880,12 +2889,12 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
-    titel: "Waar zet je het neer?",
+    titel: "Klimaattop",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Spel",
-    tekst: "Zet windmolens, zonneparken en een kerncentrale op de kaart. Wie wordt er boos?", zoektekst: "Bouw op een kaart van Nederland in zeshoeken: windpark op zee, windmolens op land, zonnepark, zon op daken en kerncentrale. Houd bewoner, visser, boer, boswachter, fabriek en student tevreden en test je plan bij storm, zon en een donkere windstille dag. Over ruimtegebruik, energietransitie, belangen, inrichting en ruimtelijke ordening.",
-    plaatje: "img/waar-zet-je-het.jpg",
-    bestand: "aardrijkskunde/waar-zet-je-het/index.html"
+    tekst: "Zes landen, één tafel. Krijg jij ze op één lijn? En wie krijgt het laatste schip met gas?", zoektekst: "Onderhandelspel voor alleen of met de klas in groepen. Leid een klimaattop met de Europese Unie, de Verenigde Staten, China, India, olielanden en eilandstaten: verlaag de uitstoot, verdeel hulpgeld en laat iedereen voor het akkoord stemmen. Of bied in Het laatste schip op LNG en zie waar het licht uitgaat als er te weinig gas is. Over klimaatverandering, CO2 per persoon, consensus, energie en ongelijkheid.",
+    plaatje: "img/klimaattop.jpg",
+    bestand: "aardrijkskunde/klimaattop/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
@@ -2913,6 +2922,15 @@ window.ONDERDELEN = [
     tekst: "Zie een echte stad groeien van 1900 tot nu en herken wijken op luchtfoto’s.", zoektekst: "Schuif door de tijd en zie Groningen groeien, gebouw voor gebouw. Herken op luchtfoto’s een oude binnenstad, wijken van rond 1900, flats, woonerven en nieuwbouw. Vergelijk verstedelijking in elf landen, met primate city en zelfbouwwijken, en knap een wijk op zonder gentrificatie.",
     plaatje: "img/de-stad.jpg",
     bestand: "aardrijkskunde/de-stad/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waar zet je het neer?",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zet windmolens, zonneparken en een kerncentrale op de kaart. Wie wordt er boos?", zoektekst: "Bouw op een kaart van Nederland in zeshoeken: windpark op zee, windmolens op land, zonnepark, zon op daken en kerncentrale. Houd bewoner, visser, boer, boswachter, fabriek en student tevreden en test je plan bij storm, zon en een donkere windstille dag. Over ruimtegebruik, energietransitie, belangen, inrichting en ruimtelijke ordening.",
+    plaatje: "img/waar-zet-je-het.jpg",
+    bestand: "aardrijkskunde/waar-zet-je-het/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
