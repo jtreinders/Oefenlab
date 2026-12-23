@@ -11126,5 +11126,30 @@
       "natuurkunde/gravitatielab/index.html",
       "natuurkunde/bewegingsanalyselab/figuur.js"
     ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-techniek",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal bij Techniek",
+    "omschrijving": "Bij onder meer kranen, bruggen, schepen en de fiets zie je nu aan de lengte van een pijl hoe groot de kracht is. Het lijntje in de tekening geeft de schaal.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Krachten in de techniek",
+    "url": "techniek/hijstechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2047
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/beeld.js",
+      "techniek/hijstechnieklab/drawing.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/autotechnieklab/beeld.js"
+    ]
   }
 ]
