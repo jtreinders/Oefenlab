@@ -51,7 +51,11 @@ export function exchanger(p, s, dt, fault) {
     const q = heat * portion;
     return { hot: p.hot - q / hotC, cold: parallel ? p.cold + q / coldC : coldOut - q / coldC };
   });
-  return { next: s, hotOut, coldOut, heat, effect: 100 * effect, ua, ntu, profile };
+  const left = profile[0].hot - profile[0].cold;
+  const right = profile.at(-1).hot - profile.at(-1).cold;
+  const lmtd = Math.abs(left - right) < 1e-8
+    ? (left + right) / 2 : (left - right) / Math.log(left / right);
+  return { next: s, hotOut, coldOut, heat, effect: 100 * effect, ua, ntu, profile, lmtd };
 }
 
 function network(p, s, dt, fault) {
