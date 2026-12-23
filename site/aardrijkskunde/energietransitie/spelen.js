@@ -1,6 +1,7 @@
 import { toon, schuif, seg, koppel, nl, $ } from '../fotolab.js';
 import { WEKEN, HERKOMST, reken, kosten } from './net.js';
 import { WEEK } from './weken.js';
+import { eeuw } from './eeuw.js';
 import * as C from './koolstof.js';
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KL = { kern: '#6d28d9', zee: '#1f6f8b', land: '#5b93a8', zon: '#e0a800', batterij: '#2f7d32', buiten: '#8a8172', h2: '#0f9d8a', gas: '#b45309', kolen: '#2b2b2b' };
@@ -123,7 +124,7 @@ export function kringloop(el) {
   let s = C.begin(), F = C.stap(C.begin(), K), rij = [[2025, 425]], klok = null, vorige = 0, tel = 0, stippen = [], start = C.lucht(s);
   const stop = () => { cancelAnimationFrame(klok); klok = null; if ($('#speel')) $('#speel').textContent = s.jaar >= 2125 ? '▶ Opnieuw' : '▶ Laat de tijd lopen'; };
   el.innerHTML = `<p>Volg de koolstof. Grijze stippen gaan rond. Zwarte stippen komen uit de grond. Laat de tijd lopen en verander dan één ding.</p>
-    <div class="actions"><button type="button" class="btn" id="speel">▶ Laat de tijd lopen</button><button type="button" class="btn sec" id="tien">10 jaar verder</button><button type="button" class="btn sec" id="weer">Terug naar 2025</button></div>
+    <div class="actions"><button type="button" class="btn" id="speel">▶ Laat de tijd lopen</button><button type="button" class="btn sec" id="tien">10 jaar verder</button><button type="button" class="btn sec" id="weer">Terug naar 2025</button><button type="button" class="btn sec" id="mijneeuw" aria-expanded="false">Jouw eeuw</button></div><div id="eeuw" hidden></div>
     <div class="fb info" id="zin" aria-live="polite"></div>
     <label class="keuze" for="k-stroom"><span class="small">Stroom maken (de hele wereld)</span><select id="k-stroom">${Object.entries(C.STROOM).map(([k, v]) => `<option value="${k}" ${K.stroom === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
     ${schuif('thuis', 'Benzine, diesel en gas: vervoer en huizen', 0, 150, 10, K.thuis)}${schuif('fabriek', 'Kolen, olie en gas in fabrieken', 0, 150, 10, K.fabriek)}${seg('bos', [['kap', 'kappen, zoals nu'], ['stop', 'niet meer kappen'], ['plant', 'veel bomen planten']], 'Bos', K.bos)}
@@ -158,11 +159,13 @@ export function kringloop(el) {
   }
   function tik(nu) { if (!el.isConnected || !$('#stip') || !$('#tien')) { klok = null; return; } const dt = Math.max(0, Math.min(.1, (nu - vorige) / 1000)); vorige = nu; beweeg(dt); tel += dt * 3; if (tel >= 1) { tel = 0; jaar(); zin(); teken(); } if (s.jaar >= 2125) return stop(); klok = requestAnimationFrame(tik); }
   const terug = () => { s = C.begin(); rij = [[2025, 425]]; stippen = []; F = C.stap(C.begin(), K); $('#stip').innerHTML = ''; };
-  const na = () => { F = C.stap({ ...s, vak: [...s.vak] }, K); zin(); teken(); };
+  let hertekenEeuw = null;
+  const na = () => { F = C.stap({ ...s, vak: [...s.vak] }, K); zin(); teken(); hertekenEeuw?.(); };
   koppel(K, ['stroom', 'thuis', 'fabriek', 'bos'], na);
   $('#speel').onclick = () => { if (klok) return stop(); if (s.jaar >= 2125) { terug(); na(); } $('#speel').textContent = 'Pauzeren'; vorige = performance.now(); klok = requestAnimationFrame(tik); };
   $('#tien').onclick = () => { for (let i = 0; i < 10 && s.jaar < 2125; i++) jaar(); zin(); teken(); if (!klok) stop(); };
   $('#weer').onclick = () => { stop(); terug(); na(); stop(); };
+  $('#mijneeuw').onclick = e => { const v = $('#eeuw'); v.hidden = !v.hidden; e.currentTarget.setAttribute('aria-expanded', !v.hidden); if (!v.hidden && !hertekenEeuw) hertekenEeuw = eeuw(v, K, rustig()); };
   $('#brand').onclick = () => { s.brand = s.bos / 5; if (K.bos === 'plant') { K.bos = 'stop'; document.querySelectorAll('#proef [data-bos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bos === 'stop'))); } na(); };
   na(); if (!rustig()) for (let i = 0; i < 30; i++) beweeg(.1); // meteen een paar stippen, zodat je de routes ziet
 }
