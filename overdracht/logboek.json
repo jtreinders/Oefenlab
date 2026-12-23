@@ -11439,5 +11439,27 @@
       "biologie/nieren/vragen.js",
       "biologie/nieren/inhoud.js"
     ]
+  },
+  {
+    "id": "afweer",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Afweer",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2068
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/index.html",
+      "biologie/afweer/lab.js",
+      "biologie/afweer/vragen.js",
+      "biologie/afweer/inhoud.js"
+    ]
   }
 ]
