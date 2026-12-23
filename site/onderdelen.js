@@ -2877,6 +2877,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/energietransitie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waterbalans en watertekort",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Pomp grondwater op, vergelijk irrigatie en bouw een stuwdam. Hoe lang is er genoeg water?", zoektekst: "Pomp grondwater op en zie het zakken. Stel een waterbalans op, vergelijk geulen, sproeiers en druppelirrigatie en bouw een stuwdam. Ontdek het Aralmeer, verzilting en het verschil tussen fysiek en economisch watertekort.",
+    plaatje: "img/waterbalans.jpg",
+    bestand: "aardrijkskunde/waterbalans/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",

@@ -11280,5 +11280,26 @@
     "type": "verbeterd",
     "url": "nederlands/taal-herkennen/index.html",
     "vak": "nederlands"
+  },
+  {
+    "id": "waterbalans",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Waterbalans en watertekort",
+    "omschrijving": "Pomp grondwater op en zie het zakken, vergelijk manieren van irrigatie en bouw een stuwdam. Ontdek waarom sommige gebieden te weinig water hebben.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2055
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/index.html",
+      "aardrijkskunde/waterbalans/lab.js",
+      "aardrijkskunde/waterbalans/model.js"
+    ]
   }
 ]
