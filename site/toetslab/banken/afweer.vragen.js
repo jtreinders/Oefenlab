@@ -6,7 +6,7 @@ const LAB=['../biologie/afweer/index.html',"Oefen dit in Afweer"];
 
 TOETSLAB.add({
  id:'afweer', vak:'biologie', titel:"Afweer", jaren:[4,5,6], niveaus:['vwo'],
- omschrijving:"Barrières, aangeboren en verworven afweer, MHC, antistoffen, immuniteit en vaccinatie, resistentie en allergie.",
+ omschrijving:"Barrières, aangeboren en verworven afweer, MHC, antistoffen, immuniteit en vaccinatie, resistentie, allergie, auto-immuunziekten en immunotherapie.",
  leerdoelen:[
   {id:'barriere',t:"Je kunt uitleggen hoe mens en plant ziekteverwekkers en vraat tegenhouden.",lab:LAB},
   {id:'aangeboren',t:"Je kunt de werking van fagocyten, complement en NK-cellen beschrijven.",lab:LAB},
@@ -14,6 +14,7 @@ TOETSLAB.add({
   {id:'verworven',t:"Je kunt de samenwerking van T-cellen, B-cellen en plasmacellen uitleggen.",lab:LAB},
   {id:'immuun',t:"Je kunt de vormen van immuniteit en de werking van vaccinatie uitleggen.",lab:LAB},
   {id:'resistent',t:"Je kunt antibioticaresistentie en het ontstaan van een allergie uitleggen.",lab:LAB},
+  {id:'ontspoord',t:"Je kunt uitleggen hoe een auto-immuunziekte ontstaat en hoe immunotherapie bij kanker werkt.",lab:LAB},
  ],
  vragen:[
  {id:'af01',rtti:'R',ld:'barriere',type:'koppel',q:"Koppel de barrière aan de werking.",paren:[["hoornlaag", "dode cellen houden indringers tegen"], ["trilharen", "vegen slijm naar de keel"], ["maagzuur", "doodt bacteriën in voedsel"], ["lysozym", "breekt celwanden van bacteriën af"]],p:4,ftag:'verwisseling',uitleg:"Samen vormen ze de eerste linie."},
@@ -40,6 +41,10 @@ TOETSLAB.add({
  {id:'af22',rtti:'T1',ld:'resistent',type:'volgorde',q:"Zet het ontstaan van een allergische reactie in volgorde.",items:["Eerste contact met het allergeen.", "Plasmacellen maken IgE.", "IgE hecht aan mestcellen.", "Tweede contact met het allergeen.", "Mestcellen geven histamine af."],ftag:'redenering',uitleg:"De klachten komen pas na het tweede contact."},
  {id:'af23',rtti:'T2',ld:'resistent',type:'mc',q:"In een ziekenhuis wordt een antibioticum een jaar lang niet gebruikt. Daarna zijn er minder resistente bacteriën. Welke verklaring past?",opts:["Zonder het middel hebben resistente bacteriën geen voordeel, soms zelfs een nadeel.", "De resistente bacteriën zijn hun eigen middel gaan maken.", "De bacteriën zijn vergeten hoe ze resistent moeten zijn.", "De patiënten hebben antistoffen tegen het middel gemaakt."],a:0,ftag:'redenering',uitleg:"Selectie werkt alleen als het verschil ertoe doet."},
  {id:'af24',rtti:'I',ld:'resistent',type:'open',q:"Een arts geeft bij een ernstige infectie twee antibiotica tegelijk, die elk anders werken. Leg uit waarom de kans op resistentie dan kleiner is.",model:"Een bacterie moet dan tegelijk resistent zijn voor twee middelen. De kans dat beide mutaties toevallig in één bacterie voorkomen is veel kleiner dan de kans op één. Een bacterie die tegen één middel kan, wordt door het andere gedood.",punten:[["De kans op twee mutaties in één bacterie is veel kleiner.", 1], ["Een bacterie die tegen één middel resistent is, gaat dood door het andere.", 1]],p:2,uitleg:"Kansen op onafhankelijke mutaties vermenigvuldig je."},
+ {id:'af25',rtti:'R',ld:'ontspoord',type:'koppel',q:"Koppel de auto-immuunziekte aan wat de afweer aanvalt.",paren:[["diabetes type 1", "bètacellen in de alvleesklier"], ["multiple sclerose", "myeline om zenuwcellen"], ["ziekte van Hashimoto", "schildklier"], ["reumatoïde artritis", "weefsel in gewrichten"]],p:4,ftag:'verwisseling',uitleg:"Welk orgaan wordt geraakt, hangt af van het eigen eiwit dat de afweer herkent."},
+ {id:'af26',rtti:'T1',ld:'ontspoord',type:'mc',q:"Wat gebeurt er in de thymus meestal met een T-cel die sterk op eigen eiwit past?",opts:["Hij gaat dood door apoptose.", "Hij gaat als eerste naar het bloed.", "Hij verandert in een plasmacel.", "Hij krijgt een nieuwe receptor van een andere cel."],a:0,ftag:'redenering',uitleg:"Zo verdwijnen cellen die je eigen lichaam zouden aanvallen."},
+ {id:'af27',rtti:'T2',ld:'ontspoord',type:'mc',q:"Een kankercel maakt geen MHC-I meer. Welk gevolg heeft dat voor een behandeling die de rem van cytotoxische T-cellen haalt?",opts:["De behandeling werkt slechter, want de T-cel herkent de kankercel niet meer.", "De behandeling werkt beter, want de T-cel komt er makkelijker bij.", "Er verandert niets, want T-cellen herkennen DNA.", "De kankercel wordt nu door antistoffen op de rem gedood."],a:0,ftag:'redenering',uitleg:"Een T-cel ziet afwijkend eiwit alleen als het op MHC-I zit. Een NK-cel kan zo'n cel soms wel aanvallen."},
+ {id:'af28',rtti:'I',ld:'ontspoord',type:'open',q:"Leg uit dat het herkennen van antigenen bij een orgaantransplantatie een nadeel is en bij immunotherapie tegen kanker een voordeel.",model:"Bij een transplantatie herkennen T-cellen het vreemde MHC-I van het donororgaan en vallen het aan: afstoting. Kankercellen hebben door mutaties afwijkende eiwitten. Bij immunotherapie herkennen T-cellen die eiwitten en doden de kankercellen. Dat is juist de bedoeling.",punten:[["Bij transplantatie leidt herkenning van vreemd MHC-I tot afstoting.", 1], ["Bij immunotherapie leidt herkenning van afwijkende eiwitten tot het doden van kankercellen.", 1]],p:2,uitleg:"Dezelfde reactie, maar een ander doelwit."},
  ]
 });
 })();
