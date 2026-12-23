@@ -84,20 +84,24 @@ export function freesmachine(p,s,t,v) {
 export function boormachine(p,s,t,v) {
   const x = 340, y = 194;
   const breedte = 6+s.gat*1.1;
-  const top = (s.taak===0?181:194)+s.diepte*(s.taak===1?1.5:2.9)-13;
+  const boort = s.taak===0;
+  const top = 194+s.diepte*(s.taak===1?1.5:boort?3:2.9)-13;
   const oud = s.taak===0?0:74;
-  const gat = s.taak===0?s.diepte*3:oud;
+  // Bij boren heeft het gat precies de vorm van de boorpunt: even breed en met een kegel onderin.
+  const straal = breedte*.75, punt = top+13, wand = Math.max(y,top), rand = straal*Math.min(1,(punt-y)/13);
+  const profiel = boort ? (punt>y ? `H${x-rand} V${wand} L${x} ${punt} L${x+rand} ${wand} V${y}` : '') :
+    `H${x-breedte} v${oud} h${2*breedte} v-${oud}`;
   const tap = p.gereedschap==='Machinetap';
   return werkvloer()+bed(110,279,438)+
     shaft(465,186,32,175)+r(454,83,63,183,'url(#matrijs)')+lijn('M466 88V262','#c4d6e0',4)+
     r(270,63,238,53,frame,10)+r(306,109,67,37,staal)+
-    pad(`M195 ${y} H${x-(gat?breedte:0)} v${gat} h${2*(gat?breedte:0)} v-${gat} H440 v76 H195Z`,'url(#snede)') +
+    pad(`M195 ${y} ${profiel} H440 v76 H195Z`,'url(#snede)') +
     (s.taak===1 ? pad(`M${x-breedte-s.diepte*3} ${y} H${x+breedte+s.diepte*3} l-${s.diepte*3} ${s.diepte*3} h-${2*breedte}Z`,'#eff5f9') : '') +
     (s.taak===3 ? repeat(Math.floor(s.diepte/1.5),i=>lijn(`M${x-breedte} ${y+5*i} l-5 2.5 5 2.5 M${x+breedte} ${y+5*i} l5 2.5 -5 2.5`,'#455e73')) : '') +
-    r(x-breedte*.55,138,breedte*1.1,Math.max(2,top-138),'url(#staal)')+
+    r(x-breedte*(boort?.75:.55),138,breedte*(boort?1.5:1.1),Math.max(2,top-138),'url(#staal)')+
     pad(p.gereedschap==='Verzinkboor'?`M${x-breedte*1.6} ${top} h${breedte*3.2} l-${breedte} 15 h-${breedte*1.2}Z`:
       `M${x-breedte*.75} ${top-12} h${breedte*1.5} v12 l-${breedte*.75} 13 -${breedte*.75} -13Z`,staal)+
-    repeat(Math.max(0,Math.floor((top-144)/7)),i=>lijn(`M${x-breedte*.52} ${144+i*7} l${breedte} ${tap?-2:-5}`,tap?'#33495d':'#506a7e',tap?2:3))+
+    repeat(Math.max(0,Math.floor((top-144)/7)),i=>lijn(`M${x-breedte*(boort?.72:.52)} ${144+i*7} l${breedte*(boort?1.44:1)} ${tap?-2:-5}`,tap?'#33495d':'#506a7e',tap?2:3))+
     (s.goed&&s.voortgang>0&&s.voortgang<1&&v.flow?spanen(x,y,t):'')+
     stroom(v,`M${x+38} 137 v35`,t)+
     metLabels([[p.gereedschap,158,121,x,151],['Plaat in doorsnede',96,222,215,230],['Snijkant',437,173,x,top+9],[tap?'Schroefgang':'Spaangroef',521,227,x,top-20]]);

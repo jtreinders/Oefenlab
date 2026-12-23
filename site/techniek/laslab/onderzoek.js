@@ -214,10 +214,11 @@ function radiografie(p,s,t,v) {
     (d?c(320,162,15,'#f1f5fb'):ins?pad('M308 150l23 3 2 17 -19 6 -9 -12Z','#3c4254'):'')+
     (v.flow&&s.klok>.4?repeat(15,i=>{
       const eind=105+i*31, waarde=s.velden[Math.min(36,Math.round((eind-105)/12))];
-      const y=70+120*begrens((s.klok-.4)*2);
-      const midden=320+(eind-320)*(y-56)/(263-56);
-      return lijn(`M320 56L${midden} ${y}`,'#a98037',1.2)+
-        (y>=194?lijn(`M${320+(eind-320)*(194-56)/207} 194L${eind} 263`,`rgba(151,104,34,${Math.min(1,waarde*2.2)})`,1.5):'');
+      const y=70+193*begrens((s.klok-.4)*2);
+      const plek=hoogte=>`${320+(eind-320)*(hoogte-56)/(263-56)} ${hoogte}`;
+      // Tot het werkstuk vol, daarna zo sterk als het staal op die plek doorlaat.
+      return lijn(`M320 56L${plek(Math.min(y,130))}`,'#a98037',1.2)+
+        (y>130?lijn(`M${plek(130)}L${plek(y)}`,`rgba(151,104,34,${Math.min(1,waarde*2.2)})`,1.5):'');
     }):'')+
     detector+r(292,31,56,25,'url(#gietwerk)',6)+
     metLabels([['Bron',407,38,343,44],['Werkstuk',83,112,106,138],

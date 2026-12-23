@@ -92,16 +92,21 @@ function screw(p,r,t) {
   const twist = (r.rotation||0)*t*2.7;
   const direction = r.thrust<0?-1:1;
   const schaal = krachtenschaal([r.thrust],142);
+  // Het schip ligt rechts: de boeg wijst naar rechts, de schroef zit achteraan en het roer staat achter de schroef.
+  const wand = 298+radius*1.02+10, roer = 298-radius-54;
   return frame('sub')+
     (Math.abs(r.thrust)>.01?repeat(7,i=>{
       const y=78+33*i;
-      return stream(direction>0?`M22 ${y}Q220 ${y} 292 ${181+(y-181)*.72}T606 ${181+(y-181)*.48}`:
-        `M608 ${y}Q412 ${y} 292 ${181+(y-181)*.72}T23 ${181+(y-181)*.48}`,t*direction,'#177c9e');
+      return stream(direction>0?`M608 ${y}Q412 ${y} 292 ${181+(y-181)*.72}T23 ${181+(y-181)*.48}`:
+        `M22 ${y}Q220 ${y} 292 ${181+(y-181)*.72}T606 ${181+(y-181)*.48}`,t,'#177c9e');
     }):'')+
+    `<path d="M640 34H${wand-16}Q${wand+14} 84 ${wand+34} 142L${wand+4} 154V208L${wand+34} 220Q${wand+44} 262 ${wand+92} 292H640Z" fill="url(#shell)" stroke="#152e41" stroke-width="2.4"/>`+
+    `<path d="M${roer} 78h40l-5 206h-30Z" fill="url(#staal)" stroke="#314c64" stroke-width="2"/><path d="M${roer+31} 78v206" stroke="#536a7c"/>`+
     shaft(290,180,254,26)+`<ellipse cx="516" cy="180" rx="25" ry="44" fill="url(#gietwerk)" stroke="#314c64" stroke-width="2"/>`+
     rotorDisk(298,180,radius,twist,r.pitch,4,.9)+
-    (Math.abs(r.thrust)>.01?schaal.pijl(411,294,direction>0?Math.PI:0,r.thrust,'#9a3412')+schaal.lijntje(572,50):'')+
-    label(362,320,'Stuwkracht','middle')+label(474,147,'As')+label(87,66,'Waterstroming');
+    (Math.abs(r.thrust)>.01?schaal.pijl(298,180,direction>0?0:Math.PI,r.thrust,'#9a3412',4)+schaal.lijntje(572,50):'')+
+    label(298,334,'Stuwkracht op de as','middle')+label(roer+17,304,'Roer','middle')+label(30,40,'Waterstroming')+
+    `${label(610,276,'Achterschip','end').replace('<text','<text style="fill:#fff;stroke:none"')}${label(516,130,'As','middle').replace('<text','<text style="fill:#fff;stroke:none"')}`;
 }
 function cavitation(p,r,t) {
   const cav=r.index;
@@ -138,12 +143,13 @@ function maneuver(p,r,t) {
     ${repeat(5,i=>`<path d="M70 ${83+i*32}h-18m511 0h18" stroke="#55869b"/>`)}`+
     group(`translate(320 181) rotate(${r.heading*180/Math.PI}) scale(.83)`,
       (r.speed>.1?repeat(4,i=>stream(`M-96 ${(i-1.5)*5}Q-144 ${(i-1.5)*13} -235 ${(i-1.5)*34}`,t,'#e8ffff')):'')+
-      topShip(t,p)+schaal.pijl(-78,0,Math.sign(dwars)*Math.PI/2,dwars,'#9a3412'))+schaal.lijntje(572,50,.83)+
+      topShip(t,p)+schaal.pijl(-78,0,-Math.sign(dwars)*Math.PI/2,dwars,'#9a3412'))+schaal.lijntje(572,50,.83)+
     label(35,42,'Bovenaanzicht')+label(36,326,r.brake?'Stopproef loopt':'Vaarspoor · recente posities')+label(597,326,'N ↑','end');
 }
 function drive(p,r,t) {
   const diesel=p.type!=='Elektrisch', direct=p.type==='Tweetaktdiesel direct', elec=p.type.includes('elektrisch')||p.type==='Elektrisch'||p.type==='Hybride';
-  const crank=t*r.rpm*(p.load>0?2.3:0);
+  // De diesel draait bij belasting 0 stationair door. Zonder diesel staat alles dan stil.
+  const crank=t*r.rpm*(p.load>0||diesel?2.3:0), as=p.load>0||!elec?crank/2:0;
   return frame()+`<path d="M39 92L90 67H557L595 102V267L554 288H83L39 258Z" fill="url(#white-metal)" stroke="#6f8290" stroke-width="2"/>
     <path d="M53 236H583V267H53Z" fill="url(#snede)"/>
     <path d="M70 97H568M70 225H572" stroke="#8da7b7"/>`+
@@ -168,7 +174,7 @@ function drive(p,r,t) {
       ${r.battery>0?stream('M491 101H464V116',t,'#166a68',2.3):''}`:''):
       direct?label(368,184,'Directe schroefas','middle'):
       gear(326,208,28,18,-crank)+gear(379,198,34,21,crank*.8)+label(349,148,'Reductiekast','middle'))+
-    rotorDisk(536,209,59,crank/2,24,4,.77)+label(480,327,'Schroefvermogen','middle')+
+    rotorDisk(536,209,59,as,24,4,.77)+label(480,327,'Schroefvermogen','middle')+
     arrow(124,305,550,305,'#97602d',2.4)+label(85,310,'Bron','end');
 }
 function resistance(p,r,t) {
