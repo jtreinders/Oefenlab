@@ -56,7 +56,7 @@ test('labs met een klein beeld hebben de klassen en het gedeelde script', () => 
     assert.equal(h.match(/class="chipbtn pauzeknop"/g)?.length, 1, pad);
     assert.match(h, /gedeeld\/lab\.css/, pad);
   }
-  for (const pad of [...KLEIN, 'natuurkunde/waterlab/index.html']) assert.match(lees(pad), /<script src="(\.\.\/)+gedeeld\/vraag-in-beeld\.js"><\/script>/, pad);
+  for (const pad of [...KLEIN, ...['waterlab', 'energielab', 'warmtelab', 'drijvenlab', 'lenzenlab'].map(l => `natuurkunde/${l}/index.html`)]) assert.match(lees(pad), /<script src="(\.\.\/)+gedeeld\/vraag-in-beeld\.js"><\/script>/, pad);
 });
 
 test('vraagInBeeld schuift alleen als het beeld de vraag bedekt', () => {
