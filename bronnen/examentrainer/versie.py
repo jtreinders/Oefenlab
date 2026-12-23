@@ -11,11 +11,12 @@ import hashlib, os, re, sys
 
 MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'examentrainer')
 # volgorde: eerst de bestanden die naar andere verwijzen pas na die andere
+VORMEN = sorted('vormen/' + f for f in os.listdir(os.path.join(MAP, 'vormen')) if f.endswith('.json'))
 VERWIJZINGEN = [
     ('trainer.js', ['lib/katex/katex.min.js']),
     ('word.js', ['lib/docx.iife.js', 'lib/katex/katex.min.js']),
     ('index.html', ['examentrainer.css', 'lib/katex/katex.min.css', 'kern.js', 'word.js', 'trainer.js']),
-    ('digitaal.js', ['lib/katex/katex.min.js', 'vormen/nask1-kb.json', 'facet/nask1-kb.json']),
+    ('digitaal.js', ['lib/katex/katex.min.js', *VORMEN, 'facet/nask1-kb.json']),
     ('digitaal.html', ['examentrainer.css', 'digitaal.css', 'lib/katex/katex.min.css', 'kern.js', 'digitaal-vormen.js', 'digitaal-slot.js', 'digitaal-facet.js', 'digitaal-teken.js', 'digitaal.js']),
 ]
 
