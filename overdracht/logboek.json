@@ -11060,5 +11060,24 @@
       "natuurkunde/nask-startlab/kern.js",
       "natuurkunde/nask-startlab/beeld.js"
     ]
+  },
+  {
+    "id": "deeltjeslab-kernbeeld",
+    "publicatiedatum": null,
+    "titel": "Atomen en ionen: van stof naar kern",
+    "omschrijving": "Zoom in Vrij proberen in van een stof naar één atoom en de kern. Kies een element en vergelijk hoeveel protonen, neutronen en elektronen het heeft.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/deeltjeslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2039
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html"
+    ]
   }
 ]
