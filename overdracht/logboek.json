@@ -11239,5 +11239,26 @@
       "scheikunde/amfolyten/beeld.js",
       "scheikunde/amfolyten/uitleg.js"
     ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-3d",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal in 3D",
+    "omschrijving": "Ook in de 3D-weergave van Hefbomen en katrollen en Krachten tekenen zie je nu aan een lijntje hoeveel newton een pijl voorstelt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten in 3D",
+    "url": "natuurkunde/hefbomen-katrollen.html",
+    "type": "verbeterd",
+    "prs": [
+      2051
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/ruimte-hefbomen.js",
+      "gedeeld/ruimte-krachten.js",
+      "natuurkunde/hefbomen-katrollen.html"
+    ]
   }
 ]

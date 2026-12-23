@@ -4,7 +4,9 @@ export function forceModel(api,descriptor=false){
  const task=api?.S.taak,scene=task?.scene||'';
  const boat=scene.includes('f-water'),incline=scene.includes('polygon class="f-grond');
  if(!boat&&!incline)return null;
- if(descriptor)return {key:scene+(boat?JSON.stringify(api.boat()):''),build:()=>forceModel(api)};
+ // Zelfde lijntje van 1 cm als in 2D. Kiest de leerling zelf de schaal, dan is het lijntje daar verborgen en hier ook.
+ const schaal=document.querySelector('#krachtenschaal'),schaalTekst=schaal&&!schaal.hasAttribute('hidden')?document.querySelector('#schaaltekst').textContent:'';
+ if(descriptor)return {key:scene+schaalTekst+(boat?JSON.stringify(api.boat()):''),build:()=>forceModel(api)};
  const m=new Model(),map=(x,y,z=0)=>[(x-600)/50,(340-y)/50,z];
  if(boat){
   // Gesloten romp: verschillende doorsneden geven volume, een kiel en een dek.
@@ -32,6 +34,11 @@ export function forceModel(api,descriptor=false){
   const block=m.box([2.08,1.28,1.8],'#d1b48d',map(x,y));block.rotation.z=angle;block.name='blok';
   m.box([9,.12,4],'#d8cbb6',[.4,-2.88,0]);m.label(Math.round(angle*180/Math.PI)+'°',[-2.1,-2.4,1.3],.3);
   m.g.userData={kind:'helling',angle:angle*180/Math.PI};
+ }
+ if(schaalTekst){
+  const x=-4,y=boat?2.9:2.4,cm=32/50,vrij={depthTest:false,depthWrite:false};
+  for(const [a,b] of [[[x,y,0],[x+cm,y,0]],[[x,y-.12,0],[x,y+.12,0]],[[x+cm,y-.12,0],[x+cm,y+.12,0]]]){const staaf=m.rod(a,b,.03,'#16233b',vrij);staaf.renderOrder=30;staaf.name='krachtenschaal';}
+  m.label(schaalTekst,[x+cm+1.3,y,0],.3);
  }
  // Alleen de eigen getekende pijl tonen: geen voortijdig antwoord in oefenmodus.
  let arrow=null,old='';const sync=()=>{const p=api.P,key=JSON.stringify(p);if(key===old)return;old=key;if(arrow){m.g.remove(arrow);arrow.traverse(o=>{o.geometry?.dispose();});}
