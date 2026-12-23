@@ -1,4 +1,4 @@
-import { chamberArea, dike, polderFlows, treatment, treatmentSteps } from './model.js';
+import { chamberArea, dike, polderFlows, polderLand, polderTool, polderTypes, treatment, treatmentSteps } from './model.js';
 
 const ink = '#263d4c', water = '#a4d5e5', blue = '#216884', sky = '#eef5f7', steel = '#496477', sand = '#dbbd8c', clay = '#b0906e', grass = '#668657', sludge = '#7f583e';
 const rect = (x,y,w,h,fill,stroke='none',radius=0) => `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" stroke="${stroke}" rx="${radius}"/>`;
@@ -215,4 +215,28 @@ export function overviewView(p, sim, fmt) {
     height: 300,
     caption: focus ? `${delen[focus][0]}: ${delen[focus][1]}` : 'Doorsnede van zee, duinen, polder, gemaal, boezem, dijk en rivier. De stippellijn is NAP.',
     metrics:[['Zee (gemiddeld)','ongeveer 0 m NAP'],['Duintop','ongeveer +12 m NAP'],['Polder','ongeveer −5 m NAP'],['Rivier bij hoog water','ongeveer +3 m NAP']] };
+}
+
+/* Soorten polders: doorsnede door de tijd. */
+const windmill = (x, y, turn) => `<g transform="translate(${x} ${y})">${path('M-13 0L-8 -40H8L13 0Z','#8a5b3f',ink)}${path('M-10 -40Q0 -56 10 -40Z','#5b4033',ink)}<g transform="translate(0 -43) rotate(${turn})">${[0,90,180,270].map(a=>`<g transform="rotate(${a})">${path('M0 0V-33','none',ink,2.5)}${rect(1,-32,7,22,'#f4ead2',ink)}</g>`).join('')}</g></g>`;
+const sail = (x, y) => `<g transform="translate(${x} ${y})">${path('M-34 -9H34L25 9H-25Z','#7a5138',ink)}${path('M-2 -9V-62','none',ink,3)}${path('M2 -58V-14H30Z','#fff8e6',ink)}${path('M-6 -52V-14H-26Z','#fff8e6',ink)}</g>`;
+const house = (x, y) => `<g transform="translate(${x} ${y})">${rect(-19,-23,38,23,'#d9a583',ink)}${path('M-24 -23L0 -43 24 -23Z','#a45a39',ink)}${rect(-5,-15,10,15,'#6c8794',ink)}</g>`;
+const cow = (x, y) => `<g transform="translate(${x} ${y})">${path('M-10 0v-8 M9 0v-8','none',ink,2.5)}<ellipse cy="-11" rx="13" ry="6.500" fill="#fff" stroke="${ink}" stroke-width="1.500"/><circle cx="15" cy="-14" r="4.500" fill="${ink}"/><path d="M-6 -15L1 -9 5 -15Z" fill="${ink}"/></g>`;
+export function polderTypesView(p, sim, fmt) {
+  const { land, sea, rate, lake } = polderLand(p, sim.year), y = h => 150 - h * 22, g = y(land), s = y(sea), tool = polderTool(p, sim.year);
+  const peat = p.soort === 'veen', ditch = Math.max(g + (peat && p.peil === 'hoog' && sim.year > 2025 ? 5 : 11), s > g + 20 ? g + 9 : 0), top = Math.min(y(1.9), s - 34), bottom = 262, sandTop = peat ? y(-2.7) : p.soort === 'droog' ? y(-4) : y(-1.6);
+  const buiten = { veen: 'rivier', droog: 'ringvaart', klei: 'zee' }[p.soort], dike = sim.year >= (peat ? 1100 : 1300);
+  const pump = lake ? '' : /gemaal/.test(tool) ? `${rect(214,g-34,40,34,'#f1dfb8',ink,2)}${path(`M209 ${g-33}L234 ${g-50} 259 ${g-33}Z`,'#a45a39',ink)}${path(`M250 ${g+7}H200V${s-12}H128`,'none','#415c69',6)}` : tool === 'windmolen' ? windmill(232,g,sim.year*9) : dike ? rect(150,Math.max(s-4,g+2),62,9,'#6c5a48',ink) : '';
+  return { svg: frame(polderTypes[p.soort].naam)+`<g clip-path="url(#bak)">${rect(14,46,572,220,'#e8f2f4')}
+    ${rect(14,Math.max(sandTop,g+3),572,bottom,'url(#zand)')}
+    ${peat ? rect(200,g,386,Math.max(4,sandTop-g),'#5a3d28') : rect(205,g,381,Math.max(6,sandTop-g),clay)}
+    ${path(`M14 ${y(-3.6)}H96L150 ${dike ? top : Math.min(g,s-6)}H${dike ? 188 : 212}L214 ${g}V${bottom}H14Z`, peat ? '#6b4b33' : clay, ink)}
+    <path d="M14 ${s}H${96+54*Math.min(1,(y(-3.6)-s)/(y(-3.6)-(dike?top:Math.min(g,s-6))))}L96 ${y(-3.6)}H14Z" fill="${water}" stroke="${blue}" stroke-width="2"/>
+    ${lake ? `${rect(200,s,386,g-s,water,blue)}` : `${path(`M214 ${g}H586`,'none',grass,6)}${[292,388,484].map(x=>`${rect(x,g-4,18,24,'#e8f2f4')}${rect(x,ditch,18,g+20-ditch,water)}${path(`M${x} ${g-3}V${g+20}H${x+18}V${g-3}`,'none',ink,1.6)}`).join('')}${pump}`}
+    ${lake ? sail(390,s) : cow(340,g-2)+cow(445,g-2)+house(540,g-2)}
+    ${path(`M14 ${y(0)}H586`,'none','#3b4c58',1.6,'stroke-dasharray="7 5"')}${text(580,y(0)-5,'NAP',14,'end')}
+    ${text(22,p.soort==='droog'?s+22:Math.max(66,s-9),buiten,16)}${text(345,bottom-7,'zand',15,'middle')}${peat && sandTop-g > 26 ? text(445,g+(sandTop-g)/2+12,'veen',16,'middle','#fff') : ''}</g>${text(18,291,`Jaar ${Math.round(sim.year)}`,20)}${text(583,291,'Hoogte uitvergroot',15,'end')}`,
+    height: 300,
+    caption: lake ? 'Hier ligt nog een meer. Boeren kunnen er niets verbouwen. Laat de tijd lopen.' : peat ? (sim.year < 1100 ? 'Het natte veen ligt hoger dan het water eromheen. Boeren graven sloten om het droger te maken.' : land > sea ? 'Het veen wordt droger en zakt. Het water kan steeds moeilijker vanzelf weg.' : 'Het land ligt nu lager dan het water buiten. Zonder pompen loopt de polder vol.') : p.soort === 'droog' ? 'Het meer is leeggepompt. De bodem van het meer is nu land. Een dijk en een ringvaart liggen eromheen.' : 'De zee bracht hier klei. Mensen legden een dijk om het hoge deel. '+(tool === 'sluisje' ? 'Bij eb loopt het water vanzelf weg.' : 'Nu helpt een gemaal het water weg.'),
+    metrics:[['Hoogte van het land',fmt(land,1)+' m NAP'],['Water buiten',fmt(sea,1)+' m NAP'],['Daling nu',rate ? 'ongeveer '+rate+' mm per jaar' : 'bijna niets'],['Water weg met',tool]] };
 }

@@ -130,3 +130,26 @@ export function treatment(p) {
   return { inlet, bio, hours, fractions, effluent: inlet * fractions.at(-1),
     concentration: p.concentration * fractions.at(-1) };
 }
+
+// Soorten polders: hoogte van het land door de tijd, in meter ten opzichte van NAP. Afgeronde lesmodellen.
+export const polderTypes = {
+  veen: { start: 1000, naam: 'Veenpolder' }, droog: { start: 1600, naam: 'Droogmakerij' }, klei: { start: 1300, naam: 'Zeekleipolder' },
+};
+export function polderLand({ soort, peil }, year) {
+  const past = Math.min(year, 2025), later = Math.max(0, year - 2025);
+  // Zee: ongeveer 0 tot 1900, daarna 2 mm per jaar; na 2025 gekozen op 6 mm per jaar.
+  const sea = .002 * Math.max(0, past - 1900) + .006 * later;
+  if (soort === 'veen') {
+    // Voor de ontginning lag het veen 2 tot 3 m boven NAP. Nu daalt het gemiddeld 8 mm per jaar; bij een hoog peil de helft.
+    const land = 2.3 - .0031 * Math.min(past - 1000, 900) - .008 * Math.max(0, past - 1900) - (peil === 'hoog' ? .004 : .008) * later;
+    return { land, sea, rate: year < 1900 ? 3 : year < 2025 || peil === 'laag' ? 8 : 4 };
+  }
+  // Het water in de ringvaart wordt op peil gehouden, een paar decimeter onder NAP.
+  if (soort === 'droog') return { land: -3.4 - .25 * Math.min(1, Math.max(0, (past - 1612) / 150)), sea: -.5, rate: year >= 1612 && year < 1762 ? 2 : 0, lake: year < 1612 };
+  return { land: 1 - .7 * Math.min(1, (past - 1300) / 400), sea, rate: year < 1700 ? 2 : 0 };
+}
+export function polderTool(p, year) { // waarmee gaat het water weg?
+  if (polderLand(p, year).lake) return 'nog niets';
+  if (year < (p.soort === 'veen' ? 1450 : p.soort === 'klei' ? 1900 : 0)) return 'sluisje';
+  return year < 1880 ? 'windmolen' : 'gemaal';
+}

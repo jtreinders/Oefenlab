@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chamberArea, newLock, lockAction, lockAt, dike, pipeGrowth, polderArea, polderFlows, polderAt, newPolder, treatment } from '../../../site/aardrijkskunde/waterbouwlab/model.mjs';
+import { chamberArea, newLock, lockAction, lockAt, dike, pipeGrowth, polderArea, polderFlows, polderAt, newPolder, treatment, polderLand } from '../../../site/aardrijkskunde/waterbouwlab/model.mjs';
 import { modules, levels } from '../../../site/aardrijkskunde/waterbouwlab/inhoud.mjs';
 
 const close = (actual,expected) => assert.ok(Math.abs(actual-expected)<1e-7, `${actual} ≠ ${expected}`);
@@ -126,7 +126,7 @@ test('rooster haalt weinig organische stof weg, voorbezinking ongeveer een derde
 
 test('rekenvragen: vultijd en vracht', () => {
   for (let i = 0; i < 20; i++) {
-    const pool = levels.at(-1).vragen();
+    const pool = levels.find(l => l.title.includes('Rekenen')).vragen();
     const vul = pool.find(q => q.id === 'r-vul');
     const [, h, q] = vul.v.match(/vult (\d+) m bij met (\d+) m/).map(Number);
     close(chamberArea * h / q, vul.antwoord);
@@ -134,4 +134,11 @@ test('rekenvragen: vultijd en vracht', () => {
     const [, c, d] = vr.v.match(/(\d+) mg\/L .* bij (\d+) m/).map(Number);
     close(treatment({ flow:d, concentration:c, air:1 }).inlet, vr.antwoord);
   }
+});
+
+test('soorten polders: veen daalt door, hoog peil remt, droogmakerij ligt het diepst', () => {
+  const nu = soort => polderLand({ soort, peil: 'laag' }, 2025).land;
+  assert.ok(nu('droog') < nu('veen') && nu('veen') < nu('klei'));
+  assert.ok(polderLand({ soort: 'veen', peil: 'hoog' }, 2100).land > polderLand({ soort: 'veen', peil: 'laag' }, 2100).land);
+  close(polderLand({ soort: 'veen', peil: 'laag' }, 2000).land - polderLand({ soort: 'veen', peil: 'laag' }, 2010).land, .08);
 });
