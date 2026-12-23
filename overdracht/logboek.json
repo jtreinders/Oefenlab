@@ -11655,6 +11655,34 @@
     "publicatiebewijs": null
   },
   {
+    "id": "techniek-beeldfouten-mobiliteit-20261224",
+    "publicatiedatum": null,
+    "titel": "Kloppende beelden in tien technieklabs",
+    "omschrijving": "Onder meer de fietsketting, de scheepsschroef, de spoorwissel, de boor en de lasstroom bewegen nu zoals in het echt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2168
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/beeld.js",
+      "techniek/elektrische-voertuigenlab/beeld.js",
+      "techniek/fabricagelab/beeld.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/laslab/index.html",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/productielab/beeld.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/verspaningslab/beeld.js"
+    ]
+  },
+  {
     "id": "natuurkunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",
@@ -11757,35 +11785,25 @@
     ]
   },
   {
-    "id": "techniek-beeldfouten-mobiliteit-20261224",
+    "id": "haarvaten",
     "publicatiedatum": null,
-    "titel": "Kloppende beelden in tien technieklabs",
-    "omschrijving": "Onder meer de fietsketting, de scheepsschroef, de spoorwissel, de boor en de lasstroom bewegen nu zoals in het echt.",
-    "vak": "techniek",
-    "lab": null,
-    "onderdeel": "Technieklabs",
+    "titel": "Nieuw lab: Haarvaten, lymfe en stolling",
+    "omschrijving": "Zie hoe bloedplaatjes en fibrine een wond dichten en wat er misgaat bij hemofilie. Verander de bloeddruk in een haarvat, ontdek waardoor oedeem ontstaat en volg de lymfe door een lymfeknoop.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
     "url": null,
-    "type": "opgelost",
+    "type": "nieuw",
     "prs": [
-      2168
+      2167
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/bouwtechnieklab/beeld.js",
-      "techniek/elektrische-voertuigenlab/beeld.js",
-      "techniek/elektrische-voertuigenlab/index.html",
-      "techniek/fabricagelab/beeld.js",
-      "techniek/fietstechnieklab/beelden.js",
-      "techniek/fietstechnieklab/tekenen.js",
-      "techniek/laslab/index.html",
-      "techniek/laslab/onderzoek.js",
-      "techniek/luchtvaarttechnieklab/beeld.js",
-      "techniek/productielab/beeld.js",
-      "techniek/productielab/model.js",
-      "techniek/scheepvaarttechnieklab/beeld.js",
-      "techniek/spoorwegtechnieklab/beelden.js",
-      "techniek/verspaningslab/beeld.js"
+      "biologie/haarvaten/index.html",
+      "biologie/haarvaten/lab.js",
+      "biologie/haarvaten/vragen.js",
+      "biologie/haarvaten/inhoud.js"
     ]
   }
 ]
