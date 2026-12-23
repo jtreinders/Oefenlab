@@ -11566,5 +11566,26 @@
       "aardrijkskunde/energietransitie/spelen.js",
       "aardrijkskunde/energietransitie/koolstof.js"
     ]
+  },
+  {
+    "id": "gasmarkt",
+    "publicatiedatum": null,
+    "titel": "Energietransitie: de wereldmarkt van gas (vwo)",
+    "omschrijving": "Vooral voor vwo: volg de gasprijs van 2019 tot 2026 op een wereldkaart en voorspel wat er gebeurt als een leverancier wegvalt. Zoek daarna zelf een oplossing voor een tekort.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2097
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/gas.js",
+      "aardrijkskunde/energietransitie/gasdata.js"
+    ]
   }
 ]
