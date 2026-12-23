@@ -18,7 +18,7 @@ export function bui({ land = 'akker', mm = 60, nat = false, vasthouden = false, 
   const deel = Math.min(.95, L.snel + (nat ? .2 : 0)) * (vasthouden ? .7 : 1), k = L.k * (vasthouden ? 1.6 : 1);
   const past = RUIMTE.stad * (1 + (ruimte ? .35 : 0) + (dijk ? .6 : 0));
   let snel = 0, beken = 0, bodem = 0, bak = 0, plas = 0, onderweg = 0, plas2 = 0, regen = 0, uit = 0, natStad = 0, natDorp = 0;
-  const uren = [], stad = [], dorp = [];
+  const uren = [], stad = [], dorp = [], bakken = [], plasStad = [], plasDorp = [];
   for (let i = 0; i <= DUUR / DT; i++) {
     const t = i * DT, p = t < BUIDUUR ? mm / 1000 * OPP * DT / BUIDUUR : 0;
     regen += p; snel += p * deel; bodem += p * (1 - deel);
@@ -36,9 +36,9 @@ export function bui({ land = 'akker', mm = 60, nat = false, vasthouden = false, 
     const over2 = Math.max(0, naar + BASIS * SEC - RUIMTE.dorp * SEC); plas2 += over2; natDorp += over2;
     const terug2 = over2 ? 0 : Math.min(leeg(plas2, 12), Math.max(0, RUIMTE.dorp * SEC - naar - BASIS * SEC)); plas2 -= terug2;
     uit += naar - over2 + terug2;
-    uren.push(t); stad.push(q / SEC + BASIS); dorp.push(naar / SEC + BASIS);
+    uren.push(t); stad.push(q / SEC + BASIS); dorp.push(naar / SEC + BASIS); bakken.push(bak); plasStad.push(plas); plasDorp.push(plas2);
   }
   const piek = Math.max(...stad), piekDorp = Math.max(...dorp);
-  return { uren, stad, dorp, piek, piekDorp, uurPiek: uren[stad.indexOf(piek)], past, natStad, natDorp,
+  return { uren, stad, dorp, bak: bakken, plasStad, plasDorp, piek, piekDorp, uurPiek: uren[stad.indexOf(piek)], past, natStad, natDorp,
     balans: { regen, uit, rest: snel + beken + bodem + bak + plas + onderweg + plas2 } };
 }
