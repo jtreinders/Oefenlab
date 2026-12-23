@@ -11102,5 +11102,29 @@
       "img/elektromotorlab.jpg",
       "toetslab/banken/elektromotoren.vragen.js"
     ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal",
+    "omschrijving": "In de natuurkundelabs met krachten staat nu een lijntje met het aantal newton. Zo kun je aan de lengte van een pijl zien hoe groot de kracht is.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten",
+    "url": "natuurkunde/kracht-en-beweging/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2043
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/gravitatielab/index.html",
+      "natuurkunde/bewegingsanalyselab/figuur.js"
+    ]
   }
 ]
