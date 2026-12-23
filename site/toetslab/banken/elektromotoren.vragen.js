@@ -9,7 +9,7 @@ TOETSLAB.add({
  id:'elektromotoren', vak:'techniek', titel:'Elektromotoren', jaren:[3,4], niveaus:['vmbo-gt','havo'],
  omschrijving:'De gelijkstroommotor met commutator, de borstelloze motor en de draaistroommotor: krachten, draairichting, vermogen, rendement en storingen.',
  foutsoorten:{
-  regel:{t:'Je past de rechterhandregel verkeerd toe',tip:'Vingers langs het veld B (van N naar S), duim langs de stroom I. De kracht komt uit je handpalm.'},
+  regel:{t:'Je past de rechterhandregel verkeerd toe',tip:'Vingers langs het veld B (van N naar Z), duim langs de stroom I. De kracht komt uit je handpalm.'},
   tegen:{t:'Je vergeet de tegenspanning',tip:'Een draaiende motor werkt ook als dynamo. Draait hij langzamer, dan is de tegenspanning kleiner en loopt er meer stroom.'},
  },
  leerdoelen:[

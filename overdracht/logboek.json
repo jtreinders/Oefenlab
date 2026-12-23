@@ -11017,6 +11017,29 @@
     ]
   },
   {
+    "id": "officiele-gevarensymbolen",
+    "publicatiedatum": null,
+    "titel": "Gevarensymbolen: de officiële pictogrammen",
+    "omschrijving": "In de oefentoetsen, bij Zuren en basen en in de presentatie Stoffen en mengsels zie je nu de officiële gevarensymbolen, scherp op elk scherm. Bij Veilig werken hangt het echte bord van de nooduitgang.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2044
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/_beelden.js",
+      "scheikunde/zuren-basen/index.html",
+      "presentatielab/dias/stoffen-en-mengsels.dias.js",
+      "natuurkunde/veilig-werken/beeld.js",
+      "natuurkunde/veilig-werken/borden.js"
+    ]
+  },
+  {
     "id": "toetslab-aardrijkskunde-klas2",
     "publicatiedatum": null,
     "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
@@ -11081,26 +11104,26 @@
     ]
   },
   {
-    "id": "officiele-gevarensymbolen",
+    "id": "elektromotoren-nask-route",
     "publicatiedatum": null,
-    "titel": "Gevarensymbolen: de officiële pictogrammen",
-    "omschrijving": "In de oefentoetsen, bij Zuren en basen en in de presentatie Stoffen en mengsels zie je nu de officiële gevarensymbolen, scherp op elk scherm. Bij Veilig werken hangt het echte bord van de nooduitgang.",
-    "vak": "toetslab",
-    "lab": "toetslab/toetslab.html",
+    "titel": "Elektromotoren: korte route voor NaSk",
+    "omschrijving": "Via Natuurkunde open je nu een korte route over de gelijkstroommotor: vrij proberen, zeven stappen uitleg en drie oefenonderdelen. De zuidpool is groen, net als bij Magnetisme.",
+    "vak": "natuurkunde",
+    "lab": "techniek/elektromotorlab/?route=nask",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2044
+      2037
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "toetslab/banken/_beelden.js",
-      "scheikunde/zuren-basen/index.html",
-      "presentatielab/dias/stoffen-en-mengsels.dias.js",
-      "natuurkunde/veilig-werken/beeld.js",
-      "natuurkunde/veilig-werken/borden.js"
+      "techniek/elektromotorlab/index.html",
+      "techniek/elektromotorlab/app.js",
+      "onderdelen.js",
+      "img/elektromotorlab.jpg",
+      "toetslab/banken/elektromotoren.vragen.js"
     ]
   }
 ]
