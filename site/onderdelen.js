@@ -479,6 +479,15 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "materie",
+    titel: "Het warme huis",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zoek met een warmtecamera waar een oud huis lekt en maak het warm met zo min mogelijk geld.", zoektekst: "Isoleer een oud huis met een vast budget: dak, spouwmuur, HR++ glas, vloer en kieren. Sleep het materiaal naar de goede plek, laat het vriezen en kijk hoeveel gas je bespaart. Over warmtetransport, warmteverlies, isolatie, geleiding, U-waarde, terugverdientijd, energiebesparing en duurzaamheid.",
+    plaatje: "img/warm-huis.jpg",
+    bestand: "natuurkunde/warm-huis/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
