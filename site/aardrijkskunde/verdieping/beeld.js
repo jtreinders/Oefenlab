@@ -406,8 +406,8 @@ function gletsjer(ctx, r, input, time) {
   ctx.setLineDash([8, 7]);
   line(ctx, [[25, equilibriumY], [680, equilibriumY]], '#553a6c', 3);
   ctx.setLineDash([]);
-  text(ctx, 'Evenwichtslijn', 31, equilibriumY - 18, { badge: true });
-  text(ctx, r.volume > 0 ? 'IJs stroomt dalafwaarts' : 'IJsvrije dalbodem', 330, 345, { center: true, badge: true });
+  text(ctx, 'Sneeuwgrens', 31, equilibriumY - 18, { badge: true });
+  text(ctx, r.volume > 0 ? 'IJs stroomt naar beneden' : 'Het ijs is weg', 330, 345, { center: true, badge: true });
   text(ctx, 'Morene', 624, 351, { badge: true });
 }
 
@@ -443,7 +443,7 @@ function bodem(ctx, r, input, time) {
   if (r.runoff) arrow(ctx, [[325, 100], [505, 100], [694, 111]], BLUE, 3 + r.runoff / 10, time);
   if (r.infiltrated) arrow(ctx, [[329, 112], [335, 153], [344, 216]], LIGHT, 3 + r.infiltrated / 9, time);
   if (r.drainage) arrow(ctx, [[353, 229], [359, 285], [369, 354]], LIGHT, 3 + r.drainage / 9, time);
-  for (const [i, label] of ['Humushoudende bovengrond', 'Ondergrond', 'Verweerd materiaal', 'Moedergesteente'].entries()) {
+  for (const [i, label] of ['Bovengrond met humus', 'Ondergrond', 'Verweerd materiaal', 'Hard gesteente'].entries()) {
     text(ctx, label, 36, zones[i] + 37, { badge: true });
   }
 }
@@ -474,9 +474,11 @@ function handel(ctx, r, input, time) {
     : [[103, 4], [78, -8], [51, -29], [24, -36], [0, -33], [-15, 5], [-18, 27], [-13, 42]];
   const primary = r.fromAlt + r.delivered;
   if (primary) arrow(ctx, [factory, ...crossing.map(coord), end], BLUE, 2 + primary / 15, time);
+  // Liggen de twee landen dicht bij elkaar (Chili en Peru), dan komt het zuidelijke label eronder.
+  const onder = Math.hypot(a[0] - b[0], a[1] - b[1]) < 60 ? mine[0] : alt[0];
   for (const [spot, label] of [[a, mine[0]], [b, alt[0]], [factory, refinery[0]], [end, market[0]]]) {
     circle(ctx, ...spot, 5, INK);
-    text(ctx, label, Math.max(62, Math.min(645, spot[0])), spot[1] - (label === alt[0] ? -20 : 16),
+    text(ctx, label, Math.max(62, Math.min(645, spot[0])), spot[1] - (label === onder ? -20 : 16),
       { size: 17, center: true, badge: true });
   }
   text(ctx, 'Winning', 27, 351, { badge: true, color: GOLD });
