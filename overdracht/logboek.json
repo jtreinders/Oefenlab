@@ -11349,7 +11349,7 @@
   },
   {
     "id": "de-stad",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: De stad",
     "omschrijving": "Zie Groningen groeien van 1900 tot nu, schat op luchtfoto's hoe oud een wijk is en ontdek hoe steden in de wereld veranderen.",
     "vak": "aardrijkskunde",
@@ -11360,17 +11360,13 @@
     "prs": [
       2067
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/de-stad/index.html",
-      "aardrijkskunde/de-stad/lab.js",
-      "aardrijkskunde/de-stad/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "aardrijkskunde-doorsneden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
     "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
     "vak": "aardrijkskunde",
@@ -11381,13 +11377,9 @@
     "prs": [
       2071
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/hoe-nederland-ontstond/lab.js",
-      "aardrijkskunde/hoe-nederland-ontstond/foto/veen-3.webp",
-      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "nieren",
@@ -11425,7 +11417,7 @@
   },
   {
     "id": "grondstof-tot-product",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Van grondstof tot product",
     "omschrijving": "Volg een telefoon van de mijn tot het afval op de wereldkaart. Je ontdekt welke landen de grondstoffen leveren en wat langer gebruiken en inzamelen opleveren.",
     "vak": "aardrijkskunde",
@@ -11436,13 +11428,9 @@
     "prs": [
       2082
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/grondstof-tot-product/index.html",
-      "aardrijkskunde/grondstof-tot-product/lab.js",
-      "aardrijkskunde/grondstof-tot-product/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hart-en-bloeddruk",
@@ -11483,7 +11471,7 @@
   },
   {
     "id": "voetafdruk-interactief",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Voetafdruk: land op ware grootte en voetafdruktest",
     "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Doe ook de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
     "vak": "aardrijkskunde",
@@ -11494,54 +11482,34 @@
     "prs": [
       2095
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/voetafdruk/index.html",
-      "aardrijkskunde/voetafdruk/lab.js",
-      "aardrijkskunde/voetafdruk/kaart.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "energie-animaties",
     "publicatiedatum": null,
-    "titel": "Energietransitie: elk uur genoeg stroom en de koolstofkringloop",
-    "omschrijving": "Houd zeven dagen het licht aan in een huis, een stad of heel Nederland, met echt weer. En volg koolstof in de kringloop: wat gebeurt er als er fossiele koolstof bij komt, en helpen bomen?",
+    "titel": "Energietransitie: houd het licht aan en volg de koolstof",
+    "omschrijving": "Zorg elk uur voor genoeg stroom met echt weer en volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/energietransitie/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2096
+      2096,
+      2097,
+      2108
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/index.html",
-      "aardrijkskunde/energietransitie/spelen.js",
-      "aardrijkskunde/energietransitie/koolstof.js"
-    ]
-  },
-  {
-    "id": "gasmarkt",
-    "publicatiedatum": null,
-    "titel": "Energietransitie: de wereldmarkt van gas (vwo)",
-    "omschrijving": "Vooral voor vwo: volg de gasprijs van 2019 tot 2026 op een wereldkaart en voorspel wat er gebeurt als een leverancier wegvalt. Zoek daarna zelf een oplossing voor een tekort.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/energietransitie/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2097
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/eeuw.js",
       "aardrijkskunde/energietransitie/gas.js",
-      "aardrijkskunde/energietransitie/gasdata.js"
+      "aardrijkskunde/energietransitie/gasdata.js",
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/koolstof.js",
+      "aardrijkskunde/energietransitie/spelen.js"
     ]
   },
   {
@@ -11567,7 +11535,7 @@
   },
   {
     "id": "klimaattop",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw spel: Klimaattop",
     "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
     "vak": "aardrijkskunde",
@@ -11578,21 +11546,13 @@
     "prs": [
       2102
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/klimaattop/index.html",
-      "aardrijkskunde/klimaattop/app.js",
-      "aardrijkskunde/klimaattop/top.js",
-      "aardrijkskunde/klimaattop/schip.js",
-      "aardrijkskunde/klimaattop/hulp.js",
-      "aardrijkskunde/klimaattop/land.js",
-      "aardrijkskunde/klimaattop/stijl.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "warm-huis",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw spel: Het warme huis",
     "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
     "vak": "natuurkunde",
@@ -11603,18 +11563,13 @@
     "prs": [
       2103
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/warm-huis/index.html",
-      "natuurkunde/warm-huis/spel.js",
-      "natuurkunde/warm-huis/model.js",
-      "natuurkunde/warm-huis/stijl.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "waar-zet-je-het",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw spel: Waar zet je het neer?",
     "omschrijving": "Zet windmolens, zonneparken en een kerncentrale op een kaart van Nederland. Zes mensen reageren op elke keuze. Test je plan daarna bij storm, zon en een donkere windstille dag.",
     "vak": "aardrijkskunde",
@@ -11625,19 +11580,13 @@
     "prs": [
       2104
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/waar-zet-je-het/index.html",
-      "aardrijkskunde/waar-zet-je-het/spel.js",
-      "aardrijkskunde/waar-zet-je-het/model.js",
-      "aardrijkskunde/waar-zet-je-het/kaart.js",
-      "aardrijkskunde/waar-zet-je-het/stijl.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "dag-van-een-appje",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw spel: De dag van een appje",
     "omschrijving": "Reis mee met een appje, een filmpje of een vraag aan AI naar het datacentrum en terug. Schat daarna hoeveel er passen in de stroom van een waterkoker, en zie wat heel Nederland samen nodig heeft.",
     "vak": "aardrijkskunde",
@@ -11648,35 +11597,9 @@
     "prs": [
       2106
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/dag-van-een-appje/index.html",
-      "aardrijkskunde/dag-van-een-appje/spel.js",
-      "aardrijkskunde/dag-van-een-appje/data.js",
-      "aardrijkskunde/dag-van-een-appje/stijl.css"
-    ]
-  },
-  {
-    "id": "energietransitie-jouw-eeuw",
-    "publicatiedatum": null,
-    "titel": "Energietransitie: Jouw eeuw in de koolstofkringloop",
-    "omschrijving": "Vul je geboortejaar in en loop door je leven. Je ziet hoeveel CO₂ er in de lucht zat bij je geboorte, hoeveel het nu is en hoeveel het wordt als je tachtig bent.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/energietransitie/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2108
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/index.html",
-      "aardrijkskunde/energietransitie/spelen.js",
-      "aardrijkskunde/energietransitie/eeuw.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hormonen-in-de-cel",
