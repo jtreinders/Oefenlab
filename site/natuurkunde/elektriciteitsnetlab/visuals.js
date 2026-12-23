@@ -86,9 +86,9 @@ function transformerScene(c, a, r, phase) {
   }
   box(c, 215, 54, 90, 75, '#fff', ink, 2);
   for (const [x, sign, turns, active] of [[195, -1, a.primary, r.i1], [325, 1, a.secondary, r.i2]]) {
-    const count = 4 + Math.round(7 * turns / 1000);
+    const count = Math.max(1, Math.round(turns / 50)); // 1 lus = 50 windingen
     for (let i = 0; i < count; i++) {
-      const y = 55 + i * (75 / (count - 1));
+      const y = count > 1 ? 55 + i * (75 / (count - 1)) : 92;
       c.beginPath();
       c.ellipse(x, y, 27, 8, 0, Math.PI, 2 * Math.PI);
       c.strokeStyle = '#ac9d92';
