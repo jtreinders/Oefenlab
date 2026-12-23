@@ -3095,6 +3095,13 @@ window.ONDERDELEN = [
     bestand: "biologie/vertering/index.html"
   },
   {
+    vak: "biologie", onderwerp: "afweer",
+    titel: "Bloedgroepen en transplantatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Test een bloedgroep, geef een transfusie en ontdek waarom een orgaan wordt afgestoten.", zoektekst: "Bloedgroep, AB0, A, B, AB, 0, resus, resusfactor, antigeen, antistof, anti-D, agglutinatie, klonteren, hemolyse, transfusie, bloeddonor, Sanquin, kruisproef, codominant, multipele allelen, resuskindje, resusziekte, placenta, HLA, MHC, transplantatie, afstoting, stamcellen, beenmerg, donor, orgaandonatie.",
+    plaatje: "img/bloedgroepen.jpg",
+    bestand: "biologie/bloedgroepen/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",

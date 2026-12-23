@@ -139,6 +139,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'gaswisseling', ld: ['ventilatie', 'volumes', 'fick', 'hemoglobine', 'co2', 'regeling'] }] },
   { id: 'vertering', titel: 'Vertering, opname en lever', vak: 'biologie', bestand: '../biologie/vertering/index.html', oefen: 'tab',
     banken: [{ bank: 'vertering', ld: ['voeding', 'kanaal', 'enzym', 'vet', 'opname', 'lever'] }] },
+  { id: 'bloedgroepen', titel: 'Bloedgroepen en transplantatie', vak: 'biologie', bestand: '../biologie/bloedgroepen/index.html', oefen: 'tab',
+    banken: [{ bank: 'bloedgroepen', ld: ['antigeen', 'test', 'transfusie', 'erfelijk', 'resus', 'transplantatie'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

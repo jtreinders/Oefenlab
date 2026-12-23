@@ -11733,5 +11733,25 @@
       "biologie/vertering/vragen.js",
       "biologie/vertering/inhoud.js"
     ]
+  },
+  {
+    "id": "bloedgroepen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Bloedgroepen en transplantatie",
+    "omschrijving": "Bepaal bloedgroepen met een testplaat en kijk welke transfusie goed gaat. Zie van dichtbij hoe bloed klontert, hoe resusziekte ontstaat en waarom een lichaam een donororgaan afstoot.",
+    "vak": "biologie",
+    "lab": "biologie/bloedgroepen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedgroepen/index.html",
+      "biologie/bloedgroepen/lab.js",
+      "biologie/bloedgroepen/vragen.js",
+      "biologie/bloedgroepen/inhoud.js"
+    ]
   }
 ]

@@ -72,6 +72,7 @@ const tekst = (g, d) => M.naam(g, d);
 export function beschrijf(S) {
   if (S.type === 'proces') return S.vraag ? PROCES[S.id].naam : `${PROCES[S.id].naam}. ${stappen(S.id).map(s => s[1]).join(' ')}`;
   const a = g => ['A', 'B'].filter(k => g.includes(k)).join(' en ') || 'geen', p = g => ['A', 'B'].filter(k => !g.includes(k)).map(k => `anti-${k}`).join(' en ') || 'geen';
+  if (S.geheim) return 'Beeld bij de vraag; een deel is afgedekt met een vraagteken.';
   if (S.type === 'kaart') return `Rode bloedcel met antigeen: ${a(S.groep || 'A')}${S.d === false ? '' : ', en antigeen D'}. In het plasma: ${p(S.groep || 'A')}.`;
   if (S.type === 'test') { const A = M.antigenen(S.groep || 'A', S.d ?? true); return `Bloedgroeptest. ${['A', 'B', 'D'].map(k => `Met anti-${k}: ${A[k] ? 'klontert' : 'klontert niet'}`).join('. ')}.`; }
   if (S.type === 'trans') { const D = S.donor || { g: 'A', d: true }, O = S.ontv || { g: '0', d: true }, q = M.past(D, O, S.soort); return `${S.soort === 'plasma' ? 'Plasma' : 'Rode bloedcellen'} van donor ${tekst(D.g, D.d)} naar ontvanger ${tekst(O.g, O.d)}.${S.vraag ? '' : q.ok ? ' Dit past.' : ` Dit past niet: botsing op ${q.botst.join(' en ')}.`}`; }
