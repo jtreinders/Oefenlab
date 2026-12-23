@@ -92,7 +92,9 @@ const airPipes = [
   ['M184 238H108V199H142V188H88V176H142V164H88V152H142V140H88V128H151', 'evaporator', 'evaporator', 'power'],
   ['M151 128H395V141H443', 'evaporator', 'evaporator', 'power'],
   ['M443 141H510V181H417V191H488V201H417V211H488V222H416V237', 'condenser', 'condenser', 'power'],
-  ['M416 237H184V238', 'condenser', 'evaporator', 'power'],
+  // De vloeistof blijft warm tot het expansieventiel; pas daar dalen druk en temperatuur.
+  ['M416 237H227', 'condenser', 'condenser', 'power'],
+  ['M227 237H184V238', 'evaporator', 'evaporator', 'power'],
 ];
 
 const art = {

@@ -222,6 +222,7 @@ function updateScope() {
     `<option${name === windowName ? ' selected' : ''}>${name}</option>`).join('');
   const interval = windows[windowName];
   frames = interval ? calculation.frames.filter(f => f.t >= interval[0] && f.t <= interval[1]) : calculation.frames;
+  rondes = 0;
   phaseAnchors = anchorsFor(frames);
   el('fasekeuze').innerHTML = Object.entries(phaseNames()).filter(([id]) => phaseAnchors.has(id)).map(([id,label]) =>
     `<option value="${id}">${label}</option>`).join('');
@@ -309,6 +310,9 @@ function decorateCurrent() {
   stage.append(...arrows);
 }
 
+let rondes = 0;
+const hoekVan = f => lesson().id === 'pwm' ? f.speed * (f.t - frames[0].t) : f.angle ?? 0;
+
 function paint() {
   const f = frames[Math.round(position * (frames.length - 1))];
   if (drawnFrame === f) return;
@@ -333,7 +337,7 @@ function paint() {
   el('tijdwijzer').setAttribute('aria-valuetext', timeLabel + ' · ' + phaseLabel);
   setText(el('tijdstip'), timeLabel);
   plotCursor(f);
-  const angle = lesson().id === 'pwm' ? f.speed * f.t : f.angle;
+  const angle = rondes + hoekVan(f);
   const markup = view === 'schema' ? schematic(lesson().id,f,settings,stage)
     : crossSection(lesson().id,f,settings,stage,angle,converterPart);
   const circuit = el('circuit');
@@ -357,7 +361,10 @@ function animate(now) {
   time = now;
   const circuit = el('circuit');
   if (mode !== 'uitleg') {
+    const vorige = position;
     position = (position + delta / 7000) % 1;
+    // De tijdlijn begint opnieuw, de motor draait door.
+    if (position < vorige) rondes += hoekVan(frames.at(-1)) - hoekVan(frames[0]);
     paint();
   }
   if (circuitVisible) circuit.style.setProperty('--flow-offset', (-now / 48).toFixed(2));

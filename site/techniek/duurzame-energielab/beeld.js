@@ -217,6 +217,13 @@ function storageImage(p, r) {
       ${label(323, 302, 'Omzettingsverliezen', 'middle', C.hot)}
     `);
   }
+  // Positieve ionen gaan bij laden van + naar −, bij ontladen terug. De platen staan om en om, dus de richting wisselt per spleet.
+  const kracht = charging || releasing ? active : 0;
+  const ionen = [[299, 274, 160], [316, 342, 182], [385, 360, 204]].map(([plus, min, y]) => {
+    const [van, naar] = releasing ? [min, plus] : [plus, min], s = Math.sign(naar - van);
+    return flow(`M${van} ${y}H${naar - s * 5}`, C.water, kracht, false, 4) +
+      (kracht ? `<path d="M${naar} ${y}l${-9 * s} -6v12z" fill="${C.water}"/>` : '');
+  });
   return svg('Accudoorsnede met plaatpakketten, separator, elektrolyt, lader en elektrische uitvoer', `${common}
     ${flow('M26 156h34m105 0h46v-46h40', C.dc, duringCharge, false, 6)}
     ${flow('M402 110h54v97h137', C.dc, duringRelease, false, 6)}
@@ -225,8 +232,10 @@ function storageImage(p, r) {
     ${rect(241, 120, 168, 132, '#e7f2ef', 7)}
     ${[260, 302, 345, 388].map((x, i) => rect(x, 131, 11, 107, i % 2 ? '#6c9cc1' : '#c98762', 2)).join('')}
     ${[284, 327, 370].map(x => rect(x, 134, 5, 101, 'url(#hatch)', 0)).join('')}
-    ${flow('M273 160h24m18 39h24m18 -39h25', C.water, charging || releasing ? active : 0, releasing, 4)}
-    ${label(262, 96, '−')}${label(392, 96, '+')}
+    ${[260, 302, 345, 388].map((x, i) => label(x + 5, 99, i % 2 ? '+' : '−', 'middle')).join('')}
+    ${ionen.join('')}
+    ${label(430, 262, 'Positieve ionen')}${note(430, 282, charging ? 'van + naar −' : releasing ? 'van − naar +' : 'geen stroom')}
+    ${line('M425 257L390 228', C.ink, 1.5)}
     ${line('M327 244v39h-97', C.ink, 1.5)}
     ${label(226, 290, 'Separator', 'end')}${label(593, 196, 'Elektriciteit uit', 'end')}
   `);

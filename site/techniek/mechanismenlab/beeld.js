@@ -34,13 +34,14 @@ export function cardanBeeld(p,s,t,v) {
 export function vierstangBeeld(p,s,t,v) {
   const plot=grafiek(v.overlay,'Ingaande hoek (°)','Hoek schommel (°)','Schommel',s.reeks,s.dicht?[graden(s.hoek),s.uit]:null,{x:360,y:180});
   if(plot && s.reeks.length)return plot;
-  const x = n=>172+1.4*n, y = n=>247+1.23*n;
+  // Eén schaal voor breedte en hoogte: zo blijft elke stang even lang.
+  const schaal=1.23, x = n=>190+schaal*n, y = n=>247+schaal*n;
   const basis = `<rect x="94" y="267" width="424" height="21" rx="4" fill="url(#snede)" stroke="#22354a"/>
     ${lagerblok(x(0),y(0))}${lagerblok(x(s.grond),y(0))}`;
   function stang(a,b,kleur){
     return lijn(x(a.x),y(a.y),x(b.x),y(b.y),'#22354a',19)+lijn(x(a.x),y(a.y),x(b.x),y(b.y),kleur,14)+bolt(x(b.x),y(b.y),6);
   }
-  return basis+`<circle cx="${x(0)}" cy="${y(0)}" r="${1.4*p.kruk}" fill="none" stroke="#879bad" stroke-dasharray="5 4"/>`
+  return basis+`<circle cx="${x(0)}" cy="${y(0)}" r="${schaal*p.kruk}" fill="none" stroke="#879bad" stroke-dasharray="5 4"/>`
     +stang({x:0,y:0},s.a,'#d58d46')
     +(s.dicht ? stang(s.a,s.b,'#aabbcb')+stang(s.b,{x:s.grond,y:0},'#618eaa')+bolt(x(s.b.x),y(s.b.y),6)
       +label('Koppelstang',306,37,x((s.a.x+s.b.x)/2),y((s.a.y+s.b.y)/2))+label('Schommel',541,120,x((s.b.x+s.grond)/2),y(s.b.y/2),'end')
