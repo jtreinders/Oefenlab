@@ -11671,5 +11671,26 @@
       "natuurkunde/onderzoeken/beeld.js",
       "natuurkunde/energielab/index.html"
     ]
+  },
+  {
+    "id": "scheikunde-beeldfouten-20261223",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: animaties kloppen beter",
+    "omschrijving": "In de scheikundelabs zijn beelden hersteld die niet klopten. Zo zie je bij elektrolyse van zoutzuur nu ook chloor ontstaan, reageren in Reactiesnelheid twee zuurdeeltjes per waterstofmolecuul en zijn bij ijzeroxide alle atomen zichtbaar.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikundelabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/scheikunde/zuren-basen/index.html",
+      "site/scheikunde/reactiesnelheid/model.js",
+      "site/scheikunde/reactielab.html"
+    ]
   }
 ]
