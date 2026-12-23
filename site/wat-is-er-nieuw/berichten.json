@@ -1,5 +1,55 @@
 [
   {
+    "id": "hart-en-bloeddruk",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hart en bloeddruk",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "onderdeel": "Hart en bloeddruk",
+    "url": "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    "id": "afweer",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Afweer",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "onderdeel": "Afweer",
+    "url": "biologie/afweer/index.html"
+  },
+  {
+    "id": "nieren",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Nieren",
+    "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
+    "onderdeel": "Nieren",
+    "url": "biologie/nieren/index.html"
+  },
+  {
+    "id": "hormonen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hormonen en regelkringen",
+    "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html"
+  },
+  {
+    "id": "zenuwcellen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zenuwcellen en impulsen",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "onderdeel": "Zenuwcellen en impulsen",
+    "url": "biologie/zenuwcellen/index.html"
+  },
+  {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": "2026-12-23",
     "vak": "examentrainer",

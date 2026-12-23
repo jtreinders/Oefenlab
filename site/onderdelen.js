@@ -2865,7 +2865,7 @@ window.ONDERDELEN = [
     titel: "Voetafdruk en verborgen water",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Vergelijk de voetafdruk van landen en ontdek hoeveel water er in je eten en kleren zit.", zoektekst: "Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren.",
+    tekst: "Doe de voetafdruktest en zie hoe groot een land zou moeten zijn.", zoektekst: "Zie op de kaart hoe groot een land zou moeten zijn en doe de voetafdruktest in aardbollen. Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren.",
     plaatje: "img/voetafdruk.jpg",
     bestand: "aardrijkskunde/voetafdruk/index.html"
   },
@@ -2874,7 +2874,7 @@ window.ONDERDELEN = [
     titel: "Energietransitie",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Bekijk waar onze energie vandaan komt en maak zelf een plan voor de stroom van Nederland.", zoektekst: "Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
+    tekst: "Houd het licht aan, ook als het donker en windstil is. En volg koolstof in de kringloop.", zoektekst: "Zorg elk uur voor genoeg stroom voor een huis, een stad of Nederland, met echt weer. Volg de koolstofkringloop met en zonder fossiele brandstof. Voor vwo: de wereldmarkt van gas en LNG, de stroomprijs, gasvoorraden en geopolitiek van 2019 tot 2026. Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
     plaatje: "img/energietransitie.jpg",
     bestand: "aardrijkskunde/energietransitie/index.html"
   },
