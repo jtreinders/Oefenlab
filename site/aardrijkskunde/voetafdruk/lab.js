@@ -50,7 +50,7 @@ function eten(el) {
     $('#uit').innerHTML = `<h3>Water</h3>${balken(r.delen.map(([n, w]) => [n, w, `${nl(Math.round(w))} liter`, K2]), m.water)}<h3>Land, een jaar lang</h3>${balken(r.delen.map(([n, , l]) => [n, l, `${nl(l, 1)} m²`, K1]), m.land)}`;
     const k = r.water / z.water;
     $('#zin').innerHTML = `<b>Samen ${nl(Math.round(r.water / 10) * 10)} liter water en ${nl(r.land, 1)} m² land.</b> ${k < 1.15 ? 'Dit bord kost het minste water.' : `Dat is ${nl(k, 1)} keer zoveel water als bonen met aardappelen en water.`}`;
-    toon({ rund: 'vee', varken: 'vee', kip: 'vee', ei: 'vee', bonen: V.bij === 'rijst' ? 'rijst' : 'brood' }[V.hoofd], { kop: r.delen.map(d => d[0]).join(' · '), onder: 'Dit zijn wereldgemiddelden. Van boerderij tot boerderij verschilt het veel.' }); };
+    toon(V.hoofd === 'rund' ? 'vee' : { rijst: 'rijst', brood: 'brood' }[V.bij] || 'aarde', { kop: r.delen.map(d => d[0]).join(' · '), onder: 'Dit zijn wereldgemiddelden. Van boerderij tot boerderij verschilt het veel.' }); };
   koppel(V, ['hoofd', 'bij', 'drink'], f); f();
 }
 

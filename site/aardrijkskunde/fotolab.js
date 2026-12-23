@@ -6,15 +6,16 @@ const hussel = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- beeld ---------- */
-let FOTO = {}, CLIP = {}, nu = null;
+let FOTO = {}, CLIP = {}, nu = null, START = '';
 export function toon(sleutel, { vraag = false, onder = '', kop = '', grafiek = '' } = {}) {
   const f = FOTO[sleutel], stage = $('#stage');
   $('.viewer-card').hidden = !f && !grafiek; stage.hidden = !f;
   if (f && nu !== sleutel) { stage.innerHTML = '<img id="foto" width="960" height="640" alt="">'; $('#foto').src = 'foto/' + f.f; nu = sleutel; }
+  stage.querySelector('svg.op')?.remove(); // een laag op de kaart hoort bij de vorige proef
   if (f) $('#foto').alt = f.zie;
   $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
   $('#grafiek').innerHTML = grafiek; $('#grafiek').hidden = !grafiek;
-  $('#caption').innerHTML = vraag ? 'Kijk goed naar het beeld.' : `<div class="f">${kop}</div>${onder}`;
+  $('#caption').innerHTML = vraag ? (sleutel === START ? '' : 'Kijk goed naar het beeld.') : `<div class="f">${kop}</div>${onder}`;
 }
 export function speelClip(id) {
   const c = CLIP[id]; nu = null; $('.viewer-card').hidden = false; $('#stage').hidden = false; $('#grafiek').hidden = true;
@@ -44,7 +45,7 @@ export function koppel(V, ids, teken) {
 
 /* ---------- het lab ---------- */
 export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderdelen, begin, verder }) {
-  FOTO = foto; CLIP = clip;
+  FOTO = foto; CLIP = clip; START = begin; // bij het beginbeeld hoort geen kijkopdracht
   const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(app + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
   const bewaar = (k, v) => { try { localStorage.setItem(app + '-' + k, JSON.stringify(v)); } catch (e) {} };
   const TABS = ['vrij', 'uitleg', 'oefen'];
