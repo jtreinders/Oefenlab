@@ -4,7 +4,7 @@
    URL: digitaal.html?vak=nask1-kb&ex=NA1-KB-2023-1 (beide optioneel). */
 (function () {
   "use strict";
-  var K = window.ETKern, esc = K.esc, DGVorm = window.DGVorm;
+  var K = window.ETKern, esc = K.esc, DGVorm = window.DGVorm, DGFacet = window.DGFacet;
   var $ = function (id) { return document.getElementById(id); };
   var PX_PER_CM = 96 / 2.54;
 
@@ -33,6 +33,7 @@
   };
   function soortVan(q) {
     if (q._soort) return q._soort;
+    if (q.f) return (q._soort = { type: "facet" });   // vraag uit een digitaal examen (digitaal-facet.js)
     /* de uitwerkbijlage als echte invulvelden (digitaal-vormen.js); wie al in het plaatje begonnen was, gaat daar verder */
     if (S.vormen && S.vormen[q.id] && !oudAntwoord(q)) return (q._soort = { type: "vorm", vorm: S.vormen[q.id], bijlagen: bijlagen(q) });
     var regels = String(q.tekst || "").split("\n"), opties = [], stam = [];
@@ -125,6 +126,7 @@
   function beantwoord(q) {
     var a = S.st.antw[q.id];
     if (a == null) return false;
+    if (q.f) return DGFacet.is(a) && DGFacet.beantwoord(q, a);
     if (a.f) return DGVorm.beantwoord(a);
     if (Array.isArray(a)) return a.some(function (x) { return x != null && x !== ""; });
     if (typeof a === "object") {
@@ -146,6 +148,7 @@
   function mkGoed(s, a) { return !!a && s.goed.indexOf(a) >= 0; }
   function autoScore(q) {
     var s = soortVan(q), a = S.st.antw[q.id];
+    if (q.f) return DGFacet.score(q, a);
     if (K.altijdPunten(q)) return q.p;
     if (s.type === "mk") return mkGoed(s, a) ? q.p : 0;
     if (s.type === "vorm") return DGVorm.score(s.vorm, a, q.p);
@@ -194,11 +197,21 @@
   function laadVormen(id) {   // lukt het niet, dan blijft de bijlage een plaatje
     return fetch(VORMEN[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { S.vormen = x; }).catch(function () {});
   }
+  /* vakken met digitale examens (vragen uit Facet); los van data/, dus de gewone Examentrainer merkt hier niets van */
+  var FACETEX = { "nask1-kb": "facet/nask1-kb.json?v=f20e35c6bb" };
+  function laadFacet(id, bank) {   // lukt het niet, dan blijven de papieren examens gewoon werken
+    if (!FACETEX[id]) return Promise.resolve(bank);
+    return fetch(FACETEX[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
+      if (x) { Object.keys(x.examens).forEach(function (e) { bank.examens[e] = x.examens[e]; }); bank.vragen = bank.vragen.concat(x.vragen); }
+      return window.DGSlot.zet(x && x.slot, function () { if (S.pagina === "vraag") tekenVraag(); else if (S.pagina === "info") tekenInfo(); }).then(function () { return bank; });
+    }).catch(function () { return bank; });
+  }
   function kiesVak(id) {
     var v = S.index.vakken.filter(function (x) { return x.id === id; })[0];
     $("laden").hidden = false; $("laden").textContent = "De examens van " + v.naam + " worden geladen…";
     return fetch("data/" + encodeURIComponent(v.bestand) + "?v=" + encodeURIComponent(S.index.versie || ""))
       .then(function (r) { if (!r.ok) throw new Error("bestand"); return r.json(); })
+      .then(function (bank) { return laadFacet(v.id, bank); })
       .then(function (bank) {
         S.vak = v; S.bank = K.prepare(bank); S.vormen = null; schrijf("vak", v.id);
         return Promise.all([S.bank.formules ? laadKatex() : null, VORMEN[v.id] ? laadVormen(v.id) : null]);
@@ -206,7 +219,7 @@
   }
 
   /* ---------- startscherm ---------- */
-  var FACET = { "nask1-kb": "nask%20I", "biologie-kb": "biologie" };   // vaknaam in de openbare oefenomgeving
+  var FACET = { "biologie-kb": "biologie" };   // vaknaam in de openbare oefenomgeving; NaSk1 KB staat hier zelf (FACETEX)
   var NIV = ["BB", "KB", "GL/TL", "havo", "vwo"];
   function tekenStart() {
     var vakken = S.index.vakken.slice().sort(function (a, b) { return NIV.indexOf(a.niveau) - NIV.indexOf(b.niveau) || a.naam.localeCompare(b.naam); });
@@ -222,7 +235,7 @@
     $("met-tijd").checked = !!lees("mettijd", false);
     $("met-tijd").onchange = function () { schrijf("mettijd", $("met-tijd").checked); };
     var ids = K.heleExamens(S.bank, S.vak.id).sort(function (a, b) {
-      var x = S.bank.examens[a], y = S.bank.examens[b]; return y.jaar - x.jaar || x.tijdvak - y.tijdvak;
+      var x = S.bank.examens[a], y = S.bank.examens[b]; return y.jaar - x.jaar || (y.digitaal ? 1 : 0) - (x.digitaal ? 1 : 0) || x.tijdvak - y.tijdvak;
     });
     $("ex-lijst").innerHTML = ids.map(function (id) {
       var e = S.bank.examens[id], vr = K.examenVragen(S.bank, id), p = vr.reduce(function (a, q) { return a + q.p; }, 0);
@@ -231,7 +244,7 @@
         var sc = vr.reduce(function (a, q) { return a + (st.score[q.id] || 0); }, 0);
         status = '<span class="dg-exstatus">nagekeken: ' + sc + " van " + p + " punten</span>";
       } else if (st && Object.keys(st.antw || {}).length) status = '<span class="dg-exstatus">bezig</span>';
-      return '<li><button type="button" class="ol-btn-ghost" data-ex="' + esc(id) + '"><span>' + e.jaar + ", tijdvak " + e.tijdvak + "</span>" +
+      return '<li><button type="button" class="ol-btn-ghost" data-ex="' + esc(id) + '"><span>' + e.jaar + (e.digitaal ? " digitaal, variant " : ", tijdvak ") + e.tijdvak + "</span>" +
         '<span class="et-aantal">' + vr.length + " vragen · " + p + " punten" + (e.duur ? " · " + e.duur + " min" : "") + "</span>" + status + "</button></li>";
     }).join("") || '<li class="ol-muted">Dit vak heeft geen hele examens.</li>';
     $("ex-lijst").querySelectorAll("button").forEach(function (b) { b.onclick = function () { openExamen(b.getAttribute("data-ex")); }; });
@@ -354,8 +367,12 @@
       (e.duur ? "<li>Het examen duurt " + e.duur + " minuten." + (S.st.eind ? " De klok rechtsboven loopt." : " Je oefent zonder klok.") + "</li>" : "") +
       (e.hulpmiddelen ? "<li>Toegestane hulpmiddelen bij het echte examen: " + esc(e.hulpmiddelen) + ".</li>" : "") +
       "<li>Met de nummers onderin ga je naar een vraag. In het <b>Overzicht</b> zie je welke vragen je nog moet maken. Daar lever je ook in.</li>" +
-      "<li>Dit examen is op papier gemaakt. Staat er iets over de uitwerkbijlage? Invullen doe je hier in de vakken bij de vraag. Tekenen doe je in het plaatje, met de tekenknoppen erboven.</li></ul>" +
+      (e.digitaal ? "<li>Dit is een echt digitaal examen. Kiezen, slepen, invullen en tekenen doe je bij de vraag zelf.</li></ul>" +
+        '<p class="et-klein">Examen: © Staat der Nederlanden (CvTE). Oefenlab heeft dit examen aangepast voor deze site. Het CvTE heeft deze versie niet gemaakt en niet gecontroleerd.</p>' +
+        (e.beeldbronnen ? '<details class="et-klein dg-beeldbron"><summary>Bronnen van de beelden, per vraag</summary>' + e.beeldbronnen + "</details>" : "") :
+      "<li>Dit examen is op papier gemaakt. Staat er iets over de uitwerkbijlage? Invullen doe je hier in de vakken bij de vraag. Tekenen doe je in het plaatje, met de tekenknoppen erboven.</li></ul>") +
       (S.st.ingeleverd ? '<p class="dg-melding">Je hebt dit examen ingeleverd. Je ziet nu bij elke vraag het correctievoorschrift.</p>' : "");
+    if (e.digitaal && window.DGSlot.dicht()) window.DGSlot.formulier($("dg-infotekst"), "Bij een deel van de vragen hoort beeld van een andere maker. Dat staat voorlopig achter een wachtwoord. Je krijgt het van je docent. De vragen zelf kun je altijd openen.");
     $("dg-begin").textContent = S.st.ingeleverd ? "Naar vraag 1 (nakijken)" : "Naar vraag 1";
   }
 
@@ -367,7 +384,13 @@
     $("h-vraag").textContent = "Vraag " + q.nr;
     $("t-markeer").setAttribute("aria-pressed", String(!!S.st.mark[q.id]));
     var scherm = $("dg-vraagscherm");
-    scherm.classList.toggle("zonder-bron", !c);
+    latSchaal(q.f && q.f.lat);
+    scherm.classList.toggle("zonder-bron", !c && !q.f); scherm.classList.toggle("is-facet", !!q.f);
+    if (q.f) {
+      DGFacet.teken(q, S.st.antw[q.id], dicht, function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); }, function (v) { voegIn(v, RK.uitkomst || ""); });
+      $("dg-bronregel").textContent = "Bron: " + S.bank.examens[q.ex].bron + ", vraag " + q.nr + " – © Staat der Nederlanden (CvTE), aangepast";
+      tekenNakijk(q); tekenStift(); return;
+    }
     $("dg-bron").innerHTML = c ? "<h3>" + esc(c.titel || "Bron") + '</h3><div class="et-tekst">' + K.blocksHtml(q.ex, c.tekst, f) + "</div>" : "";
     var a = S.st.antw[q.id], h = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + "</p>";
     if (s.type === "mk") {
@@ -534,6 +557,7 @@
   function onderwerpen() {
     var per = {};
     S.vragen.forEach(function (q) {
+      if (q.f) return;   // digitale examens zijn nog niet aan leerdoelen gekoppeld
       var g = q._groepen[0] || "overig", sc = S.st.score[q.id];
       if (sc == null) return;
       per[g] = per[g] || [0, 0]; per[g][0] += sc; per[g][1] += q.p;
@@ -556,6 +580,7 @@
   }
   /* De punten tellen ook mee in Mijn voortgang van de Examentrainer (zelfde vorm: {Bank-ID: [punten, max, tijd]}). */
   function naarTrainer(q, p) {
+    if (q.f) return;   // de vragen uit digitale examens staan niet in de trainer
     try {
       var k = "examentrainer_voortgang_" + S.vak.id, v = JSON.parse(localStorage.getItem(k) || "{}") || {};
       v[q.id] = [p, q.p, Date.now()]; localStorage.setItem(k, JSON.stringify(v));
@@ -578,24 +603,25 @@
     var vak = $("dg-nakijk");
     if (!S.st.ingeleverd) { vak.hidden = true; vak.innerHTML = ""; return; }
     var s = soortVan(q), auto = autoScore(q), h = "<h3>Correctievoorschrift</h3>";
-    if (K.altijdPunten(q)) h += '<p class="dg-auto">Bij deze vraag krijgt iedereen ' + (q.p === 1 ? "het punt" : "alle " + q.p + " punten") + ", ook zonder antwoord. Dat staat in het correctievoorschrift.</p>";
+    if (q.f) h += DGFacet.oordeel(q, S.st.antw[q.id]);
+    else if (K.altijdPunten(q)) h += '<p class="dg-auto">Bij deze vraag krijgt iedereen ' + (q.p === 1 ? "het punt" : "alle " + q.p + " punten") + ", ook zonder antwoord. Dat staat in het correctievoorschrift.</p>";
     else if (s.type === "mk") h += '<p class="dg-auto">' + (mkGoed(s, S.st.antw[q.id]) ? "✓ Goed: " : s.goed.length > 1 ? "✗ Goed zijn " : "✗ Het goede antwoord is ") + s.goed.split("").join(" en ") +
       (S.st.antw[q.id] && (s.goed.length > 1 || !mkGoed(s, S.st.antw[q.id])) ? ". Jij koos " + esc(S.st.antw[q.id]) + "." : S.st.antw[q.id] ? "." : ". Je hebt niets gekozen.") + "</p>";
-    var rb = auto == null ? rubric(q) : null;
-    h += '<div class="et-tekst">' + K.blocksHtml(q.ex, rb ? rb.rest : q.cv, S.bank.formules) + "</div>";
+    var rb = auto != null ? null : q.f ? DGFacet.rubric(q) : rubric(q);
+    h += '<div class="et-tekst">' + (q.f ? (q.f.rub || {}).rest || "" : K.blocksHtml(q.ex, rb ? rb.rest : q.cv, S.bank.formules)) + "</div>";
     if (rb) {
       var gekozen = S.st.rub && S.st.rub[q.id] || [];
-      h += '<fieldset class="dg-rubric"><legend>' + (rb.enkel ? "Kies wat bij jouw antwoord past" : "Vink aan wat goed is in jouw antwoord") + "</legend>" +
+      h += '<fieldset class="dg-rubric"><legend>' + (rb.enkel ? "Kies wat bij jouw antwoord past" : rb.manieren ? "Vink aan wat goed is, bij één manier van rekenen" : "Vink aan wat goed is in jouw antwoord") + "</legend>" +
         rb.regels.map(function (r, i) {
           return '<label class="ol-check"><input type="' + (rb.enkel ? "radio" : "checkbox") + '" name="rub" value="' + i + '"' + (gekozen.indexOf(i) >= 0 ? " checked" : "") + "> <span>" +
-            K.runsHtml(q.ex, K.parseInline(r.tekst, S.bank.formules)) + ' <b class="dg-rubp">' + r.p + "p</b></span></label>";
+            (rb.html ? r.tekst : K.runsHtml(q.ex, K.parseInline(r.tekst, S.bank.formules))) + ' <b class="dg-rubp">' + r.p + "p</b></span></label>";
         }).join("") + "</fieldset>";
     }
     h += '<p class="dg-label" id="lbl-score">' + (auto != null ? "Punten (automatisch nagekeken; pas aan als het niet klopt)" : rb ? "Punten (telt op uit de vinkjes; pas aan als het nodig is)" : "Hoeveel punten geef je jezelf?") + "</p>" +
       '<div class="ol-seg" id="score" role="group" aria-labelledby="lbl-score"></div>';
     vak.innerHTML = h; vak.hidden = false;
     var seg = $("score");
-    schaalAfbeeldingen(vak);
+    schaalAfbeeldingen(vak); if (q.f) DGFacet.media(vak);
     if (rb) vak.querySelectorAll('input[name="rub"]').forEach(function (inp) {
       inp.onchange = function () {
         var aan = Array.prototype.filter.call(vak.querySelectorAll('input[name="rub"]'), function (x) { return x.checked; }).map(function (x) { return +x.value; });
@@ -904,6 +930,7 @@
 
   /* ---------- uitleg ---------- */
   var HULP = {
+    facet: DGFacet.HULP,
     vorm: "<b>Invullen, kiezen of slepen.</b> Typ in de vakken, kies in de keuzelijsten of klik een hokje aan. Slepen kan ook met klikken: eerst op het antwoord, dan op het vak.",
     mk: "<b>Meerkeuzevraag.</b> Klik op het goede antwoord. Je kunt je keuze veranderen tot je inlevert.",
     kl: "<b>Maak de zin compleet.</b> Klik op een keuzelijst in de zin en kies het goede woord. Doe dat bij elke keuzelijst.",
@@ -927,16 +954,23 @@
   }
 
   /* ---------- meetlat ---------- */
-  var ML = { x: 120, y: 160, hoek: 0, cm: 10 };
-  (function tekenLat() {
-    var w = ML.cm * PX_PER_CM, s = '<svg width="' + (w + 24) + '" height="42" aria-hidden="true">';
-    for (var mm = 0; mm <= ML.cm * 10; mm++) {
-      var x = 12 + mm * PX_PER_CM / 10, l = mm % 10 === 0 ? 16 : mm % 5 === 0 ? 11 : 7;
+  /* gewoon: 10 vakjes van 1 cm op examengrootte. Bij digitale examens heeft een vraag soms een eigen schaal (q.f.lat = [eind, px per vakje, cm per vakje]). */
+  var ML = { x: 120, y: 160, hoek: 0, n: 10, px: PX_PER_CM, stap: 1 };
+  function tekenLat() {
+    var w = ML.n * ML.px, s = '<svg width="' + (w + 24) + '" height="42" aria-hidden="true">';
+    for (var mm = 0; mm <= ML.n * 10; mm++) {
+      var x = 12 + mm * ML.px / 10, l = mm % 10 === 0 ? 16 : mm % 5 === 0 ? 11 : 7;
       s += '<line x1="' + x.toFixed(2) + '" y1="0" x2="' + x.toFixed(2) + '" y2="' + l + '" stroke="#222" stroke-width="' + (mm % 10 ? 0.7 : 1.1) + '"/>';
-      if (mm % 10 === 0) s += '<text x="' + x.toFixed(2) + '" y="31" font-size="11" text-anchor="middle" font-family="Arial,sans-serif" fill="#222">' + (mm / 10) + (mm === 0 ? " cm" : "") + "</text>";
+      if (mm % 10 === 0) s += '<text x="' + x.toFixed(2) + '" y="31" font-size="11" text-anchor="middle" font-family="Arial,sans-serif" fill="#222">' + (mm / 10 * ML.stap) + (mm === 0 ? " cm" : "") + "</text>";
     }
-    $("lat").innerHTML = s + "</svg>";
-  })();
+    $("lat").innerHTML = s + "</svg>"; $("meetlat").style.width = w + 48 + "px";
+  }
+  function latSchaal(lat) {
+    var n = lat ? lat[0] / lat[2] : 10, px = lat ? lat[1] : PX_PER_CM, stap = lat ? lat[2] : 1;
+    if (n === ML.n && px === ML.px && stap === ML.stap) return;
+    ML.n = n; ML.px = px; ML.stap = stap; tekenLat();
+  }
+  tekenLat();
   function zetLat() {
     var el = $("meetlat");
     el.style.transform = "translate(" + ML.x + "px," + ML.y + "px) rotate(" + ML.hoek + "deg)" + (S.zoom !== 1 ? " scale(" + S.zoom + ")" : "");
@@ -954,7 +988,7 @@
       var draai = e.target.classList.contains("dg-draai");
       el.setPointerCapture(e.pointerId); e.preventDefault();
       var sx = e.clientX, sy = e.clientY, x0 = ML.x, y0 = ML.y;
-      var draaiL = e.target.id === "draai-l", L = ML.cm * PX_PER_CM * S.zoom, rad = ML.hoek * Math.PI / 180;
+      var draaiL = e.target.id === "draai-l", L = ML.n * ML.px * S.zoom, rad = ML.hoek * Math.PI / 180;
       // draaipunt: het nulpunt (rechter stip) of het 10-cm-punt (linker stip)
       var nx = ML.x + 24, ny = ML.y + 6, ex = nx + L * Math.cos(rad), ey = ny + L * Math.sin(rad);
       function zet(ev) {

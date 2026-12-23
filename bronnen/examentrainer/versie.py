@@ -5,7 +5,7 @@ nieuwe data = formules als $…$).
 
 Gebruik:  python3 bronnen/examentrainer/versie.py          (bijwerken)
           python3 bronnen/examentrainer/versie.py --check  (alleen controleren; foutcode 1 als iets niet klopt)
-Draai dit na elke wijziging aan site/examentrainer/*.js, *.css, vormen/ of lib/.
+Draai dit na elke wijziging aan site/examentrainer/*.js, *.css, vormen/, facet/ of lib/.
 """
 import hashlib, os, re, sys
 
@@ -15,8 +15,8 @@ VERWIJZINGEN = [
     ('trainer.js', ['lib/katex/katex.min.js']),
     ('word.js', ['lib/docx.iife.js', 'lib/katex/katex.min.js']),
     ('index.html', ['examentrainer.css', 'lib/katex/katex.min.css', 'kern.js', 'word.js', 'trainer.js']),
-    ('digitaal.js', ['lib/katex/katex.min.js', 'vormen/nask1-kb.json']),
-    ('digitaal.html', ['examentrainer.css', 'digitaal.css', 'lib/katex/katex.min.css', 'kern.js', 'digitaal-vormen.js', 'digitaal-teken.js', 'digitaal.js']),
+    ('digitaal.js', ['lib/katex/katex.min.js', 'vormen/nask1-kb.json', 'facet/nask1-kb.json']),
+    ('digitaal.html', ['examentrainer.css', 'digitaal.css', 'lib/katex/katex.min.css', 'kern.js', 'digitaal-vormen.js', 'digitaal-slot.js', 'digitaal-facet.js', 'digitaal-teken.js', 'digitaal.js']),
 ]
 
 

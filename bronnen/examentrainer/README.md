@@ -70,4 +70,18 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   en aan `versie.py`. Test: `node --test tests/examentrainer/vormen.test.cjs`.
 - **Stijl volgens de openbare digitale KB-examens (23-12-2026):** opdracht vet zonder pijltje, meerkeuze zonder letters (na
   inleveren wel, want het correctievoorschrift noemt de letter), vijf nummers met … onderin, markeerstift, en per vak alleen
-  de knoppen die daar horen (`HULPMIDDELEN` in `digitaal.js`). Er is geen inhoud uit Facet overgenomen; er staat alleen een link.
+  de knoppen die daar horen (`HULPMIDDELEN` in `digitaal.js`).
+- **Digitale examens KB NaSk1 uit Facet (23-12-2026):** tien examens (2021 tot en met 2026, 371 vragen) uit de openbare oefenomgeving,
+  met toestemming die JT telefonisch van het CvTE kreeg voor deze niet-commerciële site (#2079). Ze staan alleen in *Digitaal examen
+  oefenen*, los van `data/`: `site/examentrainer/facet/nask1-kb.json` en `facet/media/`. De gewone Examentrainer gebruikt ze niet.
+  - `digitaal-facet.js` toont de vragen en kijkt na met de regels van het examen zelf (183 vragen); bij de rest vinkt de leerling af.
+  - `bronnen/examentrainer/facet/zetom.py` maakt de bestanden. De ruwe examenbestanden staan bewust niet in deze repository.
+  - Aangepast ten opzichte van Facet: onze eigen tekenknoppen, simulaties en schuifknoppen; bij 2022-2 vraag 35 een krachtenschaal
+    (Facet toont de grootte op de pijl) en bij 2021-2 vraag 16 vakken in plaats van lijnen.
+  - De meetlat heeft bij sommige vragen een eigen schaal (`f.lat`), net als in Facet. Bij zulke vragen worden plaatjes niet verkleind.
+  - De makers van foto's en filmpjes staan per vraag op de informatiepagina van elk examen (`beeldbronnen`).
+  - Test: `node --test tests/examentrainer/facet.test.cjs`.
+  - **Beeld op slot (besluit JT 23-12-2026, #2079):** foto's en filmpjes van andere makers dan Cito/CvTE zijn versleuteld
+    (`*.slot`, 156 van de 384). De vragen, schema's en diagrammen zijn open. `digitaal-slot.js` vraagt het wachtwoord en onthoudt de
+    sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
+    `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.
