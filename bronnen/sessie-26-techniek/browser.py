@@ -122,7 +122,7 @@ with sync_playwright() as pw:
                 findings.append(module)
         page.goto(f"{args.url}/techniek/installatietechnieklab/#wisselaar/vrij")
         expect(page.get_by_text("Logaritmisch gemiddeld temperatuurverschil").first).to_be_visible()
-        page.get_by_label("Wisselaar", exact=True).select_option("plate")
+        page.get_by_label("Wisselaar", exact=True).select_option(label="Platenwisselaar (tegenstroom)")
         expect(page.locator("#doorsnede")).to_contain_text("twee buurkanalen")
         expect(page.locator("#doorsnede path[id^='pipe-']")).to_have_count(2)
         before = page.locator("#doorsnede").inner_html()

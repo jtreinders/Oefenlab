@@ -185,7 +185,33 @@ export const stromingslessen = [
       M('Lokale drukverandering', r.dp / 1000, 'kPa', 1), M('Lokale vloeistofsnelheid', r.v, 'm/s', 3),
       M('Eerste aankomst', p.lengte * (1 - p.meet / 4) / waveSpeed, 's', 3),
       M('Heen en terug', 2 * p.lengte / waveSpeed, 's', 3), M('Joukowsky-grens', rhoWater * waveSpeed * p.snelheid / 1000, 'kPa', 1)],
-    oefenen: {tijd: 0, metingen: ['Eerste aankomst', 'Heen en terug', 'Joukowsky-grens']},
+    oefenen: {
+      tijd: 0,
+      metingen: ['Eerste aankomst', 'Heen en terug', 'Joukowsky-grens'],
+      reken: [
+        {
+          id:'aankomst-drukgolf', niveau:0, doel:'Eerste aankomst', eenheid:'s', digits:3, gegeven:['lengte','meet'],
+          vraag: () => 'Bereken wanneer de eerste drukgolf het gekozen meetpunt bereikt. De klep zit aan het eind van de buis.',
+          formule: {juist:'t = (L − x)/a', fout:[['t = x/a', 'De drukgolf vertrekt bij de klep. x begint bij het reservoir.']]},
+          bereken: g => g.lengte * (1 - g.meet / 4) / waveSpeed,
+          invullen: () => 'Bereken x = L × meetpunt/4 en deel de afstand vanaf de klep door 1.000 m/s.'
+        },
+        {
+          id:'terugkeer-drukgolf', niveau:1, doel:'Heen en terug', eenheid:'s', digits:3, gegeven:['lengte'],
+          vraag: () => 'Bereken de tijd van de klep naar het reservoir en terug.',
+          formule: {juist:'t = 2L/a', fout:[['t = L/a', 'Voor een heen- en terugweg legt de golf de leidinglengte tweemaal af.']]},
+          bereken: g => 2 * g.lengte / waveSpeed,
+          invullen: () => 'Vermenigvuldig de lengte met twee en deel door 1.000 m/s.'
+        },
+        {
+          id:'joukowsky', niveau:2, doel:'Joukowsky-grens', eenheid:'kPa', digits:1, gegeven:['snelheid'],
+          vraag: () => 'Bereken met ρ = 998 kg/m³ en a = 1.000 m/s de drukstijging bij plots wegvallen van de uitstroomsnelheid.',
+          formule: {juist:'Δp = ρaΔv', fout:[['Δp = ½ρ(Δv)²', 'Bij deze drukgolf speelt de golfsnelheid een rol.']]},
+          bereken: g => rhoWater * waveSpeed * g.snelheid / 1000,
+          invullen: () => 'Bereken eerst in pascal met de afname van de vloeistofsnelheid. Deel door 1.000 voor kPa.'
+        }
+      ]
+    },
     draw: hammerView
   },
   {
