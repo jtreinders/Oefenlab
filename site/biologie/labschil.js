@@ -13,7 +13,7 @@
        reeksen:  [{n, legUit:[…], stappen:[{t, p, sc}]}],
        naslag:   html onder de uitleg,
        scenes:   {type: (g, S) => tekenen},   g = tekengereedschap (zie onder)
-       legenda:  {type: [[kleur, tekst], …]},
+       legenda:  {type: [[kleur, tekst], …]}, of {type: S => […]}
        beschrijf:(S) => tekst voor de schermlezer,
        fotos:    {id: {f, titel, zie, maker, licentie, bron}},
        tekeningen: idem, alleen voor de bronnenlijst,
@@ -95,7 +95,7 @@ export function startLab(L) {
     cv.style.visibility = f ? 'hidden' : ''; foto.hidden = fbron.hidden = !f;
     if (f) { foto.src = f.f; foto.alt = f.zie; fbron.textContent = `${f.maker} · ${f.licentie}`; }
     else cv.setAttribute('aria-label', L.beschrijf?.(S) || 'Beeld bij de uitleg');
-    const leg = f ? null : L.legenda?.[S.type];
+    const lg = L.legenda?.[S.type], leg = f ? null : typeof lg === 'function' ? lg(S) : lg;
     $('#legenda').innerHTML = (leg || []).map(([k, t]) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`).join('');
     if (cap) $('#caption').innerHTML = `<div class="f">${cap[0] || ''}</div><div class="hand">${cap[1] || ''}</div>`;
     $('#pauze').hidden = $('#opnieuw').hidden = !!f; $('#stage').classList.toggle('hoog', !!L.hoog?.includes(S.type)); VUIL = true;

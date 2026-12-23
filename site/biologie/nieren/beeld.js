@@ -1,13 +1,15 @@
 /* Nieren – alle beelden (canvas). */
 import { membraan, deeltje, pomp } from '../../gedeeld/celmembraan.js';
-import { regelkring } from '../../gedeeld/regelkring.js';
+import { regelkring, VLAK, blokBij } from '../../gedeeld/regelkring.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
-import { venster, hormoon } from '../processen.js';
+import { PROCES, proces, venster, hormoon } from '../processen.js';
+import { NIEREN, steroid } from './processen.js';
+Object.assign(PROCES, NIEREN);
 
 export const KRINGEN = {
   adh: { hoog: { waarde: 'osmotische waarde van het bloed', norm: '', receptor: 'osmoreceptoren', centrum: 'hypothalamus', signaal: 'meer ADH', effector: 'verzamelbuisjes', gevolg: 'meer water terug' }, laag: { signaal: 'minder ADH', gevolg: 'minder water terug' } },
-  raas: { hoog: { waarde: 'bloeddruk en bloedvolume', norm: '', receptor: 'cellen in de nier', centrum: 'nier en bijnierschors', signaal: 'minder renine', effector: 'nierbuisjes', gevolg: 'minder Na⁺ en water terug' }, laag: { signaal: 'aldosteron', gevolg: 'meer Na⁺ en water terug' } }
+  raas: { hoog: { waarde: 'bloeddruk', norm: '', receptor: 'cellen in de nier', centrum: 'bijnierschors', signaal: 'minder aldosteron', effector: 'nierbuisjes', gevolg: 'minder Na⁺ en water terug' }, laag: { signaal: 'aldosteron', gevolg: 'meer Na⁺ en water terug' } }
 };
 export const kring = (id, r) => ({ ...KRINGEN[id].hoog, ...(r < 0 ? KRINGEN[id].laag : {}), richting: r });
 
@@ -161,9 +163,11 @@ function staven(g, S) {
   g.kader(460, 340, () => { n.forEach((s, i) => { const x0 = 14 + i * 112, b = 262; g.tekst(s, x0 + 48, 34, { uitlijn: 'center', grootte: 16 }); g.lijn([[x0, b], [x0 + 98, b]], g.K.ink, 1.5); q[s].forEach((v, k) => { const h = Math.min(1, v / max[s]) * 190, x = x0 + 4 + k * 31; if (S.vraag && k === 2) return g.tekst('?', x + 13, b - 8, { uitlijn: 'center', grootte: 20 }); g.vak(x, b - h, 26, Math.max(1, h), 3, ['#e98a80', '#fff3b0', '#e0a93a'][k]); g.tekst(fmt(v, v < 10 ? 1 : 2), x + 13, b - h - 6, { uitlijn: 'center', grootte: 12 }); }); g.tekst(s === 'eiwit' ? 'g/L' : 'mmol/L', x0 + 48, b + 18, { uitlijn: 'center', grootte: 12, kleur: g.K.soft }); });
     [['#e98a80', 'bloedplasma'], ['#fff3b0', 'voorurine'], ['#e0a93a', 'urine']].forEach(([k, t], i) => { g.vak(60 + i * 130, 308, 16, 16, 3, k); g.tekst(t, 82 + i * 130, 321, { grootte: 14 }); }); });
 }
-const BLOK = { adh: { waarde: 'bloedWater', receptor: 'osmo', centrum: 'adhAf', effector: 'nierbuis' } };
+let SCHEMA = false;
+export const BLOK = { adh: { waarde: 'bloedWater', receptor: 'osmo', centrum: 'adhAf', effector: 'nierbuis' }, raas: { waarde: 'drukLaag', receptor: 'renine', centrum: 'aldoAf', effector: 'aldoWerk' } };
+export function raak(px, py, W, H) { if (!SCHEMA) return null; const [w, h] = VLAK, s = Math.min(W / w, H / h); return blokBij((px - (W - w * s) / 2) / s, (py - (H - h * s) / 2) / s) || null; }
 function kringbeeld(g, S) {
-  const r = S.r ?? 1, b = BLOK[S.kring];
-  regelkring(g, { ...kring(S.kring, r), stuk: S.stuk, verberg: S.verberg, ...(b && { signaalbeeld: (x, y) => hormoon(g, x, y, 'ADH', .9), venster: Object.fromEntries(Object.entries(b).map(([k, id], i) => [k, (x, y, w, h) => venster(g, id, x, y, w, h, { r, fase: 2 + i * .8 })])) }) });
+  const r = S.r ?? 1, b = S.kring === 'raas' && r > 0 ? null : BLOK[S.kring]; SCHEMA = !!S.tik;
+  regelkring(g, { ...kring(S.kring, r), stuk: S.stuk, tik: S.tik, verberg: S.verberg, ...(b && { signaalbeeld: (x, y) => S.kring === 'raas' ? steroid(g, x, y, .7) : hormoon(g, x, y, 'ADH', .9), venster: Object.fromEntries(Object.entries(b).map(([k, id], i) => [k, (x, y, w, h) => venster(g, id, x, y, w, h, { r, fase: 2 + i * .8 })])) }) });
 }
-export const SCENES = { nefron, filter, cel, henle, verzamel, stroom, staven, kring: kringbeeld };
+export const SCENES = { nefron, filter, cel, henle, verzamel, stroom, staven, kring: kringbeeld, proces: (g, S) => { SCHEMA = false; proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }); } };
