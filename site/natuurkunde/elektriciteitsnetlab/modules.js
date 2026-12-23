@@ -23,7 +23,7 @@ export const modules = {
     examples: [
       ['Spanning omlaag', [
         ['Volg de flux', 'De wisselspanning over de primaire spoel houdt de magnetische flux in de kern in beweging. Bij een open uitgang zie je de flux veranderen terwijl de secundaire stroom nul blijft.', { load: 0, losses: false }],
-        ['Tel de windingen', 'De tweede spoel heeft half zoveel windingen. In de open kring is U₂ dan half zo groot als U₁.', {}],
+        ['Tel de windingen', 'Eén getekende lus staat voor 50 windingen. De tweede spoel heeft half zoveel windingen. In de open kring is U₂ dan half zo groot als U₁.', {}],
         ['Sluit een belasting aan', 'Er gaat stroom lopen in beide spoelen. Schakel verliezen in en vergelijk het ingaande en uitgaande vermogen.', { load: 50, losses: true }],
       ]],
       ['Spanning omhoog', [

@@ -324,7 +324,7 @@ function tekenSlinger() {
   const bx = ox + Math.sin(th) * sc * L, by = oy + Math.cos(th) * sc * L, bw = 40 + 10 * Math.sqrt(S.M), bh = 30;
   ctx.fillStyle = '#8b95a7'; ctx.fillRect(ox - 70, oy - 8, 140, 8);
   ctx.strokeStyle = K.ink; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ox - 20, oy); ctx.lineTo(bx - 20, by); ctx.moveTo(ox + 20, oy); ctx.lineTo(bx + 20, by); ctx.stroke();
-  ctx.save(); ctx.translate(bx, by); ctx.rotate(-th); ctx.fillStyle = '#b07a3b'; ctx.fillRect(-bw / 2, 0, bw, bh); ctx.strokeRect(-bw / 2, 0, bw, bh); ctx.restore();
+  ctx.save(); ctx.translate(bx, by); ctx.fillStyle = '#b07a3b'; ctx.fillRect(-bw / 2, 0, bw, bh); ctx.strokeRect(-bw / 2, 0, bw, bh); if (t >= tInslag) { ctx.fillStyle = '#444'; ctx.fillRect(-bw / 2 + 6, bh / 2 - 2, 10, 4); } ctx.restore();
   if (t < tInslag) { const kx = 20 + (bx - bw / 2 - 20) * (t / tInslag); ctx.fillStyle = '#444'; ctx.fillRect(kx - 8, by + bh / 2 - 2, 10, 4); }
   ctx.setLineDash([4, 4]); ctx.strokeStyle = K.soft; ctx.beginPath(); ctx.moveTo(ox - 120, oy + sc * L + bh); ctx.lineTo(W - 10, oy + sc * L + bh); ctx.moveTo(ox - 120, oy + sc * L + bh - hmax * sc); ctx.lineTo(W - 10, oy + sc * L + bh - hmax * sc); ctx.stroke(); ctx.setLineDash([]);
   const verb = S.verberg && S.stil;

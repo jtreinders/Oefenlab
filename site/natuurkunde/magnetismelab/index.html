@@ -152,7 +152,10 @@ function vijlselEnKompas(polen,mags,opties){
 }
 function pijl(x1,y1,x2,y2,k,w=4){const a=Math.atan2(y2-y1,x2-x1);return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*8}" y2="${y2-Math.sin(a)*8}" stroke="${k}" stroke-width="${w}"/>`+pijlpunt(x2-Math.cos(a)*4,y2-Math.sin(a)*4,a,k,10);}
 function lamp(x,y,licht){const g=Math.max(0,Math.min(1,licht));return (g>0.05?`<circle cx="${x}" cy="${y}" r="${22+10*g}" fill="#fde68a" opacity="${(0.3+0.5*g).toFixed(2)}"/>`:'')+`<circle cx="${x}" cy="${y}" r="14" fill="${g>0.05?'#fde047':'#fff'}" stroke="${ink}" stroke-width="2"/><path d="M${x-7} ${y-7} L${x+7} ${y+7} M${x+7} ${y-7} L${x-7} ${y+7}" stroke="${ink}" stroke-width="1.5"/>`;}
-function batterij(x,y,omgekeerd=false){const l=omgekeerd?'+':'−',r=omgekeerd?'−':'+';return `<line x1="${x-6}" y1="${y-14}" x2="${x-6}" y2="${y+14}" stroke="${ink}" stroke-width="${omgekeerd?4:2}"/><line x1="${x+6}" y1="${y-8}" x2="${x+6}" y2="${y+8}" stroke="${ink}" stroke-width="${omgekeerd?2:4}"/>`+tekst(x-16,y-12,omgekeerd?'+':'−',{fs:15,w:700})+tekst(x+16,y-12,omgekeerd?'−':'+',{fs:15,w:700});}
+// lange dunne streep = plus, korte dikke streep = min; staand = in een verticale draad (min boven)
+function batterij(x,y,omgekeerd=false,staand=false){const p=omgekeerd?-6:6;const streep=(d,plus)=>`<line x1="${x+d}" y1="${y-(plus?14:8)}" x2="${x+d}" y2="${y+(plus?14:8)}" stroke="${ink}" stroke-width="${plus?2:5}"/>`;
+  const teken=staand?tekst(x-22,y-6,omgekeerd?'+':'−',{fs:15,w:700})+tekst(x-22,y+18,omgekeerd?'−':'+',{fs:15,w:700}):tekst(x-16,y-12,omgekeerd?'+':'−',{fs:15,w:700})+tekst(x+16,y-12,omgekeerd?'−':'+',{fs:15,w:700});
+  return `<g${staand?` transform="rotate(90 ${x} ${y})"`:''}>${streep(p,true)}${streep(-p,false)}</g>`+teken;}
 function wisselbron(x,y,txt='~'){return `<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-9} ${y} q4.5 -9 9 0 t9 0" fill="none" stroke="${ink}" stroke-width="2"/>`+(txt!=='~'?tekst(x,y+32,txt,{fs:12}):'');}
 function grafiekje(x,y,w,h,f,tNu,duur=4,max=1,label='U'){
   let d='';for(let i=0;i<=80;i++){const tt=tNu-duur+duur*i/80,v=f(tt)/max;d+=(i?'L':'M')+(x+w*i/80).toFixed(1)+' '+(y+h/2-v*h*0.45).toFixed(1);}
@@ -222,23 +225,22 @@ function tekenToepassing(){
     const aan=M.auto?Math.floor(t/1.6)%2===1:M.aan;
     // kring 1
     s+=tekst(130,30,'stroomkring 1 (klein)',{fs:13,w:700});
-    s+=`<path d="M90 300 L90 120 L150 120 M190 120 L230 120 L230 160 M230 290 L230 330 L90 330 L90 300" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(90,250);
+    s+=`<path d="M90 244 L90 120 L150 120 M190 120 L230 120 L230 160 M230 290 L230 330 L90 330 L90 256" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(90,250,false,true);
     s+=aan?`<line x1="150" y1="120" x2="190" y2="120" stroke="${ink}" stroke-width="3"/>`:`<line x1="150" y1="120" x2="186" y2="100" stroke="${ink}" stroke-width="3"/>`;
     s+=`<circle cx="150" cy="120" r="3" fill="${ink}"/><circle cx="190" cy="120" r="3" fill="${ink}"/>`+tekst(170,94,'schakelaar',{fs:11});
     s+=`<rect x="214" y="160" width="32" height="130" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`;
     for(let y=166;y<286;y+=10)s+=`<path d="M206 ${y} L254 ${y+6}" stroke="url(#mg-copper)" stroke-width="3"/>`;
     s+=tekst(268,300,'spoel met kern',{fs:12,a:'start'});
     // anker en contacten
-    const hoek=aan?7:0;
+    const hoek=aan?8.2:0,cy=aan?157:134;
     s+=`<g transform="rotate(${hoek} 200 140)"><rect x="200" y="132" width="180" height="12" fill="#6b7280" stroke="${ink}" stroke-width="1.5"/><rect x="372" y="140" width="10" height="10" fill="#d4a017" stroke="${ink}"/></g>`;
-    s+=`<circle cx="200" cy="138" r="5" fill="${ink}"/>`+tekst(300,124,'anker',{fs:12});
+    s+=`<circle cx="200" cy="138" r="5" fill="${ink}"/>`+tekst(256,124,'anker',{fs:12});
     s+=`<path d="M300 132 l0 -10 l-6 -4 l12 -8 l-12 -8 l12 -8 l-6 -4 l0 -12" fill="none" stroke="${ink}" stroke-width="1.5"/>`+tekst(318,80,'veer',{fs:12,a:'start'});
-    s+=`<rect x="370" y="176" width="14" height="8" fill="#d4a017" stroke="${ink}"/>`+tekst(400,172,'contacten',{fs:12,a:'start'});
+    s+=`<rect x="370" y="176" width="14" height="8" fill="#d4a017" stroke="${ink}"/>`+tekst(404,172,'contacten',{fs:12,a:'start'});
     // kring 2
-    s+=tekst(470,30,'stroomkring 2 (groot)',{fs:13,w:700});
-    s+=`<path d="M377 150 L377 110 L470 110 L470 80 M377 184 L377 330 L560 330 L560 220 M560 160 L560 80 L470 80" fill="none" stroke="${ink}" stroke-width="2"/>`;
-    s+=wisselbron(560,190)+tekst(560,232,'230 V',{fs:12})+lamp(470,240,aan?1:0);
-    s+=`<path d="M470 110 L470 226 M470 254 L470 330" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    s+=tekst(468,30,'stroomkring 2 (groot)',{fs:13,w:700});
+    s+=`<path d="M377 ${cy} Q392 ${cy-14} 392 ${cy-28} L392 80 L456 80 M484 80 L560 80 L560 174 M377 184 L377 330 L560 330 L560 206" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    s+=wisselbron(560,190)+tekst(538,194,'230 V',{fs:12,a:'end'})+lamp(470,80,aan?1:0);
     return s;
   }
   if(M.soort==='reed'){
@@ -247,13 +249,13 @@ function tekenToepassing(){
     const buig=dicht?5:0;
     s+=`<path d="M150 200 L298 ${200-6+buig}" stroke="#6b7280" stroke-width="5"/><path d="M450 200 L302 ${200+6-buig}" stroke="#6b7280" stroke-width="5"/>`;
     s+=tekst(300,250,'ijzeren tongetjes',{fs:12});
-    s+=`<path d="M150 200 L80 200 L80 90 L250 90 M350 90 L520 90 L520 200 L450 200" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(80,150)+lamp(300,90,dicht?1:0);
+    s+=`<path d="M150 200 L80 200 L80 156 M80 144 L80 90 L286 90 M314 90 L520 90 L520 200 L450 200" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(80,150,false,true)+lamp(300,90,dicht?1:0);
     s+=staafmagneet(mx,320,0)+tekst(mx,360,'magneet',{fs:12});
     s+=tekst(300,392,dicht?'Magneet dichtbij: de tongetjes trekken elkaar aan, het contact is dicht.':'Magneet ver weg: het contact is open.',{fs:13,w:700});
     return s;
   }
   // luidspreker
-  const i=Math.sin(2*Math.PI*M.f*t),dx=14*i;
+  const i=Math.sin(2*Math.PI*M.f*t),dx=-14*i; // Z naast de N van de vaste magneet: aantrekken, dus naar links
   s+=`<rect x="120" y="130" width="80" height="140" rx="5" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`+tekst(160,290,'vaste magneet',{fs:12});
   s+=tekst(160,205,'N',{fs:20,w:700,k:'#fff'});
   s+=`<rect x="${200+dx}" y="170" width="34" height="60" fill="url(#mg-copper)" stroke="${ink}" stroke-width="1.5"/>`+tekst(217+dx,160,'spoel',{fs:12});
@@ -287,8 +289,8 @@ function tekenOpwekken(){
   s+=`<rect x="310" y="160" width="130" height="40" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`;
   for(let k=0;k<9;k++){const xx=330+k*11;s+=`<ellipse cx="${xx}" cy="180" rx="5" ry="30" fill="none" stroke="url(#mg-copper)" stroke-width="3"/>`;}
   s+=tekst(375,140,'spoel met kern',{fs:12});
-  s+=`<path d="M440 170 L520 170 L520 80 M440 190 L540 190 L540 80" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(530,64,Math.abs(U)/Um);
-  s+=grafiekje(300,250,290,130,tt=>K.dynamoSpanning(M.ON,M.n,tt),t,3,Math.max(1,Um),'spanning (wisselspanning)');
+  s+=`<path d="M440 170 L520 170 L520 80 M440 190 L540 190 L540 80" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(530,64,Math.min(1,Math.abs(U)/6))+tekst(530,30,'lamp van 6 V',{fs:11});
+  s+=grafiekje(300,250,290,130,tt=>K.dynamoSpanning(M.ON,M.n,tt),t,3,Math.max(6,Um),`spanning, schaal ${komma(-Math.max(6,Um),0)} tot ${komma(Math.max(6,Um),0)} V`);
   return s;
 }
 const hist=[];function meterGeschiedenis(tt){let best=0,bd=1e9;for(const [ht,u] of hist){const d=Math.abs(ht-tt);if(d<bd){bd=d;best=u;}}return bd<0.2?best:0;}
@@ -308,13 +310,13 @@ function tekenTrafo(){
   const fl=M.wissel?Math.sin(2*Math.PI*0.7*t):1;
   if(Math.abs(fl)>0.15)for(const [x,y,a] of [[300,107,0],[300,293,Math.PI],[413,200,Math.PI/2],[187,200,-Math.PI/2]])s+=pijlpunt(x,y,a+(fl<0?Math.PI:0),'#1d4fd8',9);
   // bron en belasting
-  s+=`<path d="M163 150 L60 150 L60 180 M60 220 L60 250 L163 250" fill="none" stroke="${ink}" stroke-width="2"/>`+(M.wissel?wisselbron(60,200):batterij(60,200)+`<line x1="60" y1="180" x2="60" y2="186" stroke="${ink}" stroke-width="2"/><line x1="60" y1="214" x2="60" y2="220" stroke="${ink}" stroke-width="2"/>`);
+  s+=`<path d="M163 150 L60 150 L60 180 M60 220 L60 250 L163 250" fill="none" stroke="${ink}" stroke-width="2"/>`+(M.wissel?wisselbron(60,200):batterij(60,200,false,true)+`<path d="M60 180 V194 M60 206 V220" stroke="${ink}" stroke-width="2"/>`);
   s+=`<path d="M437 150 L540 150 L540 186 M540 214 L540 250 L437 250" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(540,200,M.verbergUs?0:Us>0?1:0);
   const vak=(x,y,regels)=>`<rect x="${x-62}" y="${y}" width="124" height="${regels.length*20+10}" rx="6" fill="#fff" stroke="#c9d4e5"/>`+regels.map((r,i)=>tekst(x,y+22+i*20,r,{fs:13,w:i?400:700})).join('');
-  s+=vak(80,290,[`Up = ${fmtU(M.Up)}`,M.verbergUs?'Ip = ?':`Ip = ${fmtI(Ip)}`]);
+  s+=vak(80,290,[`Up = ${fmtU(M.Up)}`,M.verbergUs?'Ip = ?':M.wissel?`Ip = ${fmtI(Ip)}`:'Ip is groot']);
   s+=vak(520,290,[M.verbergUs?'Us = ? V':`Us = ${fmtU(Us)}`,M.verbergUs?'Is = ?':`Is = ${fmtI(Is)}`]);
   // Tijdens een vraag (verbergUs) verklapt deze zin het antwoord; pas na het antwoord tonen.
-  if(!M.verbergUs)s+=tekst(300,392,M.wissel?(M.Ns>M.Np?'Meer windingen aan de secundaire kant: de spanning gaat omhoog.':M.Ns<M.Np?'Minder windingen aan de secundaire kant: de spanning gaat omlaag.':'Evenveel windingen: dezelfde spanning.'):'Gelijkspanning: het veld in de kern verandert niet. Er komt geen spanning uit.',{fs:13,w:700});
+  if(!M.verbergUs)s+=tekst(300,392,M.wissel?(M.Ns>M.Np?'Meer windingen aan de secundaire kant: de spanning gaat omhoog.':M.Ns<M.Np?'Minder windingen aan de secundaire kant: de spanning gaat omlaag.':'Evenveel windingen: dezelfde spanning.'):'Gelijkspanning: het veld verandert niet, dus Us = 0 V. De spoel wordt wel heet.',{fs:13,w:700});
   return s;
 }
 const fmtU=u=>u>=1000?`${komma(u,0)} V`:`${komma(u,1)} V`;

@@ -333,7 +333,7 @@ function deeltjes(c,x0,y0,w,h,t,p){
   const kolom=Math.floor((xb-xa)/dx);
   for(let x=xa;x<xb;x+=4){
     const rel=x-xa;if(rel>front)break;
-    const comp=-Math.cos(2*Math.PI*(fvis*t-rel/lam));
+    const comp=Math.cos(2*Math.PI*(fvis*t-rel/lam)); // dichtheid ∝ −du/dx, bij uitwijking u = sin(…)
     if(comp>0){c.fillStyle=`rgba(194,65,12,${(.16*comp*a/.6).toFixed(3)})`;c.fillRect(x,by-hh-4,4,2*hh+8);}
   }
   for(let i=0;i<=kolom;i++){

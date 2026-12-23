@@ -11648,5 +11648,28 @@
     ],
     "status": "concept",
     "publicatiebewijs": null
+  },
+  {
+    "id": "natuurkunde-beeldfouten-20261223",
+    "publicatiedatum": null,
+    "titel": "Kloppende beelden in zestien natuurkundelabs",
+    "omschrijving": "Onder meer het relais, de katrollen, de geluidsgolf, de slinger en de zekering laten nu zien wat er echt gebeurt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkundelabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2155
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/index.html",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/onderzoeken/beeld.js",
+      "natuurkunde/energielab/index.html"
+    ]
   }
 ]
