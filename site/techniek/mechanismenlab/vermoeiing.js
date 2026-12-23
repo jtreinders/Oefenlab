@@ -43,8 +43,14 @@ function sNkromme(p,s) {
   </g>`;
 }
 
+// Krachtenschaal zoals in Druk: een vast lijntje van 1, 2 of 5 × 10^n newton; de langste pijl past in de ruimte.
+function schaal(F,ruimte){
+  const ruw=F/2,m=10**Math.floor(Math.log10(ruw)),per=[1,2,5,10].map(k=>k*m).find(v=>v>=ruw*(1-1e-9)),lijn=ruimte/2;
+  return {L:F/per*lijn,lijntje:(x,y)=>`<g class="krachtenschaal"><path d="M${x} ${y-6}V${y+6}M${x} ${y}H${x+lijn}M${x+lijn} ${y-6}V${y+6}" fill="none" stroke="#22354a" stroke-width="3"/>${text(per.toLocaleString('nl-NL')+' N',x+lijn+8,y+5,'start')}</g>`};
+}
 function teken(p,s,t,v){
   if(v.overlay==='S–N-kromme')return sNkromme(p,s);
+  const F=schaal(p.kracht,72);
   const scheur=s.verbruik===null?0:begrens((s.verbruik-0.65)/0.35);
   const fase=s.hoek*180/Math.PI;
   const rechts=scheur>=1?18:0;
@@ -55,10 +61,10 @@ function teken(p,s,t,v){
     ${shaft(328+rechts,182,191-rechts,36+(p.diameter-16))}
     <g transform="translate(${432+rechts} 182) scale(.43 1)"><g transform="rotate(${fase})">
       <circle r="30" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><path d="M0 -26V-13" stroke="#ad461e" stroke-width="6"/>${bolt(0,0,9)}</g></g>
-    <path d="M492 87V155" stroke="#af471e" stroke-width="4" marker-end="url(#pijl)"/>
+    <path d="M492 ${155-F.L}V155" stroke="#af471e" stroke-width="${Math.min(4,F.L/8)}" marker-end="url(#pijl)"/>${F.lijntje(40,38)}
     <path d="M327 162v${35*scheur}l${7*scheur} ${4*scheur}" fill="none" stroke="#ad461e" stroke-width="4"/>
     ${label('Inklemming',73,73,137,123)}${label('Overgang',318,113,321,159)}
-    ${label('Constante dwarslast',566,62,495,87,'end')}
+    ${label('Constante dwarslast',566,62,495,155-F.L/2,'end')}
     ${label('Meedraaiende markering',561,274,430,208,'end')}
     ${text(scheur>=1?'Modellevensduur bereikt':scheur>0?'Scheurgroei in de onderwijsdoorsnede':'Bij elke omwenteling wisselen trek en druk.',320,334)}`;
 }

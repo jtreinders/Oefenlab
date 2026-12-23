@@ -42,9 +42,22 @@ const arrow = (x, y, dx, dy, color, dashed = false) => {
   const endX = x + dx;
   const endY = y + dy;
   const a = Math.atan2(dy, dx);
+  const kop = Math.min(10, Math.hypot(dx, dy) * 0.7);
   return line(x, y, endX, endY, color, 3, dashed ? 'stroke-dasharray="6 4"' : '') +
-    poly(`M ${f(endX - 10 * Math.cos(a - 0.55))} ${f(endY - 10 * Math.sin(a - 0.55))} L ${f(endX)} ${f(endY)} L ${f(endX - 10 * Math.cos(a + 0.55))} ${f(endY - 10 * Math.sin(a + 0.55))}`, 'none', color, 3);
+    poly(`M ${f(endX - kop * Math.cos(a - 0.55))} ${f(endY - kop * Math.sin(a - 0.55))} L ${f(endX)} ${f(endY)} L ${f(endX - kop * Math.cos(a + 0.55))} ${f(endY - kop * Math.sin(a + 0.55))}`, 'none', color, 3);
 };
+// Krachtenschaal zoals in Druk: een vast lijntje van 1, 2 of 5 × 10^n newton. Bij Oefenen niet op schaal,
+// want de lengte mag het antwoord niet verraden.
+let opSchaal = true;
+function krachtenschaal(kracht, ruimte) {
+  const max = Math.abs(kracht), ruw = max / 2 || 1, m = 10 ** Math.floor(Math.log10(ruw)), lijn = ruimte / 2;
+  const per = [1, 2, 5, 10].map(k => k * m).find(v => v >= ruw * (1 - 1e-9));
+  const waarde = opSchaal ? `${per.toLocaleString('nl-NL')} N` : 'Krachtpijlen niet op schaal';
+  return {
+    lengte: v => opSchaal ? Math.abs(v) / per * lijn : v ? ruimte * 0.6 : 0,
+    lijntje: (x, y) => !max ? '' : `<g class="krachtenschaal">${opSchaal ? poly(`M${x} ${y - 6}V${y + 6}M${x} ${y}H${x + lijn}M${x + lijn} ${y - 6}V${y + 6}`, 'none', ink, 3) : ''}${label(opSchaal ? x + lijn + 8 : x < 300 ? 170 : 345, y + 5, waarde, ink, 'start', 15)}</g>`,
+  };
+}
 
 function coil(x, y, end, size = 10) {
   const length = end - y;
@@ -96,7 +109,8 @@ function disc(s) {
   const outerPad = 345 - gap - 10;
   const innerPad = 366 + gap;
   const fluid = s.bar > 0 ? blue : steel;
-  const forceLength = 14 + 17 * clamp(s.pistonForce / 18000, 0, 1);
+  const schaal = krachtenschaal(s.bar > 0 ? s.pistonForce : 0, 40);
+  const forceLength = schaal.lengte(s.pistonForce);
   return label(160, 30, 'Vooraanzicht', ink, 'middle', 19) +
     label(360, 30, 'Doorsnede klauw', ink, 'middle', 19) +
     rotor(146, 145, 83, s.angle) +
@@ -112,7 +126,7 @@ function disc(s) {
     box(405,105,4,43,'#394746',0) +
     poly('M457 119 H502 V73 H524', 'none', fluid, 7) +
     (s.bar > 0 ? arrow(outerPad - 5 - forceLength, 165, forceLength, 0, orange) +
-      arrow(innerPad + 16 + forceLength, 165, -forceLength, 0, orange) : '') +
+      arrow(innerPad + 16 + forceLength, 165, -forceLength, 0, orange) + schaal.lijntje(230, 266) : '') +
     (s.omega > 0.1 ? arrow(85, 67, 25, -14, blue) : '') +
     callout(22, 256, 'Remschijf', 108, 217) +
     callout(245, 58, 'Remklauw', 326, 77) +
@@ -123,6 +137,8 @@ function disc(s) {
 
 function drum(s) {
   const spread = s.bar > 0 ? 6 : 0;
+  const schaal = krachtenschaal(s.bar > 0 ? s.pistonForce : 0, 44);
+  const lang = schaal.lengte(s.pistonForce);
   return rotor(278, 144, 105, s.angle, true) +
     rotate(-spread, 228, 223, poly('M227 223 C180 198 174 124 220 77 L230 86 C192 127 194 188 232 211 Z', material('metal')) +
       poly('M217 85 C178 120 175 184 213 213', 'none', material('pad'), 10)) +
@@ -134,7 +150,7 @@ function drum(s) {
     circle(277,90,7,'#63737a',ink,1.4) + fastener(277,90,4) +
     rotate(-90, 275, 119, coil(275, 68 - spread, 169 + spread, 7)) +
     fastener(228,223,8) + fastener(328,223,8) + fastener(202,145) + fastener(354,145) +
-    (s.bar > 0 ? arrow(222, 90, -25, 0, orange) + arrow(334, 90, 25, 0, orange) : '') +
+    (s.bar > 0 ? arrow(222, 90, -lang, 0, orange) + arrow(334, 90, lang, 0, orange) + schaal.lijntje(440, 24) : '') +
     (s.omega > 0.1 ? arrow(266, 24, 43, 3, blue) : '') +
     callout(12, 72, 'Trommel', 201, 74) + callout(370, 59, 'Wielcilinder', 284, 87) +
     callout(10, 239, 'Aflopende schoen', 195, 175) +
@@ -210,6 +226,7 @@ function steering(s) {
   const press = s.help > 0 && s.type === 'hydraulisch';
   const power = s.help > 0 && s.type === 'elektrisch';
   const fluid = press ? blue : steel;
+  const schaal = krachtenschaal(s.help, 70);
   return rotate(s.position * 110, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
     line(94, 68, 156, 68, ink, 7) + line(125, 68, 125, 102, ink, 7) + circle(125, 68, 10, steel)) +
     poly('M156 86 L204 134', 'none', material('metal'), 8) + circle(179, 110, 6, material('cast')) +
@@ -234,7 +251,7 @@ function steering(s) {
         box(172, 92, 48, 21, cream) + poly('M220 104 H409 V188 H364', 'none', power ? blue : steel, 3) +
         label(232, 93, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
         label(286, 220, 'Handkracht via stuurkolom', ink, 'middle')) +
-    (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * (22 + s.help / 110), 0, orange) : '') +
+    (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * schaal.lengte(s.help), 0, orange) + schaal.lijntje(430, 24) : '') +
     callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157) +
     punt('Rondsel', 202, 132) + punt('Spoorstang', 130 + shift / 2, 179) + punt('Wiel', 62, 230);
 }
@@ -297,6 +314,7 @@ function axle(s) {
 export function draw(id, frame, context) {
   alsPunten = Boolean(context?.punten);
   zonderStatus = Boolean(context?.zonderStatus);
+  opSchaal = !context?.oefenen;
   try { return drawingDefs + tekening(id, frame, context); } finally { alsPunten = zonderStatus = false; }
 }
 
