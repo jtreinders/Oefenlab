@@ -11357,6 +11357,48 @@
     ]
   },
   {
+    "id": "de-stad",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: De stad",
+    "omschrijving": "Zie Groningen groeien van 1900 tot nu, schat op luchtfoto's hoe oud een wijk is en ontdek hoe steden in de wereld veranderen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2067
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/index.html",
+      "aardrijkskunde/de-stad/lab.js",
+      "aardrijkskunde/de-stad/model.js"
+    ]
+  },
+  {
+    "id": "aardrijkskunde-doorsneden",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
+    "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2071
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js",
+      "aardrijkskunde/hoe-nederland-ontstond/foto/veen-3.webp",
+      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js"
+    ]
+  },
+  {
     "id": "warmtepomp-doorsneden",
     "publicatiedatum": null,
     "titel": "Warmtepomp en koelkast: kijk in de onderdelen",

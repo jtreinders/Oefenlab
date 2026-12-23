@@ -27,7 +27,7 @@ function toon(b, { alt = '', kop = '', onder = '', vraag = false, klik = false }
   if (img.getAttribute('src') !== src) img.src = src;
   img.alt = f ? f.zie : alt;
   $('#vlak').classList.toggle('klik', klik); $('#speld').hidden = true; licht(null);
-  $('#bron').innerHTML = f ? `Foto: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : bronVan(b);
+  $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : bronVan(b);
   $('#caption').innerHTML = vraag ? 'Kijk goed naar het beeld.' : `<div class="f">${kop}</div>${onder}`;
 }
 // Maakt alles behalve één landschap doffer.
@@ -51,8 +51,8 @@ function render() {
 }
 
 /* ---------- Vrij proberen ---------- */
-const PROEVEN = [['tijd', 'Schuif door de tijd'], ['punt', 'Geschiedenis van één plek'], ['plek', 'Lees het landschap']];
-const V = { proef: 'tijd', k: 0, land: '', x: 40, y: 92, plek: 0, beeld: 'lucht', gok: '' };
+const PROEVEN = [['tijd', 'Schuif door de tijd'], ['punt', 'Geschiedenis van één plek'], ['plek', 'Lees het landschap'], ['veen', 'De bodem zakt']];
+const V = { proef: 'tijd', k: 0, land: '', x: 40, y: 92, plek: 0, beeld: 'lucht', gok: '', veen: 0 };
 const info = t => `<details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>${t}</p></div></details>`;
 function renderVrij() {
   const i = PROEVEN.findIndex(p => p[0] === V.proef), n = PROEVEN.length;
@@ -64,7 +64,7 @@ function renderVrij() {
   const kies = (k, f) => { stop(); V.proef = k; renderVrij(); if (f) $(f).focus(); };
   $('#pkies').onchange = e => kies(e.target.value, '#pkies');
   $('#pvor').onclick = () => kies(PROEVEN[(i + n - 1) % n][0], '#pvor'); $('#pvol').onclick = () => kies(PROEVEN[(i + 1) % n][0], '#pvol');
-  ({ tijd: proefTijd, punt: proefPunt, plek: proefPlek })[V.proef]();
+  ({ tijd: proefTijd, punt: proefPunt, plek: proefPlek, veen: proefVeen })[V.proef]();
 }
 function grafiek(land) {
   const B = 520, H = 170, L = 62, R = 14, T = 12, O = 32, max = Math.max(...TIJD.map((_, k) => opp(k, land)), 1000) * 1.08;
@@ -119,6 +119,17 @@ function proefPlek() {
   $('#gok').onchange = e => { V.gok = e.target.value; };
   $('#bekijk').onclick = () => { $('#uit').innerHTML = `<div class="fb info">${V.gok ? `<b>${V.gok === p.wie ? 'Je voorspelling klopt.' : `Gemaakt door: ${p.wie}.`}</b> ` : ''}<b>${p.naam}.</b> ${p.soort} in ${p.deel}-Nederland.<br>${p.t}</div>`; };
   f();
+}
+
+const VEEN = [['Vroeger', 'Het veen is nat en ligt hoger dan het water.', 'Er zijn nog geen sloten. Het huis staat op palen die tot in het zand gaan.'], ['Na het graven van sloten', 'Het land is even hoog als het water.', 'Het water loopt via sloten weg. Er komt lucht bij het veen. Plantenresten verteren en de bodem klinkt in.'], ['Nu', 'Het land ligt ver onder het water.', 'Een dijk houdt het water tegen en een gemaal pompt regenwater weg. Het huis staat op palen en zakt niet mee.']];
+const DIKTE = [100, 88, 51]; // dikte van de veenlaag in de beelden, in procenten van het begin
+function proefVeen() {
+  $('#proef').innerHTML = `<p>Mensen willen op het veen wonen en boeren. Schuif door de tijd. Wat zakt er wel en wat niet?</p>
+    <p class="jaar" id="jaar"></p><input type="range" id="veen" min="0" max="2" value="${V.veen}" aria-label="Tijd" style="min-height:44px"><div id="uit" aria-live="polite"></div>`;
+  const f = () => { const [kop, kort, t] = VEEN[V.veen]; $('#jaar').textContent = kop; $('#veen').setAttribute('aria-valuetext', kop);
+    $('#uit').innerHTML = `<div class="fb info"><b>${kort}</b> ${t}</div><h3>Dikte van het veen in dit beeld: ${DIKTE[V.veen]}%</h3><div style="height:16px;border-radius:4px;background:var(--vak-soft)"><div style="height:100%;width:${DIKTE[V.veen]}%;border-radius:4px;background:#4a2f1c"></div></div>`;
+    toon('f:veen' + (V.veen + 1), { kop, onder: 'Bruin is veen, geel is zand. Let op het huis, de palen en het water rechts. In het echt duurt dit honderden jaren.' }); };
+  $('#veen').oninput = e => { V.veen = +e.target.value; f(); }; f();
 }
 
 /* ---------- Uitleg ---------- */

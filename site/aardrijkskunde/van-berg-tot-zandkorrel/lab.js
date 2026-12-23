@@ -22,7 +22,7 @@ function toon(sleutel, { vraag = false, onder = '', kop = '', grafiek = '' } = {
   }
   stage.hidden = !f; $('.viewer-card').hidden = !f;
   if (f) $('#foto').alt = f.zie;
-  $('#bron').innerHTML = f ? `Foto: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
+  $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
   $('#grafiek').innerHTML = grafiek; $('#grafiek').hidden = !grafiek;
   $('#caption').innerHTML = vraag ? (f ? 'Kijk goed naar de foto.' : 'Bij deze vraag hoort geen foto.') : `<div class="f">${kop}</div>${onder}`;
 }
@@ -49,6 +49,9 @@ function profiel(stap) {
     ${[1000, 2000, 3000].map(h => `<text class="tik" x="${L - 5}" y="${ky(h) + 4}" text-anchor="end">${nl(h)}</text>`).join('')}
     <circle class="punt" cx="${kx(s.km)}" cy="${ky(hoogte(s.km))}" r="8"/>`, 'afstand vanaf de bergtop (km), begin uitgerekt', 'hoogte (m)', `Hoogtelijn van de rivier. De steen is op ${s.km} km, op ${nl(hoogte(s.km))} meter hoogte.`);
 }
+// Overzichtsbeeld met een stip op de plek van de steen (2400 x 1000)
+const PLEK_IN_BEELD = [[92, 95], [445, 425], [640, 590], [900, 625], [1290, 610], [1790, 605], [1850, 520], [2120, 850]];
+const overzicht = stap => `<div class="overzicht"><img src="foto/berg-tot-zee.webp" width="1400" height="583" alt="Doorsnede van hooggebergte links naar zee rechts. De stip staat bij: ${REIS[stap].naam.toLowerCase()}."><span style="left:${PLEK_IN_BEELD[stap][0] / 24}%;top:${PLEK_IN_BEELD[stap][1] / 10}%"></span></div><p class="small">Overzicht gemaakt met AI (ChatGPT), niet op schaal.</p>`;
 const lg = Math.log10, hx = d => L + (B - L - R) * (lg(d) + 3) / 6, hy = v => H - O - (H - O - T) * (lg(v) + 1) / 4;
 function stroomgrafiek(d, v) {
   const a = LOSMAKEN.map(([x, y]) => [hx(x), hy(y)]), b = NEERLEGGEN.map(([x, y]) => [hx(x), hy(y)]);
@@ -122,7 +125,7 @@ function proefReis() {
     <table class="telling"><tbody><tr><th scope="row">Plek</th><td id="r1"></td></tr><tr><th scope="row">Wat gebeurt er?</th><td id="r2"></td></tr><tr><th scope="row">De steen is nu</th><td id="r3"></td></tr><tr><th scope="row">Grootte</th><td id="r4"></td></tr></tbody></table>`;
   const f = () => { const s = REIS[V.reis]; $('#o-reis').textContent = `${V.reis + 1} van ${REIS.length}`; $('#s-reis').value = V.reis; $('#s-reis').setAttribute('aria-valuetext', s.naam);
     $('#r1').textContent = s.naam; $('#r2').textContent = s.wat; $('#r3').textContent = s.korrel; $('#r4').textContent = s.maat;
-    toon(s.foto, { kop: s.naam, onder: s.t, grafiek: profiel(V.reis) }); };
+    toon(s.foto, { kop: s.naam, onder: s.t, grafiek: overzicht(V.reis) + profiel(V.reis) }); };
   const knop = aan => { $('#rspeel').textContent = aan ? 'Pauzeren' : '▶ Speel de reis af'; };
   $('#s-reis').oninput = e => { stop(); knop(false); V.reis = +e.target.value; f(); };
   $('#rspeel').onclick = () => { if (!klok && V.reis === REIS.length - 1) { V.reis = 0; f(); }
