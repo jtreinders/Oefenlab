@@ -35,14 +35,9 @@
 .mattabel td:first-child{font-weight:700;white-space:nowrap}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
 .decide.trekdruk .a{background:#dbeafe;border-color:#2563eb}.decide.trekdruk .b{background:#fde2df;border-color:#c0392b}
-@media (max-width:880px){body.vraag-actief .stage{height:150px;aspect-ratio:auto}.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;left:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
-  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
-}
+@media (max-width:880px){.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -60,14 +55,14 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="De constructie in beeld">
+    <aside class="viewer-card beeld-klein knop-links" aria-label="De constructie in beeld">
       <p class="small">Krachtpijlen zijn niet op schaal.</p>
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 480" role="img" aria-label="Brug met krachten in de staven"><g id="teken"></g><g id="klik"></g></svg></div>
       <div class="vbar">
         <span class="seg" id="scenekeuze" role="group" aria-label="Soort constructie"><button type="button" data-s="vakwerk" aria-pressed="true">Vakwerkbrug</button><button type="button" data-s="tui" aria-pressed="false">Tuibrug</button><button type="button" data-s="balk" aria-pressed="false">Balk</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipGetal" aria-pressed="false">Getallen</button>
-        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
       <div class="legend" id="legenda"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
