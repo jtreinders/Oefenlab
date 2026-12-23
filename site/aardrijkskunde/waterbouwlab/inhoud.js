@@ -1,5 +1,5 @@
-import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt } from './model.js';
-import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, delen } from './beeld.js';
+import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt, polderTypes } from './model.js';
+import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, polderTypesView, delen } from './beeld.js';
 import { levels } from './vragen.js';
 export { levels };
 
@@ -133,6 +133,27 @@ const polder = {
   },
 };
 
+const types = {
+  id:'soorten',title:'Soorten polders · de bodem zakt',
+  intro:'Er zijn drie soorten polders. Kies er een en laat de tijd lopen. Kijk wat er met de hoogte van het land gebeurt. Een tijdstap is 50 jaar.',
+  research:'Welke polder zakt het meest? Zet daarna bij de veenpolder het waterpeil vanaf nu hoog. Wat verandert er tot 2100?',
+  recap:'Een veenpolder is ontgonnen veen en zakt nog steeds. Een droogmakerij is een leeggepompt meer en ligt het diepst. Een zeekleipolder is bedijkte klei en ligt het hoogst.',
+  limit:'Afgeronde lesmodellen, geen echte polders. Veen daalt nu gemiddeld ongeveer 8 mm per jaar, met grote verschillen. Dat een hoog peil de daling halveert, is een aanname. De stijging van het water buiten na 2025 is gekozen, niet voorspeld.',
+  fields:[
+    choice('soort','Soort polder','veen',Object.entries(polderTypes).map(([id,{naam}])=>[id,naam]),true),
+    {...choice('peil','Waterpeil in de sloten vanaf nu','laag',[['laag','Laag: droog land, goed voor zware machines'],['hoog','Hoog: nat land, het veen blijft langer goed']]),show:p=>p.soort==='veen'},
+  ],
+  steps:[
+    ['Veenpolder: van hoog naar laag','Rond het jaar 1000 lag het veen hoger dan de rivier. Boeren groeven sloten. Het water liep weg en er kwam lucht bij het veen.'],
+    ['Het veen zakt','Veen bestaat uit plantenresten. In de lucht verteren ze en komt CO₂ vrij. Het droge veen klinkt ook in. Het land komt lager te liggen dan het water. Eerst pompten windmolens, nu gemalen.'],
+    ['Droogmakerij: een leeg meer','Mensen legden een ringdijk en een ringvaart om een meer. Molens pompten het leeg. De bodem van het meer werd land. Daarom ligt een droogmakerij diep.'],
+    ['Zeekleipolder: land van de zee','De zee legde klei neer. Was dat hoog genoeg, dan kwam er een dijk omheen. Klei zakt weinig. Daarom ligt deze polder hoger dan de andere twee.'],
+  ],
+  init:p=>({year:polderTypes[p.soort].start}),view:polderTypesView,ready:(_p,s)=>s.year<2100,
+  tick(_p,s,seconds){ const year=Math.min(2100,s.year+seconds*50); return {sim:{year},done:year>=2100}; },
+  example(p,i){ p.soort=['veen','veen','droog','klei'][i]; return {year:[1000,2025,2025,2025][i]}; },
+};
+
 const wastewater = {
   id:'zuivering',title:'Verdieping · afvalwaterzuivering',
   intro:'Volg afvalwater door vier zuiveringsstappen zoals bij een Nederlandse rioolwaterzuivering. De stapgrootte is één modeluur.',
@@ -178,4 +199,4 @@ const overview = {
   example(_p,i){ return {focus:['polder','dijk','gemaal',''][i]}; },
 };
 
-export const modules = [overview,lock,levee,polder,wastewater];
+export const modules = [overview,lock,levee,polder,types,wastewater];

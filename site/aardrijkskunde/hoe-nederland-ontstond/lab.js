@@ -26,7 +26,8 @@ function toon(b, { alt = '', kop = '', onder = '', vraag = false, klik = false }
   const f = b.startsWith('f:') ? FOTO[b.slice(2)] : null, src = f ? 'foto/' + f.f : b, img = $('#beeld');
   if (img.getAttribute('src') !== src) img.src = src;
   img.alt = f ? f.zie : alt;
-  $('#vlak').classList.toggle('klik', klik); $('#speld').hidden = true; licht(null);
+  $('#vlak').classList.toggle('klik', klik); $('#speld').hidden = true;
+  const v = $('#vlak'); if (klik) { v.tabIndex = 0; v.setAttribute('role', 'application'); v.setAttribute('aria-label', 'Kaart. Verplaats de stip met de pijltjestoetsen. Houd shift ingedrukt voor kleine stappen.'); } else ['tabindex', 'role', 'aria-label'].forEach(a => v.removeAttribute(a)); licht(null);
   $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : bronVan(b);
   $('#caption').innerHTML = vraag ? 'Kijk goed naar het beeld.' : `<div class="f">${kop}</div>${onder}`;
 }
@@ -93,14 +94,16 @@ function proefTijd() {
 }
 const ORIENT = [['Amsterdam', 121, 487], ['Rotterdam', 92, 437], ['Utrecht', 137, 456], ['Groningen', 234, 582], ['Leeuwarden', 182, 579], ['Middelburg', 32, 391], ['Lelystad', 160, 500], ['Assen', 234, 557], ['Apeldoorn', 194, 469], ['Tilburg', 133, 397], ['Maastricht', 176, 318]];
 function proefPunt() {
-  $('#proef').innerHTML = `<p>Klik op de kaart of kies een stad. Welke landschappen waren daar?</p>
-    <label for="stad">Kies een plek</label><select id="stad"><option value="">zelf geklikt</option>${ORIENT.map(([n], i) => `<option value="${i}">${n}</option>`).join('')}</select>
-    <ol class="lijn" id="lijst" aria-live="polite"></ol>`;
+  $('#proef').innerHTML = `<p>Klik op de kaart, gebruik de pijltjestoetsen op de kaart of kies een stad. Welke landschappen waren daar?</p>
+    <label for="stad">Kies een plek</label><select id="stad"><option value="">zelf gekozen</option>${ORIENT.map(([n], i) => `<option value="${i}">${n}</option>`).join('')}</select>
+    <p class="sr-only" id="hier" role="status"></p><ol class="lijn" id="lijst"></ol>`;
   const f = () => { toon(kaart(12), { alt: 'Landschapskaart van Nederland in 2000. Klik om een plek te kiezen.', kop: 'Kaart van 2000', onder: 'De ronde stip is de gekozen plek. In de lijst zie je wat daar in elke tijd was.', klik: true });
     const s = $('#speld'); s.hidden = false; s.style.left = 100 * (V.x + .5) / KB + '%'; s.style.top = 100 * (V.y + .5) / KH + '%';
-    $('#lijst').innerHTML = TIJD.map((t, k) => { const l = ROOSTER[k][V.y * KB + V.x] || 'buitenland'; return `<li><span>${t.kort}</span><i style="background:${KLEUR[l]}"></i><span>${LAND[l][0]}</span></li>`; }).join(''); };
+    $('#lijst').innerHTML = TIJD.map((t, k) => { const l = ROOSTER[k][V.y * KB + V.x] || 'buitenland'; return `<li><span>${t.kort}</span><i style="background:${KLEUR[l]}"></i><span>${LAND[l][0]}</span></li>`; }).join('');
+    const land = k => LAND[ROOSTER[k][V.y * KB + V.x] || 'buitenland'][0]; $('#hier').textContent = `Nu: ${land(12)}. Rond 500 v.Chr.: ${land(5)}. Rond 9000 v.Chr.: ${land(0)}.`; };
   $('#stad').onchange = e => { const s = ORIENT[e.target.value]; if (!s) return; [V.x, V.y] = naarVak(s[1], s[2]); f(); };
   $('#beeld').onclick = e => { if (V.proef !== 'punt' || TAB !== 'vrij') return; const r = e.target.getBoundingClientRect(); V.x = Math.min(KB - 1, Math.max(0, Math.floor(KB * (e.clientX - r.left) / r.width))); V.y = Math.min(KH - 1, Math.max(0, Math.floor(KH * (e.clientY - r.top) / r.height))); $('#stad').value = ''; f(); };
+  $('#vlak').onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || V.proef !== 'punt' || TAB !== 'vrij') return; e.preventDefault(); const st = e.shiftKey ? 1 : 4; V.x = Math.min(KB - 1, Math.max(0, V.x + d[0] * st)); V.y = Math.min(KH - 1, Math.max(0, V.y + d[1] * st)); $('#stad').value = ''; f(); };
   f();
 }
 // Rijksdriehoekscoördinaten (km) naar een vak op de kaart

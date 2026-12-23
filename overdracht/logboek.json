@@ -11490,7 +11490,7 @@
   },
   {
     "id": "energie-animaties",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Energietransitie: houd het licht aan en volg de koolstof",
     "omschrijving": "Zorg elk uur voor genoeg stroom met echt weer en volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
     "vak": "aardrijkskunde",
@@ -11503,16 +11503,9 @@
       2097,
       2108
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/eeuw.js",
-      "aardrijkskunde/energietransitie/gas.js",
-      "aardrijkskunde/energietransitie/gasdata.js",
-      "aardrijkskunde/energietransitie/index.html",
-      "aardrijkskunde/energietransitie/koolstof.js",
-      "aardrijkskunde/energietransitie/spelen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 494813e421f54c0b268286ebda46ac76356d6f87, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "klimaattop",
@@ -11601,6 +11594,49 @@
       "biologie/hormonen/index.html",
       "biologie/hormonen/beeld.js",
       "biologie/processen.js"
+    ]
+  },
+  {
+    "id": "ontstaan-toetsenbord",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: kaart met het toetsenbord bedienen",
+    "omschrijving": "Bij Geschiedenis van één plek kun je de stip nu ook met de pijltjestoetsen over de kaart verplaatsen. Een schermlezer leest voor welk landschap daar lag.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2114
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
+    ]
+  },
+  {
+    "id": "poldersoorten",
+    "publicatiedatum": null,
+    "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
+    "omschrijving": "Nieuw onderdeel: kies een veenpolder, droogmakerij of zeekleipolder en laat de tijd lopen. Je ziet het land zakken en molens en gemalen verschijnen. Met twaalf oefenvragen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2115
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/model.js",
+      "aardrijkskunde/waterbouwlab/beeld.js",
+      "aardrijkskunde/waterbouwlab/inhoud.js",
+      "aardrijkskunde/waterbouwlab/vragen.js",
+      "aardrijkskunde/waterbouwlab/index.html"
     ]
   },
   {
