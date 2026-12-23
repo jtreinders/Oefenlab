@@ -11688,9 +11688,9 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/scheikunde/zuren-basen/index.html",
-      "site/scheikunde/reactiesnelheid/model.js",
-      "site/scheikunde/reactielab.html"
+      "scheikunde/zuren-basen/index.html",
+      "scheikunde/reactiesnelheid/model.js",
+      "scheikunde/reactielab.html"
     ]
   }
 ]
