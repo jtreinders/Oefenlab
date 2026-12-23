@@ -2,17 +2,8 @@
    Schematisch en niet op schaal. Kleuren van atomen: N blauw, O rood, C donkergrijs, H wit. */
 import { membraan, pomp, poort } from '../../gedeeld/celmembraan.js';
 
-export const klem = x => Math.max(0, Math.min(1, x));
-export const F = (t, a, b) => { const x = klem((t - a) / (b - a)); return x * x * (3 - 2 * x); };
-/** Vaste, grillige verdeling tussen 0 en 1 (elk beeld hetzelfde). */
-export const ran = (k, s = 0) => { const v = Math.sin((k + 1) * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
-export const meng = (a, b, f) => a + (b - a) * f;
-export const INK = '#16233b', TAU = Math.PI * 2;
-export const ovaal = (g, x, y, a, b, vul, rand = INK, dik = 1.4, hoek = 0) => { const c = g.ctx; c.beginPath(); c.ellipse(x, y, Math.max(.5, a), Math.max(.5, b), hoek, 0, TAU); if (vul) { c.fillStyle = vul; c.fill(); } if (rand) { c.strokeStyle = rand; c.lineWidth = dik; c.stroke(); } };
-export const vlak = (g, kl, x = 0, y = 0, w = 460, h = 330) => { g.ctx.fillStyle = kl; g.ctx.fillRect(x, y, w, h); };
-export const label = (g, tx, x, y, x2, y2, o = {}) => { if (x2 !== undefined) g.lijn([[x, y - 4], [x2, y2]], INK, 1.3); g.tekst(tx, x, y, { uitlijn: 'center', grootte: 14, achter: true, ...o }); };
-export const zweef = (t, i, a = 4) => [Math.sin(t * .9 + i * 2.1) * a, Math.cos(t * .8 + i * 1.7) * a];
-export const doorzicht = (g, a, fn) => { const c = g.ctx, o = c.globalAlpha; c.globalAlpha = o * klem(a); if (a > .01) fn(); c.globalAlpha = o; };
+import { klem, F, ran, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, pad } from '../tekenhulp.js';
+export * from '../tekenhulp.js';
 
 /* ---------- moleculen ---------- */
 const KL = { N: ['#3f74d8', 8], O: ['#d8453b', 8], C: ['#4a5260', 8.5], H: ['#ffffff', 4.8], S: ['#e3b51f', 9] };
@@ -45,7 +36,6 @@ const korrels = (g, y0, kl, rand, n = 62, r0 = 13) => { for (let i = 0; i < n; i
 export const bodem = (g, y0 = 0, nat = false) => { vlak(g, nat ? '#7d8f95' : '#e9d8bd', 0, y0, 460, 330 - y0); korrels(g, y0 + 14, ['#b08a5c', '#9c774b', '#c39d6d'], '#7b5a35'); };
 /** Rustig vlak in de bodem waarin je een cel groot kunt tekenen. */
 const porie = (g, nat = false) => { bodem(g, 0, nat); g.vak(18, 18, 424, 294, 34, nat ? '#cfe3ea' : '#f7efe1', '#7b5a35', 2); };
-const pad = (P, f) => { const n = P.length - 1, q = klem(f) * n, i = Math.min(n - 1, Math.floor(q)), u = q - i; return [meng(P[i][0], P[i + 1][0], u), meng(P[i][1], P[i + 1][1], u)]; };
 function bladrand(g, y) { const c = g.ctx; c.beginPath(); c.moveTo(0, 0); c.lineTo(460, 0); for (let x = 460; x >= 0; x -= 20) c.lineTo(x, y + Math.sin(x * .06) * 8 + (x % 60 ? 0 : 7)); c.closePath(); c.fillStyle = '#b5813f'; c.fill(); c.strokeStyle = '#74491b'; c.lineWidth = 2.4; c.stroke(); g.lijn([[0, y * .4], [230, y * .52], [460, y * .35]], '#8d5d28', 3); [60, 150, 250, 340, 420].forEach(x => g.lijn([[x, y * .45], [x + 26, y - 4]], '#8d5d28', 1.8)); }
 function wortel(g) {
   const c = g.ctx; bodem(g, 60); vlak(g, '#d8ecfb', 0, 0, 460, 60); g.lijn([[0, 60], [460, 60]], '#6a9a45', 7);
