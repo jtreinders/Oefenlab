@@ -11151,5 +11151,24 @@
       "techniek/spoorwegtechnieklab/beelden.js",
       "techniek/autotechnieklab/beeld.js"
     ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-presentatie",
+    "publicatiedatum": null,
+    "titel": "Presentatie Krachten: schaal bij de pijlen",
+    "omschrijving": "In de presentatie over krachten staat nu bij elke figuur met newton een lijntje dat de schaal geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Presentatie Krachten",
+    "url": "presentatielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2048
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/krachten.dias.js"
+    ]
   }
 ]
