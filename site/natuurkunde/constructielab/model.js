@@ -3,6 +3,8 @@
    We rekenen met de verplaatsingsmethode (elke staaf is een veertje met dezelfde stijfheid).
    Positieve staafkracht = trek, negatieve = druk. Eenheden: meter en kilonewton (kN). */
 
+import {getalGoed} from '../../gedeeld/nakijken.js';
+
 export const G = 10;                                   // N/kg, zoals op vmbo
 
 /* ---------- lineaire algebra ---------- */
@@ -189,7 +191,7 @@ export function leesGetal(s) {
 export function nl(x, d = 0) { return Number(x).toFixed(d).replace('.', ','); }
 export function klopt(invoer, goed, rel = 0.02) {
   const v = typeof invoer === 'number' ? invoer : leesGetal(invoer);
-  return Number.isFinite(v) && Math.abs(v - goed) <= Math.max(Math.abs(goed) * rel, 0.006);
+  return getalGoed({antwoord: goed, tol: rel, minMarge: 0.006}, v);
 }
 
 /* ---------- opgaven ---------- */
