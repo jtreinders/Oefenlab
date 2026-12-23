@@ -1,7 +1,7 @@
 import {profiles} from './model.js';
 import {gasView} from '../turbinelab/beeld.js';
 import {bolt,shaft} from '../machines/beeld.js';
-import {repeat,frame,label,arrow,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
 
 const rad = Math.PI/180;
 function wing(p,r,t,highLift=false) {
@@ -20,6 +20,7 @@ function wing(p,r,t,highLift=false) {
     const offset=sign*(open+4/distance);
     return stream(`M0 ${yy}Q68 ${yy} 136 ${yy+offset}C243 ${yy+offset-sign*-9} 407 ${yy+offset-p.alpha*.9} 485 ${yy+bend}S581 ${yy+bend*1.35} 640 ${yy+bend*1.4}`,t*(p.speed/45), i<5?'#327ba7':'#6f8d80');
   });
+  const schaal=krachtenschaal([r.lift],84);
   const upper = r.cl>=0 ? '#3dabe0' : '#f0915f', lower = r.cl>=0 ? '#f0915f' : '#3dabe0';
   return frame()+`<g transform="rotate(${p.alpha*.72} 307 181)">
     <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${Math.min(.9, Math.abs(r.cl)*.48)}"
@@ -38,7 +39,7 @@ function wing(p,r,t,highLift=false) {
       const x=456+i*28, y=174+(i%2?1:-1)*15*(.5+r.separation);
       return group(`rotate(${t*33+i*31} ${x} ${y})`,stream(`M${x-13} ${y-2}a13 10 0 1 0 14-8q-8 0-7 6`,t,'#713e71'));
     }):'')+
-    (p.speed>0?arrow(308,172,308,172-Math.sign(r.lift)*Math.min(83,Math.abs(r.lift)*3),'#11647d'):'')+
+    (p.speed>0?schaal.pijl(308,172,r.lift>=0?-Math.PI/2:Math.PI/2,r.lift,'#11647d')+schaal.lijntje(572,50):'')+
     label(30,35,'Stroomrichting →')+label(608,318,r.separation>.03?'Stroming laat los':'Zog buigt af','end')+
     `<path d="M28 310h18" stroke="${upper}" stroke-width="5"/><path d="M28 331h18" stroke="${lower}" stroke-width="5"/>`+
     label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk');
@@ -59,16 +60,16 @@ function planeSide(cut=false) {
     ${cut?`<path d="M199 181H454Q475 181 476 194L468 206H201Z" fill="#cfeef4" stroke="#4e7e98"/> ${repeat(12,i=>`<path d="M${218+i*20} 186v12h10M${220+i*20} 196v6" stroke="#346483" stroke-width="2" fill="none"/>`)}`:''}`;
 }
 function flight(p,r,t) {
-  const length=(v)=>Math.min(105,12+Math.abs(v)*.28);
+  const schaal=krachtenschaal([r.weight,r.lift,r.thrust,r.drag],105);
   const x=322,y=184,a=-p.path*rad;
-  const vector=(value,angle,ch)=>value===0?'':arrow(x,y,x+Math.cos(angle)*length(value),y+Math.sin(angle)*length(value),ch,3.8);
+  const vector=(value,angle,ch)=>schaal.pijl(x,y,angle,value,ch,3.8);
   const yShift=12*Math.sin(t*.7);
   return frame()+repeat(5,i=>stream(`M15 ${78+i*54}H${96+i*9}M491 ${78+i*54}H626`,t*r.speed/50,'#497b99'))+
     group(`translate(39 ${-6+yShift}) translate(300 188) rotate(${-p.path-p.alpha*.33}) scale(.87) translate(-300 -188)`,planeSide())+
     vector(r.weight,Math.PI/2,'#9b3429')+vector(r.lift,a+(r.lift>=0?-1:1)*Math.PI/2,'#126585')+
     vector(r.thrust,a,'#176c53')+vector(r.drag,a+Math.PI,'#823e73')+
     label(331,62,'Lift')+label(511,167,'Stuwkracht')+label(128,166,'Weerstand','end')+label(333,300,'Gewicht')+
-    label(34,326,'Vliegbaan en krachten');
+    label(34,326,'Vliegbaan en krachten')+schaal.lijntje(572,50);
 }
 
 const aircraftMesh = [
@@ -129,6 +130,7 @@ function jet(p,r,t) {
   return frame()+svg+label(38,334,'Lucht → compressie → warmte → expansie');
 }
 function propeller(p,r,t) {
+  const schaal=krachtenschaal([r.thrust],108);
   const spin=p.rpm*t*.28;
   return frame()+
     (r.thrust>0?repeat(8,i=>{
@@ -143,7 +145,7 @@ function propeller(p,r,t) {
     <path d="M${363+i*34} 156v44m6-42v40m5-39v37" stroke="#d4e4e9" opacity=".55"/>`)}
     <path d="M266 169l-32 13 32 13h31v-26Z" fill="url(#staal)" stroke="#30495d"/>
     ${rotorDisk(288,181,70+p.diameter*11,spin,p.blade,3,.94)}
-    ${r.thrust>0?arrow(196,286,88,286,'#146786'):''}
+    ${r.thrust>0?schaal.pijl(196,286,Math.PI,r.thrust,'#146786')+schaal.lijntje(572,50):''}
     ${label(31,35,'Luchtstroming')}${label(471,272,p.type,'middle')}${label(88,311,'Stuwkracht')}`;
 }
 
@@ -179,6 +181,7 @@ function helicopter(p,r,t) {
     return `<path d="M${x} ${y}L${horn.join(' ')}" stroke="#a66c3f" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="#f3c084" stroke="#76563b"/>`;
   });
   const coax=p.layout==='Coaxiaal';
+  const schaal=krachtenschaal([r.lift],64);
   // Romp onder de rotormast: het dak (romp-x 339, y 160) valt op de mast (x 329) bij de tandwielkast.
   return frame()+group('translate(142.5 195) scale(.55)',heliBody(coax,t))+
     `<path d="M287 271H395L405 286H277Z" fill="url(#snede)" stroke="#587187"/>
@@ -186,7 +189,7 @@ function helicopter(p,r,t) {
     ${act}<polyline points="${loop(49,0)}" fill="none" stroke="#44637a" stroke-width="10"/>
     <polyline points="${loop(39,9)}" fill="none" stroke="#a66c3f" stroke-width="8"/>
     ${links}${rotor(1,0)}${coax?rotor(-1,37):''}${bolt(329,112,10)}
-    ${r.lift>0?arrow(334,104,334+p.cyclic*3,40,'#146d86'):''}
+    ${r.lift>0?schaal.pijl(334,104,Math.atan2(-64,p.cyclic*3),r.lift,'#146d86')+schaal.lijntje(572,315):''}
     ${repeat(3,i=>stream(`M${460+i*24} ${p.mode==='Autorotatie'?262:150}v${p.mode==='Autorotatie'?-104:104}`,t,'#2b83a6'))}
     ${label(594,286,p.mode==='Autorotatie'?'Opstroming':'Rotorzog','end')}
     ${label(24,326,'Vaste ring · blauw')}${label(24,345,'Meedraaiende ring · brons')}`;
@@ -197,6 +200,7 @@ function landing(p,r,t) {
   const compression=r.land ? r.stroke*Math.exp(-r.elapsed*2.1)*Math.sin(Math.min(Math.PI*.5,r.elapsed*8))*63 : 0;
   const rotation=r.distance*12;
   const braking=r.land && r.speed>0;
+  const schaal=krachtenschaal([r.brake],110);
   return frame()+`<path d="M47 135Q129 91 199 92H537Q582 93 615 128L602 157H443L409 164H212L170 154H63Z" fill="url(#white-metal)" stroke="#385671" stroke-width="2.4"/>
     <path d="M204 131H448V164H204Z" fill="url(#snede)" stroke="#46627a"/>
     ${hullFasteners(235,143,12,16)}
@@ -217,7 +221,7 @@ function landing(p,r,t) {
       <circle cx="345" cy="${272-compression}" r="6" fill="${braking?'#ae613f':'#3e5b72'}"/>`)}
     ${r.deploy>.8?`<path d="M0 302H640V360H0Z" fill="#d2dbe1"/><path d="M0 302H640" stroke="#5b7286" stroke-width="2"/>
       <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${-(r.distance*4)%63}"/>`:''}
-    ${braking?arrow(442,317,387,317,'#a34525',2.4):''}
+    ${braking?schaal.pijl(345,304,Math.PI,r.brake,'#a34525',2.4)+schaal.lijntje(572,50):''}
     ${label(84,205,'Hydraulische cilinder')}${label(384,209,'Gasveer en oliedemper')}${label(590,280,p.runway+' baan','end')}`;
 }
 function cabin(p,r,t) {

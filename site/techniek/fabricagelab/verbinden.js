@@ -34,6 +34,11 @@ function meet(p,t){
   return {...verbinding(p,klok),klok};
 }
 
+// Krachtenschaal zoals in Druk: een vast lijntje van 1, 2 of 5 × 10^n newton; de langste pijl past in de ruimte.
+function schaal(F,ruimte){
+  const ruw=F/2,m=10**Math.floor(Math.log10(ruw)),per=[1,2,5,10].map(k=>k*m).find(v=>v>=ruw*(1-1e-9)),lijn=ruimte/2;
+  return {L:F/per*lijn,lijntje:(x,y)=>`<g class="krachtenschaal"><path d="M${x} ${y-6}V${y+6}M${x} ${y}H${x+lijn}M${x+lijn} ${y-6}V${y+6}" fill="none" stroke="#22354a" stroke-width="3"/>${text(per.toLocaleString('nl-NL')+' N',x+lijn+8,y+5,'start')}</g>`};
+}
 function teken(p,s,t,v){
   if(v.overlay==='Proefgrafiek'){
     const waarden=Array.from({length:51},(_,i)=>[i/5,verbinding(p,i/5).capaciteit]);
@@ -42,6 +47,7 @@ function teken(p,s,t,v){
       {name:'Proeflast',color:'#17668c',points:[[0,p.last],[10,p.last]]}
     ],[s.klok,s.capaciteit],{x:10});
   }
+  const F=schaal(p.last,86);
   const bout=p.type==='Bout', klink=p.type==='Klinknagel', lijm=p.type==='Lijm';
   const L=50+p.overlap*6, x1=320-L/2, x2=320+L/2;
   const dy=15+p.spleet*7;
@@ -56,7 +62,7 @@ function teken(p,s,t,v){
     pad(`M${x1} 143h${L*s.bevochtigd}v${dy}H${x1}q-11 -${dy/2} 0 -${dy}Z`,lijm?'#287653':s.klok<5?'url(#heet)':'#ac704d')+
     (!lijm&&s.klok<5?pad(`M119 62l18 -9 63 48 -9 11Z`,staal)+lijn(`M191 108L${x1} 143`,'#a9471e',3):'');
   return werkvloer()+bed(76,272,490)+plaat+bevestiger+
-    (s.klok>=6?`<path d="M170 226H89 M467 96H554" fill="none" stroke="#af471e" stroke-width="4" marker-end="url(#pijl)"/>`:'')+
+    (s.klok>=6?[`M170 226H${170-F.L}`,`M467 96H${467+F.L}`].map(d=>`<path d="${d}" fill="none" stroke="#af471e" stroke-width="${Math.min(4,F.L/8)}" marker-end="url(#pijl)"/>`).join('')+F.lijntje(40,38):'')+
     metLabels([['Bovenplaat',533,71,478,116,'end'],['Onderplaat',78,243,156,163+dy],
       [bout?'Bout met moer':klink?'Vervormende sluitkop':lijm?'Lijmlaag':'Capillaire spleet',338,62,320,bout||klink?108:142+dy/2]])+
     text(s.verschuift?'De verbinding verschuift of laat los':s.klok>=6?'De verbinding houdt de proeflast':'De verbinding wordt gevormd',320,333);
