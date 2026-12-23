@@ -1,3 +1,5 @@
+import { filmvak, film, echt } from '../beweging.js';
+import { rots, vervoer, bergen, lagen } from './beeld.js';
 import { FOTO, CLIP } from './foto.js';
 import { REIS, VERWEERKAART, PLEKKEN, UITLEG, ONDERDELEN } from './inhoud.js';
 import { LENGTE, hoogte, verwering, GESTEENTE, LOSMAKEN, NEERLEGGEN, inWater, gebergte, KORREL, begraven } from './model.js';
@@ -20,7 +22,7 @@ function toon(sleutel, { vraag = false, onder = '', kop = '', grafiek = '' } = {
     $('#foto').src = 'foto/' + f.f;
     nu = sleutel;
   }
-  stage.hidden = !f; $('.viewer-card').hidden = !f;
+  stage.hidden = !f; if (!f) nu = null; $('.viewer-card').hidden = !f && !grafiek;
   if (f) $('#foto').alt = f.zie;
   $('#bron').innerHTML = f ? `${f.soort || 'Foto'}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
   $('#grafiek').innerHTML = grafiek; $('#grafiek').hidden = !grafiek;
@@ -143,7 +145,9 @@ function proefVerwering() {
     $('#o-temp').textContent = `${V.temp} °C`; $('#o-neerslag').textContent = `${nl(V.neerslag)} mm`;
     $('#uit').innerHTML = balken(Object.entries(VERWEERKAART).map(([id, x]) => [x.naam, r[id], id === r.sterkste]));
     $('#grot').textContent = V.gesteente === 'kalksteen' ? (r.grot ? 'Hier kan na heel lange tijd een grot ontstaan: kalksteen lost op in regenwater.' : 'Voor een grot is hier te weinig vloeibaar water.') : `In ${GESTEENTE[V.gesteente].naam} ontstaan geen druipsteengrotten: het lost bijna niet op.`;
-    if (k) toon(k.foto, { kop: `Het sterkst: ${k.naam.toLowerCase()}`, onder: k.t }); else toon('schillen', { kop: 'Bijna geen verwering', onder: 'Zonder vloeibaar water, warmte of planten breekt rots heel langzaam af.' }); };
+    const kop = k ? `Het sterkst: ${k.naam.toLowerCase()}` : 'Bijna geen verwering';
+    toon('', { kop, onder: `${k ? k.t : 'Zonder vloeibaar water, warmte of planten breekt rots heel langzaam af.'} In het echt duurt dit honderden tot duizenden jaren.`, grafiek: filmvak(`${kop}. ${GESTEENTE[V.gesteente].naam} bij ${V.temp} graden.`, 430) + echt(FOTO[k ? k.foto : 'schillen']) });
+    film(t => rots(r, V.gesteente, V.temp, t)); };
   const plekUit = () => { V.plek = ''; $$('#proef [data-plek]').forEach(x => x.setAttribute('aria-pressed', 'false')); };
   knoppen('plek', () => { const p = PLEKKEN[V.plek]; Object.assign(V, { temp: p.temp, neerslag: p.neerslag, planten: p.planten }); $('#s-temp').value = p.temp; $('#s-neerslag').value = p.neerslag; $('#planten').checked = p.planten; f(); });
   bij('temp', () => { plekUit(); f(); }); bij('neerslag', () => { plekUit(); f(); }); knoppen('gesteente', f);
@@ -158,7 +162,7 @@ function proefStroom() {
     ${schuif('korrel', 'Korrel', -3, 3, .1, '')}
     <div id="snel">${schuif('snelheid', 'Snelheid van het water', -1, 2.9, .1, '')}</div>
     <div class="fb info" id="uit" aria-live="polite"></div>`;
-  const f = () => { const d = 10 ** V.korrel, v = 10 ** V.snelheid, n = korrelNaam(d);
+  const f = () => { const d = 10 ** V.korrel, v = 10 ** V.snelheid, n = korrelNaam(d), stand = inWater(d, v);
     $('#o-korrel').textContent = `${n}, ${maat(d)}`; $('#o-snelheid').textContent = v < 100 ? `${nl(v, v < 10 ? 1 : 0)} cm/s` : `${nl(v / 100, 1)} m/s`;
     $('#snel').hidden = V.door !== 'water'; let t, foto, kop;
     if (V.door === 'water') { const r = inWater(d, v); foto = r === 'los' ? 'bovenloop' : n === 'zand' ? 'meander' : d > 2 ? 'grind' : 'delta';
@@ -168,7 +172,7 @@ function proefStroom() {
     } else if (V.door === 'wind') { foto = 'duin'; kop = d < .063 ? 'De wind neemt het ver mee' : d < 2 ? 'De wind laat zand springen' : 'Te zwaar voor de wind';
       t = d < .063 ? 'Heel fijn stof zweeft hoog in de lucht. Zo is de löss in Zuid-Limburg gekomen.' : d < 2 ? 'Droge zandkorrels springen over de grond. Achter planten blijft zand liggen: zo groeit een duin.' : 'Grind en stenen blijven liggen. De wind blaast alleen het zand ertussen weg.';
     } else { foto = 'gletsjer'; kop = 'IJs neemt alles mee'; t = 'IJs vervoert klei, zand én enorme blokken. Smelt het ijs, dan blijft alles door elkaar liggen. IJs sorteert dus niet.'; }
-    $('#uit').innerHTML = `<b>${kop}.</b> ${t}`; toon(foto, { kop, onder: t, grafiek: V.door === 'water' ? stroomgrafiek(d, v) : '' }); };
+    $('#uit').innerHTML = `<b>${kop}.</b> ${t}`; toon('', { kop, onder: t, grafiek: filmvak(`${kop}. ${t}`, 430) + (V.door === 'water' ? stroomgrafiek(d, v) : '') + echt(FOTO[foto]) }); film(q => vervoer(V.door, d, v, stand, q)); };
   knoppen('door', f); bij('korrel', f); bij('snelheid', f); f();
 }
 function proefGebergte() {
@@ -179,7 +183,7 @@ function proefGebergte() {
   const f = () => { const m = V.mln, jong = m <= 120, h = gebergte(m); $('#o-mln').textContent = `${m} miljoen jaar`; $('#s-mln').value = m;
     const t = m < 50 ? 'De platen duwen nog. Het gebergte groeit sneller dan het afslijt.' : jong ? 'De platen duwen niet meer. Vanaf nu slijt het gebergte alleen nog af.' : 'Verwering en erosie hebben de toppen lager en ronder gemaakt.';
     $('#uit').innerHTML = `<b>${jong ? 'Jong' : 'Oud'} gebergte, ongeveer ${nl(Math.round(h / 100) * 100)} meter.</b> ${t}`;
-    toon(jong ? 'top' : 'oud', { kop: jong ? 'Jong gebergte: spits en hoog' : 'Oud gebergte: rond en lager', onder: jong ? 'De Himalaya begon ongeveer 50 miljoen jaar geleden te groeien. India duwt daar nog steeds tegen Azië.' : 'De Appalachen in Amerika zijn honderden miljoenen jaren oud.', grafiek: berggrafiek(m) }); };
+    toon('', { kop: jong ? 'Jong gebergte: spits en hoog' : 'Oud gebergte: rond en lager', onder: jong ? 'De Himalaya begon ongeveer 50 miljoen jaar geleden te groeien. India duwt daar nog steeds tegen Azië.' : 'De Appalachen in Amerika zijn honderden miljoenen jaren oud.', grafiek: filmvak(`Doorsnede van een gebergte van ongeveer ${nl(Math.round(h / 100) * 100)} meter hoog. ${t}`, 430) + berggrafiek(m) + echt(FOTO[jong ? 'top' : 'oud']) }); film(q => bergen(m, h, q)); };
   bij('mln', f); $$('#proef [data-m]').forEach(b => b.onclick = () => { V.mln = +b.dataset.m; f(); }); f();
 }
 function proefSteen() {
@@ -191,7 +195,7 @@ function proefSteen() {
   const f = () => { const k = KORREL[V.soort], r = begraven(V.soort, V.diepte); $('#o-diepte').textContent = `${nl(V.diepte)} meter`;
     $('#porie').innerHTML = `<div class="porie" role="img" aria-label="${r.porie} procent ruimte tussen de korrels"><b style="width:${100 - r.porie}%">${V.soort === 'schelpen' ? 'kalk' : 'korrels'} ${100 - r.porie}%</b><span>ruimte ${r.porie}%</span></div>`;
     const t = { los: `Los materiaal: ${k.naam}. Er zit veel water tussen.`, samengedrukt: 'Het gewicht drukt de korrels dichter op elkaar. Water wordt eruit geperst.', steen: `De korrels zijn aan elkaar gekit. Dit is nu <b>${k.steen}</b>, een sedimentgesteente.` }[r.fase];
-    $('#uit').innerHTML = t; toon(r.fase === 'steen' ? vast[V.soort] : los[V.soort], { kop: r.fase === 'steen' ? k.steen[0].toUpperCase() + k.steen.slice(1) : k.naam[0].toUpperCase() + k.naam.slice(1), onder: V.soort === 'schelpen' && r.fase !== 'steen' ? 'Zo ziet het er later uit: resten van zeedieren in kalksteen.' : t }); };
+    $('#uit').innerHTML = t; const foto = r.fase === 'steen' ? vast[V.soort] : los[V.soort]; toon('', { kop: r.fase === 'steen' ? k.steen[0].toUpperCase() + k.steen.slice(1) : k.naam[0].toUpperCase() + k.naam.slice(1), onder: `${t} Dit duurt miljoenen jaren.`, grafiek: filmvak(`Doorsnede van een laag ${k.naam} onder ${nl(V.diepte)} meter andere lagen. ${r.porie} procent is ruimte.`, 430) + echt(FOTO[foto]) }); film(q => lagen(V.soort, V.diepte, r, q)); };
   knoppen('soort', f); bij('diepte', f); f();
 }
 
