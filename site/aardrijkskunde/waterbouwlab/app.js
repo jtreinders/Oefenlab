@@ -11,7 +11,7 @@ const states = new Map();
 const seen = new Map();
 let mode, active, state, playing = false, auto = false;
 let frame = 0, previous = 0, accumulated = 0;
-let visible = true;
+let visible = true, detail = null;
 
 function params(module) {
   return Object.fromEntries(module.fields.map(f => [f.id, f.value]));
@@ -246,8 +246,20 @@ function draw() {
     $('#speel').disabled = !canPlay;
     $('#stap').disabled = !canPlay;
     $('#speel').textContent = playing ? 'Pauzeren' : 'Afspelen';
+    detail = active.detail?.(p, sim) || null;
+    $('#binnenin').hidden = !detail;
+    if (detail) $('#binnenin').textContent = detail.knop;
   }
 }
+
+// Van overzicht naar detail en terug: het detail begint in de toestand van het overzicht.
+$('#binnenin').onclick = () => {
+  const { module: id, p } = detail;
+  const module = modules.find(m => m.id === id);
+  if (p) states.set(module, { p: { ...params(module), ...p }, sim: module.init(p), message: '' });
+  navigate('vrij', module);
+  $('#binnenin').focus();
+};
 
 function advance(seconds) {
   const result = active.tick(state.p, state.sim, seconds);

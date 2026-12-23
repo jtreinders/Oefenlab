@@ -1,5 +1,15 @@
 [
   {
+    "id": "kringlopen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Kringlopen en omslagpunten",
+    "omschrijving": "Volg koolstof en stikstof door lucht, bodem en zee. Tik op een loep en zie wat bacteriën doen. Duw een meer, een koraalrif of een heideveld over de rand en probeer het weer te herstellen.",
+    "onderdeel": "Kringlopen en omslagpunten",
+    "url": "biologie/kringlopen/index.html"
+  },
+  {
     "id": "onderzoeken-themas",
     "publicatiedatum": "2026-12-23",
     "vak": "aardrijkskunde",
@@ -145,7 +155,7 @@
     "vak": "biologie",
     "type": "nieuw",
     "titel": "Nieuw lab: Hormonen en regelkringen",
-    "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
+    "omschrijving": "Zet een schakel van een regelkring uit en volg de bloedglucose na een maaltijd. Tik op een blok en zie stap voor stap wat er in dat orgaan gebeurt, bijvoorbeeld hoe een cel insuline afgeeft.",
     "onderdeel": "Hormonen en regelkringen",
     "url": "biologie/hormonen/index.html"
   },
