@@ -35,3 +35,7 @@ export const wolk = (x, y, s = 1, k = '#8d99a8') => `<path transform="translate(
 // de echte foto eronder, als vergelijking
 export const echt = f => `<details class="echt"><summary>Zo ziet het er in het echt uit</summary><img src="foto/${f.f}" alt="${f.zie}" loading="lazy"><p class="small">${f.titel}. ${f.soort || 'Foto'}: <a href="${f.url}">${f.maker}</a> · ${f.lic}</p></details>`;
 export const legenda = rijen => `<p class="sleutel">${rijen.map(([k, t]) => `<span><i class="rond" style="background:${k}"></i>${t}</span>`).join('')}</p>`;
+/* ---------- een lijn op een kaart die zelf stroomt: geef de lijn de klasse vaart, zet vaartknop() eronder en roep vaart() aan ---------- */
+export const vaartknop = () => '<p class="vaartknop"><button type="button" class="chipbtn"></button></p>';
+export function vaart() { const k = document.querySelector('.vaartknop button'); if (!k) return; if (stil === null) stil = rustig();
+  const zet = () => { k.textContent = stil ? '▶ Afspelen' : 'Pauze'; document.querySelectorAll('.vaart').forEach(p => { p.style.animationPlayState = stil ? 'paused' : 'running'; }); }; k.onclick = () => { stil = !stil; zet(); }; zet(); }
