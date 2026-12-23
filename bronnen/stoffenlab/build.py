@@ -70,6 +70,7 @@ DOCENT={'stoffenlab':'<details class="card docent uitklap"><summary>Voor de doce
   '<p><b>Nakijken.</b> Aantallen protonen, neutronen en elektronen moeten precies kloppen. De gemiddelde atoommassa moet op twee decimalen kloppen. Bij het percentage van een isotoop is 0,3 procentpunt verschil goed.</p>\n'
   '<p><b>Hulp.</b> Een ronde is 6 opgaven; 5 foutloos is gehaald. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app de opgave stap voor stap af. Die telt als <i>antwoord bekeken</i>. Onder <i>Eigen mix</i> kies je zelf de onderdelen, de hulp en het aantal opgaven. Daar zet je ook de vraag vooraf uit.</p>\n'
   '<p><b>Model.</b> De elektronen zitten in ringen (schillenmodel): 2 in de eerste, daarna 8. Bij atomen met meer dan 20 protonen zijn alleen de buitenste elektronen getekend. Kern, elektronen en afstanden zijn niet op schaal. Het model zegt niets over orbitalen.</p>\n'
+  '<p><b>Van stof naar kern.</b> Bij <i>Atoommodel</i> in <i>Vrij proberen</i> kies je tussen <i>ringen</i> en <i>van stof naar kern</i>. Dat tweede beeld is hetzelfde als in het lab Periodiek systeem. Je ziet steeds het meest voorkomende atoom van het element, neutraal. De kleuren zijn daar anders: neutronen oranje en elektronen groen.</p>\n'
   '<p><b>Waarden.</b> Isotoopmassa en voorkomen komen van NIST, de standaard atoommassa van IUPAC. In Binas kunnen ze anders zijn afgerond.</p>\n'
   '<p><b>Links.</b> <code>?niveau=vmbo</code> of <code>havo</code> kiest het niveau, <code>?tab=oefenen</code> of <code>uitleg</code> het tabblad en <code>?onderdeel=</code> het onderdeel: <code>sv</code> elementen, <code>ps</code> periodiek systeem, <code>at</code> atoommodel, <code>iso</code> isotopen, <code>gam</code> gemiddelde atoommassa (havo/vwo), <code>io</code> ionen, <code>sz</code> soorten stoffen. Voortgang staat alleen in deze browser.</p>\n'
   '</div></details>\n',
@@ -100,6 +101,9 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   # en vergroting blijven functies van het Scheidingslab.
   app_js=js + ('\n'+(d/'scheidingsglas.js').read_text() if aid in {'scheidingslab','stoffenlab'} else '')
   if aid=='scheidingslab': app_js+='\n'+(d/'scheidingsproef.js').read_text()
+  if aid=='deeltjeslab':   # kernbeeld als extra weergave in Vrij proberen (#1840)
+    app_js+='\n'+(d/'kernbeeld.js').read_text()
+    h=h.replace('</head>','<style>\n'+(d/'kernbeeld.css').read_text()+'</style>\n</head>',1)
   if aid=='scheidingslab':
     h=h.replace('</head>', '<style>\n'+(d/'scheidingsglas.css').read_text()+'</style>\n</head>',1)
   h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+app_js)
