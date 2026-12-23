@@ -11563,5 +11563,27 @@
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
     ]
+  },
+  {
+    "id": "dag-van-een-appje",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: De dag van een appje",
+    "omschrijving": "Reis mee met een appje, een filmpje of een vraag aan AI naar het datacentrum en terug. Schat daarna hoeveel er passen in de stroom van een waterkoker, en zie wat heel Nederland samen nodig heeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/dag-van-een-appje/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2106
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/dag-van-een-appje/index.html",
+      "aardrijkskunde/dag-van-een-appje/spel.js",
+      "aardrijkskunde/dag-van-een-appje/data.js",
+      "aardrijkskunde/dag-van-een-appje/stijl.css"
+    ]
   }
 ]
