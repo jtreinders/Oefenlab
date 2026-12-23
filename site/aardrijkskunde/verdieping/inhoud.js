@@ -28,7 +28,7 @@ export const proeven = {
     ],
     limits: 'De cohortkern van het Bevolkingslab rekent met een fictieve startpopulatie en zonder migratie. Sterfte daalt vanaf jaar 4 in 24 jaar. Het kindertal daalt vanaf jaar 12 plus uitstel in 25 jaar. De uitkomst illustreert een mechanisme.',
     sources: [['Verenigde Naties · World Population Prospects', 'https://population.un.org/wpp/']],
-    links: [['Bevolkingslab', '../bevolkingslab/index.html'], ['Gemeten bevolking (CBS)', '../bevolkingslab/gemeten.html']]
+    links: [['Bevolking', '../bevolkingslab/index.html'], ['Gemeten bevolking (CBS)', '../bevolkingslab/gemeten.html']]
   },
   migratie: {
     title: 'Migratie en verstedelijking', group: 'Bevolking', level: 'Vmbo-TL · havo/vwo', photo: 4,
@@ -81,7 +81,7 @@ export const proeven = {
     ],
     limits: 'De doorsnede gebruikt een vaste uitgangstemperatuur en een vuistregel voor de condensatiehoogte. De oriëntatie van het front en de drukkaart zijn schematisch. Wolken en landschap zijn AI-illustraties, geen waarnemingen of wolkenclassificatie door het model. Het model levert geen windkracht, neerslaghoeveelheid of weersverwachting.',
     sources: [['KNMI · Luchtdruk', 'https://www.knmi.nl/kennis-en-datacentrum/uitleg/luchtdruk'], ['Met Office · Weather fronts', 'https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/weather-fronts']],
-    links: [['Weerlab', '../weerlab/index.html'], ['Klimaatwereldkaart', '../weerlab/wereld.html']]
+    links: [['Weer en klimaat', '../weerlab/index.html'], ['Klimaatwereldkaart', '../weerlab/wereld.html']]
   },
   klimaat: {
     title: 'Klimaatverandering', group: 'Weer en klimaat', level: 'Havo/vwo',
@@ -108,7 +108,7 @@ export const proeven = {
     ],
     limits: 'Eén wereldwijd energievak. Forcering = 5,35·ln(CO₂/280) − 340·Δalbedo. Lineaire terugstraling met netto λ = 3,2 − terugkoppeling. De effectieve warmtecapaciteit is 28 W·jaar/(m²·°C). Alle zeespiegelcoëfficiënten zijn illustratief. De berekening bevat geen regionale projecties, oceaancirculatie of instabiliteit van ijskappen.',
     sources: [['IPCC AR6 · Stralingsforcering en terugkoppelingen', 'https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/'], ['IPCC AR6 · Oceaan, ijs en zeeniveau', 'https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/']],
-    links: [['Duurzame-energielab', '../../techniek/duurzame-energielab/index.html'], ['Klimaatwereldkaart', '../weerlab/wereld.html']]
+    links: [['Zonnepanelen, wind en waterstof', '../../techniek/duurzame-energielab/index.html'], ['Klimaatwereldkaart', '../weerlab/wereld.html']]
   },
   rivier: {
     title: 'Rivierenlandschappen', group: 'Landschappen', level: 'Vmbo-TL · havo/vwo', photo: 0,
@@ -134,7 +134,7 @@ export const proeven = {
     ],
     limits: 'Stroomvermogen per oppervlakte = ρg × debiet × verhang / breedte. Transport, afzetting en erosie zijn onderwijsindices. De kaart laat typische vormen zien en voorspelt geen geulverlegging, waterstand of overstroming.',
     sources: [['Rijkswaterstaat · Rivieren', 'https://www.rijkswaterstaat.nl/water/vaarwegenoverzicht'], ['USGS · Sediment and suspended sediment', 'https://www.usgs.gov/special-topics/water-science-school/science/sediment-and-suspended-sediment']],
-    links: [['Waterbouwlab · dijken en waterbeheer', '../waterbouwlab/index.html'], ['Platentektonieklab', '../platentektonieklab/index.html']]
+    links: [['Sluizen, dijken en polders · waterbeheer', '../waterbouwlab/index.html'], ['Platentektoniek en aardbevingen', '../platentektonieklab/index.html']]
   },
   kust: {
     title: 'Kustvorming', group: 'Landschappen', level: 'Vmbo-TL · havo/vwo', photo: 1,
@@ -160,7 +160,7 @@ export const proeven = {
     ],
     limits: 'Twee strandvakken en een duinvoorraad. Transport schaalt kwalitatief met H^2,5·sin(2θ). Alle beginvoorraden en volumes zijn modelkeuzes. Dwarsstroming, getij, stormafslag en werkelijke suppletiehoeveelheden zijn buiten het model.',
     sources: [['Rijkswaterstaat · Kustonderhoud', 'https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/maatregelen-om-overstromingen-te-voorkomen/kustonderhoud']],
-    links: [['Waterbouwlab · waterveiligheid', '../waterbouwlab/index.html']]
+    links: [['Sluizen, dijken en polders · waterveiligheid', '../waterbouwlab/index.html']]
   },
   gletsjer: {
     title: 'Gletsjers en ijstijden', group: 'Landschappen', level: 'Vmbo-TL · havo/vwo', photo: 2,
@@ -186,7 +186,7 @@ export const proeven = {
     ],
     limits: 'Een fictieve dalgletsjer met een gemiddelde massabalans en vertraagde tonglengte. Evenwichtslijn en stromingsindex zijn didactische benaderingen. Het model bevat geen echte ijsdynamica, dateringen van ijstijden of plaatsgebonden hoogtemodel.',
     sources: [['World Glacier Monitoring Service · Glacier mass balance', 'https://wgms.ch/latest-glacier-mass-balance-data/'], ['NSIDC · Glaciers', 'https://nsidc.org/learn/parts-cryosphere/glaciers']],
-    links: [['Klimaatatlas · Groenland', '../weerlab/wereld.html#regio=groenland'], ['Platentektonieklab · gebergtevorming', '../platentektonieklab/index.html']]
+    links: [['Klimaatatlas · Groenland', '../weerlab/wereld.html#regio=groenland'], ['Platentektoniek en aardbevingen · gebergtevorming', '../platentektonieklab/index.html']]
   },
   bodem: {
     title: 'Bodem en landbouw', group: 'Landschappen', level: 'Vmbo-TL · havo/vwo', photo: 3,
@@ -212,7 +212,7 @@ export const proeven = {
     ],
     limits: 'Een waterbak over één uur. Texturen hebben illustratieve capaciteiten. De horizonten staan schematisch voor humushoudende bovengrond, ondergrond, verweerd moedermateriaal en gesteente. De vruchtbaarheidsindex is geen bodemadvies.',
     sources: [['FAO · Soils Portal', 'https://www.fao.org/soils-portal/en/'], ['WUR · Bodem', 'https://www.wur.nl/nl/onderzoek-resultaten/onderzoeksinstituten/environmental-research/onderzoeksthemas/bodem.htm']],
-    links: [['Boerenlab Groningen', '../boerenlab-groningen.html'], ['Boerenlab Sahel', '../boerenlab-sahel.html'], ['Waterbouwlab · grondwater', '../waterbouwlab/index.html']]
+    links: [['Boer in Groningen', '../boerenlab-groningen.html'], ['Boer in de Sahel', '../boerenlab-sahel.html'], ['Sluizen, dijken en polders · grondwater', '../waterbouwlab/index.html']]
   },
   handel: {
     title: 'Grondstoffen en wereldhandel', group: 'Wereldhandel', level: 'Vmbo-TL · havo/vwo',
@@ -240,7 +240,7 @@ export const proeven = {
     ],
     limits: 'Vaste fictieve vraag van 100 eenheden. Plaatsen zijn voorbeelden uit de mineralenketen. Alle aandelen en transportvolumes zijn scenario-invoer. Afstanden zijn afgeronde routeaannames. Eenheid·km is geen CO₂-uitstoot. De kaart toont geen handelsstatistiek of advies.',
     sources: [['USGS · Mineral Commodity Summaries', 'https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries'], ['IEA · Global Critical Minerals Outlook', 'https://www.iea.org/reports/global-critical-minerals-outlook-2025']],
-    links: [['Handelslab · handel in historisch perspectief', '../../geschiedenis/handelslab/index.html'], ['Duurzame-energielab', '../../techniek/duurzame-energielab/index.html']]
+    links: [['Handelsroutes · handel in historisch perspectief', '../../geschiedenis/handelslab/index.html'], ['Zonnepanelen, wind en waterstof', '../../techniek/duurzame-energielab/index.html']]
   }
 };
 
