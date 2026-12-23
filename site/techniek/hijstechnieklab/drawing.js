@@ -1,4 +1,4 @@
-import { clamp, FLOOR } from './model.js';
+import { clamp, FLOOR, G } from './model.js';
 import { number } from './content.js';
 
 const line = (x1, y1, x2, y2, cls = 'seam') => `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
@@ -10,6 +10,23 @@ const circle = (x, y, r, cls) => `<circle class="${cls}" cx="${x}" cy="${y}" r="
 const path = (d, cls) => `<path class="${cls}" d="${d}"/>`;
 const arrow = (x1, y1, x2, y2, cls) =>
   `<line class="vector ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#arrow-${cls})"/>`;
+// Krachtenschaal zoals in Druk: alle krachtpijlen in een beeld delen één schaal, met een vast lijntje van 1, 2 of 5 × 10^n.
+function forceScale(values, room, unit) {
+  const raw = Math.max(...values) / 2 || 1, m = 10 ** Math.floor(Math.log10(raw)), bar = room / 2;
+  const per = [1, 2, 5, 10].map(k => k * m).find(v => v >= raw * (1 - 1e-9));
+  const length = value => value / per * bar;
+  return {
+    length,
+    // dir: 1 = omlaag, -1 = omhoog. De punt wordt kleiner bij een korte pijl, zodat de lengte klopt.
+    arrow(x, y, dir, value, cls = 'force') {
+      const L = length(value);
+      if (L < 1) return '';
+      const head = Math.min(13, L * 0.7), end = y + dir * L, base = end - dir * head;
+      return `<line class="vector ${cls}" x1="${x}" y1="${y}" x2="${x}" y2="${base}"/><path class="${cls} head" d="M${x - head * 0.45} ${base}H${x + head * 0.45}L${x} ${end}Z"/>`;
+    },
+    legend: (x = 36, y = 28) => `<g class="krachtenschaal"><path d="M${x} ${y - 6}V${y + 6}M${x} ${y}H${x + bar}M${x + bar} ${y - 6}V${y + 6}" fill="none" stroke="#1d3145" stroke-width="3"/>${text(x + bar + 8, y + 6, `${per.toLocaleString('nl-NL')} ${unit}`)}</g>`,
+  };
+}
 const dim = (x1, x2, y, title) =>
   `${line(x1, y, x2, y, 'dim')}${line(x1, y - 5, x1, y + 5, 'dim')}${line(x2, y - 5, x2, y + 5, 'dim')}
    ${text((x1 + x2) / 2, y - 7, title, 'dimension', 'middle')}`;
@@ -18,7 +35,7 @@ const defs = `<defs>
   <pattern id="ground" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" class="ground-line"/></pattern>
   <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f0f5f7"/><stop offset="1" stop-color="#a8bac9"/></linearGradient>
   <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f8cb72"/><stop offset="1" stop-color="#d77b29"/></linearGradient>
-  ${['force', 'reaction', 'motion-arrow', 'turn'].map(cls => `<marker id="arrow-${cls}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="${cls} head" d="M0 0L8 4L0 8Z"/></marker>`).join('')}
+  ${['motion-arrow', 'turn'].map(cls => `<marker id="arrow-${cls}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="${cls} head" d="M0 0L8 4L0 8Z"/></marker>`).join('')}
 </defs>`;
 const bolt = (x, y) => circle(x, y, 3.2, 'bolt');
 function ground(y) {
@@ -40,7 +57,7 @@ function hook(x, y, size = 22) {
 }
 function reaction(x, y, value, scale) {
   if (value <= 0) return `${text(x, y - 11, 'los', 'force-label', 'middle')}`;
-  return arrow(x, y, x, y - 13 - value * scale, 'reaction');
+  return scale.arrow(x, y, -1, value, 'reaction');
 }
 
 function craneDrawing(id, c, r, motion, show) {
@@ -87,17 +104,17 @@ function craneDrawing(id, c, r, motion, show) {
     const zy = tower ? 222 : 258;
     const unstableRight = r.left < 0;
     const unstableLeft = r.right < 0;
-    const reactionScale = 49 / Math.max(r.weight, 1);
+    const forces = forceScale([r.weight], 56, 'kN');
     const pivot = unstableLeft ? ax : bx;
     overlay = `
       ${line(base, axisY + (tower ? 18 : -16), base, tower ? 196 : 55, 'axis')}
       ${tower ? '' : line(x, tip, x, 55, 'axis')}
       ${line(center, zy, center, floor, 'center-line')}
       ${circle(center, zy, 10, 'center')}${text(center, zy - 15, 'Z', 'center-label', 'middle')}
-      ${arrow(center, zy, center, zy + 39, 'force')}
-      ${arrow(x, loadY + 34, x, loadY + 55 + Math.min(20, c.mass * 4), 'force')}
-      ${reaction(ax, floor, unstableLeft ? r.weight : r.left, reactionScale)}
-      ${reaction(bx, floor, unstableRight ? r.weight : r.right, reactionScale)}
+      ${forces.legend()}${forces.arrow(center, zy, 1, r.weight)}
+      ${forces.arrow(x, loadY + 36, 1, r.payload.weight)}
+      ${reaction(ax, floor, unstableLeft ? r.weight : r.left, forces)}
+      ${reaction(bx, floor, unstableRight ? r.weight : r.right, forces)}
       ${line(ax, floor + 12, bx, floor + 12, 'support-line')}
       ${circle(pivot, floor, 5, 'pivot')}
       ${unstableLeft ? '' : `<path d="M${pivot + 15} ${floor - 30}a25 25 0 0 1 32 23" class="vector turn" marker-end="url(#arrow-turn)"/>`}
@@ -154,6 +171,7 @@ function hoistDrawing(c, r, motion, show) {
   const movingRight = n === 1 ? start : end - radius * 3;
   const hookX = (movingLeft + movingRight) / 2;
   route += `V347 q0 16 16 16 H610`;
+  const forces = forceScale([r.weight], 44, 'N');
   return `${ground(378)}
     ${rect(110, 50, 408, 18, 'steel')}${rect(110, 50, 408, 18, 'ground')}
     ${line(148, 50, 148, 68)}${line(478, 50, 478, 68)}
@@ -168,7 +186,7 @@ function hoistDrawing(c, r, motion, show) {
     ${text(34, 96, 'Bovenblok')}${text(34, bottom + 16, 'Onderblok')}
     ${text(end + 26, 331, 'Vrije kabel')}
     ${show ? arrow(end + 24, 363, end + 76, 363, 'motion-arrow') : ''}
-    ${show ? arrow(hookX, bottom + 66, hookX, bottom + 101, 'force') : ''}
+    ${show ? forces.arrow(hookX, bottom + 67, 1, r.weight) + forces.legend() : ''}
     ${show ? text(639, 48, `${n} dragende delen`, 'dimension', 'end') : ''}
   `;
 }
@@ -191,6 +209,7 @@ function winchDrawing(c, r, motion, show) {
   const ax = 508;
   const x = ax + drum;
   const y = 321 - 53 * motion.height;
+  const forces = forceScale([r.weight], 44, 'N');
   return `${ground(372)}
     ${rect(68, 242, 514, 28, 'steel', 3)}
     ${rect(105, 268, 22, 104, 'steel')}${rect(482, 268, 22, 104, 'steel')}
@@ -210,7 +229,7 @@ function winchDrawing(c, r, motion, show) {
     ${text(145, 105, 'Motor', 'label', 'middle')}
     ${text(338, 85, 'Tandwielkast', 'label', 'middle')}
     ${text(512, 92, 'Kabeltrommel', 'label', 'middle')}
-    ${show ? arrow(x, y + 36, x, y + 63, 'force') : ''}
+    ${show ? forces.arrow(x, y + 36, 1, r.weight) + forces.legend() : ''}
     ${show ? arrow(ax, 181, x - 2, 181, 'motion-arrow') : ''}
     ${show ? text(338, 264, `${c.ratio} ∶ 1`, 'dimension', 'middle') : ''}
   `;
@@ -224,6 +243,8 @@ function liftDrawing(c, r, show) {
   const counterY = toY(3 * FLOOR - r.height);
   const sheave = 402;
   const sheaveY = 62;
+  const cabinWeight = r.moving * G, counterWeight = r.counterMass * G;
+  const forces = forceScale([cabinWeight, counterWeight], 50, 'N');
   return `${ground(366)}
     ${rect(215, 83, 312, 283, 'shaft-cut', 2)}
     ${[0, 1, 2, 3].map(floor => rect(74, toY(floor * FLOOR), 130, 9, 'steel') +
@@ -236,7 +257,7 @@ function liftDrawing(c, r, show) {
       ${rect(sheave + 10, counterY - 50, 34, 50, 'steel', 3)}
       ${[12, 25, 38].map(off => line(sheave + 12, counterY - off, sheave + 42, counterY - off)).join('')}
       ${text(474, 52, 'Tractieschijf')}${text(471, clamp(counterY - 18, 95, 348), 'Tegengewicht')}
-      ${show ? arrow(sheave + 27, counterY - 20, sheave + 27, counterY + 12, 'force') : ''}
+      ${show ? forces.arrow(sheave + 27, counterY - 25, 1, counterWeight) : ''}
     ` : `
       ${Array.from({ length: 28 }, (_, i) => rect(219, 87 + i * 10, 8, 4, 'bolt')).join('')}
       ${gear(242, y - 32, 18, -r.height * 24 * 180 / (Math.PI * 18), 9, 'paint')}
@@ -250,7 +271,7 @@ function liftDrawing(c, r, show) {
     ${line(315, y - 32, 344, y - 10, 'cargo-line')}${line(315, y - 10, 344, y - 32, 'cargo-line')}
     ${bolt(273, y - 11)}${bolt(386, y - 11)}
     ${text(325, y + 19, 'Kooi', 'label', 'middle')}
-    ${show ? arrow(329, y - 24, 329, y + 5, 'force') : ''}
+    ${show ? forces.arrow(329, y - 26, 1, cabinWeight) + forces.legend() : ''}
     ${show && Math.abs(r.velocity) > 0.04 ? arrow(401, y - 24, 401, y - 24 - 28 * Math.sign(r.velocity), 'motion-arrow') : ''}
   `;
 }

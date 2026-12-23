@@ -1,5 +1,5 @@
 import {color,bicycle} from './tekenen.js';
-import {bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
+import {gearing,bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
 import {clamp} from './model.js';
 const {ink,metal,dark,paper,motion,force,electric,gold}=color;
 const TAU=Math.PI*2;
@@ -68,7 +68,9 @@ function drivetrain(d,p,s,outside,derailleur){
   });
   d.part(derailleur?3:2,()=>{
     chainLoop(d,front,rear,s.chain,derailleur?(s.rear-18)*1.05:0,derailleur);
-    d.arrow(305,106,300+clamp(p.pedal/6,0,90),106,force);
+    // Spanning in de trekzijde: het verschil tussen beide kettingdelen, bij de kettingproef plus de spanning in de retourzijde.
+    const trek=gearing(s.front,s.rear,0,0.7,p.pedal).pull*(derailleur?1:1.04);
+    d.krachten([trek],90)(305,106,trek,0);
     d.label(343,135,301,72,'Trekzijde',force);
   });
 }
@@ -158,8 +160,9 @@ function brakes(d,p,s,outside){
   const a=bikeBrake(p);
   if(outside){
     bicycle(d,134,250,1.38,s.angle,s.angle,0);
-    d.arrow(513,231,513,233+Math.min(80,a.frontLoad/11),force);
-    d.arrow(134,231,134,233+Math.min(80,(p.mass*9.81-a.frontLoad)/11),force);
+    const achter=p.mass*9.81-a.frontLoad, pijl=d.krachten([a.frontLoad,achter],80);
+    pijl(513,231,0,a.frontLoad);
+    pijl(134,231,0,achter);
     d.label(514,205,490,123,'Rempunt');
     return;
   }
@@ -209,7 +212,7 @@ function brakes(d,p,s,outside){
       d.label(452,69,485,62,'Remkabel');
     }
   });
-  d.part(3,()=>{d.arrow(227,267,227,268+Math.min(59,a.frontLoad/15),force);d.text(242,342,'Remmen: meer gewicht op het voorwiel',force);});
+  d.part(3,()=>{d.krachten([a.frontLoad],59)(227,267,0,a.frontLoad);if(p.lever)d.text(396,280,'Pijl remblok: niet op schaal',dark,13);d.text(242,342,'Remmen: meer gewicht op het voorwiel',force);});
 }
 
 function electricBike(d,p,s,outside){
@@ -250,8 +253,9 @@ function lean(d,p,s,outside){
   });
   d.part(0,()=>{d.disk(gx,gy,7,gold,ink);d.label(gx,gy,59,101,'Zwaartepunt',gold);});
   d.part(1,()=>{
-    d.arrow(gx,gy,gx,gy+49,force);
-    d.arrow(x,y,x+Math.min(95,a.force/12),y,force);
+    const Fz=p.mass*9.81, pijl=d.krachten([Fz,a.force],90);
+    pijl(gx,gy,0,Fz);
+    pijl(x,y,a.force,0);
     d.stroke([[gx,gy],[x,y]],'#9f8491',1.5);
     d.text(54,334,'Zwaartekracht en bandkracht',force,14);
   });
@@ -263,7 +267,7 @@ function lean(d,p,s,outside){
     const angle=s.angle*0.62, px=cx+Math.cos(angle)*radius,py=cy+Math.sin(angle)*radius;
     d.at(px,py,angle+Math.PI/2,()=>{d.box(-12,-5,24,10,motion,motion);d.stroke([[9,-8],[9,8]],ink,3);});
     d.arrow(px,py,cx,cy,force,2);
-    d.text(459,289,'Bocht van boven',motion);
+    d.text(459,289,'Bocht van boven',motion);d.text(459,309,'Pijl geeft alleen de richting',dark,13);
   });
   d.part(2,()=>{
     if(outside)return;
@@ -288,12 +292,13 @@ function road(d,p,s,outside){
   d.disk(x,y,5,gold);
   if(outside)return;
   const a=ride(p,s.x);
+  const pijl=d.krachten([a.drag,a.roll,a.climb],80,'N',704,122);
   const parts=[['Lucht',a.drag,force],['Rol',a.roll,gold],['Helling',a.climb,motion]];
   parts.forEach(([name,value,ink],i)=>d.part(i,()=>{
     const x=105+i*220,y=76;
     d.text(x-38,y-15,name,ink);
     d.stroke([[x,y-8],[x,y+8]],dark);
-    d.arrow(x,y,x+clamp(-value*0.73,-80,80),y,ink);
+    pijl(x,y,-value,0,ink);
   }));
 }
 

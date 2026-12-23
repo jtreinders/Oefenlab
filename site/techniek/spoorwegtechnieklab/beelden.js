@@ -67,7 +67,7 @@ function electricTrain(d,p,s,outside){
     else d.arrow(238,103,290,103,electric);
   }
   if(p.command<0&&a.heat>0)d.arrow(479,220,449,244,gold);
-  d.arrow(350,322,350+clamp(a.force/2000,-104,104),322,force);
+  d.krachten([a.force/1000],104,'kN')(350,322,a.force/1000,0);
 }
 function engine(d,x,y,angle){
   d.box(x,y,175,84,metal);
@@ -100,7 +100,7 @@ function dieselTrain(d,p,s,outside){
   d.part(2,()=>{d.stroke([[522,269],[556,281]],motion,5);d.motor(522,269,13,s.wheel*2);
     d.label(522,257,494,109,'Tractiemotor');});
   if(a.generator>0)d.flow([[412,211],[459,211],[459,236],[522,236],[522,256]],s.flow,electric);
-  d.arrow(386,323,386+clamp(a.force/3500,0,85),323,force);
+  d.krachten([a.force/1000],85,'kN')(386,323,a.force/1000,0);
 }
 
 function power(d,p,s,outside){
@@ -265,7 +265,7 @@ function wheelRail(d,p,s,outside){
     const dy=a.diff*1600;
     d.disk(194,220-dy,6,force);d.disk(530,220+dy,6,force);
     d.arrow(337,140,337+shift*2,140,motion);
-    d.arrow(340,250,340+clamp((a.limit-p.force*1000)/1000,-75,75),250,force);
+    const over=a.limit/1000-p.force;d.krachten([over],75,'kN')(340,250,over,0);
     d.text(298,278,a.slip>0?'Vraag boven grip':'Vraag binnen grip',force,14);
   });
   d.part(3,()=>{

@@ -1,5 +1,5 @@
 import {defaults} from './model.js';
-import {drawing,paintBase,color} from './tekenen.js';
+import {drawing,paintBase,color,toonSchaal} from './tekenen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {canvasModule} from '../oefenen/adapter-werkbank.js';
 
@@ -190,6 +190,7 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
         ctx.save();ctx.textAlign='center';d.text(x2,y2+8,String(namen.length),ink,24);ctx.restore();
       };
     }
+    toonSchaal(!ov);
     scenes[module.id](d,p,st,buiten);
     ctx.restore();
     const lijst=namen.map((naam,i)=>'<li value="'+(i+1)+'">'+attr(naam)+'</li>').join('');
