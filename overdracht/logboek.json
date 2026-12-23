@@ -11662,5 +11662,25 @@
       "aardrijkskunde/verdieping/stijl.css",
       "aardrijkskunde/verdieping/index.html"
     ]
+  },
+  {
+    "id": "kringlopen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Kringlopen en omslagpunten",
+    "omschrijving": "Volg koolstof en stikstof door lucht, bodem en zee. Tik op een loep en zie wat bacteriën doen. Duw een meer, een koraalrif of een heideveld over de rand en probeer het weer te herstellen.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/index.html",
+      "biologie/kringlopen/lab.js",
+      "biologie/kringlopen/vragen.js",
+      "biologie/kringlopen/inhoud.js"
+    ]
   }
 ]
