@@ -11755,5 +11755,27 @@
       "biologie/bloedgroepen/vragen.js",
       "biologie/bloedgroepen/inhoud.js"
     ]
+  },
+  {
+    "id": "haarvaten",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Haarvaten, lymfe en stolling",
+    "omschrijving": "Zie hoe bloedplaatjes en fibrine een wond dichten en wat er misgaat bij hemofilie. Verander de bloeddruk in een haarvat, ontdek waardoor oedeem ontstaat en volg de lymfe door een lymfeknoop.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2167
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/index.html",
+      "biologie/haarvaten/lab.js",
+      "biologie/haarvaten/vragen.js",
+      "biologie/haarvaten/inhoud.js"
+    ]
   }
 ]
