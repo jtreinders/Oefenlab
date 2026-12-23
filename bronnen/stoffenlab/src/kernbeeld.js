@@ -4,6 +4,8 @@
    Het beeld komt uit gedeeld/kernbeeld.js, de aantallen uit gedeeld/kernhulp.js (meest voorkomende isotoop).
    ============================================================ */
 const KERN_EL=['H','He','C','O','Na','Al','Cl','Fe','Cu','Ag','Au','Pb'];
+/* dezelfde kleuren als bij de ringen (#2038) */
+const KERN_KLEUR={proton:'#2f6fb0',neutron:'#3f9b4f',elektron:'#d33b2f'};
 Object.assign(dlSt,{atb:'ring',kern:'C'});
 let KERN_MOD=null, KERN_NU=null;
 const laadKern=()=>KERN_MOD||(KERN_MOD=Promise.all([import('../gedeeld/kernbeeld.js'),import('../gedeeld/kernhulp.js')]).catch(()=>{ KERN_MOD=null; return null; }));
@@ -16,14 +18,14 @@ function kernTekst(s,N){ const E=EL[s];
 async function labKern(ui){
   ui.innerHTML=`<label class="partsel"><span class="small">Kies een element</span><select id="kernsel">${KERN_EL.map(s=>`<option value="${s}" ${s===dlSt.kern?'selected':''}>${EL[s].n} (${s})</option>`).join('')}</select></label><div class="fb good" id="kernfb" role="status"></div>`;
   showView({html:'<canvas class="kerncan" role="img" aria-label="Van stof naar atoom naar atoomkern"></canvas>',
-    cap:cap('Volg de stippellijnen: van de stof naar één atoom, en dan naar de kern.','Hier: blauw = proton · oranje = neutron · groen = elektron. <b>Let op:</b> bij <i>ringen</i> zijn de neutronen groen en de elektronen rood.')});
+    cap:cap('Volg de stippellijnen: van de stof naar één atoom, en dan naar de kern.','blauw = proton · groen = neutron · rood = elektron')});
   const canvas=$('#view .kerncan'), sel=$('#kernsel'), M=await laadKern();
   if(!canvas.isConnected||!sel.isConnected) return;   // intussen iets anders gekozen
   if(!M){ $('#kernfb').className='fb bad'; $('#kernfb').textContent='Dit beeld kan nu niet laden. Kies ringen, of laad de pagina opnieuw.'; return; }
   const [{maakKernbeeld},{atoomVoor}]=M, atoom=()=>atoomVoor(EL[dlSt.kern].z,undefined,{info:''});
   const tekst=a=>{ $('#kernfb').innerHTML=kernTekst(dlSt.kern,a.N); };
   const opnieuw=window.OefenlabAnimatie.restart, a=atoom();
-  KERN_NU={beeld:maakKernbeeld(canvas,{element:a}),opnieuw}; tekst(a);
+  KERN_NU={beeld:maakKernbeeld(canvas,{element:a,kleuren:KERN_KLEUR}),opnieuw}; tekst(a);
   sel.onchange=()=>{ dlSt.kern=sel.value; const b=atoom(); KERN_NU.beeld.zet(b); tekst(b); };
 }
 LABFN.at=[function(ui){

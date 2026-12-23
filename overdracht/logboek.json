@@ -11095,12 +11095,14 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2039
+      2039,
+      2050
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "scheikunde/deeltjeslab.html"
+      "scheikunde/deeltjeslab.html",
+      "gedeeld/kernbeeld.js"
     ]
   },
   {
