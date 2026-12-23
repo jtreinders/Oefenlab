@@ -11655,7 +11655,7 @@
   },
   {
     "id": "natuurkunde-beeldfouten-20261223",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",
     "omschrijving": "Onder meer het relais, de katrollen, de geluidsgolf, de slinger en de zekering laten nu zien wat er echt gebeurt.",
     "vak": "natuurkunde",
@@ -11666,19 +11666,13 @@
     "prs": [
       2155
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/magnetismelab/index.html",
-      "natuurkunde/hefbomen-katrollen.html",
-      "natuurkunde/geluidlab.html",
-      "natuurkunde/onderzoeken/beeld.js",
-      "natuurkunde/energielab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "scheikunde-beeldfouten-20261223",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Scheikunde: animaties kloppen beter",
     "omschrijving": "In de scheikundelabs zijn beelden hersteld die niet klopten. Zo zie je bij elektrolyse van zoutzuur nu ook chloor ontstaan, reageren in Reactiesnelheid twee zuurdeeltjes per waterstofmolecuul en zijn bij ijzeroxide alle atomen zichtbaar.",
     "vak": "scheikunde",
@@ -11689,12 +11683,8 @@
     "prs": [
       2157
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/zuren-basen/index.html",
-      "scheikunde/reactiesnelheid/model.js",
-      "scheikunde/reactielab.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
