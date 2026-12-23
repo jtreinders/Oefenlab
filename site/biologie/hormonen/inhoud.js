@@ -51,14 +51,18 @@ export const REEKSEN = [
     { t: 'De achterkwab', p: 'De achterkwab maakt zelf niets. Hij geeft ADH en oxytocine af die in de hypothalamus gemaakt zijn. <b>Groeihormoon</b> komt wel uit de voorkwab. Het stimuleert via de lever de groei en het herstel van weefsels.', sc: K('water', 1) }] },
   { n: 'Glucose en diabetes', legUit: ['De groene band geeft normale waarden aan.', 'In het celbeeld zijn gele zeshoeken glucose en blauwe capsules insuline.'], stappen: [
     { t: 'Te veel glucose', p: 'Na een maaltijd geven de bètacellen in de <b>eilandjes van Langerhans</b> <b>insuline</b> af. Spier- en vetcellen nemen glucose op. De lever slaat glucose op als <b>glycogeen</b>.', sc: { type: 'glucose', lijnen: [{ wie: 'gezond' }] } },
+    { t: 'Een eilandje in het echt', p: 'De eilandjes liggen als kleine groepjes cellen tussen het weefsel dat verteringsenzymen maakt. De rode kleurstof bindt alleen aan <b>insuline</b>.', sc: { type: 'foto', id: 'insuline' } },
     { t: 'Hoe insuline werkt', p: 'Insuline bindt aan de receptor. Blaasjes met glucosepoortjes versmelten dan met het membraan. Glucose stroomt naar binnen.', sc: { type: 'insuline', wie: 'gezond' } },
     { t: 'Te weinig glucose', p: 'Dan komt <b>glucagon</b> vrij. De lever breekt glycogeen af en geeft glucose af. Adrenaline doet dit ook, bij gevaar of inspanning.', sc: K('glucose', -1) },
+    { t: 'Andere cellen, ander hormoon', p: 'Hier is <b>glucagon</b> rood gekleurd. Vergelijk met de foto van insuline: het zijn andere cellen, en het zijn er minder.', sc: { type: 'foto', id: 'glucagon' } },
     { t: 'Type 1', p: 'Het eigen afweersysteem heeft de bètacellen vernietigd. Er is geen insuline. De patiënt moet insuline toedienen.', sc: { type: 'glucose', lijnen: [{ wie: 'type1' }, { wie: 'gezond' }] } },
     { t: 'Type 2', p: 'Er is wel insuline, maar cellen reageren er minder goed op. Later maakt de alvleesklier vaak ook minder. Bewegen en gezond eten kunnen helpen. Soms zijn medicijnen nodig. Ook erfelijke aanleg speelt mee.', sc: { type: 'insuline', wie: 'type2' } }] },
   { n: 'Calcium, zuurstof en honger', legUit: ['Elke stap toont een andere regelkring.'], stappen: [
     { t: 'Calcium omhoog', p: 'Bij te weinig Ca²⁺ geven de <b>bijschildklieren</b> <b>PTH</b> af. Bot geeft Ca²⁺ af, de nieren houden het vast en actief vitamine D zorgt voor meer opname in de darm.', sc: K('calcium', -1) },
     { t: 'Calcium omlaag', p: 'Bij te veel Ca²⁺ geeft de schildklier <b>calcitonine</b> af. Dat werkt PTH tegen. Zulke hormonen heten <b>antagonisten</b>.', sc: K('calcium', 1) },
     { t: 'Levend bot', p: '<b>Osteoblasten</b> bouwen bot, <b>osteoclasten</b> breken het af. Groeihormoon stimuleert de opbouw, oestrogeen remt de afbraak. Na de overgang neemt de botmassa daardoor sneller af. Dat kan leiden tot <b>osteoporose</b>.', sc: { type: 'bot', oestrogeen: false, pth: false, beweging: true } },
+    { t: 'Bot met osteoporose', p: 'Sterk bot bestaat uit dikke balkjes die goed aan elkaar zitten. Hier zijn ze aangetast. Zo’n bot breekt makkelijker.', sc: { type: 'foto', id: 'bot' } },
+    { t: 'Een osteoclast graaft', p: 'Een osteoclast is een grote cel met meerdere kernen. Hij lost het bot onder zich op. Daarbij komt Ca²⁺ vrij voor het bloed.', sc: { type: 'foto', id: 'osteoclast' } },
     { t: 'Meer rode bloedcellen', p: 'Bij weinig zuurstof maken de nieren meer <b>epo</b>. Het rode beenmerg maakt dan meer rode bloedcellen.', sc: K('zuurstof', -1) },
     { t: 'Trek en verzadiging', p: 'De maag maakt vóór het eten <b>ghreline</b>: je krijgt trek. <b>Leptine</b> uit vetweefsel en insuline remmen het eetcentrum in de hypothalamus. Ook hier houdt terugkoppeling de boel in balans.', sc: { type: 'terug', soort: 'negatief' } }] }
 ];
