@@ -46,10 +46,14 @@ export const SITUATIES = [
 
 const p1 = [{ t: 1, d: 1, I: 15 }], mem = (moment, x = {}) => ({ type: 'membraan', pulsen: p1, duur: 12, moment, ...x });
 export const REEKSEN = [
-  { n: 'Neuron en zenuw', legUit: ['Het gele bolletje is de impuls.', 'In de tweede stap is de weg van huid naar spier getekend.'], stappen: [
+  { n: 'Neuron en zenuw', legUit: ['Het gele bolletje is de impuls.', 'Bij Drie typen is de weg van huid naar spier getekend.'], stappen: [
     { t: 'Eén zenuwcel', p: 'Een zenuwcel heet een <b>neuron</b>. <b>Dendrieten</b> vangen signalen op. Het lange <b>axon</b> geleidt impulsen van het cellichaam af. Aan het einde zitten <b>synapsen</b>.', sc: { type: 'neuron', namen: true, impuls: true } },
+    { t: 'In het echt', p: 'Onder de microscoop zie je één cel pas goed als alleen die cel gekleurd is. Zoek het <b>cellichaam</b> en volg de uitlopers. Je kunt niet zomaar zien welke uitloper het axon is.', sc: { type: 'foto', id: 'neuron' } },
+    { t: 'Getekend met inkt', p: 'Santiago Ramón y Cajal tekende rond 1900 wat hij door zijn microscoop zag. Hij liet zien dat het zenuwstelsel uit <b>losse cellen</b> bestaat. Zie hoe sterk de dendrieten vertakken.', sc: { type: 'foto', id: 'cajal' } },
     { t: 'Drie typen', p: 'Een <b>sensorisch neuron</b> brengt impulsen van een zintuig naar het ruggenmerg of de hersenen. Een <b>schakelneuron</b> verbindt neuronen. Een <b>motorisch neuron</b> stuurt een spier of klier aan.', sc: { type: 'keten' } },
-    { t: 'Een zenuw is een bundel', p: 'Een <b>zenuw</b> bevat heel veel uitlopers, met bindweefsel en bloedvaten. In een <b>gemengde zenuw</b> lopen sensorische en motorische uitlopers naast elkaar.', bij: 'Dwarsdoorsnede, schematisch.', sc: { type: 'zenuw' } }] },
+    { t: 'Een sensorisch neuron', p: 'Dit sensorische neuron groeit in een schaaltje. In je lichaam lopen de uitlopers netjes gebundeld en kan er een tot in je teen reiken.', sc: { type: 'foto', id: 'sensorisch' } },
+    { t: 'Een zenuw is een bundel', p: 'Een <b>zenuw</b> bevat heel veel uitlopers, met bindweefsel en bloedvaten. In een <b>gemengde zenuw</b> lopen sensorische en motorische uitlopers naast elkaar.', bij: 'Dwarsdoorsnede, schematisch.', sc: { type: 'zenuw' } },
+    { t: 'Doorgesneden zenuw', p: 'Een elektronenmicroscoop laat de doorgesneden uitlopers zien. Om sommige zit een dikke laag <b>myeline</b>. Andere hebben die niet.', sc: { type: 'foto', id: 'zenuwbundel' } }] },
   { n: 'De actiepotentiaal', legUit: ['Groene bolletjes zijn Na⁺, oranje bolletjes zijn K⁺.', 'Een open poort laat ionen door. Een rood bolletje betekent: geblokkeerd.', 'De paarse vorm is de pomp. Die werkt altijd door.'], stappen: [
     { t: 'In rust: −70 mV', p: 'Buiten zit veel Na⁺, binnen veel K⁺. De <b>Na⁺-K⁺-pomp</b> houdt dat zo: 3 Na⁺ eruit, 2 K⁺ erin, met energie uit ATP. K⁺ lekt een beetje naar buiten. Daardoor is binnen negatief: de <b>rustpotentiaal</b>.', sc: mem(0) },
     { t: 'De drempel', p: 'Door een prikkel gaan enkele Na⁺-poorten open. Haalt de potentiaal ongeveer −50 mV, dan openen er in één klap veel meer. Dat is de <b>prikkeldrempel</b>.', sc: mem(2.25) },
@@ -68,6 +72,8 @@ export const REEKSEN = [
     { t: 'Myeline weg', p: 'Bij multiple sclerose (MS) valt het eigen afweersysteem de myeline in hersenen en ruggenmerg aan. Impulsen worden trager of doven uit.', sc: { type: 'race', ids: ['met', 'ms'] } }] },
   { n: 'De synaps', legUit: ['Kleine stippen zijn neurotransmitter, blauwe bolletjes zijn Ca²⁺.', 'De poorten in de onderste cel openen pas als er stof op de receptor zit.'], stappen: [
     { t: 'Van stroom naar stof', p: 'Neuronen raken elkaar niet. In de <b>synapsspleet</b> gaat het signaal verder met een stof. De impuls opent Ca²⁺-poorten. Daardoor lozen blaasjes <b>neurotransmitter</b>. Die opent poorten in de volgende cel.', sc: { type: 'synaps', blok: 'geen' } },
+    { t: 'Blaasjes in het echt', p: 'Zoek de ronde blaasjes met neurotransmitter. De balk is 0,2 micrometer lang. De synapsspleet is ongeveer tien keer zo smal.', sc: { type: 'foto', id: 'synaps' } },
+    { t: 'Van zenuw naar spier', p: 'Ook tussen een axon en een spiervezel zit een synaps. Hier is de neurotransmitter altijd <b>acetylcholine</b>.', sc: { type: 'foto', id: 'spier' } },
     { t: 'Remmen kan ook', p: 'Opent de stof Na⁺-poorten, dan komt de cel dichter bij de drempel: <b>stimulerend</b> (exciterend). Opent hij K⁺- of Cl⁻-poorten, dan juist verder weg: <b>remmend</b> (inhiberend).', sc: { type: 'synaps', blok: 'geen', soort: 'rem' } },
     { t: 'Ingrijpen', p: 'Veel medicijnen, gifstoffen en drugs werken op een synaps. Ze stoppen het vrijkomen, bezetten receptoren of vertragen het opruimen. Botox stopt het vrijkomen van acetylcholine. De spier blijft slap.', sc: { type: 'synaps', blok: 'botox' } }] },
   { n: 'Summatie', legUit: ['Groene synapsen stimuleren, rode remmen.', 'De meter rechts toont de som bij het begin van het axon.'], stappen: [

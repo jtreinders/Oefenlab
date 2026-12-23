@@ -1,6 +1,6 @@
 /* labschil.css – opmaak die alle bovenbouwlabs biologie delen, bovenop gedeeld/lab.css. */
 .stage{background:#fff}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f3f6fb}
+.stage img{position:absolute;inset:0;width:100%;height:calc(100% - 1.8rem);object-fit:contain;background:#f3f6fb}
 .stage .fotobron{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3px 10px;background:rgba(255,255,255,.92);font-size:.78rem;color:var(--muted)}
 .ctx{font-size:.98rem;margin-top:8px;text-align:left}
 .prompt .big{font-size:clamp(1.2rem,3vw,1.7rem)}
