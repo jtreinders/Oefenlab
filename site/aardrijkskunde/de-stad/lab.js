@@ -3,6 +3,8 @@ import { FOTO } from './foto.js';
 import { PERIODEN, BOUW, DEEL, JAREN, LANDEN } from './data.js';
 import { PLAN, wijk } from './model.js';
 import { WIJKEN, UITLEG, ONDERDELEN } from './inhoud.js';
+import { filmvak, film, echt, legenda } from '../beweging.js';
+import { straat, KL } from './beeld.js';
 
 const V = { jaar: 1900, wijk: 'rond1900', tijd: '', a: 'NLD', b: 'NGA', plan: 'vrij', later: 0 };
 const BR = '#7a5a12', BL = '#1f6f8b';
@@ -57,12 +59,17 @@ function wereld(el) {
 
 /* ---------- 4. Opknappen ---------- */
 function opknap(el) {
-  el.innerHTML = `<p>Een verzonnen oude wijk met 100 huishoudens wordt populair. Jij bent de gemeente. Kies een plan en kijk na twintig jaar wie er woont.</p>${lijst('plan', Object.entries(PLAN).map(([k, p]) => [k, p.naam]), 'Plan', V.plan)}${schuif('later', 'Jaren later', 0, 20, 1, V.later)}<div id="uit"></div><div class="fb info" id="zin" aria-live="polite"></div>`;
+  el.innerHTML = `<p>Een verzonnen oude wijk met 100 huishoudens wordt populair. Jij bent de gemeente. Kies een plan en kijk na twintig jaar wie er woont.</p>${lijst('plan', Object.entries(PLAN).map(([k, p]) => [k, p.naam]), 'Plan', V.plan)}${schuif('later', 'Jaren later', 0, 20, 1, V.later)}<button type="button" class="btn sec" id="speel">▶ Speel 20 jaar af</button><div id="uit"></div><div class="fb info" id="zin" aria-live="polite"></div>`;
   const f = () => { const w = wijk(V.plan, V.later); $('#o-later').textContent = V.later;
-    $('#uit').innerHTML = `<h3>Wie woont er?</h3>${balken([['laag inkomen', w.laag, `${w.laag}`, BR], ['midden', w.midden, `${w.midden}`, '#8a7a4a'], ['hoog inkomen', w.hoog, `${w.hoog}`, BL]], 70)}<h3>Hoe staat de wijk ervoor?</h3>${balken([['opgeknapt', w.netjes, `${w.netjes}%`, '#3f7d3a']], 100)}${balken([['huur per maand', w.huur, `€ ${nl(w.huur)}`, '#b45309']], 1300)}`;
+    $('#uit').innerHTML = `<h3>Wie woont er?</h3>${balken([['laag inkomen', w.laag, `${w.laag}`, KL.laag], ['midden', w.midden, `${w.midden}`, KL.midden], ['hoog inkomen', w.hoog, `${w.hoog}`, KL.hoog]], 70)}<h3>Hoe staat de wijk ervoor?</h3>${balken([['opgeknapt', w.netjes, `${w.netjes}%`, '#3f7d3a']], 100)}${balken([['huur per maand', w.huur, `€ ${nl(w.huur)}`, '#b45309']], 1300)}`;
     $('#zin').innerHTML = V.later < 10 ? 'Schuif verder door de jaren.' : { vrij: '<b>De wijk is mooi, maar duur.</b> Veel oude bewoners zijn vertrokken. Dit is gentrificatie.', mix: '<b>De wijk is opgeknapt en gemengd.</b> Een deel van de bewoners is wel vertrokken. De gemeente moet meebetalen.', vast: '<b>Bijna iedereen kon blijven.</b> De helft van de huizen is nog niet opgeknapt.' }[V.plan];
-    toon('gentri', { kop: PLAN[V.plan].naam, onder: 'Er is geen plan zonder nadeel. Wat vind jij het belangrijkst?' }); };
+    const vorig = wijk(V.plan, Math.max(0, V.later - 1)), vertrek = vorig.laag > w.laag;
+    toon('', { kop: PLAN[V.plan].naam, onder: 'Elk raam is één huishouden. Er is geen plan zonder nadeel. Wat vind jij het belangrijkst?', grafiek: filmvak(`Straat na ${V.later} jaar: ${w.netjes} procent opgeknapt, ${w.laag} huishoudens met een laag, ${w.midden} met een midden- en ${w.hoog} met een hoog inkomen.`, 430) + (vertrek ? '<p class="small" style="padding:0 14px">De verhuiswagen rijdt: dit jaar vertrekken er mensen met een laag inkomen.</p>' : '') + legenda([[KL.laag, 'laag inkomen'], [KL.midden, 'midden'], [KL.hoog, 'hoog inkomen']]) + echt(FOTO.gentri) });
+    film(t => straat(w, vorig, t)); };
   koppel(V, ['plan', 'later'], f); f();
+  const s = $('#s-later'), knop = $('#speel'); let klok = 0; const stop = () => { clearInterval(klok); klok = 0; if (knop.isConnected) knop.textContent = '▶ Speel 20 jaar af'; };
+  const zet = j => { s.value = j; s.dispatchEvent(new Event('input', { bubbles: true })); };
+  knop.onclick = () => { if (klok) return stop(); if (+s.value >= 20) zet(0); knop.textContent = 'Stop'; klok = setInterval(() => { if (!s.isConnected || +s.value >= 20) return stop(); zet(+s.value + 1); }, 700); };
 }
 
 for (const u of UITLEG) if (u.land) u.grafiek = () => lijnen(...u.land);
