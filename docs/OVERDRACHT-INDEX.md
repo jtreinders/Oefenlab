@@ -16,6 +16,8 @@ Markdown-bestanden en 2 ondersteunende `.txt`/`.json`-bestanden.
 
 ## Actueel en leidend
 
+De [simulatiestandaard](SIMULATIESTANDAARD.md) bevat het overdrachtsblok voor nieuwe of gewijzigde simulaties.
+
 | Bestand | Categorie | Status | Relevantie |
 |---|---|---|---|
 | [ONTWERPSTANDAARD.md](../overdracht/ONTWERPSTANDAARD.md) | Actueel & leidend | Verwijsdocument volgens AGENTS.md | Ontwerpafspraken; lees naast `LABSTIJL.md`. |
