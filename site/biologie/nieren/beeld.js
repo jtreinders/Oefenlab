@@ -38,7 +38,7 @@ function nefron(g, S) {
     for (let i = 0; i < 7; i++) { const a = i * .9; g.bol(58 + Math.cos(a) * 12, 74 + Math.sin(a) * 13, 9, '#e98a80', '#a83a33', 1.2); }
     g.pijl(4, 34, 20, 44, '#a83a33', 2);
     PAD.forEach(p => g.lijn(p, K.ink, 19)); PAD.forEach((p, i) => g.lijn(p, geel(i === 0 ? 300 : i === 3 ? (r.osmo[2] + r.osmo[3]) / 2 : r.osmo[i]), 15));
-    const sel = IDS.indexOf(S.deel); if (sel >= 0) { if (sel === 0) g.bol(62, 74, 40, null, K.oranje, 4); else { c.globalAlpha = .55; g.lijn(PAD[sel], K.oranje, 27); c.globalAlpha = 1; g.lijn(PAD[sel], geel(300), 15); } }
+    const sel = IDS.indexOf(S.deel); if (sel >= 0) { if (sel === 0) g.lijn(Array.from({ length: 41 }, (_, i) => [62 + 39 * Math.cos(i * Math.PI / 20), 74 + 39 * Math.sin(i * Math.PI / 20)]), K.oranje, 5); else { c.globalAlpha = .55; g.lijn(PAD[sel], K.oranje, 27); c.globalAlpha = 1; g.lijn(PAD[sel], geel(300), 15); } }
     // deeltjes
     if (!stil) {
       const N = 46, v = .045, vol = r.volume.map(x => Math.sqrt(x / 100));
@@ -82,11 +82,11 @@ function filter(g, S) {
 
 /* ---------- cel van het eerste nierbuisje ---------- */
 function cel(g, S) {
-  g.kader(460, 360, () => {
+  g.kader(460, 386, () => {
     const K = g.K, c = g.ctx, t = S.stil ? 0 : g.t, stop = S.stop, vol = S.glucose === 'hoog';
-    c.fillStyle = '#fffbe0'; c.fillRect(0, 0, 460, 92); c.fillStyle = '#eef4ea'; c.fillRect(0, 92, 460, 158); c.fillStyle = '#fbe9e6'; c.fillRect(0, 250, 460, 110);
+    c.fillStyle = '#fffbe0'; c.fillRect(0, 0, 460, 92); c.fillStyle = '#eef4ea'; c.fillRect(0, 92, 460, 158); c.fillStyle = '#fbe9e6'; c.fillRect(0, 250, 460, 100);
     membraan(g, { x: 0, y: 84, w: 460, h: 32 }); membraan(g, { x: 0, y: 234, w: 460, h: 32 });
-    g.tekst('voorurine', 8, 22, { grootte: 14 }); g.tekst('cel van het nierbuisje', 8, 138, { grootte: 14 }); g.tekst('weefselvloeistof en bloed', 8, 350, { grootte: 14 });
+    g.tekst('voorurine', 8, 22, { grootte: 14 }); g.tekst('cel van het nierbuisje', 8, 138, { grootte: 14 }); g.tekst('weefselvloeistof en bloed', 8, 342, { grootte: 14 });
     // symport
     [140, 260].forEach((x, k) => { g.vak(x - 24, 76, 20, 48, 7, '#8cc4ec'); g.vak(x + 4, 76, 20, 48, 7, '#8cc4ec'); c.fillStyle = '#fff'; c.fillRect(x - 4, 76, 8, 48); if (S.blok) { g.lijn([[x - 14, 84], [x + 14, 116]], K.rood, 4); g.lijn([[x + 14, 84], [x - 14, 116]], K.rood, 4); } else if (!stop) { const f = (t * .3 + k * .5) % 1; deeltje(g, x - 7, g.meng(36, 170, f), 'Na', 9); deeltje(g, x + 10, g.meng(36, 170, f), 'glucose', 8); } });
     if (!S.vraag) { g.tekst('Na⁺ en glucose samen', 290, 70, { grootte: 13, achter: true }); g.tekst('(symport)', 290, 138, { grootte: 13 }); }
@@ -98,18 +98,18 @@ function cel(g, S) {
     const n = stop || S.blok ? 9 : vol ? 11 : 3; for (let i = 0; i < n; i++) deeltje(g, 320 + (i % 6) * 24 + Math.sin(t + i) * 3, 22 + Math.floor(i / 6) * 24 + Math.cos(t * .9 + i) * 3, 'glucose', 8);
     for (let i = 0; i < 5; i++) deeltje(g, 30 + i * 19 + Math.sin(t * .8 + i) * 3, 46 + (i % 2) * 14, 'Na', 8);
     if (stop) for (let i = 0; i < 6; i++) deeltje(g, 210 + (i % 6) * 18, 180 + (i % 2) * 16, 'Na', 8);
-    if (!S.vraag) g.tekst(S.blok ? 'De symporter is geblokkeerd: glucose blijft in de voorurine.' : stop ? 'Geen verschil in Na⁺ meer: glucose blijft in de voorurine.' : vol ? 'Alle symporters zijn bezet. De rest blijft in de voorurine.' : 'Bijna alle glucose gaat terug naar het bloed.', 230, 336, { uitlijn: 'center', grootte: 14, kleur: K.vak, achter: true, max: 440 });
+    if (!S.vraag) g.tekst(S.blok ? 'De symporter is geblokkeerd: glucose blijft in de voorurine.' : stop ? 'Geen verschil in Na⁺ meer: glucose blijft in de voorurine.' : vol ? 'Alle symporters zijn bezet. De rest blijft in de voorurine.' : 'Bijna alle glucose gaat terug naar het bloed.', 230, 374, { uitlijn: 'center', grootte: 14, kleur: K.vak, max: 440 });
   });
 }
 
 /* ---------- lis van Henle ---------- */
 function henle(g, S) {
-  g.kader(460, 370, () => {
+  g.kader(460, 392, () => {
     const K = g.K, c = g.ctx, top = S.pil ? 400 : 1200, o = y => 300 + (top - 300) * Math.max(0, Math.min(1, (y - 60) / 240)), t = S.stil ? 0 : g.t;
     for (let i = 0; i < 6; i++) { const y = 40 + i * 50, f = (o(y + 25) - 300) / 900; c.fillStyle = `rgb(${253 - 40 * f},${242 - 100 * f},${236 - 115 * f})`; c.fillRect(0, y, 460, 51); }
-    const buis = (x, y0, y1, van, tot) => { g.lijn([[x, y0], [x, y1]], K.ink, 40); for (let i = 0; i < 24; i++) { const y = y0 + (y1 - y0) * i / 24; c.fillStyle = geel(van + (tot - van) * i / 24); c.fillRect(x - 17, y, 34, (y1 - y0) / 24 + 1); } };
+    const buis = (x, y0, y1, van, tot) => { c.fillStyle = K.ink; c.fillRect(x - 20, y0, 40, y1 - y0); for (let i = 0; i < 24; i++) { const y = y0 + (y1 - y0) * i / 24; c.fillStyle = geel(van + (tot - van) * i / 24); c.fillRect(x - 17, y, 34, (y1 - y0) / 24 + 1); } };
     g.lijn([[150, 304], [160, 330], [200, 338], [240, 330], [250, 304]], K.ink, 40); g.lijn([[150, 300], [160, 328], [200, 337], [240, 328], [250, 300]], geel(top), 34);
-    buis(150, 20, 310, 300, top); buis(250, 20, 310, S.pil ? 280 : 100, top);
+    buis(150, 20, 306, 300, top); buis(250, 20, 306, S.pil ? 280 : 100, top);
     if (!S.stil) {
       for (let i = 0; i < 7; i++) { const f = (t * .12 + i / 7) % 1; g.bol(150, g.meng(24, 312, f), 4.5, '#3d8fe0', '#1c5fa8', 1); g.bol(250, g.meng(312, 24, f), 4.5, '#3d8fe0', '#1c5fa8', 1); }
       if (!S.pil || S.water) for (let i = 0; i < 4; i++) { const f = (t * .5 + i * .27) % 1; g.bol(g.meng(146, 88, f), 90 + i * 58, 4.5, '#3d8fe0', '#1c5fa8', 1); }
@@ -117,9 +117,9 @@ function henle(g, S) {
     }
     g.pijl(150, 6, 150, 20, K.ink); g.pijl(250, 20, 250, 4, K.ink);
     if (S.vraag) { g.tekst('A', 150, 175, { uitlijn: 'center', grootte: 20, achter: true }); g.tekst('B', 250, 175, { uitlijn: 'center', grootte: 20, achter: true }); return; }
-    g.tekst('dalend: water eruit', 8, 62, { grootte: 14, kleur: K.blauw, max: 100 }); g.tekst('stijgend: zout eruit, geen water', 332, 62, { grootte: 14, kleur: '#1d6b30', max: 120 }); if (S.pil) g.tekst('pomp geremd', 332, 130, { grootte: 14, kleur: K.rood });
-    [[60, 'schors'], [180, ''], [300, 'merg']].forEach(([y, n]) => { g.tekst(`${fmt(Math.round(o(y) / 10) * 10, 4)}`, 200, y + 5, { uitlijn: 'center', grootte: 14, achter: true }); if (n) g.tekst(n, 400, y + 40, { grootte: 14, kleur: '#7a3b2e' }); });
-    g.tekst('osmotische waarde van het weefsel in mosmol per liter', 230, 364, { uitlijn: 'center', grootte: 13 });
+    g.tekst('dalend: water eruit', 8, 62, { grootte: 14, kleur: K.blauw, max: 100 }); g.tekst(S.pil ? 'stijgend: weinig zout eruit, geen water' : 'stijgend: zout eruit, geen water', 332, 62, { grootte: 14, kleur: '#1d6b30', max: 120 }); if (S.pil) g.tekst('pomp geremd', 332, 134, { grootte: 14, kleur: K.rood });
+    [[60, 'schors'], [180, ''], [300, 'merg']].forEach(([y, n]) => { g.tekst(`${fmt(Math.round(o(y) / 10) * 10, 4)}`, 200, y + 5, { uitlijn: 'center', grootte: 14, achter: true }); if (n) g.tekst(n, 8, y + 50 - (y > 200 ? 20 : 0), { grootte: 14, kleur: '#7a3b2e' }); });
+    g.tekst('osmotische waarde van het weefsel in mosmol per liter', 230, 382, { uitlijn: 'center', grootte: 13 });
   });
 }
 
@@ -130,9 +130,10 @@ function verzamel(g, S) {
     const K = g.K, c = g.ctx, t = S.stil ? 0 : g.t, n = Math.round(a * 6), gr = c.createLinearGradient(0, 0, 0, 370); gr.addColorStop(0, '#fbeee9'); gr.addColorStop(1, '#dd9c8d'); c.fillStyle = gr; c.fillRect(0, 0, 300, 370);
     c.fillStyle = '#eef4ea'; c.fillRect(150, 0, 56, 370); g.lijn([[150, 0], [150, 370]], '#a87f2a', 4); g.lijn([[206, 0], [206, 370]], '#a87f2a', 4);
     const v = c.createLinearGradient(0, 0, 0, 370); v.addColorStop(0, geel(100)); v.addColorStop(1, geel(r.osm)); c.fillStyle = v; c.fillRect(40, 0, 108, 370);
-    g.tekst('voorurine', 48, 20, { grootte: 13 }); g.tekst('cel', 178, 20, { uitlijn: 'center', grootte: 13 }); g.tekst('merg', 214, 20, { grootte: 13 });
+    g.tekst('cel', 178, 20, { uitlijn: 'center', grootte: 13 }); g.tekst('merg', 214, 20, { grootte: 13 });
     for (let i = 0; i < 6; i++) { const y = 58 + i * 50, open = i < n; if (open) { g.vak(141, y - 13, 18, 8, 3, '#8cc4ec'); g.vak(141, y + 5, 18, 8, 3, '#8cc4ec'); g.vak(197, y - 13, 18, 8, 3, '#8cc4ec'); g.vak(197, y + 5, 18, 8, 3, '#8cc4ec'); if (!S.stil) for (let j = 0; j < 2; j++) g.bol(g.meng(120, 262, (t * .4 + i * .23 + j * .5) % 1), y, 4.5, '#3d8fe0', '#1c5fa8', 1); g.vak(272, y - 7, 20, 13, 6, '#c3b1e1'); } else g.bol(178, y, 10, '#fff', K.ink, 1.3), g.vak(172, y - 4, 12, 8, 3, '#8cc4ec'); }
     for (let i = 0; i < 9; i++) g.bol(62 + (i * 37) % 70, (t * 26 + i * 43) % 370, 4.5, '#3d8fe0', '#1c5fa8', 1);
+    g.tekst('voorurine', 48, 20, { grootte: 13, achter: true });
     if (S.vraag) { g.tekst('?', 380, 180, { uitlijn: 'center', grootte: 40 }); return; }
     g.tekst('urine per dag', 382, 60, { uitlijn: 'center', grootte: 14 }); beker(g, 338, 76, 88, 170, r); g.tekst(`${fmt(r.urine, 2)} L`, 382, 276, { uitlijn: 'center', grootte: 22, kleur: K.vak }); g.tekst(`${fmt(Math.round(r.osm / 10) * 10, 4)} mosmol per liter`, 382, 298, { uitlijn: 'center', grootte: 13, max: 150 });
   });

@@ -2975,6 +2975,13 @@ window.ONDERDELEN = [
     bestand: "biologie/hormonen/index.html"
   },
   {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Nieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg voorurine door de nier. Waarom plas je soms veel en soms weinig?", zoektekst: "Nier, nefron, niereenheid, glomerulus, kapsel van Bowman, ultrafiltratie, voorurine, terugresorptie, symport, antiport, secundair actief transport, lis van Henle, tegenstroom, ADH, aldosteron, renine, angiotensine, urine, ureum, dialyse, plaspil, nierstenen, osmotische waarde, eend op het ijs.",
+    plaatje: "img/nieren.jpg",
+    bestand: "biologie/nieren/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",

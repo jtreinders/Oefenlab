@@ -11335,5 +11335,25 @@
       "biologie/hormonen/vragen.js",
       "biologie/hormonen/inhoud.js"
     ]
+  },
+  {
+    "id": "nieren",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Nieren",
+    "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
+    "vak": "biologie",
+    "lab": "biologie/nieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/nieren/index.html",
+      "biologie/nieren/lab.js",
+      "biologie/nieren/vragen.js",
+      "biologie/nieren/inhoud.js"
+    ]
   }
 ]
