@@ -41,7 +41,7 @@ function weekgrafiek(uit, max) { // gestapelde vlakken, met de vraag als zwarte 
 }
 
 export function genoeg(el) {
-  let klok = null, hoek = 0, R = null, vorige = 0;
+  let klok = null, R = null, vorige = 0; const hoek = [0, 37, 74, 111, 148]; // stand van de wieken per molen
   const stop = () => { cancelAnimationFrame(klok); klok = null; if ($('#speel')) $('#speel').textContent = S.uur >= 167 ? '▶ Opnieuw' : '▶ Speel de week'; };
   const E = () => ZET[S.schaal];
   const opties = () => { const c = E().c, s = (id, l, a, b, st) => schuif(id, l, a, b, st, c[id]);
@@ -82,11 +82,11 @@ export function genoeg(el) {
     zet('#uitval', uitval ? 1 : 0); zet('#rookgas', u.gas ? .35 + .6 * u.gas / (model().gas || 1) : 0); zet('#rookkolen', u.kolen ? .35 + .6 * u.kolen / (model().kolen || 1) : 0); zet('#stoom', .9);
     const d = $('#draad'); if (d) { d.setAttribute('stroke', u.buiten ? '#e0a800' : '#666'); d.setAttribute('stroke-width', u.buiten ? 7 : 3); }
     const vol = $('#vol'); if (vol) { const [y0, y1] = S.schaal === 'huis' ? [346, 42] : [410, 34]; vol.setAttribute('y', y0 - y1 * u.vol); vol.setAttribute('height', y1 * u.vol); }
-    document.querySelectorAll('.wiek').forEach((k, n) => k.setAttribute('transform', `rotate(${hoek * (n < 3 ? w.zee[i] : w.land[i]) + n * 37})`));
+    document.querySelectorAll('.wiek').forEach((k, n) => k.setAttribute('transform', `rotate(${hoek[n] % 360})`));
     $('#knip').setAttribute('width', S.uur >= 167 ? GB : GL + (GB - 2 * GL) * S.uur / 168);
     const f = v => nl(v, S.schaal === 'stad' ? 0 : 1); $('#stand').innerHTML = `<b>${WEKEN[S.week].dagen[dag]} ${String(Math.floor(uurdag)).padStart(2, '0')}.00 uur</b> · nodig ${f(u.vraag)} ${E().eenheid} · zon ${f(u.zon)}${S.schaal === 'huis' ? '' : ` · wind ${f(u.zee + u.land)}`}${uitval ? ` · <b>tekort ${f(u.tekort)}</b>` : ''}`;
   }
-  function tik(nu) { if (!el.isConnected || !$('#zon') || !$('#speel')) { klok = null; return; } const dt = Math.max(0, Math.min(.1, (nu - vorige) / 1000)); vorige = nu; S.uur = Math.min(167, S.uur + dt * 12); hoek += dt * 420; beeld(); if (S.uur >= 167) { klaar(); return stop(); } klok = requestAnimationFrame(tik); }
+  function tik(nu) { if (!el.isConnected || !$('#zon') || !$('#speel')) { klok = null; return; } const dt = Math.max(0, Math.min(.1, (nu - vorige) / 1000)); vorige = nu; S.uur = Math.min(167, S.uur + dt * 12); { const w = WEEK[S.week], i = Math.min(167, Math.floor(S.uur)); hoek.forEach((h, n) => { hoek[n] = h + dt * 420 * (n < 3 ? w.zee[i] : w.land[i]); }); } beeld(); if (S.uur >= 167) { klaar(); return stop(); } klok = requestAnimationFrame(tik); }
   function klaar() {
     S.gezien = true; const c = model(), alle = ALLE.map(w => reken(S.schaal, c, w)), co = R.co2, land = S.schaal === 'land', D = E().deel;
     const co2 = land ? `${nl(co)} miljoen kilo CO₂` : S.schaal === 'stad' ? `${nl(co / 1000, 1)} miljoen kilo CO₂` : `${nl(co)} kilo CO₂`;
@@ -103,13 +103,17 @@ export function genoeg(el) {
 const K = { stroom: 'nu', thuis: 100, fabriek: 100, bos: 'kap' };
 // routes van de bewegende stippen in de tekening van 900 x 600
 const ROUTE = {
-  stroom: [[215, 520], [215, 330], [235, 250], [300, 130]], thuis: [[330, 520], [395, 345], [400, 250], [420, 130]], fabriek: [[420, 520], [500, 330], [505, 240], [520, 130]],
+  // fossiel: door de put omhoog, door de leiding naar de gebruiker en dan door de schoorsteen of uitlaat de lucht in
+  stroom: [[290, 505], [290, 366], [233, 366], [233, 240], [300, 130]], thuis: [[290, 505], [290, 366], [379, 366], [379, 278], [390, 130]], auto: [[290, 505], [290, 366], [424, 366], [424, 346], [440, 300], [450, 130]], fabriek: [[290, 505], [290, 366], [516, 366], [516, 250], [540, 130]],
   adem: [[90, 330], [60, 240], [90, 130]], groei: [[150, 130], [165, 230], [130, 310]], zeein: [[690, 130], [720, 260], [720, 390]], zeeuit: [[800, 390], [810, 260], [780, 130]]
 };
-const punt = (r, t) => { const n = r.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i; return [r[i][0] + (r[i + 1][0] - r[i][0]) * f, r[i][1] + (r[i + 1][1] - r[i][1]) * f]; };
+const SCHOORSTEEN = { nu: 233, kolen: 213, gas: 228.5 };
+const LEIDING = 'M290 505V366M233 366H516M233 366V350M379 366V350M424 366V352M516 366V350'; // zelfde lijnen als de routes hierboven
+// punt op een route bij deel t (0 tot 1), met gelijke snelheid; laatste = de stip is in de open lucht
+const punt = (r, t) => { const l = r.slice(1).map((p, i) => Math.hypot(p[0] - r[i][0], p[1] - r[i][1])); let d = t * l.reduce((a, b) => a + b), i = 0; while (i < l.length - 1 && d > l[i]) d -= l[i++]; const f = Math.min(1, d / l[i]); return [r[i][0] + (r[i + 1][0] - r[i][0]) * f, r[i][1] + (r[i + 1][1] - r[i][1]) * f, i === l.length - 1 ? f : 0]; };
 const vast = i => { const x = 110 + (i * .7549 % 1) * 760, y = 16 + (i * .5698 % 1) * 136; return [x, y]; };
 const boom = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-22" width="8" height="24" fill="#6b4a2b"/><circle cy="-40" r="22" fill="#2f7d32"/><circle cx="-14" cy="-28" r="15" fill="#37913b"/><circle cx="14" cy="-28" r="15" fill="#2a6e2d"/></g>`;
-const kringdecor = () => `<svg class="decor" viewBox="0 0 900 600" role="img" aria-labelledby="stand"><rect width="900" height="170" fill="#dcecf6"/><rect y="170" width="900" height="190" fill="#eef6fa"/><path d="M0 350H610L650 400V470H0Z" fill="#8bb36f"/><path d="M640 380Q700 368 760 380T900 380V470H640Z" fill="#3b7ea1"/><path d="M0 440H640L700 470H900V600H0Z" fill="#a98d6b"/><path d="M150 500Q320 476 520 502Q560 540 500 566Q320 590 170 566Q120 536 150 500Z" fill="#221d1a"/><text x="330" y="545" text-anchor="middle" class="wit">kolen, olie en gas</text>
+const kringdecor = () => `<svg class="decor" viewBox="0 0 900 600" role="img" aria-labelledby="stand"><rect width="900" height="170" fill="#dcecf6"/><rect y="170" width="900" height="190" fill="#eef6fa"/><path d="M0 350H610L650 400V470H0Z" fill="#8bb36f"/><path d="M640 380Q700 368 760 380T900 380V470H640Z" fill="#3b7ea1"/><path d="M0 440H640L700 470H900V600H0Z" fill="#a98d6b"/><path d="M150 500Q320 476 520 502Q560 540 500 566Q320 590 170 566Q120 536 150 500Z" fill="#221d1a"/><text x="330" y="548" text-anchor="middle" class="wit">kolen, olie en gas</text><path d="${LEIDING}" fill="none" stroke="#4a4f57" stroke-width="22" stroke-linejoin="round"/><path d="${LEIDING}" fill="none" stroke="#e9e4d8" stroke-width="15" stroke-linejoin="round"/><text x="306" y="432" class="wit">mijn of put</text>
   <text x="14" y="26" class="kop">Lucht</text><text x="14" y="430" class="kop">Planten en bodem</text><text x="886" y="430" text-anchor="end" class="wit">Zee</text><g id="lbol"></g>
   <g id="bomen"></g><g id="vuur"><path d="M60 350q-16-30 6-54q4 18 14 18q-4-30 16-46q0 26 16 38q12 18 0 44Z" fill="#e4572e"/></g>
   <g id="centrale"></g><g><path d="M345 350v-46l34-26l34 26v46Z" fill="#d9b48f" stroke="#5b4636"/><path d="M424 350v-10q0-6 8-7l9-12h30l10 12q8 1 8 7v10Z" fill="#b3261e" stroke="#400"/><circle cx="438" cy="350" r="7"/><circle cx="476" cy="350" r="7"/></g><g><path d="M505 350v-54l24 14v-14l24 14v-14l24 14v40Z" fill="#9aa5b1" stroke="#444"/><rect x="510" y="250" width="12" height="50" fill="#9aa5b1" stroke="#444"/></g><g id="stip"></g></svg>`;
@@ -129,7 +133,7 @@ export function kringloop(el) {
     <label class="keuze" for="k-stroom"><span class="small">Stroom maken (de hele wereld)</span><select id="k-stroom">${Object.entries(C.STROOM).map(([k, v]) => `<option value="${k}" ${K.stroom === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
     ${schuif('thuis', 'Benzine, diesel en gas: vervoer en huizen', 0, 150, 10, K.thuis)}${schuif('fabriek', 'Kolen, olie en gas in fabrieken', 0, 150, 10, K.fabriek)}${seg('bos', [['kap', 'kappen, zoals nu'], ['stop', 'niet meer kappen'], ['plant', 'veel bomen planten']], 'Bos', K.bos)}
     <div class="actions"><button type="button" class="btn sec" id="brand">Het nieuwe bos brandt af</button></div>`;
-  toon('', { kop: '', onder: '', grafiek: `${kringdecor()}<p id="stand" class="stand"></p><div id="lijnvak"></div><div id="balans"></div>` });
+  toon('', { kop: '', onder: '', grafiek: `${kringdecor()}<p class="sleutel"><span><i class="stip" style="background:#8d99a6"></i>koolstof die rondgaat</span><span><i class="stip" style="background:#1a1a1a"></i>nieuwe koolstof uit de grond</span></p><p id="stand" class="stand"></p><div id="lijnvak"></div><div id="balans"></div>` });
   if (!$('#stip')) return;
   const G = x => nl(Math.round(x));
   function teken() {
@@ -151,11 +155,12 @@ export function kringloop(el) {
     if ($('#zin').innerHTML !== t) { $('#zin').innerHTML = t; }
   }
   const jaar = () => { F = C.stap(s, K); rij.push([s.jaar, C.ppm(s)]); };
+  const FOS = { stroom: 1, thuis: 1, fabriek: 1 };
   function beweeg(dt) { // stippen langs hun route; hoeveel er zijn, hangt af van de stroom
     const kans = { stroom: F.stroom, thuis: F.thuis, fabriek: F.fabriek, adem: 4 + (F.bos < 0 ? 1.3 : 0) + F.brand * .4, groei: 4 + F.land * .5 + Math.max(0, F.bos), zeein: 3.5 + F.zee * .5, zeeuit: 3.5 };
-    for (const k in kans) if (Math.random() < kans[k] * dt * .75 && stippen.length < 110) stippen.push({ k, t: 0, dx: Math.random() * 26 - 13, zwart: k in { stroom: 1, thuis: 1, fabriek: 1 } });
-    stippen = stippen.filter(p => (p.t += dt * .38) < 1);
-    $('#stip').innerHTML = stippen.map(p => { const [x, y] = punt(ROUTE[p.k], p.t); return `<circle cx="${(x + p.dx).toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${p.zwart ? '#1a1a1a' : '#8d99a6'}" stroke="#fff" stroke-width="1.5"/>`; }).join('');
+    for (const k in kans) if (Math.random() < kans[k] * dt * .75 && stippen.length < 110) stippen.push({ k, t: 0, dx: Math.random() * 26 - 13, zwart: k in FOS, r: k === 'thuis' && Math.random() < .5 ? 'auto' : k });
+    stippen = stippen.filter(p => (p.t += dt * (p.zwart ? .3 : .38)) < 1);
+    $('#stip').innerHTML = stippen.map(p => { let route = ROUTE[p.r]; if (p.r === 'stroom') { const s0 = SCHOORSTEEN[K.stroom] || 233; route = route.map(([a, b], i) => i === 3 ? [s0, b] : [a, b]); } const [x, y, vrij] = punt(route, p.t); return `<circle cx="${(x + p.dx * (p.zwart ? vrij : 1)).toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${p.zwart ? '#1a1a1a' : '#8d99a6'}" stroke="#fff" stroke-width="1.5"/>`; }).join('');
   }
   function tik(nu) { if (!el.isConnected || !$('#stip') || !$('#tien')) { klok = null; return; } const dt = Math.max(0, Math.min(.1, (nu - vorige) / 1000)); vorige = nu; beweeg(dt); tel += dt * 3; if (tel >= 1) { tel = 0; jaar(); zin(); teken(); } if (s.jaar >= 2125) return stop(); klok = requestAnimationFrame(tik); }
   const terug = () => { s = C.begin(); rij = [[2025, 425]]; stippen = []; F = C.stap(C.begin(), K); $('#stip').innerHTML = ''; };
