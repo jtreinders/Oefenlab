@@ -1,15 +1,73 @@
 import { startLab, toon, vlak, pad, balken, schuif, seg, lijst, koppel, nl, $, B, H, L, R, T, O } from '../fotolab.js';
 import { FOTO } from './foto.js';
-import { LANDEN, WERELD, SPULLEN, MENU } from './data.js';
-import { NU, aardes, totaal, opdag, bord } from './model.js';
+import { LANDEN, WERELD, SPULLEN, MENU, TEST, WIE } from './data.js';
+import { NU, aardes, totaal, opdag, bord, nodig, test, naarAardes } from './model.js';
+import { laad, teken } from './kaart.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
 
-const V = { a: 'NLD', b: 'IND', kijk: 'persoon', ding: 'shirt', gok: 100, hoofd: 'rund', bij: 'aardappel', drink: 'melk', jaar: 1961 };
+const V = { a: 'NLD', b: 'IND', kijk: 'persoon', ding: 'shirt', gok: 100, hoofd: 'rund', bij: 'aardappel', drink: 'melk', jaar: 1961, land: 'NLD', schat: 1 };
 const K1 = '#7a5a12', K2 = '#1f6f8b';
+const LIJST = Object.entries(LANDEN).map(([k, l]) => [k, l[0]]).sort((x, y) => x[1].localeCompare(y[1], 'nl'));
+
+/* Een rij aardbollen; de laatste is een deel van een bol. */
+const bollen = (n, naam) => { const vol = Math.floor(n + .05), rest = n - vol; return `<div class="bollen" role="img" aria-label="${naam}: ${nl(n, 1)} aardes">${'<span><img src="foto/bol.webp" alt=""></span>'.repeat(vol)}${rest > .05 ? `<span><img class="leeg" src="foto/bol.webp" alt=""><img src="foto/bol.webp" alt="" style="clip-path:inset(0 ${(100 - 100 * rest).toFixed(0)}% 0 0)"></span>` : ''}</div>`; };
+const bolrij = rijen => rijen.map(([naam, n]) => `<p class="bolnaam"><b>${naam}</b> ${nl(n, 1)} ${nl(n, 1) === '1' ? 'aarde' : 'aardes'}</p>${bollen(n, naam)}`).join('');
+
+/* ---------- Hoe groot moet een land zijn? ---------- */
+const kaartzin = (l, x) => x >= 1 ? `${l[0]} heeft ${nl(x, 1)} keer zoveel natuur nodig als het zelf heeft.` : `${l[0]} houdt natuur over. ${nl(100 * x)}% van de eigen natuur is genoeg.`;
+function opblazen(el) {
+  el.innerHTML = `<p>Kies een land. Hoe groot moet het zijn om zelf alles te leveren wat de inwoners gebruiken? Schuif de stippellijn en kijk daarna.</p>
+    ${lijst('land', LIJST, 'Land', V.land)}${schuif('schat', 'Jouw schatting', .1, 8, .1, V.schat)}
+    <div class="actions"><button type="button" class="btn" id="kijkland">Laat het zien</button></div><div id="uit" aria-live="polite"></div>`;
+  let open = false, beurt = 0;
+  const f = async id => { const code = V.land, mijn = ++beurt; if (id === 'land' || !id) { open = false; $('#uit').innerHTML = ''; }
+    $('#o-schat').textContent = V.schat === 1 ? 'even groot' : `${nl(V.schat, 1)} keer zo groot`;
+    const k = await laad(code); if (mijn !== beurt || !$('#kijkland')) return;
+    const l = LANDEN[code], x = nodig(l), ruim = Math.max(open ? x : 1, V.schat);
+    toon('', { kop: open ? kaartzin(l, x) : l[0], onder: open ? `${x >= 1 ? 'Rood: zo groot zou het land moeten zijn.' : 'Licht: dit deel is genoeg.'} Stippellijn: jouw schatting.` : 'Bruin: het land zoals het is. Stippellijn: jouw schatting.',
+      grafiek: teken(k, { keer: open ? x : null, schat: V.schat, ruim, naam: open ? kaartzin(l, x) : `Kaart van ${l[0]} met jouw schatting als stippellijn.` }) });
+    if (open) { const v = V.schat / x; $('#uit').innerHTML = `<div class="fb info"><b>${v > .75 && v < 1.33 ? 'Goed geschat!' : v < 1 ? 'Het is meer dan je dacht.' : 'Het is minder dan je dacht.'}</b> ${kaartzin(l, x)} ${x >= 1 ? 'De rest komt uit andere landen, of de natuur gaat achteruit.' : 'Dat komt vooral door veel natuur per inwoner.'}</div>
+      <h3>Als iedereen zo leeft</h3>${bolrij([[l[0], aardes(l[1])]])}`; } };
+  koppel(V, ['land', 'schat'], f); $('#kijkland').onclick = () => { open = true; f('kijk'); }; f();
+}
+
+/* ---------- Voetafdruktest ---------- */
+let TT = null; // alleen in het geheugen: er wordt niets bewaard
+function testbeeld(klaar) { const r = test(TT.a), n = naarAardes(r.kg), wie = WIE[TT.wie]?.naam;
+  toon('', { kop: klaar ? `Leeft iedereen zo, dan zijn er ${nl(n, 1)} aardes nodig.` : 'De bollen tellen mee', onder: klaar ? 'Dit is een schatting. Het gaat om de verschillen, niet om het precieze getal.' : 'Vragen die je nog niet hebt gedaan, tellen als gemiddeld.',
+    grafiek: `<div class="bolvak">${bolrij([[wie || 'Jij', n], ['Gemiddeld in Nederland', aardes(LANDEN.NLD[1])], ...(klaar ? [['Gemiddeld op de wereld', aardes(NU[1])]] : [])])}</div>` }); return { r, n }; }
+function vragenlijst(el) {
+  const ga = () => { vragenlijst(el); ($('#proef h3') || $('#proef')).focus?.(); };
+  if (!TT) {
+    el.innerHTML = `<p>Beantwoord zeven vragen. Dan zie je hoeveel aardes er nodig zijn als iedereen zo leeft.</p><p>Wil je niets over jezelf invullen? Kies dan Sam of Noor. Zij zijn verzonnen.</p>
+      <div class="choices kolom">${[['zelf', 'Voor mezelf'], ['sam', 'Voor Sam'], ['noor', 'Voor Noor']].map(([k, t]) => `<button type="button" class="choice" data-wie="${k}">${t}</button>`).join('')}</div><p class="small">Je antwoorden worden niet bewaard en niet verstuurd.</p>`;
+    toon('aarde', { kop: 'Hoeveel aardes?', onder: 'Er is er maar één.' });
+    el.querySelectorAll('[data-wie]').forEach(b => b.onclick = () => { TT = { wie: b.dataset.wie, a: {}, i: 0 }; ga(); }); return;
+  }
+  const w = WIE[TT.wie], verhaal = w ? `<div class="fb info">${w.tekst}</div>` : '', ster = t => t.replace(' *', '');
+  if (TT.i < TEST.length) {
+    const v = TEST[TT.i];
+    el.innerHTML = `${verhaal}<p class="small">Vraag ${TT.i + 1} van ${TEST.length}</p><h3 tabindex="-1">${w ? v.over.replace('#', w.naam) : v.vraag}</h3>
+      <div class="choices kolom">${v.keuzes.map(([t], i) => `<button type="button" class="choice" data-antw="${i}" aria-pressed="${TT.a[v.id] === i}">${ster(t)}</button>`).join('')}</div>
+      <div class="actions"><button type="button" class="btn sec" id="tvor">← Terug</button></div>`;
+    testbeeld(false);
+    el.querySelectorAll('[data-antw]').forEach(b => b.onclick = () => { TT.a[v.id] = +b.dataset.antw; TT.i++; ga(); });
+    $('#tvor').onclick = () => { if (TT.i) TT.i--; else TT = null; ga(); }; return;
+  }
+  el.innerHTML = `${verhaal}<h3 tabindex="-1">De uitslag${w ? ` van ${w.naam}` : ''}</h3><div id="uit"></div><div class="fb info" id="zin" aria-live="polite"></div>
+    <h3>Wat als?</h3><p>Verander een antwoord en kijk wat het scheelt.</p>${TEST.map(v => `<label class="keuze" for="t-${v.id}"><span class="small">${w ? v.kort + (v.factor ? ': gedrag' : v.id === 'huis' ? ': het huis' : '') : v.vraag}</span><select id="t-${v.id}">${v.keuzes.map(([t], i) => `<option value="${i}" ${TT.a[v.id] === i ? 'selected' : ''}>${ster(t)}</option>`).join('')}</select></label>`).join('')}
+    <div class="actions"><button type="button" class="btn sec" id="topnieuw">Opnieuw beginnen</button></div>`;
+  const begin = naarAardes(test(TT.a).kg);
+  const f = () => { const { r, n } = testbeeld(true), d = n - begin, rij = Object.entries(r.delen).sort((x, y) => (x[0].startsWith('wat') - y[0].startsWith('wat')) || y[1] - x[1]);
+    $('#uit').innerHTML = balken(rij.map(([t, kg]) => [t, kg, `${nl(naarAardes(kg), 1)}`, t.startsWith('wat') ? '#8a8172' : K1])) + '<p class="small">De getallen zijn aardes.</p>';
+    const top = TEST.map(v => [v, naarAardes(test(TT.a).kg - test({ ...TT.a, [v.id]: v.keuzes.reduce((m, k, i) => k[1] < v.keuzes[m][1] ? i : m, 0) }).kg)]).sort((x, y) => y[1] - x[1])[0];
+    $('#zin').innerHTML = Math.abs(d) > .04 ? `<b>Dat is ${nl(Math.abs(d), 1)} aarde ${d < 0 ? 'minder' : 'meer'} dan eerst.</b> ${n > 1.05 ? 'Eén aarde haal je niet alleen. Ook de overheid en bedrijven moeten iets veranderen.' : ''}` : `<b>De meeste winst zit hier bij: ${top[0].kort}.</b> Het grijze deel kies je niet zelf. Denk aan wegen, ziekenhuizen en het gebouw waarin je woont.`; };
+  TEST.forEach(v => $('#t-' + v.id).onchange = e => { TT.a[v.id] = +e.target.value; f(); }); $('#topnieuw').onclick = () => { TT = null; ga(); }; f();
+}
 
 /* ---------- 1. Landen vergelijken ---------- */
 function landen(el) {
-  const namen = Object.entries(LANDEN).map(([k, l]) => [k, l[0]]).sort((x, y) => x[1].localeCompare(y[1], 'nl'));
+  const namen = LIJST;
   el.innerHTML = `<p>Kies twee landen. Wie gebruikt de meeste ruimte? Kijk per persoon én in totaal.</p>
     <div class="tweeling">${lijst('a', namen, 'Eerste land', V.a)}${lijst('b', namen, 'Tweede land', V.b)}</div>
     ${seg('kijk', [['persoon', 'Per persoon'], ['totaal', 'Heel het land']], 'Wat vergelijk je?', V.kijk)}
@@ -70,8 +128,17 @@ function jaren(el) {
   koppel(V, ['jaar'], f); f();
 }
 
+UITLEG[2].grafiek = () => `<div class="bolvak">${bolrij([['We gebruiken', aardes(NU[1])], ['Er is', 1]])}</div>`;
 UITLEG[3].grafiek = () => jaargrafiek(2023);
+const PAAR = [LANDEN.IND, LANDEN.NLD];
+UITLEG[4].grafiek = () => `<h3>Per persoon</h3>${balken(PAAR.map(l => [l[0], l[1], `${nl(l[1], 1)} gha`, K1]))}<h3>Heel het land</h3>${balken(PAAR.map(l => [l[0], totaal(l), `${nl(totaal(l))} mln gha`, K2]))}`;
+const [KN, KB] = await Promise.all([laad('NLD'), laad('BRA')]), xn = nodig(LANDEN.NLD), xb = nodig(LANDEN.BRA);
+UITLEG[9].grafiek = () => teken(KN, { keer: xn, ruim: xn, naam: kaartzin(LANDEN.NLD, xn) });
+const vragen = Object.fromEntries(ONDERDELEN.flatMap(o => o.vragen).filter(v => v.kaart).map(v => [v.kaart, v]));
+vragen.NLD.grafiek = () => teken(KN, { keer: xn, ruim: xn, naam: 'Kaart. Nederland is bruin. Een rode vorm eromheen is ruim vijf keer zo groot.' });
+vragen.BRA.grafiek = () => teken(KB, { keer: xb, ruim: 1, naam: 'Kaart. Brazilië is bruin. Binnenin ligt een kleinere, lichte vorm.' });
+// De kaart van Nederland en van Brazilië staan ook in de uitleg en bij twee vragen.
 startLab({ app: 'voetafdruk', foto: FOTO, begin: 'aarde', uitleg: UITLEG, onderdelen: ONDERDELEN,
-  proeven: [['landen', 'Vergelijk twee landen', landen], ['water', 'Schat het verborgen water', water], ['eten', 'Stel je bord samen', eten], ['jaren', 'De aarde door de jaren', jaren]],
+  proeven: [['opblazen', 'Hoe groot moet een land zijn?', opblazen], ['test', 'Doe de voetafdruktest', vragenlijst], ['landen', 'Vergelijk twee landen', landen], ['water', 'Schat het verborgen water', water], ['eten', 'Stel je bord samen', eten], ['jaren', 'De aarde door de jaren', jaren]],
   samen: [['Vraag', 'voetafdruk: wat mensen gebruiken'], ['Aanbod', 'biocapaciteit: wat de natuur levert']],
   verder: [['../wereldcijferslab/index.html#landen', 'Vergelijk twee landen op meer cijfers'], ['../boerenlab-sahel.html', 'Boer in de Sahel'], ['../../scheikunde/broeikaseffect/', 'Broeikaseffect']] });
