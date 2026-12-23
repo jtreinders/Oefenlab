@@ -14,6 +14,7 @@
 /* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
 .stage{height:min(66vh,560px);background:#fff}
 .stage svg text{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+body.route-nask #motorkeuze{display:none}
 .schuif{display:grid;gap:2px;margin:10px 0}
 .schuif label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
 .schuif .waarde{font-variant-numeric:tabular-nums;color:var(--vak)}
@@ -29,7 +30,7 @@
 .formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
-body.route-nask #motorkeuze,body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
+body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
 @media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:150px}}
 @media (max-width:880px){
   /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
@@ -41,8 +42,6 @@ body.route-nask #motorkeuze,body.vraag-actief #motorkeuze,body.vraag-actief #chi
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
-<script>/* Korte NaSk-route (?route=nask): de terug-link gaat naar Natuurkunde (besluit JT, #1575). */
-if (new URLSearchParams(location.search).get('route') === 'nask') document.body.dataset.terug = 'natuurkunde';</script>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Elektromotoren <small>gelijkstroom, borstelloos en draaistroom</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -54,6 +53,8 @@ if (new URLSearchParams(location.search).get('route') === 'nask') document.body.
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab=elektromotorlab">Zo leer je dit</a>
   </header>
+<script>/* Korte NaSk-route (?route=nask): de terug-link gaat naar Natuurkunde (besluit JT, #1575). */
+if (new URLSearchParams(location.search).get('route') === 'nask') document.body.dataset.terug = 'natuurkunde';</script>
 
   <div class="layout">
     <main class="left" id="left"></main>
