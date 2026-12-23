@@ -11545,5 +11545,26 @@
       "aardrijkskunde/voetafdruk/lab.js",
       "aardrijkskunde/voetafdruk/kaart.js"
     ]
+  },
+  {
+    "id": "energie-animaties",
+    "publicatiedatum": null,
+    "titel": "Energietransitie: elk uur genoeg stroom en de koolstofkringloop",
+    "omschrijving": "Houd zeven dagen het licht aan in een huis, een stad of heel Nederland, met echt weer. En volg koolstof in de kringloop: wat gebeurt er als er fossiele koolstof bij komt, en helpen bomen?",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2096
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/spelen.js",
+      "aardrijkskunde/energietransitie/koolstof.js"
+    ]
   }
 ]

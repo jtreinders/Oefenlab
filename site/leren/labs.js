@@ -488,7 +488,7 @@ window.LEREN_LABS = [
   { id: 'voetafdruk', titel: 'Voetafdruk en verborgen water', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/voetafdruk/index.html', oefen: 'tab',
     banken: [{ bank: 'voetafdruk', ld: ['begrippen', 'vergelijken', 'water', 'kiezen'] }] },
   { id: 'energietransitie', titel: 'Energietransitie', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/energietransitie/index.html', oefen: 'tab',
-    banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
+    banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte', 'balans', 'koolstof'] }] },
   { id: 'grondstof-tot-product', titel: 'Van grondstof tot product', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/grondstof-tot-product/index.html', oefen: 'tab',
     banken: [{ bank: 'grondstof-tot-product', ld: ['keten', 'wereld', 'afval', 'kring'] }] },
   { id: 'waterbalans', titel: 'Waterbalans en watertekort', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbalans/index.html', oefen: 'tab',

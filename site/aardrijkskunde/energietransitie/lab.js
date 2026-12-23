@@ -3,6 +3,7 @@ import { FOTO } from './foto.js';
 import { ENERGIE, STROOM } from './data.js';
 import { jaar, NU } from './model.js';
 import { BRONNEN, UITLEG, ONDERDELEN } from './inhoud.js';
+import { genoeg, kringloop, kringbeeld, weekbeeld } from './spelen.js';
 
 const V = { wat: 'alles', jaar: 2025, bron: 'wind', ...NU };
 const K = { olie: '#5b4636', gas: '#b45309', kolen: '#2b2b2b', hern: '#2f7d32', kern: '#6d28d9', wind: '#1f6f8b', zon: '#b88a00', bio: '#2f7d32' };
@@ -53,7 +54,8 @@ function plan(el) {
   $('#nu').onclick = () => { Object.assign(V, NU); ids.forEach(k => $('#s-' + k).value = V[k]); f(); };
 }
 
+for (const u of UITLEG) if (u.beeld) u.grafiek = { week: weekbeeld, kring: kringbeeld }[u.beeld];
 startLab({ app: 'energietransitie', foto: FOTO, begin: 'windzee', uitleg: UITLEG, onderdelen: ONDERDELEN,
-  proeven: [['mix', 'Waar komt onze energie vandaan?', mix], ['bronnen', 'Vergelijk zes bronnen', bronnen], ['plan', 'Maak een plan voor de stroom', plan]],
+  proeven: [['genoeg', 'Genoeg stroom, elk uur?', genoeg], ['kringloop', 'De koolstofkringloop', kringloop], ['mix', 'Waar komt onze energie vandaan?', mix], ['bronnen', 'Vergelijk zes bronnen', bronnen], ['plan', 'Maak een plan voor een heel jaar', plan]],
   samen: [['Fossiel', 'olie, gas en kolen · raakt op · veel CO₂'], ['Hernieuwbaar', 'zon, wind, water en biomassa · raakt niet op']],
   verder: [['../../techniek/duurzame-energielab/index.html', 'Techniek: zonnepanelen, wind en waterstof'], ['../../scheikunde/broeikaseffect/', 'Hoe werkt het broeikaseffect?'], ['../verdieping/index.html?proef=klimaat', 'Klimaatverandering']] });

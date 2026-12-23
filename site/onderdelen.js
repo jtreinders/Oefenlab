@@ -2874,7 +2874,7 @@ window.ONDERDELEN = [
     titel: "Energietransitie",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Bekijk waar onze energie vandaan komt en maak zelf een plan voor de stroom van Nederland.", zoektekst: "Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
+    tekst: "Houd het licht aan, ook als het donker en windstil is. En volg koolstof in de kringloop.", zoektekst: "Zorg elk uur voor genoeg stroom voor een huis, een stad of Nederland, met echt weer. Volg de koolstofkringloop met en zonder fossiele brandstof. Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
     plaatje: "img/energietransitie.jpg",
     bestand: "aardrijkskunde/energietransitie/index.html"
   },
