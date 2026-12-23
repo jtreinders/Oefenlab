@@ -11598,18 +11598,15 @@
     "lab": "techniek/pompenlab/",
     "onderdeel": null,
     "url": "techniek/pompenlab/#bernoulli/vrij",
-    "bewijsbestanden": [
-      "techniek/pompenlab/modules.js",
-      "techniek/pompenlab/stromingslessen.js"
-    ],
-    "publicatiedatum": null,
+    "bewijsbestanden": [],
+    "publicatiedatum": "2026-12-23",
     "vak": "techniek",
     "type": "verbeterd",
     "prs": [
       2144
     ],
-    "status": "concept",
-    "publicatiebewijs": null
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie fbce9e75411eb2ce8b6dcc96ed4e7a5761b02231, live manifest en bestandsinhoud op beide adressen gecontroleerd."
   },
   {
     "id": "techniek-lucht-warmte-s26",
@@ -11618,20 +11615,15 @@
     "lab": "techniek/installatietechnieklab/",
     "onderdeel": null,
     "url": null,
-    "bewijsbestanden": [
-      "techniek/installatietechnieklab/index.html",
-      "techniek/installatietechnieklab/model.js",
-      "techniek/gebouwinstallatielab/lucht-en-warmte.html",
-      "techniek/gebouwinstallatielab/klimaatlessen.js"
-    ],
-    "publicatiedatum": null,
+    "bewijsbestanden": [],
+    "publicatiedatum": "2026-12-23",
     "vak": "techniek",
     "type": "verbeterd",
     "prs": [
       2144
     ],
-    "status": "concept",
-    "publicatiebewijs": null
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie fbce9e75411eb2ce8b6dcc96ed4e7a5761b02231, live manifest en bestandsinhoud op beide adressen gecontroleerd."
   },
   {
     "id": "techniek-thermodynamica-s26",
@@ -11640,19 +11632,15 @@
     "lab": "techniek/turbinelab/",
     "onderdeel": null,
     "url": "techniek/turbinelab/#gasprocessen/vrij",
-    "bewijsbestanden": [
-      "techniek/turbinelab/modules.js",
-      "techniek/turbinelab/gasproceslessen.js",
-      "techniek/turbinelab/fasewisselaar.js"
-    ],
-    "publicatiedatum": null,
+    "bewijsbestanden": [],
+    "publicatiedatum": "2026-12-23",
     "vak": "techniek",
     "type": "verbeterd",
     "prs": [
       2144
     ],
-    "status": "concept",
-    "publicatiebewijs": null
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie fbce9e75411eb2ce8b6dcc96ed4e7a5761b02231, live manifest en bestandsinhoud op beide adressen gecontroleerd."
   },
   {
     "id": "techniek-beeldfouten-mobiliteit-20261224",
