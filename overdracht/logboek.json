@@ -11563,5 +11563,28 @@
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
     ]
+  },
+  {
+    "id": "waar-zet-je-het",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Waar zet je het neer?",
+    "omschrijving": "Zet windmolens, zonneparken en een kerncentrale op een kaart van Nederland. Zes mensen reageren op elke keuze. Test je plan daarna bij storm, zon en een donkere windstille dag.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waar-zet-je-het/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2104
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waar-zet-je-het/index.html",
+      "aardrijkskunde/waar-zet-je-het/spel.js",
+      "aardrijkskunde/waar-zet-je-het/model.js",
+      "aardrijkskunde/waar-zet-je-het/kaart.js",
+      "aardrijkskunde/waar-zet-je-het/stijl.css"
+    ]
   }
 ]
