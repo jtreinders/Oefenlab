@@ -11355,5 +11355,26 @@
       "techniek/fietstechnieklab/proeven.js",
       "techniek/fietstechnieklab/foto/bronnen.csv"
     ]
+  },
+  {
+    "id": "de-stad",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: De stad",
+    "omschrijving": "Zie Groningen groeien van 1900 tot nu, schat op luchtfoto's hoe oud een wijk is en ontdek hoe steden in de wereld veranderen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2067
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/index.html",
+      "aardrijkskunde/de-stad/lab.js",
+      "aardrijkskunde/de-stad/model.js"
+    ]
   }
 ]
