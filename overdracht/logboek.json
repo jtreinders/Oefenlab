@@ -11790,6 +11790,31 @@
     ]
   },
   {
+    "id": "aardrijkskunde-beeldfouten-20261224",
+    "publicatiedatum": null,
+    "titel": "Platen, golven en ijs in beweging",
+    "omschrijving": "De Himalaya plooit, de zeebodem bij IJsland groeit aan en ijs groeit laag voor laag. Ook golven, fronten en waterroutes bewegen nu de goede kant op.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Aardrijkskundelabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2173
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/beeld.js",
+      "aardrijkskunde/platentektonieklab/inhoud.js",
+      "aardrijkskunde/platentektonieklab/vragen.js",
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/weerlab/beeld/moleculen.js",
+      "aardrijkskunde/weerlab/kern/moleculen.js",
+      "aardrijkskunde/weerlab/regionaal-onderzoek.js"
+    ]
+  },
+  {
     "id": "natuurkunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",

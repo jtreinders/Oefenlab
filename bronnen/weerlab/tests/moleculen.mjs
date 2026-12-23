@@ -1,7 +1,7 @@
 // A5 — deeltjesmodel van de faseovergangen (zonder browser).  node --test bronnen/weerlab/tests/moleculen.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PROCESSEN, STANDEN, B, H, maakToestand, stap, telling, tempo, front, bindingen } from '../kern/moleculen.mjs';
+import { PROCESSEN, STANDEN, B, H, PER_MOLECUUL, maakToestand, stap, telling, tempo, front, bindingen } from '../kern/moleculen.mjs';
 import { MOLECUULTEKST, WAAR, STARTPROCES } from '../didactiek/moleculen.mjs';
 import { LOCATIES } from '../klimaatlocaties.mjs';
 
@@ -18,7 +18,7 @@ test('elk proces loopt zonder ontsporing, bij elke stand', () => {
       assert.ok(['gas', 'vloeibaar', 'vast'].includes(m.fase));
       if (m.fase === 'vast') assert.equal(t.plekken[m.plek].m, m, `${proces}: plek en molecuul horen bij elkaar`);
     }
-    assert.ok(t.M.length > 5 && t.M.length < 140, `${proces}: ${t.M.length} moleculen`);
+    assert.ok(t.M.length > 5 && t.M.length < 260, `${proces}: ${t.M.length} moleculen`);
   }
 });
 
@@ -67,4 +67,20 @@ test('teksten: elk proces en elke regio is beschreven', () => {
       assert.ok(w && ['veel', 'soms', 'zelden', 'niet'].includes(w[0]) && w[1].length > 10, `${l.id}.${proces}`);
     }
   }
+});
+
+test('ijs groeit laag voor laag en water zit dichter op elkaar dan ijs', () => {
+  for (const proces of ['bevriezen', 'rijpen']) {
+    const t = maakToestand(proces, { rng: zaad(4) });
+    for (let i = 0; i < 40 * 60; i++) {
+      stap(t, 1 / 60);
+      const rijen = [0, 1, 2, 3, 4].map(r => t.plekken.filter(s => s.rij === r && !s.vrij).length);
+      for (let r = 1; r < 5; r++) assert.ok(rijen[r] === 0 || rijen[r - 1] === 16, `${proces}: rij ${r} begint te vroeg (${rijen})`);
+    }
+  }
+  assert.ok(PER_MOLECUUL < 32 * 24);
+  // Water in de onderlaag: moleculen overlappen niet en liggen dicht bij elkaar.
+  const t = draai('verdamping', 3, 20, 2), nat = t.M.filter(m => m.laag === 'onder');
+  const buur = nat.map(a => Math.min(...nat.filter(b => b !== a).map(b => Math.hypot(a.x - b.x, a.y - b.y)))).sort((a, b) => a - b);
+  assert.ok(buur[Math.floor(buur.length / 2)] > 14 && buur[Math.floor(buur.length / 2)] < 27, `middelste buurafstand ${buur[Math.floor(buur.length / 2)]}`);
 });
