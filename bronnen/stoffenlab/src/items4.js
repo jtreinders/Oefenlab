@@ -254,13 +254,13 @@ GEN.re=(sup,niv)=>{
     steps:[rw('Kies bij elke stof',all.map(x=>({l:esc(x[0]),right:'('+x[1]+')'})),['(s)','(l)','(g)','(aq)'],{hint:'Denk aan de toestand tijdens de reactie: vast (s), vloeibaar (l), gas (g) of opgelost in water (aq).',why:schemaTxt(R)})],
     view:Q=>({html:schemaHTML(R,{tst:Q.done}),cap:cap(R.n)})};
 };
-/* magnesium in de vlam (animatie) */
-function mgSVG(t){ const burn=t>.25&&t<.8, left=Math.max(0,Math.min(1,(t-.25)/.55));
+/* magnesium in de vlam (animatie): het uiteinde hangt in de punt van de vlam en brandt daarna door naar de tang */
+function mgSVG(t){ const burn=t>.25&&t<.8, left=Math.max(0,Math.min(1,(t-.25)/.55)), y=136, eind=154-left*70;
   return `<svg viewBox="0 0 300 240" role="img" aria-label="magnesium verbrandt">${burner(150,170)}
-   <path d="M20 60 L120 60" stroke="#8a5a2a" stroke-width="6"/><path d="M118 52 l14 8 l-14 8" fill="#999" stroke="var(--ink)" stroke-width="2"/>
-   <rect x="132" y="${57}" width="${(1-left)*70}" height="6" fill="#c8ccd2" stroke="var(--ink)" stroke-width="1"/>
-   ${left>0?`<path d="M${202-left*70} 58 q20 4 40 2" stroke="#f4f4f4" stroke-width="7" stroke-linecap="round" fill="none"/>`:''}
-   ${burn?`<circle cx="${202-left*70}" cy="60" r="${22+Math.sin(t*90)*4}" fill="#fff" opacity=".95"/><circle cx="${202-left*70}" cy="60" r="34" fill="#fffde7" opacity=".55"/>`:''}
+   <path d="M4 ${y} L72 ${y}" stroke="#8a5a2a" stroke-width="6"/><path d="M70 ${y-8} l14 8 l-14 8" fill="#999" stroke="var(--ink)" stroke-width="2"/>
+   <rect x="84" y="${y-3}" width="${(1-left)*70}" height="6" fill="#c8ccd2" stroke="var(--ink)" stroke-width="1"/>
+   ${left>0?`<path d="M${eind} ${y} L154 ${y+2}" stroke="#aab2bb" stroke-width="8" stroke-linecap="round"/><path d="M${eind} ${y} L154 ${y+2}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`:''}
+   ${burn?`<circle cx="${eind}" cy="${y}" r="34" fill="#fff3b0" opacity=".6"/><circle cx="${eind}" cy="${y}" r="${20+Math.sin(t*90)*3}" fill="#fff" stroke="#f3dc7a"/>`:''}
    <text x="150" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${t<.25?'magnesium: grijs, glanzend':t<.8?'fel wit licht!':'magnesiumoxide: wit poeder'}</text></svg>`; }
 /* deeltjes bij een reactie: waterstof + zuurstof → water (atomen hergroeperen) */
 function regroupSVG(t){ const e=easeIO(Math.max(0,Math.min(1,(t-.2)/.6)));
@@ -283,11 +283,20 @@ const PROEF={
 function proefSVG(k,t){ const P=PROEF[k]; if(k==='mg') return mgSVG(t);
   const mix=(a,b,f)=>{ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)); const A=h(a),B=h(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')})`; };
   const f=Math.max(0,Math.min(1,(t-.15)/.7)), col=mix(P.c0,P.c1,f);
-  const bub=P.bub&&t>.2?[...Array(8)].map((_,i)=>`<circle cx="${140+((i*37)%40)}" cy="${150-((t*400+i*30)%70)}" r="3.5" fill="#fff" stroke="#2f6fb0"/>`).join(''):'';
-  const damp=(k==='suiker'||k==='water')&&t>.4?[...Array(5)].map((_,i)=>`<path d="M${148+i*4} ${40-i*6} q6 -6 0 -12" stroke="var(--muted)" stroke-width="2" fill="none"/>`).join(''):'';
+  // Vloeistof: het oppervlak blijft horizontaal, ook in een schuine buis (die staat 20 graden gedraaid).
+  const helling=P.heat?5.8:0, vol=(top,kl)=>`<path d="M139 ${top-helling} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${top+helling}Z" fill="${kl}"/>`;
+  const smelt=k==='ijs'||k==='kaarsvet', nat=['oplos','water','bruis'].includes(k), top=nat?100:126;
+  let inhoud;
+  if(smelt){ // ijs drijft en wordt bij smelten iets kleiner; kaarsvet zakt en wordt iets groter
+    const vast=(1-f)*(k==='ijs'?43:40), water=f*(k==='ijs'?39.5:44), s0=k==='ijs'?163-water-vast:163-vast;
+    const blok=vast>1?`<rect x="140" y="${s0.toFixed(1)}" width="30" height="${vast.toFixed(1)}" rx="4" fill="${P.c0}" stroke="#7aa7c7" stroke-width="1.2"/>`:'';
+    inhoud=(water>6?vol(163-water-(k==='ijs'?vast*.9:vast),k==='ijs'?'#9fd0ec':P.c1):'')+blok;
+  } else inhoud=nat?vol(top,col):`<path d="M139 ${top} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${top}Z" fill="${col}" stroke="${k==='suiker'&&f<.2?'#bbb':'none'}"/>`;
+  // bellen blijven binnen het glas en verdwijnen aan het oppervlak
+  const bub=P.bub&&t>.2?[...Array(8)].map((_,i)=>`<circle cx="${145+((i*37)%21)}" cy="${(154-((t*400+i*30)%(154-top-10))).toFixed(1)}" r="3.5" fill="#fff" stroke="#2f6fb0"/>`).join(''):'';
+  const damp=(k==='suiker'||k==='water')&&t>.4?[...Array(5)].map((_,i)=>{ const h=(t*160+i*7)%35; return `<path d="M${122+i*5} ${(34-h).toFixed(1)} q5 -5 0 -10" stroke="var(--muted)" stroke-width="2" fill="none" opacity="${(1-h/40).toFixed(2)}"/>`; }).join(''):'';
   return `<svg viewBox="0 0 300 240" role="img" aria-label="${esc(P.n)}">${P.heat?burner(155,176):''}
-   <g transform="${P.heat?'rotate(-20 155 100)':''}"><path d="M136 30 L136 150 Q136 166 155 166 Q174 166 174 150 L174 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
-   <path d="M139 ${k==='oplos'||k==='water'||k==='bruis'||k==='ijs'&&f>.5||k==='kaarsvet'&&f>.5?100:126} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${k==='oplos'||k==='water'||k==='bruis'||k==='ijs'&&f>.5||k==='kaarsvet'&&f>.5?100:126}Z" fill="${col}" stroke="${k==='suiker'&&f<.2?'#bbb':'none'}"/>
+   <g transform="${P.heat?'rotate(-20 155 100)':''}">${inhoud}<path d="M136 30 L136 150 Q136 166 155 166 Q174 166 174 150 L174 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
    ${k==='bruis'&&t<.9?`<rect x="145" y="${120+t*20}" width="20" height="${10*(1-t)+2}" fill="#fff" stroke="#999"/>`:''}${bub}</g>${damp}
    <text x="150" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(P.n)}</text></svg>`; }
 
