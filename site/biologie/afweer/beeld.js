@@ -1,6 +1,9 @@
 /* Afweer – alle beelden (canvas). */
-import { membraan } from '../../gedeeld/celmembraan.js';
+import { loep } from '../../gedeeld/regelkring.js';
 import * as M from './model.js';
+import { PROCES, proces, venster } from '../processen.js';
+import { AFWEER } from './processen.js';
+Object.assign(PROCES, AFWEER);
 
 const KL = { apc: '#f6b26b', th: '#8cc4ec', tc: '#7a9be0', b: '#a9da8e', plasma: '#6cbf6c', geheugen: '#c3b1e1', macro: '#f6d28b', nk: '#e59ac0', virus: '#d5524a', bact: '#7a9a3a', eigen: '#4a86d8' };
 function cel(g, x, y, r, kleur, { kern = true, uit = 0, dof = false } = {}) {
@@ -32,26 +35,9 @@ function barriere(g, S) {
   });
 }
 
-/* ---------- aangeboren afweer ---------- */
-function aangeboren(g, S) {
-  g.kader(460, 340, () => {
-    const K = g.K, T = S.stil ? 0 : g.t % 11, w = S.wat || 'macrofaag', bij = t => !S.vraag && g.tekst(t, 230, 328, { uitlijn: 'center', grootte: 15, kleur: K.vak, max: 440 });
-    if (w === 'macrofaag') {
-      const f = glad(Math.min(1, Math.max(0, (T - 1) / 2.5))), v = Math.min(1, Math.max(0, (T - 4.5) / 3.5)); cel(g, 200, 170, 92, KL.macro, { uit: .16 });
-      const x = g.meng(400, 246, f), y = g.meng(90, 158, f); if (f > .8) g.bol(x, y, 28, '#fff6dc', K.ink, 1.6); if (v < 1) { g.ctx.globalAlpha = 1 - v; bacterie(g, x, y, .4 + v * 2, 1 - v * .4); g.ctx.globalAlpha = 1; }
-      if (v > .3) for (let i = 0; i < 6; i++) g.bol(x + Math.cos(i * 1.1 + g.t) * 13 * v, y + Math.sin(i * 1.7 + g.t) * 13 * v, 3, '#d5524a', null);
-      bacterie(g, 420, 240, 1); bij(T < 3.5 ? 'De macrofaag omsluit de bacterie: fagocytose.' : T < 8 ? 'In een blaasje breken enzymen de bacterie af.' : 'Stukjes van de bacterie blijven over: antigenen.');
-    } else if (w === 'complement') {
-      const n = Math.floor(Math.max(0, T - 1) * 1.6), lek = Math.max(0, T - 5.5); g.ctx.fillStyle = '#dfe9c4'; g.ctx.fillRect(0, 190, 460, 100); membraan(g, { x: 0, y: 170, w: 460, h: 40 }); g.tekst('buiten', 8, 24, { grootte: 14, kleur: K.soft }); g.tekst('in de bacterie', 8, 282, { grootte: 14, kleur: K.soft });
-      [120, 240, 360].forEach((x, k) => { const open = n > 5 + k; if (open) { g.ctx.fillStyle = '#eaf3fc'; g.ctx.fillRect(x - 11, 166, 22, 48); } for (let i = 0; i < 6; i++) { const f = glad(Math.min(1, Math.max(0, (T - 1 - i * .5 - k * .3) / 1.4))), zx = x + (i < 3 ? -17 : 17), zy = 174 + (i % 3) * 16; g.bol(g.meng(40 + i * 70, zx, f), g.meng(50 + (i * 31) % 60, zy, f), 8, '#c9a0e0'); } if (open) for (let j = 0; j < 4; j++) g.bol(x, g.meng(110, 270, (g.t * .5 + j / 4) % 1), 4.5, '#3d8fe0', '#1c5fa8', 1); });
-      bij(T < 4.5 ? 'Complementeiwitten hechten aan het membraan van de bacterie.' : lek < .1 ? 'Ze vormen samen poriën.' : 'Water stroomt naar binnen. De bacterie barst: lysis.');
-    } else {
-      const f = glad(Math.min(1, Math.max(0, (T - .8) / 2))), d = Math.max(0, Math.min(1, (T - 5.5) / 3)); g.ctx.globalAlpha = 1 - d * .75; cel(g, 320, 170, 78 * (1 - d * .25), '#f3d3c6', { uit: d * .5 }); if (d < .6) for (let i = 0; i < 4; i++) virus(g, 290 + (i % 2) * 58, 140 + Math.floor(i / 2) * 62, 8); g.ctx.globalAlpha = 1;
-      cel(g, g.meng(80, 188, f), 170, 52, KL.nk); if (f === 1 && d < .3) for (let i = 0; i < 6; i++) g.bol(g.meng(228, 262, (g.t * .8 + i / 6) % 1), 150 + i * 8, 4, '#8a2f63', null);
-      if (!S.vraag) { g.tekst('NK-cel', g.meng(80, 188, f), 246, { uitlijn: 'center', grootte: 15 }); g.tekst('besmette lichaamscel', 330, 274, { uitlijn: 'center', grootte: 15 }); } bij(T < 3 ? 'De NK-cel controleert het membraan.' : T < 5.5 ? 'Er klopt iets niet. De NK-cel geeft perforine af.' : 'De besmette cel gaat dood, met de virussen erin.');
-    }
-  });
-}
+/* ---------- processen van dichtbij (processen.js): bij een vraag alleen de eerste stap, zonder tekst ---------- */
+const dicht = (g, S, id) => { SCHEMA = null; proces(g, { ...S, id, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }); };
+const aangeboren = (g, S) => dicht(g, S, S.wat || 'macrofaag'), allergie = (g, S) => dicht(g, S, S.contact === 2 ? 'histamine' : 'ige'), los = (g, S) => dicht(g, S, S.id);
 
 /* ---------- MHC en antigenen ---------- */
 function mhc(g, S) {
@@ -67,26 +53,26 @@ function mhc(g, S) {
   });
 }
 
-/* ---------- de keten in de lymfeknoop ---------- */
-const PL = { apc: [70, 70], th: [230, 70], tc: [380, 150], b: [230, 190], plasma: [230, 300], geheugen: [70, 250] };
+/* ---------- de keten: zes blokken, elk met wat de cel doet ---------- */
+const TW = 192, TH = 122, VLAK = [460, 424], BLOK = { apc: [2, 16], th: [266, 16], b: [2, 156], tc: [266, 156], geheugen: [2, 298], plasma: [266, 298] };
+export const CELPROCES = { apc: 'dendriet', th: 'helper', b: 'bcel', tc: 'killer', geheugen: 'geheugen', plasma: 'plasma' };
+const NAAM = { apc: 'dendritische cel', th: 'T-helpercel', tc: 'cytotoxische T-cel', b: 'B-cel', plasma: 'plasmacel', geheugen: 'geheugencellen' }, NR = { apc: 1, th: 2, tc: 3, b: 4, plasma: 5, geheugen: 6 };
+let SCHEMA = null;
+/** Welk blok staat op (px, py) in een canvas van W × H? */
+export function raak(px, py, W, H) { if (!SCHEMA) return null; const s = Math.min(W / VLAK[0], H / VLAK[1]), x = (px - (W - VLAK[0] * s) / 2) / s, y = (py - (H - VLAK[1] * s) / 2) / s; return Object.keys(BLOK).find(k => x >= BLOK[k][0] && x <= BLOK[k][0] + TW && y >= BLOK[k][1] && y <= BLOK[k][1] + TH) || null; }
+/** Pijlen tussen de blokken: van, naar, punten. */
+const PIJL = [['apc', 'th', [[198, 66], [262, 66]]], ['th', 'tc', [[362, 140], [362, 154]]], ['th', 'b', [[264, 112], [198, 176]]], ['b', 'plasma', [[196, 262], [264, 318]]], ['b', 'geheugen', [[98, 280], [98, 296]]], ['tc', 'geheugen', [[264, 262], [196, 318]]]];
 function route(g, S) {
-  const a = M.keten(S.uit || ''), T = S.stil ? 99 : g.t, tijd = { apc: 0, th: 1.5, tc: 3, b: 3, plasma: 4.8, geheugen: 5.5 }; if (S.vraag) Object.keys(a).forEach(k => a[k] = true);
-  g.kader(460, 380, () => {
-    const K = g.K; g.vak(150, 14, 160, 226, 40, '#f4f7ee', '#b9cc9c', 2); g.tekst('lymfeknoop', 166, 34, { grootte: 12, kleur: K.soft });
-    [['apc', 'th'], ['th', 'tc'], ['th', 'b'], ['b', 'plasma'], ['b', 'geheugen'], ['tc', 'geheugen']].forEach(([p, q]) => {
-      if (p === 'tc') return; const [x1, y1] = PL[p], [x2, y2] = PL[q], l = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / l, v = (y2 - y1) / l, aan = a[p] && a[q]; g.ctx.globalAlpha = aan ? 1 : .25; g.pijl(x1 + u * 36, y1 + v * 36, x2 - u * 36, y2 - v * 36, K.vak, 3);
-      if (aan && !S.stil && T > tijd[p]) for (let i = 0; i < 3; i++) { const f = (T * .6 + i / 3) % 1; g.bol(g.meng(x1 + u * 36, x2 - u * 36, f), g.meng(y1 + v * 36, y2 - v * 36, f), 4, '#f0b41e', K.ink, 1); } g.ctx.globalAlpha = 1;
+  const a = M.keten(S.uit || ''), dichtbij = !S.vraag && !S.nummers; if (!dichtbij) Object.keys(a).forEach(k => { a[k] = true; }); SCHEMA = S.tik ? BLOK : null;
+  g.kader(...VLAK, () => {
+    const K = g.K, c = g.ctx; PIJL.forEach(([p, q, L]) => { c.globalAlpha = a[p] && a[q] ? 1 : .22; g.pijl(...L[0], ...L[1], K.vak, 4); c.globalAlpha = 1; });
+    Object.entries(BLOK).forEach(([k, [x, y]], i) => {
+      const uit = S.uit === k; c.globalAlpha = a[k] ? 1 : .35; g.vak(x, y, TW, TH, 12, uit ? '#fbe5e4' : '#fff', uit ? K.rood : K.vak, 2.5);
+      if (dichtbij) { venster(g, CELPROCES[k], x + 5, y + 5, TW - 10, 90, { oy: k === 'plasma' ? 0 : 52, fase: 3 + i * 1.7 }); g.tekst(NAAM[k], x + TW / 2, y + 114, { uitlijn: 'center', grootte: 15 }); if (S.tik) loep(g, x + TW - 18, y + 20); }
+      else { cel(g, x + TW / 2, y + 60, 34, KL[k], { uit: k === 'apc' ? .22 : 0 }); g.bol(x + TW / 2, y + 60, 15, '#fff', K.ink, 2); g.tekst(String(NR[k]), x + TW / 2, y + 66, { uitlijn: 'center', grootte: 17 }); }
+      c.globalAlpha = 1; if (uit) { const X = x + TW / 2, Y = y + 48; g.lijn([[X - 28, Y - 28], [X + 28, Y + 28]], K.rood, 6); g.lijn([[X + 28, Y - 28], [X - 28, Y + 28]], K.rood, 6); }
     });
-    Object.entries(PL).forEach(([k, [x, y]], i) => {
-      const aan = a[k] && T > tijd[k], uit = S.uit === k, n = aan && !S.vraag && ['th', 'tc', 'b', 'plasma'].includes(k) ? Math.min(3, 1 + Math.floor((T - tijd[k]) / 1.2)) : 1; for (let j = n - 1; j >= 0; j--) cel(g, x + j * 9, y - j * 6, 28, KL[k], { dof: !aan && !S.vraag, uit: k === 'apc' ? .22 : 0 });
-      if (uit) { g.lijn([[x - 24, y - 24], [x + 24, y + 24]], K.rood, 5); g.lijn([[x + 24, y - 24], [x - 24, y + 24]], K.rood, 5); }
-      if (S.nummers) { g.bol(x, y, 13, '#fff', K.ink, 2); g.tekst(String(i + 1), x, y + 6, { uitlijn: 'center', grootte: 16 }); } else if (!S.vraag) g.tekst({ apc: 'dendritische cel', th: 'T-helpercel', tc: 'cytotoxische T-cel', b: 'B-cel', plasma: 'plasmacel', geheugen: 'geheugencellen' }[k], k === 'b' ? x : x, y + 46, { uitlijn: 'center', grootte: 13, achter: true });
-    });
-    if (S.vraag || S.nummers) return;
-    // wat doet het?
-    if (a.tc && T > 4) { cel(g, 385, 262, 24, '#f3d3c6', { uit: .3 }); virus(g, 385, 262, 7); g.pijl(384, 206, 385, 232, K.rood, 3); g.tekst('doodt besmette cellen', 380, 306, { uitlijn: 'center', grootte: 13, max: 130 }); }
-    if (a.plasma && T > 5.5) { for (let i = 0; i < 6; i++) { const f = S.stil ? .5 : (T * .18 + i / 6) % 1; antistof(g, 262 + f * 56, 322 + Math.sin(i * 2.1) * 22 * f + 8, i, .8); } g.tekst('antistoffen', 330, 370, { uitlijn: 'center', grootte: 13 }); }
-    if (S.uit) g.tekst(!a.tc && !a.b ? 'Geen hulp: B-cellen en cytotoxische T-cellen blijven stil.' : !a.tc ? 'Wel antistoffen, maar besmette cellen blijven leven.' : 'Wel T-cellen, maar geen antistoffen.', 120, 362, { uitlijn: 'center', grootte: 14, kleur: K.rood, max: 215 });
+    if (S.uit && dichtbij) g.tekst(!a.tc && !a.b ? 'beide takken vallen weg' : !a.tc ? 'besmette cellen blijven leven' : 'geen antistoffen', 230, 12, { uitlijn: 'center', grootte: 14, kleur: K.rood });
   });
 }
 
@@ -121,14 +107,4 @@ function resistent(g, S) {
   });
 }
 
-/* ---------- allergie ---------- */
-function allergie(g, S) {
-  g.kader(460, 340, () => {
-    const K = g.K, tweede = S.contact === 2, T = S.stil ? 0 : g.t, f = glad(op(g, .6, 2.6)), los = tweede && !S.stil ? op(g, 3, 6) : 0, cx = 230, cy = 190; cel(g, cx, cy, 92, '#e9d5f0', { kern: true });
-    for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 36 + (i * 13) % 42, uit = los > 0 && i % 4 !== 3, R = uit ? g.meng(r, 175, Math.min(1, los * 1.3 * (.6 + (i % 5) * .1))) : r; g.bol(cx + R * Math.cos(a), cy + R * Math.sin(a) * .85, 6, '#b04ac0', '#6a1a7a', 1); }
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * Math.PI, R = tweede ? 108 : g.meng(190, 108, f); antistof(g, cx + R * Math.cos(a), cy + R * Math.sin(a), a + Math.PI / 2, 1.1, '#d07a1a'); }
-    if (tweede) for (let i = 0; i < 5; i++) { const a = (i * 2 + .5) / 9 * 2 * Math.PI, R = g.meng(230, 134, f), x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); for (let j = 0; j < 8; j++) g.lijn([[x, y], [x + 14 * Math.cos(j * .785), y + 14 * Math.sin(j * .785)]], '#8a7a1a', 3); g.bol(x, y, 9, '#e8cf4a'); }
-    if (!S.vraag) { g.tekst('mestcel', cx, cy + 5, { uitlijn: 'center', grootte: 16, achter: true }); g.tekst(tweede ? (los > 0 ? 'Stuifmeel koppelt de antistoffen. De mestcel laat histamine los.' : 'Tweede contact: het stuifmeel bindt aan IgE.') : 'Na het eerste contact hecht IgE aan de mestcel. Je merkt nog niets.', 230, 24, { uitlijn: 'center', grootte: 15, kleur: K.vak, max: 440, achter: true }); }
-  });
-}
-export const SCENES = { barriere, aangeboren, mhc, route, antistoffen, titer, resistent, allergie };
+export const SCENES = { barriere, aangeboren, mhc, route, antistoffen, titer, resistent, allergie, proces: los };
