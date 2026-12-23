@@ -34,7 +34,7 @@ const start = [
     fout:[['Een diepzeetrog','De trog ligt in zee, vóór de grens. Kijk boven de plaat op het land.'],
       ['Een mid-oceanische rug','Een rug ontstaat waar platen uit elkaar gaan. Hier gaan ze naar elkaar toe.']],
     hint:'Volg de rode pijl van de duikende plaat naar boven.', uitleg:'Boven de duikende plaat ontstaat magma. Dat stijgt op en vormt vulkanen.',
-    beeld:{ module:'andes', t:3 } },
+    beeld:{ module:'andes', t:6 } },
   { id:'s-oorzaak', v:'Waardoor ontstaat een grote aardbeving meestal?', goed:'Platen haken vast en schieten plotseling los',
     fout:[['De aarde krimpt elke dag een beetje','De aarde krimpt niet merkbaar. Grote bevingen komen door bewegende platen.'],
       ['Er stort een grot in','Een instorting geeft hooguit een kleine trilling. Grote bevingen ontstaan bij plaatgrenzen.']],

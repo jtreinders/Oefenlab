@@ -13,21 +13,21 @@ const still = () => ({ time: 0 });
 const rockChoices = [['oceaan','Oceanisch'],['land','Continentaal']];
 const plateLimit = 'De doorsnede is uitvergroot. De snelheden gelden voor de hele gekozen modeltijd. Het model voorspelt geen uitbarsting, beving of toekomstige kaart.';
 
-function plateCase({ id, title, intro, research, recap, steps, exampleTimes, boundary, left, right, speeds, older = 'left', dip = 38 }) {
+function plateCase({ id, title, intro, research, recap, steps, exampleTimes, boundary, left, right, speeds, older = 'left', dip = 38, sense = 'forward', namen }) {
   const fields = [
     choice('boundary','Plaatrichting',boundary,[['open','Uit elkaar (divergent)'],['close','Naar elkaar toe (convergent)'],['transform','Langs elkaar (transform)']]),
     choice('leftCrust','Korst links',left,rockChoices),
     choice('rightCrust','Korst rechts',right,rockChoices),
     range('leftSpeed','Snelheid linkerplaat',speeds[0],0,10,0.5,'cm/jaar'),
     range('rightSpeed','Snelheid rechterplaat',speeds[1],0,10,0.5,'cm/jaar'),
-    choice('sense','Richting langs de breuk','forward',[['forward','Links naar voren'],['reverse','Rechts naar voren']],p=>p.boundary==='transform'),
+    choice('sense','Richting langs de breuk',sense,[['forward','Links naar voren'],['reverse','Rechts naar voren']],p=>p.boundary==='transform'),
     range('oblique','Hoek vanaf loodrecht op de grens',0,0,65,5,'°',p=>p.boundary!=='transform'),
     range('dip','Duikhoek',dip,15,65,1,'°',p=>p.boundary==='close' && [p.leftCrust,p.rightCrust].includes('oceaan')),
     choice('olderOcean','Oudste oceaanplaat',older,[['left','Links'],['right','Rechts']],p=>p.boundary==='close' && p.leftCrust==='oceaan' && p.rightCrust==='oceaan'),
   ];
   return {
     id, title, intro, research, recap, steps, fields, limit: plateLimit,
-    init: still, example: (_p,i) => ({ time: exampleTimes[i] }), view: plateView,
+    init: still, example: (_p,i) => ({ time: exampleTimes[i] }), view: (p,sim,fmt)=>plateView(p,sim,fmt,namen),
     tick: time(()=>12, .8), ready: (_p,s)=>s.time<12,
   };
 }
@@ -59,7 +59,7 @@ export const modules = [
       }],
       ['Maak ruimte','De platen bewegen in tegengestelde richting. Met twee keer 1 cm per jaar groeit de afstand met 20 km per miljoen jaar.'],
       ['Vorm nieuwe korst','Heet mantelgesteente welt op. Door lagere druk smelt een deel. Magma stolt bij de rug.'],
-      ['Lees de ouderdom','De jongste korst ligt bij de rug. Oudere stukken schuiven aan beide zijden naar buiten. De strepen volgen de uit elkaar bewegende korst.'],
+      ['Lees de ouderdom','De jongste korst ligt bij de rug. Oudere stukken schuiven aan beide zijden naar buiten. Elke streep is 2 miljoen jaar en zit vast in de korst.'],
     ],
   }),
   plateCase({
@@ -87,7 +87,7 @@ export const modules = [
     ],
   }),
   plateCase({
-    id:'san-andreas', title:'San Andreas · transformbreuk', boundary:'transform', left:'land', right:'land', speeds:[3,2],
+    id:'san-andreas', title:'San Andreas · transformbreuk', boundary:'transform', left:'land', right:'land', speeds:[3,2], sense:'reverse', namen:['Pacifische plaat','Noord-Amerikaanse plaat'],
     intro:'Bij Californië schuift de Pacifische plaat langs de Noord-Amerikaanse plaat. Volg de verschuiving in het bovenaanzicht onder de doorsnede.',
     research:'Laat eerst beide snelheden op nul staan. Zet daarna één plaat in beweging. Meet de verplaatsing langs de breuk. Keer de schuifrichting om en kijk waar de markeringen naartoe gaan.',
     recap:'Bij een transforme grens komen de platen niet dichter bij elkaar. De beweging langs de breuk kan spanning opbouwen en plotseling een aardbeving geven.',
@@ -99,7 +99,7 @@ export const modules = [
         author: 'John Wiley', source: 'Aerial-SanAndreas-CarrizoPlain.jpg', license: '3.0'
       }],
       ['Bekijk de doorsnede','De steile breuk scheidt twee kanten. In deze stand schuiven de platen langs de grens.'],
-      ['Bekijk de markeringen','In het bovenaanzicht raken de twee bruine lijnen elkaar eerst bijna. Daarna schuiven ze langs elkaar.'],
+      ['Bekijk de markeringen','In het bovenaanzicht raken de twee bruine lijnen elkaar eerst bijna. Daarna schuift de Pacifische plaat links naar het noorden. Sta je op de ene plaat, dan schuift de andere naar rechts.'],
       ['Verklaar een beving','Een stuk breuk kan vastzitten terwijl de platen blijven bewegen. Als het los schiet, komt energie vrij als seismische golven.'],
     ],
   }),
