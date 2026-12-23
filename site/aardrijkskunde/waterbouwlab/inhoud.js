@@ -1,5 +1,5 @@
-import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt, polderTypes } from './model.js';
-import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, polderTypesView, delen } from './beeld.js';
+import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt, polderTypes, polderLand, polderTool, lozers, newLozing, lozingAt } from './model.js';
+import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, polderTypesView, lozingView, delen } from './beeld.js';
 import { levels } from './vragen.js';
 export { levels };
 
@@ -149,9 +149,40 @@ const types = {
     ['Droogmakerij: een leeg meer','Mensen legden een ringdijk en een ringvaart om een meer. Molens pompten het leeg. De bodem van het meer werd land. Daarom ligt een droogmakerij diep.'],
     ['Zeekleipolder: land van de zee','De zee legde klei neer. Was dat hoog genoeg, dan kwam er een dijk omheen. Klei zakt weinig. Daarom ligt deze polder hoger dan de andere twee.'],
   ],
+  detail:(p,s)=>{
+    const { land, sea, lake } = polderLand(p,s.year), tool = polderTool(p,s.year);
+    if (lake) return null;
+    const werk = {sluisje:'sluis',windmolen:'molen',gemaal:'gemaal'}[tool];
+    return {module:'lozen',knop:`Kijk in ${{sluis:'het sluisje',molen:'de windmolen',gemaal:'het gemaal'}[werk]}`,p:{werk,buiten:Math.max(-.5,Math.min(3,Math.round((sea-land+.4)*10)/10))}};
+  },
   init:p=>({year:polderTypes[p.soort].start}),view:polderTypesView,ready:(_p,s)=>s.year<2100,
   tick(_p,s,seconds){ const year=Math.min(2100,s.year+seconds*50); return {sim:{year},done:year>=2100}; },
   example(p,i){ p.soort=['veen','veen','droog','klei'][i]; return {year:[1000,2025,2025,2025][i]}; },
+};
+
+const lozen = {
+  id:'lozen',title:'Hoe gaat het water weg?',
+  intro:'Kijk van opzij in de dijk. Laat de tijd lopen en verander het water buiten. Een tijdstap is één uur.',
+  research:'Zet het water buiten steeds hoger. Welk werktuig houdt het langst vol? En wat gebeurt er bij het sluisje als het eb wordt?',
+  recap:'Een sluisje werkt alleen als het water buiten lager staat. Een scheprad tilt water een klein stuk omhoog, als het waait. Een pomp kan altijd en veel hoger, maar kost energie.',
+  limit:'Lesmodel. De hoogtes, de regen en de snelheden zijn gekozen. Eb en vloed zijn alleen bij het sluisje te zien, met een verschil van 2 meter. Eén scheprad tilt water in het echt ongeveer anderhalve meter op. Voor diepe meren stonden daarom meer molens achter elkaar.',
+  fields:[
+    choice('werk','Werktuig','sluis',Object.entries(lozers),true),
+    range('buiten','Gemiddeld water buiten, boven de normale sloot',.4,-.5,3,.1,'m'),
+    range('regen','Regen en kwel',2,0,8,.5,'cm per uur'),
+    {...range('wind','Wind',5,0,10,1,'(0 = windstil, 10 = storm)'),show:p=>p.werk==='molen'},
+    {...choice('pomp','Pomp','aan',[['aan','aan'],['uit','uit']]),show:p=>p.werk==='gemaal'},
+  ],
+  steps:[
+    ['Eb: de klep gaat open','Buiten staat het water lager dan in de sloot. Het water in de sloot duwt de klep open en stroomt vanzelf weg.'],
+    ['Vloed: de klep gaat dicht','Nu staat het water buiten hoger. Dat water drukt de klep dicht. Zo loopt de polder niet vol. Zakt het land te diep, dan gaat de klep bijna nooit meer open.'],
+    ['Het scheprad tilt water op','De wieken draaien het scheprad. De schoepen duwen het water langs de ronde bodem omhoog. Het rad kan het water maar een klein stuk optillen.'],
+    ['De pomp in een gemaal','Een motor draait het pompwiel snel rond. Het water komt in het midden binnen en wordt naar de rand geslingerd. Daar gaat het de buis in, over de dijk. De klep houdt het buitenwater tegen als de pomp stopt.'],
+  ],
+  detail:()=>({module:'soorten',knop:'Terug naar de polder'}),
+  init:newLozing,view:lozingView,
+  tick(p,s,seconds){ return {sim:lozingAt(p,s,seconds)}; },
+  example(p,i){ Object.assign(p,[{werk:'sluis',buiten:.4},{werk:'sluis',buiten:.4},{werk:'molen',buiten:1.2,wind:6},{werk:'gemaal',buiten:2.6}][i]); return {...newLozing(),...[{t:6.2,peil:.3,weg:3},{t:0,peil:.3},{peil:.1,hoek:20,weg:2},{peil:.1,hoek:15,weg:2}][i]}; },
 };
 
 const wastewater = {
@@ -199,4 +230,4 @@ const overview = {
   example(_p,i){ return {focus:['polder','dijk','gemaal',''][i]}; },
 };
 
-export const modules = [overview,lock,levee,polder,types,wastewater];
+export const modules = [overview,lock,levee,polder,types,lozen,wastewater];

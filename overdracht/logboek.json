@@ -11223,17 +11223,18 @@
     "id": "hormonen",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hormonen en regelkringen",
-    "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
+    "omschrijving": "Zet een schakel van een regelkring uit en volg de bloedglucose na een maaltijd. Tik op een blok en zie stap voor stap wat er in dat orgaan gebeurt, bijvoorbeeld hoe een cel insuline afgeeft.",
     "vak": "biologie",
     "lab": "biologie/hormonen/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2064
+      2064,
+      2109
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2109): Git-versie 94f60adb02ef35e0a010a5a178f182d5a2cfee2f, live bekeken.",
     "bewijsbestanden": []
   },
   {
@@ -11487,27 +11488,6 @@
     "bewijsbestanden": []
   },
   {
-    "id": "hormonen-in-de-cel",
-    "publicatiedatum": null,
-    "titel": "Hormonen: kijk in de cel",
-    "omschrijving": "Tik op een blok in de regelkring en zie stap voor stap wat er in dat orgaan gebeurt. Bijvoorbeeld hoe een cel insuline afgeeft of hoe bot wordt afgebroken.",
-    "vak": "biologie",
-    "lab": "biologie/hormonen/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2109
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/hormonen/index.html",
-      "biologie/hormonen/beeld.js",
-      "biologie/processen.js"
-    ]
-  },
-  {
     "id": "poldersoorten",
     "publicatiedatum": "2026-12-23",
     "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
@@ -11543,7 +11523,7 @@
   },
   {
     "id": "kringlopen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Kringlopen en omslagpunten",
     "omschrijving": "Volg koolstof en stikstof door lucht, bodem en zee. Tik op een loep en zie wat bacteriën doen. Duw een meer, een koraalrif of een heideveld over de rand en probeer het weer te herstellen.",
     "vak": "biologie",
@@ -11554,14 +11534,9 @@
     "prs": [
       2122
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/kringlopen/index.html",
-      "biologie/kringlopen/lab.js",
-      "biologie/kringlopen/vragen.js",
-      "biologie/kringlopen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 94f60adb02ef35e0a010a5a178f182d5a2cfee2f, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "sessie25-lassen",
