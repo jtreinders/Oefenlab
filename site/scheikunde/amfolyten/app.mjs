@@ -109,7 +109,7 @@ function vrijVoorspel(a){
  if(V.voorspel)toon();else toonBeeld({type:'ladder',id:a.id},a.formule,'Gebruik de pKz van de stap ervoor en van de stap erna.');
 }
 function vrijOplossing(a,s){
- $('modus').innerHTML=`<div class="kop"><h3>Oplossing maken</h3><details class="info"><summary aria-label="Hoe rekent het model?"><span aria-hidden="true">?</span></summary><div><p>Het model zoekt de pH waarbij alles klopt: alle evenwichten, de <b>massabalans</b> (alle vormen samen zijn c) en de <b>ladingsbalans</b> (evenveel plus als min).</p></div></details></div>
+ $('modus').innerHTML=`<div class="kop"><h3>Oplossing maken</h3><details class="info"><summary aria-label="Hoe rekent het model?"><span aria-hidden="true">?</span></summary><div><p>Het model kent alle evenwichten van dit systeem en van water. Het zoekt de pH waarbij alles tegelijk klopt. Dat hoef jij niet met de hand te doen.</p></div></details></div>
   <p>Los ${esc(a.zout)} op in water. Het model berekent zelf de pH.</p><form id="cForm" novalidate>${cInvoer}</form><div id="cUit" aria-live="polite"></div>`;
  $('conc').value=V.c;
  const toon=()=>{V.c=$('conc').value;const c=leesC();if(c===null){$('cUit').innerHTML=fb('hint','','Vul een concentratie in van 0,0001 tot en met 1 mol/L.');toonBeeld({type:'leeg',t:'?',onder:'Vul eerst een concentratie in.'});return}
@@ -164,8 +164,9 @@ function overzicht(){
 function startRonde(stap){R={stap,i:0,goed:0,fout:0,hints:0,res:[],hulp:'veel',reeks:0,seed:Math.floor(Math.random()*1e9)};O=null;nieuweVraag()}
 function nieuweVraag(){Object.assign(R,{q:maakVraag(R.stap,R.seed+R.i*7919),pogingen:0,klaarVraag:false,hint:false,voor:false,fouteOpties:[],invoer:'',melding:'',let:''});
  R.tussen=R.hulp==='veel'&&R.q.voorstap?{klaar:false,fout:[],hint:false}:null;render();
- toonBeeld(R.q.beeld,'','Kijk eerst zelf. Na je antwoord zie je hier meer.');focusVraag()}
-function focusVraag(){(werk.querySelector('#lpVerder')||werk.querySelector('.actief .choice:not(:disabled)')||werk.querySelector('.actief input')||werk).focus?.()}
+ toonBeeld(R.q.beeld,'','Kijk eerst zelf. Na je antwoord zie je hier meer.');focusVraag(true)}
+// nieuw: een nieuwe vraag begint bovenaan; op de telefoon schuift hij net onder het beeld.
+function focusVraag(nieuw=false){(werk.querySelector('#lpVerder')||werk.querySelector('.actief .choice:not(:disabled)')||werk.querySelector('.actief input')||werk).focus?.({preventScroll:nieuw});if(nieuw)window.vraagInBeeld?.({vraag:'#werk'})}
 const hintHtml=(t,open,hulp=R?.hulp)=>hulp==='veel'||open?`<p class="hand">${esc(t)}</p>`:hulp==='minder'?'<div><button type="button" class="link hintbtn" data-hint>Hint</button></div>':'';
 const keuzes=(ops,goed,fout,klaar,attr)=>`<div class="choices">${ops.map((o,j)=>`<button type="button" class="choice ${klaar&&j===goed?'ok':''} ${fout.includes(j)?'no':''}" ${attr}="${j}" ${klaar||fout.includes(j)?'disabled':''}>${esc(o)}${klaar&&j===goed?' <span role="img" aria-label="goed">✓</span>':fout.includes(j)?' <span role="img" aria-label="fout">✗</span>':''}</button>`).join('')}</div>`;
 const getalveld=(waarde,klaar)=>`<form class="invulform" novalidate><label class="small" for="lpIn">Jouw antwoord. Machten van tien: 6,2e-8 of 6,2 × 10^-8.</label><div class="inrow"><input id="lpIn" type="text" inputmode="text" autocomplete="off" value="${esc(waarde)}" ${klaar?'disabled':''}><button type="submit" class="btn" ${klaar?'disabled':''}>Controleer</button></div></form>`;
@@ -215,7 +216,7 @@ const volgorde=(o,i)=>schud(rng([...o.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)+
 function startSet(set,o){
  const nu=set.opgaven.find(x=>x.id===S.nu?.id),kies=o||(nu&&!S.klaar[nu.id]?nu:null)||set.opgaven.find(x=>!S.klaar[x.id])||set.opgaven[0];
  const stap=S.nu?.id===kies.id&&Number.isInteger(S.nu.stap)&&S.nu.stap>0&&S.nu.stap<kies.stappen.length?S.nu.stap:0;
- R=null;O={set,o:kies,stap,klaar:false,voor:stap>0&&S.nu.voor===true};stapSchoon();render();toonBeeld(kies.beeld,'','Gebruik dit beeld bij de opgave.');focusVraag()}
+ R=null;O={set,o:kies,stap,klaar:false,voor:stap>0&&S.nu.voor===true};stapSchoon();render();toonBeeld(kies.beeld,'','Gebruik dit beeld bij de opgave.');focusVraag(true)}
 function stapSchoon(){Object.assign(O,{af:false,hint:false,fout:[],missers:0,invoer:'',melding:''})}
 function bewaarStap(){S.nu={id:O.o.id,stap:O.stap,voor:O.voor};bewaarVoortgang('opgaven',S)}
 function opgave(){

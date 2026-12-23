@@ -3,6 +3,7 @@
 ## Stand 23 december 2026 (#982)
 
 - Labstijl: werkblad links, één beeld rechts. Vrij proberen heeft vier weergaven voor negen amfolyten.
+- Ook #1582 is hierin verwerkt: één leerpad, vakjargon naar *Voor de docent*, en het verdelingsdiagram als kaartplaatje (480 × 240).
 - Leerpad van acht stappen: zes met gemaakte vragen, dan negen rekenopgaven en vijf casussen. Oude voortgang gaat mee.
 - Uitleg: zeven stappen voor elke amfolyt, met getallen uit het model.
 - Nieuwe stelsels: oxaalzuur, zwaveligzuur en citroenzuur. HS⁻ staat niet meer bij de amfolyten in het leerpad, omdat *Zuren en basen* het tot de basen rekent.
