@@ -489,6 +489,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voetafdruk', ld: ['begrippen', 'vergelijken', 'water', 'kiezen'] }] },
   { id: 'energietransitie', titel: 'Energietransitie', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/energietransitie/index.html', oefen: 'tab',
     banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
+  { id: 'grondstof-tot-product', titel: 'Van grondstof tot product', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/grondstof-tot-product/index.html', oefen: 'tab',
+    banken: [{ bank: 'grondstof-tot-product', ld: ['keten', 'wereld', 'afval', 'kring'] }] },
   { id: 'waterbalans', titel: 'Waterbalans en watertekort', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbalans/index.html', oefen: 'tab',
     banken: [{ bank: 'waterbalans', ld: ['balans', 'irrigatie', 'dammen', 'tekort'] }] },
   { id: 'de-stad', titel: 'De stad', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/de-stad/index.html', oefen: 'tab',

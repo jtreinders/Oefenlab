@@ -2880,6 +2880,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Van grondstof tot product",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een telefoon van mijn tot afval en ontdek wat hergebruik oplevert.", zoektekst: "Volg de productieketen van een telefoon op de wereldkaart. Ontdek welke landen koper, kobalt en lithium leveren, waar elektronisch afval blijft en wat een circulaire economie oplevert.",
+    plaatje: "img/grondstof-tot-product.jpg",
+    bestand: "aardrijkskunde/grondstof-tot-product/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
     titel: "Waterbalans en watertekort",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
