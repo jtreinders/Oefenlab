@@ -11218,6 +11218,27 @@
     ]
   },
   {
+    "id": "amfolyten-labstijl",
+    "publicatiedatum": null,
+    "titel": "Amfolyten: zie de H⁺ overspringen",
+    "omschrijving": "Kies uit negen amfolyten en zie hoe een H⁺ van het ene naar het andere deeltje gaat. Elke amfolyt heeft nu een uitleg in zeven stappen. Het leerpad heeft acht stappen, met nieuwe casussen over sulfiet in wijn en het aminozuur glycine.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2045
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html",
+      "scheikunde/amfolyten/beeld.js",
+      "scheikunde/amfolyten/uitleg.js"
+    ]
+  },
+  {
     "id": "krachtpijlen-op-schaal-3d",
     "publicatiedatum": null,
     "titel": "Krachtpijlen op schaal in 3D",
