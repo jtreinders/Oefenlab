@@ -29,7 +29,7 @@
 .formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
-body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
+body.route-nask #motorkeuze,body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
 @media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:150px}}
 @media (max-width:880px){
   /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
@@ -41,6 +41,8 @@ body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
+<script>/* Korte NaSk-route (?route=nask): de terug-link gaat naar Natuurkunde (besluit JT, #1575). */
+if (new URLSearchParams(location.search).get('route') === 'nask') document.body.dataset.terug = 'natuurkunde';</script>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Elektromotoren <small>gelijkstroom, borstelloos en draaistroom</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -79,19 +81,19 @@ body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
     <p><b>Borstelloze motor.</b> Vereenvoudigd: zes statorpolen, telkens één spoelpaar aan, 60° tot 120° vóór de rotor uit. Echte regelaars zetten vaak twee fasen tegelijk aan.</p>
     <p><b>Draaistroommotor.</b> Asynchrone motor met kooianker, één poolpaar, 50 Hz (draaiveld 3000 omw/min). Koppelkromme volgens Kloss (kipkoppel 2,5 × nominaal, kipslip 0,3), genormaliseerde stroom. Bij een lijnonderbreking ontstaat een wisselveld: geen aanloopkoppel; een draaiende motor loopt door met hogere stroom (in het lab: √3 × in de twee overgebleven lijnen). Klemmenbord U1 V1 W1 boven, W2 U2 V2 onder.</p>
     <p><b>Vergelijking met de verbrandingsmotor.</b> Volgens de Amerikaanse overheid (fueleconomy.gov, <i>All-Electric Vehicles</i> en <i>Where the Energy Goes</i>) zet een elektrische auto meer dan 77% van de energie van het net om in aandrijving van de wielen, een benzineauto ongeveer 12 tot 30% van de energie in de brandstof. Zie ook het lab <a href="../motorenlab/">Verbrandingsmotoren</a>.</p>
-    <p><b>Oefenen.</b> Zeven onderdelen, rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Bij <i>Zelfstandig</i> vallen tussenstappen weg. Links: <code>#oefen</code>, <code>#vrij</code>, <code>#uitleg</code>, en <code>?motor=dc|bl|ds</code> kiest de motor. Voortgang staat alleen in deze browser (<code>elektromotorlab-…</code>). Eigen opgaven.</p>
+    <p><b>Oefenen.</b> Zeven onderdelen, rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Bij <i>Zelfstandig</i> vallen tussenstappen weg. Links: <code>#oefen</code>, <code>#vrij</code>, <code>#uitleg</code>, en <code>?motor=dc|bl|ds</code> kiest de motor. <code>?route=nask</code> opent de korte route voor NaSk: alleen de gelijkstroommotor, zeven stappen uitleg en drie oefenonderdelen (draairichting, commutator, vermogen); de terug-link gaat dan naar Natuurkunde. Voortgang staat alleen in deze browser (<code>elektromotorlab-…</code>). Eigen opgaven.</p>
   </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.</p>
-<p>Natuurkunde · Elektriciteit · geen</p>
+<p>Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.</p>
+<p>Techniek · Motoren en aandrijving · vmbo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt met de rechterhandregel de richting van de kracht op een stroomdraad in een magneetveld bepalen.</li><li>Je kunt de draairichting van een gelijkstroommotor bepalen en zeggen wat ompolen doet.</li><li>Je kunt uitleggen wat de commutator en de koolborstels doen, en wat het dode punt is.</li><li>Je kunt rekenen met P = U · I, het rendement en E = P · t.</li><li>Je kunt uitleggen waarom de stroom stijgt als een motor zwaarder belast wordt of vastloopt.</li><li>Je kunt uitleggen hoe een borstelloze motor werkt en wat de voordelen zijn.</li><li>Je kunt het draaiveld, de slip en de aansluiting in ster of driehoek van een draaistroommotor uitleggen.</li><li>Je kunt bij een storing aan een elektromotor de oorzaak zoeken.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../natuurkunde/energielab/index.html">Energie en vermogen</a></li></ul>
+<ul><li><a href="../../techniek/motorenlab/index.html">Verbrandingsmotoren</a></li><li><a href="../../techniek/stoomlab/index.html">Stoom en warmte</a></li><li><a href="../../techniek/hydraulieklab/index.html">Hydrauliek</a></li><li><a href="../../techniek/transmissielab/index.html">Overbrengingen</a></li><li><a href="../../techniek/mechanismenlab/index.html">Lagers, koppelingen en mechanismen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module" src="app.js"></script>

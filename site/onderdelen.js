@@ -1856,9 +1856,9 @@ window.ONDERDELEN = [
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen",
     soort: "Lab",
-    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en de koolborstels. Oefen met de draairichting, vermogen en rendement en zoek storingen in een gelijkstroommotor.",
     plaatje: "img/elektromotorlab.jpg",
-    bestand: "techniek/elektromotorlab/"
+    bestand: "techniek/elektromotorlab/?route=nask"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
