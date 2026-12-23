@@ -5,8 +5,7 @@
 
 *Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
 **Formulelab, Reactielab, Stoffenlab, Titreerlab en Buffers**. Meetlab, Deeltjeslab en Scheidingslab
-zijn uit dezelfde familie. De geldende lijst met referentielabs, en waarvoor elk lab een voorbeeld is,
-staat in AGENTS.md §6. Dit document is leidend voor Codex, Claude en andere assistenten
+zijn uit dezelfde familie. Dit zijn voorbeelden, geen beschermde labs (besluit JT, 23 december 2026). Dit document is leidend voor Codex, Claude en andere assistenten
 (AGENTS.md §6 verwijst ernaar).*
 
 **Snel beginnen:** kopieer `bronnen/lab-sjabloon/index.html` (zie de README daar), laad
@@ -51,7 +50,7 @@ Alle labs gebruiken de **vakkleur** als actiekleur: `--vak` en `--vak-soft` (sch
 - Koppen h2 en h3 in Kalam.
 - Weinig lijnen, één actiekleur.
 
-De oude groene variant (labgroen `#17703f`, zwarte hoofdknop) bestaat niet meer in de referentielabs. Gebruik hem niet.
+De oude groene variant (labgroen `#17703f`, zwarte hoofdknop) bestaat niet meer in deze labs. Gebruik hem niet.
 Kom je hem nog in een ander lab tegen, zet dat lab dan om als je er toch aan werkt.
 
 In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de bestaande code.
@@ -304,9 +303,9 @@ Volg bij nieuwe of gewijzigde simulaties ook de [simulatiestandaard](docs/SIMULA
 - `localStorage` per lab met een eigen voorvoegsel, altijd in `try{}catch{}`; de app werkt ook zonder.
 - Niets van buiten laden. Lettertypen via `oefenlab.css`; three.js uit `gedeeld/three/`.
 
-## 12. Stand van de referentielabs (16 december 2026)
+## 12. Omgezette voorbeeldlabs (16 december 2026)
 
-Alle referentielabs (lijst in AGENTS.md §6) zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
+Buffers, Formules en namen, Reactievergelijkingen, Stoffen, Massa en Titreren zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
 *Doe alles voor*, *Speel alles af* en rechtstreeks starten op Vrij proberen, zonder klikscript.
 Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en namen.
 
@@ -350,7 +349,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 | Gedeeld deeltjesvat | `site/gedeeld/deeltjes.js` (tests: `bronnen/tests/deeltjes.test.mjs`) | Zelfde deeltjes en beweging in elk lab. |
 | Sjabloon | `bronnen/lab-sjabloon/` | Werkend voorbeeld met alle onderdelen; kopiëren en invullen. |
 | Controle | `tools/controleer.py` (waarschuwingen *LET OP*) | Meldt afwijkingen bij elke pull request. |
-| Referentiebeelden | `bronnen/labstijl/` | Schermafbeeldingen van de referentielabs en het sjabloon. |
+| Referentiebeelden | `bronnen/labstijl/` | Schermafbeeldingen van voorbeeldlabs en het sjabloon. |
 
 **In je opdracht aan Codex** volstaat één zin: *"Volg LABSTIJL.md; begin vanuit bronnen/lab-sjabloon."*
 
