@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenuwcellen en impulsen – actiepotentiaal, synaps en summatie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/zenuwcellen/index.html">
+<meta name="description" content="Prikkel een axon en zie de ionpoorten en de membraanpotentiaal tegelijk. Met myeline, de synaps, summatie en vragen op examenniveau (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zenuwcellen en impulsen <small>van prikkel tot synaps</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zenuwcellen">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij zenuwcellen en impulsen"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw en functie van typen neuronen en van een zenuw; het ontstaan van een actiepotentiaal op molecuulniveau; alles-of-niets; geleiding langs het membraan; overdracht via een synaps; summatie.</p>
+    <p><b>Membraan.</b> Het beeld rekent met het model van Hodgkin en Huxley (<i>J. Physiol.</i> 117, 1952) voor het reuze-axon van de pijlinktvis bij 6,3 °C, verschoven naar een rustpotentiaal van −70 mV. Drempel, top en hyperpolarisatie liggen daardoor rond −50, +35 en −81 mV. De prikkelsterkte is in µA/cm². De getekende aantallen ionen zijn niet op schaal: per impuls verplaatst maar een heel klein deel van de ionen.</p>
+    <p><b>Geleiding.</b> De wedstrijd gebruikt vaste snelheden (1 en 60 m/s). <b>Summatie.</b> De bijdragen per synaps zijn verzonnen; het beeld telt alleen op en laat de tijd weg. <b>Remming</b> is getekend met K⁺-poorten; GABA<sub>A</sub>-receptoren zijn in werkelijkheid Cl⁻-kanalen.</p>
+    <p><b>Stoffen en drugs.</b> Het lab bespreekt alleen de werking op de synaps, zonder informatie over gebruik.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare.</p>
+<p>Biologie · Zenuwstelsel en hormonen · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de bouw en functie van typen neuronen en van een zenuw beschrijven.</li><li>Je kunt met ionen en poorten uitleggen hoe een actiepotentiaal ontstaat.</li><li>Je kunt alles-of-niets, impulsfrequentie en refractaire periode uitleggen.</li><li>Je kunt uitleggen hoe een impuls langs een axon loopt en eraan rekenen.</li><li>Je kunt de overdracht via een synaps beschrijven en voorspellen wat stoffen daar doen.</li><li>Je kunt met summatie uitleggen of er een impuls ontstaat.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/hormonen/index.html">Hormonen en regelkringen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

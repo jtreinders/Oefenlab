@@ -123,6 +123,10 @@ window.LEREN_LABS = [
 
   { id: 'cellenlab', titel: 'Cellen', vak: 'biologie', bestand: '../biologie/cellen/cellenlab.html', oefen: 'hash',
     banken: [{ bank: 'cellen', ld: ['inzoomen', 'cel', 'microscoop', 'klein', 'kern'] }] },
+  { id: 'zenuwcellen', titel: 'Zenuwcellen en impulsen', vak: 'biologie', bestand: '../biologie/zenuwcellen/index.html', oefen: 'tab',
+    banken: [{ bank: 'zenuwcellen', ld: ['neuron', 'actie', 'alles', 'geleiding', 'synaps', 'summatie'] }] },
+  { id: 'hormonen', titel: 'Hormonen en regelkringen', vak: 'biologie', bestand: '../biologie/hormonen/index.html', oefen: 'tab',
+    banken: [{ bank: 'hormonen', ld: ['doelwit', 'kring', 'hypofyse', 'cel', 'glucose', 'overig'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
@@ -479,6 +483,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voetafdruk', ld: ['begrippen', 'vergelijken', 'water', 'kiezen'] }] },
   { id: 'energietransitie', titel: 'Energietransitie', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/energietransitie/index.html', oefen: 'tab',
     banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
+  { id: 'waterbalans', titel: 'Waterbalans en watertekort', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/waterbalans/index.html', oefen: 'tab',
+    banken: [{ bank: 'waterbalans', ld: ['balans', 'irrigatie', 'dammen', 'tekort'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
     banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },

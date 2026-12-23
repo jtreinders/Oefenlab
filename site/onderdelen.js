@@ -87,6 +87,7 @@ window.VAKKEN = [
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel", groep: "De mens" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad", groep: "De mens" },
     { id: "voortplanting",  naam: "Voortplanting", icoon: "blad", groep: "De mens" },
+    { id: "regeling",       naam: "Zenuwstelsel en hormonen", icoon: "bliksem", groep: "De mens" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -2877,6 +2878,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/energietransitie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waterbalans en watertekort",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Pomp grondwater op, vergelijk irrigatie en bouw een stuwdam. Hoe lang is er genoeg water?", zoektekst: "Pomp grondwater op en zie het zakken. Stel een waterbalans op, vergelijk geulen, sproeiers en druppelirrigatie en bouw een stuwdam. Ontdek het Aralmeer, verzilting en het verschil tussen fysiek en economisch watertekort.",
+    plaatje: "img/waterbalans.jpg",
+    bestand: "aardrijkskunde/waterbalans/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Aardrijkskunde onderzoeken",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
@@ -2949,6 +2959,20 @@ window.ONDERDELEN = [
     zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.",
     plaatje: "img/temperatuurregeling.jpg",
     bestand: "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Zenuwcellen en impulsen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Prikkel een axon en zie de ionpoorten werken. Wanneer ontstaat er een impuls?", zoektekst: "Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare.",
+    plaatje: "img/zenuwcellen.jpg",
+    bestand: "biologie/zenuwcellen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger.",
+    plaatje: "img/hormonen.jpg",
+    bestand: "biologie/hormonen/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

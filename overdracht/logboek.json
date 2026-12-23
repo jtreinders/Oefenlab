@@ -10822,7 +10822,7 @@
   },
   {
     "id": "examentrainer-scheikunde-frans-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Examentrainer: zeven vakken erbij",
     "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
     "vak": "examentrainer",
@@ -10835,19 +10835,9 @@
       2025,
       2027
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/data/index.json",
-      "examentrainer/data/scheikunde-vwo.json",
-      "examentrainer/data/frans-vwo.json",
-      "examentrainer/data/wiskunde-b-vwo.json",
-      "examentrainer/data/natuurkunde-havo.json",
-      "examentrainer/data/scheikunde-havo.json",
-      "examentrainer/data/biologie-havo.json",
-      "examentrainer/data/engels-vwo.json",
-      "examentrainer/data/biologie-kb.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "van-berg-tot-zandkorrel",
@@ -11280,6 +11270,71 @@
     "type": "verbeterd",
     "url": "nederlands/taal-herkennen/index.html",
     "vak": "nederlands"
+  },
+  {
+    "id": "waterbalans",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Waterbalans en watertekort",
+    "omschrijving": "Pomp grondwater op en zie het zakken, vergelijk manieren van irrigatie en bouw een stuwdam. Ontdek waarom sommige gebieden te weinig water hebben.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2055
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/index.html",
+      "aardrijkskunde/waterbalans/lab.js",
+      "aardrijkskunde/waterbalans/model.js"
+    ]
+  },
+  {
+    "id": "zenuwcellen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zenuwcellen en impulsen",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2060
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/index.html",
+      "biologie/zenuwcellen/lab.js",
+      "biologie/zenuwcellen/vragen.js",
+      "biologie/zenuwcellen/inhoud.js"
+    ]
+  },
+  {
+    "id": "hormonen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hormonen en regelkringen",
+    "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2064
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/index.html",
+      "biologie/hormonen/lab.js",
+      "biologie/hormonen/vragen.js",
+      "biologie/hormonen/inhoud.js"
+    ]
   },
   {
     "id": "fiets-derailleur-uitleg",
