@@ -11461,5 +11461,26 @@
       "biologie/afweer/vragen.js",
       "biologie/afweer/inhoud.js"
     ]
+  },
+  {
+    "id": "grondstof-tot-product",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Van grondstof tot product",
+    "omschrijving": "Volg een telefoon van de mijn tot het afval op de wereldkaart. Je ontdekt welke landen de grondstoffen leveren en wat langer gebruiken en inzamelen opleveren.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/grondstof-tot-product/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2082
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/grondstof-tot-product/index.html",
+      "aardrijkskunde/grondstof-tot-product/lab.js",
+      "aardrijkskunde/grondstof-tot-product/model.js"
+    ]
   }
 ]
