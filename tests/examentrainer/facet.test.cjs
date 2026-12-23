@@ -21,6 +21,16 @@ test('elk beeld en filmpje bestaat, en er staat niets ongebruikts of van buiten 
   assert.deepEqual(er.filter((n) => !nodig.has(n)), []);
   assert.doesNotMatch(tekst, /<\w+[^>]*\ssrc=|<script|mediaopenbaar/);
 });
+test('beeld op slot is echt versleuteld en staat nergens onversleuteld', () => {
+  if (!D.slot) return;
+  assert.ok(D.slot.ronden >= 600000);
+  const er = fs.readdirSync(path.join(MAP, 'facet/media')).flatMap((m) => fs.readdirSync(path.join(MAP, 'facet/media', m)).map((f) => m + '/' + f));
+  const dicht = er.filter((n) => n.endsWith('.slot')); assert.ok(dicht.length > 100);
+  for (const n of dicht) {
+    assert.ok(!er.includes(n.slice(0, -5)), n);
+    const kop = fs.readFileSync(path.join(MAP, 'facet/media', n)).subarray(0, 40).toString('latin1'); assert.doesNotMatch(kop, /RIFF|WEBP|\x1aE\xdf\xa3/, n);
+  }
+});
 test('goed antwoord geeft alle punten, geen antwoord geeft 0', () => {
   let n = 0;
   for (const q of D.vragen) {

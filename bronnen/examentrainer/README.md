@@ -81,3 +81,7 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   - De meetlat heeft bij sommige vragen een eigen schaal (`f.lat`), net als in Facet. Bij zulke vragen worden plaatjes niet verkleind.
   - De makers van foto's en filmpjes staan per vraag op de informatiepagina van elk examen (`beeldbronnen`).
   - Test: `node --test tests/examentrainer/facet.test.cjs`.
+  - **Beeld op slot (besluit JT 23-12-2026, #2079):** foto's en filmpjes van andere makers dan Cito/CvTE zijn versleuteld
+    (`*.slot`, 156 van de 384). De vragen, schema's en diagrammen zijn open. `digitaal-slot.js` vraagt het wachtwoord en onthoudt de
+    sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
+    `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.

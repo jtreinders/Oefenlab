@@ -198,12 +198,12 @@
     return fetch(VORMEN[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { S.vormen = x; }).catch(function () {});
   }
   /* vakken met digitale examens (vragen uit Facet); los van data/, dus de gewone Examentrainer merkt hier niets van */
-  var FACETEX = { "nask1-kb": "facet/nask1-kb.json?v=1f3a5c4755" };
+  var FACETEX = { "nask1-kb": "facet/nask1-kb.json?v=f20e35c6bb" };
   function laadFacet(id, bank) {   // lukt het niet, dan blijven de papieren examens gewoon werken
     if (!FACETEX[id]) return Promise.resolve(bank);
     return fetch(FACETEX[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
       if (x) { Object.keys(x.examens).forEach(function (e) { bank.examens[e] = x.examens[e]; }); bank.vragen = bank.vragen.concat(x.vragen); }
-      return bank;
+      return window.DGSlot.zet(x && x.slot, function () { if (S.pagina === "vraag") tekenVraag(); else if (S.pagina === "info") tekenInfo(); }).then(function () { return bank; });
     }).catch(function () { return bank; });
   }
   function kiesVak(id) {
@@ -372,6 +372,7 @@
         (e.beeldbronnen ? '<details class="et-klein dg-beeldbron"><summary>Bronnen van de beelden, per vraag</summary>' + e.beeldbronnen + "</details>" : "") :
       "<li>Dit examen is op papier gemaakt. Staat er iets over de uitwerkbijlage? Invullen doe je hier in de vakken bij de vraag. Tekenen doe je in het plaatje, met de tekenknoppen erboven.</li></ul>") +
       (S.st.ingeleverd ? '<p class="dg-melding">Je hebt dit examen ingeleverd. Je ziet nu bij elke vraag het correctievoorschrift.</p>' : "");
+    if (e.digitaal && window.DGSlot.dicht()) window.DGSlot.formulier($("dg-infotekst"), "Bij een deel van de vragen hoort beeld van een andere maker. Dat staat voorlopig achter een wachtwoord. Je krijgt het van je docent. De vragen zelf kun je altijd openen.");
     $("dg-begin").textContent = S.st.ingeleverd ? "Naar vraag 1 (nakijken)" : "Naar vraag 1";
   }
 

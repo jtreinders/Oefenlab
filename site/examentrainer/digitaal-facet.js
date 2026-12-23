@@ -7,7 +7,7 @@
   "use strict";
   var MAP = "facet/media/", $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function media(r) { r.querySelectorAll("[data-m]").forEach(function (e) { if (!e.getAttribute("src")) e.src = MAP + e.getAttribute("data-m"); }); }
+  function media(r) { window.DGSlot.media(r); }
   function is(a) { return !!(a && a.fq); }
   function vol(v) { return Array.isArray(v) ? v.length > 0 : typeof v === "object" && v ? true : v != null && String(v).trim() !== ""; }
   function beantwoord(q, a) { return Object.keys(q.f.v).some(function (k) { return vol(a.fq[k]); }); }
@@ -137,9 +137,13 @@
       else if (v.t === "kompas") kompas(el, id, v, w, dicht, zet);
       else if (v.t === "teken") {
         var h = document.createElement("div"); h.className = "dg-bijlagehouder"; el.appendChild(h);
-        window.DGTeken.maak(h, { src: MAP + v.src, breed: v.breed, hoog: v.hoog, schakel: v.schakel, raster: v.raster, cel: v.cel, start: v.start, vormen: w[id] || [], alleenLezen: dicht, wijzig: function (x) { zet(id, x.length ? x : null); } });
+        window.DGSlot.adres(v.src).then(function (u) {
+          if (!u) { h.appendChild(window.DGSlot.vak(300, "Tekening met wachtwoord")); return; }
+          if (h.isConnected) window.DGTeken.maak(h, { src: u, breed: v.breed, hoog: v.hoog, schakel: v.schakel, raster: v.raster, cel: v.cel, start: v.start, vormen: w[id] || [], alleenLezen: dicht, wijzig: function (x) { zet(id, x.length ? x : null); } });
+        }, function () { h.textContent = "De tekening kon niet worden geladen."; });
       } else if (v.t === "scoop") scoop(el, id, v, w, dicht, zet);
     });
+    if (window.DGSlot.dicht() && /\.slot/.test(JSON.stringify([f.bron, f.vraag, f.v]))) window.DGSlot.formulier(vak, "Bij deze vraag hoort beeld van een andere maker. Dat staat voorlopig achter een wachtwoord. Je krijgt het van je docent.");
     media($("dg-vraagscherm"));
     $("dg-vraagscherm").classList.toggle("met-maat", /meetlat/i.test(vak.textContent));   // meten kan alleen op ware grootte: dan niet verkleinen
   }
