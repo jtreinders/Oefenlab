@@ -193,7 +193,21 @@
     }).catch(function () { $("laden").textContent = "De examens konden niet worden geladen. Probeer het later opnieuw."; });
   }
   /* vakken met de uitwerkbijlage als invulvelden (de versie zet bronnen/examentrainer/versie.py erachter) */
-  var VORMEN = { "nask1-kb": "vormen/nask1-kb.json?v=a63ad2b2b1" };
+  var VORMEN = {
+    "biologie-gt": "vormen/biologie-gt.json?v=3c3b01b663",
+    "biologie-havo": "vormen/biologie-havo.json?v=8b61e147e4",
+    "biologie-kb": "vormen/biologie-kb.json?v=5283849923",
+    "biologie-vwo": "vormen/biologie-vwo.json?v=8f9e3d48c7",
+    "economie-gt": "vormen/economie-gt.json?v=3e92de3527",
+    "nask1-gt": "vormen/nask1-gt.json?v=cef16b1ab9",
+    "nask1-kb": "vormen/nask1-kb.json?v=cdef23b7d3",
+    "nask2-gt": "vormen/nask2-gt.json?v=bf2ac2a960",
+    "natuurkunde-havo": "vormen/natuurkunde-havo.json?v=1a5d0eec25",
+    "natuurkunde-vwo": "vormen/natuurkunde-vwo.json?v=f72851a56c",
+    "scheikunde-havo": "vormen/scheikunde-havo.json?v=4034ea487c",
+    "scheikunde-vwo": "vormen/scheikunde-vwo.json?v=c127dfaaa3",
+    "wiskunde-gt": "vormen/wiskunde-gt.json?v=19ddf7f40b"
+  };
   function laadVormen(id) {   // lukt het niet, dan blijft de bijlage een plaatje
     return fetch(VORMEN[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { S.vormen = x; }).catch(function () {});
   }
@@ -404,6 +418,7 @@
     } else if (s.type === "vorm") {
       var kop = q.tekst, bij = kop.lastIndexOf("*Uitwerkbijlage:*");
       if (bij >= 0) kop = kop.slice(0, bij);
+      else if (s.vorm.knip) kop = kop.replace(s.vorm.knip, function () { return ""; });   // de antwoordregels uit de vraag worden zelf de velden
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, kop, f) + '</div><div class="et-tekst dg-vorm" id="dg-vorm"></div>';
     } else if (s.type === "teken" || s.type === "invul") {
       var ta = tekenAntw(a), tekst = q.tekst, plekken = s.bijlagen.slice();

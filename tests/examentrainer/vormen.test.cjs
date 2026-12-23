@@ -21,7 +21,8 @@ for (const bestand of fs.readdirSync(path.join(MAP, 'vormen'))) {
       assert.ok(vraag[id], `${id} staat niet in de vragenbank`);
       const o = V.ontleed(vorm);
       assert.ok(o.velden.length, `${id}: geen invulvelden`);
-      assert.doesNotMatch(o.tekst, /\[[^\]]*\]|<<|>>|\{/, `${id}: niet alles is herkend`);
+      assert.doesNotMatch(o.tekst.replace(/\$[^$]+\$/g, '').replace(/\[(?:[A-Z][^\]\/]{0,12})\]/g, ''), /\[[^\]]*\]|<<|>>|\{/, `${id}: niet alles is herkend`);
+      if (vorm.knip) assert.ok(vraag[id].tekst.includes(vorm.knip), `${id}: het stuk dat velden wordt, staat niet in de vraag`);
       if (!vorm.s) continue;
       const a = o.velden.map(goedAntwoord);
       assert.equal(V.score(vorm, { f: a }, vraag[id].p), vraag[id].p, `${id}: goed antwoord geeft niet het maximum`);

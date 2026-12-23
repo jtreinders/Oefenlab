@@ -1,0 +1,20 @@
+{
+"WI-GT-2000-1-01": {"v": "rangnummer *n* | 1 | 2 | 3 | [___ 10] | 5 | [___ 10] | 11\nlengte van ribbe *l* (in cm) | 3 | [___ 10] | [___ 10] | [___ 10] | [___ 10] | [___ 10] | [___ 10]"},
+"WI-GT-2000-1-04": {"v": "rangnummer *n* | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10\nhoogte *h* (in cm) | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"WI-GT-2001-1-18": {"v": "bij 40 °C | 1ᵉ wasbeurt | 2ᵉ wasbeurt | 3ᵉ wasbeurt | 4ᵉ wasbeurt | 5ᵉ wasbeurt | 6ᵉ wasbeurt\nkrimp in cm | 1,44 | [___ 10] | [___ 10] | [___ 10] | [___ 10] | [___ 10]\ntotale krimp in cm | 1,44 | [___ 10] | [___ 10] | [___ 10] | [___ 10] | [___ 10]"},
+"WI-GT-2002-1-22": {"v": "*tijd* in minuten | 26 | 28 | 30 | 32 | 34 | 36 | 38\n*snelheid* in meters per seconde | 6,41 | 5,95 | [___ 10] | [___ 10] | [___ 10] | [___ 10] | [___ 10]"},
+"WI-GT-2004-1-21": {"v": "*a* in hectometers | 0 | 2 | 4 | 6 | 8\n*G* in dB | [___ 6] | [___ 10] | [___ 10] | [___ 10] | [___ 10]"},
+"WI-GT-2004-1-26": {"v": "VAN \\ NAAR | aantal gezinnen | Kaatsheuvel | Schijndel | Zwolle | Weert\nKaatsheuvel | 3 | [___ 10] | [___ 10] | [___ 10] | [___ 10]\nSchijndel | 1 | [___ 10] | [___ 10] | [___ 10] | [___ 10]\nZwolle | 3 | [___ 10] | [___ 10] | [___ 10] | [___ 10]\nWeert | 2 | [___ 10] | [___ 10] | [___ 10] | [___ 10]\nTotaal | [___ 10] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"WI-GT-2004-2-10": {"v": "**Leeftijdsklassen** | **Aantal docenten**\n20-29 | 8\n30-39 | [___ 6]\n40-49 | [___ 6]\n50-59 | [___ 6]"},
+"WI-GT-2004-2-19": {"v": "*oppervlakte benodigd parket* in m² | 0 | 10 | 20 | 30 | 40 | 50 | (grijs) | 100\n*legkosten* in euro | 0 | 111 | [___ 6] | [___ 6] | 221 | [___ 6] | (grijs) | 350"},
+"WI-GT-2008-2-08": {"v": "*n* | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9\n*v* | 1 | [___ 6] | 4 | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"WI-GT-2010-2-20": {"v": "aantal lagen *a* | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9\ntotaal aantal blikken *b* | [___ 6] | [___ 6] | [___ 6] | [___ 6] | 15 | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"WI-GT-2012-1-18": {"v": "*f* | 2 | 3 | 4 | 5 | 6\n*O* | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"WI-GT-2018-2-05": {"v": "*p* (centen) | 65 | 85 | 105 | 125 | 145 | 165\n*W* (€) | 0,00 | 95,40 | [___ 10] | [___ 10] | [___ 10] | [___ 10]"},
+"WI-GT-2019-2-05": {"v": "nummer | 1 | 2 | 3 | 4\naantal witte kubusjes | 0 | 7 | 32 | 81\naantal grijze kubusjes | 8 | 20 | 32 | [___ 10]\ntotaal aantal kubusjes | 8 | 27 | 64 | [___ 10]"},
+"WI-GT-2023-2-08": {"v": "aantal hoekpunten *n* | 4 | 5 | 6 | 7 | 8 | 9 | 10\naantal kleinere veelhoeken | 0 | [___ 6] | 1 | [___ 6] | 2 | [___ 6] | 3"},
+"WI-GT-2023-2-10": {"v": "aantal hoekpunten *n* | 4 | 5 | 6 | 7 | 8 | 9 | 10\naantal kleinere veelhoeken | 0 | [___ 10] | 1 | [___ 10] | 2 | [___ 10] | 3"},
+"WI-GT-2024-1-23": {"v": " | *H* | *R* | *V*\nviervlak | 4 | 6 | 4\nachtvlak | 6 | [___ 24] | 8\ntwaalfvlak | [___ 24] | 30 | 12\ntwintigvlak | 12 | 30 | [___ 24]"},
+"WI-GT-2025-2-02": {"v": "Hoe hoger de toon, hoe groter de [___ 14] \nHoe harder het geluid, hoe groter de [___ 14] "},
+"WI-GT-2025-2-22": {"v": " | letter\nfoto 1 | [___ 6]\nfoto 2 | [___ 6]\nfoto 3 | [___ 6]"}
+}

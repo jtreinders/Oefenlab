@@ -11547,8 +11547,8 @@
   {
     "id": "examentrainer-digitale-examens-nask1-kb",
     "publicatiedatum": null,
-    "titel": "Digitale examens NaSk1 KB van 2021 tot en met 2026",
-    "omschrijving": "In Digitaal examen oefenen staan nu tien echte digitale examens NaSk1 KB. Je sleept, tekent en meet zoals bij het examen zelf. De computer kijkt ongeveer de helft na. Een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord.",
+    "titel": "Digitale examens NaSk1 KB en meer invulvelden bij andere vakken",
+    "omschrijving": "In Digitaal examen oefenen staan nu tien echte digitale examens NaSk1 KB. Je sleept, tekent en meet zoals bij het examen zelf. Een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Bij ruim duizend vragen uit papieren examens van twaalf andere vakken en niveaus vul je tabellen en kruisjes nu ook echt in.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
@@ -11561,7 +11561,8 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "examentrainer/digitaal-facet.js",
-      "examentrainer/facet/nask1-kb.json"
+      "examentrainer/facet/nask1-kb.json",
+      "examentrainer/vormen/biologie-kb.json"
     ]
   },
   {
