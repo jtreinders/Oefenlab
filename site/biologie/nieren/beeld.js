@@ -118,8 +118,8 @@ function henle(g, S) {
     g.pijl(150, 6, 150, 20, K.ink); g.pijl(250, 20, 250, 4, K.ink);
     if (S.vraag) { g.tekst('A', 150, 175, { uitlijn: 'center', grootte: 20, achter: true }); g.tekst('B', 250, 175, { uitlijn: 'center', grootte: 20, achter: true }); return; }
     g.tekst('dalend: water eruit', 8, 62, { grootte: 14, kleur: K.blauw, max: 100 }); g.tekst(S.pil ? 'stijgend: weinig zout eruit, geen water' : 'stijgend: zout eruit, geen water', 332, 62, { grootte: 14, kleur: '#1d6b30', max: 120 }); if (S.pil) g.tekst('pomp geremd', 332, 134, { grootte: 14, kleur: K.rood });
-    [[60, 'schors'], [180, ''], [300, 'merg']].forEach(([y, n]) => { g.tekst(`${fmt(Math.round(o(y) / 10) * 10, 4)}`, 200, y + 5, { uitlijn: 'center', grootte: 14, achter: true }); if (n) g.tekst(n, 8, y + 50 - (y > 200 ? 20 : 0), { grootte: 14, kleur: '#7a3b2e' }); });
-    g.tekst('osmotische waarde van het weefsel in mosmol per liter', 230, 382, { uitlijn: 'center', grootte: 13 });
+    [[60, 'schors'], [180, ''], [300, 'merg']].forEach(([y, n]) => { g.tekst(fmt(M.mpa(o(y)), o(y) < 380 ? 1 : 2), 200, y + 5, { uitlijn: 'center', grootte: 14, achter: true }); if (n) g.tekst(n, 8, y + 50 - (y > 200 ? 20 : 0), { grootte: 14, kleur: '#7a3b2e' }); });
+    g.tekst('osmotische waarde van het weefsel in 10⁶ Pa', 230, 382, { uitlijn: 'center', grootte: 13 });
   });
 }
 
@@ -135,7 +135,7 @@ function verzamel(g, S) {
     for (let i = 0; i < 9; i++) g.bol(62 + (i * 37) % 70, (t * 26 + i * 43) % 370, 4.5, '#3d8fe0', '#1c5fa8', 1);
     g.tekst('voorurine', 48, 20, { grootte: 13, achter: true });
     if (S.vraag) { g.tekst('?', 380, 180, { uitlijn: 'center', grootte: 40 }); return; }
-    g.tekst('urine per dag', 382, 60, { uitlijn: 'center', grootte: 14 }); beker(g, 338, 76, 88, 170, r); g.tekst(`${fmt(r.urine, 2)} L`, 382, 276, { uitlijn: 'center', grootte: 22, kleur: K.vak }); g.tekst(`${fmt(Math.round(r.osm / 10) * 10, 4)} mosmol per liter`, 382, 298, { uitlijn: 'center', grootte: 13, max: 150 });
+    g.tekst('urine per dag', 382, 60, { uitlijn: 'center', grootte: 14 }); beker(g, 338, 76, 88, 170, r); g.tekst(`${fmt(r.urine, 2)} L`, 382, 276, { uitlijn: 'center', grootte: 22, kleur: K.vak }); g.tekst(`osmotische waarde ${fmt(M.mpa(r.osm), 2)} · 10⁶ Pa`, 382, 298, { uitlijn: 'center', grootte: 13, max: 150 });
   });
 }
 
