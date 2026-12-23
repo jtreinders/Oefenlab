@@ -11017,6 +11017,29 @@
     ]
   },
   {
+    "id": "officiele-gevarensymbolen",
+    "publicatiedatum": null,
+    "titel": "Gevarensymbolen: de officiële pictogrammen",
+    "omschrijving": "In de oefentoetsen, bij Zuren en basen en in de presentatie Stoffen en mengsels zie je nu de officiële gevarensymbolen, scherp op elk scherm. Bij Veilig werken hangt het echte bord van de nooduitgang.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2044
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/_beelden.js",
+      "scheikunde/zuren-basen/index.html",
+      "presentatielab/dias/stoffen-en-mengsels.dias.js",
+      "natuurkunde/veilig-werken/beeld.js",
+      "natuurkunde/veilig-werken/borden.js"
+    ]
+  },
+  {
     "id": "toetslab-aardrijkskunde-klas2",
     "publicatiedatum": null,
     "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
