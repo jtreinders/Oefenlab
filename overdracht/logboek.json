@@ -11294,7 +11294,7 @@
   },
   {
     "id": "zenuwcellen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Zenuwcellen en impulsen",
     "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
     "vak": "biologie",
@@ -11305,18 +11305,13 @@
     "prs": [
       2060
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/zenuwcellen/index.html",
-      "biologie/zenuwcellen/lab.js",
-      "biologie/zenuwcellen/vragen.js",
-      "biologie/zenuwcellen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hormonen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hormonen en regelkringen",
     "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
     "vak": "biologie",
@@ -11327,14 +11322,9 @@
     "prs": [
       2064
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/hormonen/index.html",
-      "biologie/hormonen/lab.js",
-      "biologie/hormonen/vragen.js",
-      "biologie/hormonen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "fiets-derailleur-uitleg",
@@ -11420,7 +11410,7 @@
   },
   {
     "id": "nieren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Nieren",
     "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
     "vak": "biologie",
@@ -11431,18 +11421,13 @@
     "prs": [
       2066
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/nieren/index.html",
-      "biologie/nieren/lab.js",
-      "biologie/nieren/vragen.js",
-      "biologie/nieren/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "afweer",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Afweer",
     "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
     "vak": "biologie",
@@ -11453,14 +11438,9 @@
     "prs": [
       2068
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/afweer/index.html",
-      "biologie/afweer/lab.js",
-      "biologie/afweer/vragen.js",
-      "biologie/afweer/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "grondstof-tot-product",
@@ -11485,7 +11465,7 @@
   },
   {
     "id": "hart-en-bloeddruk",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hart en bloeddruk",
     "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
     "vak": "biologie",
@@ -11496,14 +11476,9 @@
     "prs": [
       2083
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/hart-en-bloeddruk/index.html",
-      "biologie/hart-en-bloeddruk/lab.js",
-      "biologie/hart-en-bloeddruk/vragen.js",
-      "biologie/hart-en-bloeddruk/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "oefentoetsen-word",
