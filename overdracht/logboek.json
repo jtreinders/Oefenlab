@@ -11563,5 +11563,30 @@
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
     ]
+  },
+  {
+    "id": "klimaattop",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Klimaattop",
+    "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/klimaattop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2102
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/klimaattop/index.html",
+      "aardrijkskunde/klimaattop/app.js",
+      "aardrijkskunde/klimaattop/top.js",
+      "aardrijkskunde/klimaattop/schip.js",
+      "aardrijkskunde/klimaattop/hulp.js",
+      "aardrijkskunde/klimaattop/land.js",
+      "aardrijkskunde/klimaattop/stijl.css"
+    ]
   }
 ]
