@@ -10966,5 +10966,26 @@
       "aardrijkskunde/zeestromen/lab.js",
       "aardrijkskunde/zeestromen/model.js"
     ]
+  },
+  {
+    "id": "voetafdruk",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Voetafdruk en verborgen water",
+    "omschrijving": "Vergelijk de voetafdruk van landen, schat hoeveel water er in een T-shirt of hamburger zit en stel een maaltijd samen die weinig land en water kost.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2024
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/index.html",
+      "aardrijkskunde/voetafdruk/lab.js",
+      "aardrijkskunde/voetafdruk/model.js"
+    ]
   }
 ]
