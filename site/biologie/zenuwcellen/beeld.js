@@ -2,6 +2,9 @@
 import { membraan, poort, pomp, deeltje, receptor } from '../../gedeeld/celmembraan.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
+import { PROCES, proces } from '../processen.js';
+import { ZENUW } from './processen.js';
+Object.assign(PROCES, ZENUW);
 
 const CEL = '#f7d9a8', MYE = '#dbe7f7', IMPULS = '#f0b41e';
 const golf = (t, d) => ((t / d) % 1 + 1) % 1;
@@ -164,4 +167,4 @@ function zenuw(g) {
     [['bundel uitlopers', 60, 28, 140, 92], ['bloedvat', 400, 186, 252, 178], ['bindweefsel', 70, 312, 118, 226]].forEach(([t, x, y, a, b]) => { g.lijn([[x, y - (y > 200 ? 14 : -4)], [a, b]], K.soft, 1.4); g.tekst(t, x, y, { uitlijn: 'center', grootte: 15, achter: true }); });
   });
 }
-export const SCENES = { zenuw, neuron, keten, membraan: membraanScene, sterkte, race, synaps, summatie };
+export const SCENES = { zenuw, neuron, keten, membraan: membraanScene, sterkte, race, synaps, summatie, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };

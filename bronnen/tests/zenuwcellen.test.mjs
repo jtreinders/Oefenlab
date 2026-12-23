@@ -5,6 +5,8 @@ import * as M from '../../site/biologie/zenuwcellen/model.js';
 import * as K from '../../site/biologie/labkern.js';
 import { LEVELS } from '../../site/biologie/zenuwcellen/vragen.js';
 import { controleerLab } from './biologie-lab.mjs';
+import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
+import { ZENUW } from '../../site/biologie/zenuwcellen/processen.js';
 
 test('het membraan geeft de waarden uit de uitleg', () => {
   const r = M.simuleer({ pulsen: [{ t: 1, d: 1, I: 15 }] });
@@ -31,3 +33,10 @@ test('getallen lezen en nakijken', () => {
   assert.ok(K.controleer({ ans: 14.2857 }, '14,3').ok); assert.ok(!K.controleer({ ans: -55 }, '55').ok);
 });
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
+test('processen: oplopende stappen en niets verspringt', () => {
+  for (const [id, p] of Object.entries(ZENUW)) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i}`));
+  assert.deepEqual(beweging(ZENUW), []);
+});
+test('elk beeld is over de hele looptijd te tekenen', async () => {
+  nepBrowser(); const { SCENES } = await import('../../site/biologie/zenuwcellen/beeld.js'), I = await import('../../site/biologie/zenuwcellen/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: ZENUW }) > 40);
+});
