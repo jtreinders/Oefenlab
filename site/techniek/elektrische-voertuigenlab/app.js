@@ -289,7 +289,7 @@ function update() {
   else if (f.remKW>0) tekst=f.regenKW>0
     ? `De wielen drijven de generator. De remschijven ${f.schijfKW>0.02?'vullen aan':'staan vrij'}. Grens: ${f.limiet.toLowerCase()}.`
     : `De remschijven remmen. Geen terugwinning${f.limiet?' ('+f.limiet.toLowerCase()+')':''}.`;
-  else if (f.fuelKW>0) tekst=f.directKW>0?'De brandstofmotor kan mechanisch de wielen aandrijven.':'De brandstofmotor voedt de elektrische bus via de generator.';
+  else if (f.fuelKW>0) tekst=model.invoer?.type!=='serie'&&f.genKW>0.02?'De brandstofmotor drijft via de as ook de elektromotor aan. Die werkt nu als generator en laadt de accu.':f.directKW>0?'De brandstofmotor kan mechanisch de wielen aandrijven.':'De brandstofmotor voedt de elektrische bus via de generator.';
   else tekst=f.wielKW>0 ? 'Vermogen loopt van accu via inverter en motor naar de wielen.'
     : f.snelheid>0 ? 'De auto rolt uit. Lucht en banden remmen af.' : 'De auto staat stil. Hulpverbruik kan doorgaan.';
   if ($('beeldtekst').textContent !== tekst) $('beeldtekst').textContent=tekst;

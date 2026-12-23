@@ -164,14 +164,15 @@ function drive(p,r,t) {
       label(163,260,`${Math.round(arbeidsslagenPerMinuut(direct?2:4,r.rpm,3))} arbeidsslagen/min`,'middle'):
       label(151,112,'Accupakket','middle')+`<path d="M93 133h118v78H93Z" fill="url(#staal)" stroke="#334c5f"/>`+
       repeat(7,i=>`<path d="M${101+i*15} 146h10v45h-10Z" fill="#4a8d89" stroke="#204c5c"/>`))+
-    shaft(231,208,295,15)+
-    (elec?group('translate(281 124) scale(.67)',motor(0,0))+group('translate(408 129) scale(.58)',motor(0,0))+
-      stream('M230 193H329V116H461V182',p.load?t:0,'#805321',3)+label(339,90,'Elektrische bus','middle')+
-      label(461,196,'Schroefmotor','middle')+
-      (diesel?label(325,196,'Generator','middle'):'')+
+    // Elektrisch: een korte as van diesel naar generator en een eigen as van schroefmotor naar schroef. Daartussen alleen kabels.
+    (elec?(diesel?shaft(231,208,34,15):'')+shaft(484,208,52,15):shaft(231,208,295,15))+
+    (elec?(diesel?group('translate(262 175) scale(.67)',motor(0,0)):'')+group('translate(404 180) scale(.58)',motor(0,0))+
+      stream(diesel?'M309 168V120H444V174':'M211 150H309V120H444V174',p.load?t:0,'#805321',3)+label(375,108,'Elektrische bus','middle')+
+      label(444,260,'Schroefmotor','middle')+
+      (diesel?label(308,264,'Generator','middle'):'')+
       (p.type==='Hybride'?`<path d="M491 85h57v35h-57Z" fill="#b3d3cc" stroke="#335d60"/>
       <path d="M509 97h16m-8-7v14" stroke="#335d60" stroke-width="2"/>${label(520,137,'Accu','middle')}
-      ${r.battery>0?stream('M491 101H464V116',t,'#166a68',2.3):''}`:''):
+      ${r.battery>0?stream('M491 101H470V120H446',t,'#166a68',2.3):''}`:''):
       direct?label(368,184,'Directe schroefas','middle'):
       gear(326,208,28,18,-crank)+gear(379,198,34,21,crank*.8)+label(349,148,'Reductiekast','middle'))+
     rotorDisk(536,209,59,as,24,4,.77)+label(480,327,'Schroefvermogen','middle')+

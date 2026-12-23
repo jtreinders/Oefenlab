@@ -11,31 +11,39 @@ function trechter(x,y,t,kleur) {
     ${r(0,0,93,9,staal)}</g>`;
 }
 
-function cilinder(x,y,w,t,kleur) {
+// De cilinder staat vast. Alleen de schroef draait en schuift (naar = verplaatsing van de schroef).
+function cilinder(x,y,w,t,kleur,naar=0,schroef=w-18) {
   return r(x,y-38,w,77,snede)+r(x+6,y-23,w-12,46,kleur,7)+
-    spoel(x+8,y,w-18,40,t)+repeat(4,i=>r(x+17+i*(w-30)/4,y-42,16,85,'#ad633f',4).replace('stroke-width="1.5"','opacity=".67" stroke-width="1.5"'));
+    spoel(x+8+naar,y,schroef,40,t)+repeat(4,i=>r(x+17+i*(w-30)/4,y-42,16,85,'#ad633f',4).replace('stroke-width="1.5"','opacity=".67" stroke-width="1.5"'));
 }
 
 export function spuit(p,s,t,v) {
   const x = 485+s.open*52;
   const eject = s.index===5?27*s.voortgang:0;
-  const vul = s.vulling*(s.index>=3?1-s.krimp/100:1);
-  const injectie = s.index===1? s.voortgang: s.index===2 ? 1 : 0;
-  return werkvloer()+bed(57,251,527)+motor(60,163,112)+shaft(130,179,73,28)+
-    cilinder(179+18*injectie,177,200-18*injectie,t,s.index>0?'url(#heet)':'#e9c48e')+
-    trechter(192,51,t,'#c38b4e')+pad('M378 160l26 11v12l-26 11Z',staal)+
+  // De schroef gaat bij plastificeren draaiend terug en duwt daarna de smelt naar voren.
+  const slag = 26*(s.index===0?1-s.voortgang:s.index===1?s.voortgang:1);
+  // De smelt vult eerst het aanspuitkanaal en stroomt dan als front door de holte.
+  const kanaal=55*8, holte=38*64, volume=Math.min(1,s.vulling)*(kanaal+holte);
+  const inKanaal=Math.min(1,volume/kanaal)*55, g=Math.max(0,(volume-kanaal)/holte);
+  const straal=g<=0?0:g<.66?Math.sqrt(2*g*holte/Math.PI):40.3+(g-.66)/.34*12;
+  const deel=s.index>=4?x-485-eject:0, krimp=s.index>=3?1-s.krimp/100*2:1;
+  const vorm=`M${403+deel} 174h55v-28h38v64h-38v-28h-55Z`;
+  return werkvloer()+bed(57,251,527)+motor(60,163,112)+shaft(130,179,85,28)+
+    cilinder(179,177,200,s.index===0?t:0,s.index>0||s.voortgang>.3?'url(#heet)':'#e9c48e',slag,150)+
+    trechter(192,51,t,'#c38b4e')+pad('M378 160l26 11v12l-26 11Z',staal)+pad('M373 174h31v8h-31Z',s.index>0?vloeibaar:'#e9c48e','none',0)+
     r(401,111,83,130,snede)+r(x,111,49,130,snede)+r(x+50,103,23,147,matrijs)+
     lijn('M405 126h54q14 0 14 13v13 M405 228h54q14 0 14-13v-13','#176b9b',7)+
     lijn(`M${x+51} 128h-26q-14 0-14 17v12 m40 68h-26q-14 0-14-17v-12`,'#176b9b',6)+
     pad('M403 174h55v-28h27v64h-27v-28h-55Z','#f0f7fb')+
     r(x,146,11,64,'#eff5f9',0)+
-    (vul>0?pad(`M${s.index===5?483+eject:460} ${178-31*vul} h${s.index===5?23:24} v${62*vul} h-${s.index===5?23:24}Z`,vloeibaar):'')+
-    (s.lucht&&vul>.55?c(s.index===5?490+eject:479,158,4,'#fff0d4'):'')+
-    shaft(x-4-eject,158,47+eject,6)+shaft(x-4-eject,198,47+eject,6)+
-    (s.index===0?stroom(v,'M242 121v46h96',t,warm):s.index===1?stroom(v,'M313 178H477',t,warm):'')+
+    (volume>0?`<defs><clipPath id="spuitvorm"><path d="${vorm}"/></clipPath></defs><g clip-path="url(#spuitvorm)"><g transform="translate(${458+deel} 178) scale(${krimp}) translate(${-458-deel} -178)">
+      <rect x="${403+deel}" y="174" width="${inKanaal}" height="8" fill="${vloeibaar}"/><circle cx="${458+deel}" cy="178" r="${straal}" fill="${vloeibaar}"/></g></g>${s.index>=4?lijn(vorm,'#8f4a26',1.5):''}`:'')+
+    (s.lucht&&s.vulling>.55?c(489+deel,152,4,'#fff0d4'):'')+
+    shaft(x+11-eject,158,40+eject,6)+shaft(x+11-eject,198,40+eject,6)+
+    (s.index===0?stroom(v,'M242 121v46h96',t,warm):s.index===1?stroom(v,'M313 178H470',t,warm):'')+
     metLabels([['Granulaat en trechter',106,38,235,78],['Verwarmde cilinder',69,116,197,143],
       ['Transportschroef',207,224,269,179],['Spuitmond',343,112,391,175],['Matrijs',456,76,462,115],
-      ['Koelkanalen',583,101,x+22,130,'end'],['Uitwerppennen',575,227,x-eject,198,'end']])+
+      ['Koelkanalen',583,101,x+22,130,'end'],['Uitwerppennen',575,227,x+30,198,'end']])+
     text(cyclus[s.index],320,337);
 }
 
@@ -65,21 +73,27 @@ export function gieten(p,s,t,v) {
     return chart('Koeltijd (s)','Temperatuur (°C)',[{name:'Gietstuk',color:warm,points}],[s.koel,s.temperatuur]);
   }
   const was=p.methode==='Verlorenwasgieten', druk=p.methode==='Drukgieten';
-  const hoogte=118*s.vulling, kleur=s.vast>.75?'#a5664e':vloeibaar;
+  const kleur=s.vast>.75?'#a5664e':vloeibaar, opkomer=p.voeding==='Aanwezig';
+  // Holte, gietkanaal en opkomer zijn één ruimte: het metaal staat overal even hoog.
+  const top=druk?157:115, bodem=233, niveau=bodem-(bodem-(opkomer?115:top))*s.vulling;
+  const plunjer=112+138*s.vulling;
+  const holte=(druk?'M263 157H408V233H263Z':'M313 99h37l-9 24v28l58 6h9v76H263v-77l61-6v-27Z')+(opkomer?'M380 160V112H400V160Z':'');
   return werkvloer()+bed(101,265,441)+
-    r(190,123,292,131,druk?snede:was?'#bc9278':'#d7b68b',7)+
+    r(190,opkomer?107:123,292,opkomer?147:131,druk?snede:was?'#bc9278':'#d7b68b',7)+
     repeat(10,i=>bolt(201+(i%5)*67,137+100*Math.floor(i/5),4))+
-    pad('M313 99h37l-9 24v28l58 6v76H263v-77l61-6v-27Z','#eff5f9')+
-    `<defs><clipPath id="giet-holte"><path d="M313 99h37l-9 24v28l58 6v76H263v-77l61-6v-27Z"/></clipPath></defs>
-    <g clip-path="url(#giet-holte)">${r(252,233-hoogte,159,hoogte,kleur,0)}${s.vulling<1?lijn('M331 109V222',vloeibaar,7):''}</g>`+
-    (s.lucht?c(388,174,6,'#ffe7b0'): '')+
+    (druk?r(88,178,176,34,matrijs)+r(100,185,165,20,'#eff5f9',0):'')+
+    pad(holte,'#eff5f9')+
+    `<defs><clipPath id="giet-holte"><path d="${holte}"/></clipPath></defs>
+    <g clip-path="url(#giet-holte)"><rect x="252" y="${niveau}" width="170" height="${bodem-niveau}" fill="${kleur}"/>${!druk&&s.vulling<1?lijn('M331 104V228',vloeibaar,7):''}</g>`+
+    // Drukgieten: de plunjer duwt het metaal door de schotkamer rechtstreeks de holte in.
+    (druk?pad(`M${plunjer} 186H264V204H${plunjer}Z`,kleur,'none',0)+shaft(60,195,plunjer-60,8)+r(plunjer-12,185,12,20,staal,2):'')+
+    (opkomer&&s.vast>0?r(381,113,18,s.vast*12,'#eff5f9',0):'')+
+    (s.lucht?c(392,174,6,'#ffe7b0'): '')+
     (s.krimp>1.5?pad(`M306 158h${s.krimp*9}l-10 13-15-5Z`,'#eff5f9'):'')+
-    (druk?shaft(83,111,245*(.55+s.vulling*.45),18)+r(88,80,54,60,matrijs):
-      pad('M265 53l40 12-10 35-44-13Z',matrijs)+lijn('M295 86l32 17',vloeibaar,7))+
-    (s.vulling<1?stroom(v,'M331 127v70',t,warm):'')+
-    (p.voeding==='Aanwezig'?r(403,94,26,54,kleur):'')+
-    metLabels([[druk?'Inspuitplunjer':'Gietlepel',91,49,285,73],['Gietkanaal',398,62,331,113],
-      ['Gietvorm',111,203,220,192],['Gietstuk',548,211,387,203],...(p.voeding==='Aanwezig'?[['Opkomer',522,115,421,109]]:[])]);
+    (druk?'':pad('M265 53l40 12-10 35-44-13Z',matrijs)+(s.vulling<1?lijn('M295 86Q326 88 331 104',vloeibaar,7):''))+
+    (s.vulling<1?stroom(v,druk?`M${plunjer+4} 195H330`:'M331 127v70',t,warm):'')+
+    metLabels([druk?['Inspuitplunjer',91,133,plunjer-6,190]:['Gietlepel',91,49,285,73],druk?['Schotkamer',98,248,180,208]:['Gietkanaal',398,62,331,113],
+      ['Gietvorm',druk?205:111,druk?92:203,220,druk?140:192],['Gietstuk',548,211,387,203],...(opkomer?[['Opkomer',522,115,391,118]]:[])]);
 }
 
 function pers(slag) {
@@ -116,27 +130,52 @@ export function walsen(p,s,t,v) {
 }
 
 export function plaat(p,s,t,v) {
-  const y=190, slag=55*s.belasting;
-  const hoek=s.hoek*Math.PI/180;
-  const omhoog=72*Math.sin(hoek/2);
+  const y=190, dik=Math.max(4,p.dikte*2), half=dik/2;
   const boven=v.overlay==='Bovenaanzicht';
   if(boven) return werkvloer()+r(129,91,380,176,snede)+r(159,112,320,134,stuk,2)+
     (p.methode==='Ponsen'&&s.gereed?c(318,181,27,'#dae7ee'):
       p.methode==='Dieptrekken'?c(318,181,34+s.belasting*16,matrijs):lijn('M318 112V246','#b4f7f2',3))+
     metLabels([['Bewerkingszone',391,80,318,175],['Plaat',539,266,465,233,'end']]);
-  let vorm;
-  switch(p.methode){
-    case 'Dieptrekken': vorm=`M170 192H248q16 0 21 ${27*s.belasting}l14 ${21*s.belasting}h74l14 -${21*s.belasting}q5 -${27*s.belasting} 21 -${27*s.belasting}h78`;break;
-    case 'Ponsen': vorm=s.gereed?'M170 192H301 M339 192H469':'M170 192H469';break;
-    case 'Knippen': vorm=s.gereed?'M170 192H318 M322 204H469':'M170 192H469';break;
-    default: vorm=`M170 ${y-omhoog}L306 ${y+omhoog-7}Q320 ${y+omhoog+8} 334 ${y+omhoog-7}L469 ${y-omhoog}`;
+  // De vorm van de plaat volgt uit de stand van de stempel. Elke bewerking heeft een eigen stempel en matrijs.
+  const terug=s.gereed&&s.belasting<1?1-s.belasting:0;
+  const blok=(x1,x2)=>r(x1,y+half,x2-x1,270-y-half,snede,2);
+  const houder=(x1,x2)=>r(x1,y-half-14,x2-x1,14,matrijs,2);
+  const band=(d,extra='')=>`<path d="${d}" fill="none" stroke="#22354a" stroke-width="${dik+2.5}" stroke-linejoin="round"${extra}/><path d="${d}" fill="none" stroke="${materiaal}" stroke-width="${dik}" stroke-linejoin="round"${extra}/>`;
+  let onder, plaatstuk, punt, stempel, scheur='', plek=[192,y];
+  if(p.methode==='Dieptrekken') {
+    const diepte=s.gereed?58:58*s.belasting, w=36, gat=w+dik+2, rand=150-diepte*.75;
+    onder=blok(172,320-gat)+blok(320+gat,468)+houder(172,320-gat+4)+houder(320+gat-4,468);
+    const muur=w+half+1;
+    plaatstuk=band(diepte<2?`M${320-rand} ${y}H${320+rand}`:`M${320-rand} ${y}H${320-muur-6}Q${320-muur} ${y} ${320-muur} ${y+Math.min(6,diepte/2)}V${y+diepte-Math.min(6,diepte/2)}Q${320-muur} ${y+diepte} ${320-muur+6} ${y+diepte}H${320+muur-6}Q${320+muur} ${y+diepte} ${320+muur} ${y+diepte-Math.min(6,diepte/2)}V${y+Math.min(6,diepte/2)}Q${320+muur} ${y} ${320+muur+6} ${y}H${320+rand}`);
+    punt=y-half+diepte-terug*92; plek=[320-rand+6,y];
+    stempel=top=>`M${320-w} ${top}H${320+w}V${punt-5}q0 5 -5 5H${320-w+5}q-5 0 -5 -5Z`;
+  } else if(p.methode==='Ponsen') {
+    onder=blok(172,299)+blok(341,468)+houder(190,296)+houder(344,450);
+    punt=y-half-58+(s.gereed?1:s.belasting)*(58+dik+6)-terug*(58+dik+6);
+    const los=Math.min(270-half-1,y+dik+6+(s.tijd-3)*46);
+    plaatstuk=s.gereed?band(`M170 ${y}H300`)+band(`M340 ${y}H470`)+band(`M302 ${los}H338`):band(`M170 ${y}H470`);
+    stempel=top=>`M302 ${top}H338V${punt}H302Z`;
+  } else if(p.methode==='Knippen') {
+    onder=blok(172,320)+houder(190,312);
+    punt=y-half-52+(s.gereed?1:s.belasting)*(52+dik+6)-terug*(52+dik+6);
+    const zak=s.gereed?Math.min(40,(s.tijd-3)*30):0;
+    plaatstuk=s.gereed?band(`M170 ${y}H319`)+band(`M322 ${y+dik+6+zak}L468 ${y+dik+18+zak*1.3}`):band(`M170 ${y}H470`);
+    stempel=top=>`M322 ${top}H366V${punt-6}L322 ${punt}Z`;
+  } else {
+    const W=32, a=s.hoek*Math.PI/360, zak=W*Math.tan(a), arm=148;
+    const diep=Math.min(78,W*Math.tan(Math.min(68,p.hoek/2+3)*Math.PI/180));
+    onder=pad(`M212 ${y+half}H${320-W}L320 ${y+half+diep}L${320+W} ${y+half}H428V272H212Z`,snede);
+    plaatstuk=band(`M${320-arm*Math.cos(a)} ${y+zak-arm*Math.sin(a)}L320 ${y+zak}L${320+arm*Math.cos(a)} ${y+zak-arm*Math.sin(a)}`);
+    // Bij loslaten gaat de stempel omhoog en veert de plaat een stukje terug.
+    punt=y+W*Math.tan(p.hoek*Math.PI/360)*(s.gereed?1:0)+(s.gereed?0:zak)-half-terug*96;
+    const smal=Math.min(16,Math.tan(Math.max(8,86-p.hoek/2)*Math.PI/180)*34);
+    stempel=top=>`M306 ${top}H334V${punt-34}L${320+Math.min(14,smal)} ${punt-34}L${320+2} ${punt}H${320-2}L${320-Math.min(14,smal)} ${punt-34}H306Z`;
+    plek=[320-arm*.8*Math.cos(a),y+zak-arm*.8*Math.sin(a)];
+    if(s.risico&&s.gereed)scheur=lijn(`M313 ${y+zak+half-1}l5 -6 4 5 5 -5`,'#b52f24',3);
   }
-  return werkvloer()+pers(slag)+pad('M172 222H264l56 32 56-32h91v48H172Z',snede)+
-    lijn(vorm,materiaal,Math.max(4,p.dikte*2))+
-    pad(p.methode==='Knippen'?`M303 ${100+slag} h40v32l-40 15Z`:`M285 ${107+slag}h70v30l-35 22-35-22Z`,staal)+
-    (p.methode==='Ponsen'&&s.gereed?r(305,240,30,7,stuk):'')+
-    (s.risico&&s.gereed?lijn(`M312 ${y+omhoog-4}l5 8 4-7 6 6`,'#b52f24',3):'')+
-    metLabels([['Stempel',151,115,305,133+slag],['Plaat',111,199,192,y-omhoog],['Onderste matrijs',521,260,421,239,'end']]);
+  const ram=Math.max(118,Math.min(150,punt-62));
+  return werkvloer()+pers(ram-130)+onder+plaatstuk+pad(stempel(ram),staal)+r(290,ram-6,60,12,staal)+scheur+
+    metLabels([['Stempel',151,115,306,ram+18],['Plaat',111,p.methode==='Plaatbuigen'||p.methode==='Kanten'?245:160,...plek],['Onderste matrijs',521,260,421,239,'end']]);
 }
 
 function printer() {
@@ -165,11 +204,16 @@ export function fdm(p,s,t,v) {
 export function laagproces(p,s,t,v) {
   if(p.proces==='FDM') return fdm({snelheid:50,infill:25},{voort:s.voortgang,staand:false,padfase:s.voortgang*15%1,steun:20},t,v);
   const sla=p.proces==='SLA', h=s.lagen*3, x=205+215*(t%1);
+  // SLA per laag: eerst belichten door de doorzichtige bodem, dan het werkstuk even losheffen.
+  const cyclus=s.voortgang*20%1, belicht=cyclus<.62, deel=Math.min(1,cyclus/.55), hef=belicht?0:9*Math.sin((cyclus-.62)/.38*Math.PI);
+  const onder=246-hef, plat=onder-h-13, laser=261+130*deel;
   return werkvloer()+printer()+
-    (sla?shaft(303,132+(63-h)/2,37,63-h)+r(232,195-h,179,13,staal)+r(261,208-h,130,h,stuk)+
-      r(178,200,288,57,'#bba3cb',6)+r(184,210,276,39,'#d8c6e7',1)+c(317,274,11,'#7460aa')+
-      lijn(`M317 274 L${x} 208`,'#ab45bb',3)+
-      metLabels([['Bouwplatform',93,148,239,195-h],['Vloeibare hars',526,231,431,226,'end'],['Licht hardt hars uit',284,327,317,275,'end']]):
+    (sla?shaft(303,(70+plat)/2,37,plat-70)+r(232,plat,179,13,staal)+(h>0?r(261,onder-h,130,h,stuk,0):'')+
+      (belicht?r(261,246,130*deel,3,'#2f9aa0',0):r(261,246-hef,130,3,'#2f9aa0',0))+
+      `<g opacity=".45"><rect x="184" y="200" width="276" height="49" fill="#c3a6dc"/></g>`+
+      pad('M178 190h6v59h276v-59h6v67H178Z','#bba3cb')+r(196,249,252,8,'#eef6fb',0)+c(317,274,11,'#7460aa')+
+      (belicht?lijn(`M317 274L${laser} 249`,'#ab45bb',3):'')+
+      metLabels([['Bouwplatform',93,148,239,plat+6],['Vloeibare hars',545,196,440,214,'end'],['Nieuwe laag',545,236,Math.min(388,261+130*deel),247,'end'],['Licht door de bodem',340,327,317,275,'end']]):
       r(154,174,324,85,snede)+r(162,186,306,63,'#e7d4a9')+r(249,202,163,Math.min(46,h),stuk)+
       r(211,82,191,30,matrijs)+c(318,108,8,'#c76833')+
       lijn(`M318 108 L${x} 193`,'#b34a2c',3)+rol(173+300*(t%1),179,14,t*220)+

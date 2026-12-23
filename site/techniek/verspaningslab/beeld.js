@@ -130,25 +130,41 @@ export function slijpmachine(p,s,t,v) {
 
 export function snijkant(p,s,t,v) {
   const ax=319, ay=220;
-  const rad=h=>h*Math.PI/180;
+  const rad=h=>h*Math.PI/180, g=rad(p.spaanhoek);
   const flank=[ax+112*Math.sin(rad(p.vrijloop)),ay+112*Math.cos(rad(p.vrijloop))];
-  const vlak=[ax+138*Math.cos(rad(p.spaanhoek)),ay-138*Math.sin(rad(p.spaanhoek))];
-  const krul=s.type==='Continue spaan'?82:36;
-  const speerpunt=ax-14+3*Math.sin(t*7);
-  return werkvloer()+r(72,ay,244,77,stuk,2)+r(72,ay-35,170,35,stuk,0)+
-    pad(`M${ax} ${ay} L${vlak.join(' ')} l29 93 -73 45 L${flank.join(' ')}Z`,staal)+
-    pad(`M${ax} ${ay-8} C${ax+34} ${ay-34} ${ax+krul} ${ay-krul} ${ax+2} ${ay-krul-19} Q${ax-42} ${ay-krul} ${speerpunt} ${ay-krul+10}`,'none',warm,7)+
-    (s.type==='Onderbroken spaan'?spanen(ax,ay-35,t):'')+
-    (s.type==='Opbouwsnijkant mogelijk'?pad(`M${ax-13} ${ay} l17 -13 7 11Z`,'#e28a45'):'')+
+  // Het werkstuk beweegt omlaag tegen de snijkant. Bij een positieve spaanhoek loopt het spaanvlak schuin weg.
+  const u=[Math.cos(g),Math.sin(g)], n=[Math.sin(g),-Math.cos(g)];
+  const vlak=[ax+138*u[0],ay+138*u[1]];
+  // Afschuifvlak van de snijkant naar het vrije oppervlak; de spaandikte volgt uit laagdikte, schuifhoek en spaanhoek.
+  const laag=26, schuif=rad(30+p.spaanhoek/2), sx=ax+laag, sy=ay-laag/Math.tan(schuif);
+  const dik=laag*Math.cos(schuif-g)/Math.sin(schuif), tempo=26*p.snelheid/100, traag=laag/dik;
+  const breekt=s.type==='Onderbroken spaan', lang=108;
+  const op=(langs,hoog)=>[ax+langs*u[0]+hoog*n[0],ay+langs*u[1]+hoog*n[1]].map(w=>w.toFixed(1)).join(' ');
+  const begin=(sx-ax)*u[0]+(sy-ay)*u[1];
+  // Een lamel is een plakje spaan, evenwijdig aan het afschuifvlak.
+  const lamel=(a,b)=>`M${op(a,0)}L${op(b,0)}L${op(b+begin,dik)}L${op(a+begin,dik)}Z`;
+  const stap=18, schuiven=(t*tempo*traag)%stap, merk=stap/traag, zakt=(t*tempo)%merk;
+  const spaandeel=breekt?
+    repeat(4,i=>{const a=i*30+(t*tempo*traag)%30-30, hap=Math.max(0,a);return a+22<=0?'':`<g transform="translate(0 ${-Math.max(0,a-40)*.25}) rotate(${Math.max(0,a-40)*.35} ${op(a,0)})">${pad(lamel(hap,a+22),warm)}</g>`;}):
+    pad(lamel(0,lang),'#d98a62')+repeat(6,i=>{const a=i*stap+schuiven;return a>lang?'':lijn(`M${op(a,0)}L${op(a+begin,dik)}`,warm,1.6);})+
+    pad(`M${op(lang,0)}Q${op(lang+34,2)} ${op(lang+36,dik*.6+22)}L${op(lang+begin*.4+6,dik+16)}Q${op(lang+begin+4,dik+6)} ${op(lang+begin,dik)}Z`,'#d98a62');
+  return werkvloer()+
+    pad(`M${ax} ${ay} L${vlak.join(' ')} L${vlak[0]+18} ${ay+130} L${flank.join(' ')}Z`,staal)+
+    r(126,52,ax-126,268,stuk,2)+pad(`M${ax} 52H${sx}V${sy}L${ax} ${ay}Z`,'#8fd0cd')+
+    lijn(`M${ax} 52V${ay}`,'#d4f5ef',1.2)+
+    repeat(Math.ceil(170/merk)+1,i=>{const y=52+i*merk+zakt-merk, eind=Math.min(sx,sx);return y<54||y>sy?'':lijn(`M${ax} ${y}H${eind}`,'#2f7f86',1.4);})+
+    repeat(11,i=>{const y=60+i*26+(t*tempo)%26;return y>316?'':lijn(`M134 ${y}h22`,'#d4f5ef',1.4);})+
+    spaandeel+lijn(`M${ax} ${ay}L${sx} ${sy}`,'#b3261e',2.6)+
+    (s.type==='Opbouwsnijkant mogelijk'?pad(`M${ax-7} ${ay+2}L${op(4,13)}L${op(26,0)}Z`,'#e28a45'):'')+
     lijn(`M${ax} ${ay} l${s.slijtage*8} ${s.slijtage*28}`,'#95470e',3)+
     lijn(`M${ax} 331V${ay}H489`,'#416478',1)+
-    lijn(`M${ax+58} ${ay} A58 58 0 0 ${p.spaanhoek>=0?0:1} ${ax+58*Math.cos(rad(p.spaanhoek))} ${ay-58*Math.sin(rad(p.spaanhoek))}`,warm,2)+
+    lijn(`M${ax+126} ${ay} A126 126 0 0 ${p.spaanhoek>=0?1:0} ${ax+126*u[0]} ${ay+126*u[1]}`,warm,2)+
     lijn(`M${ax} ${ay+74} A74 74 0 0 0 ${ax+74*Math.sin(rad(p.vrijloop))} ${ay+74*Math.cos(rad(p.vrijloop))}`,warm,2)+
-    lijn(`M${ax+47*Math.cos(rad(p.spaanhoek))} ${ay-47*Math.sin(rad(p.spaanhoek))} A47 47 0 0 1 ${ax+47*Math.sin(rad(p.vrijloop))} ${ay+47*Math.cos(rad(p.vrijloop))}`,materiaal,2)+
-    text('γ',ax+66,ay-17)+text('α',ax+14,ay+86)+text('β',ax+45,ay+42)+
-    stroom(v,'M95 261H210',t)+
-    metLabels([['Snijkant',227,132,ax,ay],['Spaan',405,106,ax+25,ay-krul],['Spaanvlak',514,186,...vlak,'end'],
-      ['Vrijloopvlak',487,316,...flank,'end']]);
+    lijn(`M${ax+40*u[0]} ${ay+40*u[1]} A40 40 0 0 1 ${ax+40*Math.sin(rad(p.vrijloop))} ${ay+40*Math.cos(rad(p.vrijloop))}`,materiaal,2)+
+    text('γ',ax+142,ay+142*Math.tan(g/2)+5)+text('α',ax+14,ay+92)+text('β',ax+46,ay+50)+
+    stroom(v,'M222 96V176',t)+
+    metLabels([['Werkstuk',52,84,150,120],['Snijkant',213,212,ax,ay],['Afschuifvlak',214,72,(ax+sx)/2,(ay+sy)/2],['Spaan',470,96,ax+58*u[0]+dik*.6*n[0],ay+58*u[1]+dik*.6*n[1]],
+      ['Spaanvlak',566,206,vlak[0]-4,vlak[1]-1,'end'],['Vrijloopvlak',487,346,...flank,'end']]);
 }
 
 export function rekengrafiek(p,s) {

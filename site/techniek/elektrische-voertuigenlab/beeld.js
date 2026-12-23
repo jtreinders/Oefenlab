@@ -167,8 +167,7 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     stroompad(c,[[180,255],[215,255],[215,215],[245,215]],f.fuelKW,regeling,klok);
     if(type==='serie') stroompad(c,[[374,257],[385,286],[530,286],[530,315]],f.genKW,elektrisch,klok);
     else {
-      stroompad(c,[[306,257],[306,272],[751,272],[751,303]],f.directKW,mechanisch,klok);
-      stroompad(c,[[348,256],[348,292],[540,292],[540,318]], f.genKW,elektrisch,klok);
+      stroompad(c,[[306,257],[306,272],[751,272],[751,303]],f.directKW+f.genKW,mechanisch,klok);
     }
     label(c,'Brandstofmotor',304,102,304,193);
   }
@@ -200,6 +199,12 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
   stroompad(c,[[522,330],[545,330],[545,315],[563,315]],f.accuKW,elektrisch,klok);
   for(let i=0;i<3;i++) stroompad(c,[[624,301+i*7],[635,301+i*7]],f.inverterKW,elektrisch,klok+i*0.12);
   stroompad(c,[[701,305],[730,305]],f.asKW,mechanisch,klok);
+  // Parallel: de brandstofmotor drijft via de reductie de elektromotor aan; die werkt dan als generator en laadt de accu.
+  if (type && type !== 'serie' && f.genKW > 0.02) {
+    stroompad(c,[[730,305],[701,305]],f.genKW,mechanisch,klok);
+    stroompad(c,[[638,308],[622,308]],f.genKW,elektrisch,klok);
+    tekst(c,'Elektromotor werkt als generator',52,104,20,700,elektrisch);
+  }
   stroompad(c,[[754,328],[754,351],[721,351]],f.asKW + f.directKW,mechanisch,klok);
   stroompad(c,[[614,322],[635,337],[635,386],[558,386]],f.hulpKW,elektrisch,klok);
   tekst(c,'Hulpverbruik',561,405,21,700,inkt,'right');

@@ -194,7 +194,7 @@ function hoistDrawing(c, r, motion, show) {
 function gear(x, y, r, angle, teeth, cls = 'steel') {
   const points = Array.from({ length: teeth * 4 }, (_, i) => {
     const a = i * Math.PI * 2 / (teeth * 4);
-    const radius = i % 4 === 1 || i % 4 === 2 ? r : r - 5;
+    const radius = i % 4 === 1 || i % 4 === 2 ? r : r - Math.min(5, r * 0.3);
     return `${Math.cos(a) * radius},${Math.sin(a) * radius}`;
   }).join(' ');
   return `<g transform="translate(${x} ${y}) rotate(${angle})">
@@ -210,6 +210,10 @@ function winchDrawing(c, r, motion, show) {
   const x = ax + drum;
   const y = 321 - 53 * motion.height;
   const forces = forceScale([r.weight], 44, 'N');
+  // Twee gelijke trappen, elk van klein naar groot tandwiel. Hartafstand 50; de draaisnelheid volgt uit het aantal tanden.
+  const step = Math.sqrt(c.ratio), small = 50 / (1 + step), big = 50 - small;
+  const z1 = 8, z2 = Math.round(z1 * step), first = -135 / z1, last = 180 - 315 / z2;
+  const middle = -degrees * z2 / z1, input = -middle * z2 / z1;
   return `${ground(372)}
     ${rect(68, 242, 514, 28, 'steel', 3)}
     ${rect(105, 268, 22, 104, 'steel')}${rect(482, 268, 22, 104, 'steel')}
@@ -218,9 +222,10 @@ function winchDrawing(c, r, motion, show) {
     ${rect(121, 127, 62, 18, 'steel', 3)}
     ${rect(208, 177, 251, 13, 'shaft', 3)}
     ${rect(245, 112, 190, 130, 'block', 9)}
-    ${gear(282, 181, 24, degrees * c.ratio, 10, 'paint')}
-    ${gear(347, 181, 45, -degrees * 2, 20)}
-    ${gear(409, 181, 23, degrees, 10, 'paint')}
+    ${gear(392, 181, big + 2, degrees + last, z2)}
+    ${gear(342, 181, small + 2, middle + first, z1, 'paint')}
+    <g opacity=".72">${gear(342, 181, big + 2, middle + last, z2)}</g>
+    ${gear(292, 181, small + 2, input + first, z1, 'paint')}
     ${rect(464, 150, 43, 61, 'steel')}
     ${wheel(ax, 181, drum + 7, degrees, 'paint')}
     ${Array.from({ length: c.layer }, (_, i) => circle(ax, 181, 37 + i * 5, 'winding')).join('')}
@@ -231,7 +236,7 @@ function winchDrawing(c, r, motion, show) {
     ${text(512, 92, 'Kabeltrommel', 'label', 'middle')}
     ${show ? forces.arrow(x, y + 36, 1, r.weight) + forces.legend() : ''}
     ${show ? arrow(ax, 181, x - 2, 181, 'motion-arrow') : ''}
-    ${show ? text(338, 264, `${c.ratio} ∶ 1`, 'dimension', 'middle') : ''}
+    ${show ? text(338, 264, `${c.ratio} ∶ 1 in twee trappen`, 'dimension', 'middle') : ''}
   `;
 }
 

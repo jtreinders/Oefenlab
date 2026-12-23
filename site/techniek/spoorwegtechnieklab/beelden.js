@@ -108,9 +108,15 @@ function power(d,p,s,outside){
   d.part(0,()=>{
     d.stroke([[85,263],[85,202],[115,176],[167,176],[190,204],[190,263]],ink,3,true,metal);
     if(!outside){
-      for(const cx of [112,152])for(let i=0;i<5;i++)d.disk(cx,206+i*8,9,null,electric,2);
-      d.stroke([[109,211],[109,162],[187,162],[187,113]],electric,3);
-      d.stroke([[152,241],[152,281]],dark,3);
+      // Hoogspanningsnet links, daarna de transformator met twee gescheiden spoelen; bij 1,5 kV volgt een gelijkrichter.
+      for(const cx of [108,128])for(let i=0;i<5;i++)d.disk(cx,206+i*8,8,null,electric,2);
+      d.stroke([[118,197],[118,247]],dark,3);
+      d.stroke([[38,202],[108,198]],electric,2.4);d.stroke([[38,242],[108,246]],electric,2.4);
+      if(!p.system){
+        d.box(146,204,34,36,paper,electric);
+        d.stroke([[154,214],[154,230],[168,222]],electric,2,true,'#dec5ee');d.stroke([[169,213],[169,231]],electric,2.4);
+      }
+      if(a.current>1)d.flow([[38,202],[108,198]],s.flow,electric,2.4);
     }
     d.label(109,186,32,144,'Onderstation');
   });
@@ -131,7 +137,21 @@ function power(d,p,s,outside){
       d.box(tx+41,188,23,20,'#dfedf5');
       pantograph(d,tx+35,155);
       d.wheel(tx+20,268,12,0,true);d.wheel(tx+56,268,12,0,true);
-      if(a.current>1&&!outside)d.flow([[187,y],[tx+38,y],[tx+38,239],[tx+38,281],[151,281],[151,245]],s.flow,electric,2.4);
+      if(a.current>1&&!outside)d.flow([[187,y],[tx+38,y],[tx+38,239],[tx+38,281],[163,281]],s.flow,electric,2.4);
+    }
+    if(!outside){
+      // Beide uitgangen horen bij dezelfde kant van de transformator: via bovenleiding, trein en rail is de kring gesloten.
+      const uit=p.system?[[163,281],[163,246],[128,246],[128,198],[163,198],[163,162],[187,162],[187,y]]
+        :[[163,281],[163,240]];
+      d.stroke(uit,electric,2.4);
+      if(!p.system){
+        d.stroke([[128,198],[138,198],[138,212],[146,212]],electric,2);d.stroke([[128,246],[138,246],[138,232],[146,232]],electric,2);
+        d.stroke([[163,204],[163,162],[187,162],[187,y]],electric,2.4);
+        if(a.current>1)d.flow([[163,204],[163,162],[187,162],[187,y]],s.flow,electric,2.4);
+      }
+      if(a.current>1)d.flow(uit,s.flow,electric,2.4);
+      d.text(168,196,p.system?'':'+',electric,14);d.text(168,256,p.system?'':'−',electric,14);
+      d.text(14,192,'Net',dark,13);
     }
   });
   d.text(208,334,p.system?'25 kV wisselspanning':'1,5 kV gelijkspanning',ink,15);

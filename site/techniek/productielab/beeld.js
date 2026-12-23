@@ -53,16 +53,21 @@ export function robot(p,s,t,v) {
   const links=172+p.positie, rechts=467-p.positie;
   const start=s.doel===1?links:rechts, eind=s.doel===1?rechts:links;
   const x=start+(eind-start)*s.deel, y=227-s.hoogte*79;
-  const elleboog=[309+(x-320)*.31,92-s.hoogte*19];
+  // Twee vaste armdelen van gelijke lengte. De schouder zit op de hoogte van de geheven pols, zo klapt de arm soepel over.
+  const schouder=[320,112], pols=[x,y-36], ARM=88;
+  const dx=pols[0]-schouder[0], dy=pols[1]-schouder[1], d=Math.hypot(dx,dy);
+  const op=Math.sqrt(ARM*ARM-d*d/4), ux=d<.01?0:Math.abs(dx)<.01&&dy>0?0:(dx>=0?dy:-dy)/d, uy=d<.01?-1:-Math.abs(dx)/d;
+  const elleboog=[schouder[0]+dx/2+op*ux,schouder[1]+dy/2+op*uy];
   const grijper=p.grijper==='Vacuüm'?'M-12 0h24l-4 9H-8Z':`M-12 -4h24v16h-5V1H-7v11h-5Z`;
   return werkvloer()+riem(80,244,198,0)+riem(369,244,195,0)+bed(275,261,87)+
-    rol(320,249,36,0)+lijn(`M320 235L${elleboog.join(' ')}L${x} ${y-36}`,'#3b556a',26)+
-    lijn(`M320 232L${elleboog.join(' ')}L${x} ${y-36}`,'#b0c5d2',16)+
-    rol(...elleboog,17,0)+rol(x,y-34,12,0)+r(x-7,y-32,14,30,staal)+
+    r(300,236,40,16,frame)+r(309,112,22,128,matrijs)+
+    lijn(`M${schouder.join(' ')}L${elleboog.join(' ')}L${pols.join(' ')}`,'#3b556a',24)+
+    lijn(`M${schouder.join(' ')}L${elleboog.join(' ')}L${pols.join(' ')}`,'#b0c5d2',15)+
+    rol(...schouder,17,0)+rol(...elleboog,14,0)+rol(x,y-34,12,0)+r(x-7,y-32,14,30,staal)+
     `<g transform="translate(${x} ${y})">${pad(grijper,'url(#koper)')}</g>`+
     (s.vast?doos(x-12,y+25,'#347aa6'):s.neergelegd?doos(eind-12,244,'#347aa6'):doos(start-12,244,'#347aa6'))+
-    stroom(v,`M${start} 55H${eind}`,t)+
-    metLabels([['Draaitafel',243,310,320,251],['Arm',104,127,...elleboog],['Grijper',567,185,x,y,'end'],['Afzetpositie',eind,301,eind,243,'middle']]);
+    stroom(v,`M${start} 292H${eind}`,t)+
+    metLabels([['Kolom',243,325,320,244],['Vast armdeel',84,67,(schouder[0]+elleboog[0])/2,(schouder[1]+elleboog[1])/2],['Grijper',567,185,x,y,'end'],['Afzetpositie',eind,301,eind,243,'middle']]);
 }
 
 const symbolen={'Productbron':'Bron','Productuitvoer':'Uitvoer','Transportband':'Band','Buffer':'Buffer','Sorteerder':'Sorteren','Bewerkingsstation':'Bewerken',
