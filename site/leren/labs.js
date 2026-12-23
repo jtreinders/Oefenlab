@@ -467,6 +467,18 @@ window.LEREN_LABS = [
 
   { id: 'van-berg-tot-zandkorrel', titel: 'Van berg tot zandkorrel', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/van-berg-tot-zandkorrel/index.html', oefen: 'tab',
     banken: [{ bank: 'van-berg-tot-zandkorrel', ld: ['verwering', 'afbraak', 'reis', 'landschap', 'gesteente', 'gebergte'] }] },
+  { id: 'kaarten-lezen', titel: 'Kaarten lezen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/kaarten-lezen/index.html', oefen: 'tab',
+    banken: [{ bank: 'kaarten-lezen', ld: ['hoogte', 'doorsnede', 'schaal', 'kiezen'] }] },
+  { id: 'hoe-nederland-ontstond', titel: 'Hoe Nederland ontstond', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/hoe-nederland-ontstond/index.html', oefen: 'tab',
+    banken: [{ bank: 'hoe-nederland-ontstond', ld: ['krachten', 'grond', 'tijd', 'mens'] }] },
+  { id: 'hoogwater', titel: 'Hoogwater', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/hoogwater/index.html', oefen: 'tab',
+    banken: [{ bank: 'hoogwater', ld: ['afvoer', 'gevolgen', 'maatregelen', 'kust'] }] },
+  { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',
+    banken: [{ bank: 'zeestromen', ld: ['soorten', 'klimaat', 'diepte'] }] },
+  { id: 'voetafdruk', titel: 'Voetafdruk en verborgen water', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/voetafdruk/index.html', oefen: 'tab',
+    banken: [{ bank: 'voetafdruk', ld: ['begrippen', 'vergelijken', 'water', 'kiezen'] }] },
+  { id: 'energietransitie', titel: 'Energietransitie', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/energietransitie/index.html', oefen: 'tab',
+    banken: [{ bank: 'energietransitie', ld: ['bronnen', 'cijfers', 'afwegen', 'ruimte'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
     banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },
