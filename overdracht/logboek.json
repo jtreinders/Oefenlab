@@ -11563,5 +11563,27 @@
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
     ]
+  },
+  {
+    "id": "warm-huis",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Het warme huis",
+    "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warm-huis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2103
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warm-huis/index.html",
+      "natuurkunde/warm-huis/spel.js",
+      "natuurkunde/warm-huis/model.js",
+      "natuurkunde/warm-huis/stijl.css"
+    ]
   }
 ]
