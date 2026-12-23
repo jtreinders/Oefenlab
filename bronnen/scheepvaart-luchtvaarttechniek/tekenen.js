@@ -23,6 +23,28 @@ export const frame = (type='air',waterline=228) => {
   <path d="M0 0H640V360H0Z" fill="url(#grid)"/>`;
 };
 export const arrow = (x1,y1,x2,y2,color='#9a3412',width=3) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${color}" stroke-width="${width}" fill="none" marker-end="url(#arrow)"/>`;
+// Krachtenschaal zoals in Druk: alle krachtpijlen in een beeld delen één schaal, met een vast lijntje van 1, 2 of 5 × 10^n.
+// Bij Oefenen staan de pijlen niet op schaal: de lengte mag het antwoord niet verraden.
+let open=true;
+export const toonSchaal = aan => {open=aan;};
+export function krachtenschaal(krachten,ruimte,eenheid='kN') {
+  const max=Math.max(...krachten.map(Math.abs)), LIJN=ruimte/2;
+  const ruw=max*LIJN/ruimte, m=10**Math.floor(Math.log10(ruw||1));
+  const per=[1,2,5,10].map(k=>Number((k*m).toPrecision(3))).find(v=>v>=ruw*(1-1e-9));
+  const lengte=v=>!v?0:open?Math.abs(v)/per*LIJN:ruimte*.6;
+  return {per,LIJN,lengte,
+    // pijl vanuit het aangrijpingspunt, hoek in radialen (0 = rechts, π/2 = omlaag)
+    pijl:(x,y,hoek,v,color,width=3)=>{
+      const L=lengte(v);
+      return L<1?'':arrow(x,y,x+Math.cos(hoek)*L,y+Math.sin(hoek)*L,color,Math.min(width,L/8));
+    },
+    // het lijntje, rechts uitgelijnd op x; factor voor een verkleinde tekening
+    lijntje:(x,y,factor=1)=>{
+      if(!max)return '';
+      const tekst=open?`${per.toLocaleString('nl-NL')} ${eenheid}`:'Krachtpijlen niet op schaal', b=tekst.length*8.4, l=open?LIJN*factor:0, x0=x-b-l-8;
+      return `<g class="krachtenschaal"><rect x="${x0-8}" y="${y-14}" width="${x-x0+16}" height="28" rx="5" fill="#fff" opacity=".9"/>${open?`<path d="M${x0} ${y-6}V${y+6}M${x0} ${y}H${x0+l}M${x0+l} ${y-6}V${y+6}" stroke="#25364a" stroke-width="3" fill="none"/>`:''}${label(x,y+5,tekst,'end')}</g>`;
+    }};
+}
 export const stream = (path,t,color='#29799b',width=1.6) => `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" opacity=".72"/><path d="${path}" fill="none" stroke="${color}" stroke-width="${width+1.4}" stroke-linecap="round" stroke-dasharray="2 19" stroke-dashoffset="${-(t*32)%21}"/>`;
 export const group = (transform,content) => `<g transform="${transform}">${content}</g>`;
 export const hullFasteners = (x,y,n,space) => repeat(n,i=>`<circle cx="${x+i*space}" cy="${y}" r="2" fill="#d0dbe0" stroke="#344b5d" stroke-width=".6"/>`);
