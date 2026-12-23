@@ -2812,6 +2812,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/weerlab/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Zeestromen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk hoe warm de zee echt is en ontdek wat zeestromen met het klimaat doen.", zoektekst: "Volg de Golfstroom en andere warme en koude zeestromen op echte temperatuurkaarten van NASA. Vergelijk kustplaatsen op dezelfde breedte, zoals Trondheim en Iqaluit, en onderzoek waarom koud, zout water zinkt.",
+    plaatje: "img/zeestromen.jpg",
+    bestand: "aardrijkskunde/zeestromen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "bevolking",
     titel: "Bevolking",
     schooltype: "beide", bouw: "beide",
