@@ -537,6 +537,6 @@ function renderResultaat(){
 setupLabPointers();setupRopePointer();
 pickTopic(0);
 {const m=/^#niveau([1-7])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
-window.Hefbomen={model,select:pickTopic,mode:setMode,start:startRonde,vrijOefenen,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
+window.Hefbomen={model,krachtSchaal,select:pickTopic,mode:setMode,start:startRonde,vrijOefenen,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
 OefenlabAnimatie.restart=()=>{$('resetMotion').click();if(mode==='explain')$('restartExplain').click();};
 })();

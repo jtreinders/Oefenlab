@@ -14,8 +14,8 @@ if(app){
     const title=document.title.split(/ [·|–] /)[0].trim();
     const descriptions={
       druk:'Bekijk de contactvlakken van boven en van opzij. Beide contactvlakken volgen dezelfde oppervlakteschaal. Bij een punt is het contactvlak rond. De pijlen zijn op schaal, behalve bij Oefenen: het lijntje links van elke pijl geeft aan hoeveel newton die lengte voorstelt. De indrukking blijft schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
-      hefbomen:'Ruimtelijk aanzicht van de actuele hefboom of katrolopstelling. Krachten en werklijnen blijven in hetzelfde vlak. Gebruik de bediening van de proef om de opstelling te veranderen.',
-      kracht:'Bekijk de romp en het ondergedompelde deel van de boot, of het blok op de helling. Krachtpijlen volgen jouw tekening. Teken en meet in 2D. Het water is transparant; golfjes zijn schematisch.',
+      hefbomen:'Ruimtelijk aanzicht van de actuele hefboom of katrolopstelling. Krachten en werklijnen blijven in hetzelfde vlak. Het lijntje geeft aan hoeveel newton die lengte voorstelt. Bij een open opgave zijn de pijlen niet op schaal. Gebruik de bediening van de proef om de opstelling te veranderen.',
+      kracht:'Bekijk de romp en het ondergedompelde deel van de boot, of het blok op de helling. Krachtpijlen volgen jouw tekening. Het lijntje is 1 cm uit de tekening. Teken en meet in 2D. Het water is transparant; golfjes zijn schematisch.',
       verkeer:'Het voertuig en de weg volgen de afstand uit dezelfde rit. Wegmarkeringen liggen steeds 10 m uit elkaar. De weergave verandert geen snelheid, reactieafstand of remweg.',
       stoffen:'Bekijk het actuele deeltjesmodel of schema in de ruimte. Bij een deeltjesbak volgen aantallen, soorten en beweging de bestaande proef. De verdeling in de diepte is schematisch; afmetingen zijn niet op ware grootte.',
       massa:'Dezelfde moleculen en formule-eenheden als in de actuele opgave, met dezelfde atoomaantallen. Bij een zout is dit een verhoudingsmodel, geen los molecuul. De massaberekening blijft in het werkblad.',
