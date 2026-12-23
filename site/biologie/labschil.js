@@ -86,7 +86,7 @@ export function startLab(L) {
 
   /* ---------- het beeld ---------- */
   const foto = document.createElement('img'), fbron = document.createElement('p');
-  fbron.className = 'fotobron'; foto.hidden = fbron.hidden = true; $('#stage').append(foto, fbron);
+  fbron.className = 'fotobron'; foto.alt = ''; foto.hidden = fbron.hidden = true; $('#stage').append(foto, fbron);
   function toon(sc, cap) {
     S = { ...sc }; g.t = 0; g.S = S;
     const f = S.type === 'foto' ? L.fotos[S.id] : null;
