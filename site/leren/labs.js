@@ -137,6 +137,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'kringlopen', ld: ['koolstof', 'broeikas', 'stikstof', 'teveel', 'water', 'omslag'] }] },
   { id: 'gaswisseling', titel: 'Gaswisseling en hemoglobine', vak: 'biologie', bestand: '../biologie/ademhaling/ademhaling-vwo.html', oefen: 'tab',
     banken: [{ bank: 'gaswisseling', ld: ['ventilatie', 'volumes', 'fick', 'hemoglobine', 'co2', 'regeling'] }] },
+  { id: 'vertering', titel: 'Vertering, opname en lever', vak: 'biologie', bestand: '../biologie/vertering/index.html', oefen: 'tab',
+    banken: [{ bank: 'vertering', ld: ['voeding', 'kanaal', 'enzym', 'vet', 'opname', 'lever'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

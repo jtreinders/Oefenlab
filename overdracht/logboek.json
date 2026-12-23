@@ -11731,5 +11731,25 @@
       "biologie/gaswisseling/inhoud.js",
       "biologie/gaswisseling/vragen.js"
     ]
+  },
+  {
+    "id": "vertering",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Vertering, opname en lever",
+    "omschrijving": "Kijk van dichtbij hoe enzymen zetmeel, eiwit en vet knippen. Volg glucose en vet door een darmcel en zie wat de lever ermee doet.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/index.html",
+      "biologie/vertering/lab.js",
+      "biologie/vertering/vragen.js",
+      "biologie/vertering/inhoud.js"
+    ]
   }
 ]
