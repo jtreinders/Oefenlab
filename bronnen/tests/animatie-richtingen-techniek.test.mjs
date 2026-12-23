@@ -1,6 +1,7 @@
 // Bewaakt de beelden die bij de audit van 23-12-2026 (#2150, #2151) niet klopten.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const T='../../site/techniek/';
 const {kettingpad}=await import(T+'fietstechnieklab/beelden.js');
 const {ratelstraal}=await import(T+'fietstechnieklab/tekenen.js');
@@ -47,4 +48,44 @@ test('schip: stuwkracht wijst vooruit naar het schip, roerkracht tegengesteld aa
   const r=schipmodel.maneuver(p,schipmodel.maneuverStart(p));
   const [,y1,,y2]=pijl(schip.draw('roeren',p,r,0));
   assert.equal(Math.sign(y2-y1),-Math.sign(r.yaw));
+});
+
+const machines=await import(T+'machines/beeld.js');
+const compressor=await import(T+'pneumatieklab/beeld.js');
+const pneumatiek=await import(T+'pneumatieklab/model.js');
+const regel=await import(T+'regeltechnieklab/model.js');
+const opslag=await import(T+'duurzame-energielab/beeld.js');
+const energie=await import(T+'duurzame-energielab/model.js');
+
+test('compressor: warmtekleur volgt de berekende gastemperatuur', () => {
+  const p={type:'Zuigercompressor',n:950,pressure:6,temp:20};
+  const kleur=fase=>{
+    const r=pneumatiek.compressor(p,fase);
+    assert(compressor.compressorView(p,r,fase,{overlay:'Temperatuur'}).includes(machines.warmtekleur(r.temperature,0,300)));
+    return r.temperature;
+  };
+  assert(kleur(0.95)>kleur(0.3)+100);
+});
+
+test('niveauregeling: het water schuift per beeld vooruit, hooguit een kwart streepjesafstand', () => {
+  const p={...regel.defaults,plant:'tank',kind:'Open',open:1,target:.78,inflow:.12};
+  const s=regel.initial(p);
+  const schaal=Number(readFileSync(new URL(T+'regeltechnieklab/procesbeeld.js',import.meta.url),'utf8').match(/const STROOM=(\d+)/)[1]);
+  for(let beeld=0;beeld<20;beeld++){
+    const voor=s.moved[0];
+    for(let i=0;i<Math.round(0.1/regel.dt);i++)regel.step(p,s);
+    const stap=(s.moved[0]-voor)*schaal;
+    assert(stap>0&&stap<=19/4,`stap ${stap}`);
+  }
+});
+
+test('accu: positieve ionen gaan bij laden naar min en bij ontladen naar plus', () => {
+  const basis={technology:'accu',input:100,hours:24,head:75,temperatureLift:40};
+  for(const [phase,doel] of [['laden','−'],['ontladen','+']]){
+    const p={...basis,phase}, beeld=opslag.drawings.energieopslag(p,energie.storage(p));
+    const platen=[...beeld.matchAll(/x="(\d+)" y="99"[^>]*>(.)</g)].map(m=>[Number(m[1]),m[2]]);
+    const punten=[...beeld.matchAll(/<path d="M(\d+) \d+l-?9 -6v12z"/g)].map(m=>Number(m[1]));
+    assert.equal(platen.length,4);assert.equal(punten.length,3);
+    for(const x of punten)assert.equal(platen.sort((a,b)=>Math.abs(a[0]-x)-Math.abs(b[0]-x))[0][1],doel);
+  }
 });

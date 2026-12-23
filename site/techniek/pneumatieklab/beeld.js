@@ -1,15 +1,19 @@
-import {bearing, bolt, flow, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange, green} from '../machines/beeld.js';
+import {warmtekleur, warmteschaal, bearing, bolt, flow, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange, green} from '../machines/beeld.js';
 import {ports, valve} from './model.js';
 
 export function compressorView(p,r,t,v) {
+  const warm=v.overlay==='Temperatuur', legenda=(lx,ly)=>warm?warmteschaal(lx,ly,110,0,300):'';
   const x = 176+(r.volume-0.008)*475;
   const left = 'M51 112 H153 V157 H188';
   const right = 'M160 205 H133 V246 H55';
   const pin = [465-38*Math.cos(2*Math.PI*t),184+38*Math.sin(2*Math.PI*t)];
   if (p.type === 'Schroefcompressor') {
-    return `${pipe('M48 77 H132 V127',27)}${pipe('M515 229 V278 H590',28)}
+    // Elke kamer wordt naar rechts warmer; de temperatuur volgt uit de drukverhouding in het model.
+    const uit=p.n?(p.temp+273.15)*(1+p.pressure/1.01325)**(.3/1.3)-273.15:p.temp;
+    const verloop=warm?`<linearGradient id="kamerwarmte">${[0,.19,.38,.58,.77,1].map(f=>`<stop offset="${f}" stop-color="${warmtekleur(f<.19?p.temp:(p.temp+273.15)*((uit+273.15)/(p.temp+273.15))**Math.min(1,(f-.19)/.58)-273.15,0,300)}"/>`).join('')}</linearGradient>`:'';
+    return `${verloop}${pipe('M48 77 H132 V127',27)}${pipe('M515 229 V278 H590',28)}
       <path d="M111 119 Q128 99 161 104 H513 Q537 106 544 136 V228 Q530 254 501 254 H156 Q111 253 111 220Z" fill="url(#snede)" stroke="#223b51" stroke-width="3"/>
-      <rect x="131" y="126" width="388" height="107" rx="33" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
+      <rect x="131" y="126" width="388" height="107" rx="33" fill="${warm?'url(#kamerwarmte)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
       ${shaft(100,160,452)}${shaft(100,199,452)}
       <clipPath id="rotorhuis"><rect x="134" y="126" width="382" height="107" rx="33"/></clipPath>
       <g clip-path="url(#rotorhuis)">
@@ -29,7 +33,7 @@ export function compressorView(p,r,t,v) {
       ${[121,523].map(x=>bearing(x,160,16)+bearing(x,199,16)).join('')}
       ${v.flow && p.n>0?flow('M55 77 H132 V129 H480 Q515 129 515 183 V278 H574',t,blue):''}
       ${label('Inlaat',53,41,131,82)}${label('Schroefrotoren',302,69,298,158)}${label('Afnemende kamervolumes',206,301,396,209)}${label('Perspoort',583,318,521,245,'end')}
-      ${text(r.state+' · kamers gaan naar rechts en krimpen',320,349)}`;
+      ${legenda(110,318)}${text(r.state+' · kamers gaan naar rechts en krimpen',320,349)}`;
   }
   return `${pipe(left)}${pipe(right)}
     <path d="M264 94 H422 Q461 86 509 123 Q570 177 520 243 Q484 278 432 271 H254Z" fill="url(#gietwerk)" stroke="#344b60" stroke-width="3"/>
@@ -37,7 +41,7 @@ export function compressorView(p,r,t,v) {
     ${repeat(7,i=>`<path d="M155 ${121+i*18} H318" stroke="#6c8194" stroke-width="8"/><path d="M155 ${118+i*18} H318" stroke="#d7e2ea" stroke-width="2"/>`)}
     <rect x="151" y="131" width="221" height="104" rx="12" fill="url(#snede)" stroke="#344b60" stroke-width="3"/>
     <rect x="162" y="149" width="217" height="69" fill="#eaf1f6" stroke="#344b60"/>
-    <rect x="162" y="150" width="${x-162}" height="67" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}"/>
+    <rect x="162" y="150" width="${x-162}" height="67" fill="${warm?warmtekleur(r.temperature,0,300):'url(#water)'}"/>
     <path d="M${x} 184 L${pin[0]} ${pin[1]}" stroke="#253b52" stroke-width="15"/>
     <path d="M${x} 184 L${pin[0]} ${pin[1]}" stroke="url(#staal)" stroke-width="11"/>
     <rect x="${x}" y="148" width="23" height="72" rx="3" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
@@ -47,7 +51,7 @@ export function compressorView(p,r,t,v) {
     ${v.flow && r.state==='Aanzuigen'?flow(left,t):''}${v.flow && r.state==='Afvoeren'?flow(right,t,orange):''}
     ${label('Inlaatklep',50,66,156,144)}${label('Cilinderkop',241,74,164,179)}
     ${label('Zuiger',347,61,x,168)}${label('Krukas',537,77,465,184,'end')}${label('Persklep',60,290,132,227)}
-    ${text(r.state,328,330)}`;
+    ${legenda(455,318)}${text(r.state,328,330)}`;
 }
 
 export function treatmentView(p,r,t,v) {

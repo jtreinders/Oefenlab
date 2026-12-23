@@ -81,7 +81,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
       plots.parentElement.open=true;
     }
     status.textContent=point.label+': '+textValue(result.value,point)+'.'+(active.verified?' Herstel bevestigd met een herhaalmeting.':'');
-    update();
+    update();draw();
   }
   let table,score,repairButton,checkButton;
   const diagnosisChoice=()=>active.system.cases.find(c=>c.id===proposal.value);
@@ -203,7 +203,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     const c=system.cases.find(k=>k.id===ov.params.casus);
     const hersteld=!c||ov.params.hersteld;
     const values=hersteld?system.normal:c.values;
-    const state={repaired:hersteld,current:c??normaal,history:[]};
+    const state={repaired:hersteld,current:c??normaal,history:ov.dek?[]:(ov.params.meet??[]).map(id=>({id,value:values[id],after:hersteld}))};
     drawMachine(system,values,0,state,false);
     if(ladder)ladder(new Map((ov.params.meet??[]).map(id=>[id,values[id]])));
     const punten=(ov.params.meet??[]).map(id=>system.points.find(p=>p.id===id));
