@@ -1,6 +1,7 @@
 /* Hormonen en regelkringen – alle beelden (canvas). */
 import { membraan, receptor, poort, deeltje } from '../../gedeeld/celmembraan.js';
-import { regelkring } from '../../gedeeld/regelkring.js';
+import { regelkring, VLAK, blokBij, loep } from '../../gedeeld/regelkring.js';
+import { venster, hormoon, proces } from '../processen.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
 
@@ -13,25 +14,46 @@ export const KRINGEN = {
 };
 export const kring = (id, r) => ({ ...KRINGEN[id].hoog, ...(r < 0 ? KRINGEN[id].laag : {}), richting: r });
 
+/* ---------- wat er in elk blok gebeurt (biologie/processen.js) ---------- */
+const BLOK = {
+  glucose: { hoog: { waarde: 'bloedGlucose', receptor: 'betaMeet', centrum: 'betaAf', effector: 'spier' }, laag: { waarde: 'bloedGlucose', receptor: 'alfaMeet', centrum: 'alfaAf', effector: 'leverAf' } },
+  calcium: { hoog: { waarde: 'bloedCa', receptor: 'caMeetHoog', centrum: 'calcitonineAf', effector: 'botOp' }, laag: { waarde: 'bloedCa', receptor: 'caMeetLaag', centrum: 'pthAf', effector: 'botAf' } },
+  water: { hoog: { waarde: 'bloedWater', receptor: 'osmo', centrum: 'adhAf', effector: 'nierbuis' } }, zuurstof: { hoog: { waarde: 'bloedO2', receptor: 'nierO2', centrum: 'epoAf', effector: 'beenmerg' } },
+  bevalling: { hoog: { waarde: 'druk', receptor: 'druk', centrum: 'oxyAf', effector: 'wee' } }
+};
+const BOODSCHAP = { glucose: ['insuline', 'glucagon'], calcium: ['calcitonine', 'PTH'], water: ['ADH', 'ADH'], zuurstof: ['epo', 'epo'], bevalling: ['oxytocine', 'oxytocine'] };
+const KETEN = { schild: { hypothalamus: 'trhAf', hypofyse: 'tshAf', klier: 'follikel', doel: 'warmte' }, stress: { hypothalamus: 'crhAf', hypofyse: 'acthAf', klier: 'schors', doel: 'leverCortisol' } };
+export const blokProces = (id, r, blok) => (r < 0 && BLOK[id].laag || BLOK[id].hoog)[blok];
+export const ketenProces = (as, blok) => KETEN[as][blok];
+export const hoeveel = v => ({ veel: v > 1.25, weinig: v < .6 });
+
+let SCHEMA = null;   // het schema dat nu in beeld is, voor het aantikken van een blok
+/** Welk blok staat op (px, py) in een canvas van W × H? */
+export function raak(px, py, W, H) { if (!SCHEMA) return null; const [w, h] = SCHEMA.vlak, s = Math.min(W / w, H / h); return SCHEMA.bij((px - (W - w * s) / 2) / s, (py - (H - h * s) / 2) / s) || null; }
+
+function kringbeeld(g, S) {
+  const r = S.r ?? 1, id = S.kring; SCHEMA = S.tik ? { vlak: VLAK, bij: blokBij } : null;
+  regelkring(g, { ...kring(id, r), stuk: S.stuk, verberg: S.verberg, positief: id === 'bevalling', tik: S.tik, signaalbeeld: (x, y) => hormoon(g, x, y, BOODSCHAP[id][r < 0 ? 1 : 0], .9), venster: Object.fromEntries(['waarde', 'receptor', 'centrum', 'effector'].map((b, i) => [b, (x, y, w, h) => venster(g, blokProces(id, r, b), x, y, w, h, { r, fase: 2 + i * .8 })])) });
+}
+
+const RIJ = [['hypothalamus', 2], ['hypofyse', 142], ['klier', 282]], TW = 226, TH = 104, ASVLAK = [460, 442];
 function assenBeeld(g, S) {
-  const A = M.ASSEN[S.as || 'schild'], r = M.as(S.stoornis || 'geen'), p = S.stil ? r[0] : r[Math.min(r.length - 1, Math.floor(g.t * 2.2 / .1))], st = S.stoornis || 'geen';
-  g.kader(460, 380, () => {
-    const K = g.K, X = 130, rij = [['hypothalamus', 50, A.rh, p.rh], ['hypofyse', 160, A.st, p.st], [A.klier, 270, A.e, p.e]];
-    rij.forEach(([n, y, h, v], i) => {
-      const stuk = (st === 'klier' && i === 2) || (st === 'hypofyse' && i === 1);
-      g.vak(X - 78, y - 24, 156, 48, 10, stuk ? '#fbe5e4' : '#fff', stuk ? K.rood : K.vak, 2.5); g.tekst(n, X, y + 6, { uitlijn: 'center', grootte: 16 });
-      const yy = i < 2 ? y + 86 : 336; g.pijl(X, y + 26, X, yy - 2, K.vak, 2 + Math.min(6, v * 2)); g.tekst(h, X + 12, y + 58, { grootte: 15, kleur: K.paars, achter: true });
-      if (!S.stil) for (let j = 0; j < Math.min(7, Math.round(v * 3)); j++) g.bol(X, g.meng(y + 28, yy - 8, (g.t * .5 + j / Math.max(1, Math.round(v * 3))) % 1), 4.5, '#b79ae0');
+  const A = M.ASSEN[S.as || 'schild'], r = M.as(S.stoornis || 'geen'), p = S.stil ? r[0] : r[Math.min(r.length - 1, Math.floor(g.t * 2.2 / .1))], st = S.stoornis || 'geen', as = S.as || 'schild';
+  SCHEMA = S.tik ? { vlak: ASVLAK, bij: (x, y) => x > TW + 4 ? null : y > 408 ? 'doel' : RIJ.find(([, yy]) => y >= yy && y <= yy + TH)?.[0] } : null;
+  g.kader(...ASVLAK, () => {
+    const K = g.K, X = 60, W = [p.rh, p.st, p.e], N = [A.rh, A.st, A.e], soort = [A.rh, A.st, as === 'stress' ? 'cortisol' : 'T4'];
+    RIJ.forEach(([id, y], i) => {
+      const stuk = (st === 'klier' && i === 2) || (st === 'hypofyse' && i === 1), v = W[i]; g.vak(2, y, TW, TH, 12, stuk ? '#fbe5e4' : '#fff', stuk ? K.rood : K.vak, 2.5); if (stuk) g.ctx.globalAlpha = .35; venster(g, KETEN[as][id], 7, y + 5, TW - 10, 72, { ...(S.vraag ? {} : hoeveel(v)), fase: 5 + i, oy: 48 }); g.ctx.globalAlpha = 1; if (S.tik) loep(g, TW - 14, y + 18);
+      g.tekst(id === 'klier' ? A.klier : id, 2 + TW / 2, y + 95, { uitlijn: 'center', grootte: 15 });
+      const y1 = y + TH + 1, c = g.ctx; c.save(); c.beginPath(); c.rect(X - 14, y1, 28, 33); c.clip(); g.vak(X - 12, y1 - 6, 24, 50, 0, '#fdeae6', '#b9675d', 2); const n = S.vraag || S.stil ? 1 : Math.max(v > .12 ? 1 : 0, Math.min(4, Math.round(v * 2))); for (let j = 0; j < n; j++) hormoon(g, X + (j % 2 ? 4 : -4) * (n > 1), y1 - 6 + (g.t * 15 + j * 46 / n) % 46, soort[i], .75); c.restore();
+      g.tekst(N[i], X + 20, y1 + 23, { grootte: 15, kleur: K.paars });
     });
-    if (st === 'tablet') { g.vak(24, 324, 30, 15, 7, '#fff'); g.vak(24, 324, 15, 15, 7, '#f4a9a0'); g.pijl(58, 331, 100, 331, K.rood, 2.5); }
-    g.tekst(A.doel, X + 10, 362, { uitlijn: 'center', grootte: 13, max: 250 });
-    // terugkoppeling
-    g.lijn([[216, 318], [238, 318], [238, 50], [216, 50]], K.oranje, 2.5); g.pijl(238, 50, 212, 50, K.oranje); g.pijl(238, 160, 212, 160, K.oranje); g.tekst('−', 247, 58, { grootte: 26, kleur: K.oranje }); g.tekst('−', 247, 168, { grootte: 26, kleur: K.oranje });
-    // staven
-    const b = { y: 296, h: 210 }, Y = v => b.y - Math.min(2.4, v) / 2.4 * b.h; g.lijn([[286, b.y], [450, b.y]], K.ink, 1.5);
-    g.lijn([[286, Y(1)], [450, Y(1)]], K.soft, 1.5, [5, 4]); 
-    rij.forEach(([, , h, v], i) => { const x = 294 + i * 54; if (S.vraag) { g.tekst('?', x + 19, b.y - 10, { uitlijn: 'center', grootte: 20 }); } else g.vak(x, Y(v), 38, b.y - Y(v), 3, ['#c3b1e1', '#8cc4ec', '#a9da8e'][i]); g.tekst(i === 2 && h.length > 6 && S.as !== 'stress' ? 'T₃/T₄' : h, x + 19, b.y + 18, { uitlijn: 'center', grootte: 13 }); });
-    g.lijn([[286, Y(1)], [450, Y(1)]], K.ink, 1.5, [5, 4]); g.tekst('hoeveelheid in het bloed', 368, 44, { uitlijn: 'center', grootte: 13 }); g.lijn([[320, 62], [346, 62]], K.ink, 1.5, [5, 4]); g.tekst('normaal', 352, 66, { grootte: 12, kleur: K.soft });
+    if (st === 'tablet') { g.vak(150, 392, 30, 14, 7, '#fff'); g.vak(150, 392, 15, 14, 7, '#f4a9a0'); g.pijl(146, 399, 118, 399, K.rood, 2.5); }
+    g.tekst(A.doel, 6, 438, { grootte: 14 });
+    g.lijn([[TW + 8, 402], [250, 402], [250, 54]], K.oranje, 3); [54, 194].forEach(y => { g.pijl(250, y, TW + 6, y, K.oranje, 3); g.tekst('−', 262, y + 9, { grootte: 28, kleur: K.oranje }); });
+    const b = { y: 374, h: 240 }, Y = v => b.y - Math.min(2.4, v) / 2.4 * b.h; g.lijn([[286, b.y], [456, b.y]], K.ink, 1.5);
+    N.forEach((h, i) => { const x = 294 + i * 56, v = W[i]; if (S.vraag) g.tekst('?', x + 20, b.y - 10, { uitlijn: 'center', grootte: 22 }); else g.vak(x, Y(v), 40, b.y - Y(v), 3, ['#c3b1e1', '#8cc4ec', '#a9da8e'][i]); g.tekst(i === 2 && as !== 'stress' ? 'T₃/T₄' : h, x + 20, b.y + 18, { uitlijn: 'center', grootte: 13 }); });
+    g.lijn([[286, Y(1)], [456, Y(1)]], K.ink, 1.5, [5, 4]); g.tekst('hoeveelheid in het bloed', 372, 20, { uitlijn: 'center', grootte: 13.5 }); g.lijn([[330, 38], [356, 38]], K.ink, 1.5, [5, 4]); g.tekst('normaal', 362, 42, { grootte: 12.5, kleur: K.soft });
   });
 }
 
@@ -91,4 +113,4 @@ function bot(g, S) {
   const b = { x: 46, y: h + 44, w: W - 62, h: H - h - 82 }, { X, Y } = g.assen(b, { xmin: 0, xmax: 20, ymin: 30, ymax: 105, xt: [0, 5, 10, 15, 20], yt: b.h > 60 ? [40, 60, 80, 100] : [40, 100], xl: 'tijd (jaren)', yl: 'botmassa (%)' });
   g.lijn(r.filter(p => p.j <= j).map(p => [X(p.j), Y(p.m)]), g.K.vak, 3); if (!S.vraag) g.tekst(`${fmt(Math.round(m))}%`, b.x + b.w - 4, b.y + 14, { uitlijn: 'right', grootte: 16, kleur: g.K.vak });
 }
-export const SCENES = { kring: (g, S) => regelkring(g, { ...kring(S.kring, S.r ?? 1), stuk: S.stuk, verberg: S.verberg, positief: S.kring === 'bevalling' }), as: assenBeeld, glucose, cel, insuline, terug, bot };
+export const SCENES = { kring: kringbeeld, as: assenBeeld, proces, glucose, cel, insuline, terug, bot };

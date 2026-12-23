@@ -15,7 +15,9 @@
        scenes:   {type: (g, S) => tekenen},   g = tekengereedschap (zie onder)
        legenda:  {type: [[kleur, tekst], …]},
        beschrijf:(S) => tekst voor de schermlezer,
-       fotos:    {id: {f, titel, zie, maker, licentie, bron}}
+       fotos:    {id: {f, titel, zie, maker, licentie, bron}},
+       tekeningen: idem, alleen voor de bronnenlijst,
+       hoog:     ['kring', …]            scènes die op een telefoon meer hoogte krijgen
      });
    Een scène {type:'foto', id} toont een foto met bronvermelding.
    ===================================================================== */
@@ -96,7 +98,7 @@ export function startLab(L) {
     const leg = f ? null : L.legenda?.[S.type];
     $('#legenda').innerHTML = (leg || []).map(([k, t]) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`).join('');
     if (cap) $('#caption').innerHTML = `<div class="f">${cap[0] || ''}</div><div class="hand">${cap[1] || ''}</div>`;
-    $('#pauze').hidden = $('#opnieuw').hidden = !!f; VUIL = true;
+    $('#pauze').hidden = $('#opnieuw').hidden = !!f; $('#stage').classList.toggle('hoog', !!L.hoog?.includes(S.type)); VUIL = true;
   }
   $('#pauze').onclick = () => { PAUZE = !PAUZE; $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? '▶ Verder' : '⏸ Pauzeren'; };
   $('#opnieuw').onclick = () => { g.t = 0; S.stil = false; VUIL = true; };
@@ -266,7 +268,7 @@ export function startLab(L) {
 
   /* ---------- fotobronnen en start ---------- */
   const lijst = $('#beeldbronnen');
-  if (lijst) lijst.innerHTML = Object.values(L.fotos || {}).map(f => `<li>${f.titel}: ${f.maker}, <a href="${f.licentieUrl}">${f.licentie}</a>, <a href="${f.bron}">bron</a>${f.bewerking ? ` (${f.bewerking})` : ''}</li>`).join('');
+  if (lijst) lijst.innerHTML = Object.values({ ...L.fotos, ...L.tekeningen }).map(f => `<li>${f.titel}: ${f.maker}, <a href="${f.licentieUrl}">${f.licentie}</a>, <a href="${f.bron}">bron</a>${f.bewerking ? ` (${f.bewerking})` : ''}</li>`).join('');
   maat();
   let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg'].includes(u)) t = u; } catch (e) { /* gewone start */ }
   kiesTab(t); requestAnimationFrame(lus);

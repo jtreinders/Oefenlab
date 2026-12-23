@@ -17,3 +17,12 @@ test('hormoonketen reageert zoals de uitleg zegt', () => {
 });
 test('oxytocine en bot', () => { const o = M.oxytocine(); assert.ok(o.at(-1).x < 2 && Math.max(...o.map(p => p.x)) > 8); assert.equal(Math.round(M.bot({}).at(-1).m), 100); assert.ok(M.bot({ oestrogeen: false }).at(-1).m < 80); });
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
+
+/* ---------- processen in de blokken ---------- */
+test('elk proces heeft stappen die in de tijd passen en een bestaande orgaantekening', async () => {
+  const { PROCES, ORGANEN, stappen } = await import('../../site/biologie/processen.js');
+  for (const [id, p] of Object.entries(PROCES)) for (const r of [1, -1]) {
+    const s = stappen(id, { r }); assert.equal(s[0][0], 0, id); assert.ok(!p.org || ORGANEN[p.org], `${id}: orgaan`);
+    s.forEach(([t, zin], i) => { assert.ok(t < p.l - 1 && (!i || t > s[i - 1][0]), `${id}: tijd`); assert.ok(zin.length <= 110 && zin.endsWith('.'), `${id}: ${zin}`); });
+  }
+});
