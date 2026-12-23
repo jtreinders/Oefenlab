@@ -8,10 +8,13 @@ export function phUitH(h){if(!(h>0)||!Number.isFinite(h))throw RangeError('[H₃
 export function kbUitPkaVooraf(pKaVooraf){return KW/kaUitPka(pKaVooraf)}
 export function verhoudingBaseZuur(ph,pKa){if(!Number.isFinite(ph)||!Number.isFinite(pKa))throw RangeError('pH/pKz');return 10**(ph-pKa)}
 export function typeGedrag(pKaVooraf,pKaVolgend){const kb=kbUitPkaVooraf(pKaVooraf),ka=kaUitPka(pKaVolgend);return {ka,kb,overheerst:ka>kb?'zuur':ka<kb?'base':'gelijk'}}
-// Alleen decimale getallen en e-notatie; geen lege invoer, hexadecimaal of samengeplakte cijfers.
+// Decimale getallen, e-notatie en a × 10^b (ook met ⁻⁸); geen lege invoer, hexadecimaal of samengeplakte cijfers.
+const NORMAAL={'⁻':'-','⁺':'+','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
 export function leesGetal(invoer){
  if(typeof invoer!=='string'&&typeof invoer!=='number')return NaN;
- const tekst=String(invoer).trim().replace(',','.');
+ let tekst=String(invoer).trim().replace(',','.').replaceAll('−','-');
+ const m=/^([+-]?\d+(?:\.\d*)?)\s*[×x·*]\s*10(?:\^\(?([+-]?\d+)\)?|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)|(-\d+))$/i.exec(tekst);
+ if(m)tekst=m[1]+'e'+(m[2]||m[4]||[...m[3]].map(c=>NORMAAL[c]).join(''));
  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(tekst)?Number(tekst):NaN;
 }
 export function toetsAntwoord(antwoord,verwacht,rel=0.025,abs=0){
