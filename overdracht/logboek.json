@@ -11766,6 +11766,30 @@
     ]
   },
   {
+    "id": "biologie-beeldfouten-20261224",
+    "publicatiedatum": null,
+    "titel": "Kleppen, nieren en bladgroen",
+    "omschrijving": "Een lekkende hartklep zie je nu alleen links. Zonder voorurine staat het nierbuisje stil en zonder licht is er geen lichtpijl.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologielabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomloop-vwo.js",
+      "biologie/fotosynthese/fotosynthese.js",
+      "biologie/hart-en-bloeddruk/beeld.js",
+      "biologie/hart-en-bloeddruk/inhoud.js",
+      "biologie/hart-en-bloeddruk/model.js",
+      "biologie/nieren/beeld.js"
+    ]
+  },
+  {
     "id": "natuurkunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",

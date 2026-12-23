@@ -39,10 +39,10 @@ export function druk(t, helft = 'links', storing = 'geen') {
 }
 export const volume = kromme(VOLUME);        // inhoud van de linkerkamer in mL
 const heuvel = (t, a, b) => t <= a || t >= b ? 0 : Math.sin((t - a) / (b - a) * Math.PI);
-/** Stand van het hart: kleppen 0 (dicht) tot 1 (open), samentrekken 0 tot 1. */
+/** Stand van het hart: kleppen 0 (dicht) tot 1 (open), samentrekken 0 tot 1. Een klepgebrek zit alleen links. */
 export function stand(t, storing = 'geen') {
   const hk = t < SK ? klem((SK - t) / .02, 0, 1) : t > OK ? klem((t - OK) / .04, 0, 1) : 0, sk = t > OA && t < SA ? klem(Math.min(t - OA, SA - t) / .03, 0, 1) : 0;
-  return { hart: storing === 'mitralis' ? Math.max(hk, .3) : hk, slagader: storing === 'lek' ? Math.max(sk, .3) : storing === 'stenose' ? sk * .35 : sk, boezem: heuvel(t, .08, .22), kamer: heuvel(t, SK, .62) };
+  return { hart: { links: storing === 'mitralis' ? Math.max(hk, .3) : hk, rechts: hk }, slagader: { links: storing === 'lek' ? Math.max(sk, .3) : storing === 'stenose' ? sk * .35 : sk, rechts: sk }, boezem: heuvel(t, .08, .22), kamer: heuvel(t, SK, .62) };
 }
 export const fase = t => t < .08 || t >= OK ? 'diastole' : t < SK ? 'boezems' : t < OA ? 'aanspannen' : t < SA ? 'uitpersen' : 'ontspannen';
 

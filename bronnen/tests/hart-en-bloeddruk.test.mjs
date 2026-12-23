@@ -23,6 +23,13 @@ test('waarden liggen in het gebied van een gezond hart', () => {
 test('storingen veranderen de druk zoals de uitleg zegt', () => {
   assert.ok(M.druk(.2, 'links', 'lek').slagader < M.druk(.2).slagader - 2); assert.ok(M.druk(.42, 'links', 'stenose').kamer > M.druk(.42, 'links', 'stenose').slagader + 5); assert.ok(M.druk(.42, 'links', 'mitralis').boezem > 4);
 });
+test('klepgebreken zitten alleen in de linkerharthelft', () => {
+  for (const [storing, klep, t] of [['lek', 'slagader', .7], ['mitralis', 'hart', .4], ['stenose', 'slagader', .4]]) {
+    const ziek = M.stand(t, storing), gezond = M.stand(t);
+    assert.notEqual(ziek[klep].links, gezond[klep].links, storing);
+    assert.equal(ziek.hart.rechts, gezond.hart.rechts); assert.equal(ziek.slagader.rechts, gezond.slagader.rechts);
+  }
+});
 test('inspanning: percentages kloppen en de hersenen houden hun bloed', () => {
   for (const x of [0, .3, .6, 1]) { const q = M.inspanning(x); assert.ok(Math.abs(q.deel.reduce((a, d) => a + d.p, 0) - 100) < .01); assert.ok(q.deel.find(d => d.n === 'hersenen').L > .6); }
   assert.ok(M.inspanning(1).hmv < 23 && M.inspanning(0).hmv < 5.1);

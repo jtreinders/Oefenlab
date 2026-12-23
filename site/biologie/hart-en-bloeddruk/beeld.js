@@ -13,6 +13,8 @@ const beeld = new Image(), slippen = new Image();
 export const geladen = Promise.race([Promise.all([[beeld, 'hart-v3.jpg'], [slippen, 'hart-v3-kleppen.png']].map(([i, f]) => new Promise(r => { i.onload = i.onerror = r; i.src = '../bloedsomloop/' + f; }))), new Promise(r => setTimeout(r, 4000))]);
 const KLEP = [[243, 803, 366, 826, 52, .8, -22], [400, 708, 370, 826, -30, .92, 14], [606, 690, 694, 776, 44, .82, -16], [777, 690, 698, 776, -44, .82, 16]];
 const GAT = [[478, 580, 43, 33, '#06143a'], [571, 689, 36, 25, '#3d0508']];
+// In het beeld ligt de rechterharthelft links. De aortaklep ligt rechts van deze grens, de klep van de longslagader links ervan.
+const MIDDEN = 524;
 const HW = 795, HH = 1180, X0 = 124, Y0 = 97;
 /** Tekent het hart met breedte w; (x, y) is de linkerbovenhoek. st = {hart, slagader, boezem, kamer}. Geeft een functie die beeldpunten omrekent. */
 function hart(g, x, y, w, st) {
@@ -33,10 +35,10 @@ function hart(g, x, y, w, st) {
     for (let j = 0; j < D.ny - 1; j++) for (let i = 0; i < N - 1; i++) { const q = j * N + i; if (!(B[q] || B[q + 1] || B[q + N] || B[q + N + 1])) continue; const u = i * D.stap, w0 = j * D.stap, s = D.stap; drie(P[q], P[q + 1], P[q + N], u, w0, u + s, w0, u, w0 + s); drie(P[q + 1], P[q + N + 1], P[q + N], u + s, w0, u + s, w0 + s, u, w0 + s); }
   }
   c.save(); c.translate(x, y); c.scale(k, k); c.translate(-X0, -Y0);
-  const hm = st.slagader; if (hm > .02) GAT.forEach(([gx, gy, rx, ry, kl]) => { const p = schuif(gx, gy); c.globalAlpha = Math.min(1, hm * 1.3); c.fillStyle = kl; c.beginPath(); c.ellipse(p[0], p[1], rx, ry, 0, 0, 7); c.fill(); c.globalAlpha = 1; });
-  if (slippen.naturalWidth) Object.values(D.slippen).forEach(s => { const h = schuif(...s.schar); c.save(); c.translate(...h); c.scale(1 - .66 * hm, 1 - .1 * hm); c.drawImage(slippen, s.sx, s.sy, s.w, s.h, s.x - s.schar[0], s.y - s.schar[1], s.w, s.h); c.restore(); });
-  KLEP.forEach(([sx, sy, px, py, open, kort, bl]) => {
-    const h = schuif(sx, sy), o = st.hart, r = o * open * Math.PI / 180, f = 1 - (1 - kort) * o, dx = px - sx, dy = py - sy, X = (dx * Math.cos(r) - dy * Math.sin(r)) * f, Y = (dx * Math.sin(r) + dy * Math.cos(r)) * f, l = Math.hypot(X, Y), nx = -Y / l, ny = X / l, bol = bl * (1 - .5 * o), mx = h[0] + X / 2 + nx * bol, my = h[1] + Y / 2 + ny * bol, d = 12;
+  GAT.forEach(([gx, gy, rx, ry, kl], n) => { const hm = n ? st.slagader.links : st.slagader.rechts; if (hm <= .02) return; const p = schuif(gx, gy); c.globalAlpha = Math.min(1, hm * 1.3); c.fillStyle = kl; c.beginPath(); c.ellipse(p[0], p[1], rx, ry, 0, 0, 7); c.fill(); c.globalAlpha = 1; });
+  if (slippen.naturalWidth) Object.values(D.slippen).forEach(s => { const h = schuif(...s.schar), hm = s.schar[0] > MIDDEN ? st.slagader.links : st.slagader.rechts; c.save(); c.translate(...h); c.scale(1 - .66 * hm, 1 - .1 * hm); c.drawImage(slippen, s.sx, s.sy, s.w, s.h, s.x - s.schar[0], s.y - s.schar[1], s.w, s.h); c.restore(); });
+  KLEP.forEach(([sx, sy, px, py, open, kort, bl], n) => {
+    const h = schuif(sx, sy), o = n > 1 ? st.hart.links : st.hart.rechts, r = o * open * Math.PI / 180, f = 1 - (1 - kort) * o, dx = px - sx, dy = py - sy, X = (dx * Math.cos(r) - dy * Math.sin(r)) * f, Y = (dx * Math.sin(r) + dy * Math.cos(r)) * f, l = Math.hypot(X, Y), nx = -Y / l, ny = X / l, bol = bl * (1 - .5 * o), mx = h[0] + X / 2 + nx * bol, my = h[1] + Y / 2 + ny * bol, d = 12;
     c.beginPath(); c.moveTo(h[0] - nx * d, h[1] - ny * d); c.quadraticCurveTo(mx - nx * d * .7, my - ny * d * .7, h[0] + X, h[1] + Y); c.quadraticCurveTo(mx + nx * d * .7, my + ny * d * .7, h[0] + nx * d, h[1] + ny * d); c.closePath(); c.fillStyle = '#fbeee3'; c.strokeStyle = '#8e5a4c'; c.lineWidth = 4; c.fill(); c.stroke();
   });
   c.restore(); return naar;
@@ -55,6 +57,12 @@ function drukgrafiek(g, b, S, t) {
 function kleppenbalk(g, b, y, S) {
   const X = t => b.x + t / .8 * b.w, vak = (yy, van, tot, n) => { g.vak(b.x, yy, b.w, 15, 3, '#e1e5ec', null); van.forEach((v, i) => g.vak(X(v), yy, X(tot[i]) - X(v), 15, 3, '#9ad0ab', null)); g.tekst(n, b.x + 4, yy + 12, { grootte: 11.5 }); };
   vak(y, [0, M.OK], [M.SK, .8], 'hartkleppen'); vak(y + 18, [M.OA], [M.SA], 'slagaderkleppen');
+  // Een klepgebrek zit in de linkerharthelft: lekken als de klep dicht hoort te zijn, of te weinig opening.
+  if (S.helft === 'rechts') return;
+  const lek = (yy, van, tot) => { g.vak(X(van), yy, X(tot) - X(van), 15, 3, '#f3c98b', null); if (X(tot) - X(van) > 30) g.tekst('lekt', (X(van) + X(tot)) / 2, yy + 12, { uitlijn: 'center', grootte: 11.5 }); };
+  if (S.storing === 'mitralis') lek(y, M.SK, M.OK);
+  if (S.storing === 'lek') { lek(y + 18, M.SA, .8); g.vak(X(0), y + 18, X(M.OA) - X(0), 15, 3, '#f3c98b', null); g.tekst('slagaderkleppen', b.x + 4, y + 30, { grootte: 11.5 }); }
+  if (S.storing === 'stenose') g.tekst('te nauw', X(M.SA) + 5, y + 30, { grootte: 11.5 });
 }
 function cyclus(g, S) {
   const t = maat(S, g, .11), st = M.stand(t, S.storing), f = M.fase(t);
