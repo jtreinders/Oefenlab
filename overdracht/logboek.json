@@ -11562,5 +11562,53 @@
       "biologie/kringlopen/vragen.js",
       "biologie/kringlopen/inhoud.js"
     ]
+  },
+  {
+    "id": "sessie25-lassen",
+    "publicatiedatum": null,
+    "titel": "Lassen van dichtbij: vier processen en zes inspectieproeven",
+    "omschrijving": "Bekijk een smeltbad terwijl de naad ontstaat. Vergelijk praktijkfoto’s, noteer je bevindingen en volg een geluidspuls met een meetgrafiek.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2124
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/verdieping.html",
+      "techniek/laslab/lasprocessen.js",
+      "techniek/laslab/lasinspectie.js",
+      "techniek/laslab/onderzoek.js",
+      "techniek/laslab/beelden/inspectie-buis.webp"
+    ]
+  },
+  {
+    "id": "sessie25-fabricage",
+    "publicatiedatum": null,
+    "titel": "Snijden, verbinden en warmtebehandeling in Fabricagelab",
+    "omschrijving": "Open de waterstraalpomp en de snijkop. Vergelijk snijbranden, plasma en laser, vorm een sluitkop en kijk hoe staal verandert door warmtebehandeling.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2124
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/index.html",
+      "techniek/fabricagelab/modules.js",
+      "techniek/fabricagelab/snijcomponenten.js",
+      "techniek/fabricagelab/verbinden.js",
+      "techniek/fabricagelab/verbindingsdetails.js",
+      "techniek/fabricagelab/warmtebehandeling.js"
+    ]
   }
 ]

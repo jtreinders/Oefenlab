@@ -15,6 +15,36 @@ De link per rij verwijst naar de gelezen ingang, het model of de actieve PR. Voo
 | Vervallen | 0 → 0 | 0 → 0 | 0 → 0 |
 
 
+## Actualisatie sessie 25
+
+De tabel hierboven en de kolommen **Main** en **Na** in de oorspronkelijke 276 rijen bewaren de nul- en eindmeting van sessie 22. Hieronder staat de actuele inhoudelijke status voor de in sessie 25 geraakte ideeën. De overige rijen zijn overgenomen uit de voorafgaande audit. Technische bronnen, componentanimaties, geometrische controles, modelgrenzen, beeldhiaten en testresultaten staan per route in de [overdracht](../sessie-25-techniek/README.md).
+
+| ID | Status sessie 25 | Leerlingroute en aanvulling |
+|---|---|---|
+| T-041 | Volledig gerealiseerd | [Laserlassen](../../site/techniek/laslab/verdieping.html#laser/vrij) · Focus, warmtegeleiding/dieplassen, bad, stolling en warmtezone bij instelbare bron, voeding en dikte. |
+| T-042 | Volledig gerealiseerd | [Autogeen](../../site/techniek/laslab/verdieping.html#autogeen/vrij) · Gescheiden gasroutes tot de mengkamer, vlamzones en naadvorming. |
+| T-043 | Volledig gerealiseerd | [Onderpoeder](../../site/techniek/laslab/verdieping.html#onderpoeder/vrij) · Draadaanvoer, poederdek, open boogdoorsnede en slak op de gestolde naad. |
+| T-044 | Volledig gerealiseerd | [Wrijvingsroer](../../site/techniek/laslab/verdieping.html#wrijvingsroer/vrij) · Roterende schouder en pen met plastische materiaalverplaatsing en warmtezone. |
+| T-045 | Volledig gerealiseerd | [Verbindingen](../../site/techniek/fabricagelab/#verbinden/vrij) · Zachtsolderen en hardsolderen met bevochtiging, capillaire vulling en stolling. |
+| T-046 | Volledig gerealiseerd | [Snijbranden](../../site/techniek/fabricagelab/#snijbranden/vrij) · Voorverwarming, afzonderlijke zuurstofroute, oxidatie en afvoer. |
+| T-047 | Volledig gerealiseerd | [Plasmasnijden](../../site/techniek/fabricagelab/#plasma/vrij) · Elektrode, aangesloten gaskanaal, vernauwd mondstuk, plasmaboog en smeltafvoer. |
+| T-048 | Gedeeltelijk gerealiseerd | [Lasnaadfouten en inspectie](../../site/techniek/laslab/verdieping.html#lasnaadfouten/vrij) · Zeven foutdoorsneden en zes proeven inclusief visuele inspectie, penetrant, magnetisch, ultrasoon en radiografie. Extra macrofoto’s en geverifieerde oefenbeelden staan open in [#2123](https://github.com/jtreinders/Oefenlab/issues/2123). |
+| T-057 | Volledig gerealiseerd binnen onderwijsmodel | [Warmtebehandeling](../../site/techniek/fabricagelab/#warmtebehandeling/vrij) · Vijf behandelingstrajecten, schematische microstructuur, kwalitatieve eigenschappen, Fe–C en kwalitatief TTT-schema. |
+| T-224 | Gedeeltelijk gerealiseerd | [Vervorming bij lasnaadfouten](../../site/techniek/laslab/verdieping.html#lasnaadfouten/vrij) · Ongelijke krimp en zichtbare hoekvervorming. Geen kwantitatief model van restspanningen. |
+
+De gerealiseerde aanvullingen geven bij overname van de sessie-22-eindmeting een inhoudelijke stand van 161 volledig, 53 gedeeltelijk, 15 in ontwikkeling en 47 niet gestart. De telling omvat geen nieuwe ID’s voor de onderstaande onderwerpen.
+
+### Onderwerpen zonder T-ID
+
+| Onderwerp | Inhoudelijke dekking en locatie |
+|---|---|
+| Lasersnijden | [Laser en waterstraal](../../site/techniek/fabricagelab/#straalsnijden/vrij) · Werkingsprincipe compleet in onderwijsmodel. Focuslens, hulpgas, snijfront en afvoer. Vergelijking met plasma, oxidatie en knippen in Uitleg. |
+| Waterstraalsnijden | [Laser en waterstraal](../../site/techniek/fabricagelab/#straalsnijden/vrij) · Werkingsprincipe compleet in onderwijsmodel. Aparte plunjerpomp en mengmondstuk, erosie, opvangbak en modelafname. |
+| Klinken | [Verbindingen](../../site/techniek/fabricagelab/#verbinden/vrij) · Vorming van massieve sluitkop en blindklinkhuls in bewegende doorsnede. |
+| Lijmverbindingen | [Verbindingen](../../site/techniek/fabricagelab/#verbinden/vrij) · Laagvorming, uitharding, trek, afschuif en pel, twee breukvlakken. |
+| Schroef- en boutverbindingen | [Verbindingen](../../site/techniek/fabricagelab/#verbinden/vrij) · Draadflanken, axiale nadering, voorspanning, klemming en een verbinding met de bestaande rek- en spanningsproef. |
+
+
 ### Motoren en aandrijving
 
 | ID | Idee | Main | Na | Code en bevinding |
