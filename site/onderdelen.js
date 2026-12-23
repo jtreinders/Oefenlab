@@ -2860,6 +2860,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Voetafdruk en verborgen water",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Vergelijk de voetafdruk van landen en ontdek hoeveel water er in je eten en kleren zit.", zoektekst: "Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren.",
+    plaatje: "img/voetafdruk.jpg",
+    bestand: "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
     titel: "Energietransitie",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
