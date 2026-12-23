@@ -11079,5 +11079,28 @@
     "bewijsbestanden": [
       "scheikunde/deeltjeslab.html"
     ]
+  },
+  {
+    "id": "elektromotoren-nask-route",
+    "publicatiedatum": null,
+    "titel": "Elektromotoren: korte route voor NaSk",
+    "omschrijving": "Via Natuurkunde open je nu een korte route over de gelijkstroommotor: vrij proberen, zeven stappen uitleg en drie oefenonderdelen. De zuidpool is groen, net als bij Magnetisme.",
+    "vak": "natuurkunde",
+    "lab": "techniek/elektromotorlab/?route=nask",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/index.html",
+      "techniek/elektromotorlab/app.js",
+      "onderdelen.js",
+      "img/elektromotorlab.jpg",
+      "toetslab/banken/elektromotoren.vragen.js"
+    ]
   }
 ]
