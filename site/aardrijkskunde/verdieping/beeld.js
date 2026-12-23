@@ -198,7 +198,7 @@ function weerWolk(ctx, naam, x, y, b, h) {
 }
 function weather(ctx, r, input, time) {
   const flat = 309;
-  const frontX = 540 - input.passage * 3.7;
+  const frontX = 180 + input.passage * 3.7;
   const koud = input.front === 'koud';
   const tip = koud ? frontX - 132 : frontX + 260;
   background(ctx, r.low ? '#7a9eb6' : '#6aaed2', '#f0f3db');
@@ -356,7 +356,7 @@ function kust(ctx, r, input, time) {
   for (let i = 0; i < 6; i++) {
     const wave = 27 + i * 23 + time * 14 % 23;
     const skew = Math.sin(input.hoek * Math.PI / 180) * 55;
-    line(ctx, [[10, wave - skew], [200, wave + 7], [371, wave - 4], [550, wave + 5], [712, wave + skew]],
+    line(ctx, [[10, wave + skew], [200, wave + skew * .47 + 5], [371, wave - 4], [550, wave - skew * .54 + 5], [712, wave - skew]],
       '#d1edf1', 1 + .48 * input.golf, true);
   }
   if (input.bescherming === 'strandhoofd') {

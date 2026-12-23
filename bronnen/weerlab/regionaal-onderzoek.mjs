@@ -32,6 +32,12 @@ export const PROCESSEN=Object.freeze([
  {id:'sneeuwval',naam:'Sneeuwval',groep:'sneeuw',pad:'M 950 310 L 970 550'},
  {id:'smelt',naam:'Smeltwater',groep:'sneeuw',pad:'M 1000 650 Q 1050 710 1200 740'}
 ]);
+// Griekenland: de helling ligt rechts en de zee links. Water volgt de getekende beek en het grondwater naar zee.
+export const EIGEN_ROUTES=Object.freeze({griekenland:{
+ waterverdamping:'M 380 640 Q 310 510 350 375',
+ afstroming:'M 936 480 Q 925 575 862 650 T 735 785 L 640 800',
+ grondwaterstroming:'M 850 875 L 370 875'}});
+export const procesPad=(id,p)=>EIGEN_ROUTES[id]?.[p.id]??p.pad;
 const getal=v=>Math.round(v).toLocaleString('nl-NL');
 const waardeTekst=v=>v.toLocaleString('nl-NL',{maximumFractionDigits:1});
 export function herstelOnderzoek(id,bewaard={}){
@@ -112,7 +118,7 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
   // Een unieke marker voorkomt conflicten met kaart-/landschaps-SVG's.
   overlay.innerHTML=`<defs><marker id="water-pijlpunt" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#165e8c"/></marker></defs>${PROCESSEN.map(p=>{
    const actief=p.schematisch?d.flux.neerslag>0:(d.flux[p.id]||0)>1e-9,zichtbaar=actief&&s.lagen[p.groep]&&s.processen[p.id];
-   return `<path data-waterpijl="${p.id}" d="${p.pad}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':(d.flux[p.id]<1?'minder dan 1':getal(d.flux[p.id]))+' mm op deze dag, afgerond (berekend onderwijsmodel)'}</title></path>`;
+   return `<path data-waterpijl="${p.id}" d="${procesPad(id,p)}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':(d.flux[p.id]<1?'minder dan 1':getal(d.flux[p.id]))+' mm op deze dag, afgerond (berekend onderwijsmodel)'}</title></path>`;
   }).join('')}`;
   overlay.classList.toggle('water-pauze',s.pauze||reduced.matches);
   const modelKey=JSON.stringify([s.seizoen,s.variabele,s.waarde]);
