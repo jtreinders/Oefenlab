@@ -13,14 +13,15 @@ export function nier({ adh = .5, aldo = .5, druk = 1, glucose = 5, lek = false, 
   const gFilter = voor * glucose, gUit = Math.max(0, gFilter - 1800);              // mmol per dag; terugresorptie is maximaal 1800
   const zout = voor > 0 ? (pil ? 900 : 300) * (1.6 - 1.2 * aldo) * Math.min(1.3, voor / 180) : 0, ureum = voor > 0 ? 300 * Math.min(1, voor / 90) : 0;
   const top = pil ? 400 : 1200, osm = 60 + (top - 60) * Math.pow(klem(adh, 0, 1), 1.25), stof = zout + ureum + gUit, urine = stof / osm;
-  const p = voor > 0 ? urine / voor * 100 : 0, dist = Math.max(10, p * 1.15), lis = Math.max(18, dist * 1.1);
+  const p = voor > 0 ? urine / voor * 100 : 0, dist = Math.max(5, p * 1.15), lis = Math.max(15, dist * 1.1);
   return {
     voor, urine, osm, zout, ureum, glucose: gUit, stof, top, eiwit: lek ? 10 : 0,
-    volume: [100, 33 + (lis > 20 ? lis - 18 : 0) * .8, lis, lis, dist, p],          // % na kapsel, 1e buisje, dalend, stijgend, 2e buisje, verzamelbuisje
+    volume: [100, 33 + (lis > 20 ? lis - 15 : 0) * .8, lis, lis, dist, p],          // % na kapsel, 1e buisje, dalend, stijgend, 2e buisje, verzamelbuisje
     osmo: [300, 300, top, pil ? 280 : 100, pil ? 290 : 100, osm]
   };
 }
 /** Filter: netto druk in kPa = bloeddruk in de glomerulus − druk in het kapsel − colloïd-osmotische druk. */
+export const mpa = osm => osm * .00258;   // osmotische waarde in 10⁶ Pa bij 37 °C (Binas 85C: schors 0,8 en diepste merg 3,1)
 export const filter = ({ bloed = 7.3, kapsel = 2, cod = 3.3 } = {}) => bloed - kapsel - cod;
 
 /** Uitwisseling tussen twee stromen. mee = zelfde richting. Geeft {x, a, b} met a van 100 omlaag en b van 0 omhoog. */
