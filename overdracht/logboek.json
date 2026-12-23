@@ -10823,8 +10823,8 @@
   {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": "2026-12-23",
-    "titel": "Examentrainer: zeven vakken erbij en echte digitale examens NaSk1 KB",
-    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB. Een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Bij ruim duizend vragen uit papieren examens vul je tabellen en kruisjes nu echt in.",
+    "titel": "Examentrainer: veel nieuwe examens, ook voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met 131 examens voor vmbo-BB: NaSk1, wiskunde, biologie, Nederlands en Engels. Voor havo, vwo en KB kwamen er zeven vakken bij. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB; een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Tabellen en kruisjes vul je nu echt in.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
@@ -10836,10 +10836,11 @@
       2027,
       2078,
       2094,
-      2100
+      2100,
+      2161
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling #2078: Git-versie 41bd9b2d6bb924f595af4eb58c799dfb542efd88, publicatierun 51310611789, live bestanden vergeleken op 23-12-2026. Aanvulling #2094 en #2100: Git-versie dd6e7ab1dbf736b92cf3ed3a8b81c3d4a586737f, live bestanden vergeleken op 23-12-2026.",
+    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling #2078: Git-versie 41bd9b2d6bb924f595af4eb58c799dfb542efd88, publicatierun 51310611789, live bestanden vergeleken op 23-12-2026. Aanvulling #2094 en #2100: Git-versie dd6e7ab1dbf736b92cf3ed3a8b81c3d4a586737f, live bestanden vergeleken op 23-12-2026. Aanvulling #2161: Git-versie 9802f697b5904020955e37ffdb51b500b6d9e35e, publicatierun 51425373626, live bestanden vergeleken op 23-12-2026.",
     "bewijsbestanden": []
   },
   {
@@ -11686,27 +11687,6 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
-  },
-  {
-    "id": "examentrainer-vmbo-bb",
-    "publicatiedatum": null,
-    "titel": "Examentrainer: 131 examens voor vmbo-BB",
-    "omschrijving": "Oefen nu ook met basisberoeps-examens NaSk1, wiskunde, biologie, Nederlands en Engels. Alle examens werken ook in Digitaal examen oefenen: je kruist aan, vult tabellen in en tekent in de grafiek of foto.",
-    "vak": "examentrainer",
-    "lab": "examentrainer/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "nieuw",
-    "prs": [
-      2161
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/index.html",
-      "examentrainer/data/nask1-bb.json",
-      "examentrainer/digitaal.js"
-    ]
   },
   {
     "id": "gaswisseling-vernieuwd",
