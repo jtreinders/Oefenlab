@@ -3082,6 +3082,13 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "ecologie",
+    titel: "Kringlopen en omslagpunten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg koolstof en stikstof van dichtbij. Wanneer slaat een helder meer om naar troebel?", zoektekst: "Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, overbevissing, biologische bestrijding.",
+    plaatje: "img/kringlopen.jpg",
+    bestand: "biologie/kringlopen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",

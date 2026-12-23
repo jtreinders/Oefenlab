@@ -11540,5 +11540,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "kringlopen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Kringlopen en omslagpunten",
+    "omschrijving": "Volg koolstof en stikstof door lucht, bodem en zee. Tik op een loep en zie wat bacteriën doen. Duw een meer, een koraalrif of een heideveld over de rand en probeer het weer te herstellen.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2122
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/index.html",
+      "biologie/kringlopen/lab.js",
+      "biologie/kringlopen/vragen.js",
+      "biologie/kringlopen/inhoud.js"
+    ]
   }
 ]
