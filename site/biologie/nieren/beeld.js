@@ -3,6 +3,7 @@ import { membraan, deeltje, pomp } from '../../gedeeld/celmembraan.js';
 import { regelkring } from '../../gedeeld/regelkring.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
+import { venster, hormoon } from '../processen.js';
 
 export const KRINGEN = {
   adh: { hoog: { waarde: 'osmotische waarde van het bloed', norm: '', receptor: 'osmoreceptoren', centrum: 'hypothalamus', signaal: 'meer ADH', effector: 'verzamelbuisjes', gevolg: 'meer water terug' }, laag: { signaal: 'minder ADH', gevolg: 'minder water terug' } },
@@ -160,4 +161,9 @@ function staven(g, S) {
   g.kader(460, 340, () => { n.forEach((s, i) => { const x0 = 14 + i * 112, b = 262; g.tekst(s, x0 + 48, 34, { uitlijn: 'center', grootte: 16 }); g.lijn([[x0, b], [x0 + 98, b]], g.K.ink, 1.5); q[s].forEach((v, k) => { const h = Math.min(1, v / max[s]) * 190, x = x0 + 4 + k * 31; if (S.vraag && k === 2) return g.tekst('?', x + 13, b - 8, { uitlijn: 'center', grootte: 20 }); g.vak(x, b - h, 26, Math.max(1, h), 3, ['#e98a80', '#fff3b0', '#e0a93a'][k]); g.tekst(fmt(v, v < 10 ? 1 : 2), x + 13, b - h - 6, { uitlijn: 'center', grootte: 12 }); }); g.tekst(s === 'eiwit' ? 'g/L' : 'mmol/L', x0 + 48, b + 18, { uitlijn: 'center', grootte: 12, kleur: g.K.soft }); });
     [['#e98a80', 'bloedplasma'], ['#fff3b0', 'voorurine'], ['#e0a93a', 'urine']].forEach(([k, t], i) => { g.vak(60 + i * 130, 308, 16, 16, 3, k); g.tekst(t, 82 + i * 130, 321, { grootte: 14 }); }); });
 }
-export const SCENES = { nefron, filter, cel, henle, verzamel, stroom, staven, kring: (g, S) => regelkring(g, { ...kring(S.kring, S.r ?? 1), stuk: S.stuk, verberg: S.verberg }) };
+const BLOK = { adh: { waarde: 'bloedWater', receptor: 'osmo', centrum: 'adhAf', effector: 'nierbuis' } };
+function kringbeeld(g, S) {
+  const r = S.r ?? 1, b = BLOK[S.kring];
+  regelkring(g, { ...kring(S.kring, r), stuk: S.stuk, verberg: S.verberg, ...(b && { signaalbeeld: (x, y) => hormoon(g, x, y, 'ADH', .9), venster: Object.fromEntries(Object.entries(b).map(([k, id], i) => [k, (x, y, w, h) => venster(g, id, x, y, w, h, { r, fase: 2 + i * .8 })])) }) });
+}
+export const SCENES = { nefron, filter, cel, henle, verzamel, stroom, staven, kring: kringbeeld };
