@@ -11206,17 +11206,18 @@
     "id": "zenuwcellen",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Zenuwcellen en impulsen",
-    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Kijk in het axon hoe een impuls langs myeline springt, volg hem door een synaps en onderzoek wat botox en curare doen.",
     "vak": "biologie",
     "lab": "biologie/zenuwcellen/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2060
+      2060,
+      2156
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2156): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -11297,34 +11298,36 @@
     "id": "nieren",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Nieren",
-    "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
+    "omschrijving": "Volg de voorurine door één niereenheid en verander ADH, aldosteron of de bloeddruk. Tik op een blok van de regelkring en zie wat er in de nier en de bijnier gebeurt. Bekijk ook hoe een kunstnier werkt.",
     "vak": "biologie",
     "lab": "biologie/nieren/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2066
+      2066,
+      2141
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2141): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
     "id": "afweer",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Afweer",
-    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Tik op een cel en zie stap voor stap wat die doet. Vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
     "vak": "biologie",
     "lab": "biologie/afweer/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2068
+      2068,
+      2140
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2140): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -11348,17 +11351,18 @@
     "id": "hart-en-bloeddruk",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hart en bloeddruk",
-    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Kijk in een hartspiercel, zie wat er bij de geboorte verandert en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
     "vak": "biologie",
     "lab": "biologie/hart-en-bloeddruk/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2083
+      2083,
+      2154
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2154): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
