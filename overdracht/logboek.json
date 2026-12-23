@@ -11335,5 +11335,25 @@
       "biologie/hormonen/vragen.js",
       "biologie/hormonen/inhoud.js"
     ]
+  },
+  {
+    "id": "fiets-derailleur-uitleg",
+    "publicatiedatum": null,
+    "titel": "Fiets: wat doen de derailleur en de kooi?",
+    "omschrijving": "De uitleg bij de derailleurversnellingen heeft nu zeven stappen, met een tekening en een foto. Je leest wat een kransje is, hoe de derailleur schakelt en waarom de kooi de ketting strak houdt.",
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2065
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/proeven.js",
+      "techniek/fietstechnieklab/foto/bronnen.csv"
+    ]
   }
 ]
