@@ -2880,6 +2880,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Klimaattop",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zes landen, één tafel. Krijg jij ze op één lijn? En wie krijgt het laatste schip met gas?", zoektekst: "Onderhandelspel voor alleen of met de klas in groepen. Leid een klimaattop met de Europese Unie, de Verenigde Staten, China, India, olielanden en eilandstaten: verlaag de uitstoot, verdeel hulpgeld en laat iedereen voor het akkoord stemmen. Of bied in Het laatste schip op LNG en zie waar het licht uitgaat als er te weinig gas is. Over klimaatverandering, CO2 per persoon, consensus, energie en ongelijkheid.",
+    plaatje: "img/klimaattop.jpg",
+    bestand: "aardrijkskunde/klimaattop/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
     titel: "Van grondstof tot product",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
