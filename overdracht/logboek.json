@@ -11706,6 +11706,6 @@
     "prs": [2161],
     "status": "concept",
     "publicatiebewijs": null,
-    "bewijsbestanden": []
+    "bewijsbestanden": ["examentrainer/index.html", "examentrainer/data/nask1-bb.json", "examentrainer/digitaal.js"]
   }
 ]
