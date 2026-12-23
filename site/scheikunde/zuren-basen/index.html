@@ -132,12 +132,16 @@ function reageer(h,b){ // h = H⁺-deeltje, b = basedeeltje of anker
   else if(b.type==='anker'){b.n++;b.ring=1;if(b.n%2===0){const x=b.x+(Math.random()-.5)*20,y=b.y-8;
     if(b.anker==='mg'){const g=box.add('h2',x,y);g.stijg=true;const m=box.add('mg',x,y-6);m.ring=1;bel('H₂');}
     else if(b.anker==='kalk'){const g=box.add('co2',x,y);g.stijg=true;box.add('h2o',x+8,y);const c=box.add('ca',x,y-6);c.ring=1;bel('CO₂');}
-    else if(b.anker==='kathode'){const g=box.add('h2',b.x+10,b.y);g.stijg=true;bel('H₂');}}}
+    else if(b.anker==='kathode'){const g=box.add('h2',b.x+10,b.y);g.stijg=true;bel('H₂');
+      // zonder chloride reageert water aan de plus: 2 H₂O → O₂ + 4 H⁺ (per 2 H₂)
+      const plus=ANKERS.find(a=>a.anker==='anode');if(plus&&b.n%4===0&&!box.P.some(p=>p.type==='cl')&&!plus.n){const o=box.add('o2',plus.x-12,plus.y);o.stijg=true;for(let i=0;i<4;i++)box.add('h',plus.x-14,plus.y+(i-1.5)*10);}}}}
   else if(b.type==='h'){/* twee H⁺ ontmoeten elkaar niet */}
   vernieuwStatus();
 }
 box.onMeet=(p,t)=>{
   if(p.type==='h'&&(BASISTYPE.has(t.type)||t.type==='anker'))reageer(p,t);
+  else if(p.type==='cl'&&t.anker==='anode'&&ANKERS.includes(t)){ // aan de plus: 2 Cl⁻ → Cl₂
+    box.remove(p);t.n++;if(t.n%2===0){const g=box.add('cl2',t.x-12,t.y);g.stijg=true;g.ring=1;}vernieuwStatus();}
   else if(BASISTYPE.has(p.type)&&t.type==='h'){reageer(t,p);if(p.half&&box.P.includes(p)){const n=vrijeH(new Set([p]))[0];if(n){p.target=n;n.gereserveerd=true;}}}
 };
 const vrijeH=(skip=new Set())=>box.P.filter(p=>p.type==='h'&&!p.target&&!p.gereserveerd&&!skip.has(p));
@@ -152,14 +156,15 @@ function voegToe(tel){
 let tik=0;
 function proefTik(){
   if(B.gepauzeerd||TAB_VERBORGEN())return;
-  for(const a of ANKERS){if(a.anker==='anode')continue;const onderweg=box.P.filter(p=>p.target===a).length;if(onderweg<2){const h=vrijeH()[0];if(h){h.target=a;}}}
+  for(const a of ANKERS){const onderweg=box.P.filter(p=>p.target===a).length;if(onderweg<2){const h=a.anker==='anode'?box.P.find(p=>p.type==='cl'&&!p.target):vrijeH()[0];if(h){h.target=a;}}}
 }
-setInterval(()=>{if(minderBeweging()){for(const a of ANKERS){if(a.anker==='anode')continue;let h;let n=0;while((h=vrijeH()[0])&&n<2){reageer(h,a);n++;}}}else proefTik();},650);
+setInterval(()=>{if(minderBeweging()){for(const a of [...ANKERS]){if(a.anker==='anode'){for(const p of box.P.filter(q=>q.type==='cl').slice(0,2))box.onMeet(p,a);continue;}let h;let n=0;while((h=vrijeH()[0])&&n<2){reageer(h,a);n++;}}}else proefTik();},650);
 function TAB_VERBORGEN(){return document.hidden;}
 // elektroden en metaal tekenen over het vat
 const tekenVat=box.draw.bind(box);
 box.draw=()=>{for(const a of ANKERS){a.x=a.ax;a.y=a.ay;a.vx=a.vy=0;}
   tekenVat();const c=box.ctx;
+  for(const p of box.P)if(p.type==='cl2')for(const s of [-1,1]){c.beginPath();c.arc(p.x+s*6,p.y,7.5,0,7);c.fillStyle='#7a2d8f';c.fill();c.lineWidth=1.4;c.strokeStyle='#4d1a5c';c.stroke();}
   for(const a of ANKERS){
     if(a.anker==='kathode'||a.anker==='anode'){c.fillStyle='#55595f';c.fillRect(a.ax-4,24,8,box.H-48);c.fillStyle='#1d211c';c.font='700 15px system-ui,sans-serif';c.fillText(a.anker==='kathode'?'−':'+',a.ax-4,20);}
     if(a.anker==='mg'){c.fillStyle='#b9c6d3';c.strokeStyle='#1d211c';c.lineWidth=1.4;c.fillRect(a.ax-50,a.ay,100,8);c.strokeRect(a.ax-50,a.ay,100,8);c.fillStyle='#1d211c';c.font='600 11px system-ui,sans-serif';c.fillText('magnesium',a.ax-28,a.ay-4);}
@@ -167,15 +172,17 @@ box.draw=()=>{for(const a of ANKERS){a.x=a.ax;a.y=a.ay;a.vx=a.vy=0;}
   }
 };
 let rafVat=0,laatst=0;
-function frame(t){const dt=Math.min(.05,(t-(laatst||t))/1000);laatst=t;if(!B.gepauzeerd&&!$('#vat').hidden&&!document.hidden)box.step(dt);else if(!$('#vat').hidden)box.draw();rafVat=requestAnimationFrame(frame);}
+function frame(t){const dt=Math.min(.05,(t-(laatst||t))/1000);laatst=t;if(!B.gepauzeerd&&!document.hidden)box.step(dt); /* ook bij het bekerglas doorrekenen: dezelfde proef */else if(!$('#vat').hidden)box.draw();rafVat=requestAnimationFrame(frame);}
 rafVat=requestAnimationFrame(frame);
 function drift(aan){for(const p of box.P){p.drift=aan?(pos.has(p.type)?-16:neg.has(p.type)?16:0):0;}}
 
 /* ---------- toestand → pH, kleur, lampje ---------- */
 function huidigePH(){if(B.titratie)return null;const t=telling();
   if(B.stof&&!Object.keys(t).length)return K.stof(B.stof).pH===7?7:K.verdund(K.stof(B.stof).pH,Math.log10(B.f));
+  if(B.stof&&K.stof(B.stof).soort==='base'&&t.z&&!t.h&&!t.oh&&!t.co3&&!t.nh3)return K.verdund(K.stof(B.stof).pH,Math.log10(B.f)); // zeepsop
   return K.phVanVat(t,{f:B.f,zuurRef:B.zuurRef});}
 function geleidt(){const t=telling();return Object.keys(t).some(k=>pos.has(k)||neg.has(k));}
+const zwakLicht=()=>{const t=telling();return Object.keys(t).reduce((s,k)=>s+(pos.has(k)||neg.has(k)?t[k]:0),0)<=4;}; // weinig ionen = zwak lampje
 let belTimer=0;
 function bel(soort){B.bellen=Date.now();B.belSoort=soort;clearTimeout(belTimer);if(!$('#glas').hidden)tekenGlas();belTimer=setTimeout(()=>{if(!$('#glas').hidden)tekenGlas();},2600);}
 function vernieuwStatus(){if(!$('#glas').hidden)tekenGlas();legenda();if(TAB==='vrij')vrijStatus();box.tint=B.ind&&!B.verberg&&huidigePH()!=null?licht(indicatorKleur(B.ind,huidigePH()),.72):'#ffffff';}
@@ -198,9 +205,9 @@ function tekenGlas(){
   if(B.lamp){svg+=`<path d="M150 112 V60 H170 V30 M210 112 V60 H190 V30" fill="none" stroke="#1d211c" stroke-width="2"/>
     <rect x="146" y="112" width="8" height="90" fill="#55595f"/><rect x="206" y="112" width="8" height="90" fill="#55595f"/>
     <text x="144" y="226" font-size="15" font-weight="700" fill="#1d211c">−</text><text x="204" y="226" font-size="15" font-weight="700" fill="#1d211c">+</text>
-    <circle cx="180" cy="22" r="14" fill="${lampAan?'#ffd23f':'#eef1f4'}" stroke="#1d211c" stroke-width="2"/>${lampAan?'<circle cx="180" cy="22" r="22" fill="#ffd23f" fill-opacity=".35"/>':''}
-    <text x="200" y="20" font-size="12" fill="#1d211c">${lampAan?'lampje brandt':'lampje uit'}</text>`;
-    if(lampAan&&belActief&&B.belSoort==='H₂')svg+=bellen(150,190,7);}
+    <circle cx="180" cy="22" r="14" fill="${lampAan?(zwakLicht()?'#fbe9a6':'#ffd23f'):'#eef1f4'}" stroke="#1d211c" stroke-width="2"/>${lampAan&&!zwakLicht()?'<circle cx="180" cy="22" r="22" fill="#ffd23f" fill-opacity=".35"/>':''}
+    <text x="200" y="20" font-size="12" fill="#1d211c">${lampAan?(zwakLicht()?'brandt zwak':'lampje brandt'):'lampje uit'}</text>`;
+    if(lampAan&&belActief&&B.belSoort==='H₂')svg+=bellen(150,190,7)+bellen(210,190,4);}
   if(B.metaal){svg+=`<rect x="150" y="216" width="60" height="7" fill="#b9c6d3" stroke="#1d211c" stroke-width="1.2"/>`;if(belActief&&B.belSoort==='H₂')svg+=bellen(180,210,8);}
   if(B.kalk){svg+=`<ellipse cx="180" cy="219" rx="26" ry="7" fill="#efeee6" stroke="#1d211c" stroke-width="1.2"/>`;if(belActief&&B.belSoort==='CO₂')svg+=bellen(180,210,8);}
   if(!B.metaal&&!B.kalk&&!B.lamp&&belActief&&B.belSoort==='CO₂')svg+=bellen(180,200,8);
@@ -211,7 +218,7 @@ function tekenGlas(){
   if(B.ind&&!papier&&!B.verberg){svg+=`<text x="180" y="104" text-anchor="middle" font-size="12" fill="#1d211c">+ ${esc(INDICATOREN.find(i=>i.id===B.ind).naam)}</text>`;}
   svg+=`<text x="180" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1d211c">${B.verberg?'?':s?esc(s.naam):''}${B.f>1&&!B.verberg?` (${B.f}× verdund)`:''}</text></svg>`;
   $('#glas').innerHTML=svg;
-  $('#glas').setAttribute('aria-label',`Bekerglas met ${B.verberg?'een onbekende oplossing':s?s.naam:'oplossing'}${B.meter&&ph!=null&&!B.verberg?`, pH ${K.komma(ph)}`:''}${B.ind&&!B.verberg?`, ${INDICATOREN.find(i=>i.id===B.ind).naam}: ${kleurNaam(B.ind,ph??7)}`:''}${B.lamp?(lampAan?', het lampje brandt':', het lampje brandt niet'):''}`);
+  $('#glas').setAttribute('aria-label',`Bekerglas met ${B.verberg?'een onbekende oplossing':s?s.naam:'oplossing'}${B.meter&&ph!=null&&!B.verberg?`, pH ${K.komma(ph)}`:''}${B.ind&&!B.verberg?`, ${INDICATOREN.find(i=>i.id===B.ind).naam}: ${kleurNaam(B.ind,ph??7)}`:''}${B.lamp?(lampAan?', het lampje brandt'+(zwakLicht()?' zwak':''):', het lampje brandt niet'):''}`);
 }
 function tekenTitratie(){
   const id=IND_NAAM[B.indNaam]||'fenolftaleine';
@@ -244,7 +251,7 @@ $('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;box.paused=B.gepauzeerd;$('#
 function legenda(){
   const el=$('#legenda');if($('#vat').hidden){el.innerHTML='';return;}
   const t=telling(),types=['h2o',...Object.keys(t).filter(k=>DEELTJES[k])];
-  el.innerHTML=types.map(k=>`<span><canvas data-ic="${k}" aria-hidden="true"></canvas>${k==='h'?hLabel():esc(DEELTJES[k].f)} <span class="small">${esc(DEELTJES[k].naam)}</span></span>`).join('')+'<span class="small">1 deeltje = een vaste hoeveelheid (model)</span>';
+  el.innerHTML=types.map(k=>`<span><canvas data-ic="${k}" aria-hidden="true"></canvas>${k==='h'?hLabel():esc(DEELTJES[k].f)} <span class="small">${esc(DEELTJES[k].naam)}</span></span>`).join('')+(t.cl2?'<span><svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-5" r="6" fill="#7a2d8f" stroke="#4d1a5c"/><circle cx="5" r="6" fill="#7a2d8f" stroke="#4d1a5c"/></svg>Cl₂ <span class="small">chloor (gas)</span></span>':'')+'<span class="small">1 deeltje = een vaste hoeveelheid (model)</span>';
   el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:24}));
 }
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
@@ -396,7 +403,7 @@ const VOORSPEL=[['','Wat verwacht je? (mag ook overslaan)'],['niets','Er gebeurt
 let V=lees('vrij',{i:0,ind:'rodekoolsap',meter:true});
 function startVrij(){const s=K.ALLE[V.i]||K.ALLE[0];zetBeeld({stof:s.id,indicator:V.ind||null,meter:V.meter});B.zuurRef=s.soort==='zuur'?s:K.stof('zoutzuur');}
 function vrijStatus(){const ph=huidigePH(),t=telling(),el=$('#vtel');if(!el)return;
-  el.innerHTML=Object.entries(t).map(([k,n])=>`<tr><td><canvas data-ic="${k}" aria-hidden="true"></canvas> ${k==='h'?hLabel():esc(DEELTJES[k]?.f||k)}</td><td>${esc(DEELTJES[k]?.naam||'')}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan="3">alleen watermoleculen</td></tr>';
+  el.innerHTML=Object.entries(t).filter(([k])=>DEELTJES[k]).map(([k,n])=>`<tr><td><canvas data-ic="${k}" aria-hidden="true"></canvas> ${k==='h'?hLabel():esc(DEELTJES[k]?.f||k)}</td><td>${esc(DEELTJES[k]?.naam||'')}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan="3">alleen watermoleculen</td></tr>';
   el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:22}));
   const p=$('#vph');if(p)p.textContent=ph==null?'':`pH ${K.komma(ph)} · ${ph<7?'zuur':ph>7?'basisch':'neutraal'}${B.ind?` · ${INDICATOREN.find(i=>i.id===B.ind).naam}: ${kleurNaam(B.ind,ph)}`:''}`;
   const s=K.stof(B.stof);caption(esc(groot(s.naam)),esc(`${s.notatie||s.uit}${ph!=null?` · pH ${K.komma(ph)}`:''}`));
@@ -440,7 +447,7 @@ function renderVrij(){
   $('#vlamp').onclick=()=>{const was=B.lamp;B.lamp=!B.lamp;$('#vlamp').textContent=B.lamp?'Stroom uit':'Lampje (stroom aan)';
     legeAnkersVan(['kathode','anode']);
     if(B.lamp){const g=geleidt();drift(g);if(g&&zuur()){anker('kathode',18,box.H/2);anker('anode',box.W-18,box.H/2);}
-      meld(g?['lamp',...(zuur()?['bellen']:[])]:['niets'],g?`<b>Het lampje brandt.</b> Er zijn vrij bewegende ionen. ${zuur()?'De H⁺-ionen gaan naar de negatieve elektrode. Daar ontstaat waterstofgas (elektrolyse).':'Positieve ionen gaan naar de −, negatieve naar de +.'}`:'<b>Het lampje brandt niet.</b> Er zijn geen vrij bewegende ionen, alleen ongeladen moleculen.');}
+      meld(g?['lamp',...(zuur()?['bellen']:[])]:['niets'],g?`<b>Het lampje brandt${zwakLicht()?' zwak':''}.</b> Er zijn ${zwakLicht()?'maar weinig ':''}vrij bewegende ionen. ${zuur()?`De H⁺-ionen gaan naar de negatieve elektrode. Daar ontstaat waterstofgas (elektrolyse). Aan de plus ontstaat ${telling().cl?'chloorgas uit Cl⁻':'zuurstofgas'}.`:'Positieve ionen gaan naar de −, negatieve naar de +.'}`:'<b>Het lampje brandt niet.</b> Er zijn geen vrij bewegende ionen, alleen ongeladen moleculen.');}
     else{drift(false);$('#vfb').className='fb';$('#vfb').textContent='';}
     vernieuwStatus();};
   $('#vmg').onclick=()=>{if(B.metaal)return;B.metaal=true;anker('mg',box.W/2,box.H-22);
@@ -467,7 +474,7 @@ const WALK=[
   {t:'2. Een indicator verandert van kleur',p:'Een <b>indicator</b> krijgt een andere kleur als de zuurgraad verandert. Rodekoolsap is rood in een zuur en groen in een sterke base. Proeven doe je nooit!',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn'},
   {t:'3. Een zuur lost op in water',p:'Een zuur is een <b>moleculaire stof</b>. In water splitst het molecuul in een <b>H⁺-ion</b> en een <b>zuurrest-ion</b>. Kijk naar de gele kringetjes.',b:{vat:{hcl:6},deeltjes:true},na:{splits:true},f:'HCl(g) → H⁺(aq) + Cl⁻(aq)'},
   {t:'4. Ionen geleiden stroom',p:'In zoutzuur bewegen de ionen vrij rond. Zet je stroom op twee elektroden, dan bewegen ze naar de plus of de min. Het lampje <b>brandt</b>.',b:{stof:'zoutzuur'},na:{lamp:true},f:'vrije ionen → stroom'},
-  {t:'5. Elektrolyse: waterstof aan de min',p:'De positieve H⁺-ionen gaan naar de <b>negatieve elektrode</b>. Daar worden twee H⁺ samen één <b>waterstofmolecuul</b>, H₂.',b:{stof:'zoutzuur',deeltjes:true},na:{elektrolyse:true},f:'2 H⁺ → H₂ aan de −'},
+  {t:'5. Elektrolyse: waterstof aan de min',p:'De positieve H⁺-ionen gaan naar de <b>negatieve elektrode</b>. Daar worden twee H⁺ samen één <b>waterstofmolecuul</b>, H₂. Aan de <b>positieve elektrode</b> worden twee Cl⁻-ionen samen één <b>chloormolecuul</b>, Cl₂.',b:{stof:'zoutzuur',deeltjes:true},na:{elektrolyse:true},f:'2 H⁺ → H₂ aan de − · 2 Cl⁻ → Cl₂ aan de +'},
   {t:'6. Etsen: zuur tast metaal aan',p:'Een zuur reageert met een <b>onedel metaal</b>, zoals magnesium, zink of ijzer. Er ontstaat waterstofgas. Metaal bewerken met een zuur heet <b>etsen</b>.',b:{stof:'zoutzuur',deeltjes:true},na:{metaal:true},f:'Mg(s) + 2 H⁺(aq) → Mg²⁺(aq) + H₂(g)'},
   {t:'7. Een base neemt H⁺ op',p:'Een <b>base</b> is een deeltje dat H⁺ kan opnemen: <b>OH⁻</b>, <b>O²⁻</b>, <b>CO₃²⁻</b> of <b>NH₃</b>. Natronloog bevat OH⁻; ammonia bevat NH₃ (opgelost ammoniakgas).',b:{stof:'natronloog',deeltjes:true,indicator:'fenolftaleine',meter:true},f:'OH⁻ · O²⁻ · CO₃²⁻ · NH₃'},
   {t:'8. Zuur + base: neutraliseren',p:'Druppel je natronloog bij zoutzuur, dan pakt elke OH⁻ een H⁺. Er ontstaat <b>water</b>. De oplossing wordt minder zuur, en bij precies genoeg base <b>neutraal</b>.',b:{stof:'zoutzuur',deeltjes:true,indicator:'broomthymolblauw',meter:true},na:{mix:'natronloog'},f:'H⁺(aq) + OH⁻(aq) → H₂O(l)'},
