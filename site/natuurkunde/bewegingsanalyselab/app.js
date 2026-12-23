@@ -125,10 +125,12 @@ function createViewer(root, measure) {
     const results = spec.configs.map((c, i) => sample(id, c, staticTimes ? staticTimes[i] : t));
     const acts = results.map(({r}, i) => spec.act ? activity(id, r, spec.configs[i]) : {muscles:{}, joints:{}});
     const numbers = [...new Set(acts.flatMap(a => Object.keys(a.muscles)))].filter(k => spec.muscles || spec.act);
+    // A en B delen één krachtenschaal, zodat je de pijlen naast elkaar kunt vergelijken
+    const peakForce = Math.max(...results.map(({r}) => r.peakForce || 0));
     results.forEach(({r, path}, i) => {
       const p = panels[i];
       const scene = sizeOf(p.canvas, p.ctx, aspect);
-      const out = paintScene(scene, id, r, {config:spec.configs[i], path, zoom:spec.zoom, showMuscles:spec.muscles, showJoints:spec.joints,
+      const out = paintScene(scene, id, r, {config:spec.configs[i], path, zoom:spec.zoom, showMuscles:spec.muscles, showJoints:spec.joints, peakForce,
         lines:spec.lines, act:acts[i], numbers:spec.muscles ? numbers : [], front:spec.front && id === 'springen', time:staticTimes ? staticTimes[i] : t});
       p.canvas.setAttribute('aria-label', `${spec.labels[i]}. ${r.phase}.` + (spec.muscles && numbers.length ? ' Spieren die werken: ' + numbers.filter(k => acts[i].muscles[k]).map(k => muscles[k].naam).join(', ') + '.' : ''));
       // aanwijspunten

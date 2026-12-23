@@ -1,6 +1,6 @@
 import {zuigerweg,arbeidsslagenPerMinuut} from '../motorenlab/kern.js';
 import {gear, motor, shaft, bolt} from '../machines/beeld.js';
-import {repeat,frame,label,arrow,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
 import {tankView,ballastChannel,ballastDirection,ballastPitch,ballastShift} from './ballastbeeld.js';
 
 const outlines = {
@@ -39,12 +39,13 @@ function ship(p,body='') {
 const exteriorWater = (y,t) => `<path d="M0 ${y}H640V360H0Z" fill="url(#sea)" opacity=".27"/>${stream(`M0 ${y}H640`,t,'#247290',1.25)}`;
 function flotation(p,r,t) {
   const y=235, shift=y-171-82*(1-r.draft/r.height);
-  const height = force => Math.min(93,20+force*.23);
+  // Gewicht en opwaartse kracht op dezelfde schaal; de pijlpunt van de opwaartse kracht raakt de romp.
+  const schaal = krachtenschaal([r.lift,r.weight],90,'MN');
   return frame('sea',y)+group(`translate(0 ${shift})`,ship(p,
     '<path d="M218 181H483V224H218Z" fill="#344952" stroke="#bbc5c1"/><path d="M220 184H480V224H220Z" fill="url(#deck-grid)"/>'+
     repeat(Math.min(8,Math.ceil(p.cargo/2800)),i=>`<path d="M${228+i*30} 196h25v22h-25Z" fill="url(#copper)" stroke="#3e4b54"/>`)))+
-    exteriorWater(y,t)+arrow(317,242+height(r.lift),317,242,'#005d79')+
-    arrow(317,95,317,95+height(r.weight),'#9b3b22')+
+    exteriorWater(y,t)+schaal.pijl(317,242+schaal.lengte(r.lift),-Math.PI/2,r.lift,'#005d79')+
+    schaal.pijl(317,95,Math.PI/2,r.weight,'#9b3b22')+schaal.lijntje(572,50)+
     label(329,126,'Gewicht')+label(329,294,'Opwaartse kracht')+label(48,226,'Waterlijn')+
     (r.afloat?'':label(320,55,'Rompvolume ontoereikend','middle'));
 }
@@ -52,6 +53,7 @@ function stability(p,r,t) {
   const y=206, a=p.heel;
   const cross='M171 139H469L449 215Q434 272 398 284H242Q207 276 191 215Z';
   const zy=283-r.kg*12, my=283-r.km*12, by=283-r.kb*12, zx=320+r.shift*25;
+  const schaal=krachtenschaal([r.weight],62,'MN');
   const tank='M209 221H431L410 264H231Z';
   const rotation=a*Math.PI/180;
   const bx=320+(by-my)*Math.tan(rotation);
@@ -70,8 +72,8 @@ function stability(p,r,t) {
     <circle cx="${zx}" cy="${zy}" r="5" fill="#aa3b22"/><circle cx="320" cy="${my}" r="5" fill="#6d3682"/>
     <circle cx="${bx}" cy="${by}" r="5" fill="#17688b"/>
     ${label(zx+9,zy-8,'G')}${label(328,my-7,'M')}${label(329+(by-my)*Math.tan(a*Math.PI/180),by+12,'B')}</g>`+
-    exteriorWater(y,t)+arrow(gx,gy+9,gx,gy+69,'#9b3b22',2.4)+
-    arrow(fx,fy-9,fx,fy-69,'#005d79',2.4)+label(60,194,'Vrije waterspiegel');
+    exteriorWater(y,t)+schaal.pijl(gx,gy,Math.PI/2,r.weight,'#9b3b22',2.4)+
+    schaal.pijl(fx,fy,-Math.PI/2,r.weight,'#005d79',2.4)+schaal.lijntje(572,50)+label(60,194,'Vrije waterspiegel');
 }
 function ballast(p,r,t) {
   const pitch=ballastPitch(r.trim);
@@ -89,6 +91,7 @@ function screw(p,r,t) {
   const radius = 62+p.diameter*8;
   const twist = (r.rotation||0)*t*2.7;
   const direction = r.thrust<0?-1:1;
+  const schaal = krachtenschaal([r.thrust],142);
   return frame('sub')+
     (Math.abs(r.thrust)>.01?repeat(7,i=>{
       const y=78+33*i;
@@ -97,7 +100,7 @@ function screw(p,r,t) {
     }):'')+
     shaft(290,180,254,26)+`<ellipse cx="516" cy="180" rx="25" ry="44" fill="url(#gietwerk)" stroke="#314c64" stroke-width="2"/>`+
     rotorDisk(298,180,radius,twist,r.pitch,4,.9)+
-    (Math.abs(r.thrust)>.01?arrow(411,294,411-direction*142,294):'')+
+    (Math.abs(r.thrust)>.01?schaal.pijl(411,294,direction>0?Math.PI:0,r.thrust,'#9a3412')+schaal.lijntje(572,50):'')+
     label(362,320,'Stuwkracht','middle')+label(474,147,'As')+label(87,66,'Waterstroming');
 }
 function cavitation(p,r,t) {
@@ -129,12 +132,13 @@ function topShip(t,p) {
 }
 function maneuver(p,r,t) {
   const scale=1.4, at=([x,y])=>[320+(x-r.x)*scale,181+(y-r.y)*scale];
+  const dwars=r.rudderForce+r.azimuth, schaal=krachtenschaal([dwars],70);
   const trail=r.trail.map(at).map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   return frame('sub')+`<polyline points="${trail} 320,181" fill="none" stroke="#276387" stroke-dasharray="5 6" stroke-width="2.2"/>
     ${repeat(5,i=>`<path d="M70 ${83+i*32}h-18m511 0h18" stroke="#55869b"/>`)}`+
     group(`translate(320 181) rotate(${r.heading*180/Math.PI}) scale(.83)`,
       (r.speed>.1?repeat(4,i=>stream(`M-96 ${(i-1.5)*5}Q-144 ${(i-1.5)*13} -235 ${(i-1.5)*34}`,t,'#e8ffff')):'')+
-      topShip(t,p)+(Math.abs(r.rudderForce+r.azimuth)>0?arrow(-78,0,-78,Math.sign(r.rudderForce+r.azimuth)*54):''))+
+      topShip(t,p)+schaal.pijl(-78,0,Math.sign(dwars)*Math.PI/2,dwars,'#9a3412'))+schaal.lijntje(572,50,.83)+
     label(35,42,'Bovenaanzicht')+label(36,326,r.brake?'Stopproef loopt':'Vaarspoor · recente posities')+label(597,326,'N ↑','end');
 }
 function drive(p,r,t) {
@@ -168,6 +172,7 @@ function drive(p,r,t) {
     arrow(124,305,550,305,'#97602d',2.4)+label(85,310,'Bron','end');
 }
 function resistance(p,r,t) {
+  const schaal=krachtenschaal([r.total],150);
   const width=Math.min(115,22+r.wave*.5), sea=226, plan=p.type==='Planerende romp';
   const wave=(x,y,n,sign)=>`M${x} ${y}`+repeat(n,i=>`q${sign*19} ${-width/(1+i)*.37} ${sign*35} 0 t${sign*35} 0`);
   const body=plan?`<path d="M111 186H489L535 165Q524 211 487 233L119 244Z" fill="url(#shell)" stroke="#344c63" stroke-width="3"/>
@@ -179,7 +184,7 @@ function resistance(p,r,t) {
     (p.speed>0?repeat(4,i=>stream(wave(529-i*7,sea+i*16,3,1),t*p.speed/6,'#146c93',1.6)+
       stream(wave(136+i*19,sea+i*16,3,-1),t*p.speed/6,'#2b83a2',1.4)):'')+
     label(556,283,'Boeggolf')+label(44,280,'Hekgolf')+
-    (r.total>0?arrow(319,314,319-Math.min(155,30+r.total),314):'')+label(331,319,'Weerstand');
+    schaal.pijl(319,314,Math.PI,r.total,'#9a3412')+schaal.lijntje(572,50)+label(331,319,'Weerstand');
 }
 function submarine(p,r,t) {
   const shift=34*Math.min(1,r.depth/120)-18;

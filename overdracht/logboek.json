@@ -11017,6 +11017,29 @@
     ]
   },
   {
+    "id": "officiele-gevarensymbolen",
+    "publicatiedatum": null,
+    "titel": "Gevarensymbolen: de officiële pictogrammen",
+    "omschrijving": "In de oefentoetsen, bij Zuren en basen en in de presentatie Stoffen en mengsels zie je nu de officiële gevarensymbolen, scherp op elk scherm. Bij Veilig werken hangt het echte bord van de nooduitgang.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2044
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/_beelden.js",
+      "scheikunde/zuren-basen/index.html",
+      "presentatielab/dias/stoffen-en-mengsels.dias.js",
+      "natuurkunde/veilig-werken/beeld.js",
+      "natuurkunde/veilig-werken/borden.js"
+    ]
+  },
+  {
     "id": "toetslab-aardrijkskunde-klas2",
     "publicatiedatum": null,
     "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
@@ -11101,6 +11124,74 @@
       "onderdelen.js",
       "img/elektromotorlab.jpg",
       "toetslab/banken/elektromotoren.vragen.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal",
+    "omschrijving": "In de natuurkundelabs met krachten staat nu een lijntje met het aantal newton. Zo kun je aan de lengte van een pijl zien hoe groot de kracht is.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten",
+    "url": "natuurkunde/kracht-en-beweging/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2043
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/gravitatielab/index.html",
+      "natuurkunde/bewegingsanalyselab/figuur.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-techniek",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal bij Techniek",
+    "omschrijving": "Bij onder meer kranen, bruggen, schepen en de fiets zie je nu aan de lengte van een pijl hoe groot de kracht is. Het lijntje in de tekening geeft de schaal.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Krachten in de techniek",
+    "url": "techniek/hijstechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2047
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/beeld.js",
+      "techniek/hijstechnieklab/drawing.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/autotechnieklab/beeld.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-presentatie",
+    "publicatiedatum": null,
+    "titel": "Presentatie Krachten: schaal bij de pijlen",
+    "omschrijving": "In de presentatie over krachten staat nu bij elke figuur met newton een lijntje dat de schaal geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Presentatie Krachten",
+    "url": "presentatielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2048
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/krachten.dias.js"
     ]
   },
   {
