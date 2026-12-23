@@ -11323,5 +11323,25 @@
       "biologie/zenuwcellen/vragen.js",
       "biologie/zenuwcellen/inhoud.js"
     ]
+  },
+  {
+    "id": "hormonen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hormonen en regelkringen",
+    "omschrijving": "Zet een schakel van een regelkring uit en zie wat er gebeurt. Volg de bloedglucose na een maaltijd bij mensen met en zonder diabetes, en zoek uit waar een storing in de schildklierketen zit.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/index.html",
+      "biologie/hormonen/lab.js",
+      "biologie/hormonen/vragen.js",
+      "biologie/hormonen/inhoud.js"
+    ]
   }
 ]
