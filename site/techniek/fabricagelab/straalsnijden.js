@@ -101,7 +101,7 @@ function thermisch(id,proces,summary,steps,vragen) {
     model:(p,t)=>snijmodel({...p,proces},t),
     draw:(p,s,t,v)=>snijbeeld({...p,proces},s,t,v),
     metrics:s=>[metric('Fase',s.voorwarmt?'Voorverwarmen':!s.actief?'Snede bekijken':s.diepte===0?'Geen oxidatiesnede':'Snijden'),
-      metric('Modeldiepte',s.diepte,'mm',1),metric('Resultaat',s.diepte===0?'Geen snede in dit voorbeeld':s.door?'Doorgaand':'Onvolledig')],
+      metric('Modeldiepte',s.diepte,'mm',1),metric('Resultaat',s.voorwarmt?'Nog geen snede':s.diepte===0?'Geen snede in dit voorbeeld':s.door?'Doorgaand':'Onvolledig')],
     steps
   },vragen);
 }

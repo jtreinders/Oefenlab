@@ -102,6 +102,11 @@ with sync_playwright() as pw:
             if naam=="ultrasoon-echo":
                 expect(page.locator("#meting")).to_contain_text("Achterwandecho ontvangen")
                 assert "16,27 µs" in page.locator("#meting").inner_text()
+                page.locator("#p-positie").evaluate("e=>{e.value=20;e.dispatchEvent(new Event('input',{bubbles:true}));}")
+                expect(page.locator("#meting dd").first).to_have_text("0,00 µs")
+                speel(4800)
+                expect(page.locator("#meting dd").nth(1)).to_have_text("—")
+                expect(page.locator("#meting dd").nth(2)).to_have_text("16,27 µs")
             if naam=="warmtebehandeling-huid":
                 for andere in ("Microstructuur","Fe–C-fasendiagram","TTT-schema"):
                     page.locator("#overlay").select_option(andere)
@@ -113,6 +118,17 @@ with sync_playwright() as pw:
                     speel(8000)
                     assert svg.inner_html()!=voor,proces
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(breedte,module)
+
+        open_lab(las,"ultrasoon")
+        meettijd=page.locator("#meting dd").first
+        speel(880)
+        normaal=float(meettijd.inner_text().split()[0].replace(",","."))
+        page.locator("#reset").click()
+        page.locator("#slow").click()
+        speel(880)
+        traag=float(meettijd.inner_text().split()[0].replace(",","."))
+        assert .16 < traag/normaal < .39, (breedte,normaal,traag)
+        page.locator("#slow").click()
 
         open_lab(las,"laser")
         page.locator("#slow").click()

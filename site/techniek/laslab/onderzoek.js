@@ -165,7 +165,7 @@ function echo(p,s,t,v) {
 }
 export const echoModule=les({
   id:'ultrasoon',title:'Ultrasoon onderzoek',summary:'Schuif de meetkop over de plaat. Volg de puls en kijk wanneer een echo binnenkomt.',
-  overlays:['Doorsnede en live grafiek'],resetOnInput:false,
+  overlays:['Doorsnede en live grafiek'],
   inputs:[choice('fout','Proefstuk',['Met defect','Zonder defect']),range('positie','Positie meetkop','%',53,6,94),
     range('diepte','Diepte foutvlak','mm',23,10,37)],
   model:echoModel,draw:echo,

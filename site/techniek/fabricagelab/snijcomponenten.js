@@ -121,8 +121,8 @@ export function snijzone(p,s,t,v,x,plaatY,plaatH,detail=false) {
       ...(detail?[]:[[abrasief?'Water en abrasief':'Wateraanvoer',83,170,x+26,113],['Hogedrukpomp',65,61,100,95]])]:oxidatie?[['Voorverwarming',78,135,x-15,182],['Zuurstofkanaal',466,82,x,103]]:
       plasma?[['Elektrode',89,87,x,120],['Gasmondstuk',511,143,x+10,155]]:
       [['Focuslens',83,97,x,97],['Hulpgas',515,137,x+19,124,'end']]),
-      ['Plaat',570,179,519,plaatY+8,'end'],[oxidatie?'Oxidatiefront':water?'Erosiefront':'Snijfront',563,237,snijpunt,plaatY+doel*.39,'end'],
-      [water?'Opvangbak':oxidatie?'Oxiden':'Materiaalafvoer',567,detail?272:331,s.door?snijpunt:496,s.door?afloop+13:afloop,'end']];
+      ['Plaat',570,179,519,plaatY+8,'end'],[s.voorwarmt?'Voorverwarmde plek':oxidatie?'Oxidatiefront':water?'Erosiefront':'Snijfront',563,237,snijpunt,plaatY+doel*.39,'end'],
+      ...(water||s.fase>0?[[water?'Opvangbak':oxidatie?'Oxiden':'Materiaalafvoer',567,detail?272:331,s.door?snijpunt:496,s.door?afloop+13:afloop,'end']]:[])];
   const schaal=detail?1.26:1;
   const middelpuntY=181;
   return werkvloer()+`<g transform="translate(${x*(1-schaal)} ${middelpuntY*(1-schaal)}) scale(${schaal})">`+bed(80,292,475)+
@@ -137,5 +137,5 @@ export function snijzone(p,s,t,v,x,plaatY,plaatH,detail=false) {
     metLabels(labels.map(([naam,lx,ly,px,py,align])=>[naam,lx,ly,Math.max(7,Math.min(633,x+(px-x)*schaal)),
       middelpuntY+(py-middelpuntY)*schaal,align]))+
     (detail?r(73,312,246,30,'#f3f7fa',5):'')+
-    text(!s.door&&doel>0?'Groef zonder doorgaande snede':s.graveer?'Gegraveerd oppervlak':s.door?'Doorgaande snede':'Nog geen snede',89,detail?332:336,'start');
+    text(s.voorwarmt?'Voorverwarmen · nog geen snede':s.fase===0?'Nog geen snede':!s.door&&doel>0?'Groef zonder doorgaande snede':s.graveer?'Gegraveerd oppervlak':s.door?'Doorgaande snede':'Nog geen snede',89,detail?332:336,'start');
 }

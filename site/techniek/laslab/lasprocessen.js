@@ -93,7 +93,7 @@ function laserlassen(p,s,t,v) {
     ${s.actief&&s.dieplas?pad(`M-2 ${oppervlak-1}Q-7 ${oppervlak+gesmolten*.58} -3 ${oppervlak+gesmolten*.66}Q4 ${oppervlak+gesmolten*.42} 3 ${oppervlak-1}Z`,'#633142','#fff6b8',1):''}
     </g>`+
     metLabels([['Laserbron',90,54,s.x-45,51],['Focuslens',515,113,s.x+21,138],
-      [s.dieplas?'Dampkanaal':'Warmtegeleiding',545,198,s.x,244,'end'],
+      [s.klok===0?'Onbewerkte voeg':!s.actief?'Lasdoorsnede':s.dieplas?'Dampkanaal':'Warmtegeleiding',545,198,s.x,244,'end'],
       ['Gestolde naad',91,329,Math.max(195,s.x-65),252],
       ['Warmte-beïnvloede zone',552,328,Math.max(205,s.x-44),239+gesmolten*.91,'end']]);
 }
