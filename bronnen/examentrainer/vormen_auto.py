@@ -7,7 +7,7 @@ Met de hand gemaakte vormen staan in bronnen/examentrainer/vormen-hand/<vak>.jso
 Alleen wat zeker is, wordt omgezet; bij twijfel over de punten kijkt de leerling zelf na ("s" ontbreekt).
 """
 import json,os,re,sys
-HIER=os.path.dirname(os.path.abspath(__file__)); SITE=os.path.join(HIER,'..','..','site','examentrainer')
+HIER=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER); SITE=os.path.join(HIER,'..','..','site','examentrainer')
 TEL={'een':1,'één':1,'twee':2,'drie':3,'vier':4,'vijf':5,'zes':6,'zeven':7,'acht':8,'negen':9,'tien':10}
 VAK='☐'; STIP=re.compile(r'(?:…|\.{4,}|_{3,})(?:[ ….]*(?:…|\.{4,}|_{3,}))*[.…]*')
 LABEL='*Uitwerkbijlage:*'; KRUIS=('x','×','✗','✘','☒','✓','☑')
@@ -214,6 +214,7 @@ def zet_om(q):
     if s: return {'v':s[1],'knip':s[0]}
     return None
 if __name__=='__main__':
+    import vormen_boekje as boekje   # vmbo-BB: invullen in het opgavenboekje
     idx=json.load(open(SITE+'/data/index.json')); wil=sys.argv[1:]; HAND={}
     for f in sorted(os.listdir(HIER+'/vormen-hand')): HAND.update(json.load(open(f'{HIER}/vormen-hand/{f}')))
     for vak in idx['vakken']:
@@ -224,6 +225,7 @@ if __name__=='__main__':
                 if hand[q['id']]: uit[q['id']]=hand[q['id']]
                 continue
             v=zet_om(q)
-            if v: uit[q['id']]=na(v); a+=1
+            if '-BB-' in q['ex'] and not (v and v.get('s')): v=boekje.zet_om(q,(b['contexten'].get(f"{q['ex']}|{q['ctx']}") or {}).get('tekst',''),v) or v
+            if v: uit[q['id']]=na(v) if 'v' in v else v; a+=1
         if uit: open(f"{SITE}/vormen/{vak['id']}.json",'w',encoding='utf-8').write('{\n'+',\n'.join(json.dumps(k)+': '+json.dumps(x,ensure_ascii=False) for k,x in uit.items())+'\n}\n')
         print(vak['id'],'met de hand',len(uit)-a,'automatisch',a,'waarvan zelf nagekeken',sum('s' in x for k,x in uit.items() if k not in hand))

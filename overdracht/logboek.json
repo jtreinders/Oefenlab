@@ -11692,5 +11692,20 @@
       "scheikunde/reactiesnelheid/model.js",
       "scheikunde/reactielab.html"
     ]
+  },
+  {
+    "id": "examentrainer-vmbo-bb",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: 131 examens voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met basisberoeps-examens NaSk1, wiskunde, biologie, Nederlands en Engels. Alle examens werken ook in Digitaal examen oefenen: je kruist aan, vult tabellen in en tekent in de grafiek of foto.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": []
   }
 ]
