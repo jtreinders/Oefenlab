@@ -22,11 +22,13 @@ function motor(x,y,angle=0) {
     <g transform="translate(22 55) rotate(${angle})" fill="#95b3c5"><path d="M0 0q-10-12 0-17 13 3 0 17q12-10 17 0-3 13-17 0q10 12 0 17-13-3 0-17q-12 10-17 0 3-13 17 0Z"/><circle r="4" fill="#c0d0d8"/></g>
     ${steel(51,11,45,19)}${screw(58,18)}${screw(88,18)}`);
 }
-function gauge(x,y,name){
+// De wijzer verschijnt pas als deze druk gemeten is; anders verraadt hij het antwoord.
+function gauge(x,y,name,waarde,max){
+  const hoek=typeof waarde==='number'?-133+264*Math.min(1,Math.max(0,waarde/max)):null;
   return group(x,y,`<circle r="29" fill="url(#diag-steel)" stroke="#334d5e" stroke-width="2"/>
   <circle r="23" fill="#fcfdff" stroke="#5b7689"/>${Array.from({length:9},(_,i)=>`<path transform="rotate(${-133+i*33})" d="M0-19v4" stroke="#40586b"/>`).join('')}
-  <path d="M0 0l-10-8" stroke="#9e542d" stroke-width="2"/><circle r="3" fill="#425d71"/>
-  <text x="0" y="12" text-anchor="middle" font-size="9">${name}</text>`);
+  ${hoek===null?'<text y="-4" text-anchor="middle" font-size="13" font-weight="700">?</text>':`<path d="M0 3V-15" transform="rotate(${hoek})" stroke="#9e542d" stroke-width="2.5"/><circle r="3" fill="#425d71"/>`}
+  <text x="0" y="12" text-anchor="middle" font-size="9">${name}</text><text y="-34" text-anchor="middle" font-size="11">0 – ${max}</text>`);
 }
 function panel(x,y,name,labels){
   return group(x,y,shadow(59,106,65)+`<path d="M0 9L111 0l12 12v82l-12 12H0Z" fill="#8298a7" stroke="#364f61" stroke-width="2"/>
@@ -66,7 +68,7 @@ function drivetrain(values,t){
     group(476,80,shadow(31,83,52)+`<ellipse cx="33" cy="43" rx="31" ry="45" fill="url(#diag-steel)" stroke="#425c6e" stroke-width="3"/><ellipse cx="45" cy="43" rx="22" ry="39" fill="#7d99ac" stroke="#425c6e" stroke-width="2"/><ellipse cx="45" cy="43" rx="8" ry="13" fill="#4b6376"/>`)+
     '<text x="94" y="185">Aandrijving</text><text x="241" y="185">Overbrenging</text><text x="364" y="185">Lager / encoder</text><text x="488" y="185">Belasting</text>';
 }
-function fluid(values,t,h,anim) {
+function fluid(values,t,h,anim,gemeten) {
   const phase=-t*22;
   const normalized=values.position==='In'?0:values.position==='Halfweg'?.5:values.position==='Uit'?1:
     typeof values.speed==='number'?Math.max(0,Math.min(1,values.speed/160)):.5;
@@ -75,9 +77,9 @@ function fluid(values,t,h,anim) {
     pipe('M524 104V170H113V147',h?'#bd7837':'#2786a3',values.flow?-phase:0)+
     (h?group(54,116,steel(0,0,104,57)+`<rect x="9" y="24" width="86" height="26" rx="3" fill="#ccb083"/><circle cx="49" cy="8" r="20" fill="url(#diag-steel)" stroke="#40586c" stroke-width="2"/><path d="M42 3l15 5-15 6z" fill="#466578"/>`):
       group(47,96,steel(0,21,111,58,18)+steel(42,0,42,35)+screw(20,54)+screw(89,54)))+
-    gauge(178,87,h?'bar':'bar')+
+    gauge(178,87,'bar',gemeten.get(h?'pump':'supply'),h?160:10)+
     group(244,106,steel(0,0,76,45)+`<path d="M9 10h26v24H9zm26 0h26v24H35zM16 28l10-13m18 13l10-13" fill="none" stroke="#425d71" stroke-width="2"/><rect x="-17" y="9" width="17" height="28" rx="3" fill="#6e899e"/>`)+
-    cylinder(377,87,Math.min(1,f),h)+gauge(365,73,'bar')+
+    cylinder(377,87,Math.min(1,f),h)+gauge(365,73,'bar',gemeten.get(h?'valve':'cylinder'),h?160:10)+
     '<text x="45" y="200">'+(h?'Pomp en reservoir':'Luchtverzorging')+'</text><text x="234" y="185">Stuurventiel</text><text x="423" y="185">Cilinder</text>';
 }
 function sensor(kind){
@@ -112,12 +114,12 @@ function electronics(id,values,t,sensorKind){
     (id==='plc'||id==='systematisch'?cylinder(456,91,Math.min(f,stroke*.8)):group(475,88,steel(0,12,101,68)+`<rect x="12" y="23" width="76" height="28" rx="3" fill="#c3dcd9"/><path d="M19 39h15l8-8 9 10h27" fill="none" stroke="#2a6263" stroke-width="2"/>`))+
     '<text x="52" y="196">Sensor / ingang</text><text x="189" y="196">Besturing</text><text x="327" y="196">Uitgang</text><text x="491" y="196">Proces</text>';
 }
-function heat(t,values){
+function heat(t,values,gemeten){
   const coil=(x,y)=>group(x,y,steel(0,0,88,83)+
     Array.from({length:7},(_,i)=>`<path d="M${12+i*11} 7v68" stroke="#5a788b" stroke-width="3"/>`).join(''));
   return pipe('M110 101V61H270V51H443V99','#a45a36',-t*16)+
     pipe('M110 142v31H443v-32','#317e9d',-t*16)+
-    coil(69,84)+motor(223,70,120*t)+coil(401,84)+gauge(519,76,'bar')+
+    coil(69,84)+motor(223,70,120*t)+coil(401,84)+gauge(519,76,'bar',gemeten.get('high'),50)+
     `<circle cx="302" cy="173" r="14" fill="#ad9d7f" stroke="#40596c" stroke-width="2"/><path d="M293 167l18 13v-13l-18 13z" fill="#fff"/>
     <path d="M55 108H21m12-6l-12 6 12 6m22 21H21m12-6l-12 6 12 6" fill="none" stroke="#417b98" stroke-width="3" opacity="${Math.min(1,values.flow/2100)}"/>
     <text x="55" y="203">Verdamper</text><text x="221" y="203">Compressor</text><text x="408" y="203">Condensor</text><text x="452" y="147">Waterzijde</text>`;
@@ -132,9 +134,10 @@ export function machine(parent,onPoint){
   return (system,values,elapsed,state,scene)=>{
     const thermal=system.id==='thermografie'&&scene;
     const id=system.id;
+    const gemeten=new Map(state.history.filter(meting=>!state.repaired||meting.after).map(meting=>[meting.id,meting.value]));
     const draw=id==='elektrisch'?electric(values):['motor','trillingen','thermografie'].includes(id)?drivetrain(values,elapsed):
-      ['pneumatisch','hydraulisch'].includes(id)?fluid(values,elapsed,id==='hydraulisch',state.repaired?{}:state.current.animation):
-      id==='warmtepomp'?heat(elapsed,values):electronics(id,values,elapsed,state.current.values.sensor??'');
+      ['pneumatisch','hydraulisch'].includes(id)?fluid(values,elapsed,id==='hydraulisch',state.repaired?{}:state.current.animation,gemeten):
+      id==='warmtepomp'?heat(elapsed,values,gemeten):electronics(id,values,elapsed,state.current.values.sensor??'');
     const actualTemps=[values.connector,values.motor,values.bearing,values.shadow];
     const hot=thermal?actualTemps.map((temp,i)=>{
       const factor=Math.max(0,(temp-29)/60);

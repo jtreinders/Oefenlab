@@ -230,9 +230,12 @@ function stirred(d, v, kind) {
   valve(d, 605, 345);
   d.label(crystallizer ? 'Kristallen en moederloog' : 'Afvoer mengsel', 689, 375, { align: 'right', strong: true });
   d.rect(x - 22, 202, w + 44, 104, d.gradient(x - 22, 202, w + 44), C.ink, 24);
-  d.pipe([[87, 264], [229, 264]], crystallizer ? C.blue : C.orange, batch && v.phase !== 'Verwarmen' && v.phase !== 'Koelen' ? 0 : 0.56, 14);
-  d.pipe([[512, 226], [620, 226]], C.blue, 0.55, 14);
-  d.tag(crystallizer ? 'Koelmantel' : 'Warmtemantel', 75, 232, [239, 251]);
+  // De mantel is één doorgaand kanaal: wat erin gaat, komt eruit. Bij koelen stroomt er koelwater.
+  const koelt = crystallizer || batch && v.phase === 'Koelen';
+  const mantel = batch && v.phase !== 'Verwarmen' && v.phase !== 'Koelen' ? 0 : 0.56;
+  d.pipe([[87, 264], [229, 264]], koelt ? C.blue : C.orange, mantel, 14);
+  d.pipe([[512, 226], [620, 226]], koelt ? C.blue : C.orange, mantel, 14);
+  d.tag(koelt ? 'Koelmantel' : 'Warmtemantel', 75, 232, [239, 251]);
   const surface = tank(d, x, y, w, h, v.level, heatColor(v.temp));
   motor(d, 345, 46, 54, 45, d.phase * v.rpm / 60);
   d.flange(322, 92, 100, 11);

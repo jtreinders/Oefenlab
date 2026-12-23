@@ -11671,6 +11671,40 @@
     ]
   },
   {
+    "id": "techniek-beeldfouten-energie-20261224",
+    "publicatiedatum": null,
+    "titel": "Kloppende beelden in nog eens twaalf technieklabs",
+    "omschrijving": "Onder meer de hydraulische krik, de accu, de airco, de versnellingsbak en de drukmeters laten nu zien wat er echt gebeurt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs energie en installaties",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/beeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/installatietechnieklab/beeld.js",
+      "techniek/machines/beeld.js",
+      "techniek/mechanismenlab/beeld.js",
+      "techniek/plclab/index.html",
+      "techniek/pneumatieklab/beeld.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/regeltechnieklab/model.js",
+      "techniek/regeltechnieklab/procesbeeld.js",
+      "techniek/storingsdiagnoselab/app.js",
+      "techniek/storingsdiagnoselab/beeld.js",
+      "techniek/transmissielab/index.html",
+      "techniek/turbinelab/beeld.js",
+      "techniek/vermogenselektronicalab/app.js",
+      "techniek/vermogenselektronicalab/schema.js"
+    ]
+  },
+  {
     "id": "natuurkunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",

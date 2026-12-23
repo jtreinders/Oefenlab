@@ -11,19 +11,21 @@ const defs = `<defs>
 const pipe=(d,color='#5083a5',offset=0,width=12)=>`<path d="${d}" fill="none" stroke="#42586b" stroke-width="${width+4}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#a8bac9" stroke-width="${width}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="${width/3}" stroke-dasharray="9 10" stroke-dashoffset="${offset}"/>`;
 const display=(x,y,label,value)=>`<g transform="translate(${x} ${y})"><rect width="146" height="58" rx="8" fill="#24394d"/><rect x="7" y="23" width="132" height="28" rx="3" fill="#d2eded"/><text x="12" y="17" fill="#fff" font-size="12">${label}</text><text x="73" y="44" text-anchor="middle" fill="#163642" font-size="17">${value}</text></g>`;
 const screws=(a,b)=>[0,1].map(i=>`<circle cx="${a+i*19}" cy="${b}" r="3" fill="#536b7d"/>`).join('');
+// Het water schuift per beeld hooguit een kwart van de streepjesafstand op; anders lijkt het achteruit te lopen.
+const STROOM=380;
 const tank=(p,s)=>{
   const y=188-148*s.y/1.4;
   const [qin,qout]=flows(p,s);
-  return `${pipe('M48 53H314V72','#127b96',-s.t*qin*3000)}
-    ${pipe('M410 184H504V214H565','#127b96',-s.t*qout*3000)}
+  return `${pipe('M48 53H314V72','#127b96',-s.moved[0]*STROOM)}
+    ${pipe('M410 184H504V214H565','#127b96',-s.moved[1]*STROOM)}
     <ellipse cx="327" cy="208" rx="109" ry="12" fill="#344c60" opacity=".17"/>
     <path d="M246 166V207H265V168M388 166V207H407V168" fill="url(#steel)" stroke="#425766" stroke-width="2"/>
     <rect x="235" y="35" width="184" height="164" rx="18" fill="url(#steel)" stroke="#425766" stroke-width="3"/>
     <rect x="248" y="44" width="158" height="146" rx="13" fill="#eaf7fc" stroke="#476478" stroke-width="2"/>
     <clipPath id="inside"><rect x="249" y="45" width="156" height="144" rx="13"/></clipPath>
     <g clip-path="url(#inside)"><rect x="248" y="${y}" width="159" height="${190-y}" fill="url(#water)"/>
-    <path d="M249 ${y}Q288 ${y-4}327 ${y}T405 ${y}" fill="none" stroke="#d2f9fb" stroke-width="3"/>
-    <path d="M314 66V${Math.max(y,70)}" stroke="#319fba" opacity="${qin>0?.8:0}" stroke-width="5" stroke-dasharray="10 9" stroke-dashoffset="${-s.t*qin*3000}"/></g>
+    <path d="M249 ${y}Q288 ${y-4} 327 ${y}T405 ${y}" fill="none" stroke="#d2f9fb" stroke-width="3"/>
+    <path d="M314 66V${Math.max(y,70)}" stroke="#319fba" opacity="${qin>0?.8:0}" stroke-width="5" stroke-dasharray="10 9" stroke-dashoffset="${-s.moved[0]*STROOM}"/></g>
     <path d="M360 50V180" stroke="#455d6f" stroke-width="3"/>
     <rect x="354" y="${Math.min(177,Math.max(46,y-4))}" width="13" height="8" rx="3" fill="#ffd26a"/>
     ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M389 ${188-i*21}h12" stroke="#425766"/>`).join('')}
@@ -49,7 +51,7 @@ const heat=(p,s)=>{
     ${display(462,89,'Ruimtetemperatuur',fmt(s.y)+' °C')}${p.kind==='Thermostaat'?display(462,155,'Gewenst',fmt(p.target)+' °C'):''}`;
 };
 const motor=(p,s)=>{
-  const theta=s.angle;
+  const theta=s.angle/10; // tien keer vertraagd, zodat de draairichting te volgen is
   return `<ellipse cx="313" cy="185" rx="220" ry="17" fill="#344c60" opacity=".18"/>
     <path d="M135 139H346L372 182H109Z" fill="url(#steel)" stroke="#405461" stroke-width="3"/>
     <rect x="104" y="94" width="305" height="28" rx="12" fill="url(#steel)" stroke="#405461" stroke-width="2"/>
@@ -58,11 +60,11 @@ const motor=(p,s)=>{
     <ellipse cx="151" cy="109" rx="37" ry="49" fill="#718b9c" stroke="#405461" stroke-width="3"/>
     <ellipse cx="150" cy="109" rx="25" ry="36" fill="#233848"/>
     <g transform="translate(150 109) scale(.7 1) rotate(${theta})" fill="#a3bdca">
-      <path d="M0 0C-6-4-10-28 1-28Q16-22 0 0C4-6 28-10 28 1Q22 16 0 0C6 4 10 28-1 28Q-16 22 0 0C-4 6-28 10-28-1Q-22-16 0 0Z"/><circle r="6" fill="#d4e4ee"/></g>
+      <path d="M0 0C-6-4-10-28 1-28Q16-22 0 0C4-6 28-10 28 1Q22 16 0 0C6 4 10 28-1 28Q-16 22 0 0C-4 6-28 10-28-1Q-22-16 0 0Z"/><path d="M0 0C-6-4-10-28 1-28Q16-22 0 0Z" fill="#f0a24c"/><circle r="6" fill="#d4e4ee"/></g>
     <rect x="222" y="39" width="73" height="23" rx="3" fill="url(#steel)" stroke="#405461"/>
     ${screws(229,50)}<circle cx="395" cy="108" r="27" fill="url(#steel)" stroke="#405461" stroke-width="3"/>
     <circle cx="395" cy="108" r="14" fill="#55768b"/><path d="M406 108h28" stroke="#425766" stroke-width="5"/>
-    <text x="170" y="211">Elektromotor</text><text x="369" y="151">Belasting</text>
+    <text x="170" y="211">Elektromotor</text><text x="369" y="151">Belasting</text><text x="455" y="160">Beeld 10× vertraagd</text>
     ${display(455,75,'Toerental',fmt(s.y,0)+' omw/min')}`;
 };
 export function processDrawing(parent){

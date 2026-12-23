@@ -240,8 +240,10 @@ function rotor(angle, rotating, field = false) {
 function winding(f) {
   const energyScale = Math.min(1, Math.sqrt(f.energy) / 3);
   return layer(104,40,292,158,'frame') + layer(129,72,242,94,'metal') + layer(151,91,198,54,'paper') +
-    Array.from({length: 8}, (_, i) => rect(165 + i * 22,82,12,72,'copper',5)).join('') +
-    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M145,62 H356 Q382,62 382,89 V152 Q382,178 356,178 H145 Q118,178 118,152 V89 Q118,62 145,62" marker-end="url(#section-arrow)"/>` : '') +
+    // De flux loopt door het ijzer rond; de wikkeling zit om het bovenste been.
+    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M250,155 H352 Q360,155 360,147 V89 Q360,81 352,81 H148 Q140,81 140,89 V147 Q140,155 148,155 H240" marker-end="url(#section-arrow)"/>` : '') +
+    path('177,64 V48 M323,64 V48') +
+    Array.from({length: 8}, (_, i) => rect(171 + i * 21,63,12,37,'copper',5)).join('') +
     text(250,224,'Kern · koperwikkeling · magnetisch veld');
 }
 

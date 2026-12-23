@@ -1,5 +1,5 @@
 import {pointsPath,STOOM,WATER} from './doorstroming.js';
-import {bearing, bolt, chart, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, green, orange} from '../machines/beeld.js';
+import {warmtekleur, warmteschaal, bearing, bolt, chart, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, green, orange} from '../machines/beeld.js';
 
 const blade = (x,y,h,w,turn,color='staal') => `<path d="M${x-w/2} ${y} Q${x+w/2} ${y-h*.63} ${x+turn} ${y-h} L${x+turn+w*.55} ${y-h*.98} Q${x+w} ${y-h*.42} ${x+w/2} ${y}Z" fill="url(#${color})" stroke="#264257" stroke-width="1.3"/>`;
 // Binnenwand van de behuizing als lijn van punten: y op plek x (lineair tussen de punten).
@@ -28,9 +28,12 @@ export function steamView(p,r,t,v) {
   const shaftActive=p.flow>0;
   const stagePressure= p.type==='Impuls' ? 'Druk daalt vooral in de leidschoepen' : 'Druk daalt in leidschoepen én rotorschoepen';
   const walls='M86 147 Q209 126 391 84 L431 78 L441 277 L389 271 Q213 235 86 220Z';
-  return `${pipe(pointsPath(STOOM.inlaat),30)}${pipe(pointsPath(STOOM.uitlaat),30)}
+  const warm=v.overlay==='Temperatuur';
+  // Kleurverloop uit de berekende temperatuur na elke trap; dezelfde getallen staan in beeld.
+  const verloop=warm?`<linearGradient id="stoomwarmte" gradientUnits="userSpaceOnUse" x1="92" x2="424">${r.temperatures.map((k,i)=>`<stop offset="${i/4}" stop-color="${warmtekleur(k-273.15,0,650)}"/>`).join('')}</linearGradient>`:'';
+  return `${verloop}${pipe(pointsPath(STOOM.inlaat),30)}${pipe(pointsPath(STOOM.uitlaat),30)}
     <path d="${walls}" fill="url(#snede)" stroke="#30495d" stroke-width="4"/>
-    <path d="M92 159 Q234 142 424 93 V263 Q236 218 92 208Z" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
+    <path d="M92 159 Q234 142 424 93 V263 Q236 218 92 208Z" fill="${warm?'url(#stoomwarmte)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
     ${pipe(pointsPath(STOOM.inlaat.slice(1)),24)}${pipe(pointsPath(STOOM.uitlaat.slice(0,2)),24)}
     ${v.flow&&shaftActive?flow(pointsPath([...STOOM.inlaat,...STOOM.kamer.slice(1),...STOOM.uitlaat.slice(1)]),t,blue,2.4):''}
     ${shaft(66,185,468,22)}${bearing(92,185,21)}${bearing(433,185,26)}
@@ -43,7 +46,7 @@ export function steamView(p,r,t,v) {
     ${label('Rotorschoep',254,42,311,145)}${label('Generator',581,92,527,159,'end')}
     ${label('Aandrijfas',265,314,285,188)}${label('Stoomuitlaat',597,274,511,309,'end')}
     ${v.overlay!=='Geen'?r.pressures.slice(1).map((value,i)=>text(v.overlay==='Temperatuur'?`${Math.round(r.temperatures[i+1]-273.15)} °C`:`${value.toFixed(1)} bar`,150+i*69,253+i*8)).join(''):''}
-    ${text(stagePressure,320,344)}`;
+    ${warm?warmteschaal(95,318,100,0,650):''}${text(stagePressure,320,344)}`;
 }
 
 export function gasView(p,r,t,v,mode='gas') {
@@ -105,8 +108,10 @@ export function waterView(p,r,t,v) {
   const shimmer=.75+.25*Math.cos(2*Math.PI*(active?t:0))**2;
   const pitch=12+p.blade*.17;
   const vanes=axial ? `M310 183 Q282 ${171-pitch*.2} 244 ${178+pitch*.45} L238 ${185+pitch*.45} Q274 199 310 198Z M330 183 Q358 ${171-pitch*.2} 396 ${178+pitch*.45} L402 ${185+pitch*.45} Q366 199 330 198Z` : 'M308 171 Q270 145 242 156 L240 168 Q257 189 305 201Z M332 171 Q370 145 398 156 L400 168 Q383 189 335 201Z';
-  const opening=8+(100-p.blade)*.25;
-  const gate=axial?`M230 135 L273 ${135+opening} M367 ${135+opening} L410 135`:`M223 133 L258 ${133+opening} M382 ${133+opening} L417 133`;
+  const opening=8+(100-p.blade)*.25, dikte=axial?1.2+2.4*p.blade/100:2.8;
+  // Kaplan: elke leidschoep draait om zijn midden. Dicht liggen ze dwars op de stroom en raken ze elkaar; open staan ze in de stroomrichting.
+  const kant=p.blade/100*82*Math.PI/180, dx=(10.5*Math.cos(kant)).toFixed(1)*1, dy=(10.5*Math.sin(kant)).toFixed(1)*1;
+  const gate=axial?[240.5,261.5].map(m=>`M${m-dx} ${143-dy}L${m+dx} ${143+dy}`).join('')+[378.5,399.5].map(m=>`M${m+dx} ${143-dy}L${m-dx} ${143+dy}`).join(''):`M223 133 L258 ${133+opening} M382 ${133+opening} L417 133`;
   return `${pipe(pointsPath(routes.inlaat),32)}${pipe(pointsPath(routes.inlaat2),32)}
     <path d="${casing}" fill="url(#snede)" stroke="#30495d" stroke-width="3"/>
     <path d="${chamber}" fill="url(#water)" stroke="#30495d" stroke-width="2"/>
@@ -116,8 +121,8 @@ export function waterView(p,r,t,v) {
     <rect x="290" y="20" width="60" height="36" rx="6" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>
     <path d="M299 29 H341 M299 37 H341 M299 45 H341" stroke="#64788b" stroke-width="3"/>
     ${bearing(320,101,17)}
-    ${moving?flow(pointsPath([...routes.inlaat,...routes.links.slice(1)]),t,blue,2.8)+flow(pointsPath([...routes.inlaat2,...routes.rechts.slice(1)]),t,cyan,2.8):''}
-    <path d="${gate}" fill="none" stroke="#687f93" stroke-width="7" stroke-linecap="round"/>
+    ${moving?flow(pointsPath([...routes.inlaat,...routes.links.slice(1)]),t,blue,dikte)+flow(pointsPath([...routes.inlaat2,...routes.rechts.slice(1)]),t,cyan,dikte):''}
+    <path d="${gate}" fill="none" stroke="#687f93" stroke-width="${axial?5:7}" stroke-linecap="round"/>
     <g transform="translate(320 190) scale(${shimmer} 1) translate(-320 -190)"><path d="${vanes}" fill="url(#staal)" stroke="#30495d" stroke-width="2"/></g>
     <path d="M307 177 Q320 172 333 177 L333 207 Q320 216 307 207Z" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
     

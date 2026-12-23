@@ -216,8 +216,11 @@ function persSvg(){
     `</g>`;
   // hydraulische cilinder met magneetventiel
   const omlaag=!!K.werkelijk(M,A.storing)('Q0.0');
-  o+=`<path d="M186 104 H172 V60 H222 M186 86 H200 V68 H222" fill="none" stroke="${ink}" stroke-width="4"/><path d="M186 104 H172 V60 H222" fill="none" stroke="${omlaag?'#dc2626':'#93c5fd'}" stroke-width="2"/>`;
-  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="${54+S.ram*50}" width="24" height="8" fill="#6b7280"/></g>`;
+  // Omlaag: olie boven de zuiger (rood), onderkant loopt terug (blauw). Omhoog: precies andersom.
+  const druk='#dc2626',retour='#93c5fd',kBoven=omlaag?druk:retour,kOnder=omlaag?retour:druk,yz=54+S.ram*50;
+  const slang=(d,k)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="5"/><path d="${d}" fill="none" stroke="${k}" stroke-width="3"/>`;
+  o+=slang('M186 88 H196 V60 H218',kBoven)+slang('M186 102 H206 V117 H218',kOnder)+slang('M168 80 V70',druk)+slang('M179 80 V70',retour)+tekst(166,66,'P',{a:'middle',s:10,b:true})+tekst(181,66,'T',{a:'middle',s:10,b:true});
+  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="52" width="24" height="${yz-52}" fill="${omlaag?'#fca5a5':'#dbeafe'}"/><rect x="218" y="${yz+8}" width="24" height="${114-yz}" fill="${omlaag?'#dbeafe':'#fca5a5'}"/><rect x="226" y="${yz+8}" width="8" height="${124-yz-8}" fill="#6b7280" stroke="${ink}"/><rect x="218" y="${yz}" width="24" height="8" fill="#6b7280" stroke="${ink}"/></g>`;
   o+=`<g data-deel="ventiel"><rect x="160" y="80" width="26" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="150" y="88" width="10" height="14" fill="${omlaag?'#fde3cf':'#dfe3ea'}" stroke="${ink}"/></g>`;
   // lichtscherm
   const vrij=!S.hand;
