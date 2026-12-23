@@ -10844,7 +10844,7 @@
   },
   {
     "id": "van-berg-tot-zandkorrel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Van berg tot zandkorrel",
     "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
     "vak": "aardrijkskunde",
@@ -10855,17 +10855,13 @@
     "prs": [
       2016
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
-      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js",
-      "aardrijkskunde/van-berg-tot-zandkorrel/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "kaarten-lezen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Kaarten lezen",
     "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
     "vak": "aardrijkskunde",
@@ -10876,37 +10872,13 @@
     "prs": [
       2017
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/kaarten-lezen/index.html",
-      "aardrijkskunde/kaarten-lezen/lab.js",
-      "aardrijkskunde/kaarten-lezen/model.js"
-    ]
-  },
-  {
-    "id": "hoe-nederland-ontstond",
-    "publicatiedatum": null,
-    "titel": "Nieuw lab: Hoe Nederland ontstond",
-    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "nieuw",
-    "prs": [
-      2018
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/hoe-nederland-ontstond/index.html",
-      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hoogwater",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hoogwater",
     "omschrijving": "Laat het regenen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en ontdek wat het dorp stroomafwaarts merkt.",
     "vak": "aardrijkskunde",
@@ -10917,17 +10889,13 @@
     "prs": [
       2019
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/hoogwater/index.html",
-      "aardrijkskunde/hoogwater/lab.js",
-      "aardrijkskunde/hoogwater/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "wereld-in-cijfers-landen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Wereld in cijfers: twee landen vergelijken",
     "omschrijving": "Zet twee landen naast elkaar en vergelijk inwoners, verstedelijking, welvaart, water en CO2-uitstoot.",
     "vak": "aardrijkskunde",
@@ -10938,17 +10906,13 @@
     "prs": [
       2020
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/wereldcijferslab/index.html",
-      "aardrijkskunde/wereldcijferslab/landen.js",
-      "aardrijkskunde/wereldcijferslab/landen.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "zeestromen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Zeestromen",
     "omschrijving": "Volg de Golfstroom en andere zeestromen op echte temperatuurkaarten. Ontdek waarom de winter in Noorwegen zachter is dan in Noord-Canada en waarom koud, zout water zinkt.",
     "vak": "aardrijkskunde",
@@ -10959,55 +10923,9 @@
     "prs": [
       2023
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/zeestromen/index.html",
-      "aardrijkskunde/zeestromen/lab.js",
-      "aardrijkskunde/zeestromen/model.js"
-    ]
-  },
-  {
-    "id": "voetafdruk",
-    "publicatiedatum": null,
-    "titel": "Nieuw lab: Voetafdruk en verborgen water",
-    "omschrijving": "Vergelijk de voetafdruk van landen, schat hoeveel water er in een T-shirt of hamburger zit en stel een maaltijd samen die weinig land en water kost.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/voetafdruk/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "nieuw",
-    "prs": [
-      2024
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/voetafdruk/index.html",
-      "aardrijkskunde/voetafdruk/lab.js",
-      "aardrijkskunde/voetafdruk/model.js"
-    ]
-  },
-  {
-    "id": "energietransitie",
-    "publicatiedatum": null,
-    "titel": "Nieuw lab: Energietransitie",
-    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt, vergelijk zes bronnen en maak zelf een plan voor de stroom van de toekomst.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/energietransitie/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "nieuw",
-    "prs": [
-      2026
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/index.html",
-      "aardrijkskunde/energietransitie/lab.js",
-      "aardrijkskunde/energietransitie/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "officiele-gevarensymbolen",
@@ -11034,7 +10952,7 @@
   },
   {
     "id": "toetslab-aardrijkskunde-klas2",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
     "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
     "vak": "toetslab",
@@ -11045,16 +10963,9 @@
     "prs": [
       2028
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "toetslab/banken/kaarten-lezen.vragen.js",
-      "toetslab/banken/hoe-nederland-ontstond.vragen.js",
-      "toetslab/banken/hoogwater.vragen.js",
-      "toetslab/banken/zeestromen.vragen.js",
-      "toetslab/banken/voetafdruk.vragen.js",
-      "toetslab/banken/energietransitie.vragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "nask-start-oplossen",
@@ -11276,7 +11187,7 @@
   },
   {
     "id": "waterbalans",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Waterbalans en watertekort",
     "omschrijving": "Pomp grondwater op en zie het zakken, vergelijk manieren van irrigatie en bouw een stuwdam. Ontdek waarom sommige gebieden te weinig water hebben.",
     "vak": "aardrijkskunde",
@@ -11287,13 +11198,9 @@
     "prs": [
       2055
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/waterbalans/index.html",
-      "aardrijkskunde/waterbalans/lab.js",
-      "aardrijkskunde/waterbalans/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "zenuwcellen",
@@ -11369,15 +11276,17 @@
   {
     "id": "aardrijkskunde-doorsneden",
     "publicatiedatum": "2026-12-23",
-    "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
-    "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart en zie de bodem zakken onder een huis op palen. De kaart werkt ook met de pijltjestoetsen.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "verbeterd",
+    "type": "nieuw",
     "prs": [
-      2071
+      2018,
+      2071,
+      2114
     ],
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 556a96ff134463af86bd522e5d6d368afc291350, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
@@ -11474,14 +11383,15 @@
   {
     "id": "voetafdruk-interactief",
     "publicatiedatum": "2026-12-23",
-    "titel": "Voetafdruk: land op ware grootte en voetafdruktest",
-    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Doe ook de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
+    "titel": "Nieuw lab: Voetafdruk en verborgen water",
+    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Ontdek hoeveel water er in een T-shirt of hamburger zit. Doe de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/voetafdruk/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "verbeterd",
+    "type": "nieuw",
     "prs": [
+      2024,
       2095
     ],
     "status": "gepubliceerd",
@@ -11491,14 +11401,15 @@
   {
     "id": "energie-animaties",
     "publicatiedatum": "2026-12-23",
-    "titel": "Energietransitie: houd het licht aan en volg de koolstof",
-    "omschrijving": "Zorg elk uur voor genoeg stroom met echt weer en volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
+    "titel": "Nieuw lab: Energietransitie",
+    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt en zorg elk uur voor genoeg stroom met echt weer. Volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/energietransitie/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "verbeterd",
+    "type": "nieuw",
     "prs": [
+      2026,
       2096,
       2097,
       2108
@@ -11597,28 +11508,8 @@
     ]
   },
   {
-    "id": "ontstaan-toetsenbord",
-    "publicatiedatum": null,
-    "titel": "Hoe Nederland ontstond: kaart met het toetsenbord bedienen",
-    "omschrijving": "Bij Geschiedenis van één plek kun je de stip nu ook met de pijltjestoetsen over de kaart verplaatsen. Een schermlezer leest voor welk landschap daar lag.",
-    "vak": "aardrijkskunde",
-    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2114
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/hoe-nederland-ontstond/index.html",
-      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
-    ]
-  },
-  {
     "id": "poldersoorten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
     "omschrijving": "Nieuw onderdeel: kies een veenpolder, droogmakerij of zeekleipolder en laat de tijd lopen. Je ziet het land zakken en molens en gemalen verschijnen. Met twaalf oefenvragen.",
     "vak": "aardrijkskunde",
@@ -11629,19 +11520,13 @@
     "prs": [
       2115
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/waterbouwlab/model.js",
-      "aardrijkskunde/waterbouwlab/beeld.js",
-      "aardrijkskunde/waterbouwlab/inhoud.js",
-      "aardrijkskunde/waterbouwlab/vragen.js",
-      "aardrijkskunde/waterbouwlab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "onderzoeken-themas",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Aardrijkskunde onderzoeken: vier thema's, gewone taal en oefenen op het beeld",
     "omschrijving": "De negen proeven staan nu bij vier thema's: landschappen, weer en klimaat, bevolking en wereldhandel. De uitleg is eenvoudiger en je oefent met negentig nieuwe vragen, vaak bij het beeld.",
     "vak": "aardrijkskunde",
@@ -11652,15 +11537,8 @@
     "prs": [
       2116
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/verdieping/app.js",
-      "aardrijkskunde/verdieping/vragen.js",
-      "aardrijkskunde/verdieping/inhoud.js",
-      "aardrijkskunde/verdieping/beeld.js",
-      "aardrijkskunde/verdieping/stijl.css",
-      "aardrijkskunde/verdieping/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 1ecb739a65116b69a49019ebdf15e5a628fbdbb9, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
