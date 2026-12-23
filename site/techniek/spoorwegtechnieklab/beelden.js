@@ -314,12 +314,17 @@ function turnout(d,p,s,outside){
     d.stroke([[x,159],[x,193]],'#a89483',7);
     if(x>296)d.stroke([[x,turnY(x)-17],[x,turnY(x)+17]],'#a89483',7);
   }
-  for(const off of [-10,10]){
-    d.stroke([[44,y+off],[684,y+off]],dark,4);
-    d.stroke(routes.map(([x,y])=>[x,y+off]),dark,4);
-  }
+  // De twee buitenste spoorstaven lopen door. De binnenste twee beginnen pas waar de tongen scharnieren.
+  const hiel=280, tak=(off,van)=>[...(van>170?[[van,turnY(van)+off]]:[]),...routes.filter(([x])=>x>van).map(([x,y])=>[x,y+off])];
+  d.stroke([[44,y-10],[684,y-10]],dark,4);
+  d.stroke([[44,y+10],[170,y+10],...tak(10,170)],dark,4);
+  d.stroke([[hiel,y+10],[684,y+10]],dark,4);
+  d.stroke(tak(-10,hiel),dark,4);
+  // Beide tongen zitten aan één stang. Rechtdoor ligt de onderste aan, afbuigend de bovenste.
+  const tong=8*(1-s.blade);
   d.part(0,()=>{
-    for(const off of [-8,8])d.stroke([[173,175+off+(s.blade-0.5)*15],[225,175+off],[280,175+off+(off>0?s.blade*8:0)]],motion,4);
+    d.stroke([[173,y-6+tong],[hiel,turnY(hiel)-10]],motion,4);
+    d.stroke([[173,y-2+tong],[hiel,y+10]],motion,4);
     d.label(225,183,100,121,'Wisseltongen',motion);
   });
   d.part(1,()=>{
@@ -331,7 +336,7 @@ function turnout(d,p,s,outside){
   if(!outside){
     d.part(2,()=>{
       d.box(182,204,62,31,metal);
-      d.stroke([[210,206],[210,190+(s.blade-0.5)*13]],gold,4);
+      d.stroke([[190,206],[190,y-6+tong]],gold,3);
       d.text(147,260,'Wisselaandrijving',gold,14);
     });
     d.part(3,()=>{

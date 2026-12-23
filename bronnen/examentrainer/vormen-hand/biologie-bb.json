@@ -1,0 +1,6 @@
+{
+"BI-BB-2014-1-17": {"v": "[ ] | [ ] | [ ] | [ ] | [ ] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]\n1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21", "knip": "☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐\n1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21"},
+"BI-BB-2013-1-07": {"v": "baarmoeder | [ ]\nembryo | [ ]\n(deel van de) navelstreng | [x]\nplacenta | [x]\nvruchtvliezen | [x]", "knip": "baarmoeder | ☐\nembryo | ☐\n(deel van de) navelstreng | ☐\nplacenta | ☐\nvruchtvliezen | ☐", "s": "r5:2,4:1"},
+"BI-BB-2009-1-23": {"v": "**bewering** | **juist** | **onjuist**\nDeel P is de twaalfvingerige darm. | ( ) | (x)\nIn deel P kunnen peristaltische bewegingen voorkomen. | (x) | ( )", "knip": "**bewering** | **juist** | **onjuist**\nDeel P is de twaalfvingerige darm. | ☐ | ☐\nIn deel P kunnen peristaltische bewegingen voorkomen. | ☐ | ☐", "s": "0,1"},
+"BI-BB-2003-2-37": {"v": "Spier R is aan de onderkant verbonden met: [___ 20] en [___ 20]", "knip": "Spier R is aan de onderkant verbonden met: ... en ..."}
+}

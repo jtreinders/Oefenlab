@@ -10823,8 +10823,8 @@
   {
     "id": "examentrainer-scheikunde-frans-vwo",
     "publicatiedatum": "2026-12-23",
-    "titel": "Examentrainer: zeven vakken erbij en echte digitale examens NaSk1 KB",
-    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB. Een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Bij ruim duizend vragen uit papieren examens vul je tabellen en kruisjes nu echt in.",
+    "titel": "Examentrainer: veel nieuwe examens, ook voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met 131 examens voor vmbo-BB: NaSk1, wiskunde, biologie, Nederlands en Engels. Voor havo, vwo en KB kwamen er zeven vakken bij. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB; een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Tabellen en kruisjes vul je nu echt in.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
@@ -10836,10 +10836,11 @@
       2027,
       2078,
       2094,
-      2100
+      2100,
+      2161
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling #2078: Git-versie 41bd9b2d6bb924f595af4eb58c799dfb542efd88, publicatierun 51310611789, live bestanden vergeleken op 23-12-2026. Aanvulling #2094 en #2100: Git-versie dd6e7ab1dbf736b92cf3ed3a8b81c3d4a586737f, live bestanden vergeleken op 23-12-2026.",
+    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling #2078: Git-versie 41bd9b2d6bb924f595af4eb58c799dfb542efd88, publicatierun 51310611789, live bestanden vergeleken op 23-12-2026. Aanvulling #2094 en #2100: Git-versie dd6e7ab1dbf736b92cf3ed3a8b81c3d4a586737f, live bestanden vergeleken op 23-12-2026. Aanvulling #2161: Git-versie 9802f697b5904020955e37ffdb51b500b6d9e35e, publicatierun 51425373626, live bestanden vergeleken op 23-12-2026.",
     "bewijsbestanden": []
   },
   {
@@ -11206,17 +11207,18 @@
     "id": "zenuwcellen",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Zenuwcellen en impulsen",
-    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Kijk in het axon hoe een impuls langs myeline springt, volg hem door een synaps en onderzoek wat botox en curare doen.",
     "vak": "biologie",
     "lab": "biologie/zenuwcellen/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2060
+      2060,
+      2156
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2156): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -11297,34 +11299,36 @@
     "id": "nieren",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Nieren",
-    "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
+    "omschrijving": "Volg de voorurine door één niereenheid en verander ADH, aldosteron of de bloeddruk. Tik op een blok van de regelkring en zie wat er in de nier en de bijnier gebeurt. Bekijk ook hoe een kunstnier werkt.",
     "vak": "biologie",
     "lab": "biologie/nieren/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2066
+      2066,
+      2141
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2141): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
     "id": "afweer",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Afweer",
-    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Tik op een cel en zie stap voor stap wat die doet. Vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
     "vak": "biologie",
     "lab": "biologie/afweer/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2068
+      2068,
+      2140
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2140): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -11348,17 +11352,18 @@
     "id": "hart-en-bloeddruk",
     "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Hart en bloeddruk",
-    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Kijk in een hartspiercel, zie wat er bij de geboorte verandert en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
     "vak": "biologie",
     "lab": "biologie/hart-en-bloeddruk/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2083
+      2083,
+      2154
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie 87f00f63e5bdea3746c055680170df1404fe9464, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling (#2154): Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -11638,8 +11643,36 @@
     "publicatiebewijs": "Git-versie fbce9e75411eb2ce8b6dcc96ed4e7a5761b02231, live manifest en bestandsinhoud op beide adressen gecontroleerd."
   },
   {
-    "id": "natuurkunde-beeldfouten-20261223",
+    "id": "techniek-beeldfouten-mobiliteit-20261224",
     "publicatiedatum": null,
+    "titel": "Kloppende beelden in tien technieklabs",
+    "omschrijving": "Onder meer de fietsketting, de scheepsschroef, de spoorwissel, de boor en de lasstroom bewegen nu zoals in het echt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2168
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/beeld.js",
+      "techniek/elektrische-voertuigenlab/beeld.js",
+      "techniek/fabricagelab/beeld.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/laslab/index.html",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/productielab/beeld.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/verspaningslab/beeld.js"
+    ]
+  },
+  {
+    "id": "natuurkunde-beeldfouten-20261223",
+    "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",
     "omschrijving": "Onder meer het relais, de katrollen, de geluidsgolf, de slinger en de zekering laten nu zien wat er echt gebeurt.",
     "vak": "natuurkunde",
@@ -11650,19 +11683,13 @@
     "prs": [
       2155
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/magnetismelab/index.html",
-      "natuurkunde/hefbomen-katrollen.html",
-      "natuurkunde/geluidlab.html",
-      "natuurkunde/onderzoeken/beeld.js",
-      "natuurkunde/energielab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "scheikunde-beeldfouten-20261223",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Scheikunde: animaties kloppen beter",
     "omschrijving": "In de scheikundelabs zijn beelden hersteld die niet klopten. Zo zie je bij elektrolyse van zoutzuur nu ook chloor ontstaan, reageren in Reactiesnelheid twee zuurdeeltjes per waterstofmolecuul en zijn bij ijzeroxide alle atomen zichtbaar.",
     "vak": "scheikunde",
@@ -11673,12 +11700,98 @@
     "prs": [
       2157
     ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "gaswisseling-vernieuwd",
+    "publicatiedatum": null,
+    "titel": "Gaswisseling en hemoglobine flink uitgebreid",
+    "omschrijving": "Kijk in een longblaasje, meet longvolumes en zie wat astma en COPD met de gaswisseling doen. Volg O₂ en CO₂ door een rode bloedcel en ontdek wat je ademhaling regelt. Met acht oefenonderdelen op vwo-niveau.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhaling-vwo.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2163
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "scheikunde/zuren-basen/index.html",
-      "scheikunde/reactiesnelheid/model.js",
-      "scheikunde/reactielab.html"
+      "biologie/ademhaling/ademhaling-vwo.html",
+      "biologie/gaswisseling/lab.js",
+      "biologie/gaswisseling/processen.js",
+      "biologie/gaswisseling/beeld.js",
+      "biologie/gaswisseling/inhoud.js",
+      "biologie/gaswisseling/vragen.js"
+    ]
+  },
+  {
+    "id": "vertering",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Vertering, opname en lever",
+    "omschrijving": "Kijk van dichtbij hoe enzymen zetmeel, eiwit en vet knippen. Volg glucose en vet door een darmcel en zie wat de lever ermee doet.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2165
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/index.html",
+      "biologie/vertering/lab.js",
+      "biologie/vertering/vragen.js",
+      "biologie/vertering/inhoud.js"
+    ]
+  },
+  {
+    "id": "bloedgroepen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Bloedgroepen en transplantatie",
+    "omschrijving": "Bepaal bloedgroepen met een testplaat en kijk welke transfusie goed gaat. Zie van dichtbij hoe bloed klontert, hoe resusziekte ontstaat en waarom een lichaam een donororgaan afstoot.",
+    "vak": "biologie",
+    "lab": "biologie/bloedgroepen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2166
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedgroepen/index.html",
+      "biologie/bloedgroepen/lab.js",
+      "biologie/bloedgroepen/vragen.js",
+      "biologie/bloedgroepen/inhoud.js"
+    ]
+  },
+  {
+    "id": "haarvaten",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Haarvaten, lymfe en stolling",
+    "omschrijving": "Zie hoe bloedplaatjes en fibrine een wond dichten en wat er misgaat bij hemofilie. Verander de bloeddruk in een haarvat, ontdek waardoor oedeem ontstaat en volg de lymfe door een lymfeknoop.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2167
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/index.html",
+      "biologie/haarvaten/lab.js",
+      "biologie/haarvaten/vragen.js",
+      "biologie/haarvaten/inhoud.js"
     ]
   }
 ]

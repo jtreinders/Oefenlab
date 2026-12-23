@@ -3030,9 +3030,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Gaswisseling en hemoglobine (vwo)", soort: "Lab",
-    schooltype: "vwo", bouw: "bovenbouw",
-    tekst: "Onderzoek ventilatie, diffusie in de longblaasjes en hoe hemoglobine zuurstof bindt.",
-    zoektekst: "Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van ademteug tot spiercel: kijk in een longblaasje en zie hoe hemoglobine O₂ loslaat.",
+    zoektekst: "Ademhaling, longen, longblaasje, ventilatie, middenrif, tussenribspieren, longvlies, borstvlies, klaplong, respirogram, spirometer, ademvolume, vitale capaciteit, restvolume, dode ruimte, snorkel, wet van Fick, diffusie, partiële druk, astma, COPD, bronchitis, longemfyseem, kieuwen, tegenstroom, hemoglobine, myoglobine, verzadigingskromme, Bohr-effect, koolzuuranhydrase, HCO₃⁻, chemoreceptor, ademcentrum, hyperventileren.",
     plaatje: "img/ademhaling-vwo.jpg",
     bestand: "biologie/ademhaling/ademhaling-vwo.html"
   },
@@ -3086,6 +3086,27 @@ window.ONDERDELEN = [
     tekst: "Volg koolstof en stikstof van dichtbij. Wanneer slaat een helder meer om naar troebel?", zoektekst: "Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, overbevissing, biologische bestrijding.",
     plaatje: "img/kringlopen.jpg",
     bestand: "biologie/kringlopen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "spijsvertering",
+    titel: "Vertering, opname en lever", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zie enzymen knippen, vet emulgeren en darmcellen voedingsstoffen opnemen.", zoektekst: "Vertering, voedingsstoffen, ADI, E-nummer, peristaltiek, slikreflex, maagsap, pepsine, amylase, trypsine, lipase, nuclease, gal, galzouten, emulgeren, micel, alvleesklier, twaalfvingerige darm, darmvlokken, microvilli, tight junction, symport, chylomicron, lymfevat, leverlobje, poortader, sinusoïde, glycogeen, transaminering, ureum, LDL, HDL, cholesterol, lactose-intolerantie, coeliakie.",
+    plaatje: "img/vertering.jpg",
+    bestand: "biologie/vertering/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "afweer",
+    titel: "Bloedgroepen en transplantatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Test een bloedgroep, geef een transfusie en ontdek waarom een orgaan wordt afgestoten.", zoektekst: "Bloedgroep, AB0, A, B, AB, 0, resus, resusfactor, antigeen, antistof, anti-D, agglutinatie, klonteren, hemolyse, transfusie, bloeddonor, Sanquin, kruisproef, codominant, multipele allelen, resuskindje, resusziekte, placenta, HLA, MHC, transplantatie, afstoting, stamcellen, beenmerg, donor, orgaandonatie.",
+    plaatje: "img/bloedgroepen.jpg",
+    bestand: "biologie/bloedgroepen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Haarvaten, lymfe en stolling", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat een wond stollen, volg vocht door een haarvatwand en ontdek hoe lymfe terugkomt.", zoektekst: "Haarvat, slagader, ader, bloedvat, dekweefsel, endotheel, basale membraan, stroomsnelheid, bloedstolling, bloedplaatje, trombine, protrombine, fibrine, fibrinogeen, cascade, hemofilie, vitamine K, plasmine, weefselvloeistof, filtratiedruk, colloïd-osmotische druk, plasma-eiwit, lymfe, lymfevat, lymfeknoop, borstbuis, oedeem, elefantiasis, atherosclerose, plaque, trombose, infarct, stent.",
+    plaatje: "img/haarvaten.jpg",
+    bestand: "biologie/haarvaten/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

@@ -1,5 +1,25 @@
 [
   {
+    "id": "scheikunde-beeldfouten-20261223",
+    "publicatiedatum": "2026-12-23",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Scheikunde: animaties kloppen beter",
+    "omschrijving": "In de scheikundelabs zijn beelden hersteld die niet klopten. Zo zie je bij elektrolyse van zoutzuur nu ook chloor ontstaan, reageren in Reactiesnelheid twee zuurdeeltjes per waterstofmolecuul en zijn bij ijzeroxide alle atomen zichtbaar.",
+    "onderdeel": "Scheikundelabs",
+    "url": null
+  },
+  {
+    "id": "natuurkunde-beeldfouten-20261223",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Kloppende beelden in zestien natuurkundelabs",
+    "omschrijving": "Onder meer het relais, de katrollen, de geluidsgolf, de slinger en de zekering laten nu zien wat er echt gebeurt.",
+    "onderdeel": "Natuurkundelabs",
+    "url": null
+  },
+  {
     "id": "techniek-thermodynamica-s26",
     "publicatiedatum": "2026-12-23",
     "vak": "techniek",
@@ -125,7 +145,7 @@
     "vak": "biologie",
     "type": "nieuw",
     "titel": "Nieuw lab: Hart en bloeddruk",
-    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Kijk in een hartspiercel, zie wat er bij de geboorte verandert en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
     "onderdeel": "Hart en bloeddruk",
     "url": "biologie/hart-en-bloeddruk/index.html"
   },
@@ -145,7 +165,7 @@
     "vak": "biologie",
     "type": "nieuw",
     "titel": "Nieuw lab: Afweer",
-    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Schakel een type cel uit, vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Tik op een cel en zie stap voor stap wat die doet. Vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
     "onderdeel": "Afweer",
     "url": "biologie/afweer/index.html"
   },
@@ -155,7 +175,7 @@
     "vak": "biologie",
     "type": "nieuw",
     "titel": "Nieuw lab: Nieren",
-    "omschrijving": "Volg de voorurine door één niereenheid. Verander ADH, aldosteron of de bloeddruk en zie hoeveel urine er overblijft. Onderzoek ook waarom een eend op het ijs weinig warmte verliest.",
+    "omschrijving": "Volg de voorurine door één niereenheid en verander ADH, aldosteron of de bloeddruk. Tik op een blok van de regelkring en zie wat er in de nier en de bijnier gebeurt. Bekijk ook hoe een kunstnier werkt.",
     "onderdeel": "Nieren",
     "url": "biologie/nieren/index.html"
   },
@@ -195,7 +215,7 @@
     "vak": "biologie",
     "type": "nieuw",
     "titel": "Nieuw lab: Zenuwcellen en impulsen",
-    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Kijk in het axon hoe een impuls langs myeline springt, volg hem door een synaps en onderzoek wat botox en curare doen.",
     "onderdeel": "Zenuwcellen en impulsen",
     "url": "biologie/zenuwcellen/index.html"
   },
@@ -274,8 +294,8 @@
     "publicatiedatum": "2026-12-23",
     "vak": "examentrainer",
     "type": "nieuw",
-    "titel": "Examentrainer: zeven vakken erbij en echte digitale examens NaSk1 KB",
-    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB. Een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Bij ruim duizend vragen uit papieren examens vul je tabellen en kruisjes nu echt in.",
+    "titel": "Examentrainer: veel nieuwe examens, ook voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met 131 examens voor vmbo-BB: NaSk1, wiskunde, biologie, Nederlands en Engels. Voor havo, vwo en KB kwamen er zeven vakken bij. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB; een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Tabellen en kruisjes vul je nu echt in.",
     "onderdeel": "Examentrainer",
     "url": "examentrainer/index.html"
   },

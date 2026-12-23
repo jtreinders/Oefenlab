@@ -12,6 +12,7 @@
      0,1|2      1 punt per groep velden die samen goed zijn; 1~0 = veld 1 past bij het antwoord op veld 0
      n3:2,2:1   aantal goede rijen -> punten           r4:2,3:1   aantal goede hokjes, ook de lege
      k  k-      1 punt per goed kruisje; met - gaat er per fout kruisje 1 af;  k3:2,2:1 volgens een tabel
+     f          alle punten, min 1 per veld dat fout of leeg is
      m1,0=2;1,*=1   vaste combinaties van keuzes (nummers vanaf 0, * = alles) */
 (function (root) {
   "use strict";
@@ -63,7 +64,10 @@
 
   /* ---------- nakijken ---------- */
   function leeg(a) { return a == null || a === "" || (Array.isArray(a) && !a.length); }
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ""); }
+  function norm(s) {   // spaties en de punt in 35.000 tellen niet mee
+    s = String(s).toLowerCase().replace(/\s+/g, "");
+    return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, "") : s;
+  }
   /* true/false, of null als het goede antwoord niet vastligt */
   function veldGoed(v, a) {
     if (v.t === "kl" || (v.t === "lijst" && !v.meer)) return v.goed == null ? null : a === v.goed;
@@ -86,7 +90,8 @@
     if (!s) return null;
     if (!beantwoord(antw)) return 0;
     var goed = o.velden.map(function (v, i) { return veldGoed(v, a[i]); });
-    if (s[0] === "n") p = uitTabel(s.slice(1), goed.filter(function (x) { return x; }).length);
+    if (s === "f") p = max - goed.filter(function (x) { return !x; }).length;
+    else if (s[0] === "n") p = uitTabel(s.slice(1), goed.filter(function (x) { return x; }).length);
     else if (s[0] === "m") {
       s.slice(1).split(";").some(function (r) {
         r = r.split("=");

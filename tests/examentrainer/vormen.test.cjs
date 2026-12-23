@@ -19,6 +19,10 @@ for (const bestand of fs.readdirSync(path.join(MAP, 'vormen'))) {
   test(`${bestand}: vragen, velden en punten`, () => {
     for (const [id, vorm] of Object.entries(vormen)) {
       assert.ok(vraag[id], `${id} staat niet in de vragenbank`);
+      if (vorm.plaat) {   // geen velden: tekenen in een plaatje uit de vraag of de bron
+        for (const f of vorm.plaat) assert.ok(JSON.stringify(bank).includes(f), `${id}: ${f} hoort niet bij deze bank`);
+        continue;
+      }
       const o = V.ontleed(vorm);
       assert.ok(o.velden.length, `${id}: geen invulvelden`);
       assert.doesNotMatch(o.tekst.replace(/\$[^$]+\$/g, '').replace(/\[(?:[A-Z][^\]\/]{0,12})\]/g, ''), /\[[^\]]*\]|<<|>>|\{/, `${id}: niet alles is herkend`);
