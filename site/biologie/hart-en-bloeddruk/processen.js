@@ -1,13 +1,10 @@
 /* Hart en bloeddruk – wat gebeurt er echt? Bewegende doorsneden voor ../processen.js (vlak 460 × 330). Schematisch, niet op schaal. */
-import { klem, F, ran, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, pad } from '../tekenhulp.js';
+import { klem, F, ran, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, pad, rond, maat } from '../tekenhulp.js';
 import { membraan, poort, pomp, deeltje } from '../../gedeeld/celmembraan.js';
 import { mol } from '../kringlopen/stikstof.js';
 
 const KL = f => { const a = [47, 111, 208], b = [214, 60, 46]; return `rgb(${a.map((q, i) => Math.round(q + (b[i] - q) * klem(f))).join(',')})`; }, LICHT = f => { const a = [226, 234, 250], b = [253, 232, 228]; return `rgb(${a.map((q, i) => Math.round(q + (b[i] - q) * klem(f))).join(',')})`; };
 const cel = (g, x, y, f = 1, s = 1) => { ovaal(g, x, y, 13 * s, 9 * s, KL(f), INK, 1.2); ovaal(g, x, y + 1, 6 * s, 3.5 * s, 'rgba(30,10,20,.28)', null); };
-const rond = p => { const u = []; for (let i = 0; i < p.length - 1; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)], h = (q, w, e, r, t) => .5 * (2 * w + (e - q) * t + (2 * q - 5 * w + 4 * e - r) * t * t + (3 * w - q - 3 * e + r) * t ** 3); for (let k = 0; k < 8; k++) u.push([h(a[0], b[0], c[0], d[0], k / 8), h(a[1], b[1], c[1], d[1], k / 8)]); } u.push(p.at(-1)); return u; };
-/** Punt op deel f van een lijn, met overal dezelfde snelheid. */
-const maat = p => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return f => { const q = klem(f) * L.at(-1); let i = 1; while (i < p.length - 1 && L[i] < q) i++; const u = (q - L[i - 1]) / (L[i] - L[i - 1] || 1); return [meng(p[i - 1][0], p[i][0], u), meng(p[i - 1][1], p[i][1], u)]; }; };
 const wit = (g, x, y) => g.bol(x, y, 5, '#fff', INK, 1.3);
 const stroom = (g, t, weg, n, v, kracht, kl, s = .62) => { for (let i = 0; i < n; i++) { const u = (t * v + i / n) % 1, a = Math.min(1, u * 9, (1 - u) * 9) * kracht; if (a > .02) doorzicht(g, a, () => kl === null ? wit(g, ...weg(u)) : cel(g, ...weg(u), typeof kl === 'function' ? kl(u) : kl, s)); } };
 

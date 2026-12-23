@@ -3030,9 +3030,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Gaswisseling en hemoglobine (vwo)", soort: "Lab",
-    schooltype: "vwo", bouw: "bovenbouw",
-    tekst: "Onderzoek ventilatie, diffusie in de longblaasjes en hoe hemoglobine zuurstof bindt.",
-    zoektekst: "Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van ademteug tot spiercel: kijk in een longblaasje en zie hoe hemoglobine O₂ loslaat.",
+    zoektekst: "Ademhaling, longen, longblaasje, ventilatie, middenrif, tussenribspieren, longvlies, borstvlies, klaplong, respirogram, spirometer, ademvolume, vitale capaciteit, restvolume, dode ruimte, snorkel, wet van Fick, diffusie, partiële druk, astma, COPD, bronchitis, longemfyseem, kieuwen, tegenstroom, hemoglobine, myoglobine, verzadigingskromme, Bohr-effect, koolzuuranhydrase, HCO₃⁻, chemoreceptor, ademcentrum, hyperventileren.",
     plaatje: "img/ademhaling-vwo.jpg",
     bestand: "biologie/ademhaling/ademhaling-vwo.html"
   },
