@@ -2943,13 +2943,43 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
-    titel: "Aardrijkskunde onderzoeken",
+    titel: "Rivier, kust, gletsjer en bodem",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Onderzoek rivieren, kust, gletsjers, bodem, bevolking, weer, klimaat en grondstoffen.",
-    zoektekst: "Verken demografische transitie, migratie en verstedelijking, weersystemen, klimaatverandering, rivieren, kustvorming, gletsjers en ijstijden, bodem en landbouw en grondstoffen en wereldhandel. Verander de omstandigheden en vergelijk de uitkomsten.",
+    tekst: "Laat een rivier buigen, een gletsjer krimpen en zand langs de kust schuiven.",
+    zoektekst: "Aardrijkskunde onderzoeken. Onderzoek de rivier met bovenloop, meanders, uiterwaarden en delta, de kust met strandhoofd, duinen en zandsuppletie, gletsjers met morene en U-dal, en bodem en landbouw op zand, leem en klei. Over erosie, sedimentatie, verwering en ijstijden.",
     plaatje: "img/aardrijkskunde-verdieping.jpg",
     bestand: "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Weer en klimaatverandering",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Stuur een front over het land en verander de hoeveelheid CO₂.",
+    zoektekst: "Koufront, warmtefront, hogedrukgebied, wolken, wind en luchtdruk. Klimaatverandering met CO₂, broeikaseffect, energie van de zon, zeespiegel en landijs.",
+    plaatje: "img/verdieping-weer.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=weer"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Bevolking en verhuizen",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom groeit een land eerst snel en later niet meer? En wie trekt naar de stad?",
+    zoektekst: "Demografische transitie met geboortecijfer, sterftecijfer, leeftijdspiramide en vergrijzing. Migratie en verstedelijking met pushfactor, pullfactor, stadsrand, suburbanisatie en pendelen.",
+    plaatje: "img/verdieping-bevolking.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=bevolking"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Grondstoffen en wereldhandel",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg kobalt, koper of lithium van de mijn naar je telefoon.",
+    zoektekst: "Winning, raffinage en gebruik van kobalt, lithium en koper. Onderzoek een tekort, afhankelijkheid van één land, recycling, omvaren om Afrika en het Suezkanaal.",
+    plaatje: "img/verdieping-handel.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=handel"
   },
   /* ================= Biologie ================= */
   {

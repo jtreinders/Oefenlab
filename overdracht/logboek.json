@@ -11638,5 +11638,29 @@
       "aardrijkskunde/waterbouwlab/vragen.js",
       "aardrijkskunde/waterbouwlab/index.html"
     ]
+  },
+  {
+    "id": "onderzoeken-themas",
+    "publicatiedatum": null,
+    "titel": "Aardrijkskunde onderzoeken: vier thema's, gewone taal en oefenen op het beeld",
+    "omschrijving": "De negen proeven staan nu bij vier thema's: landschappen, weer en klimaat, bevolking en wereldhandel. De uitleg is eenvoudiger en je oefent met negentig nieuwe vragen, vaak bij het beeld.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/verdieping/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2116
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/app.js",
+      "aardrijkskunde/verdieping/vragen.js",
+      "aardrijkskunde/verdieping/inhoud.js",
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/verdieping/stijl.css",
+      "aardrijkskunde/verdieping/index.html"
+    ]
   }
 ]
