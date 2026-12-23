@@ -61,3 +61,13 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   uitzonderingen in `AANTAL_LETTERS`. Een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie; je tekent
   op de uitwerkbijlage met het eigen vraagnummer (`…_v19u.webp` bij vraag 19). Dubbele of afgesneden plaatjes bij
   meerkeuzevragen zijn hersteld met `plaatjes.py` (#993).
+- **Uitwerkbijlage als invulvelden (23-12-2026):** `digitaal-vormen.js` toont een bijlage als echte velden, zoals bij het
+  digitale examen: keuzelijst, invulvak, kruisjestabel, sleepvak of invulvakken op een schema. De velden staan met de hand
+  overgenomen in `site/examentrainer/vormen/<vak>.json` (nu `nask1-kb`, 168 vragen); de schrijfwijze en de puntenregels staan
+  bovenaan `digitaal-vormen.js`. De map `data/` blijft de ongewijzigde export. Alleen de bijlage verandert, niet de vraagtekst.
+  Zonder puntenregel kijkt de leerling zelf na. Wie al in het plaatje getekend had, houdt het tekenvlak. Vijf bijlagen blijven
+  een tekenvlak (2004-1-18, 2006-2-06, 2007-2-29, 2016-1-04, 2019-1-19). Nieuw vak: voeg het toe aan `VORMEN` in `digitaal.js`
+  en aan `versie.py`. Test: `node --test tests/examentrainer/vormen.test.cjs`.
+- **Stijl volgens de openbare digitale KB-examens (23-12-2026):** opdracht vet zonder pijltje, meerkeuze zonder letters (na
+  inleveren wel, want het correctievoorschrift noemt de letter), vijf nummers met … onderin, markeerstift, en per vak alleen
+  de knoppen die daar horen (`HULPMIDDELEN` in `digitaal.js`). Er is geen inhoud uit Facet overgenomen; er staat alleen een link.

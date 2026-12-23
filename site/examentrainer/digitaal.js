@@ -4,7 +4,7 @@
    URL: digitaal.html?vak=nask1-kb&ex=NA1-KB-2023-1 (beide optioneel). */
 (function () {
   "use strict";
-  var K = window.ETKern, esc = K.esc;
+  var K = window.ETKern, esc = K.esc, DGVorm = window.DGVorm;
   var $ = function (id) { return document.getElementById(id); };
   var PX_PER_CM = 96 / 2.54;
 
@@ -33,6 +33,8 @@
   };
   function soortVan(q) {
     if (q._soort) return q._soort;
+    /* de uitwerkbijlage als echte invulvelden (digitaal-vormen.js); wie al in het plaatje begonnen was, gaat daar verder */
+    if (S.vormen && S.vormen[q.id] && !oudAntwoord(q)) return (q._soort = { type: "vorm", vorm: S.vormen[q.id], bijlagen: bijlagen(q) });
     var regels = String(q.tekst || "").split("\n"), opties = [], stam = [];
     regels.forEach(function (r) {
       var m = r.indexOf("|") < 0 && r.trim().match(MK_REGEL);   // tabelregels (**A** | **B**) zijn geen opties
@@ -68,6 +70,10 @@
     }
     if (q.vorm === "berekenen") return (q._soort = { type: "reken" });
     return (q._soort = { type: "open" });
+  }
+  function oudAntwoord(q) {
+    var a = S.st && S.st.antw[q.id];
+    return !!a && !a.f && (typeof a === "string" ? !!a.trim() : Array.isArray(a) ? a.some(function (x) { return x != null; }) : !!(a.t && a.t.trim()) || Object.keys(a.b || {}).some(function (k) { return a.b[k] && a.b[k].length; }));
   }
   /* Goede keuze per gat uit het correctievoorschrift. Eerst per opsommingsregel (één regel per gat),
      anders de enige optie van dat gat die in het cv staat. Lukt het niet voor elk gat: null (zelf nakijken). */
@@ -119,6 +125,7 @@
   function beantwoord(q) {
     var a = S.st.antw[q.id];
     if (a == null) return false;
+    if (a.f) return DGVorm.beantwoord(a);
     if (Array.isArray(a)) return a.some(function (x) { return x != null && x !== ""; });
     if (typeof a === "object") {
       var ta = tekenAntw(a);
@@ -141,6 +148,7 @@
     var s = soortVan(q), a = S.st.antw[q.id];
     if (K.altijdPunten(q)) return q.p;
     if (s.type === "mk") return mkGoed(s, a) ? q.p : 0;
+    if (s.type === "vorm") return DGVorm.score(s.vorm, a, q.p);
     if (s.type === "kl" && s.goed) {
       var goed = s.goed.filter(function (g, i) { return a && String(a[i]) === String(g); }).length;
       if (goed === s.gaten.length) return q.p;
@@ -181,18 +189,24 @@
       });
     }).catch(function () { $("laden").textContent = "De examens konden niet worden geladen. Probeer het later opnieuw."; });
   }
+  /* vakken met de uitwerkbijlage als invulvelden (de versie zet bronnen/examentrainer/versie.py erachter) */
+  var VORMEN = { "nask1-kb": "vormen/nask1-kb.json?v=a63ad2b2b1" };
+  function laadVormen(id) {   // lukt het niet, dan blijft de bijlage een plaatje
+    return fetch(VORMEN[id]).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) { S.vormen = x; }).catch(function () {});
+  }
   function kiesVak(id) {
     var v = S.index.vakken.filter(function (x) { return x.id === id; })[0];
     $("laden").hidden = false; $("laden").textContent = "De examens van " + v.naam + " worden geladen…";
     return fetch("data/" + encodeURIComponent(v.bestand) + "?v=" + encodeURIComponent(S.index.versie || ""))
       .then(function (r) { if (!r.ok) throw new Error("bestand"); return r.json(); })
       .then(function (bank) {
-        S.vak = v; S.bank = K.prepare(bank); schrijf("vak", v.id);
-        return S.bank.formules ? laadKatex() : null;
+        S.vak = v; S.bank = K.prepare(bank); S.vormen = null; schrijf("vak", v.id);
+        return Promise.all([S.bank.formules ? laadKatex() : null, VORMEN[v.id] ? laadVormen(v.id) : null]);
       }).then(function () { $("laden").hidden = true; $("kies").hidden = false; tekenStart(); });
   }
 
   /* ---------- startscherm ---------- */
+  var FACET = { "nask1-kb": "nask%20I", "biologie-kb": "biologie" };   // vaknaam in de openbare oefenomgeving
   var NIV = ["BB", "KB", "GL/TL", "havo", "vwo"];
   function tekenStart() {
     var vakken = S.index.vakken.slice().sort(function (a, b) { return NIV.indexOf(a.niveau) - NIV.indexOf(b.niveau) || a.naam.localeCompare(b.naam); });
@@ -202,6 +216,9 @@
     $("vakken").querySelectorAll("button").forEach(function (b) {
       b.onclick = function () { if (b.getAttribute("data-v") !== S.vak.id) kiesVak(b.getAttribute("data-v")); };
     });
+    var facet = FACET[S.vak.id];
+    $("facet-link").hidden = !facet;
+    if (facet) $("facet-a").href = "https://vo-oefenomgeving.facet.onl/facet-openbaar-portaal/oefenen/VMBO-KB%20-%20Algemene%20vakken/" + facet;
     $("met-tijd").checked = !!lees("mettijd", false);
     $("met-tijd").onchange = function () { schrijf("mettijd", $("met-tijd").checked); };
     var ids = K.heleExamens(S.bank, S.vak.id).sort(function (a, b) {
@@ -225,6 +242,7 @@
   function openExamen(ex) {
     S.ex = ex; S.vragen = K.examenVragen(S.bank, ex);
     S.st = lees(sleutel(ex), null) || leegStaat();
+    S.vragen.forEach(function (q) { delete q._soort; });   // de vraagsoort kan van een bewaard antwoord afhangen
     ["antw", "mark", "score"].forEach(function (k) { if (!S.st[k] || typeof S.st[k] !== "object") S.st[k] = {}; });
     if (!S.st.eind && $("met-tijd").checked && !S.st.ingeleverd && S.bank.examens[ex].duur) {
       S.st.eind = Date.now() + S.bank.examens[ex].duur * 60000;
@@ -234,8 +252,8 @@
     $("dg-extitel").textContent = (e.titel || e.bron) + (S.st.ingeleverd ? " · nakijken" : "");
     history.replaceState(null, "", "?vak=" + encodeURIComponent(S.vak.id) + "&ex=" + encodeURIComponent(ex));
     $("start").hidden = true; $("examen").hidden = false; document.body.classList.add("dg-bezig");
-    $("t-formule").disabled = !FORMULEKAART[S.vak.id];
-    $("t-formule").title = FORMULEKAART[S.vak.id] ? "Formulekaart" : "Voor dit vak is er geen formulekaart";
+    var tools = HULPMIDDELEN[S.vak.id] || (FORMULEKAART[S.vak.id] ? "reken formule meetlat letter stift" : "reken meetlat letter stift");
+    ["reken", "formule", "meetlat", "letter", "stift"].forEach(function (n) { $("t-" + n).hidden = tools.split(" ").indexOf(n) < 0; });
     startKlok();
     tekenNummers();
     toonPagina("info");
@@ -282,6 +300,12 @@
     if (S.pagina === "info") $("n-info").setAttribute("aria-current", "step"); else $("n-info").removeAttribute("aria-current");
     $("n-vorige").disabled = S.pagina === "info";
     $("n-volgende").disabled = S.pagina === "overzicht";
+    /* breed scherm: vijf nummers rond de huidige vraag, met … ervoor en erna (zoals bij het digitale examen) */
+    var knoppen = $("dg-numlijst").querySelectorAll("button[data-i]"), nu = S.pagina === "vraag" ? S.i : S.pagina === "info" ? 0 : knoppen.length - 1;
+    var van = Math.max(0, Math.min(nu - 2, knoppen.length - 5)), tot = van + 4;
+    knoppen.forEach(function (b, i) { b.classList.toggle("is-buiten", i < van || i > tot); });
+    $("n-eerder").classList.toggle("is-buiten", van === 0); $("n-eerder").onclick = function () { gaNaar(Math.max(0, van - 1)); };
+    $("n-later").classList.toggle("is-buiten", tot >= knoppen.length - 1); $("n-later").onclick = function () { gaNaar(Math.min(knoppen.length - 1, tot + 1)); };
     var huidig = S.pagina === "vraag" ? $("dg-numlijst").querySelector('[data-i="' + S.i + '"]') : null;
     if (huidig) {
       var lijst = $("dg-nummers"), l = huidig.offsetLeft, r = l + huidig.offsetWidth;
@@ -330,7 +354,7 @@
       (e.duur ? "<li>Het examen duurt " + e.duur + " minuten." + (S.st.eind ? " De klok rechtsboven loopt." : " Je oefent zonder klok.") + "</li>" : "") +
       (e.hulpmiddelen ? "<li>Toegestane hulpmiddelen bij het echte examen: " + esc(e.hulpmiddelen) + ".</li>" : "") +
       "<li>Met de nummers onderin ga je naar een vraag. In het <b>Overzicht</b> zie je welke vragen je nog moet maken. Daar lever je ook in.</li>" +
-      "<li>Dit examen is op papier gemaakt. Moet je tekenen of invullen op een uitwerkbijlage? Dat doe je hier in het plaatje, met de tekenknoppen erboven.</li></ul>" +
+      "<li>Dit examen is op papier gemaakt. Staat er iets over de uitwerkbijlage? Invullen doe je hier in de vakken bij de vraag. Tekenen doe je in het plaatje, met de tekenknoppen erboven.</li></ul>" +
       (S.st.ingeleverd ? '<p class="dg-melding">Je hebt dit examen ingeleverd. Je ziet nu bij elke vraag het correctievoorschrift.</p>' : "");
     $("dg-begin").textContent = S.st.ingeleverd ? "Naar vraag 1 (nakijken)" : "Naar vraag 1";
   }
@@ -348,12 +372,16 @@
     var a = S.st.antw[q.id], h = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + "</p>";
     if (s.type === "mk") {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, s.stam, f) + "</div>" +
-        '<div class="dg-mk' + (s.alleenLetters ? " dg-mk-letters" : "") + '" role="radiogroup" aria-label="Antwoordmogelijkheden">' + s.opties.map(function (o) {
+        '<div class="dg-mk' + (s.alleenLetters ? " dg-mk-letters" : dicht ? "" : " zonder-letters") + '" role="radiogroup" aria-label="Antwoordmogelijkheden">' + s.opties.map(function (o) {
           return '<label class="dg-optie"><input type="radio" name="mk" value="' + o.l + '"' + (a === o.l ? " checked" : "") + (dicht ? " disabled" : "") +
             "><b>" + o.l + '</b><span>' + (o.t ? K.runsHtml(q.ex, K.parseInline(o.t, f)) : '<span class="ol-sr">antwoord ' + o.l + "</span>") + "</span></label>";
         }).join("") + "</div>";
     } else if (s.type === "kl") {
       h += '<div class="et-tekst">' + kleurGaten(q, s, a, dicht) + "</div>";
+    } else if (s.type === "vorm") {
+      var kop = q.tekst, bij = kop.lastIndexOf("*Uitwerkbijlage:*");
+      if (bij >= 0) kop = kop.slice(0, bij);
+      h += '<div class="et-tekst">' + K.blocksHtml(q.ex, kop, f) + '</div><div class="et-tekst dg-vorm" id="dg-vorm"></div>';
     } else if (s.type === "teken" || s.type === "invul") {
       var ta = tekenAntw(a), tekst = q.tekst, plekken = s.bijlagen.slice();
       plekken.forEach(function (n, k) { tekst = tekst.split("{img:" + n + "}").join("\u0002" + k + "\u0002"); });
@@ -373,10 +401,25 @@
     }
     $("dg-vraaginhoud").innerHTML = h;
     if (s.type === "teken" || s.type === "invul") maakTekenvlakken(q, s, dicht);
+    if (s.type === "vorm") DGVorm.teken($("dg-vorm"), s.vorm, { antw: a, dicht: dicht, plaatje: s.bijlagen.length ? K.imgPath(q.ex, s.bijlagen[0]) : "",
+      html: function (t) { return K.blocksHtml(q.ex, t, f); },
+      zet: function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); } });
+    opdrachtVet($("dg-vraaginhoud"));
     schaalAfbeeldingen(scherm);
     koppelInvoer(q, s);
     $("dg-bronregel").textContent = K.bronregel(S.bank, q);
     tekenNakijk(q);
+    tekenStift();
+  }
+  /* zoals bij het digitale examen: de opdracht ("→ Bereken …" of de laatste vraagzin) staat vet, zonder pijltje */
+  function opdrachtVet(root) {
+    var ps = Array.prototype.filter.call(root.querySelectorAll(".et-tekst:not(.dg-vorm) > p"), function (p) { return p.textContent.trim(); }), n = 0;
+    ps.forEach(function (p) {
+      var eerste = p.firstChild;
+      if (eerste && eerste.nodeType === 3 && /^\s*→\s*/.test(eerste.data)) { eerste.data = eerste.data.replace(/^\s*→\s*/, ""); p.classList.add("dg-opdracht"); n++; }
+    });
+    var laatste = ps[ps.length - 1];
+    if (!n && laatste && /\?$/.test(laatste.textContent.trim())) laatste.classList.add("dg-opdracht");
   }
   /* zet op elke plek van een uitwerkbijlage een tekenvlak (of een leeg raster als er geen bijlage is) */
   function maakTekenvlakken(q, s, dicht) {
@@ -413,7 +456,7 @@
     });
   }
   function koppelInvoer(q, s) {
-    if (S.st.ingeleverd) return;
+    if (S.st.ingeleverd || s.type === "vorm") return;
     var zet = function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); };
     if (s.type === "mk") {
       $("dg-vraaginhoud").querySelectorAll('input[name="mk"]').forEach(function (r) { r.onchange = function () { zet(r.value); }; });
@@ -591,6 +634,53 @@
     bewaar(); $("t-markeer").setAttribute("aria-pressed", String(!!S.st.mark[q.id])); werkNummersBij();
   };
 
+  /* ---------- hulpmiddel: markeerstift ----------
+     Selecteer tekst terwijl de stift aan staat: die wordt geel. Klik op gele tekst om het geel weg te halen.
+     Bewaard als [deel, begin, eind] in tekens; getekend met de Custom Highlight API, dus de tekst zelf verandert niet. */
+  var STIFT_KAN = !!(window.CSS && CSS.highlights && window.Highlight), stiftAan = false;
+  if (!STIFT_KAN) { $("t-stift").disabled = true; $("t-stift").title = "De markeerstift werkt niet in deze browser"; }
+  function stiftDelen() { return [$("dg-bron"), $("dg-vraaginhoud")]; }
+  function tekstPlek(deel, n) {   // teken n in een deel -> [tekstknoop, plek]
+    var w = document.createTreeWalker(deel, NodeFilter.SHOW_TEXT), k, vorige = null;
+    while ((k = w.nextNode())) { if (n <= k.data.length) return [k, n]; n -= k.data.length; vorige = k; }
+    return vorige ? [vorige, vorige.data.length] : null;
+  }
+  function plekNummer(deel, knoop, n) { var r = document.createRange(); r.selectNodeContents(deel); r.setEnd(knoop, n); return r.toString().length; }
+  function stiftLijst() { var q = S.vragen[S.i]; return (q && S.st.stift && S.st.stift[q.id]) || []; }
+  function tekenStift() {
+    if (!STIFT_KAN) return;
+    var h = new Highlight();
+    stiftLijst().forEach(function (m) {
+      var d = stiftDelen()[m[0]], a = tekstPlek(d, m[1]), b = tekstPlek(d, m[2]);
+      if (a && b) { var r = document.createRange(); r.setStart(a[0], a[1]); r.setEnd(b[0], b[1]); h.add(r); }
+    });
+    CSS.highlights.set("dg-stift", h);
+  }
+  function zetStift(l) { S.st.stift = S.st.stift || {}; S.st.stift[S.vragen[S.i].id] = l; bewaar(); tekenStift(); }
+  $("t-stift").onclick = function () {
+    stiftAan = !stiftAan; $("t-stift").setAttribute("aria-pressed", String(stiftAan));
+    $("dg-vraagscherm").classList.toggle("met-stift", stiftAan);
+    if (stiftAan && S.pagina === "vraag") { if (!String(window.getSelection())) melding("Selecteer tekst om die geel te maken. Klik op gele tekst om het geel weg te halen."); else stiftSelectie(); }
+  };
+  $("t-stift").onmousedown = function (e) { e.preventDefault(); };   // selectie blijft staan
+  function stiftSelectie() {
+    var sel = window.getSelection(); if (!sel.rangeCount) return;
+    var r = sel.getRangeAt(0), deel = -1;
+    stiftDelen().forEach(function (d, i) { if (d.contains(r.startContainer) && d.contains(r.endContainer)) deel = i; });
+    if (deel < 0) return;
+    var d = stiftDelen()[deel], a = plekNummer(d, r.startContainer, r.startOffset), b = plekNummer(d, r.endContainer, r.endOffset), l = stiftLijst().slice();
+    if (b > a) {
+      l = l.filter(function (m) { if (m[0] !== deel || m[2] < a || m[1] > b) return true; a = Math.min(a, m[1]); b = Math.max(b, m[2]); return false; });
+      l.push([deel, a, b]); sel.removeAllRanges(); zetStift(l);
+    } else {
+      var rest = l.filter(function (m) { return !(m[0] === deel && a >= m[1] && a <= m[2]); });
+      if (rest.length !== l.length) zetStift(rest);
+    }
+  }
+  $("dg-vraagscherm").addEventListener("pointerup", function (e) {
+    if (stiftAan && !e.target.closest("input,select,textarea,button,label,.dg-teken,.dg-sleepvak")) setTimeout(stiftSelectie, 0);
+  });
+
   /* ---------- hulpmiddel: voorlezen (spraak van de browser zelf) ---------- */
   var spraak = window.speechSynthesis;
   if (!spraak) ["t-lees", "t-leesselectie"].forEach(function (id) { $(id).disabled = true; $(id).title = "Voorlezen werkt niet in deze browser"; });
@@ -615,7 +705,7 @@
   $("t-lees").onclick = function () {
     var kloon = $("dg-vraaginhoud").cloneNode(true);
     kloon.querySelectorAll("select").forEach(function (s) { s.replaceWith(" … "); });
-    kloon.querySelectorAll("textarea,.dg-rekenbalk").forEach(function (x) { x.remove(); });
+    kloon.querySelectorAll("textarea,.dg-rekenbalk,.dg-sleepuitleg,.dg-merk").forEach(function (x) { x.remove(); });
     lees_voor(kloon.textContent, $("t-lees"));
   };
   var laatsteSelectie = "";
@@ -670,7 +760,7 @@
   /* ---------- letterplankje ---------- */
   var LETTERS = ["€", "è", "é", "ë", "ê", "ï", "ö", "à", "á", "§", "±", "+", "°", "²", "³", "Ω", "η", "ρ", "½", "¼", "¾", "μ", "·", "×", "÷", "≈", "Δ", "→", "≙"];
   var laatsteVeld = null;
-  document.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("textarea.dg-veld, #rk-invoer")) laatsteVeld = e.target; });
+  document.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("textarea.dg-veld, .dg-in, #rk-invoer")) laatsteVeld = e.target; });
   $("lp-toetsen").innerHTML = LETTERS.map(function (l) { return '<button type="button" aria-label="Teken ' + l + '">' + l + "</button>"; }).join("");
   $("lp-toetsen").querySelectorAll("button").forEach(function (b) {
     b.onmousedown = function (e) { e.preventDefault(); };
@@ -793,6 +883,8 @@
       ["vermogen bij een ideale trafo", ["P<sub>p</sub> = P<sub>s</sub>"]]]]
   ];
   var FORMULEKAART = { "nask1-kb": NASK1 };
+  /* knoppen per vak zoals in de openbare digitale examens van 2026 (gezien 23-12-2026); staat een vak hier niet, dan alles */
+  var HULPMIDDELEN = { "nask1-kb": "reken formule meetlat letter stift", "biologie-kb": "reken letter stift" };
   function tekenFormulekaart(deel) {
     var kaart = FORMULEKAART[S.vak.id], inh = $("fk-inhoud");
     if (!kaart) { inh.innerHTML = "<p>Voor dit vak is er geen formulekaart.</p>"; return; }
@@ -812,6 +904,7 @@
 
   /* ---------- uitleg ---------- */
   var HULP = {
+    vorm: "<b>Invullen, kiezen of slepen.</b> Typ in de vakken, kies in de keuzelijsten of klik een hokje aan. Slepen kan ook met klikken: eerst op het antwoord, dan op het vak.",
     mk: "<b>Meerkeuzevraag.</b> Klik op het goede antwoord. Je kunt je keuze veranderen tot je inlevert.",
     kl: "<b>Maak de zin compleet.</b> Klik op een keuzelijst in de zin en kies het goede woord. Doe dat bij elke keuzelijst.",
     reken: "<b>Rekenvraag.</b> Schrijf je berekening op: de formule, de ingevulde getallen en de uitkomst met de eenheid. " +
@@ -827,6 +920,7 @@
     $("help-inhoud").innerHTML = (q ? "<p>" + HULP[soortVan(q).type] + "</p>" : "") +
       '<ul class="dg-uitleglijst"><li>Met <b>Vorige</b>, <b>Volgende</b> en de nummers onderin ga je naar een andere vraag.</li>' +
       "<li><b>Overzicht</b> laat zien welke vragen je hebt beantwoord of gemarkeerd. Daar lever je ook in.</li>" +
+      "<li>Met de <b>markeerstift</b> maak je tekst geel: zet hem aan en selecteer de tekst. Klik op gele tekst om het geel weg te halen.</li>" +
       "<li>De <b>meetlat</b> verschuif je door hem te slepen. Met de rode stip draai je hem. Met het toetsenbord: pijltjes om te schuiven, R om te draaien.</li>" +
       "<li>De meetlat meet op examengrootte en wordt mee groter als je vergroot. Uitwerkbijlagen staan altijd op examengrootte; op een smal scherm schuif je ze opzij.</li>" +
       "<li>Vensters verschuif je aan de titelbalk. Sluiten kan met × of met Esc.</li></ul>";
