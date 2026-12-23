@@ -65,7 +65,11 @@ def projecteer(berichten, site, catalogus):
     if not isinstance(berichten, list):
         raise ValueError('verwacht een lijst met berichten')
     vakken = {vak['id'] for vak in catalogus['v']}
-    labs = {lab['bestand']: lab for lab in catalogus['o'] if lab.get('bestand')}
+    # Een lab kan bij meer vakken een tegel hebben: per bestand de tegel van elk vak (#1855).
+    labs = {}
+    for tegel in catalogus['o']:
+        if tegel.get('bestand'):
+            labs.setdefault(tegel['bestand'], {}).setdefault(tegel['vak'], tegel)
     ids, groepen, publiek = set(), set(), []
 
     for bericht in berichten:
@@ -83,11 +87,11 @@ def projecteer(berichten, site, catalogus):
             if vak is not None and vak not in vakken:
                 raise ValueError(f'onbekend vak: {vak}')
             if lab is not None:
-                if lab not in labs or labs[lab]['vak'] != vak:
+                if vak not in labs.get(lab, {}):
                     raise ValueError(f'onbekend lab voor dit vak: {lab}')
                 if onderdeel is not None:
                     raise ValueError('gebruik de onderdeelnaam uit de catalogus')
-                onderdeel = labs[lab]['titel']
+                onderdeel = labs[lab][vak]['titel']
                 if url is not None and bestand(url) != bestand(lab):
                     raise ValueError('lab-URL mag alleen een deeplink binnen het lab zijn')
                 url = lab if url is None else url
@@ -117,7 +121,8 @@ def projecteer(berichten, site, catalogus):
                 raise ValueError('onbekende publicatiestatus')
             if dag(datum) > vandaag() or not tekst(bron):
                 raise ValueError('gebruik een geslaagde publicatie met bewijs en een datum tot en met vandaag')
-            groep = (datum, vak, lab or onderdeel)
+            # Eén bericht per lab per dag, ook als het lab bij meer vakken staat.
+            groep = (datum, lab) if lab else (datum, vak, onderdeel)
             if groep in groepen:
                 raise ValueError('voeg berichten over hetzelfde onderdeel op dezelfde datum samen')
             groepen.add(groep)
