@@ -11193,5 +11193,28 @@
     "bewijsbestanden": [
       "presentatielab/dias/krachten.dias.js"
     ]
+  },
+  {
+    "id": "natuurkunde-telefoon-vraag-vrij",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde op de telefoon: de vraag blijft in beeld",
+    "omschrijving": "Bij Energie en vermogen, Warmte, Drijven en Lenzen valt het beeld niet meer over de vraag. Bij Bruggen en constructies staat de pauzeknop nu naast de tekening.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde op de telefoon",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2052
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/lenzenlab/index.html",
+      "natuurkunde/constructielab/index.html"
+    ]
   }
 ]

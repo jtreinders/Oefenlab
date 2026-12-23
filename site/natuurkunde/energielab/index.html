@@ -30,12 +30,16 @@
 .gepauzeerd .stroomlijn,.gepauzeerd .draai{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.stroomlijn,.draai{animation:none}}
 @media (max-width:880px){
-  body.vraag-actief .stage{height:230px}
+  /* Tijdens een vraag: het beeld (16:9) vult net de breedte, met een lage knoppenbalk eronder. De knop blijft uit het beeld: daar staan meters en labels (#2033). */
+  body.vraag-actief .stage{height:200px}
+  body.vraag-actief .vbar{padding:2px 8px;border-top-width:1px}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:265px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:220px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -434,7 +438,7 @@ function renderOefen(){
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
-function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();}
+function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();vraagInBeeld();}
 function vraagBeeld(){
   const b={...Q.beeld};
   // wat de leerling moet uitrekenen, staat niet in het beeld
