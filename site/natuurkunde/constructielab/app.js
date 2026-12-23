@@ -403,14 +403,6 @@ function nieuweVraag() {
   vraagInBeeld();
 }
 
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld() {
-  if (!matchMedia('(max-width:880px)').matches) return;
-  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
-  if (!l || !v) return;
-  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
-  if (d < 0) window.scrollBy(0, d);
-}
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
   if (R.support === 'none') return '';

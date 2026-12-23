@@ -31,14 +31,9 @@ body.route-nask #motorkeuze{display:none}
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
 body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
-@media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:150px}}
-@media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
-  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
-}
+@media (max-width:880px){.stage{height:360px}}
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
@@ -58,14 +53,14 @@ if (new URLSearchParams(location.search).get('route') === 'nask') document.body.
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="De motor in beeld">
+    <aside class="viewer-card beeld-klein" aria-label="De motor in beeld">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 540" role="img" aria-label="Elektromotor van voren gezien"></svg></div>
       <div class="vbar">
         <span class="seg" id="motorkeuze" role="group" aria-label="Soort motor"><button type="button" data-m="dc" aria-pressed="true">Gelijkstroom</button><button type="button" data-m="bl" aria-pressed="false">Borstelloos</button><button type="button" data-m="ds" aria-pressed="false">Draaistroom</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipVeld" aria-pressed="true">Veldlijnen</button>
         <button type="button" class="chipbtn" id="chipKracht" aria-pressed="true">Krachten</button>
-        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
       <div class="legend" id="legenda"></div>
       <p class="small">Krachtpijlen zijn niet op schaal.</p>
