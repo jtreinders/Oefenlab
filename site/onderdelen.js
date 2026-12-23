@@ -87,7 +87,8 @@ window.VAKKEN = [
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel", groep: "De mens" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad", groep: "De mens" },
     { id: "voortplanting",  naam: "Voortplanting", icoon: "blad", groep: "De mens" },
-    { id: "regeling",       naam: "Zenuwstelsel en hormonen", icoon: "bliksem", groep: "De mens" },
+    { id: "regeling",       naam: "Zenuwen, hormonen en nieren", icoon: "bliksem", groep: "De mens" },
+    { id: "afweer",         naam: "Afweer", icoon: "blad", groep: "De mens" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -2991,6 +2992,20 @@ window.ONDERDELEN = [
     tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger.",
     plaatje: "img/hormonen.jpg",
     bestand: "biologie/hormonen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Nieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg voorurine door de nier. Waarom plas je soms veel en soms weinig?", zoektekst: "Nier, nefron, niereenheid, glomerulus, kapsel van Bowman, ultrafiltratie, voorurine, terugresorptie, symport, antiport, secundair actief transport, lis van Henle, tegenstroom, ADH, aldosteron, renine, angiotensine, urine, ureum, dialyse, plaspil, nierstenen, osmotische waarde, eend op het ijs.",
+    plaatje: "img/nieren.jpg",
+    bestand: "biologie/nieren/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "afweer",
+    titel: "Afweer", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts.",
+    plaatje: "img/afweer.jpg",
+    bestand: "biologie/afweer/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

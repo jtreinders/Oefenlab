@@ -127,6 +127,10 @@ window.LEREN_LABS = [
     banken: [{ bank: 'zenuwcellen', ld: ['neuron', 'actie', 'alles', 'geleiding', 'synaps', 'summatie'] }] },
   { id: 'hormonen', titel: 'Hormonen en regelkringen', vak: 'biologie', bestand: '../biologie/hormonen/index.html', oefen: 'tab',
     banken: [{ bank: 'hormonen', ld: ['doelwit', 'kring', 'hypofyse', 'cel', 'glucose', 'overig'] }] },
+  { id: 'nieren', titel: 'Nieren', vak: 'biologie', bestand: '../biologie/nieren/index.html', oefen: 'tab',
+    banken: [{ bank: 'nieren', ld: ['bouw', 'filter', 'terug', 'henle', 'hormoon', 'rekenen'] }] },
+  { id: 'afweer', titel: 'Afweer', vak: 'biologie', bestand: '../biologie/afweer/index.html', oefen: 'tab',
+    banken: [{ bank: 'afweer', ld: ['barriere', 'aangeboren', 'mhc', 'verworven', 'immuun', 'resistent'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

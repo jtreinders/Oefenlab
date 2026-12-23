@@ -9,7 +9,7 @@
 <meta name="description" content="Maak een oud centraal examen op de computer, met dezelfde knoppen en hulpmiddelen als bij een digitaal examen.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="examentrainer.css?v=5e483bb9ba">
-<link rel="stylesheet" href="digitaal.css?v=fbca69ca25">
+<link rel="stylesheet" href="digitaal.css?v=f1b21aa21e">
 <link rel="stylesheet" href="lib/katex/katex.min.css?v=1909512735">
 </head>
 <body data-vak="scheikunde" class="dg">
@@ -31,6 +31,8 @@
         <div class="ol-seg dg-vakken" id="vakken" role="group" aria-labelledby="lbl-vak"></div>
       </div>
       <label class="ol-check dg-tijdkeuze"><input type="checkbox" id="met-tijd"> <span>Met examentijd (de klok loopt)</span></label>
+      <p id="facet-link" class="dg-facetlink" hidden><b>Nieuwere examens maken (tot en met 2026)?</b> Die staan alleen in de officiële oefenomgeving:
+        <a id="facet-a" href="https://vo-oefenomgeving.facet.onl/facet-openbaar-portaal/" target="_blank" rel="noopener">open Facet bij dit vak (nieuw tabblad)</a>.</p>
       <div>
         <h3 class="ol-h2" id="lbl-ex">Examen</h3>
         <ul class="et-exlijst" id="ex-lijst" aria-labelledby="lbl-ex"></ul>
@@ -71,6 +73,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 11.5l2 2M9.5 9l1.5 1.5M12 6.5l2 2M14.5 4.5 16 6"/></svg></button>
       <button type="button" class="dg-tool" id="t-letter" title="Letterplankje" aria-label="Letterplankje" aria-expanded="false" aria-controls="p-letter">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15.5 16.5c-.8.6-1.8 1-2.9 1-2.4 0-3.9-1.8-3.9-4.2s1.5-4.3 3.7-4.3 3.4 1.8 3.4 4H8.8"/><circle cx="10" cy="6" r=".5" fill="currentColor"/><circle cx="14" cy="6" r=".5" fill="currentColor"/></svg></button>
+      <button type="button" class="dg-tool" id="t-stift" aria-pressed="false" title="Markeerstift" aria-label="Markeerstift: maak geselecteerde tekst geel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 4.5-8 10-5.5-4.2z" fill="currentColor"/><path d="M7 13.8 4.5 20l5.2-.8 2.8-1.2"/></svg></button>
     </div>
     <span class="dg-klok" id="dg-klok" role="timer" hidden></span>
   </header>
@@ -98,7 +102,8 @@
         <li><b>Vergroten:</b> maakt tekst en plaatjes groter. Tik nog eens voor nog groter.</li>
         <li><b>Markeer opgave:</b> zet een geel lipje bij de vraag, zodat je hem makkelijk terugvindt in het overzicht.</li>
         <li><b>Voorlezen:</b> leest de vraag voor. De tweede knop leest alleen de tekst die je hebt geselecteerd.</li>
-        <li><b>Rekenmachine</b>, <b>formulekaart</b>, <b>meetlat</b> en <b>letterplankje</b> openen in een venster dat je kunt verschuiven.</li>
+        <li><b>Rekenmachine</b>, <b>formulekaart</b>, <b>meetlat</b> en <b>letterplankje</b> openen in een venster dat je kunt verschuiven. Je ziet de knoppen die bij het vak horen.</li>
+        <li><b>Markeerstift:</b> maakt de tekst die je selecteert geel.</li>
       </ul>
       <p><button type="button" class="dg-knop" id="dg-begin">Naar vraag 1</button></p>
     </section>
@@ -121,7 +126,9 @@
     <button type="button" class="dg-navknop" id="n-vorige"><span aria-hidden="true">‹</span><span class="dg-navtekst">Vorige</span></button>
     <div class="dg-nummers" id="dg-nummers">
       <button type="button" class="dg-num dg-info" id="n-info" aria-label="Informatie" title="Informatie"><span aria-hidden="true">i</span></button>
+      <button type="button" class="dg-num dg-puntjes" id="n-eerder" aria-label="Eerdere vragen">…</button>
       <span id="dg-numlijst" class="dg-numlijst"></span>
+      <button type="button" class="dg-num dg-puntjes" id="n-later" aria-label="Latere vragen">…</button>
     </div>
     <button type="button" class="dg-navknop" id="n-overzicht"><span aria-hidden="true">☰</span><span class="dg-navtekst">Overzicht</span></button>
     <button type="button" class="dg-navknop dg-volgende" id="n-volgende"><span class="dg-navtekst">Volgende</span><span aria-hidden="true">›</span></button>
@@ -168,8 +175,9 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="kern.js?v=2b0a7eb5b4"></script>
+<script src="digitaal-vormen.js?v=271598978e"></script>
 <script src="digitaal-teken.js?v=c8e0ab1415"></script>
-<script src="digitaal.js?v=56eaf9e15b"></script>
+<script src="digitaal.js?v=80cb36a004"></script>
 <script src="../terug.js" defer></script>
 </body>
 </html>
