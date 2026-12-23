@@ -29,8 +29,7 @@ UNECE, de VN-organisatie achter GHS. De ISO-norm zelf is niet vrij; we gebruiken
 
 De borden van Gereedschap en machines hebben hun eigen map: `bronnen/gereedschap/borden/`.
 
-**Stoffen doet nog niet mee.** Dat is een referentielab; `bronnen/stoffenlab/src/ghs.js` verandert pas na apart
-akkoord van JT (#1864).
+**Stoffen doet nog niet mee.** `bronnen/stoffenlab/src/ghs.js` moet nog worden omgezet (#1864).
 
 ## Bouwen
 

@@ -2,7 +2,7 @@
 """Zet de officiële GHS- en ISO 7010-pictogrammen uit svg/ in de onderdelen die ze gebruiken.
 
 Bron: Wikimedia Commons, publiek domein (zie LEESMIJ.md). De tekeningen zelf blijven ongewijzigd.
-Het referentielab Stoffen (bronnen/stoffenlab/) doet hier bewust niet mee: dat vraagt apart akkoord van JT.
+Stoffen (bronnen/stoffenlab/) doet nog niet mee; zie #1864.
 
 Gebruik:  python3 bronnen/pictogrammen/bouw.py [--check]
 Daarna:   python3 bronnen/toetslab/build.py

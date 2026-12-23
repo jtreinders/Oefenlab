@@ -1,10 +1,10 @@
 # AGENTS.md — Oefenlab (jtreinders.nl)
 
-**Mergen en publiceren (besluit JT 23-12-2026, gaat vóór alle andere afspraken hierover):** mergen naar `main` en publiceren vragen **geen afzonderlijke toestemming** meer. JT bekijkt het resultaat achteraf online. Merge dus zelf zodra de vereiste controles slagen en meld kort wat er online is gekomen. Publiceren gaat vanzelf na een merge. Alleen als dat mislukt of uitblijft, mag een agent `publiceer-automatisch.yml` op `main` (opnieuw) starten. Dit besluit gaat alleen over mergen en publiceren: de andere punten onder *Toestemming van JT blijft nodig voor* blijven gelden, net als de bescherming van de referentielabs.
+**Mergen en publiceren (besluit JT 23-12-2026, gaat vóór alle andere afspraken hierover):** mergen naar `main` en publiceren vragen **geen afzonderlijke toestemming** meer. JT bekijkt het resultaat achteraf online. Merge dus zelf zodra de vereiste controles slagen en meld kort wat er online is gekomen. Publiceren gaat vanzelf na een merge. Alleen als dat mislukt of uitblijft, mag een agent `publiceer-automatisch.yml` op `main` (opnieuw) starten. Dit besluit gaat alleen over mergen en publiceren: de andere punten onder *Toestemming van JT blijft nodig voor* blijven gelden.
 
 **Werkafspraken 14-11-2026 (zelfstandig uitvoeren en mergen; gaat vóór oudere, strengere afspraken hieronder en in `overdracht/ONTWIKKELAFSPRAKEN.md`):** JT is de enige projecteigenaar en geeft opdrachten. Copilot, Codex en Claude voeren die zelfstandig uit. **Zelfstandig uitvoeren en mergen, tenzij expliciet een besluit van JT nodig is.** De opdracht geldt als scope-akkoord; stel geen goedkeuringsvragen voor reguliere technische wijzigingen.
 - **Agents mogen zelfstandig:** branches maken; code en documentatie aanpassen binnen de opdracht; tests uitvoeren en fouten herstellen; pull requests openen; technische PR's mergen zodra de vereiste controles slagen; eigen tijdelijke branches opruimen; bestaande veilige controles handmatig starten (zie *Geblokkeerde workflowrun*).
-- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden inhoudelijke of visuele goedkeuringen (zoals de referentielabs).
+- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden inhoudelijke of visuele goedkeuringen (zoals Straling).
 - **Veiligheidsvoorwaarden voor merge:** geen bekende kritieke fouten; geen onopgeloste conflicten; verplichte controles niet omzeilen; controleer vóór merge dat de branch actueel is met `main` (werk bij en test opnieuw als dat niet zo is); praktijkvalidatie mag na publicatie (zie hieronder).
 - **Geblokkeerde workflowrun:** PR's van agents krijgen op `pull_request` vaak status `action_required` zonder jobs (GitHub vraagt dan een menselijke *Approve and run workflows*). Omzeil dat nooit met instellingen of door controles over te slaan. Gebruik uitsluitend de vooraf gecontroleerde route: `gh workflow run <workflow> --ref <branch>` voor een workflow die al op `main` staat, alleen leesrechten heeft en geen secrets gebruikt (nu: `bron-output-controle.yml`, `controle-en-zip.yml`, `rekenlab.yml`, `nask-startlab.yml`), en alleen als de PR niets onder `.github/` wijzigt. Wijzigt de PR workflows, of is de workflow onbekend of gebruikt hij secrets, dan start de agent niets maar meldt dat JT op *Approve and run workflows* moet tikken. Draai geen workflows met secrets, behalve `publiceer-automatisch.yml` zoals hierboven beschreven. Een geslaagde dispatch-run op de PR-commit telt als vereiste controle voor die workflow.
 - **Rapportage na afloop (kort):** 1) wat is gewijzigd, 2) welke tests zijn uitgevoerd en geslaagd, 3) welke PR's zijn gemerged, 4) resterende beperkingen of problemen.
@@ -151,20 +151,11 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - **Labs** (apps met de tabbladen Vrij proberen · Uitleg · Oefenen en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
   Laad `gedeeld/oefenlab.css` én `gedeeld/lab.css`, gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`
   en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`.
-- **Referentielabs (bijgewerkt 16-12-2026; dit is de enige geldende lijst):**
-
-  | Lab | Bestand | Voorbeeld voor |
-  |---|---|---|
-  | Lab-sjabloon | `bronnen/lab-sjabloon/` | stijl en opbouw; begin hier |
-  | Buffers (met Titreren en Bloed) | `scheikunde/buffers/` | stijl, gedeelde opmaak, beeld naast elke werkvorm |
-  | Formules en namen | `scheikunde/formulelab.html` | didactiek: leerpad, vraag in stappen, aflopende hulp |
-  | Reactievergelijkingen | `scheikunde/reactielab.html` | didactiek: zelf bouwen, voorspellen, reactie afspelen |
-  | Stoffen | `scheikunde/stoffenlab.html` | didactiek: meerdere onderdelen en niveaus in één lab |
-  | Massa en massapercentage | `scheikunde/massalab.html` | rekenen in stappen |
-  | Titreren | `scheikunde/titreerlab.html` | meten, aflezen en rekenen bij een proef |
-
-  **Bescherming:** wijzig deze labs alleen met afzonderlijk akkoord van JT, ook voor de merge. Meld een fout als issue en stel een oplossing voor.
-  Uitzondering: een sitebreed besluit van JT (zoals de knopvolgorde) geldt ook hier. **Straling** (`natuurkunde/straling/`) is geen stijlvoorbeeld, maar blijft beschermd (zie §8).
+- **Geen beschermde labs meer (besluit JT 23-12-2026):** de status *referentielab* is vervallen. Buffers, Formules en namen,
+  Reactievergelijkingen, Stoffen, Massa en Titreren volgen dezelfde regels als elk ander lab: een agent mag ze binnen een opdracht
+  zelfstandig wijzigen en mergen. Oudere documenten die hiervoor apart akkoord vragen, gelden op dit punt niet meer.
+  Leidend zijn `LABSTIJL.md`, `bronnen/lab-sjabloon/` en, voor simulaties, `docs/SIMULATIESTANDAARD.md`.
+  **Straling** (`natuurkunde/straling/`) blijft wel beschermd (zie §8).
 - **Besluit van JT (28-10-2026) voor alle labs:**
   actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
   extra uitleg achter ?-knopjes en een ingeklapt blok *Voor de docent*. Bestaande labs zet je om als je er toch aan werkt.
