@@ -11301,5 +11301,25 @@
       "aardrijkskunde/waterbalans/lab.js",
       "aardrijkskunde/waterbalans/model.js"
     ]
+  },
+  {
+    "id": "zenuwcellen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zenuwcellen en impulsen",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/index.html",
+      "biologie/zenuwcellen/lab.js",
+      "biologie/zenuwcellen/vragen.js",
+      "biologie/zenuwcellen/inhoud.js"
+    ]
   }
 ]

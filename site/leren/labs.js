@@ -123,6 +123,8 @@ window.LEREN_LABS = [
 
   { id: 'cellenlab', titel: 'Cellen', vak: 'biologie', bestand: '../biologie/cellen/cellenlab.html', oefen: 'hash',
     banken: [{ bank: 'cellen', ld: ['inzoomen', 'cel', 'microscoop', 'klein', 'kern'] }] },
+  { id: 'zenuwcellen', titel: 'Zenuwcellen en impulsen', vak: 'biologie', bestand: '../biologie/zenuwcellen/index.html', oefen: 'tab',
+    banken: [{ bank: 'zenuwcellen', ld: ['neuron', 'actie', 'alles', 'geleiding', 'synaps', 'summatie'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
