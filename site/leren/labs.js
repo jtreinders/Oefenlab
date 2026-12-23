@@ -131,6 +131,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'nieren', ld: ['bouw', 'filter', 'terug', 'henle', 'hormoon', 'rekenen'] }] },
   { id: 'afweer', titel: 'Afweer', vak: 'biologie', bestand: '../biologie/afweer/index.html', oefen: 'tab',
     banken: [{ bank: 'afweer', ld: ['barriere', 'aangeboren', 'mhc', 'verworven', 'immuun', 'resistent'] }] },
+  { id: 'hart-en-bloeddruk', titel: 'Hart en bloeddruk', vak: 'biologie', bestand: '../biologie/hart-en-bloeddruk/index.html', oefen: 'tab',
+    banken: [{ bank: 'hart-en-bloeddruk', ld: ['cyclus', 'druk', 'ecg', 'meten', 'inspanning', 'geboorte'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
