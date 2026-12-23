@@ -11504,5 +11504,25 @@
       "biologie/hart-en-bloeddruk/vragen.js",
       "biologie/hart-en-bloeddruk/inhoud.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-word",
+    "publicatiedatum": null,
+    "titel": "Download een oefentoets in Word",
+    "omschrijving": "Kies een onderwerp, niveau en leerdoelen en download je oefentoets in Word. Je kiest zelf of de antwoorden met uitleg achteraan staan.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2092
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html",
+      "toetslab/word.js"
+    ]
   }
 ]
