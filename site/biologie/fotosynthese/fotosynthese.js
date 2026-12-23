@@ -261,10 +261,10 @@ function bladgroenkorrel(s) {
     <path d="M209 128Q240 133 275 161T351 117Q366 121 395 160M185 184Q246 175 272 161M275 165L311 210" fill="none" stroke="#4c803f" stroke-width="8"/>
     <path d="M209 126Q240 131 275 159T351 115Q366 119 395 158M185 182Q246 173 272 159M275 163L311 208" fill="none" stroke="#a9c967" stroke-width="3"/>
     ${grana}
-    <path d="M47 48L78 72L68 76L109 115" stroke="#966203" stroke-width="${2 + 6 * s.licht / 1600}" fill="none"/>
-    <path d="M110 115l-16 -5 10 -10Z" fill="#966203"/>
+    ${s.licht > 0 ? `<path d="M47 48L78 72L68 76L109 115" stroke="#966203" stroke-width="${2 + 6 * s.licht / 1600}" fill="none"/>
+    <path d="M110 115l-16 -5 10 -10Z" fill="#966203"/>` : ''}
     <path d="M460 40L417 70M46 224L142 213M469 261L335 208" stroke="#314c49" fill="none" stroke-width="2"/>
-    <g font-size="18"><text x="34" y="35">Licht</text><text x="532" y="33" text-anchor="end">Dubbel membraan</text>
+    <g font-size="18"><text x="34" y="35">${s.licht > 0 ? 'Licht' : 'Geen licht'}</text><text x="532" y="33" text-anchor="end">Dubbel membraan</text>
       <text x="25" y="244">Stroma</text><text x="531" y="285" text-anchor="end">Stapel thylakoïden</text>
       <text x="280" y="307" text-anchor="middle" font-weight="700">Bladgroenkorrel</text></g>
   `,560,330);
