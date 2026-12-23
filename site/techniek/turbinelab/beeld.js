@@ -54,33 +54,37 @@ export function gasView(p,r,t,v,mode='gas') {
   const propeller = mode==='prop';
   const spinning = p.flow>0;
   const stationary=mode==='gas';
-  const casing='M63 104 Q100 97 136 109 L249 130 L289 101 Q336 90 374 119 L444 133 L570 113 L593 139 V218 L559 242 L439 223 L372 237 Q333 265 281 243 L247 221 L134 249 Q95 259 63 254 Z';
-  const fan=(x,yy,span)=>`<g transform="translate(${x} ${yy}) rotate(${360*t})">
-    ${repeat(7,i=>`<path d="M4 -7 Q22 -14 22 ${-span} Q9 ${-span-3} 4 ${-span+5} L-4 -9Z" transform="rotate(${i*360/7})" fill="url(#staal)" stroke="#30495d" stroke-width="1.4"/>`)}
-    ${bearing(0,0,10)}</g>`;
+  // Boven- en onderwand als losse delen: de inlaat en (bij een straalmotor) de uitlaat zijn open.
+  const wanden=['M63 104 Q100 97 136 109 L249 130 L289 101 Q336 90 374 119 L444 133 L570 113 L593 139 L590 145 L570 131 L443 146 L371 132 Q333 110 289 116 L253 146 L148 126 Q119 108 72 119Z',
+    'M63 254 Q95 259 134 249 L247 221 L281 243 Q333 265 372 237 L439 223 L559 242 L593 218 L590 209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204 L142 234 Q105 243 72 241Z'];
+  // Een schoepenwiel van opzij: elk blad beweegt voor de as langs op en neer. Alleen de voorste helft is zichtbaar.
+  const waaier=(x,midden,naaf,top,aantal=12)=>`<g data-waaier="${top}"><rect x="${x-9}" y="${midden-naaf}" width="26" height="${2*naaf}" rx="6" fill="url(#gietwerk)" stroke="#30495d" stroke-width="1.5"/>
+    ${Array.from({length:aantal},(_,i)=>2*Math.PI*(i/aantal+t)).filter(h=>Math.sin(h)>-.05).sort((p,q)=>Math.sin(p)-Math.sin(q)).map(h=>{const c=Math.cos(h), y0=midden-naaf*c, y1=midden-top*c;
+      return `<path d="M${x} ${y0} L${x-7} ${y1} L${x+11} ${y1+4*Math.sin(h)} L${x+8} ${y0+3}Z" fill="url(#staal)" stroke="#30495d" stroke-width="1.3"/>`;}).join('')}
+    <path d="M${x-9} ${midden-naaf} Q${x-34} ${midden-8} ${x-36} ${midden} Q${x-34} ${midden+8} ${x-9} ${midden+naaf}Z" fill="url(#staal)" stroke="#30495d" stroke-width="1.5"/></g>`;
   return `<ellipse cx="320" cy="292" rx="240" ry="12" fill="#e1e9f1"/>
-    ${turboFan?`<path d="M72 70 Q112 62 185 74 L520 84 L602 102 V251 L533 273 L185 283 Q110 287 72 271Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><path d="M78 83 L544 94 L601 113 V239 L543 258 L78 262Z" fill="#e3f5fc" stroke="#577388" stroke-width="2"/>`:''}
+    ${turboFan?`<path d="M14 62 Q80 50 185 62 L520 82 L604 104 L602 114 L540 98 L22 82Z M14 298 Q80 310 185 298 L520 278 L604 256 L602 246 L540 262 L22 278Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2.5"/><path d="M22 82 L540 98 L602 114 V246 L540 262 L22 278Z" fill="#e3f5fc"/>`:''}
      ${stationary?pipe('M480 204 V290 H606',28,'#ffd3b1'):''}
-    <path d="${casing}" fill="url(#snede)" stroke="#253e54" stroke-width="3" filter="url(#diepte)"/>
-    <path d="M72 119 Q119 108 148 126 L253 146 L289 116 Q333 110 371 132 L443 146 L570 131 L590 145 V209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204 L142 234 Q105 243 72 241Z" fill="url(#water)" stroke="#405871" stroke-width="2"/>
+    <g fill="url(#snede)" stroke="#253e54" stroke-width="2.5" filter="url(#diepte)">${wanden.map(d=>`<path d="${d}"/>`).join('')}${stationary?'<path d="M590 145 L593 139 V218 L590 209Z"/>':''}</g>
+    <path d="M72 119 Q119 108 148 126 L253 146 L289 116 Q333 110 371 132 L443 146 L570 131 L590 145 V209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204 L142 234 Q105 243 72 241Z" fill="url(#water)"/>
     <path d="M253 146 L288 117 Q333 110 371 132 L443 146 L570 131 L590 145 V209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204Z" fill="url(#heet)" opacity="${v.overlay==='Temperatuur'?1:0.72}"/>
     <path d="M268 151 L302 131 H349 L371 144 L349 166 H297Z M269 202 L305 221 H350 L374 210 L349 194 H302Z" fill="url(#koper)" stroke="#523b32" stroke-width="2"/>
     ${repeat(8,i=>`<path d="M${300+i*7} 132 v12 M${300+i*7} 205 v12" stroke="#ead1a8" stroke-width="1.5"/>`)}
     ${stationary?pipe('M480 204 V246',22,'#ffd3b1'):''}
-    ${v.flow&&spinning?flow('M76 210 Q165 203 250 201',t,blue,2.3)+flow(stationary?'M250 201 Q309 213 354 205 H480 V290 H602':'M250 201 Q309 213 354 205 Q465 199 585 210',t,orange,2.4):''}
+    ${v.flow&&spinning?flow(turboFan?'M4 214 H76 Q165 207 250 201':'M44 212 Q165 205 250 201',t,blue,2.3)+flow(stationary?'M250 201 Q309 213 354 205 H480 V290 H602':'M250 201 Q309 213 354 205 Q465 199 612 212',t,orange,2.4):''}
     ${shaft(61,180,437,17)}${bearing(127,180,15)}${bearing(476,180,17)}
     ${stages([155,181,207,232],[49,42,33,27],t,180,false,gasWall)}${stages([385,414,444],[35,43,49],t,180,false,gasWall)}
-    ${turboFan?fan(95,179,73):''}
-    ${propeller?`${fan(44,179,102)}<rect x="57" y="152" width="56" height="55" rx="10" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>${bearing(77,179,15)}`:''}
+    ${turboFan?`${shaft(38,180,30,17)}${waaier(40,180,26,97)}`:''}
+    ${propeller?`${waaier(44,180,18,102,4)}<rect x="57" y="152" width="56" height="55" rx="10" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>${bearing(77,179,15)}`:''}
     ${stationary?motor(506,134,88):''}
     
-    ${v.flow&&spinning&&turboFan?flow('M83 94 Q303 83 549 104 H608',t,cyan)+flow('M83 257 Q325 272 551 245 H608',t,cyan):''}
+    ${v.flow&&spinning&&turboFan?flow('M4 93 H140 L540 106 L612 124',t,cyan)+flow('M4 267 H140 L540 254 L612 236',t,cyan):''}
     ${v.flow&&spinning&&propeller?flow('M11 92 Q52 80 94 93 H175',t,cyan)+flow('M11 270 Q52 286 94 272 H175',t,cyan):''}
-    ${label(propeller?'Propeller':turboFan?'Fan':'Luchtinlaat',54,49,turboFan?95:propeller?43:91,137)}
-    ${label('Compressor · lucht',172,71,206,151)}${label('Verbrandingskamer',305,38,331,133,'middle')}
-    ${label('Turbine · rookgas',446,84,413,148)}${label(mode==='gas'?'Generator':'Uitlaat',602,38,554,171,'end')}
-    ${label(propeller?'Reductiekast':'Gedeelde as',187,333,propeller?91:285,184)}
-    ${turboFan?label('Bypasslucht',498,328,464,251):''}
+    ${label(propeller?'Propeller':turboFan?'Fan':'Luchtinlaat',54,turboFan?40:49,turboFan?42:propeller?43:91,turboFan?101:137)}
+    ${(turboFan?label('Compressor · lucht',30,334,160,214):label('Compressor · lucht',172,71,206,151))}${label('Verbrandingskamer',turboFan?290:305,38,331,133,'middle')}
+    ${(turboFan?label('Turbine · rookgas',400,38,413,148):label('Turbine · rookgas',446,84,413,148))}${label(mode==='gas'?'Generator':'Uitlaat',602,38,554,171,'end')}
+    ${label(propeller?'Reductiekast':'Gedeelde as',turboFan?230:187,333,propeller?91:285,184)}
+    ${turboFan?label('Bypasslucht',498,328,464,257):''}
     ${stationary?label('Rookgas uit',602,331,579,290,'end'):''}`;
 }
 

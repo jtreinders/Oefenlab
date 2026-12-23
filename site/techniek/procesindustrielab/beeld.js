@@ -204,11 +204,14 @@ function tank(d, x, y, w, h, level, color = C.clear) {
   return surface;
 }
 
-function plates(d, x, y, w, h, flow = 0.8, transfer = 1) {
+// Twee gescheiden kanalen in tegenstroom: koud gaat naar rechts, warm naar links.
+const kanalen = (y, h, koudBoven) => koudBoven ? { koud: y + h * 0.30, warm: y + h * 0.73 } : { koud: y + h * 0.73, warm: y + h * 0.30 };
+function plates(d, x, y, w, h, koud, warm, koudBoven = false, kleur = C.blue) {
+  const hoogte = kanalen(y, h, koudBoven);
   d.rect(x, y, w, h, d.gradient(x, y, w), C.ink, 9);
   for (let i = x + 10; i < x + w - 5; i += 7) d.line([[i + 2, y + 6], [i - 2, y + h - 6]], C.seam, 1.1);
-  d.pipe([[x - 13, y + h * 0.30], [x + w + 13, y + h * 0.30]], C.orange, flow * transfer, 10);
-  d.pipe([[x + w + 13, y + h * 0.73], [x - 13, y + h * 0.73]], C.blue, flow * transfer, 10);
+  d.pipe([[x - 13, hoogte.koud], [x + w + 13, hoogte.koud]], kleur, koud, 10);
+  d.pipe([[x + w + 13, hoogte.warm], [x - 13, hoogte.warm]], C.orange, warm, 10);
   d.flange(x - 4, y - 2, w + 8, 8);
   d.flange(x - 4, y + h - 5, w + 8, 8);
 }
@@ -307,40 +310,72 @@ function tube(d, v) {
   return [[61, 110, 108, 64], [145, 91, 429, 254], [558, 257, 144, 81]];
 }
 
+// Afstand van de as tot de binnenwand van de trommel; rechts loopt hij taps toe.
+const trommel = x => x < 467 ? 51 : 51 - 42 * (x - 467) / 101;
+// Deeltje i op tijd t. Afgevangen: van de as naar de wand, daarna met de schroef mee naar de uitgang.
+export function centrifugeDeeltje(i, t, v) {
+  const schroef = 18 * v.rpm / 2200;
+  const kant = i % 2 ? 1 : -1;
+  if (i / 26 >= v.capture) {
+    const s = (t / 5 + i * 0.37) % 1;
+    return { vast: false, kant, x: mix(430, 214, s), r: mix(16, 32, Math.min(1, s * 2)) };
+  }
+  const land = 400 - i * 47 % 170;
+  const zakken = Math.min(6, 2.4 * 2200 / v.rpm);
+  const duur = zakken + (568 - land) / schroef;
+  const tijd = (t + i * 0.618 * duur) % duur;
+  if (tijd < zakken) {
+    const s = tijd / zakken;
+    return { vast: true, kant, x: mix(430, land, s), r: mix(16, trommel(land) - 4, s ** 1.4) };
+  }
+  const x = land + (tijd - zakken) * schroef;
+  return { vast: true, kant, opWand: true, x, r: trommel(x) - 4 };
+}
+
 function centrifuge(d, v) {
   const rotor = [[198, 150], [485, 150], [600, 204], [600, 257], [485, 309], [198, 309]];
   d.floor(67, 392, 631);
   d.rect(144, 142, 59, 173, d.gradient(144, 142, 59), C.ink, 12);
   d.poly(rotor, d.gradient(198, 150, 402));
   d.poly([[209, 165], [481, 165], [585, 212], [585, 248], [480, 294], [209, 294]], '#eaf3f8');
-  d.poly([[212, 177], [467, 177], [568, 219], [568, 241], [467, 280], [212, 280]], '#9dd2e3', null);
-  for (let i = 0; i < 19; i++) {
-    const x = 219 + i * 18;
-    const wave = Math.sin(d.phase * v.rpm / 580 - i * 0.68);
-    const y = mix(188, 272, (wave + 1) / 2);
-    d.ball(x, y, 2.1 + v.solids * 2, i / 19 < v.capture ? C.sludge : '#e2f5fa', C.seam, 0.7);
+  d.poly([[212, 177], [467, 177], [568, 219], [568, 237], [467, 279], [212, 279]], '#9dd2e3', null);
+  // Bezinklaag tegen de wand: dikker bij meer afgevangen vaste stof.
+  const laag = v.flow > 0 ? 3 + 9 * Math.min(1, v.solids * v.capture) : 0;
+  for (const kant of [-1, 1]) {
+    const buiten = [225, 467, 568].map(x => [x, 228 + kant * trommel(x)]);
+    const binnen = [[568, 228 + kant * Math.max(3, 9 - laag * 0.5)], [467, 228 + kant * (51 - laag)], [225, 228 + kant * 50]];
+    if (laag) d.poly([...buiten, ...binnen], '#c9a06a', null);
   }
   d.line([[91, 228], [611, 228]], C.ink, 18);
   d.line([[93, 227], [597, 227]], C.metal, 11);
-  d.pipe([[64, 228], [264, 228], [264, 255]], C.blue, v.flow, 12);
-  for (let i = 0; i < 8; i++) {
-    const x = 251 + i * 39;
-    const r = i < 6 ? 61 : 61 - (i - 5) * 15;
-    const shift = Math.sin(d.phase * v.rpm / 500 + i / 2) * 12;
-    d.line([[x - shift, 228 - r], [x + shift * 0.65, 228], [x + 20 - shift, 228 + r]], C.ink, 4);
-    d.line([[x + 4 - shift, 228 - r + 2], [x + shift * 0.65 + 4, 229],
-      [x + 24 - shift, 228 + r - 2]], '#e4edf1', 3);
+  // De schroefbladen schuiven gelijkmatig naar de vaste afvoer.
+  const steek = 39;
+  const schuif = (d.phase * 18 * v.rpm / 2200) % steek;
+  for (let x = 216 + schuif; x < 566; x += steek) {
+    const a = trommel(x - 9) - 2;
+    const b = trommel(x + 9) - 2;
+    d.line([[x - 9, 228 - a], [x + 9, 228 + b]], C.ink, 4.5);
+    d.line([[x - 8, 229 - a], [x + 10, 227 + b]], '#e4edf1', 2.4);
   }
+  if (v.flow > 0) {
+    for (let i = 0; i < 26; i++) {
+      const p = centrifugeDeeltje(i, d.phase, v);
+      d.ball(p.x, 228 + p.kant * p.r, 2.2 + v.solids * 1.6, p.vast ? C.sludge : '#e2f5fa', C.seam, 0.7);
+    }
+  }
+  d.pipe([[64, 228], [424, 228]], C.blue, v.flow, 11);
+  d.arrow([[430, 224], [430, 204]], C.blue, v.flow, 20, 5);
+  d.arrow([[430, 232], [430, 252]], C.blue, v.flow, 20, 5);
   d.flange(188, 151, 15, 155);
-  d.pipe([[209, 180], [174, 180], [174, 111], [90, 111]], C.blue, v.flow, 13);
-  d.pipe([[566, 258], [566, 334], [682, 334]], C.gold, v.flow * v.capture, 15);
+  d.pipe([[209, 190], [174, 190], [174, 111], [90, 111]], C.blue, v.flow, 13);
+  d.pipe([[572, 240], [572, 334], [682, 334]], C.gold, v.flow * v.capture, 15);
   motor(d, 626, 205, 56, 47, d.phase * v.rpm / 600);
   d.label('Suspensie', 64, 195, { strong: true });
   d.label('Centraat', 94, 82, { strong: true });
   d.label('Vaste fractie', 692, 365, { strong: true, align: 'right' });
-  d.tag('Schroeftransport', 694, 114, [512, 232], 'right');
-  d.tag('Bezinklaag buitenwand', 333, 348, [315, 287], 'right');
-  return [[55, 184, 225, 83], [185, 140, 413, 173], [75, 70, 121, 104]];
+  d.tag('Schroeftransport', 694, 114, [512, 215], 'right');
+  d.tag('Bezinklaag buitenwand', 333, 348, [315, 275], 'right');
+  return [[55, 196, 392, 64], [185, 140, 413, 173], [75, 70, 121, 104]];
 }
 
 function filtration(d, v) {
@@ -487,21 +522,27 @@ function factory(d, v) {
   d.code('LT', 332, 119);
   d.label('Ontvangstvat', 390, 123, { strong: true });
   tank(d, 208, 100, 91, 106, v.level);
-  d.pipe([[250, 207], [250, 247], [117, 247], [117, 261]], C.blue, 0.60, 12);
-  d.label('Buffervoorraad', 52, 229);
+  d.pipe([[250, 207], [250, 238], [117, 238], [117, 261]], C.blue, v.outlet, 12);
+  d.label('Buffervoorraad', 52, 214);
   tank(d, 72, 254, 88, 103, 0.6);
-  d.pipe([[156, 303], [256, 303], [256, 256], [434, 256], [434, 288], [479, 288]], C.blue, v.bypass ? 0 : v.flow, 13);
+  const wissel = kanalen(225, 55, false);
+  d.pipe([[156, 303], [256, 303], [256, wissel.koud], [295, wissel.koud]], C.blue, v.bypass ? 0 : v.flow, 13);
+  d.pipe([[420, wissel.koud], [436, wissel.koud], [436, 288], [479, 288]], C.blue, v.bypass ? 0 : v.flow, 13);
+  d.pipe([[478, wissel.warm], [420, wissel.warm]], C.orange, 0.6, 11);
+  d.pipe([[295, wissel.warm], [274, wissel.warm], [274, 219]], C.orange, 0.6, 11);
+  d.label('Heet water', 424, 217, { size: 15, color: C.orange });
   d.pipe([[256, 303], [285, 338], [420, 338], [479, 288]], C.blue, v.bypass ? v.flow : 0, 13);
   d.pipe([[535, 288], [608, 288]], C.green, v.flow, 13);
   d.pipe([[507, 321], [507, 353], [578, 353]], C.gold, v.flow, 11);
   pump(d, 207, 304, v.rpm);
-  d.code('PT', 271, 225);
+  d.code('PT', 250, 338);
   d.code('FT', 216, 246);
-  d.code('TT', 441, 230);
+  d.code('TT', 402, 304);
   d.line([[216, 258], [238, 277]], C.signal, 1.6, [4, 3]);
-  d.line([[271, 237], [271, 251]], C.signal, 1.6, [4, 3]);
+  d.line([[250, 327], [250, 311]], C.signal, 1.6, [4, 3]);
+  d.line([[416, 293], [431, 270]], C.signal, 1.6, [4, 3]);
   valve(d, 387, 338);
-  plates(d, 308, 225, 99, 55, v.flow, v.bypass ? 0 : 1);
+  plates(d, 308, 225, 99, 55, v.bypass ? 0 : v.flow, 0.6);
   d.rect(472, 260, 67, 65, d.gradient(472, 260, 67), C.ink, 7);
   for (let i = 0; i < 6; i++) d.rect(481 + i * 9, 270, 5, 46, i % 2 ? '#b48766' : C.seam, C.ink, 1);
   tank(d, 607, 254, 91, 102, 0.62, heatColor(v.temp));
@@ -517,7 +558,7 @@ function factory(d, v) {
 function food(d, v) {
   d.floor(53, 385, 652);
   d.pipe([[57, 194], [150, 194]], C.gold, v.flow);
-  d.label('Appelmoes', 56, 167, { strong: true });
+  d.label('Appelmoes', 52, 134, { strong: true });
   d.rect(129, 148, 128, 113, d.gradient(129, 148, 128), C.ink, 13);
   d.rect(139, 173, 108, 68, '#f4e3bf', C.seam, 8);
   for (let i = 0; i < 12; i++) {
@@ -527,17 +568,23 @@ function food(d, v) {
   d.pipe([[190, 262], [190, 303], [76, 303]], C.gold, v.flow * v.cake, 13);
   d.label('Natte pulp', 75, 332, { strong: true });
   d.tag('Pers en zeef', 199, 110, [186, 167], 'right');
-  d.pipe([[256, 196], [299, 196], [299, 268], [422, 268], [422, 211], [486, 211]], C.gold, v.flow, 11);
-  d.pipe([[547, 211], [592, 211], [592, 137], [298, 137], [298, 243], [422, 243], [422, 321], [601, 321]], C.orange, v.flow, 12);
-  plates(d, 309, 225, 105, 61, v.flow);
+  // Koud sap boven, heet sap onder: twee eigen leidingen die elkaar nergens kruisen.
+  const wissel = kanalen(225, 61, true);
+  d.pipe([[256, 196], [280, 196], [280, wissel.koud], [296, wissel.koud]], C.gold, v.flow, 11);
+  d.pipe([[427, wissel.koud], [450, wissel.koud], [450, 211], [486, 211]], C.gold, v.flow, 11);
+  d.pipe([[547, 211], [580, 211], [580, 296], [444, 296], [444, wissel.warm], [427, wissel.warm]], C.orange, v.flow, 11);
+  d.pipe([[296, wissel.warm], [280, wissel.warm], [280, 338], [603, 338]], C.orange, v.flow, 11);
+  plates(d, 309, 225, 105, 61, v.flow, v.flow, true, C.gold);
   d.rect(474, 174, 81, 76, '#ffdec0', C.ink, 10);
   d.line([[482, 211], [488, 194], [501, 223], [517, 194], [533, 221], [546, 211]], C.orange, 5);
   d.code('TT', 588, 185);
   tank(d, 602, 266, 91, 93, 0.65, '#efd196');
   d.label('Regeneratie', 364, 309, { align: 'center', strong: true });
-  d.label('Naverwarmer', 555, 271, { align: 'right', strong: true });
+  d.label('Naverwarmer', 514, 154, { align: 'center', strong: true });
+  d.label('Koud sap', 292, 206, { size: 15 });
+  d.label('Heet sap terug', 462, 318, { size: 15, color: C.orange });
   d.label('Appelsap', 698, 243, { align: 'right', strong: true });
-  return [[49, 103, 215, 234], [296, 220, 137, 96], [468, 163, 232, 210]];
+  return [[49, 103, 215, 234], [270, 196, 192, 128], [456, 138, 244, 232]];
 }
 
 const layouts = {

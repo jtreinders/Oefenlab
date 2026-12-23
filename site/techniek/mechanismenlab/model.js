@@ -13,6 +13,16 @@ export function cardan(hoek, knik, rpm) {
   };
 }
 
+/** Ruimtelijke stand. A: arm in de ingaande vork, B: arm in de uitgaande vork, u: richting van de uitgaande as. */
+export function kruisstand(hoek, knik) {
+  const c = Math.cos(radialen(knik)), s = Math.sin(radialen(knik));
+  const u = [c, s, 0], A = [0, Math.sin(hoek), -Math.cos(hoek)];
+  // B staat haaks op A en op de uitgaande as.
+  const B = [A[1]*u[2]-A[2]*u[1], A[2]*u[0]-A[0]*u[2], A[0]*u[1]-A[1]*u[0]];
+  const lengte = Math.hypot(...B);
+  return {A, B:B.map(x => x / lengte), u};
+}
+
 export function vierstang(hoek, {kruk, stang, schommel}) {
   const grond = 180;
   const a = {x:kruk * Math.cos(hoek), y:kruk * Math.sin(hoek)};

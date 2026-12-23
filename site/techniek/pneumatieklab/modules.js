@@ -19,7 +19,7 @@ export const modules = [
     overlays:['Geen','Temperatuur'],
     steps:[
       ['Aanzuigen','Tijdens de aanzuigfase neemt het beschikbare kamervolume toe. De zuigercompressor krijgt lucht via een inlaatklep. Bij de schroefcompressor vullen de ruimtes tussen de rotoren zich aan de inlaatzijde.',0.36],
-      ['Comprimeren','De kamer vernauwt terwijl de lucht opgesloten zit. Druk en temperatuur stijgen. In de cilinder bewegen de zuiger en drijfstang, tussen de schroefrotoren verplaatsen zich krimpende kamers.',0.72,'Temperatuur'],
+      ['Comprimeren','De kamer vernauwt terwijl de lucht opgesloten zit. Druk en temperatuur stijgen. In de cilinder bewegen de zuiger en drijfstang, tussen de schroefrotoren schuift de kamer naar de perszijde en wordt daar korter.',0.72,'Temperatuur'],
       ['Afvoeren','Aan het einde opent een klep of bereikt de kamer een perspoort. Vergelijk liters aangezogen lucht met liters aan de perszijde. Dezelfde luchtmassa neemt daar minder ruimte in.',0.92]
     ],
     model:compressor,
@@ -85,9 +85,9 @@ export const modules = [
     inputs:[supply,R('d','Effectieve napdiameter','mm',60,20,120),R('leak','Extra lekfactor','',0,0,3,0.1),C('object','Voorwerp',Object.keys(objects)),C('action','Bediening',['Laat los','Grijp'])],
     overlays:['Geen','Druk'],
     steps:[
-      ['Venturi-ejector','Perslucht versnelt door een vernauwing. Bij de mengkamer is de statische druk laag en stroomt lucht uit de zuignap mee naar de uitlaat.',0.2],
-      ['Drukverschil maal oppervlak','De theoretische houdkracht is het drukverschil maal het effectieve oppervlak. De omgeving drukt op het werkstuk en houdt het tegen de nap.',0.5,'Druk'],
-      ['Lekkage en praktijk','Poreus karton en ruwe steen lekken. Een scheef belast voorwerp kan loslaten. Het model vergelijkt het gewicht met de helft van de theoretische houdkracht.',0.7]
+      ['Venturi-ejector','Perslucht versnelt door een vernauwing. Bij de mengkamer is de statische druk laag en stroomt lucht uit de zuignap mee naar de uitlaat.',0.2,undefined,{action:'Grijp'}],
+      ['Drukverschil maal oppervlak','De theoretische houdkracht is het drukverschil maal het effectieve oppervlak. De omgeving drukt op het werkstuk en houdt het tegen de nap.',0.5,'Druk',{action:'Grijp'}],
+      ['Lekkage en praktijk','Poreus karton en ruwe steen lekken. Een scheef belast voorwerp kan loslaten. Het model vergelijkt het gewicht met de helft van de theoretische houdkracht.',0.7,undefined,{action:'Grijp',object:'Karton'}]
     ],
     model:vacuum,
     speed:p=>p.supply/10,

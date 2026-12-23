@@ -1,5 +1,5 @@
 import {warmtekleur, warmteschaal, bearing, bolt, flow, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange, green} from '../machines/beeld.js';
-import {ports, valve} from './model.js';
+import {atmospheric, compressor, ports, valve} from './model.js';
 
 export function compressorView(p,r,t,v) {
   const warm=v.overlay==='Temperatuur', legenda=(lx,ly)=>warm?warmteschaal(lx,ly,110,0,300):'';
@@ -7,34 +7,7 @@ export function compressorView(p,r,t,v) {
   const left = 'M51 112 H153 V157 H188';
   const right = 'M160 205 H133 V246 H55';
   const pin = [465-38*Math.cos(2*Math.PI*t),184+38*Math.sin(2*Math.PI*t)];
-  if (p.type === 'Schroefcompressor') {
-    // Elke kamer wordt naar rechts warmer; de temperatuur volgt uit de drukverhouding in het model.
-    const uit=p.n?(p.temp+273.15)*(1+p.pressure/1.01325)**(.3/1.3)-273.15:p.temp;
-    const verloop=warm?`<linearGradient id="kamerwarmte">${[0,.19,.38,.58,.77,1].map(f=>`<stop offset="${f}" stop-color="${warmtekleur(f<.19?p.temp:(p.temp+273.15)*((uit+273.15)/(p.temp+273.15))**Math.min(1,(f-.19)/.58)-273.15,0,300)}"/>`).join('')}</linearGradient>`:'';
-    return `${verloop}${pipe('M48 77 H132 V127',27)}${pipe('M515 229 V278 H590',28)}
-      <path d="M111 119 Q128 99 161 104 H513 Q537 106 544 136 V228 Q530 254 501 254 H156 Q111 253 111 220Z" fill="url(#snede)" stroke="#223b51" stroke-width="3"/>
-      <rect x="131" y="126" width="388" height="107" rx="33" fill="${warm?'url(#kamerwarmte)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
-      ${shaft(100,160,452)}${shaft(100,199,452)}
-      <clipPath id="rotorhuis"><rect x="134" y="126" width="382" height="107" rx="33"/></clipPath>
-      <g clip-path="url(#rotorhuis)">
-      ${repeat(2,j=>repeat(12,i=>{
-        const offset = (t*41)%41;
-        const x = 119+i*36+offset;
-        const y = 160+j*39;
-        const helix=j?-1:1;
-        return `<path d="M${x} ${y-22} q${31*helix} 8 ${8*helix} 22 q${-21*helix} 13 ${7*helix} 22 l15 -3 q${-26*helix} -8 ${-7*helix} -19 q${24*helix} -15 ${-9*helix} -24z" fill="url(${j?'#koper':'#staal'})" stroke="#273d51" stroke-width="1.3"/>`;
-      }))}
-      ${v.flow&&p.n?repeat(4,i=>{
-        const start=(t*0.68+i/4)%1;
-        const x=153+start*345;
-        return `<ellipse cx="${x}" cy="${178+12*Math.sin(i*Math.PI/2)}" rx="${15-7*start}" ry="8" fill="${start>0.71?'#e79257':'#63bacb'}" fill-opacity=".72" stroke="#355e73"/>`;
-      }):''}
-      </g>
-      ${[121,523].map(x=>bearing(x,160,16)+bearing(x,199,16)).join('')}
-      ${v.flow && p.n>0?flow('M55 77 H132 V129 H480 Q515 129 515 183 V278 H574',t,blue):''}
-      ${label('Inlaat',53,41,131,82)}${label('Schroefrotoren',302,69,298,158)}${label('Afnemende kamervolumes',206,301,396,209)}${label('Perspoort',583,318,521,245,'end')}
-      ${legenda(110,318)}${text(r.state+' · kamers gaan naar rechts en krimpen',320,349)}`;
-  }
+  if (p.type === 'Schroefcompressor') return screwView(p,r,t,v,warm,legenda);
   return `${pipe(left)}${pipe(right)}
     <path d="M264 94 H422 Q461 86 509 123 Q570 177 520 243 Q484 278 432 271 H254Z" fill="url(#gietwerk)" stroke="#344b60" stroke-width="3"/>
     <circle cx="465" cy="184" r="60" fill="url(#staal)" stroke="#344b60" stroke-width="3"/>
@@ -52,6 +25,47 @@ export function compressorView(p,r,t,v) {
     ${label('Inlaatklep',50,66,156,144)}${label('Cilinderkop',241,74,164,179)}
     ${label('Zuiger',347,61,x,168)}${label('Krukas',537,77,465,184,'end')}${label('Persklep',60,290,132,227)}
     ${legenda(455,318)}${text(r.state,328,330)}`;
+}
+
+// Bovenaanzicht van twee rotoren die in het midden in elkaar grijpen. De groeven vormen samen V-vormige kamers.
+// Een kamer schuift naar de perszijde en wordt daar steeds korter, doordat de tanden hem achteraan afsluiten.
+export const SCHROEF = {links:160, lengte:320, midden:180, straal:35, steek:80, tand:27};
+const groef = (hoek,kant) => SCHROEF.midden+kant*SCHROEF.straal*(1-Math.cos(hoek));
+function band(top,breedte,kant) {
+  const rand=Array.from({length:13},(_,i)=>{const h=Math.PI*i/12;return [top+SCHROEF.lengte*i/12,groef(h,kant)];});
+  return `M${rand.map(([x,y])=>`${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}L${rand.reverse().map(([x,y])=>`${(x+breedte).toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
+}
+export function screwView(p,r,t,v,warm=false,legenda=()=>'') {
+  const {links,lengte,midden,steek,tand}=SCHROEF, rechts=links+lengte, aantal=2*lengte/steek;
+  const persing=(p.pressure+atmospheric)/atmospheric;
+  const donker=druk=>{const f=Math.min(1,(druk/atmospheric-1)/10);return `rgb(${Math.round(222-150*f)} ${Math.round(242-100*f)} ${Math.round(250-60*f)})`;};
+  const kamers=Array.from({length:aantal},(_,i)=>{const f=(i/aantal+t)%1;return {f,top:links-lengte+2*lengte*f,...compressor(p,f),volgt:i===0};});
+  const kamer=k=>[-1,1].map(kant=>`<path d="${band(k.top+tand,steek-tand,kant)}" fill="${warm?warmtekleur(k.temperature,0,300):donker(k.pressure)}"/>`).join('');
+  const rotor=k=>[-1,1].map(kant=>`<path d="${band(k.top,tand,kant)}" fill="url(#${kant<0?'staal':'koper'})" stroke="#273d51" stroke-width="1.3"/>`).join('');
+  // Evenveel punten per volle kamer: in een kortere kamer zitten ze dichter op elkaar.
+  const lucht=k=>{
+    const midx=k.top+tand+(steek-tand)/2, van=Math.max(0,(links-midx)/lengte), tot=Math.min(1,(rechts-midx)/lengte);
+    if(tot-van<.03)return '';
+    const n=k.f<.5?Math.round(6*(tot-van)):k.state==='Afvoeren'?Math.max(1,Math.round(6*(1-k.f)/.5*persing**(1/1.3))):6;
+    return [-1,1].map(kant=>repeat(n,i=>{const u=van+(tot-van)*(i+.5)/n;return `<circle cx="${(midx+lengte*u).toFixed(1)}" cy="${groef(Math.PI*u,kant).toFixed(1)}" r="3" fill="#0f4f70"/>`;})).join('');
+  };
+  const gevolgd=kamers[0];
+  return `${pipe('M48 77 H136 V120',27)}${pipe('M500 180 H606',28,warm?warmtekleur(compressor(p,p.n?.999:0).temperature,0,300):donker(p.n?p.pressure+atmospheric:atmospheric))}
+    <path d="M112 104 H498 Q530 104 530 128 V232 Q530 256 498 256 H128 Q104 256 104 232 V120 Q104 104 120 104Z M${links} 107 H${rechts} V253 H${links}Z" fill-rule="evenodd" fill="url(#snede)" stroke="#223b51" stroke-width="3"/>
+    <path d="M122.5 100 H149.5 V110 H${links} V250 H122.5Z" fill="${warm?warmtekleur(p.temp,0,300):donker(atmospheric)}"/>
+    <path d="M122.5 104 V250 H${links}" fill="none" stroke="#223b51" stroke-width="2"/>
+    ${shaft(74,145,88,15)}${shaft(74,215,88,15)}${shaft(rechts,145,72,15)}${shaft(rechts,215,72,15)}
+    <clipPath id="rotorhuis"><rect x="${links}" y="110" width="${lengte}" height="140"/></clipPath>
+    <g clip-path="url(#rotorhuis)">${kamers.map(kamer).join('')}${kamers.map(rotor).join('')}
+      ${v.flow&&p.n?kamers.map(lucht).join(''):''}
+      ${[-1,1].map(kant=>`<path d="${band(gevolgd.top+tand,steek-tand,kant)}" fill="none" stroke="#c2410c" stroke-width="3"/>`).join('')}
+    </g>
+    <path d="M${links} 107 H${rechts} M${links} 253 H${rechts} M${rechts} 107 V166 M${rechts} 194 V253" stroke="#223b51" stroke-width="3" fill="none"/>
+    <path d="M${rechts} 166 H531 V194 H${rechts}Z" fill="${warm?warmtekleur(compressor(p,p.n?.999:0).temperature,0,300):donker(p.n?p.pressure+atmospheric:atmospheric)}"/><path d="M${rechts} 166 H531 M${rechts} 194 H531" stroke="#223b51" stroke-width="2"/>
+    ${[[95,145],[95,215],[508,145],[508,215]].map(([x,y])=>bearing(x,y,15)).join('')}
+    ${v.flow&&p.n>0?flow('M52 77 H136 V150',t,blue)+flow(`M${rechts+6} ${midden} H600`,t,orange):''}
+    ${label('Inlaat',53,41,120,77)}${label('Twee schroefrotoren',235,65,300,140)}${label('Kamer wordt hier korter',592,83,440,150,'end')}${label('Persopening',606,292,515,186,'end')}
+    ${legenda(110,322)}${text('Oranje rand: de kamer uit de metingen',warm?440:320,warm?332:304)}${text(r.state==='Stilstand'?'Stilstand':`${r.state} · ${r.state==='Aanzuigen'?'de kamer vult zich links':r.state==='Comprimeren'?'de kamer wordt korter, de druk stijgt':'lucht gaat de persopening in'}`,320,352)}`;
 }
 
 export function treatmentView(p,r,t,v) {
@@ -127,6 +141,39 @@ export function cylinderView(p,r,t,v) {
     ${v.overlay==='Druk'&&(!single||r.extend)?text(`${p.pressure.toFixed(1)} bar op de ${r.extend?'bodemzijde':'stangzijde'} tijdens dit commando`,320,351):''}`;
 }
 
+// Terugslagklep in een kanaal van 32 hoog. De kogel sluit aan de kant van de zitting; `naar` is de open stroomrichting (1 = rechts).
+const klep = (x,y,open,naar) => `<g transform="translate(${x} ${y}) scale(${naar} 1)">
+  <path d="M-16 -17 H-4 V-8 L-12 -8Z M-16 17 H-4 V8 L-12 8Z" fill="url(#staal)" stroke="#30495d" stroke-width="1.5"/>
+  <path d="M${open?19:9} 0 ${repeat(7,i=>`L${(open?19:9)+(36-(open?19:9))*(i+1)/7} ${i%2?5:-5} `)}" fill="none" stroke="#526a7e" stroke-width="2"/><path d="M36 -16 V-7 M36 16 V7" stroke="#30495d" stroke-width="4"/>
+  <circle data-kogel="${open?'open':'dicht'}" cx="${open?9:0}" r="11" fill="#be7850" stroke="#30495d" stroke-width="2"/></g>`;
+// Smoornaald: bij 0% raakt de punt de bodem, bij 100% is het hele kanaal vrij.
+const naald = (x,y,open) => {const punt=y+16-32*open/100;return `<path data-punt="${punt}" d="M${x-9} ${y-46} H${x+9} V${punt-7} L${x+4} ${punt} H${x-4} L${x-9} ${punt-7}Z" fill="url(#koper)" stroke="#263e54" stroke-width="2"/>
+  <rect x="${x-17}" y="${y-60-8*open/100}" width="34" height="14" rx="3" fill="url(#staal)" stroke="#263e54" stroke-width="2"/><path d="M${x} ${y-47-8*open/100} V${y-44}" stroke="#263e54" stroke-width="7"/>`;};
+function passiveView(p,pairs,t,v) {
+  const terug=p.position==='B', stroomt=v.flow&&pairs.length>0, beide=p.type==='Smoor-terugslag';
+  const opening=y=>y+16-32*p.open/200, dik=1.5+2*p.open/100;
+  const om=(d)=>flow(d,t,blue);
+  if(!beide){
+    const y=183, smoor=p.type==='Smoor', x=320;
+    const open=!terug;
+    const gy=smoor?opening(y):y-12;
+    const heen=`M85 ${y} H${x-46} L${x-13} ${smoor?gy:y} ${smoor?'':`L${x-5} ${gy}`} H${x+13} L${x+46} ${y} H556`, weer=`M555 ${y} H${x+46} L${x+13} ${gy} H${x-13} L${x-46} ${y} H86`;
+    return `${pipe(`M85 ${y} H558`,32)}<path d="M225 126 H410 V240 H225Z M225 167 V199 H410 V167Z" fill-rule="evenodd" fill="url(#snede)" stroke="#243e54" stroke-width="3"/><path d="M223 168.5 H412 V197.5 H223Z" fill="#dcf0f9"/>
+      ${smoor?naald(x,y,p.open):klep(x,y,open,1)}${stroomt?(smoor?flow(terug?weer:heen,t,blue,dik):om(heen)):''}
+      ${text('1',96,150)}${text('2',547,150)}${text(smoor?(p.open===0?'Naald helemaal dicht: geen doorstroming':p.open<100?`Doorgang ${p.open}%: de naald knijpt de stroom af`:'Naald uit het kanaal: vrije doorgang'):open?'De lucht duwt de kogel van de zitting':'De lucht drukt de kogel op de zitting: dicht',320,268)}`;
+  }
+  // Twee wegen naast elkaar, net als in het symbool: boven de smoring, onder de terugslagklep.
+  const boven=128, onder=200, y=164, x=320, gy=opening(boven);
+  const door=`M85 ${y} H238 V${boven} H${x-46} L${x-13} ${gy} H${x+13} L${x+46} ${boven} H402 V${y} H556`;
+  const vrij=`M555 ${y} H402 V${onder} H${x+26} L${x+5} ${onder-12} H${x-13} L${x-24} ${onder} H238 V${y} H86`;
+  return `${pipe(`M85 ${y} H226`,32)}${pipe(`M414 ${y} H558`,32)}<rect x="205" y="92" width="230" height="146" rx="14" fill="url(#snede)" stroke="#243e54" stroke-width="3"/>
+    <path d="M203 ${y} H238 M402 ${y} H437 M238 ${boven} H402 V${onder} H238Z" fill="none" stroke="#30495d" stroke-width="35" stroke-linejoin="round"/>
+    <path d="M201 ${y} H238 M402 ${y} H439 M238 ${boven} H402 V${onder} H238Z" fill="none" stroke="#dcf0f9" stroke-width="32" stroke-linejoin="round"/>
+    ${naald(x,boven,p.open)}${klep(x,onder,terug,-1)}${stroomt?`<g data-weg="${terug?'terugslag':'smoring'}">${terug?om(vrij):flow(door,t,blue,dik)}</g>`:''}
+    ${text('1',96,131)}${text('2',547,131)}${label('Smoring',470,72,x+9,boven-30)}${label('Terugslagklep',470,268,x,onder+8)}
+    ${text(terug?'2 → 1: vrij door de terugslagklep':p.open?'1 → 2: alleen door de smoring':'1 → 2: smoring en klep zijn dicht',205,268,'middle')}`;
+}
+
 export function valveView(p,pairs,t,v) {
   const all = ports[p.type] ?? ['1','2'];
   const five = p.type.startsWith('5/');
@@ -175,15 +222,7 @@ export function valveView(p,pairs,t,v) {
   const throttleSymbol=(x,y)=>`<path d="M${x-45} ${y} H${x-7} M${x+7} ${y} H${x+45} M${x-15} ${y-11} q14 11 0 22 M${x+15} ${y-11} q-14 11 0 22" fill="none" stroke="#30495d" stroke-width="2"/><path d="M${x-15} ${y+13} l30 -26" stroke="#30495d" marker-end="url(#pijl)"/>`;
   const passiveSymbol=p.type==='Smoor'?throttleSymbol(320,304):p.type==='Terugslag'?checkSymbol(320,304):
     `<path d="M249 306 H275 V288 M275 306 V325 M365 288 V325 M365 306 H391" fill="none" stroke="#30495d" stroke-width="2"/>${throttleSymbol(320,288)}<g transform="translate(640 0) scale(-1 1)">${checkSymbol(320,325)}</g>`;
-  if (!ports[p.type]) {
-    const d='M85 183 H558';
-    return `${pipe(d,36)}<rect x="225" y="136" width="185" height="94" rx="17" fill="url(#snede)" stroke="#243e54" stroke-width="3"/>
-      <path d="M231 183 H402" stroke="#ddf3fa" stroke-width="33"/>
-      ${p.type!=='Smoor'?valveCheck(317,183,p.type==='Smoor-terugslag'?p.position==='B':pairs.length>0,p.type==='Smoor-terugslag'?180:0):''}
-      ${p.type!=='Terugslag'?`<path d="M337 149 V${178-p.open/9} l12 7 l12 -7 V149" fill="url(#koper)" stroke="#263e54" stroke-width="2"/>`:''}
-      ${v.flow&&pairs.length?flow(p.position==='B'?'M555 183 H90':d,t):''}
-      ${text('1',96,144)}${text('2',547,144)}${passiveSymbol}`;
-  }
+  if (!ports[p.type]) return passiveView(p,pairs,t,v)+passiveSymbol;
   const stands = p.type.startsWith('5/3')?['A','Midden','B']:['A','B'];
   return body + stands.map((position,i)=>{
     const x=296+i*56-(stands.length-1)*28;
@@ -197,18 +236,28 @@ export function valveView(p,pairs,t,v) {
 }
 
 export function vacuumView(p,r,t,v) {
-  const articleY = r.held && p.action === 'Grijp' ? 254 : 292;
-  return `${pipe('M68 116 H563',35)}${pipe('M327 132 V224',24)}
+  const grijpt=p.action==='Grijp', aan=grijpt&&p.supply>0, hangt=grijpt&&r.held;
+  // Hangt het voorwerp, dan is het van de tafel getild. Anders ligt het en zakt de nap er alleen bij grijpen op.
+  const zak=grijpt&&!hangt?30:0, bovenkant=hangt?250:280, rand=250+zak;
+  const lek=aan&&(p.leak>0||r.porous);
+  const vol=r.absolute/(atmospheric*100);
+  const nap=`rgb(${Math.round(190+45*(1-vol))} ${Math.round(226+18*(1-vol))} ${Math.round(240+10*(1-vol))})`;
+  const kracht=(x,y,lengte,omhoog,kleur)=>`<path d="M${x} ${y} v${omhoog?-lengte:lengte}" stroke="${kleur}" stroke-width="4" marker-end="url(#krachtpunt)"/>`;
+  return `<marker id="krachtpunt" markerWidth="4" markerHeight="4" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3Z" fill="context-stroke"/></marker>
+    ${pipe('M52 116 H563',26)}${pipe(`M327 132 V${206+zak}`,24,nap)}
     <path d="M196 88 H446 L465 116 L446 142 H196 L176 116Z" fill="url(#snede)" stroke="#30495d" stroke-width="3"/>
     <path d="M180 104 H253 L284 111 H338 L397 102 H452 V129 H397 L338 121 H284 L253 129 H180Z" fill="url(#water)" stroke="#38566d" stroke-width="1.5"/>
-    <path d="M305 122 H350 V145 H305Z" fill="url(#water)"/>
-    ${bolt(196,115)}${bolt(448,115)}
-    <path d="M290 213 H363 L360 233 Q353 244 383 255 H271 Q300 241 290 213Z" fill="#7fa7bb" stroke="#30495d" stroke-width="3"/>
-    <path d="M274 254 Q327 244 380 254" fill="none" stroke="#2e5269" stroke-width="5"/>
-    <path d="M227 ${articleY} l167 0 l31 13 l-162 0Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>
-    <path d="M263 ${articleY+13} H425 v13 H263 L227 ${articleY+12} v-12" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
-    ${v.flow && p.supply>0?flow('M67 117 H554',t)+flow('M327 221 V122 H377',t,green):''}
-    ${v.flow && p.leak?flow('M411 237 H350 V177',t,orange,2):''}
-    ${label('Perslucht',68,75,105,116)}${label('Venturi-ejector',281,55,297,113)}${label('Uitblaas',563,76,523,116,'end')}
-    ${label('Vacuümleiding',447,180,327,180)}${label('Zuignap',174,218,292,240)}${text(p.object,328,349)}`;
+    <path d="M315 120 H339 V144 H315Z" fill="${nap}"/>
+    <g transform="translate(128 116)"><rect x="-22" y="-24" width="44" height="48" rx="6" fill="url(#snede)" stroke="#30495d" stroke-width="2"/><circle r="17" fill="url(#staal)" stroke="#30495d" stroke-width="2"/><path data-klep="${aan?'open':'dicht'}" d="M-17 0 H17" transform="rotate(${aan?0:90})" stroke="#dcf0f9" stroke-width="11"/></g>
+    <path d="M232 316 H430" stroke="#30495d" stroke-width="5"/><path d="M244 318 V330 M418 318 V330" stroke="#30495d" stroke-width="5"/>
+    <g transform="translate(0 ${zak})"><path d="M309 200 H345 L349 220 Q358 236 392 250 H262 Q296 236 305 220Z" fill="#5f8ba1" stroke="#30495d" stroke-width="2.5"/>
+      <path d="M315 198 H339 V222 Q344 238 368 249 H286 Q310 238 315 222Z" fill="${nap}"/></g>
+    <rect x="237" y="${bovenkant}" width="188" height="30" rx="2" fill="url(#${p.object==='Karton'?'koper':'staal'})" stroke="#30495d" stroke-width="2"/>
+    ${v.flow&&aan?flow('M56 116 H554',t)+flow(`M327 ${rand-14} V122 H384`,t,green):''}
+    ${v.flow&&lek?flow(`M418 ${rand-8} L384 ${rand-1} L352 ${rand-5}`,t,orange,2)+flow(`M236 ${rand-8} L270 ${rand-1} L302 ${rand-5}`,t,orange,2):''}
+    ${v.overlay==='Druk'&&aan?(hangt?[280,327,374].map(x=>kracht(x,bovenkant+64,26,true,'#105b83')).join(''):'')+kracht(327,rand-34,Math.max(4,22*vol),false,'#af471e'):''}
+    ${label('Perslucht',52,70,75,116)}${label('Venturi-ejector',281,55,297,113)}${label('Uitblaas',563,76,523,116,'end')}
+    ${label('Vacuümleiding',447,180,327,180)}${label('Zuignap',150,214,280,244+zak)}${label('Voedingsklep '+(aan?'open':'dicht'),52,176,128,132)}
+    ${v.overlay==='Druk'?`${text(`Buiten ${Math.round(atmospheric*100)} kPa`,440,292,'start')}${text(`In de nap ${Math.round(r.absolute)} kPa`,440,234,'start')}`:lek?label('Lek: lucht naar binnen',440,222,400,rand-4):''}
+    ${text(`${p.object} · ${!grijpt?'losgelaten: overal buitendruk':hangt?'de buitenlucht duwt het tegen de nap':'te zwaar of te veel lek: blijft liggen'}`,328,352)}`;
 }

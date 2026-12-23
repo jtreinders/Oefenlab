@@ -11734,6 +11734,38 @@
     ]
   },
   {
+    "id": "techniek-stromingen-20261224",
+    "publicatiedatum": null,
+    "titel": "Volg lucht, olie en warmte door de machine",
+    "omschrijving": "Vernieuwde beelden van onder meer de schroefcompressor, cardankoppeling, stappenmotor, centrifuge, warmtepomp, tweetakt en viercilinder.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs stromingen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2171
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/industriele-meettechniek/beeld.js",
+      "techniek/mechanismenlab/actuator.js",
+      "techniek/mechanismenlab/beeld.js",
+      "techniek/mechanismenlab/model.js",
+      "techniek/motorenlab/index.html",
+      "techniek/pneumatieklab/beeld.js",
+      "techniek/pneumatieklab/model.js",
+      "techniek/pneumatieklab/modules.js",
+      "techniek/procesindustrielab/app.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/procesindustrielab/model.js",
+      "techniek/storingsdiagnoselab/beeld.js",
+      "techniek/turbinelab/beeld.js",
+      "techniek/turbinelab/wkk.js"
+    ]
+  },
+  {
     "id": "natuurkunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "titel": "Kloppende beelden in zestien natuurkundelabs",
