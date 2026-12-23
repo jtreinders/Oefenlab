@@ -103,7 +103,7 @@ with sync_playwright() as pw:
                 expect(page.locator("#meting")).to_contain_text("Achterwandecho ontvangen")
                 assert "16,27 µs" in page.locator("#meting").inner_text()
                 page.locator("#p-positie").evaluate("e=>{e.value=20;e.dispatchEvent(new Event('input',{bubbles:true}));}")
-                expect(page.locator("#meting dd").first).to_have_text("0,00 µs")
+                expect(page.locator("#meting dd").first).to_have_text("0 µs")
                 speel(4800)
                 expect(page.locator("#meting dd").nth(1)).to_have_text("—")
                 expect(page.locator("#meting dd").nth(2)).to_have_text("16,27 µs")
