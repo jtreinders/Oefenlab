@@ -25,3 +25,9 @@
 .sleutel i.rond{width:14px;height:14px;border-radius:50%;border:1px solid #1d211c;display:inline-block}
 .echt{margin-top:10px}.echt summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}.echt img{display:block;max-width:100%;height:auto;border-radius:6px}
 @media (max-width:600px){.film text{font-size:30px!important}}
+/* lijn op de kaart die stroomt; pauze via vaart() in beweging.js */
+.vaart{animation:vaart 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.vaart{animation:vaart 1.6s linear infinite!important}}
+@keyframes vaart{to{stroke-dashoffset:-92}}
+.inzoom{display:block;width:100%;border-radius:12px}
+.vaartknop{margin:6px 10px 10px}

@@ -1,6 +1,6 @@
 # Kwaliteitsstandaard voor animaties en simulaties
 
-Deze standaard is bindend voor nieuwe en gewijzigde technische, natuurkundige, scheikundige en biologische simulaties, inclusief de verklarende animaties die erbij horen. Pas hem toe vanaf het ontwerp tot en met acceptatie en overdracht. Een bestaande simulatie valt onder de standaard zodra er gericht aan wordt gewerkt. De standaard is op zichzelf geen opdracht om bestaande labs aan te passen. De bestaande stijl-, toegankelijkheids- en scopeafspraken blijven gelden.
+Deze standaard is bindend voor nieuwe en gewijzigde technische, natuurkundige, scheikundige en biologische simulaties en voor simulaties van natuurlijke processen bij aardrijkskunde (zoals water, weer, bodem, gesteente en energie), inclusief de verklarende animaties die erbij horen. Pas hem toe vanaf het ontwerp tot en met acceptatie en overdracht. Een bestaande simulatie valt onder de standaard zodra er gericht aan wordt gewerkt. De standaard is op zichzelf geen opdracht om bestaande labs aan te passen. De bestaande stijl-, toegankelijkheids- en scopeafspraken blijven gelden.
 
 ## 1. Ontwerp vanuit de essentiële onderdelen
 
