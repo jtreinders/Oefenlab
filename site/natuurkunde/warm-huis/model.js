@@ -21,3 +21,11 @@ export function beste(hv) { // slimste plan: alle volgordes proberen
   const z = s => { if (s.jaar > WINTERS) { if (s.totaal < top.totaal) top = s; return; } const over = IDS.filter(i => !s.heeft[i]); for (let m = 0; m < 1 << over.length; m++) { const n = structuredClone(s); if (over.every((i, k) => !(m >> k & 1) || koop(n, i))) { winter(n, hv); z(n); } } };
   z(nieuw()); return cache[hv] = { totaal: top.totaal, plan: top.log.map(l => l.nieuw) };
 }
+/* Van dichtbij: warmteweerstand per laag in m²·K/W, zo gekozen dat 1/som de U-waarde uit de tabel geeft. */
+export const LAGEN = {
+  muur: { zonder: [['lucht', .13], ['steen', .12], ['spouw', .215], ['steen', .12], ['lucht', .04]], met: [['lucht', .13], ['steen', .12], ['spouw', 1.812], ['steen', .12], ['lucht', .04]] },
+  glas: { zonder: [['lucht', .13], ['glas', .0054], ['lucht', .04]], met: [['lucht', .13], ['glas', .005], ['gas', .6533], ['glas', .005], ['lucht', .04]] }
+};
+export function doorsnede(deel, hoe, binnenT = 20, buitenT = 0) { // temperatuur na elke laag en de warmtestroom in watt per m²
+  const l = LAGEN[deel][hoe], R = l.reduce((a, q) => a + q[1], 0), flux = (binnenT - buitenT) / R; let t = binnenT; return { u: 1 / R, flux, t: [binnenT, ...l.map(q => t -= flux * q[1])] };
+}
