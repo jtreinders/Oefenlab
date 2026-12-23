@@ -62,7 +62,7 @@ function teken(p,s,t,v){
     pad(`M${x1} 143h${L*s.bevochtigd}v${dy}H${x1}q-11 -${dy/2} 0 -${dy}Z`,lijm?'#287653':s.klok<5?'url(#heet)':'#ac704d')+
     (!lijm&&s.klok<5?pad(`M119 62l18 -9 63 48 -9 11Z`,staal)+lijn(`M191 108L${x1} 143`,'#a9471e',3):'');
   return werkvloer()+bed(76,272,490)+plaat+bevestiger+
-    (s.klok>=6?`<path d="M170 226H${170-F.L} M467 96H${467+F.L}" fill="none" stroke="#af471e" stroke-width="${Math.min(4,F.L/8)}" marker-end="url(#pijl)"/>${F.lijntje(40,38)}`:'')+
+    (s.klok>=6?[`M170 226H${170-F.L}`,`M467 96H${467+F.L}`].map(d=>`<path d="${d}" fill="none" stroke="#af471e" stroke-width="${Math.min(4,F.L/8)}" marker-end="url(#pijl)"/>`).join('')+F.lijntje(40,38):'')+
     metLabels([['Bovenplaat',533,71,478,116,'end'],['Onderplaat',78,243,156,163+dy],
       [bout?'Bout met moer':klink?'Vervormende sluitkop':lijm?'Lijmlaag':'Capillaire spleet',338,62,320,bout||klink?108:142+dy/2]])+
     text(s.verschuift?'De verbinding verschuift of laat los':s.klok>=6?'De verbinding houdt de proeflast':'De verbinding wordt gevormd',320,333);
