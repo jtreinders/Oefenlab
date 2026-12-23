@@ -1,5 +1,25 @@
 [
   {
+    "id": "onderzoeken-themas",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Aardrijkskunde onderzoeken: vier thema's, gewone taal en oefenen op het beeld",
+    "omschrijving": "De negen proeven staan nu bij vier thema's: landschappen, weer en klimaat, bevolking en wereldhandel. De uitleg is eenvoudiger en je oefent met negentig nieuwe vragen, vaak bij het beeld.",
+    "onderdeel": "Rivier, kust, gletsjer en bodem",
+    "url": "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    "id": "poldersoorten",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
+    "omschrijving": "Nieuw onderdeel: kies een veenpolder, droogmakerij of zeekleipolder en laat de tijd lopen. Je ziet het land zakken en molens en gemalen verschijnen. Met twaalf oefenvragen.",
+    "onderdeel": "Sluizen, dijken en polders",
+    "url": "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
     "id": "dag-van-een-appje",
     "publicatiedatum": "2026-12-23",
     "vak": "aardrijkskunde",
@@ -43,9 +63,9 @@
     "id": "energie-animaties",
     "publicatiedatum": "2026-12-23",
     "vak": "aardrijkskunde",
-    "type": "verbeterd",
-    "titel": "Energietransitie: houd het licht aan en volg de koolstof",
-    "omschrijving": "Zorg elk uur voor genoeg stroom met echt weer en volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Energietransitie",
+    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt en zorg elk uur voor genoeg stroom met echt weer. Volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
     "onderdeel": "Energietransitie",
     "url": "aardrijkskunde/energietransitie/index.html"
   },
@@ -53,9 +73,9 @@
     "id": "voetafdruk-interactief",
     "publicatiedatum": "2026-12-23",
     "vak": "aardrijkskunde",
-    "type": "verbeterd",
-    "titel": "Voetafdruk: land op ware grootte en voetafdruktest",
-    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Doe ook de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Voetafdruk en verborgen water",
+    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Ontdek hoeveel water er in een T-shirt of hamburger zit. Doe de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
     "onderdeel": "Voetafdruk en verborgen water",
     "url": "aardrijkskunde/voetafdruk/index.html"
   },
@@ -103,9 +123,9 @@
     "id": "aardrijkskunde-doorsneden",
     "publicatiedatum": "2026-12-23",
     "vak": "aardrijkskunde",
-    "type": "verbeterd",
-    "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
-    "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart en zie de bodem zakken onder een huis op palen. De kaart werkt ook met de pijltjestoetsen.",
     "onderdeel": "Hoe Nederland ontstond",
     "url": "aardrijkskunde/hoe-nederland-ontstond/index.html"
   },
@@ -138,6 +158,76 @@
     "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Volg een impuls langs myeline en door een synaps, en onderzoek wat botox en curare doen.",
     "onderdeel": "Zenuwcellen en impulsen",
     "url": "biologie/zenuwcellen/index.html"
+  },
+  {
+    "id": "waterbalans",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Waterbalans en watertekort",
+    "omschrijving": "Pomp grondwater op en zie het zakken, vergelijk manieren van irrigatie en bouw een stuwdam. Ontdek waarom sommige gebieden te weinig water hebben.",
+    "onderdeel": "Waterbalans en watertekort",
+    "url": "aardrijkskunde/waterbalans/index.html"
+  },
+  {
+    "id": "toetslab-aardrijkskunde-klas2",
+    "publicatiedatum": "2026-12-23",
+    "vak": "toetslab",
+    "type": "nieuw",
+    "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
+    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
+    "id": "zeestromen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zeestromen",
+    "omschrijving": "Volg de Golfstroom en andere zeestromen op echte temperatuurkaarten. Ontdek waarom de winter in Noorwegen zachter is dan in Noord-Canada en waarom koud, zout water zinkt.",
+    "onderdeel": "Zeestromen",
+    "url": "aardrijkskunde/zeestromen/index.html"
+  },
+  {
+    "id": "wereld-in-cijfers-landen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Wereld in cijfers: twee landen vergelijken",
+    "omschrijving": "Zet twee landen naast elkaar en vergelijk inwoners, verstedelijking, welvaart, water en CO2-uitstoot.",
+    "onderdeel": "Wereld in cijfers",
+    "url": "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    "id": "hoogwater",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hoogwater",
+    "omschrijving": "Laat het regenen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en ontdek wat het dorp stroomafwaarts merkt.",
+    "onderdeel": "Hoogwater",
+    "url": "aardrijkskunde/hoogwater/index.html"
+  },
+  {
+    "id": "kaarten-lezen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Kaarten lezen",
+    "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
+    "onderdeel": "Kaarten lezen",
+    "url": "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
+    "id": "van-berg-tot-zandkorrel",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Van berg tot zandkorrel",
+    "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
+    "onderdeel": "Van berg tot zandkorrel",
+    "url": "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
   },
   {
     "id": "examentrainer-scheikunde-frans-vwo",

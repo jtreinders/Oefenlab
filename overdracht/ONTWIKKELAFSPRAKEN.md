@@ -42,6 +42,10 @@ Leg nog uit te voeren praktijkvalidatie vast als niet-blokkerend vervolgwerk. Ve
 
 **Actualisatie publicatiebeleid:** sinds 6 december 2026 publiceert elke merge naar `main` vanzelf, en is er elke nacht een grondige upload. Zie het publicatiebesluit in `AGENTS.md`. Zie voor opnieuw starten het besluit van 23-12-2026 in `AGENTS.md`.
 
+## Overdracht van simulaties
+
+Gebruik bij iedere nieuwe overdracht voor een nieuwe of gewijzigde simulatie het [overdrachtsblok uit de simulatiestandaard](../docs/SIMULATIESTANDAARD.md#11-overdrachtsblok-voor-elke-simulatie-pr).
+
 ## Ontwikkellogboek
 
 Beoordeel bij iedere PR of de wijziging voor leerlingen of docenten merkbaar is. Volg voor het bericht, de review en de registratie na succesvolle publicatie de regels in [AGENTS.md](../AGENTS.md) en de [werkwijze ontwikkellogboek](ontwikkellogboek.md). Dit geldt voor alle ontwikkelaars en agents.

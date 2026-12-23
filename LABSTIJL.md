@@ -218,6 +218,8 @@ Regels:
 
 ## 8. Het beeld en de animaties
 
+Volg bij nieuwe of gewijzigde simulaties ook de [simulatiestandaard](docs/SIMULATIESTANDAARD.md).
+
 ### 8.1 Soorten beeld
 | Soort | Labs | Techniek |
 |---|---|---|
@@ -334,6 +336,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Extra uitleg achter ?-knopjes; ingeklapt blok *Voor de docent* onderaan.
 - [ ] Altijd licht, niets van buiten, `localStorage` met voorvoegsel in try/catch.
 - [ ] Bekeken op 390 en 1280 px.
+- [ ] Bij een nieuwe of gewijzigde simulatie is de [acceptatiechecklist voor simulaties](docs/SIMULATIESTANDAARD.md#10-acceptatiechecklist) afgerond.
 
 ---
 
