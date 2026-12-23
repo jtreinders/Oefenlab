@@ -44,7 +44,7 @@ function exchangerArt(p) {
   ${part('warm', label(29, 94, 'Warm in') + label(530, 94, 'Warm uit', 'end'), 21, 76, 514, 62)}
   ${part('koud', label(29, 263, p.kind === 'parallel' ? 'Koud in' : 'Koud uit') +
     label(530, 263, p.kind === 'parallel' ? 'Koud uit' : 'Koud in', 'end'), 21, 208, 514, 64)}
-  ${label(280, 65, p.kind === 'plate' ? 'Plaatpakket' : 'Wisselaar met scheidingswand', 'middle')}`;
+  ${label(280, 65, p.kind === 'plate' ? 'Plaatpakket · twee buurkanalen' : 'Wisselaar met scheidingswand', 'middle')}`;
 }
 function networkArt() {
   return `${path('M0 137H560V310H0Z', 'ground')}${path('M0 137H560', 'grade')}

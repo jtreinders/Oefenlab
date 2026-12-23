@@ -11585,5 +11585,68 @@
       "techniek/fabricagelab/verbindingsdetails.js",
       "techniek/fabricagelab/warmtebehandeling.js"
     ]
+  },
+  {
+    "id": "techniek-stromingsleer-s26",
+    "titel": "Zie wat er in een leiding gebeurt",
+    "omschrijving": "Verander diameter, druk en klepstand. Volg stromend water, een drukgolf of de verdeling over twee leidingen.",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": "techniek/pompenlab/#bernoulli/vrij",
+    "bewijsbestanden": [
+      "techniek/pompenlab/modules.js",
+      "techniek/pompenlab/stromingslessen.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "type": "verbeterd",
+    "prs": [
+      2144
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "techniek-lucht-warmte-s26",
+    "titel": "Onderzoek vochtige lucht en warmte",
+    "omschrijving": "Ontdek wanneer een raam beslaat, wat een vuil filter doet en hoe lucht, straling en een warmtewisselaar energie doorgeven.",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/index.html",
+      "techniek/installatietechnieklab/model.js",
+      "techniek/gebouwinstallatielab/lucht-en-warmte.html",
+      "techniek/gebouwinstallatielab/klimaatlessen.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "type": "verbeterd",
+    "prs": [
+      2144
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
+  },
+  {
+    "id": "techniek-thermodynamica-s26",
+    "titel": "Volg gas en stoom bij warmte en arbeid",
+    "omschrijving": "Bekijk een zuiger tijdens vier gasprocessen, volg een Carnotcyclus en meet waar water overgaat in stoom.",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": "techniek/turbinelab/#gasprocessen/vrij",
+    "bewijsbestanden": [
+      "techniek/turbinelab/modules.js",
+      "techniek/turbinelab/gasproceslessen.js",
+      "techniek/turbinelab/fasewisselaar.js"
+    ],
+    "publicatiedatum": null,
+    "vak": "techniek",
+    "type": "verbeterd",
+    "prs": [
+      2144
+    ],
+    "status": "concept",
+    "publicatiebewijs": null
   }
 ]
