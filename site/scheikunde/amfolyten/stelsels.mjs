@@ -1,19 +1,19 @@
 // Gedeelde gegevens van de zuur-basestelsels (ideaal model, 25 °C, vaste referentiewaarden).
 // Vormen staan van meest naar minst geprotoneerd; lading = lading van die vorm.
 // Glycine schrijven we als H₂Gly⁺, HGly (zwitterion) en Gly⁻; citroenzuur als H₃Cit … Cit³⁻.
-// `binas`: true = door JT tegen Binas tabel 49 gecontroleerd (zie bronnen/buffers/bronwaarden.mjs),
-//          false = literatuurwaarde, controle door JT staat nog open (#982).
+// `binas`: true = JT heeft de waarden akkoord bevonden (fosfaat en koolzuur: bronnen/buffers/bronwaarden.mjs;
+//          de andere op 23-12-2026, #982/#2045). false = nog na te kijken door JT. pKz₁ van zwavelzuur blijft een schatting.
 // Let op: scheikunde/verdieping/evenwichtsmodel.js gebruikt fracties, STELSELS en KW uit dit bestand.
 export const KW=1e-14;
 export const KLEUREN=['#7856bc','#0f7f69','#a8620f','#c2356a'];
 export const STELSELS={
  carbonaat:{naam:'koolzuursysteem',pKas:[6.35,10.33],vormen:['CO₂(aq) + H₂CO₃','HCO₃⁻','CO₃²⁻'],formules:['H₂CO₃','HCO₃⁻','CO₃²⁻'],ladingen:[0,-1,-2],binas:true},
  fosfaat:{naam:'fosfaatsysteem',pKas:[2.16,7.21,12.32],vormen:['H₃PO₄','H₂PO₄⁻','HPO₄²⁻','PO₄³⁻'],formules:['H₃PO₄','H₂PO₄⁻','HPO₄²⁻','PO₄³⁻'],ladingen:[0,-1,-2,-3],binas:true},
- oxalaat:{naam:'oxaalzuursysteem',pKas:[1.25,3.81],vormen:['H₂C₂O₄','HC₂O₄⁻','C₂O₄²⁻'],formules:['H₂C₂O₄','HC₂O₄⁻','C₂O₄²⁻'],ladingen:[0,-1,-2],binas:false,bron:'CRC Handbook (84e editie)'},
- sulfiet:{naam:'zwaveligzuursysteem',pKas:[1.85,7.20],vormen:['SO₂(aq) + H₂SO₃','HSO₃⁻','SO₃²⁻'],formules:['H₂SO₃','HSO₃⁻','SO₃²⁻'],ladingen:[0,-1,-2],binas:false,bron:'CRC Handbook (84e editie)'},
- citraat:{naam:'citroenzuursysteem',pKas:[3.13,4.76,6.40],vormen:['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻'],formules:['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻'],ladingen:[0,-1,-2,-3],binas:false,bron:'CRC Handbook (84e editie)'},
- glycine:{naam:'glycine (aminozuur)',pKas:[2.34,9.60],vormen:['H₂Gly⁺','HGly (zwitterion)','Gly⁻'],formules:['H₂Gly⁺','HGly','Gly⁻'],ladingen:[1,0,-1],binas:false,bron:'waarde uit #991'},
- sulfaat:{naam:'zwavelzuursysteem',pKas:[-3,1.99],vormen:['H₂SO₄','HSO₄⁻','SO₄²⁻'],formules:['H₂SO₄','HSO₄⁻','SO₄²⁻'],ladingen:[0,-1,-2],binas:false,bron:'CRC Handbook (pKz₂); pKz₁ is een schatting'}
+ oxalaat:{naam:'oxaalzuursysteem',pKas:[1.25,3.81],vormen:['H₂C₂O₄','HC₂O₄⁻','C₂O₄²⁻'],formules:['H₂C₂O₄','HC₂O₄⁻','C₂O₄²⁻'],ladingen:[0,-1,-2],binas:true,bron:'CRC Handbook (84e editie)'},
+ sulfiet:{naam:'zwaveligzuursysteem',pKas:[1.85,7.20],vormen:['SO₂(aq) + H₂SO₃','HSO₃⁻','SO₃²⁻'],formules:['H₂SO₃','HSO₃⁻','SO₃²⁻'],ladingen:[0,-1,-2],binas:true,bron:'CRC Handbook (84e editie)'},
+ citraat:{naam:'citroenzuursysteem',pKas:[3.13,4.76,6.40],vormen:['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻'],formules:['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻'],ladingen:[0,-1,-2,-3],binas:true,bron:'CRC Handbook (84e editie)'},
+ glycine:{naam:'glycine (aminozuur)',pKas:[2.34,9.60],vormen:['H₂Gly⁺','HGly (zwitterion)','Gly⁻'],formules:['H₂Gly⁺','HGly','Gly⁻'],ladingen:[1,0,-1],binas:true,bron:'waarde uit #991'},
+ sulfaat:{naam:'zwavelzuursysteem',pKas:[-3,1.99],vormen:['H₂SO₄','HSO₄⁻','SO₄²⁻'],formules:['H₂SO₄','HSO₄⁻','SO₄²⁻'],ladingen:[0,-1,-2],binas:true,bron:'CRC Handbook (pKz₂); pKz₁ is een schatting'}
 };
 // De amfolyten: stelsel en index van de vorm (niet de eerste en niet de laatste).
 // leerpad:false = alleen in Vrij proberen en Uitleg. benadering:false = ½(pKz + pKz) wijkt bij 0,10 mol/L merkbaar af.

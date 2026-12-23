@@ -14,11 +14,11 @@
 |---|---|---|---|
 | Fosforzuur | 2,16 · 7,21 · 12,32 | Binas tabel 49 (screenshots JT, oktober) | gecontroleerd |
 | Koolzuur | 6,35 · 10,33 | Binas tabel 49 (screenshots JT, oktober) | gecontroleerd |
-| Oxaalzuur | 1,25 · 3,81 | CRC Handbook, 84e editie | **JT controleert** |
-| Zwaveligzuur | 1,85 · 7,20 | CRC Handbook, 84e editie | **JT controleert** |
-| Citroenzuur | 3,13 · 4,76 · 6,40 | CRC Handbook, 84e editie | **JT controleert** |
-| Glycine | 2,34 · 9,60 | uit #991, bron niet vastgelegd | **JT controleert** |
-| Zwavelzuur | −3 (schatting) · 1,99 | pKz₂: CRC; pKz₁: uit #991 | **JT controleert** 1,99 |
+| Oxaalzuur | 1,25 · 3,81 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Zwaveligzuur | 1,85 · 7,20 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Citroenzuur | 3,13 · 4,76 · 6,40 | CRC Handbook, 84e editie | akkoord JT 23-12-2026 |
+| Glycine | 2,34 · 9,60 | uit #991, bron niet vastgelegd | akkoord JT 23-12-2026 |
+| Zwavelzuur | −3 (schatting) · 1,99 | pKz₂: CRC; pKz₁: uit #991 | 1,99 akkoord JT 23-12-2026 |
 
 Wijkt een waarde af, pas dan `STELSELS` in `bronnen/amfolyten/stelsels.mjs` aan en zoek de waarde ook in `casussen.mjs`, `rekenen.mjs` en de tabel in `index.html`. Zet daarna `binas` op `true`.
 
