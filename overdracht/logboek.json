@@ -11524,5 +11524,26 @@
       "toetslab/toetslab.html",
       "toetslab/word.js"
     ]
+  },
+  {
+    "id": "voetafdruk-interactief",
+    "publicatiedatum": null,
+    "titel": "Voetafdruk: land op ware grootte en voetafdruktest",
+    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Doe ook de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2095
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/index.html",
+      "aardrijkskunde/voetafdruk/lab.js",
+      "aardrijkskunde/voetafdruk/kaart.js"
+    ]
   }
 ]
