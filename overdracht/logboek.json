@@ -11563,5 +11563,97 @@
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
     ]
+  },
+  {
+    "id": "klimaattop",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Klimaattop",
+    "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/klimaattop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2102
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/klimaattop/index.html",
+      "aardrijkskunde/klimaattop/app.js",
+      "aardrijkskunde/klimaattop/top.js",
+      "aardrijkskunde/klimaattop/schip.js",
+      "aardrijkskunde/klimaattop/hulp.js",
+      "aardrijkskunde/klimaattop/land.js",
+      "aardrijkskunde/klimaattop/stijl.css"
+    ]
+  },
+  {
+    "id": "warm-huis",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Het warme huis",
+    "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warm-huis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2103
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warm-huis/index.html",
+      "natuurkunde/warm-huis/spel.js",
+      "natuurkunde/warm-huis/model.js",
+      "natuurkunde/warm-huis/stijl.css"
+    ]
+  },
+  {
+    "id": "waar-zet-je-het",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: Waar zet je het neer?",
+    "omschrijving": "Zet windmolens, zonneparken en een kerncentrale op een kaart van Nederland. Zes mensen reageren op elke keuze. Test je plan daarna bij storm, zon en een donkere windstille dag.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waar-zet-je-het/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2104
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waar-zet-je-het/index.html",
+      "aardrijkskunde/waar-zet-je-het/spel.js",
+      "aardrijkskunde/waar-zet-je-het/model.js",
+      "aardrijkskunde/waar-zet-je-het/kaart.js",
+      "aardrijkskunde/waar-zet-je-het/stijl.css"
+    ]
+  },
+  {
+    "id": "dag-van-een-appje",
+    "publicatiedatum": null,
+    "titel": "Nieuw spel: De dag van een appje",
+    "omschrijving": "Reis mee met een appje, een filmpje of een vraag aan AI naar het datacentrum en terug. Schat daarna hoeveel er passen in de stroom van een waterkoker, en zie wat heel Nederland samen nodig heeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/dag-van-een-appje/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2106
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/dag-van-een-appje/index.html",
+      "aardrijkskunde/dag-van-een-appje/spel.js",
+      "aardrijkskunde/dag-van-een-appje/data.js",
+      "aardrijkskunde/dag-van-een-appje/stijl.css"
+    ]
   }
 ]
