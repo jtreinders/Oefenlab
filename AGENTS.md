@@ -195,7 +195,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 Zoek bij elk nieuw of uitgebreid onderdeel **uit jezelf** naar vrij te gebruiken media: foto's, illustraties, svg's, animaties, video en audio. JT hoeft daar niet om te vragen. Sla dit over als media niets toevoegen aan de leerstof.
 
 - **Volgorde:** 1) de eigen beeldbank (`site/afbeeldingenbibliotheek.html`, [beeldregister](docs/beeldregister/README.md)) en eerdere beeldlijsten, 2) internet, 3) een opdracht voor ChatGPT voor wat ontbreekt. Teken zelf alleen svg's voor animaties en interactieve onderdelen.
-- **Zoek ook in andere taalgebieden**, met vaktermen in die taal: minstens Engels, Duits, Frans en Spaans, en andere talen als het onderwerp daarom vraagt.
+- **Zoek ook in andere taalgebieden**, met vaktermen in die taal: minstens Engels, Duits, Frans, Spaans, Japans, Chinees en Koreaans (besluit JT 23-12-2026), en andere talen als het onderwerp daarom vraagt. Voor biologie is [TogoTV](https://togotv.dbcls.jp/en) (Japan, CC BY 4.0) een goede eerste bron. Koreaanse overheidsbeelden zijn bruikbaar met KOGL type 1; controleer dat het keurmerk voor het beeld geldt en niet alleen voor de tekst.
 - **Kijk verder dan Wikimedia Commons:** ook bij musea, universiteiten, overheden, omroepen en wetenschappelijke beeldbanken.
 - **Controleer de licentie** op de oorspronkelijke bronpagina, niet in zoekresultaten. Bij twijfel beslist JT.
 - **Bekijk elk beeld echt** voordat je het gebruikt: vakinhoudelijk juist, scherp en passend bij de leeftijd. Kies liefst beeld zonder tekst; vertaal anderstalige tekst en haal anderstalig geluid weg als het niet nodig is.
