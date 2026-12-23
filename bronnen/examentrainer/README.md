@@ -4,7 +4,7 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 
 1. Haal de nieuwste Toetsenbank op (`jtreinders/toetsenbank`, branch `main`).
 2. Export, vanuit de Toetsenbank-map:
-   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt biologie-kb economie-gt aardrijkskunde-gt natuurkunde-havo scheikunde-havo biologie-havo natuurkunde-vwo scheikunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo frans-vwo engels-vwo --vervang`
+   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb nask1-bb wiskunde-bb biologie-bb nederlands-bb engels-bb wiskunde-gt biologie-gt biologie-kb economie-gt aardrijkskunde-gt natuurkunde-havo scheikunde-havo biologie-havo natuurkunde-vwo scheikunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo frans-vwo engels-vwo --vervang`
    (`--vervang` is nodig omdat stap 3 de PNG's vervangt door WebP; het script ruimt dan de oude bestanden op.)
 3. Afbeeldingen naar WebP (besluit JT 30-11-2026):
    `python3 bronnen/examentrainer/webp.py site/examentrainer/data`
@@ -18,7 +18,8 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
    en `python3 tests/examentrainer/browser.py site/examentrainer/data`.
 
 Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (23-12-2026):
-- `nask1-bb`: alleen losse examenvragen zonder bronvermelding per vraag (#820);
+- `aardrijkskunde-kb`, `wiskunde-kb`, `engels-gt`, `nederlands-gt` en `wiskunde-b-havo`: de examens staan in de Toetsenbank, maar zijn nog
+  niet nagekeken voor de trainer;
 - `nask2-kb`: NaSk2 bestaat niet meer op KB (besluit JT); de trainer toont bij KB een melding (lijst `VERVALLEN` in `trainer.js`).
 
 Formules: een vak heeft formules als er tussen `$…$` LaTeX staat (`\frac`, `^{…}`). Dan laadt de trainer KaTeX (`lib/katex/`)
@@ -88,3 +89,10 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
     (`*.slot`, 156 van de 384). De vragen, schema's en diagrammen zijn open. `digitaal-slot.js` vraagt het wachtwoord en onthoudt de
     sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
     `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.
+
+## Vmbo-BB in het digitale examen
+
+Bij BB schrijft de leerling in het opgavenboekje; er is meestal geen uitwerkbijlage. `vormen_boekje.py` (aangeroepen door `vormen_auto.py`,
+alleen voor examens met `-BB-`) maakt daarom zelf invulvelden van genummerde stellingen, tabellen en zinnen met puntjes. Een teken- of
+invulvraag krijgt `{"plaat": [afbeelding]}`: de leerling tekent in het plaatje uit de vraag of de bron. Handwerk staat in `vormen-hand/<vak>-bb.json`.
+Extra puntenregel `f`: alle punten, min 1 per fout of leeg veld.

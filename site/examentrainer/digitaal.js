@@ -29,13 +29,16 @@
      in de plaatjes (fase 3, 03-12-2026). */
   var AANTAL_LETTERS = {
     "NA1-KB-2021-1-16": 3, "NA1-KB-2021-1-24": 3, "NA1-KB-2019-1-04": 3, "NA1-KB-2019-1-32": 3, "NA1-KB-2018-1-26": 6,
-    "NA1-KB-2017-2-17": 3, "NA1-KB-2016-2-36": 3, "NA1-KB-2015-2-12": 3, "NA1-KB-2014-2-18": 3, "NA1-KB-2013-1-11": 3
+    "NA1-KB-2017-2-17": 3, "NA1-KB-2016-2-36": 3, "NA1-KB-2015-2-12": 3, "NA1-KB-2014-2-18": 3, "NA1-KB-2013-1-11": 3,
+    "NA1-BB-2004-2-13": 3, "NA1-BB-2006-1-06": 3, "NA1-BB-2006-2-38": 3, "NA1-BB-2016-1-21": 3, "NA1-BB-2018-1-31": 3, "BI-BB-2015-1-04": 3,
+    "BI-BB-2018-1-14": 6, "EN-BB-2017-1-20": 3, "EN-BB-2017-1-30": 3, "EN-BB-2021-1-15": 3, "EN-BB-2022-1-28": 3
   };
   function soortVan(q) {
     if (q._soort) return q._soort;
     if (q.f) return (q._soort = { type: "facet" });   // vraag uit een digitaal examen (digitaal-facet.js)
     /* de uitwerkbijlage als echte invulvelden (digitaal-vormen.js); wie al in het plaatje begonnen was, gaat daar verder */
-    if (S.vormen && S.vormen[q.id] && !oudAntwoord(q)) return (q._soort = { type: "vorm", vorm: S.vormen[q.id], bijlagen: bijlagen(q) });
+    var eigenVorm = S.vormen && S.vormen[q.id], plaat = eigenVorm && eigenVorm.plaat;   // plaat: teken in dit plaatje uit de vraag of de bron
+    if (eigenVorm && !plaat && !oudAntwoord(q)) return (q._soort = { type: "vorm", vorm: S.vormen[q.id], bijlagen: bijlagen(q) });
     var regels = String(q.tekst || "").split("\n"), opties = [], stam = [];
     regels.forEach(function (r) {
       var m = r.indexOf("|") < 0 && r.trim().match(MK_REGEL);   // tabelregels (**A** | **B**) zijn geen opties
@@ -48,8 +51,8 @@
     }
     /* een uitwerkbijlage om in te schrijven of te tekenen (niet als die alleen "gegeven uit vraag N" is) */
     var bijl = bijlagen(q), eigen = bijl.filter(function (n) { var m = n.match(/_v0*(\d+)[a-z]?u\.\w+$/); return m && +m[1] === parseInt(q.nr, 10); });
-    if (eigen.length) bijl = eigen;   // een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie
-    var eigenBijlage = eigen.length > 0 || (bijl.length > 0 && !/\*Gegeven uit vraag/i.test(q.tekst));
+    if (eigen.length && !plaat) bijl = eigen;   // een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie
+    var eigenBijlage = !!plaat || eigen.length > 0 || (bijl.length > 0 && !/\*Gegeven uit vraag/i.test(q.tekst));
     if (q.vorm === "meerkeuze" && eigenBijlage) return (q._soort = { type: "invul", bijlagen: bijl, schakel: /schakel/i.test(q.tekst), start: "tekst" });
     /* meerkeuze waarbij de antwoorden in plaatjes of een tabel staan: alleen letters kiezen */
     if (q.vorm === "meerkeuze" && cvLetter) {
@@ -114,6 +117,7 @@
   }
   /* afbeeldingen van de uitwerkbijlage: na "*Uitwerkbijlage:*", anders namen die op u eindigen (…_v03u.webp) */
   function bijlagen(q) {
+    if (S.vormen && S.vormen[q.id] && S.vormen[q.id].plaat) return S.vormen[q.id].plaat;
     var t = String(q.tekst || ""), i = t.indexOf("*Uitwerkbijlage:*");
     var na = i >= 0 ? K.imgNames(t.slice(i)) : [];
     return na.length ? na : K.imgNames(t).filter(function (n) { return /u\.\w+$/.test(n); });
@@ -194,6 +198,11 @@
   }
   /* vakken met de uitwerkbijlage als invulvelden (de versie zet bronnen/examentrainer/versie.py erachter) */
   var VORMEN = {
+    "biologie-bb": "vormen/biologie-bb.json?v=005fedc0b2",
+    "engels-bb": "vormen/engels-bb.json?v=20c0623510",
+    "nask1-bb": "vormen/nask1-bb.json?v=c95adaeebd",
+    "nederlands-bb": "vormen/nederlands-bb.json?v=f71bb0a553",
+    "wiskunde-bb": "vormen/wiskunde-bb.json?v=53d06d2d89",
     "biologie-gt": "vormen/biologie-gt.json?v=3c3b01b663",
     "biologie-havo": "vormen/biologie-havo.json?v=8b61e147e4",
     "biologie-kb": "vormen/biologie-kb.json?v=5283849923",
@@ -424,6 +433,7 @@
       var ta = tekenAntw(a), tekst = q.tekst, plekken = s.bijlagen.slice();
       plekken.forEach(function (n, k) { tekst = tekst.split("{img:" + n + "}").join("\u0002" + k + "\u0002"); });
       var html = K.blocksHtml(q.ex, tekst, f).replace(/\u0002(\d+)\u0002/g, function (_, k) { return '<span class="dg-bijlage" data-k="' + k + '"></span>'; });
+      plekken.forEach(function (n, k) { if (html.indexOf('data-k="' + k + '"') < 0) html += '<span class="dg-bijlage" data-k="' + k + '"></span>'; });   // plaatje uit de bron
       if (!plekken.length) { plekken = [null]; html += '<span class="dg-bijlage" data-k="0"></span>'; }
       h += '<div class="et-tekst">' + html + "</div>";
       h += (s.reken ? '<p class="dg-label" id="lbl-veld">Jouw berekening</p>' : '<p class="dg-label" id="lbl-veld">Toelichting <span class="ol-muted et-klein">(alleen als de vraag erom vraagt)</span></p>') +
@@ -735,8 +745,10 @@
     stopLezen();
     if (bezig || !tekst.trim()) return;
     var u = new SpeechSynthesisUtterance(tekst.replace(/\s+/g, " "));
-    u.lang = "nl-NL";
-    var stem = spraak.getVoices().filter(function (v) { return /^nl/i.test(v.lang); })[0];
+    /* Engelse tekst in een Engels examen krijgt een Engelse stem: tel een paar veelvoorkomende woorden */
+    var en = /^engels/.test(S.vak.id) && (tekst.match(/\b(?:the|and|to|of|you|was|for|that|with|are)\b/gi) || []).length > (tekst.match(/\b(?:de|het|een|en|van|dat|wat|welke|je|zijn)\b/gi) || []).length;
+    u.lang = en ? "en-GB" : "nl-NL";
+    var stem = spraak.getVoices().filter(function (v) { return (en ? /^en/i : /^nl/i).test(v.lang); })[0];
     if (stem) u.voice = stem;
     u.rate = 0.95;
     u.onend = u.onerror = function () { knop.setAttribute("aria-pressed", "false"); };
@@ -925,7 +937,8 @@
   ];
   var FORMULEKAART = { "nask1-kb": NASK1 };
   /* knoppen per vak zoals in de openbare digitale examens van 2026 (gezien 23-12-2026); staat een vak hier niet, dan alles */
-  var HULPMIDDELEN = { "nask1-kb": "reken formule meetlat letter stift", "biologie-kb": "reken letter stift" };
+  var HULPMIDDELEN = { "nask1-kb": "reken formule meetlat letter stift", "biologie-kb": "reken letter stift",
+    "nask1-bb": "reken meetlat letter stift", "wiskunde-bb": "reken meetlat letter stift", "biologie-bb": "reken letter stift", "nederlands-bb": "stift", "engels-bb": "stift" };
   function tekenFormulekaart(deel) {
     var kaart = FORMULEKAART[S.vak.id], inh = $("fk-inhoud");
     if (!kaart) { inh.innerHTML = "<p>Voor dit vak is er geen formulekaart.</p>"; return; }

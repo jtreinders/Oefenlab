@@ -11686,5 +11686,26 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 6c872b73fecf348cf2ece9ae771ec4ae3e623d2a, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "examentrainer-vmbo-bb",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: 131 examens voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met basisberoeps-examens NaSk1, wiskunde, biologie, Nederlands en Engels. Alle examens werken ook in Digitaal examen oefenen: je kruist aan, vult tabellen in en tekent in de grafiek of foto.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2161
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/index.html",
+      "examentrainer/data/nask1-bb.json",
+      "examentrainer/digitaal.js"
+    ]
   }
 ]
