@@ -11958,5 +11958,25 @@
       "biologie/afweer/vragen.js",
       "biologie/afweer/inhoud.js"
     ]
+  },
+  {
+    "id": "zenuwstelsel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zenuwstelsel en reflexen",
+    "omschrijving": "Volg een reflex van spier naar ruggenmerg en terug. Knip een zenuw door en voorspel wat er uitvalt. Wijs gebieden in de hersenen aan en schakel van rust naar actie.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/index.html",
+      "biologie/zenuwstelsel/lab.js",
+      "biologie/zenuwstelsel/vragen.js",
+      "biologie/zenuwstelsel/inhoud.js"
+    ]
   }
 ]
