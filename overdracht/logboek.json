@@ -11465,23 +11465,63 @@
     ]
   },
   {
+<<<<<<< HEAD
     "id": "examentrainer-digitale-examens-nask1-kb",
     "publicatiedatum": null,
     "titel": "Digitale examens NaSk1 KB van 2021 tot en met 2026",
     "omschrijving": "In Digitaal examen oefenen staan nu tien echte digitale examens NaSk1 KB. Je sleept, tekent, bekijkt filmpjes en meet, net als bij het examen zelf. De computer kijkt ongeveer de helft van de vragen na.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
+=======
+    "id": "hart-en-bloeddruk",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hart en bloeddruk",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Meet de bloeddruk van een verzonnen persoon en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+>>>>>>> origin/main
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
+<<<<<<< HEAD
       0
+=======
+      2083
+>>>>>>> origin/main
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
+<<<<<<< HEAD
       "examentrainer/digitaal-facet.js",
       "examentrainer/facet/nask1-kb.json"
+=======
+      "biologie/hart-en-bloeddruk/index.html",
+      "biologie/hart-en-bloeddruk/lab.js",
+      "biologie/hart-en-bloeddruk/vragen.js",
+      "biologie/hart-en-bloeddruk/inhoud.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-word",
+    "publicatiedatum": null,
+    "titel": "Download een oefentoets in Word",
+    "omschrijving": "Kies een onderwerp, niveau en leerdoelen en download je oefentoets in Word. Je kiest zelf of de antwoorden met uitleg achteraan staan.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2092
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html",
+      "toetslab/word.js"
+>>>>>>> origin/main
     ]
   }
 ]

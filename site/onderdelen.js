@@ -3008,6 +3008,13 @@ window.ONDERDELEN = [
     bestand: "biologie/afweer/index.html"
   },
   {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Hart en bloeddruk", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Speel een hartslag langzaam af en meet de bloeddruk. Wat vertelt een ecg over je hart?", zoektekst: "Hart, hartcyclus, systole, diastole, boezem, kamer, hartkleppen, halvemaanvormige kleppen, aortaklep, harttonen, bloeddruk, bovendruk, onderdruk, manchet, kPa, mmHg, sinusknoop, AV-knoop, bundel van His, purkinjevezels, ecg, hartfilmpje, P-top, QRS, fibrilleren, aed, pacemaker, hartinfarct, kransslagader, hartminuutvolume, slagvolume, inspanning, foramen ovale, ductus Botalli, foetus, placenta, giraffe.",
+    plaatje: "img/hart-en-bloeddruk.jpg",
+    bestand: "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
