@@ -17,3 +17,8 @@ test('het kernbeeld zit alleen in Atomen en ionen',()=>{
   for(const f of ['scheikunde/stoffenlab','scheikunde/scheidingslab','scheikunde/meetlab','natuurkunde/gaslab','natuurkunde/materialenlab'])
     assert.doesNotMatch(lees(`../../../site/${f}.html`),/KERN_EL/,f);
 });
+test('proton, neutron en elektron hebben dezelfde kleur als bij de ringen (#2038)',()=>{
+  const k=lees('../src/kernbeeld.js').match(/KERN_KLEUR=\{proton:'(.*?)',neutron:'(.*?)',elektron:'(.*?)'\}/).slice(1);
+  const ringen=lees('../src/deel3d.js').match(/function atom3D[\s\S]*?\n\/\*/)[0];
+  for(const x of k) assert.ok(ringen.includes(x),x);
+});
