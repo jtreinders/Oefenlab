@@ -130,7 +130,7 @@ window.LEREN_LABS = [
   { id: 'nieren', titel: 'Nieren', vak: 'biologie', bestand: '../biologie/nieren/index.html', oefen: 'tab',
     banken: [{ bank: 'nieren', ld: ['bouw', 'filter', 'terug', 'henle', 'hormoon', 'rekenen'] }] },
   { id: 'afweer', titel: 'Afweer', vak: 'biologie', bestand: '../biologie/afweer/index.html', oefen: 'tab',
-    banken: [{ bank: 'afweer', ld: ['barriere', 'aangeboren', 'mhc', 'verworven', 'immuun', 'resistent'] }] },
+    banken: [{ bank: 'afweer', ld: ['barriere', 'aangeboren', 'mhc', 'verworven', 'immuun', 'resistent', 'ontspoord'] }] },
   { id: 'hart-en-bloeddruk', titel: 'Hart en bloeddruk', vak: 'biologie', bestand: '../biologie/hart-en-bloeddruk/index.html', oefen: 'tab',
     banken: [{ bank: 'hart-en-bloeddruk', ld: ['cyclus', 'druk', 'ecg', 'meten', 'inspanning', 'geboorte'] }] },
   { id: 'kringlopen', titel: 'Kringlopen en omslagpunten', vak: 'biologie', bestand: '../biologie/kringlopen/index.html', oefen: 'tab',

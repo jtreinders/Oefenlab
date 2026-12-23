@@ -3069,7 +3069,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "afweer",
     titel: "Afweer", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts.",
+    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer.",
     plaatje: "img/afweer.jpg",
     bestand: "biologie/afweer/index.html"
   },

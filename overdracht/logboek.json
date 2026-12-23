@@ -11937,5 +11937,26 @@
       "biologie/haarvaten/vragen.js",
       "biologie/haarvaten/inhoud.js"
     ]
+  },
+  {
+    "id": "afweer-auto-immuun-kanker",
+    "publicatiedatum": null,
+    "titel": "Afweer: auto-immuunziekten en immunotherapie",
+    "omschrijving": "Nieuw in het lab: zie hoe T-cellen leren om eigen cellen met rust te laten, wat er misgaat bij diabetes type 1 en hoe T-cellen worden ingezet tegen kanker.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2174
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/processen.js",
+      "biologie/afweer/vragen.js",
+      "biologie/afweer/inhoud.js"
+    ]
   }
 ]

@@ -142,7 +142,7 @@ export function startLab(L) {
     $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>
       <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Elk onderdeel heeft rondes van ${LEN} vragen. Heb je er ${MEESTER} foutloos, dan beheers je het onderdeel.</p><p>Een kleine afwijking door afronden telt als goed.</p></div></details></div>
       <p class="hand">Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-      <ol class="path">${L.levels.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <ol class="path">${L.levels.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : l.nr || l.id}</span>
         <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
         <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
       <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
@@ -165,7 +165,7 @@ export function startLab(L) {
   }
   function renderVraag() {
     const V = L.levels.find(l => l.id === R.level), n = HULP.indexOf(R.hulp);
-    $('#left').innerHTML = `<div class="qhead"><span>${V.id}. ${V.title} · vraag ${R.i + 1} van ${LEN}</span><span class="tag">${Q.tag}</span><span class="sup">${[0, 1, 2].map(k => `<i class="${k <= 2 - n ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    $('#left').innerHTML = `<div class="qhead"><span>${V.nr || V.id}. ${V.title} · vraag ${R.i + 1} van ${LEN}</span><span class="tag">${Q.tag}</span><span class="sup">${[0, 1, 2].map(k => `<i class="${k <= 2 - n ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
       <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}</div>
       ${Q.vis.slice(0, Q.stap + 1).map(stapHtml).join('')}
       ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? '<span class="small" role="status">Wordt voorgedaan…</span><button type="button" class="btn sec" id="direct">Toon alles direct</button>' : '<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>'}</div>`}<div id="nextwrap"></div>`;
