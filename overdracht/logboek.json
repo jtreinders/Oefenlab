@@ -10649,36 +10649,39 @@
   {
     "id": "stoomcentrale-koelkring",
     "publicatiedatum": null,
-    "titel": "Twee gescheiden waterkringlopen in de stoomcentrale",
-    "omschrijving": "Volg de stoom langs de turbine, zie hoe deze buiten de koelwaterbuis condenseert en bekijk hoe het afzonderlijke koelwater via de koeltoren terugkeert. Er is een extra uitlegstap met een vergrote doorsnede en een echte praktijkfoto.",
+    "titel": "Kijk binnen in de onderdelen van een stoomcentrale",
+    "omschrijving": "Volg de gescheiden stoom- en koelwaterkringlopen. Vergroot de oververhitter, turbine, generator, transformator, koeltoren en koelpomp en bekijk wat er binnenin gebeurt.",
     "vak": "techniek",
     "lab": "techniek/stoomlab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1994
+      1994,
+      2009
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "techniek/stoomlab/index.html",
       "techniek/stoomlab/centraleroutes.js",
-      "techniek/stoomlab/beelden/condensor-bolton.jpg"
+      "techniek/stoomlab/beelden/condensor-bolton.jpg",
+      "techniek/stoomlab/centrale-verdieping.js"
     ]
   },
   {
     "id": "warmtepomp-vierwegklep",
     "publicatiedatum": null,
-    "titel": "Bekijk binnenin een omkeerbare warmtepomp",
-    "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vier aansluitingen van de klep. De binnen- en buitenunit wisselen van functie; de compressor blijft in dezelfde richting werken.",
+    "titel": "Kijk binnen in een omkeerbare warmtepomp en de compressor",
+    "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vierwegklep. Bekijk in de compressor hoe de zuiger en kleppen damp aanzuigen, samendrukken en uitpersen: de damp blijft gas en krijgt een hogere druk en temperatuur.",
     "vak": "techniek",
     "lab": "techniek/warmtepomplab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1995
+      1995,
+      2008
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -10686,7 +10689,576 @@
       "techniek/warmtepomplab/index.html",
       "techniek/warmtepomplab/kern.js",
       "techniek/warmtepomplab/vierwegklep.js",
-      "techniek/warmtepomplab/beelden/vierwegklep-w4kda.jpg"
+      "techniek/warmtepomplab/beelden/vierwegklep-w4kda.jpg",
+      "techniek/warmtepomplab/compressor.js"
+    ]
+  },
+  {
+    "id": "ballast-verbonden-routes",
+    "publicatiedatum": null,
+    "titel": "Zie water de ballasttanks in en uit stromen",
+    "omschrijving": "De twee ballasttanks hebben nu elk hun eigen schematische pomp- en kleproute naar zee. Pijlen tonen vullen, legen of stilstand; ook de richting van de trim en de waterspiegel bij scheefstand zijn gecorrigeerd.",
+    "vak": "techniek",
+    "lab": "techniek/scheepvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1996
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/scheepvaarttechnieklab/ballastbeeld.js",
+      "techniek/scheepvaarttechnieklab/lessen.js"
+    ]
+  },
+  {
+    "id": "spoorweg-pneumatische-remroutes",
+    "publicatiedatum": null,
+    "titel": "Volg de lucht bij remmen en lossen",
+    "omschrijving": "De verdeelkleppen hebben zichtbare aanvoer- en uitlaatpoorten. Je ziet per rijtuig hoe het hulpreservoir de remcilinder voedt of lucht naar buiten ontsnapt en hoe de remreactie door de trein loopt.",
+    "vak": "techniek",
+    "lab": "techniek/spoorwegtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1997
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/spoorwegtechnieklab/luchtrem-routes.js",
+      "techniek/spoorwegtechnieklab/proeven.js"
+    ]
+  },
+  {
+    "id": "reactiesnelheid-oppervlak-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Reactiesnelheid: oppervlak en temperatuur duidelijker",
+    "omschrijving": "Leer waarom fijner poeder sneller reageert bij dezelfde hoeveelheid stof en waarom hogere temperatuur de kans op reactie per botsing vergroot. De animatie is een schematische weergave.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiesnelheid/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1998
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/index.html",
+      "scheikunde/reactiesnelheid/model.js"
+    ]
+  },
+  {
+    "id": "gravitatie-relativiteit-echte-beelden",
+    "publicatiedatum": null,
+    "titel": "Echte beelden bij Gravitatie en Relativiteit",
+    "omschrijving": "Bij Gravitatie zie je nu een foto van het ISS en van komeet 67P vlak na zijn dichtste nadering tot de zon. Bij Relativiteit zie je de opstelling en de meting uit het originele artikel van Michelson en Morley (1887).",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2011
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/index.html",
+      "natuurkunde/gravitatielab/media/iss-2011-nasa.jpg",
+      "natuurkunde/gravitatielab/media/komeet-67p-2015-esa.jpg",
+      "natuurkunde/relativiteit/index.html",
+      "natuurkunde/relativiteit/media/michelson-morley-1887-meting.png"
+    ]
+  },
+  {
+    "id": "verbranding-droge-lucht-en-co",
+    "publicatiedatum": null,
+    "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
+    "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1999
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html"
+    ]
+  },
+  {
+    "id": "nevelvat-positron-geiger-marsden",
+    "publicatiedatum": null,
+    "titel": "Nevelvatfilm, eerste positron en de proef van Geiger en Marsden",
+    "omschrijving": "In Kern- en deeltjesprocessen zie je nu een film van alfasporen in een nevelvat en de foto van het eerste positron uit 1932, met vragen. Bij de atoommodellen in Natuurwetten en modellen zie je hoe de opstelling van Geiger en Marsden eruitzag.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2014
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/index.html",
+      "natuurkunde/kern-deeltjesprocessen/media/nevelvat-alfa.mp4",
+      "natuurkunde/kern-deeltjesprocessen/media/positron-anderson-1932.jpg",
+      "natuurkunde/natuurwetten-modellen/index.html",
+      "natuurkunde/natuurwetten-modellen/media/geiger-marsden-opstelling.jpg"
+    ]
+  },
+  {
+    "id": "examentrainer-scheikunde-frans-vwo",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: zeven vakken erbij",
+    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2013,
+      2025,
+      2027
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/data/index.json",
+      "examentrainer/data/scheikunde-vwo.json",
+      "examentrainer/data/frans-vwo.json",
+      "examentrainer/data/wiskunde-b-vwo.json",
+      "examentrainer/data/natuurkunde-havo.json",
+      "examentrainer/data/scheikunde-havo.json",
+      "examentrainer/data/biologie-havo.json",
+      "examentrainer/data/engels-vwo.json",
+      "examentrainer/data/biologie-kb.json"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Van berg tot zandkorrel",
+    "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2016
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/model.js"
+    ]
+  },
+  {
+    "id": "kaarten-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Kaarten lezen",
+    "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2017
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/index.html",
+      "aardrijkskunde/kaarten-lezen/lab.js",
+      "aardrijkskunde/kaarten-lezen/model.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2018
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js"
+    ]
+  },
+  {
+    "id": "hoogwater",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hoogwater",
+    "omschrijving": "Laat het regenen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en ontdek wat het dorp stroomafwaarts merkt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2019
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/index.html",
+      "aardrijkskunde/hoogwater/lab.js",
+      "aardrijkskunde/hoogwater/model.js"
+    ]
+  },
+  {
+    "id": "wereld-in-cijfers-landen",
+    "publicatiedatum": null,
+    "titel": "Wereld in cijfers: twee landen vergelijken",
+    "omschrijving": "Zet twee landen naast elkaar en vergelijk inwoners, verstedelijking, welvaart, water en CO2-uitstoot.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldcijferslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2020
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldcijferslab/index.html",
+      "aardrijkskunde/wereldcijferslab/landen.js",
+      "aardrijkskunde/wereldcijferslab/landen.json"
+    ]
+  },
+  {
+    "id": "zeestromen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zeestromen",
+    "omschrijving": "Volg de Golfstroom en andere zeestromen op echte temperatuurkaarten. Ontdek waarom de winter in Noorwegen zachter is dan in Noord-Canada en waarom koud, zout water zinkt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/zeestromen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/zeestromen/index.html",
+      "aardrijkskunde/zeestromen/lab.js",
+      "aardrijkskunde/zeestromen/model.js"
+    ]
+  },
+  {
+    "id": "voetafdruk",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Voetafdruk en verborgen water",
+    "omschrijving": "Vergelijk de voetafdruk van landen, schat hoeveel water er in een T-shirt of hamburger zit en stel een maaltijd samen die weinig land en water kost.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2024
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/index.html",
+      "aardrijkskunde/voetafdruk/lab.js",
+      "aardrijkskunde/voetafdruk/model.js"
+    ]
+  },
+  {
+    "id": "energietransitie",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Energietransitie",
+    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt, vergelijk zes bronnen en maak zelf een plan voor de stroom van de toekomst.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2026
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/lab.js",
+      "aardrijkskunde/energietransitie/model.js"
+    ]
+  },
+  {
+    "id": "officiele-gevarensymbolen",
+    "publicatiedatum": null,
+    "titel": "Gevarensymbolen: de officiële pictogrammen",
+    "omschrijving": "In de oefentoetsen, bij Zuren en basen en in de presentatie Stoffen en mengsels zie je nu de officiële gevarensymbolen, scherp op elk scherm. Bij Veilig werken hangt het echte bord van de nooduitgang.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2044
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/_beelden.js",
+      "scheikunde/zuren-basen/index.html",
+      "presentatielab/dias/stoffen-en-mengsels.dias.js",
+      "natuurkunde/veilig-werken/beeld.js",
+      "natuurkunde/veilig-werken/borden.js"
+    ]
+  },
+  {
+    "id": "toetslab-aardrijkskunde-klas2",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
+    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2028
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/kaarten-lezen.vragen.js",
+      "toetslab/banken/hoe-nederland-ontstond.vragen.js",
+      "toetslab/banken/hoogwater.vragen.js",
+      "toetslab/banken/zeestromen.vragen.js",
+      "toetslab/banken/voetafdruk.vragen.js",
+      "toetslab/banken/energietransitie.vragen.js"
+    ]
+  },
+  {
+    "id": "nask-start-oplossen",
+    "publicatiedatum": null,
+    "titel": "Starten met NaSk: suiker oplossen",
+    "omschrijving": "Bekijk wat er met de deeltjes gebeurt als suiker oplost in water. Beslis daarna zelf: is het nog dezelfde stof of een nieuwe stof?",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2031
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/index.html",
+      "natuurkunde/nask-startlab/kern.js",
+      "natuurkunde/nask-startlab/beeld.js"
+    ]
+  },
+  {
+    "id": "deeltjeslab-kernbeeld",
+    "publicatiedatum": null,
+    "titel": "Atomen en ionen: van stof naar kern",
+    "omschrijving": "Zoom in Vrij proberen in van een stof naar één atoom en de kern. Kies een element en vergelijk hoeveel protonen, neutronen en elektronen het heeft.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/deeltjeslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2039,
+      2050
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html",
+      "gedeeld/kernbeeld.js"
+    ]
+  },
+  {
+    "id": "elektromotoren-nask-route",
+    "publicatiedatum": null,
+    "titel": "Elektromotoren: korte route voor NaSk",
+    "omschrijving": "Via Natuurkunde open je nu een korte route over de gelijkstroommotor: vrij proberen, zeven stappen uitleg en drie oefenonderdelen. De zuidpool is groen, net als bij Magnetisme.",
+    "vak": "natuurkunde",
+    "lab": "techniek/elektromotorlab/?route=nask",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/index.html",
+      "techniek/elektromotorlab/app.js",
+      "onderdelen.js",
+      "img/elektromotorlab.jpg",
+      "toetslab/banken/elektromotoren.vragen.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal",
+    "omschrijving": "In de natuurkundelabs met krachten staat nu een lijntje met het aantal newton. Zo kun je aan de lengte van een pijl zien hoe groot de kracht is.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten",
+    "url": "natuurkunde/kracht-en-beweging/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2043
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/gravitatielab/index.html",
+      "natuurkunde/bewegingsanalyselab/figuur.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-techniek",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal bij Techniek",
+    "omschrijving": "Bij onder meer kranen, bruggen, schepen en de fiets zie je nu aan de lengte van een pijl hoe groot de kracht is. Het lijntje in de tekening geeft de schaal.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Krachten in de techniek",
+    "url": "techniek/hijstechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2047
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/beeld.js",
+      "techniek/hijstechnieklab/drawing.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/autotechnieklab/beeld.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-presentatie",
+    "publicatiedatum": null,
+    "titel": "Presentatie Krachten: schaal bij de pijlen",
+    "omschrijving": "In de presentatie over krachten staat nu bij elke figuur met newton een lijntje dat de schaal geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Presentatie Krachten",
+    "url": "presentatielab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      2048
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/krachten.dias.js"
+    ]
+  },
+  {
+    "id": "natuurkunde-telefoon-vraag-vrij",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde op de telefoon: de vraag blijft in beeld",
+    "omschrijving": "Bij Energie en vermogen, Warmte, Drijven en Lenzen valt het beeld niet meer over de vraag. Bij Bruggen en constructies staat de pauzeknop nu naast de tekening.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde op de telefoon",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2052
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/lenzenlab/index.html",
+      "natuurkunde/constructielab/index.html"
+    ]
+  },
+  {
+    "id": "amfolyten-labstijl",
+    "publicatiedatum": null,
+    "titel": "Amfolyten: zie de H⁺ overspringen",
+    "omschrijving": "Kies uit negen amfolyten en zie hoe een H⁺ van het ene naar het andere deeltje gaat. Elke amfolyt heeft nu een uitleg in zeven stappen. Het leerpad heeft acht stappen, met nieuwe casussen over sulfiet in wijn en het aminozuur glycine.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2045
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html",
+      "scheikunde/amfolyten/beeld.js",
+      "scheikunde/amfolyten/uitleg.js"
+    ]
+  },
+  {
+    "id": "krachtpijlen-op-schaal-3d",
+    "publicatiedatum": null,
+    "titel": "Krachtpijlen op schaal in 3D",
+    "omschrijving": "Ook in de 3D-weergave van Hefbomen en katrollen en Krachten tekenen zie je nu aan een lijntje hoeveel newton een pijl voorstelt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten in 3D",
+    "url": "natuurkunde/hefbomen-katrollen.html",
+    "type": "verbeterd",
+    "prs": [
+      2051
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/ruimte-hefbomen.js",
+      "gedeeld/ruimte-krachten.js",
+      "natuurkunde/hefbomen-katrollen.html"
     ]
   }
 ]

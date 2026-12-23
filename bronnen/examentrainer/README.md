@@ -4,7 +4,7 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 
 1. Haal de nieuwste Toetsenbank op (`jtreinders/toetsenbank`, branch `main`).
 2. Export, vanuit de Toetsenbank-map:
-   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt economie-gt aardrijkskunde-gt natuurkunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo --vervang`
+   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt biologie-kb economie-gt aardrijkskunde-gt natuurkunde-havo scheikunde-havo biologie-havo natuurkunde-vwo scheikunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo frans-vwo engels-vwo --vervang`
    (`--vervang` is nodig omdat stap 3 de PNG's vervangt door WebP; het script ruimt dan de oude bestanden op.)
 3. Afbeeldingen naar WebP (besluit JT 30-11-2026):
    `python3 bronnen/examentrainer/webp.py site/examentrainer/data`
@@ -17,7 +17,7 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 5. Testen: `node --test tests/examentrainer/data.test.cjs`, `python3 tests/examentrainer/plaatjes.py` (ca. 2 minuten)
    en `python3 tests/examentrainer/browser.py site/examentrainer/data`.
 
-Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (30-11-2026):
+Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (23-12-2026):
 - `nask1-bb`: alleen losse examenvragen zonder bronvermelding per vraag (#820);
 - `nask2-kb`: NaSk2 bestaat niet meer op KB (besluit JT); de trainer toont bij KB een melding (lijst `VERVALLEN` in `trainer.js`).
 
@@ -36,7 +36,8 @@ Gebruikt `kern.js` en dezelfde data. Paarse balken: besluit JT 03-12-2026 (allee
 Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
 
 - De vraagsoort wordt afgeleid uit de tekst (`soortVan` in `digitaal.js`): meerkeuze (`**A**`-regels + letter in het cv),
-  keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken), rekenvak (vorm berekenen),
+  keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken; moet de leerling ook tekenen
+  of een zin afmaken, dan een tekenvlak of tekstvak), rekenvak (vorm berekenen),
   tekenen/invullen op de uitwerkbijlage en een tekstvak.
 - Tekenen en invullen (`digitaal-teken.js`, fase 2): op de afbeelding van de uitwerkbijlage (tekst na `*Uitwerkbijlage:*`,
   anders afbeeldingen die op `u.webp` eindigen) met selecteren/verplaatsen, punt, lijn, pijl, vrije lijn, tekst, symbolen en gum;

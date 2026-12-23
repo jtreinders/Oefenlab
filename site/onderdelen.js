@@ -94,6 +94,7 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant", groep: "Mens en samenleving" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel", groep: "Aarde en klimaat" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek", groep: "Mens en samenleving" },
+    { id: "duurzaamheid", naam: "Duurzaamheid", icoon: "blad", groep: "Mens en samenleving" },
     { id: "landschappen", naam: "Landschappen", icoon: "plant", groep: "Aarde en klimaat" },
     { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol", groep: "Aarde en klimaat" },
     { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel", groep: "Aarde en klimaat" }
@@ -219,6 +220,16 @@ window.ONDERDELEN = [
     zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
     plaatje: "img/waterbouwlab.jpg",
     bestand: "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Hoogwater",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat het regenen op bos, akkers of stad. Bescherm de stad, maar denk ook aan het dorp.",
+    zoektekst: "Laat een bui vallen op bos, akkers of stad en voorspel de piekafvoer. Kies vasthouden, bergen, ruimte voor de rivier of een hogere dijk en kijk wat er stroomafwaarts gebeurt. Met luchtfoto’s van Reevediep, Spiegelwaal en Zandmotor, de overstroming van de Geul in 2021, uiterwaarden, wadi en zandsuppletie.",
+    plaatje: "img/hoogwater.jpg",
+    bestand: "aardrijkskunde/hoogwater/index.html"
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
@@ -1755,9 +1766,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Starten met NaSk",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Wat is NaSk? Ontdek de vakken, kies materialen en zie wanneer er een nieuwe stof ontstaat.", zoektekst: "Begin hier met NaSk. Ontdek wat natuurkunde, scheikunde en biologie onderzoeken, leer het verschil tussen voorwerp, stof en materiaal en zie het verschil tussen een natuurkundige en een scheikundige verandering: smelten, verdampen, verbranden en roesten. Met de route naar veilig werken, meten, onderzoeken en een oefentoets.",
+    tekst: "Wat is NaSk? Ontdek de vakken, kies materialen en zie wanneer er een nieuwe stof ontstaat.", zoektekst: "Begin hier met NaSk. Ontdek wat natuurkunde, scheikunde en biologie onderzoeken, leer het verschil tussen voorwerp, stof en materiaal en zie het verschil tussen een natuurkundige en een scheikundige verandering: smelten, verdampen, oplossen, verbranden en roesten. Met de route naar veilig werken, meten, onderzoeken en een oefentoets.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
   },
@@ -1845,9 +1856,9 @@ window.ONDERDELEN = [
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen",
     soort: "Lab",
-    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en de koolborstels. Oefen met de draairichting, vermogen en rendement en zoek storingen in een gelijkstroommotor.",
     plaatje: "img/elektromotorlab.jpg",
-    bestand: "techniek/elektromotorlab/"
+    bestand: "techniek/elektromotorlab/?route=nask"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
@@ -2575,7 +2586,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",
-    bestand: "natuurkunde/veilig-werken/index.html?vak=techniek"
+    bestand: "natuurkunde/veilig-werken/index.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2584,7 +2595,7 @@ window.ONDERDELEN = [
     soort: "Simulatie",
     tekst: "Bouw een schakeling met batterijen, lampjes, weerstanden en meters. Zie de stroom lopen.", zoektekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
     plaatje: "img/schakelingenlab.jpg",
-    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2593,7 +2604,7 @@ window.ONDERDELEN = [
     soort: "Oefenen",
     tekst: "Opdrachten bij Schakelingen bouwen: bouw na, ontwerp zelf en meet spanning en stroom.", zoektekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
-    bestand: "natuurkunde/schakelingenlab/practicum.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2602,7 +2613,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
-    bestand: "natuurkunde/materialenlab.html?vak=techniek"
+    bestand: "natuurkunde/materialenlab.html"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2611,7 +2622,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Bouw een brug of balk. Zie welke delen op trek en op druk worden belast.", zoektekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
     plaatje: "img/constructielab.jpg",
-    bestand: "natuurkunde/constructielab/?vak=techniek"
+    bestand: "natuurkunde/constructielab/"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2620,7 +2631,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
-    bestand: "natuurkunde/hefbomen-katrollen.html?vak=techniek"
+    bestand: "natuurkunde/hefbomen-katrollen.html"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
@@ -2764,6 +2775,16 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/topografie/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Kaarten lezen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees hoogtelijnen op echte kaarten, maak een doorsnede en reken met schaal.",
+    zoektekst: "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.",
+    plaatje: "img/kaarten-lezen.jpg",
+    bestand: "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen",
@@ -2784,11 +2805,20 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "weer",
     titel: "Weer en klimaat",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Volg de lucht over een berg. Onderzoek regen, föhn, de waterkringloop en klimaten op de wereld.", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Zeestromen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk hoe warm de zee echt is en ontdek wat zeestromen met het klimaat doen.", zoektekst: "Volg de Golfstroom en andere warme en koude zeestromen op echte temperatuurkaarten van NASA. Vergelijk kustplaatsen op dezelfde breedte, zoals Trondheim en Iqaluit, en onderzoek waarom koud, zout water zinkt.",
+    plaatje: "img/zeestromen.jpg",
+    bestand: "aardrijkskunde/zeestromen/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
@@ -2804,9 +2834,47 @@ window.ONDERDELEN = [
     titel: "Wereld in cijfers",
     schooltype: "beide", bouw: "beide",
     soort: "Hulpmiddel",
-    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Zet twee landen naast elkaar.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk twee landen: inwoners, bevolkingsdichtheid, verstedelijking, geboorte en sterfte, bbp, neerslag, zoet water en CO₂. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Van berg tot zandkorrel",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting.",
+    zoektekst: "Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.",
+    plaatje: "img/van-berg-tot-zandkorrel.jpg",
+    bestand: "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Hoe Nederland ontstond",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif door 11.000 jaar Nederland. Zie hoe ijs, zee, veen en mensen het land maakten.",
+    zoektekst: "Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.",
+    plaatje: "img/hoe-nederland-ontstond.jpg",
+    bestand: "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Voetafdruk en verborgen water",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Vergelijk de voetafdruk van landen en ontdek hoeveel water er in je eten en kleren zit.", zoektekst: "Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren.",
+    plaatje: "img/voetafdruk.jpg",
+    bestand: "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Energietransitie",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk waar onze energie vandaan komt en maak zelf een plan voor de stroom van Nederland.", zoektekst: "Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
+    plaatje: "img/energietransitie.jpg",
+    bestand: "aardrijkskunde/energietransitie/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",

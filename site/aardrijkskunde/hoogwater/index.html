@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoogwater – regen, rivier en maatregelen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/hoogwater/index.html">
+<meta name="description" content="Laat een bui vallen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en kijk wat het dorp stroomafwaarts merkt.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort: foto, grafiek en balken. */
+.stage{height:auto;min-height:0;aspect-ratio:3/2;touch-action:auto;background:#1c1a17}
+.stage img,.stage video{display:block;width:100%;height:100%;object-fit:contain}
+.bron{margin:0;padding:6px 14px;font-size:.85rem;color:var(--ol-soft)}
+.bron a{color:inherit}
+#grafiek{padding:6px 10px 0;border-top:1px solid var(--line)}
+#grafiek svg{display:block;width:100%;height:auto}
+#grafiek text{font-size:13px;fill:#40382a}
+#grafiek .zt{font-weight:700}
+.as{stroke:#7d7465;stroke-width:1.5}.regen{fill:#dbeafe}.grens{stroke:#b3261e;stroke-width:2;stroke-dasharray:3 4}
+.sleutel{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px;font-size:.9rem}.sleutel i{display:inline-block;width:26px;vertical-align:middle;margin-right:6px}
+.maat{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:6px 12px}.maat .vink{align-items:flex-start;padding:7px 0}.maat input{flex:none;margin-top:2px}
+.schuif{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}
+.schuif input{grid-column:1/-1;min-height:44px}.schuif output{font-weight:700;text-align:right}
+.keuze{margin:12px 0;display:grid;gap:5px}.keuze .seg{flex-wrap:wrap}.keuze .seg button{min-height:44px}
+.vink{display:flex;align-items:center;gap:10px;min-height:44px}.vink input{width:22px;height:22px}
+.viewer-card[hidden]{display:none}
+.verder{margin:0;padding:0;list-style:none}.verder a{display:block;padding:10px 0;color:var(--vak)}
+.actions+.fb{margin-top:10px}
+.choices.kolom{display:grid;grid-template-columns:1fr}
+.ask:focus{outline:none}
+.telling th[scope=row]{text-align:left}
+#beeldbronnen{font-size:.92rem;columns:2 300px}
+@media (max-width:420px){.telling th,.telling td{padding-left:3px;padding-right:3px;letter-spacing:0;font-size:.8rem}}
+@media (max-width:880px){.stage{height:auto}body.vraag-actief .stage{height:210px;aspect-ratio:auto}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Hoogwater <small>regen, rivier en maatregelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=hoogwater">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Foto en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Het gebied is verzonnen.</b> Een stroomgebied van 100 km² krijgt zes uur lang gelijkmatige regen. Een deel stroomt snel af: bos 15%, akkers 35%, stad 75%, en op natte bodem 20 procentpunt meer. De rest zakt in de bodem en komt langzaam vrij. Deze percentages zijn gekozen om het verschil te laten zien. In het echt hangen ze af van bodem, helling en seizoen.</p>
+    <p><b>Zo rekent het.</b> Bodem, beken en rivier zijn lineaire reservoirs met stappen van een kwartier. De waterbalans klopt: regen is gelijk aan afvoer plus wat nog is opgeslagen. Verdamping tijdens de bui telt niet mee.</p>
+    <p><b>Overstroming.</b> Bij de stad past 60 m³ per seconde, bij het dorp 65. Wat er niet past, blijft achter bij de stad en loopt later terug. Daardoor beschermt een overstroomde stad het dorp. Extra ruimte (+35%) en een hogere dijk (+60%) laten meer water door naar het dorp. In het echt remt en bergt een brede geul ook iets; dat effect zit niet in dit model. De berging houdt 1,2 miljoen m³ vast.</p>
+    <p><b>Lees er geen echte waterstanden uit af.</b> Het model laat richting en volgorde zien, geen voorspelling voor een bestaande rivier. De genoemde foto's (Valkenburg, Nijmegen, Kampen) horen niet bij de berekening.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <p><b>Meer lezen:</b> <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/maatregelen-om-overstromingen-te-voorkomen/ruimte-voor-de-rivieren">Rijkswaterstaat, Ruimte voor de rivieren</a>.</p>
+    <h3>Foto's en luchtfoto's</h3>
+    <p>De foto's zijn verkleind en de luchtfoto's zijn uitsneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Laat een bui vallen op bos, akkers of stad en voorspel de piekafvoer. Kies vasthouden, bergen, ruimte voor de rivier of een hogere dijk en kijk wat er stroomafwaarts gebeurt. Met luchtfoto’s van Reevediep, Spiegelwaal en Zandmotor, de overstroming van de Geul in 2021, uiterwaarden, wadi en zandsuppletie.</p>
+<p>Aardrijkskunde · Waterbeheer · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe bodem, bos en bebouwing de afvoer van een rivier veranderen.</li><li>Je kunt oorzaken en directe en indirecte gevolgen van een overstroming onderscheiden.</li><li>Je kunt maatregelen indelen in vasthouden, bergen en afvoeren en het effect uitleggen.</li><li>Je kunt uitleggen hoe Nederland de kust en het lage land beschermt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/waterbouwlab/index.html">Sluizen, dijken en polders</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

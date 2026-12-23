@@ -35,7 +35,7 @@ export function stability(p) {
   const shift = p.cargo * 1000 * p.offset / mass;
   const angle = p.heel * rad;
   const gz = gm * Math.sin(angle) - shift * Math.cos(angle);
-  return {draft, kb, km: kb + bm, kg, fsc, gm, shift, gz, moment: mass * G * gz / 1e6};
+  return {draft, kb, km: kb + bm, kg, fsc, gm, shift, gz, moment: mass * G * gz / 1e6, weight: mass * G / 1e6};
 }
 
 export const ballastStart = () => ({fore:.35, aft:.35});

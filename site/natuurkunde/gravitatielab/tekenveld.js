@@ -102,6 +102,9 @@ export function maakTekenveld(stap, opties = {}) {
     el('text', { x: Pv.x + 8, y: Pv.y - 8, class: 'klein' }, decor).textContent = 'ketting';
   }
   el('line', { x1: 20, y1: A.y, x2: W - 20, y2: A.y, stroke: '#e3e8f0', 'stroke-width': 1 }, decor);
+  // krachtenschaal: een vast lijntje van 1 cm met het aantal newton (zoals in Krachten tekenen)
+  el('path', { d: `M500 414v12m0 -6h${U}m0 -6v12`, fill: 'none', stroke: '#16233b', 'stroke-width': 2 }, decor);
+  el('text', { x: 508 + U, y: 425, class: 'klein' }, decor).textContent = `1 cm ≙ ${fmt(stap.schaal)} N`;
   const gz = el('g', {}, alles), gres = el('g', {}, alles), geigen = el('g', {}, alles);
   tekenPijl(gz, A.x, A.y, 270, Lz, 'gegeven', 'F<tspan baseline-shift="sub" font-size="11">z</tspan>', -1);
   // geodriehoek

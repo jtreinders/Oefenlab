@@ -38,9 +38,9 @@
       var m = r.indexOf("|") < 0 && r.trim().match(MK_REGEL);   // tabelregels (**A** | **B**) zijn geen opties
       if (m) opties.push({ l: m[1], t: m[2] }); else stam.push(r);
     });
-    var cvLetter = (String(q.cv || "").trim().match(/^\**\s*([A-H])\b/) || [])[1];
+    var cvLetter = K.goedeLetters(q.cv);   // één letter, of meer als er meer goed zijn
     var letters = opties.map(function (o) { return o.l; }).join("");
-    if (opties.length >= 2 && "ABCDEFGH".indexOf(letters) === 0 && cvLetter && letters.indexOf(cvLetter) >= 0) {
+    if (opties.length >= 2 && "ABCDEFGH".indexOf(letters) === 0 && cvLetter && cvLetter.split("").every(function (l) { return letters.indexOf(l) >= 0; })) {
       return (q._soort = { type: "mk", stam: stam.join("\n"), opties: opties, goed: cvLetter });
     }
     /* een uitwerkbijlage om in te schrijven of te tekenen (niet als die alleen "gegeven uit vraag N" is) */
@@ -50,14 +50,15 @@
     if (q.vorm === "meerkeuze" && eigenBijlage) return (q._soort = { type: "invul", bijlagen: bijl, schakel: /schakel/i.test(q.tekst), start: "tekst" });
     /* meerkeuze waarbij de antwoorden in plaatjes of een tabel staan: alleen letters kiezen */
     if (q.vorm === "meerkeuze" && cvLetter) {
-      var n = Math.max(AANTAL_LETTERS[q.id] || 4, "ABCDEFGH".indexOf(cvLetter) + 1);
+      var n = Math.max(AANTAL_LETTERS[q.id] || 4, Math.max.apply(null, cvLetter.split("").map(function (l) { return "ABCDEFGH".indexOf(l) + 1; })));
       return (q._soort = { type: "mk", stam: q.tekst, alleenLetters: true, goed: cvLetter,
         opties: "ABCDEFGH".slice(0, n).split("").map(function (l) { return { l: l, t: "" }; }) });
     }
     var gaten = [], m;
     GAT.lastIndex = 0;
-    while ((m = GAT.exec(q.tekst))) gaten.push({ opties: m[1].split(" / ").map(function (s) { return s.trim(); }) });
-    if (gaten.length) {
+    while ((m = GAT.exec(q.tekst))) gaten.push({ opties: m[1].split(" / ").map(function (s) { return s.replace(/\*/g, "").trim(); }) });
+    /* moet je ook tekenen of zelf een zin afmaken ("want: ……"), dan is een keuzelijst niet genoeg */
+    if (gaten.length && q.vorm !== "tekenen" && !/…{2,}|\.{5,}/.test(String(q.tekst).split("*Uitwerkbijlage:*").pop())) {
       var goed = goedeKeuzes(gaten, q.cv);
       return (q._soort = { type: "kl", gaten: gaten, goed: goed });
     }
@@ -71,8 +72,16 @@
   /* Goede keuze per gat uit het correctievoorschrift. Eerst per opsommingsregel (één regel per gat),
      anders de enige optie van dat gat die in het cv staat. Lukt het niet voor elk gat: null (zelf nakijken). */
   function goedeKeuzes(gaten, cv) {
+    if (/goed (te )?reken/i.test(String(cv || ""))) return null;   // een ander antwoord mag ook: zelf nakijken
     var tekst = String(cv || "").split(/\n\s*\*?Opmerking/i)[0];
-    var delen = tekst.split(/\n|•|,(?![^()]*\))/).map(norm).filter(function (s) { return s && !/^\d+$/.test(s); });
+    /* staan de goede keuzes vet in het cv, in dezelfde volgorde als de gaten? */
+    var vet = (tekst.match(/\*\*[^*\n]+\*\*/g) || []).map(norm);
+    if (vet.length === gaten.length) {
+      var opVet = gaten.map(function (g, i) { return g.opties.map(norm).indexOf(vet[i]); });
+      if (opVet.every(function (x) { return x >= 0; })) return opVet;
+    }
+    var delen = tekst.split(/\n|•|,(?![^()]*\))/).map(norm).filter(function (s) {
+      return !/^(per|indien) /.test(s) && gaten.some(function (g) { return g.opties.some(function (o) { return s.indexOf(norm(o)) >= 0; }); }); });
     function zoek(gat, hooi) {
       var hits = [];
       gat.opties.forEach(function (o, i) { if (hooi.indexOf(norm(o)) >= 0) hits.push(i); });
@@ -89,6 +98,9 @@
       uit = gaten.map(function (g, i) { return zoek(g, delen[i]); });
       if (uit.every(function (x) { return x >= 0; })) return uit;
     }
+    /* hebben twee gaten dezelfde keuzes, dan zegt de hele tekst niet welke keuze bij welk gat hoort */
+    var sets = gaten.map(function (g) { return g.opties.join("/"); });
+    if (sets.some(function (x, i) { return sets.indexOf(x) !== i; })) return null;
     var heel = norm(tekst);
     uit = gaten.map(function (g) { return zoek(g, heel); });
     return uit.every(function (x) { return x >= 0; }) ? uit : null;
@@ -115,13 +127,28 @@
     return String(a).trim() !== "";
   }
   /* voorstel voor de score bij meerkeuze en keuzelijst; null = zelf nakijken */
+  /* "indien twee antwoorden juist | 1" -> { 2: 1 }; null als dat niet in het cv staat */
+  function puntenBijAantal(cv) {
+    var TEL = { een: 1, "één": 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6 }, uit = null;
+    String(cv || "").split("\n").forEach(function (r) {
+      var m = r.match(/^\W*indien (een|één|twee|drie|vier|vijf|zes) [^|:]*(?:juist|goed)[^|:]*[|:]\s*(\d+)/i);
+      if (m) { uit = uit || {}; uit[TEL[m[1].toLowerCase()]] = +m[2]; }
+    });
+    return uit;
+  }
+  function mkGoed(s, a) { return !!a && s.goed.indexOf(a) >= 0; }
   function autoScore(q) {
     var s = soortVan(q), a = S.st.antw[q.id];
-    if (s.type === "mk") return a === s.goed ? q.p : 0;
+    if (K.altijdPunten(q)) return q.p;
+    if (s.type === "mk") return mkGoed(s, a) ? q.p : 0;
     if (s.type === "kl" && s.goed) {
       var goed = s.goed.filter(function (g, i) { return a && String(a[i]) === String(g); }).length;
-      if (q.p === s.gaten.length) return goed;
-      return goed === s.gaten.length ? q.p : 0;
+      if (goed === s.gaten.length) return q.p;
+      if (!goed && !/consequent/i.test(q.cv)) return 0;
+      var per = puntenBijAantal(q.cv);
+      if (per) return per[goed] || 0;
+      if (/consequent/i.test(q.cv)) return null;   // een fout telt niet dubbel: zelf nakijken met het cv
+      return q.p === s.gaten.length ? goed : q.p === 1 ? 0 : null;
     }
     return null;
   }
@@ -508,8 +535,9 @@
     var vak = $("dg-nakijk");
     if (!S.st.ingeleverd) { vak.hidden = true; vak.innerHTML = ""; return; }
     var s = soortVan(q), auto = autoScore(q), h = "<h3>Correctievoorschrift</h3>";
-    if (s.type === "mk") h += '<p class="dg-auto">' + (S.st.antw[q.id] === s.goed ? "✓ Goed: " : "✗ Het goede antwoord is ") + s.goed +
-      (S.st.antw[q.id] && S.st.antw[q.id] !== s.goed ? ". Jij koos " + esc(S.st.antw[q.id]) + "." : S.st.antw[q.id] ? "." : ". Je hebt niets gekozen.") + "</p>";
+    if (K.altijdPunten(q)) h += '<p class="dg-auto">Bij deze vraag krijgt iedereen ' + (q.p === 1 ? "het punt" : "alle " + q.p + " punten") + ", ook zonder antwoord. Dat staat in het correctievoorschrift.</p>";
+    else if (s.type === "mk") h += '<p class="dg-auto">' + (mkGoed(s, S.st.antw[q.id]) ? "✓ Goed: " : s.goed.length > 1 ? "✗ Goed zijn " : "✗ Het goede antwoord is ") + s.goed.split("").join(" en ") +
+      (S.st.antw[q.id] && (s.goed.length > 1 || !mkGoed(s, S.st.antw[q.id])) ? ". Jij koos " + esc(S.st.antw[q.id]) + "." : S.st.antw[q.id] ? "." : ". Je hebt niets gekozen.") + "</p>";
     var rb = auto == null ? rubric(q) : null;
     h += '<div class="et-tekst">' + K.blocksHtml(q.ex, rb ? rb.rest : q.cv, S.bank.formules) + "</div>";
     if (rb) {

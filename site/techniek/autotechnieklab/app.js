@@ -495,7 +495,7 @@ function practiceScene() {
   const params = ov ? ov.params : Object.fromEntries(m.inputs.map(f => [f.id, f.value]));
   const r = m.model(params, ov ? ov.t : m.oefenen.tijd);
   $('#beeldtitel').textContent = lesson().visual;
-  picture.innerHTML = draw(id, r.frame, { ...r.spatial, index: r.frames.indexOf(r.frame), punten: Boolean(ov?.labelsUit), zonderStatus: Boolean(ov?.dek.has('Slip zonder ABS')) });
+  picture.innerHTML = draw(id, r.frame, { ...r.spatial, oefenen: true, index: r.frames.indexOf(r.frame), punten: Boolean(ov?.labelsUit), zonderStatus: Boolean(ov?.dek.has('Slip zonder ABS')) });
   oefen.decoreer(picture);
   if (!ov?.labelsUit) picture.setAttribute('role', 'img');
   $('#caption').textContent = ov?.dek.size ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : describe(id, r.frame);
