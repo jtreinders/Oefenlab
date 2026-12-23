@@ -4,6 +4,61 @@ import {bolt,shaft} from '../machines/beeld.js';
 import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
 
 const rad = Math.PI/180;
+const bezier=(a,b,c,d,n=14)=>Array.from({length:n+1},(_,i)=>{const u=i/n,w=1-u;return [0,1].map(k=>w**3*a[k]+3*w*w*u*b[k]+3*w*u*u*c[k]+u**3*d[k]);});
+const vloeiend=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);};
+// Omtrek van de vleugel met neusklep, welfklep en spoiler in beeldpunten, uit dezelfde maten als de tekening.
+export function vleugelomtrek(p) {
+  const pro=profiles[p.profile ?? 'Gewelfd'], h=pro.thickness*2.7, k=pro.camber*2;
+  const flap=p.flap??0, slat=p.slat??0, spoiler=p.spoiler??0;
+  const draai=(punten,graden,x,y)=>{const a=graden*rad;return punten.map(([u,v])=>[x+(u-x)*Math.cos(a)-(v-y)*Math.sin(a),y+(u-x)*Math.sin(a)+(v-y)*Math.cos(a)]);};
+  const kwadraat=(a,c,b)=>bezier(a,[a[0]+(c[0]-a[0])*2/3,a[1]+(c[1]-a[1])*2/3],[b[0]+(c[0]-b[0])*2/3,b[1]+(c[1]-b[1])*2/3],b);
+  const delen=[[...bezier([0,0],[3,-h*.56],[37,-h-k],[139,-h*.64-k]),...kwadraat([139,-h*.64-k],[232,-h*.38-k],[324,0]),
+    ...kwadraat([324,0],[216,h*.28],[142,h*.4-k*.33]),...bezier([142,h*.4-k*.33],[65,h*.59],[12,h*.43],[0,0])]];
+  if(slat)delen.push([[7,-17],[-10,-18],[-24,0],[-16,8],[3,11]].map(([x,y])=>[x-slat*.46,y-slat*.22]));
+  if(flap)delen.push(draai([[285,-8],[317,-6],[327,1],[286,13]],flap,280,3).map(([x,y])=>[x+flap*.48,y+flap*.2]));
+  if(spoiler)delen.push(draai([[219,-19],[265,-12],[266,-7],[219,-13]],-spoiler,219,-14));
+  return delen.map(d=>draai(d,p.alpha*.72,170,0).map(([x,y])=>[x+137,y+182]));
+}
+// Stroomlijnen: de luchtstroom splitst bij de neus en sluit achter de vleugel. Lijnen dicht bij de vleugel volgen de vorm, lijnen verder weg steeds minder.
+export function stroomlijnen(p,r) {
+  const delen=vleugelomtrek(p), alle=delen.flat();
+  const neus=alle.reduce((a,b)=>b[0]<a[0]?b:a), staart=alle.reduce((a,b)=>b[0]>a[0]?b:a);
+  const rand=(x,kant)=>{
+    let y=null;
+    for(const d of delen)d.forEach((a,i)=>{
+      const b=d[(i+1)%d.length];
+      if((a[0]-x)*(b[0]-x)>0||a[0]===b[0])return;
+      const v=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
+      if(y===null||kant*(v-y)>0)y=v;
+    });
+    return y;
+  };
+  const buig=18*r.cl;
+  const midden=x=>x<neus[0]?neus[1]+buig*.35*(1-vloeiend(x,20,neus[0])):staart[1]+buig*vloeiend(x,staart[0],staart[0]+190);
+  const xs=Array.from({length:65},(_,i)=>i*10);
+  // Eerst de wand zelf, daarna glad gemaakt zonder ooit in de vleugel te komen.
+  const wand=kant=>{
+    const ruw=xs.map(x=>x<=neus[0]||x>=staart[0]?midden(x):rand(x,kant)??midden(x));
+    let glad=ruw;
+    for(let n=0;n<6;n++)glad=glad.map((y,i)=>{const g=(glad[Math.max(0,i-1)]+2*y+glad[Math.min(xs.length-1,i+1)])/4;return kant<0?Math.min(g,ruw[i]):Math.max(g,ruw[i]);});
+    return glad;
+  };
+  const los=x=>r.separation*34*vloeiend(x,neus[0]+90,neus[0]+240)*(1-.4*vloeiend(x,staart[0]+40,640));
+  return [-1,1].flatMap(kant=>{
+    const w=wand(kant), ver=neus[1]+buig*.35;
+    return [9,29,51,75,101].map((afstand,rij)=>{
+      const volg=Math.exp(-afstand/95);
+      // Boven een vleugel met lift stroomt de lucht sneller: de lijnen liggen daar dichter op elkaar.
+      return {kant,punten:xs.map((x,i)=>{
+        const bij=vloeiend(x,neus[0]-60,neus[0]+60)*(1-vloeiend(x,staart[0]-120,staart[0]+80));
+        const dicht=1-Math.max(-.3,Math.min(.42,-kant*r.cl*.24))*bij*volg;
+        const y=ver+(w[i]-ver)*volg+kant*afstand*dicht+(kant<0?-los(x)*volg:0);
+        const vrij=w[i]+kant*(4+6*rij)+(kant<0?-los(x):0);
+        return [x,kant<0?Math.min(y,vrij):Math.max(y,vrij)];
+      })};
+    });
+  });
+}
 function wing(p,r,t,highLift=false) {
   const pro = profiles[p.profile ?? 'Gewelfd'];
   const height = pro.thickness*2.7;
@@ -11,20 +66,14 @@ function wing(p,r,t,highLift=false) {
   const flap=p.flap??0, slat=p.slat??0, spoiler=p.spoiler??0;
   const x = 137, y=182;
   const shape=`M0 0C3 ${-height*.56} 37 ${-height-camber} 139 ${-height*.64-camber}Q232 ${-height*.38-camber} 324 0Q216 ${height*.28} 142 ${height*.4-camber*.33}C65 ${height*.59} 12 ${height*.43} 0 0Z`;
-  const bend=18*r.cl;
-  const flow = repeat(10,i=>{
-    const yy=65+i*24;
-    const sign=i<5?-1:1;
-    const distance=Math.abs(i-4.5);
-    const open = i<5 ? 13+r.separation*30 : 11;
-    const offset=sign*(open+4/distance);
-    return stream(`M0 ${yy}Q68 ${yy} 136 ${yy+offset}C243 ${yy+offset-sign*-9} 407 ${yy+offset-p.alpha*.9} 485 ${yy+bend}S581 ${yy+bend*1.35} 640 ${yy+bend*1.4}`,t*(p.speed/45), i<5?'#327ba7':'#6f8d80');
-  });
+  const stroomt=p.speed>0;
+  const flow=stroomt?stroomlijnen(p,r).map(({kant,punten})=>stream('M'+punten.map(([px,py])=>`${px} ${py.toFixed(1)}`).join('L'),
+    t*(p.speed/45)*(1-kant*Math.max(-.3,Math.min(.4,r.cl*.2))),kant<0?'#327ba7':'#6f8d80')).join(''):'';
   const schaal=krachtenschaal([r.lift],84);
   const upper = r.cl>=0 ? '#3dabe0' : '#f0915f', lower = r.cl>=0 ? '#f0915f' : '#3dabe0';
   return frame()+`<g transform="rotate(${p.alpha*.72} 307 181)">
-    <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${Math.min(.9, Math.abs(r.cl)*.48)}"
-      transform="${r.cl<0?'translate(0 340) scale(1 -1)':''}"/></g>${p.speed>0?flow:''}
+    <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${stroomt?Math.min(.9, Math.abs(r.cl)*.48):0}"
+      transform="${r.cl<0?'translate(0 340) scale(1 -1)':''}"/></g>${flow}
     <g transform="translate(${x} ${y}) rotate(${p.alpha*.72} 170 0)">
     <path d="${shape}" fill="url(#white-metal)" stroke="#223b55" stroke-width="2.6"/>
     <path d="M37 -15Q104 ${-height*.61-camber} 259 -8L299 -3 256 4Q109 ${height*.36} 38 8Z" fill="none" stroke="#688196" stroke-width="1.25"/>
@@ -40,9 +89,9 @@ function wing(p,r,t,highLift=false) {
       return group(`rotate(${t*33+i*31} ${x} ${y})`,stream(`M${x-13} ${y-2}a13 10 0 1 0 14-8q-8 0-7 6`,t,'#713e71'));
     }):'')+
     (p.speed>0?schaal.pijl(308,172,r.lift>=0?-Math.PI/2:Math.PI/2,r.lift,'#11647d')+schaal.lijntje(572,50):'')+
-    label(30,35,'Stroomrichting →')+label(608,318,r.separation>.03?'Stroming laat los':'Zog buigt af','end')+
+    label(30,35,'Stroomrichting →')+label(608,318,!stroomt?'Geen luchtstroom: geen lift':r.separation>.03?'Stroming laat los':Math.abs(r.cl)<.05?'Zog loopt recht door':r.cl<0?'Zog buigt omhoog':'Zog buigt af','end')+(!stroomt?'':
     `<path d="M28 310h18" stroke="${upper}" stroke-width="5"/><path d="M28 331h18" stroke="${lower}" stroke-width="5"/>`+
-    label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk');
+    label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk'));
 }
 
 function planeSide(cut=false) {

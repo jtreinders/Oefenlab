@@ -220,40 +220,58 @@ function esp(s, view) {
     label(345, 271, '– – Gewenst spoor', blue);
 }
 
+// Stuurhoek van een wiel bij een verschoven tandheugel: de spoorstang houdt zijn lengte.
+export function wielhoek(shift, kant) {
+  const cx = kant * 218.5, inner = kant * 130 + shift, rust = Math.hypot(218.5 - 130, 4);
+  const afstand = h => {
+    const [ax, ay] = [0, -36], x = cx + ax * Math.cos(h) - ay * Math.sin(h), y = 40 + ax * Math.sin(h) + ay * Math.cos(h);
+    return { x, y, fout: Math.hypot(x - inner, y) - rust };
+  };
+  let laag = -0.9, hoog = 0.9;
+  const teken = Math.sign(afstand(hoog).fout);
+  for (let i = 0; i < 40; i++) { const m = (laag + hoog) / 2; if (Math.sign(afstand(m).fout) === teken) hoog = m; else laag = m; }
+  return { hoek: (laag + hoog) / 2, ...afstand((laag + hoog) / 2) };
+}
 function steering(s) {
-  const shift = s.position * 39;
+  // Bovenaanzicht, voorkant van de auto boven. Het rondsel rolt aan de onderkant af op de tandheugel.
+  const shift = s.position * 18, R = 17;
+  const draai = shift / R * 180 / Math.PI;
   const x = 290 + shift;
   const press = s.help > 0 && s.type === 'hydraulisch';
   const power = s.help > 0 && s.type === 'elektrisch';
   const fluid = press ? blue : steel;
   const schaal = krachtenschaal(s.help, 70);
-  return rotate(s.position * 110, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
+  const wiel = kant => {
+    const w = wielhoek(shift, kant), cx = 280.5 + kant * 218.5, graden = w.hoek * 180 / Math.PI;
+    const top = [280.5 + w.x, 162 + w.y];
+    return line(280.5 + kant * 130 + shift, 162, ...top, '#505d63', 5) +
+      rotate(graden, cx, 202, line(cx, 202, cx, 166, slate, 8) + box(cx - 14, 167, 28, 70, material('rubber'))) +
+      fastener(...top) + bellows(280.5 + kant * 118 + shift * .6, 162, 280.5 + kant * 134 + shift, 162);
+  };
+  return rotate(draai, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
     line(94, 68, 156, 68, ink, 7) + line(125, 68, 125, 102, ink, 7) + circle(125, 68, 10, steel)) +
-    poly('M156 86 L204 134', 'none', material('metal'), 8) + circle(179, 110, 6, material('cast')) +
-    box(189 + shift, 151, 194, 19, material('metal')) +
-    Array.from({ length: 18 }, (_, i) => box(193 + shift + i * 10, 147, 6, 6, material('silver'), 1)).join('') +
-    rotate(s.position * 90, 202, 132, circle(202, 132, 15, material('cast')) + Array.from({ length: 12 }, (_, i) => rotate(i * 30, 202, 132, box(200, 115, 4, 5, material('silver'), 1))).join('') + line(193, 128, 211, 136, ink, 4)) +
-    line(69,195,191+shift,162,'#505d63',5) + line(491,195,380+shift,162,'#505d63',5) +
-    bellows(166+shift,169,193+shift,162) + bellows(380+shift,162,405+shift,169) + fastener(71,195) + fastener(489,195) +
-    rotate(s.position * -19, 62, 202, box(48, 167, 28, 70, material('rubber'))) +
-    rotate(s.position * -19, 499, 202, box(485, 167, 28, 70, material('rubber'))) +
+    poly('M148 95 L194 176', 'none', material('metal'), 8) + circle(170, 134, 6, material('cast')) +
+    box(152 + shift, 152, 257, 17, material('metal')) +
+    Array.from({ length: 25 }, (_, i) => box(156 + shift + i * 10, 168, 5, 5, material('silver'), 1)).join('') +
+    wiel(-1) + wiel(1) +
+    rotate(draai, 202, 190, circle(202, 190, 14, material('cast')) + Array.from({ length: 11 }, (_, i) => rotate(i * 360 / 11, 202, 190, box(200, 172, 4, 6, material('silver'), 1))).join('') + line(193, 186, 211, 194, ink, 4)) +
     (s.type === 'hydraulisch' ?
       box(224, 183, 142, 41, material('cast')) + box(s.position >= 0 ? 225 : x, 184, s.position >= 0 ? x - 225 : 365 - x, 39, fluid) +
-      box(x - 4, 183, 8, 41, steel) + line(191 + shift, 201, 398 + shift, 201, ink, 6) +
-      poly('M249 225 V251 H397 V225 M343 225 V238 H432 V225', 'none', fluid, 4) +
-      box(378, 200, 72, 26, cream) + label(414, 219, 'Klep', ink, 'middle') +
-      poly('M432 225 V253 H458 M480 252 H500 V230', 'none', fluid, 3) +
+      box(x - 4, 183, 8, 41, steel) + line(x, 201, 394 + shift, 201, ink, 6) + line(394 + shift, 203, 394 + shift, 166, ink, 6) +
+      poly('M249 225 V255 H397 V238 M343 225 V246 H384 V238', 'none', fluid, 4) +
+      box(378, 212, 72, 26, cream) + label(414, 231, 'Klep', ink, 'middle') +
+      poly('M450 226 H470 V240', 'none', fluid, 3) +
       circle(470, 251, 11, slate) + poly('M464 256 L470 245 L476 256 Z', blue) +
       label(511, 276, 'Pomp', blue, 'end', 16) + label(250, 278, 'Hydraulische cilinder', ink, 'middle') :
-      s.type === 'elektrisch' ? box(257, 192, 106, 43, power ? cream : slate) +
+      s.type === 'elektrisch' ? box(257, 194, 106, 43, power ? cream : slate) +
         label(310, 219, 'Hulpmotor', ink, 'middle') +
-        rotate(s.position * 155, 296, 181, circle(296, 181, 13, steel) + line(288, 185, 304, 177, ink, 3)) +
-        box(172, 92, 48, 21, cream) + poly('M220 104 H409 V188 H364', 'none', power ? blue : steel, 3) +
-        label(232, 93, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
-        label(286, 220, 'Handkracht via stuurkolom', ink, 'middle')) +
+        rotate(shift / 13 * 180 / Math.PI, 296, 181, circle(296, 181, 13, steel) + line(288, 185, 304, 177, ink, 3)) +
+        box(139, 112, 48, 21, cream) + poly('M187 122 H369 M424 149 V214 H364', 'none', power ? blue : steel, 3) +
+        label(196, 114, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
+        label(300, 240, 'Handkracht via stuurkolom', ink, 'middle')) +
     (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * schaal.lengte(s.help), 0, orange) + schaal.lijntje(430, 24) : '') +
     callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157) +
-    punt('Rondsel', 202, 132) + punt('Spoorstang', 130 + shift / 2, 179) + punt('Wiel', 62, 230);
+    punt('Rondsel', 202, 190) + punt('Spoorstang', 114 + shift, 164) + punt('Wiel', 62, 230);
 }
 
 function suspension(s) {
