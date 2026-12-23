@@ -11602,5 +11602,28 @@
       "biologie/hormonen/beeld.js",
       "biologie/processen.js"
     ]
+  },
+  {
+    "id": "poldersoorten",
+    "publicatiedatum": null,
+    "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
+    "omschrijving": "Nieuw onderdeel: kies een veenpolder, droogmakerij of zeekleipolder en laat de tijd lopen. Je ziet het land zakken en molens en gemalen verschijnen. Met twaalf oefenvragen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2115
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/model.js",
+      "aardrijkskunde/waterbouwlab/beeld.js",
+      "aardrijkskunde/waterbouwlab/inhoud.js",
+      "aardrijkskunde/waterbouwlab/vragen.js",
+      "aardrijkskunde/waterbouwlab/index.html"
+    ]
   }
 ]
