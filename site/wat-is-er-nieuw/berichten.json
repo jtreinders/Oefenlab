@@ -1,5 +1,15 @@
 [
   {
+    "id": "examentrainer-scheikunde-frans-vwo",
+    "publicatiedatum": "2026-12-23",
+    "vak": "examentrainer",
+    "type": "nieuw",
+    "titel": "Examentrainer: zeven vakken erbij",
+    "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
     "id": "simmier-bij-biologie",
     "publicatiedatum": "2026-12-20",
     "vak": "biologie",

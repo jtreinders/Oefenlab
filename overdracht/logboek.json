@@ -10822,7 +10822,7 @@
   },
   {
     "id": "examentrainer-scheikunde-frans-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Examentrainer: zeven vakken erbij",
     "omschrijving": "Oefen nu ook met examens natuurkunde, scheikunde en biologie voor havo, scheikunde, Frans en Engels voor vwo, en biologie voor KB. Bij wiskunde B vwo zijn de examens van 2026 toegevoegd. De Facet-versie kijkt keuzevragen beter na.",
     "vak": "examentrainer",
@@ -10835,19 +10835,9 @@
       2025,
       2027
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/data/index.json",
-      "examentrainer/data/scheikunde-vwo.json",
-      "examentrainer/data/frans-vwo.json",
-      "examentrainer/data/wiskunde-b-vwo.json",
-      "examentrainer/data/natuurkunde-havo.json",
-      "examentrainer/data/scheikunde-havo.json",
-      "examentrainer/data/biologie-havo.json",
-      "examentrainer/data/engels-vwo.json",
-      "examentrainer/data/biologie-kb.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "van-berg-tot-zandkorrel",
