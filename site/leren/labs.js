@@ -143,6 +143,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'bloedgroepen', ld: ['antigeen', 'test', 'transfusie', 'erfelijk', 'resus', 'transplantatie'] }] },
   { id: 'haarvaten', titel: 'Haarvaten, lymfe en stolling', vak: 'biologie', bestand: '../biologie/haarvaten/index.html', oefen: 'tab',
     banken: [{ bank: 'haarvaten', ld: ['vaten', 'stolling', 'storing', 'vocht', 'lymfe', 'ziekte'] }] },
+  { id: 'zenuwstelsel', titel: 'Zenuwstelsel en reflexen', vak: 'biologie', bestand: '../biologie/zenuwstelsel/index.html', oefen: 'tab',
+    banken: [{ bank: 'zenuwstelsel', ld: ['bouw', 'hersenen', 'banen', 'reflex', 'meten', 'autonoom'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
