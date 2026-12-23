@@ -11260,5 +11260,25 @@
       "gedeeld/ruimte-krachten.js",
       "natuurkunde/hefbomen-katrollen.html"
     ]
+  },
+  {
+    "bewijsbestanden": [
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/taal-herkennen/index.html"
+    ],
+    "id": "taal-herkennen-feitelijke-bewering",
+    "lab": null,
+    "omschrijving": "In Taal herkennen kies je nu tussen feitelijke bewering en mening. Een feitelijke bewering kun je controleren en kan waar of onwaar zijn; alleen als ze klopt, is het een feit.",
+    "onderdeel": "Taal herkennen",
+    "prs": [
+      2002
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Feitelijke bewering is niet altijd een feit",
+    "type": "verbeterd",
+    "url": "nederlands/taal-herkennen/index.html",
+    "vak": "nederlands"
   }
 ]
