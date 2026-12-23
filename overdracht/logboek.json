@@ -11633,5 +11633,26 @@
       "aardrijkskunde/waar-zet-je-het/kaart.js",
       "aardrijkskunde/waar-zet-je-het/stijl.css"
     ]
+  },
+  {
+    "id": "energietransitie-jouw-eeuw",
+    "publicatiedatum": null,
+    "titel": "Energietransitie: Jouw eeuw in de koolstofkringloop",
+    "omschrijving": "Vul je geboortejaar in en loop door je leven. Je ziet hoeveel CO₂ er in de lucht zat bij je geboorte, hoeveel het nu is en hoeveel het wordt als je tachtig bent.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2108
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/index.html",
+      "aardrijkskunde/energietransitie/spelen.js",
+      "aardrijkskunde/energietransitie/eeuw.js"
+    ]
   }
 ]
