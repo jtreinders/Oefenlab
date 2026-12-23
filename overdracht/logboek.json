@@ -11355,5 +11355,25 @@
       "techniek/fietstechnieklab/proeven.js",
       "techniek/fietstechnieklab/foto/bronnen.csv"
     ]
+  },
+  {
+    "id": "warmtepomp-doorsneden",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp en koelkast: kijk in de onderdelen",
+    "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2073
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "techniek/warmtepomplab/componenten.js"
+    ]
   }
 ]
