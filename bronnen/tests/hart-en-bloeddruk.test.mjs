@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/hart-en-bloeddruk/model.js';
 import { LEVELS } from '../../site/biologie/hart-en-bloeddruk/vragen.js';
 import { controleerLab } from './biologie-lab.mjs';
+import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
+import { HART } from '../../site/biologie/hart-en-bloeddruk/processen.js';
 
 test('kleppen volgen het drukverschil', () => {
   for (const h of ['links', 'rechts']) for (let t = 0; t < M.DUUR; t += .005) {
@@ -30,3 +32,10 @@ test('zwaartekracht en vaten', () => {
   for (let s = 0; s < 1; s += .01) assert.ok(M.langs(s).hoog >= M.langs(s).laag - 1e-9); assert.equal(M.hoor(22, M.PERSONEN.A), 'dicht'); assert.equal(M.hoor(13, M.PERSONEN.A), 'kloppen');
 });
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
+test('processen: oplopende stappen en niets verspringt', () => {
+  for (const [id, p] of Object.entries(HART)) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i}`));
+  assert.deepEqual(beweging(HART), []);
+});
+test('elk beeld is over de hele looptijd te tekenen', async () => {
+  nepBrowser(); const { SCENES } = await import('../../site/biologie/hart-en-bloeddruk/beeld.js'), I = await import('../../site/biologie/hart-en-bloeddruk/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: HART }) > 60);
+});

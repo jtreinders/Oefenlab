@@ -100,7 +100,7 @@ export function inspanning(x, getraind = false) {
 export const RHO = 1050;                      // dichtheid van bloed in kg/m³
 /** Druk in kPa in het hoofd: h meter boven het hart, g = aantal keer de gewone zwaartekracht. */
 export const hoofd = (hart, h, g = 1) => hart - RHO * 9.81 * g * h / 1000;
-export const HOUDING = { staan: { n: 'mens, staand', hart: 12.5, h: .35 }, liggen: { n: 'mens, liggend', hart: 12.5, h: 0 }, giraf: { n: 'giraffe, staand', hart: 27, h: 1.5 }, drinkt: { n: 'giraffe, drinkt', hart: 20, h: -2 } };
+export const HOUDING = { staan: { n: 'mens, staand', hart: 12.5, h: .35 }, liggen: { n: 'mens, liggend', hart: 12.5, h: 0 }, giraf: { n: 'giraffe, staand', hart: 27, h: 1.5 }, drinkt: { n: 'giraffe, drinkt', hart: 20, h: -1 } };
 
 /* ---------- voor en na de geboorte: zuurstofverzadiging per plek (0 tot 1) ---------- */
 export const GEBOORTE = {

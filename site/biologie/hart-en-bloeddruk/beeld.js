@@ -2,6 +2,9 @@
 import '../bloedsomloop/bloedsomloop-hart-data.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
+import { PROCES, proces } from '../processen.js';
+import { HART } from './processen.js';
+Object.assign(PROCES, HART);
 
 /* ---------- hartdoorsnede: beeld dat samentrekt, met kleppen erover ---------- */
 const D = window.HART_DATA, ROOD = '#c93a2e', BLAUW = '#2f6fd0', AMBER = '#ffc21a';
@@ -188,19 +191,35 @@ function geboorte(g, S) {
 }
 const letter = (g, l, x, y) => { g.bol(x, y, 13, '#fff', g.K.ink, 2); g.tekst(l, x, y + 6, { uitlijn: 'center', grootte: 16 }); };
 
-/* ---------- zwaartekracht ---------- */
+/* ---------- zwaartekracht: mens en giraffe met hart, slagader en hersenen op de goede plek ---------- */
+const plaatje = f => { const i = new Image(); i.src = 'foto/' + f; return i; }, MENS = plaatje('mens.svg'), GIRAF = plaatje('giraf.svg'), DRINKT = plaatje('drinken.webp');
+/** Plek van hart, hersenen en slagader in elk plaatje (deel van breedte en hoogte). */
+const LIJF = {
+  mens: { b: MENS, v: 512 / 1536, hart: [.53, .283], hoofd: [.5, .067], weg: [[.53, .283], [.5, .22], [.5, .15], [.5, .067]] },
+  giraf: { b: GIRAF, v: 1326 / 1536, hart: [.60, .53], hoofd: [.885, .085], weg: [[.6, .53], [.625, .44], [.7, .34], [.785, .2], [.84, .105], [.885, .085]] },
+  drinkt: { b: DRINKT, v: 1024 / 972, hart: [.575, .425], hoofd: [.325, .605], weg: [[.575, .425], [.53, .37], [.46, .43], [.4, .5], [.325, .605]] }
+};
 function hoogte(g, S) {
-  const q = S.hart !== undefined ? S : M.HOUDING[S.wie || 'staan'], n = S.g ?? 1, h = q.h, p = M.hoofd(q.hart, h, n), K = g.K, t = S.stil ? 0 : g.t;
+  const wie = S.hart !== undefined ? 'staan' : S.wie || 'staan', q = S.hart !== undefined ? S : M.HOUDING[wie], n = S.g ?? 1, h = q.h, p = M.hoofd(q.hart, h, n), K = g.K, c = g.ctx, t = S.stil ? 0 : g.t, lig = h === 0, L = LIJF[wie === 'giraf' || wie === 'drinkt' ? wie : 'mens'];
   g.kader(460, 392, () => {
-    const klein = Math.abs(h) <= .6, sch = klein ? 420 : 88, yh = h >= 0 ? 300 : 90, yk = yh - h * sch, lig = h === 0, xk = lig ? 330 : 196;
-    for (const i of klein ? [0, .2, .4, .6] : [-2, -1, 0, 1, 2]) { const y = yh - i * sch; if (y > 20 && y < 372) { g.lijn([[36, y], [48, y]], K.ink, 1.5); g.tekst(`${fmt(i)} m`, 32, y + 4, { uitlijn: 'right', grootte: 12, vet: false }); } } g.lijn([[42, 24], [42, 370]], K.ink, 1.5); g.tekst('hoogte boven het hart', 6, 16, { grootte: 12.5 });
-    hart(g, 196 - 26, yh - 38, 52, { boezem: 0, kamer: S.stil ? 0 : Math.max(0, Math.sin(t * 7)), hart: 1, slagader: 0 });
-    const pad = [lig ? [222, yh] : [196, yh + (h > 0 ? -30 : 42)], [xk, yk]]; g.lijn(pad, K.ink, 24); for (let i = 0; i < 24; i++) { const a = i / 24, b = (i + 1) / 24, z = u => [pad[0][0] + (pad[1][0] - pad[0][0]) * u, pad[0][1] + (pad[1][1] - pad[0][1]) * u], w = M.hoofd(q.hart, h * a, n); g.lijn([z(a), z(b)], `rgb(${201 + Math.round(Math.max(0, 27 - Math.max(0, w)) * 1.6)},${Math.round(58 + Math.max(0, 27 - Math.max(0, w)) * 5.4)},${Math.round(46 + Math.max(0, 27 - Math.max(0, w)) * 5.4)})`, 20); }
-    if (!S.stil && p > 0) for (let i = 0; i < 5; i++) { const u = (t * .3 + i / 5) % 1; g.bol(pad[0][0] + (pad[1][0] - pad[0][0]) * u, pad[0][1] + (pad[1][1] - pad[0][1]) * u, 4.5, '#fff', K.ink, 1); }
-    g.vak(xk - 36, yk - (lig ? 24 : 26), 72, lig ? 48 : 42, 20, '#f1c9ab', K.ink, 2.2); g.tekst('hersenen', xk, yk + (lig ? 5 : 0), { uitlijn: 'center', grootte: 13 });
-    const tx = lig ? 330 : 246, ty = lig ? yk - 54 : yk; g.tekst(S.vraag ? '? kPa' : p > 0 ? `${fmt(p, 3)} kPa` : 'geen druk', tx, ty, { uitlijn: lig ? 'center' : 'left', grootte: 20, kleur: p < 6 && !S.vraag ? K.rood : K.vak }); if (!S.vraag) g.tekst(p < 6 ? 'te weinig bloed' : p > 30 ? 'hoge druk' : 'genoeg druk', tx, ty + 18, { uitlijn: lig ? 'center' : 'left', grootte: 14 });
-    g.tekst(`${fmt(q.hart, 3)} kPa`, 246, yh + (lig ? 60 : 2), { grootte: 18 }); g.tekst('bij het hart', 246, yh + (lig ? 78 : 20), { grootte: 13.5 });
-    if (n > 1) { g.pijl(424, 120, 424, 120 + 24 * n, K.oranje, 6); g.tekst(`${fmt(n)} × g`, 424, 108, { uitlijn: 'center', grootte: 17, kleur: K.oranje }); }
+    const foto = wie === 'drinkt', H = foto ? 280 : lig ? 400 : 356, B = H * L.v, x0 = foto ? 82 : lig ? 30 : wie === 'giraf' ? 0 : 44, y0 = foto ? 4 : 22, plek = ([u, v]) => lig ? [x0 + v * H, 150 + (1 - u) * B - B / 2] : [x0 + u * B, y0 + v * H];
+    const tint = w => { const f = Math.max(0, Math.min(1, w / 27)); return `rgb(${Math.round(250 - 60 * f)},${Math.round(214 - 176 * f)},${Math.round(205 - 175 * f)})`; };
+    if (L.b.naturalWidth) { c.save(); if (foto) { c.beginPath(); c.roundRect(x0, y0, B, H, 10); c.clip(); c.drawImage(L.b, x0, y0, B, H); } else if (lig) { c.translate(x0, 150 + B / 2); c.rotate(-Math.PI / 2); c.drawImage(L.b, 0, 0, B, H); } else c.drawImage(L.b, x0, y0, B, H); c.restore(); }
+    if (lig) g.vak(24, 150 + B / 2 + 2, 412, 10, 4, '#c9d4e5', K.ink, 1.5); else if (!foto) g.lijn([[0, y0 + H], [wie === 'giraf' ? 310 : 230, y0 + H]], K.ink, 2);
+    const P = L.weg.map(plek), dik = foto ? 9 : wie === 'giraf' ? 8 : 7, F = P.slice(1).map((e, i) => Math.hypot(e[0] - P[i][0], e[1] - P[i][1])), T = F.reduce((a, b) => a + b), op = u => { let r = u * T, i = 0; while (i < F.length - 1 && r > F[i]) r -= F[i++]; const w = Math.min(1, r / F[i]); return [P[i][0] + (P[i + 1][0] - P[i][0]) * w, P[i][1] + (P[i + 1][1] - P[i][1]) * w]; }, hart_ = plek(L.hart), top = plek(L.hoofd);
+    g.lijn(P, K.ink, dik + 4); for (let i = 0; i < 30; i++) { const a = op(i / 30), b = op((i + 1) / 30), deel = lig ? 0 : (hart_[1] - a[1]) / (hart_[1] - top[1]) * h; g.lijn([a, b], tint(M.hoofd(q.hart, deel, n)), dik); }
+    if (p > 0) for (let i = 0; i < 5; i++) { const u = S.stil ? i / 5 : (t * .3 + i / 5) % 1; g.bol(...op(u), 3.4, '#fff', K.ink, 1); } else if (!S.stil) for (let i = 0; i < 3; i++) { const u = Math.abs(((t * .35 + i / 3) % 1) - .5) * .8 * Math.max(.2, q.hart / (10.3 * n * h)); g.bol(...op(u), 3.4, '#fff', K.ink, 1); }
+    const kl = S.stil ? 0 : Math.max(0, Math.sin(t * 7)); c.save(); c.translate(...hart_); c.scale(1 - kl * .12, 1 - kl * .12); c.rotate(-.3); const s = wie === 'giraf' || foto ? 1.25 : 1; c.beginPath(); c.moveTo(0, 15 * s); c.bezierCurveTo(-20 * s, 3 * s, -14 * s, -13 * s, 0, -6 * s); c.bezierCurveTo(14 * s, -13 * s, 20 * s, 3 * s, 0, 15 * s); c.closePath(); c.fillStyle = '#c8322a'; c.fill(); c.strokeStyle = K.ink; c.lineWidth = 2; c.stroke(); c.restore();
+    const [a, b, hk] = wie === 'giraf' ? [11, 7, .3] : foto ? [13, 9, 1] : [12, 10, 0]; c.beginPath(); c.ellipse(...top, a, b, hk, 0, 7); c.fillStyle = p > 0 ? tint(p) : '#f4f4f8'; c.fill(); c.strokeStyle = K.ink; c.lineWidth = 2; c.stroke();
+    // hoogteverschil
+    if (!lig) { const mx = foto ? 118 : wie === 'giraf' ? 306 : 196; [hart_, top].forEach(e => g.lijn([[e[0] + (foto ? -14 : 16), e[1]], [mx, e[1]]], foto ? '#fff' : K.ink, 1.6, [5, 4])); const mid = (hart_[1] + top[1]) / 2, r = Math.sign(top[1] - hart_[1]); g.pijl(mx, mid, mx, top[1], foto ? '#fff' : K.ink, 2.4); g.pijl(mx, mid, mx, hart_[1], foto ? '#fff' : K.ink, 2.4); g.tekst(`${fmt(Math.abs(h))} m`, mx + (foto ? 0 : 6), mid + 5 + (foto ? 0 : 0), { uitlijn: foto ? 'center' : 'left', grootte: 15, achter: true }); }
+    const tx = foto ? 385 : lig ? top[0] + 4 : wie === 'giraf' ? 340 : 262, ty = foto ? top[1] + 4 : lig ? 60 : top[1] + 6, links = lig || foto ? 'center' : 'left', wijd = foto || wie === 'giraf' ? 120 : 190;
+    const blok = (x, y, kop, groot, klein, kleur, uit = links) => { g.tekst(kop, x, y - 18, { uitlijn: uit, grootte: 13, kleur: K.soft }); g.tekst(groot, x, y + 4, { uitlijn: uit, grootte: 20, kleur }); if (klein) g.tekst(klein, x, y + 22, { uitlijn: uit, grootte: 13.5, max: wijd }); };
+    const waarde = S.vraag ? '? kPa' : p > 0 ? `${fmt(p, 3)} kPa` : 'geen druk', oordeel = S.vraag ? '' : p < 6 ? 'te weinig bloed' : p > 30 ? 'hoge druk' : 'genoeg druk', rood = p < 6 && !S.vraag ? K.rood : K.vak;
+    if (foto) { blok(150, 322, 'hersenen', waarde, oordeel, rood); blok(310, 322, 'bij het hart', `${fmt(q.hart, 3)} kPa`, '', K.ink); }
+    else if (lig) { blok(70, 60, 'hersenen', waarde, oordeel, rood); blok(230, 60, 'bij het hart', `${fmt(q.hart, 3)} kPa`, '', K.ink); }
+    else { blok(tx, Math.max(40, ty), 'hersenen', waarde, oordeel, rood); blok(tx, hart_[1] + 10, 'bij het hart', `${fmt(q.hart, 3)} kPa`, '', K.ink); }
+    if (n > 1) { const gx = foto || lig ? 416 : 420, gy = foto ? 300 : lig ? 268 : 230; g.pijl(gx, gy, gx, gy + 12 + 20 * n / (foto ? 2 : 1), K.oranje, 6); g.tekst(`${fmt(n)} × g`, gx, gy - 8, { uitlijn: 'center', grootte: 17, kleur: K.oranje }); }
   });
 }
-export const SCENES = { cyclus, druk, geleiding, strook, meten, vaten, sport, geboorte, hoogte };
+export const SCENES = { cyclus, druk, geleiding, strook, meten, vaten, sport, geboorte, hoogte, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
