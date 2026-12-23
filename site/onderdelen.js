@@ -94,6 +94,7 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant", groep: "Mens en samenleving" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel", groep: "Aarde en klimaat" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek", groep: "Mens en samenleving" },
+    { id: "duurzaamheid", naam: "Duurzaamheid", icoon: "blad", groep: "Mens en samenleving" },
     { id: "landschappen", naam: "Landschappen", icoon: "plant", groep: "Aarde en klimaat" },
     { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol", groep: "Aarde en klimaat" },
     { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel", groep: "Aarde en klimaat" }
@@ -2856,6 +2857,15 @@ window.ONDERDELEN = [
     zoektekst: "Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.",
     plaatje: "img/hoe-nederland-ontstond.jpg",
     bestand: "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Energietransitie",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk waar onze energie vandaan komt en maak zelf een plan voor de stroom van Nederland.", zoektekst: "Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland.",
+    plaatje: "img/energietransitie.jpg",
+    bestand: "aardrijkskunde/energietransitie/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",

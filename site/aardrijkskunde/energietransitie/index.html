@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energietransitie – energie in Nederland | Oefenlab</title>
+<meta name="description" content="Bekijk waar onze energie vandaan komt, vergelijk zes bronnen en maak een plan voor de stroom van Nederland.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Energietransitie <small>van olie en gas naar zon en wind</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: cijfers, model en bronnen</summary>
+    <p><b>Alle energie.</b> CBS StatLine, <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83140NED/table">tabel 83140NED</a>: totale energievoorziening in petajoule, 1960 tot en met 2025. Olie als grondstof telt mee. Hernieuwbare energie staat er vanaf 1990 apart in. Door deze manier van tellen wijkt het percentage iets af van het officiële Europese doel, dat kijkt naar het eindverbruik.</p>
+    <p><b>Stroom.</b> CBS StatLine, <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84575NED/table">tabel 84575NED</a>: netto productie in Nederland, 2015 tot en met 2025. Het gaat om wat Nederland maakt, niet om wat het verbruikt. De nieuwste jaren kunnen nog worden bijgesteld.</p>
+    <p><b>CO₂ per bron.</b> Middelste waarden over de hele levensduur uit IPCC AR5, werkgroep 3, bijlage III (2014). De spreiding is groot, vooral bij biomassa. Nieuwe zonnepanelen scoren meestal lager dan de 48 gram uit dit rapport.</p>
+    <p><b>Het plan</b> is een sterk vereenvoudigd jaarmodel met afgeronde aannames: per GW per jaar 4 miljard kWh voor wind op zee, 2,5 voor wind op land, 0,9 voor zon en 7,8 voor kernenergie; molens van 15 MW; 10 km² panelen per GW; 0,4 kg CO₂ per kWh gas. De beginstand is afgerond en komt ongeveer uit op 2025. Kolen en biomassa zitten niet in het plan. Het rekent per jaar en kan dus niet laten zien of er op elk uur genoeg stroom is.</p>
+    <p><b>Mening en feit.</b> Welke bron het beste is, is een afweging. Het lab geeft voor elke bron voor- en nadelen en kiest niet.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De beelden zijn verkleind of bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
