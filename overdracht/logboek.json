@@ -11633,5 +11633,26 @@
       "aardrijkskunde/waar-zet-je-het/kaart.js",
       "aardrijkskunde/waar-zet-je-het/stijl.css"
     ]
+  },
+  {
+    "id": "hormonen-in-de-cel",
+    "publicatiedatum": null,
+    "titel": "Hormonen: kijk in de cel",
+    "omschrijving": "Tik op een blok in de regelkring en zie stap voor stap wat er in dat orgaan gebeurt. Bijvoorbeeld hoe een cel insuline afgeeft of hoe bot wordt afgebroken.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2109
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/index.html",
+      "biologie/hormonen/beeld.js",
+      "biologie/processen.js"
+    ]
   }
 ]
