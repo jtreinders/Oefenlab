@@ -7,3 +7,5 @@
 .stil *{animation-play-state:paused!important}
 @media (max-width:639px){.kaarten{grid-template-columns:repeat(3,1fr);gap:7px}.doe b{font-size:.82rem}.doe svg{width:48px;height:44px}.meter{width:190px;padding:4px 9px 6px;left:8px;top:8px}.meter b{font-size:1.2rem}.meter div{font-size:.7rem;grid-template-columns:6.800em 1fr}.gok{grid-template-columns:auto 1fr;gap:4px 10px}.gok output{grid-column:1/-1;text-align:center}.seg.modi{width:100%}.groot{font-size:38px}}
 @media (prefers-reduced-motion:reduce){#beeld *{animation:none!important}}
+.kabels{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 2px 0;font-size:.95rem}.kabels i{display:inline-block;width:26px;height:8px;border:2px solid #1d211c;border-radius:4px;margin-right:7px;vertical-align:middle}
+.kabels[hidden]{display:none}
