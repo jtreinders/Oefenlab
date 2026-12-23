@@ -137,6 +137,32 @@ test('nakijken: aanvullingen op het correctievoorschrift tellen mee', () => {
     ['frans-vwo', 'FR-VWO-2013-1-02', false], ['frans-vwo', 'FR-VWO-2013-1-03', true],              // aanvulling later vervangen: 3, niet 2
     ['nederlands-vwo', 'NE-VWO-2022-3-13', true], ['biologie-gt', 'BI-GT-2012-1-16', false], ['aardrijkskunde-gt', 'AK-GT-2011-1-10', true],
   ]) assert.equal(K.altijdPunten(vraag(vak, id)), ja, id);
+  assert.equal(K.goedeLetters('B\n*Erratum CV: het antwoord A mag ook goed gerekend worden.*'), 'BA');
+  assert.equal(K.goedeLetters('C\n*Aanvulling: ook antwoord A moet worden goedgerekend.*'), 'CA');
+  assert.ok(K.altijdPunten({ nr: '5', p: 1, cv: 'Voor vraag 5 moet aan alle kandidaten, ongeacht het gegeven antwoord, de maximumscore van 1 punt worden toegekend' }));
+  assert.ok(K.altijdPunten({ nr: '19', p: 4, cv: 'bij deze vraag moeten altijd alle scorepunten worden toegekend, ongeacht of er wel of geen antwoord gegeven is.' }));
+});
+
+test('digitaal examen: vraagsoort en punten bij keuzelijsten', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../../site/examentrainer/digitaal.js'), 'utf8');
+  const S = { st: { antw: {} } };
+  const D = new Function('K', 'S', 'esc', '$', src.slice(src.indexOf('  var MK_REGEL'), src.indexOf('  var laadKatexBelofte')) + ';return { soortVan, autoScore };')(K, S, K.esc, null);
+  const maak = (tekst, cv, p, vorm = 'invullen') => ({ id: 'X-1', nr: '1', ex: 'X', tekst, cv, p, vorm });
+  const score = (q, a) => { S.st.antw = { 'X-1': a }; return D.autoScore({ ...q }); };
+  // zelfde keuzes bij elk gat, met een kopregel in het cv; sterretjes horen niet in de keuzes
+  const waar = maak('1 [**waar** / **niet waar**]\n2 [**waar** / **niet waar**]\n3 [**waar** / **niet waar**]', 'antwoorden:\n1 niet waar\n2 waar\n3 niet waar\n• per juist antwoord | 1', 3);
+  assert.deepEqual(D.soortVan({ ...waar }).goed, [1, 0, 1]);
+  assert.deepEqual(D.soortVan({ ...waar }).gaten[0].opties, ['waar', 'niet waar']);
+  assert.equal(score(waar, [1, 0, 0]), 2);
+  // "indien twee juist: 1"
+  const twee = maak('[groter / kleiner] [P / Q] [ja / nee]', 'groter, Q, nee\nindien drie antwoorden juist | 2\nindien twee antwoorden juist | 1\nindien één of geen antwoord juist | 0', 2);
+  assert.deepEqual([[0, 1, 1], [0, 1, 0], [0, 0, 0]].map((a) => score(twee, a)), [2, 1, 0]);
+  // consequent: een fout telt niet dubbel, dus zelf nakijken
+  const cons = maak('[toe / af] [hoger / lager]', 'De kracht neemt **toe**.\nDie is **hoger**.\n• eerste zin goed | 1\n• tweede zin consequent met de eerste | 1', 2);
+  assert.equal(score(cons, [0, 0]), 2); assert.equal(score(cons, [1, 1]), null);
+  // ook tekenen of zelf schrijven: geen kale keuzelijst
+  assert.equal(D.soortVan(maak('Teken F. De kracht is [groter / kleiner].', 'groter', 2, 'tekenen')).type, 'teken');
+  assert.equal(D.soortVan(maak('Het is [groter / kleiner], want: …………', 'groter, want', 2)).type, 'open');
 });
 
 test('versies achter de eigen bestanden kloppen (geen oude bestanden uit de cache)', () => {
