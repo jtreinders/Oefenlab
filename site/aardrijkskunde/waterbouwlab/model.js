@@ -153,3 +153,25 @@ export function polderTool(p, year) { // waarmee gaat het water weg?
   if (year < (p.soort === 'veen' ? 1450 : p.soort === 'klei' ? 1900 : 0)) return 'sluisje';
   return year < 1880 ? 'windmolen' : 'gemaal';
 }
+
+// Hoe gaat het water weg? Peil van de sloot in meter boven normaal, stroom in centimeter per uur. Lesmodel.
+export const lozers = { sluis: 'Sluisje met klep', molen: 'Windmolen met scheprad', gemaal: 'Gemaal met pomp' };
+export const opvoer = 1.6; // hoger dan dit krijgt het scheprad het water niet
+export const buitenpeil = (p, t) => p.buiten + (p.werk === 'sluis' ? Math.cos(t / 12.4 * 2 * Math.PI) : 0); // eb en vloed
+export function lozing(p, s) {
+  const verschil = buitenpeil(p, s.t) - s.peil;
+  if (s.peil <= -.3) return 0; // de sloot staat op zijn laagst
+  if (p.werk === 'sluis') return verschil < -.02 ? 9 * Math.sqrt(-verschil) : 0;
+  if (p.werk === 'molen') return p.wind >= 3 && verschil <= opvoer ? 1.1 * (p.wind - 1) : 0;
+  return p.pomp === 'aan' ? 8 : 0;
+}
+export const newLozing = () => ({ t: 0, peil: .2, hoek: 0, weg: 0 });
+export function lozingAt(p, state, hours) {
+  const s = { ...state };
+  for (let over = hours; over > 1e-9; over -= .05) {
+    const dt = Math.min(.05, over), q = lozing(p, s);
+    s.t += dt; s.peil = Math.max(-.31, Math.min(1.1, s.peil + (p.regen - q) * dt / 100)); s.weg += q * dt;
+    s.hoek += dt * (p.werk === 'molen' ? (p.wind >= 3 ? p.wind * 14 : 0) : p.werk === 'gemaal' && p.pomp === 'aan' ? 260 : 0);
+  }
+  return s;
+}
