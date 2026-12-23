@@ -11355,5 +11355,26 @@
       "techniek/fietstechnieklab/proeven.js",
       "techniek/fietstechnieklab/foto/bronnen.csv"
     ]
+  },
+  {
+    "id": "aardrijkskunde-doorsneden",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: kijk hoe de bodem zakt",
+    "omschrijving": "In een nieuwe proef zie je hoe droog veen zakt, terwijl een huis op palen blijft staan. Ook zijn er doorsneden van een stuwwal, een rivier en een grot. In Van berg tot zandkorrel volg je de steen nu op een overzicht van berg tot zee.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2071
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js",
+      "aardrijkskunde/hoe-nederland-ontstond/foto/veen-3.webp",
+      "aardrijkskunde/van-berg-tot-zandkorrel/lab.js"
+    ]
   }
 ]
