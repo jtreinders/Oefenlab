@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waar zet je het neer? – stroom en ruimte | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/waar-zet-je-het/index.html">
+<meta name="description" content="Zet windmolens, zonneparken en een kerncentrale op de kaart van Nederland en houd zes mensen tevreden.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Waar zet je het neer? <small>stroom voor een vol land</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="seg" role="group" aria-label="Niveau" style="margin-left:auto"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo / vwo</button></span>
+    <button type="button" class="btn sec" id="stil" aria-pressed="false">Pauze</button>
+  </header>
+  <main class="spelrij">
+    <div class="toneel" id="toneel"><svg id="kaart" role="group" aria-label="Kaart van Nederland en de Noordzee in zeshoeken. Loop met de pijltjes over de vakken en bouw met Enter."></svg><div class="weerbord" id="weerbord" hidden></div><div class="uitslag" id="uitslag" hidden></div></div>
+    <section class="card paneelvak" aria-label="Bouwen en bewoners">
+      <div class="meters"><div class="meter" id="m1"><small>stroom per jaar (TWh)</small><b id="twh"></b><span><i id="twhb"></i></span></div><div class="meter geld"><small>nog te besteden</small><b id="euro"></b><span><i id="eurob"></i></span></div></div>
+      <p id="zin" aria-live="polite"></p>
+      <div id="mensen"></div>
+      <div id="palet" role="group" aria-label="Kies wat je bouwt"></div>
+      <button type="button" class="btn" id="klaar">Test je plan</button>
+    </section>
+  </main>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doel.</b> Leerlingen ervaren dat ruimte in Nederland schaars is en dat elke plek voor stroom iemand raakt. Ze wegen belangen af en ontdekken dat er meer goede plannen zijn. Een spel duurt vijf tot tien minuten. Laat groepjes hun kaarten naast elkaar leggen: wie werd bij jullie het boost, en vind je dat terecht?</p>
+    <p><b>Opgave.</b> Vmbo: 35 TWh, € 38 miljard en iedereen minstens 40 van de 100 tevreden. Havo/vwo: 42 TWh, € 40 miljard en minstens 45. Ter vergelijking: heel Nederland gebruikt ongeveer 120 TWh per jaar. Nagerekend: de opgave kan met en zonder kerncentrale.</p>
+    <p><b>Model.</b> Eén vak is ongeveer 21 km breed. Opbrengst per GW per jaar: 4 TWh voor wind op zee, 2,5 voor wind op land, 0,9 voor zon en 7,8 voor kernenergie, gelijk aan het onderdeel <a href="../energietransitie/index.html">Energietransitie</a>. Een vak op zee telt 1 GW, molens op land 0,5 GW, zon 1 GW en een kerncentrale 1,5 GW. De kosten zijn afgeronde aannames, inclusief aansluiting: per GW 3,5 miljard euro voor zee, 1,4 voor wind op land, 0,7 voor een zonnepark, 1 voor daken en ruim 9 voor een kerncentrale. Echte ramingen lopen ver uiteen, vooral bij kernenergie. Een kerncentrale die nu gepland wordt, levert pas na 2035 stroom.</p>
+    <p><b>Mensen.</b> De zes personen zijn verzonnen en hun tevredenheid is een spelgetal. In het echt denken vissers, boeren en bewoners onderling ook verschillend. Wat meetelt: molens bij steden en in zicht van het strand, zonneparken op landbouwgrond, bouwen in natuur en verlies van visgebied. Een windpark naast een ander windpark stoort minder. Het spel kiest geen beste energiebron.</p>
+    <p><b>Plekken.</b> De drie havens voor een kerncentrale zijn plekken die de regering heeft bekeken of eerder heeft aangewezen: Borssele, Maasvlakte en Eemshaven. Vaarroutes, natuur en kust zijn sterk vereenvoudigd. Een echt plan houdt ook rekening met het stroomnet, vliegvelden, defensie en geluid.</p>
+    <p><b>Weertest.</b> Bij storm draait wind op 90%, bij donker en windstil weer op 5%. Zon levert dan 10% en 2%. De percentages gaan over de gemiddelde vraag die bij het doel hoort.</p>
+    <p><b>Bronnen.</b> Provinciegrenzen: Kadaster/PDOK (CC BY 4.0), bewerkt tot zeshoeken. De tekeningen zijn van Oefenlab. Er wordt niets verstuurd; alleen je niveau blijft op dit apparaat.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Bouw op een kaart van Nederland in zeshoeken: windpark op zee, windmolens op land, zonnepark, zon op daken en kerncentrale. Houd bewoner, visser, boer, boswachter, fabriek en student tevreden en test je plan bij storm, zon en een donkere windstille dag. Over ruimtegebruik, energietransitie, belangen, inrichting en ruimtelijke ordening.</p>
+<p>Aardrijkskunde · Duurzaamheid · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/voetafdruk/index.html">Voetafdruk en verborgen water</a></li><li><a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a></li><li><a href="../../aardrijkskunde/grondstof-tot-product/index.html">Van grondstof tot product</a></li><li><a href="../../aardrijkskunde/waterbalans/index.html">Waterbalans en watertekort</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="spel.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

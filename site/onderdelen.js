@@ -2880,6 +2880,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waar zet je het neer?",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zet windmolens, zonneparken en een kerncentrale op de kaart. Wie wordt er boos?", zoektekst: "Bouw op een kaart van Nederland in zeshoeken: windpark op zee, windmolens op land, zonnepark, zon op daken en kerncentrale. Houd bewoner, visser, boer, boswachter, fabriek en student tevreden en test je plan bij storm, zon en een donkere windstille dag. Over ruimtegebruik, energietransitie, belangen, inrichting en ruimtelijke ordening.",
+    plaatje: "img/waar-zet-je-het.jpg",
+    bestand: "aardrijkskunde/waar-zet-je-het/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
     titel: "Van grondstof tot product",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
