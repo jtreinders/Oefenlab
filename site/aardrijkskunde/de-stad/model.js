@@ -1,0 +1,3 @@
+// Verzonnen wijk met 100 huishoudens. Drie manieren waarop een gemeente met opknappen omgaat.
+export const PLAN = { vrij: { naam: 'Vrij verkopen en verhuren', laag: [60, 18], huur: [600, 1250], netjes: [25, 90] }, mix: { naam: 'Deel sociale huur houden', laag: [60, 42], huur: [600, 880], netjes: [25, 80] }, vast: { naam: 'Alleen repareren, huur vast', laag: [60, 57], huur: [600, 660], netjes: [25, 50] } };
+export function wijk(plan, jaar) { const p = PLAN[plan], t = jaar / 20, s = t * t * (3 - 2 * t), m = ([a, b]) => a + (b - a) * s; const laag = Math.round(m(p.laag)), hoog = Math.round(8 + (60 - laag) * .8); return { laag, hoog, midden: 100 - laag - hoog, huur: Math.round(m(p.huur) / 10) * 10, netjes: Math.round(m(p.netjes)) }; }
