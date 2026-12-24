@@ -477,39 +477,45 @@ function scrubber(d, v) {
 
 function extraction(d, v) {
   d.floor(52, 382, 656);
-  const width = Math.min(200, 552 / v.stages);
-  const pitch = Math.min(176, 568 / v.stages);
-  const start = 80 + (4 - v.stages) * 28;
-  d.pipe([[46, 195], [start + 18, 195]], C.blue, v.flow);
-  d.label('Voeding', 44, 172, { strong: true });
-  d.pipe([[58, 95], [start + (v.stages - 1) * pitch + 19, 95]], C.green, v.solvent);
-  d.label('Vers oplosmiddel per trap', 57, 68, { strong: true });
-  const extractEnd = start + (v.stages - 1) * pitch + width * 0.55;
-  d.pipe([[start + width * 0.55, 343], [Math.max(687, extractEnd), 343]], C.green, v.solvent);
+  // Oplosmiddel komt van onderen, extract gaat naar boven weg en het raffinaat loopt opzij door naar de volgende trap. Zo kruist er niets.
+  const width = v.stages > 3 ? 104 : 124;
+  const pitch = v.stages > 3 ? 152 : 176;
+  const start = 96 + (4 - v.stages) * 60;
+  const last = start + (v.stages - 1) * pitch;
+  d.pipe([[46, 205], [start + 10, 205]], C.blue, v.flow);
+  d.label('Voeding', 16, 180, { strong: true });
+  d.pipe([[46, 336], [last + 18, 336]], C.green, v.solvent);
+  d.label('Vers oplosmiddel per trap', 47, 363, { strong: true });
+  d.pipe([[start + width - 24, 105], [700, 105]], C.green, v.capture * v.solvent);
   for (let i = 0; i < v.stages; i++) {
-    const x = start + i * pitch;
-    d.pipe([[x + 18, 95], [x + 18, 167]], C.green, v.solvent, 12);
-    const gap = i === v.stages - 1 ? 686 : x + pitch + 12;
-    d.pipe([[x + width - 15, 228], [gap, 228], ...(i === v.stages - 1 ? [] : [[gap, 195]])], C.blue, v.flow, 12);
-    d.rect(x, 169, width - 14, 104, d.gradient(x, 169, width - 14), C.ink, 13);
-    d.rect(x + 8, 178, width - 30, 86, '#d2e8ef', C.seam, 7);
-    d.rect(x + width * 0.38, 182, width * 0.62 - 23, 30, '#a4d5c7', null, 4);
-    d.line([[x + width * 0.38, 211], [x + width - 23, 211]], C.green, 2);
-    d.line([[x + width * 0.37, 177], [x + width * 0.37, 241]], C.seam, 4);
-    motor(d, x + 12, 147, 32, 22, d.phase * 5);
-    d.line([[x + 28, 169], [x + 28, 229]], C.seam, 4);
-    const amplitude = Math.cos(d.phase * 6) * 18;
-    d.line([[x + 28 - amplitude, 234], [x + 28 + amplitude, 225]], C.ink, 5);
-    for (let j = 0; j < 11; j++) d.ball(x + 14 + (j * 11 % 29), 190 + (j * 12 + d.phase * 21) % 65,
+    const x = start + i * pitch, wall = x + width * 0.4, right = x + width;
+    d.pipe([[x + 18, 336], [x + 18, 268]], C.green, v.solvent, 10);
+    d.pipe([[right - 24, 190], [right - 24, 105]], C.green, v.capture * v.solvent, 10);
+    d.pipe(i === v.stages - 1 ? [[right - 10, 246], [700, 246]]
+      : [[right - 10, 246], [right + 20, 246], [right + 20, 205], [x + pitch + 10, 205]], C.blue, v.flow, 12);
+    d.rect(x, 169, width, 104, d.gradient(x, 169, width), C.ink, 13);
+    d.rect(x + 8, 178, width - 16, 86, '#a9cfe2', C.seam, 7);
+    // Bezinker: het lichte extract drijft boven op het raffinaat.
+    d.rect(wall, 182, right - 9 - wall, 32, '#8fcdb9', null, 4);
+    d.line([[wall, 214], [right - 9, 214]], C.green, 2);
+    d.line([[wall, 179], [wall, 238]], C.seam, 4);
+    motor(d, x + 8, 147, 32, 22, d.phase * 5);
+    d.line([[x + 24, 169], [x + 24, 229]], C.seam, 4);
+    const amplitude = Math.cos(d.phase * 6) * 13;
+    d.line([[x + 24 - amplitude, 234], [x + 24 + amplitude, 227]], C.ink, 5);
+    for (let j = 0; j < 11; j++) d.ball(x + 13 + (j * 11 % 25), 190 + (j * 12 + d.phase * 21) % 65,
       1.8 + (j % 2), j % 3 ? C.green : C.blue, C.seam, 0.8);
-    d.pipe([[x + width - 19, 199], [x + width - 7, 199], [x + width - 7, 298],
-      [x + width * 0.55, 298], [x + width * 0.55, 343]], C.green, v.capture * v.solvent, 10);
-    d.label(`Trap ${i + 1}`, x + 6, 288, { strong: true, size: 15 });
+    // Druppels oplosmiddel stijgen in de bezinker op naar de bovenste laag.
+    if (v.flow > 0) for (let j = 0; j < 4; j++) {
+      const f = (d.phase * 0.35 + j / 4) % 1;
+      d.ball(wall + 8 + f * (right - wall - 26), 252 - 34 * f, 2.4, C.green, C.seam, 0.8);
+    }
+    d.label(`Trap ${i + 1}`, x + 38, 291, { strong: true, size: 15 });
   }
-  d.label('Raffinaat', 704, 203, { align: 'right', strong: true });
-  d.label('Samengevoegd extract', 703, 366, { align: 'right', strong: true });
-  d.tag('Bezinkkamer', 664, 130, [start + (v.stages - 1) * pitch + width * 0.64, 185], 'right');
-  return [[start - 5, 143, 59, 132], [start + width * 0.36, 166, width * 0.64 - 7, 107], [start, 277, 700 - start, 79]];
+  d.label('Raffinaat', 750, 222, { align: 'right', strong: true });
+  d.label('Samengevoegd extract', 703, 78, { align: 'right', strong: true });
+  d.tag('Bezinkkamer', last + 60, 316, [last + width * 0.72, 240]);
+  return [[start - 5, 143, width * 0.4 + 9, 132], [start + width * 0.38, 166, width * 0.62 + 3, 107], [start + width - 12, 190, v.stages > 1 ? pitch - width + 60 : 150, 70]];
 }
 
 function pump(d, x, y, speed) {
@@ -567,22 +573,35 @@ function factory(d, v) {
   return [[68, 53, 285, 164], [175, 192, 290, 181], [470, 215, 235, 157]];
 }
 
+const mixPulp = droog => `rgb(${Math.round(mix(226, 168, droog))} ${Math.round(mix(190, 122, droog))} ${Math.round(mix(110, 74, droog))})`;
 function food(d, v) {
   d.floor(53, 385, 652);
   d.pipe([[57, 194], [150, 194]], C.gold, v.flow);
   d.label('Appelmoes', 52, 134, { strong: true });
+  // Eén persslag: vullen, persen, plaat omhoog en pulp eruit. De zeef houdt de pulp tegen.
+  const slag = v.flow > 0 ? (d.phase * 0.22) % 1 : 0.1;
+  const omlaag = slag < 0.2 ? 0 : slag < 0.7 ? (slag - 0.2) / 0.5 : slag < 0.8 ? 1 : 1 - (slag - 0.8) / 0.2;
+  const plaat = 174 + 30 * omlaag, perst = slag > 0.2 && slag < 0.75, leeg = slag > 0.8 ? (slag - 0.8) / 0.2 : 0;
+  d.pipe([[146, 214], [108, 214], [108, 303], [76, 303]], C.gold, slag > 0.78 ? v.flow * v.cake : 0, 13);
   d.rect(129, 148, 128, 113, d.gradient(129, 148, 128), C.ink, 13);
-  d.rect(139, 173, 108, 68, '#f4e3bf', C.seam, 8);
-  for (let i = 0; i < 12; i++) {
-    const x = 146 + i * 8;
-    d.line([[x, 175], [x, 239]], i % 2 ? C.seam : '#b28a60', 3);
+  d.rect(139, 158, 108, 95, '#fbf6ea', C.seam, 6);
+  d.rect(140, 229, 106, 23, '#f3d58a', null, 4);
+  const boven = slag < 0.2 ? 222 - 40 * slag / 0.2 : plaat + 10;
+  d.rect(140, boven, 106 * (1 - leeg), 222 - boven, mixPulp(omlaag), null, 2);
+  for (let i = 0; i < 26; i++) {
+    const x = 144 + (i * 37) % 98, y = 220 - ((i * 13) % 37) * (222 - boven) / 40;
+    if (y > boven + 2 && x < 140 + 104 * (1 - leeg)) d.ball(x, y, 2.6, i % 4 ? '#b07a3f' : '#8a5328', null);
   }
-  d.pipe([[190, 262], [190, 303], [76, 303]], C.gold, v.flow * v.cake, 13);
+  d.line([[140, 225], [246, 225]], C.ink, 4, [5, 4], 'butt');
+  d.rect(140, plaat, 106, 10, d.gradient(140, plaat, 106), C.ink, 2);
+  d.line([[193, 138], [193, plaat]], C.ink, 9);
+  d.line([[193, 138], [193, plaat]], C.metal, 5);
+  if (perst) for (let i = 0; i < 9; i++) d.ball(147 + i * 11.5, 230 + ((d.phase * 0.9 + i * 0.37) % 1) * 17, 2.4, C.gold, '#8a5a12', 0.8);
   d.label('Natte pulp', 75, 332, { strong: true });
-  d.tag('Pers en zeef', 199, 110, [186, 167], 'right');
+  d.tag('Pers en zeef', 262, 118, [230, 225]);
   // Koud sap boven, heet sap onder: twee eigen leidingen die elkaar nergens kruisen.
   const wissel = kanalen(225, 61, true);
-  d.pipe([[256, 196], [280, 196], [280, wissel.koud], [296, wissel.koud]], C.gold, v.flow, 11);
+  d.pipe([[246, 241], [280, 241], [280, wissel.koud], [296, wissel.koud]], C.gold, v.flow, 11);
   d.pipe([[427, wissel.koud], [450, wissel.koud], [450, 211], [486, 211]], C.gold, v.flow, 11);
   d.pipe([[547, 211], [580, 211], [580, 296], [444, 296], [444, wissel.warm], [427, wissel.warm]], C.orange, v.flow, 11);
   d.pipe([[296, wissel.warm], [280, wissel.warm], [280, 338], [603, 338]], C.orange, v.flow, 11);
