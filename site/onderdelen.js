@@ -3177,7 +3177,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "beweging",
     titel: "Spieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, gap junction, lijkstijfheid, Duchenne.",
+    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, elastine, kraakbeen, bot, botcel, vetweefsel, tussencelstof, spiertonus, gap junction, lijkstijfheid, Duchenne.",
     plaatje: "img/spieren.jpg",
     bestand: "biologie/spieren/index.html"
   },

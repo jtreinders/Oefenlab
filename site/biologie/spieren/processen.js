@@ -3,6 +3,7 @@
 import { klem, F, ran, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, pad, rond, maat } from '../tekenhulp.js';
 import { deeltje, membraan, poort, pomp } from '../../gedeeld/celmembraan.js';
 import * as M from './model.js';
+import { BINDPROCES } from './bindweefsel.js';
 
 export const ACT = '#d9578f', MYO = '#2f6fb0', TRO = '#eab020', TRN = '#7a4fc0', CA = '#4aa8dc', SPIER = '#cf5f55', PEES = '#f1e6cc', SR = '#cfe6d6';
 const ZACHT = '#f7f9fc', VEZEL = '#fbeeea', BOT = '#f4ead2', W = Math.sin, C = Math.cos;
@@ -173,6 +174,7 @@ export const SPIEREN = {
   typen: { l: 15, naam: 'drie soorten spierweefsel', s: [[0, 'Skeletspier: lange, gestreepte vezels met veel kernen. Je bestuurt ze bewust.'], [4.6, 'Hartspier: gestreepte cellen die vertakken en aan elkaar vastzitten.'], [9.6, 'Glad spierweefsel: losse, spoelvormige cellen zonder strepen. Ze werken langzaam.']], teken: typen },
   gap: { l: 13, naam: 'gap junctions in het hart', s: [[0, 'Kanaaltjes van eiwit verbinden twee hartspiercellen: gap junctions.'], [2.2, 'Er komt een impuls in de eerste cel. Er stromen positieve ionen naar binnen.'], [4.4, 'Ionen gaan door de kanaaltjes naar de buurcel.'], [8.2, 'Ook daar ontstaat een impuls. Zo trekken de cellen samen als één geheel.']], teken: gap },
   pees: { l: 15, naam: 'een sterke pees', s: [[0, 'Een collageenmolecuul bestaat uit drie ketens die om elkaar draaien.'], [4, 'Veel moleculen vormen een fibril. Veel fibrillen vormen een vezel.'], [8, 'Zo is een pees sterk als een kabel. Zet je je voet neer, dan rekt hij iets uit.'], [12.6, 'Bij het afzetten veert de pees terug. Dat spaart energie.']], teken: pees },
-  vezeltypen: { l: 15.6, naam: 'langzame en snelle vezels', s: [[0, 'Langzame vezels zijn rood: veel myoglobine, haarvaten en mitochondriën.'], [5.2, 'In snelle vezels splitst myosine ATP sneller. Ze verkorten dus sneller.'], [10.4, 'Snelle vezels raken snel vermoeid. Langzame houden het lang vol.']], teken: vezeltypen }
+  vezeltypen: { l: 15.6, naam: 'langzame en snelle vezels', s: [[0, 'Langzame vezels zijn rood: veel myoglobine, haarvaten en mitochondriën.'], [5.2, 'In snelle vezels splitst myosine ATP sneller. Ze verkorten dus sneller.'], [10.4, 'Snelle vezels raken snel vermoeid. Langzame houden het lang vol.']], teken: vezeltypen },
+  ...BINDPROCES
 };
 void ran; void membraan; void poort; void pomp; void CA;
