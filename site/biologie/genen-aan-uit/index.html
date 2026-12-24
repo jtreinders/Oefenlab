@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genen aan en uit – operon, epigenetica en RNA-interferentie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/genen-aan-uit/index.html">
+<meta name="description" content="Zet een operon aan met lactose, rol DNA los en blokkeer mRNA. Leer hoe cellen met hetzelfde DNA toch verschillen. Met oefenvragen (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Genen aan en uit</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=genen-aan-uit">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij Genen aan en uit"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Genexpressie en differentiatie; regeling bij bacteriën met operon, operator en repressor; regeling bij eukaryoten met transcriptiefactoren, enhancers en silencers; epigenetica met acetylering, methylering en X-inactivatie; RNA-interferentie met miRNA en siRNA; actieve genen aantonen met cDNA en een microarray.</p>
+    <p><b>Sluit aan op.</b> <i>Van DNA naar eiwit</i> gaat vooraf: daar staan transcriptie, splicing en translatie. CRISPR-Cas staat niet in dit lab.</p>
+    <p><b>Vereenvoudigd.</b> Bij het lac-operon bindt in de cel niet lactose zelf aan de repressor, maar allolactose, dat uit lactose ontstaat. De remming door glucose staat alleen in een vraag. Van de drie eiwitten splitst er één lactose; een ander haalt lactose de cel in. Het trp-operon heeft in het echt vijf genen. De lus tussen enhancer en promotor is schematisch. Methylgroepen op histonen kunnen genen ook juist activeren; hier staat alleen de remmende werking. Bij miRNA is het stuk van zeven of acht basen aan de 5'-kant het belangrijkst.</p>
+    <p><b>Model.</b> De percentages bij <i>Regel een menselijk gen</i>, de grens bij <i>Verander het chromatine</i> en de uitslag van de microarray zijn verzonnen. Bij de lapjeskat is de keuze per cel toeval; in het echt vermengen cellen zich tijdens de groei.</p>
+    <p><b>Let op in de klas.</b> Epigenetische verschillen worden in het nieuws soms groter gemaakt dan het onderzoek laat zien. Overdracht op kinderen is bij mensen nog omstreden.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>genexpressie, genregulatie, operon, lac-operon, trp-operon, lactose, tryptofaan, operator, promotor, repressor, regulatorgen, structuurgen, transcriptiefactor, enhancer, silencer, activator, TATA-box, epigenetica, epigenoom, acetylering, methylering, histon, chromatine, heterochromatine, euchromatine, lichaampje van Barr, X-inactivatie, lapjeskat, differentiatie, stamcel, RNA-interferentie, miRNA, siRNA, dicer, RISC, cDNA, reverse transcriptase, microarray, knock-out.</p>
+<p>Biologie · DNA en erfelijkheid · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen waarom cellen met hetzelfde genoom verschillen.</li><li>Je kunt de regeling van een operon beschrijven en het gevolg van een mutatie voorspellen.</li><li>Je kunt de rol van transcriptiefactoren, enhancers en silencers uitleggen.</li><li>Je kunt uitleggen hoe acetylering, methylering en X-inactivatie de genexpressie beïnvloeden.</li><li>Je kunt uitleggen hoe miRNA en siRNA de translatie remmen en cellen beschermen.</li><li>Je kunt uitleggen hoe je actieve genen aantoont en een microarray aflezen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/dna-kopieren/index.html">DNA kopiëren en lezen</a></li><li><a href="../../biologie/dna-naar-eiwit/index.html">Van DNA naar eiwit</a></li><li><a href="../../biologie/dna-veranderen/index.html">DNA veranderen en veredelen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
