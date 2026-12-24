@@ -13251,5 +13251,38 @@
       "biologie/genen-aan-uit/inhoud.js",
       "biologie/genen-aan-uit/vragen.js"
     ]
+  },
+  {
+    "id": "frans-grammatica-bovenbouw",
+    "publicatiedatum": null,
+    "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
+    "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
+    "vak": "frans",
+    "lab": "frans/grammatica/futur-simple.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2257
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/werkwoorden-ir-re.js",
+      "frans/grammatica/onregelmatig-1.js",
+      "frans/grammatica/onregelmatig-2.js",
+      "frans/grammatica/imperatif.js",
+      "frans/grammatica/futur-simple.js",
+      "frans/grammatica/conditionnel.js",
+      "frans/grammatica/wederkerend-verleden.js",
+      "frans/grammatica/vergelijken.js",
+      "frans/grammatica/bijwoord.js",
+      "frans/grammatica/voorwerp.js",
+      "frans/grammatica/y.js",
+      "frans/grammatica/voorzetsels-landen.js",
+      "frans/grammatica/qui-que.js",
+      "frans/grammatica/wat-vertalen.js",
+      "frans/grammatica/woordvolgorde.js"
+    ]
   }
 ]
