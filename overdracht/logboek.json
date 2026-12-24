@@ -12119,6 +12119,27 @@
     ]
   },
   {
+    "id": "techniek-storingen-proces-20261224",
+    "publicatiedatum": null,
+    "titel": "Storingen zien in het beeld",
+    "omschrijving": "Bouw je bij Storingzoeken een storing in, dan zie je die nu ook: een schakelaar die open staat, tandwielen die los draaien of een lampje dat uit blijft. Ook zie je hoe sap uit appels wordt geperst.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2186
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/storingsdiagnoselab/app.js",
+      "techniek/storingsdiagnoselab/beeld.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

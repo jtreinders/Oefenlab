@@ -46,7 +46,8 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
   }
   function draw(){
     const values=active.repaired?active.current.normal:active.current.values;
-    drawMachine(system,values,elapsed,active,thermal);
+    // In Vrij proberen bouwt de leerling de storing zelf in; dan mag het beeld hem laten zien. In Oefenen pas na de meting.
+    drawMachine(system,values,elapsed,active,thermal,mode!=='oefen');
     if(ladder)ladder(new Map(active.history.filter(entry=>!active.repaired||entry.after).map(entry=>[entry.id,entry.value])));
   }
   function animate(now){
