@@ -49,3 +49,16 @@ export function oxytocine(duur = 12, geboorte = 10) { const uit = []; let x = 1;
 
 /* ---------- botmassa in procenten na een aantal jaren ---------- */
 export function bot({ pth = false, oestrogeen = true, beweging = true }, jaren = 20) { const af = 1 + (pth ? 1.1 : 0) + (oestrogeen ? 0 : .7), op = 1 + (beweging ? 0 : -.35); return Array.from({ length: jaren + 1 }, (_, j) => ({ j, m: Math.max(35, 100 * Math.exp((op - af) * .02 * j)) })); }
+
+/* ---------- korte en lange stress (tijd in minuten, rust = 1) ----------
+   Adrenaline volgt de zenuw binnen enkele minuten. Cortisol loopt via CRH en ACTH en remt beide.
+   De tijden en hoogten zijn voorbeeldwaarden; de volgorde en de vorm kloppen. */
+export const STRESS = { start: 20, kort: 5, lang: 150, eind: 240 };
+export function stress({ duur = 'kort', rem = true } = {}) {
+  const uit = [], dt = .1, van = STRESS.start, tot = van + STRESS[duur]; let a = 1, crh = 1, acth = 1, cort = 1;
+  for (let i = 0; i <= STRESS.eind / dt; i++) {
+    const t = i * dt, aan = t >= van && t < tot, m = rem ? klem(1.6 - .6 * cort, .15, 1) : 1; if (i % 10 === 0) uit.push({ t: Math.round(t), a, crh, acth, cort });
+    a += dt * ((aan ? 1 + 4 * (.45 + .55 * Math.exp((van - t) / 25)) : 1) - a) / 2; crh += dt * ((aan ? 5 : 1) * m - crh) / 4; acth += dt * (crh * m - acth) / 8; cort += dt * (acth - cort) / 35;
+  }
+  return uit;
+}
