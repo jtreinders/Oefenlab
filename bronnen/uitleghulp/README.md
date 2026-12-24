@@ -17,6 +17,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`) |
 | Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
 | Platentektoniek en aardbevingen | `site/aardrijkskunde/platentektonieklab/uitleghulp.js` |
+| Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
 
 ## Een lab toevoegen
 
@@ -25,6 +26,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
    Verklap nooit het antwoord van een oefenvraag: gebruik eigen getallen.
 3. Roep in de tekenfunctie van Uitleg `UitlegHulp.html(id, HULP, { titel, laatste })` aan en daarna `UitlegHulp.koppel({ gaNaar })`.
 4. Zet het lab in `LABS` in `controle.mjs`.
+
+Een biologielab op `labschil.js` gaat korter: geef de stappen in `REEKSEN` een `id`, schrijf `uitleghulp.js` in de map van het lab,
+geef `hulp: HULP` mee in `lab.js` en zet in `controle.mjs` één regel `bio('Naam', 'map')`. Zet een tabel in een hulptekst in
+`<div class="tabelvak">`: dan past hij ook op een telefoon (`biologie/labschil.css`).
 
 ## Controleren
 
