@@ -5,16 +5,26 @@ import { drawRaffinage } from './raffinagebeeld.js';
 const C = {
   ink: '#243c51', seam: '#546d80', metal: '#c4d2de', light: '#edf3f7', paper: '#f5f9fc',
   purple: '#674d9a', blue: '#186993', cyan: '#39aeca', orange: '#bd551f', gold: '#c5832c',
-  green: '#147c73', clear: '#b3dae8', sludge: '#99662f', signal: '#7757a0'
+  green: '#147c73', clear: '#b3dae8', sludge: '#99662f', signal: '#7757a0', mantel: '#a8323e'
 };
 const WIDTH = 760;
 const HEIGHT = 440;
 const tau = 2 * Math.PI;
 const mix = (x, y, f) => x + (y - x) * f;
+const KOUD = 18, HEET = 113;
 const heatColor = temperature => {
-  const scale = Math.max(0, Math.min(1, (temperature - 18) / 95));
-  return `hsl(${mix(204, 21, scale)} 58% 65%)`;
+  // Van blauw via bijna wit naar oranje, dus zonder groen ertussen.
+  const scale = 2 * Math.max(0, Math.min(1, (temperature - KOUD) / (HEET - KOUD))), k = scale < 1 ? 0 : 1;
+  const stops = [[112, 178, 219], [240, 226, 204], [226, 120, 66]];
+  return `rgb(${stops[k].map((v, i) => Math.round(mix(v, stops[k + 1][i], scale - k))).join(' ')})`;
 };
+// Kleurenschaal bij het beeld, van koud naar heet.
+function temperatuurschaal(d, x, y) {
+  for (let i = 0; i < 24; i++) d.rect(x + i * 5, y, 5.6, 12, heatColor(KOUD + (HEET - KOUD) * (i + 0.5) / 24));
+  d.rect(x, y, 120, 12, null, C.seam);
+  d.label(`${KOUD} °C`, x - 6, y + 12, { align: 'right', size: 14 });
+  d.label(`${HEET} °C`, x + 126, y + 12, { size: 14 });
+}
 const tr = (point, scale, dx, dy) => [dx + point[0] * scale, dy + point[1] * scale];
 
 class Drawing {
@@ -236,8 +246,9 @@ function stirred(d, v, kind) {
   // De mantel is één doorgaand kanaal: wat erin gaat, komt eruit. Bij koelen stroomt er koelwater.
   const koelt = crystallizer || batch && v.phase === 'Koelen';
   const mantel = batch && v.phase !== 'Verwarmen' && v.phase !== 'Koelen' ? 0 : 0.56;
-  d.pipe([[87, 264], [229, 264]], koelt ? C.blue : C.orange, mantel, 14);
-  d.pipe([[512, 226], [620, 226]], koelt ? C.blue : C.orange, mantel, 14);
+  d.pipe([[87, 264], [229, 264]], koelt ? C.green : C.mantel, mantel, 14);
+  d.pipe([[512, 226], [620, 226]], koelt ? C.green : C.mantel, mantel, 14);
+  temperatuurschaal(d, 86, 405);
   d.tag(koelt ? 'Koelmantel' : 'Warmtemantel', 75, 232, [239, 251]);
   const surface = tank(d, x, y, w, h, v.level, heatColor(v.temp));
   motor(d, 345, 46, 54, 45, d.phase * v.rpm / 60);
@@ -281,8 +292,9 @@ function tube(d, v) {
     d.flange(x - 17, 94, 34, 247);
     d.rect(x - 11, 104, 22, 232, '#e9eef2', C.seam, 4);
   }
-  d.pipe([[97, 81], [207, 81], [207, 108]], C.orange, v.flow, 14);
-  d.pipe([[504, 327], [504, 370], [646, 370]], C.orange, v.flow, 14);
+  d.pipe([[97, 81], [207, 81], [207, 108]], C.mantel, v.flow, 14);
+  d.pipe([[504, 327], [504, 370], [646, 370]], C.mantel, v.flow, 14);
+  temperatuurschaal(d, 86, 405);
   d.pipe(path, C.blue, 0, 26);
   const hits = [];
   for (let i = 0; i < path.length - 1; i++) {
@@ -306,7 +318,7 @@ function tube(d, v) {
   d.label('Reactormengsel', 691, 270, { align: 'right', strong: true });
   d.tag('Warmtemantel', 364, 59, [393, 109], 'right');
   d.code('TT', 579, 318);
-  d.label('Warmtedrager uit', 656, 395, { align: 'right', color: C.orange });
+  d.label('Warmtedrager uit', 656, 395, { align: 'right', color: C.mantel });
   return [[61, 110, 108, 64], [145, 91, 429, 254], [558, 257, 144, 81]];
 }
 

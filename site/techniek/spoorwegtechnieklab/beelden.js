@@ -66,7 +66,9 @@ function electricTrain(d,p,s,outside){
     if(a.electrical<0)d.arrow(290,103,238,103,electric);
     else d.arrow(238,103,290,103,electric);
   }
-  if(p.command<0&&a.heat>0)d.arrow(479,220,449,244,gold);
+  if(p.command<0&&a.heat>0){
+    d.box(434,129,62,15,'#f0c98d',gold);d.arrow(465,128,465,108,gold);d.text(504,134,'Warmte in remweerstand',gold,14);
+  }
   d.krachten([a.force/1000],104,'kN')(350,322,a.force/1000,0);
 }
 function engine(d,x,y,angle){
@@ -396,7 +398,8 @@ function blocks(d,p,s,outside){
       d.stroke(Array.from({length:20},(_,j)=>pos(block+j/19)),'#bc6246',7);
     }
   });
-  d.part(1,()=>{
+  // Bij ERTMS staan er geen seinen langs het spoor: de machinist krijgt de rijtoestemming in de cabine.
+  if(p.system!==2)d.part(1,()=>{
     for(let i=0;i<6;i++){
       const [x,y]=pos(i);
       d.box(x-6,y-9,12,18,ink);
@@ -413,6 +416,7 @@ function blocks(d,p,s,outside){
   d.text(246,203,'Remweg: '+Math.round(headway(p).distance)+' m',force,14);
   d.text(246,227,'Oranje spoor = bezet',dark,14);
   if(p.system===2){
+    d.text(246,250,'Paarse lijn = rijtoestemming',electric,14);
     const first=s.trains[0];
     const end=first.x+Math.min(1.7,(first.v*first.v/(2*p.decel))/p.block);
     d.stroke(Array.from({length:18},(_,i)=>{

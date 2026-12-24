@@ -231,9 +231,9 @@ function rotor(angle, rotating, field = false) {
     Array.from({length: field ? 6 : 2}, (_, i) => rotate(layer(-31,-83,62,20,i % 2 ? 'n-type' : 'p-type'),
       250,121,i * (field ? 60 : 180))).join('');
   const hub = rotate(circle(0,0,35,'metal') + rect(-31,-11,62,22,'copper',6) +
-    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,field ? 0 : a);
+    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,a);
   const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,a) : '';
-  return stator + hub + indicator + text(250,233, field ? 'Draaiveld · elektrische hoek' : 'Stator en rotor') +
+  return stator + hub + indicator + text(250,233, field ? 'Rotor volgt het draaiveld · zonder slip' : 'Stator en rotor') +
     (rotating && !field ? `<path class="field-arrow" d="M${rotating > 0 ? '332,90 Q361,121 331,155' : '331,155 Q361,121 332,90'}" marker-end="url(#section-arrow)"/>` : '');
 }
 

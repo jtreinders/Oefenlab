@@ -68,14 +68,15 @@ function solarArt() {
     label(395, 123, 'Voorraadvat') + arrows('M461 153H497 M461 178H497 M450 201H486'), 358, 90, 171, 169)}
   ${part('spiraal', label(411, 226, 'Spiraal'), 370, 135, 111, 95)}
   ${part('pomp', label(237, 276, 'Pomp'), 220, 229, 75, 58)}
-  ${valve(529, 182)}${label(517, 212, 'Afname', 'end')}`;
+  ${valve(538, 144)}${label(556, 116, 'Afname', 'end')}${label(556, 262, 'Koud water in', 'end')}`;
 }
 const solarPipes = [
   ['M122 143L149 120L116 104L94 123L125 137L152 114L124 96L142 84', 'ret', 'collector', 'flow'],
   ['M142 84H290V145H379', 'collector', 'collector', 'flow'],
   ['M379 145H455Q465 145 465 153Q465 161 455 161H391Q382 161 382 169Q382 177 391 177H455Q465 177 465 185Q465 193 455 193H391V214H294', 'collector', 'ret', 'flow'],
   ['M294 214V248H69V143H122', 'ret', 'ret', 'flow'],
-  ['M498 144H535V182H550', 'tank', 'tank', 'draw'],
+  ['M498 144H556', 'tank', 'tank', 'draw'],
+  ['M556 236H498', 'cold', 'cold', 'draw'],
 ];
 function airArt() {
   return `${box(23, 64, 230, 199, 'room')}${box(279, 62, 255, 201)}
