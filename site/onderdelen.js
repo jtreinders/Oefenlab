@@ -3160,6 +3160,13 @@ window.ONDERDELEN = [
     bestand: "biologie/dna-veranderen/index.html"
   },
   {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Fotosynthese van dichtbij", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase.",
+    plaatje: "img/fotosynthese-vwo.jpg",
+    bestand: "biologie/fotosynthese-vwo/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
