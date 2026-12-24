@@ -80,34 +80,42 @@ export function vierstangBeeld(p,s,t,v) {
 export function vliegwielBeeld(p,s,t,v) {
   const plot=grafiek(v.overlay,'Krukhoek (°)','Toerental (omw/min)','Vliegwiel',s.reeks,[graden(s.hoek),s.rpm],{x:360});
   if(plot)return plot;
-  return `${lagerblok(138,186)}${shaft(115,186,225,19)}
-    <g transform="translate(328 186)" filter="url(#diepte)">
-    <circle r="118" fill="url(#snede)" stroke="#22354a" stroke-width="2"/>${naaf(109,s.hoek,orange)}</g>
-    ${label('Vliegwielrand',523,106,407,112,'end')}${label('Krukas',68,98,156,174)}
+  // Schuin van opzij gezien: de as gaat door het midden van het wiel heen.
+  return `${lagerblok(138,186)}${lagerblok(520,186)}${shaft(328,186,236,19)}
+    <g transform="translate(346 186) scale(.5 1)"><circle r="118" fill="#7f93a5" stroke="#22354a" stroke-width="3"/></g>
+    <path d="M328 68H346V304H328Z" fill="#8fa3b4"/><path d="M328 68H346M328 304H346" stroke="#22354a" stroke-width="2"/>
+    <g transform="translate(328 186) scale(.5 1)">
+    <circle r="118" fill="url(#snede)" stroke="#22354a" stroke-width="3"/>${naaf(109,s.hoek,orange)}</g>
+    ${shaft(115,186,213,19)}
+    ${label('Vliegwielrand',523,86,374,104,'end')}${label('Krukas',68,98,156,174)}
     ${text('Bekijk de markering en het toerental tijdens één omwenteling.',320,334)}`;
 }
 
 export function koppelingBeeld(p,s,t,v) {
   const plot=grafiek(v.overlay,'Tijd in het model (s)','Uitgaand toerental (omw/min)','Uitgaande as',s.reeks,[s.tijd,s.uitRpm],{x:6,y:p.rpm});
   if(plot)return plot;
+  // Ontkoppeld: de drukplaat wijkt terug en de wrijvingsplaat komt vrij van het vliegwiel. Gekoppeld: alles ligt tegen elkaar.
+  const los=p.pedaal==='Ingetrapt', plaat=los?9:-20, druk=los?18:-20;
   const veren=repeat(3,i=>{
     const y=114+i*69;
-    return `<path d="M380 ${y}h9l5 -7 8 14 8 -14 8 14 8 -14 5 7h8" fill="none" stroke="#34516a" stroke-width="3"/>`;
+    const x=380+druk, w=(439-x)/6;
+    return `<path d="M${x} ${y}h${w}l${w/2} -7 ${w} 14 ${w} -14 ${w} 14 ${w/2} -7h${w}" fill="none" stroke="#34516a" stroke-width="3"/>`;
   });
   return `<path d="M56 185H580" stroke="#7f93a8" stroke-dasharray="5 5"/>${lagerblok(110,185)}${lagerblok(530,185)}
   ${shaft(60,185,235,26)}${shaft(332,185,242,22)}
   <rect x="263" y="79" width="29" height="212" rx="5" ${staal}/>
   <path d="M292 85H444V110 M292 284H444V261" fill="none" stroke="#546d83" stroke-width="12"/>
-  <rect x="312" y="96" width="13" height="178" rx="3" fill="url(#koper)" stroke="#22354a"/>
+  <g transform="translate(${plaat} 0)"><rect x="312" y="96" width="13" height="178" rx="3" fill="url(#koper)" stroke="#22354a"/>
   <rect x="325" y="103" width="15" height="164" ${staal}/>
-  <rect x="340" y="97" width="16" height="176" rx="3" fill="url(#koper)" stroke="#22354a"/>
-  <rect x="356" y="95" width="24" height="180" rx="3" ${staal}/>${veren}
-  <path d="M290 100H312M290 267H312M340 100H356M340 267H356" stroke="${s.slipVermogen>20?'#af471e':'#586f87'}" stroke-width="4"/>
+  <rect x="340" y="97" width="16" height="176" rx="3" fill="url(#koper)" stroke="#22354a"/></g>
+  <rect x="${356+druk}" y="95" width="24" height="180" rx="3" ${staal}/>${veren}
+  ${!los&&s.slipVermogen>20?`<path d="M292 98V272M336 98V272" stroke="#e0561f" stroke-width="4" stroke-dasharray="5 7"/>`:''}
+  ${los?`<path d="M404 300H440" stroke="#af471e" stroke-width="4" marker-end="url(#pijl)"/>`:''}
   <g transform="translate(190 185) scale(.28 1)">${naaf(47,s.hoekIn,orange)}</g>
   <g transform="translate(472 185) scale(.28 1)">${naaf(39,s.hoekUit,blue)}</g>
-  ${label('Vliegwiel',79,51,271,86)}${label('Wrijvingsplaat',320,45,331,97)}
-  ${label('Drukplaat en veren',574,61,369,98,'end')}
-  ${text(s.synchroon?'Beide assen draaien even snel':'De platen slippen zolang de toerentallen verschillen',320,331)}`;
+  ${label('Vliegwiel',79,51,271,86)}${label('Wrijvingsplaat',320,45,331+plaat,97)}
+  ${label('Drukplaat en veren',574,61,369+druk,98,'end')}
+  ${text(los?'Ontkoppeld: de plaat ligt vrij en brengt geen koppel over':s.synchroon?'Beide assen draaien even snel':'De platen slippen zolang de toerentallen verschillen',320,331)}`;
 }
 
 export function lagerBeeld(p,s,t,v) {
@@ -120,7 +128,8 @@ export function lagerBeeld(p,s,t,v) {
     <circle r="83" fill="none" stroke="${s.film>=1?'#3998b3':'#d69b65'}" stroke-width="${Math.min(10,4+s.film*3)}"/>
     <circle r="67" ${staal}/><circle r="52" fill="url(#gietwerk)" stroke="#22354a"/>
     <path d="M0 0V-42" stroke="#22354a" stroke-width="7" transform="rotate(${graden(s.rot)})"/>
-    ${repeat(BALLEN,i=>`<g transform="rotate(${graden(s.kooi)+i*360/BALLEN})"><circle cy="-82" r="14" fill="url(#staal)" stroke="#22354a" stroke-width="2"/></g>`)}
+    <g data-kooi transform="rotate(${graden(s.kooi)})"><circle r="82" fill="none" stroke="#7a5a24" stroke-width="9"/><circle r="82" fill="none" stroke="#d9b65c" stroke-width="6"/></g>
+    ${repeat(BALLEN,i=>`<g transform="rotate(${graden(s.kooi)+i*360/BALLEN})"><circle cy="-82" r="17" fill="#d9b65c" stroke="#7a5a24" stroke-width="1.5"/><circle cy="-82" r="14" fill="url(#staal)" stroke="#22354a" stroke-width="2"/></g>`)}
     <path d="M-95 0H-108L-104 -7H-96Z" fill="${p.loopbaan==='Put in de buitenring'?'#af471e':'#b0c1cf'}" transform="rotate(90)"/>
     ${v.flow?`<path d="M0 -155V-116" stroke="#af471e" stroke-width="4" marker-end="url(#pijl)"/>`:''}
   </g>
