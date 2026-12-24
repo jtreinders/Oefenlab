@@ -15,7 +15,7 @@ const screws=(a,b)=>[0,1].map(i=>`<circle cx="${a+i*19}" cy="${b}" r="3" fill="#
 const STROOM=380;
 const tank=(p,s)=>{
   const y=188-148*s.y/1.4;
-  const [qin,qout]=flows(p,s);
+  const [qin,qout]=flows(p,s), stand=Math.min(1,Math.max(0,s.u));
   return `${pipe('M48 53H314V72','#127b96',-s.moved[0]*STROOM)}
     ${pipe('M410 184H504V214H565','#127b96',-s.moved[1]*STROOM)}
     <ellipse cx="327" cy="208" rx="109" ry="12" fill="#344c60" opacity=".17"/>
@@ -30,8 +30,9 @@ const tank=(p,s)=>{
     <rect x="354" y="${Math.min(177,Math.max(46,y-4))}" width="13" height="8" rx="3" fill="#ffd26a"/>
     ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M389 ${188-i*21}h12" stroke="#425766"/>`).join('')}
     <path d="M100 42l22 10-22 10zm44 0l-22 10 22 10z" fill="#e1ae55" stroke="#425766" stroke-width="2"/>
-    <path d="M122 53V35" stroke="#425766" stroke-width="4"/><rect x="103" y="22" width="38" height="18" rx="4" fill="url(#steel)"/>
-    <text x="52" y="84">Regelklep</text><text x="452" y="172">Afvoer</text>
+    <rect data-doorgang="${stand.toFixed(2)}" x="117" y="47" width="10" height="12" fill="#127b96"/><rect x="117" y="${46-13*stand}" width="10" height="13" fill="#324656"/>
+    <path d="M122 ${47-13*stand}V${32-13*stand}" stroke="#425766" stroke-width="4"/><rect x="103" y="${21-13*stand}" width="38" height="13" rx="4" fill="url(#steel)"/>
+    <text x="52" y="84">Regelklep ${Math.round(100*stand)}% open</text><text x="452" y="172">Afvoer</text>
     ${display(457,44,'Niveausensor',fmt(s.measured??s.y)+' m')}`;
 };
 const heat=(p,s)=>{

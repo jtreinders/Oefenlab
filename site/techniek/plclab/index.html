@@ -112,6 +112,8 @@ let I0=K.installatie(A.inst),S=K.nieuweToestand(A.inst),M=K.nieuwGeheugen(I0),IN
 function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,ladder:A.ladder});}
 function reset(id=A.inst){A.inst=id;I0=K.installatie(id);S=K.nieuweToestand(id);M=K.nieuwGeheugen(I0);IN=K.ingangen(I0,S,A.storing);A.dt0=0;A.vast=false;}
 let tijd=0;
+/** Afgelegde weg van de band in beeldpunten. Bij stoppen blijft hij staan waar hij is. */
+let bandWeg=0;
 /** Knop kort indrukken (puls). */
 function puls(k){S.knop[k]=1;setTimeout(()=>{S.knop[k]=0;},450);}
 /** Automatische bediening voor de uitleg en de vragen. */
@@ -169,10 +171,10 @@ function bandSvg(){
   o+=`<rect x="22" y="138" width="116" height="66" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="4 3"/>`;
   o+=lamp('lamp',390,170,!!M['Q0.1'],'#f59e0b','pakket klaar');
   // band
-  const off=loopt?(tijd*K.BAND.v*380)%24:0;
+  const off=bandWeg%24, spaak=x=>`<g transform="rotate(${(bandWeg/9*180/Math.PI)%360} ${x} 279)"><line x1="${x-7}" y1="279" x2="${x+7}" y2="279" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="279" r="2.5" fill="${ink}"/></g>`;
   o+=`<g data-deel="band"><rect x="20" y="268" width="380" height="22" rx="11" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`;
   for(let x=20-24+off;x<400;x+=24)if(x>24&&x<396)o+=`<line x1="${x}" y1="270" x2="${x}" y2="288" stroke="#9ca3af" stroke-width="2"/>`;
-  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/></g>`;
+  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/>${spaak(31)}${spaak(389)}</g>`;
   o+=`<line x1="389" y1="279" x2="404" y2="279" stroke="${ink}" stroke-width="5"/>`;
   o+=`<g data-deel="motor"><rect x="400" y="262" width="48" height="34" rx="5" fill="${loopt?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${tekst(424,284,'M',{a:'middle',s:15,b:true})}</g>`;
   // fotocel
@@ -296,7 +298,7 @@ let laatst=null;
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
   if(!document.hidden&&A.speelt&&!A.stil&&!A.vast){
-    A.dt0+=dt;tijd+=dt;
+    A.dt0+=dt;tijd+=dt;if(A.inst==='band'&&K.werkelijk(M,A.storing)('Q0.0'))bandWeg+=dt*K.BAND.v*380;
     while(A.dt0>=0.02){A.dt0-=0.02;if(A.demo)DEMO[A.inst](tijd);IN=K.ingangen(I0,S,A.storing);K.scan(I0,M,IN,0.02);K.proces(I0,S,M,0.02,A.storing);}
     tekenAlles();
   }

@@ -92,6 +92,8 @@ export function boormachine(p,s,t,v) {
   const profiel = boort ? (punt>y ? `H${x-rand} V${wand} L${x} ${punt} L${x+rand} ${wand} V${y}` : '') :
     `H${x-breedte} v${oud} h${2*breedte} v-${oud}`;
   const tap = p.gereedschap==='Machinetap';
+  // De spaangroef klimt langs de draaiende boor omhoog. Een tap draait langzaam, gelijk met zijn schroefgang.
+  const bezig = s.voortgang>0&&s.voortgang<1, draai = bezig?(t*(tap?7:24))%7:0;
   return werkvloer()+bed(110,279,438)+
     shaft(465,186,32,175)+r(454,83,63,183,'url(#matrijs)')+lijn('M466 88V262','#c4d6e0',4)+
     r(270,63,238,53,frame,10)+r(306,109,67,37,staal)+
@@ -101,7 +103,8 @@ export function boormachine(p,s,t,v) {
     r(x-breedte*(boort?.75:.55),138,breedte*(boort?1.5:1.1),Math.max(2,top-138),'url(#staal)')+
     pad(p.gereedschap==='Verzinkboor'?`M${x-breedte*1.6} ${top} h${breedte*3.2} l-${breedte} 15 h-${breedte*1.2}Z`:
       `M${x-breedte*.75} ${top-12} h${breedte*1.5} v12 l-${breedte*.75} 13 -${breedte*.75} -13Z`,staal)+
-    repeat(Math.max(0,Math.floor((top-144)/7)),i=>lijn(`M${x-breedte*(boort?.72:.52)} ${144+i*7} l${breedte*(boort?1.44:1)} ${tap?-2:-5}`,tap?'#33495d':'#506a7e',tap?2:3))+
+    repeat(Math.max(0,Math.floor((top-144)/7)),i=>lijn(`M${x-breedte*(boort?.72:.52)} ${151+i*7-draai} l${breedte*(boort?1.44:1)} ${tap?-2:-5}`,tap?'#33495d':'#506a7e',tap?2:3))+
+    (boort&&bezig&&v.flow?repeat(4,i=>{const f=(t*.7+i/4)%1, hoog=top+(150-top)*f;return hoog<top?lijn(`M${x+Math.sin(f*14+i)*breedte*.45} ${hoog} q3 -4 6 0`,'#c2703a',2.2):'';}):'')+
     (s.goed&&s.voortgang>0&&s.voortgang<1&&v.flow?spanen(x,y,t):'')+
     stroom(v,`M${x+38} 137 v35`,t)+
     metLabels([[p.gereedschap,158,121,x,151],['Plaat in doorsnede',96,222,215,230],['Snijkant',437,173,x,top+9],[tap?'Schroefgang':'Spaangroef',521,227,x,top-20]]);
@@ -125,7 +128,7 @@ export function slijpmachine(p,s,t,v) {
     `<ellipse cx="${x}" cy="${y+31}" rx="33" ry="8" fill="#e36125" opacity="${s.warmte}"/>`+
     (v.flow&&s.voortgang>0&&s.voortgang<1?spanen(x,y+21,t):'')+
     (p.koeling==='Aan'?stroom(v,`M${x+104} 193 Q${x+45} 182 ${x+14} 218`,t,'#1064a5'):'')+
-    metLabels([['Slijpschijf en korrels',86,105,x-36,143],['Contactzone',482,209,x,220],['Werkstuk',103,254,220,238]]);
+    metLabels([['Slijpschijf en korrels',86,105,x-36,143],['Contactzone',482,209,x,220],['Werkstuk',103,254,rond?x-24:220,rond?262:238]]);
 }
 
 export function snijkant(p,s,t,v) {
