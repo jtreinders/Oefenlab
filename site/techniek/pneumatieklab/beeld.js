@@ -1,17 +1,18 @@
-import {warmtekleur, warmteschaal, bearing, bolt, flow, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange, green} from '../machines/beeld.js';
+import {warmtekleur, warmteschaal, bearing, bolt, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, orange, green} from '../machines/beeld.js';
 import {atmospheric, compressor, ports, valve} from './model.js';
 
 export function compressorView(p,r,t,v) {
   const warm=v.overlay==='Temperatuur', legenda=(lx,ly)=>warm?warmteschaal(lx,ly,110,0,300):'';
   const x = 176+(r.volume-0.008)*475;
-  const left = 'M51 112 H153 V157 H188';
-  const right = 'M160 205 H133 V246 H55';
+  const left = 'M51 112 H98 V166 H188';
+  const right = 'M168 202 H98 V246 H55';
   const pin = [465-38*Math.cos(2*Math.PI*t),184+38*Math.sin(2*Math.PI*t)];
   if (p.type === 'Schroefcompressor') return screwView(p,r,t,v,warm,legenda);
-  return `${pipe(left)}${pipe(right)}
+  const inlaat=r.state==='Aanzuigen'&&p.n>0, uitlaat=r.state==='Afvoeren', persdruk=warm?warmtekleur(r.temperature,0,300):'#dcf0f9';
+  return `${pipe('M51 112 H98 V166 H130',17)}${pipe('M130 202 H98 V246 H55',17)}
     <path d="M264 94 H422 Q461 86 509 123 Q570 177 520 243 Q484 278 432 271 H254Z" fill="url(#gietwerk)" stroke="#344b60" stroke-width="3"/>
     <circle cx="465" cy="184" r="60" fill="url(#staal)" stroke="#344b60" stroke-width="3"/>
-    ${repeat(7,i=>`<path d="M155 ${121+i*18} H318" stroke="#6c8194" stroke-width="8"/><path d="M155 ${118+i*18} H318" stroke="#d7e2ea" stroke-width="2"/>`)}
+    ${repeat(10,i=>`<path d="M${182+i*17} 116 V132 M${182+i*17} 234 V250" stroke="#5d7386" stroke-width="6"/>`)}
     <rect x="151" y="131" width="221" height="104" rx="12" fill="url(#snede)" stroke="#344b60" stroke-width="3"/>
     <rect x="162" y="149" width="217" height="69" fill="#eaf1f6" stroke="#344b60"/>
     <rect x="162" y="150" width="${x-162}" height="67" fill="${warm?warmtekleur(r.temperature,0,300):'url(#water)'}"/>
@@ -20,10 +21,14 @@ export function compressorView(p,r,t,v) {
     <rect x="${x}" y="148" width="23" height="72" rx="3" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
     <path d="M${x+4} 149 V218 M${x+9} 149 V218" stroke="#243a4b" stroke-width="2"/>
     ${bearing(465,184,22)}${bolt(...pin,8)}
-    ${valveCheck(153,144,r.state==='Aanzuigen',90)}${valveCheck(133,225,r.state==='Afvoeren',90)}
+    <path d="M112 140 H166 V228 H112Z" fill="url(#snede)" stroke="#30495d" stroke-width="2.5"/>
+    <path d="M110 157 H168 V175 H110Z M110 193 H126 V188 H150 V194 H168 V210 H150 V216 H126 V211 H110Z" fill="#dcf0f9"/>
+    <path d="M112 157 H166 M112 175 H166 M112 193 H126 V188 H150 V194 H166 M112 211 H126 V216 H150 V210 H166" fill="none" stroke="#30495d" stroke-width="1.8"/>
+    <g data-klep="${inlaat?'open':'dicht'}"><path d="M${inlaat?172:166} 153V179" stroke="#be5a28" stroke-width="5"/><path d="M${inlaat?172:166} 166H150M146 160V172" stroke="#30495d" stroke-width="2.5"/></g>
+    <g data-klep="${uitlaat?'open':'dicht'}"><path d="M${uitlaat?139:148} 190V214" stroke="#be5a28" stroke-width="5"/><path d="M127 202 ${repeat(5,i=>`L${127+((uitlaat?139:148)-127)*(i+1)/5} ${i%2?206:198} `)}" fill="none" stroke="#30495d" stroke-width="1.8"/></g>
     ${v.flow && r.state==='Aanzuigen'?flow(left,t):''}${v.flow && r.state==='Afvoeren'?flow(right,t,orange):''}
-    ${label('Inlaatklep',50,66,156,144)}${label('Cilinderkop',241,74,164,179)}
-    ${label('Zuiger',347,61,x,168)}${label('Krukas',537,77,465,184,'end')}${label('Persklep',60,290,132,227)}
+    ${label('Inlaatklep',50,66,166,157)}${label('Cilinderkop',241,74,164,179)}
+    ${label('Zuiger',347,61,x,168)}${label('Krukas',537,77,465,184,'end')}${label('Persklep',60,290,144,210)}
     ${legenda(455,318)}${text(r.state,328,330)}`;
 }
 
@@ -68,23 +73,52 @@ export function screwView(p,r,t,v,warm=false,legenda=()=>'') {
     ${legenda(110,322)}${text('Oranje rand: de kamer uit de metingen',warm?440:320,warm?332:304)}${text(r.state==='Stilstand'?'Stilstand':`${r.state} · ${r.state==='Aanzuigen'?'de kamer vult zich links':r.state==='Comprimeren'?'de kamer wordt korter, de druk stijgt':'lucht gaat de persopening in'}`,320,352)}`;
 }
 
+// Elk apparaat staat open in doorsnede. De bolletjes volgen één doorlopende weg: bruin is vuil, blauw is water, wit is lucht.
+const plekOp=(weg,f)=>{let rest=f*weg.lengte;for(let i=1;i<weg.p.length;i++){const l=weg.l[i-1];if(rest<=l||i===weg.p.length-1){const u=l?Math.min(1,rest/l):0;return [weg.p[i-1][0]+(weg.p[i][0]-weg.p[i-1][0])*u,weg.p[i-1][1]+(weg.p[i][1]-weg.p[i-1][1])*u];}rest-=l;}};
+const maakWeg=p=>{const l=p.slice(1).map((q,i)=>Math.hypot(q[0]-p[i][0],q[1]-p[i][1]));return {p,l,lengte:l.reduce((a,b)=>a+b,0)};};
 export function treatmentView(p,r,t,v) {
-  const lubricated=p.application==='Nevelgesmeerde luchtmotor';
-  const stages = [['Filter',86],['Waterafscheider',178],['Droger',276],['Reservoir',374],['Regelaar',480],...(lubricated?[['Olienevelaar',563]]:[])];
-  return `${pipe('M44 145 H597',17)}${stages.map(([name,x],i)=>`<g transform="translate(${x} 145)">
-    <path d="M-25 -22 H25 V16 L20 69 Q0 94 -20 69 L-25 16Z" fill="url(#gietwerk)" stroke="#304a60" stroke-width="2"/>
-    <rect x="-32" y="-19" width="64" height="26" rx="5" fill="url(#staal)" stroke="#304a60" stroke-width="2"/>
-    ${i===0?repeat(8,j=>`<path d="M${-17+j*4} 13 v42" stroke="${p.dirt>50?'#8b624d':'#557c94'}" stroke-width="2"/>`):''}
-    ${i===1?`<path d="M-17 63 Q0 56 17 63 Q11 80 0 80 Q-9 80 -17 63" fill="#399ec2"/><path d="M-13 25 q40 13 -2 23 q37 10 -3 13" fill="none" stroke="#2b6f90" stroke-width="2"/>`:''}
-    ${i===2?repeat(5,j=>`<path d="M-17 ${19+j*8} H17" stroke="#678da4" stroke-width="2"/>`):''}
-    ${i===3?`<rect x="-44" y="-32" width="88" height="153" rx="40" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><path d="M-42 14 H42 M-43 76 H43" stroke="#6a8297" stroke-width="2"/>`:''}
-    ${i===4?`<path d="M-14 -26 V-53 H14 V-26 M-18 -53 H18 V-64 H-18Z" fill="url(#staal)" stroke="#32465a"/><circle cx="26" cy="-32" r="15" fill="#fff" stroke="#30495d" stroke-width="2"/><path d="M26 -32 l${10*Math.cos(r.pressure/10*Math.PI-Math.PI)} ${10*Math.sin(r.pressure/10*Math.PI-Math.PI)}" stroke="#a64728" stroke-width="2"/>`:''}
-    ${i===5?`<path d="M-17 63 H17 Q9 82 0 81 Q-9 80 -17 63" fill="#c29446"/><path d="M0 67 V1" stroke="#8b673e" stroke-width="3"/>`:''}
-    ${bolt(-24,-5,4)}${bolt(24,-5,4)}
-    </g>${label(name,x,i%2?293:61,x, i%2?221:120,'middle')}`).join('')}
-    ${v.flow&&r.q>0?flow('M48 145 H587',t,cyan):''}
-    ${p.leak>0?`<path d="M569 155 V239" stroke="#874c32" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#pijl)"/>${text('Lekkage',570,264)}`:''}
-    ${text('Perslucht van de compressor',50,328,'start')}${text(v.overlay==='Druk'?`${r.pressure.toFixed(1)} bar overdruk naar verbruiker`:'Naar de verbruiker',590,328,'end')}`;
+  const nevel=p.application==='Nevelgesmeerde luchtmotor', stap=nevel?98:112, X=i=>62+i*stap, Y=112;
+  const kom=(x,vul='#eef7fb')=>`<path d="M${x-36} ${Y+16}H${x+36}V${Y+104}Q${x+36} ${Y+128} ${x} ${Y+128}Q${x-36} ${Y+128} ${x-36} ${Y+104}Z" fill="${vul}" stroke="#304a60" stroke-width="2.5"/>`;
+  const kop=x=>`<rect x="${x-40}" y="${Y-18}" width="80" height="36" rx="5" fill="url(#staal)" stroke="#304a60" stroke-width="2"/><path d="M${x-41} ${Y-8}H${x-22}V${Y+19}H${x-38} M${x+41} ${Y-8}H${x-7}V${Y+19}H${x+7}V${Y+8}H${x+41}" fill="#eef7fb"/>`;
+  const [xf,xs,xd,xb,xr,xo]=[0,1,2,3,4,5].map(X);
+  const naarBinnen=x=>[[x-40,Y],[x-28,Y],[x-28,Y+40]], naarBuiten=x=>[[x,Y+20],[x,Y],[x+40,Y]];
+  const weg=maakWeg([[4,Y],...naarBinnen(xf),[xf-28,Y+62],[xf,Y+62],...naarBuiten(xf),
+    ...naarBinnen(xs),[xs+24,Y+52],[xs-22,Y+66],[xs+18,Y+80],[xs,Y+86],...naarBuiten(xs),
+    ...naarBinnen(xd),[xd-28,Y+112],[xd,Y+112],...naarBuiten(xd),
+    [xb-36,Y],[xb-20,Y+40],[xb+16,Y+60],[xb+30,Y],[xr-40,Y],[xr-14,Y],[xr-10,Y+26],[xr+4,Y+16],[xr+12,Y],...(nevel?[[xo-40,Y],[xo-12,Y+4],[xo+12,Y+4],[xo+40,Y]]:[]),[636,Y]]);
+  const deel=(x,y)=>{let best=0,min=1e9;for(let k=0;k<=400;k++){const q=plekOp(weg,k/400),a=Math.hypot(q[0]-x,q[1]-y);if(a<min){min=a;best=k/400;}}return best;};
+  const naFilter=deel(xf-14,Y+62), naCycloon=deel(xs+18,Y+80), naDroger=deel(xd,Y+60), naOlie=nevel?deel(xo+4,Y+4):2;
+  const N=66, beweegt=v.flow&&r.q>0;
+  // Per zes bolletjes: één vuil en twee vocht. t loopt rond, daarom schuift alles per ronde precies zes plaatsen op.
+  const lucht=Array.from({length:N},(_,i)=>{const f=((i+(beweegt?t*6:0))/N)%1,[x,y]=plekOp(weg,f),soort=i%6;
+    const vuil=soort===0&&f<naFilter, olie=soort%3===0&&f>naOlie;
+    const nat=soort===2&&f<naCycloon&&p.wet>15||soort===4&&p.wet>40&&f<(p.dryer==='Aan'?naDroger:2);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${vuil||nat||olie?3.2:2.6}" fill="${vuil?'#8b5a3c':nat?'#1f7fb8':olie?'#d29a1f':'#fff'}" stroke="${vuil?'#5d3a25':nat?'#155a85':olie?'#8a6410':'#6f8fa3'}"/>`;}).join('');
+  const klep=r.pressure>=p.supply-.01?1:Math.min(1,.12+r.q/800), koek=Math.round(p.dirt/8), val=(beweegt?t*2:0)%1;
+  const vocht=p.dryer==='Aan'?Math.min(1,.25+p.wet/140):0;
+  const stages=[['Filter',xf],['Waterafscheider',xs],['Droger',xd],['Reservoir',xb],['Regelaar',xr],...(nevel?[['Olienevelaar',xo]]:[])];
+  return `${pipe(`M0 ${Y} H640`,17)}
+    ${kom(xf)}${kop(xf)}<path d="M${xf-18} ${Y+20}h7v76h-7z M${xf+11} ${Y+20}h7v76h-7z" fill="#e8d9bd" stroke="#7d6a4c" stroke-width="1.2"/><path d="M${xf-18} ${Y+96}H${xf+18}" stroke="#304a60" stroke-width="4"/>
+      ${repeat(koek,j=>`<circle cx="${xf+(j%2?21:-21)}" cy="${Y+28+(j*23)%66}" r="3" fill="#8b5a3c"/>`)}
+    ${kom(xs)}${kop(xs)}<path d="M${xs-34} ${Y+112}Q${xs} ${Y+106} ${xs+34} ${Y+112}Q${xs+28} ${Y+126} ${xs} ${Y+126}Q${xs-28} ${Y+126} ${xs-34} ${Y+112}Z" fill="#399ec2"/><path d="M${xs-22} ${Y+100}L${xs} ${Y+94}L${xs+22} ${Y+100}" fill="none" stroke="#304a60" stroke-width="3"/>
+      <path d="M${xs-28} ${Y+34}Q${xs+34} ${Y+42} ${xs+26} ${Y+52}Q${xs-34} ${Y+58} ${xs-24} ${Y+66}Q${xs+30} ${Y+72} ${xs+18} ${Y+82}" fill="none" stroke="#9cc3d3" stroke-width="2"/>
+      ${p.wet>15?[0,.4,.75].map((d,i)=>{const f=(val+d)%1;return `<path d="M${xs+(i%2?-32:32)} ${Y+58+48*f}q-3 5 0 6q3 -1 0 -6z" fill="#1f7fb8" stroke="#155a85"/>`;}).join(''):''}
+    ${kom(xd)}${kop(xd)}<path d="M${xd-18} ${Y+22}H${xd+18}V${Y+98}H${xd-18}Z" fill="#f7f3e8" stroke="#7d6a4c"/>${repeat(28,j=>`<circle cx="${xd-13.5+(j%4)*9}" cy="${Y+30+Math.floor(j/4)*10}" r="4.3" fill="${p.dryer!=='Aan'?'#e9e3d3':j/28>1-vocht?'#6fb1d6':'#f6d58d'}" stroke="#7d6a4c" stroke-width=".8"/>`)}
+      ${p.dryer!=='Aan'?text('uit',xd,Y+118):''}
+    <rect x="${xb-42}" y="${Y-34}" width="84" height="166" rx="38" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><rect x="${xb-34}" y="${Y-26}" width="68" height="150" rx="31" fill="#dcf0f9" stroke="#30495d" stroke-width="1.2"/>
+      ${repeat(Math.round(p.supply*5),j=>{const a=j*2.4+(beweegt?Math.sin(2*Math.PI*t+j)*.12:0),q=Math.sqrt((j+.5)/62);return `<circle cx="${(xb+29*q*Math.cos(a)).toFixed(1)}" cy="${(Y+49+64*q*Math.sin(a)).toFixed(1)}" r="2.6" fill="#fff" stroke="#6f8fa3"/>`;})}
+    <path d="M${xr-40} ${Y-18}H${xr+40}V${Y+44}H${xr-40}Z" fill="url(#snede)" stroke="#304a60" stroke-width="2.5"/><path d="M${xr-41} ${Y-9}H${xr-4}V${Y+9}H${xr-4}V${Y+36}H${xr-22}V${Y+9}H${xr-41}Z" fill="#cfe9f3"/><path d="M${xr-22} ${Y+18}H${xr-22}V${Y+36}H${xr+14}V${Y+16}H${xr-22}Z" fill="#cfe9f3"/><path d="M${xr+41} ${Y-9}H${xr-2}V${Y+16}H${xr+10}V${Y+9}H${xr+41}Z" fill="#eef7fb"/>
+      <path d="M${xr-26} ${Y+16}H${xr-3}M${xr+11} ${Y+16}H${xr+20}" stroke="#304a60" stroke-width="3.5"/><path d="M${xr+4} ${Y-28}V${Y+18+7*klep}" stroke="#304a60" stroke-width="3"/><path data-opening="${klep.toFixed(2)}" d="M${xr-5} ${Y+19+7*klep}H${xr+13}L${xr+4} ${Y+27+7*klep}Z" fill="#be5a28" stroke="#304a60" stroke-width="1.2"/>
+      <path d="M${xr-24} ${Y-18}V${Y-58}H${xr+32}V${Y-18}Z" fill="#f3f7fa" stroke="#304a60" stroke-width="2"/><path d="M${xr-22} ${Y-24}Q${xr+4} ${Y-28+7*klep} ${xr+30} ${Y-24}" fill="none" stroke="#7a3d2a" stroke-width="3"/>
+      <path d="M${xr+4} ${Y-26} ${repeat(7,j=>`L${xr+4+(j%2?-9:9)} ${Y-28-(24-p.set)*(j+1)/7} `)}" fill="none" stroke="#526a7e" stroke-width="2"/><path d="M${xr+4} ${Y-76+p.set*1.2}V${Y-52+p.set}M${xr-8} ${Y-76+p.set*1.2}h24" stroke="#304a60" stroke-width="5"/>
+      <path d="M${xr+34} ${Y-9}V${Y-30}" stroke="#30495d" stroke-width="4"/><circle cx="${xr+42}" cy="${Y-42}" r="15" fill="#fff" stroke="#30495d" stroke-width="2"/><path d="M${xr+42} ${Y-42} l${10*Math.cos(r.pressure/10*Math.PI-Math.PI)} ${10*Math.sin(r.pressure/10*Math.PI-Math.PI)}" stroke="#a64728" stroke-width="2"/>
+    ${nevel?`${kom(xo)}<rect x="${xo-40}" y="${Y-18}" width="80" height="36" rx="5" fill="url(#staal)" stroke="#304a60" stroke-width="2"/><path d="M${xo-41} ${Y-8}H${xo-24}L${xo-6} ${Y-2}H${xo+6}L${xo+24} ${Y-8}H${xo+41}V${Y+8}H${xo+24}L${xo+6} ${Y+8}H${xo-6}L${xo-24} ${Y+8}H${xo-41}Z" fill="#eef7fb"/>
+      <path d="M${xo-34} ${Y+66}H${xo+34}V${Y+104}Q${xo+34} ${Y+126} ${xo} ${Y+126}Q${xo-34} ${Y+126} ${xo-34} ${Y+104}Z" fill="#e2b04a"/><path d="M${xo} ${Y+8}V${Y+112}" stroke="#304a60" stroke-width="7"/><path d="M${xo} ${Y+6}V${Y+112}" stroke="#e2b04a" stroke-width="4"/>`:''}
+    <g data-lucht>${lucht}</g>
+    ${stages.map(([name,x],i)=>text(name,x,Y+(i%2&&nevel?168:150))).join('')}
+    ${p.leak>0?`<path d="M${nevel?632:624} ${Y+10}V${Y+34+p.leak/6}" stroke="#874c32" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#pijl)"/>${text('Lek',nevel?622:622,Y+84)}`:''}
+    <g font-size="13"><circle cx="40" cy="302" r="4" fill="#8b5a3c"/><text x="50" y="307">vuil</text><circle cx="100" cy="302" r="4" fill="#1f7fb8"/><text x="110" y="307">water</text><circle cx="172" cy="302" r="4" fill="#fff" stroke="#6f8fa3" stroke-width="1.5"/><text x="182" y="307">lucht</text>${nevel?'<circle cx="238" cy="302" r="4" fill="#d29a1f"/><text x="248" y="307">olie</text>':''}</g>
+    ${text('Van de compressor',36,336,'start')}${text(v.overlay==='Druk'?`${r.pressure.toFixed(1)} bar overdruk naar verbruiker`:'Naar de verbruiker',604,336,'end')}`;
 }
 
 // De twee doorlopende kanalen eindigen aan weerszijden van het zuigerpakket.
@@ -122,6 +156,9 @@ export function cylinderView(p,r,t,v) {
     <!-- Aansluitboringen lopen zichtbaar door de wand tot in de kamers. -->
     <path d="M143 234 V215 H157 V234Z" fill="${leftColor}" stroke="#314d65" stroke-width="1.5"/>
     <path d="M373 234 V215 H387 V234Z" fill="${rightColor}" stroke="#314d65" stroke-width="1.5"/>
+    ${p.type==='Met einddemping'?`<path d="M354 143H369V159H354Z M354 195H369V201H354Z M354 207H369V214H354Z" fill="url(#gietwerk)" stroke="#314d65" stroke-width="1.5"/><path d="M361 232V208" stroke="#b66d3d" stroke-width="5"/><path d="M361 209l-3 -5h6z" fill="#b66d3d"/>
+      <rect x="${x+9}" y="161" width="40" height="32" rx="3" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
+      ${v.flow&&r.extend&&r.speed>0&&x>304?`<path d="M340 206Q352 204 376 205" fill="none" stroke="${orange}" stroke-width="2.5" stroke-dasharray="4 4" stroke-dashoffset="${-(t*60)%8}"/>`:''}`:''}
     <rect x="388" y="165" width="36" height="24" rx="3" fill="#566d80" stroke="#243b50"/>
     ${shaft(x,177,260,20)}
     ${single?`<path d="M${x+11} 195 ${repeat(16,i=>`L${x+12+(388-x-12)*(i+1)/16} ${i%2?202:186} `)}" fill="none" stroke="#92623e" stroke-width="3"/>`:''}
@@ -131,11 +168,12 @@ export function cylinderView(p,r,t,v) {
     ${v.flow?routes.map(({d,kind})=>flow(d,t,kind==='toevoer'?blue:kind==='afvoer'?orange:green)).join(''):''}
     ${label('Bodemzijde',110,81,151,154)}${label('Zuiger',268,74,x,158)}
     ${label(single?'Retourveer':'Stangzijde',415,79,383,195)}
+    ${p.type==='Met einddemping'?label('Naald',330,262,361,228,'end'):''}
     ${label('Zuigerstang',609,139,x+235,177,'end')}
     <g font-size="13">
       <text x="63" y="285" fill="${r.extend?blue:orange}">${openingLeft}</text>
       <text x="499" y="285" text-anchor="end" fill="${single?green:r.extend?orange:blue}">${openingRight}</text>
-      <text x="320" y="307" text-anchor="middle">${p.type==='Met einddemping'?'Einddemping: afvoer wordt vlak voor de eindstand gesmoord.':single?'De veer brengt de zuiger terug; de veerkamer ademt.':'Aanvoer en afvoer verwisselen bij omkeren.'}</text>
+      <text x="320" y="307" text-anchor="middle">${p.type==='Met einddemping'?x>304&&r.extend?'De bus sluit de grote opening. Lucht kan alleen nog langs de naald.':'Vlak voor het einde sluit een bus de grote opening af.':single?'De veer brengt de zuiger terug; de veerkamer ademt.':'Aanvoer en afvoer verwisselen bij omkeren.'}</text>
     </g>
     ${text(r.speed>0?'Cilinder beweegt':r.net<=0?'Belasting houdt de cilinder tegen':'Cilinder staat stil · geen doorstroming',320,328)}
     ${v.overlay==='Druk'&&(!single||r.extend)?text(`${p.pressure.toFixed(1)} bar op de ${r.extend?'bodemzijde':'stangzijde'} tijdens dit commando`,320,351):''}`;

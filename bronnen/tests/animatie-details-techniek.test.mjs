@@ -59,3 +59,23 @@ test('schroef van opzij: elk blad blijft binnen de straal en de bladen wisselen 
   }
   assert.equal(beelden.size,6);
 });
+
+test('zuigercompressor: nooit beide kleppen tegelijk open, en ze gaan allebei wel een keer open', async () => {
+  const {modules}=await import('../../site/techniek/pneumatieklab/modules.js');
+  const m=modules.find(x=>x.id==='compressor'), p=Object.fromEntries(m.inputs.map(i=>[i.id,i.value])), standen=new Set();
+  for (let t=0;t<1;t+=.02) {
+    const stand=[...m.draw(p,m.model(p,t),t,{overlay:'Geen',flow:true}).matchAll(/data-klep="(\w+)"/g)].map(x=>x[1]).join();
+    assert.notEqual(stand,'open,open'); standen.add(stand);
+  }
+  assert.deepEqual([...standen].sort(),['dicht,dicht','dicht,open','open,dicht']);
+});
+
+test('luchtbehandeling: het beeld loopt na één ronde naadloos door en rekent overal', async () => {
+  const {modules}=await import('../../site/techniek/pneumatieklab/modules.js');
+  const m=modules.find(x=>x.id==='persluchtbehandeling');
+  for (const application of ['Verfspuitlijn','Nevelgesmeerde luchtmotor']) {
+    const p={...Object.fromEntries(m.inputs.map(i=>[i.id,i.value])),application};
+    const lucht=t=>{const h=m.draw(p,m.model(p,t),t,{overlay:'Geen',flow:true});assert.ok(!/NaN|undefined/.test(h));return h.match(/<g data-lucht>(.*?)<\/g>/s)[1].match(/<circle[^>]*>/g).sort().join();};
+    assert.equal(lucht(0),lucht(1));
+  }
+});

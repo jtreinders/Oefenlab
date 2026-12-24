@@ -169,9 +169,15 @@ function stoommachineSvg(th){
   o+=con?`<path d="M320 200 V94" fill="none" stroke="${ink}" stroke-width="12"/><path d="M320 202 V96" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`
         :`<path d="M320 200 V10" fill="none" stroke="${ink}" stroke-width="12"/><path d="M320 202 V10" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`;
   if(con){o+=`<g data-deel="condensor"><rect x="252" y="30" width="96" height="64" rx="8" fill="#eef6fd" stroke="${ink}" stroke-width="2"/>`;
-    for(let i=0;i<4;i++)o+=`<line x1="262" y1="${42+i*13}" x2="338" y2="${42+i*13}" stroke="${KL.water}" stroke-width="4"/>`;
-    o+=tekst(300,24,'condensor',{a:'middle',s:12,b:true})+tekst(300,108,'koelwater',{a:'middle',s:11})+`</g>`;
-    o+=wolk(262,84,76,8,5,KL.water,90,2.4);}
+    // Koelwater blijft in de buis. De stoom erbuiten wordt water, dat onderin wordt weggepompt.
+    const koel=[[398,76],[264,76],[264,61],[336,61],[336,46],[204,46]],lijn=koel.map(q=>q.join(' ')).join('L');
+    o+=`<rect x="253.5" y="87" width="93" height="6" fill="${KL.water}" opacity=".55"/><path d="M${lijn}" fill="none" stroke="${ink}" stroke-width="9"/><path d="M${lijn}" fill="none" stroke="#dbeafe" stroke-width="6"/>`;
+    o+=`<path d="M264 93V126H200" fill="none" stroke="${ink}" stroke-width="8"/><path d="M264 91V126H200" fill="none" stroke="#dbeafe" stroke-width="5"/>`;
+    if(!A.verberg){o+=stroom(koel,14,KL.water,.18,2.2)+stroom([[264,95],[264,126],[200,126]],5,KL.water,.35,2);
+      o+=stroom([[320,92],[314,84],[300,68],[290,53]],4,KL.gebruikt,.5,2.4)+stroom([[320,92],[330,69],[345,54]],3,KL.gebruikt,.5,2.4,.2);
+      [276,288,301,313,327].forEach((x,i)=>{const f=(tijd*.8+i*.37)%1;o+=`<path d="M${x} ${66+21*f*f-4}q-3 4 0 6q3 -2 0 -6z" fill="${KL.water}"/>`;});}
+    const hp=tijd*240;o+=`<circle cx="238" cy="126" r="11" fill="#fff" stroke="${ink}" stroke-width="2"/><g transform="translate(238 126) rotate(${-hp})">${[0,120,240].map(h=>`<path d="M0 0Q6 -2 5 -8" fill="none" stroke="${ink}" stroke-width="2.5" transform="rotate(${h})"/>`).join('')}</g>`;
+    o+=tekst(300,24,'condensor',{a:'middle',s:12,b:true})+tekst(353,94,'koelwater in',{s:11})+tekst(198,38,'uit',{s:11})+tekst(242,150,'condenspomp',{a:'middle',s:11})+`</g>`;}
   const uitStroomt=(fl==='uitlaat'&&pl>pU+0.05)||(fr==='uitlaat'&&pr>pU+0.05)||beweeg()&&(fl==='uitlaat'||fr==='uitlaat');
   if(uitStroomt&&!A.verberg)o+=stroom(uitPad,8,KL.gebruikt,0.6,3);
   // Keteldoorsnede: de stalen wand omlijst de stoomruimte en het water.
@@ -263,7 +269,7 @@ function stirlingSvg(th){
   o+=`<path d="M62 258 V36 H302" fill="none" stroke="${ink}" stroke-width="13"/><path d="M62 260 V36 H304" fill="none" stroke="#f3f0f6" stroke-width="9"/>`;
   o+=`<g data-deel="regenerator"><rect x="140" y="24" width="96" height="24" rx="4" fill="#efe6f3" stroke="${ink}" stroke-width="2"/>`;
   for(let i=0;i<10;i++)o+=`<line x1="${146+i*9}" y1="26" x2="${140+i*9+12}" y2="46" stroke="#a58bb5" stroke-width="1.2"/>`;
-  o+=`</g>`+wolk(142,26,92,20,Math.round(nGas*g.regen),KL.mid,0,2.4);
+  o+=`</g>`;
   // brander
   o+=`<g data-deel="brander"><rect x="58" y="344" width="110" height="12" rx="3" fill="#5b6470" stroke="${ink}" stroke-width="1.5"/>${A.verberg?'':vlammen(64,162,344,20)}</g>`;
   // hete cilinder
@@ -277,6 +283,10 @@ function stirlingSvg(th){
   // vliegwiel
   let sp='';for(let i=0;i<6;i++){const a=t+i*Math.PI/3;sp+=`<line x1="${SR.XC}" y1="${SR.YC}" x2="${SR.XC-60*Math.cos(a)}" y2="${SR.YC-60*Math.sin(a)}" stroke="${metaal2}" stroke-width="6"/>`;}
   o+=`<g data-deel="vliegwiel"><circle cx="${SR.XC}" cy="${SR.YC}" r="68" fill="none" stroke="${ink}" stroke-width="12"/><circle cx="${SR.XC}" cy="${SR.YC}" r="68" fill="none" stroke="#7b8592" stroke-width="9"/>${sp}</g>`;
+  // De buis komt in beide gasruimten uit. Het gas in de buis schuift heen en weer: weg van de kant waar de hoeveelheid afneemt.
+  o+=`<path d="M62 252 V290 H${hhead}" fill="none" stroke="${ink}" stroke-width="12"/><path d="M62 248 V290 H${hhead+2}" fill="none" stroke="#fff8f4" stroke-width="9"/><rect x="${SR.XC-34}" y="31.5" width="8" height="9" fill="#f3f0f6"/>`;
+  const buis=[[hhead,290],[62,290],[62,36],[SR.XC-27,36]],schuif=(1-g.heet)*1.1;
+  if(!A.verberg)for(let i=0;i<15;i++){const f=((i/15+schuif)%1+1)%1,[x,y]=langs(buis,f);o+=bol(x,y,f<.62?KL.heet:f<.79?KL.mid:KL.koud,2.4);}
   // zuigers en drijfstangen
   const wh=SR.XC-dh,wc=SR.YC-dc;MID=[(wh+pinX)/2,(SR.YC+pinY)/2];
   o+=`<g data-deel="zuigerH"><rect x="${hcrown}" y="263" width="${SR.pl}" height="54" fill="${metaal}" stroke="${ink}" stroke-width="2"/></g><g data-deel="zuigerK"><rect x="${SR.XC-27}" y="${ccrown}" width="54" height="${SR.pl}" fill="${metaal}" stroke="${ink}" stroke-width="2"/></g><g data-deel="drijfstangen">`+
