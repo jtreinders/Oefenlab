@@ -13081,5 +13081,24 @@
       "scheikunde/enzymen/regeling.js",
       "scheikunde/enzymen/enzymkern.js"
     ]
+  },
+  {
+    "id": "fotosynthese-voeding",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese van dichtbij: mineralen en bloemkleur",
+    "omschrijving": "Laat een voedingselement weg en zie welke bladeren verkleuren. Verander de pH in een bloem en volg hoe een plant stikstof inbouwt.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/inhoud.js",
+      "biologie/fotosynthese-vwo/beeld.js",
+      "biologie/fotosynthese-vwo/vragen.js"
+    ]
   }
 ]

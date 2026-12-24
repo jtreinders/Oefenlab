@@ -20,3 +20,4 @@ test('processen: oplopende stappen en niets verspringt', () => {
 test('elk beeld is over de hele looptijd te tekenen', async () => {
   nepBrowser(); const { SCENES } = await import('../../site/biologie/fotosynthese-vwo/beeld.js'), I = await import('../../site/biologie/fotosynthese-vwo/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: FOTO }) > 60);
 });
+test('voedingselementen en bloemkleur', () => { for (const [k, v] of Object.entries(M.VOEDING)) if (k) assert.ok(v.n && v.als && v.voor && v.zie && ['macro', 'micro'].includes(v.soort), k); assert.equal(new Set(Object.values(M.VOEDING).map(v => v.zie)).size, 7); const rgb = p => M.anthocyaan(p).match(/\d+/g).map(Number); assert.ok(rgb(3)[0] > rgb(3)[2] && rgb(7)[2] > rgb(7)[0]); });
