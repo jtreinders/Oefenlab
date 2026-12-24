@@ -157,6 +157,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dna-veranderen', ld: ['knippen', 'modificeren', 'crispr', 'aanpassen', 'voortplanting', 'vergelijken'] }] },
   { id: 'dissimilatie', titel: 'Dissimilatie', vak: 'biologie', bestand: '../biologie/dissimilatie/index.html', oefen: 'tab',
     banken: [{ bank: 'dissimilatie', ld: ['atp', 'glycolyse', 'gisting', 'mitochondrium', 'keten', 'brandstof'] }] },
+  { id: 'eiwitten-in-de-cel', titel: 'Eiwitten in de cel', vak: 'biologie', bestand: '../biologie/eiwitten-in-de-cel/index.html', oefen: 'tab',
+    banken: [{ bank: 'eiwitten-in-de-cel', ld: ['structuur', 'vouwen', 'transport', 'functie', 'afbraak', 'scheiden'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

@@ -3167,6 +3167,13 @@ window.ONDERDELEN = [
     bestand: "biologie/dissimilatie/index.html"
   },
   {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Eiwitten in de cel", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vouw een keten, stuur een eiwit door de cel en ruim het op. Wat gaat er mis bij warmte?", zoektekst: "eiwit, eiwitstructuur, primaire structuur, secundaire structuur, tertiaire structuur, quaternaire structuur, alfahelix, bètaplaat, zwavelbrug, waterstofbrug, ionbinding, vanderwaalskracht, vouwen, denatureren, denaturatie, chaperonne, prion, alzheimer, adreslabel, signaalpeptide, SHM, ER, endoplasmatisch reticulum, golgisysteem, transportblaasje, exocytose, endocytose, motoreiwit, microtubulus, celskelet, receptor, ubiquitine, proteasoom, lysosoom, iso-elektrisch punt, 2D-gelelektroforese, massaspectrometer.",
+    plaatje: "img/eiwitten-in-de-cel.jpg",
+    bestand: "biologie/eiwitten-in-de-cel/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
