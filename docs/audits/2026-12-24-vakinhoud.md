@@ -64,6 +64,19 @@ _Wordt ingevuld als de ronde af is._
 - **A, regel V4 en V5** (middel, gedeeld bestand): het atoombeeld verdeelt de elektronen over schillen van 2, 8, 8, 18, 18, 32 en 32, en uitlegstap 18 zegt dat ook zo. Dat zijn de lengtes van de perioden, niet de schillen. Vanaf scandium (Z = 21) wijkt het beeld af van de elektronenverdeling in Binas: ijzer staat er als 2-8-8-8, Binas geeft 2-8-14-2. → Schillen vullen volgens Binas (K 2, L 8, M 18, N 32), of in het beeld en de tekst zeggen dat het een vereenvoudiging is. Zie *Wat vaker voorkomt*. _Bewijs: `gedeeld/kernbeeld.js` regel 98–100; `inhoud.js` uitlegstap 18._
 - **C, regel V4** (klein): elektronegativiteit van fluor is hier 3,98 (Pauling); Bindingen en roosters gebruikt 4,0 zoals Binas. → Eén bron kiezen. _Bewijs: `inhoud.js` uitlegstap 22; `bindingen/app.js` uitlegstap 9._
 
+### Warmte (natuurkunde, `natuurkunde/warmtelab/index.html`)
+- **A, regel V2** (middel, zie *Wat vaker voorkomt*): vaste marge van 2%. Rondt de leerling het goede antwoord af op twee cijfers, dan wordt 7,8% van de getalstappen fout gerekend (256 van 3297); bij afronden op één decimaal 95 stappen. Voorbeeld: Q = 14 580 J, antwoord 15 000 J telt fout. _Bewijs: `kern.js` regel 53 (`klopt`, rel 0,02); `rond.mjs` op 2250 vragen._
+
+### Drijven en zinken (natuurkunde, `natuurkunde/drijvenlab/index.html`)
+- **A, regel V2** (middel, zie *Wat vaker voorkomt*): vaste marge van 2%. Afgerond op twee cijfers telt 12,5% van de getalstappen fout (385 van 3084), afgerond op één decimaal 280 stappen. Voorbeeld: dichtheid 11,35 g/cm³, antwoord 11 g/cm³ telt fout terwijl de gegevens (bijvoorbeeld 25 cm³) twee cijfers hebben. _Bewijs: `kern.js` regel 49; `rond.mjs`._
+
+### Lenzen (natuurkunde, `natuurkunde/lenzenlab/index.html`)
+- **A, regel V2** (klein, zie *Wat vaker voorkomt*): marge 1,5 tot 3%. Afgerond op twee cijfers telt 3,0% van de getalstappen fout (32 van 1067), bijvoorbeeld beeldgrootte 144 cm → 140 cm. _Bewijs: `kern.js` regel 42; `rond.mjs`._
+
+### Energie en vermogen (natuurkunde, `natuurkunde/energielab/index.html`)
+- **A, regel V2** (middel, zie *Wat vaker voorkomt*): alleen bedragen in euro gebruiken de gedeelde afrondregel; de andere getalstappen hebben een vaste marge van 2%. Afgerond op twee cijfers telt 7,4% fout (233 van 3170), bijvoorbeeld E = 1,35 kWh → 1,4 kWh. _Bewijs: `kern.js` regel 64–66; `rond.mjs`._
+- **C, regel V5** (klein): de contexten zijn niet altijd geloofwaardig: een magnetron die elke dag 8 uur aan staat, een föhn 6 uur, een stofzuiger elke dag 3 uur. De sommen kloppen. → Gebruiksduur per apparaat begrenzen. _Bewijs: gegenereerde vragen, niveau kWh en kosten._
+
 <!-- PUNTEN-EINDE -->
 
 ## Voortgang per onderdeel
@@ -74,7 +87,7 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 |---|---|---|---|---|---|
 | natuurkunde | Stroomnet en transformator | `natuurkunde/elektriciteitsnetlab/` | nog niet | | |
 | natuurkunde | Het warme huis | `natuurkunde/warm-huis/index.html` | nog niet | | |
-| natuurkunde | Warmte | `natuurkunde/warmtelab/index.html` | nog niet | | |
+| natuurkunde | Warmte | `natuurkunde/warmtelab/index.html` | volledig | 1/0/0 | 13 uitlegstappen gelezen; 2250 vragen gegenereerd (496 keuzevragen, 47 soorten getalstappen), 12 sommen met Binas-waarden nagerekend; afrondproef op 3297 getalstappen |
 | natuurkunde | Quantummechanica | `natuurkunde/quantummechanicalab.html` | nog niet | | |
 | natuurkunde | Energiebanden en halfgeleiders | `natuurkunde/energiebanden/index.html` | nog niet | | |
 | natuurkunde | Spectrum van waterstof | `natuurkunde/spectrumlab/` | nog niet | | |
@@ -84,14 +97,14 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | natuurkunde | Veilig werken en practicummateriaal | `natuurkunde/veilig-werken/index.html` | nog niet | | |
 | natuurkunde | Meetinstrumenten aflezen | `natuurkunde/meetinstrumenten/index.html` | nog niet | | |
 | natuurkunde | Onderzoeken | `natuurkunde/onderzoeken/index.html` | nog niet | | |
-| natuurkunde | Dichtheid | `natuurkunde/dichtheid/index.html` | nog niet | | |
+| natuurkunde | Dichtheid | `natuurkunde/dichtheid/index.html` | volledig | 0/0/0 | 8 uitlegstappen gelezen; 1750 vragen (41 keuzevragen, 6 soorten getalstappen) gegenereerd, geen punten; telt ook voor de tegel bij scheikunde |
 | natuurkunde | Rekenen met formules | `natuurkunde/rekenen-met-formules/` | nog niet | | |
 | natuurkunde | Oefenen in Binas | `natuurkunde/oefenen-in-binas/` | nog niet | | |
 | natuurkunde | Schakelingen bouwen | `natuurkunde/schakelingenlab/schakelingenlab.html` | nog niet | | |
 | natuurkunde | Practicum elektriciteit | `natuurkunde/schakelingenlab/practicum.html` | nog niet | | |
 | natuurkunde | Magnetisme | `natuurkunde/magnetismelab/` | nog niet | | |
 | natuurkunde | Elektromotoren | `techniek/elektromotorlab/?route=nask` | nog niet | | |
-| natuurkunde | Energie en vermogen | `natuurkunde/energielab/index.html` | nog niet | | |
+| natuurkunde | Energie en vermogen | `natuurkunde/energielab/index.html` | volledig | 1/0/1 | 12 uitlegstappen gelezen; 2250 vragen (417 keuzevragen, 73 soorten getalstappen), steekproef nagerekend (windvermogen, kWh, kosten) |
 | natuurkunde | Bewegingsdiagrammen | `natuurkunde/bewegingslab/` | nog niet | | |
 | natuurkunde | Remweg en veiligheid | `natuurkunde/verkeerslab.html` | nog niet | | |
 | natuurkunde | Kracht, beweging en energie | `natuurkunde/kracht-en-beweging/` | nog niet | | |
@@ -101,10 +114,10 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | natuurkunde | Bruggen en constructies | `natuurkunde/constructielab/` | nog niet | | |
 | natuurkunde | Hefbomen en katrollen | `natuurkunde/hefbomen-katrollen.html` | nog niet | | |
 | natuurkunde | Druk | `natuurkunde/druk.html` | nog niet | | |
-| natuurkunde | Drijven en zinken | `natuurkunde/drijvenlab/index.html` | nog niet | | |
+| natuurkunde | Drijven en zinken | `natuurkunde/drijvenlab/index.html` | volledig | 1/0/0 | 10 uitlegstappen gelezen en nagerekend; 1750 vragen (436 keuzevragen, 23 soorten getalstappen), steekproef nagerekend; g = 10 (vmbo) en 9,81 (havo/vwo) is bewust per niveau |
 | natuurkunde | Reflections | `natuurkunde/reflections.html` | nog niet | | |
 | natuurkunde | Reflections Kleur | `natuurkunde/reflections-kleur.html` | nog niet | | |
-| natuurkunde | Lenzen | `natuurkunde/lenzenlab/index.html` | nog niet | | |
+| natuurkunde | Lenzen | `natuurkunde/lenzenlab/index.html` | volledig | 1/0/0 | 15 uitlegstappen gelezen, lenzenformule en vergroting nagerekend; 2250 vragen (348 keuzevragen, 25 soorten getalstappen) |
 | natuurkunde | Straling | `natuurkunde/straling/index.html` | nog niet | | |
 | natuurkunde | Radioactief verval | `natuurkunde/radioactief-verval/index.html` | nog niet | | |
 | natuurkunde | Kernsplijting en kernfusie | `natuurkunde/kernsplijting-kernfusie/index.html` | nog niet | | |
@@ -119,7 +132,7 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | natuurkunde | Impuls en botsingen | `natuurkunde/impuls-botsingen/index.html` | nog niet | | |
 | natuurkunde | Relativiteit | `natuurkunde/relativiteit/index.html` | nog niet | | |
 | scheikunde | Stoffen (onderbouw) | `scheikunde/stoffenlab.html?niveau=onder` | nog niet | | |
-| scheikunde | Dichtheid | `natuurkunde/dichtheid/index.html` | nog niet | | |
+| scheikunde | Dichtheid | `natuurkunde/dichtheid/index.html` | volledig | 0/0/0 | 8 uitlegstappen gelezen; 1750 vragen (41 keuzevragen, 6 soorten getalstappen) gegenereerd, geen punten; telt ook voor de tegel bij scheikunde |
 | scheikunde | Stoffen | `scheikunde/stoffenlab.html?onderdeel=zm` | nog niet | | |
 | scheikunde | Scheidingsmethoden | `scheikunde/scheidingslab.html` | nog niet | | |
 | scheikunde | Analysetechnieken | `scheikunde/analyse/` | deels | 0/0/0 | 14 uitlegstappen gelezen en rekenvoorbeelden nagerekend, geen punten; oefenopgaven niet nagerekend |
