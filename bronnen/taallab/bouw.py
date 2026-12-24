@@ -109,12 +109,27 @@ LABS = [
     ('frans', 'imparfait', 'Werkwoorden', 'Imparfait', 'je jouais, il était', 'Oefen de Franse imparfait: stam van de nous-vorm en de uitgangen -ais, -ait, -ions, -iez en -aient. Met uitleg en drie stappen.'),
     ('frans', 'passe-compose-imparfait', 'Werkwoorden', 'Passé composé of imparfait', 'gebeurtenis of achtergrond', 'Kies tussen passé composé en imparfait: gebeurtenis, beschrijving of gewoonte? Met uitleg, keuzehulp en drie stappen.'),
     ('frans', 'wederkerend', 'Werkwoorden', 'Wederkerende werkwoorden', 'se laver, s’appeler', 'Oefen Franse wederkerende werkwoorden: me, te, se, nous en vous. Met uitleg en drie stappen.'),
+    ('frans', 'werkwoorden-ir-re', 'Werkwoorden', 'Werkwoorden op -ir en -re', 'finir, vendre', 'Oefen de Franse werkwoorden op -ir en -re in de tegenwoordige tijd: finir, choisir, vendre, attendre. Met uitleg en drie stappen.'),
+    ('frans', 'onregelmatig-1', 'Werkwoorden', 'Onregelmatig 1', 'pouvoir, vouloir, devoir, savoir …', 'Oefen de onregelmatige Franse werkwoorden pouvoir, vouloir, devoir, savoir, prendre en venir. Met uitleg en drie stappen.'),
+    ('frans', 'onregelmatig-2', 'Werkwoorden', 'Onregelmatig 2', 'mettre, dire, ouvrir, croire …', 'Oefen de onregelmatige Franse werkwoorden mettre, dire, ouvrir, offrir, connaître, croire, vivre en servir. Met uitleg en drie stappen.'),
+    ('frans', 'imperatif', 'Werkwoorden', 'Impératif', 'écoute, écoutons, écoutez', 'Oefen de Franse gebiedende wijs: écoute, écoutons, écoutez, lève-toi. Met uitleg en drie stappen.'),
+    ('frans', 'futur-simple', 'Werkwoorden', 'Futur simple', 'je parlerai, il sera', 'Oefen de Franse futur simple: regelmatig en met een eigen stam, zoals serai, aurai en irai. Met uitleg en drie stappen.'),
+    ('frans', 'conditionnel', 'Werkwoorden', 'Conditionnel', 'je voudrais, si j’étais', 'Oefen de Franse conditionnel: beleefd vragen, een wens, een raad en zinnen met si. Met uitleg en drie stappen.'),
+    ('frans', 'wederkerend-verleden', 'Werkwoorden', 'Wederkerend: verleden tijd', 'elle s’est levée', 'Oefen Franse wederkerende werkwoorden in de passé composé, met een ontkenning en met een heel werkwoord. Met uitleg en drie stappen.'),
     ('frans', 'bijvoeglijk-naamwoord', 'Woordsoorten', 'Bijvoeglijk naamwoord', 'petit, petite, petits', 'Oefen het Franse bijvoeglijk naamwoord: mannelijk, vrouwelijk en meervoud. Met uitleg en drie stappen.'),
     ('frans', 'bezittelijk', 'Woordsoorten', 'Bezittelijk voornaamwoord', 'mon, ma, mes', 'Oefen de Franse bezittelijke voornaamwoorden mon, ma, mes, ton, son en meer. Met uitleg en drie stappen.'),
     ('frans', 'meervoud', 'Woordsoorten', 'Meervoud', '-s, -x en -aux', 'Oefen het Franse meervoud: -s, -x en -aux. Met uitleg en drie stappen.'),
     ('frans', 'delend-lidwoord', 'Woordsoorten', 'Delend lidwoord', 'du, de la, de l’, des', 'Oefen het Franse delend lidwoord du, de la, de l’ en des. Met uitleg en drie stappen.'),
     ('frans', 'a-de-lidwoord', 'Woordsoorten', 'au, aux, du, des', 'à en de met een lidwoord', 'Oefen à en de met een lidwoord in het Frans: au, aux, du en des. Met uitleg en drie stappen.'),
+    ('frans', 'vergelijken', 'Woordsoorten', 'Vergelijken', 'plus, moins, aussi … que', 'Oefen vergelijken in het Frans: plus, moins, aussi, autant de, meilleur, mieux en de overtreffende trap. Met uitleg en drie stappen.'),
+    ('frans', 'bijwoord', 'Woordsoorten', 'Bijwoord', 'lent, lentement', 'Oefen het Franse bijwoord: lentement, vraiment, patiemment, bien en mal. Bijwoord of bijvoeglijk naamwoord? Met uitleg en drie stappen.'),
+    ('frans', 'voorwerp', 'Woordsoorten', 'Le, la, les, lui, leur', 'je le vois, je lui parle', 'Oefen de Franse voornaamwoorden le, la, l’, les, lui en leur als lijdend en meewerkend voorwerp. Met uitleg en drie stappen.'),
+    ('frans', 'y', 'Woordsoorten', 'Het woordje y', 'j’y vais', 'Oefen het Franse woordje y: wat vervangt het en waar staat het in de zin? Met uitleg en drie stappen.'),
+    ('frans', 'voorzetsels-landen', 'Woordsoorten', 'Voorzetsels bij landen', 'à Paris, en France, au Maroc', 'Oefen de Franse voorzetsels bij steden en landen: à, en, au en aux. Met uitleg en drie stappen.'),
     ('frans', 'vragen', 'Zinsbouw', 'Vragen stellen', 'est-ce que', 'Oefen vragen stellen in het Frans met est-ce que en vraagwoorden. Met uitleg en drie stappen.'),
+    ('frans', 'qui-que', 'Zinsbouw', 'Qui of que', 'le film que je regarde', 'Oefen de Franse betrekkelijke voornaamwoorden qui, que en qu’: plak twee zinnen aan elkaar. Met uitleg en drie stappen.'),
+    ('frans', 'wat-vertalen', 'Zinsbouw', 'Wat vertalen', 'qu’est-ce que, quoi, quel', 'Oefen de vertalingen van wat in het Frans: qu’est-ce qui, qu’est-ce que, que, quoi en quel. Met uitleg en drie stappen.'),
+    ('frans', 'woordvolgorde', 'Zinsbouw', 'Woordvolgorde', 'onderwerp, werkwoord, rest', 'Oefen de Franse woordvolgorde: werkwoorden bij elkaar, ontkenning, bijwoord en voornaamwoord op de goede plek. Met drie stappen.'),
     ('duits', 'perfekt', 'Werkwoorden', 'Perfekt', 'haben/sein + voltooid deelwoord', 'Oefen het Duitse Perfekt: haben of sein met het voltooid deelwoord. Met uitleg en drie stappen.'),
     ('duits', 'praeteritum-sein-haben', 'Werkwoorden', 'Präteritum', 'war en hatte', 'Oefen het Duitse Präteritum van sein en haben: war en hatte. Met uitleg en drie stappen.'),
     ('duits', 'nominativ-akkusativ', 'Woordsoorten', 'Nominativ en Akkusativ', 'der → den', 'Oefen de Duitse eerste en vierde naamval: onderwerp en lijdend voorwerp. Met uitleg en drie stappen.'),
@@ -173,7 +188,9 @@ LABS = [
 ]
 # Labs voor de bovenbouw. Ze hebben een eigen docenttekst en staan niet in Grammatica: alles: dat lab is voor de onderbouw,
 # en 'Alle onderdelen door elkaar' zou anders bovenbouwstof mengen.
-BOVENBOUW = {('frans', 'imparfait'), ('frans', 'passe-compose-imparfait')}
+BOVENBOUW = {('frans', lab) for lab in (
+    'imparfait passe-compose-imparfait werkwoorden-ir-re onregelmatig-1 onregelmatig-2 imperatif futur-simple conditionnel wederkerend-verleden '
+    'vergelijken bijwoord voorwerp y voorzetsels-landen qui-que wat-vertalen woordvolgorde').split()}
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
