@@ -57,3 +57,19 @@ export function rotorDisk(x,y,r,rotation,pitch,count=4,squash=1) {
       <path d="M-7-13Q-6-44 20-84M-4-36Q-5-63 7-89" transform="scale(${r/100})" fill="none" stroke="#fff1ce" stroke-opacity=".6" stroke-width="1.5"/>`))+
     `<circle r="${r*.175}" fill="url(#staal)" stroke="#334c63" stroke-width="2"/><circle r="${r*.08}" fill="#536a7c"/>`);
 }
+/** Schroef of propeller van opzij, op een as van links naar rechts. Elk blad staat schuin (bladhoek in graden bij 70% van de straal)
+ *  en is echt gedraaid geprojecteerd. Bij een positieve draaihoek duwt een schuin blad het water of de lucht naar links; kant=-1 spiegelt dat. */
+export function rotorZij(x,y,r,rotation,pitch,{count=4,koorde=.36,kant=1,naaf=.2,kleur='url(#copper)'}={}) {
+  const tan=Math.tan(Math.max(4,Math.min(65,Math.abs(pitch)))*Math.PI/180);
+  const bladen=Array.from({length:count},(_,i)=>{
+    const a=(rotation+i*360/count)*Math.PI/180, punten=rand=>Array.from({length:11},(_,k)=>{
+      const f=k/10, rho=r*(naaf*.8+(1-naaf*.8)*f), beta=Math.atan(tan*.7*r/rho), w=rand*r*koorde*Math.sin(Math.PI*(.12+.83*f))**.7/2*(rand<0?1:.85);
+      return [x+kant*w*Math.sin(beta), y+rho*Math.sin(a)+w*Math.cos(beta)*Math.cos(a)].map(n=>n.toFixed(1)).join(' ');
+    });
+    const d='M'+[...punten(-1),...punten(1).reverse()].join('L')+'Z', voor=Math.cos(a);
+    return {voor,svg:`<path d="${d}" fill="${kleur}" stroke="#654532" stroke-width="1.6" stroke-linejoin="round"/>${voor<0?`<path d="${d}" fill="#20364a" opacity=".28"/>`:''}`};
+  }).sort((a,b)=>a.voor-b.voor);
+  const n=r*naaf, hub=`<path d="M${x-n*1.5} ${y}Q${x-n*1.3} ${y-n} ${x-n*.3} ${y-n}H${x+n}V${y+n}H${x-n*.3}Q${x-n*1.3} ${y+n} ${x-n*1.5} ${y}Z" fill="url(#staal)" stroke="#334c63" stroke-width="2"/>`+
+    [0,120,240].map(h=>{const a=(rotation+h)*Math.PI/180;return Math.cos(a)>.05?`<path d="M${x-n*.2} ${y+n*Math.sin(a)}H${x+n*.9}" stroke="#334c63" stroke-width="1.6"/>`:'';}).join('');
+  return bladen.filter(b=>b.voor<0).map(b=>b.svg).join('')+hub+bladen.filter(b=>b.voor>=0).map(b=>b.svg).join('');
+}

@@ -201,10 +201,15 @@ function tankSvg(){
   // pomp en leiding
   const r=pomp?tijd*6:0;
   o+=`<path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${ink}" stroke-width="8"/><path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${pomp?'#93c5fd':'#e5e7eb'}" stroke-width="4"/>`;
-  o+=`<g data-deel="pomp"><circle cx="90" cy="340" r="20" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>`<line x1="90" y1="340" x2="${90+14*Math.cos(r+i*2.09)}" y2="${340+14*Math.sin(r+i*2.09)}" stroke="${ink}" stroke-width="3"/>`).join('')}</g>`+(A.namen?'':tekst(90,374,'pomp',{a:'middle',s:11,b:true}));
+  // Druppels lopen door de leiding en vallen in de tank.
+  if(pomp&&!MINDER){const weg=[[28,358],[28,340],[72,340],[108,340],[140,340],[140,138],[200,138],[200,Math.max(156,lvl)]],L=weg.slice(1).map((q,i)=>Math.hypot(q[0]-weg[i][0],q[1]-weg[i][1])),tot=L.reduce((a,b)=>a+b);
+    for(let i=0;i<14;i++){let s=((tijd*70+i*tot/14)%tot),k=0;while(k<L.length-1&&s>L[k])s-=L[k++];if(k===2)continue;const f=s/L[k];o+=`<circle cx="${(weg[k][0]+(weg[k+1][0]-weg[k][0])*f).toFixed(1)}" cy="${(weg[k][1]+(weg[k+1][1]-weg[k][1])*f).toFixed(1)}" r="${k===6?3.6:2.4}" fill="${k===6?'#3b82f6':'#1d4ed8'}"/>`;}}
+  // Pomp in doorsnede: een waaier in een slakkenhuis.
+  o+=`<g data-deel="pomp"><path d="M90 318 a22 22 0 1 0 22 22 V331 H104 Q100 318 90 318Z" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/><circle cx="90" cy="340" r="16" fill="#cfe6fb" stroke="${ink}" stroke-width="1.2"/>${[0,1,2,3,4].map(i=>{const a=r+i*1.2566,b=a+.7;return `<path d="M${(90+4*Math.cos(a)).toFixed(1)} ${(340+4*Math.sin(a)).toFixed(1)}Q${(90+11*Math.cos(a)).toFixed(1)} ${(340+11*Math.sin(a)).toFixed(1)} ${(90+14*Math.cos(b)).toFixed(1)} ${(340+14*Math.sin(b)).toFixed(1)}" fill="none" stroke="${ink}" stroke-width="2.6"/>`;}).join('')}<circle cx="90" cy="340" r="4" fill="${ink}"/></g>`+(A.namen?'':tekst(90,374,'pomp',{a:'middle',s:11,b:true}));
   // kraan
   o+=`<g data-deel="kraan"><path d="M310 346 H350 V360" fill="none" stroke="${ink}" stroke-width="8"/><rect x="322" y="336" width="14" height="20" fill="${S.kraan?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`;
   if(S.kraan&&S.niveau>0.01)for(let i=0;i<3;i++){const yy=362+((tijd*40+i*6)%16);o+=`<circle cx="350" cy="${yy}" r="2.5" fill="#3b82f6"/>`;}
+  if(!A.namen)o+=tekst(6,388,'voorraad raakt niet op',{s:11,k:'#55647e'});
   if(!A.namen)o+=tekst(370,356,`kraan ${S.kraan?'open':'dicht'}`,{s:11});
   return o;
 }

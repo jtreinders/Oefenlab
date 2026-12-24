@@ -154,7 +154,17 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     pad(c,'M 112 265 H 173 V 270 H 112 Z','#856da1');
     tekst(c,'Tank',142,257,19,700,inkt,'center');
     balk(c,244,198,120,59,'#e6d9cd','#8b593a',8);
-    for(let i=0;i<5;i++) balk(c,256+i*19,209,12,30,'#ce9977','#9e6d50',2);
+    // Vier zuigers in doorsnede. Ze staan stil als de brandstofmotor uit is.
+    const loopt = f.fuelKW > 0, kruk = loopt ? klok * 9 : 0.6;
+    pad(c,'M 250 248 H 358',null,'#5b4636',5);
+    for(let i=0;i<4;i++) {
+      const x=264+i*27, a=kruk+[0,Math.PI,Math.PI,0][i], px=x+5*Math.sin(a), py=248-5*Math.cos(a), top=py-22;
+      balk(c,x-9,204,18,30,'#f4efe8','#8b593a',2);
+      if(loopt) balk(c,x-7,206,14,Math.max(1,top-206),Math.sin(a)>0?'#f0a35c':'#cfe0ea',null,1);
+      pad(c,`M${x} ${top+4} L${px} ${py}`,null,'#5b4636',3.5);
+      balk(c,x-7,top,14,8,'#9aa7b0','#5b4636',2);
+      cirkel(c,px,py,3,'#5b4636');
+    }
     if(type==='serie') {
       rotor(c,368,242,f.genKW>0 ? klok*4 : 0);
       tekst(c,'Generator',384,209,21);

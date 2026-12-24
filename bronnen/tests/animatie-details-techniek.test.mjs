@@ -32,3 +32,30 @@ test('turbinedetail: de rotorschoepen bewegen met de as mee', async () => {
   const html=turbineDetail(); assert.equal((html.match(/data-turbine-blade/g)||[]).length,48);
   assert.ok(!/NaN/.test(html));
 });
+
+test('zuigerpomp: bij de zuigslag is alleen de zuigklep open, bij de persslag alleen de persklep', async () => {
+  const {modules}=await import('../../site/techniek/pompenlab/modules.js');
+  for (const id of ['zuigerpomp','membraanpomp']) {
+    const m=modules.find(x=>x.id===id), p=Object.fromEntries(m.inputs.map(i=>[i.id,i.value]));
+    const stand=t=>[...m.draw(p,m.model(p,t),t,{overlay:'Geen',flow:true}).matchAll(/data-klep="(\w+)"/g)].map(x=>x[1]).join();
+    assert.equal(stand(.25),'open,dicht'); assert.equal(stand(.75),'dicht,open');
+  }
+});
+
+test('plaatkoppeling: met ingetrapt pedaal is er geen koppel en blijft de uitgaande as staan', async () => {
+  const {koppeling}=await import('../../site/techniek/mechanismenlab/model.js');
+  const p={rpm:400,druk:900,last:20,voering:'Droog'};
+  assert.ok(koppeling(2,p).capaciteit>0&&koppeling(2,p).uitRpm>0,'zonder pedaalkeuze is hij gekoppeld');
+  const los=koppeling(2,{...p,pedaal:'Ingetrapt'});
+  assert.equal(los.capaciteit,0); assert.equal(los.uitRpm,0); assert.ok(Number.isFinite(los.slipVermogen)&&los.slipVermogen===0);
+});
+
+test('schroef van opzij: elk blad blijft binnen de straal en de bladen wisselen van voor naar achter', async () => {
+  const {rotorZij}=await import('../../site/techniek/scheepvaarttechnieklab/tekenen.js');
+  const beelden=new Set();
+  for (let hoek=0;hoek<90;hoek+=15) {
+    const svg=rotorZij(0,0,100,hoek,24); beelden.add(svg); assert.ok(!/NaN/.test(svg));
+    for (const [,d] of svg.matchAll(/<path d="M([-\d. L]+)Z" fill="url\(#copper\)"/g)) for (const q of d.split('L')) assert.ok(Math.abs(+q.trim().split(' ')[1])<=112,q);
+  }
+  assert.equal(beelden.size,6);
+});

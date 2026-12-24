@@ -1,16 +1,19 @@
-import {bearing, bolt, chart, flow, gear, label, motor, pipe, repeat, shaft, text, valveCheck, blue, cyan, orange} from '../machines/beeld.js';
+import {bearing, bolt, chart, flow, gear, label, motor, pipe, repeat, shaft, text, blue, cyan, orange} from '../machines/beeld.js';
 import {reciprocating} from './model.js';
 import {TANDWIEL, KAMER, TANDWIELROUTES, pad} from './tandwielroutes.js';
 
+const kleurKPa = kPa => drukkleur(kPa/400*DRUKMAX);
 export function centrifugalView(p, r, phase, view) {
   const angle = 360 * (phase % 1);
   const cavitation = r.vapor !== undefined;
   const rotorScale = (p.d ?? 180) / 180;
-  const waterColor = view.overlay==='Druk' && r.q>0?'url(#druk)':'url(#water)';
+  // Weergave Druk: van de zuigdruk in het oog loopt de druk gelijkmatig op tot de persdruk in het huis.
+  const drukBeeld = view.overlay==='Druk', zuig = cavitation ? r.eye : p.suction, pers = cavitation ? r.eye + r.head*9.79 : p.suction + r.dp;
+  const waterColor = drukBeeld ? 'url(#drukloop)' : 'url(#water)';
   const running = r.q > 0;
   const through = phase * r.q / Math.max(1, 24 * p.n / 1500);
   const damage = r.severity > 0.45 && !r.bulkBoiling;
-  return `<ellipse cx="321" cy="324" rx="225" ry="12" fill="#e2eaf1"/>
+  return `${drukBeeld?`<defs><radialGradient id="drukloop" gradientUnits="userSpaceOnUse" cx="248" cy="215" r="118">${repeat(6,i=>`<stop offset="${.18+i*.164}" stop-color="${kleurKPa(zuig+(pers-zuig)*(i/5)**1.5)}"/>`)}</radialGradient><linearGradient id="drukschaal">${repeat(9,i=>`<stop offset="${i/8}" stop-color="${kleurKPa(i*50)}"/>`)}</linearGradient></defs>`:''}<ellipse cx="321" cy="324" rx="225" ry="12" fill="#e2eaf1"/>
     ${motor(418,166,135)}${shaft(264,215,170,23)}${bearing(400,215,24)}
     <path d="M158 278 L143 319 H356 L345 273 Z" fill="url(#staal)" stroke="#253b50" stroke-width="3"/>
     <path d="M113 213 C110 130 175 89 255 92 L255 46 H330 V103 C405 139 413 225 367 283 C329 333 238 337 180 302 C137 276 113 257 113 213 Z" fill="url(#gietwerk)" stroke="#263e53" stroke-width="4" filter="url(#diepte)"/>
@@ -26,20 +29,24 @@ export function centrifugalView(p, r, phase, view) {
         const theta = (i * 360 / 7 + 24 - 37 * f) * Math.PI / 180;
         return `<circle cx="${radius*Math.cos(theta)}" cy="${radius*Math.sin(theta)}" r="2.6" fill="${blue}"/>`;
       }) : ''}
+      ${cavitation && r.severity && !r.bulkBoiling && view.flow ? repeat(14, i => {
+        // Dampbellen ontstaan bij het oog, gaan met de waaier mee naar buiten en klappen in tegen een schoep.
+        const f = (through*1.2 + i/14 + (i%7)*.37) % 1, straal = 22 + 44*f, hoek = (i*360/7 + 20 - 38*f) * Math.PI/180;
+        const maat = Math.min(7, 2.5+8*r.severity) * (f<.7 ? .5+f*.7 : Math.max(0,(1-f)/.3));
+        const x = straal*Math.cos(hoek), y = straal*Math.sin(hoek);
+        return f>.94 ? repeat(6,k=>{const a=k*Math.PI/3;return `<path d="M${x+3*Math.cos(a)} ${y+3*Math.sin(a)}L${x+8*Math.cos(a)} ${y+8*Math.sin(a)}" stroke="#b3261e" stroke-width="1.6"/>`;})
+          : `<circle cx="${x}" cy="${y}" r="${maat}" fill="white" fill-opacity=".85" stroke="#356880"/>`;
+      }) : ''}
+      ${damage ? repeat(7,i=>`<g transform="rotate(${i*360/7})">${[[52,-30],[56,-36],[60,-39],[54,-37]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9" fill="#7a2f1a"/>`).join('')}</g>`) : ''}
       ${bearing(0,0,18)}
     </g>
-    <path d="M58 212 H203 C219 212 228 205 240 197 L254 208 Q236 231 204 232 H58Z" fill="#dcf4fb" fill-opacity=".78" stroke="#3a5b74" stroke-width="2"/>
+    <path d="M58 212 H203 C219 212 228 205 240 197 L254 208 Q236 231 204 232 H58Z" fill="${drukBeeld?kleurKPa(zuig):'#dcf4fb'}" fill-opacity="${drukBeeld?1:.78}" stroke="#3a5b74" stroke-width="2"/>
+    ${drukBeeld?`<rect x="474" y="280" width="116" height="12" fill="url(#drukschaal)" stroke="#253b50"/>${text('0',478,309)}${text('400 kPa abs.',572,309)}`:''}
     <path d="M58 196 H72 V244 H58 Z M243 45 H342 V54 H243Z" fill="url(#snede)" stroke="#253e54" stroke-width="2"/>
     ${view.flow && running ? flow('M77 221 H202 Q224 221 247 213',through,blue,2.5) +
       flow('M337 230 C354 267 308 298 253 297 C185 294 140 270 140 213 C140 157 199 134 253 130 Q289 128 293 106 V58',through,blue,2.5) : ''}
     ${view.overlay==='Snelheid' && running ? [[115,'Zuigopening',0.0045],[320,'Waaierkanaal',0.002],[525,'Pomphuis',0.008]].map(([x,name,area])=>text(`${name} ${(r.q/3600/area).toFixed(1)} m/s`,x,351)).join('') : ''}
     ${view.overlay==='Druk' && !cavitation ? text(`Zuigzijde ${p.suction} kPa abs. · perszijde ${(p.suction+r.dp).toFixed(1)} kPa abs.`,320,350) : ''}
-    ${cavitation && r.severity && !r.bulkBoiling && view.flow ? repeat(14,i=>{
-      const t=(through*0.9+i/14)%1;
-      const x=246+t*85, y=213-t*50+Math.sin(i*3)*11;
-      return `<circle cx="${x}" cy="${y}" r="${(1-t)*Math.min(7,2+8*r.severity)}" fill="white" fill-opacity=".6" stroke="#356880"/>`;
-    }) : ''}
-    ${damage ? repeat(8,i=>`<circle cx="${305+i*4}" cy="${175+i*3+Math.sin(i)*6}" r="1.7" fill="#9c462b"/>`) : ''}
     ${label('Zuigopening',55,177,70,211)}${label('Waaier',128,82,209,172)}
     ${label('Persopening',351,40,317,54)}${label('Pomphuis',392,296,367,269)}
     ${label('Aandrijfas',420,133,402,213)}${label('Elektromotor',567,113,524,179,'end')}
@@ -63,6 +70,11 @@ export function gearView(p, r, phase, view) {
     ${label('Tandruimte',155,64,216,120)}${label('Ingrijping sluit de middenroute',610,308,280,191,'end')}`;
 }
 
+/** Terugslagklep in doorsnede: de kogel ligt op een zitting en laat alleen water van onder naar boven door. */
+const kogelklep=(x,y,open,stroming)=>`<rect x="${x-25}" y="${y-30}" width="50" height="50" rx="6" fill="url(#snede)" stroke="#30495d" stroke-width="2.5"/>
+  <path d="M${x-9} ${y+22}V${y+9}H${x-17}V${y-18}H${x-9}V${y-33}H${x+9}V${y-18}H${x+17}V${y+9}H${x+9}V${y+22}Z" fill="url(#water)" stroke="#30495d" stroke-width="1.6"/>
+  ${stroming}<path d="M${x-17} ${y+9}H${x-9}M${x+9} ${y+9}H${x+17}" stroke="#22354a" stroke-width="5"/>
+  <circle data-klep="${open?'open':'dicht'}" cx="${x}" cy="${open?y-10:y+1}" r="11" fill="#be7850" stroke="#30495d" stroke-width="2"/>`;
 export function pistonView(p,r,phase,view,diaphragm=false) {
   const x = 347.5 - r.travel/p.s*69;
   const angle = 2*Math.PI*phase;
@@ -80,9 +92,7 @@ export function pistonView(p,r,phase,view,diaphragm=false) {
     <path d="M${pin[0]} ${pin[1]} L${x} 185" stroke="url(#staal)" stroke-width="12" stroke-linecap="round"/>
     ${bearing(175,185,19)}${bolt(...pin,8)}
     ${diaphragm ? `<path d="M340 148 Q${x*2-340} 185 340 222" fill="none" stroke="#422b42" stroke-width="9"/><path d="M340 148 Q${x*2-340} 185 340 222" fill="none" stroke="#bb9cac" stroke-width="3"/>` : `<rect x="${x-12}" y="148" width="22" height="74" rx="4" fill="url(#staal)" stroke="#263c52" stroke-width="2"/><path d="M${x+4} 149 V221" stroke="#233d52" stroke-width="4"/>`}
-    ${valveCheck(438,247,r.intake,-90)}${valveCheck(438,120,r.delivery,-90)}
-    ${view.flow && r.intake?flow('M575 261 H438 V191 H399',phase):''}
-    ${view.flow && r.delivery?flow('M386 181 H438 V104 H564',phase,orange):''}
+    ${kogelklep(438,250,r.intake,view.flow&&r.intake?flow('M575 261 H438 V191 H399',phase):'')}${kogelklep(438,122,r.delivery,view.flow&&r.delivery?flow('M386 181 H438 V104 H564',phase,orange):'')}
     ${label('Kruk',117,78,162,165)}${label('Drijfstang',277,87,242,179)}${label(diaphragm?'Membraan':'Zuiger',349,112,x,183)}
     ${label('Persklep',575,63,442,119,'end')}${label('Zuigklep',575,307,442,247,'end')}
     ${text(p.n ? (r.intake?'Zuigslag':r.delivery?'Persslag':'Dood punt'):'Stilstand',320,343)}`;

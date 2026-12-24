@@ -11949,6 +11949,40 @@
     ]
   },
   {
+    "id": "techniek-van-binnen-20261224",
+    "publicatiedatum": null,
+    "titel": "Techniek van binnen bekeken",
+    "omschrijving": "Bij veel Techniek-labs zie je nu beter wat er binnenin gebeurt. Schroeven en propellers draaien met schuine bladen, de onderzeeër laat water in en uit zijn tanks, en bij de plaatkoppeling kun je het pedaal intrappen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2183
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/beeld.js",
+      "techniek/elektrische-voertuigenlab/beeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/industriele-meettechniek/beeld.js",
+      "techniek/laslab/index.html",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/luchtvaarttechnieklab/tekenen.js",
+      "techniek/mechanismenlab/beeld.js",
+      "techniek/mechanismenlab/model.js",
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/vermoeiing.js",
+      "techniek/plclab/index.html",
+      "techniek/pompenlab/beeld.js",
+      "techniek/regeltechnieklab/procesbeeld.js",
+      "techniek/scheepvaarttechnieklab/beeld.js",
+      "techniek/scheepvaarttechnieklab/tekenen.js"
+    ]
+  },
+  {
     "id": "gaswisseling-vernieuwd",
     "publicatiedatum": null,
     "titel": "Gaswisseling en hemoglobine flink uitgebreid",
