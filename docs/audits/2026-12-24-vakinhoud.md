@@ -7,7 +7,7 @@
   - Bij de 37 tegels met *deels* is de uitleg gelezen, maar zijn de oefenvragen niet of maar voor een deel nagerekend. Dat zijn vooral de labs van één groot bestand (Stoffen, Scheidingsmethoden, Atomen en ionen, Meten en eenheden, Gassen en druk, Materiaaleigenschappen, Druk, Hefbomen, Krachten) en de labs met een eigen opbouw (Buffers, Amfolyten, Elektrochemie, Quantummechanica, Stroomnet, Schakelingen).
   - In de browser is alleen de uitleg van 17 labs doorgeklikt. Antwoorden zijn niet in het invoerveld getypt; ze zijn rechtstreeks aan de nakijkfuncties van de labs gegeven.
   - Ik had geen Binas bij de hand. Getallen zijn uit het hoofd vergeleken, en de tabelnummers met de indeling die JT op 8-12-2026 heeft doorgegeven. Waar dat ertoe doet, staat het bij het punt.
-  - Relativiteit: de uitleg is niet gelezen, omdat #2233 daar op dat moment in werkte. Titreren: het bekende punt wordt opgelost in PR #2000.
+  - Relativiteit: de uitleg is niet gelezen, omdat #2233 daar op dat moment in werkte. Titreren: bekeken vóór PR #2000; die is daarna gemerged en lost het bekende punt (eindpunt en equivalentiepunt) op.
   - De vragenbanken van de oefentoetsen horen bij #2088 en zijn niet bekeken. Echte telefoon en schermlezer zijn niet gebruikt.
 
 ## Uitkomst in het kort
@@ -258,7 +258,7 @@ Diepte: **volledig** = uitleg gelezen (of het lab heeft geen aparte uitleg), opg
 | scheikunde | Reactiemechanismen | `scheikunde/reactiemechanismen/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten (carbokation in plaats van bromoniumion volgt de syllabus); oefenvormen niet doorgelopen |
 | scheikunde | Polymeren | `scheikunde/polymeren/` | deels | 0/0/0 | 12 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
 | scheikunde | Chemie van het leven | `scheikunde/biochemie/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
-| scheikunde | Titreren | `scheikunde/titreerlab.html` | deels | 0/0/0 | uitleg in de browser gelezen; het punt eindpunt/equivalentiepunt staat nog zo op main en wordt opgelost in PR #2000 (#1974), daarom hier niet opnieuw geteld; opgaven niet |
+| scheikunde | Titreren | `scheikunde/titreerlab.html` | deels | 0/0/0 | uitleg in de browser gelezen op `23c4bb65`; het punt eindpunt/equivalentiepunt is daarna opgelost met PR #2000 (#1974) en is hier niet geteld; opgaven niet |
 | scheikunde | Buffers | `scheikunde/buffers/` | deels | 0/1/0 | 21 uitlegstappen (buffer, titreren, bloed) gelezen en nagerekend; oefenopgaven en examenopgaven niet nagerekend (wel eigen modeltests in bronnen/buffers) |
 | scheikunde | Amfolyten | `scheikunde/amfolyten/` | deels | 0/0/0 | uitlegteksten gelezen (iso-elektrisch punt glycine 5,97 klopt); pKz-waarden en opgaven niet nagerekend |
 | scheikunde | Elektrochemie | `scheikunde/elektrochemielab/` | deels | 0/1/0 | 14 uitlegstappen gelezen; oefenopgaven (Faraday, PEM-casus) niet nagerekend |
