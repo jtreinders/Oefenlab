@@ -4,6 +4,7 @@ import { ENERGIE, STROOM } from './data.js';
 import { jaar, NU } from './model.js';
 import { BRONNEN, UITLEG, ONDERDELEN } from './inhoud.js';
 import { genoeg, kringloop, kringbeeld, weekbeeld } from './spelen.js';
+import { biobrandstof, biostil } from './bio.js';
 import { gasmarkt, watals, gasbeeld, prijsbeeld } from './gas.js';
 
 const V = { wat: 'alles', jaar: 2025, bron: 'wind', ...NU };
@@ -55,8 +56,8 @@ function plan(el) {
   $('#nu').onclick = () => { Object.assign(V, NU); ids.forEach(k => $('#s-' + k).value = V[k]); f(); };
 }
 
-for (const u of [...UITLEG, ...ONDERDELEN.flatMap(o => o.vragen)]) if (u.beeld) u.grafiek = { week: weekbeeld, kring: kringbeeld, gas2021: () => gasbeeld('2021-01'), gas2026: () => gasbeeld('2026-10'), prijs: prijsbeeld }[u.beeld];
+for (const u of [...UITLEG, ...ONDERDELEN.flatMap(o => o.vragen)]) if (u.beeld) u.grafiek = { week: weekbeeld, kring: kringbeeld, gas2021: () => gasbeeld('2021-01'), gas2026: () => gasbeeld('2026-10'), prijs: prijsbeeld, bio: () => biostil('koolzaad'), diesel: () => biostil('aardolie') }[u.beeld];
 startLab({ app: 'energietransitie', foto: FOTO, begin: 'windzee', uitleg: UITLEG, onderdelen: ONDERDELEN,
-  proeven: [['genoeg', 'Genoeg stroom, elk uur?', genoeg], ['kringloop', 'De koolstofkringloop', kringloop], ['mix', 'Waar komt onze energie vandaan?', mix], ['bronnen', 'Vergelijk zes bronnen', bronnen], ['plan', 'Maak een plan voor een heel jaar', plan], ['gasmarkt', 'Vwo: de wereldmarkt van gas', gasmarkt], ['watals', 'Vwo: wat als de gaskraan dichtgaat?', watals]],
+  proeven: [['genoeg', 'Genoeg stroom, elk uur?', genoeg], ['kringloop', 'De koolstofkringloop', kringloop], ['bio', 'Rijden op planten: biobrandstof', biobrandstof], ['mix', 'Waar komt onze energie vandaan?', mix], ['bronnen', 'Vergelijk zes bronnen', bronnen], ['plan', 'Maak een plan voor een heel jaar', plan], ['gasmarkt', 'Vwo: de wereldmarkt van gas', gasmarkt], ['watals', 'Vwo: wat als de gaskraan dichtgaat?', watals]],
   samen: [['Fossiel', 'olie, gas en kolen · raakt op · veel CO₂'], ['Hernieuwbaar', 'zon, wind, water en biomassa · raakt niet op']],
   verder: [['../../techniek/duurzame-energielab/index.html', 'Techniek: zonnepanelen, wind en waterstof'], ['../../scheikunde/broeikaseffect/', 'Hoe werkt het broeikaseffect?'], ['../verdieping/index.html?proef=klimaat', 'Klimaatverandering']] });

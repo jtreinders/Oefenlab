@@ -1,11 +1,11 @@
 import { startLab, toon, vlak, pad, balken, schuif, seg, lijst, koppel, nl, $, B, H, L, R, T, O } from '../fotolab.js';
 import { FOTO } from './foto.js';
-import { LANDEN, WERELD, SPULLEN, MENU, TEST, WIE } from './data.js';
-import { NU, aardes, totaal, opdag, bord, nodig, test, naarAardes } from './model.js';
+import { LANDEN, WERELD, HDI, SPULLEN, MENU, TEST, WIE } from './data.js';
+import { NU, aardes, totaal, opdag, bord, nodig, test, naarAardes, vakVan, GOED } from './model.js';
 import { laad, teken } from './kaart.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
 
-const V = { a: 'NLD', b: 'IND', kijk: 'persoon', ding: 'shirt', gok: 100, hoofd: 'rund', bij: 'aardappel', drink: 'melk', jaar: 1961, land: 'NLD', schat: 1 };
+const V = { ol: 'NLD', oef: 0, ohdi: 0, a: 'NLD', b: 'IND', kijk: 'persoon', ding: 'shirt', gok: 100, hoofd: 'rund', bij: 'aardappel', drink: 'melk', jaar: 1961, land: 'NLD', schat: 1 };
 const K1 = '#7a5a12', K2 = '#1f6f8b';
 const LIJST = Object.entries(LANDEN).map(([k, l]) => [k, l[0]]).sort((x, y) => x[1].localeCompare(y[1], 'nl'));
 
@@ -128,17 +128,43 @@ function jaren(el) {
   koppel(V, ['jaar'], f); f();
 }
 
+/* ---------- Duurzame ontwikkeling: goed leven binnen één aarde ---------- */
+function puntenkaart(land, pijl, zoek) {
+  const HH = 330, x = e => 62 + e / 8 * 480, y = h => HH - 44 - (h - .35) / .65 * (HH - 70), naam = `Grafiek met veertig landen. Van links naar rechts: voetafdruk per persoon. Van onder naar boven: hoe goed mensen gemiddeld leven.${land ? ` ${LANDEN[land][0]}: voetafdruk ${nl(LANDEN[land][1], 1)}, HDI ${nl(HDI[land], 2)}.` : ''}`;
+  const [ex, hy] = land ? [LANDEN[land][1], HDI[land]] : [0, 0], n = pijl ? [Math.max(.3, ex * (1 + pijl.e / 100)), Math.min(1, hy + pijl.h)] : null, rechts = x(ex) > 400;
+  return `<svg class="punten" viewBox="0 0 560 ${HH}" role="img" aria-label="${naam}"><rect x="${x(0)}" y="${y(1)}" width="${x(NU[2]) - x(0)}" height="${y(GOED) - y(1)}" fill="#cfe8d2" stroke="#2f7d32" stroke-width="2" stroke-dasharray="6 4"/>
+    <line class="as" x1="${x(0)}" x2="${x(8)}" y1="${y(.35)}" y2="${y(.35)}"/><line class="as" x1="${x(0)}" x2="${x(0)}" y1="${y(1)}" y2="${y(.35)}"/>${[0, 2, 4, 6, 8].map(v => `<text x="${x(v)}" y="${y(.35) + 17}" text-anchor="middle">${v}</text>`).join('')}${[.4, .7, 1].map(v => `<text x="${x(0) - 6}" y="${y(v) + 4}" text-anchor="end">${nl(v, 1)}</text>`).join('')}
+    <text x="${x(4)}" y="${HH - 6}" text-anchor="middle">voetafdruk per persoon (gha)</text><text transform="rotate(-90)" x="${-(HH - 60) / 2}" y="14" text-anchor="middle">ontwikkeling (HDI)</text>
+    ${Object.keys(LANDEN).map(c => `<circle data-punt="${c}" cx="${x(LANDEN[c][1]).toFixed(1)}" cy="${y(HDI[c]).toFixed(1)}" r="${c === land ? 9 : 5.5}" fill="${c === land ? '#b3261e' : '#1f6f8b'}" stroke="#fff" stroke-width="1.5"/>`).join('')}
+    ${n ? `<path d="M${x(ex)} ${y(hy)}L${x(n[0])} ${y(n[1])}" stroke="#b3261e" stroke-width="3" stroke-dasharray="5 4"/><circle cx="${x(n[0])}" cy="${y(n[1])}" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>` : ''}
+    ${land && !zoek ? `<text class="zt halo" x="${x(ex) + (rechts ? -13 : 13)}" y="${y(hy) + 22}" text-anchor="${rechts ? 'end' : 'start'}">${LANDEN[land][0]}</text>` : ''}</svg><p class="sleutel"><span><i class="rond" style="background:#cfe8d2;border:2px dashed #2f7d32"></i>goed leven binnen één aarde</span><span><i class="rond" style="background:#1f6f8b"></i>een land</span></p>`;
+}
+function ontwikkeling(el) {
+  el.innerHTML = `<p>Elk punt is een land. In het groene vak leven mensen goed <b>en</b> past het binnen één aarde. Welke landen liggen erin? Kies een land of tik op een punt.</p>
+    ${lijst('ol', LIJST, 'Land', V.ol)}<h3>Breng dit land in het groene vak</h3>${schuif('oef', 'Voetafdruk', -90, 50, 5, V.oef)}${schuif('ohdi', 'Gezondheid, onderwijs en inkomen', -.1, .4, .02, V.ohdi)}<div class="fb info" id="zin" aria-live="polite"></div>`;
+  const f = id => { const c = V.ol, l = LANDEN[c], h = HDI[c]; if (id === 'ol') { V.oef = 0; V.ohdi = 0; $('#s-oef').value = 0; $('#s-ohdi').value = 0; }
+    const e2 = Math.max(.3, l[1] * (1 + V.oef / 100)), h2 = Math.min(1, h + V.ohdi), weg = V.oef || V.ohdi, in2 = e2 <= NU[2] + .05 && h2 >= GOED;
+    $('#o-oef').textContent = V.oef ? `${V.oef > 0 ? '+' : '−'}${Math.abs(V.oef)}%: ${nl(e2, 1)} gha` : `zoals nu: ${nl(l[1], 1)} gha`; $('#o-ohdi').textContent = V.ohdi ? `${nl(h2, 2)}` : `zoals nu: ${nl(h, 2)}`;
+    const nu = { 'goed-binnen': 'ligt nu al in het groene vak. Dat zegt niets over water, vrijheid of ongelijkheid.', 'goed-boven': 'is ver ontwikkeld, maar gebruikt te veel. De voetafdruk moet omlaag.', 'arm-binnen': 'past binnen één aarde. Maar mensen leven er gemiddeld korter en gaan korter naar school.', 'arm-boven': 'heeft twee opgaven tegelijk: beter leven en minder gebruiken.' }[vakVan(c)];
+    $('#zin').innerHTML = !weg ? `<b>${l[0]}</b> ${nu}` : in2 ? `<b>Gelukt.</b> ${l[1] > NU[2] ? `De voetafdruk gaat van ${nl(l[1], 1)} naar ${nl(e2, 1)} gha.` : 'De voetafdruk blijft klein en mensen leven beter.'} Dit is wat men <b>duurzame ontwikkeling</b> noemt.` : e2 > NU[2] + .05 && h2 < GOED ? '<b>Nog niet.</b> Beide moeten nog veranderen.' : e2 > NU[2] + .05 ? '<b>Nog niet.</b> De voetafdruk is nog te groot.' : '<b>Nog niet.</b> Mensen leven nog niet goed genoeg.';
+    toon('', { kop: 'Goed leven binnen één aarde', onder: `HDI telt levensduur, onderwijs en inkomen samen tot een getal van 0 tot 1. Vanaf 0,7 noemt de VN dat hoog. Cijfers van 2023.${c === 'NLD' ? ' De voetafdruk van Nederland is van 2022, uit een andere editie.' : ''}`, grafiek: puntenkaart(c, weg ? { e: V.oef, h: V.ohdi } : null) });
+    document.querySelectorAll('[data-punt]').forEach(p => p.onclick = () => { V.ol = p.dataset.punt; $('#k-ol').value = V.ol; f('ol'); }); };
+  koppel(V, ['ol', 'oef', 'ohdi'], f); f();
+}
+
 UITLEG[2].grafiek = () => `<div class="bolvak">${bolrij([['We gebruiken', aardes(NU[1])], ['Er is', 1]])}</div>`;
 UITLEG[3].grafiek = () => jaargrafiek(2023);
 const PAAR = [LANDEN.IND, LANDEN.NLD];
 UITLEG[4].grafiek = () => `<h3>Per persoon</h3>${balken(PAAR.map(l => [l[0], l[1], `${nl(l[1], 1)} gha`, K1]))}<h3>Heel het land</h3>${balken(PAAR.map(l => [l[0], totaal(l), `${nl(totaal(l))} mln gha`, K2]))}`;
 const [KN, KB] = await Promise.all([laad('NLD'), laad('BRA')]), xn = nodig(LANDEN.NLD), xb = nodig(LANDEN.BRA);
+UITLEG.at(-1).grafiek = () => puntenkaart('');
 UITLEG[9].grafiek = () => teken(KN, { keer: xn, ruim: xn, naam: kaartzin(LANDEN.NLD, xn) });
 const vragen = Object.fromEntries(ONDERDELEN.flatMap(o => o.vragen).filter(v => v.kaart).map(v => [v.kaart, v]));
+ONDERDELEN.find(o => o.id === 'ontwikkeling').vragen.forEach(v => { if (v.land) v.grafiek = () => puntenkaart(v.land, null, true); });
 vragen.NLD.grafiek = () => teken(KN, { keer: xn, ruim: xn, naam: 'Kaart. Nederland is bruin. Een rode vorm eromheen is ruim vijf keer zo groot.' });
 vragen.BRA.grafiek = () => teken(KB, { keer: xb, ruim: 1, naam: 'Kaart. Brazilië is bruin. Binnenin ligt een kleinere, lichte vorm.' });
 // De kaart van Nederland en van Brazilië staan ook in de uitleg en bij twee vragen.
 startLab({ app: 'voetafdruk', foto: FOTO, begin: 'aarde', uitleg: UITLEG, onderdelen: ONDERDELEN,
-  proeven: [['opblazen', 'Hoe groot moet een land zijn?', opblazen], ['test', 'Doe de voetafdruktest', vragenlijst], ['landen', 'Vergelijk twee landen', landen], ['water', 'Schat het verborgen water', water], ['eten', 'Stel je bord samen', eten], ['jaren', 'De aarde door de jaren', jaren]],
+  proeven: [['opblazen', 'Hoe groot moet een land zijn?', opblazen], ['test', 'Doe de voetafdruktest', vragenlijst], ['ontwikkeling', 'Goed leven binnen één aarde', ontwikkeling], ['landen', 'Vergelijk twee landen', landen], ['water', 'Schat het verborgen water', water], ['eten', 'Stel je bord samen', eten], ['jaren', 'De aarde door de jaren', jaren]],
   samen: [['Vraag', 'voetafdruk: wat mensen gebruiken'], ['Aanbod', 'biocapaciteit: wat de natuur levert']],
   verder: [['../wereldcijferslab/index.html#landen', 'Vergelijk twee landen op meer cijfers'], ['../boerenlab-sahel.html', 'Boer in de Sahel'], ['../../scheikunde/broeikaseffect/', 'Broeikaseffect']] });

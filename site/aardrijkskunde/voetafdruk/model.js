@@ -1,4 +1,4 @@
-import { LANDEN, WERELD, MENU, TEST, VAST } from './data.js';
+import { LANDEN, WERELD, HDI, MENU, TEST, VAST } from './data.js';
 export const NU = WERELD.find(w => w[0] === 2023);
 // Hoeveel aardes zijn er nodig als iedereen zo leeft? Voetafdruk per persoon gedeeld door wat de aarde per persoon levert.
 export const aardes = ef => ef / NU[2];
@@ -43,3 +43,8 @@ export function ring(p) {
   p.forEach(([x1, y1], i) => { const [x2, y2] = p[(i + 1) % p.length], q = x1 * y2 - x2 * y1; a += q; x += (x1 + x2) * q; y += (y1 + y2) * q; });
   return { opp: Math.abs(a / 2), mid: [x / (3 * a), y / (3 * a)] };
 }
+
+/* ---------- Duurzame ontwikkeling ----------
+   Twee eisen tegelijk: goed leven (HDI vanaf 0,7, 'hoog' volgens de VN) en binnen wat de aarde per persoon levert. */
+export const GOED = .7;
+export const vakVan = c => (HDI[c] >= GOED ? 'goed' : 'arm') + (LANDEN[c][1] <= NU[2] ? '-binnen' : '-boven');
