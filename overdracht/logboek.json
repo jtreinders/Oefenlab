@@ -13167,6 +13167,27 @@
     ]
   },
   {
+    "id": "eiwit-duchenne",
+    "publicatiedatum": null,
+    "titel": "Van DNA naar eiwit: het gen voor dystrofine",
+    "omschrijving": "Laat een exon overslaan en zie of het leesraam weer klopt. Zo ontdek je het verschil tussen de ziekte van Duchenne en die van Becker, en hoe een RNA-pleister werkt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2253
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/processen.js",
+      "biologie/dna-naar-eiwit/vragen.js",
+      "biologie/dna-naar-eiwit/inhoud.js"
+    ]
+  },
+  {
     "id": "hormonen-stress",
     "publicatiedatum": null,
     "titel": "Hormonen: korte en lange stress",
