@@ -2,14 +2,21 @@
 
 - **Standaard:** [vakinhoud.md](standaarden/vakinhoud.md), versie 24 december 2026
 - **Commit van main:** `b4376147`
-- **Bekeken:** zie de voortgangstabel onderaan. Deze nulmeting is per onderdeel uitgevoerd; de tabel laat zien wat klaar is.
-- **Niet bekeken of niet te testen:** zie *Wat niet bekeken is*.
+- **Bekeken:** 43 van de 83 tegels van natuurkunde en scheikunde: 19 volledig en 24 deels. Scheikunde 28 van 37, natuurkunde 15 van 46. De tabel *Voortgang per onderdeel* onderaan zegt per tegel wat er is gedaan.
+- **Niet bekeken of niet te testen:** 40 tegels nog niet (zie de tabel). Niets is in de browser als leerling doorgeklikt; alles is in de code gelezen en met scripts nagerekend. Ik had geen Binas bij de hand: getallen zijn uit het hoofd en met de eigen bronvermelding van de labs vergeleken. Waar dat ertoe doet, staat het bij het punt. De vragenbanken van de oefentoetsen horen bij #2088 en zijn niet bekeken.
 
-> **Status: in uitvoering.** Een volgende chat gaat verder bij de eerste regel met *nog niet* in de voortgangstabel. Werkwijze en hulpscripts staan onder *Zo ga je verder*.
+> **Status: deels uitgevoerd.** De nulmeting is niet af. Een volgende chat gaat verder bij de regels met *nog niet* en *deels* in de voortgangstabel; zie *Zo ga je verder*.
 
 ## Uitkomst in het kort
 
-_Wordt ingevuld als de ronde af is._
+De uitleg is op de bekeken labs bijna overal vakinhoudelijk in orde: in ruim 600 gelezen uitlegstappen vond ik drie echte fouten en een handvol slordigheden. De rekenopgaven kloppen: alle nagerekende generatoren geven het goede antwoord. Het zwakke punt is het **nakijken van getallen**. Minstens acht labs hebben een eigen controle met een vaste marge van 2 tot 3%, zonder afrondregel. Een leerling die goed rekent en netjes afrondt op twee cijfers, krijgt daar in 3 tot 13% van de getalstappen fout. De gedeelde controle `gedeeld/nakijken.js` lost dat op, maar alleen vijf labs van deze twee vakken gebruiken die. Verder tekent het gedeelde atoombeeld de elektronen vanaf scandium anders dan Binas. Er is geen eerdere meting om mee te vergelijken; dit is de nulmeting.
+
+| Vak | Bekeken | A | B | C | Issue |
+|---|---|---|---|---|---|
+| Scheikunde | 28 van 37 tegels (14 volledig, 14 deels) | 6 | 8 | 8 | #2269 |
+| Natuurkunde | 15 van 46 tegels (5 volledig, 10 deels) | 4 | 1 | 2 | #2270 |
+
+Daarnaast drie discussiepunten voor JT (koper edel of onedel, oudere schrijfwijze van namen, zeven reactieverschijnselen) en één verzoek om getallen naast Binas te leggen.
 
 ## Punten
 
@@ -25,7 +32,8 @@ _Wordt ingevuld als de ronde af is._
 - **Discussiepunt voor JT:** stap *Metalen en zuren* noemt koper een edel metaal. Sommige methodes noemen koper halfedel. Welke indeling wil je?
 
 ### Chemisch evenwicht (scheikunde, `scheikunde/evenwicht/`)
-- **A, regel V2** (klein, alleen hbo/wo): vraag *Van 't Hoff* rekent K₂ goed binnen 3%. De exponent kan −40 zijn, dan geeft gewoon afronden al meer verschil. Voorbeeld: ΔH° = −198 kJ/mol, 298 → 600 K. Met R = 8,31 en 1/T op drie cijfers komt een leerling 4% lager uit en krijgt fout. → Marge op de exponent leggen (ln K₂ binnen 0,1) of 10% toestaan. _Bewijs: `app.js` case vanthoff (marge 0,03); `model.js` genVantHoff; nagerekend._
+- **A, regel V3** (klein, alleen hbo/wo): bij de vraag *Van 't Hoff* telt elk heel klein getal als goed zodra K₂ kleiner is dan ongeveer 10⁻¹⁴. Dat komt door een vaste speling van 10⁻¹⁵ in `isGoed`. Voorbeeld: K₂ = 4,75 × 10⁻¹⁹; het antwoord 0 wordt goed gerekend. Dit speelt bij ongeveer 5% van de gegenereerde vragen (254 van 5000). → De speling relatief maken, zoals in `gedeeld/nakijken.js`. _Bewijs: `model.js` regel 199; `isGoed(0, 4,75e-19, 0,03)` geeft waar._
+- **A, regel V2** (klein, alleen hbo/wo): dezelfde vraag rekent K₂ alleen goed binnen 3%. Is de exponent groot, dan geeft gewoon afronden al meer verschil. Voorbeeld: ΔH° = +178 kJ/mol, K₁ = 60, 298 → 600 K. Met R = 8,31 en 1/T op drie cijfers komt de leerling 3,9% hoger uit en krijgt fout. → Marge op ln K₂ leggen (binnen 0,1) of 10% toestaan. _Bewijs: `app.js` case vanthoff (marge 0,03); nagerekend met `isGoed`._
 - **C, regel V5** (klein): vraag *Ligging* zet een willekeurige K bij een echte reactie, bijvoorbeeld K = 4,8 × 10⁸ bij PCl₅ ⇌ PCl₃ + Cl₂ en K = 8,7 × 10⁻⁸ bij 2 NO + O₂ ⇌ 2 NO₂. → Zeg "bij een bepaalde temperatuur is K = …" of gebruik echte waarden. _Bewijs: `model.js` genLigging, regel 299–304._
 
 ### Reactiesnelheid (scheikunde, `scheikunde/reactiesnelheid/`)
@@ -77,11 +85,40 @@ _Wordt ingevuld als de ronde af is._
 - **A, regel V2** (middel, zie *Wat vaker voorkomt*): alleen bedragen in euro gebruiken de gedeelde afrondregel; de andere getalstappen hebben een vaste marge van 2%. Afgerond op twee cijfers telt 7,4% fout (233 van 3170), bijvoorbeeld E = 1,35 kWh → 1,4 kWh. _Bewijs: `kern.js` regel 64–66; `rond.mjs`._
 - **C, regel V5** (klein): de contexten zijn niet altijd geloofwaardig: een magnetron die elke dag 8 uur aan staat, een föhn 6 uur, een stofzuiger elke dag 3 uur. De sommen kloppen. → Gebruiksduur per apparaat begrenzen. _Bewijs: gegenereerde vragen, niveau kWh en kosten._
 
-<!-- PUNTEN-EINDE -->
+### Rekenen met formules (natuurkunde, `natuurkunde/rekenen-met-formules/`)
+- **B, regel V1** (klein, al bekend uit de ronde van 22-12, #1978): stap 2 zegt "De eenheid vertelt welke grootheid het is". Dat is te stellig: meter kan hoogte, lengte of afstand zijn. → "De eenheid helpt je de grootheid te vinden." _Bewijs: `index.html`, uitlegstap 2; staat nog zo op `b4376147`._
+
+### Radioactief verval (natuurkunde, `natuurkunde/radioactief-verval/index.html`)
+- **C, regel V1** (klein): uitlegstap *Straling om je heen* noemt "uit de ruimte, uit de bodem en uit je eigen lichaam … gemiddeld ongeveer 2,8 mSv per jaar (RIVM)". In dat RIVM-gemiddelde zit volgens mij ook de medische straling en de straling uit bouwmaterialen. → Bij het RIVM nakijken en de opsomming aanvullen. _Bewijs: `inhoud.js`, uitlegstap 23; niet bij de bron nagekeken._
+
+## Wat vaker voorkomt
+
+1. **Getallen nakijken met een vaste marge (A, regel V2; middel werk).** Deze labs hebben een eigen functie (`isGoed` of `klopt`) met een vaste marge en geen afrondregel: Energie bij reacties, Chemisch evenwicht, Reactiesnelheid (vwo), Bindingen en roosters, Warmte, Drijven en zinken, Lenzen, Energie en vermogen, en waarschijnlijk meer labs die nog niet bekeken zijn. De afrondproef (`controles/audits/vakinhoud/rond.mjs`) geeft bij afronden op twee cijfers: Drijven 12,5% fout gerekend, Warmte 7,8%, Energie en vermogen 7,4%, Lenzen 3,0%. Afronden op drie cijfers gaat overal goed. → Eén keer oplossen: alle labs laten nakijken met `gedeeld/nakijken.js` (`getalGoed`), dat goed afgeronde antwoorden goed rekent. Chemisch rekenen en de pH-vragen in Zuren en basen doen het al goed en kunnen als voorbeeld dienen.
+2. **Vaste absolute speling in `isGoed` (A, regel V3; klein werk).** Chemisch evenwicht telt bij heel kleine uitkomsten elk klein getal goed, ook 0. Dezelfde regel staat in Reactiesnelheid (vwo), Energie bij reacties en Bindingen; daar zijn de antwoorden groot genoeg en gaat het niet mis. Lost vanzelf op met punt 1.
+3. **Atoombeeld met schillen van 2-8-8-18 (A, regel V4 en V5; middel werk).** `gedeeld/kernbeeld.js` wordt gebruikt in Periodiek systeem, Atomen en ionen, Radioactief verval, Kernsplijting en kernfusie, Kern- en deeltjesprocessen en Natuurwetten en modellen. Tot en met calcium klopt het beeld met Binas; daarna niet.
+4. **Getallen die niet uit Binas komen (B, regel V4).** Vormingswarmten (Energie bij reacties), V₀-waarden (Redoxreacties), Kz van azijnzuur (1,7 of 1,8 × 10⁻⁵) en de elektronegativiteit van fluor (3,98 of 4,0) komen uit andere tabellen of verschillen tussen labs. Samen met #1832 (nucliden) is dit één klus: de getallen één keer naast de Binas-editie van de leerlingen leggen. Dat kan ik niet zonder Binas.
+5. **Contexten met willekeurige getallen (C, regel V5).** Een centrale met 90% rendement, een magnetron die 8 uur per dag aan staat, keukenazijn met 9,7% azijnzuur, een verzonnen K bij een echte reactie. De sommen kloppen; de werkelijkheid niet.
+
+## Voorstel voor de standaard
+
+1. **V2 preciezer maken.** Voorstel: "Redelijk afgerond betekent: afgerond op minstens twee significante cijfers, of op het aantal cijfers van de gegevens. Labs kijken getallen na met `gedeeld/nakijken.js`." Nu moet elke auditor zelf bepalen wat redelijk is.
+2. **V4 preciezer maken.** Voorstel: "Getallen komen uit de Binas-editie van het niveau (vmbo-basis, vmbo-kgt 2e editie, havo/vwo 7e editie). Gebruikt een lab bewust een andere bron, dan staat dat in het docentblok en geeft de opgave de waarde zelf."
+3. **Nieuwe controle bij *Zo controleer je*.** De afrondproef en de test met het antwoord 0 toevoegen aan stap 2 (*Antwoorden proberen*); de scripts staan in `controles/audits/vakinhoud/`.
+
+## Zo ga je verder
+
+- Werk op branch `audit/vakinhoud-nask-20261224` (of een nieuwe branch vanaf `main` als deze gemerged is). Verander niets in `site/`.
+- Neem de tabel hieronder van boven naar beneden. Eerst de regels met *nog niet*, daarna *deels*.
+- Per lab: uitleg lezen (`walk.py`), generatoren draaien (`gen.mjs`, `kern.mjs` of `kern2.mjs`), een steekproef met de hand narekenen, de afrondproef doen (`rond.mjs`) en het punt in de code bevestigen. De scripts en hun uitleg staan in [controles/audits/vakinhoud/](../../controles/audits/vakinhoud/README.md).
+- Nog niets is in de browser geprobeerd. Stap 2 van de standaard (antwoorden intypen met komma of punt, met of zonder eenheid, bekende denkfouten) is alleen via de controlefuncties gedaan, niet via het invoerveld. Doe dat bij een steekproef van labs met Playwright.
+- De grote labs van één bestand (Stoffen, Scheidingsmethoden, Atomen en ionen, Meten en eenheden, Gassen en druk, Materiaaleigenschappen) komen uit één bron: `bronnen/stoffenlab/`. Bekijk de bron één keer.
+- Houd rekening met ander werk: #2091 stap 2 (vragenbanken, #2088, met #1974), #2233 (proef uitlegknoppen in zes labs) en de open pull requests #2000, #2005, #2006 en #2010.
+- Nieuwe punten komen in dit rapport en als vinkje in het issue van het vak. Werk de telling bovenaan en de regel in het [logboek](LOGBOEK.md) bij.
+
 
 ## Voortgang per onderdeel
 
-Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script en het nakijken geprobeerd. **deels** = zie de opmerking. **nog niet** = niet bekeken.
+Diepte: **volledig** = uitleg gelezen, opgaven gegenereerd en een steekproef nagerekend, en de nakijkfunctie gelezen of geprobeerd (niet in de browser). **deels** = zie de opmerking. **nog niet** = niet bekeken.
 
 | Vak | Onderdeel | Pad | Stand | A/B/C | Opmerking |
 |---|---|---|---|---|---|
@@ -91,25 +128,25 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | natuurkunde | Quantummechanica | `natuurkunde/quantummechanicalab.html` | nog niet | | |
 | natuurkunde | Energiebanden en halfgeleiders | `natuurkunde/energiebanden/index.html` | nog niet | | |
 | natuurkunde | Spectrum van waterstof | `natuurkunde/spectrumlab/` | nog niet | | |
-| natuurkunde | Geluid | `natuurkunde/geluidlab.html` | nog niet | | |
-| natuurkunde | Water | `natuurkunde/waterlab/index.html` | nog niet | | |
+| natuurkunde | Geluid | `natuurkunde/geluidlab.html` | deels | 0/0/0 | 10 uitlegstappen gelezen, geen punten (343 m/s in de tabel en 340 m/s in rekenvragen staat uitgelegd); oefenvragen niet doorgelopen; docentblok noemt lesmethodes: zie #2153 |
+| natuurkunde | Water | `natuurkunde/waterlab/index.html` | deels | 0/0/0 | 30 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen; let op: PR #2006 wijzigt dit lab |
 | natuurkunde | Starten met NaSk | `natuurkunde/nask-startlab/index.html` | nog niet | | |
-| natuurkunde | Veilig werken en practicummateriaal | `natuurkunde/veilig-werken/index.html` | nog niet | | |
-| natuurkunde | Meetinstrumenten aflezen | `natuurkunde/meetinstrumenten/index.html` | nog niet | | |
-| natuurkunde | Onderzoeken | `natuurkunde/onderzoeken/index.html` | nog niet | | |
+| natuurkunde | Veilig werken en practicummateriaal | `natuurkunde/veilig-werken/index.html` | nog niet |  | inhoud ligt al bij JT (#1787) |
+| natuurkunde | Meetinstrumenten aflezen | `natuurkunde/meetinstrumenten/index.html` | nog niet |  | inhoud ligt al bij JT (#1792) |
+| natuurkunde | Onderzoeken | `natuurkunde/onderzoeken/index.html` | nog niet |  | inhoud ligt al bij JT (#1794) |
 | natuurkunde | Dichtheid | `natuurkunde/dichtheid/index.html` | volledig | 0/0/0 | 8 uitlegstappen gelezen; 1750 vragen (41 keuzevragen, 6 soorten getalstappen) gegenereerd, geen punten; telt ook voor de tegel bij scheikunde |
-| natuurkunde | Rekenen met formules | `natuurkunde/rekenen-met-formules/` | nog niet | | |
+| natuurkunde | Rekenen met formules | `natuurkunde/rekenen-met-formules/` | deels | 0/1/0 | 6 stappen van de methode gelezen; opgavenbank en nakijken niet nagerekend |
 | natuurkunde | Oefenen in Binas | `natuurkunde/oefenen-in-binas/` | nog niet | | |
 | natuurkunde | Schakelingen bouwen | `natuurkunde/schakelingenlab/schakelingenlab.html` | nog niet | | |
 | natuurkunde | Practicum elektriciteit | `natuurkunde/schakelingenlab/practicum.html` | nog niet | | |
-| natuurkunde | Magnetisme | `natuurkunde/magnetismelab/` | nog niet | | |
+| natuurkunde | Magnetisme | `natuurkunde/magnetismelab/` | deels | 0/0/0 | 12 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen |
 | natuurkunde | Elektromotoren | `techniek/elektromotorlab/?route=nask` | nog niet | | |
 | natuurkunde | Energie en vermogen | `natuurkunde/energielab/index.html` | volledig | 1/0/1 | 12 uitlegstappen gelezen; 2250 vragen (417 keuzevragen, 73 soorten getalstappen), steekproef nagerekend (windvermogen, kWh, kosten) |
-| natuurkunde | Bewegingsdiagrammen | `natuurkunde/bewegingslab/` | nog niet | | |
-| natuurkunde | Remweg en veiligheid | `natuurkunde/verkeerslab.html` | nog niet | | |
-| natuurkunde | Kracht, beweging en energie | `natuurkunde/kracht-en-beweging/` | nog niet | | |
+| natuurkunde | Bewegingsdiagrammen | `natuurkunde/bewegingslab/` | deels | 0/0/0 | 9 uitlegstappen gelezen en rekenvoorbeelden nagerekend, geen punten; oefenvragen niet doorgelopen; let op: PR #2005 wijzigt dit lab |
+| natuurkunde | Remweg en veiligheid | `natuurkunde/verkeerslab.html` | deels | 0/0/0 | 8 uitlegstappen gelezen, remweg nagerekend, geen punten; de APK-eis van 5,8 m/s² heb ik niet bij de RDW nagekeken; oefenvragen niet doorgelopen |
+| natuurkunde | Kracht, beweging en energie | `natuurkunde/kracht-en-beweging/` | deels | 0/0/0 | 10 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen; zie ook #2041 |
 | natuurkunde | Krachten tekenen | `natuurkunde/krachten/krachten-tekenen.html` | nog niet | | |
-| natuurkunde | Veren en krachtmeters | `natuurkunde/krachten/veren-krachtmeters.html` | nog niet | | |
+| natuurkunde | Veren en krachtmeters | `natuurkunde/krachten/veren-krachtmeters.html` | deels | 0/0/0 | 16 uitlegstappen gelezen, geen punten (g = 10 voor vmbo, 9,8 voor havo is bewust); oefenvragen niet doorgelopen |
 | natuurkunde | Krachten samenstellen | `natuurkunde/krachten/krachten-samenstellen.html` | nog niet | | |
 | natuurkunde | Bruggen en constructies | `natuurkunde/constructielab/` | nog niet | | |
 | natuurkunde | Hefbomen en katrollen | `natuurkunde/hefbomen-katrollen.html` | nog niet | | |
@@ -118,9 +155,9 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | natuurkunde | Reflections | `natuurkunde/reflections.html` | nog niet | | |
 | natuurkunde | Reflections Kleur | `natuurkunde/reflections-kleur.html` | nog niet | | |
 | natuurkunde | Lenzen | `natuurkunde/lenzenlab/index.html` | volledig | 1/0/0 | 15 uitlegstappen gelezen, lenzenformule en vergroting nagerekend; 2250 vragen (348 keuzevragen, 25 soorten getalstappen) |
-| natuurkunde | Straling | `natuurkunde/straling/index.html` | nog niet | | |
-| natuurkunde | Radioactief verval | `natuurkunde/radioactief-verval/index.html` | nog niet | | |
-| natuurkunde | Kernsplijting en kernfusie | `natuurkunde/kernsplijting-kernfusie/index.html` | nog niet | | |
+| natuurkunde | Straling | `natuurkunde/straling/index.html` | nog niet |  | beschermd; mag bekeken worden, komt niet in het rapport |
+| natuurkunde | Radioactief verval | `natuurkunde/radioactief-verval/index.html` | deels | 0/0/1 | 27 uitlegstappen gelezen en vervalvergelijkingen nagerekend; oefenvragen niet doorgelopen; halveringstijden: zie #1832 |
+| natuurkunde | Kernsplijting en kernfusie | `natuurkunde/kernsplijting-kernfusie/index.html` | deels | 0/0/0 | 10 uitlegstappen gelezen, splijtingsvergelijking nagerekend, geen punten; oefenvragen niet doorgelopen |
 | natuurkunde | Kern- en deeltjesprocessen | `natuurkunde/kern-deeltjesprocessen/index.html` | nog niet | | |
 | natuurkunde | Gassen en druk | `natuurkunde/gaslab.html` | nog niet | | |
 | natuurkunde | Materiaaleigenschappen | `natuurkunde/materialenlab.html` | nog niet | | |
@@ -143,7 +180,7 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Formules en namen | `scheikunde/formulelab.html` | nog niet | | |
 | scheikunde | Reactievergelijkingen | `scheikunde/reactielab.html` | nog niet | | |
 | scheikunde | Reactiesnelheid | `scheikunde/reactiesnelheid/` | volledig | 1/0/0 | uitleg gelezen; vmbo-deel heeft geen rekenopgaven; vwo-generatoren 200× gedraaid |
-| scheikunde | Chemisch evenwicht | `scheikunde/evenwicht/` | volledig | 1/0/1 | 17 uitlegstappen gelezen, 13 generatoren 300× gedraaid en steekproef nagerekend |
+| scheikunde | Chemisch evenwicht | `scheikunde/evenwicht/` | volledig | 2/0/1 | 17 uitlegstappen gelezen, 13 generatoren 300× gedraaid en steekproef nagerekend |
 | scheikunde | Energie bij reacties | `scheikunde/energie/` | volledig | 1/1/2 | 16 reacties en alle generatoren nagerekend; Binas 56/57 niet naast gelegd |
 | scheikunde | Verbranden en blussen | `scheikunde/verbranding/` | deels | 0/0/0 | 11 uitlegstappen gelezen (luchtsamenstelling en verbrandingsverschijnselen zijn sinds #1999 goed); oefenvragen niet doorgelopen |
 | scheikunde | Ontleden en aantonen | `scheikunde/ontleden/` | volledig | 0/1/0 | 12 uitlegstappen gelezen; 2000 vragen gegenereerd (194 verschillende), opties en antwoordindex gecontroleerd, steekproef van 25 gelezen |
@@ -162,7 +199,7 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Reactiemechanismen | `scheikunde/reactiemechanismen/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten (carbokation in plaats van bromoniumion volgt de syllabus); oefenvormen niet doorgelopen |
 | scheikunde | Polymeren | `scheikunde/polymeren/` | deels | 0/0/0 | 12 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
 | scheikunde | Chemie van het leven | `scheikunde/biochemie/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
-| scheikunde | Titreren | `scheikunde/titreerlab.html` | nog niet | | |
+| scheikunde | Titreren | `scheikunde/titreerlab.html` | nog niet |  | PR #2000 (eindpunt en equivalentiepunt) staat open; daarna bekijken |
 | scheikunde | Buffers | `scheikunde/buffers/` | deels | 0/1/0 | 21 uitlegstappen (buffer, titreren, bloed) gelezen en nagerekend; oefenopgaven en examenopgaven niet nagerekend (wel eigen modeltests in bronnen/buffers) |
 | scheikunde | Amfolyten | `scheikunde/amfolyten/` | deels | 0/0/0 | uitlegteksten gelezen (iso-elektrisch punt glycine 5,97 klopt); pKz-waarden en opgaven niet nagerekend |
 | scheikunde | Elektrochemie | `scheikunde/elektrochemielab/` | deels | 0/1/0 | 14 uitlegstappen gelezen; oefenopgaven (Faraday, PEM-casus) niet nagerekend |
