@@ -12974,6 +12974,72 @@
     ]
   },
   {
+    "id": "eiwitten-in-de-cel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Eiwitten in de cel",
+    "omschrijving": "Vouw zelf een keten, verhit een eiwit en volg het van het ribosoom tot buiten de cel. Bekijk ook hoe een cel oude eiwitten opruimt en hoe onderzoekers eiwitten scheiden. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/eiwitten-in-de-cel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2241
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/eiwitten-in-de-cel/index.html",
+      "biologie/eiwitten-in-de-cel/lab.js",
+      "biologie/eiwitten-in-de-cel/vragen.js",
+      "biologie/eiwitten-in-de-cel/inhoud.js"
+    ]
+  },
+  {
+    "id": "spieren",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Spieren",
+    "omschrijving": "Zoom in van spier tot myosinekop en haal Ca²⁺ of ATP weg. Schakel motorische eenheden in, buig een arm en vergelijk snelle en langzame vezels. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2243
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/index.html",
+      "biologie/spieren/lab.js",
+      "biologie/spieren/vragen.js",
+      "biologie/spieren/inhoud.js"
+    ]
+  },
+  {
+    "id": "fotosynthese-vwo",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Fotosynthese van dichtbij",
+    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast. Haal water of licht weg, zoek de beperkende factor en vergelijk C3-, C4- en CAM-planten. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/index.html",
+      "biologie/fotosynthese-vwo/lab.js",
+      "biologie/fotosynthese-vwo/vragen.js",
+      "biologie/fotosynthese-vwo/inhoud.js"
+    ]
+  },
+  {
     "id": "transport-in-planten",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Transport in planten",
