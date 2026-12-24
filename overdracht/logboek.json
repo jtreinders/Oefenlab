@@ -10473,74 +10473,27 @@
   },
   {
     "id": "procesindustrie-destillatie-aansluitingen",
-    "publicatiedatum": null,
-    "titel": "Volg de stromen in een destillatiekolom",
-    "omschrijving": "Bekijk waar voeding, procesdamp, reflux, koelwater en verwarmingsstoom vandaan komen en naartoe gaan. De leidingen en animaties laten de gescheiden kringen duidelijk zien.",
+    "publicatiedatum": "2026-12-22",
+    "titel": "Procestechniek: volg stromen en bekijk echte praktijkvoorbeelden",
+    "omschrijving": "Volg de gescheiden stromen bij destillatie, raffinage, indampen en drogen, met zeven aardoliefracties en duidelijk zichtbare aan- en afvoeren. Bekijk bij alle dertien onderdelen een praktijkfoto of schema met uitleg.",
     "vak": "techniek",
     "lab": "techniek/procesindustrielab/",
     "onderdeel": null,
-    "url": "techniek/procesindustrielab/#destillatie/vrij",
+    "url": null,
     "type": "verbeterd",
     "prs": [
-      1982
+      1982,
+      1983,
+      1984,
+      1991
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/destillatiebeeld.js",
-      "techniek/procesindustrielab/beeld.js",
-      "techniek/procesindustrielab/inhoud.js",
-      "techniek/procesindustrielab/app.js"
-    ]
-  },
-  {
-    "id": "procesindustrie-raffinage-zeven-fracties",
-    "publicatiedatum": null,
-    "titel": "Volg zeven fracties van aardolie",
-    "omschrijving": "Volg ruwe olie door de oven naar de fractioneerkolom. Bekijk zeven afzonderlijke productstromen, toepassingen en veranderende debieten.",
-    "vak": "techniek",
-    "lab": "techniek/procesindustrielab/",
-    "onderdeel": null,
-    "url": "techniek/procesindustrielab/#raffinage/vrij",
-    "type": "verbeterd",
-    "prs": [
-      1983
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/raffinagebeeld.js",
-      "techniek/procesindustrielab/model.js",
-      "techniek/procesindustrielab/inhoud.js",
-      "techniek/procesindustrielab/beeld.js",
-      "techniek/procesindustrielab/app.js"
-    ]
-  },
-  {
-    "id": "procestechniek-praktijkbeelden",
-    "publicatiedatum": null,
-    "titel": "Bekijk procestechniek in de praktijk",
-    "omschrijving": "Alle dertien onderdelen hebben nu een praktijkvoorbeeld met foto of schema en uitleg. Bekijk echte reactoren, fabrieken en scheidingsinstallaties naast de simulaties.",
-    "vak": "techniek",
-    "lab": "techniek/procesindustrielab/",
-    "onderdeel": null,
-    "url": "techniek/procesindustrielab/",
-    "type": "verbeterd",
-    "prs": [
-      1984
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/praktijkbeelden.js",
-      "techniek/procesindustrielab/app.js",
-      "techniek/procesindustrielab/beelden/praktijk-mengreactor.webp",
-      "techniek/procesindustrielab/beelden/praktijk-appelsap.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "hydrauliek-verbonden-leidingen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Volg de olie door het stuurventiel",
     "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. Volg de olie naar de cilinder of terug naar één tank en kijk in de doorsneden hoe de schuif, veer en overdrukklep bewegen.",
     "vak": "techniek",
@@ -10553,18 +10506,13 @@
       1987,
       1989
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/hydraulieklab/index.html",
-      "techniek/hydraulieklab/leidingen.js",
-      "techniek/hydraulieklab/overdrukbeeld.js",
-      "techniek/hydraulieklab/stuurventielbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "pompen-tandwielroutes",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Volg de vloeistof in een tandwielpomp",
     "omschrijving": "De twee buitenroutes door de tandwielpomp zijn duidelijker getekend. Volg hoe de vloeistof langs beide tandwielen wordt meegenomen, niet door het metaal of het midden.",
     "vak": "techniek",
@@ -10575,17 +10523,13 @@
     "prs": [
       1986
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pompenlab/beeld.js",
-      "techniek/pompenlab/tandwielroutes.js",
-      "techniek/pompenlab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "pneumatiek-luchtroutes",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Kijk in pneumatische cilinders en ventielen",
     "omschrijving": "Volg de aan- en afvoer van lucht bij beide bewegingsrichtingen, zie de retourveer en bekijk welke poorten de schuif in elke stand opent of sluit.",
     "vak": "techniek",
@@ -10596,38 +10540,13 @@
     "prs": [
       1990
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pneumatieklab/beeld.js",
-      "techniek/pneumatieklab/modules.js"
-    ]
-  },
-  {
-    "id": "procestechniek-indampen-drogen",
-    "publicatiedatum": null,
-    "titel": "Volg de stromen bij indampen en drogen",
-    "omschrijving": "Bekijk hoe stoom in de buizen condenseert zonder de voeding te mengen en hoe de warme lucht door de droogband en het product stroomt. De afzonderlijke afvoeren zijn zichtbaar.",
-    "vak": "techniek",
-    "lab": "techniek/procesindustrielab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      1991
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/indampbeeld.js",
-      "techniek/procesindustrielab/beeld.js",
-      "techniek/procesindustrielab/model.js",
-      "techniek/procesindustrielab/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "turbines-verbonden-stromen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Volg water, stoom en lucht door turbines",
     "omschrijving": "De doorsneden van de waterturbines, stoomturbine en gasturbine laten de in- en uitlaat en de stroming langs de as duidelijker zien. Bekijk ook de draaiende lopers van boven.",
     "vak": "techniek",
@@ -10638,17 +10557,13 @@
     "prs": [
       1992
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/turbinelab/beeld.js",
-      "techniek/turbinelab/doorstroming.js",
-      "techniek/turbinelab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "stoomcentrale-koelkring",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Kijk binnen in de onderdelen van een stoomcentrale",
     "omschrijving": "Volg de gescheiden stoom- en koelwaterkringlopen. Vergroot de oververhitter, turbine, generator, transformator, koeltoren en koelpomp en bekijk wat er binnenin gebeurt.",
     "vak": "techniek",
@@ -10660,18 +10575,13 @@
       1994,
       2009
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/stoomlab/index.html",
-      "techniek/stoomlab/centraleroutes.js",
-      "techniek/stoomlab/beelden/condensor-bolton.jpg",
-      "techniek/stoomlab/centrale-verdieping.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "warmtepomp-vierwegklep",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Kijk binnen in een omkeerbare warmtepomp en de compressor",
     "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vierwegklep. Bekijk in de compressor hoe de zuiger en kleppen damp aanzuigen, samendrukken en uitpersen: de damp blijft gas en krijgt een hogere druk en temperatuur.",
     "vak": "techniek",
@@ -10683,19 +10593,13 @@
       1995,
       2008
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html",
-      "techniek/warmtepomplab/kern.js",
-      "techniek/warmtepomplab/vierwegklep.js",
-      "techniek/warmtepomplab/beelden/vierwegklep-w4kda.jpg",
-      "techniek/warmtepomplab/compressor.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "ballast-verbonden-routes",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Zie water de ballasttanks in en uit stromen",
     "omschrijving": "De twee ballasttanks hebben nu elk hun eigen schematische pomp- en kleproute naar zee. Pijlen tonen vullen, legen of stilstand; ook de richting van de trim en de waterspiegel bij scheefstand zijn gecorrigeerd.",
     "vak": "techniek",
@@ -10706,17 +10610,13 @@
     "prs": [
       1996
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/scheepvaarttechnieklab/beeld.js",
-      "techniek/scheepvaarttechnieklab/ballastbeeld.js",
-      "techniek/scheepvaarttechnieklab/lessen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "spoorweg-pneumatische-remroutes",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Volg de lucht bij remmen en lossen",
     "omschrijving": "De verdeelkleppen hebben zichtbare aanvoer- en uitlaatpoorten. Je ziet per rijtuig hoe het hulpreservoir de remcilinder voedt of lucht naar buiten ontsnapt en hoe de remreactie door de trein loopt.",
     "vak": "techniek",
@@ -10727,17 +10627,13 @@
     "prs": [
       1997
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/spoorwegtechnieklab/beelden.js",
-      "techniek/spoorwegtechnieklab/luchtrem-routes.js",
-      "techniek/spoorwegtechnieklab/proeven.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "reactiesnelheid-oppervlak-temperatuur",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Reactiesnelheid: oppervlak en temperatuur duidelijker",
     "omschrijving": "Leer waarom fijner poeder sneller reageert bij dezelfde hoeveelheid stof en waarom hogere temperatuur de kans op reactie per botsing vergroot. De animatie is een schematische weergave.",
     "vak": "scheikunde",
@@ -10748,12 +10644,9 @@
     "prs": [
       1998
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/reactiesnelheid/index.html",
-      "scheikunde/reactiesnelheid/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "gravitatie-relativiteit-echte-beelden",
@@ -10780,7 +10673,7 @@
   },
   {
     "id": "verbranding-droge-lucht-en-co",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-22",
     "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
     "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
     "vak": "scheikunde",
@@ -10791,11 +10684,9 @@
     "prs": [
       1999
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/verbranding/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51155937086, Git-versie 630efa179b8512a47e4f10c0e053d0cecce77b7c; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "nevelvat-positron-geiger-marsden",
@@ -11167,10 +11058,7 @@
     ]
   },
   {
-    "bewijsbestanden": [
-      "nederlands/taal-herkennen/taal.js",
-      "nederlands/taal-herkennen/index.html"
-    ],
+    "bewijsbestanden": [],
     "id": "taal-herkennen-feitelijke-bewering",
     "lab": null,
     "omschrijving": "In Taal herkennen kies je nu tussen feitelijke bewering en mening. Een feitelijke bewering kun je controleren en kan waar of onwaar zijn; alleen als ze klopt, is het een feit.",
@@ -11178,9 +11066,9 @@
     "prs": [
       2002
     ],
-    "publicatiebewijs": null,
-    "publicatiedatum": null,
-    "status": "concept",
+    "publicatiebewijs": "Historische geslaagde publicatierun #51285875494, Git-versie d974a1a70db9d939d1224ff071c26de8e9d9420d; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "publicatiedatum": "2026-12-23",
+    "status": "gepubliceerd",
     "titel": "Feitelijke bewering is niet altijd een feit",
     "type": "verbeterd",
     "url": "nederlands/taal-herkennen/index.html",
@@ -12716,7 +12604,7 @@
   },
   {
     "id": "warmtepomp-doorsneden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Warmtepomp en koelkast: kijk in de onderdelen",
     "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
     "vak": "techniek",
@@ -12727,12 +12615,9 @@
     "prs": [
       2073
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html",
-      "techniek/warmtepomplab/componenten.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "PR #2073, daadwerkelijke live browsercontrole op 24 december 2026 om 03.00 uur; inhoud opnieuw live op beide adressen gecontroleerd in Git-versie 2f8efd22aeab5ec5327932c77963584815146151 op 24 december 2026.",
+    "bewijsbestanden": []
   },
   {
     "id": "klimaatspellen-portretten",
@@ -13368,7 +13253,7 @@
   },
   {
     "id": "titreren-equivalentiepunt-eindpunt",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Titreren: verschil tussen equivalentiepunt en eindpunt",
     "omschrijving": "Bij zoutzuur/natronloog is de pH op het equivalentiepunt ongeveer 7, bij andere combinaties niet. De grafiek toont het berekende punt, de indicatoromslag en het waargenomen eindpunt apart.",
     "vak": "scheikunde",
@@ -13379,12 +13264,9 @@
     "prs": [
       2000
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/titreerlab.html",
-      "toetslab/banken/titreren.vragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 2f8efd22aeab5ec5327932c77963584815146151, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "relativiteit-muon-halveringstijd",
@@ -13408,7 +13290,7 @@
   },
   {
     "id": "basketbal-loopregel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Basketbal: twee stappen en het standbeen",
     "omschrijving": "Leer wanneer je twee stappen mag zetten, wanneer je moet dribbelen en hoe het standbeen werkt. De oefenvragen sluiten aan bij de uitleg.",
     "vak": "lichamelijke-opvoeding",
@@ -13419,15 +13301,13 @@
     "prs": [
       2001
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/basketbal/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 2f8efd22aeab5ec5327932c77963584815146151, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "duits-keuzevoorzetsels-plaats-richting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Duits: plaats of richting bij keuzevoorzetsels",
     "omschrijving": "Je leert waarom beweging binnen een plek de datief kan krijgen, terwijl een bestemming de accusatief vraagt. Voorbeelden en oefenvragen tonen het verschil.",
     "vak": "duits",
@@ -13438,12 +13318,9 @@
     "prs": [
       2004
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "duits/grammatica/keuzevoorzetsels.js",
-      "duits/grammatica/audio/keuzevoorzetsels.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 2f8efd22aeab5ec5327932c77963584815146151, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "uitleg-hulpknoppen-biologie-vwo-1",
@@ -13471,7 +13348,7 @@
   },
   {
     "id": "cellen-ui-waterpest",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
     "omschrijving": "Vergelijk cellen van een ui met waterpest. Bekijk ook de vergroting van chromosomen, schimmelsporen en een model van dekweefsel.",
     "vak": "biologie",
@@ -13482,17 +13359,13 @@
     "prs": [
       2003
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellen-app.js",
-      "biologie/cellen/cellen-uitleg.js",
-      "biologie/cellen/cellenlab.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 903dc2e878bec31b41e772f300e9f1f9ac71ec5e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "drijven-zweven-zinken-krachten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Drijven, zweven en zinken: vergelijk krachten",
     "omschrijving": "Vergelijk één blok in drie voorbeeldvloeistoffen. Je ziet het verschil tussen drijven, zweven en zinken aan de onderdompeling en krachtpijlen.",
     "vak": "natuurkunde",
@@ -13503,16 +13376,13 @@
     "prs": [
       2010
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/drijvenlab/index.html",
-      "natuurkunde/drijvenlab/kern.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 903dc2e878bec31b41e772f300e9f1f9ac71ec5e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bewegingsdiagrammen-helling-en-stilstand",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Bewegingsdiagrammen: helling en stilstand herkennen",
     "omschrijving": "Bereken de gemiddelde snelheid tussen twee meetpunten en vergelijk een horizontale plaats-tijdgrafiek met een horizontale snelheid-tijdgrafiek.",
     "vak": "natuurkunde",
@@ -13523,16 +13393,13 @@
     "prs": [
       2005
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/bewegingslab/app.js",
-      "natuurkunde/bewegingslab/uitleg-grafiek.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 903dc2e878bec31b41e772f300e9f1f9ac71ec5e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "waterlab-verdampen-en-koken",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Water: verdampen, koken, rijp en ijzel",
     "omschrijving": "Vergelijk de beweging van even grote watermoleculen bij 20 en 100 °C. Kijk ook naar echte foto’s van rijp en ijzel.",
     "vak": "natuurkunde",
@@ -13543,19 +13410,13 @@
     "prs": [
       2006
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/waterlab/index.html",
-      "natuurkunde/waterlab/uitleg-fasen.js",
-      "natuurkunde/waterlab/waterlab.js",
-      "natuurkunde/waterlab/beeld/ijzel.webp",
-      "natuurkunde/waterlab/beeld/rijp.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 903dc2e878bec31b41e772f300e9f1f9ac71ec5e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "fotosynthese-zuurstofbalans",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Fotosynthese: zuurstof maken én gebruiken",
     "omschrijving": "Vergelijk zuurstofproductie en verbruik bij licht, donker en een gelijke balans. De animatie toont de nettorichting en de uitleg licht de berekening toe.",
     "vak": "biologie",
@@ -13566,11 +13427,9 @@
     "prs": [
       2007
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/fotosynthese/fotosynthese.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 903dc2e878bec31b41e772f300e9f1f9ac71ec5e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "warmtepomp-waterpoorten-praktijkfotos",
