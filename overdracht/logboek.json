@@ -12294,6 +12294,25 @@
     ]
   },
   {
+    "id": "motoren-inlaatkanaal-20261224",
+    "publicatiedatum": null,
+    "titel": "Inlaatkanaal van de viertaktmotor hersteld",
+    "omschrijving": "In de doorsnede van de viertaktmotor loopt het inlaatkanaal nu goed door de cilinderkop naar de klep.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Verbrandingsmotoren",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2194
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
