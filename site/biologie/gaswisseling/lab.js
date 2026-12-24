@@ -3,11 +3,12 @@ import { LEVELS } from './vragen.js';
 import { SCENES, raak } from './beeld.js';
 import { ORGANEN, laadOrganen } from '../processen.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await laadOrganen();
 startLab({
-  app: 'gaswisseling', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, tekeningen: { spier: ORGANEN.spier }, hoog: ['kring', 'proces'], beschrijf,
+  app: 'gaswisseling', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, tekeningen: { spier: ORGANEN.spier }, hoog: ['kring', 'proces'], beschrijf,
   vrijIntro: 'Adem diep in, maak een long ziek en ontdek wanneer bloed zijn O₂ loslaat.',
   start: { scene: { type: 'adem' }, titel: 'Gaswisseling en hemoglobine', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });

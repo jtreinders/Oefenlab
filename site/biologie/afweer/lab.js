@@ -2,10 +2,11 @@ import { startLab } from '../labschil.js';
 import { LEVELS } from './vragen.js';
 import { SCENES, raak } from './beeld.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 startLab({
-  app: 'afweer', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['route', 'proces', 'aangeboren', 'allergie'], beschrijf,
+  app: 'afweer', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['route', 'proces', 'aangeboren', 'allergie'], beschrijf,
   vrijIntro: 'Laat een indringer binnen en ontdek welke cellen je beschermen.',
   start: { scene: { type: 'route' }, titel: 'Afweer', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });

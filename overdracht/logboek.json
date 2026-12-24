@@ -13330,7 +13330,7 @@
   },
   {
     "id": "uitleg-hulpknoppen-proef",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Proef: extra hulp bij de uitleg in zes labs",
     "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
     "vak": "natuurkunde",
@@ -13341,17 +13341,9 @@
     "prs": [
       2268
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "gedeeld/uitleghulp.js",
-      "natuurkunde/relativiteit/uitleghulp.js",
-      "scheikunde/evenwicht/uitleghulp.js",
-      "biologie/zenuwcellen/uitleghulp.js",
-      "wiskunde/complexe-getallen.html",
-      "frans/grammatica/passe-compose-imparfait.js",
-      "aardrijkskunde/platentektonieklab/uitleghulp.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ef9dc3492f316fae32da3f6c3e84a31a11b79562, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "oefentoetsen-natuurkunde-nagekeken",
@@ -13392,6 +13384,110 @@
     "bewijsbestanden": [
       "scheikunde/titreerlab.html",
       "toetslab/banken/titreren.vragen.js"
+    ]
+  },
+  {
+    "id": "relativiteit-muon-halveringstijd",
+    "publicatiedatum": null,
+    "titel": "Relativiteit: halveringstijd van het muon verbeterd",
+    "omschrijving": "Bij de muonen rekent het lab nu met een halveringstijd van 1,5 microseconde. Eerder stond daar de gemiddelde levensduur van 2,2 microseconde. De uitkomst van de opgave verandert daardoor.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2281
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/model.js",
+      "natuurkunde/relativiteit/index.html"
+    ]
+  },
+  {
+    "id": "basketbal-loopregel",
+    "publicatiedatum": null,
+    "titel": "Basketbal: twee stappen en het standbeen",
+    "omschrijving": "Leer wanneer je twee stappen mag zetten, wanneer je moet dribbelen en hoe het standbeen werkt. De oefenvragen sluiten aan bij de uitleg.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/basketbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2001
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/basketbal/inhoud.js"
+    ]
+  },
+  {
+    "id": "duits-keuzevoorzetsels-plaats-richting",
+    "publicatiedatum": null,
+    "titel": "Duits: plaats of richting bij keuzevoorzetsels",
+    "omschrijving": "Je leert waarom beweging binnen een plek de datief kan krijgen, terwijl een bestemming de accusatief vraagt. Voorbeelden en oefenvragen tonen het verschil.",
+    "vak": "duits",
+    "lab": "duits/grammatica/keuzevoorzetsels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2004
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/keuzevoorzetsels.js",
+      "duits/grammatica/audio/keuzevoorzetsels.js"
+    ]
+  },
+  {
+    "id": "uitleg-hulpknoppen-biologie-vwo-1",
+    "publicatiedatum": null,
+    "titel": "Extra hulp bij de uitleg in zes biologielabs (vwo)",
+    "omschrijving": "Onder elke stap van Uitleg staan nu de knoppen Ik snap het nog niet en Leg me meer uit. Het gaat om Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk en Kringlopen en omslagpunten.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Uitleg in zes biologielabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2282
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/gaswisseling/uitleghulp.js",
+      "biologie/hormonen/uitleghulp.js",
+      "biologie/nieren/uitleghulp.js",
+      "biologie/afweer/uitleghulp.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js",
+      "biologie/kringlopen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "cellen-ui-waterpest",
+    "publicatiedatum": null,
+    "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
+    "omschrijving": "Vergelijk cellen van een ui met waterpest. Bekijk ook de vergroting van chromosomen, schimmelsporen en een model van dekweefsel.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2003
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellen-app.js",
+      "biologie/cellen/cellen-uitleg.js",
+      "biologie/cellen/cellenlab.html"
     ]
   },
   {

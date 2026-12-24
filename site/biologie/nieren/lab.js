@@ -3,11 +3,12 @@ import { LEVELS } from './vragen.js';
 import { SCENES, raak } from './beeld.js';
 import { ORGANEN, laadOrganen } from '../processen.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await laadOrganen();
 startLab({
-  app: 'nieren', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, tekeningen: ORGANEN, hoog: ['kring', 'proces'], beschrijf,
+  app: 'nieren', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, tekeningen: ORGANEN, hoog: ['kring', 'proces'], beschrijf,
   vrijIntro: 'Volg de voorurine door de nier en ontdek waarom je soms veel en soms weinig plast.',
   start: { scene: { type: 'nefron', namen: true }, titel: 'Nieren', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });

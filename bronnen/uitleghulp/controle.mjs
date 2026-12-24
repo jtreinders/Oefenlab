@@ -14,6 +14,11 @@ const alle = (tekst, re) => [...tekst.matchAll(re)].map(m => m[1]);
 const stuk = (tekst, van, tot) => tekst.slice(tekst.indexOf(van), tekst.indexOf(tot, tekst.indexOf(van)));
 const laad = async p => import(pathToFileURL(resolve(ROOT, p)));
 
+/* Biologielabs op labschil.js: stappen uit REEKSEN in inhoud.js, hulp uit uitleghulp.js in dezelfde map. */
+const bio = (naam, map, pagina = `biologie/${map}/index.html`) => ({ naam, vak: 'biologie', pagina,
+  stappen: () => alle(stuk(lees(`site/biologie/${map}/inhoud.js`), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
+  hulp: async () => (await laad(`site/biologie/${map}/uitleghulp.js`)).HULP });
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -36,7 +41,13 @@ const LABS = [
       ids.forEach((id, i) => { const a = t.indexOf(`id:'${id}', title:`), b = i + 1 < ids.length ? t.indexOf(`id:'${ids[i + 1]}', title:`) : t.length;
         const blok = t.slice(t.indexOf('steps:[', a), b), n = (blok.match(/^\s{6}\['/gm) || []).length; for (let k = 1; k <= n; k++) uit.push(`${id}-${k}`); });
       return uit; },
-    hulp: async () => (await laad('site/aardrijkskunde/platentektonieklab/uitleghulp.js')).HULP }
+    hulp: async () => (await laad('site/aardrijkskunde/platentektonieklab/uitleghulp.js')).HULP },
+  bio('Gaswisseling en hemoglobine', 'gaswisseling', 'biologie/ademhaling/ademhaling-vwo.html'),
+  bio('Hormonen en regelkringen', 'hormonen'),
+  bio('Nieren', 'nieren'),
+  bio('Afweer', 'afweer'),
+  bio('Hart en bloeddruk', 'hart-en-bloeddruk'),
+  bio('Kringlopen en omslagpunten', 'kringlopen')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
