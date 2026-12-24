@@ -12863,5 +12863,26 @@
       "biologie/dna-kopieren/vragen.js",
       "biologie/dna-kopieren/inhoud.js"
     ]
+  },
+  {
+    "id": "frans-literatuur",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Franse literatuur",
+    "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
+    "vak": "frans",
+    "lab": "frans/literatuur/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2231
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/literatuur/index.html",
+      "frans/literatuur/app.js",
+      "frans/literatuur/gegevens.js"
+    ]
   }
 ]
