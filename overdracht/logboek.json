@@ -12444,6 +12444,155 @@
     ]
   },
   {
+    "id": "huidvaten-stroming-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie bloed door je huid stromen",
+    "omschrijving": "Bij temperatuurregeling zie je nu hoe bloed bij warmte door meer en wijdere vaatjes vlak onder je huid stroomt, en bij kou juist niet.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Temperatuurregeling",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2205
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-detail.css",
+      "biologie/ademhaling/temperatuur-detail.js"
+    ]
+  },
+  {
+    "id": "fotosynthese-stofstromen-20261224",
+    "publicatiedatum": null,
+    "titel": "Volg de stoffen door een blad",
+    "omschrijving": "Bij fotosynthese zie je nu CO₂, water en zuurstof door het blad bewegen. In de bladgroenkorrel zie je hoe daar met licht glucose van wordt gemaakt.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Fotosynthese",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2206
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/deeltjes.js",
+      "biologie/fotosynthese/fotosynthese-beeld.css",
+      "biologie/fotosynthese/fotosynthese.js"
+    ]
+  },
+  {
+    "id": "biologie-telefoonnamen-20261224",
+    "publicatiedatum": null,
+    "titel": "Tekeningen leesbaar op je telefoon",
+    "omschrijving": "Bij voortplanting en ademhaling staan op je telefoon nu nummers in de tekening, met de namen in een lijst eronder.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Voortplanting en ademhaling",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2207
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhalingslab.html",
+      "biologie/telefoonnamen.js",
+      "biologie/voortplanting/voortplantingslab.html"
+    ]
+  },
+  {
+    "id": "biologie-teksten-20261224",
+    "publicatiedatum": null,
+    "titel": "Teksten in beeld beter leesbaar",
+    "omschrijving": "Bij spijsvertering vallen teksten niet meer buiten beeld. Bij de koolstofkringloop staat nu wat elke pijlkleur betekent.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Spijsvertering, zenuwcellen en kringlopen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2209
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/beeld.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "biologie/zenuwcellen/beeld.js"
+    ]
+  },
+  {
+    "id": "zonnecel-waterstof-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in een zonnecel en een brandstofcel",
+    "omschrijving": "Je ziet hoe licht in een zonnecel elektronen losmaakt en hoe een elektrolyser water splitst. In de brandstofcel loopt dat andersom.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Zonnepanelen, wind en waterstof",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2210
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/app.js",
+      "techniek/duurzame-energielab/beeld.js",
+      "techniek/duurzame-energielab/binnenin.js",
+      "techniek/duurzame-energielab/index.html"
+    ]
+  },
+  {
+    "id": "centrales-doorsneden-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in vier energiecentrales",
+    "omschrijving": "Je ziet nu van binnen hoe een stoom-, gas-, combinatie- en waterkrachtcentrale werken: van het vuur of het stuwmeer tot de draaiende generator.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Turbines en centrales",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2212
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/beeld.js",
+      "techniek/turbinelab/centrales.js"
+    ]
+  },
+  {
+    "id": "techniek-telefoonnamen-20261224",
+    "publicatiedatum": null,
+    "titel": "Techniektekeningen leesbaar op je telefoon",
+    "omschrijving": "Bij acht techniekonderdelen, zoals pompen en turbines, staan op je telefoon nu nummers in de tekening met de namen eronder. Bij de warmtepomp staan de temperaturen en drukken eronder.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Pompen, turbines en andere machines",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2213
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/binnenbeeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/machines/app.js",
+      "techniek/machines/stijl.css",
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

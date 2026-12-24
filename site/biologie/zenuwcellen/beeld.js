@@ -89,8 +89,8 @@ function membraanScene(g, S) {
     const q = f < .5 ? f * 2 : f * 2 - 1; if (f < .5) [-12, 0, 12].forEach(d => deeltje(g, xc + d, g.meng(y + h + 20, y + h * .5, q), 'Na', R * .6)); else { [-12, 0, 12].forEach(d => deeltje(g, xc + d, g.meng(y + h * .3, y - 28, q), 'Na', R * .6)); [-7, 7].forEach(d => deeltje(g, xc + d, g.meng(y - 20, y + h + 24, q), 'K', R * .6)); }
     g.tekst('buiten', 6, y - 6, { grootte: 12, kleur: g.K.soft }); g.tekst('binnen', 6, y + h + 16, { grootte: 12, kleur: g.K.soft });
   }
-  const top = klein ? 24 : g.H * .46 + 34; grafiek(g, S, r, i, { x: 46, y: top, w: g.W - 60, h: g.H - top - 38 }, S.vraag && S.moment == null);
-  if (!S.vraag) { const fn = M.faseNaam(r, i); g.tekst(`${fmt(Math.round(p.V))} mV · ${fn}`, 52, top + 14, { grootte: 14, kleur: g.K.vak, achter: true }); }
+  const top = klein ? 24 : g.H * .46 + (S.vraag ? 34 : 52); grafiek(g, S, r, i, { x: 46, y: top, w: g.W - 60, h: g.H - top - 38 }, S.vraag && S.moment == null);
+  if (!S.vraag) { const fn = M.faseNaam(r, i); g.tekst(`${fmt(Math.round(p.V))} mV · ${fn}`, klein ? 52 : 6, klein ? top + 14 : top - 29, { grootte: 14, kleur: g.K.vak, achter: true }); }
 }
 
 /* ---------- prikkelsterkte en impulsfrequentie ---------- */

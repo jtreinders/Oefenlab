@@ -18,7 +18,7 @@ const DICHTBIJ = [['eutro', 'sloot met te veel mest'], ['dodezone', 'dode zone i
 const gt = v => `${Math.round(v).toLocaleString('nl-NL')} Gt`;
 
 export const SITUATIES = [
-  { n: 'De koolstofkringloop', intro: 'Volg de koolstof. Tik op een loep in het beeld en bekijk stap voor stap wat daar gebeurt.', bij: 'De getallen zijn voorraden in miljard ton koolstof. Het beeld is niet op schaal.',
+  { n: 'De koolstofkringloop', intro: 'Volg de koolstof. Tik op een loep in het beeld en bekijk stap voor stap wat daar gebeurt.', bij: 'Pijlen: groen = planten nemen CO₂ op en worden gegeten; oranjebruin = dissimilatie; donkerbruin = dode resten; rood = verbranding; blauw = uitwisseling met de zee; grijsbruin = heel langzaam naar gesteente. Getallen in miljard ton koolstof. Niet op schaal.',
     bediening: V => kijk('cin', V, 'Kijk van dichtbij', CSTROOM, 'hele kringloop'), koppel: koppelIn('cin'), beeld: V => V.cin ? { type: 'proces', id: V.cin, stap: +V.stap } : { type: 'koolstof', tik: true }, meld: V => V.cin ? alle(V.cin) : 'De snelle kringloop gaat via planten, dieren, bodem en lucht. De langzame gaat via gesteente en fossiele brandstof.',
     legUit: ['Donkere bollen zijn koolstofatomen.', 'Een dikke pijl is een grote stroom. Verbranding van fossiele brandstof is rood.', 'De stappen 1, 2, 3 herhalen steeds één stap.'] },
   { n: 'Fossiele brandstof verbranden', intro: 'Kies hoeveel koolstof mensen per jaar uit de grond halen. Kijk daarna waar die blijft.', bij: 'Rood: de voorraad groeit. Blauw: de voorraad krimpt.',

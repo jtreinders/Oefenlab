@@ -98,7 +98,7 @@ export const LOEP = Object.freeze({
 /** Wat je op dit moment in het onderdeel ziet gebeuren. */
 export function uitlegBinnen(deel, stand, r) {
   if (deel === 'motor') return 'Stroom door de spoelen laat de rotor draaien. De as drijft een tandwiel van de pomp aan.';
-  if (deel === 'pomp') return 'De tandwielen draaien tegen elkaar in. Olie gaat in de holtes tussen de tanden langs de buitenwand omhoog. In het midden grijpen de tanden in elkaar, dus de olie kan daar bijna niet terug.';
+  if (deel === 'pomp') return 'De tandwielen draaien tegen elkaar in. Olie gaat in de holtes tussen de tanden langs de buitenwand omhoog. In het midden grijpen de tanden in elkaar, dus de olie kan daar bijna niet terug. Zet het debiet hoger: dan draait de pomp sneller.';
   if (deel === 'overdruk') return r.overdruk ? 'De druk is hoog genoeg om de kogel weg te duwen. De veer wordt ingedrukt en de olie stroomt langs de kogel naar de tank.' : 'De veer drukt de kogel op de zitting. Het ventiel is dicht: er gaat geen olie doorheen.';
   if (deel === 'filter') return r.overdruk ? 'Er komt nu geen olie door het filter: alle olie gaat via het overdrukventiel naar de tank.' : 'De olie gaat door het gaas terug naar de tank. Vuil blijft op het gaas liggen.';
   if (deel === 'manometer') return r.p > 0 ? 'De olie duwt van binnen tegen de gebogen buis. Die strekt zich een beetje en trekt de wijzer mee.' : 'Er is bijna geen druk. De gebogen buis staat in rust en de wijzer wijst nul aan.';

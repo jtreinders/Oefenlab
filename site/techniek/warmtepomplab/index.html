@@ -72,6 +72,8 @@
 .wp-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#163749;color:#fff;font-weight:700;box-shadow:0 0 0 1px #163749}
 .wp-fotos figcaption{margin-top:7px;line-height:1.45}
 @media(max-width:520px){.wp-fotos{grid-template-columns:1fr}}
+.smalwaarden{display:none;list-style:none;margin:0;padding:8px 12px;font-size:1rem;line-height:1.35}.smalwaarden li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--ol-line)}.smalwaarden b{white-space:nowrap}.smalwaarden .heet{color:#9a3412}.smalwaarden .koud{color:#1e4e8c}
+@media (max-width:620px){.smalwaarden:not(:empty){display:block}}
 </style>
 <script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -93,6 +95,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card beeld-klein" aria-label="Kringloop van het koudemiddel">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Kringloop van het koudemiddel"></svg></div>
+      <ul class="smalwaarden" id="smalwaarden"></ul>
       <div class="vbar">
         <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
@@ -285,6 +288,10 @@ function tekenBeeld(){
     for(const [d,y] of [['ventilatorW',36],['ventilatorK',350],['cvpomp',36]])if(bb(d))o+=`<rect x="${d==='cvpomp'?312:270}" y="${y-13}" width="${(d==='cvpomp'?7:10)*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(d==='cvpomp'?317:275,y+2,d==='cvpomp'?'cv-pomp':'ventilator',{s:13})}`;
   }
   svg.querySelector('#overlay').innerHTML=o;
+  // Op een telefoon zijn de waarden in het beeld te klein. Dan staan ze er ook onder.
+  const tc=K.tCondensor(tW()),tv=K.tVerdamper(tK()),rij=(klas,naam,w)=>`<li class="${klas}"><span>${naam}</span><b>${w}</b></li>`;
+  const smal=A.verberg?'':rij('heet',`Warme kant: ${T().warm.naam}`,`${tW()} °C`)+rij('heet','Condensor, hoge druk',`${tc} °C · ${komma(K.druk(tc))} bar`)+rij('koud','Verdamper, lage druk',`${tv} °C · ${komma(K.druk(tv))} bar`)+rij('koud',`Koude kant: ${T().koud.naam}`,`${tK()} °C`);
+  if($('#smalwaarden').innerHTML!==smal)$('#smalwaarden').innerHTML=smal;
   svg.setAttribute('aria-label',`Kringloop van een ${T().kort}. Verdamper ${K.tVerdamper(tK())} graden, condensor ${K.tCondensor(tW())} graden.`);
 }
 
