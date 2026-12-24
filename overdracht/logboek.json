@@ -12738,7 +12738,7 @@
     "id": "klimaatspellen-portretten",
     "publicatiedatum": null,
     "titel": "Klimaatspellen: mensen die op je keuzes reageren",
-    "omschrijving": "In Klimaattop en Waar zet je het neer hebben alle personen een geschilderd portret. Aan hun gezicht zie je of ze tevreden zijn, twijfelen of boos zijn.",
+    "omschrijving": "In Klimaattop en Waar zet je het neer hebben alle personen een geschilderd portret. Aan hun gezicht zie je of ze tevreden zijn, twijfelen of boos zijn. In Klimaattop staan nu echte beelden bij het nieuws over de hittegolf en de zonnepanelen.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/klimaattop/index.html",
     "onderdeel": null,
@@ -12751,6 +12751,8 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "aardrijkskunde/klimaattop/app.js",
+      "aardrijkskunde/klimaattop/beeld/nieuws-hitte.webp",
+      "aardrijkskunde/klimaattop/beeld/nieuws-zon.webp",
       "aardrijkskunde/waar-zet-je-het/spel.js"
     ]
   },
