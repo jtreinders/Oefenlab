@@ -122,52 +122,52 @@ Diepte: **volledig** = uitleg gelezen, opgaven gegenereerd en een steekproef nag
 
 | Vak | Onderdeel | Pad | Stand | A/B/C | Opmerking |
 |---|---|---|---|---|---|
-| natuurkunde | Stroomnet en transformator | `natuurkunde/elektriciteitsnetlab/` | nog niet | | |
-| natuurkunde | Het warme huis | `natuurkunde/warm-huis/index.html` | nog niet | | |
+| natuurkunde | Stroomnet en transformator | `natuurkunde/elektriciteitsnetlab/` | deels | 0/1/0 | vraaggenerator gelezen (transformator, transport, driefasen, faseverschil, arbeidsfactor): formules kloppen; uitleg en simulatie niet doorgelopen |
+| natuurkunde | Het warme huis | `natuurkunde/warm-huis/index.html` | volledig | 0/0/0 | spel; rekenregels gelezen (U-waarden, gasprijs en besparingen, bron Milieu Centraal 2026), geen punten |
 | natuurkunde | Warmte | `natuurkunde/warmtelab/index.html` | volledig | 1/0/0 | 13 uitlegstappen gelezen; 2250 vragen gegenereerd (496 keuzevragen, 47 soorten getalstappen), 12 sommen met Binas-waarden nagerekend; afrondproef op 3297 getalstappen |
-| natuurkunde | Quantummechanica | `natuurkunde/quantummechanicalab.html` | nog niet | | |
-| natuurkunde | Energiebanden en halfgeleiders | `natuurkunde/energiebanden/index.html` | nog niet | | |
-| natuurkunde | Spectrum van waterstof | `natuurkunde/spectrumlab/` | nog niet | | |
+| natuurkunde | Quantummechanica | `natuurkunde/quantummechanicalab.html` | deels | 0/1/0 | lesteksten en vragen van de onderdelen dubbelspleet, onbepaaldheid en golfpakket gelezen: inhoud klopt; tunneling, orbitalen en de simulaties niet doorgelopen |
+| natuurkunde | Energiebanden en halfgeleiders | `natuurkunde/energiebanden/index.html` | volledig | 1/0/0 | 20 uitlegstappen gelezen; 18 generatoren elk 60×, 9 sommen nagerekend; band-gap germanium 0,720 eV niet naast Binas gelegd |
+| natuurkunde | Spectrum van waterstof | `natuurkunde/spectrumlab/` | volledig | 0/0/1 | 16 soorten vragen (havo en vwo) gegenereerd en nagerekend (fotonenergie, Bohr-niveaus, golflengte, overgang); uitleg niet apart uitgelezen |
 | natuurkunde | Geluid | `natuurkunde/geluidlab.html` | deels | 0/0/0 | 10 uitlegstappen gelezen, geen punten (343 m/s in de tabel en 340 m/s in rekenvragen staat uitgelegd); oefenvragen niet doorgelopen; docentblok noemt lesmethodes: zie #2153 |
 | natuurkunde | Water | `natuurkunde/waterlab/index.html` | deels | 0/0/0 | 30 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen; let op: PR #2006 wijzigt dit lab |
-| natuurkunde | Starten met NaSk | `natuurkunde/nask-startlab/index.html` | nog niet | | |
-| natuurkunde | Veilig werken en practicummateriaal | `natuurkunde/veilig-werken/index.html` | nog niet |  | inhoud ligt al bij JT (#1787) |
-| natuurkunde | Meetinstrumenten aflezen | `natuurkunde/meetinstrumenten/index.html` | nog niet |  | inhoud ligt al bij JT (#1792) |
-| natuurkunde | Onderzoeken | `natuurkunde/onderzoeken/index.html` | nog niet |  | inhoud ligt al bij JT (#1794) |
+| natuurkunde | Starten met NaSk | `natuurkunde/nask-startlab/index.html` | volledig | 0/0/0 | 14 uitlegstappen gelezen; 1440 vragen (49 verschillende) gegenereerd, opties gecontroleerd; geen punten |
+| natuurkunde | Veilig werken en practicummateriaal | `natuurkunde/veilig-werken/index.html` | volledig | 0/0/0 | 32 uitlegstappen gelezen; 2400 vragen (71 verschillende) gegenereerd; geen punten; veiligheidsregels nakijken door JT: #1787 |
+| natuurkunde | Meetinstrumenten aflezen | `natuurkunde/meetinstrumenten/index.html` | volledig | 0/0/0 | 24 uitlegstappen gelezen; 1920 vragen (31 verschillende), geen punten; afleesvragen eisen terecht de afgelezen waarde; praktijkcheck door JT: #1792 |
+| natuurkunde | Onderzoeken | `natuurkunde/onderzoeken/index.html` | volledig | 0/0/0 | 23 uitlegstappen gelezen; 2400 vragen (117 verschillende), gemiddelden exact nagekeken; geen punten; nakijken door JT: #1794 |
 | natuurkunde | Dichtheid | `natuurkunde/dichtheid/index.html` | volledig | 0/0/0 | 8 uitlegstappen gelezen; 1750 vragen (41 keuzevragen, 6 soorten getalstappen) gegenereerd, geen punten; telt ook voor de tegel bij scheikunde |
-| natuurkunde | Rekenen met formules | `natuurkunde/rekenen-met-formules/` | deels | 0/1/0 | 6 stappen van de methode gelezen; opgavenbank en nakijken niet nagerekend |
-| natuurkunde | Oefenen in Binas | `natuurkunde/oefenen-in-binas/` | nog niet | | |
-| natuurkunde | Schakelingen bouwen | `natuurkunde/schakelingenlab/schakelingenlab.html` | nog niet | | |
-| natuurkunde | Practicum elektriciteit | `natuurkunde/schakelingenlab/practicum.html` | nog niet | | |
-| natuurkunde | Magnetisme | `natuurkunde/magnetismelab/` | deels | 0/0/0 | 12 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen |
-| natuurkunde | Elektromotoren | `techniek/elektromotorlab/?route=nask` | nog niet | | |
+| natuurkunde | Rekenen met formules | `natuurkunde/rekenen-met-formules/` | volledig | 2/1/0 | 6 methodestappen gelezen; 3700 vragen over 62 formulefamilies en 5 niveaus gegenereerd, 16 sommen nagerekend; echte nakijkfunctie geprobeerd |
+| natuurkunde | Oefenen in Binas | `natuurkunde/oefenen-in-binas/` | volledig | 0/0/0 | 450 verschillende vragen op vijf niveaus gegenereerd; tabelnummers per niveau vergeleken met de Binas-indeling die JT op 8-12 heeft doorgegeven (basis, kgt 2e editie, havo/vwo 7e editie); geen punten |
+| natuurkunde | Schakelingen bouwen | `natuurkunde/schakelingenlab/schakelingenlab.html` | deels | 0/0/0 | simulatie; geen uitlegteksten met vakinhoud nagekeken; rekenmodel niet nagerekend (eigen tests in bronnen/schakelingenlab) |
+| natuurkunde | Practicum elektriciteit | `natuurkunde/schakelingenlab/practicum.html` | deels | 0/0/0 | eerste 25 opdrachtteksten gelezen (serie, parallel, schakelaar, geleider/isolator): geen punten; meetopdrachten niet nagerekend |
+| natuurkunde | Magnetisme | `natuurkunde/magnetismelab/` | volledig | 0/0/0 | 12 uitlegstappen gelezen; 1050 vragen (51 soorten), transformatorsommen nagerekend; nakijken met de gedeelde controle; geen punten |
+| natuurkunde | Elektromotoren | `techniek/elektromotorlab/?route=nask` | volledig | 0/0/0 | 1050 vragen (12 soorten) gegenereerd; rechterhandregel, sterschakeling en stroom nagerekend; nakijken met de gedeelde controle; geen punten |
 | natuurkunde | Energie en vermogen | `natuurkunde/energielab/index.html` | volledig | 1/0/1 | 12 uitlegstappen gelezen; 2250 vragen (417 keuzevragen, 73 soorten getalstappen), steekproef nagerekend (windvermogen, kWh, kosten) |
 | natuurkunde | Bewegingsdiagrammen | `natuurkunde/bewegingslab/` | deels | 0/0/0 | 9 uitlegstappen gelezen en rekenvoorbeelden nagerekend, geen punten; oefenvragen niet doorgelopen; let op: PR #2005 wijzigt dit lab |
 | natuurkunde | Remweg en veiligheid | `natuurkunde/verkeerslab.html` | deels | 0/0/0 | 8 uitlegstappen gelezen, remweg nagerekend, geen punten; de APK-eis van 5,8 m/s² heb ik niet bij de RDW nagekeken; oefenvragen niet doorgelopen |
 | natuurkunde | Kracht, beweging en energie | `natuurkunde/kracht-en-beweging/` | deels | 0/0/0 | 10 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen; zie ook #2041 |
-| natuurkunde | Krachten tekenen | `natuurkunde/krachten/krachten-tekenen.html` | nog niet | | |
+| natuurkunde | Krachten tekenen | `natuurkunde/krachten/krachten-tekenen.html` | deels | 0/0/0 | uitleg in de browser gelezen (19 stukken), geen punten; tekenopdrachten niet geprobeerd |
 | natuurkunde | Veren en krachtmeters | `natuurkunde/krachten/veren-krachtmeters.html` | deels | 0/0/0 | 16 uitlegstappen gelezen, geen punten (g = 10 voor vmbo, 9,8 voor havo is bewust); oefenvragen niet doorgelopen |
-| natuurkunde | Krachten samenstellen | `natuurkunde/krachten/krachten-samenstellen.html` | nog niet | | |
-| natuurkunde | Bruggen en constructies | `natuurkunde/constructielab/` | nog niet | | |
-| natuurkunde | Hefbomen en katrollen | `natuurkunde/hefbomen-katrollen.html` | nog niet | | |
-| natuurkunde | Druk | `natuurkunde/druk.html` | nog niet | | |
+| natuurkunde | Krachten samenstellen | `natuurkunde/krachten/krachten-samenstellen.html` | deels | 0/0/0 | uitleg in de browser gelezen, geen punten; opdrachten niet geprobeerd |
+| natuurkunde | Bruggen en constructies | `natuurkunde/constructielab/` | volledig | 0/0/0 | 900 vragen (9 soorten) gegenereerd, rekensommen nagerekend; nakijken met de gedeelde controle; uitleg niet apart uitgelezen; geen punten |
+| natuurkunde | Hefbomen en katrollen | `natuurkunde/hefbomen-katrollen.html` | deels | 0/0/0 | eerste uitlegonderwerp (arm en werklijn) in de browser gelezen, geen punten; overige onderwerpen en opdrachten niet (wel eerdere natuurkundige controle in bronnen/hefbomen) |
+| natuurkunde | Druk | `natuurkunde/druk.html` | deels | 0/0/0 | 4 uitlegstappen in de browser gelezen en nagerekend, geen punten; oefenopgaven niet geprobeerd |
 | natuurkunde | Drijven en zinken | `natuurkunde/drijvenlab/index.html` | volledig | 1/0/0 | 10 uitlegstappen gelezen en nagerekend; 1750 vragen (436 keuzevragen, 23 soorten getalstappen), steekproef nagerekend; g = 10 (vmbo) en 9,81 (havo/vwo) is bewust per niveau |
 | natuurkunde | Reflections | `natuurkunde/reflections.html` | nog niet | | |
 | natuurkunde | Reflections Kleur | `natuurkunde/reflections-kleur.html` | nog niet | | |
 | natuurkunde | Lenzen | `natuurkunde/lenzenlab/index.html` | volledig | 1/0/0 | 15 uitlegstappen gelezen, lenzenformule en vergroting nagerekend; 2250 vragen (348 keuzevragen, 25 soorten getalstappen) |
 | natuurkunde | Straling | `natuurkunde/straling/index.html` | nog niet |  | beschermd; mag bekeken worden, komt niet in het rapport |
-| natuurkunde | Radioactief verval | `natuurkunde/radioactief-verval/index.html` | deels | 0/0/1 | 27 uitlegstappen gelezen en vervalvergelijkingen nagerekend; oefenvragen niet doorgelopen; halveringstijden: zie #1832 |
-| natuurkunde | Kernsplijting en kernfusie | `natuurkunde/kernsplijting-kernfusie/index.html` | deels | 0/0/0 | 10 uitlegstappen gelezen, splijtingsvergelijking nagerekend, geen punten; oefenvragen niet doorgelopen |
-| natuurkunde | Kern- en deeltjesprocessen | `natuurkunde/kern-deeltjesprocessen/index.html` | nog niet | | |
-| natuurkunde | Gassen en druk | `natuurkunde/gaslab.html` | nog niet | | |
-| natuurkunde | Materiaaleigenschappen | `natuurkunde/materialenlab.html` | nog niet | | |
-| natuurkunde | Schaal van het universum | `natuurkunde/schaal-universum/index.html` | nog niet | | |
-| natuurkunde | Van atoom tot heelal | `natuurkunde/van-atoom-tot-heelal/index.html` | nog niet | | |
-| natuurkunde | Zon, maan en sterren | `natuurkunde/heelallab/index.html` | nog niet | | |
-| natuurkunde | Gravitatie | `natuurkunde/gravitatielab/index.html` | nog niet | | |
-| natuurkunde | Natuurwetten en modellen | `natuurkunde/natuurwetten-modellen/index.html` | nog niet | | |
-| natuurkunde | Impuls en botsingen | `natuurkunde/impuls-botsingen/index.html` | nog niet | | |
-| natuurkunde | Relativiteit | `natuurkunde/relativiteit/index.html` | nog niet | | |
+| natuurkunde | Radioactief verval | `natuurkunde/radioactief-verval/index.html` | volledig | 0/0/1 | 27 uitlegstappen gelezen; 900 vragen (105 soorten, 11 niveaus) gegenereerd; vervalvergelijkingen, halveringstijden, dosis en massadefect nagerekend; halveringstijden naast Binas: zie #1832 |
+| natuurkunde | Kernsplijting en kernfusie | `natuurkunde/kernsplijting-kernfusie/index.html` | volledig | 0/0/0 | 10 uitlegstappen gelezen; 375 vragen (26 soorten); splijtingsvergelijkingen en massadefecten nagerekend; geen punten |
+| natuurkunde | Kern- en deeltjesprocessen | `natuurkunde/kern-deeltjesprocessen/index.html` | volledig | 1/0/0 | 26 uitlegstappen gelezen; 28 generatoren elk 80×, 16 sommen nagerekend (lorentzkracht, massadefect, bindingsenergie) |
+| natuurkunde | Gassen en druk | `natuurkunde/gaslab.html` | deels | 0/0/0 | eerste uitlegstappen in de browser gelezen, geen punten; rest van de uitleg en de opgaven niet (zelfde bron als Stoffen) |
+| natuurkunde | Materiaaleigenschappen | `natuurkunde/materialenlab.html` | deels | 0/0/0 | eerste uitlegstappen in de browser gelezen, geen punten; rest niet (zelfde bron als Stoffen) |
+| natuurkunde | Schaal van het universum | `natuurkunde/schaal-universum/index.html` | deels | 0/0/0 | 12 uitlegstappen in de browser gelezen en alle getallen nagerekend (afstanden, vliegtijden, Voyager, lichtjaar): geen punten; proeven en baanmodellen niet |
+| natuurkunde | Van atoom tot heelal | `natuurkunde/van-atoom-tot-heelal/index.html` | volledig | 0/0/0 | 378 voorwerpen met maat: 70 maten uit het hoofd nagelopen (atomen, cellen, planeten, sterren, stelsels), geen afwijkingen |
+| natuurkunde | Zon, maan en sterren | `natuurkunde/heelallab/index.html` | deels | 0/0/0 | 10 uitlegstappen in de browser gelezen en getallen nagelopen, geen punten; oefenvragen niet |
+| natuurkunde | Gravitatie | `natuurkunde/gravitatielab/index.html` | volledig | 1/0/1 | 24 uitlegstappen gelezen; 41 generatoren elk 100×, 22 sommen nagerekend; afrondproef op 4716 getalstappen |
+| natuurkunde | Natuurwetten en modellen | `natuurkunde/natuurwetten-modellen/index.html` | volledig | 1/0/1 | 31 uitlegstappen gelezen; 38 generatoren elk 60×, 12 sommen nagerekend |
+| natuurkunde | Impuls en botsingen | `natuurkunde/impuls-botsingen/index.html` | volledig | 1/0/1 | 21 uitlegstappen gelezen; 23 generatoren elk 150×, per generator één som nagerekend; afrondproef op 4310 getalstappen |
+| natuurkunde | Relativiteit | `natuurkunde/relativiteit/index.html` | volledig | 1/0/1 | 20 generatoren elk 120×, per generator één som nagerekend (γ, tijdrek, lorentztransformatie, Ek); uitleg niet gelezen: #2233 werkt in dit lab |
 | scheikunde | Stoffen (onderbouw) | `scheikunde/stoffenlab.html?niveau=onder` | nog niet | | |
 | scheikunde | Dichtheid | `natuurkunde/dichtheid/index.html` | volledig | 0/0/0 | 8 uitlegstappen gelezen; 1750 vragen (41 keuzevragen, 6 soorten getalstappen) gegenereerd, geen punten; telt ook voor de tegel bij scheikunde |
 | scheikunde | Stoffen | `scheikunde/stoffenlab.html?onderdeel=zm` | nog niet | | |
