@@ -12403,6 +12403,30 @@
     ]
   },
   {
+    "id": "motor-inverter-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in de motor van een elektrische auto en een trein",
+    "omschrijving": "Je ziet hoe schakelaars van gelijkstroom wisselstroom maken en hoe een draaiend magneetveld de motor laat draaien. Rem je, dan wordt de motor een generator.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Elektrische auto en trein",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2202
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektrische-voertuigenlab/app.js",
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/machines/detailkaart.js",
+      "techniek/machines/motordetail.js",
+      "techniek/spoorwegtechnieklab/app.js",
+      "techniek/spoorwegtechnieklab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

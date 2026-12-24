@@ -4,6 +4,8 @@ import { bmsBeeld, grafiek, grafiekLegenda, pakketBeeld, voertuigBeeld } from '.
 import { opgaven } from './opgaven.js';
 import { modelopgaven } from './oefenbeeld.js';
 import { formatteer as n } from './taal.js';
+import { maakDetailkaart } from '../machines/detailkaart.js';
+import { BREED, HOOG, motortekst, tekenMotor } from '../machines/motordetail.js';
 import { klopt, leesGetal } from '../elektromotorlab/model.js';
 
 const $ = id => document.getElementById(id);
@@ -322,7 +324,26 @@ function toonVergelijking() {
     ['Grootheid','Bewaard','Nu'],opname().map(([k,v])=>[k,bewaard[k] ?? '—',v]));
 }
 
+// Detailkaart onder de doorsnede: wat er in de inverter en de motor gebeurt op dit meetmoment.
+function motorNu() {
+  if (tab==='oefenen' || id==='accupakket' || id==='bms') return null;
+  const f=meetmoment();
+  if (!f) return null;
+  let kw=f.inverterKW, snelheid=f.snelheid;
+  if (id==='actieradius' && afspeel!=='rit' && model.stationair) { kw=model.stationair.kw-model.stationair.hulp; snelheid=model.invoer.snelheid; }
+  const dieselOfBenzine=id==='hybride' && model.invoer.type!=='serie' && f.genKW>0.02 && !(f.remKW>0);
+  if (dieselOfBenzine) kw=-f.genKW;
+  return { stand:kw>0.05?'aandrijven':kw<-0.05?'remmen':'uit', draait:snelheid>0, sterkte:Math.min(1,0.4+Math.abs(kw)/60),
+    bron:'de accu', aandrijver:dieselOfBenzine?'De brandstofmotor draait':'De wielen draaien' };
+}
+let motorkaart=null, motorsleutel='';
+function werkMotorBij() {
+  const sleutel=JSON.stringify(motorNu());
+  if (motorkaart && sleutel!==motorsleutel) { motorsleutel=sleutel; motorkaart(); }
+}
+
 function tekenBeeld() {
+  werkMotorBij();
   const canvas=$('doorsnede');
   const f=meetmoment();
   const klok=stil || voorkeur.matches || (id==='accupakket' && tab==='vrij' && afspeel!=='stroom') ? 0 : fase;
@@ -634,3 +655,4 @@ new ResizeObserver(()=>{
 
 routeLezen();
 document.fonts.ready.then(()=>{ tekenBeeld(); tekenGrafiek(); });
+motorkaart=maakDetailkaart($('motordetail'),{ titel:'Kijk in de inverter en de motor', breed:BREED, hoog:HOOG, teken:tekenMotor, tekst:motortekst, haal:motorNu });
