@@ -3572,6 +3572,55 @@ window.ONDERDELEN = [
     plaatje: "img/frans-wederkerend.jpg",
     bestand: "frans/grammatica/wederkerend.html"
   },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Werkwoorden op -ir en -re", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je finis, nous vendons: oefen de twee kleinere groepen regelmatige werkwoorden.",
+    plaatje: "img/frans-werkwoorden-ir-re.jpg",
+    bestand: "frans/grammatica/werkwoorden-ir-re.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Onregelmatig 1", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Pouvoir, vouloir, devoir, savoir, prendre en venir: zes werkwoorden die je steeds nodig hebt.",
+    plaatje: "img/frans-onregelmatig-1.jpg",
+    bestand: "frans/grammatica/onregelmatig-1.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Onregelmatig 2", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Mettre, dire, ouvrir, connaître, croire en meer: acht onregelmatige werkwoorden.",
+    plaatje: "img/frans-onregelmatig-2.jpg",
+    bestand: "frans/grammatica/onregelmatig-2.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Impératif", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Écoute! Lève-toi! Geef een opdracht, een raad of een voorstel in het Frans.",
+    plaatje: "img/frans-imperatif.jpg",
+    bestand: "frans/grammatica/imperatif.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Futur simple", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Demain, je travaillerai: zeg wat er zal gebeuren.",
+    plaatje: "img/frans-futur-simple.jpg",
+    bestand: "frans/grammatica/futur-simple.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Conditionnel", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je voudrais, si j’étais riche: zeg wat je zou willen of doen.",
+    plaatje: "img/frans-conditionnel.jpg",
+    bestand: "frans/grammatica/conditionnel.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Wederkerend: verleden tijd", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Elle s’est levée, je vais me coucher: wederkerend in de verleden tijd en meer.",
+    plaatje: "img/frans-wederkerend-verleden.jpg",
+    bestand: "frans/grammatica/wederkerend-verleden.html"
+  },
 
   {
     vak: "frans", onderwerp: "woordsoorten",
@@ -3612,6 +3661,41 @@ window.ONDERDELEN = [
     plaatje: "img/frans-a-de-lidwoord.jpg",
     bestand: "frans/grammatica/a-de-lidwoord.html"
   },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Vergelijken", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Plus grand que, autant de, meilleur of mieux? Vergelijk mensen en dingen.",
+    plaatje: "img/frans-vergelijken.jpg",
+    bestand: "frans/grammatica/vergelijken.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Bijwoord", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lent of lentement? Bon of bien? Zeg hoe iets gebeurt.",
+    plaatje: "img/frans-bijwoord.jpg",
+    bestand: "frans/grammatica/bijwoord.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Le, la, les, lui, leur", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je le vois, je lui parle: vervang een persoon of ding door een kort woord.",
+    plaatje: "img/frans-voorwerp.jpg",
+    bestand: "frans/grammatica/voorwerp.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Het woordje y", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tu vas à Paris? Oui, j’y vais. Wat vervangt y, en waar staat het?",
+    plaatje: "img/frans-y.jpg",
+    bestand: "frans/grammatica/y.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Voorzetsels bij landen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "À Paris, en France, au Maroc of aux Pays-Bas? Kies het goede voorzetsel.",
+    plaatje: "img/frans-voorzetsels-landen.jpg",
+    bestand: "frans/grammatica/voorzetsels-landen.html"
+  },
 
   {
     vak: "frans", onderwerp: "zinsbouw",
@@ -3619,6 +3703,27 @@ window.ONDERDELEN = [
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Qui of que", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Le garçon qui joue, le film que je vois: plak twee zinnen aan elkaar.",
+    plaatje: "img/frans-qui-que.jpg",
+    bestand: "frans/grammatica/qui-que.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Wat vertalen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Qu’est-ce que, qu’est-ce qui, que, quoi of quel? Vijf keer wat in het Frans.",
+    plaatje: "img/frans-wat-vertalen.jpg",
+    bestand: "frans/grammatica/wat-vertalen.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet de woorden van een Franse zin in de goede volgorde.",
+    plaatje: "img/frans-woordvolgorde.jpg",
+    bestand: "frans/grammatica/woordvolgorde.html"
   },
 
   {
