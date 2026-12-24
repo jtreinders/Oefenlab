@@ -12806,7 +12806,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      2224
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
