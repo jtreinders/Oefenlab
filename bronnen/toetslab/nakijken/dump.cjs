@@ -1,5 +1,5 @@
 /* Hulpmiddel bij het vakinhoudelijk nakijken van vragenbanken (#2088). Geen test.
-   Gebruik: node bronnen/toetslab/tests/nakijken-dump.cjs bronnen/toetslab/src/banken/<bank>.vragen.js ...
+   Gebruik: node bronnen/toetslab/nakijken/dump.cjs bronnen/toetslab/src/banken/<bank>.vragen.js ...
    Toont elke vraag compact: vraag, opties (goede met *), antwoord, tolerantie, fouten en uitleg.
    Banken met een generator (krachten, vergelijkingen, vlakke figuren, stoffenlab, scheidingslab) laden
    hier niet; die hebben eigen modeltests. */
