@@ -17,7 +17,36 @@ _Wordt ingevuld als de ronde af is._
 - **A, regel V1** (klein): uitlegstap *Rendement* zegt "Bij een energieomzetting gaat altijd energie verloren". Energie gaat niet verloren (wet van behoud); een deel komt vrij in een vorm die je niet gebruikt, meestal warmte. → Herschrijf naar "wordt nooit alle energie nuttig gebruikt". _Bewijs: `app.js`, WALK-stap Rendement._
 - **B, regel V4** (klein): vormings- en verbrandingswarmten komen uit de NBS-tabellen, niet uit Binas. Voor glucose rekent het lab met Ef = −12,74 × 10⁵ en een verbrandingswarmte van −28,03 × 10⁵ J mol⁻¹; uit mijn hoofd geeft Binas tabel 56 −28,16 × 10⁵. Het lab geeft de waarden wel altijd zelf en het docentblok meldt het verschil. → JT legt de 31 waarden één keer naast Binas 56/57 (ik heb Binas niet). _Bewijs: `model.js`, STOFFEN._
 - **C, regel V5** (klein): rendementsvraag combineert willekeurig brandstof en rendement, zodat een elektriciteitscentrale op waterstof met 90% rendement kan voorkomen. → Rendementen tot 0,60 voor centrales. _Bewijs: `model.js`, genRendement, 30 keer gegenereerd._
-- **C, regel V2** (klein): marge is vast 2% zonder afrondregel; alle nagerekende antwoorden op drie cijfers vallen daarbinnen, dus geen fout gevonden. Tussenstap *n* in de calorimetervraag geeft de molaire massa niet in de vraagtekst; de leerling moet die opzoeken. _Bewijs: `model.js` isGoed; `app.js` case calorimeter._
+- **C, regel V2** (klein): marge is vast 2% zonder afrondregel; alle nagerekende antwoorden op drie cijfers vallen daarbinnen, dus geen fout gevonden. _Bewijs: `model.js` isGoed._
+
+### Redoxreacties (scheikunde, `scheikunde/redox/`)
+- **B, regel V10** (klein): uitlegstap *Halfreacties zelf opstellen* zegt "Cr₂O₇²⁻ → 2 Cr³⁺ geeft zo + 7 H₂O, + 14 H⁺ en + 6 e⁻ links". Zo lijkt ook het water links te staan; het staat rechts. → Schrijf de halfreactie voluit: Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O. _Bewijs: `app.js`, WALK-stap 11._
+- **B, regel V4** (klein): 27 waarden van V₀ in de redoxtabel. Uit mijn hoofd wijken enkele 0,01 à 0,03 V af van Binas 48 (O₂/H₂O₂ 0,70, MnO₄⁻/MnO₂ 0,60, Fe²⁺/Fe −0,45, Al −1,66, K −2,93). De volgorde verandert er niet door. → JT legt de tabel één keer naast Binas 48. _Bewijs: `model.js`, TABEL._
+- **Discussiepunt voor JT:** stap *Metalen en zuren* noemt koper een edel metaal. Sommige methodes noemen koper halfedel. Welke indeling wil je?
+
+### Chemisch evenwicht (scheikunde, `scheikunde/evenwicht/`)
+- **A, regel V2** (klein, alleen hbo/wo): vraag *Van 't Hoff* rekent K₂ goed binnen 3%. De exponent kan −40 zijn, dan geeft gewoon afronden al meer verschil. Voorbeeld: ΔH° = −198 kJ/mol, 298 → 600 K. Met R = 8,31 en 1/T op drie cijfers komt een leerling 4% lager uit en krijgt fout. → Marge op de exponent leggen (ln K₂ binnen 0,1) of 10% toestaan. _Bewijs: `app.js` case vanthoff (marge 0,03); `model.js` genVantHoff; nagerekend._
+- **C, regel V5** (klein): vraag *Ligging* zet een willekeurige K bij een echte reactie, bijvoorbeeld K = 4,8 × 10⁸ bij PCl₅ ⇌ PCl₃ + Cl₂ en K = 8,7 × 10⁻⁸ bij 2 NO + O₂ ⇌ 2 NO₂. → Zeg "bij een bepaalde temperatuur is K = …" of gebruik echte waarden. _Bewijs: `model.js` genLigging, regel 299–304._
+
+### Reactiesnelheid (scheikunde, `scheikunde/reactiesnelheid/`)
+- **A, regel V2** (klein): getalvragen (vwo-pagina) tellen alleen binnen 2%. Een antwoord in het juiste aantal significante cijfers valt daar soms buiten. Voorbeeld uit de generator: 0,0032 mol gas in 0,05 L in 60 s geeft 0,001067 mol L⁻¹ s⁻¹; de leerling die 1,1 × 10⁻³ invult (twee cijfers, zoals de gegevens) zit 3,1% ernaast en krijgt fout. → Gebruik `gedeeld/nakijken.js`; zie *Wat vaker voorkomt*. _Bewijs: `vwo-app.js` regel 296 (marge 0,02), `vwo-model.js` regel 97; `genGas` nagerekend._
+
+### Industriële chemie (scheikunde, `scheikunde/industriele-chemie/`)
+- **B, regel V5** (klein): uitlegstap *Atoomeconomie* eindigt met "Bij vergisting komt bijna de helft in CO₂ terecht: 51,1 %." Die 51,1% is de atoomeconomie voor ethanol; in CO₂ komt 48,9%. Zo lees je het verkeerde getal bij CO₂. → "De atoomeconomie is 51,1%: bijna de helft van de massa komt in CO₂ terecht." _Bewijs: `app.js`, WALK-stap 6; 2 × 46,07 / 180,16 = 51,1%._
+
+### Chemisch rekenen (scheikunde, `scheikunde/chemisch-rekenlab/`)
+- **A, regel V5** (klein): uitlegstap *Behoud van massa* zegt "Uit 53,4 g water ontstaat 5,97 g waterstof". Het lab rekent zelf 5,975 g uit en toont afgerond 5,98 g. Tekst en schema spreken elkaar tegen. → 5,98 g in de tekst (47,4 g zuurstof blijft goed). _Bewijs: `vwo-app.js` WALK-stap 10; `doorrekenen(elektrolyse, h2o, 53,4)` geeft 5,9755._
+- **C, regel V1** (klein): zwaveltrioxide staat in de stoffenlijst als gas met dichtheid 3,57 g/L bij 273 K. SO₃ is bij 273 K geen gas (smeltpunt 17 °C). → Fase en dichtheid weglaten voor de dichtheidsvragen, of een ander gas kiezen. _Bewijs: `vwo-model.js` regel 44._
+
+### Zuren en basen (scheikunde, `scheikunde/zuren-basen/`)
+- **B, regel V5** (klein): vmbo-uitleg stap 7 zegt "Voeg je precies genoeg base toe, dan wordt de oplossing neutraal. Fenolftaleïne kleurt dan net roze." Volgens Binas vmbo-kgt tabel 36 (en `gedeeld/indicatoren.js`) slaat fenolftaleïne pas om tussen pH 8,2 en 10. Bij pH 7 is het nog kleurloos. Hoort bij het punt eindpunt/equivalentiepunt uit #1974. → "Eén druppel te veel base: fenolftaleïne kleurt roze." _Bewijs: `index.html`, uitlegstap 7 (tweede reeks)._
+- **C, regel V5** (klein): de titratiesommen kiezen het gehalte willekeurig. Keukenazijn komt uit op 1,4 tot 9,7 g azijnzuur per 100 mL (echt: ongeveer 4 g) en schoonmaakazijn soms lager dan keukenazijn. De som zelf klopt. → Bereik per product vastleggen. _Bewijs: `kern.js` titratieSom, 150 vragen per niveau gegenereerd._
+
+### Buffers (scheikunde, `scheikunde/buffers/`)
+- **B, regel V4** (klein): Buffers rekent met Kz(azijnzuur) = 1,7 × 10⁻⁵ (pKz 4,76); Zuren en basen rekent met 1,8 × 10⁻⁵. Een leerling die beide labs doet, ziet twee waarden. → JT kiest de waarde uit de Binas-editie die de leerlingen gebruiken; daarna in alle labs gelijk. _Bewijs: `buffers/bronwaarden.js` regel 21; `zuren-basen/vwo-app.js` uitlegstap 12 en 15._
+
+### Elektrochemie (scheikunde, `scheikunde/elektrochemielab/`)
+- **B, regel V1** (klein): uitlegstap 14 *Minder CO₂* eindigt met "Duurzame energie is onuitputtelijk, niet schadelijk en betaalbaar: dat is de energietransitie." De energietransitie is de overgang van fossiele naar duurzame energie, niet de omschrijving van duurzame energie. → Twee zinnen: wat duurzame energie is, en wat de energietransitie is. _Bewijs: `index.html`, uitlegstap 14._
 
 <!-- PUNTEN-EINDE -->
 
@@ -84,29 +113,29 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Bindingen en roosters | `scheikunde/bindingen/` | nog niet | | |
 | scheikunde | Formules en namen | `scheikunde/formulelab.html` | nog niet | | |
 | scheikunde | Reactievergelijkingen | `scheikunde/reactielab.html` | nog niet | | |
-| scheikunde | Reactiesnelheid | `scheikunde/reactiesnelheid/` | nog niet | | |
-| scheikunde | Chemisch evenwicht | `scheikunde/evenwicht/` | nog niet | | |
+| scheikunde | Reactiesnelheid | `scheikunde/reactiesnelheid/` | volledig | 1/0/0 | uitleg gelezen; vmbo-deel heeft geen rekenopgaven; vwo-generatoren 200× gedraaid |
+| scheikunde | Chemisch evenwicht | `scheikunde/evenwicht/` | volledig | 1/0/1 | 17 uitlegstappen gelezen, 13 generatoren 300× gedraaid en steekproef nagerekend |
 | scheikunde | Energie bij reacties | `scheikunde/energie/` | volledig | 1/1/2 | 16 reacties en alle generatoren nagerekend; Binas 56/57 niet naast gelegd |
 | scheikunde | Verbranden en blussen | `scheikunde/verbranding/` | nog niet | | |
 | scheikunde | Ontleden en aantonen | `scheikunde/ontleden/` | nog niet | | |
 | scheikunde | Broeikaseffect | `scheikunde/broeikaseffect/` | nog niet | | |
 | scheikunde | Meten en eenheden | `scheikunde/meetlab.html` | nog niet | | |
 | scheikunde | Massa en massapercentage | `scheikunde/massalab.html` | nog niet | | |
-| scheikunde | Industriële chemie | `scheikunde/industriele-chemie/` | nog niet | | |
-| scheikunde | Chemisch rekenen | `scheikunde/chemisch-rekenlab/` | nog niet | | |
+| scheikunde | Industriële chemie | `scheikunde/industriele-chemie/` | volledig | 0/1/0 | uitleg gelezen, 6 generatoren 200× gedraaid, steekproef nagerekend |
+| scheikunde | Chemisch rekenen | `scheikunde/chemisch-rekenlab/` | volledig | 1/0/1 | 16 uitlegstappen nagerekend; 12 vwo-generatoren 300× en 4000 vmbo-opgaven onafhankelijk nagerekend (0 afwijkend); nakijken accepteert juiste afronding |
 | scheikunde | Zouten | `scheikunde/zouten/` | nog niet | | |
 | scheikunde | Metalen | `scheikunde/metalen/` | nog niet | | |
 | scheikunde | Zeep en schoonmaken | `scheikunde/schoonmaak/` | nog niet | | |
-| scheikunde | Zuren en basen | `scheikunde/zuren-basen/` | nog niet | | |
+| scheikunde | Zuren en basen | `scheikunde/zuren-basen/` | volledig | 0/1/1 | 37 uitlegstappen (vmbo en vwo) gelezen; 13 vwo-generatoren 300× en vmbo-vragen 150× per niveau gedraaid, steekproef nagerekend; pH-marge ±0,02 dekt exact én benaderd |
 | scheikunde | Aardolie en kunststoffen | `scheikunde/koolstof/` | nog niet | | |
 | scheikunde | Organische naamgeving | `scheikunde/naamgeving/` | nog niet | | |
-| scheikunde | Organische reacties | `scheikunde/organische-reacties/` | nog niet | | |
+| scheikunde | Organische reacties | `scheikunde/organische-reacties/` | volledig | 0/0/0 | 9 uitlegstappen gelezen; 7 generatoren 3000× gedraaid, naamgeving van begin- en eindstoffen gecontroleerd op laagste plaatsnummers; geen punten |
 | scheikunde | Reactiemechanismen | `scheikunde/reactiemechanismen/` | nog niet | | |
 | scheikunde | Polymeren | `scheikunde/polymeren/` | nog niet | | |
 | scheikunde | Chemie van het leven | `scheikunde/biochemie/` | nog niet | | |
 | scheikunde | Titreren | `scheikunde/titreerlab.html` | nog niet | | |
-| scheikunde | Buffers | `scheikunde/buffers/` | nog niet | | |
-| scheikunde | Amfolyten | `scheikunde/amfolyten/` | nog niet | | |
-| scheikunde | Elektrochemie | `scheikunde/elektrochemielab/` | nog niet | | |
-| scheikunde | Redoxreacties | `scheikunde/redox/` | nog niet | | |
+| scheikunde | Buffers | `scheikunde/buffers/` | deels | 0/1/0 | 21 uitlegstappen (buffer, titreren, bloed) gelezen en nagerekend; oefenopgaven en examenopgaven niet nagerekend (wel eigen modeltests in bronnen/buffers) |
+| scheikunde | Amfolyten | `scheikunde/amfolyten/` | deels | 0/0/0 | uitlegteksten gelezen (iso-elektrisch punt glycine 5,97 klopt); pKz-waarden en opgaven niet nagerekend |
+| scheikunde | Elektrochemie | `scheikunde/elektrochemielab/` | deels | 0/1/0 | 14 uitlegstappen gelezen; oefenopgaven (Faraday, PEM-casus) niet nagerekend |
+| scheikunde | Redoxreacties | `scheikunde/redox/` | volledig | 0/2/0 | uitleg gelezen, 4 generatoren 300× gedraaid; V₀-waarden niet naast Binas 48 gelegd |
 | scheikunde | Enzymen | `scheikunde/enzymen/` | nog niet | | |
