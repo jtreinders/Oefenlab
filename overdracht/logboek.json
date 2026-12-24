@@ -12073,6 +12073,30 @@
     ]
   },
   {
+    "id": "techniek-energie-motoren-20261224",
+    "publicatiedatum": null,
+    "titel": "Energie, installaties en motoren van binnen",
+    "omschrijving": "In de labs over duurzame energie, installaties en elektromotoren zie je nu beter wat er gebeurt. Je ziet onder andere het rookgas in de cv-ketel, de tandwielen in de windturbine en de kracht op de draden in een motor.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2184
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/beeld.js",
+      "techniek/duurzame-energielab/lab.css",
+      "techniek/elektromotorlab/app.js",
+      "techniek/installatietechnieklab/beeld.js",
+      "techniek/installatietechnieklab/lab.css",
+      "techniek/vermogenselektronicalab/schema.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
