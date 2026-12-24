@@ -1,3 +1,4 @@
+import {centraleBeeld} from './centrales.js';
 import {pointsPath,STOOM,WATER} from './doorstroming.js';
 import {warmtekleur, warmteschaal, bearing, bolt, chart, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, green, orange} from '../machines/beeld.js';
 
@@ -194,50 +195,5 @@ export function plantView(p,r,t,v) {
       ${text(`Verlies: ${r.loss.toFixed(1)} MW`,566,217,'end')}
       ${fromGas?text(`Gas: ${fromGas.toFixed(1)} MW · stoom: ${(r.electrical-fromGas).toFixed(1)} MW`,570,62+electric,'end'):''}`;
   }
-  const medium = {
-    steam:'#b9e2f0', gas:'#ffd5b5', water:'#a5d6e8', heat:'#f3b88e'
-  };
-  const layouts = {
-    Stoomcentrale: {
-      parts:[['Ketel',99,145,'boiler'],['Stoomturbine',301,145,'turbine'],['Generator',524,145,'generator'],['Condensor',301,272,'condensor'],['Voedingspomp',108,272,'pump']],
-      streams:[['steam','M145 145 H255'],['steam','M301 180 V235'],['water','M254 272 H154'],['water','M108 239 V205 H99 V179']],
-      shafts:[[349,145,124]]
-    },
-    Gasturbinecentrale: {
-      parts:[['Compressor',104,145,'turbine'],['Brander',284,145,'boiler'],['Gasturbine',465,145,'turbine'],['Generator',465,264,'generator']],
-      streams:[['water','M13 145 H56'],['gas','M150 145 H238'],['gas','M330 145 H418'],['gas','M511 145 H626']],
-      shafts:[[104,194,365]], couplers:'M104 175 V194 H465 V231'
-    },
-    Combinatiecentrale: {
-      parts:[['Gasturbine',109,104,'turbine'],['Afgassenketel',309,104,'boiler'],['Schoorsteen',515,104,'stack'],['Stoomturbine',309,236,'turbine'],['Generator',514,236,'generator'],['Condensor',108,236,'condensor'],['Generator gas',106,166,'compact-generator']],
-      streams:[['gas','M154 104 H261'],['gas','M357 104 H468'],['steam','M309 140 V200'],['steam','M263 236 H154'],['water','M108 270 V302 H212 V156 H274 V139']],
-      shafts:[[355,236,108]],couplers:'M109 135 V157'
-    },
-    Waterkrachtcentrale: {
-      parts:[['Stuwmeer',102,103,'reservoir'],['Waterturbine',323,206,'turbine'],['Generator',532,206,'generator'],['Benedenstrooms',323,305,'reservoir']],
-      streams:[['water','M147 104 H182 L280 196'],['water','M323 241 V270']],
-      shafts:[[368,206,113]]
-    }
-  };
-  const layout=layouts[p.type];
-  const component=(name,x,y,type)=>{
-    const outline='<rect x="-45" y="-33" width="90" height="66" rx="8" fill="url(#snede)" stroke="#30495d" stroke-width="2"/>';
-    const diagram={
-      turbine:`${outline}<path d="M-36 -19 H35 V19 H-36 Z" fill="url(#water)" stroke="#30495d"/>${shaft(-42,0,86,7)}${blade(-23,0,15,7,-4)}${blade(0,0,16,7,5)}${blade(23,0,17,7,5)}`,
-      generator:`${outline}<rect x="-33" y="-22" width="66" height="44" rx="12" fill="url(#gietwerk)" stroke="#30495d"/>${repeat(5,i=>`<path d="M-29 ${-15+i*7} H29" stroke="#607a8d" stroke-width="2"/>`)}${bolt(-34,0)}`,
-      'compact-generator':`<rect x="-37" y="-15" width="74" height="30" rx="9" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>${repeat(3,i=>`<path d="M-29 ${-6+i*6} H29" stroke="#607a8d" stroke-width="1.5"/>`)}`,
-      boiler:`${outline}<path d="M-33 -23 H34 V19 H-33Z" fill="url(#heet)" stroke="#74412d"/><path d="M-25 16 V-14 H-12 V15 H0 V-14 H13 V15 H26 V-14" fill="none" stroke="#597a94" stroke-width="4"/><path d="M-32 19 H34" stroke="#b3512a" stroke-width="5"/>`,
-      condensor:`${outline}<path d="M-34 -21 H34 V20 H-34Z" fill="url(#water)" stroke="#30495d"/>${repeat(5,i=>`<path d="M-33 ${-14+i*7} H33" stroke="#5d778e" stroke-width="2"/>`)}`,
-      pump:`${outline}<circle r="23" fill="url(#water)" stroke="#375266" stroke-width="2"/>${repeat(5,i=>blade(0,-5,13,6,6).replace('<path','<path transform="rotate('+i*72+')"'))}${bearing(0,0,7)}`,
-      stack:`<path d="M-43 32 H33 L28 13 H17 L12 -40 H-8 L-13 13 H-36Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/><path d="M-3 -40 Q18 -56 33 -43" fill="none" stroke="#93a6b3" stroke-width="3"/>`,
-      reservoir:`<path d="M-47 -23 L-27 21 H29 L48 -23Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/><path d="M-36 -9 q12 -6 24 0 t24 0 t24 0 L27 17 H-27Z" fill="url(#water)" stroke="#36748b"/>`
-    };
-    return `<g transform="translate(${x} ${y})">${diagram[type]}${type==='compact-generator'?text(name,45,5,'start'):text(name,0,-43)}</g>`;
-  };
-  return layout.streams.map(([type,d])=>pipe(d,12,medium[type])).join('')
-    +layout.shafts.map(([x,y,w])=>shaft(x,y,w,8)).join('')
-    +(layout.couplers?`<path d="${layout.couplers}" stroke="#64788b" stroke-width="8" fill="none"/>`:'')
-    +layout.parts.map(part=>component(...part)).join('')
-    +(v.flow&&r.input>0?layout.streams.map(([type,d])=>flow(d,t,type==='gas'||type==='heat'?orange:blue,2)).join(''):'')
-    +text(p.cycle==='Ideaal'?'Ideale kringloop':'Werkelijke kringloop met verliezen',319,32);
+  return centraleBeeld(p.type,t,v.flow,r.input>0)+text(p.cycle==='Ideaal'?'Ideale kringloop':'Werkelijke kringloop met verliezen',319,24);
 }

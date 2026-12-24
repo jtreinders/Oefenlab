@@ -12575,6 +12575,26 @@
     ]
   },
   {
+    "id": "centrales-doorsneden-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in vier energiecentrales",
+    "omschrijving": "Je ziet nu van binnen hoe een stoom-, gas-, combinatie- en waterkrachtcentrale werken: van het vuur of het stuwmeer tot de draaiende generator.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Turbines en centrales",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2212
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/beeld.js",
+      "techniek/turbinelab/centrales.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
