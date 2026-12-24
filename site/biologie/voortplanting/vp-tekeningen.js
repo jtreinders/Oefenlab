@@ -965,6 +965,28 @@ F.bevruchting = function (opt) {
   }};
 };
 
+/* Vergelijkende, stilstaande kaart: dezelfde anatomische SVG als de animatie.
+   De drie regels in de uitleg beschrijven opeenvolgende momenten, niet drie eicellen. */
+F.begrippenBevruchting = function () {
+  var s = svgOpen('120 42 520 280', 'Uitsnede van de vrouwelijke voortplantingsorganen. 1: eisprong bij de eierstok. 2: bevruchting meestal in het brede deel van de eileider. 3: innesteling in het baarmoederslijmvlies, dagen later.');
+  s += vrouwSvg({dik: 0.95});
+  // Gebruik de vaste route- en orgaancoördinaten van de bestaande doorsnede.
+  var plekken = [
+    {n: 1, x: 148, y: 222, tx: vx(-175), ty: 177},
+    {n: 2, x: 238, y: 65, tx: vx(-145), ty: 99},
+    {n: 3, x: 415, y: 65, tx: vx(-14), ty: 156}
+  ];
+  s += plekken.map(function (p) {
+    return '<g class="vp-begrip-plek" data-stap="' + p.n + '">' +
+      '<path d="M' + p.x + ' ' + p.y + ' L' + p.tx + ' ' + p.ty + '" stroke="#fff" stroke-width="5" fill="none"/>' +
+      '<path d="M' + p.x + ' ' + p.y + ' L' + p.tx + ' ' + p.ty + '" stroke="#27364d" stroke-width="2.5" fill="none"/>' +
+      '<circle cx="' + p.tx + '" cy="' + p.ty + '" r="4" fill="#27364d" stroke="#fff" stroke-width="1.5"/>' +
+      '<circle cx="' + p.x + '" cy="' + p.y + '" r="18" fill="#27364d" stroke="#fff" stroke-width="2"/>' +
+      '<text x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" class="wit" style="fill:#fff;font-size:23px;font-weight:700">' + p.n + '</text></g>';
+  }).join('');
+  return {svg: s + '</svg>'};
+};
+
 /* ======================================================================
    8. Zwangerschap: ongeboren kind in de baarmoeder
    ====================================================================== */
