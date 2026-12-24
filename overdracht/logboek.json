@@ -12163,6 +12163,29 @@
     ]
   },
   {
+    "id": "techniek-aandrijvingen-20261224",
+    "publicatiedatum": null,
+    "titel": "Koppeling intrappen en meekijken",
+    "omschrijving": "In de versnellingsbak kun je nu de koppeling intrappen en zien hoe schakelen werkt. Ook zie je hoe een treinwielstel zichzelf terugstuurt en hoe een warmtepomp het water van de vloerverwarming opwarmt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2188
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hijstechnieklab/content.js",
+      "techniek/hijstechnieklab/drawing.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/transmissielab/index.html",
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
