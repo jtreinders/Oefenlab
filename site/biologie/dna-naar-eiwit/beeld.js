@@ -2,7 +2,7 @@
 import * as M from './model.js';
 import { PROCES, proces } from '../processen.js';
 import { tegel, BASE, OUD } from '../dna-kopieren/processen.js';
-import { EIWIT, RNA, AZK, EXK, INTRON, amino, eiwitvorm } from './processen.js';
+import { EIWIT, RNA, AZK, EXK, INTRON, amino, eiwitvorm, stuk } from './processen.js';
 import { F, INK, vlak, ovaal, rond, doorzicht } from '../tekenhulp.js';
 Object.assign(PROCES, EIWIT);
 const mid = (g, tx, x, y, s = 14, kl) => g.tekst(tx, x, y, { uitlijn: 'center', grootte: s, kleur: kl });
@@ -45,6 +45,17 @@ function exons(g, S) {
     if (S.vraag) { balk(g, 150, 100); mid(g, 'eiwit: ?', 230, 208, 24); return; } g.tekst('mRNA', 14, 160, { grootte: 14 }); let q = 16; ks.forEach(k => { const w = M.EXON[k] * .78; g.vak(q, 172, w, 28, 4, EXK[k], INK, 1.6); mid(g, String(k + 1), q + w / 2, 192, 17); q += w; }); if (ks.length) { g.bol(16, 186, 9, '#2f8f4e', INK, 1.5); for (let i = 0; i < 5; i++) tegel(g, q + 10 + i * 15, 186, 'A', 7); } g.tekst('eiwit', 14, 240, { grootte: 14 }); if (ks.length) eiwitvorm(g, 116, 312, ks, 1.15); balk(g, 0, 0); g.tekst(`${som} basen`, 230, 280, { grootte: 17 }); g.tekst(som ? `${som} : 3 = ${som / 3} codons` : 'Kies minstens één exon.', 230, 306, { grootte: 15, vet: false }); if (som) { g.tekst('het laatste codon is stop', 230, 328, { grootte: 14, vet: false }); g.tekst(`${som / 3 - 1} aminozuren`, 230, 360, { grootte: 20, kleur: K.vak }); } });
 }
 
+/* ---------- gen voor dystrofine: exon afplakken (tikbaar) ---------- */
+const ESC = .185, EXX = (() => { let x = 8; const u = {}; M.NRS.forEach(n => { u[n] = x; x += M.DMD[n] * ESC + 7.6; }); return u; })();
+export const raakExon = (x, y) => y > 34 && y < 92 ? M.NRS.find(n => x > EXX[n] - 2 && x < EXX[n] + M.DMD[n] * ESC + 7) ?? null : null;
+function exonen(g, S) {
+  const weg = M.WEG[S.weg] || S.wegl || [], af = weg.includes(S.af) ? 0 : S.af || 0, q = M.dmd(weg, af), K = g.K; g.kader(460, 404, () => { vlak(g, '#f1e9f7', 0, 0, 460, 108); g.tekst('pre-mRNA, exon 43 tot en met 54', 10, 22, { grootte: 14 }); g.lijn([[4, 64], [456, 64]], INTRON, 6); M.NRS.forEach(n => { const w = M.DMD[n] * ESC, mis = weg.includes(n); if (mis) g.vak(EXX[n] - 1, 49, w + 9, 30, 0, '#f1e9f7', null); stuk(g, EXX[n], 64, w, n, { gr: 12, leeg: mis }); if (n === af) g.vak(EXX[n] - 2, 40, w + 9, 11, 4, '#8a4ab8', INK, 1.4); }); if (!S.vraag) g.tekst('tik op een exon', 452, 22, { uitlijn: 'right', grootte: 13, vet: false }); if (weg.length) g.tekst('gestippeld: ontbreekt', 10, 100, { grootte: 13, vet: false });
+    g.tekst('mRNA na splicing', 10, 134, { grootte: 14 }); if (S.vraag) { mid(g, '?', 230, 186, 34); balk(g, 326, 76); return g.tekst('Passen de exons nog op elkaar?', 14, 370, { grootte: 15 }); }
+    let x = 8 + (q.mist * ESC) / 2, bx = null; q.ks.forEach(n => { if (n === q.breuk) bx = x; stuk(g, x, 170, M.DMD[n] * ESC, n, { gr: 12 }); x += M.DMD[n] * ESC; }); if (q.breuk === 55) bx = x; if (bx !== null) { g.vak(bx - 6, 148, 19, 44, 5, null, K.rood, 3); mid(g, 'past niet', bx + 4, 212, 14, K.rood); }
+    g.tekst('eiwit (schematisch)', 10, 244, { grootte: 14 }); const L = bx === null ? 430 - q.mist * .12 : 150, P = Array.from({ length: Math.round(L / 11) }, (_, i) => [16 + i * 11, 274 + (i % 2 ? 5 : -5)]); g.lijn(P, INK, 3); P.forEach(p => g.bol(...p, 6.4, bx === null ? '#3f9b7a' : '#c3ccd8', INK, 1)); if (bx !== null) { g.vak(172, 258, 50, 30, 5, K.rood, INK, 1.4); mid(g, 'stop', 197, 279, 15, '#fff'); }
+    balk(g, 312, 90); const heel = !q.mist; g.tekst(heel ? 'Volledig dystrofine' : bx === null ? 'Leesraam klopt: korter eiwit' : 'Leesraam verschoven', 14, 340, { grootte: 18, kleur: bx === null ? '#2f7a2f' : K.rood }); g.tekst(heel ? 'Alle exons passen op elkaar.' : bx === null ? `Er ontbreken ${q.mist} basen = ${q.mist / 3} aminozuren van de 3685.` : `Er ontbreken ${q.mist} basen. Dat is niet deelbaar door 3.`, 14, 364, { grootte: 14, vet: false }); if (!heel) g.tekst(bx === null ? 'Het eiwit kan nog deels werken.' : 'Er volgt snel een stopcodon. Dystrofine ontbreekt.', 14, 387, { grootte: 14, vet: false }); });
+}
+
 /* ---------- chromosoommutaties ---------- */
 const SK = { A: '#e2703a', B: '#f2cf3f', C: '#6db96a', D: '#5fa8d8', E: '#8a6fc4', F: '#d96a9c', X: '#c3ccd8', Y: '#97a4b5', Z: '#dfe4eb' };
 const chr = (g, x, y, s, h = 44) => { [...s].forEach((l, i) => { g.vak(x - 24, y + i * h, 48, h, i === 0 || i === s.length - 1 ? 12 : 2, SK[l], INK, 1.8); mid(g, 'XYZ'.includes(l) ? '' : l, x, y + i * h + h / 2 + 7, 20); }); };
@@ -66,4 +77,4 @@ function gasrem(g, S) {
     g.vak(0, 172, 460, 152, 8, '#fdf0ea', null); const wild = onc && sup === 2, half = onc !== (sup === 2) && (onc || sup === 2), max = wild ? 5 : half ? 3 : 1, n = 2 ** Math.min(max, Math.floor(t / 1.7)); for (let i = 0; i < n; i++) { const a = i * 2.4, r = 16 * Math.sqrt(i); ovaal(g, 230 + Math.cos(a) * r * 1.9, 248 + Math.sin(a) * r * .78, 15, 13, wild ? '#efb3a6' : '#f7d9a8', INK, 1.5); g.bol(230 + Math.cos(a) * r * 1.9, 248 + Math.sin(a) * r * .78, 5.5, '#9b6fb5', null); } balk(g, 330, 72); if (S.vraag) return g.tekst('Zo ziet deze cel eruit. Rood kruis: gemuteerd allel.', 14, 372, { grootte: 14, vet: false, max: 432 }); g.tekst(wild ? 'De cel deelt ongeremd' : half ? 'De cel deelt te vaak' : 'De cel deelt alleen als het nodig is', 14, 357, { grootte: 17, kleur: wild || half ? K.rood : '#2f7a2f' }); g.tekst(wild ? 'Meestal zijn er nog meer mutaties nodig voor kanker.' : half ? 'Er is één fout. De andere controle werkt nog.' : 'Gas en rem zijn in evenwicht.', 14, 383, { grootte: 14, vet: false }); });
 }
 void F; void AZK; void BASE;
-export const SCENES = { schrijf, codetabel, mutatie, vertaalrij, exons, chrom, ploid, gasrem, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
+export const SCENES = { schrijf, codetabel, mutatie, vertaalrij, exons, chrom, ploid, exonen, gasrem, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };

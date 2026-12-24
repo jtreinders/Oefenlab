@@ -2779,7 +2779,7 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling).",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling). Cofactor, co-enzym, metaalion, penicilline, antibioticum, celwand.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
@@ -3142,7 +3142,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "dna",
     titel: "Van DNA naar eiwit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Schrijf een gen over en volg het ribosoom. Wat doet één andere base met het eiwit?", zoektekst: "transcriptie, translatie, RNA, mRNA, pre-mRNA, tRNA, rRNA, RNA-polymerase, promotor, TATA-box, matrijsstreng, coderende streng, uracil, cap, poly-A-staart, splicing, alternatieve splicing, exon, intron, ribosoom, codon, anticodon, genetische code, startcodon, stopcodon, aminozuur, peptidebinding, eiwitsynthese, mutatie, puntmutatie, substitutie, deletie, insertie, leesraam, chromosoommutatie, inversie, duplicatie, translocatie, genoommutatie, polyploïdie, mutageen, proto-oncogen, tumorsuppressorgen, kanker, DNA-herstel, sikkelcelziekte.",
+    tekst: "Schrijf een gen over en volg het ribosoom. Wat doet één andere base met het eiwit?", zoektekst: "transcriptie, translatie, RNA, mRNA, pre-mRNA, tRNA, rRNA, RNA-polymerase, promotor, TATA-box, matrijsstreng, coderende streng, uracil, cap, poly-A-staart, splicing, alternatieve splicing, exon, intron, ribosoom, codon, anticodon, genetische code, startcodon, stopcodon, aminozuur, peptidebinding, eiwitsynthese, mutatie, puntmutatie, substitutie, deletie, insertie, leesraam, chromosoommutatie, inversie, duplicatie, translocatie, genoommutatie, polyploïdie, mutageen, proto-oncogen, tumorsuppressorgen, kanker, DNA-herstel, sikkelcelziekte, dystrofine, ziekte van Duchenne, Becker, exon-skipping, RNA-pleister.",
     plaatje: "img/dna-naar-eiwit.jpg",
     bestand: "biologie/dna-naar-eiwit/index.html"
   },
@@ -3177,14 +3177,14 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "beweging",
     titel: "Spieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, gap junction, lijkstijfheid, Duchenne.",
+    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, elastine, kraakbeen, bot, botcel, vetweefsel, tussencelstof, spiertonus, gap junction, lijkstijfheid, Duchenne.",
     plaatje: "img/spieren.jpg",
     bestand: "biologie/spieren/index.html"
   },
   {
     vak: "biologie", onderwerp: "cellen",
     titel: "Fotosynthese van dichtbij", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase.",
+    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase, voortgezette assimilatie, nitraat, ammonium, macronutriënt, micronutriënt, mineralen, magnesium, ijzer, molybdeen, anthocyaan, caroteen, chromoplast, bloemkleur.",
     plaatje: "img/fotosynthese-vwo.jpg",
     bestand: "biologie/fotosynthese-vwo/index.html"
   },

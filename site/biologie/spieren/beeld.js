@@ -2,6 +2,7 @@
 import * as M from './model.js';
 import { PROCES, proces } from '../processen.js';
 import { SPIEREN, ACT, MYO, actine, kop, cyclus, sarcomeer, spier, armbeeld, weefsel, atp } from './processen.js';
+import { blokje, raakBlok, raakCel, verloop } from './bindweefsel.js';
 import { deeltje } from '../../gedeeld/celmembraan.js';
 import { klem, F, ran, INK, TAU, meng, ovaal, vlak, zweef, doorzicht } from '../tekenhulp.js';
 import { fmt } from '../labkern.js';
@@ -62,5 +63,15 @@ function doorsnede(g, S) {
 
 /* ---------- spierweefsel herkennen ---------- */
 function weefsels(g, S) { const c = g.ctx, t = S.stil ? 1 : g.t; g.kader(460, 200, () => { vlak(g, '#fff', 0, 0, 460, 200); c.save(); c.translate(14, 34); c.scale(1.5, 1.5); weefsel(g, S.k, 2, 8, 284, t); c.restore(); }); }
+
+/* ---------- trekken en drukken aan bindweefsel (tikbaar) ---------- */
+export const raakBind = (s, x, y) => x > 8 && x < 118 && y > 26 && y < 250 ? { ac: y < 138 ? 'trek' : 'druk' } : raakBlok(x - 24, y) ? { kijk: raakCel(s, x - 24, y) ? 'cel' : 'stof' } : null;
+function bind(g, S) {
+  const s = S.s || 'pees', W = M.BIND[s], ac = S.ac || 'los', i = M.ACTIE.indexOf(ac), k = ac === 'los' ? 0 : ac === 'trek' ? 1 : -1, v = k * (S.stil ? 1 : verloop(g.t % 6)); g.kader(460, 404, () => {
+    vlak(g, '#f7f9fc', 0, 0, 460, 274); if (S.vraag) { g.ctx.save(); g.ctx.translate(-32, 0); blokje(g, s, v, g.t); g.ctx.restore(); balk(g, 282, 120); return g.tekst(S.zin || 'Een stukje bindweefsel, sterk vergroot.', 14, 330, { grootte: 16, max: 430 }); }
+    g.ctx.save(); g.ctx.translate(S.kijk ? 24 : -32, 0); blokje(g, s, v, g.t, { licht: S.kijk }); g.ctx.restore();
+    if (S.kijk) [['trek', 30, 1], ['druk', 144, -1]].forEach(([n, y, r]) => { const aan = ac === n; g.vak(12, y, 100, 100, 14, aan ? '#ffe3b0' : '#fff', INK, aan ? 3 : 1.6); [-1, 1].forEach(q => { const a = y + 40 + q * (r > 0 ? 8 : 30), b = y + 40 + q * (r > 0 ? 30 : 8); g.pijl(62, a, 62, b, '#b3261e', 5); }); mid(g, r > 0 ? 'trekken' : 'drukken', 62, y + 92, 15); });
+    balk(g, 282, 120); g.tekst(W.naam[0].toUpperCase() + W.naam.slice(1), 14, 306, { grootte: 18, kleur: g.K.vak }); [['stof', 'Tussencelstof', 330], ['cel', 'Cellen', 368]].forEach(([q, n, y]) => { if (S.kijk === q) g.vak(6, y - 16, 448, 36, 6, '#ffe3b0', null); g.tekst(n, 14, y, { grootte: 14 }); g.tekst(W[q][i], 14, y + 16, { grootte: 14, vet: false, max: 436 }); }); });
+}
 void F; void ACT; void doorzicht;
-export const SCENES = { sarc, knop, prikkel, eenheden, armproef, doorsnede, weefsels, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
+export const SCENES = { sarc, knop, prikkel, eenheden, armproef, doorsnede, weefsels, bind, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };

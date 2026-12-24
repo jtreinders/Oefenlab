@@ -1,4 +1,16 @@
 /* Fotosynthese van dichtbij – rekenen (geen DOM). Aantallen zoals in Binas 69. */
+/** Voedingselementen (Binas 91D): soort, opgenomen als, gebruik, wat je ziet bij een tekort, welke bladeren eerst. */
+export const VOEDING = {
+  '': { n: 'niets tekort', zin: 'De plant krijgt alle elementen in de juiste hoeveelheid.' },
+  N: { n: 'stikstof', soort: 'macro', als: 'NO₃⁻ of NH₄⁺', voor: 'aminozuren, DNA en chlorofyl', zie: 'Kleine plant. De oudste bladeren worden eerst geel.' },
+  P: { n: 'fosfor', soort: 'macro', als: 'H₂PO₄⁻ of HPO₄²⁻', voor: 'ATP, DNA en membranen', zie: 'Kleine plant met donkere, vaak paarsige bladeren.' },
+  K: { n: 'kalium', soort: 'macro', als: 'K⁺', voor: 'waterbalans en huidmondjes', zie: 'De randen van de oudste bladeren worden bruin.' },
+  Mg: { n: 'magnesium', soort: 'macro', als: 'Mg²⁺', voor: 'chlorofyl', zie: 'De oudste bladeren worden geel tussen de nerven.' },
+  Fe: { n: 'ijzer', soort: 'micro', als: 'Fe²⁺ of Fe³⁺', voor: 'het maken van chlorofyl en voor elektronendragers', zie: 'De jongste bladeren worden geel tussen de nerven.' },
+  Mo: { n: 'molybdeen', soort: 'micro', als: 'MoO₄²⁻', voor: 'het enzym dat nitraat omzet', zie: 'Het lijkt op een tekort aan stikstof, ook als er genoeg nitraat is.' }
+};
+/** Kleur van anthocyaan bij een pH van 3 tot 7 (vereenvoudigd: rood, paars, blauw). */
+export const anthocyaan = ph => { const K = [[3, 214, 40, 72], [5, 158, 84, 178], [7, 70, 96, 206]], i = ph < 5 ? 0 : 1, f = Math.max(0, Math.min(1, (ph - K[i][0]) / 2)); return `rgb(${[1, 2, 3].map(k => Math.round(K[i][k] + (K[i + 1][k] - K[i][k]) * f)).join(',')})`; };
 const klem = (x, a, b) => Math.max(a, Math.min(b, x));
 /* ---------- beperkende factoren ---------- */
 export const MAX = 40;

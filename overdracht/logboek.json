@@ -13102,5 +13102,132 @@
       "biologie/dna-kopieren/vragen.js",
       "biologie/dna-kopieren/inhoud.js"
     ]
+  },
+  {
+    "id": "zenuwstelsel-bewegen",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: van plan naar beweging",
+    "omschrijving": "Volg wat je hersenen doen tussen het startschot en de eerste stap. Zie hoe een plan ontstaat, hoe de rem op een beweging wegvalt en hoe je houding wordt bijgestuurd. Met nieuwe vragen.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2248
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/index.html",
+      "biologie/zenuwstelsel/processen.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
+  },
+  {
+    "id": "fotosynthese-voeding",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese van dichtbij: mineralen en bloemkleur",
+    "omschrijving": "Laat een voedingselement weg en zie welke bladeren verkleuren. Verander de pH in een bloem en volg hoe een plant stikstof inbouwt.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2249
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/inhoud.js",
+      "biologie/fotosynthese-vwo/beeld.js",
+      "biologie/fotosynthese-vwo/vragen.js"
+    ]
+  },
+  {
+    "id": "enzymen-cofactor",
+    "publicatiedatum": null,
+    "titel": "Enzymen: cofactor en penicilline",
+    "omschrijving": "Zie waarom sommige enzymen pas werken met een metaalion, en hoe penicilline een enzym voor de celwand van bacteriën blokkeert. Met nieuwe vragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2251
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/enzymen/index.html",
+      "scheikunde/enzymen/regeling.js",
+      "scheikunde/enzymen/enzymkern.js"
+    ]
+  },
+  {
+    "id": "eiwit-duchenne",
+    "publicatiedatum": null,
+    "titel": "Van DNA naar eiwit: het gen voor dystrofine",
+    "omschrijving": "Laat een exon overslaan en zie of het leesraam weer klopt. Zo ontdek je het verschil tussen de ziekte van Duchenne en die van Becker, en hoe een RNA-pleister werkt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2253
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/processen.js",
+      "biologie/dna-naar-eiwit/vragen.js",
+      "biologie/dna-naar-eiwit/inhoud.js"
+    ]
+  },
+  {
+    "id": "hormonen-stress",
+    "publicatiedatum": null,
+    "titel": "Hormonen: korte en lange stress",
+    "omschrijving": "Vergelijk adrenaline en cortisol bij korte en lange stress. Bekijk stap voor stap wat er gebeurt in het bijniermerg, het hart, de luchtwegen, de darm, de spieren en de lever. Met nieuwe uitleg en vragen.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2254
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/index.html",
+      "biologie/hormonen/stress.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
+    "id": "spieren-bindweefsel",
+    "publicatiedatum": null,
+    "titel": "Spieren: bindweefsel en spiertonus",
+    "omschrijving": "Trek en druk aan pees, huid, kraakbeen, bot en vet. Zie wat de cellen doen en wat de stof ertussen doet. Nieuw zijn ook een animatie over spiertonus, drie microscoopfoto’s en extra oefenvragen.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2252
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/index.html",
+      "biologie/spieren/bindweefsel.js",
+      "biologie/spieren/inhoud.js",
+      "biologie/spieren/vragen.js"
+    ]
   }
 ]
