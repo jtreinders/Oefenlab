@@ -12595,6 +12595,29 @@
     ]
   },
   {
+    "id": "techniek-telefoonnamen-20261224",
+    "publicatiedatum": null,
+    "titel": "Techniektekeningen leesbaar op je telefoon",
+    "omschrijving": "Bij acht techniekonderdelen, zoals pompen en turbines, staan op je telefoon nu nummers in de tekening met de namen eronder. Bij de warmtepomp staan de temperaturen en drukken eronder.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Pompen, turbines en andere machines",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2213
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/binnenbeeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/machines/app.js",
+      "techniek/machines/stijl.css",
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
