@@ -13330,7 +13330,7 @@
   },
   {
     "id": "uitleg-hulpknoppen-proef",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Proef: extra hulp bij de uitleg in zes labs",
     "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
     "vak": "natuurkunde",
@@ -13341,17 +13341,9 @@
     "prs": [
       2268
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "gedeeld/uitleghulp.js",
-      "natuurkunde/relativiteit/uitleghulp.js",
-      "scheikunde/evenwicht/uitleghulp.js",
-      "biologie/zenuwcellen/uitleghulp.js",
-      "wiskunde/complexe-getallen.html",
-      "frans/grammatica/passe-compose-imparfait.js",
-      "aardrijkskunde/platentektonieklab/uitleghulp.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ef9dc3492f316fae32da3f6c3e84a31a11b79562, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "oefentoetsen-natuurkunde-nagekeken",
