@@ -3153,6 +3153,13 @@ window.ONDERDELEN = [
     bestand: "biologie/genen-aan-uit/index.html"
   },
   {
+    vak: "biologie", onderwerp: "dna",
+    titel: "DNA veranderen en veredelen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Knip en plak DNA, richt Cas9 op een gen en vergelijk kruisen met klonen.", zoektekst: "genetische modificatie, gmo, biotechnologie, restrictie-enzym, EcoRI, BamHI, HindIII, palindroom, plakuiteinde, sticky ends, ligase, plasmide, recombinant DNA, vector, transformatie, markergen, DNA-marker, antibioticumresistentie, kloneren, kloon, insuline, Agrobacterium, transgeen, cisgeen, weefselkweek, callus, bacteriofaag, faag, lytische cyclus, lysogene cyclus, CRISPR, Cas9, gids-RNA, PAM, spacer, repeat, knock-out, gentherapie, veredelen, kruisen, terugkruisen, stekken, enten, oculeren, geslachtelijke voortplanting, ongeslachtelijke voortplanting, genetische variatie, schimmel, spore, grauwe schimmel, polyploïdie.",
+    plaatje: "img/dna-veranderen.jpg",
+    bestand: "biologie/dna-veranderen/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Dissimilatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg glucose tot het ATP is. Wat loopt er vast als je de zuurstof weghaalt?", zoektekst: "ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.",
