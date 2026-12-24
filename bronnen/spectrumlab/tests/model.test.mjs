@@ -95,7 +95,7 @@ test('score wordt gewist bij een nieuwe ronde (ook na Stoppen)', async () => {
 test('naam zonder lab, en geen dubbele minteken-hint', async () => {
   const {readFileSync} = await import('node:fs');
   const html = readFileSync(new URL('../../../site/natuurkunde/spectrumlab/index.html', import.meta.url), 'utf8');
-  assert.match(html, /<title>Spectrum van waterstof<\/title>/);
+  assert.match(html, /<title>Spectrum van waterstof \| Oefenlab<\/title>/);
   assert.doesNotMatch(html, /<h1[^>]*>Spectrumlab/);
   const app = readFileSync(new URL('../../../site/natuurkunde/spectrumlab/app.js', import.meta.url), 'utf8');
   assert.match(app, /\/minteken\/i\.test\(s\.hint\)/);

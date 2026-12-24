@@ -23,14 +23,14 @@ document.querySelectorAll('[data-niveau]').forEach(b => b.onclick = () => zetNiv
 /* ---------- het beeld ---------- */
 const beeld = maakKernbeeld($('#kernbeeld'), { element: atoomVoor(92, 235) });
 let HUIDIG = 'U-235', verberg = false;
-function toonKern(naam, { splijt } = {}) {
+function toonKern(naam, { splijt: vanzelf } = {}) {
   stopKeten();
   HUIDIG = naam;
   $('#plaat').hidden = true; $('#vbar').hidden = false;
   const x = NUCLIDEN[naam];
   beeld.zet({ ...atoomVoor(x.Z, x.A, { info: naam === 'U-235' ? 'splijtbaar met langzame neutronen' : vervalInfo(naam) }), verberg });
   $('#verval').disabled = naam !== 'U-235';
-  if (splijt) later(() => { if (HUIDIG === naam && $('#plaat').hidden) splijt(); }, 900);
+  if (vanzelf) later(() => { if (HUIDIG === naam && $('#plaat').hidden) splijt(); }, 900);
 }
 function toonPlaat(spec) {
   stopKeten();
@@ -42,10 +42,22 @@ function toonBeeld(b) { if (!b) return; if (b.plaat) toonPlaat(b); else toonKern
 function caption(f, t = '') { $('#caption').innerHTML = `<div class="f">${f}</div>${t ? `<div class="hand">${t}</div>` : ''}`; }
 document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { beeld.weergave(b.dataset.w); document.querySelectorAll('[data-w]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 $('#lijnen').onchange = e => beeld.banen(e.target.checked);
+/* Eindbeeld: de twee brokstukken en de drie vrije neutronen blijven staan. */
+function toonBrokstukken() {
+  stopKeten();
+  const kern = (x, y, r, n, kl) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, d = r * Math.sqrt((i + .5) / n); return `<circle cx="${(x + Math.cos(a) * d).toFixed(1)}" cy="${(y + Math.sin(a) * d).toFixed(1)}" r="8" fill="${i % 5 < 2 ? '#ef6a6a' : '#9aa5b8'}" stroke="#16233b" stroke-width=".8"/>`; }).join('');
+  const t = (x, y, s, f = 17) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" font-weight="700" fill="#16233b">${s}</text>`;
+  const neutron = (x, y, dx, dy) => `<circle cx="${x}" cy="${y}" r="8" fill="#9aa5b8" stroke="#16233b"/><path d="M${x + dx * .4} ${y + dy * .4}L${x + dx} ${y + dy}" stroke="#c2410c" stroke-width="3" marker-end="url(#npijl)"/>`;
+  $('#plaat').innerHTML = `<svg viewBox="0 0 480 360" width="100%" height="100%" role="img" aria-label="Na de splijting: een bariumkern, een kryptonkern en drie losse neutronen vliegen uit elkaar"><defs><marker id="npijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker></defs>
+    ${kern(125, 180, 58, 47, 0)}${kern(365, 180, 47, 31, 0)}${t(125, 272, 'barium-141')}${t(365, 272, 'krypton-92')}
+    ${neutron(240, 130, 0, -52)}${neutron(225, 215, -26, 52)}${neutron(257, 215, 26, 52)}${t(240, 40, '3 losse neutronen')}
+    ${t(240, 335, 'Aantal kerndeeltjes vereenvoudigd getekend', 13)}</svg>`;
+  $('#plaat').hidden = false; $('#vbar').hidden = true;
+}
 function splijt() {
   if (beeld.bezig()) return;
   caption('Uraan-235 + neutron', 'Kijk naar de grote kern rechts.');
-  beeld.verval('sf', () => caption('²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3 n', `De kern splijt in twee brokstukken en 3 nieuwe neutronen.${vwo() ? ` Vrijgekomen energie ≈ ${komma(energie(REACTIES.splijtBaKr).toFixed(0))} MeV.` : ''}`));
+  beeld.verval('sf', () => { toonBrokstukken(); caption('²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3 n', `De kern splijt in twee brokstukken en 3 nieuwe neutronen.${vwo() ? ` Vrijgekomen energie ≈ ${komma(energie(REACTIES.splijtBaKr).toFixed(0))} MeV.` : ''}`); });
 }
 $('#verval').onclick = splijt;
 
@@ -195,7 +207,12 @@ function status() {
   if (!K) return;
   let t;
   if (!K.splijt) t = 'Nog geen splijtingen.';
-  else if (!K.n.length) t = `De kettingreactie is gestopt na ${K.splijt} splijtingen: onderkritisch. ${K.gevangen} neutronen zijn weggevangen.`;
+  else if (!K.n.length) {
+    const u5 = K.kernen.filter(k => k.u5).length;
+    t = K.splijt > 0.6 * u5
+      ? `De kettingreactie is gestopt na ${K.splijt} splijtingen: bijna al het uraan-235 is gespleten. De reactie was superkritisch.`
+      : `De kettingreactie is uitgedoofd na ${K.splijt} splijtingen: onderkritisch. ${K.gevangen} neutronen zijn weggevangen.`;
+  }
   else if (K.n.length > 120) t = `De kettingreactie groeit snel: superkritisch. Schuif regelstaven naar binnen.`;
   else t = `De kettingreactie loopt: ${K.splijt} splijtingen.`;
   $('#kstatus').textContent = t;

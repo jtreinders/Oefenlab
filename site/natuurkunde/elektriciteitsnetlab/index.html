@@ -40,6 +40,9 @@
       <option value="transformator">Transformator</option>
       <option value="transport">Elektriciteitstransport</option>
       <option value="driefasen">Driefasennet</option>
+      <option value="faseverschil">Faseverschil</option>
+      <option value="arbeidsfactor">Arbeidsfactor corrigeren</option>
+      <option value="harmonischen">Harmonischen en vervorming</option>
       <option value="laadpalen">Laadpalen</option>
       <option value="netbalancering">Netbalancering</option>
       <option value="netcongestie">Netcongestie</option>
@@ -61,6 +64,8 @@
           <canvas id="scene" width="520" height="208" role="img" aria-describedby="scene-caption"></canvas>
           <div class="net-visual-bar">
             <button type="button" id="play" class="btn sec" aria-pressed="false">Speel beweging af</button>
+            <button type="button" class="btn sec" id="cycle-step" hidden>Volgende fase</button>
+            <label id="cycle-speed-wrap" hidden>Tempo <select id="cycle-speed"><option value="1">Normaal</option><option value="0.35">Traag</option></select></label>
             <span id="scene-key"></span>
           </div>
         </div>
@@ -98,6 +103,8 @@
     <ul>
       <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers">OpenStax · University Physics 2 · Transformers</a> (inductie, verhouding en transportverlies).</li>
       <li><a href="https://www.electrical-installation.org/enwiki/Definition_of_reactive_power">Schneider Electric · Electrical Installation Guide · Reactive power</a> (driefasenvermogen en arbeidsfactor).</li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit">OpenStax · Power in an AC Circuit</a> (faseverschil, vermogen en arbeidsfactor).</li>
+      <li><a href="https://www.electrical-installation.org/enwiki/Definition_of_harmonics">Schneider Electric · Definition of harmonics</a> (frequentiespectrum en vervorming).</li>
       <li><a href="https://www.rvo.nl/onderwerpen/elektrisch-vervoer/laadpunten">RVO · Laadpunten</a> (praktijkcontext laden).</li>
       <li><a href="https://www.tennet.eu/nl/de-elektriciteitsmarkt/nederlandse-markt/balanshandhaving">TenneT · Balanshandhaving</a> (praktijkcontext netbalans).</li>
       <li><a href="https://www.netbeheernederland.nl/netcapaciteit-en-flexibiliteit">Netbeheer Nederland · Netcapaciteit en flexibiliteit</a> (transportcapaciteit).</li>

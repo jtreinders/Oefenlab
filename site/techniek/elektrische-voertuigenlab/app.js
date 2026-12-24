@@ -4,6 +4,8 @@ import { bmsBeeld, grafiek, grafiekLegenda, pakketBeeld, voertuigBeeld } from '.
 import { opgaven } from './opgaven.js';
 import { modelopgaven } from './oefenbeeld.js';
 import { formatteer as n } from './taal.js';
+import { maakDetailkaart } from '../machines/detailkaart.js';
+import { BREED, HOOG, motortekst, tekenMotor } from '../machines/motordetail.js';
 import { klopt, leesGetal } from '../elektromotorlab/model.js';
 
 const $ = id => document.getElementById(id);
@@ -286,10 +288,11 @@ function update() {
   let tekst;
   if (id==='accupakket') tekst=`${model.invoer.serie} seriegroepen, elk met ${model.invoer.parallel} parallelle cellen. ${model.invoer.stroom?'Gesloten kring met belasting.':'Open kring zonder belasting.'}`;
   else if (id==='bms') tekst=f.fout || (f.cellen.some(c=>c.bleed)?'Relais dicht. Een of meer weerstanden voeren balanceerstroom.':'Relais dicht. De meetdraden bewaken de zes groepen.');
+  else if (id==='actieradius' && afspeel!=='rit' && model.stationair) tekst=`Proef bij ${model.invoer.snelheid} km/h. De motor moet de luchtweerstand en de rolweerstand samen overwinnen. Verwarming en hulpverbruik komen daar nog bij.`;
   else if (f.remKW>0) tekst=f.regenKW>0
     ? `De wielen drijven de generator. De remschijven ${f.schijfKW>0.02?'vullen aan':'staan vrij'}. Grens: ${f.limiet.toLowerCase()}.`
     : `De remschijven remmen. Geen terugwinning${f.limiet?' ('+f.limiet.toLowerCase()+')':''}.`;
-  else if (f.fuelKW>0) tekst=f.directKW>0?'De brandstofmotor kan mechanisch de wielen aandrijven.':'De brandstofmotor voedt de elektrische bus via de generator.';
+  else if (f.fuelKW>0) tekst=model.invoer?.type!=='serie'&&f.genKW>0.02?'De brandstofmotor drijft via de as ook de elektromotor aan. Die werkt nu als generator en laadt de accu.':f.directKW>0?'De brandstofmotor kan mechanisch de wielen aandrijven.':'De brandstofmotor voedt de elektrische bus via de generator.';
   else tekst=f.wielKW>0 ? 'Vermogen loopt van accu via inverter en motor naar de wielen.'
     : f.snelheid>0 ? 'De auto rolt uit. Lucht en banden remmen af.' : 'De auto staat stil. Hulpverbruik kan doorgaan.';
   if ($('beeldtekst').textContent !== tekst) $('beeldtekst').textContent=tekst;
@@ -321,7 +324,26 @@ function toonVergelijking() {
     ['Grootheid','Bewaard','Nu'],opname().map(([k,v])=>[k,bewaard[k] ?? '—',v]));
 }
 
+// Detailkaart onder de doorsnede: wat er in de inverter en de motor gebeurt op dit meetmoment.
+function motorNu() {
+  if (tab==='oefenen' || id==='accupakket' || id==='bms') return null;
+  const f=meetmoment();
+  if (!f) return null;
+  let kw=f.inverterKW, snelheid=f.snelheid;
+  if (id==='actieradius' && afspeel!=='rit' && model.stationair) { kw=model.stationair.kw-model.stationair.hulp; snelheid=model.invoer.snelheid; }
+  const dieselOfBenzine=id==='hybride' && model.invoer.type!=='serie' && f.genKW>0.02 && !(f.remKW>0);
+  if (dieselOfBenzine) kw=-f.genKW;
+  return { stand:kw>0.05?'aandrijven':kw<-0.05?'remmen':'uit', draait:snelheid>0, sterkte:Math.min(1,0.4+Math.abs(kw)/60),
+    bron:'de accu', aandrijver:dieselOfBenzine?'De brandstofmotor draait':'De wielen draaien' };
+}
+let motorkaart=null, motorsleutel='';
+function werkMotorBij() {
+  const sleutel=JSON.stringify(motorNu());
+  if (motorkaart && sleutel!==motorsleutel) { motorsleutel=sleutel; motorkaart(); }
+}
+
 function tekenBeeld() {
+  werkMotorBij();
   const canvas=$('doorsnede');
   const f=meetmoment();
   const klok=stil || voorkeur.matches || (id==='accupakket' && tab==='vrij' && afspeel!=='stroom') ? 0 : fase;
@@ -329,6 +351,13 @@ function tekenBeeld() {
   else if (id==='bms') bmsBeeld(canvas,f,klok);
   else {
     const hoek = stil || voorkeur.matches ? 0 : f.wielhoek + (afspeel==='rit' && !stil ? (tijdNu()-f.t)*f.vGem/0.32 : 0);
+    // Actieradius gaat over een constante testsnelheid. Alleen tijdens het afspelen van de rit volgt het beeld de rit.
+    if (id==='actieradius' && afspeel!=='rit' && model.stationair) {
+      const s=model.stationair, v=model.invoer.snelheid/3.6, wiel=(s.lucht+s.rol)*v/1000;
+      const g={...f,snelheid:model.invoer.snelheid,soc:model.invoer.soc,accuKW:s.kw,inverterKW:s.kw-s.hulp,asKW:wiel,directKW:0,genKW:0,hulpKW:s.hulp,remKW:0,schijfKW:0};
+      voertuigBeeld(canvas,g,model.invoer,klok,klok*v/2.5,undefined,s);
+      return;
+    }
     voertuigBeeld(canvas,f,model.invoer,klok,hoek,tab==='uitleg' && id==='aandrijving' && uitleg().stap===0?'accu':undefined);
   }
 }
@@ -626,3 +655,4 @@ new ResizeObserver(()=>{
 
 routeLezen();
 document.fonts.ready.then(()=>{ tekenBeeld(); tekenGrafiek(); });
+motorkaart=maakDetailkaart($('motordetail'),{ titel:'Kijk in de inverter en de motor', breed:BREED, hoog:HOOG, teken:tekenMotor, tekst:motortekst, haal:motorNu });

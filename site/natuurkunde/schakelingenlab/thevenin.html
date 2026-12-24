@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thévenin en Norton – vergelijk twee schakelingen | Oefenlab</title>
+<meta name="description" content="Meet openklemspanning, kortsluitstroom en belastingstroom. Vergelijk een netwerk met zijn Thévenin- of Norton-equivalent.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="thevenin.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="natuurkunde">
+<main class="wrap equivalent">
+  <header class="top">
+    <h1 class="logo">Thévenin en Norton <small>Schakelingen bouwen</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-selected="true" aria-controls="werkblad">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-selected="false" aria-controls="werkblad" tabindex="-1">Uitleg</button>
+      <button id="tab-oefenen" type="button" role="tab" data-tab="oefenen" aria-selected="false" aria-controls="werkblad" tabindex="-1">Oefenen</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <div class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij" tabindex="0"></div>
+    <aside class="viewer-card" id="viewer" aria-label="Schakelingen en spanning-stroomgrafiek">
+      <div class="schemata" id="schemata"></div>
+      <div id="waarden" class="caption"></div>
+      <div id="grafiek"></div>
+      <div class="caption">De blauwe pijlen tonen de conventionele stroomrichting. De cirkels met A en B zijn de uitgangsklemmen.</div>
+    </aside>
+  </div>
+  <details class="card">
+    <summary>Voor de docent</summary>
+    <p>Ideale onafhankelijke bronnen, lineaire weerstanden en gelijkstroom. De buitenwereld ziet een lineair netwerk aan twee klemmen. De werkpunten op beide tekeningen zijn gelijk, ook als interne stromen verschillen. De voltmeter belast de kring niet. De virtuele kortsluiting is een ideale draad.</p>
+    <p><a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem/">All About Circuits: Thévenin</a> · <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem/">All About Circuits: Norton</a></p>
+  </details>
+  <p><a href="schakelingenlab.html">Terug naar Schakelingen bouwen</a></p>
+</main>
+<script src="../../terug.js" defer></script>
+<script type="module" src="thevenin.js"></script>
+</body>
+</html>

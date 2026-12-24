@@ -24,7 +24,7 @@ TOETSLAB.add({
  vragen:[
  /* ---------- spleten ---------- */
  {id:'qm01',rtti:'R',ld:'spleten',type:'mc',q:'Er gaat één elektron tegelijk door een dubbele spleet. Wat zie je na heel veel elektronen?',opts:['Een interferentiepatroon, opgebouwd uit losse stippen.','Twee strepen achter de spleten.','Eén vlek in het midden.','Niets: één elektron kan niet interfereren.'],a:0,ftag:{1:'baan'},uitleg:'Elke detectie is één stip. Samen vormen de stippen het patroon van |Ψ|².'},
- {id:'qm02',rtti:'T1',ld:'spleten',type:'getal',q:'Bereken Δy bij λ = 600 nm, L = 1,5 m en d = 0,30 mm. Geef je antwoord in mm.',a:3,tol:0.01,eenheid:'mm',uitleg:'Δy = λL/d = 600·10⁻⁹ × 1,5 / 0,30·10⁻³ = 3,0·10⁻³ m = 3,0 mm.'},
+ {id:'qm02',rtti:'T1',ld:'spleten',type:'getal',q:'Bij een dubbele spleet is de afstand tussen twee maxima Δy = λL/d. Bereken Δy bij λ = 600 nm, L = 1,5 m en d = 0,30 mm. Geef je antwoord in mm.',a:3,tol:0.01,eenheid:'mm',uitleg:'Δy = λL/d = 600·10⁻⁹ × 1,5 / 0,30·10⁻³ = 3,0·10⁻³ m = 3,0 mm.'},
  {id:'qm03',rtti:'T2',ld:'spleten',type:'mc',q:'Je maakt de afstand d tussen de spleten twee keer zo groot. Wat gebeurt er met Δy?',opts:['Die wordt twee keer zo klein.','Die wordt twee keer zo groot.','Die blijft gelijk.','Die wordt vier keer zo klein.'],a:0,ftag:{1:'evenredig'},uitleg:'d staat in de noemer van λL/d.'},
  {id:'qm04',rtti:'T2',ld:'spleten',type:'mc',q:'Je meet bij welke spleet elk elektron doorgaat (padinformatie). Wat gebeurt er met het patroon?',opts:['De interferentiestrepen verdwijnen; de diffractie van elke spleet blijft.','Het patroon blijft precies gelijk.','Er komen meer strepen bij.','Er komen helemaal geen elektronen meer aan.'],a:0,uitleg:'Met onderscheidbare paden tel je de kansen op in plaats van de amplitudes.'},
 

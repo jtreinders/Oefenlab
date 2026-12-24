@@ -12,6 +12,7 @@
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
 <script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
 <style>
 /* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
 .stage{background:var(--card,#fff)}
@@ -286,6 +287,9 @@ function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><detai
 /* ---------- Uitleg: stap voor stap ---------- */
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){LAB.WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
 function renderUitleg(){
   TK=null;
   const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
@@ -294,6 +298,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
       <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
@@ -308,6 +313,7 @@ function renderUitleg(){
     if(W===wk.s.length-1)W=0;
     const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
     door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
   if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
@@ -316,7 +322,8 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
-  zetTab(TAB);}
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
 /* ---------- Rekenen met complexe getallen ---------- */
 /* Gedeeld deel van de labs over complexe getallen: rekenen met C(re, im) en het complexe vlak tekenen (SVG).
    Gebruikt door Imaginaire getallen en Rekenen met complexe getallen. */
@@ -443,6 +450,103 @@ function bwStart(fn,duur,nu){
 }
 const beweeg=(fn,duur=1800)=>bwStart(fn,duur,false);
 const deelW=(w,t)=>{const r=absC(w),th=argC(w);return C(r**t*Math.cos(th*t),r**t*Math.sin(th*t));};
+/* Rekenen met complexe getallen — hulpteksten bij de uitlegstappen (proef, issue #2233).
+   Sleutel = de vaste `id` van de stap in WALKS (lab.js). `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
+   `geen` = waarom een stap geen knop heeft. De knoppen komen uit site/gedeeld/uitleghulp.js. */
+const HULP={
+  'cg-optellen':{
+    snap:`<p>Reken met i zoals je met een letter rekent. Bij (2 + x) + (1 + 3x) tel je de losse getallen bij elkaar en de x'en bij elkaar: 3 + 4x. Met i gaat het precies zo.</p>
+<p>Je kunt het ook zien als twee stappen op een kaart. Het getal 2 + i betekent: 2 naar rechts, 1 omhoog. Daarna 1 + 3i: nog 1 naar rechts en 3 omhoog. Samen ben je 3 naar rechts en 4 omhoog gegaan: 3 + 4i.</p>
+<p>Het reële en het imaginaire deel blijven dus altijd gescheiden. Je kunt 3 + 4i niet verder optellen tot één getal.</p>`,
+    voorkennis:[{naar:'imaginaire-getallen.html?tab=uitleg',tekst:'Imaginaire getallen',waarom:'Daar staat wat i is en hoe je een complex getal als punt in het vlak tekent.'}]},
+  'cg-aftrekken':{
+    snap:`<p>De meeste fouten komen door het minteken voor de haakjes. Dat minteken geldt voor <b>beide</b> delen.</p>
+<p class="uh-som">−(1 + 3i) = −1 − 3i</p>
+<p>Schrijf de haakjes eerst weg en tel daarna op. Een ander voorbeeld:</p>
+<p class="uh-som">(4 + i) − (2 − 3i) = 4 + i − 2 + 3i = 2 + 4i</p>
+<p>Let op de laatste term: min keer min wordt plus, dus −(−3i) = +3i.</p>`},
+  'cg-haakjes':{
+    snap:`<p>Elke term in de eerste haakjes vermenigvuldig je met elke term in de tweede. Dat zijn vier producten.</p>
+<p>Een ander voorbeeld: (1 + 2i)(3 + i).</p>
+<p class="uh-som">1 · 3 = 3<br>1 · i = i<br>2i · 3 = 6i<br>2i · i = 2i² = −2</p>
+<p>Tel op: 3 − 2 + i + 6i = 1 + 7i.</p>
+<p>Twee fouten komen veel voor. De eerste: i² laten staan. De tweede: van 2i² het getal +2 maken. Omdat i² = −1, wordt het <b>−2</b>.</p>`},
+  'cg-hoeken':{
+    snap:`<p>Probeer het eerst met getallen waarbij je de hoek zo ziet.</p>
+<ul><li>Het getal i ligt recht boven 0: een hoek van 90°. Dan is i · i een hoek van 90° + 90° = 180°. Dat is de negatieve reële as. En inderdaad: i² = −1.</li>
+<li>Het getal 1 + i heeft een hoek van 45°. Dan heeft (1 + i)² een hoek van 90°: het ligt op de imaginaire as. Reken na: (1 + i)² = 1 + 2i + i² = 2i.</li></ul>`,
+    meer:`<p>Waarom tellen de hoeken op? Schrijf een complex getal met zijn afstand r en zijn hoek φ:</p>
+<p class="uh-som">z = r · (cos φ + i · sin φ)</p>
+<p>Vermenigvuldig je twee van zulke getallen en werk je de haakjes uit, dan staan er precies de somformules uit de goniometrie: cos(α + β) en sin(α + β). De afstanden vermenigvuldig je, de hoeken tel je op.</p>
+<p>Deze schrijfwijze heet de <b>poolvorm</b>. Daarmee wordt machtsverheffen en worteltrekken met complexe getallen veel eenvoudiger.</p>`},
+  'cg-afstanden':{
+    snap:`<p>Controleer het met een eenvoudig geval. Neem 2i en 3. De afstanden tot 0 zijn 2 en 3. Het product is 6i, en dat ligt op afstand 6. Dat is 2 × 3.</p>
+<p>Zet de twee regels nu naast elkaar. Vermenigvuldigen met een complex getal w doet twee dingen met een punt z:</p>
+<ol><li>het <b>draait</b> z over de hoek van w;</li><li>het <b>rekt</b> de afstand van z met de afstand van w.</li></ol>
+<p>Vermenigvuldig je met i, dan draai je alleen 90°, want de afstand van i is 1.</p>`},
+  'cg-spiegelen':{
+    snap:`<p>Het streepje boven de z lees je als 'z-streep' of 'de geconjugeerde van z'. Er verandert maar één ding: het teken voor het stuk met i.</p>
+<table><thead><tr><th>z</th><th>z̄</th></tr></thead><tbody>
+<tr><td>−1 + 4i</td><td>−1 − 4i</td></tr><tr><td>2 − 5i</td><td>2 + 5i</td></tr><tr><td>−2i</td><td>2i</td></tr><tr><td>5</td><td>5</td></tr></tbody></table>
+<p>Veelgemaakte fout: ook het teken van het reële deel omdraaien. Van −1 + 4i maak je dus <b>niet</b> 1 − 4i.</p>
+<p>Een reëel getal ligt op de spiegellijn zelf. Het is zijn eigen geconjugeerde.</p>`},
+  'cg-z-zbar':{
+    snap:`<p>Waarom vallen de termen met i altijd weg? Reken het uit met letters.</p>
+<p class="uh-som">(a + bi)(a − bi) = a² − abi + abi − b²i²</p>
+<p>De twee middelste termen zijn elkaars tegengestelde: samen 0. En −b²i² = −b² · −1 = +b². Er blijft a² + b² over.</p>
+<p>Je kent dit patroon al als het merkwaardig product (a + b)(a − b) = a² − b². Hier wordt de min een plus, door i² = −1.</p>
+<p>Nog een voorbeeld: (1 + 2i)(1 − 2i) = 1² + 2² = 5.</p>`,
+    meer:`<p>Geconjugeerden komen vanzelf tevoorschijn bij kwadratische vergelijkingen. Is de discriminant negatief, dan zijn de twee oplossingen complex. Ze zijn dan altijd elkaars geconjugeerde, bijvoorbeeld 2 + 3i en 2 − 3i.</p>
+<p>Dat volgt uit de abc-formule. De wortel uit de negatieve discriminant geeft het imaginaire deel, één keer met een plus en één keer met een min ervoor.</p>`},
+  'cg-modulus':{
+    snap:`<p>Teken het getal als punt en maak er een rechthoekige driehoek van. De horizontale zijde is het reële deel. De verticale zijde is het getal dat voor de i staat. De modulus is de schuine zijde.</p>
+<p>Een voorbeeld: |1 − 2i| = √(1² + 2²) = √5 ≈ 2,24.</p>
+<p>Twee fouten komen veel voor:</p>
+<ul><li>De delen optellen: |3 + 4i| is niet 3 + 4 = 7.</li>
+<li>De i meenemen in het kwadraat: (4i)² = −16. Je gebruikt alleen het getal 4. Een afstand is een gewoon, positief getal.</li></ul>
+<p>Een minteken maakt niet uit: door het kwadraat valt het weg.</p>`,
+    voorkennis:[{naar:'pythagoraslab.html?tab=uitleg',tekst:'Stelling van Pythagoras',waarom:'De modulus bereken je met a² + b² = c² in een rechthoekige driehoek.'}]},
+  'cg-argument':{
+    snap:`<p>Kijk naar de driehoek uit de stap over de modulus. De hoek bij 0 is het argument.</p>
+<p>De tangens van die hoek is de overstaande zijde gedeeld door de aanliggende zijde. Hier: het imaginaire deel gedeeld door het reële deel. Met tan⁻¹ reken je terug naar de hoek.</p>
+<p>Een voorbeeld: bij 1 + i is dat tan⁻¹(1 / 1) = 45°. Dat klopt: het punt ligt precies schuin rechtsboven.</p>
+<p>Krijg je een vreemd antwoord, zoals 0,588 in plaats van 33,7? Dan staat je rekenmachine op radialen in plaats van graden.</p>`,
+    meer:`<p>Het argument ligt niet helemaal vast. Draai je een heel rondje verder, dan wijs je in dezelfde richting. 33,7° en 393,7° horen dus bij hetzelfde punt.</p>
+<p>Om verwarring te voorkomen, kiest men meestal de hoek tussen −180° en 180°. Die heet de <b>hoofdwaarde</b>.</p>
+<p>In de wiskunde werk je vaak met radialen in plaats van graden. Een halve cirkel is dan π. Het argument van 3 + 2i is 0,588 rad.</p>`},
+  'cg-kwadrant':{
+    snap:`<p>Waarom gaat het hier mis? De rekenmachine ziet alleen de <b>breuk</b>, niet de twee getallen apart.</p>
+<p>Voor −3 + 3i is de breuk 3 / −3 = −1. Voor 3 − 3i is de breuk −3 / 3 = −1. Dat is dezelfde breuk, dus tan⁻¹ geeft twee keer −45°. Maar de punten liggen recht tegenover elkaar.</p>
+<p>tan⁻¹ geeft altijd een hoek aan de <b>rechterkant</b>, tussen −90° en 90°. Ligt je punt links, dan zit je er een halve draai naast.</p>
+<p>Maak daarom altijd eerst een schets. Een voorbeeld: −2 − 2i ligt linksonder. tan⁻¹(−2 / −2) = 45°, en 45° + 180° = 225°.</p>`},
+  'cg-onder-de-as':{geen:'Korte stap die direct volgt uit de twee stappen ervoor; het kwadrant is daar uitgelegd.'},
+  'cg-delen-truc':{
+    snap:`<p>Waarom mag je teller en noemer zomaar met iets vermenigvuldigen? Omdat je de breuk dan met 1 vermenigvuldigt. De waarde verandert niet, alleen de vorm.</p>
+<p>Je kent dit van breuken: 1/2 = 3/6.</p>
+<p>Het doel is een noemer zonder i, want door een gewoon getal kun je makkelijk delen. Uit de stap over z · z̄ weet je dat een getal keer zijn geconjugeerde altijd reëel is.</p>
+<p>Een ander voorbeeld: 10 / (3 + i). Vermenigvuldig met 3 − i. De noemer wordt 3² + 1² = 10.</p>`,
+    voorkennis:[{stap:'cg-z-zbar',tekst:'Stap: z · z̄ is een gewoon getal',waarom:'De truc werkt doordat een getal keer zijn geconjugeerde altijd reëel is.'}]},
+  'cg-delen-uitrekenen':{
+    snap:`<p>Houd een vaste volgorde aan.</p>
+<ol><li>Reken de <b>noemer</b> uit. Die is nu een gewoon getal.</li>
+<li>Werk de haakjes in de <b>teller</b> uit: vier producten.</li>
+<li>Vervang i² door −1 en neem gelijke termen samen.</li>
+<li>Deel <b>beide</b> delen van de teller door de noemer.</li></ol>
+<p>Bij stap 4 gaat het vaak mis. (15 − 5i) / 5 is 15/5 − 5i/5. Je deelt dus ook het stuk met i.</p>
+<p>Controleer je antwoord altijd door terug te vermenigvuldigen met de noemer waarmee je begon. Je moet dan weer op de teller uitkomen.</p>`},
+  'cg-delen-vlak':{
+    snap:`<p>Controleer de regel met de afstanden uit dit voorbeeld.</p>
+<p class="uh-som">|5 + 5i| = √50 ≈ 7,07<br>|1 + 2i| = √5 ≈ 2,24<br>7,07 / 2,24 ≈ 3,16</p>
+<p>En de afstand van het antwoord: |3 − i| = √10 ≈ 3,16. Dat klopt.</p>
+<p>Voor de hoeken: het antwoord heeft een negatieve hoek en ligt dus onder de reële as. Dat past bij 3 − i.</p>
+<p>Zo heb je een snelle controle. Past je uitkomst niet bij de afstand en de hoek, dan zit er een rekenfout in.</p>`,
+    meer:`<p>Een bijzonder geval is 1 / z. De afstand van 1 is 1 en de hoek is 0°. Dus:</p>
+<ul><li>de afstand van 1/z is 1 gedeeld door de afstand van z;</li><li>de hoek van 1/z is min de hoek van z.</li></ul>
+<p>Een punt ver van 0 komt dus dicht bij 0 terecht, gespiegeld in de reële as. Een voorbeeld: 1/i = −i. Controle: i · −i = −i² = 1.</p>`},
+  vervolg:[
+    {naar:'complexe-vergelijkingen.html',tekst:'Vergelijkingen met complexe oplossingen',waarom:'Daar gebruik je dit rekenwerk om kwadratische vergelijkingen met een negatieve discriminant op te lossen.'},
+    {naar:'poolvorm-euler.html',tekst:'Poolvorm en Euler',waarom:'Daar schrijf je een complex getal met afstand en hoek. Dat is verdieping na het vwo.'}]
+};
 /* Rekenen met complexe getallen: optellen, vermenigvuldigen, geconjugeerde, modulus, argument en delen.
    Gebruikt delen/complexvlak.js (C, mul, cz, vlak, …). Vervolg op Imaginaire getallen. */
 const min=(a,b)=>C(a.re-b.re,a.im-b.im);
@@ -596,27 +700,27 @@ function renderVrij(){
 const z0=C(2,1),w0=C(1,3);
 const WALKS=[
   {n:'Optellen',s:[
-    {t:'Optellen is verschuiven',p:'(2 + i) + (1 + 3i): tel de reële delen op (2 + 1 = 3) en de imaginaire delen (1 + 3 = 4). De uitkomst is <b>3 + 4i</b>. In het beeld schuif je de pijl van z op met w.',sc:()=>beweeg(t=>{const v=C(z0.re*t,z0.im*t);return vlak({pijlen:[{z:z0},{z:w0,kleur:AMB},{van:v,z:som(v,w0),kleur:AMB,stippel:true}],vlakken:t>=1?[{pts:[C(0),z0,som(z0,w0),w0]}]:[],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},...(t>=1?[{z:som(z0,w0),t:'3 + 4i',kleur:INKT}]:[])],alt:'2 + i plus 1 + 3i is 3 + 4i, een parallellogram'});},2000)},
-    {t:'Aftrekken',p:'(3 + 2i) − (1 + 3i) = (3 − 1) + (2 − 3)i = <b>2 − i</b>. Trek ook de imaginaire delen af. In het beeld is z − w de pijl van w naar z.',sc:()=>vlak({pijlen:[{z:C(3,2)},{z:w0,kleur:AMB},{van:w0,z:C(3,2),kleur:INKT,stippel:true},{z:C(2,-1),kleur:INKT}],punten:[{z:C(3,2),t:'3 + 2i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:C(2,-1),t:'2 − i',kleur:INKT}],alt:'3 + 2i min 1 + 3i is 2 − i'})}]},
+    {id:'cg-optellen',t:'Optellen is verschuiven',p:'(2 + i) + (1 + 3i): tel de reële delen op (2 + 1 = 3) en de imaginaire delen (1 + 3 = 4). De uitkomst is <b>3 + 4i</b>. In het beeld schuif je de pijl van z op met w.',sc:()=>beweeg(t=>{const v=C(z0.re*t,z0.im*t);return vlak({pijlen:[{z:z0},{z:w0,kleur:AMB},{van:v,z:som(v,w0),kleur:AMB,stippel:true}],vlakken:t>=1?[{pts:[C(0),z0,som(z0,w0),w0]}]:[],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},...(t>=1?[{z:som(z0,w0),t:'3 + 4i',kleur:INKT}]:[])],alt:'2 + i plus 1 + 3i is 3 + 4i, een parallellogram'});},2000)},
+    {id:'cg-aftrekken',t:'Aftrekken',p:'(3 + 2i) − (1 + 3i) = (3 − 1) + (2 − 3)i = <b>2 − i</b>. Trek ook de imaginaire delen af. In het beeld is z − w de pijl van w naar z.',sc:()=>vlak({pijlen:[{z:C(3,2)},{z:w0,kleur:AMB},{van:w0,z:C(3,2),kleur:INKT,stippel:true},{z:C(2,-1),kleur:INKT}],punten:[{z:C(3,2),t:'3 + 2i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:C(2,-1),t:'2 − i',kleur:INKT}],alt:'3 + 2i min 1 + 3i is 2 − i'})}]},
   {n:'Vermenigvuldigen',s:[
-    {t:'Haakjes uitwerken',p:'(2 + i)(1 + 3i) = 2 + 6i + i + 3i². Omdat i² = −1 wordt 3i² gelijk aan −3. Samen: 2 − 3 + 7i = <b>−1 + 7i</b>.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:mul(z0,w0),t:'−1 + 7i',kleur:INKT,links:true}],alt:'2 + i keer 1 + 3i is −1 + 7i'})},
-    {t:'Hoeken optellen',p:'Kijk naar de hoeken. 2 + i maakt 26,6° met de reële as, 1 + 3i maakt 71,6°. Het product maakt 26,6° + 71,6° = <b>98,1°</b>. Vermenigvuldigen <b>telt de hoeken op</b>.',sc:()=>beweeg(t=>{const u=mul(z0,deelW(w0,t));return vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:u,kleur:INKT}],hoeken:[{z:z0,r:1.2,tekst:'26,6°'},{z:w0,r:2.1,kleur:AMB,tekst:'71,6°'},{z:u,r:3.2,kleur:INKT,tekst:t>=1?'98,1°':''}],alt:'z draait 71,6° verder en rekt: de hoeken tellen op tot 98,1°'});},2400)},
-    {t:'Afstanden vermenigvuldigen',p:'De afstanden tot 0 zijn √5 ≈ 2,24 en √10 ≈ 3,16. Het product ligt op √50 ≈ 7,07 = 2,24 × 3,16. Vermenigvuldigen <b>vermenigvuldigt de afstanden</b>. Dat is precies het draaien en rekken uit Imaginaire getallen.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2,24'},{z:w0,t:'3,16',kleur:AMB},{z:mul(z0,w0),t:'7,07',kleur:INKT,links:true}],alt:'De afstanden 2,24 en 3,16 geven samen 7,07'})}]},
+    {id:'cg-haakjes',t:'Haakjes uitwerken',p:'(2 + i)(1 + 3i) = 2 + 6i + i + 3i². Omdat i² = −1 wordt 3i² gelijk aan −3. Samen: 2 − 3 + 7i = <b>−1 + 7i</b>.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:mul(z0,w0),t:'−1 + 7i',kleur:INKT,links:true}],alt:'2 + i keer 1 + 3i is −1 + 7i'})},
+    {id:'cg-hoeken',t:'Hoeken optellen',p:'Kijk naar de hoeken. 2 + i maakt 26,57° met de reële as, 1 + 3i maakt 71,57°. Het product maakt 26,57° + 71,57° = <b>98,13°</b>. In het beeld staan de hoeken afgerond. Vermenigvuldigen <b>telt de hoeken op</b>.',sc:()=>beweeg(t=>{const u=mul(z0,deelW(w0,t));return vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:u,kleur:INKT}],hoeken:[{z:z0,r:1.2,tekst:'26,6°'},{z:w0,r:2.1,kleur:AMB,tekst:'71,6°'},{z:u,r:3.2,kleur:INKT,tekst:t>=1?'98,1°':''}],alt:'z draait 71,6° verder en rekt: de hoeken tellen op tot 98,1°'});},2400)},
+    {id:'cg-afstanden',t:'Afstanden vermenigvuldigen',p:'De afstanden tot 0 zijn √5 ≈ 2,24 en √10 ≈ 3,16. Het product ligt op √50 ≈ 7,07 = 2,24 × 3,16. Vermenigvuldigen <b>vermenigvuldigt de afstanden</b>. Dat is precies het draaien en rekken uit Imaginaire getallen.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2,24'},{z:w0,t:'3,16',kleur:AMB},{z:mul(z0,w0),t:'7,07',kleur:INKT,links:true}],alt:'De afstanden 2,24 en 3,16 geven samen 7,07'})}]},
   {n:'Geconjugeerde en modulus',s:[
-    {t:'Spiegelen',p:'De <b>geconjugeerde</b> van z = 3 + 2i is z̄ = <b>3 − 2i</b>. Het reële deel blijft gelijk, het teken van het imaginaire deel draait om. In het vlak: spiegelen in de reële as.',sc:()=>vlak({punten:[{z:C(3,2),t:'z = 3 + 2i'},{z:C(3,-2),t:'z̄ = 3 − 2i',kleur:AMB}],vlakken:[{pts:[C(3,2),C(3,-2)]}],alt:'3 + 2i en 3 − 2i, gespiegeld in de reële as'})},
-    {t:'z · z̄ is een gewoon getal',p:'(3 + 2i)(3 − 2i) = 9 − 6i + 6i − 4i² = 9 + 4 = <b>13</b>. De termen met i vallen weg. Zo is het altijd: z · z̄ = a² + b².',sc:()=>vlak({punten:[{z:C(3,2),t:'z'},{z:C(3,-2),t:'z̄',kleur:AMB},{z:C(13),t:'13',kleur:INKT}],s:.38,alt:'z keer z̄ is 13, op de reële as'})},
-    {t:'Modulus',p:'De <b>modulus</b> |z| is de afstand van z tot 0. Met Pythagoras: |3 + 4i| = √(3² + 4²) = √25 = <b>5</b>. Ook geldt z · z̄ = |z|².',sc:()=>vlak({pijlen:[{z:C(3,4)}],vlakken:[{pts:[C(0),C(3),C(3,4)]}],punten:[{z:C(3,4),t:'3 + 4i'}],kop:'|3 + 4i| = 5',alt:'Een rechthoekige driehoek met zijden 3 en 4 en schuine zijde 5'})}]},
+    {id:'cg-spiegelen',t:'Spiegelen',p:'De <b>geconjugeerde</b> van z = 3 + 2i is z̄ = <b>3 − 2i</b>. Het reële deel blijft gelijk, het teken van het imaginaire deel draait om. In het vlak: spiegelen in de reële as.',sc:()=>vlak({punten:[{z:C(3,2),t:'z = 3 + 2i'},{z:C(3,-2),t:'z̄ = 3 − 2i',kleur:AMB}],vlakken:[{pts:[C(3,2),C(3,-2)]}],alt:'3 + 2i en 3 − 2i, gespiegeld in de reële as'})},
+    {id:'cg-z-zbar',t:'z · z̄ is een gewoon getal',p:'(3 + 2i)(3 − 2i) = 9 − 6i + 6i − 4i² = 9 + 4 = <b>13</b>. De termen met i vallen weg. Zo is het altijd: z · z̄ = a² + b².',sc:()=>vlak({punten:[{z:C(3,2),t:'z'},{z:C(3,-2),t:'z̄',kleur:AMB},{z:C(13),t:'13',kleur:INKT}],s:.38,alt:'z keer z̄ is 13, op de reële as'})},
+    {id:'cg-modulus',t:'Modulus',p:'De <b>modulus</b> |z| is de afstand van z tot 0. Met Pythagoras: |3 + 4i| = √(3² + 4²) = √25 = <b>5</b>. Ook geldt z · z̄ = |z|².',sc:()=>vlak({pijlen:[{z:C(3,4)}],vlakken:[{pts:[C(0),C(3),C(3,4)]}],punten:[{z:C(3,4),t:'3 + 4i'}],kop:'|3 + 4i| = 5',alt:'Een rechthoekige driehoek met zijden 3 en 4 en schuine zijde 5'})}]},
   {n:'Argument',s:[
-    {t:'De hoek',p:'Het <b>argument</b> arg(z) is de hoek tussen de positieve reële as en de pijl naar z. Linksom is positief. Bij z = 3 + 2i: tan⁻¹(2 / 3) ≈ <b>33,7°</b>.',sc:()=>vlak({pijlen:[{z:C(3,2)}],hoeken:[{z:C(3,2),r:1.3,tekst:'33,7°'}],punten:[{z:C(3,2),t:'3 + 2i'}],alt:'Het argument van 3 + 2i is 33,7°'})},
-    {t:'Let op het kwadrant',p:'Bij z = −3 + 3i geeft tan⁻¹(3 / −3) = −45°. Maar z ligt linksboven! Links van de imaginaire as tel je <b>180°</b> erbij: arg(z) = −45° + 180° = <b>135°</b>.',sc:()=>vlak({pijlen:[{z:C(-3,3)}],hoeken:[{z:C(-3,3),r:1.3,tekst:'135°'}],punten:[{z:C(-3,3),t:'−3 + 3i',links:true}],alt:'Het argument van −3 + 3i is 135°'})},
-    {t:'Onder de reële as',p:'Onder de reële as is het argument negatief, bijvoorbeeld arg(2 − 2i) = −45°. Je mag ook 315° zeggen: dat is dezelfde richting.',sc:()=>vlak({pijlen:[{z:C(2,-2)}],hoeken:[{z:C(2,-2),r:1.3,tekst:'−45°'}],punten:[{z:C(2,-2),t:'2 − 2i'}],alt:'Het argument van 2 − 2i is −45°'})}]},
+    {id:'cg-argument',t:'De hoek',p:'Het <b>argument</b> arg(z) is de hoek tussen de positieve reële as en de pijl naar z. Linksom is positief. Bij z = 3 + 2i: tan⁻¹(2 / 3) ≈ <b>33,7°</b>.',sc:()=>vlak({pijlen:[{z:C(3,2)}],hoeken:[{z:C(3,2),r:1.3,tekst:'33,7°'}],punten:[{z:C(3,2),t:'3 + 2i'}],alt:'Het argument van 3 + 2i is 33,7°'})},
+    {id:'cg-kwadrant',t:'Let op het kwadrant',p:'Bij z = −3 + 3i geeft tan⁻¹(3 / −3) = −45°. Maar z ligt linksboven! Links van de imaginaire as tel je <b>180°</b> erbij: arg(z) = −45° + 180° = <b>135°</b>.',sc:()=>vlak({pijlen:[{z:C(-3,3)}],hoeken:[{z:C(-3,3),r:1.3,tekst:'135°'}],punten:[{z:C(-3,3),t:'−3 + 3i',links:true}],alt:'Het argument van −3 + 3i is 135°'})},
+    {id:'cg-onder-de-as',t:'Onder de reële as',p:'Onder de reële as is het argument negatief, bijvoorbeeld arg(2 − 2i) = −45°. Je mag ook 315° zeggen: dat is dezelfde richting.',sc:()=>vlak({pijlen:[{z:C(2,-2)}],hoeken:[{z:C(2,-2),r:1.3,tekst:'−45°'}],punten:[{z:C(2,-2),t:'2 − 2i'}],alt:'Het argument van 2 − 2i is −45°'})}]},
   {n:'Delen',s:[
-    {t:'De truc',p:'Bereken (5 + 5i) : (1 + 2i). Vermenigvuldig teller en noemer met de geconjugeerde van de noemer: <b>1 − 2i</b>. De noemer wordt (1 + 2i)(1 − 2i) = 1 + 4 = <b>5</b>.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB}],s:.75,alt:'De punten 5 + 5i en 1 + 2i'})},
-    {t:'Uitrekenen',p:'De teller: (5 + 5i)(1 − 2i) = 5 − 10i + 5i − 10i² = 15 − 5i. Deel door 5: <b>3 − i</b>. Controle: (3 − i)(1 + 2i) = 3 + 6i − i + 2 = 5 + 5i. Klopt!',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB},{z:C(3,-1),t:'3 − i',kleur:INKT}],s:.75,alt:'5 + 5i gedeeld door 1 + 2i is 3 − i'})},
-    {t:'Delen in het vlak',p:'Delen is het omgekeerde van vermenigvuldigen: de afstanden <b>delen</b> en de hoeken <b>aftrekken</b>. 45° − 63,4° = −18,4°: dat is het argument van 3 − i.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],hoeken:[{z:C(5,5),r:2.2,tekst:'45°'},{z:C(1,2),r:1.2,kleur:AMB,tekst:'63,4°'},{z:C(3,-1),r:3,kleur:INKT,tekst:'−18,4°'}],s:.75,alt:'De hoeken 45° min 63,4° geven −18,4°'})}]}
+    {id:'cg-delen-truc',t:'De truc',p:'Bereken (5 + 5i) : (1 + 2i). Vermenigvuldig teller en noemer met de geconjugeerde van de noemer: <b>1 − 2i</b>. De noemer wordt (1 + 2i)(1 − 2i) = 1 + 4 = <b>5</b>.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB}],s:.75,alt:'De punten 5 + 5i en 1 + 2i'})},
+    {id:'cg-delen-uitrekenen',t:'Uitrekenen',p:'De teller: (5 + 5i)(1 − 2i) = 5 − 10i + 5i − 10i² = 15 − 5i. Deel door 5: <b>3 − i</b>. Controle: (3 − i)(1 + 2i) = 3 + 6i − i + 2 = 5 + 5i. Klopt!',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],punten:[{z:C(5,5),t:'5 + 5i'},{z:C(1,2),t:'1 + 2i',kleur:AMB},{z:C(3,-1),t:'3 − i',kleur:INKT}],s:.75,alt:'5 + 5i gedeeld door 1 + 2i is 3 − i'})},
+    {id:'cg-delen-vlak',t:'Delen in het vlak',p:'Delen is het omgekeerde van vermenigvuldigen: de afstanden <b>delen</b> en de hoeken <b>aftrekken</b>. 45° − 63,4° = −18,4°: dat is het argument van 3 − i.',sc:()=>vlak({pijlen:[{z:C(5,5)},{z:C(1,2),kleur:AMB},{z:C(3,-1),kleur:INKT}],hoeken:[{z:C(5,5),r:2.2,tekst:'45°'},{z:C(1,2),r:1.2,kleur:AMB,tekst:'63,4°'},{z:C(3,-1),r:3,kleur:INKT,tekst:'−18,4°'}],s:.75,alt:'De hoeken 45° min 63,4° geven −18,4°'})}]}
 ];
 
-const LAB={id:'complexe-getallen',titel:'Rekenen met complexe getallen',LEVELS,startBeeld,startCap:'Rekenen met complexe getallen',WALKS,renderVrij,ROUND_LEN:6,MASTER:5,
+const LAB={id:'complexe-getallen',titel:'Rekenen met complexe getallen',LEVELS,startBeeld,startCap:'Rekenen met complexe getallen',WALKS,HULP,renderVrij,ROUND_LEN:6,MASTER:5,
   leerpadNoot:'Nieuw met i? Begin bij <a href="imaginaire-getallen.html">Imaginaire getallen</a>.',
   uitlegInfo:['Wat is een complex getal?','Een complex getal is a + bi, met a en b gewone getallen en i² = −1. a is het reële deel, b het imaginaire deel. Je tekent het als punt in het complexe vlak.'],
   doelen:['Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.','Je kunt complexe getallen vermenigvuldigen met i² = −1.','Je kunt de geconjugeerde bepalen en z · z̄ berekenen.','Je kunt de modulus berekenen.','Je kunt het argument berekenen, ook links van de imaginaire as.','Je kunt delen door een complex getal.','Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.'],

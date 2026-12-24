@@ -96,6 +96,92 @@ class MNA {
   }
 }
 
+// Dezelfde modelstempels leveren per onderdeel de stromen voor de knooppuntcontrole.
+class AuditedMNA extends MNA {
+  constructor(nNodes, nVars) {
+    super(nNodes, nVars);
+    this.parts = [];
+    this.entries = null;
+  }
+  stampPart(element) {
+    const coefficients = [], inputs = [], links = [];
+    this.entries = { coefficients, inputs, links };
+    element.stamp(this, element._n, element._k);
+    this.parts.push({ element, coefficients, inputs, links });
+    this.entries = null;
+  }
+  add(row, col, value) {
+    super.add(row, col, value);
+    if (this.entries && row >= 0 && row < this.n && col >= 0) {
+      this.entries.coefficients.push([row, col, value]);
+    }
+  }
+  G(a, b, value) {
+    super.G(a, b, value);
+    if (value !== 0 && a >= 0 && b >= 0 && a !== b) this.entries.links.push({ a, b });
+  }
+  V(a, b, index, emf, resistance) {
+    super.V(a, b, index, emf, resistance);
+    if (a >= 0 && b >= 0 && a !== b) this.entries.links.push({ a, b });
+  }
+  I(a, b, amps) {
+    super.I(a, b, amps);
+    if (a >= 0) this.entries.inputs.push([a, amps]);
+    if (b >= 0) this.entries.inputs.push([b, -amps]);
+  }
+}
+function nodeBalance(parts, solution, nNodes, numericalLeak) {
+  const sums = Array.from({ length: nNodes }, (_, id) => ({
+    id, volts: solution[id], currents: [], leakage: solution[id] * numericalLeak, residual: solution[id] * numericalLeak
+  }));
+  const edges = [];
+  for (const { element, coefficients, inputs, links } of parts) {
+    const terminalCurrents = new Map();
+    for (const [row, col, value] of coefficients) {
+      terminalCurrents.set(row, (terminalCurrents.get(row) ?? 0) + value * solution[col]);
+    }
+    for (const [row, value] of inputs) {
+      terminalCurrents.set(row, (terminalCurrents.get(row) ?? 0) + value);
+    }
+    for (const [row, amps] of terminalCurrents) {
+      sums[row].currents.push({ name: element.naam || element.type || 'Onderdeel', amps });
+      sums[row].residual += amps;
+    }
+    const name = element.naam || element.type || 'Onderdeel';
+    for (const link of links) edges.push({ ...link, name });
+  }
+  return { sums, edges };
+}
+
+function firstMesh(edges, nodes) {
+  const forest = nodes.map(() => []);
+  for (const { a, b, name } of edges) {
+    const previous = new Map([[b, null]]);
+    const queue = [b];
+    for (const current of queue) {
+      if (current === a) break;
+      for (const next of forest[current]) {
+        if (previous.has(next.to)) continue;
+        previous.set(next.to, { from: current, name: next.name });
+        queue.push(next.to);
+      }
+    }
+    if (!previous.has(a)) {
+      forest[a].push({ to: b, name });
+      forest[b].push({ to: a, name });
+      continue;
+    }
+    const mesh = [];
+    for (let to = a; to !== b;) {
+      const { from, name: branch } = previous.get(to);
+      mesh.unshift({ from, to, name: branch, volts: nodes[to].volts - nodes[from].volts });
+      to = from;
+    }
+    return [{ from: a, to: b, name, volts: nodes[b].volts - nodes[a].volts }, ...mesh];
+  }
+  return [];
+}
+
 const Sol = { x: null, nNodes: 0, nodeCount: [], dt: 1 / 60 };
 
 function connectivity(elements) {
@@ -123,16 +209,24 @@ function solveCircuit(dt = 1 / 60) {
   const els = Circuit.elements;
   const { nNodes, count } = connectivity(els);
   let nv = 0; for (const e of els) { e._k = nv; nv += e.nVars || 0; }
-  let x = null;
+  let x = null, audited;
   Sol.nNodes = nNodes;
   for (let it = 0; it < 100; it++) {
-    const S = new MNA(nNodes, nv);
-    for (const e of els) e.stamp(S, e._n, e._k);
+    const S = Sol.auditRequested ? new AuditedMNA(nNodes, nv) : new MNA(nNodes, nv);
+    for (const e of els) {
+      if (Sol.auditRequested) S.stampPart(e);
+      else e.stamp(S, e._n, e._k);
+    }
+    audited = S.parts;
     for (let i = 0; i < nNodes; i++) S.add(i, i, CFG.gmin);
     x = S.solve();
     let changed = false;
     for (const e of els) if (e.iterate && e.iterate(x, e._n, e._k)) changed = true;
     if (!changed) break;
+  }
+  if (audited) {
+    Sol.audit = nodeBalance(audited, x, nNodes, CFG.gmin);
+    Sol.auditRequested = false;
   }
   Sol.x = x; Sol.nNodes = nNodes; Sol.nodeCount = count;
   for (const e of els) { e.post(x, e._n, e._k); e._v = e._n.map(i => x[i]); }

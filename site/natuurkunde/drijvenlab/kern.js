@@ -70,6 +70,16 @@ export const rhoMetaal=(naam,nv)=>{const w=METALEN[naam][nv==='bb'?0:HV(nv)?2:1]
 // Een voorwerp drijft als zijn dichtheid kleiner is dan die van de vloeistof. Deel onder de vloeistof = ρ_v / ρ_fl.
 export function drijft(rv,rfl){if(Math.abs(rv-rfl)<1e-9)return 'zweeft';return rv<rfl?'drijft':'zinkt';}
 export const deelOnder=(rv,rfl)=>Math.min(1,rv/rfl);
+// Eén kaarsvetblok, drie modelvloeistoffen. Bij zinken tonen we een moment
+// vóór het raken van de bodem, volledig ondergedompeld; weerstand niet meegerekend.
+// De factoren Fz/Fopw zijn evenredig met de krachten bij gelijk volume en g.
+export const MODEL_VLOEISTOFFEN={drijven:1.50,zweven:0.90,zinken:0.60};
+export function vergelijkDrijven(situatie){
+  const rv=VOORWERPEN.kaars.rho,rf=MODEL_VLOEISTOFFEN[situatie],onder=deelOnder(rv,rf);
+  const Fz=rv,Fopw=rf*onder;
+  return {rv,rf,onder,Fz,Fopw,uit:drijft(rv,rf)};
+}
+
 export const vloeistofdruk=(rho,g,h)=>rho*g*h;       // rho in kg/m³, h in m → Pa
 export const opwaarts=(rho,g,V)=>rho*g*V;            // V in m³ → N
 export const LUCHTDRUK=1.013e5;                      // Pa (Binas havo/vwo tabel 7A; vmbo ongeveer 1 bar)

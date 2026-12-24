@@ -87,6 +87,10 @@ window.VAKKEN = [
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel", groep: "De mens" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad", groep: "De mens" },
     { id: "voortplanting",  naam: "Voortplanting", icoon: "blad", groep: "De mens" },
+    { id: "regeling",       naam: "Zenuwen, hormonen en nieren", icoon: "bliksem", groep: "De mens" },
+    { id: "afweer",         naam: "Afweer", icoon: "blad", groep: "De mens" },
+    { id: "dna",            naam: "DNA en erfelijkheid", icoon: "blad", groep: "Cellen" },
+    { id: "beweging",       naam: "Spieren en beweging", icoon: "blad", groep: "De mens" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -94,6 +98,7 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant", groep: "Mens en samenleving" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel", groep: "Aarde en klimaat" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek", groep: "Mens en samenleving" },
+    { id: "duurzaamheid", naam: "Duurzaamheid", icoon: "blad", groep: "Mens en samenleving" },
     { id: "landschappen", naam: "Landschappen", icoon: "plant", groep: "Aarde en klimaat" },
     { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol", groep: "Aarde en klimaat" },
     { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel", groep: "Aarde en klimaat" }
@@ -162,7 +167,8 @@ window.VAKKEN = [
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
-    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
+    { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -219,6 +225,16 @@ window.ONDERDELEN = [
     zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
     plaatje: "img/waterbouwlab.jpg",
     bestand: "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Hoogwater",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat het regenen op bos, akkers of stad. Bescherm de stad, maar denk ook aan het dorp.",
+    zoektekst: "Laat een bui vallen op bos, akkers of stad en voorspel de piekafvoer. Kies vasthouden, bergen, ruimte voor de rivier of een hogere dijk en kijk wat er stroomafwaarts gebeurt. Met luchtfoto’s van Reevediep, Spiegelwaal en Zandmotor, de overstroming van de Geul in 2021, uiterwaarden, wadi en zandsuppletie.",
+    plaatje: "img/hoogwater.jpg",
+    bestand: "aardrijkskunde/hoogwater/index.html"
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
@@ -466,6 +482,15 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "materie",
+    titel: "Het warme huis",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zoek met een warmtecamera waar een oud huis lekt en maak het warm met zo min mogelijk geld.", zoektekst: "Isoleer een oud huis met een vast budget: dak, spouwmuur, HR++ glas, vloer en kieren. Sleep het materiaal naar de goede plek, laat het vriezen en kijk hoeveel gas je bespaart. Over warmtetransport, warmteverlies, isolatie, geleiding, U-waarde, terugverdientijd, energiebesparing en duurzaamheid.",
+    plaatje: "img/warm-huis.jpg",
+    bestand: "natuurkunde/warm-huis/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
@@ -592,6 +617,13 @@ window.ONDERDELEN = [
     tekst: "Maak Franse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Franse voorbeeldwoorden en het klinkerschema.",
     plaatje: "img/klankmaker.jpg",
     bestand: "nederlands/taallabs/klankmaker/index.html?taal=fr"
+  },
+  {
+    vak: "frans", onderwerp: "literatuur",
+    titel: "Franse literatuur: tijdlijn en stromingen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reis van ridders tot nu. Zie welke schrijvers en stromingen bij welke tijd horen.", zoektekst: "Ontdek de Franse literatuurgeschiedenis op een tijdlijn: dertien perioden en stromingen, van de middeleeuwen, renaissance, classicisme en verlichting tot romantiek, realisme, symbolisme, surrealisme, existentialisme en nu. Met schrijvers, werken, uitspraak en oefenvragen.",
+    plaatje: "img/frans-literatuur.jpg",
+    bestand: "frans/literatuur/index.html"
   },
   {
     vak: "duits", onderwerp: "spreken",
@@ -1755,9 +1787,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Starten met NaSk",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Wat is NaSk? Ontdek de vakken, kies materialen en zie wanneer er een nieuwe stof ontstaat.", zoektekst: "Begin hier met NaSk. Ontdek wat natuurkunde, scheikunde en biologie onderzoeken, leer het verschil tussen voorwerp, stof en materiaal en zie het verschil tussen een natuurkundige en een scheikundige verandering: smelten, verdampen, verbranden en roesten. Met de route naar veilig werken, meten, onderzoeken en een oefentoets.",
+    tekst: "Wat is NaSk? Ontdek de vakken, kies materialen en zie wanneer er een nieuwe stof ontstaat.", zoektekst: "Begin hier met NaSk. Ontdek wat natuurkunde, scheikunde en biologie onderzoeken, leer het verschil tussen voorwerp, stof en materiaal en zie het verschil tussen een natuurkundige en een scheikundige verandering: smelten, verdampen, oplossen, verbranden en roesten. Met de route naar veilig werken, meten, onderzoeken en een oefentoets.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
   },
@@ -1845,9 +1877,9 @@ window.ONDERDELEN = [
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen",
     soort: "Lab",
-    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en de koolborstels. Oefen met de draairichting, vermogen en rendement en zoek storingen in een gelijkstroommotor.",
     plaatje: "img/elektromotorlab.jpg",
-    bestand: "techniek/elektromotorlab/"
+    bestand: "techniek/elektromotorlab/?route=nask"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
@@ -2575,7 +2607,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",
-    bestand: "natuurkunde/veilig-werken/index.html?vak=techniek"
+    bestand: "natuurkunde/veilig-werken/index.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2584,7 +2616,7 @@ window.ONDERDELEN = [
     soort: "Simulatie",
     tekst: "Bouw een schakeling met batterijen, lampjes, weerstanden en meters. Zie de stroom lopen.", zoektekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
     plaatje: "img/schakelingenlab.jpg",
-    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2593,7 +2625,7 @@ window.ONDERDELEN = [
     soort: "Oefenen",
     tekst: "Opdrachten bij Schakelingen bouwen: bouw na, ontwerp zelf en meet spanning en stroom.", zoektekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
-    bestand: "natuurkunde/schakelingenlab/practicum.html?vak=techniek"
+    bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
     vak: "techniek", onderwerp: "basis",
@@ -2602,7 +2634,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
-    bestand: "natuurkunde/materialenlab.html?vak=techniek"
+    bestand: "natuurkunde/materialenlab.html"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2611,7 +2643,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Bouw een brug of balk. Zie welke delen op trek en op druk worden belast.", zoektekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
     plaatje: "img/constructielab.jpg",
-    bestand: "natuurkunde/constructielab/?vak=techniek"
+    bestand: "natuurkunde/constructielab/"
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
@@ -2620,7 +2652,7 @@ window.ONDERDELEN = [
     soort: "Lab",
     tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
-    bestand: "natuurkunde/hefbomen-katrollen.html?vak=techniek"
+    bestand: "natuurkunde/hefbomen-katrollen.html"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
@@ -2747,7 +2779,7 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming.",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling). Cofactor, co-enzym, metaalion, penicilline, antibioticum, celwand.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
@@ -2762,6 +2794,16 @@ window.ONDERDELEN = [
     zoektekst: "Oefen topografie met een blinde kaart: provincies en hoofdsteden, grote steden, wateren, rivieren en Waddeneilanden van Nederland; landen, hoofdsteden, zeeën, rivieren en gebergten van Europa; werelddelen, oceanen, grote landen en rivieren van de wereld. Aanwijzen, benoemen, koppelen en een toets. De docent maakt een eigen lijst als link.",
     plaatje: "img/topografie.jpg",
     bestand: "aardrijkskunde/topografie/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Kaarten lezen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees hoogtelijnen op echte kaarten, maak een doorsnede en reken met schaal.",
+    zoektekst: "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.",
+    plaatje: "img/kaarten-lezen.jpg",
+    bestand: "aardrijkskunde/kaarten-lezen/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
@@ -2784,11 +2826,20 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "weer",
     titel: "Weer en klimaat",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Volg de lucht over een berg. Onderzoek regen, föhn, de waterkringloop en klimaten op de wereld.", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Zeestromen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk hoe warm de zee echt is en ontdek wat zeestromen met het klimaat doen.", zoektekst: "Volg de Golfstroom en andere warme en koude zeestromen op echte temperatuurkaarten van NASA. Vergelijk kustplaatsen op dezelfde breedte, zoals Trondheim en Iqaluit, en onderzoek waarom koud, zout water zinkt.",
+    plaatje: "img/zeestromen.jpg",
+    bestand: "aardrijkskunde/zeestromen/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
@@ -2804,19 +2855,141 @@ window.ONDERDELEN = [
     titel: "Wereld in cijfers",
     schooltype: "beide", bouw: "beide",
     soort: "Hulpmiddel",
-    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Zet twee landen naast elkaar.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk twee landen: inwoners, bevolkingsdichtheid, verstedelijking, geboorte en sterfte, bbp, neerslag, zoet water en CO₂. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "landschappen",
-    titel: "Aardrijkskunde onderzoeken",
+    titel: "Van berg tot zandkorrel",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een steen van de bergtop naar zee. Onderzoek verwering, erosie en afzetting.",
+    zoektekst: "Volg een steen van de bergtop naar zee. Onderzoek mechanische en chemische verwering, massabeweging, erosie, sediment en afzetting, V-dal en U-dal, gletsjer, fjord, delta en kust, jong en oud gebergte, grotten in kalksteen en sedimentgesteente. Met echte foto’s en een leerpad.",
+    plaatje: "img/van-berg-tot-zandkorrel.jpg",
+    bestand: "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Hoe Nederland ontstond",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif door 11.000 jaar Nederland. Zie hoe ijs, zee, veen en mensen het land maakten.",
+    zoektekst: "Schuif door 11.000 jaar Nederland met dertien landschapskaarten. Vergelijk luchtfoto en hoogtekaart van een stuwwal, terp, droogmakerij, veenpolder, duinen, stuifzand, rivierengebied en Zuid-Limburg. Hoog-Nederland en Laag-Nederland, ijstijd, löss, dekzand, zwerfsteen, kwelder, polder en bodemdaling.",
+    plaatje: "img/hoe-nederland-ontstond.jpg",
+    bestand: "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Voetafdruk en verborgen water",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Doe de voetafdruktest en zie hoe groot een land zou moeten zijn.", zoektekst: "Zie op de kaart hoe groot een land zou moeten zijn en doe de voetafdruktest in aardbollen. Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren. Ontdek welke landen goed leven binnen één aarde: duurzame ontwikkeling, HDI en de doelen van de VN (SDG).",
+    plaatje: "img/voetafdruk.jpg",
+    bestand: "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Energietransitie",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Houd het licht aan, ook als het donker en windstil is. En volg koolstof in de kringloop.", zoektekst: "Zorg elk uur voor genoeg stroom voor een huis, een stad of Nederland, met echt weer. Volg de koolstofkringloop met en zonder fossiele brandstof. Voor vwo: de wereldmarkt van gas en LNG, de stroomprijs, gasvoorraden en geopolitiek van 2019 tot 2026. Volg olie, gas, kolen, zon en wind in Nederland sinds 1960 met cijfers van het CBS. Vergelijk voordelen en nadelen van zes energiebronnen, ook kernenergie en biomassa, en maak een plan voor de stroom van Nederland. Volg koolstof bij biobrandstof uit koolzaad, suikerbiet, frituurvet en algen (eerste, tweede en derde generatie, biodiesel, bio-ethanol).",
+    plaatje: "img/energietransitie.jpg",
+    bestand: "aardrijkskunde/energietransitie/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Klimaattop",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zes landen, één tafel. Krijg jij ze op één lijn? En wie krijgt het laatste schip met gas?", zoektekst: "Onderhandelspel voor alleen of met de klas in groepen. Leid een klimaattop met de Europese Unie, de Verenigde Staten, China, India, olielanden en eilandstaten: verlaag de uitstoot, verdeel hulpgeld en laat iedereen voor het akkoord stemmen. Of bied in Het laatste schip op LNG en zie waar het licht uitgaat als er te weinig gas is. Over klimaatverandering, CO2 per persoon, consensus, energie en ongelijkheid.",
+    plaatje: "img/klimaattop.jpg",
+    bestand: "aardrijkskunde/klimaattop/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Van grondstof tot product",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg een telefoon van mijn tot afval en ontdek wat hergebruik oplevert.", zoektekst: "Volg de productieketen van een telefoon op de wereldkaart. Ontdek welke landen koper, kobalt en lithium leveren, waar elektronisch afval blijft en wat een circulaire economie oplevert.",
+    plaatje: "img/grondstof-tot-product.jpg",
+    bestand: "aardrijkskunde/grondstof-tot-product/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waterbalans en watertekort",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Pomp grondwater op, vergelijk irrigatie en bouw een stuwdam. Hoe lang is er genoeg water?", zoektekst: "Pomp grondwater op en zie het zakken. Stel een waterbalans op, vergelijk geulen, sproeiers en druppelirrigatie en bouw een stuwdam. Ontdek het Aralmeer, verzilting en het verschil tussen fysiek en economisch watertekort.",
+    plaatje: "img/waterbalans.jpg",
+    bestand: "aardrijkskunde/waterbalans/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "De stad",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zie een echte stad groeien van 1900 tot nu en herken wijken op luchtfoto’s.", zoektekst: "Schuif door de tijd en zie Groningen groeien, gebouw voor gebouw. Herken op luchtfoto’s een oude binnenstad, wijken van rond 1900, flats, woonerven en nieuwbouw. Vergelijk verstedelijking in elf landen, met primate city en zelfbouwwijken, en knap een wijk op zonder gentrificatie.",
+    plaatje: "img/de-stad.jpg",
+    bestand: "aardrijkskunde/de-stad/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Waar zet je het neer?",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Zet windmolens, zonneparken en een kerncentrale op de kaart. Wie wordt er boos?", zoektekst: "Bouw op een kaart van Nederland in zeshoeken: windpark op zee, windmolens op land, zonnepark, zon op daken en kerncentrale. Houd bewoner, visser, boer, boswachter, fabriek en student tevreden en test je plan bij storm, zon en een donkere windstille dag. Over ruimtegebruik, energietransitie, belangen, inrichting en ruimtelijke ordening.",
+    plaatje: "img/waar-zet-je-het.jpg",
+    bestand: "aardrijkskunde/waar-zet-je-het/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "De dag van een appje",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Spel",
+    tekst: "Reis mee van je telefoon naar het datacentrum. Hoeveel stroom kost een vraag aan AI?", zoektekst: "Volg een appje, een vraag aan AI, een AI-plaatje, een filmpje of een AI-video van je telefoon via wifi, zendmast en kabel naar het datacentrum en de elektriciteitscentrale. Schat hoeveel er passen in de stroom van een waterkoker, telefoon of wasmachine en bereken hoeveel windmolens heel Nederland nodig heeft. Over energie, internet, datacentra, AI en duurzaamheid.",
+    plaatje: "img/dag-van-een-appje.jpg",
+    bestand: "aardrijkskunde/dag-van-een-appje/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Rivier, kust, gletsjer en bodem",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Onderzoek rivieren, kust, gletsjers, bodem, bevolking, weer, klimaat en grondstoffen.",
-    zoektekst: "Verken demografische transitie, migratie en verstedelijking, weersystemen, klimaatverandering, rivieren, kustvorming, gletsjers en ijstijden, bodem en landbouw en grondstoffen en wereldhandel. Verander de omstandigheden en vergelijk de uitkomsten.",
+    tekst: "Laat een rivier buigen, een gletsjer krimpen en zand langs de kust schuiven.",
+    zoektekst: "Aardrijkskunde onderzoeken. Onderzoek de rivier met bovenloop, meanders, uiterwaarden en delta, de kust met strandhoofd, duinen en zandsuppletie, gletsjers met morene en U-dal, en bodem en landbouw op zand, leem en klei. Over erosie, sedimentatie, verwering en ijstijden.",
     plaatje: "img/aardrijkskunde-verdieping.jpg",
     bestand: "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Weer en klimaatverandering",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Stuur een front over het land en verander de hoeveelheid CO₂.",
+    zoektekst: "Koufront, warmtefront, hogedrukgebied, wolken, wind en luchtdruk. Klimaatverandering met CO₂, broeikaseffect, energie van de zon, zeespiegel en landijs.",
+    plaatje: "img/verdieping-weer.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=weer"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Bevolking en verhuizen",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom groeit een land eerst snel en later niet meer? En wie trekt naar de stad?",
+    zoektekst: "Demografische transitie met geboortecijfer, sterftecijfer, leeftijdspiramide en vergrijzing. Migratie en verstedelijking met pushfactor, pullfactor, stadsrand, suburbanisatie en pendelen.",
+    plaatje: "img/verdieping-bevolking.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=bevolking"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "duurzaamheid",
+    titel: "Grondstoffen en wereldhandel",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg kobalt, koper of lithium van de mijn naar je telefoon.",
+    zoektekst: "Winning, raffinage en gebruik van kobalt, lithium en koper. Onderzoek een tekort, afhankelijkheid van één land, recycling, omvaren om Afrika en het Suezkanaal.",
+    plaatje: "img/verdieping-handel.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html?thema=handel"
   },
   /* ================= Biologie ================= */
   {
@@ -2867,9 +3040,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Gaswisseling en hemoglobine (vwo)", soort: "Lab",
-    schooltype: "vwo", bouw: "bovenbouw",
-    tekst: "Onderzoek ventilatie, diffusie in de longblaasjes en hoe hemoglobine zuurstof bindt.",
-    zoektekst: "Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van ademteug tot spiercel: kijk in een longblaasje en zie hoe hemoglobine O₂ loslaat.",
+    zoektekst: "Ademhaling, longen, longblaasje, ventilatie, middenrif, tussenribspieren, longvlies, borstvlies, klaplong, respirogram, spirometer, ademvolume, vitale capaciteit, restvolume, dode ruimte, snorkel, wet van Fick, diffusie, partiële druk, astma, COPD, bronchitis, longemfyseem, kieuwen, tegenstroom, hemoglobine, myoglobine, verzadigingskromme, Bohr-effect, koolzuuranhydrase, HCO₃⁻, chemoreceptor, ademcentrum, hyperventileren.",
     plaatje: "img/ademhaling-vwo.jpg",
     bestand: "biologie/ademhaling/ademhaling-vwo.html"
   },
@@ -2881,6 +3054,146 @@ window.ONDERDELEN = [
     zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.",
     plaatje: "img/temperatuurregeling.jpg",
     bestand: "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Zenuwcellen en impulsen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Prikkel een axon en zie de ionpoorten werken. Wanneer ontstaat er een impuls?", zoektekst: "Neuron, dendriet, axon, myeline, insnoering van Ranvier, rustpotentiaal, actiepotentiaal, depolarisatie, repolarisatie, hyperpolarisatie, prikkeldrempel, alles-of-niets, refractaire periode, sprongsgewijze geleiding, synaps, neurotransmitter, acetylcholine, dopamine, EPSP, IPSP, summatie, MS, botox en curare.",
+    plaatje: "img/zenuwcellen.jpg",
+    bestand: "biologie/zenuwcellen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger.",
+    plaatje: "img/hormonen.jpg",
+    bestand: "biologie/hormonen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Nieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg voorurine door de nier. Waarom plas je soms veel en soms weinig?", zoektekst: "Nier, nefron, niereenheid, glomerulus, kapsel van Bowman, ultrafiltratie, voorurine, terugresorptie, symport, antiport, secundair actief transport, lis van Henle, tegenstroom, ADH, aldosteron, renine, angiotensine, urine, ureum, dialyse, plaspil, nierstenen, osmotische waarde, eend op het ijs.",
+    plaatje: "img/nieren.jpg",
+    bestand: "biologie/nieren/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "afweer",
+    titel: "Afweer", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer.",
+    plaatje: "img/afweer.jpg",
+    bestand: "biologie/afweer/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Hart en bloeddruk", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Speel een hartslag langzaam af en meet de bloeddruk. Wat vertelt een ecg over je hart?", zoektekst: "Hart, hartcyclus, systole, diastole, boezem, kamer, hartkleppen, halvemaanvormige kleppen, aortaklep, harttonen, bloeddruk, bovendruk, onderdruk, manchet, kPa, mmHg, sinusknoop, AV-knoop, bundel van His, purkinjevezels, ecg, hartfilmpje, P-top, QRS, fibrilleren, aed, pacemaker, hartinfarct, kransslagader, hartminuutvolume, slagvolume, inspanning, foramen ovale, ductus Botalli, foetus, placenta, giraffe.",
+    plaatje: "img/hart-en-bloeddruk.jpg",
+    bestand: "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ecologie",
+    titel: "Kringlopen en omslagpunten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg koolstof en stikstof van dichtbij. Wanneer slaat een helder meer om naar troebel?", zoektekst: "Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, overbevissing, biologische bestrijding.",
+    plaatje: "img/kringlopen.jpg",
+    bestand: "biologie/kringlopen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "spijsvertering",
+    titel: "Vertering, opname en lever", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zie enzymen knippen, vet emulgeren en darmcellen voedingsstoffen opnemen.", zoektekst: "Vertering, voedingsstoffen, ADI, E-nummer, peristaltiek, slikreflex, maagsap, pepsine, amylase, trypsine, lipase, nuclease, gal, galzouten, emulgeren, micel, alvleesklier, twaalfvingerige darm, darmvlokken, microvilli, tight junction, symport, chylomicron, lymfevat, leverlobje, poortader, sinusoïde, glycogeen, transaminering, ureum, LDL, HDL, cholesterol, lactose-intolerantie, coeliakie.",
+    plaatje: "img/vertering.jpg",
+    bestand: "biologie/vertering/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "afweer",
+    titel: "Bloedgroepen en transplantatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Test een bloedgroep, geef een transfusie en ontdek waarom een orgaan wordt afgestoten.", zoektekst: "Bloedgroep, AB0, A, B, AB, 0, resus, resusfactor, antigeen, antistof, anti-D, agglutinatie, klonteren, hemolyse, transfusie, bloeddonor, Sanquin, kruisproef, codominant, multipele allelen, resuskindje, resusziekte, placenta, HLA, MHC, transplantatie, afstoting, stamcellen, beenmerg, donor, orgaandonatie.",
+    plaatje: "img/bloedgroepen.jpg",
+    bestand: "biologie/bloedgroepen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Haarvaten, lymfe en stolling", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat een wond stollen, volg vocht door een haarvatwand en ontdek hoe lymfe terugkomt.", zoektekst: "Haarvat, slagader, ader, bloedvat, dekweefsel, endotheel, basale membraan, stroomsnelheid, bloedstolling, bloedplaatje, trombine, protrombine, fibrine, fibrinogeen, cascade, hemofilie, vitamine K, plasmine, weefselvloeistof, filtratiedruk, colloïd-osmotische druk, plasma-eiwit, lymfe, lymfevat, lymfeknoop, borstbuis, oedeem, elefantiasis, atherosclerose, plaque, trombose, infarct, stent.",
+    plaatje: "img/haarvaten.jpg",
+    bestand: "biologie/haarvaten/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Zenuwstelsel en reflexen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd.",
+    plaatje: "img/zenuwstelsel.jpg",
+    bestand: "biologie/zenuwstelsel/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "regeling",
+    titel: "Zintuigen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast.",
+    plaatje: "img/zintuigen.jpg",
+    bestand: "biologie/zintuigen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "DNA kopiëren en lezen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Rits DNA open, kopieer het en lees het. Wat gaat er mis als één enzym ontbreekt?", zoektekst: "DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP, NGS, next generation sequencing, adapter, cluster, eDNA, SNP.",
+    plaatje: "img/dna-kopieren.jpg",
+    bestand: "biologie/dna-kopieren/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Van DNA naar eiwit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Schrijf een gen over en volg het ribosoom. Wat doet één andere base met het eiwit?", zoektekst: "transcriptie, translatie, RNA, mRNA, pre-mRNA, tRNA, rRNA, RNA-polymerase, promotor, TATA-box, matrijsstreng, coderende streng, uracil, cap, poly-A-staart, splicing, alternatieve splicing, exon, intron, ribosoom, codon, anticodon, genetische code, startcodon, stopcodon, aminozuur, peptidebinding, eiwitsynthese, mutatie, puntmutatie, substitutie, deletie, insertie, leesraam, chromosoommutatie, inversie, duplicatie, translocatie, genoommutatie, polyploïdie, mutageen, proto-oncogen, tumorsuppressorgen, kanker, DNA-herstel, sikkelcelziekte, dystrofine, ziekte van Duchenne, Becker, exon-skipping, RNA-pleister.",
+    plaatje: "img/dna-naar-eiwit.jpg",
+    bestand: "biologie/dna-naar-eiwit/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Genen aan en uit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet een operon aan, rol DNA los en blokkeer mRNA. Waarom is een huidcel geen zenuwcel?", zoektekst: "genexpressie, genregulatie, operon, lac-operon, trp-operon, lactose, tryptofaan, operator, promotor, repressor, regulatorgen, structuurgen, transcriptiefactor, enhancer, silencer, activator, TATA-box, epigenetica, epigenoom, acetylering, methylering, histon, chromatine, heterochromatine, euchromatine, lichaampje van Barr, X-inactivatie, lapjeskat, demethylering, reset, bevruchting, genomische inprenting, imprinting, allel, differentiatie, stamcel, RNA-interferentie, miRNA, siRNA, dicer, RISC, cDNA, reverse transcriptase, microarray, knock-out.",
+    plaatje: "img/genen-aan-uit.jpg",
+    bestand: "biologie/genen-aan-uit/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "DNA veranderen en veredelen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Knip en plak DNA, richt Cas9 op een gen en vergelijk kruisen met klonen.", zoektekst: "genetische modificatie, gmo, biotechnologie, restrictie-enzym, EcoRI, BamHI, HindIII, palindroom, plakuiteinde, sticky ends, ligase, plasmide, recombinant DNA, vector, transformatie, markergen, DNA-marker, antibioticumresistentie, kloneren, kloon, insuline, Agrobacterium, transgeen, cisgeen, weefselkweek, callus, bacteriofaag, faag, lytische cyclus, lysogene cyclus, CRISPR, Cas9, gids-RNA, PAM, spacer, repeat, knock-out, gentherapie, veredelen, kruisen, terugkruisen, stekken, enten, oculeren, geslachtelijke voortplanting, ongeslachtelijke voortplanting, genetische variatie, schimmel, spore, grauwe schimmel, polyploïdie.",
+    plaatje: "img/dna-veranderen.jpg",
+    bestand: "biologie/dna-veranderen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Dissimilatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg glucose tot het ATP is. Wat loopt er vast als je de zuurstof weghaalt?", zoektekst: "ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.",
+    plaatje: "img/dissimilatie.jpg",
+    bestand: "biologie/dissimilatie/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Eiwitten in de cel", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vouw een keten, stuur een eiwit door de cel en ruim het op. Wat gaat er mis bij warmte?", zoektekst: "eiwit, eiwitstructuur, primaire structuur, secundaire structuur, tertiaire structuur, quaternaire structuur, alfahelix, bètaplaat, zwavelbrug, waterstofbrug, ionbinding, vanderwaalskracht, vouwen, denatureren, denaturatie, chaperonne, prion, alzheimer, adreslabel, signaalpeptide, SHM, ER, endoplasmatisch reticulum, golgisysteem, transportblaasje, exocytose, endocytose, motoreiwit, microtubulus, celskelet, receptor, ubiquitine, proteasoom, lysosoom, iso-elektrisch punt, 2D-gelelektroforese, massaspectrometer.",
+    plaatje: "img/eiwitten-in-de-cel.jpg",
+    bestand: "biologie/eiwitten-in-de-cel/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "beweging",
+    titel: "Spieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, elastine, kraakbeen, bot, botcel, vetweefsel, tussencelstof, spiertonus, gap junction, lijkstijfheid, Duchenne.",
+    plaatje: "img/spieren.jpg",
+    bestand: "biologie/spieren/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Fotosynthese van dichtbij", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase, voortgezette assimilatie, nitraat, ammonium, macronutriënt, micronutriënt, mineralen, magnesium, ijzer, molybdeen, anthocyaan, caroteen, chromoplast, bloemkleur.",
+    plaatje: "img/fotosynthese-vwo.jpg",
+    bestand: "biologie/fotosynthese-vwo/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Transport in planten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg water van wortel tot blad. Wat gebeurt er als je een ring bast weghaalt?", zoektekst: "plant, wortel, wortelhaar, water opnemen, voedingszouten, osmose, waterpotentiaal, apoplast, symplast, endodermis, bandje van Caspari, centrale cilinder, worteldruk, guttatie, houtvat, xyleem, bastvat, floëem, zeefvat, zeefplaat, begeleidende cel, cohesie, adhesie, verdamping, transpiratie, verdampingsstroom, huidmondje, stoma, sluitcel, turgor, kalium, blad, cuticula, epidermis, palissadeparenchym, sponsparenchym, nerf, vaatbundel, sacharose, source, sink, drukstroom, ringen, CAM-plant.",
+    plaatje: "img/transport-in-planten.jpg",
+    bestand: "biologie/transport-in-planten/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
@@ -3160,6 +3473,14 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "grammatica",
+    titel: "Grammatica bovenbouw: alles", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zeventien onderdelen van de Franse grammatica voor de bovenbouw in één lab.", zoektekst: "Franse grammatica voor havo en vwo bovenbouw in één lab: imparfait, futur simple, conditionnel, onregelmatige werkwoorden, voornaamwoorden, vergelijken en zinsbouw.",
+    plaatje: "img/frans-bovenbouw.jpg",
+    bestand: "frans/grammatica/bovenbouw.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "grammatica",
     titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Franse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
     plaatje: "img/frans-overzicht-grammatica.jpg",
@@ -3240,10 +3561,73 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
+    titel: "Imparfait", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Avant, je jouais au foot: zeg hoe het vroeger was. Oefen de stam en de uitgangen.",
+    plaatje: "img/frans-imparfait.jpg",
+    bestand: "frans/grammatica/imparfait.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Passé composé of imparfait", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wat gebeurde er, of hoe was het? Kies de goede verleden tijd in een Franse zin.",
+    plaatje: "img/frans-passe-compose-imparfait.jpg",
+    bestand: "frans/grammatica/passe-compose-imparfait.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
     titel: "Wederkerende werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je me lave, tu t’appelles: kies me, te, se, nous of vous.",
     plaatje: "img/frans-wederkerend.jpg",
     bestand: "frans/grammatica/wederkerend.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Werkwoorden op -ir en -re", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je finis, nous vendons: oefen de twee kleinere groepen regelmatige werkwoorden.",
+    plaatje: "img/frans-werkwoorden-ir-re.jpg",
+    bestand: "frans/grammatica/werkwoorden-ir-re.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Onregelmatig 1", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Pouvoir, vouloir, devoir, savoir, prendre en venir: zes werkwoorden die je steeds nodig hebt.",
+    plaatje: "img/frans-onregelmatig-1.jpg",
+    bestand: "frans/grammatica/onregelmatig-1.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Onregelmatig 2", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Mettre, dire, ouvrir, connaître, croire en meer: acht onregelmatige werkwoorden.",
+    plaatje: "img/frans-onregelmatig-2.jpg",
+    bestand: "frans/grammatica/onregelmatig-2.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Impératif", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Écoute! Lève-toi! Geef een opdracht, een raad of een voorstel in het Frans.",
+    plaatje: "img/frans-imperatif.jpg",
+    bestand: "frans/grammatica/imperatif.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Futur simple", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Demain, je travaillerai: zeg wat er zal gebeuren.",
+    plaatje: "img/frans-futur-simple.jpg",
+    bestand: "frans/grammatica/futur-simple.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Conditionnel", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je voudrais, si j’étais riche: zeg wat je zou willen of doen.",
+    plaatje: "img/frans-conditionnel.jpg",
+    bestand: "frans/grammatica/conditionnel.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Wederkerend: verleden tijd", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Elle s’est levée, je vais me coucher: wederkerend in de verleden tijd en meer.",
+    plaatje: "img/frans-wederkerend-verleden.jpg",
+    bestand: "frans/grammatica/wederkerend-verleden.html"
   },
 
   {
@@ -3285,6 +3669,41 @@ window.ONDERDELEN = [
     plaatje: "img/frans-a-de-lidwoord.jpg",
     bestand: "frans/grammatica/a-de-lidwoord.html"
   },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Vergelijken", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Plus grand que, autant de, meilleur of mieux? Vergelijk mensen en dingen.",
+    plaatje: "img/frans-vergelijken.jpg",
+    bestand: "frans/grammatica/vergelijken.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Bijwoord", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lent of lentement? Bon of bien? Zeg hoe iets gebeurt.",
+    plaatje: "img/frans-bijwoord.jpg",
+    bestand: "frans/grammatica/bijwoord.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Le, la, les, lui, leur", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Je le vois, je lui parle: vervang een persoon of ding door een kort woord.",
+    plaatje: "img/frans-voorwerp.jpg",
+    bestand: "frans/grammatica/voorwerp.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Het woordje y", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Tu vas à Paris? Oui, j’y vais. Wat vervangt y, en waar staat het?",
+    plaatje: "img/frans-y.jpg",
+    bestand: "frans/grammatica/y.html"
+  },
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Voorzetsels bij landen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "À Paris, en France, au Maroc of aux Pays-Bas? Kies het goede voorzetsel.",
+    plaatje: "img/frans-voorzetsels-landen.jpg",
+    bestand: "frans/grammatica/voorzetsels-landen.html"
+  },
 
   {
     vak: "frans", onderwerp: "zinsbouw",
@@ -3292,6 +3711,27 @@ window.ONDERDELEN = [
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Qui of que", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Le garçon qui joue, le film que je vois: plak twee zinnen aan elkaar.",
+    plaatje: "img/frans-qui-que.jpg",
+    bestand: "frans/grammatica/qui-que.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Wat vertalen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Qu’est-ce que, qu’est-ce qui, que, quoi of quel? Vijf keer wat in het Frans.",
+    plaatje: "img/frans-wat-vertalen.jpg",
+    bestand: "frans/grammatica/wat-vertalen.html"
+  },
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet de woorden van een Franse zin in de goede volgorde.",
+    plaatje: "img/frans-woordvolgorde.jpg",
+    bestand: "frans/grammatica/woordvolgorde.html"
   },
 
   {

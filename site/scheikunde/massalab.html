@@ -335,6 +335,10 @@ function geomOf(f){
     const R=rng(hash(f)); const P=atoms.map(el=>({el,p:[R()*2-1,R()*2-1,R()*2-1]}));
     relax(P,[],{iter:500,center:1.2,minD:(i,j)=>(RAD[atoms[i]]+RAD[atoms[j]])*AF*1.02});
     pos=P.map(q=>q.p);
+    const el=Object.keys(m), a=el.find(e=>m[e]===2), b=el.find(e=>m[e]===3);
+    if(el.length===2&&a&&b){ // A₂B₃ (zoals Fe₂O₃): drie B op een rij, twee A in de kuilen. Zo zie je alle vijf atomen.
+      const st=2*Math.max(RAD[a],RAD[b])*AF*1.02, h=Math.sqrt(Math.max(.01,((RAD[a]+RAD[b])*AF*1.02)**2-st*st/4)); let ia=0,ib=0;
+      pos=atoms.map(e=>e===a?[(ia++-.5)*st,h,0]:[(ib++-1)*st,0,0]); }
   } else { const u=layoutSmiles(s.smiles,f); atoms=u.atoms; bonds=u.bonds; pos=u.pos; }
   pos=orient(pos);
   const A=atoms.map((el,i)=>({el,p:pos[i],r:RAD[el]*AF}));

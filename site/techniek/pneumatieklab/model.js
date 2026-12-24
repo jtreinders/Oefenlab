@@ -9,11 +9,12 @@ export function compressor(p, phase) {
   const exponent = 1.3;
   const f = phase % 1;
   if (p.type === 'Schroefcompressor') {
-    const compression = Math.max(0, Math.min(1,(f-0.19)/0.58));
-    const pressure = p.n ? atmospheric * ratio ** compression : atmospheric;
+    // Eerste helft: de groef vult zich. Tweede helft: hij loopt vast tegen de perszijde en wordt evenredig korter.
+    const volume = swept * (f < 0.5 ? f / 0.5 : (1 - f) / 0.5);
+    const pressure = p.n && f > 0.5 ? Math.min(p.pressure + atmospheric, atmospheric * (swept / volume) ** exponent) : atmospheric;
     const temperature = (p.temp+273.15) * (pressure/atmospheric) ** ((exponent-1)/exponent) - 273.15;
-    return {volume:swept / ratio ** (compression/exponent),pressure,temperature,
-      intake:p.n*swept,state:!p.n?'Stilstand':f<0.19?'Aanzuigen':f<0.77?'Comprimeren':'Afvoeren'};
+    return {volume,pressure,temperature,
+      intake:p.n*swept,state:!p.n?'Stilstand':f<0.5?'Aanzuigen':pressure<p.pressure+atmospheric?'Comprimeren':'Afvoeren'};
   }
   const volume = clearance + swept * zuigerweg(360*f) / 86;
   const compression = atmospheric * ((swept + clearance) / volume) ** exponent;
@@ -73,11 +74,12 @@ export function valve(p) {
 export const objects = {'Glasplaat': [2, 0.04], 'Karton': [0.8, 0.7], 'Staalplaat': [6, 0.08], 'Ruwe steen': [3, 1.9]};
 export function vacuum(p) {
   const [mass, surfaceLeak] = objects[p.object];
-  const delta = Math.min(82, 16 * p.supply) / (1 + surfaceLeak + p.leak);
+  // Bij loslaten is de voeding dicht en stroomt er weer buitenlucht in de nap.
+  const delta = p.action === 'Laat los' ? 0 : Math.min(82, 16 * p.supply) / (1 + surfaceLeak + p.leak);
   const area = opp(p.d) / 10000;
   const theory = delta * 1000 * area;
   const practical = theory * 0.5;
-  return {delta, absolute: atmospheric * 100 - delta, theory, practical, weight: mass * 9.81, held: practical >= mass * 9.81};
+  return {delta, absolute: atmospheric * 100 - delta, theory, practical, weight: mass * 9.81, porous: surfaceLeak > 0.5, held: practical >= mass * 9.81};
 }
 
 // Debiet is het kenmerkende vrije-luchtverbruik in de betreffende meetfase.

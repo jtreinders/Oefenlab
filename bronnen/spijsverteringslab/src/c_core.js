@@ -71,7 +71,8 @@ const ORG={
   'Ongeveer 6 meter lang en opgerold midden in je buik, binnen de lijst van de dikke darm.',
   'Enzymen maken de vertering af: zetmeel wordt <b>glucose</b>, eiwit wordt <b>aminozuren</b>, vet wordt <b>vetzuren en glycerol</b>.',
   'De binnenwand zit vol <b>darmvlokken</b>: kleine uitstulpingen die het oppervlak enorm groot maken.',
-  'In elke darmvlok lopen haarvaten. De kleine voedingsstoffen gaan door de wand het bloed in. Ook het meeste water wordt hier opgenomen.']},
+  'In elke darmvlok lopen haarvaten. De kleine voedingsstoffen gaan door de wand het bloed in. Ook het meeste water wordt hier opgenomen.',
+  'De meeste vetten nemen een omweg: ze gaan eerst een <b>lymfevat</b> in en komen later in het bloed.']},
  dikke:{n:'Dikke darm',t:['opn'],tijd:'12 tot 48 uur',kort:'Het laatste water gaat terug het bloed in.',s:[
   'Ongeveer 1,5 meter. Hij ligt als een lijst om de dunne darm: rechts omhoog, dwars, links omlaag.',
   'Aan het begin zit de blinde darm met het wormvormig aanhangsel.',

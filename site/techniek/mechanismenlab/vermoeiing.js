@@ -43,24 +43,36 @@ function sNkromme(p,s) {
   </g>`;
 }
 
+// Krachtenschaal zoals in Druk: een vast lijntje van 1, 2 of 5 × 10^n newton; de langste pijl past in de ruimte.
+function schaal(F,ruimte){
+  const ruw=F/2,m=10**Math.floor(Math.log10(ruw)),per=[1,2,5,10].map(k=>k*m).find(v=>v>=ruw*(1-1e-9)),lijn=ruimte/2;
+  return {L:F/per*lijn,lijntje:(x,y)=>`<g class="krachtenschaal"><path d="M${x} ${y-6}V${y+6}M${x} ${y}H${x+lijn}M${x+lijn} ${y-6}V${y+6}" fill="none" stroke="#22354a" stroke-width="3"/>${text(per.toLocaleString('nl-NL')+' N',x+lijn+8,y+5,'start')}</g>`};
+}
 function teken(p,s,t,v){
   if(v.overlay==='S–N-kromme')return sNkromme(p,s);
+  const F=schaal(p.kracht,72);
   const scheur=s.verbruik===null?0:begrens((s.verbruik-0.65)/0.35);
   const fase=s.hoek*180/Math.PI;
-  const rechts=scheur>=1?18:0;
+  const rechts=scheur>=1?18:0, stuk=!s.geldig&&s.logN<3;
+  // De doorbuiging is sterk vergroot getekend. Boven staat trek, onder druk; het materiaalpunt draait van de ene naar de andere kant.
+  const buig=Math.min(7,1.5+s.nominaal/45), half=18+(p.diameter-16)/2, h=s.hoek, punt=Math.sin(h), voor=Math.cos(h);
+  const kleur=punt<-.15?'#c2410c':punt>.15?'#1d5fa8':'#66788a', spanning=punt<-.15?'trek':punt>.15?'druk':'geen spanning';
   return `<rect x="76" y="106" width="116" height="160" fill="url(#snede)" stroke="#22354a" stroke-width="2"/>
     ${bolt(102,136,9)}${bolt(102,238,9)}
     ${shaft(155,182,154,58)}
     <path d="M296 153H${p.kerf==='Scherpe overgang'?315:307}L328 164V200L307 211H296Z" fill="url(#staal)" stroke="#22354a" stroke-width="2"/>
-    ${shaft(328+rechts,182,191-rechts,36+(p.diameter-16))}
-    <g transform="translate(${432+rechts} 182) scale(.43 1)"><g transform="rotate(${fase})">
+    <g transform="translate(${rechts} 0) rotate(${buig.toFixed(2)} 328 182)">${shaft(328,182,191,36+(p.diameter-16))}
+    <path d="M334 ${182-half+3}H470" stroke="#e0561f" stroke-width="5" opacity="${Math.min(1,.35+s.amplitude/500)}"/><path d="M334 ${182+half-3}H470" stroke="#1d5fa8" stroke-width="5" opacity="${Math.min(1,.35+s.amplitude/500)}"/>
+    <g transform="translate(432 182) scale(.43 1)"><g transform="rotate(${fase})">
       <circle r="30" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><path d="M0 -26V-13" stroke="#ad461e" stroke-width="6"/>${bolt(0,0,9)}</g></g>
-    <path d="M492 87V155" stroke="#af471e" stroke-width="4" marker-end="url(#pijl)"/>
-    <path d="M327 162v${35*scheur}l${7*scheur} ${4*scheur}" fill="none" stroke="#ad461e" stroke-width="4"/>
-    ${label('Inklemming',73,73,137,123)}${label('Overgang',318,113,321,159)}
-    ${label('Constante dwarslast',566,62,495,87,'end')}
+    ${voor>-.05?`<circle cx="340" cy="${(182+(half-4)*punt).toFixed(1)}" r="6" fill="${kleur}" stroke="#fff" stroke-width="2"/>${scheur>0?`<path d="M331 ${(182+(half-2)*punt-5).toFixed(1)}l${(5*scheur).toFixed(1)} ${(4+7*scheur).toFixed(1)}l-3 ${(5+9*scheur).toFixed(1)}" fill="none" stroke="#7a1d0c" stroke-width="3"/>`:''}`:''}</g>
+    ${text('trek (uitgerekt)',352,150-half+18,'start')}${text('druk (ingedrukt)',352,232+half/2,'start')}
+    ${voor>-.05?text('punt: '+spanning,250,258):text('punt: achterkant',250,258)}
+    <path d="M492 ${155-F.L}V155" stroke="#af471e" stroke-width="${Math.min(4,F.L/8)}" marker-end="url(#pijl)"/>${F.lijntje(40,38)}
+    ${label('Inklemming',73,73,137,123)}${label('Overgang',262,113,318,159)}
+    ${label('Constante dwarslast',566,62,495,155-F.L/2,'end')}
     ${label('Meedraaiende markering',561,274,430,208,'end')}
-    ${text(scheur>=1?'Modellevensduur bereikt':scheur>0?'Scheurgroei in de onderwijsdoorsnede':'Bij elke omwenteling wisselen trek en druk.',320,334)}`;
+    ${text(stuk?'Te zwaar belast: de as breekt al binnen duizend omwentelingen.':!s.geldig?'Zo licht belast dat de voorbeeldkromme geen levensduur geeft.':scheur>=1?'Modellevensduur bereikt':scheur>0?'Scheurgroei in de onderwijsdoorsnede':'Elke omwenteling wisselen trek en druk. Doorbuiging vergroot getekend.',320,334)}`;
 }
 
 export const vermoeiingModule=les({

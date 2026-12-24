@@ -48,6 +48,11 @@
           <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
         </div>
         <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="vbar machine-controls" id="snijdetails" aria-label="Snijcomponenten" hidden>
+          <button type="button" class="chipbtn" value="Hogedrukpomp" aria-pressed="false">Hogedrukpomp</button>
+          <button type="button" class="chipbtn" value="Snijmondstuk" aria-pressed="false">Snijmondstuk</button>
+          <button type="button" class="chipbtn" value="Snijzone vergroot" aria-pressed="false">Vergroot de snijzone</button>
+        </div>
         <div class="legend machine-legend"><span>Pijlen tonen de richting van materiaal of beweging.</span></div>
         <div class="machine-measure">
           <h3>Meetwaarden</h3>
@@ -60,6 +65,7 @@
       <p>Dit lab gebruikt onderwijsmodellen. Gebruik de uitkomsten uitsluitend om principes te onderzoeken. Gebruik op een werkplaats praktijkinstructie, fabrikantgegevens en veiligheidsprocedures.</p>
       <p>Laser en waterstraal gebruiken genormaliseerde bronsterkte en een fictieve afnamecurve. De curve toont hoe bron, voeding en plaatdikte samenhangen. Procesprincipes: <cite>ASM Handbook, Volume 16: Machining</cite>, hoofdstukken over laserbewerking en abrasief waterstraalsnijden.</p>
       <p>De verbindingenproef gebruikt een losse afschuiflast, een vaste diameter van 6 mm en een overlapbreedte van 20 mm. De boutproef schat de voorspanning uit aandraaimoment. De klinkkop, lijmharding en soldeerbevochtiging zijn relatieve onderwijsmodellen. Bron voor de verbindingsprincipes: <cite>Shigley’s Mechanical Engineering Design</cite> en <cite>ASM Handbook, Volume 6: Welding, Brazing, and Soldering</cite>.</p>
+      <p>Warmtebehandeling toont voorbeeldcurves voor een staalsoort rond 0,4% koolstof. De microstructuur is schematisch. Het kwalitatieve TTT-schema geeft het principe van isotherme omzetting. Voor specifieke legeringsgegevens is een gemeten omzettingsdiagram nodig. Bron: <a href="https://www.phase-trans.msm.cam.ac.uk/2000/practicals/AP3/AP3.html">University of Cambridge, Transformations in Steels</a>.</p>
       <p>Oefenen maakt de vragen uit hetzelfde model als Vrij proberen, met willekeurige startwaarden: wijs aan in de tekening, voorspel en test, stel in en reken in stappen. Alleen de meetwaarde die het antwoord geeft, is afgedekt. Een ronde heeft 6 vragen (5 foutloos = beheerst); <i>Alles door elkaar</i> heeft 10 vragen (8 foutloos). De hulp past zich aan, een fout antwoord krijgt een tweede kans en de voortgang blijft alleen in deze browser.</p>
     </details>
   </main>
@@ -77,6 +83,7 @@
     import {start} from '../machines/app.js';
     import {modules} from './modules.js';
     start(modules);
+    await import('./snijbediening.js');
   </script>
   <script src="../../terug.js" defer></script>
 </body>

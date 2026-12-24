@@ -30,13 +30,13 @@ const ROLNAAM = { standpunt: 'standpunt', argument: 'argument', toelichting: 'to
 const ROLVRAAG = {
   standpunt: 'Klik het <b>standpunt</b> aan: de zin die zegt wat de schrijver vindt of wil.',
   argument: 'Klik een <b>argument</b> aan: een zin die uitlegt <i>waarom</i> de schrijver dat vindt.',
-  feit: 'Klik het <b>feit</b> aan: een zin die je kunt controleren.',
+  feit: 'Klik het <b>feit</b> aan: een controleerbare zin die in deze tekst als feit wordt gegeven.',
   mening: 'Klik de <b>mening die geen argument is</b> aan: de schrijver vindt iets, maar het helpt het standpunt niet.'
 };
 const ROLHINT = {
   standpunt: 'Het standpunt staat vaak aan het begin of aan het eind. Er staan vaak woorden in als <i>moet</i>, <i>moeten</i> of <i>daarom vind ik</i>.',
   argument: 'Een argument geeft een reden. Je kunt er vaak <i>want</i> of <i>omdat</i> voor zetten. Woorden als <i>ten eerste</i> en <i>bovendien</i> helpen ook. Een zin met <i>dus</i> na een feit kan ook een argument zijn: uit het feit volgt een reden voor het standpunt.',
-  feit: 'Een feit kun je nagaan: een tijd, een getal, een plaats of een regel. Er staat geen mening in. Ook een zin die niet klopt, is een feit als je hem kunt controleren.',
+  feit: 'Zoek een controleerbare bewering, bijvoorbeeld over een tijd, een getal, een plaats of een regel. Een bewering die klopt, is een feit. In dit oefenbetoog is de beschreven situatie het uitgangspunt.',
   mening: 'Zoek een zin waarin de schrijver iets vindt (mooi, lelijk, ouderwets), maar die niets met het standpunt te maken heeft.'
 };
 
@@ -174,11 +174,17 @@ function vragenRegister(p) {
   ];
 }
 function vraagZin(r) {
+  // De interne sleutel 'feit' blijft staan voor alle controleerbare beweringen in de Tekstenbank.
   const onwaar = r.antwoord === 'feit' && r.waar === false;
-  return { ask: 'Feit of mening', vraag: 'Is dit een <b>feit</b> of een <b>mening</b>?', opties: ['feit', 'mening'], goed: r.antwoord,
-    hint: 'Een feit kun je controleren: meten, tellen, opzoeken. Ook als de zin niet klopt, is het een feit. Een mening is wat iemand ergens van vindt. Daar kun je het mee oneens zijn.',
-    uitleg: `${r.antwoord === 'feit' ? 'Een feit.' : `Een mening. Let op het woord <b>${esc(r.signaalwoord)}</b>.`} ${esc(r.uitleg)}${onwaar ? ' Deze bewering klopt niet, maar je kunt hem wel controleren. Daarom is het toch een feit.' : ''}`,
-    beeld: klaar => tekenZin(r, { toon: klaar, caption: ['Feit of mening', 'Kun je het controleren, of vindt iemand iets?'] }) };
+  const uitleg = r.antwoord === 'mening'
+    ? `Een mening. Let op het woord <b>${esc(r.signaalwoord)}</b>.`
+    : onwaar ? 'Een onjuiste feitelijke bewering.'
+    : r.controlebron ? 'Een juiste feitelijke bewering: een feit.'
+    : 'Een feitelijke bewering. Je kunt in de beschreven situatie nagaan of de zin klopt.';
+  return { ask: 'Feitelijke bewering of mening', vraag: 'Is dit een <b>feitelijke bewering</b> of een <b>mening</b>?', opties: ['feit', 'mening'], optieLabels: { feit: 'Feitelijke bewering', mening: 'Mening' }, goed: r.antwoord,
+    hint: 'Een feitelijke bewering kun je controleren: meten, tellen, opzoeken. Ze kan waar of onwaar zijn. Als de bewering klopt, is het een feit. Een mening is wat iemand ergens van vindt.',
+    uitleg: `${uitleg} ${esc(r.uitleg)}${onwaar ? ' Deze bewering is wel controleerbaar, maar klopt niet. Het is dus geen feit en ook geen mening.' : ''}`,
+    beeld: klaar => tekenZin(r, { toon: klaar, caption: ['Feitelijke bewering of mening', 'Kun je het controleren, of vindt iemand iets?'] }) };
 }
 function vraagBetoog(r, rol) {
   // Een toelichting legt een argument verder uit; bij 'klik een argument' telt die ook goed (#1523).
@@ -199,7 +205,7 @@ const STAPPEN = [
     } },
   { id: 'register', naam: 'Formeel of informeel', kort: 'Vergelijk twee berichten en klik aan waaraan je het register ziet.', ex: 'aanhef · u of je · afsluiting · woordkeuze', ronde: 8, gehaald: 6,
     maak: () => schud(PAREN).slice(0, 4).flatMap(vragenRegister) },
-  { id: 'feit', naam: 'Feit, mening en argument', kort: 'Feit of mening? En wat is in een betoog het standpunt, een argument en het feit?', ex: 'feit · mening · standpunt · argument', ronde: 10, gehaald: 8,
+  { id: 'feit', naam: 'Feit, mening en argument', kort: 'Feitelijke bewering of mening? En wat is in een betoog het standpunt, een argument en het feit?', ex: 'feitelijke bewering · feit · mening · argument', ronde: 10, gehaald: 8,
     maak: () => {
       const metMening = BETOGEN.filter(x => Object.values(x.rol).includes('mening'));
       const b = kies(metMening.length && Math.random() < .7 ? metMening : BETOGEN);
@@ -246,7 +252,7 @@ function renderVraag(r) {
   const keuzeTekst = v.klik === 'woord' ? (q.gekozen ? `<b>${esc(q.gekozen.w)}</b>` : '–') : v.klik === 'zin' ? (q.gekozen ? `<i>${esc(q.gekozen)}</i>` : '–') : '';
   const opts = v.opties ? `<div class="choices" role="group" aria-label="Kies een antwoord">${v.opties.map((o, i) => {
     const fout = q.fouteOpties.includes(o);
-    return `<button type="button" class="choice ${klaar && o === v.goed ? 'ok' : ''} ${fout ? 'no' : ''}" data-opt="${i}" ${klaar || fout ? 'disabled' : ''}>${esc(o)}</button>`;
+    return `<button type="button" class="choice ${klaar && o === v.goed ? 'ok' : ''} ${fout ? 'no' : ''}" data-opt="${i}" ${klaar || fout ? 'disabled' : ''}>${esc(v.optieLabels?.[o] ?? o)}</button>`;
   }).join('')}</div>` : `<p class="small">Jouw keuze: ${keuzeTekst}</p>`;
   const laatste = r.i === r.vragen.length - 1;
   const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>`
@@ -334,8 +340,8 @@ function dias() {
     ...(l ? [{ kop: 'Letterlijk taalgebruik', tekst: `Bij <b>letterlijk</b> taalgebruik betekenen de woorden precies wat er staat. Dezelfde woorden kunnen dus letterlijk én figuurlijk bedoeld zijn. Kijk naar de situatie: gebeurt het echt zo? ${esc(l.uitleg)}`, beeld: () => tekenFig(l, { caption: ['Letterlijk', 'Hier gebeurt het echt.'] }) }] : []),
     { kop: 'Spreekwoord of uitdrukking', tekst: `Een <b>spreekwoord</b> is een vaste, hele zin met een les of wijsheid, zoals <i>${esc(sw.lemma)}</i>. Een <b>uitdrukking</b> is een vaste woordgroep die je in je eigen zin verwerkt, zoals <i>${esc(ud.lemma.toLowerCase())}</i>. Beide zijn figuurlijk.`, beeld: () => tekenFig(ud, { betekenis: true, caption: ['Uitdrukking', 'Een vaste woordgroep in een zin.'] }) },
     { kop: 'Formeel en informeel', tekst: 'Je past je taal aan aan de lezer. <b>Formeel</b> schrijf je aan iemand die je niet goed kent, een volwassene of een instantie: een nette aanhef (<i>Geachte</i>, <i>Beste</i>), <i>u</i>, volledige zinnen en een nette afsluiting. <b>Informeel</b> schrijf je aan vrienden en familie: <i>Hoi</i>, <i>je</i>, korte zinnen en <i>Groetjes</i>.', beeld: () => tekenBrief(p, { toon: true, caption: ['Formeel en informeel', 'Tekst A is formeel, tekst B informeel.'] }) },
-    { kop: 'Feit of mening', tekst: `Een <b>feit</b> kun je controleren: meten, tellen of opzoeken. Ook een bewering die niet klopt, is een feit als je hem kunt controleren. Een <b>mening</b> is wat iemand ergens van vindt. Signaalwoorden zijn bijvoorbeeld <i>ik vind</i>, <i>mooi</i>, <i>saai</i>, <i>beste</i> en <i>moet</i>. Hier: <b>${esc(z1.signaalwoord)}</b>.`, beeld: () => tekenZin(z1, { toon: true, caption: ['Mening', 'Het signaalwoord is gemarkeerd.'] }) },
-    { kop: 'Een feit dat niet klopt', tekst: `${esc(z2.tekst)} ${esc(z2.uitleg)} Je kunt het controleren, dus het is een feit, ook als het niet waar is.`, beeld: () => tekenZin(z2, { caption: ['Feit', 'Controleerbaar, dus een feit.'] }) },
+    { kop: 'Feitelijke bewering of mening', tekst: `Een <b>feitelijke bewering</b> kun je controleren: meten, tellen of opzoeken. Ze kan waar of onwaar zijn. Klopt de bewering, dan is het een <b>feit</b>. Een <b>mening</b> is wat iemand ergens van vindt. Signaalwoorden zijn bijvoorbeeld <i>ik vind</i>, <i>mooi</i>, <i>saai</i>, <i>beste</i> en <i>moet</i>. Hier: <b>${esc(z1.signaalwoord)}</b>.`, beeld: () => tekenZin(z1, { toon: true, caption: ['Mening', 'Het signaalwoord is gemarkeerd.'] }) },
+    { kop: 'Een onjuiste feitelijke bewering', tekst: `${esc(z2.tekst)} ${esc(z2.uitleg)} Je kunt deze zin controleren, maar hij klopt niet. Het is geen feit en ook geen mening.`, beeld: () => tekenZin(z2, { caption: ['Onjuiste feitelijke bewering', 'Controleerbaar, maar niet waar.'] }) },
     { kop: 'Standpunt en argumenten', tekst: 'In een <b>betoog</b> wil de schrijver je overtuigen. Het <b>standpunt</b> is wat de schrijver vindt of wil. <b>Argumenten</b> zijn de redenen: je kunt er <i>want</i> voor zetten. Een <b>feit</b> kan een argument ondersteunen. Soms staat er ook een <b>mening die geen argument is</b>: de schrijver vindt iets, maar het helpt het standpunt niet.', beeld: () => tekenBetoog(b, { toon: alle, caption: ['Betoog', 'Alle rollen gemarkeerd.'] }) }
   ];
 }
@@ -346,7 +352,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><p>${d.tekst}</p></div>
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
-    <section class="card"><h2>Zo herken je het</h2><ul><li><b>Figuurlijk:</b> de woorden zijn een beeld. Vraag je af: gebeurt het echt zo?</li><li><b>Formeel:</b> <i>u</i>, nette aanhef en afsluiting. <b>Informeel:</b> <i>je</i>, <i>Hoi</i>, <i>Groetjes</i>.</li><li><b>Feit:</b> te controleren. <b>Mening:</b> iemand vindt iets.</li><li><b>Standpunt:</b> wat de schrijver wil. <b>Argument:</b> waarom.</li></ul>
+    <section class="card"><h2>Zo herken je het</h2><ul><li><b>Figuurlijk:</b> de woorden zijn een beeld. Vraag je af: gebeurt het echt zo?</li><li><b>Formeel:</b> <i>u</i>, nette aanhef en afsluiting. <b>Informeel:</b> <i>je</i>, <i>Hoi</i>, <i>Groetjes</i>.</li><li><b>Feitelijke bewering:</b> te controleren. <b>Feit:</b> de bewering klopt. <b>Mening:</b> iemand vindt iets.</li><li><b>Standpunt:</b> wat de schrijver wil. <b>Argument:</b> waarom.</li></ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };

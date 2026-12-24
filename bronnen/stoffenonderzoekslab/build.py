@@ -1,6 +1,6 @@
 """Bouw zonder externe pakketten. Publicatie heeft geen bouwstap nodig."""
 from pathlib import Path
-import re,json,shutil,sys
+import shutil,sys
 # Gearchiveerd (8-11-2026): dit lab is opgegaan in Stoffen (onderbouw). Bouwen zet de oude app
 # terug over de doorverwijspagina in site/. Daarom stopt het script, tenzij --forceer is meegegeven.
 if '--forceer' not in sys.argv:
@@ -17,9 +17,6 @@ for name in ['index.html','style.css','engine.mjs','data.mjs','app.mjs','view2d.
     if name.endswith('.mjs'):
         (TARGET/name.replace('.mjs','.js')).write_text(
             (HERE/name).read_text(encoding='utf-8').replace('.mjs\'', '.js\''), encoding='utf-8')
-source=(ROOT/'bronnen/stoffenlab/src/ghs.js').read_text(encoding='utf-8')
-ghs=json.loads(re.search(r'const GHS=(\{.*?\});',source,re.S).group(1))
-(TARGET/'ghs.mjs').write_text('export const GHS='+json.dumps({k:ghs[k] for k in ['ontvlambaar','giftig','schadelijk']},ensure_ascii=False)+';\n',encoding='utf-8')
-shutil.copyfile(TARGET/'ghs.mjs',TARGET/'ghs.js')
+# ghs.js en ghs.mjs (officiële GHS-pictogrammen) worden gemaakt door bronnen/pictogrammen/bouw.py.
 shutil.copyfile(HERE/'start.js',TARGET/'start.js')
 print('Gebouwd:',TARGET)

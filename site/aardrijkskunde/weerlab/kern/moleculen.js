@@ -6,8 +6,11 @@
 export const B = 520, H = 300;            // beeldmaat in eigen eenheden
 export const OPPERVLAK = 165;             // y van het wateroppervlak (bij een vloeibare onderlaag)
 const KOLOMMEN = 16, RIJEN = 5, DX = 32, DY = 24, ROOSTER_ONDER = H - 18;
-const N_VLOEIBAAR = 44;                   // moleculen in een vloeibare onderlaag
-const MAX_BOVEN = 22;                     // daarboven "waait" gas weg of stroomt smeltwater weg
+const ROOSTER = DX * DY;
+export const PER_MOLECUUL = 690;          // ruimte per molecuul in vloeibaar water: iets minder dan in ijs (ROOSTER = 768)
+const N_VLOEIBAAR = Math.round(B * (H - OPPERVLAK) / PER_MOLECUUL);
+const MAX_BOVEN = 22;                     // daarboven waait gas weg
+const AFSTAND = 23;                       // dichter dan dit komen moleculen in vloeibaar water niet bij elkaar
 
 // onder/boven: fase in de onderste en bovenste laag. richting: 'op' = van onder naar boven.
 // warmSneller: gaat de overgang sneller als het warmer is?
@@ -45,12 +48,31 @@ export function maakToestand(proces, { stand = 3, rng = Math.random } = {}) {
   } else {
     for (let i = 0; i < N_VLOEIBAAR; i++) { const m = molecuul(t, 'vloeibaar', 12 + rng() * (B - 24), OPPERVLAK + 10 + rng() * (H - OPPERVLAK - 20)); m.laag = 'onder'; snelheid(t, m, 20); t.M.push(m); }
   }
-  const nBoven = p.richting === 'neer' ? (p.boven === 'gas' ? 14 : 24) : (p.boven === 'gas' ? 3 : 0);
+  const nBoven = p.boven === 'vloeibaar' ? plaatsVoorWater(t) : p.richting === 'neer' ? 14 : 3;
   for (let i = 0; i < nBoven; i++) nieuwBoven(t, false);
+  for (let i = 0; i < 60; i++) {              // begin met water dat al gelijkmatig verdeeld is
+    duwUitElkaar(t);
+    for (const m of t.M) if (m.fase === 'vloeibaar') {
+      m.x = Math.min(B - 10, Math.max(10, m.x));
+      m.y = m.laag === 'boven' ? Math.min(frontBij(t, m.x) + 3, Math.max(10, m.y)) : Math.min(H - 9, Math.max(OPPERVLAK + 9, m.y));
+    }
+  }
   return t;
 }
 
 // y van de bovenkant van de onderlaag: het wateroppervlak, of de hoogste bezette rij van het ijs.
+// Bovenkant van het ijs op plek x. Naast een nog niet volle laag staat gewoon water (of lucht).
+export function frontBij(t, x) {
+  if (PROCESSEN[t.proces].onder !== 'vast') return OPPERVLAK;
+  let y = H + 8; for (const s of t.plekken) if (s.m && s.m.fase === 'vast' && Math.abs(s.x - x) < DX * .62 && s.y < y) y = s.y;
+  return y - 14;
+}
+// Zoveel vloeibare moleculen passen er boven het ijs.
+export function plaatsVoorWater(t) {
+  const vast = t.plekken.filter(s => s.m).length;
+  return Math.max(0, Math.round((B * H - vast * ROOSTER - B * 6) / PER_MOLECUUL));
+}
+const ruimteBoven = t => PROCESSEN[t.proces].boven === 'vloeibaar' ? plaatsVoorWater(t) : PROCESSEN[t.proces].richting === 'neer' ? 14 : MAX_BOVEN;
 export function front(t) {
   if (PROCESSEN[t.proces].onder !== 'vast') return OPPERVLAK;
   let y = H; for (const s of t.plekken) if (s.m && s.m.fase === 'vast' && s.y < y) y = s.y;
@@ -92,14 +114,16 @@ function overgang(t) {
     const kand = buitenkant(t); const s = kand[Math.floor(r() * kand.length)]; if (!s) return false;
     const m = s.m; s.m = null; s.vrij = true; m.plek = -1; m.fase = p.boven; m.laag = 'boven';
     snelheid(t, m, p.boven === 'gas' ? 70 * f : 20 * f); m.vy = -Math.abs(m.vy) - (p.boven === 'gas' ? 15 : 4);
-    const los = boven(t); if (los.length > MAX_BOVEN) weg(t, los.sort((a, b) => a.y - b.y)[0]);   // waait of stroomt weg
+    const los = boven(t); if (los.length > ruimteBoven(t)) weg(t, los.sort((a, b) => a.y - b.y)[0]);   // waait of stroomt weg
   } else {                                                              // bevriezen of rijpen
-    const kand = aangroei(t); if (!kand.length) return false;
+    const alle = aangroei(t); if (!alle.length) return false;
+    const laag = Math.min(...alle.map(s => s.rij)), kand = alle.filter(s => s.rij === laag);   // eerst de onderste laag vol
     const los = boven(t); if (!los.length) { nieuwBoven(t, true); return false; }
     let beste = null, bd = 1e9;
     for (const s of kand) for (const m of los) { const d = (s.x - m.x) ** 2 + (s.y - m.y) ** 2; if (d < bd) { bd = d; beste = [s, m]; } }
     const [s, m] = beste; s.vrij = false; s.m = m; m.doel = t.plekken.indexOf(s);
-    if (boven(t).length < (p.boven === 'gas' ? 14 : 24)) nieuwBoven(t, true);
+    if (boven(t).length < ruimteBoven(t)) nieuwBoven(t, true);
+    else if (boven(t).length > ruimteBoven(t)) weg(t, boven(t).sort((a, b) => a.y - b.y)[0]);   // ijs neemt meer ruimte in dan water
   }
   t.overgangen++; return true;
 }
@@ -107,6 +131,16 @@ function overgang(t) {
 function klaar(t) {
   const p = PROCESSEN[t.proces]; if (p.onder !== 'vast') return false;
   return p.richting === 'op' ? !t.plekken.some(s => s.m) : !t.plekken.some(s => s.vrij) && !t.M.some(m => m.doel >= 0);
+}
+
+// Vloeibaar water: moleculen raken elkaar bijna en schuiven langs elkaar. Overlappen ze, dan duwen ze elkaar weg.
+function duwUitElkaar(t) {
+  const M = t.M.filter(m => m.fase === 'vloeibaar' && m.doel < 0).sort((a, b) => a.x - b.x);
+  for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length && M[j].x - M[i].x < AFSTAND; j++) {
+    const a = M[i], b = M[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01;
+    if (d >= AFSTAND) continue;
+    const u = (AFSTAND - d) / d * .22; a.x -= dx * u; a.y -= dy * u; b.x += dx * u; b.y += dy * u;
+  }
 }
 
 export function stap(t, dt) {
@@ -120,7 +154,7 @@ export function stap(t, dt) {
     t.klok += tempo(t.proces, t.stand) * dt;
     while (t.klok >= 1) { t.klok -= 1; overgang(t); }
   }
-  const grens = front(t);
+  duwUitElkaar(t);
   for (const m of t.M) {
     m.a += m.va * dt * (m.fase === 'vast' ? 0 : f);
     if (m.doel >= 0) {                               // onderweg naar een plek in het ijs
@@ -131,12 +165,12 @@ export function stap(t, dt) {
     }
     if (m.fase === 'vast') { const s = t.plekken[m.plek], amp = 0.9 * f; m.x = s.x + Math.sin(t.tijd * 9 * f + m.trilfase) * amp; m.y = s.y + Math.cos(t.tijd * 7 * f + m.trilfase * 1.7) * amp; continue; }
     if (m.fase === 'vloeibaar') {                    // dicht bij elkaar, schuivend: steeds een nieuw duwtje
-      const doel = 20 * f; m.vx += (r() - 0.5) * 240 * dt; m.vy += (r() - 0.5) * 240 * dt + (m.laag === 'boven' ? 30 * dt : 0);
+      const doel = 20 * f; m.vx += (r() - 0.5) * 240 * dt; m.vy += (r() - 0.5) * 240 * dt;
       const v = Math.hypot(m.vx, m.vy) || 1; if (v > doel * 1.6) { m.vx *= doel * 1.6 / v; m.vy *= doel * 1.6 / v; }
     }
     m.x += m.vx * dt; m.y += m.vy * dt;
     if (m.x < 10) { m.x = 10; m.vx = Math.abs(m.vx); } else if (m.x > B - 10) { m.x = B - 10; m.vx = -Math.abs(m.vx); }
-    const min = m.laag === 'boven' ? 10 : OPPERVLAK + 9, max = m.laag === 'boven' ? grens - 9 : H - 9;
+    const min = m.laag === 'boven' ? 10 : OPPERVLAK + 9, max = m.laag === 'boven' ? Math.min(H - 9, frontBij(t, m.x) + 3) : H - 9;
     if (m.y < min) { m.y = min; m.vy = Math.abs(m.vy); } else if (m.y > max) { m.y = max; m.vy = -Math.abs(m.vy); }
   }
   return t;

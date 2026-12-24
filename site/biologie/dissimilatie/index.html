@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dissimilatie – glycolyse, citroenzuurcyclus en ademhalingsketen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/dissimilatie/index.html">
+<meta name="description" content="Volg glucose van glycolyse tot ATP-synthase. Haal de zuurstof weg, tel het ATP en vergelijk glucose, vet en eiwit. Met oefenvragen (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Dissimilatie</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=dissimilatie">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij Dissimilatie"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> ATP en de fosfaataccu; glycolyse; melkzuurgisting en alcoholische gisting; decarboxylering en citroenzuurcyclus met NAD⁺ en FAD; ademhalingsketen, H⁺-gradiënt en ATP-synthase; vet en eiwit als brandstof; respiratoir quotiënt; aerobe en anaerobe dissimilatie in een spier.</p>
+    <p><b>Sluit aan op.</b> <i>Gaswisseling</i> laat zien hoe zuurstof bij de cel komt. Hoe een spier samentrekt, staat niet in dit lab.</p>
+    <p><b>ATP-opbrengst.</b> Het lab rekent met de ronde getallen van Binas 68: 3 ATP per NADH en 2 per FADH₂, dus 38 per glucose, of 36 met vervoer van NADH. Nieuwere bronnen rekenen met 2,5 en 1,5 en komen op 30 tot 32. Beide zijn te kiezen bij <i>Tel het ATP</i>.</p>
+    <p><b>Energie van ATP.</b> Leerlingen denken vaak dat energie vrijkomt door het breken van een binding. Het lab legt uit dat de hele reactie energie levert, omdat de eindstoffen samen minder energie hebben.</p>
+    <p><b>Vereenvoudigd.</b> Alleen C-atomen, fosfaatgroepen en dragers zijn getekend. In de beelden staat NADH in plaats van NADH,H⁺. Per NADH pompt de keten in het echt ongeveer tien H⁺, hier zes. In de beelden staat per drie H⁺ één ATP. De citroenzuurcyclus maakt eerst GTP; dat telt als ATP. Zes water per glucose is het netto aantal.</p>
+    <p><b>Model.</b> <i>Draai de zuurstof dicht</i> gebruikt verzonnen eenheden. De grafiek bij <i>Van start tot twee minuten</i> is een vereenvoudiging van Binas 90A. De metingen bij <i>Meet de ademhaling</i> zijn voorbeeldgetallen.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.</p>
+<p>Biologie · Ademhaling en verbranding · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe een cel ATP gebruikt en opnieuw maakt, ook met creatinefosfaat.</li><li>Je kunt de glycolyse beschrijven met plaats, stoffen en opbrengst.</li><li>Je kunt melkzuurgisting en alcoholische gisting uitleggen en vergelijken.</li><li>Je kunt decarboxylering en citroenzuurcyclus beschrijven en de rol van NAD⁺ en FAD uitleggen.</li><li>Je kunt de ademhalingsketen, de H⁺-gradiënt en ATP-synthase uitleggen en gevolgen van een storing voorspellen.</li><li>Je kunt uitleggen hoe vet en eiwit als brandstof dienen en rekenen met het RQ.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/ademhaling/ademhalingslab.html">Ademhaling</a></li><li><a href="../../biologie/ademhaling/ademhaling-vwo.html">Gaswisseling en hemoglobine (vwo)</a></li><li><a href="../../biologie/ademhaling/temperatuurregeling.html">Temperatuurregeling</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

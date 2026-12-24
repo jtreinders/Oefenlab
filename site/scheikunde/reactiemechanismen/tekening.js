@@ -58,7 +58,9 @@ export function pijlpad(R, p) {
   else if (vs === 'rad') { const a = pos(R, vd, v1), r = straal(a.a.l) + 6, h = rad(a.a.rad); s = {x: a.x + Math.cos(h) * r, y: a.y - Math.sin(h) * r - 6}; } /* vanaf het losse elektron */
   else if (vs === 'lp') { const a = pos(R, vd, v1); s = {x: a.x + Math.cos(rad(v2)) * (LP + 4), y: a.y - Math.sin(rad(v2)) * (LP + 4)}; }
   else { const a = pos(R, vd, v1); s = {x: a.x, y: a.y - 10}; }
-  const [ns, nd, n1, nd2, n2] = p.naar;
+  let [ns, nd, n1, nd2, n2] = p.naar;
+  /* dubbele binding valt een ander deeltje aan: de punt wijst naar het atoom dat aangevallen wordt (H of Br) */
+  if (vs === 'bind' && !p.half && ns === 'tussen' && nd === vd && nd2 !== vd) [ns, nd, n1] = ['atoom', nd2, n2];
   /* binding splitst naar één van de eigen atomen: duidelijke boog over het atoom heen */
   if (vs === 'bind' && ns === 'atoom' && nd === vd && (n1 === v1 || n1 === v2)) {
     const a = pos(R, vd, v1), b = pos(R, vd, v2), d = n1 === v1 ? a : b, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;

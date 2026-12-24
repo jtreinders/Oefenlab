@@ -3,9 +3,10 @@ import {werkvloer,r,c,pad,lijn,metLabels,stroom,shaft,bolt,motor,rol,bed,repeat,
 const staal='url(#staal)', frame='url(#frame)', matrijs='url(#matrijs)';
 const producten={Blauw:'#347aa6',Oranje:'#bf693d',Groen:'#3d886a'};
 
-function riem(x,y,breedte,t) {
+// afstand = hoever de band naar rechts is geschoven, in beeldpunten. De rollen rollen even snel mee.
+function riem(x,y,breedte,afstand) {
   return r(x+15,y+18,11,45,frame)+r(x+breedte-26,y+18,11,45,frame)+r(x,y,breedte,26,'#2d4d62',13)+
-    repeat(Math.ceil(breedte/19),i=>rol(x+10+i*19,y+13,8,-t*65))+
+    repeat(Math.ceil(breedte/19),i=>rol(x+10+i*19,y+13,8,afstand/8*180/Math.PI))+
     lijn(`M${x+12} ${y+2}h${breedte-24} M${x+12} ${y+24}h${breedte-24}`,'#8baabc',2);
 }
 
@@ -18,9 +19,10 @@ function doos(x,y,kleur,maat=1,label=false,inhoud=0) {
 }
 
 export function band(p,s,t,v) {
-  return werkvloer()+riem(71,216,490,s.stopt?0:p.snelheid*t)+
+  const afstand=s.stopt?0:445/4*p.snelheid*t;
+  return werkvloer()+riem(71,216,490,afstand)+
     motor(474,241,94).replace('translate(474 241)','translate(474 241) scale(.67 .55)')+
-    rol(526,229,21,t*p.snelheid*100)+
+    rol(526,229,21,afstand/21*180/Math.PI)+
     r(447,130,10,89,matrijs)+r(429,125,43,20,frame)+c(459,134,4,s.sensor?'#86d689':'#db7c42')+
     lijn('M448 147V209',s.sensor?'#8d551d':'#4c8291',1)+
     s.producten.map(a=>doos(80+445*a.positie,216,['#347aa6','#bf693d','#3d886a'][a.id%3])).join('')+
@@ -35,14 +37,16 @@ export function sorteer(p,s,t,v) {
   const f=s.voortgang, uit=s.geselecteerd;
   const x=f<.6?88+f/.6*233:323+(f-.6)/.4*194;
   const y=uit&&f>.6?216-(f-.6)/.4*66:216;
-  const actie=uit&&f>.49&&f<.76;
-  return werkvloer()+riem(71,216,502,t)+
+  // De hefrollen komen tussen de band omhoog, tillen het product op en draaien het naar de zijbaan.
+  const hef=uit?Math.max(0,Math.min(1,(f-.5)/.07,(.8-f)/.07)):0, op=10*hef;
+  return werkvloer()+riem(71,216,502,233/.6*p.aanvoer/60*t)+
     pad('M318 210L485 135h71v20h-67l-156 74Z',matrijs)+
     repeat(8,i=>rol(344+i*24,208-i*8,6,t*112))+
     r(226,129,12,87,frame)+r(209,120,54,23,matrijs)+c(246,131,5,f>.32&&f<.42?'#89d587':'#d48240')+
     lijn('M234 145V210','#488a99',2)+
-    r(298,256,61,24,frame)+shaft(319,256-(actie?18:0),16,26+(actie?31:0))+
-    doos(x,y,producten[s.huidig.kleur],s.huidig.maat==='Groot'?1.2:.81,s.huidig.materiaal==='Metaal')+
+    r(298,262,64,22,frame)+shaft(323,240-op,14,26+op)+r(306,236-op,48,6,frame,2)+repeat(3,i=>rol(314+i*16,227-op,7.5,hef>.05?t*900:0))+
+    (hef>.3?lijn('M360 200L386 188','#c2410c',5)+pad('M399 182L383 181L389 194Z','#c2410c'):'')+
+    doos(x,y-(f<.72?op:op*.6),producten[s.huidig.kleur],s.huidig.maat==='Groot'?1.2:.81,s.huidig.materiaal==='Metaal')+
     stroom(v,'M368 258H540',t)+stroom(v,'M375 198L507 132',t)+
     metLabels([[`Sensor · ${p.regel}`,120,84,231,132],['Actuator',334,317,325,263],['Afbuigen',571,118,532,152,'end'],['Rechtdoor',578,289,547,222,'end']]);
 }
@@ -51,16 +55,21 @@ export function robot(p,s,t,v) {
   const links=172+p.positie, rechts=467-p.positie;
   const start=s.doel===1?links:rechts, eind=s.doel===1?rechts:links;
   const x=start+(eind-start)*s.deel, y=227-s.hoogte*79;
-  const elleboog=[309+(x-320)*.31,92-s.hoogte*19];
+  // Twee vaste armdelen van gelijke lengte. De schouder zit op de hoogte van de geheven pols, zo klapt de arm soepel over.
+  const schouder=[320,112], pols=[x,y-36], ARM=88;
+  const dx=pols[0]-schouder[0], dy=pols[1]-schouder[1], d=Math.hypot(dx,dy);
+  const op=Math.sqrt(ARM*ARM-d*d/4), ux=d<.01?0:Math.abs(dx)<.01&&dy>0?0:(dx>=0?dy:-dy)/d, uy=d<.01?-1:-Math.abs(dx)/d;
+  const elleboog=[schouder[0]+dx/2+op*ux,schouder[1]+dy/2+op*uy];
   const grijper=p.grijper==='Vacuüm'?'M-12 0h24l-4 9H-8Z':`M-12 -4h24v16h-5V1H-7v11h-5Z`;
-  return werkvloer()+riem(80,244,198,t)+riem(369,244,195,t)+bed(275,261,87)+
-    rol(320,249,36,0)+lijn(`M320 235L${elleboog.join(' ')}L${x} ${y-36}`,'#3b556a',26)+
-    lijn(`M320 232L${elleboog.join(' ')}L${x} ${y-36}`,'#b0c5d2',16)+
-    rol(...elleboog,17,0)+rol(x,y-34,12,0)+r(x-7,y-32,14,30,staal)+
+  return werkvloer()+riem(80,244,198,0)+riem(369,244,195,0)+bed(275,261,87)+
+    r(300,236,40,16,frame)+r(309,112,22,128,matrijs)+
+    lijn(`M${schouder.join(' ')}L${elleboog.join(' ')}L${pols.join(' ')}`,'#3b556a',24)+
+    lijn(`M${schouder.join(' ')}L${elleboog.join(' ')}L${pols.join(' ')}`,'#b0c5d2',15)+
+    rol(...schouder,17,0)+rol(...elleboog,14,0)+rol(x,y-34,12,0)+r(x-7,y-32,14,30,staal)+
     `<g transform="translate(${x} ${y})">${pad(grijper,'url(#koper)')}</g>`+
     (s.vast?doos(x-12,y+25,'#347aa6'):s.neergelegd?doos(eind-12,244,'#347aa6'):doos(start-12,244,'#347aa6'))+
-    stroom(v,`M${start} 55H${eind}`,t)+
-    metLabels([['Draaitafel',243,310,320,251],['Arm',104,127,...elleboog],['Grijper',567,185,x,y,'end'],['Afzetpositie',eind,301,eind,243,'middle']]);
+    stroom(v,`M${start} 292H${eind}`,t)+
+    metLabels([['Kolom',243,325,320,244],['Vast armdeel',84,67,(schouder[0]+elleboog[0])/2,(schouder[1]+elleboog[1])/2],['Grijper',567,185,x,y,'end'],['Afzetpositie',eind,301,eind,243,'middle']]);
 }
 
 const symbolen={'Productbron':'Bron','Productuitvoer':'Uitvoer','Transportband':'Band','Buffer':'Buffer','Sorteerder':'Sorteren','Bewerkingsstation':'Bewerken',
@@ -86,15 +95,20 @@ export function stroomlijn(s,verbindingen,t,v,{nummers=false}={}) {
   const aantal=s.stations.length;
   const stap=aantal<=1?0:508/(aantal-1);
   const xy=new Map(s.stations.map((n,i)=>[n.id,[66+i*stap,n.laan===1?255:171]]));
+  const ritme=1.3*Math.max(1,...s.stations.map(n=>n.duur??0));
+  const opId=new Map(s.stations.map(n=>[n.id,n]));
+  const stilstaand=n=>n.storing&&s.tijd>=n.storing[0]&&s.tijd<n.storing[1];
+  // De pijl loopt alleen als er in dit ritme echt een product is doorgegeven.
+  const loopt=(van,naar)=>s.tijd-(s.doorgegeven?.[`${van}-${naar}`]??-Infinity)<=ritme&&!stilstaand(opId.get(van))&&!stilstaand(opId.get(naar));
   return werkvloer()+
     verbindingen.map(([van,naar])=>{
       const [x,y]=xy.get(van),[a,b]=xy.get(naar);
       const d=`M${x} ${y+6}L${a} ${b+6}`;
-      return lijn(d,'#41647b',14)+lijn(d,'#c0d3de',3)+stroom(v,`M${x+22} ${y+31}L${a-20} ${b+31}`,t);
+      return lijn(d,'#41647b',14)+lijn(d,'#c0d3de',3)+(loopt(van,naar)?stroom(v,`M${x+22} ${y+31}L${a-20} ${b+31}`,t):'');
     }).join('')+
     s.stations.map(n=>{
       const [x,y]=xy.get(n.id);
-      const station={...n,stil:n.storing&&s.tijd>=n.storing[0]&&s.tijd<n.storing[1]};
+      const station={...n,stil:stilstaand(n)};
       const doelen=verbindingen.filter(([id])=>id===n.id);
       const [doelX,doelY]=xy.get(doelen[0]?.[1])??[x,y];
       return machine(x,y,station)+
