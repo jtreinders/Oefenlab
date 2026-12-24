@@ -45,7 +45,7 @@ export function componentLabel(kind,{medium,tc,tv,pc,pv}){
  if(kind==='condensor')return `Condensor. Hete koudemiddeldamp koelt eerst af en condenseert vervolgens tot vloeistof bij hoge druk (${pc} bar, ${tc} °C). De warmte gaat door de buiswand naar ${medium}. Het koudemiddel blijft in de buis.`;
  if(kind==='verdamper')return `Verdamper. Het koude mengsel uit het expansieventiel verdampt tot damp bij lage druk (${pv} bar, ${tv} °C). De warmte uit ${medium} gaat door de buiswand naar het koudemiddel. Het koudemiddel blijft in de buis.`;
  if(kind==='filterdroger')return `Filterdroger. Vloeibaar koudemiddel op hoge druk (${pc} bar) stroomt door een poreuze kern met droogmiddel en een fijnfilter. Vocht en vuil blijven achter. Het koudemiddel blijft vloeibaar.`;
- return `Expansieventiel. Vloeistof onder hoge druk (${pc} bar) stroomt door een kleine opening naar lage druk (${pv} bar). De temperatuur daalt en een deel verdampt direct; een koud mengsel van vloeistof en damp gaat naar de verdamper.`;
+ return `Expansieventiel. Vloeistof onder hoge druk (${pc} bar) stroomt door een kleine opening naar lage druk (${pv} bar). Bij die lage druk komt een deel van de deeltjes los: een deel verdampt. Loskomen kost energie en die komt uit het koudemiddel zelf. Daarom daalt de temperatuur, hier van ${tc} naar ${tv} °C. Een koud mengsel van vloeistof en damp gaat naar de verdamper.`;
 }
 function coilImage(kind,t,o){
  const con=kind==='condensor',s=componentState(kind,t),medium=o.medium,water=o.water;
@@ -102,26 +102,59 @@ function filterImage(t,o){
  <rect x="32" y="344" width="6" height="6" fill="#424749"/>${text(48,352,'Vuil blijft achter in het filter','start',11,INK)}
  `;
 }
+/** Deeltjesmodel bij het expansieventiel, in een kader. kant 'voor': vloeistof, deeltjes dicht bij elkaar en snel (warm).
+ * kant 'na': een deel is losgekomen (damp), de rest zit in druppels; alle deeltjes bewegen langzamer (koud).
+ * Aantallen, afstanden en snelheden zijn schematisch. */
+export function molecuulplaatsen(kant,w,h,t,r=6){
+ const lijst=[],heen=(a,b,u)=>{const v=mod(u,2);return a+(b-a)*(v<1?v:2-v);};
+ if(kant==='voor'){
+  const d=2.15*r,rijen=Math.floor((h-2*r)/(d*.87))+1,kol=Math.floor((w-2.5*r)/d)+1;
+  for(let i=0;i<rijen;i++)for(let k=0;k<kol;k++){const n=i*kol+k,x=r+(i%2?r:0)+k*d,y=r+i*d*.87;
+   if((n*7+3)%17===0||x>w-r)continue; // open plekken: in een vloeistof schuiven deeltjes langs elkaar
+   lijst.push({x:Math.min(w-r,Math.max(r,x+Math.sin(t*7+n*2.4)*r*.22)),y:Math.min(h-r,Math.max(r,y+Math.cos(t*6.3+n*1.7)*r*.22)),damp:false});}
+  return lijst;
+ }
+ const druppels=[[.17,.68],[.52,.3],[.83,.72]];
+ druppels.forEach(([a,b],g)=>{const cx=a*w+Math.sin(t*.35+g*2)*r*.7,cy=b*h+Math.cos(t*.3+g)*r*.5;
+  for(let k=0;k<7;k++){const h1=k*Math.PI/3+g*.5,R=k===6?0:2.05*r;lijst.push({x:cx+R*Math.cos(h1)+Math.sin(t*2.2+k*2+g)*r*.14,y:cy+R*Math.sin(h1)+Math.cos(t*2+k+g)*r*.14,damp:false});}});
+ for(let i=0;i<6;i++)lijst.push({x:heen(r,w-r,t*(.1+i*.013)+i*.37),y:heen(r,h-r,t*(.13+i*.011)+i*.61),damp:true});
+ // Eén deeltje laat telkens los uit de middelste druppel.
+ const u=mod(t/4,1),x0=.52*w+2*r,y0=.3*h+1.4*r;
+ lijst.push({x:x0+(w-r-x0)*u,y:y0+(h-r-y0)*u*.8,damp:u>.12,los:true});
+ return lijst.map(p=>({...p,x:Math.min(w-r,Math.max(r,p.x)),y:Math.min(h-r,Math.max(r,p.y))}));
+}
+export function deeltjesKader(x,y,w,h,kant,t,r=6){
+ const c=kant==='voor'?WARM:KOUD;
+ return `<g data-kader="${kant}" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="6" fill="${kant==='voor'?'#fdf1e6':'#eaf3fb'}" stroke="${c}" stroke-width="2"/>${molecuulplaatsen(kant,w-6,h-6,t,r).map(p=>`<circle cx="${(p.x+3).toFixed(1)}" cy="${(p.y+3).toFixed(1)}" r="${r*.92}" fill="${p.damp?'#fff':c}" stroke="${p.damp?c:INK}" stroke-width="${p.damp?2:1}"/>`).join('')}</g>`;
+}
+// De stroom door het ventiel: vóór de opening dicht en langzaam, in de opening snel, erna verspreid.
+export function ventielStroom(t,n=84){
+ return Array.from({length:n},(_,i)=>{
+  const f=mod(i/n+t*.05,1),rij=(i*.6180339887)%1*2-1;
+  const y=f<.5?70+62*f/.5:f<.58?132+48*(f-.5)/.08:180+105*(f-.58)/.42;
+  const half=y<118?26:y<150?26-21*(y-118)/32:y<172?5:Math.min(26,5+21*(y-172)/32);
+  return {x:96+rij*half+(y>172?Math.sin(t*3+i)*1.5:0),y,damp:y>171&&(i*.7548776662)%1<.3};
+ });
+}
 function valveImage(t,o){
- const s=componentState('expansieventiel',t);
  return `
- ${text(230,19,'Expansieventiel · druk verlagen','middle',18)}
- ${text(230,39,`IN: ${o.pc} bar · warme vloeistof`,'middle',13,WARM)}
- <path d="M179 54 H281 V119 L247 157 V182 L281 216 V283 H179 V216 L213 182 V157 L179 119Z" fill="#b57545" stroke="${INK}" stroke-width="3"/>
- <path d="M199 55 H261 V115 L239 151 V183 L261 222 V283 H199 V222 L221 183 V151 L199 115Z" fill="#f8d5b9" stroke="${INK}" stroke-width="2"/>
- <path d="M221 171 H239 V183 L261 222 V283 H199 V222 L221 183Z" fill="#cfe4f8" stroke="#5b7f9e" stroke-width="1.2"/>
- <path d="M221 151 H225 V169 H221Z M235 151 H239 V169 H235Z" fill="#8195a5" stroke="${INK}" stroke-width="1"/>
- ${s.particles.map(p=>{const y=p.y;if(y<56||y>284)return '';const xx=y>182?230+Math.sin(y*.17)*Math.min(17,(y-182)*.35):230;return circle(xx,y,p.c,p.damp,3.2);}).join('')}
- ${arrow(230,55,230,85,WARM)}${arrow(230,197,230,219,KOUD)}${arrow(230,258,230,278,KOUD)}
- ${text(169,94,'Hoge druk','end',13,WARM)}
- ${text(291,151,'Kleine opening','start',14,INK)}${arrow(293,155,241,172,INK,1.5)}
- ${text(169,191,'Lage druk','end',13,KOUD)}
- ${text(291,218,'Een deel','start',13,KOUD)}${text(291,234,'verdampt direct','start',12,KOUD)}
- ${text(230,302,`UIT: ${o.pv} bar · ${o.tv} °C · koud mengsel`,'middle',13,KOUD)}
- <rect x="15" y="313" width="430" height="55" rx="7" fill="#f3f6fa" stroke="#9baec0"/>
- ${text(28,331,'De kleine opening smoort de stroom. De druk daalt.','start',12)}
- ${text(28,348,'Een deel van het koudemiddel verdampt zonder warmte','start',12)}
- ${text(28,362,'uit de omgeving op te nemen. Het mengsel wordt koud.','start',12)}
+ ${text(230,20,'Expansieventiel · druk verlagen','middle',18)}
+ ${text(96,42,`IN · ${o.tc} °C`,'middle',15,WARM)}${text(96,58,`${o.pc} bar`,'middle',15,WARM)}
+ <path d="M58 66H134V120L112 148V174L134 202V288H58V202L80 174V148L58 120Z" fill="#b57545" stroke="${INK}" stroke-width="3"/>
+ <path d="M68 66H124V118L103 150V161H89V150L68 118Z" fill="#f8d5b9"/><path d="M89 161H103V172L124 204V288H68V204L89 172Z" fill="#d5e7f7"/>
+ ${ventielStroom(t).map(p=>circle(p.x.toFixed(1),p.y.toFixed(1),p.y>171?KOUD:WARM,p.damp,3.4)).join('')}
+ <path d="M68 66V118L89 150V172L68 204V288M124 66V118L103 150V172L124 204V288" fill="none" stroke="${INK}" stroke-width="2"/>
+ ${text(144,157,'Kleine','start',15)}${text(144,174,'opening','start',15)}${arrow(141,161,109,161,INK,1.6)}
+ ${text(96,308,`UIT · ${o.tv} °C · ${o.pv} bar`,'middle',15,KOUD)}
+ <path d="M124 92L222 60M124 92L222 146" stroke="${WARM}" stroke-dasharray="4 3"/><circle cx="110" cy="92" r="14" fill="none" stroke="${WARM}" stroke-width="2.5"/>
+ <path d="M124 246L222 196M124 246L222 282" stroke="${KOUD}" stroke-dasharray="4 3"/><circle cx="110" cy="246" r="14" fill="none" stroke="${KOUD}" stroke-width="2.5"/>
+ ${text(224,52,'Vóór: warme vloeistof','start',15,WARM)}${deeltjesKader(222,60,226,86,'voor',t)}
+ ${text(224,164,'dicht bij elkaar, snel','start',14)}
+ ${text(224,188,'Na: koude druppels en damp','start',15,KOUD)}${deeltjesKader(222,196,226,86,'na',t)}
+ ${text(224,300,'deel los, langzamer','start',14)}
+ <rect x="12" y="318" width="436" height="50" rx="7" fill="#f3f6fa" stroke="#9baec0"/>
+ ${circle(28,334,KOUD,false,5)}${text(39,339,'vloeistof','start',14)}${circle(118,334,KOUD,true,5)}${text(129,339,'damp','start',14)}
+ ${text(24,360,'De opening smoort de stroom: de druk daalt sterk.','start',14)}
  `;
 }
 export function componentImage(kind,t,o){

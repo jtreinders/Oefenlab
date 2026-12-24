@@ -1,5 +1,8 @@
 import { modules, levels } from './inhoud.js';
 import { mapContext, drawMap, kaartGebied, sites } from './beeld.js';
+import { platesAt, quakeAt } from './model.js';
+import { BREED, HOOG, binnentekst, tekenBinnenin } from './binnenin.js';
+import { maakDetailkaart } from '../../techniek/machines/detailkaart.js';
 import { maakOefenen } from '../oefenmotor.js';
 
 const $ = selector => document.querySelector(selector);
@@ -229,7 +232,33 @@ function scheduleLesson() {
   }, 6500);
 }
 
+// Detailkaart onder het beeld: wat er binnenin gebeurt bij de ingestelde proef.
+const binnentitels = { subductie: 'Kijk in de mantel: zo ontstaat magma', beving: 'Zo beweegt de grond', tsunami: 'Zo tilt de zeebodem het water op' };
+function binnenin() {
+  if (!active || mode === 'oefen') return null;
+  const p = mode === 'vrij' ? state.p : params(active);
+  const sim = mode === 'vrij' ? state.sim : active.example(p, seen.get(active));
+  if (active.id === 'tsunami') return { soort: 'tsunami', lift: p.lift };
+  if (p.station !== undefined && p.depth !== undefined) {
+    const r = quakeAt(p, sim.time);
+    return { soort: 'beving', p: r.pArrival, s: r.sArrival, tijd: sim.time };
+  }
+  if (p.leftCrust === undefined) return null;
+  const r = platesAt(p, 1);
+  if (!r.subducting) return null;
+  return { soort: 'subductie', dip: p.dip, land: (r.subducting === 'left' ? p.rightCrust : p.leftCrust) === 'land' };
+}
+let binnenkaart = null, binnensleutel = '';
+function werkBinnenBij() {
+  const stand = binnenin(), sleutel = JSON.stringify(stand);
+  if (!binnenkaart || sleutel === binnensleutel) return;
+  binnensleutel = sleutel;
+  if (stand) $('#binnenin h2').textContent = binnentitels[stand.soort];
+  binnenkaart();
+}
+
 function draw() {
+  werkBinnenBij();
   if (mode === 'oefen') return;
   const p = mode === 'vrij' ? state.p : params(active);
   const sim = mode === 'vrij' ? state.sim : active.example(p, seen.get(active));
@@ -348,3 +377,5 @@ function questionPicture(vraag, kies, q) {
 const oefenen = maakOefenen({ panel, levels, sleutel: 'platentektoniek-oefenen-v2', toonBeeld: questionPicture });
 
 route();
+binnenkaart = maakDetailkaart($('#binnenin'), { titel: binnentitels.subductie, breed: BREED, hoog: HOOG, teken: tekenBinnenin, tekst: binnentekst, haal: binnenin });
+werkBinnenBij();

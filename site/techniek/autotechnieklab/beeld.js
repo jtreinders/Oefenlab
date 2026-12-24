@@ -158,6 +158,47 @@ function drum(s) {
     callout(394, 137, 'Terugtrekveer', 315, 119, green) + label(278, 268, 'Vaste steunpunten', ink, 'middle');
 }
 
+/** Wat er in het remcircuit met ABS gebeurt bij elke ventielstand. Inlaat staat zonder stroom open, uitlaat staat zonder stroom dicht. */
+export function absCircuit(on) {
+  const afbouwen = on.valve === 'Afbouwen', vast = on.valve === 'Vasthouden';
+  return { inlaatOpen: !afbouwen && !vast, uitlaatOpen: afbouwen, pomp: afbouwen,
+    naarRem: on.valve === 'Opbouwen' && on.bar < on.vraag - 0.5, vanRem: afbouwen && on.bar > 0.5 };
+}
+const mengrood = u => { const a = [231, 238, 244], b = [226, 98, 84]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * clamp(u, 0, 1))).join(' ')})`; };
+function remcircuit(on) {
+  const c = absCircuit(on), hoog = mengrood(on.vraag / 110), rem = mengrood(on.bar / 110), laag = '#d9e8f3', t = on.t;
+  const leiding = (d, kleur) => poly(d, 'none', ink, 12) + poly(d, 'none', kleur, 8);
+  const stroom = (d, aan, kleur) => aan ? `<path d="${d}" fill="none" stroke="${kleur}" stroke-width="3.4" stroke-dasharray="7 9" stroke-dashoffset="${f(-(t * 190) % 16)}" stroke-linecap="round"/>` : '';
+  // Ventiel in doorsnede: een magneetspoel beweegt de stift. Stift omlaag = kanaal dicht.
+  const ventiel = (x, y, open, stroomAan, links, rechts) => {
+    const d = open ? -13 : 0;
+    return box(x - 27, y - 17, 54, 34, material('cast'), 3) + box(x - 21, y - 46, 42, 29, 'white', 3) +
+      [x - 19, x + 9].map(q => box(q, y - 43, 10, 22, stroomAan ? '#f5b942' : '#d5dbe0', 2) + [0, 1, 2].map(k => line(q, y - 38 + k * 7, q + 10, y - 38 + k * 7, stroomAan ? '#8a4b0b' : '#8c979f', 1.4)).join('')).join('') +
+      `<rect x="${x - 28}" y="${y - 5}" width="28" height="10" fill="${links}"/><rect x="${x}" y="${y - 5}" width="28" height="10" fill="${rechts}"/>` +
+      box(x - 4, y - 41 + d * 0.4, 8, 38 + d * 0.6, steel, 2) + poly(`M${x - 6} ${f(y - 5 + d)} H${x + 6} V${f(y + 1 + d)} L${x} ${f(y + 7 + d)} L${x - 6} ${f(y + 1 + d)} Z`, open ? steel : '#5f7380', ink, 1.6);
+  };
+  const druk = clamp(on.bar / 110, 0, 1), gat = on.bar > 0.5 ? 0 : 3, kracht = 10 + 26 * druk;
+  const klauw = // remschijf van opzij, met de remklauw eromheen: de zuiger duwt het ene blok, de klauw trekt het andere aan
+    box(80, 208, 14, 124, material('silver'), 1) + [220, 236, 252, 268, 284, 300, 316].map(y => line(83, y, 91, y, '#9aa7ad', 1.2)).join('') +
+    poly('M36 222 H152 V292 H108 V240 H66 V292 H36 Z', material('paint'), ink, 2.2) +
+    `<rect x="124" y="248" width="26" height="28" fill="${rem}" stroke="${ink}" stroke-width="1.6"/>` + box(108 - gat * 0.5, 250, 22, 24, steel, 2) +
+    box(94 + gat, 244, 10, 38, 'url(#auto-pad)', 1) + box(70 - gat, 244, 10, 38, 'url(#auto-pad)', 1) +
+    (on.bar > 0.5 ? arrow(100 + kracht, 304, -kracht, 0, orange) + arrow(74 - kracht, 304, kracht, 0, orange) : '');
+  const a = t * 42, pompx = 355, ex = c.pomp ? Math.cos(a) * 5 : 0;
+  const pomp = circle(pompx, 314, 20, 'white') + box(pompx - 19, 309, 38, 10, c.pomp ? laag : '#e7ecf0', 0) + box(pompx - 12 + ex, 307, 12, 14, steel, 2) +
+    circle(pompx + 7 + ex * 0.6, 314 + (c.pomp ? Math.sin(a) * 4 : 0), 7, c.pomp ? '#f5b942' : '#d5dbe0', ink, 1.6);
+  const tekst = c.uitlaatOpen ? 'inlaat dicht · uitlaat open · pomp draait' : c.inlaatOpen ? 'inlaat open · uitlaat dicht' : 'inlaat dicht · uitlaat dicht';
+  const naam = (x, y, w, anker = 'middle') => alsPunten ? '' : label(x, y, w, ink, anker, 15);
+  return `<rect x="6" y="182" width="548" height="222" rx="8" fill="#f8fafc" stroke="#b9c7d3" stroke-width="1.5"/>` +
+    label(18, 206, `Ventielen: ${on.valve.toLowerCase()}`, orange, 'start', 18) + (alsPunten ? '' : label(542, 206, tekst, ink, 'end', 15)) + '<g transform="translate(0 44)">' +
+    leiding('M436 218 H300', hoog) + leiding('M250 218 H208 M208 218 H176 V262 H150', rem) + leiding('M208 218 V314 H250', rem) + leiding('M304 314 H336', laag) + leiding('M374 314 H408 V218', c.pomp ? hoog : laag) + `<path d="M400 218 H416" stroke="${hoog}" stroke-width="8"/>` +
+    // hoofdremcilinder met pedaal
+    box(436, 202, 70, 32, material('cast'), 3) + `<rect x="441" y="207" width="60" height="22" fill="${hoog}"/>` + box(474, 206, 12, 24, steel, 2) + box(486, 214, 34, 8, steel, 2) + poly('M524 186 L518 252 L506 262', 'none', ink, 7) + circle(524, 186, 4, steel, ink, 1.6) + arrow(545, 254, -22, 0, orange) +
+    ventiel(277, 218, c.inlaatOpen, !c.inlaatOpen, rem, hoog) + ventiel(277, 314, c.uitlaatOpen, c.uitlaatOpen, rem, laag) + pomp + klauw +
+    stroom('M436 218 H300 M250 218 H208 H176 V262 H150', c.naarRem, '#8f1d16') + stroom('M150 262 H176 V218 H208 V314 H250 M304 314 H336', c.vanRem, '#8f1d16') + stroom('M374 314 H408 V218 H432', c.vanRem, blue) +
+    naam(277, 252, 'Inlaatklep') + naam(277, 350, 'Uitlaatklep') + naam(355, 350, 'Pomp') + naam(470, 252, 'Remcilinder') + naam(94, 350, 'Remklauw') + '</g>';
+}
+
 function abs(s, scale) {
   const on = s.on;
   // Band met profiel, velg met spaken en het getande sensorwiel (tone wheel) dat met het wiel meedraait.
@@ -179,17 +220,17 @@ function abs(s, scale) {
   };
   return label(103, 26, 'Met ABS', blue, 'middle', 20) + label(459, 26, 'Zonder ABS', orange, 'middle', 20) +
     wheel(103, on.angle, on.slip >= 0.995, true) + wheel(459, s.off.angle, s.off.slip >= 0.995, false) +
-    poly('M159 65 H201', 'none', blue, 2) +
-    box(200, 53, 166, 91, 'white') +
-    label(283, 77, 'ABS-regelaar', ink, 'middle', 19) +
-    label(283, 105, 'Ventiel', blue, 'middle') +
-    label(283, 130, on.valve, orange, 'middle', 18) +
-    poly('M200 119 H172 V134 H146', 'none', on.bar > 0 ? blue : steel, 5) +
+    poly('M159 65 H236', 'none', blue, 2) +
+    box(236, 45, 134, 44, 'white') +
+    label(303, 73, 'ABS-regelaar', ink, 'middle', 19) +
+    // stuurdraden van de regelaar naar de twee kleppen
+    line(277, 89, 277, 182, blue, 2, 'stroke-dasharray="5 4"') + (alsPunten ? '' : label(287, 134, 'stuurt de kleppen', blue, 'start', 15)) +
+    remcircuit(on) +
     (alsPunten ? verborgen('Wielsensor', 124, 76) + verborgen('Sensorwiel met tanden', 103, 77) + verborgen('Band', 103, 151) +
-      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 283, 60) :
+      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 303, 55) :
       callout(150, 48, 'Wielsensor', 126, 70, blue)) +
-    rail(208, on, 'Met ABS', blue) + rail(250, s.off, 'Zonder ABS', orange) +
-    label(132, 280, '0 m', ink, 'start', 15) + label(517, 280, `${scale} m`, ink, 'middle', 15);
+    rail(430, on, 'Met ABS', blue) + rail(470, s.off, 'Zonder ABS', orange) +
+    label(132, 498, '0 m', ink, 'start', 15) + label(517, 498, `${scale} m`, ink, 'middle', 15);
 }
 
 function car(px, py, s, color, withArrows) {
@@ -343,6 +384,9 @@ function axle(s) {
     (alsPunten ? '' : label(27, 249, '— Bovenste draagarm', blue) + label(281, 249, '— Onderste draagarm', green) +
     label(27, 276, 'Fusee tussen beide kogelgewrichten', ink));
 }
+
+/** Uitsnede van het beeld; ABS is hoger omdat het remcircuit eronder staat. */
+export const viewBox = id => `0 0 560 ${id === 'abs' ? 506 : 286}`;
 
 export function draw(id, frame, context) {
   alsPunten = Boolean(context?.punten);

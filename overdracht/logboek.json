@@ -12269,6 +12269,181 @@
     ]
   },
   {
+    "id": "motoren-inlaatkanaal-20261224",
+    "publicatiedatum": null,
+    "titel": "Inlaatkanaal van de viertaktmotor hersteld",
+    "omschrijving": "In de doorsnede van de viertaktmotor loopt het inlaatkanaal nu goed door de cilinderkop naar de klep.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Verbrandingsmotoren",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2194
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html"
+    ]
+  },
+  {
+    "id": "hydrauliek-doorsneden-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in de onderdelen van een hefplatform",
+    "omschrijving": "Bij Hydrauliek zie je nu hoe de tandwielpomp, de ventielen, het filter en de manometer van binnen werken. Een loep vergroot elk onderdeel.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Hydrauliek",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2195
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/binnenbeeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/leidingen.js"
+    ]
+  },
+  {
+    "id": "expansieventiel-deeltjes-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk met deeltjes in het expansieventiel",
+    "omschrijving": "Bij Warmtepomp en koelkast zie je nu met deeltjes waarom het koudemiddel koud wordt in het expansieventiel.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2196
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/componenten.js",
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
+    "id": "bloedsomloop-onderbouw-20261224",
+    "publicatiedatum": null,
+    "titel": "Bekijk haarvaten en wondjes van dichtbij",
+    "omschrijving": "Bij Hart en bloedsomloop zie je nu waarom bloed langzaam door haarvaten stroomt, hoe een wondje dichtgaat en hoe je organen samenwerken.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Hart en bloedsomloop",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2197
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/beelden/bronnen.csv",
+      "biologie/bloedsomloop/beelden/stelsel-darm.webp",
+      "biologie/bloedsomloop/beelden/stelsel-hart.webp",
+      "biologie/bloedsomloop/beelden/stelsel-longen.webp",
+      "biologie/bloedsomloop/bloedsomloop-canvas.js",
+      "biologie/bloedsomloop/bloedsomloop-plaat.js",
+      "biologie/bloedsomloop/bloedsomloop-tekeningen.js",
+      "biologie/bloedsomloop/bloedsomloop-uitleg.js",
+      "biologie/bloedsomloop/bloedsomlooplab.html"
+    ]
+  },
+  {
+    "id": "abs-remcircuit-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in het remcircuit van ABS",
+    "omschrijving": "Bij ABS zie je nu hoe twee kleppen en een pomp de remdruk opbouwen, vasthouden en verlagen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Auto: remmen, sturen en veren",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2199
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/app.js",
+      "techniek/autotechnieklab/beeld.js",
+      "techniek/autotechnieklab/lessen.js",
+      "techniek/autotechnieklab/model.js"
+    ]
+  },
+  {
+    "id": "motor-inverter-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in de motor van een elektrische auto en een trein",
+    "omschrijving": "Je ziet hoe schakelaars van gelijkstroom wisselstroom maken en hoe een draaiend magneetveld de motor laat draaien. Rem je, dan wordt de motor een generator.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Elektrische auto en trein",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2202
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektrische-voertuigenlab/app.js",
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/machines/detailkaart.js",
+      "techniek/machines/motordetail.js",
+      "techniek/spoorwegtechnieklab/app.js",
+      "techniek/spoorwegtechnieklab/index.html"
+    ]
+  },
+  {
+    "id": "derailleur-schakelen-20261224",
+    "publicatiedatum": null,
+    "titel": "Zo wisselt je fietsketting van kransje",
+    "omschrijving": "In het fietslab zie je van achteren hoe de derailleur de ketting opzij duwt en hoe die naar een ander kransje klimt. Van opzij zie je de kooi meedraaien.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Fiets",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2203
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/app.js",
+      "techniek/fietstechnieklab/index.html",
+      "techniek/fietstechnieklab/schakelbeeld.js"
+    ]
+  },
+  {
+    "id": "platentektoniek-binnenin-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie hoe magma en een tsunami ontstaan",
+    "omschrijving": "Bij platentektoniek zie je nu hoe water uit de duikende plaat de mantel laat smelten, hoe de grond beweegt bij een P-golf en een S-golf, en hoe de zeebodem water optilt.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2204
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/app.js",
+      "aardrijkskunde/platentektonieklab/binnenin.js",
+      "aardrijkskunde/platentektonieklab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

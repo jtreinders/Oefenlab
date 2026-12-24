@@ -28,7 +28,7 @@ test('doorsneden tonen modeldruk, fase, gescheiden media en correct doel per ond
  if(kind==='condensor'){assert.match(label,/condenseert.*vloeistof.*hoge druk/);assert.match(svg,/Warmte uit de buis/);assert.match(svg,/geen menging/);}
  if(kind==='verdamper'){assert.match(label,/verdampt tot damp.*lage druk/);assert.match(svg,/Warmte uit de lucht/);}
  if(kind==='filterdroger'){assert.match(svg,/Droogmiddel/);assert.match(svg,/Fijnfilter/);assert.match(label,/blijft vloeibaar/);}
- if(kind==='expansieventiel'){assert.match(svg,/Kleine opening/);assert.match(svg,/smoort/);assert.match(label,/hoge druk.*lage druk.*deel verdampt/);}
+ if(kind==='expansieventiel'){assert.match(svg,/Kleine/);assert.match(svg,/opening/);assert.match(svg,/data-kader="voor"/);assert.match(svg,/data-kader="na"/);assert.match(svg,/smoort/);assert.match(label,/hoge druk.*lage druk.*deel verdampt/);}
  }
  }
 });
@@ -39,4 +39,15 @@ test('detailpanelen geïntegreerd in Vrij proberen en de juiste uitleg, pauze/re
  assert.ok(script.includes('componentPanel()')&&script.includes('componentPanel(w.markeer)')&&script.includes("componentPanel('filterdroger')"));
  assert.ok(script.includes('syncComponentAnimatie()')&&script.includes('A.speelt&&!MINDER'));
  assert.ok(script.includes('tekenComponent();'));
+});
+test('deeltjesmodel bij het expansieventiel: vóór alleen vloeistof, erna druppels en losse, langzamere deeltjes',async()=>{
+ const {molecuulplaatsen,ventielStroom}=await import('../../site/techniek/warmtepomplab/componenten.js');
+ const w=220,h=80,stap=(kant)=>{const a=molecuulplaatsen(kant,w,h,3),b=molecuulplaatsen(kant,w,h,3.02);return a.map((p,i)=>p.los?0:Math.hypot(p.x-b[i].x,p.y-b[i].y)).filter((_,i)=>!a[i].damp).reduce((x,y)=>x+y,0)/a.filter(p=>!p.damp).length;};
+ for(let t=0;t<12;t+=.4){
+  const voor=molecuulplaatsen('voor',w,h,t),na=molecuulplaatsen('na',w,h,t);
+  assert.ok(voor.every(p=>!p.damp)&&voor.length>1.5*na.length);assert.ok(na.some(p=>p.damp)&&na.some(p=>!p.damp));
+  for(const p of [...voor,...na])assert.ok(p.x>=6&&p.x<=w-6&&p.y>=6&&p.y<=h-6);
+  for(const p of ventielStroom(t)){assert.ok(p.y>=69&&p.y<=286);if(p.y<=171)assert.ok(!p.damp);if(p.y>=150&&p.y<172)assert.ok(Math.abs(p.x-96)<=5.01);}
+ }
+ assert.ok(stap('voor')>1.5*stap('na'),'koude deeltjes bewegen langzamer');
 });

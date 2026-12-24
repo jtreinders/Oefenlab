@@ -65,6 +65,13 @@ function qa(root, s) { return Array.prototype.slice.call(root.querySelectorAll(s
 function lerp(a, b, t) { return a + (b - a) * t; }
 function klem(x) { return Math.max(0, Math.min(1, x)); }
 function zacht(x) { x = klem(x); return x * x * (3 - 2 * x); }
+/* ---------- beeld op canvas (bloedsomloop-canvas.js) ----------
+   Die module laadt na deze scripts. Tot die tijd onthoudt BLOEDWACHT wat er getekend moet worden. */
+function doek(b, h, alt) { return '<canvas class="tk-cv" role="img" aria-label="' + alt + '" style="aspect-ratio:' + b + '/' + h + '"></canvas>'; }
+function opDoek(naam, cv, t, opt) {
+  if (window.BLOEDBEELD) window.BLOEDBEELD.teken(naam, cv, t, opt || {});
+  else { window.BLOEDWACHT = (window.BLOEDWACHT || []).filter(function (a) { return a[1] !== cv; }); window.BLOEDWACHT.push([naam, cv, t, opt || {}]); }
+}
 /* punt op een lijn van punten, f van 0 tot 1 */
 function opLijn(pts, f) {
   var lens = [], tot = 0;
@@ -170,23 +177,10 @@ F.vaten = function (opt) {
 
 /* van slagader via haarvaten naar ader */
 F.netwerk = function () {
-  var s = svgOpen('0 0 600 300', 'Van slagader naar haarvaten naar ader. Een grote slagader vertakt in kleine slagaders, die vertakken in een netwerk van haarvaten. Die komen samen in kleine aders en een grote ader. De kleur verandert van rood naar blauw.');
-  s += '<defs><linearGradient id="nw-g" x1="0" x2="1"><stop offset="0" stop-color="var(--rijk)"/><stop offset="1" stop-color="var(--arm)"/></linearGradient></defs>';
-  s += '<path d="M10 150 H120" stroke="' + RIJK + '" stroke-width="26" fill="none"/>';
-  s += '<path d="M115 150 C150 150 160 90 200 90 M115 150 C150 150 160 210 200 210" stroke="' + RIJK + '" stroke-width="14" fill="none"/>';
-  var n = '';
-  [[90, -1], [90, 1], [210, -1], [210, 1]].forEach(function (p) {
-    for (var i = 0; i < 4; i++) {
-      var y0 = p[0], dy = (i - 1.5) * 13;
-      n += '<path d="M198 ' + y0 + ' C240 ' + (y0 + dy * 2) + ' 280 ' + (y0 - dy * 2) + ' 300 ' + (y0 + dy) + ' S360 ' + (y0 - dy) + ' 402 ' + y0 + '" stroke="url(#nw-g)" stroke-width="3" fill="none"/>';
-    }
-  });
-  s += n;
-  s += '<path d="M400 90 C440 90 450 150 485 150 M400 210 C440 210 450 150 485 150" stroke="' + ARM + '" stroke-width="14" fill="none"/><path d="M480 150 H590" stroke="' + ARM + '" stroke-width="26" fill="none"/>';
-  s += T(60, 120, 'grote slagader', 'middle', 'k vet') + T(170, 60, 'kleine slagaders', 'middle', 'k') + T(300, 32, 'haarvaten', 'middle', 'k vet') + T(430, 60, 'kleine aders', 'middle', 'k') + T(540, 120, 'grote ader', 'middle', 'k vet');
-  s += pijl(20, 270, 120, 270, RIJK) + T(130, 275, 'vanaf het hart', 'start', 'k') + pijl(480, 270, 580, 270, ARM) + T(470, 275, 'naar het hart', 'end', 'k');
-  s += '</svg>';
-  return {svg: s};
+  return {svg: doek(460, 436, 'Een slagader vertakt in kleine slagaders en daarna in heel veel haarvaten. Die komen samen in kleine aders en een ader. In de slagader stromen de bloedcellen snel. In de haarvaten stromen ze langzaam en achter elkaar. Daar gaat zuurstof uit het bloed en koolstofdioxide erin. In de ader stroomt het bloed weer sneller.'), start: function (root) {
+    var cv = q(root, 'canvas');
+    return speler(root, function (t) { opDoek('netwerk', cv, t); }, {stil: 6}).stop;
+  }};
 };
 
 /* ================= KLEPPEN IN EEN ADER ================= */
@@ -224,24 +218,9 @@ F.klepader = function () {
 
 /* ================= STELSELS WERKEN SAMEN ================= */
 F.stelsels = function () {
-  var s = svgOpen('0 0 600 440', 'Schema: het ademhalingsstelsel neemt zuurstof op en geeft koolstofdioxide af. Het verteringsstelsel neemt voedingsstoffen op. Het hart pompt het bloed rond. Het bloed brengt zuurstof en voedingsstoffen naar de spiercellen. De spieren geven koolstofdioxide en afvalstoffen af aan het bloed. De nieren halen afvalstoffen uit het bloed.');
-  function blok(x, y, w, t1, t2, kl) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="64" rx="12" fill="#fff" stroke="' + (kl || 'var(--ol-line)') + '" stroke-width="2.5"/>' + T(x + w / 2, y + 28, t1, 'middle', 'vet') + T(x + w / 2, y + 48, t2, 'middle', 'k zacht'); }
-  s += '<ellipse cx="300" cy="220" rx="150" ry="95" fill="none" stroke="var(--ol-line)" stroke-width="22"/>';
-  s += '<path class="ring" d="M300 125 A150 95 0 1 1 299.9 125" fill="none" stroke="' + RIJK + '" stroke-width="6" stroke-dasharray="14 12"/>';
-  s += blok(220, 188, 160, 'hart', 'pompt het bloed rond', '#7c2430');
-  s += blok(20, 20, 200, 'ademhalingsstelsel', 'longen');
-  s += blok(380, 20, 200, 'verteringsstelsel', 'dunne darm');
-  s += blok(20, 360, 200, 'spierstelsel', 'spiercellen bewegen');
-  s += blok(380, 360, 200, 'nieren', 'urine');
-  s += pijl(120, 86, 180, 150, RIJK) + T(165, 108, 'zuurstof', 'start', 'k') + pijl(160, 165, 100, 100, ARM) + T(35, 130, 'koolstofdioxide', 'start', 'k');
-  s += pijl(480, 86, 420, 150, 'var(--ol-hint)') + T(440, 108, 'voedingsstoffen', 'start', 'k');
-  s += pijl(180, 295, 120, 356, RIJK) + T(16, 312, 'zuurstof en', 'start', 'k') + T(16, 328, 'voedingsstoffen', 'start', 'k');
-  s += pijl(140, 356, 200, 300, ARM) + T(206, 340, 'koolstofdioxide,', 'start', 'k') + T(206, 356, 'afvalstoffen', 'start', 'k');
-  s += pijl(420, 295, 480, 356, 'var(--ol-hint)') + T(498, 312, 'afvalstoffen', 'start', 'k');
-  s += '</svg>';
-  return {svg: s, start: function (root) {
-    var r = q(root, '.ring');
-    return speler(root, function (t) { r.style.strokeDashoffset = (-t * 40).toFixed(1); }, {stil: 0}).stop;
+  return {svg: doek(460, 640, 'Het hart pompt bloed in twee rondjes. Klein rondje: naar de longen en terug. Daar gaat zuurstof het bloed in en koolstofdioxide eruit. Groot rondje: naar de organen en terug. In de dunne darm gaan voedingsstoffen het bloed in. De spieren nemen zuurstof en voedingsstoffen op en geven koolstofdioxide en afvalstoffen af. De nieren halen afvalstoffen uit het bloed.'), start: function (root) {
+    var cv = q(root, 'canvas');
+    return speler(root, function (t) { opDoek('stelsels', cv, t); }, {stil: 3}).stop;
   }};
 };
 
@@ -325,113 +304,34 @@ F.cellen = function () {
 /* ================= BLOEDSTOLLING (4 stappen) ================= */
 F.stolling = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 560 360', 'Bloedstolling in vier stappen. 1: er is een wond in de huid en het bloedvat, er komt bloed uit. 2: bloedplaatjes plakken vast aan de wand van de wond. 3: er ontstaat een prop van bloedplaatjes, die de bloeding stopt. 4: bloedplaatjes geven stofjes af waardoor eiwitdraden ontstaan. De draden trekken samen en er ontstaat een korstje.');
-  s += '<rect x="0" y="40" width="560" height="70" fill="#f1d3c2"/><rect x="0" y="110" width="560" height="60" fill="#e7b9a5"/>';
-  s += '<path d="M0 200 H230 M330 200 H560 M0 300 H560" stroke="#7c2430" stroke-width="6"/><rect x="0" y="203" width="560" height="94" fill="var(--rijk-bg)"/>';
-  s += '<path class="wond" d="M230 40 L250 200 H310 L330 40 Z" fill="#fff"/>';
-  s += '<path class="wondrand" d="M230 40 L250 200 M330 40 L310 200" stroke="#7c2430" stroke-width="3" fill="none"/>';
-  s += '<g class="uitbloed"></g><g class="pltjs"></g><g class="draden" fill="none" stroke="#d8a23a" stroke-width="2"></g>';
-  s += '<path class="korst" d="M228 34 C250 20 310 20 332 34 L322 70 H238 Z" fill="#7a2a1a" opacity="0"/>';
-  s += '<g class="stap-t">' + T(280, 345, '', 'middle', 'vet') + '</g>' + T(20, 30, 'huid', 'start', 'k') + T(20, 250, 'bloedvat', 'start', 'k');
-  s += '</svg>';
+  var TITELS = ['1 · Er komt bloed uit de wond.', '2 · Bloedplaatjes plakken vast aan de wand van de wond.', '3 · Er ontstaat een prop. De bloeding stopt.', '4 · Eiwitdraden trekken de wond dicht: een korstje.'], DUUR = 4.5;
+  var s = doek(460, 372, 'Een wondje gaat dicht in vier stappen. 1: er komt bloed uit de wond. 2: bloedplaatjes plakken vast aan de wand van de wond. 3: er ontstaat een prop van bloedplaatjes, die de bloeding stopt. 4: er ontstaan eiwitdraden. Ze houden rode bloedcellen vast en trekken de wond dicht. Bovenop ontstaat een korstje.') +
+    '<p class="tk-stap"></p>';
   return {svg: s, start: function (root) {
-    var svg = q(root, 'svg'), pl = q(svg, '.pltjs'), ub = q(svg, '.uitbloed'), dr = q(svg, '.draden'), korst = q(svg, '.korst'), tt = q(svg, '.stap-t text'), wond = q(svg, '.wond');
-    var P = [], i;
-    for (i = 0; i < 26; i++) P.push({x0: 30 + i * 21, y0: 220 + (i * 37) % 70, doel: [240 + (i % 5) * 18 + (i % 3) * 4, 180 - Math.floor(i / 5) * 26 + (i % 2) * 8]});
-    var titels = ['1 · Er komt bloed uit de wond.', '2 · Bloedplaatjes plakken vast aan de wand van de wond.', '3 · Er ontstaat een prop. De bloeding stopt.', '4 · Eiwitdraden trekken de wond dicht: een korstje.'];
+    var cv = q(root, 'canvas'), tt = q(root, '.tk-stap'), was = -1;
     function zet(t) {
-      var stap = Math.min(3, Math.floor(t / 3)), u = (t % 3) / 3;
-      if (t >= 12) { stap = 3; u = 1; }
-      tt.textContent = titels[stap];
-      if (opt.opStap) opt.opStap(stap);
-      var h = '';
-      var bl = stap === 0 ? u : stap === 1 ? 1 - u * .4 : stap === 2 ? .6 - u * .6 : 0;
-      for (i = 0; i < 6; i++) h += '<ellipse cx="' + (260 + i * 7) + '" cy="' + (190 - bl * (40 + i * 22)) + '" rx="8" ry="6" fill="#c9302c" opacity="' + (bl > .02 ? 1 : 0) + '"/>';
-      ub.innerHTML = h;
-      var ph = '';
-      P.forEach(function (p, k) {
-        var f = stap === 0 ? 0 : stap === 1 ? zacht(u * 1.6 - k * .02) * (k < 10 ? 1 : 0) : stap === 2 ? (k < 10 ? 1 : zacht(u * 1.6 - (k - 10) * .03)) : 1;
-        var x = lerp(p.x0 + (stap === 0 ? Math.sin(t * 2 + k) * 6 : 0), p.doel[0], f), y = lerp(p.y0, p.doel[1], f);
-        ph += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7" ry="4.5" fill="#b88bd1" stroke="#6a4c93" stroke-width="1"/>';
-      });
-      pl.innerHTML = ph;
-      var dh = '';
-      if (stap === 3) {
-        for (i = 0; i < 9; i++) { var yy = 60 + i * 15, sq = lerp(1, .8, u); dh += '<path d="M' + (236 + i * 2) + ' ' + yy + ' C270 ' + (yy - 12 * sq) + ' 290 ' + (yy + 12 * sq) + ' ' + (324 - i * 2) + ' ' + yy + '"/>'; }
-      }
-      dr.innerHTML = dh; dr.style.opacity = stap === 3 ? Math.min(1, u * 2) : 0;
-      korst.setAttribute('opacity', stap === 3 ? zacht(u * 1.5 - .5) : 0);
-      wond.setAttribute('transform', stap === 3 ? 'translate(280 40) scale(' + lerp(1, .82, zacht(u)) + ' 1) translate(-280 -40)' : '');
+      var k = opt.stap != null ? opt.stap : Math.min(3, Math.floor(t / DUUR));
+      if (k !== was) { was = k; tt.textContent = TITELS[k]; if (opt.opStap) opt.opStap(k); }
+      opDoek('stolling', cv, t, opt.stap != null ? {stap: opt.stap} : {});
     }
-    if (opt.stap != null) { zet(opt.stap * 3 + 2.99); return; }
-    return speler(root, zet, {duur: 12.5, stil: 12.5}).stop;
+    if (opt.stap != null) { zet(0); return; }
+    return speler(root, zet, {duur: DUUR * 4, stil: DUUR * 4}).stop;
   }};
 };
 
 /* ================= ZUURSTOF EN HEMOGLOBINE ================= */
 F.hemo = function () {
-  var s = svgOpen('0 0 600 300', 'Een rode bloedcel stroomt door een haarvat. Links ligt het haarvat langs een longblaasje: zuurstof gaat aan de hemoglobine in de rode bloedcel vastzitten. Rechts ligt het haarvat langs lichaamscellen: de rode bloedcel geeft de zuurstof weer af.');
-  s += '<rect x="20" y="20" width="200" height="90" rx="40" fill="#e8f2fb" stroke="#7aa3c8" stroke-width="2"/>' + T(120, 60, 'longblaasje', 'middle', 'k vet') + T(120, 80, 'veel zuurstof', 'middle', 'k');
-  for (var i = 0; i < 4; i++) s += '<rect x="' + (380 + i * 52) + '" y="20" width="46" height="90" rx="8" fill="#f6e6d6" stroke="#b08a6a" stroke-width="2"/>';
-  s += T(480, 132, 'lichaamscellen', 'middle', 'k vet');
-  s += '<defs><linearGradient id="hm-g" x1="0" x2="1"><stop offset=".3" stop-color="var(--arm-bg)"/><stop offset=".4" stop-color="var(--rijk-bg)"/><stop offset=".7" stop-color="var(--rijk-bg)"/><stop offset=".8" stop-color="var(--arm-bg)"/></linearGradient></defs>';
-  s += '<rect x="0" y="150" width="600" height="70" fill="url(#hm-g)"/><path d="M0 150 H600 M0 220 H600" stroke="#7c2430" stroke-width="3"/>' + T(300, 250, 'haarvat', 'middle', 'k vet');
-  s += '<g class="hrbc"></g><g class="o2s"></g>';
-  s += pijl(30, 280, 130, 280, 'var(--ol-ink)') + T(140, 285, 'stroomrichting', 'start', 'k');
-  s += '<text class="hm-t k vet" x="590" y="285" text-anchor="end"></text></svg>';
-  return {svg: s, start: function (root) {
-    var c = q(root, '.hrbc'), o = q(root, '.o2s'), tt = q(root, '.hm-t');
-    return speler(root, function (t) {
-      // Vier zuurstofmoleculen: elk stapt in bij het longblaasje, reist mee met de rode bloedcel en stapt uit bij een lichaamscel.
-      var x = ((t * 70) % 700) - 50, k, oh = '', vast = 0;
-      for (k = 0; k < 4; k++) {
-        var XL = 95 + k * 28, XR = 403 + k * 52, dx = -12 + (k % 2) * 24, dy = 175 + Math.floor(k / 2) * 20;
-        var inn = klem((x - XL + 45) / 45), uit = klem((x - XR) / 45);
-        if (uit > 0) oh += '<circle cx="' + lerp(x + dx, XR, uit).toFixed(1) + '" cy="' + lerp(dy, 66, uit).toFixed(1) + '" r="5" fill="#2a8fd6" stroke="#fff"/>';
-        else oh += '<circle cx="' + lerp(XL, x + dx, inn).toFixed(1) + '" cy="' + lerp(92, dy, inn).toFixed(1) + '" r="5" fill="#2a8fd6" stroke="#fff"/>';
-        if (inn >= 1 && uit <= 0) vast++;
-      }
-      // in het longblaasje blijft zuurstof genoeg
-      for (k = 0; k < 6; k++) oh += '<circle cx="' + (46 + k * 30) + '" cy="' + (38 + Math.sin(t * 1.2 + k * 2) * 6).toFixed(1) + '" r="5" fill="#2a8fd6"/>';
-      c.innerHTML = rbc(x, 185, 26, vast > 1 ? '#d42e2a' : '#8e1f2a');
-      o.innerHTML = oh;
-      tt.textContent = x > 400 ? 'zuurstof gaat naar de cellen' : vast < 2 ? 'zuurstofarm: donkerrood' : vast > 1 ? 'zuurstof vast aan hemoglobine: helderrood' : 'zuurstof gaat naar de cellen';
-    }, {stil: 4}).stop;
+  return {svg: doek(460, 420, 'Rode bloedcellen stromen door een haarvat. Links, langs een longblaasje, stapt zuurstof in: de cellen worden helderrood. Rechts, langs lichaamscellen, stapt de zuurstof uit: de cellen worden donkerrood. Eronder staat hemoglobine van dichtbij, met plaats voor vier keer zuurstof.'), start: function (root) {
+    var cv = q(root, 'canvas');
+    return speler(root, function (t) { opDoek('hemo', cv, t); }, {stil: 5}).stop;
   }};
 };
 
 /* ================= GASWISSELING (H9) ================= */
 F.gaswisseling = function () {
-  var s = svgOpen('0 0 600 320', 'Gaswisseling. Links een longblaasje met daaromheen een haarvat: zuurstof gaat van het longblaasje naar het bloed, koolstofdioxide van het bloed naar het longblaasje. Rechts een haarvat in een spier: zuurstof gaat van het bloed naar de lichaamscellen, koolstofdioxide van de cellen naar het bloed.');
-  s += '<circle cx="150" cy="150" r="90" fill="#e8f2fb" stroke="#7aa3c8" stroke-width="3"/>' + T(150, 150, 'longblaasje', 'middle', 'k vet');
-  s += '<path d="M40 270 C40 160 60 60 150 50 C240 60 260 160 260 270" stroke="url(#gw-g)" stroke-width="18" fill="none"/>';
-  s += '<defs><linearGradient id="gw-g" x1="0" x2="1"><stop offset=".1" stop-color="var(--arm)"/><stop offset=".9" stop-color="var(--rijk)"/></linearGradient></defs>';
-  s += T(60, 26, 'zuurstof → bloed', 'start', 'k') + T(170, 200, 'koolstofdioxide', 'middle', 'k') + T(170, 216, '→ longblaasje', 'middle', 'k');
-  for (var i = 0; i < 4; i++) s += '<rect x="' + (350 + (i % 2) * 110) + '" y="' + (40 + Math.floor(i / 2) * 140) + '" width="100" height="100" rx="10" fill="#f6e6d6" stroke="#b08a6a" stroke-width="2"/>';
-  s += '<rect x="443" y="20" width="14" height="280" fill="url(#gw-g2)"/><defs><linearGradient id="gw-g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rijk)"/><stop offset="1" stop-color="var(--arm)"/></linearGradient></defs>';
-  s += T(470, 156, 'haarvat in', 'start', 'k') + T(470, 172, 'een spier', 'start', 'k') + '<g class="gw"></g>';
-  s += T(300, 312, 'blauw = zuurstof · grijs = koolstofdioxide', 'middle', 'k zacht') + '</svg>';
-  // Punt op het haarvat om het longblaasje heen, f van 0 (aankomst) tot 1 (vertrek).
-  function boog(f) {
-    var P = f < .5 ? [[40, 270], [40, 160], [60, 60], [150, 50]] : [[150, 50], [240, 60], [260, 160], [260, 270]], u = f < .5 ? f * 2 : f * 2 - 1, v = 1 - u;
-    return [0, 1].map(function (i) { return v * v * v * P[0][i] + 3 * v * v * u * P[1][i] + 3 * v * u * u * P[2][i] + u * u * u * P[3][i]; });
-  }
-  function gas(x, y, kl, op) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + kl + '" stroke="#fff" opacity="' + op.toFixed(2) + '"/>'; }
-  return {svg: s, start: function (root) {
-    var g = q(root, '.gw');
-    return speler(root, function (t) {
-      var h = '', k, f, p, u;
-      for (k = 0; k < 7; k++) { f = (t * .09 + k / 7) % 1; p = boog(f); h += rbc(p[0].toFixed(1), p[1].toFixed(1), 8, f < .5 ? '#8e1f2a' : '#d42e2a'); f = (t * .12 + k / 7) % 1; h += rbc(450, (20 + f * 280).toFixed(1), 6.5, f < .5 ? '#d42e2a' : '#8e1f2a'); }
-      for (k = 0; k < 8; k++) {
-        u = (t * .3 + k / 8) % 1; var op = Math.min(1, u * 5, (1 - u) * 5), a = boog(.3 + (k % 4) * .1), uit = k % 2;
-        // long: zuurstof naar het bloed, koolstofdioxide naar het longblaasje
-        h += uit ? gas(lerp(a[0], 150 + (k - 4) * 9, u), lerp(a[1], 118, u), '#666', op) : gas(lerp(150 + (k - 3) * 9, a[0], u), lerp(118, a[1], u), '#2a8fd6', op);
-        // spier: zuurstof naar de cellen, koolstofdioxide naar het bloed
-        var kant = k % 4 < 2 ? -1 : 1, y = k < 4 ? 90 : 230, cx = 450 + kant * 52, dy = uit ? 22 : -14;
-        h += uit ? gas(lerp(cx, 450, u), y + dy, '#666', op) : gas(lerp(450, cx, u), y + dy, '#2a8fd6', op);
-      }
-      g.innerHTML = h;
-    }, {stil: 2}).stop;
+  return {svg: doek(460, 520, 'Boven: een haarvat langs een longblaasje. Zuurstof gaat van de lucht naar het bloed, koolstofdioxide van het bloed naar de lucht. Onder: een haarvat langs spiercellen. Zuurstof gaat van het bloed naar de cellen, koolstofdioxide van de cellen naar het bloed.'), start: function (root) {
+    var cv = q(root, 'canvas');
+    return speler(root, function (t) { opDoek('gaswisseling', cv, t); }, {stil: 4}).stop;
   }};
 };
 

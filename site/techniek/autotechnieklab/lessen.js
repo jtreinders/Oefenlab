@@ -40,7 +40,7 @@ export const lessons = {
     depth: 'Bij vooruit draaien is de normaalkracht in dit model F / (1 − 0,8μ) voor de oplopende schoen en F / (1 + 0,8μ) voor de aflopende schoen. F is de kracht per zuiger.',
   },
   abs: {
-    title: 'ABS', visual: 'Wielsensor, regelaar en remventiel',
+    title: 'ABS', visual: 'Wielsensor, regelaar en remcircuit',
     intro: 'Vergelijk twee noodstops vanaf hetzelfde punt. Lees af wanneer een wiel blokkeert en wat ABS dan doet.',
     controls: [
       range('speed', 'Beginsnelheid', 'km/h', 80, 20, 100, 5),
@@ -53,7 +53,7 @@ export const lessons = {
     steps: [
       [0, 'Sensor meet wieltoerental', 'Ieder wiel heeft een toerentalsensor. De regelaar vergelijkt in deze proef de snelheid van de wielomtrek met een schatting van de voertuigsnelheid.'],
       [0.65, 'Slip loopt op', 'Bij remmen draait het wiel langzamer dan bij vrij rollen. Met 0% slip rolt het vrij. Bij 100% slip staat het wiel stil terwijl de auto nog schuift.'],
-      [1.32, 'Regelaar stuurt het ventiel', 'Bij te veel slip verlaagt ABS de remdruk. Het wiel kan weer sneller draaien. Daarna houdt de regelaar de druk vast of bouwt hem weer op. Bekijk de pieken in de drukgrafiek.'],
+      [1.32, 'Regelaar stuurt het ventiel', 'Bij te veel slip verlaagt ABS de remdruk: de <strong>inlaatklep</strong> gaat dicht en de <strong>uitlaatklep</strong> gaat open. De <strong>pomp</strong> duwt de remvloeistof terug. Het wiel kan weer sneller draaien. Daarna houdt de regelaar de druk vast (beide kleppen dicht) of bouwt hem weer op (inlaatklep open). Bekijk de pieken in de drukgrafiek.'],
       ['end', 'Vergelijk remweg én slip', 'Een rollend wiel houdt doorgaans meer zijdelingse grip dan een geblokkeerd wiel. Op los grind kan een geblokkeerd wiel grind voor zich opstuwen. Daardoor kan in die situatie de remweg zonder ABS korter zijn.'],
     ],
     depth: 'Slip = (v − ωr) / v. Bij stilstand toont het lab 0% om deling door nul te vermijden. Het ventiel wordt 40 keer per seconde beoordeeld. De vaste regelband is 12% tot 17% slip.',
