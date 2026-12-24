@@ -89,6 +89,15 @@ function draw() {
     }
   });
   ctx.setLineDash([]);
+  if (Sol.showNodeLabels) {
+    const labeled = new Set();
+    for (const e of els) e._t.forEach((point, index) => {
+      const node = e._n[index];
+      if (labeled.has(node)) return;
+      labeled.add(node);
+      haloText('K' + (node + 1), point.x, point.y - 17 / cam.s, 13 / cam.s, '#243e69', 'bold');
+    });
+  }
   drawFlow();
   for (const e of els) if (e instanceof DigiMeter || e.onTop) drawEl(e);   // display (en meetpennen) boven de elektronen
   // selectie + draaihendel
@@ -525,6 +534,7 @@ function frame(t) {
   for (const e of Circuit.elements) e.update(dt);
   stepFlow(dt);
   draw();
+  Sol.afterAudit?.();
   refreshEdit();
   const wmsg = Circuit.elements.map(e => e.warn()).find(s => s);
   const wb = $('#warnbox'); if (OefenlabAnimatie.now() > meldingTot) { wb.hidden = !wmsg; if (wmsg) wb.textContent = wmsg; }

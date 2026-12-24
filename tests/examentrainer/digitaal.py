@@ -8,7 +8,7 @@ Getest:
 2. examen KB 2023 openen, meerkeuze en keuzelijst beantwoorden, markeren, antwoord typen met het letterplankje,
    rekenmachine (eigen parser) en uitkomst invoegen, formulekaart, meetlat, vergroten;
 3. antwoorden blijven bewaard na herladen;
-   tekenen op de uitwerkbijlage (pijl, punt, gum, symbolen, tekst; toetsenbord) op examengrootte;
+   uitwerkbijlage als invulvakken en markeerstift; tekenen op de uitwerkbijlage (pijl, punt, gum, symbolen, tekst; toetsenbord) op examengrootte;
 4. inleveren: meerkeuze en keuzelijst automatisch nagekeken, rubric-vinkjes, zelf punten geven, score in het overzicht,
    punten ook in Mijn voortgang van de Examentrainer;
 5. op 1280 en 390 px: geen JavaScript-fouten, niets van een ander domein, geen horizontaal scrollen;
@@ -62,7 +62,8 @@ async def geen_hscroll(pg, wat):
 
 
 async def naar_vraag(pg, nr):
-    await pg.click(f'#dg-numlijst button:text-is("{nr}")')
+    # op een breed scherm staan er vijf nummers in beeld; de rest is verborgen
+    await pg.evaluate('n=>[...document.querySelectorAll("#dg-numlijst button")].find(b=>b.textContent===n).click()', str(nr))
     await pg.wait_for_selector('#dg-vraagscherm:not([hidden])')
 
 
@@ -108,7 +109,7 @@ async def hoofd(b, basis):
     await foto(pg, '1280-keuzelijst')
     # rekenvraag + rekenmachine + letterplankje
     reken = await pg.evaluate('DGTest.staat().vragen.findIndex(q=>DGTest.soort(q).type==="reken")')
-    await pg.click(f'#dg-numlijst [data-i="{reken}"]')
+    await pg.evaluate('i=>document.querySelector(`#dg-numlijst [data-i="${i}"]`).click()', reken)
     await pg.click('#t-reken')
     await pg.fill('#rk-invoer', '12×3,5'); await pg.press('#rk-invoer', 'Enter')
     check(await pg.inner_text('#rk-uit') == '42', 'rekenmachine: 12×3,5 = 42')
@@ -199,17 +200,25 @@ async def hoofd(b, basis):
     await foto(p2, '1280-hokjes')
     check(not p2._fouten, f'geen fouten bij hokjes ({p2._fouten[:2]})')
     await p2.close()
-    # invullen met tekst
+    # invullen in het schema van de uitwerkbijlage: echte invulvakken (digitaal-vormen.js)
     await naar_vraag(pg, '16')
-    await pg.wait_for_selector('.dg-doek img')
-    await pg.click('.dg-tk[data-tool="tekst"]')
-    d = await pg.eval_on_selector('.dg-doek', 'd=>{const r=d.getBoundingClientRect();return [r.left,r.top]}')
-    await pg.mouse.click(d[0] + 120, d[1] + 60)
-    await pg.keyboard.type('chemische energie'); await pg.keyboard.press('Enter')
-    v16 = await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-16"].b)[0]')
-    check(len(v16) == 1 and v16[0]['tekst'] == 'chemische energie', 'tekst in de uitwerkbijlage gezet')
+    vakken = pg.locator('#dg-vorm .dg-opbeeld')
+    check(await vakken.count() == 3, 'uitwerkbijlage als invulvakken: drie vakken in het energieschema')
+    await vakken.nth(0).fill('chemische energie')
+    v16 = await pg.evaluate(f'DGTest.staat().st.antw["{EX}-16"].f')
+    check(v16 == ['chemische energie', None, None], 'antwoord in het invulvak bewaard')
     check(await pg.evaluate('document.querySelector("#dg-numlijst [data-i=\'15\']").classList.contains("is-antw")'), 'invulvraag staat op beantwoord')
     await foto(pg, '1280-invullen')
+    # markeerstift: selecteren maakt geel, klikken haalt het weg
+    if await pg.is_enabled('#t-stift'):
+        await pg.click('#t-stift')
+        r = await pg.eval_on_selector('#dg-vraaginhoud p:not(.dg-vraagnr)', 'p=>{const r=p.getBoundingClientRect();return [r.left,r.top]}')
+        await pg.mouse.move(r[0] + 3, r[1] + 10); await pg.mouse.down(); await pg.mouse.move(r[0] + 120, r[1] + 10, steps=5); await pg.mouse.up()
+        await pg.wait_for_timeout(80)
+        check(len(await pg.evaluate(f'(DGTest.staat().st.stift||{{}})["{EX}-16"]||[]')) == 1, 'markeerstift: selectie wordt geel')
+        await pg.mouse.click(r[0] + 40, r[1] + 10); await pg.wait_for_timeout(80)
+        check(await pg.evaluate(f'DGTest.staat().st.stift["{EX}-16"].length') == 0, 'markeerstift: klik haalt het geel weg')
+        await pg.click('#t-stift')
     # kromme zoals bij het digitale examen: eerst recht van punt naar punt, dan het midden opzij trekken
     await naar_vraag(pg, '21'); await pg.wait_for_selector('.dg-doek img')
     await pg.click('.dg-tk[data-tool="kromme"]')
@@ -251,7 +260,7 @@ async def hoofd(b, basis):
     await naar_vraag(pg, '10')
     check('Het goede antwoord is C' in await pg.inner_text('#dg-nakijk'), 'nakijken: goede antwoord bij een foute meerkeuze')
     check(await pg.is_disabled('input[value="A"]'), 'na inleveren kun je niets meer veranderen')
-    await pg.click(f'#dg-numlijst [data-i="{reken}"]')
+    await pg.evaluate('i=>document.querySelector(`#dg-numlijst [data-i="${i}"]`).click()', reken)
     await pg.click('#score button[data-p="1"]')
     await foto(pg, '1280-nakijken')
     await naar_vraag(pg, '3'); await pg.wait_for_selector('.dg-teken')

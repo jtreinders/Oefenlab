@@ -390,10 +390,10 @@ F.verbranding = function (opt) {
     return speler(root, function (t) {
       var f = (t * 0.25) % 1, h = '';
       var inF = klem(f / 0.45), uitF = klem((f - 0.55) / 0.45);
-      h += '<g transform="translate(' + lerp(30, 290, zacht(inF)).toFixed(1) + ' 120)" opacity="' + (f < .5 ? 1 : 0) + '"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#f1c232" stroke="#9a7a12"/></g>';
-      h += '<g transform="translate(' + lerp(30, 300, zacht(inF)).toFixed(1) + ' 156)" opacity="' + (f < .5 ? 1 : 0) + '">' + o2(6) + '</g>';
-      h += '<g transform="translate(' + lerp(340, 530, zacht(uitF)).toFixed(1) + ' 120)" opacity="' + (f > .5 ? 1 : 0) + '">' + co2(6) + '</g>';
-      h += '<g transform="translate(' + lerp(340, 530, zacht(uitF)).toFixed(1) + ' 158)" opacity="' + (f > .5 ? 1 : 0) + '"><circle r="7" fill="' + O + '"/><circle cx="-7" cy="6" r="4" fill="#fff" stroke="#999"/><circle cx="7" cy="6" r="4" fill="#fff" stroke="#999"/></g>';
+      h += '<g transform="translate(' + lerp(30, 304, zacht(inF)).toFixed(1) + ' ' + lerp(120, 144, zacht(inF)).toFixed(1) + ')" opacity="' + (f < .5 ? 1 : 0) + '"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#f1c232" stroke="#9a7a12"/></g>';
+      h += '<g transform="translate(' + lerp(30, 334, zacht(inF)).toFixed(1) + ' ' + lerp(156, 158, zacht(inF)).toFixed(1) + ')" opacity="' + (f < .5 ? 1 : 0) + '">' + o2(6) + '</g>';
+      h += '<g transform="translate(' + lerp(326, 530, zacht(uitF)).toFixed(1) + ' ' + lerp(142, 120, zacht(uitF)).toFixed(1) + ')" opacity="' + (f > .5 ? 1 : 0) + '">' + co2(6) + '</g>';
+      h += '<g transform="translate(' + lerp(326, 530, zacht(uitF)).toFixed(1) + ' 158)" opacity="' + (f > .5 ? 1 : 0) + '"><circle r="7" fill="' + O + '"/><circle cx="-7" cy="6" r="4" fill="#fff" stroke="#999"/><circle cx="7" cy="6" r="4" fill="#fff" stroke="#999"/></g>';
       var e = f > .45 && f < .75 ? 1 - Math.abs(f - .6) / .15 : 0;
       h += '<g opacity="' + e.toFixed(2) + '"><path d="M320 92 l-10 22 h12 l-8 22 l22 -30 h-12 l8 -14 z" fill="#f1c232" stroke="#9a7a12"/>' + T(352, 84, 'energie', 'start', 'vet') + '</g>';
       h += T(40, 96, 'glucose', 'start', 'k') + T(40, 186, 'zuurstof', 'start', 'k');

@@ -22,11 +22,13 @@ function motor(x,y,angle=0) {
     <g transform="translate(22 55) rotate(${angle})" fill="#95b3c5"><path d="M0 0q-10-12 0-17 13 3 0 17q12-10 17 0-3 13-17 0q10 12 0 17-13-3 0-17q-12 10-17 0 3-13 17 0Z"/><circle r="4" fill="#c0d0d8"/></g>
     ${steel(51,11,45,19)}${screw(58,18)}${screw(88,18)}`);
 }
-function gauge(x,y,name){
+// De wijzer verschijnt pas als deze druk gemeten is; anders verraadt hij het antwoord.
+function gauge(x,y,name,waarde,max){
+  const hoek=typeof waarde==='number'?-133+264*Math.min(1,Math.max(0,waarde/max)):null;
   return group(x,y,`<circle r="29" fill="url(#diag-steel)" stroke="#334d5e" stroke-width="2"/>
   <circle r="23" fill="#fcfdff" stroke="#5b7689"/>${Array.from({length:9},(_,i)=>`<path transform="rotate(${-133+i*33})" d="M0-19v4" stroke="#40586b"/>`).join('')}
-  <path d="M0 0l-10-8" stroke="#9e542d" stroke-width="2"/><circle r="3" fill="#425d71"/>
-  <text x="0" y="12" text-anchor="middle" font-size="9">${name}</text>`);
+  ${hoek===null?'<text y="-4" text-anchor="middle" font-size="13" font-weight="700">?</text>':`<path d="M0 3V-15" transform="rotate(${hoek})" stroke="#9e542d" stroke-width="2.5"/><circle r="3" fill="#425d71"/>`}
+  <text x="0" y="12" text-anchor="middle" font-size="9">${name}</text><text y="-34" text-anchor="middle" font-size="11">0 – ${max}</text>`);
 }
 function panel(x,y,name,labels){
   return group(x,y,shadow(59,106,65)+`<path d="M0 9L111 0l12 12v82l-12 12H0Z" fill="#8298a7" stroke="#364f61" stroke-width="2"/>
@@ -35,14 +37,14 @@ function panel(x,y,name,labels){
   ${labels.map((n,i)=>`<circle cx="${22+i*21}" cy="60" r="4" fill="#95aeb7" stroke="#4b6578"/><text x="${22+i*21}" y="80" text-anchor="middle" font-size="10">${n}</text>`).join('')}
   ${[20,37,54,71,88].map(x=>screw(x,94)).join('')}`);
 }
-const cylinder=(x,y,f,hydraulic=false)=>group(x,y,
+const cylinder=(x,y,f,hydraulic=false,onder=false)=>group(x,y,
   shadow(95,87,100)+steel(0,29,157,40)+
   `<rect x="10" y="35" width="136" height="28" rx="4" fill="#dee8ed" stroke="#405b6e"/>
   <rect x="12" y="37" width="${17+104*f}" height="24" fill="${hydraulic?'#efb06b':'#9ed0e1'}"/>
   ${steel(27+104*f,36,13,26,2)}
   ${steel(40+104*f,44,115-13*f,10,3)}
   ${steel(0,24,16,50)}${steel(143,24,16,50)}${screw(7,31)}${screw(150,31)}
-  <path d="M12 25V12h9v12m109 0V12h9v12" fill="#6d8799" stroke="#42596c" stroke-width="2"/>`);
+  <path d="M12 25V12h9v12${onder?'m109 49v13h9v-13':'m109 0V12h9v12'}" fill="#6d8799" stroke="#42596c" stroke-width="2"/>`);
 function electric(values){
   const light=values.current>.05&&values.load>7 ? Math.min(1,values.load/24) : 0;
   return `<path d="M121 71H496V117M496 151V183H121V157" fill="none" stroke="#496679" stroke-width="4"/>
@@ -66,19 +68,34 @@ function drivetrain(values,t){
     group(476,80,shadow(31,83,52)+`<ellipse cx="33" cy="43" rx="31" ry="45" fill="url(#diag-steel)" stroke="#425c6e" stroke-width="3"/><ellipse cx="45" cy="43" rx="22" ry="39" fill="#7d99ac" stroke="#425c6e" stroke-width="2"/><ellipse cx="45" cy="43" rx="8" ry="13" fill="#4b6376"/>`)+
     '<text x="94" y="185">Aandrijving</text><text x="241" y="185">Overbrenging</text><text x="364" y="185">Lager / encoder</text><text x="488" y="185">Belasting</text>';
 }
-function fluid(values,t,h,anim) {
-  const phase=-t*22;
+// Slang met streepjes die `weg` beeldpunten zijn opgeschoven. Zonder stroming blijven ze staan.
+const slang=(d,kleur,weg,naam)=>`<g data-slang="${naam}" data-weg="${weg.toFixed(1)}">${pipe(d,kleur,-weg)}</g>`;
+export function fluidStand(values,t,h,anim) {
   const normalized=values.position==='In'?0:values.position==='Halfweg'?.5:values.position==='Uit'?1:
     typeof values.speed==='number'?Math.max(0,Math.min(1,values.speed/160)):.5;
-  const f=anim.motion?anim.motion(t):values.speed<0?Math.max(.09,.8+t*values.speed/100):Math.min(t*.9,normalized);
-  return pipe('M113 126H283V98H391',h?'#bd7837':'#2786a3',values.flow?phase:0)+
-    pipe('M524 104V170H113V147',h?'#bd7837':'#2786a3',values.flow?-phase:0)+
+  const plek=tijd=>Math.max(0,Math.min(1,anim.motion?anim.motion(tijd):values.speed<0?Math.max(.09,.8+tijd*values.speed/100):Math.min(tijd*.9,normalized)));
+  const f=plek(t), beweegt=Math.abs(plek(t+.04)-plek(Math.max(0,t-.04)))>1e-4&&t>0;
+  // De streepjes schuiven mee met de zuiger en staan dus stil aan het eind van de slag.
+  // Alleen bij een lek gaat er nog lucht of olie de slang in terwijl de zuiger stilstaat of zakt.
+  const lekt=t>0&&(h?values.speed<0:!beweegt&&values.flow>100), slag=f*70;
+  return {f,beweegt,heen:h&&values.speed<0||!h&&values.flow>100?t*30:slag,terug:h&&values.speed<0?t*36:slag,lekt};
+}
+function fluid(values,t,h,anim,gemeten) {
+  const {f,beweegt,heen,terug}=fluidStand(values,t,h,anim);
+  const pers=h?'#bd7837':'#2786a3', afvoer=h?'#7d6136':'#8a5a3c';
+  // De werkelijke stand van de schuif is een meetpunt; het beeld toont hem pas na die meting.
+  const intrekken=gemeten.get('selector')==='Intrekken', kleurA=intrekken?afvoer:pers, kleurB=intrekken?pers:afvoer;
+  const schuif=intrekken?-7:7;
+  return slang('M150 132H242',pers,heen,'pers')+slang('M268 112V46H393V99',kleurA,heen,'A')+slang('M514 172V184H346V132H326',kleurB,terug,'B')+
+    slang(h?'M285 152V190H130V172':'M285 152V176',afvoer,terug,'afvoer')+
     (h?group(54,116,steel(0,0,104,57)+`<rect x="9" y="24" width="86" height="26" rx="3" fill="#ccb083"/><circle cx="49" cy="8" r="20" fill="url(#diag-steel)" stroke="#40586c" stroke-width="2"/><path d="M42 3l15 5-15 6z" fill="#466578"/>`):
-      group(47,96,steel(0,21,111,58,18)+steel(42,0,42,35)+screw(20,54)+screw(89,54)))+
-    gauge(178,87,h?'bar':'bar')+
-    group(244,106,steel(0,0,76,45)+`<path d="M9 10h26v24H9zm26 0h26v24H35zM16 28l10-13m18 13l10-13" fill="none" stroke="#425d71" stroke-width="2"/><rect x="-17" y="9" width="17" height="28" rx="3" fill="#6e899e"/>`)+
-    cylinder(377,87,Math.min(1,f),h)+gauge(365,73,'bar')+
-    '<text x="45" y="200">'+(h?'Pomp en reservoir':'Luchtverzorging')+'</text><text x="234" y="185">Stuurventiel</text><text x="423" y="185">Cilinder</text>';
+      group(47,96,steel(0,21,111,58,18)+steel(42,0,42,35)+screw(20,54)+screw(89,54))+steel(274,174,22,15,3)+(beweegt?'<path d="M285 191v11m-9-9l-7 8m25-8l7 8" stroke="#8a5a3c" stroke-width="2"/>':''))+
+    gauge(195,87,'bar',gemeten.get(h?'pump':'supply'),h?160:10)+'<path d="M195 116V126" stroke="#344c60" stroke-width="5"/>'+
+    group(242,110,steel(0,0,88,44)+`<rect x="7" y="7" width="74" height="30" rx="4" fill="#f4f8fb" stroke="#425d71"/>
+      <g data-schuif="${intrekken?'in':'uit'}" fill="none" stroke-width="5" stroke-linecap="round"><path d="${intrekken?'M10 22H78':'M10 22Q26 22 26 10'}" stroke="${pers}"/><path d="${intrekken?'M26 10Q28 34 43 36':'M78 22Q43 22 43 36'}" stroke="${afvoer}"/></g>
+      <rect x="${-20+schuif}" y="14" width="20" height="16" rx="3" fill="#6e899e" stroke="#425d71"/>`)+
+    cylinder(377,87,f,h,true)+gauge(330,46,'bar',gemeten.get(h?'valve':'cylinder'),h?160:10)+
+    '<text x="45" y="203">'+(h?'Pomp, reservoir':'Luchtverzorging')+'</text><text x="'+(h?172:180)+'" y="'+(h?181:172)+'">Stuurventiel</text><text x="425" y="203">Cilinder</text>'+(h?'':'<text x="304" y="201">Lucht uit</text>');
 }
 function sensor(kind){
   const shell=steel(8,30,82,35)+screw(15,35)+screw(83,35);
@@ -112,15 +129,20 @@ function electronics(id,values,t,sensorKind){
     (id==='plc'||id==='systematisch'?cylinder(456,91,Math.min(f,stroke*.8)):group(475,88,steel(0,12,101,68)+`<rect x="12" y="23" width="76" height="28" rx="3" fill="#c3dcd9"/><path d="M19 39h15l8-8 9 10h27" fill="none" stroke="#2a6263" stroke-width="2"/>`))+
     '<text x="52" y="196">Sensor / ingang</text><text x="189" y="196">Besturing</text><text x="327" y="196">Uitgang</text><text x="491" y="196">Proces</text>';
 }
-function heat(t,values){
+function heat(t,values,gemeten){
   const coil=(x,y)=>group(x,y,steel(0,0,88,83)+
     Array.from({length:7},(_,i)=>`<path d="M${12+i*11} 7v68" stroke="#5a788b" stroke-width="3"/>`).join(''));
-  return pipe('M110 101V61H270V51H443V99','#a45a36',-t*16)+
-    pipe('M110 142v31H443v-32','#317e9d',-t*16)+
-    coil(69,84)+motor(223,70,120*t)+coil(401,84)+gauge(519,76,'bar')+
-    `<circle cx="302" cy="173" r="14" fill="#ad9d7f" stroke="#40596c" stroke-width="2"/><path d="M293 167l18 13v-13l-18 13z" fill="#fff"/>
+  // Gas als stippen, vloeistof als strepen. Hoge druk is warm gekleurd, lage druk blauw.
+  const leiding=(d,kleur,gas,naam)=>`<g data-leiding="${naam}">${pipe(d,'none',0)}<path d="${d}" fill="none" stroke="${kleur}" stroke-width="${gas?4.5:6}" stroke-linecap="${gas?'round':'butt'}" stroke-dasharray="${gas?'0.1 9':'13 5'}" stroke-dashoffset="${-t*(gas?26:14)}"/></g>`;
+  const laag='#1f7da6', hoog='#c2521b';
+  return leiding('M157 112H214',laag,true,'zuig')+leiding('M368 112H401',hoog,true,'pers')+
+    leiding('M443 166V183H302',hoog,false,'vloeistof')+leiding('M302 183H110V166',laag,false,'inspuit')+
+    pipe('M604 154H489','#317e9d',-t*16)+pipe('M489 124H604','#c2521b',-t*16)+
+    coil(69,84)+motor(223,70,120*t)+coil(401,84)+gauge(519,72,'bar',gemeten.get('high'),50)+'<path d="M489 92H498" stroke="#344c60" stroke-width="5"/>'+
+    `<circle cx="302" cy="183" r="13" fill="#ad9d7f" stroke="#40596c" stroke-width="2"/><path d="M293 177l18 12v-12l-18 12z" fill="#fff"/>
     <path d="M55 108H21m12-6l-12 6 12 6m22 21H21m12-6l-12 6 12 6" fill="none" stroke="#417b98" stroke-width="3" opacity="${Math.min(1,values.flow/2100)}"/>
-    <text x="55" y="203">Verdamper</text><text x="221" y="203">Compressor</text><text x="408" y="203">Condensor</text><text x="452" y="147">Waterzijde</text>`;
+    <text x="55" y="204">Verdamper</text><text x="252" y="62">Compressor</text><text x="322" y="204">Expansieventiel</text><text x="440" y="204">Condensor</text><text x="558" y="112">Water uit</text><text x="558" y="178">Water in</text>
+    <text x="14" y="24">Stippen: gas · strepen: vloeistof</text><text x="14" y="42">Oranje: hoge druk · blauw: lage druk</text>`;
 }
 export function machine(parent,onPoint){
   const picture=svg(parent,'Installatie met genummerde meetlocaties','0 0 640 248');
@@ -132,9 +154,10 @@ export function machine(parent,onPoint){
   return (system,values,elapsed,state,scene)=>{
     const thermal=system.id==='thermografie'&&scene;
     const id=system.id;
+    const gemeten=new Map(state.history.filter(meting=>!state.repaired||meting.after).map(meting=>[meting.id,meting.value]));
     const draw=id==='elektrisch'?electric(values):['motor','trillingen','thermografie'].includes(id)?drivetrain(values,elapsed):
-      ['pneumatisch','hydraulisch'].includes(id)?fluid(values,elapsed,id==='hydraulisch',state.repaired?{}:state.current.animation):
-      id==='warmtepomp'?heat(elapsed,values):electronics(id,values,elapsed,state.current.values.sensor??'');
+      ['pneumatisch','hydraulisch'].includes(id)?fluid(values,elapsed,id==='hydraulisch',state.repaired?{}:state.current.animation,gemeten):
+      id==='warmtepomp'?heat(elapsed,values,gemeten):electronics(id,values,elapsed,state.current.values.sensor??'');
     const actualTemps=[values.connector,values.motor,values.bearing,values.shadow];
     const hot=thermal?actualTemps.map((temp,i)=>{
       const factor=Math.max(0,(temp-29)/60);

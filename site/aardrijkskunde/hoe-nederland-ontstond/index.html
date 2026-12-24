@@ -10,11 +10,13 @@
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <style>
+.sleutel{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:.95rem}.sleutel span{display:inline-flex;align-items:center;gap:6px}
+.film{position:relative}.film svg{display:block;width:100%;height:auto;border-radius:6px}.film text{font-family:inherit}.filmknop{margin:8px 0 2px;min-height:44px}.sleutel i.rond{width:14px;height:14px;border-radius:50%;border:1px solid #1d211c;display:inline-block}.echt{margin-top:10px}.echt summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}.echt img{display:block;max-width:100%;height:auto;border-radius:6px}@media (max-width:600px){.film text{font-size:30px!important}}
 .stage{height:auto;min-height:0;padding:8px;touch-action:manipulation;text-align:center}
 .vlak{position:relative;display:inline-block;max-width:100%;line-height:0}
 .vlak img{display:block;max-width:100%;max-height:min(66vh,620px);width:auto;height:auto;border-radius:6px}
 .vlak canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
-.vlak.klik img{cursor:crosshair}
+.vlak.klik img{cursor:crosshair}.vlak:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .speld{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #111;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .bron{font-size:.85rem;color:var(--ol-soft);padding:6px 14px 10px;margin:0;line-height:1.4}
 .jaar{font-family:Kalam,cursive;font-size:1.7rem;font-weight:700;margin:4px 0}
@@ -58,12 +60,13 @@
     <summary>Voor de docent: kaarten, modelgrenzen en bronnen</summary>
     <p><b>Kaarten.</b> De dertien kaarten zijn de <a href="https://www.cultureelerfgoed.nl/onderwerpen/b/bronnen-en-kaarten/overzicht/paleogeografische-kaarten">paleogeografische kaarten van Nederland 2.1</a>, Rijksdienst voor het Cultureel Erfgoed, CC BY 4.0. Het zijn reconstructies uit boringen en vondsten, geen metingen. De grenzen zijn dus onzeker, zeker bij de oudste kaarten. De namen in het lab zijn vereenvoudigd. Kwelders en riviervlakten hebben op de kaart dezelfde kleur, net als hoge duinen en rivierduinen.</p>
     <p><b>Klikken en grafiek.</b> Een klik geeft het landschap dat in een blok van 2 bij 2 kilometer het meest voorkomt. De oppervlakten zijn geteld in het kaartbeeld en afgerond: gebruik ze om te vergelijken, niet als exacte cijfers. De afstand tussen de tijdstappen is niet gelijk.</p>
-    <p><b>IJstijden.</b> De kaarten beginnen na de laatste ijstijd. Het landijs (ongeveer 150.000 jaar geleden) zie je daarom alleen terug in de vormen op de hoogtekaart. Jaartallen van ijs, terpen en dijken zijn afgerond.</p>
+    <p><b>IJstijden.</b> De kaarten beginnen na de laatste ijstijd. Het landijs (ongeveer 150.000 jaar geleden) zie je daarom alleen terug in de vormen op de hoogtekaart. Jaartallen van ijs, terpen en dijken zijn afgerond. De eerste terpen in Friesland en Groningen dateren van rond 600 v.Chr. (<a href="https://dbnl.org/tekst/sten009monu06_01/sten009monu06_01_0007.php">Monumenten in Nederland, Friesland</a>). De Beemster viel droog in 1612 (<a href="https://www.cultureelerfgoed.nl/binaries/cultureelerfgoed/documenten/publicaties/2017/01/01/nederlands-cultuurlandschap-in-vier-tijdlijnen/rce-4-tijdlijnen-nederlands-cultuurlandschap.pdf">RCE</a>) en Zuidelijk Flevoland in 1968 (<a href="https://www.flevolandsgeheugen.nl/page/12605/different-types-of-polders">Flevolands Geheugen</a>). De jaartallen bij de kaarten zijn die van de kaartenmaker.</p>
     <p><b>Luchtfoto’s en hoogtekaarten.</b> Luchtfoto: Beeldmateriaal.nl via PDOK, CC BY 4.0. Hoogte: Actueel Hoogtebestand Nederland (AHN), maaiveld, via PDOK, CC0. Van laag naar hoog: blauw, groen, geel, oranje, rood. De kleuren zijn per plek gelijk, maar het hoogteverschil is niet in meters af te lezen. Wit is water of bebouwing zonder maaiveldmeting.</p>
     <p><b>Grens Hoog en Laag.</b> Duinen en stuwwallen in het lage deel maken de grens ingewikkelder dan de gewone regel ‘hoger of lager dan 1 meter boven NAP’.</p>
     <p><b>Verder.</b> De proef <a href="../verdieping/index.html?proef=bodem">Bodem en landbouw</a> past bij Zuid-Limburg. Over dijken en sluizen gaat <a href="../waterbouwlab/index.html">Sluizen, dijken en polders</a>.</p>
     <p><b>Doorsneden.</b> De doorsneden van de stuwwal, de rivier en het veen zijn gemaakt met AI (ChatGPT). Het zijn modellen en geen echte plekken. De bodemdaling is vergroot: in het echt zakte veen in Nederland op veel plekken een paar meter in ongeveer duizend jaar. Het bakstenen huis staat er in alle drie de beelden om de daling te laten zien; zo’n huis stond er in de middeleeuwen niet. Houten palen kunnen gaan rotten als ze boven het grondwater komen.</p>
     <h3>Foto’s en beelden</h3><ul id="fotolijst"></ul>
+    <p><b>De bodem zakt.</b> De tekening is schematisch en de hoogte is uitgerekt. In het droge veen verteren plantenresten: daarbij komt CO₂ vrij. Daarnaast klinkt veen in, omdat het water eruit loopt. De tekening laat die twee oorzaken samen zien. Een oud huis staat niet altijd op palen tot in het zand.</p>
   </details>
 </div>
 
@@ -75,7 +78,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt uitleggen wat landijs, wind, zee en rivieren in Nederland hebben gevormd.</li><li>Je kunt grondsoorten herkennen en vertellen waar en hoe ze ontstonden.</li><li>Je kunt de ontwikkeling van het landschap na de ijstijd in de goede volgorde zetten.</li><li>Je kunt uitleggen hoe mensen Nederland hebben veranderd en welke problemen dat geeft.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../aardrijkskunde/van-berg-tot-zandkorrel/index.html">Van berg tot zandkorrel</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Aardrijkskunde onderzoeken</a></li></ul>
+<ul><li><a href="../../aardrijkskunde/van-berg-tot-zandkorrel/index.html">Van berg tot zandkorrel</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Rivier, kust, gletsjer en bodem</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>

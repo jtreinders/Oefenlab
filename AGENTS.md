@@ -1,10 +1,10 @@
 # AGENTS.md — Oefenlab (jtreinders.nl)
 
-**Mergen en publiceren (besluit JT 23-12-2026, gaat vóór alle andere afspraken hierover):** mergen naar `main` en publiceren vragen **geen afzonderlijke toestemming** meer. JT bekijkt het resultaat achteraf online. Merge dus zelf zodra de vereiste controles slagen en meld kort wat er online is gekomen. Publiceren gaat vanzelf na een merge. Alleen als dat mislukt of uitblijft, mag een agent `publiceer-automatisch.yml` op `main` (opnieuw) starten. Dit besluit gaat alleen over mergen en publiceren: de andere punten onder *Toestemming van JT blijft nodig voor* blijven gelden, net als de bescherming van de referentielabs.
+**Mergen en publiceren (besluit JT 23-12-2026, gaat vóór alle andere afspraken hierover):** mergen naar `main` en publiceren vragen **geen afzonderlijke toestemming** meer. JT bekijkt het resultaat achteraf online. Merge dus zelf zodra de vereiste controles slagen en meld kort wat er online is gekomen. Publiceren gaat vanzelf na een merge. Alleen als dat mislukt of uitblijft, mag een agent `publiceer-automatisch.yml` op `main` (opnieuw) starten. Dit besluit gaat alleen over mergen en publiceren: de andere punten onder *Toestemming van JT blijft nodig voor* blijven gelden.
 
 **Werkafspraken 14-11-2026 (zelfstandig uitvoeren en mergen; gaat vóór oudere, strengere afspraken hieronder en in `overdracht/ONTWIKKELAFSPRAKEN.md`):** JT is de enige projecteigenaar en geeft opdrachten. Copilot, Codex en Claude voeren die zelfstandig uit. **Zelfstandig uitvoeren en mergen, tenzij expliciet een besluit van JT nodig is.** De opdracht geldt als scope-akkoord; stel geen goedkeuringsvragen voor reguliere technische wijzigingen.
 - **Agents mogen zelfstandig:** branches maken; code en documentatie aanpassen binnen de opdracht; tests uitvoeren en fouten herstellen; pull requests openen; technische PR's mergen zodra de vereiste controles slagen; eigen tijdelijke branches opruimen; bestaande veilige controles handmatig starten (zie *Geblokkeerde workflowrun*).
-- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden inhoudelijke of visuele goedkeuringen (zoals de referentielabs).
+- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden inhoudelijke of visuele goedkeuringen (zoals Straling).
 - **Veiligheidsvoorwaarden voor merge:** geen bekende kritieke fouten; geen onopgeloste conflicten; verplichte controles niet omzeilen; controleer vóór merge dat de branch actueel is met `main` (werk bij en test opnieuw als dat niet zo is); praktijkvalidatie mag na publicatie (zie hieronder).
 - **Geblokkeerde workflowrun:** PR's van agents krijgen op `pull_request` vaak status `action_required` zonder jobs (GitHub vraagt dan een menselijke *Approve and run workflows*). Omzeil dat nooit met instellingen of door controles over te slaan. Gebruik uitsluitend de vooraf gecontroleerde route: `gh workflow run <workflow> --ref <branch>` voor een workflow die al op `main` staat, alleen leesrechten heeft en geen secrets gebruikt (nu: `bron-output-controle.yml`, `controle-en-zip.yml`, `rekenlab.yml`, `nask-startlab.yml`), en alleen als de PR niets onder `.github/` wijzigt. Wijzigt de PR workflows, of is de workflow onbekend of gebruikt hij secrets, dan start de agent niets maar meldt dat JT op *Approve and run workflows* moet tikken. Draai geen workflows met secrets, behalve `publiceer-automatisch.yml` zoals hierboven beschreven. Een geslaagde dispatch-run op de PR-commit telt als vereiste controle voor die workflow.
 - **Rapportage na afloop (kort):** 1) wat is gewijzigd, 2) welke tests zijn uitgevoerd en geslaagd, 3) welke PR's zijn gemerged, 4) resterende beperkingen of problemen.
@@ -53,7 +53,7 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 - **Volgorde en parallel werk:** inventariseer vóór merge open PR's en afhankelijkheden van alle agents. Merge noodzakelijke voorgangers eerst, werk verouderde branches bij en test na conflictoplossing. Force-push nooit over andermans werk. Bij een concrete blokkade blijft de PR open.
 - **Een merge naar `main` publiceert vanzelf** (besluit 06-12-2026). Merge dus alleen wat online mag. Meld na de merge of de publicatierun groen is; is hij rood, meld dat aan JT.
 - **Herstel:** een mislukte of half afgebroken upload herstel je door de run opnieuw te starten (*Re-run all jobs*); de volgende merge of de nachtrun herstelt het ook. Voor rollback: een Revert-PR op main; die publiceert na merge vanzelf. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
-- **Lokaal vóór oplevering:** draai altijd `python3 tools/controleer.py` en de snelle controles van de gewijzigde app, inclusief bouwcontroles met `--check`. Voer zelf alleen browsertests uit als JT daar expliciet om vraagt. Vermeld welke browsersuites relevant zijn; Actions voert ze na merge uit voor de betrokken onderdelen. Bekijk een nieuwe of zichtbaar gewijzigde app wel één keer kort zelf in de browser, op 1280 en 390 px, en klik de belangrijkste knoppen aan. Een browserjob voor een ongewijzigde app wordt overgeslagen. Handmatig kan een appworkflow ook met of zonder browsers worden gestart.
+- **Lokaal vóór oplevering:** draai altijd `python3 tools/controleer.py` en de snelle controles van de gewijzigde app, inclusief bouwcontroles met `--check`. Voor nieuwe of gewijzigde technische, natuurkundige, scheikundige en biologische simulaties en natuurlijke processen bij aardrijkskunde geldt de [bindende simulatiestandaard](docs/SIMULATIESTANDAARD.md), inclusief de visuele browseracceptatie vóór oplevering. Bekijk overige nieuwe of zichtbaar gewijzigde apps kort zelf in de browser, op 1280 en 390 px, en klik de belangrijkste knoppen aan. Draai uitgebreide browsersuites lokaal op verzoek van JT. Vermeld welke browsersuites relevant zijn; Actions voert ze na merge uit voor de betrokken onderdelen. Een browserjob voor een ongewijzigde app wordt overgeslagen. Handmatig kan een appworkflow ook met of zonder browsers worden gestart.
 **Rekenlab-tests lichter (besluit JT 01-12-2026, gaat vóór 26-11 en de testregels hieronder):** de volledige browsermatrix (Chromium + WebKit, alle schermbreedtes en combinaties) is **geen mergevoorwaarde** meer. Een Rekenlab-PR mag gemerged worden met groene snelle tests (`snel.sh`, `--check`, `controleer.py`) en, als de leerlingroute verandert, een korte browserrooktest. Browsersuites mogen worden ingekort: antwoordcorrectheid hoort in de modeltests, de browser controleert alleen of de bediening werkt. Doel: elke suite onder 5 minuten. Zie [de teststrategie](overdracht/rekenlab-teststrategie/README.md#besluit-1-december-2026-lichtere-tests).
 
 **Rekenlab-teststrategie (besluit 26-11-2026):** gebruik voortaan [de zuinige ontwikkel- en teststrategie](overdracht/rekenlab-teststrategie/README.md) voor Rekenlab. Ontwikkel met gerichte tests, scheid bronpakketten/integratie/herstel, voer de volledige regressie slechts op het vereiste vrijgavemoment uit, en diagnoseer bij falen eerst gericht. Na twee mislukte integrale vrijgaveruns zonder aantoonbare vooruitgang: niet automatisch blijven herhalen maar oorzaak en vervolg vastleggen. Deze afspraak vervangt geen verplichte test, kwaliteitsvoorwaarde, tijdslimiet of mergecontrole en geeft **geen** toestemming om workflows te wijzigen.
@@ -151,20 +151,11 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - **Labs** (apps met de tabbladen Vrij proberen · Uitleg · Oefenen en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
   Laad `gedeeld/oefenlab.css` én `gedeeld/lab.css`, gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`
   en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`.
-- **Referentielabs (bijgewerkt 16-12-2026; dit is de enige geldende lijst):**
-
-  | Lab | Bestand | Voorbeeld voor |
-  |---|---|---|
-  | Lab-sjabloon | `bronnen/lab-sjabloon/` | stijl en opbouw; begin hier |
-  | Buffers (met Titreren en Bloed) | `scheikunde/buffers/` | stijl, gedeelde opmaak, beeld naast elke werkvorm |
-  | Formules en namen | `scheikunde/formulelab.html` | didactiek: leerpad, vraag in stappen, aflopende hulp |
-  | Reactievergelijkingen | `scheikunde/reactielab.html` | didactiek: zelf bouwen, voorspellen, reactie afspelen |
-  | Stoffen | `scheikunde/stoffenlab.html` | didactiek: meerdere onderdelen en niveaus in één lab |
-  | Massa en massapercentage | `scheikunde/massalab.html` | rekenen in stappen |
-  | Titreren | `scheikunde/titreerlab.html` | meten, aflezen en rekenen bij een proef |
-
-  **Bescherming:** wijzig deze labs alleen met afzonderlijk akkoord van JT, ook voor de merge. Meld een fout als issue en stel een oplossing voor.
-  Uitzondering: een sitebreed besluit van JT (zoals de knopvolgorde) geldt ook hier. **Straling** (`natuurkunde/straling/`) is geen stijlvoorbeeld, maar blijft beschermd (zie §8).
+- **Geen beschermde labs meer (besluit JT 23-12-2026):** de status *referentielab* is vervallen. Buffers, Formules en namen,
+  Reactievergelijkingen, Stoffen, Massa en Titreren volgen dezelfde regels als elk ander lab: een agent mag ze binnen een opdracht
+  zelfstandig wijzigen en mergen. Oudere documenten die hiervoor apart akkoord vragen, gelden op dit punt niet meer.
+  Leidend zijn `LABSTIJL.md`, `bronnen/lab-sjabloon/` en, voor simulaties, `docs/SIMULATIESTANDAARD.md`.
+  **Straling** (`natuurkunde/straling/`) blijft wel beschermd (zie §8).
 - **Besluit van JT (28-10-2026) voor alle labs:**
   actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
   extra uitleg achter ?-knopjes en een ingeklapt blok *Voor de docent*. Bestaande labs zet je om als je er toch aan werkt.
@@ -195,7 +186,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 Zoek bij elk nieuw of uitgebreid onderdeel **uit jezelf** naar vrij te gebruiken media: foto's, illustraties, svg's, animaties, video en audio. JT hoeft daar niet om te vragen. Sla dit over als media niets toevoegen aan de leerstof.
 
 - **Volgorde:** 1) de eigen beeldbank (`site/afbeeldingenbibliotheek.html`, [beeldregister](docs/beeldregister/README.md)) en eerdere beeldlijsten, 2) internet, 3) een opdracht voor ChatGPT voor wat ontbreekt. Teken zelf alleen svg's voor animaties en interactieve onderdelen.
-- **Zoek ook in andere taalgebieden**, met vaktermen in die taal: minstens Engels, Duits, Frans en Spaans, en andere talen als het onderwerp daarom vraagt.
+- **Zoek ook in andere taalgebieden**, met vaktermen in die taal: minstens Engels, Duits, Frans, Spaans, Japans, Chinees en Koreaans (besluit JT 23-12-2026), en andere talen als het onderwerp daarom vraagt. Voor biologie is [TogoTV](https://togotv.dbcls.jp/en) (Japan, CC BY 4.0) een goede eerste bron. Koreaanse overheidsbeelden zijn bruikbaar met KOGL type 1; controleer dat het keurmerk voor het beeld geldt en niet alleen voor de tekst.
 - **Kijk verder dan Wikimedia Commons:** ook bij musea, universiteiten, overheden, omroepen en wetenschappelijke beeldbanken.
 - **Controleer de licentie** op de oorspronkelijke bronpagina, niet in zoekresultaten. Bij twijfel beslist JT.
 - **Bekijk elk beeld echt** voordat je het gebruikt: vakinhoudelijk juist, scherp en passend bij de leeftijd. Kies liefst beeld zonder tekst; vertaal anderstalige tekst en haal anderstalig geluid weg als het niet nodig is.
@@ -229,7 +220,7 @@ Zoek bij elk nieuw of uitgebreid onderdeel **uit jezelf** naar vrij te gebruiken
 
 ## 9. Testen voor je oplevert
 
-Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Doe lokaal alleen de korte blik uit §3; voer de volledige lijst alleen uit als JT dit expliciet vraagt. Anders draaien relevante browsercontroles via Actions na merge of handmatig (zie §3). Draai altijd `python3 tools/controleer.py`.
+Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Volg voor simulaties de acceptatiecontrole uit §3. Voor overige wijzigingen volstaat lokaal de korte blik uit §3, tenzij JT om de volledige lijst vraagt. Uitgebreide browsersuites draaien via Actions na merge of handmatig (zie §3). Draai altijd `python3 tools/controleer.py`.
 
 1. Start een lokale server in de map `site/`: `python3 -m http.server 8000` en open `http://localhost:8000/`.
    (Niet openen via `file://`; dan werken sommige paden anders.)

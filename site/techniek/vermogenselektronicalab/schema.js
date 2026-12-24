@@ -231,17 +231,19 @@ function rotor(angle, rotating, field = false) {
     Array.from({length: field ? 6 : 2}, (_, i) => rotate(layer(-31,-83,62,20,i % 2 ? 'n-type' : 'p-type'),
       250,121,i * (field ? 60 : 180))).join('');
   const hub = rotate(circle(0,0,35,'metal') + rect(-31,-11,62,22,'copper',6) +
-    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,field ? 0 : a);
+    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,a);
   const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,a) : '';
-  return stator + hub + indicator + text(250,233, field ? 'Draaiveld · elektrische hoek' : 'Stator en rotor') +
+  return stator + hub + indicator + text(250,233, field ? 'Rotor volgt het draaiveld · zonder slip' : 'Stator en rotor') +
     (rotating && !field ? `<path class="field-arrow" d="M${rotating > 0 ? '332,90 Q361,121 331,155' : '331,155 Q361,121 332,90'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
 function winding(f) {
   const energyScale = Math.min(1, Math.sqrt(f.energy) / 3);
   return layer(104,40,292,158,'frame') + layer(129,72,242,94,'metal') + layer(151,91,198,54,'paper') +
-    Array.from({length: 8}, (_, i) => rect(165 + i * 22,82,12,72,'copper',5)).join('') +
-    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M145,62 H356 Q382,62 382,89 V152 Q382,178 356,178 H145 Q118,178 118,152 V89 Q118,62 145,62" marker-end="url(#section-arrow)"/>` : '') +
+    // De flux loopt door het ijzer rond; de wikkeling zit om het bovenste been.
+    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M250,155 H352 Q360,155 360,147 V89 Q360,81 352,81 H148 Q140,81 140,89 V147 Q140,155 148,155 H240" marker-end="url(#section-arrow)"/>` : '') +
+    path('177,64 V48 M323,64 V48') +
+    Array.from({length: 8}, (_, i) => rect(171 + i * 21,63,12,37,'copper',5)).join('') +
     text(250,224,'Kern · koperwikkeling · magnetisch veld');
 }
 

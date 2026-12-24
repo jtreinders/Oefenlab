@@ -240,3 +240,10 @@ NODE_PATH=$(npm root -g) node tests/tl5.js   # formulecontrole en gericht oefene
 NODE_PATH=$(npm root -g) node tests/tl6.js   # adviezen na de toets
 NODE_PATH=$(npm root -g) node tests/tl8.js   # exact nakijken en figuurvragen
 ```
+
+## Oefentoets in Word (23 december 2026)
+
+`site/toetslab/word.js` is met de hand geschreven en valt buiten `build.py`. De knop en `maakWord()` staan in `src/engine.js`.
+De module zet de HTML van elke vraag om naar Word en maakt van figuren een PNG. Ze gebruikt de docx-bibliotheek van de Examentrainer.
+Een nieuw vraagtype krijgt daar schrijfruimte in `schrijfruimte()`; zonder regel komen er schrijflijnen.
+Controle van alle banken in een browser, ongeveer een halve minuut: `python3 bronnen/toetslab/tests/word-browser.py`.

@@ -1,0 +1,14 @@
+/* Foto's in dit lab. Zie ook foto/bronnen.csv. */
+const u = f => new URL(`foto/${f}.webp`, import.meta.url).href, L = { by4: ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], by2: ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'], bysa2: ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'] };
+const foto = (f, titel, zie, maker, l, bron, bewerking = 'verkleind') => ({ f: u(f), titel, zie, maker, licentie: L[l][0], licentieUrl: L[l][1], bron, bewerking });
+export const FOTOS = {
+  'vlokken-sem': foto('vlokken-sem', 'Darmvlokken van boven', 'Zo ziet de binnenkant van de dunne darm eruit onder een elektronenmicroscoop. Elke bult is een darmvlok.', 'Cockrell, Christley & An, PLOS Computational Biology (2014)', 'by4', 'https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003507', 'uitsnede uit een figuur'),
+  'vlokken-lm': foto('vlokken-lm', 'Darmvlokken in doorsnede', 'De lange vingers zijn darmvlokken. De ronde buisjes eronder zijn klieren in de darmwand.', 'Ed Uthman', 'by4', 'https://www.flickr.com/photos/euthman/5916217283/'),
+  microvilli: foto('microvilli', 'Rand van darmcellen', 'Bovenaan (Mv) staan de microvilli dicht op elkaar. De donkere vlekken eronder zijn vooral mitochondriën. Die leveren ATP.', 'Kevin Mackenzie, University of Aberdeen, Wellcome Collection', 'by4', 'https://wellcomecollection.org/works/khrr6mne/images?id=dq5kndvc', 'uitsnede, verkleind'),
+  galsteen: foto('galsteen', 'Galsteen', 'Deze galsteen is 1,5 cm groot. Een galsteen bestaat vaak vooral uit cholesterol.', 'Keith Roper', 'by2', 'https://www.flickr.com/photos/keithroper/7024448863/'),
+  lactobacillus: foto('lactobacillus', 'Melkzuurbacteriën', 'Lactobacillus leeft onder andere in de darm. De bacteriën zijn een paar micrometer lang.', 'Oregon State University', 'bysa2', 'https://www.flickr.com/photos/oregonstateuniversity/50789570366/'),
+  helicobacter: foto('helicobacter', 'Helicobacter', 'Helicobacter pylori kan leven in de slijmlaag van de maag. De kleur is later toegevoegd.', 'David Gregory & Debbie Marshall, Wellcome Collection', 'by4', 'https://wellcomecollection.org/works/d28e4taw/images?id=qcsnjdvv', 'uitsnede, verkleind'),
+  leverlobje: foto('leverlobje', 'Lever van een muis', 'CV is de centrale ader. De levercellen liggen er in rijen omheen, met sinusoïden ertussen.', 'Libertas Academica', 'by2', 'https://www.flickr.com/photos/libertasacademica/8072012183/'),
+  lipoproteine: foto('lipoproteine', 'Lipoproteïne (tekening)', 'Opengewerkt deeltje. Buiten: fosfolipiden en eiwit (blauw). Binnen: vet en cholesterol.', 'Servier Medical Art', 'by4', 'https://smart.servier.com/smart_image/lipoprotein/')
+};
+export const TEKENING = { stelsel: foto('stelsel', 'Spijsverteringsstelsel (tekening)', 'Spijsverteringsstelsel', 'Servier Medical Art', 'by4', 'https://smart.servier.com/smart_image/complete-digestive-apparatus/', 'slokdarm ingekort, verkleind') };

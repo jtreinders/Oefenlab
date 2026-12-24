@@ -85,7 +85,10 @@ function balkTekening(id, p, m) {
   const dik = beton ? 19 : 10 + p.h / 42;
   const y0 = 149;
   // Dezelfde versterking per proef tot de beeldgrens, zodat lasten vergelijkbaar blijven.
-  const y = m.w.map(w => y0 + Math.max(-41, Math.min(42, w * (beton ? 1.35 : 1.8))));
+  // Past de doorbuiging daar niet in, dan wordt de hele vorm kleiner getekend.
+  const uitslag = m.w.map(w => w * (beton ? 1.35 : 1.8));
+  const verklein = Math.min(1, 42 / Math.max(1, ...uitslag), 41 / Math.max(1, ...uitslag.map(u => -u)));
+  const y = uitslag.map(u => y0 + u * verklein);
   const middellijn = m.xs.map((t, i) => [x(t), y[i]]);
   const band = (a, b, vul, rand = 'none') =>
     pad([...middellijn.map(([t, v]) => [t, v + a]), ...middellijn.slice().reverse().map(([t, v]) => [t, v + b])], vul, rand);
@@ -142,6 +145,7 @@ function balkTekening(id, p, m) {
   if (!linksVast) beeld += kracht(x(L), y0 + dik + 26, m.B, 'reactie', x(L) - 7);
   beeld += kracht(x(a), yLast, p.P);
   if (p.P > .001 || p.q) beeld += schaalLijn(500, 32);
+  if (verklein < .98) beeld += tekst(150, 262, 'Doorbuiging verkleind getekend, anders past die niet');
   if (p.q) {
     for (let i = 1; i < 10; i++) {
       const bx = x(L * i / 10);

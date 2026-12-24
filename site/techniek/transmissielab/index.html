@@ -29,6 +29,9 @@
 .tabelvak .telling td:first-child{font-weight:700;white-space:nowrap}
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
+/* Op een smal scherm staan de waarden leesbaar onder het beeld in plaats van klein in het beeld. */
+.waardenonder{display:none;margin:0;padding:8px 14px;list-style:none;font-size:15px;line-height:1.4;border-top:1px solid var(--ol-line,#c6d1de)}
+@media (max-width:520px){.stage .wtxt{display:none}.waardenonder:not([hidden]){display:block}}
 @media (max-width:880px){
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
@@ -56,6 +59,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card beeld-klein" aria-label="Beeld van de overbrenging">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Overbrenging"></svg></div>
+      <ul class="waardenonder" id="waardenOnder" hidden></ul>
       <div class="vbar">
         <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
@@ -71,7 +75,7 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>Doelgroep.</b> Mbo (motorvoertuigentechniek, werktuigbouw) en als verdieping bij natuurkunde en NaSk over krachten en energie. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (cluster Overbrengingen).</p>
     <p><b>Afspraken.</b> i = z<sub>gedreven</sub> : z<sub>drijvend</sub> = n<sub>in</sub> : n<sub>uit</sub>. i groter dan 1 is een vertraging. Zonder verlies: M<sub>uit</sub> = M<sub>in</sub> · i en het vermogen blijft gelijk (P = M · ω). In de opgaven staat soms een rendement.</p>
-    <p><b>Versnellingsbak.</b> Voorbeeldwaarden van een middelgrote personenauto: versnellingen 3,6 · 2,1 · 1,4 · 1,0 · 0,8, eindoverbrenging 4,0, dynamische wielstraal 0,30 m, motorkoppel 150 Nm (vast, model). Het beeld is een schema met twee assen en vijf vaste tandwielparen. De schakelmof zet één paar vast. Synchronisatie en achteruitversnelling zitten alleen in de uitleg.</p>
+    <p><b>Versnellingsbak.</b> Voorbeeldwaarden van een middelgrote personenauto: versnellingen 3,6 · 2,1 · 1,4 · 1,0 · 0,8, eindoverbrenging 4,0, dynamische wielstraal 0,30 m, motorkoppel 150 Nm (vast, model). Het beeld is een schema met twee assen en vijf vaste tandwielparen. De schakelmof zet één paar vast; de andere wielen draaien los mee. Synchronisatie zit alleen in de uitleg.</p>
     <p><b>Differentieel.</b> Open differentieel. n<sub>links</sub> + n<sub>rechts</sub> = 2 · n<sub>kroonwiel</sub>. Spoorbreedte 1,5 m, rijsnelheid 30 km/h. Het kroonwiel draait hier het toerental van een wiel bij rechtuit rijden. De eindoverbrenging tussen pignon en kroonwiel zit niet in het toerental van de tekening.</p>
     <p><b>Beeld.</b> De tandwielen draaien in het beeld veel langzamer dan in het echt, maar wel in de goede verhouding.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
@@ -103,7 +107,11 @@ const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catc
 const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const komma=K.komma;
 const ink='#16233b',VAK='#c2410c',METAAL='#cbd2db',DONKER='#94a3b8';
-const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${esc(t)}</text>`;
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt${o.w?' wtxt':''}"${o.w?` data-w="${o.w}"`:''}>${esc(t)}</text>`;
+/** Projectie van tanden of merktekens op een draaiend wiel, van opzij gezien: alleen de voorkant is zichtbaar. */
+const tanden=(x0,x1,y,r0,r1,n,fase,{k=ink,b=1.3,staand=false}={})=>{let d='';for(let i=0;i<n;i++){const a=fase+i*2*Math.PI/n;if(Math.cos(a)<0.08)continue;const u=Math.sin(a),p=[x0,(y+r0*u).toFixed(1)],q=[x1,(y+r1*u).toFixed(1)];d+=staand?`M${p[1]} ${p[0]}L${q[1]} ${q[0]}`:`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`;}return `<path d="${d}" fill="none" stroke="${k}" stroke-width="${b}"/>`;};
+/** Doorgedraaide hoeken in radialen. Ze tellen door, dus bij schakelen verspringt er niets. */
+const PH={in:0,uit:0,rad:0,mid:0,l:0,r:0}, TRAAG={bak:50,diff:20};
 
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
@@ -137,63 +145,88 @@ function paarSvg(){
   s+=tandwiel(x2,cy,o.z2,m,th2,METAAL,'gedreven');
   if(A.waarden)s+=draaipijl(x1,cy,r1+m+10,true)+(o.tussen?draaipijl(xt,cy,rt+m+10,false):'')+draaipijl(x2,cy,r2+m+10,p.richting===-1?false:true);
   if(A.waarden){
-    s+=tekst(x1,cy+r1+m+30,`z₁ = ${o.z1}`,{a:'middle',s:13,b:true})+tekst(x1,cy+r1+m+46,`${o.n1} omw/min`,{a:'middle',s:12})+tekst(x1,cy+r1+m+62,`${o.M1} Nm`,{a:'middle',s:12});
-    s+=tekst(x2,cy+r2+m+30,`z₂ = ${o.z2}`,{a:'middle',s:13,b:true})+tekst(x2,cy+r2+m+46,`${komma(p.n2,0)} omw/min`,{a:'middle',s:12})+tekst(x2,cy+r2+m+62,`${komma(p.M2,1)} Nm`,{a:'middle',s:12});
-    s+=tekst(230,24,`i = ${o.z2} : ${o.z1} = ${komma(p.i,2)} (${p.soort})`,{a:'middle',s:14,b:true});
-    s+=tekst(230,42,`vermogen in = uit = ${komma(p.P1,0)} W`,{a:'middle',s:12,k:'#55647e'});
+    s+=tekst(x1,cy+r1+m+30,`z₁ = ${o.z1}`,{a:'middle',s:13,b:true,w:'Drijvend wiel'})+tekst(x1,cy+r1+m+46,`${o.n1} omw/min`,{a:'middle',s:12,w:'Drijvend wiel'})+tekst(x1,cy+r1+m+62,`${o.M1} Nm`,{a:'middle',s:12,w:'Drijvend wiel'});
+    s+=tekst(x2,cy+r2+m+30,`z₂ = ${o.z2}`,{a:'middle',s:13,b:true,w:'Gedreven wiel'})+tekst(x2,cy+r2+m+46,`${komma(p.n2,0)} omw/min`,{a:'middle',s:12,w:'Gedreven wiel'})+tekst(x2,cy+r2+m+62,`${komma(p.M2,1)} Nm`,{a:'middle',s:12,w:'Gedreven wiel'});
+    s+=tekst(230,24,`i = ${o.z2} : ${o.z1} = ${komma(p.i,2)} (${p.soort})`,{a:'middle',s:14,b:true,w:'Verhouding'});
+    s+=tekst(230,42,`vermogen in = uit = ${komma(p.P1,0)} W`,{a:'middle',s:12,k:'#55647e',w:'Verhouding'});
   }
   return s;
 }
 /* ================= VERSNELLINGSBAK ================= */
+const MOF=[0,0,0];
 function bakSvg(){
   const o=A.bak,b=K.bak(o.n,o.g),yi=150,yu=262,d=yu-yi-6;
   let s=`<g data-deel="koppeling"><rect x="20" y="118" width="48" height="64" rx="6" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/>${tekst(44,155,'motor',{a:'middle',s:11,b:true})}<rect x="74" y="122" width="8" height="56" fill="#9ca3af" stroke="${ink}"/><rect x="84" y="122" width="8" height="56" fill="#fdba74" stroke="${ink}"/></g>`;
-  const streep=(y,x0,x1,n,deel)=>{const off=(-(tijd*n/400)*20)%20;return `<g data-deel="${deel}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="10" stroke-linecap="round"/><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${DONKER}" stroke-width="6" stroke-dasharray="10 10" stroke-dashoffset="${off.toFixed(1)}"/></g>`;};
-  s+=streep(yi,92,380,o.n,'ingaand')+streep(yu,110,412,b.nUit,'uitgaand');
+  // Alles draait 50 keer vertraagd. Merktekens en tanden lopen over de voorkant: zo zie je de draairichting.
+  const as=(y,x0,x1,fase,deel)=>`<g data-deel="${deel}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="16"/><line x1="${x0+1}" y1="${y}" x2="${x1-1}" y2="${y}" stroke="${METAAL}" stroke-width="13"/>${tanden(x0+3,x1-3,y,6,6,3,fase,{b:2})}</g>`;
+  const rad=(x,y,r,fase,kleur)=>`<rect x="${x-9}" y="${y-r-3}" width="18" height="${2*r+6}" rx="3" fill="${kleur}" stroke="${ink}" stroke-width="1.5"/>`+tanden(x-8,x+8,y,r+3,r+3,Math.round(2*Math.PI*r/11),fase,{k:'#55647e'});
+  s+=as(yi,92,380,PH.in,'ingaand')+as(yu,110,412,PH.uit,'uitgaand');
+  // De klauw naast elk onderste wiel: daar grijpt de schakelmof in.
+  const klauw=(x,kant,fase)=>`<rect x="${kant>0?x+9:x-14}" y="${yu-11}" width="5" height="22" fill="#e5e7eb" stroke="${ink}"/>`+tanden(kant>0?x+9:x-14,kant>0?x+14:x-9,yu,11,11,8,fase,{b:1.6});
   s+=`<g data-deel="tandwielen">`;
-  K.BAK.versnellingen.forEach((iv,k)=>{const x=122+k*48,rin=d/(1+iv),rout=d*iv/(1+iv),aan=k+1===o.g;
-    s+=`<rect x="${x-9}" y="${yi-rin}" width="18" height="${2*rin}" rx="3" fill="${aan?'#fdba74':'#e5e7eb'}" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-rout}" width="18" height="${2*rout}" rx="3" fill="${aan?'#fdba74':'#f3f4f6'}" stroke="${ink}" stroke-width="1.5"/>`;
+  K.BAK.versnellingen.forEach((iv,k)=>{const x=122+k*48,rin=d/(1+iv),rout=d*iv/(1+iv),aan=k+1===o.g,fase=-PH.in/iv;
+    s+=rad(x,yi,rin,PH.in,aan?'#fdba74':'#e5e7eb')+klauw(x,k%2?-1:1,fase)+rad(x,yu,rout,fase,aan?'#fdba74':'#f3f4f6');
     s+=tekst(x,366,`${k+1}`,{a:'middle',s:13,b:true,k:aan?VAK:'#55647e'});
-    if(A.waarden)s+=tekst(x,yi-rin-6,komma(iv,1),{a:'middle',s:10,k:'#55647e'});});
+    if(A.waarden)s+=tekst(x,yi-rin-9,komma(iv,1),{a:'middle',s:10,k:'#55647e',w:'-'});});
   s+=`</g>`;
   // achteruit: drie wielen, het tussenwiel keert de draairichting om
-  {const x=362,ri=d*0.22,ro=d*0.5,aan=o.g===K.ACHTERUIT,kl=aan?'#fdba74':'#e5e7eb';
-   s+=`<g data-deel="achteruit"><rect x="${x-9}" y="${yi-ri}" width="18" height="${2*ri}" rx="3" fill="${kl}" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-ro}" width="18" height="${2*ro}" rx="3" fill="${aan?kl:'#f3f4f6'}" stroke="${ink}" stroke-width="1.5"/></g>`+
-      `<g data-deel="tussenwiel"><rect x="${x+11}" y="${yi+ri-8}" width="14" height="${yu-ro-yi-ri+16}" rx="3" fill="${kl}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"/></g>`+tekst(x,366,'R',{a:'middle',s:13,b:true,k:aan?VAK:'#55647e'});
-   if(A.waarden)s+=tekst(x,yi-ri-6,komma(K.BAK.achteruit,1),{a:'middle',s:10,k:'#55647e'});}
+  {const x=362,ri=d*0.22,ro=d*0.5,aan=o.g===K.ACHTERUIT,kl=aan?'#fdba74':'#e5e7eb',fase=PH.in/K.BAK.achteruit,ym=(yi+ri+yu-ro)/2,rt=(yu-ro-yi-ri+16)/2;
+   s+=`<g data-deel="achteruit">`+rad(x,yi,ri-3,PH.in,kl)+klauw(x,-1,fase)+rad(x,yu,ro-3,fase,aan?kl:'#f3f4f6')+`</g>`+
+      `<g data-deel="tussenwiel"><rect x="${x+11}" y="${ym-rt}" width="14" height="${2*rt}" rx="3" fill="${kl}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"/>${tanden(x+12,x+24,ym,rt,rt,Math.max(5,Math.round(2*Math.PI*rt/11)),-PH.in*ri/rt,{k:'#55647e'})}</g>`+tekst(x,366,'R',{a:'middle',s:13,b:true,k:aan?VAK:'#55647e'});
+   if(A.waarden)s+=tekst(x,yi-ri-6,komma(K.BAK.achteruit,1),{a:'middle',s:10,k:'#55647e',w:'-'});}
   // eindoverbrenging: klein tandwiel op de uitgaande as, groot tandwiel op de wielas
   {const x=404,re=8,rg=8*K.BAK.eind,yw=yu+re+rg+2;
    s+=`<g data-deel="eind"><rect x="${x-6}" y="${yu-re}" width="12" height="${2*re}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/><rect x="${x-6}" y="${yw-rg}" width="12" height="${2*rg}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/></g>`;
-   const wa=tijd*b.nWiel/60*Math.PI*2/6;
+   const wa=-PH.rad;
    s+=`<line x1="${x}" y1="${yw}" x2="438" y2="${yw}" stroke="${ink}" stroke-width="6"/><g data-deel="wiel"><circle cx="438" cy="${yw}" r="18" fill="#374151" stroke="${ink}" stroke-width="2"/><circle cx="438" cy="${yw}" r="8" fill="${METAAL}" stroke="${ink}"/><line x1="438" y1="${yw}" x2="${(438+14*Math.cos(wa)).toFixed(1)}" y2="${(yw+14*Math.sin(wa)).toFixed(1)}" stroke="#fff" stroke-width="3"/></g>`;
-   if(A.waarden)s+=tekst(404,366,`× ${komma(K.BAK.eind,1)}`,{a:'middle',s:11,k:'#55647e'});}
-  const xm=o.g===K.ACHTERUIT?362+14:122+(o.g-1)*48+14;s+=`<g data-deel="mof"><rect x="${xm}" y="${yu-14}" width="12" height="28" rx="2" fill="${VAK}" stroke="${ink}"/></g>`;
-  if(A.waarden){s+=tekst(10,26,b.achteruit?`Achteruit: i = ${komma(b.iv,1)}`:`${o.g}e versnelling: i = ${komma(b.iv,1)}`,{s:14,b:true})+tekst(10,44,`motor ${o.n} omw/min · ${K.BAK.Mmotor} Nm`,{s:12})+
-    tekst(450,26,`${b.achteruit?'achteruit ':''}${komma(b.v,0)} km/h`,{a:'end',s:18,b:true,k:VAK})+tekst(450,44,`trekkracht ${komma(b.F,0)} N`,{a:'end',s:12});}
+   if(A.waarden)s+=tekst(404,366,`× ${komma(K.BAK.eind,1)}`,{a:'middle',s:11,k:'#55647e',w:'-'});}
+  // Drie schakelmoffen draaien mee met de uitgaande as. Eén schuift in de klauw van een wiel; dat wiel zit dan vast aan de as.
+  [[146,1,2],[242,3,4],[338,5,K.ACHTERUIT]].forEach(([x,li,re],k)=>{const doel=o.g===li?-8:o.g===re?8:0,aan=doel!==0;
+    MOF[k]=!A.speelt||MINDER?doel:MOF[k]+(doel-MOF[k])*0.12;const xm=x+MOF[k]-6;
+    s+=`<g data-deel="${aan?'mof':'mof-vrij'}"><rect x="${xm.toFixed(1)}" y="${yu-15}" width="12" height="30" rx="2" fill="${aan?VAK:DONKER}" stroke="${ink}"/>${tanden(xm+1,xm+11,yu,14,14,8,PH.uit,{k:aan?'#fff':ink,b:1.5})}</g>`;});
+  if(A.waarden){s+=tekst(10,26,b.achteruit?`Achteruit: i = ${komma(b.iv,1)}`:`${o.g}e versnelling: i = ${komma(b.iv,1)}`,{s:14,b:true,w:'Versnelling'})+tekst(10,44,`motor ${o.n} omw/min · ${K.BAK.Mmotor} Nm`,{s:12,w:'Motor'})+tekst(10,60,'assen 50 keer vertraagd',{s:11,k:'#55647e',w:'Tijd'})+
+    tekst(450,26,`${b.achteruit?'achteruit ':''}${komma(b.v,0)} km/h`,{a:'end',s:18,b:true,k:VAK,w:'Auto'})+tekst(450,44,`trekkracht ${komma(b.F,0)} N`,{a:'end',s:12,w:'Auto'});}
   return s;
 }
 /* ================= DIFFERENTIEEL ================= */
 function diffSvg(){
   const o=A.diff,R=o.recht?Infinity:o.R,d=K.diff(R),cy=200,cx=230;
-  const wiel=(x,n,naam)=>{const off=(-(tijd*n/60)*24)%24;return `<g><rect x="${x-18}" y="${cy-56}" width="36" height="112" rx="10" fill="#374151" stroke="${ink}" stroke-width="2"/><line x1="${x}" y1="${cy-52}" x2="${x}" y2="${cy+52}" stroke="#9ca3af" stroke-width="30" stroke-dasharray="3 9" stroke-dashoffset="${off.toFixed(1)}"/></g>`+(A.waarden?tekst(x,cy+76,`${komma(n,0)}`,{a:'middle',s:14,b:true})+tekst(x,cy+92,'omw/min',{a:'middle',s:11}):'')+tekst(x,cy-66,naam,{a:'middle',s:11,b:true});};
+  const wiel=(x,n,naam,fase)=>`<g><rect x="${x-18}" y="${cy-56}" width="36" height="112" rx="10" fill="#374151" stroke="${ink}" stroke-width="2"/>${tanden(x-15,x+15,cy,54,54,16,fase,{k:'#9ca3af',b:3})}</g>`+(A.waarden?tekst(x,cy+76,`${komma(n,0)}`,{a:'middle',s:14,b:true})+tekst(x,cy+92,'omw/min',{a:'middle',s:11,w:'-'}):'')+tekst(x,cy-66,naam,{a:'middle',s:11,b:true});
   let s='';
   if(!o.recht){const k=Math.min(1,15/o.R);s+=`<path d="M50 ${cy-60} Q50 ${cy-100} ${50-40*k} ${cy-120}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/><path d="M410 ${cy-60} Q410 ${cy-110} ${410-80*k} ${cy-130}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/>`;}
   else s+=`<path d="M50 ${cy-60} V${cy-120} M410 ${cy-60} V${cy-120}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/>`;
-  s+=`<line x1="60" y1="${cy}" x2="400" y2="${cy}" stroke="${ink}" stroke-width="8"/>`;
-  s+=wiel(50,d.nBinnen,o.recht?'links':'links (binnen)')+wiel(410,d.nBuiten,o.recht?'rechts':'rechts (buiten)');
-  s+=`<rect x="${cx-48}" y="${cy-52}" width="96" height="104" rx="10" fill="#f3f4f6" stroke="${ink}" stroke-width="2"/>`;
-  s+=`<g data-deel="kroonwiel"><rect x="${cx+44}" y="${cy-78}" width="14" height="156" rx="3" fill="#fdba74" stroke="${ink}" stroke-width="2"/>${[...Array(12)].map((_,k)=>`<line x1="${cx+44}" y1="${cy-72+k*12.5}" x2="${cx+40}" y2="${cy-72+k*12.5}" stroke="${ink}" stroke-width="2"/>`).join('')}</g>`;
-  s+=`<g data-deel="pignon"><line x1="${cx+30}" y1="${cy+60}" x2="${cx+30}" y2="370" stroke="${ink}" stroke-width="8"/><path d="M${cx+18} ${cy+66} L${cx+42} ${cy+66} L${cx+38} ${cy+84} L${cx+22} ${cy+84} Z" fill="${METAAL}" stroke="${ink}" stroke-width="2"/></g>`+tekst(cx+40,360,'aandrijfas',{s:11});
-  s+=`<g data-deel="zijwielen"><rect x="${cx-40}" y="${cy-30}" width="12" height="60" rx="3" fill="${METAAL}" stroke="${ink}" stroke-width="2"/><rect x="${cx+28}" y="${cy-30}" width="12" height="60" rx="3" fill="${METAAL}" stroke="${ink}" stroke-width="2"/></g>`;
-  const sa=tijd*d.sat/60*Math.PI*2*0.8;
-  s+=`<g data-deel="satellieten">`;for(const y of [cy-38,cy+38]){s+=`<rect x="${cx-22}" y="${y-8}" width="44" height="16" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><line x1="${(cx+18*Math.cos(sa)).toFixed(1)}" y1="${y}" x2="${(cx-18*Math.cos(sa)).toFixed(1)}" y2="${y}" stroke="${VAK}" stroke-width="3"/>`;}
-  s+=`<line x1="${cx}" y1="${cy-30}" x2="${cx}" y2="${cy+30}" stroke="${ink}" stroke-width="3"/></g>`;
-  if(A.waarden){s+=tekst(10,26,o.recht?'Rechtdoor':`Bocht naar links, straal ${o.R} m`,{s:14,b:true})+tekst(10,44,`kroonwiel ${komma(d.nMid,0)} omw/min`,{s:12})+
-    tekst(450,26,o.recht?'beide wielen even snel':`satellieten draaien mee`,{a:'end',s:12,k:'#55647e'})+tekst(450,44,`${komma(d.nBinnen,0)} + ${komma(d.nBuiten,0)} = 2 × ${komma(d.nMid,0)}`,{a:'end',s:12,b:true,k:VAK});}
+  // Alles draait 20 keer vertraagd. Het huis is opengewerkt: je kijkt naar binnen.
+  const halfas=(x0,x1,fase)=>`<line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="${ink}" stroke-width="13"/><line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="${METAAL}" stroke-width="10"/>`+tanden(x0,x1,cy,5,5,3,fase,{b:2});
+  s+=`<rect x="${cx-52}" y="${cy-62}" width="98" height="124" rx="12" fill="#f3f4f6" stroke="${ink}" stroke-width="2"/>`;
+  s+=halfas(60,cx-34,PH.l)+halfas(cx+34,400,PH.r);
+  s+=wiel(50,d.nBinnen,o.recht?'links':'links (binnen)',PH.l)+wiel(410,d.nBuiten,o.recht?'rechts':'rechts (buiten)',PH.r);
+  // Het kroonwiel zit vast aan het huis; de flens links hoort bij hetzelfde huis.
+  s+=`<rect x="${cx-58}" y="${cy-62}" width="10" height="124" rx="3" fill="#fdba74" stroke="${ink}" stroke-width="2"/>${tanden(cx-57,cx-49,cy,61,61,8,PH.mid,{b:2})}`;
+  s+=`<g data-deel="kroonwiel"><rect x="${cx+44}" y="${cy-78}" width="15" height="156" rx="3" fill="#fdba74" stroke="${ink}" stroke-width="2"/>${tanden(cx+45,cx+58,cy,77,77,40,PH.mid)}</g>`;
+  s+=`<g data-deel="pignon"><rect x="${cx+25}" y="${cy+88}" width="10" height="82" fill="${METAAL}" stroke="${ink}" stroke-width="2"/>${tanden(cy+89,cy+169,cx+30,4,4,3,PH.mid*77/14,{b:1.8,staand:true})}<path d="M${cx+15} ${cy+66} H${cx+45} L${cx+40} ${cy+88} H${cx+20} Z" fill="${METAAL}" stroke="${ink}" stroke-width="2"/>${tanden(cy+67,cy+87,cx+30,14,10,8,PH.mid*77/14,{staand:true})}</g>`+tekst(cx+44,360,'aandrijfas',{s:11});
+  // Satellieten zitten met een pen in het huis en draaien daarmee rond. In een bocht draaien ze ook om hun pen.
+  const RZ=38,RS=22,psi=RZ/RS*(PH.r-PH.mid);
+  const satelliet=a=>{const y=cy+RZ*Math.sin(a),c=Math.cos(a),ry=RS*Math.abs(c)+6*Math.abs(Math.sin(a));let m='';
+    for(let k=0;k<12;k++){const q=psi+k*Math.PI/6,u=Math.cos(q),w=Math.sin(q)*c;m+=`M${(cx+RS*u).toFixed(1)} ${(y+RS*w).toFixed(1)}L${(cx+RS*0.76*u).toFixed(1)} ${(y+RS*0.76*w).toFixed(1)}`;}
+    const u=Math.cos(psi),w=Math.sin(psi)*c;
+    return `<ellipse cx="${cx}" cy="${y.toFixed(1)}" rx="${RS}" ry="${ry.toFixed(1)}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><path d="${m}" stroke="#55647e" stroke-width="1.6"/><path d="M${cx} ${y.toFixed(1)}L${(cx+RS*0.8*u).toFixed(1)} ${(y+RS*0.8*w).toFixed(1)}" stroke="${VAK}" stroke-width="3"/>`;};
+  const zij=(x0,x1,fase)=>`<path d="M${x0} ${cy-29}L${x1} ${cy-39}V${cy+39}L${x0} ${cy+29}Z" fill="${METAAL}" stroke="${ink}" stroke-width="2"/>`+tanden(x0,x1,cy,29,39,20,fase);
+  const voor=Math.cos(PH.mid)>=0?PH.mid:PH.mid+Math.PI;
+  s+=`<g data-deel="satelliet-achter">${satelliet(voor+Math.PI)}</g><line x1="${cx}" y1="${(cy-RZ*Math.sin(voor)).toFixed(1)}" x2="${cx}" y2="${(cy+RZ*Math.sin(voor)).toFixed(1)}" stroke="${ink}" stroke-width="6"/>`;
+  s+=`<g data-deel="zijwielen">${zij(cx-36,cx-22,PH.l)}${zij(cx+36,cx+22,PH.r)}</g><g data-deel="satellieten">${satelliet(voor)}</g>`;
+  if(A.waarden){s+=tekst(10,26,o.recht?'Rechtdoor':`Bocht naar links, straal ${o.R} m`,{s:14,b:true,w:'Rit'})+tekst(10,44,`kroonwiel ${komma(d.nMid,0)} omw/min`,{s:12,w:'Rit'})+tekst(10,60,'20 keer vertraagd',{s:11,k:'#55647e',w:'Rit'})+
+    tekst(450,26,o.recht?'beide wielen even snel':`satellieten draaien om hun pen`,{a:'end',s:12,k:'#55647e',w:'Wielen'})+tekst(450,44,`${komma(d.nBinnen,0)} + ${komma(d.nBuiten,0)} = 2 × ${komma(d.nMid,0)}`,{a:'end',s:12,b:true,k:VAK,w:'Wielen'});}
   return s;
 }
 const NAMEN={paar:[],bak:[['koppeling',20,100,'start',[83,150]],['ingaand',150,66,'start'],['tandwielen',160,200,'start'],['mof',20,300,'start'],['uitgaand',20,326,'start'],['achteruit',250,66,'start'],['tussenwiel',456,94,'end'],['eind',300,350,'start'],['wiel',456,250,'end']],
-  diff:[['kroonwiel',300,104,'start'],['satellieten',110,104,'start',[230,162]],['zijwielen',100,300,'start',[196,200]],['pignon',300,330,'start']]};
+  diff:[['kroonwiel',300,104,'start'],['satellieten',110,104,'start',[230,200]],['zijwielen',100,300,'start',[196,200]],['pignon',300,330,'start']]};
+/** Zet de waarden uit het beeld ook in een lijstje onder het beeld (alleen zichtbaar op een smal scherm). */
+let onderNu='';
+function waardenOnder(svg){
+  const g=new Map();for(const t of svg.querySelectorAll('.wtxt')){const k=t.dataset.w;if(k!=='-')g.set(k,[...(g.get(k)||[]),t.textContent]);}
+  const h=[...g].map(([k,l])=>`<li><b>${k}:</b> ${l.map(esc).join(' · ')}</li>`).join('');
+  if(h!==onderNu){onderNu=h;$('#waardenOnder').innerHTML=h;$('#waardenOnder').hidden=!h;}
+}
 function tekenBeeld(){
   const svg=$('#beeld');svg.innerHTML=(A.inst==='paar'?paarSvg():A.inst==='bak'?bakSvg():diffSvg())+'<g id="overlay"></g>';
   let o='';
@@ -204,6 +237,7 @@ function tekenBeeld(){
       const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),x0=an==='end'?x-w:x,cx=doel?doel[0]:b.x+b.width/2,cy=doel?doel[1]:b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx;
       o+=`<line x1="${ax}" y1="${y-3}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}}
   svg.querySelector('#overlay').innerHTML=o;
+  waardenOnder(svg);
   svg.setAttribute('aria-label',K.installatie(A.inst).naam);
 }
 function legenda(){$('#legenda').innerHTML=`<span><i style="background:#fdba74;border:1px solid ${ink};display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px"></i>aangedreven door de motor / ingeschakeld</span><span style="color:${VAK};font-weight:700">↻</span> draairichting`;}
@@ -213,9 +247,13 @@ function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();}
 
 /* ---------- animatie ---------- */
 let laatst=null,demoT=0;
+function draaiDoor(dt){
+  if(A.inst==='bak'){const b=K.bak(A.bak.n,A.bak.g),f=dt*2*Math.PI/60/TRAAG.bak;PH.in+=A.bak.n*f;PH.uit-=b.nUit*f;PH.rad-=b.nWiel*f;}
+  if(A.inst==='diff'){const d=K.diff(A.diff.recht?Infinity:A.diff.R),f=dt*2*Math.PI/60/TRAAG.diff;PH.mid+=d.nMid*f;PH.l+=d.nBinnen*f;PH.r+=d.nBuiten*f;}
+}
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
-  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;hoek+=dt*2*Math.PI*A.paar.n1/60/12;
+  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;hoek+=dt*2*Math.PI*A.paar.n1/60/12;draaiDoor(dt);
     if(A.demo){demoT+=dt;if(A.inst==='bak'){A.bak.g=1+Math.floor(demoT/2.5)%5;}if(A.inst==='diff'){const f=(demoT%12);A.diff.recht=f<4;A.diff.R=f<8?20:8;}}
     tekenAlles();}
   requestAnimationFrame(stap);
@@ -300,7 +338,7 @@ const WALK=[
   {t:'2. De overbrengingsverhouding',x:'paar',paar:{z1:12,z2:36,n1:1200,M1:20,tussen:false},p:'Per omwenteling van het kleine wiel gaan er 12 tanden voorbij. Het grote wiel met 36 tanden draait dan maar een derde rond. De <b>overbrengingsverhouding</b> is <span class="formule">i = z₂ : z₁ = n₁ : n₂</span>. Hier is i = 3: een <b>vertraging</b>.'},
   {t:'3. Koppel',x:'paar',paar:{z1:12,z2:36,n1:1200,M1:20,tussen:false},p:'Het <b>koppel</b> M is de draaikracht (in Nm). Draait de uitgaande as langzamer, dan krijgt hij meer koppel: <span class="formule">M₂ = M₁ · i</span>. Het <b>vermogen</b> blijft gelijk: <span class="formule">P = M · ω</span>, met ω = 2π · n : 60. In het echt gaat er een paar procent verloren aan wrijving.'},
   {t:'4. Het tussenwiel',x:'paar',paar:{z1:12,z2:36,n1:1200,M1:20,tussen:true},namen:true,p:'Een <b>tussenwiel</b> zit tussen de twee wielen in. Het verandert de overbrengingsverhouding niet, maar wel de <b>draairichting</b>: nu draaien het eerste en het laatste wiel dezelfde kant op. Zo werkt de achteruitversnelling.'},
-  {t:'5. De versnellingsbak',x:'bak',namen:true,demo:true,p:'Een motor werkt goed tussen ongeveer 1000 en 6000 omw/min. De auto moet van 0 tot meer dan 100 km/h. Daarom heeft een auto een <b>versnellingsbak</b>: een paar tandwielparen met verschillende verhoudingen. De <b>schakelmof</b> zet één paar vast op de as.'},
+  {t:'5. De versnellingsbak',x:'bak',namen:true,demo:true,p:'Een motor werkt goed tussen ongeveer 1000 en 6000 omw/min. De auto moet van 0 tot meer dan 100 km/h. Daarom heeft een auto een <b>versnellingsbak</b>: een paar tandwielparen met verschillende verhoudingen. Alle paren draaien steeds mee. De <b>schakelmof</b> zet één wiel vast op de uitgaande as. Alleen dat paar drijft de auto aan.'},
   {t:'6. Lage en hoge versnelling',x:'bak',demo:true,p:'In de <b>1e versnelling</b> is i groot: de wielen draaien langzaam met veel koppel. Goed om weg te rijden. In de <b>5e</b> is i klein: hoge snelheid bij een laag motortoerental. Na de versnellingsbak komt nog de <b>eindoverbrenging</b>: <span class="formule">i_tot = i_versnelling · i_eind</span>.'},
   {t:'7. De koppeling',x:'bak',markeer:'koppeling',p:'De <b>koppeling</b> zit tussen motor en versnellingsbak. Trap je de koppeling in, dan wordt de verbinding los. Zo kun je stilstaan met een draaiende motor, en zonder geknars schakelen.'},
   {t:'8. Synchroniseren',x:'bak',markeer:'mof',p:'Bij het schakelen draaien de schakelmof en het tandwiel eerst niet even snel. Een <b>synchroniseerring</b> wrijft ze eerst op dezelfde snelheid. Pas dan schuift de mof erover. Zo kun je schakelen zonder dat de tanden kraken.'},

@@ -138,6 +138,7 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 .taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
 .taal-tekens button{min-width:44px}
+.wordkeuze{border-top:1px solid var(--ol-line);padding-top:10px;display:grid;gap:4px}
 
 </style>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
@@ -314,7 +315,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
 /* ============================================================ TOETSPAGINA (instellen) */
 function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
-  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
+  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',wordAntw:pref.wordAntw!==false,lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
   if(b.generatief||b.jaarKeuze){
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
     if(b.generatief) st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
@@ -337,7 +338,10 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
       ${b.generatief?'<p class="ol-muted small">Bij een nieuwe toets krijgen de opgaven nieuwe gegevens.</p>':''}
-      <div class="ol-row"><button class="ol-btn" type="button" id="go" aria-describedby="beschikbaar" ${avail?'':'disabled'}>Start</button><span class="ol-muted" id="beschikbaar">${aanbod}</span></div><p id="startmelding" role="status"></p></section>
+      <div class="ol-row"><button class="ol-btn" type="button" id="go" aria-describedby="beschikbaar" ${avail?'':'disabled'}>Start</button><span class="ol-muted" id="beschikbaar">${aanbod}</span></div><p id="startmelding" role="status"></p>
+      <div class="wordkeuze"><span class="ol-label">Liever op papier?</span>
+        <label class="ol-check"><input type="checkbox" id="wordantw" ${st.wordAntw?'checked':''}><span>Antwoorden en uitleg achteraan</span></label>
+        <div class="ol-row"><button class="ol-btn-ghost" type="button" id="word" ${avail?'':'disabled'}>Download in Word</button><span class="ol-muted" id="wordmelding" role="status"></span></div></div></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
     const seg=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(x=>x.onclick=()=>{ st[key]=cast(x.dataset.v); if(key==='niv') st.lds=b.leerdoelen.map(l=>l.id); draw(); });
@@ -347,16 +351,35 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
     view.querySelectorAll('[data-ld]').forEach(c=>c.onchange=()=>{ st.lds=[...view.querySelectorAll('[data-ld]:checked')].map(x=>x.dataset.ld); draw(); });
     $('#ldall').onclick=()=>{ st.lds=b.leerdoelen.map(l=>l.id); draw(); }; $('#ldnone').onclick=()=>{ st.lds=[]; draw(); };
     if($('#wis')) $('#wis').onclick=()=>{ saveJ('toetslab-hist-'+id,[]); renderToets(id); };
+    $('#wordantw').onchange=e=>{ st.wordAntw=e.target.checked; saveJ('toetslab-pref-'+id,st); };
+    $('#word').onclick=async()=>{ const knop=$('#word'), meld=t=>{ if(knop.isConnected) $('#wordmelding').textContent=t; };
+      saveJ('toetslab-pref-'+id,st); knop.disabled=true; meld('Je toets wordt gemaakt …');
+      try { const w=await maakWord(b,Object.assign({},st,{lds:st.lds.slice()}),st.wordAntw); window.ToetslabWord.download(w);
+        meld(w.beeldfouten?'Je toets is gedownload. Niet elke afbeelding kon mee; daar staat nu een beschrijving.':'Je toets is gedownload. Klik nog een keer voor een nieuwe versie.'); }
+      catch(e){ console.error(e); meld('Het Word-bestand kon niet worden gemaakt. Probeer het opnieuw.'); }
+      knop.disabled=false; };
     $('#go').onclick=()=>{ saveJ('toetslab-pref-'+id,st); startToets(b,st); }; };
   draw(); window.scrollTo({top:0});
 }
 
 /* ============================================================ VRAGEN MAKEN */
+const maakInstanties=qs=>qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor(Math.random()*4294967296)):q));
+/* Dezelfde keuze als Word-bestand. word.js wordt pas geladen als iemand erop klikt. */
+let wordLaden=null;
+const laadWord=()=>window.ToetslabWord?Promise.resolve():(wordLaden??=new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src='word.js'; s.onload=ok; s.onerror=()=>{ wordLaden=null; s.remove(); fout(Error('word.js niet geladen')); }; document.head.append(s); }));
+async function maakWord(b,st,antwoorden){
+  const vragen=maakInstanties(pickQuestions(b,st));
+  await laadWord();
+  const A=window.ToetslabAlgebra, K=window.ToetslabKrachten;
+  return window.ToetslabWord.maak({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen,antwoorden,maxP,isReken,figHTML,goodAnswer,
+    breuk:x=>A.fmt(A.number(String(x))),
+    leegWerkvlak:q=>(q.type==='grafiek'?A.plot(q.grenzen,{labelX:q.variabele,labelY:q.labelY||'y'}):K.plot(q)).slice(4)});
+}
 function startToets(b,st){
   const qs=pickQuestions(b,st);
   if(!qs.length){ renderToets(b.id); $('#startmelding').textContent='Geen vragen voor deze keuze. Pas je keuze aan.'; return; }
   let instanties;
-  try { instanties=qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor(Math.random()*4294967296)):q)); }
+  try { instanties=maakInstanties(qs); }
   catch(e){ console.error(e); renderToets(b.id); $('#startmelding').textContent='Deze toets kon niet worden gestart. Probeer het opnieuw of kies andere onderwerpen.'; return; }
   CUR={b,st,qs:instanties,i:0,ans:{},res:{},done:false,tegels:st.soort==='gesloten'};
   renderQ();
@@ -559,11 +582,15 @@ SCORE.bereken=(q,v)=>{ const st=v||{}; const F=formuleGoed(q,st.f||[]);
 const berekTekst=q=>{ const F=q.formule[0]; return `${F.join(' ')} → ${F.map(t=>t in q.vars?fmtN(q.vars[t]):t).join(' ')} = ${fmtN(q.a)} ${q.eenheid||''}`; };
 
 function score(q,v){ if(v==null) return {pt:0,skip:true}; return SCORE[q.type](q,v); }
+/* Twee decimalen is te grof voor kleine getallen: 0,0025 km werd "0 km". Dan tonen we drie cijfers. */
+function nlAntwoord(q){ const x=q.a, d=q.dec??2; if(!x||Math.abs(+x.toFixed(d)-x)<=Math.abs(x)*.005) return nl(x,d);
+  if(Math.abs(x)<1e-4){ const [m,e]=x.toExponential(2).split('e'); return `${nl(+m,2)} × 10<sup>${String(+e).replace('-','−')}</sup>`; }
+  return nl(+x.toPrecision(3),8); }
 function goodAnswer(q){ if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].goed(q); switch(q.type){
   case 'bereken': return berekTekst(q);
   case 'mc': return q.opts[q.a]; case 'mm': return q.a.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map(r=>`${r[0]}: ${r[1]?'juist':'onjuist'}`).join(' · ');
-  case 'getal': return `${nl(q.a,q.dec??2)} ${q.eenheid||''}`; case 'woord': return q.a[0];
+  case 'getal': return `${nlAntwoord(q)} ${q.eenheid||''}`; case 'woord': return q.a[0];
   case 'koppel': return q.paren.map(p=>`${p[0]} → ${p[1]}`).join(' · '); case 'volgorde': return q.items.join(' → '); case 'open': return q.model; } return ''; }
 function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].antwoord(q,v); switch(q.type){
   case 'bereken': return `${(v.f||[]).map(t=>t||'…').join(' ')} → ${q.formule[0].map(t=>t in q.vars?(v.in&&v.in[t]||'…'):t).join(' ')} = ${esc(v.a||'…')} ${esc(v.e||'')}`;
@@ -1666,6 +1693,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/_beelden.js"></script>
 <script src="banken/additie.vragen.js"></script>
 <script src="banken/ademhaling-en-verbranding.vragen.js"></script>
+<script src="banken/afweer.vragen.js"></script>
 <script src="banken/amfolyten.vragen.js"></script>
 <script src="banken/analyse.vragen.js"></script>
 <script src="banken/aromatische-substitutie.vragen.js"></script>
@@ -1674,6 +1702,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/bewegingen.vragen.js"></script>
 <script src="banken/bindingen.vragen.js"></script>
 <script src="banken/biochemie.vragen.js"></script>
+<script src="banken/bloedgroepen.vragen.js"></script>
 <script src="banken/broeikaseffect.vragen.js"></script>
 <script src="banken/buffers.vragen.js"></script>
 <script src="banken/cellen.vragen.js"></script>
@@ -1700,12 +1729,16 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/frans-grammatica.vragen.js"></script>
 <script src="banken/frans-onderbouw.vragen.js"></script>
 <script src="banken/gassen.vragen.js"></script>
+<script src="banken/gaswisseling.vragen.js"></script>
 <script src="banken/gelijkvormigheid.vragen.js"></script>
 <script src="banken/geluid.vragen.js"></script>
 <script src="banken/gereedschap.vragen.js"></script>
 <script src="banken/goniometrie.vragen.js"></script>
 <script src="banken/gravitatie.vragen.js"></script>
 <script src="banken/groei.vragen.js"></script>
+<script src="banken/grondstof-tot-product.vragen.js"></script>
+<script src="banken/haarvaten.vragen.js"></script>
+<script src="banken/hart-en-bloeddruk.vragen.js"></script>
 <script src="banken/hart-en-bloedvaten.vragen.js"></script>
 <script src="banken/heelal.vragen.js"></script>
 <script src="banken/herleiden.vragen.js"></script>
@@ -1726,6 +1759,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/kracht-en-beweging.vragen.js"></script>
 <script src="banken/krachten-vwo3.vragen.js"></script>
 <script src="banken/krachten.vragen.js"></script>
+<script src="banken/kringlopen.vragen.js"></script>
 <script src="banken/kwadratische-vergelijkingen.vragen.js"></script>
 <script src="banken/lassen.vragen.js"></script>
 <script src="banken/leerstrategieen.vragen.js"></script>
@@ -1749,6 +1783,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/nederlands-spelling.vragen.js"></script>
 <script src="banken/nederlands-stijl.vragen.js"></script>
 <script src="banken/nederlands-woordenschat.vragen.js"></script>
+<script src="banken/nieren.vragen.js"></script>
 <script src="banken/nieuws-en-media.vragen.js"></script>
 <script src="banken/ongelijkheden.vragen.js"></script>
 <script src="banken/ontleden.vragen.js"></script>
@@ -1790,6 +1825,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/verbanden.vragen.js"></script>
 <script src="banken/verbrandingen.vragen.js"></script>
 <script src="banken/vergelijkingen.vragen.js"></script>
+<script src="banken/vertering.vragen.js"></script>
 <script src="banken/vlakke-figuren.vragen.js"></script>
 <script src="banken/vmbo-scheidingslab.vragen.js"></script>
 <script src="banken/voeding-en-vertering.vragen.js"></script>
@@ -1802,6 +1838,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/weer-en-klimaat.vragen.js"></script>
 <script src="banken/zeestromen.vragen.js"></script>
 <script src="banken/zenuwcellen.vragen.js"></script>
+<script src="banken/zenuwstelsel.vragen.js"></script>
 <script src="banken/zouten-vwo.vragen.js"></script>
 <script src="banken/zouten.vragen.js"></script>
 <script src="banken/zuren-basen-vwo.vragen.js"></script>

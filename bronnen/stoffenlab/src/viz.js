@@ -516,16 +516,18 @@ class GasBox{
     ctx.strokeStyle=ink; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(g.x0,10); ctx.lineTo(g.x0,g.yB); ctx.lineTo(g.x1,g.yB); ctx.lineTo(g.x1,10); ctx.stroke();
     if(!this.o.fixedV){ ctx.fillStyle='#9aa1a8'; ctx.fillRect(g.x0+2,g.yT-12,g.x1-g.x0-4,12); ctx.strokeRect(g.x0+2,g.yT-12,g.x1-g.x0-4,12); ctx.fillRect((g.x0+g.x1)/2-5,0,10,g.yT-12); }
     else { ctx.fillStyle='#9aa1a8'; ctx.fillRect(g.x0,g.yT-6,g.x1-g.x0,6); }
+    // leiding van het gas naar de manometer: onderin, dus bij elke stand van de zuiger op het gas aangesloten
+    if(this.o.showGauge){ const R=Math.min(38,W*.1), px=W*.87-R-7; ctx.beginPath(); ctx.moveTo(g.x1,g.yB-8); ctx.lineTo(px,g.yB-8); ctx.lineTo(px,H*.42); ctx.lineTo(W*.87-R,H*.42); ctx.stroke(); }
     // thermometer
     const tx=W*.7, tTop=40, tBot=H-40, f=Math.max(0,Math.min(1,(this.o.T-200)/500));
     ctx.fillStyle=cssv('--card')||'#fff'; ctx.fillRect(tx-6,tTop,12,tBot-tTop); ctx.strokeRect(tx-6,tTop,12,tBot-tTop);
     ctx.fillStyle='#e0393e'; ctx.fillRect(tx-3,tBot-(tBot-tTop)*f,6,(tBot-tTop)*f); ctx.beginPath(); ctx.arc(tx,tBot+8,9,0,7); ctx.fill(); ctx.stroke();
     // manometer
     if(this.o.showGauge){ const gx=W*.87, gy=H*.42, R=Math.min(38,W*.1); ctx.beginPath(); ctx.arc(gx,gy,R,0,7); ctx.fillStyle=cssv('--card')||'#fff'; ctx.fill(); ctx.stroke();
-      const pr=this.p()/(30*293), ang=Math.PI*.75+Math.min(1,pr/4)*Math.PI*1.5; for(let k=0;k<=8;k++){ const a=Math.PI*.75+k/8*Math.PI*1.5; ctx.beginPath(); ctx.moveTo(gx+Math.cos(a)*R*.78,gy+Math.sin(a)*R*.78); ctx.lineTo(gx+Math.cos(a)*R*.95,gy+Math.sin(a)*R*.95); ctx.lineWidth=1.5; ctx.stroke(); }
+      const pr=this.p()/(30*293), bereik=pr<=4?4:20, ang=Math.PI*.75+Math.min(1,pr/bereik)*Math.PI*1.5; for(let k=0;k<=8;k++){ const a=Math.PI*.75+k/8*Math.PI*1.5; ctx.beginPath(); ctx.moveTo(gx+Math.cos(a)*R*.78,gy+Math.sin(a)*R*.78); ctx.lineTo(gx+Math.cos(a)*R*.95,gy+Math.sin(a)*R*.95); ctx.lineWidth=1.5; ctx.stroke(); }
       ctx.strokeStyle='#e0393e'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx+Math.cos(ang)*R*.8,gy+Math.sin(ang)*R*.8); ctx.stroke(); ctx.strokeStyle=ink;
       ctx.fillStyle=ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.fillText('druk',gx,gy+R+16); if(this.o.pLabel) ctx.fillText(this.o.pLabel,gx,gy+R+32);
-      ctx.beginPath(); ctx.moveTo(g.x1,gy); ctx.lineTo(gx-R,gy); ctx.stroke(); }
+      ctx.font='10px sans-serif'; ctx.fillText('0',gx-R*.45,gy+R*.75); ctx.fillText(bereik+'×',gx+R*.42,gy+R*.75); }
   }
   loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; window.OefenlabAnimatie.frame(this.loop); }
 }

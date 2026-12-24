@@ -1,4 +1,6 @@
 import { FOTO } from './foto.js';
+import { filmvak, film, klok as filmtijd, echt, legenda } from '../beweging.js';
+import { helling, kaart, uurNu } from './beeld.js';
 import { MAATREGELEN, TOEN, WIJK, UITLEG, ONDERDELEN } from './inhoud.js';
 import { bui, LAND, RUIMTE, DUUR } from './model.js';
 
@@ -20,7 +22,7 @@ function toon(sleutel, { vraag = false, onder = '', kop = '', grafiek = '' } = {
     $('#foto').src = 'foto/' + f.f;
     nu = sleutel;
   }
-  stage.hidden = !f; $('.viewer-card').hidden = !f;
+  stage.hidden = !f; if (!f) nu = null; $('.viewer-card').hidden = !f && !grafiek;
   if (f) $('#foto').alt = f.zie;
   $('#bron').innerHTML = f ? `${f.soort}: ${vraag ? f.maker : `<a href="${f.url}">${f.maker}</a>`} · ${f.lic}` : '';
   $('#grafiek').innerHTML = grafiek; $('#grafiek').hidden = !grafiek;
@@ -36,13 +38,16 @@ function afvoergrafiek(lijnen, grens, naam, grenstekst = 'tot hier past het') {
   const top = Math.max(grens * 1.35, ...lijnen.flatMap(l => l.reeks)) * 1.08;
   const X = t => L + (B - L - R) * t / DUUR, Y = v => H - O - (H - O - T) * v / top;
   const stap = [10, 20, 50, 100, 200].find(s => top / s <= 5) || 200, tik = []; for (let v = 0; v <= top; v += stap) tik.push(v);
-  return vlak(`<rect class="regen" x="${X(0)}" y="${T}" width="${X(6) - X(0)}" height="${H - O - T}"/><text class="tik" x="${X(6) + 4}" y="${T + 10}">regen</text>
+  return vlak(`<line class="nulijn" data-x0="${X(0)}" data-x1="${X(DUUR)}" y1="${T}" y2="${H - O}" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/><rect class="regen" x="${X(0)}" y="${T}" width="${X(6) - X(0)}" height="${H - O - T}"/><text class="tik" x="${X(6) + 4}" y="${T + 10}">regen</text>
     ${lijnen.map(l => `<path fill="none" stroke="${l.kleur}" stroke-width="3" ${l.stippel ? 'stroke-dasharray="7 5"' : ''} d="${pad(l.reeks.map((v, i) => [X(i / 4), Y(v)]))}"/>`).join('')}
     <line class="grens" x1="${L}" x2="${B - R}" y1="${Y(grens)}" y2="${Y(grens)}"/><text class="zt" x="${B - R}" y="${Y(grens) - 5}" text-anchor="end">${grenstekst}</text>
     ${tik.map(v => `<text class="tik" x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
     ${[0, 24, 48, 72].map((k, i) => `<text class="tik" x="${X(k)}" y="${H - O + 14}" text-anchor="${i === 3 ? 'end' : 'middle'}">${k}</text>`).join('')}`, 'uren sinds het begin van de bui', 'afvoer (m³ per s)', naam)
     + `<p class="sleutel">${lijnen.map(l => `<span><i style="border-top:3px ${l.stippel ? 'dashed' : 'solid'} ${l.kleur}"></i>${l.naam}</span>`).join('')}</p>`;
 }
+
+// loopt met de film mee door de grafiek
+function nulijn(uur) { const n = $('.nulijn'); if (!n) return; n.style.display = uur === null ? 'none' : ''; const x = +n.dataset.x0 + (n.dataset.x1 - n.dataset.x0) * (uur || 0) / DUUR; n.setAttribute('x1', x); n.setAttribute('x2', x); }
 
 /* ---------- tabbladen ---------- */
 let TAB = 'vrij', Rn = null, Q = null;
@@ -97,16 +102,19 @@ function proefBui() {
     <div class="actions"><button type="button" class="btn" id="regen">Laat het regenen</button><button type="button" class="btn sec" id="wis">Lijnen wissen</button></div>
     <div class="fb info" id="uit" aria-live="polite">Kies eerst je voorspelling. Laat het dan regenen.</div>`;
   const lijnen = () => Object.values(V.eerder);
-  const teken = (kop, t) => toon(V.land, { kop, onder: t, grafiek: lijnen().length ? afvoergrafiek(lijnen(), RUIMTE.stad, `Afvoergrafiek. ${lijnen().map(l => `${l.naam}: piek ${nl(Math.max(...l.reeks))}`).join('; ')} kubieke meter per seconde.`) : '' });
-  const klaar = () => { $('#o-mm').textContent = `${V.mm} mm`; $('#uit').className = 'fb info'; $('#uit').textContent = V.voorspel ? 'Laat het nu regenen.' : 'Kies eerst je voorspelling. Laat het dan regenen.'; teken('Voor de bui', { bos: 'Bos: de bodem is los.', akker: 'Akkers: een deel van de bodem is kaal.', stad: 'Stad: bijna overal ligt steen.' }[V.land]); };
+  let R = null, t0 = 0;
+  const teken = (kop, t) => { toon('', { kop, onder: `${t} Drie dagen duren hier twaalf seconden.`, grafiek: `${filmvak(`Een helling met ${LAND[V.land].naam} en een rivier. ${t}`, 430)}${legenda([['#1f6f8b', 'stroomt over de grond naar de rivier'], ['#7a3f98', 'zakt de bodem in']])}${lijnen().length ? afvoergrafiek(lijnen(), RUIMTE.stad, `Afvoergrafiek. ${lijnen().map(l => `${l.naam}: piek ${nl(Math.max(...l.reeks))}`).join('; ')} kubieke meter per seconde.`) : ''}${echt(FOTO[V.land])}` });
+    film(t => { const u = R ? uurNu(t, t0) : null; nulijn(u); return helling(V.land, V.mm, V.nat, R, u, t); }); };
+  const klaar = () => { R = null; $('#o-mm').textContent = `${V.mm} mm`; $('#uit').className = 'fb info'; $('#uit').textContent = V.voorspel ? 'Laat het nu regenen.' : 'Kies eerst je voorspelling. Laat het dan regenen.'; teken('Voor de bui', { bos: 'Bos: de bodem is los.', akker: 'Akkers: een deel van de bodem is kaal.', stad: 'Stad: bijna overal ligt steen.' }[V.land]); };
   const reset = () => { V.voorspel = ''; $$('#proef [data-voorspel]').forEach(x => x.setAttribute('aria-pressed', 'false')); klaar(); };
   druk('land', reset); druk('voorspel', klaar);
   $('#s-mm').oninput = e => { V.mm = +e.target.value; reset(); }; $('#nat').onchange = e => { V.nat = e.target.checked; reset(); };
   $('#wis').onclick = () => { V.eerder = {}; reset(); };
   $('#regen').onclick = () => {
     if (!V.voorspel) { $('#uit').className = 'fb hint'; $('#uit').textContent = 'Kies eerst een voorspelling.'; return; }
-    const r = bui(V), goed = klasse(r.piek) === V.voorspel;
+    const r = R = bui(V), goed = klasse(r.piek) === V.voorspel;
     delete V.eerder[V.land]; V.eerder[V.land] = { reeks: r.stad, kleur: KLEUR[V.land], stippel: V.land === 'akker', naam: `${LAND[V.land].naam}, ${V.mm} mm${V.nat ? ', natte bodem' : ''}` };
+    t0 = filmtijd();
     const t = `De piek is ongeveer ${nl(r.piek)} m³ per seconde, ${nl(r.uurPiek, 0)} uur na het begin. ${r.natStad > 0 ? 'Dat past niet: de rivier overstroomt.' : 'Dat past nog in de rivier.'}`;
     $('#uit').className = 'fb info'; $('#uit').innerHTML = `<b>${goed ? 'Je voorspelling klopt.' : 'Je voorspelling klopt niet.'}</b> ${t} Kies nu een ander gebied en vergelijk de lijnen.`; teken('Na de bui', t); };
   klaar();
@@ -124,8 +132,9 @@ function proefMaat() {
     const t = !iets ? 'Zonder maatregelen vangt de stad het water op. Daardoor komt er minder in het dorp.' : r.natStad > 0 && r.natDorp > 0 ? 'Stad en dorp overstromen allebei. Kies een extra maatregel.' : r.natDorp > 0 ? 'De stad blijft droog, maar het dorp krijgt het water.' : r.natStad > 0 ? 'Het dorp blijft droog. De stad overstroomt nog.' : 'Stad en dorp blijven allebei droog.';
     const e = !iets || Math.abs(d) < 1 ? '' : d > 0 ? ' De piek bij het dorp is hoger dan zonder maatregelen.' : ' De piek bij het dorp is lager dan zonder maatregelen.';
     $('#uit').textContent = t + e;
-    const foto = V.m.dijk ? 'dijk' : V.m.ruimte ? 'nij25' : V.m.bergen ? 'uiterwaard' : V.m.vasthouden ? 'bos' : 'valkenburg';
-    toon(foto, { kop: 'De golf bij het dorp', onder: t + e, grafiek: afvoergrafiek([{ reeks: r0.dorp, kleur: '#6b6250', stippel: true, naam: 'dorp, zonder maatregelen' }, { reeks: r.dorp, kleur: '#7a5a12', naam: 'dorp, met jouw keuze' }], RUIMTE.dorp, `Afvoer bij het dorp: piek ${nl(r0.piekDorp)} zonder en ${nl(r.piekDorp)} met maatregelen.`, 'tot hier past het bij het dorp') }); };
+    const u0 = filmtijd(), foto = V.m.dijk ? 'dijk' : V.m.ruimte ? 'nij25' : V.m.bergen ? 'uiterwaard' : V.m.vasthouden ? 'bos' : 'valkenburg';
+    toon('', { kop: 'De golf bij het dorp', onder: `${t}${e} Drie dagen duren hier twaalf seconden.`, grafiek: filmvak(`De rivier van boven, eerst langs de stad en dan langs het dorp. ${t}`) + afvoergrafiek([{ reeks: r0.dorp, kleur: '#6b6250', stippel: true, naam: 'dorp, zonder maatregelen' }, { reeks: r.dorp, kleur: '#7a5a12', naam: 'dorp, met jouw keuze' }], RUIMTE.dorp, `Afvoer bij het dorp: piek ${nl(r0.piekDorp)} zonder en ${nl(r.piekDorp)} met maatregelen.`, 'tot hier past het bij het dorp') + echt(FOTO[foto]) });
+    film(t => { const u = uurNu(t, u0); nulijn(u); return kaart(V.m, r, u, t); }); };
   $('#s-mm2').oninput = e => { V.mm2 = +e.target.value; f(); }; $$('#proef [data-m]').forEach(c => c.onchange = () => { V.m[c.dataset.m] = c.checked; f(); }); f();
 }
 function proefToen() {

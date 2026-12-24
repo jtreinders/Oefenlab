@@ -44,7 +44,7 @@ function exchangerArt(p) {
   ${part('warm', label(29, 94, 'Warm in') + label(530, 94, 'Warm uit', 'end'), 21, 76, 514, 62)}
   ${part('koud', label(29, 263, p.kind === 'parallel' ? 'Koud in' : 'Koud uit') +
     label(530, 263, p.kind === 'parallel' ? 'Koud uit' : 'Koud in', 'end'), 21, 208, 514, 64)}
-  ${label(280, 65, p.kind === 'plate' ? 'Plaatpakket' : 'Wisselaar met scheidingswand', 'middle')}`;
+  ${label(280, 65, p.kind === 'plate' ? 'Plaatpakket · twee buurkanalen' : 'Wisselaar met scheidingswand', 'middle')}`;
 }
 function networkArt() {
   return `${path('M0 137H560V310H0Z', 'ground')}${path('M0 137H560', 'grade')}
@@ -68,14 +68,15 @@ function solarArt() {
     label(395, 123, 'Voorraadvat') + arrows('M461 153H497 M461 178H497 M450 201H486'), 358, 90, 171, 169)}
   ${part('spiraal', label(411, 226, 'Spiraal'), 370, 135, 111, 95)}
   ${part('pomp', label(237, 276, 'Pomp'), 220, 229, 75, 58)}
-  ${valve(529, 182)}${label(517, 212, 'Afname', 'end')}`;
+  ${valve(538, 144)}${label(556, 116, 'Afname', 'end')}${label(556, 262, 'Koud water in', 'end')}`;
 }
 const solarPipes = [
   ['M122 143L149 120L116 104L94 123L125 137L152 114L124 96L142 84', 'ret', 'collector', 'flow'],
   ['M142 84H290V145H379', 'collector', 'collector', 'flow'],
   ['M379 145H455Q465 145 465 153Q465 161 455 161H391Q382 161 382 169Q382 177 391 177H455Q465 177 465 185Q465 193 455 193H391V214H294', 'collector', 'ret', 'flow'],
   ['M294 214V248H69V143H122', 'ret', 'ret', 'flow'],
-  ['M498 144H535V182H550', 'tank', 'tank', 'draw'],
+  ['M498 144H556', 'tank', 'tank', 'draw'],
+  ['M556 236H498', 'cold', 'cold', 'draw'],
 ];
 function airArt() {
   return `${box(23, 64, 230, 199, 'room')}${box(279, 62, 255, 201)}
@@ -92,7 +93,9 @@ const airPipes = [
   ['M184 238H108V199H142V188H88V176H142V164H88V152H142V140H88V128H151', 'evaporator', 'evaporator', 'power'],
   ['M151 128H395V141H443', 'evaporator', 'evaporator', 'power'],
   ['M443 141H510V181H417V191H488V201H417V211H488V222H416V237', 'condenser', 'condenser', 'power'],
-  ['M416 237H184V238', 'condenser', 'evaporator', 'power'],
+  // De vloeistof blijft warm tot het expansieventiel; pas daar dalen druk en temperatuur.
+  ['M416 237H227', 'condenser', 'condenser', 'power'],
+  ['M227 237H184V238', 'evaporator', 'evaporator', 'power'],
 ];
 
 const art = {

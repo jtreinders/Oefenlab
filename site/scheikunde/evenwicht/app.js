@@ -45,7 +45,8 @@ class Vat extends Box {
     }
   }
   step(dt) {
-    super.step(dt);
+    // hogere temperatuur = snellere deeltjes: v ~ wortel T (schematisch versterkt, zodat je het verschil ziet)
+    super.step(dt * (this.tempo ?? 1));
     for (const p of this.P) if (p.y < this.ymin + 10) { p.y = this.ymin + 10; p.vy = Math.abs(p.vy); }
   }
   draw() {
@@ -178,6 +179,7 @@ class Lab {
       for (const pl of [...this.plannen]) if (this.t >= pl.t) { this.plannen.splice(this.plannen.indexOf(pl), 1); pl.f(); }
       while (this.gebeurd.length && this.gebeurd[0].t < this.t - 30) this.gebeurd.shift();
     }
+    this.vat.tempo = Math.max(.5, Math.min(2.2, (this.T / (this.r?.Tref ?? 298)) ** 1.5));
     this.vat.step(dt);
     this.kleur();
     this.wacht = (this.wacht || 0) - dt;

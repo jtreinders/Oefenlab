@@ -112,6 +112,8 @@ let I0=K.installatie(A.inst),S=K.nieuweToestand(A.inst),M=K.nieuwGeheugen(I0),IN
 function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,ladder:A.ladder});}
 function reset(id=A.inst){A.inst=id;I0=K.installatie(id);S=K.nieuweToestand(id);M=K.nieuwGeheugen(I0);IN=K.ingangen(I0,S,A.storing);A.dt0=0;A.vast=false;}
 let tijd=0;
+/** Afgelegde weg van de band in beeldpunten. Bij stoppen blijft hij staan waar hij is. */
+let bandWeg=0;
 /** Knop kort indrukken (puls). */
 function puls(k){S.knop[k]=1;setTimeout(()=>{S.knop[k]=0;},450);}
 /** Automatische bediening voor de uitleg en de vragen. */
@@ -169,10 +171,10 @@ function bandSvg(){
   o+=`<rect x="22" y="138" width="116" height="66" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="4 3"/>`;
   o+=lamp('lamp',390,170,!!M['Q0.1'],'#f59e0b','pakket klaar');
   // band
-  const off=loopt?(tijd*K.BAND.v*380)%24:0;
+  const off=bandWeg%24, spaak=x=>`<g transform="rotate(${(bandWeg/9*180/Math.PI)%360} ${x} 279)"><line x1="${x-7}" y1="279" x2="${x+7}" y2="279" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="279" r="2.5" fill="${ink}"/></g>`;
   o+=`<g data-deel="band"><rect x="20" y="268" width="380" height="22" rx="11" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`;
   for(let x=20-24+off;x<400;x+=24)if(x>24&&x<396)o+=`<line x1="${x}" y1="270" x2="${x}" y2="288" stroke="#9ca3af" stroke-width="2"/>`;
-  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/></g>`;
+  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/>${spaak(31)}${spaak(389)}</g>`;
   o+=`<line x1="389" y1="279" x2="404" y2="279" stroke="${ink}" stroke-width="5"/>`;
   o+=`<g data-deel="motor"><rect x="400" y="262" width="48" height="34" rx="5" fill="${loopt?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${tekst(424,284,'M',{a:'middle',s:15,b:true})}</g>`;
   // fotocel
@@ -216,8 +218,11 @@ function persSvg(){
     `</g>`;
   // hydraulische cilinder met magneetventiel
   const omlaag=!!K.werkelijk(M,A.storing)('Q0.0');
-  o+=`<path d="M186 104 H172 V60 H222 M186 86 H200 V68 H222" fill="none" stroke="${ink}" stroke-width="4"/><path d="M186 104 H172 V60 H222" fill="none" stroke="${omlaag?'#dc2626':'#93c5fd'}" stroke-width="2"/>`;
-  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="${54+S.ram*50}" width="24" height="8" fill="#6b7280"/></g>`;
+  // Omlaag: olie boven de zuiger (rood), onderkant loopt terug (blauw). Omhoog: precies andersom.
+  const druk='#dc2626',retour='#93c5fd',kBoven=omlaag?druk:retour,kOnder=omlaag?retour:druk,yz=54+S.ram*50;
+  const slang=(d,k)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="5"/><path d="${d}" fill="none" stroke="${k}" stroke-width="3"/>`;
+  o+=slang('M186 88 H196 V60 H218',kBoven)+slang('M186 102 H206 V117 H218',kOnder)+slang('M168 80 V70',druk)+slang('M179 80 V70',retour)+tekst(166,66,'P',{a:'middle',s:10,b:true})+tekst(181,66,'T',{a:'middle',s:10,b:true});
+  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="52" width="24" height="${yz-52}" fill="${omlaag?'#fca5a5':'#dbeafe'}"/><rect x="218" y="${yz+8}" width="24" height="${114-yz}" fill="${omlaag?'#dbeafe':'#fca5a5'}"/><rect x="226" y="${yz+8}" width="8" height="${124-yz-8}" fill="#6b7280" stroke="${ink}"/><rect x="218" y="${yz}" width="24" height="8" fill="#6b7280" stroke="${ink}"/></g>`;
   o+=`<g data-deel="ventiel"><rect x="160" y="80" width="26" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="150" y="88" width="10" height="14" fill="${omlaag?'#fde3cf':'#dfe3ea'}" stroke="${ink}"/></g>`;
   // lichtscherm
   const vrij=!S.hand;
@@ -293,7 +298,7 @@ let laatst=null;
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
   if(!document.hidden&&A.speelt&&!A.stil&&!A.vast){
-    A.dt0+=dt;tijd+=dt;
+    A.dt0+=dt;tijd+=dt;if(A.inst==='band'&&K.werkelijk(M,A.storing)('Q0.0'))bandWeg+=dt*K.BAND.v*380;
     while(A.dt0>=0.02){A.dt0-=0.02;if(A.demo)DEMO[A.inst](tijd);IN=K.ingangen(I0,S,A.storing);K.scan(I0,M,IN,0.02);K.proces(I0,S,M,0.02,A.storing);}
     tekenAlles();
   }

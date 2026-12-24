@@ -1,4 +1,4 @@
-import { clamp, encoder, spectrum, tau, trigger, wave, wrap } from './model.js';
+import { analysis, clamp, encoder, spectrum, tau, trigger, wave, wrap } from './model.js';
 
 const ink = '#193044', steel = '#8da5b3', light = '#e3eef1', blue = '#16758e';
 const copper = '#a85428', orange = '#cc652e', teal = '#007466', pale = '#f6fafb';
@@ -299,6 +299,65 @@ function thermal(d, id, p, time) {
   text('Proceswater', 562, 299, 'center');
 }
 
+// Uitslag (-1 tot 1) bij beide opnemers, vertraagd en met een sterk vergroot faseverschil.
+export function coriolisUitslag(flow, time) {
+  const verschil = clamp(flow / 6, 0, 1) * 1.2;
+  return { links: Math.sin(5 * time - verschil / 2), rechts: Math.sin(5 * time + verschil / 2), verschil };
+}
+
+// Dwarsdoorsnede. Veld omlaag en stroming naar de kijker: positieve ionen gaan naar rechts.
+function magDrawing(d, p, time) {
+  const { box, line, circle, path, metal, callout, arrow, text } = d;
+  const x = 320, y = 196;
+  for (const kant of [-1, 1]) {
+    const top = kant < 0 ? 76 : 284;
+    box(262, top, 116, 32, metal(262, top, 32));
+    for (let i = 0; i < 9; i++) box(269 + i * 12, top - 4, 8, 40, '#dc9967', copper, 3);
+  }
+  circle(x, y, 84, '#8da5b3', ink, 3);
+  circle(x, y, 74, '#f1ede0', ink, 2);
+  circle(x, y, 68, '#b1e0e9', blue, 2);
+  for (const off of [-45, -15, 15, 45]) {
+    const h = Math.sqrt(66 ** 2 - off ** 2);
+    line([[x + off, y - h], [x + off, y + h - 6]], '#5b46a0', 2, [6, 5]);
+    arrow(x + off, y + h - 8, Math.PI / 2, '#5b46a0');
+  }
+  // Stroming naar je toe: bellen worden groter terwijl ze dichterbij komen.
+  for (let i = 0; i < 14; i++) {
+    const hoek = i * 2.4, s = p.flow > 0 ? wrap(time * clamp(p.flow, 0.5, 8) * 0.12 + i * 0.37, 1) : 0.45;
+    const r = (12 + 46 * Math.sqrt((i + 0.5) / 14)) * (0.8 + 0.2 * s);
+    circle(x + r * Math.cos(hoek), y + r * Math.sin(hoek), 1.5 + 3.5 * s, '#f4fbfd', blue, 1.2);
+  }
+  for (const kant of [-1, 1]) {
+    line([[x + kant * 70, y], [x + kant * 118, y], [x + kant * 118, 345], [x + kant * 34, 345]], copper, 3);
+    box(kant < 0 ? x - 88 : x + 64, y - 9, 24, 18, '#e6ab67', ink);
+    if (p.flow > 0) text(kant < 0 ? '−' : '+', x + kant * 50, y + 1, 'center', 26, copper);
+  }
+  box(286, 329, 68, 32, '#fff', ink);
+  text('mV', x, 346, 'center', 15);
+  callout('Spoel', 176, 82, 262, 92);
+  callout('Magneetveld', 508, 118, x + 45, y - 40);
+  callout('Elektrode', 118, 168, x - 84, y - 4);
+  callout('Elektrode', 520, 168, x + 84, y - 4);
+  text('Dwarsdoorsnede', 92, 250, 'center', 15);
+  text(p.flow > 0 ? 'water stroomt' : 'water staat', 92, 270, 'center', 14);
+  text(p.flow > 0 ? 'naar je toe' : 'stil', 92, 288, 'center', 14);
+}
+
+// Halve hoogte van het water op plek x. In een nauw stuk stroomt hetzelfde debiet sneller.
+const halveHoogte = (id, x) => {
+  if (id === 'venturi') return x < 172 || x > 472 ? 38 : x < 260 ? 38 - 22 * (x - 172) / 88 : x <= 356 ? 16 : 16 + 22 * (x - 356) / 116;
+  return x > 296 && x < 352 ? 14 : 38;
+};
+/** Plek van een meegevoerd pijltje; f loopt van 0 tot 1 en gelijke stappen in f duren even lang. */
+export function buisPlek(id, f) {
+  const van = 90, tot = 543, stap = 3;
+  let som = 0; for (let x = van; x < tot; x += stap) som += halveHoogte(id, x);
+  let rest = wrap(f, 1) * som;
+  for (let x = van; x < tot; x += stap) { const h = halveHoogte(id, x); if (rest <= h) return x + stap * rest / h; rest -= h; }
+  return tot;
+}
+
 function flowDrawing(d, id, p, raw, time) {
   const { box, line, circle, path, flange, metal, callout, arrow } = d;
   if (id === 'rota') {
@@ -314,19 +373,31 @@ function flowDrawing(d, id, p, raw, time) {
     callout('Taps toelopende buis', 470, 113, 357, 151);
     return;
   }
+  if (id === 'mag') return magDrawing(d, p, time);
   if (id === 'coriolis') {
     box(67, 67, 506, 270, metal(67, 67, 270), ink, 25);
     box(82, 82, 475, 240, '#fff', ink, 18);
-    const phase = p.flow ? time * 12 : 0;
-    for (const offset of [-11, 11]) {
-      const a = (p.flow ? 4 * Math.sin(phase + offset / 20) : 0);
-      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + a} 258 ${111 + offset + a}H382Q435 ${111 + offset - a} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#426276', 14);
+    // De buizen trillen altijd, tegen elkaar in. Stroming laat de inlaatkant iets na-ijlen.
+    const { links, rechts } = coriolisUitslag(p.flow, time);
+    for (const kant of [-1, 1]) {
+      const offset = 11 * kant, l = 5 * kant * links, r = 5 * kant * rechts;
+      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + l} 258 ${111 + offset + l}C300 ${111 + offset + l} 340 ${111 + offset + r} 382 ${111 + offset + r}Q435 ${111 + offset + r} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#426276', 14);
+      path(`M65 ${258 + offset}H171Q206 ${258 + offset} 206 ${221 + offset}V${170 + offset}Q206 ${111 + offset + l} 258 ${111 + offset + l}C300 ${111 + offset + l} 340 ${111 + offset + r} 382 ${111 + offset + r}Q435 ${111 + offset + r} 435 ${170 + offset}V${221 + offset}Q435 ${258 + offset} 470 ${258 + offset}H576`, '#b1e0e9', 8);
     }
+    if (p.flow > 0) for (const y of [247, 269]) for (const x of [90, 500]) arrow(x + wrap(time * p.flow * 0.5, 1) * 50, y, 0, blue, 5);
+    // Wat de opnemers zien: twee golven die door stroming uit elkaar schuiven.
+    box(226, 156, 190, 84, '#fff', steel);
+    const golf = (kant, color, dash) => line(Array.from({ length: 60 }, (_, i) => [232 + i * 3, 198 - 24 * coriolisUitslag(p.flow, time - (59 - i) / 25)[kant]]), color, 2.6, dash);
+    golf('links', copper, []);
+    golf('rechts', teal, [7, 5]);
+    d.text('links', 236, 170, 'left', 13, copper);
+    d.text('rechts', 408, 170, 'right', 13, teal);
     for (const x of [241, 397]) box(x, 101, 34, 39, '#e7aa64');
     box(298, 103, 44, 31, '#8bc6d1');
     callout('Linkeropnemer', 185, 56, 253, 111);
     callout('Rechteropnemer', 456, 56, 413, 111);
-    callout('Trilbuis', 317, 290, 207, 220);
+    callout('Trilbuis', 140, 176, 206, 195);
+    d.text(p.flow > 0 ? 'Tijdverschil door stroming (sterk vergroot)' : 'Geen stroming: beide kanten tegelijk', 320, 304, 'center', 15);
     return;
   }
   box(54, 133, 532, 125, metal(54, 133, 125), ink, 13);
@@ -339,32 +410,25 @@ function flowDrawing(d, id, p, raw, time) {
     box(305, 211, 25, 55, steel);
     callout('Meetplaat', 320, 307, 319, 237);
   }
-  if (id === 'mag') {
-    for (let i = 0; i < 10; i++) {
-      box(224 + i * 18, 123, 12, 27, '#dc9967', copper);
-      box(224 + i * 18, 242, 12, 27, '#dc9967', copper);
-    }
-    for (const x of [267, 319, 370]) {
-      line([[x, 154], [x, 237]], blue, 1.8, [5, 5]);
-      arrow(x, 228, Math.PI / 2);
-    }
-    for (const x of [206, 428]) circle(x, 195, 9, '#e6ab67');
-    callout('Spoelen', 246, 93, 248, 129);
-    callout('Elektroden', 452, 95, 428, 192);
-  } else {
+  {
     const x2 = id === 'venturi' ? 294 : 375;
     line([[154, 156], [154, 94], [x2, 94], [x2, id === 'venturi' ? 179 : 156]], ink, 9);
     line([[154, 156], [154, 94], [x2, 94], [x2, id === 'venturi' ? 179 : 156]], blue, 4);
     box(203, 70, 53, 47, metal(203, 70, 47));
     d.text('Δp', 230, 99, 'center');
-    callout('Drukaftappen', 379, 64, x2, 128);
+    callout('Drukaftappen', 470, 64, x2, 128);
+    // Twee stijgbuisjes: waar het water sneller stroomt, is de druk lager en staat het water lager.
+    const val = 52 * clamp(p.flow / 6, 0, 1) ** 2, keel = id === 'venturi' ? 330 : 345;
+    for (const [bx, onder, peil] of [[110, 157, 70], [keel, id === 'venturi' ? 179 : 157, 70 + val]]) {
+      box(bx - 7, 56, 14, onder - 56, '#fff', ink, 0);
+      box(bx - 5, peil, 10, onder - peil + 3, '#4fb0c6', null, 0);
+    }
     if (id === 'venturi') callout('Keel', 319, 305, 320, 209);
   }
   flange(69, 122, 147); flange(571, 122, 147);
   if (p.flow > 0) {
     for (let i = 0; i < 9; i++) {
-      const x = 90 + wrap(time * (28 + 26 * p.flow) + i * 52, 453);
-      arrow(x, 195, 0);
+      arrow(buisPlek(id, time * (0.06 + 0.055 * p.flow) + i / 9), 195, 0);
     }
   }
 }
@@ -576,7 +640,7 @@ function calibrator(d, reading, k) {
 }
 
 function analyzer(d, id, k) {
-  const { box, line, path, circle, text, metal, callout, arrow } = d;
+  const { c, box, line, path, circle, text, metal, callout, arrow } = d;
   if (id === 'ph' || id === 'ec') {
     path('M198 178V313Q198 338 225 338H417Q443 338 443 313V178', ink, 4, '#e1eff3');
     path('M202 228V312Q202 333 225 333H417Q439 333 439 312V228Z', blue, 2, '#a5dce7');
@@ -619,8 +683,14 @@ function analyzer(d, id, k) {
   box(286, 172, 68, 58, `rgba(155,62,92,${0.15 + k.concentration / 19})`, null, 1);
   box(471, 165, 35, 57, steel);
   const color = `hsl(${270 - (k.wavelength - 400) * 0.9} 70% 40%)`;
-  line([[156, 193], [471, 193]], color, 3, [8, 3]);
-  arrow(437, 193, 0, color);
+  // De bundel wordt in de cuvet zwakker; wat overblijft valt op de detector.
+  const door = clamp(analysis('spectro', k).raw[0] / 100, 0, 1), half = 7;
+  c.fillStyle = color;
+  c.fillRect(156, 193 - half, 130, 2 * half);
+  c.beginPath(); c.moveTo(286, 193 - half); c.lineTo(354, 193 - half * door); c.lineTo(354, 193 + half * door); c.lineTo(286, 193 + half); c.fill();
+  if (door > 0.005) c.fillRect(354, 193 - Math.max(0.4, half * door), 117, Math.max(0.8, 2 * half * door));
+  arrow(262, 193, 0, '#fff'); if (door > 0.25) arrow(437, 193, 0, '#fff');
+  text('100%', 246, 172, 'center', 15); text(Math.round(100 * door) + '%', 414, 172, 'center', 15);
   for (const [t, x] of [['Lichtbron', 130], ['Filter', 212], ['Cuvet', 320], ['Detector', 490]]) callout(t, x, 304, x, 221);
 }
 

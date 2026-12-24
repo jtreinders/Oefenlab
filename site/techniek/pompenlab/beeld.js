@@ -8,6 +8,7 @@ export function centrifugalView(p, r, phase, view) {
   const rotorScale = (p.d ?? 180) / 180;
   const waterColor = view.overlay==='Druk' && r.q>0?'url(#druk)':'url(#water)';
   const running = r.q > 0;
+  const through = phase * r.q / Math.max(1, 24 * p.n / 1500);
   const damage = r.severity > 0.45 && !r.bulkBoiling;
   return `<ellipse cx="321" cy="324" rx="225" ry="12" fill="#e2eaf1"/>
     ${motor(418,166,135)}${shaft(264,215,170,23)}${bearing(400,215,24)}
@@ -19,15 +20,22 @@ export function centrifugalView(p, r, phase, view) {
     <g transform="translate(248 215) scale(${rotorScale}) rotate(${angle})">
       <circle r="71" fill="#a2c6d9" fill-opacity=".72" stroke="#354d62" stroke-width="2"/>
       ${repeat(7,i=>`<path d="M18 -3 C36 -11 54 -31 60 -49 L69 -38 C62 -20 40 4 22 10 Z" transform="rotate(${i*360/7})" fill="url(#staal)" stroke="#2b485d" stroke-width="1.7"/>`)}
+      ${view.flow && running ? repeat(14, i => {
+        const f = (through * 1.6 + i / 14) % 1;
+        const radius = 23 + 48 * f;
+        const theta = (i * 360 / 7 + 24 - 37 * f) * Math.PI / 180;
+        return `<circle cx="${radius*Math.cos(theta)}" cy="${radius*Math.sin(theta)}" r="2.6" fill="${blue}"/>`;
+      }) : ''}
       ${bearing(0,0,18)}
     </g>
     <path d="M58 212 H203 C219 212 228 205 240 197 L254 208 Q236 231 204 232 H58Z" fill="#dcf4fb" fill-opacity=".78" stroke="#3a5b74" stroke-width="2"/>
     <path d="M58 196 H72 V244 H58 Z M243 45 H342 V54 H243Z" fill="url(#snede)" stroke="#253e54" stroke-width="2"/>
-    ${view.flow && running ? flow('M77 221 H202 Q235 222 249 209 Q266 173 314 186 Q367 217 337 258 Q303 304 242 294 Q136 272 143 209 Q152 148 224 137 Q292 126 293 71',phase,blue,view.overlay==='Snelheid'?4:2.5) : ''}
+    ${view.flow && running ? flow('M77 221 H202 Q224 221 247 213',through,blue,2.5) +
+      flow('M337 230 C354 267 308 298 253 297 C185 294 140 270 140 213 C140 157 199 134 253 130 Q289 128 293 106 V58',through,blue,2.5) : ''}
     ${view.overlay==='Snelheid' && running ? [[115,'Zuigopening',0.0045],[320,'Waaierkanaal',0.002],[525,'Pomphuis',0.008]].map(([x,name,area])=>text(`${name} ${(r.q/3600/area).toFixed(1)} m/s`,x,351)).join('') : ''}
     ${view.overlay==='Druk' && !cavitation ? text(`Zuigzijde ${p.suction} kPa abs. · perszijde ${(p.suction+r.dp).toFixed(1)} kPa abs.`,320,350) : ''}
     ${cavitation && r.severity && !r.bulkBoiling && view.flow ? repeat(14,i=>{
-      const t=(phase*0.9+i/14)%1;
+      const t=(through*0.9+i/14)%1;
       const x=246+t*85, y=213-t*50+Math.sin(i*3)*11;
       return `<circle cx="${x}" cy="${y}" r="${(1-t)*Math.min(7,2+8*r.severity)}" fill="white" fill-opacity=".6" stroke="#356880"/>`;
     }) : ''}
@@ -38,13 +46,19 @@ export function centrifugalView(p, r, phase, view) {
     ${cavitation && r.bulkBoiling?text('Toevoer al op dampdruk · vloeistofmodel stopt',320,349):cavitation&&r.severity?text('Damp bij het oog · implosie verder naar buiten',320,349):''}`;
 }
 
+// Lage druk is lichtblauw, hoge druk via geel naar oranje.
+const DRUKMAX=16; // hoogste tegendruk die je kunt instellen (bar)
+export const drukkleur=bar=>{const f=2*Math.min(1,Math.max(0,bar/DRUKMAX)),k=f<1?0:1,T=[[190,228,240],[250,232,196],[226,106,60]];return `rgb(${T[k].map((v,i)=>Math.round(v+(T[k+1][i]-v)*(f-k))).join(' ')})`;};
+// De vloeistof in de tandruimtes gaat even snel als de tanden: één omtrek per omwenteling.
+const mee=2*Math.PI*TANDWIEL.route/90;
 export function gearView(p, r, phase, view) {
   return `<path d="M170 169 Q178 147 205 138 Q207 52 280 41 Q354 52 356 139 Q385 147 393 169 V215 Q385 238 355 248 Q349 320 280 326 Q211 320 205 248 Q177 238 170 215Z" fill="url(#gietwerk)" stroke="#263b4e" stroke-width="4" filter="url(#diepte)"/>
     ${pipe('M48 193 H218 M342 193 H589',42)}
-    <path d="${KAMER}" fill="${view.overlay==='Druk'?'url(#water)':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
+    ${view.overlay==='Druk'?`<rect x="392" y="174" width="197" height="38" fill="${drukkleur(p.back??0)}"/><clipPath id="pompkamer"><path d="${KAMER}"/></clipPath><g clip-path="url(#pompkamer)"><rect x="160" y="50" width="120" height="290" fill="${drukkleur(0)}"/><rect data-pers x="280" y="50" width="120" height="290" fill="${drukkleur(p.back??0)}"/></g>`:''}
+    <path d="${KAMER}" fill="${view.overlay==='Druk'?'none':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
     ${gear(TANDWIEL.x,TANDWIEL.boven,TANDWIEL.tandtop,14,phase*360)}${gear(TANDWIEL.x,TANDWIEL.onder,TANDWIEL.tandtop,14,-phase*360+180/14)}
     ${[219,341].map(x=>bolt(x,87)+bolt(x,293)).join('')}
-    ${view.flow && r.q>0 ? flow(pad(TANDWIELROUTES[0]),phase,blue)+flow(pad(TANDWIELROUTES[1]),phase,cyan):''}
+    ${view.flow && r.q>0 ? flow(pad(TANDWIELROUTES[0]),phase*mee,blue)+flow(pad(TANDWIELROUTES[1]),phase*mee,cyan):''}
     ${label('Zuigzijde',58,143,78,176)}${label('Perszijde',573,142,551,176,'end')}
     ${label('Tandruimte',155,64,216,120)}${label('Ingrijping sluit de middenroute',610,308,280,191,'end')}`;
 }

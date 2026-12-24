@@ -1,0 +1,18 @@
+# Componentenmatrix · sessie 26
+
+| Proef | Onderdeel en werking | Route en meetpunten |
+|---|---|---|
+| Bernoulli | Transparante venturibuis, open drukbuizen en optionele afgebeelde totale-drukmeetbuis. Verandering van diameter en hoogte zet druk-, snelheids- en zwaarte-energie om. | Aanvoer → keel → ruime uitlaat. Wand en stroomlijnen delen centrum- en straalfunctie. Statische druk aftappen vóór, in en na de keel. |
+| Reynolds | Uitvergrote buis met ontwikkeld laminar profiel, afgeplat turbulent profiel en schematische coherente wervels. | Constante diameter. Geen dwarsstroom door de wand. Meet doorsnede, gemiddelde snelheid, dichtheid en dynamische viscositeit. |
+| Drukverlies | Rechte stukken, bocht en schuifafsluiter. Bij vernauwing en verwijding springen statische druk en totaaldruk elk volgens hun eigen relatie. | Eén stromingspad met plaatsgebonden verlies. Grafiek meet voor en na weerstanden. |
+| Leidingnet | Reservoirs, pomp en twee takken waarvan één afsluitbaar. Drukhoogte en debiet volgen één opgelost werkpunt. | Pomppoort → verdeelpunt → A/B → verzamelpunt → afvoer. Dichte schuif betekent nul debiet in de tak. |
+| Waterslag | Open reservoir en sluitende schuif. Drukgolf loopt terug naar het reservoir en reflecteert. | Rechte buis met selecteerbare meetpunten. Het druksignaal en de deeltjesbeweging volgen afzonderlijk de golfvergelijking. |
+| Vochtige lucht | Mengkamer, koeler/ontvochtiger, verwarmings- en bevochtigingsproeven. | Twee inlaten voor mengen, één uitlaat. Bij koelen onder het dauwpunt is er een afzonderlijke condensafvoer. Diagram vertrekt bij de actuele ingangstoestand. |
+| Oppervlaktecondensatie | Wanddoorsnede met condens op de warme zijde van een koud raam, leiding, koudebrug of koeler. Badkamerventilatie wijzigt de aangenomen binnenvochtigheid. | Geen materiaalstroom door een wand. Temperatuur van oppervlak stuurt grensoverschrijding, druppels zijn kwalitatief. |
+| Convectie | Warme wand met ribben en natuurlijke pluim. Geforceerde stroming gebruikt een aangedreven rotor en afgebakende kanalen. | Lucht langs het metaal, warmte dwars vanaf het metaal. Koppel gemeten warmtestroom aan h, A en ΔT. |
+| Exergie | Energie- en exergiestromen bij warmteoverdracht, omkeerbare referenties en werkelijke prestatie. | Energiebalans en exergievraagstuk met eigen stromen; vernietigde exergie is evenredig met geproduceerde entropie. |
+| Uitstroming en sifon | Open waterspiegel, wanddoorvoer of gevulde hevel met open zuigmond en vrije uitlaat. | Dezelfde lijn voor de slang en de stroom. Bij ongevulde hevel of kruindruk onder dampdruk stopt de getoonde vloeistofstroom. |
+| Ideaal gas | Cilinder, bewegende zuiger, kamer met ingesloten gas en gericht onderscheid tussen warmte en arbeid. | Gesloten systeem. Deeltjes blijven tussen cilinderwand en zuiger. Meet p, V, T, U, warmte en arbeid langs hetzelfde proces. |
+| Carnot | Gas in cilinder, zuiger, heet en koud reservoir en thermische isolatie tijdens adiabaten. | De gesloten kamer wisselt warmte en arbeid uit. De diagrammen gebruiken dezelfde toestand als de mechanische weergave. |
+| Fasewisselaar | Verdamper/condensor met binnenbuis en warme of koude buitenmantel. Voelbaar verwarmen of koelen vóór en na een verzadigingsgebied. | Water en mantelmedium in gescheiden doorlopende kanalen. Warmte kruist de wand. Druppels en damp in de werkstof volgen toestandsdata in plaats van tijdonafhankelijke decoratie. |
+| Stralingsproef | Twee plaatoppervlakken met gelijke temperatuur in een grote isotherme omgeving. | Pijlen tonen het teken van netto warmtetransport; uitgezonden en geabsorbeerde flux staan afzonderlijk bij de meting. Er is geen materietransport. |

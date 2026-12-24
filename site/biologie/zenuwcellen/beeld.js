@@ -2,6 +2,9 @@
 import { membraan, poort, pomp, deeltje, receptor } from '../../gedeeld/celmembraan.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
+import { PROCES, proces } from '../processen.js';
+import { ZENUW } from './processen.js';
+Object.assign(PROCES, ZENUW);
 
 const CEL = '#f7d9a8', MYE = '#dbe7f7', IMPULS = '#f0b41e';
 const golf = (t, d) => ((t / d) % 1 + 1) % 1;
@@ -20,7 +23,13 @@ function neuron(g, S) {
     [-34, 0, 34].forEach(d => { g.lijn([[388, cy], [408, cy + d * .7], [428, cy + d * 1.6]], K.ink, 7); g.lijn([[388, cy], [408, cy + d * .7], [428, cy + d * 1.6]], CEL, 4.5); g.bol(431, cy + d * 1.7, 8, CEL); });
     [[172, 238], [250, 316], [328, 380]].forEach(([a, b]) => { if (S.myeline !== false) g.vak(a, cy - 13, b - a, 26, 12, MYE); });
     g.bol(cx, cy, 34, CEL); g.lijn([[cx + 26, cy], [cx + 46, cy]], CEL, 8); g.bol(cx, cy - 3, 13, '#c9a0c9'); g.bol(cx + 3, cy - 5, 4, '#7a4a7a', null);
-    if (S.impuls) { const f = golf(g.t, 3), x = 30 + f * 400; g.bol(x, cy, 9, IMPULS); if (f > .97) g.bol(431, cy, 12, IMPULS); }
+    if (S.impuls) {
+      // Door een dendriet en het cellichaam, met sprongen van insnoering naar insnoering, en aan het eind in alle drie de uiteinden.
+      const f = golf(g.t, 4), D = [[30, 157], [cx - 53, cy - 10], [cx, cy], [168, cy]], in_ = f / .34, SPR = S.myeline === false ? null : [168, 244, 322, 386];
+      if (f < .34) { const u = in_ * 3, i = Math.min(2, Math.floor(u)); g.bol(g.meng(D[i][0], D[i + 1][0], u - i), g.meng(D[i][1], D[i + 1][1], u - i), 9, IMPULS); }
+      else if (f < .8) { const u = (f - .34) / .46 * 3, i = Math.min(2, Math.floor(u)), v = u - i; if (SPR) { const s = Math.min(1, v / .35), x = g.meng(SPR[i], SPR[i + 1], s); if (s < 1) g.lijn([[SPR[i], cy - 18], [(SPR[i] + SPR[i + 1]) / 2, cy - 34], [SPR[i + 1], cy - 18]], '#e8a13a', 2.5, [5, 4]); g.bol(x, cy, s < 1 ? 6 : 9, IMPULS); } else g.bol(g.meng(168, 386, u / 3), cy, 9, IMPULS); }
+      else { const u = (f - .8) / .2; [-34, 0, 34].forEach(d => g.bol(g.meng(388, 431, u), cy + d * 1.7 * u, u > .85 ? 11 : 7, IMPULS)); }
+    }
     Object.entries(DELEN).forEach(([id, [x, y]], i) => {
       const aan = S.deel === id; if (!S.nummers && !aan && !S.namen) return;
       const p = { dendriet: [58, 116], cellichaam: [100, 196], kern: [118, 172], axon: [244, 175], myeline: [205, 188], insnoering: [322, 175], synaps: [431, 175 + 58] }[id];
@@ -164,4 +173,4 @@ function zenuw(g) {
     [['bundel uitlopers', 60, 28, 140, 92], ['bloedvat', 400, 186, 252, 178], ['bindweefsel', 70, 312, 118, 226]].forEach(([t, x, y, a, b]) => { g.lijn([[x, y - (y > 200 ? 14 : -4)], [a, b]], K.soft, 1.4); g.tekst(t, x, y, { uitlijn: 'center', grootte: 15, achter: true }); });
   });
 }
-export const SCENES = { zenuw, neuron, keten, membraan: membraanScene, sterkte, race, synaps, summatie };
+export const SCENES = { zenuw, neuron, keten, membraan: membraanScene, sterkte, race, synaps, summatie, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };

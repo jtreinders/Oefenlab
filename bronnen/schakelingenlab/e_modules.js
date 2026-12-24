@@ -57,6 +57,35 @@ class Mod extends El {
   }
 }
 
+// Vaste Norton-bron met eindige uitgangsweerstand: maximaal 30 V aan open klemmen.
+class CurrentSource extends Mod {
+  constructor(x, y) { super(x, y); this.setpoint = 20; }
+  get socks() { return ['black', 'red']; }
+  get pw() { return 16; }
+  stamp(S, n) {
+    S.I(n[0], n[1], this.setpoint / 1000);
+    S.G(n[0], n[1], 1 / 1000);
+  }
+  cur(U) { return this.setpoint / 1000 + U / 1000; }
+  value() { return fmtI(this.I); }
+  label() { return this.setpoint + ' mA · 1 kΩ parallel'; }
+  drawSymbol(ctx, x, y, width = 2.5) {
+    oc(ctx, x, y, 16, width);
+    line(ctx, [[x - 9, y], [x + 8, y]], width, SCH);
+    arrowHead(ctx, x + 8, y, 0, 7, SCH);
+  }
+  sym(ctx, width) {
+    line(ctx, [[-50, 0], [-16, 0]], width, SCH);
+    line(ctx, [[16, 0], [50, 0]], width, SCH);
+    this.drawSymbol(ctx, 0, 0, width);
+  }
+  part(ctx) { this.drawSymbol(ctx, 0, -20); }
+  edit() { return [{ kind: 'slider', label: 'Broninstelling', min: 0, max: 30, step: 1,
+    get: () => this.setpoint, set: value => { this.setpoint = clamp(value, 0, 30); }, fmt: value => value + ' mA' }]; }
+  props() { return { setpoint: this.setpoint }; }
+}
+CurrentSource.prototype.type = 'stroombron'; CurrentSource.prototype.naam = 'Stroombron';
+
 // --- Gloeilamp (niet-ohms: weerstand hangt af van de temperatuur van de gloeidraad) ---
 const LS = 1.1;   // vergroting van het lampje
 const LAMPGLAS = {

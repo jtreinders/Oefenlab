@@ -32,6 +32,8 @@
 .condensor-detail{display:block;width:100%;height:auto;max-width:460px;margin:12px auto}.praktijkcondensor{margin:12px 0 0;padding:10px;border:1px solid var(--ol-line,#c6d1de);border-radius:8px}.praktijkcondensor img{display:block;width:auto;max-width:100%;height:auto;max-height:300px;margin:0 auto 8px;border-radius:4px}.praktijkcondensor figcaption{font-size:.9rem;line-height:1.45}
 .centrale-detail{display:block;width:100%;height:auto;max-width:510px;margin:12px auto}.centrale-verdieping{margin:10px 0}.centrale-verdieping summary{min-height:44px;display:list-item;padding:8px 0;cursor:pointer;font-weight:700}.centrale-verdieping p{line-height:1.55}.centrale-verdieping a:focus-visible,.centrale-verdieping summary:focus-visible{outline:2px solid var(--vak);outline-offset:3px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
+/* Op een smal scherm vallen de kleinste teksten in het beeld weg: de legenda en de detailbeelden geven die informatie leesbaar. */
+@media (max-width:520px){#beeld text[font-size="7"],#beeld text[font-size="8"],#beeld text[font-size="8.5"],#beeld text[font-size="9"],#beeld text[font-size="9.5"],#beeld text[font-size="10"]{display:none}}
 @media (max-width:880px){
   #ketelmeting:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0;padding:4px 8px;color:var(--ink);font-variant-numeric:tabular-nums}
   .viewer-card:has(#ketelmeting:not([hidden])) .ketel-label{display:none}
@@ -420,7 +422,7 @@ function tekenEnergie(){
   $('#enTitel').textContent=titel;
 }
 function legenda(){
-  const m=A.machine,it=m==='stirling'?[[KL.heet,'heet gas'],[KL.mid,'gas in de regenerator'],[KL.koud,'koud gas']]:m==='stoommachine'?[[KL.water,'water'],[KL.vers,'verse stoom'],[KL.gebruikt,'gebruikte stoom']]:[[KL.water,'water'],[KL.vers,'stoom'],[KL.gebruikt,'stoom na de turbine']];
+  const m=A.machine,it=m==='stirling'?[[KL.heet,'heet gas'],[KL.mid,'gas in de regenerator'],[KL.koud,'koud gas']]:m==='stoommachine'?[[KL.water,'water'],[KL.vers,'verse stoom'],[KL.gebruikt,'gebruikte stoom']]:[[KL.water,'water van en naar de ketel'],[KL.vers,'stoom'],[KL.gebruikt,'stoom na de turbine'],['#4f91cc','koud koelwater'],['#dc8b55','warm koelwater']];
   $('#legenda').innerHTML=it.map(([k,t])=>`<span><i style="background:${k};border:1px solid ${ink};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>${t}</span>`).join('');
 }
 let capNu='';

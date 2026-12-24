@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hart en bloeddruk – hartcyclus, ecg en bloeddruk | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/hart-en-bloeddruk/index.html">
+<meta name="description" content="Speel een hartslag langzaam af met druk en ecg. Meet bloeddruk en vergelijk de bloedsomloop voor en na de geboorte. Vragen op vwo-niveau.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Hart en bloeddruk <small>van prikkel tot polsslag</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=hart-en-bloeddruk">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij hart en bloeddruk"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw en werking van het hart; hartcyclus met druk, volume, kleppen en harttonen; prikkelgeleiding en ecg; bloeddruk meten en het verloop door de vaten; hartminuutvolume en verdeling van bloed bij inspanning; bloedsomloop voor en na de geboorte.</p>
+    <p><b>Model.</b> Dit is een eigen onderwijsmodel. Tijdstippen, drukken en volumes sluiten aan bij Binas 84D, 84E en 84F (havo/vwo, 7e editie). De personen bij de bloeddrukmeting zijn verzonnen. De getallen zijn geen medische waarden.</p>
+    <p><b>Van dichtbij.</b> Bij de prikkel, de inspanning en de geboorte kies je onder <i>Bekijk</i> een beeld van dichtbij. Met de knoppen 1, 2, 3 herhaal je één stap. Deze beelden zijn schematisch, niet op schaal en versneld. In het hart lopen de aorta en de longslagader doorschijnend over de kamers, zodat je de doorgang tussen de boezems ziet. In het echt daalt bij de geboorte ook het hormoon dat de ductus Botalli openhoudt.</p>
+    <p><b>Vereenvoudigd.</b> De hartdoorsnede is een schets. Elke hartslag is gelijk. Bij <i>Hoofd boven het hart</i> past het lichaam zich niet aan. Voor de aorta geeft Binas twee snelheden (84D en 84E); het lab gebruikt daarom procenten. Het schema van de bloedsomloop voor de geboorte is niet anatomisch: de ductus Botalli ligt in het echt boven het hart.</p>
+    <p><b>Gevoelig onderwerp.</b> Leerlingen kunnen zelf of in hun familie met een hartziekte of een reanimatie te maken hebben. Het lab vraagt niet naar eigen waarden.</p>
+    <p><b>Bronnen.</b> Giraffe: Aalkjær en Wang, <i>The Remarkable Cardiovascular System of Giraffes</i> (Annual Review of Physiology, 2021): ongeveer 200 mmHg bij het hart en 100 mmHg bij de hersenen. De druk bij het drinken is een schatting met het model.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Hart, hartcyclus, systole, diastole, boezem, kamer, hartkleppen, halvemaanvormige kleppen, aortaklep, harttonen, bloeddruk, bovendruk, onderdruk, manchet, kPa, mmHg, sinusknoop, AV-knoop, bundel van His, purkinjevezels, ecg, hartfilmpje, P-top, QRS, fibrilleren, aed, pacemaker, hartinfarct, kransslagader, hartminuutvolume, slagvolume, inspanning, foramen ovale, ductus Botalli, foetus, placenta, giraffe.</p>
+<p>Biologie · Hart en bloedsomloop · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de bouw van het hart en de fasen van een hartslag beschrijven.</li><li>Je kunt het verloop van druk en volume in het hart uitleggen.</li><li>Je kunt de prikkelgeleiding in het hart uitleggen en een ecg lezen.</li><li>Je kunt een bloeddrukmeting en het drukverloop door de vaten uitleggen.</li><li>Je kunt rekenen met hartminuutvolume en de verdeling van bloed uitleggen.</li><li>Je kunt de bloedsomloop voor en na de geboorte vergelijken.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/bloedsomloop/bloedsomlooplab.html">Hart en bloedsomloop</a></li><li><a href="../../biologie/haarvaten/index.html">Haarvaten, lymfe en stolling</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

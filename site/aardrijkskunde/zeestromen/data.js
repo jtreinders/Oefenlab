@@ -20,7 +20,7 @@ export const PAREN = [
 export const STROMEN = [
   { id: 'golf', naam: 'Golfstroom', soort: 'warm', pad: [[-80, 26], [-77, 33], [-68, 38], [-55, 41], [-42, 45]], t: 'Warm water stroomt van Midden-Amerika langs de Verenigde Staten naar het noordoosten.' },
   { id: 'drift', naam: 'Noord-Atlantische stroom', soort: 'warm', pad: [[-42, 45], [-28, 51], [-14, 57], [-2, 62], [8, 68]], t: 'Het verlengde van de Golfstroom. Het water is bij Europa al afgekoeld, maar nog warm voor deze breedte. Daardoor blijven havens in Noorwegen in de winter ijsvrij.' },
-  { id: 'labrador', naam: 'Labradorstroom', soort: 'koud', pad: [[-60, 65], [-60, 59], [-54, 53], [-50, 47]], t: 'Koud water stroomt van het noorden langs de oostkust van Canada. Het neemt ijsbergen mee.' },
+  { id: 'labrador', naam: 'Labradorstroom', soort: 'koud', pad: [[-59, 65], [-59, 60], [-53, 54], [-50, 47]], t: 'Koud water stroomt van het noorden langs de oostkust van Canada. Het neemt ijsbergen mee.' },
   { id: 'humboldt', naam: 'Humboldtstroom', soort: 'koud', pad: [[-76, -45], [-75, -35], [-73, -24], [-78, -13], [-84, -5]], t: 'Koud water stroomt langs Chili en Peru naar het noorden. Er komt ook koud water uit de diepte omhoog. Daar zit veel voedsel in, dus er is veel vis.' },
   { id: 'benguela', naam: 'Benguelastroom', soort: 'koud', pad: [[17, -34], [14, -28], [12, -21], [9, -14]], t: 'Koud water stroomt langs Namibië naar het noorden. Boven koud water ontstaat weinig regen. Aan de kust ligt een woestijn.' },
   { id: 'agulhas', naam: 'Agulhasstroom', soort: 'warm', pad: [[38, -18], [35, -26], [31, -31], [25, -35]], t: 'Warm water stroomt langs de oostkust van Zuid-Afrika naar het zuiden.' },

@@ -3,57 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaswisseling en hemoglobine (vwo) | Oefenlab</title>
+<title>Gaswisseling en hemoglobine (vwo) – longvolumes, astma en COPD | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/biologie/ademhaling/ademhaling-vwo.html">
-<meta name="description" content="Onderzoek ventilatie, partiële druk, diffusie en de zuurstofverzadiging van hemoglobine.">
+<meta name="description" content="Kijk in een longblaasje, meet longvolumes en ontdek hoe hemoglobine O₂ bindt en loslaat. Met astma, COPD en vragen op examenniveau (vwo).">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
-<link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="stylesheet" href="../labschil.css">
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 </head>
 <body data-vak="biologie">
 <div class="wrap">
   <header class="top">
-    <div><h1 class="logo">Gaswisseling en hemoglobine (vwo) <small>Van ventilatie tot zuurstoftransport</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Gaswisseling en hemoglobine</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
-      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
-      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=gaswisseling">Zo leer je dit</a>
   </header>
-  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
-  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="ademhalingslab.html">← Ademhaling</a><a class="leren-link" href="temperatuurregeling.html">Temperatuurregeling</a></nav>
   <div class="layout">
-    <main>
-      <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
-        <noscript>Schakel JavaScript in om de proef te gebruiken.</noscript>
-      </section>
-    </main>
-    <aside class="viewer-card" aria-label="Beeld en metingen">
-      <div id="proef-stadium" class="proef-stadium"></div>
-      <div class="proef-aflezing">
-        <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
-        <details class="proef-data" id="proef-data" hidden>
-          <summary>Meetwaarden van de grafiek</summary>
-          <div id="proef-tabel"></div>
-        </details>
-      </div>
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij gaswisseling en hemoglobine"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
-  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Weg van de lucht; ventilatiebewegingen en druk; longvolumes en dode ruimte, met berekeningen; wet van Fick; astma en COPD; bouw en werking van hemoglobine en myoglobine; verzadigingskrommen lezen en het Bohr-effect; vervoer van CO₂; regeling van de ademhaling; kieuwen en tegenstroom.</p>
+    <p><b>Van dichtbij.</b> Bij de meeste proeven kies je onder <i>Bekijk</i> een beeld van dichtbij. Met de knoppen 1, 2, 3 herhaal je één stap, handig op het digibord. Deze beelden zijn schematisch, niet op schaal en versneld.</p>
+    <p><b>Model.</b> Longvolumes komen uit Binas 83B, de krommen sluiten aan bij 83D (Hill-vergelijking met n = 2,7). Ventilatie: P<sub>A</sub>CO₂ = 115,1 × V̇CO₂/V̇<sub>A</sub> en P<sub>A</sub>O₂ = 0,2095 × (luchtdruk − 6,27) − P<sub>A</sub>CO₂/0,8, met een vaste CO₂-productie van 0,20 L/min. De druk in het bloed nadert de druk in het longblaasje exponentieel. De factoren bij longziekten zijn gekozen om te kunnen vergelijken en zijn geen medische waarden.</p>
+    <p><b>Vereenvoudigd.</b> De ademhaling wordt in het lab geregeld door één type receptor bij de halsslagader. In het echt meten vooral cellen in de hersenstam zelf de pCO₂, via de pH van het hersenvocht. Bij <i>Adem inhouden en sporten</i> stijgt de pCO₂ tijdens het sporten iets; in het echt blijft die bijna gelijk. In de grafiek van de afgifte is de verzadiging in de longen steeds die bij gewone omstandigheden. H⁺ bindt aan aminozuren van hemoglobine, niet aan de heemgroep.</p>
+    <p><b>Veiligheid.</b> Het lab laat zien waarom hyperventileren vóór het duiken levensgevaarlijk is. Laat leerlingen dit niet uitproberen.</p>
+    <p><b>Gevoelig onderwerp.</b> Leerlingen kunnen zelf astma hebben of iemand met COPD kennen. Het lab vraagt niet naar eigen waarden.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.</p>
+<p>Ademhaling, longen, longblaasje, ventilatie, middenrif, tussenribspieren, longvlies, borstvlies, klaplong, respirogram, spirometer, ademvolume, vitale capaciteit, restvolume, dode ruimte, snorkel, wet van Fick, diffusie, partiële druk, astma, COPD, bronchitis, longemfyseem, kieuwen, tegenstroom, hemoglobine, myoglobine, verzadigingskromme, Bohr-effect, koolzuuranhydrase, HCO₃⁻, chemoreceptor, ademcentrum, hyperventileren.</p>
 <p>Biologie · Ademhaling en verbranding · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe je in- en uitademt.</li><li>Je kunt een respirogram lezen en rekenen met longvolumes en dode ruimte.</li><li>Je kunt met de wet van Fick uitleggen wat gaswisseling sneller of langzamer maakt.</li><li>Je kunt verzadigingskrommen van hemoglobine en myoglobine lezen en verklaren.</li><li>Je kunt beschrijven hoe bloed CO₂ vervoert.</li><li>Je kunt uitleggen hoe je lichaam de ademhaling regelt.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../biologie/ademhaling/ademhalingslab.html">Ademhaling</a></li><li><a href="../../biologie/ademhaling/temperatuurregeling.html">Temperatuurregeling</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
-<script src="../../simulatie-start.js" data-module="vwo.js" defer></script>
 <script src="../../terug.js" defer></script>
+<script type="module" src="../gaswisseling/lab.js"></script>
 </body>
 </html>
