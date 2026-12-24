@@ -27,3 +27,10 @@ export const CHIP = [[3, 0], [2, 2], [0, 0], [0, 3], [3, 3], [0, 0], [1, 3], [3,
 /** Welke genen staan aan? */
 export const GENEN = ['hemoglobine', 'insuline', 'keratine', 'kanaaltje voor Na⁺', 'ribosoomeiwit'];
 export const CELLEN = { bloed: ['voorloper van een rode bloedcel', [1, 0, 0, 0, 1]], beta: ['bètacel', [0, 1, 0, 0, 1]], huid: ['huidcel', [0, 0, 1, 0, 1]], zenuw: ['zenuwcel', [0, 0, 0, 1, 1]] };
+/** Genomische inprenting over drie generaties. uit = van welke ouder het allel altijd uitstaat ('moeder' of 'vader');
+    van = wie het kapotte allel aan de ouder gaf ('opa' of 'oma'); ouder = 'man' of 'vrouw'. De ouder geeft het kapotte allel door.
+    Het merk wordt in de geslachtscellen gewist en opnieuw gezet, passend bij het geslacht van de ouder. */
+export function inprent({ uit = 'moeder', van = 'oma', ouder = 'man' }) {
+  const kant = uit === 'moeder' ? 1 : 0, kO = van === 'opa' ? 0 : 1, kK = ouder === 'man' ? 0 : 1, rij = k => [0, 1].map(i => ({ kapot: i === k, uit: i === kant })), werkt = r => r.some(a => !a.uit && !a.kapot);
+  const O = rij(kO), K = rij(kK); return { ouder: O, kind: K, ouderOk: werkt(O), kindOk: werkt(K), wissel: O[kO].uit !== K[kK].uit };
+}

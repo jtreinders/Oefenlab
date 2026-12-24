@@ -13229,5 +13229,27 @@
       "biologie/spieren/inhoud.js",
       "biologie/spieren/vragen.js"
     ]
+  },
+  {
+    "id": "genen-inprenting",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: merken weghalen en inprenting",
+    "omschrijving": "Zie hoe enzymen methylgroepen weghalen, wat er rond de bevruchting gebeurt en waarom soms alleen het gen van je vader of moeder werkt. Met een proef over drie generaties en extra oefenvragen.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/index.html",
+      "biologie/genen-aan-uit/inprenting.js",
+      "biologie/genen-aan-uit/inhoud.js",
+      "biologie/genen-aan-uit/vragen.js"
+    ]
   }
 ]

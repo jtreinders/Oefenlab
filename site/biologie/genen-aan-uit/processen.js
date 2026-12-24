@@ -2,6 +2,7 @@
    Blauw = DNA, rood = RNA. Schematisch, niet op schaal. */
 import { klem, F, ran, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, pad, rond, maat } from '../tekenhulp.js';
 import { tegel, helix, BASE, OUD, NIEUW } from '../dna-kopieren/processen.js';
+import { inprentProcessen } from './inprenting.js';
 
 export const RNA = '#c2352b', POL = '#8fc1a0', REPR = '#d9707a', LICHT = '#6f9bd6', HIS = '#b98ad6', ACT = '#f0a030', GENK = ['#e2703a', '#6db96a', '#5fa8d8'];
 const KERN = '#f1e9f7', PLASMA = '#fdf8ee', BACT = '#eef6e6';
@@ -141,6 +142,7 @@ export const GENREG = {
   barr: { l: 15.4, naam: 'één X-chromosoom uit', s: [[0, 'Een vrouwelijk kattenembryo heeft in elke cel twee X-chromosomen.'], [3, 'In elke cel rolt één van de twee strak op. Welke, bepaalt het toeval.'], [6.2, 'Alle dochtercellen houden hetzelfde X-chromosoom uit.'], [11, 'Bij deze kat ontstaan zo zwarte en rode vlekken.']], teken: barr },
   mirna: { l: 19, naam: 'miRNA: de cel remt zelf', s: [[0, 'Een miRNA-gen levert RNA dat dubbelvouwt tot een haarspeld.'], [4.8, 'Het enzym dicer knipt de lus en het eind eraf.'], [7.6, 'De strengen gaan los. Eén streng bindt aan het eiwitcomplex RISC.'], [10.8, 'RISC gaat met die streng naar een mRNA dat erbij past.'], [13, 'Het ribosoom wordt geblokkeerd. Daarna breekt de cel het mRNA af.']], teken: mirna },
   sirna: { l: 18.6, naam: 'siRNA: afweer tegen een virus', s: [[0, 'Een RNA-virus kopieert zijn RNA. Dan ontstaat dubbelstrengs RNA.'], [4, 'Dicer knipt dat in korte stukjes: siRNA.'], [7.4, 'Eén streng van een stukje bindt aan RISC.'], [10.4, 'RISC zoekt passend virus-RNA en knipt het door.'], [14.2, 'Daarna kan RISC het volgende virus-RNA aanpakken.']], teken: sirna },
-  array: { l: 20, naam: 'actieve genen aantonen', s: [[0, 'Haal mRNA uit twee weefsels. Alleen actieve genen leveren mRNA.'], [3.4, 'Een enzym maakt van elk mRNA een gekleurde DNA-kopie: cDNA.'], [7, 'Meng alles en breng het op een plaat. Op elke plek zit DNA van één gen.'], [12.8, 'Wat niet past, spoelt weg.'], [14.6, 'Een laser laat zien waar cDNA zit. De kleur vertelt welk weefsel het was.']], teken: array }
+  array: { l: 20, naam: 'actieve genen aantonen', s: [[0, 'Haal mRNA uit twee weefsels. Alleen actieve genen leveren mRNA.'], [3.4, 'Een enzym maakt van elk mRNA een gekleurde DNA-kopie: cDNA.'], [7, 'Meng alles en breng het op een plaat. Op elke plek zit DNA van één gen.'], [12.8, 'Wat niet past, spoelt weg.'], [14.6, 'Een laser laat zien waar cDNA zit. De kleur vertelt welk weefsel het was.']], teken: array },
+  ...inprentProcessen({ promotorDna, pol })
 };
 void ran; void maat; void BASE;
