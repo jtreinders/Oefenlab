@@ -1,5 +1,15 @@
 [
   {
+    "id": "uitleg-hulpknoppen-proef",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Proef: extra hulp bij de uitleg in zes labs",
+    "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
+    "onderdeel": "Uitleg in zes labs",
+    "url": null
+  },
+  {
     "id": "techniek-turbines-perslucht-20261224",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",
