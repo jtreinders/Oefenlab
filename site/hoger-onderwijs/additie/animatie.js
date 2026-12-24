@@ -66,7 +66,7 @@ export function teken(frames,i,t=0,{vak='#6d28d9',inkt='#1d211c'}={}){
     const label=(z,op)=>z&&op>0.01?`<text x="${(p.x+(z.anker==='eind'?8:z.anker==='begin'?-8:0)).toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="${z.anker==='eind'?'end':z.anker==='begin'?'start':'middle'}" dominant-baseline="central" font-size="${z.klein?15:19}" font-weight="700" fill="${z.kleur||(z.zwak?'#8a929c':inkt)}" opacity="${op.toFixed(2)}">${z.t}</text>`:'';
     if(a&&b&&a.t===b.t&&a.kleur===b.kleur&&a.zwak===b.zwak)s+=label(a,1);else{s+=label(a,(a?1-u:0)*(b?1:o));s+=label(b,(b?u:0)*(a?1:o));}
     const lx=(z)=>z?.lq?p.x+z.lq[0]:z?.t==='C'?p.x:z?.anker?p.x+(z.anker==='eind'?12:-12):p.x+p.r+3,ly=(z)=>z?.lq?p.y+z.lq[1]:z?.t==='C'?p.y+24:p.y-13;
-    const lading=(z,op)=>z?.q&&op>0.01?`<g opacity="${op.toFixed(2)}"><circle cx="${lx(z).toFixed(1)}" cy="${ly(z).toFixed(1)}" r="8" fill="#fff" stroke="${inkt}" stroke-width="1.4"/><text x="${lx(z).toFixed(1)}" y="${(ly(z)+.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${inkt}">${z.q==='+'?'+':'−'}</text></g>`:'';
+    const lading=(z,op)=>z?.q&&op>0.01?`<g opacity="${op.toFixed(2)}"><circle cx="${lx(z).toFixed(1)}" cy="${ly(z).toFixed(1)}" r="${z.q.startsWith('δ')?0:8}" fill="#fff" stroke="${inkt}" stroke-width="1.4"/><text x="${lx(z).toFixed(1)}" y="${(ly(z)+.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${inkt}">${z.q.startsWith('δ')?z.q:z.q==='+'?'+':'−'}</text></g>`:'';
     if((a?.q||'')===(b?.q||''))s+=lading(a||b,o);else{s+=lading(a,(1-u)*(a&&!b?o:1));s+=lading(b,u*(b&&!a?o:1));}
   }
   // kromme pijlen van het huidige beeld: zichtbaar tot de atomen gaan schuiven
@@ -103,6 +103,8 @@ export class Afspeler{
       this.svg.innerHTML=teken(this.frames,this.i,this.t,this.kleur);this.raf=requestAnimationFrame(stap);};
     this.raf=requestAnimationFrame(stap);
   }
+  // Knop Stap: midden in een overgang maakt een klik die overgang af en gaat meteen door naar het volgende beeld.
+  stapVerder(){const bezig=!!this.frames&&this.t>0&&this.t<1,i=this.i;this.stop();if(bezig){this.i=i+1;this.t=0;this.teken();}this.volgende();}
   vorige(){this.stop();if(this.i>0)this.i--;this.t=0;this.teken();}
   naar(i){this.stop();this.i=Math.max(0,Math.min(i,this.frames.length-1));this.t=0;this.teken();}
   speel(){
