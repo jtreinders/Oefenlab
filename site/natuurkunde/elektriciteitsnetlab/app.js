@@ -231,6 +231,7 @@ function stopLesson() {
 function show(nextId, nextMode, initial = false) {
   play(false);
   stopLesson();
+  if ((nextId !== id || initial) && acModules.includes(nextId)) $('chart-panel').open = true;
   id = nextId;
   mode = nextMode;
   $('module').value = id;

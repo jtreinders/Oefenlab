@@ -24,10 +24,11 @@ def verify(page, base, width, pictures):
     page.locator("#kirchhoff-ref").select_option(index=1)
     page.locator("#kirchhoff-node").select_option(index=1)
     expect(dialog).to_contain_text("Potentiaal: 0 V ten opzichte van K2")
+    assert dialog.bounding_box()["x"] + dialog.bounding_box()["width"] <= width
     capture("kirchhoff", dialog)
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
-    expect(page.get_by_role("button", name="Stroombron", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="Stroombron op het werkblad zetten", exact=True)).to_be_visible()
     meter = page.evaluate("""() => {
       const source = new CurrentSource(100, 100);
       const load = new Resistor(100, 200);

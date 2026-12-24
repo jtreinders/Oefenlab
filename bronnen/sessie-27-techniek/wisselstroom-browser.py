@@ -21,6 +21,7 @@ def verify(page, base, width, pictures):
 
     def snapshot(name):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+        expect(page.locator("#chart")).to_be_visible()
         if pictures:
             pictures.mkdir(parents=True, exist_ok=True)
             page.locator("#model-view").screenshot(path=pictures / f"{width}-{name}.png")

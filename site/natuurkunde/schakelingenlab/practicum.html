@@ -126,7 +126,7 @@
   #cv,#toolbox{touch-action:none}
   .tool:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#kirchhoff{position:fixed;z-index:10;max-width:min(36rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:16px;color:#17283f;background:white}
+#kirchhoff{position:fixed;z-index:10;inset:12px auto auto max(12px,calc((100svw - 36rem) / 2));margin:0;width:min(36rem,calc(100svw - 24px));max-height:calc(100svh - 24px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:16px;color:#17283f;background:white}
 #kirchhoff::backdrop{background:#1b2c4144}
 #kirchhoff h2{margin:0 0 8px}
 #kirchhoff table{width:100%;border-collapse:collapse}
