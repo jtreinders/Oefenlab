@@ -12593,6 +12593,25 @@
     ]
   },
   {
+    "id": "ecosysteem-kringloop-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie hoe koolstof en stikstof rondgaan",
+    "omschrijving": "Bij ecosystemen in de stand Complex laat een schema zien door welke processen koolstof en stikstof van plek naar plek gaan.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Ecosystemen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2214
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

@@ -161,6 +161,7 @@ h1,h2,h3{text-wrap:balance}
 #pyr{display:block;width:100%;height:auto}
 
 /* kringloop */
+.cyc-schema{display:block;width:100%;max-width:420px;height:auto;margin:4px auto}
 .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
 .stack span{display:block;height:100%;min-width:2px}
 .cyc-legend{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;font-size:.84rem;align-items:center}
@@ -1622,6 +1623,20 @@ E.restoreMeadow=function(s){const tmp=E.newGame('weide','complex',{});s.model=tm
     function legend(parts, unit){
       return '<div class="cyc-legend">'+parts.map(function(p){ return '<i style="background:'+p.c+'"></i><span>'+p.n+'</span><span class="v">'+fmt(p.v)+' '+unit+'</span>'; }).join('')+'</div>';
     }
+    // Schema: welk proces brengt koolstof of stikstof van de ene naar de andere voorraad?
+    function schema(rechts, soort, pijlen){
+      var id = 'cyc-pijl-'+soort;
+      function vak(x,y,naam,kleur){ var d=naam.split('|'); return '<rect x="'+x+'" y="'+y+'" width="112" height="40" rx="8" fill="#fff" stroke="'+kleur+'" stroke-width="3"/>'+d.map(function(n,i){ return '<text x="'+(x+56)+'" y="'+(y+25-(d.length-1)*8+i*16)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#16233b">'+n+'</text>'; }).join(''); }
+      return '<svg class="cyc-schema" viewBox="0 0 360 178" role="img" aria-label="'+pijlen.map(function(p){ return p[3]; }).join('. ')+'."><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#46566a"/></marker></defs>'+
+        pijlen.map(function(p){ return '<path d="'+p[0]+'" fill="none" stroke="#46566a" stroke-width="3" marker-end="url(#'+id+')"/><text x="'+p[2][0]+'" y="'+p[2][1]+'" text-anchor="middle" font-size="13" fill="#16233b">'+p[1]+'</text>'; }).join('')+
+        vak(4,8,'levende|biomassa','var(--seg-bio)')+vak(244,8,rechts,soort==='c'?'var(--seg-gas)':'var(--seg-nit)')+vak(124,130,'dode resten','var(--seg-det)')+'</svg>';
+    }
+    var cS = schema(land?'CO₂ in|de lucht':'CO₂ in|het water','c',[
+      ['M242 18H120','fotosynthese',[180,13],'Fotosynthese brengt CO₂ in levende planten'],['M118 38H240','dissimilatie',[180,54],'Dissimilatie geeft CO₂ af'],
+      ['M60 50L122 138','sterven, poep',[48,104],'Sterfte en poep worden dode resten'],['M238 138L300 52','reducenten',[312,104],'Reducenten maken van dode resten weer CO₂']]);
+    var nS = schema(land?'nitraat in|de bodem':'nitraat in|het water','n',[
+      ['M242 28H120','opname door planten',[180,54],'Planten nemen nitraat op'],
+      ['M60 50L122 138','sterven, poep',[48,104],'Sterfte en poep worden dode resten'],['M238 138L300 52','reducenten',[312,104],'Reducenten en bacteriën maken van dode resten weer nitraat']]);
     var cP = [
       {n:'Levende biomassa', v:t.bioC, c:'var(--seg-bio)'},
       {n:'Dode resten (detritus)', v:t.det, c:'var(--seg-det)'},
@@ -1636,11 +1651,11 @@ E.restoreMeadow=function(s){const tmp=E.newGame('weide','complex',{});s.model=tm
     var totC = cP.reduce(function(a,p){return a+p.v;},0), totN = nP.reduce(function(a,p){return a+p.v;},0);
     var dC = Math.abs(t.C/t0.C-1), dN = Math.abs(t.N/t0.N-1);
     var ok = dC<1e-6 && dN<1e-6;
-    var html = '<b class="small">Koolstof (C)</b>'+stack(cP,totC)+legend(cP,'kg C/ha')+
-      '<b class="small">Stikstof (N)</b>'+stack(nP,totN)+legend(nP,'kg N/ha');
+    var html = '<b class="small">Koolstof (C)</b>'+cS+stack(cP,totC)+legend(cP,'kg C/ha')+
+      '<b class="small">Stikstof (N)</b>'+nS+stack(nP,totN)+legend(nP,'kg N/ha');
     html += '<div class="balance'+(ok?'':' bad')+'">'+(ok?'✓ ':'✗ ')+'<b>Massabalans '+(ok?'klopt':'klopt niet')+'.</b> '+
       'Koolstof: begin '+fmt(t0.C)+(t.impC>0?' + aangevoerd '+fmt(t.impC):'')+' = nu '+fmt(totC)+' kg C/ha. '+
-      'Stikstof: begin '+fmt(t0.N)+(t.impN>0?' + aangevoerd '+fmt(t.impN):'')+' = nu '+fmt(totN)+' kg N/ha.</div>';
+      'Stikstof: begin '+fmt(t0.N)+(t.impN>0?' + aangevoerd '+fmt(t.impN):'')+' = nu '+fmt(totN)+' kg N/ha.</div><p class="small" style="margin:0">Meer zien? Ga naar <a href="kringlopen/index.html">Kringlopen en omslagpunten</a>.</p>';
     if (st.nit < 0.5*m.eq.nit) html += '<p class="small" style="margin:0;color:var(--bad)"><b>Stikstoftekort:</b> planten groeien slechter.</p>';
     if (st.det > 1.6*m.eq.Det) html += '<p class="small" style="margin:0;color:var(--bad)"><b>Dode resten stapelen zich op:</b> er zijn te weinig reducenten.</p>';
     $('cyc').innerHTML = html;
