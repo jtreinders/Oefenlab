@@ -60,6 +60,10 @@ _Wordt ingevuld als de ronde af is._
 ### Organische naamgeving (scheikunde, `scheikunde/naamgeving/`)
 - **Discussiepunt voor JT (regel V2):** de oudere schrijfwijze met het plaatsnummer vooraan telt alleen goed bij 2-propanol (besluit #1138). 1-propanol, 2-butanol, 2-buteen en 2-butanon worden fout gerekend, net als azijnzuur en methylamine. De nieuwe regel V2 zegt dat een anders geschreven goed antwoord goed telt. Wil je de oudere schrijfwijze voor alle stoffen goed rekenen (met de melding dat de nieuwe naam de voorkeur heeft), of blijft #1138 zoals het is? _Bewijs: `model.js` controleerNaam; 11 namen geprobeerd._
 
+### Periodiek systeem: ontstaan en grenzen (scheikunde, `scheikunde/periodiek-systeem/index.html`)
+- **A, regel V4 en V5** (middel, gedeeld bestand): het atoombeeld verdeelt de elektronen over schillen van 2, 8, 8, 18, 18, 32 en 32, en uitlegstap 18 zegt dat ook zo. Dat zijn de lengtes van de perioden, niet de schillen. Vanaf scandium (Z = 21) wijkt het beeld af van de elektronenverdeling in Binas: ijzer staat er als 2-8-8-8, Binas geeft 2-8-14-2. → Schillen vullen volgens Binas (K 2, L 8, M 18, N 32), of in het beeld en de tekst zeggen dat het een vereenvoudiging is. Zie *Wat vaker voorkomt*. _Bewijs: `gedeeld/kernbeeld.js` regel 98–100; `inhoud.js` uitlegstap 18._
+- **C, regel V4** (klein): elektronegativiteit van fluor is hier 3,98 (Pauling); Bindingen en roosters gebruikt 4,0 zoals Binas. → Eén bron kiezen. _Bewijs: `inhoud.js` uitlegstap 22; `bindingen/app.js` uitlegstap 9._
+
 <!-- PUNTEN-EINDE -->
 
 ## Voortgang per onderdeel
@@ -118,11 +122,11 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Dichtheid | `natuurkunde/dichtheid/index.html` | nog niet | | |
 | scheikunde | Stoffen | `scheikunde/stoffenlab.html?onderdeel=zm` | nog niet | | |
 | scheikunde | Scheidingsmethoden | `scheikunde/scheidingslab.html` | nog niet | | |
-| scheikunde | Analysetechnieken | `scheikunde/analyse/` | nog niet | | |
-| scheikunde | Materialen | `scheikunde/materialen/` | nog niet | | |
+| scheikunde | Analysetechnieken | `scheikunde/analyse/` | deels | 0/0/0 | 14 uitlegstappen gelezen en rekenvoorbeelden nagerekend, geen punten; oefenopgaven niet nagerekend |
+| scheikunde | Materialen | `scheikunde/materialen/` | deels | 0/0/0 | 9 uitlegstappen gelezen, geen punten; oefenopgaven niet nagerekend |
 | scheikunde | Atomen en ionen | `scheikunde/deeltjeslab.html` | nog niet | | |
-| scheikunde | Periodiek systeem: ontstaan en grenzen | `scheikunde/periodiek-systeem/index.html` | nog niet | | |
-| scheikunde | Bindingen en roosters | `scheikunde/bindingen/` | nog niet | | |
+| scheikunde | Periodiek systeem: ontstaan en grenzen | `scheikunde/periodiek-systeem/index.html` | deels | 1/0/1 | 41 uitlegstappen gelezen en jaartallen, namen en getallen uit het hoofd nagelopen; oefenvragen niet doorgelopen; nuclidengegevens: zie #1832 |
+| scheikunde | Bindingen en roosters | `scheikunde/bindingen/` | deels | 0/0/0 | 29 uitlegstappen gelezen, dichtheid NaCl uit de eenheidscel en formele ladingen nagerekend, geen punten; oefenopgaven niet nagerekend (nakijken: vaste marge 2%, zie Wat vaker voorkomt) |
 | scheikunde | Formules en namen | `scheikunde/formulelab.html` | nog niet | | |
 | scheikunde | Reactievergelijkingen | `scheikunde/reactielab.html` | nog niet | | |
 | scheikunde | Reactiesnelheid | `scheikunde/reactiesnelheid/` | volledig | 1/0/0 | uitleg gelezen; vmbo-deel heeft geen rekenopgaven; vwo-generatoren 200× gedraaid |
@@ -150,4 +154,4 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Amfolyten | `scheikunde/amfolyten/` | deels | 0/0/0 | uitlegteksten gelezen (iso-elektrisch punt glycine 5,97 klopt); pKz-waarden en opgaven niet nagerekend |
 | scheikunde | Elektrochemie | `scheikunde/elektrochemielab/` | deels | 0/1/0 | 14 uitlegstappen gelezen; oefenopgaven (Faraday, PEM-casus) niet nagerekend |
 | scheikunde | Redoxreacties | `scheikunde/redox/` | volledig | 0/2/0 | uitleg gelezen, 4 generatoren 300× gedraaid; V₀-waarden niet naast Binas 48 gelegd |
-| scheikunde | Enzymen | `scheikunde/enzymen/` | nog niet | | |
+| scheikunde | Enzymen | `scheikunde/enzymen/` | deels | 0/0/0 | 22 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen |
