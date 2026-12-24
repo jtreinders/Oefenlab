@@ -4,6 +4,7 @@ import { regelkring, VLAK, blokBij, loep } from '../../gedeeld/regelkring.js';
 import { venster, hormoon, proces } from '../processen.js';
 import * as M from './model.js';
 import { fmt } from '../labkern.js';
+import { stresstijd } from './stress.js';
 
 export const KRINGEN = {
   glucose: { hoog: { waarde: 'glucose in het bloed', eenheid: 'mmol/L', norm: '5', receptor: 'cellen in de alvleesklier', centrum: 'eilandjes van Langerhans', signaal: 'insuline', effector: 'lever- en spiercellen', gevolg: 'nemen glucose op' }, laag: { signaal: 'glucagon', effector: 'levercellen', gevolg: 'geven glucose af' } },
@@ -128,4 +129,4 @@ function bot(g, S) {
   const b = { x: 46, y: h + 44, w: W - 62, h: H - h - 82 }, { X, Y } = g.assen(b, { xmin: 0, xmax: 20, ymin: 30, ymax: 105, xt: [0, 5, 10, 15, 20], yt: b.h > 60 ? [40, 60, 80, 100] : [40, 100], xl: 'tijd (jaren)', yl: 'botmassa (%)' });
   g.lijn(r.filter(p => p.j <= j).map(p => [X(p.j), Y(p.m)]), g.K.vak, 3); if (!S.vraag) g.tekst(`${fmt(Math.round(m))}%`, b.x + b.w - 4, b.y + 14, { uitlijn: 'right', grootte: 16, kleur: g.K.vak });
 }
-export const SCENES = { kring: kringbeeld, as: assenBeeld, proces, glucose, cel, insuline, terug, bot };
+export const SCENES = { kring: kringbeeld, as: assenBeeld, proces, glucose, cel, insuline, terug, bot, stresstijd };

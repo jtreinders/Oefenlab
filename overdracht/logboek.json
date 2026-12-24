@@ -13186,5 +13186,70 @@
       "biologie/dna-naar-eiwit/vragen.js",
       "biologie/dna-naar-eiwit/inhoud.js"
     ]
+  },
+  {
+    "id": "hormonen-stress",
+    "publicatiedatum": null,
+    "titel": "Hormonen: korte en lange stress",
+    "omschrijving": "Vergelijk adrenaline en cortisol bij korte en lange stress. Bekijk stap voor stap wat er gebeurt in het bijniermerg, het hart, de luchtwegen, de darm, de spieren en de lever. Met nieuwe uitleg en vragen.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2254
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/index.html",
+      "biologie/hormonen/stress.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
+    "id": "spieren-bindweefsel",
+    "publicatiedatum": null,
+    "titel": "Spieren: bindweefsel en spiertonus",
+    "omschrijving": "Trek en druk aan pees, huid, kraakbeen, bot en vet. Zie wat de cellen doen en wat de stof ertussen doet. Nieuw zijn ook een animatie over spiertonus, drie microscoopfoto’s en extra oefenvragen.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2252
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/index.html",
+      "biologie/spieren/bindweefsel.js",
+      "biologie/spieren/inhoud.js",
+      "biologie/spieren/vragen.js"
+    ]
+  },
+  {
+    "id": "genen-inprenting",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: merken weghalen en inprenting",
+    "omschrijving": "Zie hoe enzymen methylgroepen weghalen, wat er rond de bevruchting gebeurt en waarom soms alleen het gen van je vader of moeder werkt. Met een proef over drie generaties en extra oefenvragen.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/index.html",
+      "biologie/genen-aan-uit/inprenting.js",
+      "biologie/genen-aan-uit/inhoud.js",
+      "biologie/genen-aan-uit/vragen.js"
+    ]
   }
 ]

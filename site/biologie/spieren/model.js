@@ -22,3 +22,15 @@ export function arm(h) { const a = h * Math.PI / 180, d = [Math.sin(a), Math.cos
 /** Dwarsdoorsnede met gekleurde vezels: S = langzaam, F = snel (vast patroon). */
 export const DOORSNEDE = 'SFFSFFSFFFSFSFFSFFFSFFSF';
 export const aandeel = s => Math.round(100 * [...s].filter(x => x === 'S').length / s.length);
+/** Bindweefsel: rek bij trekken en bij drukken (deel van de lengte, overdreven getekend) en wat je ziet.
+    stof/cel: tekst in rust, bij trekken en bij drukken. */
+export const BIND = {
+  pees: { naam: 'pees', rek: [.06, -.14], stof: ['Bundels collageen, licht gegolfd en in één richting.', 'De golfjes verdwijnen. Daarna houden de vezels tegen.', 'De vezels worden slap. Een pees kan niet duwen.'], cel: ['Smalle cellen in rijen. Ze maken collageen.', 'De cellen rekken een klein beetje mee.', 'De cellen komen dichter bij elkaar.'] },
+  huid: { naam: 'huid', rek: [.26, -.16], stof: ['Elastine (paars) en gekruld collageen, door elkaar.', 'Elastine rekt mee. Collageen strekt zich en begrenst de rek.', 'De vezels krullen op. Elastine veert daarna terug.'], cel: ['Cellen liggen los tussen de vezels die ze maken.', 'De cellen worden langgerekt.', 'De cellen komen dichter bij elkaar.'] },
+  kraakbeen: { naam: 'kraakbeen', rek: [.04, -.24], stof: ['Stevige gel met veel water en dunne vezels.', 'De dunne vezels houden de gel bij elkaar. Hij rekt weinig.', 'Er gaat water uit de gel. Zonder druk komt het terug.'], cel: ['Ronde cellen, vaak in groepjes. Er zijn geen bloedvaten.', 'De cellen veranderen weinig.', 'De cellen worden iets platter.'] },
+  bot: { naam: 'bot', rek: [.004, -.004], stof: ['Collageen met kalk ertussen, in ringen om een bloedvat.', 'Het collageen houdt tegen. Je ziet bijna niets.', 'De kalk vangt de druk op. Je ziet bijna niets.'], cel: ['Botcellen met dunne uitlopers. Zo geven ze stoffen door.', 'De harde stof beschermt de cellen.', 'De harde stof beschermt de cellen.'] },
+  vet: { naam: 'vetweefsel', rek: [.14, -.34], stof: ['Er zit maar weinig stof tussen de cellen.', 'De weinige vezels rekken een beetje mee.', 'Er is weinig stof om de druk op te vangen.'], cel: ['Grote cellen, elk met één grote vetdruppel.', 'De cellen worden langer en smaller.', 'De cellen worden platter. Zo dempt vet een stoot.'] }
+};
+export const ACTIE = ['los', 'trek', 'druk'];
+/** Spiertonus: hoe actief zijn vier motorische eenheden op tijd t? Er zijn er steeds samen twee actief. */
+export function tonus(t, per = 6) { const f = x => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); }; return [0, 2, 1, 3].map(k => { const p = (((t / per + k / 4) % 1) + 1) % 1 * 4; return p < .5 ? f(p / .5) : p < 2 ? 1 : p < 2.5 ? 1 - f((p - 2) / .5) : 0; }); }

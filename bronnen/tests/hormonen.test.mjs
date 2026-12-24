@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/hormonen/model.js';
 import { LEVELS } from '../../site/biologie/hormonen/vragen.js';
+import '../../site/biologie/hormonen/stress.js';
 import { controleerLab } from './biologie-lab.mjs';
 
 const top = o => Math.max(...M.glucose(o).map(p => p.G)), laag = o => Math.min(...M.glucose(o).map(p => p.G));
@@ -25,4 +26,10 @@ test('elk proces heeft stappen die in de tijd passen en een bestaande orgaanteke
     const s = stappen(id, { r }); assert.equal(s[0][0], 0, id); assert.ok(!p.org || ORGANEN[p.org], `${id}: orgaan`);
     s.forEach(([t, zin], i) => { assert.ok(t < p.l - 1 && (!i || t > s[i - 1][0]), `${id}: tijd`); assert.ok(zin.length <= 110 && zin.endsWith('.'), `${id}: ${zin}`); });
   }
+});
+
+test('stress: adrenaline eerst, cortisol later en geremd', () => {
+  const top = (o, k) => M.stress(o).reduce((a, b) => b[k] > a[k] ? b : a);
+  for (const duur of ['kort', 'lang']) { const o = { duur }; assert.ok(top(o, 'a').t < top(o, 'acth').t && top(o, 'acth').t < top(o, 'cort').t, duur); assert.ok(top({ duur, rem: false }, 'cort').cort > top(o, 'cort').cort); }
+  assert.ok(top({ duur: 'lang', rem: false }, 'cort').cort > 2 * top({ duur: 'lang' }, 'cort').cort); const p = M.stress(); assert.deepEqual([p[0].a, p[0].cort, p.length], [1, 1, 241]); assert.ok(Math.abs(p.at(-1).a - 1) < .01 && Math.abs(p.at(-1).cort - 1) < .05);
 });
