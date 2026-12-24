@@ -129,7 +129,7 @@ const A={inst:INST.inst==='hef'?'hef':'krik',speelt:!MINDER,namen:!!INST.namen,w
   krik:{d1:12,d2:80,F1:200,m:800,...(INST.krik||{})},hef:{D:63,Q:20,pmax:160,F:20,...(INST.hef||{})},
   pompen:false,fase:0,hoogte:0,stand:'midden',x:0.2};
 function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,waarden:A.waarden,symbolen:A.symbolen,loep:A.loep,krik:A.krik,hef:A.hef});}
-let tijd=0;
+let tijd=0,pomptijd=0;
 function lijn(pt,k,w=6){const d='M'+pt.map(p=>p.join(' ')).join(' L');return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w+3}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linejoin="round"/>`;}
 function langs(pt,t){let tot=0;const l=[];for(let i=1;i<pt.length;i++){const d=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);l.push(d);tot+=d;}let r=t*tot;for(let i=0;i<l.length;i++){if(r<=l[i]){const f=l[i]?r/l[i]:0;return [pt[i][0]+(pt[i+1][0]-pt[i][0])*f,pt[i][1]+(pt[i+1][1]-pt[i][1])*f];}r-=l[i];}return pt.at(-1);}
 function stroom(pt,n,k,snel){if(MINDER||!A.speelt)return '';let s='';for(let i=0;i<n;i++){const [x,y]=langs(pt,((tijd*snel+i/n)%1+1)%1);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#fff" stroke="${k}" stroke-width="1.5"/>`;}return s;}
@@ -200,7 +200,7 @@ function hefSvg(proef=A){
   s+=`<circle cx="160" cy="306" r="4" fill="${ink}"/><circle cx="110" cy="306" r="4" fill="${ink}"/>`;
   // pomp en motor
   const a=proef.speelt&&!MINDER?tijd*8:0;
-  s+=binnen?B.motor(tijd)+B.pomp(tijd,lP):`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><g data-deel="motor"><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}</g><line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
+  s+=binnen?B.motor(pomptijd)+B.pomp(pomptijd,lP):`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><g data-deel="motor"><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}</g><line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
   // overdrukventiel
   const open=r.overdruk;
   s+=lijn(overdrukIn,lP)+lijn(overdrukUit,RETOUR);
@@ -317,7 +317,7 @@ let laatst=null,demoT=0;
 const DEMOHEF=t=>{const f=t%14;return f<5?'uit':f<7?'midden':f<11?'in':'midden';};
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
-  if(!document.hidden&&A.speelt){tijd+=dt;
+  if(!document.hidden&&A.speelt){tijd+=dt;pomptijd+=dt*(A.hef?.Q??20)/20;
     if(A.inst==='krik'){if(A.zakt){A.hoogte=Math.max(0,A.hoogte-dt*11);if(!A.hoogte)A.zakt=false;}if(A.pompen){A.zakt=false;const k=K.krik(A.krik.d1,A.krik.d2,A.krik.F1,A.krik.m),voor=A.fase;
       // Olie laat zich niet samenpersen: kan de last niet omhoog, dan gaat de kleine zuiger niet omlaag.
       if(voor<0.5&&(!k.tillen||A.hoogte>=60)){if(voor===0||!k.tillen)A.fase=0;else A.fase=0.5;}
