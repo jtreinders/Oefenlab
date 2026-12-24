@@ -12212,6 +12212,27 @@
     ]
   },
   {
+    "id": "landijs-stuwwal-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie hoe landijs een stuwwal maakt",
+    "omschrijving": "Bij Hoe Nederland ontstond staat een nieuwe proef. Met een schuif zie je hoe landijs vlakke lagen opduwt tot een heuvel, en wat er na het smelten overblijft.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Hoe Nederland ontstond",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2190
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/index.html",
+      "aardrijkskunde/hoe-nederland-ontstond/lab.js",
+      "aardrijkskunde/hoe-nederland-ontstond/stuwwal.js"
+    ]
+  },
+  {
     "id": "weerlab-regiopijlen-20261224",
     "publicatiedatum": null,
     "titel": "Waterpijlen passen nu bij elk landschap",
