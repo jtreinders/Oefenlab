@@ -13016,5 +13016,27 @@
       "biologie/spieren/vragen.js",
       "biologie/spieren/inhoud.js"
     ]
+  },
+  {
+    "id": "fotosynthese-vwo",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Fotosynthese van dichtbij",
+    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast. Haal water of licht weg, zoek de beperkende factor en vergelijk C3-, C4- en CAM-planten. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/index.html",
+      "biologie/fotosynthese-vwo/lab.js",
+      "biologie/fotosynthese-vwo/vragen.js",
+      "biologie/fotosynthese-vwo/inhoud.js"
+    ]
   }
 ]
