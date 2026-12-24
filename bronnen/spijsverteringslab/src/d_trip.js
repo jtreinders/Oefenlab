@@ -115,7 +115,7 @@ function renderUitleg(){
    <div class="proc">
     <div><b>Temperatuur</b><p>Enzymen in je lichaam werken het snelst bij ongeveer 37 °C. Bij kou bewegen de deeltjes langzaam: het enzym werkt traag maar is niet kapot. Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het werkt dan nooit meer.</p></div>
     <div><b>Zuurgraad (pH)</b><p>Elk enzym heeft een eigen beste pH. ${tx('{Pep}')} werkt in de zure maag (pH 2). De enzymen in de dunne darm werken het best bij pH 8.</p></div>
-    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Deze kleine deeltjes kunnen door de darmwand het bloed in.</p></div>
+    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Deze kleine deeltjes kunnen door de darmwand het bloed in. De meeste vetten gaan eerst via een lymfevat.</p></div>
    </div>
    <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
     <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
