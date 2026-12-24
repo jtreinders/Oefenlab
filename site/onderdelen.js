@@ -3189,6 +3189,13 @@ window.ONDERDELEN = [
     bestand: "biologie/fotosynthese-vwo/index.html"
   },
   {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Transport in planten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg water van wortel tot blad. Wat gebeurt er als je een ring bast weghaalt?", zoektekst: "plant, wortel, wortelhaar, water opnemen, voedingszouten, osmose, waterpotentiaal, apoplast, symplast, endodermis, bandje van Caspari, centrale cilinder, worteldruk, guttatie, houtvat, xyleem, bastvat, floëem, zeefvat, zeefplaat, begeleidende cel, cohesie, adhesie, verdamping, transpiratie, verdampingsstroom, huidmondje, stoma, sluitcel, turgor, kalium, blad, cuticula, epidermis, palissadeparenchym, sponsparenchym, nerf, vaatbundel, sacharose, source, sink, drukstroom, ringen, CAM-plant.",
+    plaatje: "img/transport-in-planten.jpg",
+    bestand: "biologie/transport-in-planten/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
