@@ -4,11 +4,12 @@ import { LEVELS } from './vragen.js';
 import { SCENES, laadSnee, raakGebied } from './beeld.js';
 import { laadBrein } from './processen.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await Promise.all([laadOrganen(), laadSnee(), laadBrein()]);
 startLab({
-  app: 'zenuwstelsel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'kring'], beschrijf,
+  app: 'zenuwstelsel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'kring'], beschrijf,
   vrijIntro: 'Tik op een knie, knip een zenuw door, wijs gebieden in de hersenen aan en schakel van rust naar actie.',
   start: { scene: { type: 'reflex' }, titel: 'Zenuwstelsel en reflexen', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
