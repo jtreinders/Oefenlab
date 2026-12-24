@@ -13453,5 +13453,44 @@
       "techniek/warmtepomplab/beelden/koelunit-condensor-filterdroger.jpg",
       "techniek/warmtepomplab/beelden/verdamper-echoray.jpg"
     ]
+  },
+  {
+    "id": "waterbouw-schutsluis-stroomrichting",
+    "publicatiedatum": null,
+    "titel": "Schutsluis: water stroomt van hoog naar laag",
+    "omschrijving": "Voorspel wat er bij het vullen en legen van de kolk gebeurt. Volg de stroomrichting en zie dat bij gelijke waterstanden geen netto stroming meer is.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2286
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/beeld.js",
+      "aardrijkskunde/waterbouwlab/inhoud.js"
+    ]
+  },
+  {
+    "id": "spijsvertering-vertering-opname",
+    "publicatiedatum": null,
+    "titel": "Spijsvertering: verteren is iets anders dan opnemen",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen.",
+    "vak": "biologie",
+    "lab": "biologie/spijsvertering/spijsverteringslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2290
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spijsvertering/spijsverteringslab.html"
+    ]
   }
 ]
