@@ -153,6 +153,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dna-naar-eiwit', ld: ['transcriptie', 'splicing', 'translatie', 'code', 'mutatie', 'herstel'] }] },
   { id: 'genen-aan-uit', titel: 'Genen aan en uit', vak: 'biologie', bestand: '../biologie/genen-aan-uit/index.html', oefen: 'tab',
     banken: [{ bank: 'genen-aan-uit', ld: ['expressie', 'operon', 'eukaryoot', 'epigenetica', 'rnai', 'aantonen'] }] },
+  { id: 'dna-veranderen', titel: 'DNA veranderen en veredelen', vak: 'biologie', bestand: '../biologie/dna-veranderen/index.html', oefen: 'tab',
+    banken: [{ bank: 'dna-veranderen', ld: ['knippen', 'modificeren', 'crispr', 'aanpassen', 'voortplanting', 'vergelijken'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
