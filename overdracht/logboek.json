@@ -12950,5 +12950,27 @@
       "biologie/dna-veranderen/vragen.js",
       "biologie/dna-veranderen/inhoud.js"
     ]
+  },
+  {
+    "id": "dissimilatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Dissimilatie",
+    "omschrijving": "Volg glucose stap voor stap tot ATP. Zet de ademhalingsketen stil, tel het ATP en vergelijk glucose, vet en eiwit. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/dissimilatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2240
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/index.html",
+      "biologie/dissimilatie/lab.js",
+      "biologie/dissimilatie/vragen.js",
+      "biologie/dissimilatie/inhoud.js"
+    ]
   }
 ]

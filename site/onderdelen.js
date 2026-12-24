@@ -3160,6 +3160,13 @@ window.ONDERDELEN = [
     bestand: "biologie/dna-veranderen/index.html"
   },
   {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Dissimilatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg glucose tot het ATP is. Wat loopt er vast als je de zuurstof weghaalt?", zoektekst: "ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.",
+    plaatje: "img/dissimilatie.jpg",
+    bestand: "biologie/dissimilatie/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",

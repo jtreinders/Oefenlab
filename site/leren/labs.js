@@ -155,6 +155,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'genen-aan-uit', ld: ['expressie', 'operon', 'eukaryoot', 'epigenetica', 'rnai', 'aantonen'] }] },
   { id: 'dna-veranderen', titel: 'DNA veranderen en veredelen', vak: 'biologie', bestand: '../biologie/dna-veranderen/index.html', oefen: 'tab',
     banken: [{ bank: 'dna-veranderen', ld: ['knippen', 'modificeren', 'crispr', 'aanpassen', 'voortplanting', 'vergelijken'] }] },
+  { id: 'dissimilatie', titel: 'Dissimilatie', vak: 'biologie', bestand: '../biologie/dissimilatie/index.html', oefen: 'tab',
+    banken: [{ bank: 'dissimilatie', ld: ['atp', 'glycolyse', 'gisting', 'mitochondrium', 'keten', 'brandstof'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
