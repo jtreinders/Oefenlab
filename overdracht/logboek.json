@@ -13144,5 +13144,26 @@
       "biologie/fotosynthese-vwo/beeld.js",
       "biologie/fotosynthese-vwo/vragen.js"
     ]
+  },
+  {
+    "id": "enzymen-cofactor",
+    "publicatiedatum": null,
+    "titel": "Enzymen: cofactor en penicilline",
+    "omschrijving": "Zie waarom sommige enzymen pas werken met een metaalion, en hoe penicilline een enzym voor de celwand van bacteriën blokkeert. Met nieuwe vragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2251
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/enzymen/index.html",
+      "scheikunde/enzymen/regeling.js",
+      "scheikunde/enzymen/enzymkern.js"
+    ]
   }
 ]

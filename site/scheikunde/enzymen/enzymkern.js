@@ -322,7 +322,39 @@ function vraag4(r) {
 
 function vraag5(r) {
   const id = r.kies(ENZYM_IDS), e = ENZYMEN[id];
-  const type = r.int(1, 6);
+  const type = r.int(1, 8);
+  if (type === 7) {
+    return {
+      tag: 'cofactor', ask: 'Een onderzoeker haalt alle metaalionen uit een oplossing met een enzym. Het enzym werkt niet meer. Het eiwit is nog goed gevouwen.', big: 'Hoe krijg je het enzym weer aan het werk?',
+      beeld: { soort: 'schakelaar', modus: 'cofactor' },
+      stappen: [
+        keuzeStap('Wat moet de onderzoeker toevoegen?', 'het metaalion dat als cofactor werkt', [
+          { t: 'meer substraat', uitleg: 'Het substraat wordt zonder het metaalion niet goed vastgehouden, hoeveel er ook is.' },
+          { t: 'een zuur, om de vouwing te herstellen', uitleg: 'De vouwing was nog goed.' }], r,
+          { hint: 'Wat is er weggehaald?', onthul: true }),
+        keuzeStap('Wat is het verschil tussen een cofactor en een substraat?', 'De cofactor blijft bruikbaar, het substraat wordt een product.', [
+          { t: 'De cofactor wordt een product, het substraat blijft over.', uitleg: 'Het is andersom.' },
+          { t: 'De cofactor is een eiwit, het substraat niet.', uitleg: 'Een cofactor is juist het deel dat geen eiwit is.' }], r,
+          { hint: 'Kijk wat er na de reactie nog in het enzym zit.' })
+      ], samenvatting: 'cofactor: nodig, maar wordt niet verbruikt'
+    };
+  }
+  if (type === 8) {
+    return {
+      tag: 'penicilline', ask: 'Penicilline past in het actieve centrum van een enzym dat de celwand van bacteriën opbouwt.', big: 'Waarom doodt het vooral bacteriën die groeien?',
+      beeld: { soort: 'schakelaar', modus: 'penicilline' },
+      stappen: [
+        keuzeStap('Wat gebeurt er met een groeiende bacterie?', 'Er komen zwakke plekken in de celwand en de bacterie barst.', [
+          { t: 'Haar DNA wordt afgebroken.', uitleg: 'Penicilline remt een enzym voor de celwand, niet voor DNA.' },
+          { t: 'Haar celwand wordt juist dikker.', uitleg: 'Het enzym koppelt minder bouwstenen, dus de wand wordt zwakker.' }], r,
+          { hint: 'Wie groeit, moet steeds nieuwe celwand maken.', onthul: true }),
+        keuzeStap('Waarom remt penicilline de groei van menselijke cellen niet op deze manier?', 'Menselijke cellen hebben geen celwand en dit enzym niet.', [
+          { t: 'Menselijke cellen hebben een veel dikkere celwand.', uitleg: 'Menselijke cellen hebben alleen een celmembraan.' },
+          { t: 'Menselijke cellen hebben geen enzymen.', uitleg: 'Elke cel heeft enzymen.' }], r,
+          { hint: 'Vergelijk de bouw van een bacterie en een menselijke cel.' })
+      ], samenvatting: 'penicilline bezet het actieve centrum van een celwandenzym'
+    };
+  }
   if (type === 4) {
     const act = r.kies([true, false]), st = act ? 'activator' : 'remmer';
     return {
