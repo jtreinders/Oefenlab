@@ -219,11 +219,11 @@ function winchDrawing(c, r, motion, show) {
   return `${ground(372)}
     ${rect(68, 242, 514, 28, 'steel', 3)}
     ${rect(105, 268, 22, 104, 'steel')}${rect(482, 268, 22, 104, 'steel')}
-    ${rect(69, 144, 151, 95, 'paint', 9)}${rect(79, 159, 18, 66, 'steel', 3)}
-    ${[113, 127, 141, 155, 169, 183].map(a => line(a, 160, a, 221, 'seam')).join('')}
-    ${rect(121, 127, 62, 18, 'steel', 3)}
-    ${rect(208, 177, 251, 13, 'shaft', 3)}
+    ${rect(96, 226, 98, 18, 'steel', 3)}${circle(145, 181, 52, 'paint')}${circle(145, 181, 42, 'bolt')}
+    ${[0, 60, 120, 180, 240, 300].map(a => `<g transform="translate(145 181) rotate(${a})"><rect x="-9" y="-41" width="18" height="12" rx="2" fill="#c98a5a" stroke="#7a4b28"/></g>`).join('')}
+    <g transform="translate(145 181) rotate(${input})"><circle r="25" fill="#9fb1bd" stroke="#33495b" stroke-width="2"/><path d="M-25 0A25 25 0 0 1 25 0Z" fill="#c23b33"/><path d="M-25 0A25 25 0 0 0 25 0Z" fill="#2e7d4f"/><circle r="6" fill="#33495b"/></g>
     ${rect(245, 112, 190, 130, 'block', 9)}
+    ${[[199, 262], [430, 462]].map(([a, b]) => `<path d="M${a} 181H${b}" stroke="#33495b" stroke-width="2.5" stroke-dasharray="7 5"/>`).join('')}
     ${gear(392, 181, big + 2, degrees + last, z2)}
     ${gear(342, 181, small + 2, middle + first, z1, 'paint')}
     <g opacity=".72">${gear(342, 181, big + 2, middle + last, z2)}</g>
@@ -238,7 +238,7 @@ function winchDrawing(c, r, motion, show) {
     ${text(512, 92, 'Kabeltrommel', 'label', 'middle')}
     ${show ? forces.arrow(x, y + 36, 1, r.weight) + forces.legend() : ''}
     ${show ? arrow(ax, 181, x - 2, 181, 'motion-arrow') : ''}
-    ${show ? text(338, 264, `${c.ratio} ∶ 1 in twee trappen`, 'dimension', 'middle') : ''}
+    ${show ? text(338, 264, `${c.ratio} ∶ 1 in twee trappen`, 'dimension', 'middle') + text(24, 400, 'Je kijkt tegen de assen aan. Stippellijn: zelfde as.', 'dimension') : ''}
   `;
 }
 
