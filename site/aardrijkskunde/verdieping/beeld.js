@@ -288,6 +288,83 @@ function klimaat(ctx, r, input) {
 
 const meander = [[-18, 188], [116, 128], [210, 115], [257, 154], [213, 230],
   [253, 279], [353, 273], [418, 195], [465, 152], [555, 158], [596, 214], [734, 244]];
+/** Dezelfde vloeiende lijn als line(…, smooth): zo volgt de stroming precies de rivier. */
+export function vloei(points) {
+  const uit = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i], van = uit.at(-1);
+    const naar = i < points.length - 1 ? [(x + points[i + 1][0]) / 2, (y + points[i + 1][1]) / 2] : points[i];
+    for (let k = 1; k <= 8; k++) {
+      const f = k / 8, g = 1 - f;
+      uit.push([0, 1].map(a => g * g * van[a] + 2 * g * f * [x, y][a] + f * f * naar[a]));
+    }
+  }
+  return uit;
+}
+// Per punt: normaal, en hoe scherp en welke kant op de bocht gaat (+1 of −1 is een scherpe bocht).
+function kromming(P) {
+  return P.map(([x, y], i) => {
+    const a = P[Math.max(0, i - 3)], b = P[Math.min(P.length - 1, i + 3)];
+    const u = [x - a[0], y - a[1]], v = [b[0] - x, b[1] - y];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const hoek = Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) || 0;
+    return { x, y, nx: -(b[1] - a[1]) / l, ny: (b[0] - a[0]) / l, k: Math.max(-1, Math.min(1, hoek / .55)) };
+  });
+}
+export function bochten(points) {
+  const K = kromming(vloei(points)), uit = [];
+  K.forEach((p, i) => {
+    if (i < 4 || i > K.length - 5 || Math.abs(p.k) < .5) return;
+    if (uit.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 55)) return;
+    // k > 0 draait naar de kant van de normaal; de buitenbocht ligt aan de andere kant.
+    uit.push({ ...p, buiten: -Math.sign(p.k) });
+  });
+  return uit;
+}
+/** Tekensnelheid in beeldpunten per seconde: groter bij meer water, een steilere helling en een smalle bedding. */
+export const stroomsnelheid = (r, input) => Math.min(190, Math.max(9, 34 * (input.debiet / r.width) ** .4 * (r.slope * input.helling / 100 / .0018) ** .3));
+function stroming(ctx, points, breedte, snel, zand, time) {
+  const K = kromming(vloei(points));
+  for (const baan of [-1, 0, 1]) {
+    // In de buitenbocht stroomt het water sneller dan in de binnenbocht.
+    const tijd = [0];
+    for (let i = 1; i < K.length; i++) {
+      const factor = 1 - .55 * baan * K[i].k;
+      tijd.push(tijd[i - 1] + Math.hypot(K[i].x - K[i - 1].x, K[i].y - K[i - 1].y) / (snel * factor));
+    }
+    const totaal = tijd.at(-1), op = t => {
+      let i = 1; while (i < tijd.length - 1 && tijd[i] < t) i++;
+      const f = Math.min(1, (t - tijd[i - 1]) / (tijd[i] - tijd[i - 1])), a = K[i - 1], b = K[i], d = baan * breedte * .29;
+      return [a.x + (b.x - a.x) * f + a.nx * d, a.y + (b.y - a.y) * f + a.ny * d];
+    };
+    const n = 11;
+    for (let i = 0; i < n; i++) {
+      const t = (time + (i + baan * .3 + 1) * totaal / n) % totaal;
+      line(ctx, [op(Math.max(0, t - .18)), op(t)], '#ffffffd9', 2.4);
+    }
+    const korrels = Math.round(zand / 9);
+    for (let i = 0; i < korrels; i++) circle(ctx, ...op((time * .6 + (i + .5 + baan * .25) * totaal / korrels) % totaal), 2.2, '#8a5a2b');
+  }
+}
+const tak = end => [[350, 194], [460, end[1] < 200 ? 120 : 267], end];
+function doorsnedeBocht(ctx, r, snel, time) {
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(492, 262, 220, 118, 8); ctx.fillStyle = '#f7f3e4'; ctx.fill(); ctx.clip();
+  const diep = 58 + r.erosion / 4;
+  polygon(ctx, [[492, 296], [520, 296], [600, 316], [650, 298 + diep], [676, 296 + diep], [686, 296], [712, 296], [712, 380], [492, 380]], '#a98456');
+  polygon(ctx, [[524, 300], [600, 316], [650, 298 + diep], [676, 296 + diep], [685, 300]], '#72b7c9');
+  polygon(ctx, [[520, 297], [600, 316 - r.deposited / 9], [628, 332], [600, 330], [520, 308]], '#ddc092');
+  // Water van opzij gezien komt naar je toe: hoe sneller, hoe groter de stip.
+  for (const [x, y, v] of [[575, 306, .35], [612, 314, .6], [645, 316, 1], [668, 322, 1.25], [660, 340, 1]]) {
+    const f = (time * snel * v / 60) % 1; circle(ctx, x, y, 1.5 + f * 3.5 * v, '#ffffffc0');
+  }
+  for (let i = 0; i < Math.round(r.erosion / 9); i++) { const f = (time * .5 + i * .37) % 1; circle(ctx, 686 - f * 10, 306 + (i * 17) % 34 + f * 14, 2.4, '#7a4f2c'); }
+  ctx.restore();
+  line(ctx, [[492, 262], [712, 262], [712, 380], [492, 380], [492, 262]], '#6b7d86', 1.5);
+  text(ctx, 'Doorsnede van de bocht', 502, 276, { size: 16 });
+  text(ctx, 'zand', 503, 325, { size: 15 });
+  text(ctx, 'afslag', 640, 370, { size: 15, color: '#fff' });
+}
 function rivier(ctx, r, input, time) {
   background(ctx, '#c1d3a6', '#e4dfb1');
   const points = input.zone === 'midden' ? meander : input.zone === 'boven'
@@ -311,23 +388,31 @@ function rivier(ctx, r, input, time) {
   if (input.zone === 'beneden') {
     polygon(ctx, [[550, 0], [584, 103], [650, 134], [613, 194], [638, 279], [567, 388], [720, 388], [720, 0]], '#5999ac');
     for (const end of [[609, 84], [669, 310]]) {
-      const branch = [[350, 198], [460, end[1] < 200 ? 120 : 267], end];
-      line(ctx, branch, '#5999ac', 22, true);
-      arrow(ctx, branch, '#348096', 3, time);
+      line(ctx, tak(end), '#5999ac', 24, true);
     }
   }
   const waterWidth = 20 + input.debiet / 45;
   line(ctx, points, r.flood ? '#8bbfbb' : '#abb98a', waterWidth + 32, true);
   line(ctx, points, '#327f97', waterWidth, true);
   line(ctx, points, '#72b7c9', waterWidth * .66, true);
-  const flow = points.filter((_, index) => index > 0 && index < points.length - 1)
-    .map(([x, y], i, a) => i < a.length - 1 ? [(x + a[i + 1][0]) / 2, (y + a[i + 1][1]) / 2] : [x, y]);
-  arrow(ctx, flow, BLUE, 3.8, time);
+  const snel = stroomsnelheid(r, input);
+  if (input.zone === 'beneden') for (const end of [[609, 84], [669, 310]]) {
+    line(ctx, tak(end), '#72b7c9', 16, true);
+    stroming(ctx, tak(end), 14, snel * .7, r.carried * .4, time);
+  }
+  stroming(ctx, points, waterWidth, snel, r.carried, time);
   if (input.zone === 'midden') {
-    line(ctx, [[172, 171], [213, 175], [198, 208]], '#ddc092', 8 + r.deposited / 8, true);
-    text(ctx, 'Binnenbocht', 103, 207, { badge: true });
-    text(ctx, 'Buitenbocht', 250, 111, { badge: true });
-    text(ctx, r.flood ? 'Uiterwaarden onder water' : 'Uiterwaarden', 380, 329, { badge: true, center: true });
+    // In elke bocht: afslag aan de buitenkant, zand aan de binnenkant.
+    for (const { x, y, nx, ny, buiten } of bochten(points)) {
+      const uit = waterWidth / 2 + 3, bin = waterWidth / 2 - 3;
+      const tx = -ny, ty = nx;
+      line(ctx, [-26, -9, 9, 26].map(d => [x + nx * buiten * (uit - d * d / 90) + tx * d, y + ny * buiten * (uit - d * d / 90) + ty * d]), '#7a4f2c', 2 + r.erosion / 12, true);
+      line(ctx, [-20, 0, 20].map(d => [x - nx * buiten * (bin - d * d / 60) + tx * d, y - ny * buiten * (bin - d * d / 60) + ty * d]), '#ddc092', 5 + r.deposited / 7, true);
+    }
+    doorsnedeBocht(ctx, r, snel, time);
+    text(ctx, 'Binnenbocht', 76, 196, { badge: true });
+    text(ctx, 'Buitenbocht', 238, 92, { badge: true });
+    text(ctx, r.flood ? 'Uiterwaarden onder water' : 'Uiterwaarden', 250, 340, { badge: true, center: true });
   } else {
     text(ctx, input.zone === 'boven' ? 'Steile bedding' : 'Afzetting bij de monding', 88, 308, { badge: true });
     if (input.zone === 'beneden') {
@@ -340,8 +425,11 @@ function rivier(ctx, r, input, time) {
 
 function kust(ctx, r, input, time) {
   background(ctx, '#41899f', '#91ccd2');
-  const wy = 193 - (r.west - 22000) / 270;
-  const ey = 193 - (r.east - 22000) / 270;
+  // Bij een strandhoofd is de verschuiving van de strandlijn uitvergroot getekend; anders zie je hem niet.
+  const dam = input.bescherming === 'strandhoofd';
+  const uit = v => dam ? Math.sign(v) * Math.sqrt(Math.abs(v)) * .75 : v / 270;
+  const wy = 193 - uit(r.west - 22000);
+  const ey = 193 - uit(r.east - 22000);
   // Bij een strandhoofd springt de strandlijn bij de dam: aanwas aan de ene, afslag aan de andere kant.
   const midden = input.bescherming === 'strandhoofd' ? [[355, wy + 4], [367, ey + 6]] : [[360, (wy + ey) / 2]];
   polygon(ctx, [[0, wy], [230, wy + 8], ...midden, [535, ey + 11], [720, ey],
@@ -364,13 +452,34 @@ function kust(ctx, r, input, time) {
     text(ctx, 'Strandhoofd', 380, 124, { badge: true });
   }
   if (r.transport !== 0) {
-    const points = [[90, 211], [325, 221], [660, 211]];
+    // Een deel van het zand gaat om de kop van het strandhoofd heen.
+    const points = dam ? [[90, 211], [270, 206], [330, 160], [348, 116], [376, 116], [394, 160], [450, 208], [660, 211]] : [[90, 211], [325, 221], [660, 211]];
     arrow(ctx, r.transport > 0 ? points : points.reverse(), BLUE, 3 + Math.abs(r.transport) / 1500, time);
+  }
+  if (dam && r.transport !== 0) {
+    // Het zand dat de dam tegenhoudt, hoopt zich op aan de kant waar het vandaan komt.
+    const kant = r.transport > 0 ? -1 : 1, aantal = Math.min(26, 6 + Math.round(Math.abs(r.west - 22000) / 120));
+    for (let i = 0; i < aantal; i++) {
+      const f = Math.min(1, (time * .16 + i * .21) % 2.2);
+      circle(ctx, 361 + kant * (14 + (i * 13) % 70 + (1 - f) * 90), (kant < 0 ? wy : ey) + 6 + (i * 7) % 26, 2.4, '#b98d4e');
+    }
+    text(ctx, 'verschuiving uitvergroot', 380, 150, { size: 15, badge: true });
   }
   if (r.dune) arrow(ctx, [[180, 241], [180, 286], [197, 332]], GOLD, 4 + r.dune / 480, time);
   text(ctx, 'Westelijk strand', 130, 255, { center: true, badge: true });
   text(ctx, 'Oostelijk strand', 567, 255, { center: true, badge: true });
   text(ctx, 'Duinen', 420, 329, { center: true, badge: true });
+}
+
+/** Dwarsdoorsnede: het ijs maakt van een V-dal een U-dal (f van 0 tot 1). */
+function dalvorm(ctx, f) {
+  const P = [[-70, 0], [-48, 26], [-24, 52], [0, 74], [24, 52], [48, 26], [70, 0]], U = [[-70, 0], [-62, 40], [-44, 68], [0, 76], [44, 68], [62, 40], [70, 0]];
+  const x0 = 628, y0 = 40, vorm = P.map(([x, y], i) => [x0 + x + (U[i][0] - x) * f, y0 + y + (U[i][1] - y) * f]);
+  ctx.beginPath(); ctx.roundRect(546, 6, 166, 126, 8); ctx.fillStyle = '#f7f3e4'; ctx.fill();
+  polygon(ctx, [[546, 40], ...vorm, [712, 40], [712, 124], [704, 132], [554, 132], [546, 124]], '#8b8d7e');
+  ctx.setLineDash([5, 5]); line(ctx, P.map(([x, y]) => [x0 + x, y0 + y]), '#7a3f1d', 2); ctx.setLineDash([]);
+  line(ctx, vorm, '#25364a', 3);
+  text(ctx, f < .25 ? 'V-dal' : f < .75 ? 'dal wordt wijder' : 'U-dal', x0, 22, { center: true, size: 16 });
 }
 
 function gletsjer(ctx, r, input, time) {
@@ -401,14 +510,38 @@ function gletsjer(ctx, r, input, time) {
     line(ctx, [[156, 179], [224, 172], [336, 230], [tongue - 45, 293], [tongue - 13, 308]], '#e8f7f9', 7, true);
     arrow(ctx, [[190, 163], [269, 208], [352, 249], [tongue - 16, 306]].filter(([x]) => x < tongue), BLUE, 4 + r.flow / 30, time);
   }
-  for (let i = 0; i < 25; i++) circle(ctx, 509 + i * 47 % 201, 321 + i * 19 % 56, 2 + i % 4, '#685f50');
+  // Sneeuw valt boven; ijs met stenen stroomt omlaag; de tong smelt.
+  for (let i = 0; i < Math.round(input.sneeuw * 14); i++) {
+    const y = (i * 41 + time * 34) % 150;
+    circle(ctx, 120 + (i * 67) % 150 + Math.sin(time + i) * 4, 14 + y, 2.4, '#fff');
+  }
+  if (r.volume > 0) {
+    const pad = [[178, 150], [224, 178], [336, 232], [tongue - 45, 296], [tongue - 8, 312]];
+    const stap = pad.slice(1).map(([x, y], i) => Math.hypot(x - pad[i][0], y - pad[i][1])), som = stap.reduce((a, b) => a + b);
+    for (let i = 0; i < 16; i++) {
+      let rest = ((time * (3 + r.flow / 7) + i * som / 16) % som), k = 0;
+      while (k < stap.length - 1 && rest > stap[k]) rest -= stap[k++];
+      const f = rest / stap[k], zij = (i % 3 - 1) * 9;
+      circle(ctx, pad[k][0] + (pad[k + 1][0] - pad[k][0]) * f, pad[k][1] + (pad[k + 1][1] - pad[k][1]) * f + zij, 2.6, '#5b5347');
+    }
+    for (let i = 0; i < Math.min(14, Math.round(r.ablation * 8)); i++) {
+      const f = (time * .5 + i / 14) % 1;
+      circle(ctx, tongue - 6 + f * 95, 318 + Math.sin(f * 9) * 3 + (i % 3) * 3, 2.6, '#3f8fb5');
+    }
+  }
+  // Stenen die het ijs meebracht, blijven liggen bij de tong. Trekt de tong terug, dan blijft de oude morene liggen.
+  const morene = (x, n) => { for (let i = 0; i < n; i++) circle(ctx, x + 6 + (i * 7) % 34, 326 - (i * 5) % 17 * (1 - ((i * 7) % 34) / 44), 2 + i % 4, i % 2 ? '#685f50' : '#8a7c66'); };
+  const verst = 245 + Math.min(390, Math.max(...r.reeks.map(p => p.length)) * 52);
+  if (verst - tongue > 40 || !r.volume) morene(Math.min(660, verst), 26);
+  if (r.volume > 0) morene(Math.min(660, tongue), 8 + Math.round(r.erosion / 5));
+  dalvorm(ctx, Math.min(1, input.jaar * r.erosion / 6000));
   const equilibriumY = 246 - (r.equilibrium - 2000) * .064;
   ctx.setLineDash([8, 7]);
   line(ctx, [[25, equilibriumY], [680, equilibriumY]], '#553a6c', 3);
   ctx.setLineDash([]);
   text(ctx, 'Sneeuwgrens', 31, equilibriumY - 18, { badge: true });
-  text(ctx, r.volume > 0 ? 'IJs stroomt naar beneden' : 'Het ijs is weg', 330, 345, { center: true, badge: true });
-  text(ctx, 'Morene', 624, 351, { badge: true });
+  text(ctx, r.volume > 0 ? 'IJs stroomt naar beneden' : 'Het ijs is weg', 200, 345, { center: true, badge: true });
+  text(ctx, 'Morene', Math.min(640, (r.volume > 0 ? tongue : verst) + 2), 366, { badge: true });
 }
 
 function bodem(ctx, r, input, time) {
@@ -443,6 +576,23 @@ function bodem(ctx, r, input, time) {
   if (r.runoff) arrow(ctx, [[325, 100], [505, 100], [694, 111]], BLUE, 3 + r.runoff / 10, time);
   if (r.infiltrated) arrow(ctx, [[329, 112], [335, 153], [344, 216]], LIGHT, 3 + r.infiltrated / 9, time);
   if (r.drainage) arrow(ctx, [[353, 229], [359, 285], [369, 354]], LIGHT, 3 + r.drainage / 9, time);
+  // Vergroting: korrels en poriën. In zand zijn de poriën groot, in klei heel klein.
+  const straal = { zand: 13, leem: 8, klei: 4.2 }[input.grond], cx = 610, cy = 238, R = 74;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = '#efe6d2'; ctx.fill(); ctx.clip();
+  const vol = Math.min(1, r.final / r.capacity);
+  polygon(ctx, [[cx - R, cy + R - 2 * R * vol], [cx + R, cy + R - 2 * R * vol], [cx + R, cy + R], [cx - R, cy + R]], '#8cc3dc');
+  for (let y = cy - R, q = 0; y < cy + R + straal; y += straal * 1.95, q++) for (let x = cx - R + (q % 2) * straal * 1.1; x < cx + R + straal; x += straal * 2.2) circle(ctx, x, y, straal * .92, ['#c69a62', '#b98950', '#d3ad79'][Math.round(x + y) % 3]);
+  if (r.infiltrated > 0) for (let i = 0; i < 9; i++) {
+    const baan = Math.round(i * 2 * R / 9 / (straal * 2.2)) * straal * 2.2 + straal * 1.1;
+    circle(ctx, cx - R + baan, cy - R + (time * { zand: 60, leem: 26, klei: 9 }[input.grond] + i * 37) % (2 * R), Math.max(1.8, straal * .3), '#1d6f9c');
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = '#25364a'; ctx.lineWidth = 4; ctx.stroke();
+  text(ctx, { zand: 'Zand: grote poriën', leem: 'Leem: grote en kleine poriën', klei: 'Klei: heel kleine poriën' }[input.grond], input.grond === 'leem' ? 578 : 610, cy + R + 18, { center: true, size: 16, badge: true });
+  // Losse grond spoelt mee met het water dat over het oppervlak stroomt.
+  for (let i = 0; i < Math.round(r.erosion / 5); i++) {
+    const f = (time * .28 + i * .137) % 1; circle(ctx, 325 + f * 380, 101 + f * 8 + (i % 4) * 3 - 5, 2.6, '#7a4f2c');
+  }
   for (const [i, label] of ['Bovengrond met humus', 'Ondergrond', 'Verweerd materiaal', 'Hard gesteente'].entries()) {
     text(ctx, label, 36, zones[i] + 37, { badge: true });
   }

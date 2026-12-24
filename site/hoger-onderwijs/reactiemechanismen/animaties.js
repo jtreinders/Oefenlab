@@ -26,8 +26,8 @@ function sn2(nu){
     {atomen:{C:A('C',300,160),...links,X:A('Br',395,160),Nu:A(N.t,150,160,{q:N.q,anker:'eind'})},bindingen:[...R,['C','X',1]],
       pijlen:[{van:['a','Nu'],naar:['a','C'],bocht:-.25},{van:['b','C','X'],naar:['a','X'],bocht:-1.3}],
       tekst:`Stap 1. Het nucleofiel (${N.t}${N.q?'⁻':''}) valt het C-atoom aan van de achterkant, precies tegenover Br. De binding C–Br begint te breken.`},
-    {atomen:{C:A('C',300,160),...midden,X:A('Br',405,160),Nu:A(N.t,195,160,{anker:'eind'})},bindingen:[...R,['C','X',1,'stip'],['C','Nu',1,'stip']],
-      tekst:'Stap 2. Overgangstoestand: de nieuwe binding vormt zich terwijl C–Br breekt. De drie groepen liggen even in één vlak. Er is maar één stap.'},
+    {atomen:{C:A('C',300,160),...midden,X:A('Br',405,160,{q:'δ−'}),Nu:A(N.t,195,160,{q:N.q?'δ−':'δ+',anker:'eind'})},bindingen:[...R,['C','X',1,'stip'],['C','Nu',1,'stip']],
+      tekst:'Stap 2. Overgangstoestand (‡): de nieuwe binding vormt zich terwijl C–Br breekt. De drie groepen liggen even in één vlak. Er is maar één stap. '+(N.q?'De min-lading is verdeeld over het nucleofiel en Br: allebei δ−.':'Het nucleofiel wordt een beetje positief (δ+) en Br een beetje negatief (δ−).')},
     {atomen:{C:A('C',300,160),...rechts,X:A('Br',470,160,{q:'-'}),Nu:A(N.t,205,160,{anker:'eind'})},bindingen:[...R,['C','Nu',1]],
       tekst:'Product. De drie groepen zijn omgeklapt, als een paraplu in de wind: inversie van configuratie.'},
   ];
@@ -38,19 +38,21 @@ function sn1(nu){
   const R=[['C','R1',1],['C','R2',1],['C','R3',1]];
   const links={R1:A('R¹',262,100,{klein:true}),R2:A('R²',262,218,{klein:true}),R3:A('R³',236,172,{klein:true,zwak:true})};
   const vlak={R1:A('R¹',300,86,{klein:true}),R2:A('R²',236,200,{klein:true}),R3:A('R³',364,200,{klein:true})};
-  const rechts={R1:A('R¹',338,100,{klein:true}),R2:A('R²',338,218,{klein:true}),R3:A('R³',364,172,{klein:true,zwak:true})};
+  // Tweede molecuul: ligt eerst precies op het eerste en laat zien dat er twee producten uit hetzelfde carbokation ontstaan.
+  const dubbel=(c,o)=>({C_b:c,...Object.fromEntries(Object.entries(o).map(([k,v])=>[k+'_b',v]))}),R2=R.map(([a,b,n])=>[a+'_b',b+'_b',n]);
   const extra=neutraal?' Bij een neutraal nucleofiel (water, ethanol) gaat er daarna nog een H⁺ af.':'';
   return [
     {atomen:{C:A('C',300,160),...links,X:A('Br',395,160)},bindingen:[...R,['C','X',1]],
       pijlen:[{van:['b','C','X'],naar:['a','X'],bocht:-1.3}],
       tekst:'Stap 1 (langzaam). Br vertrekt met het bindende elektronenpaar. Alleen het substraat doet mee: v = k[RX].'},
-    {atomen:{C:A('C',300,160,{q:'+'}),...vlak,X:A('Br',470,90,{q:'-'}),Nu:A(N.t,160,160,{q:N.q,anker:'eind'})},bindingen:R,
-      pijlen:[{van:['a','Nu'],naar:['a','C'],bocht:.15}],
-      tekst:'Stap 2. Er is een vlak carbokation. Het nucleofiel kan het van links én van rechts aanvallen.'},
-    {atomen:{C:A('C',300,160),...rechts,X:A('Br',470,90,{q:'-'}),Nu:A(N.t,205,160,{q:neutraal?'+':undefined,anker:'eind'})},bindingen:[...R,['C','Nu',1]],
-      tekst:`Product van links.${extra}`},
-    {atomen:{C:A('C',300,160),...links,X:A('Br',470,90,{q:'-'}),Nu2:A(N.r,395,160,{q:neutraal?'+':undefined,anker:'begin'})},bindingen:[...R,['C','Nu2',1]],
-      tekst:'Van rechts ontstaat het spiegelbeeld. Samen: vooral een racemisch mengsel (vaak met iets meer inversie).'},
+    {atomen:{C:A('C',300,160,{q:'+'}),...vlak,...dubbel(A('C',300,160),vlak),X:A('Br',470,60,{q:'-'}),Nu:A(N.t,160,160,{q:N.q,anker:'eind'}),Nu2:A(N.r,440,160,{q:N.q,anker:'begin'})},bindingen:[...R,...R2],
+      pijlen:[{van:['a','Nu'],naar:['a','C'],bocht:.15},{van:['a','Nu2'],naar:['a','C'],bocht:.15}],
+      tekst:'Stap 2. Er is een vlak carbokation. Het nucleofiel kan het van links óf van rechts aanvallen. Beide kanten zijn bijna even makkelijk.'},
+    {atomen:{C:A('C',212,165),R1:A('R¹',250,105,{klein:true}),R2:A('R²',250,223,{klein:true}),R3:A('R³',276,177,{klein:true,zwak:true}),
+        ...dubbel(A('C',412,165),{R1:A('R¹',374,105,{klein:true}),R2:A('R²',374,223,{klein:true}),R3:A('R³',348,177,{klein:true,zwak:true})}),
+        X:A('Br',312,60,{q:'-'}),Nu:A(N.t,163,165,{q:neutraal?'+':undefined,anker:'eind'}),Nu2:A(N.r,461,165,{q:neutraal?'+':undefined,anker:'begin'})},
+      bindingen:[...R,...R2,['C','Nu',1],['C_b','Nu2',1]],
+      tekst:`Twee producten uit hetzelfde carbokation. Ze zijn elkaars spiegelbeeld. Samen: vooral een racemisch mengsel (vaak met iets meer inversie).${extra}`},
   ];
 }
 /* ---------- eliminatie: Cβ (links, met H) en Cα (rechts, met Br) ---------- */

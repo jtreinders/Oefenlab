@@ -219,6 +219,23 @@ export function ir(m){
   if(m.arom.size)uit.add('ring');
   return Object.keys(BAND).filter(k=>uit.has(k)).map(k=>({id:k,...BAND[k]}));
 }
+/** Welke bindingen horen bij een IR-band? Geeft indexen in m.bindingen. */
+export function irBindingen(m,id){
+  const A=m.atomen,co2=i=>A[i].e==='C'&&A[i].buren.some(j=>A[j].e==='O'&&orde(m,i,j)===2);
+  const test={
+    ring:(a,b)=>m.arom.has(a)&&m.arom.has(b),
+    cc_dubbel:(a,b,o)=>A[a].e==='C'&&A[b].e==='C'&&o===2&&!m.arom.has(a),
+    cc_drie:(a,b,o)=>A[a].e==='C'&&A[b].e==='C'&&o===3,
+    c_cl:(a,b)=>A[b].e==='Cl',c_br:(a,b)=>A[b].e==='Br',
+    ch_aryl:(a,b)=>A[b].e==='H'&&m.arom.has(a),
+    ch_alkyn:(a,b)=>A[b].e==='H'&&A[a].e==='C'&&A[a].buren.some(j=>orde(m,a,j)===3),
+    ch_vinyl:(a,b)=>A[b].e==='H'&&A[a].e==='C'&&!m.arom.has(a)&&A[a].buren.some(j=>A[j].e==='C'&&orde(m,a,j)===2),
+    ch_alkaan:(a,b)=>A[b].e==='H'&&A[a].e==='C'&&!m.arom.has(a)&&A[a].buren.every(j=>orde(m,a,j)===1),
+    oh_alc:(a,b)=>A[b].e==='H'&&A[a].e==='O',oh_zuur:(a,b)=>A[b].e==='H'&&A[a].e==='O',
+    co_alc:(a,b,o)=>A[b].e==='O'&&A[a].e==='C'&&o===1&&!co2(a)&&nH(m,b)>0,
+    co_ether:(a,b,o)=>A[b].e==='O'&&A[a].e==='C'&&o===1&&!nH(m,b),
+  }[id]||((a,b,o)=>A[b].e==='O'&&A[a].e==='C'&&o===2);
+  const uit=[];m.bindingen.forEach((b,k)=>{const o=orde(m,b.a,b.b);if(test(b.a,b.b,o)||test(b.b,b.a,o))uit.push(k);});return uit;}
 export const kenmerkend=m=>ir(m).filter(b=>KENMERKEND.includes(b.id));
 // korte samenvatting van wat IR zegt (voor afleiders en uitleg)
 export function irSleutel(m){const b=new Set(ir(m).map(x=>x.id));
