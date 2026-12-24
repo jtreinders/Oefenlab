@@ -1,3 +1,4 @@
+import { phaseSample, powerFactor, powerSample } from './wisselstroom.js';
 import { charging, DAY_STEPS, phaseInstant, transport } from './model.js';
 import { number } from './questions.js';
 
@@ -237,12 +238,127 @@ function districtScene(c, a, s, phase) {
   text(c, `grens ${a.limit} A`, 452, 141, { size: 13 });
 }
 
+function vector(c, from, to, color) {
+  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  const tip = sign => [to[0] - 8 * Math.cos(angle + sign * .55), to[1] - 8 * Math.sin(angle + sign * .55)];
+  line(c, [from, to], color, 3);
+  line(c, [tip(1), to, tip(-1)], color, 3);
+}
+
+function phaseLoadScene(c, a, r) {
+  const origin = [90, 101];
+  const turn = a.time / 20 * 2 * Math.PI;
+  const point = (angle, radius) => [origin[0] + radius * Math.cos(angle), origin[1] - radius * Math.sin(angle)];
+  line(c, [[24, 101], [156, 101]], grid, 1);
+  line(c, [[90, 41], [90, 161]], grid, 1);
+  c.beginPath();
+  c.arc(...origin, 51, 0, 2 * Math.PI);
+  c.strokeStyle = grid;
+  c.stroke();
+  vector(c, origin, point(turn, 51), power);
+  vector(c, origin, point(turn - r.lag, 40), blue);
+  text(c, 'Fasoren', 90, 26);
+  text(c, `φ = ${number(r.lag * 180 / Math.PI)}°`, 90, 190);
+  text(c, `+ ${number(Math.SQRT2 * r.voltage)} V`, 230, 41, { color: power });
+  text(c, `+ ${number(Math.SQRT2 * r.current)} A`, 460, 41, { color: blue });
+  text(c, `− ${number(Math.SQRT2 * r.voltage)} V`, 230, 178, { color: power });
+  text(c, `− ${number(Math.SQRT2 * r.current)} A`, 460, 178, { color: blue });
+  text(c, '0', 196, 108);
+  line(c, [[209, 102], [490, 102]], grid, 1);
+  const x = t => 209 + 281 * t;
+  const sample = Array.from({ length: 101 }, (_, index) => phaseSample(r, index / 100));
+  const voltage = sample.map(({ u }, index) => [x(index / 100), 102 - u / (r.voltage * Math.SQRT2) * 55]);
+  const current = sample.map(({ i }, index) => [x(index / 100), 102 - i / (r.current * Math.SQRT2) * 55]);
+  line(c, voltage, power, 3);
+  line(c, current, blue, 2, [6, 4]);
+  line(c, [[x(a.time / 20), 45], [x(a.time / 20), 160]], ink, 1.5, [3, 4]);
+  text(c, '0 ms', x(0), 198);
+  text(c, '20 ms', x(1), 198);
+}
+
+function feedArrow(c, x, y, amps, down = false) {
+  if (Math.abs(amps) < 0.02) return;
+  const shift = Math.sign(amps) * 8;
+  vector(c, down ? [x, y - shift] : [x - shift, y], down ? [x, y + shift] : [x + shift, y], blue);
+}
+
+function factorScene(c, a, r, phase) {
+  const sample = powerSample(r, phase);
+  const upper = 58, lower = 158;
+  line(c, [[38, 90], [38, upper], [260, upper], [260, 85]]);
+  line(c, [[38, 128], [38, lower], [260, lower], [260, 131]]);
+  c.beginPath();
+  c.arc(38, 109, 19, 0, 2 * Math.PI);
+  c.strokeStyle = ink;
+  c.lineWidth = 2;
+  c.stroke();
+  text(c, '~', 38, 115);
+  text(c, '230 V', 38, 190);
+  text(c, 'Inductieve last', 236, 27);
+  const coil = Array.from({ length: 5 }, (_, i) => [[260, 85 + 9 * i], [248, 89.5 + 9 * i], [260, 94 + 9 * i]]).flat();
+  line(c, coil, power, 3);
+  feedArrow(c, 81, upper, sample.line);
+  feedArrow(c, 81, lower, -sample.line);
+  feedArrow(c, 260, 141, sample.load, true);
+  if (a.capacitor > 0) {
+    line(c, [[154, upper], [154, 101]]);
+    line(c, [[154, 117], [154, lower]]);
+    line(c, [[133, 101], [175, 101]], ink, 4);
+    line(c, [[133, 117], [175, 117]], ink, 4);
+    for (const y of [upper, lower]) {
+      c.beginPath();
+      c.arc(154, y, 4, 0, 2 * Math.PI);
+      c.fillStyle = ink;
+      c.fill();
+    }
+    if (Math.abs(sample.u) > 10) {
+      text(c, sample.u > 0 ? '+' : '−', 187, 105, { color: flux });
+      text(c, sample.u > 0 ? '−' : '+', 187, 123, { color: flux });
+      for (const x of [141, 154, 167]) {
+        line(c, [[x, 105], [x, 113]], flux, 1, [2, 2]);
+      }
+    }
+    feedArrow(c, 154, 80, sample.cap, true);
+  }
+  text(c, a.capacitor > 0 ? `${a.capacitor} µF` : 'Bank los', 154, 190);
+  text(c, 'Vermogensdriehoek', 412, 22);
+  const scale = 66 / Math.max(r.p, Math.abs(r.q), 1000);
+  const origin = [351, 107], corner = [351 + r.p * scale, 107], end = [corner[0], 107 - r.q * scale];
+  vector(c, origin, corner, power);
+  if (Math.abs(r.q) > 35) vector(c, corner, end, blue);
+  line(c, [origin, end], green, 2.5, [4, 4]);
+  text(c, 'P', 380, 125, { color: power });
+  text(c, r.q < 0 ? 'Q −' : r.q > 0 ? 'Q +' : 'Q = 0', end[0] + 20, end[1] + 5, { color: blue, size: 15 });
+  text(c, `S = ${number(r.s / 1000)} kVA`, 414, 192, { color: green, size: 15 });
+}
+
+function spectrumScene(c, a, r, phase) {
+  const [ground] = r.coefficients;
+  const floor = 157;
+  line(c, [[42, floor], [485, floor]], ink, 2);
+  text(c, 'Spectrum · effectieve stroom (A)', 260, 26);
+  r.coefficients.forEach((value, i) => {
+    const x = 89 + i * 112;
+    const amps = Math.abs(value);
+    const height = 87 * amps / ground;
+    c.fillStyle = i === 0 ? power : blue;
+    c.fillRect(x - 15, floor - height, 30, height);
+    text(c, number(amps), x, floor - height - 8, { size: 15 });
+    text(c, `${(1 + i * 2) * a.frequency} Hz`, x, 178, { size: 15 });
+  });
+  const point = r.sample(phase);
+  text(c, `i op cursor: ${number(point)} A`, 260, 201, { size: 15 });
+}
+
 export function paintScene(canvas, id, a, r, phase) {
   const c = surface(canvas, sceneHeight);
   switch (id) {
     case 'transformator': transformerScene(c, a, r, phase); break;
     case 'transport': transportScene(c, a, r, phase); break;
     case 'driefasen': phaseScene(c, a); break;
+    case 'faseverschil': phaseLoadScene(c, a, r); break;
+    case 'arbeidsfactor': factorScene(c, a, r, phase); break;
+    case 'harmonischen': spectrumScene(c, a, r, phase); break;
     case 'laadpalen': chargeScene(c, a, r, phase); break;
     case 'netbalancering': balanceScene(c, r[a.time], phase); break;
     case 'netcongestie': districtScene(c, a, r.samples[a.time], phase); break;
@@ -267,6 +383,28 @@ export function graphData(id, a, r) {
         title: 'Spanning ten opzichte van nul', unit: 'V', axis: 'ms',
         x: [0, 5, 10, 15, 20], domain: 20, cursor: a.time,
         lines: values[0].map((_, i) => [`L${i + 1}`, values.map(v => v[i])]),
+      };
+    }
+    case 'faseverschil': return {
+      title: 'Momentaan vermogen', unit: 'W', axis: 'ms',
+      x: [0, 5, 10, 15, 20], domain: 20, cursor: a.time,
+      lines: [['p = u × i', Array.from({ length: 201 }, (_, index) => phaseSample(r, index / 200).p)]],
+    };
+    case 'arbeidsfactor': return {
+      title: 'Netstroom en capaciteit', unit: 'A effectief', axis: 'µF',
+      x: [0, 90, 180, 270, 360], domain: 360, cursor: a.capacitor,
+      lines: [['Netstroom', Array.from({ length: 73 }, (_, index) => powerFactor({ ...a, capacitor: 5 * index }).i)]],
+    };
+    case 'harmonischen': {
+      const period = 1000 / a.frequency;
+      return {
+        title: 'Stroom in één periode', unit: 'A', axis: 'ms',
+        x: [0, period / 4, period / 2, 3 * period / 4, period], domain: period,
+        labels: [0, period / 4, period / 2, 3 * period / 4, period].map(value => number(value, 2)),
+        lines: [
+          ['Samengestelde stroom', Array.from({ length: 401 }, (_, index) => r.sample(index / 400))],
+          ['Grondgolf', Array.from({ length: 401 }, (_, index) => Math.SQRT2 * r.coefficients[0] * Math.sin(Math.PI * index / 200))],
+        ],
       };
     }
     case 'laadpalen': {

@@ -1,3 +1,4 @@
+import { phaseLoad, powerFactor, distortion } from './wisselstroom.js';
 import { transformer, transport, threePhase, charging, balancingDay, congestionDay } from './model.js';
 
 const range = (key, label, unit, min, max, step, value) => ({ key, label, unit, min, max, step, value });
@@ -85,6 +86,66 @@ export const modules = {
         ['Tel de fasen op', 'Op elk moment is de som van de drie symmetrische fasespanningen nul. Met gelijke stertakken geldt dat ook voor de stromen.', { time: 18.333 }],
       ]],
     ],
+  },
+  faseverschil: {
+    title: 'Faseverschil tussen spanning en stroom',
+    intro: 'Vergelijk een weerstand, spoel en condensator. Volg een periode en zoek wanneer de belasting energie teruggeeft.',
+    controls: [
+      select('load', 'Ideale belasting', 'weerstand', [['weerstand', 'Weerstand (R)'], ['spoel', 'Spoel (L)'], ['condensator', 'Condensator (C)']]),
+      range('voltage', 'Bronspanning (effectief)', 'V', 10, 100, 5, 50),
+      range('impedance', 'Grootte van de impedantie', 'Ω', 10, 100, 5, 25),
+    ],
+    solve: phaseLoad,
+    caption: 'De twee fasoren draaien in dezelfde richting. Hun hoek blijft gelijk. De tijdstippen in de figuur en de vermogensgrafiek vallen samen.',
+    help: 'De lengte van elke fasor is hier genormaliseerd op de eigen piekwaarde. In de grafiek heeft spanning een V-schaal en stroom een A-schaal. Tijd is uitvergroot.',
+    formulas: ['I = U / |Z|. Gebruik effectieve waarden.', 'p(t) = u(t) × i(t). Bij p < 0 levert de belasting op dat moment energie terug.', 'P = U × I × cos φ. φ is positief als stroom achterloopt op spanning.'],
+    limits: 'Vaste frequentie 50 Hz. De ideale R, L en C worden elk ingesteld via de grootte van de impedantie bij deze frequentie. De spoel heeft geen koperverlies. De condensator heeft geen lekstroom.',
+    examples: [['Drie ideale belastingen', [
+      ['Weerstand', 'Stroom en spanning bereiken hun top tegelijk. Het product p is nooit negatief.', { load: 'weerstand', time: 5 }],
+      ['Spoel', 'De stroom bereikt zijn top een kwart periode ná de spanning. Bij 2,5 ms levert de spoel in deze gekozen periode energie terug.', { load: 'spoel', time: 2.5 }],
+      ['Condensator', 'De stroom bereikt zijn top een kwart periode vóór de spanning. De condensator geeft opgenomen veldenergie weer terug.', { load: 'condensator', time: 7.5 }],
+    ]]],
+  },
+  arbeidsfactor: {
+    title: 'Arbeidsfactor corrigeren',
+    intro: 'Sluit een condensatorbank parallel aan een inductieve installatie. Kijk welke stroom de netkabel dan voert.',
+    controls: [
+      range('power', 'Werkelijk vermogen van de last', 'kW', 1, 5, 0.1, 2.3),
+      range('factor', 'Arbeidsfactor van de last', '', 0.5, 0.95, 0.05, 0.8),
+      range('capacitor', 'Parallelcapaciteit', 'µF', 0, 360, 5, 0),
+    ],
+    solve: powerFactor,
+    caption: 'De condensator staat parallel aan de last. De platen krijgen afwisselend een tegengestelde lading. De driehoek gebruikt Q positief voor inductief.',
+    help: 'De pijlen tonen de momentane conventionele stroomrichting. De borden boven de platen tonen hun lading. De deeltjes gaan niet door het diëlektricum.',
+    formulas: ['Qₗ = P × tan(arccos arbeidsfactor last). Qc = 2πfCU².', 'Qnet = Qₗ − Qc. S = √(P² + Qnet²). Arbeidsfactor = P / S.', 'Inet = S / U. Een kleinere kabelstroom verlaagt I²R in de kabel. Het gekozen werkelijke vermogen van de last blijft gelijk.'],
+    limits: 'Eén 230 V-fase op 50 Hz met ideale sinusspanning, een last met constant werkelijk en blindvermogen en een verliesvrije parallelcondensator. De kabelweerstand van 0,18 Ω dient om het warmteverlies apart te schatten. Spanningsval, schakeltransiënten en harmonischen vallen buiten het model.',
+    examples: [['Van inductief tot capacitief', [
+      ['Zonder condensator', 'De netstroom bestaat uit een component voor P en een component voor Q. De arbeidsfactor is 0,80.', { capacitor: 0 }],
+      ['Bijna gecompenseerd', 'Bij ongeveer 104 µF naderen Qnet en het faseverschil nul. De last neemt nog steeds 2,3 kW op.', { capacitor: 105 }],
+      ['Te veel capaciteit', 'Bij verdere vergroting wordt Qnet negatief. De stroom loopt voor op de spanning. Lees de stroom weer af.', { capacitor: 240 }],
+    ]]],
+  },
+  harmonischen: {
+    title: 'Harmonischen en vervorming',
+    intro: 'Stel een stroomgolf samen en vergelijk een sinus met de pulsstroom van een vereenvoudigde niet-lineaire belasting.',
+    controls: [
+      select('waveform', 'Stroomgolf', 'som', [['sinus', 'Sinus'], ['som', 'Zelf samenstellen'], ['puls', 'Stroompulsen rond spanningstoppen']]),
+      range('frequency', 'Grondfrequentie', 'Hz', 40, 60, 5, 50),
+      range('fundamental', 'Grondgolf (effectief)', 'A', 1, 20, 1, 10),
+      range('third', 'Derde harmonische', '% van I₁', 0, 90, 5, 30),
+      range('fifth', 'Vijfde harmonische', '% van I₁', 0, 90, 5, 15),
+      range('seventh', 'Zevende harmonische', '% van I₁', 0, 90, 5, 0),
+    ],
+    solve: distortion,
+    caption: 'Boven zie je de effectieve stroom per frequentie. Onder staat de som in de tijd, naast de grondgolf. De vervormingsschuiven werken bij Zelf samenstellen.',
+    help: 'De derde harmonische heeft driemaal de grondfrequentie. Het spectrum toont grootte als effectieve stroom. De somgolf gebruikt vaste fasen.',
+    formulas: ['fₙ = n × f₁.', 'THD = √(I₃² + I₅² + I₇² + …) / I₁ × 100% in deze signalen met halve-golfsymmetrie.', 'Irms = √(I₁² + I₃² + I₅² + …).'],
+    limits: 'Een symmetrisch voorbeeld van gepulste stroom rond beide spanningstoppen. De pulsbreedte is 36 elektrische graden. De THD bij dit voorbeeld gebruikt ook hogere harmonischen boven 7, via de effectieve stroom en de grondgolf. Het spectrum toont alleen 1, 3, 5 en 7. Netimpedantie, spanningsvervorming en laadtransiënten vallen buiten het model.',
+    examples: [['Van sinus naar pulsen', [
+      ['Eén frequentie', 'Een zuivere sinus heeft hier alleen een staaf op f₁. THD is nul.', { waveform: 'sinus' }],
+      ['Voeg harmonischen toe', 'Verhoog de derde harmonische en vergelijk de pieken en de effectieve stroom.', { waveform: 'som', third: 60 }],
+      ['Smalle stroompulsen', 'De pulsstroom lijkt op die van een eenvoudige gelijkrichter met buffercondensator. Ook boven de zevende harmonische zijn er bijdragen.', { waveform: 'puls' }],
+    ]]],
   },
   laadpalen: {
     title: 'Laadpalen',

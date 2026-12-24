@@ -1,0 +1,8 @@
+# Componentenmatrix · wisselstroomproeven
+
+| Onderdeel | Leerdoel en werkingsprincipe | Beweging, elektrische en magnetische processen | Opslag en overdracht | Detail |
+|---|---|---|---|---|
+| T-192 · sinusbron | Spanningsfase als referentie, periode T = 1/f | Cursor legt hetzelfde tijdstip vast in U, I, p en het meetpaneel | Levert of ontvangt vermogen | Tijdcurven met eigen V- en A-assen, fasoren in eigen piekschalen |
+| T-192 · ideale R, L en C | Faserelatie uit U = RI, U = L dI/dt, I = C dU/dt | Puur R laat U en I gelijk lopen. Bij L loopt I achter, bij C voor. De weergave vergelijkt fase en energierichting. | R dissipeert, L of C neemt beurtelings op en levert terug | Momentaan vermogen op gedeelde tijdas, positief en negatief onderscheiden |
+| T-193 · inductieve last en parallelbank | Capacitatieve blindstroom compenseert inductieve blindstroom | Afzonderlijke takken, conventionele stroomrichting en opbouw van ladingsscheiding op de platen. Geen lading door de spleet | Motorlast vraagt vast P, condensator wisselt veldenergie uit. De stroom vóór het knooppunt daalt of stijgt afhankelijk van compensatie. | Uitvergrote condensator in het parallelle schema, gekoppelde vermogensdriehoek en grafiek van netstroom |
+| T-199 · lineaire en niet-lineaire last | Verschil tussen een sinus, samengestelde golf en gepulst opgenomen stroom | De golfvorm stelt stromen voor. Bij pulsmodel loopt alleen stroom rond beide toppen. Er is geen intern diode- of laadmodel. | Hogere stroomcomponenten tellen kwadratisch mee voor effectieve stroom. Spanningsvervorming en componentverliezen blijven buiten dit model. | Tijdcurven plus discreet spectrum met amplitudes, grondgolf, RMS en THD |
