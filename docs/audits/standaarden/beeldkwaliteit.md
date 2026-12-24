@@ -14,14 +14,17 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. Oefenlab moet eruitzien 
 
 Leert een leerling er iets verkeerds van, dan is het altijd een A-punt.
 
-**Beoordeel wat je ziet, niet of het AI lijkt.** Gebruik van AI is geen fout. Een zwakke foto krijgt ook een lage score. Een AI-detector is geen bewijs voor de herkomst, en uiterlijke kenmerken alleen zijn dat ook niet.
+**Dat een beeld met AI is gemaakt, is geen fout. Een opvallende AI-stijl kost wel punten.** Het gaat om wat je ziet: te veel glans, te felle kleuren, alles te gelijk en te nieuw, of de standaard AI-tekenstijl. Dat leidt af en roept bij veel mensen een negatief gevoel op. Een beeld dat herkenbaar AI is maar rustig en functioneel, kan gewoon een 4 of 5 krijgen. Een zwakke foto krijgt ook een lage score. Een AI-detector is geen bewijs voor de herkomst, en uiterlijke kenmerken alleen zijn dat ook niet.
 
 ## Waar let je op?
 
 - **Techniek en ruimte (Q1, Q2):** leidingen en kabels die nergens heen gaan, zwevende onderdelen, onderdelen die in elkaar overlopen, onmogelijke constructies, verkeerde verhoudingen. Kijk hier extra goed naar bij de bètavakken en techniek.
 - **Mensen (Q1, Q5):** handen, ogen, tanden, houding, steeds hetzelfde gezicht, stereotypen.
 - **Materiaal (Q1, Q3):** wasachtige huid, plastic glans, glas of water dat niet op glas of water lijkt.
-- **Licht en kleur (Q3):** gloed, dramatisch licht, felle kleuren, HDR-effect, schaduwen die niet kloppen.
+- **Licht en kleur (Q3):** gloed, dramatisch licht, te felle kleuren (vooral gras en water), HDR-effect, schaduwen die niet kloppen.
+- **Te perfect (Q1, Q3):** alles even gaaf, gelijk en nieuw. Gebouwen, apparaten en gereedschap in gebruik hebben slijtage en kleine verschillen.
+- **Tekenstijl (Q3):** de ronde, vlakke cartoonstijl die mensen meteen als AI herkennen.
+- **Samengevoegd beeld (Q1):** een onderdeel dat erop geplakt lijkt en geen invloed heeft op de omgeving.
 - **Compositie (Q3):** onnodige onscherpte, versiering, spektakel zonder nut. Een voorwerp recht in het midden is geen fout; voor uitleg is dat vaak het duidelijkst.
 - **Samenhang (Q4):** een terugkerende persoon of een terugkerend voorwerp ziet er steeds hetzelfde uit. Een stijlwissel heeft een didactische reden.
 
@@ -53,7 +56,27 @@ Een vereenvoudigd of gestileerd beeld is niet automatisch zwak.
 
 De score staat los van de letter. Een mooi beeld kan een A-fout bevatten.
 
-**IJkpunt:** JT geeft eerst zelf een score aan ongeveer 15 beelden. Vergelijk daarmee. Zolang die scores er niet zijn, is een score voorlopig (#2208).
+**IJkpunt.** JT heeft op 24 december 2026 vijftien beelden gescoord. Vergelijk daarmee. Zijn volledige opmerkingen staan in `register-notities.json`.
+
+| Score | Beeld (in `site/`) | Waarom |
+|---|---|---|
+| 5 | `natuurkunde/krachten/beeld/sam-vat.webp` | Roest en krassen, oogt als een echte foto |
+| 5 | `scheikunde/schoonmaak/beeld/indampopstelling.webp` | Duidelijk, kloppende reflecties, kleine oneffenheden |
+| 5 | `biologie/kringlopen/beeld/kringloopboerderij.webp` | Variatie in de slootkant; op het randje van herkenbaar AI |
+| 5 | `biologie/kringlopen/beeld/meer-helder.webp` | Herkenbaar AI, maar past goed: stijl van een oude schoolplaat |
+| 5 | `img/machten-van-10.jpg` | Tegel toont de app zelf |
+| 4 | `natuurkunde/verkeerslab-beeld/crash-kooi.webp` | Zeer functioneel; mist wat diepte |
+| 4 | `img/hart-en-bloeddruk.jpg` | Functioneel; te veel glans en kleur |
+| 4 | `geschiedenis/industriele-revolutie/beeld/tijd-mines-act.webp` | Realistisch materiaal; toch iets van AI |
+| 4 | `img/proefopstellingen/fotos/neerslag-uitgangsstoffen-cacl2-feso4.webp` | Duidelijke eigen foto; niet helemaal scherp |
+| 3 | `img/stoffenlab-onderbouw.jpg` | Functioneel; overal te veel glans |
+| 3 | `biologie/ecosysteemlab-beeld/weide.webp` | Functioneel; gras te groen, water te blauw |
+| 3 | `geschiedenis/industriele-revolutie/beeld/twentse-spinnerij.webp` | Te gelijk en te nieuw |
+| 3 | `maatschappijleer/verkiezingen/beeld/formatie-mislukt.webp` | Duidelijk; typische AI-tekenstijl |
+| 3 | `maatschappijleer/verkiezingen/beeld/actie-social.webp` | Prettig, maar op termijn vervangen om de AI-tekenstijl |
+| 2 | `scheikunde/verbranding/beelden/stofexplosie-silo.webp` | Explosie lijkt erop geplakt; silo's te glanzend |
+
+De score zegt niets over de vakinhoud. Die controleer je apart.
 
 **Scores bewaren** in `controles/afbeeldingen/register-notities.json`, bij de controlecode (SHA-256) van het bestand. Een ongewijzigd beeld hoeft dan niet opnieuw.
 
