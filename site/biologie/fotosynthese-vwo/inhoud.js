@@ -1,0 +1,1 @@
+export const STAND={},SITUATIES=[{n:'x',intro:'y',bediening:()=>'',koppel(){},beeld:()=>({type:'proces',id:'overzicht'}),meld:()=>'',legUit:[]}],REEKSEN=[],NASLAG='',LEGENDA={};export const beschrijf=()=>'';
