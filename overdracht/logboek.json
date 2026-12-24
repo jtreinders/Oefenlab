@@ -12078,7 +12078,7 @@
   },
   {
     "id": "techniek-turbines-perslucht-20261224",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Turbines, stoom en perslucht van binnen",
     "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger.",
     "vak": "techniek",
@@ -12089,14 +12089,9 @@
     "prs": [
       2185
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pneumatieklab/beeld.js",
-      "techniek/pneumatieklab/schakeling.js",
-      "techniek/stoomlab/index.html",
-      "techniek/turbinelab/beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 042eeac712bc9d00d4845366d87cb8e91ecba486, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek-storingen-proces-20261224",
