@@ -2,6 +2,7 @@ import { LETTERS, KLEUR, RASTER, OPP } from './kaartdata.js';
 import { TIJD, LAND, VOLG, PLEKKEN, UITLEG, ONDERDELEN } from './inhoud.js';
 import { filmvak, film, legenda } from '../beweging.js';
 import { veen } from './veen.js';
+import { stuwwal } from './stuwwal.js';
 import { FOTO } from './foto.js';
 
 /* ---------- hulpjes ---------- */
@@ -54,8 +55,8 @@ function render() {
 }
 
 /* ---------- Vrij proberen ---------- */
-const PROEVEN = [['tijd', 'Schuif door de tijd'], ['punt', 'Geschiedenis van één plek'], ['plek', 'Lees het landschap'], ['veen', 'De bodem zakt']];
-const V = { proef: 'tijd', k: 0, land: '', x: 40, y: 92, plek: 0, beeld: 'lucht', gok: '', veen: 0 };
+const PROEVEN = [['tijd', 'Schuif door de tijd'], ['punt', 'Geschiedenis van één plek'], ['plek', 'Lees het landschap'], ['ijs', 'Landijs duwt heuvels op'], ['veen', 'De bodem zakt']];
+const V = { proef: 'tijd', k: 0, land: '', x: 40, y: 92, plek: 0, beeld: 'lucht', gok: '', veen: 0, ijs: 0 };
 const info = t => `<details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>${t}</p></div></details>`;
 function renderVrij() {
   const i = PROEVEN.findIndex(p => p[0] === V.proef), n = PROEVEN.length;
@@ -67,7 +68,7 @@ function renderVrij() {
   const kies = (k, f) => { stop(); V.proef = k; renderVrij(); if (f) $(f).focus(); };
   $('#pkies').onchange = e => kies(e.target.value, '#pkies');
   $('#pvor').onclick = () => kies(PROEVEN[(i + n - 1) % n][0], '#pvor'); $('#pvol').onclick = () => kies(PROEVEN[(i + 1) % n][0], '#pvol');
-  ({ tijd: proefTijd, punt: proefPunt, plek: proefPlek, veen: proefVeen })[V.proef]();
+  ({ tijd: proefTijd, punt: proefPunt, plek: proefPlek, ijs: proefIjs, veen: proefVeen })[V.proef]();
 }
 function grafiek(land) {
   const B = 520, H = 170, L = 62, R = 14, T = 12, O = 32, max = Math.max(...TIJD.map((_, k) => opp(k, land)), 1000) * 1.08;
@@ -136,6 +137,16 @@ function proefVeen() {
     toon('f:veen' + (V.veen + 1), { kop, onder: 'Bruin is veen, geel is zand. Let op het huis, de palen en het water rechts. In het echt duurt dit honderden jaren.' });
     $('#grafiek').innerHTML = `<h3>Wat gebeurt er in de grond?</h3>${filmvak(`Doorsnede van het veen: ${kop.toLowerCase()}. ${kort}`, 430)}${legenda(V.veen ? [['#5aa9cf', 'water'], ['#fff', 'lucht gaat erin'], ['#5b5f63', 'CO₂ komt eruit']] : [['#5aa9cf', 'water'], ['#d2b06a', 'plantenresten']])}`; film(t => veen(V.veen, DIKTE[V.veen], t)); };
   $('#veen').oninput = e => { V.veen = +e.target.value; f(); }; f();
+}
+
+const IJS = [['Vóór het landijs', 'De lagen liggen vlak.', 'Rivieren hebben zand, grind en klei neergelegd, laag op laag. Uit het noorden komt landijs dichterbij.'], ['Het landijs duwt', 'Het ijs schuift de grond voor zich uit.', 'Stukken grond breken los en schuiven scheef over elkaar heen. Zo ontstaat een heuvel. Onder het ijs wordt een dal uitgediept.'], ['Na het smelten', 'De stuwwal blijft liggen.', 'Het ijs is weg. De lagen in de heuvel liggen scheef: ze lopen schuin omlaag naar de kant waar het ijs lag. Naast de stuwwal ligt een laag dal.']];
+function proefIjs() {
+  $('#proef').innerHTML = `<p>Ongeveer 150.000 jaar geleden kwam landijs tot in Nederland. Schuif door de tijd. Wat gebeurt er met de lagen in de grond?</p>
+    <p class="jaar" id="jaar"></p><input type="range" id="ijs" min="0" max="100" value="${V.ijs}" aria-label="Tijd" style="min-height:44px"><div id="uit" aria-live="polite"></div><div id="grafiek">${filmvak('Doorsnede: landijs duwt vlakke lagen op tot een stuwwal.', 430)}</div>`;
+  toon('f:stuwwal', { kop: FOTO.stuwwal.titel, onder: FOTO.stuwwal.zie });
+  let vorig = -1;
+  const f = () => { const k = V.ijs < 15 ? 0 : V.ijs < 72 ? 1 : 2; if (k === vorig) return; vorig = k; const [kop, kort, t] = IJS[k]; $('#jaar').textContent = kop; $('#ijs').setAttribute('aria-valuetext', kop); $('#uit').innerHTML = `<div class="fb info"><b>${kort}</b> ${t}</div>`; };
+  $('#ijs').oninput = e => { V.ijs = +e.target.value; f(); film(t => stuwwal(V.ijs / 100, t)); }; f(); film(t => stuwwal(V.ijs / 100, t));
 }
 
 /* ---------- Uitleg ---------- */
