@@ -13513,5 +13513,26 @@
       "biologie/osmose/inhoud.js",
       "biologie/osmose/osmose.js"
     ]
+  },
+  {
+    "id": "ademhaling-druk-en-luchtstroming",
+    "publicatiedatum": null,
+    "titel": "Ademhaling: drukverschil brengt lucht in beweging",
+    "omschrijving": "Bekijk bij borst- en buikademhaling hoe de ruimte verandert en waardoor lucht in- of uitstroomt. Vergelijk beweging en stilstand in het klokmodel.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhalingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2292
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhalingslab.html",
+      "biologie/ademhaling/ademhaling-app.js",
+      "biologie/ademhaling/ademhaling-uitleg.js"
+    ]
   }
 ]
