@@ -159,6 +159,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dissimilatie', ld: ['atp', 'glycolyse', 'gisting', 'mitochondrium', 'keten', 'brandstof'] }] },
   { id: 'eiwitten-in-de-cel', titel: 'Eiwitten in de cel', vak: 'biologie', bestand: '../biologie/eiwitten-in-de-cel/index.html', oefen: 'tab',
     banken: [{ bank: 'eiwitten-in-de-cel', ld: ['structuur', 'vouwen', 'transport', 'functie', 'afbraak', 'scheiden'] }] },
+  { id: 'spieren', titel: 'Spieren', vak: 'biologie', bestand: '../biologie/spieren/index.html', oefen: 'tab',
+    banken: [{ bank: 'spieren', ld: ['bouw', 'sarcomeer', 'myosine', 'impuls', 'kracht', 'paren'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
