@@ -26,6 +26,13 @@
 .panel { fill: #526880; }
 .burner { fill: #d87528; stroke: #91401a; }
 .inactive .burner { fill: #d1d9e3; stroke: #747e8c; }
+.flue { fill: #f3f0ea; stroke: #6d5947; stroke-width: 1.7; }
+.opening { fill: none; stroke: #f3f0ea; stroke-width: 6; }
+.gasfeed { fill: none; stroke: #7a6a2c; stroke-width: 9; }
+.inactive .rookgas, .inactive .condensate { display: none; }
+.cylinder { fill: #fff; stroke: #34445a; stroke-width: 2; }
+.zuiger { fill: #8397a8; stroke: #34445a; stroke-width: 1.5; }
+.drijfstang, .klep-in, .klep-uit { fill: none; stroke: #34445a; stroke-width: 3; stroke-linecap: round; }
 .pump { fill: #eef5fb; stroke: #34445a; stroke-width: 2; }
 .rotor { fill: #42627c; }
 .shaft { fill: white; }

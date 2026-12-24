@@ -1,0 +1,64 @@
+/* =====================================================================
+   Hormonen en regelkringen – rekenmodellen (geen DOM). Onderwijsmodellen:
+   de vorm van de krommen klopt, de getallen zijn geen medische waarden.
+   Getest met: node --test bronnen/tests/hormonen.test.mjs
+   ===================================================================== */
+const klem = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ---------- glucose na een maaltijd (tijd in minuten, mmol/L) ---------- */
+export const PERSONEN = {
+  gezond: { n: 'gezond', maak: 1, gevoelig: 1 }, type1: { n: 'diabetes type 1', maak: 0, gevoelig: 1 }, type2: { n: 'diabetes type 2', maak: .35, gevoelig: .2 }
+};
+/** spuit: 0 geen, 1 passend, 3 te veel; sport: true = extra verbruik van minuut 120 tot 180. */
+export function glucose({ wie = 'gezond', maaltijd = 1, spuit = 0, sport = false, duur = 300 }) {
+  const p = PERSONEN[wie], uit = []; let G = 5, I = p.maak ? 1 : 0, L = 1; const dt = .5;
+  const eet = t => t < 30 ? 0 : maaltijd * .03 * (t - 30) * Math.exp(-(t - 30) / 22), prik = t => (spuit ? .9 : 0) + (t < 25 ? 0 : spuit * .1 * (t - 25) * Math.exp(-(t - 25) / 45));
+  const stap = t => {
+    const Itot = I + prik(t), nier = Math.max(0, G - 10) * .02;
+    const dG = eet(t) + .1 * L - .008 * G - .012 * p.gevoelig * Itot * G - nier - (sport && t >= 120 && t < 180 ? .045 : 0);
+    G = Math.max(1.5, G + dG * dt); I += dt * (p.maak * Math.max(0, G - 4) ** 2 - I) / 9; L += dt * ((p.maak ? klem(1 + (5 - G) * .9, .15, 4) : klem(1 + (5 - G) * .5, 1, 4)) - L) / 9;
+    return { G, I: Itot, L, nier };
+  };
+  for (let i = 0; i < 3000; i++) stap(-1e3);
+  for (let t = 0; t <= duur; t += dt) { const r = stap(t); if (t % 1 === 0) uit.push({ t, ...r }); }
+  return uit;
+}
+
+/* ---------- as van hypothalamus, hypofyse en klier (1 = normaal) ---------- */
+export const ASSEN = {
+  schild: { rh: 'TRH', st: 'TSH', e: 'T₃ en T₄', klier: 'schildklier', doel: 'meer verbranding, meer warmte' },
+  stress: { rh: 'CRH', st: 'ACTH', e: 'cortisol', klier: 'bijnierschors', doel: 'meer glucose in het bloed, afweer geremd' }
+};
+export const STOORNIS = {
+  geen: { n: 'alles werkt', kl: 1, hy: 1, bij: 0, prik: 1 }, klier: { n: 'klier werkt slecht', kl: .3, hy: 1, bij: 0, prik: 1 }, hypofyse: { n: 'hypofyse werkt slecht', kl: 1, hy: .2, bij: 0, prik: 1 },
+  tablet: { n: 'hormoon als tablet', kl: 1, hy: 1, bij: 1.4, prik: 1 }, kou: { n: 'kou of stress', kl: 1, hy: 1, bij: 0, prik: 1.8 }
+};
+/** Verloop in de tijd: begint normaal, op t = 2 begint de verandering. Geeft {t, rh, st, e}. */
+export function as(stoornis, duur = 20) {
+  const s = STOORNIS[stoornis], n = STOORNIS.geen, uit = []; let rh = 1, st = 1, e = 1; const dt = .02;
+  for (let i = 0; i <= duur / dt; i++) {
+    const t = i * dt, q = t < 2 ? n : s; if (i % 5 === 0) uit.push({ t, rh, st, e });
+    rh += dt * (q.prik * klem(2 - e, .05, 2) - rh) / .5; st += dt * (q.hy * klem(rh * (1.5 - .5 * e), .02, 4) - st) / .8; e += dt * (q.kl * st + q.bij - e) / 1.5;
+  }
+  return uit;
+}
+export const eind = s => as(s).at(-1);
+
+/* ---------- oxytocine: positieve terugkoppeling tot de geboorte ---------- */
+export function oxytocine(duur = 12, geboorte = 10) { const uit = []; let x = 1; for (let t = 0; t <= duur; t += .05) { uit.push({ t, x }); x += .05 * (t < geboorte ? .24 * x : -1.6 * x); } return uit; }
+
+/* ---------- botmassa in procenten na een aantal jaren ---------- */
+export function bot({ pth = false, oestrogeen = true, beweging = true }, jaren = 20) { const af = 1 + (pth ? 1.1 : 0) + (oestrogeen ? 0 : .7), op = 1 + (beweging ? 0 : -.35); return Array.from({ length: jaren + 1 }, (_, j) => ({ j, m: Math.max(35, 100 * Math.exp((op - af) * .02 * j)) })); }
+
+/* ---------- korte en lange stress (tijd in minuten, rust = 1) ----------
+   Adrenaline volgt de zenuw binnen enkele minuten. Cortisol loopt via CRH en ACTH en remt beide.
+   De tijden en hoogten zijn voorbeeldwaarden; de volgorde en de vorm kloppen. */
+export const STRESS = { start: 20, kort: 5, lang: 150, eind: 240 };
+export function stress({ duur = 'kort', rem = true } = {}) {
+  const uit = [], dt = .1, van = STRESS.start, tot = van + STRESS[duur]; let a = 1, crh = 1, acth = 1, cort = 1;
+  for (let i = 0; i <= STRESS.eind / dt; i++) {
+    const t = i * dt, aan = t >= van && t < tot, m = rem ? klem(1.6 - .6 * cort, .15, 1) : 1; if (i % 10 === 0) uit.push({ t: Math.round(t), a, crh, acth, cort });
+    a += dt * ((aan ? 1 + 4 * (.45 + .55 * Math.exp((van - t) / 25)) : 1) - a) / 2; crh += dt * ((aan ? 5 : 1) * m - crh) / 4; acth += dt * (crh * m - acth) / 8; cort += dt * (acth - cort) / 35;
+  }
+  return uit;
+}

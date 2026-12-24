@@ -61,17 +61,18 @@ Bereken de kogelpassagefrequentie bij 900 omw/min, acht kogels en een kooisnelhe
     summary:'Bekijk hoe de wrijvingsplaat de uitgaande as laat versnellen en volg de warmte tijdens slip.',
     overlays:grafieken,speed:()=>0.4,
     inputs:[toerental(400,200,900),r('druk','Axiale drukkracht','N',900,300,1500,50),
-      r('last','Tegenwerkend koppel','Nm',20,0,80,5),k('voering','Voering',['Droog','Met olie vervuild'])],
+      r('last','Tegenwerkend koppel','Nm',20,0,80,5),k('voering','Voering',['Droog','Met olie vervuild']),k('pedaal','Koppelingspedaal',['Los','Ingetrapt'])],
     model:(p,t)=>{
       const tijd=t%6;
       return {...model.koppeling(tijd,p),tijd,reeks:Array.from({length:61},(_,i)=>[i/10,model.koppeling(i/10,p).uitRpm])};
     },
     metrics:s=>[m('Maximaal wrijvingskoppel',s.capaciteit,'Nm'),m('Uitgaand toerental',s.uitRpm,'omw/min',0),
-      m('Slipwarmte sinds begin',s.warmte,'J',0),m('Toestand',s.synchroon?'Gesynchroniseerd':'Slip')],
+      m('Slipwarmte sinds begin',s.warmte,'J',0),m('Toestand',s.los?'Ontkoppeld':s.synchroon?'Gesynchroniseerd':'Slip')],
     draw:beeld.koppelingBeeld,
     steps:[
       ['Drukplaat','De veren drukken de voering tegen het vliegwiel. De twee wrijvingsvlakken brengen koppel over.',0.05],
       ['Slip','Zolang de assen verschillend draaien, zet wrijving een deel van het vermogen om in warmte.',0.2],
+      ['Ontkoppelen','Trap het pedaal in. De drukplaat wijkt terug en de wrijvingsplaat komt los van het vliegwiel. De ingaande as draait door; de uitgaande as krijgt geen aandrijving.',1,'Doorsnede',{pedaal:'Ingetrapt'}],
       ['Onderzoek een storing','Vergelijk bij dezelfde last droge en olieachtige voeringen. Zoek de laagste drukkracht waarbij de assen synchroon gaan lopen.',2,'Grafiek',{voering:'Met olie vervuild'}],
     ]
   },`

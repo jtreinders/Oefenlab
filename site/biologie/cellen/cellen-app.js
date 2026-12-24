@@ -64,15 +64,34 @@ function toonFig(doos, naam, opt, opKlik) {
   if (naam === 'grootte') { doos.innerHTML = schaal(opt.kies); return null; }
   if (naam === 'inzoom') { doos.innerHTML = CT.inzoom(opt.soort, opt.n, {extra: opt.extra}); return null; }
   if (naam === 'deling') {
-    var f = opt.f || 0, t = null;
-    doos.innerHTML = '<div class="ol-row" style="justify-content:space-between"><p class="ol-label dl-titel" style="margin:0" aria-live="polite"></p><button type="button" class="speel" aria-label="Pauze">❚❚</button></div><div class="dl-fig"></div>';
+    /* u loopt van 0 naar 4: elke hele waarde is een fase. Afspelen beweegt van fase naar fase en wacht daar even. */
+    var u = opt.f || 0, f = -1, raf = 0, vorig = null, rust = 1.2, doel = null;
+    doos.innerHTML = '<div class="ol-row" style="justify-content:space-between"><p class="ol-label dl-titel" style="margin:0" aria-live="polite"></p><button type="button" class="speel" aria-label="Pauze">❚❚</button></div><div class="dl-fig"></div>' +
+      '<div class="ol-seg dl-fasen" role="group" aria-label="Kies een fase" style="margin-top:8px">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + (n - 1) + '" aria-label="Fase ' + n + ': ' + CT.FASEN[n - 1].titel + '">' + n + '</button>'; }).join('') + '</div>';
     var knop = $('.speel', doos), speelt = !stil;
-    var teken = function () { $('.dl-fig', doos).innerHTML = CT.deling(f); $('.dl-titel', doos).textContent = (f + 1) + '. ' + CT.FASEN[f].titel; };
-    var tik = function () { if (!speelt) return; t = setTimeout(function () { f = (f + 1) % 5; teken(); tik(); }, f === 4 ? 3200 : 2200); };
+    var teken = function () {
+      $('.dl-fig', doos).innerHTML = CT.delingBeweeg(u);
+      var g = Math.min(4, Math.floor(u + .55));
+      if (g !== f) { f = g; $('.dl-titel', doos).textContent = (f + 1) + '. ' + CT.FASEN[f].titel; $$('.dl-fasen button', doos).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === f)); }); }
+    };
+    var beeld = function (nu) {
+      raf = 0;
+      var dt = vorig == null ? 0 : Math.min(.05, (nu - vorig) / 1000); vorig = nu;
+      if (rust > 0) { rust -= dt; if (rust <= 0 && u >= 4) { u = 0; rust = 1.2; teken(); } }
+      else { var stop = Math.floor(u + 1e-6) + 1; u = Math.min(stop, u + dt * .45); if (u >= stop) { u = stop; rust = u >= 4 ? 2.4 : 1.2; if (doel === u) { doel = null; speelt = false; zetKnop(); } } teken(); }
+      if (speelt) raf = requestAnimationFrame(beeld);
+    };
     var zetKnop = function () { knop.textContent = speelt ? '❚❚' : '▶'; knop.setAttribute('aria-label', speelt ? 'Pauze' : 'Afspelen'); };
-    knop.addEventListener('click', function () { speelt = !speelt; clearTimeout(t); zetKnop(); tik(); });
-    teken(); zetKnop(); tik();
-    return function () { clearTimeout(t); };
+    var start = function () { cancelAnimationFrame(raf); vorig = null; if (speelt) raf = requestAnimationFrame(beeld); };
+    knop.addEventListener('click', function () { speelt = !speelt; doel = null; zetKnop(); start(); });
+    $$('.dl-fasen button', doos).forEach(function (b) { b.addEventListener('click', function () {
+      var n = +b.dataset.n;
+      /* de volgende fase kiezen speelt de beweging ernaartoe af; anders springt het beeld */
+      if (!stil && n === Math.floor(u) + 1) { doel = n; rust = 0; speelt = true; } else { u = n; doel = null; speelt = false; teken(); }
+      zetKnop(); start();
+    }); });
+    teken(); zetKnop(); start();
+    return function () { speelt = false; cancelAnimationFrame(raf); };
   }
   var svg = naam === 'plantcel' ? CT.plantcel(opt) : naam === 'diercel' ? CT.diercel(opt) : naam === 'bacterie' ? CT.bacterie(opt) : naam === 'korrels' ? CT.korrels(opt) : naam === 'microscoop' ? CT.microscoop(opt) : null;
   if (naam === 'vergelijk') {

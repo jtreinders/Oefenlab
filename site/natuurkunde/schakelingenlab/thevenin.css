@@ -1,0 +1,27 @@
+.equivalent .viewer-card { position: static; min-width: 0; overflow: visible; }
+.equivalent .viewer-card[hidden] { display: none; }
+.equivalent .schemata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; padding: 10px; }
+.equivalent .schemata figure { margin: 0; }
+.equivalent .schemata figcaption { padding: 4px 8px; font-weight: 700; }
+.equivalent svg { width: 100%; height: auto; display: block; background: #f7f9fc; border-radius: 8px; }
+.equivalent svg text { fill: #243b55; font-size: 15px; font-weight: 700; }
+.equivalent svg .conductor { stroke: #42566b; stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.equivalent svg .flow { stroke: #1768b1; stroke-width: 2.5; fill: none; }
+.equivalent svg .port { stroke: #42566b; stroke-width: 2; fill: white; }
+.equivalent svg .junction { fill: #42566b; }
+.equivalent svg .component { stroke: #42566b; stroke-width: 2; fill: white; }
+.equivalent svg .gridline { stroke: #ccd5e1; fill: none; }
+.equivalent #grafiek { padding: 0 10px 8px; }
+.equivalent .control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 6px; margin-block: 8px; }
+.equivalent select, .equivalent .control input { min-height: 44px; max-width: 100%; }
+.equivalent .control input { grid-column: 1 / -1; width: 100%; accent-color: var(--vak); }
+.equivalent .choices { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px; }
+.equivalent button[aria-pressed="true"] { background: var(--vak); color: white; }
+.equivalent fieldset { border: 1px solid var(--ol-line); border-radius: 8px; min-width: 0; }
+.equivalent .answer { min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.equivalent .answer input { width: 18px; height: 18px; }
+.equivalent .help summary { min-height: 44px; cursor: pointer; }
+@media (max-width: 880px) {
+  .equivalent .layout { display: flex; flex-direction: column; }
+  .equivalent .layout > * { order: 0; width: 100%; }
+}

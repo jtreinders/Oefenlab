@@ -38,19 +38,23 @@ const rad=p=>({z:17,c:17,o:19,s:9,cl:8,w:10,a:12})[p.k]||7;
 /* zoomMix: hoe ziet het scheiden eruit als je heel ver inzoomt? t = 0..1 */
 function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
   const P=zParts(kind), n=P.length; let liq='', deco='', labs='', lev=50;
-  const tint={kleur:'rgba(155,89,201,.22)',thee:'rgba(185,99,31,.22)'}[kind]||'rgba(140,190,236,.25)';
+  const tint={kleur:'rgba(155,89,201,.22)'}[kind]||'rgba(140,190,236,.25)';
   const jit=(p,i)=>[Math.sin(t*26+i*1.7)*2.2,Math.cos(t*23+i*1.3)*2.2];
   const L=(x,y,s,anc='start',c='var(--ink)')=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="${anc}" fill="${c}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${s}</text>`;
   const pos=[];
+  const blad=(y,ry)=>`<ellipse cx="150" cy="${y}" rx="62" ry="${ry}" fill="#5aa84a" stroke="${INK}" stroke-width="2" opacity=".85"/>`;
   if(meth==='filtreren'){
     const holes=[40,100,160,220,270], top=y=>18+(y-60)/165*82;
-    liq=`<rect x="0" y="12" width="300" height="${(100*(1-t)).toFixed(1)}" fill="${tint}"/><rect x="0" y="${(236-90*t).toFixed(1)}" width="300" height="${(90*t).toFixed(1)}" fill="${kind==='kleur'||kind==='thee'?tint:'rgba(140,190,236,.25)'}"/>`;
+    const opp=12+110*t; // de vloeistof staat op het filter; het oppervlak zakt
+    liq=`<rect x="0" y="${opp.toFixed(1)}" width="300" height="${(122-opp).toFixed(1)}" fill="${tint}"/><rect x="0" y="${(236-90*t).toFixed(1)}" width="300" height="${(90*t).toFixed(1)}" fill="${tint}"/>`;
     deco=`<rect x="0" y="122" width="300" height="12" fill="#e9e3d2" stroke="${INK}" stroke-width="1.5"/>${holes.map(h=>`<rect x="${h-10}" y="121" width="20" height="14" fill="var(--card)"/>`).join('')}`;
     P.forEach((p,i)=>{ const y0=top(p.y), big=p.k==='z'||p.k==='c'; const d=i/n*.4, q=clamp01((t-d)/.55);
-      if(big){ pos.push([p.x,lerp(y0,104,q)]); return; }
+      if(big){ pos.push([p.x,Math.min(104,Math.max(lerp(y0,104,q),opp+16))]); return; }
+      if(p.leaf){ pos.push([p.x,88+(p.y-182)*.5]); return; } // niet geëxtraheerd: de smaakstoffen zitten nog in het blad
       const hx=holes.reduce((a,h)=>Math.abs(h-p.x)<Math.abs(a-p.x)?h:a,holes[0]), R=srng(i*7+3), x1=20+R()*260, y1=150+R()*76;
-      pos.push(q<.5?[lerp(p.x,hx,q*2),lerp(y0,128,q*2)]:[lerp(hx,x1,(q-.5)*2),lerp(128,y1,(q-.5)*2)]); });
-    labs=L(6,116,'filter')+L(294,232,'filtraat','end')+(['zand','krijt'].includes(kind)&&t>.5?L(294,92,'residu','end'):'');
+      pos.push(q<.5?[lerp(p.x,hx,q*2),Math.min(128,Math.max(lerp(y0,128,q*2),opp+9))]:[lerp(hx,x1,(q-.5)*2),lerp(128,y1,(q-.5)*2)]); });
+    if(kind==='thee') deco+=blad(94,17);
+    labs=L(6,116,'filter')+L(294,232,'filtraat','end')+(['zand','krijt','thee'].includes(kind)&&t>.5?L(294,92,'residu','end'):'');
   } else if(meth==='bezinken'||meth==='centrifugeren'){
     liq=`<rect x="0" y="${lev}" width="300" height="${240-lev}" fill="${tint}"/>`;
     if(kind==='thee') deco=`<ellipse cx="150" cy="195" rx="62" ry="28" fill="#5aa84a" stroke="${INK}" stroke-width="2" opacity=".85"/>`;
@@ -75,7 +79,11 @@ function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
     liq=`<rect x="0" y="${lev.toFixed(1)}" width="300" height="${(240-lev).toFixed(1)}" fill="${tint}"/>`;
     const order=P.map((p,i)=>[p.y,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); const rank=[]; order.forEach((i,r)=>rank[i]=r);
     let ion=0;
-    P.forEach((p,i)=>{ if(vol.includes(p.k)){ const d=rank[i]/n*.6, q=clamp01((t-d)/.4); pos.push([p.x+Math.sin(i)*20*q,lerp(p.y,-24,easeIO(q))]); return; }
+    // Bij destilleren kook je de kolf niet droog: een deel van het water blijft achter.
+    const blijft=meth==='destilleren'&&kind!=='alcohol'?new Set(order.filter(i=>P[i].k==='w').slice(-5)):new Set();
+    if(kind==='thee') deco=blad(212,20);
+    P.forEach((p,i)=>{ if(p.leaf){ pos.push([p.x,203+(p.y-182)*.8]); return; }
+      if(vol.includes(p.k)&&!blijft.has(i)){ const d=rank[i]/n*.6, q=clamp01((t-d)/.4); pos.push([p.x+Math.sin(i)*20*q,lerp(p.y,-24,easeIO(q))]); return; }
       let y=lev+12+(p.y-60)/164*Math.max(0,224-lev-12);
       if(meth==='indampen'&&(p.k==='na'||p.k==='cl')&&t>.7){ const q=clamp01((t-.7)/.3), j=ion++, col=j%4, row=Math.floor(j/4); const gx=114+col*24, gy=200+row*20+(row%2?0:0); const tx=(row+col)%2?'na':'cl';
         // het rooster: om en om natrium- en chloride-ionen
@@ -84,7 +92,10 @@ function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
     labs=t>.15&&t<.97?L(6,24,meth==='indampen'?`${kind==='alcohol'?'alcohol en water verdampen':'het water verdampt'}`:(kind==='alcohol'?'78 °C: de alcohol verdampt eerst':'het water verdampt naar de koeler')):'';
     if(t>.95) labs=L(6,24,meth==='indampen'?(stay?'dit blijft over':'er blijft niets over'):(kind==='alcohol'?'water blijft in de kolf (residu)':'dit blijft in de kolf (residu)'));
   }
-  const parts=P.map((p,i)=>{ const [x,y]=pos[i]||[p.x,p.y]; if(y<-20) return ''; const [jx,jy]=jit(p,i); return ZM[p.k](x+jx,y+jy,p.a+t*2); }).join('');
+  const parts=P.map((p,i)=>{ const [x,y]=pos[i]||[p.x,p.y]; if(y<-20) return ''; const [jx,jy]=jit(p,i);
+    if(meth==='filtreren'&&p.k==='o'){ // een oliedruppel is zacht en perst zich door het gat
+      const n=Math.max(0,1-Math.abs(y-128)/40); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1-.55*n).toFixed(2)} ${(1+.6*n).toFixed(2)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})">${ZM.o(x,y)}</g>`; }
+    return ZM[p.k](x+jx,y+jy,p.a+t*2); }).join('');
   return `<svg viewBox="0 0 300 240" role="img" aria-label="ingezoomd: ${esc(meth)}"><defs><clipPath id="zc"><rect x="2" y="2" width="296" height="236" rx="16"/></clipPath></defs>
     <g clip-path="url(#zc)">${liq}${deco}${parts}</g>${labs}<rect x="2" y="2" width="296" height="236" rx="16" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
 }
@@ -192,12 +203,13 @@ function brandSVG(s,t=1){ const b=s.brand==='brandbaar', f=b?easeIO(t):0;
 function oplosSVG(s,t=1){ const st=s.opl, look=st.startsWith('lost op')?{liquid:'#cfe6f7',clear:true}:st.startsWith('mengt')?{liquid:'#cfe6f7',clear:true}:s.s==='vloeibaar'?{liquid:'#bfe0f5',clear:true,layerTop:s.c}:{liquid:'#d9e8f0',clear:true,sediment:s.c};
   return beakerSVG(t<.5?{liquid:'#bfe0f5',clear:true}:look); }
 /* capillaire buisjes: diameter d (mm), vloeistof water of kwik */
-function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120/d)*k, real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
+function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=liq==='water'?Math.min(150,120/d):-Math.min(38,34/d), real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
   const c=liq==='water'?'rgba(80,140,220,.75)':'rgba(170,175,185,.95)';
   return `<svg viewBox="0 0 260 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="capillair buisje">
     <rect x="20" y="${base}" width="220" height="56" fill="${c}"/><path d="M18 140 L18 248 L242 248 L242 140" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="${130-w/2}" y="${base-h}" width="${w}" height="${Math.max(0,248-(base-h))}" fill="${c}"/>
-    <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="var(--card)" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
+    ${h<0?`<rect x="${130-w/2-1}" y="${base-2}" width="${w+2}" height="${-h+2}" fill="var(--card)"/>`:''}
+    <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="${h<0?c:'var(--card)'}" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
     <path d="M${130-w/2-2} 20 L${130-w/2-2} 236 M${130+w/2+2} 20 L${130+w/2+2} 236" stroke="${INK}" stroke-width="2.5"/>
     <line x1="${130+w/2+10}" y1="${base}" x2="${130+w/2+10}" y2="${base-h}" stroke="var(--red)" stroke-width="2"/>
     <text x="${130+w/2+16}" y="${base-h/2+4}" font-size="13" font-weight="700" fill="var(--red)">${h>0?'stijgt':'zakt'} ${nl(real,real<1?2:1)} cm</text></svg>`; }

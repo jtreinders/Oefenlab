@@ -6,7 +6,7 @@ const powerRef = ['ProRail · Bovenleiding', 'https://www.prorail.nl/series/blik
 const ertms = ['Europese Commissie · ERTMS', 'https://transport.ec.europa.eu/transport-modes/rail/ertms_en'];
 const physics = ['OpenStax · University Physics 1', 'https://openstax.org/details/books/university-physics-volume-1'];
 const interfaceRef = ['Iwnicki e.a. · Handbook of Railway Vehicle Dynamics', 'https://doi.org/10.1201/9780429469398'];
-const brakeRef = ['Railway air brake · Werkingsprincipe', 'https://en.wikipedia.org/wiki/Railway_air_brake'];
+const brakeRef = ['Knorr-Bremse · Werkingsprincipe luchtrem (The air brake, p. 2)', 'https://www.knorr-bremse.com/remote/media/hu/documents/press/press_releases/2009/historical_overview_georg_knorr.pdf#page=2'];
 
 export function traction(p) {
   const v = p.speed / 3.6;
@@ -49,18 +49,32 @@ export function supply(p) {
 }
 
 const airTargets = [5,3.8,0];
-export const airInitial = () => ({pipe:[5,5,5,5], tank:[5,5,5,5], cyl:[0,0,0,0], phase:0});
+const luchtStil = () => ({leiding:0,laden:0,remmen:0,lossen:0});
+export const airInitial = () => ({pipe:[5,5,5,5], tank:[5,5,5,5], cyl:[0,0,0,0], phase:0, tijd:0,
+  stromen:Array.from({length:4},luchtStil)});
 export function airStep(p,s,dt) {
   const target=airTargets[p.mode];
   if(p.mode===0&&s.tank.some(pressure=>pressure<4.96))s.phase+=dt*8;
+  if(dt<=0)return;
+  s.tijd+=dt;
   const lag=p.length/200;
   for(let i=3;i>=0;i--){
-    s.pipe[i]=decay(s.pipe[i],i===0?target:s.pipe[i-1],dt,i===0?(p.mode===2?0.35:0.65):lag/3+0.12);
+    const leiding=s.pipe[i];
+    s.pipe[i]=decay(leiding,i===0?target:s.pipe[i-1],dt,i===0?(p.mode===2?0.35:0.65):lag/3+0.12);
     const apply=clamp((5-s.pipe[i])*2,0,3.8);
-    const before=s.cyl[i];
-    s.cyl[i]=decay(before,Math.min(apply,s.tank[i]),dt,0.65);
-    const recharge=s.pipe[i]>s.tank[i]?decay(s.tank[i],s.pipe[i],dt,4):s.tank[i];
-    s.tank[i]=clamp(recharge-0.18*Math.max(0,s.cyl[i]-before),0,5);
+    const before=s.cyl[i], tank=s.tank[i];
+    // De druksturing vraagt óf vullen óf ontluchten; een te leeg reservoir kan
+    // niet méér druk leveren, maar laat de cilinder niet naar buiten leeglopen.
+    const doel=apply<before?apply:Math.max(before,Math.min(apply,tank));
+    const cy=decay(before,doel,dt,0.65);
+    // Tijdens een remdrukopbouw blijft de remleiding van de cilinder gescheiden.
+    // Bij lossen of volledig geloste toestand mag het hulpreservoir bijvullen.
+    const charge=apply<=before&&s.pipe[i]>tank?decay(tank,s.pipe[i],dt,4):tank;
+    s.cyl[i]=cy;
+    s.tank[i]=clamp(charge-0.18*Math.max(0,cy-before),0,5);
+    // Meetbare veranderingen sturen de schematische pijlen, ook per rijtuig.
+    s.stromen[i]={leiding:(s.pipe[i]-leiding)/dt,laden:(charge-tank)/dt,
+      remmen:Math.max(0,cy-before)/dt,lossen:Math.max(0,before-cy)/dt};
   }
 }
 
@@ -211,21 +225,21 @@ export const modules=[
   },
   {
     id:'luchtrem',code:'S4',title:'Pneumatische treinrem',
-    intro:'Verlaag de druk in de remleiding en kijk hoe de remcilinders per rijtuig druk opbouwen.',
+    intro:'Verlaag de druk in de remleiding en kijk hoe de remcilinders per rijtuig druk opbouwen. Blauwe pijlen tonen luchttoevoer; oranje pijlen tonen lucht die naar buiten ontsnapt.',
     inputs:[c('mode','Remstand',['Lossen','Remmen','Noodremmen']),r('length','Treinlengte',60,480,20,180,'m'),r('diameter','Zuigerdiameter',150,320,10,240,'mm')],
     init:airInitial,step:airStep, keepState:true,
     read:(p,s)=>[m('Leidingdruk voor',s.pipe[0],'bar',2),m('Leidingdruk achter',s.pipe[3],'bar',2),m('Cilinderdruk achter',s.cyl[3],'bar',2),
       m('Reservoir achter',s.tank[3],'bar',2),m('Zuigerkracht achter',kracht(s.cyl[3],opp(p.diameter))/1000,'kN',1)],
     parts:['Compressor en hoofdreservoir','Doorgaande remleiding','Verdeelklep en reservoir','Remcilinder en blok'],
-    demo:[['Lossen',{mode:0},'De compressor vult het hoofdreservoir. De remleiding en hulpreservoirs krijgen lucht. De cilinders lopen leeg.'],
-      ['Bedrijfsremming',{mode:1},'De druk in de leiding daalt. Een verdeelklep laat lucht uit het hulpreservoir naar de remcilinder.'],
-      ['Noodremming',{mode:2},'De druk daalt sneller en verder. Ook drukverlies door leidingbreuk kan zo een automatische remming in gang zetten.']],
+    demo:[['Lossen',{mode:0},'Via de remleiding vullen de hulpreservoirs zich. De verdeelklep opent tegelijk de uitlaat van de remcilinder naar de buitenlucht. Zodra de cilinder leeg is, verdwijnt de oranje pijl.'],
+      ['Bedrijfsremming',{mode:1},'De remkraan laat lucht uit de remleiding ontsnappen. De plaatselijke verdeelkleppen geven lucht uit de hulpreservoirs door aan de remcilinders. Als de gevraagde cilinderdruk is bereikt, stopt deze toevoer.'],
+      ['Noodremming',{mode:2},'De druk in de doorgaande leiding daalt sneller en verder. De rijtuigen remmen doordat hun eigen hulpreservoirs lucht naar de remcilinders sturen. Ook drukverlies bij een leidingbreuk kan in dit principe automatische remming veroorzaken.']],
     question:['Uit welk onderdeel komt de lucht die bij remmen de zuiger wegduwt?',['Uit het plaatselijke hulpreservoir','Uit de open buitenlucht'],0,'De daling van de leidingdruk stuurt de klep. Het plaatselijke hulpreservoir levert de perslucht.'],
     research:['Rem vanuit een volledig geladen toestand. Vergelijk het begin van de remming voor en achter.',
       'Vergelijk een korte en een lange trein. Zet na elke proef de remstand op Lossen en wacht tot de reservoirs zijn gevuld.',
       'Verdubbel bijna de diameter van de remzuiger. Onderzoek waarom de kracht sterker toeneemt dan de diameter.'],
     formula:'De buisdelen en cilinders volgen elk een exponentieel overgangsmodel. Zuigerkracht = gemeten overdruk × zuigeroppervlak.',
-    limit:'Educatieve druk-in-tijdschets met vier rekenpunten. De waarden zijn voorbeeldinstellingen. Werkelijke propagatie, ventieltiming, bedrijfshandelingen en toelatingscriteria worden niet nagebootst.',
+    limit:'Educatieve druk-in-tijdschets met vier rekenpunten. De waarden zijn voorbeeldinstellingen. De verdeelklep is een functioneel vereenvoudigd schema: de cilinder wordt gevoed uit het hulpreservoir of ontlucht naar de omgeving. De kleurpijlen tonen alleen verandering van druk, niet een berekende luchtmassastroom. Werkelijke propagatie, ventieltiming, bedrijfshandelingen en toelatingscriteria worden niet nagebootst.',
     sources:[brakeRef,physics,['Perslucht en pneumatiek · Oefenlab','../pneumatieklab/']],
   },
   {

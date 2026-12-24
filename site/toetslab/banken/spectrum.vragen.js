@@ -38,7 +38,7 @@ TOETSLAB.add({
  {id:'sp09',rtti:'R',ld:'golflengte',type:'mc',q:'Welke formule verbindt de golflengte en de frequentie van licht?',opts:['c = λ · f','E = m · c²','λ = f / c','c = f / λ'],a:0,uitleg:'De lichtsnelheid is golflengte maal frequentie.'},
  {id:'sp10',rtti:'T1',ld:'golflengte',type:'getal',q:'Een foton heeft een energie van 3,03·10⁻¹⁹ J. Bereken de frequentie in eenheden van 10¹⁴ Hz (dus: hoeveel keer 10¹⁴ Hz). Rond af op twee decimalen.',a:4.57,tol:0.021,eenheid:'× 10¹⁴ Hz',uitleg:'f = E / h = 3,03·10⁻¹⁹ / 6,63·10⁻³⁴ = 4,57·10¹⁴ Hz.'},
  {id:'sp11',rtti:'T1',ld:'golflengte',type:'getal',q:'Licht heeft een frequentie van 6,17·10¹⁴ Hz. Bereken de golflengte in nm. Rond af op een heel getal.',a:486,tol:1.5,eenheid:'nm',ftag:'eenheid',uitleg:'λ = c / f = 3,00·10⁸ / 6,17·10¹⁴ = 4,86·10⁻⁷ m = 486 nm.'},
- {id:'sp12',rtti:'T2',ld:'golflengte',type:'getal',q:'Een foton heeft een energie van 1,89 eV. Bereken de golflengte in nm. Rond af op een heel getal.',a:657,tol:3,eenheid:'nm',ftag:'eenheid',uitleg:'E = 1,89 × 1,60·10⁻¹⁹ = 3,02·10⁻¹⁹ J. λ = h·c / E = 6,63·10⁻³⁴ × 3,00·10⁸ / 3,02·10⁻¹⁹ ≈ 6,57·10⁻⁷ m ≈ 657 nm.'},
+ {id:'sp12',rtti:'T2',ld:'golflengte',type:'getal',q:'Een foton heeft een energie van 1,89 eV. Bereken de golflengte in nm. Rond af op een heel getal.',a:658,tol:3,eenheid:'nm',ftag:'eenheid',uitleg:'E = 1,89 × 1,60·10⁻¹⁹ = 3,02·10⁻¹⁹ J. λ = h·c / E = 6,63·10⁻³⁴ × 3,00·10⁸ / 3,02·10⁻¹⁹ ≈ 6,58·10⁻⁷ m ≈ 658 nm.'},
 
  /* ---------- gebied ---------- */
  {id:'sp13',rtti:'R',ld:'gebied',type:'mc',q:'Tussen welke golflengtes ligt zichtbaar licht ongeveer?',opts:['380 nm en 750 nm','10 nm en 100 nm','1 µm en 1 mm','750 nm en 2000 nm'],a:0,uitleg:'Korter dan ongeveer 380 nm is ultraviolet, langer dan ongeveer 750 nm infrarood.'},

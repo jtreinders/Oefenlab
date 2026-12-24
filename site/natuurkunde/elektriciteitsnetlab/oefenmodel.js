@@ -179,12 +179,36 @@ const EIGEN = {
 };
 
 // Begripvragen (Kijk en benoem). Eerst het correcte antwoord, daarna twee misvattingen.
-const b = (prompt, correct, fout1, fout2, feedback) => ({ prompt, correct, options: [correct, fout1, fout2], feedback, level: 0 });
+const b = (prompt, correct, fout1, fout2, feedback, level = 0) => ({ prompt, correct, options: [correct, fout1, fout2], feedback, level });
 const BEGRIP = {
   transformator: [b('Waarom werkt een transformator niet op gelijkspanning?', 'Er is dan geen veranderende flux', 'De spoelen worden te heet', 'Gelijkspanning is te hoog', 'Alleen een veranderend magnetisch veld wekt spanning op in de tweede spoel.')],
   transport: [b('Waarom gebruikt het hoogspanningsnet zo’n hoge spanning?', 'Dan is de stroom kleiner en het verlies ook', 'Dan gaat de stroom sneller', 'Dan zijn de kabels dunner te maken zonder verlies', 'Bij hetzelfde vermogen geeft een hoge spanning een kleine stroom. Het verlies is I² × R.')],
   driefasen: [b('Hoeveel stroomdraden met spanning heeft een driefasenaansluiting?', 'Drie: L1, L2 en L3', 'Eén', 'Zes', 'Drie fasedraden, elk met een eigen spanning die op een ander moment piekt.'),
     b('Wat is in een driehoekschakeling gelijk aan de lijnspanning?', 'De spanning over één tak', 'De stroom door één tak', 'Het totale vermogen', 'In driehoek staat elke tak tussen twee fasen.')],
+  faseverschil: [
+    b('Bij welke ideale belasting bereiken U en I tegelijk hun positieve top?', 'Weerstand', 'Spoel', 'Condensator', 'Bij een weerstand geldt op elk tijdstip u = R × i.'),
+    b('Wat betekent een negatief momentaan vermogen over de belasting?', 'Energie keert terug naar de bron', 'De spanning is altijd negatief', 'De stroom is altijd nul', 'Het teken van u × i geeft de richting van de energieoverdracht.'),
+    b('De spanning piekt op 5 ms. Wanneer piekt de stroom in de ideale spoel bij 50 Hz?', 'Op 10 ms', 'Op 5 ms', 'Op 0 ms', 'De spoelstroom loopt een kwart van de 20 ms achter.', 1),
+    b('Welke factorverandering geeft 100 V bij 20 Ω ten opzichte van 50 V bij 20 Ω?', 'De effectieve stroom verdubbelt', 'De stroom halveert', 'De impedantie verdubbelt', 'De verhouding U / |Z| verdubbelt.', 1),
+    b('Een ideale condensator neemt en levert tijdens één periode steeds energie. Wat is P gemiddeld?', '0 W', 'U × I', '−U × I', 'De positieve en negatieve stukken onder p(t) zijn even groot.', 2),
+    b('Met u = Uₚ sin(ωt), welke uitdrukking hoort bij ideale L?', 'i = Iₚ sin(ωt − π/2)', 'i = Iₚ sin(ωt + π/2)', 'i = Iₚ sin(ωt)', 'Voor een spoel is u evenredig met de afgeleide van i.', 2),
+  ],
+  arbeidsfactor: [
+    b('Wat gebeurt er met het ingestelde werkelijke lastvermogen als je capaciteit toevoegt?', 'Het blijft gelijk', 'Het valt altijd weg', 'Het verdubbelt', 'De condensator verandert de blindstroom aan de netkant.'),
+    b('Waar sluit de simulator de condensatorbank aan?', 'Parallel aan de inductieve last', 'In serie met de voedingskabel', 'Los van de installatie', 'Bij parallelle aansluiting staat dezelfde spanning over beide takken.'),
+    b('Hoe groot is S bij P = 3 kW en Q = 4 kvar?', '5 kVA', '7 kVA', '1 kVA', 'Bereken √(3² + 4²) met de vermogensdriehoek.', 1),
+    b('Waar ligt het minimum van de netstroom bij vast P en vaste U?', 'Bij Qnet = 0', 'Bij maximale capaciteit', 'Bij maximale Qnet', 'Dan geldt S = P, dus I = P / U.', 1),
+    b('Wat zie je bij overcompensatie met de parallelcondensator?', 'Qnet wordt negatief en de stroom loopt voor', 'Qnet wordt positief en de stroom loopt achter', 'Pnet wordt negatief', 'De leidende capacitieve bijdrage is dan groter dan de nalopende inductieve bijdrage.', 2),
+    b('De netstroom daalt van 10 A naar 8 A. Wat gebeurt met I²R in dezelfde kabel?', 'Het daalt met 36%', 'Het daalt met 20%', 'Het daalt met 64%', '8² / 10² = 0,64. Het verlies is nog 64% van de oude waarde.', 2),
+  ],
+  harmonischen: [
+    b('Wat zie je in het spectrum van een zuivere sinus?', 'Alleen de grondfrequentie', 'Alleen de derde harmonische', 'Geen enkele frequentie', 'Een sinus bestaat uit één frequentie.'),
+    b('Welke belasting past bij de getoonde smalle stroompulsen?', 'Een niet-lineaire belasting', 'Een ideale constante weerstand op een sinusbron', 'Een open schakelaar', 'Een niet-lineaire belasting kan alleen rond de spanningstoppen stroom opnemen.'),
+    b('Wat is de vijfde harmonische van 50 Hz?', '250 Hz', '55 Hz', '10 Hz', 'Vermenigvuldig de grondfrequentie met vijf.', 1),
+    b('Welke eenheid gebruiken de hoogtes van de spectrumstaven?', 'A effectief', 'Hz', 'W', 'De hoogte geeft de effectieve stroom van die component. De horizontale as benoemt de frequentie.', 1),
+    b('Bij I₁ = 10 A, I₃ = 3 A en I₅ = 4 A zijn de overige componenten nul. Wat is THD?', '50%', '70%', '5%', '√(3² + 4²) / 10 = 0,50.', 2),
+    b('Welke effectieve totale stroom volgt voor diezelfde componenten van 10 A, 3 A en 4 A?', 'Ongeveer 11,18 A', '17 A', '10 A', 'Voor verschillende frequenties tel je de kwadraten op. Neem daarna de wortel.', 2),
+  ],
   laadpalen: [b('Wat begrenst hoeveel auto’s tegelijk snel kunnen laden?', 'De stroomlimiet per fase van de aansluiting', 'De kleur van de laadpaal', 'De grootte van de auto', 'Alle auto’s delen dezelfde aansluiting. De stroom per fase mag niet boven de limiet.'),
     b('Waarom komt er minder energie in de accu dan er uit het net gaat?', 'Bij het laden gaat een deel verloren als warmte', 'De accu geeft energie terug aan het net', 'Het net levert minder dan het meet', 'Het laadrendement is kleiner dan 100%.')],
   netbalancering: [b('Wat moet er in het stroomnet op elk moment kloppen?', 'Productie en verbruik moeten gelijk zijn', 'De spanning moet nul zijn', 'Alle centrales moeten aan staan', 'Elektriciteit kun je in het net zelf niet bewaren. Opslag en import vangen verschillen op.'),

@@ -16,43 +16,62 @@ const house = (x, y) => `<g transform="translate(${x} ${y})">
   ${box(9, 28, 13, 14, 'window', 1)}${box(33, 35, 15, 25, 'window', 1)}</g>`;
 
 const cvPipes = [
-  ['M78 120H135V85H394V125', 'supply', 'supply', 'flow'],
+  ['M164 144H192V85H394V125', 'supply', 'supply', 'flow'],
   ['M394 125H524V136H405V147H524V158H405V169H524V180H405V191H524V214H394', 'supply', 'ret', 'flow'],
-  ['M394 214V259H77V193', 'ret', 'ret', 'flow'],
-  ['M77 193H164V181H77V168H164V156H78V144H164V132H78V120', 'ret', 'supply', 'flow'],
+  ['M394 214V259H90V193', 'ret', 'ret', 'flow'],
+  ['M90 193H164V181H90V168H164V156H90V144H164', 'ret', 'supply', 'flow'],
 ];
 const warmPipe = 'M36 116H91V130H469V116H524';
 const coldPipe = 'M36 230H91V211H469V230H524';
 const counterPipe = 'M524 230H469V211H91V230H36';
 
 function cvArt() {
-  return `${box(45, 70, 155, 165)}${box(58, 112, 127, 91, 'chamber')}
+  // Zoals in een HR-ketel: de brander zit boven, het rookgas gaat langs de koudste buizen naar beneden en dan pas naar de afvoer.
+  return `${box(45, 70, 163, 165)}${path('M54 218V34H76V206H174V218Z', 'flue')}${box(76, 98, 104, 114, 'chamber', 4)}${path('M77 201V211', 'opening')}
   ${box(368, 69, 173, 167, 'room')}${box(393, 116, 135, 93, 'shell')}
-  ${part('ketel', label(55, 96, 'Cv-ketel') + path('M82 220Q92 202 103 220Q115 207 128 220Q142 202 154 220Z', 'burner'), 43, 69, 158, 169)}
-  ${part('condens', box(103, 226, 44, 9, 'tray', 2) + '<g class="condensate"><circle cx="113" cy="219" r="3"/><circle cx="128" cy="225" r="3"/><circle cx="140" cy="217" r="3"/></g>' + label(48, 289, 'Condensafvoer') + path('M124 235V239H57V271', 'signal'), 44, 211, 161, 86)}
-  ${part('thermostaat', box(425, 77, 109, 28, 'window') + label(434, 97, 'Thermostaat') + path('M425 94H418V48H175V70', 'signal'), 434, 72, 100, 38)}
+  ${part('ketel', label(214, 122, 'Cv-ketel') + path('M128 50V96', 'gasfeed') + box(92, 96, 76, 8, 'tray', 2) +
+    path('M94 104Q100 128 106 104Q113 134 120 104Q128 138 136 104Q143 134 150 104Q158 128 166 104Z', 'burner') +
+    label(96, 44, 'Gas + lucht', 'compact') + label(30, 26, 'Rookgas', 'compact'), 43, 69, 167, 169)}
+  <g class="rookgas">${Array.from({ length: 16 }, () => '<circle r="3.4"/>').join('')}</g>
+  ${part('condens', box(98, 224, 66, 9, 'tray', 2) + label(48, 289, 'Condensafvoer') + path('M104 233V240H57V271', 'signal'), 44, 211, 161, 86)}
+  ${part('thermostaat', box(425, 77, 109, 28, 'window') + label(434, 97, 'Thermostaat') + path('M425 94H418V54H196V70', 'signal'), 434, 72, 100, 38)}
   ${part('radiator', label(413, 230, 'Radiator') + arrows('M442 119V108 M471 119V108 M504 119V108'), 386, 112, 148, 127)}
   ${label(219, 72, 'Aanvoer')}${label(316, 283, 'Retour')}${label(207, 284, 'Pomp')}`;
 }
+// Platenwisselaar: warm en koud stromen om en om door de kanalen tussen de platen.
+const warmRows = [120, 156, 192], coldRows = [138, 174, 210];
+const platePipes = [
+  ['M452 210V138', 'cold', 'cold', 'coldFlow'], ['M524 230H452V210', 'cold', 'cold', 'coldFlow'],
+  ['M108 138V210', 'coldOut', 'coldOut', 'coldFlow'],
+  ...coldRows.map(y => [`M452 ${y}H108`, 'cold', 'coldOut', 'coldFlow']), ['M108 210V230H36', 'coldOut', 'coldOut', 'coldFlow'],
+  ['M88 120V192', 'hot', 'hot', 'hotFlow'], ['M472 120V192', 'hotOut', 'hotOut', 'hotFlow'],
+  ...warmRows.map(y => [`M88 ${y}H472`, 'hot', 'hotOut', 'hotFlow']),
+  ['M36 116H88V120', 'hot', 'hot', 'hotFlow'], ['M472 120V116H524', 'hotOut', 'hotOut', 'hotFlow'],
+];
+function plateArt() {
+  return `${box(66, 92, 428, 151)}
+  ${part('wand', [111, 129, 147, 165, 183, 201, 219].map(y => path(`M128 ${y}H432`, 'plate')).join('') + label(280, 268, 'Dunne platen ertussen', 'middle'), 124, 104, 312, 122)}
+  ${part('warm', label(29, 94, 'Warm in') + label(530, 94, 'Warm uit', 'end'), 21, 76, 514, 62)}
+  ${part('koud', label(29, 263, 'Koud uit') + label(530, 263, 'Koud in', 'end'), 21, 208, 514, 64)}
+  ${label(280, 65, 'Platenwisselaar · warm en koud om en om', 'middle')}`;
+}
 function exchangerArt(p) {
-  const plates = p.kind === 'plate'
-    ? [141, 156, 171, 186, 201].map(y => path(`M110 ${y}l25 6 25 -6 25 6 25 -6 25 6 25 -6 25 6 25 -6 25 6 25 -6 25 6 25 -6 25 6`, 'plate')).join('')
-    : path('M107 171H453', 'plate divider');
+  const plates = path('M107 171H453', 'plate divider');
   return `${box(90, 92, 380, 151)}${box(105, 117, 350, 50, 'hot-space')}${box(105, 175, 350, 51, 'cold-space')}
   ${box(78, 99, 23, 137, 'manifold')}${box(459, 99, 23, 137, 'manifold')}
   ${part('wand', plates + arrows('M170 146V196 M280 146V196 M389 146V196'), 104, 139, 353, 64)}
   ${part('warm', label(29, 94, 'Warm in') + label(530, 94, 'Warm uit', 'end'), 21, 76, 514, 62)}
   ${part('koud', label(29, 263, p.kind === 'parallel' ? 'Koud in' : 'Koud uit') +
     label(530, 263, p.kind === 'parallel' ? 'Koud uit' : 'Koud in', 'end'), 21, 208, 514, 64)}
-  ${label(280, 65, p.kind === 'plate' ? 'Plaatpakket' : 'Wisselaar met scheidingswand', 'middle')}`;
+  ${label(280, 65, 'Wisselaar met scheidingswand', 'middle')}`;
 }
 function networkArt() {
   return `${path('M0 137H560V310H0Z', 'ground')}${path('M0 137H560', 'grade')}
   ${part('bron', box(23, 59, 104, 164) + path('M35 104Q75 72 115 104V195Q75 215 35 195Z', 'chamber') +
      path('M43 149Q66 103 88 149Q101 131 107 153H43Z', 'burner') + label(31, 83, 'Warmtebron'), 18, 53, 114, 173)}
   ${house(398, 51)}${house(475, 51)}${label(466, 40, 'Woningen', 'middle')}
-  ${part('afleverset', box(406, 153, 66, 94) + path('M414 177L462 219M462 177L414 219', 'plate') +
-    label(401, 267, 'Afleverset'), 398, 151, 96, 123)}
+  ${part('afleverset', box(404, 151, 96, 98) + path('M440 176V221', 'plate divider') +
+    label(401, 267, 'Afleverset') + label(402, 284, 'water mengt niet', 'compact'), 398, 146, 108, 144)}
   ${part('leiding', path('M127 168H406', 'insulation') + arrows('M224 179V198 M309 179V198', 'loss') +
     label(231, 148, 'Aanvoer'), 132, 140, 269, 61)}
   ${part('retour', path('M127 229H406', 'insulation') + label(231, 260, 'Retour') +
@@ -68,48 +87,62 @@ function solarArt() {
     label(395, 123, 'Voorraadvat') + arrows('M461 153H497 M461 178H497 M450 201H486'), 358, 90, 171, 169)}
   ${part('spiraal', label(411, 226, 'Spiraal'), 370, 135, 111, 95)}
   ${part('pomp', label(237, 276, 'Pomp'), 220, 229, 75, 58)}
-  ${valve(529, 182)}${label(517, 212, 'Afname', 'end')}`;
+  ${valve(538, 144)}${label(556, 116, 'Afname', 'end')}${label(556, 262, 'Koud water in', 'end')}`;
 }
 const solarPipes = [
   ['M122 143L149 120L116 104L94 123L125 137L152 114L124 96L142 84', 'ret', 'collector', 'flow'],
   ['M142 84H290V145H379', 'collector', 'collector', 'flow'],
   ['M379 145H455Q465 145 465 153Q465 161 455 161H391Q382 161 382 169Q382 177 391 177H455Q465 177 465 185Q465 193 455 193H391V214H294', 'collector', 'ret', 'flow'],
   ['M294 214V248H69V143H122', 'ret', 'ret', 'flow'],
-  ['M498 144H535V182H550', 'tank', 'tank', 'draw'],
+  ['M498 144H556', 'tank', 'tank', 'draw'],
+  ['M556 236H498', 'cold', 'cold', 'draw'],
 ];
+// Zuigercompressor in het klein. De zuiger en de kleppen beweegt moveDiagram.
+const compressor = () => `<g class="compressor">${box(424, 116, 38, 44, 'cylinder', 2)}<path class="gasdruk" d="M425 117H461V130H425Z"/>
+  <path class="drijfstang" d="M443 140V164"/><rect class="zuiger" x="425" y="0" width="36" height="9"/>
+  <path class="klep-in" d="M424 121V135"/><path class="klep-uit" d="M462 121V135"/></g>`;
 function airArt() {
   return `${box(23, 64, 230, 199, 'room')}${box(279, 62, 255, 201)}
   ${label(39, 92, 'Binnen')}${label(294, 92, 'Buiten')}
   ${part('verdamper', box(73, 118, 79, 87, 'cold-space') + label(29, 224, 'Verdamper', 'compact') +
     arrows('M27 146H70 M27 161H70 M27 176H70', 'cool'), 64, 113, 101, 116)}
-  ${part('compressor', box(395, 113, 91, 56, 'chamber', 16) + label(426, 108, 'Compressor', 'middle'), 367, 93, 120, 78)}
+  ${part('compressor', box(400, 108, 86, 62, 'chamber', 12) + label(426, 103, 'Compressor', 'middle'), 367, 93, 120, 78)}
   ${part('condensor', box(408, 176, 90, 52, 'hot-space') + label(459, 249, 'Condensor', 'middle') +
     arrows('M497 187H523 M497 202H523 M497 217H523'), 405, 171, 122, 85)}
   ${part('expansieventiel', label(282, 293, 'Expansieventiel', 'middle'), 211, 226, 149, 75)}
-  ${label(184, 106, 'Damp · lage druk')}${label(278, 226, 'Vloeistof · hoge druk', 'compact')}`;
+  ${label(184, 106, 'Damp · lage druk')}${label(278, 226, 'Vloeistof · hoge druk', 'compact')}
+  ${label(28, 286, '○ damp   ● vloeistof', 'compact')}`;
 }
 const airPipes = [
-  ['M184 238H108V199H142V188H88V176H142V164H88V152H142V140H88V128H151', 'evaporator', 'evaporator', 'power'],
-  ['M151 128H395V141H443', 'evaporator', 'evaporator', 'power'],
-  ['M443 141H510V181H417V191H488V201H417V211H488V222H416V237', 'condenser', 'condenser', 'power'],
-  ['M416 237H184V238', 'condenser', 'evaporator', 'power'],
+  ['M184 238H108V199H142V188H88V176H142V164H88V152H142V140H88V128H151', 'evaporator', 'evaporator', 'power', .2, 1],
+  ['M151 128H420', 'evaporator', 'evaporator', 'power', 1, 1],
+  ['M466 128H510V181H417V191H488V201H417V211H488V222H416V237', 'condenser', 'condenser', 'power', 1, 0],
+  // De vloeistof blijft warm tot het expansieventiel; pas daar dalen druk en temperatuur.
+  ['M416 237H227', 'condenser', 'condenser', 'power', 0, 0],
+  ['M227 237H184V238', 'evaporator', 'evaporator', 'power', .2, .2],
 ];
 
 const art = {
   cv: () => [cvArt(), cvPipes,
-    pump(249, 259) + valve(346, 85, true)],
-  wisselaar: p => [exchangerArt(p), [
+    pump(249, 259) + valve(346, 85, true) +
+    `<g class="condensate">${Array.from({ length: 7 }, () => '<path d="M0 -5Q-4 1 0 4Q4 1 0 -5Z"/>').join('')}</g>`],
+  wisselaar: p => p.kind === 'plate' ? [plateArt(), platePipes,
+    valve(52, 116) + valve(511, 230)] : [exchangerArt(p), [
     [warmPipe, 'hot', 'hotOut', 'hotFlow'],
     [p.kind === 'parallel' ? coldPipe : counterPipe, 'cold', 'coldOut', 'coldFlow'],
   ], valve(49, 116) + valve(p.kind === 'parallel' ? 49 : 511, 230)],
   warmtenet: () => [networkArt(), [
-    ['M84 113H108V168H435', 'source', 'arrival', 'flow'],
-    ['M435 168V229H87V194', 'remoteReturn', 'sourceReturn', 'flow'],
-    ['M448 214V184H458V130H427V110 M458 130H505V111', 'arrival', 'arrival', 'delivered'],
-    ['M439 111V141H473V219H447 M517 111V141H473', 'remoteReturn', 'remoteReturn', 'delivered'],
-  ], pump(173, 168) + valve(435, 205)],
+    ['M84 113H108V168H421', 'source', 'arrival', 'flow'],
+    ['M421 168V229', 'arrival', 'remoteReturn', 'flow'],
+    ['M421 229H87V194', 'remoteReturn', 'sourceReturn', 'flow'],
+    ['M439 111V141H486', 'huisRetour', 'huisRetour', 'delivered'],
+    ['M517 111V141H486V229H459', 'huisRetour', 'huisRetour', 'delivered'],
+    ['M459 229V168', 'huisRetour', 'huisWarm', 'delivered'],
+    ['M459 168V128H427V110', 'huisWarm', 'huisWarm', 'delivered'],
+    ['M459 128H505V111', 'huisWarm', 'huisWarm', 'delivered'],
+  ], pump(173, 168) + valve(388, 168) + `<g class="over">${arrows('M431 184H449 M431 199H449 M431 214H449')}</g>`],
   zonneboiler: () => [solarArt(), solarPipes, pump(262, 248)],
-  airco: () => [airArt(), airPipes, pump(215, 164, 19) + pump(362, 191, 23) + pump(443, 141, 17) + valve(227, 237)],
+  airco: () => [airArt(), airPipes, pump(215, 164, 19) + pump(362, 191, 23) + compressor() + valve(227, 237)],
 };
 
 const temperatureStops = [[8, 34, 105, 177], [35, 29, 137, 143], [55, 170, 123, 32], [85, 180, 59, 39]];
@@ -124,7 +157,8 @@ function temperatureColor(temp) {
 }
 
 function createPipe(svg, entry, index) {
-  const [, start, end, rate] = entry;
+  const [, start, end, rate, dampStart, dampEnd] = entry;
+  const fase = dampStart === undefined ? null : [dampStart, dampEnd];
   const curve = svg.querySelector(`#pipe-${index}`);
   const gradient = svg.querySelector(`#temp-${index}`);
   const length = curve.getTotalLength();
@@ -136,14 +170,15 @@ function createPipe(svg, entry, index) {
   for (const [key, value] of Object.entries({ x1: a.x, y1: a.y, x2: horizontal ? a.x + 80 : b.x, y2: horizontal ? a.y : b.y })) {
     gradient.setAttribute(key, value);
   }
-  const pointers = Array.from({ length: Math.max(1, Math.round(length / 75)) }, () => {
+  const pointers = Array.from({ length: Math.max(1, Math.round(length / (dampStart === undefined ? 75 : 26))) }, () => {
     const arrow = document.createElementNS(ns, 'path');
-    arrow.setAttribute('d', 'M-4 -3L1 0L-4 3');
+    // Koudemiddel: een open bolletje is damp, een gevuld bolletje vloeistof.
+    arrow.setAttribute('d', fase ? 'M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0' : 'M-4 -3L1 0L-4 3');
     arrow.setAttribute('class', 'flow-arrow');
     svg.querySelector('.flow').append(arrow);
     return arrow;
   });
-  return { curve, length, pointers, gradient, start, end, rate };
+  return { curve, length, pointers, gradient, start, end, rate, fase };
 }
 
 export function mountDiagram(svg, id, p, title) {
@@ -159,7 +194,8 @@ export function mountDiagram(svg, id, p, title) {
 }
 
 export function updateDiagram(svg, pipes, id, p, m, focus) {
-  const values = { ...p, ...m };
+  // Het huiswater wordt net iets minder warm dan het netwater: zonder verschil gaat er geen warmte over.
+  const values = { ...p, ...m, huisWarm: m.arrival - 4, huisRetour: m.remoteReturn - 4 };
   for (const pipe of pipes) {
     const { gradient, start, end, rate } = pipe;
     gradient.children[0].setAttribute('stop-color', temperatureColor(values[start]));
@@ -173,7 +209,7 @@ export function updateDiagram(svg, pipes, id, p, m, focus) {
     svg.querySelector('.tank-water').style.fill = `color-mix(in srgb, ${temperatureColor(m.tank)} 30%, white)`;
   }
   if (id === 'cv') svg.querySelector('.moving-valve').setAttribute('transform', `translate(0 ${-6 * p.valve})`);
-  if (id === 'warmtenet') svg.querySelector('g[data-part="afleverset"] .plate').style.opacity = m.delivered > 0 ? 1 : 0.25;
+  if (id === 'warmtenet') svg.querySelector('.over').style.opacity = m.delivered > 0 ? 1 : 0;
   svg.querySelectorAll('[data-part]').forEach(node => node.classList.toggle('active-part', node.dataset.part === focus));
   svg.querySelectorAll('.transfer').forEach(node => {
     // Separate passive losses, solar incident energy and active heat transfer.
@@ -184,8 +220,25 @@ export function updateDiagram(svg, pipes, id, p, m, focus) {
   });
 }
 
+// Rookgas gaat van de vlam langs de buizen omlaag en via de afvoer naar buiten. Het koelt onderweg af.
+function moveFlueGas(svg, elapsed) {
+  const dots = svg.querySelectorAll('.rookgas circle');
+  dots.forEach((dot, i) => {
+    const f = (i / dots.length + elapsed * 0.09) % 1, x0 = 98 + (i * 37) % 66;
+    const [x, y] = f < 0.42 ? [x0, 122 + 84 * f / 0.42] : f < 0.6 ? [x0 + (65 - x0) * (f - 0.42) / 0.18, 206] : [65, 206 - 172 * (f - 0.6) / 0.4];
+    const koel = Math.min(1, f / 0.5);
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    dot.style.fill = `rgb(${225 - 115 * koel} ${110 + 15 * koel} ${45 + 90 * koel})`;
+  });
+  const drops = svg.querySelectorAll('.condensate path');
+  drops.forEach((drop, i) => {
+    const f = (i / drops.length + elapsed * 0.35) % 1, y = f < 0.55 ? 202 : 202 + 20 * ((f - 0.55) / 0.45) ** 2;
+    drop.setAttribute('transform', `translate(${100 + (i * 23) % 62} ${y}) scale(${Math.min(1, 0.3 + f * 1.4)})`);
+  });
+}
+
 export function moveDiagram(svg, pipes, elapsed, id, fault) {
-  for (const { curve, length, pointers, speed } of pipes) {
+  for (const { curve, length, pointers, speed, fase } of pipes) {
     pointers.forEach((arrow, i) => {
       arrow.style.display = speed > 0 ? '' : 'none';
       if (speed <= 0) return;
@@ -194,9 +247,20 @@ export function moveDiagram(svg, pipes, elapsed, id, fault) {
       const next = curve.getPointAtLength(Math.min(length, position + 1));
       const angle = Math.atan2(next.y - here.y, next.x - here.x) * 180 / Math.PI;
       arrow.setAttribute('transform', `translate(${here.x} ${here.y}) rotate(${angle})`);
+      if (fase) arrow.style.fill = (i * 0.618 + 0.3) % 1 < fase[0] + (fase[1] - fase[0]) * position / length ? 'none' : 'white';
     });
   }
   const speed = id === 'warmtenet' ? pipes[0].speed : pipes.at(-2)?.speed ?? pipes[0].speed;
+  if (id === 'cv') moveFlueGas(svg, elapsed);
+  if (id === 'airco') {
+    const hoek = elapsed * (speed || 0) * 5, top = 135 - 9 * Math.cos(hoek), omlaag = Math.sin(hoek) > 0;
+    svg.querySelector('.zuiger').setAttribute('y', top);
+    svg.querySelector('.drijfstang').setAttribute('d', `M443 ${top + 8}L${443 + 7 * Math.sin(hoek)} 164`);
+    svg.querySelector('.gasdruk').setAttribute('d', `M425 117H461V${top}H425Z`);
+    svg.querySelector('.gasdruk').style.fill = `rgb(${omlaag ? '160 205 215' : `${190 + 40 * (144 - top) / 18} ${200 - 60 * (144 - top) / 18} 130`})`;
+    svg.querySelector('.klep-in').setAttribute('d', omlaag && speed ? 'M424 121L433 131' : 'M424 121V135');
+    svg.querySelector('.klep-uit').setAttribute('d', !omlaag && speed && top < 136 ? 'M462 121L471 131' : 'M462 121V135');
+  }
   svg.querySelectorAll('.rotor').forEach((rotor, index) => {
     const slow = id === 'airco' && fault === 'airflow' && index === 1;
     rotor.setAttribute('transform', `rotate(${(elapsed * (speed || 0) * (slow ? 50 : 190)) % 360})`);

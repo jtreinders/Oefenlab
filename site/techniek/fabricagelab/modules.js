@@ -2,7 +2,8 @@ import {les, choice as k, range as s, metric as m} from '../productietechniek/le
 import * as model from './model.js';
 import * as beeld from './beeld.js';
 import {verbindingModule} from './verbinden.js';
-import {straalmodule} from './straalsnijden.js';
+import {warmteModule} from './warmtebehandeling.js';
+import {straalmodule,snijbrander,plasma} from './straalsnijden.js';
 import {vragen} from './vragen.js';
 import {oefenvragen} from './oefenvragen.js';
 
@@ -90,7 +91,7 @@ const definitie = [
 
 export const modules=definitie.map(item=>les(item,vragen[item.id]));
 // Proeven uit sessie 22: straalsnijden en verbinden staan vóór FDM.
-modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,verbindingModule);
+modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,snijbrander,plasma,verbindingModule,warmteModule);
 // Oefenen op het model (zie ../oefenen/LEESMIJ.md).
 modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});
 

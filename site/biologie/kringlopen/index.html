@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kringlopen en omslagpunten – koolstof, stikstof en ecosystemen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/kringlopen/index.html">
+<meta name="description" content="Volg koolstof en stikstof door lucht, bodem en zee. Duw een meer, rif of heide over het omslagpunt. Met animaties en vragen op vwo-niveau.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kringlopen en omslagpunten <small>van bacterie tot klimaat</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=kringlopen">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij kringlopen en omslagpunten"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Koolstofkringloop met snelle en langzame route; broeikasgassen; stikstofkringloop met de rol van bacteriën; verzuring, vermesting en eutrofiëring; persistente stoffen; veerkracht, omslagpunten, hysterese en terugkoppeling; successie en duurzaam gebruik.</p>
+    <p><b>Zelf openen.</b> Tik in het koolstof- of stikstofschema op een loep. Je ziet dan stap voor stap wat er gebeurt. Met de knoppen 1, 2, 3 herhaal je één stap, handig op het digibord.</p>
+    <p><b>Model.</b> Meer, akker, heide, koraal, Amazone en visserij zijn onderwijsmodellen. Het verloop klopt, de getallen zijn geen voorspelling. Het meer gebruikt de vorm van Scheffer e.a. (2001). Bij <i>Fossiele brandstof verbranden</i> blijft de verdeling over lucht, zee en land gelijk. In het echt nemen zee en land bij veel uitstoot een kleiner deel op. Hoeveel ontbossing het Amazonewoud verdraagt, is onzeker.</p>
+    <p><b>Vereenvoudigd.</b> De processen zijn schematisch en niet op schaal. Nitrogenase heeft in het echt 16 ATP per molecuul N₂ nodig. In de tekeningen verloopt alles veel langzamer.</p>
+    <p><b>Actualiteit.</b> Het lab legt het mechanisme uit en geeft geen oordeel over stikstof- of klimaatbeleid. Bekijk <a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a> voor keuzes en uitstoot.</p>
+    <p><b>Bronnen (geraadpleegd op 23 december 2026).</b> Koolstof in de lucht en stromen: <a href="https://essd.copernicus.org/articles/18/3211/2026/">Global Carbon Budget 2025</a>. Andere voorraden: <a href="https://essd.copernicus.org/articles/15/5301/2023/">Global Carbon Budget 2023</a>. GWP: IPCC AR6. Stikstof wereldwijd: <a href="https://www.pbl.nl/en/publications/the-global-nitrogen-cycle-in-the-twenty-first-century">Fowler e.a., 2013</a>. Depositie: <a href="https://edepot.wur.nl/711982">WUR</a>, gemiddeld 1365 mol per hectare in 2023. Grens voor droge heide (5 tot 15 kg): <a href="https://zoek.officielebekendmakingen.nl/blg-1115946.pdf">Europese critical loads</a>. Dode zone: <a href="https://www.ncei.noaa.gov/news/tracking-gulf-dead-zone">NOAA</a>. Koraal: <a href="https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025">NOAA</a>. Visserij: <a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO, 2025</a>.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, overbevissing, biologische bestrijding.</p>
+<p>Biologie · Ecologie · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de snelle en de langzame koolstofkringloop uitleggen.</li><li>Je kunt uitleggen hoe broeikasgassen werken en ermee rekenen.</li><li>Je kunt de processen in de stikstofkringloop en de rol van bacteriën uitleggen.</li><li>Je kunt de gevolgen van te veel stikstof op het land uitleggen.</li><li>Je kunt eutrofiëring en de gevolgen van persistente stoffen uitleggen.</li><li>Je kunt omslagpunten, hysterese, terugkoppeling en successie uitleggen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/ecosysteemlab.html">Ecosystemen</a></li><li><a href="../../biologie/simmier/index.html">Simmier</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

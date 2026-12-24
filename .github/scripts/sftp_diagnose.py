@@ -83,7 +83,7 @@ def test_adres(familie, adres, host, port, hostkeys, sleutel, gebruiker):
             meet(result, 'doelmap', doelmap)
             def manifest():
                 with sftp.open('/httpdocs/versie.json', 'rb') as bestand:
-                    data = json.loads(bestand.read(4 * 1024 * 1024))
+                    data = json.loads(bestand.read(20 * 1024 * 1024))
                 if not isinstance(data, dict) or not isinstance(data.get('sha256'), dict):
                     raise ValueError('Ongeldig manifest')
             meet(result, 'manifest_lezen', manifest)

@@ -80,6 +80,9 @@ body[data-werkvorm="oefenen"][data-deel="berg"] #deel-berg{display:none}
 /* Bewegende stromen: pauzeerbaar via de animatiebediening; uit bij verminderde beweging (oefenlab.css) */
 .wl-stroom{animation:wl-stroom 1.6s linear infinite}
 @keyframes wl-stroom{to{stroke-dashoffset:-16}}
+.wl-regen{animation-duration:.45s}
+.wl-pakket{animation:wl-pakket 16s linear infinite}.wl-pakketwolk{animation:wl-pakketwolk 16s linear infinite}
+@media(prefers-reduced-motion:reduce){.wl-stroom,.wl-pakket,.wl-pakketwolk{animation:none}}
 
 .wl-voet p{margin:0;max-width:68ch}
 

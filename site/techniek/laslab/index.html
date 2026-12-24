@@ -33,17 +33,16 @@
 .tabelvak .telling td:first-child{font-weight:700;white-space:nowrap}
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
+/* Op een smal scherm staan de waarden leesbaar onder het beeld in plaats van klein in het beeld. */
+.waardenonder{display:none;margin:0;padding:8px 14px;list-style:none;font-size:15px;line-height:1.4;border-top:1px solid var(--ol-line,#c6d1de)}
+@media (max-width:520px){.stage .wtxt{display:none}.waardenonder:not([hidden]){display:block}}
 @media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
-  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
-  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
@@ -59,12 +58,14 @@
     <a class="leren-link" href="../../leren/index.html?lab=laslab">Zo leer je dit</a>
   </header>
 
+  <p><a href="verdieping.html#laser/vrij">Meer lasprocessen en lasonderzoek</a></p>
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Beeld van het lassen">
+    <aside class="viewer-card beeld-klein" aria-label="Beeld van het lassen">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Lassen"></svg></div>
+      <ul class="waardenonder" id="waardenOnder" hidden></ul>
       <div class="vbar">
-        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipWaarden" aria-pressed="true">Waarden</button>
@@ -106,7 +107,7 @@ const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catc
 const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const komma=K.komma;
 const ink='#16233b',STAAL='#9aa4b1',RUPS='#7c8794',HEET='#f59e0b',GAS='#93c5fd',SLAK='#4b5563';
-const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt"${o.h?' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"':''}>${esc(t)}</text>`;
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt${o.w?' wtxt':''}"${o.w?` data-w="${o.w}"`:''}${o.h?' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"':''}>${esc(t)}</text>`;
 
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
@@ -120,6 +121,7 @@ const M=()=>K.methode(A.m),O=()=>A.inst[A.m];
 const PL={x0:30,x1:430,y:243,h:26};
 function boogSvg(){
   const m=M(),o=O(),r=K.rups(m,o),cyc=(MINDER?0.55:((tijd*0.09)%1)),xt=PL.x0+40+cyc*200;
+  const draadWeg=MINDER?0:tijd*o.I/6;   // meer stroom: de draad smelt sneller en wordt sneller aangevoerd
   const hR=r.oordeel==='koud'?10:r.oordeel==='heet'?3:6,bR=10*r.breedte;
   let s='';
   // platen
@@ -129,10 +131,11 @@ function boogSvg(){
     `<path d="M${PL.x0+5} ${Y-2} H${PL.x1+5} L${PL.x1+3} ${Y+2} H${PL.x0+3} Z" fill="#6b7280"/><rect x="${PL.x0}" y="${Y+8}" width="${PL.x1-PL.x0}" height="${PL.h}" fill="${STAAL}" stroke="${ink}" stroke-width="2"/><line x1="${(PL.x0+PL.x1)/2}" y1="${Y+8}" x2="${(PL.x0+PL.x1)/2}" y2="${Y+8+PL.h}" stroke="${ink}" stroke-dasharray="3 3"/></g>`;
   // lasapparaat, gasfles en kabels (stroomkring)
   const gasNodig=m.id!=='bmbe',plusToorts=m.id!=='tig',rood='#dc2626',aanK=!A.verberg;
-  const kabel=(d,k)=>`<path d="${d}" fill="none" stroke="#111827" stroke-width="6"/>`+(aanK?`<path d="${d}" fill="none" stroke="${k}" stroke-width="2" stroke-dasharray="6 6" stroke-dashoffset="${(-tijd*40)%12}"/>`:'');
+  // Elk pad loopt naar het lasapparaat toe. De stroom gaat van plus (rood) weg en komt bij min (blauw) terug.
+  const kabel=(d,k)=>`<path d="${d}" fill="none" stroke="#111827" stroke-width="6"/>`+(aanK?`<path d="${d}" fill="none" stroke="${k}" stroke-width="2" stroke-dasharray="6 6" stroke-dashoffset="${((k===rood?1:-1)*tijd*40)%12}"/>`:'');
   s+=`<g data-deel="apparaat"><rect x="330" y="296" width="120" height="78" rx="6" fill="#dbe4ee" stroke="${ink}" stroke-width="2"/><rect x="336" y="302" width="40" height="20" rx="3" fill="#0f172a"/>${tekst(356,317,`${o.U} V`,{a:'middle',s:11,b:true,k:'#86efac'})}`+
     `<circle cx="348" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(348,364,plusToorts?'−':'+',{a:'middle',s:12,b:true})}<circle cx="378" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(378,364,plusToorts?'+':'−',{a:'middle',s:12,b:true})}${(m.id==='mag'?tekst(336,338,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}):tekst(394,371,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}))}</g>`;
-  if(m.id==='mag')s+=`<g data-deel="haspel"><circle cx="426" cy="346" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="426" cy="346" r="11" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="426" cy="346" r="3" fill="${ink}"/><path d="M378 353 V340 H410" fill="none" stroke="#b45309" stroke-width="2"/></g>`;
+  if(m.id==='mag')s+=`<g data-deel="haspel"><circle cx="426" cy="346" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="426" cy="346" r="11" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="426" cy="346" r="3" fill="${ink}"/><path d="M378 353 V340 H410" fill="none" stroke="#b45309" stroke-width="2"/><g transform="rotate(${(-draadWeg*2.4%360).toFixed(1)} 426 346)">${[0,60,120].map(a=>`<line x1="417" y1="346" x2="435" y2="346" stroke="${ink}" stroke-width="1.6" transform="rotate(${a} 426 346)"/>`).join('')}</g>${[[418,1],[434,-1]].map(([x,d])=>`<g transform="rotate(${(d*draadWeg*7%360).toFixed(1)} ${x} 324)"><circle cx="${x}" cy="324" r="6" fill="#cbd5e1" stroke="${ink}" stroke-width="1.5"/><line x1="${x-5}" y1="324" x2="${x+5}" y2="324" stroke="${ink}" stroke-width="1.5"/></g>`).join('')}</g>`;
   if(gasNodig)s+=`<g data-deel="fles"><rect x="262" y="306" width="30" height="68" rx="12" fill="${m.id==='tig'?'#64748b':'#4d7c0f'}" stroke="${ink}" stroke-width="2"/><rect x="270" y="294" width="14" height="14" fill="#9ca3af" stroke="${ink}"/><circle cx="292" cy="300" r="7" fill="#fff" stroke="${ink}" stroke-width="1.5"/></g>`+
     `<path d="M299 300 H316 V312 H330" fill="none" stroke="#2563eb" stroke-width="3"/>`;
   s+=kabel(`M${PL.x0+15} ${Y-6} V${Y+44} H318 V360 H341`,plusToorts?'#93c5fd':rood);
@@ -150,7 +153,7 @@ function boogSvg(){
   // gas
   const gas=()=>{let g='';for(let i=0;i<14;i++){const a=i/14*Math.PI+Math.PI,rr=18+((tijd*30+i*7)%14);g+=`<circle cx="${(xt+rr*Math.cos(a)*1.2).toFixed(1)}" cy="${(PL.y-18+rr*Math.sin(a)*0.7).toFixed(1)}" r="2.5" fill="${GAS}" opacity=".8"/>`;}return `<g data-deel="gas">${g}</g>`;};
   if(m.id==='mag'){
-    s+=gas()+boog+`<g data-deel="draad"><line x1="${xt}" y1="${PL.y-26}" x2="${xt}" y2="${PL.y-48}" stroke="#b45309" stroke-width="3"/></g>`;
+    s+=gas()+boog+`<g data-deel="draad"><line x1="${xt}" y1="${PL.y-26}" x2="${xt}" y2="${PL.y-48}" stroke="#b45309" stroke-width="3"/><line x1="${xt}" y1="${PL.y-48}" x2="${xt}" y2="${PL.y-26}" stroke="#fde7c7" stroke-width="3" stroke-dasharray="3 5" stroke-dashoffset="${(-draadWeg%8).toFixed(1)}"/>${A.verberg||MINDER?'':[0,1].map(i=>{const f=(tijd*2.2+i/2)%1;return `<circle cx="${xt}" cy="${(PL.y-25+22*f*f).toFixed(1)}" r="${(3.4-f).toFixed(1)}" fill="${HEET}" stroke="#b45309" stroke-width="1"/>`;}).join('')}</g>`;
     s+=`<g data-deel="toorts"><path d="M${xt-10} ${PL.y-48} L${xt+10} ${PL.y-48} L${xt+22} ${PL.y-120} L${xt+60} ${PL.y-170} L${xt+48} ${PL.y-178} L${xt+8} ${PL.y-128} L${xt-6} ${PL.y-120} Z" fill="#4b5563" stroke="${ink}" stroke-width="2"/></g><g data-deel="mondstuk"><rect x="${xt-12}" y="${PL.y-60}" width="24" height="14" rx="3" fill="#d1d5db" stroke="${ink}"/><rect x="${xt-3}" y="${PL.y-50}" width="6" height="5" fill="#b45309"/></g>`;
     s+=kabel(`M${xt+54} ${PL.y-174} C${xt+100} ${PL.y-176} 470 200 426 330`,rood);   // kabel blijft onder de meetwaarden linksboven
   }else if(m.id==='tig'){
@@ -166,18 +169,18 @@ function boogSvg(){
     for(let i=0;i<6;i++){const a=(i/6)*Math.PI+Math.PI+0.3,rr=14+((tijd*24+i*5)%10);s+=`<circle cx="${(xt+rr*Math.cos(a)).toFixed(1)}" cy="${(PL.y-14+rr*Math.sin(a)*0.6).toFixed(1)}" r="2.2" fill="#d1d5db" opacity=".8"/>`;}
   }
   s+=doorsnede(r);
-  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true,h:1})+tekst(10,42,`U = ${o.U} V · I = ${o.I} A · v = ${komma(o.v,1)} mm/s`,{s:12,h:1})+tekst(10,60,`P = ${komma(K.vermogen(o.U,o.I),0)} W · Q = ${komma(r.Q,2)} kJ/mm`,{s:12,b:true,h:1})+
-    tekst(10,78,`plaatdikte ${o.d} mm`,{s:12,k:'#55647e',h:1});}
+  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true,h:1,w:'-'})+tekst(10,42,`U = ${o.U} V · I = ${o.I} A · v = ${komma(o.v,1)} mm/s`,{s:12,h:1,w:'Instelling'})+tekst(10,60,`P = ${komma(K.vermogen(o.U,o.I),0)} W · Q = ${komma(r.Q,2)} kJ/mm`,{s:12,b:true,h:1,w:'Warmte'})+
+    tekst(10,78,`plaatdikte ${o.d} mm`,{s:12,k:'#55647e',h:1,w:'Instelling'});}
   return s;
 }
 function doorsnede(r){
   const x=352,y=86,w=88,d=O().d,t=8+d*4,dd=Math.min(t,(r.inbranding??r.klont??1)*t*0.85),b=14+12*(r.breedte??1);
   const kleur=r.oordeel==='goed'?'#17703f':r.oordeel==='koud'?'#2563eb':'#b3261e';
-  let s=`<g aria-hidden="true"><rect x="${x-6}" y="${y-30}" width="${w+12}" height="${t+70}" rx="6" fill="#fff" stroke="#cbd5e1"/>${tekst(x+w/2,y-14,'doorsnede (schematisch)',{a:'middle',s:10,k:'#55647e'})}`;
+  let s=`<g aria-hidden="true"><rect x="${x-6}" y="${y-30}" width="${w+12}" height="${t+70}" rx="6" fill="#fff" stroke="#cbd5e1"/>${tekst(x+w/2,y-14,'doorsnede (schematisch)',{a:'middle',s:10,k:'#55647e',w:'-'})}`;
   if(A.m==='punt'){const kl=Math.max(2,30*(r.klont||0));s+=`<rect x="${x}" y="${y}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><rect x="${x}" y="${y+t/2}" width="${w}" height="${t/2}" fill="${STAAL}" stroke="${ink}"/><ellipse cx="${x+w/2}" cy="${y+t/2}" rx="${kl}" ry="${Math.min(t/2,kl/3)}" fill="${HEET}" stroke="#b45309"/>`;}
   else{const hR=r.oordeel==='koud'?8:r.oordeel==='heet'?2:5;s+=`<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${STAAL}" stroke="${ink}"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+t}" stroke="${ink}" stroke-dasharray="2 2"/>`+
     `<path d="M${x+w/2-b/2} ${y} Q${x+w/2} ${y+dd*2} ${x+w/2+b/2} ${y} Z" fill="${HEET}" stroke="#b45309"/><path d="M${x+w/2-b/2} ${y} Q${x+w/2} ${y-hR*2} ${x+w/2+b/2} ${y} Z" fill="${RUPS}" stroke="${ink}"/>`;}
-  if(A.waarden)s+=tekst(x+w/2,y+t+28,K.OORDEEL[r.oordeel].kort,{a:'middle',s:12,b:true,k:kleur});
+  if(A.waarden)s+=tekst(x+w/2,y+t+28,K.OORDEEL[r.oordeel].kort,{a:'middle',s:12,b:true,k:kleur,w:'Las in doorsnede'});
   return s+'</g>';
 }
 
@@ -195,7 +198,7 @@ function puntSvg(){
   s+=`<path d="M90 220 H200 V${cy-110} H${cx-14}" fill="none" stroke="${stroom?'#dc2626':'#111827'}" stroke-width="5"/><path d="M90 280 H200 V${cy+110} H${cx-14}" fill="none" stroke="${stroom?'#dc2626':'#111827'}" stroke-width="5"/>`;
   if(stroom&&!A.verberg)s+=tekst(cx+50,cy-26,'stroom loopt',{s:12,b:true,k:'#b3261e'});
   s+=doorsnede(r);
-  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true})+tekst(10,42,`I = ${o.I} A · t = ${komma(o.t,2)} s · R = ${komma(m.R*1e6,0)} µΩ`,{s:12})+tekst(10,60,`Q = I² · R · t = ${komma(r.Q,0)} J`,{s:12,b:true});}
+  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true,w:'-'})+tekst(10,42,`I = ${o.I} A · t = ${komma(o.t,2)} s · R = ${komma(m.R*1e6,0)} µΩ`,{s:12,w:'Instelling'})+tekst(10,60,`Q = I² · R · t = ${komma(r.Q,0)} J`,{s:12,b:true,w:'Warmte'});}
   return s;
 }
 const NAAMPOS={mag:[['toorts',4,104],['mondstuk',4,128],['draad',4,152],['gas',4,176],['boog',4,200],['bad',4,224],['klem',4,320],['platen',100,364],['fles',256,330,'end'],['haspel',452,276,'end']],
@@ -205,6 +208,13 @@ const NAMEN={mag:[['toorts',300,120],['draad',150,190],['gas',150,214],['boog',1
   tig:[['elektrode',140,190],['staaf',360,190],['gas',140,214],['boog',140,238],['bad',250,300],['klem',60,232]],
   bmbe:[['elektrode',330,190],['houder',380,64],['slak',120,214],['boog',250,214],['bad',250,300],['klem',60,232]],
   punt:[['elektroden',320,150],['platen',160,280],['klont',320,280],['trafo',55,186]]};
+/** Zet de waarden uit het beeld ook in een lijstje onder het beeld (alleen zichtbaar op een smal scherm). */
+let onderNu='';
+function waardenOnder(svg){
+  const g=new Map();for(const t of svg.querySelectorAll('.wtxt')){const k=t.dataset.w;if(k!=='-')g.set(k,[...(g.get(k)||[]),t.textContent]);}
+  const h=[...g].map(([k,l])=>`<li><b>${k}:</b> ${l.map(esc).join(' · ')}</li>`).join('');
+  if(h!==onderNu){onderNu=h;$('#waardenOnder').innerHTML=h;$('#waardenOnder').hidden=!h;}
+}
 function tekenBeeld(){
   const svg=$('#beeld');svg.innerHTML=(A.m==='punt'?puntSvg():boogSvg())+'<g id="overlay"></g>';
   let o='';
@@ -219,6 +229,7 @@ function tekenBeeld(){
       for(let n=0;n<12&&botst();n++)y+=20;
       bezet.push({x:xx,y,w});o+=`<line x1="${xx}" y1="${y+6}" x2="${b.x+b.width/2}" y2="${b.y+b.height/2}" stroke="${ink}" stroke-width="1"/><rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;}}
   svg.querySelector('#overlay').innerHTML=o;
+  waardenOnder(svg);
   svg.setAttribute('aria-label',`${M().naam}. ${K.OORDEEL[K.rups(M(),O()).oordeel].kort}.`);
 }
 function legenda(){$('#legenda').innerHTML=`<span><i style="background:${HEET};display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>gesmolten metaal</span><span><i style="background:${RUPS};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>lasrups</span>`+(A.m==='mag'||A.m==='tig'?`<span><i style="background:${GAS};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>beschermgas</span>`:'')+(A.m==='bmbe'?`<span><i style="background:${SLAK};display:inline-block;width:12px;height:12px;border:1px solid ${ink};margin-right:5px;vertical-align:-1px"></i>slak</span>`:'');}
@@ -427,14 +438,6 @@ function nieuweVraag(){
   beeldVoorVraag();render();
   $('#left .choice, #left input')?.focus({preventScroll:true});
   vraagInBeeld();
-}
-/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function staphint(s){return R.support==='medium'?(s.hintKort??s.hint):s.hint;}

@@ -25,7 +25,7 @@
   animation-name: td-contract;
   animation-timing-function: ease-in-out;
 }
-.thermo-detail-svg .td-blood-cell { animation-name: td-blood-pass; }
+.thermo-detail-svg .td-loop-cell { animation-name: td-loop; }
 .thermo-scene[data-stil="true"] .td-animated,
 .thermo-detail-svg[data-detail-motion="paused"] .td-animated { animation-play-state: paused; }
 
@@ -48,13 +48,13 @@
   0%, 100% { transform: scale(1.20, .87); }
   46%, 60% { transform: scale(.97, 1.03); }
 }
-@keyframes td-blood-pass {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(200px); }
+@keyframes td-loop {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .thermo-detail-svg .td-animated { animation: none !important; }
   .thermo-detail-svg .td-duct-bead { display: none; }
   /* Leave the flow arrows and lumen readable even if all cells stop at their origin. */
-  .thermo-detail-svg .td-blood-cell { display: none; }
+  .thermo-detail-svg .td-loop-cell { display: none; }
 }

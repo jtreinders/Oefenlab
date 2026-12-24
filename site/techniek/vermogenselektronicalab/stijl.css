@@ -64,6 +64,8 @@
 :is(#circuit, .proefcircuit) .depletion { fill: #f5f0ff; stroke: #746296; stroke-dasharray: 4 3; opacity: .8; }
 :is(#circuit, .proefcircuit) .insulator { fill: #ece5f6; stroke: #82749a; }
 :is(#circuit, .proefcircuit) .paper, :is(#circuit, .proefcircuit) .rotor-gap { fill: #f8fbff; stroke: #57718e; }
+:is(#circuit, .proefcircuit) .hole { fill: #fff; stroke: #8f3b2c; stroke-width: 1.6; }
+:is(#circuit, .proefcircuit) .electron { fill: #1d4f7a; stroke: #fff; stroke-width: .8; }
 :is(#circuit, .proefcircuit) .channel { fill: #317b99; stroke: #163f60; }
 :is(#circuit, .proefcircuit) .flux, :is(#circuit, .proefcircuit) .field-arrow { stroke: #17668c; stroke-width: 4; fill: none; }
 :is(#circuit, .proefcircuit) .flow {

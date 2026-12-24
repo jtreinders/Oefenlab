@@ -158,7 +158,7 @@ export function jumping(t,c) {
   const phaseKey = t < takeoff ? 'afzet' : t < landing ? 'zweef' : t < landing+brake ? 'landen' : 'stil';
   return {pose,phase,phaseKey,com:p(pose.hip.x,y+.17),groundForce:c.mass*(g+accel),gravity:c.mass*g,vy,landing,velocity,
     rising:t<takeoff+velocity/g,bend,kneeIn:c.knie==='binnen'?bend:0,
-    landingPeak:c.mass*(g+velocity/brake),sink:velocity*brake/2};
+    landingPeak:c.mass*(g+velocity/brake),peakForce:c.mass*(g+velocity/Math.min(takeoff,brake)),sink:velocity*brake/2};
 }
 
 /* Werpen. Twee uitvoeringen:

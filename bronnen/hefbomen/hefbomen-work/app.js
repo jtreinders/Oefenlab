@@ -47,7 +47,12 @@ function renderUI(){if(mode==='practice'&&task?.interactive){$('practiceValue').
 const sx=x=>100+x*200,sy=y=>240-y*200;
 function txt(x,y,text,cls='',anchor='start'){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+text+'</text>';}
 function line(x1,y1,x2,y2,attr=''){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attr+'/>';}
-function force(x,y,dx,dy,label,blue=false){return line(x,y,x+dx,y+dy,'stroke="'+(blue?'#1d4fd8':'#c2410c')+'" stroke-width="4" marker-end="url(#'+(blue?'arrowBlue':'arrow')+')"')+txt(Math.max(10,Math.min(685,x+dx+10)),Math.max(65,Math.min(355,y+dy+(dy<0?-10:20))),label,blue?'label':'forceLabel');}
+/* Krachtenschaal zoals in Druk: een vast lijntje met het aantal newton (1, 2 of 5 × 10^n). Geeft pixels per newton.
+   Bij een open opgave (onbekende kracht) staan de pijlen niet op schaal, zodat de lengte het antwoord niet verraadt. */
+const SCHAALLIJN=40;
+function krachtSchaal(krachten,ruimte){const max=Math.max(...krachten.map(Math.abs));if(!(max>0))return null;const ruw=max*SCHAALLIJN/ruimte,m=10**Math.floor(Math.log10(ruw)),N=[1,2,5,10].map(k=>Number((k*m).toPrecision(3))).find(v=>v>=ruw*(1-1e-9));return {N,px:SCHAALLIJN/N};}
+function schaalTekst(sch,pijlen=true){$('schaalNote').hidden=!!sch||!pijlen;if(!sch)return '';const x=590,y=29,x2=x+SCHAALLIJN;return '<g class="krachtenschaal"><path d="M'+x+' '+(y-6)+'V'+(y+6)+'M'+x+' '+y+'H'+x2+'M'+x2+' '+(y-6)+'V'+(y+6)+'" stroke="#16233b" stroke-width="3" fill="none"/>'+txt(x2+10,y+6,num(sch.N,2)+' N','label')+'</g>';}
+function force(x,y,dx,dy,label,blue=false){return (Math.hypot(dx,dy)<1?'':line(x,y,x+dx,y+dy,'stroke="'+(blue?'#1d4fd8':'#c2410c')+'" stroke-width="4" marker-end="url(#'+(blue?'arrowBlue':'arrow')+')"'))+txt(Math.max(10,Math.min(685,x+dx+10)),Math.max(65,Math.min(355,y+dy+(dy<0?-10:20))),label,blue?'label':'forceLabel');}
 function effective(){const result={...c,F2:c.couple?-c.F2:c.F2};if(!isWorkshop())delete result.weights;return result;}
 /* ---------- tekenhulpen: plank met maatstreepjes, steunbok, gewichten (in de stijl van een echte proefopstelling) ---------- */
 function plank(){let s='<rect x="100" y="230" width="600" height="20" rx="4" fill="url(#pHout)" stroke="#6b4a2a" stroke-width="2"/><path d="M104 236 Q300 233 500 237 T696 235 M104 244 Q260 247 420 243 T696 245" stroke="#a8783f" stroke-width="1" fill="none" opacity=".6"/>';for(let k=0;k<=30;k++){const x=100+k*20;s+=line(x,230,x,k%5===0?240:235,'stroke="#4a3420" stroke-width="'+(k%5===0?1.6:1)+'"');}return s;}
@@ -55,13 +60,14 @@ function steunbok(x){return '<path d="M'+x+' 240 L'+(x-34)+' 330 M'+x+' 240 L'+(
 function gewicht(x,y,mass,label=true){const w=Math.min(64,34+Math.sqrt(mass)*6),h=40;return '<path d="M'+(x-6)+' '+(y+2)+' q6 -12 12 0" stroke="#55647e" stroke-width="3" fill="none"/><rect x="'+(x-w/2)+'" y="'+(y+4)+'" width="'+w+'" height="'+h+'" rx="7" fill="url(#pGiet)" stroke="#2b2e33" stroke-width="2"/><rect x="'+(x-w/2+4)+'" y="'+(y+8)+'" width="'+(w-8)+'" height="6" rx="3" fill="#ffffff" opacity=".18"/>'+(label?'<text x="'+x+'" y="'+(y+30)+'" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:15px">'+mass+' kg</text>':'');}
 function halo(x1,y1,x2,y2){return line(x1,y1,x2,y2,'stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".9"');}
 function render(){if(!isWorkshop())$('scene').setAttribute('viewBox','0 0 800 480');$('scene').style.touchAction=isWorkshop()||mode==='free'&&topic===5?'none':'pan-x';if(isWorkshop()){renderWorkshop();return;}let s='';const show=mode==='free'&&$('showGuides').checked||mode==='practice'&&solved||mode==='explain'&&step>=3;
-if(topic===6){renderPraktijk(show);renderGeo();return;}if(topic===5){renderPulley(show);renderGeo();return;}if(topic===3){renderTool(show);renderGeo();return;}
+if(topic===6||topic===3)schaalTekst(null);if(topic===6){renderPraktijk(show);renderGeo();return;}if(topic===5){renderPulley(show);renderGeo();return;}if(topic===3){renderTool(show);renderGeo();return;}
 const pivot=sx(c.pivot),a=model.arm(c.pivot,c.point,c.angle),b=model.balance(effective());
-s+=txt(30,35,topic<2?'Balk · krachtpijl niet op lengteschaal':'Balk van 3 m · pijlen geven de richting aan','label');
+const masker=mode==='practice'&&!solved,sch=masker?null:krachtSchaal(topic<2?[c.F]:[c.F1,c.F2,topic===4?c.mass*10:0],100),lang=(F,vast)=>masker?vast:sch?F*sch.px:0;
+s+=txt(30,35,'Balk van 3 m','label')+schaalTekst(sch,masker);
 s+=steunbok(pivot)+'<g id="leverGroup" transform="rotate('+tilt+' '+pivot+' 240)">'+plank();
-if(topic<2){const len=100;s+=force(sx(c.point),240,len*Math.cos(rad(c.angle)),-len*Math.sin(rad(c.angle)),task?.hide==='F'&&!show?'F = ?':num(c.F)+' N');s+='<circle cx="'+sx(c.point)+'" cy="240" r="5" fill="#c2410c"/>';s+=txt(sx(c.point),220,'A','label','middle');if(mode!=='explain'||step>=1)s+=line(sx(c.point)-800*Math.cos(rad(c.angle)),240+800*Math.sin(rad(c.angle)),sx(c.point)+800*Math.cos(rad(c.angle)),240-800*Math.sin(rad(c.angle)),'class="workline"');
+if(topic<2){const len=lang(c.F,100);s+=force(sx(c.point),240,len*Math.cos(rad(c.angle)),-len*Math.sin(rad(c.angle)),task?.hide==='F'&&!show?'F = ?':num(c.F)+' N');s+='<circle cx="'+sx(c.point)+'" cy="240" r="5" fill="#c2410c"/>';s+=txt(sx(c.point),220,'A','label','middle');if(mode!=='explain'||step>=1)s+=line(sx(c.point)-800*Math.cos(rad(c.angle)),240+800*Math.sin(rad(c.angle)),sx(c.point)+800*Math.cos(rad(c.angle)),240-800*Math.sin(rad(c.angle)),'class="workline"');
 if((mode==='explain'&&step>=2)||show){s+=line(pivot,240,sx(a.x),sy(a.y),'class="armLine"');s+=txt((pivot+sx(a.x))/2+12,(240+sy(a.y))/2-12,'l'+(show?' = '+num(a.l,2)+' m':''),'label');const ux=Math.cos(rad(c.angle)),uy=-Math.sin(rad(c.angle)),vx=(pivot-sx(a.x))/(a.l*200||1),vy=(240-sy(a.y))/(a.l*200||1);if(a.l>1e-6)s+='<path d="M'+(sx(a.x)+vx*13)+' '+(sy(a.y)+vy*13)+'l'+ux*13+' '+uy*13+'l'+(-vx*13)+' '+(-vy*13)+'" stroke="#1d4fd8" fill="none" stroke-width="2"/>';}}
-else{s+=force(sx(c.left),240,0,80,task?.hide==='F1'&&!show?'F₁ = ?':'F₁ '+num(c.F1)+' N');s+=force(sx(c.right),240,0,c.couple?-80:80,(task?.hide==='F2'||task?.interactive==='F2')&&!show?'F₂ = ?':'F₂ '+num(c.F2)+' N',true);if(topic===4){s+='<circle cx="400" cy="240" r="6" fill="#16233b"/>';s+=txt(400,220,task?.hide==='Z'&&!show?'':'Z','label','middle');if(task?.hide!=='Z'||show)s+=force(400,240,0,100,'Fz '+num(c.mass*10)+' N');}if(show||mode==='explain'&&step>=1){s+=line(sx(c.left),175,pivot,175,'stroke="#8a5a00" stroke-width="3"')+txt((sx(c.left)+pivot)/2,163,'l₁ = '+num(Math.abs(c.left-c.pivot))+' m','','middle');s+=line(pivot,125,sx(c.right),125,'stroke="#1d4fd8" stroke-width="3"')+txt((sx(c.right)+pivot)/2,113,'l₂ = '+num(Math.abs(c.right-c.pivot))+' m','','middle');}}
+else{s+=force(sx(c.left),240,0,lang(c.F1,80),task?.hide==='F1'&&!show?'F₁ = ?':'F₁ '+num(c.F1)+' N');s+=force(sx(c.right),240,0,(c.couple?-1:1)*lang(c.F2,80),(task?.hide==='F2'||task?.interactive==='F2')&&!show?'F₂ = ?':'F₂ '+num(c.F2)+' N',true);if(topic===4){s+='<circle cx="400" cy="240" r="6" fill="#16233b"/>';s+=txt(400,220,task?.hide==='Z'&&!show?'':'Z','label','middle');if(task?.hide!=='Z'||show)s+=recht(400,240)+force(400,240,0,lang(c.mass*10,100),'Fz '+num(c.mass*10)+' N')+'</g>';}if(show||mode==='explain'&&step>=1){s+=line(sx(c.left),175,pivot,175,'stroke="#8a5a00" stroke-width="3"')+txt((sx(c.left)+pivot)/2,163,'l₁ = '+num(Math.abs(c.left-c.pivot))+' m','','middle');s+=line(pivot,125,sx(c.right),125,'stroke="#1d4fd8" stroke-width="3"')+txt((sx(c.right)+pivot)/2,113,'l₂ = '+num(Math.abs(c.right-c.pivot))+' m','','middle');}}
 s+='</g><circle cx="'+pivot+'" cy="240" r="9" fill="#e8edf4" stroke="#16233b" stroke-width="2.5"/><circle cx="'+pivot+'" cy="240" r="3" fill="#16233b"/><text x="'+pivot+'" y="290" text-anchor="middle" class="label" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px">D</text>';
 for(let k=0;k<=30;k++){const x=100+k*20;s+=line(x,375,x,k%5===0?388:381,'stroke="#55647e"');if(k%5===0)s+=txt(x,412,num(k/10),'','middle');}s+=line(100,375,700,375,'stroke="#55647e"')+txt(400,446,'Positie vanaf het linkeruiteinde (m)','','middle');
 if(topic===0&&drawingArm){s+=txt(15,70,'y (m)');for(const y of [-.5,0,.5])s+=txt(20,sy(y)+6,num(y));}
@@ -121,7 +127,9 @@ function vrijLive(){const v=c.vs,bal=(m1,m2,a,b)=>a+': '+nl(m1)+' N·m · '+b+':
  if(v==='noten')return 'Moment van de noot: '+nl(c.nF*c.nN)+' N·cm. Nodige handkracht: '+nl(c.nF*c.nN/c.nH)+' N.';
  if(v==='training')return 'Moment van de gewichten: '+nl(c.tM*10*c.tG)+' N·m. Nodige spierkracht: '+nl(c.tM*10*c.tG/c.tH)+' N.';
  return 'Moment van de lading: '+nl(c.kwM*10*c.kwZ)+' N·m. Nodige handkracht: '+nl(c.kwM*10*c.kwZ/c.kwH)+' N.';}
-function zpijl(x,y,len,label){return halo(x,y,x,y+len)+pijl(x,y,0,len,'',0,0)+'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#16233b" stroke="#ffffff" stroke-width="2"/><text x="'+(x+12)+'" y="'+(y+len-4)+'" class="forceLabel" style="paint-order:stroke;stroke:#ffffff;stroke-width:4px">'+label+'</text>';}
+/* Hangende lasten en zwaartekracht blijven recht omlaag als de balk of giek kantelt. */
+function recht(x,y){return '<g transform="rotate('+(-tilt)+' '+x+' '+y+')">';}
+function zpijl(x,y,len,label,labelY=y+len-4){return halo(x,y,x,y+len)+pijl(x,y,0,len,'',0,0)+'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#16233b" stroke="#ffffff" stroke-width="2"/><text x="'+(x+12)+'" y="'+labelY+'" class="forceLabel" style="paint-order:stroke;stroke:#ffffff;stroke-width:4px">'+label+'</text>';}
 function praktijkTask(j,q){const t=PR[j%PR.length];c.scene=t.scene;c.pg=t.g;return q(t.q,t.a,t.u||'',t.h,t.s,{scene:t.scene,g:t.g,given:t.given,choices:t.ch,tol:t.tol,difficulty:t.d});}
 function kraanNet(){return (c.kCw*c.kCwX-c.kLast*c.kX)*10;}
 function maat(x1,x2,y,label){return line(x1,y,x2,y,'stroke="#1d4fd8" stroke-width="2"')+line(x1,y-7,x1,y+7,'stroke="#1d4fd8" stroke-width="2"')+line(x2,y-7,x2,y+7,'stroke="#1d4fd8" stroke-width="2"')+'<text x="'+(x1+x2)/2+'" y="'+(y-8)+'" text-anchor="middle" fill="#1d4fd8" style="fill:#1d4fd8;font-weight:700">'+label+'</text>';}
@@ -150,15 +158,15 @@ function renderPraktijk(show){const free=mode!=='practice',sc=free?(mode==='free
   for(let x=lxp-20;x<rx+12;x+=30)s+=bout(x,146,2.4);
   s+=line(D.x,100,lxp-20,142,'stroke="#55647e" stroke-width="2"')+line(D.x,100,rx,142,'stroke="#55647e" stroke-width="2"')+'<path d="M'+(D.x-10)+' 142 L'+D.x+' 96 L'+(D.x+10)+' 142" fill="url(#pOranje)" stroke="#823c1b" stroke-width="2"/>';
   s+='<rect x="'+(lxp-44)+'" y="156" width="88" height="56" fill="url(#pStaal)" stroke="#55647e" stroke-width="2"/>'+txt(lxp,176,g.cw||'','','middle');
-  s+='<rect x="'+(rx-14)+'" y="156" width="28" height="12" fill="#55647e"/>'+line(rx,168,rx,292,'stroke="#2b2e33" stroke-width="2"')+'<path d="M'+(rx-6)+' 292 q6 14 12 0" stroke="#2b2e33" stroke-width="3" fill="none"/><rect x="'+(rx-46)+'" y="300" width="92" height="72" fill="url(#pHout)" stroke="#7a5a12" stroke-width="2"/><path d="M'+(rx-46)+' 300 L'+(rx+46)+' 372 M'+(rx+46)+' 300 L'+(rx-46)+' 372" stroke="#a8743f" stroke-width="2"/>'+'<rect x="'+(rx-40)+'" y="304" width="80" height="22" rx="4" fill="#fbfcfe" opacity=".9"/>'+txt(rx,321,g.last||'','','middle');
-  if(g.cw!=='')s+=zpijl(lxp,192,80,'Fz');s+=zpijl(rx,342,72,'Fz');s+='</g>';
+  s+=recht(rx,156)+'<rect x="'+(rx-14)+'" y="156" width="28" height="12" fill="#55647e"/>'+line(rx,168,rx,292,'stroke="#2b2e33" stroke-width="2"')+'<path d="M'+(rx-6)+' 292 q6 14 12 0" stroke="#2b2e33" stroke-width="3" fill="none"/><rect x="'+(rx-46)+'" y="300" width="92" height="72" fill="url(#pHout)" stroke="#7a5a12" stroke-width="2"/><path d="M'+(rx-46)+' 300 L'+(rx+46)+' 372 M'+(rx+46)+' 300 L'+(rx-46)+' 372" stroke="#a8743f" stroke-width="2"/>'+'<rect x="'+(rx-40)+'" y="304" width="80" height="22" rx="4" fill="#fbfcfe" opacity=".9"/>'+txt(rx,321,g.last||'','','middle');
+  s+=zpijl(rx,342,72,'Fz')+'</g>';if(g.cw!=='')s+=recht(lxp,192)+zpijl(lxp,192,80,'Fz')+'</g>';s+='</g>';
   s+=maat(D.x,rx,80,'l = '+nl(g.lx)+' m');if(g.cw!=='')s+=maat(lxp,D.x,80,'l = '+nl(g.cwx)+' m');s+=puntD(D.x,D.y);}
  else if(sc==='bok'){const k=4,D={x:520,y:340},lx=D.x+g.lx*k,bx=D.x-g.cwx*k;s+='<rect x="0" y="330" width="800" height="150" fill="url(#gWater)"/><path d="M0 330 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fb0d6" stroke-width="2" fill="none"/>';
-  s+='<g transform="rotate('+tilt+' '+D.x+' '+D.y+')"><path d="M150 300 H'+D.x+' L'+(D.x-12)+' 365 H162 Z" fill="url(#pStaal)" stroke="#3a4554" stroke-width="2"/><rect x="'+(bx-44)+'" y="306" width="88" height="52" fill="#7fb0d6" stroke="#1f4c63" stroke-width="2"/>'+txt(bx,324,'ballast','','middle');
+  s+='<g transform="rotate('+tilt+' '+D.x+' '+D.y+')"><path d="M150 300 H'+D.x+' L'+(D.x-12)+' 365 H162 Z" fill="url(#pStaal)" stroke="#3a4554" stroke-width="2"/><rect x="'+(bx-44)+'" y="306" width="88" height="52" fill="#7fb0d6" stroke="#1f4c63" stroke-width="2"/>'+txt(bx,324,'ballast'+(g.cw?' '+g.cw:''),'','middle');
   s+='<path d="M'+(D.x-50)+' 300 L'+(lx-6)+' 110 M'+(D.x-16)+' 300 L'+(lx-6)+' 110" stroke="#c2410c" stroke-width="7" stroke-linecap="round"/>'+line(200,300,lx-6,110,'stroke="#55647e" stroke-width="2"')+'<rect x="180" y="262" width="50" height="38" fill="#dcebf7" stroke="#3a4554" stroke-width="2"/>';
   s+=bout(D.x-50,300,5)+bout(D.x-16,300,5)+bout(lx-6,110,5);
-  s+=line(lx-6,110,lx,220,'stroke="#2b2e33" stroke-width="2"')+line(lx,220,lx-50,240,'stroke="#2b2e33"')+line(lx,220,lx+50,240,'stroke="#2b2e33"')+'<rect x="'+(lx-70)+'" y="240" width="140" height="22" fill="url(#pStaal)" stroke="#55647e" stroke-width="2"/>'+txt(lx-14,300,g.last,'','end');
-  s+=zpijl(lx,251,60,'Fz');if(g.cw)s+=zpijl(bx,338,62,'Fz = '+g.cw);s+='</g>';s+=maat(bx,D.x,445,'l = '+g.cwx+' m')+maat(D.x,lx,445,'l = '+g.lx+' m')+puntD(D.x,D.y);}
+  s+=recht(lx-6,110)+line(lx-6,110,lx,220,'stroke="#2b2e33" stroke-width="2"')+line(lx,220,lx-50,240,'stroke="#2b2e33"')+line(lx,220,lx+50,240,'stroke="#2b2e33"')+'<rect x="'+(lx-70)+'" y="240" width="140" height="22" fill="url(#pStaal)" stroke="#55647e" stroke-width="2"/>'+txt(lx-14,300,g.last,'','end');
+  s+=zpijl(lx,251,60,'Fz')+'</g>';if(g.cw)s+=recht(bx,338)+zpijl(bx,338,62,'Fz')+'</g>';s+='</g>';s+=maat(bx,D.x,445,'l = '+g.cwx+' m')+maat(D.x,lx,445,'l = '+g.lx+' m')+puntD(D.x,D.y);}
  else if(sc==='caravan'){const k=110,D={x:560,y:370},zx=D.x-g.z*k,hx=D.x-g.haak*k;s+='<rect x="0" y="400" width="800" height="80" fill="url(#gVloer)"/>';
   s+='<rect x="'+(D.x-260)+'" y="190" width="420" height="150" rx="22" fill="#f4f1ea" stroke="#55647e" stroke-width="3"/><rect x="'+(D.x-200)+'" y="218" width="90" height="50" rx="6" fill="#dcebf7" stroke="#55647e" stroke-width="2"/><rect x="'+(D.x+40)+'" y="218" width="60" height="100" rx="4" fill="#e8e2d4" stroke="#55647e" stroke-width="2"/>';
   s+='<path d="M'+(D.x-260)+' 335 L'+hx+' 368" stroke="#55647e" stroke-width="6"/><circle cx="'+hx+'" cy="368" r="7" fill="#2b2e33"/>'+wiel(D.x,D.y,30)+'';
@@ -181,7 +189,7 @@ function renderPraktijk(show){const free=mode!=='practice',sc=free?(mode==='free
   s+=maat(D.x,zx,445,nl(g.z)+' m')+maat(D.x,hx,472,nl(g.hand)+' m')+puntD(D.x,D.y);}
  else if(sc==='ophaal'){const k=60,D={x:260,y:330},zx=D.x+g.z*k,cx=D.x-g.cw*k;s+='<rect x="0" y="360" width="800" height="120" fill="url(#gWater)"/><rect x="0" y="330" width="'+(D.x)+'" height="150" fill="url(#pHout)"/><rect x="700" y="330" width="100" height="150" fill="url(#pHout)"/><rect x="'+(cx-40)+'" y="330" width="80" height="80" fill="#8d7652"/>';
   s+='<g transform="rotate('+tilt+' '+D.x+' '+D.y+')"><rect x="'+D.x+'" y="'+(D.y-14)+'" width="'+(700-D.x)+'" height="14" fill="url(#pHout)" stroke="#7a5a12" stroke-width="2"/>'+line(cx,D.y-7,D.x,D.y-7,'stroke="#55647e" stroke-width="8"')+'<rect x="'+(cx-30)+'" y="'+(D.y-4)+'" width="60" height="44" fill="url(#pStaal)" stroke="#55647e" stroke-width="2"/>'+txt(cx,D.y-24,'contragewicht'+(g.cwlab?' '+g.cwlab:''),'','middle');
-  s+='<circle cx="'+zx+'" cy="'+(D.y-7)+'" r="6" fill="#16233b"/>'+txt(zx+8,D.y-22,'Z','label')+pijl(zx,D.y-7,0,70,'Fz',zx+10,D.y+50)+zpijl(cx,D.y+18,62,g.cwlab?'Fz':'Fz = ?')+'</g>';
+  s+='<circle cx="'+zx+'" cy="'+(D.y-7)+'" r="6" fill="#16233b"/>'+txt(zx+8,D.y-22,'Z','label')+recht(zx,D.y-7)+pijl(zx,D.y-7,0,70,'Fz',zx+10,D.y+50)+'</g>'+recht(cx,D.y+18)+zpijl(cx,D.y+18,62,g.cwlab?'Fz':'Fz = ?')+'</g></g>';
   s+=maat(cx,D.x,440,nl(g.cw)+' m')+maat(D.x,zx,440,nl(g.z)+' m')+puntD(D.x,D.y);}
  else {s+='<rect x="0" y="400" width="800" height="80" fill="url(#gVloer)"/><rect x="200" y="300" width="300" height="70" rx="8" fill="url(#pOranje)" stroke="#823c1b" stroke-width="3"/><rect x="440" y="250" width="70" height="60" rx="6" fill="#dcebf7" stroke="#8a6a0e" stroke-width="3"/>';
   for(const x of [250,330,450])s+=wiel(x,380,22);
@@ -197,7 +205,7 @@ function renderTool(show){const t=toolsData[c.tool];let s=txt(35,40,t.name,'labe
 if(c.tool===0){s+='<path d="M150 480 V390 Q150 352 186 330 L204 300 V276 H256 V300 L274 330 Q310 352 310 390 V480 Z" fill="url(#gGlas)" stroke="#1f5a3a" stroke-width="2.5"/><path d="M214 300 V282" stroke="#ffffff" stroke-width="5" opacity=".35" stroke-linecap="round"/><rect x="200" y="268" width="60" height="10" rx="3" fill="#2f7a4f" stroke="#1f5a3a"/>';
  let kart='';for(let x=202;x<258;x+=8)kart+='L'+(x+4)+' 270 L'+(x+8)+' 262 ';s+='<path d="M198 262 '+kart+'L262 262 V250 Q262 244 256 244 H204 Q198 244 198 250 Z" fill="url(#gGoud)" stroke="#8a6a0e" stroke-width="2"/>';
  s+='<path fill-rule="evenodd" d="M188 270 L184 240 Q186 220 210 218 L292 214 L690 172 Q706 172 708 186 Q708 200 694 202 L300 254 Q292 262 270 262 L212 264 L204 272 Z M214 236 Q214 228 224 228 L262 226 Q272 226 272 236 L272 242 L214 244 Z" fill="url(#pStaal)" stroke="#2b2e33" stroke-width="2.5"/><path d="M520 186 L694 168 Q712 172 708 190 Q704 202 692 202 L526 222 Z" fill="url(#gGrip)" stroke="#6e1422" stroke-width="2"/>';
- s+=pijl(650,196,0,-80,'Hand',662,128)+pijl(200,262,0,70,'Dop',212,326)+txt(186,300,'A','label','end')+txt(650,240,'B','label')+puntD(262,244);}
+ s+=pijl(650,206,0,80,'Hand',662,276)+pijl(200,262,0,70,'Dop',212,326)+txt(186,300,'A','label','end')+txt(630,162,'B','label')+puntD(262,244);}
 if(c.tool===1){const bg='#fbfcfe';s+='<rect x="120" y="292" width="200" height="160" rx="6" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/><path d="M120 330 H320 M120 380 H320 M120 420 H320" stroke="#b9a47e"/><rect x="214" y="262" width="16" height="32" fill="#8f99a8" stroke="#55647e"/>';
  s+='<path d="M262 206 L660 200 L660 250 L262 244 Z" fill="url(#pStaal)" stroke="#2b2e33" stroke-width="2.5"/><circle cx="222" cy="225" r="52" fill="url(#pStaal)" stroke="#2b2e33" stroke-width="2.5"/><circle cx="690" cy="225" r="34" fill="url(#pStaal)" stroke="#2b2e33" stroke-width="2.5"/>';
  s+='<g transform="rotate(-15 222 225)"><rect x="168" y="204" width="54" height="42" fill="'+bg+'"/><path d="M222 204 H172 M222 246 H172" stroke="#2b2e33" stroke-width="2.5"/></g><polygon points="690,207 706,216 706,234 690,243 674,234 674,216" fill="'+bg+'" stroke="#2b2e33" stroke-width="2"/>';
@@ -217,10 +225,11 @@ $('drawing').innerHTML=s;$('construction').innerHTML='';$('sceneCaption').textCo
 function renderPulley(show){
  const k=pulleyKinds[c.kind],geo=model.pulleyGeometry(c.kind,c.pull),p=model.pulley(geo.n,c.load,c.pull),mark=c.highlight||mode==='explain'&&step>=1||show&&mode!=='free';
  let s=txt(30,35,mode==='practice'&&!solved?'Katrolopstelling':k.name,'label')+'<rect x="180" y="49" width="460" height="12" rx="2" fill="url(#pStaal)" stroke="#384456" stroke-width="2"/>';
- geo.wheels.forEach(w=>{
+ // Langs schijf i is het touw van alle touwdelen ervoor gelopen: (i+1) × de stijging. Een losse schijf draait andersom.
+ geo.wheels.forEach((w,i)=>{
   if(!w.moving)s+=line(w.x,55,w.x,w.y,'stroke="#465569" stroke-width="7"')+line(w.x-1,56,w.x-1,w.y,'stroke="#b6bfca" stroke-width="2"');
   else if(c.kind!=='loose'&&c.kind!=='two')s+=line(w.x,w.y,w.x,geo.y+40,'stroke="#465569" stroke-width="5"');
-  s+=katrolSchijf(w.x,w.y,c.pull*180);
+  s+=katrolSchijf(w.x,w.y,(w.moving?-1:1)*(i+1)*geo.height*100/30*180/Math.PI);
  });
  if(geo.wheels.filter(w=>w.moving).length>1||geo.anchor.moving&&c.kind!=='fixed'){
   const xs=geo.wheels.filter(w=>w.moving).map(w=>w.x);if(geo.anchor.moving)xs.push(geo.anchor.x);s+=line(Math.min(...xs),geo.y+40,Math.max(...xs),geo.y+40,'stroke="#55647e" stroke-width="6"');
@@ -233,7 +242,7 @@ function renderPulley(show){
  s+='<rect x="'+(geo.loadX-40)+'" y="'+top+'" width="80" height="50" rx="5" fill="url(#pGiet)" stroke="#16233b" stroke-width="2"/><image href="../img/hefbomen-werkplaats/gewicht.webp" x="'+(geo.loadX-37)+'" y="'+(top+3)+'" width="74" height="44" preserveAspectRatio="none" pointer-events="none"/><rect x="'+(geo.loadX-32)+'" y="'+(top+13)+'" width="64" height="24" rx="4" fill="#f3f5f7"/>'+txt(geo.loadX,top+31,task?.hide==='load'&&!show?'? kg':num(c.load)+' kg','label','middle');
  const hand=geo.free;
  s+='<g id="ropeHandle"'+(mode==='free'?' class="lab-drag" tabindex="0" role="slider" aria-label="Getrokken touwlengte in meter. Pijltjes trekken of vieren." aria-valuemin="0" aria-valuemax="1" aria-valuenow="'+c.pull+'"':'')+'><rect x="'+(hand.x-25)+'" y="'+(hand.y-25)+'" width="50" height="50" rx="12" fill="#fff8e6" stroke="#8a5a00"/><circle cx="'+hand.x+'" cy="'+hand.y+'" r="7" fill="#fff" stroke="#16233b" stroke-width="3"/></g>';
- s+=force(hand.x,hand.y,0,hand.direction*55,show?num(p.force,2)+' N':'Ftrek');
+ const sch=show?krachtSchaal([p.load],80):null;s+=schaalTekst(sch)+force(hand.x,hand.y,0,hand.direction*(sch?p.force*sch.px:55),show?num(p.force,2)+' N':'Ftrek');
  s+=txt(25,410,'Touw: '+(mode==='practice'&&!solved?'zie opgave':num(c.pull,2)+' m'))+txt(270,410,'Stijging: '+(show?num(p.height,2)+' m':'?'));
  if(mode==='free')s+=txt(25,450,'Sleep het gele handvat '+(hand.direction===1?'omlaag':'omhoog')+' om te hijsen.');
  $('drawing').innerHTML=s;$('construction').innerHTML='';renderGeo();
@@ -396,13 +405,14 @@ function renderWorkshop(){
  s+='<g transform="rotate('+tilt+' '+pivot+' 240)">'+plank();
  c.weights.forEach((w,i)=>{const stack=c.weights.slice(0,i).filter(a=>Math.abs(a.x-w.x)<.2).length,y=262+stack*48;s+=line(sx(w.x),248,sx(w.x),y,'stroke="#55647e"')+'<g class="lab-drag" data-weight="'+w.id+'" tabindex="0" role="button" aria-label="Gewicht '+w.id+', '+w.mass+' kg. Pijltjes verplaatsen, Delete verwijdert."><rect x="'+(sx(w.x)-32)+'" y="'+y+'" width="64" height="46" fill="transparent"/>'+gewicht(sx(w.x),y,w.mass,false)+'<text x="'+(sx(w.x)+Math.min(64,34+Math.sqrt(w.mass)*6)/2+8)+'" y="'+(y+30)+'" style="font-weight:700;font-size:16px;paint-order:stroke;stroke:#ffffff;stroke-width:4px">'+w.mass+' kg</text></g>';});
  const groepen=[];c.weights.forEach(w=>{const g=groepen.find(g=>Math.abs(g.x-w.x)<.2);if(g){g.n++;g.F+=w.mass*10;}else groepen.push({x:w.x,n:1,F:w.mass*10});});
- groepen.forEach(g=>{const h=(g.n-1)*48+40,yc=266+h/2;s+=zpijl(sx(g.x),yc,h/2+46,num(g.F)+' N');});
- if(topic===4&&c.mass)s+='<circle cx="400" cy="240" r="6" fill="#16233b"/>'+force(400,240,0,95,'Fz '+num(c.mass*10)+' N');
+ const sch=krachtSchaal([...groepen.map(g=>g.F),topic===4?c.mass*10:0],80);
+ groepen.forEach(g=>{const h=(g.n-1)*48+40,yc=266+h/2,len=g.F*sch.px;s+=recht(sx(g.x),yc)+zpijl(sx(g.x),yc,len,num(g.F)+' N',Math.max(yc+len-4,yc+h/2+20))+'</g>';});
+ if(topic===4&&c.mass)s+='<circle cx="400" cy="240" r="6" fill="#16233b"/>'+recht(400,240)+force(400,240,0,c.mass*10*sch.px,'Fz '+num(c.mass*10)+' N')+'</g>';
  s+='</g><g class="lab-drag" data-pivot tabindex="0" role="button" aria-label="Draaipunt. Pijltjes verplaatsen."><rect x="'+(pivot-40)+'" y="245" width="80" height="95" fill="transparent"/>'+steunbok(pivot)+'<text x="'+pivot+'" y="290" text-anchor="middle" class="label" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px">D</text></g>';
  for(let k=0;k<=30;k++){s+=line(100+k*20,scaleY,100+k*20,scaleY+(k%5?8:15),'stroke="#55647e"');if(k%5===0)s+=txt(100+k*20,scaleY+40,num(k/10),'','middle');}
  [2,5,10,20].forEach((mass,i)=>{const x=145+i*110;s+='<g class="lab-drag" data-mass="'+mass+'" role="button" tabindex="0" aria-label="Plaats '+mass+' kg. Enter plaatst dit gewicht."><rect x="'+x+'" y="56" width="80" height="78" rx="6" fill="#f2f5f9" stroke="#c9d3df"/>'+gewicht(x+40,62,mass,false)+txt(x+40,126,mass+' kg','','middle')+'</g>';});
  s+='<rect x="610" y="65" width="155" height="55" rx="6" fill="#fbe7e5" stroke="#b3261e"/>'+txt(687,98,'Verwijderen','','middle');
- $('drawing').innerHTML=s;renderConstruction();renderGeo();
+ s+=schaalTekst(sch,false);$('drawing').innerHTML=s;renderConstruction();renderGeo();
  const hidden=!c.guides||c.labMode==='predict'&&!c.revealed;
  $('live').textContent=hidden&&!c.guides?'Hulplijnen en momenten zijn uitgeschakeld.':hidden?'Voorspel eerst de draairichting. Klik daarna op Bekijk beweging.':'Linksom '+num(b.ccw,2)+' N·m · Rechtsom '+num(b.cw,2)+' N·m · '+direction(b.net);
  $('sceneCaption').textContent='Sleep gewichten, kies een massa en verplaats D. De schaal geeft meters vanaf links aan.';
@@ -530,6 +540,6 @@ function renderResultaat(){
 setupLabPointers();setupRopePointer();
 pickTopic(0);
 {const m=/^#niveau([1-7])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
-window.Hefbomen={model,select:pickTopic,mode:setMode,start:startRonde,vrijOefenen,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
+window.Hefbomen={model,krachtSchaal,select:pickTopic,mode:setMode,start:startRonde,vrijOefenen,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
 OefenlabAnimatie.restart=()=>{$('resetMotion').click();if(mode==='explain')$('restartExplain').click();};
 })();

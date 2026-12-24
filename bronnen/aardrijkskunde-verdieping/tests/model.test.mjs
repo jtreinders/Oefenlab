@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as model from '../../../site/aardrijkskunde/verdieping/model.js';
 import { defaults, proeven } from '../../../site/aardrijkskunde/verdieping/inhoud.js';
+import { vragen } from '../../../site/aardrijkskunde/verdieping/vragen.js';
 import { klimaatstations } from '../../weerlab/klimaatstations.mjs';
 import { schaal } from '../../weerlab/klimaatdiagram.mjs';
 import { LOCATIES } from '../../weerlab/klimaatlocaties.mjs';
@@ -163,7 +164,14 @@ test('Alle presets en voorbeelden hebben geldige waarden en leveren eindige mode
     else if (result !== null && typeof result === 'object') Object.values(result).forEach(check);
   }
   for (const [key, proef] of Object.entries(proeven)) {
-    assert.equal(proef.questions.length, 6);
+    assert.ok(vragen[key].length >= 10);
+    for (const v of vragen[key]) if (v.beeld) {
+      for (const [name, value] of Object.entries(v.beeld.instellingen)) {
+        const c = proef.controls.find(c => c.key === name);
+        assert.ok(c && (c.options ? Object.hasOwn(c.options, value) : value >= c.min && value <= c.max), `${v.id}.${name}`);
+      }
+      check(run(key, v.beeld.instellingen));
+    }
     for (const settings of [defaults(proef), ...proef.presets.map(([, p]) => p), ...proef.steps.map(step => step.settings)]) {
       for (const [parameter, value] of Object.entries(settings)) {
         const control = proef.controls.find(({ key }) => key === parameter);
@@ -195,4 +203,28 @@ test('rivier: 100 m³/s, verval 12 m/km en breedte 35 m geven 336,34 W/m²', () 
   assert.equal(stil.capacity, 0);
   assert.equal(stil.deposited, 28);
   assert.equal(stil.erosion, 0);
+});
+
+test('Vragen: unieke id, drie opties met eigen feedback, en het beeld past bij het antwoord', () => {
+  const alle = Object.values(vragen).flat();
+  assert.equal(new Set(alle.map(v => v.id)).size, alle.length);
+  for (const v of alle) {
+    assert.ok(v.v && v.hint && v.uitleg, v.id);
+    if (v.soort === 'getal') { assert.ok(Number.isFinite(v.antwoord), v.id); continue; }
+    assert.equal(new Set([v.goed, ...v.fout.map(([o]) => o)]).size, 3, v.id);
+  }
+  const uit = id => { const [key, lijst] = Object.entries(vragen).find(([, l]) => l.some(v => v.id === id)); return run(key, lijst.find(v => v.id === id).beeld.instellingen); };
+  assert.ok(uit('t-kruis').now.deathRate > uit('t-kruis').now.birthRate);
+  assert.ok(uit('t-gat').now.birthRate > uit('t-gat').now.deathRate);
+  assert.ok(uit('m-dik').heen > uit('m-dik').terug);
+  assert.equal(uit('w-hoog').cloud, 0);
+  assert.equal(uit('k-nul').now.temp, 0);
+  assert.equal(uit('r-hoogwater').flood, true);
+  assert.equal(uit('r-buiten').flood, false);
+  assert.ok(uit('r-bank').deposited > 0);
+  assert.equal(uit('u-recht').transport, 0);
+  assert.ok(uit('u-hoofd').west > uit('u-hoofd').east);
+  const ijs = uit('g-richting'); assert.ok(ijs.length < ijs.reeks[0].length && ijs.flow > 0);
+  assert.ok(uit('b-afstroom').runoff > uit('b-afstroom').infiltrated);
+  assert.ok(uit('b-zand').infiltrated > 5 * uit('b-zand').runoff);
 });

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haarvaten, lymfe en stolling – vwo | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/haarvaten/index.html">
+<meta name="description" content="Kijk door de wand van een haarvat, laat een wond stollen en volg de lymfe. Reken met filtratiedruk en ontdek hoe oedeem ontstaat (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Haarvaten, lymfe en stolling</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=haarvaten">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij haarvaten, lymfe en stolling"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw en functie van slagaders, haarvaten en aders; stroomsnelheid en doorsnede; bloedstolling met trombine en fibrine; ontstaan van weefselvloeistof; nettofiltratiedruk; bouw en werking van het lymfestelsel; oedeem; atherosclerose en trombose.</p>
+    <p><b>Let op: ouder en nieuwer model.</b> Het lab volgt het model uit Binas 84G en het examen: vocht gaat er aan het begin uit en komt aan het eind grotendeels terug. Nieuwer onderzoek laat zien dat haarvaten in de meeste weefsels over de hele lengte een beetje vocht verliezen, en dat lymfe een groter aandeel heeft. Zie <a href="https://doi.org/10.1093/cvr/cvq062">Levick en Michel (2010)</a>. In darm, nier en lymfeknopen nemen haarvaten wel steeds vocht op.</p>
+    <p><b>Model.</b> De drukken en de 20, 18 en 2 L per dag komen uit het examenmodel. Blijft er vocht achter, dan stijgt in het lab de druk in het weefsel en neemt de filtratie af. De krommen bij de stollingsstoornissen zijn geschat. Het zijn geen medische waarden.</p>
+    <p><b>Beelden.</b> Schematisch, niet op schaal en versneld. Van de vele stollingsfactoren zijn alleen de belangrijkste stappen getekend.</p>
+    <p><b>Gevoelig onderwerp.</b> In de klas kunnen leerlingen zitten met hemofilie, of met een familielid dat een infarct of kanker heeft. Het lab vraagt niet naar eigen gegevens.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Haarvat, slagader, ader, bloedvat, dekweefsel, endotheel, basale membraan, stroomsnelheid, bloedstolling, bloedplaatje, trombine, protrombine, fibrine, fibrinogeen, cascade, hemofilie, vitamine K, plasmine, weefselvloeistof, filtratiedruk, colloïd-osmotische druk, plasma-eiwit, lymfe, lymfevat, lymfeknoop, borstbuis, oedeem, elefantiasis, atherosclerose, plaque, trombose, infarct, stent.</p>
+<p>Biologie · Hart en bloedsomloop · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bouw en functie van slagaders, haarvaten en aders vergelijken.</li><li>Je kunt de stappen van de bloedstolling beschrijven.</li><li>Je kunt uitleggen wat er misgaat bij stollingsstoornissen en stollingsremmers.</li><li>Je kunt uitleggen hoe weefselvloeistof ontstaat en rekenen met de nettofiltratiedruk.</li><li>Je kunt bouw en functie van het lymfestelsel beschrijven.</li><li>Je kunt oedeem, atherosclerose en trombose verklaren.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/bloedsomloop/bloedsomlooplab.html">Hart en bloedsomloop</a></li><li><a href="../../biologie/hart-en-bloeddruk/index.html">Hart en bloeddruk</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

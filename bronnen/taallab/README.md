@@ -30,6 +30,9 @@ er vanzelf bij.
   per onderwerp (`<vak>/overzicht/`), niet meer los op de startpagina (besluit JT 17-12-2026). Draai na een nieuwe of
   gewijzigde tegel `python3 bronnen/tussenpaginas/bouw.py`.
 
+- **Bovenbouw:** labs in `BOVENBOUW` in `bouw.py` krijgen een eigen docenttekst en staan niet in Grammatica: alles, omdat dat lab
+  voor de onderbouw is. Ze staan wel op de tussenpagina en in de lijst *Ander onderdeel oefenen*.
+
 ## Notatie van een zin
 
 - Aanklikken: `She [is] my sister.||regel` (meer woorden tussen haken mag).

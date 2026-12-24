@@ -6,6 +6,7 @@ Per lab staat in labs/<id>/:
   docent.html de inhoud van het blok "Voor de docent"
   lab.js      het object LAB en de vragen (gebruikt motor.js)
   lab.css     (mag ontbreken) extra opmaak voor dit lab
+  hulp.js     (mag ontbreken) `const HULP={…}`: hulpteksten bij de uitlegstappen (zet HULP in LAB en geef elke stap een id)
   "delen" in meta.json: gedeelde stukken uit delen/<naam>.js en .css (bijv. driehoek)
 
 Gebruik:
@@ -33,6 +34,8 @@ def bouw(lab_id: str) -> str:
     css = '\n'.join([(BRON / 'delen' / f'{d}.css').read_text(encoding='utf-8').strip() for d in delen if (BRON / 'delen' / f'{d}.css').exists()]
                      + ([(map_ / 'lab.css').read_text(encoding='utf-8').strip()] if (map_ / 'lab.css').exists() else []))
     js_delen = ''.join((BRON / 'delen' / f'{d}.js').read_text(encoding='utf-8') for d in delen)
+    # hulp.js (mag ontbreken): hulpteksten bij de uitlegstappen; de knoppen komen uit site/gedeeld/uitleghulp.js
+    hulp = (map_ / 'hulp.js').read_text(encoding='utf-8') if (map_ / 'hulp.js').exists() else ''
     vervang = {
         '{{ID}}': lab_id,
         '{{PAGINATITEL}}': html.escape(meta.get('paginatitel', meta['titel'])),
@@ -43,7 +46,8 @@ def bouw(lab_id: str) -> str:
         '{{CSS}}': css,
         '{{DOCENT}}': (map_ / 'docent.html').read_text(encoding='utf-8').rstrip(),
         '{{MOTOR}}': (BRON / 'motor.js').read_text(encoding='utf-8').rstrip(),
-        '{{LAB}}': (js_delen + (map_ / 'lab.js').read_text(encoding='utf-8')).rstrip(),
+        '{{HULPSCRIPT}}': '\n<script src="../gedeeld/uitleghulp.js"></script>' if hulp else '',
+        '{{LAB}}': (js_delen + hulp + (map_ / 'lab.js').read_text(encoding='utf-8')).rstrip(),
     }
     uit = (BRON / 'sjabloon.html').read_text(encoding='utf-8')
     for k, v in vervang.items():
