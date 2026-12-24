@@ -1,9 +1,9 @@
-import { STORE, storage, wind } from './model.js';
+import { H2_LHV, STORE, storage, wind } from './model.js';
 import { fmt } from './lessen.js';
 import { PEM } from '../../scheikunde/elektrochemielab/energiebronnen.js';
 
 const C = { ink: '#18334e', sun: '#a66300', dc: '#005a9e', water: '#00788a', hot: '#ad4825',
-  hydrogen: '#6844a1', gray: '#66778a', green: '#277344', loss: '#a1344b' };
+  hydrogen: '#6844a1', gray: '#66778a', green: '#277344', proton: '#b3266b', loss: '#a1344b' };
 
 const defs = `<defs>
   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#e0eef4"/></linearGradient>
@@ -170,12 +170,12 @@ function electroImage(p, r) {
     ${flow('M56 232H218V173', C.water, speed, false, 8)}
     ${flow('M218 175V144H94', C.green, speed * p.faradaic / 100, false, 7)}
     ${flow('M386 195H422V144H555', C.hydrogen, speed * p.faradaic / 100, false, 8)}
-    ${[156, 188, 220].map(y => flow(`M273 ${y}h94`, C.hydrogen, speed, false, 4)).join('')}
+    ${[156, 188, 220].map(y => flow(`M273 ${y}h94`, C.proton, speed, false, 4)).join('')}
     ${flow('M253 126V54H387V126', C.dc, speed)}
     ${machine(258, 24, 124, 56, 'Voeding')}
     ${label(55, 258, 'Water')}${label(53, 134, 'O₂', 'start', C.green)}${label(552, 134, 'H₂', 'start', C.hydrogen)}
     ${label(238, 99, '+')}${label(398, 99, '−')}
-    ${label(320, 182, 'H⁺', 'middle', C.hydrogen)}${note(437, 57, 'e⁻ buitenom')}
+    ${label(320, 182, 'H⁺', 'middle', C.proton)}${note(437, 57, 'e⁻ buitenom')}
     ${[253, 320, 387].map(x => line(`M${x} 251v40`, C.ink, 1.5)).join('')}
     ${note(233, 313, 'Anode (+)', 'end')}${note(320, 313, 'PEM', 'middle')}${note(406, 313, 'Kathode (−)')}
   `);
@@ -234,8 +234,9 @@ function storageImage(p, r) {
       ${machine(49, 132, 130, 77, 'Elektrolyser', 'Stroom → H₂')}
       ${machine(193, 139, 120, 63, 'Compressor')}
       ${rect(350, 103, 91, 154, 'url(#metal)', 42)}
-      ${rect(360, 113, 71, 134, '#e5d7fa', 33)}
-      ${label(395, 186, 'H₂', 'middle', C.hydrogen)}
+      ${rect(360, 113, 71, 134, '#f8f5fd', 33)}
+      ${Array.from({ length: Math.round(Math.min(1, (charging ? r.charged : r.stored) / 313) * 34) }, (_, i) => { const x = 372 + (i * 0.618034 % 1) * 47, y = 126 + (i * 0.754878 % 1) * 108; return `<g fill="#b79be3" stroke="${C.hydrogen}"><circle cx="${x - 3.4}" cy="${y}" r="3.8"/><circle cx="${x + 3.4}" cy="${y}" r="3.8"/></g>`; }).join('')}
+      ${label(395, 98, 'H₂', 'middle', C.hydrogen)}${p._verberg ? '' : note(395, 276, `${fmt(charging ? r.charged / H2_LHV : r.stored / H2_LHV, 1)} kg`, 'middle')}
       ${machine(461, 132, 130, 77, 'Brandstofcel', 'H₂ → stroom')}
       ${note(33, 241, 'Elektriciteit in')}${note(610, 241, 'Elektriciteit uit', 'end')}
       ${flow('M253 202v76', C.hot, duringCharge)}${flow('M525 210v68', C.hot, duringRelease)}
