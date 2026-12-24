@@ -49,8 +49,8 @@ const badVan = k => (k === 'eigen' ? st.eigenBad : BADEN[k]);
 
 // ---------- het beeld rechts ----------
 const legendaTekst = {
-  cel: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><svg class="pijlicoon" viewBox="0 0 20 16" aria-hidden="true"><path d="M5 2v10M15 14V4" stroke="#1e526e" stroke-width="2.4"/><path d="M1 10l4 5 4-5zM11 6l4-5 4 5z" fill="#1e526e"/></svg>water: de dikke pijl is de netto richting</span>',
-  membraan: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><i class="pk water" aria-hidden="true"></i>watermolecuul</span>'
+  cel: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><svg class="pijlicoon" viewBox="0 0 20 16" aria-hidden="true"><path d="M5 2v10M15 14V4" stroke="#1e526e" stroke-width="2.4"/><path d="M1 10l4 5 4-5zM11 6l4-5 4 5z" fill="#1e526e"/></svg>water in beide richtingen; de dikkere pijl geeft de netto richting aan</span>',
+  membraan: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><i class="pk water" aria-hidden="true"></i>watermolecuul</span><span>Dunne pijlen: beweging, geen aantallen. Aparte dikke pijl: netto richting.</span>'
 };
 const fotos = {
   plasmolyse: { src: 'plasmolyse.webp', alt: 'Microscoopfoto van opperhuidcellen van Tradescantia. De roze celinhoud is gekrompen en is op meerdere plekken losgekomen van de celwand.', bron: 'Echte Tradescantia-cellen na plasmolyse. Foto: Mnolf, CC BY-SA 3.0.' },
@@ -98,7 +98,7 @@ function tekenSpec(spec, { metingen, verbergMetingen = false } = {}) {
     return toon({ beeld: `<img src="${f.src}" alt="${f.alt}">`, tekst: `<p>${f.bron}</p>` });
   }
   if (spec.soort === 'membraan') {
-    return toon({ beeld: membraan(spec.plant, spec.volume, spec.bad), tekst: '<p>Het membraan van heel dichtbij. Water gaat door het kanaal, de opgeloste stof niet.</p>', legenda: legendaTekst.membraan });
+    return toon({ beeld: membraan(spec.plant, spec.volume, spec.bad), tekst: '<p>Het membraan van heel dichtbij. Watermoleculen bewegen beide kanten op. De dikke pijl toont netto transport; geen dikke pijl betekent evenwicht, niet stilstand.</p>', legenda: legendaTekst.membraan });
   }
   if (spec.soort === 'dichtbij') {
     const p = spec.paneel;
