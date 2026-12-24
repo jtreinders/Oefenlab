@@ -2779,7 +2779,7 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling).",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling). Cofactor, co-enzym, metaalion, penicilline, antibioticum, celwand.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
