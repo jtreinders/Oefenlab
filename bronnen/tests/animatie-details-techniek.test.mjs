@@ -32,3 +32,12 @@ test('turbinedetail: de rotorschoepen bewegen met de as mee', async () => {
   const html=turbineDetail(); assert.equal((html.match(/data-turbine-blade/g)||[]).length,48);
   assert.ok(!/NaN/.test(html));
 });
+
+test('zuigerpomp: bij de zuigslag is alleen de zuigklep open, bij de persslag alleen de persklep', async () => {
+  const {modules}=await import('../../site/techniek/pompenlab/modules.js');
+  for (const id of ['zuigerpomp','membraanpomp']) {
+    const m=modules.find(x=>x.id===id), p=Object.fromEntries(m.inputs.map(i=>[i.id,i.value]));
+    const stand=t=>[...m.draw(p,m.model(p,t),t,{overlay:'Geen',flow:true}).matchAll(/data-klep="(\w+)"/g)].map(x=>x[1]).join();
+    assert.equal(stand(.25),'open,dicht'); assert.equal(stand(.75),'dicht,open');
+  }
+});
