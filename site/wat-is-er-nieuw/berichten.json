@@ -1,5 +1,85 @@
 [
   {
+    "id": "fotosynthese-zuurstofbalans",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Fotosynthese: zuurstof maken én gebruiken",
+    "omschrijving": "Vergelijk zuurstofproductie en verbruik bij licht, donker en een gelijke balans. De animatie toont de nettorichting en de uitleg licht de berekening toe.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    "id": "waterlab-verdampen-en-koken",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Water: verdampen, koken, rijp en ijzel",
+    "omschrijving": "Vergelijk de beweging van even grote watermoleculen bij 20 en 100 °C. Kijk ook naar echte foto’s van rijp en ijzel.",
+    "onderdeel": "Water",
+    "url": "natuurkunde/waterlab/index.html"
+  },
+  {
+    "id": "bewegingsdiagrammen-helling-en-stilstand",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bewegingsdiagrammen: helling en stilstand herkennen",
+    "omschrijving": "Bereken de gemiddelde snelheid tussen twee meetpunten en vergelijk een horizontale plaats-tijdgrafiek met een horizontale snelheid-tijdgrafiek.",
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": "natuurkunde/bewegingslab/"
+  },
+  {
+    "id": "drijven-zweven-zinken-krachten",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Drijven, zweven en zinken: vergelijk krachten",
+    "omschrijving": "Vergelijk één blok in drie voorbeeldvloeistoffen. Je ziet het verschil tussen drijven, zweven en zinken aan de onderdompeling en krachtpijlen.",
+    "onderdeel": "Drijven en zinken",
+    "url": "natuurkunde/drijvenlab/index.html"
+  },
+  {
+    "id": "cellen-ui-waterpest",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
+    "omschrijving": "Vergelijk cellen van een ui met waterpest. Bekijk ook de vergroting van chromosomen, schimmelsporen en een model van dekweefsel.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
+    "id": "duits-keuzevoorzetsels-plaats-richting",
+    "publicatiedatum": "2026-12-24",
+    "vak": "duits",
+    "type": "verbeterd",
+    "titel": "Duits: plaats of richting bij keuzevoorzetsels",
+    "omschrijving": "Je leert waarom beweging binnen een plek de datief kan krijgen, terwijl een bestemming de accusatief vraagt. Voorbeelden en oefenvragen tonen het verschil.",
+    "onderdeel": "Keuzevoorzetsels: wo of wohin?",
+    "url": "duits/grammatica/keuzevoorzetsels.html"
+  },
+  {
+    "id": "basketbal-loopregel",
+    "publicatiedatum": "2026-12-24",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Basketbal: twee stappen en het standbeen",
+    "omschrijving": "Leer wanneer je twee stappen mag zetten, wanneer je moet dribbelen en hoe het standbeen werkt. De oefenvragen sluiten aan bij de uitleg.",
+    "onderdeel": "Basketbal",
+    "url": "lo/basketbal/index.html"
+  },
+  {
+    "id": "titreren-equivalentiepunt-eindpunt",
+    "publicatiedatum": "2026-12-24",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Titreren: verschil tussen equivalentiepunt en eindpunt",
+    "omschrijving": "Bij zoutzuur/natronloog is de pH op het equivalentiepunt ongeveer 7, bij andere combinaties niet. De grafiek toont het berekende punt, de indicatoromslag en het waargenomen eindpunt apart.",
+    "onderdeel": "Titreren",
+    "url": "scheikunde/titreerlab.html"
+  },
+  {
     "id": "uitleg-hulpknoppen-proef",
     "publicatiedatum": "2026-12-24",
     "vak": "natuurkunde",
@@ -8,6 +88,16 @@
     "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
     "onderdeel": "Uitleg in zes labs",
     "url": null
+  },
+  {
+    "id": "warmtepomp-doorsneden",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp en koelkast: kijk in de onderdelen",
+    "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
   },
   {
     "id": "techniek-turbines-perslucht-20261224",
@@ -270,6 +360,16 @@
     "url": "aardrijkskunde/waterbalans/index.html"
   },
   {
+    "id": "taal-herkennen-feitelijke-bewering",
+    "publicatiedatum": "2026-12-23",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Feitelijke bewering is niet altijd een feit",
+    "omschrijving": "In Taal herkennen kies je nu tussen feitelijke bewering en mening. Een feitelijke bewering kun je controleren en kan waar of onwaar zijn; alleen als ze klopt, is het een feit.",
+    "onderdeel": "Taal herkennen",
+    "url": "nederlands/taal-herkennen/index.html"
+  },
+  {
     "id": "toetslab-aardrijkskunde-klas2",
     "publicatiedatum": "2026-12-23",
     "vak": "toetslab",
@@ -338,6 +438,116 @@
     "omschrijving": "Oefen nu ook met 131 examens voor vmbo-BB: NaSk1, wiskunde, biologie, Nederlands en Engels. Voor havo, vwo en KB kwamen er zeven vakken bij. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB; een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Tabellen en kruisjes vul je nu echt in.",
     "onderdeel": "Examentrainer",
     "url": "examentrainer/index.html"
+  },
+  {
+    "id": "verbranding-droge-lucht-en-co",
+    "publicatiedatum": "2026-12-22",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
+    "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
+    "onderdeel": "Verbranden en blussen",
+    "url": "scheikunde/verbranding/"
+  },
+  {
+    "id": "reactiesnelheid-oppervlak-temperatuur",
+    "publicatiedatum": "2026-12-22",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Reactiesnelheid: oppervlak en temperatuur duidelijker",
+    "omschrijving": "Leer waarom fijner poeder sneller reageert bij dezelfde hoeveelheid stof en waarom hogere temperatuur de kans op reactie per botsing vergroot. De animatie is een schematische weergave.",
+    "onderdeel": "Reactiesnelheid",
+    "url": "scheikunde/reactiesnelheid/"
+  },
+  {
+    "id": "spoorweg-pneumatische-remroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de lucht bij remmen en lossen",
+    "omschrijving": "De verdeelkleppen hebben zichtbare aanvoer- en uitlaatpoorten. Je ziet per rijtuig hoe het hulpreservoir de remcilinder voedt of lucht naar buiten ontsnapt en hoe de remreactie door de trein loopt.",
+    "onderdeel": "Trein en spoor",
+    "url": "techniek/spoorwegtechnieklab/"
+  },
+  {
+    "id": "ballast-verbonden-routes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Zie water de ballasttanks in en uit stromen",
+    "omschrijving": "De twee ballasttanks hebben nu elk hun eigen schematische pomp- en kleproute naar zee. Pijlen tonen vullen, legen of stilstand; ook de richting van de trim en de waterspiegel bij scheefstand zijn gecorrigeerd.",
+    "onderdeel": "Schepen: drijven en varen",
+    "url": "techniek/scheepvaarttechnieklab/"
+  },
+  {
+    "id": "warmtepomp-vierwegklep",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk binnen in een omkeerbare warmtepomp en de compressor",
+    "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vierwegklep. Bekijk in de compressor hoe de zuiger en kleppen damp aanzuigen, samendrukken en uitpersen: de damp blijft gas en krijgt een hogere druk en temperatuur.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "stoomcentrale-koelkring",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk binnen in de onderdelen van een stoomcentrale",
+    "omschrijving": "Volg de gescheiden stoom- en koelwaterkringlopen. Vergroot de oververhitter, turbine, generator, transformator, koeltoren en koelpomp en bekijk wat er binnenin gebeurt.",
+    "onderdeel": "Stoom en warmte",
+    "url": "techniek/stoomlab/"
+  },
+  {
+    "id": "turbines-verbonden-stromen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg water, stoom en lucht door turbines",
+    "omschrijving": "De doorsneden van de waterturbines, stoomturbine en gasturbine laten de in- en uitlaat en de stroming langs de as duidelijker zien. Bekijk ook de draaiende lopers van boven.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "pneumatiek-luchtroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk in pneumatische cilinders en ventielen",
+    "omschrijving": "Volg de aan- en afvoer van lucht bij beide bewegingsrichtingen, zie de retourveer en bekijk welke poorten de schuif in elke stand opent of sluit.",
+    "onderdeel": "Perslucht en pneumatiek",
+    "url": "techniek/pneumatieklab/"
+  },
+  {
+    "id": "pompen-tandwielroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de vloeistof in een tandwielpomp",
+    "omschrijving": "De twee buitenroutes door de tandwielpomp zijn duidelijker getekend. Volg hoe de vloeistof langs beide tandwielen wordt meegenomen, niet door het metaal of het midden.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "hydrauliek-verbonden-leidingen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de olie door het stuurventiel",
+    "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. Volg de olie naar de cilinder of terug naar één tank en kijk in de doorsneden hoe de schuif, veer en overdrukklep bewegen.",
+    "onderdeel": "Hydrauliek",
+    "url": "techniek/hydraulieklab/"
+  },
+  {
+    "id": "procesindustrie-destillatie-aansluitingen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Procestechniek: volg stromen en bekijk echte praktijkvoorbeelden",
+    "omschrijving": "Volg de gescheiden stromen bij destillatie, raffinage, indampen en drogen, met zeven aardoliefracties en duidelijk zichtbare aan- en afvoeren. Bekijk bij alle dertien onderdelen een praktijkfoto of schema met uitleg.",
+    "onderdeel": "Procestechniek",
+    "url": "techniek/procesindustrielab/"
   },
   {
     "id": "simmier-bij-biologie",

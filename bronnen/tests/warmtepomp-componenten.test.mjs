@@ -51,3 +51,31 @@ test('deeltjesmodel bij het expansieventiel: vóór alleen vloeistof, erna drupp
  }
  assert.ok(stap('voor')>1.5*stap('na'),'koude deeltjes bewegen langzamer');
 });
+test('watermantel heeft open toevoer onder en afvoer boven, zonder koudemiddelleiding te kruisen',()=>{
+ const o={tc:45,tv:-5,pc:'14,6',pv:'4,1',medium:'verwarmingswater',water:true};
+ const svg=componentImage('condensor',0,o);
+ const toevoer=svg.match(/data-water-in="true" d="([^"]+)"/)?.[1];
+ const afvoer=svg.match(/data-water-out="true" d="([^"]+)"/)?.[1];
+ assert.equal(toevoer,'M9 233 H80 V207 H118');
+ assert.equal(afvoer,'M342 58 V45 H450');
+ assert.match(svg,/M118 208 V57/);
+ assert.match(svg,/M342 208 V57/);
+ // De binnenvulling kruist de buiten- én binnenwand en eindigt in de watermantel.
+ assert.match(svg,/M9 233 H80 V215 M342 55 V45 H450/);
+ const waterRoutes=[[[9,233],[80,233],[80,207],[118,207]],[[342,58],[342,45],[450,45]]];
+ const koudemiddel=componentRoute('condensor');
+ const afstand=(p,a,b)=>{
+   const [x,y]=p,[ax,ay]=a,[bx,by]=b,dx=bx-ax,dy=by-ay;
+   const f=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));
+   return Math.hypot(x-ax-f*dx,y-ay-f*dy);
+ };
+ for(const route of waterRoutes)for(let i=1;i<route.length;i++){
+   const a=route[i-1],b=route[i];
+   for(let j=0;j<=100;j++){
+     const p=[a[0]+(b[0]-a[0])*j/100,a[1]+(b[1]-a[1])*j/100];
+     assert.ok(koudemiddel.slice(1).every((e,k)=>afstand(p,koudemiddel[k],e)>15));
+   }
+ }
+ assert.doesNotMatch(componentImage('condensor',0,{...o,water:false,medium:'lucht'}),/data-water-/);
+ assert.doesNotMatch(componentImage('verdamper',0,{...o,water:false,medium:'lucht'}),/data-water-/);
+});
