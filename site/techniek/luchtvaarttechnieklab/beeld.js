@@ -1,7 +1,7 @@
 import {profiles} from './model.js';
 import {gasView} from '../turbinelab/beeld.js';
 import {bolt,shaft} from '../machines/beeld.js';
-import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk,rotorZij} from './tekenen.js';
 
 const rad = Math.PI/180;
 const bezier=(a,b,c,d,n=14)=>Array.from({length:n+1},(_,i)=>{const u=i/n,w=1-u;return [0,1].map(k=>w**3*a[k]+3*w*w*u*b[k]+3*w*u*u*c[k]+u**3*d[k]);});
@@ -180,6 +180,26 @@ function jet(p,r,t) {
   const svg=gasView(p,r,t,{overlay:'Doorsnede',flow:true,labels:true},p.type==='Turboprop'?'prop':'jet');
   return frame()+svg+label(38,334,'Lucht → compressie → warmte → expansie');
 }
+// Vier cilinders boven de as: de zuigers duwen via de drijfstangen de krukas rond.
+function zuigers(graden) {
+  return repeat(4,i=>{
+    const x=362+i*50, a=(graden+[0,180,180,0][i])*rad, px=x+9*Math.sin(a), py=196-9*Math.cos(a), top=py-Math.sqrt(34**2-(px-x)**2);
+    return `<path d="M${x-16} 142h32v38h-32Z" fill="#dce8ee" stroke="#385064" stroke-width="2"/><path d="M${x-13} 144h26v${Math.max(1,top-150).toFixed(1)}h-26Z" fill="#e6a878" opacity=".8"/>
+      <path d="M${x} ${(top+2).toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#344c60" stroke-width="5"/><path d="M${x-13} ${(top-6).toFixed(1)}h26v11h-26Z" fill="url(#staal)" stroke="#355367" stroke-width="1.5"/>
+      <path d="M${x} 196L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#6b7f8e" stroke-width="7" stroke-linecap="round"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#22354a"/>`;
+  })+'<path d="M340 196H560" stroke="#22354a" stroke-width="7"/><path d="M340 196H560" stroke="#b9c9d4" stroke-width="3.5"/><path d="M322 176v26h20v-26Z" fill="url(#gietwerk)" stroke="#385064"/>';
+}
+// Kleine gasturbine: lucht wordt samengeperst, verhit en drijft de turbine aan. Een reductiekast laat de propeller langzamer draaien.
+function kleineTurbine(graden,t,aan) {
+  const schijf=(x,h,n,kl)=>`<path d="M${x-5} ${182-h}h10v${2*h}h-10Z" fill="${kl}" stroke="#2b485d"/>`+repeat(n,i=>{const a=(graden+i*360/n)*rad;return Math.cos(a)>.08?`<path d="M${x-4} ${(182+h*Math.sin(a)).toFixed(1)}l8 ${(3*Math.cos(a)).toFixed(1)}" stroke="#22354a" stroke-width="1.4"/>`:'';});
+  return `<path d="M318 158h34v48h-34Z" fill="url(#gietwerk)" stroke="#385064" stroke-width="2"/>${label(336,246,'Reductie','middle')}
+    <path d="M362 142Q440 158 452 160H492Q520 156 560 144V220Q520 208 492 204H452Q440 206 362 222Z" fill="#e6f1f5" stroke="#385064" stroke-width="2"/>
+    <path d="M352 182H556" stroke="#22354a" stroke-width="9"/><path d="M352 182H556" stroke="#b9c9d4" stroke-width="5"/>
+    ${[[376,34],[394,30],[412,26],[430,22]].map(([x,h])=>schijf(x,h,12,'#a9c4d4')).join('')}
+    ${aan?[164,200].map((y,k)=>repeat(3,i=>`<path d="M${452+i*13} ${y}q${6+3*Math.sin(t*9+i+k)} -5 12 0q-6 5 -12 0Z" fill="#f0832d"/>`)).join(''):''}
+    ${[[506,24],[524,29],[542,33]].map(([x,h])=>schijf(x,h,12,'#c99b72')).join('')}
+    ${aan?stream('M364 152Q440 170 470 164H500L558 154',t*2.5,'#2a6f94',1.4)+stream('M364 212Q440 194 470 200H500L558 210',t*2.5,'#2a6f94',1.4):''}`;
+}
 function propeller(p,r,t) {
   const schaal=krachtenschaal([r.thrust],108);
   const spin=p.rpm*t*.28;
@@ -192,10 +212,8 @@ function propeller(p,r,t) {
     <path d="M322 135H558Q588 143 588 180V213H321Z" fill="url(#snede)" stroke="#566f80" stroke-width="1.5"/>
     <path d="M485 108l73 8 38 25h-115Z" fill="#355b75"/><path d="M529 115L519 140M552 118l-8 22" stroke="#b3c9d8" stroke-width="2"/>
     ${shaft(268,182,290,16)}
-    ${repeat(5,i=>`<path d="M${358+i*34} 150l22 4v48l-22 4Z" fill="${p.type==='Turboprop'?'url(#gietwerk)':'url(#copper)'}" stroke="#445a70"/>
-    <path d="M${363+i*34} 156v44m6-42v40m5-39v37" stroke="#d4e4e9" opacity=".55"/>`)}
-    <path d="M266 169l-32 13 32 13h31v-26Z" fill="url(#staal)" stroke="#30495d"/>
-    ${rotorDisk(288,181,70+p.diameter*11,spin,p.blade,3,.94)}
+    ${p.type==='Turboprop'?kleineTurbine(spin*4,t,r.thrust>0):zuigers(spin*2)}
+    ${rotorZij(284,182,70+p.diameter*11,spin,p.blade,{count:3,koorde:.17,kant:-1,naaf:.13})}
     ${r.thrust>0?schaal.pijl(196,286,Math.PI,r.thrust,'#146786')+schaal.lijntje(572,50):''}
     ${label(31,35,'Luchtstroming')}${label(471,272,p.type,'middle')}${label(88,311,'Stuwkracht')}`;
 }

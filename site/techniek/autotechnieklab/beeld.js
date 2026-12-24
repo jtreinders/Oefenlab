@@ -239,7 +239,8 @@ function steering(s) {
   const x = 290 + shift;
   const press = s.help > 0 && s.type === 'hydraulisch';
   const power = s.help > 0 && s.type === 'elektrisch';
-  const fluid = press ? blue : steel;
+  // De klep zet druk op één kant van de zuiger; de andere kant loopt terug naar het voorraadvat.
+  const hoog = press ? '#c65d21' : steel, laag = press ? blue : steel, [links, rechts] = s.position >= 0 ? [hoog, laag] : [laag, hoog];
   const schaal = krachtenschaal(s.help, 70);
   const wiel = kant => {
     const w = wielhoek(shift, kant), cx = 280.5 + kant * 218.5, graden = w.hoek * 180 / Math.PI;
@@ -256,11 +257,12 @@ function steering(s) {
     wiel(-1) + wiel(1) +
     rotate(draai, 202, 190, circle(202, 190, 14, material('cast')) + Array.from({ length: 11 }, (_, i) => rotate(i * 360 / 11, 202, 190, box(200, 172, 4, 6, material('silver'), 1))).join('') + line(193, 186, 211, 194, ink, 4)) +
     (s.type === 'hydraulisch' ?
-      box(224, 183, 142, 41, material('cast')) + box(s.position >= 0 ? 225 : x, 184, s.position >= 0 ? x - 225 : 365 - x, 39, fluid) +
+      box(224, 183, 142, 41, material('cast')) + box(225, 184, x - 225, 39, links) + box(x, 184, 365 - x, 39, rechts) +
       box(x - 4, 183, 8, 41, steel) + line(x, 201, 394 + shift, 201, ink, 6) + line(394 + shift, 203, 394 + shift, 166, ink, 6) +
-      poly('M249 225 V255 H397 V238 M343 225 V246 H384 V238', 'none', fluid, 4) +
+      poly('M249 225 V255 H397 V238', 'none', links, 4) + poly('M343 225 V246 H384 V238', 'none', rechts, 4) +
       box(378, 212, 72, 26, cream) + label(414, 231, 'Klep', ink, 'middle') +
-      poly('M450 226 H470 V240', 'none', fluid, 3) +
+      poly('M450 230 H470 V240', 'none', hoog, 4) + poly('M450 218 H520 V234', 'none', laag, 4) + poly('M481 251 H498', 'none', laag, 4) +
+      box(498, 232, 44, 34, '#fff') + `<rect x="500" y="246" width="40" height="18" fill="${blue}" opacity=".55"/>` + label(520, 262, 'vat', ink, 'middle', 14) +
       circle(470, 251, 11, slate) + poly('M464 256 L470 245 L476 256 Z', blue) +
       label(511, 276, 'Pomp', blue, 'end', 16) + label(250, 278, 'Hydraulische cilinder', ink, 'middle') :
       s.type === 'elektrisch' ? box(257, 194, 106, 43, power ? cream : slate) +
@@ -272,6 +274,19 @@ function steering(s) {
     (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * schaal.lengte(s.help), 0, orange) + schaal.lijntje(430, 24) : '') +
     callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157) +
     punt('Rondsel', 202, 190) + punt('Spoorstang', 114 + shift, 164) + punt('Wiel', 62, 230);
+}
+
+/** Vergrote doorsnede van de schokdemper: de zuiger duwt olie door kleine openingen. Sneller bewegen kost meer kracht. */
+function demperDoorsnede(s) {
+  const rel = clamp((s.wheel - s.body) * 620, -26, 26), v = (s.wheelV ?? 0) - (s.bodyV ?? 0), y = 82 + rel * -1;
+  // Beweegt het wiel naar de carrosserie toe, dan gaat de zuiger in de cilinder omlaag en stroomt de olie omhoog.
+  const omhoog = v > 0, snel = clamp(Math.abs(v) * 26, 0, 22);
+  const olie = [446, 466].map(x => [0, 1, 2].map(i => circle(x + 4, y + 16 - ((rel * -1.6 + i * 15 + 90) % 45), 2.3, '#8a5a12', '#8a5a12', .5)).join('')).join('');
+  return box(402, 12, 150, 132, '#fbfaf5', 6) + label(477, 28, 'Schokdemper van binnen', ink, 'middle', 12.5) +
+    box(434, 40, 46, 98, '#e8b84f', 4) + line(457, 34, 457, y, material('metal'), 8) +
+    box(435, y - 6, 44, 12, material('cast'), 1) + box(446, y - 7, 7, 14, '#e8b84f', 0) + box(462, y - 7, 7, 14, '#e8b84f', 0) + olie +
+    (snel > 2 ? [449.5, 465.5].map(x => arrow(x, y, 0, (omhoog ? -1 : 1) * (10 + snel), red)).join('') : '') +
+    label(488, 72, 'zuiger met', ink, 'start', 12) + label(488, 86, 'openingen', ink, 'start', 12) + label(488, 122, 'olie', ink, 'start', 12);
 }
 
 function suspension(s) {
@@ -296,7 +311,7 @@ function suspension(s) {
     callout(381, 159, 'Schokdemper', 322, shaftEnd) +
     callout(394, 230, 'Wegprofiel', 321, 240) +
     punt('Carrosserie', 190, bodyY) + punt('Wiel met band', 256, wheelY + 30) +
-    label(49, 281, 'Uitwijking schematisch uitvergroot', ink, 'start', 15);
+    label(49, 281, 'Uitwijking schematisch uitvergroot', ink, 'start', 15) + demperDoorsnede(s);
 }
 
 function axle(s) {

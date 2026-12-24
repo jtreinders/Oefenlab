@@ -160,11 +160,27 @@ function workshop(d, p, time, tag, schematic) {
     circle(268, 254, 7, steel);
   }
   path('M447 163L470 179L447 195ZM493 163L470 179L493 195Z', ink, 2.5, '#eab278');
-  line([[470, 179], [470, 152]], ink, 4);
-  path('M452 152Q470 128 488 152Z', ink, 2, '#dae9ef');
+  // De klepplaat gaat omhoog als de klep opent.
+  const op = clamp((p.opening ?? p.valve ?? 0) / 100, 0, 1);
+  if (!schematic) {
+    box(462, 170, 16, 18, op > 0.02 ? '#4b9db6' : steel);
+    box(465, 170 - 16 * op, 10, 18, steel);
+  }
+  line([[470, 172 - 16 * op], [470, 152 - 10 * op]], ink, 4);
+  path(`M452 ${152 - 10 * op}Q470 ${128 - 10 * op} 488 ${152 - 10 * op}Z`, ink, 2, '#dae9ef');
+  if (!schematic) text(`${Math.round(op * 100)}% open`, 486, 215, 'left', 14);
   if (p.flow > 0) {
-    for (const [x, y, dir] of [[216, 254, 0], [304, 179, 0], [527, 179, 0], [515, 102, Math.PI], [208, 102, Math.PI]]) {
-      arrow(x + (schematic ? 0 : Math.sin(time * 3) * 5), y, dir, schematic ? ink : '#074b64');
+    if (schematic) for (const [x, y, dir] of [[216, 254, 0], [304, 179, 0], [527, 179, 0], [515, 102, Math.PI], [208, 102, Math.PI]]) arrow(x, y, dir, ink);
+    else {
+      // De pijltjes lopen door de leiding; hun snelheid volgt het debiet.
+      const stuk = pipe.slice(1).map(([x, y], i) => Math.hypot(x - pipe[i][0], y - pipe[i][1])), som = stuk.reduce((a, b) => a + b);
+      for (let i = 0; i < 12; i++) {
+        let rest = wrap(time * 26 * p.flow + i * som / 12, som), k = 0;
+        while (k < stuk.length - 1 && rest > stuk[k]) rest -= stuk[k++];
+        const [a, b] = [pipe[k], pipe[k + 1]], f = rest / stuk[k], x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f;
+        if (Math.hypot(x - 268, y - 254) < 48 || (y < 200 && Math.abs(x - 470) < 27)) continue;
+        arrow(x, y, Math.atan2(b[1] - a[1], b[0] - a[0]), '#074b64');
+      }
     }
   }
   text('V-101  Tank', 48, 305);

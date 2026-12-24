@@ -1,6 +1,6 @@
 import {zuigerweg,arbeidsslagenPerMinuut} from '../motorenlab/kern.js';
 import {gear, motor, shaft, bolt} from '../machines/beeld.js';
-import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk,rotorZij} from './tekenen.js';
 import {tankView,ballastChannel,ballastDirection,ballastPitch,ballastShift} from './ballastbeeld.js';
 
 const outlines = {
@@ -103,7 +103,7 @@ function screw(p,r,t) {
     `<path d="M640 34H${wand-16}Q${wand+14} 84 ${wand+34} 142L${wand+4} 154V208L${wand+34} 220Q${wand+44} 262 ${wand+92} 292H640Z" fill="url(#shell)" stroke="#152e41" stroke-width="2.4"/>`+
     `<path d="M${roer} 78h40l-5 206h-30Z" fill="url(#staal)" stroke="#314c64" stroke-width="2"/><path d="M${roer+31} 78v206" stroke="#536a7c"/>`+
     shaft(290,180,254,26)+`<ellipse cx="516" cy="180" rx="25" ry="44" fill="url(#gietwerk)" stroke="#314c64" stroke-width="2"/>`+
-    rotorDisk(298,180,radius,twist,r.pitch,4,.9)+
+    rotorZij(298,180,radius,twist,r.pitch)+
     (Math.abs(r.thrust)>.01?schaal.pijl(298,180,direction>0?0:Math.PI,r.thrust,'#9a3412',4)+schaal.lijntje(572,50):'')+
     label(298,334,'Stuwkracht op de as','middle')+label(roer+17,304,'Roer','middle')+label(30,40,'Waterstroming')+
     `${label(610,276,'Achterschip','end').replace('<text','<text style="fill:#fff;stroke:none"')}${label(516,130,'As','middle').replace('<text','<text style="fill:#fff;stroke:none"')}`;
@@ -175,7 +175,7 @@ function drive(p,r,t) {
       ${r.battery>0?stream('M491 101H470V120H446',t,'#166a68',2.3):''}`:''):
       direct?label(368,184,'Directe schroefas','middle'):
       gear(326,208,28,18,-crank)+gear(379,198,34,21,crank*.8)+label(349,148,'Reductiekast','middle'))+
-    rotorDisk(536,209,59,as,24,4,.77)+label(480,327,'Schroefvermogen','middle')+
+    rotorZij(538,215,46,as,24,{kant:-1})+label(480,327,'Schroefvermogen','middle')+
     arrow(124,305,550,305,'#97602d',2.4)+label(85,310,'Bron','end');
 }
 function resistance(p,r,t) {
@@ -195,6 +195,10 @@ function resistance(p,r,t) {
 }
 function submarine(p,r,t) {
   const shift=34*Math.min(1,r.depth/120)-18;
+  // Vult of leegt de hoofdtank? Dat volgt uit het verschil tussen de gekozen en de huidige vulling.
+  const verschil=p.ballast/100-r.fill, vult=verschil>.01, leegt=verschil<-.01, bezig=vult||leegt;
+  const gewicht=r.mass*9.81, lift=gewicht+r.net, schaal=krachtenschaal([gewicht,lift],100);
+  const klep=(x,y,open)=>`<path d="M${x-9} ${y}h18" stroke="#fff" stroke-width="5"/><path d="M${x-9} ${y}h18" stroke="#c2410c" stroke-width="4" transform="rotate(${open*70} ${x-9} ${y})"/>`;
   return frame('sub')+group(`translate(0 ${shift}) rotate(${r.trim*.22} 320 209)`,`
     <path d="M108 194Q124 164 203 161H470Q526 170 557 204Q526 247 457 254H200Q139 246 105 223L77 225 88 209 77 191Z" fill="url(#shell)" stroke="#223b51" stroke-width="3"/>
     <path d="M251 160l23-46h70l27 49M294 113V88h7v25" fill="url(#gietwerk)" stroke="#28465b" stroke-width="2"/>
@@ -202,13 +206,18 @@ function submarine(p,r,t) {
     <path d="M168 176H460Q503 180 514 206Q499 234 457 237H176Q139 228 136 208Z" fill="url(#white-metal)" stroke="#1b4a63" stroke-width="3"/>
     <path d="M208 210H469M216 181V235M286 177V236M370 177V235M438 178V234" stroke="#7990a0" stroke-width="2"/>
     <path d="M227 202h44m25 14h58m29-21h41m27 28h23" stroke="#aa805e" stroke-width="7"/>
-    ${[181,398].map(x=>`<path d="M${x} 224h58v22h-58Z" fill="#f4f4e4" stroke="#305670"/><path d="M${x+1} ${245-20*r.fill}h56v${20*r.fill}h-56Z" fill="#50a8bf"/>`).join('')}
+    ${[181,398].map(x=>`<path d="M${x} 224h58v22h-58Z" fill="#f4f4e4" stroke="#305670"/><path d="M${x+1} ${245-20*r.fill}h56v${20*r.fill}h-56Z" fill="#50a8bf"/>
+      ${klep(x+29,248,bezig?1:0)}${klep(x+29,221,vult?1:0)}
+      ${vult?[0,1,2].map(i=>{const f=(t*.8+i/3)%1;return `<circle cx="${x+22+i*7}" cy="${268-20*f}" r="2.6" fill="#1d6f8c"/><circle cx="${x+29+Math.sin(i*2+t*3)*4}" cy="${218-30*f}" r="${2+f*2}" fill="#fff" stroke="#2a6276" stroke-width=".8"/>`;}).join(''):''}
+      ${leegt?`<path d="M${x+8} 212V226" stroke="#c2410c" stroke-width="4" marker-end="none"/>`+[0,1,2].map(i=>{const f=(t*.9+i/3)%1;return `<circle cx="${x+22+i*7}" cy="${250+22*f}" r="2.6" fill="#1d6f8c"/><circle cx="${x+8}" cy="${213+14*f}" r="2.2" fill="#ffd9b8"/>`;}).join(''):''}`).join('')}
     <path d="M313 224h46v16h-46Z" fill="#e3e7e3" stroke="#305670"/><path d="M314 ${239-p.trim*.45}h44v${p.trim*.45}h-44Z" fill="#518fa6"/>
     <path d="M116 219h-43l14-10H121Z" fill="url(#staal)" stroke="#4a6575" transform="rotate(${-p.plane} 116 219)"/>
-    ${rotorDisk(75,210,25,t*p.speed*98,23,4,.71)}
+    ${rotorZij(75,210,26,t*p.speed*98,23)}
     ${[184,251,318,385,452].map(x=>hullFasteners(x,171,4,10)).join('')}
     ${p.speed>0?stream('M72 209Q50 209 14 230',t*p.speed):''}
-    `)+label(530,82,'Druk neemt toe ↓','end')+label(317,306,'Civiele onderzoeksduikboot','middle');
+    `)+schaal.pijl(320,206+shift,-Math.PI/2,lift,'#126585',4)+schaal.pijl(334,206+shift,Math.PI/2,gewicht,'#9b3429',4)+schaal.lijntje(572,50)+
+    label(236,72,'Opwaartse kracht','middle')+label(420,300,'Gewicht')+
+    label(24,48,vult?'Kleppen open: water erin, lucht eruit':leegt?'Perslucht duwt het water eruit':'Kleppen dicht')+label(610,112,'Druk neemt toe ↓','end')+label(24,334,'Civiele onderzoeksduikboot');
 }
 
 const views={drijfvermogen:flotation,stabiliteit:stability,ballast,scheepsschroef:screw,cavitatie:cavitation,roeren:maneuver,scheepsaandrijving:drive,scheepsweerstand:resistance,onderzeeers:submarine};
