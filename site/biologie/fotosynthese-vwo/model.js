@@ -35,5 +35,5 @@ export const licht = nadph => ({ fotonen: 4 * nadph, elektronen: 2 * nadph, wate
 export const TYPE = { C3: { n: 'C3-plant', vb: 'tarwe, rijst, aardappel', eerste: 'rubisco' }, C4: { n: 'C4-plant', vb: 'maïs, suikerriet', eerste: 'PEP-carboxylase' }, CAM: { n: 'CAM-plant', vb: 'vetplant, ananas', eerste: 'PEP-carboxylase' } };
 export const WEER = { koel: 'koel en vochtig', heet: 'heet en zonnig', droog: 'heet en droog' };
 /** Geschatte score 0–10: suiker en waterverlies (om te vergelijken, geen meetwaarden). */
-export const SCORE = { koel: { C3: [8, 4], C4: [6, 3], CAM: [2, 1] }, heet: { C3: [5, 9], C4: [10, 5], CAM: [3, 1] }, droog: { C3: [1, 2], C4: [4, 2], CAM: [3, 1] } };
+export const SCORE = { koel: { C3: [8, 4], C4: [6, 3], CAM: [2, 1] }, heet: { C3: [5, 9], C4: [10, 5], CAM: [3, 1] }, droog: { C3: [1, 2], C4: [2, 2], CAM: [3, 1] } };
 export const beste = w => Object.entries(SCORE[w]).sort((a, b) => b[1][0] - a[1][0])[0][0];
