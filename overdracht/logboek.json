@@ -13207,5 +13207,27 @@
       "biologie/hormonen/stress.js",
       "biologie/hormonen/vragen.js"
     ]
+  },
+  {
+    "id": "spieren-bindweefsel",
+    "publicatiedatum": null,
+    "titel": "Spieren: bindweefsel en spiertonus",
+    "omschrijving": "Trek en druk aan pees, huid, kraakbeen, bot en vet. Zie wat de cellen doen en wat de stof ertussen doet. Nieuw zijn ook een animatie over spiertonus, drie microscoopfoto’s en extra oefenvragen.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2252
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/index.html",
+      "biologie/spieren/bindweefsel.js",
+      "biologie/spieren/inhoud.js",
+      "biologie/spieren/vragen.js"
+    ]
   }
 ]
