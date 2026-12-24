@@ -11706,7 +11706,7 @@
   },
   {
     "id": "techniek-mechanismen-20261224",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Stap voor stap zien hoe het werkt",
     "omschrijving": "Nieuwe, kloppende beelden van onder meer spuitgieten, plaatbewerking, 3D-printen, de vleugel, de robotarm en het stuurhuis.",
     "vak": "techniek",
@@ -11717,21 +11717,9 @@
     "prs": [
       2170
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/autotechnieklab/beeld.js",
-      "techniek/elektrische-voertuigenlab/app.js",
-      "techniek/elektrische-voertuigenlab/beeld.js",
-      "techniek/fabricagelab/beeld.js",
-      "techniek/hijstechnieklab/drawing.js",
-      "techniek/luchtvaarttechnieklab/beeld.js",
-      "techniek/productielab/beeld.js",
-      "techniek/productielab/vragen.js",
-      "techniek/scheepvaarttechnieklab/beeld.js",
-      "techniek/spoorwegtechnieklab/beelden.js",
-      "techniek/verspaningslab/beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 042eeac712bc9d00d4845366d87cb8e91ecba486, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek-stromingen-20261224",
@@ -11791,7 +11779,7 @@
   },
   {
     "id": "aardrijkskunde-beeldfouten-20261224",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Platen, golven en ijs in beweging",
     "omschrijving": "De Himalaya plooit, de zeebodem bij IJsland groeit aan en ijs groeit laag voor laag. Ook golven, fronten en waterroutes bewegen nu de goede kant op.",
     "vak": "aardrijkskunde",
@@ -11802,17 +11790,9 @@
     "prs": [
       2173
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/platentektonieklab/beeld.js",
-      "aardrijkskunde/platentektonieklab/inhoud.js",
-      "aardrijkskunde/platentektonieklab/vragen.js",
-      "aardrijkskunde/verdieping/beeld.js",
-      "aardrijkskunde/weerlab/beeld/moleculen.js",
-      "aardrijkskunde/weerlab/kern/moleculen.js",
-      "aardrijkskunde/weerlab/regionaal-onderzoek.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 042eeac712bc9d00d4845366d87cb8e91ecba486, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "natuurkunde-beeldfouten-20261223",
@@ -12098,7 +12078,7 @@
   },
   {
     "id": "techniek-turbines-perslucht-20261224",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Turbines, stoom en perslucht van binnen",
     "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger.",
     "vak": "techniek",
@@ -12109,14 +12089,9 @@
     "prs": [
       2185
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pneumatieklab/beeld.js",
-      "techniek/pneumatieklab/schakeling.js",
-      "techniek/stoomlab/index.html",
-      "techniek/turbinelab/beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 042eeac712bc9d00d4845366d87cb8e91ecba486, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek-storingen-proces-20261224",

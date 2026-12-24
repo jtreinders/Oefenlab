@@ -1,5 +1,35 @@
 [
   {
+    "id": "techniek-turbines-perslucht-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Turbines, stoom en perslucht van binnen",
+    "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger.",
+    "onderdeel": "Techniek-labs",
+    "url": null
+  },
+  {
+    "id": "aardrijkskunde-beeldfouten-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Platen, golven en ijs in beweging",
+    "omschrijving": "De Himalaya plooit, de zeebodem bij IJsland groeit aan en ijs groeit laag voor laag. Ook golven, fronten en waterroutes bewegen nu de goede kant op.",
+    "onderdeel": "Aardrijkskundelabs",
+    "url": null
+  },
+  {
+    "id": "techniek-mechanismen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Stap voor stap zien hoe het werkt",
+    "omschrijving": "Nieuwe, kloppende beelden van onder meer spuitgieten, plaatbewerking, 3D-printen, de vleugel, de robotarm en het stuurhuis.",
+    "onderdeel": "Technieklabs mechanismen",
+    "url": null
+  },
+  {
     "id": "scheikunde-beeldfouten-20261223",
     "publicatiedatum": "2026-12-23",
     "vak": "scheikunde",
