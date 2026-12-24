@@ -13571,5 +13571,28 @@
     "bewijsbestanden": [
       "biologie/fotosynthese/fotosynthese.js"
     ]
+  },
+  {
+    "id": "warmtepomp-waterpoorten-praktijkfotos",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp: wateraansluitingen en echte onderdelen",
+    "omschrijving": "Volg de wateraanvoer en afvoer door de condensor en vergelijk de getekende doorsneden met echte onderdelen op drie foto’s.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2285
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "techniek/warmtepomplab/componenten.js",
+      "techniek/warmtepomplab/beelden/expansieventiel-neurotronix.jpg",
+      "techniek/warmtepomplab/beelden/koelunit-condensor-filterdroger.jpg",
+      "techniek/warmtepomplab/beelden/verdamper-echoray.jpg"
+    ]
   }
 ]
