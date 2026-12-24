@@ -3473,6 +3473,20 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
+    titel: "Imparfait", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Avant, je jouais au foot: zeg hoe het vroeger was. Oefen de stam en de uitgangen.",
+    plaatje: "img/frans-imparfait.jpg",
+    bestand: "frans/grammatica/imparfait.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Passé composé of imparfait", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wat gebeurde er, of hoe was het? Kies de goede verleden tijd in een Franse zin.",
+    plaatje: "img/frans-passe-compose-imparfait.jpg",
+    bestand: "frans/grammatica/passe-compose-imparfait.html"
+  },
+  {
+    vak: "frans", onderwerp: "werkwoorden",
     titel: "Wederkerende werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je me lave, tu t’appelles: kies me, te, se, nous of vous.",
     plaatje: "img/frans-wederkerend.jpg",

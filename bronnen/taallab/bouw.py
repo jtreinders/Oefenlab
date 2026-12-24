@@ -106,6 +106,8 @@ LABS = [
     ('frans', 'futur-proche', 'Werkwoorden', 'Futur proche', 'aller + werkwoord', 'Oefen de Franse futur proche: een vorm van aller met het hele werkwoord. Met uitleg en drie stappen.'),
     ('frans', 'passe-compose-avoir', 'Werkwoorden', 'Passé composé met avoir', 'j’ai mangé', 'Oefen de Franse passé composé met avoir en het voltooid deelwoord. Met uitleg en drie stappen.'),
     ('frans', 'passe-compose-etre', 'Werkwoorden', 'Passé composé met être', 'je suis allé', 'Oefen de Franse passé composé met être: welke werkwoorden en welke uitgang? Met uitleg en drie stappen.'),
+    ('frans', 'imparfait', 'Werkwoorden', 'Imparfait', 'je jouais, il était', 'Oefen de Franse imparfait: stam van de nous-vorm en de uitgangen -ais, -ait, -ions, -iez en -aient. Met uitleg en drie stappen.'),
+    ('frans', 'passe-compose-imparfait', 'Werkwoorden', 'Passé composé of imparfait', 'gebeurtenis of achtergrond', 'Kies tussen passé composé en imparfait: gebeurtenis, beschrijving of gewoonte? Met uitleg, keuzehulp en drie stappen.'),
     ('frans', 'wederkerend', 'Werkwoorden', 'Wederkerende werkwoorden', 'se laver, s’appeler', 'Oefen Franse wederkerende werkwoorden: me, te, se, nous en vous. Met uitleg en drie stappen.'),
     ('frans', 'bijvoeglijk-naamwoord', 'Woordsoorten', 'Bijvoeglijk naamwoord', 'petit, petite, petits', 'Oefen het Franse bijvoeglijk naamwoord: mannelijk, vrouwelijk en meervoud. Met uitleg en drie stappen.'),
     ('frans', 'bezittelijk', 'Woordsoorten', 'Bezittelijk voornaamwoord', 'mon, ma, mes', 'Oefen de Franse bezittelijke voornaamwoorden mon, ma, mes, ton, son en meer. Met uitleg en drie stappen.'),
@@ -169,6 +171,9 @@ LABS = [
     ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zakelijke-email', 'Formuleren', 'Zakelijke e-mail', 'aanhef, groet, u of jij', 'Oefen de zakelijke e-mail: aanhef en afsluiting, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Met uitleg en drie stappen.'),
 ]
+# Labs voor de bovenbouw. Ze hebben een eigen docenttekst en staan niet in Grammatica: alles: dat lab is voor de onderbouw,
+# en 'Alle onderdelen door elkaar' zou anders bovenbouwstof mengen.
+BOVENBOUW = {('frans', 'imparfait'), ('frans', 'passe-compose-imparfait')}
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
@@ -192,7 +197,7 @@ def vormen(vak, lab):
     return re.findall(r"\bvorm:\s*'(\w+)'", (SITE / vak / TALEN[vak]['map'] / f'{lab}.js').read_text(encoding='utf-8'))
 
 
-def opbouw_tekst(t, vv):
+def opbouw_tekst(t, vv, bouw='onderbouw'):
     """Docenttekst over de opbouw, afgeleid uit de werkelijke oefenvormen (issue #1634)."""
     if vv == ['klik', 'kies', 'vul']:
         stappen = 'Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen.'
@@ -213,7 +218,7 @@ def opbouw_tekst(t, vv):
         if 'vul' not in vv:
             stappen += ' De leerling typt hier zelf geen antwoord.'
         vrij = 'Vrij proberen mengt de stappen, zonder beoordeling.'
-    return (f"Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. {stappen} "
+    return (f"Eén onderdeel van {t['van']}, voor de {bouw}. Uitleg geeft de regel met voorbeelden. {stappen} "
             f"Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging "
             f"(niet bij een keuze uit twee). {vrij}")
 
@@ -224,7 +229,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
     if eigen:
         t = {**t, 'sub': eigen['sub']}
     vv = vormen(vak, lab)
-    opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv)
+    opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv, 'bovenbouw (havo/vwo)' if (vak, lab) in BOVENBOUW else 'onderbouw')
     invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
     bronkaarten = bool(eigen and eigen.get('bronkaarten'))
     eigen_css = f'<link rel="stylesheet" href="{eigen['css']}">\n' if eigen and 'css' in eigen else ''
@@ -316,7 +321,7 @@ ALLES_TEKST = {
 
 def alles_vormen(vak):
     """Docenttekst voor Grammatica/Spelling: alles: welke oefenvormen er in de onderdelen van deze taal voorkomen."""
-    gebruikt = {v for x in LABS if x[0] == vak for v in vormen(vak, x[1])}
+    gebruikt = {v for x in LABS if x[0] == vak and x[:2] not in BOVENBOUW for v in vormen(vak, x[1])}
     namen = [VORMTEKST[v] for v in VORMTEKST if v in gebruikt]
     return (f"Oefenen heeft per onderdeel drie stappen. De oefenvormen zijn {', '.join(namen[:-1])} en {namen[-1]}; "
             "niet elk onderdeel heeft alle vormen (zie Voor de docent in het kleine lab).")
@@ -325,7 +330,7 @@ def alles_vormen(vak):
 def pagina_alles(vak):
     """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
     t = TALEN[vak]
-    groepen = [(g, labs) for g, labs in per_groep(vak) if labs]
+    groepen = [(g, over) for g, ls in per_groep(vak) if (over := [x for x in ls if x[:2] not in BOVENBOUW])]
     labs = [x for _, ls in groepen for x in ls]
     data_labs = ','.join(l + (':tatoeba' if heeft_tatoeba(vak, l) else '') for _, l, *_ in labs)
     opties = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{l}">{k}</option>' for _, l, _, k, _, _ in ls) + '</optgroup>'

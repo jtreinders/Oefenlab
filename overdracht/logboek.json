@@ -12753,5 +12753,47 @@
       "aardrijkskunde/klimaattop/app.js",
       "aardrijkskunde/waar-zet-je-het/spel.js"
     ]
+  },
+  {
+    "id": "frans-imparfait",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Imparfait",
+    "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
+    "vak": "frans",
+    "lab": "frans/grammatica/imparfait.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2222
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/imparfait.html",
+      "frans/grammatica/imparfait.js",
+      "frans/grammatica/audio/imparfait.js"
+    ]
+  },
+  {
+    "id": "frans-passe-compose-imparfait",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Passé composé of imparfait",
+    "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
+    "vak": "frans",
+    "lab": "frans/grammatica/passe-compose-imparfait.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2222
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/passe-compose-imparfait.html",
+      "frans/grammatica/passe-compose-imparfait.js",
+      "frans/grammatica/audio/passe-compose-imparfait.js"
+    ]
   }
 ]
