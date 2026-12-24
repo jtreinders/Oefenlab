@@ -13509,5 +13509,25 @@
       "natuurkunde/drijvenlab/index.html",
       "natuurkunde/drijvenlab/kern.js"
     ]
+  },
+  {
+    "id": "bewegingsdiagrammen-helling-en-stilstand",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen: helling en stilstand herkennen",
+    "omschrijving": "Bereken de gemiddelde snelheid tussen twee meetpunten en vergelijk een horizontale plaats-tijdgrafiek met een horizontale snelheid-tijdgrafiek.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/bewegingslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2005
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingslab/app.js",
+      "natuurkunde/bewegingslab/uitleg-grafiek.js"
+    ]
   }
 ]
