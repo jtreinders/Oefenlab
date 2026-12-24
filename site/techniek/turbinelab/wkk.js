@@ -29,23 +29,27 @@ function teken(p,s,t,v){
   const rotor=(x,y,n,hoek)=>`<g transform="translate(${x} ${y}) rotate(${hoek})"><circle r="35" fill="url(#gietwerk)" stroke="#22354a"/>
     ${repeat(n,i=>`<path d="M4 -7Q16 -18 15 -31L7 -33L-3 -8Z" fill="url(#staal)" stroke="#22354a" transform="rotate(${i*360/n})"/>`)}
     ${bolt(0,0,9)}</g>`;
-  return `<rect x="61" y="106" width="317" height="128" rx="19" fill="url(#snede)" stroke="#22354a" stroke-width="2"/>
-    ${pipe('M78 164H398V215H459',28,'#ffe0bd')}
-    ${shaft(86,174,257,17)}${rotor(126,172,8,t*270)}${rotor(292,172,10,t*270)}
-    <rect x="173" y="136" width="63" height="53" rx="13" fill="url(#heet)" stroke="#874830"/>
-    <path d="M201 175l-10 -10 14 -25 2 17 10 -6 6 16 -9 8Z" fill="#ad461e"/>
-    ${motor(330,125,94)}
-    ${pipe('M406 212H466V136H539V81',26,'#ffe0bd')}
-    <rect x="431" y="155" width="133" height="99" rx="10" fill="url(#snede)" stroke="#22354a" stroke-width="2"/>
-    ${pipe('M612 234H456V222H546V190H453V173H612',11,'url(#water)')}
-    ${p.wisselaar==='Vervuild'?repeat(7,i=>`<circle cx="${450+i*15}" cy="${193+i%2*10}" r="6" fill="#91744a"/>`):''}
-    ${v.flow?flow('M60 164H396V214H451',t,'#ad461e',3):''}
-    ${v.flow&&s.heat>0?flow('M605 234H459V221H545V188H457V172H596',t,'#146481',2):''}
-    ${label('Compressor',88,90,120,139)}${label('Verbranding',179,70,207,138)}
-    ${label('Turbine',275,96,290,137)}${label('Generator',372,67,374,130)}
-    ${label('Rookgas naar schoorsteen',583,56,539,92,'end')}${label('Warmtewisselaar',494,281,493,235)}
-    ${text('Warm water naar afnemer',520,145)}${text('Koeler retourwater',492,315)}
-    ${text(`Rookgas ${Math.round(s.uitlaat)} → ${Math.round(s.gasNa)} °C`,192,284)}`;
+  const slang=[[612,140],[448,140],[448,164],[528,164],[528,188],[448,188],[448,212],[528,212],[528,236],[448,236],[448,260],[612,260]];
+  const pad=slang.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(''), loopt=s.input>0;
+  return `<linearGradient id="gaskoelt" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#f0a070"/><stop offset="1" stop-color="${s.heat>0?'#f3e6d8':'#f0a070'}"/></linearGradient>
+    <rect x="61" y="106" width="272" height="128" rx="19" fill="url(#snede)" stroke="#22354a" stroke-width="2"/>
+    ${pipe('M36 172H130',28,'#dcf0f9')}${pipe('M130 172H205',28,'#a9dce9')}${pipe('M292 172V268H400',28,'#f0a070')}${pipe('M205 172H292',28,'#ffc59b')}
+    ${shaft(86,172,270,14)}${rotor(126,172,8,t*270)}${rotor(292,172,10,t*270)}
+    <rect x="173" y="140" width="63" height="64" rx="13" fill="url(#heet)" stroke="#874830"/>
+    <path d="M201 187l-10 -10 14 -25 2 17 10 -6 6 16 -9 8Z" fill="#ad461e"/>
+    ${motor(345,122,72)}
+    <path d="M400 253 V283 H410 Q412 298 430 298 H548 V118 L508 92 V44 H468 V92 L428 118 V253Z" fill="url(#gaskoelt)" stroke="#30495d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M400 256 V280" stroke="#f0a070" stroke-width="7"/><path d="M470 44H506" stroke="#fff" stroke-width="7"/>
+    ${v.flow&&loopt?[438,488,538].map(x=>flow(`M${x} 292 V122 L${488+(x-488)*.24} 92 V${x===488?46:58}`,t,'#ad461e',2.5)).join(''):''}
+    ${pipe(pad,11,'#bfe6f1')}
+    ${p.wisselaar==='Vervuild'?repeat(5,i=>repeat(5,k=>`<circle cx="${458+k*15}" cy="${133+i*24}" r="4.5" fill="#6f5434"/>`)):''}
+    ${v.flow&&loopt?flow('M32 164H88',t,'#146481',3)+flow('M150 164H172',t,'#146481',3)+flow('M238 164H262',t,'#ad461e',3)+flow('M292 212V268H424',t,'#ad461e',3):''}
+    ${v.flow&&s.heat>0?flow(pad,t,'#146481',2):''}
+    ${label('Compressor',64,84,120,139)}${label('Verbranding',163,62,207,142)}
+    ${label('Turbine',268,84,290,137)}${label('Generator',342,56,380,124)}${label('Lucht',12,130,46,166)}
+    ${label('Rookgas naar schoorsteen',632,30,490,66,'end')}${label('Warmtewisselaar',430,334,470,290)}
+    ${text('Koud',628,106,'end')}${text('water in',628,124,'end')}${text('Warm',628,288,'end')}${text('water uit',628,306,'end')}
+    ${text(`Rookgas ${Math.round(s.uitlaat)} → ${Math.round(s.gasNa)} °C`,192,334)}`;
 }
 
 export const wkkModule=les({

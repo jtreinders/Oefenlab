@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voetafdruk en verborgen water – ecologische voetafdruk | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/voetafdruk/index.html">
+<meta name="description" content="Zie hoe groot een land zou moeten zijn, doe de voetafdruktest en ontdek hoeveel water en land er nodig is voor eten en kleren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<style>
+.landkaart{border-radius:6px}.groei{animation:groei 1.2s ease-out}@keyframes groei{from{transform:scale(.4);opacity:0}}
+.bollen{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.bollen span{position:relative;width:52px;height:52px}.bollen img{position:absolute;inset:0;width:100%;height:100%}.bollen .leeg{opacity:.18;filter:grayscale(1)}
+.bolnaam{margin:0}#proef .choices{margin:12px 0}#proef h3{margin-top:14px}#uit>.fb:first-child{margin-top:12px}.choice[aria-pressed=true]{border-color:var(--vak);background:var(--vak-soft)}
+#grafiek .halo{font-size:16px;stroke:#fff;stroke-width:5px;paint-order:stroke;fill:#7f1d1d}[data-punt]{cursor:pointer}@media (max-width:480px){#grafiek .punten text{font-size:17px}#grafiek .punten .halo{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.groei{animation:none}}
+</style>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Voetafdruk en verborgen water <small>wat kost jouw leven de aarde?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=voetafdruk">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: cijfers, model en bronnen</summary>
+    <p><b>Voetafdruk van landen.</b> National Ecological Footprint and Biocapacity Accounts, editie 2026 (York University, University of Iceland en Footprint Data Foundation, <a href="https://www.fodafo.org/data.html">fodafo.org</a>), CC BY-SA 4.0. Cijfers over 2023. Nederland staat niet in de openbare tabel van deze editie. Daarom komt Nederland uit een factsheet van Global Footprint Network met cijfers over 2022 (6,02 en 1,1 gha per persoon). Dat is een andere editie: vergelijk Nederland dus voorzichtig.</p>
+    <p><b>Hoe groot moet een land zijn?</b> De factor is de voetafdruk gedeeld door de biocapaciteit van het land zelf. Het gaat dus om hoeveelheid natuur, niet om vierkante kilometers: een hectare vruchtbare grond telt zwaarder dan een hectare woestijn. Ook zee telt mee. De kaart houdt oppervlakten gelijk. Landvormen: Natural Earth (publiek domein), vereenvoudigd.</p>
+    <p><b>Voetafdruktest.</b> Dit is een eigen, eenvoudig model. De verdeling over eten, vervoer, energie en spullen komt uit de <a href="https://www.milieucentraal.nl/media/tqojovzu/factsheet-co2-voetafdruk-huishoudens.pdf">factsheet CO₂-voetafdruk van Milieu Centraal</a> (uitgave augustus 2024). Die telt broeikasgassen. Oefenlab rekent dat om: een gemiddelde Nederlander komt uit op 4 aardes, net als bij Global Footprint Network. Zo groeit en krimpt de hele voetafdruk mee met de uitstoot; in het echt klopt dat maar ongeveer. Aannames van Oefenlab zijn: veel autorijden, alle keuzes bij vliegen behalve ‘nooit’, het soort huis, een hoge verwarming en veel nieuwe spullen. Andere tests geven andere uitslagen, omdat ze anders tellen.</p>
+    <p><b>Thuis.</b> Leerlingen kiezen niet zelf in wat voor huis ze wonen of hoe het gezin reist. Vergelijk daarom geen uitslagen van leerlingen in de klas. Laat ze liever Sam en Noor vergelijken. De antwoorden worden niet bewaard en niet verstuurd.</p>
+    <p><b>Goed leven binnen één aarde.</b> De verticale as is de index van menselijke ontwikkeling (HDI) over 2023 uit het <a href="https://hdr.undp.org/data-center/human-development-index">Human Development Report 2025</a> van de VN. De grens van 0,7 is wat de VN hoog noemt. De andere grens is de biocapaciteit per persoon op de wereld. Deze vergelijking komt van het <a href="https://www.footprintnetwork.org/our-work/sustainable-development/">Global Footprint Network</a>. De schuiven laten alleen zien welke richting nodig is; het is geen model van beleid. De grafiek telt geen water, vrijheid of ongelijkheid.</p>
+    <p><b>Overshoot Day.</b> De waarden voor 2024 en 2025 zijn schattingen. Uit deze gegevens volgt voor 2025 een dag begin augustus. De officiële dag was 24 juli 2025. Het verschil komt door andere correcties in de officiële berekening.</p>
+    <p><b>Verborgen water.</b> Mekonnen en Hoekstra (2011), <i>The green, blue and grey water footprint of crops</i>, Hydrology and Earth System Sciences 15, 1577 (CC BY 3.0), en dezelfde auteurs (2010 en 2012) voor dierlijke producten. Afgeronde wereldgemiddelden: regenwater, water uit rivieren en grondwater, en water om vervuiling te verdunnen samen. Een groot getal is niet altijd erg: regen op een groen weiland is iets anders dan grondwater in een droog gebied. Een kop koffie is gerekend met 7 gram gebrande koffie.</p>
+    <p><b>Land voor eten.</b> Poore en Nemecek (2018), via <a href="https://ourworldindata.org/grapher/land-use-per-kg-poore">Our World in Data</a> (CC BY). Voor rundvlees is de waarde van de melkveestapel gebruikt (43 m² per kilo). Bij vleeskoeien is dat gemiddeld veel meer: 326 m². Het watergetal is een gemiddelde van al het rundvlees.</p>
+    <p><b>Beperkt model.</b> De voetafdruk telt land, bos, zee en CO₂ op in één getal. Giftige stoffen, schaarste van water en verlies van soorten zitten er niet of nauwelijks in.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De beelden zijn verkleind of bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zie op de kaart hoe groot een land zou moeten zijn en doe de voetafdruktest in aardbollen. Vergelijk de ecologische voetafdruk en biocapaciteit van veertig landen. Schat hoeveel verborgen water er nodig is voor een T-shirt of hamburger, stel een maaltijd samen en bekijk Earth Overshoot Day door de jaren. Ontdek welke landen goed leven binnen één aarde: duurzame ontwikkeling, HDI en de doelen van de VN (SDG).</p>
+<p>Aardrijkskunde · Duurzaamheid · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt ecologische voetafdruk, biocapaciteit en draagkracht uitleggen.</li><li>Je kunt de voetafdruk van landen vergelijken, per persoon en in totaal.</li><li>Je kunt uitleggen wat verborgen water is en waarom de plek ertoe doet.</li><li>Je kunt keuzes voor een kleinere voetafdruk beoordelen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a></li><li><a href="../../aardrijkskunde/klimaattop/index.html">Klimaattop</a></li><li><a href="../../aardrijkskunde/grondstof-tot-product/index.html">Van grondstof tot product</a></li><li><a href="../../aardrijkskunde/waterbalans/index.html">Waterbalans en watertekort</a></li><li><a href="../../aardrijkskunde/waar-zet-je-het/index.html">Waar zet je het neer?</a></li><li><a href="../../aardrijkskunde/dag-van-een-appje/index.html">De dag van een appje</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

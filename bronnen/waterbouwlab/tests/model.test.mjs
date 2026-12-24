@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chamberArea, newLock, lockAction, lockAt, dike, pipeGrowth, polderArea, polderFlows, polderAt, newPolder, treatment } from '../../../site/aardrijkskunde/waterbouwlab/model.mjs';
+import { chamberArea, newLock, lockAction, lockAt, dike, pipeGrowth, polderArea, polderFlows, polderAt, newPolder, treatment, polderLand, newLozing, lozing, lozingAt } from '../../../site/aardrijkskunde/waterbouwlab/model.mjs';
 import { modules, levels } from '../../../site/aardrijkskunde/waterbouwlab/inhoud.mjs';
 
 const close = (actual,expected) => assert.ok(Math.abs(actual-expected)<1e-7, `${actual} ≠ ${expected}`);
@@ -126,7 +126,7 @@ test('rooster haalt weinig organische stof weg, voorbezinking ongeveer een derde
 
 test('rekenvragen: vultijd en vracht', () => {
   for (let i = 0; i < 20; i++) {
-    const pool = levels.at(-1).vragen();
+    const pool = levels.find(l => l.title.includes('Rekenen')).vragen();
     const vul = pool.find(q => q.id === 'r-vul');
     const [, h, q] = vul.v.match(/vult (\d+) m bij met (\d+) m/).map(Number);
     close(chamberArea * h / q, vul.antwoord);
@@ -134,4 +134,24 @@ test('rekenvragen: vultijd en vracht', () => {
     const [, c, d] = vr.v.match(/(\d+) mg\/L .* bij (\d+) m/).map(Number);
     close(treatment({ flow:d, concentration:c, air:1 }).inlet, vr.antwoord);
   }
+});
+
+test('soorten polders: veen daalt door, hoog peil remt, droogmakerij ligt het diepst', () => {
+  const nu = soort => polderLand({ soort, peil: 'laag' }, 2025).land;
+  assert.ok(nu('droog') < nu('veen') && nu('veen') < nu('klei'));
+  assert.ok(polderLand({ soort: 'veen', peil: 'hoog' }, 2100).land > polderLand({ soort: 'veen', peil: 'laag' }, 2100).land);
+  close(polderLand({ soort: 'veen', peil: 'laag' }, 2000).land - polderLand({ soort: 'veen', peil: 'laag' }, 2010).land, .08);
+});
+
+test('lozen: sluisje alleen bij lager buitenwater, scheprad tot 1,6 m, pomp altijd', () => {
+  const s = newLozing(), z = { regen: 2, wind: 6, pomp: 'aan' };
+  assert.equal(lozing({ ...z, werk: 'sluis', buiten: 2 }, s), 0);
+  assert.ok(lozing({ ...z, werk: 'sluis', buiten: .4 }, { ...s, t: 6.2 }) > 0);
+  assert.ok(lozing({ ...z, werk: 'molen', buiten: 1 }, s) > 0);
+  assert.equal(lozing({ ...z, werk: 'molen', buiten: 2.5 }, s), 0);
+  assert.equal(lozing({ ...z, werk: 'molen', buiten: 1, wind: 1 }, s), 0);
+  assert.ok(lozing({ ...z, werk: 'gemaal', buiten: 3 }, s) > 0);
+  assert.equal(lozing({ ...z, werk: 'gemaal', buiten: 3, pomp: 'uit' }, s), 0);
+  const p = { ...z, werk: 'gemaal', buiten: 2, pomp: 'uit' }, na = lozingAt(p, s, 10);
+  close(na.peil, s.peil + .2); assert.equal(na.hoek, 0); assert.equal(na.weg, 0);
 });

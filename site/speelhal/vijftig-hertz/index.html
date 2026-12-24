@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>50 Hertz | Speelhal</title>
+<meta name="description" content="Houd het stroomnet in balans. Eén hendel, één accu, vijf wijken.">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<main>
+  <header><a href="../">← Speelhal</a><h1>50 HERTZ</h1><span class="kn"><button type="button" id="geluid"></button><button type="button" id="pauze" disabled>Pauze</button></span></header>
+  <section class="veld" id="veld" aria-label="Speelveld">
+    <canvas id="c" width="960" height="540" role="img" aria-label="Een stad aan het stroomnet. De golf in het midden laat zien of vraag en aanbod in balans zijn."></canvas>
+    <div class="over" id="over"><div class="paneel"><p class="label" id="label">HET STROOMNET IS VAN JOU</p><h2 id="kop">Houd de golf groen</h2><p id="tekst">Te weinig stroom? Gas erbij. Te veel? Gas eraf.</p><form id="initialen" hidden><label for="naam">Je drie letters</label> <input id="naam" maxlength="3" autocomplete="off" autocapitalize="characters"></form><button type="button" id="speel">SPEEL</button><ol id="lijst" aria-label="Hoogste scores"></ol></div></div>
+  </section>
+  <div class="knoppen"><button type="button" id="op">▲ gas erbij</button><button type="button" id="accu">⚡ accu (vasthouden)</button><button type="button" id="neer">▼ gas eraf</button></div>
+  <p class="toets">↑ ↓ gas <b>·</b> spatie accu <b>·</b> P pauze <b>·</b> of sleep over het scherm</p>
+  <details><summary>Wat is hier echt aan?</summary><p>Op het stroomnet moet elke seconde evenveel stroom gemaakt worden als er wordt gebruikt. Is er te weinig, dan draaien alle generatoren iets langzamer en zakt de frequentie onder 50 hertz. In de centrale zie je zo’n generator: een magneet draait tussen spoelen. Eén rondje van de magneet is één golf. In het echt gaat dat 50 keer per seconde. Hier gaat het veel langzamer, en het verschil in snelheid is uitvergroot. Is er te veel, dan stijgt die. In Nederland bewaakt TenneT dat, samen met de rest van Europa. In het echt is de marge veel kleiner dan in dit spel: 0,2 hertz verschil is al de grens. Het spel gaat ook veel sneller.</p><p>Meer weten? Kijk bij <a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a>.</p></details>
+  <p id="status" class="sr" role="status" aria-live="polite"></p>
+</main>
+<script src="../speelhal.js"></script><script src="../mooi.js"></script><script src="model.js"></script><script src="spel.js"></script>
+</body>
+</html>

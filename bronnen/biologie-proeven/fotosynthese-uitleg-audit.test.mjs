@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { belletjes, fotosynthese } from '../../site/biologie/fotosynthese/model.mjs';
+import { bladDeeltjes, korrelDeeltjes, pauzeknop, symbool } from '../../site/biologie/fotosynthese/deeltjes.js';
 import { getal, grafiek, reeks, svg } from '../../site/biologie/biologie-proeven/beeld.mjs';
 
 // Capture the real app's registration without mounting a browser. Use its own SVG- and model helpers.
 const bron = readFileSync(new URL('../../site/biologie/fotosynthese/fotosynthese.js', import.meta.url), 'utf8');
 let lab;
 runInNewContext(bron.replace(/^import .*;\n/gm, ''), {
-  belletjes, fotosynthese, getal, grafiek, reeks, svg, startProef: config => { lab = config; }
+  belletjes, fotosynthese, bladDeeltjes, korrelDeeltjes, pauzeknop, symbool, getal, grafiek, reeks, svg, startProef: config => { lab = config; }
 });
 const les = lab.lessen.find(x => x.naam === 'Fotosynthese en verbranding');
 const bij = stap => lab.beeld({ ...lab.begin(), ...les.stappen[stap][2] });

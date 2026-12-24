@@ -118,17 +118,10 @@ const mantle = '#e5b68f';
 const stripes = `<defs><pattern id="mantel" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="${mantle}"/><path d="M0 11H12" stroke="#be8261" stroke-opacity=".35"/></pattern><clipPath id="frame"><rect x="14" y="46" width="572" height="222" rx="8"/></clipPath></defs>`;
 const sky = '#e5f1f3';
 const seaLevel = 104;
-// Zee alleen boven oceaankorst. Bij subductie onder een continent stopt de zee bij de kust.
+// Zee alleen boven oceaankorst. Bij subductie tekent de doorsnede zelf de zee tot aan de trog en de kust.
 function seaBand(p, r) {
   const band = (x, w) => rect(x, seaLevel, w, 138 - seaLevel, sea);
-  if (r.process === 'subduction') {
-    const mirrored = r.subducting === 'right';
-    const overriding = mirrored ? p.leftCrust : p.rightCrust;
-    const trench = `<g ${mirrored ? 'transform="translate(600 0) scale(-1 1)"' : ''}>${path('M150 137 Q229 136 262 159 Q300 141 352 137Z', sea)}</g>`;
-    if (overriding === 'oceaan') return band(14, 572) + trench;
-    return (mirrored ? band(270, 316) : band(14, 316)) + trench;
-  }
-  if (r.process === 'collision') return rect(14, seaLevel, 572, 8, sky);
+  if (r.process === 'subduction' || r.process === 'collision') return '';
   return (p.leftCrust === 'oceaan' ? band(14, 286) : '') + (p.rightCrust === 'oceaan' ? band(300, 286) : '');
 }
 const processName = { ridge: 'Mid-oceanische rug', rift: 'Slenkvorming', transform: 'Transformbreuk', subduction: 'Subductie', collision: 'Gebergtevorming' };
@@ -136,54 +129,138 @@ const crustColor = kind => kind === 'land' ? continent : ocean;
 const top = kind => kind === 'land' ? 100 : 138;
 const thickness = kind => 5 + crust[kind].thickness * .72;
 
-function crossSection(p, r, time) {
+const punten = lijst => lijst.map(([x,y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+const vlak = (lijst, fill, stroke='none', width=1) => path(`M${punten(lijst)}Z`, fill, stroke, width);
+const reeks = (n, functie) => Array.from({length:n+1}, (_,i) => functie(i/n));
+
+// Eén schaal voor de duikende plaat: 0,26 beeldpunt per km, horizontaal en verticaal.
+export const DUIK = { schaal:.26, scharnier:205, boven:137, straal:42, magma:178 };
+/** Punt op de bovenkant van de duikende plaat, s beeldpunten voorbij het scharnier. Na de bocht is de helling precies de duikhoek. */
+export function duikPunt(s, graden) {
+  const hoek = graden * Math.PI / 180, bocht = DUIK.straal * hoek;
+  if (s <= 0) return [DUIK.scharnier + s, DUIK.boven, 0];
+  const a = Math.min(s, bocht) / DUIK.straal, rest = Math.max(0, s - bocht);
+  return [DUIK.scharnier + DUIK.straal * Math.sin(a) + rest * Math.cos(hoek), DUIK.boven + DUIK.straal * (1 - Math.cos(a)) + rest * Math.sin(hoek), a];
+}
+// Afstand langs de plaat waarop hij hoogte y bereikt.
+export function duikAfstand(y, graden) {
+  const hoek = graden * Math.PI / 180, einde = DUIK.straal * (1 - Math.cos(hoek)), diep = y - DUIK.boven;
+  return diep <= einde ? DUIK.straal * Math.acos(1 - diep / DUIK.straal) : DUIK.straal * hoek + (diep - einde) / Math.sin(hoek);
+}
+
+function subductie(p, r, time) {
+  const mirrored = r.subducting === 'right';
+  const overriding = mirrored ? p.leftCrust : p.rightCrust;
+  const upper = top(overriding), onder = upper + (overriding === 'land' ? 56 : 15), dik = 10;
+  const langs = s => duikPunt(s, p.dip);
+  const trog = duikAfstand(DUIK.boven + 9, p.dip), diepste = duikAfstand(onder, p.dip);
+  // Bij de start ligt de duikende plaat net onder de rand van de andere plaat.
+  const lengte = Math.max(diepste + 3, r.normalDistance * DUIK.schaal);
+  const plaat = reeks(60, f => langs(lengte * f));
+  const onderkant = reeks(60, f => { const [x,y,a] = langs(lengte * (1 - f)); return [x - dik * Math.sin(a), y + dik * Math.cos(a)]; });
+  // De bovenliggende plaat rust op de duikende plaat: van de trog tot zijn eigen onderkant.
+  const contact = reeks(20, f => langs(trog + (diepste - trog) * f)).map(([x,y]) => [x,y]);
+  const [tx,ty] = contact[0], helling = reeks(10, f => { const u = f * f * (3 - 2 * f); return [tx + 62 * f, ty + (upper - ty) * u]; });
+  const [mx,my] = langs(duikAfstand(DUIK.magma, p.dip));
+  const vulkaan = lengte > duikAfstand(DUIK.magma, p.dip), groei = vulkaan ? Math.min(1, .45 + (lengte - duikAfstand(DUIK.magma, p.dip)) / 70) : 0;
+  const vx = Math.max(mx + 8, tx + 84), hoogte = (overriding === 'land' ? 34 : 43) * groei;
+  const kust = helling.filter(([,y]) => y > seaLevel);
+  const zeeEinde = overriding === 'land' ? [[(kust.at(-1) ?? helling[0])[0] + 2, seaLevel]] : [[600, upper], [600, seaLevel]];
+  const zee = [[0, seaLevel], [0, DUIK.boven], ...reeks(12, f => langs(trog * f)).map(([x,y]) => [x,y]), ...kust, ...zeeEinde];
+  let g = vlak([...plaat.length ? [[0, DUIK.boven]] : [], ...plaat.map(([x,y]) => [x,y]), ...onderkant, [0, DUIK.boven + dik]], ocean, ink, 1.4);
+  g += vlak([...helling, [600, upper], [600, onder], [contact.at(-1)[0], onder], ...[...contact].reverse()], crustColor(overriding), ink, 1.4);
+  g += vlak(zee, sea);
+  if (vulkaan) {
+    g += path(`M${mx} ${my} C${mx+6} ${my-22} ${vx-3} ${upper+44} ${vx} ${upper-hoogte+8}`, 'none', heat, 4);
+    g += `<circle cx="${(mx+3).toFixed(1)}" cy="${(my-9).toFixed(1)}" r="5" fill="${heat}"/>`;
+    g += vlak([[vx-26,upper+1],[vx-4,upper-hoogte],[vx+4,upper-hoogte],[vx+26,upper+1]], crustColor(overriding), ink, 1.4) + line(vx, upper-hoogte, vx, upper+3, heat, 4);
+  }
+  for (let i=0;i<6;i++) {
+    const [x,y,a] = langs(trog + (lengte - trog) * (i+.5)/6);
+    if (lengte > trog + 10) g += `<circle data-beving cx="${(x - 4*Math.sin(a)).toFixed(1)}" cy="${(y + 4*Math.cos(a)).toFixed(1)}" r="${3.2+(i===Math.floor((time*1.6)%6)?2:0)}" fill="#76244a" stroke="#fff4e8"/>`;
+  }
+  const x = n => mirrored ? 600 - n : n, kant = mirrored ? 'end' : 'start';
+  return `<g ${mirrored ? 'transform="translate(600 0) scale(-1 1)"' : ''}>${g}</g>`
+    + (vulkaan ? text(x(vx + 14), 62, 'vulkanische boog', 15, kant) : text(x(350), 62, 'nog geen magma', 15, kant))
+    + line(x(tx - 3), ty - 8, x(120), 178, ink, 1.2) + text(x(112), 192, 'trog', 16, 'middle');
+}
+
+const aziatisch = '#c99a62';
+function botsing(r) {
+  const d = Math.min(1, r.normalDistance / 650), lagen = 5;
+  // De korst wordt in het midden korter en dus dikker: ongeveer een derde omhoog, de rest omlaag.
+  const bult = x => Math.exp(-(((x - 300) / 92) ** 2));
+  const boven = x => 100 - 38 * d * bult(x), bodem = x => 131 + 76 * d * bult(x);
+  // Overschuiving: Eurazië (rechts) schuift over India (links). De naad loopt schuin naar rechts de diepte in.
+  const naad = f => 300 + 118 * d * (f - .35);
+  const plooi = (x, f, kant) => d * bult(x) * 11 * Math.sin((x + kant * 13) / 11.5 + kant) * (1 - .55 * f);
+  const hoogte = (x, f, kant) => boven(x) + (bodem(x) - boven(x)) * f + plooi(x, f, kant) - (kant > 0 ? 7 * d * bult(x) * (1 - f) : 0);
+  let g = '';
+  for (const kant of [-1, 1]) {
+    const van = kant < 0 ? 0 : 230, tot = kant < 0 ? 400 : 600;
+    const knip = reeks(12, f => [naad(f * 1.15), hoogte(naad(f * 1.15), f * 1.15, 0)]);
+    const id = kant < 0 ? 'india' : 'eurazie', rand = kant < 0 ? 0 : 600;
+    g += `<clipPath id="${id}"><path d="M${rand} 20L${punten([[knip[0][0], 20], ...knip, [knip.at(-1)[0], 280]])}L${rand} 280Z"/></clipPath><g clip-path="url(#${id})">`;
+    for (let i = 0; i < lagen; i++) {
+      const lijn = f => reeks(110, u => { const x = van + (tot - van) * u; return [x, hoogte(x, f, kant)]; });
+      const kleur = kant < 0 ? [continent, '#8f6236'][i % 2] : [aziatisch, '#b38048'][i % 2];
+      g += vlak([...lijn(i / lagen), ...lijn((i + 1) / lagen).reverse()], kleur, '#5b3e31', .8);
+    }
+    g += path(`M${punten(reeks(110, u => { const x = van + (tot - van) * u; return [x, hoogte(x, 0, kant)]; }))}`, 'none', ink, 1.6) + '</g>';
+  }
+  g += path(`M${punten(reeks(12, f => [naad(f), hoogte(naad(f), f, 0)]))}`, 'none', '#7a1f1f', 2.6);
+  if (d > .15) {
+    const [ax, ay] = [naad(.5), hoogte(naad(.5), .5, 0)];
+    g += arrow(ax + 16, ay - 2, -17, -15, '#7a1f1f') + arrow(ax - 14, ay + 6, 17, 15, '#7a1f1f');
+  }
+  return g + text(300, Math.min(262, bodem(300) + 24), d > .1 ? 'dikkere korst' : 'twee continenten', 16, 'middle');
+}
+
+function rug(p, r, motion) {
+  // De zeebodem loopt naar de rug toe omhoog. Oude korst en nieuwe korst vormen samen één laag.
+  const hoogte = x => 138 - 20 * Math.exp(-Math.abs(x - 300) / 75), dik = 11, schaal = 1 / 3.5;
+  const laag = (a, b, kleur, stroke = 'none') => { const l = reeks(24, u => a + (b - a) * u); return vlak([...l.map(x => [x, hoogte(x)]), ...[...l].reverse().map(x => [x, hoogte(x) + dik])], kleur, stroke, 1); };
+  const onderrand = reeks(60, u => 600 * u);
+  let g = vlak([...onderrand.map(x => [x, hoogte(x) + dik - 1]), [600, 150], [0, 150]], 'url(#mantel)');
+  for (const [kant, afstand, soort] of [[-1, r.leftDistance, p.leftCrust], [1, r.rightDistance, p.rightCrust]]) {
+    const grens = 300 + kant * Math.min(300, afstand * schaal);
+    g += laag(grens, kant < 0 ? 0 : 600, crustColor(soort));
+    // Eén streep per 2 miljoen jaar. Hij ontstaat bij de rug en schuift met de plaat mee.
+    const tempo = r.tijd ? afstand * schaal / r.tijd : 0;
+    for (let oud = 0; oud < r.tijd - 1e-9 && tempo > 0; oud = Math.floor(oud / 2 + 1e-9) * 2 + 2) {
+      const eind = Math.min(r.tijd, Math.floor(oud / 2 + 1e-9) * 2 + 2);
+      const jong = r.tijd - eind, oudst = r.tijd - oud;
+      if (jong * tempo < 300) g += laag(300 + kant * jong * tempo, 300 + kant * Math.min(300, oudst * tempo), (oud / 2) % 2 ? '#c1d9df' : '#7fa9b5');
+    }
+    if (grens > 0 && grens < 600 && afstand > 0) g += line(grens, hoogte(grens), grens, hoogte(grens) + dik, ink, 1.6);
+  }
+  const rand = onderrand.map(x => [x, hoogte(x)]);
+  g += path(`M${punten(rand)}`, 'none', ink, 1.5) + path(`M${punten(onderrand.map(x => [x, hoogte(x) + dik]))}`, 'none', ink, 1.5);
+  g += path(`M262 246Q290 215 294 ${hoogte(294)+dik+16}Q296 ${hoogte(296)+2} 300 ${hoogte(300)-1}Q304 ${hoogte(304)+2} 306 ${hoogte(306)+dik+16}Q310 215 338 246Z`, heat);
+  if (r.normalDistance > 0) g += text(452, 172, 'nieuwe korst: strepen', 14, 'middle') + line(400, 163, 300 + Math.max(4, r.rightDistance * schaal * .6), hoogte(300) + dik, ink, 1.1);
+  return g + arrow(300, 222 + motion * 9, 0, -29, '#851e18') + text(345, 234, 'opwellend materiaal', 16);
+}
+
+function crossSection(p, r, time, namen) {
   const lx = top(p.leftCrust), rx = top(p.rightCrust);
   const a = thickness(p.leftCrust), b = thickness(p.rightCrust);
   const lc = crustColor(p.leftCrust), rc = crustColor(p.rightCrust);
   const distance = Math.min(1, r.normalDistance / 650);
   const motion = time > 0 ? Math.sin(time * 1.8) : 0;
   let sections = '';
-  if (r.process === 'ridge' || r.process === 'rift') {
+  if (r.process === 'ridge') {
+    sections += rug(p, { ...r, tijd: time }, motion);
+  } else if (r.process === 'rift') {
     const spread = 8 + 36 * distance;
-    const crest = r.process === 'ridge' ? 118 : 142;
+    const crest = 142;
     sections += path(`M0,${lx} H165 Q225,${lx} ${300-spread},${crest} L${300-spread},${crest+a} Q225,${lx+a} 165,${lx+a} H0Z`,lc,ink,1.3);
     sections += path(`M600,${rx} H435 Q375,${rx} ${300+spread},${crest} L${300+spread},${crest+b} Q375,${rx+b} 435,${rx+b} H600Z`,rc,ink,1.3);
-    if (r.process === 'ridge') {
-      sections += path(`M${300-spread},128 Q300,111 ${300+spread},128 L${300+spread},138 Q300,121 ${300-spread},138Z`,'#6995a1',ink);
-      for (let i=1;i<=5;i++) {
-        for (const [direction, travel] of [[-1,r.leftDistance],[1,r.rightDistance]]) {
-          const offset = 12 + i/5 * Math.min(115,travel/3.5);
-          const y = 127 + offset * .09;
-          sections += line(300+direction*offset,y,300+direction*offset,y+8,i%2?'#c1d9df':'#214b5f',3);
-        }
-      }
-    }
     sections += path('M268 245 Q291 220 296 157 L304 157 Q309 220 332 245Z',heat);
     sections += arrow(300,216+motion*9,0,-29,'#851e18')+text(322,227,'opwellend materiaal',16);
   } else if (r.process === 'collision') {
-    const peak = 106 - 39 * distance;
-    const foot = 156 + 47 * distance;
-    sections += path(`M0 111H159 L210 102 244 ${peak+17} 267 ${peak+27} 304 ${peak} 328 ${peak+9} 352 ${peak-5} 377 ${peak+23} 441 111H600V143H435Q354,${foot} 300,${foot} Q245,${foot} 166,143H0Z`,continent,ink,1.4);
-    for (let i=0;i<4;i++) sections += path(`M165,${119+5*i} Q235,${122+5*i} 270,${103+5*i-distance*15} T433,${123+6*i}`,'none','#5b3e31',1.8);
-    sections += text(300,foot+24,'dikkere korst',16,'middle');
+    sections += botsing(r);
   } else if (r.process === 'subduction') {
-    const mirrored = r.subducting === 'right';
-    const overriding = mirrored ? p.leftCrust : p.rightCrust;
-    const upper = top(overriding);
-    const reach = 304 + 83 * distance;
-    const bottom = Math.min(275, 158 + r.slabDepth * .26);
-    const volcano = upper - (overriding === 'land' ? 34 : 43);
-    sections += `<g ${mirrored ? 'transform="translate(600 0) scale(-1 1)"' : ''}>`;
-    sections += path(`M0 137H167 Q229 137 259 157 Q296 164 ${reach} ${bottom} L${reach-10} ${bottom+10} Q282 176 252 167 Q221 147 167 147H0Z`,ocean,ink,1.4);
-    sections += path(`M258 154 Q307 ${upper} 349 ${upper} L385 ${volcano} 419 ${upper} H600V${upper+32}H392 Q322 ${upper+32} 274 158Z`,crustColor(overriding),ink,1.4);
-    sections += path(`M367 ${upper} L385 ${volcano} 405 ${upper}Z`,heat,ink);
-    sections += path(`M${320+17*distance} ${168+25*distance} Q374 153 385 ${volcano+10}`,'none',heat,4);
-    for (let i=0;i<5;i++) {
-      const t=(i+1)/6;
-      sections += `<circle cx="${266+(reach-266)*t}" cy="${160+(bottom-160)*t*t}" r="${3.2+(i===Math.floor((time*1.6)%5)?2:0)}" fill="#76244a" stroke="#fff4e8"/>`;
-    }
-    sections += '</g>'+text(mirrored?180:420,volcano-7,'vulkanische boog',15,mirrored?'end':'start');
-    sections += text(mirrored?430:170,167,'trog',16,mirrored?'end':'start');
+    sections += subductie(p, r, time);
   } else {
     const leftOffset = r.slipDirection * Math.min(58, r.slipDistance * p.leftSpeed / ((p.leftSpeed+p.rightSpeed || 1)*7));
     const rightOffset = r.slipDirection * Math.min(58, r.slipDistance * p.rightSpeed / ((p.leftSpeed+p.rightSpeed || 1)*7));
@@ -192,6 +269,7 @@ function crossSection(p, r, time) {
     sections += path(`M35,${202+leftOffset*.65} H292 M308,${202-rightOffset*.65} H566`,'none','#8a6245',5);
     sections += arrow(186,202+leftOffset*.65,0,r.slipDirection*p.leftSpeed*4)+arrow(414,202-rightOffset*.65,0,-r.slipDirection*p.rightSpeed*4);
     sections += text(300,254,'bovenaanzicht van dezelfde breuk',15,'middle');
+    if (namen && !p.verbergNaam) sections += text(24,168,namen[0],14)+text(576,168,namen[1],14,'end')+arrow(40,258,0,-30)+text(52,248,'noord',13);
   }
   if (p.boundary !== 'transform') {
     const direction = p.boundary === 'open' ? -1 : 1;
@@ -204,13 +282,13 @@ function crossSection(p, r, time) {
     <g clip-path="url(#frame)">${rect(14,46,572,222,'url(#mantel)')}${rect(14,46,572,seaLevel-46,sky)}${seaBand(p,r)}${sections}</g>`;
 }
 
-export function plateView(p, sim, fmt) {
+export function plateView(p, sim, fmt, namen) {
   const r = platesAt(p, sim.time);
   let caption = `${processName[r.process]}. ${crust[p.leftCrust].label} links en ${crust[p.rightCrust].label.toLowerCase()} rechts.`;
   if (r.process === 'subduction') caption += r.subducting === 'left' ? ' De linkerplaat duikt onder.' : ' De rechterplaat duikt onder.';
   if (r.process === 'transform') caption += ' De twee markeringen verschuiven langs dezelfde breuk.';
-  const legend = [[crustColor(p.leftCrust), crust[p.leftCrust].label + ' (links)'], [crustColor(p.rightCrust), crust[p.rightCrust].label + ' (rechts)']];
-  return { svg: crossSection(p,r,sim.time), height: 280, legend, caption, metrics: [
+  const legend = [[crustColor(p.leftCrust), crust[p.leftCrust].label + ' (links)'], [r.process === 'collision' ? aziatisch : crustColor(p.rightCrust), crust[p.rightCrust].label + ' (rechts)']];
+  return { svg: crossSection(p,r,sim.time,namen), height: 280, legend, caption, metrics: [
     ['Modeltijd', fmt(sim.time,2)+' miljoen jaar'],
     [p.boundary === 'open' ? 'Uit elkaar' : 'Naar elkaar toe', fmt(r.normalDistance,0)+' km'],
     ['Langs de grens', fmt(r.slipDistance,0)+' km'],
@@ -230,8 +308,8 @@ export function quakeView(p, sim, fmt) {
   ].map(([radius,color,style]) => `<circle cx="${x}" cy="${y}" r="${radius*scale}" fill="none" stroke="${color}" stroke-width="3" ${style}/>`).join('');
   const key = `${line(305,58,334,58,'#175eb0',3)}${text(341,63,'P-golf',15)}${line(430,58,459,58,'#972d58',3,'stroke-dasharray="6 4"')}${text(466,63,'S-golf',15)}`;
   return { svg: `${stripes}${rect(0,0,600,316,'#eef5f7')}${text(19,32,'Aardbeving en meetstation',23)}
-    <g clip-path="url(#frame)">${rect(14,surface,572,166,'url(#mantel)')}
-    ${line(20,surface,580,surface,ink,3)}${path(`M${x-.55*(263-y)} 263L${x+.55*(y-surface)} ${surface}`,'none','#6d463b',5)}${pulses}
+    <clipPath id="grond"><rect x="14" y="${surface}" width="572" height="166"/></clipPath><g clip-path="url(#frame)">${rect(14,surface,572,166,'url(#mantel)')}
+    ${line(20,surface,580,surface,ink,3)}${path(`M${x-.55*(263-y)} 263L${x+.55*(y-surface)} ${surface}`,'none','#6d463b',5)}<g clip-path="url(#grond)">${pulses}</g>
     ${line(x,surface,x,y,ink,1.6,'stroke-dasharray="4 4"')}
     ${line(x,y,sx,surface,'#394d61',1.3,'stroke-dasharray="4 5"')}
     <circle cx="${x}" cy="${surface}" r="5" fill="#fff" stroke="${ink}" stroke-width="2"/>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterbalans en watertekort – grondwater, irrigatie en stuwdammen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/waterbalans/index.html">
+<meta name="description" content="Pomp grondwater op en kijk wat er gebeurt. Maak een waterbalans, vergelijk irrigatie en bouw een stuwdam.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage{position:relative}.stage .op{position:absolute;inset:0;width:100%;height:100%}.stage .akker{opacity:0;transition:opacity .8s}.stage .akker.droog{opacity:1}@media (prefers-reduced-motion:reduce){.stage .akker{transition:none}}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Waterbalans en watertekort <small>hoeveel water kun je gebruiken?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=waterbalans">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: cijfers, model en bronnen</summary>
+    <p><b>De put.</b> Twee beelden, gemaakt met AI (ChatGPT), liggen precies op elkaar. Het model is sterk vereenvoudigd: van de neerslag boven 150 mm zakt een vijfde deel in de grond, en er is 700 mm water boven de onderkant van het filter. In het echt zakt het water het sterkst rond de put en stroomt er grondwater van opzij toe. De hoogte in het beeld is niet op schaal.</p>
+    <p><b>De balans, de stuwdam en de rivier</b> gaan over verzonnen gebieden. Verdamping is 75% van de neerslag met een maximum van 550 mm. Verdamping uit het stuwmeer en vertraging in de rivier tellen niet mee.</p>
+    <p><b>Irrigatie.</b> 60, 75 en 90 procent zijn richtwaarden voor het veld uit de <a href="https://www.fao.org/3/T7202E/t7202e08.htm">FAO-handleiding, tabel 8</a>. Verlies in kanalen komt daar nog bij. Water dat wegzakt, is niet altijd weg: het kan het grondwater weer aanvullen. Hoeveel van het verlies verdampt en hoeveel wegzakt, is een schatting voor de tekening.</p>
+    <p><b>Bewegende tekeningen.</b> Het aantal druppels past bij de cijfers. De hoogte van het stuwmeer volgt uit wat er elke maand in- en uitstroomt. Afstanden, diepte en tempo zijn niet op schaal: een jaar bij de dam duurt vijftien seconden.</p>
+    <p><b>Landbouw: 72 procent</b> van de onttrekking van zoet water wereldwijd, volgens het <a href="https://unstats.un.org/sdgs/report/2026/Goal-06/">SDG-rapport 2026 van de VN</a>.</p>
+    <p><b>Aralmeer.</b> Er is nu nog een klein noordelijk deel dat sinds 2005 met een dam op peil blijft. De beelden van 1964 en 2026 zijn van verschillende satellieten en op een andere manier gemaakt.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De beelden zijn verkleind of bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Pomp grondwater op en zie het zakken. Stel een waterbalans op, vergelijk geulen, sproeiers en druppelirrigatie en bouw een stuwdam. Ontdek het Aralmeer, verzilting en het verschil tussen fysiek en economisch watertekort.</p>
+<p>Aardrijkskunde · Duurzaamheid · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een waterbalans opstellen en uitleggen wanneer watergebruik duurzaam is.</li><li>Je kunt manieren van irrigatie vergelijken en verzilting uitleggen.</li><li>Je kunt uitleggen wat een stuwdam doet met de rivier en met landen in de benedenloop.</li><li>Je kunt fysiek en economisch watertekort onderscheiden en oplossingen beoordelen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/voetafdruk/index.html">Voetafdruk en verborgen water</a></li><li><a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a></li><li><a href="../../aardrijkskunde/klimaattop/index.html">Klimaattop</a></li><li><a href="../../aardrijkskunde/grondstof-tot-product/index.html">Van grondstof tot product</a></li><li><a href="../../aardrijkskunde/waar-zet-je-het/index.html">Waar zet je het neer?</a></li><li><a href="../../aardrijkskunde/dag-van-een-appje/index.html">De dag van een appje</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

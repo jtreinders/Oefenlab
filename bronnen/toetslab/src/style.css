@@ -128,3 +128,4 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 .taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
 .taal-tekens button{min-width:44px}
+.wordkeuze{border-top:1px solid var(--ol-line);padding-top:10px;display:grid;gap:4px}

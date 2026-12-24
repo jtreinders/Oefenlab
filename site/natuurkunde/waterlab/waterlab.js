@@ -7,6 +7,7 @@ import {BAK,AANTAL,VLOEISTOFLIJN,maakFaseModel,stelFaseTemperatuur,stapFaseModel
 import {nieuweOvergangsloep,stelLoep,stapOvergangsloep,loepBeeld} from './overgangsloep.js';
 import {branderSVG} from '../../gedeeld/brander.js';
 import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
+import {KOOKVERGELIJK, kookmomentBellen} from './uitleg-fasen.js';
 
 /* ================= hulpjes ================= */
 const $ = s => document.querySelector(s);
@@ -39,16 +40,16 @@ const OVERGANGEN = [
   {n: 'stollen', van: 'vloeibaar', naar: 'vast', w: 'eraf', vb: 'Water bevriest tot ijs onder 0 °C. Bij water zeg je ook: bevriezen.'},
   {n: 'verdampen', van: 'vloeibaar', naar: 'gas', w: 'erbij', vb: 'Een plas regenwater verdwijnt langzaam.'},
   {n: 'condenseren', van: 'gas', naar: 'vloeibaar', w: 'eraf', vb: 'In een koude nacht ontstaan druppels op het gras: dauw.'},
-  {n: 'rijpen', van: 'gas', naar: 'vast', w: 'eraf', vb: 'Bij strenge kou ontstaan ijskristallen op takken: rijp.'},
+  {n: 'rijpen', van: 'gas', naar: 'vast', w: 'eraf', vb: 'Op koude takken onder het vriespunt kan waterdamp direct ijskristallen vormen: rijp.'},
   {n: 'vervluchtigen', van: 'vast', naar: 'gas', w: 'erbij', vb: 'Een laag sneeuw verdwijnt langzaam, ook als het vriest.'},
 ];
 const NEERSLAG = [
   {n: 'regen', f: 'vloeibaar', b: 'druppels water die uit de wolken vallen', o: 'Waterdamp condenseert in de wolk tot druppels. Zijn ze zwaar genoeg, dan vallen ze.'},
-  {n: 'dauw', f: 'vloeibaar', b: 'kleine waterdruppeltjes die ’s ochtends op grassprieten en bladeren zitten', o: 'In een koele nacht condenseert waterdamp uit de lucht op het gras.'},
+  {n: 'dauw', f: 'vloeibaar', b: 'kleine waterdruppeltjes die ’s ochtends op grassprieten en bladeren zitten', o: 'In een koele nacht condenseert onzichtbare waterdamp uit de lucht tot vloeibare druppeltjes op het gras.'},
   {n: 'sneeuw', f: 'vast', b: 'zeshoekige ijskristallen die uit de wolken dwarrelen', o: 'Hoog in een koude wolk rijpt waterdamp tot ijskristallen.'},
   {n: 'hagel', f: 'vast', b: 'harde bolletjes ijs die uit een buienwolk vallen', o: 'Druppels gaan in een buienwolk op en neer en bevriezen laag voor laag.'},
-  {n: 'rijp', f: 'vast', b: 'heel veel kleine ijskristallen op takken en stengels', o: 'Bij strenge kou rijpt waterdamp direct tot ijskristallen.'},
-  {n: 'ijzel', f: 'vast', b: 'een glad laagje ijs dat ontstaat als zeer koude regen op bevroren grond valt', o: 'De regen stolt zodra hij de bevroren grond raakt.'},
+  {n: 'rijp', f: 'vast', b: 'heel veel kleine ijskristallen op takken en stengels', o: 'Als een oppervlak koud genoeg is, verandert waterdamp daar direct in ijskristallen (rijpen), zonder eerst vloeibaar te worden.'},
+  {n: 'ijzel', f: 'vast', b: 'een vaak helder, glad ijslaagje om een tak of op de grond na bevriezende regen', o: 'Bij ijzel stollen regendruppels op een oppervlak; vaak zijn de druppels nog vloeibaar terwijl hun temperatuur al onder 0 °C ligt (onderkoeld).'},
 ];
 const STOFFEN = [
   {n: 'water', s: 0, k: 100}, {n: 'alcohol', s: -114, k: 78}, {n: 'kwik', s: -39, k: 357},
@@ -379,6 +380,19 @@ function tekenNeerslag() {
     else if (licht) s += `<text x="${kx + 80}" y="${ky + 180}" font-size="22" font-weight="700" text-anchor="middle">?</text>`;
   });
   return s;
+}
+
+// Echte waarnemingen: alleen de ijsvorm is zichtbaar, niet de eerdere faseovergang.
+function neerslagVergelijking() {
+  return `<section class="neerslag-vergelijking" aria-label="Rijp en ijzel vergelijken">
+    <h3>Beide zijn ijs. Hoe ontstonden ze?</h3>
+    <div class="neerslag-paar">
+      <figure><a href="./beeld/rijp.webp" target="_blank" rel="noopener"><img src="./beeld/rijp.webp" width="1200" height="800" loading="lazy" alt="Tak met een ruwe witte laag van losse ijskristallen."></a><figcaption><b>Rijp</b> – witte, ruwe kristallen op een tak. <p>Waterdamp (gas) → ijs (vast): <b>rijpen</b>.</p><small>W.carter (Ann-Sophie Qvarnström), <a href="https://commons.wikimedia.org/wiki/File:Hoar_frost_on_a_branch_in_Tuntorp_7.jpg" target="_blank" rel="noopener">bron</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Verkleind, WebP.</small></figcaption></figure>
+      <figure><a href="./beeld/ijzel.webp" target="_blank" rel="noopener"><img src="./beeld/ijzel.webp" width="1200" height="900" loading="lazy" alt="Boomtakken omhuld door helder ijs met een ijspegel."></a><figcaption><b>IJzel</b> – een laag helder ijs rondom de tak. <p>Regendruppels (vloeibaar) → ijs (vast): <b>stollen</b>.</p><small>Davepark (David Park), <a href="https://commons.wikimedia.org/wiki/File:Freezing_rain_branch.JPG" target="_blank" rel="noopener">bron</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>. Verkleind, WebP.</small></figcaption></figure>
+    </div>
+    <p class="small">Twee echte foto’s, op verschillende locaties en momenten en niet op dezelfde schaal. Je ziet het ijs; de faseovergang zelf is niet gefotografeerd. Tik op een foto om die te vergroten.</p>
+    <details class="uitklap"><summary>Controlevraag: bij welke foto was het water eerst vloeibaar?</summary><p><b>IJzel.</b> Regendruppels zijn vloeibaar en stollen. Bij gewone rijp gaat waterdamp direct over in ijs.</p></details>
+  </section>`;
 }
 
 /* ================= beeld: fasebalk (smeltpunt en kookpunt van een stof) ================= */
@@ -758,14 +772,6 @@ function nieuweVraag() {
   render();
   vraagInBeeld();
 }
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld() {
-  if (!matchMedia('(max-width:880px)').matches) return;
-  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
-  if (!l || !v) return;
-  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
-  if (d < 0) window.scrollBy(0, d);
-}
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hintHTML(tekst) {
   if (R.support === 'none') return '';
@@ -965,7 +971,7 @@ function vrijNeerslag() {
   const i = V.ns.licht, n = NEERSLAG[i];
   $('#left').innerHTML = vrijKop('Neerslag', 'Klik op een soort neerslag. Je ziet hoe het ontstaat en of het vast of vloeibaar is.') + `
     <div class="kaartjes" role="group" aria-label="Soort neerslag">${NEERSLAG.map((x, k) => `<button type="button" class="btn sec" data-n="${k}" aria-pressed="${k === i}">${x.n}</button>`).join('')}</div>
-    <div class="fb info" aria-live="polite">${n ? `<b>${n.n[0].toUpperCase() + n.n.slice(1)}</b> (${n.f}): ${n.b}. ${n.o}` : 'Kies een soort neerslag.'}</div></section>${ondNav(renderVrij)}`;
+    <div class="fb info" aria-live="polite">${n ? `<b>${n.n[0].toUpperCase() + n.n.slice(1)}</b> (${n.f}): ${n.b}. ${n.o}` : 'Kies een soort neerslag.'}</div>${n && ['rijp','ijzel'].includes(n.n) ? neerslagVergelijking() : ''}</section>${ondNav(renderVrij)}`;
   document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { V.ns.licht = +b.dataset.n; vrijNeerslag(); });
   zetCaption('Neerslag', 'Regen en dauw zijn vloeibaar. Sneeuw, hagel, rijp en ijzel zijn vast.');
   tekenScene(); bindOnderdeel(renderVrij); bindNav(renderVrij);
@@ -1037,14 +1043,14 @@ function vrijOvergang() {
    ===================================================================== */
 const WALKS = {
   fasen: [
-    {t: 'Drie fasen', p: 'Water kan <b>vast</b> zijn (ijs), <b>vloeibaar</b> (water) of een <b>gas</b> (waterdamp). Deze drie toestanden heten <b>fasen</b>.', zet: () => { panVraag('ijs0'); }},
-    {t: 'Vast: ijs', p: 'IJs heeft een eigen vorm. In het vergrootglas zie je: de moleculen zitten op <b>vaste plaatsen</b>, in een regelmatig patroon. Ze trillen een beetje.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
-    {t: 'Vloeibaar: water', p: 'Water heeft geen eigen vorm: het neemt de vorm van het glas aan. De moleculen bewegen <b>langs elkaar</b>.', zet: () => { panVraag('water'); V.kijk = 'water'; }},
-    {t: 'Gas: waterdamp', p: 'Waterdamp is <b>onzichtbaar</b>. De moleculen zitten ver uit elkaar en bewegen vrij. Het witte wolkje boven kokend water is géén damp: dat zijn kleine <b>druppeltjes</b>.', zet: () => { panVraag('koken', {gas: true}); V.kijk = 'lucht'; }},
+    {t: 'Drie fasen', p: 'Water kan <b>vast</b> zijn (ijs), <b>vloeibaar</b> (water) of een <b>gas</b> (waterdamp). Deze drie toestanden heten <b>fasen</b>. In alle drie de fasen blijven het H₂O-moleculen; de moleculen zelf worden niet groter of kleiner. Hun beweging en onderlinge afstand veranderen.', zet: () => { panVraag('ijs0'); }},
+    {t: 'Vast: ijs', p: 'IJs heeft een eigen vorm. In het vergrootglas zie je: de moleculen zitten in een regelmatig patroon. Ze staan niet stil: ze <b>trillen rond hun vaste plek</b>.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
+    {t: 'Vloeibaar: water', p: 'Water heeft geen eigen vorm: het neemt de vorm van het glas aan. De moleculen zitten dicht bij elkaar, maar bewegen <b>langs elkaar</b> en wisselen van buren.', zet: () => { panVraag('water'); V.kijk = 'water'; }},
+    {t: 'Gas: waterdamp', p: 'Waterdamp is <b>onzichtbaar</b>. De H₂O-moleculen zijn even groot als die in ijs of water. Ze zitten ver uit elkaar en bewegen vrij tussen botsingen. Het witte wolkje boven kokend water is géén damp: dat zijn kleine <b>druppeltjes</b>.', zet: () => { panVraag('koken', {gas: true}); V.kijk = 'lucht'; }},
     {t: 'Kristalstructuur', p: 'Veel vaste stoffen hebben een <b>kristalstructuur</b>: een vast, regelmatig patroon. Bij ijs is dat een <b>zeshoek</b>. Daarom heeft een sneeuwkristal altijd zes armen.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
     {t: 'PLUS: ijs drijft', p: 'Het zeshoekige patroon is <b>open</b>. Daardoor neemt ijs meer ruimte in dan dezelfde massa water. De <b>dichtheid</b> van ijs is kleiner: ijs drijft.', zet: () => { panVraag('ijs0'); V.kijk = 'water'; }},
   ],
-  neerslag: NEERSLAG.map((n, i) => ({t: n.n[0].toUpperCase() + n.n.slice(1), p: `${n.n[0].toUpperCase() + n.n.slice(1)}: ${n.b}. ${n.o} ${n.n[0].toUpperCase() + n.n.slice(1)} is <b>${n.f}</b>.`, zet: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }})),
+  neerslag: NEERSLAG.map((n, i) => ({t: n.n[0].toUpperCase() + n.n.slice(1), neerslagVergelijk: ['rijp','ijzel'].includes(n.n), p: `${n.n[0].toUpperCase() + n.n.slice(1)}: ${n.b}. ${n.o} ${n.n[0].toUpperCase() + n.n.slice(1)} is <b>${n.f}</b>.`, zet: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }})),
   thermo: [
     {t: 'Reservoir', p: 'Onderin zit het <b>reservoir</b>: een ruimte met een voorraad vloeistof, meestal gekleurde alcohol.', zet: () => thermoVraag({licht: 'reservoir'})},
     {t: 'Stijgbuis', p: 'Daarboven zit de <b>stijgbuis</b>: een heel smal, doorzichtig buisje.', zet: () => thermoVraag({licht: 'stijgbuis'})},
@@ -1067,7 +1073,8 @@ const WALKS = {
     {t: 'Je verwarmt water', p: 'Het bekerglas staat op een gaasje boven de brander. De thermometer staat in het water. Het water wordt steeds warmer.', zet: () => panVraag('water', {T: 24, gas: true})},
     {t: 'Luchtbelletjes', p: 'Bij ongeveer 40 °C zie je <b>kleine luchtbelletjes</b> op de bodem en tegen de wand. Er zit lucht opgelost in water. Die lucht gaat eruit. Het water kookt nog niet.', zet: () => panVraag('water', {T: 58, gas: true, houd: true})},
     {t: 'Dampbellen die verdwijnen', p: 'Bij bijna 100 °C ontstaan onderin <b>grote dampbellen</b>. Daarin zit waterdamp. Bovenin is het water nog iets koeler. Daar worden de bellen weer water: ze verdwijnen.', zet: () => panVraag('heet', {T: 93, gas: true, houd: true})},
-    {t: 'Het water kookt', p: 'Bij <b>100 °C</b> halen de dampbellen het oppervlak. Ze barsten open. Het water <b>kookt</b>. Waterdamp is onzichtbaar. Het witte wolkje erboven bestaat uit kleine waterdruppeltjes.', zet: () => panVraag('koken', {gas: true})},
+    {t: 'Het water kookt', p: 'Bij normale luchtdruk kookt water bij <b>100 °C</b>. Bij koken ontstaan ook <b>bellen met waterdamp in de vloeistof</b>. Die halen het oppervlak en barsten open. Waterdamp is onzichtbaar. Het witte wolkje erboven bestaat uit kleine waterdruppeltjes.', zet: () => { panVraag('koken', {gas: true, kijk: 'oppervlak'}); BELLEN.push(...kookmomentBellen(G, niveau())); }},
+    {t: 'Verdampen of koken?', p: 'Vloeibaar water kan al bij 20 °C verdampen. Sommige H₂O-moleculen ontsnappen aan het wateroppervlak. Bij koken gebeurt dat óók in de vloeistof: daar ontstaan dampbellen. Vergelijk de twee beelden bij dezelfde vergroting. H₂O blijft H₂O; alleen de beweging en afstanden veranderen.', vergelijk: true, zet: () => zetKookVergelijking()},
     {t: 'De temperatuur blijft 100 °C', p: 'Je laat de brander aan. Toch blijft de temperatuur 100 °C. In het diagram zie je een <b>vlak stuk</b>. De warmte gaat naar het verdampen.', zet: () => { panVraag('koken', {gas: true}); V.snel = 40; zetSnel(); }},
   ],
   punten: [
@@ -1079,7 +1086,13 @@ const WALKS = {
     {t: 'PLUS: het diagram', p: 'In een temperatuur-tijddiagram zie je twee <b>vlakke stukken</b>. Op het eerste <b>smelt</b> de stof, op het tweede <b>kookt</b> hij. Zolang dat duurt, blijft de temperatuur gelijk.', zet: () => { zetBeeld('pan', {grafiek: maakCurve(STOFFEN[0], {begin: -20, eind: 120})}); V.graf.plateauNamen = false; zetCaption('Temperatuur-tijddiagram van water', 'Eerst ijs, dan water, dan waterdamp.'); }},
   ],
 };
-let WI = 0, SPEEL = null;
+let WI = 0, SPEEL = null, kookKeuze = null;
+function zetKookVergelijking(keuze = 'verdampen') {
+  const v = KOOKVERGELIJK[keuze];
+  panVraag(v.soort, v.opt);
+  if (v.opt.gas) BELLEN.push(...kookmomentBellen(G, niveau()));
+  tekenScene(); tekenGrafiek(); tekenCaption();
+}
 function renderUitleg() {
   if (OND === 'door') OND = 'fasen';
   const W = WALKS[OND]; WI = klem(WI, 0, W.length - 1); const w = W[WI];
@@ -1087,16 +1100,28 @@ function renderUitleg() {
     <div class="small">Stap ${WI + 1} van ${W.length}</div>
     <div class="walkdots" role="group" aria-label="Stappen">${W.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === WI ? 'aria-current="step"' : ''} data-i="${i}"></button>`).join('')}</div>
     <div class="wstep"><h3><span class="num">${WI + 1}</span>${w.t}</h3><p>${w.p}</p></div>
+    ${w.vergelijk ? `<div class="wstep"><p><b>Controleer:</b> Een natte doek droogt bij 20 °C. Waar verandert het vloeibare water in waterdamp?</p>
+      <div class="choices" role="group" aria-label="Kies en vergelijk">${Object.entries(KOOKVERGELIJK).map(([id, v]) => `<button type="button" class="choice" data-kookvergelijk="${id}" aria-pressed="${id === kookKeuze}">${v.label}</button>`).join('')}</div>
+      <div class="fb ${kookKeuze ? KOOKVERGELIJK[kookKeuze].goed ? 'good' : 'bad' : ''}" id="kookvergelijk-fb" aria-live="polite">${kookKeuze ? `<b>${KOOKVERGELIJK[kookKeuze].goed ? 'Goed!' : 'Let op:'}</b> ${KOOKVERGELIJK[kookKeuze].feedback}` : ''}</div>
+      <p class="small">Kies beide antwoorden om de twee situaties te bekijken. Zet het vergrootglas aan als je het niet ziet. Je bekijkt een momentopname; er is geen score.</p></div>` : ''}
+    ${w.neerslagVergelijk ? neerslagVergelijking() : ''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === W.length - 1 ? 'disabled' : ''}>Volgende →</button>
       <button type="button" class="btn sec" id="wspeel">${SPEEL ? '■ Stoppen' : '▶ Speel alles af'}</button></div>
     <p class="small">Pijltjestoetsen werken ook.</p></section>${ondNav(() => { WI = 0; zetWalk(); })}`;
+  document.querySelectorAll('[data-kookvergelijk]').forEach(b => b.onclick = () => {
+    stopSpeel(); kookKeuze = b.dataset.kookvergelijk; zetKookVergelijking(kookKeuze);
+    const v = KOOKVERGELIJK[kookKeuze], fb = $('#kookvergelijk-fb');
+    document.querySelectorAll('[data-kookvergelijk]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    fb.className = 'fb ' + (v.goed ? 'good' : 'bad'); fb.innerHTML = `<b>${v.goed ? 'Goed!' : 'Let op:'}</b> ${v.feedback}`;
+    $('#wspeel').textContent = '▶ Speel alles af';
+  });
   $('#wvor').onclick = () => { stopSpeel(); ga(WI - 1); }; $('#wvol').onclick = () => { stopSpeel(); ga(WI + 1); };
   document.querySelectorAll('.walkdots [data-i]').forEach(b => b.onclick = () => { stopSpeel(); ga(+b.dataset.i); });
   $('#wspeel').onclick = () => { if (SPEEL) { stopSpeel(); renderUitleg(); return; } ga(0); SPEEL = setInterval(() => { if (V.pauze) return; if (WI >= WALKS[OND].length - 1) { stopSpeel(); renderUitleg(); return; } ga(WI + 1); }, 7000); renderUitleg(); };
   bindOnderdeel(() => { WI = 0; zetWalk(); }); bindNav(() => { WI = 0; zetWalk(); });
 }
 function ga(i) { WI = klem(i, 0, WALKS[OND].length - 1); zetWalk(); }
-function zetWalk() { V.snel = 8; zetSnel(); const w = WALKS[OND][WI]; w.zet(); if (!CAP && V.beeld !== 'pan') zetCaption(w.t, ''); renderUitleg(); }
+function zetWalk() { kookKeuze = null; V.snel = 8; zetSnel(); const w = WALKS[OND][WI]; w.zet(); if (!CAP && V.beeld !== 'pan') zetCaption(w.t, ''); tekenScene(); tekenGrafiek(); tekenCaption(); renderUitleg(); }
 function stopSpeel() { if (SPEEL) { clearInterval(SPEEL); SPEEL = null; } }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight') { stopSpeel(); ga(WI + 1); } if (e.key === 'ArrowLeft') { stopSpeel(); ga(WI - 1); } });

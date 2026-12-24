@@ -51,6 +51,33 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
       if (sw > w + 1) fout.push(`${w}: ${id} horizontaal scrollen (${sw} px)`);
     }
+    // De echte nieuwe Uitleg-route: beide temperaturen, pauze/reduced motion, feedback zonder score.
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.goto(`${BASE}?tab=uitleg&onderdeel=koken`);
+    await p.waitForFunction(()=>window.WATERLAB);
+    await p.locator('.walkdots [data-i="4"]').click();
+    await p.locator('[data-kookvergelijk="verdampen"]').waitFor();
+    await p.locator('#pauze').click();
+    const vergelijkBellen = p.locator('#scene ellipse[fill="url(#water-dampbel)"]');
+    const voortgang = await p.evaluate(()=>localStorage.getItem('waterlab-voortgang'));
+    if (await vergelijkBellen.count() || !await p.evaluate(()=>WATERLAB.S.T===20&&WATERLAB.V.kijk==='oppervlak'&&WATERLAB.V.pauze))
+      fout.push(`${w}: vergelijkingsbeeld start niet bij verdamping zonder dampbellen`);
+    await p.locator('[data-kookvergelijk="koken"]').click();
+    if (!await p.locator('#kookvergelijk-fb.bad').count() || !await vergelijkBellen.count() ||
+        !await p.evaluate(()=>WATERLAB.S.T===100&&WATERLAB.S.gas&&WATERLAB.V.pauze))
+      fout.push(`${w}: bij koken ontbreken dampbellen, temperatuur of feedback in gepauzeerd beeld`);
+    await p.locator('[data-kookvergelijk="verdampen"]').click();
+    if (!await p.locator('#kookvergelijk-fb.good').count() || await vergelijkBellen.count() ||
+        !await p.evaluate(()=>WATERLAB.S.T===20&&!WATERLAB.S.gas&&WATERLAB.V.pauze))
+      fout.push(`${w}: terugschakelen naar verdampen werkt niet`);
+    if (voortgang !== await p.evaluate(()=>localStorage.getItem('waterlab-voortgang')) ||
+        await p.evaluate(()=>document.documentElement.scrollWidth) > w + 1)
+      fout.push(`${w}: uitleg wijzigt voortgang of veroorzaakt horizontaal scrollen`);
+    await p.locator('#wvol').click();
+    if (await p.locator('[data-kookvergelijk]').count()) fout.push(`${w}: volgende uitlegstap toont nog de vergelijking`);
+    await p.locator('#wvor').click();
+    if (await p.locator('#kookvergelijk-fb').textContent()) fout.push(`${w}: herhaalde uitleg houdt oude feedback vast`);
+    await p.emulateMedia({reducedMotion:'no-preference'});
     // Branderproef: echte verandering van massa, twee vlakke stukken, één voorspelling.
     await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`);
     await p.locator('#vkies').selectOption('ijs0');

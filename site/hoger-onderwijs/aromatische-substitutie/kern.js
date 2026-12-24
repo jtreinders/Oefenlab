@@ -122,8 +122,11 @@ export function mechanisme(sid,rid){
   f.push(sig(5,[[2,3],[4,5]],[{van:['a','B'],naar:['a','H'],bocht:.3},{van:['b','r1','H'],naar:['b','r1','r6'],bocht:.8}],
     `Resonantievorm 3: de + op het andere ortho-C-atoom.${yTekst(5)} Stap 3. Een base (${B}⁻) neemt H⁺ weg van C1. De ring wordt weer aromatisch.`,
     {at:{B:A(B,165,78,{q:'-',klein:true,anker:'eind'})}}));
-  f.push({atomen:{...ring(null),...Y,H:A('H',212,78),E:A(E,top[0],top[1],{klein:true}),B:A(B,165,78,{klein:true,anker:'eind'})},
-    bindingen:[...ringBind([[1,6],[2,3],[4,5]]),...Yb,['r1','E',1],['B','H',1]],
-    tekst:`Product: ${v.naam||v.prod}. De ring is weer aromatisch. Netto is één H vervangen door ${E}: substitutie.${s.klasse?(s.klasse==='m-deact'?' De nieuwe groep zit meta ten opzichte van '+s.y+'.':' Hier zie je het para-product; ook ortho ontstaat.'):''}`});
+  // Bij FeBr₄⁻, FeCl₄⁻ en AlCl₄⁻ neemt een halogeenatoom de H mee; het lewiszuur komt los terug.
+  const los={'FeBr₄':['FeBr₃','Br'],'FeCl₄':['FeCl₃','Cl'],'AlCl₄':['AlCl₃','Cl']}[B];
+  const rest=los?{B:A(los[0],165,128,{klein:true,anker:'eind'}),Hal:A(los[1],168,78,{klein:true})}:{B:A(B,165,78,{klein:true,anker:'eind'})};
+  f.push({atomen:{...ring(null),...Y,H:A('H',212,78),E:A(E,top[0],top[1],{klein:true}),...rest},
+    bindingen:[...ringBind([[1,6],[2,3],[4,5]]),...Yb,['r1','E',1],[los?'Hal':'B','H',1]],
+    tekst:`Product: ${v.naam||v.prod}. De ring is weer aromatisch. Netto is één H vervangen door ${E}: substitutie.${s.klasse?(s.klasse==='m-deact'?' De nieuwe groep zit meta ten opzichte van '+s.y+'.':' Hier zie je het para-product; ook ortho ontstaat.'):''}${los?` Ook ontstaat H${los[1]}. De katalysator ${los[0]} komt vrij en kan opnieuw meedoen.`:''}`});
   return f;
 }

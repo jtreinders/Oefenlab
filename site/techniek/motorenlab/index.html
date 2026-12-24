@@ -31,16 +31,11 @@
 .card h3{margin-top:6px}
 /* tijdens een vraag over het beeld blijft het beeld groot genoeg om te lezen */
 @media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
-  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
-  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
-.motor-kijker-meer .stage{height:auto;min-height:0;aspect-ratio:2.24}
+.motor-kijker-meer .stage{height:auto;min-height:0;aspect-ratio:1.6}
 #koppel{width:100%;display:block}
 #meermetingen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;padding-left:22px}
 @media (max-width:880px){
@@ -48,6 +43,7 @@
   body.vrij-actief .motor-kijker-meer{position:static}
 }
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
@@ -65,10 +61,10 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Doorsnede van de motor">
+    <aside class="viewer-card beeld-klein" aria-label="Doorsnede van de motor">
       <div class="stage" id="stage"><svg id="motor" viewBox="0 -12 400 572" role="img" aria-label="Doorsnede van de motor"></svg></div>
       <div class="vbar">
-        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipDiag" aria-pressed="false">Kleppen</button>
@@ -156,6 +152,10 @@ function langs(pt,t){const l=[];let tot=0;for(let i=1;i<pt.length;i++){const d=M
 function filter(x,y,h,vuil){let s=`<g aria-hidden="true"><rect x="${x}" y="${y}" width="30" height="${h}" rx="3" fill="${vuil?'#5f5a50':'#efe6c8'}" stroke="#16233b" stroke-width="1.5"/>`;
   for(let i=1;i<6;i++)s+=`<line x1="${x+i*5}" y1="${y+2}" x2="${x+i*5}" y2="${y+h-2}" stroke="${vuil?'#2a2a2a':'#c9b98a'}" stroke-width="1.5"/>`;return s+'</g>';}
 
+/** Spruitstukken van de viercilinder: hoogte van beide verzamelbuizen, en de kleuren. */
+const SPRUIT={inY:-88,uitY:235},KSP={in:'#cfe6f7',uit:'#dccbbb'};
+const buis=(d,kleur)=>`<path d="${d}" fill="none" stroke="#16233b" stroke-width="30"/><path d="${d}" fill="none" stroke="${kleur}" stroke-width="26"/>`;
+
 /** Eén motor als SVG-tekst. st = storing, id = uniek achtervoegsel voor clip en verloop. */
 function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
   const hb=pTop(0)-K.GEOM.S*KS/(eps-1);               // onderkant cilinderkop
@@ -221,10 +221,13 @@ function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
   }else{
     const io=K.klepOpen('inlaat',th,kleppen),uo=K.klepOpen('uitlaat',th,kleppen);
     const vi=K.lichting('inlaat',th,kleppen)*12,ve=Math.max(K.lichting('uitlaat',th,kleppen)*12,st==='klep'?2.5:0);
-    s+=`<path d="M2 ${hb-46} L${CX-96} ${hb-46} L${CX-96} ${hb-20} L2 ${hb-20}" fill="${io?'#d7eaf8':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`+filter(4,hb-46,26,st==='luchtfilter');
-    s+=`<path d="M398 ${hb-46} L${CX+96} ${hb-46} L${CX+96} ${hb-20} L398 ${hb-20}" fill="${uo?'#ddd6cf':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`;
+    // Viercilinder: elke cilinder krijgt een aftakking van één inlaat- en één uitlaatspruitstuk.
+    if(A.meer)s+=buis(`M${CX-125} ${SPRUIT.inY+13}V${hb-33}H${CX-94}`,KSP.in)+buis(`M${CX+94} ${hb-33}H${CX+120}V${SPRUIT.uitY-13}`,KSP.uit);
+    else s+=`<path d="M2 ${hb-46} L${CX-96} ${hb-46} L${CX-96} ${hb-20} L2 ${hb-20}" fill="${io?'#d7eaf8':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`+filter(4,hb-46,26,st==='luchtfilter')+
+      `<path d="M398 ${hb-46} L${CX+96} ${hb-46} L${CX+96} ${hb-20} L398 ${hb-20}" fill="${uo?'#ddd6cf':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`;
     s+=`<path d="M${CX-96} ${hb-62} L${CX+96} ${hb-62} L${CX+96} ${hb} L${CX-96} ${hb} Z" fill="${metaal}" stroke="${ink}" stroke-width="2.5"/>`;
-    const kanaal=(xv,richt,open,kleur)=>{const rand=richt<0?CX-97:CX+97;return `<path d="M${xv-22} ${hb} Q${xv-22} ${hb-36} ${rand} ${hb-46} L${rand} ${hb-20} Q${xv+(richt<0?16:-16)} ${hb-18} ${xv+22} ${hb} Z" fill="${open?kleur:'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`;};
+    // Buitenbocht aan de kant van de bougie, binnenbocht aan de kant van de buis; in- en uitlaat zijn elkaars spiegelbeeld.
+    const kanaal=(xv,richt,open,kleur)=>{const rand=richt<0?CX-97:CX+97;return `<path d="M${xv-richt*22} ${hb} Q${xv-richt*22} ${hb-44} ${rand} ${hb-46} L${rand} ${hb-20} Q${xv+richt*24} ${hb-20} ${xv+richt*22} ${hb} Z" fill="${open?kleur:'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`;};
     s+=kanaal(CX-30,-1,io,'#d7eaf8')+kanaal(CX+30,1,uo,'#ddd6cf');
     if(io)s+=`<path d="M${CX-92} ${hb-33} l26 6 m-9 -8 l9 8 l-11 3" fill="none" stroke="#2b6ca3" stroke-width="2.5"/>`;
     const klep=(naam,xv,l)=>{const y=hb+l;return `<g data-deel="${naam}klep"><rect x="${xv-3}" y="${hb-66+l}" width="6" height="${66}" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><path d="M${xv-21} ${y} L${xv+21} ${y} L${xv+6} ${y-7} L${xv-6} ${y-7} Z" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><rect x="${xv-9}" y="${hb-72+l}" width="18" height="8" rx="2" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/></g>`;};
@@ -232,12 +235,16 @@ function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
     const nok=(naam,xv)=>{const cy=hb-86;let d='';for(let i=0;i<=72;i++){const psi=i*5,rho=14+12*K.lichting(naam,-2*psi,kleppen),a=(psi+th/2)*Math.PI/180;d+=(i?'L':'M')+(xv-rho*Math.sin(a)).toFixed(1)+' '+(cy+rho*Math.cos(a)).toFixed(1);}
       return `<path d="${d}Z" fill="#b9c2cd" stroke="${ink}" stroke-width="2"/><circle cx="${xv}" cy="${cy}" r="4" fill="${ink}"/>`;};
     s+=`<g data-deel="nokkenas">${nok('inlaat',CX-30)}${nok('uitlaat',CX+30)}</g>`;
-    uitOpen=uo||(st==='klep'&&dicht&&x<1);uitPad=[[CX+30,hb-4],[CX+72,hb-30],[CX+97,hb-33],[396,hb-33]];
+    uitOpen=uo||(st==='klep'&&dicht&&x<1);uitPad=[[CX+38,hb-3],[CX+44,hb-29],[CX+72,hb-33],[CX+97,hb-33],...(A.meer?[[CX+120,hb-33],[CX+120,SPRUIT.uitY]]:[[396,hb-33]])];
   }
   // gas door de uitlaat (de kleur laat zien wat er misgaat)
   if(uitOpen&&uitPad){const r=K.rook(m,st,th,cyc),n=st==='klep'&&!(twee||K.klepOpen('uitlaat',th,kleppen))?3:9;
     for(let i=0;i<n;i++){const [px,py]=langs(uitPad,(tijd*0.7+i/n)%1),k=r==='onverbrand'?(i%3===2?KL.brandstof:KL.vers):r==='normaal'?KL.verbrand:KL[r];s+=bol(px,py+(i%3-1)*5,k,3);}
-    s+=`<path d="M${uitPad.at(-1)[0]-46} ${uitPad.at(-1)[1]} h36 m-8 -6 l8 6 l-8 6" fill="none" stroke="#6b625b" stroke-width="2.5"/>`;}
+    if(!A.meer)s+=`<path d="M${uitPad.at(-1)[0]-46} ${uitPad.at(-1)[1]} h36 m-8 -6 l8 6 l-8 6" fill="none" stroke="#6b625b" stroke-width="2.5"/>`;}
+  // vers gas door de inlaat, alleen zolang de zuiger (of het carter) aanzuigt
+  const inPad=twee?(K.poortOpen('inlaat',th)?[[34,cBot-43],[CX-118,cBot-43],[CX-92,cBot-34]]:null):
+    K.klepOpen('inlaat',th,kleppen)&&K.slag(m,th)==='inlaat'?[...(A.meer?[[CX-125,SPRUIT.inY],[CX-125,hb-33]]:[[34,hb-33]]),[CX-97,hb-33],[CX-72,hb-33],[CX-44,hb-29],[CX-38,hb-3]]:null;
+  if(inPad){const n=st==='luchtfilter'?4:9;for(let i=0;i<n;i++){const [px,py]=langs(inPad,(tijd*0.7+i/n)%1);s+=bol(px,py+(i%3-1)*4,m.brandstof==='benzine'&&i%4===3?KL.brandstof:KL.vers,3);}}
   // bougie of verstuiver
   if(m.brandstof==='diesel'){
     s+=`<g data-deel="verstuiver"><rect x="${CX-7}" y="${hb-(twee?50:78)}" width="14" height="${twee?44:72}" rx="3" fill="#5b6470" stroke="${ink}" stroke-width="1.5"/><path d="M${CX-4} ${hb-6} L${CX+4} ${hb-6} L${CX} ${hb+2} Z" fill="#5b6470" stroke="${ink}"/></g>`;
@@ -247,7 +254,9 @@ function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
   }
   // zuiger, drijfstang, krukas
   s+=`<g data-deel="drijfstang"><line x1="${CX}" y1="${pin}" x2="${kx}" y2="${ky}" stroke="${ink}" stroke-width="15" stroke-linecap="round"/><line x1="${CX}" y1="${pin}" x2="${kx}" y2="${ky}" stroke="${metaal2}" stroke-width="11" stroke-linecap="round"/></g>`;
-  s+=`<g data-deel="zuiger"><path d="M${CX-62} ${top} L${CX+62} ${top} L${CX+62} ${top+70} L${CX-62} ${top+70} Z" fill="${metaal}" stroke="${ink}" stroke-width="2.5"/>`+
+  // Tweetakt: de zuigerrok is zo lang dat hij de poorten ook in de hoogste stand afsluit van het carter.
+  const rok=twee?yPb+8-pTop(0):70;
+  s+=`<g data-deel="zuiger" data-rok="${rok.toFixed(1)}"><path d="${twee?`M${CX-62} ${top} L${CX+62} ${top} L${CX+62} ${top+rok} L${CX+53} ${top+rok} L${CX+53} ${top+48} L${CX-53} ${top+48} L${CX-53} ${top+rok} L${CX-62} ${top+rok} Z`:`M${CX-62} ${top} L${CX+62} ${top} L${CX+62} ${top+70} L${CX-62} ${top+70} Z`}" fill="${metaal}" stroke="${ink}" stroke-width="2.5"/>`+
      [8,15,22].map(d=>`<line x1="${CX-62}" y1="${top+d}" x2="${CX+62}" y2="${top+d}" stroke="${ink}" stroke-width="1"/>`).join('')+`<circle cx="${CX}" cy="${pin}" r="7" fill="${metaal2}" stroke="${ink}" stroke-width="2"/></g>`;
   const ca=th*Math.PI/180;
   s+=`<g data-deel="krukas">`+
@@ -628,14 +637,6 @@ function nieuweVraag(){
   $('#left .choice, #left input')?.focus({preventScroll:true});
   vraagInBeeld();
 }
-/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
-}
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(tekst){
   if(!tekst||R.support==='none')return '';
@@ -753,14 +754,29 @@ function bindViercilinder(){
 }
 function tekenViercilinder(svg){
   const p=proefInstellingen(),hoek=K.mod(A.hoek,720);
-  svg.setAttribute('viewBox','40 -52 1190 600');
-  svg.setAttribute('aria-label','Vier cilinders in lijn met bewegende kleppen, zuigers en drijfstangen op één krukas');
-  svg.innerHTML=M.cilinders(hoek,p.defect).map(c=>{
+  svg.setAttribute('viewBox','40 -110 1190 755');
+  svg.setAttribute('aria-label','Vier cilinders in lijn met bewegende kleppen, zuigers en drijfstangen op één krukas. Eén inlaatspruitstuk bovenaan en één uitlaatspruitstuk achter de cilinders.');
+  svg.innerHTML=spruitstukken(hoek,p)+M.cilinders(hoek,p.defect).map(c=>{
     const positie=(c.nummer-1)*290;
     const kleppen=M.TIMING[p.timing];
     return `<g transform="translate(${positie} 0)">${motorSvg(M.BENZINE,c.fase,p.eps,c.storing,'vier'+c.nummer,kleppen)}
-      <text x="200" y="-24" text-anchor="middle" font-size="35" class="mtxt" font-weight="700">${c.nummer} · ${c.slag}${c.storing==='bougie'?' *':''}</text></g>`;
-  }).join('')+`<path d="M75 455H1200" fill="none" stroke="#16233b" stroke-width="8" opacity=".55"/>`;
+      <text x="200" y="588" text-anchor="middle" font-size="35" class="mtxt" font-weight="700">${c.nummer} · ${c.slag}${c.storing==='bougie'?' *':''}</text></g>`;
+  }).join('')+`<path d="M75 455H1200" fill="none" stroke="#16233b" stroke-width="8" opacity=".55"/>
+    <g font-size="34" class="mtxt"><rect x="75" y="610" width="26" height="22" fill="${KSP.in}" stroke="#16233b"/><text x="112" y="631">Inlaat: lucht en benzine</text>
+    <rect x="690" y="610" width="26" height="22" fill="${KSP.uit}" stroke="#16233b"/><text x="727" y="631">Uitlaat: uitlaatgas</text></g>`;
+}
+/** De twee verzamelbuizen, achter de cilinders. Uitlaatgas van een open uitlaatklep loopt naar rechts weg. */
+function spruitstukken(hoek,p){
+  const {inY,uitY}=SPRUIT;
+  let s=buis(`M44 ${inY}H960`,KSP.in)+buis(`M305 ${uitY}H1232`,KSP.uit)+filter(46,inY-13,26,false);
+  s+=`<path d="M44 ${inY-15}V${inY+15}M960 ${inY-15}V${inY+15}M305 ${uitY-15}V${uitY+15}" stroke="#16233b" stroke-width="2"/>`;
+  s+=[150,440,730].map(x=>`<path d="M${x} ${inY}h50m-9 -7l9 7l-9 7" fill="none" stroke="#2b6ca3" stroke-width="3"/>`).join('');
+  for(const c of M.cilinders(hoek,p.defect)){
+    if(!K.klepOpen('uitlaat',c.fase,M.TIMING[p.timing]))continue;
+    const van=(c.nummer-1)*290+320;
+    for(let i=0;i<8;i++)s+=bol(van+(1228-van)*((tijd*.35+i/8)%1),uitY+(i%3-1)*6,c.storing==='bougie'?KL.vers:KL.verbrand,3.4);
+  }
+  return s+`<path d="M1192 ${uitY}h32m-9 -7l9 7l-9 7" fill="none" stroke="#6b625b" stroke-width="3"/>`;
 }
 function statusViercilinder(){
   const p=proefInstellingen(),hoek=K.mod(A.hoek,720),cs=M.cilinders(hoek,p.defect);

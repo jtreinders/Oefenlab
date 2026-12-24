@@ -1,0 +1,6 @@
+{
+"WI-BB-2008-1-22": {"v": "[noord / oost / zuid / west]"},
+"WI-BB-2014-1-04": {"v": "Hoek *S*₁ wordt [*groter / kleiner].", "s": "0"},
+"WI-BB-2004-1-13": {"plaat": ["WI-BB-2004-1_v12.webp"]},
+"WI-BB-2023-1-01": {"v": "*maten* (cm) | vierkant | *maten* (cm) | vierkant\n9 × 13 | [ja / *nee] | 30 × 30 | [*ja / nee]\n10 × 15 | [ja / *nee] | 30 × 40 | [ja / *nee]\n18 × 24 | [ja / *nee] | 40 × 40 | [*ja / nee]\n20 × 30 | [ja / *nee] | 40 × 60 | [ja / *nee]", "knip": "*maten* (cm) | vierkant | *maten* (cm) | vierkant\n9 × 13 | ja / nee | 30 × 30 | ja / nee\n10 × 15 | ja / nee | 30 × 40 | ja / nee\n18 × 24 | ja / nee | 40 × 40 | ja / nee\n20 × 30 | ja / nee | 40 × 60 | ja / nee", "s": "f"}
+}

@@ -212,7 +212,7 @@ function tekenGlas(){
       <text x="16" y="50" font-size="13" fill="#1d211c">residu:</text><text x="16" y="66" font-size="13" font-weight="700" fill="#1d211c">${esc(ns?ns.naam:'neerslag')}</text><text x="16" y="210" font-size="13" fill="#1d211c">filtraat</text></svg>`;
     aria=`Filtreren: het residu (${ns?ns.naam:'neerslag'}) blijft in het filter, het filtraat loopt erdoor.`;
   }else if(B.scene==='indamp'){
-    const pos=[...new Set(Object.keys(telling()).filter(t=>K.pos(t)))];const k=pos.includes('cu')?K.KLEURHEX.blauw:pos.includes('fe3')?K.KLEURHEX.bruingeel:'#f4f4ef';
+    const pos=[...new Set(Object.keys(telling()).filter(t=>K.pos(t)))];const k=pos.includes('cu')?K.KLEURHEX.blauw:pos.includes('fe3')?K.KLEURHEX.bruingeel:B.neerslag&&pos.includes(B.neerslag.p)?K.KLEURHEX[B.neerslag.kleur]:'#f4f4ef';
     svg=W+branderSVG({lucht:.6,gas:1,los:true,x:180,y:256,schaal:.38})+`<path d="M110 118 Q180 186 250 118 Z" fill="#dfe4ea" stroke="#1d211c" stroke-width="2.4"/>${korrels(22,k,{x0:146,x1:214,y0:128,y1:142})}
       <text x="180" y="100" text-anchor="middle" font-size="13" fill="#1d211c">indampschaal: er blijft een vast zout over</text></svg>`;
     aria='Indampen: het water verdampt en er blijven zoutkristallen over.';

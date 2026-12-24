@@ -4,6 +4,7 @@ import {forward,inverse,lengths,limits,home,types,trajectory,tools,objects,grip,
 import {robotViewer} from './beeld.js';
 import {stations,parse,execute,poseAt,tasks,sensorActive} from './programma.js';
 import {modules} from './lessen.js';
+import {grijperbeeld} from './grijperbeeld.js';
 import {koppel,stand} from './oefenvragen.js';
 
 const axes=types.six.axes;
@@ -221,12 +222,24 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     updateMass=range(panels,'Massa',.1,10,.1,mass,v=>{mass=v;update();},'kg');
     updateMu=range(panels,'Wrijvingscoëfficiënt',.05,.9,.01,mu,v=>{mu=v;update();});
     updateOffset=range(panels,'Afstand zwaartepunt',0,.12,.005,offset,v=>{offset=v;update();},'m');
-    const test=button('Test grijpkracht',()=>{closed=!closed;update();},true);
+    const test=button('Test grijpkracht',()=>{closed=!closed;speel(closed);update();},true);
     controls.append(test);
+    // Vergroot beeld met krachten. Bij de test sluit de grijper en tilt hij langzaam op.
+    const detail=svg(stage,'Vergrote doorsnede van de grijper met de krachten op het werkstuk','0 0 640 250');
+    let v=0,detailFrame;
+    const tekenDetail=()=>{detail.innerHTML=grijperbeeld({tool,part:{...objects[partType],mass},force,mu,offset,v});};
+    function speel(dicht){
+      cancelAnimationFrame(detailFrame);
+      if(!dicht||reducedMotion.matches){v=dicht?1:0;tekenDetail();return;}
+      let eerst;v=0;
+      const beeld=nu=>{eerst??=nu;v=Math.min(1,(nu-eerst)/2600);tekenDetail();if(v<1&&detail.isConnected)detailFrame=requestAnimationFrame(beeld);};
+      detailFrame=requestAnimationFrame(beeld);
+    }
     function update(){
+      test.textContent=closed?'Zet neer en open de grijper':'Test grijpkracht';tekenDetail();
       const result=grip(tool,{...objects[partType],mass},force,mu,offset);
       status.textContent=(result.ok?'Geschikt volgens dit model. ':'Onvoldoende of ongeschikt. ')+result.message;
-      part=closed&&result.ok?position():[.69,-.26,.075];
+      const plek=position();part=closed&&result.ok?plek:[plek[0],plek[1],.075];
       const unit=tools[tool].fingers?' N per bek':' N';
       paint([['Minimaal nodig',result.required===null?'—':fmt(result.required)+unit],['Veiligheidsfactor','2']]);
     }

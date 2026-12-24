@@ -50,13 +50,23 @@ export function cavitation(p) {
   const base = centrifugal({n: p.n, k: 0.034}, p.k);
   const vapor = vaporPressure(p.temp);
   // p.suction is de totale absolute druk vóór de zuigleiding, op pomphoogte.
-  const available = (p.suction - vapor) * 1000 / (998 * G) - p.k * base.q ** 2;
-  const required = 2.8 * (p.n / 1500) ** 2 * (base.q / Math.max(1, 24 * p.n / 1500)) ** 2;
-  const eye = Math.max(0, vapor + (available - required) * 998 * G / 1000);
-  const severity = p.n > 0 ? Math.min(1, Math.max(0, (vapor - eye) / 22)) : 0;
-  // Illustratieve degradatie van de opvoerhoogtecurve. Herbereken het werkpunt.
-  const factor = 1 - 0.5 * severity;
+  const availableAt = q => (p.suction - vapor) * 1000 / (998 * G) - p.k * q ** 2;
+  const requiredAt = q => 2.8 * (p.n / 1500) ** 2 * (q / Math.max(1, 24 * p.n / 1500)) ** 2;
+  const eyeAt = q => Math.max(0, vapor + (availableAt(q) - requiredAt(q)) * 998 * G / 1000);
+  const severityAt = q => p.n > 0 ? Math.min(1, Math.max(0, (vapor - eyeAt(q)) / 22)) : 0;
+  // Los het werkpunt en de NPSH-marge met hetzelfde debiet op. De geschatte
+  // pomphoogte daalt bij meer cavitatie; de gevraagde hoogte stijgt met Q².
   const bulkBoiling = p.suction <= vapor;
-  const q = bulkBoiling ? 0 : Math.sqrt(base.shutoff * factor / (base.curvature + base.resistance));
-  return {q, head: base.resistance * q ** 2, vapor, available, required, eye, severity, bulkBoiling};
+  let low = 0;
+  let high = bulkBoiling ? 0 : base.q;
+  for (let i = 0; i < 36 && high > 0; i++) {
+    const mid = (low + high) / 2;
+    const availableHead = base.shutoff * (1 - 0.5 * severityAt(mid));
+    const requestedHead = (base.curvature + base.resistance) * mid ** 2;
+    if (availableHead >= requestedHead) low = mid;
+    else high = mid;
+  }
+  const q = (low + high) / 2;
+  return {q, head: base.resistance * q ** 2, vapor, available: availableAt(q), required: requiredAt(q),
+    eye: eyeAt(q), severity: severityAt(q), bulkBoiling};
 }

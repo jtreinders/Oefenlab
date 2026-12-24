@@ -45,6 +45,7 @@ export function lijnTijdlijn(knopen,verbindingen,horizon=120) {
   const wachtrijBron=[];
   let id=0, volgende=0, uitvoer=0, afkeur=0, geweigerd=0, totaleTijd=0, totaleWacht=0;
   const uitgangen=Object.fromEntries(volgorde.filter(n=>n.soort==='Productuitvoer').map(n=>[n.id,0]));
+  const doorgegeven={};
   const past=n=>n&&(n.soort==='Productuitvoer'||n.items.length<(n.capaciteit??1));
   for(let stap=0;stap<=horizon/dt;stap++) {
     const tijd=stap*dt;
@@ -64,6 +65,7 @@ export function lijnTijdlijn(knopen,verbindingen,horizon=120) {
         const uit=opties.length===2&&!sorteert(item,n.regel??'Kleur',n.doel??'Blauw')?opties[1]:opties[0];
         const doel=toestanden.get(uit);
         if(!past(doel)){item.wacht+=dt;continue;}
+        doorgegeven[`${n.id}-${uit}`]=tijd;
         n.items.splice(n.items.indexOf(item),1);
         if(doel.soort==='Productuitvoer'){
           uitvoer++;uitgangen[doel.id]++;totaleTijd+=tijd-item.geboren;totaleWacht+=item.wacht;
@@ -79,11 +81,12 @@ export function lijnTijdlijn(knopen,verbindingen,horizon=120) {
     }
     const eerste=toestanden.get(routes.get(bron?.id)?.[0]);
     if(wachtrijBron.length>0&&past(eerste)) {
+      doorgegeven[`${bron.id}-${eerste.id}`]=tijd;
       const item={...wachtrijBron.shift(),wacht:0,binnen:tijd,rest:eerste.duur};
       if(eerste.soort==='Productuitvoer'){uitvoer++;uitgangen[eerste.id]++;totaleTijd+=tijd-item.geboren;}
       else eerste.items.push(item);
     }
-    snapshots.push({tijd,uitvoer,afkeur,voorBron:wachtrijBron.length,geweigerd,uitgangen:{...uitgangen},capaciteit:tijd?60*uitvoer/tijd:0,
+    snapshots.push({tijd,uitvoer,afkeur,voorBron:wachtrijBron.length,geweigerd,uitgangen:{...uitgangen},doorgegeven:{...doorgegeven},capaciteit:tijd?60*uitvoer/tijd:0,
       doorlooptijd:uitvoer?totaleTijd/uitvoer:0,wachttijd:uitvoer?totaleWacht/uitvoer:0,
       stations:[...toestanden.values()].map(({items,bezet,stilstand,...n})=>({...n,stilstand:Math.min(tijd,stilstand),
         bezetting:Math.min(1,tijd?bezet/tijd:0),wachtrij:items.filter(i=>i.rest===0).length,

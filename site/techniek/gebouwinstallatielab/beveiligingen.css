@@ -1,0 +1,53 @@
+.electrical { max-width: 1240px; }
+.electrical .choose { margin-block: 0 16px; }
+.electrical select { max-width: 100%; }
+.electrical .viewer-card { overflow: visible; position: static; min-width: 0; }
+.electrical .viewer-card[hidden] { display: none; }
+.electrical .viewer-title { padding: 14px 14px 0; }
+.electrical svg { width: 100%; height: auto; display: block; background: #f7f9fc; border-radius: 8px; }
+.electrical svg text { fill: #23384e; font-size: 19px; font-weight: 700; }
+.electrical #schema, .electrical #detail, .electrical #curve { padding: 5px 12px; }
+.electrical .vbar { gap: 8px; flex-wrap: wrap; }
+.electrical .vbar button[aria-pressed="true"] { background: var(--vak); color: white; }
+.electrical .control { display: grid; gap: .3rem; margin-block: 12px; }
+.electrical .control output { font-weight: 700; }
+.electrical input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--vak); }
+.electrical input[type="radio"], .electrical input[type="checkbox"] { accent-color: var(--vak); flex-shrink: 0; width: 20px; height: 20px; }
+.electrical .toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 5px; }
+.electrical fieldset { border: 1px solid var(--ol-line); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+.electrical legend { padding-inline: 5px; font-weight: 700; }
+.electrical .measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin: 0 12px 10px; }
+.electrical .measures div { padding: 6px 9px; background: var(--vak-soft); border-radius: 6px; }
+.electrical .measures dd { font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.electrical .help { margin-top: 12px; }
+.electrical .help summary { width: 44px; min-height: 44px; display: grid; place-items: center; background: var(--vak-soft); border-radius: 50%; cursor: pointer; font-weight: 700; }
+.electrical .wire, .electrical .current { fill: none; stroke: #536378; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.electrical .current { stroke: #136abb; stroke-width: 5; stroke-dasharray: 4 12; stroke-dashoffset: calc(-1px * var(--flow-offset, 0)); }
+.electrical .wire.earth { stroke: #257456; stroke-dasharray: 8 5; }
+.electrical .current.earth { stroke: #147547; }
+.electrical .wire.leak, .electrical .current.leak { stroke: #a35419; }
+.electrical .terminal { fill: #263d54; }
+.electrical .panel, .electrical .aperture { fill: #fff; stroke: #a2b3c5; stroke-width: 2; }
+.electrical .enclosure, .electrical .fuse-shell { fill: #e6ecf3; stroke: #8599ae; stroke-width: 3; }
+.electrical .case { fill: #dce5ef; fill-opacity: .65; stroke: #8398ae; stroke-width: 2; }
+.electrical .component, .electrical .metal { fill: #aebdcb; stroke: #576c81; stroke-width: 2; }
+.electrical .core { fill: #657789; stroke: #435b70; stroke-width: 2; }
+.electrical .chamber { fill: #8d9eb0; stroke: #4b6176; stroke-width: 1.5; }
+.electrical .winding, .electrical .bimetal, .electrical .insulation, .electrical .sense,
+.electrical .mechanical, .electrical .spring, .electrical .arc, .electrical .flux { fill: none; stroke: #9c5e28; stroke-width: 4; stroke-linecap: round; }
+.electrical .insulation { stroke: #b6d5f3; stroke-width: 26; }
+.electrical .bimetal { stroke-width: 10; }
+.electrical .mechanical { stroke: #546b85; stroke-dasharray: 5 4; }
+.electrical .spring { stroke: #465e73; stroke-width: 2.5; }
+.electrical .latch { fill: #765b52; stroke: #58332c; stroke-width: 2; }
+.electrical .arc { stroke: #cf5414; stroke-width: 5; }
+.electrical .flux { stroke: #713ba4; stroke-dasharray: 8 6; stroke-dashoffset: calc(-1px * var(--flow-offset, 0)); }
+.electrical .flux-head { fill: #713ba4; }
+.electrical .gridline { stroke: #bbc9d9; stroke-width: 1.2; }
+.electrical .graph-group { stroke: #136abb; fill: none; stroke-width: 3.5; }
+.electrical .graph-main { stroke: #a35419; fill: none; stroke-width: 3.5; stroke-dasharray: 8 5; }
+@media (max-width: 880px) {
+  .electrical .layout { display: flex; flex-direction: column; }
+  .electrical .layout > * { order: 0; width: 100%; }
+  .electrical .viewer-card { top: auto; }
+}

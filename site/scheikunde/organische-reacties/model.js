@@ -92,6 +92,18 @@ export function oxidatie(s) {
   return {type: 'oxidatie', start: s, soort, producten: uit, voorwaarde: soort === 'primair' ? 'eerst een aldehyde, bij verder oxideren een alkaanzuur' : 'er ontstaat een keton'};
 }
 
+/* verestering: alkaanzuur + alkanol → ester + water (alleen voor de uitlegstap; onvertakt) */
+export function verestering(nZuur, nAlk) {
+  const sub = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  const keten = n => n === 1 ? 'CH₃' : 'CH₃' + '–CH₂'.repeat(n - 1), stam = ['', 'meth', 'eth', 'prop', 'but', 'pent'];
+  const zuur = nZuur === 1 ? 'H' : keten(nZuur - 1);
+  const alk = nAlk === 1 ? 'CH₃' : 'CH₂–'.repeat(nAlk - 1) + 'CH₃';
+  return {type: 'condensatie', bij: 'H₂O', voorwaarde: 'zwavelzuur (katalysator)',
+    zuur: {naam: stam[nZuur] + 'aanzuur', links: zuur}, alkanol: {naam: stam[nAlk] + 'anol', rechts: alk},
+    ester: {naam: `${stam[nAlk]}yl${stam[nZuur]}anoaat`},
+    vgl: `C${nZuur > 1 ? sub(nZuur) : ''}H${sub(2 * nZuur)}O₂ + C${nAlk > 1 ? sub(nAlk) : ''}H${sub(2 * nAlk + 2)}O ⇌ C${sub(nZuur + nAlk)}H${sub(2 * (nZuur + nAlk))}O₂ + H₂O`};
+}
+
 /* ---------- beschrijving van een reactie in woorden en formules ---------- */
 export const TYPES = {
   substitutie: 'Een H-atoom wordt vervangen door een ander atoom (hier een halogeen). Er ontstaat ook een waterstofhalogenide.',

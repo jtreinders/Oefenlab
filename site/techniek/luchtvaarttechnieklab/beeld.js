@@ -1,9 +1,64 @@
 import {profiles} from './model.js';
 import {gasView} from '../turbinelab/beeld.js';
 import {bolt,shaft} from '../machines/beeld.js';
-import {repeat,frame,label,arrow,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+import {repeat,frame,label,arrow,krachtenschaal,stream,group,hullFasteners,rotorDisk,rotorZij} from './tekenen.js';
 
 const rad = Math.PI/180;
+const bezier=(a,b,c,d,n=14)=>Array.from({length:n+1},(_,i)=>{const u=i/n,w=1-u;return [0,1].map(k=>w**3*a[k]+3*w*w*u*b[k]+3*w*u*u*c[k]+u**3*d[k]);});
+const vloeiend=(x,a,b)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);};
+// Omtrek van de vleugel met neusklep, welfklep en spoiler in beeldpunten, uit dezelfde maten als de tekening.
+export function vleugelomtrek(p) {
+  const pro=profiles[p.profile ?? 'Gewelfd'], h=pro.thickness*2.7, k=pro.camber*2;
+  const flap=p.flap??0, slat=p.slat??0, spoiler=p.spoiler??0;
+  const draai=(punten,graden,x,y)=>{const a=graden*rad;return punten.map(([u,v])=>[x+(u-x)*Math.cos(a)-(v-y)*Math.sin(a),y+(u-x)*Math.sin(a)+(v-y)*Math.cos(a)]);};
+  const kwadraat=(a,c,b)=>bezier(a,[a[0]+(c[0]-a[0])*2/3,a[1]+(c[1]-a[1])*2/3],[b[0]+(c[0]-b[0])*2/3,b[1]+(c[1]-b[1])*2/3],b);
+  const delen=[[...bezier([0,0],[3,-h*.56],[37,-h-k],[139,-h*.64-k]),...kwadraat([139,-h*.64-k],[232,-h*.38-k],[324,0]),
+    ...kwadraat([324,0],[216,h*.28],[142,h*.4-k*.33]),...bezier([142,h*.4-k*.33],[65,h*.59],[12,h*.43],[0,0])]];
+  if(slat)delen.push([[7,-17],[-10,-18],[-24,0],[-16,8],[3,11]].map(([x,y])=>[x-slat*.46,y-slat*.22]));
+  if(flap)delen.push(draai([[285,-8],[317,-6],[327,1],[286,13]],flap,280,3).map(([x,y])=>[x+flap*.48,y+flap*.2]));
+  if(spoiler)delen.push(draai([[219,-19],[265,-12],[266,-7],[219,-13]],-spoiler,219,-14));
+  return delen.map(d=>draai(d,p.alpha*.72,170,0).map(([x,y])=>[x+137,y+182]));
+}
+// Stroomlijnen: de luchtstroom splitst bij de neus en sluit achter de vleugel. Lijnen dicht bij de vleugel volgen de vorm, lijnen verder weg steeds minder.
+export function stroomlijnen(p,r) {
+  const delen=vleugelomtrek(p), alle=delen.flat();
+  const neus=alle.reduce((a,b)=>b[0]<a[0]?b:a), staart=alle.reduce((a,b)=>b[0]>a[0]?b:a);
+  const rand=(x,kant)=>{
+    let y=null;
+    for(const d of delen)d.forEach((a,i)=>{
+      const b=d[(i+1)%d.length];
+      if((a[0]-x)*(b[0]-x)>0||a[0]===b[0])return;
+      const v=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
+      if(y===null||kant*(v-y)>0)y=v;
+    });
+    return y;
+  };
+  const buig=18*r.cl;
+  const midden=x=>x<neus[0]?neus[1]+buig*.35*(1-vloeiend(x,20,neus[0])):staart[1]+buig*vloeiend(x,staart[0],staart[0]+190);
+  const xs=Array.from({length:65},(_,i)=>i*10);
+  // Eerst de wand zelf, daarna glad gemaakt zonder ooit in de vleugel te komen.
+  const wand=kant=>{
+    const ruw=xs.map(x=>x<=neus[0]||x>=staart[0]?midden(x):rand(x,kant)??midden(x));
+    let glad=ruw;
+    for(let n=0;n<6;n++)glad=glad.map((y,i)=>{const g=(glad[Math.max(0,i-1)]+2*y+glad[Math.min(xs.length-1,i+1)])/4;return kant<0?Math.min(g,ruw[i]):Math.max(g,ruw[i]);});
+    return glad;
+  };
+  const los=x=>r.separation*34*vloeiend(x,neus[0]+90,neus[0]+240)*(1-.4*vloeiend(x,staart[0]+40,640));
+  return [-1,1].flatMap(kant=>{
+    const w=wand(kant), ver=neus[1]+buig*.35;
+    return [9,29,51,75,101].map((afstand,rij)=>{
+      const volg=Math.exp(-afstand/95);
+      // Boven een vleugel met lift stroomt de lucht sneller: de lijnen liggen daar dichter op elkaar.
+      return {kant,punten:xs.map((x,i)=>{
+        const bij=vloeiend(x,neus[0]-60,neus[0]+60)*(1-vloeiend(x,staart[0]-120,staart[0]+80));
+        const dicht=1-Math.max(-.3,Math.min(.42,-kant*r.cl*.24))*bij*volg;
+        const y=ver+(w[i]-ver)*volg+kant*afstand*dicht+(kant<0?-los(x)*volg:0);
+        const vrij=w[i]+kant*(4+6*rij)+(kant<0?-los(x):0);
+        return [x,kant<0?Math.min(y,vrij):Math.max(y,vrij)];
+      })};
+    });
+  });
+}
 function wing(p,r,t,highLift=false) {
   const pro = profiles[p.profile ?? 'Gewelfd'];
   const height = pro.thickness*2.7;
@@ -11,19 +66,14 @@ function wing(p,r,t,highLift=false) {
   const flap=p.flap??0, slat=p.slat??0, spoiler=p.spoiler??0;
   const x = 137, y=182;
   const shape=`M0 0C3 ${-height*.56} 37 ${-height-camber} 139 ${-height*.64-camber}Q232 ${-height*.38-camber} 324 0Q216 ${height*.28} 142 ${height*.4-camber*.33}C65 ${height*.59} 12 ${height*.43} 0 0Z`;
-  const bend=18*r.cl;
-  const flow = repeat(10,i=>{
-    const yy=65+i*24;
-    const sign=i<5?-1:1;
-    const distance=Math.abs(i-4.5);
-    const open = i<5 ? 13+r.separation*30 : 11;
-    const offset=sign*(open+4/distance);
-    return stream(`M0 ${yy}Q68 ${yy} 136 ${yy+offset}C243 ${yy+offset-sign*-9} 407 ${yy+offset-p.alpha*.9} 485 ${yy+bend}S581 ${yy+bend*1.35} 640 ${yy+bend*1.4}`,t*(p.speed/45), i<5?'#327ba7':'#6f8d80');
-  });
+  const stroomt=p.speed>0;
+  const flow=stroomt?stroomlijnen(p,r).map(({kant,punten})=>stream('M'+punten.map(([px,py])=>`${px} ${py.toFixed(1)}`).join('L'),
+    t*(p.speed/45)*(1-kant*Math.max(-.3,Math.min(.4,r.cl*.2))),kant<0?'#327ba7':'#6f8d80')).join(''):'';
+  const schaal=krachtenschaal([r.lift],84);
   const upper = r.cl>=0 ? '#3dabe0' : '#f0915f', lower = r.cl>=0 ? '#f0915f' : '#3dabe0';
   return frame()+`<g transform="rotate(${p.alpha*.72} 307 181)">
-    <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${Math.min(.9, Math.abs(r.cl)*.48)}"
-      transform="${r.cl<0?'translate(0 340) scale(1 -1)':''}"/></g>${p.speed>0?flow:''}
+    <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${stroomt?Math.min(.9, Math.abs(r.cl)*.48):0}"
+      transform="${r.cl<0?'translate(0 340) scale(1 -1)':''}"/></g>${flow}
     <g transform="translate(${x} ${y}) rotate(${p.alpha*.72} 170 0)">
     <path d="${shape}" fill="url(#white-metal)" stroke="#223b55" stroke-width="2.6"/>
     <path d="M37 -15Q104 ${-height*.61-camber} 259 -8L299 -3 256 4Q109 ${height*.36} 38 8Z" fill="none" stroke="#688196" stroke-width="1.25"/>
@@ -38,10 +88,10 @@ function wing(p,r,t,highLift=false) {
       const x=456+i*28, y=174+(i%2?1:-1)*15*(.5+r.separation);
       return group(`rotate(${t*33+i*31} ${x} ${y})`,stream(`M${x-13} ${y-2}a13 10 0 1 0 14-8q-8 0-7 6`,t,'#713e71'));
     }):'')+
-    (p.speed>0?arrow(308,172,308,172-Math.sign(r.lift)*Math.min(83,Math.abs(r.lift)*3),'#11647d'):'')+
-    label(30,35,'Stroomrichting →')+label(608,318,r.separation>.03?'Stroming laat los':'Zog buigt af','end')+
+    (p.speed>0?schaal.pijl(308,172,r.lift>=0?-Math.PI/2:Math.PI/2,r.lift,'#11647d')+schaal.lijntje(572,50):'')+
+    label(30,35,'Stroomrichting →')+label(608,318,!stroomt?'Geen luchtstroom: geen lift':r.separation>.03?'Stroming laat los':Math.abs(r.cl)<.05?'Zog loopt recht door':r.cl<0?'Zog buigt omhoog':'Zog buigt af','end')+(!stroomt?'':
     `<path d="M28 310h18" stroke="${upper}" stroke-width="5"/><path d="M28 331h18" stroke="${lower}" stroke-width="5"/>`+
-    label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk');
+    label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk'));
 }
 
 function planeSide(cut=false) {
@@ -59,16 +109,17 @@ function planeSide(cut=false) {
     ${cut?`<path d="M199 181H454Q475 181 476 194L468 206H201Z" fill="#cfeef4" stroke="#4e7e98"/> ${repeat(12,i=>`<path d="M${218+i*20} 186v12h10M${220+i*20} 196v6" stroke="#346483" stroke-width="2" fill="none"/>`)}`:''}`;
 }
 function flight(p,r,t) {
-  const length=(v)=>Math.min(105,12+Math.abs(v)*.28);
+  // Stuwkracht en weerstand zijn veel kleiner dan lift en gewicht: ze hebben een eigen schaal.
+  const schaal=krachtenschaal([r.weight,r.lift],105), langs=krachtenschaal([r.thrust,r.drag],105);
   const x=322,y=184,a=-p.path*rad;
-  const vector=(value,angle,ch)=>value===0?'':arrow(x,y,x+Math.cos(angle)*length(value),y+Math.sin(angle)*length(value),ch,3.8);
+  const vector=(value,angle,ch,s=schaal)=>s.pijl(x,y,angle,value,ch,3.8);
   const yShift=12*Math.sin(t*.7);
   return frame()+repeat(5,i=>stream(`M15 ${78+i*54}H${96+i*9}M491 ${78+i*54}H626`,t*r.speed/50,'#497b99'))+
     group(`translate(39 ${-6+yShift}) translate(300 188) rotate(${-p.path-p.alpha*.33}) scale(.87) translate(-300 -188)`,planeSide())+
     vector(r.weight,Math.PI/2,'#9b3429')+vector(r.lift,a+(r.lift>=0?-1:1)*Math.PI/2,'#126585')+
-    vector(r.thrust,a,'#176c53')+vector(r.drag,a+Math.PI,'#823e73')+
+    vector(r.thrust,a,'#176c53',langs)+vector(r.drag,a+Math.PI,'#823e73',langs)+
     label(331,62,'Lift')+label(511,167,'Stuwkracht')+label(128,166,'Weerstand','end')+label(333,300,'Gewicht')+
-    label(34,326,'Vliegbaan en krachten');
+    label(34,326,'Vliegbaan en krachten')+label(626,28,'Lift en gewicht','end')+schaal.lijntje(618,50)+label(626,98,'Stuwkracht en weerstand','end')+langs.lijntje(618,116);
 }
 
 const aircraftMesh = [
@@ -85,7 +136,8 @@ const aircraftMesh = [
 ];
 function controls(p,r,t) {
   // Orthografische camera: schuin van boven (28°), zodat het toestel niet vervormt.
-  const yaw=(r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
+  // Het richtingsroer naar rechts (+y, naar de kijker) draait ook de neus naar rechts.
+  const yaw=(-r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
   function view([x,y,z]) {
     const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
     const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
@@ -128,7 +180,28 @@ function jet(p,r,t) {
   const svg=gasView(p,r,t,{overlay:'Doorsnede',flow:true,labels:true},p.type==='Turboprop'?'prop':'jet');
   return frame()+svg+label(38,334,'Lucht → compressie → warmte → expansie');
 }
+// Vier cilinders boven de as: de zuigers duwen via de drijfstangen de krukas rond.
+function zuigers(graden) {
+  return repeat(4,i=>{
+    const x=362+i*50, a=(graden+[0,180,180,0][i])*rad, px=x+9*Math.sin(a), py=196-9*Math.cos(a), top=py-Math.sqrt(34**2-(px-x)**2);
+    return `<path d="M${x-16} 142h32v38h-32Z" fill="#dce8ee" stroke="#385064" stroke-width="2"/><path d="M${x-13} 144h26v${Math.max(1,top-150).toFixed(1)}h-26Z" fill="#e6a878" opacity=".8"/>
+      <path d="M${x} ${(top+2).toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#344c60" stroke-width="5"/><path d="M${x-13} ${(top-6).toFixed(1)}h26v11h-26Z" fill="url(#staal)" stroke="#355367" stroke-width="1.5"/>
+      <path d="M${x} 196L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#6b7f8e" stroke-width="7" stroke-linecap="round"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#22354a"/>`;
+  })+'<path d="M340 196H560" stroke="#22354a" stroke-width="7"/><path d="M340 196H560" stroke="#b9c9d4" stroke-width="3.5"/><path d="M322 176v26h20v-26Z" fill="url(#gietwerk)" stroke="#385064"/>';
+}
+// Kleine gasturbine: lucht wordt samengeperst, verhit en drijft de turbine aan. Een reductiekast laat de propeller langzamer draaien.
+function kleineTurbine(graden,t,aan) {
+  const schijf=(x,h,n,kl)=>`<path d="M${x-5} ${182-h}h10v${2*h}h-10Z" fill="${kl}" stroke="#2b485d"/>`+repeat(n,i=>{const a=(graden+i*360/n)*rad;return Math.cos(a)>.08?`<path d="M${x-4} ${(182+h*Math.sin(a)).toFixed(1)}l8 ${(3*Math.cos(a)).toFixed(1)}" stroke="#22354a" stroke-width="1.4"/>`:'';});
+  return `<path d="M318 158h34v48h-34Z" fill="url(#gietwerk)" stroke="#385064" stroke-width="2"/>${label(336,246,'Reductie','middle')}
+    <path d="M362 142Q440 158 452 160H492Q520 156 560 144V220Q520 208 492 204H452Q440 206 362 222Z" fill="#e6f1f5" stroke="#385064" stroke-width="2"/>
+    <path d="M352 182H556" stroke="#22354a" stroke-width="9"/><path d="M352 182H556" stroke="#b9c9d4" stroke-width="5"/>
+    ${[[376,34],[394,30],[412,26],[430,22]].map(([x,h])=>schijf(x,h,12,'#a9c4d4')).join('')}
+    ${aan?[164,200].map((y,k)=>repeat(3,i=>`<path d="M${452+i*13} ${y}q${6+3*Math.sin(t*9+i+k)} -5 12 0q-6 5 -12 0Z" fill="#f0832d"/>`)).join(''):''}
+    ${[[506,24],[524,29],[542,33]].map(([x,h])=>schijf(x,h,12,'#c99b72')).join('')}
+    ${aan?stream('M364 152Q440 170 470 164H500L558 154',t*2.5,'#2a6f94',1.4)+stream('M364 212Q440 194 470 200H500L558 210',t*2.5,'#2a6f94',1.4):''}`;
+}
 function propeller(p,r,t) {
+  const schaal=krachtenschaal([r.thrust],108);
   const spin=p.rpm*t*.28;
   return frame()+
     (r.thrust>0?repeat(8,i=>{
@@ -139,11 +212,9 @@ function propeller(p,r,t) {
     <path d="M322 135H558Q588 143 588 180V213H321Z" fill="url(#snede)" stroke="#566f80" stroke-width="1.5"/>
     <path d="M485 108l73 8 38 25h-115Z" fill="#355b75"/><path d="M529 115L519 140M552 118l-8 22" stroke="#b3c9d8" stroke-width="2"/>
     ${shaft(268,182,290,16)}
-    ${repeat(5,i=>`<path d="M${358+i*34} 150l22 4v48l-22 4Z" fill="${p.type==='Turboprop'?'url(#gietwerk)':'url(#copper)'}" stroke="#445a70"/>
-    <path d="M${363+i*34} 156v44m6-42v40m5-39v37" stroke="#d4e4e9" opacity=".55"/>`)}
-    <path d="M266 169l-32 13 32 13h31v-26Z" fill="url(#staal)" stroke="#30495d"/>
-    ${rotorDisk(288,181,70+p.diameter*11,spin,p.blade,3,.94)}
-    ${r.thrust>0?arrow(196,286,88,286,'#146786'):''}
+    ${p.type==='Turboprop'?kleineTurbine(spin*4,t,r.thrust>0):zuigers(spin*2)}
+    ${rotorZij(284,182,70+p.diameter*11,spin,p.blade,{count:3,koorde:.17,kant:-1,naaf:.13})}
+    ${r.thrust>0?schaal.pijl(196,286,Math.PI,r.thrust,'#146786')+schaal.lijntje(572,50):''}
     ${label(31,35,'Luchtstroming')}${label(471,272,p.type,'middle')}${label(88,311,'Stuwkracht')}`;
 }
 
@@ -179,6 +250,7 @@ function helicopter(p,r,t) {
     return `<path d="M${x} ${y}L${horn.join(' ')}" stroke="#a66c3f" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="#f3c084" stroke="#76563b"/>`;
   });
   const coax=p.layout==='Coaxiaal';
+  const schaal=krachtenschaal([r.lift],64);
   // Romp onder de rotormast: het dak (romp-x 339, y 160) valt op de mast (x 329) bij de tandwielkast.
   return frame()+group('translate(142.5 195) scale(.55)',heliBody(coax,t))+
     `<path d="M287 271H395L405 286H277Z" fill="url(#snede)" stroke="#587187"/>
@@ -186,7 +258,7 @@ function helicopter(p,r,t) {
     ${act}<polyline points="${loop(49,0)}" fill="none" stroke="#44637a" stroke-width="10"/>
     <polyline points="${loop(39,9)}" fill="none" stroke="#a66c3f" stroke-width="8"/>
     ${links}${rotor(1,0)}${coax?rotor(-1,37):''}${bolt(329,112,10)}
-    ${r.lift>0?arrow(334,104,334+p.cyclic*3,40,'#146d86'):''}
+    ${r.lift>0?schaal.pijl(334,104,Math.atan2(-64,p.cyclic*3),r.lift,'#146d86')+schaal.lijntje(572,315):''}
     ${repeat(3,i=>stream(`M${460+i*24} ${p.mode==='Autorotatie'?262:150}v${p.mode==='Autorotatie'?-104:104}`,t,'#2b83a6'))}
     ${label(594,286,p.mode==='Autorotatie'?'Opstroming':'Rotorzog','end')}
     ${label(24,326,'Vaste ring · blauw')}${label(24,345,'Meedraaiende ring · brons')}`;
@@ -194,15 +266,21 @@ function helicopter(p,r,t) {
 
 function landing(p,r,t) {
   const angle=(1-r.deploy)*69;
+  // De zuigerstang van de cilinder zit met een pen aan de poot vast en schuift uit als de poot inklapt.
+  const ax=345-4*Math.cos(angle*rad)+47*Math.sin(angle*rad), ay=148+4*Math.sin(angle*rad)+47*Math.cos(angle*rad), slag=Math.hypot(ax-234,ay-145);
   const compression=r.land ? r.stroke*Math.exp(-r.elapsed*2.1)*Math.sin(Math.min(Math.PI*.5,r.elapsed*8))*63 : 0;
   const rotation=r.distance*12;
   const braking=r.land && r.speed>0;
+  const schaal=krachtenschaal([r.brake],110);
   return frame()+`<path d="M47 135Q129 91 199 92H537Q582 93 615 128L602 157H443L409 164H212L170 154H63Z" fill="url(#white-metal)" stroke="#385671" stroke-width="2.4"/>
     <path d="M204 131H448V164H204Z" fill="url(#snede)" stroke="#46627a"/>
     ${hullFasteners(235,143,12,16)}
     <path d="M346 146l${(1-r.deploy)*68+32} 21" stroke="#3f5e73" stroke-width="9"/>
-    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#895835" stroke-width="11"/>
-    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#d5aa80" stroke-width="6"/>
+    ${group(`translate(234 145) rotate(${(Math.atan2(ay-145,ax-234)/rad).toFixed(2)})`,`
+      <rect x="-4" y="-9" width="104" height="18" rx="4" fill="#f3e3cf" stroke="#895835" stroke-width="2"/>
+      <rect x="0" y="-6" width="${(slag-92).toFixed(1)}" height="12" fill="#d08b4c"/>
+      <path d="M${(slag-92).toFixed(1)} 0H${slag.toFixed(1)}" stroke="#455c71" stroke-width="8"/><path d="M${(slag-92).toFixed(1)} 0H${slag.toFixed(1)}" stroke="#dae7ec" stroke-width="4"/>
+      <rect data-zuiger x="${(slag-96).toFixed(1)}" y="-8" width="8" height="16" fill="#895835"/>`)}
     ${bolt(234,145,8)}
     ${group(`rotate(${-angle} 345 148)`,`
       <path d="M337 147H354L353 225 345 241H337Z" fill="url(#gietwerk)" stroke="#314f69" stroke-width="2"/>
@@ -215,9 +293,10 @@ function landing(p,r,t) {
       <circle cx="345" cy="${272-compression}" r="18" fill="url(#staal)" stroke="#9eb1bf"/>
       <g transform="rotate(${rotation} 345 ${272-compression})">${repeat(6,i=>`<circle cx="345" cy="${261-compression}" r="2" fill="#315671" transform="rotate(${i*60} 345 ${272-compression})"/>`)}</g>
       <circle cx="345" cy="${272-compression}" r="6" fill="${braking?'#ae613f':'#3e5b72'}"/>`)}
+    ${bolt(ax,ay,6)}
     ${r.deploy>.8?`<path d="M0 302H640V360H0Z" fill="#d2dbe1"/><path d="M0 302H640" stroke="#5b7286" stroke-width="2"/>
-      <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${-(r.distance*4)%63}"/>`:''}
-    ${braking?arrow(442,317,387,317,'#a34525',2.4):''}
+      <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${(r.distance*28*12*rad)%63}"/>`:''}
+    ${braking?schaal.pijl(345,304,Math.PI,r.brake,'#a34525',2.4)+schaal.lijntje(572,50):''}
     ${label(84,205,'Hydraulische cilinder')}${label(384,209,'Gasveer en oliedemper')}${label(590,280,p.runway+' baan','end')}`;
 }
 function cabin(p,r,t) {

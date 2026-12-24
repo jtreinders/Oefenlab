@@ -11,6 +11,16 @@ export const defs = `<defs>
   <filter id="diepte" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#30475b" flood-opacity=".28"/></filter>
   <marker id="pijl" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="context-stroke"/></marker>
 </defs>`;
+// Kleur bij een berekende temperatuur, met een schaal die in het beeld past.
+const WARMTE = [[0,[126,190,226]],[.3,[244,222,170]],[.6,[240,142,76]],[1,[190,45,34]]];
+export function warmtekleur(temp, min, max) {
+  const f = Math.min(1, Math.max(0, (temp - min) / (max - min)));
+  const i = Math.max(1, WARMTE.findIndex(([g]) => f <= g));
+  const [a, van] = WARMTE[i-1], [b, naar] = WARMTE[i];
+  return `rgb(${van.map((v, k) => Math.round(v + (naar[k] - v) * (f - a) / (b - a))).join(' ')})`;
+}
+export const warmteschaal = (x, y, w, min, max) => `<g class="machine-label"><linearGradient id="warmteschaal">${WARMTE.map(([g, k]) => `<stop offset="${g}" stop-color="rgb(${k.join(' ')})"/>`).join('')}</linearGradient>
+  <rect x="${x}" y="${y}" width="${w}" height="10" rx="3" fill="url(#warmteschaal)" stroke="#30495d"/><text x="${x-6}" y="${y+10}" text-anchor="end">${min} °C</text><text x="${x+w+6}" y="${y+10}">${max} °C</text></g>`;
 export const repeat = (count, draw) => Array.from({length: count}, (_, i) => draw(i)).join('');
 export const shaft = (x, y, w, h = 16) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="3" fill="url(#staal)" stroke="${dark}" stroke-width="1.5"/>`;
 export const bolt = (x, y, r = 5) => `<g transform="translate(${x} ${y})"><circle r="${r+1}" fill="#50697e"/><path d="M${-r} 0 l${r/2} ${-r*.87} h${r} l${r/2} ${r*.87} l${-r/2} ${r*.87} h${-r} Z" fill="url(#staal)" stroke="${dark}"/><path d="M${-r*.55} 0 H${r*.55}" stroke="#51677a"/></g>`;
