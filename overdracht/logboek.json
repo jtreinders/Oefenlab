@@ -12253,6 +12253,26 @@
     ]
   },
   {
+    "id": "hartschema-kleppen-20261224",
+    "publicatiedatum": null,
+    "titel": "Kleppen in het hartschema kloppen met de bloedstroom",
+    "omschrijving": "In het schema van de bloedsomloop staan de hartkleppen nu open waar het bloed doorheen stroomt. Bij Hart zie je hoe ze open en dicht gaan.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Hart en bloedsomloop",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2192
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomloop-plaat.js",
+      "biologie/bloedsomloop/bloedsomlooplab.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
