@@ -35,3 +35,14 @@ export const CHROM = { geen: { n: 'normaal', zin: 'Alle genen staan er één kee
 export const stukken = s => ({ geen: 'ABCDEF', deletie: 'ABEF', duplicatie: 'ABCDCDEF', inversie: 'ABDCEF', translocatie: 'ABCDXY' })[s];
 /** Celdeling: gas (proto-oncogen) en rem (tumorsuppressorgen, twee allelen). */
 export function deling(onc, sup) { const gas = onc ? 2 : 1, rem = sup >= 2 ? 0 : 1; return { gas, rem, deelt: gas - rem }; }
+/** Gen voor dystrofine: lengte van exon 43 t/m 54 in basen (het hele gen heeft 79 exons). */
+export const DMD = { 43: 173, 44: 148, 45: 176, 46: 148, 47: 150, 48: 186, 49: 102, 50: 109, 51: 233, 52: 118, 53: 212, 54: 155 };
+export const NRS = Object.keys(DMD).map(Number);
+/** Leesraam aan het begin en eind van een exon: hoeveel basen van een codon zijn al gelezen (0, 1 of 2). */
+export const begin = n => NRS.filter(k => k < n).reduce((s, k) => s + DMD[k], 0) % 3;
+export const eind = n => (begin(n) + DMD[n]) % 3;
+/** mRNA met weggevallen exons (weg) en een afgeplakt exon (af). breuk = eerste exon dat niet aansluit (55 = het exon na dit stuk), of null. */
+export function dmd(weg = [], af = 0) {
+  const ks = NRS.filter(k => !weg.includes(k) && k !== af), mist = NRS.filter(k => !ks.includes(k)).reduce((s, k) => s + DMD[k], 0); let p = 0, breuk = null; for (const k of ks) { if (p !== begin(k)) { breuk = k; break; } p = eind(k); } if (breuk === null && p !== eind(54)) breuk = 55; return { ks, mist, breuk };
+}
+export const WEG = { geen: [], '45-47': [45, 46, 47], '48-50': [48, 49, 50], 45: [45], 52: [52] };
