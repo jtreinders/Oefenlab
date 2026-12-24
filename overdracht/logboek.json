@@ -13534,5 +13534,24 @@
       "biologie/ademhaling/ademhaling-app.js",
       "biologie/ademhaling/ademhaling-uitleg.js"
     ]
+  },
+  {
+    "id": "bloedsomloop-richting-en-zuurstof",
+    "publicatiedatum": null,
+    "titel": "Hart en bloedsomloop: volg de richting van het bloed",
+    "omschrijving": "Vergelijk de longslagader en longader in hetzelfde model. De richting van de bloedstroom bepaalt de naam van het bloedvat, niet de hoeveelheid zuurstof.",
+    "vak": "biologie",
+    "lab": "biologie/bloedsomloop/bloedsomlooplab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2294
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomloop-uitleg.js"
+    ]
   }
 ]
