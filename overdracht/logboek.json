@@ -13473,5 +13473,24 @@
       "aardrijkskunde/waterbouwlab/beeld.js",
       "aardrijkskunde/waterbouwlab/inhoud.js"
     ]
+  },
+  {
+    "id": "spijsvertering-vertering-opname",
+    "publicatiedatum": null,
+    "titel": "Spijsvertering: verteren is iets anders dan opnemen",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen.",
+    "vak": "biologie",
+    "lab": "biologie/spijsvertering/spijsverteringslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2290
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spijsvertering/spijsverteringslab.html"
+    ]
   }
 ]

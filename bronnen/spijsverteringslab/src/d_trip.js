@@ -2,7 +2,7 @@
 /* ---------- reis van een hapje (2D en 3D) ---------- */
 const TRIP=[['mond',2.4,'#c9a24a',6,'Kauwen en speeksel: {amy} begint met zetmeel.'],['slokdarm',1.8,'#c9a24a',6,'Peristaltiek duwt de hap omlaag.'],
  ['maag',4,'#d7a37a',7,'Kneden en maagsap: {pep} begint met eiwit.'],['twaalf',2.4,'#e0b57c',6,'Gal en alvleessap komen erbij.'],
- ['dunne',7,'#e8c690',5,'Vertering afmaken en opnemen in het bloed.'],['dikke',4.5,'#8b5a35',8,'Het laatste water gaat het bloed in.'],['endel',2,'#5c351d',8,'Opslaan en via de anus naar buiten.']];
+ ['dunne',7,'#e8c690',5,'Vertering afmaken en opnemen via bloed en lymfe.'],['dikke',4.5,'#8b5a35',8,'Het laatste water gaat het bloed in.'],['endel',2,'#5c351d',8,'Opslaan en via de anus naar buiten.']];
 let tripRaf=0, tripOn=false, tripDone=false, tripPaused=false, guess=null;
 const bolus=$('#bolus'), flow=$('#flow');
 /* afspeelknop in het beeld: pauzeert de reis of de 3D-animatie, en speelt de reis opnieuw af */
@@ -97,7 +97,7 @@ function renderUitleg(){
    <div class="card"><h2>Vier soorten processen</h2><div class="proc">
     <div><span class="chip c-mech" style="justify-self:start">mechanisch</span><p>Voedsel kleiner maken: kauwen in de mond, kneden in de maag. De stof verandert niet.</p></div>
     <div><span class="chip c-chem" style="justify-self:start">chemisch</span><p>Grote moleculen afbreken tot kleine. Dat doen <b>enzymen</b>.</p></div>
-    <div><span class="chip c-opn" style="justify-self:start">opname</span><p>Kleine voedingsstoffen gaan door de darmwand het bloed in, vooral in de dunne darm.</p></div>
+    <div><span class="chip c-opn" style="justify-self:start">opname</span><p>Voedingsstoffen gaan door de darmwand het lichaam in, vooral in de dunne darm. Glucose en aminozuren gaan naar het bloed; veel vetproducten eerst naar de lymfe.</p></div>
     <div><span class="chip c-tr" style="justify-self:start">transport</span><p>Spieren in de wand duwen het voedsel verder: peristaltiek.</p></div></div></div>
    <div class="card"><h2>Hulporganen</h2><p>Door deze organen gaat geen voedsel. Ze maken of bewaren sappen voor de vertering.</p>
     <ul class="steps"><li><b>Lever</b> maakt gal.</li><li><b>Galblaas</b> bewaart gal en spuit die in de twaalfvingerige darm.</li><li><b>Alvleesklier</b> maakt alvleessap met ${tx('{amy2}, {prot} en {lip}')}.</li></ul>
@@ -115,7 +115,7 @@ function renderUitleg(){
    <div class="proc">
     <div><b>Temperatuur</b><p>Enzymen in je lichaam werken het snelst bij ongeveer 37 °C. Bij kou bewegen de deeltjes langzaam: het enzym werkt traag maar is niet kapot. Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het werkt dan nooit meer.</p></div>
     <div><b>Zuurgraad (pH)</b><p>Elk enzym heeft een eigen beste pH. ${tx('{Pep}')} werkt in de zure maag (pH 2). De enzymen in de dunne darm werken het best bij pH 8.</p></div>
-    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Deze kleine deeltjes kunnen door de darmwand het bloed in. De meeste vetten gaan eerst via een lymfevat.</p></div>
+    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. De verteringsproducten kunnen door de darmwand worden opgenomen, via bloed of lymfe.</p></div>
    </div>
    <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
     <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
