@@ -112,7 +112,19 @@ function bot(g, S) {
   const r = M.bot(S), j = Math.min(20, g.t * 4), m = r[Math.floor(j)].m, W = g.W, H = g.H, h = H * .52, c = g.ctx;
   c.save(); c.beginPath(); c.roundRect(W * .08, 20, W * .84, h - 10, 18); c.clip(); c.fillStyle = '#f0dfc0'; c.fillRect(0, 0, W, h + 20);
   const gat = .55 + (100 - m) / 65 * .75, st = Math.max(26, W / 13); for (let y = 0, q = 0; y < h + st; y += st * .86, q++) for (let x = W * .06; x < W; x += st) g.bol(x + (q % 2) * st / 2 + Math.sin(q * 7 + x) * 3, y + 24, st * .34 * gat * (1 + .18 * Math.sin(x * 3 + q * 5)), '#8d5a4a', null);
+  // Op de balkjes werken twee soorten cellen: osteoclasten (groot, rood) breken bot af, osteoblasten (klein, blauw) bouwen het op.
+  // Hoeveel je er ziet, volgt uit de afbraak en de opbouw in het model.
+  const af = 1 + (S.pth ? 1.1 : 0) + (S.oestrogeen === false ? .7 : 0), op = 1 + (S.beweging === false ? -.35 : 0), kr = Math.max(.7, Math.min(1.25, W / 560));
+  const nAf = Math.round(af * 3), nOp = Math.round(op * 7), yv = 20 + (h - 10) * .5;
+  for (let i = 0; i < nAf; i++) { const x = W * (.15 + .7 * ((i * .37 + .08) % 1)), y = 44 + (h - 60) * ((i * .53 + .2) % 1), hap = (g.t * .8 + i * .31) % 1, rr = 15 * kr;
+    c.beginPath(); for (let k = 0; k <= 26; k++) { const a = k / 26 * Math.PI * 2, q = rr * (1 + (Math.sin(a) > .3 ? .16 * Math.sin(a * 9 + g.t * 5) : .03)); c[k ? 'lineTo' : 'moveTo'](x + q * 1.25 * Math.cos(a), y + q * .8 * Math.sin(a)); } c.closePath(); c.fillStyle = '#d9534f'; c.fill(); c.strokeStyle = '#7a1f1d'; c.lineWidth = 1.5; c.stroke();
+    for (const d of [-8, 0, 8]) g.bol(x + d * kr, y - 2 * kr, 2.8 * kr, '#5a1513', null);
+    for (let k = 0; k < 3; k++) { const u = (hap + k / 3) % 1; g.bol(x + (k - 1) * 9 * kr, y + (12 + 16 * u) * kr, 2.6 * kr * (1 - u * .5), '#fff6df', '#a8834a'); } }
+  for (let i = 0; i < nOp; i++) { const x = W * (.12 + .76 * ((i * .211 + .02) % 1)), y = 38 + (h - 52) * ((i * .39 + .55) % 1), u = (g.t * .5 + i * .27) % 1;
+    c.fillStyle = '#4b86c4'; c.strokeStyle = '#1f4a78'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(x - 7 * kr, y - 6 * kr, 14 * kr, 11 * kr, 4); c.fill(); c.stroke(); g.bol(x, y - kr, 2.5 * kr, '#1b3a5e', null);
+    c.fillStyle = '#e2c48a'; c.fillRect(x - 8 * kr, y + 6 * kr, 16 * kr * u, 3.5 * kr); }
   c.restore(); g.vak(W * .08, 20, W * .84, h - 10, 18, null, g.K.ink, 2.5);
+  if (!S.vraag) { g.tekst('● osteoclast: afbraak', W * .08, h + 26, { uitlijn: 'left', grootte: 13, kleur: '#a12b27' }); g.tekst('■ osteoblast: opbouw', W * .92, h + 26, { uitlijn: 'right', grootte: 13, kleur: '#1f5a92' }); }
   const b = { x: 46, y: h + 44, w: W - 62, h: H - h - 82 }, { X, Y } = g.assen(b, { xmin: 0, xmax: 20, ymin: 30, ymax: 105, xt: [0, 5, 10, 15, 20], yt: b.h > 60 ? [40, 60, 80, 100] : [40, 100], xl: 'tijd (jaren)', yl: 'botmassa (%)' });
   g.lijn(r.filter(p => p.j <= j).map(p => [X(p.j), Y(p.m)]), g.K.vak, 3); if (!S.vraag) g.tekst(`${fmt(Math.round(m))}%`, b.x + b.w - 4, b.y + 14, { uitlijn: 'right', grootte: 16, kleur: g.K.vak });
 }
