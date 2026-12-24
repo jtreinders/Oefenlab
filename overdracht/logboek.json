@@ -12930,6 +12930,72 @@
     ]
   },
   {
+    "id": "dna-veranderen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: DNA veranderen en veredelen",
+    "omschrijving": "Knip en plak DNA, breng een gen in een plasmide en richt Cas9 op de goede plek. Vergelijk daarna kruisen met klonen. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/dna-veranderen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2239
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-veranderen/index.html",
+      "biologie/dna-veranderen/lab.js",
+      "biologie/dna-veranderen/vragen.js",
+      "biologie/dna-veranderen/inhoud.js"
+    ]
+  },
+  {
+    "id": "dissimilatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Dissimilatie",
+    "omschrijving": "Volg glucose stap voor stap tot ATP. Zet de ademhalingsketen stil, tel het ATP en vergelijk glucose, vet en eiwit. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/dissimilatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2240
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/index.html",
+      "biologie/dissimilatie/lab.js",
+      "biologie/dissimilatie/vragen.js",
+      "biologie/dissimilatie/inhoud.js"
+    ]
+  },
+  {
+    "id": "eiwitten-in-de-cel",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Eiwitten in de cel",
+    "omschrijving": "Vouw zelf een keten, verhit een eiwit en volg het van het ribosoom tot buiten de cel. Bekijk ook hoe een cel oude eiwitten opruimt en hoe onderzoekers eiwitten scheiden. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/eiwitten-in-de-cel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2241
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/eiwitten-in-de-cel/index.html",
+      "biologie/eiwitten-in-de-cel/lab.js",
+      "biologie/eiwitten-in-de-cel/vragen.js",
+      "biologie/eiwitten-in-de-cel/inhoud.js"
+    ]
+  },
+  {
     "id": "spieren",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Spieren",
