@@ -13329,19 +13329,6 @@
     ]
   },
   {
-<<<<<<< HEAD
-    "id": "oefentoetsen-natuurkunde-nagekeken",
-    "publicatiedatum": null,
-    "titel": "Oefentoetsen natuurkunde nagekeken",
-    "omschrijving": "Alle oefentoetsen voor natuurkunde zijn vraag voor vraag nagekeken. Bij tien rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Twee vakfouten en vijf onduidelijke vragen zijn verbeterd.",
-    "vak": "natuurkunde",
-    "lab": "toetslab/toetslab.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2272
-=======
     "id": "uitleg-hulpknoppen-proef",
     "publicatiedatum": null,
     "titel": "Proef: extra hulp bij de uitleg in zes labs",
@@ -13353,16 +13340,10 @@
     "type": "verbeterd",
     "prs": [
       2268
->>>>>>> origin/main
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-<<<<<<< HEAD
-      "toetslab/banken/energiebanden.vragen.js",
-      "toetslab/banken/relativiteit.vragen.js",
-      "toetslab/banken/krachten-vwo3.vragen.js"
-=======
       "gedeeld/uitleghulp.js",
       "natuurkunde/relativiteit/uitleghulp.js",
       "scheikunde/evenwicht/uitleghulp.js",
@@ -13370,7 +13351,27 @@
       "wiskunde/complexe-getallen.html",
       "frans/grammatica/passe-compose-imparfait.js",
       "aardrijkskunde/platentektonieklab/uitleghulp.js"
->>>>>>> origin/main
+    ]
+  },
+  {
+    "id": "oefentoetsen-natuurkunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen natuurkunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor natuurkunde zijn vraag voor vraag nagekeken. Bij tien rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Twee vakfouten en vijf onduidelijke vragen zijn verbeterd.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2272
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/energiebanden.vragen.js",
+      "toetslab/banken/relativiteit.vragen.js",
+      "toetslab/banken/krachten-vwo3.vragen.js"
     ]
   }
 ]
