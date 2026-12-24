@@ -13102,5 +13102,26 @@
       "biologie/dna-kopieren/vragen.js",
       "biologie/dna-kopieren/inhoud.js"
     ]
+  },
+  {
+    "id": "zenuwstelsel-bewegen",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: van plan naar beweging",
+    "omschrijving": "Volg wat je hersenen doen tussen het startschot en de eerste stap. Zie hoe een plan ontstaat, hoe de rem op een beweging wegvalt en hoe je houding wordt bijgestuurd. Met nieuwe vragen.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2248
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/index.html",
+      "biologie/zenuwstelsel/processen.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
   }
 ]
