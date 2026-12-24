@@ -600,7 +600,7 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Gebruik een komma, of typ bijvoorbeeld 4,72e-23.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} Probeer het nog eens.`; return; }
+    if (!M.antwoordGoed(v, s.juist, s.marge)) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} Probeer het nog eens.`; return; }
     s.ingevuld = inp.value; s.goedTekst = s.antwoord || ''; stapGoed(i);
   }));
   if ($('#lchk')) {

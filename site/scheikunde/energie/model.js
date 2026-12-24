@@ -6,6 +6,7 @@
    Reactiewarmte: ΔE = Σ coëf · Ef(reactieproducten) − Σ coëf · Ef(beginstoffen)  (wet van Hess).
    ===================================================================== */
 
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const R = 8.314;
 export const M_CO2 = 44.01;
 
@@ -97,16 +98,8 @@ export const vglTekst = rx => {
    ===================================================================== */
 const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
 const NAAR_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
-  t = t.replace(/,/g, '.');
-  t = t.replace(/(?:[x×*·])10\^?\(?([+-]?\d+)\)?/i, 'e$1');
-  t = t.replace(/^10\^?\(?([+-]?\d+)\)?$/, '1e$1');
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 const sup = e => String(e).split('').map(c => NAAR_SUP[c]).join('');
 const nl = (x, sig) => String(Number(x.toPrecision(sig))).replace('.', ',').replace('-', '−');
 export function fmt(x, sig = 3) {
@@ -122,7 +115,10 @@ export function fmt5(J, sig = 3) {
   const m = J / 1e5, d = Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(m))));
   return `${(m > 0 ? '+' : '−') + Math.abs(m).toFixed(Math.min(3, d)).replace('.', ',')} × 10⁵`;
 }
-export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && Math.abs(v - juist) <= Math.abs(juist) * marge + 1e-12;
+// isGoed: een vaste marge, voor het herkennen van een denkfout. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && (juist === 0 ? Math.abs(v) <= 1e-9 : v !== 0 && Math.abs(v - juist) <= Math.abs(juist) * marge);
+// antwoordGoed: het nakijken van de leerling. Goed afgerond (minstens twee cijfers) is ook goed.
+export const antwoordGoed = (v, juist, marge = 0.02) => getalGoed({antwoord: juist, tol: marge}, v);
 
 /* =====================================================================
    Vraaggeneratoren voor Oefenen

@@ -581,10 +581,11 @@ function renderVraag(){
   if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
     const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
-    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    if(K.kloptStap(st,x,NIV)){stapGoed();return;}
     Q.fout=true;fb.className='fb bad';const a=st.antwoord;
     const tip=[[1000,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[0.001,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[1e-6,'Let op: 10⁶ is een miljoen.'],[1e6,'Let op: 10⁶ is een miljoen.']].find(([f])=>K.klopt(x,a*f,0.03));
-    fb.innerHTML=`<b>Niet goed.</b> ${tip?tip[1]:''} ${R.support==='none'?'':esc(st.hint)}`;
+    const punt=K.puntAanwijzing($('#in'+Q.stap).value,a);
+    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:''} ${R.support==='none'?'':esc(st.hint)}`;
   };
 }
 function stapGoed(){

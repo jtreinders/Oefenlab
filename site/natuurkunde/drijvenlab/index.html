@@ -566,11 +566,12 @@ function renderVraag(){
   if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
     const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
-    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    if(K.kloptStap(st,x,NIV)){stapGoed();return;}
     Q.fout=true;fb.className='fb bad';const a=st.antwoord;
     const tip=[[1000,'Let op de eenheden: g/cm³ of kg/m³, Pa of kPa?'],[0.001,'Let op de eenheden: g/cm³ of kg/m³, Pa of kPa?'],[9.81/10,'Let op: welke g gebruik je?'],[10/9.81,'Let op: welke g gebruik je?']].find(([f])=>K.klopt(x,a*f,0.005));
     const om=K.klopt(x*a,1,0.03)||K.klopt(x,a*a,0.03);
-    fb.innerHTML=`<b>Niet goed.</b> ${tip?tip[1]:om?'Heb je m en V omgedraaid?':''} ${R.support==='none'?'':esc(st.hint)}`;
+    const punt=K.puntAanwijzing($('#in'+Q.stap).value,a);
+    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:om?'Heb je m en V omgedraaid?':''} ${R.support==='none'?'':esc(st.hint)}`;
   };
 }
 function stapGoed(){
