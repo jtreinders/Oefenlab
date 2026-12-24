@@ -275,7 +275,8 @@ function wheelRail(d,p,s,outside){
   d.part(1,()=>{
     d.stroke([[x1-55,109],[x1+21,109],[x1+35,139],[x1+37,243],[x1+25,251],[x1+17,221],[x1-52,213]],ink,3,true,metal);
     d.stroke([[x2+55,109],[x2-21,109],[x2-35,139],[x2-37,243],[x2-25,251],[x2-17,221],[x2+52,213]],ink,3,true,metal);
-    [x1-18,x2+18].forEach((x,i)=>d.at(x,168,s.angle+i*Math.PI,()=>{d.disk(0,0,26,null,dark,2);d.stroke([[-18,0],[18,0]],dark,4);}));
+    // De as ligt dwars: je ziet het wiel van opzij niet draaien, maar de merktekens op het loopvlak schuiven langs. Beide wielen draaien even snel.
+    for(const [xa,xb] of [[x1-50,x1+16],[x2-16,x2+50]])for(let i=0;i<14;i++){const h=i*Math.PI/7+s.angle*.35,z=Math.sin(h);if(z<.05)continue;const y=165-50*Math.cos(h);d.stroke([[xa,y],[xb,y]],i%7?'#8fa3b2':force,i%7?1.5:4);}
     d.label(x1-32,116,75,88,'Wielprofiel');
   });
   d.part(0,()=>{
@@ -287,14 +288,27 @@ function wheelRail(d,p,s,outside){
     const dy=a.diff*1600;
     d.disk(194,220-dy,6,force);d.disk(530,220+dy,6,force);
     d.arrow(337,140,337+shift*2,140,motion);
-    const over=a.limit/1000-p.force;d.krachten([over],75,'kN')(340,250,over,0);
-    d.text(298,278,a.slip>0?'Vraag boven grip':'Vraag binnen grip',force,14);
+    d.text(286,250,a.slip>0?'Wielen slippen':'Genoeg grip',force,14);
+    d.text(250,268,`gevraagd ${p.force} kN · grens ${Math.round(a.limit/1000)} kN`,ink,12);
   });
   d.part(3,()=>{
     d.stroke([[609,156],[609,192],[558,222]],gold,4);
     if(p.sand)for(let i=0;i<8;i++){const f=(i+s.angle)%8/8;d.disk(581-26*f,208+20*f,2,gold,gold,1);}
     d.label(606,191,595,141,'Zand');
   });
+  // Bovenaanzicht: een vrij rollend wielstel op recht spoor. Het wiel op de grootste rolstraal legt meer weg af, dus de as draait terug naar het midden.
+  const wissel=2*Math.PI*Math.sqrt(0.46*1.5/(2*p.conicity/100))*13, k=2*Math.PI/wissel, uitwijk=p.offset*1.7;
+  const weg=(s.angle*7)%560, y=q=>358+uitwijk*Math.cos(k*q), scheef=q=>-uitwijk*k*Math.sin(k*q)*1.6;
+  d.box(60,316,600,80,'#f7fafc','#b5c6d3',1);
+  for(let x=70;x<655;x+=22)d.stroke([[x,326],[x,390]],'#c9b79c',5);
+  for(const yr of [334,382])d.stroke([[60,yr],[660,yr]],'#6f8494',4);
+  const spoor=[];for(let q=0;q<=weg;q+=6)spoor.push([80+q,y(q)]);
+  if(spoor.length>1)d.stroke(spoor,force,2);
+  d.at(80+weg,y(weg),scheef(weg),()=>{d.stroke([[0,-31],[0,31]],dark,5);d.box(-13,-31,26,8,metal,ink,1.5);d.box(-13,23,26,8,metal,ink,1.5);});
+  const gebruikt=Math.min(p.force,a.limit/1000);
+  if(gebruikt>0&&weg<470)d.arrow(100+weg,y(weg),100+weg+gebruikt*.8,y(weg),motion);
+  d.text(64,309,p.offset?'Van boven: het wielstel stuurt zichzelf terug':'Van boven: het wielstel loopt recht door het midden',ink,13);
+  d.text(400,309,'Pijl: gripkracht',motion,13);
 }
 
 function suspension(d,p,s,outside){
