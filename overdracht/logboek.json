@@ -13081,5 +13081,24 @@
       "scheikunde/enzymen/regeling.js",
       "scheikunde/enzymen/enzymkern.js"
     ]
+  },
+  {
+    "id": "dna-nieuw-sequencen",
+    "publicatiedatum": null,
+    "titel": "DNA kopiëren en lezen: miljoenen stukken tegelijk",
+    "omschrijving": "Bekijk hoe een nieuw apparaat DNA leest. Zoek uit welke soorten in zee zwemmen met DNA uit het water en vergelijk groepen op één plek in het DNA.",
+    "vak": "biologie",
+    "lab": "biologie/dna-kopieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/processen.js",
+      "biologie/dna-kopieren/vragen.js",
+      "biologie/dna-kopieren/inhoud.js"
+    ]
   }
 ]
