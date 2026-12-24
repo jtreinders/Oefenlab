@@ -12114,5 +12114,65 @@
       "biologie/zenuwstelsel/vragen.js",
       "biologie/zenuwstelsel/inhoud.js"
     ]
+  },
+  {
+    "id": "elektrische-beveiliging",
+    "publicatiedatum": null,
+    "titel": "Onderzoek elektrische beveiliging",
+    "omschrijving": "Volg een foutstroom via de beschermingsleiding. Bekijk wat er beweegt in een zekering, automaat en aardlekschakelaar.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Elektrische beveiliging",
+    "url": "techniek/gebouwinstallatielab/beveiligingen.html#overstroom/vrij",
+    "type": "verbeterd",
+    "prs": [
+      2180
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gebouwinstallatielab/index.html",
+      "techniek/gebouwinstallatielab/beveiligingen.html"
+    ]
+  },
+  {
+    "id": "schakelingen-kirchhoff-thevenin-norton",
+    "publicatiedatum": null,
+    "titel": "Meet stroom en spanning per knooppunt",
+    "omschrijving": "Controleer de wetten van Kirchhoff in je eigen schakeling. Meet of een netwerk en zijn vervangingsschema dezelfde uitgang geven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2180
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "natuurkunde/schakelingenlab/thevenin.html"
+    ]
+  },
+  {
+    "id": "stroomnet-wisselstroom",
+    "publicatiedatum": null,
+    "titel": "Vergelijk fasen, arbeidsfactor en harmonischen",
+    "omschrijving": "Vergelijk spanning en stroom bij een weerstand, spoel of condensator. Onderzoek arbeidsfactorcorrectie en stel een stroomgolf samen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteitsnetlab/",
+    "onderdeel": null,
+    "url": "natuurkunde/elektriciteitsnetlab/index.html#faseverschil/vrij",
+    "type": "verbeterd",
+    "prs": [
+      2180
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektriciteitsnetlab/index.html",
+      "natuurkunde/elektriciteitsnetlab/wisselstroom.js"
+    ]
   }
 ]

@@ -63,6 +63,43 @@ export function makeQuestion(module, level, index) {
       return question(`${given} Elke tak is ${resistance} Ω.`, 'Bereken het totale werkzame vermogen.', 'kW',
         t.power / 1000, 'Bereken het vermogen voor één tak met U²/R.', 'Tel het vermogen van drie takken op en reken W om naar kW.');
     }
+    case 'faseverschil': {
+      const volts = 20 + 5 * n;
+      if (level === 'vmbo') return question(`Een weerstand van 10 Ω is aangesloten op ${volts} V.`,
+        'Bereken de effectieve stroom.', 'A', volts / 10, 'Gebruik I = U / R.', 'Deel de spanning door de weerstand.');
+      if (level === 'mbo') return question(`Een ideale spoel staat aan een bron van ${40 + 5 * n} Hz.`,
+        'Bereken hoeveel milliseconden de stroom achterloopt op de spanning.', 'ms', 250 / (40 + 5 * n),
+        'Een kwart periode. T = 1 / f.', 'Deel 1000 ms door vier maal de frequentie.');
+      return question(`Een weerstand en een ideale spoel worden vergeleken bij ${volts} V en 2 A effectief.`,
+        'Bereken het verschil in gemiddeld vermogen.', 'W', volts * 2, 'Bij de spoel is de arbeidsfactor nul.',
+        'De weerstand vraagt U × I. De ideale spoel wisselt energie uit zonder netto afname.');
+    }
+    case 'arbeidsfactor': {
+      const active = 3 + n;
+      const reactive = 4;
+      const apparent = Math.hypot(active, reactive);
+      if (level === 'vmbo') return question(`Een installatie neemt ${active} kW en ${reactive} kvar op. De condensator compenseert ${reactive} kvar.`,
+        'Hoeveel werkelijk vermogen neemt de installatie op na correctie?', 'kW', active,
+        'De condensator verandert de blindstroom.', 'Het werkelijke vermogen van de last blijft gelijk.');
+      if (level === 'mbo') return question(`P = ${active} kW en Q = ${reactive} kvar.`,
+        'Bereken het schijnbare vermogen.', 'kVA', apparent, 'Gebruik S = √(P² + Q²).', 'Gebruik de stelling van Pythagoras.');
+      return question(`P = ${active} kW en Q = ${reactive} kvar bij 230 V. De condensator compenseert precies.`,
+        'Bereken hoeveel ampère de netstroom afneemt.', 'A', 1000 * (apparent - active) / 230,
+        'Bereken S voor en na compensatie en gebruik I = S / U.', 'Na volledige compensatie is S gelijk aan P.');
+    }
+    case 'harmonischen': {
+      const f = 40 + 5 * n;
+      const fundamental = 5 + n;
+      const third = 3, fifth = 4;
+      if (level === 'vmbo') return question(`De grondfrequentie is ${f} Hz.`,
+        'Wat is de frequentie van de derde harmonische?', 'Hz', 3 * f, 'Vermenigvuldig met drie.', 'De harmonische orde is de frequentiefactor.');
+      if (level === 'mbo') return question(`I₁ = ${fundamental} A, I₃ = ${third} A en I₅ = ${fifth} A effectief.`,
+        'Bereken de THD.', '%', 100 * Math.hypot(third, fifth) / fundamental, 'Tel de kwadraten van I₃ en I₅ op.',
+        'Deel de wortel door I₁ en vermenigvuldig met 100.');
+      return question(`I₁ = ${fundamental} A, I₃ = ${third} A en I₅ = ${fifth} A effectief.`,
+        'Bereken de totale effectieve stroom.', 'A', Math.hypot(fundamental, third, fifth),
+        'Tel de kwadraten van alle effectieve componenten op.', 'Neem de wortel van de som van de kwadraten.');
+    }
     case 'laadpalen': {
       const phases = n % 2 ? 1 : 3;
       const amps = [8, 8, 16, 16, 32, 32][index];
