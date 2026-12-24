@@ -38,11 +38,9 @@ const SMAL = { b: 440, h: 800, bol: [220, 398, 66], tafel: [220, 398, 128, 300],
 let V;
 const HOOG = { eu: 62, vs: 84, china: 104, india: 66, olie: 60, eiland: 22 }; // hoogte schoorsteen: grofweg naar totale uitstoot
 const gezicht = t => { const m = Math.max(-1, Math.min(1, (t - 50) / 28)); return `<circle r="15" fill="${t >= 50 ? '#8cbf7a' : t >= 35 ? '#e9c46a' : '#e58a7a'}" stroke="#1d211c" stroke-width="2"/><circle cx="-5" cy="-3" r="2" fill="#1d211c"/><circle cx="5" cy="-3" r="2" fill="#1d211c"/><path d="M-6.500 ${6 - m * 2}Q0 ${6 + m * 6} 6.500 ${6 - m * 2}" fill="none" stroke="#1d211c" stroke-width="2.200" stroke-linecap="round"/>${t < 30 ? '<path d="M-9 -9L-3 -7M9 -9L3 -7" stroke="#1d211c" stroke-width="2" stroke-linecap="round"/>' : ''}`; };
-const poppetje = { // eigen, neutrale borstbeelden als er (nog) geen geschilderde delegatie is
-  eu: ['#e8b58f', '#6b4a33', 'M-20 -8C-24 -34 24 -34 20 -8C16 -20 -8 -22 -20 -8Z'], vs: ['#8d5a3b', '#1d211c', 'M-18 -12C-18 -32 18 -32 18 -12C10 -20 -10 -20 -18 -12Z'], china: ['#efc49c', '#22262b', 'M-20 4C-26 -34 26 -34 20 4C18 -14 8 -20 -4 -18C-14 -16 -18 -8 -20 4Z'],
-  india: ['#a8714a', '#2b1d16', 'M-19 -8C-22 -32 22 -32 19 -8C10 -22 -6 -18 -19 -8Z'], olie: ['#c98f63', '#d8d4cb', 'M-18 -10C-18 -30 18 -30 18 -10C8 -18 -8 -18 -18 -10Z'], eiland: ['#7a4a2f', '#241a15', 'M-22 8C-30 -36 30 -36 22 8C18 -14 6 -20 0 -20C-6 -20 -18 -14 -22 8Z']
-};
-const portret = i => { const [h, k, haar] = poppetje[i], b = BLOK[i]; return `<circle r="40" fill="#f3f6fb"/><g clip-path="url(#rond)"><path d="M-36 44C-34 20 -16 18 0 18S34 20 36 44Z" fill="${b.kl}" stroke="#1d211c" stroke-width="2"/><path d="M-8 18L0 30L8 18" fill="#fff" stroke="#1d211c" stroke-width="1.500"/><path d="M-7 8V20Q0 26 7 20V8Z" fill="${h}" stroke="#1d211c" stroke-width="1.500"/><ellipse cy="-5" rx="17" ry="20" fill="${h}" stroke="#1d211c" stroke-width="2"/><path d="${haar}" fill="${k}" stroke="#1d211c" stroke-width="1.500"/><circle cx="-6" cy="-5" r="1.800" fill="#1d211c"/><circle cx="6" cy="-5" r="1.800" fill="#1d211c"/><path d="M0 -3L-2 3H1" fill="none" stroke="#1d211c" stroke-width="1.200"/><path data-mond="${i}" d="M-5 7Q0 9 5 7" fill="none" stroke="#1d211c" stroke-width="1.800" stroke-linecap="round"/></g>`; };
+// Geschilderde onderhandelaars: per persoon drie gezichten naast elkaar (tevreden, twijfelend, boos).
+const WIE = { eu: 5, vs: 2, china: 4, india: 1, olie: 6, eiland: 3 };
+const portret = i => `<circle r="40" fill="#d3d2bd"/><g clip-path="url(#rond)"><image data-gezicht="${i}" href="beeld/delegatie-${WIE[i]}.webp" x="-39" y="-39" width="234" height="78" preserveAspectRatio="none"/></g><circle r="38.500" fill="none" stroke="#1d211c" stroke-width="2"/>`;
 const munt = '<circle r="11" fill="#e9bd4f" stroke="#1d211c" stroke-width="2"/><circle r="7" fill="none" stroke="#a87a1c" stroke-width="1.500"/><path d="M3 -3.500A4.200 4.200 0 1 0 3 3.500M-5 -1.200H1M-5 1.200H1" fill="none" stroke="#6d4c0c" stroke-width="1.500"/>';
 
 function toneel() {
@@ -84,7 +82,7 @@ function teken(alles) {
   for (const i of IDS) {
     const g = $('#d-' + i), { t } = stemming(S, i), b = BLOK[i], kl = t >= 50 ? '#6fae5c' : t >= 35 ? '#e0a526' : '#cf5a45';
     const r = g.querySelector('.ring'); r.setAttribute('stroke-dasharray', `${t} 100`); r.setAttribute('stroke', kl); g.querySelector('.smoel').innerHTML = gezicht(t);
-    const m = Math.max(-1, Math.min(1, (t - 50) / 28)); g.querySelector('[data-mond]').setAttribute('d', `M-5 ${8 - m}Q0 ${8 + m * 4} 5 ${8 - m}`);
+    g.querySelector('[data-gezicht]').setAttribute('x', -39 - 78 * (t >= 50 ? 0 : t >= 35 ? 1 : 2));
     g.querySelector('.kop').setAttribute('aria-label', `${b.naam}: ${t >= 50 ? 'stemt voor' : 'stemt tegen'}, ${Math.round(t)} van de 100 tevreden`); g.classList.toggle('dicht', dicht(i)); g.classList.toggle('beurt', !!G.klas && G.beurt === i && G.fase === 'dag');
     const p = g.querySelector('.pijp'); if (p) { const h = HOOG[i] * (1 - af(i)); p.querySelector('.steen').setAttribute('y', -20 - h); p.querySelector('.steen').setAttribute('height', h); let v = ''; for (let q = 10; q < h; q += 10) v += `M-5 ${-20 - q}H19`; p.querySelector('.voeg').setAttribute('d', v); p.querySelector('.greep').setAttribute('transform', `translate(0 ${-20 - h})`); p.setAttribute('aria-valuenow', S.cut[i]); p.setAttribute('aria-valuetext', `${S.cut[i]} procent minder`); }
     if (alles !== 'rook') muntjes(g.querySelector('.munten'), i);
