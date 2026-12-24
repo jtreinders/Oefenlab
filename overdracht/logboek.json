@@ -13018,6 +13018,50 @@
     ]
   },
   {
+    "id": "fotosynthese-vwo",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Fotosynthese van dichtbij",
+    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast. Haal water of licht weg, zoek de beperkende factor en vergelijk C3-, C4- en CAM-planten. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/index.html",
+      "biologie/fotosynthese-vwo/lab.js",
+      "biologie/fotosynthese-vwo/vragen.js",
+      "biologie/fotosynthese-vwo/inhoud.js"
+    ]
+  },
+  {
+    "id": "transport-in-planten",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Transport in planten",
+    "omschrijving": "Volg water van wortelhaar tot huidmondje en suiker door de bast. Haal een laag van de stengel weg en voorspel wat er gebeurt. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/transport-in-planten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2246
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/transport-in-planten/index.html",
+      "biologie/transport-in-planten/lab.js",
+      "biologie/transport-in-planten/vragen.js",
+      "biologie/transport-in-planten/inhoud.js"
+    ]
+  },
+  {
     "id": "enzymen-allosterie",
     "publicatiedatum": null,
     "titel": "Enzymen: schakelaar en keten",

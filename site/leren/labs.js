@@ -161,6 +161,10 @@ window.LEREN_LABS = [
     banken: [{ bank: 'eiwitten-in-de-cel', ld: ['structuur', 'vouwen', 'transport', 'functie', 'afbraak', 'scheiden'] }] },
   { id: 'spieren', titel: 'Spieren', vak: 'biologie', bestand: '../biologie/spieren/index.html', oefen: 'tab',
     banken: [{ bank: 'spieren', ld: ['bouw', 'sarcomeer', 'myosine', 'impuls', 'kracht', 'paren'] }] },
+  { id: 'fotosynthese-vwo', titel: 'Fotosynthese van dichtbij', vak: 'biologie', bestand: '../biologie/fotosynthese-vwo/index.html', oefen: 'tab',
+    banken: [{ bank: 'fotosynthese-vwo', ld: ['bouw', 'lichtreactie', 'koppeling', 'calvin', 'productie', 'co2'] }] },
+  { id: 'transport-in-planten', titel: 'Transport in planten', vak: 'biologie', bestand: '../biologie/transport-in-planten/index.html', oefen: 'tab',
+    banken: [{ bank: 'transport-in-planten', ld: ['opname', 'potentiaal', 'omhoog', 'blad', 'huidmondje', 'bast'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

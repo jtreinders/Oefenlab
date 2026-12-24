@@ -3182,6 +3182,20 @@ window.ONDERDELEN = [
     bestand: "biologie/spieren/index.html"
   },
   {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Fotosynthese van dichtbij", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase.",
+    plaatje: "img/fotosynthese-vwo.jpg",
+    bestand: "biologie/fotosynthese-vwo/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Transport in planten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg water van wortel tot blad. Wat gebeurt er als je een ring bast weghaalt?", zoektekst: "plant, wortel, wortelhaar, water opnemen, voedingszouten, osmose, waterpotentiaal, apoplast, symplast, endodermis, bandje van Caspari, centrale cilinder, worteldruk, guttatie, houtvat, xyleem, bastvat, floëem, zeefvat, zeefplaat, begeleidende cel, cohesie, adhesie, verdamping, transpiratie, verdampingsstroom, huidmondje, stoma, sluitcel, turgor, kalium, blad, cuticula, epidermis, palissadeparenchym, sponsparenchym, nerf, vaatbundel, sacharose, source, sink, drukstroom, ringen, CAM-plant.",
+    plaatje: "img/transport-in-planten.jpg",
+    bestand: "biologie/transport-in-planten/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
