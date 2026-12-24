@@ -12489,6 +12489,27 @@
     ]
   },
   {
+    "id": "fotosynthese-stofstromen-20261224",
+    "publicatiedatum": null,
+    "titel": "Volg de stoffen door een blad",
+    "omschrijving": "Bij fotosynthese zie je nu CO₂, water en zuurstof door het blad bewegen. In de bladgroenkorrel zie je hoe daar met licht glucose van wordt gemaakt.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Fotosynthese",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2206
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/deeltjes.js",
+      "biologie/fotosynthese/fotosynthese-beeld.css",
+      "biologie/fotosynthese/fotosynthese.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
