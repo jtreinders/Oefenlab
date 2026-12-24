@@ -12930,6 +12930,28 @@
     ]
   },
   {
+    "id": "dna-veranderen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: DNA veranderen en veredelen",
+    "omschrijving": "Knip en plak DNA, breng een gen in een plasmide en richt Cas9 op de goede plek. Vergelijk daarna kruisen met klonen. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/dna-veranderen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2239
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-veranderen/index.html",
+      "biologie/dna-veranderen/lab.js",
+      "biologie/dna-veranderen/vragen.js",
+      "biologie/dna-veranderen/inhoud.js"
+    ]
+  },
+  {
     "id": "eiwitten-in-de-cel",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Eiwitten in de cel",

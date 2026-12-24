@@ -3154,6 +3154,13 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "dna",
+    titel: "DNA veranderen en veredelen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Knip en plak DNA, richt Cas9 op een gen en vergelijk kruisen met klonen.", zoektekst: "genetische modificatie, gmo, biotechnologie, restrictie-enzym, EcoRI, BamHI, HindIII, palindroom, plakuiteinde, sticky ends, ligase, plasmide, recombinant DNA, vector, transformatie, markergen, DNA-marker, antibioticumresistentie, kloneren, kloon, insuline, Agrobacterium, transgeen, cisgeen, weefselkweek, callus, bacteriofaag, faag, lytische cyclus, lysogene cyclus, CRISPR, Cas9, gids-RNA, PAM, spacer, repeat, knock-out, gentherapie, veredelen, kruisen, terugkruisen, stekken, enten, oculeren, geslachtelijke voortplanting, ongeslachtelijke voortplanting, genetische variatie, schimmel, spore, grauwe schimmel, polyploïdie.",
+    plaatje: "img/dna-veranderen.jpg",
+    bestand: "biologie/dna-veranderen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
     titel: "Eiwitten in de cel", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Vouw een keten, stuur een eiwit door de cel en ruim het op. Wat gaat er mis bij warmte?", zoektekst: "eiwit, eiwitstructuur, primaire structuur, secundaire structuur, tertiaire structuur, quaternaire structuur, alfahelix, bètaplaat, zwavelbrug, waterstofbrug, ionbinding, vanderwaalskracht, vouwen, denatureren, denaturatie, chaperonne, prion, alzheimer, adreslabel, signaalpeptide, SHM, ER, endoplasmatisch reticulum, golgisysteem, transportblaasje, exocytose, endocytose, motoreiwit, microtubulus, celskelet, receptor, ubiquitine, proteasoom, lysosoom, iso-elektrisch punt, 2D-gelelektroforese, massaspectrometer.",
     plaatje: "img/eiwitten-in-de-cel.jpg",
