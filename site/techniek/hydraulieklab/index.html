@@ -34,6 +34,7 @@
 .ov-meter{display:flex;flex-wrap:wrap;gap:6px 12px;font-variant-numeric:tabular-nums;margin:4px 0}
 .ov-meter strong{color:var(--ol-ink)}
 .ov-stroom{animation:ov-flow .7s linear infinite}
+.loep{display:block;width:100%;height:auto;max-width:560px;max-height:340px;margin:10px auto;border:1px solid var(--ol-line,#c6d1de);border-radius:8px;background:#fff}
 @keyframes ov-flow{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){.ov-stroom{animation:none}}
 /* Op een smal scherm staan de waarden leesbaar onder het beeld in plaats van klein in het beeld. */
@@ -71,6 +72,7 @@
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipWaarden" aria-pressed="true">Waarden</button>
+        <button type="button" class="chipbtn" id="chipSymbolen" aria-pressed="false" hidden>Symbolen</button>
       </div>
       <div class="legend plegend" id="legenda"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
@@ -81,6 +83,7 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>Doelgroep.</b> Mbo (werktuigbouw, mechatronica, mobiele werktuigen) en als verdieping bij natuurkunde en NaSk over druk en kracht. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (cluster Hydrauliek en pneumatiek).</p>
     <p><b>Krik.</b> Wet van Pascal: de druk is overal gelijk. F₂ = F₁ · A₂ : A₁ en s₂ = s₁ · A₁ : A₂. Slag van de kleine zuiger: 50 mm. De hefboom van de pomphendel zit niet in het model: de kracht in het lab is de kracht op de kleine zuiger.</p>
+    <p><b>Doorsneden in het beeld.</b> De pomp, het overdrukventiel, het stuurventiel, het filter en de manometer (met bourdonbuis) zijn functionele doorsneden, niet op schaal. De tandwielpomp is een kwartslag gedraaid getekend ten opzichte van de motor, zodat je de tandwielen ziet. In het stuurventiel lopen de kanalen naar T achter het kanaal van P langs. Met de knop Symbolen zie je hetzelfde systeem als schema (NEN-ISO 1219). De oefenvragen gebruiken de symbolen.</p>
     <p><b>Hefplatform.</b> Pomp met een vast debiet, overdrukventiel, 4/3-stuurventiel met tandem-middenstand (P naar T, A en B dicht) en een dubbelwerkende cilinder (stang = helft van de zuigerdiameter, slag 500 mm). Druk bij heffen: p = F : A. Is die hoger dan de instelling van het overdrukventiel, of is de cilinder aan het eind, dan gaat al het debiet over het overdrukventiel. Bij zakken: een vaste tegendruk van 5 bar (model). Olie is onsamendrukbaar. Geen leidingverliezen, lekkage of rendement van de pomp. De symbolen volgen in grote lijnen NEN-ISO 1219. Het lichtgrijze ventielvak is de gekozen stand; de andere vakken tonen de alternatieven. Kruisende kanalen zonder stip zijn niet verbonden. De stippellijn is de stuurdruk voor het overdrukventiel. Het detailbeeld toont het principe van een directwerkende veerbelaste klep. <a href="https://www.hydraforce.com/products/cartridge-valves/pressure-control-valves/rv08-29/">Technische bron overdrukventiel: HydraForce</a>. <a href="https://assets.danfoss.com/documents/latest/236335/AX440077144053en-000101.pdf#page=9">Technische bron tandemmiddenstand: Danfoss, typen 4 en 8</a>. Technische referentie: <a href="https://cedidactica.cl/wp-content/uploads/2018/11/Rexroth-Training-systems-for-hydraulics_EN.pdf#page=141">Bosch Rexroth, Training systems for hydraulics, type G</a>.</p>
     <p><b>Eenheden.</b> 1 bar = 10 N/cm² = 100 000 Pa. Vuistregel: P (kW) = p (bar) · Q (L/min) : 600.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
@@ -101,6 +104,7 @@
 <script type="module">
 import * as K from './kern.js';
 import {PORT, LEIDINGEN as LDN, stroomroutes} from './leidingen.js';
+import * as B from './binnenbeeld.js';
 import {overdrukSvg} from './overdrukbeeld.js';
 import {stuurventielSvg} from './stuurventielbeeld.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
@@ -121,10 +125,10 @@ const kN=x=>`${komma(x/1000,1)} kN`;
 
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
-const A={inst:INST.inst==='hef'?'hef':'krik',speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,markeer:null,demo:false,
+const A={inst:INST.inst==='hef'?'hef':'krik',speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,symbolen:!!INST.symbolen,loep:B.LOEP[INST.loep]?INST.loep:'ventiel',markeer:null,demo:false,
   krik:{d1:12,d2:80,F1:200,m:800,...(INST.krik||{})},hef:{D:63,Q:20,pmax:160,F:20,...(INST.hef||{})},
   pompen:false,fase:0,hoogte:0,stand:'midden',x:0.2};
-function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,waarden:A.waarden,krik:A.krik,hef:A.hef});}
+function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,waarden:A.waarden,symbolen:A.symbolen,loep:A.loep,krik:A.krik,hef:A.hef});}
 let tijd=0;
 function lijn(pt,k,w=6){const d='M'+pt.map(p=>p.join(' ')).join(' L');return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w+3}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linejoin="round"/>`;}
 function langs(pt,t){let tot=0;const l=[];for(let i=1;i<pt.length;i++){const d=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);l.push(d);tot+=d;}let r=t*tot;for(let i=0;i<l.length;i++){if(r<=l[i]){const f=l[i]?r/l[i]:0;return [pt[i][0]+(pt[i+1][0]-pt[i][0])*f,pt[i][1]+(pt[i+1][1]-pt[i][1])*f];}r-=l[i];}return pt.at(-1);}
@@ -172,7 +176,9 @@ function krikSvg(){
 
 /* ================= HEFPLATFORM ================= */
 const HV={cx:380,top:160,bot:300,slag:100,ventX:206};
+// In het hoofdbeeld staan de onderdelen als bewegende doorsnede; met symbolen=true als schemasymbool (NEN-ISO 1219).
 function hefSvg(proef=A){
+  const binnen=proef.symbolen===false,loopt=proef.speelt&&!MINDER;
   const o=proef.hef,r=K.hef(o,proef.stand,proef.x),py=HV.bot-10-proef.x*HV.slag,rodTop=py-110;
   const off={uit:44,midden:0,in:-44}[proef.stand],vx=HV.ventX;
   const pK=Math.min(1,r.p/200),kP=DRUK;
@@ -188,21 +194,22 @@ function hefSvg(proef=A){
   // Brug bij A × B: lichte onderbreking is een kruising zonder verbinding.
   const brug=Ap.slice(2,7);
   s+=`<path d="M${brug.map(p=>p.join(' ')).join(' L')}" stroke="#fff" stroke-width="13" stroke-linejoin="round" fill="none"/>`+lijn(brug,kA);
-  s+=`<g data-deel="filter"><path d="M${vx+12} 316 l11 11 l-11 11 l-11 -11 Z" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="${vx+1}" y1="327" x2="${vx+23}" y2="327" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
-  s+=tekst(180,246,'A',{s:14,b:true})+tekst(232,246,'B',{s:14,b:true})+tekst(178,302,'P',{s:14,b:true})+tekst(232,304,'T',{s:14,b:true});
+  s+=binnen?B.filter(tijd,loopt&&!r.overdruk):`<g data-deel="filter"><path d="M${vx+12} 316 l11 11 l-11 11 l-11 -11 Z" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="${vx+1}" y1="327" x2="${vx+23}" y2="327" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
+  s+=tekst(180,246,'A',{s:14,b:true})+tekst(232,246,'B',{s:14,b:true})+(binnen?tekst(182,323,'P',{s:14,b:true})+tekst(228,309,'T',{s:14,b:true}):tekst(178,302,'P',{s:14,b:true})+tekst(232,304,'T',{s:14,b:true}));
   // Zichtbare aftakking (stip) naar het overdrukventiel en de manometer.
   s+=`<circle cx="160" cy="306" r="4" fill="${ink}"/><circle cx="110" cy="306" r="4" fill="${ink}"/>`;
   // pomp en motor
   const a=proef.speelt&&!MINDER?tijd*8:0;
-  s+=`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><g data-deel="motor"><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}</g><line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
+  s+=binnen?B.motor(tijd)+B.pomp(tijd,lP):`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><g data-deel="motor"><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}</g><line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
   // overdrukventiel
   const open=r.overdruk;
   s+=lijn(overdrukIn,lP)+lijn(overdrukUit,RETOUR);
-  s+=`<g data-deel="overdruk"><rect x="146" y="318" width="28" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${open?160:154} 322 L${open?160:166} 344" stroke="${ink}" stroke-width="2"/><path d="M${open?160:166} 344 l-4 -7 l8 0 Z" fill="${ink}"/><path d="M174 326 l8 3 l-8 3 l8 3 l-8 3 l8 3" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M146 333 H136 V306" fill="none" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
+  s+=binnen?B.overdruk(open,lP):`<g data-deel="overdruk"><rect x="146" y="318" width="28" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${open?160:154} 322 L${open?160:166} 344" stroke="${ink}" stroke-width="2"/><path d="M${open?160:166} 344 l-4 -7 l8 0 Z" fill="${ink}"/><path d="M174 326 l8 3 l-8 3 l8 3 l-8 3 l8 3" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M146 333 H136 V306" fill="none" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
   // manometer
-  s+=lijn(manometer,lP,3)+`<g data-deel="manometer"><circle cx="40" cy="217" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="40" y1="217" x2="${40-11*Math.cos(Math.PI*(0.1+0.8*pK))}" y2="${217-11*Math.sin(Math.PI*(0.1+0.8*pK))}" stroke="${DRUK}" stroke-width="2.5"/></g>`;
+  s+=lijn(manometer,lP,3)+(binnen?B.manometer(pK):`<g data-deel="manometer"><circle cx="40" cy="217" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="40" y1="217" x2="${40-11*Math.cos(Math.PI*(0.1+0.8*pK))}" y2="${217-11*Math.sin(Math.PI*(0.1+0.8*pK))}" stroke="${DRUK}" stroke-width="2.5"/></g>`);
   if(proef.waarden)s+=tekst(40,195,`${komma(r.p,0)} bar`,{a:'middle',s:12,b:true,k:r.p>0?'#b91c1c':'#55647e'});
   // stuurventiel
+  if(binnen)s+=B.stuurventiel(proef.stand);else{
   s+=`<g data-deel="ventiel"><g transform="translate(${off} 0)">`;
   const box=(x,inh)=>`<rect x="${x}" y="250" width="44" height="44" fill="#fff" stroke="${ink}" stroke-width="2"/>${inh(x)}`;
   const pijl=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="2"/><path d="M${x2} ${y2} l${-7*Math.cos(an)+4*Math.sin(an)} ${-7*Math.sin(an)-4*Math.cos(an)} l${-8*Math.sin(an)} ${8*Math.cos(an)} Z" fill="${ink}"/>`;};
@@ -230,7 +237,7 @@ function hefSvg(proef=A){
   } else {
     s+=actief(LDN.retourA,RETOUR)+actief(LDN.drukB,DRUK,true);
   }
-  s+=`</g>`;
+  s+=`</g>`;}
   for(const [x,y] of Object.values(PORT))s+=`<circle cx="${x}" cy="${y}" r="2.8" fill="#fff" stroke="${ink}" stroke-width="1.4"/>`;
   // cilinder
   s+=`<g data-deel="cilinder"><rect x="${HV.cx-30}" y="${HV.top}" width="60" height="${HV.bot-HV.top}" fill="#e5e7eb" stroke="${ink}" stroke-width="2.5"/>`+
@@ -239,7 +246,7 @@ function hefSvg(proef=A){
   s+=`<rect x="${HV.cx-60}" y="${rodTop-8}" width="120" height="8" fill="#475569" stroke="${ink}"/><rect x="${HV.cx-40}" y="${rodTop-48}" width="80" height="40" rx="3" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(HV.cx,rodTop-22,`${o.F} kN`,{a:'middle',s:14,b:true,k:'#fff'});
   // Deeltjes volgen de werkelijk getekende kanalen. Bij overdruk stroomt er geen olie door de cilinder.
   if(proef.speelt&&!MINDER){
-    for(const route of stroomroutes(proef.stand,r.overdruk)){
+    for(const route of stroomroutes(proef.stand,r.overdruk,binnen?B.BINNEN:null)){
       const k=route.kleur==='olie'?OLIE:route.kleur==='retour'?RETOUR:DRUK;
       s+=stroom(route.punten,['zuig','overdrukretour'].includes(route.id)?2:route.id==='midden'?7:9,k,route.id==='zuig'?0.8:0.45);
     }
@@ -250,7 +257,7 @@ function hefSvg(proef=A){
   return s;
 }
 const NAMEN={krik:[['hendel',20,110,'start'],['klein',96,140,'end'],['groot',440,180,'end'],['reservoir',20,196,'start'],['zuigklep',70,392,'middle'],['persklep',232,292,'middle'],['aftap',268,388,'start']],
-  hef:[['motor',10,300,'start'],['pomp',10,392,'start'],['tank',90,393,'start'],['overdruk',260,365,'start'],['manometer',40,178,'start'],['ventiel',206,190,'middle'],['filter',250,346,'start'],['cilinder',456,330,'end']]};
+  hef:[['motor',8,368,'start'],['pomp',10,392,'start'],['tank',90,393,'start'],['overdruk',260,372,'start'],['manometer',8,172,'start'],['ventiel',206,190,'middle'],['filter',250,346,'start'],['cilinder',456,330,'end']]};
 /** Zet de waarden uit het beeld ook in een lijstje onder het beeld (alleen zichtbaar op een smal scherm). */
 let onderNu='';
 function waardenOnder(svg){
@@ -292,7 +299,18 @@ function stuurventielDetail(){
   mount.innerHTML=`${stuurventielSvg(A.stand,r.beweegt,speelt,r.overdruk)}<p>${r.overdruk?'De schuif staat op een werkstand, maar de cilinder beweegt niet. Alle pompstroom gaat via het aparte overdrukventiel naar de tank.':K.STANDEN[A.stand].wat+'.'}</p>`;
 }
 const stuurventielKaart=()=>`<p>De schuif beweegt links of rechts in het ventielhuis en opent of sluit de poorten. De veren zetten hem terug naar het midden. De middenbypass is apart getekend: zo zie je de verbinding P–T. Dit is een functionele doorsnede; bij echte ventielen kan de precieze opbouw verschillen.</p><div id="stuurventieldetail"></div>`;
-function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();overdrukDetail();stuurventielDetail();}
+/** Loep: hetzelfde onderdeel uit het hoofdbeeld, vergroot. */
+function loepDetail(){
+  const mount=$('#loepbeeld');if(!mount||A.inst!=='hef')return;
+  const r=K.hef(A.hef,A.stand,A.x),t=B.uitlegBinnen(A.loep,A.stand,r);
+  mount.setAttribute('viewBox',B.LOEP[A.loep]);mount.innerHTML=hefSvg({...A,symbolen:false,waarden:false});
+  mount.setAttribute('aria-label',`${K.ONDERDELEN.hef[A.loep].naam} van binnen. ${t}`);
+  if($('#loeptekst').textContent!==t)$('#loeptekst').textContent=t;
+}
+const loepKaart=()=>`<section class="card"><h2>Kijk in een onderdeel</h2><p>Kies een onderdeel. Je ziet het vergroot en in beweging. Verander hierboven de stand of de last en kijk wat er gebeurt.</p>
+  <label for="loepkies">Onderdeel</label> <select id="loepkies">${Object.keys(B.LOEP).map(d=>`<option value="${d}" ${d===A.loep?'selected':''}>${K.ONDERDELEN.hef[d].naam}</option>`).join('')}</select>
+  <svg id="loepbeeld" class="loep" role="img" preserveAspectRatio="xMidYMid meet"></svg><p id="loeptekst" aria-live="polite"></p></section>`;
+function tekenAlles(){tekenBeeld();loepDetail();if(TAB==='vrij')statusBij();overdrukDetail();stuurventielDetail();}
 
 /* ---------- animatie ---------- */
 let laatst=null,demoT=0;
@@ -312,15 +330,16 @@ function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',Str
 $('#speel').onclick=()=>zetSpelen(!A.speelt);
 const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
 function syncChips(){$('#chipNamen').setAttribute('aria-pressed',String(A.namen));$('#chipWaarden').setAttribute('aria-pressed',String(A.waarden));
-  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipNamen').hidden=vraag;$('#chipWaarden').hidden=vraag;}
-chip('#chipNamen','namen');chip('#chipWaarden','waarden');
+  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipNamen').hidden=vraag;$('#chipWaarden').hidden=vraag;
+  $('#chipSymbolen').hidden=vraag||A.inst!=='hef';$('#chipSymbolen').setAttribute('aria-pressed',String(A.symbolen));}
+chip('#chipNamen','namen');chip('#chipWaarden','waarden');chip('#chipSymbolen','symbolen');
 
 /* ---------- tabbladen ---------- */
 let TAB='vrij';
 const tabs=[...document.querySelectorAll('nav.tabs button')];
 tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
 let bewaardBeeld=null;
-const kopie=()=>({inst:A.inst,namen:A.namen,waarden:A.waarden,krik:{...A.krik},hef:{...A.hef},stand:A.stand,x:A.x,hoogte:A.hoogte,speelt:A.speelt});
+const kopie=()=>({inst:A.inst,namen:A.namen,waarden:A.waarden,symbolen:A.symbolen,krik:{...A.krik},hef:{...A.hef},stand:A.stand,x:A.x,hoogte:A.hoogte,speelt:A.speelt});
 function kiesTab(t){
   if(t===TAB)return;
   if(TAB==='vrij')bewaardBeeld=kopie();
@@ -373,9 +392,10 @@ function renderVrij(){
     <section class="card"><h2>Twee regels</h2><table class="telling"><tbody>
       <tr><td>De <b>last</b> bepaalt de <b>druk</b></td><td class="formule">p = F : A</td></tr>
       <tr><td>Het <b>debiet</b> bepaalt de <b>snelheid</b></td><td class="formule">v = Q : A</td></tr></tbody></table></section>
-    ${A.inst==='hef'?`<details class="card uitklap"><summary>Bekijk het overdrukventiel van binnen</summary><p>Kies heffen en verhoog de last of verlaag de drukgrens. Kijk wanneer de klep opent.</p>${overdrukKaart()}</details><details class="card uitklap"><summary>Bekijk het stuurventiel van binnen</summary><p>Probeer de drie standen met de knoppen hierboven. Volg de geopende kanalen van P naar de cilinder en T terug naar de tank.</p>${stuurventielKaart()}</details><details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>`:''}`;
+    ${A.inst==='hef'?`${loepKaart()}<details class="card uitklap"><summary>Bekijk het overdrukventiel van binnen</summary><p>Kies heffen en verhoog de last of verlaag de drukgrens. Kijk wanneer de klep opent.</p>${overdrukKaart()}</details><details class="card uitklap"><summary>Bekijk het stuurventiel van binnen</summary><p>Probeer de drie standen met de knoppen hierboven. Volg de geopende kanalen van P naar de cilinder en T terug naar de tank.</p>${stuurventielKaart()}</details><details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>`:''}`;
   if ($('#onderzoek')) onderzoekHefplatform();
-  const kies=id=>{A.inst=id;bewaarInst();renderVrij();legenda();tekenAlles();};
+  if($('#loepkies'))$('#loepkies').onchange=e=>{A.loep=e.target.value;bewaarInst();loepDetail();};
+  const kies=id=>{A.inst=id;bewaarInst();renderVrij();syncChips();legenda();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
   const i=opties.findIndex(o=>o[0]===A.inst);$('#vvor').onclick=()=>kies(opties[(i+1)%2][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%2][0]);
   const bind=(id,obj,key,eenh)=>{const e=$('#'+id);if(e)e.oninput=()=>{A[obj][key]=+e.value;$('#'+id+'w').textContent=`${e.value} ${eenh}`;bewaarInst();tekenAlles();};};
@@ -393,7 +413,7 @@ function onderzoekHefplatform() {
   schema.setAttribute('viewBox', '0 0 460 400');
   schema.setAttribute('role', 'img');
   schema.setAttribute('aria-label', 'Hydraulisch schema van het hefplatform met manometer en overdrukventiel');
-  const proef = {hef: {D:63, Q:20, pmax:160, F:0}, stand:'uit', x:0.3, speelt:false, waarden:true};
+  const proef = {hef: {D:63, Q:20, pmax:160, F:0}, stand:'uit', x:0.3, speelt:false, waarden:true, symbolen:true};
   startMeetonderzoek($('#onderzoek'), {
     vraag: 'Hoe verandert de gemeten druk als je een zwaardere last probeert op te tillen?',
     xLabel: 'Last (kN)', punten: [5, 20, 35, 50, 65], yLabel: 'Persdruk (bar)', digits: 0,
@@ -420,10 +440,10 @@ const WALK=[
   {t:'7. Het overdrukventiel',x:'hef',stand:'uit',F:90,p:'Is de last te zwaar, of staat de cilinder aan het eind, dan kan de olie nergens heen. De druk stijgt tot het <b>overdrukventiel</b> opengaat. Dan gaat alle olie terug naar de tank. Zo wordt de modeldruk begrensd; echte hydrauliek vraagt aanvullende beveiliging. De hoogste last is <span class="formule">F = p<sub>max</sub> · A</span>.'},
   {t:'8. Debiet en snelheid',x:'hef',demo:true,p:'Het debiet bepaalt hoe snel de cilinder gaat: <span class="formule">v = Q : A</span>. Bij het zakken gaat de olie naar de stangzijde. Daar is minder ruimte (de <b>ringoppervlakte</b>), dus de cilinder gaat sneller in dan uit, maar met minder kracht.'},
   {t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte: de olie wordt heet. Daarom laat je een cilinder niet lang tegen de eindstand drukken.'},
-  {t:'10. Schema lezen',x:'hef',namen:true,stand:'midden',p:'Een hydraulisch schema tekent elk onderdeel als <b>symbool</b> (NEN-ISO 1219). Een cirkel met een dicht driehoekje is een <b>pomp</b>, een cirkel met M een <b>elektromotor</b>, een open bak een <b>tank</b>. Een vierkantje met een pijl en een veer is een <b>overdrukventiel</b>, een ruit een <b>filter</b>. Elk vakje van het stuurventiel is één stand. Volg de olie altijd van P (pomp) naar T (tank).'},
+  {t:'10. Schema lezen',x:'hef',symbolen:true,namen:true,stand:'midden',p:'Een hydraulisch schema tekent elk onderdeel als <b>symbool</b> (NEN-ISO 1219). Een cirkel met een dicht driehoekje is een <b>pomp</b>, een cirkel met M een <b>elektromotor</b>, een open bak een <b>tank</b>. Een vierkantje met een pijl en een veer is een <b>overdrukventiel</b>, een ruit een <b>filter</b>. Elk vakje van het stuurventiel is één stand. Volg de olie altijd van P (pomp) naar T (tank).'},
 ];
 let W=0,walkTimer=null;
-function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:12,d2:80,F1:200,m:800};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.markeer=null;A.demo=!!w.demo;demoT=0;
+function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:12,d2:80,F1:200,m:800};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.symbolen=!!w.symbolen;A.markeer=null;A.demo=!!w.demo;demoT=0;
   A.stand=w.stand||'midden';A.x=w.stand==='uit'?0.05:0.4;A.pompen=!!w.pomp;A.hoogte=0;zetSpelen(!MINDER);
   caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
 function renderUitleg(){
@@ -458,7 +478,7 @@ const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Me
 let PROG=lees('voortgang',{}),R=null,Q=null;
 function beeldVoorVraag(){
   const b=Q.beeld;A.inst=b.inst;A.krik={d1:b.d1||12,d2:b.d2||80,F1:200,m:800};A.hef={D:b.D||63,Q:b.Q||20,pmax:160,F:20};
-  A.stand=b.stand||'midden';A.x=0.3;A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.hoogte=0;
+  A.stand=b.stand||'midden';A.x=0.3;A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.symbolen=true;A.hoogte=0;
   A.demo=!!b.wachten&&b.inst==='hef';demoT=0;A.pompen=!!b.wachten&&b.inst==='krik';
   zetSpelen(!MINDER);syncChips();legenda();
   caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.voorAntwoord?'Kijk goed naar het beeld.':'Het beeld hoort bij het onderwerp.');
