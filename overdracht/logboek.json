@@ -13529,5 +13529,28 @@
       "natuurkunde/bewegingslab/app.js",
       "natuurkunde/bewegingslab/uitleg-grafiek.js"
     ]
+  },
+  {
+    "id": "waterlab-verdampen-en-koken",
+    "publicatiedatum": null,
+    "titel": "Water: verdampen, koken, rijp en ijzel",
+    "omschrijving": "Vergelijk de beweging van even grote watermoleculen bij 20 en 100 °C. Kijk ook naar echte foto’s van rijp en ijzel.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2006
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/uitleg-fasen.js",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/beeld/ijzel.webp",
+      "natuurkunde/waterlab/beeld/rijp.webp"
+    ]
   }
 ]
