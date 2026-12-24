@@ -12469,6 +12469,26 @@
     ]
   },
   {
+    "id": "huidvaten-stroming-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie bloed door je huid stromen",
+    "omschrijving": "Bij temperatuurregeling zie je nu hoe bloed bij warmte door meer en wijdere vaatjes vlak onder je huid stroomt, en bij kou juist niet.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Temperatuurregeling",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2205
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-detail.css",
+      "biologie/ademhaling/temperatuur-detail.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
