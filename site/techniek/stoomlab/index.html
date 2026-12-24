@@ -420,7 +420,7 @@ function tekenEnergie(){
   $('#enTitel').textContent=titel;
 }
 function legenda(){
-  const m=A.machine,it=m==='stirling'?[[KL.heet,'heet gas'],[KL.mid,'gas in de regenerator'],[KL.koud,'koud gas']]:m==='stoommachine'?[[KL.water,'water'],[KL.vers,'verse stoom'],[KL.gebruikt,'gebruikte stoom']]:[[KL.water,'water'],[KL.vers,'stoom'],[KL.gebruikt,'stoom na de turbine']];
+  const m=A.machine,it=m==='stirling'?[[KL.heet,'heet gas'],[KL.mid,'gas in de regenerator'],[KL.koud,'koud gas']]:m==='stoommachine'?[[KL.water,'water'],[KL.vers,'verse stoom'],[KL.gebruikt,'gebruikte stoom']]:[[KL.water,'water van en naar de ketel'],[KL.vers,'stoom'],[KL.gebruikt,'stoom na de turbine'],['#4f91cc','koud koelwater'],['#dc8b55','warm koelwater']];
   $('#legenda').innerHTML=it.map(([k,t])=>`<span><i style="background:${k};border:1px solid ${ink};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>${t}</span>`).join('');
 }
 let capNu='';
