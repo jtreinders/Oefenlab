@@ -12908,6 +12908,28 @@
     ]
   },
   {
+    "id": "genen-aan-uit",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Genen aan en uit",
+    "omschrijving": "Zet genen aan en uit: in een bacterie met lactose, bij de mens met schakelaars op afstand, en met kleine groepen op het DNA. Ontdek waarom een lapjeskat vlekken heeft.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2238
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/index.html",
+      "biologie/genen-aan-uit/lab.js",
+      "biologie/genen-aan-uit/vragen.js",
+      "biologie/genen-aan-uit/inhoud.js"
+    ]
+  },
+  {
     "id": "dissimilatie",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Dissimilatie",
@@ -12917,9 +12939,7 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [
-      2240
-    ],
+    "prs": [],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [

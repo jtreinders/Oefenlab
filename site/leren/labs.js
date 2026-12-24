@@ -151,6 +151,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dna-kopieren', ld: ['bouw', 'replicatie', 'mtdna', 'pcr', 'profiel', 'sequencen'] }] },
   { id: 'dna-naar-eiwit', titel: 'Van DNA naar eiwit', vak: 'biologie', bestand: '../biologie/dna-naar-eiwit/index.html', oefen: 'tab',
     banken: [{ bank: 'dna-naar-eiwit', ld: ['transcriptie', 'splicing', 'translatie', 'code', 'mutatie', 'herstel'] }] },
+  { id: 'genen-aan-uit', titel: 'Genen aan en uit', vak: 'biologie', bestand: '../biologie/genen-aan-uit/index.html', oefen: 'tab',
+    banken: [{ bank: 'genen-aan-uit', ld: ['expressie', 'operon', 'eukaryoot', 'epigenetica', 'rnai', 'aantonen'] }] },
   { id: 'dissimilatie', titel: 'Dissimilatie', vak: 'biologie', bestand: '../biologie/dissimilatie/index.html', oefen: 'tab',
     banken: [{ bank: 'dissimilatie', ld: ['atp', 'glycolyse', 'gisting', 'mitochondrium', 'keten', 'brandstof'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',

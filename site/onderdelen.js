@@ -3146,6 +3146,13 @@ window.ONDERDELEN = [
     bestand: "biologie/dna-naar-eiwit/index.html"
   },
   {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Genen aan en uit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet een operon aan, rol DNA los en blokkeer mRNA. Waarom is een huidcel geen zenuwcel?", zoektekst: "genexpressie, genregulatie, operon, lac-operon, trp-operon, lactose, tryptofaan, operator, promotor, repressor, regulatorgen, structuurgen, transcriptiefactor, enhancer, silencer, activator, TATA-box, epigenetica, epigenoom, acetylering, methylering, histon, chromatine, heterochromatine, euchromatine, lichaampje van Barr, X-inactivatie, lapjeskat, differentiatie, stamcel, RNA-interferentie, miRNA, siRNA, dicer, RISC, cDNA, reverse transcriptase, microarray, knock-out.",
+    plaatje: "img/genen-aan-uit.jpg",
+    bestand: "biologie/genen-aan-uit/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Dissimilatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg glucose tot het ATP is. Wat loopt er vast als je de zuurstof weghaalt?", zoektekst: "ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.",
