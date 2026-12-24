@@ -386,10 +386,10 @@ const DET3={
     M4.compose(base,q,V(1,1,1));im.setMatrixAt(i,M4);v.tip=base.clone().addScaledVector(d,-.27);v.base=base;M4.compose(v.tip,q,V(1,1,1));it.setMatrixAt(i,M4);});
   g.add(im);g.add(it);
   tube(g,[V(-1.9,-.98,-.1),V(0,-.98,-.15),V(1.9,-.98,-.1)],40,14,()=>.13,C.blood,'solid');
-  const kinds=['#f2d64b','#e48a8a','#e7a530'],bott=vil.filter(v=>v.th<1.0);
-  const nut=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(i%3===0?new THREE.OctahedronGeometry(1):SPH(),std(kinds[i%3]));m.scale.setScalar(.055);g.add(m);nut.push({m,o:i/30,v:bott[Math.floor(Math.random()*bott.length)],y:rnd(-.25,.25),z:rnd(-.2,.2)});}
+  const kinds=['#e8cf6f','#e48a8a'],bott=vil.filter(v=>v.th<1.0);
+  const nut=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(i%2===0?new THREE.OctahedronGeometry(1):SPH(),std(kinds[i%2]));m.scale.setScalar(.055);g.add(m);nut.push({m,o:i/30,v:bott[Math.floor(Math.random()*bott.length)],y:rnd(-.25,.25),z:rnd(-.2,.2)});}
   const rbc=flowDots(g,14,'#9e2a24',.06);
-  return {g,R:2.0,labels:[{t:'Darmvlokken',p:V(-1.0,.45,-.4)},{t:'Glucose, aminozuren en vetzuren',p:V(-.6,.2,.1)},{t:'Door de wand het bloed in',p:V(.9,-.62,0)},{t:'Bloedvat',p:V(1.6,-1.25,0)}],
+  return {g,R:2.0,labels:[{t:'Darmvlokken',p:V(-1.0,.45,-.4)},{t:'Glucose en aminozuren',p:V(-.6,.2,.1)},{t:'Door de wand het bloed in',p:V(.9,-.62,0)},{t:'Bloedvat',p:V(1.6,-1.25,0)}],
    update(t){
     nut.forEach(n=>{const c=(t*.12+n.o)%1,v=n.v;let p;
       if(c<.5){const x=v.x-1.2+c*2.4;p=V(x,n.y,n.z);n.m.material.userData.lo=1;}

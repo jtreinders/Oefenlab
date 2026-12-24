@@ -137,7 +137,7 @@ const DET={
     pk.setAttribute('transform',`translate(${275+Math.min(1,c*1.6)*36},40)`); ch(t);};
  },
  dunne(s){
-  T(s,12,20,'Darmvlokken: voedingsstoffen gaan het bloed in',{'font-weight':700});
+  T(s,12,20,'Darmvlokken: opname in bloed en lymfe',{'font-weight':700});
   const base=170, huid=materiaal(s,[['0%','#a65061'],['25%','#e8a08d'],['53%','#ffcbaf'],['77%','#dc857c'],['100%','#a95561']]);
   E('rect',{x:0,y:base,width:360,height:60,fill:'#9c5365',stroke:'#783248','stroke-width':1},s);
   const hoogtes=[61,73,65,74,67,72,64],TOP=i=>base-hoogtes[i];
@@ -154,10 +154,10 @@ const DET={
   E('path',{d:'M0 186 H360',stroke:'#e9e2a0','stroke-width':6},s);
   E('path',{d:'M0 201 H360',stroke:'#702743','stroke-width':12},s);
   E('path',{d:'M0 199 H360',stroke:'#c96c80','stroke-width':4},s);
-  T(s,8,222,'geel: lymfevat (vet)',{fill:'#fff','font-size':11,'font-weight':700});T(s,224,222,'rood: bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
+  T(s,8,222,'geel: lymfevat (vetproducten)',{fill:'#fff','font-size':11,'font-weight':700});T(s,224,222,'rood: bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
   const types=[['zetmeel','glucose'],['eiwit','aminozuur'],['vet','vetzuur']];const ps=[];
-  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{},s);UNIT[ty[0]](g);ps.push({g,vet:ty[0]==='vet',x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
-  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuur',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
+  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{'data-opname-route':ty[0]==='vet'?'lymfe':'bloed'},s);UNIT[ty[0]](g);ps.push({g,vet:ty[0]==='vet',x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
+  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuren',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
   return t=>{ps.forEach(p=>{const c=(t*p.v+p.ph)%1;let x=p.x,y;
     // Suikers en aminozuren gaan het haarvat in, vetten het lymfevat. Elk deeltje steekt boven in de vlok de wand over en zakt dan door het vat.
     const n=Math.max(0,Math.min(6,Math.round((x-24)/50))),vx=24+n*50+(p.vet?0:6),yt=TOP(n)+20,yo=p.vet?186:200;
