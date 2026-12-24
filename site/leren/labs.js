@@ -596,6 +596,9 @@ window.LEREN_LABS = [
   { id: 'frans-grammatica', titel: 'Grammatica: alles (Frans)', vak: 'frans', bestand: '../frans/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'frans-grammatica', ld: ['etre', 'avoir', 'werkwoorden-er', 'aller-faire', 'futur-proche', 'passe-compose-avoir', 'passe-compose-etre', 'wederkerend', 'lidwoorden', 'bijvoeglijk-naamwoord', 'bezittelijk', 'meervoud', 'delend-lidwoord', 'a-de-lidwoord', 'ontkenning', 'vragen'] }] },
 
+  { id: 'frans-bovenbouw', titel: 'Grammatica bovenbouw: alles (Frans)', vak: 'frans', bestand: '../frans/grammatica/bovenbouw.html', oefen: 'tab',
+    banken: [{ bank: 'frans-bovenbouw', ld: ['werkwoorden-ir-re', 'onregelmatig-1', 'onregelmatig-2', 'imparfait', 'passe-compose-imparfait', 'wederkerend-verleden', 'futur-simple', 'conditionnel', 'imperatif', 'vergelijken', 'bijwoord', 'voorwerp', 'y', 'voorzetsels-landen', 'qui-que', 'wat-vertalen', 'woordvolgorde'] }] },
+
   { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] }] },
 ];

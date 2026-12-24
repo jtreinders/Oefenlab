@@ -311,7 +311,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
   <nav class="card andere" aria-label="Andere onderdelen van {t['andere']}">
     <h2>Ander onderdeel oefenen</h2>
     <div class="anderegrid">{''.join(delen)}</div>
-    <p><a href="index.html">Alle onderdelen in één lab: {t['alles']} →</a></p>
+    <p><a href="{'bovenbouw' if (vak, lab) in BOVENBOUW else 'index'}.html">Alle onderdelen in één lab: {'Grammatica bovenbouw: alles' if (vak, lab) in BOVENBOUW else t['alles']} →</a></p>
   </nav>
 
   <details class="card docent uitklap">
@@ -336,24 +336,39 @@ ALLES_TEKST = {
 }
 
 
-def alles_vormen(vak):
+BOVENBOUW_TEKST = {
+    'frans': 'Oefen de Franse grammatica voor havo en vwo bovenbouw in één lab: tijden, voornaamwoorden, vergelijken en zinsbouw. Met uitleg en drie stappen.',
+}
+
+
+def alles_vormen(vak, boven=False):
     """Docenttekst voor Grammatica/Spelling: alles: welke oefenvormen er in de onderdelen van deze taal voorkomen."""
-    gebruikt = {v for x in LABS if x[0] == vak and x[:2] not in BOVENBOUW for v in vormen(vak, x[1])}
+    gebruikt = {v for x in LABS if x[0] == vak and (x[:2] in BOVENBOUW) == boven for v in vormen(vak, x[1])}
     namen = [VORMTEKST[v] for v in VORMTEKST if v in gebruikt]
     return (f"Oefenen heeft per onderdeel drie stappen. De oefenvormen zijn {', '.join(namen[:-1])} en {namen[-1]}; "
             "niet elk onderdeel heeft alle vormen (zie Voor de docent in het kleine lab).")
 
 
-def pagina_alles(vak):
-    """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
-    t = TALEN[vak]
-    groepen = [(g, over) for g, ls in per_groep(vak) if (over := [x for x in ls if x[:2] not in BOVENBOUW])]
+def pagina_alles(vak, boven=False):
+    """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen.
+
+    boven: de versie met alleen de labs uit BOVENBOUW (bovenbouw.html). Zonder 'alles door elkaar' (de motor bewaart die
+    voortgang per taal, dus die zou samenvallen met de onderbouw) en zonder 'context' (die zinnen zijn onderbouw)."""
+    t = dict(TALEN[vak])
+    naam, doel, lerenlab = 'index', 'onderbouw', f"{vak}-{t['map']}"
+    beschrijving = ALLES_TEKST[vak]
+    if boven:
+        naam, doel, lerenlab = 'bovenbouw', 'bovenbouw (havo/vwo)', f'{vak}-bovenbouw'
+        t['alles'] = 'Grammatica bovenbouw: alles'
+        beschrijving = BOVENBOUW_TEKST[vak]
+    groepen = [(g, over) for g, ls in per_groep(vak) if (over := [x for x in ls if (x[:2] in BOVENBOUW) == boven])]
     labs = [x for _, ls in groepen for x in ls]
     data_labs = ','.join(l + (':tatoeba' if heeft_tatoeba(vak, l) else '') for _, l, *_ in labs)
     opties = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{l}">{k}</option>' for _, l, _, k, _, _ in ls) + '</optgroup>'
                      for g, ls in groepen)
-    opties = '<option value="alles-door-elkaar">Alle onderdelen door elkaar</option><option value="context">Grammatica in context</option>' + opties
-    data_labs += ',alles-door-elkaar,context'
+    if not boven:
+        opties = '<option value="alles-door-elkaar">Alle onderdelen door elkaar</option><option value="context">Grammatica in context</option>' + opties
+        data_labs += ',alles-door-elkaar,context'
     return f'''<!DOCTYPE html>
 <!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
 <html lang="nl">
@@ -361,8 +376,8 @@ def pagina_alles(vak):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t['alles']} – {t['naam']} | Oefenlab</title>
-<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/index.html">
-<meta name="description" content="{ALLES_TEKST[vak]}">
+<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/{naam}.html">
+<meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
@@ -379,7 +394,7 @@ def pagina_alles(vak):
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
-    <a class="leren-link" href="../../leren/index.html?lab={vak}-{t['map']}">Zo leer je dit</a>
+    <a class="leren-link" href="../../leren/index.html?lab={lerenlab}">Zo leer je dit</a>
   </header>
 
   <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>({len(labs)} onderdelen)</span></div>
@@ -398,8 +413,8 @@ def pagina_alles(vak):
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. {alles_vormen(vak)} Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
-    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
+    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de {doel} in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. {alles_vormen(vak, boven)} Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
+    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>{naam}.html?onderdeel={labs[0][1]}</code>.</p>
     <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{voorlezen(t)}
     <p><b>Invullen.</b> {t['invullen']}</p>
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
@@ -420,6 +435,7 @@ def main():
     pagina_lijst = [(SITE / vak / TALEN[vak]['map'] / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
                     for vak, lab, _, kop, onder, beschrijving in LABS]
     pagina_lijst += [(SITE / vak / TALEN[vak]['map'] / 'index.html', pagina_alles(vak), None) for vak in TALEN]
+    pagina_lijst += [(SITE / vak / TALEN[vak]['map'] / 'bovenbouw.html', pagina_alles(vak, True), None) for vak in BOVENBOUW_TEKST]
     pagina_lijst = [(pad, over_onderdeel(pad.relative_to(SITE).as_posix(), nieuw), lab) for pad, nieuw, lab in pagina_lijst]
     for pad, nieuw, lab in pagina_lijst:
         if lab and not (pad.parent / f'{lab}.js').exists():

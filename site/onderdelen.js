@@ -3473,6 +3473,14 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "grammatica",
+    titel: "Grammatica bovenbouw: alles", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zeventien onderdelen van de Franse grammatica voor de bovenbouw in één lab.", zoektekst: "Franse grammatica voor havo en vwo bovenbouw in één lab: imparfait, futur simple, conditionnel, onregelmatige werkwoorden, voornaamwoorden, vergelijken en zinsbouw.",
+    plaatje: "img/frans-bovenbouw.jpg",
+    bestand: "frans/grammatica/bovenbouw.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "grammatica",
     titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Franse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
     plaatje: "img/frans-overzicht-grammatica.jpg",

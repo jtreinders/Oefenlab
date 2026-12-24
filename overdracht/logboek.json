@@ -13284,5 +13284,27 @@
       "frans/grammatica/wat-vertalen.js",
       "frans/grammatica/woordvolgorde.js"
     ]
+  },
+  {
+    "id": "frans-bovenbouw-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
+    "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
+    "vak": "frans",
+    "lab": "frans/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2259
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/bovenbouw.html",
+      "toetslab/banken/frans-bovenbouw.vragen.js",
+      "leren/labs.js",
+      "img/frans-bovenbouw.jpg"
+    ]
   }
 ]
