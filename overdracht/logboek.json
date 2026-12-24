@@ -13060,5 +13060,26 @@
       "biologie/transport-in-planten/vragen.js",
       "biologie/transport-in-planten/inhoud.js"
     ]
+  },
+  {
+    "id": "enzymen-allosterie",
+    "publicatiedatum": null,
+    "titel": "Enzymen: schakelaar en keten",
+    "omschrijving": "Zie hoe een stof een enzym aan- of uitzet via een plek buiten het actieve centrum. Regel daarna een keten van drie enzymen die zichzelf remt. Met nieuwe vragen en een nieuwe opgave in examenstijl.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2244
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/enzymen/index.html",
+      "scheikunde/enzymen/regeling.js",
+      "scheikunde/enzymen/enzymkern.js"
+    ]
   }
 ]
