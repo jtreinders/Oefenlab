@@ -269,6 +269,23 @@ function faseStromen() {
   if (DSP.fasen === 2) i = [Math.cos(t), -Math.cos(t), 0];             // L3 weg: wisselveld
   return i;
 }
+/* Het draaiveld haalt de rotor in (slip) en wekt stroom op in de staven: e = v × B. De kracht F = I × B wijst met het veld mee.
+   Zonder slip is er geen stroom en geen kracht. De pijllengte is kwalitatief (wortel van de slip), zodat ook kleine slip zichtbaar is. */
+function staafKrachten(bx, by) {
+  let s = '';
+  const voor = DSP.dir * DSS.slip, sterk = Math.min(1, Math.sqrt(Math.abs(voor)) * 2.2);
+  if (Math.abs(voor) < 0.003) return s;
+  for (let k = 0; k < 14; k++) {
+    const a = DSS.rotorhoek + k * TAU / 14, bn = bx * Math.cos(a) + by * Math.sin(a), I = voor * bn;
+    if (Math.abs(bn) < 0.45) continue;
+    const x = px(CX, 58, a), y = py(CY, 58, a);
+    const L = 34 * sterk * bn * bn, naar = a + Math.sign(voor) * PI / 2;
+    if (L > 5) s += pijl(px(x, 7, naar), py(y, 7, naar), px(x, 7 + L, naar), py(y, 7 + L, naar), '#1d4f9e', 3, 8);
+    s += `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="${KLEUR.koper}" stroke-width="2"/>` + (I > 0
+      ? `<circle cx="${x}" cy="${y}" r="2.4" fill="#7c2d12"/>` : `<path d="M${x - 3} ${y - 3}l6 6m0 -6l-6 6" stroke="#7c2d12" stroke-width="2"/>`);
+  }
+  return s;
+}
 function tekenDS() {
   let s = titel(`Draaistroommotor, van voren gezien · ${TRAAG}× vertraagd`) + `<g ${SCHAAL}>`;
   const i = faseStromen();
@@ -288,6 +305,7 @@ function tekenDS() {
   let bx = 0, by = 0; FASE_AS.forEach((as, k) => { bx -= i[k] * Math.cos(as); by -= i[k] * Math.sin(as); });
   const bl = Math.hypot(bx, by);
   if (B.veld && DSP.aan && bl > 0.05) { const a = Math.atan2(by, bx), L = 52 * Math.min(1.6, bl / 1.5); s += pijl(px(CX, -L, a), py(CY, -L, a), px(CX, L, a), py(CY, L, a), VAK, 5, 15); }
+  if (DSP.aan && DSP.fasen === 3) s += staafKrachten(bx / 1.5, by / 1.5);
   s += draaipijl(CX, CY, 205, DSS.w) + '</g>';
   // inzet: fasen en klemmenbord
   s += `<rect x="14" y="368" width="300" height="160" rx="12" fill="#f8fafc" stroke="${KLEUR.ijzer}"/><text x="28" y="392" font-size="16" font-weight="700" fill="${KLEUR.grijs}">stroom in L1, L2, L3</text>`;
@@ -727,7 +745,7 @@ const WALK = [
   {t: '6. Stroom, toerental en belasting', p: 'Een draaiende motor werkt ook als dynamo: hij wekt een <b>tegenspanning</b> op. Daardoor daalt de stroom als hij op toeren komt. Belast je hem zwaarder, dan draait hij langzamer en stijgt de stroom. Zit de as vast, dan is de stroom maximaal: I = U / R. Dan wordt de wikkeling snel heet.', doe: () => motor('dc', {last: 0.016}, {w: -300})},
   {t: '7. Echte gelijkstroommotoren', p: 'Een echte motor heeft veel spoelen op een ijzeren kern (het <b>anker</b>) en een commutator met veel lamellen. Er staat dan altijd een spoel goed: geen dood punt en een gelijkmatig koppel. Je keert de draairichting om door de spanning om te polen.', doe: () => motor('dc', {}, {w: -400})},
   {t: '8. De borstelloze motor', p: 'Bij een <b>borstelloze motor</b> zit de magneet op de rotor en zitten de spoelen vast in de stator. Een sensor meet de stand van de rotor. De <b>elektronica</b> zet telkens het spoelpaar aan dat de rotor verder trekt. Geen borstels die slijten of vonken: daarom zit hij in drones, ventilatoren en elektrische auto’s.', doe: () => { motor('bl'); Object.assign(BLP, {U: 6, dir: 1, last: 0, elektronica: true}); }},
-  {t: '9. De draaistroommotor', p: 'Een <b>draaistroommotor</b> heeft drie spoelparen, elk op een fase: L1, L2 en L3. De fasen hebben na elkaar hun maximum. Samen maken ze een <b>draaiveld</b>: 3000 omwentelingen per minuut bij 50 Hz. Het veld wekt stroom op in het kooianker en sleept het mee. De rotor draait iets langzamer: dat verschil heet <b>slip</b>. Wissel je twee fasen, dan draait hij andersom.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
+  {t: '9. De draaistroommotor', p: 'Een <b>draaistroommotor</b> heeft drie spoelparen, elk op een fase: L1, L2 en L3. De fasen hebben na elkaar hun maximum. Samen maken ze een <b>draaiveld</b>: 3000 omwentelingen per minuut bij 50 Hz. Het veld wekt stroom op in het kooianker en sleept het mee. De rotor draait iets langzamer: dat verschil heet <b>slip</b>. In het beeld zie je de stroom in de staven (punt: naar je toe, kruisje: van je af) en de kracht als blauwe pijl. Zonder slip is er geen kracht. Wissel je twee fasen, dan draait hij andersom.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
   {t: '10. Ster en driehoek', p: 'Op het <b>motorplaatje</b> staat bijvoorbeeld 230/400 V Δ/Y. Het lage getal hoort bij driehoek (Δ), het hoge bij ster (Y). Op een net van 400 V sluit je deze motor dus in <b>ster</b> aan: elke wikkeling krijgt 400 / √3 = 230 V. Grote motoren starten soms in ster en schakelen dan naar driehoek: dan is de aanloopstroom kleiner.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
   {t: '11. Elektromotor of verbrandingsmotor?', p: 'Een elektromotor geeft al vanaf stilstand veel koppel, is stil en heeft weinig onderhoud. Een elektrische auto zet meer dan driekwart van de energie uit het net om in aandrijving; een benzineauto ongeveer 12 tot 30% van de energie in de brandstof (bron: fueleconomy.gov). Bij het remmen kan de elektromotor als dynamo werken en de accu weer opladen: <b>terugwinnend remmen</b>.', doe: () => motor('dc', {}, {w: -400})},
 ];

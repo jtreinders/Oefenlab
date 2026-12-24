@@ -225,6 +225,27 @@ function silicon(f, p) {
     (f.current ? flow('325,56 V132 H150 V56') + flow('220,183 V132 H150', false, true) : '');
 }
 
+// Gelijkstroommotor van voren. Boven een noordpool, onder een zuidpool: het veld wijst omlaag. De commutator houdt de stroom
+// onder elke pool gelijk gericht. F = I × B: stroom naar je toe onder de noordpool geeft een kracht naar rechts.
+function dcRotor(angle, speed, current) {
+  const loopt = Math.abs(current) > 0.02, zin = Math.sign(current), L = loopt ? 14 + Math.min(34, 18 * Math.sqrt(Math.abs(current))) : 0;
+  const draden = Array.from({length: 8}, (_, i) => {
+    const a = angle + i * Math.PI / 4, x = 250 + 37 * Math.cos(a), y = 121 + 37 * Math.sin(a), boven = -Math.sin(a);
+    const uit = loopt && Math.abs(boven) > .2 ? zin * Math.sign(boven) : 0;
+    return `<circle cx="${x}" cy="${y}" r="8" fill="#fff4ea" stroke="#a7541e" stroke-width="2.5"/>` + (uit > 0 ? `<circle cx="${x}" cy="${y}" r="3" fill="#7c2d12"/>`
+      : uit < 0 ? `<path d="M${x - 3.5} ${y - 3.5}l7 7m0 -7l-7 7" stroke="#7c2d12" stroke-width="2"/>` : '');
+  }).join('');
+  const kracht = (y, r) => loopt ? `<path d="M250 ${y}H${250 + r * L}m${-9 * r} -6l${9 * r} 6l${-9 * r} 6" fill="none" stroke="#1d4f9e" stroke-width="4"/>` : '';
+  return circle(250,121,91,'frame') + circle(250,121,72,'rotor-gap') +
+    '<path d="M199 70A72 72 0 0 1 301 70L286 85A51 51 0 0 0 214 85Z" fill="#c23b33"/><path d="M199 172A72 72 0 0 0 301 172L286 157A51 51 0 0 1 214 157Z" fill="#2e7d4f"/>' +
+    '<text x="250" y="66" fill="#fff" style="fill:#fff">N</text><text x="250" y="187" fill="#fff" style="fill:#fff">Z</text>' +
+    circle(250,121,48,'metal') + rotate(circle(0,0,17,'symbol') + path('0,0 V-15'),250,121,angle * 180 / Math.PI) + draden + kracht(108, zin) + kracht(134, -zin) +
+    text(250,233, loopt ? '● stroom naar je toe · × van je af' : 'Geen stroom: geen kracht') +
+    `<text x="352" y="70" style="text-anchor:start;fill:#1d4f9e">${loopt ? 'Kracht' : ''}</text>` +
+    (loopt && speed && Math.sign(speed) !== zin ? `<text x="352" y="92" style="text-anchor:start">remt de rotor</text>` : '') +
+    (speed ? `<path class="field-arrow" d="M${speed > 0 ? '346,100 Q362,125 340,160' : '340,160 Q362,125 346,100'}" marker-end="url(#section-arrow)"/>` : '');
+}
+
 function rotor(angle, rotating, field = false) {
   const a = angle * 180 / Math.PI;
   const stator = circle(250,121,91,'frame') + circle(250,121,65,'rotor-gap') +
@@ -253,8 +274,8 @@ export function crossSection(id, f, p, stage, visualAngle, converterPart) {
     brug: () => p.capacitance ? plates(f.output, f.capacitor, p.voltage) :
       junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1}),
     schakelaar: () => silicon(f,p),
-    pwm: () => rotor(visualAngle, f.speed),
-    'h-brug': () => rotor(visualAngle, f.speed),
+    pwm: () => dcRotor(visualAngle, f.speed, f.current),
+    'h-brug': () => dcRotor(visualAngle, f.speed, f.current),
     converters: () => converterPart === 'spoel' ? winding(f)
       : plates(f.output, f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
     frequentieregelaar: () => stage === 'front'
