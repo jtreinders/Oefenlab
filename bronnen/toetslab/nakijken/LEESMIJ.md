@@ -18,7 +18,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 ## Stand
 | vak | stand | PR |
 |---|---|---|
-| natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | zie #2088 |
+| natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | #2272; twijfelpunten in #2273 |
 | scheikunde | nog niet | |
 | wiskunde | nog niet | |
 | biologie | nog niet | |
