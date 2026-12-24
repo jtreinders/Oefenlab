@@ -12553,6 +12553,28 @@
     ]
   },
   {
+    "id": "zonnecel-waterstof-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in een zonnecel en een brandstofcel",
+    "omschrijving": "Je ziet hoe licht in een zonnecel elektronen losmaakt en hoe een elektrolyser water splitst. In de brandstofcel loopt dat andersom.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Zonnepanelen, wind en waterstof",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2210
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/app.js",
+      "techniek/duurzame-energielab/beeld.js",
+      "techniek/duurzame-energielab/binnenin.js",
+      "techniek/duurzame-energielab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
