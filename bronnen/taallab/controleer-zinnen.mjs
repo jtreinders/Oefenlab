@@ -37,6 +37,28 @@ const NL = {
     if ((r === 'vd-voor') !== VOORVOEGSEL.has(w)) return '(voorvoegsel klopt niet)'; const ik = IK[w], eind = fok(w) ? 't' : 'd'; if (r !== 'vd-voor' && r !== 'vd-' + eind) return '(d/t-regel klopt niet)'; return (VOORVOEGSEL.has(w) ? '' : 'ge') + ik + (ik.endsWith(eind) ? '' : eind); }
 };
 
+// ---------- Frans: imparfait en passé composé ----------
+// Persoon uit het onderwerp vlak voor het gat; een zelfstandig naamwoord telt als il of ils (lidwoord of bezittelijk woord in het meervoud).
+const persoonFr = z => { const v = z.split('___')[0].split(/, | et /).pop().trim().toLowerCase(), w = v.split(' ').pop();
+  return { je: 'je', "j'": 'je', tu: 'tu', il: 'il', elle: 'il', on: 'il', nous: 'nous', vous: 'vous', ils: 'ils', elles: 'ils' }[w] || (/^(les|mes|des) /.test(v) ? 'ils' : 'il'); };
+const NOUSSTAM = { aller: 'all', avoir: 'av', boire: 'buv', choisir: 'choisiss', devoir: 'dev', dormir: 'dorm', 'écrire': 'écriv', faire: 'fais', finir: 'finiss', lire: 'lis', pleuvoir: 'pleuv', pouvoir: 'pouv', prendre: 'pren', venir: 'ven', vouloir: 'voul', attendre: 'attend', perdre: 'perd', partir: 'part', 'être': 'ét' };
+function imparfait(z, persoon, regel) {
+  const v = inf(z), p = persoonFr(z), uit = fr('ais ais ait ions iez aient')[p];
+  if (persoon && persoon !== p) return `(onderwerp is ${p}, regel ${persoon})`;
+  if (regel && (regel === 'etre') !== (v === 'être')) return '(regel être past niet)';
+  if (regel && (regel === 'ger') !== /[gc]er$/.test(v)) return '(regel -ger/-cer past niet)';
+  let st = NOUSSTAM[v] || (v.endsWith('er') ? v.slice(0, -2) : `(stam onbekend: ${v})`);
+  if (uit[0] === 'a') st = st.replace(/g$/, 'ge').replace(/c$/, 'ç');
+  return st + uit;
+}
+const VDFR = { perdre: 'perdu', 'être': 'été', avoir: 'eu', partir: 'parti' }, METETRE = ['arriver', 'entrer', 'partir', 'aller'];
+function passeCompose(z) {
+  const v = inf(z), p = persoonFr(z), vd = VDFR[v] || (v.endsWith('er') ? v.slice(0, -2) + 'é' : `(voltooid deelwoord onbekend: ${v})`);
+  if (!METETRE.includes(v)) return `${fr('ai as a avons avez ont')[p]} ${vd}`;
+  const vrouw = /(elle|une [a-zé]+|ma [a-zœé]+) ___/.test(z);
+  return `${fr('suis es est sommes êtes sont')[p]} ${vd}${vrouw ? 'e' : ''}${p === 'ils' ? 's' : ''}`;
+}
+
 // Per lab: geeft het verwachte antwoord (of undefined als er niets te controleren is).
 const VERWACHT = {
   ...NL,
@@ -52,6 +74,8 @@ const VERWACHT = {
   'frans/bijvoeglijk-naamwoord': (z, r, s) => { if (s.id === 'klik') return undefined; const b = inf(z); if (r === 'gelijk') return b.endsWith('e') ? b : '(gelijk past niet)'; return b.endsWith('e') ? '(eindigt op -e)' : b + { m: '', v: 'e', mmv: 's', vmv: 'es' }[r]; },
   'frans/bezittelijk': (z, r, s) => { if (s.id === 'klik') return undefined; const c = z.match(/\((mijn|jouw|zijn|haar|onze|jullie|hun)\)/)[1], T = { mijn: ['mon', 'ma', 'mes'], jouw: ['ton', 'ta', 'tes'], zijn: ['son', 'sa', 'ses'], haar: ['son', 'sa', 'ses'], onze: ['notre', 'notre', 'nos'], jullie: ['votre', 'votre', 'vos'], hun: ['leur', 'leur', 'leurs'] }[c]; const lang = ['onze', 'jullie', 'hun'].includes(c); if (lang !== (r === 'ev' || (lang && r === 'mv'))) return '(regel past niet bij het woord)'; return { m: T[0], kl: T[0], v: T[1], ev: T[0], mv: T[2] }[r]; },
   'frans/meervoud': (z, r, s) => { if (s.id !== 'vul') return undefined; const b = inf(z); return r === 's' ? b + 's' : r === 'x' ? (/(eau|eu)$/.test(b) ? b + 'x' : '(geen -eau/-eu)') : r === 'aux' ? (b.endsWith('al') ? b.slice(0, -2) + 'aux' : '(geen -al)') : (/[sxz]$/.test(b) ? b : '(eindigt niet op s/x/z)'); },
+  'frans/imparfait': (z, r, s) => s.id === 'klik' ? undefined : imparfait(z, ['etre', 'ger'].includes(r) ? undefined : r, r),
+  'frans/passe-compose-imparfait': (z, r, s) => s.id === 'klik' ? undefined : ['gebeurtenis', 'reeks'].includes(r) ? passeCompose(z) : imparfait(z),
   'frans/passe-compose-avoir': (z, r, s) => { if (s.id === 'klik') return undefined; if (s.id === 'kies') return fr('ai as a avons avez ont')[r]; const v = inf(z), O = { faire: 'fait', prendre: 'pris', voir: 'vu', avoir: 'eu', 'être': 'été', boire: 'bu', lire: 'lu', mettre: 'mis', dire: 'dit', 'écrire': 'écrit' }; return O[v] ? (r === 'onr' ? O[v] : '(onregelmatig)') : v.endsWith('er') ? (r === 'er' ? v.slice(0, -2) + 'é' : '(regel er)') : (r === 'ir' ? v.slice(0, -1) : '(regel ir)'); },
   'frans/passe-compose-etre': (z, r, s) => { if (s.id === 'klik') return undefined; const P = { aller: 'allé', venir: 'venu', arriver: 'arrivé', partir: 'parti', entrer: 'entré', sortir: 'sorti', monter: 'monté', descendre: 'descendu', rester: 'resté', tomber: 'tombé', rentrer: 'rentré', retourner: 'retourné' }; return P[inf(z)] + { m: '', v: 'e', mmv: 's', vmv: 'es' }[r]; },
   'frans/delend-lidwoord': (z, r, s) => s.id === 'klik' ? undefined : { m: 'du', v: 'de la', kl: "de l'", mv: 'des' }[r],
