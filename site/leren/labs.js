@@ -157,6 +157,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dna-veranderen', ld: ['knippen', 'modificeren', 'crispr', 'aanpassen', 'voortplanting', 'vergelijken'] }] },
   { id: 'dissimilatie', titel: 'Dissimilatie', vak: 'biologie', bestand: '../biologie/dissimilatie/index.html', oefen: 'tab',
     banken: [{ bank: 'dissimilatie', ld: ['atp', 'glycolyse', 'gisting', 'mitochondrium', 'keten', 'brandstof'] }] },
+  { id: 'transport-in-planten', titel: 'Transport in planten', vak: 'biologie', bestand: '../biologie/transport-in-planten/index.html', oefen: 'tab',
+    banken: [{ bank: 'transport-in-planten', ld: ['opname', 'potentiaal', 'omhoog', 'blad', 'huidmondje', 'bast'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
