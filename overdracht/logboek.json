@@ -12334,6 +12334,26 @@
     ]
   },
   {
+    "id": "expansieventiel-deeltjes-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk met deeltjes in het expansieventiel",
+    "omschrijving": "Bij Warmtepomp en koelkast zie je nu met deeltjes waarom het koudemiddel koud wordt in het expansieventiel.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2196
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/componenten.js",
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
