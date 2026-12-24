@@ -33,35 +33,35 @@ export const SITUATIES = [
 const P = (id, x = {}) => ({ type: 'proces', id, ...x }), W = id => ({ type: 'foto', id }), T = (dg, dd, og, od, soort) => ({ type: 'trans', donor: { g: dg, d: dd }, ontv: { g: og, d: od }, soort });
 export const REEKSEN = [
   { n: 'Antigenen en antistoffen', legUit: ['Driehoek is A, vierkant is B, rondje is D.', 'Een antistof heeft dezelfde kleur als het antigeen waar hij op past.'], stappen: [
-    { t: 'Rode bloedcellen', p: 'Op het membraan van rode bloedcellen zitten <b>antigenen</b>. Dat zijn moleculen waarop een afweersysteem kan reageren.', sc: W('cellen') },
-    { t: 'Vier bloedgroepen', p: 'Bloedgroep A heeft antigeen A, B heeft antigeen B, AB heeft beide en 0 heeft geen van beide. In het plasma zitten antistoffen tegen de antigenen die je <b>niet</b> hebt.', sc: { type: 'kaart', groep: 'A' } },
-    { t: 'Een suiker verschil', p: 'A en B verschillen maar één suiker. Een <b>enzym</b> zet die suiker erop. Het allel bepaalt welk enzym je maakt.', sc: P('suikers') },
-    { t: 'Antistoffen zonder transfusie', p: 'Je maakt anti-A of anti-B al als baby. Darmbacteriën dragen suikers die op A en B lijken.', sc: P('darm') },
-    { t: 'Resus', p: 'Wie antigeen D heeft, is <b>resuspositief</b>. Een resusnegatief persoon maakt pas <b>anti-D</b> na contact met resuspositief bloed.', sc: { type: 'kaart', groep: '0', d: true } }] },
+    { id: 'a-cellen', t: 'Rode bloedcellen', p: 'Op het membraan van rode bloedcellen zitten <b>antigenen</b>. Dat zijn moleculen waarop een afweersysteem kan reageren.', sc: W('cellen') },
+    { id: 'a-groepen', t: 'Vier bloedgroepen', p: 'Bloedgroep A heeft antigeen A, B heeft antigeen B, AB heeft beide en 0 heeft geen van beide. In het plasma zitten antistoffen tegen de antigenen die je <b>niet</b> hebt.', sc: { type: 'kaart', groep: 'A' } },
+    { id: 'a-suiker', t: 'Een suiker verschil', p: 'A en B verschillen maar één suiker. Een <b>enzym</b> zet die suiker erop. Het allel bepaalt welk enzym je maakt.', sc: P('suikers') },
+    { id: 'a-darm', t: 'Antistoffen zonder transfusie', p: 'Je maakt anti-A of anti-B al als baby. Darmbacteriën dragen suikers die op A en B lijken.', sc: P('darm') },
+    { id: 'a-resus', t: 'Resus', p: 'Wie antigeen D heeft, is <b>resuspositief</b>. Een resusnegatief persoon maakt pas <b>anti-D</b> na contact met resuspositief bloed.', sc: { type: 'kaart', groep: '0', d: true } }] },
   { n: 'Testen en transfusie', legUit: ['Klonteren heet ook agglutinatie.', 'Rode bloedcellen: kijk naar de antistof van de ontvanger.'], stappen: [
-    { t: 'De test', p: 'Je mengt bloed met anti-A, anti-B en anti-D. <b>Klontert</b> het, dan zit dat antigeen op de cellen.', sc: { type: 'test', groep: 'B', d: true } },
-    { t: 'In het echt', p: 'Op deze tegel is het verschil goed te zien. Klontjes zijn klonters rode bloedcellen.', sc: W('tegel') },
-    { t: 'Wat er in het bloed gebeurt', p: 'Een antistof bindt aan twee cellen tegelijk. Zo ontstaan klonters die haarvaten kunnen verstoppen.', sc: P('agglut') },
-    { t: 'Hemolyse', p: 'Antistoffen activeren ook het <b>complementsysteem</b>. Cellen knappen en hemoglobine komt vrij. Dat kan levensgevaarlijk zijn.', sc: P('hemolyse') },
-    { t: 'De regel', p: 'De ontvanger mag geen antistof hebben tegen de cellen van de donor. Bloedgroep 0 negatief past daarom bij iedereen.', sc: T('0', false, 'AB', true) },
-    { t: 'En plasma?', p: 'Bij plasma tellen juist de antistoffen van de <b>donor</b>. Plasma van AB heeft geen anti-A en anti-B en past bij iedereen.', sc: T('AB', true, '0', true, 'plasma') },
-    { t: 'Bloed geven', p: 'In Nederland verzamelt Sanquin bloed van vrijwillige donoren. Een donatie wordt gesplitst in rode bloedcellen, plasma en bloedplaatjes.', sc: W('sanquin') },
-    { t: 'Vroeger', p: 'Voor 1900 liep een transfusie vaak slecht af. In 1901 beschreef <b>Karl Landsteiner</b> de bloedgroepen. Hij kreeg er in 1930 de Nobelprijs voor.', sc: W('vroeger') }] },
+    { id: 't-test', t: 'De test', p: 'Je mengt bloed met anti-A, anti-B en anti-D. <b>Klontert</b> het, dan zit dat antigeen op de cellen.', sc: { type: 'test', groep: 'B', d: true } },
+    { id: 't-tegel', t: 'In het echt', p: 'Op deze tegel is het verschil goed te zien. Klontjes zijn klonters rode bloedcellen.', sc: W('tegel') },
+    { id: 't-klonteren', t: 'Wat er in het bloed gebeurt', p: 'Een antistof bindt aan twee cellen tegelijk. Zo ontstaan klonters die haarvaten kunnen verstoppen.', sc: P('agglut') },
+    { id: 't-hemolyse', t: 'Hemolyse', p: 'Antistoffen activeren ook het <b>complementsysteem</b>. Cellen knappen en hemoglobine komt vrij. Dat kan levensgevaarlijk zijn.', sc: P('hemolyse') },
+    { id: 't-regel', t: 'De regel', p: 'De ontvanger mag geen antistof hebben tegen de cellen van de donor. Bloedgroep 0 negatief past daarom bij iedereen.', sc: T('0', false, 'AB', true) },
+    { id: 't-plasma', t: 'En plasma?', p: 'Bij plasma tellen juist de antistoffen van de <b>donor</b>. Plasma van AB heeft geen anti-A en anti-B en past bij iedereen.', sc: T('AB', true, '0', true, 'plasma') },
+    { id: 't-geven', t: 'Bloed geven', p: 'In Nederland verzamelt Sanquin bloed van vrijwillige donoren. Een donatie wordt gesplitst in rode bloedcellen, plasma en bloedplaatjes.', sc: W('sanquin') },
+    { id: 't-vroeger', t: 'Vroeger', p: 'Voor 1900 liep een transfusie vaak slecht af. In 1901 beschreef <b>Karl Landsteiner</b> de bloedgroepen. Hij kreeg er in 1930 de Nobelprijs voor.', sc: W('vroeger') }] },
   { n: 'Erfelijkheid', legUit: ['Genotype: welke allelen iemand heeft. Fenotype: welke bloedgroep dat geeft.'], stappen: [
-    { t: 'Drie allelen', p: 'Voor AB0 bestaan drie allelen: A, B en 0. Iedereen heeft er twee. A en B zijn <b>codominant</b>, 0 is <b>recessief</b>.', sc: { type: 'erf', m: 'AB', v: '00' } },
-    { t: 'Vier mogelijkheden', p: 'Bij ouders met A0 en B0 kan een kind elke bloedgroep hebben. De kans is steeds 25%.', sc: { type: 'erf', m: 'A0', v: 'B0' } },
-    { t: 'Resus erft apart', p: 'Het gen voor antigeen D ligt op een ander chromosoom dan dat voor AB0. De twee erven dus onafhankelijk over. Positief is dominant.', sc: { type: 'freq', ontv: { g: 'A', d: true } } }] },
+    { id: 'e-allelen', t: 'Drie allelen', p: 'Voor AB0 bestaan drie allelen: A, B en 0. Iedereen heeft er twee. A en B zijn <b>codominant</b>, 0 is <b>recessief</b>.', sc: { type: 'erf', m: 'AB', v: '00' } },
+    { id: 'e-kruising', t: 'Vier mogelijkheden', p: 'Bij ouders met A0 en B0 kan een kind elke bloedgroep hebben. De kans is steeds 25%.', sc: { type: 'erf', m: 'A0', v: 'B0' } },
+    { id: 'e-resus', t: 'Resus erft apart', p: 'Het gen voor antigeen D ligt op een ander chromosoom dan dat voor AB0. De twee erven dus onafhankelijk over. Positief is dominant.', sc: { type: 'freq', ontv: { g: 'A', d: true } } }] },
   { n: 'Resus en zwangerschap', legUit: ['Bekijk de drie beelden achter elkaar.'], stappen: [
-    { t: 'Het eerste kind', p: 'Is de moeder resusnegatief en het kind resuspositief, dan kan bij de geboorte bloed van het kind bij de moeder komen. Zij maakt anti-D en <b>geheugencellen</b>.', sc: P('resus1') },
-    { t: 'Het volgende kind', p: 'Anti-D is <b>IgG</b> en gaat door de placenta. Bij een volgend resuspositief kind breekt het rode bloedcellen af. Dit heet <b>resusziekte</b>.', sc: P('resus2') },
-    { t: 'Voorkomen', p: 'Een prik met anti-D ruimt de cellen van het kind op voordat de moeder zelf reageert. Dat is <b>passieve immunisatie</b>.', sc: P('antiD') }] },
+    { id: 'r-eerste', t: 'Het eerste kind', p: 'Is de moeder resusnegatief en het kind resuspositief, dan kan bij de geboorte bloed van het kind bij de moeder komen. Zij maakt anti-D en <b>geheugencellen</b>.', sc: P('resus1') },
+    { id: 'r-volgend', t: 'Het volgende kind', p: 'Anti-D is <b>IgG</b> en gaat door de placenta. Bij een volgend resuspositief kind breekt het rode bloedcellen af. Dit heet <b>resusziekte</b>.', sc: P('resus2') },
+    { id: 'r-voorkomen', t: 'Voorkomen', p: 'Een prik met anti-D ruimt de cellen van het kind op voordat de moeder zelf reageert. Dat is <b>passieve immunisatie</b>.', sc: P('antiD') }] },
   { n: 'Transplantatie', legUit: ['HLA is de naam van MHC bij mensen.'], stappen: [
-    { t: 'Weefseltype', p: 'Op bijna al je cellen zit <b>HLA</b>. De combinatie verschilt sterk tussen mensen. Zo herkent je afweer eigen cellen.', sc: { type: 'hla' } },
-    { t: 'Afstoting', p: 'T-cellen van de ontvanger zien vreemd HLA en vallen het orgaan aan. Dit heet <b>afstoting</b>.', sc: P('afstoot') },
-    { t: 'De T-cel aan het werk', p: 'Een cytotoxische T-cel maakt contact en geeft stoffen af die de andere cel doden.', sc: W('tcel') },
-    { t: 'Afweer remmen', p: 'Na een transplantatie slikt de ontvanger medicijnen die T-cellen remmen. Hij wordt daardoor wel sneller ziek van virussen en bacteriën.', sc: P('rem') },
-    { t: 'Stamcellen', p: 'Bij een <b>stamceltransplantatie</b> krijgt de patiënt een nieuw afweersysteem. T-cellen van de donor kunnen de patiënt aanvallen: <b>omgekeerde afstoting</b>.', sc: P('stam') },
-    { t: 'Waar let een arts op?', p: 'Eerst op de AB0-bloedgroep, daarna op HLA. Een kruisproef laat zien of de ontvanger al antistoffen tegen de donor heeft.', sc: { type: 'test', groep: '0', d: true } }] }
+    { id: 'x-hla', t: 'Weefseltype', p: 'Op bijna al je cellen zit <b>HLA</b>. De combinatie verschilt sterk tussen mensen. Zo herkent je afweer eigen cellen.', sc: { type: 'hla' } },
+    { id: 'x-afstoting', t: 'Afstoting', p: 'T-cellen van de ontvanger zien vreemd HLA en vallen het orgaan aan. Dit heet <b>afstoting</b>.', sc: P('afstoot') },
+    { id: 'x-tcel', t: 'De T-cel aan het werk', p: 'Een cytotoxische T-cel maakt contact en geeft stoffen af die de andere cel doden.', sc: W('tcel') },
+    { id: 'x-remmen', t: 'Afweer remmen', p: 'Na een transplantatie slikt de ontvanger medicijnen die T-cellen remmen. Hij wordt daardoor wel sneller ziek van virussen en bacteriën.', sc: P('rem') },
+    { id: 'x-stamcellen', t: 'Stamcellen', p: 'Bij een <b>stamceltransplantatie</b> krijgt de patiënt een nieuw afweersysteem. T-cellen van de donor kunnen de patiënt aanvallen: <b>omgekeerde afstoting</b>.', sc: P('stam') },
+    { id: 'x-arts', t: 'Waar let een arts op?', p: 'Eerst op de AB0-bloedgroep, daarna op HLA. Een kruisproef laat zien of de ontvanger al antistoffen tegen de donor heeft.', sc: { type: 'test', groep: '0', d: true } }] }
 ];
 export const NASLAG = `<section class="card uitleg"><h2>Overzicht AB0</h2><div class="tabelvak"><table class="telling"><thead><tr><th>Groep</th><th>Antigeen op cel</th><th>Antistof in plasma</th><th>Genotype</th><th>Krijgt cellen van</th></tr></thead><tbody><tr><td>A</td><td>A</td><td>anti-B</td><td>AA of A0</td><td>A, 0</td></tr><tr><td>B</td><td>B</td><td>anti-A</td><td>BB of B0</td><td>B, 0</td></tr><tr><td>AB</td><td>A en B</td><td>geen</td><td>AB</td><td>A, B, AB, 0</td></tr><tr><td>0</td><td>geen</td><td>anti-A en anti-B</td><td>00</td><td>0</td></tr></tbody></table></div></section>
 <section class="card uitleg"><h2>Vier soorten transplantaat</h2><div class="tabelvak"><table class="telling"><thead><tr><th>Van wie</th><th>Kans op afstoting</th></tr></thead><tbody><tr><td>van jezelf (bijvoorbeeld huid)</td><td>geen</td></tr><tr><td>van een eeneiige tweeling</td><td>bijna geen</td></tr><tr><td>van een ander mens</td><td>afhankelijk van HLA</td></tr><tr><td>van een dier</td><td>heel groot</td></tr></tbody></table></div></section>`;
