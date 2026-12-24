@@ -12448,6 +12448,27 @@
     ]
   },
   {
+    "id": "platentektoniek-binnenin-20261224",
+    "publicatiedatum": null,
+    "titel": "Zie hoe magma en een tsunami ontstaan",
+    "omschrijving": "Bij platentektoniek zie je nu hoe water uit de duikende plaat de mantel laat smelten, hoe de grond beweegt bij een P-golf en een S-golf, en hoe de zeebodem water optilt.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2204
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/app.js",
+      "aardrijkskunde/platentektonieklab/binnenin.js",
+      "aardrijkskunde/platentektonieklab/index.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
