@@ -12212,6 +12212,26 @@
     ]
   },
   {
+    "id": "weerlab-regiopijlen-20261224",
+    "publicatiedatum": null,
+    "titel": "Waterpijlen passen nu bij elk landschap",
+    "omschrijving": "In het Weerlab wijzen de pijlen bij Regio's nu de juiste plek aan. Een legenda noemt elk proces, en een dikkere pijl betekent meer water.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Weerlab",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/regionaal-onderzoek.js",
+      "aardrijkskunde/weerlab/wereld.css"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
