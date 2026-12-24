@@ -13352,5 +13352,26 @@
       "frans/grammatica/passe-compose-imparfait.js",
       "aardrijkskunde/platentektonieklab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-natuurkunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen natuurkunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor natuurkunde zijn vraag voor vraag nagekeken. Bij tien rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Twee vakfouten en vijf onduidelijke vragen zijn verbeterd.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2272
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/energiebanden.vragen.js",
+      "toetslab/banken/relativiteit.vragen.js",
+      "toetslab/banken/krachten-vwo3.vragen.js"
+    ]
   }
 ]
