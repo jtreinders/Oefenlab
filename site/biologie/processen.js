@@ -47,7 +47,7 @@ function mito(g, x, y, s = 1, act = 0, t = 0) {
   if (act) { ovaal(g, x, y, 35 * s + Math.sin(t * 5) * 2, 23 * s + Math.sin(t * 5) * 2, `rgba(245,150,40,${.35 * act})`, null); }
   ovaal(g, x, y, 28 * s, 16 * s, '#e58a6d', '#8e3f2a', 1.8); g.lijn(Array.from({ length: 11 }, (_, i) => [x + (-20 + i * 4) * s, y + (i % 2 ? -8 : 8) * s * (1 - Math.abs(i - 5) / 8)]), '#fbd9c6', 2.6 * s);
 }
-const HK = { insuline: '#4aa8dc', glucagon: '#e58a2e', PTH: '#8e5bd0', calcitonine: '#2a9d8f', ADH: '#3f7fd6', epo: '#d6568f', oxytocine: '#d6568f', TRH: '#8e5bd0', TSH: '#4aa8dc', CRH: '#8e5bd0', ACTH: '#4aa8dc', signaal: '#7a8a2e' };
+const HK = { insuline: '#4aa8dc', glucagon: '#e58a2e', PTH: '#8e5bd0', calcitonine: '#2a9d8f', ADH: '#3f7fd6', epo: '#d6568f', oxytocine: '#d6568f', TRH: '#8e5bd0', TSH: '#4aa8dc', CRH: '#8e5bd0', ACTH: '#4aa8dc', signaal: '#7a8a2e', adrenaline: '#d6336c', noradrenaline: '#1f9e8f' };
 export function hormoon(g, x, y, soort, s = 1) {
   if (soort === 'cortisol') { const z = (cx, cy, n, r, d = 0) => { const c = g.ctx; c.beginPath(); for (let i = 0; i < n; i++) c.lineTo(cx + r * Math.cos(i * TAU / n + d), cy + r * Math.sin(i * TAU / n + d)); c.closePath(); c.fillStyle = '#f4a23a'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.1; c.stroke(); }; z(x - 9 * s, y + 3 * s, 6, 5.5 * s, Math.PI / 6); z(x, y + 3 * s, 6, 5.5 * s, Math.PI / 6); z(x + 5 * s, y - 5 * s, 6, 5.5 * s, Math.PI / 6); z(x + 13 * s, y - 5 * s, 5, 4.8 * s); return; }
   if (soort === 'T4') { g.lijn([[x - 6 * s, y], [x + 6 * s, y]], INK, 2); [-6, 6].forEach(d => { g.bol(x + d * s, y, 5 * s, '#a9da8e'); g.bol(x + d * 1.7 * s, y - 5 * s, 3 * s, '#6d28d9', null); g.bol(x + d * 1.7 * s, y + 5 * s, 3 * s, '#6d28d9', null); }); return; }
@@ -71,6 +71,8 @@ function afgifte(g, t, soort, t0, { n = 4, x0 = 230, y0 = 226, tempo = .6 } = {}
 }
 const glu = (g, x, y, r = 8) => deeltje(g, x, y, 'glucose', r), ca = (g, x, y, r = 9) => deeltje(g, x, y, 'Ca', r);
 const zweef = (t, i) => [Math.sin(t * .9 + i * 2.1) * 4, Math.cos(t * .8 + i * 1.7) * 4];
+/* Bouwstenen die een lab ook in eigen processen gebruikt (bijv. hormonen/stress.js). */
+export { vat, weefsel, cel, kern, blaasje, afgifte, kanaal, glu, ca };
 
 /* ---------- bloed: de waarde zelf ---------- */
 function bloedbeeld(g, t, r, tekenStof, aantal) {
