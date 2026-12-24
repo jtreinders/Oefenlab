@@ -11,10 +11,12 @@ engine = ['b_core.js', 'c_parts.js', 'e_modules.js', 'f_step3.js', 'd_ui.js', 'g
 js = lambda files: ''.join(open(f).read() for f in files)
 end = '\n</script>\n<script src="../../terug.js" defer></script>\n</body>\n</html>\n'
 # 1. Schakelingenlab (vrij proberen)
-open('schakelingenlab.html', 'w').write(canon(head, 'schakelingenlab.html') + js(engine) + end)
+open('schakelingenlab.html', 'w').write(canon(head, 'schakelingenlab.html') + js(engine + ['kirchhoff.js']) + end)
 # 2. Practicum: zelfde stijl en motor, eigen paneel en opdrachten
 style_end = head.index('</style>')
-phead = head[:style_end].replace('<title>Schakelingen bouwen</title>', '<title>Practicum elektriciteit</title>')
+phead = head[:style_end].replace('<title>Schakelingen bouwen | Oefenlab</title>', '<title>Practicum elektriciteit | Oefenlab</title>')
+phead = phead.replace('Bouw zelf schakelingen met gelijkstroom. Meet spanning en stroom en zet je metingen in een tabel.',
+    'Practicum elektriciteit op het scherm: bouw schakelingen volgens de opdracht, meet U en I en controleer je antwoord.')
 open('practicum.html', 'w').write(canon(phead, 'practicum.html') + open('p_body.html').read() + js(engine + ['h_practicum.js']) + end)
 import shutil; shutil.copy('i_levels.js', 'practicum-levels.js')
 PY

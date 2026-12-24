@@ -15,6 +15,44 @@ De link per rij verwijst naar de gelezen ingang, het model of de actieve PR. Voo
 | Vervallen | 0 → 0 | 0 → 0 | 0 → 0 |
 
 
+## Actualisatie sessie 27
+
+De historische telling en de 276 auditrijen blijven de nul- en eindmeting van sessie 22. Dit is de actuele inhoudelijke aanvulling voor de twee gevraagde ID-bereiken. De status in de laatste kolom geldt voor de scope van sessie 27. De [overdracht](../sessie-27-techniek/README.md) registreert per nieuwe of gewijzigde proef onderwijsniveau, componenten, verbindingen, rekenmodel, bronnen, tests, beeld en beperkingen. De vervolguitwerkingen staan in [#2181](https://github.com/jtreinders/Oefenlab/issues/2181) en de aanvullende praktijkbeelden in [#2182](https://github.com/jtreinders/Oefenlab/issues/2182).
+
+| ID | Leerlingroute en actuele dekking | Stand sessie 27 |
+|---|---|---|
+| T-092 | [Practicum](../../site/natuurkunde/schakelingenlab/practicum.html) modelleert relaiscontacten en zelfhoudschakeling. Bewegende contactor met kern, anker, veer en aparte vermogenskring ontbreekt. | Gedeeltelijk |
+| T-093 | [Elektromotoren](../../site/techniek/elektromotorlab/) toont ster, driehoek en spanningsrelaties. De omschakelvolgorde met contactors, klemmen en aanlooptransiënt ontbreekt. | Gedeeltelijk |
+| T-094 | [Frequentieregelaar](../../site/techniek/vermogenselektronicalab/#frequentieregelaar/vrij) heeft omvormer, modulatie, detailonderdelen en motorkoppelindicatie. Een gekoppeld slipmodel en verdere aandrijfvalidatie ontbreken. | Gedeeltelijk voor de verdieping |
+| T-095 | [Gelijkrichting](../../site/techniek/vermogenselektronicalab/#brug/vrij) heeft enkelzijdige en bruggelijkrichting met rimpel en afvlakcondensator. Aparte dubbelzijdige topologie met middenaftakking en driefasengelijkrichting ontbreken. | Gedeeltelijk voor de verdieping |
+| T-096 | [H-brug](../../site/techniek/vermogenselektronicalab/#h-brug/vrij) toont schakelaars, vooruit/achteruit, remmen en vrijloop bij inductieve last. Controle van alle gevraagde afzonderlijke detailtoestanden volgt bij uitbreiding. | Bestaande leerlingroute |
+| T-097 | [PWM](../../site/techniek/vermogenselektronicalab/#pwm/vrij) heeft dutycycle, schakelfrequentie, motorlast en stroomrimpel. | Bestaande leerlingroute |
+| T-098 | [Schakelende voeding](../../site/techniek/vermogenselektronicalab/#converters/vrij) heeft buck en boost. Buck-boostvarianten, energie- en rendementsvergelijking over de volledige topologiereeks blijven open. | Gedeeltelijk voor de verdieping |
+| T-099 | [Positiemeting](../../site/techniek/industriele-meettechniek/#positie/vrij) heeft inductieve en capacitieve detectie en schakeldrempels. [Analyse](../../site/techniek/industriele-meettechniek/#analyse/vrij) bevat optische afstand. Meer geïntegreerde doorsneden en materiaalproeven zijn open. | Gedeeltelijk voor de verdieping |
+| T-100 | [PLC-lab](../../site/techniek/plclab/) heeft scan, laddercontacten, timers en uitgangen. Geen duplicaat van deze bestaande kern. | Bestaande leerlingroute |
+| T-101 | [Regeltechniek](../../site/techniek/regeltechnieklab/#pid/vrij) heeft P/I/D, begrenzing en afzonderlijke bijdragen. | Bestaande leerlingroute |
+| T-102 | [Encoders](../../site/techniek/industriele-meettechniek/#encoders/vrij) heeft incrementele pulsen, telrichting, index en absolute graycode. De gevraagde magnetische uitvoering vraagt verdere verdieping. | Gedeeltelijk voor de verdieping |
+| T-103 | [Oscilloscoop](../../site/techniek/industriele-meettechniek/#scope/vrij) heeft twee kanalen, schaal, tijdbasis, trigger en fasevergelijking. Uitwisseling van meetpunten met andere labs blijft open. | Gedeeltelijk voor de verdieping |
+| T-104 | [Aardlekschakelaar](../../site/techniek/gebouwinstallatielab/beveiligingen.html#aardlek/vrij) toont verschilstroom, somstroomkern, detectiewikkeling, gekoppelde contacten en normaal, lek- en afgesproken drempelgedrag. | Gerealiseerd binnen onderwijsmodel |
+| T-105 | [Overstroom](../../site/techniek/gebouwinstallatielab/beveiligingen.html#overstroom/vrij) vergelijkt een smeltzekering en een thermisch-magnetische automaat met doorsneden en uitschakelfasen. | Gerealiseerd binnen onderwijsmodel |
+| T-106 | [Storingsdiagnose](../../site/techniek/storingsdiagnoselab/#elektrisch/vrij) laat onderbreking, sluiting en voeding testen. De sensorroute behandelt sensorfouten. Specifieke elektronische casussen voor diode, transistor en condensator blijven open. | Gedeeltelijk voor de verdieping |
+| T-188 | [Schakelingen bouwen](../../site/natuurkunde/schakelingenlab/schakelingenlab.html) berekent knoopspanningen en takstromen, heeft spannings- en stroombronnen en meters. Kirchhoff toont stempelbijdragen, een instelbare referentieknoop en één gedetecteerde KVL-lus. Vrij kiezen uit meerdere mazen en maasstromen blijft open. | Uitgebreid, gedeeltelijk |
+| T-189 | [Thévenin en Norton](../../site/natuurkunde/schakelingenlab/thevenin.html) vergelijkt twee oorspronkelijke brontakken met beide equivalenten, open en kort, belasting en één U-I-lijn. | Gerealiseerd binnen onderwijsmodel |
+| T-190 | [Vermogenselektronica](../../site/techniek/vermogenselektronicalab/#converters/vrij) en Schakelingenlab bevatten componenttransiënten. Een samenhangende RC/RL-proef met veld, energie en tijdconstante ontbreekt. | Gedeeltelijk |
+| T-191 | Regeltechniek behandelt mechanische resonantie. Serie- en parallel-RLC, elektrische energie-uitwisseling en Q ontbreken. | Open |
+| T-192 | [Faseverschil](../../site/natuurkunde/elektriciteitsnetlab/#faseverschil/vrij) heeft synchroon U(t), I(t), p(t), fasor en leesbare energierichting voor R, L en C. | Gerealiseerd binnen onderwijsmodel |
+| T-193 | [Arbeidsfactorcorrectie](../../site/natuurkunde/elektriciteitsnetlab/#arbeidsfactor/vrij) heeft P, Q, S, arbeidsfactor, netstroom, vermogensdriehoek en instelbare parallelbank. De proef gebruikt één fase en een vaste voorbeeldlast. | Gerealiseerd binnen onderwijsmodel |
+| T-194 | De opamp met terugkoppeling, rails, comparator en actieve filterproeven ontbreekt. | Open |
+| T-195 | [Transistor](../../site/techniek/vermogenselektronicalab/#schakelaar/vrij) ondersteunt de schakelproef. Doorsnede met dragers, alle drie gebieden en versterking als eigen werking blijven open voor deze verdieping. | Gedeeltelijk |
+| T-196 | [MOSFET](../../site/techniek/vermogenselektronicalab/#schakelaar/vrij) heeft een vermogensschakelmodel. Gate-charge en gedetailleerd capaciteits- en verliesmodel ontbreken. | Gedeeltelijk |
+| T-197 | [Diode](../../site/techniek/vermogenselektronicalab/#diode/vrij) en Schakelingenlab modelleren diodes in een kring. Gekoppelde temperatuurproef met realistische I-V, ruimtelading en depletielaag ontbreekt. | Gedeeltelijk |
+| T-198 | Een eigen EMC-installatieproef voor capacitieve, inductieve en geleide koppeling met maatregelen ontbreekt. | Open |
+| T-199 | [Harmonischen](../../site/natuurkunde/elektriciteitsnetlab/#harmonischen/vrij) telt instelbare harmonischen op en toont spectrum, RMS, THD en een voorbeeld van pulsstroom. | Gerealiseerd binnen onderwijsmodel |
+| T-200 | [Isolatiefout](../../site/techniek/gebouwinstallatielab/beveiligingen.html#isolatie/vrij) laat kast, aparte PE, open of gesloten retourpad en reactie van automaat of aardlek onderzoeken. | Gerealiseerd binnen onderwijsmodel |
+| T-201 | [Selectiviteit](../../site/techniek/gebouwinstallatielab/beveiligingen.html#selectiviteit/vrij) vergelijkt hoofd- en groepsbeveiligingen bij twee foutlocaties via gekoppelde, gedocumenteerde voorbeeldcurven. | Gerealiseerd binnen onderwijsmodel |
+
+Aanvullende onderwerpen zonder directe nieuwe T-ID: de [transformator](../../site/natuurkunde/elektriciteitsnetlab/#transformator/vrij) heeft reeds gescheiden spoelen, flux, verhouding en belasting. [Driefasen](../../site/natuurkunde/elektriciteitsnetlab/#driefasen/vrij) heeft tijdgrafieken en ster/driehoek bij gelijke belasting. Daar blijven asymmetrie, nulleiderstroom en koppeling met draaiveld open. LED-emissie, algemene filters, driefasengelijkrichting, buck-boost, uitwerking van omvormeruitgangen en schakeling plus warmtebalans staan in [#2181](https://github.com/jtreinders/Oefenlab/issues/2181).
+
 ## Actualisatie sessie 26
 
 De 276 oorspronkelijke auditrijen bewaren de nul- en eindmeting van sessie 22. Lees voor de genoemde ID’s hieronder de nieuwere inhoudelijke stand en voor eerdere aanvullingen de actualisatie van sessie 25. De [overdracht](../sessie-26-techniek/README.md) geeft onderwijsniveaus, bronnen, modelkeuzes, componentanimaties, browserproeven en open beeldopdrachten per route.
