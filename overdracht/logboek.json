@@ -13492,5 +13492,26 @@
     "bewijsbestanden": [
       "biologie/spijsvertering/spijsverteringslab.html"
     ]
+  },
+  {
+    "id": "osmose-beide-richtingen-nettostroom",
+    "publicatiedatum": null,
+    "titel": "Osmose: water beweegt in beide richtingen",
+    "omschrijving": "Volg de beweging van water door het kanaal en vergelijk de aparte nettostroom. Ook als de nettostroom nul is, blijven watermoleculen bewegen.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2291
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/beeld.js",
+      "biologie/osmose/inhoud.js",
+      "biologie/osmose/osmose.js"
+    ]
   }
 ]

@@ -152,3 +152,55 @@ test('na barsten toont de membraanweergave geen intact kanaal of osmosepijlen', 
   assert.doesNotMatch(membraan(false, 1.5, 0), /Membraan met een waterkanaal|stroke="#1e526e"/);
   assert.match(membraan(false, 1.4, 0), /Membraan met een waterkanaal/);
 });
+
+test('membraan: beide bewegingspijlen blijven gelijk, alleen aparte nettomarkering verandert',()=>{
+  let totaal=0;
+  for (const plant of [true,false]) for(const bad of [0,20,100,200,299,300,301,600,900]) {
+    const volumes=[1,eindVolume(plant,bad)];
+    for(const volume of volumes){
+      if(!plant&&celToestand(plant,volume)==='gebarsten') continue;
+      const beeld=membraan(plant,volume,bad), netto=richting(plant,volume,bad);
+      const beide=beeld.match(/<g data-stroom="beide"[^>]*>(.*?)<\/g>/s)[1];
+      assert.equal((beide.match(/stroke-width="2\.5"/g)||[]).length,2);
+      assert.match(beide,/M196 150H352/);
+      assert.match(beide,/M364 166H208/);
+      const mark=beeld.match(/<g data-netto="([^"]+)">(.*?)<\/g>/s);
+      assert.equal(mark[1],netto);
+      if(netto==='geen'){
+        assert.match(mark[2],/Geen netto transport/);
+        assert.doesNotMatch(mark[2],/stroke-width="7"/);
+      }else{
+        assert.match(mark[2],/stroke-width="7"/);
+        assert.ok(mark[2].includes(netto==='in'?'M196 399H352':'M364 399H208'));
+      }
+      assert.match(beeld,/Ook in evenwicht bewegen watermoleculen/);
+      totaal++;
+    }
+  }
+  assert.ok(totaal>=30);
+});
+
+test('de werkelijke Uitleg-module toont de aparte membraanlegenda op alle niveaus',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {lessen}=await import('../../site/biologie/osmose/inhoud.mjs');
+  const source=readFileSync(new URL('../../site/biologie/osmose/osmose.js',import.meta.url),'utf8');
+  const a=source.indexOf('const legendaTekst = {'), b=source.indexOf('const fotos =',a);
+  const c=source.indexOf('function tekenSpec('), d=source.indexOf('\n  if (spec.soort === \'dichtbij\')',c);
+  assert.ok(a>=0&&b>a&&c>=0&&d>c);
+  let resultaat;
+  const teken=new Function('membraan','toon',source.slice(a,b)+source.slice(c,d)+'\n}\nreturn tekenSpec;')(membraan,v=>{resultaat=v;});
+  let aantal=0;
+  for(const [niveau,leslijst] of Object.entries(lessen)){
+    const cases=leslijst.flatMap(l=>l.stappen.filter(s=>s[2].soort==='membraan'));
+    assert.ok(cases.length>=1,niveau);
+    for(const [,tekst,spec] of cases){
+      teken(spec);
+      assert.match(tekst,/beide richtingen|beide kanten/);
+      assert.match(resultaat.legenda,/Aparte dikke pijl: netto richting/);
+      assert.match(resultaat.tekst,/geen dikke pijl betekent evenwicht, niet stilstand/);
+      assert.match(resultaat.beeld,/data-stroom="beide"/);
+      aantal++;
+    }
+  }
+  assert.ok(aantal>=5);
+});
