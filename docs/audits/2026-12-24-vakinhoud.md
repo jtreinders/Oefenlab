@@ -48,6 +48,18 @@ _Wordt ingevuld als de ronde af is._
 ### Elektrochemie (scheikunde, `scheikunde/elektrochemielab/`)
 - **B, regel V1** (klein): uitlegstap 14 *Minder CO₂* eindigt met "Duurzame energie is onuitputtelijk, niet schadelijk en betaalbaar: dat is de energietransitie." De energietransitie is de overgang van fossiele naar duurzame energie, niet de omschrijving van duurzame energie. → Twee zinnen: wat duurzame energie is, en wat de energietransitie is. _Bewijs: `index.html`, uitlegstap 14._
 
+### Ontleden en aantonen (scheikunde, `scheikunde/ontleden/`)
+- **B, regel V1** (klein) en **discussiepunt voor JT:** het lab leert "er zijn zeven reactieverschijnselen: kleur, geur, smaak, warmte, rook, vlammen en licht" en vraagt daarna "Hoeveel reactieverschijnselen ken je uit de lijst?" met als goed antwoord *zeven*. Dat aantal is een indeling van één lesmethode, geen vakinhoud. → De telvraag schrappen; de lijst kan blijven als "voorbeelden". _Bewijs: `kern.js` regel 119–123; `index.html` uitlegstap 2._
+
+### Broeikaseffect (scheikunde, `scheikunde/broeikaseffect/`)
+- **C, regel V4** (klein): de gemiddelde temperatuur op aarde staat er als "15 °C" (korte uitleg en vraag) en als "14 à 15 °C" (lange uitleg). → Eén waarde kiezen. _Bewijs: `kern.js` WALK-stap 3; `index.html` uitlegstap 4._
+
+### Aardolie en kunststoffen (scheikunde, `scheikunde/koolstof/`)
+- **C, regel V1** (klein): uitlegstap 3 zegt "Bovenin de kolom (koud) condenseren kleine moleculen: flessengas en benzine." Flessengas condenseert niet in de kolom; het verlaat de kolom bovenin als gas. → "Bovenin komt flessengas er als gas uit; iets lager condenseert benzine." _Bewijs: `index.html`, uitlegstap 3._
+
+### Organische naamgeving (scheikunde, `scheikunde/naamgeving/`)
+- **Discussiepunt voor JT (regel V2):** de oudere schrijfwijze met het plaatsnummer vooraan telt alleen goed bij 2-propanol (besluit #1138). 1-propanol, 2-butanol, 2-buteen en 2-butanon worden fout gerekend, net als azijnzuur en methylamine. De nieuwe regel V2 zegt dat een anders geschreven goed antwoord goed telt. Wil je de oudere schrijfwijze voor alle stoffen goed rekenen (met de melding dat de nieuwe naam de voorkeur heeft), of blijft #1138 zoals het is? _Bewijs: `model.js` controleerNaam; 11 namen geprobeerd._
+
 <!-- PUNTEN-EINDE -->
 
 ## Voortgang per onderdeel
@@ -116,23 +128,23 @@ Diepte: **volledig** = uitleg gelezen, opgaven nagerekend met een eigen script e
 | scheikunde | Reactiesnelheid | `scheikunde/reactiesnelheid/` | volledig | 1/0/0 | uitleg gelezen; vmbo-deel heeft geen rekenopgaven; vwo-generatoren 200× gedraaid |
 | scheikunde | Chemisch evenwicht | `scheikunde/evenwicht/` | volledig | 1/0/1 | 17 uitlegstappen gelezen, 13 generatoren 300× gedraaid en steekproef nagerekend |
 | scheikunde | Energie bij reacties | `scheikunde/energie/` | volledig | 1/1/2 | 16 reacties en alle generatoren nagerekend; Binas 56/57 niet naast gelegd |
-| scheikunde | Verbranden en blussen | `scheikunde/verbranding/` | nog niet | | |
-| scheikunde | Ontleden en aantonen | `scheikunde/ontleden/` | nog niet | | |
-| scheikunde | Broeikaseffect | `scheikunde/broeikaseffect/` | nog niet | | |
+| scheikunde | Verbranden en blussen | `scheikunde/verbranding/` | deels | 0/0/0 | 11 uitlegstappen gelezen (luchtsamenstelling en verbrandingsverschijnselen zijn sinds #1999 goed); oefenvragen niet doorgelopen |
+| scheikunde | Ontleden en aantonen | `scheikunde/ontleden/` | volledig | 0/1/0 | 12 uitlegstappen gelezen; 2000 vragen gegenereerd (194 verschillende), opties en antwoordindex gecontroleerd, steekproef van 25 gelezen |
+| scheikunde | Broeikaseffect | `scheikunde/broeikaseffect/` | volledig | 0/0/1 | 15 uitlegstappen gelezen, rekenvoorbeeld nagerekend; 1750 vragen gegenereerd (74 verschillende), steekproef gelezen en massaverhoudingen nagerekend |
 | scheikunde | Meten en eenheden | `scheikunde/meetlab.html` | nog niet | | |
 | scheikunde | Massa en massapercentage | `scheikunde/massalab.html` | nog niet | | |
 | scheikunde | Industriële chemie | `scheikunde/industriele-chemie/` | volledig | 0/1/0 | uitleg gelezen, 6 generatoren 200× gedraaid, steekproef nagerekend |
 | scheikunde | Chemisch rekenen | `scheikunde/chemisch-rekenlab/` | volledig | 1/0/1 | 16 uitlegstappen nagerekend; 12 vwo-generatoren 300× en 4000 vmbo-opgaven onafhankelijk nagerekend (0 afwijkend); nakijken accepteert juiste afronding |
-| scheikunde | Zouten | `scheikunde/zouten/` | nog niet | | |
-| scheikunde | Metalen | `scheikunde/metalen/` | nog niet | | |
-| scheikunde | Zeep en schoonmaken | `scheikunde/schoonmaak/` | nog niet | | |
+| scheikunde | Zouten | `scheikunde/zouten/` | volledig | 0/0/0 | 18 uitlegstappen (vmbo en vwo) gelezen, molaire massa hydraat nagerekend; 2000 vmbo-vragen (1170 verschillende) en 4 vwo-generatoren gedraaid, steekproef gelezen; geen punten |
+| scheikunde | Metalen | `scheikunde/metalen/` | volledig | 0/0/0 | 11 uitlegstappen gelezen; 2000 vragen (178 verschillende), karaatsommen nagerekend; zie discussiepunt koper bij Redoxreacties: dit lab noemt koper onedel |
+| scheikunde | Zeep en schoonmaken | `scheikunde/schoonmaak/` | deels | 0/0/0 | 17 uitlegstappen gelezen, geen punten; oefenvragen niet doorgelopen |
 | scheikunde | Zuren en basen | `scheikunde/zuren-basen/` | volledig | 0/1/1 | 37 uitlegstappen (vmbo en vwo) gelezen; 13 vwo-generatoren 300× en vmbo-vragen 150× per niveau gedraaid, steekproef nagerekend; pH-marge ±0,02 dekt exact én benaderd |
-| scheikunde | Aardolie en kunststoffen | `scheikunde/koolstof/` | nog niet | | |
-| scheikunde | Organische naamgeving | `scheikunde/naamgeving/` | nog niet | | |
+| scheikunde | Aardolie en kunststoffen | `scheikunde/koolstof/` | deels | 0/0/1 | 10 uitlegstappen gelezen; oefenvragen niet doorgelopen |
+| scheikunde | Organische naamgeving | `scheikunde/naamgeving/` | volledig | 0/0/0 | 20 uitlegstappen gelezen; 700 gegenereerde moleculen: namen steekproefsgewijs gecontroleerd, hoofdletter/spatie/komma-varianten allemaal goed gerekend; 1 discussiepunt |
 | scheikunde | Organische reacties | `scheikunde/organische-reacties/` | volledig | 0/0/0 | 9 uitlegstappen gelezen; 7 generatoren 3000× gedraaid, naamgeving van begin- en eindstoffen gecontroleerd op laagste plaatsnummers; geen punten |
-| scheikunde | Reactiemechanismen | `scheikunde/reactiemechanismen/` | nog niet | | |
-| scheikunde | Polymeren | `scheikunde/polymeren/` | nog niet | | |
-| scheikunde | Chemie van het leven | `scheikunde/biochemie/` | nog niet | | |
+| scheikunde | Reactiemechanismen | `scheikunde/reactiemechanismen/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten (carbokation in plaats van bromoniumion volgt de syllabus); oefenvormen niet doorgelopen |
+| scheikunde | Polymeren | `scheikunde/polymeren/` | deels | 0/0/0 | 12 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
+| scheikunde | Chemie van het leven | `scheikunde/biochemie/` | deels | 0/0/0 | 11 uitlegstappen gelezen, geen punten; 7 generatoren draaien zonder fouten, inhoud van de opgaven niet gelezen |
 | scheikunde | Titreren | `scheikunde/titreerlab.html` | nog niet | | |
 | scheikunde | Buffers | `scheikunde/buffers/` | deels | 0/1/0 | 21 uitlegstappen (buffer, titreren, bloed) gelezen en nagerekend; oefenopgaven en examenopgaven niet nagerekend (wel eigen modeltests in bronnen/buffers) |
 | scheikunde | Amfolyten | `scheikunde/amfolyten/` | deels | 0/0/0 | uitlegteksten gelezen (iso-elektrisch punt glycine 5,97 klopt); pKz-waarden en opgaven niet nagerekend |
