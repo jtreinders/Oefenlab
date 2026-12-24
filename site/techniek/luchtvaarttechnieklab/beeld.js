@@ -109,16 +109,17 @@ function planeSide(cut=false) {
     ${cut?`<path d="M199 181H454Q475 181 476 194L468 206H201Z" fill="#cfeef4" stroke="#4e7e98"/> ${repeat(12,i=>`<path d="M${218+i*20} 186v12h10M${220+i*20} 196v6" stroke="#346483" stroke-width="2" fill="none"/>`)}`:''}`;
 }
 function flight(p,r,t) {
-  const schaal=krachtenschaal([r.weight,r.lift,r.thrust,r.drag],105);
+  // Stuwkracht en weerstand zijn veel kleiner dan lift en gewicht: ze hebben een eigen schaal.
+  const schaal=krachtenschaal([r.weight,r.lift],105), langs=krachtenschaal([r.thrust,r.drag],105);
   const x=322,y=184,a=-p.path*rad;
-  const vector=(value,angle,ch)=>schaal.pijl(x,y,angle,value,ch,3.8);
+  const vector=(value,angle,ch,s=schaal)=>s.pijl(x,y,angle,value,ch,3.8);
   const yShift=12*Math.sin(t*.7);
   return frame()+repeat(5,i=>stream(`M15 ${78+i*54}H${96+i*9}M491 ${78+i*54}H626`,t*r.speed/50,'#497b99'))+
     group(`translate(39 ${-6+yShift}) translate(300 188) rotate(${-p.path-p.alpha*.33}) scale(.87) translate(-300 -188)`,planeSide())+
     vector(r.weight,Math.PI/2,'#9b3429')+vector(r.lift,a+(r.lift>=0?-1:1)*Math.PI/2,'#126585')+
-    vector(r.thrust,a,'#176c53')+vector(r.drag,a+Math.PI,'#823e73')+
+    vector(r.thrust,a,'#176c53',langs)+vector(r.drag,a+Math.PI,'#823e73',langs)+
     label(331,62,'Lift')+label(511,167,'Stuwkracht')+label(128,166,'Weerstand','end')+label(333,300,'Gewicht')+
-    label(34,326,'Vliegbaan en krachten')+schaal.lijntje(572,50);
+    label(34,326,'Vliegbaan en krachten')+label(626,28,'Lift en gewicht','end')+schaal.lijntje(618,50)+label(626,98,'Stuwkracht en weerstand','end')+langs.lijntje(618,116);
 }
 
 const aircraftMesh = [
@@ -247,6 +248,8 @@ function helicopter(p,r,t) {
 
 function landing(p,r,t) {
   const angle=(1-r.deploy)*69;
+  // De zuigerstang van de cilinder zit met een pen aan de poot vast en schuift uit als de poot inklapt.
+  const ax=345-4*Math.cos(angle*rad)+47*Math.sin(angle*rad), ay=148+4*Math.sin(angle*rad)+47*Math.cos(angle*rad), slag=Math.hypot(ax-234,ay-145);
   const compression=r.land ? r.stroke*Math.exp(-r.elapsed*2.1)*Math.sin(Math.min(Math.PI*.5,r.elapsed*8))*63 : 0;
   const rotation=r.distance*12;
   const braking=r.land && r.speed>0;
@@ -255,8 +258,11 @@ function landing(p,r,t) {
     <path d="M204 131H448V164H204Z" fill="url(#snede)" stroke="#46627a"/>
     ${hullFasteners(235,143,12,16)}
     <path d="M346 146l${(1-r.deploy)*68+32} 21" stroke="#3f5e73" stroke-width="9"/>
-    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#895835" stroke-width="11"/>
-    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#d5aa80" stroke-width="6"/>
+    ${group(`translate(234 145) rotate(${(Math.atan2(ay-145,ax-234)/rad).toFixed(2)})`,`
+      <rect x="-4" y="-9" width="104" height="18" rx="4" fill="#f3e3cf" stroke="#895835" stroke-width="2"/>
+      <rect x="0" y="-6" width="${(slag-92).toFixed(1)}" height="12" fill="#d08b4c"/>
+      <path d="M${(slag-92).toFixed(1)} 0H${slag.toFixed(1)}" stroke="#455c71" stroke-width="8"/><path d="M${(slag-92).toFixed(1)} 0H${slag.toFixed(1)}" stroke="#dae7ec" stroke-width="4"/>
+      <rect data-zuiger x="${(slag-96).toFixed(1)}" y="-8" width="8" height="16" fill="#895835"/>`)}
     ${bolt(234,145,8)}
     ${group(`rotate(${-angle} 345 148)`,`
       <path d="M337 147H354L353 225 345 241H337Z" fill="url(#gietwerk)" stroke="#314f69" stroke-width="2"/>
@@ -269,6 +275,7 @@ function landing(p,r,t) {
       <circle cx="345" cy="${272-compression}" r="18" fill="url(#staal)" stroke="#9eb1bf"/>
       <g transform="rotate(${rotation} 345 ${272-compression})">${repeat(6,i=>`<circle cx="345" cy="${261-compression}" r="2" fill="#315671" transform="rotate(${i*60} 345 ${272-compression})"/>`)}</g>
       <circle cx="345" cy="${272-compression}" r="6" fill="${braking?'#ae613f':'#3e5b72'}"/>`)}
+    ${bolt(ax,ay,6)}
     ${r.deploy>.8?`<path d="M0 302H640V360H0Z" fill="#d2dbe1"/><path d="M0 302H640" stroke="#5b7286" stroke-width="2"/>
       <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${(r.distance*28*12*rad)%63}"/>`:''}
     ${braking?schaal.pijl(345,304,Math.PI,r.brake,'#a34525',2.4)+schaal.lijntje(572,50):''}

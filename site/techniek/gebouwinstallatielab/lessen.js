@@ -138,9 +138,9 @@ export const modules = {
       [[0, 'Kamerdruk']])],
     caption: (m, p) => {
       if (!p.inflow) return 'Zonder lozing stroomt er geen water en blijft de luchtdruk gelijk.';
-      return (m.flow ? 'Water stroomt onderin de liggende buis. ' : 'Het model voert geen water af bij nul afschot. ')
+      return (m.flow ? 'De eerste vier seconden stroomt er water onderin de liggende buis. ' : 'Het model voert geen water af bij nul afschot. ')
         + (m.queued > 0.00001 ? 'De lozing overschrijdt de halfvol-capaciteit. ' : '')
-        + (p.vent === 'blocked' ? 'De dakbeluchting is afgesloten.' : 'Via het dak stroomt lucht de standleiding in.');
+        + (p.vent === 'blocked' ? 'De dakbeluchting is afgesloten.' : 'Via het dak stroomt lucht de standleiding in. Daarna herstelt de druk zich.');
     },
     steps: [
       ['Volg de lozing', 'Water valt door de standleiding en stroomt daarna onderin de afvoerbuis. Boven het water blijft ruimte voor lucht.', 0],

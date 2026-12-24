@@ -255,6 +255,8 @@ function electricBike(d,p,s,outside){
     d.at(336,165,0.65,()=>{d.box(-53,-12,106,24,'#cbb7e9',electric);if(!outside)for(let i=-43;i<43;i+=15)d.box(i,-8,11,16,'#e7dcf6',electric,2);});
     d.label(331,163,305,71,'Accu',electric);
   });
+  // De ketting loopt mee met de trapas; bij een middenmotor helpt de motor op diezelfde trapas.
+  d.part(3,()=>chainLoop(d,[[290,262,21,1],[134,262,11,1]],s.angle*21/SCHAKEL));
   d.part(1,()=>{
     d.box(322,209,46,22,metal,electric);
     if(a.target>0)d.flow([[339,162],[343,218],[p.motor?134:290,258]],s.flow,electric);
@@ -265,7 +267,6 @@ function electricBike(d,p,s,outside){
     if(outside)d.disk(x,262,30,metal,electric,4);
     else d.motor(x,262,31,p.motor?s.wheel:s.angle);
     d.label(x,278,x+30,320,p.motor?'Naafmotor':'Middenmotor');
-    if(a.target>0&&!p.motor)d.arrow(259,272,179,272,motion);
   });
   d.part(3,()=>{d.disk(313,257,8,paper,electric,3);d.label(313,257,385,279,p.sensor?'Rotatiesensor':'Koppelsensor');});
   d.ctx.restore();

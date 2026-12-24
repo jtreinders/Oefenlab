@@ -171,7 +171,7 @@ function hoistDrawing(c, r, motion, show) {
   const movingRight = n === 1 ? start : end - radius * 3;
   const hookX = (movingLeft + movingRight) / 2;
   route += `V347 q0 16 16 16 H610`;
-  const forces = forceScale([r.weight], 44, 'N');
+  const forces = forceScale([r.weight], 66, 'N');
   return `${ground(378)}
     ${rect(110, 50, 408, 18, 'steel')}${rect(110, 50, 408, 18, 'ground')}
     ${line(148, 50, 148, 68)}${line(478, 50, 478, 68)}
@@ -186,8 +186,10 @@ function hoistDrawing(c, r, motion, show) {
     ${text(34, 96, 'Bovenblok')}${text(34, bottom + 16, 'Onderblok')}
     ${text(end + 26, 331, 'Vrije kabel')}
     ${show ? arrow(end + 24, 363, end + 76, 363, 'motion-arrow') : ''}
-    ${show ? forces.arrow(hookX, bottom + 67, 1, r.weight) + forces.legend() : ''}
-    ${show ? text(639, 48, `${n} dragende delen`, 'dimension', 'end') : ''}
+    ${show ? forces.arrow(hookX, bottom + 45, 1, r.weight) + forces.legend() : ''}
+    ${show ? Array.from({ length: n }, (_, i) => forces.arrow(start + i * spacing, bottom - 8, -1, r.weight / n)).join('') : ''}
+    ${show ? `<g transform="translate(${Math.min(612, 670 - forces.length(r.pull))} 363) rotate(-90)">${forces.arrow(0, 0, 1, r.pull)}</g>${text(670, 410, 'Trekkracht', 'label', 'end')}` : ''}
+    ${show ? text(639, 48, `${n} ${n === 1 ? 'dragend deel' : 'dragende delen'}`, 'dimension', 'end') : ''}
   `;
 }
 

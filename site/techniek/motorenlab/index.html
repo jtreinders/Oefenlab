@@ -240,6 +240,10 @@ function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
   if(uitOpen&&uitPad){const r=K.rook(m,st,th,cyc),n=st==='klep'&&!(twee||K.klepOpen('uitlaat',th,kleppen))?3:9;
     for(let i=0;i<n;i++){const [px,py]=langs(uitPad,(tijd*0.7+i/n)%1),k=r==='onverbrand'?(i%3===2?KL.brandstof:KL.vers):r==='normaal'?KL.verbrand:KL[r];s+=bol(px,py+(i%3-1)*5,k,3);}
     if(!A.meer)s+=`<path d="M${uitPad.at(-1)[0]-46} ${uitPad.at(-1)[1]} h36 m-8 -6 l8 6 l-8 6" fill="none" stroke="#6b625b" stroke-width="2.5"/>`;}
+  // vers gas door de inlaat, alleen zolang de zuiger (of het carter) aanzuigt
+  const inPad=twee?(K.poortOpen('inlaat',th)?[[34,cBot-43],[CX-118,cBot-43],[CX-92,cBot-34]]:null):
+    K.klepOpen('inlaat',th,kleppen)&&K.slag(m,th)==='inlaat'?[...(A.meer?[[CX-125,SPRUIT.inY],[CX-125,hb-33]]:[[34,hb-33]]),[CX-97,hb-33],[CX-62,hb-28],[CX-42,hb-2]]:null;
+  if(inPad){const n=st==='luchtfilter'?4:9;for(let i=0;i<n;i++){const [px,py]=langs(inPad,(tijd*0.7+i/n)%1);s+=bol(px,py+(i%3-1)*4,m.brandstof==='benzine'&&i%4===3?KL.brandstof:KL.vers,3);}}
   // bougie of verstuiver
   if(m.brandstof==='diesel'){
     s+=`<g data-deel="verstuiver"><rect x="${CX-7}" y="${hb-(twee?50:78)}" width="14" height="${twee?44:72}" rx="3" fill="#5b6470" stroke="${ink}" stroke-width="1.5"/><path d="M${CX-4} ${hb-6} L${CX+4} ${hb-6} L${CX} ${hb+2} Z" fill="#5b6470" stroke="${ink}"/></g>`;

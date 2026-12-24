@@ -46,13 +46,19 @@ export function centrifugalView(p, r, phase, view) {
     ${cavitation && r.bulkBoiling?text('Toevoer al op dampdruk · vloeistofmodel stopt',320,349):cavitation&&r.severity?text('Damp bij het oog · implosie verder naar buiten',320,349):''}`;
 }
 
+// Lage druk is lichtblauw, hoge druk via geel naar oranje.
+const DRUKMAX=16; // hoogste tegendruk die je kunt instellen (bar)
+export const drukkleur=bar=>{const f=2*Math.min(1,Math.max(0,bar/DRUKMAX)),k=f<1?0:1,T=[[190,228,240],[250,232,196],[226,106,60]];return `rgb(${T[k].map((v,i)=>Math.round(v+(T[k+1][i]-v)*(f-k))).join(' ')})`;};
+// De vloeistof in de tandruimtes gaat even snel als de tanden: één omtrek per omwenteling.
+const mee=2*Math.PI*TANDWIEL.route/90;
 export function gearView(p, r, phase, view) {
   return `<path d="M170 169 Q178 147 205 138 Q207 52 280 41 Q354 52 356 139 Q385 147 393 169 V215 Q385 238 355 248 Q349 320 280 326 Q211 320 205 248 Q177 238 170 215Z" fill="url(#gietwerk)" stroke="#263b4e" stroke-width="4" filter="url(#diepte)"/>
     ${pipe('M48 193 H218 M342 193 H589',42)}
-    <path d="${KAMER}" fill="${view.overlay==='Druk'?'url(#water)':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
+    ${view.overlay==='Druk'?`<rect x="392" y="174" width="197" height="38" fill="${drukkleur(p.back??0)}"/><clipPath id="pompkamer"><path d="${KAMER}"/></clipPath><g clip-path="url(#pompkamer)"><rect x="160" y="50" width="120" height="290" fill="${drukkleur(0)}"/><rect data-pers x="280" y="50" width="120" height="290" fill="${drukkleur(p.back??0)}"/></g>`:''}
+    <path d="${KAMER}" fill="${view.overlay==='Druk'?'none':'#c3e6ee'}" stroke="#2c455d" stroke-width="3"/>
     ${gear(TANDWIEL.x,TANDWIEL.boven,TANDWIEL.tandtop,14,phase*360)}${gear(TANDWIEL.x,TANDWIEL.onder,TANDWIEL.tandtop,14,-phase*360+180/14)}
     ${[219,341].map(x=>bolt(x,87)+bolt(x,293)).join('')}
-    ${view.flow && r.q>0 ? flow(pad(TANDWIELROUTES[0]),phase,blue)+flow(pad(TANDWIELROUTES[1]),phase,cyan):''}
+    ${view.flow && r.q>0 ? flow(pad(TANDWIELROUTES[0]),phase*mee,blue)+flow(pad(TANDWIELROUTES[1]),phase*mee,cyan):''}
     ${label('Zuigzijde',58,143,78,176)}${label('Perszijde',573,142,551,176,'end')}
     ${label('Tandruimte',155,64,216,120)}${label('Ingrijping sluit de middenroute',610,308,280,191,'end')}`;
 }

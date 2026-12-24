@@ -1,4 +1,4 @@
-import { clamp, encoder, spectrum, tau, trigger, wave, wrap } from './model.js';
+import { analysis, clamp, encoder, spectrum, tau, trigger, wave, wrap } from './model.js';
 
 const ink = '#193044', steel = '#8da5b3', light = '#e3eef1', blue = '#16758e';
 const copper = '#a85428', orange = '#cc652e', teal = '#007466', pale = '#f6fafb';
@@ -344,6 +344,20 @@ function magDrawing(d, p, time) {
   text(p.flow > 0 ? 'naar je toe' : 'stil', 92, 288, 'center', 14);
 }
 
+// Halve hoogte van het water op plek x. In een nauw stuk stroomt hetzelfde debiet sneller.
+const halveHoogte = (id, x) => {
+  if (id === 'venturi') return x < 172 || x > 472 ? 38 : x < 260 ? 38 - 22 * (x - 172) / 88 : x <= 356 ? 16 : 16 + 22 * (x - 356) / 116;
+  return x > 296 && x < 352 ? 14 : 38;
+};
+/** Plek van een meegevoerd pijltje; f loopt van 0 tot 1 en gelijke stappen in f duren even lang. */
+export function buisPlek(id, f) {
+  const van = 90, tot = 543, stap = 3;
+  let som = 0; for (let x = van; x < tot; x += stap) som += halveHoogte(id, x);
+  let rest = wrap(f, 1) * som;
+  for (let x = van; x < tot; x += stap) { const h = halveHoogte(id, x); if (rest <= h) return x + stap * rest / h; rest -= h; }
+  return tot;
+}
+
 function flowDrawing(d, id, p, raw, time) {
   const { box, line, circle, path, flange, metal, callout, arrow } = d;
   if (id === 'rota') {
@@ -402,14 +416,19 @@ function flowDrawing(d, id, p, raw, time) {
     line([[154, 156], [154, 94], [x2, 94], [x2, id === 'venturi' ? 179 : 156]], blue, 4);
     box(203, 70, 53, 47, metal(203, 70, 47));
     d.text('Δp', 230, 99, 'center');
-    callout('Drukaftappen', 379, 64, x2, 128);
+    callout('Drukaftappen', 470, 64, x2, 128);
+    // Twee stijgbuisjes: waar het water sneller stroomt, is de druk lager en staat het water lager.
+    const val = 52 * clamp(p.flow / 6, 0, 1) ** 2, keel = id === 'venturi' ? 330 : 345;
+    for (const [bx, onder, peil] of [[110, 157, 70], [keel, id === 'venturi' ? 179 : 157, 70 + val]]) {
+      box(bx - 7, 56, 14, onder - 56, '#fff', ink, 0);
+      box(bx - 5, peil, 10, onder - peil + 3, '#4fb0c6', null, 0);
+    }
     if (id === 'venturi') callout('Keel', 319, 305, 320, 209);
   }
   flange(69, 122, 147); flange(571, 122, 147);
   if (p.flow > 0) {
     for (let i = 0; i < 9; i++) {
-      const x = 90 + wrap(time * (28 + 26 * p.flow) + i * 52, 453);
-      arrow(x, 195, 0);
+      arrow(buisPlek(id, time * (0.06 + 0.055 * p.flow) + i / 9), 195, 0);
     }
   }
 }
@@ -621,7 +640,7 @@ function calibrator(d, reading, k) {
 }
 
 function analyzer(d, id, k) {
-  const { box, line, path, circle, text, metal, callout, arrow } = d;
+  const { c, box, line, path, circle, text, metal, callout, arrow } = d;
   if (id === 'ph' || id === 'ec') {
     path('M198 178V313Q198 338 225 338H417Q443 338 443 313V178', ink, 4, '#e1eff3');
     path('M202 228V312Q202 333 225 333H417Q439 333 439 312V228Z', blue, 2, '#a5dce7');
@@ -664,8 +683,14 @@ function analyzer(d, id, k) {
   box(286, 172, 68, 58, `rgba(155,62,92,${0.15 + k.concentration / 19})`, null, 1);
   box(471, 165, 35, 57, steel);
   const color = `hsl(${270 - (k.wavelength - 400) * 0.9} 70% 40%)`;
-  line([[156, 193], [471, 193]], color, 3, [8, 3]);
-  arrow(437, 193, 0, color);
+  // De bundel wordt in de cuvet zwakker; wat overblijft valt op de detector.
+  const door = clamp(analysis('spectro', k).raw[0] / 100, 0, 1), half = 7;
+  c.fillStyle = color;
+  c.fillRect(156, 193 - half, 130, 2 * half);
+  c.beginPath(); c.moveTo(286, 193 - half); c.lineTo(354, 193 - half * door); c.lineTo(354, 193 + half * door); c.lineTo(286, 193 + half); c.fill();
+  if (door > 0.005) c.fillRect(354, 193 - Math.max(0.4, half * door), 117, Math.max(0.8, 2 * half * door));
+  arrow(262, 193, 0, '#fff'); if (door > 0.25) arrow(437, 193, 0, '#fff');
+  text('100%', 246, 172, 'center', 15); text(Math.round(100 * door) + '%', 414, 172, 'center', 15);
   for (const [t, x] of [['Lichtbron', 130], ['Filter', 212], ['Cuvet', 320], ['Detector', 490]]) callout(t, x, 304, x, 221);
 }
 

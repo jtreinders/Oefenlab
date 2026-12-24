@@ -9,7 +9,14 @@ const recepten={
   Oppervlakteharden:{top:875,koeling:'Snelle afkoeling',tau:.72,bron:'Inductiespoel',eind:'Martensiet aan oppervlak',eerst:'Ferriet en perliet',hardheid:'Harde huid, zachtere kern',taaiheid:'Kern blijft taaier',brosheid:'Huid brosser dan kern'}
 };
 const duur=18, houdtijd=6;
-const kleurschaal= temp=>`hsl(${210-196*begrens((temp-20)/860)} 59% ${73-23*begrens((temp-20)/860)}%)`;
+// Gloeikleuren van staal: tot ongeveer 500 °C grijs, daarna donkerrood, rood en oranje.
+const GLOEI=[[20,[150,168,182]],[480,[128,132,140]],[600,[110,32,28]],[750,[176,38,28]],[870,[226,84,34]],[1000,[246,146,48]]];
+export const kleurschaal=temp=>{
+  const i=Math.max(1,GLOEI.findIndex(([g])=>temp<=g)), [a,van]=GLOEI[i-1], [b,naar]=GLOEI[i], f=begrens((temp-a)/(b-a));
+  return `rgb(${van.map((v,k)=>Math.round(v+(naar[k]-v)*f)).join(' ')})`;
+};
+const gloeischaal=(x,y,w)=>`<linearGradient id="gloei">${[20,200,480,600,750,870,1000].map(g=>`<stop offset="${(g-20)/980}" stop-color="${kleurschaal(g)}"/>`).join('')}</linearGradient>`+
+  r(x,y,w,12,'url(#gloei)',3)+text('20 °C',x,y+30,'start')+text('1000 °C',x+w,y+30,'end');
 
 export function warmteModel(p,t) {
   const proces=p.proces;
@@ -40,7 +47,7 @@ function staven(s) {
     repeat(6,i=>lijn(`M${112+i*24} 130q-15 52 0 101`,'#ce9962',5));
   const koel=s.snel?r(344,202,204,82,'url(#water)',4)+r(349,201,194,10,'#b5dfeb',1):
     r(344,221,204,44,'url(#staal)',2)+repeat(6,i=>lijn(`M${362+i*28} 221v44`,'#566c82',1.8));
-  return werkvloer()+bed(54,288,500)+(spoel?inductie:oven)+(zelfdeOven?'':koel)+
+  return werkvloer()+bed(54,288,500)+gloeischaal(394,52,170)+(spoel?inductie:oven)+(zelfdeOven?'':koel)+
     r(positie-48,y-15,96,31,kleurschaal(s.temperatuur),5)+
     (spoel?r(positie-43,y-8,86,17,kleurschaal(s.kern),3):'')+
     (s.snel&&s.x>=6.8&&s.temperatuur>100?repeat(4,i=>lijn(`M${positie-19+i*12} 201q-6 -9 0 -15`,'#edf6ff',1.6)):'')+
