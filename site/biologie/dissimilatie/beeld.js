@@ -3,6 +3,7 @@ import * as M from './model.js';
 import { fmt } from '../labkern.js';
 import { PROCES, proces } from '../processen.js';
 import { DISSIM, KATP, KNADH, KFADH, KC, KO, rij, co2, o2, pil, atp, nad, ketenbeeld } from './processen.js';
+import { PROEFSTOF, volume } from './proefstof.js';
 import { klem, F, INK, vlak, ovaal, doorzicht } from '../tekenhulp.js';
 Object.assign(PROCES, DISSIM);
 const mid = (g, tx, x, y, s = 14, kl) => g.tekst(tx, x, y, { uitlijn: 'center', grootte: s, kleur: kl });
@@ -41,8 +42,6 @@ function bronnen(g, S) {
     g.lijn([[X(t), 32], [X(t), 246]], INK, 2, [5, 4]); const q = M.bronnen(t); balk(g, 296, 106); BR.forEach(([k, kl, n], i) => { g.bol(X(t), Y(q[k]), 6, kl, INK, 1.4); g.vak(14, 306 + i * 31, 18, 18, 4, kl, INK, 1.2); g.tekst(n, 42, 320 + i * 31, { grootte: 15, vet: false }); g.tekst(`${Math.round(q[k] * 100)}%`, 446, 320 + i * 31, { grootte: 17, uitlijn: 'right' }); }); void K; });
 }
 /* ---------- respirometer ---------- */
-export const PROEFSTOF = { graan: { n: 'kiemend graan (zetmeel)', rq: 1, o: 20 }, zonnebloem: { n: 'kiemende zonnebloempitten (vet)', rq: .7, o: 20 }, gist: { n: 'gist zonder zuurstof', rq: null, o: 0, c: 12 } };
-export const volume = (stof, naoh) => { const p = PROEFSTOF[stof]; return p.o ? M.gas(p.rq, p.o, naoh) : naoh ? 0 : p.c; };
 function respiro(g, S) {
   const p = PROEFSTOF[S.stof || 'graan'], dv = volume(S.stof || 'graan', S.naoh), u = S.vraag ? 0 : S.stil ? 1 : F(g.t % 9, .6, 6), niv = 236 - (-dv) * 5 * u, K = g.K; g.kader(460, 404, () => { g.vak(60, 210, 220, 120, 6, '#d8ecf8', '#7f9bb5', 3); g.vak(130, 30, 76, 268, 16, '#fff', '#5f7894', 3); g.vak(133, niv, 70, 297 - niv, 0, '#d8ecf8', null); g.lijn([[133, niv], [203, niv]], '#2f7fb5', 3); g.lijn([[118, 236], [218, 236]], INK, 1.6, [5, 4]); g.tekst('begin', 112, 241, { uitlijn: 'right', grootte: 13 }); for (let i = 0; i < 9; i++) ovaal(g, 148 + (i % 3) * 20, 92 + Math.floor(i / 3) * 15, 9, 7, S.stof === 'gist' ? '#f0c98a' : S.stof === 'zonnebloem' ? '#4a4038' : '#d9b36a', INK, 1.2); g.vak(134, 132, 68, 10, 3, '#eef2f7', '#9fb0c4', 1.2); if (S.naoh) for (let i = 0; i < 6; i++) g.bol(142 + i * 10.5, 54, 5, '#fff', '#5f7894', 1.4);
     g.tekst(S.naoh ? 'NaOH bindt CO₂' : 'geen NaOH', 224, 60, { grootte: 15 }); g.tekst(p.n, 224, 104, { grootte: 15, max: 226 }); if (!S.vraag) { const O = p.o, c = p.o ? p.rq * p.o : p.c; g.tekst(`O₂ verbruikt: ${fmt(O * u)} mL`, 296, 226, { grootte: 14, vet: false }); g.tekst(`CO₂ gemaakt: ${fmt(c * u)} mL`, 296, 250, { grootte: 14, vet: false }); } balk(g, 342, 60); if (S.vraag) return g.tekst('Wat doet het waterpeil in de buis?', 14, 378, { grootte: 16 }); g.tekst(dv < 0 ? `Er is ${fmt(-dv)} mL minder gas: het water stijgt.` : dv > 0 ? `Er is ${fmt(dv)} mL meer gas: het water daalt.` : 'Het volume verandert niet: het water blijft staan.', 14, 378, { grootte: 16, max: 436 }); void K; });

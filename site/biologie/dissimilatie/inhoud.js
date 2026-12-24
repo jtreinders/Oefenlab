@@ -3,7 +3,8 @@ import { schuif, knoppen, koppelKnoppen } from '../labschil.js';
 import { fmt } from '../labkern.js';
 import * as M from './model.js';
 import { PROCES, stappen } from '../processen.js';
-import { PROEFSTOF, volume } from './beeld.js';
+import { PROEFSTOF, volume } from './proefstof.js';
+import './beeld.js';
 
 const $ = s => document.querySelector(s), kn = (naam, k) => (V, r) => koppelKnoppen(naam, v => { V[k] = v; r(); });
 const sch = (id, k, toon) => (V, r) => { const s = $('#' + id), t = () => { $(`#${id}O`).textContent = toon(V[k]); }; t(); s.oninput = () => { V[k] = +s.value; t(); r(true); }; };
