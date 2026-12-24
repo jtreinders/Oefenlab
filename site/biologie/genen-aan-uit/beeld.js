@@ -3,6 +3,7 @@ import * as M from './model.js';
 import { PROCES, proces } from '../processen.js';
 import { tegel, OUD } from '../dna-kopieren/processen.js';
 import { GENREG, RNA, GENK, VACHT, SK, HIS, operonDna, repressor, lactose, trypto, pol, nucleosoom, genrij, DY } from './processen.js';
+import { allel, OUDER } from './inprenting.js';
 import { klem, F, INK, TAU, vlak, ovaal, zweef, doorzicht, meng } from '../tekenhulp.js';
 Object.assign(PROCES, GENREG);
 const mid = (g, tx, x, y, s = 14, kl) => g.tekst(tx, x, y, { uitlijn: 'center', grootte: s, kleur: kl });
@@ -60,4 +61,18 @@ function chip(g, S) {
 function celgen(g, S) {
   const K = Object.entries(M.CELLEN); g.kader(460, 330, () => { vlak(g, '#fdf8ee', 0, 0, 460, 330); M.GENEN.forEach((n, i) => { g.vak(6 + i * 91, 6, 86, 40, 6, ['#d9534a', '#5fa8d8', '#f0a030', '#6db96a', '#8a6fc4'][i], INK, 1.3); g.tekst(['hemo-', 'insu-', 'kera-', 'Na⁺-', 'ribo-'][i], 49 + i * 91, 23, { uitlijn: 'center', grootte: 12, kleur: INK }); g.tekst(['globine', 'line', 'tine', 'kanaal', 'soomeiwit'][i], 49 + i * 91, 39, { uitlijn: 'center', grootte: 12, kleur: INK }); }); K.forEach(([id, [n, a]], r) => { const y = 74 + r * 64; g.tekst(S.vraag && S.wie === id ? 'cel ?' : n, 8, y, { grootte: 14 }); genrij(g, 6, y + 32, a.map(Boolean), 85); }); void HIS; });
 }
-export const SCENES = { schakel, regel, chroma, kat, doelwit, chip, celgen, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };
+
+/* ---------- ingeprent gen over drie generaties (tikbaar) ---------- */
+export const raakStam = (x, y) => y < 74 ? (x > 120 && x < 190 ? 'opa' : x > 270 && x < 340 ? 'oma' : null) : x < 92 && y > 104 && y < 192 ? 'ouder' : null;
+function stam(g, S) {
+  const { uit = 'moeder', van = 'oma', ouder = 'man' } = S, q = M.inprent({ uit, van, ouder }), man = ouder === 'man', bron = van === 'opa' ? 0 : 1, doel = man ? 0 : 1, T = S.stil ? 9 : g.t % 10, f = S.vraag ? 1 : F(T, 2.2, 4.8), KY = [122, 176], NY = [236, 290];
+  const mens = (x, y, m, s = 21) => m ? g.vak(x - s, y - s, 2 * s, 2 * s, 3, '#fff', INK, 2.4) : g.bol(x, y, s, '#fff', INK, 2.4), kruis = (x, y) => mid(g, '✕', x, y + 10, 28, '#b3261e');
+  g.kader(460, 404, () => { knip(g, 322, () => {
+    vlak(g, '#fdf8ee'); g.lijn([[176, 40], [284, 40]], INK, 2); g.lijn([[230, 40], [230, 84], [50, 84], [50, 120]], INK, 2); g.lijn([[50, 196], [50, 238]], INK, 2); mens(155, 40, true); mens(305, 40, false); kruis(van === 'opa' ? 155 : 305, 40); mid(g, 'opa', 108, 45); mid(g, 'oma', 352, 45); mens(50, 146, man, 24); mid(g, man ? 'vader' : 'moeder', 50, 188, 14); const c = g.ctx; c.beginPath(); [[50, 236], [76, 262], [50, 288], [24, 262]].forEach(p => c.lineTo(...p)); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.4; c.stroke(); mid(g, 'kind', 50, 306, 14);
+    const rij = (R, y, namen) => R.forEach((a, i) => { g.tekst(namen[i], 100, y[i] - 14, { grootte: 13, vet: false }); if (a.weg) return g.vak(214, y[i] - 12, 226, 24, 6, null, '#a9b4c6', 2, [5, 4]); allel(g, 214, y[i], { kl: i ? OUDER.m : OUDER.v, kapot: a.kapot, merk: a.uit && !a.vraag ? 1 : 0, aan: a.uit || a.vraag ? 0 : 1, t: g.t, w: 230 }); });
+    rij(q.ouder, KY, ['van opa', 'van oma']); rij(q.kind.map((a, i) => ({ ...a, weg: i === doel && f < 1, vraag: S.vraag })), NY, ['van vader', 'van moeder']);
+    if (f > 0 && f < 1) { const m = q.ouder[bron].uit ? 1 - F(f, .1, .4) : 0, n = q.kind[doel].uit ? F(f, .6, .9) : 0, my = meng(KY[bron], NY[doel], f); g.vak(204, my - 48, 248, 64, 8, 'rgba(255,255,255,.93)', '#b3261e', 1.6); allel(g, 214, meng(KY[bron], NY[doel], f), { kl: f < .5 ? (bron ? OUDER.m : OUDER.v) : (doel ? OUDER.m : OUDER.v), kapot: true, merk: Math.max(m, n), w: 230 }); mid(g, f < .5 ? 'merk gewist' : n > 0 ? 'nieuw merk' : 'geen nieuw merk', 148, meng(KY[bron], NY[doel], f) + 18, 13, '#b3261e'); } });
+    if (S.vraag) return uitslag(g, `Het allel van de ${uit} staat altijd uit`, 'Rood met een kruis is het kapotte allel. Werkt dit gen bij het kind?', INK); if (f < 1) return uitslag(g, q.ouderOk ? `Bij de ${man ? 'vader' : 'moeder'} werkt het gen` : `Bij de ${man ? 'vader' : 'moeder'} werkt het gen niet`, q.ouderOk ? 'Het kapotte allel staat uit. Het hele allel levert mRNA.' : 'Het hele allel staat uit. Het kapotte allel levert mRNA.', q.ouderOk ? GOED : g.K.rood);
+    uitslag(g, q.kindOk ? 'Bij het kind werkt het gen' : 'Bij het kind werkt het gen niet', q.kindOk ? 'Het kapotte allel staat uit. Het hele allel levert mRNA.' : 'Het hele allel staat uit. Het kapotte allel levert mRNA.', q.kindOk ? GOED : g.K.rood); });
+}
+export const SCENES = { stam, schakel, regel, chroma, kat, doelwit, chip, celgen, proces: (g, S) => proces(g, { ...S, stap: S.vraag ? 1 : S.stap || 0, mini: S.vraag }) };

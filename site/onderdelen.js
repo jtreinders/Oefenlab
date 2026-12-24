@@ -3149,7 +3149,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "dna",
     titel: "Genen aan en uit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zet een operon aan, rol DNA los en blokkeer mRNA. Waarom is een huidcel geen zenuwcel?", zoektekst: "genexpressie, genregulatie, operon, lac-operon, trp-operon, lactose, tryptofaan, operator, promotor, repressor, regulatorgen, structuurgen, transcriptiefactor, enhancer, silencer, activator, TATA-box, epigenetica, epigenoom, acetylering, methylering, histon, chromatine, heterochromatine, euchromatine, lichaampje van Barr, X-inactivatie, lapjeskat, differentiatie, stamcel, RNA-interferentie, miRNA, siRNA, dicer, RISC, cDNA, reverse transcriptase, microarray, knock-out.",
+    tekst: "Zet een operon aan, rol DNA los en blokkeer mRNA. Waarom is een huidcel geen zenuwcel?", zoektekst: "genexpressie, genregulatie, operon, lac-operon, trp-operon, lactose, tryptofaan, operator, promotor, repressor, regulatorgen, structuurgen, transcriptiefactor, enhancer, silencer, activator, TATA-box, epigenetica, epigenoom, acetylering, methylering, histon, chromatine, heterochromatine, euchromatine, lichaampje van Barr, X-inactivatie, lapjeskat, demethylering, reset, bevruchting, genomische inprenting, imprinting, allel, differentiatie, stamcel, RNA-interferentie, miRNA, siRNA, dicer, RISC, cDNA, reverse transcriptase, microarray, knock-out.",
     plaatje: "img/genen-aan-uit.jpg",
     bestand: "biologie/genen-aan-uit/index.html"
   },
