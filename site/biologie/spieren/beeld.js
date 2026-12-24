@@ -3,7 +3,7 @@ import * as M from './model.js';
 import { PROCES, proces } from '../processen.js';
 import { SPIEREN, ACT, MYO, actine, kop, cyclus, sarcomeer, spier, armbeeld, weefsel, atp } from './processen.js';
 import { deeltje } from '../../gedeeld/celmembraan.js';
-import { klem, F, INK, TAU, meng, ovaal, vlak, zweef, doorzicht } from '../tekenhulp.js';
+import { klem, F, ran, INK, TAU, meng, ovaal, vlak, zweef, doorzicht } from '../tekenhulp.js';
 import { fmt } from '../labkern.js';
 Object.assign(PROCES, SPIEREN);
 const mid = (g, tx, x, y, s = 14, kl) => g.tekst(tx, x, y, { uitlijn: 'center', grootte: s, kleur: kl });
@@ -39,10 +39,10 @@ function prikkel(g, S) {
 /* ---------- motorische eenheden inschakelen (tikbaar) ---------- */
 const KL = ['#2f8f4e', '#e07b1a', '#7a4fc0', '#c2352b'], NY = i => 38 + i * 68;
 export const raakEenheid = (x, y) => { const i = Math.round((y - 38) / 68); return x < 150 && i >= 0 && i < 4 && Math.abs(y - NY(i)) < 32 ? String(i + 1) : null; };
-const HOORT = Array.from({ length: 60 }, (_, i) => i).map(i => (i * 23) % 60).map(v => v < 4 ? 0 : v < 12 ? 1 : v < 28 ? 2 : 3);
+const WAARDE = Array.from({ length: 60 }, (_, i) => ran(i)), HOORT = WAARDE.map(v => WAARDE.filter(w => w < v).length).map(v => v < 4 ? 0 : v < 12 ? 1 : v < 28 ? 2 : 3);
 function eenheden(g, S) {
-  const n = S.n ?? 1, K = g.K, t = S.stil ? 0 : g.t; g.kader(460, 404, () => { vlak(g, '#f7f9fc', 0, 0, 460, 300); M.EENHEID.forEach((v, i) => { const y = NY(i), aan = i < n, r = 13 + i * 3; g.lijn([[62, y], [236, 150]], aan ? KL[i] : '#b8c1ce', 3 + i); [[-1, -1], [-1.1, .8], [.3, -1.5], [.3, 1.5]].forEach(([a, b]) => g.lijn([[62, y], [62 + a * r * 1.3, y + b * r]], aan ? KL[i] : '#b8c1ce', 4)); g.bol(62, y, r, aan ? KL[i] : '#d5dbe4', INK, 1.8); mid(g, S.vraag && S.verberg ? '?' : String(v), 62, y + 5, 14, aan ? '#fff' : INK); if (aan && !S.vraag) { const f = (t * .9 + i * .25) % 1; g.bol(meng(62, 236, f), meng(y, 150, f), 7, '#ffc21a', INK, 1.2); } });
-    ovaal(g, 344, 150, 110, 136, '#f6e4cf', INK, 2.4); for (let k = 0; k < 60; k++) { const r = 12.6 * Math.sqrt(k + .5), a = k * 2.4, e = HOORT[k], aan = e < n; g.bol(344 + Math.cos(a) * r, 150 + Math.sin(a) * r * 1.24, 9.6 + (aan && !S.stil ? Math.sin(t * 5) * .6 : 0), aan ? KL[e] : '#ecd9d4', INK, 1.1); } const k = M.vezels(n); g.vak(14, 306, 300, 24, 6, '#fff', INK, 1.6); if (!S.vraag) { g.vak(14, 306, 300 * k / 60, 24, 6, '#e0574b', null); g.tekst(`kracht: ${k} van de 60 vezels`, 322, 323, { grootte: 13, max: 136 }); } balk(g, 344, 58); g.tekst(S.vraag ? 'Het getal is het aantal spiervezels per eenheid.' : 'Tik op een zenuwcel. Kleinere eenheden doen altijd eerst mee.', 14, 379, { grootte: 14, vet: false, max: 436 }); void K; });
+  const n = S.n ?? 1, K = g.K, t = S.stil ? 0 : g.t; g.kader(460, 404, () => { vlak(g, '#f7f9fc', 0, 0, 460, 300); M.EENHEID.forEach((v, i) => { const y = NY(i), aan = i < n, r = 13 + i * 3; g.lijn([[62, y], [236, 150]], aan ? KL[i] : '#b8c1ce', 3 + i); [[-1, -1], [-1.1, .8], [.3, -1.5], [.3, 1.5]].forEach(([a, b]) => g.lijn([[62, y], [62 + a * r * 1.3, y + b * r]], aan ? KL[i] : '#b8c1ce', 4)); g.bol(62, y, r, aan ? KL[i] : '#d5dbe4', INK, 1.8); mid(g, S.vraag && S.verberg ? '?' : String(v), 62, y + 5, 14, aan ? '#fff' : INK); if (aan && !S.vraag) { const f = (t * .9 + i * .25) % 1; g.bol(meng(66 + r, 236, f), meng(y, 150, f), 7, '#ffc21a', INK, 1.2); } });
+    ovaal(g, 344, 150, 110, 136, '#f6e4cf', INK, 2.4); for (let k = 0; k < 60; k++) { const r = 12.6 * Math.sqrt(k + .5), a = k * 2.4, e = HOORT[k], aan = e < n; g.bol(344 + Math.cos(a) * r, 150 + Math.sin(a) * r * 1.24, 9.6 + (aan && !S.stil ? Math.sin(t * 5) * .6 : 0), aan ? KL[e] : '#ecd9d4', INK, 1.1); } const k = M.vezels(n); g.vak(14, 306, 300, 24, 6, '#fff', INK, 1.6); if (!S.vraag) { g.vak(14, 306, 300 * k / 60, 24, 6, '#e0574b', null); g.tekst(`${k} van 60 vezels`, 324, 323, { grootte: 14 }); } balk(g, 344, 58); g.tekst(S.vraag ? 'Het getal is het aantal spiervezels per eenheid.' : 'Tik op een zenuwcel. Kleinere eenheden doen altijd eerst mee.', 14, 379, { grootte: 14, vet: false, max: 436 }); void K; });
 }
 
 /* ---------- arm buigen en strekken ---------- */
