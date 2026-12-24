@@ -26,6 +26,7 @@ export const SCHORS = [['been en voet', 14, 'been'], ['romp', 6, 'romp'], ['arm'
 /** Gebieden in de hersenen: x, y in de tekening van de zijkant (860 × 570, voorkant links). */
 export const GEBIED = {
   motor: { n: 'primaire motorische schors', doet: 'Stuurt impulsen naar je skeletspieren.', stuk: 'Bewust bewegen lukt niet meer, aan de andere kant van het lichaam.' },
+  premotor: { n: 'premotorcortex', doet: 'Maakt het plan voor een beweging en stuurt dat naar de primaire motorische schors.', stuk: 'De spieren werken wel, maar een reeks bewegingen in de juiste volgorde lukt slecht.' },
   sens: { n: 'primaire sensorische schors', doet: 'Ontvangt impulsen van tastzintuigen. Je wordt je bewust van een aanraking.', stuk: 'Je voelt niets meer, aan de andere kant van het lichaam.' },
   visueel: { n: 'primaire visuele schors', doet: 'Ontvangt impulsen uit de ogen.', stuk: 'Je ziet een deel niet meer, terwijl je ogen gezond zijn.' },
   gehoor: { n: 'primair gehoorcentrum', doet: 'Ontvangt impulsen uit de oren. Je hoort geluid.', stuk: 'Bij schade aan beide kanten hoor je geluid niet meer bewust.' },
