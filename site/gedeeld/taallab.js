@@ -5,6 +5,7 @@
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
 import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
 import { maakItem, zinTekst, hoofd, zinSleutel, spreekTekst } from './taallab-zin.js';
+import './uitleghulp.js'; // hulpknoppen in Uitleg, alleen voor labs met `hulp` in hun databestand (proef #2233)
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
@@ -318,16 +319,17 @@ function renderUitleg() {
     return;
   }
   const u = LAB.uitleg, vb = u.voorbeelden, k = Math.min(S.uitleg, vb.length - 1), v = vb[k];
+  const hulp = (id, o) => LAB.hulp && id ? UitlegHulp.html(id, LAB.hulp, o) : '';
   const item = maakItem({ id: 'vb' }, v.zin, k);
   tekenZin(item, { vorm: 'klik' }, { keuze: [], goed: true });
   $('#caption').innerHTML = `<div class="f">Voorbeeld ${k + 1}</div><div class="hand">${v.tekst}</div>`;
   $('#left').innerHTML = `<section class="card"><h2>Uitleg</h2><h3>${esc(LAB.titel)}</h3><p>${u.wat}</p>
-      ${u.tabel ? `<div class="tabelrol" tabindex="0" role="region" aria-label="Tabel met vormen"><table class="taaltabel" lang="${taal}"><tbody>${u.tabel.map(rij => `<tr>${rij.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}</section>
+      ${u.tabel ? `<div class="tabelrol" tabindex="0" role="region" aria-label="Tabel met vormen"><table class="taaltabel" lang="${taal}"><tbody>${u.tabel.map(rij => `<tr>${rij.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${hulp('wat', { groep: 'wat' })}</section>
     <section class="card walk"><h2>Voorbeelden</h2><div class="wprog">Voorbeeld ${k + 1} van ${vb.length}<span class="wdots">${vb.map((_, i) => `<button type="button" aria-label="Voorbeeld ${i + 1}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-      <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>
+      <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>${hulp(v.id, { groep: 'voorbeeld', titel: `Voorbeeld ${k + 1}` })}
       ${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister') ? `<div class="actions">${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister')}</div>` : ''}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === vb.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
-    <section class="card naslag"><h2>Zo doe je het</h2><ol>${u.stappen.map(x => `<li>${x}</li>`).join('')}</ol><h3>Let op</h3><ul>${u.letop.map(x => `<li>${x}</li>`).join('')}</ul>
+    <section class="card naslag"><h2>Zo doe je het</h2><ol>${u.stappen.map(x => `<li>${x}</li>`).join('')}</ol><h3>Let op</h3><ul>${u.letop.map(x => `<li>${x}</li>`).join('')}</ul>${hulp('zo-doe-je-het', { groep: 'naslag', laatste: true })}
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${u.boom ? renderBoom(u.boom) : ''}${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat de knop <b>Toon de vertaling</b>. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
   const ga = i => { S.uitleg = Math.max(0, Math.min(vb.length - 1, i)); render(); };
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); }; $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
@@ -335,6 +337,7 @@ function renderUitleg() {
   $('#w-luister') && ($('#w-luister').onclick = e => speelZin(e.currentTarget.dataset.url, e.currentTarget));
   $('#u-oefen').onclick = () => kiesTab('oefen');
   if (u.boom) bindBoom(u.boom);
+  if (LAB.hulp) UitlegHulp.koppel();
 }
 function render() {
   document.querySelectorAll('nav.tabs button').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)); b.tabIndex = b.dataset.tab === S.tab ? 0 : -1; });
@@ -387,6 +390,7 @@ if (ALLES.length) {
   const o = ALLES.find(x => x.id === start) || ALLES[0];
   await laadLab(o.id, o.extra);
   if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+  if (LAB.hulp && UitlegHulp.hervat()) S.tab = 'uitleg'; // terug van een hulplink naar een ander lab
   $('#onderdeel').value = o.id;
   $('#onderdeel').onchange = e => kiesOnderdeel(e.target.value);
   const stap = n => { const i = ALLES.findIndex(x => x.id === labId) + n; if (ALLES[i]) kiesOnderdeel(ALLES[i].id, n < 0 ? (i === 0 ? '#onderdeel' : '#onderdeel-vorig') : (i === ALLES.length - 1 ? '#onderdeel' : '#onderdeel-volgend')); };
@@ -395,6 +399,7 @@ if (ALLES.length) {
 } else {
   await laadLab(document.body.dataset.lab, document.body.dataset.extra);
   if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+  if (LAB.hulp && UitlegHulp.hervat()) S.tab = 'uitleg'; // terug van een hulplink naar een ander lab
 }
 docentAantal();
 render();

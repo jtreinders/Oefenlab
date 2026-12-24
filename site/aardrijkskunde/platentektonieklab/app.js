@@ -4,6 +4,8 @@ import { platesAt, quakeAt } from './model.js';
 import { BREED, HOOG, binnentekst, tekenBinnenin } from './binnenin.js';
 import { maakDetailkaart } from '../../techniek/machines/detailkaart.js';
 import { maakOefenen } from '../oefenmotor.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -175,6 +177,7 @@ function renderLesson() {
         `<button type="button" data-step="${i}" aria-label="Stap ${i + 1}: ${title}" ${i === index ? 'aria-current="step"' : ''}>${i + 1}</button>`
       )).join('')}</div>
       <div class="wstep"><h3>${title}</h3><p>${description}</p>${photoHtml}</div>
+      ${UitlegHulp.html(stapId(active, index), HULP, { titel: title, laatste: active === modules[modules.length - 1] && index === steps.length - 1 })}
       <div class="actions">
         <button type="button" class="btn sec" id="vorige" ${index === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="volgende" ${index === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -206,6 +209,16 @@ function renderLesson() {
     $('#auto').focus();
     scheduleLesson();
   };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js). De vaste stap-ID is de id van het onderwerp plus het stapnummer, bijvoorbeeld andes-3. */
+const stapId = (module, index) => `${module.id}-${index + 1}`;
+function gaNaarStap(id) {
+  const module = modules.find(m => id.startsWith(m.id + '-'));
+  if (!module) return;
+  stopAuto();
+  seen.set(module, Math.max(0, Math.min(module.steps.length - 1, Number(id.slice(module.id.length + 1)) - 1)));
+  navigate('uitleg', module);
 }
 
 let lessonTimer;
@@ -377,5 +390,6 @@ function questionPicture(vraag, kies, q) {
 const oefenen = maakOefenen({ panel, levels, sleutel: 'platentektoniek-oefenen-v2', toonBeeld: questionPicture });
 
 route();
+{ const h = UitlegHulp.hervat(); if (h) gaNaarStap(h); }
 binnenkaart = maakDetailkaart($('#binnenin'), { titel: binnentitels.subductie, breed: BREED, hoog: HOOG, teken: tekenBinnenin, tekst: binnentekst, haal: binnenin });
 werkBinnenBij();
