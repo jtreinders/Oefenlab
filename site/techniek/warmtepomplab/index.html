@@ -124,6 +124,7 @@
     <p><b>Foto’s in het lab en op de tegel.</b> Buitenunit: <a href="https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg">Wärmepumpe Außeneinheit</a>, Mueller felix. Binnenkant: <a href="https://commons.wikimedia.org/wiki/File:Ecodan_outdoor_unit_Internal_view.jpg">Ecodan outdoor unit Internal view</a>, PeterEastern. Beide <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Foto’s verkleind, in het lab met aanwijspunten en op de tegel uitgesneden en samengevoegd (bewerking ook CC BY-SA 4.0).</p>
     <p><b>Vierwegklep.</b> Zelfgetekende functionele doorsnede naar de vaste pers- en zuigaansluitingen en de drukverschilbediende schuif uit <a href="https://www.danfoss.com/en/service-and-support/case-stories/dcs/components-for-heat-pumps-part-5-four-way-reversing-valves/" target="_blank" rel="noopener">Danfoss, Components for heat pumps – four-way reversing valves</a> en <a href="https://assets.danfoss.com/documents/latest/85729/AI204886421755en-000801.pdf" target="_blank" rel="noopener">VHV/STF, Principles of operation</a>. De omkeerbare klep, de twee eindstanden en een expansieorgaan voor beide richtingen worden kwalitatief getoond; de bestaande getallen en oefeningen voor de airco gaan over koelen.</p>
     <p><b>Onderdelendoorsneden.</b> Zelfgetekende kwalitatieve doorsneden. De condensor naar verwarmingswater is als gesloten buis-in-mantel getekend; luchtwisselaars met lamellen. In de praktijk komen ook platenwarmtewisselaars voor. De drukken en temperaturen zijn de waarden uit het kringloopmodel (propaan, verzadigd, bar absoluut). De verhouding damp en vloeistof en de snelheid zijn schematisch. Bronnen: <a href="https://www.danfoss.com/en-gb/service-and-support/case-stories/dcs/filter-driers-and-sight-glasses/" target="_blank" rel="noopener">Danfoss, Filter driers</a>; <a href="https://media.copeland.com/d77c4664-49aa-4b08-b0fb-b16d00375c17/AE102-Refrigeration%20System%20Components.pdf#page=23" target="_blank" rel="noopener">Copeland, Refrigeration Manual, expansion valves</a>.</p>
+    <p><b>Deeltjesmodel bij het expansieventiel.</b> De twee kaders laten hetzelfde koudemiddel zien vóór en na de opening. Aantallen, afstanden en snelheden zijn schematisch. Na de opening zijn vloeistof en damp even koud; de losse dampdeeltjes zitten alleen verder uit elkaar. De energie voor het verdampen komt uit het koudemiddel zelf.</p>
     <p><b>Zuigercompressor.</b> Zelfgetekende doorsnede met vier kwalitatieve eind-/tussenstanden (restgasexpansie, aanzuigen, compressie, uitpersen). De drukgestuurde kleppen zijn schematisch getekend; de krukas en drijfstang zijn geometrisch gekoppeld. De druk en temperatuur tijdens de cyclus worden niet berekend. Bron: <a href="https://media.copeland.com/d77c4664-49aa-4b08-b0fb-b16d00375c17/AE102-Refrigeration%20System%20Components.pdf#page=5" target="_blank" rel="noopener">Copeland, Refrigeration Manual, Section 4: Compressors</a>.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
   </details>
@@ -145,7 +146,7 @@ import * as K from './kern.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 import {valveImage,circuitImage,modeExplanation} from './vierwegklep.js';
 import {COMPRESSOR_FASEN,compressorState,compressorImage} from './compressor.js';
-import {COMPONENTEN,componentImage,componentLabel} from './componenten.js';
+import {COMPONENTEN,componentImage,componentLabel,deeltjesKader} from './componenten.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -246,9 +247,14 @@ function kringloopSvg(t=T(),k=tK(),w=tW(),dynamisch=true){
   o+=`</g><g data-deel="motor"><circle cx="442" cy="190" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(442,195,'M',{a:'middle',s:12,b:true})}</g><line x1="428" y1="190" x2="430" y2="190" stroke="${ink}" stroke-width="3"/>`+
     `<path d="M448 150 l-7 11 h6 l-4 10 l11 -14 h-6 l4 -7 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(436,160,'W',{a:'end',s:12,b:true});
   // filterdroger in de vloeistofleiding
-  o+=`<g data-deel="filterdroger"><rect x="51" y="122" width="18" height="30" rx="5" fill="#b77a57" stroke="${ink}" stroke-width="2"/><path d="M55 126h10m-10 3h10m-10 3h10m-10 11h10m-10 3h10m-10 3h10" stroke="#654737" stroke-width=".8"/><line x1="51" y1="137" x2="69" y2="137" stroke="${ink}" stroke-dasharray="2 2"/></g>`;
-  // expansieventiel
-  o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="#b77a57" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
+  o+=`<g data-deel="filterdroger"><rect x="42" y="118" width="36" height="42" rx="9" fill="#b77a57" stroke="${ink}" stroke-width="2"/><rect x="46" y="122" width="28" height="34" rx="6" fill="#f7dec9"/>${Array.from({length:15},(_,i)=>`<circle cx="${50+i%5*5}" cy="${129+Math.floor(i/5)*6}" r="2.6" fill="#a99872" stroke="#746447" stroke-width=".6"/>`).join('')}<path d="M46 149H74" stroke="${ink}" stroke-width="2" stroke-dasharray="1.5 1"/></g>`;
+  // expansieventiel in doorsnede: de leiding wordt bij de opening heel nauw
+  o+=`<g data-deel="expansieventiel"><rect x="40" y="168" width="40" height="44" rx="5" fill="#b77a57" stroke="${ink}" stroke-width="2"/><path d="M50 168H70V176L64 187V190H56V187L50 176Z" fill="#f8d5b9"/><path d="M56 190H64V193L70 204V212H50V204L56 193Z" fill="#cfe4f8"/><path d="M50 168V176L56 187V193L50 204V212M70 168V176L64 187V193L70 204V212" fill="none" stroke="${ink}" stroke-width="1.6"/></g>`;
+  // deeltjesmodel bij het ventiel; niet bij vragen en niet als de namen aan staan
+  if(dynamisch&&!A.namen&&!A.verberg&&TAB!=='oefen'){const m=beweeg()?tijd:0;
+    o+=`<path d="M80 176L98 168M80 204L98 228" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 2"/>`+
+      tekst(98,163,'vóór het ventiel',{s:12,b:true,k:'#9a3412'})+deeltjesKader(98,168,118,62,'voor',m,5)+
+      tekst(226,163,'na het ventiel',{s:12,b:true,k:'#1e4e8c'})+deeltjesKader(226,168,118,62,'na',m,5);}
   // Vloerverwarming: een eigen waterleiding langs de condensor. Het cv-water en het koudemiddel raken elkaar niet.
   const water=t.id==='warmtepomp';
   if(water){
