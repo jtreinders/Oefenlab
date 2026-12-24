@@ -26,7 +26,7 @@ function showKirchhoff() {
     + table(['Aansluiting', 'Uitgaande stroom (mA)'], node.currents.map(row => [row.name, amps(row.amps)]))
     + '<p>Som takstromen: ' + amps(node.residual - node.leakage) + ' mA. Na de rekengeleiding is het restverschil ' + amps(node.residual) + ' mA.</p>'
     + '<h3>Spanningswet · één gevonden lus</h3>'
-    + (loop.length ? table(['Stap', 'Onderdeel', 'Spanningsverandering (V)'], loop.map(
+    + (loop.length ? table(['Stap', 'Onderdeel', 'ΔU (V)'], loop.map(
       branch => [nodeLabel(branch.from) + ' → ' + nodeLabel(branch.to), branch.name, potentialText(branch.volts)]
     )) + '<p>Som rond de lus: ' + potentialText(loop.reduce((sum, branch) => sum + branch.volts, 0)) + ' V.</p>'
       : '<p>Maak een gesloten lus van geleidende verbindingen om de spanningsveranderingen te vergelijken.</p>');
