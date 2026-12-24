@@ -12838,5 +12838,48 @@
       "aardrijkskunde/voetafdruk/lab.js",
       "aardrijkskunde/voetafdruk/inhoud.js"
     ]
+  },
+  {
+    "id": "dna-kopieren",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: DNA kopiëren en lezen",
+    "omschrijving": "Volg de enzymen die DNA kopiëren en haal er één weg. Doe PCR, laat een gel lopen, zoek uit van wie een spoor is en lees de volgorde van de basen.",
+    "vak": "biologie",
+    "lab": "biologie/dna-kopieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2228
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/index.html",
+      "biologie/dna-kopieren/lab.js",
+      "biologie/dna-kopieren/vragen.js",
+      "biologie/dna-kopieren/inhoud.js"
+    ]
+  },
+  {
+    "id": "frans-literatuur",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Franse literatuur",
+    "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
+    "vak": "frans",
+    "lab": "frans/literatuur/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2231
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/literatuur/index.html",
+      "frans/literatuur/app.js",
+      "frans/literatuur/gegevens.js"
+    ]
   }
 ]

@@ -91,6 +91,10 @@ Het live manifest was gegroeid tot 2.218.817 bytes, boven de algemene HTTP-bodyl
 De www-host retourneert op 15 december voor alle acht rooktestpaden een HTTP 301 naar exact hetzelfde HTTPS-pad op `jtreinders.nl`. Alleen die ene canonieke doorverwijzing wordt gevolgd, waarna de volledige bestaande inhoudscontrole op de HTTP 200-respons plaatsvindt. Alle andere doorverwijzingen (ook ketens, andere paden, domeinen of HTTP) blijven fouten; er zijn geen hostingwijzigingen.
 
 
+### Manifestgroei — 24 december 2026
+
+`versie.json` groeide naar 5.248.518 bytes, boven de grens van 5 MiB. De rooktest eindigde rood en de uploader las het online manifest niet meer, zodat elke publicatie terugviel op de trage grondige vergelijking. De grens is nu 20 MiB en staat op één plek: `MAX_MANIFEST_BYTES` in `http_inhoud.py`. De controles op commit, JSON, hashes en bytes zijn ongewijzigd.
+
 ## 15 december 2026: grote batches kleine bestanden
 
 De vergelijking van de laatste volledige live-versie met main toonde 6.428 afwijkende sitebestanden (waarvan 6.308 nieuw, grotendeels taal-audio), samen circa 57,6 MB. Een seriële upload overschreed de 30 minuten; het online manifest bleef daarom oud. De gerichte reparatie beperkt de snelle vergelijking tot één listing per geraakte map, gebruikt begrensde parallelle kanalen en controleert reeds ontvangen bestanden volledig voordat ze worden overgeslagen. Bij een onderbreking stopt nieuw werk, wacht het programma actieve overdrachten af, en schrijft het geen nieuw manifest. Testbewijs: 32 regressies inclusief 6.500 nieuwe audiobestanden in 25 mappen op een tijdelijk filesystem, hashverschil bij gelijke grootte, fout/onderbreking, symlinkweigering en lokaal SFTP-protocol: 32 bestanden met daadwerkelijke gelijktijdige overdracht over twee kanalen, alle bytes gelijk. Dit is geen meting van de productiesnelheid; de live-publicatiecontrole blijft vereist.

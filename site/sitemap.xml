@@ -1357,6 +1357,10 @@
     <loc>https://jtreinders.nl/biologie/zintuigen/index.html</loc>
   </url>
   <url>
+<<<<<<< HEAD
     <loc>https://jtreinders.nl/frans/literatuur/index.html</loc>
+=======
+    <loc>https://jtreinders.nl/biologie/dna-kopieren/index.html</loc>
+>>>>>>> origin/main
   </url>
 </urlset>
