@@ -74,9 +74,11 @@ Van de 17 A-punten bij natuurkunde gaan er 16 over het nakijken van getallen; ze
 
 ### Warmte (natuurkunde, `natuurkunde/warmtelab/index.html`)
 - **A, regel V2** (middel, zie *Wat vaker voorkomt*): vaste marge van 2%. Rondt de leerling het goede antwoord af op twee cijfers, dan wordt 7,8% van de getalstappen fout gerekend (256 van 3297); bij afronden op één decimaal 95 stappen. Voorbeeld: Q = 14 580 J, antwoord 15 000 J telt fout. _Bewijs: `kern.js` regel 53 (`klopt`, rel 0,02); `rond.mjs` op 2250 vragen._
+- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. _Bewijs: `kern.js` leesGetal; `leesGetal('0.125')` geeft 125._
 
 ### Drijven en zinken (natuurkunde, `natuurkunde/drijvenlab/index.html`)
 - **A, regel V2** (middel, zie *Wat vaker voorkomt*): vaste marge van 2%. Afgerond op twee cijfers telt 12,5% van de getalstappen fout (385 van 3084), afgerond op één decimaal 280 stappen. Voorbeeld: dichtheid 11,35 g/cm³, antwoord 11 g/cm³ telt fout terwijl de gegevens (bijvoorbeeld 25 cm³) twee cijfers hebben. _Bewijs: `kern.js` regel 49; `rond.mjs`._
+- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. In dit lab heeft 8% van de getalstappen zo'n antwoord (253 van 3071), bijvoorbeeld "Hoeveel m³ is dat?" met 0,075 als goed antwoord. _Bewijs: `kern.js` regel 40–46; `leesGetal('0.075')` geeft 75 en `klopt` geeft dan onwaar._
 
 ### Lenzen (natuurkunde, `natuurkunde/lenzenlab/index.html`)
 - **A, regel V2** (klein, zie *Wat vaker voorkomt*): marge 1,5 tot 3%. Afgerond op twee cijfers telt 3,0% van de getalstappen fout (32 van 1067), bijvoorbeeld beeldgrootte 144 cm → 140 cm. _Bewijs: `kern.js` regel 42; `rond.mjs`._
@@ -84,6 +86,7 @@ Van de 17 A-punten bij natuurkunde gaan er 16 over het nakijken van getallen; ze
 ### Energie en vermogen (natuurkunde, `natuurkunde/energielab/index.html`)
 - **A, regel V2** (middel, zie *Wat vaker voorkomt*): alleen bedragen in euro gebruiken de gedeelde afrondregel; de andere getalstappen hebben een vaste marge van 2%. Afgerond op twee cijfers telt 7,4% fout (233 van 3170), bijvoorbeeld E = 1,35 kWh → 1,4 kWh. _Bewijs: `kern.js` regel 64–66; `rond.mjs`._
 - **C, regel V5** (klein): de contexten zijn niet altijd geloofwaardig: een magnetron die elke dag 8 uur aan staat, een föhn 6 uur, een stofzuiger elke dag 3 uur. De sommen kloppen. → Gebruiksduur per apparaat begrenzen. _Bewijs: gegenereerde vragen, niveau kWh en kosten._
+- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. Voorbeeld: 1.375 kWh wordt 1375. _Bewijs: `kern.js` leesGetal._
 
 ### Radioactief verval (natuurkunde, `natuurkunde/radioactief-verval/index.html`)
 - **C, regel V1** (klein): uitlegstap *Straling om je heen* noemt "uit de ruimte, uit de bodem en uit je eigen lichaam … gemiddeld ongeveer 2,8 mSv per jaar (RIVM)". In dat RIVM-gemiddelde zit volgens mij ook de medische straling en de straling uit bouwmaterialen. → Bij het RIVM nakijken en de opsomming aanvullen. _Bewijs: `inhoud.js`, uitlegstap 23; niet bij de bron nagekeken._
@@ -123,15 +126,6 @@ Van de 17 A-punten bij natuurkunde gaan er 16 over het nakijken van getallen; ze
 
 ### Quantummechanica (natuurkunde, `natuurkunde/quantummechanicalab.html`)
 - **B, regel V10** (middel): de teksten zijn geen B1 en gebruiken veel vaktermen zonder uitleg: "faseordes", "verreveldverdeling", "Fresnelgetal", "kwadratische beginfase", "norm op de hele lijn". De tegel is voor havo/vwo bovenbouw. Het docentdeel mag zo; de leerlingteksten niet. → Leerlingteksten herschrijven en "faseorde" vervangen door "maximum" of "orde". _Bewijs: `lesstof.js`._
-
-### Warmte (natuurkunde, `natuurkunde/warmtelab/index.html`)
-- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. _Bewijs: `kern.js` leesGetal; `leesGetal('0.125')` geeft 125._
-
-### Drijven en zinken (natuurkunde, `natuurkunde/drijvenlab/index.html`)
-- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. In dit lab heeft 8% van de getalstappen zo'n antwoord (253 van 3071), bijvoorbeeld "Hoeveel m³ is dat?" met 0,075 als goed antwoord. _Bewijs: `kern.js` regel 40–46; `leesGetal('0.075')` geeft 75 en `klopt` geeft dan onwaar._
-
-### Energie en vermogen (natuurkunde, `natuurkunde/energielab/index.html`)
-- **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. Voorbeeld: 1.375 kWh wordt 1375. _Bewijs: `kern.js` leesGetal._
 
 ### Bruggen en constructies (natuurkunde, `natuurkunde/constructielab/`)
 - **A, regel V2** (klein, zie *Wat vaker voorkomt*): een antwoord met een decimale punt en precies drie decimalen wordt als duizendtal gelezen. "0.075" wordt 75 en "3.905" wordt 3905, en telt dan fout. Met een komma gaat het goed. _Bewijs: `model.js` leesGetal; `leesGetal('2.435')` geeft 2435._
@@ -175,7 +169,7 @@ Van de 17 A-punten bij natuurkunde gaan er 16 over het nakijken van getallen; ze
 | 4 | Koper | **Nog open.** JT vraagt of *halfedel* ook kan. Dat kan; wacht op bevestiging. |
 | 5 | Oudere namen | Akkoord: overal goed rekenen, met de melding welke naam de voorkeur heeft. Vervangt de beperking uit #1138. |
 | 6 | Zeven reactieverschijnselen | Akkoord: telvraag schrappen, lijst blijft als voorbeelden. |
-| 7 | Stroomnet en transformator | Akkoord: tegel blijft, met de melding dat het verdieping is. Extra van JT: de uitleg en de animatie van driefasenstroom zijn te beperkt (apart issue). |
+| 7 | Stroomnet en transformator | Akkoord: tegel blijft, met de melding dat het verdieping is. Extra van JT: de uitleg en de animatie van driefasenstroom zijn te beperkt (#2283). |
 | 8 | Quantummechanica | Akkoord: leerlingteksten herschrijven; vaktermen mogen tussen haakjes blijven. **Nog open:** het niveaulabel (zie hieronder). |
 | 9 | Binas | Gedaan voor tabel 40A, 48, 49, 56 en 57; zie *Wat vaker voorkomt* punt 5. |
 | 10 | Standaard | Akkoord op de voorstellen; voorstel 1 wacht op besluit 1. |
