@@ -24,6 +24,8 @@ De huidige homepage wordt in fase 1 niet vervangen. Een gemergede proefpagina is
 
 ## Individuele applicaties
 
+Volg voor nieuwe of gewijzigde simulaties de [simulatiestandaard](../docs/SIMULATIESTANDAARD.md).
+
 **Huidige uitvoeringsvolgorde:** eerst betrouwbare publicatie en regressiecontrole herstellen; vervolgens de negen ontbrekende bestaande ingangen naar *Zo leer je dit* en aangetoonde leerhulpfouten; daarna toestandbehoud voor NaSk Startlab Onderzoeken, Practicum en Meten; vervolgens het tijdelijke starttabscript van #316 per lab vervangen door initialisatie vóór de eerste render, met voorrang voor expliciete URL's en hervatten; pas daarna de knopvolgorde visueel/didactisch beoordelen en gefaseerd toepassen. Geen massale restyling. *Zo leer je dit* is leerstrategie, *Uitleg* vakinhoud en *Hulp* contextuele assistentie; het is geen verplicht vierde tabblad.
 
 
@@ -46,6 +48,10 @@ De labdemo is alleen demonstratiemateriaal. De groene opdrachtachtergrond (`.con
 - De standaard geopende werkvorm verschilt per lab. **Vrij proberen** heeft de voorkeur bij een direct begrijpelijke onderzoekende simulatie, met korte startinstructie en verwijzing naar Uitleg. **Uitleg** kan passender zijn bij begripsgerichte labs en **Oefenen** bij vaardigheidslabs. Een bestaande goed werkende startpagina mag voorlopig behouden blijven. Geen verplichte universele tussenpagina.
 - **Behoud de labs zoveel mogelijk intact.** Corrigeer bij afwijkende volgorde bij voorkeur de zichtbare knoppen en hun koppelingen, niet de onderliggende simulaties, oefenlogica of inhoud. Behoud invoer, voortgang en bestaande functionaliteit.
 - Beoordeel startwerkvorm, navigatie, leerhulpkoppeling en regressierisico per lab. Deze afspraak is **geen** toestemming voor een automatische sitebrede codewijziging; de bestaande scope-, test- en goedkeuringsregels blijven gelden.
+
+## Hulp bij de uitleg (besluit JT, 24 december 2026)
+
+In *Uitleg* kiest de leerling zelf hoeveel hulp hij wil. Onder een stap staan *Ik snap het nog niet* (dezelfde stof anders uitgelegd) en, waar er echte verdieping is, *Leg me meer uit*. De hulp is vooraf geschreven, vrijwillig en standaard dicht. De uitwerking staat in `LABSTIJL.md` §7a.
 
 ## Uitzonderingen en uitvoering
 

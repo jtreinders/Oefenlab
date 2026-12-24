@@ -105,9 +105,11 @@ function tekenLabtafel(){
   if(E==='stroom'){
     svg+=glasbak(90,70,180,234,96,kleur);
     svg+=geleiding(134,'min','M134 60 V30 H154')+geleiding(226,'plus','M226 60 V30 H206')+voeding;
-    if(k&&r.soort==='ontleding'){svg+=bellen(134,190,6)+bellen(226,190,s.id==='water'?3:6);
-      const [a,b]=s.id==='water'?['waterstof','zuurstof']:s.id==='nacl'?['natrium','chloor']:['aluminium','zuurstof'];svg+=T(110,252,a,{a:'middle',s:12,w:700})+T(250,252,b,{a:'middle',s:12,w:700});
-      if(s.id!=='water')svg+=`<rect x="100" y="214" width="160" height="10" fill="#b8c0c8"/>`;}
+    if(k&&r.soort==='ontleding'){
+      // aan de minpool: waterstofgas bij water, maar vloeibaar metaal bij een gesmolten zout (natrium drijft, aluminium zakt)
+      const druppel=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#d5dbe1" stroke="#59636e" stroke-width="1.2"/>`;
+      svg+=bellen(226,190,s.id==='water'?3:6)+(s.id==='water'?bellen(134,190,6):s.id==='nacl'?druppel(122,99,9,4)+druppel(147,99,7,3.5)+druppel(143,140,3.5,3.5)+druppel(143,170,3,3):druppel(134,224,30,5)+druppel(143,180,3.5,4)+druppel(143,204,3.5,4));
+      const [a,b]=s.id==='water'?['waterstof','zuurstof']:s.id==='nacl'?['natrium','chloor']:['aluminium','zuurstof'];svg+=T(110,252,a,{a:'middle',s:12,w:700})+T(250,252,b,{a:'middle',s:12,w:700});}
   }else if(E==='vlam'){
     svg+=statiefSchaal+schaal(140,150,80)+`<ellipse cx="180" cy="147" rx="31" ry="5" fill="${kleur}" stroke="#8c979e" stroke-width=".7"/>`;
     if(k&&r.soort==='verbranding')svg+=vlam(180,140,1.4);
@@ -122,10 +124,10 @@ function tekenLabtafel(){
       if(s.id==='kclo3')svg+=bellen(180,140,6)+T(210,60,'zuurstof',{s:12});
     }
     svg+='</g>';
-    if(E==='warmte')svg+=brander+vlam(180,221,.61);
-    if(E==='licht')svg+=`<path d="M99 84 L155 69 V151 L99 132 Z" fill="#f2c947" opacity=".17"/>${[0,1,2].map(i=>`<path d="M103 ${92+i*14} H151" stroke="#ba7918" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('')}`+T(61,251,'lamp',{a:'middle',s:12});
+    if(E==='warmte')svg+=brander+(k?vlam(180,221,.61):'');
+    if(E==='licht')svg+=(k?`<path d="M99 84 L155 69 V151 L99 132 Z" fill="#f2c947" opacity=".17"/>${[0,1,2].map(i=>`<path d="M103 ${92+i*14} H151" stroke="#ba7918" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('')}`:'')+T(61,251,'lamp',{a:'middle',s:12});
   }
-  svg+=T(16,22,groot(s.naam),{w:700,s:14})+T(16,40,[s.f,B.verberg?'energie: ?':''].filter(Boolean).join(' · '),{s:12});
+  svg+=T(16,22,groot(s.naam.replace(' (gesmolten)','')),{w:700,s:14})+T(16,40,[s.f,/gesmolten/.test(s.naam)?'gesmolten':'',B.verberg?'energie: ?':''].filter(Boolean).join(' · '),{s:12});
   svg+=k?T(344,E==='stroom'?54:250,r.soort==='niets'?'er gebeurt niets':r.soort==='verbranding'?'verbranding':`${r.lyse}`,{a:'end',w:700,s:13,c:'#6d28d9'}):'';
   return [svg+'</svg>',`${groot(s.naam)}, ${e.naam}. ${k?r.uitleg:'Nog niet gestart.'}`];
 }

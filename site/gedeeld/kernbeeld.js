@@ -4,10 +4,11 @@
             const beeld = maakKernbeeld(canvas, { element: { Z:79, N:118, sym:'Au', naam:'goud', stof:'metaal', kleur:'#d4a72c' } });
             beeld.zet(anderElement);  beeld.stop();
    opties.banen: false = zonder blauwe stippellijnen (wisselen met beeld.banen(true/false)).
+   opties.kleuren: { proton, neutron, elektron } (hex) = andere kleuren, bijvoorbeeld gelijk aan de andere tekeningen in een lab (#2038).
    stof: 'metaal' | 'twee' (twee-atomige moleculen) | 'los' (losse atomen) | 'rooster' (atoomrooster) | 'geen'
    Pauze en opnieuw: via gedeeld/animatie-bediening.js (OefenlabAnimatie), als die geladen is. */
 
-const PROTON = '#2f86d6', NEUTRON = '#e09a48', ELEKTRON = '#3fbf4a';
+const KLEUREN = { proton: '#2f86d6', neutron: '#e09a48', elektron: '#3fbf4a' };
 const INKT = '#16233b', ZACHT = '#55647e';
 const LETTER = "'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif";
 
@@ -20,6 +21,7 @@ function mix(hex, naar, t) {
   const bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
   return `rgb(${r},${g},${bl})`;
 }
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 function klok() {
   const A = window.OefenlabAnimatie;
   return A ? A.now() : performance.now();
@@ -112,6 +114,11 @@ function draai(p, a, b) {
 
 export function maakKernbeeld(canvas, opties = {}) {
   const ctx = canvas.getContext('2d');
+  const { proton: PROTON, neutron: NEUTRON, elektron: ELEKTRON } = { ...KLEUREN, ...opties.kleuren };
+  // gloed en wolk: de vaste groene tinten, of de eigen elektronkleur
+  const eigenE = ELEKTRON !== KLEUREN.elektron;
+  const gloed = a => eigenE ? rgba(ELEKTRON, a) : `rgba(90,230,110,${a})`;
+  const WOLK_VOOR = eigenE ? rgba(ELEKTRON, 0.55) : 'rgba(120,240,140,0.55)', WOLK_ACHTER = eigenE ? rgba(ELEKTRON, 0.35) : 'rgba(80,200,110,0.35)';
   let el = opties.element, toonBanen = opties.banen !== false, weergave = opties.weergave || 'schillen', anim = null, wolkDoek = null, wolkSleutel = '', W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
   let elektronen = [], banen = [], stofAtomen = [];
   const t0 = klok();
@@ -296,7 +303,7 @@ export function maakKernbeeld(canvas, opties = {}) {
         const x = cx + q[0] * R, y = cy + q[1] * R, rr = re * (1 + 0.15 * q[2]);
         ctx.globalAlpha = voor ? 1 : 0.55;
         const gg = ctx.createRadialGradient(x, y, 0, x, y, rr * 2.6);
-        gg.addColorStop(0, 'rgba(90,230,110,0.45)'); gg.addColorStop(1, 'rgba(90,230,110,0)');
+        gg.addColorStop(0, gloed(0.45)); gg.addColorStop(1, gloed(0));
         ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, rr * 2.6, 0, Math.PI * 2); ctx.fill();
         ctx.drawImage(se, x - rr, y - rr, rr * 2, rr * 2);
       }
@@ -334,7 +341,7 @@ export function maakKernbeeld(canvas, opties = {}) {
         const d = Math.max(0.02, straal * (1 + (0.16 + 0.1 * (k === n - 1)) * gauss()));
         const x = m + Math.cos(th) * rr * d * schaal, y = m + zz * d * schaal;
         const diep = Math.sin(th) * rr; // voorkant iets lichter
-        g.fillStyle = diep > 0 ? 'rgba(120,240,140,0.55)' : 'rgba(80,200,110,0.35)';
+        g.fillStyle = diep > 0 ? WOLK_VOOR : WOLK_ACHTER;
         g.beginPath(); g.arc(x, y, (1.1 + 0.7 * r()) * dpr, 0, Math.PI * 2); g.fill();
       }
     });

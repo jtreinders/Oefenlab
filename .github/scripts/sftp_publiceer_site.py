@@ -27,6 +27,9 @@ import sys
 import subprocess
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_inhoud import MAX_MANIFEST_BYTES
+
 LOCAL = Path("site")
 MANIFEST = "versie.json"
 TOEGESTANE_DOELMAP = "/httpdocs"
@@ -92,7 +95,7 @@ def lees_online_manifest(sftp, dest):
     pad = posixpath.join(dest, MANIFEST)
     try:
         attrs = sftp.lstat(pad)
-        if not stat.S_ISREG(attrs.st_mode) or attrs.st_size > 5 * 1024 * 1024:
+        if not stat.S_ISREG(attrs.st_mode) or attrs.st_size > MAX_MANIFEST_BYTES:
             return None
         with sftp.open(pad, 'rb') as f:
             if hasattr(f, 'prefetch'):

@@ -35,6 +35,10 @@ h2,h3{margin:0;line-height:1.3}
 .b-praktijkfoto small{display:block;margin-top:5px}
 .figuur svg.plaat{max-height:min(80vh,780px)}
 .figuur .speel{position:absolute;top:8px;right:8px;z-index:2}
+/* de knop krijgt een eigen strook, zodat hij niets van de tekening bedekt */
+.figuur:has(> .speel):has(> svg.tk, > .tk-cv){padding-top:58px}
+.tk-cv{display:block;width:100%;max-height:min(80vh,780px)}
+.tk-stap{margin:8px 4px 2px;text-align:center;font-weight:700}
 .speel{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:700 1rem var(--ol-font);cursor:pointer;display:grid;place-items:center}
 .speel:hover{border-color:var(--vak)}
 .stapnr{color:var(--ol-soft);font-size:.95rem;margin:0}
@@ -88,9 +92,10 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-kader-t{fill:var(--ol-soft)!important}
 .pl-hartdeel[data-o2="rijk"] .pl-kamer{fill:var(--rijk-bg)}
 .pl-hartdeel[data-o2="arm"] .pl-kamer{fill:var(--arm-bg)}
+.pl-opening{fill:none;stroke-width:7;stroke:var(--rijk-bg);pointer-events:none}.pl-opening[data-o2="arm"]{stroke:var(--arm-bg)}
 .plaat.zonder-namen .pl-lbl{display:none}
 .plaat.grijs .pl-lijn{stroke:var(--grijs)!important}
-.plaat.grijs .pl-kamer{fill:#fff!important}
+.plaat.grijs .pl-kamer{fill:#fff!important}.plaat.grijs .pl-opening{stroke:#fff!important}
 .plaat.grijs .pl-net{stroke:var(--grijs)}
 .plaat.grijs .pl-vat.kleur-rijk .pl-lijn{stroke:var(--rijk)!important}
 .plaat.grijs .pl-vat.kleur-arm .pl-lijn{stroke:var(--arm)!important}
@@ -326,7 +331,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
               <button class="ol-btn-ghost" data-s="klein" aria-pressed="false">kleine bloedsomloop</button>
               <button class="ol-btn-ghost" data-s="groot" aria-pressed="false">grote bloedsomloop</button>
             </div>
-            <p class="ol-muted" id="k-harttip" style="margin:0;font-size:.95rem" hidden>In de doorsnede kun je ook de kleppen, het tussenschot en de dikke wand van de linkerkamer aanklikken.</p>
+            <p class="ol-muted" id="k-harttip" style="margin:0;font-size:.95rem" hidden>In de doorsnede kun je ook de kleppen, het tussenschot en de dikke wand van de linkerkamer aanklikken. De kleppen staan hier steeds open; bij Hart zie je ze open en dicht gaan.</p>
             <div class="info" id="k-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een bloedvat, een orgaan of een deel van het hart. Of gebruik Tab en Enter.</p></div>
           </div>
           <div id="k-stuur" hidden>
@@ -448,7 +453,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
     <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
   </section>
 
-  <footer>Hart en bloedsomloop · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · hartdoorsnede: beeld gemaakt met AI (ChatGPT), bewerkt · hart buitenaanzicht: aangeleverde AI-illustratie, anatomische beoordeling nog nodig · 3D-torso: hetzelfde model als het onderdeel Spijsvertering (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+  <footer>Hart en bloedsomloop · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · longen en darmen bij Stelsels werken samen: Mariana Ruiz Villarreal (LadyofHats), Wikimedia Commons, publiek domein, uitgesneden · nieren en spier: @riv7, TogoTV © DBCLS, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bijgesneden · hartdoorsnede: beeld gemaakt met AI (ChatGPT), bewerkt · hart buitenaanzicht: aangeleverde AI-illustratie, anatomische beoordeling nog nodig · 3D-torso: hetzelfde model als het onderdeel Spijsvertering (huid: MakeHuman, CC0) · three.js (MIT).</footer>
 </main>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
@@ -458,8 +463,11 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 <p>Biologie · Hart en bloedsomloop · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt beschrijven hoe het bloed door het lichaam stroomt, en slagaders, aders en haarvaten benoemen.</li><li>Je kunt de delen van het hart benoemen en beschrijven hoe het bloed erdoor stroomt.</li><li>Je kunt benoemen waar bloed uit bestaat, wat elk deel doet en hoe zuurstof vervoerd wordt.</li><li>Je kunt uitleggen hoe stoffen bij je cellen komen en weer afgevoerd worden, en wat de lever en de nieren doen.</li><li>Je kunt uitleggen hoe je lichaam ziekteverwekkers afweert en hoe je ziekten voorkomt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/hart-en-bloeddruk/index.html">Hart en bloeddruk</a></li><li><a href="../../biologie/haarvaten/index.html">Haarvaten, lymfe en stolling</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
+<script type="module" src="bloedsomloop-canvas.js"></script>
 <script src="bloedsomloop-plaat.js"></script>
 <script src="bloedsomloop-tekeningen.js"></script>
 <script src="bloedsomloop-hart-data.js"></script>

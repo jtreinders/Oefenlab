@@ -66,7 +66,11 @@
 .water-keuzes label{display:flex;align-items:center;min-height:44px;gap:.4rem}
 .water-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .water-stroom{animation:water-stroom 2s linear infinite}
-.water-schematisch{stroke:#765b26;opacity:.7}
+.water-schematisch{opacity:.75}
+.water-legenda{margin:10px 0;padding:0 14px}.water-legenda li{display:flex;gap:8px;align-items:baseline}.water-legenda p{margin:4px 0}
+.water-legenda ul{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 16px}
+.water-nr{display:inline-grid;flex:none;place-items:center;min-width:26px;height:26px;border-radius:13px;color:#fff;font-weight:700}
+.water-soorten{display:flex;flex-wrap:wrap;gap:4px 16px}.water-soorten i{display:inline-block;width:22px;height:6px;margin-right:6px;vertical-align:middle}
 .water-pauze .water-stroom{animation-play-state:paused}
 @keyframes water-stroom{to{stroke-dashoffset:-46}}
 @media(prefers-reduced-motion:reduce){.water-stroom{animation:none}}

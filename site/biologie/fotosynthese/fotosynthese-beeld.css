@@ -20,3 +20,10 @@
 .foto-zoom h3 { margin:0 0 .4rem; font-size:1rem; }
 .foto-zoom img { display:block; max-width:100%; width:100%; max-height:470px; object-fit:contain; border-radius:.5rem; background:#f1f5f8; }
 .foto-zoom figcaption { font-size:.8rem; color:#46566a; padding:.3rem; }
+
+/* Deeltjes lopen langs een route in de tekening; stilstaand houden ze een plek langs de route. */
+@keyframes foto-route { from { offset-distance:0%; opacity:0; } 8%, 90% { opacity:1; } to { offset-distance:100%; opacity:0; } }
+.foto-deel { offset-rotate:0deg; animation:foto-route var(--duur) linear var(--fase) infinite; }
+.foto-stil .foto-deel { animation-play-state:paused; }
+.foto-pauzeregel { margin:.5rem .25rem 0; }
+@media (prefers-reduced-motion: reduce) { .foto-deel { animation:none; offset-distance:var(--rust); } .foto-pauzeregel { display:none; } }

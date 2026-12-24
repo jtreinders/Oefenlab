@@ -24,6 +24,25 @@ function el(tag, attrs, ouder) {
   return e;
 }
 
+/** Een pakketje lucht dat meebeweegt: het zet uit bij het stijgen, kleurt met de temperatuur en krijgt een wolk als het verzadigd is. */
+function pakketje(res, svg, defs) {
+  const P = res.punten, n = 24, T = P.map(p => p.T), tMin = Math.min(...T), tMax = Math.max(...T, tMin + 1);
+  const regels = Array.from({length: n + 1}, (_, i) => {
+    const p = P[Math.round(i / n * (P.length - 1))], f = (p.T - tMin) / (tMax - tMin);
+    const kleur = [59, 130, 214].map((v, k) => Math.round(v + ([232, 120, 60][k] - v) * f)).join(' ');
+    // Straal volgens het volume van lucht: bij lagere druk is hetzelfde pakketje groter (uitvergroot).
+    const groot = 1 + Math.max(0, p.z) / 2600, op = (i === 0 || i === n) ? 0 : 1;
+    return {t: `${(i / n * 100).toFixed(1)}%{transform:translate(${X(p.x).toFixed(1)}px,${(Y(p.z) - 30).toFixed(1)}px) scale(${groot.toFixed(2)});opacity:${op};color:rgb(${kleur})}`,
+      w: `${(i / n * 100).toFixed(1)}%{opacity:${p.rv >= 99.5 ? 1 : 0}}`};
+  });
+  el('style', {}, defs).textContent = `@keyframes wl-pakket{${regels.map(r => r.t).join('')}}@keyframes wl-pakketwolk{${regels.map(r => r.w).join('')}}`;
+  const midden = P[Math.round(P.length * .3)];
+  const g = el('g', {'data-pakketje': '', class: 'wl-pakket', transform: `translate(${X(midden.x)} ${Y(midden.z) - 30})`, color: '#3b82d6', 'pointer-events': 'none'}, svg);
+  el('circle', {r: 15, fill: 'currentColor', 'fill-opacity': .32, stroke: 'currentColor', 'stroke-width': 3}, g);
+  const wolk = el('g', {class: 'wl-pakketwolk', opacity: 0}, g);
+  for (const [x, y, r] of [[-5, 2, 5], [1, -2, 6.5], [7, 3, 4.6]]) el('circle', {cx: x, cy: y, r, fill: '#fff', stroke: '#6b7f95', 'stroke-width': .8}, wolk);
+}
+
 export function tekenLandschap(svg, res, opties) {
   const {lagen, uitlegDoel = null, smal = false, woorden} = opties;
   const F = smal ? 2.3 : 1; // grotere letters op een smal scherm
@@ -74,9 +93,18 @@ export function tekenLandschap(svg, res, opties) {
   el('rect', {x:kust, y:ZEE, width:BREEDTE-kust, height:HOOGTE-ZEE, fill:'#fff3df', opacity:.25}, svg);
   if (lagen.grond) {
     const g = el('g', {'data-onderdeel': 'grondwater', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Grondwater'}, svg);
-    el('path', {d: `M${kust} ${ZEE + 44} Q600 ${ZEE + 36} 1000 ${ZEE + 50} L1000 ${HOOGTE} L${kust} ${HOOGTE} Z`, fill: '#bcd6ee'}, g);
-    el('path', {d: `M820 ${ZEE + 92} L${kust + 30} ${ZEE + 92}`, stroke: '#1d4f9a', 'stroke-width': 2, 'stroke-dasharray': '4 6', fill: 'none', 'marker-end': 'url(#wl-pijl)', class: 'wl-stroom'}, g);
-    tekst('grondwater', 900, ZEE + 120, {'text-anchor': 'middle', 'font-size': 14}, g);
+    el('path', {d: `M${kust} ${ZEE + 44} Q600 ${ZEE + 36} 1000 ${ZEE + 50} L1000 ${HOOGTE} L${kust} ${HOOGTE} Z`, fill: '#8fb8dc', opacity: .38}, g);
+    // De grondwaterspiegel, en een vergroting: het water zit tussen de korrels, niet in een ondergronds meer.
+    el('path', {d: `M${kust} ${ZEE + 44} Q600 ${ZEE + 36} 1000 ${ZEE + 50}`, stroke: '#1d4f9a', 'stroke-width': 2.2, fill: 'none'}, g);
+    const lx = 700, ly = ZEE + 88, lr = 44;
+    el('circle', {cx: lx, cy: ly, r: lr}, el('clipPath', {id: 'wl-grondloep'}, defs));
+    const loep = el('g', {'clip-path': 'url(#wl-grondloep)'}, g);
+    el('rect', {x: lx - lr, y: ly - lr, width: 2 * lr, height: 2 * lr, fill: '#8cc3e6'}, loep);
+    for (let rij = 0; rij < 6; rij++) for (let k = 0; k < 6; k++) el('circle', {cx: lx - lr + k * 18 + rij % 2 * 9, cy: ly - lr + 2 + rij * 17, r: 7.6 + (rij * 3 + k) % 3 * .5, fill: ['#c69a62', '#b58750', '#d3ad79'][(rij + k) % 3], stroke: '#7d5a33', 'stroke-width': .8}, loep);
+    el('circle', {cx: lx, cy: ly, r: lr, fill: 'none', stroke: '#16233b', 'stroke-width': 2.5}, g);
+    el('path', {d: `M640 ${ZEE + 92} L${kust + 30} ${ZEE + 92}`, stroke: '#1d4f9a', 'stroke-width': 2, 'stroke-dasharray': '4 6', fill: 'none', 'marker-end': 'url(#wl-pijl)', class: 'wl-stroom'}, g);
+    tekst('grondwater', smal ? 990 : 756, ZEE + (smal ? 70 : 76), {'text-anchor': smal ? 'end' : 'start', 'font-size': 14, 'font-weight': 700}, g);
+    if (!smal) tekst('zit tussen de korrels', 756, ZEE + 94, {'font-size': 13}, g);
     const nat = res.punten.filter(p => p.regen > 0.002);
     nat.filter((_, i) => i % 6 === 2).forEach(p => {
       const x = X(p.x), y = Y(terreinhoogte(p.x, H));
@@ -151,14 +179,19 @@ export function tekenLandschap(svg, res, opties) {
     res.punten.forEach((p, i) => {
       if (p.regen < 0.003 || i % 2) return;
       const x = X(p.x), yb = Y(p.z) - 6, ye = Y(terreinhoogte(p.x, H)) - 2, sterk = p.regen / max;
-      if (p.T <= 0) el('circle', {'data-vlok': '', cx: x, cy: (yb + ye) / 2, r: 3 + 2 * sterk, fill: '#fff', stroke: '#1d4f9a', 'stroke-width': 1.2}, neerslag);
-      else el('line', {'data-druppel': '', x1: x + 4, y1: yb - 18, x2: x, y2: ye, stroke: '#1d4f9a', 'stroke-width': (1 + 2.2 * sterk).toFixed(1), opacity: (.45 + .55 * sterk).toFixed(2)}, neerslag);
+      if (p.T <= 0) {
+        // Vlokken dwarrelen naar beneden: ronde stippen langs een lijn, wit met een blauwe rand.
+        const vlok = {x1: x, y1: yb - 10, x2: x, y2: ye, 'stroke-linecap': 'round', 'stroke-dasharray': '0 16', class: 'wl-stroom'};
+        el('line', {...vlok, stroke: '#1d4f9a', 'stroke-width': 7 + 3 * sterk}, neerslag);
+        el('line', {...vlok, 'data-vlok': '', stroke: '#fff', 'stroke-width': 4.6 + 3 * sterk}, neerslag);
+      } else el('line', {'data-druppel': '', x1: x + 4, y1: yb - 18, x2: x, y2: ye, stroke: '#1d4f9a', 'stroke-width': (1.4 + 2.2 * sterk).toFixed(1), 'stroke-dasharray': '9 7', opacity: (.45 + .55 * sterk).toFixed(2), class: 'wl-stroom wl-regen'}, neerslag);
     });
     if (wolk.length) {
       const m = wolk[Math.floor(wolk.length / 2)];
       tekst('regen', smal ? kam + (aan ? 40 : -200) : X(m.x) + (aan ? -110 : 50), smal ? Y(H) - 24 : Y(m.z) - 10, {'font-size': 15, 'font-weight': 700, fill: '#1d4f9a'}, svg);
     }
   }
+  if (lagen.stromen) pakketje(res, svg, defs);
   if (lagen.temp && !smal) {
     const kaartje = (p, tekst1, dx, dy) => {
       const x = Math.min(BREEDTE - 110, Math.max(8, X(p.x) - 50 + dx)), y = Math.max(20, Y(p.z) - dy);

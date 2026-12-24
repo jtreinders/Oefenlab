@@ -106,7 +106,8 @@ input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)}
 table{border-collapse:collapse;width:100%;min-width:620px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:1rem}
-/* afspeelknop in elk animatieblok */
+/* afspeelknop in elk animatieblok; de tekening begint onder de knop */
+.detail:has(>.pp){padding-top:54px}
 .pp{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
   background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;padding:0;opacity:.85}
 .pp:hover{opacity:1;border-color:var(--ink)}

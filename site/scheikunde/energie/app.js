@@ -46,7 +46,7 @@ function diagramSVG(w) {
   let h = `<path class="ax" d="M34 250 V14"/><path d="M34 8 l-5 9 h10z" fill="#1d211c"/><path class="ax" d="M34 250 H350"/><path d="M356 250 l-9 -5 v10z" fill="#1d211c"/>
     ${tekst(20, 140, 'chemische energie', 'transform="rotate(-90 20 140)" text-anchor="middle" style="font-size:11px"')}${tekst(345, 265, 'verloop reactie', 'text-anchor="end" style="font-size:11px"')}
     <path id="baan" class="curve" d="${pad(top)}"/>`;
-  if (B.kat) h += `<path class="kat" d="${pad(topKat)}"/>${tekst(175, topKat + 14, 'met katalysator', 'text-anchor="middle" style="font-size:10px;fill:#b45309;font-weight:700"')}`;
+  if (B.kat) h += `<path id="baankat" class="kat" d="${pad(topKat)}"/>${tekst(175, topKat + 14, 'met katalysator', 'text-anchor="middle" style="font-size:10px;fill:#b45309;font-weight:700"')}`;
   h += `<line class="lvl" x1="50" x2="105" y1="${yB}" y2="${yB}"/><line class="lvl" x1="240" x2="305" y1="${yP}" y2="${yP}"/><line class="hulp" x1="105" x2="320" y1="${yB}" y2="${yB}"/><line class="hulp" x1="150" x2="196" y1="${top}" y2="${top}"/>`;
   // pijlen: a = activeringsenergie, b = ΔE
   h += pijl(122, yB - 2, 122, top + 3) + tekst(110, (yB + top) / 2 + 4, L ? 'a' : 'Eₐ', 'text-anchor="end" style="font-weight:700"');
@@ -75,7 +75,7 @@ function hessSVG(w) {
 function speel() {
   if (B.verborgen || !B.rx && B.weergave === 'hess') return;
   B.weergave = 'diagram'; zetWeergaveKnoppen(); B.p = 0; teken();
-  const baan = $('#baan'), bal = $('#bal'), fase = $('#fase'); if (!baan || !bal) return;
+  const baan = B.kat && $('#baankat') || $('#baan'), bal = $('#bal'), fase = $('#fase'); if (!baan || !bal) return;
   const L = baan.getTotalLength(); let t = 0, last = 0;
   cancelAnimationFrame(anim);
   const stap = ts => {
@@ -84,7 +84,7 @@ function speel() {
     if (minder()) t = 1;
     const q = Math.min(1, t), pt = baan.getPointAtLength(q * L);
     bal.setAttribute('cx', pt.x); bal.setAttribute('cy', pt.y);
-    fase.textContent = q < .38 ? 'bindingen verbreken: energie nodig' : q < .52 ? 'geactiveerde toestand' : q < 1 ? 'nieuwe bindingen vormen: energie komt vrij' : (exo() ? 'klaar: er is energie vrijgekomen (ΔE < 0)' : 'klaar: er is energie opgenomen (ΔE > 0)');
+    fase.textContent = pt.x < 160 ? 'bindingen verbreken: energie nodig' : pt.x < 184 ? 'geactiveerde toestand' : q < 1 ? 'nieuwe bindingen vormen: energie komt vrij' : (exo() ? 'klaar: er is energie vrijgekomen (ΔE < 0)' : 'klaar: er is energie opgenomen (ΔE > 0)');
     if (q < 1) anim = requestAnimationFrame(stap);
   };
   anim = requestAnimationFrame(stap);

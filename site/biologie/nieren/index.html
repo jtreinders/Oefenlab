@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieren – filteren, terugresorptie en ADH | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/nieren/index.html">
+<meta name="description" content="Volg voorurine door de nier. Verander ADH, bloeddruk of het filter en zie hoeveel urine er ontstaat. Met vragen op examenniveau (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Nieren <small>van bloed naar urine</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=nieren">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij nieren en impulsen"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw en werking van de nier; ultrafiltratie, terugresorptie en uitscheiding in de niereenheid; actief transport en cotransport; lis van Henle en het tegenstroomprincipe; regeling van water en zout door ADH, renine en aldosteron; rol bij de pH.</p>
+    <p><b>Model.</b> De nier is een eigen onderwijsmodel. Het gaat uit van 180 L voorurine per dag en een maximale terugresorptie van 1800 mmol glucose per dag. De hoeveelheid urine volgt uit de uitgescheiden stoffen gedeeld door de osmotische waarde (60 tot 1200 mosmol/L, ongeveer 0,2 tot 3,1 · 10⁶ Pa). De getallen zijn geen medische waarden.</p>
+    <p><b>Zelf openen.</b> Bij <i>ADH en aldosteron, stap voor stap</i> tik je op een blok van de regelkring. Je ziet dan wat er in dat orgaan gebeurt. Met de knoppen 1, 2, 3 herhaal je één stap. De processen zijn schematisch, niet op schaal en versneld. Aldosteron remt de afgifte van renine niet rechtstreeks: de hogere bloeddruk doet dat.</p>
+    <p><b>Vereenvoudigd.</b> De nier houdt de filtratie in werkelijkheid binnen een groot gebied van bloeddruk bijna constant; het model niet. De kringloop van ureum is alleen genoemd. De percentages in de niereenheid volgen Binas 85C.</p>
+    <p><b>Gevoelig onderwerp.</b> In de klas kunnen leerlingen zitten met een nierziekte of een familielid aan de dialyse. Het lab vraagt niet naar eigen gegevens.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Nier, nefron, niereenheid, glomerulus, kapsel van Bowman, ultrafiltratie, voorurine, terugresorptie, symport, antiport, secundair actief transport, lis van Henle, tegenstroom, ADH, aldosteron, renine, angiotensine, urine, ureum, dialyse, plaspil, nierstenen, osmotische waarde, eend op het ijs.</p>
+<p>Biologie · Zenuwen, hormonen en nieren · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de bouw van de nier en de niereenheid beschrijven.</li><li>Je kunt uitleggen hoe voorurine ontstaat.</li><li>Je kunt uitleggen hoe stoffen uit de voorurine teruggaan naar het bloed.</li><li>Je kunt de werking van de lis van Henle en het tegenstroomprincipe uitleggen.</li><li>Je kunt de regeling van water en zout door ADH en aldosteron uitleggen.</li><li>Je kunt rekenen aan voorurine en urine.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/zenuwcellen/index.html">Zenuwcellen en impulsen</a></li><li><a href="../../biologie/hormonen/index.html">Hormonen en regelkringen</a></li><li><a href="../../biologie/zenuwstelsel/index.html">Zenuwstelsel en reflexen</a></li><li><a href="../../biologie/zintuigen/index.html">Zintuigen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

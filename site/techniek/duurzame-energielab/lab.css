@@ -38,9 +38,20 @@ summary { cursor: pointer; align-content: center; }
 @keyframes rotor { to { transform: rotate(360deg); } }
 .rotor-zij { animation: rotor-zij 5s ease-in-out infinite; }
 @keyframes rotor-zij { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-1); } }
+/* Peilen en warme laag: één keer bewegen en dan blijven staan. */
+.peil-op { animation: peil-op 9s linear both; }
+.peil-neer { animation: peil-neer 9s linear both; }
+.laag-op { animation: laag-op 9s linear both; }
+.laag-weg { animation: laag-weg 9s linear both; }
+@keyframes peil-op { from { transform: translateY(20px); } to { transform: none; } }
+@keyframes peil-neer { from { transform: none; } to { transform: translateY(20px); } }
+@keyframes laag-op { from { opacity: .1; } to { opacity: 1; } }
+@keyframes laag-weg { from { transform: none; } to { transform: translateY(-110px); } }
+:is(.out-of-view, .page-hidden) :is(.peil-op, .peil-neer, .laag-op, .laag-weg) { animation-play-state: paused; }
 .out-of-view .stream, .out-of-view .rotor, .out-of-view .rotor-zij, .page-hidden .stream, .page-hidden .rotor, .page-hidden .rotor-zij { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .stream, .rotor, .rotor-zij { animation: none !important; }
+  .peil-op, .peil-neer, .laag-op, .laag-weg { animation-duration: .01s; }
 }
 .meter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: .4rem; margin: .65rem 0; }
 .meter-grid > div { background: var(--wash); border: 1px solid var(--line); padding: .42rem .6rem; border-radius: 8px; }

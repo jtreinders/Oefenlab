@@ -1,7 +1,9 @@
 /* beeld.js – alle tekeningen van Veilig werken en practicummateriaal.
    Glaswerk en veiligheidsmiddelen komen uit het vroegere practicumdeel van Starten met NaSk.
-   De brander is de gedeelde tekening uit gedeeld/brander.js. Geen DOM, dus te testen met Node. */
+   De brander is de gedeelde tekening uit gedeeld/brander.js. Geen DOM, dus te testen met Node.
+   Het bord van de nooduitgang is het officiële ISO 7010 E002, zie borden.js. */
 import {branderSVG} from '../../gedeeld/brander.js';
+import {NOODUITGANG} from './borden.js';
 
 const g=(n)=>`url(#vw-${n})`;
 const pal={glass:['#8cb3c5','#e8f8fb','#fff','#bfdce6','#809ba9'],edge:['#759ab0','#e3edf2','#fff','#9aafbb','#657e8c'],liquid:['#b8e3f2','#85bfda','#70aed1','#5188a9'],steel:['#5f6b73','#dbe7ed','#fbfcfd','#b4c0c6','#4f5c64'],dark:['#666c70','#3a454c','#303940','#212a31'],wood:['#8e623a','#d7ad75','#f3d09e','#b58450','#80532d'],white:['#c8d3dd','#f8fbff','#fff','#dce4ec'],red:['#6d1d19','#bd342b','#e5634e','#871e19'],green:['#0b5e46','#159879','#3cac88','#12684e'],lcd:['#779b8c','#dbefe4','#c2dcce','#799589'],sand:['#b59351','#f9e3ac','#fff7db','#dfc17b']};
@@ -43,7 +45,7 @@ export function middelTekening(id) {
   case 'branddeken':return sh+sign(rd,22,17,76,77)+rect(30,26,60,55,3,'#c64434','#bf2b25')+p('M38 40h44v26H38Z',ww,'#693125')+p('M39 41l21 8 21-8m-21 8v16','none','#a78578',1)+p('M44 88v22m32-22v22','none',grim,5)+skroef(30,25,2)+skroef(90,25,2);
   case 'oogdouche':return sh+rect(53,60,13,40,3,st,metal)+el(60,67,38,10,gg,metal)+p('M29 66q31 23 62 0l-10 12q-21 9-42 0Z',st,metal)+p('M41 63V50m37 13V50','none',metal,5)+p('M38 49h10m27 0h8','none','#338765',5)+p('M40 43q10-15 18-21m20 21q-10-15-18-21','none','#4e97bd',1.7)+el(60,101,17,4,st,metal);
   case 'nooddouche':return sh+p('M83 100V22q0-9-8-9H54q-7 0-7 9v8','none',metal,7)+p('M83 100V23q0-10-8-10','none','#cae2e4',2.2)+p('M33 33h28l10 10H23Z',st,metal)+sproei(34,48,5)+p('M78 26v43l-8 9h15Z','none','#16795b',2)+el(83,101,14,4,st,metal);
-  case 'nooduitgang':return sign(gg,13,24,94,68)+p('M77 36h17v44H77Z','none','#fff',3)+el(50,41,4,4,'#fff')+p('M49 48l-8 14-13 12m14-12 15 1 4 13m-11-28 11 7 11 0','none','#fff',4)+p('M22 51h14m-6-5 6 5-6 5','none','#fff',2.4);
+  case 'nooduitgang':return `<svg x="20" y="24" width="78" height="78" viewBox="0 0 105.83333 105.83333">${NOODUITGANG}</svg>`;
   case 'noodstop':return sh+sign(g('sand'),23,20,74,78)+skroef(29,27,2)+skroef(92,27,2)+skroef(28,92,2)+skroef(92,92,2)+el(61,62,27,27,'#3b454b',metal)+el(61,59,23,23,rd,'#7f251d',1.3)+light('M44 54q5-13 17-11',.75,2.1);
   case 'bril':return sh+p('M23 47Q60 32 97 47l-4 25-12 6-14-12H53L38 78 25 71Z',g('glass'),metal,2)+p('M23 49l-14 3 6 12 10-1m72-14 14 3-6 12-10-1','none','#455f71',3)+light('M28 52q30-11 60-1 M35 58l-5 7m58-10-6 8',.9,1.9);
   default:return '';

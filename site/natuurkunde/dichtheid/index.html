@@ -457,7 +457,7 @@ function vrijToren(){
   p.querySelectorAll('[data-giet]').forEach(b=>b.onclick=()=>{const id=b.dataset.giet,voor=K.laagjes(T.lagen);T.lagen.push(id);bewaarV();vrijToren();
     const na=K.laagjes(T.lagen),v=VLOEISTOFFEN[id];
     if(na.some(l=>l.gemengd)&&!voor.some(l=>l.gemengd))melding('Water en spiritus raken elkaar in het model en vormen samen één laag.');
-    else{const onder=voor.filter(l=>l.rho<v.rho);melding(onder.length?`De ${v.naam} zakt door ${onder.map(l=>l.naam).join(' en ')} heen: de dichtheid is groter.`:`De ${v.naam} blijft bovenop liggen: de dichtheid is het kleinst.`);}
+    else{const onder=voor.filter(l=>l.rho<v.rho);melding(!voor.length?`De ${v.naam} ligt op de bodem van het glas. Giet er een tweede vloeistof bij.`:onder.length?`De ${v.naam} zakt door ${onder.map(l=>l.naam).join(' en ')} heen: de dichtheid is groter.`:`De ${v.naam} blijft bovenop liggen: de dichtheid is het kleinst.`);}
   });
   p.querySelectorAll('[data-val]').forEach(b=>b.onclick=()=>{const id=b.dataset.val;T.voorwerpen.push(id);bewaarV();vrijToren();melding(`${hoofd(VOORWERPEN[id].lw)} ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],K.laagjes(T.lagen))}.`);});
   $('#leeg').onclick=()=>{T.lagen=[];T.voorwerpen=[];bewaarV();vrijToren();};

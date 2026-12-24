@@ -1148,16 +1148,22 @@ F.lengte = lengte; F.vrucht = vrucht;
 /* ======================================================================
    9. Placenta van dichtbij: uitwisseling van stoffen
    ====================================================================== */
+var PLVAT = [
+  {d: 'M745 90 H560 L500 110 H180 Q158 112 158 130', kleur: '#a58cc0'}, {d: 'M745 310 H560 L500 290 H180 Q158 288 158 270', kleur: '#a58cc0'},
+  {d: 'M158 130 Q158 148 180 150 H500 L570 200 H745 M158 270 Q158 252 180 250 H500 L570 200', kleur: '#f0a09c'}];
 F.placenta = function (opt) {
   opt = opt || {};
   var stof = opt.stof || '';
   var s = svgOpen('0 0 760 420', 'Placenta van dichtbij. Links het bloed van de moeder, rechts het bloed van het kind in de vlokken. Zuurstof en voedingsstoffen gaan naar het kind, koolstofdioxide en afvalstoffen naar de moeder.' + (stof ? ' Ook ' + stof + ' gaat naar het kind.' : ''));
-  s += '<rect x="20" y="40" width="330" height="340" rx="14" fill="#fbe4e2" stroke="#c0262d" stroke-width="2"/>';
-  s += T(185, 30, 'bloed van de moeder', 'middle', 'vet');
-  s += '<path d="M350 60 C410 60 410 120 470 120 L700 120 L700 300 L470 300 C410 300 410 360 350 360 Z" fill="#efe3f6" stroke="#7d4ea6" stroke-width="2"/>';
-  for (var i = 0; i < 4; i++) s += '<path d="M360 ' + (90 + i * 80) + ' C330 ' + (90 + i * 80) + ' 300 ' + (110 + i * 80) + ' 330 ' + (125 + i * 80) + ' C360 ' + (140 + i * 80) + ' 380 ' + (120 + i * 80) + ' 360 ' + (90 + i * 80) + '" fill="#efe3f6" stroke="#7d4ea6" stroke-width="2"/>';
-  s += T(585, 112, 'bloed van het kind', 'middle', 'vet');
-  s += T(585, 330, '→ navelstreng → kind', 'middle', 'k');
+  /* links een ruimte met bloed van de moeder; twee vlokken met een haarvat van het kind steken erin; rechts de navelstreng */
+  s += '<path d="M20 40 H500 V380 H20 Z" fill="#f6c9c6" stroke="#c0262d" stroke-width="2"/>' + T(150, 30, 'bloed van de moeder', 'middle', 'vet');
+  s += '<path d="M500 40 V380 H545 C560 330 580 322 620 322 L745 322 L745 78 L620 78 C580 78 560 70 545 40 Z" fill="#efe3f6" stroke="#7d4ea6" stroke-width="2"/>';
+  [130, 270].forEach(function (y) { s += '<path d="M505 ' + (y - 42) + ' H175 C120 ' + (y - 42) + ' 120 ' + (y + 42) + ' 175 ' + (y + 42) + ' H505 Z" fill="#efe3f6" stroke="#7d4ea6" stroke-width="2.5"/>'; });
+  s += '<path d="M498 90 V170 M498 230 V310" stroke="#efe3f6" stroke-width="16"/>';
+  s += PLVAT.map(function (v) { return '<path d="' + v.d + '" fill="none" stroke="#5c2a3a" stroke-width="22" stroke-linejoin="round"/>'; }).join('') +
+    PLVAT.map(function (v) { return '<path d="' + v.d + '" fill="none" stroke="' + v.kleur + '" stroke-width="18" stroke-linejoin="round"/>'; }).join('');
+  s += T(300, 137, 'vlok', 'middle', 'k vet halo') + T(300, 277, 'vlok', 'middle', 'k vet halo') + T(655, 70, 'navelstreng', 'middle', 'vet');
+  s += T(655, 118, '← van het kind (slagader)', 'middle', 'k halo') + T(655, 228, 'naar het kind (ader) →', 'middle', 'k halo') + T(655, 340, '← van het kind (slagader)', 'middle', 'k halo');
   s += '<g class="vp-laag"></g>';
   s += '<g transform="translate(30 400)">' +
     '<circle cx="6" cy="-4" r="6" fill="#e8343c"/>' + T(18, 0, 'zuurstof', 'start', 'k') +
@@ -1167,27 +1173,33 @@ F.placenta = function (opt) {
     (stof ? '<path d="M556 -10 L566 2 L546 2 Z" fill="#7d4ea6"/>' + T(574, 0, stof, 'start', 'k') : '') + '</g>';
   s += '</svg>';
   return {svg: s, start: function (root) {
-    var laag = q(root, '.vp-laag'), NS = 'http://www.w3.org/2000/svg', rnd = toeval(3), dots = [];
-    var soorten = [['o2', 1, '#e8343c'], ['voed', 1, '#2e9e4f'], ['co2', -1, '#4a4a4a'], ['afval', -1, '#9a6a2a']];
-    if (stof) soorten.push(['gif', 1, '#7d4ea6']);
-    soorten.forEach(function (so, k) {
-      for (var j = 0; j < 5; j++) {
-        var el = document.createElementNS(NS, so[0] === 'o2' || so[0] === 'co2' ? 'circle' : 'path');
-        if (el.tagName === 'circle') { el.setAttribute('r', 6); }
-        else if (so[0] === 'gif') el.setAttribute('d', 'M0 -7 L7 5 L-7 5 Z');
-        else el.setAttribute('d', 'M-5.5 -5.5 h11 v11 h-11 Z' + (so[0] === 'afval' ? '' : ''));
-        if (so[0] === 'afval') el.setAttribute('d', 'M0 -7 L7 0 L0 7 L-7 0 Z');
-        el.setAttribute('fill', so[2]); laag.appendChild(el);
-        dots.push({el: el, r: so[1], y: 80 + ((k * 5 + j) * 53) % 270, f: rnd()});
-      }
+    var laag = q(root, '.vp-laag');
+    function lang(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return L; }
+    function plek(w, d) { var i = 1; while (i < w.L.length - 1 && w.L[i] < d) i++; var u = (d - w.L[i - 1]) / ((w.L[i] - w.L[i - 1]) || 1); return [lerp(w.p[i - 1][0], w.p[i][0], u), lerp(w.p[i - 1][1], w.p[i][1], u)]; }
+    var spiegel = function (p) { return p.map(function (q) { return [q[0], 400 - q[1]]; }); }, wegen = [];
+    function weg(p, soort, n) { [p, spiegel(p)].forEach(function (x, k) { var w = {p: x, soort: soort}; w.L = lang(x); w.n = n; w.fase = k * .37; wegen.push(w); }); }
+    /* bloedcellen: van de moeder om de vlokken heen, van het kind door de vaten */
+    weg([[22, 192], [470, 192], [470, 178], [430, 178]], 'moeder', 9); weg([[22, 58], [480, 58], [480, 74], [22, 74]], 'moeder', 16);
+    weg([[745, 90], [560, 90], [500, 110], [180, 110], [158, 130], [180, 150], [500, 150], [570, 200], [745, 200]], 'kind', 26);
+    /* zuurstof en voedsel: door de wand van de vlok het haarvat in en met de ader mee; koolstofdioxide en afval andersom */
+    [250, 340, 420].forEach(function (x, k) {
+      var heen = [[22, 186], [x, 186], [x, 150], [500, 150], [570, 200], [745, 200]], terug = [[745, 90], [560, 90], [500, 110], [x, 110], [x, 72], [22, 72]];
+      weg(heen, 'o2', 2); weg(heen.map(function (q) { return q.slice(); }), k === 1 && stof ? 'gif' : 'voed', 2); weg(terug, 'co2', 2); weg(terug, 'afval', 1);
     });
+    wegen.forEach(function (w, k) { if (w.soort !== 'moeder' && w.soort !== 'kind') w.fase += k * .173; });
+    var teken = {
+      moeder: function () { return '<ellipse rx="7" ry="5" fill="#d9534f" stroke="#8f1f24" stroke-width="1"/>'; }, kind: function (f) { return '<ellipse rx="6" ry="4.3" fill="' + (f < .5 ? '#7d5a9c' : '#d9534f') + '" stroke="#4a2440" stroke-width="1"/>'; },
+      o2: function () { return '<circle r="5.500" fill="#e8343c" stroke="#fff" stroke-width="1.5"/>'; }, voed: function () { return '<rect x="-5" y="-5" width="10" height="10" fill="#2e9e4f" stroke="#fff" stroke-width="1.5"/>'; },
+      co2: function () { return '<circle r="5.500" fill="#4a4a4a" stroke="#fff" stroke-width="1.5"/>'; }, afval: function () { return '<path d="M0 -7 L7 0 L0 7 L-7 0 Z" fill="#9a6a2a" stroke="#fff" stroke-width="1.500"/>'; },
+      gif: function () { return '<path d="M0 -8 L8 6 L-8 6 Z" fill="#7d4ea6" stroke="#fff" stroke-width="1.5"/>'; }
+    };
     function tick(t) {
-      dots.forEach(function (d) {
-        var p = (t * 0.12 + d.f) % 1, x = d.r > 0 ? lerp(80, 660, p) : lerp(660, 80, p);
-        var y = d.y + Math.sin(t * 2 + d.f * 6) * 6;
-        d.el.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y) + ')');
-        d.el.setAttribute('opacity', f1(klem(Math.min(p, 1 - p) * 8, 0, 1)));
+      var h = '';
+      wegen.forEach(function (w) {
+        var tot = w.L[w.L.length - 1];
+        for (var i = 0; i < w.n; i++) { var f = ((t * 46 / tot + i / w.n + w.fase) % 1 + 1) % 1, p = plek(w, f * tot); h += '<g transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ')">' + teken[w.soort](f) + '</g>'; }
       });
+      laag.innerHTML = h;
     }
     var sp = speler(root, tick, {stil: 2.5, knop: opt.knop});
     return sp.stop;
@@ -1202,37 +1214,46 @@ F.bevalling = function (opt) {
   var f = opt.fase || 1;
   var namen = ['', 'Ontsluiting', 'Uitdrijving', 'Nageboorte'];
   var s = svgOpen('0 0 760 470', 'Bevalling, fase ' + f + ': ' + namen[f] + '.');
-  var cx = 300, cy = 190, R = 140;
-  var open = f === 1 ? 0.5 : 1;
-  /* baarmoeder */
-  s += '<path class="vp-wand" d="M' + (cx - R - 14) + ' ' + cy + ' C' + (cx - R - 14) + ' ' + (cy - R * 1.35) + ' ' + (cx + R + 14) + ' ' + (cy - R * 1.35) + ' ' + (cx + R + 14) + ' ' + cy + ' C' + (cx + R + 14) + ' ' + (cy + R * 0.8) + ' ' + (cx + 40 + 30 * open) + ' ' + (cy + R + 10) + ' ' + (cx + 30 + 30 * open) + ' ' + (cy + R + 40) + ' L' + (cx - 30 - 30 * open) + ' ' + (cy + R + 40) + ' C' + (cx - 40 - 30 * open) + ' ' + (cy + R + 10) + ' ' + (cx - R - 14) + ' ' + (cy + R * 0.8) + ' ' + (cx - R - 14) + ' ' + cy + ' Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
-  s += '<path d="M' + (cx - R) + ' ' + cy + ' C' + (cx - R) + ' ' + (cy - R * 1.25) + ' ' + (cx + R) + ' ' + (cy - R * 1.25) + ' ' + (cx + R) + ' ' + cy + ' C' + (cx + R) + ' ' + (cy + R * 0.75) + ' ' + (cx + 26 + 30 * open) + ' ' + (cy + R + 6) + ' ' + (cx + 18 + 30 * open) + ' ' + (cy + R + 40) + ' L' + (cx - 18 - 30 * open) + ' ' + (cy + R + 40) + ' C' + (cx - 26 - 30 * open) + ' ' + (cy + R + 6) + ' ' + (cx - R) + ' ' + (cy + R * 0.75) + ' ' + (cx - R) + ' ' + cy + ' Z" fill="' + (f === 1 ? K.water : K.holte) + '" stroke="' + (f === 1 ? '#7aa6d6' : 'none') + '" stroke-width="2"/>';
-  /* vagina */
-  s += '<path d="M' + (cx - 30 - 30 * open) + ' ' + (cy + R + 40) + ' L' + (cx - 46) + ' 470 L' + (cx + 46) + ' 470 L' + (cx + 30 + 30 * open) + ' ' + (cy + R + 40) + '" fill="' + K.holte + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
-  /* placenta */
-  var plx = f === 3 ? cx : cx + 70, ply = f === 3 ? cy + R + 30 : cy - R * 0.8;
-  s += '<ellipse cx="' + plx + '" cy="' + ply + '" rx="44" ry="17" transform="rotate(' + (f === 3 ? 90 : 20) + ' ' + plx + ' ' + ply + ')" fill="' + K.placenta + '" stroke="#7d2a40" stroke-width="2"/>';
-  if (f < 3) {
-    var ky = f === 1 ? cy - 10 : cy + 70;
-    s += '<path d="M' + cx + ' ' + (ky + 80) + ' C' + (cx + 40) + ' ' + (ky + 20) + ' ' + (cx + 90) + ' ' + (cy - 60) + ' ' + (plx - 10) + ' ' + (ply + 10) + '" stroke="#9c6fc0" stroke-width="7" fill="none"/>';
-    s += '<g transform="translate(' + cx + ' ' + ky + ') rotate(180)">' + kindje(250, 38) + '</g>';
-  } else {
-    s += '<path d="M' + plx + ' ' + (ply + 40) + ' C' + (plx + 20) + ' ' + (ply + 80) + ' ' + (plx - 30) + ' 430 ' + (plx + 10) + ' 470" stroke="#9c6fc0" stroke-width="7" fill="none"/>';
+  /* Eén beeld van de fase. p loopt van 0 naar 1 en gaat alleen tijdens een wee vooruit; wee = hoe sterk de spier nu samentrekt. */
+  function beeld(p, wee) {
+    var h = '', cx = 270, cy = 170, k = f === 3 ? lerp(1, .74, p) : 1, R = 140 * k - 3 * wee, dik = 15 + (f === 3 ? 12 * p : 0) + 4 * wee;
+    var half = f === 1 ? lerp(5, 62, p) : f === 2 ? 70 : lerp(62, 30, p), hals = cy + 140 * k + 45, pas = f === 2 ? 72 : f === 1 ? 34 : 44;
+    var wand = function (r, m, onder) { return 'M' + f1(cx - r) + ' ' + cy + ' C' + f1(cx - r) + ' ' + f1(cy - r * 1.3) + ' ' + f1(cx + r) + ' ' + f1(cy - r * 1.3) + ' ' + f1(cx + r) + ' ' + cy + ' C' + f1(cx + r) + ' ' + f1(cy + r * .75) + ' ' + f1(cx + m + 8) + ' ' + f1(onder - 34) + ' ' + f1(cx + m) + ' ' + f1(onder) + ' L' + f1(cx - m) + ' ' + f1(onder) + ' C' + f1(cx - m - 8) + ' ' + f1(onder - 34) + ' ' + f1(cx - r) + ' ' + f1(cy + r * .75) + ' ' + f1(cx - r) + ' ' + cy + ' Z'; };
+    /* vagina */
+    h += '<path d="M' + f1(cx - half - 10) + ' ' + f1(hals - 4) + ' L' + (cx - pas) + ' 470 H' + (cx + pas) + ' L' + f1(cx + half + 10) + ' ' + f1(hals - 4) + ' Z" fill="' + K.holte + '" stroke="' + K.spierRand + '" stroke-width="2.5"/>';
+    h += '<path d="' + wand(R + dik, half + 15, hals) + '" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
+    var water = f === 1 && p < .8;
+    h += '<path d="' + wand(R, half, hals + 1) + '" fill="' + (water ? K.water : K.holte) + '"/>' + (water ? '<path d="' + wand(R - 3, Math.max(3, half - 6), hals - 14) + '" fill="none" stroke="#7aa6d6" stroke-width="2.5"/>' : '');
+    /* placenta, navelstreng en kind */
+    var los = f === 3 ? klem((p - .12) / .88, 0, 1) : 0, px = lerp(cx + 78 * k, cx, klem(los * 2, 0, 1)), py = lerp(cy - 88 * k, 520, los * los), draai = lerp(34, 90, klem(los * 2, 0, 1));
+    var plac = '<ellipse cx="' + f1(px) + '" cy="' + f1(py) + '" rx="46" ry="15" transform="rotate(' + f1(draai) + ' ' + f1(px) + ' ' + f1(py) + ')" fill="' + K.placenta + '" stroke="#7d2a40" stroke-width="2"/>';
+    if (f < 3) {
+      var ky = f === 1 ? cy + 12 + 10 * p : lerp(cy + 24, 500, p);
+      h += '<clipPath id="vp-bv-uit"><rect x="0" y="0" width="760" height="470"/></clipPath><g clip-path="url(#vp-bv-uit)"><path d="M' + (cx + 20) + ' ' + f1(ky - 34) + ' C' + (cx + 92) + ' ' + f1(Math.min(ky + 30, 430)) + ' ' + (cx + 96) + ' ' + f1(cy - 20) + ' ' + f1(px - 6) + ' ' + f1(py + 10) + '" stroke="#9c6fc0" stroke-width="7" fill="none"/>' + plac +
+        '<g transform="translate(' + (cx - 20) + ' ' + f1(ky) + ') rotate(180)">' + kindje(222, 38) + '</g></g>';
+    } else h += '<path d="M' + f1(px) + ' ' + f1(py + 20) + ' C' + f1(px + 24) + ' ' + f1(py + 70) + ' ' + (cx - 26) + ' ' + f1(Math.max(py + 90, 420)) + ' ' + (cx + 6) + ' 480" stroke="#9c6fc0" stroke-width="7" fill="none"/>' + plac;
+    /* weeën */
+    var q2 = 30 - 8 * wee, r2 = R + dik;
+    h += '<g opacity="' + f1(.25 + .75 * wee) + '">' + pijl(cx - r2 - 28 - q2, cy - 50, cx - r2 - 4, cy - 26, K.inkt, 3) + pijl(cx + r2 + 28 + q2, cy - 50, cx + r2 + 4, cy - 26, K.inkt, 3) + pijl(cx, cy - r2 - 30, cx, cy - r2 * .98 - 2, K.inkt, 3) + '</g>';
+    if (f === 1) h += T(cx + 96, hals + 14, 'baarmoedermond ' + Math.max(1, Math.round(p * 10)) + ' cm open', 'start', 'k halo');
+    return h;
   }
-  /* weeën */
-  s += '<g class="vp-weeen">' + pijl(cx - R - 60, cy - 60, cx - R - 22, cy - 30, K.inkt, 3) + pijl(cx + R + 60, cy - 60, cx + R + 22, cy - 30, K.inkt, 3) + pijl(cx, cy - R * 1.25, cx, cy - R * 0.98, K.inkt, 3) + '</g>';
-  s += T(610, 60, f + '. ' + namen[f], 'middle', 'groot');
+  s += '<g class="vp-bev"></g>';
+  s += T(622, 60, f + '. ' + namen[f], 'middle', 'groot');
   var uit = {
     1: ['Weeën: de spieren van de', 'baarmoederwand trekken samen.', 'De baarmoedermond gaat open.', 'De vruchtvliezen breken.'],
     2: ['Persweeën duwen de baby', 'door de baarmoedermond', 'en de vagina naar buiten.', 'De navelstreng wordt geknipt.'],
     3: ['De placenta laat los.', 'Met de vruchtvliezen en de', 'navelstreng komt hij naar', 'buiten: de nageboorte.']
   }[f];
-  uit.forEach(function (r, i) { s += T(610, 100 + i * 24, r, 'middle', 'k'); });
+  uit.forEach(function (r, i) { s += T(622, 100 + i * 24, r, 'middle', 'k'); });
   s += '</svg>';
   return {svg: s, start: function (root) {
-    var w = q(root, '.vp-weeen');
-    function tick(t) { var a = Math.max(0, Math.sin(t * 1.6)); w.setAttribute('opacity', f1(0.25 + 0.75 * a)); }
-    var sp = speler(root, tick, {stil: 1, knop: opt.knop});
+    var g = q(root, '.vp-bev'), N = 5, T0 = 3.4;
+    function tick(t) {
+      var u = (t / T0) % (N + 1), i = Math.floor(u), x = u - i, wee = i < N && x < .6 ? Math.sin(x / .6 * Math.PI) : 0;
+      g.innerHTML = beeld(i >= N ? 1 : (i + (x < .6 ? (1 - Math.cos(x / .6 * Math.PI)) / 2 : 1)) / N, wee);
+    }
+    var sp = speler(root, tick, {stil: 9, knop: opt.knop});
     return sp.stop;
   }};
 };

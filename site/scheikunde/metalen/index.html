@@ -309,8 +309,8 @@ function renderVrij(){
     const zet=()=>{V.metaal=$('#vm').value;V.omg=$('#vo').value;V.besch=$('#vb').value;bewaar('vrij',V);startVrij();$('#vfb').className='fb';$('#vfb').textContent='';};
     ['#vm','#vo','#vb'].forEach(s=>$(s).onchange=zet);$('#vreset').onclick=zet;
     $('#vgo').onclick=()=>{B.tijd=1;tekenBeeld();const a=K.aantasting(V.metaal,V.omg,V.besch),m=K.metaal(V.metaal),p=$('#vpred').value,uit=a.mate===0?'niet':a.heftig?'heftig':'langzaam';
-      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(a.uitleg)}</b>${a.mate>0&&m.oxide&&V.besch==='geen'?` ${esc(K.oxidatieVgl(m))}`:''}${p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}${a.mate>0&&V.besch==='geen'?'<br>'+deeltjesKnop(a.heftig?V.metaal+'-water':'ox-'+V.metaal):''}`;
-      caption(esc(a.mate>0&&m.oxide&&V.besch==='geen'?K.oxidatieVgl(m):m.naam),esc(a.uitleg));$('#vpred').value='';};}
+      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(a.uitleg)}</b>${a.mate>0&&m.oxide&&V.besch==='geen'?` ${esc((a.heftig?K.reactie(V.metaal+'-water').vgl:K.oxidatieVgl(m)))}`:''}${p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}${a.mate>0&&V.besch==='geen'?'<br>'+deeltjesKnop(a.heftig?V.metaal+'-water':'ox-'+V.metaal):''}`;
+      caption(esc(a.mate>0&&m.oxide&&V.besch==='geen'?(a.heftig?K.reactie(V.metaal+'-water').vgl:K.oxidatieVgl(m)):m.naam),esc(a.uitleg));$('#vpred').value='';};}
   if(V.modus==='legering'){
     const tk=()=>{$('#vkt').textContent=`${V.karaat} karaat = ${V.karaat} : 24 × 100% = ${fmt(K.karaatNaarProcent(V.karaat))}% goud.`;};tk();
     $('#vl').onchange=e=>{V.legering=e.target.value;V.karaatAan=false;bewaar('vrij',V);zetBeeld({modus:'legering',legering:V.legering});const L=K.legering(V.legering);caption(esc(L.naam),esc(`${L.toepassing}: ${L.eig}.`));};

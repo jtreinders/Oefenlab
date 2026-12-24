@@ -106,13 +106,30 @@ LABS = [
     ('frans', 'futur-proche', 'Werkwoorden', 'Futur proche', 'aller + werkwoord', 'Oefen de Franse futur proche: een vorm van aller met het hele werkwoord. Met uitleg en drie stappen.'),
     ('frans', 'passe-compose-avoir', 'Werkwoorden', 'Passé composé met avoir', 'j’ai mangé', 'Oefen de Franse passé composé met avoir en het voltooid deelwoord. Met uitleg en drie stappen.'),
     ('frans', 'passe-compose-etre', 'Werkwoorden', 'Passé composé met être', 'je suis allé', 'Oefen de Franse passé composé met être: welke werkwoorden en welke uitgang? Met uitleg en drie stappen.'),
+    ('frans', 'imparfait', 'Werkwoorden', 'Imparfait', 'je jouais, il était', 'Oefen de Franse imparfait: stam van de nous-vorm en de uitgangen -ais, -ait, -ions, -iez en -aient. Met uitleg en drie stappen.'),
+    ('frans', 'passe-compose-imparfait', 'Werkwoorden', 'Passé composé of imparfait', 'gebeurtenis of achtergrond', 'Kies tussen passé composé en imparfait: gebeurtenis, beschrijving of gewoonte? Met uitleg, keuzehulp en drie stappen.'),
     ('frans', 'wederkerend', 'Werkwoorden', 'Wederkerende werkwoorden', 'se laver, s’appeler', 'Oefen Franse wederkerende werkwoorden: me, te, se, nous en vous. Met uitleg en drie stappen.'),
+    ('frans', 'werkwoorden-ir-re', 'Werkwoorden', 'Werkwoorden op -ir en -re', 'finir, vendre', 'Oefen de Franse werkwoorden op -ir en -re in de tegenwoordige tijd: finir, choisir, vendre, attendre. Met uitleg en drie stappen.'),
+    ('frans', 'onregelmatig-1', 'Werkwoorden', 'Onregelmatig 1', 'pouvoir, vouloir, devoir, savoir …', 'Oefen de onregelmatige Franse werkwoorden pouvoir, vouloir, devoir, savoir, prendre en venir. Met uitleg en drie stappen.'),
+    ('frans', 'onregelmatig-2', 'Werkwoorden', 'Onregelmatig 2', 'mettre, dire, ouvrir, croire …', 'Oefen de onregelmatige Franse werkwoorden mettre, dire, ouvrir, offrir, connaître, croire, vivre en servir. Met uitleg en drie stappen.'),
+    ('frans', 'imperatif', 'Werkwoorden', 'Impératif', 'écoute, écoutons, écoutez', 'Oefen de Franse gebiedende wijs: écoute, écoutons, écoutez, lève-toi. Met uitleg en drie stappen.'),
+    ('frans', 'futur-simple', 'Werkwoorden', 'Futur simple', 'je parlerai, il sera', 'Oefen de Franse futur simple: regelmatig en met een eigen stam, zoals serai, aurai en irai. Met uitleg en drie stappen.'),
+    ('frans', 'conditionnel', 'Werkwoorden', 'Conditionnel', 'je voudrais, si j’étais', 'Oefen de Franse conditionnel: beleefd vragen, een wens, een raad en zinnen met si. Met uitleg en drie stappen.'),
+    ('frans', 'wederkerend-verleden', 'Werkwoorden', 'Wederkerend: verleden tijd', 'elle s’est levée', 'Oefen Franse wederkerende werkwoorden in de passé composé, met een ontkenning en met een heel werkwoord. Met uitleg en drie stappen.'),
     ('frans', 'bijvoeglijk-naamwoord', 'Woordsoorten', 'Bijvoeglijk naamwoord', 'petit, petite, petits', 'Oefen het Franse bijvoeglijk naamwoord: mannelijk, vrouwelijk en meervoud. Met uitleg en drie stappen.'),
     ('frans', 'bezittelijk', 'Woordsoorten', 'Bezittelijk voornaamwoord', 'mon, ma, mes', 'Oefen de Franse bezittelijke voornaamwoorden mon, ma, mes, ton, son en meer. Met uitleg en drie stappen.'),
     ('frans', 'meervoud', 'Woordsoorten', 'Meervoud', '-s, -x en -aux', 'Oefen het Franse meervoud: -s, -x en -aux. Met uitleg en drie stappen.'),
     ('frans', 'delend-lidwoord', 'Woordsoorten', 'Delend lidwoord', 'du, de la, de l’, des', 'Oefen het Franse delend lidwoord du, de la, de l’ en des. Met uitleg en drie stappen.'),
     ('frans', 'a-de-lidwoord', 'Woordsoorten', 'au, aux, du, des', 'à en de met een lidwoord', 'Oefen à en de met een lidwoord in het Frans: au, aux, du en des. Met uitleg en drie stappen.'),
+    ('frans', 'vergelijken', 'Woordsoorten', 'Vergelijken', 'plus, moins, aussi … que', 'Oefen vergelijken in het Frans: plus, moins, aussi, autant de, meilleur, mieux en de overtreffende trap. Met uitleg en drie stappen.'),
+    ('frans', 'bijwoord', 'Woordsoorten', 'Bijwoord', 'lent, lentement', 'Oefen het Franse bijwoord: lentement, vraiment, patiemment, bien en mal. Bijwoord of bijvoeglijk naamwoord? Met uitleg en drie stappen.'),
+    ('frans', 'voorwerp', 'Woordsoorten', 'Le, la, les, lui, leur', 'je le vois, je lui parle', 'Oefen de Franse voornaamwoorden le, la, l’, les, lui en leur als lijdend en meewerkend voorwerp. Met uitleg en drie stappen.'),
+    ('frans', 'y', 'Woordsoorten', 'Het woordje y', 'j’y vais', 'Oefen het Franse woordje y: wat vervangt het en waar staat het in de zin? Met uitleg en drie stappen.'),
+    ('frans', 'voorzetsels-landen', 'Woordsoorten', 'Voorzetsels bij landen', 'à Paris, en France, au Maroc', 'Oefen de Franse voorzetsels bij steden en landen: à, en, au en aux. Met uitleg en drie stappen.'),
     ('frans', 'vragen', 'Zinsbouw', 'Vragen stellen', 'est-ce que', 'Oefen vragen stellen in het Frans met est-ce que en vraagwoorden. Met uitleg en drie stappen.'),
+    ('frans', 'qui-que', 'Zinsbouw', 'Qui of que', 'le film que je regarde', 'Oefen de Franse betrekkelijke voornaamwoorden qui, que en qu’: plak twee zinnen aan elkaar. Met uitleg en drie stappen.'),
+    ('frans', 'wat-vertalen', 'Zinsbouw', 'Wat vertalen', 'qu’est-ce que, quoi, quel', 'Oefen de vertalingen van wat in het Frans: qu’est-ce qui, qu’est-ce que, que, quoi en quel. Met uitleg en drie stappen.'),
+    ('frans', 'woordvolgorde', 'Zinsbouw', 'Woordvolgorde', 'onderwerp, werkwoord, rest', 'Oefen de Franse woordvolgorde: werkwoorden bij elkaar, ontkenning, bijwoord en voornaamwoord op de goede plek. Met drie stappen.'),
     ('duits', 'perfekt', 'Werkwoorden', 'Perfekt', 'haben/sein + voltooid deelwoord', 'Oefen het Duitse Perfekt: haben of sein met het voltooid deelwoord. Met uitleg en drie stappen.'),
     ('duits', 'praeteritum-sein-haben', 'Werkwoorden', 'Präteritum', 'war en hatte', 'Oefen het Duitse Präteritum van sein en haben: war en hatte. Met uitleg en drie stappen.'),
     ('duits', 'nominativ-akkusativ', 'Woordsoorten', 'Nominativ en Akkusativ', 'der → den', 'Oefen de Duitse eerste en vierde naamval: onderwerp en lijdend voorwerp. Met uitleg en drie stappen.'),
@@ -169,6 +186,11 @@ LABS = [
     ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zakelijke-email', 'Formuleren', 'Zakelijke e-mail', 'aanhef, groet, u of jij', 'Oefen de zakelijke e-mail: aanhef en afsluiting, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Met uitleg en drie stappen.'),
 ]
+# Labs voor de bovenbouw. Ze hebben een eigen docenttekst en staan niet in Grammatica: alles: dat lab is voor de onderbouw,
+# en 'Alle onderdelen door elkaar' zou anders bovenbouwstof mengen.
+BOVENBOUW = {('frans', lab) for lab in (
+    'imparfait passe-compose-imparfait werkwoorden-ir-re onregelmatig-1 onregelmatig-2 imperatif futur-simple conditionnel wederkerend-verleden '
+    'vergelijken bijwoord voorwerp y voorzetsels-landen qui-que wat-vertalen woordvolgorde').split()}
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
@@ -192,7 +214,7 @@ def vormen(vak, lab):
     return re.findall(r"\bvorm:\s*'(\w+)'", (SITE / vak / TALEN[vak]['map'] / f'{lab}.js').read_text(encoding='utf-8'))
 
 
-def opbouw_tekst(t, vv):
+def opbouw_tekst(t, vv, bouw='onderbouw'):
     """Docenttekst over de opbouw, afgeleid uit de werkelijke oefenvormen (issue #1634)."""
     if vv == ['klik', 'kies', 'vul']:
         stappen = 'Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen.'
@@ -213,7 +235,7 @@ def opbouw_tekst(t, vv):
         if 'vul' not in vv:
             stappen += ' De leerling typt hier zelf geen antwoord.'
         vrij = 'Vrij proberen mengt de stappen, zonder beoordeling.'
-    return (f"Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. {stappen} "
+    return (f"Eén onderdeel van {t['van']}, voor de {bouw}. Uitleg geeft de regel met voorbeelden. {stappen} "
             f"Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging "
             f"(niet bij een keuze uit twee). {vrij}")
 
@@ -224,7 +246,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
     if eigen:
         t = {**t, 'sub': eigen['sub']}
     vv = vormen(vak, lab)
-    opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv)
+    opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv, 'bovenbouw (havo/vwo)' if (vak, lab) in BOVENBOUW else 'onderbouw')
     invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
     bronkaarten = bool(eigen and eigen.get('bronkaarten'))
     eigen_css = f'<link rel="stylesheet" href="{eigen['css']}">\n' if eigen and 'css' in eigen else ''
@@ -289,7 +311,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
   <nav class="card andere" aria-label="Andere onderdelen van {t['andere']}">
     <h2>Ander onderdeel oefenen</h2>
     <div class="anderegrid">{''.join(delen)}</div>
-    <p><a href="index.html">Alle onderdelen in één lab: {t['alles']} →</a></p>
+    <p><a href="{'bovenbouw' if (vak, lab) in BOVENBOUW else 'index'}.html">Alle onderdelen in één lab: {'Grammatica bovenbouw: alles' if (vak, lab) in BOVENBOUW else t['alles']} →</a></p>
   </nav>
 
   <details class="card docent uitklap">
@@ -314,24 +336,39 @@ ALLES_TEKST = {
 }
 
 
-def alles_vormen(vak):
+BOVENBOUW_TEKST = {
+    'frans': 'Oefen de Franse grammatica voor havo en vwo bovenbouw in één lab: tijden, voornaamwoorden, vergelijken en zinsbouw. Met uitleg en drie stappen.',
+}
+
+
+def alles_vormen(vak, boven=False):
     """Docenttekst voor Grammatica/Spelling: alles: welke oefenvormen er in de onderdelen van deze taal voorkomen."""
-    gebruikt = {v for x in LABS if x[0] == vak for v in vormen(vak, x[1])}
+    gebruikt = {v for x in LABS if x[0] == vak and (x[:2] in BOVENBOUW) == boven for v in vormen(vak, x[1])}
     namen = [VORMTEKST[v] for v in VORMTEKST if v in gebruikt]
     return (f"Oefenen heeft per onderdeel drie stappen. De oefenvormen zijn {', '.join(namen[:-1])} en {namen[-1]}; "
             "niet elk onderdeel heeft alle vormen (zie Voor de docent in het kleine lab).")
 
 
-def pagina_alles(vak):
-    """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
-    t = TALEN[vak]
-    groepen = [(g, labs) for g, labs in per_groep(vak) if labs]
+def pagina_alles(vak, boven=False):
+    """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen.
+
+    boven: de versie met alleen de labs uit BOVENBOUW (bovenbouw.html). Zonder 'alles door elkaar' (de motor bewaart die
+    voortgang per taal, dus die zou samenvallen met de onderbouw) en zonder 'context' (die zinnen zijn onderbouw)."""
+    t = dict(TALEN[vak])
+    naam, doel, lerenlab = 'index', 'onderbouw', f"{vak}-{t['map']}"
+    beschrijving = ALLES_TEKST[vak]
+    if boven:
+        naam, doel, lerenlab = 'bovenbouw', 'bovenbouw (havo/vwo)', f'{vak}-bovenbouw'
+        t['alles'] = 'Grammatica bovenbouw: alles'
+        beschrijving = BOVENBOUW_TEKST[vak]
+    groepen = [(g, over) for g, ls in per_groep(vak) if (over := [x for x in ls if (x[:2] in BOVENBOUW) == boven])]
     labs = [x for _, ls in groepen for x in ls]
     data_labs = ','.join(l + (':tatoeba' if heeft_tatoeba(vak, l) else '') for _, l, *_ in labs)
     opties = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{l}">{k}</option>' for _, l, _, k, _, _ in ls) + '</optgroup>'
                      for g, ls in groepen)
-    opties = '<option value="alles-door-elkaar">Alle onderdelen door elkaar</option><option value="context">Grammatica in context</option>' + opties
-    data_labs += ',alles-door-elkaar,context'
+    if not boven:
+        opties = '<option value="alles-door-elkaar">Alle onderdelen door elkaar</option><option value="context">Grammatica in context</option>' + opties
+        data_labs += ',alles-door-elkaar,context'
     return f'''<!DOCTYPE html>
 <!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
 <html lang="nl">
@@ -339,8 +376,8 @@ def pagina_alles(vak):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t['alles']} – {t['naam']} | Oefenlab</title>
-<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/index.html">
-<meta name="description" content="{ALLES_TEKST[vak]}">
+<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/{naam}.html">
+<meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
@@ -357,7 +394,7 @@ def pagina_alles(vak):
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
-    <a class="leren-link" href="../../leren/index.html?lab={vak}-{t['map']}">Zo leer je dit</a>
+    <a class="leren-link" href="../../leren/index.html?lab={lerenlab}">Zo leer je dit</a>
   </header>
 
   <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>({len(labs)} onderdelen)</span></div>
@@ -376,8 +413,8 @@ def pagina_alles(vak):
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. {alles_vormen(vak)} Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
-    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
+    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de {doel} in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. {alles_vormen(vak, boven)} Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
+    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>{naam}.html?onderdeel={labs[0][1]}</code>.</p>
     <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{voorlezen(t)}
     <p><b>Invullen.</b> {t['invullen']}</p>
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
@@ -398,6 +435,7 @@ def main():
     pagina_lijst = [(SITE / vak / TALEN[vak]['map'] / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
                     for vak, lab, _, kop, onder, beschrijving in LABS]
     pagina_lijst += [(SITE / vak / TALEN[vak]['map'] / 'index.html', pagina_alles(vak), None) for vak in TALEN]
+    pagina_lijst += [(SITE / vak / TALEN[vak]['map'] / 'bovenbouw.html', pagina_alles(vak, True), None) for vak in BOVENBOUW_TEKST]
     pagina_lijst = [(pad, over_onderdeel(pad.relative_to(SITE).as_posix(), nieuw), lab) for pad, nieuw, lab in pagina_lijst]
     for pad, nieuw, lab in pagina_lijst:
         if lab and not (pad.parent / f'{lab}.js').exists():

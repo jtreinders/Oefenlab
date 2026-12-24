@@ -11,6 +11,26 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const fmt = (value,digits=1) => typeof value==='number'?komma(value,digits):value;
 const tabKeys = {oefen:'Oefenen',vrij:'Vrij proberen',uitleg:'Uitleg'};
 
+// Op een telefoon zijn namen in de tekening te klein: dan staat er een nummer, met de namen in een lijst eronder.
+const smal=matchMedia('(max-width:620px)');
+let namenlijst=null;
+export function nummerNamen(svg,aan){
+  const labels=aan?[...svg.querySelectorAll('.machine-label')]:[], namen=[], r=svg.viewBox.baseVal.width/340*11.5;
+  for(const g of labels){
+    const t=g.querySelector('text');if(!t)continue;
+    namen.push(t.textContent);
+    const eind=t.getAttribute('text-anchor')==='end',x=Math.max(r+3,Math.min(svg.viewBox.baseVal.width-r-3,Number(t.getAttribute('x'))+(eind?-r:r))),y=Math.max(r+3,Number(t.getAttribute('y'))-5);
+    const cirkel=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    for(const [k,w] of Object.entries({cx:x,cy:y,r,fill:'#fff',stroke:'#16233b','stroke-width':r/7}))cirkel.setAttribute(k,w);
+    g.insertBefore(cirkel,t);
+    t.textContent=namen.length;t.setAttribute('x',x);t.setAttribute('y',y+r*.42);t.setAttribute('text-anchor','middle');t.style.cssText=`font-size:${r*1.2}px;font-weight:700`;
+  }
+  if(!namenlijst){namenlijst=document.createElement('ol');namenlijst.className='machine-namen';svg.after(namenlijst);}
+  const html=namen.map((naam,i)=>`<li><b>${i+1}</b><span>${naam}</span></li>`).join('');
+  if(namenlijst.dataset.html!==html){namenlijst.dataset.html=html;namenlijst.innerHTML=html;}
+  namenlijst.hidden=!namen.length;
+}
+
 export function start(modules) {
   const panel=$('#work'), svg=$('#machine'), measures=$('#meting'), select=$('#module');
   const controls=$('#machine-controls'), overlay=$('#overlay'), status=$('#machine-summary'), snapshot=$('#machine-snapshot');
@@ -57,6 +77,7 @@ export function start(modules) {
     svg.innerHTML=defs+(ov?.svg??(custom?custom.draw(time,v,advance):active.draw?.(params,result,t,v)?? `<text x="320" y="185" text-anchor="middle">${active.title}</text>`));
     svg.setAttribute('role','img');
     if(ov?.punten||ov?.labelsUit)oefen.decoreer(svg);
+    nummerNamen(svg,!ov&&!custom&&v.labels&&smal.matches);
     const data=ov?.svg?[]:active.metrics(result,params);
     const dek=ov?.dek??new Set();
     const nextKey=JSON.stringify([tab,ov?.markeer,[...dek],data.map(({name,value,digits,unit})=>[name,fmt(value,digits),unit])]);

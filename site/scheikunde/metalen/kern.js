@@ -282,6 +282,8 @@ export const REACTIES=[
   {id:'cr',naam:'chroom + zuurstof → chroomoxide (rvs)',vgl:'4 Cr(s) + 3 O₂(g) → 2 Cr₂O₃(s)',groep:'Corrosie'},
   {id:'na-water',naam:'natrium + water → natronloog + waterstof',vgl:'2 Na(s) + 2 H₂O(l) → 2 NaOH(aq) + H₂(g)',groep:'Zeer onedel'},
   {id:'k-water',naam:'kalium + water → kaliloog + waterstof',vgl:'2 K(s) + 2 H₂O(l) → 2 KOH(aq) + H₂(g)',groep:'Zeer onedel'},
+  {id:'ca-water',naam:'calcium + water → kalkwater + waterstof',vgl:'Ca(s) + 2 H₂O(l) → Ca(OH)₂(aq) + H₂(g)',groep:'Zeer onedel'},
+  {id:'ba-water',naam:'barium + water → barietwater + waterstof',vgl:'Ba(s) + 2 H₂O(l) → Ba(OH)₂(aq) + H₂(g)',groep:'Zeer onedel'},
   {id:'hoog-co',naam:'hoogoven: koolstof + zuurstof → koolstofmonoxide',vgl:VGL.co,groep:'IJzer en staal'},
   {id:'hoog-fe',naam:'hoogoven: ijzeroxide + koolstofmonoxide → ijzer',vgl:VGL.hoogoven,groep:'IJzer en staal'},
   {id:'staal',naam:'staal maken: koolstof uit ruwijzer verbrandt',vgl:'C(s) + O₂(g) → CO₂(g)',groep:'IJzer en staal'},
