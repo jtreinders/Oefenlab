@@ -12381,6 +12381,28 @@
     ]
   },
   {
+    "id": "abs-remcircuit-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in het remcircuit van ABS",
+    "omschrijving": "Bij ABS zie je nu hoe twee kleppen en een pomp de remdruk opbouwen, vasthouden en verlagen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Auto: remmen, sturen en veren",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2199
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/app.js",
+      "techniek/autotechnieklab/beeld.js",
+      "techniek/autotechnieklab/lessen.js",
+      "techniek/autotechnieklab/model.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
