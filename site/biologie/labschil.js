@@ -22,6 +22,7 @@
    Een scène {type:'foto', id} toont een foto met bronvermelding.
    ===================================================================== */
 import { fmt, controleer, kiesVraag } from './labkern.js';
+import '../gedeeld/uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -254,13 +255,17 @@ export function startLab(L) {
     $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wex" role="group" aria-label="Onderwerp">${L.reeksen.map((x, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${x.n}</button>`).join('')}</div>
       <div class="wprog">Stap ${WI + 1} van ${r.stappen.length}<span class="wdots">${r.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+      ${L.hulp ? UitlegHulp.html(w.id, L.hulp, { titel: w.t, laatste: eind && WR === L.reeksen.length - 1 }) : ''}
       <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI ? '' : 'disabled'}>← Vorige</button><button type="button" class="btn" id="wvol">${!eind ? 'Volgende →' : WR < L.reeksen.length - 1 ? 'Volgend onderwerp →' : 'Naar Oefenen →'}</button><button type="button" class="btn sec" id="walles">${SPEELT ? '■ Stop' : '▶ Speel alles af'}</button></div>${legUit('Leg uit: wat zie je in het beeld?', r.legUit, 'lu-uitleg-' + WR)}</section>${L.naslag || ''}`;
     document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaStap(0); });
     document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaStap(+b.dataset.w));
     $('#wvor').onclick = () => gaStap(WI - 1);
     $('#wvol').onclick = () => { if (!eind) gaStap(WI + 1); else if (WR < L.reeksen.length - 1) { WR++; gaStap(0); } else kiesTab('oefen'); };
     $('#walles').onclick = () => { if (SPEELT) { stopSpelen(); renderUitleg(); } else speel('alles'); };
+    if (L.hulp) UitlegHulp.koppel({ gaNaar: gaNaarStap });
   }
+  /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js, alleen als het lab `hulp` meegeeft): naar een stap via zijn vaste ID. */
+  function gaNaarStap(id) { L.reeksen.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaStap(si); } })); }
   document.addEventListener('keydown', e => {
     if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
     if (e.key === 'ArrowRight' && WI < L.reeksen[WR].stappen.length - 1) gaStap(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaStap(WI - 1);
@@ -271,5 +276,6 @@ export function startLab(L) {
   if (lijst) lijst.innerHTML = Object.values({ ...L.fotos, ...L.tekeningen }).map(f => `<li>${f.titel}: ${f.maker}, <a href="${f.licentieUrl}">${f.licentie}</a>, <a href="${f.bron}">bron</a>${f.bewerking ? ` (${f.bewerking})` : ''}</li>`).join('');
   maat();
   let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg'].includes(u)) t = u; } catch (e) { /* gewone start */ }
-  kiesTab(t); requestAnimationFrame(lus);
+  const hervat = L.hulp ? UitlegHulp.hervat() : null;
+  kiesTab(hervat ? 'uitleg' : t); if (hervat) gaNaarStap(hervat); requestAnimationFrame(lus);
 }

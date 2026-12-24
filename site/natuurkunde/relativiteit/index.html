@@ -96,6 +96,8 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import { voertuigDefs, teken as tekenVoertuig } from '../../gedeeld/voertuigen.js';
 const { fmt, fmtE } = M;
 
@@ -638,34 +640,34 @@ function renderVrij() {
    ===================================================================== */
 const REEKSEN = [
   { n: 'Klassiek relatief', stappen: [
-    { t: 'Geen absolute snelheid', p: 'In een trein die met constante snelheid rijdt, merk je niets van de beweging. Een bal valt gewoon recht naar beneden. Er is <b>geen absolute snelheid</b>: snelheid is altijd ten opzichte van iets.', sc: { type: 'trein', stelsel: 'trein' } },
-    { t: 'Het relativiteitsbeginsel', p: 'Vanaf het perron beschrijft de bal een boog. Beide beschrijvingen kloppen. Natuurwetten zien er voor elke waarnemer die met constante snelheid beweegt hetzelfde uit: het <b>relativiteitsbeginsel</b>.', sc: { type: 'trein', stelsel: 'perron' } },
-    { t: 'De galileitransformatie', p: 'Een agent en de bestuurder van een Bentley meten de plek van een Audi vanaf hun eigen plek. Ze vertalen dat met de <b>galileitransformatie</b>: x\' = x − u·t en t\' = t.', sc: { type: 'weg', vA: 30, vB: 18, tEind: 4 } },
-    { t: 'Versnelling is absoluut', p: 'Een constante snelheid voel je niet, een verandering van snelheid wel: bij het optrekken van een vliegtuig duwt de stoel in je rug. Versnelling, kracht en massa zijn klassiek absoluut.', sc: { type: 'energie', grafiek: 'v' } }] },
+    { id: 'kl-geen-absolute-snelheid', t: 'Geen absolute snelheid', p: 'In een trein die met constante snelheid rijdt, merk je niets van de beweging. Een bal valt gewoon recht naar beneden. Er is <b>geen absolute snelheid</b>: snelheid is altijd ten opzichte van iets.', sc: { type: 'trein', stelsel: 'trein' } },
+    { id: 'kl-relativiteitsbeginsel', t: 'Het relativiteitsbeginsel', p: 'Vanaf het perron beschrijft de bal een boog. Beide beschrijvingen kloppen. Natuurwetten zien er voor elke waarnemer die met constante snelheid beweegt hetzelfde uit: het <b>relativiteitsbeginsel</b>.', sc: { type: 'trein', stelsel: 'perron' } },
+    { id: 'kl-galileitransformatie', t: 'De galileitransformatie', p: 'Een agent en de bestuurder van een Bentley meten de plek van een Audi vanaf hun eigen plek. Ze vertalen dat met de <b>galileitransformatie</b>: x\' = x − u·t en t\' = t.', sc: { type: 'weg', vA: 30, vB: 18, tEind: 4 } },
+    { id: 'kl-versnelling-absoluut', t: 'Versnelling is absoluut', p: 'Een constante snelheid voel je niet, een verandering van snelheid wel: bij het optrekken van een vliegtuig duwt de stoel in je rug. Versnelling, kracht en massa zijn klassiek absoluut.', sc: { type: 'energie', grafiek: 'v' } }] },
   { n: 'De lichtsnelheid', stappen: [
-    { t: 'Kogels', p: 'Een kogel uit een vliegtuig krijgt de snelheid van het vliegtuig mee: 500 + 300 = 800 m/s volgens de grond. Als licht uit kogeltjes zou bestaan, zou het ook zo gaan.', sc: { type: 'golven', soort: 'kogels', b: 0.6 } },
-    { t: 'Golven in een medium', p: 'Geluid krijgt de snelheid van de bron niet mee: het gaat door de lucht. Maar wie door de lucht beweegt, meet vóór en achter een <b>andere</b> geluidssnelheid.', sc: { type: 'golven', soort: 'geluid', b: 0.6 } },
-    { t: 'Licht', p: 'Licht doet geen van beide. Uit de theorie van Maxwell en uit metingen blijkt: <b>iedere waarnemer meet dezelfde lichtsnelheid c</b>, hoe de bron of de waarnemer ook beweegt.', sc: { type: 'golven', soort: 'licht', b: 0.6 } },
-    { t: 'Michelson en Morley', p: 'Men dacht dat licht een golf was in de <b>ether</b>. Dan zou het interferentiepatroon verschuiven als de opstelling draait. Michelson en Morley vonden in 1887 geen verschuiving.', sc: { type: 'mm' } },
-    { t: 'Twee postulaten', p: 'Einstein schafte de ether af en ging uit van twee postulaten: <b>1. het relativiteitsbeginsel</b> en <b>2. de lichtsnelheid is voor elke waarnemer gelijk</b>. Daaruit volgt de speciale relativiteitstheorie.', sc: { type: 'golven', soort: 'licht', b: 0.3 } }] },
+    { id: 'c-kogels', t: 'Kogels', p: 'Een kogel uit een vliegtuig krijgt de snelheid van het vliegtuig mee: 500 + 300 = 800 m/s volgens de grond. Als licht uit kogeltjes zou bestaan, zou het ook zo gaan.', sc: { type: 'golven', soort: 'kogels', b: 0.6 } },
+    { id: 'c-golven-medium', t: 'Golven in een medium', p: 'Geluid krijgt de snelheid van de bron niet mee: het gaat door de lucht. Maar wie door de lucht beweegt, meet vóór en achter een <b>andere</b> geluidssnelheid.', sc: { type: 'golven', soort: 'geluid', b: 0.6 } },
+    { id: 'c-licht', t: 'Licht', p: 'Licht doet geen van beide. Uit de theorie van Maxwell en uit metingen blijkt: <b>iedere waarnemer meet dezelfde lichtsnelheid c</b>, hoe de bron of de waarnemer ook beweegt.', sc: { type: 'golven', soort: 'licht', b: 0.6 } },
+    { id: 'c-michelson-morley', t: 'Michelson en Morley', p: 'Men dacht dat licht een golf was in de <b>ether</b>. Dan zou het interferentiepatroon verschuiven als de opstelling draait. Michelson en Morley vonden in 1887 geen verschuiving.', sc: { type: 'mm' } },
+    { id: 'c-twee-postulaten', t: 'Twee postulaten', p: 'Einstein schafte de ether af en ging uit van twee postulaten: <b>1. het relativiteitsbeginsel</b> en <b>2. de lichtsnelheid is voor elke waarnemer gelijk</b>. Daaruit volgt de speciale relativiteitstheorie.', sc: { type: 'golven', soort: 'licht', b: 0.3 } }] },
   { n: 'Tijdrek en lengtekrimp', stappen: [
-    { t: 'De lichtklok', p: 'Een lichtklok tikt als een lichtflits tussen twee spiegels heen en weer gaat. Bij een bewegende klok gaat het licht schuin: een langere weg met dezelfde snelheid c. Een tik duurt dus langer: <b>tijdrek</b>.', sc: { type: 'lichtklok', b: 0.6 } },
-    { t: 'De gammafactor', p: 'Met Pythagoras volgt Δt\' = γ·Δt met <b>γ = 1/√(1 − v²/c²)</b>. γ is altijd minstens 1 en wordt pas groot dichtbij de lichtsnelheid.', sc: { type: 'gamma', b: 0.6 } },
-    { t: 'Alle klokken', p: 'Als alleen de lichtklok langzamer zou lopen, kon je je absolute snelheid meten. Dat mag niet. Dus lopen <b>alle</b> bewegende klokken langzamer: ook een hartslag en het verval van deeltjes.', sc: { type: 'lichtklok', b: 0.9 } },
-    { t: 'Muonen', p: 'Muonen uit kosmische straling leven kort. Zonder tijdrek zou bijna geen muon de grond halen. Door tijdrek leven ze voor ons γ keer zo lang, en dat meten we echt.', sc: { type: 'muon', b: 0.98, rel: true } },
-    { t: 'Lengtekrimp', p: 'Voor het muon zelf is er geen tijdrek. Voor het muon is de atmosfeer γ keer zo dun: <b>lengtekrimp</b>, L\' = L/γ. Een bewegend voorwerp is korter in de bewegingsrichting.', sc: { type: 'krimp', b: 0.8, L: 60 } }] },
+    { id: 'tr-lichtklok', t: 'De lichtklok', p: 'Een lichtklok tikt als een lichtflits tussen twee spiegels heen en weer gaat. Bij een bewegende klok gaat het licht schuin: een langere weg met dezelfde snelheid c. Een tik duurt dus langer: <b>tijdrek</b>.', sc: { type: 'lichtklok', b: 0.6 } },
+    { id: 'tr-gammafactor', t: 'De gammafactor', p: 'Met Pythagoras volgt Δt\' = γ·Δt met <b>γ = 1/√(1 − v²/c²)</b>. γ is altijd minstens 1 en wordt pas groot dichtbij de lichtsnelheid.', sc: { type: 'gamma', b: 0.6 } },
+    { id: 'tr-alle-klokken', t: 'Alle klokken', p: 'Als alleen de lichtklok langzamer zou lopen, kon je je absolute snelheid meten. Dat mag niet. Dus lopen <b>alle</b> bewegende klokken langzamer: ook een hartslag en het verval van deeltjes.', sc: { type: 'lichtklok', b: 0.9 } },
+    { id: 'tr-muonen', t: 'Muonen', p: 'Muonen uit kosmische straling leven kort. Zonder tijdrek zou bijna geen muon de grond halen. Door tijdrek leven ze voor ons γ keer zo lang, en dat meten we echt.', sc: { type: 'muon', b: 0.98, rel: true } },
+    { id: 'tr-lengtekrimp', t: 'Lengtekrimp', p: 'Voor het muon zelf is er geen tijdrek. Voor het muon is de atmosfeer γ keer zo dun: <b>lengtekrimp</b>, L\' = L/γ. Een bewegend voorwerp is korter in de bewegingsrichting.', sc: { type: 'krimp', b: 0.8, L: 60 } }] },
   { n: 'Ruimtetijd', stappen: [
-    { t: 'Een ruimtetijddiagram', p: 'Zet plaats (in lichtseconden) en tijd (in seconden) tegen elkaar uit. Een lichtpuls is dan een lijn onder 45°. De t\'-as van B is de baan van B zelf.', sc: { type: 'ruimtetijd', b: 0.5, x: 2, t: 2.5, modus: 'galilei' } },
-    { t: 'Galilei klopt niet voor licht', p: 'Bij galilei kantelt alleen de t\'-as. Dan ligt de lichtpuls voor B niet meer midden tussen zijn assen: B zou een andere lichtsnelheid meten.', sc: { type: 'ruimtetijd', b: 0.5, x: 2, t: 2.5, modus: 'galilei' } },
-    { t: 'De assen van Einstein', p: 'In de relativiteitstheorie kantelt ook de x\'-as, over dezelfde hoek. Dan ligt de lichtpuls voor allebei midden tussen de assen. Lees x\' en t\' af met lijnen evenwijdig aan de groene assen.', sc: { type: 'ruimtetijd', b: 0.5, x: 1.9, t: 1.6, modus: 'lorentz' } },
-    { t: 'Gelijktijdigheid is relatief', p: 'Twee gebeurtenissen die voor A tegelijk zijn, liggen voor B op verschillende t\'. Wat gelijktijdig is, hangt af van de waarnemer.', sc: { type: 'ruimtetijd', b: 0.5, x: 0.5, t: 1.5, x2: 3, modus: 'lorentz' } },
-    { t: 'De lorentztransformatie', p: 'Met c = 1: <b>x\' = γ(x − β·t)</b> en <b>t\' = γ(t − β·x)</b>, met β = v/c. Bij kleine snelheden wordt dat weer de galileitransformatie.', sc: { type: 'ruimtetijd', b: 0.6, x: 3, t: 3.3, modus: 'lorentz' } }] },
+    { id: 'rt-diagram', t: 'Een ruimtetijddiagram', p: 'Zet plaats (in lichtseconden) en tijd (in seconden) tegen elkaar uit. Een lichtpuls is dan een lijn onder 45°. De t\'-as van B is de baan van B zelf.', sc: { type: 'ruimtetijd', b: 0.5, x: 2, t: 2.5, modus: 'galilei' } },
+    { id: 'rt-galilei-klopt-niet', t: 'Galilei klopt niet voor licht', p: 'Bij galilei kantelt alleen de t\'-as. Dan ligt de lichtpuls voor B niet meer midden tussen zijn assen: B zou een andere lichtsnelheid meten.', sc: { type: 'ruimtetijd', b: 0.5, x: 2, t: 2.5, modus: 'galilei' } },
+    { id: 'rt-assen-einstein', t: 'De assen van Einstein', p: 'In de relativiteitstheorie kantelt ook de x\'-as, over dezelfde hoek. Dan ligt de lichtpuls voor allebei midden tussen de assen. Lees x\' en t\' af met lijnen evenwijdig aan de groene assen.', sc: { type: 'ruimtetijd', b: 0.5, x: 1.9, t: 1.6, modus: 'lorentz' } },
+    { id: 'rt-gelijktijdigheid', t: 'Gelijktijdigheid is relatief', p: 'Twee gebeurtenissen die voor A tegelijk zijn, liggen voor B op verschillende t\'. Wat gelijktijdig is, hangt af van de waarnemer.', sc: { type: 'ruimtetijd', b: 0.5, x: 0.5, t: 1.5, x2: 3, modus: 'lorentz' } },
+    { id: 'rt-lorentz', t: 'De lorentztransformatie', p: 'Met c = 1: <b>x\' = γ(x − β·t)</b> en <b>t\' = γ(t − β·x)</b>, met β = v/c. Bij kleine snelheden wordt dat weer de galileitransformatie.', sc: { type: 'ruimtetijd', b: 0.6, x: 3, t: 3.3, modus: 'lorentz' } }] },
   { n: 'Magnetisme, massa en licht', stappen: [
-    { t: 'Magnetisme is relatief', p: 'Een elektron dat naast een stroomdraad meebeweegt, wordt door de lorentzkracht naar de draad getrokken.', sc: { type: 'draad', stelsel: 'lab' } },
-    { t: 'Vanuit het elektron', p: 'Vanuit het elektron is v = 0: geen lorentzkracht. Maar het positieve rooster beweegt en is gekrompen. De draad is voor het elektron <b>positief geladen</b> en trekt het aan: een elektrische kracht.', sc: { type: 'draad', stelsel: 'elektron' } },
-    { t: 'Massa groeit', p: 'Bij een constante kracht neemt de snelheid steeds minder snel toe. De waargenomen massa groeit: <b>m\' = γ·m</b>. Zo kom je nooit boven c.', sc: { type: 'energie', grafiek: 'v', b: 0.9 } },
-    { t: 'Energie', p: 'De totale energie is <b>E = γ·m·c²</b>, de rustenergie m·c². De kinetische energie is <b>(γ − 1)·m·c²</b>. Bij kleine snelheid is dat weer ½mv².', sc: { type: 'energie', grafiek: 'ek', b: 0.8 } },
-    { t: 'Licht', p: 'Een deeltje met massa kan c nooit halen: dat kost oneindig veel energie. Fotonen gaan wel met c: hun <b>rustmassa is nul</b>.', sc: { type: 'energie', grafiek: 'ek', b: 0.98 } }] }
+    { id: 'mm-magnetisme-relatief', t: 'Magnetisme is relatief', p: 'Een elektron dat naast een stroomdraad meebeweegt, wordt door de lorentzkracht naar de draad getrokken.', sc: { type: 'draad', stelsel: 'lab' } },
+    { id: 'mm-vanuit-elektron', t: 'Vanuit het elektron', p: 'Vanuit het elektron is v = 0: geen lorentzkracht. Maar het positieve rooster beweegt en is gekrompen. De draad is voor het elektron <b>positief geladen</b> en trekt het aan: een elektrische kracht.', sc: { type: 'draad', stelsel: 'elektron' } },
+    { id: 'mm-massa-groeit', t: 'Massa groeit', p: 'Bij een constante kracht neemt de snelheid steeds minder snel toe. De waargenomen massa groeit: <b>m\' = γ·m</b>. Zo kom je nooit boven c.', sc: { type: 'energie', grafiek: 'v', b: 0.9 } },
+    { id: 'mm-energie', t: 'Energie', p: 'De totale energie is <b>E = γ·m·c²</b>, de rustenergie m·c². De kinetische energie is <b>(γ − 1)·m·c²</b>. Bij kleine snelheid is dat weer ½mv².', sc: { type: 'energie', grafiek: 'ek', b: 0.8 } },
+    { id: 'mm-fotonen', t: 'Licht', p: 'Een deeltje met massa kan c nooit halen: dat kost oneindig veel energie. Fotonen gaan wel met c: hun <b>rustmassa is nul</b>.', sc: { type: 'energie', grafiek: 'ek', b: 0.98 } }] }
 ];
 const REEKS_LU = [
   ['De stippellijn is de baan van de bal in het gekozen stelsel.'],
@@ -699,6 +701,7 @@ function renderUitleg() {
     <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
@@ -720,13 +723,16 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
-(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } const h = UitlegHulp.hervat(); kiesTab(h ? 'uitleg' : t); if (h) gaNaarStap(h); })();
 
 /* ---------- Echt bekeken: een echt beeld over de tekening (bestanden in media/, bron eronder) ---------- */
 function toonEcht(lijst, i = 0) {
