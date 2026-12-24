@@ -12884,5 +12884,27 @@
       "frans/literatuur/app.js",
       "frans/literatuur/gegevens.js"
     ]
+  },
+  {
+    "id": "dna-naar-eiwit",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Van DNA naar eiwit",
+    "omschrijving": "Volg een gen van de celkern tot het ribosoom. Zoek codons op, verander één base en zie meteen wat er met het eiwit gebeurt. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2234
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/index.html",
+      "biologie/dna-naar-eiwit/lab.js",
+      "biologie/dna-naar-eiwit/vragen.js",
+      "biologie/dna-naar-eiwit/inhoud.js"
+    ]
   }
 ]

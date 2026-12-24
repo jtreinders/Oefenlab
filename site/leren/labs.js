@@ -149,6 +149,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'zintuigen', ld: ['prikkel', 'evenwicht', 'gehoor', 'oog', 'licht', 'zien'] }] },
   { id: 'dna-kopieren', titel: 'DNA kopiëren en lezen', vak: 'biologie', bestand: '../biologie/dna-kopieren/index.html', oefen: 'tab',
     banken: [{ bank: 'dna-kopieren', ld: ['bouw', 'replicatie', 'mtdna', 'pcr', 'profiel', 'sequencen'] }] },
+  { id: 'dna-naar-eiwit', titel: 'Van DNA naar eiwit', vak: 'biologie', bestand: '../biologie/dna-naar-eiwit/index.html', oefen: 'tab',
+    banken: [{ bank: 'dna-naar-eiwit', ld: ['transcriptie', 'splicing', 'translatie', 'code', 'mutatie', 'herstel'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 

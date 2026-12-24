@@ -3139,6 +3139,13 @@ window.ONDERDELEN = [
     bestand: "biologie/dna-kopieren/index.html"
   },
   {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Van DNA naar eiwit", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Schrijf een gen over en volg het ribosoom. Wat doet één andere base met het eiwit?", zoektekst: "transcriptie, translatie, RNA, mRNA, pre-mRNA, tRNA, rRNA, RNA-polymerase, promotor, TATA-box, matrijsstreng, coderende streng, uracil, cap, poly-A-staart, splicing, alternatieve splicing, exon, intron, ribosoom, codon, anticodon, genetische code, startcodon, stopcodon, aminozuur, peptidebinding, eiwitsynthese, mutatie, puntmutatie, substitutie, deletie, insertie, leesraam, chromosoommutatie, inversie, duplicatie, translocatie, genoommutatie, polyploïdie, mutageen, proto-oncogen, tumorsuppressorgen, kanker, DNA-herstel, sikkelcelziekte.",
+    plaatje: "img/dna-naar-eiwit.jpg",
+    bestand: "biologie/dna-naar-eiwit/index.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
