@@ -12817,5 +12817,26 @@
       "biologie/zintuigen/vragen.js",
       "biologie/zintuigen/inhoud.js"
     ]
+  },
+  {
+    "id": "duurzame-ontwikkeling-biobrandstof",
+    "publicatiedatum": null,
+    "titel": "Rijden op planten en goed leven binnen één aarde",
+    "omschrijving": "In Energietransitie volg je de koolstof bij biobrandstof uit koolzaad, suikerbiet, frituurvet en algen. In Voetafdruk zoek je welke landen goed leven binnen één aarde.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2225
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/bio.js",
+      "aardrijkskunde/voetafdruk/lab.js",
+      "aardrijkskunde/voetafdruk/inhoud.js"
+    ]
   }
 ]

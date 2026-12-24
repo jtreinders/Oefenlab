@@ -84,3 +84,5 @@ export const WIE = {
   sam: { naam: 'Sam', tekst: 'Sam woont in een oud huis waar het tocht. Hij eet bijna elke dag vlees. Zijn vader brengt hem vaak met de auto. Vliegen doet het gezin nooit. Sam doucht lang. Hij krijgt af en toe nieuwe kleren en doet met zijn telefoon tot die echt stuk is.' },
   noor: { naam: 'Noor', tekst: 'Noor woont in een nieuw huis. Ze eet bijna nooit vlees en pakt altijd de fiets. Elk jaar maakt ze met haar ouders een verre vliegreis. Ze doucht kort. Ze krijgt heel vaak nieuwe kleren en heeft graag de nieuwste telefoon.' }
 };
+// Index van menselijke ontwikkeling (HDI) in 2023: UNDP, Human Development Report 2025, tabel 1. Loopt van 0 tot 1.
+export const HDI = {ARG: .865, BGD: .685, BEL: .951, BRA: .786, CAN: .939, CHL: .878, CHN: .797, COL: .788, COD: .522, DEU: .959, EGY: .754, ETH: .497, FRA: .92, GHA: .628, GRC: .908, IND: .685, IDN: .728, ITA: .915, JPN: .925, KEN: .628, MEX: .789, NLD: .955, NPL: .622, NER: .419, NGA: .56, NOR: .97, UZB: .74, PER: .794, POL: .906, ROU: .845, RUS: .832, ESP: .918, TUN: .746, TUR: .853, GBR: .946, USA: .938, VNM: .766, ZAF: .741, SWE: .959, CHE: .97};
