@@ -110,7 +110,7 @@ const speler=new Afspeler(svg,{stil:STIL,kleur:{vak:VAK},opBeeld:(i,n,speelt)=>{
 }});
 $('#aspeel').onclick=()=>{if(!speler.frames)return;speler.speelt?speler.pauze():speler.speel();};
 $('#avor').onclick=()=>speler.vorige();
-$('#avol').onclick=()=>{speler.stop();speler.volgende();};
+$('#avol').onclick=()=>{speler.stapVerder();};
 $('#aopn').onclick=()=>speler.naar(0);
 function laad(sid,rid,i=0){const f=K.mechanisme(sid,rid);if(!f){leeg('Geen reactie');return;}speler.laad(f);if(i)speler.naar(i);}
 function leeg(tekst){speler.stop();speler.frames=null;svg.innerHTML=`<text x="300" y="170" text-anchor="middle" font-size="20" fill="#5b6558" font-family="Kalam, cursive">${esc(tekst)}</text>`;

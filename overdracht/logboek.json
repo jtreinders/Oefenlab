@@ -11920,6 +11920,35 @@
     ]
   },
   {
+    "id": "aardrijkskunde-ho-animaties-20261224",
+    "publicatiedatum": null,
+    "titel": "Aardrijkskunde en hoger onderwijs: beelden die meer laten zien",
+    "omschrijving": "Je ziet nu een pakketje lucht over de berg trekken, een rivier die in de buitenbocht sneller stroomt en een gletsjer die stenen meeneemt. In Spectroscopie trilt de binding die bij een IR-band hoort.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Verdieping, Weerlab en hoger onderwijs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2179
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/weerlab/beeld/landschap.js",
+      "aardrijkskunde/weerlab/style.css",
+      "hoger-onderwijs/additie/animatie.js",
+      "hoger-onderwijs/additie/index.html",
+      "hoger-onderwijs/aromatische-substitutie/index.html",
+      "hoger-onderwijs/aromatische-substitutie/kern.js",
+      "hoger-onderwijs/reactiemechanismen/animaties.js",
+      "hoger-onderwijs/reactiemechanismen/index.html",
+      "hoger-onderwijs/spectroscopie/index.html",
+      "hoger-onderwijs/spectroscopie/kern.js"
+    ]
+  },
+  {
     "id": "gaswisseling-vernieuwd",
     "publicatiedatum": null,
     "titel": "Gaswisseling en hemoglobine flink uitgebreid",
