@@ -69,3 +69,11 @@ test('werkelijk 2D-dunnedarmmodel: bloed en lymfe gescheiden, animatie blijft be
   assert.match(deel,/kinds\[i%2\]/);
   assert.doesNotMatch(deel,/vetzuren/);
 });
+
+test('samenvatting en legenda zijn consistent met bloed en lymfe; maltase verteert alleen maltose',()=>{
+ const head=lees('d_head.js'),trip=lees('d_trip.js');
+ assert.match(head,/opname = door de darmwand het lichaam in/);
+ assert.match(trip,/<b>opgenomen<\/b> via bloed of lymfe/);
+ assert.match(trip,/'malt','wand van de dunne darm','dunne darm','maltose','glucose'/);
+ assert.match(trip,/peptidasen.*eiwitstukjes af tot aminozuren/);
+});

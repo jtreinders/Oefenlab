@@ -13478,14 +13478,15 @@
     "id": "spijsvertering-vertering-opname",
     "publicatiedatum": null,
     "titel": "Spijsvertering: verteren is iets anders dan opnemen",
-    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen.",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen. De enzymtabel onderscheidt maltase en peptidasen.",
     "vak": "biologie",
     "lab": "biologie/spijsvertering/spijsverteringslab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2290
+      2290,
+      2295
     ],
     "status": "concept",
     "publicatiebewijs": null,

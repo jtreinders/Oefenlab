@@ -72,7 +72,7 @@ $$('#dim button').forEach(b=>b.onclick=()=>setDim(b.dataset.d));
 /* ---------- uitleg ---------- */
 const ENZROWS=[['amy','speekselklieren','mond','zetmeel','maltose (2 glucose aan elkaar)','≈ 7'],['pep','maagwand','maag','eiwit','kortere stukjes eiwit','≈ 2'],
  ['amy2','alvleesklier','dunne darm','zetmeel','maltose','≈ 8'],['prot','alvleesklier','dunne darm','eiwit','aminozuren','≈ 8'],
- ['lip','alvleesklier','dunne darm','vet','vetzuren en glycerol','≈ 8'],['malt','wand van de dunne darm','dunne darm','maltose, stukjes eiwit','glucose, aminozuren','≈ 8']];
+ ['lip','alvleesklier','dunne darm','vet','vetzuren en glycerol','≈ 8'],['malt','wand van de dunne darm','dunne darm','maltose','glucose','≈ 8']];
 function lockFigure(){
   /* klein, statisch slot-sleutelplaatje */
   const kinds=[['zetmeel','#4f8fd0','{amy2}'],['eiwit','#8c5bc4','{prot}'],['vet','#d17a2c','{lip}']];
@@ -89,7 +89,7 @@ function renderUitleg(){
   <div class="ulay mt">
    <div class="stage" id="uFig"></div>
    <div class="card"><h2>De weg van het voedsel</h2>
-    <p>Je eten legt in één tot drie dagen ongeveer 9 meter af. Onderweg wordt het <b>kleiner gemaakt</b>, <b>afgebroken</b> door enzymen en <b>opgenomen</b> in je bloed. Wat overblijft, gaat eruit.</p>
+    <p>Je eten legt in één tot drie dagen ongeveer 9 meter af. Onderweg wordt het <b>kleiner gemaakt</b>, <b>afgebroken</b> door enzymen en <b>opgenomen</b> via bloed of lymfe. Wat overblijft, gaat eruit.</p>
     <ol class="route">${ORDER.map((k,i)=>`<li><span class="num">${i+1}</span><div><button data-go="${k}">${ORG[k].n}</button><p>${tx(ORG[k].kort)} <span class="small">(${ORG[k].tijd})</span></p></div></li>`).join('')}</ol>
     <p class="small">Klik op een orgaan om het in <b>Vrij proberen</b> van dichtbij te bekijken.</p>
    </div></div>
@@ -115,7 +115,7 @@ function renderUitleg(){
    <div class="proc">
     <div><b>Temperatuur</b><p>Enzymen in je lichaam werken het snelst bij ongeveer 37 °C. Bij kou bewegen de deeltjes langzaam: het enzym werkt traag maar is niet kapot. Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het werkt dan nooit meer.</p></div>
     <div><b>Zuurgraad (pH)</b><p>Elk enzym heeft een eigen beste pH. ${tx('{Pep}')} werkt in de zure maag (pH 2). De enzymen in de dunne darm werken het best bij pH 8.</p></div>
-    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. De verteringsproducten kunnen door de darmwand worden opgenomen, via bloed of lymfe.</p></div>
+    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Maltase breekt maltose af tot glucose; andere enzymen in de darmwand (peptidasen) breken kleine eiwitstukjes af tot aminozuren. De verteringsproducten kunnen door de darmwand worden opgenomen, via bloed of lymfe.</p></div>
    </div>
    <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
     <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
