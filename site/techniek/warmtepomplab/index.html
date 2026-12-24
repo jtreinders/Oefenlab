@@ -71,6 +71,9 @@
 .wp-foto img{display:block;width:100%;height:auto;border-radius:6px}
 .wp-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#163749;color:#fff;font-weight:700;box-shadow:0 0 0 1px #163749}
 .wp-fotos figcaption{margin-top:7px;line-height:1.45}
+.wp-onderdeelfoto figure{margin:8px 0;max-width:380px}
+.wp-onderdeelfoto img{display:block;width:100%;height:auto;border-radius:6px}
+.wp-onderdeelfoto figcaption{line-height:1.45;margin-top:8px;overflow-wrap:anywhere}
 @media(max-width:520px){.wp-fotos{grid-template-columns:1fr}}
 .smalwaarden{display:none;list-style:none;margin:0;padding:8px 12px;font-size:1rem;line-height:1.35}.smalwaarden li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--ol-line)}.smalwaarden b{white-space:nowrap}.smalwaarden .heet{color:#9a3412}.smalwaarden .koud{color:#1e4e8c}
 @media (max-width:620px){.smalwaarden:not(:empty){display:block}}
@@ -468,6 +471,17 @@ function bindCompressor(){
 }
 
 /* ---------- Doorsneden: warmtewisselaars, filterdroger en expansieventiel ---------- */
+const COMPONENT_FOTOS={
+  condensor:{bestand:'koelunit-condensor-filterdroger.jpg',w:932,h:981,maker:'AnyNameWillExpire',bron:'Condensing_Unit.jpg',licentie:'4.0',x:52,y:20,alt:'Een compacte koelunit met achter de compressor een ventilator en condensor.',tekst:'Achter de zwarte compressor zit een condensor met ventilator (stip 1). In deze koelunit geeft de condensor warmte af aan lucht, niet aan verwarmingswater. De buizen zelf zijn grotendeels verborgen.'},
+  verdamper:{bestand:'verdamper-echoray.jpg',w:800,h:600,maker:'Echoray',bron:'Verdampfer.jpg',licentie:'3.0',x:69,y:38,alt:'Een verdamper van een koelinstallatie met een ronde ventilator en koperen aansluiting.',tekst:'Een echte luchtverdamper van een koelinstallatie. De ventilator (stip 1) voert lucht langs de koude warmtewisselaar; de verdampende vloeistof zit binnenin en is op de foto niet zichtbaar.'},
+  filterdroger:{bestand:'koelunit-condensor-filterdroger.jpg',w:932,h:981,maker:'AnyNameWillExpire',bron:'Condensing_Unit.jpg',licentie:'4.0',x:91,y:66,alt:'Een compacte koelunit met rechts een lichtgrijze cilindervormige filterdroger met stroomrichtingspijl.',tekst:'De filterdroger is de grijze cilinder rechts (stip 1). De pijl op de behuizing geeft de stroomrichting aan. Binnenin bindt het droogmiddel vocht en houdt het filter deeltjes tegen.'},
+  expansieventiel:{bestand:'expansieventiel-neurotronix.jpg',w:1024,h:768,maker:'Neurotronix',bron:'V%C3%A1lvula_de_expansi%C3%B3n_termost%C3%A1tica.jpg',licentie:'4.0',x:34,y:47,alt:'Een messing thermostatisch expansieventiel in een koelinstallatie met koperen leidingen.',tekst:'Een thermostatisch expansieventiel met messing behuizing (stip 1). Bij dit exemplaar komt het vloeibare koudemiddel van onderen binnen. De kleine vernauwing en faseverandering zijn niet zichtbaar op de foto.'}
+};
+function componentFoto(k){
+  const f=COMPONENT_FOTOS[k];
+  if(!f)return '';
+  return `<figure><div class="wp-foto"><img src="beelden/${f.bestand}" width="${f.w}" height="${f.h}" loading="lazy" alt="${f.alt}"><span class="wp-pin" style="--x:${f.x}%;--y:${f.y}%" aria-hidden="true">1</span></div><figcaption>${f.tekst} <span class="small">Foto: ${f.maker}, <a href="https://commons.wikimedia.org/wiki/File:${f.bron}" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/${f.licentie}/deed.nl" target="_blank" rel="noopener">CC BY-SA ${f.licentie}</a> (foto onbewerkt, stip toegevoegd in de website). <a href="beelden/${f.bestand}" target="_blank" rel="noopener">Vergroot de originele foto</a>.</span></figcaption></figure>`;
+}
 let detailKeuze='condensor';
 function componentPanel(keuze=detailKeuze){
   detailKeuze=keuze;
@@ -480,6 +494,11 @@ function componentPanel(keuze=detailKeuze){
     <svg id="wp-component-svg" viewBox="0 0 460 375" role="img"></svg>
     <div class="vk-legenda" aria-label="Fasen"><span><i style="background:#ae641c;border-radius:50%"></i>vol bolletje: vloeistof</span><span><i style="background:#fff;border:2px solid #2369a1;border-radius:50%"></i>open bolletje: damp</span></div>
     <p class="small">De druk en de temperatuur horen bij het koudemiddel propaan. Ze veranderen mee als je de temperaturen verandert.</p>
+    <details class="wp-werkelijk wp-onderdeelfoto">
+      <summary>Bekijk dit onderdeel in het echt</summary>
+      <p>Herken het onderdeel op de foto. Dit is een ander toestel dan het schematische model en het koudemiddel kan verschillen.</p>
+      <div id="wp-component-foto" data-onderdeel="${keuze}">${componentFoto(keuze)}</div>
+    </details>
   </section>`;
 }
 // Op de telefoon: zodra een doorsnede het scherm in komt, plakt het grote beeld niet meer.
@@ -516,6 +535,8 @@ function kiesComponent(k,markeer=false){
   detailKeuze=k;
   const panel=$('#wp-component-panel');if(!panel)return;
   panel.querySelectorAll('[data-wp-component]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.wpComponent===k)));
+  const foto=$('#wp-component-foto');
+  if(foto&&foto.dataset.onderdeel!==k){foto.innerHTML=componentFoto(k);foto.dataset.onderdeel=k;}
   if(markeer){A.markeer=k;tekenBeeld();}
   tekenComponent();syncComponentAnimatie();
 }
