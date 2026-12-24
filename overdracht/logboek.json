@@ -11849,6 +11849,48 @@
     "bewijsbestanden": []
   },
   {
+    "id": "techniek-animaties-20261224",
+    "publicatiedatum": null,
+    "titel": "Techniek: beelden die meer laten zien",
+    "omschrijving": "In veel technieklabs bewegen nu ook de onderdelen waar het om gaat, zoals de versnellingsbak, het differentieel, de condensor en de regelklep. Op de telefoon staan de waarden bij lassen, hydrauliek en overbrengingen leesbaar onder het beeld.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Technieklabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2177
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/warmtebehandeling.js",
+      "techniek/fietstechnieklab/beelden.js",
+      "techniek/gebouwinstallatielab/beeld.js",
+      "techniek/gebouwinstallatielab/lessen.js",
+      "techniek/hijstechnieklab/drawing.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/industriele-meettechniek/beeld.js",
+      "techniek/installatietechnieklab/beeld.js",
+      "techniek/installatietechnieklab/model.js",
+      "techniek/laslab/index.html",
+      "techniek/logische-schakelingen/index.html",
+      "techniek/luchtvaarttechnieklab/beeld.js",
+      "techniek/motorenlab/index.html",
+      "techniek/plclab/index.html",
+      "techniek/pompenlab/beeld.js",
+      "techniek/procesindustrielab/beeld.js",
+      "techniek/regeltechnieklab/procesbeeld.js",
+      "techniek/spoorwegtechnieklab/beelden.js",
+      "techniek/stoomlab/centrale-verdieping.js",
+      "techniek/stoomlab/centraleroutes.js",
+      "techniek/stoomlab/index.html",
+      "techniek/transmissielab/index.html",
+      "techniek/vermogenselektronicalab/schema.js",
+      "techniek/verspaningslab/beeld.js"
+    ]
+  },
+  {
     "id": "gaswisseling-vernieuwd",
     "publicatiedatum": null,
     "titel": "Gaswisseling en hemoglobine flink uitgebreid",
