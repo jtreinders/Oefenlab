@@ -13026,8 +13026,10 @@
     "lab": "scheikunde/enzymen/",
     "onderdeel": null,
     "url": null,
-    "type": "verbetering",
-    "prs": [],
+    "type": "verbeterd",
+    "prs": [
+      2244
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
