@@ -90,6 +90,7 @@ window.VAKKEN = [
     { id: "regeling",       naam: "Zenuwen, hormonen en nieren", icoon: "bliksem", groep: "De mens" },
     { id: "afweer",         naam: "Afweer", icoon: "blad", groep: "De mens" },
     { id: "dna",            naam: "DNA en erfelijkheid", icoon: "blad", groep: "Cellen" },
+    { id: "beweging",       naam: "Spieren en beweging", icoon: "blad", groep: "De mens" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -3158,6 +3159,27 @@ window.ONDERDELEN = [
     tekst: "Knip en plak DNA, richt Cas9 op een gen en vergelijk kruisen met klonen.", zoektekst: "genetische modificatie, gmo, biotechnologie, restrictie-enzym, EcoRI, BamHI, HindIII, palindroom, plakuiteinde, sticky ends, ligase, plasmide, recombinant DNA, vector, transformatie, markergen, DNA-marker, antibioticumresistentie, kloneren, kloon, insuline, Agrobacterium, transgeen, cisgeen, weefselkweek, callus, bacteriofaag, faag, lytische cyclus, lysogene cyclus, CRISPR, Cas9, gids-RNA, PAM, spacer, repeat, knock-out, gentherapie, veredelen, kruisen, terugkruisen, stekken, enten, oculeren, geslachtelijke voortplanting, ongeslachtelijke voortplanting, genetische variatie, schimmel, spore, grauwe schimmel, polyploïdie.",
     plaatje: "img/dna-veranderen.jpg",
     bestand: "biologie/dna-veranderen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Dissimilatie", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg glucose tot het ATP is. Wat loopt er vast als je de zuurstof weghaalt?", zoektekst: "ATP, ADP, creatinefosfaat, fosfaataccu, glycolyse, pyrodruivenzuur, NADH, NAD, FADH2, FAD, decarboxylering, acetyl-CoA, co-enzym A, citroenzuurcyclus, krebscyclus, oxaalazijnzuur, mitochondrium, matrix, ademhalingsketen, elektronentransportketen, oxidatieve fosforylering, ATP-synthase, ATP-synthetase, protonengradiënt, melkzuur, melkzuurgisting, lactaat, alcoholische gisting, ethanol, gist, aeroob, anaeroob, verbranding, vetzuur, beta-oxidatie, glycerol, aminozuur, ureum, respiratoir quotiënt, RQ, respirometer.",
+    plaatje: "img/dissimilatie.jpg",
+    bestand: "biologie/dissimilatie/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "Eiwitten in de cel", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vouw een keten, stuur een eiwit door de cel en ruim het op. Wat gaat er mis bij warmte?", zoektekst: "eiwit, eiwitstructuur, primaire structuur, secundaire structuur, tertiaire structuur, quaternaire structuur, alfahelix, bètaplaat, zwavelbrug, waterstofbrug, ionbinding, vanderwaalskracht, vouwen, denatureren, denaturatie, chaperonne, prion, alzheimer, adreslabel, signaalpeptide, SHM, ER, endoplasmatisch reticulum, golgisysteem, transportblaasje, exocytose, endocytose, motoreiwit, microtubulus, celskelet, receptor, ubiquitine, proteasoom, lysosoom, iso-elektrisch punt, 2D-gelelektroforese, massaspectrometer.",
+    plaatje: "img/eiwitten-in-de-cel.jpg",
+    bestand: "biologie/eiwitten-in-de-cel/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "beweging",
+    titel: "Spieren", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zoom in van spier tot myosinekop. Wat gebeurt er als Ca²⁺ of ATP ontbreekt?", zoektekst: "spier, skeletspier, hartspier, glad spierweefsel, dwarsgestreept, spiervezel, myofibril, sarcomeer, actine, myosine, tropomyosine, troponine, Z-lijn, A-band, I-band, H-band, calcium, ATP, sarcoplasmatisch reticulum, T-buisje, sarcolemma, acetylcholine, neuromusculaire synaps, motorisch eindplaatje, motorische eenheid, summatie, tetanus, antagonist, biceps, triceps, buigspier, strekspier, slokdarm, peristaltiek, snelle spiervezels, langzame spiervezels, myoglobine, pees, achillespees, band, bindweefsel, collageen, gap junction, lijkstijfheid, Duchenne.",
+    plaatje: "img/spieren.jpg",
+    bestand: "biologie/spieren/index.html"
   },
   {
     vak: "biologie", onderwerp: "cellen",
