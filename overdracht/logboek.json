@@ -12531,6 +12531,28 @@
     ]
   },
   {
+    "id": "biologie-teksten-20261224",
+    "publicatiedatum": null,
+    "titel": "Teksten in beeld beter leesbaar",
+    "omschrijving": "Bij spijsvertering vallen teksten niet meer buiten beeld. Bij de koolstofkringloop staat nu wat elke pijlkleur betekent.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Spijsvertering, zenuwcellen en kringlopen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2209
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/beeld.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "biologie/zenuwcellen/beeld.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
