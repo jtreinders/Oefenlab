@@ -26,7 +26,27 @@ var FOTO = {
 };
 function foto(src, alt, bij) {
   return '<figure class="foto"><img src="beelden/' + src + '.webp" alt="' + esc(alt) + '" loading="lazy">' +
-    '<figcaption>' + esc(bij || '') + ' <span class="bron">Foto: ' + esc(FOTO[src] || '') + '</span></figcaption></figure>';
+    '<figcaption>' + esc(bij || '') + ' <span class="bron">' + (src === 'chromosomen' ? 'Afbeelding: ' : 'Foto: ') + esc(FOTO[src] || '') + '</span></figcaption></figure>';
+}
+
+// Uitsnede van hetzelfde bronbeeld, geen nieuwe microscoopfoto of meting.
+function fotoDetail(src) {
+  var d = src === 'chromosomen' ? {
+    view:'195 215 145 242',w:1600,h:901,cls:'chromosomen-detail',
+    titel:'Bekijk twee chromosomenparen van dichtbij',
+    alt:'De paren 1 en 2 uit het schema. Ieder paar bestaat uit twee chromosomen.',
+    bij:'Dit zijn slechts twee van de 23 paren uit het schema. Tel per paar twee chromosomen.',
+    bron:'Human_karyotype_diagram_showing_autosomes_and_sex_chromosomes_-_NHGRI.jpg',licentie:'https://creativecommons.org/publicdomain/mark/1.0/',recht:'publiek domein',mark:''
+  } : src === 'schimmel-penicillium' ? {
+    view:'650 140 550 560',w:1600,h:900,cls:'',
+    titel:'Bekijk de schimmeldraad en sporen van dichtbij',
+    alt:'Vergroot deel van dezelfde foto: een lange schimmeldraad met vertakte uiteinden en ronde sporen.',
+    bij:'1. Schimmeldraad. 2. Sporen aan de vertakte uiteinden. Het blauw komt door een kleurstof.',
+    bron:'Penicillium_in_LPCB_Tease_Mount_Microscopy.jpg',licentie:'https://creativecommons.org/licenses/by-sa/4.0/',recht:'CC BY-SA 4.0',
+    mark:'<g stroke="#fff" stroke-width="6" fill="none"><path d="M715 520 L790 550 M1150 218 L1050 260"/></g><g stroke="#183c48" stroke-width="3" fill="none"><path d="M715 520 L790 550 M1150 218 L1050 260"/></g><g font-size="29" text-anchor="middle" fill="#fff" font-weight="700"><circle cx="715" cy="520" r="22" fill="#183c48" stroke="#fff" stroke-width="3"/><text x="715" y="530">1</text><circle cx="1150" cy="218" r="22" fill="#183c48" stroke="#fff" stroke-width="3"/><text x="1150" y="228">2</text></g>'
+  } : null;
+  if (!d) return '';
+  return '<figure class="foto-detail '+d.cls+'"><p class="ol-label">'+d.titel+'</p><svg viewBox="'+d.view+'" role="img" aria-label="'+esc(d.alt)+'"><image href="beelden/'+src+'.webp" width="'+d.w+'" height="'+d.h+'"/>'+d.mark+'</svg><figcaption>'+d.bij+' Zelfde bronbeeld, uitgesneden in de weergave. <a href="beelden/'+src+'.webp" target="_blank" rel="noopener">Volledig beeld vergroten</a>. <a href="https://commons.wikimedia.org/wiki/File:'+d.bron+'" target="_blank" rel="noopener">Bron</a> · '+esc(FOTO[src])+' · <a href="'+d.licentie+'">'+d.recht+'</a>.</figcaption></figure>';
 }
 
 function schaal(kies) { return '<div class="schaal" tabindex="0" role="group" aria-label="Schaal van groottes; schuif opzij om alles te zien">' + CT.grootte(kies) + '</div><p class="schuifhint">Schuif de schaal opzij om alles te zien.</p>'; }
@@ -60,7 +80,13 @@ function toonFig(doos, naam, opt, opKlik) {
   var uit = null;
   function info(id) { if (uit) uit.innerHTML = deelInfo(id); }
   function klikker(id, g) { $$('.cd-deel', doos).forEach(function (x) { x.classList.toggle('gekozen', x === g); }); (opKlik || info)(id, g); }
-  if (naam === 'foto') { doos.innerHTML = foto(opt.src, opt.alt, opt.bij); return null; }
+  if (naam === 'foto') { doos.innerHTML = foto(opt.src, opt.alt, opt.bij) + (opt.detail ? fotoDetail(opt.src) : ''); return null; }
+  if (naam === 'fotopaar') {
+    doos.innerHTML = '<div class="naast">' + opt.fotos.map(function (f) {
+      return '<div><p class="ol-label">' + esc(f.titel) + '</p>' + foto(f.src, f.alt, f.bij) + '</div>';
+    }).join('') + '</div>';
+    return null;
+  }
   if (naam === 'grootte') { doos.innerHTML = schaal(opt.kies); return null; }
   if (naam === 'inzoom') { doos.innerHTML = CT.inzoom(opt.soort, opt.n, {extra: opt.extra}); return null; }
   if (naam === 'deling') {

@@ -13468,5 +13468,26 @@
       "biologie/hart-en-bloeddruk/uitleghulp.js",
       "biologie/kringlopen/uitleghulp.js"
     ]
+  },
+  {
+    "id": "cellen-ui-waterpest",
+    "publicatiedatum": null,
+    "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
+    "omschrijving": "Vergelijk cellen van een ui met waterpest. Bekijk ook de vergroting van chromosomen, schimmelsporen en een model van dekweefsel.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2003
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellen-app.js",
+      "biologie/cellen/cellen-uitleg.js",
+      "biologie/cellen/cellenlab.html"
+    ]
   }
 ]

@@ -250,6 +250,14 @@ var ZOOMBEELDEN = {
 function zoomFoto(b, klein) {
   return '<figure class="zoom-illustratie'+(klein?' zoom-inzet':'')+'"><div class="zoom-beeld" style="--zoom-breedte:'+Math.min(Math.round(500*b[7]/b[8]),(b[7]===146?146:(b[7]===92?180:(b[7]<200?220:Math.min(b[7],380)))))+'px;--zoom-verhouding:'+b[7]+'/'+b[8]+'"><img src="beelden/'+b[0]+'" alt="'+b[1]+'" width="'+b[7]+'" height="'+b[8]+'"><span class="zoom-aanwijzer" aria-hidden="true" style="left:'+b[3]+'%;top:'+b[4]+'%;width:'+b[5]+'%;height:'+b[6]+'%"></span></div><figcaption>'+b[2]+'</figcaption></figure>';
 }
+function epitheelDetail() {
+  var cellen='';
+  for(var i=0;i<5;i++){
+    var x=38+i*48;
+    cellen+='<rect x="'+x+'" y="37" width="48" height="100" rx="4" fill="'+(i===2?'#f7d69e':'#f3c8ac')+'" stroke="#713e36" stroke-width="2"/><ellipse cx="'+(x+24)+'" cy="108" rx="10" ry="15" fill="#785080" stroke="#493452" stroke-width="1.5"/>';
+  }
+  return '<figure class="zoom-illustratie zoom-inzet epitheel-detail"><svg viewBox="0 0 316 176" role="img" aria-label="Schematische zijaanblik van vijf hoge aaneengesloten dekweefselcellen met celkernen, één vrije bovenzijde en een dunne laag onder de cellen."><rect x="38" y="137" width="240" height="7" rx="2" fill="#765e87"/><rect x="38" y="144" width="240" height="16" fill="#e1cfbf"/>'+cellen+'<rect x="134" y="37" width="48" height="100" rx="4" fill="none" stroke="#17563b" stroke-width="3"/><g fill="#173c36" font-size="13" font-weight="700" text-anchor="middle"><text x="158" y="23">Binnenkant van de maag</text></g><g fill="#173c36" stroke="#fff" stroke-width="2"><path d="M231 79 L210 101 M293 158 L267 141" fill="none" stroke="#173c36" stroke-width="2"/><circle cx="158" cy="61" r="12"/><circle cx="231" cy="79" r="12"/><circle cx="293" cy="158" r="12"/></g><g fill="#fff" font-size="14" font-weight="700" text-anchor="middle"><text x="158" y="66">1</text><text x="231" y="84">2</text><text x="293" y="163">3</text></g></svg><figcaption><b>Model van dekweefsel, niet op schaal.</b> 1. Eén cel (groen omlijnd). 2. Celkern. 3. Dunne steunlaag onder de cellen. De cellen liggen strak naast elkaar. <a href="https://training.seer.cancer.gov/anatomy/cells_tissues_membranes/tissues/epithelial.html">Bron: NCI SEER, dekweefsel</a>. <a href="beelden/zoom-epitheel.webp" target="_blank" rel="noopener">Bekijk de eerdere bronillustratie</a>.</figcaption></figure>';
+}
 function inzoom(soort, n, o) {
   o = o || {};
   var lijst = NIVEAUS[soort], niv = lijst[n];
@@ -264,7 +272,7 @@ function inzoom(soort, n, o) {
       '<figcaption>Op de microscoopfoto zie je bovenaan de kuiltjes in het slijmvlies. De paarse puntjes zijn celkernen. De kleuren komen door een kleurstof. ' +
       '<a href="https://commons.wikimedia.org/wiki/File:Normal_gastric_mucosa_intermed_mag.jpg">Nephron</a> · ' +
       '<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind.</figcaption></figure></div>';
-    s += zoomFoto(['zoom-epitheel.webp','Rij aaneengesloten cilindervormige cellen van het dekweefsel','Sterk vergrote schematische cellaag: de donkere ovalen zijn celkernen. Het kader wijst één cel aan.',48,25,12,65,120,67],true);
+    s += epitheelDetail();
   }
   return s;
 }
