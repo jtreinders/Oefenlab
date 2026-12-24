@@ -114,7 +114,7 @@ function rond(p, r) {
 
 /* de haarvaten in een orgaan: drie dunne vaatjes naast elkaar. spoor (0, 1 of 2) kiest welk vaatje een bloedcel neemt.
    naarRechts: het bloed stroomt van links naar rechts (alleen in de longen). */
-function strengY(r, i) { return r[1] + (r[3] - r[1]) * (0.28 + i * 0.22); }
+function strengY(r, i) { return r[1] + (r[3] - r[1]) * (0.24 + i * 0.26); }
 function haarvat(r, spoor, naarRechts) {
   var y = (r[1] + r[3]) / 2, yy = strengY(r, (spoor || 0) % 3), xa = r[0] + 10, xb = r[2] - 10, m = (r[0] + r[2]) / 2;
   var p = [[r[2], y], [xb, y], [xb - 30, yy], [m, yy], [xa + 30, yy], [xa, y], [r[0], y]];
@@ -189,7 +189,7 @@ function orgaan(id, r, rechtsLinks) {
   net += '<path class="pl-net stam' + dik + '" stroke="var(--rijk)" d="M' + xb + ' ' + y + ' H' + x2 + '"/>';
   for (var i = 0; i < 3; i++) {
     var yy = strengY(r, i);
-    net += '<path class="pl-net" stroke="url(#' + k + ')" d="M' + xa + ' ' + y + ' Q' + (xa + 12) + ' ' + yy + ' ' + (xa + 30) + ' ' + yy + ' H' + (xb - 30) + ' Q' + (xb - 12) + ' ' + yy + ' ' + xb + ' ' + y + '"/>';
+    net += '<path class="pl-net" stroke="url(#' + k + ')" d="M' + xa + ' ' + y + ' Q' + (xa + 12) + ' ' + yy + ' ' + (xa + 30) + ' ' + yy + ' H' + (xb - 30) + (i === 1 ? ' v1 v-1' : '') + ' Q' + (xb - 12) + ' ' + yy + ' ' + xb + ' ' + y + '"/>';
   }
   for (var j = 1; j < 6; j++) {
     var t = j / 6, xx = xa + 30 + t * (xb - xa - 60), boven = j % 2;

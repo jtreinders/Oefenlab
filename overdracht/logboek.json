@@ -12354,6 +12354,33 @@
     ]
   },
   {
+    "id": "bloedsomloop-onderbouw-20261224",
+    "publicatiedatum": null,
+    "titel": "Bekijk haarvaten en wondjes van dichtbij",
+    "omschrijving": "Bij Hart en bloedsomloop zie je nu waarom bloed langzaam door haarvaten stroomt, hoe een wondje dichtgaat en hoe je organen samenwerken.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Hart en bloedsomloop",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2197
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/beelden/bronnen.csv",
+      "biologie/bloedsomloop/beelden/stelsel-darm.webp",
+      "biologie/bloedsomloop/beelden/stelsel-hart.webp",
+      "biologie/bloedsomloop/beelden/stelsel-longen.webp",
+      "biologie/bloedsomloop/bloedsomloop-canvas.js",
+      "biologie/bloedsomloop/bloedsomloop-plaat.js",
+      "biologie/bloedsomloop/bloedsomloop-tekeningen.js",
+      "biologie/bloedsomloop/bloedsomloop-uitleg.js",
+      "biologie/bloedsomloop/bloedsomlooplab.html"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
