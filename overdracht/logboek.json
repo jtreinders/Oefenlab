@@ -12996,6 +12996,28 @@
     ]
   },
   {
+    "id": "spieren",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Spieren",
+    "omschrijving": "Zoom in van spier tot myosinekop en haal Ca²⁺ of ATP weg. Schakel motorische eenheden in, buig een arm en vergelijk snelle en langzame vezels. Met oefenvragen en vragen in Toetslab.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2243
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/index.html",
+      "biologie/spieren/lab.js",
+      "biologie/spieren/vragen.js",
+      "biologie/spieren/inhoud.js"
+    ]
+  },
+  {
     "id": "enzymen-allosterie",
     "publicatiedatum": null,
     "titel": "Enzymen: schakelaar en keten",
