@@ -34,6 +34,20 @@ export function arrow(ctx, a, b, color, width = 3.5) {
   ctx.closePath(); ctx.fillStyle = color; ctx.fill();
 }
 
+/* Krachtenschaal zoals in Druk: een vast lijntje met het aantal newton (1, 2 of 5 × 10^n). pxN = pixels per newton. */
+function forceScale(ctx, right, y, pxN) {
+  const m = 10**Math.floor(Math.log10(60/pxN));
+  const n = [5, 2, 1].map(k => k*m).find(v => v*pxN <= 60 + 1e-9), px = n*pxN;
+  const value = `${n.toLocaleString('nl-NL')} N`;
+  text(ctx, value, right, y + 5, ink, 13, 'right');
+  const x = right - ctx.measureText(value).width - 9 - px;
+  for (const [color, width] of [['#fff', 6], [ink, 2.5]]) {
+    line(ctx, [[x, y], [x + px, y]], color, width);
+    line(ctx, [[x, y - 5], [x, y + 5]], color, width);
+    line(ctx, [[x + px, y - 5], [x + px, y + 5]], color, width);
+  }
+}
+
 export function dot(ctx, x, y, r, color) {
   ctx.beginPath(); ctx.arc(x, y, r, 0, 2*Math.PI); ctx.fillStyle = color; ctx.fill();
 }
@@ -160,7 +174,7 @@ export function paintScene(scene, id, r, opts) {
         if (r.phaseKey === 'opvang' || ahead[0].i === 1) {
           const len = Math.min(110, 30 + r.metrics.brake*260);
           arrow(ctx, [fx + 6, gy + 12], [fx + 6 - len, gy + 12], warm, 3);
-          if (!hideLabels && gy + 30 < height) text(ctx, 'remkracht', fx - len/2, gy + 30, warm, 13, 'center');
+          if (!hideLabels && gy + 30 < height) text(ctx, 'remkracht (niet op schaal)', fx - len/2, gy + 30, warm, 13, 'center');
         }
       }
     }
@@ -168,7 +182,9 @@ export function paintScene(scene, id, r, opts) {
       const [cx, cy] = F(r.com);
       dot(ctx, cx, cy, 8, '#fff'); dot(ctx, cx, cy, 5.5, green);
       const unit = scale/170;
-      const weight = Math.min(110, r.gravity/9*unit), reaction = Math.min(130, r.groundForce/9*unit);
+      // Eén schaal voor beide pijlen; zo gekozen dat de grootste kracht in beeld past.
+      const pxN = 130*unit/(opts.peakForce || r.peakForce);
+      const weight = r.gravity*pxN, reaction = r.groundForce*pxN;
       arrow(ctx, [cx + 14, cy], [cx + 14, cy + weight], warm);
       if (!hideLabels) text(ctx, 'zwaartekracht', cx + 20, cy + weight + 4, warm, 13);
       if (reaction > 3) {
@@ -176,6 +192,7 @@ export function paintScene(scene, id, r, opts) {
         arrow(ctx, [fx, gy], [fx, gy - reaction], blue);
         if (!hideLabels) text(ctx, 'kracht van de vloer', fx - 6, gy - reaction - 6, blue, 13, 'right');
       }
+      if (!hideLabels) forceScale(ctx, width - 10, 18, pxN);
       angleMark(ctx, F, pose.hip, pose.legs[0].knee, pose.legs[0].ankle, scale);
     }
     if (id === 'kracht') {

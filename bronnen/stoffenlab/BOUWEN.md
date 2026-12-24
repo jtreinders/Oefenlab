@@ -100,3 +100,9 @@ hoofdstuk 2 *Stoffen*. Een onderdeel met de tag `:o` in `apps.js` hoort alleen b
 `src/concentratie.js`: opgaven (`GEN.cn`), uitleg met foto's uit `site/img/meten/concentratie/`, samenvatting en Vrij proberen.
 Titel en beschrijving staan in `ALL_LEVELS.cn` (`src/core.js`), de plek in het leerpad in `src/apps.js`.
 Snelle controle (zonder vaste aantallen): `node bronnen/stoffenlab/tests/concentratie.cjs`.
+
+## Kernbeeld (Atomen en ionen)
+
+`src/kernbeeld.js` en `src/kernbeeld.css` gaan alleen naar `deeltjeslab.html`. Ze voegen bij *Atoommodel* in Vrij proberen
+de keuze *van stof naar kern* toe, met het gedeelde `site/gedeeld/kernbeeld.js`. In de losse versie laadt dat beeld niet; daar verschijnt een melding.
+Snelle controle: `node --test bronnen/stoffenlab/tests/kernbeeld.test.mjs`.

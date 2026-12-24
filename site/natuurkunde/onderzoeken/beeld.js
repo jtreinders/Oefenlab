@@ -29,12 +29,12 @@ const SCENE={
     return s+el(150,y0+2,r*(1.6-Math.min(1,h/200)*.6),3.5,g('schaduw'))+el(150,Y(h)-r,r,r,g(kl),INK,1.2);
   },
   slinger(c,p,w){
-    const L=c.lengte*2.55,x0=160,y0=52,T=proef('slinger').model(c)/10,r=7+Math.cbrt(c.massa)*1.7,duur=w??T*10,nep=1.1*Math.sqrt(c.lengte/50); // tien slingeringen worden versneld getoond
-    const a=c.hoek*Math.PI/180*(p>=1?0:Math.cos(p*4.2/nep*Math.PI*2)),x=x0+Math.sin(a)*L,y=y0+Math.cos(a)*L;
+    const L=c.lengte*2.55,x0=160,y0=52,T=proef('slinger').model(c)/10,r=7+Math.cbrt(c.massa)*1.7,duur=w??T*10; // precies tien slingeringen, versneld getoond
+    const a=c.hoek*Math.PI/180*(p>=1?0:Math.cos(p*10*Math.PI*2)),x=x0+Math.sin(a)*L,y=y0+Math.cos(a)*L;
     let s=rect(40,28,240,16,4,g('hout'),'#7d5735')+rect(48,44,12,318,2,g('hout'),'#7d5735')+rect(26,362,150,16,4,g('hout'),'#7d5735')+rect(151,42,18,12,3,g('staal'),METAAL);
     const b=c.hoek*Math.PI/180;s+=p_(`M${x0} ${y0}V${r1(y0+L)}`,'none','#8397ab',1.4,'stroke-dasharray="5 5"')+p_(`M${r1(x0+Math.sin(b)*L*.5)} ${r1(y0+Math.cos(b)*L*.5)}A${r1(L*.5)} ${r1(L*.5)} 0 0 1 ${x0} ${r1(y0+L*.5)}`,'none','#8397ab',1.6)+txt(x0+Math.sin(b)*L*.5+6,y0+Math.cos(b)*L*.5+4,nl(c.hoek)+'°',13,'start');
     s+=el(x,382,r,3.5,g('schaduw'))+p_(`M${x0} ${y0}L${r1(x)} ${r1(y)}`,'none','#4a3324',2)+el(x,y,r,r,g('staalbol'),INK,1.3)+txt(x,y+4,c.massa,r>14?12:10,'middle',vet);
-    return s+klok(226,340,nl(duur*Math.min(1,p),1)+' s')+txt(268,334,'10 ×',13);
+    return s+klok(226,340,nl(duur*Math.min(1,p),1)+' s')+txt(268,334,Math.floor(10*Math.min(1,p)+1e-6)+' ×',13)+txt(268,322,'versneld',11);
   },
   oplossen(c,p,w){
     const tijd=w??proef('oplossen').model(c),rest=Math.max(0,1-p),warm=Math.min(1,Math.max(0,(c.temperatuur-45)/35));

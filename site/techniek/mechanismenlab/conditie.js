@@ -1,4 +1,5 @@
-import {bolt, chart, label, repeat, shaft, text} from '../machines/beeld.js';
+import {chart, label, repeat, shaft, text} from '../machines/beeld.js';
+import {BALLEN, KOOI} from './model.js';
 import {les, choice, range, metric, begrens} from '../productietechniek/les.js';
 
 const grens=4.5;
@@ -62,17 +63,24 @@ function teken(p,s,t,v){
     <g transform="translate(0 ${beweging})">${shaft(203,186,308,19)}
       <g transform="rotate(${fout} 360 186)">${shaft(348,186,161,19)}</g>
       <rect x="294" y="165" width="51" height="42" rx="5" fill="url(#koper)" stroke="#22354a"/>
-      <circle cx="451" cy="186" r="44" fill="url(#staal)" stroke="#22354a" stroke-width="2"/>
-      <g transform="rotate(${hoek} 451 186)">
-        <path d="M451 151V164" stroke="#b2461e" stroke-width="5"/>${bolt(451,186,12)}</g>
-      <path d="M451 142h${s.slijtageVak*11}l${-s.slijtageVak*11} ${s.slijtageVak*6}Z" fill="#b2461e"/>
     </g>
-    <rect x="422" y="221" width="58" height="57" rx="4" fill="url(#snede)" stroke="#22354a"/>
-    <rect x="439" y="110" width="23" height="22" rx="4" fill="#166889" stroke="#22354a"/>
-    <path d="M450 110V79H565" fill="none" stroke="#166889" stroke-width="3"/>
+    ${openLager(hoek, s.slijtageVak, beweging)}
+    <rect x="422" y="237" width="58" height="41" rx="4" fill="url(#snede)" stroke="#22354a"/>
+    <rect x="439" y="${110+beweging}" width="23" height="24" rx="4" fill="#166889" stroke="#22354a"/>
+    <path d="M450 ${110+beweging}V79H565" fill="none" stroke="#166889" stroke-width="3"/>
     ${label('Motor',104,103,116,140)}${label('Koppeling',291,111,316,166)}
-    ${label('Trillingssensor',569,65,461,118,'end')}${label('Lager',554,224,476,199,'end')}
+    ${label('Trillingssensor',569,65,461,118,'end')}${label('Lager',622,232,494,203,'end')}${s.slijtageVak>.02?label('Slijtage',622,142,458,150,'end'):''}
     ${text(s.alarm?'Een meetpunt ligt boven de voorbeeldgrens':'Vergelijk de meetreeks met de voorbeeldgrens.',320,338)}`;
+}
+// Hetzelfde open lager als bij Kogellager en smering, kleiner en van voren getekend. De buitenring zit vast in het huis.
+// De slijtage zit bovenin de loopbaan van de buitenring en wordt met de bedrijfsuren breder en dieper.
+function openLager(hoek, mate, dy) {
+  const w=4+mate*13, d=1.5+mate*4.5;
+  return `<g transform="translate(451 ${186+dy})"><circle r="53" fill="url(#gietwerk)" stroke="#22354a" stroke-width="2"/><circle r="45" fill="url(#staal)" stroke="#22354a" stroke-width="1.5"/>
+    <circle r="37" fill="#eaf3fb" stroke="#526982" stroke-width="1.5"/><circle r="30" fill="none" stroke="#c39a3f" stroke-width="4"/>
+    <circle r="23" fill="url(#staal)" stroke="#22354a" stroke-width="1.5"/><circle r="16" fill="url(#gietwerk)" stroke="#22354a"/><path d="M0 0V-13" stroke="#22354a" stroke-width="4" transform="rotate(${hoek})"/>
+    ${mate>.02?`<path data-slijtage d="M${-w} -36Q0 ${-37-2*d} ${w} -36Z" fill="#b2461e" stroke="#7c2d12"/>`:''}
+    ${repeat(BALLEN,i=>`<circle cy="-30" r="6.6" fill="url(#staal)" stroke="#22354a" stroke-width="1.5" transform="rotate(${hoek*KOOI+i*360/BALLEN})"/>`)}</g>`;
 }
 const lijnVoorMotor=(x,y)=>`<path d="M${x} ${y}h108" stroke="#7390a1" stroke-width="3"/>`;
 
@@ -83,7 +91,7 @@ export const conditieModule=les({
   inputs:[range('last','Radiale belasting','N',1100,600,1700,50),range('interval','Meetinterval','uur',120,40,300,20),
     choice('smering','Smering',['Op peil','Onvoldoende']),choice('uitlijning','Asuitlijning',['Recht','Scheef'])],
   metrics:s=>[metric('Bedrijfsuren',s.uur,'uur',0),metric('Laatste meting',s.metingen.at(-1)[1],'mm/s',2),
-    metric('Voorspelde tijd tot voorbeeldgrens',s.verwachting&&Number.isFinite(s.wiskundigAlarm)?s.wiskundigAlarm:'Meer meetpunten nodig','uur',0),
+    metric('Voorspelde tijd tot voorbeeldgrens',s.verwachting&&Number.isFinite(s.wiskundigAlarm)?s.wiskundigAlarm:'Meer meetpunten nodig',s.verwachting?'uur':'',0),
     metric('Eerste overschrijding in metingen',s.alarm?s.alarm[0]:'Nog geen',s.alarm?'uur':'',0)],
   steps:[
     ['Referentiemeting','Een sensor op het lagerhuis meet de beweging. Gebruik vaste meetomstandigheden om een verandering in de tijd te herkennen.',0],

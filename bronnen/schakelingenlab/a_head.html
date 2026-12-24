@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schakelingen bouwen | Oefenlab</title>
+<meta name="description" content="Bouw zelf schakelingen met gelijkstroom. Meet spanning en stroom en zet je metingen in een tabel.">
 <!--
   Schakelingenlab – gelijkstroom (stap 1)
   Eén zelfstandig HTML5-bestand, geen externe bestanden nodig.
@@ -120,6 +121,14 @@
   #cv,#toolbox{touch-action:none}
   .tool:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#kirchhoff{position:fixed;z-index:10;inset:12px auto auto max(12px,calc((100svw - 36rem) / 2));margin:0;width:min(36rem,calc(100svw - 24px));max-height:calc(100svh - 24px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:16px;color:#17283f;background:white}
+#kirchhoff::backdrop{background:#1b2c4144}
+#kirchhoff h2{margin:0 0 8px}
+#kirchhoff table{width:100%;border-collapse:collapse}
+#kirchhoff td,#kirchhoff th{overflow-wrap:anywhere;padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+#kirchhoff .kirchhoff-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#btnKirchhoff,#kirchhoff button,#kirchhoff select{min-height:44px}
+@media (max-width:760px){#panel:has(#btnKirchhoff){top:120px;max-height:calc(100% - 186px)}}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#cv"></script></head>
 <body>
@@ -128,6 +137,7 @@
 <p id="sr-schakeling" class="sr-only" aria-live="polite"></p>
 <div id="toolbox" role="region" aria-label="Onderdelen: kies een onderdeel om het op het werkblad te zetten"></div>
 <div id="panel">
+  <button id="btnKirchhoff" type="button">Kirchhoff</button>
   <div class="card">
     <h3 id="kistLab">Onderdelen in de kist</h3>
     <div class="seg row" role="radiogroup" aria-labelledby="kistLab">
@@ -175,6 +185,22 @@
   <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy" title="Kopiëren om in Excel te plakken">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
   <canvas id="mGraph" width="600" height="400"></canvas>
 </div>
+<dialog id="kirchhoff" aria-labelledby="kirchhoff-title">
+  <h2 id="kirchhoff-title">Wetten van Kirchhoff</h2>
+  <div class="kirchhoff-controls">
+    <button id="kirchhoff-read" type="button">Meet opnieuw</button>
+    <button id="kirchhoff-close" type="button">Sluiten</button>
+    <a href="thevenin.html">Thévenin en Norton</a>
+  </div>
+  <p>Sluit dit venster om de knooppuntnummers op het schema te zien. Open het weer voor een nieuwe meting.</p>
+  <label><input id="kirchhoff-labels" type="checkbox" checked> Knoopnummers op het schema</label><br>
+  <label for="kirchhoff-node">Knooppunt</label> <select id="kirchhoff-node"></select>
+  <label for="kirchhoff-ref">Referentie (0 V)</label> <select id="kirchhoff-ref"></select>
+  <div id="kirchhoff-result"></div>
+  <details><summary>Hoe rekent het lab?</summary>
+  <p>Per knooppunt telt het lab de uitgaande stromen op. Voor een weerstand is dat (V<sub>knoop</sub> − V<sub>overkant</sub>) / R. Een spanningsbron voegt ook een vergelijking toe tussen de spanningen op zijn klemmen. Deze methode heet gemodificeerde knooppuntanalyse. De instelbare stroombron heeft een parallelweerstand van 1 kΩ. Dat beperkt de openklemspanning en maakt de uitwendige stroom afhankelijk van de belasting.</p>
+  <p>Verbindingssnoeren hebben een kleine weerstand. Een piepkleine rekengeleiding houdt losse aansluitingen stabiel. Het restverschil hieronder bevat die rekengeleiding.</p></details>
+</dialog>
 <div id="edit" hidden></div>
 <div id="warnbox" role="status" hidden></div>
 <div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>

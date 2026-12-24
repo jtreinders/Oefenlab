@@ -4,7 +4,7 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 
 1. Haal de nieuwste Toetsenbank op (`jtreinders/toetsenbank`, branch `main`).
 2. Export, vanuit de Toetsenbank-map:
-   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt economie-gt aardrijkskunde-gt natuurkunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo --vervang`
+   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb nask1-bb wiskunde-bb biologie-bb nederlands-bb engels-bb wiskunde-gt biologie-gt biologie-kb economie-gt aardrijkskunde-gt natuurkunde-havo scheikunde-havo biologie-havo natuurkunde-vwo scheikunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo frans-vwo engels-vwo --vervang`
    (`--vervang` is nodig omdat stap 3 de PNG's vervangt door WebP; het script ruimt dan de oude bestanden op.)
 3. Afbeeldingen naar WebP (besluit JT 30-11-2026):
    `python3 bronnen/examentrainer/webp.py site/examentrainer/data`
@@ -17,8 +17,9 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 5. Testen: `node --test tests/examentrainer/data.test.cjs`, `python3 tests/examentrainer/plaatjes.py` (ca. 2 minuten)
    en `python3 tests/examentrainer/browser.py site/examentrainer/data`.
 
-Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (30-11-2026):
-- `nask1-bb`: alleen losse examenvragen zonder bronvermelding per vraag (#820);
+Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (23-12-2026):
+- `aardrijkskunde-kb`, `wiskunde-kb`, `engels-gt`, `nederlands-gt` en `wiskunde-b-havo`: de examens staan in de Toetsenbank, maar zijn nog
+  niet nagekeken voor de trainer;
 - `nask2-kb`: NaSk2 bestaat niet meer op KB (besluit JT); de trainer toont bij KB een melding (lijst `VERVALLEN` in `trainer.js`).
 
 Formules: een vak heeft formules als er tussen `$…$` LaTeX staat (`\frac`, `^{…}`). Dan laadt de trainer KaTeX (`lib/katex/`)
@@ -36,7 +37,8 @@ Gebruikt `kern.js` en dezelfde data. Paarse balken: besluit JT 03-12-2026 (allee
 Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
 
 - De vraagsoort wordt afgeleid uit de tekst (`soortVan` in `digitaal.js`): meerkeuze (`**A**`-regels + letter in het cv),
-  keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken), rekenvak (vorm berekenen),
+  keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken; moet de leerling ook tekenen
+  of een zin afmaken, dan een tekenvlak of tekstvak), rekenvak (vorm berekenen),
   tekenen/invullen op de uitwerkbijlage en een tekstvak.
 - Tekenen en invullen (`digitaal-teken.js`, fase 2): op de afbeelding van de uitwerkbijlage (tekst na `*Uitwerkbijlage:*`,
   anders afbeeldingen die op `u.webp` eindigen) met selecteren/verplaatsen, punt, lijn, pijl, vrije lijn, tekst, symbolen en gum;
@@ -60,3 +62,37 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   uitzonderingen in `AANTAL_LETTERS`. Een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie; je tekent
   op de uitwerkbijlage met het eigen vraagnummer (`…_v19u.webp` bij vraag 19). Dubbele of afgesneden plaatjes bij
   meerkeuzevragen zijn hersteld met `plaatjes.py` (#993).
+- **Uitwerkbijlage als invulvelden (23-12-2026):** `digitaal-vormen.js` toont een bijlage als echte velden, zoals bij het
+  digitale examen: keuzelijst, invulvak, kruisjestabel, sleepvak of invulvakken op een schema. De velden staan
+  in `site/examentrainer/vormen/<vak>.json`. Die bestanden worden gemaakt met `python3 bronnen/examentrainer/vormen_auto.py`: kruisjestabellen,
+  invultabellen en antwoordregels (`P = …`) gaan vanzelf, met de punten uit het correctievoorschrift. Is de puntenregel niet zeker, dan kijkt
+  de leerling zelf na. Wat met de hand is gemaakt, staat in `bronnen/examentrainer/vormen-hand/` en gaat voor (NaSk1 KB 168, NaSk1 GL/TL 17).
+  Draai het script na elke nieuwe export van `data/`, en daarna `versie.py`. Met `knip` verdwijnen de antwoordregels uit de vraag zelf. De schrijfwijze en de puntenregels staan
+  bovenaan `digitaal-vormen.js`. De map `data/` blijft de ongewijzigde export. Alleen de bijlage verandert, niet de vraagtekst.
+  Zonder puntenregel kijkt de leerling zelf na. Wie al in het plaatje getekend had, houdt het tekenvlak. Vijf bijlagen blijven
+  een tekenvlak (2004-1-18, 2006-2-06, 2007-2-29, 2016-1-04, 2019-1-19). Nieuw vak: voeg het toe aan `VORMEN` in
+  `digitaal.js`; `versie.py` vindt het zelf. Test: `node --test tests/examentrainer/vormen.test.cjs`.
+- **Stijl volgens de openbare digitale KB-examens (23-12-2026):** opdracht vet zonder pijltje, meerkeuze zonder letters (na
+  inleveren wel, want het correctievoorschrift noemt de letter), vijf nummers met … onderin, markeerstift, en per vak alleen
+  de knoppen die daar horen (`HULPMIDDELEN` in `digitaal.js`).
+- **Digitale examens KB NaSk1 uit Facet (23-12-2026):** tien examens (2021 tot en met 2026, 371 vragen) uit de openbare oefenomgeving,
+  met toestemming die JT telefonisch van het CvTE kreeg voor deze niet-commerciële site (#2079). Ze staan alleen in *Digitaal examen
+  oefenen*, los van `data/`: `site/examentrainer/facet/nask1-kb.json` en `facet/media/`. De gewone Examentrainer gebruikt ze niet.
+  - `digitaal-facet.js` toont de vragen en kijkt na met de regels van het examen zelf (183 vragen); bij de rest vinkt de leerling af.
+  - `bronnen/examentrainer/facet/zetom.py` maakt de bestanden. De ruwe examenbestanden staan bewust niet in deze repository.
+  - Aangepast ten opzichte van Facet: onze eigen tekenknoppen, simulaties en schuifknoppen; bij 2022-2 vraag 35 een krachtenschaal
+    (Facet toont de grootte op de pijl) en bij 2021-2 vraag 16 vakken in plaats van lijnen.
+  - De meetlat heeft bij sommige vragen een eigen schaal (`f.lat`), net als in Facet. Bij zulke vragen worden plaatjes niet verkleind.
+  - De makers van foto's en filmpjes staan per vraag op de informatiepagina van elk examen (`beeldbronnen`).
+  - Test: `node --test tests/examentrainer/facet.test.cjs`.
+  - **Beeld op slot (besluit JT 23-12-2026, #2079):** foto's en filmpjes van andere makers dan Cito/CvTE zijn versleuteld
+    (`*.slot`, 156 van de 384). De vragen, schema's en diagrammen zijn open. `digitaal-slot.js` vraagt het wachtwoord en onthoudt de
+    sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
+    `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.
+
+## Vmbo-BB in het digitale examen
+
+Bij BB schrijft de leerling in het opgavenboekje; er is meestal geen uitwerkbijlage. `vormen_boekje.py` (aangeroepen door `vormen_auto.py`,
+alleen voor examens met `-BB-`) maakt daarom zelf invulvelden van genummerde stellingen, tabellen en zinnen met puntjes. Een teken- of
+invulvraag krijgt `{"plaat": [afbeelding]}`: de leerling tekent in het plaatje uit de vraag of de bron. Handwerk staat in `vormen-hand/<vak>-bb.json`.
+Extra puntenregel `f`: alle punten, min 1 per fout of leeg veld.

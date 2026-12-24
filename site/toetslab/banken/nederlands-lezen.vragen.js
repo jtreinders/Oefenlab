@@ -1,6 +1,8 @@
 /* Vragenbank: Nederlands, lezen en taal herkennen (leerjaar 1)
    Eigen vragen bij Teksten lezen en Taal herkennen. De voorbeeldzinnen zijn nieuw
-   geschreven en staan niet in de Tekstenbank. Feit = controleerbare bewering.
+   geschreven en staan niet in de Tekstenbank. Een feitelijke bewering kan waar of onwaar zijn;
+   alleen een ware feitelijke bewering is een feit (CvTE, syllabus Nederlands havo 2026 v2, p. 15).
+   Bron: https://www.examenblad.nl/system/files/exam-document/2024-07/syllabus-nederlands-3f-havo-2026-versie-2.pdf#page=15
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
 const LZ=naam=>['../nederlands/lezen/index.html?tab=uitleg','Oefen dit in Teksten lezen: '+naam];
@@ -13,7 +15,7 @@ TOETSLAB.add({
  omschrijving:'Woorden raden, tekstdoel, stappenplan lezen, kernzin, letterlijk en figuurlijk, formeel en informeel, feit, mening en argument, bronnen en reclame.',
  foutsoorten:{
   letterlijk:{t:'Je neemt figuurlijke taal letterlijk',tip:'Vraag je af: gebeurt het echt zo? Is dat raar of onmogelijk, dan zijn de woorden een beeld voor iets anders.'},
-  feitmening:{t:'Je haalt feit en mening door elkaar',tip:'Een feit kun je controleren, ook als het niet klopt. Een mening is wat iemand vindt; let op woorden als mooi, beste en moet.'},
+  feitmening:{t:'Je haalt feit en mening door elkaar',tip:'Een feitelijke bewering kun je controleren; ze kan waar of onwaar zijn. Als de bewering klopt, is het een feit. Een mening is wat iemand vindt; let op woorden als mooi, beste en moet.'},
  },
  leerdoelen:[
   {id:'woordraden',t:'Je kunt de betekenis van een onbekend woord raden met een synoniem, omschrijving, voorbeeld of tegenstelling.',lab:LZ('woorden raden')},
@@ -67,8 +69,8 @@ TOETSLAB.add({
  {id:'nl26',rtti:'R',ld:'register',type:'jo',q:'Juist of onjuist?',rij:[['Aan een vriend schrijf je meestal informeel.',true],['In een formele brief spreek je de lezer aan met je.',false],['Een formele brief eindigt vaak met “Met vriendelijke groet,”.',true]],p:3,uitleg:'In een formele brief gebruik je u.'},
 
  /* ---------- feit, mening en argument ---------- */
- {id:'nl27',rtti:'T1',ld:'feitmening',type:'mm',q:'Welke zinnen zijn feiten (je kunt ze controleren)? Kies alle goede antwoorden.',opts:['Een week heeft zeven dagen.','Gym is het leukste vak.','Onze school begint om half negen.','Pizza is lekkerder dan pasta.','Amsterdam is de hoofdstad van Nederland.'],a:[0,2,4],ftag:'feitmening',uitleg:'Leukste en lekkerder laten zien wat iemand vindt. Dat zijn meningen.'},
- {id:'nl28',rtti:'I',ld:'feitmening',type:'mc',q:'“De maan is groter dan de aarde.” Wat is dit?',opts:['Een feit: je kunt het controleren, ook al klopt het niet.','Een mening, want het klopt niet.','Een mening, want het is een vergelijking.','Geen feit en geen mening.'],a:0,ftag:{1:'feitmening',2:'feitmening'},uitleg:'De maan is kleiner dan de aarde. De zin klopt dus niet, maar je kunt hem wel controleren. Daarom is het een feit.'},
+ {id:'nl27',rtti:'T1',ld:'feitmening',type:'mm',q:'Welke zinnen bevatten een feitelijke bewering (je kunt die controleren)? Kies alle goede antwoorden.',opts:['Een week heeft zeven dagen.','Gym is het leukste vak.','Onze school begint om half negen.','Pizza is lekkerder dan pasta.','Amsterdam is de hoofdstad van Nederland.'],a:[0,2,4],ftag:'feitmening',uitleg:'De lengte van een week, de begintijd van school en de hoofdstad kun je nagaan. Leukste en lekkerder laten zien wat iemand vindt. Dat zijn meningen.'},
+ {id:'nl28',rtti:'I',ld:'feitmening',type:'mc',q:'“De maan is groter dan de aarde.” Wat is dit?',opts:['Een onjuiste feitelijke bewering: je kunt de zin controleren.','Een mening, want het klopt niet.','Een mening, want het is een vergelijking.','Een feit, want de zin klopt.'],a:0,ftag:{1:'feitmening',2:'feitmening'},uitleg:'De maan is kleiner dan de aarde. Je kunt de zin controleren, maar hij klopt niet. Het is dus een onjuiste feitelijke bewering, geen feit en ook geen mening.'},
  {id:'nl29',rtti:'T2',ld:'feitmening',type:'mc',q:'“We moeten meer fietsenrekken bij school, want nu staan de fietsen overal op de stoep.” Wat is het argument?',opts:['nu staan de fietsen overal op de stoep','we moeten meer fietsenrekken bij school','want','meer fietsenrekken'],a:0,uitleg:'Na want staat de reden. Dat is het argument. Het eerste deel is het standpunt.'},
  {id:'nl30',rtti:'R',ld:'feitmening',type:'jo',q:'Juist of onjuist?',rij:[['Het standpunt is wat de schrijver vindt of wil.',true],['Een argument geeft een reden voor het standpunt.',true],['Woorden als mooi, saai en lekker horen vaak bij een feit.',false]],p:3,ftag:{2:'feitmening'},uitleg:'Mooi, saai en lekker zijn signaalwoorden voor een mening.'},
  {id:'nl31',rtti:'T2',ld:'feitmening',type:'mc',q:'“Onze klas moet op schoolreis naar de dierentuin. Daar leer je veel over dieren. Bovendien is de entree goedkoop.” Wat is het standpunt?',opts:['Onze klas moet op schoolreis naar de dierentuin.','Daar leer je veel over dieren.','Bovendien is de entree goedkoop.'],a:0,vast:1,uitleg:'Het standpunt zegt wat de schrijver wil. De andere twee zinnen zijn argumenten: ze geven een reden.'},

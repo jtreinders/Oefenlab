@@ -52,7 +52,7 @@ const legends = {
   gaswassing: [['blue', 'Waswater neerwaarts'], ['orange', 'Gas opwaarts'], ['green', 'Gewassen gas']],
   extractie: [['blue', 'Raffinaat'], ['green', 'Oplosmiddel en extract']],
   fabriek: [['blue', 'Procesvloeistof'], ['orange', 'Warmtestroom'], ['green', 'Product'], ['gold', 'Koek'], ['purple', 'Sensorsignaal']],
-  appelsap: [['blue', 'Koude kant van wisselaar'], ['orange', 'Heet sap'], ['gold', 'Perspulp en sap']]
+  appelsap: [['gold', 'Perspulp en koud sap'], ['orange', 'Heet sap']]
 };
 
 function load() {

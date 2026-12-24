@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaarten lezen – hoogtelijnen, doorsnede en schaal | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/kaarten-lezen/index.html">
+<meta name="description" content="Lees hoogtelijnen op echte kaarten van Nederland, teken een doorsnede en reken met schaal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.kaart{position:relative;aspect-ratio:1;max-height:60vh;margin:0 auto;max-width:60vh;overflow:hidden;background:#e3e7ee}
+.kaart canvas{display:block;width:100%;height:100%}
+.greep{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:#a3123a;color:#fff;font-weight:700;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #1d211c}
+#profiel svg,.profkeus svg{display:block;width:100%;height:auto}
+#profiel{padding:4px 10px 0}
+.profkeus{display:grid;gap:8px}
+.profkeus .choice{padding:6px 10px}
+.punten{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.punten label{display:grid;gap:4px;font-weight:700}
+.punten input{width:100%;min-height:44px;font-size:1.1rem;padding:.3em .5em;border:2px solid var(--ol-veldrand,#7d8ca6);border-radius:10px}
+.punten .no{border-color:var(--ol-bad)}.punten .ok{border-color:var(--ol-good)}
+.veld{display:grid;gap:4px}
+.bron{font-size:.8rem;color:var(--muted);padding:4px 14px 10px;margin:0}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kaarten lezen <small>hoogte en schaal</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=kaarten-lezen">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Kaart en doorsnede">
+      <div class="kaart" id="kaart"><canvas id="doek" width="1000" height="1000" role="img" aria-label="Kaart"></canvas>
+        <button type="button" class="greep" id="gA" aria-label="Punt A. Verplaats met de pijltjestoetsen." hidden>A</button>
+        <button type="button" class="greep" id="gB" aria-label="Punt B. Verplaats met de pijltjestoetsen." hidden>B</button></div>
+      <div id="profiel"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <p class="bron" id="bron"></p>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Kaarten en hoogtes zijn echt.</b> Elk gebied is 3 bij 3 kilometer. De hoogtelijnen en doorsneden berekenen we uit het Actueel Hoogtebestand Nederland. We hebben de hoogtes gladgemaakt tot één waarde per 25 meter. Kleine duintoppen, dijken en taluds zijn daardoor lager of onzichtbaar. Gebruik het lab dus niet om een exacte hoogte op te zoeken.</p>
+    <p>Waar het hoogtebestand geen waarde heeft, zoals bij water en gebouwen, vullen we de dichtstbijzijnde waarde in.</p>
+    <p>De schalen bij in- en uitzoomen gelden voor een afdruk van precies 10 centimeter breed. Op een scherm klopt een schaalgetal niet, want elk scherm heeft een andere grootte.</p>
+    <p><b>Oefenen:</b> zes onderdelen van zes vragen. Vijf foutloos is beheerst. De plekken en lijnen worden steeds opnieuw gekozen. Bij de doorsnede moeten alle vijf hoogtes kloppen.</p>
+    <p><b>Bronnen:</b></p>
+    <ul>
+      <li>Kaarten: BRT Achtergrondkaart, Kadaster via PDOK, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>. Uitsneden, verkleind.</li>
+      <li>Luchtfoto’s 2024: Beeldmateriaal Nederland via PDOK, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>. Uitsneden, lichter gemaakt.</li>
+      <li>Hoogtes: Actueel Hoogtebestand Nederland (AHN) via PDOK, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>. Verkleind en gladgemaakt.</li>
+    </ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Sleep een lijn en bekijk de doorsnede, herken steile en flauwe hellingen, reken met schaal en ontdek wat er verandert bij in- en uitzoomen. Met een leerpad van zes onderdelen.</p>
+<p>Aardrijkskunde · Topografie · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt met hoogtelijnen bepalen hoe hoog een plek ligt en waar het steil is.</li><li>Je kunt een doorsnede bij een hoogtekaart herkennen en uitleggen hoe je er een maakt.</li><li>Je kunt rekenen met de schaal van een kaart.</li><li>Je kunt grootschalige en kleinschalige kaarten onderscheiden en een passende kaart kiezen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/topografie/index.html">Topografie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="lab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

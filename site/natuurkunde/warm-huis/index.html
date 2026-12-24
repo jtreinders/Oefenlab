@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het warme huis – isoleren met een budget | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/warm-huis/index.html">
+<meta name="description" content="Zoek met een warmtecamera waar een oud huis warmte lekt en isoleer het slim binnen je budget.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Het warme huis <small>isoleren met een budget</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="seg" role="group" aria-label="Niveau" style="margin-left:auto"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="hv" aria-pressed="false">havo / vwo</button></span>
+    <button type="button" class="btn sec" id="stil" aria-pressed="false">Pauze</button>
+  </header>
+  <main class="spelrij">
+    <div class="toneel" id="toneel"><svg id="beeld" viewBox="0 0 760 510" role="group" aria-label="Doorsnede van een oud huis in de winter. Oranje pijlen laten zien waar warmte weggaat. Hoe breder de pijl, hoe meer warmte."></svg><div class="uitslag" id="uitslag" hidden></div></div>
+    <p class="sleutel"><span><i style="background:#e8542f"></i>warmte die weggaat</span><span><i style="background:#e0563b;height:5px"></i>heet water naar de radiator</span><span><i style="background:#5b8fd0;height:5px"></i>afgekoeld water terug</span></p>
+    <section class="card" aria-label="Isoleren">
+      <div class="kop"><div class="pot"><svg viewBox="0 0 54 44" aria-hidden="true"><path d="M8 24C8 12 18 7 29 7C41 7 48 14 48 23C48 29 45 33 41 36V42H33V38H22V42H14V35C10 32 8 29 8 24Z" fill="#e8a0a0" stroke="#1d211c" stroke-width="2"/><path d="M24 11H36" stroke="#1d211c" stroke-width="3"/><circle cx="17" cy="20" r="2"/><path d="M8 24H3V31H10" fill="#e8a0a0" stroke="#1d211c" stroke-width="2"/></svg><div><b id="pot"></b><small>in je spaarpot</small></div></div><b id="jaar"></b></div>
+      <p id="zin" aria-live="polite"></p>
+      <div id="kaarten"></div>
+      <div class="knoppenrij"><button type="button" class="btn sec" id="camera" aria-pressed="false">Warmtecamera</button><button type="button" class="btn" id="winter">Laat het vriezen</button></div>
+    </section>
+  </main>
+  <section class="card dichtbij" aria-label="Van dichtbij"><h2>Waarom houdt isolatie warmte tegen?</h2>
+    <div class="dknoppen"><span class="seg" role="group" aria-label="Onderdeel"><button type="button" data-db="muur" aria-pressed="true">Muur</button><button type="button" data-db="glas" aria-pressed="false">Raam</button></span><span class="seg" role="group" aria-label="Isolatie"><button type="button" data-hoe="zonder" aria-pressed="true">zonder isolatie</button><button type="button" data-hoe="met" aria-pressed="false">met isolatie</button></span></div>
+    <div class="dvak"><svg id="dbeeld" viewBox="0 0 600 346" role="img"></svg><div><p id="dzin" aria-live="polite"></p><p class="small">Boven: een stuk muur of raam, sterk vergroot. De oranje pijl is de warmte. De bolletjes zijn lucht of gas. Onder: de rode lijn is de temperatuur. Daar waar hij steil daalt, wordt de warmte het best tegengehouden.</p></div></div></section>
+  <details class="card" id="hvuitleg" hidden><summary>De formule erachter: U-waarde</summary><p>Hoeveel warmte er per seconde door een dak, muur of raam gaat, bereken je met <b>P = U × A × ΔT</b>. U is de U-waarde in W/(m²·K), A de oppervlakte en ΔT het verschil tussen binnen en buiten. Halveer je de U-waarde, dan halveert het warmteverlies.</p><table><thead><tr><th></th><th scope="col">U oud</th><th scope="col">U geïsoleerd</th></tr></thead><tbody id="utabel"></tbody></table><p class="small">Ongeveer, per m². Een raam lekt per m² het meest. Toch gaat er door de muren meer warmte weg, omdat die veel groter zijn.</p></details>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doel.</b> Leerlingen zoeken waar een huis warmte verliest, koppelen elk materiaal aan de goede plek en ontdekken dat de volgorde telt: wat veel oplevert en weinig kost, betaalt de volgende stap. Een spel duurt ongeveer vijf minuten.</p>
+    <p><b>Cijfers.</b> Prijzen en besparingen gelden voor een gemiddelde hoekwoning en komen van Milieu Centraal (stand 2026, afgerond, gasprijs € 1,37 per m³): <a href="https://www.milieucentraal.nl/energie-besparen/isoleren-en-besparen/alles-over-isoleren/">Alles over isoleren</a>, overgenomen via <a href="https://isolatie.info/">isolatie.info</a>. Een slecht geïsoleerde hoekwoning gebruikt ongeveer 1900 m³ gas per jaar voor verwarming, een goed geïsoleerde ongeveer 800 m³. Bij de ramen gaat het om de stap van enkel glas naar HR++. Tochtstrips zijn als eigen klus gerekend.</p>
+    <p><b>Model.</b> Elke winter is even koud. Het gezin houdt elk jaar € 2000 opzij, plus wat er van € 2600 stookgeld overblijft. Dat zijn aannames, net als de temperatuur in de woonkamer. Besparingen tellen gewoon op; in het echt beïnvloeden ze elkaar een beetje. Geïsoleerde delen lekken in het beeld nog 15%. Het slimste plan is gevonden door alle mogelijke volgordes door te rekenen. Bij havo/vwo is er subsidie, met dubbele bedragen bij twee klussen in één jaar. De echte regeling (ISDE) kent meer voorwaarden.</p>
+    <p><b>Let op.</b> De oranje pijlen zijn de warmtestroom; de breedte hoort bij het gasverbruik van dat onderdeel. Bij <em>Waarom houdt isolatie warmte tegen?</em> zijn de lagen niet op schaal en is het 20 °C binnen en 0 °C buiten. De weerstand per laag is zo gekozen dat de U-waarden uit de tabel kloppen. De cv-leidingen zijn een eenvoudig schema. De warmtecamera toont het warmteverlies van een heel onderdeel per jaar en niet de temperatuur van het oppervlak, zoals een echte camera. Na isoleren blijft ventileren nodig.</p>
+    <p><b>Privacy.</b> Er wordt niets verstuurd. Alleen het gekozen niveau blijft op dit apparaat.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Isoleer een oud huis met een vast budget: dak, spouwmuur, HR++ glas, vloer en kieren. Sleep het materiaal naar de goede plek, laat het vriezen en kijk hoeveel gas je bespaart. Over warmtetransport, warmteverlies, isolatie, geleiding, U-waarde, terugverdientijd, energiebesparing en duurzaamheid.</p>
+<p>Natuurkunde · Gassen en materialen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/warmtelab/index.html">Warmte</a></li><li><a href="../../natuurkunde/gaslab.html">Gassen en druk</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="spel.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

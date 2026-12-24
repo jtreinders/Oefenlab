@@ -160,3 +160,47 @@ test('Oefenen op het model: elke proef geeft een volledige leerpadronde (zie ook
     }
   }
 });
+
+test('luchtrem: de verdeelklep voedt of ontlucht per rijtuig, de leiding voedt de cilinder niet rechtstreeks',async()=>{
+  const {rijtuigen,luchtremRoutes,luchtremStroompaden,waardeKlein}=await import('../../site/techniek/spoorwegtechnieklab/luchtrem-routes.js');
+  const {scenes}=await import('../../site/techniek/spoorwegtechnieklab/beelden.js');
+  const eq=(a,b)=>assert.deepEqual(a,b);
+  for(const x of rijtuigen){const r=luchtremRoutes(x);
+    eq(r.main.at(-1),r.laden[0]);eq(r.laden.at(-1),r.tank[0]);
+    eq(r.tank[0],r.remmen[0]);eq(r.remmen.at(-1),r.cylinder[0]);
+    eq(r.cylinder[0],r.lossen[0]);eq(r.lossen.at(-1),r.exhaust[0]);
+    assert.equal(r.exhaust.at(-1)[1],225);
+    assert.ok(r.laden.every(([,y])=>y<=177)&&r.lossen.every(([,y])=>y>=186));
+    const charge=luchtremStroompaden(x,{laden:1,remmen:0,lossen:1});
+    eq(charge[0].pad[0],r.main[0]);eq(charge[0].pad.at(-1),r.tank.at(-1));
+    eq(charge[1].pad[0],r.cylinder.at(-1));eq(charge[1].pad.at(-1),r.exhaust.at(-1));
+    const brake=luchtremStroompaden(x,{laden:0,remmen:1,lossen:0})[0];
+    eq(brake.pad[0],r.tank.at(-1));eq(brake.pad.at(-1),r.cylinder.at(-1));
+  }
+  for(const length of [60,300,480]){
+    const settings=p('luchtrem',{mode:1,length});const state=airInitial();let seenBrake=false,seenRelease=false,seenCharge=false,seenLag=false;
+    for(const [mode,seconds] of [[1,12],[2,12],[0,2],[1,8],[2,12],[0,60]]){
+      loop(seconds,dt=>{const before=[...state.cyl];airStep({...settings,mode},state,dt);
+        state.stromen.forEach((f,i)=>{
+          near(f.remmen-f.lossen,(state.cyl[i]-before[i])/dt);
+          assert.ok(!f.remmen||(!f.lossen&&!f.laden));
+          seenBrake ||= f.remmen>waardeKlein;seenRelease ||= f.lossen>waardeKlein;seenCharge ||= f.laden>waardeKlein;
+          const routes=luchtremStroompaden(rijtuigen[i],f);
+          assert.ok(routes.every(({pad})=>pad.every(([x,y])=>x>110&&x<715&&y>=105&&y<=268)));
+        });
+        if(mode===0&&state.stromen[0].lossen>waardeKlein&&state.stromen[3].lossen<=waardeKlein)seenLag=true;
+      });
+    }
+    assert.ok(seenBrake&&seenRelease&&seenCharge&&seenLag);
+    assert.ok(state.stromen.every(f=>luchtremStroompaden(177,f).length===0));
+    // Het werkelijke plaatje volgt de route uit hetzelfde model bij het gedoseerd lossen.
+    loop(15,dt=>airStep({...settings,mode:2},state,dt));
+    loop(1.6,dt=>airStep({...settings,mode:0},state,dt));
+    const painted=[];const stub=new Proxy({part:(i,draw)=>draw(),at:(x,y,a,draw)=>draw(),flow:(path)=>painted.push(path)},
+      {get:(target,key)=>target[key]??(()=>{})});
+    scenes.luchtrem(stub,{...settings,mode:0},state,false);
+    state.stromen.forEach((f,i)=>{
+      for(const path of luchtremStroompaden(rijtuigen[i],f))assert.ok(painted.some(p=>JSON.stringify(p)===JSON.stringify(path.pad)));
+    });
+  }
+});

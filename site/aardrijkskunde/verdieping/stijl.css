@@ -35,13 +35,6 @@
 .research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
 .research-actions .ol-btn { padding-inline: 12px; }
 #reset { margin-top: 14px; }
-.research-side fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.research-side fieldset legend { font-weight: 700; margin-bottom: .65rem; }
-.research-option { display: flex; align-items: center; gap: .65rem; padding: .4rem .65rem; min-height: 44px; border: 1px solid var(--ol-line); border-radius: 8px; margin-bottom: .45rem; }
-.research-option input { accent-color: var(--vak); flex-shrink: 0; }
-.research-feedback { background: var(--vak-soft); padding: 10px 12px; border-radius: 8px; }
-.research-feedback[data-result="good"] { color: var(--ol-good); }
-.research-feedback[data-result="bad"] { color: var(--ol-bad); }
 .research-steps button { min-width: 44px; min-height: 44px; }
 .research-steps [aria-current="step"] { background: var(--vak); color: white; }
 .research-table { margin-top: 10px; }
@@ -96,3 +89,23 @@
 .energy > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; }
 .energy meter { grid-column: 1 / -1; width: 100%; accent-color: var(--vak); }
 #cities-data meter { width: 100%; display: block; }
+
+/* Oefenen met ../oefenmotor.js */
+#practice { background: none; border: 0; padding: 0; box-shadow: none; }
+.levels { list-style: none; padding: 0; margin: 0; }
+.levels li { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 10px; border-top: 1px solid var(--line); padding: 14px 0; }
+.levels p { margin: 0; }
+.answer { display: flex; gap: 9px; align-items: center; min-height: 44px; padding: 5px 8px; margin: 4px 0; border: 1px solid var(--ol-veldrand); border-radius: 8px; cursor: pointer; }
+.answer:has(:checked) { background: var(--wash); border-color: var(--vak); }
+.answer input { width: 19px; height: 19px; flex-shrink: 0; accent-color: var(--vak); }
+.antwoordknoppen { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.zonder-beeld .research-view { display: none; }
+.zonder-beeld .research-grid { grid-template-columns: minmax(0, 46rem); grid-template-areas: "control"; }
+/* Op een klein scherm blijft het beeld staan terwijl je de vraag leest. */
+@media (max-width: 840px) {
+  .met-vraag .research-view { position: sticky; top: 0; z-index: 2; padding: 6px; }
+  .met-vraag .research-view-head, .met-vraag .research-view figcaption { display: none; }
+  .met-vraag .research-view canvas { width: auto; max-width: 100%; max-height: 32vh; margin: 0 auto; }
+  .met-vraag #practice h2 { scroll-margin-top: 36vh; }
+}
+.research-related h2 { font-size: 1.1rem; margin: 14px 0 4px; }

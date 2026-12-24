@@ -153,7 +153,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
 /* ============================================================ TOETSPAGINA (instellen) */
 function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
-  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
+  const st={niv,mode:pref.mode||'oefen',n:[0,10,15,25].includes(pref.n)?pref.n:15,soort:pref.soort||'alle',wordAntw:pref.wordAntw!==false,lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
   if(b.generatief||b.jaarKeuze){
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
     if(b.generatief) st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
@@ -176,7 +176,10 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
       ${b.generatief?'<p class="ol-muted small">Bij een nieuwe toets krijgen de opgaven nieuwe gegevens.</p>':''}
-      <div class="ol-row"><button class="ol-btn" type="button" id="go" aria-describedby="beschikbaar" ${avail?'':'disabled'}>Start</button><span class="ol-muted" id="beschikbaar">${aanbod}</span></div><p id="startmelding" role="status"></p></section>
+      <div class="ol-row"><button class="ol-btn" type="button" id="go" aria-describedby="beschikbaar" ${avail?'':'disabled'}>Start</button><span class="ol-muted" id="beschikbaar">${aanbod}</span></div><p id="startmelding" role="status"></p>
+      <div class="wordkeuze"><span class="ol-label">Liever op papier?</span>
+        <label class="ol-check"><input type="checkbox" id="wordantw" ${st.wordAntw?'checked':''}><span>Antwoorden en uitleg achteraan</span></label>
+        <div class="ol-row"><button class="ol-btn-ghost" type="button" id="word" ${avail?'':'disabled'}>Download in Word</button><span class="ol-muted" id="wordmelding" role="status"></span></div></div></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
     const seg=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(x=>x.onclick=()=>{ st[key]=cast(x.dataset.v); if(key==='niv') st.lds=b.leerdoelen.map(l=>l.id); draw(); });
@@ -186,16 +189,35 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
     view.querySelectorAll('[data-ld]').forEach(c=>c.onchange=()=>{ st.lds=[...view.querySelectorAll('[data-ld]:checked')].map(x=>x.dataset.ld); draw(); });
     $('#ldall').onclick=()=>{ st.lds=b.leerdoelen.map(l=>l.id); draw(); }; $('#ldnone').onclick=()=>{ st.lds=[]; draw(); };
     if($('#wis')) $('#wis').onclick=()=>{ saveJ('toetslab-hist-'+id,[]); renderToets(id); };
+    $('#wordantw').onchange=e=>{ st.wordAntw=e.target.checked; saveJ('toetslab-pref-'+id,st); };
+    $('#word').onclick=async()=>{ const knop=$('#word'), meld=t=>{ if(knop.isConnected) $('#wordmelding').textContent=t; };
+      saveJ('toetslab-pref-'+id,st); knop.disabled=true; meld('Je toets wordt gemaakt …');
+      try { const w=await maakWord(b,Object.assign({},st,{lds:st.lds.slice()}),st.wordAntw); window.ToetslabWord.download(w);
+        meld(w.beeldfouten?'Je toets is gedownload. Niet elke afbeelding kon mee; daar staat nu een beschrijving.':'Je toets is gedownload. Klik nog een keer voor een nieuwe versie.'); }
+      catch(e){ console.error(e); meld('Het Word-bestand kon niet worden gemaakt. Probeer het opnieuw.'); }
+      knop.disabled=false; };
     $('#go').onclick=()=>{ saveJ('toetslab-pref-'+id,st); startToets(b,st); }; };
   draw(); window.scrollTo({top:0});
 }
 
 /* ============================================================ VRAGEN MAKEN */
+const maakInstanties=qs=>qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor(Math.random()*4294967296)):q));
+/* Dezelfde keuze als Word-bestand. word.js wordt pas geladen als iemand erop klikt. */
+let wordLaden=null;
+const laadWord=()=>window.ToetslabWord?Promise.resolve():(wordLaden??=new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src='word.js'; s.onload=ok; s.onerror=()=>{ wordLaden=null; s.remove(); fout(Error('word.js niet geladen')); }; document.head.append(s); }));
+async function maakWord(b,st,antwoorden){
+  const vragen=maakInstanties(pickQuestions(b,st));
+  await laadWord();
+  const A=window.ToetslabAlgebra, K=window.ToetslabKrachten;
+  return window.ToetslabWord.maak({bank:b,vak:VAKKEN[b.vak]||b.vak,niveau:niveauNaam(b,st.niv),vragen,antwoorden,maxP,isReken,figHTML,goodAnswer,
+    breuk:x=>A.fmt(A.number(String(x))),
+    leegWerkvlak:q=>(q.type==='grafiek'?A.plot(q.grenzen,{labelX:q.variabele,labelY:q.labelY||'y'}):K.plot(q)).slice(4)});
+}
 function startToets(b,st){
   const qs=pickQuestions(b,st);
   if(!qs.length){ renderToets(b.id); $('#startmelding').textContent='Geen vragen voor deze keuze. Pas je keuze aan.'; return; }
   let instanties;
-  try { instanties=qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor(Math.random()*4294967296)):q)); }
+  try { instanties=maakInstanties(qs); }
   catch(e){ console.error(e); renderToets(b.id); $('#startmelding').textContent='Deze toets kon niet worden gestart. Probeer het opnieuw of kies andere onderwerpen.'; return; }
   CUR={b,st,qs:instanties,i:0,ans:{},res:{},done:false,tegels:st.soort==='gesloten'};
   renderQ();
@@ -398,11 +420,15 @@ SCORE.bereken=(q,v)=>{ const st=v||{}; const F=formuleGoed(q,st.f||[]);
 const berekTekst=q=>{ const F=q.formule[0]; return `${F.join(' ')} → ${F.map(t=>t in q.vars?fmtN(q.vars[t]):t).join(' ')} = ${fmtN(q.a)} ${q.eenheid||''}`; };
 
 function score(q,v){ if(v==null) return {pt:0,skip:true}; return SCORE[q.type](q,v); }
+/* Twee decimalen is te grof voor kleine getallen: 0,0025 km werd "0 km". Dan tonen we drie cijfers. */
+function nlAntwoord(q){ const x=q.a, d=q.dec??2; if(!x||Math.abs(+x.toFixed(d)-x)<=Math.abs(x)*.005) return nl(x,d);
+  if(Math.abs(x)<1e-4){ const [m,e]=x.toExponential(2).split('e'); return `${nl(+m,2)} × 10<sup>${String(+e).replace('-','−')}</sup>`; }
+  return nl(+x.toPrecision(3),8); }
 function goodAnswer(q){ if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].goed(q); switch(q.type){
   case 'bereken': return berekTekst(q);
   case 'mc': return q.opts[q.a]; case 'mm': return q.a.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map(r=>`${r[0]}: ${r[1]?'juist':'onjuist'}`).join(' · ');
-  case 'getal': return `${nl(q.a,q.dec??2)} ${q.eenheid||''}`; case 'woord': return q.a[0];
+  case 'getal': return `${nlAntwoord(q)} ${q.eenheid||''}`; case 'woord': return q.a[0];
   case 'koppel': return q.paren.map(p=>`${p[0]} → ${p[1]}`).join(' · '); case 'volgorde': return q.items.join(' → '); case 'open': return q.model; } return ''; }
 function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].antwoord(q,v); switch(q.type){
   case 'bereken': return `${(v.f||[]).map(t=>t||'…').join(' ')} → ${q.formule[0].map(t=>t in q.vars?(v.in&&v.in[t]||'…'):t).join(' ')} = ${esc(v.a||'…')} ${esc(v.e||'')}`;

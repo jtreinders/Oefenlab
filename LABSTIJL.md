@@ -5,8 +5,7 @@
 
 *Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
 **Formulelab, Reactielab, Stoffenlab, Titreerlab en Buffers**. Meetlab, Deeltjeslab en Scheidingslab
-zijn uit dezelfde familie. De geldende lijst met referentielabs, en waarvoor elk lab een voorbeeld is,
-staat in AGENTS.md §6. Dit document is leidend voor Codex, Claude en andere assistenten
+zijn uit dezelfde familie. Dit zijn voorbeelden, geen beschermde labs (besluit JT, 23 december 2026). Dit document is leidend voor Codex, Claude en andere assistenten
 (AGENTS.md §6 verwijst ernaar).*
 
 **Snel beginnen:** kopieer `bronnen/lab-sjabloon/index.html` (zie de README daar), laad
@@ -51,7 +50,7 @@ Alle labs gebruiken de **vakkleur** als actiekleur: `--vak` en `--vak-soft` (sch
 - Koppen h2 en h3 in Kalam.
 - Weinig lijnen, één actiekleur.
 
-De oude groene variant (labgroen `#17703f`, zwarte hoofdknop) bestaat niet meer in de referentielabs. Gebruik hem niet.
+De oude groene variant (labgroen `#17703f`, zwarte hoofdknop) bestaat niet meer in deze labs. Gebruik hem niet.
 Kom je hem nog in een ander lab tegen, zet dat lab dan om als je er toch aan werkt.
 
 In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de bestaande code.
@@ -165,6 +164,7 @@ Regels:
 | Beslisschema | `.decide` | Twee vlakken naast elkaar in metaal-blauw en niet-metaal-geel: "Metaal + niet-metaal → ionen → zout" tegenover "Alleen niet-metalen → moleculen". |
 | Tabel | `.uitleg table` | Kop in kleine hoofdletters, grijs; lijnen alleen onder de rijen. |
 | ?-knopje | `.kop` + `details.info` | **Verplicht patroon.** Rond vraagteken naast een kop; klapt een wash-vlak met extra uitleg open. Voor tekst die niet iedereen nodig heeft. Het mag nooit een antwoord verklappen. |
+| Hulpknoppen bij een uitlegstap | `.uhulp` uit `gedeeld/uitleghulp.js` | **Verplicht patroon in Uitleg** (besluit JT 24-12-2026). Twee omlijnde knoppen onder de stap: *Ik snap het nog niet* en *Leg me meer uit*. Standaard dicht. Zie §7a. |
 | Voor de docent | `details.card.docent.uitklap` | **Verplicht in elk lab.** Ingeklapt blok onderaan met modelgrenzen, bronnen en hoe het beeld telt. |
 | Onderdeel-navigatie | knoppen onder de kaart | (Stoffenlab) "← 1. Veilig werken" en "3. Dichtheid →" om door onderdelen te bladeren. |
 
@@ -216,7 +216,38 @@ Regels:
 - Voorbeelden in de tekst zijn klikbaar (`.see`) en tonen de stof in het beeld.
 - Stoffenlab: per onderdeel een *Samenvatting* ("alles van dit onderdeel op een rij"); foto's van echte stoffen met een eerlijk bijschrift.
 
+## 7a. Hulpknoppen bij een uitlegstap (besluit JT, 24 december 2026)
+
+Na een proef in zes labs (#2233) geldt dit voor **alle labs met leerstof**. Spellen, hulpmiddelen en de Speelhal doen niet mee.
+
+Onder de tekst van een uitlegstap staan, altijd op dezelfde plek en standaard dicht, hoogstens twee knoppen:
+
+| Knop | Wanneer | Wat erin staat |
+|---|---|---|
+| **Ik snap het nog niet** | Bij elke stap waar een leerling kan vastlopen. | Het struikelpunt benoemd, en **dezelfde stof anders uitgelegd**: kleinere denkstappen, een herkenbaar of uitgewerkt voorbeeld, een schema, een tabel of een animatie. Laat zien *waarom* het zo gaat. |
+| **Leg me meer uit** | Alleen bij echte verdieping. | Het mechanisme, een verband met andere stof, een uitzondering of een toepassing. Meer moeilijke woorden is geen verdieping. Basisstof hoort in de gewone uitleg. |
+
+**Regels**
+- De hulp is vooraf geschreven en vrijwillig. **Er klapt nooit iets vanzelf open**, ook niet na een fout, na een tijd of bij *Speel alles af*. De site doet niet alsof ze meet of een leerling het begrijpt.
+- Een stap zonder knop is goed. Geen lege knoppen, opvulteksten of standaardteksten. Leg de reden vast in het hulpbestand (`geen: '…'`).
+- **Verklap nooit het antwoord** van een oefen- of toetsvraag. Gebruik in voorbeelden eigen getallen en eigen zinnen.
+- Richtlijn: ongeveer 100 woorden per tekst, B1. Vraagt de stof om precieze vaktaal (bovenbouw vwo), gebruik die dan en leg haar uit. Vereenvoudig de inhoud niet.
+- **Beeld en animatie:** zoek bij elke hulptekst of een beeld meer helpt dan woorden. Een animatie toont het echte mechanisme, start pas als de leerling de hulp opent, speelt één keer, heeft *Pauzeren* en *Opnieuw* en staat stil bij *minder beweging* (de leerling bladert dan zelf). Ze volgt §8 en de [simulatiestandaard](docs/SIMULATIESTANDAARD.md). Hergebruik eerst het beeld en de bouwstenen van het lab zelf.
+- **Voorkennis** (*Eerst iets herhalen?*): een link naar een eerdere stap of een bestaand lab, met één zin waarom dat helpt. De leerling komt terug bij de stap waar hij was.
+- **Vervolg:** bij de laatste stap *Waar kun je hierna verder mee?* met één tot drie links naar bestaande stof die er echt op aansluit. Is er niets passends, laat het blok weg. Geen "Uitbreiding volgt" en geen oproep om te mailen; ontbrekende onderwerpen gaan naar #2265.
+- Een bestaand **?-knopje bij een uitlegstap** gaat op in deze knoppen, zonder dat er inhoud verloren gaat. Andere ?-knopjes (bij een kop, bij Vrij proberen) blijven.
+- De gewone uitleg herschrijf je niet in dezelfde wijziging. Voorstellen daarvoor gaan in een issue.
+- Geen vierde werkvorm, chatbot, quiz, invoerveld of score. *Vrij proberen*, *Oefenen*, voortgang, deeplinks en *Zo leer je dit* blijven werken zoals ze waren.
+
+**Techniek**
+- De knoppen komen uit `gedeeld/uitleghulp.js`. Bouw geen eigen versie. De uitleg staat bovenin dat bestand en in `bronnen/uitleghulp/README.md`.
+- De teksten staan **per lab**, gekoppeld aan een **vaste stap-ID** (geen volgnummer als het anders kan).
+- Zet het lab in `bronnen/uitleghulp/controle.mjs` en draai die controle: elke stap heeft hulp of een reden, elke link bestaat, elke animatie tekent.
+- Een blok *Leg uit: wat zie je in het beeld?* onder een stap is de legenda van het beeld. Noem het bij een wijziging *Wat zie je in het beeld?*, zodat het niet op *Leg me meer uit* lijkt.
+
 ## 8. Het beeld en de animaties
+
+Volg bij nieuwe of gewijzigde simulaties ook de [simulatiestandaard](docs/SIMULATIESTANDAARD.md).
 
 ### 8.1 Soorten beeld
 | Soort | Labs | Techniek |
@@ -295,13 +326,16 @@ Regels:
   met een blok `site-afspraken`; die zetten we per lab om.
 - Bewegende deeltjes: `import {maakBuffervenster, Box} from '../gedeeld/deeltjes.js'` (zie de uitleg bovenin dat bestand).
   Bouw geen eigen deeltjesvat. Een nieuw soort deeltje voeg je toe in dezelfde tekenstijl.
+- Klein beeld op de telefoon tijdens een vraag, met alleen de pauzeknop in de hoek: zet `beeld-klein` op `.viewer-card` en `pauzeknop`
+  op de knop in `.vbar` (`knop-links` = linksboven). Laad `gedeeld/vraag-in-beeld.js` en roep `vraagInBeeld()` aan na elke nieuwe vraag.
+- Getallen nakijken: `import {getalGoed} from '../../gedeeld/nakijken.js'`. Een goed afgerond antwoord is dan ook goed. Bouw geen eigen versie.
 - Animaties met tijdstappen (`setTimeout`, reeksen): gebruik `gedeeld/animatie-bediening.js`, dan krijg je pauze en opnieuw.
 - `localStorage` per lab met een eigen voorvoegsel, altijd in `try{}catch{}`; de app werkt ook zonder.
 - Niets van buiten laden. Lettertypen via `oefenlab.css`; three.js uit `gedeeld/three/`.
 
-## 12. Stand van de referentielabs (16 december 2026)
+## 12. Omgezette voorbeeldlabs (16 december 2026)
 
-Alle referentielabs (lijst in AGENTS.md §6) zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
+Buffers, Formules en namen, Reactievergelijkingen, Stoffen, Massa en Titreren zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
 *Doe alles voor*, *Speel alles af* en rechtstreeks starten op Vrij proberen, zonder klikscript.
 Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en namen.
 
@@ -329,8 +363,10 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Feedback met ✓/✗/!, vet oordeel en volgende stap; knoppen ≥ 44 px; focus zichtbaar.
 - [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.
 - [ ] Extra uitleg achter ?-knopjes; ingeklapt blok *Voor de docent* onderaan.
+- [ ] Uitleg: per stap *Ik snap het nog niet* en waar het kan *Leg me meer uit* (§7a), of een vastgelegde reden waarom niet; `bronnen/uitleghulp/controle.mjs` slaagt.
 - [ ] Altijd licht, niets van buiten, `localStorage` met voorvoegsel in try/catch.
 - [ ] Bekeken op 390 en 1280 px.
+- [ ] Bij een nieuwe of gewijzigde simulatie is de [acceptatiechecklist voor simulaties](docs/SIMULATIESTANDAARD.md#10-acceptatiechecklist) afgerond.
 
 ---
 
@@ -344,7 +380,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 | Gedeeld deeltjesvat | `site/gedeeld/deeltjes.js` (tests: `bronnen/tests/deeltjes.test.mjs`) | Zelfde deeltjes en beweging in elk lab. |
 | Sjabloon | `bronnen/lab-sjabloon/` | Werkend voorbeeld met alle onderdelen; kopiëren en invullen. |
 | Controle | `tools/controleer.py` (waarschuwingen *LET OP*) | Meldt afwijkingen bij elke pull request. |
-| Referentiebeelden | `bronnen/labstijl/` | Schermafbeeldingen van de referentielabs en het sjabloon. |
+| Referentiebeelden | `bronnen/labstijl/` | Schermafbeeldingen van voorbeeldlabs en het sjabloon. |
 
 **In je opdracht aan Codex** volstaat één zin: *"Volg LABSTIJL.md; begin vanuit bronnen/lab-sjabloon."*
 

@@ -133,7 +133,7 @@ const speler=new Afspeler($('#beeld'),{stil:STIL,kleur:{vak:VAK},opBeeld:(i,n,sp
 }});
 $('#aspeel').onclick=()=>{if(!speler.frames)return;speler.speelt?speler.pauze():speler.speel();};
 $('#avor').onclick=()=>speler.vorige();
-$('#avol').onclick=()=>{speler.stop();speler.volgende();};
+$('#avol').onclick=()=>{speler.stapVerder();};
 $('#aopn').onclick=()=>speler.naar(0);
 let geladen='';
 function teken(){

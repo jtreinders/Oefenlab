@@ -31,16 +31,22 @@
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
-  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
-  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+  /* Bij de doorsneden laat het plakkende beeld los, anders bedekt het de doorsnede. */
+  body.vrij-actief.doorsnede-in-beeld .viewer-card{position:static}
 }
 
+/* Compressor: dezelfde rustige leskaart, met voldoende ruimte op mobiele schermen. */
+.cp-panel svg{display:block;width:100%;height:auto;max-width:620px;margin:12px auto;border-radius:8px}
+.cp-panel .knoprij .btn[aria-pressed=true]{background:var(--vak);color:white;border-color:var(--vak)}
+.cp-panel .cp-stand{font-weight:700;margin:5px 0}
+.cp-panel .cp-metingen{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0}
+.cp-panel .cp-metingen span{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cp-panel .cp-knoppen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.cp-panel .cp-knoppen button{white-space:normal;min-height:44px}
+@media(max-width:400px){.cp-panel .cp-knoppen{grid-template-columns:1fr}}
 /* Doorsnede van de vierwegklep: meters en COP blijven het koelschema tonen. */
 .vk-panel svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .vk-panel figure{margin:12px 0}
@@ -66,7 +72,10 @@
 .wp-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#163749;color:#fff;font-weight:700;box-shadow:0 0 0 1px #163749}
 .wp-fotos figcaption{margin-top:7px;line-height:1.45}
 @media(max-width:520px){.wp-fotos{grid-template-columns:1fr}}
+.smalwaarden{display:none;list-style:none;margin:0;padding:8px 12px;font-size:1rem;line-height:1.35}.smalwaarden li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--ol-line)}.smalwaarden b{white-space:nowrap}.smalwaarden .heet{color:#9a3412}.smalwaarden .koud{color:#1e4e8c}
+@media (max-width:620px){.smalwaarden:not(:empty){display:block}}
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
@@ -84,10 +93,11 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Kringloop van het koudemiddel">
+    <aside class="viewer-card beeld-klein" aria-label="Kringloop van het koudemiddel">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Kringloop van het koudemiddel"></svg></div>
+      <ul class="smalwaarden" id="smalwaarden"></ul>
       <div class="vbar">
-        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipEnergie" aria-pressed="false">Energie</button>
@@ -116,6 +126,9 @@
     <p><b>Beeld.</b> Volle bolletjes zijn vloeistof, lichte bolletjes damp. De kleur geeft de temperatuur (blauw koud, oranje warm, rood heet). De verhouding vloeistof en damp is schematisch.</p>
     <p><b>Foto’s in het lab en op de tegel.</b> Buitenunit: <a href="https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg">Wärmepumpe Außeneinheit</a>, Mueller felix. Binnenkant: <a href="https://commons.wikimedia.org/wiki/File:Ecodan_outdoor_unit_Internal_view.jpg">Ecodan outdoor unit Internal view</a>, PeterEastern. Beide <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Foto’s verkleind, in het lab met aanwijspunten en op de tegel uitgesneden en samengevoegd (bewerking ook CC BY-SA 4.0).</p>
     <p><b>Vierwegklep.</b> Zelfgetekende functionele doorsnede naar de vaste pers- en zuigaansluitingen en de drukverschilbediende schuif uit <a href="https://www.danfoss.com/en/service-and-support/case-stories/dcs/components-for-heat-pumps-part-5-four-way-reversing-valves/" target="_blank" rel="noopener">Danfoss, Components for heat pumps – four-way reversing valves</a> en <a href="https://assets.danfoss.com/documents/latest/85729/AI204886421755en-000801.pdf" target="_blank" rel="noopener">VHV/STF, Principles of operation</a>. De omkeerbare klep, de twee eindstanden en een expansieorgaan voor beide richtingen worden kwalitatief getoond; de bestaande getallen en oefeningen voor de airco gaan over koelen.</p>
+    <p><b>Onderdelendoorsneden.</b> Zelfgetekende kwalitatieve doorsneden. De condensor naar verwarmingswater is als gesloten buis-in-mantel getekend; luchtwisselaars met lamellen. In de praktijk komen ook platenwarmtewisselaars voor. De drukken en temperaturen zijn de waarden uit het kringloopmodel (propaan, verzadigd, bar absoluut). De verhouding damp en vloeistof en de snelheid zijn schematisch. Bronnen: <a href="https://www.danfoss.com/en-gb/service-and-support/case-stories/dcs/filter-driers-and-sight-glasses/" target="_blank" rel="noopener">Danfoss, Filter driers</a>; <a href="https://media.copeland.com/d77c4664-49aa-4b08-b0fb-b16d00375c17/AE102-Refrigeration%20System%20Components.pdf#page=23" target="_blank" rel="noopener">Copeland, Refrigeration Manual, expansion valves</a>.</p>
+    <p><b>Deeltjesmodel bij het expansieventiel.</b> De twee kaders laten hetzelfde koudemiddel zien vóór en na de opening. Aantallen, afstanden en snelheden zijn schematisch. Na de opening zijn vloeistof en damp even koud; de losse dampdeeltjes zitten alleen verder uit elkaar. De energie voor het verdampen komt uit het koudemiddel zelf.</p>
+    <p><b>Zuigercompressor.</b> Zelfgetekende doorsnede met vier kwalitatieve eind-/tussenstanden (restgasexpansie, aanzuigen, compressie, uitpersen). De drukgestuurde kleppen zijn schematisch getekend; de krukas en drijfstang zijn geometrisch gekoppeld. De druk en temperatuur tijdens de cyclus worden niet berekend. Bron: <a href="https://media.copeland.com/d77c4664-49aa-4b08-b0fb-b16d00375c17/AE102-Refrigeration%20System%20Components.pdf#page=5" target="_blank" rel="noopener">Copeland, Refrigeration Manual, Section 4: Compressors</a>.</p>
     <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
   </details>
 </div>
@@ -135,6 +148,8 @@
 import * as K from './kern.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 import {valveImage,circuitImage,modeExplanation} from './vierwegklep.js';
+import {COMPRESSOR_FASEN,compressorState,compressorImage} from './compressor.js';
+import {COMPONENTEN,componentImage,componentLabel,deeltjesKader} from './componenten.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -168,16 +183,17 @@ const pijlLijn=(x1,y1,x2,y2,k='#b3261e',w=4)=>{const a=Math.atan2(y2-y1,x2-x1),h
 function mix(a,b,f){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A1=p(a),B1=p(b);return '#'+A1.map((v,i)=>Math.round(v+(B1[i]-v)*f).toString(16).padStart(2,'0')).join('');}
 
 /* ---------- de kringloop ---------- */
-const zig=(x0,x1,ya,yb)=>{const p=[];const n=8;for(let i=0;i<=n;i++)p.push([x0+(x1-x0)*i/n,i%2?yb:ya]);return p;};
+// Drie doorlopende horizontale buisdelen. De aansluitingen liggen in het verlengde van de eerste en laatste buis.
+const zig=(x0,x1,ya,yb)=>[[x0,ya],[x1,ya],[x1,(ya+yb)/2],[x0,(ya+yb)/2],[x0,yb],[x1,yb]];
 const STUK=[
   {d:'ventiel',pt:[[60,172],[60,208]]},
-  {d:'naarV',pt:[[60,208],[60,280],[100,280]]},
-  {d:'verdamper',pt:[[100,280],...zig(110,350,268,292),[360,280]]},
-  {d:'naarC',pt:[[360,280],[400,280],[400,220]]},
+  {d:'naarV',pt:[[60,208],[60,268],[100,268]]},
+  {d:'verdamper',pt:[[100,268],...zig(110,350,268,292),[360,292]]},
+  {d:'naarC',pt:[[360,292],[400,292],[400,220]]},
   {d:'compressor',pt:[[400,220],[400,160]]},
-  {d:'naarK',pt:[[400,160],[400,100],[360,100]]},
-  {d:'condensor',pt:[[360,100],...zig(350,110,88,112),[100,100]]},
-  {d:'naarE',pt:[[100,100],[60,100],[60,172]]},
+  {d:'naarK',pt:[[400,160],[400,88],[360,88]]},
+  {d:'condensor',pt:[[360,88],...zig(350,110,88,112),[100,112]]},
+  {d:'naarE',pt:[[100,112],[60,112],[60,172]]},
 ];
 const lengte=pt=>{let l=0;for(let i=1;i<pt.length;i++)l+=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);return l;};
 STUK.forEach(s=>s.l=lengte(s.pt));
@@ -217,9 +233,9 @@ function kringloopSvg(t=T(),k=tK(),w=tW(),dynamisch=true){
   // wat er aan beide kanten gebeurt: ventilator voor lucht, cv-pomp voor water
   const draai=tijd*8*(dynamisch&&beweeg()?1:0);
   const fan=(d,x,y)=>`<g data-deel="${d}"><rect x="${x-18}" y="${y-18}" width="36" height="36" rx="6" fill="#cad4d8" stroke="#40576c"/>${[-1,1].flatMap(a=>[-1,1].map(b=>`<circle cx="${x+a*14}" cy="${y+b*14}" r="1.5" fill="#4a606a"/>`)).join()}<circle cx="${x}" cy="${y}" r="15" fill="#dce4e4" stroke="${ink}" stroke-width="1.5"/>${[0,1,2].map(i=>{const b=draai+i*2.094;return `<path d="M${x} ${y} Q${x+12*Math.cos(b-0.5)} ${y+12*Math.sin(b-0.5)} ${x+13*Math.cos(b)} ${y+13*Math.sin(b)}" fill="none" stroke="#263b4e" stroke-width="5" stroke-linecap="round"/>`;}).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${ink}"/></g>`;
-  const cvpomp=(x,y)=>`<g data-deel="cvpomp"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-6} ${y+7} L${x} ${y-8} L${x+6} ${y+7} Z" fill="${ink}"/></g>`;
+  const cvpomp=(x,y)=>`<g data-deel="cvpomp"><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="${ink}" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${x} ${y}q5 -1 6 -8" fill="none" stroke="${ink}" stroke-width="2.5" transform="rotate(${(i*90-draai*40)%360} ${x} ${y})"/>`).join('')}</g>`;
   const lucht=n=>/lucht|kamer/.test(n);
-  if(lucht(t.warm.naam))o+=fan('ventilatorW',250,32);else if(t.id==='warmtepomp')o+=cvpomp(250,32);
+  if(lucht(t.warm.naam))o+=fan('ventilatorW',250,32);
   if(lucht(t.koud.naam))o+=fan('ventilatorK',250,346);
   // leidingen
   const pad=pt=>'M'+pt.map(p=>p.join(' ')).join(' L');
@@ -234,12 +250,25 @@ function kringloopSvg(t=T(),k=tK(),w=tW(),dynamisch=true){
   o+=`</g><g data-deel="motor"><circle cx="442" cy="190" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(442,195,'M',{a:'middle',s:12,b:true})}</g><line x1="428" y1="190" x2="430" y2="190" stroke="${ink}" stroke-width="3"/>`+
     `<path d="M448 150 l-7 11 h6 l-4 10 l11 -14 h-6 l4 -7 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(436,160,'W',{a:'end',s:12,b:true});
   // filterdroger in de vloeistofleiding
-  o+=`<g data-deel="filterdroger"><rect x="51" y="122" width="18" height="30" rx="5" fill="#b77a57" stroke="${ink}" stroke-width="2"/><path d="M55 126h10m-10 3h10m-10 3h10m-10 11h10m-10 3h10m-10 3h10" stroke="#654737" stroke-width=".8"/><line x1="51" y1="137" x2="69" y2="137" stroke="${ink}" stroke-dasharray="2 2"/></g>`;
-  // expansieventiel
-  o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="#b77a57" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
+  o+=`<g data-deel="filterdroger"><rect x="42" y="118" width="36" height="42" rx="9" fill="#b77a57" stroke="${ink}" stroke-width="2"/><rect x="46" y="122" width="28" height="34" rx="6" fill="#f7dec9"/>${Array.from({length:15},(_,i)=>`<circle cx="${50+i%5*5}" cy="${129+Math.floor(i/5)*6}" r="2.6" fill="#a99872" stroke="#746447" stroke-width=".6"/>`).join('')}<path d="M46 149H74" stroke="${ink}" stroke-width="2" stroke-dasharray="1.5 1"/></g>`;
+  // expansieventiel in doorsnede: de leiding wordt bij de opening heel nauw
+  o+=`<g data-deel="expansieventiel"><rect x="40" y="168" width="40" height="44" rx="5" fill="#b77a57" stroke="${ink}" stroke-width="2"/><path d="M50 168H70V176L64 187V190H56V187L50 176Z" fill="#f8d5b9"/><path d="M56 190H64V193L70 204V212H50V204L56 193Z" fill="#cfe4f8"/><path d="M50 168V176L56 187V193L50 204V212M70 168V176L64 187V193L70 204V212" fill="none" stroke="${ink}" stroke-width="1.6"/></g>`;
+  // deeltjesmodel bij het ventiel; niet bij vragen en niet als de namen aan staan
+  if(dynamisch&&!A.namen&&!A.verberg&&TAB!=='oefen'){const m=beweeg()?tijd:0;
+    o+=`<path d="M80 176L98 168M80 204L98 228" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 2"/>`+
+      tekst(98,163,'vóór het ventiel',{s:12,b:true,k:'#9a3412'})+deeltjesKader(98,168,118,62,'voor',m,5)+
+      tekst(226,163,'na het ventiel',{s:12,b:true,k:'#1e4e8c'})+deeltjesKader(226,168,118,62,'na',m,5);}
+  // Vloerverwarming: een eigen waterleiding langs de condensor. Het cv-water en het koudemiddel raken elkaar niet.
+  const water=t.id==='warmtepomp';
+  if(water){
+    const lus=[[356,69],[356,49],[232,49],[232,38],[219,38],[219,55],[206,55],[206,38],[193,38],[193,55],[180,55],[180,38],[167,38],[167,55],[154,55],[154,38],[141,38],[141,55],[128,55],[128,38],[112,38],[112,69],[356,69]];
+    o+=`<g data-deel="cvwater"><path d="${pad(lus)}" fill="none" stroke="${ink}" stroke-width="8" stroke-linejoin="round"/><path d="${pad(lus)}" fill="none" stroke="#dcecf7" stroke-width="5" stroke-linejoin="round"/></g>`;
+    if(dynamisch&&!A.verberg)for(let i=0;i<34;i++){const f=(i/34+tijd*.035)%1,[x,y]=punt(lus,f),L=lengte(lus),langs=f*L>L-244?(f*L-(L-244))/244:Math.max(0,1-f*L/(L-244));o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${mix('#2b6ca3','#c2410c',langs)}"/>`;}
+    o+=cvpomp(296,49);
+  }
   // warmtestromen
-  for(const x of [150,230,310])o+=pijlLijn(x,74,x,60,'#c2410c',3)+pijlLijn(x,318,x,306,'#2b6ca3',3);
-  o+=tekst(372,72,'Q_warm',{s:12,b:true,k:'#9a3412'})+tekst(372,316,'Q_koud',{s:12,b:true,k:'#1e4e8c'});
+  for(const x of [150,230,310])o+=(water?pijlLijn(x,91,x,74,'#c2410c',3):pijlLijn(x,74,x,60,'#c2410c',3))+pijlLijn(x,318,x,306,'#2b6ca3',3);
+  o+=tekst(372,water?74:72,'Q_warm',{s:12,b:true,k:'#9a3412'})+tekst(372,316,'Q_koud',{s:12,b:true,k:'#1e4e8c'});
   // waarden
   o+=tekst(230,140,`${tc} °C · ${komma(K.druk(tc))} bar`,{a:'middle',s:12,b:true,k:'#9a3412'})+tekst(230,250,`${tv} °C · ${komma(K.druk(tv))} bar`,{a:'middle',s:12,b:true,k:'#1e4e8c'});
   o+=tekst(388,138,'hoge druk',{a:'end',s:11,k:'#55647e'})+tekst(388,244,'lage druk',{a:'end',s:11,k:'#55647e'});
@@ -256,9 +285,13 @@ function tekenBeeld(){
     o+=lab('condensor',240,96,'start')+lab('verdamper',240,286,'start')+lab('compressor',366,196,'end')+lab('expansieventiel',74,222,'start');
     const extra=(d,x,y,nm,tx,ty)=>bb(d)?`<line x1="${x}" y1="${y-3}" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.2"/><rect x="${x}" y="${y-13}" width="${nm.length*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x+5,y+2,nm,{s:13})}`:'';
     o+=extra('filterdroger',76,166,'filterdroger',62,146)+extra('motor',386,250,'motor',442,202);
-    for(const [d,y] of [['ventilatorW',36],['ventilatorK',350],['cvpomp',36]])if(bb(d))o+=`<rect x="270" y="${y-13}" width="${(d==='cvpomp'?7:10)*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(275,y+2,d==='cvpomp'?'cv-pomp':'ventilator',{s:13})}`;
+    for(const [d,y] of [['ventilatorW',36],['ventilatorK',350],['cvpomp',36]])if(bb(d))o+=`<rect x="${d==='cvpomp'?312:270}" y="${y-13}" width="${(d==='cvpomp'?7:10)*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(d==='cvpomp'?317:275,y+2,d==='cvpomp'?'cv-pomp':'ventilator',{s:13})}`;
   }
   svg.querySelector('#overlay').innerHTML=o;
+  // Op een telefoon zijn de waarden in het beeld te klein. Dan staan ze er ook onder.
+  const tc=K.tCondensor(tW()),tv=K.tVerdamper(tK()),rij=(klas,naam,w)=>`<li class="${klas}"><span>${naam}</span><b>${w}</b></li>`;
+  const smal=A.verberg?'':rij('heet',`Warme kant: ${T().warm.naam}`,`${tW()} °C`)+rij('heet','Condensor, hoge druk',`${tc} °C · ${komma(K.druk(tc))} bar`)+rij('koud','Verdamper, lage druk',`${tv} °C · ${komma(K.druk(tv))} bar`)+rij('koud',`Koude kant: ${T().koud.naam}`,`${tK()} °C`);
+  if($('#smalwaarden').innerHTML!==smal)$('#smalwaarden').innerHTML=smal;
   svg.setAttribute('aria-label',`Kringloop van een ${T().kort}. Verdamper ${K.tVerdamper(tK())} graden, condensor ${K.tCondensor(tW())} graden.`);
 }
 
@@ -292,14 +325,14 @@ function legenda(){
 }
 let capNu='';
 function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
-function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#paneelCop').hidden=!A.cop;if(A.energie)tekenEnergie();if(A.cop)tekenCop();if(TAB==='vrij')statusBij();}
+function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#paneelCop').hidden=!A.cop;if(A.energie)tekenEnergie();if(A.cop)tekenCop();if(TAB==='vrij')statusBij();tekenComponent();}
 
 /* ---------- animatie ---------- */
 let laatst=null;
 function stap(ts){const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
-  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenBeeld();}
+  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenBeeld();if($('#cp-panel')){cpTijd+=dt;tekenCompressor();}tekenComponent();}
   requestAnimationFrame(stap);}
-function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';syncKlepAnimatie();}
+function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';syncKlepAnimatie();syncCompressorAnimatie();syncComponentAnimatie();}
 $('#speel').onclick=()=>zetSpelen(!A.speelt);
 const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
 function syncChips(){[['#chipNamen','namen'],['#chipEnergie','energie'],['#chipCop','cop']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(A[k])));
@@ -390,6 +423,109 @@ function bindKlep(){
   tekenKlep();
 }
 
+/* ---------- Doorsnede zuigercompressor ---------- */
+// Eigen cyclus voor de lesdoorsnede, niet voor het bestaande COP-model.
+const CP_CYCLUS=8;
+let cpTijd=COMPRESSOR_FASEN[1].voorbeeld*CP_CYCLUS;
+function compressorPanel(){
+  return `<section class="card cp-panel" id="cp-panel">
+    <h2>De compressor van binnen</h2>
+    <p>Een zuigercompressor trekt koude koudemiddeldamp aan, perst die samen en voert de hete damp af. Bekijk de vier stappen van één omwenteling van de krukas. Er bestaan ook andere compressortypen, zoals de scrollcompressor.</p>
+    <div class="cp-knoppen knoprij" role="group" aria-label="Kies een stap van de compressor">${COMPRESSOR_FASEN.map(f=>`<button type="button" class="btn sec" data-cp-fase="${f.id}" aria-pressed="false">${f.naam}</button>`).join('')}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="cp-pauze" aria-pressed="false">Pauzeren</button><button type="button" class="btn sec" id="cp-volgende">Volgende stap</button></div>
+    <div id="cp-uitleg" aria-live="polite"><p class="cp-stand" id="cp-stand"></p><p id="cp-tekst"></p></div>
+    <svg id="cp-beeld" viewBox="0 0 460 397" role="img"></svg>
+    <div class="cp-metingen" aria-label="Kwalitatieve toestand van de koudemiddeldamp"><span>Druk: <b id="cp-druk"></b></span><span>Temperatuur: <b id="cp-temp"></b></span><span>Ruimte voor damp: <b id="cp-ruimte"></b></span></div>
+    <p class="small">De stippen stellen dampdeeltjes voor. Bij het samendrukken blijven ze even groot en even talrijk; alleen hun onderlinge afstand en gemiddelde snelheid veranderen. De klepstanden, deeltjesaantallen en veranderingen zijn schematisch; dit is geen berekening van de werkelijke druk of temperatuur in een compressor.</p>
+  </section>`;
+}
+function syncCompressorAnimatie(){
+  const b=$('#cp-pauze');if(!b)return;
+  const actief=A.speelt&&!MINDER;
+  b.textContent=MINDER?'Beweging uit':actief?'Pauzeren':'Afspelen';
+  b.disabled=MINDER;b.setAttribute('aria-pressed',String(!actief));
+}
+function tekenCompressor(){
+  const svg=$('#cp-beeld');if(!svg)return;
+  const s=compressorState(cpTijd/CP_CYCLUS), f=s.fase;
+  svg.innerHTML=compressorImage(cpTijd/CP_CYCLUS,cpTijd);
+  const el=$('#cp-stand');
+  if(el.textContent!==f.naam){
+    el.textContent=f.naam;$('#cp-tekst').textContent=f.tekst;
+    $('#cp-druk').textContent=s.druk;$('#cp-temp').textContent=s.temperatuur;
+    $('#cp-ruimte').textContent=f.id==='expansie'||f.id==='aanzuigen'?'wordt groter':'wordt kleiner';
+    svg.setAttribute('aria-label','Doorsnede van een zuigercompressor. '+f.naam+'. Zuigklep '+(f.zuig?'open':'dicht')+', persklep '+(f.pers?'open':'dicht')+'. '+f.tekst);
+    $('#cp-panel').querySelectorAll('[data-cp-fase]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.cpFase===f.id)));
+  }
+}
+function bindCompressor(){
+  const panel=$('#cp-panel');if(!panel)return;
+  const kies=f=>{cpTijd=f.voorbeeld*CP_CYCLUS;zetSpelen(false);tekenCompressor();};
+  panel.querySelectorAll('[data-cp-fase]').forEach(b=>b.onclick=()=>kies(COMPRESSOR_FASEN.find(f=>f.id===b.dataset.cpFase)));
+  $('#cp-volgende').onclick=()=>kies(COMPRESSOR_FASEN[(COMPRESSOR_FASEN.indexOf(compressorState(cpTijd/CP_CYCLUS).fase)+1)%COMPRESSOR_FASEN.length]);
+  $('#cp-pauze').onclick=()=>zetSpelen(!A.speelt);
+  tekenCompressor();syncCompressorAnimatie();
+}
+
+/* ---------- Doorsneden: warmtewisselaars, filterdroger en expansieventiel ---------- */
+let detailKeuze='condensor';
+function componentPanel(keuze=detailKeuze){
+  detailKeuze=keuze;
+  return `<section class="card cp-panel" id="wp-component-panel">
+    <h2>Wat gebeurt er in de onderdelen?</h2>
+    <p>Kies een onderdeel. Kijk of het koudemiddel vloeistof of damp is, en welke kant de warmte op gaat.</p>
+    <div class="cp-knoppen knoprij" role="group" aria-label="Kies onderdeel">${COMPONENTEN.map(c=>`<button type="button" class="btn sec" data-wp-component="${c.id}" aria-pressed="false">${c.naam}</button>`).join('')}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="wp-component-pauze" aria-pressed="false">Pauzeren</button></div>
+    <p class="fb info" id="wp-component-tekst" role="status" aria-live="polite"></p>
+    <svg id="wp-component-svg" viewBox="0 0 460 375" role="img"></svg>
+    <div class="vk-legenda" aria-label="Fasen"><span><i style="background:#ae641c;border-radius:50%"></i>vol bolletje: vloeistof</span><span><i style="background:#fff;border:2px solid #2369a1;border-radius:50%"></i>open bolletje: damp</span></div>
+    <p class="small">De druk en de temperatuur horen bij het koudemiddel propaan. Ze veranderen mee als je de temperaturen verandert.</p>
+  </section>`;
+}
+// Op de telefoon: zodra een doorsnede het scherm in komt, plakt het grote beeld niet meer.
+let doorsnedeKijker=null;
+function volgDoorsneden(){
+  if(!('IntersectionObserver' in window))return;
+  doorsnedeKijker?.disconnect();
+  const zichtbaar=new Set();
+  doorsnedeKijker=new IntersectionObserver(es=>{
+    es.forEach(e=>e.isIntersecting?zichtbaar.add(e.target):zichtbaar.delete(e.target));
+    document.body.classList.toggle('doorsnede-in-beeld',zichtbaar.size>0);
+  });
+  document.querySelectorAll('#vk-panel,#wp-component-panel,#cp-panel').forEach(p=>doorsnedeKijker.observe(p));
+}
+function componentOpties(){
+  const t=T(),tc=K.tCondensor(tW()),tv=K.tVerdamper(tK()),water=detailKeuze==='condensor'&&t.id==='warmtepomp';
+  const medium=water?'verwarmingswater':detailKeuze==='condensor'?(t.id==='koelkast'?'lucht in de keuken':'buitenlucht'):(t.id==='koelkast'?'lucht in de koelkast':t.id==='airco'?'kamerlucht':'buitenlucht');
+  return {tc,tv,pc:komma(K.druk(tc)),pv:komma(K.druk(tv)),water,medium};
+}
+function syncComponentAnimatie(){
+  const b=$('#wp-component-pauze');if(!b)return;
+  const actief=A.speelt&&!MINDER;
+  b.textContent=MINDER?'Beweging uit':actief?'Pauzeren':'Afspelen';
+  b.disabled=MINDER;b.setAttribute('aria-pressed',String(!actief));
+}
+function tekenComponent(){
+  const svg=$('#wp-component-svg');if(!svg)return;
+  const o=componentOpties(),label=componentLabel(detailKeuze,o);
+  svg.innerHTML=componentImage(detailKeuze,tijd*A.snelheid,o);
+  if(svg.getAttribute('aria-label')!==label){svg.setAttribute('aria-label',label);$('#wp-component-tekst').textContent=label;}
+}
+function kiesComponent(k,markeer=false){
+  if(!COMPONENTEN.some(c=>c.id===k))return;
+  detailKeuze=k;
+  const panel=$('#wp-component-panel');if(!panel)return;
+  panel.querySelectorAll('[data-wp-component]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.wpComponent===k)));
+  if(markeer){A.markeer=k;tekenBeeld();}
+  tekenComponent();syncComponentAnimatie();
+}
+function bindComponent(){
+  const p=$('#wp-component-panel');if(!p)return;
+  p.querySelectorAll('[data-wp-component]').forEach(b=>b.onclick=()=>kiesComponent(b.dataset.wpComponent,true));
+  $('#wp-component-pauze').onclick=()=>zetSpelen(!A.speelt);
+  kiesComponent(detailKeuze);
+}
+
 /* ---------- Vrij proberen ---------- */
 let STAPDEEL=-1;
 function statusBij(){
@@ -412,6 +548,8 @@ function renderVrij(){
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een toestel. Stel de temperaturen in. Met <b>Volg het koudemiddel</b> ga je onderdeel voor onderdeel door de kringloop. Zet <b>Energie</b> of de <b>COP-grafiek</b> aan onder het beeld.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een toestel en kijk hoe het warmte verplaatst.</p>
+    <p class="small">Bekijk de doorsneden van de warmtewisselaars, filterdroger en het expansieventiel hieronder.</p>
+    <div class="knoprij"><button class="btn sec" id="vcomponenten" type="button">Naar de onderdelen ↓</button></div>
     <div class="pick"><div class="picklabel">Kies een toestel <span>(${K.TOESTELLEN.length} toestellen, één kringloop)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig toestel">←</button>
         <select id="vkies" aria-label="Toestel">${opties.map(([id,n])=>`<option value="${id}" ${id===t.id?'selected':''}>${n}</option>`).join('')}</select>
@@ -423,17 +561,20 @@ function renderVrij(){
     <p class="small">De COP is die van een ideaal toestel. Een echt toestel haalt minder.</p>
   </section>
   ${t.id==='airco'?klepPanel():''}
+  ${componentPanel()}
+  ${compressorPanel()}
   <section class="card"><h2>Drie toestellen, één kringloop</h2>${TOESTELTABEL}</section>
   ${t.id==='warmtepomp'?'<details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>':''}`;
   const kies=id=>{A.toestel=id;STAPDEEL=-1;bewaarInst();renderVrij();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
   const i=opties.findIndex(o=>o[0]===t.id);$('#vvor').onclick=()=>kies(opties[(i+opties.length-1)%opties.length][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%opties.length][0]);
   $('#vspeel').onclick=()=>zetSpelen(!A.speelt);
-  $('#vvolg').onclick=()=>{STAPDEEL=(STAPDEEL+1)%K.DELEN.length;A.markeer=K.DELEN[STAPDEEL];tekenAlles();};
+  $('#vcomponenten').onclick=()=>{document.body.classList.add('doorsnede-in-beeld');$('#wp-component-panel').scrollIntoView({block:'start',behavior:MINDER?'auto':'smooth'});$('#wp-component-panel').querySelector('[data-wp-component]').focus({preventScroll:true});};
+  $('#vvolg').onclick=()=>{STAPDEEL=(STAPDEEL+1)%K.DELEN.length;A.markeer=K.DELEN[STAPDEEL];kiesComponent(A.markeer);tekenAlles();};
   const tempBij=()=>{const k=+$('#vk').value,w=+$('#vw').value;zetTemp(k,w);$('#vkw').textContent=`${k} °C`;$('#vww').textContent=`${w} °C`;bewaarInst();tekenAlles();};
   $('#vk').oninput=tempBij;$('#vw').oninput=tempBij;
   if ($('#onderzoek')) onderzoekWarmtepomp(t);
-  bindKlep();statusBij();
+  bindKlep();bindCompressor();bindComponent();volgDoorsneden();statusBij();
 }
 
 const meetblad = lees('onderzoek', {});
@@ -484,6 +625,8 @@ function renderUitleg(){
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${w.x==='airco'?klepPanel():''}
+    ${w.markeer==='compressor'?compressorPanel():''}
+    ${COMPONENTEN.some(c=>c.id===w.markeer)?componentPanel(w.markeer):W===7?componentPanel('filterdroger'):''}
     <section class="card"><h2>Samengevat</h2>
       <h3>De kringloop</h3>
       <table class="telling"><thead><tr><th>Onderdeel</th><th>Wat gebeurt er</th><th>Druk</th></tr></thead><tbody>
@@ -497,13 +640,13 @@ function renderUitleg(){
       <tr><td>Hoogste COP koelen</td><td class="formule">T<sub>k</sub> : (T<sub>w</sub> − T<sub>k</sub>)</td></tr>
       <tr><td>Energie</td><td class="formule">E = P · t &nbsp;(kW × h = kWh)</td></tr></tbody></table>
       <h3>Drie toestellen</h3>${TOESTELTABEL}</section>`;
-  bindKlep();
+  bindKlep();bindCompressor();bindComponent();
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
 }
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab],#cp-panel,#wp-component-panel'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
 
 /* ---------- Oefenen ---------- */
@@ -538,14 +681,6 @@ function nieuweVraag(){
   beeldVoorVraag();render();
   $('#left .choice, #left input')?.focus({preventScroll:true});
   vraagInBeeld();
-}
-/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){

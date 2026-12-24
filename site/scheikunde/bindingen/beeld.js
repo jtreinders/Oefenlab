@@ -208,6 +208,7 @@ function stap() {
   let beweegt = !gepauzeerd;
   if (faseF !== doelFase) { const d = doelFase - faseF, s = Math.sign(d) * dt * 1.2; faseF = Math.abs(s) >= Math.abs(d) ? doelFase : faseF + s; zetCel(celAan); beweegt = true; }
   if (schuifT >= 0 && schuifT < 1) { schuifT = Math.min(1, schuifT + dt / (stof.schuif === 'legering' ? 4.5 : 2.2)); beweegt = true; }
+  for (const e of elek) e.m.visible = faseF < 1.5; // metaaldamp: losse atomen, geen gedeelde vrije elektronen
   if (!gepauzeerd && !minder()) for (const e of elek) {
     e.p.addScaledVector(e.v, dt);
     for (const k of ['x', 'y', 'z']) if (e.p[k] < e.b.min[k] || e.p[k] > e.b.max[k]) { e.v[k] *= -1; e.p[k] = THREE.MathUtils.clamp(e.p[k], e.b.min[k], e.b.max[k]); }
@@ -245,7 +246,7 @@ function plaats(t) {
 /* wat zit er in het beeld (voor de legenda) */
 export function inhoud() {
   if (!R) return {soorten: [], banden: false, bruggen: false, elektronen: false};
-  return {soorten: [...new Set(R.deeltjes.map(d => d.t))], banden: R.bindingen.length > 0, bruggen: (R.hbrug || []).length > 0, elektronen: !!R.elektronen,
+  return {soorten: [...new Set(R.deeltjes.map(d => d.t))], banden: R.bindingen.length > 0, bruggen: (R.hbrug || []).length > 0, elektronen: !!R.elektronen && doelFase < 2,
     paren: molModus && R.vrijeParen.length > 0 && parenAan, ladingen: molModus && ladAan && R.ladingen.some(x => x), pijl: molModus && ladAan && !!R.dipool};
 }
 export const actief = () => werkt;

@@ -68,7 +68,14 @@ function cancel(message) {
 let laatsteBeeld;
 bijBeeldGereed(() => { if (!run && !replaying && !anim && TAB === 'vrij') laatsteBeeld?.(); });
 const VX = 220, WEG = 230;   // schermplek van het voertuig en hoogte van het wegdek
+// Botsproef en tweesecondenregel bestaan alleen in 2D: dan is de 3D-knop weg.
+function zet3D(kan) {
+  if ((document.body.dataset.alleen2d === 'ja') === !kan) return;
+  document.body.dataset.alleen2d = kan ? 'nee' : 'ja';
+  if (!kan) document.querySelector('.ol-ruimte[data-mode="3d"] [data-view="2d"]')?.click();
+}
 function draw(x, v, signalX = null, c = null) {
+  zet3D(true);
   laatsteBeeld = () => draw(x, v, signalX, c);
   const id = c?.vehicle || $('vehicle').value, V = vehicles[id], quiet = $('quiet').checked, px = V.pxm;
   scene3d = {x, v, vehicle: id, stopX: c?.obstacle && signalX !== null ? signalX + c.distance : null, quiet};
@@ -260,6 +267,7 @@ function animKlaar() { const k = anim?.klaar; animStop(); k && k(); }
 
 /* --- tweesecondenregel --- */
 function tweeTeken(t, v, d, slot) {
+  zet3D(false);
   laatsteBeeld = () => tweeTeken(t, v, d, slot);
   const V = vehicles.car, px = 12, cam = v * t, sx = wx => VX + (wx - cam) * px, paal = 50;
   let s = voertuigDefs() + achtergrond('car', cam, px * .6);
@@ -321,6 +329,7 @@ function botsWaarden() {
   return {v, k, gordel, bag, s, a, F, uitleg};
 }
 function botsTeken(t, B) {
+  zet3D(false);
   laatsteBeeld = () => botsTeken(t, B);
   // t in seconden echte tijd; auto rijdt met v tot de muur, kreukelt over k meter
   // Alleen de beeldschaal: zo is de kooi ook bij 80 km/h al vóór contact geheel zichtbaar.

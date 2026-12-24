@@ -48,6 +48,11 @@
 .kernlaag{position:absolute;left:0;top:44px;width:100%;height:calc(100% - 92px)}
 .cyclijst{margin:0;padding-left:1.4em;display:grid;gap:4px}
 .cyclijst li[aria-current="step"]{font-weight:700;color:var(--vak)}
+.echtbeeld{position:absolute;inset:0;margin:0;background:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;padding:10px;z-index:2}
+.echtbeeld img{width:100%;height:100%;object-fit:contain;min-height:0;background:#fff}
+.echtbeeld figcaption{font-size:.95rem;max-width:68ch}
+.echtbeeld .bron{font-size:.8rem;color:var(--muted)}
+@media (max-width:700px){.stage.echt-aan{height:auto!important;aspect-ratio:auto!important;min-height:0!important}.stage.echt-aan>canvas,.stage.echt-aan>.stage-msg{display:none}.echtbeeld{position:static;grid-template-rows:auto auto auto auto}.echtbeeld img{height:auto;max-height:60vh}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 <script src="../../gedeeld/animatie-bediening.js"></script>
@@ -68,7 +73,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Het beeld">
-      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij natuurwetten en modellen"></canvas><canvas id="cvk" class="kernlaag" role="img" aria-label="Atoommodel" hidden></canvas></div>
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij natuurwetten en modellen"></canvas><canvas id="cvk" class="kernlaag" role="img" aria-label="Atoommodel" hidden></canvas><figure class="echtbeeld" id="echt" hidden aria-label="Echt beeld"><div class="knoprij" id="echtkeuze"></div><img id="echtimg" alt=""><figcaption id="echtcap"></figcaption><div><button type="button" class="chipbtn" id="echtsluit">← Terug naar het beeld</button></div></figure></div>
       <div class="vbar">
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button>
@@ -88,6 +93,7 @@
     <p><b>Meetreeksen.</b> De meetpunten in Vrij proberen hebben een vaste, kleine meetfout (enkele procenten); in Oefenen is die willekeurig. ‘Recht door de oorsprong’ betekent hier: de punten wijken gemiddeld minder dan 5 % af van de beste lijn door de oorsprong.</p>
     <p><b>Examens en bronnen.</b> Opgaven in eigen woorden en met eigen getallen naar examencontexten: vwo 2015-I (tokamak/ITER), vwo 2018-I (trillend koord, zonnepaneel en accu, uitrijdende auto). De zonneauto (World Solar Challenge) en het slingerpracticum sluiten aan bij gangbare lesmethoden voor 6 vwo. De examens staan op examenblad.nl.</p>
     <p><b>Hergebruikte onderdelen.</b> Auto en bal komen uit gedeeld/voertuigen.js (zoals in Bewegingsdiagrammen en Remweg), de zon en planeet uit Gravitatie, de atoommodellen van Rutherford, Chadwick en Schrödinger uit het gedeelde kernbeeld. Krachtpijlen staan op schaal met een vast lijntje in newton.</p>
+    <p><b>Echt bekeken.</b> De opstelling van Geiger en Marsden bij de atoommodellen is een computertekening van Kurzon (Wikimedia Commons, CC BY-SA 3.0), naar de figuur in hun artikel uit 1913.</p>
     <p><b>Niet in dit lab.</b> Impuls en botsingen in detail: zie het lab Impuls en botsingen. Gravitatie en banen: zie Gravitatie. Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
 </div>
@@ -213,7 +219,7 @@ function toonScene(d, cap) {
 }
 /* Rutherford, Bohr, Chadwick en Schrödinger: het gedeelde kernbeeld (zoals in Periodiek systeem en Radioactief verval). */
 let KERN = null;
-const KERN_EL = { kern: 79, neutron: 2, wolk: 1 };
+const KERN_EL = { neutron: 2, wolk: 1 }; // Rutherford (1911) krijgt een eigen tekening: nog geen neutronen of elektronenwolk
 function kernLaag(d) {
   const c = $('#cvk'), b = d.type === 'atoom' ? M.ATOMEN[d.i].beeld : null, Z = KERN_EL[b];
   if (!Z) { c.hidden = true; return; }
@@ -520,11 +526,14 @@ function tekenKring() {
   tekst(`I₂ = ${fmt(k.I2, 3)} A`, xp - 14, (y1 + y2) / 2 + 50, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
   tekst(`I₃ = ${v(k.I3)} A`, xq - 14, (y1 + y2) / 2 + 70, { uitlijn: 'right', grootte: 12, kleur: K.blauw, achter: true });
   // ladingen die stromen: snelheid ∝ I
-  const omtrek = [[x1, y2], [x1, y1], [xp, y1]], spd = 120 * k.I / Math.max(k.I, 0.2);
-  const pos = (pad, s) => { let L = 0; for (let j = 1; j < pad.length; j++) L += Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); s = ((s % L) + L) % L; for (let j = 1; j < pad.length; j++) { const l = Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); if (s <= l) return [pad[j - 1][0] + (pad[j][0] - pad[j - 1][0]) * s / l, pad[j - 1][1] + (pad[j][1] - pad[j - 1][1]) * s / l]; s -= l; } return pad.at(-1); };
+  const sp = I => 120 * I / Math.max(k.I, 0.2), lengte = pad => pad.slice(1).reduce((L, p, j) => L + Math.hypot(p[0] - pad[j][0], p[1] - pad[j][1]), 0);
+  const pos = (pad, s) => { for (let j = 1; j < pad.length; j++) { const l = Math.hypot(pad[j][0] - pad[j - 1][0], pad[j][1] - pad[j - 1][1]); if (s <= l) return [pad[j - 1][0] + (pad[j][0] - pad[j - 1][0]) * s / l, pad[j - 1][1] + (pad[j][1] - pad[j - 1][1]) * s / l]; s -= l; } return pad.at(-1); };
   const t = S.tijd;
-  for (let j = 0; j < 10; j++) { const [a, c] = pos(omtrek, t * spd + j * 40); bol(a, c, 3, K.blauw, K.blauw); }
-  [[xp, k.I2], [xq, k.I3]].forEach(([x, I]) => { for (let j = 0; j < 4; j++) { const s = ((t * 120 * I / Math.max(k.I, 0.2) + j * 40) % (y2 - y1)); bol(x, y1 + s, 3, K.blauw, K.blauw); } });
+  // hele kring: hoofdtak van het onderste naar het bovenste knooppunt, daarna de twee takken terug; overal even dicht, snelheid ∝ I
+  [[[[xp, y2], [x1, y2], [x1, y1], [xp, y1]], k.I], [[[xp, y1], [xp, y2]], k.I2], [[[xp, y1], [xq, y1], [xq, y2], [xp, y2]], k.I3]].forEach(([pad, I]) => {
+    const L = lengte(pad), n = Math.max(1, Math.round(L / 40));
+    for (let j = 0; j < n; j++) { const [a, c] = pos(pad, (t * sp(I) + j * L / n) % L); bol(a, c, 3, K.blauw, K.blauw); }
+  });
   tekst('knooppunt: I₁ = I₂ + I₃ · kring: U = U₁ + U₂', W / 2, H - 14, { uitlijn: 'center', grootte: 12, kleur: K.soft });
 }
 
@@ -561,6 +570,7 @@ function tekenAtoom() {
     const n = a.beeld === 'neutron' ? 7 : 1; for (let k = 0; k < n; k++) bol(cx + (k ? Math.cos(k) * 6 : 0), cy + (k ? Math.sin(k * 2) * 6 : 0), a.beeld === 'neutron' ? 5 : 6, k % 2 ? '#9aa5b8' : '#ef6a6a');
     for (let s = 1; s <= 3; s++) { const rr = a.beeld === 'kern' ? R * (0.3 + 0.22 * s) : R * 0.25 * s * s / 2.2 + R * 0.12; ctx.beginPath(); if (a.beeld === 'kern') ctx.ellipse(cx, cy, rr, rr * 0.45, s * 0.9, 0, 7); else ctx.arc(cx, cy, rr, 0, 7); ctx.strokeStyle = K.line; ctx.lineWidth = 1.4; ctx.stroke();
       const an = t * (2.2 / s) + s; const ex = a.beeld === 'kern' ? cx + Math.cos(an) * rr * Math.cos(s * 0.9) - Math.sin(an) * rr * 0.45 * Math.sin(s * 0.9) : cx + Math.cos(an) * rr, ey = a.beeld === 'kern' ? cy + Math.cos(an) * rr * Math.sin(s * 0.9) + Math.sin(an) * rr * 0.45 * Math.cos(s * 0.9) : cy + Math.sin(an) * rr; bol(ex, ey, 5, K.blauw); }
+    if (a.beeld === 'kern') { bol(cx, cy, 9, '#ef6a6a'); tekst('+', cx, cy + 5, { uitlijn: 'center', grootte: 14, kleur: '#fff' }); }
     if (a.beeld === 'schillen') { const sx = W * 0.12, sw = W * 0.76, sy = H * 0.8; const grd = ctx.createLinearGradient(sx, 0, sx + sw, 0); ['#7b2cbf', '#3a0ca3', '#4361ee', '#4cc9f0', '#2dc653', '#ffd60a', '#f77f00', '#d00000'].forEach((c, k, l) => grd.addColorStop(k / (l.length - 1), c)); ctx.fillStyle = '#111'; ctx.fillRect(sx, sy, sw, 16);
       [656, 486, 434, 410].forEach(l => { const px = sx + (700 - l) / 320 * sw; ctx.fillStyle = l > 600 ? '#ff4d4d' : l > 470 ? '#2ec4ff' : '#7b5cff'; ctx.fillRect(px, sy, 3, 16); }); tekst('lijnenspectrum van waterstof', W / 2, sy + 32, { uitlijn: 'center', grootte: 12, kleur: K.soft }); }
   } else if (a.beeld === 'wolk' && $('#cvk').hidden) { let z_ = 7; const rnd = () => (z_ = (z_ * 1664525 + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 900; k++) { const rr = -Math.log(1 - rnd() * 0.999) * R * 0.22, an = rnd() * 7; ctx.fillStyle = 'rgba(29,79,216,.28)'; ctx.fillRect(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 2, 2); } bol(cx, cy, 4, '#ef6a6a'); }
@@ -726,6 +736,7 @@ function renderResultaat() {
 /* =====================================================================
    VRIJ PROBEREN
    ===================================================================== */
+const GM_ECHT = [{ kort: 'Geiger en Marsden', src: 'media/geiger-marsden-opstelling.jpg', alt: 'Computertekening van een metalen cilinder op een draaischijf, opengewerkt. Binnenin staat een dun geel goudfolie op een staafje; door de wand steekt een buis naar binnen.', tekst: 'Zo zag de opstelling van Geiger en Marsden (1913) eruit, nagetekend op de computer. In een metalen cilinder staat goudfolie (geel). Een radioactieve bron schiet alfadeeltjes op de folie. Met een microscoop en een zinksulfidescherm telden ze de lichtflitsjes die de verstrooide alfadeeltjes gaven. De cilinder kon draaien, zodat ze elke hoek konden meten, en werd vacuüm gepompt.', bron: 'Tekening: Kurzon, Wikimedia Commons, CC BY-SA 3.0. Naar de figuur in Geiger en Marsden, Philosophical Magazine (1913).' }];
 const SIT = [
   { g: '1. Schaalwetten', n: 'Drie belangrijke verbanden', soort: 'drie' },
   ...M.SCHAAL.map(o => ({ g: '1. Schaalwetten', n: o.n, soort: 'schaal', obj: o.id })),
@@ -800,7 +811,7 @@ function renderVrij() {
       <div class="taalrij">${taalKnop('taalV')}</div><div id="mcode">${modelHtml(s.id, INST.taal, p)}</div>`; }
   else if (s.soort === 'cyclus') inhoud = `<p>Waarom dalen herfstbladeren zo langzaam? Doorloop de modelleercyclus.</p><ol class="cyclijst">${M.CYCLUS.map((c, k) => `<li ${k === V.cstap ? 'aria-current="step"' : ''}>${c}</li>`).join('')}</ol><div class="fb info" id="cyctekst">${M.CYCLUS_BLAD[V.cstap]}</div><div class="actions"><button type="button" class="btn sec" id="cvor" ${V.cstap === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="cvol" ${V.cstap === 6 ? 'disabled' : ''}>Volgende →</button></div>`;
   else if (s.soort === 'bandgap') inhoud = `<p>Een zonnecel absorbeert alleen fotonen met een energie boven de energiekloof E<sub>gap</sub>. Per geabsorbeerd foton is E<sub>gap</sub> bruikbaar; de rest wordt warmte. Welke gap is het best?</p><div class="ctlrij">${schuif('bg', 'E<sub>gap</sub>/E<sub>max</sub>', 0.05, 0.95, 0.01, V.gap, fmt(V.gap, 2))}</div><div class="fb info" id="bguit"></div>`;
-  else if (s.soort === 'atoom') inhoud = `<p>Kies een atoommodel. Wat kon het verklaren, en wat nog niet?</p><div class="knoprij" role="group" aria-label="Atoommodel">${M.ATOMEN.map((a, k) => `<button type="button" class="chipbtn" data-a="${k}" aria-pressed="${k === V.ai}">${a.n}</button>`).join('')}</div><table class="telling"><tbody><tr><td><b>Verklaarde</b></td><td style="text-align:left">${M.ATOMEN[V.ai].wel}</td></tr><tr><td><b>Nog niet</b></td><td style="text-align:left">${M.ATOMEN[V.ai].niet}</td></tr></tbody></table>`;
+  else if (s.soort === 'atoom') inhoud = `<p>Kies een atoommodel. Wat kon het verklaren, en wat nog niet?</p><div class="knoprij" role="group" aria-label="Atoommodel">${M.ATOMEN.map((a, k) => `<button type="button" class="chipbtn" data-a="${k}" aria-pressed="${k === V.ai}">${a.n}</button>`).join('')}</div><table class="telling"><tbody><tr><td><b>Verklaarde</b></td><td style="text-align:left">${M.ATOMEN[V.ai].wel}</td></tr><tr><td><b>Nog niet</b></td><td style="text-align:left">${M.ATOMEN[V.ai].niet}</td></tr></tbody></table><div class="actions"><button type="button" class="btn sec" id="echtknop">Echt bekeken: de opstelling van Geiger en Marsden</button></div>`;
   else if (s.soort === 'deeltjes') inhoud = `<p>In een sterrenstelsel trekt elke ster aan elke andere ster. Hoeveel krachten moet een computer per tijdstap uitrekenen?</p><div class="ctlrij">${schuif('dn', 'aantal sterren N', 2, 30, 1, V.N, V.N)}</div><table class="telling"><tbody><tr><td>Krachten per tijdstap N·(N − 1)</td><td id="dnk"></td></tr><tr><td>Bij 2000 sterren</td><td>${fmt(M.rekenstappen(2000), 3)}</td></tr></tbody></table>`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie uit de zes onderdelen. Verander de waarden en kijk wat er in het beeld gebeurt.</p></div></details></div>
@@ -812,6 +823,7 @@ function renderVrij() {
     ${inhoud}${legUitBlok('Leg uit', LU_SOORT[s.soort], 'lu-vrij-' + s.soort)}</section>`;
   const kies = i => { startVrij(i); renderVrij(); };
   $('#vkies').onchange = e => kies(+e.target.value);
+  verbergEcht(); if ($('#echtknop')) $('#echtknop').onclick = () => toonEcht(GM_ECHT);
   $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
   ({ drie: bindDrie, schaal: bindSchaal, verband: bindVerband, raak: bindRaak, biljart: bindBiljart, systeem: bindSysteem, kring: bindKring, model: bindModel, cyclus: bindCyclus, bandgap: bindBandgap, atoom: bindAtoom, deeltjes: bindDeeltjes }[s.soort])(s);
 }
@@ -969,6 +981,19 @@ document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.clo
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
 (() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+
+/* ---------- Echt bekeken: een echt beeld over de tekening (bestanden in media/, bron eronder) ---------- */
+function toonEcht(lijst, i = 0) {
+  const f = $('#echt'), b = lijst[i];
+  $('#echtkeuze').innerHTML = lijst.length > 1 ? lijst.map((x, k) => `<button type="button" class="chipbtn" data-echt="${k}" aria-pressed="${k === i}">${x.kort}</button>`).join('') : '';
+  $('#echtimg').src = b.src; $('#echtimg').alt = b.alt;
+  $('#echtcap').innerHTML = `${b.tekst}<div class="bron">${b.bron}</div>`;
+  f.hidden = false; $('#stage').classList.add('echt-aan'); $('#echtsluit').focus();
+  f.querySelectorAll('[data-echt]').forEach(k => k.onclick = () => toonEcht(lijst, +k.dataset.echt));
+}
+function verbergEcht() { const f = $('#echt'); if (f && !f.hidden) { f.hidden = true; $('#stage').classList.remove('echt-aan'); if (typeof maat === 'function') maat(); $('#echtknop')?.focus(); } }
+$('#echtsluit').onclick = verbergEcht;
+$('#echt').addEventListener('keydown', e => { if (e.key === 'Escape') verbergEcht(); });
 </script>
 </body>
 </html>

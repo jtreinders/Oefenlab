@@ -1,0 +1,8 @@
+# Componentenmatrix · netwerkanalyse
+
+| Onderdeel | Leerdoel en principe | Beweging, elektrische en magnetische processen | Energie | Detail |
+|---|---|---|---|---|
+| T-188 · bestaande bouwdoos en knooppunten | Potentiaal op klemmen, stroomstempels en spanningsveranderingen rond een lus | Bestaande stroomrichtinganimatie volgt simulatie. De nieuwe analyse gebruikt precies dezelfde klemmen en modelstempels. | Vermogensmeting blijft beschikbaar in de bestaande bouwdoos. | Genummerde aansluitpunten, gekozen knoop en referentie, berekende bijdragen en één gevonden lus. |
+| T-189 · oorspronkelijke bronkring | Twee ideale spanningsbronnen, elk met serieweerstand, komen samen bij uitgang A. | Bij een verschil kunnen de bronnen ook bij open uitgang intern stroom uitwisselen. De stromen worden op knooppunt A algebraïsch opgeteld. Geen magnetisch leerdoel. | Bronnen leveren of nemen elektrisch vermogen op. Weerstanden dissiperen vermogen. | Gelijktijdige schema's, getekende pijlrichting per tak, spanningslabels. |
+| T-189 · equivalent | Eén seriebron met R in serie of één stroombron met R parallel | Verdeel de Nortonstroom over parallelweerstand en belasting. Binnenstromen mogen verschillen bij gelijke uitwendige waarden. | Ideale DC-bronnen en weerstand. Geen energieopslag. | Selecteerbare topologie en werkpunt in gezamenlijke U-I-grafiek. |
+| T-189 · belasting en meter | Open klem, kortsluiting of weerstand aansluiten op dezelfde A/B-poorten | Schakelroute sluit of opent. Stroom door de weerstand bepaalt de puntpositie en vermogensschaal. | P = I²R bij belast bedrijf. | Schakelcontact dan wel weerstand in overeenkomstige uitgangstak; live klemspanning en takstroom. |
