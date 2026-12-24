@@ -88,9 +88,10 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-kader-t{fill:var(--ol-soft)!important}
 .pl-hartdeel[data-o2="rijk"] .pl-kamer{fill:var(--rijk-bg)}
 .pl-hartdeel[data-o2="arm"] .pl-kamer{fill:var(--arm-bg)}
+.pl-opening{fill:none;stroke-width:7;stroke:var(--rijk-bg);pointer-events:none}.pl-opening[data-o2="arm"]{stroke:var(--arm-bg)}
 .plaat.zonder-namen .pl-lbl{display:none}
 .plaat.grijs .pl-lijn{stroke:var(--grijs)!important}
-.plaat.grijs .pl-kamer{fill:#fff!important}
+.plaat.grijs .pl-kamer{fill:#fff!important}.plaat.grijs .pl-opening{stroke:#fff!important}
 .plaat.grijs .pl-net{stroke:var(--grijs)}
 .plaat.grijs .pl-vat.kleur-rijk .pl-lijn{stroke:var(--rijk)!important}
 .plaat.grijs .pl-vat.kleur-arm .pl-lijn{stroke:var(--arm)!important}
@@ -326,7 +327,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
               <button class="ol-btn-ghost" data-s="klein" aria-pressed="false">kleine bloedsomloop</button>
               <button class="ol-btn-ghost" data-s="groot" aria-pressed="false">grote bloedsomloop</button>
             </div>
-            <p class="ol-muted" id="k-harttip" style="margin:0;font-size:.95rem" hidden>In de doorsnede kun je ook de kleppen, het tussenschot en de dikke wand van de linkerkamer aanklikken.</p>
+            <p class="ol-muted" id="k-harttip" style="margin:0;font-size:.95rem" hidden>In de doorsnede kun je ook de kleppen, het tussenschot en de dikke wand van de linkerkamer aanklikken. De kleppen staan hier steeds open; bij Hart zie je ze open en dicht gaan.</p>
             <div class="info" id="k-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een bloedvat, een orgaan of een deel van het hart. Of gebruik Tab en Enter.</p></div>
           </div>
           <div id="k-stuur" hidden>
