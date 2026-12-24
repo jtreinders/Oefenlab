@@ -37,14 +37,16 @@ export function sorteer(p,s,t,v) {
   const f=s.voortgang, uit=s.geselecteerd;
   const x=f<.6?88+f/.6*233:323+(f-.6)/.4*194;
   const y=uit&&f>.6?216-(f-.6)/.4*66:216;
-  const actie=uit&&f>.49&&f<.76;
+  // De hefrollen komen tussen de band omhoog, tillen het product op en draaien het naar de zijbaan.
+  const hef=uit?Math.max(0,Math.min(1,(f-.5)/.07,(.8-f)/.07)):0, op=10*hef;
   return werkvloer()+riem(71,216,502,233/.6*p.aanvoer/60*t)+
     pad('M318 210L485 135h71v20h-67l-156 74Z',matrijs)+
     repeat(8,i=>rol(344+i*24,208-i*8,6,t*112))+
     r(226,129,12,87,frame)+r(209,120,54,23,matrijs)+c(246,131,5,f>.32&&f<.42?'#89d587':'#d48240')+
     lijn('M234 145V210','#488a99',2)+
-    r(298,256,61,24,frame)+shaft(319,256-(actie?18:0),16,26+(actie?31:0))+
-    doos(x,y,producten[s.huidig.kleur],s.huidig.maat==='Groot'?1.2:.81,s.huidig.materiaal==='Metaal')+
+    r(298,262,64,22,frame)+shaft(323,240-op,14,26+op)+r(306,236-op,48,6,frame,2)+repeat(3,i=>rol(314+i*16,227-op,7.5,hef>.05?t*900:0))+
+    (hef>.3?lijn('M360 200L386 188','#c2410c',5)+pad('M399 182L383 181L389 194Z','#c2410c'):'')+
+    doos(x,y-(f<.72?op:op*.6),producten[s.huidig.kleur],s.huidig.maat==='Groot'?1.2:.81,s.huidig.materiaal==='Metaal')+
     stroom(v,'M368 258H540',t)+stroom(v,'M375 198L507 132',t)+
     metLabels([[`Sensor · ${p.regel}`,120,84,231,132],['Actuator',334,317,325,263],['Afbuigen',571,118,532,152,'end'],['Rechtdoor',578,289,547,222,'end']]);
 }

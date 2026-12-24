@@ -12140,6 +12140,29 @@
     ]
   },
   {
+    "id": "techniek-grijpers-actieradius-20261224",
+    "publicatiedatum": null,
+    "titel": "Krachten zien bij robotgrijper en elektrische auto",
+    "omschrijving": "Test je een robotgrijper, dan zie je nu de klemkracht, de wrijving en het gewicht. Bij te weinig kracht glijdt het stuk weg. Bij de elektrische auto zie je hoe de luchtweerstand groeit als je harder rijdt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2187
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektrische-voertuigenlab/app.js",
+      "techniek/elektrische-voertuigenlab/beeld.js",
+      "techniek/productielab/beeld.js",
+      "techniek/roboticalab/app.js",
+      "techniek/roboticalab/grijperbeeld.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

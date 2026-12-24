@@ -286,6 +286,7 @@ function update() {
   let tekst;
   if (id==='accupakket') tekst=`${model.invoer.serie} seriegroepen, elk met ${model.invoer.parallel} parallelle cellen. ${model.invoer.stroom?'Gesloten kring met belasting.':'Open kring zonder belasting.'}`;
   else if (id==='bms') tekst=f.fout || (f.cellen.some(c=>c.bleed)?'Relais dicht. Een of meer weerstanden voeren balanceerstroom.':'Relais dicht. De meetdraden bewaken de zes groepen.');
+  else if (id==='actieradius' && afspeel!=='rit' && model.stationair) tekst=`Proef bij ${model.invoer.snelheid} km/h. De motor moet de luchtweerstand en de rolweerstand samen overwinnen. Verwarming en hulpverbruik komen daar nog bij.`;
   else if (f.remKW>0) tekst=f.regenKW>0
     ? `De wielen drijven de generator. De remschijven ${f.schijfKW>0.02?'vullen aan':'staan vrij'}. Grens: ${f.limiet.toLowerCase()}.`
     : `De remschijven remmen. Geen terugwinning${f.limiet?' ('+f.limiet.toLowerCase()+')':''}.`;
@@ -329,6 +330,13 @@ function tekenBeeld() {
   else if (id==='bms') bmsBeeld(canvas,f,klok);
   else {
     const hoek = stil || voorkeur.matches ? 0 : f.wielhoek + (afspeel==='rit' && !stil ? (tijdNu()-f.t)*f.vGem/0.32 : 0);
+    // Actieradius gaat over een constante testsnelheid. Alleen tijdens het afspelen van de rit volgt het beeld de rit.
+    if (id==='actieradius' && afspeel!=='rit' && model.stationair) {
+      const s=model.stationair, v=model.invoer.snelheid/3.6, wiel=(s.lucht+s.rol)*v/1000;
+      const g={...f,snelheid:model.invoer.snelheid,soc:model.invoer.soc,accuKW:s.kw,inverterKW:s.kw-s.hulp,asKW:wiel,directKW:0,genKW:0,hulpKW:s.hulp,remKW:0,schijfKW:0};
+      voertuigBeeld(canvas,g,model.invoer,klok,klok*v/2.5,undefined,s);
+      return;
+    }
     voertuigBeeld(canvas,f,model.invoer,klok,hoek,tab==='uitleg' && id==='aandrijving' && uitleg().stap===0?'accu':undefined);
   }
 }

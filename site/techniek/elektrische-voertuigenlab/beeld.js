@@ -123,7 +123,7 @@ function rotor(c, x,y, hoek) {
   cirkel(c,x,y,4,inkt);
 }
 
-export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
+export function voertuigBeeld(canvas, f, p, klok, hoek, accent, proef) {
   const c = tekenvlak(canvas,900,475);
   const type = p.type;
   // De achtergrond en vloer geven snijvlakken oriëntatie.
@@ -227,7 +227,24 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     tekst(c,'Remschijf',782,405,21,700,rem,'center');
   }
 
-  const modus = type ? (f.fuelKW > 0 ? 'Brandstofmotor actief' : 'Brandstofmotor uit') : f.modus;
+  if (proef) {
+    // Proef bij constante snelheid: krachten op één schaal, en de verwarming als eigen stroom.
+    const schaal = 0.2, krachtpijl = (x, y, N, naam, tx, ty, lijnuit) => {
+      const L = Math.max(10, N * schaal);
+      pad(c,`M${x} ${y} H${x-L+12}`,null,'#a12b56',9);
+      pad(c,`M${x-L} ${y} l 20 -12 v 24 Z`,'#a12b56');
+      tekst(c,`${naam} ${Math.round(N)} N`,tx,ty,21,700,'#8a1f45',lijnuit);
+    };
+    krachtpijl(864,132,proef.lucht,'Luchtweerstand',864,107,'right');
+    krachtpijl(470,456,proef.rol,'Rolweerstand',484,463,'left');
+    if (p.heat > 0) {
+      stroompad(c,[[480,314],[480,236]],p.heat,'#c2521b',klok);
+      for (const x of [452,480,508]) pad(c,`M${x} 226 q -7 -9 0 -18 t 0 -18`,null,'#e0752e',4);
+      tekst(c,`Verwarming ${p.heat.toLocaleString('nl-NL')} kW`,462,252,20,700,'#a3410f','right');
+    }
+  }
+
+  const modus = proef ? 'Constante snelheid' : type ? (f.fuelKW > 0 ? 'Brandstofmotor actief' : 'Brandstofmotor uit') : f.modus;
   balk(c,36,31,276,43,'#fff','#b9ccdb',9);
   tekst(c,modus,52,60,23,700);
   tekst(c,`${Math.round(f.snelheid)} km/h`,854,61,28,700,inkt,'right');
