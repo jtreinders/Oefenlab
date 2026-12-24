@@ -1,5 +1,19 @@
 export const color={ink:'#25364a',metal:'#d9e3ed',dark:'#52677d',paper:'#f7fafc',motion:'#087568',force:'#b6461c',electric:'#7046a8',air:'#176caa',gold:'#ad680b'};
 const TAU=Math.PI*2;
+// Bij Oefenen staan krachtpijlen niet op schaal: de lengte mag het antwoord niet verraden.
+let opSchaal=true;
+export const toonSchaal=aan=>{opSchaal=aan;};
+
+// Binnenkant van een ratelring: per tand een steile kant en daarna een schuine kant (rechtsom gezien).
+// Een pal die rechtsom duwt, staat tegen de steile kant; draait de ring sneller, dan glijdt hij over de schuine kant.
+const RATEL=[[0.03,0],[0.09,1],[0.2,1],[0.97,0]];
+const ratelhoogte=teeth=>Math.min(11,900/teeth);
+export function ratelstraal(rad,teeth,f){
+  const g=(f+1-0.03)%1+0.03;
+  const i=RATEL.findIndex(([x],j)=>g>=x&&g<=(RATEL[j+1]?.[0]??1.03));
+  const [x0,h0]=RATEL[i],[x1,h1]=RATEL[i+1]??[1.03,0];
+  return rad-ratelhoogte(teeth)*(h0+(h1-h0)*(g-x0)/(x1-x0));
+}
 
 export function drawing(ctx, focus) {
   function stroke(points, ink=color.ink, width=2, close=false, fill=null) {
@@ -34,7 +48,26 @@ export function drawing(ctx, focus) {
     const a=Math.atan2(y2-y,x2-x);
     if(Math.hypot(x2-x,y2-y)<2)return;
     stroke([[x,y],[x2,y2]],ink,w);
-    stroke([[x2-11*Math.cos(a-0.42),y2-11*Math.sin(a-0.42)],[x2,y2],[x2-11*Math.cos(a+0.42),y2-11*Math.sin(a+0.42)]],ink,w);
+    const kop=Math.min(11,Math.hypot(x2-x,y2-y)*0.7);
+    stroke([[x2-kop*Math.cos(a-0.42),y2-kop*Math.sin(a-0.42)],[x2,y2],[x2-kop*Math.cos(a+0.42),y2-kop*Math.sin(a+0.42)]],ink,w);
+  }
+  // Krachtenschaal zoals in Druk: alle krachtpijlen in een beeld delen één schaal, met een vast lijntje van 1, 2 of 5 × 10^n.
+  // Tekent het lijntje (rechts uitgelijnd op x) en geeft pijl(x,y,Fx,Fy) terug.
+  function krachten(waarden,ruimte,eenheid='N',x=704,y=54){
+    const max=Math.max(...waarden.map(Math.abs)), ruw=max/2||1, m=10**Math.floor(Math.log10(ruw)), lang=ruimte/2;
+    const per=[1,2,5,10].map(k=>k*m).find(v=>v>=ruw*(1-1e-9));
+    if(max){
+      const tekst=opSchaal?per.toLocaleString('nl-NL')+' '+eenheid:'Krachtpijlen niet op schaal';
+      const b=tekst.length*8.6, x0=x-b-(opSchaal?lang+8:0);
+      ctx.save();ctx.globalAlpha=0.9;ctx.fillStyle='#fff';ctx.fillRect(x0-6,y-13,x-x0+10,26);ctx.restore();
+      if(opSchaal){stroke([[x0,y],[x0+lang,y]],color.ink,3);stroke([[x0,y-6],[x0,y+6]],color.ink,3);stroke([[x0+lang,y-6],[x0+lang,y+6]],color.ink,3);}
+      text(x-b,y+5,tekst,color.ink,15);
+    }
+    return (px,py,fx,fy,ink=color.force)=>{
+      const F=Math.hypot(fx,fy);if(!F)return;
+      const L=opSchaal?F/per*lang:ruimte*0.6;
+      arrow(px,py,px+fx/F*L,py+fy/F*L,ink);
+    };
   }
   function flow(points, phase, ink, width=4){
     stroke(points,ink,1.3);
@@ -44,9 +77,9 @@ export function drawing(ctx, focus) {
   function gear(x,y,rad,teeth,angle,fill=color.metal,inside=false,ratchet=false){
     at(x,y,angle,()=>{
       const points=[];
-      const depth=Math.min(5,rad*0.18);
+      const depth=ratchet?ratelhoogte(teeth):Math.min(5,rad*0.18);
       for(let tooth=0;tooth<teeth;tooth++){
-        for(const [f,d] of (ratchet?[[0,0],[0.72,1],[0.86,1],[0.94,0]]:[[0,0],[0.2,1],[0.65,1],[0.86,0]])){
+        for(const [f,d] of (ratchet?RATEL:[[0,0],[0.2,1],[0.65,1],[0.86,0]])){
           const a=(tooth+f)*TAU/teeth;
           const radius=rad+(inside?-1:1)*depth*d;
           points.push([radius*Math.cos(a),radius*Math.sin(a)]);
@@ -92,7 +125,7 @@ export function drawing(ctx, focus) {
     disk(x,y,2.6,ink,ink,1);
     text(x2+12,y2-5,title,ink,14);
   }
-  return {ctx,stroke,disk,box,text,at,part,arrow,flow,gear,wheel,spring,actuator,motor,label};
+  return {ctx,stroke,disk,box,text,at,part,arrow,krachten,flow,gear,wheel,spring,actuator,motor,label};
 }
 
 export function paintBase(ctx, title, mode){

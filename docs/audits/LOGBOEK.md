@@ -1,0 +1,22 @@
+# Logboek van de audits
+
+Nieuwste bovenaan. Elke audit krijgt één regel, ook als hij is verschoven. Vul de laatste kolom bij als het herstel klaar is. Zie [README.md](README.md) voor het rooster en de werkwijze.
+
+| Datum | Audit | Commit | Standaard | Bekeken | Uitkomst | Rapport en issues | Herstel |
+|---|---|---|---|---|---|---|---|
+| 24-12-2026 | Vakinhoud, uitleg en nakijken (nulmeting natuurkunde en scheikunde, deels) | `b4376147` | vakinhoud.md 24-12-2026 | 43 van 83 tegels: 19 volledig, 24 deels; 40 nog niet | Scheikunde 6 A, 8 B, 8 C; natuurkunde 4 A, 1 B, 2 C. Vooral: getallen nakijken met een vaste marge | [Rapport](2026-12-24-vakinhoud.md); #2269, #2270 | Wacht op akkoord JT; audit nog afmaken |
+| 23-12-2026 | Animaties en simulaties | `073106c9` | Simulatiestandaard 23-12-2026 | 145 labs | Per punt A, B of C; zie de issues | Projectdoc `claude/animaties-audit-20261223.md`; #2147, #2148, #2149, #2150, #2151, #2152 | Loopt |
+
+## Vóór dit logboek
+
+Deze rondes zijn achteraf opgezocht. Er was toen nog geen vaste standaard, dus de uitkomsten zijn niet goed te vergelijken met latere audits.
+
+| Datum | Onderwerp | Bekeken | Waar staat het |
+|---|---|---|---|
+| 23-12-2026 | Oefentoetsen: telling | 146 vragenbanken geteld, vragen nog niet nagekeken | #2088 (nakijken), #2089 (ontbrekende toetsen) |
+| 23-12-2026 | Informatie voor de docent: lesmethodes | Zoekopdracht; minstens 12 labs noemen een lesmethode | #2153 |
+| 22-12-2026 | Beelden, uitleg en techniek | 135 sitebeelden en 47 examenbeelden bekeken, 66 pagina's uitleg, 34 pagina's techniek | [Auditarchief](2026-12-22/README.md), #1973 |
+| 16-12-2026 | Knoppen: volgorde en openen van tabbladen | 329 pagina's met de drie tabbladen | #1760 |
+| 14-12-2026 | Kwaliteitsronde labs van Claude | Ongeveer 75 onderdelen | Projectdoc `claude/kwaliteitsronde-claude-20261214.md` |
+| 06-12-2026 | Toegankelijkheid | 296 pagina's in code, 277 in de browser met axe-core | Projectdoc `claude/toegankelijkheid-audit-20261206.md`; #1109 t/m #1113, #1119; open: #1116 |
+| 03-12-2026 | Labs: beginscherm en knoppen | 157 pagina's | #980 |

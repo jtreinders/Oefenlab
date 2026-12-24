@@ -5,6 +5,10 @@ testframework. Gebruik de meest specifieke `README.md` of `BOUWEN.md` als
 leidend voorschrift. De commando's hieronder zijn gecontroleerd tegen de
 bestanden op `main` op 13 november 2026.
 
+## Visuele acceptatie voor simulaties
+
+Voor nieuwe of gewijzigde simulaties is de [visuele acceptatie uit de simulatiestandaard](SIMULATIESTANDAARD.md#10-acceptatiechecklist) verplicht vóór oplevering. De onderstaande afspraak over wanneer je de algemene Playwright-suite draait, geldt voor die suite.
+
 ## Altijd en op verzoek
 
 | Soort | Commando | Gebruik |

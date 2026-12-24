@@ -354,6 +354,45 @@ function deling(f) {
   return s;
 }
 
+/* Eén doorlopende beweging met steeds dezelfde vier chromosomen. u = 0 … 4; hele getallen zijn de vijf fasen. */
+function delingBeweeg(u) {
+  var glad = function (a, b) { var x = Math.max(0, Math.min(1, (u - a) / (b - a))); return x * x * (3 - 2 * x); }, m = function (a, b, x) { return a + (b - a) * x; };
+  var p = palet(false), groei = glad(0, .8), rol = glad(.1, .9), rij = glad(1.15, 2), uit = glad(2.1, 3), kern = glad(3.15, 3.95), snoer = glad(3, 3.9);
+  var f = Math.max(0, Math.min(4, Math.round(u))), L = m(m(m(150, 190, groei), 230, uit), 220, snoer);
+  var s = '<svg class="cd-svg" viewBox="0 0 760 340" role="img" aria-label="Celdeling, fase ' + (f + 1) + ': ' + FASEN[f].titel + '.">';
+  /* omtrek: van één ellips naar twee cellen naast elkaar */
+  var rand = [];
+  for (var q = 0; q <= 80; q++) {
+    var hx = -Math.cos(q / 80 * Math.PI), x1 = L * hx, een = 130 * Math.sqrt(Math.max(0, 1 - hx * hx)), v = (Math.abs(x1) - L / 2) / (L / 2), twee = 116 * Math.sqrt(Math.max(0, 1 - v * v));
+    rand.push([x1, een * (1 - snoer) + twee * snoer]);
+  }
+  s += '<path d="M' + rand.map(function (p) { return (380 + p[0]).toFixed(1) + ' ' + (170 - p[1]).toFixed(1); }).concat(rand.slice().reverse().map(function (p) { return (380 + p[0]).toFixed(1) + ' ' + (170 + p[1]).toFixed(1); })).join('L') + 'Z" fill="' + kleur(p, 0) + '" stroke="#b5485a" stroke-width="3.5" stroke-linejoin="round"/>';
+  /* oude kern verdwijnt, twee nieuwe kernen verschijnen */
+  var weg = 1 - glad(1, 1.6);
+  if (weg > 0) s += '<circle cx="380" cy="170" r="' + m(62, 72, rol) + '" fill="' + kleur(p, 1) + '" stroke="#6a4aa5" stroke-width="2.5"' + (u > .95 ? ' stroke-dasharray="6 5"' : '') + ' opacity="' + weg.toFixed(2) + '"/>';
+  if (kern > 0) [270, 490].forEach(function (cx) { s += '<circle cx="' + cx + '" cy="170" r="56" fill="' + kleur(p, 1) + '" stroke="#6a4aa5" stroke-width="2.5" opacity="' + kern.toFixed(2) + '"/>'; });
+  /* trekdraden */
+  var draad = Math.min(glad(1.3, 1.9), 1 - glad(3, 3.4));
+  var links = m(300, 270, kern), xs = m(380, links, uit);
+  if (draad > 0) {
+    s += '<g fill="none" stroke="#91668b" stroke-width="1.4" opacity="' + (draad * .9).toFixed(2) + '">';
+    CHR.forEach(function (c, i) { var cy = 100 + i * 46; [-1, 1].forEach(function (k) { var pool = 380 + k * m(150, 205, uit), x = 380 + k * (380 - xs); s += '<path d="M' + pool + ' 170 Q' + ((pool + x) / 2 + k * 14) + ' ' + cy + ' ' + x.toFixed(1) + ' ' + cy + '"/>'; }); });
+    s += '</g><circle cx="' + (380 - m(150, 205, uit)) + '" cy="170" r="4" fill="#91668b" opacity="' + draad.toFixed(2) + '"/><circle cx="' + (380 + m(150, 205, uit)) + '" cy="170" r="4" fill="#91668b" opacity="' + draad.toFixed(2) + '"/>';
+  }
+  CHR.forEach(function (c, i) {
+    var los = 1 - glad(.15, .75), dik = Math.min(glad(.35, .95), 1 - glad(3.3, 3.95));
+    if (los > 0) s += '<path d="M' + (340 + i * 14) + ' ' + (130 + i * 8) + ' c 30 10 -20 30 10 40 s -10 30 20 30" fill="none" stroke="' + c[0] + '" stroke-width="' + m(4.5, 2, los).toFixed(1) + '" opacity="' + (.85 * los).toFixed(2) + '"/>';
+    if (kern > .2) [270, 490].forEach(function (cx) { s += '<path d="M' + (cx - 34 + i * 14) + ' ' + (134 + i * 8) + ' c 26 10 -18 26 8 34 s -8 26 18 26" fill="none" stroke="' + c[0] + '" stroke-width="2" opacity="' + (.85 * glad(3.4, 4)).toFixed(2) + '"/>'; });
+    if (dik <= 0) return;
+    var x = m(342 + i * 26, 380, rij), y0 = m(150 + (i % 2) * 40, 100 + i * 46, rij), h = m(c[1], 90, rij);
+    s += '<g opacity="' + dik.toFixed(2) + '">';
+    if (uit <= 0) s += chrom(x.toFixed(1), y0.toFixed(1), c[0], true, h.toFixed(1));
+    else [-1, 1].forEach(function (k) { var cy = m(y0, 170 + (y0 - 170) * .45, kern); s += chrom((380 + k * (380 - xs)).toFixed(1), cy.toFixed(1), c[0], false, (90 + k * 24 * (1 - Math.min(1, uit * 3))).toFixed(1)); });
+    s += '</g>';
+  });
+  return s + '</svg>';
+}
+
 /* ---------- microscoop: eigen foto van een schoolmicroscoop met één tubus (J.T. Reinders) ---------- */
 var MDELEN = {
   oculair: {nr: 1, naam: 'oculair', tekst: 'De lens bovenin, waar je doorheen kijkt. Het oculair vergroot meestal 10 keer.'},
@@ -426,5 +465,5 @@ function legenda(doos, opKlik) {
 function metLw(id) { var d = D[id] || MDELEN[id]; return (d.lw ? d.lw + ' ' : '') + d.naam; }
 
 window.CT = {detail: detail, legenda: legenda, metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
-  plantcel: plantcel, diercel: diercel, bacterie: bacterie, korrels: korrels, inzoom: inzoom, grootte: grootte, deling: deling, microscoop: microscoop, klikbaar: klikbaar};
+  plantcel: plantcel, diercel: diercel, bacterie: bacterie, korrels: korrels, inzoom: inzoom, grootte: grootte, deling: deling, delingBeweeg: delingBeweeg, microscoop: microscoop, klikbaar: klikbaar};
 })();

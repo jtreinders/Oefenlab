@@ -64,3 +64,16 @@ De presentatiekeuze exporteert het gekozen niveau en de gekozen leerdoelen
 als HTML, optioneel met antwoorden. Tekst, tabellen en ingebouwde figuren
 blijven leesbaar. Live labs worden links naar de gepubliceerde site.
 Open het bestand in een browser om het af te drukken of op te slaan als PDF.
+
+Dezelfde keuze kan ook als PowerPoint worden gedownload (../pptx.js, met PptxGenJS uit ../lib/;
+beide laden pas bij een klik). Zo komt een dia in PowerPoint terecht:
+  titel, tekst, regel, punten, na   bewerkbare tekstvakken, met sub- en superscript
+  som, tabel                        bewerkbare tabellen (een som zonder lijnen)
+  grafiek, figuur                   een plaatje, met de alt als alternatieve tekst: vul alt dus altijd in
+  live                              een link naar het lab met een korte tekst
+  vraag, klasvraag                  de vraag op de dia; het antwoord op een eigen, volgende dia en in de
+                                    notities, alleen als "Antwoorden opnemen" aan staat
+  stap                              bestaat in PowerPoint niet: alles staat meteen op de dia
+Een dia die niet past, krijgt een kleinere letter. Houd een dia daarom kort: liever twee dia's
+dan één volle. Controleer na een nieuwe presentatie of een nieuwe dia-vorm:
+  python3 bronnen/presentatielab/tests/pptx-browser.py --beeld <id>

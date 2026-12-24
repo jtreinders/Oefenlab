@@ -163,7 +163,7 @@ export const labs = {
         ['Vergelijk de snelheid', 'Het motortoerental bepaalt samen met de verhouding hoe snel de trommel draait. Een lager rendement verlaagt de trekkrachtgrens.', { efficiency: 0.65 }, 1.8],
       )],
     ],
-    limits: 'Enkele kabel, constante laag per rit, kabellaagdikte 2 cm, vaste overbrengingsverhouding en rendement. De tandwielen in beeld tonen de aandrijflijn schematisch. Koppelvergelijking bij constante snelheid. Geen motorkarakteristiek, zijdelingse winding, rem, kabelsterkte of inschakelstroom.',
+    limits: 'Enkele kabel, constante laag per rit, kabellaagdikte 2 cm, vaste overbrengingsverhouding en rendement. Je kijkt in de lengterichting van de assen; motor, tandwielkast en trommel zijn naast elkaar getekend. De motor is een vereenvoudigde doorsnede. Koppelvergelijking bij constante snelheid. Geen motorkarakteristiek, zijdelingse winding, rem, kabelsterkte of inschakelstroom.',
   },
   lift: {
     title: 'Bouwlift en personenlift',

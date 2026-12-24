@@ -1,0 +1,45 @@
+# Uitleghulp: twee hulpknoppen onder een uitlegstap
+
+Begonnen als proef in zes labs (#2233). Sinds 24-12-2026 geldt dit voor alle labs met leerstof: zie `LABSTIJL.md` §7a. Onder een stap in *Uitleg* kunnen twee knoppen staan:
+
+- **Ik snap het nog niet**: dezelfde stof anders uitgelegd (kleinere stappen, een voorbeeld, een beeld).
+- **Leg me meer uit**: echte verdieping (mechanisme, verband, uitzondering, toepassing).
+
+De hulp is vooraf geschreven en vrijwillig. Er klapt niets vanzelf open. Een stap zonder hulptekst krijgt geen knop.
+Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat in het uitrolissue.
+
+| Wat | Waar |
+|---|---|
+| De knoppen, het uitklappen, animaties en terugkomen | `site/gedeeld/uitleghulp.js` (uitleg bovenin het bestand) |
+| Relativiteit | `site/natuurkunde/relativiteit/uitleghulp.js` |
+| Chemisch evenwicht | `site/scheikunde/evenwicht/uitleghulp.js` |
+| Zenuwcellen en impulsen | `site/biologie/zenuwcellen/uitleghulp.js` (via `biologie/labschil.js`, optie `hulp`) |
+| Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`) |
+| Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
+| Platentektoniek en aardbevingen | `site/aardrijkskunde/platentektonieklab/uitleghulp.js` |
+
+## Een lab toevoegen
+
+1. Geef elke uitlegstap een vaste `id` (in Chemisch evenwicht `uid`, omdat `id` daar al de reactie is).
+2. Schrijf per stap `snap` en/of `meer`, of `geen: 'reden'`. Richtlijn: ongeveer 100 woorden, B1, één struikelpunt per tekst.
+   Verklap nooit het antwoord van een oefenvraag: gebruik eigen getallen.
+3. Roep in de tekenfunctie van Uitleg `UitlegHulp.html(id, HULP, { titel, laatste })` aan en daarna `UitlegHulp.koppel({ gaNaar })`.
+4. Zet het lab in `LABS` in `controle.mjs`.
+
+## Controleren
+
+```sh
+node bronnen/uitleghulp/controle.mjs            # elke stap heeft hulp of een reden, elke link bestaat
+node bronnen/uitleghulp/controle.mjs --verslag  # ook de stappen zonder knop, met de reden
+```
+
+De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akkoord van JT.
+
+## Animaties
+
+- *De driehoek van de lichtklok* (Relativiteit, stap De gammafactor): één heenweg van het licht, getekend voor ongeveer 0,8·c.
+  Het lichtpuntje gaat in de stilstaande en in de bewegende klok even snel over het scherm.
+- *Tijdlijn* (Passé composé of imparfait): een balk voor wat bezig was, een stip voor één gebeurtenis.
+
+Beide spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+en bladert de leerling zelf door de beelden.

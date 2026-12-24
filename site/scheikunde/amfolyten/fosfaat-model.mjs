@@ -8,9 +8,9 @@ export function fosfaatUitNaH2PO4(concentratie){if(!Number.isFinite(concentratie
  const pH=(low+high)/2,a=fracties(pH);return {pH,H:10**(-pH),OH:KW*10**pH,concentraties:a.map(x=>concentratie*x),fracties:a,ladingsresidu:residual(pH),totaleConcentratie:concentratie}
 }
 export function fosfaatContexten(){return [
- {titel:'Bereiding met natriumdiwaterstoffosfaat',context:'Je lost 0,0200 mol NaH₂PO₄ op en vult aan tot 200,0 mL. Veronderstel een gesloten ideale oplossing bij 25 °C.',stappen:[
- {label:'Bereken de analytische fosfaatconcentratie in mol/L.',antwoord:.02/.2,hint:'c = n/V; zet mL om in L.',uitleg:'c = 0,0200 / 0,2000 = 0,100 mol/L.'},
- {label:'Benader de pH met ½(pKz₁ + pKz₂), in 2 decimalen.',antwoord:(PKA[0]+PKA[1])/2,rel:0,abs:.0051,hint:'Bereken (2,16 + 7,21)/2. Vergelijk daarna met de numeriek berekende pH hierboven.',uitleg:'De numerieke evenwichtsoplossing geeft pH ≈ '+fosfaatUitNaH2PO4(.1).pH.toFixed(2)+'; de benadering (2,16 + 7,21)/2 = 4,69 is hier bruikbaar.'}
+ {titel:'Bereiding met natriumdiwaterstoffosfaat',context:'Je lost 0,0200 mol NaH₂PO₄ op en vult aan tot 200,0 mL. Reken bij 25 °C.',stappen:[
+ {label:'Bereken de totale fosfaatconcentratie in mol/L.',antwoord:.02/.2,hint:'c = n/V; zet mL om in L.',uitleg:'c = 0,0200 / 0,2000 = 0,100 mol/L.'},
+ {label:'Benader de pH met ½(pKz₁ + pKz₂), in 2 decimalen.',antwoord:(PKA[0]+PKA[1])/2,rel:0,abs:.0051,hint:'Bereken (2,16 + 7,21)/2. Rond af op twee decimalen.',uitleg:'Het model geeft pH ≈ '+fosfaatUitNaH2PO4(.1).pH.toFixed(2).replace('.',',')+'. De benadering (2,16 + 7,21)/2 = 4,69 past hier dus goed.'}
  ]},
  {titel:'Gelijke concentraties van twee fosfaatvormen',context:'In een fosfaatoplossing geldt [HPO₄²⁻] = [H₂PO₄⁻]. Gebruik pKz₂ = 7,21.',stappen:[
  {label:'Bereken de verhouding [HPO₄²⁻]/[H₂PO₄⁻].',antwoord:1,hint:'De twee concentraties zijn gelijk.',uitleg:'De verhouding is 1.'},

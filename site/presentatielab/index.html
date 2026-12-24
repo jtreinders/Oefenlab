@@ -103,6 +103,8 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .docentbediening p{margin:0 0 .45rem}
 .deck.breedbeeld{position:fixed;inset:0;z-index:2000;min-height:100dvh;border-radius:0}
 .exportkeuze label{display:flex;align-items:center;min-height:44px;gap:.5rem}
+.exportkeuze summary{padding:11px 0;cursor:pointer}
+.exportkeuze p{max-width:68ch}
 </style>
   <link rel="canonical" href="https://jtreinders.nl/presentatielab/index.html">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
@@ -234,9 +236,11 @@ function keuze(id) {
         ${verder ? `<button class="ol-btn-ghost" type="button" id="verder">Verder bij dia ${plek.n}</button>` : ''}
         <span class="ol-muted">${n > 2 ? n + " dia's" : 'Kies minstens één leerdoel.'}</span></div>
         <details class="exportkeuze"><summary>Presentatie exporteren</summary>
-          <p>Download de gekozen dia’s als HTML. Open het bestand in je browser om te presenteren of af te drukken naar PDF. Live labs verschijnen als links.</p>
+          <p>Download de gekozen dia’s als PowerPoint of als HTML. In PowerPoint kun je de tekst en de tabellen zelf aanpassen. Het HTML-bestand open je in je browser om te presenteren of af te drukken naar PDF. Live labs verschijnen als links.</p>
           <label><input id="export-antwoorden" type="checkbox"> Antwoorden opnemen</label>
-          <button class="ol-btn-ghost" id="export" type="button" ${n > 2 ? '' : 'disabled'}>Download dia’s als HTML</button>
+          <div class="ol-row"><button class="ol-btn-ghost" id="export-pptx" type="button" ${n > 2 ? '' : 'disabled'}>Download dia’s als PowerPoint</button>
+          <button class="ol-btn-ghost" id="export" type="button" ${n > 2 ? '' : 'disabled'}>Download dia’s als HTML</button></div>
+          <p class="ol-muted small" id="export-status" role="status" style="margin:0"></p>
         </details></section>`;
     $('#terug').onclick = home;
     $$('#kniv button').forEach(b => b.onclick = () => { k.niv = b.dataset.v; bewaar('keuze_' + id, k); teken(); $('#kniv [aria-pressed="true"]').focus(); });
@@ -245,6 +249,7 @@ function keuze(id) {
     $('#ldnone').onclick = () => { k.lds = []; bewaar('keuze_' + id, k); teken(); $('#ldnone').focus(); };
     $('#start').onclick = () => start(r, k, 0);
     $('#export').onclick = () => exporteer(r, k, $('#export-antwoorden').checked);
+    $('#export-pptx').onclick = () => exporteerPptx(r, k, $('#export-antwoorden').checked);
     if (verder) $('#verder').onclick = () => start(r, k, plek.n - 1);
   };
   teken();
@@ -357,7 +362,7 @@ function maakDia(r, d) {
   if (d.klasvraag) {
     const { vraag, opties, juist, uitleg } = d.klasvraag;
     tekst.push(`<div class="vraagbox"><p class="vraag-q">${esc(vraag)}</p>
-      <ol class="klasopties">${opties.map((optie, i) => `<li data-klasoptie="${i}"><span>${String.fromCharCode(65 + i)}. ${esc(optie)}</span></li>`).join('')}</ol>
+      <ol class="klasopties" data-juist="${juist}">${opties.map((optie, i) => `<li data-klasoptie="${i}"><span>${String.fromCharCode(65 + i)}. ${esc(optie)}</span></li>`).join('')}</ol>
       <div data-s="${Math.max(s, 1)}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${esc(opties[juist])}. ${esc(uitleg)}</p></div></div>
       <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
   }
@@ -556,6 +561,49 @@ function exporteer(r, k, antwoorden) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   meld('De presentatie is geëxporteerd.');
 }
+
+/* ---------- PowerPoint: pptx.js en de bibliotheek worden pas geladen bij een klik ---------- */
+let pptxLaden = null;
+function laadPptx() {
+  if (window.PresentatiePptx) return Promise.resolve(window.PresentatiePptx);
+  if (!pptxLaden) pptxLaden = new Promise((ok, fout) => {
+    const s = document.createElement('script');
+    s.src = 'pptx.js';
+    s.onload = () => ok(window.PresentatiePptx);
+    s.onerror = () => { pptxLaden = null; s.remove(); fout(new Error('pptx.js niet geladen')); };
+    document.head.appendChild(s);
+  });
+  return pptxLaden;
+}
+function pptxInvoer(r, k, antwoorden) {
+  const huidig = P;
+  const dias = bouwDias(r, k);
+  const nivNaam = r.niveaus?.find(x => x[0] === k.niv)?.[1] || '';
+  let lijst;
+  try {
+    P = { dias, nivNaam };
+    lijst = dias.map(d => ({ html: maakDia(r, d.live ? { ...d, live: null } : d), titel: titelVan(d, r), live: d.live || null,
+      antwoord: d.vraag ? d.vraag[1] : d.klasvraag ? esc(d.klasvraag.opties[d.klasvraag.juist]) + '. ' + esc(d.klasvraag.uitleg || '') : '' }));
+  } finally { P = huidig; }
+  return { titel: r.titel, vak: r.vak, vakNaam: VAKNAAM[r.vak] || r.vak, nivNaam, antwoorden, dias: lijst };
+}
+async function exporteerPptx(r, k, antwoorden) {
+  const zeg = t => { const s = $('#export-status'); if (s) s.textContent = t; };
+  const knop = $('#export-pptx');
+  knop.disabled = true;
+  zeg('De PowerPoint wordt gemaakt. Dit duurt even.');
+  try {
+    const M = await laadPptx();
+    const uit = await M.maak(pptxInvoer(r, k, antwoorden));
+    M.download(uit);
+    const n = uit.rapport.pastNiet.length + uit.rapport.beeldfouten;
+    zeg('De PowerPoint is gedownload: ' + uit.rapport.dias + ' dia’s.' + (n ? ' Kijk ' + (n === 1 ? 'één dia' : n + ' dia’s') + ' na: daar past niet alles of ontbreekt een plaatje.' : ''));
+  } catch (e) {
+    console.warn('Presentaties: PowerPoint niet gemaakt', e);
+    zeg('De PowerPoint maken is niet gelukt. Gebruik de download als HTML.');
+  } finally { const b = $('#export-pptx'); if (b) b.disabled = false; }
+}
+window.PRESENTATIELAB.pptxInvoer = (id, niv, antwoorden) => { const r = reeks(id), k = standaardKeuze(r); if (niv) k.niv = niv; return pptxInvoer(r, k, antwoorden); };
 
 function overzicht(open) {
   const o = $('#overzicht'), knop = $('#ov');

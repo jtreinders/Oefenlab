@@ -32,16 +32,12 @@
 .formule{font-weight:700}
 .symbool{font-family:'Share Tech Mono',monospace;font-weight:700;white-space:nowrap}
 @media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
-  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
-  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend,body.vrij-actief #paneelLadder{display:none}
 }
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
@@ -59,10 +55,10 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Installatie en PLC">
+    <aside class="viewer-card beeld-klein" aria-label="Installatie en PLC">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Installatie met PLC"></svg></div>
       <div class="vbar">
-        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
         <button type="button" class="chipbtn" id="chipLadder" aria-pressed="true">Programma</button>
@@ -116,6 +112,8 @@ let I0=K.installatie(A.inst),S=K.nieuweToestand(A.inst),M=K.nieuwGeheugen(I0),IN
 function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,ladder:A.ladder});}
 function reset(id=A.inst){A.inst=id;I0=K.installatie(id);S=K.nieuweToestand(id);M=K.nieuwGeheugen(I0);IN=K.ingangen(I0,S,A.storing);A.dt0=0;A.vast=false;}
 let tijd=0;
+/** Afgelegde weg van de band in beeldpunten. Bij stoppen blijft hij staan waar hij is. */
+let bandWeg=0;
 /** Knop kort indrukken (puls). */
 function puls(k){S.knop[k]=1;setTimeout(()=>{S.knop[k]=0;},450);}
 /** Automatische bediening voor de uitleg en de vragen. */
@@ -173,10 +171,10 @@ function bandSvg(){
   o+=`<rect x="22" y="138" width="116" height="66" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="4 3"/>`;
   o+=lamp('lamp',390,170,!!M['Q0.1'],'#f59e0b','pakket klaar');
   // band
-  const off=loopt?(tijd*K.BAND.v*380)%24:0;
+  const off=bandWeg%24, spaak=x=>`<g transform="rotate(${(bandWeg/9*180/Math.PI)%360} ${x} 279)"><line x1="${x-7}" y1="279" x2="${x+7}" y2="279" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="279" r="2.5" fill="${ink}"/></g>`;
   o+=`<g data-deel="band"><rect x="20" y="268" width="380" height="22" rx="11" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`;
   for(let x=20-24+off;x<400;x+=24)if(x>24&&x<396)o+=`<line x1="${x}" y1="270" x2="${x}" y2="288" stroke="#9ca3af" stroke-width="2"/>`;
-  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/></g>`;
+  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/>${spaak(31)}${spaak(389)}</g>`;
   o+=`<line x1="389" y1="279" x2="404" y2="279" stroke="${ink}" stroke-width="5"/>`;
   o+=`<g data-deel="motor"><rect x="400" y="262" width="48" height="34" rx="5" fill="${loopt?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${tekst(424,284,'M',{a:'middle',s:15,b:true})}</g>`;
   // fotocel
@@ -203,10 +201,15 @@ function tankSvg(){
   // pomp en leiding
   const r=pomp?tijd*6:0;
   o+=`<path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${ink}" stroke-width="8"/><path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${pomp?'#93c5fd':'#e5e7eb'}" stroke-width="4"/>`;
-  o+=`<g data-deel="pomp"><circle cx="90" cy="340" r="20" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>`<line x1="90" y1="340" x2="${90+14*Math.cos(r+i*2.09)}" y2="${340+14*Math.sin(r+i*2.09)}" stroke="${ink}" stroke-width="3"/>`).join('')}</g>`+(A.namen?'':tekst(90,374,'pomp',{a:'middle',s:11,b:true}));
+  // Druppels lopen door de leiding en vallen in de tank.
+  if(pomp&&!MINDER){const weg=[[28,358],[28,340],[72,340],[108,340],[140,340],[140,138],[200,138],[200,Math.max(156,lvl)]],L=weg.slice(1).map((q,i)=>Math.hypot(q[0]-weg[i][0],q[1]-weg[i][1])),tot=L.reduce((a,b)=>a+b);
+    for(let i=0;i<14;i++){let s=((tijd*70+i*tot/14)%tot),k=0;while(k<L.length-1&&s>L[k])s-=L[k++];if(k===2)continue;const f=s/L[k];o+=`<circle cx="${(weg[k][0]+(weg[k+1][0]-weg[k][0])*f).toFixed(1)}" cy="${(weg[k][1]+(weg[k+1][1]-weg[k][1])*f).toFixed(1)}" r="${k===6?3.6:2.4}" fill="${k===6?'#3b82f6':'#1d4ed8'}"/>`;}}
+  // Pomp in doorsnede: een waaier in een slakkenhuis.
+  o+=`<g data-deel="pomp"><path d="M90 318 a22 22 0 1 0 22 22 V331 H104 Q100 318 90 318Z" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/><circle cx="90" cy="340" r="16" fill="#cfe6fb" stroke="${ink}" stroke-width="1.2"/>${[0,1,2,3,4].map(i=>{const a=r+i*1.2566,b=a+.7;return `<path d="M${(90+4*Math.cos(a)).toFixed(1)} ${(340+4*Math.sin(a)).toFixed(1)}Q${(90+11*Math.cos(a)).toFixed(1)} ${(340+11*Math.sin(a)).toFixed(1)} ${(90+14*Math.cos(b)).toFixed(1)} ${(340+14*Math.sin(b)).toFixed(1)}" fill="none" stroke="${ink}" stroke-width="2.6"/>`;}).join('')}<circle cx="90" cy="340" r="4" fill="${ink}"/></g>`+(A.namen?'':tekst(90,374,'pomp',{a:'middle',s:11,b:true}));
   // kraan
   o+=`<g data-deel="kraan"><path d="M310 346 H350 V360" fill="none" stroke="${ink}" stroke-width="8"/><rect x="322" y="336" width="14" height="20" fill="${S.kraan?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`;
   if(S.kraan&&S.niveau>0.01)for(let i=0;i<3;i++){const yy=362+((tijd*40+i*6)%16);o+=`<circle cx="350" cy="${yy}" r="2.5" fill="#3b82f6"/>`;}
+  if(!A.namen)o+=tekst(6,388,'voorraad raakt niet op',{s:11,k:'#55647e'});
   if(!A.namen)o+=tekst(370,356,`kraan ${S.kraan?'open':'dicht'}`,{s:11});
   return o;
 }
@@ -220,8 +223,11 @@ function persSvg(){
     `</g>`;
   // hydraulische cilinder met magneetventiel
   const omlaag=!!K.werkelijk(M,A.storing)('Q0.0');
-  o+=`<path d="M186 104 H172 V60 H222 M186 86 H200 V68 H222" fill="none" stroke="${ink}" stroke-width="4"/><path d="M186 104 H172 V60 H222" fill="none" stroke="${omlaag?'#dc2626':'#93c5fd'}" stroke-width="2"/>`;
-  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="${54+S.ram*50}" width="24" height="8" fill="#6b7280"/></g>`;
+  // Omlaag: olie boven de zuiger (rood), onderkant loopt terug (blauw). Omhoog: precies andersom.
+  const druk='#dc2626',retour='#93c5fd',kBoven=omlaag?druk:retour,kOnder=omlaag?retour:druk,yz=54+S.ram*50;
+  const slang=(d,k)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="5"/><path d="${d}" fill="none" stroke="${k}" stroke-width="3"/>`;
+  o+=slang('M186 88 H196 V60 H218',kBoven)+slang('M186 102 H206 V117 H218',kOnder)+slang('M168 80 V70',druk)+slang('M179 80 V70',retour)+tekst(166,66,'P',{a:'middle',s:10,b:true})+tekst(181,66,'T',{a:'middle',s:10,b:true});
+  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="52" width="24" height="${yz-52}" fill="${omlaag?'#fca5a5':'#dbeafe'}"/><rect x="218" y="${yz+8}" width="24" height="${114-yz}" fill="${omlaag?'#dbeafe':'#fca5a5'}"/><rect x="226" y="${yz+8}" width="8" height="${124-yz-8}" fill="#6b7280" stroke="${ink}"/><rect x="218" y="${yz}" width="24" height="8" fill="#6b7280" stroke="${ink}"/></g>`;
   o+=`<g data-deel="ventiel"><rect x="160" y="80" width="26" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="150" y="88" width="10" height="14" fill="${omlaag?'#fde3cf':'#dfe3ea'}" stroke="${ink}"/></g>`;
   // lichtscherm
   const vrij=!S.hand;
@@ -297,7 +303,7 @@ let laatst=null;
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
   if(!document.hidden&&A.speelt&&!A.stil&&!A.vast){
-    A.dt0+=dt;tijd+=dt;
+    A.dt0+=dt;tijd+=dt;if(A.inst==='band'&&K.werkelijk(M,A.storing)('Q0.0'))bandWeg+=dt*K.BAND.v*380;
     while(A.dt0>=0.02){A.dt0-=0.02;if(A.demo)DEMO[A.inst](tijd);IN=K.ingangen(I0,S,A.storing);K.scan(I0,M,IN,0.02);K.proces(I0,S,M,0.02,A.storing);}
     tekenAlles();
   }
@@ -470,14 +476,6 @@ function nieuweVraag(){
   beeldVoorVraag();render();
   $('#left .choice, #left input')?.focus({preventScroll:true});
   vraagInBeeld();
-}
-/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){

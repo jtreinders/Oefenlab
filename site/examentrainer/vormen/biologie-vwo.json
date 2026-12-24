@@ -1,0 +1,9 @@
+{
+"BI-VWO-1999-1-32": {"v": " | proces(sen)\ntekening 1 | [___ 24]\ntekening 2 | [___ 6]"},
+"BI-VWO-2004-1-31": {"v": " | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12\n8 | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"BI-VWO-2004-1-32": {"v": " | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12\n8 | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6] | [___ 6]"},
+"BI-VWO-2005-1-07": {"v": "1 bloedvolume | [___ 24]\n2 bloeddruk | [___ 24]\n3 productie renine | [___ 24]\n4 terugresorptie NaCl en H₂O | [___ 24]\n5 bloedvolume | [___ 24]\n6 bloeddruk | [___ 24]"},
+"BI-VWO-2005-2-20": {"v": "**domein** | **wel of geen kernmembraan\\*** | **wel of geen celwand\\*** | **autotroof of heterotroof\\*** | **wel of geen cellulaire compartimentering\\***\nArchaebacteria | geen | wel | beide | geen\nEubacteria | [___ 10] | [___ 10] | [___ 10] | [___ 10]\nEukaryota | [___ 6] | [___ 10] | [___ 10] | [___ 6]\n\\* *Vul in ’beide’ als binnen het domein sommige organismen dit kenmerk wel hebben en andere organismen niet.*"},
+"BI-VWO-2023-2-09": {"v": "neemt af: [___ 14]\nneemt toe: [___ 14]", "knip": "*Noteer je antwoord als volgt:*\nneemt af: …\nneemt toe: …"},
+"BI-VWO-2024-1-35": {"v": "vrouwen: [___ 14] %\nmannen: [___ 14] %", "knip": "*Noteer je antwoord als volgt:*\nvrouwen: …%\nmannen: …%"}
+}

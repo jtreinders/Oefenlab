@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrische beveiliging – van foutstroom tot uitschakeling | Oefenlab</title>
+<meta name="description" content="Volg foutstroom en onderzoek hoe een zekering, installatieautomaat en aardlekschakelaar een virtuele installatie uitschakelen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="beveiligingen.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="techniek">
+<main class="wrap electrical">
+  <header class="top">
+    <h1 class="logo">Elektrische beveiliging <small>Installaties in huis</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-selected="true" aria-controls="werkblad">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-selected="false" aria-controls="werkblad" tabindex="-1">Uitleg</button>
+      <button id="tab-oefenen" type="button" role="tab" data-tab="oefenen" aria-selected="false" aria-controls="werkblad" tabindex="-1">Oefenen</button>
+    </nav>
+  </header>
+  <div class="card choose">
+    <label for="proef">Kies een proef</label>
+    <select id="proef">
+      <option value="overstroom">Zekering en installatieautomaat</option>
+      <option value="aardlek">Aardlekschakelaar</option>
+      <option value="isolatie">Isolatiefout en foutstroompad</option>
+      <option value="selectiviteit">Hoofd- en groepsbeveiliging</option>
+    </select>
+  </div>
+  <div class="layout">
+    <div class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij" tabindex="0"></div>
+    <aside class="viewer-card" id="viewer" aria-label="Installatieschema en componentdetail">
+      <div class="viewer-title"><h2 id="beeldtitel">Installatieschema</h2></div>
+      <div id="schema"></div>
+      <div class="vbar" id="details" role="group" aria-label="Kies een doorsnede"></div>
+      <div id="detail"></div>
+      <div class="caption" id="legend">Blauwe strepen: stroom in fase of nul. Oranje: foutverbinding. Groen: beschermingsleiding (PE). Beweging toont conventionele stroomrichting tijdens één halfperiode.</div>
+      <div class="vbar" id="timeline">
+        <button class="btn" type="button" id="play">Start proef</button>
+        <button class="btn sec" type="button" id="step">Volgende fase</button>
+        <button class="btn sec" type="button" id="reset">Opnieuw</button>
+        <label for="speed">Tempo <select id="speed"><option value="1">Normaal</option><option value="0.35">Traag</option></select></label>
+      </div>
+      <p class="caption" id="clock"></p>
+      <div id="readout"></div>
+      <div id="curve"></div>
+      <p id="outcome" class="caption" role="status"></p>
+    </aside>
+  </div>
+  <details class="card">
+    <summary>Voor de docent</summary>
+    <p>Gebruik deze virtuele voorbeelden om beschermingsfuncties te vergelijken. De karakteristieken zijn illustratief en hebben enkele vaste drempels. De tweede groep vraagt bij de selectiviteitsproef 4 A zolang de hoofdautomaat dicht is. Gebruik ze alleen voor deze onderwijsproef.</p>
+    <p>Het TN-voorbeeld gebruikt een bron van 230 V effectief. Het belastingsmodel trekt 4 A. Bij een terugweg via PE telt 2 Ω mee. Zonder PE is er geen gemodelleerde foutstroom en kan de kast toch op fasespanning staan. Bodem- en lichaamsstromen vallen buiten dit model.</p>
+    <p>De animatie vergroot tijd, afmetingen en de vervorming van het bimetaal. De uitgebeelde vlamboog is een korte verklarende fase. De berekening gebruikt effectieve stromen vóór uitschakeling. Afkoeling voor een volgende proef vraagt een nieuwe start.</p>
+    <p><a href="https://www.electrical-installation.org/enwiki/Residual_current_devices_(RCDs)">Electrical Installation Guide: aardlekschakelaars</a> · <a href="https://www.electrical-installation.org/enwiki/Coordination_between_circuit-breakers">Electrical Installation Guide: coördinatie van automaten</a> · <a href="https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules">OpenStax: wetten van Kirchhoff</a></p>
+  </details>
+  <p><a href="index.html">Terug naar Installaties in huis</a></p>
+</main>
+<script src="../../terug.js" defer></script>
+<script type="module" src="beveiligingen.js"></script>
+</body>
+</html>

@@ -170,6 +170,17 @@ function pijl(x1, y1, x2, y2, kleur, label, dik = 3) {
   ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * kop - uy * kop * 0.5, y2 - uy * kop + ux * kop * 0.5); ctx.lineTo(x2 - ux * kop + uy * kop * 0.5, y2 - uy * kop - ux * kop * 0.5); ctx.closePath(); ctx.fill();
   if (label) tekst(label, x2 + ux * 8 + (ux >= 0 ? 2 : -2), y2 + uy * 8 + 5, { kleur, uitlijn: ux >= 0 ? 'left' : 'right', achter: true });
 }
+/* Krachtenschaal zoals in Druk: een vast lijntje met de grootte erbij (1, 2 of 5 × 10^n). pxE = pixels per eenheid. */
+function schaalLijn(pxE) {
+  const m = 10 ** Math.floor(Math.log10(60 / pxE)), n = [5, 2, 1].map(k => Number((k * m).toPrecision(3))).find(v => v * pxE <= 60 + 1e-9);
+  return { n, px: n * pxE };
+}
+function krachtenschaal(xr, y, pxE, eenheid) {
+  const { n, px } = schaalLijn(pxE), t = `${fmt(n, 1)} ${eenheid}`;
+  tekst(t, xr, y + 5, { uitlijn: 'right', grootte: 12, achter: true });
+  ctx.font = '700 12px "Atkinson Hyperlegible", system-ui'; const x = xr - ctx.measureText(t).width - 10 - px;
+  ctx.strokeStyle = K.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.moveTo(x, y); ctx.lineTo(x + px, y); ctx.moveTo(x + px, y - 4); ctx.lineTo(x + px, y + 4); ctx.stroke();
+}
 function bol(x, y, r, vul, rand = K.ink) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = vul; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = rand; ctx.stroke(); }
 function kringetje(x, y, leeftijd) { const a = Math.max(0, 1 - leeftijd / 3); if (a <= 0) return; ctx.beginPath(); ctx.arc(x, y, 12 + 8 * (1 - a), 0, Math.PI * 2); ctx.strokeStyle = K.geel + a + ')'; ctx.lineWidth = 4; ctx.stroke(); }
 
@@ -301,10 +312,14 @@ function tekenBaan() {
   const st = S.st, sx = X(st.x), sy = Y(st.y), r = Math.hypot(st.x, st.y);
   if (S.status === 'neer') kringetje(sx, sy, S.leeftijd);
   if (PIJLEN) {
-    const basis = Math.min(W, H) * 0.17, Fl = Math.max(14, Math.min(basis * 1.4, basis * Math.sqrt((1 / (r * r)) / S.Fmax) * 1.0));
+    const basis = Math.min(W, H) * 0.17, oefen = TAB === 'oefen';
+    // Op schaal: F is evenredig met 1/r². Per kg, want de massa van de satelliet is een voorbeeld. Bij Oefenen alleen de richting: de pijl verraadt het antwoord niet.
+    const gMax = S.mu * S.Fmax, pxG = basis * 1.4 / gMax, Fl = oefen ? basis : S.mu / (r * r) * pxG;
     if (S.status !== 'neer') {
       pijl(sx, sy, sx - st.x / r * Fl, sy + st.y / r * Fl, K.vak, 'F<sub>g</sub>');
-      tekst('Krachtpijl niet op schaal', W - 10, H - 10, { uitlijn: 'right', grootte: 12, kleur: K.soft, achter: true });
+      if (oefen) tekst('Krachtpijl niet op schaal', W - 10, H - 10, { uitlijn: 'right', grootte: 12, kleur: K.soft, achter: true });
+      else krachtenschaal(W - 10, H - 14, pxG, 'N per kg');
+      if (!oefen && Fl < 6) tekst('F<sub>g</sub> is hier veel kleiner', sx + 10, sy + 20, { grootte: 12, kleur: K.vak, achter: true });
     }
     const v = Math.hypot(st.vx, st.vy);
     if (!S.stil && v > 0 && S.status !== 'neer') { const Lv = Math.max(12, basis * v / S.vmax); pijl(sx, sy, sx + st.vx / v * Lv, sy - st.vy / v * Lv, K.v, 'v'); }
@@ -351,7 +366,8 @@ const HLSLEUTEL = { 'de aarde': 'aarde', aarde: 'aarde', 'de maan': 'maan', maan
 function tekenTwee() {
   const rijen = S.vergelijk ? [{ m1: 1, m2: 1, f: 1, rF: 1, y: H * 0.3, kop: 'eerst' }, { m1: S.m1, m2: S.m2, f: S.m1 * S.m2 / (S.rFactor ** 2), rF: S.rFactor, y: H * 0.72, kop: 'nu' }] : [{ m1: S.m1, m2: S.m2, f: 1, rF: 1, y: H * 0.5 }];
   const mmax = Math.max(...rijen.flatMap(r => [r.m1, r.m2])), basisL = W * 0.14;
-  let afgekapt = false;
+  // Vergelijken: beide paren delen één schaal en geen enkele pijl wordt ingekort.
+  const schaalF = Math.min(basisL, W * 0.3 / Math.max(...rijen.map(r => r.f)));
   for (const rij of rijen) {
     const d = Math.max(W * 0.22, Math.min(W * 0.62, W * 0.34 * rij.rF)), x1 = W / 2 - d / 2, x2 = W / 2 + d / 2, y = rij.y;
     const r1 = 12 + 26 * Math.cbrt(rij.m1 / mmax), r2 = 12 + 26 * Math.cbrt(rij.m2 / mmax);
@@ -361,7 +377,7 @@ function tekenTwee() {
     k1 ? tekenHemellichaam(ctx, k1, x1, y, r1) : bol(x1, y, r1, '#a9cbe8'); k2 ? tekenHemellichaam(ctx, k2, x2, y, r2) : bol(x2, y, r2, '#f3df7a');
     tekst(S.l1, x1, y + r1 + 18, { uitlijn: 'center', grootte: 13 }); tekst(S.l2, x2, y + r2 + 18, { uitlijn: 'center', grootte: 13 });
     if (rij.kop) tekst(rij.kop, 10, y - 30, { grootte: 13, kleur: K.soft });
-    let Lf = basisL * rij.f; if (Lf > W * 0.3) { Lf = W * 0.3; afgekapt = true; } if (Lf < 8) { Lf = 8; afgekapt = true; }
+    const Lf = schaalF * rij.f;
     if (PIJLEN) {
       const { links, rechts, aLinks, aRechts } = M.pijlenPaar(rij.m1, rij.m2, S.duwt);
       const start1 = x1 + r1 * links, start2 = x2 + r2 * rechts;
@@ -379,7 +395,7 @@ function tekenTwee() {
   }
   if (S.toonF) tekst(`F = ${S.toonF}`, W / 2, H - 14, { uitlijn: 'center', kleur: K.vak, achter: true });
   if (S.paar && !S.vergelijk) tekst('even lange pijlen: even grote krachten', W / 2, 22, { uitlijn: 'center', grootte: 13, kleur: K.soft, vet: false });
-  if (afgekapt) tekst('pijllengte begrensd', 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
+  if (PIJLEN) tekst(S.vergelijk ? 'krachtpijlen onderling op schaal' : 'krachtpijlen niet op schaal', 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
 }
 function tekenOrden() {
   const Fm = Math.max(...S.sit.map(s => s.F)), rij = Math.min(54, (H - 40) / 4);
@@ -404,6 +420,7 @@ function tekenCirkel() {
     pijl(x, y, x + tx * R * 0.5, y + ty * R * 0.5, K.v, 'v');
   }
   bol(x, y, 9, '#f3df7a'); tekst(S.obj, x + 12, y - 12, { grootte: 13, achter: true });
+  if (PIJLEN && S.kracht) tekst('krachtpijlen niet op schaal', W - 10, 40, { uitlijn: 'right', grootte: 12, kleur: K.soft, vet: false });
   if (S.toonV) tekst(`v = ${S.toonV}`, W / 2, H - 12, { uitlijn: 'center', kleur: K.v, achter: true });
   if (S.gebroken) tekst('Het touw is gebroken: rechtdoor langs de raaklijn', W / 2, 22, { uitlijn: 'center', grootte: 13, kleur: K.vak, achter: true });
 }

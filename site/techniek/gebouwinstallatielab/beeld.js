@@ -133,6 +133,10 @@ function architectural(d) {
   hatch(138, 183, 357, 12, '#dedbd3', '#a7a5a0');
   hatch(120, 276, 394, 13, '#d6d5d3', '#9d9f9e');
   [129, 477].forEach(x => hatch(x, 289, 33, 17, '#c2c3be', '#959990'));
+  // Trapgat met trap: hierlangs gaat de lucht naar boven.
+  rect(325, 181, 20, 16, '#fffaf1', ink, 0);
+  line([[325, 183], [325, 195]], ink, 1.6); line([[345, 183], [345, 195]], ink, 1.6);
+  line(Array.from({ length: 15 }, (_, i) => [297 + Math.ceil(i / 2) * 4.4, 276 - Math.floor(i / 2) * 11.5]), '#a77e58', 2);
   rect(314, 124, 9, 59, '#e7e1d9');
   rect(345, 196, 8, 80, '#e7e1d9');
   for (const [x, y] of [[126, 143], [126, 219], [490, 218]]) {
@@ -164,12 +168,17 @@ function architectural(d) {
   line([[535, 282], [563, 269], [603, 280]], '#8a9c77', 2);
 }
 
+// Een breuklijn: de buis loopt hier verder dan de tekening.
+const breuklijn = (d, x, y, r) => d.line([[x - 2, y - r - 3], [x + 4, y - r / 3], [x - 4, y + r / 3], [x + 2, y + r + 3]], ink, 2);
 const drainHouse = [[414, 247], [414, 266], [465, 266], [465, 302], [559, 317]];
 const ventHouse = [[465, 83], [465, 263]];
-const naturalRoute = [[89, 234], [146, 234], [200, 230], [298, 230], [325, 210],
-  [325, 166], [350, 151], [462, 151], [507, 151], [547, 150]];
-const supplyHouse = [[88, 110], [177, 110], [221, 110], [221, 123], [150, 123], [150, 235], [179, 235]];
-const extractHouse = [[420, 229], [478, 229], [478, 104], [278, 104], [278, 92], [220, 92], [220, 61]];
+const naturalRoute = [[89, 234], [146, 234], [200, 230], [298, 230], [335, 210],
+  [335, 166], [354, 151], [462, 151], [507, 151], [547, 150]];
+// Toevoer en afvoer lopen allebei door de kast; elke kamer heeft een eigen aftakking.
+const supplyHouse = [[88, 110], [264, 110], [264, 124], [150, 124], [150, 235], [179, 235]];
+const extractHouse = [[420, 229], [478, 229], [478, 108], [300, 108], [300, 97], [236, 97], [236, 61]];
+const supplyBedroom = [[178, 124], [178, 149]];
+const extractBathroom = [[458, 150], [458, 108]];
 const focus = { ventilatie: [135, 233], wtw: [250, 101], riolering: [495, 307], sifon: [414, 256], isolatie: [499, 239], koudebruggen: [499, 189] };
 const stepFocus = {
   ventilatie: [[135, 233], [501, 151], [501, 151], [234, 229]],
@@ -188,11 +197,13 @@ function house(d, scene, time) {
   const trap = id === 'sifon';
   if (layers.air) {
     if (wtw) {
-      d.line(supplyHouse, '#c7e9e3', 10);
-      d.line(extractHouse, '#ecd0b8', 10);
-      d.rect(218, 91, 62, 24, '#fff7de');
+      d.rect(218, 89, 64, 28, '#fff7de');
+      [supplyHouse, supplyBedroom].forEach(route => d.line(route, '#c7e9e3', 9));
+      [extractHouse, extractBathroom].forEach(route => d.line(route, '#ecd0b8', 9));
       flow(d, supplyHouse, air, p.flow / 120, time);
       flow(d, extractHouse, exhaust, p.flow / 120, time);
+      flow(d, supplyBedroom, air, p.flow / 240, time, false, 24);
+      flow(d, extractBathroom, exhaust, p.flow / 240, time, false, 24);
     } else {
       d.rect(126, 226, 18, 14, '#d8e9e7');
       d.rect(490, 143, 18, 15, '#d8e9e7');
@@ -204,6 +215,7 @@ function house(d, scene, time) {
   if (layers.water) {
     d.line(drainHouse, '#6d6c68', 11);
     d.line(drainHouse, '#d8dfe1', 7);
+    breuklijn(d, 559, 317, 8);
     if (drain) d.line(ventHouse, '#87919b', 8);
     const active = time < 4;
     if (!trap && (!drain || active)) {
@@ -291,6 +303,8 @@ function drainDetail(d, { m, p, layers, verberg }, time) {
   d.line([[168, 22], [168, 78]], '#ededeb', 16);
   d.line([[85, 67], [168, 67]], ink, 26);
   d.line([[85, 67], [168, 67]], '#e6e9e8', 21);
+  breuklijn(d, 467 + dPipe / 2 - 2, endY, dPipe / 2);
+  breuklijn(d, 74, 67, 13);
   if (p.vent === 'blocked') d.line([[154, 22], [182, 22]], '#ab442e', 5);
   if (layers.air && active && p.vent !== 'blocked') flow(d, [[168, 14], [168, 113]], gas, p.inflow / 2, time, false, 38);
   if (active && layers.water) {
@@ -304,7 +318,7 @@ function drainDetail(d, { m, p, layers, verberg }, time) {
     }
   }
   d.label('Beluchting', 243, 22, 16); d.label('Lozing', 71, 41, 16);
-  if (!verberg) d.badge(fmt(m.pressure(phase), 0) + ' Pa', 313, 75, gas);
+  if (!verberg) d.badge(fmt(Math.round(m.pressure(phase)) || 0, 0) + ' Pa', 313, 75, gas);
   d.label('Afschot ' + fmt(p.slope) + '%', 337, 108, 17);
   const cx = 543, cy = 98, r = 20 + p.diameter / 11;
   d.circle(cx, cy, r, '#e6e9e8');
@@ -325,6 +339,7 @@ function trapDetail(d, { m, p, layers, verberg }, time) {
   d.line(route, '#4b5964', 42);
   d.line(route, '#e8ecec', 35);
   d.line([[98, 47], [156, 47]], ink, 5);
+  breuklijn(d, 445, 54, 21);
   const left = 169 - m.roomSide * 0.74;
   const right = 169 - m.sewerSide * 0.74;
   if (m.depth && layers.water) {

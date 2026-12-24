@@ -39,8 +39,8 @@ var D = {
 ,
 
   /* alleen te zien als het hart als doorsnede is getekend; ze horen bij geen enkel niveau in de lijsten */
-  'hartklep':      {naam: 'hartkleppen', soort: 'hartonderdeel', niv: '', tekst: 'Tussen elke boezem en kamer zit een hartklep. Trekken de kamers samen, dan gaan de hartkleppen dicht. Het bloed kan dan niet terug naar de boezems.'},
-  'halvemaanklep': {naam: 'halvemaanvormige kleppen', soort: 'hartonderdeel', niv: '', tekst: 'Waar het bloed de kamers uitgaat, zitten de halvemaanvormige kleppen: aan het begin van de longslagader en aan het begin van de aorta. Na het pompen gaan ze dicht. Het bloed kan dan niet terugstromen naar de kamers.'},
+  'hartklep':      {naam: 'hartkleppen', soort: 'hartonderdeel', niv: '', tekst: 'Tussen elke boezem en kamer zit een hartklep. Trekken de kamers samen, dan gaan de hartkleppen dicht. Het bloed kan dan niet terug naar de boezems. In dit schema staan alle kleppen open, zodat je de hele route ziet. In het echt gaan ze om de beurt open en dicht: kijk daarvoor bij Hart.'},
+  'halvemaanklep': {naam: 'halvemaanvormige kleppen', soort: 'hartonderdeel', niv: '', tekst: 'Waar het bloed de kamers uitgaat, zitten de halvemaanvormige kleppen: aan het begin van de longslagader en aan het begin van de aorta. Na het pompen gaan ze dicht. Het bloed kan dan niet terugstromen naar de kamers. In dit schema staan alle kleppen open, zodat je de hele route ziet. In het echt gaan ze om de beurt open en dicht: kijk daarvoor bij Hart.'},
   'tussenschot':   {naam: 'harttussenschot', soort: 'hartonderdeel', niv: '', tekst: 'De gespierde wand tussen de rechterhelft en de linkerhelft van het hart. Zo blijven zuurstofarm bloed (rechts) en zuurstofrijk bloed (links) gescheiden.'},
   'wand':          {naam: 'wand van de linkerkamer', soort: 'hartonderdeel', niv: '', tekst: 'De kamers hebben een dikke, gespierde wand. De wand van de linkerkamer is het dikst: de linkerkamer pompt het bloed door je hele lichaam. De rechterkamer pompt het alleen naar de longen, vlakbij.'}
 };
@@ -114,7 +114,7 @@ function rond(p, r) {
 
 /* de haarvaten in een orgaan: drie dunne vaatjes naast elkaar. spoor (0, 1 of 2) kiest welk vaatje een bloedcel neemt.
    naarRechts: het bloed stroomt van links naar rechts (alleen in de longen). */
-function strengY(r, i) { return r[1] + (r[3] - r[1]) * (0.28 + i * 0.22); }
+function strengY(r, i) { return r[1] + (r[3] - r[1]) * (0.24 + i * 0.26); }
 function haarvat(r, spoor, naarRechts) {
   var y = (r[1] + r[3]) / 2, yy = strengY(r, (spoor || 0) % 3), xa = r[0] + 10, xb = r[2] - 10, m = (r[0] + r[2]) / 2;
   var p = [[r[2], y], [xb, y], [xb - 30, yy], [m, yy], [xa + 30, yy], [xa, y], [r[0], y]];
@@ -189,7 +189,7 @@ function orgaan(id, r, rechtsLinks) {
   net += '<path class="pl-net stam' + dik + '" stroke="var(--rijk)" d="M' + xb + ' ' + y + ' H' + x2 + '"/>';
   for (var i = 0; i < 3; i++) {
     var yy = strengY(r, i);
-    net += '<path class="pl-net" stroke="url(#' + k + ')" d="M' + xa + ' ' + y + ' Q' + (xa + 12) + ' ' + yy + ' ' + (xa + 30) + ' ' + yy + ' H' + (xb - 30) + ' Q' + (xb - 12) + ' ' + yy + ' ' + xb + ' ' + y + '"/>';
+    net += '<path class="pl-net" stroke="url(#' + k + ')" d="M' + xa + ' ' + y + ' Q' + (xa + 12) + ' ' + yy + ' ' + (xa + 30) + ' ' + yy + ' H' + (xb - 30) + (i === 1 ? ' v1 v-1' : '') + ' Q' + (xb - 12) + ' ' + yy + ' ' + xb + ' ' + y + '"/>';
   }
   for (var j = 1; j < 6; j++) {
     var t = j / 6, xx = xa + 30 + t * (xb - xa - 60), boven = j % 2;
@@ -238,14 +238,18 @@ function hartEcht() {
 /* de kleppen komen na de bloedvaten, zodat je ze ook in de longslagader en de aorta ziet */
 function kleppenEcht() {
   function L(p, q) { return 'M' + p.join(' ') + ' L' + q.join(' '); }
-  // hartkleppen: twee slippen per klep, half open
+  // hartkleppen: twee slippen per klep, open: de bloedcellen lopen er steeds tussendoor
   var hk = L(hp(108, 264), hp(143, 292)) + ' ' + L(hp(198, 264), hp(163, 292)) + ' ' + L(hp(364, 264), hp(394, 290)) + ' ' + L(hp(443, 264), hp(413, 290));
   var hkHit = L(hp(108, 272), hp(198, 272)) + ' ' + L(hp(364, 272), hp(443, 272));
-  // halvemaanvormige kleppen: twee boogjes aan het begin van de longslagader en van de aorta, dicht
-  function maan(x) { var a = hp(x - 11, 244), m = hp(x, 244), b = hp(x + 11, 244), h = 12 * HK; return 'M' + a.join(' ') + ' Q' + (a[0] + h / 2) + ' ' + (a[1] - h) + ' ' + m.join(' ') + ' Q' + (b[0] - h / 2) + ' ' + (b[1] - h) + ' ' + b.join(' '); }
+  // halvemaanvormige kleppen: open, dus elk vliesje ligt langs de wand van de slagader en het midden is vrij
+  function maan(x) {
+    return [-1, 1].map(function (z) { var a = hp(x + z * 17, 252), b = hp(x + z * 13, 214), c = hp(x + z * 7, 236); return 'M' + a.join(' ') + ' Q' + c.join(' ') + ' ' + b.join(' '); }).join(' ');
+  }
   var hm = maan(232) + ' ' + maan(322);
   var hmHit = L(hp(214, 244), hp(250, 244)) + ' ' + L(hp(304, 244), hp(340, 244));
-  return '<g class="pl-kleppen">' + onderdeel('hartklep', hkHit, hk) + onderdeel('halvemaanklep', hmHit, hm, 'licht') + '</g>';
+  // de rand van de holtes loopt niet door in de opening tussen boezem en kamer
+  function open(x1, x2, id) { return '<path class="pl-opening" data-o2="' + D[id].o2 + '" d="' + L(hp(x1, 264), hp(x2, 264)) + '"/>'; }
+  return '<g class="pl-kleppen">' + open(113, 193, 'rechterboezem') + open(369, 438, 'linkerboezem') + onderdeel('hartklep', hkHit, hk) + onderdeel('halvemaanklep', hmHit, hm, 'licht') + '</g>';
 }
 function label(x, y, s, anker, draai) {
   return '<text class="pl-lbl pl-vnaam" x="' + x + '" y="' + y + '" text-anchor="' + (anker || 'middle') + '"' + (draai ? ' transform="rotate(' + draai + ' ' + x + ' ' + y + ')"' : '') + '>' + s + '</text>';

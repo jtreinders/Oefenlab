@@ -22,8 +22,9 @@ const verbind=(...stukken)=>stukken.reduce((res,stuk)=>{
   if(laatste&&(laatste[0]!==eerste[0]||laatste[1]!==eerste[1]))throw new Error('Losse leidingverbinding');
   return res.concat(laatste?stuk.slice(1):stuk);
 },[]);
-export function stroomroutes(stand,overdruk=false){
-  const l=LEIDINGEN;
+/** binnen: eigen kanalen (zelfde begin- en eindpunt) als de onderdelen als doorsnede getekend zijn. */
+export function stroomroutes(stand,overdruk=false,binnen=null){
+  const l=binnen?{...LEIDINGEN,...binnen}:LEIDINGEN;
   const zuig={id:'zuig',punten:l.zuig,kleur:'olie'};
   if(stand==='midden')return [zuig,{id:'midden',punten:verbind(l.P,l.midden,l.T),kleur:'retour'}];
   if(overdruk)return [zuig,{id:'overdruk',punten:verbind(l.P.slice(0,4),l.overdrukIn,l.overdrukDoor),kleur:'druk'},{id:'overdrukretour',punten:l.overdrukUit,kleur:'retour'}];

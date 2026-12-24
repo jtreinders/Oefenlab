@@ -66,8 +66,10 @@ function electricTrain(d,p,s,outside){
     if(a.electrical<0)d.arrow(290,103,238,103,electric);
     else d.arrow(238,103,290,103,electric);
   }
-  if(p.command<0&&a.heat>0)d.arrow(479,220,449,244,gold);
-  d.arrow(350,322,350+clamp(a.force/2000,-104,104),322,force);
+  if(p.command<0&&a.heat>0){
+    d.box(434,129,62,15,'#f0c98d',gold);d.arrow(465,128,465,108,gold);d.text(504,134,'Warmte in remweerstand',gold,14);
+  }
+  d.krachten([a.force/1000],104,'kN')(350,322,a.force/1000,0);
 }
 function engine(d,x,y,angle){
   d.box(x,y,175,84,metal);
@@ -100,7 +102,7 @@ function dieselTrain(d,p,s,outside){
   d.part(2,()=>{d.stroke([[522,269],[556,281]],motion,5);d.motor(522,269,13,s.wheel*2);
     d.label(522,257,494,109,'Tractiemotor');});
   if(a.generator>0)d.flow([[412,211],[459,211],[459,236],[522,236],[522,256]],s.flow,electric);
-  d.arrow(386,323,386+clamp(a.force/3500,0,85),323,force);
+  d.krachten([a.force/1000],85,'kN')(386,323,a.force/1000,0);
 }
 
 function power(d,p,s,outside){
@@ -108,9 +110,15 @@ function power(d,p,s,outside){
   d.part(0,()=>{
     d.stroke([[85,263],[85,202],[115,176],[167,176],[190,204],[190,263]],ink,3,true,metal);
     if(!outside){
-      for(const cx of [112,152])for(let i=0;i<5;i++)d.disk(cx,206+i*8,9,null,electric,2);
-      d.stroke([[109,211],[109,162],[187,162],[187,113]],electric,3);
-      d.stroke([[152,241],[152,281]],dark,3);
+      // Hoogspanningsnet links, daarna de transformator met twee gescheiden spoelen; bij 1,5 kV volgt een gelijkrichter.
+      for(const cx of [108,128])for(let i=0;i<5;i++)d.disk(cx,206+i*8,8,null,electric,2);
+      d.stroke([[118,197],[118,247]],dark,3);
+      d.stroke([[38,202],[108,198]],electric,2.4);d.stroke([[38,242],[108,246]],electric,2.4);
+      if(!p.system){
+        d.box(146,204,34,36,paper,electric);
+        d.stroke([[154,214],[154,230],[168,222]],electric,2,true,'#dec5ee');d.stroke([[169,213],[169,231]],electric,2.4);
+      }
+      if(a.current>1)d.flow([[38,202],[108,198]],s.flow,electric,2.4);
     }
     d.label(109,186,32,144,'Onderstation');
   });
@@ -131,7 +139,21 @@ function power(d,p,s,outside){
       d.box(tx+41,188,23,20,'#dfedf5');
       pantograph(d,tx+35,155);
       d.wheel(tx+20,268,12,0,true);d.wheel(tx+56,268,12,0,true);
-      if(a.current>1&&!outside)d.flow([[187,y],[tx+38,y],[tx+38,239],[tx+38,281],[151,281],[151,245]],s.flow,electric,2.4);
+      if(a.current>1&&!outside)d.flow([[187,y],[tx+38,y],[tx+38,239],[tx+38,281],[163,281]],s.flow,electric,2.4);
+    }
+    if(!outside){
+      // Beide uitgangen horen bij dezelfde kant van de transformator: via bovenleiding, trein en rail is de kring gesloten.
+      const uit=p.system?[[163,281],[163,246],[128,246],[128,198],[163,198],[163,162],[187,162],[187,y]]
+        :[[163,281],[163,240]];
+      d.stroke(uit,electric,2.4);
+      if(!p.system){
+        d.stroke([[128,198],[138,198],[138,212],[146,212]],electric,2);d.stroke([[128,246],[138,246],[138,232],[146,232]],electric,2);
+        d.stroke([[163,204],[163,162],[187,162],[187,y]],electric,2.4);
+        if(a.current>1)d.flow([[163,204],[163,162],[187,162],[187,y]],s.flow,electric,2.4);
+      }
+      if(a.current>1)d.flow(uit,s.flow,electric,2.4);
+      d.text(168,196,p.system?'':'+',electric,14);d.text(168,256,p.system?'':'−',electric,14);
+      d.text(14,192,'Net',dark,13);
     }
   });
   d.text(208,334,p.system?'25 kV wisselspanning':'1,5 kV gelijkspanning',ink,15);
@@ -253,7 +275,8 @@ function wheelRail(d,p,s,outside){
   d.part(1,()=>{
     d.stroke([[x1-55,109],[x1+21,109],[x1+35,139],[x1+37,243],[x1+25,251],[x1+17,221],[x1-52,213]],ink,3,true,metal);
     d.stroke([[x2+55,109],[x2-21,109],[x2-35,139],[x2-37,243],[x2-25,251],[x2-17,221],[x2+52,213]],ink,3,true,metal);
-    [x1-18,x2+18].forEach((x,i)=>d.at(x,168,s.angle+i*Math.PI,()=>{d.disk(0,0,26,null,dark,2);d.stroke([[-18,0],[18,0]],dark,4);}));
+    // De as ligt dwars: je ziet het wiel van opzij niet draaien, maar de merktekens op het loopvlak schuiven langs. Beide wielen draaien even snel.
+    for(const [xa,xb] of [[x1-50,x1+16],[x2-16,x2+50]])for(let i=0;i<14;i++){const h=i*Math.PI/7+s.angle*.35,z=Math.sin(h);if(z<.05)continue;const y=165-50*Math.cos(h);d.stroke([[xa,y],[xb,y]],i%7?'#8fa3b2':force,i%7?1.5:4);}
     d.label(x1-32,116,75,88,'Wielprofiel');
   });
   d.part(0,()=>{
@@ -265,14 +288,27 @@ function wheelRail(d,p,s,outside){
     const dy=a.diff*1600;
     d.disk(194,220-dy,6,force);d.disk(530,220+dy,6,force);
     d.arrow(337,140,337+shift*2,140,motion);
-    d.arrow(340,250,340+clamp((a.limit-p.force*1000)/1000,-75,75),250,force);
-    d.text(298,278,a.slip>0?'Vraag boven grip':'Vraag binnen grip',force,14);
+    d.text(286,250,a.slip>0?'Wielen slippen':'Genoeg grip',force,14);
+    d.text(250,268,`gevraagd ${p.force} kN · grens ${Math.round(a.limit/1000)} kN`,ink,12);
   });
   d.part(3,()=>{
     d.stroke([[609,156],[609,192],[558,222]],gold,4);
     if(p.sand)for(let i=0;i<8;i++){const f=(i+s.angle)%8/8;d.disk(581-26*f,208+20*f,2,gold,gold,1);}
     d.label(606,191,595,141,'Zand');
   });
+  // Bovenaanzicht: een vrij rollend wielstel op recht spoor. Het wiel op de grootste rolstraal legt meer weg af, dus de as draait terug naar het midden.
+  const wissel=2*Math.PI*Math.sqrt(0.46*1.5/(2*p.conicity/100))*13, k=2*Math.PI/wissel, uitwijk=p.offset*1.7;
+  const weg=(s.angle*7)%560, y=q=>358+uitwijk*Math.cos(k*q), scheef=q=>-uitwijk*k*Math.sin(k*q)*1.6;
+  d.box(60,316,600,80,'#f7fafc','#b5c6d3',1);
+  for(let x=70;x<655;x+=22)d.stroke([[x,326],[x,390]],'#c9b79c',5);
+  for(const yr of [334,382])d.stroke([[60,yr],[660,yr]],'#6f8494',4);
+  const spoor=[];for(let q=0;q<=weg;q+=6)spoor.push([80+q,y(q)]);
+  if(spoor.length>1)d.stroke(spoor,force,2);
+  d.at(80+weg,y(weg),scheef(weg),()=>{d.stroke([[0,-31],[0,31]],dark,5);d.box(-13,-31,26,8,metal,ink,1.5);d.box(-13,23,26,8,metal,ink,1.5);});
+  const gebruikt=Math.min(p.force,a.limit/1000);
+  if(gebruikt>0&&weg<470)d.arrow(100+weg,y(weg),100+weg+gebruikt*.8,y(weg),motion);
+  d.text(64,309,p.offset?'Van boven: het wielstel stuurt zichzelf terug':'Van boven: het wielstel loopt recht door het midden',ink,13);
+  d.text(400,309,'Pijl: gripkracht',motion,13);
 }
 
 function suspension(d,p,s,outside){
@@ -314,12 +350,17 @@ function turnout(d,p,s,outside){
     d.stroke([[x,159],[x,193]],'#a89483',7);
     if(x>296)d.stroke([[x,turnY(x)-17],[x,turnY(x)+17]],'#a89483',7);
   }
-  for(const off of [-10,10]){
-    d.stroke([[44,y+off],[684,y+off]],dark,4);
-    d.stroke(routes.map(([x,y])=>[x,y+off]),dark,4);
-  }
+  // De twee buitenste spoorstaven lopen door. De binnenste twee beginnen pas waar de tongen scharnieren.
+  const hiel=280, tak=(off,van)=>[...(van>170?[[van,turnY(van)+off]]:[]),...routes.filter(([x])=>x>van).map(([x,y])=>[x,y+off])];
+  d.stroke([[44,y-10],[684,y-10]],dark,4);
+  d.stroke([[44,y+10],[170,y+10],...tak(10,170)],dark,4);
+  d.stroke([[hiel,y+10],[684,y+10]],dark,4);
+  d.stroke(tak(-10,hiel),dark,4);
+  // Beide tongen zitten aan één stang. Rechtdoor ligt de onderste aan, afbuigend de bovenste.
+  const tong=8*(1-s.blade);
   d.part(0,()=>{
-    for(const off of [-8,8])d.stroke([[173,175+off+(s.blade-0.5)*15],[225,175+off],[280,175+off+(off>0?s.blade*8:0)]],motion,4);
+    d.stroke([[173,y-6+tong],[hiel,turnY(hiel)-10]],motion,4);
+    d.stroke([[173,y-2+tong],[hiel,y+10]],motion,4);
     d.label(225,183,100,121,'Wisseltongen',motion);
   });
   d.part(1,()=>{
@@ -331,7 +372,7 @@ function turnout(d,p,s,outside){
   if(!outside){
     d.part(2,()=>{
       d.box(182,204,62,31,metal);
-      d.stroke([[210,206],[210,190+(s.blade-0.5)*13]],gold,4);
+      d.stroke([[190,206],[190,y-6+tong]],gold,3);
       d.text(147,260,'Wisselaandrijving',gold,14);
     });
     d.part(3,()=>{
@@ -371,7 +412,8 @@ function blocks(d,p,s,outside){
       d.stroke(Array.from({length:20},(_,j)=>pos(block+j/19)),'#bc6246',7);
     }
   });
-  d.part(1,()=>{
+  // Bij ERTMS staan er geen seinen langs het spoor: de machinist krijgt de rijtoestemming in de cabine.
+  if(p.system!==2)d.part(1,()=>{
     for(let i=0;i<6;i++){
       const [x,y]=pos(i);
       d.box(x-6,y-9,12,18,ink);
@@ -388,6 +430,7 @@ function blocks(d,p,s,outside){
   d.text(246,203,'Remweg: '+Math.round(headway(p).distance)+' m',force,14);
   d.text(246,227,'Oranje spoor = bezet',dark,14);
   if(p.system===2){
+    d.text(246,250,'Paarse lijn = rijtoestemming',electric,14);
     const first=s.trains[0];
     const end=first.x+Math.min(1.7,(first.v*first.v/(2*p.decel))/p.block);
     d.stroke(Array.from({length:18},(_,i)=>{

@@ -486,8 +486,8 @@ function renderVrij(){
     $('#daan').onclick=()=>{ if(!DH.gas) return toon('<b>Er gebeurt niets.</b> Er stroomt geen gas: er is geen brandstof.'); if(DH.stolp) return toon('<b>Je kunt er niet bij.</b> Haal eerst de stolp weg.'); DH.aan=true; toon('<b>De brander brandt.</b> De vlam van de aansteker maakt het gas heet genoeg: de ontbrandingstemperatuur.'); };
     const brandt0=DH.aan&&DH.gas&&!DH.stolp; if(DH.stolp&&DH.aan){BR.zet({gas:1});$('#dsvg').innerHTML=driehoekFiguur('');$('#vfb').textContent='De stolp sluit de lucht af. De vlam verbruikt de zuurstof…';}
     else toon(brandt0?'<b>De brander brandt.</b>':!DH.gas?'Draai de gaskraan open en steek de brander aan.':DH.stolp?'Haal de stolp weg en steek de brander aan.':'Steek de brander aan.'); }
-  if(o==='caravan'){ toonCaravan(); caption('In de caravan','Ramen dicht: de zuurstof raakt langzaam op.');
-    $('#cr').onclick=()=>{CV.ramen=CV.ramen==='dicht'?'open':'dicht';$('#cr').textContent=CV.ramen==='dicht'?'Ramen openzetten':'Ramen dichtdoen';$('#cr').setAttribute('aria-pressed',String(CV.ramen==='dicht'));};
+  if(o==='caravan'){ toonCaravan(); const cvCap=()=>caption('In de caravan',CV.ramen==='dicht'?'Ramen dicht: de zuurstof raakt langzaam op.':'Ramen open: er komt steeds verse lucht met zuurstof binnen.');cvCap();
+    $('#cr').onclick=()=>{CV.ramen=CV.ramen==='dicht'?'open':'dicht';$('#cr').textContent=CV.ramen==='dicht'?'Ramen openzetten':'Ramen dichtdoen';$('#cr').setAttribute('aria-pressed',String(CV.ramen==='dicht'));cvCap();};
     $('#cre').onclick=()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'open'});renderVrij();}; }
   if(o==='blussen'){ toonTabel(); caption('Blusmiddelen','Elke brandklasse vraagt om een ander blusmiddel.');
     $('#left').querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{toonTabel(b.dataset.kl);caption('Brandklasse '+b.dataset.kl,KLASSEN.find(k=>k[0]===b.dataset.kl)[1]+': ✓ = geschikt.');}); }

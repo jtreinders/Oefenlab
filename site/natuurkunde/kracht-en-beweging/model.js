@@ -9,8 +9,9 @@ export function ritKrachten(v, p) {
   const g = p.g ?? G_AARDE, rijdt = v > 1e-6;
   const Fl = p.k * v * v;
   const Fr = rijdt || p.Fa > p.crol * p.m * g ? p.crol * p.m * g : Math.min(p.Fa, p.crol * p.m * g);
-  const Frem = rijdt ? (p.Frem || 0) : 0;
   const Fa = p.Fa;
+  // Bij stilstand houdt de rem precies tegen wat er na de rolwrijving overblijft.
+  const Frem = rijdt ? (p.Frem || 0) : Math.min(p.Frem || 0, Math.max(0, Fa - Fr));
   let Fnet = Fa - Fl - Fr - Frem;
   if (!rijdt && Fnet < 0) Fnet = 0; // stilstaand voertuig gaat niet achteruit
   return {Fa, Fl, Fr, Frem, Fnet};

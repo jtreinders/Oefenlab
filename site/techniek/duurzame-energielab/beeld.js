@@ -1,16 +1,16 @@
-import { STORE, storage, wind } from './model.js';
+import { H2_LHV, STORE, storage, wind } from './model.js';
 import { fmt } from './lessen.js';
 import { PEM } from '../../scheikunde/elektrochemielab/energiebronnen.js';
 
 const C = { ink: '#18334e', sun: '#a66300', dc: '#005a9e', water: '#00788a', hot: '#ad4825',
-  hydrogen: '#6844a1', gray: '#66778a', green: '#277344', loss: '#a1344b' };
+  hydrogen: '#6844a1', gray: '#66778a', green: '#277344', proton: '#b3266b', loss: '#a1344b' };
 
 const defs = `<defs>
   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#e0eef4"/></linearGradient>
   <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#f2f7fa"/><stop offset=".37" stop-color="#a8bdcd"/><stop offset=".54" stop-color="#ebf2f7"/><stop offset="1" stop-color="#839daf"/></linearGradient>
   <linearGradient id="cell" x2="1" y2="1"><stop stop-color="#3484c0"/><stop offset=".55" stop-color="#124771"/><stop offset="1" stop-color="#112643"/></linearGradient>
   <linearGradient id="liquid" x2="0" y2="1"><stop stop-color="#8bdded"/><stop offset="1" stop-color="#4f9dbe"/></linearGradient>
-  <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#df7140"/><stop offset=".55" stop-color="#ffd698"/><stop offset="1" stop-color="#76b7d5"/></linearGradient>
+  <linearGradient id="heat-warm" x2="0" y2="1"><stop stop-color="#df7140"/><stop offset="1" stop-color="#f3b27a"/></linearGradient>
   <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#cfdee8" stroke-opacity=".6"/></pattern>
   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#517492" stroke-width="2" opacity=".5"/></pattern>
 </defs>`;
@@ -119,28 +119,40 @@ function windImage(p, r) {
   const blade = '<path d="M205 145 L203 44 Q209 34 215 44 L215 145Z" fill="url(#metal)" stroke="#18334e" stroke-width="2"/>';
   const turn = r.rpm ? Math.max(1.6, 90 / r.rpm) : 0;
   const side = (phase, still) => `<g class="${turn ? 'rotor-zij' : ''}" style="transform-origin:210px 145px;transform:scaleY(${still});${turn ? `animation-duration:${turn}s;animation-delay:${-phase * turn}s` : ''}">${blade}</g>`;
+  // Tandwiel van opzij: de tanden schuiven langs. Beide wielen hebben aan de rand dezelfde snelheid, dus het kleine draait vaker rond.
+  const tandwiel = (x, y, straal, breed, terug) => `<rect x="${x - breed / 2}" y="${y - straal}" width="${breed}" height="${2 * straal}" rx="2" fill="#dce7ee" stroke="${C.ink}" stroke-width="2"/>
+    <path class="${turn ? 'stream' : ''}" d="M${x} ${y - straal + 1}V${y + straal - 1}" stroke="#4f6a80" stroke-width="${breed - 3}" stroke-dasharray="2.5 3.5" fill="none" style="animation-duration:${turn / 3}s;animation-direction:${terug ? 'reverse' : 'normal'}"/>`;
+  const polen = `<rect x="450" y="152" width="80" height="34" fill="#c23b33"/><path class="${turn ? 'stream' : ''}" d="M490 152V186" stroke="#2e7d4f" stroke-width="80" stroke-dasharray="9 9" fill="none" style="animation-duration:${turn / 3}s"/><rect x="450" y="152" width="80" height="34" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
   return svg('Zijaanzicht in doorsnede van windrotor, gondel, tandwielkast, generator en verstelbare bladhoek', `
     <path d="M477 170h33l18 140h-68z" fill="url(#metal)" stroke="${C.ink}" stroke-width="2"/>
     <ellipse cx="210" cy="145" rx="9" ry="109" fill="#c5e4f2" fill-opacity=".4" stroke="#7397af" stroke-width="2" stroke-dasharray="6 6"/>
     ${[89, 140, 191].map(y => flow(`M32 ${y}h62`, C.water, p.speed / 30)).join('')}
     ${label(30, 55, 'Wind')}
-    ${rect(310, 97, 275, 97, 'url(#metal)', 24)}
-    ${rect(322, 108, 252, 72, '#eff7fa', 15)}
-    ${line('M208 145H484', C.ink, 13)}
-    ${flow('M218 145H464', C.sun, r.shaft / r.rated)}
+    ${rect(310, 92, 275, 118, 'url(#metal)', 24)}
+    ${rect(320, 102, 255, 98, '#eff7fa', 15)}
+    ${line('M208 145H398', C.ink, 15)}${line('M208 145H398', '#b9c9d6', 9)}
+    ${flow('M218 145H360', C.sun, r.shaft / r.rated)}
+    ${line('M370 169H548', C.ink, 7)}${line('M370 169H548', '#dbe6ee', 3)}
     ${side(0, 1)}${side(1 / 3, -0.5)}${side(2 / 3, -0.5)}
     <path d="M214 128 Q184 132 182 145 Q184 158 214 162Z" fill="url(#metal)" stroke="${C.ink}" stroke-width="2"/>
-    ${[369, 400].map((x, i) => `<circle cx="${x}" cy="${i ? 150 : 135}" r="${i ? 13 : 20}" fill="url(#hatch)" stroke="${C.ink}" stroke-width="3"/>`).join('')}
-    ${rect(447, 122, 91, 47, '#c6d9e3')}
-    ${[465, 477, 489, 501, 513].map(x => line(`M${x} 126v39`, C.hot, 3)).join('')}
-    ${flow('M538 145h16v62h-60v101', C.dc, r.power / r.rated)}
-    ${line('M380 109V74M488 121V74', C.ink, 1.5)}
-    ${label(381, 63, 'Tandwielen', 'middle')}${label(506, 63, 'Generator', 'middle')}
+    ${tandwiel(384, 145, 19, 16)}${tandwiel(384, 169, 5, 16, true)}
+    ${rect(444, 136, 92, 13, '#e6b48c', 3)}${rect(444, 189, 92, 9, '#e6b48c', 3)}
+    ${[452, 465, 478, 491, 504, 517, 529].map(x => line(`M${x} 138v9M${x} 191v5`, C.hot, 3)).join('')}
+    ${polen}
+    <circle cx="590" cy="266" r="38" fill="#e8eff4" stroke="${C.ink}" stroke-width="2"/>
+    ${[0, 120, 240].map(h => `<rect x="582" y="230" width="16" height="13" rx="3" fill="#e6b48c" stroke="${C.hot}" stroke-width="2" transform="rotate(${h} 590 266)"/>`).join('')}
+    <g class="${turn ? 'rotor' : ''}" style="transform-origin:590px 266px;animation-duration:${turn / 2}s"><path d="M584 266V247h12v19z" fill="#c23b33"/><path d="M584 266v19h12V266z" fill="#2e7d4f"/>
+      <text x="590" y="261" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">N</text><text x="590" y="280" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">Z</text></g>
+    ${note(630, 224, 'Van voren', 'end')}
+    ${flow('M538 142h22v63h-66v103', C.dc, r.power / r.rated)}
+    ${line('M384 125V74M490 136V74', C.ink, 1.5)}
+    ${label(372, 63, 'Tandwielkast', 'middle')}${label(506, 63, 'Generator', 'middle')}
     <circle cx="122" cy="284" r="34" fill="white" stroke="${C.ink}" stroke-width="2"/>
     ${line('M92 284h60', '#7691a0', 1.5)}
     <ellipse cx="122" cy="284" rx="28" ry="6" transform="rotate(${-r.bladeAngle} 122 284)" fill="#b9dbe8" stroke="${C.ink}" stroke-width="2"/>
     ${label(170, 286, p._verberg ? 'Bladhoek' : `Bladhoek ${fmt(r.bladeAngle, 1)}°`)}
-    ${label(472, 326, r.state, 'middle')}
+    ${note(330, 124, 'traag')}${note(404, 162, 'snel')}
+    ${label(472, 330, r.state, 'middle')}
   `);
 }
 function electroImage(p, r) {
@@ -158,12 +170,12 @@ function electroImage(p, r) {
     ${flow('M56 232H218V173', C.water, speed, false, 8)}
     ${flow('M218 175V144H94', C.green, speed * p.faradaic / 100, false, 7)}
     ${flow('M386 195H422V144H555', C.hydrogen, speed * p.faradaic / 100, false, 8)}
-    ${[156, 188, 220].map(y => flow(`M273 ${y}h94`, C.hydrogen, speed, false, 4)).join('')}
+    ${[156, 188, 220].map(y => flow(`M273 ${y}h94`, C.proton, speed, false, 4)).join('')}
     ${flow('M253 126V54H387V126', C.dc, speed)}
     ${machine(258, 24, 124, 56, 'Voeding')}
     ${label(55, 258, 'Water')}${label(53, 134, 'O₂', 'start', C.green)}${label(552, 134, 'H₂', 'start', C.hydrogen)}
     ${label(238, 99, '+')}${label(398, 99, '−')}
-    ${label(320, 182, 'H⁺', 'middle', C.hydrogen)}${note(437, 57, 'e⁻ buitenom')}
+    ${label(320, 182, 'H⁺', 'middle', C.proton)}${note(437, 57, 'e⁻ buitenom')}
     ${[253, 320, 387].map(x => line(`M${x} 251v40`, C.ink, 1.5)).join('')}
     ${note(233, 313, 'Anode (+)', 'end')}${note(320, 313, 'PEM', 'middle')}${note(406, 313, 'Kathode (−)')}
   `);
@@ -177,27 +189,40 @@ function storageImage(p, r) {
   const phaseLabel = charging ? 'Laden' : releasing ? 'Ontladen' : 'Bewaren';
   const common = `${ribbon(28, 27, 204, r.spec.label)}${note(614, 50, phaseLabel, 'end')}`;
   if (p.technology === 'pomp') {
+    // Laden: pompen, bovenbekken stijgt en onderbekken daalt. Ontladen: andersom. Bewaren: de waaier staat stil.
+    const boven = charging ? 'peil-op' : releasing ? 'peil-neer' : '', onder = charging ? 'peil-neer' : releasing ? 'peil-op' : '';
+    const kracht = charging ? duringCharge : duringRelease;
     return svg('Hoogteprofiel met bovenbekken, persleiding, omkeerbare machine en onderbekken', `${common}
       <path d="M27 169h50l37-59h210l26 42 46 99h216v59H27z" fill="#c9dbcd" stroke="${C.ink}" stroke-width="2"/>
-      <path d="M118 131h194l-16 34H136zM424 256h166l-12 40H434z" fill="url(#liquid)" stroke="${C.ink}" stroke-width="2"/>
-      ${flow('M443 279H355L270 152H179', C.water, charging ? duringCharge : duringRelease, releasing, 10)}
-      ${machine(300, 203, 121, 61, 'Pomp /', 'turbine')}
+      <clipPath id="boven"><path d="M118 122h194l-16 43H136z"/></clipPath><clipPath id="onder"><path d="M424 246h166l-12 50H434z"/></clipPath>
+      <path d="M118 122h194l-16 43H136zM424 246h166l-12 50H434z" fill="#f4f8fa"/>
+      <g clip-path="url(#boven)"><rect class="${boven}" x="110" y="129" width="210" height="60" fill="url(#liquid)" stroke="${C.water}" stroke-width="2"/></g>
+      <g clip-path="url(#onder)"><rect class="${onder}" x="414" y="254" width="186" height="70" fill="url(#liquid)" stroke="${C.water}" stroke-width="2"/></g>
+      <path d="M118 122l18 43h160l16 -43M424 246l10 50h144l12 -50" fill="none" stroke="${C.ink}" stroke-width="2.5"/>
+      ${flow('M443 284H366L270 156H179', C.water, charging ? duringCharge : duringRelease, releasing, 10)}
+      <circle cx="336" cy="244" r="34" fill="url(#metal)" stroke="${C.ink}" stroke-width="2.5"/><circle cx="336" cy="244" r="27" fill="#d9eef5" stroke="${C.ink}" stroke-width="1.5"/>
+      <g class="${kracht ? 'rotor' : ''}" style="transform-origin:336px 244px;animation-duration:2.4s;animation-direction:${releasing ? 'reverse' : 'normal'}">${[0, 60, 120, 180, 240, 300].map(h => `<path d="M336 236q12 -4 10 -17" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" transform="rotate(${h} 336 244)"/>`).join('')}<circle cx="336" cy="244" r="8" fill="${C.ink}"/></g>
+      ${label(292, 222, charging ? 'Pomp' : releasing ? 'Turbine' : 'Pomp / turbine', 'end')}${note(292, 242, charging ? 'gebruikt stroom' : releasing ? 'levert stroom' : 'staat stil', 'end')}
       ${line('M534 127v111M525 127h18M525 238h18', C.ink, 2)}
       ${label(545, 190, `${fmt(p.head)} m`)}
-      ${note(178, 101, 'Bovenbekken')}${note(479, 315, 'Onderbekken')}
+      ${note(178, 101, 'Bovenbekken')}${note(479, 328, 'Onderbekken')}
     `);
   }
   if (p.technology === 'warmte') {
     return svg('Geïsoleerd warmtevat met temperatuurzones, elektrische verwarmingsspiraal en warmwaterleiding', `${common}
-      ${rect(234, 84, 184, 203, 'url(#hatch)', 32)}${rect(248, 96, 156, 179, 'url(#heat)', 23)}
-      ${[140, 183, 226].map(y => line(`M254 ${y}h144`, '#f8fafc', 1.5)).join('')}
+      ${rect(234, 84, 184, 203, 'url(#hatch)', 32)}${rect(248, 96, 156, 179, '#8cc3dd', 23)}
+      <clipPath id="vat"><rect x="249" y="97" width="154" height="177" rx="22"/></clipPath>
+      <g clip-path="url(#vat)"><rect class="${charging && duringCharge ? 'laag-op' : releasing && duringRelease ? 'laag-weg' : ''}" x="248" y="96" width="156" height="146" fill="url(#heat-warm)"/></g>
+      ${charging && duringCharge ? [276, 326, 376].map((x, i) => flow(`M${x} 214V${128 + i % 2 * 12}`, C.hot, .3, false, 3)).join('') : ''}
+      ${flow('M583 262H372', C.dc, duringRelease, false, 8)}
+      ${label(582, 292, 'Koud water in', 'end', C.dc)}
       ${flow('M49 228H265q13 -24 27 0t27 0t27 0t27 0', C.dc, duringCharge, false, 6)}
       ${flow('M326 122V78H517V132H583', C.hot, duringRelease, false, 8)}
-      ${line('M406 234h68l18 20', C.ink, 1.5)}
-      ${label(500, 262, 'Isolatie')}${label(55, 212, 'Stroom in')}
-      ${label(582, 113, 'Warmte uit', 'end', C.hot)}
+      ${line('M410 196h64', C.ink, 1.5)}
+      ${label(480, 202, 'Isolatie')}${label(55, 212, 'Stroom in')}
+      ${label(582, 158, 'Warmte uit', 'end', C.hot)}
       ${label(324, 196, `ΔT ${fmt(p.temperatureLift)} °C`, 'middle')}
-      ${p.phase === 'bewaren' && r.idleLoss > 0 ? flow('M415 171q12 -10 24 0t24 0t24 0', C.hot, Math.min(1, r.idleLoss / 70)) : ''}
+      ${p.phase === 'bewaren' && r.idleLoss > 0 ? flow('M415 150q12 -10 24 0t24 0t24 0', C.hot, Math.min(1, r.idleLoss / 70)) : ''}
     `);
   }
   if (p.technology === 'waterstof') {
@@ -209,14 +234,22 @@ function storageImage(p, r) {
       ${machine(49, 132, 130, 77, 'Elektrolyser', 'Stroom → H₂')}
       ${machine(193, 139, 120, 63, 'Compressor')}
       ${rect(350, 103, 91, 154, 'url(#metal)', 42)}
-      ${rect(360, 113, 71, 134, '#e5d7fa', 33)}
-      ${label(395, 186, 'H₂', 'middle', C.hydrogen)}
+      ${rect(360, 113, 71, 134, '#f8f5fd', 33)}
+      ${Array.from({ length: Math.round(Math.min(1, (charging ? r.charged : r.stored) / 313) * 34) }, (_, i) => { const x = 372 + (i * 0.618034 % 1) * 47, y = 126 + (i * 0.754878 % 1) * 108; return `<g fill="#b79be3" stroke="${C.hydrogen}"><circle cx="${x - 3.4}" cy="${y}" r="3.8"/><circle cx="${x + 3.4}" cy="${y}" r="3.8"/></g>`; }).join('')}
+      ${label(395, 98, 'H₂', 'middle', C.hydrogen)}${p._verberg ? '' : note(395, 276, `${fmt(charging ? r.charged / H2_LHV : r.stored / H2_LHV, 1)} kg`, 'middle')}
       ${machine(461, 132, 130, 77, 'Brandstofcel', 'H₂ → stroom')}
       ${note(33, 241, 'Elektriciteit in')}${note(610, 241, 'Elektriciteit uit', 'end')}
       ${flow('M253 202v76', C.hot, duringCharge)}${flow('M525 210v68', C.hot, duringRelease)}
       ${label(323, 302, 'Omzettingsverliezen', 'middle', C.hot)}
     `);
   }
+  // Positieve ionen gaan bij laden van + naar −, bij ontladen terug. De platen staan om en om, dus de richting wisselt per spleet.
+  const kracht = charging || releasing ? active : 0;
+  const ionen = [[299, 274, 160], [316, 342, 182], [385, 360, 204]].map(([plus, min, y]) => {
+    const [van, naar] = releasing ? [min, plus] : [plus, min], s = Math.sign(naar - van);
+    return flow(`M${van} ${y}H${naar - s * 5}`, C.water, kracht, false, 4) +
+      (kracht ? `<path d="M${naar} ${y}l${-9 * s} -6v12z" fill="${C.water}"/>` : '');
+  });
   return svg('Accudoorsnede met plaatpakketten, separator, elektrolyt, lader en elektrische uitvoer', `${common}
     ${flow('M26 156h34m105 0h46v-46h40', C.dc, duringCharge, false, 6)}
     ${flow('M402 110h54v97h137', C.dc, duringRelease, false, 6)}
@@ -225,8 +258,10 @@ function storageImage(p, r) {
     ${rect(241, 120, 168, 132, '#e7f2ef', 7)}
     ${[260, 302, 345, 388].map((x, i) => rect(x, 131, 11, 107, i % 2 ? '#6c9cc1' : '#c98762', 2)).join('')}
     ${[284, 327, 370].map(x => rect(x, 134, 5, 101, 'url(#hatch)', 0)).join('')}
-    ${flow('M273 160h24m18 39h24m18 -39h25', C.water, charging || releasing ? active : 0, releasing, 4)}
-    ${label(262, 96, '−')}${label(392, 96, '+')}
+    ${[260, 302, 345, 388].map((x, i) => label(x + 5, 99, i % 2 ? '+' : '−', 'middle')).join('')}
+    ${ionen.join('')}
+    ${label(430, 262, 'Positieve ionen')}${note(430, 282, charging ? 'van + naar −' : releasing ? 'van − naar +' : 'geen stroom')}
+    ${line('M425 257L390 228', C.ink, 1.5)}
     ${line('M327 244v39h-97', C.ink, 1.5)}
     ${label(226, 290, 'Separator', 'end')}${label(593, 196, 'Elektriciteit uit', 'end')}
   `);

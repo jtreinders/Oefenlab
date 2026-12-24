@@ -2,7 +2,7 @@ import {modules} from './lessen.js';
 import {draw} from './beeld.js';
 import {readMetric,plot} from './werkvormen.js';
 import {values} from './lesbouw.js';
-import {defs} from './tekenen.js';
+import {defs,toonSchaal} from './tekenen.js';
 import {oefenvragen} from './oefenvragen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {svgModule} from '../oefenen/adapter-werkbank.js';
@@ -204,6 +204,7 @@ function paintPractice() {
   svg.setAttribute('viewBox','0 0 640 360');
   svg.setAttribute('role','img');
   svg.setAttribute('aria-label',active.title+'. '+active.summary);
+  toonSchaal(false);
   svg.innerHTML=defs+om.draw(params,res,ov?.t??.45);
   oefen.decoreer(svg);
   drawing.classList.toggle('oef-wijs',Boolean(ov?.punten));
@@ -228,6 +229,7 @@ function paint(force) {
   if(onScene) {
     svg.setAttribute('viewBox',zoom?'59 31 522 298':'0 0 640 360');
     svg.setAttribute('aria-label',active.title+'. '+(mode==='uitleg'?active.steps[state.step][0]:active.summary));
+    toonSchaal(true);
     svg.innerHTML=defs+draw(active.id,p,result,time)+(
       active.parts.map(([name,,px,py],i)=>[name,...(active.partPositions?.(p,result)?.[i]??[px,py])]).map(([name,x,y],i)=>`<g class="hotspot" data-part="${i}" opacity="${i===state.part?1:.84}">
         <title>${esc(name)}</title><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>

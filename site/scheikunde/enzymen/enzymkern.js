@@ -113,7 +113,7 @@ export const LEVELS = [
   { id: 3, groep: 'Hoe werkt een enzym?', title: 'Activeringsenergie', ex: 'Eₐ met en zonder enzym', desc: 'Lees een energiediagram af. Wat verandert een enzym wel en wat niet?' },
   { id: 4, groep: 'Omstandigheden', title: 'Temperatuur en pH', ex: 'optimum · denaturatie', desc: 'Voorspel de activiteit bij een andere temperatuur of pH. Is het effect blijvend?' },
   { id: 5, groep: 'Omstandigheden', title: 'pH en zijgroepen', ex: 'pH = pKz → 50 % –COO⁻', desc: 'Waarom werkt een enzym niet bij elke pH? Reken met pKz-waarden van zijgroepen.' },
-  { id: 6, groep: 'Omstandigheden', title: 'Remmers', ex: 'remmer bezet het actieve centrum', desc: 'Wat doet een remmer? Wat helpt er tegen een competitieve remmer?' },
+  { id: 6, groep: 'Omstandigheden', title: 'Remmers', ex: 'remmer bezet het actieve centrum', desc: 'Wat doet een remmer? Wat helpt ertegen? Ook: de allosterische plek en een keten die zichzelf remt.' },
   { id: 7, groep: 'Omstandigheden', title: 'Reactiesnelheid en grafieken', ex: 'helling = snelheid', desc: 'Kies de juiste grafiek, bereken een beginsnelheid en herken verzadiging.' },
   { id: 8, groep: 'Enzymen zijn eiwitten', title: 'Eiwitstructuur en denaturatie', ex: 'primair · secundair · tertiair', desc: 'Welke structuur gaat kapot bij denaturatie? Tel peptidebindingen.' },
   { id: 9, groep: 'Alles samen', title: 'Alles door elkaar', ex: 'enzym · omstandigheden · eiwit', desc: 'Vragen uit alle onderdelen door elkaar.' }
@@ -322,7 +322,89 @@ function vraag4(r) {
 
 function vraag5(r) {
   const id = r.kies(ENZYM_IDS), e = ENZYMEN[id];
-  const type = r.int(1, 3);
+  const type = r.int(1, 8);
+  if (type === 7) {
+    return {
+      tag: 'cofactor', ask: 'Een onderzoeker haalt alle metaalionen uit een oplossing met een enzym. Het enzym werkt niet meer. Het eiwit is nog goed gevouwen.', big: 'Hoe krijg je het enzym weer aan het werk?',
+      beeld: { soort: 'schakelaar', modus: 'cofactor' },
+      stappen: [
+        keuzeStap('Wat moet de onderzoeker toevoegen?', 'het metaalion dat als cofactor werkt', [
+          { t: 'meer substraat', uitleg: 'Het substraat wordt zonder het metaalion niet goed vastgehouden, hoeveel er ook is.' },
+          { t: 'een zuur, om de vouwing te herstellen', uitleg: 'De vouwing was nog goed.' }], r,
+          { hint: 'Wat is er weggehaald?', onthul: true }),
+        keuzeStap('Wat is het verschil tussen een cofactor en een substraat?', 'De cofactor blijft bruikbaar, het substraat wordt een product.', [
+          { t: 'De cofactor wordt een product, het substraat blijft over.', uitleg: 'Het is andersom.' },
+          { t: 'De cofactor is een eiwit, het substraat niet.', uitleg: 'Een cofactor is juist het deel dat geen eiwit is.' }], r,
+          { hint: 'Kijk wat er na de reactie nog in het enzym zit.' })
+      ], samenvatting: 'cofactor: nodig, maar wordt niet verbruikt'
+    };
+  }
+  if (type === 8) {
+    return {
+      tag: 'penicilline', ask: 'Penicilline past in het actieve centrum van een enzym dat de celwand van bacteriën opbouwt.', big: 'Waarom doodt het vooral bacteriën die groeien?',
+      beeld: { soort: 'schakelaar', modus: 'penicilline' },
+      stappen: [
+        keuzeStap('Wat gebeurt er met een groeiende bacterie?', 'Er komen zwakke plekken in de celwand en de bacterie barst.', [
+          { t: 'Haar DNA wordt afgebroken.', uitleg: 'Penicilline remt een enzym voor de celwand, niet voor DNA.' },
+          { t: 'Haar celwand wordt juist dikker.', uitleg: 'Het enzym koppelt minder bouwstenen, dus de wand wordt zwakker.' }], r,
+          { hint: 'Wie groeit, moet steeds nieuwe celwand maken.', onthul: true }),
+        keuzeStap('Waarom remt penicilline de groei van menselijke cellen niet op deze manier?', 'Menselijke cellen hebben geen celwand en dit enzym niet.', [
+          { t: 'Menselijke cellen hebben een veel dikkere celwand.', uitleg: 'Menselijke cellen hebben alleen een celmembraan.' },
+          { t: 'Menselijke cellen hebben geen enzymen.', uitleg: 'Elke cel heeft enzymen.' }], r,
+          { hint: 'Vergelijk de bouw van een bacterie en een menselijke cel.' })
+      ], samenvatting: 'penicilline bezet het actieve centrum van een celwandenzym'
+    };
+  }
+  if (type === 4) {
+    const act = r.kies([true, false]), st = act ? 'activator' : 'remmer';
+    return {
+      tag: 'allosterie', ask: `Een stof bindt aan de allosterische plek van een enzym. Daarna werkt het enzym ${act ? 'juist veel beter' : 'bijna niet meer'}.`, big: 'Hoe werkt deze stof?',
+      beeld: { soort: 'schakelaar', modus: st },
+      stappen: [
+        keuzeStap('Wat verandert er aan het enzym?', `De vorm verandert, zodat het substraat ${act ? 'beter' : 'niet meer'} in het actieve centrum past.`, [
+          { t: `De stof zit in het actieve centrum en ${act ? 'trekt het substraat aan' : 'houdt het substraat tegen'}.`, uitleg: 'De allosterische plek ligt juist buiten het actieve centrum.' },
+          { t: 'De peptidebindingen van het enzym breken.', uitleg: 'De keten blijft heel. Alleen de vouwing verandert een beetje.' }], r,
+          { hint: 'De twee plekken liggen uit elkaar, maar zitten in hetzelfde eiwit.', onthul: true }),
+        keuzeStap('Hoe heet dit?', act ? 'allosterische activatie' : 'allosterische remming', [
+          { t: act ? 'allosterische remming' : 'allosterische activatie', uitleg: `Het enzym werkt ${act ? 'beter' : 'slechter'} door deze stof.` },
+          { t: 'competitieve remming', uitleg: 'Dan zou de stof in het actieve centrum binden.' }], r,
+          { hint: 'Kijk naar de plek én naar het effect.' })
+      ], samenvatting: act ? 'activator op de allosterische plek: enzym aan' : 'remmer op de allosterische plek: enzym uit'
+    };
+  }
+  if (type === 5) {
+    return {
+      tag: 'keten', ask: 'In een cel zetten drie enzymen stof S via A en B om in eindproduct P. P bindt aan de allosterische plek van het eerste enzym.', big: 'Wat gebeurt er als de cel veel P gaat verbruiken?',
+      beeld: { soort: 'keten', verbruik: 3 },
+      stappen: [
+        keuzeStap('Wat gebeurt er met het eerste enzym?', 'P laat vaker los, dus het enzym werkt sneller.', [
+          { t: 'P bindt vaker, dus het enzym werkt trager.', uitleg: 'Door het verbruik is er juist minder P.' },
+          { t: 'Niets: alleen het laatste enzym merkt het.', uitleg: 'P regelt juist het eerste enzym.' }], r,
+          { hint: 'Is er meer of minder P in de cel?', onthul: true }),
+        keuzeStap('Hoe heet deze regeling?', 'negatieve terugkoppeling', [
+          { t: 'positieve terugkoppeling', uitleg: 'Dan zou veel P juist tot nog meer P leiden.' },
+          { t: 'competitieve remming', uitleg: 'P bindt niet in het actieve centrum.' }], r,
+          { hint: 'Veel P remt de aanmaak van P.' })
+      ], samenvatting: 'eindproductremming: weinig P → keten sneller'
+    };
+  }
+  if (type === 6) {
+    const uit = r.kies(['E2', 'E3']);
+    return {
+      tag: 'keten', ask: `S wordt door E1 omgezet in A, A door E2 in B en B door E3 in eindproduct P. P remt E1. Door een mutatie werkt ${uit} niet.`, big: 'Welke stof hoopt zich op?',
+      beeld: { soort: 'keten', verbruik: 1, e2: uit !== 'E2', e3: uit !== 'E3' },
+      stappen: [
+        keuzeStap(`Welke stof hoopt zich op als ${uit} niet werkt?`, uit === 'E2' ? 'A' : 'B', [
+          { t: uit === 'E2' ? 'B' : 'A', uitleg: uit === 'E2' ? 'B ontstaat pas door E2.' : 'E2 werkt nog en zet A om.' },
+          { t: 'P', uitleg: 'P wordt nu niet meer gemaakt.' }], r,
+          { hint: `Welke stof zet ${uit} normaal om?`, onthul: true }),
+        keuzeStap('Remt P het eerste enzym nog?', 'Nee, P raakt op. E1 blijft dus doorwerken.', [
+          { t: 'Ja, er komt juist steeds meer P bij.', uitleg: `Zonder ${uit} ontstaat er geen P.` },
+          { t: `Ja, ${uit === 'E2' ? 'A' : 'B'} neemt de taak van P over.`, uitleg: 'Een allosterische plek is ook specifiek: alleen een passende stof bindt.' }], r,
+          { hint: 'Wat gebeurt er met de hoeveelheid P?' })
+      ], samenvatting: `zonder ${uit}: ${uit === 'E2' ? 'A' : 'B'} hoopt op en de rem valt weg`
+    };
+  }
   if (type === 3) {
     return {
       tag: 'remmer', ask: 'Het enzym alcoholdehydrogenase zet ethanol om, maar ook methanol. Uit methanol ontstaan giftige stoffen. Bij een methanolvergiftiging geven artsen ethanol.', big: 'Waarom helpt ethanol?',
@@ -633,6 +715,20 @@ export const EXAMENS = [
   }
 ];
 EXAMENS.push(
+  {
+    id: 'isoleucine', titel: 'Een bacterie maakt niet te veel', onderwerp: 'remming', beeld: { soort: 'keten', verbruik: 1 },
+    maak: r => ({
+      intro: ['Bacteriën maken het aminozuur isoleucine uit het aminozuur threonine. Dat gaat in vijf stappen, met vijf enzymen. Isoleucine bindt aan de allosterische plek van het eerste enzym en remt het.',
+        'Een onderzoeker voegt isoleucine toe aan een kweek van deze bacteriën.'],
+      gegevens: ['threonine → (vijf stappen) → isoleucine'],
+      stappen: [
+        keuzeStap('a. Wat gebeurt er met de aanmaak van isoleucine in de bacteriën?', 'die daalt: het eerste enzym wordt sterker geremd', [{ t: 'die stijgt: er is meer grondstof', uitleg: 'Isoleucine is het eindproduct, niet de grondstof.' }, { t: 'die blijft gelijk: de andere vier enzymen werken nog', uitleg: 'Zonder de eerste stap krijgen de andere enzymen geen substraat.' }], r, { id: 'a', uitwerking: 'Meer isoleucine → vaker gebonden aan de allosterische plek → eerste enzym trager → minder isoleucine gemaakt.' }),
+        keuzeStap('b. Waarom is het gunstig dat juist het eerste enzym wordt geremd?', 'Zo hopen er geen tussenproducten op en gaat er geen threonine verloren.', [{ t: 'Het eerste enzym is altijd het grootste enzym.', uitleg: 'De grootte speelt hier geen rol.' }, { t: 'Zo ontstaan er meer tussenproducten.', uitleg: 'Dat zou juist gebeuren als het laatste enzym werd geremd.' }], r, { id: 'b', uitwerking: 'Remming aan het begin stopt de hele keten. De grondstof blijft beschikbaar voor andere reacties, zoals het maken van eiwitten.' }),
+        keuzeStap('c. De onderzoeker voegt ook veel threonine toe. Heft dat de remming op?', 'nee: isoleucine zit niet in het actieve centrum', [{ t: 'ja: threonine verdringt isoleucine uit het actieve centrum', uitleg: 'Isoleucine bindt aan een andere plek, dus er is geen strijd om dezelfde plek.' }], r, { id: 'c', uitwerking: 'Dit is geen competitieve remming. In dit eenvoudige model past het substraat niet meer, hoeveel er ook is.' }),
+        keuzeStap('d. Bij een mutant is de allosterische plek veranderd: isoleucine past er niet meer op. Het actieve centrum is normaal. Wat verwacht je?', 'De mutant maakt te veel isoleucine.', [{ t: 'De mutant maakt geen isoleucine.', uitleg: 'Het actieve centrum werkt nog.' }, { t: 'De mutant maakt evenveel, maar trager.', uitleg: 'De rem valt juist weg.' }], r, { id: 'd', uitwerking: 'Zonder terugkoppeling blijft het eerste enzym werken, ook als er al genoeg isoleucine is.' })
+      ]
+    })
+  },
   {
     id: 'methanol', titel: 'Een vergiftiging met methanol', onderwerp: 'remming', beeld: { soort: 'vat', enzym: 'amylase', demo: 'remmer' },
     maak: r => ({
