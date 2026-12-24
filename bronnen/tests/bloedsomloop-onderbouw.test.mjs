@@ -4,7 +4,7 @@ globalThis.Image = class { set src(v) { this._src = v; } };
 const M = await import('../../site/biologie/bloedsomloop/bloedsomloop-canvas.js');
 const pad = f => new URL('../../site/biologie/bloedsomloop/' + f, import.meta.url), lees = f => readFileSync(pad(f), 'utf8');
 /** Nepcanvas: telt aanroepen en keurt elk getal dat geen getal is af. */
-function doek() { let n = 0; const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: String(t).length * 8 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : (...a) => { n++; for (const x of a.flat()) if (typeof x === 'number') assert.ok(Number.isFinite(x), String(k)); }, set: (o, k, v) => { if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); if (typeof v === 'string') assert.doesNotMatch(v, /NaN|undefined/); o[k] = v; return true; } }); return { ctx, n: () => n }; }
+function doek() { let n = 0; const ctx = new Proxy({ globalAlpha: 1 }, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: String(t).length * 8 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : (...a) => { n++; for (const x of a.flat()) if (typeof x === 'number') assert.ok(Number.isFinite(x), String(k)); }, set: (o, k, v) => { if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); if (typeof v === 'string') assert.doesNotMatch(v, /NaN|undefined/); o[k] = v; return true; } }); return { ctx, n: () => n }; }
 
 test('elk beeld tekent op elk moment zonder ongeldige getallen', () => {
   globalThis.ResizeObserver = class { observe() {} }; globalThis.devicePixelRatio = 1;
