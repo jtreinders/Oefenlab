@@ -9,7 +9,7 @@ export const defaults = {
   period:dt, quant:0, filter:0, anti:true, feed:false
 };
 export const initial = p => ({
-  t:0, n:0, angle:0, y:{heat:p.ambient,tank:0.24,motor:0,second:0}[p.plant], velocity:0,
+  t:0, n:0, angle:0, moved:[0,0], y:{heat:p.ambient,tank:0.24,motor:0,second:0}[p.plant], velocity:0,
   measured:null, error:0, sum:0, u:0, terms:[0,0,0,0], switches:0, energy:0,
   absError:0, peak:0, lastOutside:0
 });
@@ -65,13 +65,14 @@ export function step(p,s) {
     case 'tank': {
       const [inlet,outlet]=flows(p,s);
       s.y=clamp(s.y+(inlet-outlet)*dt/p.area,0,1.4);
+      s.moved=[s.moved[0]+inlet*dt,s.moved[1]+outlet*dt]; // doorgestroomd volume voor het beeld
       watts=150*Math.abs(s.u); // onderwijsaanname voor de pomp
       break;
     }
     case 'motor': {
       const balance=(s.u*p.maxTorque-p.load-d)/p.friction;
       s.y=Math.max(0,(balance+(s.y/rpm-balance)*Math.exp(-dt*p.friction/p.inertia))*rpm);
-      s.angle=(s.angle+s.y/60*360*dt)%360;
+      s.angle=(s.angle+s.y/60*360*dt)%3600;
       watts=s.u*p.maxTorque*s.y/rpm;
       break;
     }

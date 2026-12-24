@@ -186,14 +186,27 @@ const sectionDefs = `<defs>
   </marker>
 </defs>`;
 
+// De verarmingslaag wordt breder als de sperspanning stijgt (ongeveer met de wortel) en smal als de diode geleidt. Niet op schaal.
+export function depletionWidth(f, max = 12) {
+  if (f.phase === 'conduct') return 16;
+  if (f.junction === undefined) return 45;
+  return f.junction >= 0 ? 45 - 29 * Math.min(1, f.junction / 0.7) : 45 + 65 * Math.sqrt(Math.min(1, -f.junction / max));
+}
+// Vrije ladingdragers: gaten (open) in P, elektronen (gevuld) in N. In de verarmingslaag zitten ze niet.
+const carriers = (kind, from, to, count, y = 100) => Array.from({length: count}, (_, i) => {
+  const kolom = Math.floor(i / 2), n = Math.ceil(count / 2), x = from + 5 + (to - from - 10) * (kolom + (i % 2 ? .75 : .25)) / n;
+  return `<circle class="${kind}" cx="${x}" cy="${y + (i % 2 ? 8 : 0)}" r="3.4"/>`;
+}).join('');
+const carrierKey = y => `<circle class="hole" cx="160" cy="${y - 5}" r="4"/><circle class="electron" cx="262" cy="${y - 5}" r="4"/>` + text(196,y,'gaten') + text(324,y,'elektronen');
+
 function junction(f, p) {
-  const size = {conduct: 16, reverse: 100, threshold: 45}[f.phase];
+  const size = depletionWidth(f, p.voltage);
   const parts = layer(77,70,346,104,'frame') +
-    layer(100,91,150,62,'p-type','P · anode') + layer(250,91,150,62,'n-type','N · kathode') +
-    layer(250 - size / 2,91,size,62,'depletion') + layer(63,108,38,27,'metal') + layer(400,108,38,27,'metal') +
+    layer(100,91,150,62,'p-type','P · anode',60) + layer(250,91,150,62,'n-type','N · kathode',60) +
+    layer(250 - size / 2,91,size,62,'depletion') + carriers('hole', 104, 246 - size / 2, 12) + carriers('electron', 254 + size / 2, 396, 12) + layer(63,108,38,27,'metal') + layer(400,108,38,27,'metal') +
     path('250,153 V190') + text(250,213,'Verarmingslaag');
   return (p.direction < 0 ? `<g transform="translate(500 0) scale(-1 1)">${parts.replace(/<text[^>]*>[^<]*<\/text>/g,'')}</g>` +
-    text(175,127,'N · kathode') + text(325,127,'P · anode') + text(250,213,'Verarmingslaag') : parts) +
+    text(175,60,'N · kathode') + text(325,60,'P · anode') + text(250,213,'Verarmingslaag') : parts) + carrierKey(236) +
     (f.phase === 'conduct' ? flow('65,142 H434', p.direction < 0) : '');
 }
 
@@ -211,18 +224,39 @@ function silicon(f, p) {
   const frame = layer(87,58,326,141,'frame');
   const mos = p.device === 'mos';
   if (mos) {
-    return frame + layer(108,105,284,70,'p-type','P-substraat',158) +
+    return frame + layer(108,105,284,70,'p-type','P-substraat',170) +
       layer(112,105,76,25,'n-type','N+') + layer(312,105,76,25,'n-type','N+') +
       layer(182,93,136,10,'insulator') + layer(192,75,116,17,'metal') +
-      path('250,75 V52 M150,104 V72 M350,104 V72') +
+      path('250,75 V52 M150,104 V72 M350,104 V72') + [[113,136],[164,187],[313,336],[364,387]].map(([a,b]) => carriers('electron',a,b,3,113)).join('') + carriers('hole',114,386,16,140) + carrierKey(245) +
       text(150,45,'Source') + text(250,45,'Gate') + text(350,45,'Drain') +
       (f.current ? layer(187,105,126,15,'channel') + flow('350,72 V114 H150 V72') : '') +
       text(250,224,'Geïsoleerde gate en N-kanaal');
   }
   return frame + layer(113,81,75,81,'n-type','N') + layer(188,81,65,81,'p-type','P') +
-    layer(253,81,134,81,'n-type','N') + path('150,81 V55 M220,162 V183 M325,81 V55') +
+    layer(253,81,134,81,'n-type','N') + path('150,81 V55 M220,162 V183 M325,81 V55') + carriers('electron',115,186,8,92) + carriers('hole',190,251,6,92) + carriers('electron',255,385,12,92) + (f.current ? carriers('electron',190,251,4,146) : '') + carrierKey(245) +
     text(150,45,'Emitter') + text(220,222,'Basis') + text(325,45,'Collector') +
     (f.current ? flow('325,56 V132 H150 V56') + flow('220,183 V132 H150', false, true) : '');
+}
+
+// Gelijkstroommotor van voren. Boven een noordpool, onder een zuidpool: het veld wijst omlaag. De commutator houdt de stroom
+// onder elke pool gelijk gericht. F = I × B: stroom naar je toe onder de noordpool geeft een kracht naar rechts.
+function dcRotor(angle, speed, current) {
+  const loopt = Math.abs(current) > 0.02, zin = Math.sign(current), L = loopt ? 14 + Math.min(34, 18 * Math.sqrt(Math.abs(current))) : 0;
+  const draden = Array.from({length: 8}, (_, i) => {
+    const a = angle + i * Math.PI / 4, x = 250 + 37 * Math.cos(a), y = 121 + 37 * Math.sin(a), boven = -Math.sin(a);
+    const uit = loopt && Math.abs(boven) > .2 ? zin * Math.sign(boven) : 0;
+    return `<circle cx="${x}" cy="${y}" r="8" fill="#fff4ea" stroke="#a7541e" stroke-width="2.5"/>` + (uit > 0 ? `<circle cx="${x}" cy="${y}" r="3" fill="#7c2d12"/>`
+      : uit < 0 ? `<path d="M${x - 3.5} ${y - 3.5}l7 7m0 -7l-7 7" stroke="#7c2d12" stroke-width="2"/>` : '');
+  }).join('');
+  const kracht = (y, r) => loopt ? `<path d="M250 ${y}H${250 + r * L}m${-9 * r} -6l${9 * r} 6l${-9 * r} 6" fill="none" stroke="#1d4f9e" stroke-width="4"/>` : '';
+  return circle(250,121,91,'frame') + circle(250,121,72,'rotor-gap') +
+    '<path d="M199 70A72 72 0 0 1 301 70L286 85A51 51 0 0 0 214 85Z" fill="#c23b33"/><path d="M199 172A72 72 0 0 0 301 172L286 157A51 51 0 0 1 214 157Z" fill="#2e7d4f"/>' +
+    '<text x="250" y="66" fill="#fff" style="fill:#fff">N</text><text x="250" y="187" fill="#fff" style="fill:#fff">Z</text>' +
+    circle(250,121,48,'metal') + rotate(circle(0,0,17,'symbol') + path('0,0 V-15'),250,121,angle * 180 / Math.PI) + draden + kracht(108, zin) + kracht(134, -zin) +
+    text(250,233, loopt ? '● stroom naar je toe · × van je af' : 'Geen stroom: geen kracht') +
+    `<text x="352" y="70" style="text-anchor:start;fill:#1d4f9e">${loopt ? 'Kracht' : ''}</text>` +
+    (loopt && speed && Math.sign(speed) !== zin ? `<text x="352" y="92" style="text-anchor:start">remt de rotor</text>` : '') +
+    (speed ? `<path class="field-arrow" d="M${speed > 0 ? '346,100 Q362,125 340,160' : '340,160 Q362,125 346,100'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
 function rotor(angle, rotating, field = false) {
@@ -231,17 +265,19 @@ function rotor(angle, rotating, field = false) {
     Array.from({length: field ? 6 : 2}, (_, i) => rotate(layer(-31,-83,62,20,i % 2 ? 'n-type' : 'p-type'),
       250,121,i * (field ? 60 : 180))).join('');
   const hub = rotate(circle(0,0,35,'metal') + rect(-31,-11,62,22,'copper',6) +
-    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,field ? 0 : a);
+    path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,a);
   const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,a) : '';
-  return stator + hub + indicator + text(250,233, field ? 'Draaiveld · elektrische hoek' : 'Stator en rotor') +
+  return stator + hub + indicator + text(250,233, field ? 'Rotor volgt het draaiveld · zonder slip' : 'Stator en rotor') +
     (rotating && !field ? `<path class="field-arrow" d="M${rotating > 0 ? '332,90 Q361,121 331,155' : '331,155 Q361,121 332,90'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
 function winding(f) {
   const energyScale = Math.min(1, Math.sqrt(f.energy) / 3);
   return layer(104,40,292,158,'frame') + layer(129,72,242,94,'metal') + layer(151,91,198,54,'paper') +
-    Array.from({length: 8}, (_, i) => rect(165 + i * 22,82,12,72,'copper',5)).join('') +
-    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M145,62 H356 Q382,62 382,89 V152 Q382,178 356,178 H145 Q118,178 118,152 V89 Q118,62 145,62" marker-end="url(#section-arrow)"/>` : '') +
+    // De flux loopt door het ijzer rond; de wikkeling zit om het bovenste been.
+    (f.current > 1e-8 ? `<path class="flux" style="opacity:${0.35 + energyScale * 0.65}" d="M250,155 H352 Q360,155 360,147 V89 Q360,81 352,81 H148 Q140,81 140,89 V147 Q140,155 148,155 H240" marker-end="url(#section-arrow)"/>` : '') +
+    path('177,64 V48 M323,64 V48') +
+    Array.from({length: 8}, (_, i) => rect(171 + i * 21,63,12,37,'copper',5)).join('') +
     text(250,224,'Kern · koperwikkeling · magnetisch veld');
 }
 
@@ -249,10 +285,10 @@ export function crossSection(id, f, p, stage, visualAngle, converterPart) {
   const parts = {
     diode: () => junction(f,p),
     brug: () => p.capacitance ? plates(f.output, f.capacitor, p.voltage) :
-      junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1}),
+      junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1, voltage: p.voltage}),
     schakelaar: () => silicon(f,p),
-    pwm: () => rotor(visualAngle, f.speed),
-    'h-brug': () => rotor(visualAngle, f.speed),
+    pwm: () => dcRotor(visualAngle, f.speed, f.current),
+    'h-brug': () => dcRotor(visualAngle, f.speed, f.current),
     converters: () => converterPart === 'spoel' ? winding(f)
       : plates(f.output, f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
     frequentieregelaar: () => stage === 'front'

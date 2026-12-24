@@ -16,7 +16,7 @@ export const oefenvragen = {
     velden: {rear: 'Aantal tanden achter', front: 'Aantal tanden voor', rpm: 'Trapsnelheid', pedal: 'Kracht op het pedaal'},
     namen: {'Wielomwentelingen per trapomwenteling': 'Rondjes van het wiel per traprondje', 'Wielkoppel': 'Draaikracht op het wiel',
       'Aandrijfkracht': 'Duwkracht van de band op de weg', 'Verschil kettingspanning': 'Trekkracht in de ketting'},
-    wijs: ['Cassette', 'Voorblad', 'Derailleur', 'Retourzijde', 'Trekzijde'],
+    wijs: ['Cassette', 'Voorblad', 'Derailleur', 'Kooi', 'Retourzijde', 'Trekzijde'],
     waarom: {'rear:Draaikracht op het wiel': 'Een groter tandwiel achter is een grotere hefboom. De ketting draait het wiel dan met meer kracht rond.',
       'rear:Snelheid': 'Met meer tanden achter draait het wiel minder rondjes per traprondje. Je gaat dus langzamer.',
       'front:Snelheid': 'Met meer tanden voor trek je per traprondje meer ketting rond. Het wiel draait dan meer rondjes.'},

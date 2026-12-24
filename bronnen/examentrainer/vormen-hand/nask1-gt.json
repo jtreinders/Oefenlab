@@ -1,0 +1,14 @@
+{
+"NA1-GT-2018-2-29": {"v": "Het opwekken van elektrische energie met een waterkrachtcentrale is [niet / *wel] duurzaam.\nVoor het opwekken van elektrische energie zitten er in de dynamo een [___ 14] en een [___ 14]."},
+"NA1-GT-2018-2-30": {"v": "Bij het verdampen gaat een stof over van de [___ 14] fase in de [___ 14] fase.\nDeze faseovergang is een [chemische reactie / *natuurkundig proces]."},
+"NA1-GT-2019-1-04": {"v": "Het geluid van 94 dB is [___ 8=6] dB harder dan het geluid van 88 dB.\nHet geluid van 94 dB is [___ 8=4] keer zo hard als het geluid van 88 dB.\nDe maximale blootstellingsduur aan geluid van 94 dB is [gelijk aan / minder dan / *meer dan] vier uur.", "s": "0,1|2"},
+"NA1-GT-2019-1-43": {"v": "Steenkool is [geen / *wel een] fossiele brandstof.\nBij de verbranding van steenkool wordt [___ 14] energie omgezet in warmte."},
+"NA1-GT-2019-2-37": {"v": "De gehoorgrenzen van het menselijk gehoor zijn [___ 8] Hz tot [___ 8] Hz.\nMensen kunnen een toon van 50 kHz [*niet / wel] horen, omdat\n[### 2]"},
+"NA1-GT-2021-2-05": {"v": "Het smelten van paraffine is een [chemische reactie / *natuurkundig proces].\nParaffine smelt bij een temperatuur van [___ 8] K.\nDit is een temperatuur van [___ 8] °C.\nHet verbranden van paraffine is een [*chemische reactie / natuurkundig proces]."},
+"NA1-GT-2021-3-20": {"v": "De toestand van water heet ook wel de [___ 14] van water.\nHet ijslaagje is door rijpen ontstaan.\nHet [*gasvormige / vaste / vloeibare] water in de lucht heeft zich als ijs op de ruit afgezet."},
+"NA1-GT-2023-1-40": {"v": "Een mens kan geluiden horen met een frequentie van maximaal [___ 8=20] kHz.\nAnja kan het geluid van de trillende plaat [*niet / wel] horen.", "s": "0,1"},
+"NA1-GT-2025-2-12": {"v": "De geluidssnelheid in lucht met een temperatuur van 293 K is [___ 8=343] m/s.\nLicht verplaatst zich ongeveer [10² / 10³ / *10⁶ / 10⁹] keer zo [*snel / langzaam] als geluid.", "s": "0|1,2"},
+"NA1-GT-2010-1-04": {"v": "**voor de omzetting** | | **na de omzetting** | \nbewegingsenergie | [x] | bewegingsenergie | [ ]\nchemische energie | [ ] | chemische energie | [ ]\nelektrische energie | [ ] | elektrische energie | [x]\nzwaarte-energie | [ ] | zwaarte-energie | [ ]", "s": "k"},
+"NA1-GT-2017-2-07": {"v": "**energiesoort** | **voor de energieomzetting** | **na de energieomzetting**\nbewegingsenergie | [ ] | [x]\nchemische energie | [ ] | [ ]\nelastische energie | [ ] | [ ]\nzwaarte-energie | [x] | [ ]"},
+"NA1-GT-2018-1-25": {"v": " | **1** | **2** | **3** | **4** | **5**\nspanningsmeter | [ ] | [ ] | [ ] | [x] | [ ]\nstroommeter | [x] | [ ] | [x] | [ ] | [x]", "s": "0|1"}
+}

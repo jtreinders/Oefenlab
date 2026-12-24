@@ -1,0 +1,33 @@
+/* Opmaak van de fotolabs van aardrijkskunde, bovenop gedeeld/lab.css: foto, grafiek, schuiven en balken. */
+.stage{height:auto;min-height:0;aspect-ratio:3/2;touch-action:auto;background:#1c1a17}
+.stage[hidden],.viewer-card[hidden]{display:none}
+.stage img,.stage video{display:block;width:100%;height:100%;object-fit:contain}
+.bron{margin:0;padding:6px 14px;font-size:.85rem;color:var(--ol-soft)}.bron:empty{display:none}.bron a{color:inherit}
+#grafiek{padding:10px 12px 4px;border-top:1px solid var(--line)}
+#grafiek svg{display:block;width:100%;height:auto}#grafiek text{font-size:13px;fill:#40382a}#grafiek .zt{font-weight:700}
+.as{stroke:#7d7465;stroke-width:1.5}.lijn{fill:none;stroke:var(--vak);stroke-width:3}.lijn2{fill:none;stroke:#1f6f8b;stroke-width:3;stroke-dasharray:7 5}.punt{fill:#b3261e;stroke:#fff;stroke-width:2.5}
+.sleutel{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px;font-size:.9rem}.sleutel i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px}
+.schuif{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}.schuif input{grid-column:1/-1;min-height:44px}.schuif output{font-weight:700;text-align:right}
+.keuze{margin:12px 0;display:grid;gap:5px}.keuze .seg{flex-wrap:wrap}.keuze .seg button{min-height:44px}.keuze select{min-height:44px;max-width:100%}
+.tweeling{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.balken{display:grid;gap:9px;margin:12px 0;padding:0;list-style:none}
+.balken>li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr minmax(6em,auto);gap:10px;align-items:center}
+.balken i{height:16px;background:var(--vak-soft);border-radius:4px;overflow:hidden}.balken i b{display:block;height:100%;background:var(--vak)}.balken em{font-style:normal;font-weight:700}
+.verder{margin:0;padding:0;list-style:none}.verder a{display:block;padding:10px 0;color:var(--vak)}
+.actions+.fb,.balken+.fb{margin-top:10px}
+.fb+h3,.decide+h3,.balken+h3,.keuze+div>h3:first-child{margin-top:16px}.decide ul{margin:4px 0 0;padding-left:1.2em}
+.choices.kolom{display:grid;grid-template-columns:1fr}.ask:focus{outline:none}.telling th[scope=row]{text-align:left}
+#beeldbronnen{font-size:.92rem;columns:2 300px}
+@media (max-width:880px){.stage{height:auto}body.vraag-actief .stage{height:210px;aspect-ratio:auto}}
+@media (max-width:480px){.balken>li{grid-template-columns:1fr auto;gap:2px 10px}.balken i{grid-column:1/-1;grid-row:2}.telling th,.telling td{padding-left:4px;padding-right:4px;letter-spacing:0}}
+/* bewegende tekeningen uit beweging.js */
+.film{position:relative}.film svg{display:block;width:100%;height:auto;border-radius:6px}.film text{font-family:inherit}.filmknop{margin:8px 0 2px;min-height:44px}
+.sleutel i.rond{width:14px;height:14px;border-radius:50%;border:1px solid #1d211c;display:inline-block}
+.echt{margin-top:10px}.echt summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}.echt img{display:block;max-width:100%;height:auto;border-radius:6px}
+@media (max-width:600px){.film text{font-size:30px!important}}
+/* lijn op de kaart die stroomt; pauze via vaart() in beweging.js */
+.vaart{animation:vaart 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.vaart{animation:vaart 1.6s linear infinite!important}}
+@keyframes vaart{to{stroke-dashoffset:-92}}
+.inzoom{display:block;width:100%;border-radius:12px}
+.vaartknop{margin:6px 10px 10px}

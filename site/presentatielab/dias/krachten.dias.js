@@ -35,6 +35,8 @@ function maat(a, b, t) {
   return lijn(a, b, 'teken') + lijn(op(a, n, -8), op(a, n, 8), 'teken') + lijn(op(b, n, -8), op(b, n, 8), 'teken') +
     tekst(op(op(a, sub(b, a), .5), n, -12), t, 'middle', 'klein');
 }
+/* krachtenschaal: een vast lijntje van 40 breed met de kracht (of 1 cm) erbij, zoals in Druk */
+function schaalLijn(x, y, t) { return lijn([x, y], [x + 40, y], 'teken') + lijn([x, y - 7], [x, y + 7], 'teken') + lijn([x + 40, y - 7], [x + 40, y + 7], 'teken') + tekst([x + 50, y + 6], t, 'start', 'klein'); }
 /* hokje voor een rechte hoek in p, tussen de richtingen naar a en naar b */
 function rh(p, a, b) {
   var ua = een(sub(a, p)), ub = een(sub(b, p)), z = 14;
@@ -54,16 +56,17 @@ var FIG = {
       lijn([190, 30], [190, 300], 'stip') + tekst([196, 48], 'werklijn', 'start', 'klein') +
       kp([190, 145], [190, 265]) + stip([190, 145]) +
       tekst([180, 140], 'Z', 'end') + tekst([8, 80], 'aangrijpingspunt', 'start', 'klein') + lijn([90, 88], [180, 138], 'teken') +
-      tekst([206, 238], F('z') + ' = 30 N', 'start') + tekst([206, 290], 'pijlpunt: de zin', 'start', 'klein') },
+      schaalLijn(290, 40, '10 N') + tekst([206, 238], F('z') + ' = 30 N', 'start') + tekst([206, 290], 'pijlpunt: de zin', 'start', 'klein') },
   /* waar begint de pijl: lamp en doos */
-  begin: { viewBox: '0 0 520 300', alt: 'Links een lamp aan een snoer. De spankracht begint waar het snoer aan de lamp vastzit en wijst omhoog. De zwaartekracht begint in het zwaartepunt Z en wijst omlaag. Rechts een doos op een tafel. De normaalkracht begint midden op het contactvlak en wijst omhoog.',
+  begin: { viewBox: '0 0 520 325', alt: 'Links een lamp aan een snoer. De spankracht begint waar het snoer aan de lamp vastzit en wijst omhoog. De zwaartekracht begint in het zwaartepunt Z en wijst omlaag. Rechts een doos op een tafel. De normaalkracht begint midden op het contactvlak en wijst omhoog.',
     svg: lijn([40, 20], [220, 20], 'dik') + lijn([130, 20], [130, 110]) +
       '<polygon points="130,110 95,165 165,165" ' + BLOK + '/>' +
       kp([130, 110], [130, 40]) + stip([130, 110]) + tekst([142, 70], F('s'), 'start') +
-      kp([130, 145], [130, 235]) + stip([130, 145]) + tekst([120, 150], 'Z', 'end') + tekst([142, 215], F('z'), 'start') +
+      kp([130, 145], [130, 215]) + stip([130, 145]) + tekst([120, 150], 'Z', 'end') + tekst([142, 205], F('z'), 'start') +
       lijn([300, 220], [500, 220]) + rect(340, 160, 120, 60) +
       kp([400, 220], [400, 120]) + stip([400, 220]) + tekst([412, 140], F('n'), 'start') +
-      tekst([130, 285], 'lamp aan een snoer', 'middle', 'klein') + tekst([400, 285], 'doos op een tafel', 'middle', 'klein') },
+      tekst([130, 285], 'lamp aan een snoer', 'middle', 'klein') + tekst([400, 285], 'doos op een tafel', 'middle', 'klein') +
+      tekst([260, 316], 'krachtpijlen niet op schaal', 'middle', 'klein') },
   /* krachtenschaal */
   schaal: { viewBox: '0 0 380 200', alt: 'Een pijl van 4 centimeter naar rechts boven een liniaal. Bij de schaal 1 centimeter komt overeen met 10 newton is de pijl 40 newton.',
     svg: tekst([30, 40], 'schaal: 1 cm ≙ 10 N', 'start') +
@@ -74,27 +77,28 @@ var FIG = {
   lijn: { viewBox: '0 0 520 220', alt: 'Twee krachten op één punt: 300 newton naar rechts en 250 newton naar links. Daaronder de resulterende kracht: 50 newton naar rechts.',
     svg: kp([260, 70], [500, 70]) + kp([260, 70], [60, 70]) + stip([260, 70]) +
       tekst([380, 52], '300 N') + tekst([160, 52], '250 N') +
-      kp([260, 160], [300, 160], INKT) + stip([260, 160]) + tekst([312, 168], F('res') + ' = 50 N', 'start') },
+      kp([260, 160], [300, 160], INKT) + stip([260, 160]) + tekst([312, 168], F('res') + ' = 50 N', 'start') +
+      schaalLijn(40, 160, '50 N') },
   /* kop-staartmethode */
   kopstaart: { viewBox: '0 0 360 270', alt: 'F1 is 40 newton naar rechts, F2 is 30 newton omhoog, vanuit hetzelfde punt. F2 is verschoven, zodat zijn staart op de kop van F1 staat. De resulterende kracht loopt van het begin van F1 naar de kop van de verschoven F2: 50 newton schuin omhoog.',
-    svg: tekst([20, 30], '1 cm ≙ 10 N', 'start', 'klein') +
+    svg: schaalLijn(20, 24, '1 cm ≙ 10 N') +
       kp([60, 230], [220, 230]) + kp([60, 230], [60, 110]) + kp([220, 230], [220, 110], 'var(--vak)', true) + kp([60, 230], [220, 110], INKT) + stip([60, 230]) +
       tekst([140, 258], F('1') + ' = 40 N') + tekst([50, 170], F('2'), 'end') + tekst([232, 170], F('2'), 'start') + tekst([120, 150], F('res'), 'end') },
   /* parallellogrammethode */
   para: { viewBox: '0 0 360 270', alt: 'F1 is 40 newton naar rechts, F2 is 30 newton schuin omhoog, vanuit hetzelfde punt. Door de kop van elke kracht loopt een stippellijn evenwijdig aan de andere kracht. Zo ontstaat een parallellogram. De diagonaal vanuit het aangrijpingspunt is de resulterende kracht, ongeveer 61 newton.',
-    svg: tekst([20, 30], '1 cm ≙ 10 N', 'start', 'klein') +
+    svg: schaalLijn(20, 24, '1 cm ≙ 10 N') +
       lijn([220, 230], [280, 126.1], 'stip') + lijn([120, 126.1], [280, 126.1], 'stip') +
       kp([60, 230], [220, 230]) + kp([60, 230], [120, 126.1]) + kp([60, 230], [280, 126.1], INKT) + stip([60, 230]) +
       tekst([140, 258], F('1')) + tekst([80, 160], F('2'), 'end') + tekst([215, 195], F('res'), 'start') },
   /* ontbinden */
   ontbind: { viewBox: '0 0 360 270', alt: 'Een schuine kracht F van 50 newton. Door de kop lopen stippellijnen naar de horizontale en de verticale richting. Zo vind je twee krachten: 40 newton naar rechts en 30 newton omhoog.',
-    svg: lijn([220, 110], [220, 230], 'stip') + lijn([220, 110], [60, 110], 'stip') +
+    svg: schaalLijn(20, 24, '1 cm ≙ 10 N') + lijn([220, 110], [220, 230], 'stip') + lijn([220, 110], [60, 110], 'stip') +
       kp([60, 230], [220, 110], INKT) + kp([60, 230], [220, 230]) + kp([60, 230], [60, 110]) + stip([60, 230]) +
       tekst([130, 150], 'F', 'end') + tekst([140, 258], '40 N') + tekst([50, 175], '30 N', 'end') },
   /* draaipunt en arm */
   arm: { viewBox: '0 0 420 260', alt: 'Een balk met een draaipunt D. Aan het rechter uiteinde duwt een kracht F recht omlaag. De arm is de afstand van D tot de werklijn van F.',
     svg: balk(30, 390, 140) + draaipunt(120, 147) + tekst([100, 135], 'D', 'end') +
-      kp([350, 140], [350, 235]) + stip([350, 140]) + tekst([362, 220], 'F', 'start') +
+      kp([350, 140], [350, 235]) + stip([350, 140]) + tekst([362, 220], 'F', 'start') + tekst([20, 30], 'krachtpijlen niet op schaal', 'start', 'klein') +
       maat([120, 95], [350, 95], 'arm') + lijn([120, 105], [120, 125], 'stip') + lijn([350, 105], [350, 125], 'stip') },
   /* schuine kracht: arm loodrecht op de werklijn */
   schuin: { viewBox: '0 0 440 300', alt: 'Een balk met draaipunt D. Aan het rechter uiteinde trekt een kracht F schuin omlaag. De werklijn is verlengd met een stippellijn. De arm loopt van D loodrecht naar de werklijn.',
@@ -102,15 +106,15 @@ var FIG = {
       lijn([265, 34.4], [415, 294.2], 'stip') +
       kp([340, 160], [400, 263.9]) + stip([340, 160]) + tekst([408, 230], 'F', 'start') +
       '<line x1="120" y1="160" x2="285" y2="64.7" style="stroke:var(--ol-ink);stroke-width:4"/>' + rh([285, 64.7], [120, 160], [340, 160]) +
-      tekst([190, 95], 'arm', 'end') },
+      tekst([190, 95], 'arm', 'end') + tekst([20, 290], 'krachtpijlen niet op schaal', 'start', 'klein') },
   /* wip in evenwicht */
   wip: { viewBox: '0 0 420 260', alt: 'Een wip met het draaipunt D in het midden. Links, 2 meter van D, duwt 300 newton omlaag. Rechts, 1 meter van D, duwt 600 newton omlaag.',
     svg: balk(30, 390, 130) + draaipunt(210, 137) + tekst([210, 200], 'D') +
       maat([90, 85], [210, 85], '2 m') + maat([210, 85], [270, 85], '1 m') +
       kp([90, 130], [90, 190]) + stip([90, 130]) + tekst([80, 185], '300 N', 'end') +
-      kp([270, 130], [270, 250]) + stip([270, 130]) + tekst([282, 235], '600 N', 'start') },
+      kp([270, 130], [270, 250]) + stip([270, 130]) + tekst([282, 235], '600 N', 'start') + schaalLijn(290, 30, '200 N') },
   /* vaste en losse katrol */
-  katrol: { viewBox: '0 0 480 310', alt: 'Links een vaste katrol aan het plafond. Het touw loopt over de katrol. Aan de ene kant hangt de last, aan de andere kant trek je omlaag. Rechts een losse katrol. Het touw zit vast aan het plafond, loopt onder de katrol door en weer omhoog. De last hangt aan de katrol. Twee touwdelen dragen de last.',
+  katrol: { viewBox: '0 0 480 335', alt: 'Links een vaste katrol aan het plafond. Het touw loopt over de katrol. Aan de ene kant hangt de last, aan de andere kant trek je omlaag. Rechts een losse katrol. Het touw zit vast aan het plafond, loopt onder de katrol door en weer omhoog. De last hangt aan de katrol. Twee touwdelen dragen de last.',
     svg: lijn([20, 20], [460, 20], 'dik') +
       /* vaste katrol */
       lijn([110, 20], [110, 70]) + '<circle cx="110" cy="70" r="30" class="lijn"/>' + stip([110, 70]) +
@@ -121,9 +125,9 @@ var FIG = {
       lijn([300, 20], [300, 170]) + '<circle cx="330" cy="170" r="30" class="lijn"/>' + stip([330, 170]) +
       '<path class="lijn" d="M300,170 A30,30 0 0 0 360,170"/>' + lijn([360, 170], [360, 110]) + kp([360, 110], [360, 40]) + tekst([372, 80], 'F', 'start') +
       lijn([330, 200], [330, 225]) + rect(305, 225, 50, 45) + tekst([330, 255], 'last', 'middle', 'klein') +
-      tekst([395, 300], 'losse katrol', 'middle', 'klein') },
+      tekst([395, 300], 'losse katrol', 'middle', 'klein') + tekst([240, 326], 'krachtpijlen niet op schaal', 'middle', 'klein') },
   /* takel met vier dragende touwdelen */
-  takel: { viewBox: '0 0 420 330', alt: 'Een takel. Bovenaan hangt een blok met twee vaste katrollen, onderaan een blok met twee losse katrollen en de last. Tussen de blokken lopen vier touwdelen, genummerd 1 tot en met 4. Het losse eind van het touw loopt omlaag naar de hand.',
+  takel: { viewBox: '0 0 420 345', alt: 'Een takel. Bovenaan hangt een blok met twee vaste katrollen, onderaan een blok met twee losse katrollen en de last. Tussen de blokken lopen vier touwdelen, genummerd 1 tot en met 4. Het losse eind van het touw loopt omlaag naar de hand.',
     svg: lijn([120, 14], [380, 14], 'dik') + lijn([250, 14], [250, 34]) + rect(160, 34, 190, 22) +
       '<circle cx="190" cy="66" r="20" class="lijn"/><circle cx="270" cy="66" r="20" class="lijn"/>' + stip([190, 66]) + stip([270, 66]) +
       '<path class="lijn" d="M170,66 A20,20 0 0 1 210,66 M250,66 A20,20 0 0 1 290,66"/>' +
@@ -132,7 +136,7 @@ var FIG = {
       lijn([210, 66], [210, 200]) + lijn([250, 66], [250, 200]) + lijn([290, 66], [290, 200]) + lijn([330, 56], [330, 200]) +
       rect(215, 220, 110, 16) + lijn([270, 236], [270, 252]) + rect(235, 252, 70, 50) + tekst([270, 284], 'last', 'middle', 'klein') +
       tekst([222, 140], '1', 'start', 'klein') + tekst([262, 140], '2', 'start', 'klein') + tekst([302, 140], '3', 'start', 'klein') + tekst([342, 140], '4', 'start', 'klein') +
-      lijn([170, 66], [170, 230]) + kp([170, 230], [170, 310]) + tekst([158, 290], F('trek'), 'end') }
+      lijn([170, 66], [170, 230]) + kp([170, 230], [170, 310]) + tekst([158, 290], F('trek'), 'end') + tekst([20, 338], 'krachtpijlen niet op schaal', 'start', 'klein') }
 };
 function fig(naam, extra) { var f = FIG[naam], o = { viewBox: f.viewBox, svg: f.svg, alt: f.alt }; for (var k in extra) o[k] = extra[k]; return o; }
 

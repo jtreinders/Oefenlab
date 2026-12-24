@@ -1,0 +1,75 @@
+// Controle van de hulpteksten bij Uitleg (proef, issue #2233). Draai: node bronnen/uitleghulp/controle.mjs [--verslag]
+// Per lab: elke uitlegstap heeft hulp of een reden (`geen`), elke sleutel hoort bij een bestaande stap,
+// elke link wijst naar een bestaand bestand of een bestaande stap, en geen tekst is leeg.
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), SITE = resolve(ROOT, 'site');
+globalThis.window = globalThis;
+globalThis.document = { getElementById: () => ({}), head: { appendChild() {} }, createElement: () => ({}), addEventListener() {} };
+await import(pathToFileURL(resolve(SITE, 'gedeeld/uitleghulp.js')));
+const lees = p => readFileSync(resolve(ROOT, p), 'utf8');
+const alle = (tekst, re) => [...tekst.matchAll(re)].map(m => m[1]);
+const stuk = (tekst, van, tot) => tekst.slice(tekst.indexOf(van), tekst.indexOf(tot, tekst.indexOf(van)));
+const laad = async p => import(pathToFileURL(resolve(ROOT, p)));
+
+const LABS = [
+  { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/natuurkunde/relativiteit/uitleghulp.js')).HULP },
+  { naam: 'Chemisch evenwicht', vak: 'scheikunde', pagina: 'scheikunde/evenwicht/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/evenwicht/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/evenwicht/uitleghulp.js')).HULP },
+  { naam: 'Zenuwcellen en impulsen', vak: 'biologie', pagina: 'biologie/zenuwcellen/index.html',
+    stappen: () => alle(stuk(lees('site/biologie/zenuwcellen/inhoud.js'), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/biologie/zenuwcellen/uitleghulp.js')).HULP },
+  { naam: 'Rekenen met complexe getallen', vak: 'wiskunde', pagina: 'wiskunde/complexe-getallen.html',
+    stappen: () => alle(stuk(lees('bronnen/wiskundelab/labs/complexe-getallen/lab.js'), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
+    hulp: async () => new Function(lees('bronnen/wiskundelab/labs/complexe-getallen/hulp.js') + ';return HULP;')() },
+  { naam: 'Passé composé of imparfait', vak: 'frans', pagina: 'frans/grammatica/passe-compose-imparfait.html',
+    stappen: async () => { const d = (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default; return ['wat', ...d.uitleg.voorbeelden.map(v => v.id), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])]; },
+    hulp: async () => (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default.hulp },
+  { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
+    stappen: () => { const t = lees('site/aardrijkskunde/platentektonieklab/inhoud.js'), uit = [];
+      const ids = alle(t, /\bid:'([a-z-]+)', title:/g);
+      ids.forEach((id, i) => { const a = t.indexOf(`id:'${id}', title:`), b = i + 1 < ids.length ? t.indexOf(`id:'${ids[i + 1]}', title:`) : t.length;
+        const blok = t.slice(t.indexOf('steps:[', a), b), n = (blok.match(/^\s{6}\['/gm) || []).length; for (let k = 1; k <= n; k++) uit.push(`${id}-${k}`); });
+      return uit; },
+    hulp: async () => (await laad('site/aardrijkskunde/platentektonieklab/uitleghulp.js')).HULP }
+];
+
+const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
+const regels = [];
+for (const lab of LABS) {
+  const stappen = await lab.stappen(), H = await lab.hulp(), map = dirname(resolve(SITE, lab.pagina));
+  if (!stappen.length) fout(`${lab.naam}: geen uitlegstappen gevonden`);
+  if (new Set(stappen).size !== stappen.length) fout(`${lab.naam}: een stap-ID komt dubbel voor`);
+  const link = (v, waar) => {
+    if (!v.tekst || !v.waarom) fout(`${lab.naam} ${waar}: link zonder tekst of reden`);
+    if (v.stap) { if (!stappen.includes(v.stap)) fout(`${lab.naam} ${waar}: stap ${v.stap} bestaat niet`); return; }
+    const doel = resolve(map, v.naar.split(/[?#]/)[0]);
+    if (!existsSync(doel) || (statSync(doel).isDirectory() && !existsSync(resolve(doel, 'index.html')))) fout(`${lab.naam} ${waar}: ${v.naar} bestaat niet`);
+  };
+  let snap = 0, meer = 0, ws = 0, wm = 0; const zonder = [];
+  for (const id of stappen) {
+    const h = H[id];
+    if (!h) { fout(`${lab.naam}: stap ${id} heeft geen hulp en geen reden`); continue; }
+    if (h.snap) { snap++; ws += woorden(h.snap); if (woorden(h.snap) < 25) fout(`${lab.naam} ${id}: snap is te kort`); }
+    if (h.meer) { meer++; wm += woorden(h.meer); if (woorden(h.meer) < 25) fout(`${lab.naam} ${id}: meer is te kort`); }
+    if (!h.snap && !h.meer) { if (!h.geen) fout(`${lab.naam}: stap ${id} heeft geen knop en geen reden`); else zonder.push(`${id}: ${h.geen}`); }
+    if (h.geen && (h.snap || h.meer)) fout(`${lab.naam} ${id}: heeft hulp én een reden om geen knop te tonen`);
+    if (h.voorkennis && !h.snap) fout(`${lab.naam} ${id}: voorkennis zonder 'Ik snap het nog niet'`);
+    (h.voorkennis || []).forEach(v => link(v, id));
+    for (const naam of alle((h.snap || '') + (h.meer || ''), /data-uh-anim="([^"]+)"/g)) if (!window.UitlegHulp.animaties[naam]) fout(`${lab.naam} ${id}: animatie ${naam} is niet geregistreerd`);
+  }
+  for (const k of Object.keys(H)) if (k !== 'vervolg' && !stappen.includes(k)) fout(`${lab.naam}: hulp voor onbekende stap ${k}`);
+  if (H.vervolg && (H.vervolg.length < 1 || H.vervolg.length > 3)) fout(`${lab.naam}: vervolg heeft niet 1 tot 3 links`);
+  (H.vervolg || []).forEach(v => link(v, 'vervolg'));
+  regels.push({ lab, n: stappen.length, snap, meer, zonder, ws: snap ? Math.round(ws / snap) : 0, wm: meer ? Math.round(wm / meer) : 0 });
+}
+for (const [naam, a] of Object.entries(window.UitlegHulp.animaties)) for (const t of [0, 0.25, 0.5, 0.75, 1]) { const r = a.teken(t); if (!r.svg.startsWith('<svg') || !r.tekst) fout(`animatie ${naam}: geen beeld of tekst bij t = ${t}`); }
+for (const r of regels) console.log(`${fouten ? '  ' : 'ok'}  ${r.lab.naam}: ${r.n} stappen · ${r.snap} × Ik snap het nog niet (gem. ${r.ws} woorden) · ${r.meer} × Leg me meer uit (gem. ${r.wm} woorden) · ${r.zonder.length} zonder knop`);
+if (process.argv.includes('--verslag')) for (const r of regels) { console.log(`\n### ${r.lab.naam} (${r.lab.vak})`); r.zonder.forEach(z => console.log('- ' + z)); }
+process.exit(fouten ? 1 : 0);

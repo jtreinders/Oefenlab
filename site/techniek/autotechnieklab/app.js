@@ -1,6 +1,6 @@
 import { clamp, sampleStep } from './model.js';
 import { lessons, settingsFor } from './lessen.js';
-import { draw } from './beeld.js';
+import { draw, viewBox } from './beeld.js';
 import { graphs, simulation, spatialContext, number, readings, describe } from './meting.js';
 import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, decimalen } from './oefenmodel.js';
@@ -163,6 +163,7 @@ function seek(next, announce = false) {
   if (mode === 'vrij') state().position = index;
   if (mode === 'uitleg') state().lessonPosition = index;
   const frame = frames[index];
+  picture.setAttribute('viewBox', viewBox(id));
   picture.innerHTML = draw(id, frame, { ...spatial, index });
   picture.setAttribute('role', 'img');
   time.value = index;
@@ -495,7 +496,8 @@ function practiceScene() {
   const params = ov ? ov.params : Object.fromEntries(m.inputs.map(f => [f.id, f.value]));
   const r = m.model(params, ov ? ov.t : m.oefenen.tijd);
   $('#beeldtitel').textContent = lesson().visual;
-  picture.innerHTML = draw(id, r.frame, { ...r.spatial, index: r.frames.indexOf(r.frame), punten: Boolean(ov?.labelsUit), zonderStatus: Boolean(ov?.dek.has('Slip zonder ABS')) });
+  picture.setAttribute('viewBox', viewBox(id));
+  picture.innerHTML = draw(id, r.frame, { ...r.spatial, oefenen: true, index: r.frames.indexOf(r.frame), punten: Boolean(ov?.labelsUit), zonderStatus: Boolean(ov?.dek.has('Slip zonder ABS')) });
   oefen.decoreer(picture);
   if (!ov?.labelsUit) picture.setAttribute('role', 'img');
   $('#caption').textContent = ov?.dek.size ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : describe(id, r.frame);

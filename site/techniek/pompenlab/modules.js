@@ -4,6 +4,7 @@ import {centrifugal, gear, reciprocating, cavitation} from './model.js';
 import {centrifugalView, gearView, pistonView, pumpChart, pulseChart} from './beeld.js';
 import {questions} from './vragen.js';
 import {oefenvragen} from './oefenvragen.js';
+import {stromingslessen} from './stromingslessen.js';
 
 const rpm=R('n','Toerental','omw/min',1500,0,2400,50);
 const resistance=R('k','Leidingweerstand','m/(m³/h)²',0.033,0.008,0.1,0.001);
@@ -74,7 +75,7 @@ export const modules = [
     inputs:[R('suction','Totale druk vóór zuigleiding','kPa absoluut',61,8,150),R('temp','Watertemperatuur','°C',60,5,90),rpm,R('k','Zuigleidingweerstand','m/(m³/h)²',0.018,0.001,0.075,0.001)],
     overlays:['Druk','Geen'],
     steps:[
-      ['Dampvorming','De druk daalt in de zuigleiding en bij het waaieroog. Onder de dampdruk verdampt plaatselijk vloeibaar water. De bellen bevatten waterdamp.',0.18,'Druk'],
+      ['Dampvorming','De druk daalt in de zuigleiding en bij het waaieroog. Onder de dampdruk verdampt plaatselijk vloeibaar water. De bellen bevatten waterdamp. Aangezogen lucht kan ook bellen geven, maar die ontstaan door lucht die van buiten binnenkomt en staan los van de dampdruk.',0.18,'Druk'],
       ['Implosie en schade','Verder naar buiten stijgt de druk. De damp condenseert en een bel klapt in. Dicht bij metaal kan dit putjes veroorzaken.',0.55],
       ['NPSH-marge','NPSH beschikbaar is de totale zuighoogte boven de dampdruk bij de pomp. Vergelijk met de vereiste NPSH. In de praktijk geeft de fabrikant NPSH₃ bij 3% afname in opvoerhoogte. Gebruik een extra marge.',0.8]
     ],
@@ -87,16 +88,19 @@ export const modules = [
     id:'pompkarakteristieken',title:'Pompkarakteristieken',
     summary:'Het snijpunt van de pomp- en systeemkromme bepaalt het werkpunt.',
     inputs:[rpm,resistance,C('arrangement','Opstelling',['Eén pomp','Serie','Parallel'])],
-    overlays:['Opvoerhoogte','Rendement','Vermogen'],
+    overlays:['Opvoerhoogte','Rendement','Vermogen','Pompdoorsnede'],
     steps:[
       ['Werkpunt','De dalende lijn geeft de opvoerhoogte die de pomp levert. De stijgende lijn geeft de hoogte die de leiding vraagt. Beide waarden zijn gelijk bij het werkpunt.',0.1],
       ['Van lijn naar meting','Verhoog de leidingweerstand. De systeemkromme wordt steiler. Volg het werkpunt richting kleiner debiet.',0.3],
-      ['Serie en parallel','In serie telt de opvoerhoogte bij gelijk debiet op. Parallel tellen de debieten bij gelijke opvoerhoogte op. Beide opstellingen krijgen door de leidingweerstand een nieuw werkpunt.',0.5]
+      ['Serie en parallel','In serie telt de opvoerhoogte bij gelijk debiet op. Parallel tellen de debieten bij gelijke opvoerhoogte op. Beide opstellingen krijgen door de leidingweerstand een nieuw werkpunt.',0.5],
+      ['Van werkpunt naar pomp', 'Open de pompdoorsnede. In serie zie je één van beide pompen met het volledige debiet. Parallel zie je één pomp met de helft van het totale debiet.',0.7,'Pompdoorsnede']
     ],
     model:p=>centrifugal(p),
-    speed:()=>0,
+    speed:p=>0.62*p.n/1500,
     metrics:r=>[...pumpMetrics(r),M('Asvermogen',r.shaft,'W',0)],
-    draw:(p,r,t,v)=>pumpChart(p,r,v)
+    draw:(p,r,t,v)=>v.overlay==='Pompdoorsnede'
+      ? centrifugalView(p, p.arrangement==='Parallel'?{...r,q:r.q/2}:r, t, {...v,overlay:'Geen'})
+      : pumpChart(p,r,v)
   }
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=pumpCalculations[module.id];module.oefenen=oefenvragen[module.id];});
@@ -124,3 +128,5 @@ const onderzoek = {
 for (const module of modules) {
   if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
 }
+
+modules.push(...stromingslessen);

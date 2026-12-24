@@ -93,10 +93,13 @@ ${arrow(156,202,156,220,HEAT)}${arrow(201,202,201,220,HEAT)}
 ${text(180,238,'Rookgassen gaan afgekoeld verder','middle',HOT,11)}
 `);
 }
+// Een blad van opzij gezien: de top beschrijft een cirkel om de as. Bladen aan de achterkant zie je niet.
+const turbineBlad=(x,R,graden)=>{const a=graden*Math.PI/180;if(Math.cos(a)<.05)return '';const v=8*Math.sin(a),h=R*Math.sin(a),b=4.5*Math.cos(a)+1;
+return `M${x-3} ${(116+v-b*.7).toFixed(1)} L${x+12} ${(116+h-b).toFixed(1)} V${(116+h+b).toFixed(1)} L${x-3} ${(116+v+b*.7).toFixed(1)}Z`;};
 function turbineDetail(){
 let stages='';
 for(let i=0;i<4;i++){let x=104+i*49,h=27+i*8;let t=116-h,b=110+h; stages+=`<g><path d="M${x-15} ${t} Q${x-13} ${t+7} ${x-3} 105 L${x-9} 105 Q${x-22} ${t+7} ${x-22} ${t}Z M${x-15} ${b} Q${x-13} ${b-7} ${x-3} 127 L${x-9} 127 Q${x-22} ${b-7} ${x-22} ${b}Z" fill="#d7a979" stroke="#744b2b" stroke-width="1.3"/>
-<path data-turbine-blade="${i}" d="M${x-4} 108 Q${x+10} ${t+17} ${x+5} ${t+6} L${x+14} ${t+3} Q${x+18} ${t+22} ${x+5} 108Z M${x-4} 124 Q${x+10} ${b-17} ${x+5} ${b-6} L${x+14} ${b-3} Q${x+18} ${b-22} ${x+5} 124Z" fill="#8ca7b8" stroke="${INK}" stroke-width="1.4"/></g>`;}
+${Array.from({length:12},(_,k)=>`<path data-turbine-blade="${i}" data-tip="${116-t-3}" data-x="${x}" data-hoek="${k*30}" d="${turbineBlad(x,116-t-3,k*30)}" fill="#8ca7b8" stroke="${INK}" stroke-width="1.1"/>`).join('')}</g>`;}
 return svg('turbine',254,'Stoomturbine, axiale doorsnede. Stoom stroomt tussen vaste leidschoepen en bewegende rotorschoepen rondom de as. De schoepen worden naar rechts groter; afgekoelde stoom verlaat de turbine naar beneden en gaat naar de condensor. De draaiende as drijft de generator aan.',`
 ${pipe('M7 142 H58 V131 H82','#f4e3d6',17)}${pipe('M271 166 V211 H332','#dce9f2',17)}
 <path d="M72 85 L289 49 V181 L72 146Z" fill="#b7c6d1" stroke="${INK}" stroke-width="2.8"/><path d="M78 92 L281 58 V172 L78 141Z" fill="#e3f0f6" stroke="#7b95a9" stroke-width="1.2"/>
@@ -160,6 +163,8 @@ for(const el of root.querySelectorAll('svg[data-centrale-detail]')){
  attr('[data-flux-forward]',{visibility:Math.cos(rad)>=0?'visible':'hidden'});
  attr('[data-flux-backward]',{visibility:Math.cos(rad)<0?'visible':'hidden'});
  attr('[data-flux]',{'stroke-dashoffset':(t*22*(Math.cos(rad)>=0?-1:1))%11});
+ for(const n of el.querySelectorAll('[data-turbine-blade]'))n.setAttribute('d',turbineBlad(Number(n.getAttribute('data-x')),Number(n.getAttribute('data-tip')),Number(n.getAttribute('data-hoek'))+phase/4));
+ for(const n of el.querySelectorAll('[data-drip]'))n.setAttribute('transform',`translate(0 ${((t*20+Number(n.getAttribute('data-drip')))%Number(n.getAttribute('data-val'))).toFixed(1)})`);
  attr('[data-flow]',{'stroke-dashoffset':-((t*18)%10)});
  for(const d of el.querySelectorAll('[data-rain]')){
   let off=Number(d.getAttribute('data-rain')),y=((t*34+off)%156+156)%156;d.setAttribute('transform',`translate(0 ${y})`);d.querySelector('path').setAttribute('fill',y<68?HOT:COOL);}

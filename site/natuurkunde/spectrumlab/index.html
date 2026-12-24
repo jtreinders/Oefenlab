@@ -27,14 +27,9 @@
 .formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
-@media (max-width:880px){.stage{height:340px}body.vraag-actief .stage{height:150px}}
-@media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;left:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
-  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
-}
+@media (max-width:880px){.stage{height:340px}}
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -53,12 +48,12 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Waterstofatoom en spectrum">
+    <aside class="viewer-card beeld-klein knop-links" aria-label="Waterstofatoom en spectrum">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 540" role="img" aria-label="Waterstofatoom met banen en een spectrum met lijnen"></svg></div>
       <div class="vbar">
         <span class="seg" id="weergave" role="group" aria-label="Weergave van het atoom"><button type="button" data-w="atoom" aria-pressed="true">Atoom</button><button type="button" data-w="niveaus" aria-pressed="false">Energieniveaus</button></span>
         <span class="grow"></span>
-        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
       <div class="legend" id="legenda"></div>
       <div class="caption" id="caption" aria-live="polite"></div>

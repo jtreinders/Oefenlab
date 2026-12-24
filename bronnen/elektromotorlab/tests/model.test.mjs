@@ -112,3 +112,21 @@ test('de gelijkstroomproef meet meer gemiddelde stroom bij meer last', async () 
   assert.ok(Math.abs(zwaar.wgem) < Math.abs(licht.wgem));
   assert.deepEqual(dcBelastingsproef(6, .012).stand, zwaar);
 });
+
+test('zuidpool heeft dezelfde groene kleur als in Magnetisme', async () => {
+  const {readFileSync} = await import('node:fs');
+  const lees = f => readFileSync(new URL('../../../site/' + f, import.meta.url), 'utf8');
+  const groen = lees('natuurkunde/magnetismelab/index.html').match(/GROEN='(#[0-9a-f]{6})'/)[1];
+  assert.equal(lees('techniek/elektromotorlab/app.js').match(/\bZ: '(#[0-9a-f]{6})'/)[1], groen);
+});
+
+test('NaSk-route: tegel, terug-link en niveaus 2 tot en met 4', async () => {
+  const {readFileSync} = await import('node:fs');
+  const lees = f => readFileSync(new URL('../../../site/' + f, import.meta.url), 'utf8');
+  assert.match(lees('onderdelen.js'), /vak: "natuurkunde"[^}]*bestand: "techniek\/elektromotorlab\/\?route=nask"/);
+  assert.match(lees('techniek/elektromotorlab/index.html'), /get\('route'\) === 'nask'\) document\.body\.dataset\.terug = 'natuurkunde'/);
+  assert.match(lees('techniek/elektromotorlab/app.js'), /NASK \? LEVELS\.filter\(l => \[2, 3, 4\]\.includes\(l\.id\)\) : LEVELS/);
+  // De vragen op de route gaan alleen over de gelijkstroommotor.
+  for (const level of [2, 3, 4]) for (let i = 0; i < 300; i++)
+    assert.doesNotMatch(JSON.stringify(M.maakVraag(level)), /borstelloze|draaistroom|draaiveld|driehoek/i);
+});

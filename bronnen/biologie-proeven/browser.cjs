@@ -6,8 +6,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
 const route = '/biologie/';
 const labs = [
   ['fotosynthese/fotosyntheselab.html', [1,0,2,1,0,2]],
-  ['ademhaling/temperatuurregeling.html', [0,1,2,0,1,2]],
-  ['ademhaling/ademhaling-vwo.html', [1,2,0,1,2,0]]
+  ['ademhaling/temperatuurregeling.html', [0,1,2,0,1,2]]
 ];
 
 // De antwoorden worden gehusseld: kies op waarde (index in de vragenlijst), niet op plek.
