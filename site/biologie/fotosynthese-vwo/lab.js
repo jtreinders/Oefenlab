@@ -7,7 +7,7 @@ import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.
 
 await laadOrganen();
 startLab({
-  app: 'fotosynthese-vwo', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'factoren', 'spectrum', 'uitval', 'etmaal', 'tellen', 'merk', 'planten'], beschrijf,
+  app: 'fotosynthese-vwo', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'factoren', 'spectrum', 'uitval', 'etmaal', 'tellen', 'merk', 'planten', 'tekort', 'bloem'], beschrijf,
   vrijIntro: 'Volg licht, elektronen en koolstof door een chloroplast. Verander daarna één ding en voorspel wat er gebeurt.',
   start: { scene: { type: 'proces', id: 'overzicht' }, titel: 'Fotosynthese van dichtbij', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
