@@ -219,7 +219,41 @@ function reactieBeeld(s) {
   };
 }
 
+// Uitsluitend een didactisch telvoorbeeld voor de uitleg; geen gemeten O₂-snelheden.
+// De bestaande regeling van licht, CO₂, temperatuur en scores blijft apart.
+function zuurstofBalansBeeld(s) {
+  const gemaakt = s.balansGelijk ? 2 : s.dag === 'dag' ? 6 : 0;
+  const verbruikt = 2;
+  const netto = gemaakt - verbruikt;
+  const moment = s.balansGelijk ? 'Weinig licht (even snel)' : s.dag === 'dag' ? 'Genoeg licht' : 'Donker';
+  const richting = netto > 0 ? `${netto} naar buiten` : netto < 0 ? `${-netto} naar binnen` : 'Geen netto opname of afgifte';
+  const lijn = (y, waarde, kleur) => {
+    // Eén denk-eenheid heeft steeds dezelfde pijllengte; nul heeft geen pijlpunt.
+    const begin = 18, einde = begin + 54 * Math.abs(waarde);
+    return `<path d="M18 ${y}H342" stroke="#d5dfe6" stroke-width="10" stroke-linecap="round"/>${waarde === 0 ? '' : pijl(waarde > 0 ? begin : einde, y, waarde > 0 ? einde : begin, y, kleur, 8)}`;
+  };
+  const uitwisseling = netto > 0 ? 'Netto gaat zuurstof uit het blad en CO₂ erin.' : netto < 0 ? 'Netto gaat zuurstof het blad in en CO₂ eruit.' : 'In dit voorbeeld is er geen netto gaswisseling van O₂ of CO₂, terwijl beide processen doorgaan.';
+  return {
+    beeld: svg(`${moment}. In dezelfde tijd maakt fotosynthese ${gemaakt} denk-eenheden zuurstof; verbranding gebruikt ${verbruikt}. Netto ${richting}.`, `
+      <rect x="1" y="1" width="358" height="239" rx="8" fill="#f1f5f8" stroke="#d5dfe6"/>
+      <g font-size="16">
+        <text x="18" y="23" font-weight="700">${moment} · zuurstof (O₂)</text>
+        <text x="18" y="43" font-size="13">Voorbeeld in een gelijke tijd, geen meting</text>
+        <text x="18" y="70" font-weight="700">Gemaakt door fotosynthese: ${gemaakt}</text>
+        ${lijn(88, gemaakt, '#17703f')}
+        <text x="18" y="121" font-weight="700">Verbruikt door verbranding: ${verbruikt}</text>
+        ${lijn(139, -verbruikt, '#8a5a00')}
+        <path d="M18 160H342" stroke="#a8b6c0"/>
+        <text x="18" y="182" font-weight="700">Netto: ${gemaakt} − ${verbruikt} = ${String(netto).replace('-', '−')}</text>
+        ${lijn(201, netto, '#294a8d')}
+        <text x="18" y="226" font-weight="700">${richting}</text>
+      </g>`, 360, 241),
+    tekst: uitwisseling
+  };
+}
+
 function vergelijkBeeld(s) {
+  if (s.toonBalans) return zuurstofBalansBeeld(s);
   const dag = s.dag === 'dag';
   const uit = '#55647e';
   return {
@@ -566,8 +600,9 @@ startProef({
     ]},
     {naam:'Fotosynthese en verbranding',stappen:[
       ['Verbranding','<p>Elke levende cel heeft energie nodig. Die haalt de cel uit glucose. Dat heet <strong>verbranding</strong> of <strong>dissimilatie</strong>: grote stoffen worden afgebroken.</p><p><strong>glucose + zuurstof → koolstofdioxide + water + energie</strong></p>',{zicht:'vergelijk',dag:'dag'}],
-      ['Overdag','<p>Overdag lopen beide processen. Bij genoeg licht gaat de fotosynthese sneller dan de celademhaling.</p><p>Dan neemt het blad netto CO₂ op en geeft het zuurstof af. Bij zwak licht kan de richting omkeren.</p>',{zicht:'blad',dag:'dag'}],
-      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Dan neemt de plant zuurstof op en geeft hij CO₂ af, net als een dier.</p>',{zicht:'vergelijk',dag:'nacht'}]
+      ['Overdag','<p>Overdag lopen beide processen: fotosynthese maakt zuurstof en verbranding verbruikt zuurstof.</p><p><strong>Netto betekent het verschil.</strong> Lees in het voorbeeld hoeveel zuurstof er in dezelfde tijd gemaakt en gebruikt wordt: 6 − 2 = 4 eenheden over. Die gaan netto naar buiten; CO₂ gaat netto naar binnen.</p><p>Bij zwak licht kan de richting ook omkeren.</p>',{zicht:'vergelijk',dag:'dag',toonBalans:true}],
+      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Kijk naar de pijlen: 0 gemaakt en 2 gebruikt. De plant neemt netto 2 eenheden zuurstof op uit de lucht en geeft CO₂ af.</p>',{zicht:'vergelijk',dag:'nacht',toonBalans:true}],
+      ['Evenveel gemaakt als verbruikt','<p>Bij een bepaalde zwakke lichtsterkte kan fotosynthese even snel gaan als verbranding. In dit voorbeeld wordt 2 eenheden zuurstof gemaakt én verbruikt.</p><details class="foto-ruimtelijk"><summary>Controleer: netto nul. Stoppen beide processen?</summary><p><strong>Antwoord: nee. Netto is 0.</strong> Beide processen gaan door. De plant gebruikt precies de zuurstof die hij maakt. Netto = gemaakt − verbruikt = 2 − 2 = 0. Ook voor CO₂ houden beide stromen elkaar in dit voorbeeld in evenwicht. Dit heet het compensatiepunt.</p></details>',{zicht:'vergelijk',dag:'dag',toonBalans:true,balansGelijk:true}]
     ]},
     {naam:'Verdieping (havo/vwo): licht vangen',stappen:[
       ['De bladgroenkorrel','<p>In de <strong>chloroplast</strong> (bladgroenkorrel) zit bladgroen, of chlorofyl. Het vangt licht op in de membranen van de thylakoïden: platte zakjes die op stapels liggen.</p>',{zicht:'korrel'}],

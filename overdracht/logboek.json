@@ -13552,5 +13552,24 @@
       "natuurkunde/waterlab/beeld/ijzel.webp",
       "natuurkunde/waterlab/beeld/rijp.webp"
     ]
+  },
+  {
+    "id": "fotosynthese-zuurstofbalans",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese: zuurstof maken én gebruiken",
+    "omschrijving": "Vergelijk zuurstofproductie en verbruik bij licht, donker en een gelijke balans. De animatie toont de nettorichting en de uitleg licht de berekening toe.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2007
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js"
+    ]
   }
 ]
