@@ -12795,5 +12795,27 @@
       "frans/grammatica/passe-compose-imparfait.js",
       "frans/grammatica/audio/passe-compose-imparfait.js"
     ]
+  },
+  {
+    "id": "zintuigen",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zintuigen",
+    "omschrijving": "Bekijk van dichtbij hoe haarcellen, staafjes en reukcellen een prikkel omzetten in een signaal. Verander toon en kleur, knip een gezichtsbaan door en vind je eigen blinde vlek.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2224
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/index.html",
+      "biologie/zintuigen/lab.js",
+      "biologie/zintuigen/vragen.js",
+      "biologie/zintuigen/inhoud.js"
+    ]
   }
 ]

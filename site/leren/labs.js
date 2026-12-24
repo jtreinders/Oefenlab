@@ -145,6 +145,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'haarvaten', ld: ['vaten', 'stolling', 'storing', 'vocht', 'lymfe', 'ziekte'] }] },
   { id: 'zenuwstelsel', titel: 'Zenuwstelsel en reflexen', vak: 'biologie', bestand: '../biologie/zenuwstelsel/index.html', oefen: 'tab',
     banken: [{ bank: 'zenuwstelsel', ld: ['bouw', 'hersenen', 'banen', 'reflex', 'meten', 'autonoom'] }] },
+  { id: 'zintuigen', titel: 'Zintuigen', vak: 'biologie', bestand: '../biologie/zintuigen/index.html', oefen: 'tab',
+    banken: [{ bank: 'zintuigen', ld: ['prikkel', 'evenwicht', 'gehoor', 'oog', 'licht', 'zien'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
