@@ -186,14 +186,27 @@ const sectionDefs = `<defs>
   </marker>
 </defs>`;
 
+// De verarmingslaag wordt breder als de sperspanning stijgt (ongeveer met de wortel) en smal als de diode geleidt. Niet op schaal.
+export function depletionWidth(f, max = 12) {
+  if (f.phase === 'conduct') return 16;
+  if (f.junction === undefined) return 45;
+  return f.junction >= 0 ? 45 - 29 * Math.min(1, f.junction / 0.7) : 45 + 65 * Math.sqrt(Math.min(1, -f.junction / max));
+}
+// Vrije ladingdragers: gaten (open) in P, elektronen (gevuld) in N. In de verarmingslaag zitten ze niet.
+const carriers = (kind, from, to, count, y = 100) => Array.from({length: count}, (_, i) => {
+  const kolom = Math.floor(i / 2), n = Math.ceil(count / 2), x = from + 5 + (to - from - 10) * (kolom + (i % 2 ? .75 : .25)) / n;
+  return `<circle class="${kind}" cx="${x}" cy="${y + (i % 2 ? 8 : 0)}" r="3.4"/>`;
+}).join('');
+const carrierKey = y => `<circle class="hole" cx="160" cy="${y - 5}" r="4"/><circle class="electron" cx="262" cy="${y - 5}" r="4"/>` + text(196,y,'gaten') + text(324,y,'elektronen');
+
 function junction(f, p) {
-  const size = {conduct: 16, reverse: 100, threshold: 45}[f.phase];
+  const size = depletionWidth(f, p.voltage);
   const parts = layer(77,70,346,104,'frame') +
-    layer(100,91,150,62,'p-type','P · anode') + layer(250,91,150,62,'n-type','N · kathode') +
-    layer(250 - size / 2,91,size,62,'depletion') + layer(63,108,38,27,'metal') + layer(400,108,38,27,'metal') +
+    layer(100,91,150,62,'p-type','P · anode',60) + layer(250,91,150,62,'n-type','N · kathode',60) +
+    layer(250 - size / 2,91,size,62,'depletion') + carriers('hole', 104, 246 - size / 2, 12) + carriers('electron', 254 + size / 2, 396, 12) + layer(63,108,38,27,'metal') + layer(400,108,38,27,'metal') +
     path('250,153 V190') + text(250,213,'Verarmingslaag');
   return (p.direction < 0 ? `<g transform="translate(500 0) scale(-1 1)">${parts.replace(/<text[^>]*>[^<]*<\/text>/g,'')}</g>` +
-    text(175,127,'N · kathode') + text(325,127,'P · anode') + text(250,213,'Verarmingslaag') : parts) +
+    text(175,60,'N · kathode') + text(325,60,'P · anode') + text(250,213,'Verarmingslaag') : parts) + carrierKey(236) +
     (f.phase === 'conduct' ? flow('65,142 H434', p.direction < 0) : '');
 }
 
@@ -211,16 +224,16 @@ function silicon(f, p) {
   const frame = layer(87,58,326,141,'frame');
   const mos = p.device === 'mos';
   if (mos) {
-    return frame + layer(108,105,284,70,'p-type','P-substraat',158) +
+    return frame + layer(108,105,284,70,'p-type','P-substraat',170) +
       layer(112,105,76,25,'n-type','N+') + layer(312,105,76,25,'n-type','N+') +
       layer(182,93,136,10,'insulator') + layer(192,75,116,17,'metal') +
-      path('250,75 V52 M150,104 V72 M350,104 V72') +
+      path('250,75 V52 M150,104 V72 M350,104 V72') + [[113,136],[164,187],[313,336],[364,387]].map(([a,b]) => carriers('electron',a,b,3,113)).join('') + carriers('hole',114,386,16,140) + carrierKey(245) +
       text(150,45,'Source') + text(250,45,'Gate') + text(350,45,'Drain') +
       (f.current ? layer(187,105,126,15,'channel') + flow('350,72 V114 H150 V72') : '') +
       text(250,224,'Geïsoleerde gate en N-kanaal');
   }
   return frame + layer(113,81,75,81,'n-type','N') + layer(188,81,65,81,'p-type','P') +
-    layer(253,81,134,81,'n-type','N') + path('150,81 V55 M220,162 V183 M325,81 V55') +
+    layer(253,81,134,81,'n-type','N') + path('150,81 V55 M220,162 V183 M325,81 V55') + carriers('electron',115,186,8,92) + carriers('hole',190,251,6,92) + carriers('electron',255,385,12,92) + (f.current ? carriers('electron',190,251,4,146) : '') + carrierKey(245) +
     text(150,45,'Emitter') + text(220,222,'Basis') + text(325,45,'Collector') +
     (f.current ? flow('325,56 V132 H150 V56') + flow('220,183 V132 H150', false, true) : '');
 }
@@ -272,7 +285,7 @@ export function crossSection(id, f, p, stage, visualAngle, converterPart) {
   const parts = {
     diode: () => junction(f,p),
     brug: () => p.capacitance ? plates(f.output, f.capacitor, p.voltage) :
-      junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1}),
+      junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1, voltage: p.voltage}),
     schakelaar: () => silicon(f,p),
     pwm: () => dcRotor(visualAngle, f.speed, f.current),
     'h-brug': () => dcRotor(visualAngle, f.speed, f.current),
