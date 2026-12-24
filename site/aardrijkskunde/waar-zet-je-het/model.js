@@ -7,7 +7,7 @@ export const BOUW = {
   zee: { naam: 'Windpark op zee', twh: 4, euro: 3.5, gw: 1, op: 'z' }, molen: { naam: 'Windmolens op land', twh: 1.25, euro: .7, gw: .5, op: 'lnwk' },
   zon: { naam: 'Zonnepark', twh: .9, euro: .7, gw: 1, op: 'lnwk' }, dak: { naam: 'Zon op daken', twh: .9, euro: 1, gw: 1, op: 's' }, kern: { naam: 'Kerncentrale', twh: 11.7, euro: 14, gw: 1.5, op: 'h' }
 };
-export const MENSEN = { dorp: { naam: 'Bewoner', start: 74 }, visser: { naam: 'Visser', start: 80 }, boer: { naam: 'Boer', start: 74 }, natuur: { naam: 'Boswachter', start: 68 }, fabriek: { naam: 'Fabriek', start: 28 }, student: { naam: 'Student', start: 26 } };
+export const MENSEN = { dorp: { naam: 'Bewoner', start: 74 }, visser: { naam: 'Visser', start: 80 }, boer: { naam: 'Boerin', start: 74 }, natuur: { naam: 'Boswachter', start: 68 }, fabriek: { naam: 'Fabriek', start: 28 }, student: { naam: 'Student', start: 26 } };
 export const MID = Object.keys(MENSEN), DOEL = { vmbo: { twh: 35, euro: 38, min: 40 }, hv: { twh: 42, euro: 40, min: 45 } };
 export function mag(b, v) { // null als het mag, anders de reden
   if (BOUW[b].op.includes(v.t)) return b === 'kern' && !['Borssele', 'Maasvlakte', 'Eemshaven'].includes(v.naam) ? 'Hier is geen plek bekeken voor een grote kerncentrale. Zoek een haven aan zee met veel koelwater.' : null;
