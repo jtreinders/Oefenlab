@@ -22,8 +22,7 @@ const HULP={
   'cg-hoeken':{
     snap:`<p>Probeer het eerst met getallen waarbij je de hoek zo ziet.</p>
 <ul><li>Het getal i ligt recht boven 0: een hoek van 90°. Dan is i · i een hoek van 90° + 90° = 180°. Dat is de negatieve reële as. En inderdaad: i² = −1.</li>
-<li>Het getal 1 + i heeft een hoek van 45°. Dan heeft (1 + i)² een hoek van 90°: het ligt op de imaginaire as. Reken na: (1 + i)² = 1 + 2i + i² = 2i.</li></ul>
-<p>In de stap staan afgeronde hoeken. Nauwkeuriger is het 26,57° + 71,57° = 98,13°. Tel je de afgeronde hoeken op, dan kom je op 98,2°. Dat verschil komt alleen door het afronden.</p>`,
+<li>Het getal 1 + i heeft een hoek van 45°. Dan heeft (1 + i)² een hoek van 90°: het ligt op de imaginaire as. Reken na: (1 + i)² = 1 + 2i + i² = 2i.</li></ul>`,
     meer:`<p>Waarom tellen de hoeken op? Schrijf een complex getal met zijn afstand r en zijn hoek φ:</p>
 <p class="uh-som">z = r · (cos φ + i · sin φ)</p>
 <p>Vermenigvuldig je twee van zulke getallen en werk je de haakjes uit, dan staan er precies de somformules uit de goniometrie: cos(α + β) en sin(α + β). De afstanden vermenigvuldig je, de hoeken tel je op.</p>
