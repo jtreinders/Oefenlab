@@ -151,6 +151,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'dna-kopieren', ld: ['bouw', 'replicatie', 'mtdna', 'pcr', 'profiel', 'sequencen'] }] },
   { id: 'dna-naar-eiwit', titel: 'Van DNA naar eiwit', vak: 'biologie', bestand: '../biologie/dna-naar-eiwit/index.html', oefen: 'tab',
     banken: [{ bank: 'dna-naar-eiwit', ld: ['transcriptie', 'splicing', 'translatie', 'code', 'mutatie', 'herstel'] }] },
+  { id: 'dna-veranderen', titel: 'DNA veranderen en veredelen', vak: 'biologie', bestand: '../biologie/dna-veranderen/index.html', oefen: 'tab',
+    banken: [{ bank: 'dna-veranderen', ld: ['knippen', 'modificeren', 'crispr', 'aanpassen', 'voortplanting', 'vergelijken'] }] },
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
