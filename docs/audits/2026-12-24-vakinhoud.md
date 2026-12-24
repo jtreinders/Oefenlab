@@ -1,6 +1,6 @@
 # Audit Vakinhoud, uitleg en nakijken, 24-12-2026 (nulmeting natuurkunde en scheikunde)
 
-- **Standaard:** [vakinhoud.md](standaarden/vakinhoud.md), versie 24 december 2026
+- **Standaard:** [vakinhoud.md](standaarden/vakinhoud.md), versie 24 december 2026, regels V1 tot en met V11. De regels V12 tot en met V14 (hulpknoppen bij een uitlegstap, #2278) zijn dezelfde avond na deze meting toegevoegd en zijn niet beoordeeld.
 - **Commit van main:** `b4376147` (eerste ronde) en `23c4bb65` (tweede ronde, dezelfde dag)
 - **Bekeken:** alle 83 tegels van natuurkunde en scheikunde. 43 volledig, 37 deels en 3 alleen bekeken (Straling en twee keer Reflections). De tabel *Voortgang per onderdeel* onderaan zegt per tegel wat er is gedaan en wat niet.
 - **Niet bekeken of niet te testen:**
@@ -171,7 +171,7 @@ De nulmeting is rond: elke tegel is bekeken. Bij de volgende audit (maart 2027) 
 
 - Verander niets in `site/`. Herstel begint na akkoord van JT, eerst de A-punten.
 - Per lab: uitleg lezen (`walk.py` of `uitleg.py`), vragen genereren (`gen.mjs`, `kern.mjs`, `kern2.mjs`, `fam.mjs`, `uni.mjs`, `ronde.mjs` of `maak.mjs`, afhankelijk van de opbouw), een steekproef met de hand narekenen, de afrondproef en de invoerproef doen (`rond.mjs`, `lees.mjs`) en het punt in de code bevestigen. Uitleg bij de scripts: [controles/audits/vakinhoud/](../../controles/audits/vakinhoud/README.md).
-- Nog te doen in de browser: antwoorden echt in het invoerveld typen (komma, punt, eenheid, bekende denkfouten) en kijken welke hulp er komt. Dat is regel V7 en V8; die zijn in deze nulmeting niet beoordeeld.
+- Nog te doen in de browser: antwoorden echt in het invoerveld typen (komma, punt, eenheid, bekende denkfouten) en kijken welke hulp er komt. Dat is regel V7 en V8; die zijn in deze nulmeting niet beoordeeld, net als V12 tot en met V14.
 - De labs van één groot bestand komen uit één bron: `bronnen/stoffenlab/`. Bekijk de bron één keer.
 - Nieuwe punten komen in een nieuw rapport en als vinkje in het issue van het vak (#2269, #2270).
 
