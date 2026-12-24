@@ -11,6 +11,7 @@ Een audit is iets anders dan de controle bij een pull request. Die controle kijk
 | Knoppen en bediening | Doet elke knop wat erop staat? | [knoppen.md](standaarden/knoppen.md) | januari en juli |
 | Informatie voor de docent | Klopt het blok *Voor de docent* en heeft een collega er iets aan? | [docentinformatie.md](standaarden/docentinformatie.md) | februari en augustus |
 | Oefentoetsen | Is elk lab verwerkt in de oefentoetsen en kloppen de vragen? | [oefentoetsen.md](standaarden/oefentoetsen.md) | maart en september |
+| Vakinhoud, uitleg en nakijken | Leert de leerling het juiste en telt elk goed antwoord als goed? | [vakinhoud.md](standaarden/vakinhoud.md) | maart en september |
 | Afbeeldingen en media | Is elk beeld juist, scherp, nuttig en vrij te gebruiken? Ziet het er professioneel uit? | [afbeeldingen.md](standaarden/afbeeldingen.md) en, in dezelfde ronde, [beeldkwaliteit.md](standaarden/beeldkwaliteit.md) | april en oktober |
 | Toegankelijkheid | Kan iedereen de site gebruiken, ook met toetsenbord of schermlezer? | [toegankelijkheid.md](standaarden/toegankelijkheid.md) | mei en november |
 | Animaties en simulaties | Klopt het beeld en zie je hoe het werkt? | [animaties.md](standaarden/animaties.md), bij de [simulatiestandaard](../SIMULATIESTANDAARD.md) | juni en december |
@@ -24,7 +25,7 @@ De volgorde heeft een reden. Knoppen gaan eerst, want een kapotte knop houdt een
 
 ## 2. Rooster
 
-- **Eén audit per maand**, op de 15e. Zo komt elke audit twee keer per jaar langs. Een geplande taak van Claude voert de audit van die maand uit. Die taak maakt alleen een rapport en herstelpunten en verandert niets aan de site.
+- **Eén audit per maand**, op de 15e. In maart en september zijn het er twee, omdat oefentoetsen en vakinhoud bij elkaar horen. Zo komt elke audit twee keer per jaar langs. Een geplande taak van Claude voert de audit van die maand uit. Die taak maakt alleen een rapport en herstelpunten en verandert niets aan de site.
 - **Eerst herstellen, dan opnieuw meten.** Staan er van dezelfde audit nog A-punten open, dan gaat herstel voor. De audit schuift een maand op. Zet dat in het logboek.
 - **Extra audit** als daar een reden voor is: een nieuwe standaard, een grote wijziging aan `site/gedeeld/`, of meer klachten over hetzelfde.
 

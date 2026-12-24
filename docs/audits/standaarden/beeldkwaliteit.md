@@ -8,7 +8,7 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. Oefenlab moet eruitzien 
 |---|---|---|
 | Q1 | Anatomie, perspectief, materiaal en techniek zijn geloofwaardig. | B |
 | Q2 | Er zijn geen misvormde of betekenisloze details, losse onderdelen of neptekst. | B |
-| Q3 | Het beeld is rustig en professioneel afgewerkt. | B |
+| Q3 | Het beeld is rustig en professioneel afgewerkt. Er is één hoofdonderwerp, en niet alles is even scherp en even sterk uitgewerkt. | B |
 | Q4 | De beelden binnen een app passen bij elkaar in stijl, kleur, detail en standpunt. | B |
 | Q5 | Er is genoeg variatie in personen, situaties en standpunten. | C |
 
@@ -43,6 +43,30 @@ Leert een leerling er iets verkeerds van, dan is het altijd een A-punt.
 | Tegel | Herkenbaar en onderscheidend |
 
 Een vereenvoudigd of gestileerd beeld is niet automatisch zwak.
+
+## Welke stijl bij welk beeld?
+
+Afgesproken op basis van de scores van JT op 24 december 2026. **Vast** betekent: zo maken we nieuwe beelden. **Proef** betekent: eerst laten zien, dan pas een hele serie.
+
+| Beeld | Stijl | Stand |
+|---|---|---|
+| Portret | Geschilderd. Eigen trekken: rimpels, grijze lokken, een moedervlek, een scheve lach. Rustige achtergrond. | Vast |
+| Los voorwerp, practicum | Realistisch, als een foto. Zichtbaar gebruikt. | Vast |
+| Doorsnede of landschap als uitleg | Schoolplaat, met rustige kleuren. | Vast |
+| Tegel | Het echte beeld uit de app. | Vast |
+| Nieuws of gebeurtenis | Eerst een echte vrije foto. Anders realistisch. | Proef |
+| Mensen in een ruimte of aan het werk | Realistisch. | Proef |
+| Gebouw, machine of interieur | Realistisch, met slijtage en verschillen. | Proef |
+
+**Dit maakt een beeld geloofwaardig:**
+- **Variatie** binnen een voorwerp (geen twee bakstenen gelijk) en tussen voorwerpen en mensen.
+- **Diepte:** het hoofdonderwerp is het scherpst. Verder weg is er minder detail, minder contrast en iets blekere kleur.
+- **Rust:** er zijn ook delen waar weinig gebeurt.
+- **Eén techniek** in het hele beeld, dus niet half foto en half tekening.
+- **Licht dat bij het weer past.** Bij een grijze lucht zijn schaduwen zacht en spiegelt water nauwelijks.
+- **Contact:** voeten zakken in de modder, kleding is vies van het werk, een last heeft gewicht.
+- **Een gewoon moment:** iemand staat half achter een ander, iets valt buiten het kader.
+- **Kloppen met de situatie:** na een orkaan zijn bomen kaal.
 
 ## Score
 
