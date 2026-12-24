@@ -41,3 +41,12 @@ export const MIST = {
   polymerase: { n: 'DNA-polymerase', zin: 'Er zijn alleen primers. Er groeit geen nieuwe streng.' },
   ligase: { n: 'ligase', zin: 'De leidende streng is af. In de volgende streng blijven breuken zitten.' }
 };
+/** eDNA: stukjes DNA uit zeewater vergelijken met bekende soorten. De volgordes zijn verzonnen. */
+export const SOORT = { haring: 'ATGCCTAGGATTCA', makreel: 'ATGACTTGCATTGA', bruinvis: 'TTGCCAAGCTTTGA', oorkwal: 'CAGTCTTGGACGCT' };
+export const WATER = ['ATGACTTGCATTGA', 'TTGCCAAGCTATGA', 'GACTGTACCTGGAC'];
+export const verschil = (a, b) => [...a].filter((x, i) => x !== b[i]).length;
+/** Beste soort bij een stukje; null als geen enkele soort op hoogstens één plek afwijkt. */
+export const beste = w => { const [n, k] = Object.entries(SOORT).map(([k, s]) => [verschil(w, s), k]).sort((a, b) => a[0] - b[0])[0]; return n <= 1 ? k : null; };
+/** SNP's: van 20 mensen per groep het aantal met de zeldzame base. Verzonnen getallen. */
+export const SNP = [{ v: 'A', z: 'G', met: 5, zonder: 6 }, { v: 'C', z: 'T', met: 14, zonder: 3 }, { v: 'G', z: 'A', met: 9, zonder: 8 }];
+export const procent = n => n / 20 * 100;
