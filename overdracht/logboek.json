@@ -12313,6 +12313,27 @@
     ]
   },
   {
+    "id": "hydrauliek-doorsneden-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in de onderdelen van een hefplatform",
+    "omschrijving": "Bij Hydrauliek zie je nu hoe de tandwielpomp, de ventielen, het filter en de manometer van binnen werken. Een loep vergroot elk onderdeel.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Hydrauliek",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2195
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/binnenbeeld.js",
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/leidingen.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
