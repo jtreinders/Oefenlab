@@ -12186,6 +12186,32 @@
     ]
   },
   {
+    "id": "biologie-in-beweging-20261224",
+    "publicatiedatum": null,
+    "titel": "Celdeling en placenta in beweging",
+    "omschrijving": "Je ziet een celdeling nu als één doorlopende beweging. In de placenta volg je zuurstof en voedingsstoffen van moeder naar kind, en in de darmvlokken zie je dat vetten een andere weg nemen dan suikers.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologie-labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhaling-tekeningen.js",
+      "biologie/cellen/cellen-app.js",
+      "biologie/cellen/cellen-tekeningen.js",
+      "biologie/gaswisseling/beeld.js",
+      "biologie/hormonen/beeld.js",
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "biologie/voortplanting/vp-app.js",
+      "biologie/voortplanting/vp-tekeningen.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",

@@ -579,6 +579,10 @@ F.dier = function (opt) {
     s += '<g class="vz"><path d="M200 180 C180 156 208 130 236 146 C262 160 260 200 238 210 C222 216 208 200 200 180 Z" fill="url(#dg-zak)" stroke="#5b7a95" stroke-width="2"/>' +
       '<path d="M330 200 C310 166 360 140 410 158 C450 172 450 222 410 232 C370 240 342 228 330 200 Z" fill="url(#dg-zak)" stroke="#5b7a95" stroke-width="2"/></g>';
     s += '<path d="M244 140 C260 124 312 124 330 140 C338 152 322 168 290 168 C258 168 238 156 244 140 Z" fill="url(#dg-long)" stroke="#b5485a" stroke-width="2"/>' + T(288, 114, 'long', 'middle', 'k vet halo');
+    /* de grote luchtweg loopt langs de long naar achteren; kleine takken verbinden de long met beide luchtzakken */
+    var hoofdweg = 'M240 160 C252 176 262 182 284 183 L330 186 L352 194', takken = 'M330 158 L346 172 M246 152 L236 166';
+    s += '<path d="' + hoofdweg + '" fill="none" stroke="#8a7a63" stroke-width="10" stroke-linecap="round"/><path d="' + hoofdweg + '" fill="none" stroke="#f6efe2" stroke-width="6" stroke-linecap="round"/><path d="' + takken + '" fill="none" stroke="#8a7a63" stroke-width="9" stroke-linecap="round"/><path d="' + takken + '" fill="none" stroke="#f6efe2" stroke-width="5" stroke-linecap="round"/>';
+    s += T(292, 208, 'luchtweg langs de long', 'middle', 'k halo');
     s += T(200, 238, 'voorste luchtzakken', 'middle', 'k halo') + T(396, 262, 'achterste luchtzakken', 'middle', 'k halo') + T(118, 168, 'luchtpijp', 'middle', 'k halo');
     s += '<g class="vp"></g><text class="vt vet" x="290" y="34" text-anchor="middle"></text>';
   } else if (soort === 'kikker') {
@@ -641,8 +645,8 @@ F.dier = function (opt) {
     }
     if (soort === 'vogel') {
       var vp = q(root, '.vp'), vt = q(root, '.vt'), zz = q(root, '.vz');
-      var IN1 = [[90, 112], [124, 116], [196, 150], [262, 152], [330, 168], [380, 196]], IN2 = [[300, 150], [262, 158], [230, 176]];
-      var UIT1 = [[390, 200], [340, 164], [300, 150], [262, 146]], UIT2 = [[226, 180], [196, 150], [124, 116], [86, 112]];
+      var IN1 = [[90, 112], [124, 116], [196, 150], [240, 160], [262, 181], [330, 186], [352, 194], [390, 200]], IN2 = [[316, 148], [262, 146], [246, 152], [236, 166], [226, 182]];
+      var UIT1 = [[390, 200], [350, 178], [330, 158], [300, 148], [262, 146]], UIT2 = [[222, 182], [226, 164], [232, 157], [196, 150], [124, 116], [86, 112]];
       return speler(root, function (t) {
         var x = (t * 0.25) % 1, inad = x < .5, f = (x % .5) * 2, h = '';
         vt.textContent = inad ? 'Inademen: verse lucht naar achteren, gebruikte lucht naar voren' : 'Uitademen: verse lucht door de long, gebruikte lucht naar buiten';
