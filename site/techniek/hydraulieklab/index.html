@@ -36,6 +36,9 @@
 .ov-stroom{animation:ov-flow .7s linear infinite}
 @keyframes ov-flow{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){.ov-stroom{animation:none}}
+/* Op een smal scherm staan de waarden leesbaar onder het beeld in plaats van klein in het beeld. */
+.waardenonder{display:none;margin:0;padding:8px 14px;list-style:none;font-size:15px;line-height:1.4;border-top:1px solid var(--ol-line,#c6d1de)}
+@media (max-width:520px){.stage .wtxt{display:none}.waardenonder:not([hidden]){display:block}}
 @media (max-width:880px){
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
@@ -62,6 +65,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card beeld-klein" aria-label="Beeld van de installatie">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 400" role="img" aria-label="Hydraulische installatie"></svg></div>
+      <ul class="waardenonder" id="waardenOnder" hidden></ul>
       <div class="vbar">
         <button type="button" class="chipbtn pauzeknop" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
@@ -112,7 +116,7 @@ const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catc
 const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const komma=K.komma;
 const ink='#16233b',OLIE='#d97706',DRUK='#dc2626',RETOUR='#2563eb';
-const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${esc(t)}</text>`;
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt${o.w?' wtxt':''}"${o.w?` data-w="${o.w}"`:''}>${esc(t)}</text>`;
 const kN=x=>`${komma(x/1000,1)} kN`;
 
 /* ---------- toestand ---------- */
@@ -157,10 +161,10 @@ function krikSvg(){
   s+=`<rect x="${x2-46}" y="${plat-50}" width="92" height="42" rx="4" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(x2,plat-23,`${o.m} kg`,{a:'middle',s:14,b:true,k:'#fff'});
   if(duwt&&!MINDER&&A.speelt)s+=stroom([[x1,320],[x2,320]],5,OLIE,1);
   if(zuigt&&!MINDER&&A.speelt)s+=stroom([[55,320],[x1,320]],3,OLIE,1);
-  if(A.waarden){s+=tekst(10,24,`F₁ = ${o.F1} N op de kleine zuiger`,{s:12,b:true,k:'#9a3412'})+tekst(10,42,`p = ${komma(k.p,1)} bar · A₂ : A₁ = ${komma(k.factor,1)}`,{s:12,b:true})+
-    tekst(10,60,`F₂ = ${komma(k.F2,0)} N · last ${komma(k.Flast,0)} N`,{s:12,b:true})+tekst(10,78,`per pompslag ${komma(k.s2,2)} mm omhoog`,{s:12,k:'#55647e'});
-    if(!k.tillen)s+=tekst(10,96,'Te zwaar: de hendel blokkeert.',{s:12,b:true,k:'#b3261e'});
-    else if(A.hoogte>=60)s+=tekst(10,96,'Hoogste stand: laat de last zakken.',{s:12,b:true,k:'#8a5a00'});}
+  if(A.waarden){s+=tekst(10,24,`F₁ = ${o.F1} N op de kleine zuiger`,{s:12,b:true,k:'#9a3412',w:'Kleine zuiger'})+tekst(10,42,`p = ${komma(k.p,1)} bar · A₂ : A₁ = ${komma(k.factor,1)}`,{s:12,b:true,w:'Druk'})+
+    tekst(10,60,`F₂ = ${komma(k.F2,0)} N · last ${komma(k.Flast,0)} N`,{s:12,b:true,w:'Grote zuiger'})+tekst(10,78,`per pompslag ${komma(k.s2,2)} mm omhoog`,{s:12,k:'#55647e',w:'Grote zuiger'});
+    if(!k.tillen)s+=tekst(10,96,'Te zwaar: de hendel blokkeert.',{s:12,b:true,k:'#b3261e',w:'Let op'});
+    else if(A.hoogte>=60)s+=tekst(10,96,'Hoogste stand: laat de last zakken.',{s:12,b:true,k:'#8a5a00',w:'Let op'});}
   return s;
 }
 
@@ -239,12 +243,19 @@ function hefSvg(proef=A){
     }
   }
   if(proef.waarden){const v=r.beweegt?`v = ${komma(Math.abs(r.v)*100,1)} cm/s`:r.overdruk?'olie over het overdrukventiel':'staat stil';
-    s+=tekst(10,24,K.STANDEN[proef.stand].naam[0].toUpperCase()+K.STANDEN[proef.stand].naam.slice(1),{s:14,b:true})+tekst(10,42,v,{s:12,b:true,k:r.overdruk?'#b3261e':ink})+
-      tekst(10,60,`nodig: ${komma(r.pNodig,0)} bar`,{s:12})+tekst(10,78,`pomp: ${o.Q} L/min`,{s:12})+tekst(10,96,`overdrukventiel: ${o.pmax} bar`,{s:12});}
+    s+=tekst(10,24,K.STANDEN[proef.stand].naam[0].toUpperCase()+K.STANDEN[proef.stand].naam.slice(1),{s:14,b:true,w:'Stand'})+tekst(10,42,v,{s:12,b:true,w:'Stand',k:r.overdruk?'#b3261e':ink})+
+      tekst(10,60,`nodig: ${komma(r.pNodig,0)} bar`,{s:12,w:'Druk'})+tekst(10,78,`pomp: ${o.Q} L/min`,{s:12,w:'Pomp en ventiel'})+tekst(10,96,`overdrukventiel: ${o.pmax} bar`,{s:12,w:'Pomp en ventiel'});}
   return s;
 }
 const NAMEN={krik:[['hendel',20,110,'start'],['klein',96,140,'end'],['groot',440,180,'end'],['reservoir',20,196,'start'],['zuigklep',70,392,'middle'],['persklep',232,292,'middle'],['aftap',268,388,'start']],
   hef:[['motor',10,300,'start'],['pomp',10,392,'start'],['tank',90,393,'start'],['overdruk',260,365,'start'],['manometer',40,178,'start'],['ventiel',206,190,'middle'],['filter',250,346,'start'],['cilinder',456,330,'end']]};
+/** Zet de waarden uit het beeld ook in een lijstje onder het beeld (alleen zichtbaar op een smal scherm). */
+let onderNu='';
+function waardenOnder(svg){
+  const g=new Map();for(const t of svg.querySelectorAll('.wtxt')){const k=t.dataset.w;if(k!=='-')g.set(k,[...(g.get(k)||[]),t.textContent]);}
+  const h=[...g].map(([k,l])=>`<li><b>${k}:</b> ${l.map(esc).join(' · ')}</li>`).join('');
+  if(h!==onderNu){onderNu=h;$('#waardenOnder').innerHTML=h;$('#waardenOnder').hidden=!h;}
+}
 function tekenBeeld(){
   const svg=$('#beeld');svg.innerHTML=(A.inst==='krik'?krikSvg():hefSvg())+'<g id="overlay"></g>';
   let o='';
@@ -253,6 +264,7 @@ function tekenBeeld(){
     const x0=an==='start'?x:an==='end'?x-w:x-w/2,cx=b.x+b.width/2,cy=b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx;
     o+=`<line x1="${ax}" y1="${y-3}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}
   svg.querySelector('#overlay').innerHTML=o;
+  waardenOnder(svg);
   svg.setAttribute('aria-label',A.inst==='krik'?'Hydraulische krik met een kleine en een grote zuiger.':`Hefplatform. Stuurventiel: ${K.STANDEN[A.stand].naam}. ${K.hef(A.hef,A.stand,A.x).overdruk?'Overdrukventiel open: olie stroomt terug naar de tank; de cilinder staat stil.':K.STANDEN[A.stand].wat}.`);
 }
 function legenda(){

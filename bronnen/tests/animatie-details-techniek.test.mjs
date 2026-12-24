@@ -26,3 +26,9 @@ test('een meegevoerd pijltje gaat sneller in de keel dan in de wijde buis', () =
     for (let i=1;i<stappen.length;i++) assert.ok(stappen[i].x>stappen[i-1].x);
   }
 });
+
+test('turbinedetail: de rotorschoepen bewegen met de as mee', async () => {
+  const {turbineDetail}=await import('../../site/techniek/stoomlab/centrale-verdieping.js');
+  const html=turbineDetail(); assert.equal((html.match(/data-turbine-blade/g)||[]).length,48);
+  assert.ok(!/NaN/.test(html));
+});
