@@ -353,12 +353,12 @@ const ORG={
   'Via één opening komen hier <b>gal</b> (uit lever en galblaas) en <b>alvleessap</b> (uit de alvleesklier) bij de maagbrij.',
   'Gal maakt grote vetdruppels klein: emulgeren. Gal is <b>geen</b> enzym.',
   'Alvleessap bevat {amy2}, {prot} en {lip}. Het maakt de zure maagbrij ook minder zuur, tot ongeveer pH 8.']},
- dunne:{n:'Dunne darm',t:['chem','opn'],tijd:'3 tot 5 uur',kort:'Vertering afmaken en opnemen in het bloed.',s:[
+ dunne:{n:'Dunne darm',t:['chem','opn'],tijd:'3 tot 5 uur',kort:'Vertering afmaken en opnemen via bloed en lymfe.',s:[
   'Ongeveer 6 meter lang en opgerold midden in je buik, binnen de lijst van de dikke darm.',
   'Enzymen maken de vertering af: zetmeel wordt <b>glucose</b>, eiwit wordt <b>aminozuren</b>, vet wordt <b>vetzuren en glycerol</b>.',
   'De binnenwand zit vol <b>darmvlokken</b>: kleine uitstulpingen die het oppervlak enorm groot maken.',
-  'In elke darmvlok lopen haarvaten. De kleine voedingsstoffen gaan door de wand het bloed in. Ook het meeste water wordt hier opgenomen.',
-  'De meeste vetten nemen een omweg: ze gaan eerst een <b>lymfevat</b> in en komen later in het bloed.']},
+  'In elke darmvlok lopen haarvaten. Glucose en aminozuren gaan door de darmwand het bloed in. Ook het meeste water wordt hier opgenomen.',
+  'Veel vetproducten gaan eerst via een <b>lymfevat</b> en komen later in het bloed.']},
  dikke:{n:'Dikke darm',t:['opn'],tijd:'12 tot 48 uur',kort:'Het laatste water gaat terug het bloed in.',s:[
   'Ongeveer 1,5 meter. Hij ligt als een lijst om de dunne darm: rechts omhoog, dwars, links omlaag.',
   'Aan het begin zit de blinde darm met het wormvormig aanhangsel.',
@@ -607,7 +607,7 @@ const DET={
     pk.setAttribute('transform',`translate(${275+Math.min(1,c*1.6)*36},40)`); ch(t);};
  },
  dunne(s){
-  T(s,12,20,'Darmvlokken: voedingsstoffen gaan het bloed in',{'font-weight':700});
+  T(s,12,20,'Darmvlokken: opname in bloed en lymfe',{'font-weight':700});
   const base=170, huid=materiaal(s,[['0%','#a65061'],['25%','#e8a08d'],['53%','#ffcbaf'],['77%','#dc857c'],['100%','#a95561']]);
   E('rect',{x:0,y:base,width:360,height:60,fill:'#9c5365',stroke:'#783248','stroke-width':1},s);
   const hoogtes=[61,73,65,74,67,72,64],TOP=i=>base-hoogtes[i];
@@ -624,10 +624,10 @@ const DET={
   E('path',{d:'M0 186 H360',stroke:'#e9e2a0','stroke-width':6},s);
   E('path',{d:'M0 201 H360',stroke:'#702743','stroke-width':12},s);
   E('path',{d:'M0 199 H360',stroke:'#c96c80','stroke-width':4},s);
-  T(s,8,222,'geel: lymfevat (vet)',{fill:'#fff','font-size':11,'font-weight':700});T(s,224,222,'rood: bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
+  T(s,8,222,'geel: lymfevat (vetproducten)',{fill:'#fff','font-size':11,'font-weight':700});T(s,224,222,'rood: bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
   const types=[['zetmeel','glucose'],['eiwit','aminozuur'],['vet','vetzuur']];const ps=[];
-  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{},s);UNIT[ty[0]](g);ps.push({g,vet:ty[0]==='vet',x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
-  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuur',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
+  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{'data-opname-route':ty[0]==='vet'?'lymfe':'bloed'},s);UNIT[ty[0]](g);ps.push({g,vet:ty[0]==='vet',x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
+  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuren',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
   return t=>{ps.forEach(p=>{const c=(t*p.v+p.ph)%1;let x=p.x,y;
     // Suikers en aminozuren gaan het haarvat in, vetten het lymfevat. Elk deeltje steekt boven in de vlok de wand over en zakt dan door het vat.
     const n=Math.max(0,Math.min(6,Math.round((x-24)/50))),vx=24+n*50+(p.vet?0:6),yt=TOP(n)+20,yo=p.vet?186:200;
@@ -706,7 +706,7 @@ const DET={
 /* ---------- reis van een hapje (2D en 3D) ---------- */
 const TRIP=[['mond',2.4,'#c9a24a',6,'Kauwen en speeksel: {amy} begint met zetmeel.'],['slokdarm',1.8,'#c9a24a',6,'Peristaltiek duwt de hap omlaag.'],
  ['maag',4,'#d7a37a',7,'Kneden en maagsap: {pep} begint met eiwit.'],['twaalf',2.4,'#e0b57c',6,'Gal en alvleessap komen erbij.'],
- ['dunne',7,'#e8c690',5,'Vertering afmaken en opnemen in het bloed.'],['dikke',4.5,'#8b5a35',8,'Het laatste water gaat het bloed in.'],['endel',2,'#5c351d',8,'Opslaan en via de anus naar buiten.']];
+ ['dunne',7,'#e8c690',5,'Vertering afmaken en opnemen via bloed en lymfe.'],['dikke',4.5,'#8b5a35',8,'Het laatste water gaat het bloed in.'],['endel',2,'#5c351d',8,'Opslaan en via de anus naar buiten.']];
 let tripRaf=0, tripOn=false, tripDone=false, tripPaused=false, guess=null;
 const bolus=$('#bolus'), flow=$('#flow');
 /* afspeelknop in het beeld: pauzeert de reis of de 3D-animatie, en speelt de reis opnieuw af */
@@ -801,7 +801,7 @@ function renderUitleg(){
    <div class="card"><h2>Vier soorten processen</h2><div class="proc">
     <div><span class="chip c-mech" style="justify-self:start">mechanisch</span><p>Voedsel kleiner maken: kauwen in de mond, kneden in de maag. De stof verandert niet.</p></div>
     <div><span class="chip c-chem" style="justify-self:start">chemisch</span><p>Grote moleculen afbreken tot kleine. Dat doen <b>enzymen</b>.</p></div>
-    <div><span class="chip c-opn" style="justify-self:start">opname</span><p>Kleine voedingsstoffen gaan door de darmwand het bloed in, vooral in de dunne darm.</p></div>
+    <div><span class="chip c-opn" style="justify-self:start">opname</span><p>Voedingsstoffen gaan door de darmwand het lichaam in, vooral in de dunne darm. Glucose en aminozuren gaan naar het bloed; veel vetproducten eerst naar de lymfe.</p></div>
     <div><span class="chip c-tr" style="justify-self:start">transport</span><p>Spieren in de wand duwen het voedsel verder: peristaltiek.</p></div></div></div>
    <div class="card"><h2>Hulporganen</h2><p>Door deze organen gaat geen voedsel. Ze maken of bewaren sappen voor de vertering.</p>
     <ul class="steps"><li><b>Lever</b> maakt gal.</li><li><b>Galblaas</b> bewaart gal en spuit die in de twaalfvingerige darm.</li><li><b>Alvleesklier</b> maakt alvleessap met ${tx('{amy2}, {prot} en {lip}')}.</li></ul>
@@ -819,7 +819,7 @@ function renderUitleg(){
    <div class="proc">
     <div><b>Temperatuur</b><p>Enzymen in je lichaam werken het snelst bij ongeveer 37 °C. Bij kou bewegen de deeltjes langzaam: het enzym werkt traag maar is niet kapot. Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het werkt dan nooit meer.</p></div>
     <div><b>Zuurgraad (pH)</b><p>Elk enzym heeft een eigen beste pH. ${tx('{Pep}')} werkt in de zure maag (pH 2). De enzymen in de dunne darm werken het best bij pH 8.</p></div>
-    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Deze kleine deeltjes kunnen door de darmwand het bloed in. De meeste vetten gaan eerst via een lymfevat.</p></div>
+    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. De verteringsproducten kunnen door de darmwand worden opgenomen, via bloed of lymfe.</p></div>
    </div>
    <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
     <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
@@ -847,10 +847,10 @@ const STEPS=[
  {k:'slokdarm',r:'r-slokdarm',t:'De slokdarm',chips:['tr'],dur:4,tekst:['De slokdarm is een gespierde buis van je keel naar je maag.','Kringspieren knijpen achter de hap samen. Zo duwen ze de hap omlaag. Dat heet peristaltiek.','In de slokdarm wordt niets verteerd.']},
  {k:'maag',r:'r-maag',t:'De maag',chips:['mech','chem'],dur:5,tekst:['De maagwand kneedt het eten tot een dikke brij.','Maagsap bevat zoutzuur. Dat doodt bacteriën.','{Pep} begint met het afbreken van eiwit.','De maagportier laat de brij beetje bij beetje door naar de darm.']},
  {k:'twaalf',r:'r-twaalf',t:'De twaalfvingerige darm',chips:['chem','help'],dur:5,juice:true,extra:['galblaas','alvleesklier','lever'],tekst:['Hier komen twee sappen bij het eten.','Gal komt uit de lever en de galblaas. Gal maakt vet in kleine druppeltjes. Gal is geen enzym.','Alvleessap komt uit de alvleesklier. Daarin zitten {amy2}, {prot} en {lip}.']},
- {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','De kleine deeltjes gaan door de wand het bloed in. Dat heet opname. Vetten gaan eerst een lymfevat in.']},
+ {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','Glucose en aminozuren gaan door de wand het bloed in. Dat heet opname. Veel vetproducten gaan eerst via de lymfe naar het bloed.']},
  {k:'dikke',r:'r-dikke',t:'De dikke darm',chips:['opn'],dur:5,tekst:['Hier gaat het laatste water terug het bloed in.','De resten worden steeds dikker.','Darmbacteriën breken een deel van de vezels af.']},
  {k:'endel',r:'r-endel',t:'De endeldarm en de anus',chips:['uit'],dur:3,tekst:['De endeldarm bewaart de ontlasting.','Is hij vol, dan voel je aandrang.','Je ontspant de kringspier van de anus. Dan gaat de ontlasting naar buiten.']},
- {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Die kleine deeltjes gaan in de dunne darm het bloed in. Wat overblijft, gaat via de anus naar buiten.']}];
+ {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Bij opname gaan stoffen door de darmwand het lichaam in. Dat is iets anders dan verteren. Onverteerde resten gaan verder naar de dikke darm; uiteindelijk verlaat ontlasting het lichaam.']}];
 const ROUTES=['r-mond','r-slokdarm','r-maag','r-twaalf','r-dunne','r-dikke','r-endel'];
 let cur=0,seen=new Set([0]),all=false,figClk=null,figPP=null,miniClk=null,miniPP=null,miniTick=null,raf=0,phase='playing',doneAt=0,vb=null,vbFrom=null,vbTo=null,vbT=1;
 let S={};
@@ -902,11 +902,44 @@ function buildFig(){
 }
 function bbox(keys){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const g=S.hot[k];if(!g)return;const b=g.getBBox();if(!b.width)return;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height);});
   return x0<1e9?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;}
+function verteringOpname(){
+  return `<div class="detail"><svg viewBox="0 0 360 236" role="img" aria-label="In de darm: enzymen maken zetmeel tot losse glucosemoleculen. Glucose en water gaan door de darmwand naar het bloed; onverteerde resten gaan verder door de darm.">
+   <rect x="4" y="4" width="352" height="128" rx="9" fill="#fff3db" stroke="#997855"/>
+   <rect x="4" y="132" width="352" height="37" fill="#d68c86" stroke="#93545a"/>
+   <rect x="4" y="169" width="352" height="63" rx="7" fill="#fbe1e6" stroke="#a7495a"/>
+   <g font-family="Atkinson Hyperlegible, sans-serif" fill="#272b36" font-size="12">
+    <text x="12" y="20" font-weight="700">Inhoud dunne darm</text>
+    <text x="12" y="43">Zetmeel</text>
+    <text x="139" y="43">Glucose</text>
+    <path d="M37 67 H95" stroke="#765b26" stroke-width="3"/>
+    <g fill="#e8cf6f" stroke="#765b26" stroke-width="1.2">
+     <circle cx="35" cy="67" r="7"/><circle cx="50" cy="67" r="7"/><circle cx="65" cy="67" r="7"/><circle cx="80" cy="67" r="7"/><circle cx="95" cy="67" r="7"/>
+     <circle cx="150" cy="62" r="6"/><circle cx="171" cy="62" r="6"/><circle cx="192" cy="62" r="6"/><circle cx="165" cy="79" r="6"/><circle cx="185" cy="79" r="6"/>
+    </g>
+    <path d="M108 67 H137 L128 61 M137 67 L128 73" fill="none" stroke="#69429a" stroke-width="2.7" stroke-linecap="round"/>
+    <text x="12" y="98" font-weight="700" fill="#69429a">1 Verteren (enzymen)</text>
+    <path d="M239 53 q7 11 0 15 q-7 -4 0 -15" fill="#4485b0" stroke="#255779"/>
+    <text x="231" y="43">Water</text>
+    <path d="M165 92 V196 L159 186 M165 196 L171 186 M239 80 V196 L233 186 M239 196 L245 186" fill="none" stroke="#9e273a" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="12" y="153" font-weight="700">Darmwand</text>
+    <text x="12" y="188" font-weight="700">Bloedvat</text>
+    <text x="12" y="217" font-weight="700" fill="#9e273a">2 Opnemen</text>
+    <circle cx="165" cy="205" r="6" fill="#e8cf6f" stroke="#765b26"/>
+    <path d="M239 198 q7 10 0 14 q-7 -4 0 -14" fill="#4485b0" stroke="#255779"/>
+    <path d="M287 76 q9 -8 16 1 t13 -1" fill="none" stroke="#735239" stroke-width="6" stroke-linecap="round"/>
+    <path d="M276 91 H343 L336 85 M343 91 L336 97" fill="none" stroke="#735239" stroke-width="2"/>
+    <text x="309" y="108" text-anchor="middle" font-size="11">Resten</text><text x="309" y="121" text-anchor="middle" font-size="10">naar dikke darm</text>
+   </g>
+  </svg></div>
+  <p class="small">Vereenvoudigd schema: water, mineralen en vitaminen hoeven niet eerst te worden verteerd. Veel vetproducten gaan eerst via lymfevaten (hier niet getekend) naar het bloed.</p>
+  <details><summary>Zelfcheck: glucose zit nog in de darm. Is het al opgenomen?</summary><p>Nee. Het zetmeel is verteerd, maar pas als glucose de darmwand passeert, is het opgenomen. Water kan worden opgenomen zonder eerst te worden verteerd.</p></details>
+  <p class="small">Bron: <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">NIDDK, Your digestive system</a>.</p>`;
+}
 function go(i,first){
   i=Math.max(0,Math.min(STEPS.length-1,i));cur=i;seen.add(i);const st=STEPS[i];
   $('#svsCount').textContent=`Stap ${i+1} van ${STEPS.length}`;$('#svsTitle').textContent=st.t;
   $('#svsChips').innerHTML=st.chips.map(c=>`<span class="chip ${CH[c][0]}">${CH[c][1]}</span>`).join('');
-  $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('');
+  $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('')+(i===STEPS.length-1?verteringOpname():'');
   $('#svsPrev').disabled=i===0;$('#svsNext').disabled=i===STEPS.length-1;
   $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
   /* kleine animatie van het orgaan */
@@ -1545,10 +1578,10 @@ const DET3={
     M4.compose(base,q,V(1,1,1));im.setMatrixAt(i,M4);v.tip=base.clone().addScaledVector(d,-.27);v.base=base;M4.compose(v.tip,q,V(1,1,1));it.setMatrixAt(i,M4);});
   g.add(im);g.add(it);
   tube(g,[V(-1.9,-.98,-.1),V(0,-.98,-.15),V(1.9,-.98,-.1)],40,14,()=>.13,C.blood,'solid');
-  const kinds=['#f2d64b','#e48a8a','#e7a530'],bott=vil.filter(v=>v.th<1.0);
-  const nut=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(i%3===0?new THREE.OctahedronGeometry(1):SPH(),std(kinds[i%3]));m.scale.setScalar(.055);g.add(m);nut.push({m,o:i/30,v:bott[Math.floor(Math.random()*bott.length)],y:rnd(-.25,.25),z:rnd(-.2,.2)});}
+  const kinds=['#e8cf6f','#e48a8a'],bott=vil.filter(v=>v.th<1.0);
+  const nut=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(i%2===0?new THREE.OctahedronGeometry(1):SPH(),std(kinds[i%2]));m.scale.setScalar(.055);g.add(m);nut.push({m,o:i/30,v:bott[Math.floor(Math.random()*bott.length)],y:rnd(-.25,.25),z:rnd(-.2,.2)});}
   const rbc=flowDots(g,14,'#9e2a24',.06);
-  return {g,R:2.0,labels:[{t:'Darmvlokken',p:V(-1.0,.45,-.4)},{t:'Glucose, aminozuren en vetzuren',p:V(-.6,.2,.1)},{t:'Door de wand het bloed in',p:V(.9,-.62,0)},{t:'Bloedvat',p:V(1.6,-1.25,0)}],
+  return {g,R:2.0,labels:[{t:'Darmvlokken',p:V(-1.0,.45,-.4)},{t:'Glucose en aminozuren',p:V(-.6,.2,.1)},{t:'Door de wand het bloed in',p:V(.9,-.62,0)},{t:'Bloedvat',p:V(1.6,-1.25,0)}],
    update(t){
     nut.forEach(n=>{const c=(t*.12+n.o)%1,v=n.v;let p;
       if(c<.5){const x=v.x-1.2+c*2.4;p=V(x,n.y,n.z);n.m.material.userData.lo=1;}
