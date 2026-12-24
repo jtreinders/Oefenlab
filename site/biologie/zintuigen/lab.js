@@ -4,11 +4,12 @@ import { LEVELS } from './vragen.js';
 import { SCENES, raakDeel } from './beeld.js';
 import { laadTekeningen } from './processen.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await Promise.all([laadOrganen(), laadTekeningen()]);
 startLab({
-  app: 'zintuigen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'kleur', 'veld'], beschrijf,
+  app: 'zintuigen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'kleur', 'veld'], beschrijf,
   vrijIntro: 'Bekijk hoe licht, geluid, geur en beweging een signaal worden. Maak daarna iets kapot en voorspel wat je mist.',
   start: { scene: { type: 'bouw', wat: 'oog' }, titel: 'Zintuigen', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
