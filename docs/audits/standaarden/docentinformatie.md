@@ -1,6 +1,6 @@
 # Standaard: informatie voor de docent
 
-Versie 24 december 2026. Geldt voor het ingeklapte blok *Voor de docent* in elk lab. Bronnen: LABSTIJL.md §0, §4, §9 en §13, en het projectbesluit om geen lesmethodes te noemen. ★ = nieuwe regel.
+Versie 24 december 2026, met JT doorgelopen en akkoord. Geldt voor het ingeklapte blok *Voor de docent* in elk lab. Bronnen: LABSTIJL.md §0, §4, §9 en §13, en het projectbesluit om geen lesmethodes te noemen. ★ = nieuwe regel.
 
 Uitgangspunt: een collega die het lab niet kent, weet na één minuut of het past bij de les en waar hij op moet letten.
 
@@ -14,11 +14,14 @@ Uitgangspunt: een collega die het lab niet kent, weet na één minuut of het pas
 | D4 | Er staat geen lesmethode, hoofdstuk of paragraaf in. | B |
 | D5 | Bronnen van gegevens en beelden staan erin, of er staat waar je ze vindt. | B |
 | D6 | Bij een deeltjesbeeld of schema staat wat het voorstelt en hoe het telt. | B |
-| D7 | ★ Er staat voor welk niveau het lab is, wat de verschillen tussen de niveaus zijn en bij welke leerdoelen of welk examenprogramma het past. | B |
+| D7 | ★ Er staat voor welk niveau het lab is, wat de verschillen tussen de niveaus zijn en bij welke leerdoelen het past, in gewone taal. Bestaat er een code van het examenprogramma, zoals BI/K/6, dan staat die erbij. | B |
 | D8 | ★ Er staat hoe het lab nakijkt: marges, wat ook goed is en wanneer een onderdeel *beheerst* is. | B |
 | D9 | ★ Stof die geen examenstof is, is zo benoemd. | B |
 | D10 | ★ Staan er rechtstreekse links naar een onderdeel in, dan werken ze. | B |
-| D11 | De tekst is kort en gewoon Nederlands, zonder bestandsnamen, code of issuenummers. | C |
+| D11 | ★ Bij een spel staat hoelang het duurt en hoe je het in de les inzet. | B |
+| D12 | De tekst is kort en gewoon Nederlands, zonder bestandsnamen, code of issuenummers. | C |
+
+**Kleine taallabs** (spelling en grammatica) mogen een kort blok hebben met alleen niveau, nakijken en bron: D1, D3, D4, D5, D8 en D12, en van D7 alleen het niveau. De **Speelhal** heeft geen docentblok nodig.
 
 ## Zo controleer je
 

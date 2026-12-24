@@ -76,6 +76,12 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 - **Klaar** betekent: gemerged, controles volgens §3 groen, issue gesloten met een link naar de PR. Online komt het vanzelf via de publicatierun na de merge.
 - **De regieagent** is verantwoordelijk voor de voortgang, niet voor de uitvoering. Hij houdt de issues bij (aanmaken, labelen, ontdubbelen, sluiten met bewijs), signaleert werk dat 7 dagen stilstaat, bewaakt afhankelijkheden, verdeelt opdrachten met het uitvoerderslabel en geeft wekelijks een kort overzicht. Hij schrijft geen site-code, publiceert nooit en sluit een PR alleen na akkoord van JT of als een gemergde PR hem overbodig maakt (met uitleg in een reactie).
 
+## 3b. Audits (besluit JT 24-12-2026)
+
+- De site wordt elke maand op één punt als geheel nagekeken. De lijst, het rooster, de werkwijze en het logboek staan in [docs/audits/README.md](docs/audits/README.md), de standaarden in `docs/audits/standaarden/`.
+- Doe je een audit, gebruik dan die standaard en leg de uitkomst daar vast. Een audit verandert niets aan de site; herstel begint na akkoord van JT.
+- Bouw of wijzig je een onderdeel, dan zijn de standaarden bruikbaar als checklist. Ze zijn geen extra voorwaarde om te mergen.
+
 ## Praktijkvalidatie is geen vrijgavevoorwaarde (besluit 14-11-2026)
 
 - **Een nog niet uitgevoerde praktijktest met leerlingen of docenten blokkeert nooit op zichzelf een PR-merge of publicatie.** De gepubliceerde versie, ook met het label *In ontwikkeling*, mag juist worden gebruikt voor praktijkvalidatie.
