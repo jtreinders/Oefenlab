@@ -155,3 +155,33 @@ test('lozen: sluisje alleen bij lager buitenwater, scheprad tot 1,6 m, pomp alti
   const p = { ...z, werk: 'gemaal', buiten: 2, pomp: 'uit' }, na = lozingAt(p, s, 10);
   close(na.peil, s.peil + .2); assert.equal(na.hoek, 0); assert.equal(na.weg, 0);
 });
+
+test('schutsluis laat eerst voorspellen en toont beide stromingsrichtingen op hetzelfde kanaal',()=>{
+  const lock=modules.find(m=>m.id==='sluis');
+  const p=()=>Object.fromEntries(lock.fields.map(f=>[f.id,f.value]));
+  const view=(par,s)=>lock.view(par,s,String);
+  const meting=(v,label)=>v.metrics.find(([l])=>l===label)[1];
+  const voorspel=p(), gesloten=lock.example(voorspel,1);
+  assert.match(lock.steps[1][1],/Voorspel:/);
+  assert.equal(gesloten.target,null);
+  assert.equal(gesloten.level,0);
+  assert.doesNotMatch(view(voorspel,gesloten).svg,/marker-end="url\(#pijl\)"/);
+  const vol=p(), vullen=lock.example(vol,2), hoog=view(vol,vullen);
+  assert.equal(vullen.target,'high');
+  assert.match(hoog.svg,/d="M496 221V254H371V221".*marker-end="url\(#pijl\)"/);
+  assert.match(hoog.svg,/d="M111 221v33H233v-33 M371 221v33H496v-33"/);
+  assert.ok(lockAt(vol,vullen,5).level>vullen.level);
+  const gelijk=p(), klaar=lock.example(gelijk,3), stil=view(gelijk,klaar);
+  assert.equal(klaar.level,gelijk.lift);
+  assert.equal(klaar.target,null);
+  assert.equal(meting(stil,'Debiet door schuif'),'0 m³/s');
+  assert.match(meting(stil,'Peilverschil kolk met links / rechts'),/\/ 0 m$/);
+  assert.match(lock.steps[3][1],/geen netto stroming/);
+  const terug=p(), leeg=lock.example(terug,4), laag=view(terug,leeg);
+  assert.equal(terug.direction,'high');
+  assert.equal(leeg.target,'low');
+  assert.match(laag.svg,/d="M233 221V254H111V221".*marker-end="url\(#pijl\)"/);
+  assert.ok(lockAt(terug,leeg,5).level<leeg.level);
+  assert.equal(lockAt(terug,leeg,1e6).level,0);
+  assert.match(lock.steps[4][1],/linkerdeur/);
+});

@@ -13453,5 +13453,25 @@
       "techniek/warmtepomplab/beelden/koelunit-condensor-filterdroger.jpg",
       "techniek/warmtepomplab/beelden/verdamper-echoray.jpg"
     ]
+  },
+  {
+    "id": "waterbouw-schutsluis-stroomrichting",
+    "publicatiedatum": null,
+    "titel": "Schutsluis: water stroomt van hoog naar laag",
+    "omschrijving": "Voorspel wat er bij het vullen en legen van de kolk gebeurt. Volg de stroomrichting en zie dat bij gelijke waterstanden geen netto stroming meer is.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2286
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/beeld.js",
+      "aardrijkskunde/waterbouwlab/inhoud.js"
+    ]
   }
 ]

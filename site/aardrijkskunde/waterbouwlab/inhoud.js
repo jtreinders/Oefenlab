@@ -36,9 +36,10 @@ const lock = {
   ],
   steps:[
     ['Vaar naar de kolk','Een schutsluis verbindt twee wateren met een verschillend peil. Bij een zeesluis kan wisselen welk peil hoger is, door eb en vloed.'],
-    ['Sluit de deur','Na het invaren sluit de deur aan de lage kant. Het schip drijft in de kolk.'],
-    ['Breng water in de kolk','Met beide deuren dicht stroomt water uit de hoge kant door een kanaal naar de kolk. Het schip stijgt met het water.'],
-    ['Open bij gelijk peil','De schuif sluit bij gelijk peil. De deur aan de hoge kant kan open. Voor schutten naar laag loopt de kolk juist leeg.'],
+    ['Sluit de deur en voorspel','Na het invaren sluit de deur aan de lage kant. De kolk staat nog laag. Kijk naar het peilverschil met rechts. Voorspel: welke kant stroomt het water op als je de rechter schuif opent? Gaat het schip dan omhoog of omlaag?'],
+    ['Breng water in de kolk','De rechter schuif maakt een verbinding met de hoge kant. Water stroomt vanzelf van hoog naar laag, dus de kolk in. Het schip stijgt met het water. Volg de pijl in het onderwaterkanaal.'],
+    ['Open bij gelijk peil','De kolk en de rechterkant staan nu even hoog. Bij gelijke peilen is er geen netto stroming meer door die verbinding, ook als die open zou staan (in dit eenvoudige model). De schuif sluit en de rechterdeur kan open.'],
+    ['Schut terug naar laag','Nu vaart het schip van hoog naar laag. Bij geopende linker schuif stroomt water van de hogere kolk naar de lagere linkerkant. Het schip zakt met het water. Welke deur mag pas open als de peilen weer gelijk zijn? De linkerdeur.'],
   ],
   init:lockInit,ready:lockReady,view:lockView,
   act(p,s,action) {
@@ -60,6 +61,10 @@ const lock = {
     return {sim,message,done:!lockReady(p,sim)};
   },
   example(p,i) {
+    if (i===4) {
+      p.direction='high';
+      return {...lockInit(p),ship:'chamber',shipX:300,level:p.lift*.62,target:'low',phase:.43};
+    }
     return [
       {...lockInit(p),gate:'low',lowGate:1},
       {...lockInit(p),ship:'chamber',shipX:300},

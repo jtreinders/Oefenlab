@@ -32,8 +32,8 @@ export function lockView(p, sim, fmt) {
     ${circle(gx,92,7,'#e1ba62',ink)}`
   )).join('');
   const pipe = sim.target === 'high'
-    ? 'M496 209V253H371V224'
-    : sim.target === 'low' ? 'M235 224V253H106V211' : '';
+    ? 'M496 221V254H371V221'
+    : sim.target === 'low' ? 'M233 221V254H111V221' : '';
   const pulse = (sim.phase % 1) * 112;
   const underwater = `<g clip-path="url(#bak)">
     ${rect(14,46,572,228,'#ddebed')}${rect(14,232,572,36,'url(#beton)')}
@@ -41,7 +41,7 @@ export function lockView(p, sim, fmt) {
     ${path('M111 221v33H233v-33 M371 221v33H496v-33','none','#405666',10)}
     ${path('M111 221v33H233v-33 M371 221v33H496v-33','none','#b8c6c7',5)}
     ${gates}${ship(x,shipY,p.direction==='low'?1:-1)}
-    ${pipe ? arrow(pipe)+circle(sim.target==='high'?487-pulse:222-pulse,253,4,'#e6f4f6') : ''}
+    ${pipe ? arrow(pipe)+circle(sim.target==='high'?487-pulse:222-pulse,254,4,'#e6f4f6') : ''}
     ${text(78,75,'Laag',17,'middle')}${text(300,75,'Kolk',17,'middle')}${text(518,75,'Hoog',17,'middle')}
     </g>`;
   const place = { start:'in het aanvoerkanaal', chamber:'in de kolk', end:'in het afvoerkanaal' };
@@ -51,6 +51,7 @@ export function lockView(p, sim, fmt) {
     text(18,292,'Linkerdeur',15)+text(300,292,flow?'Afgebeelde schuif staat open':'Sluisdeuren en onderwaterkanalen',15,'middle')+text(582,292,'Rechterdeur',15,'end'),
     caption:`Schip ${place[sim.ship]}. ${sim.gate ? (sim.gate==='low'?'Linkerdeur':'Rechterdeur')+' open.' : 'Beide deuren dicht.'} ${flow?'Het kolkpeil verandert.':'De schuiven zijn dicht.'}`,
     metrics:[['Peil laag / hoog', '0 / '+fmt(p.lift)+' m'],['Kolkpeil',fmt(sim.level,2)+' m'],
+      ['Peilverschil kolk met links / rechts',fmt(Math.abs(sim.level),2)+' / '+fmt(Math.abs(p.lift-sim.level),2)+' m'],
       ['Debiet door schuif',fmt(flow?p.flow:0)+' m³/s'],[flow?'Resterend':'Per volle schutting',
         fmt(flow?Math.abs(target-sim.level)*chamberArea/p.flow:p.lift*chamberArea/p.flow,0)+' s']] };
 }
