@@ -13306,5 +13306,26 @@
       "leren/labs.js",
       "img/frans-bovenbouw.jpg"
     ]
+  },
+  {
+    "id": "presentaties-powerpoint",
+    "publicatiedatum": null,
+    "titel": "Presentaties: download als PowerPoint",
+    "omschrijving": "Bij elke presentatie kun je de gekozen dia’s nu ook als PowerPoint downloaden. Tekst, opsommingen, sommen en tabellen kun je in PowerPoint aanpassen. Grafieken en tekeningen zijn plaatjes met een beschrijving. Antwoorden staan op een eigen dia als je daarvoor kiest.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2260
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/index.html",
+      "presentatielab/pptx.js",
+      "presentatielab/lib/pptxgen.bundle.js"
+    ]
   }
 ]
