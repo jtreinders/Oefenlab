@@ -46,3 +46,10 @@ test('processen: oplopende stappen en niets verspringt', () => {
 test('elk beeld is over de hele looptijd te tekenen', async () => {
   nepBrowser(); const { SCENES } = await import('../../site/biologie/hart-en-bloeddruk/beeld.js'), I = await import('../../site/biologie/hart-en-bloeddruk/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: HART }) > 60);
 });
+
+test('bloedcellen doen langer over de haarvaten dan over de aorta', async () => {
+  const { uBij } = await import('../../site/biologie/hart-en-bloeddruk/beeld.js');
+  const tijd = (a, b) => Array.from({ length: 1000 }, (_, i) => uBij(i / 1000)).filter(u => u >= a && u < b).length / (b - a);
+  assert.ok(tijd(.47, .53) > 3 * tijd(0, .2));
+  assert.ok(uBij(0) === 0 && uBij(.999) > .98);
+});

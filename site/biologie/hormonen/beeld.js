@@ -71,6 +71,8 @@ function cel(g, S) {
     const K = g.K, st = S.soort === 'steroid', T = Math.min(g.t, 10), F = (a, z) => Math.max(0, Math.min(1, (T - a) / (z - a)));
     membraan(g, { x: 0, y: 84, w: 460, h: 40 }); g.tekst('bloed en weefselvloeistof', 8, 22, { grootte: 13, kleur: K.soft }); g.tekst('grondplasma', 8, 150, { grootte: 13, kleur: K.soft });
     g.bol(330, 262, 74, '#efe3f5', '#8a5a9e', 2.5); g.tekst('celkern', 330, 352, { uitlijn: 'center', grootte: 14 });
+    // kernporie: hier verlaat het mRNA de kern
+    g.vak(254, 226, 14, 20, 0, '#fff'); g.vak(252, 219, 18, 8, 3, '#8a5a9e'); g.vak(252, 245, 18, 8, 3, '#8a5a9e');
     for (let i = 0; i < 26; i++) { const x = 282 + i * 3.8; g.bol(x, 262 + Math.sin(i * .7) * 9, 2.4, '#6d28d9', null); g.bol(x, 262 - Math.sin(i * .7) * 9, 2.4, '#b79ae0', null); }
     const hor = (x, y) => st ? g.vak(x - 9, y - 7, 18, 14, 3, '#f4a23a') : g.vak(x - 11, y - 7, 22, 14, 7, '#4aa8dc');
     if (st) {
@@ -82,16 +84,17 @@ function cel(g, S) {
       if (T > 2) for (let k = 0; k < 12; k++) { const f = F(2 + k * .12, 4 + k * .12); if (f > 0 && f < 1.01) g.bol(130 + f * (40 + k * 11) * (k % 3 ? 1 : .4), 132 + f * (30 + (k * 37) % 90), 4.5, '#f0b41e'); }
       if (!S.vraag) g.tekst(T < 1.8 ? '1. Het hormoon bindt buiten aan het membraan.' : T < 4.6 ? '2. In de cel ontstaat veel second messenger.' : '3. Die zet enzymen of genen aan.', 8, 190, { grootte: 15, kleur: K.vak, achter: true, max: 200 });
     }
-    if (T > 5.2) { const f = F(5.2, 7.4); g.lijn([[330, 236], [g.meng(330, 226, f), g.meng(236, 236, f)]], K.oranje, 3); if (T > 7.4) { g.bol(200, 250, 11, '#c9a37a'); g.bol(200, 238, 8, '#c9a37a'); [0, 1, 2, 3, 4].forEach(i => { if (F(7.4 + i * .3, 7.8 + i * .3) > .5) g.bol(180 - i * 10, 258 + Math.sin(i) * 6, 6, '#7fc97f'); }); g.tekst('eiwit', 150, 290, { uitlijn: 'center', grootte: 14 }); } }
+    if (T > 5.2) { const f = F(5.2, 7.4); g.lijn([[330, 236], [g.meng(330, 226, f), g.meng(236, 236, f)]], K.oranje, 3); g.tekst('mRNA', 238, 222, { uitlijn: 'center', grootte: 13, kleur: K.oranje, achter: true }); if (T > 7.4) { g.bol(200, 250, 11, '#c9a37a'); g.bol(200, 238, 8, '#c9a37a'); [0, 1, 2, 3, 4].forEach(i => { if (F(7.4 + i * .3, 7.8 + i * .3) > .5) g.bol(180 - i * 10, 258 + Math.sin(i) * 6, 6, '#7fc97f'); }); g.tekst('eiwit', 150, 290, { uitlijn: 'center', grootte: 14 }); } }
   });
 }
 
 function insuline(g, S) {
   g.kader(460, 330, () => {
-    const K = g.K, w = S.wie || 'gezond', T = Math.min(g.t, 9), n = w === 'type1' ? 0 : 3, werkt = w !== 'type1' && (w === 'type2' ? 1 : 3), open = T > 3.6 ? werkt || 0 : 0;
+    const K = g.K, w = S.wie || 'gezond', T = Math.min(g.t, 9), n = w === 'type1' ? 0 : 3, werkt = w !== 'type1' && (w === 'type2' ? 1 : 3), open = T > 4.6 ? werkt || 0 : 0;
     membraan(g, { x: 0, y: 120, w: 460, h: 40 }); g.tekst('bloed', 8, 22, { grootte: 14, kleur: K.soft }); g.tekst('spiercel', 8, 316, { grootte: 14, kleur: K.soft });
     [70, 130, 190].forEach((x, i) => { const goed = w !== 'type2' || i === 0; receptor(g, { x, y: 120, bezet: n && T > 1.6 && goed, kleur: goed ? '#a9da8e' : '#d5dae3' }); if (n) g.vak(x - 10, g.meng(50, goed ? 98 : 84, Math.min(1, T / 1.6)) - 6, 20, 12, 6, '#4aa8dc'); if (goed && n && T > 1.8 && T < 3.8) g.bol(g.meng(x, 300, (T - 1.8) / 2), g.meng(165, 230, (T - 1.8) / 2), 5, '#f0b41e'); });
-    [290, 350, 410].forEach((x, i) => { const o = i < open; if (o) { poort(g, { x, y: 120, h: 40, stand: 'open', kleur: '#8cc4ec' }); for (let j = 0; j < 3; j++) deeltje(g, x, g.meng(96, 250, (g.t * .45 + j / 3) % 1), 'glucose', 8); } else { g.bol(x, 220, 20, '#fff'); g.vak(x - 8, 206, 5, 14, 2, '#8cc4ec'); g.vak(x + 3, 206, 5, 14, 2, '#8cc4ec'); } });
+    [290, 350, 410].forEach((x, i) => { // Het blaasje gaat naar het membraan, versmelt en laat zijn poortje daar achter.
+      const mee = i < werkt, op = z => { const f = Math.max(0, Math.min(1, z)); return f * f * (3 - 2 * f); }, reis = mee ? op((T - 2.4 - i * .3) / 1.6) : 0, los = mee ? op((T - 4 - i * .3) / .6) : 0, o = mee && los === 1; if (o) { poort(g, { x, y: 120, h: 40, stand: 'open', kleur: '#8cc4ec' }); for (let j = 0; j < 3; j++) deeltje(g, x, g.meng(96, 250, (g.t * .45 + j / 3) % 1), 'glucose', 8); } else { const y = g.meng(220, 172, reis), c = g.ctx; if (los < 1) { c.save(); c.translate(x, y - los * 14); c.scale(1 + los * .5, 1 - los * .6); g.bol(0, 0, 20, '#fff'); c.restore(); } if (los > 0) { c.fillStyle = '#fff'; c.fillRect(x - 12 * los, 118, 24 * los, 46); } const py = g.meng(y - 14, 124, los); g.vak(x - 8 - los * 6, py, 5 + los * 8, 14 + los * 32, 2, '#8cc4ec'); g.vak(x + 3, py, 5 + los * 8, 14 + los * 32, 2, '#8cc4ec'); } });
     for (let i = 0; i < 9 - open * 2; i++) deeltje(g, 268 + (i % 5) * 40 + Math.sin(g.t + i) * 4, 40 + Math.floor(i / 5) * 32 + Math.cos(g.t * .8 + i) * 4, 'glucose', 8);
     if (!S.vraag) g.tekst(w === 'type1' ? 'Er is geen insuline. De poortjes blijven in de cel.' : w === 'type2' ? 'Er is insuline, maar de receptoren reageren slecht.' : 'Insuline brengt glucosepoortjes naar het membraan.', 230, 290, { uitlijn: 'center', grootte: 15, kleur: K.vak, achter: true, max: 330 });
   });
