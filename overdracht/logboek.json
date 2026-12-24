@@ -13146,24 +13146,24 @@
     ]
   },
   {
-    "id": "hormonen-stress",
+    "id": "enzymen-cofactor",
     "publicatiedatum": null,
-    "titel": "Hormonen: korte en lange stress",
-    "omschrijving": "Vergelijk adrenaline en cortisol bij korte en lange stress. Bekijk stap voor stap wat er gebeurt in het bijniermerg, het hart, de luchtwegen, de darm, de spieren en de lever. Met nieuwe uitleg en vragen.",
-    "vak": "biologie",
-    "lab": "biologie/hormonen/index.html",
+    "titel": "Enzymen: cofactor en penicilline",
+    "omschrijving": "Zie waarom sommige enzymen pas werken met een metaalion, en hoe penicilline een enzym voor de celwand van bacteriën blokkeert. Met nieuwe vragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2254
+      2251
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "biologie/hormonen/index.html",
-      "biologie/hormonen/stress.js",
-      "biologie/hormonen/vragen.js"
+      "scheikunde/enzymen/index.html",
+      "scheikunde/enzymen/regeling.js",
+      "scheikunde/enzymen/enzymkern.js"
     ]
   }
 ]
