@@ -13375,12 +13375,32 @@
     ]
   },
   {
+    "id": "titreren-equivalentiepunt-eindpunt",
+    "publicatiedatum": null,
+    "titel": "Titreren: verschil tussen equivalentiepunt en eindpunt",
+    "omschrijving": "Bij zoutzuur/natronloog is de pH op het equivalentiepunt ongeveer 7, bij andere combinaties niet. De grafiek toont het berekende punt, de indicatoromslag en het waargenomen eindpunt apart.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2000
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "toetslab/banken/titreren.vragen.js"
+    ]
+  },
+  {
     "id": "drijven-zweven-zinken-krachten",
     "publicatiedatum": null,
     "titel": "Drijven, zweven en zinken: vergelijk krachten",
     "omschrijving": "Vergelijk één blok in drie voorbeeldvloeistoffen. Je ziet het verschil tussen drijven, zweven en zinken aan de onderdompeling en krachtpijlen.",
     "vak": "natuurkunde",
-    "lab": "natuurkunde/drijvenlab/",
+    "lab": "natuurkunde/drijvenlab/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
