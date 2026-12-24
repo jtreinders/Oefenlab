@@ -12273,6 +12273,27 @@
     ]
   },
   {
+    "id": "techniek-diode-lager-20261224",
+    "publicatiedatum": null,
+    "titel": "Kijk in een diode en in een slijtend lager",
+    "omschrijving": "In de doorsnede van diode en transistor zie je nu gaten en elektronen. Bij lagerconditie zie je de kogels draaien en de slijtage groeien.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Vermogenselektronica en lagers",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2193
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/conditie.js",
+      "techniek/vermogenselektronicalab/schema.js",
+      "techniek/vermogenselektronicalab/stijl.css"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
