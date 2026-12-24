@@ -13387,6 +13387,26 @@
     ]
   },
   {
+    "id": "relativiteit-muon-halveringstijd",
+    "publicatiedatum": null,
+    "titel": "Relativiteit: halveringstijd van het muon verbeterd",
+    "omschrijving": "Bij de muonen rekent het lab nu met een halveringstijd van 1,5 microseconde. Eerder stond daar de gemiddelde levensduur van 2,2 microseconde. De uitkomst van de opgave verandert daardoor.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2281
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/model.js",
+      "natuurkunde/relativiteit/index.html"
+    ]
+  },
+  {
     "id": "basketbal-loopregel",
     "publicatiedatum": null,
     "titel": "Basketbal: twee stappen en het standbeen",
