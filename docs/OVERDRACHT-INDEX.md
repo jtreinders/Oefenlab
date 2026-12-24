@@ -18,6 +18,8 @@ Markdown-bestanden en 2 ondersteunende `.txt`/`.json`-bestanden.
 
 De [simulatiestandaard](SIMULATIESTANDAARD.md) bevat het overdrachtsblok voor nieuwe of gewijzigde simulaties.
 
+De [audits](audits/README.md) staan met hun standaarden, rooster en logboek in `docs/audits/`.
+
 | Bestand | Categorie | Status | Relevantie |
 |---|---|---|---|
 | [ONTWERPSTANDAARD.md](../overdracht/ONTWERPSTANDAARD.md) | Actueel & leidend | Verwijsdocument volgens AGENTS.md | Ontwerpafspraken; lees naast `LABSTIJL.md`. |
