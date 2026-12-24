@@ -3135,7 +3135,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "dna",
     titel: "DNA kopiëren en lezen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Rits DNA open, kopieer het en lees het. Wat gaat er mis als één enzym ontbreekt?", zoektekst: "DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP.",
+    tekst: "Rits DNA open, kopieer het en lees het. Wat gaat er mis als één enzym ontbreekt?", zoektekst: "DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP, NGS, next generation sequencing, adapter, cluster, eDNA, SNP.",
     plaatje: "img/dna-kopieren.jpg",
     bestand: "biologie/dna-kopieren/index.html"
   },
@@ -3184,7 +3184,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "cellen",
     titel: "Fotosynthese van dichtbij", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase.",
+    tekst: "Volg elektronen en koolstof door een chloroplast. Wat stopt er als je iets weghaalt?", zoektekst: "fotosynthese vwo, chloroplast, thylakoïde, granum, stroma, lumen, chlorofyl, caroteen, absorptiespectrum, antennecomplex, lichtreactie, fotosysteem I, fotosysteem II, P680, P700, watersplitsing, elektronentransport, plastochinon, cytochroom, plastocyanine, ferredoxine, NADPH, ATP-synthase, cyclische fosforylering, niet-cyclische fotofosforylering, donkerreactie, calvincyclus, rubisco, ribulosedifosfaat, glyceraldehyde-3-fosfaat, koolstofassimilatie, voortgezette assimilatie, beperkende factor, bruto primaire productie, netto primaire productie, compensatiepunt, huidmondje, sluitcel, fotorespiratie, C3-plant, C4-plant, CAM-plant, PEP-carboxylase, voortgezette assimilatie, nitraat, ammonium, macronutriënt, micronutriënt, mineralen, magnesium, ijzer, molybdeen, anthocyaan, caroteen, chromoplast, bloemkleur.",
     plaatje: "img/fotosynthese-vwo.jpg",
     bestand: "biologie/fotosynthese-vwo/index.html"
   },
