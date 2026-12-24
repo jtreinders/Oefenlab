@@ -79,3 +79,15 @@ test('luchtbehandeling: het beeld loopt na één ronde naadloos door en rekent o
     assert.equal(lucht(0),lucht(1));
   }
 });
+
+test('ABS: de kleppen volgen de regelaar en het beeld tekent in elke stand', async () => {
+  const { absCircuit, draw, viewBox } = await import('../../site/techniek/autotechnieklab/beeld.js');
+  const { stoppingComparison } = await import('../../site/techniek/autotechnieklab/model.js');
+  const k = valve => { const c = absCircuit({ valve, bar: 40, vraag: 110 }); return [c.inlaatOpen, c.uitlaatOpen, c.pomp, c.naarRem, c.vanRem]; };
+  assert.deepEqual(k('Opbouwen'), [true, false, false, true, false]);
+  assert.deepEqual(k('Vasthouden'), [false, false, false, false, false]);
+  assert.deepEqual(k('Afbouwen'), [false, true, true, false, true]);
+  const frames = stoppingComparison({ speed: 80, surface: 'nat', pedal: 100 }), gezien = new Set();
+  for (let i = 0; i < 400 && i < frames.length; i += 3) { const s = draw('abs', frames[i], { distanceScale: 70 }); gezien.add(frames[i].on.valve); assert.doesNotMatch(s, /NaN|undefined/); }
+  assert.ok(gezien.size >= 3); assert.equal(viewBox('esp'), '0 0 560 286');
+});

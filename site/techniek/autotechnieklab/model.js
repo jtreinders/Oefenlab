@@ -103,7 +103,7 @@ export function absRun({ speed, surface, pedal: pedalPercent }, enabled) {
       s.force = 0;
       s.valve = 'Stilstand';
     }
-  }, (s, t) => ({ t, ...s, slip: slipOf(s.v, s.omega) }));
+  }, (s, t) => ({ t, ...s, vraag: 110 * pedalPercent / 100, slip: slipOf(s.v, s.omega) }));
 }
 
 export function stoppingComparison(settings) {
