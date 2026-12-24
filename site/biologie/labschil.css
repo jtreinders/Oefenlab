@@ -23,5 +23,7 @@
 .telling th{text-transform:none;letter-spacing:0}
 .telling td{vertical-align:top}
 .tabelvak{overflow-x:auto}
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): lange woorden afbreken, zodat de tabel op een telefoon past. */
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:880px){body:not(.vraag-actief) .stage.hoog{height:min(62vh,360px)}}
 .stage.tikbaar canvas{cursor:pointer}
