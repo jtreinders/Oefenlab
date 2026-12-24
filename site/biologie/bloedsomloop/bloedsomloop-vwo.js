@@ -40,7 +40,7 @@ F.dieren = function (opt) {
     s += '<g fill="none" stroke="' + MENG + '" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"><path d="M120 150 C90 190 110 250 180 262"/><path d="M200 262 C260 275 330 272 400 262"/><path d="M420 255 C470 235 475 180 448 150"/></g>';
     s += punt(180, 262, 10, MENG) + punt(400, 262, -8, MENG) + punt(448, 150, -110, MENG);
     s += T(295, 78, 'rij harten aan de rugzijde', 'middle', 'k vet') + T(285, 325, 'het bloed stroomt vrij door de lichaamsholte', 'middle', 'k vet') + T(285, 348, 'er zijn geen haarvaten en geen aders', 'middle', 'k zacht');
-    s += T(520, 100, 'kop →', 'end', 'k zacht');
+    s += T(50, 100, '← kop', 'start', 'k zacht');
   } else if (soort === 'vis') {
     s = open('Enkelvoudige gesloten bloedsomloop van een vis. Het hart heeft één boezem en één kamer. Het hart pompt zuurstofarm bloed naar de kieuwen. Daar wordt het bloed zuurstofrijk. Het gaat direct door naar de organen en komt zuurstofarm terug in het hart. Het bloed komt bij één rondje één keer door het hart.');
     s += lijn('M200 172 V95 H215', ARM) + lijn('M345 95 H470 V265 H345', RIJK) + lijn('M215 265 H80 V200 H110', ARM);

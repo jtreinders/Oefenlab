@@ -191,9 +191,39 @@
     return e ? e.vragen.map(function (id) { return bank.byId[id]; }).filter(Boolean) : [];
   }
 
+  /* ---------- nakijken volgens het correctievoorschrift ---------- */
+  /* Goede letters bij meerkeuze, met de latere aanvullingen: "D en/of B", "ook goed rekenen: B",
+     "naast antwoord C ook antwoord D", "C vervangen door: A". Geeft bijv. "D" of "DB"; "" = geen letter gevonden. */
+  function goedeLetters(cv) {
+    var t = String(cv || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(), m, uit;
+    if ((m = t.match(/^Zowel antwoord ([A-H]) als antwoord ([A-H]) goed/))) return m[1] + m[2];
+    if (!(m = t.match(/^([A-H])\b/))) return "";
+    uit = m[1];
+    if ((m = t.match(/^[A-H] (?:en\/of|of|\/) ([A-H])(?= \d| ?$)/))) uit += m[1];
+    if ((m = t.match(/antwoord ([A-H]) onjuist\. ?\1 vervangen door: ([A-H])\b/)) && uit === m[1]) return m[2];
+    [/ook goed rekenen: ([A-H])\b/, /naast (?:het gegeven )?(?:antwoord|alternatief) [A-H] (?:moet )?ook (?:voor )?(?:antwoord|alternatief) ([A-H])\b/i,
+      /antwoord ([A-H]) (?:moet |mag )?ook (?:worden )?goed ?gerekend/, /ook antwoord ([A-H]) moet worden goed ?gerekend/].forEach(function (re) {
+      var x = t.match(re); if (x && uit.indexOf(x[1]) < 0) uit += x[1];
+    });
+    return uit;
+  }
+  /* Krijgt iedereen alle punten, ook zonder antwoord? Alleen als het cv dat voor de hele vraag zegt
+     ("bij vraag 9 moeten altijd 3 scorepunten worden toegekend"), niet bij één deelscore. */
+  function altijdPunten(q) {
+    var t = String(q.cv || "").replace(/\*/g, "").replace(/\s+/g, " ");
+    var m = t.match(/bij (?:deze vraag|vraag (\d+)),? (?:moet(?:en)? )?altijd (\d+|een|één|twee|drie|vier|alle) (?:score)?punt(?:en)? (?:worden )?(?:toegekend|toekennen)([^.]*\.)( moet vervangen worden)?/i);
+    /* oudere formulering: "voor vraag 5 moet aan alle kandidaten, ongeacht het antwoord, de maximumscore …" */
+    if (/voor (?:deze vraag|vraag \d+) moet aan alle kandidaten, ongeacht het gegeven antwoord, de maximumscore/i.test(t)) return true;
+    if (!m || m[4] || !/ongeacht/.test(m[3]) || (m[1] && +m[1] !== parseInt(q.nr, 10))) return false;
+    if (m[2].toLowerCase() === "alle") return true;
+    var n = { een: 1, "één": 1, twee: 2, drie: 3, vier: 4 }[m[2].toLowerCase()] || +m[2];
+    return n === q.p;
+  }
+
   var api = { esc: esc, parseInline: parseInline, parseBlocks: parseBlocks, heeftFormules: heeftFormules, formuleHtml: formuleHtml, imgNames: imgNames, imgPath: imgPath,
     ctxKey: ctxKey, ctxOf: ctxOf, runsHtml: runsHtml, blocksHtml: blocksHtml, prepare: prepare, bronregel: bronregel,
     past: past, kandidaten: kandidaten, kies: kies, orden: orden, schud: schud, examenVragen: examenVragen, heleExamens: heleExamens,
-    puntenKlasse: puntenKlasse };
+    puntenKlasse: puntenKlasse,
+    goedeLetters: goedeLetters, altijdPunten: altijdPunten };
   if (typeof module === "object" && module.exports) module.exports = api; else root.ETKern = api;
 })(typeof window !== "undefined" ? window : this);

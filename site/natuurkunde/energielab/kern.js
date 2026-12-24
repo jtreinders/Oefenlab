@@ -2,6 +2,8 @@
 // Bevat: apparaten in huis, energie en kosten, elektrisch vermogen, rendement, windvermogen en spanning,
 // en de opgavengenerators voor Oefenen. Geen DOM: getest met node (bronnen/tests/energielab.test.mjs).
 
+import {getalGoed} from '../../gedeeld/nakijken.js';
+
 /* ---------- niveaus en schrijfwijze ---------- */
 export const NIVEAUS=[
   {id:'bb',naam:'basis',rang:0},
@@ -61,7 +63,7 @@ export function leesGetal(t){
 }
 export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-12);
 // Bedragen: ook goed als het op hele centen is afgerond (€ 0,0256 → € 0,03).
-export const kloptEuro=(gegeven,goed)=>klopt(gegeven,goed)||Number.isFinite(gegeven)&&gegeven>0&&Math.abs(gegeven-goed)<=0.005+1e-9;
+export const kloptEuro=(gegeven,goed)=>getalGoed({antwoord:goed,tol:0.02,minMarge:0,afrond:2},gegeven);
 
 /* ---------- natuurkunde ---------- */
 export const NET=230;              // V, stopcontact

@@ -1,5 +1,5 @@
 import {valve} from './model.js';
-import {blue, bolt, flow, pipe, shaft, text} from '../machines/beeld.js';
+import {blue, orange, bolt, flow, pipe, repeat, shaft, text} from '../machines/beeld.js';
 
 const types = {
   Persluchtbron: ['1'], Drukregelaar: ['1','2'], '3/2-ventiel': ['1','2','3'],
@@ -165,17 +165,18 @@ export function builder(panel, onChange) {
         if(active){
           const smoothed=wires.some(w=>w.includes(outlet)&&w.some(node=>parts[node.split(':')[0]].type==='Smoorventiel'));
           part.pos=Math.max(0,Math.min(1,part.pos+Math.sign(delta)*dt*(smoothed?0.25:0.9)));
-          for(const source of sources)for(const edge of route(links,source,node=>node===inlet))activeWires.set(edge.i,edge.reverse);
-          for(const edge of route(links,outlet,node=>exhausts.includes(node)))activeWires.set(edge.i,edge.reverse);
+          for(const source of sources)for(const edge of route(links,source,node=>node===inlet))activeWires.set(edge.i,{reverse:edge.reverse,kleur:blue});
+          part.terug=delta<0;
+          for(const edge of route(links,outlet,node=>exhausts.includes(node)))activeWires.set(edge.i,{reverse:edge.reverse,kleur:orange});
         }
       }
       const pipes=wires.map(([a,b],i)=>{
         const [x,y]=point(a),[u,w]=point(b);
         const lane=Math.max(y,w)+12+i%5*4;
         const dd=`M${x} ${y} V${lane} H${u} V${w}`;
-        const path=activeWires.get(i)?`M${u} ${w} V${lane} H${x} V${y}`:dd;
-        return pipe(dd,4,(pressures.get(a)??0)>0?'#64b3cb':'#dde6ed')
-          +(view.flow&&activeWires.has(i)?flow(path,time*2,blue,1.3):'');
+        const path=activeWires.get(i)?.reverse?`M${u} ${w} V${lane} H${x} V${y}`:dd;
+        return pipe(dd,4,activeWires.get(i)?.kleur===orange?'#f3c9a5':(pressures.get(a)??0)>0?'#64b3cb':'#dde6ed')
+          +(view.flow&&activeWires.has(i)?flow(path,time*2,activeWires.get(i).kleur,1.3):'');
       }).join('');
       return pipes+parts.map((part,i)=>{
         const {type}=part,x=26+(i%4)*151,y=22+Math.floor(i/4)*161;
@@ -187,6 +188,16 @@ export function builder(panel, onChange) {
         else if(type==='Persluchtbron') machine=`<rect x="37" y="11" width="56" height="48" rx="22" fill="url(#gietwerk)" stroke="#30495d"/>${bolt(65,35,8)}`;
         else if(type==='Drukmeter') machine=`<circle cx="65" cy="35" r="22" fill="#fff" stroke="#30495d" stroke-width="2"/><path d="M65 35 l${(pressure('P')-3)*4} -12" stroke="#af471e" stroke-width="2"/>`;
         else machine=`<rect x="32" y="17" width="66" height="35" rx="4" fill="url(#staal)" stroke="#30495d"/><path d="M42 35 H88" stroke="${running&&(pressure('1')>0||pressure('2')>0)?blue:'#4d6277'}" stroke-width="3" ${view.flow?'marker-end="url(#pijl)"':''}/>`;
+        if(type.endsWith('-ventiel')&&types[type].length>2){
+          // Open doorsnede met schuif: getekend zijn de wegen in de huidige stand. Een dichte poort krijgt een streepje.
+          const paren=valve({type:type==='3/2-ventiel'?'3/2 (NC)':'5/2',position:part.on?'B':'A'}), px=port=>(types[type].indexOf(port)+1)*130/(types[type].length+1);
+          machine=`<rect x="8" y="10" width="114" height="48" rx="5" fill="url(#snede)" stroke="#30495d" stroke-width="1.5"/>`+
+            types[type].map(port=>paren.flat().includes(port)?'':`<path d="M${px(port)} 58V46M${px(port)-6} 46h12" stroke="#30495d" stroke-width="3" fill="none"/>`).join('')+
+            paren.map(([a,b])=>{const uit=['3','5'].includes(a)||['3','5'].includes(b),d=`M${px(a)} 60C${px(a)} ${uit?24:8} ${px(b)} ${uit?24:8} ${px(b)} 60`;return `<path d="${d}" fill="none" stroke="#30495d" stroke-width="9"/><path d="${d}" fill="none" stroke="${uit?'#f3c9a5':running&&pressure('1')>0?'#8fd0e2':'#e6eef3'}" stroke-width="6"/>`;}).join('')+
+            `<path d="M${part.on?2:122} 20h6v26h-6z" fill="#be5a28" stroke="#30495d"/>`;
+        }
+        if(type==='Smoorventiel')machine=`<path d="M20 28H54L62 34H68L76 28H110V46H20Z" fill="${running&&(pressure('1')>0||pressure('2')>0)?'#8fd0e2':'#e6eef3'}" stroke="#30495d" stroke-width="2"/><path d="M61 8H69V32L65 41L61 32Z" fill="#b66d3d" stroke="#30495d"/>`;
+        if(type==='Terugslagventiel'){const open=running&&pressure('1')>0&&pressure('2')>0;machine=`<path d="M20 28H48V22H92V28H110V46H92V52H48V46H20Z" fill="${running&&pressure('1')>0?'#8fd0e2':'#e6eef3'}" stroke="#30495d" stroke-width="2"/><circle cx="${open?66:55}" cy="37" r="10" fill="#be7850" stroke="#30495d" stroke-width="1.5"/><path d="M${open?77:66} 37 ${repeat(5,k=>`L${(open?77:66)+(92-(open?77:66))*(k+1)/5} ${k%2?41:33} `)}" fill="none" stroke="#30495d" stroke-width="1.5"/>`;}
         if(running&&type==='Eindstandsensor'){
           const on=parts.some(p=>p.type==='Cilinder'&&p.pos>0.98);
           machine+=`<circle cx="65" cy="35" r="8" fill="${on?'#247652':'#b8c5cf'}"/>`;
@@ -195,8 +206,8 @@ export function builder(panel, onChange) {
         }
         const active=running&&type==='Cilinder'&&view.flow&&part.active;
         return `<g transform="translate(${x} ${y})"><rect width="130" height="102" rx="8" fill="#f3f8fc" stroke="#879bad"/>
-          ${machine}${active?flow('M38 61 H93',time*3):''}${text(`${i+1} · ${escapeTitle(type)}`,65,73)}
-          ${types[type].map((port,j)=>{const a=(j+1)*130/(types[type].length+1);return text(running?`${port}·${pressure(port)}`:port,a,92)+`<circle cx="${a}" cy="103" r="3" fill="${pressure(port)?blue:'#64788b'}"/>`;}).join('')}</g>`;
+          ${machine}${active?flow(part.terug?'M93 57 H38':'M38 57 H93',time*3):''}${text(`${i+1} · ${escapeTitle(type)}`,65,73)}
+          ${types[type].map((port,j)=>{const a=(j+1)*130/(types[type].length+1);return `<text x="${a}" y="92" text-anchor="middle"${types[type].length>3?' style="font-size:10.5px"':''}>${running?`${port}·${pressure(port)}`:port}</text>`+`<circle cx="${a}" cy="103" r="3" fill="${pressure(port)?blue:'#64788b'}"/>`;}).join('')}</g>`;
       }).join('')+(parts.length?'':text('Plaats een onderdeel om te beginnen.',320,181));
     }
   };

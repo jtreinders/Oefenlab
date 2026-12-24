@@ -19,7 +19,7 @@ export const STOFFEN=[
   {id:'suikerwater',naam:'suikeroplossing',uit:'suiker opgelost in water',soort:'neutraal',pH:7,notatie:'C₁₂H₂₂O₁₁(aq)',deeltjes:{suiker:5},geleidt:false},
   {id:'zoutoplossing',naam:'keukenzoutoplossing',uit:'oplossing van natriumchloride',soort:'neutraal',pH:7,notatie:'Na⁺(aq) + Cl⁻(aq)',deeltjes:{na:5,cl:5},geleidt:true},
   {id:'soda',naam:'sodaoplossing',uit:'oplossing van natriumcarbonaat',soort:'base',pH:11.5,notatie:'2 Na⁺(aq) + CO₃²⁻(aq)',deeltjes:{na:6,co3:3},geleidt:true,actief:'co3',zwak:true},
-  {id:'ammonia',naam:'ammonia',uit:'oplossing van het gas ammoniak',soort:'base',pH:11,notatie:'NH₃(aq)',deeltjes:{nh3:6},geleidt:true,actief:'nh3',zwak:true},
+  {id:'ammonia',naam:'ammonia',uit:'oplossing van het gas ammoniak',soort:'base',pH:11,notatie:'NH₃(aq)',deeltjes:{nh3:6,nh4:1,oh:1},geleidt:true,actief:'nh3',zwak:true},
   {id:'kalkwater',naam:'kalkwater',uit:'oplossing van calciumhydroxide',soort:'base',pH:12.4,notatie:'Ca²⁺(aq) + 2 OH⁻(aq)',deeltjes:{ca:3,oh:6},geleidt:true,actief:'oh'},
   {id:'natronloog',naam:'natronloog',uit:'oplossing van natriumhydroxide',soort:'base',pH:13,notatie:'Na⁺(aq) + OH⁻(aq)',deeltjes:{na:6,oh:6},geleidt:true,actief:'oh'},
 ];
@@ -29,10 +29,10 @@ export const HUIS=[
   {id:'maagsap',naam:'maagsap',uit:'bevat zoutzuur',soort:'zuur',pH:1.5,notatie:null,deeltjes:{h:5,cl:5},geleidt:true,actief:'h',huis:true},
   {id:'antikalk',naam:'antikalkmiddel',uit:'zuur schoonmaakmiddel, bijvoorbeeld met citroenzuur',soort:'zuur',pH:2,notatie:null,deeltjes:{h:5,z:5},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'appelsap',naam:'appelsap',uit:'vruchtensap',soort:'zuur',pH:3.3,notatie:null,deeltjes:{h:2,z:2,suiker:2},geleidt:true,actief:'h',zwak:true,huis:true},
-  {id:'prikwater',naam:'koolzuurhoudend water',uit:'water met opgelost koolstofdioxide',soort:'zuur',pH:4.5,notatie:null,deeltjes:{h:1,co3:0},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'prikwater',naam:'koolzuurhoudend water',uit:'water met opgelost koolstofdioxide',soort:'zuur',pH:4.5,notatie:null,deeltjes:{h:1,z:1,co2:4},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'shampoo',naam:'shampoo',uit:'licht zuur, zo zacht voor je haar en huid',soort:'zuur',pH:5.5,notatie:null,deeltjes:{h:1,z:1},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'alcohol',naam:'alcoholoplossing',uit:'alcohol opgelost in water',soort:'neutraal',pH:7,notatie:null,deeltjes:{},geleidt:false,huis:true},
-  {id:'zeepsop',naam:'zeepsop',uit:'zeep opgelost in water',soort:'base',pH:9.5,notatie:null,deeltjes:{},geleidt:true,huis:true},
+  {id:'zeepsop',naam:'zeepsop',uit:'zeep opgelost in water',soort:'base',pH:9.5,notatie:null,deeltjes:{na:2,z:2},geleidt:true,huis:true},
   {id:'allesreiniger',naam:'allesreiniger met soda',uit:'basisch schoonmaakmiddel',soort:'base',pH:11.3,notatie:null,deeltjes:{na:2,co3:1},geleidt:true,actief:'co3',zwak:true,huis:true},
   {id:'chloorbleek',naam:'chloorbleekmiddel',uit:'basisch, vaak in wc-reinigers. Nooit mengen met een zuur!',soort:'base',pH:12.7,notatie:null,deeltjes:{na:3,oh:3},geleidt:true,actief:'oh',huis:true},
   {id:'ontstopper',naam:'gootsteenontstopper',uit:'natronloog: zeer basisch en bijtend',soort:'base',pH:13,notatie:null,deeltjes:{na:6,oh:6},geleidt:true,actief:'oh',huis:true},
@@ -112,7 +112,8 @@ export function phVanVat(t,{f=1,zuurRef=null}={}){
   if(h>0){const zwak=zuurRef?.zwak,p0=zuurRef?.pH??1,n0=zuurRef?.deeltjes?.h??6;
     const p=p0+(zwak?.5:1)*(lg(n0/h)+lg(f));return Math.round(klem(p,0,6.8)*10)/10;}
   const oh=n('oh'),nh3=n('nh3'),co3=n('co3');
-  if(oh>0)return Math.round(klem(13-lg(6/oh)-lg(f),7.2,14)*10)/10;
+  // zwakke base: ammonia bevat vooral NH₃ en maar een klein beetje NH₄⁺ en OH⁻; dan bepaalt NH₃ de pH
+  if(oh>0&&!(nh3>0&&oh<=n('nh4')))return Math.round(klem(13-lg(6/oh)-lg(f),7.2,14)*10)/10;
   if(co3>0)return Math.round(klem(11.5-.5*(lg(3/co3)+lg(f)),7.2,14)*10)/10;
   if(nh3>0)return Math.round(klem(11-.5*(lg(6/nh3)+lg(f)),7.2,14)*10)/10;
   return 7;

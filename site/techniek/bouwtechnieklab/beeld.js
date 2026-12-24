@@ -18,15 +18,32 @@ const cirkel = (x, y, r = 5, fill = '#fff', kleur = INK) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${kleur}" stroke-width="2"/>`;
 const pijl = (x, y, a, b, kleur = LAST, breed = 3) => {
   const theta = Math.atan2(b - y, a - x);
-  const veer = kant => [a - 11 * Math.cos(theta) + kant * 5 * Math.sin(theta), b - 11 * Math.sin(theta) - kant * 5 * Math.cos(theta)];
+  const kop = Math.min(11, Math.hypot(a - x, b - y) * .7);
+  const veer = kant => [a - kop * Math.cos(theta) + kant * kop * .45 * Math.sin(theta), b - kop * Math.sin(theta) - kant * kop * .45 * Math.cos(theta)];
   return lijn(x, y, a, b, kleur, breed) + pad([veer(-1), [a, b], veer(1)], kleur, kleur, 1);
 };
-const pijlOmvang = P => 22 + Math.min(Math.sqrt(P) * 2.8, 41);
+// Krachtenschaal zoals in Druk: alle krachtpijlen in één tekening delen een schaal,
+// met een vast lijntje van 1, 2 of 5 × 10^n kN. De langste pijl past in de ruimte.
+const SCHAALLIJN = 30;
+let perLijn = 1;
+export function kiesSchaal(krachten, ruimte) {
+  const ruw = Math.max(...krachten.map(Math.abs), 1e-6) * SCHAALLIJN / ruimte;
+  const m = 10 ** Math.floor(Math.log10(ruw));
+  perLijn = [1, 2, 5, 10].map(k => Number((k * m).toPrecision(3))).find(v => v >= ruw * (1 - 1e-9));
+  return perLijn;
+}
+const pijlLengte = P => Math.abs(P) / perLijn * SCHAALLIJN;
+const schaalLijn = (x, y) => {
+  const waarde = `${perLijn.toLocaleString('nl-NL')} kN`;
+  return `<g class="krachtenschaal">${kader(x - 7, y - 13, SCHAALLIJN + 24 + waarde.length * 9, 26, '#fff', 'rx="5" opacity=".88"')}`
+    + `<path d="M${x} ${y - 6} V${y + 6} M${x} ${y} H${x + SCHAALLIJN} M${x + SCHAALLIJN} ${y - 6} V${y + 6}" fill="none" stroke="${INK}" stroke-width="3"/>`
+    + `${tekst(x + SCHAALLIJN + 8, y + 5, waarde)}</g>`;
+};
 const kracht = (x, y, P, richting = 'last', tekstX = x) => {
   if (P < 0.001) return '';
   const reactie = richting === 'reactie';
   const naar = y + (reactie ? 2 : -4);
-  const van = reactie ? naar + pijlOmvang(P) : Math.max(26, naar - pijlOmvang(P));
+  const van = reactie ? naar + pijlLengte(P) : naar - pijlLengte(P);
   return pijl(x, van, x, naar, reactie ? DRUK : LAST)
     + tekst(tekstX, reactie ? van + 19 : van - 6, `${f(P, 1)} kN`, 'text-anchor="middle"');
 };
@@ -68,7 +85,10 @@ function balkTekening(id, p, m) {
   const dik = beton ? 19 : 10 + p.h / 42;
   const y0 = 149;
   // Dezelfde versterking per proef tot de beeldgrens, zodat lasten vergelijkbaar blijven.
-  const y = m.w.map(w => y0 + Math.max(-41, Math.min(42, w * (beton ? 1.35 : 1.8))));
+  // Past de doorbuiging daar niet in, dan wordt de hele vorm kleiner getekend.
+  const uitslag = m.w.map(w => w * (beton ? 1.35 : 1.8));
+  const verklein = Math.min(1, 42 / Math.max(1, ...uitslag), 41 / Math.max(1, ...uitslag.map(u => -u)));
+  const y = uitslag.map(u => y0 + u * verklein);
   const middellijn = m.xs.map((t, i) => [x(t), y[i]]);
   const band = (a, b, vul, rand = 'none') =>
     pad([...middellijn.map(([t, v]) => [t, v + a]), ...middellijn.slice().reverse().map(([t, v]) => [t, v + b])], vul, rand);
@@ -77,6 +97,7 @@ function balkTekening(id, p, m) {
   const a = beton ? L / 2 : m.a;
   const yLast = y[Math.round(a / L * (y.length - 1))] - dik;
   const linksVast = !beton && p.steun === 'vast';
+  kiesSchaal([p.P, m.A, linksVast ? 0 : m.B], 60);
   let beeld = referentie(x(0), x(L), y0);
   beeld += band(-dik, dik, betonVul, INK);
   for (let i = 0; i < middellijn.length - 1; i++) {
@@ -123,12 +144,14 @@ function balkTekening(id, p, m) {
   beeld += kracht(x(0), y0 + dik + 26, m.A, 'reactie', 70);
   if (!linksVast) beeld += kracht(x(L), y0 + dik + 26, m.B, 'reactie', x(L) - 7);
   beeld += kracht(x(a), yLast, p.P);
+  if (p.P > .001 || p.q) beeld += schaalLijn(500, 32);
+  if (verklein < .98) beeld += tekst(150, 262, 'Doorbuiging verkleind getekend, anders past die niet');
   if (p.q) {
     for (let i = 1; i < 10; i++) {
       const bx = x(L * i / 10);
       if (Math.abs(bx - x(a)) > 26 || !p.P) beeld += pijl(bx, y[i * 8] - dik - 31, bx, y[i * 8] - dik - 7, LAST, 1.5);
     }
-    beeld += tekst(68, 34, `q = ${f(p.q)} kN/m`);
+    beeld += tekst(68, 34, `q = ${f(p.q)} kN/m · dunne pijlen: niet op schaal`);
   }
   if (m.grens || m.bezwijkt) {
     const maatgevend = beton ? (m.scheurBoven && !m.scheurOnder ? 2 : 40)
@@ -164,6 +187,7 @@ function balkTekening(id, p, m) {
 function funderingTekening(p, m) {
   const z = diepte => 149 + diepte * 17;
   const midden = 323;
+  kiesSchaal([p.P], 44);
   const zak = Math.min(m.zetting * .46, 26);
   const breed = m.opPalen ? 220 : 86 + p.breedte * 50;
   const voet = 129 + zak;
@@ -199,6 +223,7 @@ function funderingTekening(p, m) {
   const muur = p.type === 'strook' ? 43 : 69;
   beeld += kader(midden - muur / 2, voet - 58, muur, 48, 'url(#betonkorrel)', `stroke="${INK}"`);
   beeld += kracht(midden, voet - 58, p.P);
+  if (p.P) beeld += schaalLijn(32, 34) + tekst(26, 64, 'Dunne pijlen: niet op schaal');
   beeld += tekst(494, 42, m.opPalen ? 'Poer en palen' : 'Bovenaanzicht');
   if (m.opPalen) {
     beeld += kader(495, 52, 107, 34, 'url(#betonkorrel)', `stroke="${INK}"`);
@@ -234,6 +259,7 @@ function vakwerkTekening(p, m) {
     return [a + delta[0], b - delta[1]];
   });
   const gekozen = Math.min(p.staaf ?? 2, m.staven.length - 1);
+  kiesSchaal([p.P], 60);
   let beeld = referentie(x(0), x(24), y0) + steun(x(0), y0) + steun(x(24), y0, true);
   m.staven.forEach(({ i, j, N, ratio, knik, grens }, index) => {
     const [a, b] = knopen[i];
@@ -253,7 +279,7 @@ function vakwerkTekening(p, m) {
   const deel = (m.a - 4 * i) / 4;
   const y = knopen[i][1] * (1 - deel) + knopen[i + 1][1] * deel;
   beeld += voertuig(x(m.a), y - 6) + kracht(x(m.a), 92, p.P);
-  if (p.P) beeld += lijn(x(m.a), 94, x(m.a), y - 24, LAST, 1, 'stroke-dasharray="4 4"');
+  if (p.P) beeld += schaalLijn(500, 272) + lijn(x(m.a), 94, x(m.a), y - 24, LAST, 1, 'stroke-dasharray="4 4"');
   return beeld;
 }
 
@@ -265,6 +291,7 @@ function brugTekening(p, m) {
   const iLast = Math.round(m.a / 24 * (m.xs.length - 1));
   const deck = m.xs.map((t, i) => [x(t), y0 + Math.max(-31, Math.min(34, m.w[i] * (p.type === 'hang' ? .016 : .68)))]);
   const yDek = deck[iLast][1];
+  kiesSchaal(p.type === 'boog' ? [p.P, m.H] : [p.P, m.A, m.B], p.type === 'boog' ? 55 : 60);
   let beeld = referentie(x(0), x(24), y0);
   beeld += kader(18, 240, 614, 44, '#d4e8f1') + lijn(20, 246, 630, 246, '#91bdcc', 2);
   if (p.type === 'boog') {
@@ -272,7 +299,7 @@ function brugTekening(p, m) {
     for (let i = 0; i < m.xs.length; i += 6) beeld += lijn(x(m.xs[i]), y0, x(m.xs[i]), yBoog(m.y[i], i), GRIJS, 5);
     beeld += pad(m.xs.map((t, i) => [x(t), yBoog(m.y[i], i)]), 'none', DRUK, 10);
     for (const i of [0, 24, 48]) beeld += cirkel(x(m.xs[i]), yBoog(m.y[i], i), 5);
-    beeld += pijl(77, 272, 38, 272, DRUK) + pijl(560, 272, 601, 272, DRUK);
+    beeld += pijl(77, 272, 77 - pijlLengte(m.H), 272, DRUK) + pijl(560, 272, 560 + pijlLengte(m.H), 272, DRUK);
     beeld += tekst(319, 277, `Horizontale druk · ${f(m.H)} kN`, 'text-anchor="middle"');
   } else if (p.type === 'hang') {
     const top = 43;
@@ -292,6 +319,8 @@ function brugTekening(p, m) {
   }
   beeld += pad(deck, 'none', INK, 10) + pad(deck, 'none', '#edf2f7', 1.5, 'stroke-dasharray="11 9"');
   beeld += voertuig(x(m.a), yDek - 6) + kracht(x(m.a), yDek - 25, p.P);
+  beeld += schaalLijn(290, 24);
+  if (p.type === 'hang') beeld += tekst(319, 281, 'Dunne pijlen: niet op schaal', 'text-anchor="middle"');
   if (p.type !== 'boog') beeld += kracht(x(0), 216, m.A, 'reactie', 76) + kracht(x(24), 216, m.B, 'reactie', 559);
   if (m.ratio >= 1) {
     const t = p.type === 'hang' ? m.A > m.B ? x(0) : x(24) : x(m.a);

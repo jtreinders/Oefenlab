@@ -397,6 +397,7 @@ function factory(p, fault, t = 0) {
   const s = history[t];
   const productionPump = centrifugal({ n: p.rpm, k: 0.036 + (fault === 'filter' ? 0.10 : 0) });
   const [requestedIn, out] = flows(settings, { t, u: s.u, y: s.y });
+  const [vol] = flows(settings, { t, u: 1, y: s.y });
   const inventory = 1000 * settings.area * s.y;
   // The receiving vat decouples this measured level loop from the production pump.
   const m = productionPump.q * 1000;
@@ -428,7 +429,7 @@ function factory(p, fault, t = 0) {
       curve('Temperatuur warmtestroom', '°C', vessel.profile.map(r => r.hot)))],
     time: { value: t, max: 60, unit: 's', phase: disturbance && t >= 12 ? 'Afvoerklep verder open' : 'Niveauregeling actief' },
     view: { level: s.y / 1.4, temp: vessel.coldOut, pressure: productionPump.dp,
-      flow: productionPump.q / 26, bypass, inlet: s.u, rpm: p.rpm, solids: cake / m }
+      flow: productionPump.q / 26, bypass, inlet: requestedIn / vol, outlet: out / vol, rpm: p.rpm, solids: cake / m }
   };
 }
 

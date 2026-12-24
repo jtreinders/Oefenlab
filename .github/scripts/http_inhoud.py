@@ -8,8 +8,8 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 MAX_BYTES = 2 * 1024 * 1024
-# De sitehashes groeien mee met de site; sluit aan bij de SFTP-manifestlimiet.
-MAX_MANIFEST_BYTES = 5 * 1024 * 1024
+# De sitehashes groeien mee met de site; de uploader gebruikt dezelfde grens.
+MAX_MANIFEST_BYTES = 20 * 1024 * 1024
 TYPES = {'/': {'text/html'}, '/robots.txt': {'text/plain'},
          '/sitemap.xml': {'text/xml', 'application/xml'},
          '/versie.json': {'application/json'}}

@@ -13,9 +13,14 @@ const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' 
 const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
 const meetblad = lees('onderzoek', {});
 const RUSTIG = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+// Korte route voor NaSk (?route=nask, via de natuurkundetegel): alleen de gelijkstroommotor.
+const NASK = (() => { try { return new URLSearchParams(location.search).get('route') === 'nask'; } catch (e) { return false; } })();
+const NIVEAUS = NASK ? LEVELS.filter(l => [2, 3, 4].includes(l.id)) : LEVELS;
+const ROUTEREGEL = NASK ? '<p class="small">Dit is de korte route voor NaSk, over de gelijkstroommotor. In <a href="index.html">het hele onderdeel</a> vind je ook de borstelloze motor en de draaistroommotor.</p>' : '';
+if (NASK) { document.body.classList.add('route-nask'); $('.logo small').textContent = 'de gelijkstroommotor'; }
 const TRAAG = 40;                                   // het beeld draait 40 keer vertraagd
 const VAK = (getComputedStyle(document.body).getPropertyValue('--vak') || '#c2410c').trim() || '#c2410c';
-const KLEUR = {N: '#c0392b', Z: '#2563eb', koper: '#b45309', koperLicht: '#f3c48b', lijn: '#94a3b8', inkt: '#16233b', grijs: '#64748b', ijzer: '#cbd5e1', goed: '#17703f', fout: '#b3261e'};
+const KLEUR = {N: '#c0392b', Z: '#2f7d4a', koper: '#b45309', koperLicht: '#f3c48b', lijn: '#94a3b8', inkt: '#16233b', grijs: '#64748b', ijzer: '#cbd5e1', goed: '#17703f', fout: '#b3261e'};
 const PI = Math.PI, TAU = 2 * PI;
 const px = (cx, r, a) => cx + r * Math.cos(a);
 const py = (cy, r, a) => cy - r * Math.sin(a);      // y in het beeld wijst omlaag
@@ -264,6 +269,23 @@ function faseStromen() {
   if (DSP.fasen === 2) i = [Math.cos(t), -Math.cos(t), 0];             // L3 weg: wisselveld
   return i;
 }
+/* Het draaiveld haalt de rotor in (slip) en wekt stroom op in de staven: e = v × B. De kracht F = I × B wijst met het veld mee.
+   Zonder slip is er geen stroom en geen kracht. De pijllengte is kwalitatief (wortel van de slip), zodat ook kleine slip zichtbaar is. */
+function staafKrachten(bx, by) {
+  let s = '';
+  const voor = DSP.dir * DSS.slip, sterk = Math.min(1, Math.sqrt(Math.abs(voor)) * 2.2);
+  if (Math.abs(voor) < 0.003) return s;
+  for (let k = 0; k < 14; k++) {
+    const a = DSS.rotorhoek + k * TAU / 14, bn = bx * Math.cos(a) + by * Math.sin(a), I = voor * bn;
+    if (Math.abs(bn) < 0.45) continue;
+    const x = px(CX, 58, a), y = py(CY, 58, a);
+    const L = 34 * sterk * bn * bn, naar = a + Math.sign(voor) * PI / 2;
+    if (L > 5) s += pijl(px(x, 7, naar), py(y, 7, naar), px(x, 7 + L, naar), py(y, 7 + L, naar), '#1d4f9e', 3, 8);
+    s += `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="${KLEUR.koper}" stroke-width="2"/>` + (I > 0
+      ? `<circle cx="${x}" cy="${y}" r="2.4" fill="#7c2d12"/>` : `<path d="M${x - 3} ${y - 3}l6 6m0 -6l-6 6" stroke="#7c2d12" stroke-width="2"/>`);
+  }
+  return s;
+}
 function tekenDS() {
   let s = titel(`Draaistroommotor, van voren gezien · ${TRAAG}× vertraagd`) + `<g ${SCHAAL}>`;
   const i = faseStromen();
@@ -283,6 +305,7 @@ function tekenDS() {
   let bx = 0, by = 0; FASE_AS.forEach((as, k) => { bx -= i[k] * Math.cos(as); by -= i[k] * Math.sin(as); });
   const bl = Math.hypot(bx, by);
   if (B.veld && DSP.aan && bl > 0.05) { const a = Math.atan2(by, bx), L = 52 * Math.min(1.6, bl / 1.5); s += pijl(px(CX, -L, a), py(CY, -L, a), px(CX, L, a), py(CY, L, a), VAK, 5, 15); }
+  if (DSP.aan && DSP.fasen === 3) s += staafKrachten(bx / 1.5, by / 1.5);
   s += draaipijl(CX, CY, 205, DSS.w) + '</g>';
   // inzet: fasen en klemmenbord
   s += `<rect x="14" y="368" width="300" height="160" rx="12" fill="#f8fafc" stroke="${KLEUR.ijzer}"/><text x="28" y="392" font-size="16" font-weight="700" fill="${KLEUR.grijs}">stroom in L1, L2, L3</text>`;
@@ -494,7 +517,7 @@ function onderzoekDC() {
 function renderVrij() {
   const m = B.soort;
   let html = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Er zijn geen opgaven en geen score. Kies onder het beeld een motor. Verander de spanning en de belasting en kijk wat er gebeurt met de stroom, het toerental en de temperatuur. Zoek daarna een storing op.</p></div></details></div>`;
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Er zijn geen opgaven en geen score. ${NASK ? '' : 'Kies onder het beeld een motor. '}Verander de spanning en de belasting en kijk wat er gebeurt met de stroom, het toerental en de temperatuur. Zoek daarna een storing op.</p></div></details></div>`;
   if (m === 'dc') {
     html += `<p>Een spoel tussen twee magneetpolen. Er loopt stroom door de spoel, dus werken er krachten op de zijden A en B. De commutator draait mee en keert steeds de stroom om.</p>
       ${schuif('vU', 'Spanning U', 0, 12, 0.5, DCP.U, 'V')}
@@ -520,7 +543,7 @@ function renderVrij() {
   const lijst = STORINGEN[m];
   html += `<div class="storing"><h3>Storing zoeken</h3><p class="small">Kies een storing. Kijk naar het beeld en de meters. Bedenk zelf wat er mis is. Klik dan pas op <b>Toon de oorzaak</b>.</p>
     <select id="vSt" aria-label="Kies een storing"><option value="">Geen storing: de motor is in orde</option>${lijst.map(x => `<option value="${x.id}" ${storing === x.id ? 'selected' : ''}>${x.naam}</option>`).join('')}</select>
-    <div id="vStTekst"></div></div></section>`;
+    <div id="vStTekst"></div></div>${ROUTEREGEL}</section>`;
   $('#left').innerHTML = html;
   if (m === 'dc') onderzoekDC();
   const k = id => $('#' + id);
@@ -580,20 +603,21 @@ function werkMetersBij(nu = false) {
    ===================================================================== */
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = lees('voortgang', {}), R = null, Q = null;
-const nrVan = id => LEVELS.findIndex(l => l.id === id) + 1;
+const nrVan = id => NIVEAUS.findIndex(l => l.id === id) + 1;
 
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
   if (Q) return renderVraag();
-  const next = LEVELS.find(l => !PROG[l.id]?.mastered) || LEVELS.at(-1);
+  const next = NIVEAUS.find(l => !PROG[l.id]?.mastered) || NIVEAUS.at(-1);
   caption('Leerpad', 'Kies een onderdeel. Het beeld helpt je bij de vragen.');
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${LEVELS.map((l, i) => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+    ${NASK ? '<p>Ken je de rechterhandregel nog niet? Bekijk dan eerst stap 1 en 2 bij <b>Uitleg</b>.</p>' : ''}
+    <ol class="path">${NIVEAUS.map((l, i) => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : i + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best != null ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p>${ROUTEREGEL}</section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
 function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); }
@@ -622,14 +646,6 @@ function nieuweVraag() {
   render();
   ($('#left input') || $('#left .choice'))?.focus({preventScroll: true});
   vraagInBeeld();
-}
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld() {
-  if (!matchMedia('(max-width:880px)').matches) return;
-  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
-  if (!l || !v) return;
-  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
-  if (d < 0) window.scrollBy(0, d);
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
@@ -729,36 +745,37 @@ const WALK = [
   {t: '6. Stroom, toerental en belasting', p: 'Een draaiende motor werkt ook als dynamo: hij wekt een <b>tegenspanning</b> op. Daardoor daalt de stroom als hij op toeren komt. Belast je hem zwaarder, dan draait hij langzamer en stijgt de stroom. Zit de as vast, dan is de stroom maximaal: I = U / R. Dan wordt de wikkeling snel heet.', doe: () => motor('dc', {last: 0.016}, {w: -300})},
   {t: '7. Echte gelijkstroommotoren', p: 'Een echte motor heeft veel spoelen op een ijzeren kern (het <b>anker</b>) en een commutator met veel lamellen. Er staat dan altijd een spoel goed: geen dood punt en een gelijkmatig koppel. Je keert de draairichting om door de spanning om te polen.', doe: () => motor('dc', {}, {w: -400})},
   {t: '8. De borstelloze motor', p: 'Bij een <b>borstelloze motor</b> zit de magneet op de rotor en zitten de spoelen vast in de stator. Een sensor meet de stand van de rotor. De <b>elektronica</b> zet telkens het spoelpaar aan dat de rotor verder trekt. Geen borstels die slijten of vonken: daarom zit hij in drones, ventilatoren en elektrische auto’s.', doe: () => { motor('bl'); Object.assign(BLP, {U: 6, dir: 1, last: 0, elektronica: true}); }},
-  {t: '9. De draaistroommotor', p: 'Een <b>draaistroommotor</b> heeft drie spoelparen, elk op een fase: L1, L2 en L3. De fasen hebben na elkaar hun maximum. Samen maken ze een <b>draaiveld</b>: 3000 omwentelingen per minuut bij 50 Hz. Het veld wekt stroom op in het kooianker en sleept het mee. De rotor draait iets langzamer: dat verschil heet <b>slip</b>. Wissel je twee fasen, dan draait hij andersom.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
+  {t: '9. De draaistroommotor', p: 'Een <b>draaistroommotor</b> heeft drie spoelparen, elk op een fase: L1, L2 en L3. De fasen hebben na elkaar hun maximum. Samen maken ze een <b>draaiveld</b>: 3000 omwentelingen per minuut bij 50 Hz. Het veld wekt stroom op in het kooianker en sleept het mee. De rotor draait iets langzamer: dat verschil heet <b>slip</b>. In het beeld zie je de stroom in de staven (punt: naar je toe, kruisje: van je af) en de kracht als blauwe pijl. Zonder slip is er geen kracht. Wissel je twee fasen, dan draait hij andersom.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
   {t: '10. Ster en driehoek', p: 'Op het <b>motorplaatje</b> staat bijvoorbeeld 230/400 V Δ/Y. Het lage getal hoort bij driehoek (Δ), het hoge bij ster (Y). Op een net van 400 V sluit je deze motor dus in <b>ster</b> aan: elke wikkeling krijgt 400 / √3 = 230 V. Grote motoren starten soms in ster en schakelen dan naar driehoek: dan is de aanloopstroom kleiner.', doe: () => { motor('ds'); Object.assign(DSP, {aan: true, dir: 1, fasen: 3, schakeling: 'ster', plaat: [230, 400], last: 0.6}); }},
   {t: '11. Elektromotor of verbrandingsmotor?', p: 'Een elektromotor geeft al vanaf stilstand veel koppel, is stil en heeft weinig onderhoud. Een elektrische auto zet meer dan driekwart van de energie uit het net om in aandrijving; een benzineauto ongeveer 12 tot 30% van de energie in de brandstof (bron: fueleconomy.gov). Bij het remmen kan de elektromotor als dynamo werken en de accu weer opladen: <b>terugwinnend remmen</b>.', doe: () => motor('dc', {}, {w: -400})},
 ];
+const STAPPEN = NASK ? WALK.slice(0, 7) : WALK;      // NaSk: tot en met de echte gelijkstroommotor
 let W = 0, speelUit = null;
 function renderUitleg() {
   const w = WALK[W];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wprog">Stap ${W + 1} van ${STAPPEN.length}<span class="wdots">${STAPPEN.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === STAPPEN.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><div class="kop"><h2>Formules</h2><details class="info"><summary aria-label="Wat betekenen de letters?"><span aria-hidden="true">?</span></summary><div><p>U spanning (V), I stroom (A), P vermogen (W), R weerstand (Ω), E energie, t tijd, η rendement.</p></div></details></div>
-      <div class="formules"><div><b>P = U · I</b>vermogen</div><div><b>η = P<sub>nuttig</sub> / P<sub>in</sub> × 100%</b>rendement</div><div><b>E = P · t</b>energie (kWh = kW × uur)</div><div><b>I = U / R</b>motor die vastzit</div><div><b>U<sub>wikkeling</sub> = U<sub>net</sub> / √3</b>in ster</div></div></section>
-    <section class="card"><h2>Drie soorten motoren</h2><div class="decide"><div class="a"><b>Gelijkstroom</b><br>spoel draait, commutator en koolborstels</div><div class="b"><b>Borstelloos</b><br>magneet draait, elektronica schakelt de spoelen</div></div><p class="small"><b>Draaistroom</b>: drie fasen maken een draaiveld; het kooianker draait mee met een beetje slip. Basis: veldlijnen, de elektromagneet en de dynamo staan in het lab <a href="../../natuurkunde/magnetismelab/">Magnetisme</a>.</p></section>`;
+      <div class="formules"><div><b>P = U · I</b>vermogen</div><div><b>η = P<sub>nuttig</sub> / P<sub>in</sub> × 100%</b>rendement</div><div><b>E = P · t</b>energie (kWh = kW × uur)</div><div><b>I = U / R</b>motor die vastzit</div>${NASK ? '' : '<div><b>U<sub>wikkeling</sub> = U<sub>net</sub> / √3</b>in ster</div>'}</div></section>
+    ${NASK ? `<section class="card"><h2>Meer weten?</h2><p class="small">Veldlijnen, de elektromagneet en de dynamo staan in het lab <a href="../../natuurkunde/magnetismelab/">Magnetisme</a>.</p>${ROUTEREGEL}</section>` : `<section class="card"><h2>Drie soorten motoren</h2><div class="decide"><div class="a"><b>Gelijkstroom</b><br>spoel draait, commutator en koolborstels</div><div class="b"><b>Borstelloos</b><br>magneet draait, elektronica schakelt de spoelen</div></div><p class="small"><b>Draaistroom</b>: drie fasen maken een draaiveld; het kooianker draait mee met een beetje slip. Basis: veldlijnen, de elektromagneet en de dynamo staan in het lab <a href="../../natuurkunde/magnetismelab/">Magnetisme</a>.</p></section>`}`;
   const ga = i => { clearTimeout(speelUit); W = i; WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); legenda(); teken(); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
-  $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 7000); }; door(); };
+  $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < STAPPEN.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 7000); }; door(); };
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav.tabs')) return;
-  if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
+  if (e.key === 'ArrowRight' && W < STAPPEN.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
 });
 
 /* =====================================================================
    START
    ===================================================================== */
 let qm = ''; try { qm = (new URLSearchParams(location.search).get('motor') || '').toLowerCase(); } catch (e) {}
-zetSoort(['dc', 'bl', 'ds'].includes(qm) ? qm : B.soort, false);
+zetSoort(NASK ? 'dc' : ['dc', 'bl', 'ds'].includes(qm) ? qm : B.soort, false);
 const start = (location.hash || '').slice(1);
 const begin = ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
 if (begin === 'uitleg') WALK[0].doe();

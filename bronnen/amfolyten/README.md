@@ -1,21 +1,25 @@
-# Amfolyten – proefversie 6 vwo
+# Amfolyten (6 vwo, verdieping)
 
-`bronnen/amfolyten/` bevat de volledige appbron. Sinds 03-12-2026 (#982): `stelsels.mjs` (gedeelde pKz-waarden en het algemene amfolytmodel met massa- en ladingsbalans), `leerpad.mjs` + `leerpad-ui.mjs` (zes stappen met gegenereerde vragen), `uitleg-walk.mjs` (uitleg stap voor stap) en `zuurbasisch-ui.mjs` (voorspellen in Vrij proberen). De vaste begripsvragen zitten nu in het leerpad. `build.py` kopieert uitsluitend de appbronnen (zie FILES in build.py) plus de .js-varianten voor hosting naar `site/scheikunde/amfolyten/`. Bewerk de bron en bouw opnieuw; `--check` schrijft niets.
+Bron van `site/scheikunde/amfolyten/`. Bewerk hier en bouw opnieuw; `--check` schrijft niets. Sinds 23-12-2026 (#982) in labstijl.
+
+| Bestand | Inhoud |
+|---|---|
+| `stelsels.mjs` | pKz-waarden, amfolyten en het rekenmodel (massa- en ladingsbalans). Wordt ook gebruikt door `scheikunde/verdieping/`. |
+| `getallen.mjs` | komma, machten van tien |
+| `structuren.mjs`, `beeld.mjs` | molecuultekeningen en alle beelden als SVG-tekst, met beschrijving voor schermlezers |
+| `leerpad.mjs` | zes stappen met gemaakte vragen, tussenstap, beeld vóór en na het antwoord |
+| `opgaven.mjs` | stap 7 en 8: bundelt `rekenen.mjs`, `fosfaat-model.mjs` en `casussen.mjs`; neemt oude voortgang over |
+| `uitleg.mjs` | zeven stappen per amfolyt, met getallen uit het model |
+| `app.mjs`, `index.html` | scherm |
+
+**Nieuw stelsel toevoegen:** een regel in `STELSELS` en `AMFOLYTEN`, een tekening in `structuren.mjs` en een zin in `BIJZONDER` (`uitleg.mjs`). Uitleg, Vrij proberen en leerpad volgen vanzelf. Zet `binas` pas op `true` als JT de waarde in de Binas heeft gecontroleerd.
 
 ```sh
-python3 bronnen/amfolyten/build.py
-python3 bronnen/amfolyten/build.py --check
+python3 bronnen/amfolyten/build.py            # bouwen (met --check: alleen vergelijken)
 python3 bronnen/amfolyten/controleer.py
-python3 bronnen/amfolyten/test_build.py
 node --test bronnen/amfolyten/*.test.mjs
-python3 tools/controleer.py
-python3 tools/browsertest.py
-python3 bronnen/amfolyten/browser-regressie.py
-python3 bronnen/amfolyten/visuele-controle.py
+python3 bronnen/amfolyten/browser-regressie.py  # Playwright en Chromium nodig
 ```
 
-De browserscripts starten zelf een lokale HTTP-server. Vereist: Python Playwright en Chromium. Gebruik desgewenst `CHROMIUM_EXECUTABLE=/usr/bin/chromium` om een reeds geïnstalleerde browser te kiezen. De visuele controle vernieuwt de negen tabbladscreenshots; alleen met `--kaart` maakt zij ook het kaartplaatje van 480 × 240 pixels opnieuw.
-
-De browseracceptatie biedt `.mjs` bewust met een verkeerd MIME-type aan; de app moet via `.js` blijven werken. Bestaande `.mjs`-URL’s blijven behouden.
-
-`onafhankelijk.test.mjs` gebruikt een aparte polynoomoplossing in [H₃O⁺] en controleert atomen, ladingen, evenwichten, verdelingsgrafieken en invoer. Resultaten en 45 appbeelden staan in `controle/`; interpretatie en beperkingen staan in `overdracht/amfolyten.md`.
+De browsersuite biedt `.mjs` bewust met een verkeerd MIME-type aan; de app moet via `.js` blijven werken.
+De beelden en logs in `controle/` zijn van vóór 23-12-2026 en tonen het oude scherm.

@@ -20,7 +20,7 @@ Wat verwacht je van een vertraagde uitstoter bij een constante hoge bandsnelheid
 Welke meting geeft inzicht in de kwaliteit van de sorteerregel?|Vergelijk beide uitvoergroepen met de gewenste indeling|Tel alleen alle producten samen|Meet alleen de spanning van de motor|Een gelijk totaalaantal kan nog veel verkeerd gesorteerde producten verbergen.
 `,
 'pick-and-place':`
-Welk onderdeel maakt rechtstreeks contact met het opgepakte product?|Grijper|Onderstel|Draaitafel|De grijper houdt een doos vast met zuiging of mechanische steun.
+Welk onderdeel maakt rechtstreeks contact met het opgepakte product?|Grijper|Onderstel|Kolom|De grijper houdt een doos vast met zuiging of mechanische steun.
 Welke grijper past vaak bij een glad en luchtdicht oppervlak?|Vacuümgrijper|Fotocel|Walsrol|Een zuignap kan op een dicht oppervlak onderdruk houden.
 Wanneer mag de robot loslaten?|Bij de afzetpositie|Direct na het oppakken|Tijdens de horizontale beweging|Loslaten na neerzetten voorkomt vallen of verschuiven.
 Welke volgorde voorkomt dat de doos over de band sleept?|Grijpen, heffen, verplaatsen, zakken, loslaten|Grijpen, verplaatsen, heffen, loslaten|Heffen, loslaten, grijpen, zakken|Hef eerst vrij van de steun voordat je horizontaal verplaatst.

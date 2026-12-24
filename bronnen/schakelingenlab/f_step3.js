@@ -498,7 +498,7 @@ const GROUPS_BASIS = [
 ];
 const GROUPS = [
   ['', ['draad']],
-  ['Bronnen', ['batterij', 'voeding', 'zonnecel']],
+  ['Bronnen', ['batterij', 'voeding', 'stroombron', 'zonnecel']],
   ['Weerstanden en lampjes', ['lamp', 'weerstand', 'schuifweerstand', 'weerstandsdraad']],
   ['Schakelen en beveiligen', ['schakelaar', 'wisselschakelaar', 'drukknop', 'reedcontact', 'magneet', 'zekering']],
   ['Halfgeleiders en sensoren', ['diode', 'led', 'transistor', 'ldr', 'ntc', 'ptc', 'condensator']],
@@ -507,7 +507,7 @@ const GROUPS = [
   ['Meters', ['ampmeter', 'voltmeter', 'dstroom', 'dspanning', 'meetpennen']],
 ];
 const TYPES = [
-  ['draad', Wire], ['batterij', Battery], ['voeding', Supply], ['zonnecel', Solar], ['lamp', Lamp], ['weerstand', Resistor],
+  ['draad', Wire], ['batterij', Battery], ['voeding', Supply], ['stroombron', CurrentSource], ['zonnecel', Solar], ['lamp', Lamp], ['weerstand', Resistor],
   ['schuifweerstand', Rheostat], ['weerstandsdraad', ResWire], ['schakelaar', Switch], ['wisselschakelaar', Toggle],
   ['drukknop', PushBtn], ['reedcontact', Reed], ['magneet', Magnet], ['zekering', Fuse], ['diode', Diode], ['led', LED],
   ['transistor', Transistor], ['ldr', LDR], ['ntc', NTC], ['ptc', PTC], ['condensator', Capacitor],

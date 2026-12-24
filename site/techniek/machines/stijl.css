@@ -86,3 +86,9 @@
   .machine-work:has(.machine-fields) + .viewer-card .machine-legend {order:-2}
   .machine-work:has(.machine-fields) + .viewer-card .machine-measure {background:#fff;border:1px solid var(--line);border-radius:8px}
 }
+
+/* Namen bij de nummers in de tekening, alleen op een smal scherm. */
+.machine-namen{list-style:none;margin:8px 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px 10px}
+.machine-namen[hidden]{display:none}
+.machine-namen li{display:flex;align-items:center;gap:8px;font-size:1rem;line-height:1.25}
+.machine-namen b{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid var(--ol-ink);border-radius:50%;font-size:.9rem;background:#fff}

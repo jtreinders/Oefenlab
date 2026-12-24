@@ -50,6 +50,8 @@ Zie `AGENTS.md` voor alles. De belangrijkste punten:
 - Tabbladen heten Vrij proberen · Uitleg · Oefenen (in deze volgorde).
 - Bestaande bestanden niet hernoemen of verplaatsen: er zijn links naar gedeeld.
 - Oefentoetsen komen in het Toetslab, niet als losse tegel.
+- Volg bij nieuwe of gewijzigde simulaties de [simulatiestandaard](docs/SIMULATIESTANDAARD.md).
+- De site wordt regelmatig als geheel nagekeken: zie [audits](docs/audits/README.md) voor de lijst, de standaarden, het rooster en het logboek.
 
 Voor bouw-, test- en catalogusdetails: [applicatie-index](docs/APPLICATIE-INDEX.md),
 [testen](docs/TESTEN.md), [homepagecatalogus](docs/HOMEPAGE-CATALOGUS.md) en

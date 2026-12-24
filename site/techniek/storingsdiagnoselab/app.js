@@ -46,7 +46,8 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
   }
   function draw(){
     const values=active.repaired?active.current.normal:active.current.values;
-    drawMachine(system,values,elapsed,active,thermal);
+    // In Vrij proberen bouwt de leerling de storing zelf in; dan mag het beeld hem laten zien. In Oefenen pas na de meting.
+    drawMachine(system,values,elapsed,active,thermal,mode!=='oefen');
     if(ladder)ladder(new Map(active.history.filter(entry=>!active.repaired||entry.after).map(entry=>[entry.id,entry.value])));
   }
   function animate(now){
@@ -81,7 +82,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
       plots.parentElement.open=true;
     }
     status.textContent=point.label+': '+textValue(result.value,point)+'.'+(active.verified?' Herstel bevestigd met een herhaalmeting.':'');
-    update();
+    update();draw();
   }
   let table,score,repairButton,checkButton;
   const diagnosisChoice=()=>active.system.cases.find(c=>c.id===proposal.value);
@@ -203,7 +204,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     const c=system.cases.find(k=>k.id===ov.params.casus);
     const hersteld=!c||ov.params.hersteld;
     const values=hersteld?system.normal:c.values;
-    const state={repaired:hersteld,current:c??normaal,history:[]};
+    const state={repaired:hersteld,current:c??normaal,history:ov.dek?[]:(ov.params.meet??[]).map(id=>({id,value:values[id],after:hersteld}))};
     drawMachine(system,values,0,state,false);
     if(ladder)ladder(new Map((ov.params.meet??[]).map(id=>[id,values[id]])));
     const punten=(ov.params.meet??[]).map(id=>system.points.find(p=>p.id===id));

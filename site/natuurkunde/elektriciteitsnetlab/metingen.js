@@ -1,5 +1,6 @@
 // Meetwaarden per onderdeel. Gedeeld door app.js (Vrij proberen, Uitleg, Oefenen) en oefenmodel.js (oefenmotor).
 import { phaseInstant } from './model.js';
+import { phaseSample } from './wisselstroom.js';
 import { number } from './questions.js';
 
 const measure = (label, value, unit = '', alert = false) => ({ label, value, unit, alert });
@@ -23,6 +24,27 @@ export function readings(id, a, r) {
       measure('Takspanning (effectief)', r.windingVoltage, 'V'), measure('Takstroom (effectief)', r.windingCurrent, 'A'),
       measure('Lijnstroom (effectief)', r.lineCurrent, 'A'), measure('Totaal vermogen', r.power / 1000, 'kW'),
       ...phaseInstant(a.time, a.voltage).map((u, i) => measure(`L${i + 1} op ${number(a.time, 3)} ms`, u, 'V')),
+    ];
+    case 'faseverschil': {
+      const sample = phaseSample(r, a.time / 20);
+      return [
+        measure('Faseverschil φ', r.lag * 180 / Math.PI, '°'), measure('Stroom (effectief)', r.current, 'A'),
+        measure('Spanning op cursor', sample.u, 'V'), measure('Stroom op cursor', sample.i, 'A'),
+        measure('Momentaan vermogen', sample.p, 'W'), measure('Gemiddeld vermogen', r.average, 'W'),
+        measure('Energiestroom', Math.abs(sample.p) < 1e-8 ? 'Nul' : sample.p > 0 ? 'Naar de belasting' : 'Naar de bron'),
+      ];
+    }
+    case 'arbeidsfactor': return [
+      measure('Werkelijk vermogen P', r.p / 1000, 'kW'), measure('Blindvermogen Q', r.q / 1000, 'kvar'),
+      measure('Schijnbaar vermogen S', r.s / 1000, 'kVA'), measure('Arbeidsfactor', r.factor),
+      measure('Netstroom', r.i, 'A'), measure('Netstroom zonder condensator', r.uncompensatedCurrent, 'A'),
+      measure('Voorbeeld kabelverlies', r.lineLoss, 'W'),
+    ];
+    case 'harmonischen': return [
+      measure('Grondfrequentie', a.frequency, 'Hz'), measure('Frequentie derde harmonische', 3 * a.frequency, 'Hz'),
+      measure('Grondgolf (effectief)', r.coefficients[0], 'A'), measure('Totale stroom (effectief)', r.rms, 'A'),
+      measure('Totale harmonische vervorming', 100 * r.thd, '%'),
+      ...r.coefficients.slice(1).map((value, i) => measure(`I${3 + 2 * i} (effectief)`, Math.abs(value), 'A')),
     ];
     case 'laadpalen': return [
       measure('Gevraagd per auto', r.requested, 'kW'), measure('Uit net per auto', r.perCar, 'kW'),

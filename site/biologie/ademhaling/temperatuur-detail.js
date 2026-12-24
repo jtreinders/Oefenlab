@@ -121,30 +121,34 @@ function rillen(b,narrow,clock,paused){
  return basis(pair(pane(0,232,'Ontspannen spier')+fiberPanel(0,0)+label(39,225,'Spiervezels naast elkaar','font-size="14"'),
    pane(246,234,level?'Nu: rillen':'Nu: geen rillen')+fiberPanel(246,level,clock)+(level?label(404,216,'Warmte','font-size="15" font-weight="760" fill="#94381e"'):''),narrow), 'Rillen en warmte',level?'Bij rillen trekken skeletspieren onwillekeurig steeds kort samen en ontspannen daarna. De vezels zijn bij aanspannen korter; de spieren produceren extra warmte.':'De spiervezels maken momenteel geen extra warmte door rillen.', 'rillen',narrow,paused);
 }
+// Slagader (aanvoer), haarvatlussen vlak onder de huid en ader (afvoer). Bij kou zijn minder lussen open.
+export const openLussen = (level) => 1+Math.round(clip(level)*4);
 function bloodPanel(x,level,clock=null){
- const h=7+level*22, y=157, period=6.9-level*3.1, animated=clock!==null;
- const clipId=x?'td-lumen-current':'td-lumen-rest';
- const red=Array.from({length:5},(_,i)=> {
-   const xx=animated?x+19:x+35+i*38, yy=y+(i%2===0?-1:1)*h*.21;
-   return `<g transform="translate(${xx} ${n(yy)})"><g ${animated?`class="td-animated td-blood-cell" style="${rhythm(clock,period,i*period/5)}"`:''}><g transform="rotate(${i%2?'-12':'13'})"><ellipse rx="7.9" ry="${n(Math.min(4.5,h*.31))}" fill="#f09688"/><ellipse rx="3.4" ry="1.5" fill="#d76065"/></g></g></g>`;
+ const h=7+level*15, ya=152, yv=190, hv=n(h*1.1), lus=n(2.6+level*4.4), open=openLussen(level), period=8.4-level*4.2;
+ const plek=[56,88,120,152,184], volgorde=[2,1,3,0,4], isOpen=plek.map((_,i)=>volgorde.indexOf(i)<open);
+ const op=(q)=>`M${x+q} ${ya} V112 Q${x+q} 101 ${x+q+7} 101`, neer=(q)=>`M${x+q+7} 101 Q${x+q+14} 101 ${x+q+14} 112 V${yv}`;
+ const buis=(d,breed,rand,kleur)=>`<path d="${d}" fill="none" stroke="${rand}" stroke-width="${n(breed+2.4)}"/><path d="${d}" fill="none" stroke="${kleur}" stroke-width="${n(breed)}"/>`;
+ const aan=`M${x+15} ${ya} H${x+plek[4]+4}`, af=`M${x+plek[4]+18} ${yv} H${x+15}`;
+ const lussen=(deel,rand,kleur)=>plek.map((q,i)=>buis(deel(q),isOpen[i]?lus:1.1,rand,isOpen[i]?kleur:'#e9b7a6')).join('');
+ const cellen=plek.map((q,i)=>{
+   if(!isOpen[i])return '';
+   const route=`M${x+15} ${ya} H${x+q} V112 Q${x+q} 101 ${x+q+7} 101 Q${x+q+14} 101 ${x+q+14} 112 V${yv} H${x+15}`, r=n(Math.min(3.6,1.9+level*2.2));
+   return [0,1,2].map(k=>`<ellipse data-detail-bloedcel="true" class="td-animated td-loop-cell" style="offset-path:path('${route}');${rhythm(clock??0,period,(k+i*.37)*period/3)}" rx="${n(r*1.25)}" ry="${r}" fill="#ffc9bd" stroke="#5f1f35" stroke-width="1"/>`).join('');
  }).join('');
  return `${tissue(x+14,89,203,117)}
-   <path d="M${x+20} 154 C${x+49} 121 ${x+60} 122 ${x+74} 116 C${x+96} 106 ${x+83} 99 ${x+93} 101 Q${x+108} 100 ${x+111} 119 Q${x+119} 127 ${x+130} 124 M${x+196} 153 C${x+193} 124 ${x+170} 121 ${x+163} 110 Q${x+158} 101 ${x+150} 104 Q${x+143} 106 ${x+143} 119 L${x+130} 124" fill="none" stroke="#a45568" stroke-width="2.4" opacity=".8"/>
-   <path d="M${x+108} 156 C${x+111} 129 ${x+119} 129 ${x+130} 124" fill="none" stroke="#ad5265" stroke-width="3.6"/>
-   <rect x="${x+19}" y="${n(y-h/2-5)}" width="192" height="${n(h+10)}" rx="${n(Math.min(13,h/2+5))}" fill="url(#td-artery)" stroke="#9a435c" stroke-width="1.45"/>
-   <rect x="${x+19}" y="${n(y-h/2)}" width="192" height="${n(h)}" rx="${n(Math.min(10,h/2))}" fill="url(#td-lumen)" data-detail-lumen="true"/>
-   <clipPath id="${clipId}"><rect x="${x+19}" y="${n(y-h/2)}" width="192" height="${n(h)}" rx="${n(Math.min(10,h/2))}"/></clipPath>
-   <g clip-path="url(#${clipId})">${red}</g>
-   <path d="M${x+88} ${n(y-h/3)} H${x+121} M${x+129} ${n(y+h/3)} H${x+160}" fill="none" stroke="#ffe0d1" stroke-width="1.65" marker-end="url(#td-blood)" opacity=".9"/>
-   ${label(x+18,226,'Aanvoervat in de huid','font-size="14" font-weight="730"')}`;
+   ${lussen(neer,'#4d4270','#8a7cb4')}${buis(af,hv,'#4d4270','#8a7cb4')}
+   ${lussen(op,'#84384c','#d2605f')}<g data-detail-lumen="true">${buis(aan,h,'#84384c','#d2605f')}</g>
+   ${cellen}
+   <path d="M${x+18} ${ya} H${x+38}" fill="none" stroke="#fff4ee" stroke-width="2" marker-end="url(#td-blood)"/><path d="M${x+40} ${yv} H${x+20}" fill="none" stroke="#fff4ee" stroke-width="2" marker-end="url(#td-blood)"/>
+   ${label(x+14,226,'Slagader: aanvoer','font-size="14" font-weight="730" fill="#8a2f3f"')}${label(x+218,226,'Ader: afvoer','text-anchor="end" font-size="14" font-weight="730" fill="#4d4270"')}`;
 }
 function vaten(b,narrow,clock,paused){
  const level=clip((b.huid-2.5)/17.5), active=!Number.isFinite(b.huid)?'Rust':b.huid>10?'Wijder':b.huid<6?'Nauwer':'Ongeveer rust';
  const gradient=Number(b.droog)||0, out=gradient>0, amount=Math.min(1,Math.abs(gradient)/60);
  const flux=amount>.05 ? [329,373,425].map((x,i)=>heat(out?`M${x} 122 Q${x-4} 94 ${x+1} 59`:`M${x} 61 Q${x-4} 93 ${x+1} 120`,.35+amount*.65-i*.10,clock,i*.25)).join(''):'';
- return basis(pair(pane(0,232,'Vergelijk: in rust')+bloodPanel(0,.27),pane(246,234,'Nu: '+active)+bloodPanel(246,level,clock)+flux+
+ return basis(pair(pane(0,232,'Vergelijk: in rust')+bloodPanel(0,.27,clock),pane(246,234,'Nu: '+active)+bloodPanel(246,level,clock)+flux+
    (flux?label(258,50,out?'Warmte naar buiten':'Warmte naar binnen','font-size="14" fill="#94381e" font-weight="740"'):''),narrow,153),
-   'Vaatvernauwing en vaatverwijding',`Links een rustvergelijking, rechts de stand nu. Een breder aanvoervat laat meer warm bloed richting het huidoppervlak stromen. Lichtroze pijlen tonen de bloedstroom; gestippelde oranje pijlen tonen warmtestroom ${out?'naar buiten':'naar binnen'}, als die er is.`, 'huidvaten',narrow,paused);
+   'Vaatvernauwing en vaatverwijding',`Links een rustvergelijking, rechts de stand nu. Bloed stroomt door de slagader aan, door dunne lussen vlak onder de huid en door de ader terug. Bij warmte is de slagader wijder en staan meer lussen open. Bij kou stroomt er weinig bloed langs de huid. Witte pijlen tonen de bloedstroom; gestippelde oranje pijlen tonen warmtestroom ${out?'naar buiten':'naar binnen'}, als die er is.`, 'huidvaten',narrow,paused);
 }
 export function detailBeeld(b={},s={},focus='zweten',narrow=false){
  const paused=Boolean(s.detailPaused), clock=Number.isFinite(s.detailClock)?s.detailClock:time();

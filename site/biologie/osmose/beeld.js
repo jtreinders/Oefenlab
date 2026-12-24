@@ -210,6 +210,7 @@ export function membraan(plant, volume, bad) {
   const netto = richting(plant, volume, bad);
   const koppen = Array.from({ length: 10 }, (_, i) => 57 + 24 * i).filter(y => y < 128 || y > 191)
     .map(y => `<g stroke="#34575c" fill="#86c8bc"><path d="M259 ${y}h19m4 0h19" stroke-width="3"/><circle cx="255" cy="${y}" r="6"/><circle cx="305" cy="${y}" r="6"/></g>`).join('');
+  // De pijlen gaan door de opening van het kanaal.
   const pijl = (y, naarRechts, breed) => `<path d="M${naarRechts ? 196 : 364} ${y}H${naarRechts ? 352 : 208}" stroke="#1e526e" stroke-width="${breed}"/>` +
     `<path d="M${naarRechts ? 350 : 210} ${y - 7 - breed / 2}L${naarRechts ? 364 : 196} ${y}L${naarRechts ? 350 : 210} ${y + 7 + breed / 2}Z" fill="#1e526e"/>`;
   const tekst = { in: 'Netto gaat water naar binnen.', uit: 'Netto gaat water naar buiten.', geen: 'Water gaat evenveel heen als terug.' }[netto];
@@ -218,8 +219,8 @@ export function membraan(plant, volume, bad) {
     <rect x="280" width="280" height="325" rx="12" fill="#e2f5ee"/>
     <g font-size="20" font-weight="700" fill="#16233b"><text x="24" y="32">Buiten de cel</text><text x="536" y="32" text-anchor="end">Binnen de cel</text></g>
     <path d="M258 125Q281 139 302 125V143Q280 153 258 143ZM258 176Q281 165 302 176V194Q280 181 258 194Z" fill="#3c8586" stroke="#264953" stroke-width="2"/>
-    ${koppen}${[225, 265, 299, 336].map(x => watermolecuul(x, 160)).join('')}
+    ${koppen}${[[196, 226], [222, 250], [340, 228], [366, 252]].map(([x, y]) => watermolecuul(x, y)).join('')}
     ${meetvak(Math.round(bad / 45), 30, 72, 170, 135)}${meetvak(Math.round(binnen / 45), 375, 72, 160, 135)}
-    ${pijl(236, true, netto === 'in' ? 7 : 2.5)}${pijl(266, false, netto === 'uit' ? 7 : 2.5)}
+    ${pijl(150, true, netto === 'in' ? 7 : 2.5)}${pijl(166, false, netto === 'uit' ? 7 : 2.5)}
     <text x="280" y="306" font-size="19" text-anchor="middle" fill="#16233b">Membraan met een waterkanaal</text>`, 560, 325);
 }

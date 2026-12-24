@@ -40,6 +40,12 @@ const px = x => X0 + x * SC;
 const Y0 = () => S.scene === 'tui' ? 330 : 270;
 const py = y => Y0() - y * SC;
 
+/* Krachtenschaal zoals in Druk: een vast lijntje met de kracht erbij. De last is hoogstens 40 ton (400 kN). */
+const LAST_PX = 0.15, SCHAAL_KN = 200;
+function krachtenschaal(x, y) {
+  const px = SCHAAL_KN * LAST_PX;
+  return `<g class="krachtenschaal"><path d="M${x} ${y - 6} V${y + 6} M${x} ${y} H${x + px} M${x + px} ${y - 6} V${y + 6}" stroke="${KL.inkt}" stroke-width="3" fill="none"/><text x="${x + px + 8}" y="${y + 5}" font-size="16" font-weight="700" fill="${KL.inkt}" ${halo}>${SCHAAL_KN} kN</text></g>`;
+}
 function pijl(x1, y1, x2, y2, kleur, dik = 3, kop = 10) {
   const a = Math.atan2(y2 - y1, x2 - x1), xb = x2 - kop * Math.cos(a), yb = y2 - kop * Math.sin(a);
   return `<line x1="${x1}" y1="${y1}" x2="${xb}" y2="${yb}" stroke="${kleur}" stroke-width="${dik}" stroke-linecap="round"/><path d="M${x2} ${y2}L${xb - kop * .55 * Math.sin(a)} ${yb + kop * .55 * Math.cos(a)}L${xb + kop * .55 * Math.sin(a)} ${yb - kop * .55 * Math.cos(a)}Z" fill="${kleur}"/>`;
@@ -101,8 +107,10 @@ function vrachtwagen(x, ton) {
       <path d="M56 -24H63L68 -18H56Z" fill="#bde1ed" stroke="#465b64"/><path d="M67 -10h6" stroke="#ffe0a2" stroke-width="2"/>
       <circle cx="12" cy="2" r="6" fill="#202c35"/><circle cx="62" cy="2" r="6" fill="#202c35"/>
       <circle cx="12" cy="2" r="2.7" fill="#9aa5aa"/><circle cx="62" cy="2" r="2.7" fill="#9aa5aa"/></g>`;
+  // Lastpijl op schaal; de punt raakt de wagen, de lengte volgt de kracht.
+  const lang = ton * G * LAST_PX, van = y - 34 - lang;
   return `<g aria-hidden="true">${wagen}</g>
-    ${pijl(X, y - 60, X, y - 34, KL.inkt, 3, 10)}<text x="${X}" y="${y - 66}" font-size="16" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
+    ${lang > 0 ? pijl(X, van, X, y - 34, KL.inkt, 3, Math.min(10, lang * .6)) : ''}<text x="${X}" y="${van - 6}" font-size="16" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
 }
 
 /** Teken een vakwerk of tuibrug met de krachten. */
@@ -152,6 +160,7 @@ function tekenConstructie() {
   c.knopen.forEach((k, i) => { s += `<circle cx="${pos[i].x}" cy="${pos[i].y}" r="5" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/>`; if (!mode) s += steun(k); });
   if (mode) c.knopen.forEach(k => { s += steun(k); });
   s += vrachtwagen(S.pos, S.ton);
+  if (S.ton) s += krachtenschaal(515, VB[S.scene][1] + 20);
   if (!res.stabiel) s += `<text x="320" y="${Y0() + 70}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Niet stevig: deze brug klapt in</text>`;
   else if (breuk.length) s += `<text x="320" y="${Y0() + 70}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Te zwaar: ${breuk.length === 1 ? 'een staaf' : `${breuk.length} staven`} ${breuk.some(b => b.f < 0) ? 'knikt of breekt' : 'breekt'}</text>`;
   return {s, res, c, breuk};
@@ -192,6 +201,7 @@ function tekenBalk() {
   const bw = (S.opKant ? BALK.h : BALK.b) * .22, bh = h;
   s += `<text x="620" y="124" font-size="14" text-anchor="end" fill="${KL.grijs}">doorsnede</text><rect x="${620 - bw}" y="${132}" width="${bw}" height="${bh}" fill="${materiaalVulling}" stroke="${KL.inkt}" stroke-width="1.5"/>`;
   s += `<text x="16" y="425" font-size="14" fill="${KL.grijs}">Doorbuiging in het beeld 3 keer vergroot.</text>`;
+  if (S.kg > 0) s += `<text x="16" y="407" font-size="14" fill="${KL.grijs}" ${halo}>Pijlen voor trek en druk: niet op schaal.</text>`;
   return {s, r};
 }
 
@@ -403,14 +413,6 @@ function nieuweVraag() {
   vraagInBeeld();
 }
 
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld() {
-  if (!matchMedia('(max-width:880px)').matches) return;
-  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
-  if (!l || !v) return;
-  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
-  if (d < 0) window.scrollBy(0, d);
-}
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
   if (R.support === 'none') return '';

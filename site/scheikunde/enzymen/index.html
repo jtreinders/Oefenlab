@@ -67,9 +67,10 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, bronnen en opbouw</summary>
-    <p><b>Leerdoelen.</b> Wat enzymen zijn en hoe ze werken; welke omstandigheden de werking beïnvloeden. Concreet: biokatalysator, substraat, co-enzym, actief centrum, (stereo)specificiteit, bindingen in het actieve centrum (vanderwaals, waterstofbrug, ionbinding), induced fit, E + S ⇄ ES ⇄ EP ⇄ E + P als evenwichten, activeringsenergie, pH-optimum (zijgroepen met pKz), temperatuuroptimum (verdubbeling per 10 °C, denaturatie), remming, verzadiging en eiwitstructuur.</p><p><b>pH-model.</b> In de weergave <i>pH-groepen</i> werkt het enzym als zijgroep 1 in de basische vorm en zijgroep 2 in de zure vorm is: activiteit = f(base, 1) × f(zuur, 2), met f uit de pKz. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp. pKz-waarden zoals in de gangbare tabel van aminozuren (25 °C).</p>
+    <p><b>Leerdoelen.</b> Wat enzymen zijn en hoe ze werken; welke omstandigheden de werking beïnvloeden. Concreet: biokatalysator, substraat, co-enzym, actief centrum, (stereo)specificiteit, cofactoren, bindingen in het actieve centrum (vanderwaals, waterstofbrug, ionbinding), induced fit, E + S ⇄ ES ⇄ EP ⇄ E + P als evenwichten, activeringsenergie, pH-optimum (zijgroepen met pKz), temperatuuroptimum (verdubbeling per 10 °C, denaturatie), remming, verzadiging en eiwitstructuur.</p><p><b>pH-model.</b> In de weergave <i>pH-groepen</i> werkt het enzym als zijgroep 1 in de basische vorm en zijgroep 2 in de zure vorm is: activiteit = f(base, 1) × f(zuur, 2), met f uit de pKz. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp. pKz-waarden zoals in de gangbare tabel van aminozuren (25 °C).</p>
     <p><b>Het deeltjesbeeld.</b> Schematisch: vormen zijn symbolen, geen moleculen. Een enzym bindt alleen een substraat met de passende 'sleutel'. Hogere temperatuur: deeltjes bewegen sneller en een gebonden substraat wordt sneller omgezet (ruwweg × 2 per 10 °C). Boven de denaturatietemperatuur ontvouwen enzymen blijvend. Een pH ver van het optimum vervormt het actieve centrum; dat is in dit model omkeerbaar (in werkelijkheid niet altijd). Het beeld gebruikt de bewegingsregels van het gedeelde deeltjesvat.</p>
     <p><b>Getallen.</b> Optima en denaturatietemperaturen zijn orde van grootte (bijvoorbeeld pepsine pH ≈ 2, speekselamylase pH ≈ 7, menselijke enzymen ≈ 37 °C). Energiediagrammen en grafieken gebruiken voorbeeldwaarden. Verzadiging: v = V<sub>max</sub>·[S]/(K<sub>m</sub> + [S]) met K<sub>m</sub> = 2 mmol/L.</p>
+    <p><b>Schakelaar en keten.</b> Het enzym is getekend met twee vormen: een passend en een te smal actief centrum. In werkelijkheid verschuift een allosterische stof het evenwicht tussen zulke vormen; vaak bestaat het enzym uit meer eiwitketens en is de remming niet volledig. In de keten is alleen de regeling van E1 getekend. Het werkende deel van E1 is 1 / (1 + (P/8)²); E2 en E3 volgen de verzadigingsformule. De getallen zijn verzonnen.</p>
     <p><b>Echte enzymen.</b> Eigen weergave (Oefenlab) van coördinaten uit de Protein Data Bank: adenylaatkinase open (4AKE; Müller e.a., <i>Structure</i> 1996) en gesloten (1AKE; Müller &amp; Schulz, <i>J. Mol. Biol.</i> 1992), HIV-1-protease met remmer (1HVR; Lam e.a., <i>Science</i> 1994). PDB-coördinaten zijn vrij te gebruiken (CC0). Gesloten adenylaatkinase is getekend zonder het gebonden substraat.</p>
     <p><b>Examenopgaven.</b> Eigen opgaven in de stijl van het centraal examen, geen echte examenopgaven. Een getal binnen 2 % telt als goed; significantie wordt niet beoordeeld.</p>
   </details>
@@ -79,7 +80,7 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming.</p>
+<p>Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming. Zet een enzym aan of uit via de allosterische plek en volg een keten met eindproductremming (terugkoppeling). Cofactor, co-enzym, metaalion, penicilline, antibioticum, celwand.</p>
 <p>Scheikunde · Biochemie · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt uitleggen dat een enzym een biokatalysator is en de begrippen substraat, product en actief centrum gebruiken.</li><li>Je kunt uitleggen waarom een enzym specifiek is, met de bindingen in het actieve centrum en induced fit.</li><li>Je kunt uitleggen hoe een enzym de activeringsenergie verlaagt, met een energiediagram.</li><li>Je kunt de reactiesnelheid aflezen en verklaren uit grafieken, ook bij verzadiging.</li><li>Je kunt uitleggen hoe temperatuur en pH de activiteit beïnvloeden, met zijgroepen en denaturatie.</li><li>Je kunt uitleggen hoe een remmer werkt en wat extra substraat dan doet.</li></ul>
@@ -109,6 +110,7 @@ import {
   ENERGIE, ea, reactieEnergie, LEVELS, maakVraag, kromme, EXAMENS, maakExamen,
   ZIJGROEPEN, fractieBase, activiteitGroepen
 } from './enzymkern.js';
+import { MODI, schakelSVG, nieuweKeten, ketenStap, ketenLoop, ketenSVG, vrijDeel, BAAN, enzymOp } from './regeling.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -286,6 +288,7 @@ function startVat() { cancelAnimationFrame(raf); laatst = null; if (!document.hi
 function stopVat() { cancelAnimationFrame(raf); raf = 0; }
 document.addEventListener('visibilitychange', () => (document.hidden ? stopVat() : BEELD.soort === 'vat' && startVat()));
 $('#pauze').onclick = () => {
+  if (BEELD.soort === 'schakelaar' || BEELD.soort === 'keten') { RG.pauze = !RG.pauze; $('#pauze').setAttribute('aria-pressed', String(RG.pauze)); $('#pauze').textContent = RG.pauze ? 'Verder' : 'Pauzeren'; return; }
   if (BEELD.soort === 'eenenzym') { CU.pauze = !CU.pauze; $('#pauze').setAttribute('aria-pressed', String(CU.pauze)); $('#pauze').textContent = CU.pauze ? 'Verder' : 'Pauzeren'; return; }
   vat.paused = !vat.paused;
   $('#pauze').setAttribute('aria-pressed', String(vat.paused)); $('#pauze').textContent = vat.paused ? 'Verder' : 'Pauzeren';
@@ -629,6 +632,54 @@ function toonZijgroepen({ g1 = 'asp', g2 = 'lys', pH = 7, verborgen = false } = 
   legenda([]);
 }
 
+/* ---------- regeling: allosterische plek en een keten met eindproductremming (zie regeling.js) ---------- */
+const RG = { raf: 0, nr: 0, t: 0, pauze: false, keten: nieuweKeten(), tok: [], tel: {} };
+function rgLus(soort, stap, traag) { // tekent door tot er een ander beeld komt
+  cancelAnimationFrame(RG.raf); const nr = ++RG.nr; let vorig = null, wacht = 0;
+  $('#pauze').hidden = false; $('#pauze').disabled = false; $('#pauze').setAttribute('aria-pressed', String(RG.pauze)); $('#pauze').textContent = RG.pauze ? 'Verder' : 'Pauzeren';
+  const lus = nu => {
+    if (BEELD.soort !== soort || nr !== RG.nr || !$('#svgwrap svg')) return;
+    const dt = vorig === null ? 0 : Math.min(.05, (nu - vorig) / 1000), echt = vorig === null ? 0 : Math.min(.5, (nu - vorig) / 1000); vorig = nu;
+    if (!RG.pauze) { if (!minder.matches) stap(dt); else { wacht += echt; if (wacht >= traag) { wacht = 0; stap(traag, true); } } }
+    RG.raf = requestAnimationFrame(lus);
+  };
+  RG.raf = requestAnimationFrame(lus);
+}
+function toonSchakelaar({ modus = 'remmer', fase = null, stil = false } = {}) {
+  BEELD.soort = 'schakelaar'; const m = MODI[modus]; let oud = -1; RG.t = fase ?? 0;
+  svgBeeld('', stil ? modus === 'cofactor' ? 'Een enzym met een lege plek in het actieve centrum' : modus === 'penicilline' ? 'Een enzym dat bouwstenen van een celwand koppelt, en een bacterie' : 'Een enzym met een actief centrum boven en een allosterische plek opzij' : `${groot(m.naam)} in vier stappen. ${m.fasen.map((f, i) => `${i + 1}. ${f[0]}. ${f[1]}`).join(' ')}`);
+  $('#svgwrap svg').classList.toggle('stilbeeld', stil);
+  const teken = t => { const { s, fase: f } = schakelSVG(modus, t, { stil }); $('#svgwrap svg').innerHTML = s; if (f !== oud && !stil) { oud = f; caption(`${f + 1}. ${m.fasen[f][0]}`, m.fasen[f][1]); } };
+  $('#legenda').innerHTML = `<span><i class="dot" style="background:#f3d27a"></i>${modus === 'penicilline' ? 'bouwsteen van de celwand' : 'substraat'}</span>${stil ? '' : `<span><i class="dot" style="background:${{ activator: '#3aa57a', cofactor: '#f0a030' }[modus] || '#9b6fd1'}"></i>${m.naam}</span>`}`;
+  if (stil) { teken(['competitief', 'cofactor', 'penicilline'].includes(modus) ? .02 : 1.02); return; }
+  if (minder.matches) { const eind = f => f + (['remmer', 'penicilline'].includes(modus) && f === 0 || modus === 'cofactor' && f === 0 ? .45 : f === 3 && !['remmer', 'penicilline'].includes(modus) ? .45 : .97), n = { i: fase ?? 0 }; teken(eind(n.i)); if (fase === null) rgLus('schakelaar', () => { n.i = (n.i + 1) % 4; teken(eind(n.i)); }, 3.5); return; }
+  teken(RG.t); rgLus('schakelaar', dt => { RG.t += dt / 3; if (fase !== null) RG.t = fase + (RG.t - fase) % 1; teken(RG.t % 4); }, 3.5);
+}
+const ketenKeuze = () => ({ rem: V.krem !== false, verbruik: +V.kgas, e1: V.ke1 !== false, e2: V.ke2 !== false, e3: V.ke3 !== false });
+function ketenTekst() {
+  const k = RG.keten, o = ketenKeuze(), uit = Math.round(100 * (1 - vrijDeel(k.P, o.rem)));
+  caption(o.rem ? `${uit}% van E1 is geremd` : 'zonder terugkoppeling', !o.e1 || !o.e2 || !o.e3 ? 'Een enzym staat uit. Kijk welke stof zich ophoopt.' : !o.rem ? 'De keten blijft op volle kracht werken, ook als er al veel P is.' : 'P bindt aan de allosterische plek van E1. Verbruikt de cel P, dan laat P los en gaat de keten weer sneller.');
+}
+function toonKeten({ keuze = ketenKeuze, stil = false, nieuw = false, start = 0 } = {}) {
+  BEELD.soort = 'keten'; if (nieuw) { RG.keten = start ? ketenLoop(keuze(), start) : nieuweKeten(); RG.tok = []; RG.tel = {}; }
+  svgBeeld('', 'Keten van drie enzymen. E1 zet S om in A, E2 zet A om in B, E3 zet B om in eindproduct P. P kan aan de allosterische plek van E1 binden. Daaronder een grafiek van de hoeveelheid P tegen de tijd.');
+  $('#legenda').innerHTML = '<span><i class="dot" style="background:#f3d27a"></i>substraat S</span><span><i class="dot" style="background:#e58a5a"></i>eindproduct P</span><span><i class="dot" style="background:#c9ced6"></i>enzym staat uit</span>';
+  const svg = $('#svgwrap svg'), teken = () => { svg.innerHTML = ketenSVG(RG.keten, keuze(), { tok: RG.tok, stil }); }; let tel = 0; teken(); if (stil) return;
+  if (keuze === ketenKeuze) ketenTekst();
+  rgLus('keten', (dt, traag) => {
+    let q; for (let i = 0, n = Math.max(1, Math.ceil(dt / .05)); i < n; i++) q = ketenStap(RG.keten, dt / n, keuze());
+    if (traag) RG.tok = []; else {
+      for (const [b, v] of [['s', q.v1], ['v1', q.v1], ['v2', q.v2], ['v3', q.v3], ['uit', q.uit]]) { RG.tel[b] = (RG.tel[b] || 0) + v * dt; if (RG.tel[b] >= 1) { RG.tel[b] -= 1; RG.tok.push({ b, f: 0 }); } }
+      RG.tok = RG.tok.filter(t => (t.f += dt / .6) < 1); for (const t of RG.tok) { const [a, z, k] = BAAN[t.b]; t.x = a[0] + (z[0] - a[0]) * t.f; t.y = a[1] + (z[1] - a[1]) * t.f; t.k = k; }
+    }
+    teken(); tel += dt; if (tel > .8) { tel = 0; if (keuze === ketenKeuze) ketenTekst(); }
+  }, 1);
+}
+$('#svgwrap').addEventListener('click', e => { // op plek, want het beeld wordt steeds opnieuw getekend
+  const svg = $('#svgwrap svg'); if (!svg || TAB !== 'vrij' || BEELD.soort !== 'keten') return;
+  const r = svg.getBoundingClientRect(), k = enzymOp((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); if (k) $('#k' + k)?.click();
+});
+
 function toonBeeld(b, extra = {}) {
   if (!b) return;
   const on = !!extra.onthuld;
@@ -642,11 +693,13 @@ function toonBeeld(b, extra = {}) {
   else if (b.soort === 'eenenzym') toonEenEnzym({ fase: b.fase ?? null, labels: on || b.fase == null });
   else if (b.soort === 'zijgroepen') toonZijgroepen({ g1: b.g1, g2: b.g2, pH: b.pH ?? 7, verborgen: !!b.verborgen && !on });
   else if (b.soort === 'verzadiging') toonVerzadiging();
+  else if (b.soort === 'schakelaar') toonSchakelaar({ modus: b.modus, stil: !on });
+  else if (b.soort === 'keten') toonKeten({ keuze: () => ({ rem: b.rem !== false, verbruik: b.verbruik ?? 1, e1: true, e2: b.e2 !== false, e3: b.e3 !== false }), stil: !on, nieuw: true, start: on || b.e2 === false || b.e3 === false ? 0 : 12 });
   syncViews();
 }
 
 /* ---------- weergavekeuze bij het beeld (alleen bij Vrij proberen) ---------- */
-const VIEWS = [['vat', 'Deeltjes'], ['eenenzym', 'Eén enzym'], ['echt', 'Echt enzym'], ['energie', 'Energie'], ['temperatuur', 'Temperatuur'], ['pH', 'pH'], ['zijgroepen', 'pH-groepen'], ['verzadiging', 'Verzadiging'], ['structuur', 'Eiwit']];
+const VIEWS = [['vat', 'Deeltjes'], ['eenenzym', 'Eén enzym'], ['schakelaar', 'Schakelaar'], ['keten', 'Keten'], ['echt', 'Echt enzym'], ['energie', 'Energie'], ['temperatuur', 'Temperatuur'], ['pH', 'pH'], ['zijgroepen', 'pH-groepen'], ['verzadiging', 'Verzadiging'], ['structuur', 'Eiwit']];
 function syncViews() {
   $('#views').innerHTML = TAB === 'vrij' ? VIEWS.map(([id, t]) => `<button type="button" class="chipbtn" data-view="${id}" aria-pressed="${BEELD.soort === id}">${t}</button>`).join('') : '';
   $('#views').querySelectorAll('[data-view]').forEach(b => b.onclick = () => { V.view = b.dataset.view; bewaarV(); tekenVrijBeeld(); });
@@ -830,12 +883,14 @@ function exGoed(i) {
    VRIJ PROBEREN
    ===================================================================== */
 let V = lees('vrij', null);
-V = { enzym: 'amylase', view: 'vat', g1: 'asp', g2: 'lys', ...(V && typeof V === 'object' ? V : {}) };
+V = { enzym: 'amylase', view: 'vat', g1: 'asp', g2: 'lys', modus: 'remmer', kgas: 1, ...(V && typeof V === 'object' ? V : {}) };
 if (!ZIJGROEPEN[V.g1] || ZIJGROEPEN[V.g1].soort !== 'min') V.g1 = 'asp';
 if (!ZIJGROEPEN[V.g2] || ZIJGROEPEN[V.g2].soort !== 'plus') V.g2 = 'lys';
 if (!ENZYMEN[V.enzym]) V.enzym = 'amylase';
 if (!VIEWS.some(([id]) => id === V.view)) V.view = 'vat';
-const bewaarV = () => bewaar('vrij', { enzym: V.enzym, view: V.view, g1: V.g1, g2: V.g2 });
+if (!MODI[V.modus]) V.modus = 'remmer';
+if (!(+V.kgas >= 0 && +V.kgas <= 3)) V.kgas = 1;
+const bewaarV = () => bewaar('vrij', { enzym: V.enzym, view: V.view, g1: V.g1, g2: V.g2, modus: V.modus, kgas: V.kgas });
 const PROEVEN = [
   { id: 'warm', naam: 'Verwarmen en weer afkoelen', vraag: 'Je verwarmt tot ver boven het optimum en koelt daarna weer af. Wat gebeurt er met de activiteit?', opties: ['Hij komt terug na afkoelen.', 'Hij blijft weg: de enzymen zijn kapot.', 'Hij wordt hoger dan eerst.'], goed: 1,
     uitleg: 'Boven de denaturatietemperatuur ontvouwen de enzymen. Dat is blijvend: na afkoelen werken ze niet meer.',
@@ -870,6 +925,15 @@ function renderVrij() {
       <div class="duo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
         <label class="small">Zijgroep 1 (–)<select id="zg1">${Object.entries(ZIJGROEPEN).filter(([, z]) => z.soort === 'min').map(([k, z]) => `<option value="${k}" ${V.g1 === k ? 'selected' : ''}>${esc(z.naam)} (pKz ${fmt(z.pKz, 1)})</option>`).join('')}</select></label>
         <label class="small">Zijgroep 2 (+)<select id="zg2">${Object.entries(ZIJGROEPEN).filter(([, z]) => z.soort === 'plus').map(([k, z]) => `<option value="${k}" ${V.g2 === k ? 'selected' : ''}>${esc(z.naam)} (pKz ${fmt(z.pKz, 1)})</option>`).join('')}</select></label></div></details>
+    <details class="uitklap" id="skaart" ${V.view === 'schakelaar' ? 'open' : ''}><summary>Remmer, activator en cofactor van dichtbij</summary>
+      <p class="small">Kies wat er aan het enzym bindt. Voorspel: past het substraat daarna nog?</p>
+      <div class="actions" role="group" aria-label="Wat bindt er?">${Object.entries(MODI).map(([k, m]) => `<button type="button" class="chipbtn" data-modus="${k}" aria-pressed="${V.modus === k}">${m.naam}</button>`).join('')}</div>
+      <div class="actions" role="group" aria-label="Stap"><button type="button" class="chipbtn" data-stap="" aria-pressed="true">▶ alles</button>${[1, 2, 3, 4].map(i => `<button type="button" class="chipbtn" data-stap="${i - 1}" aria-label="Stap ${i}" aria-pressed="false">${i}</button>`).join('')}</div></details>
+    <details class="uitklap" id="kkaart" ${V.view === 'keten' ? 'open' : ''}><summary>Een keten die zichzelf remt</summary>
+      <p class="small">Drie enzymen maken samen eindproduct P. Verander het verbruik en kijk wat er met P gebeurt. Tik in het beeld op een enzym om het uit te zetten.</p>
+      <label class="small" for="kgas">De cel verbruikt P (deeltjes per seconde)</label><div class="schuif"><input type="range" id="kgas" min="0" max="3" step="0.5" value="${V.kgas}"><output id="kgasO" for="kgas">${fmt(+V.kgas, 1)}</output></div>
+      <div class="actions"><button type="button" class="chipbtn" id="krem" aria-pressed="${V.krem !== false}">P remt E1</button>${['e1', 'e2', 'e3'].map(e => `<button type="button" class="chipbtn" id="k${e}" aria-pressed="${V['k' + e] !== false}">${e.toUpperCase()} werkt</button>`).join('')}</div>
+      <div class="actions"><button type="button" class="btn sec" id="kplus">+ 10 P</button><button type="button" class="btn sec" id="kreset">Keten opnieuw</button></div></details>
     <table class="telling" aria-live="off"><thead><tr><th>In het vat</th><th>Aantal</th></tr></thead><tbody id="vtelling"></tbody></table></section>
     <section class="card"><div class="kop"><h3>Doe een proef</h3>${info('<p>Kies een proef. Voorspel eerst wat er gebeurt (mag je overslaan). Het lab voert de proef uit in het vat; kijk naar de enzymen en naar de grafiek met het product.</p>')}</div>
       <label class="small" for="pkies">Proef</label><select id="pkies">${PROEVEN.map((p, i) => `<option value="${i}">${esc(p.naam)}</option>`).join('')}</select>
@@ -884,6 +948,16 @@ function renderVrij() {
   $('#sPh').oninput = ev => zet({ pH: +ev.target.value });
   for (const [id, k] of [['#zg1', 'g1'], ['#zg2', 'g2']]) $(id).onchange = ev => { V[k] = ev.target.value; V.view = 'zijgroepen'; bewaarV(); tekenVrijBeeld(); };
   $('#zgkaart').ontoggle = () => { if ($('#zgkaart').open && V.view !== 'zijgroepen') { V.view = 'zijgroepen'; bewaarV(); tekenVrijBeeld(); } };
+  const naar = view => { if (V.view !== view) { V.view = view; bewaarV(); tekenVrijBeeld(); } };
+  $('#skaart').ontoggle = () => { if ($('#skaart').open) naar('schakelaar'); };
+  $('#kkaart').ontoggle = () => { if ($('#kkaart').open) naar('keten'); };
+  const druk = (q, b) => $('#left').querySelectorAll(q).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#left').querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { V.modus = b.dataset.modus; V.view = 'schakelaar'; bewaarV(); druk('[data-modus]', b); druk('[data-stap]', $('[data-stap=""]')); tekenVrijBeeld(); });
+  $('#left').querySelectorAll('[data-stap]').forEach(b => b.onclick = () => { druk('[data-stap]', b); V.view = 'schakelaar'; toonSchakelaar({ modus: V.modus, fase: b.dataset.stap === '' ? null : +b.dataset.stap }); syncViews(); });
+  $('#kgas').oninput = ev => { V.kgas = +ev.target.value; $('#kgasO').textContent = fmt(V.kgas, 1); bewaarV(); naar('keten'); };
+  for (const id of ['krem', 'ke1', 'ke2', 'ke3']) $('#' + id).onclick = ev => { V[id] = V[id] === false; ev.currentTarget.setAttribute('aria-pressed', String(V[id])); naar('keten'); ketenTekst(); };
+  $('#kplus').onclick = () => { RG.keten.P += 10; naar('keten'); };
+  $('#kreset').onclick = () => { for (const id of ['krem', 'ke1', 'ke2', 'ke3']) { V[id] = true; $('#' + id).setAttribute('aria-pressed', 'true'); } V.view = 'keten'; toonKeten({ nieuw: true }); syncViews(); };
   $('#plusS').onclick = () => zet({ substraat: 10 }); $('#plusI').onclick = () => zet({ remmer: 6 }); $('#plusX').onclick = () => zet({ ander: 6 });
   $('#plusE').onclick = () => { if (vat.P.filter(p => p.type === 'E').length < 10) vat.nieuwEnzym(); vatTelling(); };
   $('#vreset').onclick = () => { proefTimers.forEach(clearTimeout); vat.vul({ enzym: V.enzym }); renderVrij(); };
@@ -929,6 +1003,8 @@ function tekenVrijBeeld() {
   else if (V.view === 'temperatuur') { toonT({ enzym: V.enzym, markeer: vat.T, alle: true }); caption(`activiteit bij ${Math.round(vat.T)} °C: ${Math.round(100 * activiteitT(vat.T, e))} %`, 'Eerst omhoog: deeltjes bewegen sneller. Boven het optimum steil omlaag: het enzym denatureert.'); }
   else if (V.view === 'pH') { toonPh({ enzym: V.enzym, markeer: vat.pH, alle: true }); caption(`activiteit bij pH ${fmt(vat.pH, 1)}: ${Math.round(100 * activiteitPh(vat.pH, e))} %`, 'Elk enzym heeft een eigen pH-optimum, passend bij de plek waar het werkt.'); }
   else if (V.view === 'eenenzym') { toonEenEnzym(); }
+  else if (V.view === 'schakelaar') toonSchakelaar({ modus: V.modus });
+  else if (V.view === 'keten') toonKeten();
   else if (V.view === 'echt') { toonEcht(); caption('Zo zien echte enzymen eruit', 'Elk bolletje is een atoom. Boven: adenylaatkinase sluit zich als het substraat bindt (induced fit). Onder: een remmer zit vast in het actieve centrum van HIV-protease.'); }
   else if (V.view === 'zijgroepen') { toonZijgroepen({ g1: V.g1, g2: V.g2, pH: vat.pH }); caption(`optimum ≈ pH ${fmt((ZIJGROEPEN[V.g1].pKz + ZIJGROEPEN[V.g2].pKz) / 2, 1)}`, 'Het enzym werkt als beide zijgroepen de goede lading hebben. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp.'); }
   else if (V.view === 'verzadiging') { toonVerzadiging(); caption('v = Vmax·[S] / (Km + [S])', 'Bij veel substraat zijn alle actieve centra bezet: meer substraat helpt dan niet meer (verzadiging). Meer enzym verhoogt het maximum.'); }
@@ -942,6 +1018,7 @@ function tekenVrijBeeld() {
    ===================================================================== */
 const WALK = [
   { t: 'Een enzym is een biokatalysator', p: 'Een <b>enzym</b> is een eiwit dat een reactie versnelt. Het wordt zelf niet verbruikt. De stof die het omzet heet het <b>substraat</b>. Veel enzymen hebben een <b>co-enzym</b> (een klein organisch molecuul) of een metaalion nodig.', b: () => { toonVat({ enzym: 'amylase', nE: 5, nS: 14 }); } },
+  { t: 'Cofactor', p: 'Veel enzymen werken pas met een hulpstuk: een <b>cofactor</b>. Dat kan een metaalion zijn, zoals Mg²⁺ of Zn²⁺, of een klein organisch molecuul: een <b>co-enzym</b>. Veel co-enzymen maakt je lichaam uit vitaminen.', b: () => toonSchakelaar({ modus: 'cofactor' }) },
   { t: 'Het actieve centrum', p: 'Het substraat bindt in een holte van het enzym: het <b>actieve centrum</b>. Alleen een deeltje met de passende vorm en lading bindt. Daarom is een enzym <b>specifiek</b>. Vaak is het ook <b>stereospecifiek</b>: van spiegelbeeld- of cis-trans-isomeren zet het er maar één om.', b: () => toonPas({ vorm: 'vierkant', kandidaten: [{ soort: 'pas', label: 'A' }, { soort: 'spiegel', label: 'B' }, { soort: 'anders', label: 'C' }], onthuld: true }) },
   { t: 'Vier stappen: E + S ⇄ ES ⇄ EP ⇄ E + P', p: 'Het substraat bindt: het <b>enzym-substraatcomplex</b> (ES). Daarbij verandert het enzym iets van vorm (<b>induced fit</b>). In het enzym-productcomplex (EP) is een atoombinding verbroken. Dan laten de producten los. Alle stappen zijn <b>evenwichten</b>.', b: () => toonEenEnzym() },
   { t: 'Hoe zit het substraat vast?', p: 'In het actieve centrum houden <b>vanderwaalsbindingen</b>, <b>waterstofbruggen</b> en <b>ionbindingen</b> het substraat vast. Die bindingen verzwakken een atoombinding in het substraat: zo gaat de reactie sneller.', b: () => toonEenEnzym({ fase: 1 }) },
@@ -954,6 +1031,11 @@ const WALK = [
   { t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
   { t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
   { t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
+  { t: 'Een competitieve remmer van dichtbij', p: 'Substraat en remmer passen in hetzelfde actieve centrum. Zolang de remmer erin zit, stuit het substraat af. De remmer laat na een tijd weer los.', b: () => toonSchakelaar({ modus: 'competitief' }) },
+  { t: 'Penicilline', p: 'Het antibioticum <b>penicilline</b> past in het actieve centrum van een enzym dat bacteriën nodig hebben voor hun celwand. Het strijdt met het substraat, maar laat daarna bijna niet meer los. Menselijke cellen hebben geen celwand en dit enzym niet.', b: () => toonSchakelaar({ modus: 'penicilline' }) },
+  { t: 'Allosterische remming', p: 'Sommige enzymen hebben nog een tweede bindingsplek: de <b>allosterische plek</b>. Bindt daar een remmer, dan verandert het hele enzym van vorm. Het substraat past niet meer. Dit is een vorm van niet-competitieve remming.', b: () => toonSchakelaar({ modus: 'remmer' }) },
+  { t: 'Allosterische activatie', p: 'Het kan ook andersom. Een <b>activator</b> op de allosterische plek geeft het actieve centrum juist de goede vorm. Zo kan een cel een enzym aanzetten.', b: () => toonSchakelaar({ modus: 'activator' }) },
+  { t: 'Eindproductremming', p: 'In een cel werken enzymen vaak in een keten. Is er veel <b>eindproduct</b>, dan bindt het aan de allosterische plek van het eerste enzym. De keten gaat trager. Dit is <b>negatieve terugkoppeling</b>: de cel maakt niet te veel.', b: () => toonKeten({ keuze: () => ({ rem: true, verbruik: 1 }), nieuw: true }) },
   { t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
   { t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
   { t: 'Eiwitten als enzymen', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
@@ -971,7 +1053,8 @@ function renderUitleg() {
       <tr><td>lagere temperatuur</td><td>trager</td><td>nee</td></tr>
       <tr><td>temperatuur ver boven optimum</td><td>enzym denatureert: (bijna) geen reactie</td><td>ja</td></tr>
       <tr><td>pH ver van optimum</td><td>trager; sterke afwijking kan denatureren</td><td>soms</td></tr>
-      <tr><td>competitieve remmer</td><td>trager; meer substraat helpt</td><td>nee</td></tr></tbody></table></section>
+      <tr><td>competitieve remmer</td><td>trager; meer substraat helpt</td><td>nee</td></tr>
+      <tr><td>allosterische remmer</td><td>trager; meer substraat helpt niet of nauwelijks</td><td>meestal niet</td></tr></tbody></table></section>
     <section class="card uitleg"><h2>Begrippen</h2><table><thead><tr><th>Begrip</th><th>Betekenis</th></tr></thead><tbody>
       <tr><td>enzym</td><td>Eiwit dat als katalysator een reactie versnelt.</td></tr>
       <tr><td>substraat</td><td>De stof die een enzym omzet.</td></tr>
@@ -982,6 +1065,9 @@ function renderUitleg() {
       <tr><td>optimum</td><td>De temperatuur of pH waarbij het enzym het snelst werkt.</td></tr>
       <tr><td>denaturatie</td><td>Het verlies van de ruimtelijke vorm en functie van een eiwit. Onder sommige omstandigheden kan een eiwit zich weer vouwen.</td></tr>
       <tr><td>remmer</td><td>Stof die de werking van een enzym vermindert.</td></tr>
+      <tr><td>allosterische plek</td><td>Bindingsplek buiten het actieve centrum. Wat daar bindt, verandert de vorm van het enzym.</td></tr>
+      <tr><td>eindproductremming</td><td>Het eindproduct van een keten remt het eerste enzym van die keten.</td></tr>
+      <tr><td>cofactor</td><td>Niet-eiwitdeel dat een enzym nodig heeft: een metaalion of een co-enzym.</td></tr>
       <tr><td>co-enzym</td><td>Klein organisch molecuul dat een enzym nodig heeft om te werken, zoals NAD⁺.</td></tr>
       <tr><td>stereospecifiek</td><td>Het enzym zet maar één van twee stereo-isomeren om (spiegelbeeld of cis-trans).</td></tr>
       <tr><td>induced fit</td><td>Het actieve centrum past zijn vorm aan als het substraat bindt.</td></tr>

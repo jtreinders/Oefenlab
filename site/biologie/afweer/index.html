@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afweer – antistoffen, T-cellen en vaccinatie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/afweer/index.html">
+<meta name="description" content="Laat een bacterie of virus binnen en volg de afweer. Met MHC, antistoffen, vaccinatie, resistentie en allergie, tot op examenniveau (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Afweer <small>wie beschermt je?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=afweer">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij afweer en impulsen"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Barrières bij mens en plant; ziekteverwekkers; lichaamseigen en lichaamsvreemd (MHC-I en MHC-II); fagocyten, complement en NK-cellen; T- en B-cellen; antistoffen; vormen van immuniteit en vaccinatie; antibiotica en resistentie; allergie; auto-immuunziekten; immunotherapie bij kanker.</p>
+    <p><b>Modellen.</b> De grafieken van antistoffen en van resistentie zijn eigen onderwijsmodellen. De vorm klopt, de getallen en tijden verschillen per ziekteverwekker en per persoon.</p>
+    <p><b>Vereenvoudigd.</b> Een deel van de cytotoxische T-cellen en B-cellen kan ook zonder T-helpercel reageren, maar zwakker. NK-cellen letten ook op een tekort aan MHC-I en kunnen een vorm van geheugen hebben. Dat retrovirussen zoals hiv hun erfelijk materiaal inbouwen, geldt niet voor alle RNA-virussen.</p>
+    <p><b>Ook vereenvoudigd.</b> Bij diabetes type 1 spelen naast T-cellen ook antistoffen, erfelijke aanleg en omgeving mee. Bij T-celtherapie staat het virusdeeltje voor een vector met RNA; dat wordt eerst omgezet in DNA. T-cellen worden in de thymus ook getest op of ze eigen MHC kunnen herkennen. Die test is weggelaten.</p>
+    <p><b>Gevoelig onderwerp.</b> Het lab legt uit hoe vaccins, auto-immuunziekten en behandelingen tegen kanker werken en geeft geen medisch advies. Er wordt niet naar vaccinaties of ziekten van leerlingen gevraagd. Weet dat een leerling thuis met zo'n ziekte te maken kan hebben.</p>
+    <p><b>Zelf openen.</b> Tik in de keten op een blok. Je ziet dan stap voor stap wat die cel doet. Met de knoppen 1, 2, 3 herhaal je één stap, handig op het digibord. De processen zijn schematisch, niet op schaal en veel sneller dan in het echt. De vorm van een receptor is beeldspraak: een driehoekige uitsparing past op een driehoekig antigeen.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer.</p>
+<p>Biologie · Afweer · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe mens en plant ziekteverwekkers en vraat tegenhouden.</li><li>Je kunt de werking van fagocyten, complement en NK-cellen beschrijven.</li><li>Je kunt uitleggen hoe de afweer eigen en vreemd onderscheidt.</li><li>Je kunt de samenwerking van T-cellen, B-cellen en plasmacellen uitleggen.</li><li>Je kunt de vormen van immuniteit en de werking van vaccinatie uitleggen.</li><li>Je kunt antibioticaresistentie en het ontstaan van een allergie uitleggen.</li><li>Je kunt uitleggen hoe een auto-immuunziekte ontstaat en hoe immunotherapie bij kanker werkt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/bloedgroepen/index.html">Bloedgroepen en transplantatie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

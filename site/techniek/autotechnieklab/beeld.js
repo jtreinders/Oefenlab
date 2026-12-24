@@ -42,9 +42,22 @@ const arrow = (x, y, dx, dy, color, dashed = false) => {
   const endX = x + dx;
   const endY = y + dy;
   const a = Math.atan2(dy, dx);
+  const kop = Math.min(10, Math.hypot(dx, dy) * 0.7);
   return line(x, y, endX, endY, color, 3, dashed ? 'stroke-dasharray="6 4"' : '') +
-    poly(`M ${f(endX - 10 * Math.cos(a - 0.55))} ${f(endY - 10 * Math.sin(a - 0.55))} L ${f(endX)} ${f(endY)} L ${f(endX - 10 * Math.cos(a + 0.55))} ${f(endY - 10 * Math.sin(a + 0.55))}`, 'none', color, 3);
+    poly(`M ${f(endX - kop * Math.cos(a - 0.55))} ${f(endY - kop * Math.sin(a - 0.55))} L ${f(endX)} ${f(endY)} L ${f(endX - kop * Math.cos(a + 0.55))} ${f(endY - kop * Math.sin(a + 0.55))}`, 'none', color, 3);
 };
+// Krachtenschaal zoals in Druk: een vast lijntje van 1, 2 of 5 × 10^n newton. Bij Oefenen niet op schaal,
+// want de lengte mag het antwoord niet verraden.
+let opSchaal = true;
+function krachtenschaal(kracht, ruimte) {
+  const max = Math.abs(kracht), ruw = max / 2 || 1, m = 10 ** Math.floor(Math.log10(ruw)), lijn = ruimte / 2;
+  const per = [1, 2, 5, 10].map(k => k * m).find(v => v >= ruw * (1 - 1e-9));
+  const waarde = opSchaal ? `${per.toLocaleString('nl-NL')} N` : 'Krachtpijlen niet op schaal';
+  return {
+    lengte: v => opSchaal ? Math.abs(v) / per * lijn : v ? ruimte * 0.6 : 0,
+    lijntje: (x, y) => !max ? '' : `<g class="krachtenschaal">${opSchaal ? poly(`M${x} ${y - 6}V${y + 6}M${x} ${y}H${x + lijn}M${x + lijn} ${y - 6}V${y + 6}`, 'none', ink, 3) : ''}${label(opSchaal ? x + lijn + 8 : x < 300 ? 170 : 345, y + 5, waarde, ink, 'start', 15)}</g>`,
+  };
+}
 
 function coil(x, y, end, size = 10) {
   const length = end - y;
@@ -96,7 +109,8 @@ function disc(s) {
   const outerPad = 345 - gap - 10;
   const innerPad = 366 + gap;
   const fluid = s.bar > 0 ? blue : steel;
-  const forceLength = 14 + 17 * clamp(s.pistonForce / 18000, 0, 1);
+  const schaal = krachtenschaal(s.bar > 0 ? s.pistonForce : 0, 40);
+  const forceLength = schaal.lengte(s.pistonForce);
   return label(160, 30, 'Vooraanzicht', ink, 'middle', 19) +
     label(360, 30, 'Doorsnede klauw', ink, 'middle', 19) +
     rotor(146, 145, 83, s.angle) +
@@ -112,7 +126,7 @@ function disc(s) {
     box(405,105,4,43,'#394746',0) +
     poly('M457 119 H502 V73 H524', 'none', fluid, 7) +
     (s.bar > 0 ? arrow(outerPad - 5 - forceLength, 165, forceLength, 0, orange) +
-      arrow(innerPad + 16 + forceLength, 165, -forceLength, 0, orange) : '') +
+      arrow(innerPad + 16 + forceLength, 165, -forceLength, 0, orange) + schaal.lijntje(230, 266) : '') +
     (s.omega > 0.1 ? arrow(85, 67, 25, -14, blue) : '') +
     callout(22, 256, 'Remschijf', 108, 217) +
     callout(245, 58, 'Remklauw', 326, 77) +
@@ -123,6 +137,8 @@ function disc(s) {
 
 function drum(s) {
   const spread = s.bar > 0 ? 6 : 0;
+  const schaal = krachtenschaal(s.bar > 0 ? s.pistonForce : 0, 44);
+  const lang = schaal.lengte(s.pistonForce);
   return rotor(278, 144, 105, s.angle, true) +
     rotate(-spread, 228, 223, poly('M227 223 C180 198 174 124 220 77 L230 86 C192 127 194 188 232 211 Z', material('metal')) +
       poly('M217 85 C178 120 175 184 213 213', 'none', material('pad'), 10)) +
@@ -134,12 +150,53 @@ function drum(s) {
     circle(277,90,7,'#63737a',ink,1.4) + fastener(277,90,4) +
     rotate(-90, 275, 119, coil(275, 68 - spread, 169 + spread, 7)) +
     fastener(228,223,8) + fastener(328,223,8) + fastener(202,145) + fastener(354,145) +
-    (s.bar > 0 ? arrow(222, 90, -25, 0, orange) + arrow(334, 90, 25, 0, orange) : '') +
+    (s.bar > 0 ? arrow(222, 90, -lang, 0, orange) + arrow(334, 90, lang, 0, orange) + schaal.lijntje(440, 24) : '') +
     (s.omega > 0.1 ? arrow(266, 24, 43, 3, blue) : '') +
     callout(12, 72, 'Trommel', 201, 74) + callout(370, 59, 'Wielcilinder', 284, 87) +
     callout(10, 239, 'Aflopende schoen', 195, 175) +
     callout(393, 239, 'Oplopende schoen', 360, 175) +
     callout(394, 137, 'Terugtrekveer', 315, 119, green) + label(278, 268, 'Vaste steunpunten', ink, 'middle');
+}
+
+/** Wat er in het remcircuit met ABS gebeurt bij elke ventielstand. Inlaat staat zonder stroom open, uitlaat staat zonder stroom dicht. */
+export function absCircuit(on) {
+  const afbouwen = on.valve === 'Afbouwen', vast = on.valve === 'Vasthouden';
+  return { inlaatOpen: !afbouwen && !vast, uitlaatOpen: afbouwen, pomp: afbouwen,
+    naarRem: on.valve === 'Opbouwen' && on.bar < on.vraag - 0.5, vanRem: afbouwen && on.bar > 0.5 };
+}
+const mengrood = u => { const a = [231, 238, 244], b = [226, 98, 84]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * clamp(u, 0, 1))).join(' ')})`; };
+function remcircuit(on) {
+  const c = absCircuit(on), hoog = mengrood(on.vraag / 110), rem = mengrood(on.bar / 110), laag = '#d9e8f3', t = on.t;
+  const leiding = (d, kleur) => poly(d, 'none', ink, 12) + poly(d, 'none', kleur, 8);
+  const stroom = (d, aan, kleur) => aan ? `<path d="${d}" fill="none" stroke="${kleur}" stroke-width="3.4" stroke-dasharray="7 9" stroke-dashoffset="${f(-(t * 190) % 16)}" stroke-linecap="round"/>` : '';
+  // Ventiel in doorsnede: een magneetspoel beweegt de stift. Stift omlaag = kanaal dicht.
+  const ventiel = (x, y, open, stroomAan, links, rechts) => {
+    const d = open ? -13 : 0;
+    return box(x - 27, y - 17, 54, 34, material('cast'), 3) + box(x - 21, y - 46, 42, 29, 'white', 3) +
+      [x - 19, x + 9].map(q => box(q, y - 43, 10, 22, stroomAan ? '#f5b942' : '#d5dbe0', 2) + [0, 1, 2].map(k => line(q, y - 38 + k * 7, q + 10, y - 38 + k * 7, stroomAan ? '#8a4b0b' : '#8c979f', 1.4)).join('')).join('') +
+      `<rect x="${x - 28}" y="${y - 5}" width="28" height="10" fill="${links}"/><rect x="${x}" y="${y - 5}" width="28" height="10" fill="${rechts}"/>` +
+      box(x - 4, y - 41 + d * 0.4, 8, 38 + d * 0.6, steel, 2) + poly(`M${x - 6} ${f(y - 5 + d)} H${x + 6} V${f(y + 1 + d)} L${x} ${f(y + 7 + d)} L${x - 6} ${f(y + 1 + d)} Z`, open ? steel : '#5f7380', ink, 1.6);
+  };
+  const druk = clamp(on.bar / 110, 0, 1), gat = on.bar > 0.5 ? 0 : 3, kracht = 10 + 26 * druk;
+  const klauw = // remschijf van opzij, met de remklauw eromheen: de zuiger duwt het ene blok, de klauw trekt het andere aan
+    box(80, 208, 14, 124, material('silver'), 1) + [220, 236, 252, 268, 284, 300, 316].map(y => line(83, y, 91, y, '#9aa7ad', 1.2)).join('') +
+    poly('M36 222 H152 V292 H108 V240 H66 V292 H36 Z', material('paint'), ink, 2.2) +
+    `<rect x="124" y="248" width="26" height="28" fill="${rem}" stroke="${ink}" stroke-width="1.6"/>` + box(108 - gat * 0.5, 250, 22, 24, steel, 2) +
+    box(94 + gat, 244, 10, 38, 'url(#auto-pad)', 1) + box(70 - gat, 244, 10, 38, 'url(#auto-pad)', 1) +
+    (on.bar > 0.5 ? arrow(100 + kracht, 304, -kracht, 0, orange) + arrow(74 - kracht, 304, kracht, 0, orange) : '');
+  const a = t * 42, pompx = 355, ex = c.pomp ? Math.cos(a) * 5 : 0;
+  const pomp = circle(pompx, 314, 20, 'white') + box(pompx - 19, 309, 38, 10, c.pomp ? laag : '#e7ecf0', 0) + box(pompx - 12 + ex, 307, 12, 14, steel, 2) +
+    circle(pompx + 7 + ex * 0.6, 314 + (c.pomp ? Math.sin(a) * 4 : 0), 7, c.pomp ? '#f5b942' : '#d5dbe0', ink, 1.6);
+  const tekst = c.uitlaatOpen ? 'inlaat dicht · uitlaat open · pomp draait' : c.inlaatOpen ? 'inlaat open · uitlaat dicht' : 'inlaat dicht · uitlaat dicht';
+  const naam = (x, y, w, anker = 'middle') => alsPunten ? '' : label(x, y, w, ink, anker, 15);
+  return `<rect x="6" y="182" width="548" height="222" rx="8" fill="#f8fafc" stroke="#b9c7d3" stroke-width="1.5"/>` +
+    label(18, 206, `Ventielen: ${on.valve.toLowerCase()}`, orange, 'start', 18) + (alsPunten ? '' : label(542, 206, tekst, ink, 'end', 15)) + '<g transform="translate(0 44)">' +
+    leiding('M436 218 H300', hoog) + leiding('M250 218 H208 M208 218 H176 V262 H150', rem) + leiding('M208 218 V314 H250', rem) + leiding('M304 314 H336', laag) + leiding('M374 314 H408 V218', c.pomp ? hoog : laag) + `<path d="M400 218 H416" stroke="${hoog}" stroke-width="8"/>` +
+    // hoofdremcilinder met pedaal
+    box(436, 202, 70, 32, material('cast'), 3) + `<rect x="441" y="207" width="60" height="22" fill="${hoog}"/>` + box(474, 206, 12, 24, steel, 2) + box(486, 214, 34, 8, steel, 2) + poly('M524 186 L518 252 L506 262', 'none', ink, 7) + circle(524, 186, 4, steel, ink, 1.6) + arrow(545, 254, -22, 0, orange) +
+    ventiel(277, 218, c.inlaatOpen, !c.inlaatOpen, rem, hoog) + ventiel(277, 314, c.uitlaatOpen, c.uitlaatOpen, rem, laag) + pomp + klauw +
+    stroom('M436 218 H300 M250 218 H208 H176 V262 H150', c.naarRem, '#8f1d16') + stroom('M150 262 H176 V218 H208 V314 H250 M304 314 H336', c.vanRem, '#8f1d16') + stroom('M374 314 H408 V218 H432', c.vanRem, blue) +
+    naam(277, 252, 'Inlaatklep') + naam(277, 350, 'Uitlaatklep') + naam(355, 350, 'Pomp') + naam(470, 252, 'Remcilinder') + naam(94, 350, 'Remklauw') + '</g>';
 }
 
 function abs(s, scale) {
@@ -163,17 +220,17 @@ function abs(s, scale) {
   };
   return label(103, 26, 'Met ABS', blue, 'middle', 20) + label(459, 26, 'Zonder ABS', orange, 'middle', 20) +
     wheel(103, on.angle, on.slip >= 0.995, true) + wheel(459, s.off.angle, s.off.slip >= 0.995, false) +
-    poly('M159 65 H201', 'none', blue, 2) +
-    box(200, 53, 166, 91, 'white') +
-    label(283, 77, 'ABS-regelaar', ink, 'middle', 19) +
-    label(283, 105, 'Ventiel', blue, 'middle') +
-    label(283, 130, on.valve, orange, 'middle', 18) +
-    poly('M200 119 H172 V134 H146', 'none', on.bar > 0 ? blue : steel, 5) +
+    poly('M159 65 H236', 'none', blue, 2) +
+    box(236, 45, 134, 44, 'white') +
+    label(303, 73, 'ABS-regelaar', ink, 'middle', 19) +
+    // stuurdraden van de regelaar naar de twee kleppen
+    line(277, 89, 277, 182, blue, 2, 'stroke-dasharray="5 4"') + (alsPunten ? '' : label(287, 134, 'stuurt de kleppen', blue, 'start', 15)) +
+    remcircuit(on) +
     (alsPunten ? verborgen('Wielsensor', 124, 76) + verborgen('Sensorwiel met tanden', 103, 77) + verborgen('Band', 103, 151) +
-      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 283, 60) :
+      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 303, 55) :
       callout(150, 48, 'Wielsensor', 126, 70, blue)) +
-    rail(208, on, 'Met ABS', blue) + rail(250, s.off, 'Zonder ABS', orange) +
-    label(132, 280, '0 m', ink, 'start', 15) + label(517, 280, `${scale} m`, ink, 'middle', 15);
+    rail(430, on, 'Met ABS', blue) + rail(470, s.off, 'Zonder ABS', orange) +
+    label(132, 498, '0 m', ink, 'start', 15) + label(517, 498, `${scale} m`, ink, 'middle', 15);
 }
 
 function car(px, py, s, color, withArrows) {
@@ -204,39 +261,73 @@ function esp(s, view) {
     label(345, 271, '– – Gewenst spoor', blue);
 }
 
+// Stuurhoek van een wiel bij een verschoven tandheugel: de spoorstang houdt zijn lengte.
+export function wielhoek(shift, kant) {
+  const cx = kant * 218.5, inner = kant * 130 + shift, rust = Math.hypot(218.5 - 130, 4);
+  const afstand = h => {
+    const [ax, ay] = [0, -36], x = cx + ax * Math.cos(h) - ay * Math.sin(h), y = 40 + ax * Math.sin(h) + ay * Math.cos(h);
+    return { x, y, fout: Math.hypot(x - inner, y) - rust };
+  };
+  let laag = -0.9, hoog = 0.9;
+  const teken = Math.sign(afstand(hoog).fout);
+  for (let i = 0; i < 40; i++) { const m = (laag + hoog) / 2; if (Math.sign(afstand(m).fout) === teken) hoog = m; else laag = m; }
+  return { hoek: (laag + hoog) / 2, ...afstand((laag + hoog) / 2) };
+}
 function steering(s) {
-  const shift = s.position * 39;
+  // Bovenaanzicht, voorkant van de auto boven. Het rondsel rolt aan de onderkant af op de tandheugel.
+  const shift = s.position * 18, R = 17;
+  const draai = shift / R * 180 / Math.PI;
   const x = 290 + shift;
   const press = s.help > 0 && s.type === 'hydraulisch';
   const power = s.help > 0 && s.type === 'elektrisch';
-  const fluid = press ? blue : steel;
-  return rotate(s.position * 110, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
+  // De klep zet druk op één kant van de zuiger; de andere kant loopt terug naar het voorraadvat.
+  const hoog = press ? '#c65d21' : steel, laag = press ? blue : steel, [links, rechts] = s.position >= 0 ? [hoog, laag] : [laag, hoog];
+  const schaal = krachtenschaal(s.help, 70);
+  const wiel = kant => {
+    const w = wielhoek(shift, kant), cx = 280.5 + kant * 218.5, graden = w.hoek * 180 / Math.PI;
+    const top = [280.5 + w.x, 162 + w.y];
+    return line(280.5 + kant * 130 + shift, 162, ...top, '#505d63', 5) +
+      rotate(graden, cx, 202, line(cx, 202, cx, 166, slate, 8) + box(cx - 14, 167, 28, 70, material('rubber'))) +
+      fastener(...top) + bellows(280.5 + kant * 118 + shift * .6, 162, 280.5 + kant * 134 + shift, 162);
+  };
+  return rotate(draai, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
     line(94, 68, 156, 68, ink, 7) + line(125, 68, 125, 102, ink, 7) + circle(125, 68, 10, steel)) +
-    poly('M156 86 L204 134', 'none', material('metal'), 8) + circle(179, 110, 6, material('cast')) +
-    box(189 + shift, 151, 194, 19, material('metal')) +
-    Array.from({ length: 18 }, (_, i) => box(193 + shift + i * 10, 147, 6, 6, material('silver'), 1)).join('') +
-    rotate(s.position * 90, 202, 132, circle(202, 132, 15, material('cast')) + Array.from({ length: 12 }, (_, i) => rotate(i * 30, 202, 132, box(200, 115, 4, 5, material('silver'), 1))).join('') + line(193, 128, 211, 136, ink, 4)) +
-    line(69,195,191+shift,162,'#505d63',5) + line(491,195,380+shift,162,'#505d63',5) +
-    bellows(166+shift,169,193+shift,162) + bellows(380+shift,162,405+shift,169) + fastener(71,195) + fastener(489,195) +
-    rotate(s.position * -19, 62, 202, box(48, 167, 28, 70, material('rubber'))) +
-    rotate(s.position * -19, 499, 202, box(485, 167, 28, 70, material('rubber'))) +
+    poly('M148 95 L194 176', 'none', material('metal'), 8) + circle(170, 134, 6, material('cast')) +
+    box(152 + shift, 152, 257, 17, material('metal')) +
+    Array.from({ length: 25 }, (_, i) => box(156 + shift + i * 10, 168, 5, 5, material('silver'), 1)).join('') +
+    wiel(-1) + wiel(1) +
+    rotate(draai, 202, 190, circle(202, 190, 14, material('cast')) + Array.from({ length: 11 }, (_, i) => rotate(i * 360 / 11, 202, 190, box(200, 172, 4, 6, material('silver'), 1))).join('') + line(193, 186, 211, 194, ink, 4)) +
     (s.type === 'hydraulisch' ?
-      box(224, 183, 142, 41, material('cast')) + box(s.position >= 0 ? 225 : x, 184, s.position >= 0 ? x - 225 : 365 - x, 39, fluid) +
-      box(x - 4, 183, 8, 41, steel) + line(191 + shift, 201, 398 + shift, 201, ink, 6) +
-      poly('M249 225 V251 H397 V225 M343 225 V238 H432 V225', 'none', fluid, 4) +
-      box(378, 200, 72, 26, cream) + label(414, 219, 'Klep', ink, 'middle') +
-      poly('M432 225 V253 H458 M480 252 H500 V230', 'none', fluid, 3) +
+      box(224, 183, 142, 41, material('cast')) + box(225, 184, x - 225, 39, links) + box(x, 184, 365 - x, 39, rechts) +
+      box(x - 4, 183, 8, 41, steel) + line(x, 201, 394 + shift, 201, ink, 6) + line(394 + shift, 203, 394 + shift, 166, ink, 6) +
+      poly('M249 225 V255 H397 V238', 'none', links, 4) + poly('M343 225 V246 H384 V238', 'none', rechts, 4) +
+      box(378, 212, 72, 26, cream) + label(414, 231, 'Klep', ink, 'middle') +
+      poly('M450 230 H470 V240', 'none', hoog, 4) + poly('M450 218 H520 V234', 'none', laag, 4) + poly('M481 251 H498', 'none', laag, 4) +
+      box(498, 232, 44, 34, '#fff') + `<rect x="500" y="246" width="40" height="18" fill="${blue}" opacity=".55"/>` + label(520, 262, 'vat', ink, 'middle', 14) +
       circle(470, 251, 11, slate) + poly('M464 256 L470 245 L476 256 Z', blue) +
       label(511, 276, 'Pomp', blue, 'end', 16) + label(250, 278, 'Hydraulische cilinder', ink, 'middle') :
-      s.type === 'elektrisch' ? box(257, 192, 106, 43, power ? cream : slate) +
+      s.type === 'elektrisch' ? box(257, 194, 106, 43, power ? cream : slate) +
         label(310, 219, 'Hulpmotor', ink, 'middle') +
-        rotate(s.position * 155, 296, 181, circle(296, 181, 13, steel) + line(288, 185, 304, 177, ink, 3)) +
-        box(172, 92, 48, 21, cream) + poly('M220 104 H409 V188 H364', 'none', power ? blue : steel, 3) +
-        label(232, 93, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
-        label(286, 220, 'Handkracht via stuurkolom', ink, 'middle')) +
-    (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * (22 + s.help / 110), 0, orange) : '') +
+        rotate(shift / 13 * 180 / Math.PI, 296, 181, circle(296, 181, 13, steel) + line(288, 185, 304, 177, ink, 3)) +
+        box(139, 112, 48, 21, cream) + poly('M187 122 H369 M424 149 V214 H364', 'none', power ? blue : steel, 3) +
+        label(196, 114, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
+        label(300, 240, 'Handkracht via stuurkolom', ink, 'middle')) +
+    (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * schaal.lengte(s.help), 0, orange) + schaal.lijntje(430, 24) : '') +
     callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157) +
-    punt('Rondsel', 202, 132) + punt('Spoorstang', 130 + shift / 2, 179) + punt('Wiel', 62, 230);
+    punt('Rondsel', 202, 190) + punt('Spoorstang', 114 + shift, 164) + punt('Wiel', 62, 230);
+}
+
+/** Vergrote doorsnede van de schokdemper: de zuiger duwt olie door kleine openingen. Sneller bewegen kost meer kracht. */
+function demperDoorsnede(s) {
+  const rel = clamp((s.wheel - s.body) * 620, -26, 26), v = (s.wheelV ?? 0) - (s.bodyV ?? 0), y = 82 + rel * -1;
+  // Beweegt het wiel naar de carrosserie toe, dan gaat de zuiger in de cilinder omlaag en stroomt de olie omhoog.
+  const omhoog = v > 0, snel = clamp(Math.abs(v) * 26, 0, 22);
+  const olie = [446, 466].map(x => [0, 1, 2].map(i => circle(x + 4, y + 16 - ((rel * -1.6 + i * 15 + 90) % 45), 2.3, '#8a5a12', '#8a5a12', .5)).join('')).join('');
+  return box(402, 12, 150, 132, '#fbfaf5', 6) + label(477, 28, 'Schokdemper van binnen', ink, 'middle', 12.5) +
+    box(434, 40, 46, 98, '#e8b84f', 4) + line(457, 34, 457, y, material('metal'), 8) +
+    box(435, y - 6, 44, 12, material('cast'), 1) + box(446, y - 7, 7, 14, '#e8b84f', 0) + box(462, y - 7, 7, 14, '#e8b84f', 0) + olie +
+    (snel > 2 ? [449.5, 465.5].map(x => arrow(x, y, 0, (omhoog ? -1 : 1) * (10 + snel), red)).join('') : '') +
+    label(488, 72, 'zuiger met', ink, 'start', 12) + label(488, 86, 'openingen', ink, 'start', 12) + label(488, 122, 'olie', ink, 'start', 12);
 }
 
 function suspension(s) {
@@ -261,7 +352,7 @@ function suspension(s) {
     callout(381, 159, 'Schokdemper', 322, shaftEnd) +
     callout(394, 230, 'Wegprofiel', 321, 240) +
     punt('Carrosserie', 190, bodyY) + punt('Wiel met band', 256, wheelY + 30) +
-    label(49, 281, 'Uitwijking schematisch uitvergroot', ink, 'start', 15);
+    label(49, 281, 'Uitwijking schematisch uitvergroot', ink, 'start', 15) + demperDoorsnede(s);
 }
 
 function axle(s) {
@@ -294,9 +385,13 @@ function axle(s) {
     label(27, 276, 'Fusee tussen beide kogelgewrichten', ink));
 }
 
+/** Uitsnede van het beeld; ABS is hoger omdat het remcircuit eronder staat. */
+export const viewBox = id => `0 0 560 ${id === 'abs' ? 506 : 286}`;
+
 export function draw(id, frame, context) {
   alsPunten = Boolean(context?.punten);
   zonderStatus = Boolean(context?.zonderStatus);
+  opSchaal = !context?.oefenen;
   try { return drawingDefs + tekening(id, frame, context); } finally { alsPunten = zonderStatus = false; }
 }
 

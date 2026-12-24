@@ -384,7 +384,7 @@ function vBevalling() {
   knoppen('#bv-f', 'f', function (x) { vzet('fase', +x); tekenDeel(); });
   vStop = toonFig($('#v-fig'), 'bevalling', {fase: f});
   $('#v-paneel').innerHTML = '<h2 class="ol-h2">De drie fasen</h2><ol style="margin:0;padding-left:1.3em;max-width:68ch"><li' + (f === 1 ? ' style="font-weight:700"' : '') + '>Ontsluiting: weeën openen de baarmoedermond.</li><li' + (f === 2 ? ' style="font-weight:700"' : '') + '>Uitdrijving: persweeën duwen de baby naar buiten.</li><li' + (f === 3 ? ' style="font-weight:700"' : '') + '>Nageboorte: de placenta komt naar buiten.</li></ol>' +
-    '<p class="ol-muted" style="margin:0;font-size:.95rem">De pijlen tonen de weeën: de spieren van de baarmoederwand trekken samen.</p>' +
+    '<p class="ol-muted" style="margin:0;font-size:.95rem">De pijlen tonen de weeën: de spieren van de baarmoederwand trekken samen. Bij elke wee gaat het een stukje verder. In het echt duurt dit uren.</p>' +
     '<details class="vraagje"><summary>Hoe lang duurt een bevalling?</summary><p>Dat verschilt heel erg. Bij een eerste kind duurt de ontsluiting vaak het langst, soms wel een dag. De uitdrijving en de nageboorte gaan veel sneller.</p></details>';
 }
 

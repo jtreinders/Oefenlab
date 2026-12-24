@@ -26,7 +26,27 @@ var FOTO = {
 };
 function foto(src, alt, bij) {
   return '<figure class="foto"><img src="beelden/' + src + '.webp" alt="' + esc(alt) + '" loading="lazy">' +
-    '<figcaption>' + esc(bij || '') + ' <span class="bron">Foto: ' + esc(FOTO[src] || '') + '</span></figcaption></figure>';
+    '<figcaption>' + esc(bij || '') + ' <span class="bron">' + (src === 'chromosomen' ? 'Afbeelding: ' : 'Foto: ') + esc(FOTO[src] || '') + '</span></figcaption></figure>';
+}
+
+// Uitsnede van hetzelfde bronbeeld, geen nieuwe microscoopfoto of meting.
+function fotoDetail(src) {
+  var d = src === 'chromosomen' ? {
+    view:'195 215 145 242',w:1600,h:901,cls:'chromosomen-detail',
+    titel:'Bekijk twee chromosomenparen van dichtbij',
+    alt:'De paren 1 en 2 uit het schema. Ieder paar bestaat uit twee chromosomen.',
+    bij:'Dit zijn slechts twee van de 23 paren uit het schema. Tel per paar twee chromosomen.',
+    bron:'Human_karyotype_diagram_showing_autosomes_and_sex_chromosomes_-_NHGRI.jpg',licentie:'https://creativecommons.org/publicdomain/mark/1.0/',recht:'publiek domein',mark:''
+  } : src === 'schimmel-penicillium' ? {
+    view:'650 140 550 560',w:1600,h:900,cls:'',
+    titel:'Bekijk de schimmeldraad en sporen van dichtbij',
+    alt:'Vergroot deel van dezelfde foto: een lange schimmeldraad met vertakte uiteinden en ronde sporen.',
+    bij:'1. Schimmeldraad. 2. Sporen aan de vertakte uiteinden. Het blauw komt door een kleurstof.',
+    bron:'Penicillium_in_LPCB_Tease_Mount_Microscopy.jpg',licentie:'https://creativecommons.org/licenses/by-sa/4.0/',recht:'CC BY-SA 4.0',
+    mark:'<g stroke="#fff" stroke-width="6" fill="none"><path d="M715 520 L790 550 M1150 218 L1050 260"/></g><g stroke="#183c48" stroke-width="3" fill="none"><path d="M715 520 L790 550 M1150 218 L1050 260"/></g><g font-size="29" text-anchor="middle" fill="#fff" font-weight="700"><circle cx="715" cy="520" r="22" fill="#183c48" stroke="#fff" stroke-width="3"/><text x="715" y="530">1</text><circle cx="1150" cy="218" r="22" fill="#183c48" stroke="#fff" stroke-width="3"/><text x="1150" y="228">2</text></g>'
+  } : null;
+  if (!d) return '';
+  return '<figure class="foto-detail '+d.cls+'"><p class="ol-label">'+d.titel+'</p><svg viewBox="'+d.view+'" role="img" aria-label="'+esc(d.alt)+'"><image href="beelden/'+src+'.webp" width="'+d.w+'" height="'+d.h+'"/>'+d.mark+'</svg><figcaption>'+d.bij+' Zelfde bronbeeld, uitgesneden in de weergave. <a href="beelden/'+src+'.webp" target="_blank" rel="noopener">Volledig beeld vergroten</a>. <a href="https://commons.wikimedia.org/wiki/File:'+d.bron+'" target="_blank" rel="noopener">Bron</a> · '+esc(FOTO[src])+' · <a href="'+d.licentie+'">'+d.recht+'</a>.</figcaption></figure>';
 }
 
 function schaal(kies) { return '<div class="schaal" tabindex="0" role="group" aria-label="Schaal van groottes; schuif opzij om alles te zien">' + CT.grootte(kies) + '</div><p class="schuifhint">Schuif de schaal opzij om alles te zien.</p>'; }
@@ -60,7 +80,7 @@ function toonFig(doos, naam, opt, opKlik) {
   var uit = null;
   function info(id) { if (uit) uit.innerHTML = deelInfo(id); }
   function klikker(id, g) { $$('.cd-deel', doos).forEach(function (x) { x.classList.toggle('gekozen', x === g); }); (opKlik || info)(id, g); }
-  if (naam === 'foto') { doos.innerHTML = foto(opt.src, opt.alt, opt.bij); return null; }
+  if (naam === 'foto') { doos.innerHTML = foto(opt.src, opt.alt, opt.bij) + (opt.detail ? fotoDetail(opt.src) : ''); return null; }
   if (naam === 'fotopaar') {
     doos.innerHTML = '<div class="naast">' + opt.fotos.map(function (f) {
       return '<div><p class="ol-label">' + esc(f.titel) + '</p>' + foto(f.src, f.alt, f.bij) + '</div>';
@@ -70,15 +90,34 @@ function toonFig(doos, naam, opt, opKlik) {
   if (naam === 'grootte') { doos.innerHTML = schaal(opt.kies); return null; }
   if (naam === 'inzoom') { doos.innerHTML = CT.inzoom(opt.soort, opt.n, {extra: opt.extra}); return null; }
   if (naam === 'deling') {
-    var f = opt.f || 0, t = null;
-    doos.innerHTML = '<div class="ol-row" style="justify-content:space-between"><p class="ol-label dl-titel" style="margin:0" aria-live="polite"></p><button type="button" class="speel" aria-label="Pauze">❚❚</button></div><div class="dl-fig"></div>';
+    /* u loopt van 0 naar 4: elke hele waarde is een fase. Afspelen beweegt van fase naar fase en wacht daar even. */
+    var u = opt.f || 0, f = -1, raf = 0, vorig = null, rust = 1.2, doel = null;
+    doos.innerHTML = '<div class="ol-row" style="justify-content:space-between"><p class="ol-label dl-titel" style="margin:0" aria-live="polite"></p><button type="button" class="speel" aria-label="Pauze">❚❚</button></div><div class="dl-fig"></div>' +
+      '<div class="ol-seg dl-fasen" role="group" aria-label="Kies een fase" style="margin-top:8px">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + (n - 1) + '" aria-label="Fase ' + n + ': ' + CT.FASEN[n - 1].titel + '">' + n + '</button>'; }).join('') + '</div>';
     var knop = $('.speel', doos), speelt = !stil;
-    var teken = function () { $('.dl-fig', doos).innerHTML = CT.deling(f); $('.dl-titel', doos).textContent = (f + 1) + '. ' + CT.FASEN[f].titel; };
-    var tik = function () { if (!speelt) return; t = setTimeout(function () { f = (f + 1) % 5; teken(); tik(); }, f === 4 ? 3200 : 2200); };
+    var teken = function () {
+      $('.dl-fig', doos).innerHTML = CT.delingBeweeg(u);
+      var g = Math.min(4, Math.floor(u + .55));
+      if (g !== f) { f = g; $('.dl-titel', doos).textContent = (f + 1) + '. ' + CT.FASEN[f].titel; $$('.dl-fasen button', doos).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === f)); }); }
+    };
+    var beeld = function (nu) {
+      raf = 0;
+      var dt = vorig == null ? 0 : Math.min(.05, (nu - vorig) / 1000); vorig = nu;
+      if (rust > 0) { rust -= dt; if (rust <= 0 && u >= 4) { u = 0; rust = 1.2; teken(); } }
+      else { var stop = Math.floor(u + 1e-6) + 1; u = Math.min(stop, u + dt * .45); if (u >= stop) { u = stop; rust = u >= 4 ? 2.4 : 1.2; if (doel === u) { doel = null; speelt = false; zetKnop(); } } teken(); }
+      if (speelt) raf = requestAnimationFrame(beeld);
+    };
     var zetKnop = function () { knop.textContent = speelt ? '❚❚' : '▶'; knop.setAttribute('aria-label', speelt ? 'Pauze' : 'Afspelen'); };
-    knop.addEventListener('click', function () { speelt = !speelt; clearTimeout(t); zetKnop(); tik(); });
-    teken(); zetKnop(); tik();
-    return function () { clearTimeout(t); };
+    var start = function () { cancelAnimationFrame(raf); vorig = null; if (speelt) raf = requestAnimationFrame(beeld); };
+    knop.addEventListener('click', function () { speelt = !speelt; doel = null; zetKnop(); start(); });
+    $$('.dl-fasen button', doos).forEach(function (b) { b.addEventListener('click', function () {
+      var n = +b.dataset.n;
+      /* de volgende fase kiezen speelt de beweging ernaartoe af; anders springt het beeld */
+      if (!stil && n === Math.floor(u) + 1) { doel = n; rust = 0; speelt = true; } else { u = n; doel = null; speelt = false; teken(); }
+      zetKnop(); start();
+    }); });
+    teken(); zetKnop(); start();
+    return function () { speelt = false; cancelAnimationFrame(raf); };
   }
   var svg = naam === 'plantcel' ? CT.plantcel(opt) : naam === 'diercel' ? CT.diercel(opt) : naam === 'bacterie' ? CT.bacterie(opt) : naam === 'korrels' ? CT.korrels(opt) : naam === 'microscoop' ? CT.microscoop(opt) : null;
   if (naam === 'vergelijk') {

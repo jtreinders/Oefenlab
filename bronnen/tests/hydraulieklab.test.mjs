@@ -102,3 +102,17 @@ test('stuurventieldoorsnede toont de drie werkelijke poortparen en blokkeert de 
     }
   }
 });
+
+test('doorsneden: de schuif verbindt per stand de juiste poorten en alle kanalen sluiten aan',async()=>{
+  const B=await import('../../site/techniek/hydraulieklab/binnenbeeld.js');
+  const {LEIDINGEN,stroomroutes}=await import('../../site/techniek/hydraulieklab/leidingen.js');
+  for(const [naam,punten] of Object.entries(B.BINNEN)){assert.deepEqual(punten[0],LEIDINGEN[naam][0],naam);assert.deepEqual(punten.at(-1),LEIDINGEN[naam].at(-1),naam);}
+  for(const stand of ['uit','midden','in'])for(const over of [false,true])assert.ok(stroomroutes(stand,over,B.BINNEN).length>=2);
+  // Randen van de schuif: in de middenstand dicht; bij heffen ligt A aan de pompkant en B aan de retourkant, bij zakken andersom.
+  const {A,B:b,P,poort,land}=B.BORING,vrij=(stand,p)=>{const l=[A,b].map(x=>x+B.SCHUIF[stand]);
+    if(l.some(x=>x-land<p+poort&&x+land>p-poort))return 'dicht';return p>l[0]&&p<l[1]?'pomp':'retour';};
+  assert.deepEqual(['midden','uit','in'].map(s=>[vrij(s,A),vrij(s,b),vrij(s,P)]),[['dicht','dicht','pomp'],['pomp','retour','pomp'],['retour','pomp','pomp']]);
+  assert.match(B.overdruk(true,'#dc2626'),/data-kogel="open"/);assert.match(B.overdruk(false,'#dc2626'),/data-kogel="dicht"/);
+  for(const svg of [B.pomp(1.3,'#dc2626'),B.motor(1.3),B.filter(1,true),B.manometer(.5),...['uit','midden','in'].map(B.stuurventiel)])assert.doesNotMatch(svg,/NaN|undefined/);
+  for(const d of Object.keys(B.LOEP))for(const s of ['uit','midden','in'])assert.ok(B.uitlegBinnen(d,s,K.hef({D:63,Q:20,pmax:160,F:90},s,.4)).length>30);
+});

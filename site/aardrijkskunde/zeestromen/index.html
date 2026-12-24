@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeestromen – klimaat aan de kust | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/zeestromen/index.html">
+<meta name="description" content="Bekijk hoe warm de zee echt is, volg zeestromen en ontdek waarom het in Noorwegen milder is dan in Noord-Canada.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage{aspect-ratio:12/5;position:relative}.stage .op{position:absolute;inset:0;width:100%;height:100%}.stage video{aspect-ratio:16/9;height:auto}.stage:has(video){aspect-ratio:16/9}body.vraag-actief .stage{height:auto;aspect-ratio:12/5}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zeestromen <small>warm en koud water op reis</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zeestromen">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: cijfers, model en bronnen</summary>
+    <p><b>De kaarten</b> tonen gemeten temperaturen aan het zeeoppervlak op vier dagen in 2025 (NASA, GHRSST Level 4 MUR). Eén dag is een momentopname. Grijs is land, zee-ijs of een plek zonder meting.</p>
+    <p><b>De pijlen</b> geven de ligging van de stromen ongeveer aan. In het echt slingeren stromen, splitsen ze en maken ze draaikolken. De beweging geeft de richting aan, niet de snelheid.</p>
+    <p><b>De plaatsen.</b> Temperaturen van de <a href="https://worldweather.wmo.int/">World Weather Information Service (WMO)</a>: het midden tussen de gemiddelde laagste en hoogste temperatuur per maand. De meetperiodes verschillen per station en staan bij de grafiek. Ze zijn dus geschikt voor grote verschillen, niet voor tienden van graden.</p>
+    <p><b>Niet alleen de zeestroom.</b> Het verschil tussen Noorwegen en Canada komt door zeewater én wind: de westenwind brengt in Noorwegen zeelucht en in Oost-Canada vaak koude landlucht. Zeg dus niet dat alleen de Golfstroom het doet.</p>
+    <p><b>Zinkt het water?</b> De dichtheid is berekend met de formule van Millero en Poisson (1981), aan het oppervlak. De druk in de diepte telt niet mee. De bak en het vergrootglas zijn schematisch: het verschil in ruimte tussen de deeltjes en het aantal zoutdeeltjes zijn sterk overdreven. In het echt mengt het water ook.</p>
+    <p><b>Klimaatverandering.</b> Dat de Atlantische omwentelingsstroom deze eeuw waarschijnlijk verzwakt, staat in <a href="https://www.ipcc.ch/report/ar6/wg1/">IPCC AR6, werkgroep 1</a>. Over de snelheid en een mogelijk omslagpunt bestaat onzekerheid.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De beelden zijn verkleind of bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Volg de Golfstroom en andere warme en koude zeestromen op echte temperatuurkaarten van NASA. Vergelijk kustplaatsen op dezelfde breedte, zoals Trondheim en Iqaluit, en onderzoek waarom koud, zout water zinkt.</p>
+<p>Aardrijkskunde · Weer en klimaat · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt warme en koude zeestromen herkennen en vertellen hoe ze ontstaan.</li><li>Je kunt uitleggen welke invloed een zeestroom en de wind op het klimaat van een kust hebben.</li><li>Je kunt uitleggen waarom zeewater zinkt en hoe de grote kringloop werkt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/weerlab/index.html">Weer en klimaat</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Weer en klimaatverandering</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
