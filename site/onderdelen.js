@@ -166,7 +166,8 @@ window.VAKKEN = [
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html", groep: "Grammatica" },
-    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
+    { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -615,6 +616,13 @@ window.ONDERDELEN = [
     tekst: "Maak Franse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Franse voorbeeldwoorden en het klinkerschema.",
     plaatje: "img/klankmaker.jpg",
     bestand: "nederlands/taallabs/klankmaker/index.html?taal=fr"
+  },
+  {
+    vak: "frans", onderwerp: "literatuur",
+    titel: "Franse literatuur: tijdlijn en stromingen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reis van ridders tot nu. Zie welke schrijvers en stromingen bij welke tijd horen.", zoektekst: "Ontdek de Franse literatuurgeschiedenis op een tijdlijn: dertien perioden en stromingen, van de middeleeuwen, renaissance, classicisme en verlichting tot romantiek, realisme, symbolisme, surrealisme, existentialisme en nu. Met schrijvers, werken, uitspraak en oefenvragen.",
+    plaatje: "img/frans-literatuur.jpg",
+    bestand: "frans/literatuur/index.html"
   },
   {
     vak: "duits", onderwerp: "spreken",
