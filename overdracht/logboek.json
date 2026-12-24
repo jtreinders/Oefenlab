@@ -13405,5 +13405,24 @@
       "natuurkunde/relativiteit/model.js",
       "natuurkunde/relativiteit/index.html"
     ]
+  },
+  {
+    "id": "basketbal-loopregel",
+    "publicatiedatum": null,
+    "titel": "Basketbal: twee stappen en het standbeen",
+    "omschrijving": "Leer wanneer je twee stappen mag zetten, wanneer je moet dribbelen en hoe het standbeen werkt. De oefenvragen sluiten aan bij de uitleg.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/basketbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2001
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/basketbal/inhoud.js"
+    ]
   }
 ]
