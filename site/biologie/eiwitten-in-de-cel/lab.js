@@ -18,7 +18,7 @@ const plek = e => { const r = cv.getBoundingClientRect(), s = Math.min(r.width /
 const raak = e => {
   const p = plek(e);
   if (S('#hpw')) { const i = raakAmino(...p); return i === null ? null : () => { S('#hpp').value = i + 1; S('#hpp').dispatchEvent(new Event('input')); S('#hpw').click(); }; }
-  const k = S('[data-org]') ? S(`[data-org="${raakOrgaan(...p)}"]`) : S('[data-vl]') ? S(`[data-vl="${raakVlek(...p)}"]`) : null; return k && (() => k.click());
+  const k = S('[data-org]') ? S(`[data-org="${raakOrgaan(...p)}"]`) : S('[data-evl]') ? S(`[data-evl="${raakVlek(...p)}"]`) : null; return k && (() => k.click());
 };
 cv.addEventListener('click', e => raak(e)?.());
 cv.addEventListener('pointermove', e => cv.parentElement.classList.toggle('tikbaar', !!raak(e)));
