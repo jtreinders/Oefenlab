@@ -54,7 +54,10 @@ function coilImage(kind,t,o){
  const fase=con?stage:['Koud mengsel','Meer damp','Damp'];
  const bg=water?'#d8efea':'#e5f1ed',out=con?'warmer':'kouder';
  const mediaX=[118,230,342];
- const mediaPaths=water?`<path d="M9 233 H44 V207 M418 62 V37 H450" stroke="${INK}" stroke-width="16" stroke-linejoin="round" fill="none"/><path d="M9 233 H44 V207 M418 62 V37 H450" stroke="#61aaa2" stroke-width="12" stroke-linejoin="round" fill="none"/>${arrow(13,233,38,233,MEDIUM)}${arrow(426,37,446,37,MEDIUM)}`:'';
+ // Water stroomt buiten de koudemiddelbuis. De binnenvulling passeert de
+ // mantelwand en gaat door tot de verticale pijlen; de buisrand stopt bij
+ // de poort, anders lijkt de verbinding aan het eind dicht.
+ const mediaPaths=water?`<path d="M9 233 H80 V215 M342 55 V45 H450" stroke="${INK}" stroke-width="16" stroke-linejoin="round" fill="none"/><path data-water-in="true" d="M9 233 H80 V207 H118" stroke="#61aaa2" stroke-width="12" stroke-linejoin="round" fill="none"/><path data-water-out="true" d="M342 58 V45 H450" stroke="#61aaa2" stroke-width="12" stroke-linejoin="round" fill="none"/>${arrow(13,233,38,233,MEDIUM)}${arrow(82,207,117,207,MEDIUM)}${arrow(346,45,375,45,MEDIUM)}${arrow(426,45,446,45,MEDIUM)}`:'';
  return `
  ${text(230,19,con?'Condensor · warmte afgeven':'Verdamper · warmte opnemen','middle',18)}
  ${text(230,39,`${con?'Hoge':'Lage'} druk · ${con?o.pc:o.pv} bar · ${con?o.tc:o.tv} °C`,'middle',13,con?WARM:KOUD)}
