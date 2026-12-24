@@ -13446,6 +13446,30 @@
     ]
   },
   {
+    "id": "uitleg-hulpknoppen-biologie-vwo-1",
+    "publicatiedatum": null,
+    "titel": "Extra hulp bij de uitleg in zes biologielabs (vwo)",
+    "omschrijving": "Onder elke stap van Uitleg staan nu de knoppen Ik snap het nog niet en Leg me meer uit. Het gaat om Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk en Kringlopen en omslagpunten.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Uitleg in zes biologielabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2282
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/gaswisseling/uitleghulp.js",
+      "biologie/hormonen/uitleghulp.js",
+      "biologie/nieren/uitleghulp.js",
+      "biologie/afweer/uitleghulp.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js",
+      "biologie/kringlopen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "cellen-ui-waterpest",
     "publicatiedatum": null,
     "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
