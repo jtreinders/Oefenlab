@@ -4,7 +4,7 @@ Nieuwste bovenaan. Elke audit krijgt één regel, ook als hij is verschoven. Vul
 
 | Datum | Audit | Commit | Standaard | Bekeken | Uitkomst | Rapport en issues | Herstel |
 |---|---|---|---|---|---|---|---|
-| 24-12-2026 | Vakinhoud, uitleg en nakijken (nulmeting natuurkunde en scheikunde, deels) | `b4376147` | vakinhoud.md 24-12-2026 | 43 van 83 tegels: 19 volledig, 24 deels; 40 nog niet | Scheikunde 6 A, 8 B, 8 C; natuurkunde 4 A, 1 B, 2 C. Vooral: getallen nakijken met een vaste marge | [Rapport](2026-12-24-vakinhoud.md); #2269, #2270 | Wacht op akkoord JT; audit nog afmaken |
+| 24-12-2026 | Vakinhoud, uitleg en nakijken (nulmeting natuurkunde en scheikunde, in twee rondes) | `b4376147` en `23c4bb65` | vakinhoud.md 24-12-2026 | Alle 83 tegels: 43 volledig, 37 deels (alleen uitleg), 3 bekeken | Scheikunde 6 A, 8 B, 8 C; natuurkunde 17 A, 3 B, 8 C. Vooral: getallen nakijken (vaste marge, decimale punt, antwoord 0) | [Rapport](2026-12-24-vakinhoud.md); #2269, #2270 | Wacht op akkoord JT |
 | 23-12-2026 | Animaties en simulaties | `073106c9` | Simulatiestandaard 23-12-2026 | 145 labs | Per punt A, B of C; zie de issues | Projectdoc `claude/animaties-audit-20261223.md`; #2147, #2148, #2149, #2150, #2151, #2152 | Loopt |
 
 ## Vóór dit logboek
