@@ -376,22 +376,26 @@ F.hemo = function () {
   s += T(480, 132, 'lichaamscellen', 'middle', 'k vet');
   s += '<defs><linearGradient id="hm-g" x1="0" x2="1"><stop offset=".3" stop-color="var(--arm-bg)"/><stop offset=".4" stop-color="var(--rijk-bg)"/><stop offset=".7" stop-color="var(--rijk-bg)"/><stop offset=".8" stop-color="var(--arm-bg)"/></linearGradient></defs>';
   s += '<rect x="0" y="150" width="600" height="70" fill="url(#hm-g)"/><path d="M0 150 H600 M0 220 H600" stroke="#7c2430" stroke-width="3"/>' + T(300, 250, 'haarvat', 'middle', 'k vet');
-  s += '<g class="o2s"></g><g class="hrbc"></g>';
+  s += '<g class="hrbc"></g><g class="o2s"></g>';
   s += pijl(30, 280, 130, 280, 'var(--ol-ink)') + T(140, 285, 'stroomrichting', 'start', 'k');
   s += '<text class="hm-t k vet" x="590" y="285" text-anchor="end"></text></svg>';
   return {svg: s, start: function (root) {
     var c = q(root, '.hrbc'), o = q(root, '.o2s'), tt = q(root, '.hm-t');
     return speler(root, function (t) {
-      var x = ((t * 70) % 700) - 50, beladen = x > 150 && x < 450 ? klem((x - 120) / 60) : x >= 450 ? 1 - klem((x - 420) / 80) : 0;
-      if (x > 520) beladen = 0;
-      var h = rbc(x, 185, 26, beladen > .5 ? '#d42e2a' : '#8e1f2a');
-      for (var k = 0; k < 4; k++) if (beladen > k / 4) h += '<circle cx="' + (x - 12 + (k % 2) * 24) + '" cy="' + (175 + Math.floor(k / 2) * 20) + '" r="5" fill="#2a8fd6" stroke="#fff"/>';
-      c.innerHTML = h;
-      var oh = '';
-      for (k = 0; k < 6; k++) { var f = ((t * .6 + k / 6) % 1); oh += '<circle cx="' + (60 + k * 24) + '" cy="' + lerp(80, 165, f) + '" r="5" fill="#2a8fd6" opacity="' + (1 - f * .6) + '"/>'; }
-      for (k = 0; k < 5; k++) { var g = ((t * .6 + k / 5) % 1); oh += '<circle cx="' + (400 + k * 40) + '" cy="' + lerp(165, 60, g) + '" r="5" fill="#2a8fd6" opacity="' + (1 - g * .6) + '"/>'; }
+      // Vier zuurstofmoleculen: elk stapt in bij het longblaasje, reist mee met de rode bloedcel en stapt uit bij een lichaamscel.
+      var x = ((t * 70) % 700) - 50, k, oh = '', vast = 0;
+      for (k = 0; k < 4; k++) {
+        var XL = 95 + k * 28, XR = 403 + k * 52, dx = -12 + (k % 2) * 24, dy = 175 + Math.floor(k / 2) * 20;
+        var inn = klem((x - XL + 45) / 45), uit = klem((x - XR) / 45);
+        if (uit > 0) oh += '<circle cx="' + lerp(x + dx, XR, uit).toFixed(1) + '" cy="' + lerp(dy, 66, uit).toFixed(1) + '" r="5" fill="#2a8fd6" stroke="#fff"/>';
+        else oh += '<circle cx="' + lerp(XL, x + dx, inn).toFixed(1) + '" cy="' + lerp(92, dy, inn).toFixed(1) + '" r="5" fill="#2a8fd6" stroke="#fff"/>';
+        if (inn >= 1 && uit <= 0) vast++;
+      }
+      // in het longblaasje blijft zuurstof genoeg
+      for (k = 0; k < 6; k++) oh += '<circle cx="' + (46 + k * 30) + '" cy="' + (38 + Math.sin(t * 1.2 + k * 2) * 6).toFixed(1) + '" r="5" fill="#2a8fd6"/>';
+      c.innerHTML = rbc(x, 185, 26, vast > 1 ? '#d42e2a' : '#8e1f2a');
       o.innerHTML = oh;
-      tt.textContent = x < 150 ? 'zuurstofarm: donkerrood' : x < 450 ? 'zuurstof vast aan hemoglobine: helderrood' : 'zuurstof gaat naar de cellen';
+      tt.textContent = x > 400 ? 'zuurstof gaat naar de cellen' : vast < 2 ? 'zuurstofarm: donkerrood' : vast > 1 ? 'zuurstof vast aan hemoglobine: helderrood' : 'zuurstof gaat naar de cellen';
     }, {stil: 4}).stop;
   }};
 };
@@ -402,12 +406,33 @@ F.gaswisseling = function () {
   s += '<circle cx="150" cy="150" r="90" fill="#e8f2fb" stroke="#7aa3c8" stroke-width="3"/>' + T(150, 150, 'longblaasje', 'middle', 'k vet');
   s += '<path d="M40 270 C40 160 60 60 150 50 C240 60 260 160 260 270" stroke="url(#gw-g)" stroke-width="18" fill="none"/>';
   s += '<defs><linearGradient id="gw-g" x1="0" x2="1"><stop offset=".1" stop-color="var(--arm)"/><stop offset=".9" stop-color="var(--rijk)"/></linearGradient></defs>';
-  s += pijl(120, 110, 80, 80, '#2a8fd6', 3) + T(60, 30, 'zuurstof → bloed', 'start', 'k') + pijl(190, 80, 160, 115, '#666', 3) + T(170, 200, 'koolstofdioxide', 'middle', 'k') + T(170, 216, '→ longblaasje', 'middle', 'k');
+  s += T(60, 26, 'zuurstof → bloed', 'start', 'k') + T(170, 200, 'koolstofdioxide', 'middle', 'k') + T(170, 216, '→ longblaasje', 'middle', 'k');
   for (var i = 0; i < 4; i++) s += '<rect x="' + (350 + (i % 2) * 110) + '" y="' + (40 + Math.floor(i / 2) * 140) + '" width="100" height="100" rx="10" fill="#f6e6d6" stroke="#b08a6a" stroke-width="2"/>';
   s += '<rect x="443" y="20" width="14" height="280" fill="url(#gw-g2)"/><defs><linearGradient id="gw-g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--rijk)"/><stop offset="1" stop-color="var(--arm)"/></linearGradient></defs>';
-  s += pijl(450, 90, 400, 90, '#2a8fd6', 3) + pijl(400, 230, 448, 230, '#666', 3) + T(470, 180, 'haarvat in', 'start', 'k') + T(470, 196, 'een spier', 'start', 'k');
-  s += T(300, 312, 'blauw pijltje = zuurstof · grijs pijltje = koolstofdioxide', 'middle', 'k zacht') + '</svg>';
-  return {svg: s};
+  s += T(470, 156, 'haarvat in', 'start', 'k') + T(470, 172, 'een spier', 'start', 'k') + '<g class="gw"></g>';
+  s += T(300, 312, 'blauw = zuurstof · grijs = koolstofdioxide', 'middle', 'k zacht') + '</svg>';
+  // Punt op het haarvat om het longblaasje heen, f van 0 (aankomst) tot 1 (vertrek).
+  function boog(f) {
+    var P = f < .5 ? [[40, 270], [40, 160], [60, 60], [150, 50]] : [[150, 50], [240, 60], [260, 160], [260, 270]], u = f < .5 ? f * 2 : f * 2 - 1, v = 1 - u;
+    return [0, 1].map(function (i) { return v * v * v * P[0][i] + 3 * v * v * u * P[1][i] + 3 * v * u * u * P[2][i] + u * u * u * P[3][i]; });
+  }
+  function gas(x, y, kl, op) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + kl + '" stroke="#fff" opacity="' + op.toFixed(2) + '"/>'; }
+  return {svg: s, start: function (root) {
+    var g = q(root, '.gw');
+    return speler(root, function (t) {
+      var h = '', k, f, p, u;
+      for (k = 0; k < 7; k++) { f = (t * .09 + k / 7) % 1; p = boog(f); h += rbc(p[0].toFixed(1), p[1].toFixed(1), 8, f < .5 ? '#8e1f2a' : '#d42e2a'); f = (t * .12 + k / 7) % 1; h += rbc(450, (20 + f * 280).toFixed(1), 6.5, f < .5 ? '#d42e2a' : '#8e1f2a'); }
+      for (k = 0; k < 8; k++) {
+        u = (t * .3 + k / 8) % 1; var op = Math.min(1, u * 5, (1 - u) * 5), a = boog(.3 + (k % 4) * .1), uit = k % 2;
+        // long: zuurstof naar het bloed, koolstofdioxide naar het longblaasje
+        h += uit ? gas(lerp(a[0], 150 + (k - 4) * 9, u), lerp(a[1], 118, u), '#666', op) : gas(lerp(150 + (k - 3) * 9, a[0], u), lerp(118, a[1], u), '#2a8fd6', op);
+        // spier: zuurstof naar de cellen, koolstofdioxide naar het bloed
+        var kant = k % 4 < 2 ? -1 : 1, y = k < 4 ? 90 : 230, cx = 450 + kant * 52, dy = uit ? 22 : -14;
+        h += uit ? gas(lerp(cx, 450, u), y + dy, '#666', op) : gas(lerp(450, cx, u), y + dy, '#2a8fd6', op);
+      }
+      g.innerHTML = h;
+    }, {stil: 2}).stop;
+  }};
 };
 
 /* ================= TRANSPORT NAAR DE CELLEN (8 stappen) ================= */
@@ -431,12 +456,12 @@ F.transport = function (opt) {
   s += '<rect x="0" y="122" width="600" height="190" fill="#fbf6e4"/>';
   for (var i = 0; i < 4; i++) s += '<rect x="' + (40 + i * 130) + '" y="190" width="100" height="90" rx="14" fill="#f6e6d6" stroke="#b08a6a" stroke-width="2"/><circle cx="' + (90 + i * 130) + '" cy="235" r="12" fill="#b08a6a"/>';
   s += T(150, 300, 'weefselcellen', 'middle', 'k zacht') + T(560, 160, 'weefsel-', 'end', 'k') + T(560, 176, 'vloeistof', 'end', 'k');
-  s += '<path d="M600 330 H360 C330 330 320 310 330 290" stroke="#a7c46a" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M600 330 H360 C330 330 320 310 330 290" stroke="#e9f2d6" stroke-width="22" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M600 330 H330 C298 330 285 318 285 302" stroke="#a7c46a" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M600 330 H330 C298 330 285 318 285 302" stroke="#e9f2d6" stroke-width="22" fill="none" stroke-linecap="round"/>';
   s += T(470, 375, 'lymfevat', 'middle', 'k vet');
   s += '<g class="tr-deeltjes"></g>';
   s += '<g class="tr-nr"></g>';
   s += '<style>.tr-nr circle{fill:#fff;stroke:var(--ol-ink);stroke-width:2}.tr-nr text{font-weight:700;font-size:14px}</style></svg>';
-  var NR = [[60, 80], [165, 140], [250, 165], [150, 235], [435, 140], [560, 80], [335, 280], [540, 330]];
+  var NR = [[60, 80], [165, 140], [250, 165], [150, 235], [435, 140], [560, 80], [285, 306], [540, 330]];
   return {svg: s, start: function (root) {
     var g = q(root, '.tr-deeltjes'), nr = q(root, '.tr-nr');
     function zet(t) {
@@ -459,7 +484,7 @@ F.transport = function (opt) {
         if (stap === 3) { x2 = 90 + (k % 4) * 130; y2 = lerp(190, 150, f2); }
         else if (stap === 4) { x2 = 435 + k * 3; y2 = lerp(150, 85, f2); }
         else if (stap === 5) { x2 = 440 + f2 * 160; y2 = 85; }
-        else if (stap === 6) { x2 = lerp(300, 335, f2); y2 = lerp(170, 290, f2); }
+        else if (stap === 6) { x2 = 285; y2 = lerp(150, 306, f2); }
         else { x2 = 360 + f2 * 240; y2 = 330; }
         h += '<rect x="' + (x2 - 5).toFixed(1) + '" y="' + (y2 - 5).toFixed(1) + '" width="10" height="10" fill="#7d8796" stroke="#3a4250"/>';
       }

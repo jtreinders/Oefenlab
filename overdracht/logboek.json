@@ -11891,6 +11891,35 @@
     ]
   },
   {
+    "id": "biologie-animaties-20261224",
+    "publicatiedatum": null,
+    "titel": "Biologie: beelden die meer laten zien",
+    "omschrijving": "In een aantal biologielabs zie je nu het proces zelf bewegen: gaswisseling, het haarvat rond een niereenheid, de impuls die over een zenuwcel springt en antistoffen die bacteriën laten klonteren.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologielabs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2178
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhaling-tekeningen.js",
+      "biologie/afweer/beeld.js",
+      "biologie/afweer/processen.js",
+      "biologie/bloedsomloop/bloedsomloop-3d.js",
+      "biologie/bloedsomloop/bloedsomloop-tekeningen.js",
+      "biologie/hart-en-bloeddruk/beeld.js",
+      "biologie/hormonen/beeld.js",
+      "biologie/kringlopen/beeld.js",
+      "biologie/nieren/beeld.js",
+      "biologie/osmose/beeld.js",
+      "biologie/zenuwcellen/beeld.js"
+    ]
+  },
+  {
     "id": "gaswisseling-vernieuwd",
     "publicatiedatum": null,
     "titel": "Gaswisseling en hemoglobine flink uitgebreid",

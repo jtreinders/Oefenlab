@@ -20,8 +20,11 @@ const DELEN = [
   [[180, 140], [180, 338], [186, 352], [198, 358]],
   [[198, 358], [210, 352], [216, 338], [216, 140]],
   [[216, 140], [216, 112], [230, 92], [218, 70], [236, 50], [256, 66], [248, 90], [270, 100], [306, 96]],
-  [[306, 96], [312, 104], [312, 386]]
+  [[306, 96], [312, 104], [312, 410]]
 ];
+// Haarvaten rond de buisjes: ze beginnen achter de glomerulus en nemen op wat uit de buisjes terugkomt.
+const HAARVAT = [[[46, 92], [62, 126], [96, 134], [146, 150], [146, 336], [164, 372], [198, 384], [232, 372], [250, 336], [250, 150], [240, 128], [6, 128]], [[250, 336], [278, 356], [278, 160], [250, 150]]];
+const GLOM = [[14, 40], [44, 58], [60, 62], [66, 74], [58, 86], [44, 90]];
 const vloeiend = p => { const u = [p[0]]; for (let i = 0; i < p.length - 1; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)]; for (let k = 1; k <= 8; k++) { const t = k / 8, h = (q, w, e, r) => .5 * (2 * w + (e - q) * t + (2 * q - 5 * w + 4 * e - r) * t * t + (3 * w - q - 3 * e + r) * t ** 3); u.push([h(a[0], b[0], c[0], d[0]), h(a[1], b[1], c[1], d[1])]); } } return u; };
 const PAD = DELEN.map((d, i) => i === 1 || i === 4 ? vloeiend(d) : d);
 const LEN = PAD.map(p => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0)), TOT = LEN.reduce((a, b) => a + b);
@@ -35,12 +38,14 @@ function nefron(g, S) {
   g.kader(460, 400, () => {
     const c = g.ctx, gr = c.createLinearGradient(0, 150, 0, 396); gr.addColorStop(0, '#fbeee9'); gr.addColorStop(1, S.pil ? '#f3d5cb' : '#dd9c8d');
     c.fillStyle = '#fdf6f3'; c.fillRect(0, 0, 460, 150); c.fillStyle = gr; c.fillRect(0, 150, 460, 250); g.lijn([[0, 150], [460, 150]], '#c98f82', 1.5, [6, 5]);
-    g.tekst('nierschors', 8, 142, { grootte: 13, kleur: '#7a3b2e' }); g.tekst('niermerg', 8, 168, { grootte: 13, kleur: '#7a3b2e' });
+    g.tekst('nierschors', 8, 147, { grootte: 12.5, kleur: '#7a3b2e' }); g.tekst('niermerg', 8, 168, { grootte: 13, kleur: '#7a3b2e' });
     // glomerulus
-    g.lijn([[14, 40], [44, 58]], '#d5524a', 9); g.lijn([[44, 90], [14, 108]], '#d5524a', 5); g.bol(62, 74, 35, '#fffbe0', K.ink, 2);
+    HAARVAT.forEach(p => g.lijn(p, '#a83a33', 11)); HAARVAT.forEach(p => g.lijn(p, '#f0aaa2', 8));
+    g.lijn([[14, 40], [44, 58]], '#d5524a', 9); g.lijn([[44, 90], HAARVAT[0][1]], '#d5524a', 5); g.bol(62, 74, 35, '#fffbe0', K.ink, 2);
     for (let i = 0; i < 7; i++) { const a = i * .9; g.bol(58 + Math.cos(a) * 12, 74 + Math.sin(a) * 13, 9, '#e98a80', '#a83a33', 1.2); }
     g.pijl(4, 34, 20, 44, '#a83a33', 2);
     PAD.forEach(p => g.lijn(p, K.ink, 19)); PAD.forEach((p, i) => g.lijn(p, r.voor < 1 ? '#fffdf5' : geel(i === 0 ? 300 : i === 3 ? (r.osmo[2] + r.osmo[3]) / 2 : r.osmo[i]), 15));
+    if (!stil) { const langs = (p, n, v, r0) => { const L = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])), T = L.reduce((a, b) => a + b); for (let i = 0; i < n; i++) { let s = ((g.t * v + i / n) % 1) * T, j = 0; while (j < L.length - 1 && s > L[j]) s -= L[j++]; const f = s / L[j]; g.bol(p[j][0] + (p[j + 1][0] - p[j][0]) * f, p[j][1] + (p[j + 1][1] - p[j][1]) * f, r0, '#c0332a', '#fff', 1); } }; langs(HAARVAT[0], 16, .045, 3.2); langs(HAARVAT[1], 4, .09, 3.2); if (r.voor >= 1) langs(GLOM, 4, .45, 4); }
     const sel = IDS.indexOf(S.deel); if (sel >= 0) { if (sel === 0) g.lijn(Array.from({ length: 41 }, (_, i) => [62 + 39 * Math.cos(i * Math.PI / 20), 74 + 39 * Math.sin(i * Math.PI / 20)]), K.oranje, 5); else { c.globalAlpha = .55; g.lijn(PAD[sel], K.oranje, 27); c.globalAlpha = 1; g.lijn(PAD[sel], geel(300), 15); } }
     // deeltjes
     if (!stil) {
@@ -52,15 +57,18 @@ function nefron(g, S) {
         // waar verlaat dit deeltje het buisje?
         let uit = 9; const q = soort === 'water' ? vol : soort === 'glucose' ? [1, ...Array(5).fill(Math.sqrt(r.voor ? r.glucose / (r.voor * (S.glucose || 5)) : 0))] : soort === 'ureum' ? [1, .75, .75, .75, .75, .72 - .1 * (S.adh ?? .5)] : [1, 1, 1, 1, 1, 1];
         let cum = 0; for (let d = 1; d < 6; d++) { const s0 = (cum += LEN[d - 1]) / TOT, s1 = s0 + LEN[d] / TOT; if (q[d] <= rang) { const f = (q[d - 1] - rang) / Math.max(.001, q[d - 1] - q[d]); uit = s0 + (s1 - s0) * Math.max(.04, Math.min(1, f)); break; } }
-        const p = plek(Math.min(s, uit)); let { x, y } = p, a = 1; if (s > uit) { const w = Math.min(1, (s - uit) / .05); a = 1 - w; const k = p.d === 2 || p.d === 5 || p.d === 1 ? -1 : 1; x += k * 34 * w * (Math.abs(p.v) + .2); y += 26 * w * Math.abs(p.u); }
+        const p = plek(Math.min(s, uit)); let { x, y } = p, a = 1; if (s > uit) { const w = Math.min(1, (s - uit) / .05); // Terug naar het bloed: naar het haarvat dat langs dit deel loopt.
+          const naar = p.d === 2 ? [146, y] : p.d === 3 ? [250, y] : p.d === 5 ? [278, Math.max(160, y)] : p.d === 1 ? [Math.min(146, x), 134] : [Math.min(240, x), 128]; x = g.meng(x, naar[0], w); y = g.meng(y, naar[1], w); a = w < .8 ? 1 : 1 - (w - .8) * 5; }
         if (a <= 0) continue; c.globalAlpha = a; soort === 'water' ? g.bol(x, y, 4, '#3d8fe0', '#1c5fa8', 1) : deeltje(g, x, y, soort, soort === 'eiwit' ? 8 : 6); c.globalAlpha = 1;
       }
     }
+    // Dalende been: waterkanalen in de wand. Stijgende been: pompen voor zout, en geen water door de wand.
+    [190, 240, 290].forEach(y => { g.lijn([[171, y - 5], [171, y + 5]], '#fff', 5); g.lijn([[166, y - 6], [176, y - 6]], '#1c5fa8', 3); g.lijn([[166, y + 6], [176, y + 6]], '#1c5fa8', 3); g.bol(226, y, 6.5, '#f0b41e', K.ink, 1.4); g.pijl(222, y, 236, y, K.ink, 1.6); });
     if (r.voor < 1) g.tekst('geen voorurine', 230, 190, { uitlijn: 'center', grootte: 15, kleur: K.oranje, achter: true });
     if (S.nummers) PLEK.forEach(([x, y], i) => { g.bol(x, y, 13, '#fff', K.ink, 2); g.tekst(String(i + 1), x, y + 6, { uitlijn: 'center', grootte: 16 }); });
     else if (S.vraag) return;
     else if (S.namen) [['kapsel van', 'Bowman', 28, 18], ['eerste', 'nierbuisje', 112, 18], ['tweede', 'nierbuisje', 222, 18]].forEach(([a, b, x, y]) => { g.tekst(a, x, y, { grootte: 12.5 }); g.tekst(b, x, y + 14, { grootte: 12.5 }); });
-    if (S.namen && !S.nummers) { g.tekst('lis van Henle', 74, 300, { grootte: 14, achter: true }); g.tekst('dalend', 122, 226, { grootte: 12.5, achter: true }); g.tekst('stijgend', 230, 226, { grootte: 12.5, achter: true }); g.tekst('verzamel-', 328, 200, { grootte: 13 }); g.tekst('buisje', 328, 215, { grootte: 13 }); g.tekst('naar het nierbekken', 328, 390, { grootte: 12 }); }
+    if (S.namen && !S.nummers) { g.tekst('waterkanaal', 62, 262, { grootte: 12, achter: true, kleur: '#1c5fa8' }); g.lijn([[128, 258], [164, 242]], '#1c5fa8', 1.4); g.tekst('zoutpomp', 254, 284, { grootte: 12, achter: true, kleur: '#7a5a00' }); g.tekst('haarvat', 246, 392, { grootte: 12.5, achter: true, kleur: '#a83a33' }); g.tekst('lis van Henle', 54, 318, { grootte: 14, achter: true }); g.tekst('dalend', 122, 226, { grootte: 12.5, achter: true }); g.tekst('stijgend', 230, 226, { grootte: 12.5, achter: true }); g.tekst('verzamel-', 328, 200, { grootte: 13 }); g.tekst('buisje', 328, 215, { grootte: 13 }); g.tekst('naar het nierbekken', 328, 390, { grootte: 12 }); }
     if (S.meting && !S.vraag) {
       const V = r.volume, w = v => fmt(v, v < 1 ? 1 : 2) + '%'; if (r.voor >= 1) [[128, 24, 0], [150, 136, 1], [198, 384, 2], [262, 142, 4]].forEach(([x, y, i]) => g.tekst(w(V[i]), x, y, { uitlijn: 'center', grootte: 14, kleur: K.blauw, achter: true })); if (r.voor >= 1) g.tekst(w(V[5]), 330, 372, { grootte: 14, kleur: K.blauw });
       g.tekst('urine per dag', 392, 34, { uitlijn: 'center', grootte: 13 }); beker(g, 356, 44, 72, 120, r); g.tekst(`${fmt(r.urine, 2)} L`, 392, 186, { uitlijn: 'center', grootte: 18, kleur: K.vak, achter: true });

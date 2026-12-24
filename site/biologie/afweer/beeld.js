@@ -77,11 +77,17 @@ function route(g, S) {
 }
 
 /* ---------- antistoffen ---------- */
+const BRUG = [[0, 1], [0, 2], [2, 1], [1, 3], [2, 3], [4, 0], [4, 2], [2, 5], [5, 3]];
 function antistoffen(g, S) {
   g.kader(460, 330, () => {
     const K = g.K, past = S.past !== false, f = S.stil ? 0 : glad(op(g, .6, 3)), virusjes = S.op === 'virus', P = [[150, 120], [250, 105], [205, 190], [310, 180], [120, 215], [270, 250]];
-    P.forEach(([x, y], i) => { const d = past ? 1 - f * .55 : 1, X = g.meng(210, x, d) + (past ? 0 : Math.sin(g.t + i) * 9), Y = g.meng(180, y, d) + (past ? 0 : Math.cos(g.t * 1.1 + i) * 9); virusjes ? virus(g, X, Y, 13) : bacterie(g, X, Y, i * 1.1, 1.25); });
-    for (let i = 0; i < 9; i++) { const a = i * .7, R = past ? g.meng(150, 46 + (i % 3) * 20, f) : 118 + Math.sin(g.t * .8 + i) * 24, X = 210 + Math.cos(a) * R * 1.15, Y = 180 + Math.sin(a) * R * .85; antistof(g, X, Y, a - Math.PI / 2 + (past ? f : g.t * .5), 1.25, past ? '#1d6b9e' : '#9a6a1a'); }
+    const plekje = ([x, y], d) => [g.meng(210, x, d), g.meng(180, y, d)];
+    P.forEach(([x, y], i) => { const d = past ? 1 - f * .28 : 1, X = g.meng(210, x, d) + (past ? 0 : Math.sin(g.t + i) * 9), Y = g.meng(180, y, d) + (past ? 0 : Math.cos(g.t * 1.1 + i) * 9); virusjes ? virus(g, X, Y, 13) : bacterie(g, X, Y, i * 1.1, 1.25); });
+    for (let i = 0; i < 9; i++) { const a = i * .7, R = past ? g.meng(150, 46 + (i % 3) * 20, f) : 118 + Math.sin(g.t * .8 + i) * 24, X = 210 + Math.cos(a) * R * 1.15, Y = 180 + Math.sin(a) * R * .85;
+      if (past) { // Elke antistof houdt met zijn twee armen twee buren vast.
+        const [p, q] = BRUG[i].map(k => plekje(P[k], 1 - f * .28)), h = Math.atan2(q[1] - p[1], q[0] - p[0]), X0 = 210 + Math.cos(a) * 165, Y0 = 180 + Math.sin(a) * 125, L = Math.hypot(q[0] - p[0], q[1] - p[1]), b = g.meng(13, L / 2 - 15, f), hoek = h + (1 - f) * (a + 1), c = g.ctx;
+        c.save(); c.translate(g.meng(X0, (p[0] + q[0]) / 2, f), g.meng(Y0, (p[1] + q[1]) / 2, f)); c.rotate(hoek); g.lijn([[-b, 0], [0, 11], [b, 0]], '#1d6b9e', 6); g.lijn([[0, 11], [0, 27]], '#1d6b9e', 6); c.restore(); continue; }
+      antistof(g, X, Y, a - Math.PI / 2 + (past ? f : g.t * .5), 1.25, past ? '#1d6b9e' : '#9a6a1a'); }
     if (past && f === 1 && !S.vraag) { const h = glad(op(g, 3.4, 5.4)); cel(g, g.meng(520, 372, h), 176, 74, KL.macro, { uit: .16 }); g.tekst('macrofaag', g.meng(520, 384, h), 268, { uitlijn: 'center', grootte: 14 }); }
     if (!S.vraag) g.tekst(!past ? 'De antistof past niet op dit antigeen. Er gebeurt niets.' : virusjes ? 'Bedekt met antistoffen kan een virus geen cel meer binnen.' : 'Eén antistof bindt twee antigenen. De bacteriën klonteren.', 230, 322, { uitlijn: 'center', grootte: 15, kleur: K.vak, max: 440 });
   });

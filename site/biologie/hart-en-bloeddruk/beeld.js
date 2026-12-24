@@ -122,8 +122,11 @@ function strook(g, S) {
 }
 
 /* ---------- bloeddruk meten ---------- */
+/** Afgelegde weg van het bloed in de arm. Bij een dichtgedrukte slagader staat het bloed vóór de manchet stil. */
+const MEET = { weg: 0, t: null };
 function meten(g, S) {
   const p = M.PERSONEN[S.wie || 'A'], t = S.stil ? .13 : g.t * .8, nu = M.golf(t, p), m = S.manchet ?? 22, open = nu > m ? Math.min(1, .35 + (nu - m) / 5) : 0, h = M.hoor(m, p), vrij = m <= p.onder;
+  if (!S.stil) { const dt = MEET.t == null ? 0 : Math.max(0, Math.min(.1, g.t - MEET.t)); MEET.t = g.t; MEET.weg += dt * (vrij ? 46 : open ? 110 * open : 0); }
   g.kader(460, 404, () => {
     const K = g.K, c = g.ctx;
     // wijzerplaat
@@ -134,7 +137,7 @@ function meten(g, S) {
     const druk = Math.min(1, m / 22) * 20; g.vak(236, 8, 100, 20 + druk, 6, '#7da7d9'); g.vak(236, 156 - druk, 100, 20 + druk, 6, '#7da7d9'); g.tekst('manchet', 286, 22, { uitlijn: 'center', grootte: 13 });
     const r = x => { const u = Math.max(0, 1 - Math.abs(x - 286) / 62), s = u > .35 ? 1 : u / .35, vol = 13 + (nu - p.onder) / (p.boven - p.onder) * 2; return Math.max(1.2, vol * (1 - s) + s * (vrij ? vol : 13 * open)); }, bv = [], on = []; for (let x = 164; x <= 456; x += 4) { bv.push([x, y0 - r(x)]); on.push([x, y0 + r(x)]); }
     c.beginPath(); [...bv, ...on.reverse()].forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.closePath(); c.fillStyle = '#e2544a'; c.fill(); g.lijn(bv, '#8e2a24', 3); g.lijn(on, '#8e2a24', 3);
-    if (!S.stil) for (let i = 0; i < 12; i++) { let x = 168 + ((i * 24 + g.t * 46) % 284); const q = x > 240 && !vrij && !open; if (q) continue; g.bol(x, y0 + Math.sin(i * 2.4) * r(x) * .5, Math.min(4, r(x) * .5), '#8e2a24', null); }
+    if (!S.stil) for (let i = 0; i < 12; i++) { const x = 168 + ((i * 24 + MEET.weg) % 284); if (r(x) < 3) continue; g.bol(x, y0 + Math.sin(i * 2.4) * r(x) * .5, Math.min(4, r(x) * .5), '#8e2a24', null); }
     g.tekst('slagader in de arm', 172, 128, { grootte: 13 }); g.lijn([[400, 112], [400, 150], [430, 186]], K.ink, 4); g.bol(400, 111, 9, '#c9d4e5', K.ink, 2);
     const klop = h === 'kloppen' && nu > m; g.tekst(S.vraag && !S.geluid ? '' : h === 'kloppen' ? (klop ? 'klop!' : '. . .') : 'stil', 446, 206, { uitlijn: 'right', grootte: klop ? 24 : 16, kleur: klop ? K.oranje : K.soft });
     // grafiek
@@ -146,6 +149,12 @@ function meten(g, S) {
 
 /* ---------- druk, snelheid en oppervlak langs de vaten ---------- */
 const mengkleur = f => { const a = [47, 111, 208], b = [201, 58, 46]; return `rgb(${a.map((q, i) => Math.round(q + (b[i] - q) * Math.max(0, Math.min(1, f)))).join(',')})`; };
+/** Reistijd langs de vaten: deel van de tijd → plek u (0 aorta, 1 holle ader). */
+const REIS = (() => { const n = 400, som = [0]; for (let i = 0; i < n; i++) som.push(som[i] + 1 / Math.max(.05, M.langs((i + .5) / n).snelheid) ** .4); return som.map(v => v / som[n]); })();
+export const uBij = f => { let a = 0, b = REIS.length - 1; while (b - a > 1) { const m = (a + b) >> 1; REIS[m] <= f ? a = m : b = m; } return (a + (f - REIS[a]) / (REIS[b] - REIS[a])) / (REIS.length - 1); };
+/** Hoogte van baan j (0–8) op plek u, langs dezelfde bochten als de getekende vaten. */
+const yBij = (u0, j) => { const u = Math.min(u0, 1 - u0), T = [30, 74, 118], F = [14, 30, 46, 58, 74, 90, 102, 118, 134], tak = Math.floor(j / 3), bocht = (a, b, p, q) => { const x = (u - a) / (b - a); let lo = 0, hi = 1; for (let k = 0; k < 12; k++) { const s = (lo + hi) / 2; 1.5 * s * (1 - s) + s ** 3 < x ? lo = s : hi = s; } const s = (lo + hi) / 2; return p + (q - p) * (3 * s * s - 2 * s ** 3); };
+  return u < .22 ? 74 + (j % 3 - 1) * 5 : u < .39 ? bocht(.22, .39, 74, T[tak]) : u < .475 ? bocht(.39, .475, T[tak], F[j]) : F[j]; };
 function vaten(g, S) {
   const w = S.wat || 'druk', s = S.plek ?? .1;
   g.kader(460, 392, () => {
@@ -155,6 +164,9 @@ function vaten(g, S) {
     F.forEach(y => { for (let i = 0; i < 6; i++) g.lijn([[X(.475 + i * .01), y], [X(.485 + i * .01), y]], mengkleur(.9 - i * .16), 2.5); });
     const cfg = { druk: [18, [0, 4, 8, 12, 16], 'bloeddruk (kPa)'], snelheid: [110, [0, 25, 50, 75, 100], 'snelheid (% van de aorta)'], oppervlak: [5000, [0, 1000, 2000, 3000, 4000, 5000], 'totale doorsnede (cm²)'] }[w];
     const A = g.assen(b, { xmin: 0, xmax: 1, ymin: 0, ymax: cfg[0], xt: [], yt: [], yl: cfg[2] }); cfg[1].forEach(v => { g.lijn([[b.x, A.Y(v)], [b.x + b.w, A.Y(v)]], '#e6ebf3', 1); g.tekst(String(v), b.x - 6, A.Y(v) + 4, { uitlijn: 'right', grootte: 12, vet: false, kleur: K.soft }); });
+    // Bloedcellen: hun tempo volgt de snelheid in het model. Het verschil is verkleind, anders staan ze in de haarvaten bijna stil.
+    if (!S.stil) for (let i = 0; i < 45; i++) { const u = uBij((g.t * .07 + i * .618) % 1), y = yBij(u, i % 9); g.bol(X(u), y, u > .39 && u < .62 ? 2.6 : 4, u < .505 ? '#8e1f1a' : '#1c3f86', '#fff', 1); }
+    if (!S.nummers) g.tekst('verschil in snelheid is verkleind getekend', X(1), 388, { uitlijn: 'right', grootte: 11.5, vet: false, kleur: K.soft });
     M.VATEN.slice(1).forEach(v => g.lijn([[X(v[1]), 146], [X(v[1]), b.y + b.h]], '#aab6c8', 1, [3, 4]));
     const n = Array.from({ length: 201 }, (_, i) => i / 200);
     if (w === 'druk') { g.lijn(n.map(u => [X(u), A.Y(M.langs(u).hoog)]), '#e6a19b', 1.5, [5, 4]); g.lijn(n.map(u => [X(u), A.Y(M.langs(u).laag)]), '#e6a19b', 1.5, [5, 4]); const t = S.stil ? 0 : g.t; g.lijn(Array.from({ length: 501 }, (_, i) => { const u = i / 500, l = M.langs(u), f = M.golf(((u * 14 - t * .9) % 1 + 1) % 1 * .8, { boven: 1, onder: 0 }); return [X(u), A.Y(l.laag + (l.hoog - l.laag) * f)]; }), ROOD, 2.6); }
@@ -192,6 +204,8 @@ function geboorte(g, S) {
     g.vak(166, 10, 128, 48, 16, voor ? '#e7d5dc' : '#ffd9d3', K.ink, 2); g.tekst(voor ? 'longen (dicht)' : 'longen', 230, 39, { uitlijn: 'center', grootte: 14 });
     g.vak(200, 332, 140, 40, 14, '#f6e3d3', K.ink, 2); g.tekst('lichaam', 270, 357, { uitlijn: 'center', grootte: 14 }); if (voor) { g.vak(200, 394, 140, 40, 14, '#f3b7b0', K.ink, 2); g.tekst('placenta', 270, 419, { uitlijn: 'center', grootte: 14 }); }
     stip(holle, 6, .12); stip(lsl, voor ? 2 : 5, voor ? .07 : .15); stip(la, voor ? 2 : 5, voor ? .07 : .15); stip(ao, 5, .18); if (voor) { stip(db, 5, .12); stip(na, 3, .18); stip(nv, 4, .12); } else if (S.open === 'ductus') stip([...db].reverse(), 5, .1);
+    // door de boezems en kamers
+    stip([[130, 132], [196, 132], [196, 224], [130, 224]], 4, .2); stip([[330, 132], [264, 132], [264, 224], [330, 224]], 4, .2); if (voor) stip([[196, 133], [264, 133]], 2, .3); else if (S.open === 'foramen') stip([[264, 130], [196, 130]], 2, .3);
     if (S.vraag) { if (fo) letter(g, 'A', 230, 104); if (du) letter(g, 'B', 250, 296); return; }
     if (voor || S.open === 'foramen') { g.lijn([[230, 128], [230, 98]], K.ink, 1.5); g.tekst('foramen ovale', 230, 92, { uitlijn: 'center', grootte: 14, achter: true, kleur: K.oranje }); } if (du) g.tekst('ductus Botalli', 252, 316, { uitlijn: 'center', grootte: 14, kleur: K.oranje, achter: true });
     [['holle ader', 6, 226], ['aorta', 418, 226]].forEach(([n, x, y]) => g.tekst(n, x, y, { grootte: 13, achter: true })); g.tekst('longslagader', 6, 22, { grootte: 13 }); g.tekst('longader', 374, 22, { grootte: 13 }); if (voor) { g.tekst('navelstrengader', 52, 446, { grootte: 13 }); g.tekst('navelstrengslagaders', 452, 446, { uitlijn: 'right', grootte: 13 }); }
