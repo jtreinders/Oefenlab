@@ -12838,5 +12838,25 @@
       "aardrijkskunde/voetafdruk/lab.js",
       "aardrijkskunde/voetafdruk/inhoud.js"
     ]
+  },
+  {
+    "id": "dna-kopieren",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: DNA kopiëren en lezen",
+    "omschrijving": "Volg de enzymen die DNA kopiëren en haal er één weg. Doe PCR, laat een gel lopen, zoek uit van wie een spoor is en lees de volgorde van de basen.",
+    "vak": "biologie",
+    "lab": "biologie/dna-kopieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/index.html",
+      "biologie/dna-kopieren/lab.js",
+      "biologie/dna-kopieren/vragen.js",
+      "biologie/dna-kopieren/inhoud.js"
+    ]
   }
 ]

@@ -89,6 +89,7 @@ window.VAKKEN = [
     { id: "voortplanting",  naam: "Voortplanting", icoon: "blad", groep: "De mens" },
     { id: "regeling",       naam: "Zenuwen, hormonen en nieren", icoon: "bliksem", groep: "De mens" },
     { id: "afweer",         naam: "Afweer", icoon: "blad", groep: "De mens" },
+    { id: "dna",            naam: "DNA en erfelijkheid", icoon: "blad", groep: "Cellen" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant", groep: "Ecologie" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -3121,6 +3122,13 @@ window.ONDERDELEN = [
     tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast.",
     plaatje: "img/zintuigen.jpg",
     bestand: "biologie/zintuigen/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "dna",
+    titel: "DNA kopiëren en lezen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Rits DNA open, kopieer het en lees het. Wat gaat er mis als één enzym ontbreekt?", zoektekst: "DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP.",
+    plaatje: "img/dna-kopieren.jpg",
+    bestand: "biologie/dna-kopieren/index.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

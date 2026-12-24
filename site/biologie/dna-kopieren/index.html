@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA kopiëren en lezen – replicatie, PCR en DNA-profiel | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/dna-kopieren/index.html">
+<meta name="description" content="Rits DNA open en volg de enzymen bij replicatie. Doe PCR, laat een gel lopen, vergelijk DNA-profielen en lees de basenvolgorde. Met oefenvragen (vwo).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../labschil.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">DNA kopiëren en lezen</h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=dna-kopieren">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card beeld-klein" aria-label="Het beeld">
+      <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Beeld bij DNA kopiëren en lezen"></canvas></div>
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="opnieuw">↺ Opnieuw</button><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">⏸ Pauzeren</button></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Leerdoelen (vwo bovenbouw).</b> Bouw van DNA en chromosomen; overerving van mtDNA; replicatie met helicase, primase, DNA-polymerase en ligase; PCR en gelelektroforese; STR's, DNA-profiel en verwantschap; sequencen met ddNTP's.</p>
+    <p><b>Sluit aan op.</b> De scheikundige kant van DNA staat in <i>Chemie van het leven</i>. Transcriptie, translatie en mutaties staan niet in dit lab.</p>
+    <p><b>Vereenvoudigd.</b> In de replicatievork zijn alleen de enzymen uit het examenprogramma getekend. In het echt vormen ze samen één complex, met de volgende streng in een lus. Bij eukaryoten zijn Okazaki-fragmenten 100 tot 200 nucleotiden lang; hier zijn ze veel korter. Ook de primer van de leidende streng wordt vervangen; dat staat niet in beeld. De dikke chromatinedraad van 30 nm volgt Binas 70A. In levende cellen is die regelmatige vorm omstreden. Dat mtDNA alleen van de moeder komt, is de regel; bij mensen zijn heel zeldzame uitzonderingen beschreven.</p>
+    <p><b>Model.</b> PCR rekent met een volmaakte verdubbeling. De afstand in de gel is recht evenredig met de logaritme van de lengte. De temperaturen bij PCR volgen Binas 71M; de temperatuur voor het binden van primers verschilt per primer. De namen van de STR's zijn echt, de frequenties, personen en profielen zijn verzonnen.</p>
+    <p><b>Let op in de klas.</b> Vraag leerlingen niet om hun eigen stamboom of afkomst te onderzoeken. Niet iedereen kent zijn biologische ouders.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen; vijf foutloos is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3><ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>DNA, nucleotide, deoxyribose, base, adenine, thymine, cytosine, guanine, waterstofbrug, dubbele helix, histon, nucleosoom, chromatine, chromosoom, replicatie, helicase, primase, primer, DNA-polymerase, ligase, Okazaki-fragment, leidende streng, volgende streng, semi-conservatief, mtDNA, mitochondriaal DNA, PCR, Taq-polymerase, gelelektroforese, STR, DNA-profiel, vingerafdruk, verwantschap, forensisch, sequencen, ddNTP.</p>
+<p>Biologie · DNA en erfelijkheid · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de bouw van DNA en chromosomen beschrijven en rekenen met basenparen.</li><li>Je kunt replicatie beschrijven met de rol van elk enzym.</li><li>Je kunt de overerving van mtDNA uitleggen en toepassen.</li><li>Je kunt de werking van PCR en gelelektroforese uitleggen.</li><li>Je kunt met STR's redeneren over verwantschap en herkomst.</li><li>Je kunt uitleggen hoe sequencen gaat en een uitslag aflezen.</li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
