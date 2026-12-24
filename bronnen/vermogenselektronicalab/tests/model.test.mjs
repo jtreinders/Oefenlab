@@ -143,3 +143,10 @@ test('grensstanden van alle regelaars leveren eindige waarden en stijgende sampl
     }
   }
 });
+
+test('doorsnede van de diode: verarmingslaag wordt breder bij meer sperspanning en smal bij geleiden', async () => {
+  const {depletionWidth: w} = await import('../../../site/techniek/vermogenselektronicalab/schema.js');
+  const sper = u => w({phase: 'reverse', junction: -u}, 12);
+  assert.ok(sper(12) > sper(6) && sper(6) > sper(1) && sper(1) > w({phase: 'threshold', junction: 0.3}, 12));
+  assert.ok(w({phase: 'threshold', junction: 0.3}, 12) > w({phase: 'conduct', junction: 0.7}, 12));
+});
