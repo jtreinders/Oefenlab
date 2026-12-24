@@ -12427,6 +12427,27 @@
     ]
   },
   {
+    "id": "derailleur-schakelen-20261224",
+    "publicatiedatum": null,
+    "titel": "Zo wisselt je fietsketting van kransje",
+    "omschrijving": "In het fietslab zie je van achteren hoe de derailleur de ketting opzij duwt en hoe die naar een ander kransje klimt. Van opzij zie je de kooi meedraaien.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Fiets",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2203
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/app.js",
+      "techniek/fietstechnieklab/index.html",
+      "techniek/fietstechnieklab/schakelbeeld.js"
+    ]
+  },
+  {
     "id": "afweer-auto-immuun-kanker",
     "publicatiedatum": null,
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
