@@ -32,11 +32,22 @@ export const PROCESSEN=Object.freeze([
  {id:'sneeuwval',naam:'Sneeuwval',groep:'sneeuw',pad:'M 950 310 L 970 550'},
  {id:'smelt',naam:'Smeltwater',groep:'sneeuw',pad:'M 1000 650 Q 1050 710 1200 740'}
 ]);
-// Griekenland: de helling ligt rechts en de zee links. Water volgt de getekende beek en het grondwater naar zee.
-export const EIGEN_ROUTES=Object.freeze({griekenland:{
- waterverdamping:'M 380 640 Q 310 510 350 375',
- afstroming:'M 936 480 Q 925 575 862 650 T 735 785 L 640 800',
- grondwaterstroming:'M 850 875 L 370 875'}});
+// Elke pijl begint en eindigt bij het juiste deel van het getekende landschap (beeldvlak 1600 × 900).
+export const EIGEN_ROUTES=Object.freeze({
+ // Rivier van links naar rechts, bos eromheen; water uit het bos loopt naar de rivier.
+ amazone:{waterverdamping:'M 560 600 Q 500 490 530 390',bodemverdamping:'M 1460 825 Q 1510 690 1460 560',transpiratie:'M 760 720 Q 690 580 730 440',condensatie:'M 690 340 Q 760 230 870 225',regen:'M 230 290 L 250 500',infiltratie:'M 1080 800 L 1080 872',afstroming:'M 250 770 Q 330 710 370 635',grondwaterstroming:'M 480 880 L 850 880'},
+ // Het droge rivierdal (wadi) loopt van het plateau naar voren; alleen daar groeien struiken en stroomt water na een bui.
+ sahara:{waterverdamping:'M 470 660 Q 400 530 430 400',bodemverdamping:'M 1250 720 Q 1300 590 1250 460',transpiratie:'M 690 720 Q 760 580 720 440',condensatie:'M 860 330 Q 940 220 1050 270',regen:'M 200 250 L 220 480',infiltratie:'M 1080 805 L 1080 875',afstroming:'M 462 520 Q 480 570 465 620 T 520 725 L 660 795',grondwaterstroming:'M 300 880 L 700 880'},
+ // De helling ligt rechts en de zee links. Water volgt de getekende beek en het grondwater naar zee.
+ griekenland:{waterverdamping:'M 380 640 Q 310 510 350 375',transpiratie:'M 1180 710 Q 1120 560 1160 400',condensatie:'M 470 330 Q 560 210 690 260',regen:'M 780 280 L 795 500',afstroming:'M 936 480 Q 925 575 862 650 T 735 785 L 640 800',grondwaterstroming:'M 850 875 L 370 875'},
+ // Meren tussen naaldbos: verdamping boven het meer, transpiratie boven het bos.
+ canada:{waterverdamping:'M 1130 590 Q 1060 450 1100 320',bodemverdamping:'M 1490 820 Q 1540 690 1500 560',transpiratie:'M 890 680 Q 830 530 870 400',condensatie:'M 580 350 Q 640 250 740 250',regen:'M 280 270 L 295 480',infiltratie:'M 1080 790 L 1080 868',afstroming:'M 180 700 Q 280 700 400 735',grondwaterstroming:'M 480 880 L 850 880',sneeuwval:'M 1370 260 L 1385 480',smelt:'M 1420 660 Q 1320 625 1210 635'}});
+// Kleur per soort stroom; het nummer en de naam staan in de legenda, dus kleur is nooit de enige aanwijzing.
+export const SOORTEN=Object.freeze({damp:{naam:'waterdamp in de lucht',kleur:'#6a3d9a'},neerslag:{naam:'neerslag',kleur:'#165e8c'},stroming:{naam:'water over de grond',kleur:'#0b6b5d'},bodem:{naam:'water in de bodem',kleur:'#8a3b12'}});
+const SOORT={waterverdamping:'damp',bodemverdamping:'damp',transpiratie:'damp',condensatie:'damp',regen:'neerslag',sneeuwval:'neerslag',afstroming:'stroming',smelt:'stroming',infiltratie:'bodem',grondwaterstroming:'bodem'};
+export const soortVan=id=>SOORT[id];
+/** Dikte van de pijl: loopt op met de hoeveelheid water op die dag, met een grens. */
+export const pijlDikte=mm=>Math.round((5+Math.min(12,2.6*Math.sqrt(Math.max(0,mm))))*10)/10;
 export const procesPad=(id,p)=>EIGEN_ROUTES[id]?.[p.id]??p.pad;
 const getal=v=>Math.round(v).toLocaleString('nl-NL');
 const waardeTekst=v=>v.toLocaleString('nl-NL',{maximumFractionDigits:1});
@@ -71,6 +82,7 @@ const REGIO_UITLEG=Object.freeze({amazone:'In deze natte proef gaat veel regen d
 export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=>{},kiesVergelijking=()=>{},leesVergelijking=()=>({actief:true,toestand:{}})){
  const s=herstelOnderzoek(id,bewaard),$=q=>host.querySelector(q),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.setAttribute('viewBox','0 0 1600 900');overlay.classList.add('water-overlay');overlay.setAttribute('role','img');overlay.setAttribute('aria-label','Schematische procespijlen bij de berekende dag. Richting en plaats zijn getekend; geen stroomsnelheid.');scenevak.append(overlay);
+ const legenda=document.createElement('div');legenda.className='water-legenda';scenevak.after(legenda);const smal=matchMedia('(max-width: 600px)');
  host.innerHTML=`<h3>Onderzoek de waterbalans · proef</h3>
  <p>Voorspel eerst wat verandert. Vergelijk steeds dezelfde <strong>30 dagen</strong> met één aangepaste variabele. De getallen zijn berekend met een <strong>vereenvoudigd onderwijsmodel</strong>; geen metingen of weersvoorspelling. Het landschap blijft een getekend decor; de zichtbare bomen veranderen niet mee.</p><p class="atlas-tip">Dit zijn gekozen natte, droge, warme of koude perioden, geen gemiddelde maand op de kaartlocatie. Ook het beginwater is gekozen. Wisselen van seizoen start een nieuwe beginsituatie.</p>
  ${Object.keys(WATERPROFIELEN[id].seizoenen).length>1?`<label>Seizoensvoorbeeld <select id="water-seizoen">${Object.entries(WATERPROFIELEN[id].seizoenen).map(([k,p])=>`<option value="${k}">${p.naam}</option>`).join('')}</select></label>`:''}
@@ -115,11 +127,15 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
   $('#water-dag').value=s.dag;$('#water-daguit').textContent=s.dag;
   $('#water-pauze').setAttribute('aria-pressed',s.pauze?'true':'false');$('#water-pauze').textContent=s.pauze?'Hervatten':'Pauzeren';
   $('#water-beweging').textContent=`Pijlen bij dag ${s.dag}: berekende processen staan alleen aan bij een waterstroom. Condensatie blijft schematisch; wolken zijn geen berekende regenbron.${reduced.matches?' Minder beweging: pijlen staan stil.':''}`;
-  // Een unieke marker voorkomt conflicten met kaart-/landschaps-SVG's.
-  overlay.innerHTML=`<defs><marker id="water-pijlpunt" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#165e8c"/></marker></defs>${PROCESSEN.map(p=>{
-   const actief=p.schematisch?d.flux.neerslag>0:(d.flux[p.id]||0)>1e-9,zichtbaar=actief&&s.lagen[p.groep]&&s.processen[p.id];
-   return `<path data-waterpijl="${p.id}" d="${procesPad(id,p)}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':(d.flux[p.id]<1?'minder dan 1':getal(d.flux[p.id]))+' mm op deze dag, afgerond (berekend onderwijsmodel)'}</title></path>`;
+  // Een unieke marker per soort voorkomt conflicten met kaart-/landschaps-SVG's.
+  const zien=PROCESSEN.map((p,i)=>{const mm=d.flux[p.id]||0,actief=p.schematisch?d.flux.neerslag>0:mm>1e-9;return {...p,nr:i+1,mm,aan:actief&&s.lagen[p.groep]&&s.processen[p.id]};});
+  const straal=smal.matches?50:24,hoeveel=p=>p.schematisch?'schematisch':`${p.mm<1?'minder dan 1':getal(p.mm)} mm`;
+  overlay.innerHTML=`<defs>${Object.entries(SOORTEN).map(([k,v])=>`<marker id="water-pijlpunt-${k}" markerUnits="userSpaceOnUse" markerWidth="46" markerHeight="46" refX="14" refY="22" orient="auto"><path d="M2 3 L40 22 L2 41 Z" fill="${v.kleur}" stroke="#fff" stroke-width="3"/></marker>`).join('')}</defs>${zien.map(p=>{
+   const soort=soortVan(p.id),kleur=SOORTEN[soort].kleur,pad=procesPad(id,p),dik=p.schematisch?6:pijlDikte(p.mm),[x,y0]=pad.match(/-?[\d.]+/g).map(Number),y=Math.min(y0,896-straal),v=p.aan?'visible':'hidden';
+   return `<path d="${pad}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="${dik+6}" visibility="${v}"/><path data-waterpijl="${p.id}" d="${pad}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt-${soort})" visibility="${v}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':hoeveel(p)+' op deze dag, afgerond (berekend onderwijsmodel)'}</title></path><g visibility="${v}"><circle cx="${x}" cy="${y}" r="${straal}" fill="${kleur}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+straal*.42}" text-anchor="middle" font-size="${straal*1.2}" font-weight="700" fill="#fff">${p.nr}</text></g>`;
   }).join('')}`;
+  const rij=zien.filter(p=>p.aan);
+  legenda.innerHTML=rij.length?`<p><strong>Pijlen op dag ${s.dag}</strong> · hoe dikker de pijl, hoe meer water</p><ul>${rij.map(p=>`<li><span class="water-nr" style="background:${SOORTEN[soortVan(p.id)].kleur}">${p.nr}</span><span>${p.naam}: ${hoeveel(p)}</span></li>`).join('')}</ul><p class="water-soorten">${Object.entries(SOORTEN).filter(([k])=>rij.some(p=>soortVan(p.id)===k)).map(([,v])=>`<span><i style="background:${v.kleur}"></i>${v.naam}</span>`).join('')}</p>`:`<p><strong>Pijlen op dag ${s.dag}</strong> · er stroomt nu geen water in dit model.</p>`;
   overlay.classList.toggle('water-pauze',s.pauze||reduced.matches);
   const modelKey=JSON.stringify([s.seizoen,s.variabele,s.waarde]);
   if(modelKey!==laatsteModelKey){laatsteModelKey=modelKey;opdrachten?.ververs();grafiek?.ververs();}
@@ -133,10 +149,10 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  $('#water-pauze').onclick=()=>{s.pauze=!s.pauze;teken();};
  for(const e of host.querySelectorAll('[data-watergroep]'))e.onchange=()=>{s.lagen[e.dataset.watergroep]=e.checked;teken();};
  for(const e of host.querySelectorAll('[data-waterproces]'))e.onchange=()=>{s.processen[e.dataset.waterproces]=e.checked;teken();};
- reduced.addEventListener('change',teken);kiesSeizoen(s.seizoen);invoer();teken();
+ reduced.addEventListener('change',teken);smal.addEventListener('change',teken);kiesSeizoen(s.seizoen);invoer();teken();
  if(['canada','groenland'].includes(id))koppelSeizoensproef($('#water-seizoensproef'),id,s.dooidag,dag=>{s.dooidag=dag;bewaar();});
  grafiek=koppelGrafiek($('#water-grafiek'),()=>{const r=berekenOnderzoek(id,s);return [r.standaard,r.gewijzigd];},undefined,s.grafiek,keuze=>{s.grafiek=keuze;bewaar();});
  for(const [selector,key] of [['#water-eigenvraag','onderzoeksvraag'],['#water-vrijeconclusie','vrijeConclusie']]){const veld=$(selector);veld.value=s[key];veld.oninput=()=>{s[key]=veld.value;bewaar();};}
  opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:(variabele,seizoen,vergelijk)=>{if(seizoen){s.seizoen=seizoen;kiesSeizoen(seizoen);}s.variabele=variabele;s.waarde=standaardWaarde(id,s.seizoen,variabele);invoer();teken();if(vergelijk)kiesVergelijking(vergelijk);$('#water-schuif').focus();},reken:v=>{const r=berekenOnderzoek(id,{...s,seizoen:v.seizoen||s.seizoen,variabele:v.variabele,waarde:v.waarde});if(!v.vergelijk)return r;const ref=leesVergelijking(v.vergelijk),rr=berekenOnderzoek(v.vergelijk,ref.toestand);return {referentieGeldig:ref.actief&&JSON.stringify(rr.gewijzigd.begin)===JSON.stringify(rr.standaard.begin)&&JSON.stringify(rr.gewijzigd.dagen[0].parameters)===JSON.stringify(rr.standaard.dagen[0].parameters),standaard:rr.gewijzigd,gewijzigd:r.gewijzigd};},bewaar:o=>{s.opdrachten=o;bewaar();}});
- return ()=>{reduced.removeEventListener('change',teken);overlay.remove();};
+ return ()=>{reduced.removeEventListener('change',teken);overlay.remove();legenda.remove();smal.removeEventListener('change',teken);};
 }
