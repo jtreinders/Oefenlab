@@ -322,7 +322,7 @@ export function bochten(points) {
   return uit;
 }
 /** Tekensnelheid in beeldpunten per seconde: groter bij meer water, een steilere helling en een smalle bedding. */
-export const stroomsnelheid = (r, input) => Math.min(190, Math.max(9, 34 * (input.debiet / r.width) ** .4 * (r.slope / .0018) ** .3));
+export const stroomsnelheid = (r, input) => Math.min(190, Math.max(9, 34 * (input.debiet / r.width) ** .4 * (r.slope * input.helling / 100 / .0018) ** .3));
 function stroming(ctx, points, breedte, snel, zand, time) {
   const K = kromming(vloei(points));
   for (const baan of [-1, 0, 1]) {
