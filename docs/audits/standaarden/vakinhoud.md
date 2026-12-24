@@ -17,6 +17,9 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. Geldt voor de labs zelf.
 | V9 | ★ Niveau en leerdoelen passen bij het examenprogramma. | B |
 | V10 | Vaktermen worden bij eerste gebruik uitgelegd. De taal is B1. | B |
 | V11 | ★ De opgaven variëren genoeg. | C |
+| V12 | ★ De hulp achter *Ik snap het nog niet* en *Leg me meer uit* (LABSTIJL.md §7a) klopt vakinhoudelijk en spreekt de gewone uitleg niet tegen. | A |
+| V13 | ★ Die hulp verklapt geen antwoord van een oefen- of toetsvraag. | A |
+| V14 | ★ *Ik snap het nog niet* legt dezelfde stof echt anders uit. *Leg me meer uit* is echte verdieping. Een stap zonder knop heeft een vastgelegde reden. | B |
 
 Spellen, hulpmiddelen en Proefjes: alleen V1 tot en met V5 en V10, voor zover ze van toepassing zijn. De Speelhal niet.
 

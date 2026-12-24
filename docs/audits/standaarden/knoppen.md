@@ -19,6 +19,7 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. Geldt voor alles wat je 
 | K11 | ★ Een knop die werk of voortgang wist, vraagt eerst om bevestiging in de pagina zelf. Dat geldt voor een hele ronde of alle voortgang, niet voor *Opnieuw* bij één vraag. | B |
 | K12 | Schuiven en keuzelijsten veranderen het beeld en de getallen meteen, ook in de uiterste standen. | B |
 | K13 | Knopteksten volgen LABSTIJL.md §9. *Controleer* staat voorop en is gevuld. | C |
+| K14 | ★ De hulpknoppen bij een uitlegstap (LABSTIJL.md §7a) staan onder de stap, zijn standaard dicht en gaan nooit vanzelf open. Er staat geen knop zonder inhoud. | B |
 
 **Speelhal:** alleen K1 tot en met K5 en K9.
 

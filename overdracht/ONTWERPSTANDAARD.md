@@ -49,6 +49,10 @@ De labdemo is alleen demonstratiemateriaal. De groene opdrachtachtergrond (`.con
 - **Behoud de labs zoveel mogelijk intact.** Corrigeer bij afwijkende volgorde bij voorkeur de zichtbare knoppen en hun koppelingen, niet de onderliggende simulaties, oefenlogica of inhoud. Behoud invoer, voortgang en bestaande functionaliteit.
 - Beoordeel startwerkvorm, navigatie, leerhulpkoppeling en regressierisico per lab. Deze afspraak is **geen** toestemming voor een automatische sitebrede codewijziging; de bestaande scope-, test- en goedkeuringsregels blijven gelden.
 
+## Hulp bij de uitleg (besluit JT, 24 december 2026)
+
+In *Uitleg* kiest de leerling zelf hoeveel hulp hij wil. Onder een stap staan *Ik snap het nog niet* (dezelfde stof anders uitgelegd) en, waar er echte verdieping is, *Leg me meer uit*. De hulp is vooraf geschreven, vrijwillig en standaard dicht. De uitwerking staat in `LABSTIJL.md` §7a.
+
 ## Uitzonderingen en uitvoering
 
 Straling en Reflections mogen niet worden aangepast. Stoffenlab, Formulelab en Reactielab blijven referentieapplicaties: geen wijziging zonder afzonderlijke toestemming. Toetslab-afbeeldingen houden lage prioriteit.

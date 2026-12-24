@@ -165,6 +165,10 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - **Besluit van JT (28-10-2026) voor alle labs:**
   actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
   extra uitleg achter ?-knopjes en een ingeklapt blok *Voor de docent*. Bestaande labs zet je om als je er toch aan werkt.
+- **Hulpknoppen in Uitleg (besluit JT 24-12-2026):** elk lab met leerstof krijgt onder de uitlegstappen *Ik snap het nog niet*
+  (dezelfde stof anders uitgelegd) en, waar er echte verdieping is, *Leg me meer uit*. Vrijwillig, standaard dicht, nooit vanzelf open,
+  zonder antwoorden te verklappen. Zie `LABSTIJL.md` §7a, `site/gedeeld/uitleghulp.js` en `bronnen/uitleghulp/README.md`.
+  De uitrol en de volgorde staan in het uitrolissue (#2274). Spellen doen niet mee.
 - Gebruik de variabelen en klassen uit `oefenlab.css` (`--ol-ink`, `--ol-soft`, `--ol-bg`, `--ol-line`, `--ol-good`, `--ol-bad`,
   `--ol-hint`, `--vak`, `--vak-soft`, `.ol-wrap`, `.ol-card`, enzovoort). Overschrijf ze niet.
 - Vakkleuren: wiskunde `#1d4fd8`, natuurkunde `#c2410c`, scheikunde `#6d28d9`, biologie `#15803d`,

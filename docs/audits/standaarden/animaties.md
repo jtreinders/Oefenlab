@@ -21,6 +21,8 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. De [simulatiestandaard](
 
 ## Wat hoort erbij?
 
+- **Ook de animaties in de hulp bij een uitlegstap** (LABSTIJL.md §7a). Ze starten pas als de leerling de hulp opent, spelen één keer en hebben *Pauzeren* en *Opnieuw*.
+
 - **Alle regels:** natuurkunde, scheikunde, biologie, techniek, hoger onderwijs en natuurlijke processen bij aardrijkskunde.
 - **Wiskunde en Rekenen:** alleen S1, S3, S4, S7, S10 en S11.
 - **Niet:** de Speelhal. Straling alleen bekijken, zie de [werkwijze](../README.md#3-zo-gaat-een-audit).
