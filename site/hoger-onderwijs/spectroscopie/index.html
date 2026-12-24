@@ -29,6 +29,7 @@
 .naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .prompt .spec{margin-top:10px;background:#fff;border-radius:10px}
 /* LABSTIJL §2: op de telefoon blijft het beeld klein bovenin staan */
+.btn[data-band]{text-align:left}.btn[data-band][aria-pressed=true]{background:var(--vak-soft);border-color:var(--vak)}
 @media (max-width:880px){
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:190px;min-height:0}
@@ -141,7 +142,7 @@ class Beeld{
   bal(g,kleur,r,p,atoom){
     const m=new THREE.Mesh(this.bol,this.mat(kleur));m.scale.setScalar(r);m.position.set(...p);
     const o=new THREE.Mesh(this.bol,this.rand);o.scale.setScalar(r+.04);o.position.set(...p);
-    if(atoom!==undefined){m.userData.atoom=atoom;this.klikbaar.push(m);}
+    if(atoom!==undefined){m.userData.atoom=atoom;this.klikbaar.push(m);(this.bollen||={})[atoom]=[o,m];}
     g.add(o,m);return m;
   }
   staaf(g,a,b,dikte=.11,kleur='#e9e3d3'){
@@ -149,7 +150,7 @@ class Beeld{
     const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
     const m=new THREE.Mesh(this.cil,this.mat(kleur));m.scale.set(dikte,l,dikte);m.position.copy(mid);m.quaternion.copy(q);
     const o=new THREE.Mesh(this.cil,this.rand);o.scale.set(dikte+.045,l,dikte+.045);o.position.copy(mid);o.quaternion.copy(q);
-    g.add(o,m);
+    g.add(o,m);return [o,m];
   }
   tekstTex(tekst,{fg='#1d211c',bg=null,rand='#1d211c'}={}){
     const k=[tekst,fg,bg].join('|');if(this.tex[k])return this.tex[k];
@@ -169,6 +170,9 @@ class Beeld{
     this.tween={van,naar:{p:pos,u:op,t:doel},t0:performance.now(),duur:700};
   }
   stap(t){
+    if(this.trillers?.length&&!STIL&&!this.pauze)for(const T of this.trillers){const d=T.uitslag*Math.sin(t*.011),nu=T.basis.clone().addScaledVector(T.richting,d);
+      for(const x of this.bollen[T.atoom])x.position.copy(nu);const L=this.volg.find(q=>q.i===T.atoom);if(L)L.basis.copy(nu);
+      for(const s of T.staven){s.x.position.copy(s.mid).addScaledVector(T.richting,d/2);s.x.scale.y=s.l+d;}}
     if(this.keuzeRing)this.keuzeRing.lookAt(this.cam.position);
     for(const L of this.volg||[]){const cl=L.s.parent.worldToLocal(this.cam.position.clone());L.s.position.copy(L.basis).add(cl.sub(L.basis).normalize().multiplyScalar(L.r*1.02));}
     if(!this.tween)return;const w=this.tween;let f=Math.min(1,(t-w.t0)/w.duur);f=f<.5?2*f*f:1-((-2*f+2)**2)/2;
@@ -185,21 +189,25 @@ class Beeld{
 
 /* ---------- molecuul tekenen in 3D ---------- */
 // kleur: map atoomindex → kleur; letter: map atoomindex → letter
-Beeld.prototype.toonM=function(m,{kleur={},letter={},sym=true}={}){
-  this.root.clear();this.klikbaar=[];this.volg=[];const g=new THREE.Group();
+Beeld.prototype.toonM=function(m,{kleur={},letter={},sym=true,tril=[]}={}){
+  this.root.clear();this.klikbaar=[];this.volg=[];this.bollen={};this.trillers=[];const g=new THREE.Group();
   m.atomen.forEach((a,i)=>{
     const e=a.e,r=STRAAL[e],kl=kleur[i]||KLEUR[e];
     this.bal(g,kl,r,m.pos[i],i);
     const t=e==='H'?letter[i]:(sym?e:null);
-    if(t){const s=this.label(g,t,m.pos[i],r*1.2,{fg:e==='H'?'#fff':DONKER.has(e)?'#fff':'#1d211c'});this.volg.push({s,basis:new THREE.Vector3(...m.pos[i]),r});}
+    if(t){const s=this.label(g,t,m.pos[i],r*1.2,{fg:e==='H'?'#fff':DONKER.has(e)?'#fff':'#1d211c'});this.volg.push({s,basis:new THREE.Vector3(...m.pos[i]),r,i});}
   });
-  for(const b of m.bindingen){
-    if(b.o===1)this.staaf(g,m.pos[b.a],m.pos[b.b]);
+  for(const [bi,b] of m.bindingen.entries()){
+    const mee=tril.includes(bi),kl=mee?VAK:undefined,dik=mee?.15:.11,staven=[];
+    if(b.o===1)staven.push(this.staaf(g,m.pos[b.a],m.pos[b.b],dik,kl));
     else{const A=m.pos[b.a],B=m.pos[b.b],d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]];
       // schuif sideways voor dubbele/drievoudige binding
       let n=[d[1],-d[0],0];if(Math.hypot(...n)<1e-3)n=[0,d[2],-d[1]];const l=Math.hypot(...n);n=n.map(x=>x/l*.14);
       const off=b.o===2?[-.5,.5]:[-1,0,1];
-      for(const f of off)this.staaf(g,A.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),B.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),.07);}
+      for(const f of off)staven.push(this.staaf(g,A.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),B.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),mee?.1:.07,kl));}
+    // Het atoom met de minste buren trilt langs de binding heen en weer (uitslag vergroot). In een ring alleen kleur.
+    if(mee&&!(m.arom.has(b.a)&&m.arom.has(b.b))){const e=m.atomen[b.a].buren.length<m.atomen[b.b].buren.length?b.a:b.b,v=e===b.a?b.b:b.a;
+      this.trillers.push({atoom:e,basis:new THREE.Vector3(...m.pos[e]),richting:new THREE.Vector3(...m.pos[e]).sub(new THREE.Vector3(...m.pos[v])).normalize(),uitslag:m.atomen[e].buren.length>1?.07:.13,staven:staven.flat().map(x=>({x,mid:x.position.clone(),l:x.scale.y}))});}
   }
   this.root.add(g);
   // midden in beeld
@@ -247,11 +255,14 @@ function irSVG(banden){
 }
 
 /* ---------- toestand ---------- */
-const S={id:lees('m','ethylacetaat'),w:lees('w','nmr'),actief:null};
+const S={id:lees('m','ethylacetaat'),w:lees('w','nmr'),actief:null,band:null};
 if(!K.MOLECULEN.some(d=>d.id===S.id))S.id='ethylacetaat';
 function signalen(m){return K.nmr(m).map((s,i)=>({...s,kleur:PAL[i%PAL.length],letter:LET[i]}));}
 function kleurMap(sig,actief){const kl={},lt={};sig.forEach((s,i)=>{if(actief!=null&&actief!==i)return;s.h.forEach(h=>{kl[h]=s.kleur;lt[h]=s.letter;});});return {kleur:kl,letter:lt};}
-function toonMolecuul(m,sig,actief,camera){beeld.toonM(m,sig?kleurMap(sig,actief):{});if(camera)beeld.begin(camera==='direct',[0.35,0.55,1]);}
+/** Bij IR toont het model de bindingen van één band; bij NMR de signalen. */
+const bandKeus=(m,id)=>{const b=K.ir(m);return b.find(x=>x.id===id)||K.kenmerkend(m)[0]||b[0];};
+const irTekstje=(m,b)=>`${esc(b.naam)}: de paarse binding${K.irBindingen(m,b.id).length>1?'en trillen':' trilt'} bij ${K.bandTekst(b)}. Uitslag vergroot.`;
+function toonMolecuul(m,sig,actief,camera,band){beeld.toonM(m,band?{tril:K.irBindingen(m,band.id)}:sig?kleurMap(sig,actief):{});if(camera)beeld.begin(camera==='direct',[0.35,0.55,1]);}
 
 /* ============================================================
    TABBLADEN
@@ -285,13 +296,15 @@ function renderVrij(camera){
     ${sig.map((s,i)=>`<tr data-i="${i}" tabindex="0" class="${S.actief===i?'aan':''}"><td><span class="let" style="background:${s.kleur}">${s.letter}</span></td><td>${ppm(s.lo)}–${ppm(s.hi)}</td><td>${s.n}</td><td>${esc(s.mult)}${s.benadering?' *':''}</td><td>${esc(s.gebied.naam)}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">Integratie: ${K.verhouding(sig)}${sig.some(s=>s.benadering)?' · * ongeveer: de buren zijn niet gelijkwaardig (§13.6)':''}${sig.some(s=>s.samen)?' · de aromatische H overlappen tot één multiplet':''}</p>
     ${S.actief!=null?`<div class="fb info">${uitlegSignaal(m,sig[S.actief])}</div>`:''}`
-    :`<div class="tabelvak"><table class="sig"><thead><tr><th>band</th><th>cm⁻¹</th><th>sterkte</th></tr></thead><tbody>${b.map(x=>`<tr><td>${esc(x.naam)}</td><td>${K.bandTekst(x)}</td><td>${x.sterk}${x.breed?', breed':''}</td></tr>`).join('')}</tbody></table></div>
+    :`<div class="tabelvak"><table class="sig"><thead><tr><th>band</th><th>cm⁻¹</th><th>sterkte</th></tr></thead><tbody>${b.map(x=>`<tr><td><button type="button" class="btn sec" data-band="${x.id}" aria-pressed="${bandKeus(m,S.band).id===x.id}">${esc(x.naam)}</button></td><td>${K.bandTekst(x)}</td><td>${x.sterk}${x.breed?', breed':''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Kies een band: in het model trilt dan de binding die erbij hoort. ${STIL?'Je apparaat vraagt om minder beweging; daarom staat de binding stil en is hij alleen gekleurd. ':''}Een echte binding trilt tientallen biljoenen keren per seconde.</p>
     <p class="small">Waarden uit tabel 12.1 en 19.2. Onder 1500 cm⁻¹ liggen veel banden door elkaar: dat gebied gebruik je vooral om stoffen te vergelijken.</p>`}</section>`;
-  $('#mkies').onchange=e=>{S.id=e.target.value;S.actief=null;bewaar('m',S.id);renderVrij('zacht');};
+  $('#mkies').onchange=e=>{S.id=e.target.value;S.actief=null;S.band=null;bewaar('m',S.id);renderVrij('zacht');};
   $('#left').querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.w=x.dataset.sw;bewaar('w',S.w);renderVrij();});
+  $('#left').querySelectorAll('[data-band]').forEach(x=>x.onclick=()=>{S.band=x.dataset.band;renderVrij();$(`[data-band="${S.band}"]`)?.focus({preventScroll:true});});
   $('#left').querySelectorAll('[data-i]').forEach(x=>{x.onclick=()=>kiesSignaal(S.actief===+x.dataset.i?null:+x.dataset.i);x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click();}};});
-  toonMolecuul(m,sig,S.actief,camera===true?'direct':camera==='zacht'?'zacht':null);
-  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${S.actief!=null?`Signaal ${sig[S.actief].letter}: ${sig[S.actief].n} H`:'Elke kleur en letter is één signaal.'}</div>`;
+  toonMolecuul(m,sig,S.actief,camera===true?'direct':camera==='zacht'?'zacht':null,S.w==='ir'?bandKeus(m,S.band):null);
+  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${S.w==='ir'?irTekstje(m,bandKeus(m,S.band)):S.actief!=null?`Signaal ${sig[S.actief].letter}: ${sig[S.actief].n} H`:'Elke kleur en letter is één signaal.'}</div>`;
 }
 function kiesSignaal(i){S.actief=i;renderVrij();const r=$(`tr[data-i="${i}"]`);if(r)r.focus({preventScroll:true});}
 function uitlegSignaal(m,s){
@@ -317,8 +330,8 @@ const WALK=[
 ];
 let W=0,speel=null;
 function zetStap(i,auto){if(!auto){clearTimeout(speel);speel=null;}W=i;const w=WALK[W];const m=K.molecuul(w.m),sig=signalen(m);
-  toonMolecuul(m,sig,null,'zacht');renderUitleg();
-  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">Kleur en letter: één signaal.</div>`;}
+  const band=w.w==='ir'?bandKeus(m):null;toonMolecuul(m,sig,null,'zacht',band);renderUitleg();
+  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${band?irTekstje(m,band):'Kleur en letter: één signaal.'}</div>`;}
 function renderUitleg(){
   const w=WALK[W],m=K.molecuul(w.m),sig=signalen(m);
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
