@@ -118,8 +118,9 @@ export const ekKlas = (m, b) => 0.5 * m * (b * c) ** 2;
 /** Constante kracht op een massa: snelheid na tijd t, klassiek en relativistisch (p = γmv = F·t). */
 export const vKlas = (F, m, t) => F * t / m;
 export function vRel(F, m, t) { const p = F * t; return p / Math.sqrt(m * m + (p / c) ** 2); }
-/* Muonen door de atmosfeer (getallen uit het boek: halveringstijd 2,2 μs, 0,98·c, 10 km). */
-export const MUON_T = 2.2e-6;
+/* Muonen door de atmosfeer: 0,98·c en 10 km hoogte. De gemiddelde levensduur van een muon is 2,2 μs;
+   de halveringstijd is dus 2,2 × ln 2 = 1,5 μs (besluit JT 24-12-2026, #2263). */
+export const MUON_T = 1.5e-6;
 export function muonen(h, b, { rel = true } = {}) {
   const v = b * c, t = h / v, teigen = rel ? t / gamma(b) : t;
   return { t, teigen, fractie: 0.5 ** (teigen / MUON_T), halfAfstand: v * MUON_T * (rel ? gamma(b) : 1) };
@@ -227,11 +228,11 @@ function r4Krimp() {
 }
 function r4Muon() {
   const h = 10e3, b = 0.98, kl = muonen(h, b, { rel: false }), re = muonen(h, b);
-  return { tag: 'muonen door de atmosfeer', bron: 'Naar Nova, opdracht Muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 2,2 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
+  return { tag: 'muonen door de atmosfeer', bron: 'Naar Nova, opdracht Muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 1,5 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
     steps: [
-      { t: 'num', titel: 'Afstand in één halveringstijd, zonder tijdrek', hint: 's = v·t = 0,98 × 3,00 × 10⁸ × 2,2 × 10⁻⁶', label: 's =', eenheid: 'm', ans: kl.halfAfstand, uitw: `${fmt(kl.halfAfstand, 3)} m. Zonder tijdrek komt bijna geen muon beneden: (½)^${fmt(kl.t / MUON_T, 3)} = ${pct(kl.fractie)}.` },
+      { t: 'num', titel: 'Afstand in één halveringstijd, zonder tijdrek', hint: 's = v·t = 0,98 × 3,00 × 10⁸ × 1,5 × 10⁻⁶', label: 's =', eenheid: 'm', ans: kl.halfAfstand, uitw: `${fmt(kl.halfAfstand, 3)} m. Zonder tijdrek komt bijna geen muon beneden: (½)^${fmt(kl.t / MUON_T, 3)} = ${pct(kl.fractie)}.` },
       { t: 'num', titel: 'Reistijd volgens het muon', hint: 'Volgens de aarde duurt de reis t = h/v. Voor het muon loopt de tijd γ keer zo langzaam: t<sub>muon</sub> = t/γ.', label: 't<sub>muon</sub> =', eenheid: 's', ans: re.teigen, uitw: `t = ${F_(re.t, 's')}; γ = ${fmt(gamma(b), 3)}; t<sub>muon</sub> = ${F_(re.teigen, 's')}` },
-      { t: 'num', kern: true, titel: 'Percentage dat de grond bereikt', hint: 'Aantal halveringstijden n = t<sub>muon</sub>/2,2 μs; over: (½)ⁿ × 100 %.', label: 'percentage =', eenheid: '%', ans: re.fractie * 100, tol: 0.05, diag: [[kl.fractie * 100, 'Dat is zonder tijdrek.']], uitw: `n = ${fmt(re.teigen / MUON_T, 3)}; (½)ⁿ = ${pct(re.fractie)}` }],
+      { t: 'num', kern: true, titel: 'Percentage dat de grond bereikt', hint: 'Aantal halveringstijden n = t<sub>muon</sub>/1,5 μs; over: (½)ⁿ × 100 %.', label: 'percentage =', eenheid: '%', ans: re.fractie * 100, tol: 0.05, diag: [[kl.fractie * 100, 'Dat is zonder tijdrek.']], uitw: `n = ${fmt(re.teigen / MUON_T, 3)}; (½)ⁿ = ${pct(re.fractie)}` }],
     scene: { type: 'muon', b, rel: false, stil: true }, naScene: { type: 'muon', b, rel: true }, res: pct(re.fractie) };
 }
 function r4Tompkins() {
