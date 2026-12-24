@@ -13478,14 +13478,15 @@
     "id": "spijsvertering-vertering-opname",
     "publicatiedatum": null,
     "titel": "Spijsvertering: verteren is iets anders dan opnemen",
-    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen.",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen. De enzymtabel onderscheidt maltase en peptidasen.",
     "vak": "biologie",
     "lab": "biologie/spijsvertering/spijsverteringslab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2290
+      2290,
+      2295
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -13552,6 +13553,26 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "biologie/bloedsomloop/bloedsomloop-uitleg.js"
+    ]
+  },
+  {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": null,
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-uitleg.js"
     ]
   }
 ]

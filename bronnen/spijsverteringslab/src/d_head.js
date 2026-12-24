@@ -9,7 +9,7 @@ function homeCard(){
   <p class="small">${V3on()?'Je kijkt in 3D. Sleep om het lichaam te draaien.':'Kies 3D om het lichaam van alle kanten te bekijken.'}</p>
   <ol class="trip">${ORDER.map(k=>`<li class="done"><button class="opt" data-go="${k}" style="border:0;padding:2px 4px;background:none;font-weight:700">${ORG[k].n}</button> <span class="small">· ${ORG[k].tijd}</span></li>`).join('')}</ol>
   <p class="small"><b>Hulporganen:</b> ${HELP.map(k=>`<button class="opt" data-go="${k}" style="padding:1px 6px">${ORG[k].n}</button>`).join(' ')} Hier gaat geen voedsel doorheen.</p>
-  <div class="chips"><span class="chip c-mech">mechanisch = kleiner maken</span><span class="chip c-chem">chemisch = afbreken met enzymen</span><span class="chip c-opn">opname = het bloed in</span></div>`;
+  <div class="chips"><span class="chip c-mech">mechanisch = kleiner maken</span><span class="chip c-chem">chemisch = afbreken met enzymen</span><span class="chip c-opn">opname = door de darmwand het lichaam in</span></div>`;
   info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zoomTo(b.dataset.go));
 }
 function V3on(){return !!(window.V3&&V3.on);}
