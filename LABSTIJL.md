@@ -164,6 +164,7 @@ Regels:
 | Beslisschema | `.decide` | Twee vlakken naast elkaar in metaal-blauw en niet-metaal-geel: "Metaal + niet-metaal → ionen → zout" tegenover "Alleen niet-metalen → moleculen". |
 | Tabel | `.uitleg table` | Kop in kleine hoofdletters, grijs; lijnen alleen onder de rijen. |
 | ?-knopje | `.kop` + `details.info` | **Verplicht patroon.** Rond vraagteken naast een kop; klapt een wash-vlak met extra uitleg open. Voor tekst die niet iedereen nodig heeft. Het mag nooit een antwoord verklappen. |
+| Hulpknoppen bij een uitlegstap | `.uhulp` uit `gedeeld/uitleghulp.js` | **Verplicht patroon in Uitleg** (besluit JT 24-12-2026). Twee omlijnde knoppen onder de stap: *Ik snap het nog niet* en *Leg me meer uit*. Standaard dicht. Zie §7a. |
 | Voor de docent | `details.card.docent.uitklap` | **Verplicht in elk lab.** Ingeklapt blok onderaan met modelgrenzen, bronnen en hoe het beeld telt. |
 | Onderdeel-navigatie | knoppen onder de kaart | (Stoffenlab) "← 1. Veilig werken" en "3. Dichtheid →" om door onderdelen te bladeren. |
 
@@ -214,6 +215,35 @@ Regels:
 - Daaronder naslagkaarten: stappenplan (genummerde lijst), beslisschema (`.decide`), tabellen, ionenlijst.
 - Voorbeelden in de tekst zijn klikbaar (`.see`) en tonen de stof in het beeld.
 - Stoffenlab: per onderdeel een *Samenvatting* ("alles van dit onderdeel op een rij"); foto's van echte stoffen met een eerlijk bijschrift.
+
+## 7a. Hulpknoppen bij een uitlegstap (besluit JT, 24 december 2026)
+
+Na een proef in zes labs (#2233) geldt dit voor **alle labs met leerstof**. Spellen, hulpmiddelen en de Speelhal doen niet mee.
+
+Onder de tekst van een uitlegstap staan, altijd op dezelfde plek en standaard dicht, hoogstens twee knoppen:
+
+| Knop | Wanneer | Wat erin staat |
+|---|---|---|
+| **Ik snap het nog niet** | Bij elke stap waar een leerling kan vastlopen. | Het struikelpunt benoemd, en **dezelfde stof anders uitgelegd**: kleinere denkstappen, een herkenbaar of uitgewerkt voorbeeld, een schema, een tabel of een animatie. Laat zien *waarom* het zo gaat. |
+| **Leg me meer uit** | Alleen bij echte verdieping. | Het mechanisme, een verband met andere stof, een uitzondering of een toepassing. Meer moeilijke woorden is geen verdieping. Basisstof hoort in de gewone uitleg. |
+
+**Regels**
+- De hulp is vooraf geschreven en vrijwillig. **Er klapt nooit iets vanzelf open**, ook niet na een fout, na een tijd of bij *Speel alles af*. De site doet niet alsof ze meet of een leerling het begrijpt.
+- Een stap zonder knop is goed. Geen lege knoppen, opvulteksten of standaardteksten. Leg de reden vast in het hulpbestand (`geen: '…'`).
+- **Verklap nooit het antwoord** van een oefen- of toetsvraag. Gebruik in voorbeelden eigen getallen en eigen zinnen.
+- Richtlijn: ongeveer 100 woorden per tekst, B1. Vraagt de stof om precieze vaktaal (bovenbouw vwo), gebruik die dan en leg haar uit. Vereenvoudig de inhoud niet.
+- **Beeld en animatie:** zoek bij elke hulptekst of een beeld meer helpt dan woorden. Een animatie toont het echte mechanisme, start pas als de leerling de hulp opent, speelt één keer, heeft *Pauzeren* en *Opnieuw* en staat stil bij *minder beweging* (de leerling bladert dan zelf). Ze volgt §8 en de [simulatiestandaard](docs/SIMULATIESTANDAARD.md). Hergebruik eerst het beeld en de bouwstenen van het lab zelf.
+- **Voorkennis** (*Eerst iets herhalen?*): een link naar een eerdere stap of een bestaand lab, met één zin waarom dat helpt. De leerling komt terug bij de stap waar hij was.
+- **Vervolg:** bij de laatste stap *Waar kun je hierna verder mee?* met één tot drie links naar bestaande stof die er echt op aansluit. Is er niets passends, laat het blok weg. Geen "Uitbreiding volgt" en geen oproep om te mailen; ontbrekende onderwerpen gaan naar #2265.
+- Een bestaand **?-knopje bij een uitlegstap** gaat op in deze knoppen, zonder dat er inhoud verloren gaat. Andere ?-knopjes (bij een kop, bij Vrij proberen) blijven.
+- De gewone uitleg herschrijf je niet in dezelfde wijziging. Voorstellen daarvoor gaan in een issue.
+- Geen vierde werkvorm, chatbot, quiz, invoerveld of score. *Vrij proberen*, *Oefenen*, voortgang, deeplinks en *Zo leer je dit* blijven werken zoals ze waren.
+
+**Techniek**
+- De knoppen komen uit `gedeeld/uitleghulp.js`. Bouw geen eigen versie. De uitleg staat bovenin dat bestand en in `bronnen/uitleghulp/README.md`.
+- De teksten staan **per lab**, gekoppeld aan een **vaste stap-ID** (geen volgnummer als het anders kan).
+- Zet het lab in `bronnen/uitleghulp/controle.mjs` en draai die controle: elke stap heeft hulp of een reden, elke link bestaat, elke animatie tekent.
+- Een blok *Leg uit: wat zie je in het beeld?* onder een stap is de legenda van het beeld. Noem het bij een wijziging *Wat zie je in het beeld?*, zodat het niet op *Leg me meer uit* lijkt.
 
 ## 8. Het beeld en de animaties
 
@@ -333,6 +363,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Feedback met ✓/✗/!, vet oordeel en volgende stap; knoppen ≥ 44 px; focus zichtbaar.
 - [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.
 - [ ] Extra uitleg achter ?-knopjes; ingeklapt blok *Voor de docent* onderaan.
+- [ ] Uitleg: per stap *Ik snap het nog niet* en waar het kan *Leg me meer uit* (§7a), of een vastgelegde reden waarom niet; `bronnen/uitleghulp/controle.mjs` slaagt.
 - [ ] Altijd licht, niets van buiten, `localStorage` met voorvoegsel in try/catch.
 - [ ] Bekeken op 390 en 1280 px.
 - [ ] Bij een nieuwe of gewijzigde simulatie is de [acceptatiechecklist voor simulaties](docs/SIMULATIESTANDAARD.md#10-acceptatiechecklist) afgerond.

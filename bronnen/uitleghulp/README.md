@@ -1,12 +1,12 @@
-# Uitleghulp: twee hulpknoppen onder een uitlegstap (proef)
+# Uitleghulp: twee hulpknoppen onder een uitlegstap
 
-Proef uit issue #2233, in zes labs. Onder een stap in *Uitleg* kunnen twee knoppen staan:
+Begonnen als proef in zes labs (#2233). Sinds 24-12-2026 geldt dit voor alle labs met leerstof: zie `LABSTIJL.md` §7a. Onder een stap in *Uitleg* kunnen twee knoppen staan:
 
 - **Ik snap het nog niet**: dezelfde stof anders uitgelegd (kleinere stappen, een voorbeeld, een beeld).
 - **Leg me meer uit**: echte verdieping (mechanisme, verband, uitzondering, toepassing).
 
 De hulp is vooraf geschreven en vrijwillig. Er klapt niets vanzelf open. Een stap zonder hulptekst krijgt geen knop.
-`LABSTIJL.md` en het labsjabloon zijn nog niet aangepast: dat gebeurt pas als JT de proef goedkeurt.
+Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat in het uitrolissue.
 
 | Wat | Waar |
 |---|---|
