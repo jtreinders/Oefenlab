@@ -60,7 +60,7 @@ Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (G
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
 `site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Hoort ze bij één lab, zet het bestand dan in de map van dat lab
-(voorbeeld: `site/scheikunde/evenwicht/spuit.js`). Verschillen (namen, richting) zijn een
+(voorbeeld: `site/scheikunde/evenwicht/spuit.js`, `site/biologie/zenuwstelsel/regelkring-bloeddruk.js`). Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -141,6 +141,16 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
+- *Opstaan uit bed* (Zenuwstelsel en reflexen, stap De regelkring): de regelkring van de bloeddruk met vier vakken (bloeddruk,
+  drukreceptor, hersenstam, hart en vaten) en in het midden iemand die opstaat. De bloeddruk daalt van 12,0 naar 9,0 kPa, de
+  receptor geeft minder impulsen, de hersenstam stuurt meer orthosympatische en minder parasympatische impulsen, het hart klopt
+  sneller (65 → 78 per minuut), de slagadertjes worden nauwer en de bloeddruk komt terug. De impulsen zijn bolletjes die over de
+  drie zenuwen lopen; minder impulsen per seconde geeft vanzelf meer ruimte ertussen. De code en het rekenmodel staan in
+  `site/biologie/zenuwstelsel/regelkring-bloeddruk.js`; het lab registreert de animatie met `drukkringAnimatie(naam, instelling)`.
+  De instelling `model` kan de getallen veranderen (norm, hoeveel bloed wegzakt, hartslag in rust, sterkte van het bijsturen).
+  Het model: druk = terugstroom × hartslag × weerstand; de twee zenuwen zijn een vertraging; de hersenstam stuurt bij zolang er te
+  weinig impulsen binnenkomen. Een instelling waarbij de druk doorschiet of niet terugkomt, wordt geweigerd. Het begin speelt
+  vertraagd af. De getallen zijn vastgelegd in `bronnen/tests/regelkring-bloeddruk.test.mjs`.
 
-Alle twaalf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
