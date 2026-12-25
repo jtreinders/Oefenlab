@@ -13635,5 +13635,43 @@
       "biologie/voortplanting/vp-tekeningen.js",
       "biologie/voortplanting/vp-uitleg.js"
     ]
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2298
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
+    "id": "audit-2512-remweg",
+    "publicatiedatum": null,
+    "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",
+    "omschrijving": "Bekijk het voorbeeld bij 36 km/h. Bereken 10 m reactieafstand en 10 m remweg en vergelijk met een langere reactietijd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2301
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-app.js"
+    ]
   }
 ]
