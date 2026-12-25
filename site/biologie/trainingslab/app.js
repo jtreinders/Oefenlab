@@ -110,6 +110,36 @@ const UITLEGBEELD = {
   }
 };
 
+// Eén vaste, ongescoorde vergelijking met dezelfde modelprikkel als stap 1.
+// De twee assen hebben bewust een ander bereik en tonen verschillende grootheden.
+function vergelijkHerstelGrafieken() {
+  const c = {type:'duur', load:70, spacing:4, sessions:1};
+  const data = sample(adaptation, c, 2);
+  const a = data[0][1], b = data.at(-1)[1];
+  function mini(key, label, min, max, ticks, color, betekenis) {
+    const x = t => 42 + 259 * t / 2;
+    const y = v => 99 - 82 * (v - min) / (max - min);
+    const points = data.map(([t,r]) => x(t).toFixed(2) + ',' + y(r[key]).toFixed(2)).join(' ');
+    const aflezing = fmt(a[key],1) + ' → ' + fmt(b[key],1);
+    return `<figure class="tw-asfig"><figcaption><strong>${label}</strong> · ${aflezing}</figcaption>
+      <svg viewBox="0 0 320 136" role="img" aria-label="${label}: ${aflezing}. ${betekenis}">
+       <rect width="320" height="136" rx="6" fill="#fbfdff"/>
+       <g font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#16233b">
+       ${ticks.map(v=>`<path d="M42 ${y(v)}H301" stroke="#d6e0ea" stroke-width="1"/><text x="34" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
+       <path d="M42 17V99H301" fill="none" stroke="#50647b" stroke-width="1.5"/>
+       <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+       ${[[0,a,'A'],[2,b,'B']].map(([t,r,n])=>`<circle cx="${x(t)}" cy="${y(r[key])}" r="4" fill="${color}" stroke="#fff"/><text x="${x(t)}" y="115" text-anchor="middle" font-weight="700">${n}</text>`).join('')}
+       <text x="171" y="130" text-anchor="middle">Fictieve tijd na prikkel</text></g></svg>
+      <p>${betekenis}</p></figure>`;
+  }
+  return `<section class="tw-asvergelijk" aria-label="Dezelfde herstelperiode op twee verschillende y-assen"><h3>Vergelijk dezelfde periode: A → B</h3>
+    <p>Direct na één modeltraining (A) tot later in het herstel (B). Het gaat om bedachte tijd en indexwaarden, niet om echte hersteltijd.</p>
+    <div class="tw-asrij">
+      ${mini('capacity','Prestatie-index (start = 100)',97,103,[97,99,101,103],palette[0],'Omhoog: je kunt in het model meer.')}
+      ${mini('fatigue','Vermoeidheid (punten)',0,6,[0,2,4,6],palette[1],'Omlaag: de vermoeidheid in het model neemt af.')}
+    </div></section>`;
+}
+
 /* ---------- navigatie ---------- */
 
 const OUDE_STAP = {adaptatie:0, belasting:1, energiesystemen:2, interval:3, hartslag:5};
@@ -383,6 +413,7 @@ function renderUitleg(focus) {
       ${reduce.matches ? '' : `<button type="button" class="btn sec" id="alle-stappen">${staat.auto ? 'Pauzeren' : '▶ Speel alles af'}</button>`}
     </div></section>`;
   UITLEGBEELD[stap.beeld]();
+  if (stap.beeld === 'herstel') tekenvlak.insertAdjacentHTML('beforeend', vergelijkHerstelGrafieken());
   grafiekvlak.hidden = true; tekenvlak.hidden = false; bijschrift.hidden = false;
   bijschrift.textContent = stap.bijschrift;
   const naar = (n, doel) => { stopAuto(); staat.stap = Math.max(0, Math.min(UITLEG.length - 1, n)); zetHash(); renderUitleg(doel); };

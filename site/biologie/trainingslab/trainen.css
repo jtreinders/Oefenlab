@@ -23,6 +23,13 @@
 .tw-goed .tw-sym{color:var(--good)}.tw-let-op .tw-sym{color:var(--ol-hint)}.tw-fout .tw-sym{color:var(--bad)}
 /* weekbeeld */
 #tekenvlak{padding:12px;display:grid;gap:12px}
+.tw-asvergelijk{border-top:1px solid var(--line);padding:10px 0;min-width:0}
+.tw-asvergelijk h3,.tw-asvergelijk p{margin:0 0 8px}
+.tw-asrij{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.tw-asfig{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:4px}
+.tw-asfig svg{display:block;width:100%;height:auto}
+.tw-asfig p{margin:0;font-size:.95rem}
+
 .tw-figuur{margin:0;display:grid;gap:6px}
 .tw-titel{font-weight:700;margin:0}
 .tw-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end}
