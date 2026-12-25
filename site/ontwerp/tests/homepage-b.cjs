@@ -589,7 +589,10 @@ function contrast(foreground, background) {
       const response=await sub.request.get(source);await route.fulfill({response});
     });
     await sub.goto(base+'/submap/index.html#vak-rekenen');
-    const links=await sub.locator('.app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const links=await sub.locator('.topic-list .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const featured=await sub.locator('.vak-uitgelicht .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.equal(featured.length, 3);
+    assert.ok(featured.every(href => links.includes(href)));
     assert.deepEqual(links.sort(),catalog.filter(x=>x.vak==='rekenen').map(x=>base+'/submap/'+x.bestand).sort());
     // Rekenen heeft nu veel kaarten; laat nog lopende plaatjesverzoeken netjes los vóór het sluiten.
     await sub.unrouteAll({behavior:'ignoreErrors'});
