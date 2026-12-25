@@ -42,7 +42,7 @@ function contrast(foreground, background) {
   page.on('pageerror', e => report.errors.push(e.message));
   page.on('request', r => { if (!r.url().startsWith(base + '/') && !/^(data:|blob:|about:)/.test(r.url())) report.externalRequests.push(r.url()); });
   page.on('response', r => { if (r.status() >= 400) report.failedResponses.push({ url: r.url(), status: r.status() }); });
-  const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
+  const titles = () => page.locator('#results .app-link:not(.vak-uitgelicht .app-link), #results .tile > strong').allTextContents();
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(opHome(expected))); }
   // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
@@ -120,6 +120,40 @@ function contrast(foreground, background) {
     const options = await page.locator('#subject option').evaluateAll(items => items.map(item => item.value).filter(value => value !== 'all'));
     assert.deepEqual(options.sort(), [...new Set(catalog.map(subjectOf))].sort());
     await reset();
+  });
+  if (finalHome) await test('Uitgelicht per groot vak, zonder dubbele zoekresultaten', async () => {
+    const featured = page.locator('.vak-uitgelicht');
+    const links = featured.locator('.app-link');
+    await page.goto(url + '#vak-scheikunde');
+    await links.first().waitFor();
+    assert.deepEqual(await links.allTextContents(), ['Reactievergelijkingen', 'Titreren', 'Buffers']);
+    for (const id of ['wiskunde', 'rekenen', 'natuurkunde', 'scheikunde', 'biologie', 'aardrijkskunde', 'techniek', 'nederlands']) {
+      await page.goto(url + '#vak-' + id);
+      await page.locator('#result-vak-' + id).waitFor();
+      const urls = await links.evaluateAll(items => items.map(item => item.href));
+      assert.equal(new Set(urls).size, 3, id);
+      assert.equal(await featured.locator('.kwaliteitslabel-ontwikkeling').count(), 0, id);
+      const regular = await page.locator('.topic-list .app-link').evaluateAll(items => items.map(item => item.href));
+      assert.ok(urls.every(href => regular.includes(href)), id);
+    }
+    await page.goto(url + '#vak-geschiedenis');
+    await page.locator('#result-vak-geschiedenis').waitFor();
+    assert.equal(await featured.count(), 0);
+    await page.goto(url + '#vak-scheikunde');
+    await page.locator('#q').fill('Reactievergelijkingen');
+    assert.equal(await featured.count(), 0);
+    assert.equal((await titles()).filter(title => title === 'Reactievergelijkingen').length, 1);
+    await page.locator('#q').clear();
+    await links.first().waitFor();
+    await openFilters();
+    for (const [id, value] of [['level', 'vwo'], ['bouw', 'bovenbouw'], ['kind', 'Lab']]) {
+      await selectFilter(id, value);
+      assert.equal(await featured.count(), 0, id);
+      await selectFilter(id, 'all');
+      await links.first().waitFor();
+    }
+    await page.goto(allUrl);
+    assert.equal(await featured.count(), 0);
   });
   await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {
     await reset();
@@ -555,7 +589,10 @@ function contrast(foreground, background) {
       const response=await sub.request.get(source);await route.fulfill({response});
     });
     await sub.goto(base+'/submap/index.html#vak-rekenen');
-    const links=await sub.locator('.app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const links=await sub.locator('.topic-list .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const featured=await sub.locator('.vak-uitgelicht .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.equal(featured.length, 3);
+    assert.ok(featured.every(href => links.includes(href)));
     assert.deepEqual(links.sort(),catalog.filter(x=>x.vak==='rekenen').map(x=>base+'/submap/'+x.bestand).sort());
     // Rekenen heeft nu veel kaarten; laat nog lopende plaatjesverzoeken netjes los vóór het sluiten.
     await sub.unrouteAll({behavior:'ignoreErrors'});
