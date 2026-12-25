@@ -94,6 +94,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   De code en het rekenmodel staan in `site/biologie/manchetdruk.js`; een lab registreert de animatie met
   `manchetAnimatie(naam, instelling)`. De instelling kan de getallen van het model veranderen (sterkte van de hartslag, begin- en
   einddruk van de manchet, aantal slagen). De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/manchetdruk.test.mjs`.
+- *Drie cirkels* (Platentektoniek en aardbevingen, stap Gebruik het tijdsverschil, onder *Leg me meer uit*): een kaart met drie
+  meetstations. Rond elk station groeit een cirkel tot de afstand die bij zijn tijdsverschil tussen P- en S-golf hoort
+  (7,5 s → 63 km, 12,5 s → 105 km, 17,5 s → 147 km). Twee cirkels laten twee plekken over, de derde wijst er één aan. De code en
+  het rekenmodel staan in `site/aardrijkskunde/platentektonieklab/driecirkels.js`; het lab registreert de animatie met
+  `cirkelAnimatie(naam, instelling)`. De instelling `model` bevat de plek van de bron, de plekken van de stations en de breedte
+  van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
+  het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
+  De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
 - *Meer oppervlak* (Vertering, opname en lever, stap Meer oppervlak): een blokje dat in elke richting doormidden wordt gesneden,
   eerst tot 8 en dan tot 64 blokjes. Een teller toont het totale oppervlak; de buitenkant die er al was is geel, de nieuwe
   snijvlakken zijn roze (de kleuren van het vet en van lipase in het lab). Staafjes laten na elke ronde zien hoeveel er van elk is.
@@ -101,5 +109,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
   De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
 
-Alle negen spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle tien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
