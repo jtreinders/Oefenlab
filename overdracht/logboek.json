@@ -13270,7 +13270,7 @@
   },
   {
     "id": "relativiteit-muon-halveringstijd",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Relativiteit: halveringstijd van het muon verbeterd",
     "omschrijving": "Bij de muonen rekent het lab nu met een halveringstijd van 1,5 microseconde. Eerder stond daar de gemiddelde levensduur van 2,2 microseconde. De uitkomst van de opgave verandert daardoor.",
     "vak": "natuurkunde",
@@ -13281,12 +13281,9 @@
     "prs": [
       2281
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/relativiteit/model.js",
-      "natuurkunde/relativiteit/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 825bbb7d104888651100b201145c1c7d28839dcd, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "basketbal-loopregel",
@@ -13553,6 +13550,109 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "biologie/bloedsomloop/bloedsomloop-uitleg.js"
+    ]
+  },
+  {
+    "id": "getallen-nakijken-afronden",
+    "publicatiedatum": null,
+    "titel": "Goed afgerond telt nu goed",
+    "omschrijving": "In 22 labs van natuurkunde en scheikunde telt een goed afgerond antwoord nu goed, bijvoorbeeld 12 bij 11,58. Een punt lees je als een komma: 0.075 is 0,075. Een eenheid achter het getal mag.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Getallen nakijken in 22 labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2297
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/nakijken.js",
+      "natuurkunde/warmtelab/kern.js",
+      "natuurkunde/rekenen-met-formules/kern.js",
+      "scheikunde/evenwicht/model.js"
+    ]
+  },
+  {
+    "id": "atoombeeld-schillen-binas",
+    "publicatiedatum": null,
+    "titel": "Atoombeeld: schillen zoals in Binas",
+    "omschrijving": "Het draaiende atoom laat de elektronen nu per schil zien zoals in Binas. IJzer heeft 2, 8, 14 en 2 elektronen. Dit geldt in zes labs, waaronder Periodiek systeem en Radioactief verval.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Atoombeeld in zes labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2299
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/kernbeeld.js",
+      "scheikunde/periodiek-systeem/inhoud.js"
+    ]
+  },
+  {
+    "id": "binas-7e-waarden-scheikunde",
+    "publicatiedatum": null,
+    "titel": "Getallen gelijk aan Binas",
+    "omschrijving": "Zuurconstanten, elektronegativiteiten en vormingswarmten zijn gelijk gemaakt aan Binas havo/vwo (7e editie). Een S–H-binding telt nu als polair.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zuren en basen, Bindingen en roosters, Energie bij reacties",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2300
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zuren-basen/vwo-model.js",
+      "scheikunde/bindingen/model.js",
+      "scheikunde/energie/model.js",
+      "scheikunde/periodiek-systeem/inhoud.js"
+    ]
+  },
+  {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": null,
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-uitleg.js"
+    ]
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2298
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
     ]
   }
 ]

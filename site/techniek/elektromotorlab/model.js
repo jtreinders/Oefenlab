@@ -1,6 +1,6 @@
 /* Elektromotorlab — de natuurkunde en de opgaven. Geen DOM: dit bestand is ook met node te testen. */
 
-import {getalGoed} from '../../gedeeld/nakijken.js';
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 
 /* ---------- richtingen en de rechterhandregel ----------
    Assen in het beeld: x naar rechts, y omhoog, z uit het scherm (naar je toe).
@@ -159,12 +159,8 @@ export function juisteSchakeling(plaat, U) {
 }
 
 /* ---------- getallen ---------- */
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  const t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(',', '.').replace(/%$/, '');
-  if (!/^[-+]?\d*\.?\d+$/.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 export function nl(x, d = 2) { return Number(x).toFixed(d).replace('.', ','); }
 /** Klopt een antwoord? Marge 2% of de afrondingsmarge van het antwoord. */
 export function klopt(invoer, goed, rel = 0.02) {

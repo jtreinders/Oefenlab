@@ -40,5 +40,5 @@ test('halfpipe met wrijving: komt steeds minder hoog', () => {
   assert.ok(hMax < 2.4); assert.ok(M.pijpEnergie(st, p, b, E0).Q > 0);
 });
 test('getallen lezen', () => {
-  assert.equal(M.leesGetal('3,5'), 3.5); assert.equal(M.leesGetal('12.000'), 12000); assert.equal(M.leesGetal('0.125'), .125); assert.ok(Number.isNaN(M.leesGetal('3 m')));
+  assert.equal(M.leesGetal('3,5'), 3.5); assert.equal(M.leesGetal('12.000'), 12); assert.equal(M.leesGetal('12 000'), 12000); assert.equal(M.leesGetal('0.125'), .125); assert.equal(M.leesGetal('3 m'), 3); assert.ok(Number.isNaN(M.leesGetal('m')));
 });

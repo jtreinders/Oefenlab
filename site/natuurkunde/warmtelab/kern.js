@@ -2,6 +2,8 @@
 // Opwarmen (Q = m · c · ΔT), warmte uitwisselen (Q_op = Q_af), warmtetransport en isoleren,
 // smelten (havo/vwo: Q_s = r_s · m), warmtestroom (havo: P = λ · A · ΔT / d) en verbranden (havo/vwo: E_ch = r_V · V).
 // Binaswaarden zoals in Rekenen met formules. Geen DOM: getest met node (bronnen/tests/warmtelab.test.mjs).
+import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {puntAanwijzing};
 
 /* ---------- niveaus en schrijfwijze ---------- */
 export const NIVEAUS=[
@@ -41,16 +43,11 @@ export function komma(x,dec){
 }
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
-export function leesGetal(t){
-  let s=String(t).trim().replace(/\s+/g,'').replace(/−/g,'-');
-  s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(c=>({'⁻':'-','⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9})[c]).join(''));
-  s=s.replace(/(?:[x×·*])10\^?(-?\d+)/i,'e$1');
-  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
-  s=s.replace(/,/g,'.');
-  if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
-  return Number(s);
-}
-export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-9);
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+// nv = het niveau van de leerling: op het vmbo is de marge minstens 5 %. Een opzoekvraag ('Zoek … op') houdt zijn eigen marge.
+export const leesGetal=t=>leesGedeeld(t);
+export const klopt=(gegeven,goed,rel=0.02,nv)=>getalGoed({antwoord:goed,tol:rel,niveau:nv==='hv'?'havo':nv},gegeven);
+export const kloptStap=(st,gegeven,nv)=>klopt(gegeven,st.antwoord,st.rel,/^Zoek /.test(st.vraag)?undefined:nv);
 
 /* ---------- stofgegevens (zelfde waarden als Rekenen met formules) ---------- */
 // c in J/(g·K) zoals in Binas kgt; havo/vwo: × 1000 in J/(kg·K). Tabelnummers: kgt, havo/vwo.

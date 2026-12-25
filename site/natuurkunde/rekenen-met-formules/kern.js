@@ -2,6 +2,7 @@
 // Bevat: niveaus en hun Binas, grootheden, eenheden, constanten per Binas, het formuleregister,
 // de opgavengenerators (snelheid, versnelling, arbeid) en het nakijken.
 // Geen DOM: dit bestand wordt ook getest met node (bronnen/tests/rekenen-met-formules.test.mjs).
+import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 
 /* ---------- niveaus en Binas-edities ---------- */
 // Elk niveau gebruikt de Binas die bij het centrale examen hoort. Tabelnummers zijn nagekeken
@@ -364,23 +365,12 @@ export function nl(x,dec){
   const hh=h.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
   return d?`${hh},${d}`:hh;
 }
-// Leest 3,6 / 3.6 / 3 600 / 1,2e3 / 1,2·10^3 / 1,2 x 10^3 / 1,2×10³.
-export function leesGetal(t){
-  if(t==null)return NaN;
-  let s=String(t).trim().replace(/[\s  ]/g,'').replace(/−/g,'-');
-  if(!s)return NaN;
-  const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
-  s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>sup[c]);
-  const m=s.match(/^([+-]?[\d.,]+)(?:(?:[x×*·]10\^?|e|E)([+-]?\d+))?$/);
-  if(!m)return NaN;
-  let g=m[1];
-  if(g.includes(',')&&g.includes('.'))g=g.replace(/\./g,'').replace(',','.');
-  else g=g.replace(',','.');
-  if((g.match(/\./g)||[]).length>1)return NaN;
-  const v=Number(g)*(m[2]?10**Number(m[2]):1);
-  return Number.isFinite(v)?v:NaN;
-}
-export const dichtbij=(x,doel,rel=0.015)=>Number.isFinite(x)&&Math.abs(x-doel)<=Math.max(rel*Math.abs(doel),1e-9);
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js (één punt is een decimaalteken, een eenheid erachter mag).
+export const leesGetal=t=>leesGedeeld(t);
+// Voor tussenstappen en het zoeken naar een denkfout: een vaste marge, zonder afrondregel. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const dichtbij=(x,doel,rel=0.015)=>Number.isFinite(x)&&(doel===0?Math.abs(x)<=1e-9:x!==0&&Math.abs(x-doel)<=rel*Math.abs(doel));
+// Voor een uitkomst: goed afgerond (minstens twee cijfers) is ook goed; op het vmbo is de marge 5 %.
+export const uitkomstGoed=(x,doel,nv,rel=0.015)=>getalGoed({antwoord:doel,tol:rel,niveau:niveau(nv).rang<3?'vmbo':'havo'},x);
 
 /* ---------- formuleregister ---------- */
 // Per formule: grootheden, vrijgemaakte vormen per notatie (basis gebruikt × en :), oplossers,
@@ -3052,11 +3042,15 @@ export function kijkAntwoordNa(q,tekst,eenheid){
   const E=EENHEDEN[eenheid],dim=GROOTHEDEN[q.gevraagd.g].dim;
   if(!E||E.dim!==dim)return {goed:false,soort:'verkeerde-eenheid',getal:dichtbij(w,q.antwoord)};
   const si=naarSI(w,eenheid);
-  if(dichtbij(si,q.antwoordSI)){
+  // De afrondregel geldt in de eenheid die de leerling kiest: het doel wordt naar die eenheid teruggerekend.
+  // Een herkende denkfout (verkeerde g, niet omgerekend …) gaat vóór de ruimere marge: dan krijgt de leerling die aanwijzing.
+  const recht=si!==0&&Math.abs(naarSI(2*w,eenheid)-2*si)<=1e-9*Math.abs(si);
+  const fout=dichtbij(si,q.antwoordSI)?'':oorzaak(q,w,eenheid);
+  if(!fout||(recht&&(fout==='afronding'||fout==='rekenfout')&&uitkomstGoed(w,q.antwoordSI*w/si,q.nv))){
     if(!q.gevraagd.vrij&&eenheid!==q.gevraagd.e)return {goed:false,soort:'andere-eenheid'};
     return {goed:true};
   }
-  return {goed:false,soort:oorzaak(q,w,eenheid)};
+  return {goed:false,soort:fout};
 }
 // Probeert veelgemaakte fouten na te rekenen.
 export function oorzaak(q,w,eenheid){

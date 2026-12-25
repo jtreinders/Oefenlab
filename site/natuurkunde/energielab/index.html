@@ -478,13 +478,14 @@ function renderVraag(){
   if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
     const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
-    if(st.euro?K.kloptEuro(x,st.antwoord):K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    if(st.euro?K.kloptEuro(x,st.antwoord):K.kloptStap(st,x,NIV)){stapGoed();return;}
     Q.fout=true;fb.className='fb bad';
     const a=st.antwoord;
     const tip=[[1000,'Let op de eenheden: W of kW?'],[1/1000,'Let op de eenheden: W of kW?'],[3600,'Let op: uur of seconde?'],[1/3600,'Let op: uur of seconde?'],[60,'Let op: minuten of seconden?'],[1/60,'Let op: minuten of seconden?'],[3.6e6,'Let op: kWh of joule?'],[1/3.6e6,'Let op: kWh of joule?'],[100,'Let op: rendement in procenten, maal 100%.'],[0.01,'Let op: rendement in procenten.']]
       .find(([f])=>K.klopt(x,a*f,0.03));
     const omgedraaid=a&&K.klopt(x,1/a,0.03)||K.klopt(x*a,1,0.03);
-    fb.innerHTML=`<b>Niet goed.</b> ${tip?tip[1]:omgedraaid?'Heb je de breuk omgedraaid?':''} ${R.support==='none'?'':esc(st.hint)}`;
+    const punt=K.puntAanwijzing($('#in'+Q.stap).value,a);
+    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:omgedraaid?'Heb je de breuk omgedraaid?':''} ${R.support==='none'?'':esc(st.hint)}`;
   };
 }
 function stapGoed(){

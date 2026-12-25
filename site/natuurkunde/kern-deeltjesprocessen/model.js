@@ -35,28 +35,16 @@ export function coachGetal(x) {
 /** Getal zoals in Nederlandse Excel: komma als decimaalteken. */
 export const excelGetal = x => coachGetal(x).replace('.', ',');
 
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°%/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,7e-3 of 6,7·10^-3.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
@@ -102,6 +90,7 @@ export function opschonen(q) {
    NATUURKUNDE VAN KERN- EN DEELTJESPROCESSEN
    Constanten zoals in Binas (tabel 7).
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 import { NUCLIDEN } from '../../gedeeld/nucliden.js';
 export const e = 1.602176634e-19, c = 2.99792458e8, me = 9.1093837e-31, mp = 1.67262192e-27, mn = 1.67492750e-27, u = 1.66053907e-27;
 export const uMeV = 931.494, me_u = 0.000548580, mp_u = 1.007276, mn_u = 1.008665, malfa = 6.6446573e-27;
