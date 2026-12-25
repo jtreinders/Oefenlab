@@ -250,6 +250,15 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bevat de namen onder de tekeningen en `model.plekken`: de knippen, in de volgorde waarin ze vallen. Het aantal fasen volgt uit het
   aantal knippen. De tellers zijn het aantal getekende stukken; de rekenregel (`aantal`) is vastgelegd in
   `bronnen/tests/stukken-tellen.test.mjs`, ook tegen `stukkenRond` en `stukkenRecht` van het lab.
+- *De resustijdlijn* (Bloedgroepen en transplantatie, stappen Het eerste kind en Het volgende kind): één tijdlijn over twee
+  zwangerschappen. Bovenaan een balk per kind, daaronder de hoeveelheid anti-D in het bloed van de moeder en een strook met haar
+  B-cellen die op antigeen D passen. Bij de eerste geboorte komt er bloed van het kind bij de moeder; het anti-D komt pas daarna.
+  Er blijven geheugencellen over. In de tweede zwangerschap lekt er een beetje bloed: de geheugencellen delen meteen, er komt
+  vier keer zo veel anti-D en dat gaat door de placenta naar het kind. De code en het rekenmodel staan in
+  `site/biologie/bloedgroepen/resus-tijdlijn.js`; het lab registreert de animatie met `resusAnimatie(naam, instelling)`. De
+  instelling `model` kan de weken en de aantallen cellen veranderen; een instelling waarbij de zinnen niet kloppen, wordt geweigerd.
+  De volgorde en de tijden worden nergens ingevuld: ze volgen uit *na een contact delen de passende cellen zich zes keer*, en zijn
+  vastgelegd in `bronnen/tests/resus-tijdlijn.test.mjs`.
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
