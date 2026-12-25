@@ -13430,7 +13430,7 @@
   },
   {
     "id": "warmtepomp-waterpoorten-praktijkfotos",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Warmtepomp: wateraansluitingen en echte onderdelen",
     "omschrijving": "Volg de wateraanvoer en afvoer door de condensor en vergelijk de getekende doorsneden met echte onderdelen op drie foto’s.",
     "vak": "techniek",
@@ -13441,19 +13441,13 @@
     "prs": [
       2285
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html",
-      "techniek/warmtepomplab/componenten.js",
-      "techniek/warmtepomplab/beelden/expansieventiel-neurotronix.jpg",
-      "techniek/warmtepomplab/beelden/koelunit-condensor-filterdroger.jpg",
-      "techniek/warmtepomplab/beelden/verdamper-echoray.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 44156595c997fcaa8c50b1993b614e4de3f324cc, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "waterbouw-schutsluis-stroomrichting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Schutsluis: water stroomt van hoog naar laag",
     "omschrijving": "Voorspel wat er bij het vullen en legen van de kolk gebeurt. Volg de stroomrichting en zie dat bij gelijke waterstanden geen netto stroming meer is.",
     "vak": "aardrijkskunde",
@@ -13464,16 +13458,13 @@
     "prs": [
       2286
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/waterbouwlab/beeld.js",
-      "aardrijkskunde/waterbouwlab/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ffbb7cc94749d2629d1c6507c53b07dd8b7ea757, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "spijsvertering-vertering-opname",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Spijsvertering: verteren is iets anders dan opnemen",
     "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen. De enzymtabel onderscheidt maltase en peptidasen.",
     "vak": "biologie",
@@ -13485,15 +13476,13 @@
       2290,
       2295
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/spijsvertering/spijsverteringslab.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 801e8b81ffda2748665bc4d71e035679f51da1e5, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "osmose-beide-richtingen-nettostroom",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Osmose: water beweegt in beide richtingen",
     "omschrijving": "Volg de beweging van water door het kanaal en vergelijk de aparte nettostroom. Ook als de nettostroom nul is, blijven watermoleculen bewegen.",
     "vak": "biologie",
@@ -13504,17 +13493,13 @@
     "prs": [
       2291
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/osmose/beeld.js",
-      "biologie/osmose/inhoud.js",
-      "biologie/osmose/osmose.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ffbb7cc94749d2629d1c6507c53b07dd8b7ea757, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "ademhaling-druk-en-luchtstroming",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Ademhaling: drukverschil brengt lucht in beweging",
     "omschrijving": "Bekijk bij borst- en buikademhaling hoe de ruimte verandert en waardoor lucht in- of uitstroomt. Vergelijk beweging en stilstand in het klokmodel.",
     "vak": "biologie",
@@ -13525,17 +13510,13 @@
     "prs": [
       2292
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/ademhaling/ademhalingslab.html",
-      "biologie/ademhaling/ademhaling-app.js",
-      "biologie/ademhaling/ademhaling-uitleg.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 801e8b81ffda2748665bc4d71e035679f51da1e5, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bloedsomloop-richting-en-zuurstof",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Hart en bloedsomloop: volg de richting van het bloed",
     "omschrijving": "Vergelijk de longslagader en longader in hetzelfde model. De richting van de bloedstroom bepaalt de naam van het bloedvat, niet de hoeveelheid zuurstof.",
     "vak": "biologie",
@@ -13546,11 +13527,9 @@
     "prs": [
       2294
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/bloedsomloop/bloedsomloop-uitleg.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 801e8b81ffda2748665bc4d71e035679f51da1e5, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "getallen-nakijken-afronden",

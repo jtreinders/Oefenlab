@@ -1,5 +1,65 @@
 [
   {
+    "id": "bloedsomloop-richting-en-zuurstof",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hart en bloedsomloop: volg de richting van het bloed",
+    "omschrijving": "Vergelijk de longslagader en longader in hetzelfde model. De richting van de bloedstroom bepaalt de naam van het bloedvat, niet de hoeveelheid zuurstof.",
+    "onderdeel": "Hart en bloedsomloop",
+    "url": "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    "id": "ademhaling-druk-en-luchtstroming",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Ademhaling: drukverschil brengt lucht in beweging",
+    "omschrijving": "Bekijk bij borst- en buikademhaling hoe de ruimte verandert en waardoor lucht in- of uitstroomt. Vergelijk beweging en stilstand in het klokmodel.",
+    "onderdeel": "Ademhaling",
+    "url": "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
+    "id": "osmose-beide-richtingen-nettostroom",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Osmose: water beweegt in beide richtingen",
+    "omschrijving": "Volg de beweging van water door het kanaal en vergelijk de aparte nettostroom. Ook als de nettostroom nul is, blijven watermoleculen bewegen.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "spijsvertering-vertering-opname",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Spijsvertering: verteren is iets anders dan opnemen",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen. De enzymtabel onderscheidt maltase en peptidasen.",
+    "onderdeel": "Spijsvertering",
+    "url": "biologie/spijsvertering/spijsverteringslab.html"
+  },
+  {
+    "id": "waterbouw-schutsluis-stroomrichting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Schutsluis: water stroomt van hoog naar laag",
+    "omschrijving": "Voorspel wat er bij het vullen en legen van de kolk gebeurt. Volg de stroomrichting en zie dat bij gelijke waterstanden geen netto stroming meer is.",
+    "onderdeel": "Sluizen, dijken en polders",
+    "url": "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    "id": "warmtepomp-waterpoorten-praktijkfotos",
+    "publicatiedatum": "2026-12-25",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp: wateraansluitingen en echte onderdelen",
+    "omschrijving": "Volg de wateraanvoer en afvoer door de condensor en vergelijk de getekende doorsneden met echte onderdelen op drie foto’s.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
     "id": "relativiteit-muon-halveringstijd",
     "publicatiedatum": "2026-12-25",
     "vak": "natuurkunde",
