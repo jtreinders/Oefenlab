@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { niveausAnimatie } from './niveaus-erbij.js';
 
 export const HULP = {
   /* ---------- Banden ontstaan ---------- */
@@ -35,6 +36,8 @@ export const HULP = {
 <tr><td>5</td><td>5</td></tr>
 <tr><td>heel veel</td><td>even veel</td></tr></tbody></table></div>
 <p>Let op wat er <b>niet</b> gebeurt. De strook wordt niet steeds breder als er atomen bij komen. De nieuwe toestanden komen <b>tussen</b> de oude in. Ze liggen dus steeds dichter op elkaar.</p>
+<p>Kijk hoe dat gaat. Rechts komt er steeds één atoom bij. Links zie je de toestanden: elke streep is een energieniveau.</p>
+<div data-uh-anim="niveaus-erbij"></div>
 <p>Denk aan een piano waar je steeds meer toetsen tussen zet, zonder hem breder te maken. Op het laatst kun je de toetsen niet meer los van elkaar zien. Dat is een band.</p>
 <p>De <b>band-gap</b> is het stuk tussen twee banden. Daar is geen enkele toestand.</p>`,
     meer: `<p>Hoeveel elektronen passen er in een band? Daar is een regel voor: in één toestand passen hoogstens <b>twee</b> elektronen. Dat is het uitsluitingsprincipe van Pauli.</p>
@@ -298,3 +301,7 @@ export const HULP = {
     { naar: '../natuurwetten-modellen/index.html', tekst: 'Natuurwetten en modellen', waarom: 'Daar komt de zonnecel terug als voorbeeld van een model met een optimum.' }
   ]
 };
+
+/* De animatie bij Heel veel atomen: bij elk atoom komt er een niveau tussen, de strook blijft even breed.
+   Het rekenmodel en de tekening staan in niveaus-erbij.js; de plekken zijn vastgelegd in bronnen/tests/niveaus-erbij.test.mjs. */
+niveausAnimatie('niveaus-erbij');

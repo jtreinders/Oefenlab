@@ -14637,6 +14637,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-niveaus-erbij",
+    "publicatiedatum": null,
+    "titel": "Energiebanden: van losse niveaus naar een band",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Heel veel atomen een korte animatie. Er komt steeds één atoom bij en in elke strook komt er een energieniveau tussen. De strook blijft even breed, tot je een band ziet.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2389
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/niveaus-erbij.js",
+      "natuurkunde/energiebanden/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-methylpatroon",
     "publicatiedatum": null,
     "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
