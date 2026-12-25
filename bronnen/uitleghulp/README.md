@@ -141,7 +141,6 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
-
 - *De spierpomp* (Haarvaten, lymfe en stolling, stappen Kleppen in aders en Vooruit): een vat met twee kleppen boven elkaar en een
   spier ernaast. De spier knijpt: de druk tussen de kleppen stijgt, de onderste klep wordt dichtgeduwd en de bovenste gaat open.
   De spier ontspant: de bovenste klep valt dicht, de onderste gaat open en het vat vult zich van onderaf. De code en het rekenmodel
@@ -150,5 +149,6 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
   nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
   De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
+
 Alle dertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
