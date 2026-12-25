@@ -88,6 +88,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *De spierpomp* (Haarvaten, lymfe en stolling, stappen Kleppen in aders en Vooruit): een vat met twee kleppen boven elkaar en een
+  spier ernaast. De spier knijpt: de druk tussen de kleppen stijgt, de onderste klep wordt dichtgeduwd en de bovenste gaat open.
+  De spier ontspant: de bovenste klep valt dicht, de onderste gaat open en het vat vult zich van onderaf. De code en het rekenmodel
+  staan in `site/biologie/haarvaten/spierpomp.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar twee
+  keer met `pompAnimatie(naam, instelling)`: voor de ader en, met de instelling `LYMFE`, voor het lymfevat. De klepregel zelf, de
+  heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
+  nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
+  De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
 
-Alle zeven spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
