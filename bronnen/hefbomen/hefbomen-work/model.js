@@ -24,13 +24,17 @@ const model={g,kinds,
   return null;
  },
  answer(raw,task){
-  const match=String(raw).trim().match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(.*?)$/);
+  // Audit Vakinhoud 25-12-2026: één punt is een decimaalteken, een spatie mag als duizendtal, − mag als minteken.
+  const tekst=String(raw).trim().replace(/[−–]/g,'-').replace(/(\d)[ \u00a0\u202f](?=\d{3}(?:\D|$))/g,'$1');
+  const match=tekst.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(.*?)$/);
   if(!match)return {ok:false,reason:'number'};
   const value=Number(match[1].replace(',','.')),unit=match[2].replace(/\s/g,'').replace('⋅','·');
   const allowed=task.unit==='N·m'?['N·m','Nm','N*m']: [task.unit];
   if(unit&&!allowed.includes(unit))return {ok:false,reason:'unit'};
+  // 0 is nooit goed bij een antwoord dat niet 0 is. De marge per opgave komt uit app.js (vmbo: 5 % bij rekenopgaven).
   const tolerance=task.exact?0:task.tolerance??(task.construct?.035:.005000001);
-  return {ok:Math.abs(value-task.answer)<=tolerance,reason:'value'};
+  const punt=/^[1-9]\d{0,2}\.\d{3}$/.test(match[1])&&Math.abs(Number(match[1].replace('.',''))-task.answer)<=Math.abs(task.answer)*.05;
+  return {ok:(value!==0||task.answer===0)&&Math.abs(value-task.answer)<=tolerance,reason:'value',punt:punt?match[1]:''};
  },
  moment(F,l){return F*l;},
  balance(c){const forces=c.weights?c.weights.map(w=>({x:w.x,F:w.mass*g})): [{x:c.left,F:c.F1},{x:c.right,F:c.F2}];forces.push({x:1.5,F:c.mass*g});let ccw=0,cw=0;const items=forces.map(i=>{const l=Math.abs(i.x-c.pivot),moment=-(i.x-c.pivot)*i.F;if(moment>0)ccw+=moment;else cw-=moment;return {...i,l,moment};});return {ccw,cw,net:ccw-cw,items};},

@@ -770,7 +770,7 @@ function walkStappen(q){
   const los=q.data.filter(d=>d.los).map(d=>K.gegevenTekst(d));
   return [
     {t:'1. Lees de opgave',p:`Lees de hele opgave. Zet een streep onder elk getal met eenheid. Lees de laatste zin extra goed: daar staat wat je moet uitrekenen.`,tot:0},
-    {t:'2. Gegeven',p:`Schrijf elk getal op met het symbool van de grootheid. De eenheid vertelt welke grootheid het is; zoek die op in Binas ${b.grootheden}.${los.length?` <b>${esc(los.join(', '))}</b> heb je niet nodig: dat schrijf je niet op.`:''}${q.constanten.length?` De waarde van g zoek je op in Binas ${K.constante('g',NV).tabel}.`:''}`,tot:1},
+    {t:'2. Gegeven',p:`Schrijf elk getal op met het symbool van de grootheid. De eenheid helpt je de grootheid te vinden; zoek die op in Binas ${b.grootheden}.${los.length?` <b>${esc(los.join(', '))}</b> heb je niet nodig: dat schrijf je niet op.`:''}${q.constanten.length?` De waarde van g zoek je op in Binas ${K.constante('g',NV).tabel}.`:''}`,tot:1},
     {t:'3. Gevraagd',p:`Schrijf op wat je moet uitrekenen, met een vraagteken en de eenheid: <b>${K.GROOTHEDEN[q.gevraagd.g].html} = ? ${q.gevraagd.e}</b>.`,tot:2},
     {t:'4. Formule',p:`Zoek de formule op in Binas ${F.binas[bk]}. Schrijf hem zo dat de gevraagde grootheid links staat.${q.keten.length>1?` Hier heb je ${q.keten.length} formules nodig: ${q.keten.map(x=>esc(K.FORMULES[x.f].naam)).join(', dan ')}.`:''}`,tot:3},
     {t:'5. Berekening',p:`${q.omreken.length?`Reken eerst om naar de eenheden waarmee je rekent (${STANDAARD(q)}). `:''}Vul de getallen in de formule in en reken uit.`,tot:4},

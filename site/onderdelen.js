@@ -303,8 +303,8 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Stroomnet en transformator", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
-    tekst: "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
-    zoektekst: "Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.",
+    tekst: "Volg elektriciteit van centrale tot wijk. Met verdieping: driefasenstroom, laadpalen en een vol net.",
+    zoektekst: "Verdieping bij elektriciteit. Transformator en transport zijn examenstof; de rest is verdieping. Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.",
     plaatje: "img/elektriciteitsnetlab.jpg",
     bestand: "natuurkunde/elektriciteitsnetlab/"
   },
@@ -499,7 +499,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "quantum",
-    titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw",
+    titel: "Quantummechanica", schooltype: "vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",

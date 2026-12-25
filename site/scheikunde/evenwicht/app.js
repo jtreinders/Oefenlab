@@ -566,7 +566,7 @@ function bouwVraag(g) {
       stappen: [keuze('Wat vind jij?', 'Denk aan heen- en terugreactie: gaan die door bij evenwicht?', 'altijd', ['Juist', 'Onjuist'], g.juist ? 0 : 1, [g.uitleg, g.uitleg], {uitleg: g.uitleg})],
     };
     case 'ligging': return {
-      prompt: `<div class="ask">Waar ligt dit evenwicht?</div><div class="mid">${g.vgl}</div><div class="gegeven"><span>K = ${fmt(g.K, 2)}</span></div>`, resTekst: `K = ${fmt(g.K, 2)} → evenwicht ligt ${g.antwoord}`,
+      prompt: `<div class="ask">Waar ligt dit evenwicht?</div><div class="mid">${g.vgl}</div><div class="gegeven"><span>Bij een bepaalde temperatuur is K = ${fmt(g.K, 2)}</span></div>`, resTekst: `K = ${fmt(g.K, 2)} → evenwicht ligt ${g.antwoord}`,
       stappen: [keuze('Waar ligt het evenwicht?', 'Bij K ≫ 1 is er bij evenwicht veel meer product (rechts) dan beginstof.', 'altijd', ['Links', 'Rechts'], g.antwoord === 'links' ? 0 : 1,
         ['K is veel groter dan 1: er is bij evenwicht veel meer van de stoffen rechts. Het evenwicht ligt rechts.', 'K is veel kleiner dan 1: er is bij evenwicht veel meer van de stoffen links. Het evenwicht ligt links.'])],
     };

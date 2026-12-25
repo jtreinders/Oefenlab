@@ -892,7 +892,7 @@ const WALK = [
   { t: 'Energiedichtheid', p: 'De <b>energiedichtheid</b> is de energie per kg of per liter. Accu’s hebben een veel lagere energiedichtheid dan brandstoffen. Voor een vliegtuig of vrachtwagen is dat een probleem: veel extra massa.', b: () => toonEnergie({ maat: 'kg' }) },
   { t: 'Kwaliteit van energie', p: 'Bij elke omzetting wordt een deel van de energie warmte. Dat deel is minder nuttig. De <b>kwaliteit van energie</b> is het nuttige deel. Rendementen in een keten vermenigvuldig je: 0,65 × 0,45 = 0,29.', b: () => toonKeten([['elektrolyse', 65], ['brandstofcel', 45]]) },
   { t: 'Een elektriciteitscentrale', p: 'Een centrale maakt met warmte stoom. De stoom drijft een turbine en een <b>generator</b> aan. In een <b>STEG-centrale</b> drijven de hete gassen eerst een gasturbine aan. De restwarmte maakt stoom voor een stoomturbine.', b: () => toonSteg() },
-  { t: 'Minder CO₂', p: 'Kies een brandstof met een lage <b>C/H-verhouding</b>. Verhoog het rendement (STEG, <b>warmtekrachtkoppeling</b>). Gebruik biobrandstof of sla CO₂ op. Duurzame energie is onuitputtelijk, niet schadelijk en betaalbaar: dat is de <b>energietransitie</b>.', b: () => toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'propaan', 'methaan', 'waterstof'] }) }
+  { t: 'Minder CO₂', p: 'Kies een brandstof met een lage <b>C/H-verhouding</b>. Verhoog het rendement (STEG, <b>warmtekrachtkoppeling</b>). Gebruik biobrandstof of sla CO₂ op. Duurzame energie raakt niet op en is niet schadelijk. De overgang van fossiele naar duurzame energie heet de <b>energietransitie</b>.', b: () => toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'propaan', 'methaan', 'waterstof'] }) }
 ];
 const W = { i: 0, speel: null };
 function renderUitleg() {

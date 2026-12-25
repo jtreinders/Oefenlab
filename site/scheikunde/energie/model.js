@@ -196,8 +196,9 @@ export function genCalorimeter(rng = Math.random) {
 /* 7. Rendement */
 export function genRendement(rng = Math.random) {
   const rx = kies(REACTIES.filter(r => ['methaan', 'propaan', 'waterstof', 'ethanol'].includes(r.id)), rng), w = reactiewarmte(rx);
-  const eta = kies([0.35, 0.38, 0.40, 0.45, 0.55, 0.60, 0.90], rng);
-  if (rng() < .5) {
+  // Een centrale haalt hoogstens ongeveer 60 % (STEG); de 90 % hoort alleen bij de vraag zonder centrale.
+  const centrale = rng() < .5, eta = kies(centrale ? [0.35, 0.38, 0.40, 0.45, 0.55, 0.60] : [0.35, 0.38, 0.40, 0.45, 0.55, 0.60, 0.90], rng);
+  if (centrale) {
     const P = kies([20, 50, 80, 120, 400], rng); // MW elektrisch
     const nodig = P * 1e6 / eta, mol = nodig / Math.abs(w.perMol);
     return {soort: 'rendement', vorm: 'mol', rx, vgl: vglTekst(rx), eta, P, verbranding: w.perMol, antwoord: mol, label: 'rendement'};

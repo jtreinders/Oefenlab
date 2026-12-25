@@ -13656,6 +13656,48 @@
     ]
   },
   {
+    "id": "audit-vakinhoud-kleine-punten",
+    "publicatiedatum": null,
+    "titel": "Uitleg en vragen nagekeken en verbeterd",
+    "omschrijving": "In 23 labs van natuurkunde en scheikunde zijn fouten en slordige zinnen hersteld. Oudere namen zoals 2-butanol tellen nu goed. Koper heet halfedel. De teksten van Quantummechanica zijn eenvoudiger.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Natuurkunde en scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2302
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/model.js",
+      "scheikunde/metalen/kern.js",
+      "natuurkunde/quantummechanicalab/lesstof.js",
+      "scheikunde/ontleden/kern.js"
+    ]
+  },
+  {
+    "id": "druk-hefbomen-getallen",
+    "publicatiedatum": null,
+    "titel": "Druk en Hefbomen: getallen zoals je ze typt",
+    "omschrijving": "Grote getallen staan nu met een spatie in plaats van een punt: 20 000 Pa. Een goed afgerond antwoord telt goed. Typ je 20.000, dan zegt het lab hoe het wel moet.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Druk, Hefbomen en katrollen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2304
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/druk.html",
+      "natuurkunde/hefbomen-katrollen.html"
+    ]
+  },
+  {
     "id": "audit-2512-remweg",
     "publicatiedatum": null,
     "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",

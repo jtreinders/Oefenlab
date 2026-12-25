@@ -118,8 +118,7 @@ function l1(){
       stappen:[keuze('Kies het antwoord.','Nee, er ontstaat geen nieuwe stof.',['Nee, er ontstaat geen nieuwe stof.','Ja, er ontstaat een nieuwe stof.','Ja, want er is warmte nodig.'],{kern:true,hint:g[1]})]};}
   const goed=kies(VERSCHIJNSELEN),fout=['de stof wordt zwaarder','het volume blijft gelijk','de stof lost op','de stof smelt'];
   return {tag:'reactieverschijnsel',ask:'Je ziet en ruikt van alles als eten aanbrandt of hout verbrandt.',big:'Welke is een reactieverschijnsel?',beeld:{modus:'labtafel',stof:'hout',energie:'vlam',klaar:true},
-    stappen:[keuze('Kies het reactieverschijnsel.',goed,hussel(fout).slice(0,3),{kern:true,hint:'Er zijn zeven: kleur, geur, smaak, warmte, rook, vlammen en licht.'}),
-      keuze('Hoeveel reactieverschijnselen ken je uit de lijst?','zeven',['zeven','drie','vijf','tien'],{hint:'Kleur, geur, smaak, warmte, rook, vlammen, licht.'})]};
+    stappen:[keuze('Kies het reactieverschijnsel.',goed,hussel(fout).slice(0,3),{kern:true,hint:'Voorbeelden: kleur, geur, smaak, warmte, rook, vlammen en licht.'})]};
 }
 
 /* L2 ontleding of verbranding */

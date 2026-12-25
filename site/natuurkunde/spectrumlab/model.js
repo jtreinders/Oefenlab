@@ -205,7 +205,7 @@ export function maakVraag(level, r = Math.random, niveau = 'vwo') {
   }
   if (level === 7) {
     const nm = kies([254, 405, 486, 532, 656], r), E = H * C / (nm * 1e-9), kJ = E * NA / 1000;
-    return {level, onderwerp: `${nm} nm per mol`, nm, ask: `Een uv-lamp of laser zendt licht uit van ${nm} nm.`, big: 'Hoeveel energie zit er in één mol fotonen (kJ/mol)?',
+    return {level, onderwerp: `${nm} nm per mol`, nm, ask: `Een ${nm < 380 ? 'uv-lamp' : 'laser'} zendt ${nm < 380 ? 'straling' : 'licht'} uit van ${nm} nm.`, big: 'Hoeveel energie zit er in één mol fotonen (kJ/mol)?',
       stappen: [
         {label: 'Energie van één foton', eenheid: 'J', antwoord: E, hint: 'E = h · c / λ, met λ in m.', uitleg: `E = ${wet(E)} J.`},
         {label: 'Energie per mol', eenheid: 'kJ/mol', antwoord: kJ, hint: 'Vermenigvuldig met N_A = 6,022 × 10²³ en deel door 1000.', uitleg: `${wet(E)} × 6,022 × 10²³ = ${nl(kJ, 0)} kJ/mol. Vergelijk: een C–C-binding kost ongeveer 348 kJ/mol.`}]};
