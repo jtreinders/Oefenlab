@@ -155,6 +155,28 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *PCR in drie rondes* (DNA kopiëren en lezen, stap PCR, onder *Leg me meer uit*): één stuk DNA met een gele strook tussen twee
+  primers. Elke ronde gaan de strengen los, hecht op elke streng een primer en groeit daar een nieuwe streng uit, tot het eind van
+  het voorbeeld. Een teller telt de strengen per soort: oorspronkelijk, aan één kant te lang, precies tussen de primers. De code en
+  het rekenmodel staan in `site/biologie/dna-kopieren/pcr-rondes.js` (in de map van het lab, want ze hoort bij één lab); het lab
+  registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
+  Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
+- *De spierpomp* (Haarvaten, lymfe en stolling, stappen Kleppen in aders en Vooruit): een vat met twee kleppen boven elkaar en een
+  spier ernaast. De spier knijpt: de druk tussen de kleppen stijgt, de onderste klep wordt dichtgeduwd en de bovenste gaat open.
+  De spier ontspant: de bovenste klep valt dicht, de onderste gaat open en het vat vult zich van onderaf. De code en het rekenmodel
+  staan in `site/biologie/haarvaten/spierpomp.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar twee
+  keer met `pompAnimatie(naam, instelling)`: voor de ader en, met de instelling `LYMFE`, voor het lymfevat. De klepregel zelf, de
+  heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
+  nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
+  De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
+- *Scherpstellen* (Zintuigen, stap Scherpstellen): straalspier, lensbandjes en lens samen in beeld, links van voren en rechts van
+  opzij, van ver naar dichtbij. De spier is een ring: trekt hij samen, dan wordt de opening nauwer, hebben de bandjes lengte over
+  en veert de lens terug naar zijn eigen bolle vorm. Het beeld valt eerst achter het netvlies en schuift ernaartoe. De code en het
+  rekenmodel staan in `site/biologie/zintuigen/scherpstellen.js`; het lab registreert de animatie met
+  `scherpstelAnimatie(naam, instelling)`. De instelling bevat de naam van de spier en eventueel andere getallen (`model`: de opening,
+  de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
+  *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
+  zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
 - *Annihilatie en impuls* (Kern- en deeltjesprocessen, stap Impuls, onder *Leg me meer uit*): een elektron en een positron vliegen
   op elkaar af en verdwijnen, gezien vanuit het standpunt waarin ze samen stilstaan. Boven het toneel met de impulspijlen, onder
   een balans met drie regels (vóór, na met één foton, na met twee fotonen) waarin de pijlen kop aan staart komen te staan. Met één
@@ -164,5 +186,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   fotonen is nergens ingevuld: ze volgt uit behoud van energie en impuls. De getallen zijn vastgelegd in
   `bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs`.
 
-Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle achttien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
