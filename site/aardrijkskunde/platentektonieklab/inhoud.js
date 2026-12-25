@@ -51,10 +51,13 @@ export const modules = [
     research:'Voorspel de afstand na vijf tijdstappen. Verdubbel daarna beide snelheden. Blijft de verhouding gelijk als de platen schuin weg bewegen?',
     recap:'Bij een divergente grens neemt de afstand toe. Bij een rug stolt opwellend magma tot nieuwe oceanische korst.',
     exampleTimes:[0,3,7,12], steps:[
-      ['Wijs de plek aan','IJsland ligt waar de Noord-Amerikaanse en Euraziatische plaat uit elkaar bewegen. De kaart toont dezelfde grens als de doorsnede.', {
+      ['Wijs de plek aan','IJsland ligt waar de Noord-Amerikaanse en Euraziatische plaat uit elkaar bewegen. Vergelijk de echte foto met de doorsnede: welk deel is waarneming en welk deel is een model?', {
         file: 'almannagja.webp', width: 960, height: 640,
         alt: 'Rotswand naast een dal bij Þingvellir. Mensen op het pad laten zien hoe hoog de wand is.',
-        caption: 'Almannagjá bij Þingvellir. De hoge rotswand is één van de breuken in de brede zone waar de platen uit elkaar bewegen.',
+        caption: 'Almannagjá bij Þingvellir: de hoge rotswand en het lagere dal zijn zichtbaar. De breuk maakt deel uit van een brede zone waar de platen uit elkaar bewegen.',
+        modelNote: 'De pijlen in de doorsnede geven de afgeleide plaatbeweging aan: de platen gaan uit elkaar. Je ziet die beweging niet op deze ene foto. Links en rechts in het model zijn geen vastgestelde kompasrichtingen op de foto.',
+        selfcheck: ['Kun je uit deze ene foto aflezen hoeveel centimeter per jaar de platen bewegen?', 'Nee. Daarvoor heb je bijvoorbeeld metingen van posities op verschillende tijdstippen nodig. De vorm van het landschap is wel zichtbaar.'],
+        contextUrl: 'https://www.thingvellir.is/en/education/nature/tectonic-movements', contextLabel: 'Nationaal park Þingvellir',
         author: 'Chris Long', source: 'Thingvellir_National_Park,_Iceland.jpg', license: '2.0'
       }],
       ['Maak ruimte','De platen bewegen in tegengestelde richting. Met twee keer 1 cm per jaar groeit de afstand met 20 km per miljoen jaar.'],
@@ -92,10 +95,13 @@ export const modules = [
     research:'Laat eerst beide snelheden op nul staan. Zet daarna één plaat in beweging. Meet de verplaatsing langs de breuk. Keer de schuifrichting om en kijk waar de markeringen naartoe gaan.',
     recap:'Bij een transforme grens komen de platen niet dichter bij elkaar. De beweging langs de breuk kan spanning opbouwen en plotseling een aardbeving geven.',
     exampleTimes:[0,2,5,9], steps:[
-      ['Zoek de breuk op de kaart','San Andreas ligt op de grens van de Pacifische en Noord-Amerikaanse plaat.', {
+      ['Zoek de breuk op de kaart','San Andreas ligt op de grens van de Pacifische en Noord-Amerikaanse plaat. Zoek op de foto de vorm van de breukzone; kijk vervolgens naar de beweging in het bovenaanzicht van het model.', {
         file: 'san-andreas-carrizo.webp', width: 829, height: 768,
         alt: 'Luchtfoto van de Carrizo Plain, met een lange, bijna rechte lijn langs de voet van de heuvels.',
-        caption: 'De San Andreasbreuk loopt langs de heuvels rechts op de foto. Hier schuiven de platen horizontaal langs elkaar.',
+        caption: 'Carrizo Plain: rechts op de foto is een lange, vrijwel rechte breukzone langs de heuvels te herkennen.',
+        modelNote: 'In het bovenaanzicht van het model geven de tegengestelde pijlen aan hoe de platen horizontaal langs elkaar bewegen. Die beweging zie je niet rechtstreeks op deze ene foto. De modelrichting is schematisch; links en rechts zijn niet gelijkgesteld aan de kompasrichtingen op de foto.',
+        selfcheck: ['Kun je op deze ene foto zien welke kant de Pacifische plaat op beweegt?', 'Niet rechtstreeks. Metingen en geologisch onderzoek leveren informatie over de beweging; de pijlen in het model stellen die beweging voor.'],
+        contextUrl: 'https://pubs.usgs.gov/gip/earthq3/safaultgip.html', contextLabel: 'USGS, San Andreas Fault',
         author: 'John Wiley', source: 'Aerial-SanAndreas-CarrizoPlain.jpg', license: '3.0'
       }],
       ['Bekijk de doorsnede','De steile breuk scheidt twee kanten. In deze stand schuiven de platen langs de grens.'],
