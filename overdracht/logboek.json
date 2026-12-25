@@ -13707,7 +13707,7 @@
   },
   {
     "id": "audit-2512-stuwingsregen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Weer en klimaat: volg stuwingsregen",
     "omschrijving": "Volg lucht over een gebergte. Vergelijk loef en lij bij omgekeerde wind en zie waarom droge lucht niet altijd regen geeft.",
     "vak": "aardrijkskunde",
@@ -13718,17 +13718,13 @@
     "prs": [
       2306
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/weerlab/didactiek/basis.js",
-      "aardrijkskunde/weerlab/index.html",
-      "aardrijkskunde/weerlab/style.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ea3b91822e9c6a8ff05407e75525c20341fa3889, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-platentektoniek",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Platentektoniek: onderscheid foto en bewegingsmodel",
     "omschrijving": "Vergelijk echte foto’s van breuken met beweging in het model. De foto laat de breuk zien, het model laat de afgeleide beweging zien.",
     "vak": "aardrijkskunde",
@@ -13739,17 +13735,13 @@
     "prs": [
       2308
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/platentektonieklab/app.js",
-      "aardrijkskunde/platentektonieklab/inhoud.js",
-      "aardrijkskunde/platentektonieklab/stijl.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ea3b91822e9c6a8ff05407e75525c20341fa3889, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-krachten-sleepoog",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Krachten: kabels sluiten aan op de sleepboten",
     "omschrijving": "De krachtkabels blijven bij elke hoek aan de zichtbare sleepogen verbonden.",
     "vak": "natuurkunde",
@@ -13760,15 +13752,13 @@
     "prs": [
       2310
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/krachten/krachten-samenstellen.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie c8b5566804db6e4a5b93b7e7275003772f7eed6c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-balans",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Vergelijkingen: het balansvoorbeeld klopt in elke stap",
     "omschrijving": "De getoonde voorbeeldsom, uitleg en balansdemonstratie gebruiken dezelfde waarden en laten zien waarom beide zijden gelijk blijven.",
     "vak": "wiskunde",
@@ -13779,15 +13769,13 @@
     "prs": [
       2311
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/vergelijkingen/2-balans.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie c8b5566804db6e4a5b93b7e7275003772f7eed6c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-vlakke-figuren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Vlakke figuren: herken eigenschappen, ook gedraaid",
     "omschrijving": "Vergelijk een gedraaid vierkant met een rechtop vierkant en twee verschillende gelijkbenige driehoeken.",
     "vak": "wiskunde",
@@ -13798,11 +13786,9 @@
     "prs": [
       2312
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/vlakke-figuren/namen.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie c8b5566804db6e4a5b93b7e7275003772f7eed6c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-industrie",
