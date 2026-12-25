@@ -155,6 +155,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *De cyclus sluiten* (Fotosynthese van dichtbij, stap De cyclus sluiten): de boekhouding van C-atomen in de calvincyclus, met
+  één bolletje per C-atoom. Drie CO₂ komen erbij, de drie moleculen C6 breken doormidden tot zes C3, één C3 gaat eruit en de
+  vijf die overblijven worden weer drie C5. Drie tellers lopen mee: C-atomen in de cyclus, erbij gekomen en eruit gegaan.
+  De code en de rekenregel staan in het lab zelf, `site/biologie/fotosynthese-vwo/cyclus-sluiten.js`; het lab registreert de
+  animatie met `cyclusAnimatie(naam, instelling)`. De instelling bevat de namen van de moleculen (`c5`, `c6`, `c3`). De
+  aantallen worden nergens ingevuld: ze volgen uit *binden, breken, eruit, verdelen* (`stadia`) en zijn vastgelegd in
+  `bronnen/tests/cyclus-sluiten.test.mjs`. De oefenvraag over het aantal C3-suikers rekent daarom niet meer met drie CO₂.
 
-Alle veertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
