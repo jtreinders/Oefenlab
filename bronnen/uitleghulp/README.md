@@ -102,6 +102,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
   het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
   De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
+- *Meer oppervlak* (Vertering, opname en lever, stap Meer oppervlak): een blokje dat in elke richting doormidden wordt gesneden,
+  eerst tot 8 en dan tot 64 blokjes. Een teller toont het totale oppervlak; de buitenkant die er al was is geel, de nieuwe
+  snijvlakken zijn roze (de kleuren van het vet en van lipase in het lab). Staafjes laten na elke ronde zien hoeveel er van elk is.
+  De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
+  `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
+  De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
 - *PCR in drie rondes* (DNA kopiëren en lezen, stap PCR, onder *Leg me meer uit*): één stuk DNA met een gele strook tussen twee
   primers. Elke ronde gaan de strengen los, hecht op elke streng een primer en groeit daar een nieuwe streng uit, tot het eind van
   het voorbeeld. Een teller telt de strengen per soort: oorspronkelijk, aan één kant te lang, precies tussen de primers. De code en
@@ -109,5 +115,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
   Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
 
-Alle tien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle elf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
