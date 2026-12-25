@@ -14657,6 +14657,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-methylpatroon",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Doorgeven een korte animatie. Na het kopiëren heeft alleen de oude streng methylgroepen. Een enzym loopt langs en zet ze bij op de nieuwe streng, op dezelfde plekken.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2391
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/methylpatroon.js",
+      "biologie/genen-aan-uit/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-nad-taxis",
     "publicatiedatum": null,
     "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
