@@ -13945,7 +13945,7 @@
   },
   {
     "id": "audit-2512-klankmaker",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Klankmaker: vergelijk de lipvorm bij ie en uu",
     "omschrijving": "Houd de tongstand gelijk en verander de lipopening. Luister naar het verschil.",
     "vak": "nederlands",
@@ -13956,16 +13956,13 @@
     "prs": [
       2324
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/klankmaker/app.js",
-      "nederlands/taallabs/klankmaker/stand.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 19d711d334ca5622e203b1a2d3110fe01c38f656, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-korfbal-verdedigd",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Korfbal: verdedigd schieten herkennen",
     "omschrijving": "Vergelijk twee situaties waarin alleen de positie van de verdediger verandert.",
     "vak": "lichamelijke-opvoeding",
@@ -13976,16 +13973,13 @@
     "prs": [
       2325
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/korfbal/inhoud.js",
-      "lo/korfbal/verdedigd-voorbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 19d711d334ca5622e203b1a2d3110fe01c38f656, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-lezen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Teksten lezen: onderwerp, kernzin en hoofdgedachte",
     "omschrijving": "Bekijk één tekst met verschillende markeringen en oefen het onderscheid tussen onderwerp, kernzin en hoofdgedachte.",
     "vak": "nederlands",
@@ -13996,17 +13990,13 @@
     "prs": [
       2327
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/lezen/index.html",
-      "nederlands/lezen/lezen.css",
-      "nederlands/lezen/lezen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 19d711d334ca5622e203b1a2d3110fe01c38f656, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-nt2-uitleg-start",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Nederlands leren: eerst luisteren, dan kijken en zelf doen",
     "omschrijving": "Elke route begint met een bestaande opname en maximaal drie herkenbare steunwoorden.",
     "vak": "nederlands",
@@ -14017,16 +14007,13 @@
     "prs": [
       2328
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/nt2/app.js",
-      "nederlands/taallabs/nt2/uitleg-start.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 19d711d334ca5622e203b1a2d3110fe01c38f656, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-nieuws",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Nieuws en nepnieuws: controleer bedoeling en context",
     "omschrijving": "Een fout bericht bewijst niet dat iemand wil misleiden. Controleer ook de oorspronkelijke datum en context van een foto.",
     "vak": "maatschappijleer",
@@ -14037,11 +14024,9 @@
     "prs": [
       2329
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/nieuws/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 19d711d334ca5622e203b1a2d3110fe01c38f656, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-wetgeving",
