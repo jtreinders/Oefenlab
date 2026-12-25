@@ -14147,5 +14147,25 @@
       "lo/voetbal/inhoud.js",
       "lo/voetbal/lijn-voorbeeld.js"
     ]
+  },
+  {
+    "id": "audit-2512-volleybal-rotatie",
+    "publicatiedatum": null,
+    "titel": "Volleybal: wanneer draait het team door?",
+    "omschrijving": "Vergelijk dezelfde beginopstelling bij winst en verlies van de rally; alleen het team dat de opslag terugwint draait door.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/volleybal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2340
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/volleybal/inhoud.js",
+      "lo/volleybal/rotatie-voorbeeld.js"
+    ]
   }
 ]
