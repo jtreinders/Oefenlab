@@ -113,9 +113,17 @@ function tand(d,t){
 // haargel op je haar: water verdampt, een laagje ketens blijft
 function haar(d,t){
   const u=zacht(d.p);let s='';
-  [[-60,-40],[-50,10],[-55,60]].forEach(([u0,v0],i)=>{s+=p(`M${CX-LR} ${CY+v0}Q${CX} ${CY+v0-25+i*6} ${CX+LR} ${CY+v0-8}`,'none','#7b4a22',13)+p(`M${CX-LR} ${CY+v0-3}Q${CX} ${CY+v0-28+i*6} ${CX+LR} ${CY+v0-11}`,'none','#b07a43',3);});
-  s+=`<image href="./beeld/recept-haarschachten.webp" x="${CX-LR}" y="${CY-LR}" width="${LR*2}" height="${LR*2}"/>`;
-  s+=p(`M${CX-LR} ${CY-54}Q${CX} ${CY-70} ${CX+LR} ${CY-55}M${CX-LR} ${CY+7}Q${CX} ${CY-10} ${CX+LR} ${CY+3}M${CX-LR} ${CY+70}Q${CX} ${CY+52} ${CX+LR} ${CY+67}`,'none','#a6e2ed',6,` opacity="${.19+.44*u}"`);
+  // Eigen schema, geen microscoopfoto: vaste haren met overlappende schubranden.
+  [-43,10,63].forEach((v,i)=>{
+    const y=CY+v, boog=16-i*3;
+    const lijn=`M${CX-LR} ${y}Q${CX} ${y-boog*2} ${CX+LR} ${y}`;
+    s+=p(lijn,'none','#a6e2ed',22,` opacity="${.20+.50*u}" data-gellaag="model"`);
+    s+=p(lijn,'none','#70441f',15)+p(lijn,'none','#b98552',10);
+    for(let x=CX-LR+10;x<CX+LR;x+=18){
+      const f=(x-CX+LR)/(LR*2), yy=y-4*boog*f*(1-f);
+      s+=p(`M${x-4} ${yy-5}Q${x+4} ${yy} ${x-4} ${yy+5}`,'none','#80522c',1.2);
+    }
+  });
   s+=keten(CX-10,CY-10,8,1,22,1,0)+keten(CX+5,CY+38,-6,1,22,2,0);
   punten(14,61,70).forEach(([a,b,r],i)=>{if(i<14*(1-u))s+=water(CX+a,CY+b-u*60,r,.38);});
   punten(5,63,40).forEach(([a,b,r],i)=>{if(u>.3)s+=water(CX+a,CY-75-((t*25+i*20)%40),r,.38);});
@@ -185,7 +193,7 @@ const LEG={water:['water',()=>water(0,0,0,.36)],sorbitol:['sorbitol',()=>polyol(
   menthol:['pepermunt',()=>menthol(0,0)],kleur:['kleurstof',()=>`<g transform="scale(.7)">${kleurstof(0,0,0,'#3c6fd1')}</g>`],geur:['geurstof',()=>geur(-4,0,0)],
   conserv:['conserveermiddel',()=>conserv(-3,0,0)],microbe:['bacterie',()=>microbe(0,0,0,false)],tand:['krijtkorrel',()=>krijt(0,0,0,2)],haar:['haar',()=>p('M-8 0H8','none','#7b4a22',6)]};
 function legenda(spec,namen={}){
-  const ks=Object.keys(LEG).filter(k=>spec[k]).sort((a,b)=>(a==='water')-(b==='water')).slice(0,4);
+  const ks=Object.keys(LEG).filter(k=>spec[k]||(spec.haar&&(k==='water'||k==='keten'))).sort((a,b)=>(a==='water')-(b==='water')).slice(0,4);
   let x=180,y=272,s='';
   for(const k of ks){const naam=namen[k]||LEG[k][0],w=28+naam.length*6;
     if(x+w>400){x=180;y+=19;}
@@ -301,7 +309,7 @@ export function voortgang(b,t){return b.gedaan?klem((t-(b.sinds??-99))/DUUR):0;}
 
 export function labelRecept(b){
   const r=RECEPTEN[b.r],st=r.stappen[b.stap];
-  return `${r.titel}, stap ${b.stap+1}: ${st.stof}. ${b.gedaan?'Na de stap':'Voor de stap'}: links het glas, rechts ingezoomd de deeltjes.`;
+  return `${r.titel}, stap ${b.stap+1}: ${st.stof}. ${b.gedaan?'Na de stap':'Voor de stap'}: links het glas, rechts ${st.haarAnim?'een schematisch model van haren, gel en verdampend water':'ingezoomd de deeltjes'}.`;
 }
 
 export function tekenRecept(b,t=0){
@@ -309,7 +317,7 @@ export function tekenRecept(b,t=0){
   const kb={...b};
   const spec=lensSpec(kb,pr);
   const titelL=st.vat==='cup'?'In de maatcup':(st.vat==='tube'||st.vat==='pot')&&b.gedaan?'Klaar':'In het glas';
-  const titelR=st.tandAnim?'Bij het poetsen':st.haarAnim?'Op je haar':b.gedaan?'Ingezoomd: het mengsel':'Ingezoomd: '+st.stof;
+  const titelR=st.tandAnim?'Bij het poetsen':st.haarAnim?'Op je haar (model)':b.gedaan?'Ingezoomd: het mengsel':'Ingezoomd: '+st.stof;
   const defs=`<linearGradient id="r-glas"><stop stop-color="#9abcce"/><stop offset=".07" stop-color="#f8ffff"/><stop offset=".16" stop-color="#dcecf2"/><stop offset=".64" stop-color="#fbffff"/><stop offset=".94" stop-color="#d3e7ed"/><stop offset="1" stop-color="#8fafc3"/></linearGradient>
     <linearGradient id="r-metaal" x2="0" y2="100%"><stop stop-color="#fafcfc"/><stop offset=".38" stop-color="#a8bac2"/><stop offset=".58" stop-color="#eff6f7"/><stop offset="1" stop-color="#6c8597"/></linearGradient>
     <linearGradient id="r-tube"><stop stop-color="#d4e4e6"/><stop offset=".36" stop-color="#fffefa"/><stop offset=".78" stop-color="#edf0ed"/><stop offset="1" stop-color="#a4bdc4"/></linearGradient>
@@ -319,7 +327,7 @@ export function tekenRecept(b,t=0){
     <radialGradient id="r-lenslicht" cx="30%" cy="20%" r="80%"><stop stop-color="#fff" stop-opacity=".48"/><stop offset=".76" stop-color="#b6dde7" stop-opacity="0"/><stop offset="1" stop-color="#28576b" stop-opacity=".17"/></radialGradient>
     <linearGradient id="r-water" x2="0" y2="100%"><stop stop-color="#def5fc"/><stop offset=".58" stop-color="#b9e1ef"/><stop offset="1" stop-color="#71b9d1"/></linearGradient>
     <clipPath id="r-lens"><circle cx="${CX}" cy="${CY}" r="${LR}"/></clipPath>`;
-  const naam=b.r==='tandpasta'?{keten:'xanthaan'}:{keten:'gelvormer'};
+  const naam=b.r==='tandpasta'?{keten:'xanthaan'}:{keten:spec.haar?'gelketen':'gelvormer'};
   return `<svg viewBox="0 0 404 298" aria-hidden="true" data-recept="${b.r}" data-stap="${b.stap+1}" data-gedaan="${b.gedaan?1:0}"><defs>${defs}</defs>
     <rect x="3" y="3" width="398" height="292" rx="18" fill="#f3f8fa" stroke="#d3e2e9"/>
     ${tx(88,34,titelL,{b:true,n:16})}${tx(CX,34,titelR,{b:true,n:15})}
