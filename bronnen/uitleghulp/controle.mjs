@@ -58,7 +58,8 @@ const LABS = [
   bio('Genen aan en uit', 'genen-aan-uit'),
   bio('DNA veranderen en veredelen', 'dna-veranderen'),
   bio('Dissimilatie', 'dissimilatie'),
-  bio('Eiwitten in de cel', 'eiwitten-in-de-cel')
+  bio('Eiwitten in de cel', 'eiwitten-in-de-cel'),
+  bio('Spieren', 'spieren')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

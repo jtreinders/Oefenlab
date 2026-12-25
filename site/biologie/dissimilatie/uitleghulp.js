@@ -443,10 +443,11 @@ export const HULP = {
   /* ---------- Met en zonder zuurstof ---------- */
   's-start': {
     snap: `<p>Een spier heeft drie manieren om ATP te maken. Ze verschillen in hoe snel ze op gang komen en hoe lang ze het volhouden.</p>
-<div class="tabelvak"><table><thead><tr><th>bron</th><th>op gang</th><th>houdt het vol</th><th>zuurstof nodig</th></tr></thead><tbody>
-<tr><td>fosfaataccu</td><td>direct</td><td>heel kort</td><td>nee</td></tr>
-<tr><td>melkzuurgisting</td><td>binnen seconden</td><td>kort</td><td>nee</td></tr>
-<tr><td>aerobe dissimilatie</td><td>traag</td><td>uren</td><td>ja</td></tr></tbody></table></div>
+<div class="tabelvak"><table><thead><tr><th>bron</th><th>op gang</th><th>houdt het vol</th></tr></thead><tbody>
+<tr><td>fosfaataccu</td><td>direct</td><td>heel kort</td></tr>
+<tr><td>melkzuurgisting</td><td>binnen seconden</td><td>kort</td></tr>
+<tr><td>aerobe dissimilatie</td><td>traag</td><td>uren</td></tr></tbody></table></div>
+<p>De eerste twee hebben geen zuurstof nodig. De derde wel.</p>
 <p>De drie lossen elkaar niet af zoals lopers in een estafette. Ze werken tegelijk. Alleen het aandeel van elk verandert.</p>
 <p>Kijk in het beeld welke bron op elk moment het grootste deel levert.</p>`,
     meer: `<p>Na een sprint sta je nog minutenlang te hijgen. Je spieren doen niets meer, maar je neemt veel meer zuurstof op dan in rust. Waarom?</p>

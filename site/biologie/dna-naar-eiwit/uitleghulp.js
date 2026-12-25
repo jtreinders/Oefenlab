@@ -160,8 +160,8 @@ export const HULP = {
 <p>Het startcodon AUG legt het leesraam vast. Vanaf daar telt het ribosoom steeds drie basen verder.</p>
 <p>AUG betekent ook methionine. Elke keten begint dus met dit aminozuur.</p>`,
     meer: `<p>Het mRNA is langer dan het stuk dat wordt vertaald.</p>
-<div class="tabelvak"><table><thead><tr><th>cap</th><th>aanloop</th><th>coderend deel</th><th>uitloop</th><th>staart</th></tr></thead><tbody>
-<tr><td></td><td>niet vertaald</td><td>van AUG tot stop</td><td>niet vertaald</td><td></td></tr></tbody></table></div>
+<p class="uh-som">cap – aanloop – coderend deel – uitloop – staart</p>
+<p>Alleen het coderende deel wordt vertaald. Het loopt van AUG tot het stopcodon.</p>
 <p>In de aanloop en de uitloop zitten plekken waar eiwitten kunnen binden. Die bepalen mee hoe vaak het mRNA wordt vertaald en hoe lang het blijft bestaan.</p>
 <p>AUG kan ook midden in het coderende deel staan. Daar betekent het gewoon methionine. Het ribosoom begint bij een AUG aan het begin, niet bij elke AUG.</p>
 <p>Het eerste methionine wordt bij veel eiwitten later weer afgeknipt.</p>`
