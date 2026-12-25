@@ -13746,5 +13746,24 @@
       "aardrijkskunde/platentektonieklab/inhoud.js",
       "aardrijkskunde/platentektonieklab/stijl.css"
     ]
+  },
+  {
+    "id": "audit-2512-krachten-sleepoog",
+    "publicatiedatum": null,
+    "titel": "Krachten: kabels sluiten aan op de sleepboten",
+    "omschrijving": "De krachtkabels blijven bij elke hoek aan de zichtbare sleepogen verbonden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2310
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-samenstellen.html"
+    ]
   }
 ]
