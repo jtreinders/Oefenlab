@@ -14538,6 +14538,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": null,
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2374
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/raaklijn.js",
+      "natuurkunde/natuurwetten-modellen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-stijghoogte",
     "publicatiedatum": null,
     "titel": "Transport in planten: stijghoogte in beeld",
