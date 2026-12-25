@@ -14255,5 +14255,26 @@
       "biologie/klepregel.js",
       "biologie/hart-en-bloeddruk/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-badkuip",
+    "publicatiedatum": null,
+    "titel": "Kringlopen en Eiwitten in de cel: de badkuip in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat een korte animatie van een bad met een kraan en een afvoer. Je ziet waarom het peil gelijk blijft, waarom het stijgt met een extra kraantje en hoe het steeds halveert als de kraan dichtgaat.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Kringlopen en omslagpunten, Eiwitten in de cel",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/badkuip.js",
+      "biologie/kringlopen/uitleghulp.js",
+      "biologie/eiwitten-in-de-cel/uitleghulp.js"
+    ]
   }
 ]
