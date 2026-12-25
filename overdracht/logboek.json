@@ -14398,6 +14398,86 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-spuit-no2",
+    "publicatiedatum": null,
+    "titel": "Chemisch evenwicht: de spuit met NO₂ in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Volume kleiner een korte animatie van een afgesloten spuit met bruin gas. De zuiger gaat erin: het gas wordt eerst donkerder en daarna iets lichter, doordat het evenwicht verschuift.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2367
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/spuit.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-epsp-optellen",
+    "publicatiedatum": null,
+    "titel": "Zenuwcellen en impulsen: EPSP's optellen in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Samen over de drempel een korte animatie. Je ziet twee EPSP's die los van elkaar te klein zijn, en die samen de drempel wel halen: als ze snel na elkaar komen of tegelijk.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2365
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/summatie-animatie.js",
+      "biologie/zenuwcellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-dode-ruimte",
+    "publicatiedatum": null,
+    "titel": "Gaswisseling en hemoglobine: de dode ruimte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Dode ruimte een korte animatie. Eén teug lucht schuift als balk naar binnen en weer naar buiten. Je ziet welk deel in de longblaasjes komt en welk deel in de luchtwegen blijft staan.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhaling-vwo.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2360
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/gaswisseling/dode-ruimte.js",
+      "biologie/gaswisseling/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-pcr-rondes",
+    "publicatiedatum": null,
+    "titel": "DNA kopiëren en lezen: drie rondes PCR in beeld",
+    "omschrijving": "Bij de stap PCR staat onder Leg me meer uit een korte animatie van drie rondes. Je ziet waar elke nieuwe streng begint en stopt, en waarom er steeds meer stukken komen die precies tussen de twee primers passen.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/pcr-rondes.js",
+      "biologie/dna-kopieren/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-leesraam",
     "publicatiedatum": null,
     "titel": "Van DNA naar eiwit: het leesraam in beeld",
