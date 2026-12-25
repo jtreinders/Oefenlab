@@ -3,6 +3,7 @@
  * - Een partij die de kiesdeler niet haalt, krijgt geen zetel (ook geen restzetel).
  * - Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond.
  * - Restzetels één voor één naar het grootste gemiddelde: stemmen ÷ (zetels tot nu toe + 1).
+ * - Bij een stemmenmeerderheid zonder zetelmeerderheid: correctie volgens Kieswet P 9 (Tweede Kamer).
  * Alles rekent met hele getallen (kruiselings vermenigvuldigen), dus zonder afrondfouten.
  * Wordt ook gebruikt door het spel Verkiezingen en coalitie. Geen DOM, geen opslag.
  */
@@ -30,7 +31,7 @@ const gelijk = (va, sa, vb, sb) => va * (sb + 1) === vb * (sa + 1);
  * @param {number[]} stemmen geldige stemmen per partij
  * @param {number} zetels aantal zetels (standaard 150)
  * @returns {{totaal:number,kiesdeler:number,gehaald:boolean[],volle:number[],rest:number[],zetels:number[],
- *            restzetels:number,stappen:{partij:number,gemiddelden:(number|null)[],gelijkspel:boolean}[]}}
+ *            correctie:{naar:number,van:number,donoren:number[]}|null,restzetels:number,stappen:{partij:number,gemiddelden:(number|null)[],gelijkspel:boolean}[]}}
  */
 export function verdeel(stemmen, zetels = TWEEDE_KAMER) {
   const totaal = stemmen.reduce((a, b) => a + b, 0);
@@ -53,7 +54,26 @@ export function verdeel(stemmen, zetels = TWEEDE_KAMER) {
     stappen.push({ partij: best, gemiddelden: stemmen.map((v, i) => (gehaald[i] ? gemiddelde(v, nu[i]) : null)), gelijkspel });
     nu[best]++; rest[best]++;
   }
-  return { totaal, kiesdeler: kiesdeler(totaal, zetels), gehaald, volle, rest, zetels: nu, restzetels, stappen };
+  // P 9 geldt voor de Tweede Kamer, niet voor de Eerste Kamer (hoofdstuk U).
+  // Bewaar de ruwe D'Hondt-stappen; de correctie gebeurt pas daarna.
+  let correctie = null;
+  const meerderheid = stemmen.findIndex(v => v * 2 > totaal);
+  if (zetels === TWEEDE_KAMER && meerderheid >= 0 &&
+      nu[meerderheid] * 2 <= zetels && stappen.length) {
+    const laatste = stappen.at(-1).partij;
+    // Kleinste toegewezen gemiddelde = stemmen / definitief aantal zetels.
+    // Bij gelijke kleinste gemiddelden beslist in het echt het lot.
+    const donoren = stemmen.map((_, i) => i).filter(i =>
+      i !== meerderheid && rest[i] > 0 &&
+      stemmen[i] * nu[laatste] === stemmen[laatste] * nu[i]);
+    if (donoren.length) {
+      const van = donoren[0]; // vaste keuze voor reproduceerbare oefeningen
+      nu[van]--; rest[van]--;
+      nu[meerderheid]++; rest[meerderheid]++;
+      correctie = { naar: meerderheid, van, donoren };
+    }
+  }
+  return { totaal, kiesdeler: kiesdeler(totaal, zetels), gehaald, volle, rest, zetels: nu, restzetels, stappen, correctie };
 }
 
 /** Voorkeursdrempel Tweede Kamer: 25% van de kiesdeler. Gekozen bij méér dan de drempel. */
