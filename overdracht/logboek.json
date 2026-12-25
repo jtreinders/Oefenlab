@@ -13803,5 +13803,28 @@
     "bewijsbestanden": [
       "wiskunde/vlakke-figuren/namen.html"
     ]
+  },
+  {
+    "id": "audit-2512-industrie",
+    "publicatiedatum": null,
+    "titel": "Industriële revolutie: historische foto en model onderscheiden",
+    "omschrijving": "Bekijk een authentieke bronfoto uit 1908 in de Verenigde Staten en onderscheid de modeluitkomst van historische wetgeving.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2313
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/app.js",
+      "geschiedenis/industriele-revolutie/historisch-beeld.js",
+      "geschiedenis/industriele-revolutie/oefenen.js",
+      "geschiedenis/industriele-revolutie/beeld/bron-hine-whitnel-1908.jpg",
+      "geschiedenis/industriele-revolutie/beeld.css"
+    ]
   }
 ]
