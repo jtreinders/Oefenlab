@@ -14338,6 +14338,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-drie-cirkels",
+    "publicatiedatum": null,
+    "titel": "Platentektoniek: drie cirkels wijzen het epicentrum aan",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Gebruik het tijdsverschil een korte animatie. Rond drie meetstations groeit een cirkel tot de afstand die bij het tijdsverschil hoort. Samen wijzen de cirkels één plek aan.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2363
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/driecirkels.js",
+      "aardrijkskunde/platentektonieklab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-gelijktijdigheid",
     "publicatiedatum": null,
     "titel": "Relativiteit: gelijktijdigheid in beeld",
