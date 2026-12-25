@@ -13615,5 +13615,25 @@
       "scheikunde/energie/model.js",
       "scheikunde/periodiek-systeem/inhoud.js"
     ]
+  },
+  {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": null,
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-uitleg.js"
+    ]
   }
 ]
