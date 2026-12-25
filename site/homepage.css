@@ -200,6 +200,7 @@ footer p + p { margin-top: 8px; }
 .subject { margin:16px 0 0; border-bottom:3px solid var(--accent); padding:0 0 8px; font-size:1.35rem; overflow-wrap:anywhere; }
 .subject-info-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; width:max-content; max-width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font-weight:700; text-underline-offset:3px; }
 .subject-info-link:hover { border-color:var(--accent,#1d4fd8); }
+.subject, .topic-heading, #resultatenkop { scroll-margin-block-start: 10px; }
 .topic-heading { margin:0; font-size:1.05rem; }
 /* Knoppen naar de groepen van een vak (besluit JT 21-12-2026). */
 .groep-nav ul { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
@@ -251,6 +252,8 @@ footer p + p { margin-top: 8px; }
 
 /* Startweergave: Uitgelicht en Nieuw op Oefenlab. */
 .kaart-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.vak-uitgelicht { gap: 12px; }
+@media (min-width: 941px) { .vak-uitgelicht .kaart-rij { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .nieuw-blok { margin-top: 10px; }
 .vak-label { font-weight: 700; }
 .nieuw-datum { font-weight: 700; background: var(--tool-card); }

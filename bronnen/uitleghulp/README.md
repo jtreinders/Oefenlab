@@ -20,6 +20,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten, Vertering, opname en lever, Bloedgroepen en transplantatie, Haarvaten, lymfe en stolling, Zenuwstelsel en reflexen, Zintuigen, DNA kopiëren en lezen, Van DNA naar eiwit, Genen aan en uit, DNA veranderen en veredelen, Dissimilatie, Eiwitten in de cel, Spieren, Fotosynthese van dichtbij, Transport in planten | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
 | Natuurkunde vwo (uitrol #2275): Energiebanden en halfgeleiders, Kern- en deeltjesprocessen, Natuurwetten en modellen | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html` |
 | Spectrum van waterstof | `site/natuurkunde/spectrumlab/uitleghulp.js`; de stappen staan in `WALK` in `app.js` |
+| Gravitatie, Impuls en botsingen (uitrol #2275) | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html`. Bij Gravitatie krijgen de stappen van Newtons kanon hun ID via `kanon('id', …)` |
+| Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
+| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
+| Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
 
 ## Een lab toevoegen
 
@@ -39,10 +43,24 @@ tekst van de stap, roep aan het eind van `renderUitleg` `UitlegHulp.koppel({ gaN
 `UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`. Deze labs laden `labschil.css` niet: de drie
 regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie #2346).
 
+Een scheikundelab met de uitleg in `WALK` in `app.js` (zoals Analysetechnieken en Materialen) gaat zo: geef de stappen in `WALK`
+een `id`, schrijf `uitleghulp.js` in de map van het lab, importeer in `app.js` `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet
+`UitlegHulp.html(…)` onder de `.wstep` (niet erin: die heeft `aria-live`), roep aan het eind van `renderUitleg`
+`UitlegHulp.koppel({gaNaar: gaNaarStap})` aan en laat de start `UitlegHulp.hervat()` lezen. Een stap met `vwo: true` zet bij een sprong
+het niveau op vwo. In `controle.mjs` is dat één regel `sk('Naam', 'map')`. Ook hier staan de drie regels voor `.tabelvak` in de
+`<style>` van het lab (bij Quantummechanica in `stijl.css`).
+
+Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Quantummechanica), zet de uitvoer van
+`UitlegHulp.html(…)` dan in een eigen `<div>` tussen de staptekst en de knoppen *Vorige* en *Volgende*.
+
+Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (Gravitatie), stuur dan bij het hervatten eerst
+`window.dispatchEvent(new Event('keydown'))`: het beginscript slaat zijn klik over zodra het een toets heeft gezien.
+
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js` en `site/biologie/terugkoppeling.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Hoort ze bij één lab, zet het bestand dan in de map van dat lab
+(voorbeeld: `site/scheikunde/evenwicht/spuit.js`). Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -74,6 +92,75 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   de norm. Dan dezelfde kring zonder omkering: de waarde loopt steeds verder weg. De code en het rekenmodel staan in
   `site/biologie/terugkoppeling.js`; een lab registreert de animatie met `kringAnimatie(naam, instelling)`. De instelling kan de
   getallen van het model veranderen (norm, start, sterkte). De getallen zijn vastgelegd in `bronnen/tests/terugkoppeling.test.mjs`.
+- *Verdubbelen* (Afweer, stap De eerste keer): een vak met witte bloedcellen waarvan er een paar passen. Alleen die delen zich,
+  elke 12 uur, van 3 naar 3072 in vijf dagen. Bovenin loopt een dagteller mee, onderaan komt na elke deling een staafje.
+  De code en het rekenmodel staan in `site/biologie/verdubbelen.js`; een lab registreert de animatie met
+  `verdubbelAnimatie(naam, instelling)`. De instelling bevat de namen van de cellen en eventueel andere getallen
+  (hoeveel cellen er passen, hoeveel andere er getekend zijn, de tijd tussen twee delingen).
+  De aantallen komen uit het model en zijn vastgelegd in `bronnen/tests/verdubbelen.test.mjs`.
+- *De badkuip* (Kringlopen en omslagpunten, stappen Voorraden en Uit balans; Eiwitten in de cel, stap Aanmaak en afbraak): een bad
+  met een kraan en een afvoer. Eerst stroomt er evenveel in als uit en blijft het peil gelijk. Daarna gaat er een extra kraantje
+  open en stijgt het peil (Kringlopen), of gaat de kraan dicht en halveert het peil elke vijf minuten (Eiwitten in de cel). De code
+  en het rekenmodel staan in `site/biologie/badkuip.js`; een lab registreert de animatie met `badAnimatie(naam, instelling)`. De
+  instelling `model` bepaalt het beginpeil, de afvoer (vast of meegroeiend met het peil), het extra kraantje en of de kraan
+  dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
+  rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
+  De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *De manchetdruk zakt door de drukgolf* (Hart en bloeddruk, stap Kloppen): een grafiek met de bloeddruk als golf en de manchetdruk
+  als lijn die langzaam zakt. Het stuk van de golf boven de manchetdruk licht op. Eronder staat een streepje bij elke klop en de
+  slagader onder de manchet, die open is zolang de bloeddruk hoger is. Het kloppen begint bij de top van de golf en stopt bij het dal.
+  De code en het rekenmodel staan in `site/biologie/manchetdruk.js`; een lab registreert de animatie met
+  `manchetAnimatie(naam, instelling)`. De instelling kan de getallen van het model veranderen (sterkte van de hartslag, begin- en
+  einddruk van de manchet, aantal slagen). De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/manchetdruk.test.mjs`.
+- *Drie cirkels* (Platentektoniek en aardbevingen, stap Gebruik het tijdsverschil, onder *Leg me meer uit*): een kaart met drie
+  meetstations. Rond elk station groeit een cirkel tot de afstand die bij zijn tijdsverschil tussen P- en S-golf hoort
+  (7,5 s → 63 km, 12,5 s → 105 km, 17,5 s → 147 km). Twee cirkels laten twee plekken over, de derde wijst er één aan. De code en
+  het rekenmodel staan in `site/aardrijkskunde/platentektonieklab/driecirkels.js`; het lab registreert de animatie met
+  `cirkelAnimatie(naam, instelling)`. De instelling `model` bevat de plek van de bron, de plekken van de stations en de breedte
+  van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
+  het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
+  De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
+- *Meer oppervlak* (Vertering, opname en lever, stap Meer oppervlak): een blokje dat in elke richting doormidden wordt gesneden,
+  eerst tot 8 en dan tot 64 blokjes. Een teller toont het totale oppervlak; de buitenkant die er al was is geel, de nieuwe
+  snijvlakken zijn roze (de kleuren van het vet en van lipase in het lab). Staafjes laten na elke ronde zien hoeveel er van elk is.
+  De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
+  `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
+  De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
+- *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
+  trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
+  0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het
+  scherm, net als bij de lichtklok. De code en het rekenmodel staan in `site/natuurkunde/relativiteit/gelijktijdigheid.js`; het lab
+  registreert de animatie met `gelijktijdigAnimatie(naam, instelling)`. De instelling `model` kan de snelheid en de lengte van de
+  wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
+  vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
+- *De spuit met NO₂* (Chemisch evenwicht, stap Volume kleiner, onder *Leg me meer uit*): een afgesloten spuit met het bruine mengsel
+  2 NO₂ ⇌ N₂O₄. De zuiger gaat erin: het gas wordt donkerder (dezelfde moleculen in de helft van de ruimte) en daarna iets lichter
+  (twee NO₂ vormen één kleurloos N₂O₄), maar blijft donkerder dan aan het begin. Drie kleurstalen onder de spuit bewaren de kleur
+  van het begin, van vlak na het indrukken en van het nieuwe evenwicht. De code en het rekenmodel staan in
+  `site/scheikunde/evenwicht/spuit.js`; het lab registreert de animatie met `spuitAnimatie(naam, instelling)`. De instelling `model`
+  bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
+  Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
+  De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
+- *EPSP's optellen* (Zenuwcellen en impulsen, stap Samen over de drempel, onder *Leg me meer uit*): een neuron met twee stimulerende
+  synapsen en daaronder de potentiaal bij het begin van het axon. Vier keer hetzelfde beeld met één verschil: synaps A vuurt twee
+  keer ver uit elkaar (geen impuls) en twee keer snel achter elkaar (impuls), daarna vuren A en B na elkaar (geen impuls) en
+  tegelijk (impuls). De stippellijnen zijn de losse EPSP's, de dikke lijn is de som. De code en het rekenmodel staan in
+  `site/biologie/zenuwcellen/summatie-animatie.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar met
+  `summatieAnimatie(naam, instelling)`. De instelling bevat de letters van de synapsen en eventueel andere getallen. Het model is
+  één regel: *erbij door open synapsen, eraf door weglekken*. Een instelling waarbij de zinnen niet meer kloppen, wordt geweigerd.
+  De getallen zijn vastgelegd in `bronnen/tests/summatie-animatie.test.mjs`.
+- *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
+  De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
+  terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
+  Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
+  `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
+  instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *PCR in drie rondes* (DNA kopiëren en lezen, stap PCR, onder *Leg me meer uit*): één stuk DNA met een gele strook tussen twee
+  primers. Elke ronde gaan de strengen los, hecht op elke streng een primer en groeit daar een nieuwe streng uit, tot het eind van
+  het voorbeeld. Een teller telt de strengen per soort: oorspronkelijk, aan één kant te lang, precies tussen de primers. De code en
+  het rekenmodel staan in `site/biologie/dna-kopieren/pcr-rondes.js` (in de map van het lab, want ze hoort bij één lab); het lab
+  registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
+  Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
 
-Alle vijf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
