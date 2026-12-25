@@ -144,3 +144,28 @@ test('verbeteropgaven zijn op te lossen', () => {
     for (const id of KERN) assert.equal(status(s, id).status, 'goed', `${opgave.id}: ${id} — ${status(s, id).tekst}`);
   }
 });
+
+test('zelfde herstelprikkel: prestatie-index stijgt terwijl vermoeidheid daalt, met eigen assen',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {adaptation,sample}=await import('../../../site/biologie/trainingslab/model.js');
+  const {fmt}=await import('../../../site/lo/sportlab.js');
+  const app=readFileSync(new URL('../../../site/biologie/trainingslab/app.js',import.meta.url),'utf8');
+  const bron=app.slice(app.indexOf('function vergelijkHerstelGrafieken()'),app.indexOf('/* ---------- navigatie ---------- */'));
+  const html=new Function('adaptation','sample','fmt','palette',bron+'\nreturn vergelijkHerstelGrafieken();')(adaptation,sample,fmt,['#145b91','#9d410c']);
+  const c={type:'duur',load:70,spacing:4,sessions:1};
+  const a=adaptation(0,c), b=adaptation(2,c);
+  assert.ok(b.capacity>a.capacity && b.fatigue<a.fatigue);
+  assert.ok(html.includes(fmt(a.capacity,1)+' → '+fmt(b.capacity,1)));
+  assert.ok(html.includes(fmt(a.fatigue,1)+' → '+fmt(b.fatigue,1)));
+  assert.match(html,/Prestatie-index \(start = 100\)/);
+  assert.match(html,/Vermoeidheid \(punten\)/);
+  assert.equal((html.match(/<svg /g)||[]).length,2);
+  assert.equal((html.match(/>Fictieve tijd na prikkel</g)||[]).length,2);
+  const lijnen=[...html.matchAll(/<polyline points="([^"]+)"/g)].map(x=>x[1].split(' ').map(p=>p.split(',').map(Number)));
+  assert.equal(lijnen.length,2);
+  for(const l of lijnen){assert.equal(l.length,181);assert.equal(l[0][0],42);assert.equal(l.at(-1)[0],301);}
+  assert.ok(lijnen[0].at(-1)[1]<lijnen[0][0][1]);
+  assert.ok(lijnen[1].at(-1)[1]>lijnen[1][0][1]);
+  assert.match(UITLEG.find(s=>s.beeld==='herstel').tekst,/Zelfcheck: de vermoeidheidslijn daalt/);
+  assert.match(app,/if \(stap.beeld === 'herstel'\) tekenvlak.insertAdjacentHTML\('beforeend', vergelijkHerstelGrafieken\(\)\)/);
+});
