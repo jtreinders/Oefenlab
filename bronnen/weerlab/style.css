@@ -182,3 +182,6 @@ body[data-werkvorm="oefenen"][data-deel="berg"] #deel-berg{display:none}
 .wl-impressies figure{margin:0;min-width:0}
 .wl-impressies img{width:100%;height:auto;display:block;border-radius:.45rem}
 .wl-impressies figcaption{font-size:.875rem;line-height:1.35;margin-top:.35rem}
+.wl-stuwingsbeeld{position:relative;isolation:isolate}
+.wl-stuwingsbeeld svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wl-stuwingsstappen{padding-inline-start:1.5rem;margin:.5rem 0;display:grid;gap:.35rem}
