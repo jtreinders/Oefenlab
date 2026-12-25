@@ -14108,5 +14108,24 @@
       "biologie/trainingslab/inhoud.js",
       "biologie/trainingslab/trainen.css"
     ]
+  },
+  {
+    "id": "audit-2512-uitspraak",
+    "publicatiedatum": null,
+    "titel": "Uitspraak: luister, kijk en zeg na",
+    "omschrijving": "Gebruik dezelfde route bij twaalf klankparen in vier talen en kijk naar het bestaande mondmodel.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2338
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/uitspraak/app.js"
+    ]
   }
 ]
