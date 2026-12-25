@@ -68,7 +68,7 @@ function advancedHammer(p, t) {
   }
   const {at,duration,limit} = advancedCase;
   const seconds = Math.min(duration,t/4);
-  return {...at(seconds,p.meet/4),at,duration,seconds,limit,finished:t/4 >= duration};
+  return {...at(seconds,p.meet/4),at,duration,seconds,limit,finished:t/4 >= duration,advancing:t/4 < duration+.05};
 }
 
 export const stromingslessen = [
@@ -245,9 +245,8 @@ export const stromingslessen = [
       M('Sifonstatus',!r.siphon?'Uitstroming':!r.primed?'Lucht in leiding':r.breaks?'Hevel breekt':'Kolom intact')],
     oefenen:{uitsluiten:['Voorspelde druk bij gevulde kruin']},
     draw:dischargeView
-  }
-
-  ,{
+  },
+  {
     id:'waterslag-demping', title:'Waterslag met demping',
     summary:'Sluit de schuif. Volg de reflecties en bepaal waar de druk de dampdruk bereikt.',
     inputs:[R('lengte','Leidinglengte','m',160,50,350,5), R('sluit','Sluitingstijd','s',.18,.02,1.2,.01),
@@ -259,7 +258,7 @@ export const stromingslessen = [
       ['Reflecties doven uit','De druk bij het reservoir ligt vast. De drukgolf keert daar van teken om. Met wandwrijving worden de uitslagen na meerdere reflecties kleiner.',4,'Grafiek bij meetpunt'],
       ['Dampdruk is de grens','Bij circa 2,34 kPa absoluut kan water bij 20 °C plaatselijk verdampen. De proef stopt bij de eerste voorspelde passage. Na kolomscheiding geldt dit model voor één aaneengesloten waterkolom niet meer.',4,'Leiding en golf',{begindruk:160}]
     ],
-    resetOnInput:true, model:advancedHammer, speed:(_p,r)=>r.finished?0:1,
+    resetOnInput:true, model:advancedHammer, speed:(_p,r)=>r.advancing?1:0,
     metrics:(r,p)=>[M('Tijd na start',r.seconds,'s',3), M('Gemeten absolute druk',r.absolute/1000,'kPa abs.',1),
       M('Drukverandering',r.dp/1000,'kPa',1), M('Vloeistofsnelheid',r.v,'m/s',3),
       M('Dampdruk bij 20 °C',vaporPressure/1000,'kPa abs.',2),

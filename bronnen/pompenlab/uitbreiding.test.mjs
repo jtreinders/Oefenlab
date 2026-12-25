@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {solveNetwork,networkExample} from '../../site/techniek/pompenlab/netmodel.js';
 import {waterHammer,rhoWater,waveSpeed} from '../../site/techniek/pompenlab/stromingsmodel.js';
+import {connectionGeometry} from '../../site/techniek/pompenlab/netroutes.js';
 import {hammerExperiment,vaporPressure} from '../../site/techniek/pompenlab/waterslag-demping.js';
 
 const near = (a,b,tolerance=1e-6) => assert.ok(Math.abs(a-b)<tolerance,`${a} vs. ${b}`);
@@ -28,6 +29,25 @@ test('Negative head drives backflow, check valve and shutoff block it',()=>{
   near((.08 * Math.abs(reverse)+.02)*reverse,-8);
   assert.equal(solveNetwork(nodes,[pipe(1,2,{check:true})]).flows[0].q,0);
   assert.equal(solveNetwork(nodes,[pipe(2,1,{closed:true})]).flows[0].q,0);
+});
+
+test('A pipe avoids an unconnected node between its ports',()=>{
+  const a={x:62,y:140}, b={x:578,y:140}, outside={x:320,y:140};
+  const route=connectionGeometry(a,b,[a,b,outside]);
+  assert.match(route.path,/^M62.00 140.00 .*578.00 140.00$/);
+  assert.ok(Math.abs(route.mid.y-140)>=29);
+  assert.match(route.flowPath(true),/^M578.00 140.00/);
+});
+
+test('A check valve need not open while another pump provides the through-flow',()=>{
+  const nodes=[reservoir(1,0),junction(2),junction(3),reservoir(4,22),reservoir(5,0)];
+  const edges=[pipe(1,2,{type:'Pomp',rpm:650}),pipe(4,2,{type:'Pomp',rpm:1800}),
+    pipe(2,3),pipe(3,5),pipe(3,4,{check:true})];
+  const r=solveNetwork(nodes,edges);
+  near(r.error,0);
+  assert.equal(r.flows[0].q,0);
+  assert.ok(r.flows[1].q>0);
+  near(r.flows[1].q,r.flows[2].q);
 });
 
 test('Isolated junctions and a pumped loop conserve volume',()=>{

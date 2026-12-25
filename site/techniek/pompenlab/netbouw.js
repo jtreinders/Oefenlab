@@ -2,6 +2,7 @@ import {blue, flow, pipe, text, valveCheck} from '../machines/beeld.js';
 import {bank, metric as M} from '../machines/gegevens.js';
 import {centrifugalView} from './beeld.js';
 import {networkExample, solveNetwork} from './netmodel.js';
+import {connectionGeometry} from './netroutes.js';
 
 const number = (v, d = 2) => v.toLocaleString('nl-NL', {maximumFractionDigits:d});
 const name = node => (node.type === 'Reservoir' ? 'R' : 'K') + node.id;
@@ -17,15 +18,11 @@ function overview(graph, result, t, view) {
   const routes = edges.map((edge, i) => {
     const a = byId.get(edge.from), b = byId.get(edge.to), q = result.flows[i].q;
     const turn = Math.atan2(b.y-a.y,b.x-a.x) * 180 / Math.PI;
-    const midX = (a.x+b.x)/2, midY = (a.y+b.y)/2;
-    const [start,end] = q < 0 ? [b,a] : [a,b];
-    const d = `M${a.x} ${a.y} L${b.x} ${b.y}`;
-    const stop = .67;
-    const flowPath = `M${start.x} ${start.y} L${start.x + stop*(end.x-start.x)} ${start.y + stop*(end.y-start.y)}`;
+    const {path,flowPath,mid:{x:midX,y:midY}} = connectionGeometry(a,b,nodes);
     const symbol = edge.closed
       ? `<rect x="${midX-4}" y="${midY-13}" width="8" height="26" fill="#334155" transform="rotate(${turn} ${midX} ${midY})"/>`
       : edge.type === 'Pomp' || edge.check ? valveCheck(midX,midY,q>0,turn) : '';
-    return pipe(d,13) + symbol + (view.flow && Math.abs(q)>1e-6 ? flow(flowPath,t*Math.min(1.7,Math.abs(q)/20),blue,2.4) : '') +
+    return pipe(path,13) + symbol + (view.flow && result.error<1e-6 && Math.abs(q)>1e-6 ? flow(flowPath(q<0),t*Math.min(1.7,Math.abs(q)/20),blue,2.4) : '') +
       `<g class="machine-label"><rect x="${midX-16}" y="${midY+16}" width="32" height="20" rx="4" fill="white"/>${text((edge.type==='Pomp'?'P':'B')+edge.id,midX,midY+31)}</g>`;
   }).join('');
   const fittings = nodes.map(node => {
@@ -156,8 +153,9 @@ function builder(panel, redraw) {
     if (view.overlay === 'Pompdoorsnede') {
       const i = graph.edges.findIndex(edge=>edge.id===selectedEdge && edge.type==='Pomp');
       if (i<0) return text('Kies een pomp bij Verbindingen.',320,180);
-      const {rpm} = graph.edges[i], {q} = result.flows[i];
-      return centrifugalView({n:rpm},{q},time*rpm/1500*.58,{...view,overlay:'Geen'});
+      const {rpm} = graph.edges[i];
+      const q = result.error<1e-6 ? result.flows[i].q : 0;
+      return centrifugalView({n:rpm},{q},time*rpm/1500*.58,{...view,overlay:'Geen',flowPhase:time*.58});
     }
     return overview(graph,result,time,view);
   }};
