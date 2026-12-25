@@ -38,10 +38,36 @@ test('gelijk aan D\'Hondt en altijd precies 150 zetels (2000 willekeurige uitsla
     const u = verdeel(stemmen);
     if (u.stappen.some(s => s.gelijkspel)) continue;
     assert.equal(u.zetels.reduce((a, b) => a + b, 0), 150);
-    assert.deepEqual(u.zetels, dhondt(stemmen, 150));
+    const voorlopig = dhondt(stemmen, 150);
+    const m = stemmen.findIndex(v => v * 2 > u.totaal);
+    if (m >= 0 && voorlopig[m] === 75) {
+      const donors = stemmen.map((v, i) => i).filter(i => i !== m && voorlopig[i] > u.volle[i])
+        .sort((a, b) => stemmen[a] / voorlopig[a] - stemmen[b] / voorlopig[b] || a - b);
+      voorlopig[donors[0]]--; voorlopig[m]++;
+    }
+    assert.deepEqual(u.zetels, voorlopig);
     u.gehaald.forEach((g, i) => { if (!g) assert.equal(u.zetels[i], 0); });
     u.zetels.forEach((z, i) => assert.ok(z >= u.volle[i] && z <= u.volle[i] + u.restzetels));
   }
+});
+
+test('P 9: stemmenmeerderheid zonder zetelmeerderheid krijgt 76 zetels', () => {
+  for (const [stemmen, verwacht, naar, van] of [
+    [[5001, 4999], [76, 74], 0, 1],
+    [[4999, 5001], [74, 76], 1, 0],
+    [[1501, 1000, 500], [76, 49, 25], 0, 1],
+  ]) {
+    const u = verdeel(stemmen);
+    assert.deepEqual(u.zetels, verwacht);
+    assert.equal(u.correctie.naar, naar);
+    assert.equal(u.correctie.van, van);
+    assert.equal(u.rest.reduce((a,b)=>a+b,0), u.restzetels);
+    assert.deepEqual(u.zetels, u.volle.map((v,i)=>v+u.rest[i]));
+  }
+  assert.deepEqual(verdeel([1501,1000,500]).correctie.donoren, [1,2]);
+  assert.equal(verdeel([5000,5000]).correctie, null);
+  assert.equal(verdeel([6000,4000]).correctie, null);
+  assert.equal(verdeel([5001,4999],75).correctie, null);
 });
 
 test('net onder de kiesdeler: geen zetel, ook geen restzetel', () => {
