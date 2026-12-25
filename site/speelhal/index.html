@@ -210,7 +210,7 @@
     { id: 'daytona-usa', nieuw: '2026-12-21', titel: 'DAYTONA USA', vak: 'Arcade · racen', cats: ['natuurkunde'], neon: 'var(--oranje)', pad: 'daytona-usa/modern.html',
       uitleg: 'Race op drie circuits, van de tribunes van Speedway tot de kades van Seaside. Op touch stuur je met de joystick en rem je apart.', demo: 'weg' },
     { id: 'outlabrun', nieuw: '2026-12-19', leer: [['Oefentoetsen NaSk', 'toetslab/']], titel: 'OUTLABRUN', vak: 'Racespel · NaSk: natuurkunde en scheikunde', cats: ['natuurkunde', 'scheikunde'], neon: 'var(--oranje)', pad: 'outlabrun/',
-      uitleg: 'Scheur in je rode cabrio door 15 etappes. Kies je route en stuur door de poort met het goede antwoord.', demo: 'weg' },
+      uitleg: 'Race in je rode cabrio tegen de klok. Kies de volledige rit om routes te kiezen en met leervragen te spelen.', demo: 'weg' },
     { id: 'deeltjesstorm', leer: [['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Zouten', 'scheikunde/zouten/']], titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
     { id: 'elementenbreker', leer: [['Periodiek systeem', 'scheikunde/periodiek-systeem/index.html'], ['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
@@ -392,35 +392,51 @@
   const filter = document.getElementById('filter');
   let gekozen = 'alles';
   function kiesFilter(c) {
-    if (!filter.querySelector(`[data-cat="${c}"]`)) c = 'alles';
+    const knoppen = [...filter.querySelectorAll('button')];
+    if (!knoppen.some(b => b.dataset.cat === c)) c = 'alles';
     gekozen = c;
-    filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cat === c)));
+    knoppen.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cat === c)));
     hal.querySelectorAll('.kast').forEach(li => { li.hidden = !(c === 'alles' || li.dataset.cat.split(' ').includes(c)); });
   }
   CATS.filter(([c]) => c === 'alles' || KASTEN.some(k => hoortBij(k, c))).forEach(([c, naam]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = naam; b.dataset.cat = c; b.setAttribute('aria-pressed', String(c === 'alles'));
-    b.onclick = () => { kiesFilter(c); onthoud(); };
+    b.onclick = () => { kiesFilter(c); terugKast = null; onthoud(); };
     filter.appendChild(b);
   });
 
   /* ---------- Terugkomen: zelfde vakfilter, zelfde plek, focus op de kast waar je vandaan kwam ----------
      Alleen in sessionStorage van deze browser (niets naar een server). */
   const TERUG = 'speelhal_terug';
-  function onthoud(kast) {
-    try { sessionStorage.setItem(TERUG, JSON.stringify({ cat: gekozen, y: Math.round(window.scrollY), kast: kast || null })); } catch (e) {}
+  function leesPlek() {
+    try { return JSON.parse(sessionStorage.getItem(TERUG) || 'null'); } catch (e) { return null; }
   }
-  hal.addEventListener('click', e => { const a = e.target.closest('a[data-kast]'); if (a) onthoud(a.dataset.kast); });
-  let terug = null;
-  try { terug = JSON.parse(sessionStorage.getItem(TERUG) || 'null'); } catch (e) {}
+  const terug = leesPlek();
+  let terugKast = terug && terug.kast;
+  let scrollTimer;
+  function onthoud() {
+    clearTimeout(scrollTimer);
+    try { sessionStorage.setItem(TERUG, JSON.stringify({ cat: gekozen, y: Math.round(window.scrollY), kast: terugKast })); } catch (e) {}
+  }
+  hal.addEventListener('click', e => {
+    const a = e.target.closest('a[data-kast]');
+    if (a) { terugKast = a.dataset.kast; onthoud(); }
+  });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (terug && terug.cat) kiesFilter(terug.cat);
-  function herstelPlek() {
-    if (!terug) return;
-    window.scrollTo(0, terug.y || 0);
-    const knop = terug.kast && document.querySelector(`.munt[data-kast="${terug.kast}"]`);
+  function herstelPlek(plek) {
+    if (!plek) return;
+    terugKast = plek.kast || null;
+    window.scrollTo(0, plek.y || 0);
+    const kast = terugKast && document.getElementById('kast-' + terugKast);
+    const knop = kast && kast.querySelector('.munt[data-kast]');
     if (knop && !knop.closest('.kast').hidden) { try { knop.focus({ preventScroll: true }); } catch (e) { knop.focus(); } }
   }
-  addEventListener('scroll', () => { clearTimeout(onthoud.t); onthoud.t = setTimeout(() => onthoud(), 200); }, { passive: true });
+  addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(onthoud, 200); }, { passive: true });
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    const plek = leesPlek();
+    if (plek) { kiesFilter(plek.cat); herstelPlek(plek); }
+  });
 
   /* ---------- Demo op het scherm (attract mode) ---------- */
   let demoAan = SH.instellingen.demo && !SH.minderBeweging();
@@ -697,7 +713,7 @@
     setTimeout(klaarMet, 1600);
   }
   let geladen = false;
-  const klaar = () => { if (geladen) return; geladen = true; document.documentElement.classList.remove('laden'); herstelPlek(); aanzetten(); };
+  const klaar = () => { if (geladen) return; geladen = true; document.documentElement.classList.remove('laden'); herstelPlek(terug); aanzetten(); };
   setTimeout(klaar, 1500);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(klaar); else klaar();
 })();
