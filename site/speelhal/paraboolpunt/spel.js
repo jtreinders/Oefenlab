@@ -50,12 +50,13 @@ function nieuweWedstrijd(isDemo) {
   nieuweAanval('thuis', 'inbrengen');
 }
 /* ---------- één aanval: de standaardstart (overdracht #1901). 2 tegen 2, één bal, één ring, geen klok van 90 s en geen vragen.
-   Je medespeler speelt je aan; dan dribbel je, pass je of schiet je. Na raak, mis of balverlies: direct opnieuw, dezelfde beginsituatie. ---------- */
+   Je medespeler speelt je aan; dan dribbel je, pass je of schiet je. Na afloop wissel je tussen twee schotafstanden. ---------- */
 const AANVAL_KLOK = 14;
 const camDoel = p => Math.max(4.2, Math.min(11, LEN - (Math.min(p.z, MAX_Z_AANVAL) + RING.z) / 2));   // speler met de bal én de ring in beeld
 const serieOpslag = () => (SH.lees ? SH.lees('paraboolpunt_aanval', { beste: 0 }) : { beste: 0 }) || { beste: 0 };
 function nieuweAanvalProef(serie) {
   demo = false;
+  berichten = [];
   wed = { thuis: 0, gast: 0, helft: 1, klok: 999, aanval: 'thuis', score: serie ? serie.score : 0, reeks: 0, heet: false, schotklok: AANVAL_KLOK,
     niveau: keuze('niveau') || 'normaal', leren: false, st: { schoten: 0, raak: 0, drie: 0, vragen: 0, goed: 0 }, banner: null, formule: null, sprites: SPR.ok,
     proef: { serie: serie || { aanvallen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0 }, oordeel: null, spoor: [], einde: null, aanloop: true } };
@@ -64,10 +65,14 @@ function nieuweAanvalProef(serie) {
   maakSpelers('thuis');
   // beginsituatie: jouw medespeler (23) heeft de bal links, jij (7) staat vrij op de vleugel
   const ik = spelers[0], mede = spelers[1];
-  ik.x = 11; ik.z = 7.6; mede.x = 4; mede.z = 9.4;
+  const dichtbij = wed.proef.serie.aanvallen % 2 === 1;
+  ik.x = 11; ik.z = dichtbij ? 4.8 : 7.6; mede.x = 4; mede.z = dichtbij ? 7.6 : 9.4;
   spelers[2].x = 10.2; spelers[2].z = 5.8; spelers[3].x = 4.6; spelers[3].z = 7.6;
+  if (dichtbij) { spelers[2].x = 8.1; spelers[3].z = 5.8; }
   spelers.forEach(p => { p.tx = p.x; p.tz = p.z; });
-  geefBal(mede); laad = null; wed.pauze = 0.8; cam.focus = camDoel({ z: (ik.z + mede.z) / 2 });
+  geefBal(mede); laad = null; wed.pauze = 0.35; cam.focus = camDoel({ z: (ik.z + mede.z) / 2 });
+  $('knopFormule').hidden = $('formuleProef').hidden = true;
+  $('knopFormule').setAttribute('aria-expanded', 'false');
   wed.banner = { tekst: 'JIJ VALT AAN', sub: 'Pass of Schiet. Je hebt ' + AANVAL_KLOK + ' seconden.', t: 1.1 };
   meld('Eén aanval. Je medespeler speelt je aan. Dribbel met de pijltjes of door te slepen, pass met spatie, schiet met X: vasthouden en loslaten.');
 }
@@ -83,7 +88,7 @@ function oordeelProef(dr) {
   SH.klank && SH.klank('bijna');
   const hoe = soort === 'kort' || soort === 'ver' ? ' Laat later los.' : soort === 'lang' ? ' Laat eerder los.' : '';
   meld(P.oordeel.tekst + (soort === 'kort' || soort === 'lang' ? `: ${nl(Math.abs(verschil), 1)} meter ${soort === 'kort' ? 'voor' : 'achter'} de ring.` : '.') + hoe);
-  const dit = wed; setTimeout(() => { if (wed === dit && !wed.proef.einde) eindAanval('mis', P.oordeel.tekst); }, 1300);
+  P.afloop = 0.65;
 }
 function eindAanval(soort, tekst) {
   const P = wed.proef; if (P.einde) return;
@@ -93,11 +98,14 @@ function eindAanval(soort, tekst) {
   sr.score = wed.score;
   P.einde = { soort, tekst, t: 0 }; laad = null; inv.leeg();
   document.body.classList.add('klaar');
+  $('knopFormule').hidden = !wed.formule;
+  maat();
+  $('knopOpnieuw').focus({ preventScroll: true });
   meld(`${tekst}. ${sr.raak} van ${sr.aanvallen} aanvallen raak.` + (sr.reeks >= 2 ? ` ${sr.reeks} op rij.` : '') + ' Druk op Opnieuw, spatie of X voor een nieuwe aanval.');
 }
 function opnieuwAanval() {
   const sr = wed && wed.proef ? wed.proef.serie : null;
-  document.body.classList.remove('klaar'); nieuweAanvalProef(sr); inv.leeg(); SH.klank && SH.klank('start'); cv.focus();
+  document.body.classList.remove('klaar'); nieuweAanvalProef(sr); maat(); inv.leeg(); SH.klank && SH.klank('start'); cv.focus();
 }
 function maakSpelers(aanval) {
   const verd = aanval === 'thuis' ? 'gast' : 'thuis';
@@ -157,12 +165,12 @@ function schiet(p, v, d, h0) {
 function update(dt) {
   T += dt;
   berichten.forEach(b => b.d -= dt); berichten = berichten.filter(b => b.d > 0);
-  if (wed && wed.formule) { wed.formule.t -= dt; if (wed.formule.t <= 0) wed.formule = null; }
+  if (wed && wed.formule && !wed.proef) { wed.formule.t -= dt; if (wed.formule.t <= 0) wed.formule = null; }
   if (wed && wed.proef) {
-    // rustig meebewegen met de bal of de speler; tijdens een schot staat de camera stil (schutter, baan en ring blijven in beeld)
-    // na je worp blijft hij op de schotplek staan, ook bij raak of mis, zodat je de schutter blijft zien
-    const P0 = wed.proef, f = P0.schotZ != null && (P0.oordeel || P0.einde || bal.schot) ? { z: P0.schotZ } : (bal.houder || bal.doel || bestuurd());
-    cam.focus += (camDoel(f) - cam.focus) * Math.min(1, dt * 2.2);
+    if (scherm === 'spel' && wed.proef.schotZ == null && !wed.proef.einde) {
+      const f = bal.houder || bal.doel || bestuurd();
+      cam.focus += (camDoel(f) - cam.focus) * Math.min(1, dt * 2.2);
+    }
   } else cam.volg(bal.z, dt);
   if (!wed || (scherm !== 'spel' && scherm !== 'demo')) return;
   if (wed.banner) { wed.banner.t -= dt; if (wed.banner.t <= 0) wed.banner = null; }
@@ -175,6 +183,10 @@ function update(dt) {
       P.einde.t += dt; spelers.forEach(p => beweeg(p, 0, 0, 0, dt, 6)); if (!bal.houder) S.balStap(bal, dt, null);
       if (P.einde.t > 0.35 && (inv.isIn('schiet') || inv.isIn('actie'))) opnieuwAanval();
       return;
+    }
+    if (P.afloop > 0) {
+      P.afloop -= dt;
+      if (P.afloop <= 0) return eindAanval('mis', P.oordeel.tekst);
     }
     spelers.forEach(p => { if (p.z > MAX_Z_AANVAL) { p.z = MAX_Z_AANVAL; p.vz = Math.min(0, p.vz); } });
     if (P.vangen && bal.houder) P.vangen = false;
@@ -245,7 +257,7 @@ function balStap(dt) {
   // blok
   if (bal.schot && bal.t < 0.35) for (const v of verdedigers()) {
     if (v.armOp && v.h > 0.2 && S.afstand(v, bal) < 0.6 && bal.h < 2.7 + v.h) { /* blokken kan alleen met een sprong */ bal.vx *= -0.3; bal.vz = Math.abs(bal.vz) * 0.5 + 1; bal.vh = 1.5; bal.schot = null; geluid.stuit(1); toon('BLOK!', '#3ee8ff', 1); if (v.team === 'thuis') wed.score += 300;
-      if (wed.proef && v.team !== 'thuis' && !wed.proef.oordeel) { const P = wed.proef, dit = wed; P.oordeel = { soort: 'blok', verschil: 0, x: bal.x, z: bal.z, h: bal.h, t: 0, tekst: 'GEBLOKT' }; meld('Geblokt. Schiet als er niemand vlak voor je staat, of pass eerst.'); setTimeout(() => { if (wed === dit && !P.einde) eindAanval('mis', 'Geblokt: schiet als je vrij staat'); }, 1100); }
+      if (wed.proef && v.team !== 'thuis' && !wed.proef.oordeel) { const P = wed.proef; P.oordeel = { soort: 'blok', verschil: 0, x: bal.x, z: bal.z, h: bal.h, t: 0, tekst: 'GEBLOKT' }; meld('Geblokt. Schiet als er niemand vlak voor je staat, of pass eerst.'); P.afloop = 0.65; }
       break; }
   }
   if (bal.t < 0.15) return;
@@ -449,7 +461,8 @@ function tekenWereld(g) {
   // de parabool tijdens het mikken
   const h = bal.houder;
   if (laad && h && ikVal()) {
-    const k = 1 - Math.abs(1 - ((laad.t / 1.6) % 2)), w = worp(h, k), pts = baanPunten(h, w.v, w.d, w.h0, NIVEAU[wed.niveau].kijk + (wed.heet ? 0.3 : 0));
+    const k = 1 - Math.abs(1 - ((laad.t / 1.6) % 2)), w = worp(h, k);
+    const pts = baanPunten(h, w.v, w.d, w.h0, wed.proef ? 1 : NIVEAU[wed.niveau].kijk + (wed.heet ? 0.3 : 0));
     g.fillStyle = '#ffe14d'; pts.forEach((s, i) => { if (i % 2 === 0) g.fillRect(Math.round(s.x) - 1.5, Math.round(s.y) - 1.5, 3, 3); });
   }
 }
@@ -557,8 +570,6 @@ function tekenHUDProef(g) {
   g.fillStyle = 'rgba(8,10,24,.82)'; g.fillRect(W - 74, 3, 70, 30); S.pix(g, 'PUNTEN', W - 39, 11, 6, '#b9c3dd'); S.pix(g, String(wed.score), W - 39, 24, 7, '#fff');
   const h = bal.houder;
   if (h && h.team === 'thuis' && !P.einde) { const q = cam.punt(h.x, h.z, 0), drie = isDrie(h); g.fillStyle = drie ? '#6d28d9' : '#1d4fd8'; g.fillRect(q.x - 24, q.y + 9, 48, 14); S.tekst(g, drie ? '3 PUNTEN' : '2 PUNTEN', q.x, q.y + 16.5, 8, '#fff'); }
-  // de baanformule is extra informatie: klein, na de worp
-  if (wed.formule) { const f = wed.formule; g.fillStyle = 'rgba(8,10,24,.7)'; g.fillRect(4, H - 22, 170, 18); S.tekst(g, `baan: h = ${nl(f.a, 2)}(x − ${nl(f.p, 1)})² + ${nl(f.q, 1)}`, 89, H - 13, 8, '#ffe14d'); }
   berichten.forEach(b => S.pix(g, b.t, M, b.rij ? 112 : 96, b.rij ? 9 : 13, b.k));
   if (wed.banner && !P.einde) { g.fillStyle = 'rgba(8,10,24,.85)'; g.fillRect(M - 170, 116, 340, 42); S.pix(g, wed.banner.tekst, M, 130, 11, '#ffe14d'); if (wed.banner.sub) S.tekst(g, wed.banner.sub, M, 147, 10, '#ecf3ff'); }
   if (P.einde) {
@@ -633,7 +644,10 @@ function pauze(aan) {
 }
 window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((k === 'p' || k === 'escape') && scherm === 'spel') { pauze(true); e.preventDefault(); } else if (k === 'escape' && scherm === 'pauze') pauze(false); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(true); });
-document.querySelector('[data-knop=pauze]').addEventListener('click', () => pauze(true));
+$('knopPauze').addEventListener('click', () => pauze(true));
+$('bediening').addEventListener('keydown', e => {
+  if (e.target.matches('button:not([data-knop])') && (e.key === 'Enter' || e.key === ' ')) e.stopPropagation();
+});
 setInterval(() => { const b = document.querySelector('[data-knop=actie]'); if (b && wed) b.textContent = wed.aanval === 'thuis' ? 'PASS' : 'BLOK'; const s = document.querySelector('[data-knop=schiet]'); if (s && wed) s.disabled = wed.aanval !== 'thuis'; }, 200);
 const bewaarOpties = () => { try { SH.bewaar('paraboolpunt_opties', { leren: optie('leren'), niveau: keuze('niveau') }); } catch (x) {} };
 const zetNiveau = n => document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === n)));
@@ -641,11 +655,19 @@ document.querySelectorAll('[data-niveau]').forEach(b => { b.onclick = () => { ze
 $('leren').onclick = () => { const b = $('leren'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); bewaarOpties(); };
 if (SH.geluidKnop) SH.geluidKnop($('geluid'));
 document.querySelectorAll('[data-look]').forEach(b => { const zet = () => document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.look === 'retro') === isRetro()))); b.onclick = () => { SH.zet('look', b.dataset.look); zet(); }; zet(); });
-(() => { const o = SH.lees ? SH.lees('paraboolpunt_opties', null) : null; zetNiveau(o && o.niveau ? o.niveau : 'normaal'); $('leren').setAttribute('aria-pressed', String(o ? o.leren !== false : true)); })();
+(() => { const o = SH.lees ? SH.lees('paraboolpunt_opties', null) : null; zetNiveau(o && o.niveau ? o.niveau : 'normaal'); $('leren').setAttribute('aria-pressed', String(o ? o.leren !== false : false)); })();
 $('start').onclick = start; $('speel').onclick = startProef; $('verder').onclick = () => pauze(false); $('stoppen').onclick = toonMenu;
 $('opnieuw').onclick = start; $('naarMenu').onclick = toonMenu;
 $('knopOpnieuw').addEventListener('click', () => { if (wed && wed.proef && wed.proef.einde) opnieuwAanval(); });
 $('knopMenu').addEventListener('click', () => { toonMenu(); });
+$('knopFormule').addEventListener('click', () => {
+  const f = wed.formule; if (!f) return;
+  const p = $('formuleProef');
+  p.textContent = `h = ${nl(f.a, 2)}(x − ${nl(f.p, 1)})² + ${nl(f.q, 1)}`;
+  p.hidden = !p.hidden;
+  $('knopFormule').setAttribute('aria-expanded', String(!p.hidden));
+  maat();
+});
 $('bewaar').onclick = () => { SH.voegToe('paraboolpunt', $('letters').value, wed.score); $('eindRecord').hidden = true; vulRecords(); $('opnieuw').focus(); };
 $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar').click(); });
 
