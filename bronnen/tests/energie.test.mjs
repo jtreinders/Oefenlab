@@ -13,9 +13,9 @@ test('reactiewarmten kloppen met bekende waarden (J per mol)', () => {
   dichtbij(per('propaan'), -22.2e5);
   dichtbij(per('ethanol'), -13.67e5);
   dichtbij(per('h2s'), -5.18e5);          // 2 H₂S + 3 O₂ → 2 SO₂ + 2 H₂O(g)
-  dichtbij(per('fotosynthese'), 28.0e5);
+  dichtbij(per('fotosynthese'), 28.16e5);   // Binas 7e tabel 56: verbrandingswarmte glucose −28,16 × 10⁵
   dichtbij(per('elektrolyse'), 2.86e5);
-  dichtbij(per('kalk'), 1.78e5);
+  dichtbij(per('kalk'), 1.795e5);            // met de Binas-waarden: −6,35 − 3,935 + 12,08
   dichtbij(per('octaan'), -54.7e5);
 });
 

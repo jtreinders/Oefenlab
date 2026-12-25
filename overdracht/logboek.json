@@ -13593,5 +13593,27 @@
       "gedeeld/kernbeeld.js",
       "scheikunde/periodiek-systeem/inhoud.js"
     ]
+  },
+  {
+    "id": "binas-7e-waarden-scheikunde",
+    "publicatiedatum": null,
+    "titel": "Getallen gelijk aan Binas",
+    "omschrijving": "Zuurconstanten, elektronegativiteiten en vormingswarmten zijn gelijk gemaakt aan Binas havo/vwo (7e editie). Een S–H-binding telt nu als polair.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zuren en basen, Bindingen en roosters, Energie bij reacties",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2300
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zuren-basen/vwo-model.js",
+      "scheikunde/bindingen/model.js",
+      "scheikunde/energie/model.js",
+      "scheikunde/periodiek-systeem/inhoud.js"
+    ]
   }
 ]

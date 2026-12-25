@@ -325,7 +325,7 @@ export const CEL = {cu: {Z: 4, CN: 12, cel: 'fcc'}, fe: {Z: 2, CN: 8, cel: 'bcc'
    Vuistregel: ΔEN ≤ 0,4 apolair; tussen niet-metalen altijd een atoombinding (polair als ΔEN > 0,4);
    metaal met niet-metaal en ΔEN ≥ 1,7: ionbinding.
    ===================================================================== */
-export const EN = {h: 2.1, li: 1.0, b: 2.0, c: 2.5, n: 3.0, o: 3.5, f: 4.0, na: 0.9, mg: 1.2, al: 1.5, si: 1.8, p: 2.1, s: 2.5, cla: 3.0, k: 0.8, ca: 1.0, br: 2.8, i: 2.5};
+export const EN = {h: 2.1, li: 1.0, b: 2.0, c: 2.5, n: 3.0, o: 3.5, f: 4.0, na: 0.9, mg: 1.3, al: 1.5, si: 1.8, p: 2.2, s: 2.6, cla: 3.2, k: 0.8, ca: 1.0, br: 3.0, i: 2.7};   // Binas havo/vwo 7e editie, tabel 40A
 export const SYMBOOL = {h: 'H', li: 'Li', b: 'B', c: 'C', n: 'N', o: 'O', f: 'F', na: 'Na', mg: 'Mg', al: 'Al', si: 'Si', p: 'P', s: 'S', cla: 'Cl', k: 'K', ca: 'Ca', br: 'Br', i: 'I'};
 const METALEN = new Set(['li', 'na', 'mg', 'al', 'k', 'ca']);
 export const dEN = (a, b) => Math.round(Math.abs(EN[a] - EN[b]) * 10) / 10;
