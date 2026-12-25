@@ -42,7 +42,7 @@ regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel 
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js` en `site/biologie/badkuip.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -88,6 +88,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *De manchetdruk zakt door de drukgolf* (Hart en bloeddruk, stap Kloppen): een grafiek met de bloeddruk als golf en de manchetdruk
+  als lijn die langzaam zakt. Het stuk van de golf boven de manchetdruk licht op. Eronder staat een streepje bij elke klop en de
+  slagader onder de manchet, die open is zolang de bloeddruk hoger is. Het kloppen begint bij de top van de golf en stopt bij het dal.
+  De code en het rekenmodel staan in `site/biologie/manchetdruk.js`; een lab registreert de animatie met
+  `manchetAnimatie(naam, instelling)`. De instelling kan de getallen van het model veranderen (sterkte van de hartslag, begin- en
+  einddruk van de manchet, aantal slagen). De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/manchetdruk.test.mjs`.
 - *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
   trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
   0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het
@@ -96,5 +102,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
   vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
 
-Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle negen spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
