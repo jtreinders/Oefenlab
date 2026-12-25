@@ -14717,6 +14717,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-resus-tijdlijn",
+    "publicatiedatum": null,
+    "titel": "Bloedgroepen: waarom pas het tweede kind last heeft van resus",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het eerste kind en Het volgende kind een korte animatie. Eén tijdlijn over twee zwangerschappen laat zien dat het anti-D van de moeder de eerste keer pas na de geboorte komt, en de tweede keer al tijdens de zwangerschap.",
+    "vak": "biologie",
+    "lab": "biologie/bloedgroepen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2388
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedgroepen/resus-tijdlijn.js",
+      "biologie/bloedgroepen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-nad-taxis",
     "publicatiedatum": null,
     "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
