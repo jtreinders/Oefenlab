@@ -13687,7 +13687,9 @@
     "onderdeel": "Druk, Hefbomen en katrollen",
     "url": null,
     "type": "opgelost",
-    "prs": [],
+    "prs": [
+      2304
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
