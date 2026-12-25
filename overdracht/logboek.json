@@ -14255,5 +14255,25 @@
       "biologie/klepregel.js",
       "biologie/hart-en-bloeddruk/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-verdubbelen",
+    "publicatiedatum": null,
+    "titel": "Afweer: van een paar passende cellen naar duizenden",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De eerste keer een korte animatie. Een paar passende cellen delen zich steeds in tweeën, met een dagteller erbij. Zo zie je waarom het bij een eerste besmetting dagen duurt.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/verdubbelen.js",
+      "biologie/afweer/uitleghulp.js"
+    ]
   }
 ]
