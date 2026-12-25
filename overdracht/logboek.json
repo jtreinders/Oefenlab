@@ -13892,5 +13892,24 @@
     "bewijsbestanden": [
       "maatschappijleer/rijksbegroting/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-bestuurslagen",
+    "publicatiedatum": null,
+    "titel": "Bestuurslagen: wie beslist over je schoolroute?",
+    "omschrijving": "Vergelijk bevoegdheden van gemeente, provincie en andere bestuurslagen aan de hand van één herkenbaar voorbeeld.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/bestuurslagen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2319
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/bestuurslagen/index.html"
+    ]
   }
 ]
