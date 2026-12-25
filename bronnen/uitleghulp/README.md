@@ -141,6 +141,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
+- *EPSP's optellen* (Zenuwcellen en impulsen, stap Samen over de drempel, onder *Leg me meer uit*): een neuron met twee stimulerende
+  synapsen en daaronder de potentiaal bij het begin van het axon. Vier keer hetzelfde beeld met één verschil: synaps A vuurt twee
+  keer ver uit elkaar (geen impuls) en twee keer snel achter elkaar (impuls), daarna vuren A en B na elkaar (geen impuls) en
+  tegelijk (impuls). De stippellijnen zijn de losse EPSP's, de dikke lijn is de som. De code en het rekenmodel staan in
+  `site/biologie/zenuwcellen/summatie-animatie.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar met
+  `summatieAnimatie(naam, instelling)`. De instelling bevat de letters van de synapsen en eventueel andere getallen. Het model is
+  één regel: *erbij door open synapsen, eraf door weglekken*. Een instelling waarbij de zinnen niet meer kloppen, wordt geweigerd.
+  De getallen zijn vastgelegd in `bronnen/tests/summatie-animatie.test.mjs`.
 - *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
   De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
   terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
@@ -148,5 +156,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
 
-Alle dertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle veertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
