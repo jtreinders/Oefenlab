@@ -88,6 +88,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *EPSP's optellen* (Zenuwcellen en impulsen, stap Samen over de drempel, onder *Leg me meer uit*): een neuron met twee stimulerende
+  synapsen en daaronder de potentiaal bij het begin van het axon. Vier keer hetzelfde beeld met één verschil: synaps A vuurt twee
+  keer ver uit elkaar (geen impuls) en twee keer snel achter elkaar (impuls), daarna vuren A en B na elkaar (geen impuls) en
+  tegelijk (impuls). De stippellijnen zijn de losse EPSP's, de dikke lijn is de som. De code en het rekenmodel staan in
+  `site/biologie/zenuwcellen/summatie-animatie.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar met
+  `summatieAnimatie(naam, instelling)`. De instelling bevat de letters van de synapsen en eventueel andere getallen. Het model is
+  één regel: *erbij door open synapsen, eraf door weglekken*. Een instelling waarbij de zinnen niet meer kloppen, wordt geweigerd.
+  De getallen zijn vastgelegd in `bronnen/tests/summatie-animatie.test.mjs`.
 
-Alle zeven spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
