@@ -75,11 +75,18 @@ test('nakijken: varianten goed, typische fouten met de juiste uitleg', () => {
   mis('4-methylpentaan', s(5, [{p: 4, g: 'me'}]), /verkeerde kant/);
   mis('2-chloor-3-broombutaan', s(4, [{p: 2, g: 'Br'}, {p: 3, g: 'Cl'}]), /alfabetische/);
   mis('propanol', s(3, [{p: 2, g: 'OH'}]), /plaatsnummers/);
-  // #1138: 2-propanol telt goed voor propaan-2-ol (correctievoorschrift havo 2023-I); de rest blijft fout.
+  // Besluit JT 24-12-2026 (vervangt #1138): de oudere schrijfwijze telt bij elke stof goed, met de melding welke naam de voorkeur heeft.
   ok('2-propanol', s(3, [{p: 2, g: 'OH'}])); ok('propaan-2-ol', s(3, [{p: 2, g: 'OH'}]));
   mis('propaan-1-ol', s(3, [{p: 2, g: 'OH'}]), /verkeerde kant|plaatsnummers/);
   mis('2-propanol', s(3, [{p: 1, g: 'OH'}]), /./);
-  mis('2-butanol', s(4, [{p: 2, g: 'OH'}]), /vlak voor de uitgang/);
+  ok('2-butanol', s(4, [{p: 2, g: 'OH'}])); ok('1-propanol', s(3, [{p: 1, g: 'OH'}]));
+  assert.equal(M.controleerNaam('2-butanol', M.benoem(s(4, [{p: 2, g: 'OH'}]))).ouder, true);
+  assert.ok(!M.controleerNaam('butaan-2-ol', M.benoem(s(4, [{p: 2, g: 'OH'}]))).ouder);
+  mis('3-butanol', s(4, [{p: 2, g: 'OH'}]), /./);
+  assert.deepEqual(M.oudereNamen('but-2-een'), ['2-buteen']); assert.deepEqual(M.oudereNamen('butaan-2-on'), ['2-butanon']);
+  assert.deepEqual(M.oudereNamen('pentaan-2,3-diol'), ['2,3-pentaandiol']); assert.deepEqual(M.oudereNamen('3-methylbutaan-2-ol'), ['3-methyl-2-butanol']);
+  assert.ok(M.oudereNamen('ethaanzuur').includes('azijnzuur') && M.oudereNamen('methaanamine').includes('methylamine'));
+  assert.deepEqual(M.oudereNamen('2-methylpropaan'), []);
   mis('propaan-2-on', s(3, [{p: 2, g: 'OH'}]), /uitgang/);
   mis('2,3-methylbutaan', s(4, [{p: 2, g: 'me'}, {p: 3, g: 'me'}]), /./);
 });

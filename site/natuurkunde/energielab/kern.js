@@ -120,6 +120,8 @@ const kies=(r,a)=>a[Math.floor(r()*a.length)];
 const schud=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function keuze(r,vraag,goed,fout,extra={}){const o=[goed,...fout.filter((x,i,a)=>x!==goed&&a.indexOf(x)===i)];return {soort:'keuze',vraag,opties:schud(r,o),goed,...extra};}
 function getal(vraag,antwoord,eenheid,extra={}){return {soort:'getal',vraag,antwoord,eenheid,rel:0.02,...extra};}
+// Gebruiksduur die bij het apparaat past: een magnetron of föhn staat minuten aan, geen uren.
+const urenVoor=(r,a,lijst)=>{const max=a.uren<1?0.5:Math.max(2,a.uren*2),pas=lijst.filter(u=>u<=max);return kies(r,pas.length?pas:[0.25,0.5]);};
 const tijd=u=>u>=1?`${komma(u)} uur`:`${komma(Math.round(u*60))} minuten`;
 
 /* 1. Energie omzetten */
@@ -174,7 +176,7 @@ function genEnergie(r,nv){
   const a=kies(r,APPARATEN),inKWh=r()<.55;
   const d=deel(nv),m=maal(nv);
   if(inKWh){
-    const uren=kies(r,[0.5,1,1.5,2,3,4,6]),P=a.P,E=kwh(P,uren);
+    const uren=urenVoor(r,a,[0.25,0.5,1,1.5,2,3,4,6]),P=a.P,E=kwh(P,uren);
     return {tag:'in kWh',prompt:`De ${a.naam} (${komma(P)} W) staat ${tijd(uren)} aan.`,groot:'Hoeveel energie in kWh?',beeld:{scene:'huis',aan:[a.id],meter:true},
       stappen:[keuze(r,'Welke formule gebruik je?',formule('energie',nv),[`E = P${d}t`,`P = E${m}t`],{hint:`Kijk in Binas ${BINAS.energie[nv]}.`}),
         keuze(r,'In welke eenheden reken je, als je kWh wilt?','P in kW en t in uur',['P in W en t in s','P in W en t in uur'],{hint:'kWh betekent kilowatt maal uur.'}),
@@ -182,7 +184,7 @@ function genEnergie(r,nv){
       samen:`E = ${komma(P/1000)} kW × ${komma(uren)} h = ${komma(E)} kWh`};
   }
   const s=kies(r,[30,60,120,300,600]),P=a.P,E=P*s;
-  return {tag:'in joule',prompt:`De ${a.naam} (${komma(P)} W) staat ${s>=60?komma(s/60)+' minuten':s+' seconden'} aan.`,groot:'Hoeveel energie in joule?',beeld:{scene:'huis',aan:[a.id]},
+  return {tag:'in joule',prompt:`De ${a.naam} (${komma(P)} W) staat ${s>=60?(s===60?'1 minuut':komma(s/60)+' minuten'):s+' seconden'} aan.`,groot:'Hoeveel energie in joule?',beeld:{scene:'huis',aan:[a.id]},
     stappen:[keuze(r,'Welke formule gebruik je?',formule('energie',nv),[`E = P${d}t`,`P = E${m}t`],{hint:`Kijk in Binas ${BINAS.energie[nv]}.`}),
       ...(s>=60?[getal('Hoeveel seconden is dat?',s,'s',{hint:'1 minuut = 60 s.'})]:[]),
       getal('Bereken E in joule.',E,'J',{hint:`E = ${komma(P)} W${m}${komma(s)} s. Watt maal seconde geeft joule.`})],
@@ -208,7 +210,7 @@ function genKosten(r,nv){
   const jaar=vanaf(nv,'kb')&&r()<.45;
   // geen bedrag van minder dan een cent: kleine apparaten alleen per jaar
   if(!jaar&&a.P<60)a=kies(r,APPARATEN.filter(x=>x.P>=60));
-  const uren=kies(r,[1,2,3,4,5,8]),E=kwh(a.P,uren),dagen=jaar?365:1,K=E*dagen*prijs;
+  const uren=urenVoor(r,a,[1,2,3,4,5,8]),E=kwh(a.P,uren),dagen=jaar?365:1,K=E*dagen*prijs;
   const st=[getal(`Hoeveel kWh gebruikt de ${a.naam} ${jaar?'per dag':'in die tijd'}?`,E,'kWh',{hint:`E = ${komma(a.P/1000)} kW${maal(nv)}${komma(uren)} h`})];
   if(jaar)st.push(getal('Hoeveel kWh is dat per jaar (365 dagen)?',E*365,'kWh',{hint:'Vermenigvuldig met 365.',toon:{meter:true}}));
   st.push(getal(`Wat kost dat ${jaar?'per jaar':''} bij ${euro(prijs)} per kWh?`,K,'euro',{rel:0.02,hint:`kosten = ${komma(E*dagen)} kWh${maal(nv)}${euro(prijs)}`,euro:true}));

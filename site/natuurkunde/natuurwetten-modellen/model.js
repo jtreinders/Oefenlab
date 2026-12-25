@@ -519,7 +519,7 @@ function e3Recht() {
 function e4Raaklijn() {
   const f = kies(FUNS.slice(0, 2)), t0 = f.id === 'sinus' ? kies([0, 2, 4]) : tussen(1, 5, 1), s = f.df(t0), y0 = f.f(t0), dt = 1;
   const p1 = [t0 - dt, y0 - s * dt], p2 = [t0 + dt, y0 + s * dt];
-  return { tag: 'raaklijn', ask: `In de grafiek staat ${f.n}. Bij t = ${t0} s is de raaklijn getekend. Die gaat door (${fmt(p1[0], 2)} ; ${fmt(p1[1], 3)}) en (${fmt(p2[0], 2)} ; ${fmt(p2[1], 3)}).`,
+  return { tag: 'raaklijn', ask: `De grafiek hoort bij ${f.n.split(': ')[0].toLowerCase()}: ${f.n.split(': ')[1]}. Bij t = ${t0} s is de raaklijn getekend. Die gaat door (${fmt(p1[0], 2)} ; ${fmt(p1[1], 3)}) en (${fmt(p2[0], 2)} ; ${fmt(p2[1], 3)}).`,
     big: `Bepaal de snelheid op t = ${t0} s.`,
     steps: [{ t: 'num', kern: true, titel: 'Bepaal de steilheid van de raaklijn', hint: 'v = Δx/Δt van de raaklijn: (y₂ − y₁)/(t₂ − t₁).', label: 'v =', eenheid: 'm/s', ans: s, tol: 0.04, diag: [[y0 / t0, 'Dat is de gemiddelde snelheid vanaf t = 0. Gebruik de raaklijn.']], uitw: `v = (${fmt(p2[1], 3)} − ${fmt(p1[1], 3)})/(${fmt(2 * dt, 2)}) = ${F_(s, 'm/s')}. Met de afgeleide: ${f.afg} → ${F_(s, 'm/s')}.` }],
     scene: { type: 'raak', fun: f.id, t: t0, raak: true, stippen: [p1, p2], verberg: true }, naScene: { type: 'raak', fun: f.id, t: t0, raak: true, afgeleide: true }, res: `v = ${F_(s, 'm/s')}` };
@@ -643,7 +643,7 @@ function e6Voorwaarde(taal = 'coach') {
 function e6Tijdstap() {
   const id = kies(['veer', 'planeet', 'val']), T = { veer: 8.1, planeet: 150, val: 30 }[id];
   const goed = `dt = ${fmt(T / 500, 2)} s`;
-  return { tag: 'tijdstap', ask: `Je modelleert ${modelVan(id).n.toLowerCase()}. Het hele proces duurt ongeveer ${fmt(T, 3)} s.`, big: 'Welke tijdstap kies je?',
+  return { tag: 'tijdstap', ask: `Je maakt een model van ${{ veer: 'een massa aan een veer', planeet: 'de baan van een planeet', val: 'een val met luchtweerstand' }[id]}. Het hele proces duurt ongeveer ${fmt(T, 3)} s.`, big: 'Welke tijdstap kies je?',
     steps: [{ t: 'choice', kern: true, titel: 'Kies dt', hint: 'Je wilt honderden stappen, zodat grootheden per stap weinig veranderen. Controleer daarna met een kleinere dt of de uitkomst gelijk blijft.',
       ...opties(goed, [`dt = ${fmt(T / 3, 2)} s`, `dt = ${fmt(T, 2)} s`, `dt = ${fmt(T / 1e8, 2)} s`], { [`dt = ${fmt(T / 3, 2)} s`]: 'Dan rekent het model maar drie stappen.', [`dt = ${fmt(T, 2)} s`]: 'Eén stap voor het hele proces: dat klopt nooit.', [`dt = ${fmt(T / 1e8, 2)} s`]: 'Veel te klein: honderd miljoen stappen.' }),
       uitw: 'Een paar honderd tot duizend stappen is een goed begin. Snel veranderende grootheden vragen een kleinere dt.' }],

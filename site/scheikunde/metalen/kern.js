@@ -10,13 +10,13 @@ const coef=n=>n===1?'':n+' ';
 const ggd=(a,b)=>b?ggd(b,a%b):a;
 
 /* ---------- metalen ----------
-   soort volgt de indeling van de methode: edel / onedel / zeer onedel.
+   soort: edel / halfedel / onedel / zeer onedel. Koper is halfedel, net als kwik (besluit JT 25-12-2026, audit Vakinhoud).
    oxide: [a,b] = MₐO_b. kleur = kleur van het metaal in het beeld. */
 export const METALEN=[
   {id:'au',naam:'goud',s:'Au',soort:'edel',kleur:'#e2b93b',zwaar:false,smelt:1064},
   {id:'ag',naam:'zilver',s:'Ag',soort:'edel',kleur:'#cfd4da',zwaar:false,smelt:962},
   {id:'pt',naam:'platina',s:'Pt',soort:'edel',kleur:'#dfe2e5',zwaar:false,smelt:1768},
-  {id:'cu',naam:'koper',s:'Cu',soort:'onedel',kleur:'#c9793f',oxide:[1,1],oxideNaam:'koperoxide',oxideKleur:'#2f2a26',zwaar:false,smelt:1085},
+  {id:'cu',naam:'koper',s:'Cu',soort:'halfedel',kleur:'#c9793f',oxide:[1,1],oxideNaam:'koperoxide',oxideKleur:'#2f2a26',zwaar:false,smelt:1085},
   {id:'fe',naam:'ijzer',s:'Fe',soort:'onedel',kleur:'#9aa0a6',oxide:[2,3],oxideNaam:'ijzeroxide (roest)',oxideKleur:'#a3521f',zwaar:false,smelt:1538},
   {id:'al',naam:'aluminium',s:'Al',soort:'onedel',kleur:'#d5dadf',oxide:[2,3],oxideNaam:'aluminiumoxide',oxideKleur:'#eef0f2',zwaar:false,smelt:660,laag:true},
   {id:'zn',naam:'zink',s:'Zn',soort:'onedel',kleur:'#b8c0c8',oxide:[1,1],oxideNaam:'zinkoxide',oxideKleur:'#eceee9',zwaar:false,smelt:420,laag:true},
@@ -83,7 +83,7 @@ export function aantasting(metaalId,omgId,besch='geen'){
   if(m.laag)return {mate:.12,laag:true,uitleg:`Er ontstaat een flinterdun laagje ${m.oxideNaam}. Dat laagje sluit het metaal af, dus de corrosie stopt.`};
   const mate=Math.min(1,o.f*(m.id==='fe'?1:.55));
   const zout=omgId==='zee'?' In zeewater gaat corrosie sneller.':'';
-  return {mate,uitleg:m.id==='fe'?`IJzer roest: het reageert met zuurstof (en water) tot ijzeroxide.${zout}`:`${groot(m.naam)} oxideert langzaam: er ontstaat ${m.oxideNaam}.${zout}`};
+  return {mate,uitleg:m.id==='fe'?`IJzer roest: het reageert met zuurstof (en water) tot ijzeroxide.${zout}`:m.soort==='halfedel'?`${groot(m.naam)} is halfedel. Het wordt maar langzaam aangetast: er ontstaat ${m.oxideNaam}.${zout}`:`${groot(m.naam)} oxideert langzaam: er ontstaat ${m.oxideNaam}.${zout}`};
 }
 
 /* ---------- productie ---------- */
@@ -123,7 +123,7 @@ const keuze=(titel,goed,afl,{hint='',fb={},kern=false,na=null}={})=>({titel,type
 const groot=s=>s.startsWith('ij')?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
 
 export const LEVELS=[
-  {id:1,title:'Eigenschappen, edel en onedel',ex:'goud · ijzer · natrium',desc:'Wat hebben metalen gemeen? Welke metalen zijn edel, onedel of zeer onedel?'},
+  {id:1,title:'Eigenschappen, edel en onedel',ex:'goud · ijzer · natrium',desc:'Wat hebben metalen gemeen? Welke metalen zijn edel, halfedel, onedel of zeer onedel?'},
   {id:2,title:'Legeringen en karaat',markering:'karaat: schoolexamen',ex:'brons · messing · 14 karaat',desc:'Herken legeringen en reken met karaat.'},
   {id:3,title:'Zware metalen',ex:'lood · kwik · cadmium',desc:'Welke metalen zijn zware metalen en waarom zijn ze schadelijk?'},
   {id:4,title:'Corrosie',markering:'schoolexamen',ex:'4 Fe + 3 O₂ → 2 Fe₂O₃',desc:'Wat is corrosie? Stel de vergelijking op voor de oxidatie van een metaal.'},
@@ -148,9 +148,9 @@ function l1(){
       stappen:[keuze('Kies de beste uitleg.',`${groot(m.naam)} is zeer onedel en reageert heftig met water en zuurstof.`,[`${groot(m.naam)} is een edelmetaal en moet glimmen.`,`${groot(m.naam)} smelt anders.`,`${groot(m.naam)} is een zwaar metaal en giftig.`],{kern:true,hint:'Zeer onedele metalen reageren heftig met water. Olie sluit het metaal af.'})]};}
   const m=kies(METALEN);
   const r=RNG()<.5;
-  return {tag:'edel of onedel',ask:r?`${groot(m.naam)} (${m.s}) ligt een tijd buiten in vochtige lucht.`:`Je vergelijkt ${m.naam} met andere metalen.`,big:`Is ${m.naam} edel, onedel of zeer onedel?`,beeld:{modus:'corrosie',metaal:m.id,omg:'vochtig',tijd:0},
+  return {tag:'edel of onedel',ask:r?`${groot(m.naam)} (${m.s}) ligt een tijd buiten in vochtige lucht.`:`Je vergelijkt ${m.naam} met andere metalen.`,big:`Is ${m.naam} edel, halfedel, onedel of zeer onedel?`,beeld:{modus:'corrosie',metaal:m.id,omg:'vochtig',tijd:0},
     stappen:[keuze('Wat betekent onedel?','Het metaal wordt aangetast door zuurstof en water.',['Het metaal wordt aangetast door zuurstof en water.','Het metaal is goedkoop.','Het metaal geleidt geen stroom.','Het metaal is zacht.'],{hint:'Een edelmetaal reageert niet met lucht en water. Je vindt het soms als element in de natuur.'}),
-      keuze(`Kies voor ${m.naam}.`,m.soort,['edel','onedel','zeer onedel'],{kern:true,hint:'Edel: goud, zilver, platina. Zeer onedel: natrium, kalium, calcium, barium. De rest in dit lab is onedel.',na:{tijd:1}})]};
+      keuze(`Kies voor ${m.naam}.`,m.soort,['edel','halfedel','onedel','zeer onedel'],{kern:true,hint:'Edel: goud, zilver, platina. Halfedel: koper en kwik. Zeer onedel: natrium, kalium, calcium, barium. De rest in dit lab is onedel.',na:{tijd:1}})]};
 }
 
 /* L2 legeringen en karaat */
