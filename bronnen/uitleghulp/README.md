@@ -42,7 +42,7 @@ regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel 
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js` en `site/biologie/terugkoppeling.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js` en `site/biologie/verdubbelen.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -74,6 +74,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   de norm. Dan dezelfde kring zonder omkering: de waarde loopt steeds verder weg. De code en het rekenmodel staan in
   `site/biologie/terugkoppeling.js`; een lab registreert de animatie met `kringAnimatie(naam, instelling)`. De instelling kan de
   getallen van het model veranderen (norm, start, sterkte). De getallen zijn vastgelegd in `bronnen/tests/terugkoppeling.test.mjs`.
+- *Verdubbelen* (Afweer, stap De eerste keer): een vak met witte bloedcellen waarvan er een paar passen. Alleen die delen zich,
+  elke 12 uur, van 3 naar 3072 in vijf dagen. Bovenin loopt een dagteller mee, onderaan komt na elke deling een staafje.
+  De code en het rekenmodel staan in `site/biologie/verdubbelen.js`; een lab registreert de animatie met
+  `verdubbelAnimatie(naam, instelling)`. De instelling bevat de namen van de cellen en eventueel andere getallen
+  (hoeveel cellen er passen, hoeveel andere er getekend zijn, de tijd tussen twee delingen).
+  De aantallen komen uit het model en zijn vastgelegd in `bronnen/tests/verdubbelen.test.mjs`.
 
-Alle vijf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle zes spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
