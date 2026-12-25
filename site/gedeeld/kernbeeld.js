@@ -95,12 +95,16 @@ function pakKern(Z, N) {
   return kern;
 }
 
-/* Elektronen per periode-schil: 2, 8, 8, 18, 18, 32, 32 (zoals het periodiek systeem). */
-function schillen(Z) {
-  const cap = [2, 8, 8, 18, 18, 32, 32], uit = [];
-  let rest = Z;
-  for (const c of cap) { if (rest <= 0) break; uit.push(Math.min(c, rest)); rest -= c; }
-  return uit;
+/* Elektronen per schil (K, L, M, N …) zoals in Binas: K 2, L 8, M 18, N 32. IJzer is 2-8-14-2, koper 2-8-18-1.
+   De tabel volgt de elektronenconfiguratie van de grondtoestand (opvulvolgorde met de bekende uitzonderingen
+   zoals chroom, koper, palladium en goud). Eén teken per schil, in grondtal 36; atoomnummer 1 tot en met 118.
+   Besluit JT 24-12-2026 (audit Vakinhoud): geen schillen van 2-8-8-18 meer, dat zijn de lengtes van de perioden. */
+const SCHILLEN = '1;2;21;22;23;24;25;26;27;28;281;282;283;284;285;286;287;288;2881;2882;2892;28a2;28b2;28d1;28d2;28e2;28f2;28g2;28i1;28i2;28i3;28i4;28i5;28i6;28i7;28i8;28i81;28i82;28i92;28ia2;28ic1;28id1;28id2;28if1;28ig1;28ii;28ii1;28ii2;28ii3;28ii4;28ii5;28ii6;28ii7;28ii8;28ii81;28ii82;28ii92;28ij92;28il82;28im82;28in82;28io82;28ip82;28ip92;28ir82;28is82;28it82;28iu82;28iv82;28iw82;28iw92;28iwa2;28iwb2;28iwc2;28iwd2;28iwe2;28iwf2;28iwh1;28iwi1;28iwi2;28iwi3;28iwi4;28iwi5;28iwi6;28iwi7;28iwi8;28iwi81;28iwi82;28iwi92;28iwia2;28iwk92;28iwl92;28iwm92;28iwo82;28iwp82;28iwp92;28iwr82;28iws82;28iwt82;28iwu82;28iwv82;28iww82;28iww83;28iwwa2;28iwwb2;28iwwc2;28iwwd2;28iwwe2;28iwwf2;28iwwg2;28iwwh2;28iwwi2;28iwwi3;28iwwi4;28iwwi5;28iwwi6;28iwwi7;28iwwi8'.split(';');
+export function schillen(Z) {
+  const rij = SCHILLEN[Math.round(Z) - 1];
+  if (rij) return [...rij].map(c => parseInt(c, 36));
+  const basis = [...SCHILLEN[SCHILLEN.length - 1]].map(c => parseInt(c, 36));   // voorspelde elementen na 118: een nieuwe buitenste schil
+  return Z > SCHILLEN.length ? [...basis, Math.round(Z) - SCHILLEN.length] : [];
 }
 
 /* ---------- 3D draaien en projecteren ---------- */

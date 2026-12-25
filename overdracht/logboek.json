@@ -13573,5 +13573,25 @@
       "natuurkunde/rekenen-met-formules/kern.js",
       "scheikunde/evenwicht/model.js"
     ]
+  },
+  {
+    "id": "atoombeeld-schillen-binas",
+    "publicatiedatum": null,
+    "titel": "Atoombeeld: schillen zoals in Binas",
+    "omschrijving": "Het draaiende atoom laat de elektronen nu per schil zien zoals in Binas. IJzer heeft 2, 8, 14 en 2 elektronen. Dit geldt in zes labs, waaronder Periodiek systeem en Radioactief verval.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Atoombeeld in zes labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2299
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/kernbeeld.js",
+      "scheikunde/periodiek-systeem/inhoud.js"
+    ]
   }
 ]
