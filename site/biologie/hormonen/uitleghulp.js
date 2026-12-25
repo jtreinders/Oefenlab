@@ -1,6 +1,12 @@
 /* Hormonen en regelkringen — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { kringAnimatie } from '../terugkoppeling.js';
+
+/* Animatie bij Negatieve en Positieve terugkoppeling: dezelfde kring met en zonder omkering (zie ../terugkoppeling.js).
+   Eigen getallen, niet die van het lab of van de oefenvragen. */
+kringAnimatie('terugkoppeling');
+
 export const HULP = {
   /* ---------- Hormonen ---------- */
   'h-boodschapper': {
@@ -88,6 +94,8 @@ export const HULP = {
 <p>Loop het rondje:</p>
 <p class="uh-som">glucose stijgt → meer insuline → glucose daalt → minder insuline</p>
 <p>Ergens in het rondje keert de richting om: 'stijgt' wordt 'daalt'. Daardoor komt de waarde terug bij de norm.</p>
+<p>Volg in de animatie het signaal door de kring. Bij de − keert de richting om. Daarna zie je dezelfde kring zonder omkering. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="terugkoppeling"></div>
 <p>Twee woorden die bij elkaar horen, maar niet hetzelfde zijn:</p>
 <ul><li><b>Homeostase</b> is het resultaat: het inwendige milieu blijft ongeveer gelijk.</li>
 <li><b>Negatieve terugkoppeling</b> is de manier waarop je lichaam dat voor elkaar krijgt.</li></ul>`
@@ -96,6 +104,8 @@ export const HULP = {
     snap: `<p>'Positief' betekent hier niet 'goed'. Het betekent: het gevolg <b>versterkt</b> de oorzaak.</p>
 <p class="uh-som">meer druk → meer oxytocine → sterkere weeën → nog meer druk</p>
 <p>Nergens keert de richting om. Het wordt dus steeds sterker, als een sneeuwbal die van een berg rolt.</p>
+<p>De animatie laat eerst een kring met omkering zien. Let op het tweede deel: dezelfde kring zonder omkering. De waarde loopt dan elke ronde verder weg. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="terugkoppeling"></div>
 <p>Zo'n kring stopt niet vanzelf. Er moet iets gebeuren dat de kring doorbreekt. Hier is dat de geboorte: het kind drukt niet meer op de baarmoedermond.</p>`,
     meer: `<p>Positieve terugkoppeling is zeldzaam. Je vindt het bij processen die snel en helemaal moeten aflopen.</p>
 <ul><li><b>Bloedstolling:</b> bloedplaatjes die aan een wond blijven plakken, geven stoffen af die nog meer bloedplaatjes aantrekken.</li>
