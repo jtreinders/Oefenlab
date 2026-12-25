@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.30.0",
+  "generatorVersion": "2.31.0",
   "activeSkillCount": 169,
   "catalogCount": 162,
   "practiceReadyGoalCount": 162,
@@ -8282,9 +8282,10 @@
         {
           "source": "bronnen/rekenlab/bouwronde4u-a/rk-v-022.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie4u/integration.test.mjs"
+            "bronnen/rekenlab/integratie4u/integration.test.mjs",
+            "bronnen/rekenlab/tests/kwaliteitsronde.test.mjs"
           ],
-          "boundary": "Beide ingrediënten worden apart beoordeeld."
+          "boundary": "Schaal een recept of gebruik een deel-deelverhouding. Bij mengen komt op tier 4 de totale hoeveelheid in liters en volgt op tier 5 het geheel uit één ingrediënt."
         }
       ],
       "missing": null,
@@ -11801,9 +11802,10 @@
         {
           "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+            "bronnen/rekenlab/integratie4z/integration.test.mjs",
+            "bronnen/rekenlab/tests/kwaliteitsronde.test.mjs"
           ],
-          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+          "boundary": "Relaties tussen resthoeken bij driehoeken, een rechte lijn en een volle draai. Op de rechte lijn telt vanaf tier 4 een bekende hoek mee en op tier 5 ook een decimaal verschil."
         }
       ],
       "missing": null,
@@ -12874,9 +12876,10 @@
         {
           "source": "bronnen/rekenlab/bouwronde5a-b/index.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+            "bronnen/rekenlab/integratie5a/integration.test.mjs",
+            "bronnen/rekenlab/tests/kwaliteitsronde.test.mjs"
           ],
-          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+          "boundary": "Drie verhoudingen herkennen en uit lengtes berekenen. Op tier 5 kan combineren van mm en cm nodig zijn. Zijden en hoeken terugrekenen hebben eigen vormen."
         }
       ],
       "missing": null,

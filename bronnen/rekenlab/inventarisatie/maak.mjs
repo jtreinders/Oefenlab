@@ -13,6 +13,9 @@ const oefenrouteGereed = new Set([
 ]);
 
 const verdiepteDoelen = {
+ 'rk.m.028':'Relaties tussen resthoeken bij driehoeken, een rechte lijn en een volle draai. Op de rechte lijn telt vanaf tier 4 een bekende hoek mee en op tier 5 ook een decimaal verschil.',
+ 'rk.m.038':'Drie verhoudingen herkennen en uit lengtes berekenen. Op tier 5 kan combineren van mm en cm nodig zijn. Zijden en hoeken terugrekenen hebben eigen vormen.',
+ 'rk.v.022':'Schaal een recept of gebruik een deel-deelverhouding. Bij mengen komt op tier 4 de totale hoeveelheid in liters en volgt op tier 5 het geheel uit één ingrediënt.',
  'rk.g.028':'De corrector toetst de waarde, de volledig vereenvoudigde vorm en de gemeenschappelijke deler van een voorstel. Op de hoogste tier toetst hij ook de keuze van een gelijkwaardig voorstel.',
  'rk.m.029':'Herkennen en berekenen van straal en diameter, twee cirkels vergelijken in dezelfde eenheid en het verschil tussen de diameters bepalen.',
 };
@@ -278,6 +281,9 @@ haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is
 De kwaliteitsronde beoordeelt of hogere tiers een passende extra handeling vragen.
 Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
 Overlap levert geen automatische beheersing op een ander ID op.
+
+Zie [de nulmeting en voorbeelden](kwaliteit-oefenen.md), de [generatorfamilies per vaardigheid en tier](generatorfamilies.tsv)
+en de [resterende routes per leerjaar](leerjaren.tsv).
 
 Backlog.json houdt de resterende ontwerpdoelen bij. Zie [#886](https://github.com/jtreinders/Oefenlab/issues/886),
 [#887](https://github.com/jtreinders/Oefenlab/issues/887) en [#892](https://github.com/jtreinders/Oefenlab/issues/892).
