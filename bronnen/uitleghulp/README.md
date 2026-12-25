@@ -178,6 +178,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
   zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
 
+- *De raaklijn* (Natuurwetten en modellen, stap De raaklijn): een grafiek van een voorwerp dat optrekt (x = 0,2·t²) met een lijn door
+  twee punten. De punten schuiven naar t = 2 s toe en de lijn draait mee, tot hij de raaklijn is. De steilheid van de lijn staat
+  er steeds bij: van 1,20 m/s naar 0,80 m/s. Een balk op de tijd-as laat zien hoe kort het stuk tussen de punten nog is. De code
+  en het rekenmodel staan in `site/natuurkunde/natuurwetten-modellen/raaklijn.js`; het lab registreert de animatie met
+  `raaklijnAnimatie(naam, instelling)`. De instelling `model` bevat de grafiek (a), het moment, hoe ver de punten links en rechts
+  liggen en de afstand in elk van de zes beelden. De steilheden worden nergens ingevuld: ze zijn Δx/Δt tussen de twee punten, en
+  zijn vastgelegd in `bronnen/tests/raaklijn.test.mjs` (ook tegen de oefenvraag over de raaklijn).
+
 - *Het leesraam* (Van DNA naar eiwit, stappen Het begin en Het leesraam verschuift): de zin ZIE DAT DIT KAN NOU zonder spaties, met
   een kader om elk groepje van drie en eronder de telcijfers 1, 2, 3. Eén letter doet niet meer mee: bij *Het leesraam verschuift*
   valt de A van DAT weg en schuiven de letters erna aan, bij *Het begin* wordt de Z overgeslagen en schuiven de kaders op. Daarna
