@@ -14735,5 +14735,25 @@
       "biologie/bloedgroepen/resus-tijdlijn.js",
       "biologie/bloedgroepen/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-cyclus-sluiten",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese van dichtbij: de boekhouding van C-atomen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De cyclus sluiten een korte animatie. Elk bolletje is één C-atoom. Je ziet drie CO₂ erbij komen, zes moleculen C3 ontstaan, één C3 eruit gaan en de rest weer drie moleculen C5 worden. Een teller laat zien dat het klopt.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2386
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/cyclus-sluiten.js",
+      "biologie/fotosynthese-vwo/uitleghulp.js"
+    ]
   }
 ]
