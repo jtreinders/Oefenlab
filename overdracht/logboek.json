@@ -13784,5 +13784,24 @@
     "bewijsbestanden": [
       "wiskunde/vergelijkingen/2-balans.html"
     ]
+  },
+  {
+    "id": "audit-2512-vlakke-figuren",
+    "publicatiedatum": null,
+    "titel": "Vlakke figuren: herken eigenschappen, ook gedraaid",
+    "omschrijving": "Vergelijk een gedraaid vierkant met een rechtop vierkant en twee verschillende gelijkbenige driehoeken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2312
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/namen.html"
+    ]
   }
 ]
