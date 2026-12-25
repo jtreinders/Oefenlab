@@ -4,6 +4,8 @@
 // Eigen formulering op basis van de IKF/KNKV-spelregels korfbal (geldig vanaf 1 september 2024).
 import {verdedigd, vrijeLijnen, paalVan, puntVan, inAanvalsvak, VELD} from './regels.js';
 
+import {verdedigVergelijking} from './verdedigd-voorbeeld.js';
+
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const vrijVoor = van => actors => vrijeLijnen(actors, van, 1).filter(r => r.vrij).map(r => r.id);
 const isVerdedigd = (s, v) => actors => verdedigd(actors, s, v).verdedigd;
@@ -63,7 +65,7 @@ export const kaarten = {
       alt:'Blauw 3 heeft de bal. Het bord laat zien welke medespelers vrij zijn.'}
   ],
   verdedigd: [
-    {titel:'Verdedigd schieten', tekst:'<p>Je mag <strong>niet schieten als je verdedigd staat</strong>. Je staat verdedigd als je verdediger:</p><ol><li><strong>probeert het schot te blokkeren</strong> (actief, met een arm omhoog);</li><li>binnen <strong>armlengte</strong> staat;</li><li><strong>dichter bij de paal</strong> staat dan jij;</li><li>jou <strong>aankijkt</strong>.</li></ol><p>Kloppen alle vier? Dan telt een doelpunt niet en krijgt de verdediging een spelhervatting.</p>',
+    {titel:'Verdedigd schieten', tekst:'<p>Je mag <strong>niet schieten als je verdedigd staat</strong>. Je staat verdedigd als je verdediger:</p><ol><li><strong>probeert het schot echt te blokkeren</strong> (alleen een arm omhoog is niet genoeg);</li><li>binnen <strong>armlengte</strong> staat;</li><li>met haar of zijn romp <strong>dichter bij de paal</strong> staat dan jij;</li><li>jou <strong>aankijkt</strong>.</li></ol><p>Kloppen bij een gewone stilstaande situatie alle vier de voorwaarden en mag die speler jou verdedigen (dame tegen dame of heer tegen heer)? Dan telt een doelpunt niet en krijgt de verdediging een spelhervatting.</p>' + verdedigVergelijking(),
       bord:{stand:{A1:[.7,.36], B1:[.718,.385], bal:[.697,.33]}, nadruk:['B1'], labels:[{x:.72,y:.2,t:'verdedigd'}]},
       alt:'Oranje 1 staat binnen armlengte voor blauw 1, tussen haar en de paal.'},
     {titel:'Alleen dame tegen dame', tekst:'<p>Een <strong>dame verdedigt een dame</strong>, een <strong>heer verdedigt een heer</strong>. Een heer mag een dame niet hinderen, en andersom.</p><p>Staat er een heer voor een schietende dame, dan staat zij dus <strong>niet</strong> verdedigd. Hindert hij haar, dan is dat een overtreding.</p>',
