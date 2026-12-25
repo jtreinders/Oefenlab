@@ -166,9 +166,11 @@ function renderLesson() {
   const [title, description, photo] = steps[index];
   const photoHtml = photo ? `<figure class="praktijkfoto">
     <img src="beelden/${photo.file}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" decoding="async">
-    <figcaption>${photo.caption}<small><a href="https://commons.wikimedia.org/wiki/File:${photo.source}">${photo.author}</a>
+    <figcaption><strong>Wat zie je op de foto?</strong> ${photo.caption}<small><a href="https://commons.wikimedia.org/wiki/File:${photo.source}">${photo.author}</a>
     · <a href="https://creativecommons.org/licenses/by/${photo.license}/">CC BY ${photo.license}</a> · verkleind.</small></figcaption>
-  </figure>` : '';
+  </figure>${photo.modelNote ? `<div class="foto-model"><p><strong>Wat laat het model zien?</strong> ${photo.modelNote}</p>
+    <details><summary>${photo.selfcheck[0]}</summary><p>${photo.selfcheck[1]}</p></details>
+    <p class="limit">Achtergrond: <a href="${photo.contextUrl}">${photo.contextLabel}</a>.</p></div>` : ''}` : '';
   panel.innerHTML = `<section class="card pick"><h2>Uitleg</h2>${scenario()}</section>
     <section class="card walk" id="stappen">
       <h2 id="stapkop" tabindex="-1">Stap voor stap · ${active.title}</h2>

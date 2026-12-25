@@ -110,3 +110,6 @@ h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
 .praktijkfoto img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left;border-radius:6px}
 .praktijkfoto figcaption{margin-top:8px;line-height:1.4}
 .praktijkfoto small{display:block;margin-top:4px}
+.foto-model{border-left:3px solid var(--vak);padding:8px 12px;margin:12px 0}
+.foto-model summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+.foto-model p{margin:4px 0 8px}
