@@ -3,6 +3,7 @@
    Geen DOM. Getest met node --test bronnen/tests/zuren-basen.test.mjs.
    Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL, hoofdstuk Zuren en basen.
    ===================================================================== */
+import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 import {kleurNaam,vindIndicator,soortBijPH} from '../../gedeeld/indicatoren.js';
 
 /* ---------- oplossingen ---------- */
@@ -128,11 +129,8 @@ export function verdund(ph,keer10=1,zwak=false){
 
 /* ---------- getallen ---------- */
 export const komma=(x,d=1)=>Number(x).toFixed(d).replace('.',',');
-export function leesGetal(s){
-  if(typeof s!=='string')s=String(s??'');
-  const t=s.trim().replace(/\s+/g,'').replace(',','.').replace(/[a-zA-Z/]+$/,'');
-  if(!/^-?\d+(\.\d+)?$/.test(t))return NaN;return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal=s=>leesGedeeld(s);
 export const ongeveer=(v,a,rel=.02,abs=0)=>Number.isFinite(v)&&Math.abs(v-a)<=Math.max(abs,Math.abs(a)*rel)+1e-9;
 
 /* ---------- vraaggenerators ---------- */
@@ -366,7 +364,8 @@ export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>
 export function controleerGetal(stap,invoer){
   const v=leesGetal(invoer);
   if(!Number.isFinite(v))return {ok:false,leeg:true,msg:'Vul een getal in. Gebruik een komma of een punt.'};
-  if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0))return {ok:true};
+  // tol 0 met abs (een afgelezen verbruik) blijft streng; de rest krijgt de vmbo-marge van 5 %.
+  if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0)||(stap.tol??.02)>0&&getalGoed({antwoord:stap.goed,tol:stap.tol??.02,niveau:'vmbo'},v))return {ok:true};
   for(const [w,m] of stap.fouten||[])if(ongeveer(v,w,.02,.05))return {ok:false,msg:m};
   return {ok:false,msg:'Dat klopt niet. Kijk nog eens naar de hint.'};
 }

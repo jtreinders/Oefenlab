@@ -2,7 +2,8 @@
 // Bevat: apparaten in huis, energie en kosten, elektrisch vermogen, rendement, windvermogen en spanning,
 // en de opgavengenerators voor Oefenen. Geen DOM: getest met node (bronnen/tests/energielab.test.mjs).
 
-import {getalGoed} from '../../gedeeld/nakijken.js';
+import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {puntAanwijzing};
 
 /* ---------- niveaus en schrijfwijze ---------- */
 export const NIVEAUS=[
@@ -51,17 +52,11 @@ const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
 export const euro=x=>'€ '+komma(Math.round(x*100+1e-6)/100,2);
 // Leest "1,5", "1.5", "3 600 000", "3,6e6", "3,6 × 10^6", "3,6·10⁶", "€ 2,40".
-export function leesGetal(t){
-  let s=String(t).trim().replace(/€/g,'').replace(/\s+/g,'').replace(/−/g,'-');
-  s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(c=>({'⁻':'-','⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9})[c]).join(''));
-  s=s.replace(/(?:[x×·*])10\^?(-?\d+)/i,'e$1');
-  // 1.200,50 of 1.200 (punt als duizendtal) naast 1,5 en 1.5
-  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
-  s=s.replace(/,/g,'.');
-  if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
-  return Number(s);
-}
-export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-12);
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+// nv = het niveau van de leerling: op het vmbo is de marge minstens 5 %. Een opzoekvraag ('Zoek … op') houdt zijn eigen marge.
+export const leesGetal=t=>leesGedeeld(t);
+export const klopt=(gegeven,goed,rel=0.02,nv)=>getalGoed({antwoord:goed,tol:rel,niveau:nv==='hv'?'havo':nv},gegeven);
+export const kloptStap=(st,gegeven,nv)=>klopt(gegeven,st.antwoord,st.rel,/^Zoek /.test(st.vraag)?undefined:nv);
 // Bedragen: ook goed als het op hele centen is afgerond (€ 0,0256 → € 0,03).
 export const kloptEuro=(gegeven,goed)=>getalGoed({antwoord:goed,tol:0.02,minMarge:0,afrond:2},gegeven);
 

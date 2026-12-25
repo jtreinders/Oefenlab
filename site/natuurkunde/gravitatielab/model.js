@@ -7,6 +7,7 @@
    Het baanmodel is hetzelfde als het computermodel in de uitleg:
      vx := vx + ax*dt ; x := x + vx*dt   (eerst snelheid, dan plaats)
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 
 export const G = 6.674e-11;
 export const AE = 1.496e11;
@@ -103,21 +104,8 @@ export function fmt(x, sig = 3) {
 export const fmtE = (x, eenheid, sig = 3) => fmt(x, sig) + (eenheid ? ' ' + eenheid : '');
 
 /** Leest een getal zoals een leerling het typt: komma of punt, 6,67·10^-11, 6.67e-11, 6,67 × 10⁻¹¹, met of zonder eenheid. */
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 /** Controle van een getalantwoord met foutdiagnose. Geeft {ok, melding}. */
@@ -125,7 +113,8 @@ export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,67e-11 of 6,67·10^-11.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
