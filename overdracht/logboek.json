@@ -14396,5 +14396,25 @@
       "natuurkunde/relativiteit/gelijktijdigheid.js",
       "natuurkunde/relativiteit/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-spuit-no2",
+    "publicatiedatum": null,
+    "titel": "Chemisch evenwicht: de spuit met NO₂ in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Volume kleiner een korte animatie van een afgesloten spuit met bruin gas. De zuiger gaat erin: het gas wordt eerst donkerder en daarna iets lichter, doordat het evenwicht verschuift.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2367
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/spuit.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
   }
 ]
