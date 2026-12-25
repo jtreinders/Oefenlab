@@ -371,6 +371,30 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#results img').count(),opHome(catalog).filter(x=>x.plaatje).length);
     assert.equal(await page.locator('.image-fallback').count(),0);
   });
+  if (finalHome) await test('Nieuws laadt pas onderaan de startpagina en behoudt de focus', async () => {
+    const nieuwsPage=await browser.newPage({viewport:{width:1280,height:900}});
+    try {
+      let requests=0;
+      await nieuwsPage.route('**/wat-is-er-nieuw/berichten.json', route => {
+        requests++;
+        return route.fulfill({json:[{
+          type:'nieuw', url:'scheikunde/titreerlab.html', publicatiedatum:'2026-12-25'
+        }]});
+      });
+      await nieuwsPage.goto(url+'#vak-scheikunde');
+      await nieuwsPage.locator('#result-vak-scheikunde').waitFor();
+      assert.equal(requests,0);
+      await nieuwsPage.goto(url);
+      const alles=nieuwsPage.getByRole('link',{name:'Bekijk alle onderdelen'});
+      await alles.waitFor();
+      assert.equal(requests,0);
+      await alles.focus();
+      const nieuws=nieuwsPage.getByRole('region',{name:'Nieuw op Oefenlab'});
+      await nieuws.getByRole('link',{name:'Titreren'}).waitFor();
+      assert.equal(requests,1);
+      assert.ok(await alles.evaluate(a=>document.activeElement===a));
+    } finally { await nieuwsPage.close(); }
+  });
   await test('Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar', async () => {
     await page.route('**/img/rekenhuis.jpg',route=>route.abort());
     await page.goto(url+'#vak-rekenen');await page.reload();
