@@ -14316,5 +14316,25 @@
       "biologie/kringlopen/uitleghulp.js",
       "biologie/eiwitten-in-de-cel/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-epsp-optellen",
+    "publicatiedatum": null,
+    "titel": "Zenuwcellen en impulsen: EPSP's optellen in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Samen over de drempel een korte animatie. Je ziet twee EPSP's die los van elkaar te klein zijn, en die samen de drempel wel halen: als ze snel na elkaar komen of tegelijk.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2365
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/summatie-animatie.js",
+      "biologie/zenuwcellen/uitleghulp.js"
+    ]
   }
 ]
