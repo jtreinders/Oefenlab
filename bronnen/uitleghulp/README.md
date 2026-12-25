@@ -37,7 +37,14 @@ Een natuurkundelab met de uitleg in `index.html` (zoals Relativiteit) gaat zo: g
 `uitleghulp.js` in de map van het lab, importeer `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet `UitlegHulp.html(…)` onder de
 tekst van de stap, roep aan het eind van `renderUitleg` `UitlegHulp.koppel({ gaNaar: gaNaarStap })` aan en laat de start
 `UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`. Deze labs laden `labschil.css` niet: de drie
-regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie de issues).
+regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie #2346).
+
+## Een animatie voor meer labs
+
+Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
+`site/biologie/tegenstroom.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
+Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
 ## Controleren
 
@@ -53,6 +60,10 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
 - *De driehoek van de lichtklok* (Relativiteit, stap De gammafactor): één heenweg van het licht, getekend voor ongeveer 0,8·c.
   Het lichtpuntje gaat in de stilstaande en in de bewegende klok even snel over het scherm.
 - *Tijdlijn* (Passé composé of imparfait): een balk voor wat bezig was, een stip voor één gebeurtenis.
+- *Tegenstroom en meestroom* (Nieren, stappen Tegenstroom en Meestroom; Gaswisseling en hemoglobine, stap Tegenstroom): twee buizen
+  met een wand ertussen en de concentratie op zes plekken. Eerst dezelfde kant op, dan tegen elkaar in. De code en het rekenmodel
+  staan in `site/biologie/tegenstroom.js`; elk lab registreert de animatie met eigen namen bij de buizen (`stroomAnimatie(naam, instelling)`).
+  De getallen komen uit het model en zijn vastgelegd in `bronnen/tests/tegenstroom.test.mjs`.
 
-Beide spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle drie spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.

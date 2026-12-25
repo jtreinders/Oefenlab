@@ -1,6 +1,11 @@
 /* Nieren — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { stroomAnimatie } from '../tegenstroom.js';
+
+/* Animatie bij Tegenstroom en Meestroom: dezelfde als in Gaswisseling, met andere namen bij de buizen (zie ../tegenstroom.js). */
+stroomAnimatie('stromen-stof', { buizen: [{ naam: 'bovenste stroom', lid: 'de' }, { naam: 'onderste stroom', lid: 'de' }], stof: 'de stof' });
+
 export const HULP = {
   /* ---------- Bouw van de nier ---------- */
   'b-nier': {
@@ -106,23 +111,19 @@ export const HULP = {
 <p>Dieren in droge gebieden hebben daarom heel lange lissen. Een woestijnrat maakt urine die ongeveer vier keer zo geconcentreerd is als de sterkste urine van een mens. Het dier hoeft bijna niet te drinken. Een bever, die altijd water in de buurt heeft, heeft juist korte lissen.</p>`
   },
   'l-tegenstroom': {
-    snap: `<p>Reken het na met temperaturen. Een warme en een koude stroom lopen langs elkaar, in tegengestelde richting.</p>
-<div class="tabelvak"><table><thead><tr><th>plek</th><th>warme stroom →</th><th>← koude stroom</th></tr></thead><tbody>
-<tr><td>links</td><td>40 °C (komt binnen)</td><td>35 °C (gaat weg)</td></tr>
-<tr><td>midden</td><td>25 °C</td><td>20 °C</td></tr>
-<tr><td>rechts</td><td>10 °C (gaat weg)</td><td>5 °C (komt binnen)</td></tr></tbody></table></div>
-<p>Op elke plek is de warme stroom 5 graden warmer dan de koude ernaast. Er gaat dus overal warmte over.</p>
-<p>Het resultaat: de koude stroom vertrekt met 35 °C, bijna zo warm als de warme stroom binnenkwam. Bijna alle warmte is overgedragen.</p>`
+    snap: `<p>Bekijk het met getallen. Twee stromen lopen langs een wand die een stof doorlaat. Elk getal is de concentratie van die stof op die plek. De stroming loopt al een tijd.</p>
+<div data-uh-anim="stromen-stof"></div>
+<p>Let op het tweede deel. De bovenste stroom raakt onderweg steeds meer stof kwijt. Maar de stroom ernaast heeft daar ook minder, want die is op die plek nog maar net binnen. Zo blijft er overal een verschil, en gaat er overal stof over.</p>
+<p>Voor warmte werkt het net zo. Lees dan temperatuur waar concentratie staat: het warme bloed is overal iets warmer dan het koude bloed ernaast.</p>`
   },
   'l-meestroom': {
-    snap: `<p>Nu beginnen dezelfde twee stromen aan dezelfde kant.</p>
-<div class="tabelvak"><table><thead><tr><th>plek</th><th>warme stroom →</th><th>koude stroom →</th></tr></thead><tbody>
-<tr><td>begin</td><td>40 °C</td><td>5 °C</td></tr>
-<tr><td>midden</td><td>26 °C</td><td>19 °C</td></tr>
-<tr><td>einde</td><td>22,5 °C</td><td>22,5 °C</td></tr></tbody></table></div>
-<p>In het begin is het verschil groot en gaat er veel warmte over. Maar de stromen kruipen naar elkaar toe. Zijn ze even warm, dan stopt het.</p>
-<p>Ze komen uit op het gemiddelde: (40 + 5) : 2 = 22,5 °C. De koude stroom kan nooit warmer worden dan dat. Bij tegenstroom werd hij 35 °C.</p>`,
-    voorkennis: [{ stap: 'l-tegenstroom', tekst: 'Stap: Tegenstroom', waarom: 'Vergelijk de tabel daar met deze: dezelfde stromen, een andere richting.' }]
+    snap: `<p>Bij meestroom beginnen de twee stromen aan dezelfde kant. Dat is het eerste deel van de animatie.</p>
+<div data-uh-anim="stromen-stof"></div>
+<p>In het begin is het verschil groot en gaat er veel over. Maar de ene stroom zakt en de andere stijgt. Ze kruipen naar elkaar toe. Zijn ze gelijk, dan stopt het, ook al is de buis nog niet ten einde.</p>
+<p>Ze komen uit op het gemiddelde van de twee begingetallen:</p>
+<p class="uh-som">(100 + 10) : 2 = 55</p>
+<p>Hoger kan de onderste stroom bij meestroom niet komen. Bij tegenstroom, in het tweede deel, komt hij veel hoger uit.</p>`,
+    voorkennis: [{ stap: 'l-tegenstroom', tekst: 'Stap: Tegenstroom', waarom: 'Daar staat waarom er bij tegenstroom wel overal een verschil blijft.' }]
   },
   'l-eend': {
     snap: `<p>In de poot van de eend liggen de slagader en de ader tegen elkaar aan. Het bloed stroomt er in tegengestelde richting doorheen.</p>
