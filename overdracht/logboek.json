@@ -13826,5 +13826,28 @@
       "geschiedenis/industriele-revolutie/beeld/bron-hine-whitnel-1908.jpg",
       "geschiedenis/industriele-revolutie/beeld.css"
     ]
+  },
+  {
+    "id": "audit-2512-proefjes",
+    "publicatiedatum": null,
+    "titel": "Proefjes: oppervlaktespanning bij peper en paperclip",
+    "omschrijving": "Voorspel wat er gebeurt, bekijk daarna het beeld en vergelijk het met een echte bronfoto. De uitleg maakt duidelijk wat je wel en niet direct ziet.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2314
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/index.html",
+      "proefjes/proefjes.js",
+      "proefjes/beeld/bronnen.csv",
+      "proefjes/beeld/drijvende-paperclip-na.webp",
+      "proefjes/proefbeelden.js"
+    ]
   }
 ]

@@ -940,8 +940,8 @@
     },
     /* ===================================================== 24 */
     {
-      id: 'peper-zeep', titel: 'Peper die vlucht voor zeep',
-      kort: 'Strooi peper op water en raak het aan met een vinger met zeep. De peper schiet naar de rand.',
+      id: 'peper-zeep', titel: 'Peper en zeep',
+      kort: 'Strooi peper op water. Vergelijk wat er gebeurt met een schone vinger en een vinger met zeep.',
       vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '5 minuten',
       nodig: ['een bord met een opstaande rand', 'water', 'gemalen zwarte peper', 'afwasmiddel'],
       stappen: [
@@ -958,14 +958,14 @@
           { t: 'Er gebeurt niets, net als met een schone vinger.', fb: 'Met een schone vinger gebeurt er bijna niets. Met zeep wel.' }
         ]
       },
-      zie: 'Met een schone vinger gebeurt er bijna niets. Met zeep op je vinger schiet de peper razendsnel weg naar de rand van het bord.',
+      zie: 'Met een schone vinger gebeurt er bijna niets. Met zeep op je vinger schiet de peper snel naar de rand van het bord. Het midden is daarna bijna leeg. Je ziet de peper bewegen; de oppervlaktespanning zelf kun je niet zien.',
       waarom: 'Het wateroppervlak werkt als een strak gespannen vel: dat heet oppervlaktespanning. De peper ligt op dat vel. Zeep maakt het vel op de plek van je vinger veel minder strak. Het water verderop is nog wel strak gespannen en trekt het oppervlak naar zich toe. De peper drijft mee naar de rand.',
       dieper: 'Watermoleculen trekken elkaar sterk aan. Aan het oppervlak missen ze buren erboven; daardoor ontstaat spanning. Zeepmoleculen hebben een waterminnende kop en een waterafstotende staart. Ze gaan aan het oppervlak zitten en verlagen de spanning. Het verschil in spanning trekt het oppervlak weg (Marangoni-effect).',
       misvatting: 'Vaak hoor je: "Zeep jaagt de bacteriën weg, net als de peper." Peper is geen bacterie en zeep duwt niets weg. Handen wassen werkt anders: zeep maakt vet en vuil los, en met afspoelen gaat het weg.',
       probeer: ['Werkt het een tweede keer in hetzelfde water? Waarom (niet)?', 'Probeer het met kaneel, glitters of talkpoeder.', 'Wat gebeurt er met een druppel olie in plaats van zeep?'],
       veilig: ['Wrijf geen peper of zeep in je ogen. Was je handen na afloop.'],
       past: [['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/'], ['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder']],
-      docent: 'Werkt maar één keer per bord water: daarna zit er overal zeep. Goede opstap naar de bouw van zeepmoleculen (kop en staart) en micellen.',
+      docent: 'Gebruik bij elke herhaling vers water en een schoon bord; zeep die al op het water zit verzwakt het verschil in oppervlaktespanning. Goede opstap naar de bouw van zeepmoleculen (kop en staart) en micellen.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="130" rx="135" ry="70"/><ellipse class="w" cx="160" cy="130" rx="110" ry="54"/>' + '<g class="pe">' + Array.from({ length: 70 }, (_, i) => { const a = i * 2.4, r = 6 + (i % 10) * 9.5; return `<circle cx="${(160 + Math.cos(a) * r).toFixed(0)}" cy="${(130 + Math.sin(a) * r * 0.48).toFixed(0)}" r="1.8"/>`; }).join('') + '</g>' +
           '<path class="hu" d="M180 30 q-10 50 -20 85 q8 6 14 0 q10 -40 22 -80z"/>' + tekst(250, 40, 'vinger met zeep')),
@@ -1151,15 +1151,15 @@
     },
     /* ===================================================== 30 */
     {
-      id: 'drijvende-paperclip', titel: 'Een paperclip die drijft',
-      kort: 'IJzer zinkt in water. Toch kun je een paperclip op het water laten liggen.',
+      id: 'drijvende-paperclip', titel: 'Een paperclip op water',
+      kort: 'Wat gebeurt er als je een metalen paperclip eerst laat vallen en daarna heel voorzichtig op het water legt?',
       vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '5 minuten',
       nodig: ['een kom water', 'een paar metalen paperclips', 'een vork of een velletje wc-papier', 'afwasmiddel'],
       stappen: [
         'Laat eerst een paperclip gewoon in het water vallen.',
         'Leg een tweede paperclip plat op een vork of op een velletje wc-papier.',
         'Laat de vork of het papiertje heel voorzichtig onder het water zakken. Het papiertje zinkt vanzelf.',
-        'Kijk naar het water rond de paperclip. Raak daarna het water aan met een vinger met afwasmiddel.'
+        'Kijk van de zijkant naar het water rond de paperclip. Raak daarna het water een stukje van de clip af aan met een druppeltje afwasmiddel.'
       ],
       voorspel: {
         vraag: 'Wat doet de voorzichtig neergelegde paperclip?',
@@ -1169,14 +1169,14 @@
           { t: 'Hij zakt langzaam, als een veertje.', fb: 'Hij zakt niet: hij blijft liggen tot je het oppervlak verstoort.' }
         ]
       },
-      zie: 'De paperclip blijft liggen. Rond de clip zie je een kuiltje in het water. Komt er zeep bij, dan zakt hij meteen naar de bodem.',
-      waarom: 'Staal is veel dichter dan water en zou dus moeten zinken. Maar watermoleculen trekken elkaar sterk aan. Aan het oppervlak vormen ze een soort strak vel: oppervlaktespanning. De dunne paperclip duwt een kuiltje in dat vel, maar prikt er niet doorheen. Zeep maakt het vel veel zwakker. Dan zakt de paperclip er dwars doorheen.',
-      dieper: 'De paperclip drijft hier niet door opwaartse kracht (Archimedes), maar wordt gedragen door de oppervlaktespanning langs de rand van het kuiltje. Schaatsenrijders (insecten) lopen op dezelfde manier over water. Zeepmoleculen gaan aan het oppervlak zitten en verlagen de spanning.',
-      misvatting: 'Vaak hoor je: "Een paperclip is zo licht dat hij drijft." Licht is hij wel, maar staal is zwaarder dan water. Het is de oppervlaktespanning die hem draagt.',
+      zie: 'Als je de paperclip voorzichtig neerlegt, kan hij op het water blijven. Rond de clip zie je een kuiltje van het water. Door afwasmiddel kan de clip naar de bodem zakken.',
+      waarom: 'Staal heeft een veel grotere dichtheid dan water. Een volledig ondergedompelde paperclip zinkt. Aan het wateroppervlak helpt oppervlaktespanning om de clip te dragen: het oppervlak buigt rond de clip, als een gespannen vlies. Het is geen echt vlies. Afwasmiddel verlaagt de oppervlaktespanning, zodat de clip kan zinken.',
+      dieper: 'De oppervlaktespanning langs de gebogen waterlijn levert een opwaartse krachtcomponent; ook de druk van het verplaatste water (opwaartse kracht) draagt bij. Samen kunnen die krachten het gewicht van de clip compenseren. Schaatsenrijders profiteren ook van oppervlaktespanning. Zeepmoleculen verlagen de oppervlaktespanning.',
+      misvatting: 'Vaak hoor je: "Een paperclip is zo licht dat hij drijft." Het gewicht alleen is niet beslissend. Staal heeft een grotere dichtheid dan water; oppervlaktespanning is hier essentieel.',
       probeer: ['Hoeveel paperclips krijg je drijvend op één kom water?', 'Vul een glas tot de rand en tel hoeveel muntjes erbij kunnen voordat het overloopt. Kijk naar de bolling.', 'Probeer het met zout water of met warm water.'],
       veilig: ['Geen bijzonderheden.'],
       past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/']],
-      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes). Combineer met "Peper die vlucht voor zeep" en een overvol glas water: drie keer oppervlaktespanning, drie keer zeep.',
+      docent: 'Bronnen: Crazy Science Teacher Resource Kit (R. Scholes), Colorado State University Physics Demonstrations: Floating Paperclip en USGS: Surface Tension and Water. Combineer met "Peper en zeep" en een overvol glas water: drie keer oppervlaktespanning, drie keer zeep.',
       tek: { voor: paperclipBeeld(false), na: paperclipBeeld(true) },
       alt: { voor: 'Een metalen paperclip wordt plat bij het oppervlak van een kom water gehouden.', na: 'Eén paperclip ligt op de bodem. De andere rust in een ondiep kuiltje in het wateroppervlak. Een inzet vergroot dat kuiltje.' }
     },
