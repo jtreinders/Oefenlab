@@ -563,6 +563,41 @@ function contrast(foreground, background) {
     }
     await page.goto(url);
   });
+  if (finalHome) await test('Installatie op verzoek met manifest en behoud van het gekozen vak', async () => {
+    const installPage=await browser.newPage({viewport:{width:390,height:844}});
+    try {
+      await installPage.goto(url+'#vak-scheikunde');
+      const manifestUrl=await installPage.locator('link[rel="manifest"]').evaluate(link=>link.href);
+      const manifest=await (await installPage.request.get(manifestUrl)).json();
+      assert.equal(manifest.display,'standalone');
+      assert.equal(new URL(manifest.start_url,manifestUrl).href,base+'/');
+      for(const size of ['192x192','512x512']){
+        const icon=manifest.icons.find(icon=>icon.sizes===size&&icon.purpose==='any');
+        assert.equal((await installPage.request.get(new URL(icon.src,manifestUrl).href)).status(),200);
+      }
+      const details=installPage.locator('#installeren');
+      assert.equal(await details.getAttribute('open'),null);
+      await installPage.locator('#q').fill('buffers');
+      await installPage.locator('.home-menu summary').press('Enter');
+      await installPage.getByRole('link',{name:'Oefenlab installeren'}).press('Enter');
+      assert.notEqual(await details.getAttribute('open'),null);
+      assert.equal(await installPage.locator('#q').inputValue(),'buffers');
+      assert.equal(new URL(installPage.url()).hash,'#vak-scheikunde');
+      assert.match(await details.innerText(),/Je oude voortgang blijft in Safari/);
+      const knop=installPage.getByRole('button',{name:'Installeer Oefenlab'});
+      assert.equal(await knop.isVisible(),false);
+      await installPage.evaluate(()=>{
+        window.installatiepogingen=0;
+        const aanbod=new Event('beforeinstallprompt',{cancelable:true});
+        aanbod.prompt=async()=>{window.installatiepogingen++;return {outcome:'accepted'};};
+        window.dispatchEvent(aanbod);
+      });
+      assert.equal(await installPage.evaluate(()=>window.installatiepogingen),0);
+      await knop.press('Enter');
+      assert.equal(await installPage.evaluate(()=>window.installatiepogingen),1);
+      assert.ok(await details.locator('summary').evaluate(e=>e===document.activeElement));
+    } finally { await installPage.close(); }
+  });
   if(finalHome) await test('Touch, landscape, geblokkeerde opslag en submap blijven bruikbaar', async () => {
     const mobile=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true});
     await mobile.addInitScript(()=>{
