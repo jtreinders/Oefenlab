@@ -14677,6 +14677,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-opstaan",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: de regelkring van de bloeddruk in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De regelkring een korte animatie. Je staat op uit bed en je bloeddruk daalt. Je volgt de impulsen van de drukreceptor naar de hersenstam en verder naar hart en vaten, tot de bloeddruk terug is.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2390
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/regelkring-bloeddruk.js",
+      "biologie/zenuwstelsel/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-stukken-tellen",
     "publicatiedatum": null,
     "titel": "DNA veranderen: hoeveel stukken geeft een knip?",
