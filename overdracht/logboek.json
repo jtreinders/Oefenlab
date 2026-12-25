@@ -14255,5 +14255,25 @@
       "biologie/klepregel.js",
       "biologie/hart-en-bloeddruk/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-terugkoppeling",
+    "publicatiedatum": null,
+    "titel": "Hormonen: terugkoppeling in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Negatieve en Positieve terugkoppeling een korte animatie. Een signaal gaat drie keer een regelkring rond. Met omkering komt de waarde terug bij de norm, zonder omkering loopt ze steeds verder weg.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2349
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/terugkoppeling.js",
+      "biologie/hormonen/uitleghulp.js"
+    ]
   }
 ]
