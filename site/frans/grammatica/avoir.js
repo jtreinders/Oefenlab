@@ -6,13 +6,15 @@ export default {
   uitleg: {
     wat: '<i>Avoir</i> betekent <b>hebben</b>. Het is onregelmatig: elke persoon heeft een eigen vorm. Je gebruikt het ook voor leeftijd, honger en dorst: <i lang="fr">j\'ai douze ans, j\'ai faim</i>.',
     tabel: [['j\'', '<b>ai</b>', 'ik heb'], ['tu', '<b>as</b>', 'jij hebt'], ['il, elle, on', '<b>a</b>', 'hij, zij heeft / we hebben'], ['nous', '<b>avons</b>', 'wij hebben'], ['vous', '<b>avez</b>', 'jullie hebben / u hebt'], ['ils, elles', '<b>ont</b>', 'zij hebben']],
-    stappen: ['Zoek het onderwerp van de zin.', 'Is het een voornaamwoord (je, tu, il …)? Kies de vorm uit de tabel.', 'Is het één persoon of ding (mon frère, le chat)? Kies <b>a</b>.', 'Zijn het er meer (mes parents)? Kies <b>ont</b>.'],
+    stappen: ['Zoek het onderwerp van de zin.', 'Is het een voornaamwoord (je, tu, il …)? Kies de vorm uit de tabel.', 'Is het één persoon of ding (mon frère, le chat)? Kies <b>a</b>.', 'Zijn het er meer (mes parents)? Kies <b>ont</b>. In het Frans gebruik je ook avoir voor je leeftijd: letterlijk “ik heb dertien jaar”.'],
     letop: ['<b>Je</b> wordt <b>j\'</b> voor een klinker: <i lang="fr">j\'ai</i>, niet <i>je ai</i>.', '<b>A</b> (heeft) schrijf je zonder accent. <b>À</b> met accent is een ander woord (naar, in, om).', '<b>Ont</b> (hebben) en <b>sont</b> (zijn) lijken op elkaar. Let op de s.'],
     voorbeelden: [
       { zin: '[J\'ai] un chat.', tekst: 'Het onderwerp is <b>je</b>. Daar hoort <b>ai</b> bij: <b>j\'ai</b>.' },
       { zin: 'Elle [a] deux frères.', tekst: 'Het onderwerp is <b>elle</b>. Dus <b>a</b>.' },
       { zin: 'Nous [avons] un test demain.', tekst: 'Het onderwerp is <b>nous</b>. Dus <b>avons</b>.' },
-      { zin: 'Mes amis [ont] un chien.', tekst: '<i>Mes amis</i> zijn er meer (ils). Dus <b>ont</b>.' }
+      { zin: 'Mes amis [ont] un chien.', tekst: '<i>Mes amis</i> zijn er meer (ils). Dus <b>ont</b>.' },
+      { zin: 'Tu [as] quel âge?', tekst: 'Vraag: hoe oud ben je? <i lang="fr">Âge</i> betekent leeftijd. Je gebruikt <b>as</b> bij <i>tu</i>. Een andere vraagvorm is <i lang="fr">Quel âge as-tu ?</i>' },
+      { zin: '[J\'ai] treize ans.', tekst: 'Antwoord: ik ben dertien jaar. In het Frans letterlijk: ik <b>heb</b> dertien jaar. <i lang="fr">Ans</i> betekent jaren. Dus <b>j\'ai</b>, niet <i>je suis</i>.' }
     ]
   },
   stappen: [

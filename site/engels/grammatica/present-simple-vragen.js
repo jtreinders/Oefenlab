@@ -10,12 +10,12 @@ export default {
   uitleg: {
     wat: 'In de present simple maak je een <b>vraag</b> met <b>do</b> of <b>does</b>. Een <b>ontkenning</b> maak je met <b>don\'t</b> of <b>doesn\'t</b>. Het werkwoord erachter blijft heel: zonder -s.',
     tabel: [['I, you, we, they', '<b>Do</b> you play?', 'I <b>don\'t</b> play.'], ['he, she, it', '<b>Does</b> she play?', 'She <b>doesn\'t</b> play.']],
-    stappen: ['Zoek het onderwerp van de zin.', 'He, she of it? Gebruik <b>does</b> of <b>doesn\'t</b>.', 'Anders gebruik je <b>do</b> of <b>don\'t</b>.', 'Het werkwoord daarna krijgt nooit een -s.'],
+    stappen: ['Zoek het onderwerp van de zin.', 'He, she of it? Gebruik <b>does</b> of <b>doesn\'t</b>.', 'Anders gebruik je <b>do</b> of <b>don\'t</b>.', 'Na <b>do, does, don\'t</b> of <b>doesn\'t</b> gebruik je het hele werkwoord zonder to en zonder -s.'],
     letop: ['De -s zit al in <i>does</i>: <i lang="en">Does she play?</i>, niet <i>Does she plays?</i>', '<i>Don\'t</i> is kort voor <i>do not</i>; <i>doesn\'t</i> voor <i>does not</i>.', 'Bij <i>to be</i> gebruik je geen do: <i lang="en">Are you ready?</i>'],
     voorbeelden: [
       { zin: '[Do] you like pizza?', tekst: 'Vraag met <b>you</b>: begin met <b>Do</b>.' },
       { zin: '[Does] he play football?', tekst: 'Vraag met <b>he</b>: begin met <b>Does</b>. <i>Play</i> krijgt geen -s.' },
-      { zin: 'She [doesn\'t] eat meat.', tekst: 'Ontkenning met <b>she</b>: <b>doesn\'t</b> + eat.' }
+      { zin: 'She [doesn\'t] eat meat.', tekst: 'Ontkenning met <b>she</b>: <b>doesn\'t</b> + eat. Zet één mededelende zin om:<br><span lang="en">She <b>plays</b>.</span> — mededeling.<br><span lang="en"><b>Does</b> she <b>play</b>?</span> — vraag.<br><span lang="en">She <b>doesn\'t</b> <b>play</b>.</span> — ontkenning.<br>De persoon blijft <i>she</i>. De -s verhuist naar <i>does</i>; daarna staat <i>play</i>.' }
     ]
   },
   stappen: [

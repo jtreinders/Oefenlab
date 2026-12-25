@@ -6,14 +6,14 @@ export default {
     nicht: 'Je ontkent een <b>werkwoord, een bijvoeglijk naamwoord</b> of een woord met <i lang="de">der, die, das, mein</i>. Gebruik <b>nicht</b>. Het is het Nederlandse <i>niet</i>.'
   },
   uitleg: {
-    wat: 'Het Duits heeft twee woorden voor de ontkenning, net als het Nederlands: <b>kein</b> (geen) en <b>nicht</b> (niet). Als je in het Nederlands <i>geen</i> zegt, is het in het Duits <b>kein</b>.',
+    wat: 'Het Duits heeft twee woorden voor de ontkenning, net als het Nederlands: <b>kein</b> (geen) en <b>nicht</b> (niet). Kijk eerst welk deel van de Duitse zin je ontkent. <b>Kein</b> vervangt een onbepaald lidwoord of staat vóór een zelfstandig naamwoord zonder lidwoord; <b>nicht</b> ontkent bijvoorbeeld een handeling of eigenschap.',
     tabel: [['Ich habe <b>ein</b> Auto.', 'Ich habe <b>kein</b> Auto.', 'geen'], ['Ich habe Zeit.', 'Ich habe <b>keine</b> Zeit.', 'geen'], ['Ich komme.', 'Ich komme <b>nicht</b>.', 'niet'], ['Das ist schön.', 'Das ist <b>nicht</b> schön.', 'niet']],
-    stappen: ['Zeg de zin in het Nederlands: is het <i>geen</i> of <i>niet</i>?', '<i>Geen</i>: <b>kein</b>. Vrouwelijk of meervoud: <b>keine</b>.', '<i>Niet</i>: <b>nicht</b>.'],
+    stappen: ['Welk zinsdeel ontken je?', 'Een zelfstandig naamwoord met ein/eine of zonder lidwoord? Gebruik een vorm van <b>kein</b>. Kijk naar geslacht, getal en naamval.', 'Een werkwoord, eigenschap of bepaald zinsdeel? Gebruik <b>nicht</b>. Nederlands niet/geen helpt als controle.'],
     letop: ['<b>Kein</b> krijgt dezelfde uitgangen als <i>ein</i>: <i lang="de">kein Hund, keine Katze</i>.', 'Bij een mannelijk lijdend voorwerp wordt het <b>keinen</b>: <i lang="de">Ich habe keinen Hund.</i>', '<b>Nicht</b> staat meestal vóór het woord dat je ontkent, of aan het einde van de zin.'],
     voorbeelden: [
       { zin: 'Ich habe [keine] Zeit.', tekst: '<i>Zeit</i> is een zelfstandig naamwoord zonder lidwoord en vrouwelijk: <b>keine</b>.' },
       { zin: 'Er kommt heute [nicht].', tekst: 'Je ontkent het werkwoord <i>kommt</i>: <b>nicht</b>.' },
-      { zin: 'Das ist [kein] Hund.', tekst: '<i>Ein Hund</i> wordt <b>kein</b> Hund.' }
+      { zin: 'Das ist [kein] Hund.', tekst: '<i>Ein Hund</i> wordt <b>kein</b> Hund. Vergelijk:<br><span lang="de">Ich habe <b>einen Hund</b> → Ich habe <b>keinen Hund</b>.</span> Je ontkent het onbepaalde naamwoord (mannelijk lijdend voorwerp: <i>keinen</i>).<br><span lang="de">Ich mag den Hund <b>nicht</b>.</span> Je ontkent het leuk vinden van die bepaalde hond, niet het bestaan van een hond.' }
     ]
   },
   stappen: [
