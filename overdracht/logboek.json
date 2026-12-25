@@ -14316,5 +14316,25 @@
       "biologie/kringlopen/uitleghulp.js",
       "biologie/eiwitten-in-de-cel/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-pcr-rondes",
+    "publicatiedatum": null,
+    "titel": "DNA kopiëren en lezen: drie rondes PCR in beeld",
+    "omschrijving": "Bij de stap PCR staat onder Leg me meer uit een korte animatie van drie rondes. Je ziet waar elke nieuwe streng begint en stopt, en waarom er steeds meer stukken komen die precies tussen de twee primers passen.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/pcr-rondes.js",
+      "biologie/dna-kopieren/uitleghulp.js"
+    ]
   }
 ]
