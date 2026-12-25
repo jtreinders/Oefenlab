@@ -3,3 +3,8 @@
 .historische-afbeelding { margin:.75rem 0 .4rem; }
 .historische-afbeelding img { display:block; width:100%; height:auto; max-height:24rem; max-width:42rem; object-fit:contain; object-position:left; border-radius:.35rem; background:#f7f2e7; }
 .historische-afbeelding figcaption { margin-top:.4rem; font-size:.9rem; line-height:1.35; }
+
+/* Uitleg: een modelproef en een historische bron hebben verschillende bewijskracht. */
+.bronvergelijking { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.55rem; margin:.75rem 0; }
+.bronkaart { display:block; min-width:0; border:1px solid #d5c7b5; border-radius:.5rem; padding:.65rem; background:#fffaf0; overflow-wrap:anywhere; }
+.broncontrole { display:block; margin-top:.5rem; }

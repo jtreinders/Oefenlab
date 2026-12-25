@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import { firstYear,lastYear,presets,simulate,transports,historical } from '../../../site/geschiedenis/industriele-revolutie/model.js';
-import {beeldPlan,contextKey,tijdlijnFiguur,tijdlijnBeelden} from '../../../site/geschiedenis/industriele-revolutie/historisch-beeld.js';
+import {beeldPlan,contextKey,tijdlijnFiguur,tijdlijnBeelden,kinderarbeidBron} from '../../../site/geschiedenis/industriele-revolutie/historisch-beeld.js';
 
 function toestand(stad, transport, jaar) {
   const instellingen={...presets.basis,stad,transport};
@@ -50,4 +50,16 @@ test('vier regionale contextbeelden bestaan en elke historische gebeurtenis heef
   const a=readFileSync(new URL('../../../site/img/industriele-revolutie.jpg',import.meta.url));
   const b=readFileSync(new URL('../../../site/geschiedenis/industriele-revolutie/tegel.jpg',import.meta.url));
   assert.deepEqual(a,b);
+});
+
+test('archiefbron Hine is lokaal, gedateerd en onderscheiden van model en Nederlandse wet',()=>{
+  const html=kinderarbeidBron();
+  const src=html.match(/<img src="([^"]+)"/)[1];
+  assert.ok(existsSync(new URL(src)));
+  assert.match(html,/alt="Meisje/);
+  assert.match(html,/1908.*Whitnel.*Verenigde Staten/);
+  assert.match(html,/loc\.gov\/item\/2018674748/);
+  assert.match(html,/publicdomain\/mark\/1\.0/);
+  assert.match(html,/niet over Nederland of Groot-Brittannië/);
+  assert.match(html,/Wat kun je met deze bron wel en niet bewijzen/);
 });
