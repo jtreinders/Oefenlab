@@ -26,7 +26,18 @@ U['p1']='''<p>Een <b>vlakke figuur</b> is plat: je tekent hem op papier. Een fig
 <p>In een tekening laat je eigenschappen zien met <b>tekens</b>:</p>'''+TEK+'''
 <p><b>Driehoeken</b>: gewone, rechthoekige, gelijkbenige, gelijkzijdige en gelijkbenige rechthoekige driehoek.</p>
 <p><b>Vierhoeken</b>: vierkant, rechthoek, parallellogram, ruit, vlieger, trapezium, gelijkbenig trapezium, rechthoekig trapezium en gewone vierhoek.</p>
-<p class="regel">Kies altijd de naam die het best past. Een vierkant is ook een rechthoek, maar je noemt het een vierkant.</p>'''
+<p class="regel">Kies altijd de naam die het best past. Een vierkant is ook een rechthoek, maar je noemt het een vierkant.</p>
+<div style="max-width:560px">
+<figure style="margin:12px 0">
+<svg viewBox="0 0 320 106" style="display:block;width:100%;height:auto;max-width:380px;margin:auto" role="img" aria-label="Twee even grote vierkanten: links rechtop, rechts 45 graden gedraaid. Elk heeft vier gelijke zijden en vier rechte hoeken."><g transform="translate(78 53)"><g fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"><rect x="-28" y="-28" width="56" height="56"/><path d="M-28 -18H-18V-28M18 -28V-18H28M28 18H18V28M-18 28V18H-28" fill="none" stroke-width="1.5"/><path d="M0 -33V-23M33 0H23M0 33V23M-33 0H-23" stroke-width="2"/></g></g><g transform="translate(242 53) rotate(45)"><g fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"><rect x="-28" y="-28" width="56" height="56"/><path d="M-28 -18H-18V-28M18 -28V-18H28M28 18H18V28M-18 28V18H-28" fill="none" stroke-width="1.5"/><path d="M0 -33V-23M33 0H23M0 33V23M-33 0H-23" stroke-width="2"/></g></g></svg>
+<figcaption><b>Allebei vierkanten.</b> Rechts is hetzelfde vierkant gedraaid. De vier gelijke zijden en vier rechte hoeken veranderen niet.</figcaption>
+</figure>
+<figure style="margin:12px 0">
+<svg viewBox="0 0 320 120" style="display:block;width:100%;height:auto;max-width:380px;margin:auto" role="img" aria-label="Een brede en een langgerekte gelijkbenige driehoek. In beide tekeningen hebben de twee schuine zijden hetzelfde lengtestreepje."><polygon points="22,106 132,106 77,48" fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"/><path d="M45.87 73.56L53.13 80.44M100.87 80.44L108.13 73.56" fill="none" stroke="#16233b" stroke-width="2"/><polygon points="217,106 267,106 242,10" fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"/><path d="M224.66 56.74L234.34 59.26M249.66 59.26L259.34 56.74" fill="none" stroke="#16233b" stroke-width="2"/></svg>
+<figcaption><b>Allebei gelijkbenige driehoeken.</b> De twee schuine zijden zijn telkens even lang. Dat blijft ook bij een lange, smalle driehoek zo.</figcaption>
+</figure>
+<details><summary>Controleer jezelf: een vierkant ligt op een punt. Is het nu alleen een ruit?</summary><p>Nee. Het is ook een ruit, maar <b>vierkant</b> blijft de meest specifieke naam: de vier hoeken zijn nog steeds 90°.</p></details>
+</div>'''
 U['p2']='''<ul><li>De drie hoeken van een driehoek zijn samen <b>180°</b>. Dat heet de <b>hoekensom</b>.</li>
 <li>Een <b>gelijkbenige</b> driehoek heeft een symmetrieas. De twee hoeken bij de basis zijn even groot.</li>
 <li>In een <b>gelijkzijdige</b> driehoek zijn alle hoeken 60°.</li>
