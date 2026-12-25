@@ -13635,5 +13635,24 @@
       "biologie/voortplanting/vp-tekeningen.js",
       "biologie/voortplanting/vp-uitleg.js"
     ]
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2298
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
   }
 ]
