@@ -16,6 +16,19 @@ const UITGELICHT=[
  /* Grammatica Nederlands komt terug zodra het uit "In ontwikkeling" is (besluit JT 07-12-2026, #1080). */
  "nederlands/tekstenbank/index.html"
 ];
+/* Een vak krijgt een eigen rij vanaf twaalf zichtbare onderdelen.
+   Gebruik alleen links uit de gewone vakgroepen, in de gewenste volgorde. */
+const UITGELICHT_PER_VAK={
+ wiskunde:["wiskunde/vergelijkingen/index.html","wiskunde/parabolenlab.html","wiskunde/pythagoraslab.html"],
+ rekenen:["wiskunde/rekenlab/index.html","rekenen/breuken.html","rekenen/procenten.html"],
+ natuurkunde:["natuurkunde/kracht-en-beweging/","natuurkunde/lenzenlab/index.html","natuurkunde/heelallab/index.html"],
+ scheikunde:["scheikunde/reactielab.html","scheikunde/titreerlab.html","scheikunde/buffers/"],
+ biologie:["biologie/fotosynthese/fotosyntheselab.html","biologie/bloedsomloop/bloedsomlooplab.html","biologie/spijsvertering/spijsverteringslab.html"],
+ aardrijkskunde:["aardrijkskunde/weerlab/index.html","aardrijkskunde/waterbouwlab/index.html","aardrijkskunde/platentektonieklab/index.html"],
+ techniek:["techniek/motorenlab/","techniek/roboticalab/","techniek/bouwtechnieklab/"],
+ nederlands:["nederlands/tekstenbank/index.html","nederlands/tekstverbanden/index.html","nederlands/verhalen-lezen/index.html"]
+};
+const MIN_ONDERDELEN_UITGELICHT=12;
 /* NIEUW: zoveel nieuwe onderdelen uit het logboek (wat-is-er-nieuw/berichten.json) toont de voorpagina. */
 const AANTAL_NIEUW=4;
 const ALLE_HASH="#alle-vakken";
@@ -182,11 +195,26 @@ function mountHome(){
   kop.textContent="Oefenmateriaal";resetKnop.hidden=false;
   const content=document.createDocumentFragment();let count=0;
   const needle=q.value.trim().toLocaleLowerCase("nl");
+  const vrijBladeren=!needle&&!aantalFilters();
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
    const matches=catalog.filter(x=>x.vak===s.id&&(needle||!opTussenpagina.has(x.vak+"/"+x.onderwerp))&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
+   const keuzes=UITGELICHT_PER_VAK[s.id];
+   if(vrijBladeren&&vak.value===s.id&&matches.length>=MIN_ONDERDELEN_UITGELICHT&&keuzes){
+    const kaarten=[...new Set(keuzes)].map(bestand=>matches.find(item=>item.bestand===bestand))
+     .filter(item=>item&&item.kwaliteitsstatus!=="ontwikkeling");
+    if(kaarten.length===3){
+     const rij=el("section","stack vak-uitgelicht"),titel=el("h3","topic-heading","Uitgelicht");
+     titel.id="uitgelicht-"+s.id;
+     rij.setAttribute("aria-labelledby",titel.id);
+     const grid=el("div","grid kaart-rij");
+     grid.append(...kaarten.map(item=>maakKaart(item,s)));
+     rij.append(titel,grid);
+     section.append(rij);
+    }
+   }
    /* Groepen (besluit JT 21-12-2026): onderwerpen met dezelfde groep staan samen onder één kop.
       Zonder groep is de naam van het onderwerp de kop. Eén groep in beeld: geen kop. */
    const groepen=[];
