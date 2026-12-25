@@ -2,6 +2,12 @@
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js).
    Links zijn relatief vanaf de pagina: biologie/ademhaling/ademhaling-vwo.html. */
+import { stroomAnimatie } from '../tegenstroom.js';
+
+/* Animatie bij Tegenstroom: dezelfde als in Nieren, met water en bloed als namen bij de buizen (zie ../tegenstroom.js).
+   Gespiegeld, zodat het water net als in het beeld van het kieuwplaatje van rechts naar links stroomt. */
+stroomAnimatie('stromen-kieuw', { buizen: [{ naam: 'water', lid: 'het' }, { naam: 'bloed', lid: 'het' }], stof: 'O₂', spiegel: true });
+
 export const HULP = {
   /* ---------- Ventilatie ---------- */
   'v-weg': {
@@ -152,14 +158,11 @@ export const HULP = {
   },
   'g-kieuwplaatjes': { geen: 'Kijkopdracht bij een foto. Het oppervlak is in de stap ervoor uitgelegd, de stroomrichting volgt in de stap erna.' },
   'g-tegenstroom': {
-    snap: `<p>Reken het na met getallen. 100 betekent: verzadigd met O₂.</p>
-<p><b>Tegenstroom.</b> Het bloed komt binnen waar het water weggaat.</p>
-<div class="tabelvak"><table><thead><tr><th>plek</th><th>water</th><th>bloed</th></tr></thead><tbody>
-<tr><td>water komt binnen</td><td>100</td><td>90 (bloed vertrekt)</td></tr>
-<tr><td>midden</td><td>60</td><td>50</td></tr>
-<tr><td>water gaat weg</td><td>20</td><td>10 (bloed komt aan)</td></tr></tbody></table></div>
-<p>Overal heeft het water iets meer O₂ dan het bloed ernaast. Er gaat dus overal O₂ over. Het bloed vertrekt met 90.</p>
-<p><b>Meestroom.</b> Water (100) en bloed (10) beginnen naast elkaar. Halverwege zijn ze allebei ongeveer 55. Dan is er geen verschil meer en stopt het. Het bloed komt niet hoger dan 55.</p>`
+    snap: `<p>Bekijk het met getallen. 100 betekent: verzadigd met O₂. Het water stroomt al een tijd langs het kieuwplaatje.</p>
+<div data-uh-anim="stromen-kieuw"></div>
+<p><b>Meestroom.</b> Het water raakt O₂ kwijt en het bloed krijgt erbij. Ze komen samen uit op het gemiddelde. Hoger kan het bloed dan niet komen.</p>
+<p><b>Tegenstroom.</b> Het bloed komt binnen waar het water weggaat. Dat water is al veel O₂ kwijt, maar het bloed heeft daar nog minder. Verderop is het bloed rijker aan O₂, en het water ernaast ook. Het water heeft dus overal iets meer O₂ dan het bloed ernaast.</p>
+<p>Een kieuw werkt met tegenstroom.</p>`
   },
 
   /* ---------- Astma en COPD ---------- */
