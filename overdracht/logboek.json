@@ -13696,5 +13696,44 @@
       "natuurkunde/druk.html",
       "natuurkunde/hefbomen-katrollen.html"
     ]
+  },
+  {
+    "id": "audit-2512-remweg",
+    "publicatiedatum": null,
+    "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",
+    "omschrijving": "Bekijk het voorbeeld bij 36 km/h. Bereken 10 m reactieafstand en 10 m remweg en vergelijk met een langere reactietijd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2301
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-app.js"
+    ]
+  },
+  {
+    "id": "audit-2512-evenwicht",
+    "publicatiedatum": null,
+    "titel": "Chemisch evenwicht: bereken Q na een volumeverandering",
+    "omschrijving": "Vergelijk NO₂/N₂O₄ met H₂/I₂/HI. Reken uit of Q verandert wanneer het volume halveert; K blijft gelijk bij dezelfde temperatuur.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2305
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/evenwicht/index.html"
+    ]
   }
 ]
