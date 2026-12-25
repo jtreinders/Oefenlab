@@ -18,7 +18,9 @@ In de ruim duizend nagekeken oefenvragen van de zes labs uit `bronnen/stoffenlab
 | Vak | Bekeken | A | B | C | Issue |
 |---|---|---|---|---|---|
 | Scheikunde | oefenvragen van 4 tegels (Stoffen, Scheidingsmethoden, Atomen en ionen, Meten en eenheden); hulpknoppen Chemisch evenwicht | 0 | 1 | 4 | #2269 |
-| Natuurkunde | oefenvragen van 3 tegels (Gassen en druk, Materiaaleigenschappen, Druk); getallen in Hefbomen; hulpknoppen Relativiteit (deel) | 2 (hersteld) | 1 | 3 | #2270 |
+
+De B bij scheikunde is de feedback in Zuren en basen (vmbo). Een eerder genoemd B-punt over duizendtallen in de labs uit `bronnen/stoffenlab` is ingetrokken; zie hieronder.
+| Natuurkunde | oefenvragen van 3 tegels (Gassen en druk, Materiaaleigenschappen, Druk); getallen in Hefbomen; hulpknoppen Relativiteit (deel) | 2 (hersteld) | 0 | 1 | #2270 |
 
 ## Punten
 
@@ -31,7 +33,7 @@ In de ruim duizend nagekeken oefenvragen van de zes labs uit `bronnen/stoffenlab
 - **A, regel V2 en V5** (klein, **hersteld**): zelfde fout als bij Druk. Het lab schreef "4.000 kg" (41 keer), maar las 4.000 als 4. De marge was vast 0,005, dus elk afgerond antwoord telde fout. → Spaties, vmbo-marge van 5% bij berekende antwoorden; een gemeten arm (0,035 m) en het aantal touwdelen blijven streng. _Bewijs: `model.answer('4.000 kg', …)` gaf fout; `bronnen/hefbomen/hefbomen-work/model.js` en `app.js`._
 
 ### Stoffen, Scheidingsmethoden, Atomen en ionen, Meten en eenheden, Gassen en druk, Materiaaleigenschappen (bron: `bronnen/stoffenlab`)
-- **B, regel V5** (klein): de labs schrijven duizendtallen op 13 plaatsen met een punt, terwijl een getypte punt als komma wordt gelezen. Zelfde soort punt als bij Druk; hier zijn het er weinig en de antwoorden zijn klein. → Spaties gebruiken. Niet hersteld: een wijziging aan deze bron vraagt het bijwerken van het vangnet, en dat mag alleen na akkoord van JT. _Bewijs: `scheikunde/stoffenlab.html`, 13 getallen van de vorm 1.000._
+- ~~B, regel V5: duizendtallen met een punt op 13 plaatsen.~~ **Ingetrokken op 25-12-2026.** Bij het herstel bleek dat de 13 treffers geen leerlingtekst zijn maar getallen in de code (atoommassa's zoals 12.011 en 1.013e5). De labs tonen duizendtallen al met een spatie (`factorTxt` in `src/items2.js`). Er is hier niets te herstellen en het vangnet blijft zoals het is. Ik had de treffers geteld zonder ze te lezen.
 - **C, regel V10** (klein): "Van welke stof is dit sleutel gemaakt?" → "deze sleutel". _Bewijs: `src/items2.js` regel 113–114._
 - **C, regel V5** (klein): bij dezelfde vraag is een sleutel van kurk of een steentje van ijs geen geloofwaardig voorwerp. → Het voorwerp laten passen bij de stof. _Bewijs: vastgelegde vragen "sleutel … 1,9 g, 8 cm³ → kurk"._
 - **C, regel V10** (klein): "Een atoom heeft 1 protonen en 0 neutronen." → enkelvoud bij 1. _Bewijs: `src/isotopen.js` regel 84._
@@ -55,10 +57,10 @@ In Warmte, Drijven en zinken, Energie en vermogen, Bruggen en constructies, Krac
 
 ## Wat vaker voorkomt
 
-1. **Het lab schrijft zelf duizendtallen met een punt (A en B, regel V5).** Sinds het besluit van 24-12 is één punt altijd een decimaalteken. Een lab dat zelf "20.000 Pa" schrijft, leert de leerling iets wat het invoerveld daarna fout rekent. Hersteld in Druk en Hefbomen; nog open in de zes labs uit `bronnen/stoffenlab`. → Bij de volgende audit in alle labs zoeken naar getallen van de vorm 1.000 in leerlingtekst.
+1. **Het lab schrijft zelf duizendtallen met een punt (A en B, regel V5).** Sinds het besluit van 24-12 is één punt altijd een decimaalteken. Een lab dat zelf "20.000 Pa" schrijft, leert de leerling iets wat het invoerveld daarna fout rekent. Hersteld in Druk en Hefbomen. De labs uit `bronnen/stoffenlab` deden het al goed. → Bij de volgende audit in alle labs zoeken naar getallen van de vorm 1.000 in leerlingtekst, en elke treffer lezen: atoommassa's en getallen in de code tellen niet.
 2. **Labs van één groot bestand hebben een eigen, krappe marge (A, regel V2).** Druk (0,1%) en Hefbomen (0,005 vast). De labs Krachten tekenen, Veren en krachtmeters, Krachten samenstellen, Geluid, Titreren en Massa hebben ook een eigen functie om getallen te lezen en na te kijken; die zijn niet beoordeeld.
 
-## Voorstel voor de standaard
+## Voorstel voor de standaard (akkoord JT 25-12-2026, verwerkt)
 
 1. Bij V5 toevoegen: "Een lab schrijft getallen zoals het ze leest: een komma als decimaalteken en een spatie als duizendtal (20 000), geen punt."
 2. Bij *Zo controleer je* toevoegen: "Zoek in de leerlingtekst naar getallen van de vorm 1.000."
