@@ -161,6 +161,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   het rekenmodel staan in `site/biologie/dna-kopieren/pcr-rondes.js` (in de map van het lab, want ze hoort bij één lab); het lab
   registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
   Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
+- *NAD⁺ als taxi* (Dissimilatie, stap NAD⁺ raakt op): zes taxi's rijden een rondje tussen de glycolyse, waar ze twee elektronen
+  laden, en het mitochondrium, waar ze die afgeven. Een lege taxi is NAD⁺, een volle NADH. Met zuurstof wordt er steeds één
+  geladen en één gelost: drie leeg, drie vol. Dan is de zuurstof op. De volle taxi's blijven in een rij staan, er komt geen lege
+  meer terug en de glycolyse staat stil. De code en het rekenmodel staan in `site/biologie/dissimilatie/nad-taxis.js` (in de map
+  van het lab, want ze hoort bij één lab); het lab registreert haar met `taxiAnimatie(naam, instelling)`. De instelling bevat de
+  namen (lege en volle taxi, het proces, de plek) en eventueel andere getallen (aantal taxi's, het moment waarop de zuurstof op is).
+  Het model is een dienstregeling per taxi met twee regels: laden kan altijd, lossen alleen met zuurstof. De aantallen zijn geteld
+  uit de taxi's en vastgelegd in `bronnen/tests/nad-taxis.test.mjs`.
 
-Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
