@@ -8,14 +8,14 @@ export default {
     mv: 'Het woord staat in het <b>meervoud</b>: <b>des</b>.'
   },
   uitleg: {
-    wat: 'Praat je over <b>een hoeveelheid die je niet telt</b> (wat brood, wat water), dan gebruikt het Frans een <b>delend lidwoord</b>. In het Nederlands staat er dan niets: <i>ik eet brood</i> = <i lang="fr">je mange <b>du</b> pain</i>.',
+    wat: 'Praat je over <b>een ongetelde hoeveelheid</b> (wat brood, wat water), dan gebruikt het Frans een <b>delend lidwoord</b>. Bij telbare dingen in het meervoud zonder genoemd aantal gebruik je het onbepaalde meervoud <b>des</b>. In het Nederlands staat er dan niets: <i>ik eet brood</i> = <i lang="fr">je mange <b>du</b> pain</i>.',
     tabel: [['mannelijk', '<b>du</b> pain'], ['vrouwelijk', '<b>de la</b> soupe'], ['klinker of stomme h', '<b>de l\'</b>eau'], ['meervoud', '<b>des</b> frites']],
     stappen: ['Zoek het zelfstandig naamwoord.', 'Staat het in het meervoud? Kies <b>des</b>.', 'Begint het met een klinker of stomme h? Kies <b>de l\'</b>.', 'Anders: <b>du</b> bij mannelijk, <b>de la</b> bij vrouwelijk.'],
     letop: ['<b>Du</b> is een samentrekking van <i>de + le</i>. Je schrijft nooit <i>de le</i>.', 'Na een ontkenning wordt het <b>de</b>: <i lang="fr">je ne mange pas <b>de</b> pain</i>. Dat komt in dit lab niet voor.'],
     voorbeelden: [
       { zin: 'Je mange [du] pain.', tekst: '<i>Pain</i> is mannelijk. Dus <b>du</b>.' },
       { zin: 'Tu veux [de] [la] soupe?', tekst: '<i>Soupe</i> is vrouwelijk. Dus <b>de la</b>.' },
-      { zin: 'Nous mangeons [des] frites.', tekst: '<i>Frites</i> is meervoud. Dus <b>des</b>.' }
+      { zin: 'Nous mangeons [des] frites.', tekst: '<i>Frites</i> is meervoud. Dus <b>des</b>. Vergelijk wat je bedoelt:<br><span lang="fr"><b>une</b> pomme</span> — één appel;<br><span lang="fr"><b>des</b> pommes</span> — appels, aantal niet genoemd;<br><span lang="fr"><b>du</b> pain</span> — een hoeveelheid brood.' }
     ]
   },
   stappen: [

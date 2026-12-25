@@ -14167,5 +14167,70 @@
       "lo/volleybal/inhoud.js",
       "lo/volleybal/rotatie-voorbeeld.js"
     ]
+  },
+  {
+    "id": "audit-2512-mvt-duits",
+    "publicatiedatum": null,
+    "titel": "Grammatica duits: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "vak": "duits",
+    "lab": "duits/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2341
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/nicht-kein.js",
+      "duits/grammatica/woordvolgorde.js",
+      "duits/grammatica/perfekt.js"
+    ]
+  },
+  {
+    "id": "audit-2512-mvt-engels",
+    "publicatiedatum": null,
+    "titel": "Grammatica engels: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "vak": "engels",
+    "lab": "engels/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2341
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/present-perfect.js",
+      "engels/grammatica/present-simple-vragen.js",
+      "engels/grammatica/a-an.js",
+      "engels/grammatica/simple-of-continuous.js"
+    ]
+  },
+  {
+    "id": "audit-2512-mvt-frans",
+    "publicatiedatum": null,
+    "titel": "Grammatica frans: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "vak": "frans",
+    "lab": "frans/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2341
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/avoir.js",
+      "frans/grammatica/delend-lidwoord.js",
+      "frans/grammatica/futur-proche.js",
+      "frans/grammatica/passe-compose-etre.js"
+    ]
   }
 ]
