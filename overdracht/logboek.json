@@ -14318,6 +14318,46 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-manchetdruk",
+    "publicatiedatum": null,
+    "titel": "Hart en bloeddruk: waarom je bij het meten kloppen hoort",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Kloppen een korte animatie. De druk in de manchet zakt langzaam door de golf van de bloeddruk heen. Je ziet wanneer het kloppen begint en wanneer het stopt.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2359
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/manchetdruk.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-drie-cirkels",
+    "publicatiedatum": null,
+    "titel": "Platentektoniek: drie cirkels wijzen het epicentrum aan",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Gebruik het tijdsverschil een korte animatie. Rond drie meetstations groeit een cirkel tot de afstand die bij het tijdsverschil hoort. Samen wijzen de cirkels één plek aan.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2363
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/driecirkels.js",
+      "aardrijkskunde/platentektonieklab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-spuit-no2",
     "publicatiedatum": null,
     "titel": "Chemisch evenwicht: de spuit met NO₂ in beeld",

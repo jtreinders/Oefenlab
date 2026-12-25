@@ -2,6 +2,11 @@
    Sleutel = de id van het onderwerp in inhoud.js plus het stapnummer, bijvoorbeeld andes-3 (zie stapId in app.js).
    `snap` = Ik snap het nog niet, `meer` = Leg me meer uit, `geen` = waarom een stap geen knop heeft.
    De knoppen komen uit gedeeld/uitleghulp.js. */
+import { cirkelAnimatie } from './driecirkels.js';
+
+/* Animatie bij Gebruik het tijdsverschil: drie stations, drie cirkels, één plek (zie ./driecirkels.js). Eigen getallen, niet die van de oefenvragen. */
+cirkelAnimatie('drie-cirkels');
+
 export const HULP = {
   /* ---------- Waarom beeft de aarde? ---------- */
   'basis-1': {
@@ -218,7 +223,10 @@ export const HULP = {
 <p class="uh-som">P-golf: 84 km : 6 km/s = 14 s<br>S-golf: 84 km : 3,5 km/s = 24 s<br>verschil: 10 s</p>
 <p>Staat het station twee keer zo ver weg, dan is het verschil ook twee keer zo groot. Uit het tijdsverschil volgt dus de afstand.</p>`,
     meer: `<p>Eén station weet alleen de <b>afstand</b> tot de bron, niet de richting. De bron kan overal liggen op een cirkel rond het station.</p>
-<p>Een tweede station geeft een tweede cirkel. Twee cirkels snijden elkaar op twee plekken. Pas een derde cirkel wijst één plek aan. Daarom zijn er minstens drie meetstations nodig om een aardbeving te lokaliseren.</p>`
+<p>Een tweede station geeft een tweede cirkel. Twee cirkels snijden elkaar op twee plekken. Pas een derde cirkel wijst één plek aan. Daarom zijn er minstens drie meetstations nodig om een aardbeving te lokaliseren.</p>
+<div data-uh-anim="drie-cirkels"></div>
+<p>Let op: de cirkels zijn geen golven. De golven vertrekken bij de bron. Een cirkel laat alle plekken zien die op de berekende afstand van het station liggen. De getallen zijn een voorbeeld.</p>
+<p>In dit voorbeeld ligt de bron vlak onder het oppervlak. Ligt de bron diep, dan gaan de drie cirkels op de kaart niet precies door één punt. Het epicentrum ligt dan in het kleine gebied ertussen.</p>`
   },
 
   /* ---------- Tsunami ---------- */
