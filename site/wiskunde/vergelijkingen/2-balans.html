@@ -279,7 +279,7 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
   <section class="view" id="v-uitleg" hidden>
     <div class="panel uitleg"><h2>Uitleg</h2>
 <p>Links en rechts van het =-teken staat evenveel. Dat blijft zo als je aan beide kanten <b>hetzelfde</b> doet.</p>
-<ol><li>Werk links de losse getallen weg. Doe dat links én rechts.</li>
+<ol><li>In dit voorbeeld staat de letter links. Werk daar de losse getallen weg. Doe dat links én rechts.</li>
 <li>Deel beide kanten door het getal dat voor de letter staat.</li>
 <li>Controleer je antwoord door het in te vullen.</li></ol>
 <p class="regel">Je bent klaar als er staat: <i>x</i> = een getal.</p>
@@ -287,6 +287,12 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
     <div id="extra"></div>
+    <div class="panel uitleg" aria-label="Hetzelfde voorbeeld in je schrift"><h2>Zo schrijf je het op</h2>
+<p>Dit zijn de drie regels van dezelfde balans. Naast elke regel staat wat je met <b>beide kanten</b> doet.</p>
+<p class="math">3<i>x</i> + 4 = 10 <span>startvergelijking</span></p>
+<p class="math">3<i>x</i> = 6 <span>links én rechts − 4</span></p>
+<p class="math"><i>x</i> = 2 <span>links én rechts : 3</span></p>
+<p><b>Controle:</b> 3 · 2 + 4 = 10. De oplossing klopt.</p></div>
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </div>
@@ -1433,10 +1439,10 @@ function balansPage(o){
 }
 balansPage({id:'p2',demo:1,vrij:'3x+2=11',mix:['zoek','klem','l2','verhaal2'],verhaal:'verhaal2',
  example:{lines:[
-  {l:'3<i>x</i> + 4',r:'19',note:'Op de balans: drie zakjes en vier gewichtjes links, negentien gewichtjes rechts.'},
-  {l:'3<i>x</i>',r:'15',op:'− 4',mark:{l:'3<i>x</i> <u class="hl">+ 4</u>'},note:'Het losse getal 4 staat in de weg. Haal links en rechts 4 weg. De balans blijft in evenwicht.'},
-  {l:'<i>x</i>',r:'5',op:': 3',mark:{l:'<u class="hl">3</u><i>x</i>'},note:'Deel links en rechts door 3, het getal voor de <i>x</i>. In één zakje zit 5.',fin:true},
-  {l:'3 · 5 + 4',r:'19',note:'Controleer: vul 5 in. Links komt er 19 uit. Het klopt.'}]},
+  {l:'3<i>x</i> + 4',r:'10',note:'Op de balans: drie zakjes en vier gewichtjes links, tien gewichtjes rechts.'},
+  {l:'3<i>x</i>',r:'6',op:'− 4',mark:{l:'3<i>x</i> <u class="hl">+ 4</u>'},note:'Het losse getal 4 staat in de weg. Haal links en rechts 4 weg. De balans blijft in evenwicht.'},
+  {l:'<i>x</i>',r:'2',op:': 3',mark:{l:'<u class="hl">3</u><i>x</i>'},note:'Deel links en rechts door 3, het getal voor de <i>x</i>. In één zakje zit 2.',fin:true},
+  {l:'3 · 2 + 4',r:'10',note:'Controleer: vul 2 in. Links komt er 10 uit. Het klopt.'}]},
  app:[['b1','Eén zakje','m=balans&n=1','Schat eerst. Haal dan gewichtjes weg tot het zakje alleen ligt.'],
       ['b2','Alleen zakjes','m=balans&n=2','Schat eerst. Verdeel dan eerlijk, zodat er één zakje overblijft.'],
       ['b3','Zakjes en gewichtjes','m=balans&n=3','Eerst de losse gewichtjes weg, dan verdelen.'],
