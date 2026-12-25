@@ -141,6 +141,34 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
+- *EPSP's optellen* (Zenuwcellen en impulsen, stap Samen over de drempel, onder *Leg me meer uit*): een neuron met twee stimulerende
+  synapsen en daaronder de potentiaal bij het begin van het axon. Vier keer hetzelfde beeld met één verschil: synaps A vuurt twee
+  keer ver uit elkaar (geen impuls) en twee keer snel achter elkaar (impuls), daarna vuren A en B na elkaar (geen impuls) en
+  tegelijk (impuls). De stippellijnen zijn de losse EPSP's, de dikke lijn is de som. De code en het rekenmodel staan in
+  `site/biologie/zenuwcellen/summatie-animatie.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar met
+  `summatieAnimatie(naam, instelling)`. De instelling bevat de letters van de synapsen en eventueel andere getallen. Het model is
+  één regel: *erbij door open synapsen, eraf door weglekken*. Een instelling waarbij de zinnen niet meer kloppen, wordt geweigerd.
+  De getallen zijn vastgelegd in `bronnen/tests/summatie-animatie.test.mjs`.
+- *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
+  De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
+  terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
+  Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
+  `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
+  instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *PCR in drie rondes* (DNA kopiëren en lezen, stap PCR, onder *Leg me meer uit*): één stuk DNA met een gele strook tussen twee
+  primers. Elke ronde gaan de strengen los, hecht op elke streng een primer en groeit daar een nieuwe streng uit, tot het eind van
+  het voorbeeld. Een teller telt de strengen per soort: oorspronkelijk, aan één kant te lang, precies tussen de primers. De code en
+  het rekenmodel staan in `site/biologie/dna-kopieren/pcr-rondes.js` (in de map van het lab, want ze hoort bij één lab); het lab
+  registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
+  Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
+- *De spierpomp* (Haarvaten, lymfe en stolling, stappen Kleppen in aders en Vooruit): een vat met twee kleppen boven elkaar en een
+  spier ernaast. De spier knijpt: de druk tussen de kleppen stijgt, de onderste klep wordt dichtgeduwd en de bovenste gaat open.
+  De spier ontspant: de bovenste klep valt dicht, de onderste gaat open en het vat vult zich van onderaf. De code en het rekenmodel
+  staan in `site/biologie/haarvaten/spierpomp.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar twee
+  keer met `pompAnimatie(naam, instelling)`: voor de ader en, met de instelling `LYMFE`, voor het lymfevat. De klepregel zelf, de
+  heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
+  nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
+  De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
 - *De resustijdlijn* (Bloedgroepen en transplantatie, stappen Het eerste kind en Het volgende kind): één tijdlijn over twee
   zwangerschappen. Bovenaan een balk per kind, daaronder de hoeveelheid anti-D in het bloed van de moeder en een strook met haar
   B-cellen die op antigeen D passen. Bij de eerste geboorte komt er bloed van het kind bij de moeder; het anti-D komt pas daarna.
@@ -151,5 +179,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   De volgorde en de tijden worden nergens ingevuld: ze volgen uit *na een contact delen de passende cellen zich zes keer*, en zijn
   vastgelegd in `bronnen/tests/resus-tijdlijn.test.mjs`.
 
-Alle dertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle zeventien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.

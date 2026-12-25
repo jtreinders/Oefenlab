@@ -3,10 +3,14 @@
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js).
    Links zijn relatief vanaf de pagina: biologie/ademhaling/ademhaling-vwo.html. */
 import { stroomAnimatie } from '../tegenstroom.js';
+import { doodAnimatie } from './dode-ruimte.js';
 
 /* Animatie bij Tegenstroom: dezelfde als in Nieren, met water en bloed als namen bij de buizen (zie ../tegenstroom.js).
    Gespiegeld, zodat het water net als in het beeld van het kieuwplaatje van rechts naar links stroomt. */
 stroomAnimatie('stromen-kieuw', { buizen: [{ naam: 'water', lid: 'het' }, { naam: 'bloed', lid: 'het' }], stof: 'O₂', spiegel: true });
+/* Animatie bij Dode ruimte: één teug lucht als kolom die naar binnen en weer naar buiten schuift (zie ./dode-ruimte.js).
+   Eigen getallen: een teug van 0,80 L, zoals in de som eronder. De oefenvragen rekenen met andere teugen. */
+doodAnimatie('dode-ruimte');
 
 export const HULP = {
   /* ---------- Ventilatie ---------- */
@@ -93,10 +97,12 @@ export const HULP = {
 <p>Met dezelfde test ziet een arts ook het verschil tussen astma en COPD. Na een puf die de luchtwegen wijder maakt, wordt de uitslag bij astma duidelijk beter. Bij COPD verandert er weinig.</p>`
   },
   'l-dode': {
-    snap: `<p>Aan het eind van een uitademing zitten je luchtwegen nog vol <b>gebruikte</b> lucht. Die gaat bij de volgende inademing als eerste terug naar de longblaasjes. Pas daarna komt er verse lucht achteraan.</p>
-<p>Van elke teug telt het laatste stuk dus niet mee: dat blijft in de luchtwegen staan.</p>
+    snap: `<p>Aan het eind van een uitademing zitten je luchtwegen nog vol <b>gebruikte</b> lucht. Volg in de animatie één teug van 0,8 L. Elk stukje van de balk is even veel lucht.</p>
+<div data-uh-anim="dode-ruimte"></div>
+<p>De gebruikte lucht gaat als eerste terug naar de longblaasjes. Pas daarna komt er verse lucht achteraan. Het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt weer naar buiten.</p>
 <p class="uh-som">teug van 0,8 L: 0,8 − 0,15 = 0,65 L verse lucht in de longblaasjes</p>
-<p>De dode ruimte gaat er bij <b>elke</b> ademteug af, hoe groot of klein die teug ook is.</p>`,
+<p>De dode ruimte gaat er bij <b>elke</b> ademteug af, hoe groot of klein die teug ook is.</p>
+<p>In je longen blijft altijd veel lucht achter. Daarvan is maar een klein stuk getekend.</p>`,
     meer: `<p>Daarom is langzaam en diep ademen beter dan snel en oppervlakkig. Vergelijk twee manieren om 6 L per minuut te ademen.</p>
 <div class="tabelvak"><table><thead><tr><th></th><th>per teug vers</th><th>per minuut vers</th></tr></thead><tbody>
 <tr><td>30 keer 0,2 L</td><td>0,2 − 0,15 = 0,05 L</td><td>30 × 0,05 = 1,5 L</td></tr>
