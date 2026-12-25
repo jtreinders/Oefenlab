@@ -1,6 +1,7 @@
 // Topografie: oefenapp met een kaart van Nederland, Europa en de wereld.
 // Vrij proberen: lagen aan en uit, klikken voor naam en feitje. Oefenen: aanwijzen, benoemen, koppelen en een toets.
 import * as M from './model.js';
+import {maakVoorbeeld} from './voorbeeld.js';
 import {camera, teken, projectie} from './kaart.js';
 
 const $ = s => document.querySelector(s);
@@ -38,7 +39,7 @@ const state = {
   tab:'vrij', gebied:bewaard.gebied ?? 'nederland', namen:true, kies:null,
   lagen:bewaard.lagen ?? {}, lijst:bewaard.lijst ?? {}, vorm:bewaard.vorm ?? 'aanwijzen',
   zonderKaart:!!bewaard.zonderKaart, typen:!!bewaard.typen,
-  uit:bewaard.uit ?? {}, keuzeOpen:false, deel:bewaard.deel ?? '', docent:null, ronde:null, toetsenbord:false
+  uit:bewaard.uit ?? {}, keuzeOpen:false, deel:bewaard.deel ?? '', docent:null, ronde:null, voorbeeld:false, toetsenbord:false
 };
 let voortgang = M.leesOpslag(opslag,SLEUTEL.voortgang,{});
 const cam = camera();
@@ -141,6 +142,12 @@ function zichtLagen() {
 }
 const lagenSleutel = () => state.deel ? `${state.gebied}/deel` : state.gebied;
 
+function voorbeeldNu() {
+  if (state.tab !== 'oefen' || state.ronde || !state.voorbeeld) return null;
+  const lijst = huidigeLijst();
+  return maakVoorbeeld(state.vorm,lijst,koppelVoor(lijst),itemVan,soortNaam,state.zonderKaart,state.typen);
+}
+
 function kaartOpties() {
   const dpr = canvas.width/Math.max(1,canvas.getBoundingClientRect().width);
   const o = {lagen:zichtLagen(), toon:toonFilter(), provincie:inBeeldProvincie(), namen:state.namen, markeer:[], dpr, richtkruis:false};
@@ -150,7 +157,12 @@ function kaartOpties() {
     return o;
   }
   const r = state.ronde;
-  if (!r) { o.namen = state.namen; return o; }
+  if (!r) {
+    const v = voorbeeldNu();
+    o.namen = v ? false : state.namen;
+    if (v) o.markeer.push(...v.markeer);
+    return o;
+  }
   o.namen = false;
   if (r.klaar) {
     if (r.toon) o.markeer.push({item:r.toon, soort:'goed', label:r.toon.naam});
@@ -228,6 +240,8 @@ function kaartLabel() {
     if (v.vorm === 'benoemen') t += ` Eén plek is gemarkeerd. Die ligt ${M.ligging(v.richting)} vergeleken met de andere plekken uit deze lijst.`;
     if (v.vorm === 'aanwijzen') t += ' Klik op de plek, of kies Zonder kaart om de ligging in windrichtingen te kiezen.';
   }
+  const voorbeeld = voorbeeldNu();
+  if (voorbeeld) t += ' Uitgewerkt voorbeeld, zonder score. ' + voorbeeld.vraag + ' Antwoord: ' + voorbeeld.antwoord + '. ' + voorbeeld.uitleg;
   canvas.setAttribute('aria-label',t);
 }
 
@@ -399,6 +413,7 @@ async function kiesDeel(waarde) {
 async function kiesGebied(id, deel = '') {
   await laad(id);
   state.gebied = id;
+  state.voorbeeld = false;
   state.kies = null;
   state.deel = data[id].items.some(i => i.id === deel) ? deel : '';
   state.keuzeOpen = false;
@@ -415,6 +430,7 @@ async function kiesGebied(id, deel = '') {
 const tabs = [...document.querySelectorAll('nav.tabs [role=tab]')];
 function kiesTab(tab, focus = false) {
   state.tab = tab;
+  state.voorbeeld = false;
   for (const t of tabs) {
     const aan = t.dataset.tab === tab;
     t.setAttribute('aria-selected',String(aan));
@@ -521,7 +537,10 @@ function toonPlek() {
     return;
   }
   const r = state.ronde;
-  if (!r) c.innerHTML = '<div class="hand">Kies een lijst en een vraagvorm. Druk dan op Start.</div>';
+  if (!r) {
+    const v = voorbeeldNu();
+    c.innerHTML = v ? `<div class="hand">Uitgewerkt voorbeeld, geen score: ${esc(v.antwoord)}.</div>` : '<div class="hand">Kies een lijst en een vraagvorm. Druk dan op Start.</div>';
+  }
   else if (r.klaar) c.innerHTML = r.toon ? `<div class="f">${esc(r.toon.naam)}</div><div class="hand">${esc(r.toon.feit ?? soortNaam(r.toon))}</div>` : '<div class="hand">Kies een plek uit je resultaat om hem op de kaart te zien.</div>';
   else c.innerHTML = `<div class="hand">${esc(r.lijst.naam)} · ${esc(gebiedNaam())}</div>`;
 }
@@ -543,6 +562,7 @@ function renderOefen() {
   const koppel = koppelVoor(lijst);
   if (state.vorm === 'koppelen' && !koppel) state.vorm = 'aanwijzen';
   const vorm = VORMEN.find(v => v.id === state.vorm);
+  const voorbeeld = voorbeeldNu();
   const stand = standVan(state.vorm === 'toets' ? 'aanwijzen' : state.vorm);
   const ids = state.vorm === 'koppelen' ? koppelIds(lijst,koppel) : lijst.items;
   let toets = voortgang[state.gebied]?.toets?.[lijst.id];
@@ -562,6 +582,10 @@ function renderOefen() {
         ${VORMEN.map(v => `<button type="button" data-vorm="${v.id}" aria-pressed="${v.id === state.vorm}" ${v.id === 'koppelen' && !koppel ? 'disabled' : ''}>${v.naam}</button>`).join('')}
       </div>
       <p>${vorm.uitleg}${!koppel ? ` <span class="small">${lijst.gefilterd && koppelVoor({...lijst, items:lijst.alle}) ? 'Koppelen kan niet: er doen te weinig plekken mee.' : 'Koppelen kan hier niet.'}</span>` : ''}</p>
+      <button type="button" class="btn sec" id="voorbeeld" aria-expanded="${!!voorbeeld}" aria-controls="voorbeeld-uitleg" ${lijst.items.length ? '' : 'disabled'}>${voorbeeld ? 'Sluit voorbeeld' : 'Bekijk een voorbeeld'}</button>
+      <div class="topo-voorbeeld" id="voorbeeld-uitleg" ${voorbeeld ? '' : 'hidden'}>
+        ${voorbeeld ? `<strong>Uitgewerkt voorbeeld (geen score)</strong><p>${esc(voorbeeld.vraag)}</p><p><strong>Antwoord:</strong> ${esc(voorbeeld.antwoord)}</p><p>${esc(voorbeeld.uitleg)}</p>` : ''}
+      </div>
       <label class="vinkje"><input type="checkbox" id="zonderkaart" ${state.zonderKaart ? 'checked' : ''}> Aanwijzen zonder kaart: kies de ligging in windrichtingen (handig met een schermlezer)</label>
       ${state.vorm === 'benoemen' ? `<label class="vinkje"><input type="checkbox" id="typen" ${state.typen ? 'checked' : ''}> Typ de naam in plaats van kiezen</label>` : ''}
       <p class="stand">${state.vorm === 'toets'
@@ -626,8 +650,8 @@ $('#oefen').addEventListener('change',event => {
     return;
   }
   if (event.target.id === 'lijst') { state.lijst[state.gebied] = event.target.value; bewaarInstellingen(); render(); $('#lijst').focus(); }
-  if (event.target.id === 'zonderkaart') { state.zonderKaart = event.target.checked; bewaarInstellingen(); }
-  if (event.target.id === 'typen') { state.typen = event.target.checked; bewaarInstellingen(); }
+  if (event.target.id === 'zonderkaart') { state.zonderKaart = event.target.checked; bewaarInstellingen(); if(state.voorbeeld) { render(); $('#zonderkaart')?.focus(); } }
+  if (event.target.id === 'typen') { state.typen = event.target.checked; bewaarInstellingen(); if(state.voorbeeld) { render(); $('#typen')?.focus(); } }
 });
 $('#oefen').addEventListener('click',event => {
   const vorm = event.target.closest('[data-vorm]');
@@ -640,6 +664,7 @@ $('#oefen').addEventListener('click',event => {
     return zetKeuze(lijst,uit,`[data-snel="${knop.dataset.snel}"]`);
   }
   if (knop.id === 'deelkeuze') return deelKeuze();
+  if (knop.id === 'voorbeeld') { state.voorbeeld = !state.voorbeeld; cam.passend(); render(); $('#voorbeeld')?.focus({preventScroll:true}); return; }
   if (knop.id === 'start') return startRonde();
   if (knop.id === 'stop') { stopRonde(); render(); $('#start')?.focus(); return; }
   if (knop.dataset.keuze !== undefined) return beantwoordKeuze(knop.dataset.keuze);
@@ -659,6 +684,7 @@ $('#oefen').addEventListener('submit',event => {
 function startRonde() {
   const lijst = huidigeLijst();
   if (!M.genoeg(lijst)) return;
+  state.voorbeeld = false;
   const koppel = koppelVoor(lijst);
   const toets = state.vorm === 'toets';
   let vragen;
