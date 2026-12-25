@@ -692,8 +692,6 @@
     SH.groot(); nieuwLevel(0, { score: 0, levens: 3, ronde: 1, velden: 0 }); toon('spel'); SH.klank('start');
   }
   function volgendVeld() {
-    if (!S || !S.arcade) return;
-    if (fase !== 'spel') { setTimeout(volgendVeld, 300); return; }
     const velden = S.velden + 1, i = S.i + 1, ronde = 1 + Math.floor(i / ARCADE.length);
     nieuwLevel(i, { score: S.score, levens: S.levens, ronde, velden, beste: S.beste });
     if (ronde > 1 && i % ARCADE.length === 0) zweef('RONDE ' + ronde + ': SNELLER!', W / 2, 330, '#ffe14d', 26);
@@ -1029,7 +1027,7 @@
       zweef('VELD GEHAALD! +' + bonus, W / 2, 300, '#5dff8f', 26);
       deel.knal(W / 2, 300, '#5dff8f', 50, 320, 1.2, 4);
       $('melding').textContent = 'Veld gehaald. Bonus ' + bonus + '. Score ' + S.score + '.';
-      const dit = S; setTimeout(() => { if (S === dit) volgendVeld(); }, 1400);
+      S.doorgaan = 0.8;
       return;
     }
     const L = S.L, sterren = vg.rustig ? 1 : 1 + (S.levens >= 3 ? 1 : 0) + (S.t < L.tijd ? 1 : 0);
@@ -1081,6 +1079,8 @@
   /* ---------- schermen en invoer ---------- */
   const schermen = ['menu', 'pauze', 'vraag', 'eind'];
   function toon(naam) {
+    toets.l = toets.r = false;
+    mikGebaar = null;
     fase = naam;
     document.body.classList.toggle('speelt', naam === 'spel' || naam === 'pauze');
     schermen.forEach(s => { $(s).hidden = s !== naam; });
@@ -1106,10 +1106,11 @@
   function start(i) { SH.groot(); vg.level = Math.min(i, LEVELS.length - 1); bewaarVg(); nieuwLevel(vg.level); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
   const toets = { l: false, r: false };
+  let mikGebaar = null;
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
     if (fase === 'spel') {
-      if (e.key === ' ') { e.preventDefault(); actie(); }
+      if (e.key === ' ' && !e.target.closest?.('button, a')) { e.preventDefault(); if (!e.repeat) actie(); }
       if (e.key === 'ArrowLeft' || e.key === 'a') { toets.l = true; e.preventDefault(); }
       if (e.key === 'ArrowRight' || e.key === 'd') { toets.r = true; e.preventDefault(); }
     }
@@ -1120,21 +1121,46 @@
     if (e.key === 'ArrowLeft' || e.key === 'a') toets.l = false;
     if (e.key === 'ArrowRight' || e.key === 'd') toets.r = false;
   });
+  addEventListener('blur', () => { toets.l = toets.r = false; mikGebaar = null; });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
-  // muis en vinger: het batje volgt
+  // Met je vinger slepen om te mikken, kort tikken om te lanceren.
   function volg(e) {
     if (!S || fase !== 'spel') return;
     const r = c.getBoundingClientRect(); S.bat.doel = (e.clientX - r.left) / r.width * W;
   }
-  c.addEventListener('pointermove', volg);
-  c.addEventListener('pointerdown', e => { volg(e); actie(); });
+  c.addEventListener('pointerdown', e => {
+    if (fase !== 'spel' || !e.isPrimary || e.button !== 0) return;
+    volg(e);
+    if (e.pointerType === 'mouse') { actie(); return; }
+    mikGebaar = { id: e.pointerId, x: e.clientX, y: e.clientY, gesleept: false };
+    c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') { volg(e); return; }
+    if (mikGebaar?.id !== e.pointerId) return;
+    if (Math.hypot(e.clientX - mikGebaar.x, e.clientY - mikGebaar.y) > 8) mikGebaar.gesleept = true;
+    volg(e);
+  });
+  c.addEventListener('pointerup', e => {
+    if (mikGebaar?.id !== e.pointerId) return;
+    const tik = !mikGebaar.gesleept && Math.hypot(e.clientX - mikGebaar.x, e.clientY - mikGebaar.y) <= 8;
+    mikGebaar = null;
+    if (tik) actie();
+  });
+  c.addEventListener('lostpointercapture', e => { if (mikGebaar?.id === e.pointerId) mikGebaar = null; });
   const vasthouden = (knop, k) => {
-    knop.addEventListener('pointerdown', e => { e.preventDefault(); toets[k] = true; });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => knop.addEventListener(t, () => { toets[k] = false; }));
+    knop.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      e.preventDefault(); knop.setPointerCapture(e.pointerId); toets[k] = true;
+    });
+    knop.addEventListener('lostpointercapture', () => { toets[k] = false; });
+    const actietoets = e => e.key === ' ' || e.key === 'Enter';
+    knop.addEventListener('keydown', e => { if (actietoets(e)) { e.preventDefault(); toets[k] = true; } });
+    knop.addEventListener('keyup', e => { if (actietoets(e)) toets[k] = false; });
+    knop.addEventListener('blur', () => { toets[k] = false; });
   };
   vasthouden($('knopLinks'), 'l'); vasthouden($('knopRechts'), 'r');
-  $('knopActie').addEventListener('pointerdown', e => { e.preventDefault(); actie(); });
-  $('knopActie').addEventListener('keydown', e => { if (e.key === 'Enter') actie(); });
+  $('knopActie').onclick = actie;
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
@@ -1142,7 +1168,7 @@
   SH.geluidKnop($('geluid'));
   $('speel').onclick = startArcade;
   $('start').onclick = () => start(vg.level);
-  $('opnieuw').onclick = () => (S && S.arcade ? startArcade() : start(S.i));
+  $('pauzeOpnieuw').onclick = $('opnieuw').onclick = () => (S.arcade ? startArcade() : start(S.i));
   $('volgende').onclick = () => start(S.i + 1);
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('bewaar').onclick = () => { SH.voegToe('elementenbreker', $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; };
@@ -1163,9 +1189,14 @@
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.033, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (fase === 'spel' && S && !S.klaar && !SH.draaiActief()) {
-      const n = TEST ? T.tempo : 1;
-      for (let k = 0; k < n && fase === 'spel' && !S.klaar; k++) { if (TEST && T.auto) autopilot(); update(dt); deel.update(dt); }
+    if (fase === 'spel' && S && !SH.draaiActief()) {
+      if (S.doorgaan > 0) {
+        S.doorgaan -= dt;
+        if (S.doorgaan <= 0) volgendVeld();
+      } else if (!S.klaar) {
+        const n = TEST ? T.tempo : 1;
+        for (let k = 0; k < n && fase === 'spel' && !S.klaar; k++) { if (TEST && T.auto) autopilot(); update(dt); deel.update(dt); }
+      }
     }
     if (S) teken(dt); else { g.fillStyle = '#05040f'; g.fillRect(0, 0, W, H); }
     if (S) $('knopActie').textContent = S.ballen.some(b => b.vast != null) ? 'LANCEER' : S.macht.laser > 0 ? 'LASER' : '—';
