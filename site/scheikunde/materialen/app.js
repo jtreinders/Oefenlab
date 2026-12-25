@@ -4,6 +4,8 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from './tekening.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -107,15 +109,15 @@ function toonVrij() {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'Soorten materialen', b: () => T.kaart(), p: 'Materialen deel je in naar hun opbouw: <b>metalen</b>, <b>keramiek</b>, <b>kunststoffen</b> (polymeren) en <b>composieten</b>. De opbouw verklaart de eigenschappen. Op de materiaalkaart staat de dichtheid tegen de stijfheid; elke soort ligt in een eigen gebied.'},
-  {t: 'Metalen', b: () => T.opbouw('metaal'), p: 'Een metaal is een rooster van positieve atoomresten met vrije elektronen ertussen. Die elektronen geleiden stroom en warmte. De metaalbinding werkt in alle richtingen. Daardoor kunnen lagen langs elkaar schuiven: een metaal is <b>vervormbaar</b>.'},
-  {t: 'Keramiek', b: () => T.opbouw('keramiek'), p: '<b>Keramiek</b> bestaat uit een ionrooster of een covalent netwerk, zoals aluminiumoxide, siliciumcarbide en glas. Alle deeltjes zitten met sterke bindingen vast. Daardoor is keramiek hard, stijf en hittebestendig, en geleidt het geen stroom.'},
-  {t: 'Waarom is keramiek bros?', b: () => T.opbouw('keramiek', {schuif: true}), p: 'Schuift in een ionrooster een laag een stukje op, dan komen gelijke ladingen naast elkaar. Die stoten elkaar af en het kristal scheurt. In een atoomrooster moeten juist sterke bindingen breken. Keramiek buigt dus niet, maar <b>breekt</b>.'},
-  {t: 'Kunststoffen', b: () => T.opbouw('thermoharder'), p: 'Een <b>thermoplast</b> bestaat uit losse ketens: hij wordt zacht bij verwarmen en is te recyclen. Een <b>thermoharder</b> is één netwerk met veel dwarsverbindingen: hij wordt niet zacht. Een <b>elastomeer</b> heeft een paar dwarsverbindingen: hij is rekbaar en veert terug.'},
-  {t: 'Composieten', b: () => T.opbouw('composiet'), p: 'Een <b>composiet</b> combineert twee materialen: sterke vezels in een bindmiddel (matrix). Zo maak je iets dat stijf én licht is, zoals koolstofvezel in epoxy. Gewapend beton en hout zijn ook composieten.'},
-  {t: 'Mengregel', b: () => T.composiet(M.vezel('glas'), M.matrix('polyester'), 0.4), p: 'Langs de vezels tellen de eigenschappen naar verhouding op: E = f · E<sub>vezel</sub> + (1 − f) · E<sub>matrix</sub>, met f de volumefractie vezel. Voor de dichtheid geldt hetzelfde. Dwars op de vezels is het composiet veel slapper.'},
-  {t: 'Het juiste materiaal kiezen', b: () => T.kaart({markeer: ['cfrp', 'aluminium', 'staal']}), p: 'Een ontwerper kijkt naar de eisen: moet het stijf, licht, hittebestendig, isolerend of recyclebaar zijn? Voor een racefiets telt stijfheid per gram (E/ρ). Koolstofvezel-epoxy wint dan van staal en aluminium, maar is duurder en lastig te recyclen.'},
-  {t: 'Vezelfractie berekenen', vwo: true, b: () => T.composiet(M.vezel('koolstof'), M.matrix('epoxy'), 0.5), p: 'Wil je een bepaalde stijfheid, dan reken je de mengregel terug: f = (E − E<sub>matrix</sub>) / (E<sub>vezel</sub> − E<sub>matrix</sub>). Meer dan ongeveer 70 % vezel lukt in de praktijk niet: de vezels moeten nog in de matrix ingebed zijn.'},
+  {id: 'soorten', t: 'Soorten materialen', b: () => T.kaart(), p: 'Materialen deel je in naar hun opbouw: <b>metalen</b>, <b>keramiek</b>, <b>kunststoffen</b> (polymeren) en <b>composieten</b>. De opbouw verklaart de eigenschappen. Op de materiaalkaart staat de dichtheid tegen de stijfheid; elke soort ligt in een eigen gebied.'},
+  {id: 'metalen', t: 'Metalen', b: () => T.opbouw('metaal'), p: 'Een metaal is een rooster van positieve atoomresten met vrije elektronen ertussen. Die elektronen geleiden stroom en warmte. De metaalbinding werkt in alle richtingen. Daardoor kunnen lagen langs elkaar schuiven: een metaal is <b>vervormbaar</b>.'},
+  {id: 'keramiek', t: 'Keramiek', b: () => T.opbouw('keramiek'), p: '<b>Keramiek</b> bestaat uit een ionrooster of een covalent netwerk, zoals aluminiumoxide, siliciumcarbide en glas. Alle deeltjes zitten met sterke bindingen vast. Daardoor is keramiek hard, stijf en hittebestendig, en geleidt het geen stroom.'},
+  {id: 'bros', t: 'Waarom is keramiek bros?', b: () => T.opbouw('keramiek', {schuif: true}), p: 'Schuift in een ionrooster een laag een stukje op, dan komen gelijke ladingen naast elkaar. Die stoten elkaar af en het kristal scheurt. In een atoomrooster moeten juist sterke bindingen breken. Keramiek buigt dus niet, maar <b>breekt</b>.'},
+  {id: 'kunststoffen', t: 'Kunststoffen', b: () => T.opbouw('thermoharder'), p: 'Een <b>thermoplast</b> bestaat uit losse ketens: hij wordt zacht bij verwarmen en is te recyclen. Een <b>thermoharder</b> is één netwerk met veel dwarsverbindingen: hij wordt niet zacht. Een <b>elastomeer</b> heeft een paar dwarsverbindingen: hij is rekbaar en veert terug.'},
+  {id: 'composieten', t: 'Composieten', b: () => T.opbouw('composiet'), p: 'Een <b>composiet</b> combineert twee materialen: sterke vezels in een bindmiddel (matrix). Zo maak je iets dat stijf én licht is, zoals koolstofvezel in epoxy. Gewapend beton en hout zijn ook composieten.'},
+  {id: 'mengregel', t: 'Mengregel', b: () => T.composiet(M.vezel('glas'), M.matrix('polyester'), 0.4), p: 'Langs de vezels tellen de eigenschappen naar verhouding op: E = f · E<sub>vezel</sub> + (1 − f) · E<sub>matrix</sub>, met f de volumefractie vezel. Voor de dichtheid geldt hetzelfde. Dwars op de vezels is het composiet veel slapper.'},
+  {id: 'kiezen', t: 'Het juiste materiaal kiezen', b: () => T.kaart({markeer: ['cfrp', 'aluminium', 'staal']}), p: 'Een ontwerper kijkt naar de eisen: moet het stijf, licht, hittebestendig, isolerend of recyclebaar zijn? Voor een racefiets telt stijfheid per gram (E/ρ). Koolstofvezel-epoxy wint dan van staal en aluminium, maar is duurder en lastig te recyclen.'},
+  {id: 'vezelfractie', t: 'Vezelfractie berekenen', vwo: true, b: () => T.composiet(M.vezel('koolstof'), M.matrix('epoxy'), 0.5), p: 'Wil je een bepaalde stijfheid, dan reken je de mengregel terug: f = (E − E<sub>matrix</sub>) / (E<sub>vezel</sub> − E<sub>matrix</sub>). Meer dan ongeveer 70 % vezel lukt in de praktijk niet: de vezels moeten nog in de matrix ingebed zijn.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || isVwo());
 let W = 0;
@@ -125,6 +127,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Kort overzicht</h2><ul>
     ${Object.values(M.KLASSEN).map(k => `<li><b>${k.naam}</b>: ${esc(k.bouw)}</li>`).join('')}</ul>
@@ -132,6 +135,14 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Een vwo-stap zet het niveau op vwo. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  if (stap.vwo && !isVwo()) zetNiveau('vwo');
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(walk().indexOf(stap)); renderUitleg();
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -352,4 +363,5 @@ function renderResultaat() {
 
 
 /* ---------- start ---------- */
-zetNiveau(NIV); zetTab(TAB);
+zetNiveau(NIV);
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

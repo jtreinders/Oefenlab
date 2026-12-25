@@ -47,6 +47,10 @@
 .echtbeeld figcaption{font-size:.95rem;max-width:68ch}
 .echtbeeld .bron{font-size:.8rem;color:var(--muted)}
 @media (max-width:700px){.stage.echt-aan{height:auto!important;aspect-ratio:auto!important;min-height:0!important}.stage.echt-aan>canvas,.stage.echt-aan>.stage-msg{display:none}.echtbeeld{position:static;grid-template-rows:auto auto auto auto}.echtbeeld img{height:auto;max-height:60vh}}
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
+.tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -107,6 +111,9 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
+
 import { tekenHemellichaam, tekenStaart, tekenSatelliet, ROTATIE } from './planeten.js';
 import { maakTekenveld } from './tekenveld.js';
 const { HL, G, AE, gm, fmt, fmtE } = M;
@@ -795,43 +802,43 @@ function bindTouw() {
    UITLEG: stap voor stap
    ===================================================================== */
 const aardeR = HL.aarde.R, kanonKader = { cx: 0, cy: -4.2e6, w: 3.3e7, h: 3.3e7 };
-const kanon = (v, t, p) => ({ t, p, sc: { type: 'baan', body: 'aarde', h: 400e3, v, label: 'kogel', kaderVast: kanonKader, view: 'baan' } });
+const kanon = (id, v, t, p) => ({ id, t, p, sc: { type: 'baan', body: 'aarde', h: 400e3, v, label: 'kogel', kaderVast: kanonKader, view: 'baan' } });
 const REEKSEN = [
   { n: 'Gravitatiekracht', stappen: [
-    { t: 'Alles trekt aan alles', p: 'Elke massa trekt elke andere massa aan. Dat heet <b>gravitatie</b>. De kracht is groter als de massa’s groter zijn en kleiner als ze verder uit elkaar staan: <b>F<sub>g</sub> = G·m·M/r²</b>. r is de afstand tussen de middelpunten.', sc: { type: 'twee', m1: 1, m2: 1, l1: 'm', l2: 'M', paar: true } },
-    { t: 'Even groot, tegengesteld', p: 'De kracht van A op B is even groot als de kracht van B op A: de <b>derde wet van Newton</b>. De lichte massa krijgt wel de grootste versnelling, want a = F/m.', sc: { type: 'twee', m1: 6, m2: 1, l1: 'aarde', l2: 'maan', paar: true, versnelling: true } },
-    { t: 'Twee keer zo ver: vier keer zo klein', p: 'r staat in het kwadraat onder de deelstreep. Twee keer zo ver weg geeft een kracht die 2² = <b>4 keer zo klein</b> is.', sc: { type: 'twee', m1: 1, m2: 1, l1: 'A', l2: 'B', rFactor: 2, vergelijk: true } },
-    { t: 'Zwaartekracht is gravitatie', p: 'Aan het oppervlak geldt m·g = G·m·M/R². Dus <b>g = G·M/R²</b>. Op aarde 9,8 m/s². Op 410 km hoogte, bij het ISS, nog 8,7 m/s²: bijna net zoveel.', sc: { type: 'baan', body: 'aarde', h: 410e3, stil: true, label: 'ISS', view: 'baan' } },
-    { t: 'Gravitatie-energie', p: 'Bij gravitatie hoort <b>E<sub>g</sub> = −G·m·M/r</b>. Op oneindige afstand is E<sub>g</sub> = 0; dichterbij is hij negatief. Kijk naar de kromme in het diagram.', sc: { type: 'baan', body: 'aarde', h: 410e3, stil: true, label: 'ISS', view: 'energie' } }] },
+    { id: 'gk-alles', t: 'Alles trekt aan alles', p: 'Elke massa trekt elke andere massa aan. Dat heet <b>gravitatie</b>. De kracht is groter als de massa’s groter zijn en kleiner als ze verder uit elkaar staan: <b>F<sub>g</sub> = G·m·M/r²</b>. r is de afstand tussen de middelpunten.', sc: { type: 'twee', m1: 1, m2: 1, l1: 'm', l2: 'M', paar: true } },
+    { id: 'gk-derde-wet', t: 'Even groot, tegengesteld', p: 'De kracht van A op B is even groot als de kracht van B op A: de <b>derde wet van Newton</b>. De lichte massa krijgt wel de grootste versnelling, want a = F/m.', sc: { type: 'twee', m1: 6, m2: 1, l1: 'aarde', l2: 'maan', paar: true, versnelling: true } },
+    { id: 'gk-kwadraat', t: 'Twee keer zo ver: vier keer zo klein', p: 'r staat in het kwadraat onder de deelstreep. Twee keer zo ver weg geeft een kracht die 2² = <b>4 keer zo klein</b> is.', sc: { type: 'twee', m1: 1, m2: 1, l1: 'A', l2: 'B', rFactor: 2, vergelijk: true } },
+    { id: 'gk-g', t: 'Zwaartekracht is gravitatie', p: 'Aan het oppervlak geldt m·g = G·m·M/R². Dus <b>g = G·M/R²</b>. Op aarde 9,8 m/s². Op 410 km hoogte, bij het ISS, nog 8,7 m/s²: bijna net zoveel.', sc: { type: 'baan', body: 'aarde', h: 410e3, stil: true, label: 'ISS', view: 'baan' } },
+    { id: 'gk-energie', t: 'Gravitatie-energie', p: 'Bij gravitatie hoort <b>E<sub>g</sub> = −G·m·M/r</b>. Op oneindige afstand is E<sub>g</sub> = 0; dichterbij is hij negatief. Kijk naar de kromme in het diagram.', sc: { type: 'baan', body: 'aarde', h: 410e3, stil: true, label: 'ISS', view: 'energie' } }] },
   { n: 'Newtons kanon', stappen: [
-    kanon(5000, 'Langzaam: de kogel valt terug', 'Een kanon op een hoge berg schiet een kogel <b>horizontaal</b> weg. Bij 5 km/s valt hij terug op aarde.'),
-    kanon(7000, 'Sneller: hij komt verder', 'Bij 7 km/s komt de kogel veel verder. De aarde is rond: het oppervlak buigt onder hem weg.'),
-    kanon(M.vCirkel(HL.aarde, aardeR + 400e3), 'Precies snel genoeg: een cirkelbaan', 'De kogel valt nog steeds, maar het oppervlak buigt even hard weg. Dan is <b>F<sub>g</sub> = F<sub>mpz</sub></b> en volgt <b>v = √(G·M/r)</b> = 7,7 km/s.'),
-    kanon(9000, 'Nog sneller: een ellips', 'Bij 9 km/s vliegt hij “uit de bocht” en komt verder weg. Daar gaat hij langzamer en valt hij terug: een <b>ellipsbaan</b>.'),
-    kanon(M.vOntsnap(HL.aarde, aardeR + 400e3) * 1.01, 'Ontsnappen', 'Vanaf <b>v = √(2·G·M/r)</b> komt hij niet meer terug. Dan is E<sub>k</sub> + E<sub>g</sub> ≥ 0. Op 400 km hoogte is dat 10,9 km/s.')] },
+    kanon('nk-langzaam', 5000, 'Langzaam: de kogel valt terug', 'Een kanon op een hoge berg schiet een kogel <b>horizontaal</b> weg. Bij 5 km/s valt hij terug op aarde.'),
+    kanon('nk-sneller', 7000, 'Sneller: hij komt verder', 'Bij 7 km/s komt de kogel veel verder. De aarde is rond: het oppervlak buigt onder hem weg.'),
+    kanon('nk-cirkel', M.vCirkel(HL.aarde, aardeR + 400e3), 'Precies snel genoeg: een cirkelbaan', 'De kogel valt nog steeds, maar het oppervlak buigt even hard weg. Dan is <b>F<sub>g</sub> = F<sub>mpz</sub></b> en volgt <b>v = √(G·M/r)</b> = 7,7 km/s.'),
+    kanon('nk-ellips', 9000, 'Nog sneller: een ellips', 'Bij 9 km/s vliegt hij “uit de bocht” en komt verder weg. Daar gaat hij langzamer en valt hij terug: een <b>ellipsbaan</b>.'),
+    kanon('nk-ontsnappen', M.vOntsnap(HL.aarde, aardeR + 400e3) * 1.01, 'Ontsnappen', 'Vanaf <b>v = √(2·G·M/r)</b> komt hij niet meer terug. Dan is E<sub>k</sub> + E<sub>g</sub> ≥ 0. Op 400 km hoogte is dat 10,9 km/s.')] },
   { n: 'Energie in een baan', stappen: [
-    { t: 'Cirkelbaan', p: 'In een cirkelbaan blijft r gelijk. Dan blijven E<sub>g</sub> en E<sub>k</sub> allebei gelijk. E<sub>tot</sub> is <b>negatief</b>: de satelliet is gebonden.', sc: { type: 'baan', body: 'aarde', h: 410e3, label: 'ISS', view: 'energie' } },
-    { t: 'Ellipsbaan', p: 'In een ellips wisselen E<sub>k</sub> en E<sub>g</sub> elkaar af. Dichtbij: E<sub>g</sub> laag, E<sub>k</sub> groot. De <b>som blijft gelijk</b>.', sc: { type: 'baan', body: 'aarde', h: 400e3, v: 9000, label: 'satelliet', view: 'energie' } },
-    { t: 'Te langzaam omhoog', p: 'Een raket die recht omhoog gaat met 8 km/s, keert om waar E<sub>g</sub> = E<sub>tot</sub>. Daar is E<sub>k</sub> = 0.', sc: { type: 'baan', body: 'aarde', h: 0, v: 8000, hoek: 90, label: 'raket', view: 'energie' } },
-    { t: 'Precies ontsnappen', p: 'Met de ontsnappingssnelheid is E<sub>tot</sub> = 0. Uit ½mv² − GmM/R = 0 volgt <b>v = √(2GM/R)</b>. Voor de aarde 11,2 km/s.', sc: { type: 'baan', body: 'aarde', h: 0, v: M.vOntsnap(HL.aarde, aardeR) * 1.002, hoek: 90, label: 'raket', view: 'energie' } }] },
+    { id: 'eb-cirkel', t: 'Cirkelbaan', p: 'In een cirkelbaan blijft r gelijk. Dan blijven E<sub>g</sub> en E<sub>k</sub> allebei gelijk. E<sub>tot</sub> is <b>negatief</b>: de satelliet is gebonden.', sc: { type: 'baan', body: 'aarde', h: 410e3, label: 'ISS', view: 'energie' } },
+    { id: 'eb-ellips', t: 'Ellipsbaan', p: 'In een ellips wisselen E<sub>k</sub> en E<sub>g</sub> elkaar af. Dichtbij: E<sub>g</sub> laag, E<sub>k</sub> groot. De <b>som blijft gelijk</b>.', sc: { type: 'baan', body: 'aarde', h: 400e3, v: 9000, label: 'satelliet', view: 'energie' } },
+    { id: 'eb-omhoog', t: 'Te langzaam omhoog', p: 'Een raket die recht omhoog gaat met 8 km/s, keert om waar E<sub>g</sub> = E<sub>tot</sub>. Daar is E<sub>k</sub> = 0.', sc: { type: 'baan', body: 'aarde', h: 0, v: 8000, hoek: 90, label: 'raket', view: 'energie' } },
+    { id: 'eb-ontsnappen', t: 'Precies ontsnappen', p: 'Met de ontsnappingssnelheid is E<sub>tot</sub> = 0. Uit ½mv² − GmM/R = 0 volgt <b>v = √(2GM/R)</b>. Voor de aarde 11,2 km/s.', sc: { type: 'baan', body: 'aarde', h: 0, v: M.vOntsnap(HL.aarde, aardeR) * 1.002, hoek: 90, label: 'raket', view: 'energie' } }] },
   { n: 'Cirkelbeweging', stappen: [
-    { t: 'Eenparige cirkelbeweging', p: 'Een steen draait met constante snelheid rond. In één omlooptijd T legt hij de omtrek af: <b>v = 2π·r/T</b>. De snelheid wijst langs de raaklijn.', sc: { type: 'cirkel', obj: 'steen', kracht: '', touw: true } },
-    { t: 'Een kracht naar het midden', p: 'Omdat de richting steeds verandert, is er een kracht naar het middelpunt nodig: <b>F<sub>mpz</sub> = m·v²/r</b>. Het is geen extra kracht. Hier levert het touw hem.', sc: { type: 'cirkel', obj: 'steen', kracht: 'F<sub>s</sub>', touw: true } },
-    { t: 'Het touw breekt', p: 'Valt de kracht weg, dan gaat de steen <b>rechtdoor langs de raaklijn</b>. Hij vliegt niet naar buiten.', sc: { type: 'cirkel', obj: 'steen', kracht: 'F<sub>s</sub>', touw: true, breek: true } },
-    { t: 'Een auto in de bocht', p: 'Bij een auto levert de <b>wrijvingskracht</b> F<sub>mpz</sub>. Rijd je te hard, of is de weg glad, dan is de wrijving te klein en vliegt de auto uit de bocht.', sc: { type: 'cirkel', obj: 'auto', kracht: 'F<sub>w</sub>', centrum: 'middelpunt bocht' } },
-    { t: 'Een satelliet', p: 'Bij een satelliet levert de <b>gravitatiekracht</b> F<sub>mpz</sub>: G·m·M/r² = m·v²/r. Met v = 2πr/T volgt <b>r³/T² = G·M/4π²</b> (derde wet van Kepler).', sc: { type: 'baan', body: 'aarde', h: 2000e3, label: 'satelliet', view: 'baan' } },
-    { t: 'Geostationair', p: 'Een geostationaire satelliet draait in 24 uur rond, boven de evenaar. Dan blijft hij boven hetzelfde punt (het driehoekje). Uit r³/T² = GM/4π² volgt r = 4,2 × 10⁷ m: zo’n <b>36 000 km</b> boven het oppervlak.', sc: { type: 'baan', body: 'aarde', h: 35786e3, label: 'satelliet', draai: true, view: 'baan' } }] },
+    { id: 'cb-eenparig', t: 'Eenparige cirkelbeweging', p: 'Een steen draait met constante snelheid rond. In één omlooptijd T legt hij de omtrek af: <b>v = 2π·r/T</b>. De snelheid wijst langs de raaklijn.', sc: { type: 'cirkel', obj: 'steen', kracht: '', touw: true } },
+    { id: 'cb-fmpz', t: 'Een kracht naar het midden', p: 'Omdat de richting steeds verandert, is er een kracht naar het middelpunt nodig: <b>F<sub>mpz</sub> = m·v²/r</b>. Het is geen extra kracht. Hier levert het touw hem.', sc: { type: 'cirkel', obj: 'steen', kracht: 'F<sub>s</sub>', touw: true } },
+    { id: 'cb-breekt', t: 'Het touw breekt', p: 'Valt de kracht weg, dan gaat de steen <b>rechtdoor langs de raaklijn</b>. Hij vliegt niet naar buiten.', sc: { type: 'cirkel', obj: 'steen', kracht: 'F<sub>s</sub>', touw: true, breek: true } },
+    { id: 'cb-auto', t: 'Een auto in de bocht', p: 'Bij een auto levert de <b>wrijvingskracht</b> F<sub>mpz</sub>. Rijd je te hard, of is de weg glad, dan is de wrijving te klein en vliegt de auto uit de bocht.', sc: { type: 'cirkel', obj: 'auto', kracht: 'F<sub>w</sub>', centrum: 'middelpunt bocht' } },
+    { id: 'cb-satelliet', t: 'Een satelliet', p: 'Bij een satelliet levert de <b>gravitatiekracht</b> F<sub>mpz</sub>: G·m·M/r² = m·v²/r. Met v = 2πr/T volgt <b>r³/T² = G·M/4π²</b> (derde wet van Kepler).', sc: { type: 'baan', body: 'aarde', h: 2000e3, label: 'satelliet', view: 'baan' } },
+    { id: 'cb-geo', t: 'Geostationair', p: 'Een geostationaire satelliet draait in 24 uur rond, boven de evenaar. Dan blijft hij boven hetzelfde punt (het driehoekje). Uit r³/T² = GM/4π² volgt r = 4,2 × 10⁷ m: zo’n <b>36 000 km</b> boven het oppervlak.', sc: { type: 'baan', body: 'aarde', h: 35786e3, label: 'satelliet', draai: true, view: 'baan' } }] },
   { n: 'Ellipsen en Kepler', stappen: [
-    { t: 'Een ellipsbaan', p: 'Planeten en kometen draaien in een <b>ellips</b>. De zon staat in een brandpunt, niet in het midden. P is het perihelium (dichtbij), A het aphelium (ver weg).', sc: { type: 'ellips', stil: true, view: 'baan' } },
-    { t: 'De perkenwet', p: 'Tweede wet van Kepler: in <b>gelijke tijden</b> veegt de lijn zon–komeet <b>gelijke oppervlakken</b>. De vlakjes zijn even groot. Dicht bij de zon gaat de komeet dus sneller.', sc: { type: 'ellips', perken: true, view: 'baan' } },
-    { t: 'Energie in de ellips', p: 'E<sub>tot</sub> blijft gelijk en is negatief. Bij P is E<sub>g</sub> het laagst, dus E<sub>k</sub> het grootst.', sc: { type: 'ellips', view: 'energie' } },
-    { t: 'De derde wet', p: 'Voor alle planeten van de zon is <b>a³/T²</b> gelijk (a = halve lange as; bij een cirkel de straal). Weet je T, dan weet je a.', sc: { type: 'ellips', view: 'baan' } },
-    { t: 'Het computermodel', p: 'Banen van sondes reken je uit met een <b>computermodel</b>: in kleine stapjes dt. Eerst F<sub>g</sub> en a, dan de nieuwe snelheid, dan de nieuwe plaats. Het model staat hieronder.', sc: { type: 'baan', body: 'aarde', h: 1.0e6, v: 8200, label: 'satelliet', view: 'baan' }, model: true },
-    { t: 'Een te grote tijdstap', p: 'Met maar 12 stappen per omloop klopt de baan niet meer. De punten liggen te ver uit elkaar en de baan schuift op. Kies dt dus klein genoeg.', sc: { type: 'baan', body: 'aarde', h: 1.0e6, v: 8200, label: 'satelliet', stappen: 12, view: 'baan' }, model: true }] },
+    { id: 'ke-ellips', t: 'Een ellipsbaan', p: 'Planeten en kometen draaien in een <b>ellips</b>. De zon staat in een brandpunt, niet in het midden. P is het perihelium (dichtbij), A het aphelium (ver weg).', sc: { type: 'ellips', stil: true, view: 'baan' } },
+    { id: 'ke-perken', t: 'De perkenwet', p: 'Tweede wet van Kepler: in <b>gelijke tijden</b> veegt de lijn zon–komeet <b>gelijke oppervlakken</b>. De vlakjes zijn even groot. Dicht bij de zon gaat de komeet dus sneller.', sc: { type: 'ellips', perken: true, view: 'baan' } },
+    { id: 'ke-energie', t: 'Energie in de ellips', p: 'E<sub>tot</sub> blijft gelijk en is negatief. Bij P is E<sub>g</sub> het laagst, dus E<sub>k</sub> het grootst.', sc: { type: 'ellips', view: 'energie' } },
+    { id: 'ke-derde', t: 'De derde wet', p: 'Voor alle planeten van de zon is <b>a³/T²</b> gelijk (a = halve lange as; bij een cirkel de straal). Weet je T, dan weet je a.', sc: { type: 'ellips', view: 'baan' } },
+    { id: 'ke-model', t: 'Het computermodel', p: 'Banen van sondes reken je uit met een <b>computermodel</b>: in kleine stapjes dt. Eerst F<sub>g</sub> en a, dan de nieuwe snelheid, dan de nieuwe plaats. Het model staat hieronder.', sc: { type: 'baan', body: 'aarde', h: 1.0e6, v: 8200, label: 'satelliet', view: 'baan' }, model: true },
+    { id: 'ke-tijdstap', t: 'Een te grote tijdstap', p: 'Met maar 12 stappen per omloop klopt de baan niet meer. De punten liggen te ver uit elkaar en de baan schuift op. Kies dt dus klein genoeg.', sc: { type: 'baan', body: 'aarde', h: 1.0e6, v: 8200, label: 'satelliet', stappen: 12, view: 'baan' }, model: true }] },
   { n: 'Zwaartekrachtslinger', stappen: [
-    { t: 'Gezien vanaf Jupiter', p: 'Vanaf Jupiter gezien komt de sonde aan en gaat hij weg met <b>dezelfde snelheid</b>. Alleen de richting verandert. Naar Jupiter toe wint hij snelheid, op de terugweg verliest hij die weer.', sc: { type: 'slinger', frame: 'planeet' } },
-    { t: 'Gezien vanaf de zon', p: 'Jupiter beweegt met 13 km/s om de zon. Na de passage beweegt de sonde <b>mee met Jupiter</b>. Vanaf de zon gezien heeft hij snelheid gewonnen.', sc: { type: 'slinger', frame: 'zon' } },
-    { t: 'Waar komt de energie vandaan?', p: 'De sonde krijgt bewegingsenergie van Jupiter. Jupiter is zo zwaar dat zijn eigen snelheid daardoor niet merkbaar verandert.', sc: { type: 'slinger', frame: 'zon' } }] }
+    { id: 'zs-jupiter', t: 'Gezien vanaf Jupiter', p: 'Vanaf Jupiter gezien komt de sonde aan en gaat hij weg met <b>dezelfde snelheid</b>. Alleen de richting verandert. Naar Jupiter toe wint hij snelheid, op de terugweg verliest hij die weer.', sc: { type: 'slinger', frame: 'planeet' } },
+    { id: 'zs-zon', t: 'Gezien vanaf de zon', p: 'Jupiter beweegt met 13 km/s om de zon. Na de passage beweegt de sonde <b>mee met Jupiter</b>. Vanaf de zon gezien heeft hij snelheid gewonnen.', sc: { type: 'slinger', frame: 'zon' } },
+    { id: 'zs-energie', t: 'Waar komt de energie vandaan?', p: 'De sonde krijgt bewegingsenergie van Jupiter. Jupiter is zo zwaar dat zijn eigen snelheid daardoor niet merkbaar verandert.', sc: { type: 'slinger', frame: 'zon' } }] }
 ];
 let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
 function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
@@ -859,6 +866,7 @@ function renderUitleg() {
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
     ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '0', y: E(HL.aarde.R + 1e6), vx: '-8200', vy: '0', dt: w.sc.stappen ? E(M.omloop(HL.aarde, M.baanInfo(HL.aarde, HL.aarde.R + 1e6, 8200).a) / w.sc.stappen) : '5' })}` : ''}
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : '<span class="small">Alle 6 onderwerpen achter elkaar, met het beeld.</span>'}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
@@ -881,11 +889,17 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
-maat(); render();
+maat();
+/* Terug van een hulplink naar een ander lab: verder bij de stap waar de leerling was. Het losse beginscript klikt anders alsnog op
+   Vrij proberen; het stopt daarmee zodra het een toets ziet, dus krijgt het hier een lege toetsgebeurtenis. */
+{ const h = UitlegHulp.hervat(); if (h) { window.dispatchEvent(new Event('keydown')); kiesTab('uitleg'); gaNaarStap(h); } else render(); }
 
 /* ---------- Echt bekeken: een echt beeld over de tekening (bestanden in media/, bron eronder) ---------- */
 function toonEcht(lijst, i = 0) {
