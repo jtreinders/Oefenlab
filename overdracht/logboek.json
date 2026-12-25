@@ -13911,5 +13911,26 @@
     "bewijsbestanden": [
       "maatschappijleer/bestuurslagen/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-haar",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: bekijk een echte haar onder de microscoop",
+    "omschrijving": "Vergelijk de echte SEM-opname van haar met het afzonderlijke model van de gel. Credits en schaal blijven zichtbaar.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2320
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/recepten.js",
+      "scheikunde/schoonmaak/beeld/haar-sem-foreade.png"
+    ]
   }
 ]
