@@ -10,7 +10,7 @@ Versie 25 december 2026, met JT doorgelopen en akkoord (V2, V3 en V4 aangescherp
 | V2 | Elk goed antwoord telt als goed, ook als het redelijk is afgerond of anders is geschreven. ★ Mogen twee vormen allebei, zoals *hou* en *houd*, dan zijn beide goed (besluit JT 14-12-2026). ★ **Getallen (besluit JT 25-12-2026):** op havo en vwo telt een antwoord goed als het de juiste waarde is, afgerond op het aantal significante cijfers dat de leerling intypt, met een minimum van twee. Op het vmbo is de marge minstens 5%. Een komma en een punt zijn allebei een decimaalteken; één punt is nooit een duizendtal. Labs lezen en kijken getallen na met `site/gedeeld/nakijken.js`. ★ Een oudere schrijfwijze van een naam (2-propanol, azijnzuur) telt goed, met de melding welke naam de voorkeur heeft. | A |
 | V3 | ★ Een fout antwoord wordt nooit goed gerekend. Het antwoord 0 en een antwoord dat een factor 2 te groot of te klein is, tellen nooit goed bij een antwoord dat niet 0 is. | A |
 | V4 | Getallen en constanten kloppen met Binas en zijn overal in het lab gelijk. ★ Ze komen uit de Binas-editie van het niveau: vmbo-basis, vmbo-kgt (2e editie) of havo/vwo (7e editie). Gebruikt een lab bewust een andere bron, dan staat dat in het docentblok en geeft de opgave de waarde zelf. | A |
-| V5 | ★ Tekst, beeld en vraag spreken elkaar niet tegen. | A |
+| V5 | ★ Tekst, beeld en vraag spreken elkaar niet tegen. ★ Een lab schrijft getallen zoals het ze leest: een komma als decimaalteken en een spatie als duizendtal (20 000), geen punt (besluit JT 25-12-2026). | A |
 | V6 | Er is minstens één uitgewerkt voorbeeld. | B |
 | V7 | De hulp past bij de gemaakte fout en zegt wat de leerling nu moet doen. | B |
 | V8 | De hulp neemt af als het goed gaat en neemt toe na een fout. | B |
@@ -36,6 +36,7 @@ Spellen, hulpmiddelen en Proefjes: alleen V1 tot en met V5 en V10, voor zover ze
    - de **proef met het antwoord 0** (`fam.mjs`, `uni.mjs`): 0 en een heel klein getal mogen nooit goed tellen;
    - de **invoerproef** (`lees.mjs`): vijftien schrijfwijzen van een getal (0.075, 1.250.000, −3, 1,25·10³, 12,5 N …) moeten worden gelezen zoals bedoeld.
    Typ bij een steekproef de antwoorden ook echt in het invoerveld in de browser.
+   Zoek ook in de leerlingtekst naar getallen van de vorm 1.000. Lees elke treffer: getallen in de code (atoommassa's, 1.013e5) tellen niet.
 3. **Uitleg lezen naast een bron:** Binas van het juiste niveau, het examenprogramma of een andere betrouwbare bron. Noem de bron bij het punt.
 4. **Discussiepunten** waarover lesmethodes verschillen, leg je voor aan JT. Kies niet zelf.
 
