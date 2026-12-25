@@ -14214,5 +14214,26 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "uitleghulp-animatie-tegenstroom",
+    "publicatiedatum": null,
+    "titel": "Nieren en Gaswisseling: tegenstroom in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij tegenstroom en meestroom een korte animatie. Je ziet met getallen waarom er bij tegenstroom overal een verschil blijft en bij meestroom niet.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Nieren, Gaswisseling en hemoglobine",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2345
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/tegenstroom.js",
+      "biologie/nieren/uitleghulp.js",
+      "biologie/gaswisseling/uitleghulp.js"
+    ]
   }
 ]
