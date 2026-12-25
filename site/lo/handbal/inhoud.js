@@ -3,6 +3,7 @@
 // Blauw (A) valt aan op het doel rechts. A1 en B1 zijn de keepers.
 // Eigen formulering op basis van de NHV-spelregels zaal (uitgave 1 juli 2025, IHF).
 import {inDoelgebied, binnenNegen, vrijeLijnen} from './regels.js';
+import {sprongworpVergelijking} from './sprongworp.js';
 
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const vrijVoor = van => actors => vrijeLijnen(actors, van, 1.5).filter(r => r.vrij).map(r => r.id);
@@ -57,10 +58,10 @@ export const kaarten = {
       alt:'Blauw 4 heeft de bal. Het bord laat zien welke medespelers vrij zijn.'}
   ],
   doelgebied: [
-    {titel:'Alleen de keeper', tekst:'<p>In het doelgebied mag <strong>alleen de keeper</strong> staan.</p><ul><li>Stapt een <strong>aanvaller</strong> erin? Dan krijgt de keeper de bal: uitworp.</li><li>Stapt een <strong>verdediger</strong> erin om te verdedigen? Dan krijgt de aanval een vrije worp. Verhindert hij zo een vrije doelkans, dan is het een <strong>7-meterworp</strong>.</li></ul>',
+    {titel:'Alleen de keeper', tekst:'<p>In het doelgebied mag <strong>alleen de keeper</strong> staan.</p><ul><li>Stapt een <strong>aanvaller met de bal</strong> erin, of heeft hij er voordeel van? Dan krijgt de keeper de bal: uitworp. Na een sprongworp mag hij er landen als de bal los is en hij de tegenstander niet benadeelt.</li><li>Stapt een <strong>verdediger</strong> erin om te verdedigen? Dan krijgt de aanval een vrije worp. Verhindert hij zo een vrije doelkans, dan is het een <strong>7-meterworp</strong>.</li></ul>',
       bord:{stand:{A7:[.88,.5], B1:[.985,.5], B4:[.81,.45]}, nadruk:['A7'], labels:[{x:.92,y:.3,t:'alleen de keeper'}]},
       alt:'Blauw 7 staat in het doelgebied van oranje. Dat mag niet.'},
-    {titel:'Springen boven het doelgebied', tekst:'<p>Een aanvaller mag wel <strong>boven</strong> het doelgebied springen. Hij zet af buiten de lijn en laat de bal los voordat hij in het doelgebied landt.</p><p>Zo scoren hoekspelers en cirkelspelers vaak.</p>',
+    {titel:'Springen boven het doelgebied', tekst:'<p>Een aanvaller mag wel <strong>boven</strong> het doelgebied springen. Hij zet af buiten de lijn en laat de bal los voordat hij in het doelgebied landt, zonder de tegenstander te benadelen.</p><p>Zo scoren hoekspelers en cirkelspelers vaak.</p>' + sprongworpVergelijking(),
       bord:{stand:{A6:[.86,.78], bal:[.87,.75], B1:[.985,.55], B7:[.84,.9]}, pijlen:[{van:'A6', naar:[.91,.65], soort:'loop', label:'sprong'},{van:[.91,.65], naar:[1,.53], soort:'pass', label:'schot'}]},
       alt:'Blauw 6 springt van buiten het doelgebied en schiet in de lucht.'},
     {titel:'De keeper', tekst:'<p>De keeper mag in zijn doelgebied de bal met zijn <strong>hele lichaam</strong> tegenhouden, ook met zijn benen.</p><p>Hij mag het doelgebied <strong>niet met de bal</strong> verlaten. Zonder bal mag hij eruit en meespelen.</p>',

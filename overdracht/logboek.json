@@ -13914,5 +13914,25 @@
       "scheikunde/schoonmaak/recepten.js",
       "scheikunde/schoonmaak/beeld/haar-sem-foreade.png"
     ]
+  },
+  {
+    "id": "audit-2512-handbal-sprongworp",
+    "publicatiedatum": null,
+    "titel": "Handbal: de sprongworp aan de cirkel",
+    "omschrijving": "Vergelijk twee sprongworpen en kijk naar afzet, loslaatmoment en landing.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/handbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2322
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/handbal/inhoud.js",
+      "lo/handbal/sprongworp.js"
+    ]
   }
 ]
