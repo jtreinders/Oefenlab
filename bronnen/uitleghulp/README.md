@@ -103,6 +103,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
   het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
   De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
+- *Meer oppervlak* (Vertering, opname en lever, stap Meer oppervlak): een blokje dat in elke richting doormidden wordt gesneden,
+  eerst tot 8 en dan tot 64 blokjes. Een teller toont het totale oppervlak; de buitenkant die er al was is geel, de nieuwe
+  snijvlakken zijn roze (de kleuren van het vet en van lipase in het lab). Staafjes laten na elke ronde zien hoeveel er van elk is.
+  De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
+  `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
+  De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
 - *De spuit met NO₂* (Chemisch evenwicht, stap Volume kleiner, onder *Leg me meer uit*): een afgesloten spuit met het bruine mengsel
   2 NO₂ ⇌ N₂O₄. De zuiger gaat erin: het gas wordt donkerder (dezelfde moleculen in de helft van de ruimte) en daarna iets lichter
   (twee NO₂ vormen één kleurloos N₂O₄), maar blijft donkerder dan aan het begin. Drie kleurstalen onder de spuit bewaren de kleur
@@ -112,5 +118,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
 
-Alle tien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle elf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
