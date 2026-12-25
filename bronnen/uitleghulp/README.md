@@ -94,6 +94,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   De code en het rekenmodel staan in `site/biologie/manchetdruk.js`; een lab registreert de animatie met
   `manchetAnimatie(naam, instelling)`. De instelling kan de getallen van het model veranderen (sterkte van de hartslag, begin- en
   einddruk van de manchet, aantal slagen). De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/manchetdruk.test.mjs`.
+- *Drie cirkels* (Platentektoniek en aardbevingen, stap Gebruik het tijdsverschil, onder *Leg me meer uit*): een kaart met drie
+  meetstations. Rond elk station groeit een cirkel tot de afstand die bij zijn tijdsverschil tussen P- en S-golf hoort
+  (7,5 s → 63 km, 12,5 s → 105 km, 17,5 s → 147 km). Twee cirkels laten twee plekken over, de derde wijst er één aan. De code en
+  het rekenmodel staan in `site/aardrijkskunde/platentektonieklab/driecirkels.js`; het lab registreert de animatie met
+  `cirkelAnimatie(naam, instelling)`. De instelling `model` bevat de plek van de bron, de plekken van de stations en de breedte
+  van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
+  het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
+  De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
 - *EPSP's optellen* (Zenuwcellen en impulsen, stap Samen over de drempel, onder *Leg me meer uit*): een neuron met twee stimulerende
   synapsen en daaronder de potentiaal bij het begin van het axon. Vier keer hetzelfde beeld met één verschil: synaps A vuurt twee
   keer ver uit elkaar (geen impuls) en twee keer snel achter elkaar (impuls), daarna vuren A en B na elkaar (geen impuls) en
@@ -103,5 +111,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   één regel: *erbij door open synapsen, eraf door weglekken*. Een instelling waarbij de zinnen niet meer kloppen, wordt geweigerd.
   De getallen zijn vastgelegd in `bronnen/tests/summatie-animatie.test.mjs`.
 
-Alle negen spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle tien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
