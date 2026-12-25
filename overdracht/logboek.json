@@ -13934,5 +13934,25 @@
       "lo/handbal/inhoud.js",
       "lo/handbal/sprongworp.js"
     ]
+  },
+  {
+    "id": "audit-2512-hockey-doelpunt",
+    "publicatiedatum": null,
+    "titel": "Hockey: wanneer telt een doelpunt?",
+    "omschrijving": "Vergelijk twee gelijke balbanen met verschillend aanvallend contact binnen de cirkel.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/hockey/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2323
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/hockey/inhoud.js",
+      "lo/hockey/doelpunt-voorbeeld.js"
+    ]
   }
 ]

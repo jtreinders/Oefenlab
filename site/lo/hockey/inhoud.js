@@ -3,6 +3,7 @@
 // Blauw (A) valt aan op het doel rechts. A1 en B1 zijn de keepers.
 // Eigen formulering op basis van de FIH Rules of Hockey 2026.
 import {inCirkel, in23, vrijeLijnen} from './regels.js';
+import {doelpuntVergelijking} from './doelpunt-voorbeeld.js';
 
 const L = 91.4, W = 55;
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -28,7 +29,7 @@ export const kaarten = {
     {titel:'Het veld', tekst:'<ul><li>Het veld is <strong>91,4 bij 55 meter</strong>.</li><li>Voor elk doel ligt de <strong>cirkel</strong> (de slagcirkel), op 14,63 meter.</li><li>Op 22,9 meter van elke achterlijn ligt de <strong>23-meterlijn</strong>.</li><li>Op 6,4 meter voor het doel ligt de <strong>strafbalstip</strong>.</li></ul>',
       bord:{stand:{}, heelVeld:true, labels:[{x:.92,y:.3,t:'cirkel'},{x:.75,y:.1,t:'23-meterlijn'},{x:.5,y:.9,t:'middenlijn'},{x:.93,y:.6,t:'stip'}]},
       alt:'Leeg hockeyveld met de cirkels, de 23-meterlijnen, de middenlijn en de strafbalstip.'},
-    {titel:'Wanneer telt een doelpunt?', tekst:'<p>Een doelpunt telt alleen als een aanvaller de bal <strong>binnen de cirkel</strong> heeft gespeeld. Een schot van buiten de cirkel telt niet, ook al gaat de bal erin.</p><p>De bal moet helemaal over de doellijn, tussen de palen en onder de lat.</p>',
+    {titel:'Wanneer telt een doelpunt?', tekst:'<p>Een doelpunt telt alleen als een aanvaller de bal <strong>binnen de cirkel</strong> heeft gespeeld. Een schot van buiten de cirkel telt niet, tenzij een aanvaller de bal daarna binnen de cirkel speelt. Na dat contact mag de bal de cirkel niet meer verlaten vóór het doelpunt.</p><p>De bal moet helemaal over de doellijn, tussen de palen en onder de lat.</p>' + doelpuntVergelijking(),
       bord:{stand:{A9:[.88,.4], bal:[.89,.43], B1:[.985,.5], B2:[.92,.55]}, pijlen:[{van:'A9', naar:[1,.47], soort:'pass', label:'binnen de cirkel = telt'}]},
       alt:'Blauw 9 schiet vanuit de cirkel op het doel van oranje.'},
     {titel:'Geen buitenspel', tekst:'<p>Hockey heeft <strong>geen buitenspel</strong>. Een aanvaller mag dus ook vlak bij het doel van de tegenstander staan als de bal ver weg is.</p>',
