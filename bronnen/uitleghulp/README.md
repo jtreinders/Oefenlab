@@ -88,6 +88,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
+  De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
+  terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
+  Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
+  `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
+  instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
 
-Alle zeven spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.

@@ -14316,5 +14316,25 @@
       "biologie/kringlopen/uitleghulp.js",
       "biologie/eiwitten-in-de-cel/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-dode-ruimte",
+    "publicatiedatum": null,
+    "titel": "Gaswisseling en hemoglobine: de dode ruimte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Dode ruimte een korte animatie. Eén teug lucht schuift als balk naar binnen en weer naar buiten. Je ziet welk deel in de longblaasjes komt en welk deel in de luchtwegen blijft staan.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhaling-vwo.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/gaswisseling/dode-ruimte.js",
+      "biologie/gaswisseling/uitleghulp.js"
+    ]
   }
 ]
