@@ -133,6 +133,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
   `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
   De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
+- *Stijghoogte* (Transport in planten, stap Niet genoeg voor een boom): twee glazen buisjes in een bak water, een nauw (30 µm) en een
+  wijd (150 µm), naast een maatstreep in centimeters. Het water stijgt tot het gewicht even groot is als de trek van de wand: in het
+  wijde buisje tot 10 cm, in het nauwe tot 50 cm. Twee balken tonen hoe ver het gewicht is. Daarna gaat het beeld naar de schaal van
+  een boom van 30 m: de maatstreep telt in meters, de buisjes zijn een streepje en een pijl toont wat er nog ontbreekt (29,5 m).
+  De code en het rekenmodel staan in `site/biologie/transport-in-planten/stijghoogte.js`; het lab registreert de animatie met
+  `stijgAnimatie(naam, instelling)`. De instelling `model` kan de stralen en de hoogte van de boom veranderen. De hoogtes worden
+  nergens ingevuld: ze volgen uit *trek van de wand = gewicht van het water* (met de oppervlaktespanning van water), en zijn
+  vastgelegd in `bronnen/tests/stijghoogte.test.mjs` (ook tegen de vuistregel van het lab en tegen de oefenvragen).
 - *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
   trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
   0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het

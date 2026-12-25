@@ -14398,6 +14398,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-stijghoogte",
+    "publicatiedatum": null,
+    "titel": "Transport in planten: stijghoogte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij Niet genoeg voor een boom een korte animatie. Je ziet water in een nauw en een wijd buisje stijgen tot het gewicht even groot is als de trek van de wand. Daarna staat er een boom van 30 m naast.",
+    "vak": "biologie",
+    "lab": "biologie/transport-in-planten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2377
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/transport-in-planten/stijghoogte.js",
+      "biologie/transport-in-planten/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-gelijktijdigheid",
     "publicatiedatum": null,
     "titel": "Relativiteit: gelijktijdigheid in beeld",
