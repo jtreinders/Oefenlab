@@ -244,7 +244,7 @@ function r5Lorentz() {
 }
 function r5Gelijk() {
   const b = kies([0.3, 0.5]), x1 = 0.5, x2 = 2.5, t = 1.5, d = gelijktijdigVerschil(x1, x2, t, b);
-  return { tag: 'gelijktijdigheid', ask: `Volgens A gebeuren twee dingen tegelijk (t = ${t} s): één bij x = ${x1} ls en één bij x = ${x2} ls. B beweegt met ${b}·c naar rechts.`, big: 'Wat ziet B?',
+  return { tag: 'gelijktijdigheid', ask: `Volgens A gebeuren twee dingen tegelijk (t = ${String(t).replace('.', ',')} s): één bij x = ${String(x1).replace('.', ',')} ls en één bij x = ${String(x2).replace('.', ',')} ls. B beweegt met ${String(b).replace('.', ',')}·c naar rechts.`, big: 'Wat ziet B?',
     steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Lees t\' af langs lijnen evenwijdig aan de x\'-as. Die as kantelt omhoog. t\' = γ(t − β·x): een grotere x geeft een kleinere t\'.', ...opties('Voor B gebeurt het rechter ding eerder', ['Voor B gebeuren ze ook tegelijk', 'Voor B gebeurt het linker ding eerder', 'Voor B gebeuren ze helemaal niet']), uitw: `Het verschil is ${fmt(-d, 3)} s. Gelijktijdigheid is relatief.` }],
     scene: { type: 'ruimtetijd', b, x: x1, t, x2, modus: 'lorentz', stil: true }, naScene: { type: 'ruimtetijd', b, x: x1, t, x2, modus: 'lorentz', lees: true }, res: 'rechts eerder' };
 }

@@ -41,7 +41,7 @@ export const STOFFEN = [
   st('fe2o3', 'ijzer(III)oxide', 'Fe₂O₃', {Fe: 2, O: 3}, 's', 5.24e3, {zout: true}),
   st('co', 'koolstofmonoxide', 'CO', {C: 1, O: 1}, 'g', 1.25),
   st('so2', 'zwaveldioxide', 'SO₂', {S: 1, O: 2}, 'g', 2.93),
-  st('so3', 'zwaveltrioxide', 'SO₃', {S: 1, O: 3}, 'g', 3.57),
+  st('so3', 'zwaveltrioxide', 'SO₃', {S: 1, O: 3}, 'g', 3.57, {alleenReactie: true}),   // bij 273 K geen gas (smeltpunt 17 °C): niet in vragen over dichtheid of de gaswet
   st('no', 'stikstofmonoxide', 'NO', {N: 1, O: 1}, 'g', 1.34),
   st('c3h8', 'propaan', 'C₃H₈', {C: 3, H: 8}, 'g', 2.02),
   st('alcl3', 'aluminiumchloride', 'AlCl₃', {Al: 1, Cl: 3}, 's', 2.48e3, {zout: true}),
@@ -168,7 +168,7 @@ export function genDeeltjes(rng = Math.random) {
   return {soort: 'deeltjes', s, richting: 'n→N', n, antwoord: n.v * NA, sf: Math.min(sf, 3), label: 'mol en deeltjes'};
 }
 export function genDichtheid(rng = Math.random) {
-  const s = kies(STOFFEN.filter(x => x.fase !== 's' || rng() < .3), rng), M = molmassa(s), sf = kies([2, 3], rng);
+  const s = kies(STOFFEN.filter(x => !x.alleenReactie && (x.fase !== 's' || rng() < .3)), rng), M = molmassa(s), sf = kies([2, 3], rng);
   const gas = s.fase === 'g', eenheid = gas ? 'L' : 'mL', richting = rng() < .6 ? 'V→n' : 'n→V';
   const rp = rhoPer(s), sfUit = Math.min(sf, rhoSf(s));
   if (richting === 'V→n') { const V = meet(gas ? tussen(0.5, 50, rng) : tussen(5, 500, rng), sf); return {soort: 'dichtheid', s, M, richting, V, eenheid, rhoPer: rp, m: V.v * rp, antwoord: V.v * rp / M, sf: sfUit, label: 'dichtheid'}; }
@@ -218,7 +218,7 @@ export function genOvermaat(rng = Math.random) {
 }
 /* hbo/wo */
 export function genGaswet(rng = Math.random) {
-  const s = kies(STOFFEN.filter(x => x.fase === 'g'), rng), T = meet(kies([273, 293, 298, 310, 350, 400], rng), 3), p = meet(kies([1.013e5, 2.00e5, 0.950e5, 5.00e5], rng), 3), richting = rng() < .5 ? 'n→V' : 'V→n';
+  const s = kies(STOFFEN.filter(x => x.fase === 'g' && !x.alleenReactie), rng), T = meet(kies([273, 293, 298, 310, 350, 400], rng), 3), p = meet(kies([1.013e5, 2.00e5, 0.950e5, 5.00e5], rng), 3), richting = rng() < .5 ? 'n→V' : 'V→n';
   if (richting === 'n→V') { const n = meet(tussen(0.1, 5, rng), 3); return {soort: 'gaswet', s, T, p, richting, n, antwoord: n.v * R_GAS * T.v / p.v * 1000, sf: 3, label: 'gaswet'}; }
   const V = meet(tussen(1, 100, rng), 3); return {soort: 'gaswet', s, T, p, richting, V, antwoord: p.v * V.v / 1000 / (R_GAS * T.v), sf: 3, label: 'gaswet'};
 }

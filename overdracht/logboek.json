@@ -13654,5 +13654,27 @@
     "bewijsbestanden": [
       "scheikunde/scheidingslab.html"
     ]
+  },
+  {
+    "id": "audit-vakinhoud-kleine-punten",
+    "publicatiedatum": null,
+    "titel": "Uitleg en vragen nagekeken en verbeterd",
+    "omschrijving": "In 23 labs van natuurkunde en scheikunde zijn fouten en slordige zinnen hersteld. Oudere namen zoals 2-butanol tellen nu goed. Koper heet halfedel. De teksten van Quantummechanica zijn eenvoudiger.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Natuurkunde en scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2302
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/model.js",
+      "scheikunde/metalen/kern.js",
+      "natuurkunde/quantummechanicalab/lesstof.js",
+      "scheikunde/ontleden/kern.js"
+    ]
   }
 ]

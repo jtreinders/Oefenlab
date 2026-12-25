@@ -311,12 +311,19 @@ function l5(){
 export const TITRATIESTAPPEN=['Pipetteer de oplossing die je onderzoekt in een erlenmeyer.','Doe een paar druppels indicator in de erlenmeyer.','Vul de buret en lees de beginstand af.','Laat de vloeistof uit de buret druppelen en zwenk de erlenmeyer.','Stop bij de kleuromslag en lees de eindstand af.'];
 export function titratieSom(){
   const s=kies([
-    {stof:'azijnzuur',in:'schoonmaakazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[40,70],v:[10,20,25],eis:'g100'},
-    {stof:'azijnzuur',in:'keukenazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[30,60],v:[10,20,25],eis:'g100'},
+    // doel: geloofwaardig gehalte in g per 100 mL (keukenazijn ongeveer 4, schoonmaakazijn ongeveer 8)
+    {stof:'azijnzuur',in:'schoonmaakazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[40,70],v:[10,20,25],eis:'g100',doel:[7,9]},
+    {stof:'azijnzuur',in:'keukenazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[30,60],v:[10,20,25],eis:'g100',doel:[3.8,4.5]},
     {stof:'ammoniak',in:'huishoudammonia',met:'zoutzuur',ind:'broomthymolblauw',medium:'base',mg:[20,40],v:[10,20],eis:'gL'},
     {stof:'natriumhydroxide',in:'ontstopper (verdund)',met:'zoutzuur',ind:'fenolftaleïne',medium:'base',mg:[30,45],v:[10,20],eis:'gL'},
   ]);
-  const V=kies(s.v),mgml=tussen(s.mg[0],s.mg[1],5),verbr=Math.round((tussen(60,240)/10)*10)/10;
+  let V=kies(s.v),mgml=tussen(s.mg[0],s.mg[1],5),verbr=Math.round((tussen(60,240)/10)*10)/10;
+  if(s.doel)for(let i=0;i<200;i++){                      // verbruik zo kiezen dat het gehalte bij het product past
+    V=kies(s.v);mgml=tussen(s.mg[0],s.mg[1],5);
+    const g100=s.doel[0]+RNG()*(s.doel[1]-s.doel[0]);
+    verbr=Math.round(g100*10*V/mgml*10)/10;
+    if(verbr>=6&&verbr<=24)break;
+  }
   const mg=Math.round(verbr*mgml*10)/10,conc=mg/V;
   return {...s,V,mgml,verbr,mg,conc,gL:conc,g100:conc*100/1000};
 }

@@ -245,7 +245,7 @@ function gGOpp() {
   const k = kies(['maan', 'mars', 'venus', 'mercurius', 'jupiter', 'phobos', 'titan', 'io']), b = HL[k], g = gm(b) / b.R ** 2;
   const o = opties('g = G · M / R²', ['g = G · M / R', 'g = G · m · M / R²', 'g = M / R²'],
     { 'g = G · M / R': 'Bijna: het kwadraat van R ontbreekt.', 'g = G · m · M / R²': 'Dat is de kracht F<sub>g</sub>. Deel nog door m: g = F<sub>g</sub>/m.', 'g = M / R²': 'De gravitatieconstante G ontbreekt.' });
-  return { tag: 'afleiden + berekenen', ask: `${b.N} heeft een massa van ${F(b.M, 'kg')} en een straal van ${F(b.R, 'm')}.`, big: `Hoe groot is de valversnelling aan het oppervlak van ${b.n}?`,
+  return { tag: 'afleiden + berekenen', ask: `${b.n.charAt(0).toUpperCase() + b.n.slice(1)} heeft een massa van ${F(b.M, 'kg')} en een straal van ${F(b.R, 'm')}.`, big: `Hoe groot is de valversnelling aan het oppervlak van ${b.n}?`,
     ctx: `G = ${F(G, 'N m² kg⁻²', 4)}`,
     steps: [
       { t: 'choice', titel: 'Welke formule geldt voor g?', hint: 'Aan het oppervlak geldt F<sub>z</sub> = F<sub>g</sub>: m·g = G·m·M/R². Deel beide kanten door m.', ...o, uitw: 'm·g = G·m·M/R² → g = G·M/R²' },

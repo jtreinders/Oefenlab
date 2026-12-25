@@ -277,7 +277,7 @@ function i5Elastisch() {
 function i5Wieg() {
   const n = kies([1, 2, 3]);
   return { tag: 'redeneren', ask: `Bij een wieg van Newton hangen vijf even zware stalen kogels tegen elkaar. Je laat aan de linkerkant ${n} kogel${n > 1 ? 's' : ''} los.`, big: 'Wat gebeurt er aan de rechterkant?',
-    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Zowel de impuls als de bewegingsenergie moeten (bijna) behouden blijven.', ...opties(`Er schieten ${n} kogel${n > 1 ? 's' : ''} weg, even snel`, [`Er schiet 1 kogel weg, ${n} keer zo snel`, `Er schieten ${n + 1} kogels weg, langzamer`, 'Alle kogels bewegen samen verder'].filter(t => !t.startsWith(`Er schieten ${n} kogel`))), uitw: `Alleen ${n} kogel${n > 1 ? 's' : ''} met dezelfde snelheid voldoet aan impulsbehoud én energiebehoud. Bijvoorbeeld 1 kogel met ${n} keer de snelheid: impuls klopt, maar E<sub>k</sub> zou ${n} keer zo groot worden.` }],
+    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Zowel de impuls als de bewegingsenergie moeten (bijna) behouden blijven.', ...opties(`Er ${n > 1 ? 'schieten' : 'schiet'} ${n} kogel${n > 1 ? 's' : ''} weg, even snel`, [`Er schiet 1 kogel weg, ${n} keer zo snel`, `Er schieten ${n + 1} kogels weg, langzamer`, 'Alle kogels bewegen samen verder'].filter(t => !t.startsWith(`Er schieten ${n} kogel`) && !t.startsWith(`Er schiet ${n} kogel`))), uitw: `Alleen ${n} kogel${n > 1 ? 's' : ''} met dezelfde snelheid voldoet aan impulsbehoud én energiebehoud. Bijvoorbeeld 1 kogel met ${n} keer de snelheid: impuls klopt, maar E<sub>k</sub> zou ${n} keer zo groot worden.` }],
     scene: { type: 'wieg', n, stil: true }, naScene: { type: 'wieg', n }, res: `${n} kogel(s)` };
 }
 function i6Slinger() {
