@@ -14456,5 +14456,25 @@
       "biologie/gaswisseling/dode-ruimte.js",
       "biologie/gaswisseling/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-annihilatie-impuls",
+    "publicatiedatum": null,
+    "titel": "Kern- en deeltjesprocessen: impulsbehoud bij annihilatie in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Impuls een korte animatie. Een elektron en een positron vernietigen elkaar. Impulspijlen laten zien waarom er niet één, maar twee fotonen ontstaan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/annihilatie.js",
+      "natuurkunde/kern-deeltjesprocessen/uitleghulp.js"
+    ]
   }
 ]

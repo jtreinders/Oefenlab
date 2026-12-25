@@ -155,6 +155,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *Annihilatie en impuls* (Kern- en deeltjesprocessen, stap Impuls, onder *Leg me meer uit*): een elektron en een positron vliegen
+  op elkaar af en verdwijnen, gezien vanuit het standpunt waarin ze samen stilstaan. Boven het toneel met de impulspijlen, onder
+  een balans met drie regels (vóór, na met één foton, na met twee fotonen) waarin de pijlen kop aan staart komen te staan. Met één
+  foton is de impuls na de botsing 1,28 MeV/c en niet 0; met twee fotonen die tegen elkaar in wegvliegen is hij weer 0. De code
+  en het rekenmodel staan in `site/natuurkunde/kern-deeltjesprocessen/annihilatie.js`; het lab registreert de animatie met
+  `annihilatieAnimatie(naam, instelling)`. De instelling `model` kan de snelheid van de deeltjes veranderen. De energie van de
+  fotonen is nergens ingevuld: ze volgt uit behoud van energie en impuls. De getallen zijn vastgelegd in
+  `bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs`.
 
-Alle veertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
