@@ -233,6 +233,16 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   animatie met `methylAnimatie(naam, instelling)`. De instelling `model` bevat de oude streng en de plekken met een methylgroep.
   Waar de nieuwe streng een groep krijgt, wordt nergens ingevuld: dat volgt uit `krijgtGroep`. De regel is vastgelegd in
   `bronnen/tests/methylpatroon.test.mjs`, voor alle strengen van zes basen en op twee manieren geteld.
+- *Opstaan uit bed* (Zenuwstelsel en reflexen, stap De regelkring): de regelkring van de bloeddruk met vier vakken (bloeddruk,
+  drukreceptor, hersenstam, hart en vaten) en in het midden iemand die opstaat. De bloeddruk daalt van 12,0 naar 9,0 kPa, de
+  receptor geeft minder impulsen, de hersenstam stuurt meer orthosympatische en minder parasympatische impulsen, het hart klopt
+  sneller (65 → 78 per minuut), de slagadertjes worden nauwer en de bloeddruk komt terug. De impulsen zijn bolletjes die over de
+  drie zenuwen lopen; minder impulsen per seconde geeft vanzelf meer ruimte ertussen. De code en het rekenmodel staan in
+  `site/biologie/zenuwstelsel/regelkring-bloeddruk.js`; het lab registreert de animatie met `drukkringAnimatie(naam, instelling)`.
+  De instelling `model` kan de getallen veranderen (norm, hoeveel bloed wegzakt, hartslag in rust, sterkte van het bijsturen).
+  Het model: druk = terugstroom × hartslag × weerstand; de twee zenuwen zijn een vertraging; de hersenstam stuurt bij zolang er te
+  weinig impulsen binnenkomen. Een instelling waarbij de druk doorschiet of niet terugkomt, wordt geweigerd. Het begin speelt
+  vertraagd af. De getallen zijn vastgelegd in `bronnen/tests/regelkring-bloeddruk.test.mjs`.
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
