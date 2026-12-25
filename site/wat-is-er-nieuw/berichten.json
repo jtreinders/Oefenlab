@@ -1,5 +1,45 @@
 [
   {
+    "id": "audit-2512-hockey-doelpunt",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Hockey: wanneer telt een doelpunt?",
+    "omschrijving": "Vergelijk twee gelijke balbanen met verschillend aanvallend contact binnen de cirkel.",
+    "onderdeel": "Hockey",
+    "url": "lo/hockey/index.html"
+  },
+  {
+    "id": "audit-2512-handbal-sprongworp",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Handbal: de sprongworp aan de cirkel",
+    "omschrijving": "Vergelijk twee sprongworpen en kijk naar afzet, loslaatmoment en landing.",
+    "onderdeel": "Handbal",
+    "url": "lo/handbal/index.html"
+  },
+  {
+    "id": "audit-2512-haar",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zeep en schoonmaken: bekijk een echte haar onder de microscoop",
+    "omschrijving": "Vergelijk de echte SEM-opname van haar met het afzonderlijke model van de gel. Credits en schaal blijven zichtbaar.",
+    "onderdeel": "Zeep en schoonmaken",
+    "url": "scheikunde/schoonmaak/"
+  },
+  {
+    "id": "audit-2512-bestuurslagen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Bestuurslagen: wie beslist over je schoolroute?",
+    "omschrijving": "Vergelijk bevoegdheden van gemeente, provincie en andere bestuurslagen aan de hand van één herkenbaar voorbeeld.",
+    "onderdeel": "Bestuurslagen",
+    "url": "maatschappijleer/bestuurslagen/"
+  },
+  {
     "id": "audit-2512-rijksbegroting",
     "publicatiedatum": "2026-12-25",
     "vak": "maatschappijleer",

@@ -13877,7 +13877,7 @@
   },
   {
     "id": "audit-2512-bestuurslagen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Bestuurslagen: wie beslist over je schoolroute?",
     "omschrijving": "Vergelijk bevoegdheden van gemeente, provincie en andere bestuurslagen aan de hand van één herkenbaar voorbeeld.",
     "vak": "maatschappijleer",
@@ -13888,15 +13888,13 @@
     "prs": [
       2319
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/bestuurslagen/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9d8cb56dc55a317c51ba73a284dd48357f7e6f29, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-haar",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Zeep en schoonmaken: bekijk een echte haar onder de microscoop",
     "omschrijving": "Vergelijk de echte SEM-opname van haar met het afzonderlijke model van de gel. Credits en schaal blijven zichtbaar.",
     "vak": "scheikunde",
@@ -13907,17 +13905,13 @@
     "prs": [
       2320
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/schoonmaak/index.html",
-      "scheikunde/schoonmaak/recepten.js",
-      "scheikunde/schoonmaak/beeld/haar-sem-foreade.png"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9d8cb56dc55a317c51ba73a284dd48357f7e6f29, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-handbal-sprongworp",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Handbal: de sprongworp aan de cirkel",
     "omschrijving": "Vergelijk twee sprongworpen en kijk naar afzet, loslaatmoment en landing.",
     "vak": "lichamelijke-opvoeding",
@@ -13928,16 +13922,13 @@
     "prs": [
       2322
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/handbal/inhoud.js",
-      "lo/handbal/sprongworp.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9d8cb56dc55a317c51ba73a284dd48357f7e6f29, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-hockey-doelpunt",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Hockey: wanneer telt een doelpunt?",
     "omschrijving": "Vergelijk twee gelijke balbanen met verschillend aanvallend contact binnen de cirkel.",
     "vak": "lichamelijke-opvoeding",
@@ -13948,12 +13939,9 @@
     "prs": [
       2323
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/hockey/inhoud.js",
-      "lo/hockey/doelpunt-voorbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9d8cb56dc55a317c51ba73a284dd48357f7e6f29, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-klankmaker",
