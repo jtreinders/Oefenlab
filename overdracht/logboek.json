@@ -14558,6 +14558,25 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": null,
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2370
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-annihilatie-impuls",
     "publicatiedatum": null,
     "titel": "Kern- en deeltjesprocessen: impulsbehoud bij annihilatie in beeld",
