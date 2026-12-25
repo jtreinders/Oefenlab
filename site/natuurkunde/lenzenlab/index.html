@@ -672,7 +672,7 @@ function renderVraag(){
   if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
     const raw=$('#in'+Q.stap).value,x=K.leesGetal(raw),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
-    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    if(K.kloptStap(st,x,NIV)){stapGoed();return;}
     Q.fout=true;fb.className='fb bad';
     const omgedraaid=st.antwoord&&K.klopt(x,1/st.antwoord,0.03);
     fb.innerHTML=`<b>Niet goed.</b> ${omgedraaid?'Je hebt 1/… uitgerekend. Doe nog 1 gedeeld door je antwoord.':K.klopt(x,st.antwoord*100,0.03)||K.klopt(x,st.antwoord/100,0.03)?'Let op de eenheden: cm of m?':''} ${R.support==='none'?'':esc(st.hint)}`;

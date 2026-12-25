@@ -71,7 +71,8 @@ test('balk: op zijn kant sterker en stijver, beton scheurt onderaan', () => {
 });
 
 test('getallen lezen', () => {
-  assert.equal(M.leesGetal('150.000'), 150000);
+  assert.equal(M.leesGetal('150.000'), 150);          // één punt is een decimaalteken (besluit JT 24-12-2026)
+  assert.equal(M.leesGetal('1.500.000'), 1500000);
   assert.equal(M.leesGetal('150 000 N'), 150000);
   assert.equal(M.leesGetal('1,5'), 1.5);
   assert.equal(M.leesGetal('180 kN'), 180);

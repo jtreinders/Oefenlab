@@ -8,6 +8,7 @@
 
 /* ---------- toeval (vervangbaar in tests) ---------- */
 let RNG=Math.random;
+import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const zetRandom=f=>{RNG=f;};
 const kies=a=>a[Math.floor(RNG()*a.length)];
 const hussel=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
@@ -18,11 +19,12 @@ function mk(goed,afl,fb={}){
 const keuze=(titel,goed,afl,{hint='',fb={},kern=false,na=null,uitleg=''}={})=>({titel,type:'keuze',...mk(goed,afl,fb),hint,kern,na,uitleg});
 const getal=(titel,goed,{hint='',tol=.02,eenheid='',kern=false,na=null,uitleg='',fouten=[]}={})=>({titel,type:'getal',goed,tol,eenheid,hint,kern,na,uitleg,fouten});
 export const komma=(x,d=0)=>Number(x).toFixed(d).replace('.',',');
-export function leesGetal(s){const t=String(s??'').trim().replace(/\s+/g,'').replace(',','.').replace(/[a-zA-Z]+$/,'');return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN;}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal=s=>leesGedeeld(s);
 export function controleerGetal(stap,invoer){
   const v=leesGetal(invoer);
   if(!Number.isFinite(v))return {ok:false,leeg:true,msg:'Vul een getal in. Gebruik een komma of een punt.'};
-  if(Math.abs(v-stap.goed)<=Math.abs(stap.goed)*(stap.tol??.02)+1e-9)return {ok:true};
+  if(getalGoed({antwoord:stap.goed,tol:stap.tol??.02,niveau:'vmbo'},v))return {ok:true};
   for(const [w,m] of stap.fouten||[])if(Math.abs(v-w)<=Math.abs(w)*.02+1e-9)return {ok:false,msg:m};
   return {ok:false,msg:'Dat klopt niet. Kijk nog eens naar de hint.'};
 }

@@ -404,7 +404,7 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Je mag ook −8,90e5 of −8,90 × 10^5 typen.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) {
+    if (!M.antwoordGoed(v, s.juist, s.marge)) {
       Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
       // na 3 fouten het goede antwoord laten zien, zoals in de referentielabs (analyse/app.js)
       if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = inp.value; stapGoed(i); return; }

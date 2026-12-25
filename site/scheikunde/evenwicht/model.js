@@ -11,6 +11,7 @@
    gebeuren als losse, toevallige gebeurtenissen met de wet van massawerking als kans.
    ===================================================================== */
 
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const R = 8.314;            // J mol⁻¹ K⁻¹
 export const RL = 0.08314;         // L bar mol⁻¹ K⁻¹ (voor Kc = Kp · RT bij Δn = −1)
 export const EA = 50e3;            // gekozen activeringsenergie (J/mol) voor het tempo; alleen het tempo hangt ervan af
@@ -175,16 +176,8 @@ export function richting(QQ, KK, tol = 1e-9) {
    ===================================================================== */
 const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
 const NAAR_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
-  t = t.replace(/,/g, '.');
-  t = t.replace(/(?:[x×*·])10\^?\(?([+-]?\d+)\)?/i, 'e$1');
-  t = t.replace(/^10\^?\(?([+-]?\d+)\)?$/, '1e$1');
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 export function fmt(x, sig = 3) {
   if (!Number.isFinite(x)) return x === Infinity ? '∞' : '–';
   if (x === 0) return '0';
@@ -196,7 +189,10 @@ export function fmt(x, sig = 3) {
   }
   return String(Number(x.toPrecision(sig))).replace('.', ',').replace('-', '−');
 }
-export const isGoed = (in_, juist, marge = 0.02) => Number.isFinite(in_) && Math.abs(in_ - juist) <= Math.abs(juist) * marge + 1e-15;
+// isGoed: een vaste marge, voor het herkennen van een denkfout. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const isGoed = (in_, juist, marge = 0.02) => Number.isFinite(in_) && (juist === 0 ? Math.abs(in_) <= 1e-9 : in_ !== 0 && Math.abs(in_ - juist) <= Math.abs(juist) * marge);
+// antwoordGoed: het nakijken van de leerling. Goed afgerond (minstens twee cijfers) is ook goed.
+export const antwoordGoed = (in_, juist, marge = 0.02) => getalGoed({antwoord: juist, tol: marge}, in_);
 
 /* =====================================================================
    Evenwichtsvoorwaarde opstellen

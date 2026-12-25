@@ -13551,5 +13551,27 @@
     "bewijsbestanden": [
       "biologie/bloedsomloop/bloedsomloop-uitleg.js"
     ]
+  },
+  {
+    "id": "getallen-nakijken-afronden",
+    "publicatiedatum": null,
+    "titel": "Goed afgerond telt nu goed",
+    "omschrijving": "In 22 labs van natuurkunde en scheikunde telt een goed afgerond antwoord nu goed, bijvoorbeeld 12 bij 11,58. Een punt lees je als een komma: 0.075 is 0,075. Een eenheid achter het getal mag.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Getallen nakijken in 22 labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2297
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/nakijken.js",
+      "natuurkunde/warmtelab/kern.js",
+      "natuurkunde/rekenen-met-formules/kern.js",
+      "scheikunde/evenwicht/model.js"
+    ]
   }
 ]
