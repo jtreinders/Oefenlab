@@ -14042,5 +14042,24 @@
     "bewijsbestanden": [
       "maatschappijleer/nieuws/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-wetgeving",
+    "publicatiedatum": null,
+    "titel": "Wetgeving: wie mag een wetsvoorstel wijzigen?",
+    "omschrijving": "De Tweede Kamer kan amenderen; de Eerste Kamer kan alleen aannemen of verwerpen en kan om een novelle vragen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/wetgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2330
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/wetgeving/index.html"
+    ]
   }
 ]
