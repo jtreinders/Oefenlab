@@ -1,5 +1,55 @@
 [
   {
+    "id": "audit-2512-rijksbegroting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Rijksbegroting: een kleiner tekort is nog geen overschot",
+    "omschrijving": "Vergelijk inkomsten en uitgaven in een eenvoudig voorbeeld. Zie waarom een bezuiniging een tekort kan verkleinen.",
+    "onderdeel": "Rijksbegroting",
+    "url": "maatschappijleer/rijksbegroting/"
+  },
+  {
+    "id": "audit-2512-coalitie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Verkiezingen: wanneer heeft een coalitie een meerderheid?",
+    "omschrijving": "Vergelijk 75 met 76 zetels van de 150: één zetel maakt het verschil.",
+    "onderdeel": "Verkiezingen en coalitie",
+    "url": "maatschappijleer/verkiezingen/"
+  },
+  {
+    "id": "audit-2512-binas-zelfcheck",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Oefenen in Binas: zoek, lees en controleer",
+    "omschrijving": "Controleer de editie, tabel, rij, kolomfactor en eenheid bij het voorbeeld met koper.",
+    "onderdeel": "Oefenen in Binas",
+    "url": "natuurkunde/oefenen-in-binas/"
+  },
+  {
+    "id": "audit-2512-proefjes",
+    "publicatiedatum": "2026-12-25",
+    "vak": "proefjes",
+    "type": "verbeterd",
+    "titel": "Proefjes: oppervlaktespanning bij peper en paperclip",
+    "omschrijving": "Voorspel wat er gebeurt, bekijk daarna het beeld en vergelijk het met een echte bronfoto. De uitleg maakt duidelijk wat je wel en niet direct ziet.",
+    "onderdeel": "Proefjes",
+    "url": "proefjes/index.html"
+  },
+  {
+    "id": "audit-2512-industrie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "geschiedenis",
+    "type": "verbeterd",
+    "titel": "Industriële revolutie: historische foto en model onderscheiden",
+    "omschrijving": "Bekijk een authentieke bronfoto uit 1908 in de Verenigde Staten en onderscheid de modeluitkomst van historische wetgeving.",
+    "onderdeel": "Industriële revolutie",
+    "url": "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
     "id": "audit-2512-vlakke-figuren",
     "publicatiedatum": "2026-12-25",
     "vak": "wiskunde",
