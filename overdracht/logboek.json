@@ -14275,5 +14275,30 @@
       "biologie/terugkoppeling.js",
       "biologie/hormonen/uitleghulp.js"
     ]
+  },
+  {
+    "id": "oefenlab-op-je-beginscherm",
+    "publicatiedatum": null,
+    "titel": "Oefenlab op je beginscherm",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#installeren",
+    "type": "verbeterd",
+    "prs": [
+      2356
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "installatie.js",
+      "oefenlab.webmanifest",
+      "img/homepage/app-192.png",
+      "img/homepage/app-512.png",
+      "img/homepage/app-masker-512.png",
+      "img/homepage/app-apple-180.png"
+    ]
   }
 ]
