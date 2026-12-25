@@ -177,6 +177,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
   *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
   zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
+
+- *De raaklijn* (Natuurwetten en modellen, stap De raaklijn): een grafiek van een voorwerp dat optrekt (x = 0,2·t²) met een lijn door
+  twee punten. De punten schuiven naar t = 2 s toe en de lijn draait mee, tot hij de raaklijn is. De steilheid van de lijn staat
+  er steeds bij: van 1,20 m/s naar 0,80 m/s. Een balk op de tijd-as laat zien hoe kort het stuk tussen de punten nog is. De code
+  en het rekenmodel staan in `site/natuurkunde/natuurwetten-modellen/raaklijn.js`; het lab registreert de animatie met
+  `raaklijnAnimatie(naam, instelling)`. De instelling `model` bevat de grafiek (a), het moment, hoe ver de punten links en rechts
+  liggen en de afstand in elk van de zes beelden. De steilheden worden nergens ingevuld: ze zijn Δx/Δt tussen de twee punten, en
+  zijn vastgelegd in `bronnen/tests/raaklijn.test.mjs` (ook tegen de oefenvraag over de raaklijn).
 - *Het methylpatroon doorgeven* (Genen aan en uit, stap Doorgeven): twee strengen DNA vlak na het kopiëren. De oude streng heeft
   methylgroepen, de nieuwe niet. Een enzym loopt langs en stopt bij elke C van de oude streng. Staat die C vóór een G en heeft ze
   een methylgroep, dan komt er een groep bij op de nieuwe streng, op de C tegenover die G. Bij een C zonder G erna en bij een CG
