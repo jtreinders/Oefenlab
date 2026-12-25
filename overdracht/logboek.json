@@ -14232,5 +14232,24 @@
       "frans/grammatica/futur-proche.js",
       "frans/grammatica/passe-compose-etre.js"
     ]
+  },
+  {
+    "id": "audit-2512-druk",
+    "publicatiedatum": null,
+    "titel": "Druk: tel beide contactoppervlakken op",
+    "omschrijving": "Bereken stap voor stap de druk op twee schoenzolen en vergelijk één schoen bij dezelfde kracht.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/druk.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2342
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/druk.html"
+    ]
   }
 ]
