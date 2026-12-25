@@ -14316,5 +14316,25 @@
       "biologie/kringlopen/uitleghulp.js",
       "biologie/eiwitten-in-de-cel/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-gelijktijdigheid",
+    "publicatiedatum": null,
+    "titel": "Relativiteit: gelijktijdigheid in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Gelijktijdigheid is relatief een korte animatie. Een lamp gaat aan midden in een wagon. Vanuit de trein is het licht tegelijk bij beide wanden, vanaf het perron eerst bij de achterwand.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2364
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/gelijktijdigheid.js",
+      "natuurkunde/relativiteit/uitleghulp.js"
+    ]
   }
 ]
