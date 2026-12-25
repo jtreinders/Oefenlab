@@ -1,5 +1,115 @@
 [
   {
+    "id": "audit-2512-druk",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Druk: tel beide contactoppervlakken op",
+    "omschrijving": "Bereken stap voor stap de druk op twee schoenzolen en vergelijk één schoen bij dezelfde kracht.",
+    "onderdeel": "Druk",
+    "url": "natuurkunde/druk.html"
+  },
+  {
+    "id": "audit-2512-mvt-frans",
+    "publicatiedatum": "2026-12-25",
+    "vak": "frans",
+    "type": "verbeterd",
+    "titel": "Grammatica frans: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "frans/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-mvt-engels",
+    "publicatiedatum": "2026-12-25",
+    "vak": "engels",
+    "type": "verbeterd",
+    "titel": "Grammatica engels: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "engels/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-mvt-duits",
+    "publicatiedatum": "2026-12-25",
+    "vak": "duits",
+    "type": "verbeterd",
+    "titel": "Grammatica duits: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "duits/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-volleybal-rotatie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Volleybal: wanneer draait het team door?",
+    "omschrijving": "Vergelijk dezelfde beginopstelling bij winst en verlies van de rally; alleen het team dat de opslag terugwint draait door.",
+    "onderdeel": "Volleybal",
+    "url": "lo/volleybal/index.html"
+  },
+  {
+    "id": "audit-2512-voetbal-lijn",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Voetbal: wanneer is de bal helemaal uit?",
+    "omschrijving": "Bekijk de drie balposities en het grensgeval op de buitenrand van de lijn.",
+    "onderdeel": "Voetbal",
+    "url": "lo/voetbal/index.html"
+  },
+  {
+    "id": "audit-2512-uitspraak",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Uitspraak: luister, kijk en zeg na",
+    "omschrijving": "Gebruik dezelfde route bij twaalf klankparen in vier talen en kijk naar het bestaande mondmodel.",
+    "onderdeel": "Uitspraak",
+    "url": "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    "id": "audit-2512-trainen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Trainen en conditie: onderscheid vermoeidheid en prestatie",
+    "omschrijving": "Vergelijk dezelfde trainingsprikkel direct na inspanning en na herstel.",
+    "onderdeel": "Trainen en conditie",
+    "url": "biologie/trainingslab/index.html"
+  },
+  {
+    "id": "audit-2512-topografie-voorbeeld",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Topografie: bekijk een voorbeeld bij de gekozen regio",
+    "omschrijving": "Het voorbeeld volgt daadwerkelijk de gekozen kaart en het vraagtype, zonder dat je score verandert.",
+    "onderdeel": "Topografie",
+    "url": "aardrijkskunde/topografie/index.html"
+  },
+  {
+    "id": "audit-2512-zetels-verdelen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Zetels verdelen: volg de verdeling stap voor stap",
+    "omschrijving": "Bekijk het voorbeeld van zetelverdeling en zie waarom een meerderheid in stemmen niet altijd dezelfde meerderheid in zetels is.",
+    "onderdeel": "Zetels verdelen",
+    "url": "maatschappijleer/zetels-verdelen/"
+  },
+  {
+    "id": "audit-2512-wetgeving",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Wetgeving: wie mag een wetsvoorstel wijzigen?",
+    "omschrijving": "De Tweede Kamer kan amenderen; de Eerste Kamer kan alleen aannemen of verwerpen en kan om een novelle vragen.",
+    "onderdeel": "Hoe komt een wet tot stand",
+    "url": "maatschappijleer/wetgeving/"
+  },
+  {
     "id": "audit-2512-nieuws",
     "publicatiedatum": "2026-12-25",
     "vak": "maatschappijleer",
