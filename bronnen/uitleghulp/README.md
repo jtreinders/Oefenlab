@@ -169,6 +169,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
   nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
   De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
+- *Scherpstellen* (Zintuigen, stap Scherpstellen): straalspier, lensbandjes en lens samen in beeld, links van voren en rechts van
+  opzij, van ver naar dichtbij. De spier is een ring: trekt hij samen, dan wordt de opening nauwer, hebben de bandjes lengte over
+  en veert de lens terug naar zijn eigen bolle vorm. Het beeld valt eerst achter het netvlies en schuift ernaartoe. De code en het
+  rekenmodel staan in `site/biologie/zintuigen/scherpstellen.js`; het lab registreert de animatie met
+  `scherpstelAnimatie(naam, instelling)`. De instelling bevat de naam van de spier en eventueel andere getallen (`model`: de opening,
+  de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
+  *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
+  zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
 - *Opstaan uit bed* (Zenuwstelsel en reflexen, stap De regelkring): de regelkring van de bloeddruk met vier vakken (bloeddruk,
   drukreceptor, hersenstam, hart en vaten) en in het midden iemand die opstaat. De bloeddruk daalt van 12,0 naar 9,0 kPa, de
   receptor geeft minder impulsen, de hersenstam stuurt meer orthosympatische en minder parasympatische impulsen, het hart klopt
