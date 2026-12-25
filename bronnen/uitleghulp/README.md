@@ -42,7 +42,7 @@ regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel 
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js` en `site/biologie/klepregel.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -64,6 +64,11 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   met een wand ertussen en de concentratie op zes plekken. Eerst dezelfde kant op, dan tegen elkaar in. De code en het rekenmodel
   staan in `site/biologie/tegenstroom.js`; elk lab registreert de animatie met eigen namen bij de buizen (`stroomAnimatie(naam, instelling)`).
   De getallen komen uit het model en zijn vastgelegd in `bronnen/tests/tegenstroom.test.mjs`.
+- *De klepregel* (Hart en bloeddruk, stap Diastole): twee drukmeters aan weerszijden van één klep in een buis. De klep gaat open
+  zodra de wijzer vóór de klep die erachter passeert, en slaat dicht als hij er weer onder zakt. De code en het rekenmodel staan in
+  `site/biologie/klepregel.js`; een lab registreert de animatie met `klepAnimatie(naam, instelling)`. De instelling bevat de namen
+  van de twee ruimtes, de klep en de vloeistof, en eventueel andere getallen voor het model (bijvoorbeeld voor een aderklep).
+  De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/klepregel.test.mjs`.
 
-Alle drie spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle vier spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
