@@ -60,7 +60,7 @@ Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (G
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
 `site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Hoort ze bij één lab, zet het bestand dan in de map van dat lab
-(voorbeeld: `site/scheikunde/evenwicht/spuit.js`). Verschillen (namen, richting) zijn een
+(voorbeelden: `site/scheikunde/evenwicht/spuit.js`, `site/natuurkunde/energiebanden/niveaus-erbij.js`). Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -216,6 +216,15 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `annihilatieAnimatie(naam, instelling)`. De instelling `model` kan de snelheid van de deeltjes veranderen. De energie van de
   fotonen is nergens ingevuld: ze volgt uit behoud van energie en impuls. De getallen zijn vastgelegd in
   `bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs`.
+- *Niveaus erbij* (Energiebanden en halfgeleiders, stap Heel veel atomen): links twee stroken met energieniveaus (n = 1 en n = 2), rechts
+  een vak met atomen. Er komt steeds één atoom bij, en dan komt er in elke strook één niveau tussen de andere in. De randen van
+  de strook blijven staan, de niveaus komen dichter op elkaar, tot de strepen niet meer los te zien zijn: een band. Een teller
+  toont het aantal atomen en het aantal niveaus per strook (1, 4, 9, 18, 36 en 72 in de stilstaande beelden). De code staat in
+  het lab zelf, `site/natuurkunde/energiebanden/niveaus-erbij.js`; het lab registreert de animatie met
+  `niveausAnimatie(naam, instelling)`. De instelling `model` verandert de afstand tussen de atomen en de zes aantallen. De plek
+  van de niveaus komt uit `banden()` in `model.js` van het lab: hetzelfde model als het labbeeld ernaast. Een instelling waarbij
+  de zinnen niet meer kloppen (de strepen raken elkaar niet waar de zin dat zegt), wordt geweigerd.
+  De plekken zijn vastgelegd in `bronnen/tests/niveaus-erbij.test.mjs`.
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
