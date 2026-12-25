@@ -14030,7 +14030,7 @@
   },
   {
     "id": "audit-2512-wetgeving",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Wetgeving: wie mag een wetsvoorstel wijzigen?",
     "omschrijving": "De Tweede Kamer kan amenderen; de Eerste Kamer kan alleen aannemen of verwerpen en kan om een novelle vragen.",
     "vak": "maatschappijleer",
@@ -14041,15 +14041,13 @@
     "prs": [
       2330
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/wetgeving/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-zetels-verdelen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Zetels verdelen: volg de verdeling stap voor stap",
     "omschrijving": "Bekijk het voorbeeld van zetelverdeling en zie waarom een meerderheid in stemmen niet altijd dezelfde meerderheid in zetels is.",
     "vak": "maatschappijleer",
@@ -14060,16 +14058,13 @@
     "prs": [
       2331
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/zetels-verdelen/index.html",
-      "maatschappijleer/zetels-verdelen/zetels.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-topografie-voorbeeld",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Topografie: bekijk een voorbeeld bij de gekozen regio",
     "omschrijving": "Het voorbeeld volgt daadwerkelijk de gekozen kaart en het vraagtype, zonder dat je score verandert.",
     "vak": "aardrijkskunde",
@@ -14080,17 +14075,13 @@
     "prs": [
       2333
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/topografie/app.css",
-      "aardrijkskunde/topografie/app.js",
-      "aardrijkskunde/topografie/voorbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-trainen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Trainen en conditie: onderscheid vermoeidheid en prestatie",
     "omschrijving": "Vergelijk dezelfde trainingsprikkel direct na inspanning en na herstel.",
     "vak": "lichamelijke-opvoeding",
@@ -14101,17 +14092,13 @@
     "prs": [
       2335
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/trainingslab/app.js",
-      "biologie/trainingslab/inhoud.js",
-      "biologie/trainingslab/trainen.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-uitspraak",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Uitspraak: luister, kijk en zeg na",
     "omschrijving": "Gebruik dezelfde route bij twaalf klankparen in vier talen en kijk naar het bestaande mondmodel.",
     "vak": "nederlands",
@@ -14122,15 +14109,13 @@
     "prs": [
       2338
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/uitspraak/app.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-voetbal-lijn",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Voetbal: wanneer is de bal helemaal uit?",
     "omschrijving": "Bekijk de drie balposities en het grensgeval op de buitenrand van de lijn.",
     "vak": "lichamelijke-opvoeding",
@@ -14141,16 +14126,13 @@
     "prs": [
       2339
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/voetbal/inhoud.js",
-      "lo/voetbal/lijn-voorbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 8e6e48da02aa63ce528aa717361e25abb134e001, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-volleybal-rotatie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Volleybal: wanneer draait het team door?",
     "omschrijving": "Vergelijk dezelfde beginopstelling bij winst en verlies van de rally; alleen het team dat de opslag terugwint draait door.",
     "vak": "lichamelijke-opvoeding",
@@ -14161,16 +14143,13 @@
     "prs": [
       2340
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "lo/volleybal/inhoud.js",
-      "lo/volleybal/rotatie-voorbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-mvt-duits",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Grammatica duits: leer van duidelijke voorbeelden",
     "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
     "vak": "duits",
@@ -14181,17 +14160,13 @@
     "prs": [
       2341
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "duits/grammatica/nicht-kein.js",
-      "duits/grammatica/woordvolgorde.js",
-      "duits/grammatica/perfekt.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-mvt-engels",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Grammatica engels: leer van duidelijke voorbeelden",
     "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
     "vak": "engels",
@@ -14202,18 +14177,13 @@
     "prs": [
       2341
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "engels/grammatica/present-perfect.js",
-      "engels/grammatica/present-simple-vragen.js",
-      "engels/grammatica/a-an.js",
-      "engels/grammatica/simple-of-continuous.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-mvt-frans",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Grammatica frans: leer van duidelijke voorbeelden",
     "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
     "vak": "frans",
@@ -14224,18 +14194,13 @@
     "prs": [
       2341
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "frans/grammatica/avoir.js",
-      "frans/grammatica/delend-lidwoord.js",
-      "frans/grammatica/futur-proche.js",
-      "frans/grammatica/passe-compose-etre.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-druk",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Druk: tel beide contactoppervlakken op",
     "omschrijving": "Bereken stap voor stap de druk op twee schoenzolen en vergelijk één schoen bij dezelfde kracht.",
     "vak": "natuurkunde",
@@ -14246,10 +14211,8 @@
     "prs": [
       2342
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/druk.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie bd02a754a83fc24cca70331b6d4e1f32c2d0971d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
