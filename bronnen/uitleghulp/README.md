@@ -20,6 +20,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten, Vertering, opname en lever, Bloedgroepen en transplantatie, Haarvaten, lymfe en stolling, Zenuwstelsel en reflexen, Zintuigen, DNA kopiëren en lezen, Van DNA naar eiwit, Genen aan en uit, DNA veranderen en veredelen, Dissimilatie, Eiwitten in de cel, Spieren, Fotosynthese van dichtbij, Transport in planten | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
 | Natuurkunde vwo (uitrol #2275): Energiebanden en halfgeleiders, Kern- en deeltjesprocessen, Natuurwetten en modellen | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html` |
 | Spectrum van waterstof | `site/natuurkunde/spectrumlab/uitleghulp.js`; de stappen staan in `WALK` in `app.js` |
+| Gravitatie, Impuls en botsingen (uitrol #2275) | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html`. Bij Gravitatie krijgen de stappen van Newtons kanon hun ID via `kanon('id', …)` |
+| Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
+| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
+| Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
 
 ## Een lab toevoegen
 
@@ -38,6 +42,19 @@ Een natuurkundelab met de uitleg in `index.html` (zoals Relativiteit) gaat zo: g
 tekst van de stap, roep aan het eind van `renderUitleg` `UitlegHulp.koppel({ gaNaar: gaNaarStap })` aan en laat de start
 `UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`. Deze labs laden `labschil.css` niet: de drie
 regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie #2346).
+
+Een scheikundelab met de uitleg in `WALK` in `app.js` (zoals Analysetechnieken en Materialen) gaat zo: geef de stappen in `WALK`
+een `id`, schrijf `uitleghulp.js` in de map van het lab, importeer in `app.js` `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet
+`UitlegHulp.html(…)` onder de `.wstep` (niet erin: die heeft `aria-live`), roep aan het eind van `renderUitleg`
+`UitlegHulp.koppel({gaNaar: gaNaarStap})` aan en laat de start `UitlegHulp.hervat()` lezen. Een stap met `vwo: true` zet bij een sprong
+het niveau op vwo. In `controle.mjs` is dat één regel `sk('Naam', 'map')`. Ook hier staan de drie regels voor `.tabelvak` in de
+`<style>` van het lab (bij Quantummechanica in `stijl.css`).
+
+Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Quantummechanica), zet de uitvoer van
+`UitlegHulp.html(…)` dan in een eigen `<div>` tussen de staptekst en de knoppen *Vorige* en *Volgende*.
+
+Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (Gravitatie), stuur dan bij het hervatten eerst
+`window.dispatchEvent(new Event('keydown'))`: het beginscript slaat zijn klik over zodra het een toets heeft gezien.
 
 ## Een animatie voor meer labs
 
