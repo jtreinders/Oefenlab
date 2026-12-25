@@ -22,3 +22,16 @@ test('proton, neutron en elektron hebben dezelfde kleur als bij de ringen (#2038
   const ringen=lees('../src/deel3d.js').match(/function atom3D[\s\S]*?\n\/\*/)[0];
   for(const x of k) assert.ok(ringen.includes(x),x);
 });
+
+// Audit Vakinhoud 24-12-2026 (#2269): schillen volgens Binas, niet de lengtes van de perioden.
+test('elektronen per schil volgen Binas', async () => {
+  const { schillen } = await import('../../../site/gedeeld/kernbeeld.js');
+  const verwacht = { 1: '1', 2: '2', 11: '2-8-1', 18: '2-8-8', 19: '2-8-8-1', 20: '2-8-8-2', 21: '2-8-9-2', 24: '2-8-13-1', 26: '2-8-14-2', 29: '2-8-18-1',
+    30: '2-8-18-2', 36: '2-8-18-8', 47: '2-8-18-18-1', 53: '2-8-18-18-7', 79: '2-8-18-32-18-1', 82: '2-8-18-32-18-4', 92: '2-8-18-32-21-9-2', 118: '2-8-18-32-32-18-8' };
+  for (const [Z, v] of Object.entries(verwacht)) assert.equal(schillen(+Z).join('-'), v, `Z = ${Z}`);
+  for (let Z = 1; Z <= 120; Z++) {
+    const s = schillen(Z);
+    assert.equal(s.reduce((a, b) => a + b, 0), Z, `Z = ${Z}: alle elektronen geteld`);
+    s.forEach((k, n) => assert.ok(k >= 1 && k <= 2 * (n + 1) ** 2, `Z = ${Z}: schil ${n + 1} heeft ${k}`));
+  }
+});
