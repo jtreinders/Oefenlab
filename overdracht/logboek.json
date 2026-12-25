@@ -14235,5 +14235,23 @@
       "biologie/nieren/uitleghulp.js",
       "biologie/gaswisseling/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-klepregel",
+    "publicatiedatum": null,
+    "titel": "Hart en bloeddruk: de klepregel in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Diastole een korte animatie. Twee drukmeters laten zien dat een klep opengaat zodra de druk ervoor hoger wordt, en weer dichtslaat als die lager is.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/klepregel.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js"
+    ]
   }
 ]

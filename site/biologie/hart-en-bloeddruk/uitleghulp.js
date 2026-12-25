@@ -1,6 +1,11 @@
 /* Hart en bloeddruk — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { klepAnimatie } from '../klepregel.js';
+
+/* Animatie bij Diastole: twee drukmeters aan weerszijden van één klep (zie ../klepregel.js). Eigen getallen, niet die van het lab. */
+klepAnimatie('klepregel');
+
 export const HULP = {
   /* ---------- De hartslag ---------- */
   's-pompen': {
@@ -17,7 +22,8 @@ export const HULP = {
   's-diastole': {
     snap: `<p>Voor alle kleppen in het hart geldt één regel. Onthoud die, dan kun je elke fase afleiden.</p>
 <p class="uh-som">Een klep gaat open als de druk ervóór hoger is dan de druk erachter. Anders is hij dicht.</p>
-<p>Er is geen spier die een klep opentrekt. Het bloed duwt hem open of dicht.</p>
+<p>Er is geen spier die een klep opentrekt. Het bloed doet het. Kijk naar de twee drukmeters: de klep klapt om zodra de wijzers elkaar passeren. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="klepregel"></div>
 <p>Pas de regel toe op de diastole. De kamers zijn ontspannen, dus de druk in de kamers is heel laag.</p>
 <ul><li>Druk in de boezem is hoger dan in de kamer: de <b>hartkleppen</b> staan open.</li>
 <li>Druk in de slagader is hoger dan in de kamer: de <b>slagaderkleppen</b> zijn dicht.</li></ul>
