@@ -87,6 +87,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `site/biologie/klepregel.js`; een lab registreert de animatie met `klepAnimatie(naam, instelling)`. De instelling bevat de namen
   van de twee ruimtes, de klep en de vloeistof, en eventueel andere getallen voor het model (bijvoorbeeld voor een aderklep).
   De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/klepregel.test.mjs`.
+- *Het leesraam* (Van DNA naar eiwit, stappen Het begin en Het leesraam verschuift): de zin ZIE DAT DIT KAN NOU zonder spaties, met
+  een kader om elk groepje van drie en eronder de telcijfers 1, 2, 3. Eén letter doet niet meer mee: bij *Het leesraam verschuift*
+  valt de A van DAT weg en schuiven de letters erna aan, bij *Het begin* wordt de Z overgeslagen en schuiven de kaders op. Daarna
+  wordt opnieuw geteld en krijgt elk groepje een oordeel (klopt of onzin). De code en de rekenregel staan in
+  `site/biologie/dna-naar-eiwit/leesraam.js`; het lab registreert de animatie met `raamAnimatie(naam, instelling)`. De instelling
+  bevat `soort` (`weg` of `laat`), de plek van de letter en eventueel een andere zin. De indeling wordt nergens ingevuld: ze volgt
+  uit *elke drie letters begint een nieuw groepje*, en is vastgelegd in `bronnen/tests/leesraam.test.mjs`.
 - *Terugkoppeling* (Hormonen en regelkringen, stappen Negatieve terugkoppeling en Positieve terugkoppeling): één kring met vier
   vakken (waarde, meten, regelcentrum, reactie) en een signaal dat drie keer rondgaat. Eerst met omkering: de waarde komt terug bij
   de norm. Dan dezelfde kring zonder omkering: de waarde loopt steeds verder weg. De code en het rekenmodel staan in

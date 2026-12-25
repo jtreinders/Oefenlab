@@ -14257,6 +14257,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-leesraam",
+    "publicatiedatum": null,
+    "titel": "Van DNA naar eiwit: het leesraam in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het begin en Het leesraam verschuift een korte animatie. Een zin van woorden met drie letters laat zien dat alles onleesbaar wordt als je één letter te laat begint of als er één letter wegvalt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2369
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/leesraam.js",
+      "biologie/dna-naar-eiwit/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-terugkoppeling",
     "publicatiedatum": null,
     "titel": "Hormonen: terugkoppeling in beeld",

@@ -1,6 +1,13 @@
 /* Van DNA naar eiwit — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { raamAnimatie } from './leesraam.js';
+
+/* Animatie bij Het begin en Het leesraam verschuift: dezelfde zin in groepjes van drie (zie ./leesraam.js).
+   Het verschil is een instelling: je begint één letter te laat, of er valt midden in de zin een letter weg. */
+raamAnimatie('leesraam-begin', { soort: 'laat', weg: 0 });
+raamAnimatie('leesraam-weg');
+
 export const HULP = {
   /* ---------- Transcriptie ---------- */
   't-gen': {
@@ -153,9 +160,9 @@ export const HULP = {
 <p>Een tRNA wordt vaak gebruikt. Na het afgeven van zijn aminozuur verlaat het leeg het ribosoom en krijgt het in het grondplasma een nieuw aminozuur.</p>`
   },
   'l-begin': {
-    snap: `<p>Waarom is een vast beginpunt nodig? Lees deze zin van woorden met drie letters:</p>
-<p class="uh-som">ZIE DAT DIT KAN NOU</p>
-<p>Begin je één letter te laat, dan staat er: IED ATD ITK ANN OU. Dezelfde letters, maar onzin.</p>
+    snap: `<p>Waarom is een vast beginpunt nodig? Kijk naar een zin van woorden met drie letters. Er staan geen spaties in, net als in mRNA.</p>
+<div data-uh-anim="leesraam-begin"></div>
+<p>Begin je één letter te laat, dan lees je dezelfde letters, maar het is onzin.</p>
 <p>Met mRNA is het net zo. Er zijn drie manieren om een rij basen in groepjes van drie te verdelen. Maar één ervan is de goede. Die indeling heet het <b>leesraam</b>.</p>
 <p>Het startcodon AUG legt het leesraam vast. Vanaf daar telt het ribosoom steeds drie basen verder.</p>
 <p>AUG betekent ook methionine. Elke keten begint dus met dit aminozuur.</p>`,
@@ -243,10 +250,8 @@ export const HULP = {
 <p>Het gevolg is dan niet een kort eiwit, maar bijna geen eiwit.</p>`
   },
   'm-raam': {
-    snap: `<p>Neem weer de zin met woorden van drie letters:</p>
-<p class="uh-som">ZIE DAT DIT KAN NOU</p>
-<p>Haal de A uit DAT weg en lees opnieuw per drie letters:</p>
-<p class="uh-som">ZIE DTD ITK ANN OU</p>
+    snap: `<p>Neem een zin van woorden met drie letters, zonder spaties. Midden in de zin valt één letter weg.</p>
+<div data-uh-anim="leesraam-weg"></div>
 <p>Het eerste woord klopt nog. Vanaf de plek van de fout is alles onzin. Zet je een letter extra, dan gebeurt hetzelfde.</p>
 <p>Het ribosoom leest net zo. Het telt drie basen, weer drie, weer drie. Het weet niet dat er één ontbreekt. Het <b>leesraam</b> is verschoven.</p>
 <p>Vergelijk met een substitutie: daar verandert één woord en blijft de rest goed.</p>`,
