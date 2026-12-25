@@ -14398,6 +14398,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-stijghoogte",
+    "publicatiedatum": null,
+    "titel": "Transport in planten: stijghoogte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij Niet genoeg voor een boom een korte animatie. Je ziet water in een nauw en een wijd buisje stijgen tot het gewicht even groot is als de trek van de wand. Daarna staat er een boom van 30 m naast.",
+    "vak": "biologie",
+    "lab": "biologie/transport-in-planten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2377
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/transport-in-planten/stijghoogte.js",
+      "biologie/transport-in-planten/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-gelijktijdigheid",
     "publicatiedatum": null,
     "titel": "Relativiteit: gelijktijdigheid in beeld",
@@ -14614,6 +14634,46 @@
     "bewijsbestanden": [
       "natuurkunde/kern-deeltjesprocessen/annihilatie.js",
       "natuurkunde/kern-deeltjesprocessen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-niveaus-erbij",
+    "publicatiedatum": null,
+    "titel": "Energiebanden: van losse niveaus naar een band",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Heel veel atomen een korte animatie. Er komt steeds één atoom bij en in elke strook komt er een energieniveau tussen. De strook blijft even breed, tot je een band ziet.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2389
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/niveaus-erbij.js",
+      "natuurkunde/energiebanden/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-methylpatroon",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Doorgeven een korte animatie. Na het kopiëren heeft alleen de oude streng methylgroepen. Een enzym loopt langs en zet ze bij op de nieuwe streng, op dezelfde plekken.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2391
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/methylpatroon.js",
+      "biologie/genen-aan-uit/uitleghulp.js"
     ]
   },
   {
