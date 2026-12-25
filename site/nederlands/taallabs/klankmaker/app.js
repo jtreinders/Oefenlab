@@ -1,6 +1,6 @@
 import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, schud, startTaal } from '../taal.js';
 import { teken as tekenMond } from '../uitspraak/mond.js';
-import { schema, zetMotor, motorStand } from './stand.js';
+import { schema, zetMotor, motorStand, lipProefStand, lipProefMotor } from './stand.js';
 import { standen } from './klinkers.js';
 
 // Klinkers met een voorbeeldwoord per taal. Zonder woord komt de klinker in die taal niet (als losse klinker) voor.
@@ -63,7 +63,7 @@ async function maakGeluid() {
   speler = new AudioPlayer(synth, audio);
 }
 function werkMotorBij(s) {
-  const motor = motorStand(standen, s);
+  const motor = s === stand.uitleg && uitleg === 2 ? lipProefMotor(standen, s.rond) : motorStand(standen, s);
   if (knoop) knoop.port.postMessage({ motor, toon: Number(toon) });
   else if (synth) { zetMotor(synth, motor); synth.glottis.targetFrequency = Number(toon); }
 }
@@ -95,7 +95,7 @@ function kort(s) {
 }
 function zetSpeelknop() {
   const b = $('[data-actie="speel"]');
-  if (b) { b.textContent = speelt ? 'Stop geluid' : 'Speel geluid'; b.setAttribute('aria-pressed', String(speelt)); }
+  if (b) { b.textContent = speelt ? 'Stop modelgeluid' : 'Speel modelgeluid'; b.setAttribute('aria-pressed', String(speelt)); }
 }
 window.addEventListener('pagehide', stop);
 
@@ -154,7 +154,7 @@ const klinkerKnoppen = () => `<div class="km-klinkers" role="group" aria-label="
 const UITLEG = [
   ['Tong voor of achter', 'Zeg <i>ie</i> en daarna <i>oe</i>. Voel wat je tong doet. Bij <i>ie</i> ligt de tong voor in je mond, vlak achter je tanden. Bij <i>oe</i> trekt de tong naar achteren. Je mond werkt als een buis: waar de tong de buis nauw maakt, bepaalt welke tonen sterk klinken.', ['i', 'u']],
   ['Tong hoog of laag', 'Zeg <i>ie</i> en daarna <i>aa</i>. Bij <i>aa</i> zakt je tong en gaat je mond verder open. Een lage tong maakt de laagste toon van de klank (de eerste formant) hoger. Daarom klinkt <i>aa</i> zo anders dan <i>ie</i>.', ['i', 'a']],
-  ['Lippen gespreid of rond', 'Zeg <i>ie</i> en houd je tong stil. Maak nu je lippen rond: je hoort <i>uu</i>. Ronde lippen maken de buis langer en de opening kleiner. Zo verschillen <i>ie</i> en <i>uu</i>, en ook <i>ee</i> en <i>eu</i>, alleen door je lippen.', ['i', 'y']]
+  ['Lippen gespreid of rond', 'Zeg <i>ie</i> hardop. Houd je tong op dezelfde plaats, hoog en voor in je mond. Rond nu alleen je lippen en luister hoe de klank in de richting van <i>uu</i> verandert. De opening wordt kleiner en het spraakkanaal verandert van vorm.', ['i', 'y']]
 ];
 
 function nieuweRonde() {
@@ -200,12 +200,18 @@ lab({
       + kieslijst('toon', 'Toonhoogte', TONEN, toon);
     const beeld = `<div class="km-beelden"><svg id="km-mond" class="taal-canvas" viewBox="0 0 530 350" width="530" height="350" role="img" aria-label="Doorsnede van de mond met tong en lippen in de gekozen stand"></svg>
       ${schemaSvg(s, doel)}
-      ${acties(`<button type="button" class="btn" data-actie="speel" aria-pressed="${speelt}">${speelt ? 'Stop geluid' : 'Speel geluid'}</button>`)}</div>`;
+      ${acties(`<button type="button" class="btn" data-actie="speel" aria-pressed="${speelt}">${speelt ? 'Stop modelgeluid' : 'Speel modelgeluid'}</button>`)}</div>`;
     let werkblad;
     if (ctx.tab === 'uitleg') {
       const [kop, tekst, paar] = UITLEG[uitleg];
       werkblad = `<section class="card"><h2 tabindex="-1">Stap ${uitleg + 1} van 3 · ${kop}</h2><p>${tekst}</p>
-        <div class="km-klinkers" role="group" aria-label="Voorbeelden">${paar.map(k => `<button type="button" class="chipbtn" data-actie="klinker:${k}">Laat ${esc(KLINKERS[k].naam)} horen</button>`).join('')}</div>
+        ${uitleg === 2 ? `<p><b>Jouw eigen stem:</b> spreek beide klanken hardop uit. Je wordt niet opgenomen.</p>
+          <p><b>Modelgeluid:</b> vergelijk A en B. De tong blijft exact hoog en voor, met de neus dicht en gelijke toonhoogte. Alleen de lipopening wisselt.</p>
+          <div class="km-klinkers" role="group" aria-label="Vergelijk lipvorm">
+            ${[0,1].map(r=>`<button type="button" class="chipbtn" data-actie="lipproef:${r}" aria-pressed="${s.rond === r}">${r?'B · rond (richting uu)':'A · gespreid (ie)'}</button>`).join('')}
+          </div><p id="lipproef-stand" role="status">Tong: hoog en voor (vast). Lippen: ${s.rond?'rond':'gespreid'}.</p>
+          <p>Vergelijk het kunstmatige modelgeluid met je eigen uitspraak. Het geluid hoeft niet precies als een gesproken klinker te klinken.</p>`
+          : `<div class="km-klinkers" role="group" aria-label="Modelvoorbeelden">${paar.map(k => `<button type="button" class="chipbtn" data-actie="klinker:${k}">Laat ${esc(KLINKERS[k].naam)} horen</button>`).join('')}</div>`}
         ${acties(knop('vorige', '← Vorige'), knop('volgende', 'Volgende →', true))}</section>`;
     } else if (ctx.tab === 'oefen') {
       if (oef.i >= oef.lijst.length) {
@@ -222,7 +228,7 @@ lab({
           ${oef.klaar ? acties(knop('volgende-klinker', oef.i === oef.lijst.length - 1 ? 'Bekijk je resultaat' : 'Volgende klinker →', true)) : ''}</section>`;
       }
     } else {
-      werkblad = `<section class="card"><div class="kop"><h2 tabindex="-1">Maak zelf een klinker</h2>${info('<p>Druk op Speel geluid en verschuif de schuifjes. Je hoort de klank meteen veranderen. Of kies een klinker om de stand te zien.</p>')}</div>
+      werkblad = `<section class="card"><div class="kop"><h2 tabindex="-1">Maak zelf een klinker</h2>${info('<p>Druk op Speel modelgeluid en verschuif de schuifjes. Je hoort de klank meteen veranderen. Of kies een klinker om de stand te zien.</p>')}</div>
         ${bediening(s)}
         <p id="km-lijkt" class="km-lijkt" role="status"></p>
         <h3>Kies een klinker</h3>${klinkerKnoppen()}</section>`;
@@ -249,8 +255,17 @@ lab({
       ctx.meld(`${label(actie.slice(8))}: ${s.hoog > 0.6 ? 'tong hoog' : s.hoog < 0.4 ? 'tong laag' : 'tong halfhoog'}, ${s.voor > 0.6 ? 'voor' : s.voor < 0.4 ? 'achter' : 'midden'}, lippen ${s.rond ? 'rond' : 'gespreid'}.`);
       return;
     }
-    if (actie.startsWith('uitleg-stap:')) { stop(); uitleg = Number(actie.split(':')[1]); stand.uitleg = neutraal(); return ctx.teken(); }
-    if (actie === 'vorige' || actie === 'volgende') { stop(); uitleg = (uitleg + (actie === 'vorige' ? 2 : 1)) % 3; stand.uitleg = neutraal(); return ctx.teken('volgende'); }
+    if (actie.startsWith('lipproef:') && ctx.tab === 'uitleg' && uitleg === 2) {
+      Object.assign(s, lipProefStand(actie === 'lipproef:1'));
+      werkBeeldBij(s); kort(s);
+      document.querySelectorAll('[data-actie^="lipproef:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.actie===actie)));
+      const status = $('#lipproef-stand');
+      if (status) status.textContent = 'Tong: hoog en voor (vast). Lippen: '+(s.rond?'rond.':'gespreid.');
+      return;
+    }
+    const uitlegStand = () => uitleg === 2 ? lipProefStand() : neutraal();
+    if (actie.startsWith('uitleg-stap:')) { stop(); uitleg = Number(actie.split(':')[1]); stand.uitleg = uitlegStand(); return ctx.teken(); }
+    if (actie === 'vorige' || actie === 'volgende') { stop(); uitleg = (uitleg + (actie === 'vorige' ? 2 : 1)) % 3; stand.uitleg = uitlegStand(); return ctx.teken('volgende'); }
     if (actie === 'controleer') { controleer(); kort(s); ctx.meld(oef.klaar ? 'Goed.' : 'Nog niet goed. Lees de tip.'); return ctx.teken(oef.klaar ? 'volgende-klinker' : 'controleer'); }
     if (actie === 'hint') { oef.hint = true; return ctx.teken('controleer'); }
     if (actie === 'volgende-klinker') { stop(); oef.i++; oef.uitslag = null; oef.hint = false; oef.klaar = false; oef.eerste = true; stand.oefen = neutraal(); return ctx.teken(); }

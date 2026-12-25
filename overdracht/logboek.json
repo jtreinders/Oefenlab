@@ -13954,5 +13954,25 @@
       "lo/hockey/inhoud.js",
       "lo/hockey/doelpunt-voorbeeld.js"
     ]
+  },
+  {
+    "id": "audit-2512-klankmaker",
+    "publicatiedatum": null,
+    "titel": "Klankmaker: vergelijk de lipvorm bij ie en uu",
+    "omschrijving": "Houd de tongstand gelijk en verander de lipopening. Luister naar het verschil.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2324
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/klankmaker/app.js",
+      "nederlands/taallabs/klankmaker/stand.js"
+    ]
   }
 ]
