@@ -132,6 +132,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   registreert de animatie met `gelijktijdigAnimatie(naam, instelling)`. De instelling `model` kan de snelheid en de lengte van de
   wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
   vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
+- *Scherpstellen* (Zintuigen, stap Scherpstellen): straalspier, lensbandjes en lens samen in beeld, links van voren en rechts van
+  opzij, van ver naar dichtbij. De spier is een ring: trekt hij samen, dan wordt de opening nauwer, hebben de bandjes lengte over
+  en veert de lens terug naar zijn eigen bolle vorm. Het beeld valt eerst achter het netvlies en schuift ernaartoe. De code en het
+  rekenmodel staan in `site/biologie/zintuigen/scherpstellen.js`; het lab registreert de animatie met
+  `scherpstelAnimatie(naam, instelling)`. De instelling bevat de naam van de spier en eventueel andere getallen (`model`: de opening,
+  de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
+  *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
+  zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
 
-Alle elf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle twaalf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
