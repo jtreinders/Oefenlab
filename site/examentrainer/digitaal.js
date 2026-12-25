@@ -406,15 +406,19 @@
     $("dg-p").textContent = q.p + "p";
     $("h-vraag").textContent = "Vraag " + q.nr;
     $("t-markeer").setAttribute("aria-pressed", String(!!S.st.mark[q.id]));
-    var scherm = $("dg-vraagscherm");
+    var scherm = $("dg-vraagscherm"), bron = $("dg-bron"), leesPositie = bron.scrollTop;
+    var leesBron = q.f ? (q.f.leestekst && q.f.bron) :
+      (/^(engels|nederlands|frans|duits)-/.test(S.vak.id) && c && K.ctxKey(q));
     latSchaal(q.f && q.f.lat);
     scherm.classList.toggle("zonder-bron", !c && !q.f); scherm.classList.toggle("is-facet", !!q.f);
     if (q.f) {
-      DGFacet.teken(q, S.st.antw[q.id], dicht, function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); }, function (v) { voegIn(v, RK.uitkomst || ""); });
+      DGFacet.teken(q, S.st.antw[q.id], dicht, function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); }, maakRekenbalk);
+      stelLeesvak(bron, leesBron, leesPositie);
       $("dg-bronregel").textContent = "Bron: " + S.bank.examens[q.ex].bron + ", vraag " + q.nr + " – © Staat der Nederlanden (CvTE), aangepast";
       tekenNakijk(q); tekenStift(); return;
     }
     $("dg-bron").innerHTML = c ? "<h3>" + esc(c.titel || "Bron") + '</h3><div class="et-tekst">' + K.blocksHtml(q.ex, c.tekst, f) + "</div>" : "";
+    stelLeesvak(bron, leesBron, leesPositie);
     var a = S.st.antw[q.id], h = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + "</p>";
     if (s.type === "mk") {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, s.stam, f) + "</div>" +
@@ -442,8 +446,7 @@
     } else {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.tekst, f) + "</div>";
       if (s.type === "reken") {
-        h += '<p class="dg-label" id="lbl-veld">Jouw berekening</p><div class="dg-rekenbalk" role="toolbar" aria-label="Rekenvak">' +
-          '<button type="button" class="dg-klein" id="neem-over"' + (dicht ? " disabled" : "") + '>Uitkomst rekenmachine invoegen</button></div>';
+        h += '<p class="dg-label" id="lbl-veld">Jouw berekening</p>';
       } else h += '<p class="dg-label" id="lbl-veld">Jouw antwoord</p>';
       h += '<textarea class="dg-veld" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(a || "") + "</textarea>";
     }
@@ -459,6 +462,19 @@
     tekenNakijk(q);
     tekenStift();
   }
+  function stelLeesvak(bron, sleutel, positie) {
+    bron.classList.toggle("dg-leesvak", !!sleutel);
+    if (sleutel) {
+      bron.tabIndex = 0;
+      bron.setAttribute("role", "region");
+      bron.setAttribute("aria-label", "Leestekst");
+    } else {
+      ["tabindex", "role", "aria-label"].forEach(function (naam) { bron.removeAttribute(naam); });
+    }
+    bron.scrollTop = S.leesBron === sleutel ? positie : 0;
+    S.leesBron = sleutel;
+  }
+
   /* zoals bij het digitale examen: de opdracht ("→ Bereken …" of de laatste vraagzin) staat vet, zonder pijltje */
   function opdrachtVet(root) {
     var ps = Array.prototype.filter.call(root.querySelectorAll(".et-tekst:not(.dg-vorm) > p"), function (p) { return p.textContent.trim(); }), n = 0;
@@ -524,7 +540,7 @@
       };
       v.oninput = function () { clearTimeout(wacht); wacht = setTimeout(zetTekst, 250); };
       v.onblur = function () { clearTimeout(wacht); zetTekst(); };
-      if ($("neem-over")) $("neem-over").onclick = function () { voegIn(v, RK.uitkomst || ""); };
+      if (s.type === "reken" || s.reken) maakRekenbalk(v, "neem-over");
     }
   }
   /* afbeeldingen zijn op ca. 150 dpi gemaakt: tonen op 0,64 × = examengrootte (96 px per inch) */
@@ -830,6 +846,41 @@
     v.dispatchEvent(new Event("input"));
   }
 
+  // Bewaar een berekening als leesbare tekst bij het antwoord, inclusief de tussenstappen.
+  function maakRekenbalk(veld, uitkomstId) {
+    var balk = document.createElement("div");
+    balk.className = "dg-rekenbalk";
+    balk.setAttribute("role", "group");
+    balk.setAttribute("aria-label", "Rekennotatie");
+    var vormen = [
+      { naam: "Breuk", voor: "(", na: ")/()", volgende: true },
+      { naam: "Macht", voor: "(", na: ")^()", volgende: true },
+      { naam: "Wortel", voor: "√(", na: ")" }
+    ];
+    vormen.forEach(function (optie) {
+      var knop = document.createElement("button");
+      knop.type = "button";
+      knop.className = "dg-klein";
+      knop.textContent = optie.naam;
+      knop.onclick = function () {
+        var begin = veld.selectionStart, selectie = veld.value.slice(begin, veld.selectionEnd);
+        var tekst = optie.voor + selectie + optie.na;
+        voegIn(veld, tekst);
+        var cursor = selectie ? begin + tekst.length - (optie.volgende ? 1 : 0) : begin + optie.voor.length;
+        veld.setSelectionRange(cursor, cursor);
+      };
+      balk.appendChild(knop);
+    });
+    var uitkomst = document.createElement("button");
+    uitkomst.type = "button";
+    uitkomst.className = "dg-klein";
+    if (uitkomstId) uitkomst.id = uitkomstId;
+    uitkomst.textContent = "Uitkomst rekenmachine invoegen";
+    uitkomst.onclick = function () { if (RK.uitkomst) voegIn(veld, RK.uitkomst); };
+    balk.appendChild(uitkomst);
+    veld.before(balk);
+  }
+
   /* ---------- rekenmachine (eigen parser, geen eval) ---------- */
   var RK = { uitkomst: "" };
   var TOETSEN = [["7"], ["8"], ["9"], ["÷", "op"], ["C", "op"], ["4"], ["5"], ["6"], ["×", "op"], ["⌫", "op"], ["1"], ["2"], ["3"], ["−", "op"], ["(", "op"],
@@ -963,6 +1014,7 @@
     mk: "<b>Meerkeuzevraag.</b> Klik op het goede antwoord. Je kunt je keuze veranderen tot je inlevert.",
     kl: "<b>Maak de zin compleet.</b> Klik op een keuzelijst in de zin en kies het goede woord. Doe dat bij elke keuzelijst.",
     reken: "<b>Rekenvraag.</b> Schrijf je berekening op: de formule, de ingevulde getallen en de uitkomst met de eenheid. " +
+      "Met <i>Breuk</i>, <i>Macht</i> en <i>Wortel</i> voeg je rekennotatie in. Selecteer tekst om die erin te zetten. " +
       "Met <i>Uitkomst rekenmachine invoegen</i> zet je de laatste uitkomst van de rekenmachine in je antwoord.",
     open: "<b>Open vraag.</b> Typ je antwoord in het vak. Schrijf in hele zinnen als dat gevraagd wordt.",
     teken: "<b>Tekenvraag.</b> Teken in de uitwerkbijlage. Kies boven het plaatje: selecteren, punt, rechte lijn, pijl, vrije lijn, tekst" +
