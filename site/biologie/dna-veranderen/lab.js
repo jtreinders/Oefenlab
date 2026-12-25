@@ -4,11 +4,12 @@ import { LEVELS } from './vragen.js';
 import * as M from './model.js';
 import { SCENES, raakPlek, raakStrook } from './beeld.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf, wissel } from './inhoud.js';
 
 await laadOrganen();
 startLab({
-  app: 'dna-veranderen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'kaart', 'zoek', 'gids', 'plaat', 'terug', 'veld'], beschrijf,
+  app: 'dna-veranderen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'kaart', 'zoek', 'gids', 'plaat', 'terug', 'veld'], beschrijf,
   vrijIntro: 'Knip en plak DNA, richt Cas9 op een gen en vergelijk kruisen met klonen. Voorspel steeds eerst wat er gebeurt.',
   start: { scene: { type: 'proces', id: 'plasmide' }, titel: 'DNA veranderen en veredelen', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
