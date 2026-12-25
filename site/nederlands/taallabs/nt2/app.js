@@ -1,5 +1,6 @@
 import { $, esc, lab, kieslijst, niveaus, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
 import { lessen } from './lessen.js';
+import { uitlegStart } from './uitleg-start.js';
 import { begrippen, beginKoppelen, tekenKoppelen } from './vakwoorden-koppelen.js';
 import arabisch from './arabisch.js';
 import syrisch from './syrisch.js';
@@ -59,6 +60,7 @@ lab({
     const dictee = vorm === 'dictee';
     const ronde = s.oefenen[`${les.id}:${vorm}`];
     const stap = s.uitleg[les.id] || 0;
+    const startUitleg = ctx.tab === 'uitleg' && stap === 0;
     const voorbeelden = [0,Math.floor(les.kaarten.length/2),les.kaarten.length-1];
     const index = ctx.tab === 'uitleg' ? voorbeelden[stap] : s.vrij[les.id] || 0;
     const kaart = ctx.tab === 'oefen' ? ronde?.vragen[ronde.i]?.kaart : les.kaarten[index];
@@ -84,7 +86,7 @@ lab({
         ? `<div class="taal-stroken">${kaart.blokken.slice().sort((a,b) => positie(kaart.antwoord,a) - positie(kaart.antwoord,b)).map(w => `<span class="taal-strook">${esc(w)}</span>`).join('')}</div>`
         : `<strong class="${kaart.beeld && les.soort === 'luister' ? 'letter' : ''}">${esc(tonen ? kaart.beeld || kaart.voorbeeld : les.soort === 'lees' ? kaart.voorbeeld : les.soort === 'luister' ? 'Luister naar de opname' : kaart.vraag)}</strong>`;
       beeld = `<div class="taal-paneel"><div class="taal-poster">${poster}${tonen && kaart.beeld ? `<p class="klankwoord">${markeerKlank(kaart)}</p>` : ''}</div>
-        ${(tonen || ['lees','luister','dictee'].includes(vorm)) ? audioPlus(kaart.id) : ''}
+        ${!startUitleg && (tonen || ['lees','luister','dictee'].includes(vorm)) ? audioPlus(kaart.id) : ''}
         ${tonen ? steunBlok(steun,vert?.[nr + 2]) : ''}</div>`;
     }
     let werkblad;
@@ -98,7 +100,7 @@ lab({
         ${acties(knop('vorige','← Vorige'),knop('volgende','Volgende →',true))}</section>${schuif}`;
     } else if (ctx.tab === 'uitleg') {
       werkblad = `<section class="card"><h2 tabindex="-1">Stap voor stap</h2><p><b>${les.titel}</b> · voorbeeld ${stap + 1} van ${voorbeelden.length}</p>
-        <p>${les.uitleg}</p><p>${les.tip}</p>${steunBlok(steun,vert?.[1])}
+        ${startUitleg ? uitlegStart(les,kaart,esc,audioPlus) : ''}<p>${les.uitleg}</p><p>${les.tip}</p>${steunBlok(steun,vert?.[1])}
         ${acties(knop('vorige','← Vorige'),knop('volgende','Volgende →',true),knop('naar-oefenen','Naar oefenen'))}</section>`;
     } else if (!ronde) {
       werkblad = `<section class="card"><h2 tabindex="-1">Leerpad · ${les.titel}</h2><p>Oefen zes voorbeelden. De volgende ronde begint met de vragen die je moeilijk vond.</p>
