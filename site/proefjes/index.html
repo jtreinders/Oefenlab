@@ -55,6 +55,10 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
 .stage .proefbeeld img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:6px;background:#eef3f6}
 .stage .proefbeeld figcaption{font-size:.82rem;line-height:1.45;color:var(--muted);padding:7px 3px 1px;overflow-wrap:anywhere}
 .stage .proefbeeld figcaption a{text-decoration:underline}
+.peper-vergelijk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;width:100%}
+.peper-vergelijk figure{display:grid;align-content:start;gap:4px}
+.peper-markering{position:relative}
+.peper-markering svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .proefschema{margin-top:12px;border-top:1px solid var(--line);padding-top:7px}
 .proefschema summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .proefschema summary::before{content:'▸';margin-right:8px}.proefschema[open] summary::before{content:'▾'}
@@ -197,12 +201,29 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
     const source=veiligUrl(b.source), lic=veiligUrl(b.licenseUrl);
     return `Bronfoto: ${esc(b.credit||'')}${source?` · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">origineel</a>`:''}${lic?` · <a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.license||'licentie')}</a>`:` · ${esc(b.license||'')}`}${b.note?` · ${esc(b.note)}`:''}`;
   }
+  function peperMarkering(img){
+    return `<div class="peper-markering">${img}<svg viewBox="0 0 761 325" aria-hidden="true" focusable="false">
+      <g fill="#fff" stroke="#17334b" stroke-width="4">
+        <circle cx="380" cy="235" r="23"/><circle cx="155" cy="185" r="23"/>
+      </g>
+      <g fill="#17334b" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">
+        <text x="380" y="235">1</text><text x="155" y="185">2</text>
+      </g></svg></div>`;
+  }
   function proefbeeld(p,stand,tegel=false){
     const b=BEELDEN[p.id]?.[stand];
     if(!b?.file)return tek(p.tek[stand],p.alt[stand]);
     const img=`<img src="${esc(b.file)}" alt="${esc(b.alt||p.alt[stand])}" ${tegel?'loading="lazy"':''} decoding="async" data-proef="${esc(p.id)}" data-stand="${stand}">`;
     if(tegel)return `<div class="proefbeeld">${img}</div>`;
     const schema=BEELDEN[p.id].schema?`<details class="proefschema"><summary>Bekijk het verklarende schema</summary>${tek(p.tek[stand],p.alt[stand])}</details>`:'';
+    if(p.id==='peper-zeep'){
+      const na=stand==='na';
+      return `<figure class="proefbeeld"><b>${na?'Na: zeep raakt water':'Voor: vlak vóór aanraken met zeep'}</b>${na?peperMarkering(img):img}<figcaption>${na?'1. Het midden is bijna leeg. 2. De peper ligt vooral langs de rand. De nummers markeren de zichtbare verandering.':'De peper ligt verspreid op het water. Probeer eerst met een schone vinger.'}<br>${bron(b)}</figcaption></figure>`;
+    }
+    if(p.id==='drijvende-paperclip'){
+      const na=stand==='na';
+      return `<figure class="proefbeeld"><b>${na?'Na voorzichtig neerleggen, vóór de zeep':'Voor: leg de clip voorzichtig neer'}</b>${img}<figcaption>${na?'Je ziet een echt kuiltje rond de clip. De foto is van een andere demonstratie en toont niet de fase met zeep. De kracht is niet rechtstreeks zichtbaar.':'Dit is een illustratie van het neerleggen, niet een waarneming.'}<br>${bron(b)}</figcaption></figure>${schema}`;
+    }
     return `<figure class="proefbeeld">${img}<figcaption>${bron(b)}</figcaption></figure>${schema}`;
   }
   // Te allen tijde ook zonder bitmap bruikbaar, bijvoorbeeld bij een ontbrekend beeld.
@@ -290,7 +311,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
           ${p.past.length?`<section class="card pastbij"><h3>Past bij</h3><ul class="lijst">${p.past.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></section>`:''}
           <section class="card gedaanrij"><button type="button" class="btn ${gedaan[p.id]?'sec':''}" id="gedaan" aria-pressed="${!!gedaan[p.id]}">${gedaan[p.id]?'✓ Gedaan':'Ik heb dit proefje gedaan'}</button>
             <span class="small">Dit wordt alleen in deze browser bewaard.</span></section>
-          <details class="card docent uitklap"><summary>Voor de docent</summary><p>${esc(p.docent)}</p></details>
+          <details class="card docent uitklap"><summary>Voor de docent</summary><p>${esc(p.docent)}</p>${p.id==='drijvende-paperclip'?'<p>Bronnen: <a href="https://www.physics.colostate.edu/physics-demos/floating-paperclip/" target="_blank" rel="noopener">Colorado State University: Floating Paperclip</a> · <a href="https://www.usgs.gov/water-science-school/science/surface-tension-and-water" target="_blank" rel="noopener">USGS: Surface Tension and Water</a>.</p>':''}</details>
         </div>
         <p><a class="terugknop" href="#">← Alle proefjes</a></p>
       </main>
@@ -316,8 +337,9 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   function tekening(p){
     const klaar=voorsp[p.id]!=null;
     if(!klaar)toon='voor';
-    $('#stage').innerHTML=proefbeeld(p,toon);
-    $('#caption').innerHTML=`<div class="hand">${toon==='voor'?'Zo begin je.':'Zo ziet het eruit na de proef.'}${klaar?'':' Het beeld ná de proef zie je nadat je hebt voorspeld.'}</div>`;
+    const vergelijken=p.id==='peper-zeep'&&klaar&&toon==='na';
+    $('#stage').innerHTML=vergelijken?`<div class="peper-vergelijk">${proefbeeld(p,'voor')}${proefbeeld(p,'na')}</div>`:proefbeeld(p,toon);
+    $('#caption').innerHTML=`<div class="hand">${vergelijken?'Vergelijk de verdeling van de peper. Oppervlaktespanning kun je niet rechtstreeks zien.':toon==='voor'?'Zo begin je.':p.id==='drijvende-paperclip'?'Op het water, voordat je zeep toevoegt.':'Zo ziet het eruit na de proef.'}${klaar?'':' Het beeld ná de proef zie je nadat je hebt voorspeld.'}</div>`;
     document.querySelectorAll('.vseg button').forEach(b=>{
       b.setAttribute('aria-pressed',String(b.dataset.t===toon));
       b.disabled=b.dataset.t==='na'&&!klaar;
