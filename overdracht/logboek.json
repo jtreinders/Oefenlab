@@ -13982,5 +13982,26 @@
       "lo/korfbal/inhoud.js",
       "lo/korfbal/verdedigd-voorbeeld.js"
     ]
+  },
+  {
+    "id": "audit-2512-lezen",
+    "publicatiedatum": null,
+    "titel": "Teksten lezen: onderwerp, kernzin en hoofdgedachte",
+    "omschrijving": "Bekijk één tekst met verschillende markeringen en oefen het onderscheid tussen onderwerp, kernzin en hoofdgedachte.",
+    "vak": "nederlands",
+    "lab": "nederlands/lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2327
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/lezen/index.html",
+      "nederlands/lezen/lezen.css",
+      "nederlands/lezen/lezen.js"
+    ]
   }
 ]
