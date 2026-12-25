@@ -1,6 +1,11 @@
 /* Zenuwcellen en impulsen — hulpteksten bij de uitlegstappen (proef, issue #2233).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { summatieAnimatie } from './summatie-animatie.js';
+
+/* Animatie bij Samen over de drempel: EPSP's die optellen in de tijd en in plaats (zie ./summatie-animatie.js). Eigen getallen, niet die van het lab. */
+summatieAnimatie('epsp-optellen');
+
 export const HULP = {
   /* ---------- Neuron en zenuw ---------- */
   'z-neuron': {
@@ -209,8 +214,10 @@ export const HULP = {
 <p>Nu is de drempel bereikt en ontstaat er een impuls.</p>
 <p>De beslissing valt op één plek: waar het axon begint. Een signaal van een synaps ver weg op een dendriet dooft onderweg voor een deel uit. Er komt dan minder dan 5 mV aan. Een synaps dichtbij telt daarom zwaarder.</p>`,
     meer: `<p>Optellen kan op twee manieren.</p>
-<ul><li><b>Summatie in plaats.</b> Verschillende synapsen zijn tegelijk actief.</li>
-<li><b>Summatie in tijd.</b> Eén synaps vuurt snel achter elkaar. De volgende EPSP komt al voordat de vorige is uitgedoofd, en ze stapelen op.</li></ul>
+<ul><li><b>Summatie in tijd.</b> Eén synaps vuurt snel achter elkaar. De volgende EPSP komt al voordat de vorige is uitgedoofd, en ze stapelen op.</li>
+<li><b>Summatie in plaats.</b> Verschillende synapsen zijn tegelijk actief.</li></ul>
+<p>Volg in de animatie de dikke lijn: dat is de som bij het begin van het axon. Twee EPSP's geven de ene keer geen impuls en de andere keer wel. Het verschil is alleen het moment waarop ze komen. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="epsp-optellen"></div>
 <p>Een neuron in de hersenen heeft vaak duizenden synapsen. Het telt voortdurend op wat er binnenkomt.</p>`
   },
   'u-ipsp': {
