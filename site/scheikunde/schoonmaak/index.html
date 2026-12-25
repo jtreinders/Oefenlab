@@ -322,6 +322,11 @@ function pickHTML(){return `<div class="pick"><div class="picklabel">Kies een pr
         <button type="button" class="btn sec" id="vvol" aria-label="Volgend proefje">→</button></div></div>`;}
 function koppelPick(){$('#vkies').onchange=e=>kiesProef(+e.target.value);
   $('#vvor').onclick=()=>kiesProef((V.i-1+PROEVEN.length)%PROEVEN.length);$('#vvol').onclick=()=>kiesProef((V.i+1)%PROEVEN.length);}
+// De echte opname staat los van de getekende gelanimatie; geen voor/na-proef.
+function haarOpname(){
+  return `<figure class="foto"><img src="./beeld/haar-sem-foreade.png" alt="Zwart-wit elektronenmicroscoopopname van het oppervlak van een menselijke haar, met overlappende schubben en een schaalbalk van 20 micrometer." width="712" height="484" loading="lazy">
+    <figcaption><b>Echte microscoopopname.</b> De buitenkant van een haar heeft overlappende haarschubben. De schaalbalk is 20 µm (0,020 mm). Dit is geen opname van haargel of van haar vóór en na een behandeling. De gelanimatie is een model, niet op schaal.<br>Foreade, <a href="https://commons.wikimedia.org/wiki/File:Human_hair_2.png">Human hair 2</a>, 19 juli 2015, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Onbewerkt.</figcaption></figure>`;
+}
 function renderRecept(P){
   const r=RECEPTEN[P.id],n=r.stappen.length,i=V.rs[P.id]||0,st=r.stappen[i],gedaan=!!(B.scene==='recept'&&B.r===P.id&&B.stap===i&&B.gedaan);
   const sleutel=P.id+i,vs=VS[sleutel];
@@ -343,7 +348,7 @@ function renderRecept(P){
     <div class="fb ${gedaan?'info':''}" id="vfb" aria-live="polite">${gedaan?`<b>${esc(groot(st.functie))}.</b> ${st.wat}`:''}</div></section>
     <section class="card uitleg"><h2>${esc(groot(r.naam))}: wat doet elke stof?</h2>
     <div class="tscroll"><table><thead><tr><th>stof</th><th>hoeveel</th><th>functie</th></tr></thead><tbody>${r.stappen.filter(s=>!s.vat||s.vat==='cup').filter(s=>s.stof!=='gelei'&&s.stof!=='zeepmengsel'&&s.stof!=='roeren').map(s=>`<tr><td><b>${esc(s.stof)}</b></td><td>${esc(s.kiesKleur?'2 of 4 druppels':s.hoeveel)}</td><td>${esc(s.functie)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small">Houdbaar: ${esc(r.houdbaar)}. ${P.id==='tandpasta'?'Deze tandpasta heeft geen fluoride. Niet doorslikken.':'Niet in je ogen smeren.'}</p></section>`;
+    <p class="small">Houdbaar: ${esc(r.houdbaar)}. ${P.id==='tandpasta'?'Deze tandpasta heeft geen fluoride. Niet doorslikken.':'Niet in je ogen smeren.'}</p>${st.haarAnim?haarOpname():''}</section>`;
   koppelPick();
   const ga=k=>{V.rs[P.id]=k;bewaar('vrij',V);startVrij();renderRecept(P);};
   $('#left').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>ga(+b.dataset.rs));
@@ -413,7 +418,7 @@ function renderUitleg(){
     <tr><td><b>kleurstof</b></td><td>haargel</td><td>kleur</td><td>verspreidt zich door diffusie</td></tr>
     <tr><td><b>geurolie</b></td><td>haargel</td><td>geur</td><td>vluchtig: verdampt en komt in je neus</td></tr>
     <tr><td><b>conserveermiddel</b></td><td>haargel</td><td>langer houdbaar</td><td>remt de groei van bacteriën en schimmels</td></tr>
-    </tbody></table></div></section>`;
+    </tbody></table></div>${haarOpname()}</section>`;
   const ga=i=>gaWalk(i);
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));

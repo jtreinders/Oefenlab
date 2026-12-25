@@ -168,3 +168,26 @@ test('beeldronde: water, emulgeren en micel blijven verschillende, leesbare mode
   const q=B.tekenZeep({molecuul:true,neutraal:true});
   assert.doesNotMatch(q,/hydrofiel|hydrofoob|past bij water|past bij olie en vet/);
 });
+
+test('haar: gelmodel en echte opname zijn gescheiden en de schaal en credits blijven leesbaar',()=>{
+  const b={r:'haargel',stap:RC.RECEPTEN.haargel.stappen.length-1,gedaan:true,sinds:0};
+  const nat=RC.tekenRecept(b,0),droog=RC.tekenRecept(b,5);
+  for(const svg of [nat,droog]){
+    assert.match(svg,/Op je haar \(model\)/);
+    assert.equal((svg.match(/data-gellaag="model"/g)||[]).length,3);
+    assert.doesNotMatch(svg,/recept-haarschachten|haar-sem-foreade/);
+  }
+  assert.notEqual(nat,droog);
+  assert.match(droog,/opacity="0.7" data-gellaag/);
+  assert.match(RC.labelRecept(b),/schematisch model/);
+  const map=new URL('../../site/scheikunde/schoonmaak/',import.meta.url);
+  const foto=readFileSync(new URL('beeld/haar-sem-foreade.png',map));
+  assert.equal(foto.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.equal(foto.readUInt32BE(16),712);
+  assert.equal(foto.readUInt32BE(20),484);
+  const html=readFileSync(new URL('index.html',map),'utf8');
+  assert.match(html,/20 µm \(0,020 mm\)/);
+  assert.match(html,/Foreade.*Human_hair_2.png.*CC BY-SA 4.0/);
+  assert.match(html,/geen opname van haargel/);
+  assert.match(html,/st.haarAnim\?haarOpname\(\)/);
+});
