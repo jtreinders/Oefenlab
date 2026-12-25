@@ -13765,5 +13765,24 @@
     "bewijsbestanden": [
       "natuurkunde/krachten/krachten-samenstellen.html"
     ]
+  },
+  {
+    "id": "audit-2512-balans",
+    "publicatiedatum": null,
+    "titel": "Vergelijkingen: het balansvoorbeeld klopt in elke stap",
+    "omschrijving": "De getoonde voorbeeldsom, uitleg en balansdemonstratie gebruiken dezelfde waarden en laten zien waarom beide zijden gelijk blijven.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2311
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vergelijkingen/2-balans.html"
+    ]
   }
 ]
