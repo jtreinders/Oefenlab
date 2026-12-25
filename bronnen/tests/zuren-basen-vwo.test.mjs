@@ -21,7 +21,7 @@ test('rol en sterkte van deeltjes', () => {
 
 test('voorbeelden uit de uitleg', () => {
   dichtbij(M.pH(1.4e-2), 1.85); dichtbij(M.pH(3.5e-4), 3.46); dichtbij(M.hUitPH(2.345) * 1e3, 4.52);
-  dichtbij(M.pH(M.xBenadering(1.8e-5, 0.10)), 2.87);                                   // azijnzuur 0,10 M
+  dichtbij(M.pH(M.xBenadering(1.7e-5, 0.10)), 2.88);                                   // azijnzuur 0,10 M
   dichtbij(14 - M.pH(M.xBenadering(M.kb(M.alsBase('NH₃')), 0.10)), 11.13);             // ammoniak 0,10 M
   dichtbij(14 - M.pH(0.5 / 25), 12.30);                                                // 10 mL HCl + 15 mL NaOH
   const x = M.xExact(1.8e-5, 0.10); dichtbij(x * x / (0.10 - x), 1.8e-5, 1e-9);
