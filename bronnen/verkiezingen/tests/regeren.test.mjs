@@ -68,3 +68,23 @@ test('crisis alleen bij lage steun', () => {
   assert.ok(c.ernstig);
   assert.equal(Math.abs(c.eis - akk[c.thema]), 1);
 });
+
+test('formatie toont 75 versus 76: exact één voorbeeldzetel wisselt zonder spelmodel te wijzigen', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {halfrond,stoelStraal,MEERDERHEID,heeftMeerderheid}=await import('../../../site/maatschappijleer/zetels-verdelen/zetels.js');
+  const html=readFileSync(new URL('../../../site/maatschappijleer/verkiezingen/index.html',import.meta.url),'utf8');
+  const bron=html.slice(html.indexOf('function coalitieVoorbeeld()'),html.indexOf('function fFormatie()'));
+  const kaart=new Function('STOEL','STR','MEERDERHEID',bron+'return coalitieVoorbeeld();')(halfrond(150,400),stoelStraal(150,400),MEERDERHEID);
+  const svgs=[...kaart.matchAll(/<svg .*?<\/svg>/gs)].map(m=>m[0]);
+  assert.equal(svgs.length,2);
+  assert.equal(heeftMeerderheid(75),false);
+  assert.equal(heeftMeerderheid(76),true);
+  const kleuren=svgs.map(s=>[...s.matchAll(/<circle cx="[^"]+" cy="[^"]+" r="[^"]+" fill="(#236795|#dce2e9)"/g)].map(m=>m[1]));
+  assert.ok(kleuren.every(c=>c.length===150));
+  assert.deepEqual(kleuren.map(c=>c.filter(k=>k==='#236795').length),[75,76]);
+  assert.equal(kleuren[0].filter((k,i)=>k!==kleuren[1][i]).length,1);
+  assert.match(kaart,/75\/150 · geen meerderheid/);
+  assert.match(kaart,/76\/150 · wel meerderheid/);
+  assert.match(kaart,/afspraken maken over hun beleid/);
+  assert.match(html.slice(html.indexOf('function fFormatie()'),html.indexOf('// onderhandelen')),/\$\{coalitieVoorbeeld\(\)\}/);
+});
