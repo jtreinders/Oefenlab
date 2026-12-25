@@ -285,13 +285,18 @@ lab.klok = (function () {
     doos._klok(sl.value / 100); doos._klok(sl.value / 100);
     tekst();
   }
-  function tekst() {
-    var v = sl.value / 100, w = v < .34 ? 'omhoog' : v > .66 ? 'omlaag' : 'half';
+  var vorig = Number(sl.value);
+  function tekst(bewegen) {
+    var positie = Number(sl.value), v = positie / 100, w = v < .34 ? 'omhoog' : v > .66 ? 'omlaag' : 'half';
     $('#k-vliesw').textContent = w; sl.setAttribute('aria-valuetext', 'vlies ' + w);
-    $('#k-tekst').innerHTML = v > .66 ? fb('info', 'Vlies omlaag.', 'De ruimte in de stolp wordt groter. De ballonnen worden groter: er stroomt lucht in. Zo werkt inademen met je middenrif.') :
-      v < .34 ? fb('info', 'Vlies omhoog.', 'De ruimte in de stolp is klein. De ballonnen zijn klein. Zo werkt uitademen: het middenrif is weer bol.') : '';
+    var richting = bewegen ? Math.sign(positie - vorig) : 0;
+    vorig = positie;
+    var evenwicht = 'Als het vlies stil wordt gehouden en de luchtstroom stopt, is de luchtdruk in de ballonnen weer gelijk aan buiten.';
+    $('#k-tekst').innerHTML = richting > 0 ? fb('info', 'Vlies naar beneden.', 'Tijdens het omlaag bewegen: ruimte groter → ballonnen groter → luchtdruk in de ballonnen even lager dan buiten → lucht stroomt naar binnen. ' + evenwicht) :
+      richting < 0 ? fb('info', 'Vlies naar boven.', 'Tijdens het omhoog bewegen: ruimte kleiner → ballonnen kleiner → luchtdruk in de ballonnen even hoger dan buiten → lucht stroomt naar buiten. ' + evenwicht) :
+      fb('info', 'Vlies op deze stand.', 'Beweeg het vlies omhoog of omlaag. ' + evenwicht);
   }
-  sl.addEventListener('input', function () { doos._klok && doos._klok(sl.value / 100); tekst(); });
+  sl.addEventListener('input', function () { doos._klok && doos._klok(sl.value / 100); tekst(true); });
   $('#k-vergelijk').addEventListener('change', teken);
   return {start: teken, stop: function () {}};
 })();
