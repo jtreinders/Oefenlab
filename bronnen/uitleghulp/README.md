@@ -17,7 +17,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`) |
 | Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
 | Platentektoniek en aardbevingen | `site/aardrijkskunde/platentektonieklab/uitleghulp.js` |
-| Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten, Vertering, opname en lever, Bloedgroepen en transplantatie, Haarvaten, lymfe en stolling, Zenuwstelsel en reflexen, Zintuigen, DNA kopiëren en lezen, Van DNA naar eiwit, Genen aan en uit, DNA veranderen en veredelen, Dissimilatie, Eiwitten in de cel, Spieren | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
+| Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten, Vertering, opname en lever, Bloedgroepen en transplantatie, Haarvaten, lymfe en stolling, Zenuwstelsel en reflexen, Zintuigen, DNA kopiëren en lezen, Van DNA naar eiwit, Genen aan en uit, DNA veranderen en veredelen, Dissimilatie, Eiwitten in de cel, Spieren, Fotosynthese van dichtbij, Transport in planten | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
+| Natuurkunde vwo (uitrol #2275): Energiebanden en halfgeleiders, Kern- en deeltjesprocessen, Natuurwetten en modellen | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html` |
+| Spectrum van waterstof | `site/natuurkunde/spectrumlab/uitleghulp.js`; de stappen staan in `WALK` in `app.js` |
 
 ## Een lab toevoegen
 
@@ -30,6 +32,12 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 Een biologielab op `labschil.js` gaat korter: geef de stappen in `REEKSEN` een `id`, schrijf `uitleghulp.js` in de map van het lab,
 geef `hulp: HULP` mee in `lab.js` en zet in `controle.mjs` één regel `bio('Naam', 'map')`. Zet een tabel in een hulptekst in
 `<div class="tabelvak">`: dan past hij ook op een telefoon (`biologie/labschil.css`).
+
+Een natuurkundelab met de uitleg in `index.html` (zoals Relativiteit) gaat zo: geef de stappen in `REEKSEN` een `id`, schrijf
+`uitleghulp.js` in de map van het lab, importeer `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet `UitlegHulp.html(…)` onder de
+tekst van de stap, roep aan het eind van `renderUitleg` `UitlegHulp.koppel({ gaNaar: gaNaarStap })` aan en laat de start
+`UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`. Deze labs laden `labschil.css` niet: de drie
+regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie de issues).
 
 ## Controleren
 

@@ -28,39 +28,39 @@ export const SITUATIES = [
 const P = (id, x = {}) => ({ type: 'proces', id, ...x }), W = id => ({ type: 'foto', id });
 export const REEKSEN = [
   { n: 'Water opnemen', legUit: ['Blauw is water, oranje zijn zouten.', 'Binas 91B (wortel).'], stappen: [
-    { t: 'Wortelharen', p: 'Een <b>wortelhaar</b> is een uitstulping van een opperhuidcel. Samen geven ze een groot oppervlak.', sc: P('wortelhaar', { stap: 1 }) },
-    { t: 'Zouten actief, water passief', p: 'Zouten gaan er met <b>actief transport</b> in. Water volgt door <b>osmose</b>.', sc: P('wortelhaar', { stap: 3 }) },
-    { t: 'Twee routes', p: 'Water gaat door de celwanden (<b>apoplast</b>) of door het grondplasma van cel naar cel (<b>symplast</b>).', sc: P('routes', { stap: 3 }) },
-    { t: 'De controlepost', p: 'Rond de <b>centrale cilinder</b> ligt de <b>endodermis</b>. De <b>bandjes van Caspari</b> maken de celwanden daar waterdicht.', sc: P('routes', { stap: 5 }) },
-    { t: 'Worteldruk', p: 'De endodermis pompt zouten naar binnen. Water volgt. Zo ontstaat <b>worteldruk</b>.', sc: P('druk') },
-    { t: 'Worteldruk zichtbaar', p: 'In een vochtige nacht verdampt er weinig. Dan perst de worteldruk soms druppels uit het blad.', sc: W('guttatie') }] },
+    { id: 'o-wortelharen', t: 'Wortelharen', p: 'Een <b>wortelhaar</b> is een uitstulping van een opperhuidcel. Samen geven ze een groot oppervlak.', sc: P('wortelhaar', { stap: 1 }) },
+    { id: 'o-actief-passief', t: 'Zouten actief, water passief', p: 'Zouten gaan er met <b>actief transport</b> in. Water volgt door <b>osmose</b>.', sc: P('wortelhaar', { stap: 3 }) },
+    { id: 'o-routes', t: 'Twee routes', p: 'Water gaat door de celwanden (<b>apoplast</b>) of door het grondplasma van cel naar cel (<b>symplast</b>).', sc: P('routes', { stap: 3 }) },
+    { id: 'o-endodermis', t: 'De controlepost', p: 'Rond de <b>centrale cilinder</b> ligt de <b>endodermis</b>. De <b>bandjes van Caspari</b> maken de celwanden daar waterdicht.', sc: P('routes', { stap: 5 }) },
+    { id: 'o-worteldruk', t: 'Worteldruk', p: 'De endodermis pompt zouten naar binnen. Water volgt. Zo ontstaat <b>worteldruk</b>.', sc: P('druk') },
+    { id: 'o-guttatie', t: 'Worteldruk zichtbaar', p: 'In een vochtige nacht verdampt er weinig. Dan perst de worteldruk soms druppels uit het blad.', sc: W('guttatie') }] },
   { n: 'Water omhoog', legUit: ['Binas 81E (vaten) en 91C (stengel).', 'Zuiver water heeft ψ = 0. Elke opgeloste stof maakt ψ lager.'], stappen: [
-    { t: 'Houtvaten', p: '<b>Houtvaten</b> (xyleem) zijn holle buizen van dode cellen. Houtstof houdt de wand stevig.', sc: P('houtvat') },
-    { t: 'In het echt', p: 'In deze doorsnede zie je vaatbundels. De grote ronde openingen zijn houtvaten.', sc: W('bamboe') },
-    { t: 'Water houdt zich vast', p: '<b>Cohesie</b>: watermoleculen trekken elkaar aan. <b>Adhesie</b>: ze trekken ook aan de vaatwand.', sc: P('cohesie') },
-    { t: 'Niet genoeg voor een boom', p: 'Zo stijgt water in een vat met een straal van 25 µm maar ongeveer 0,6 m.', sc: { type: 'capillair', r: 25 } },
-    { t: 'Verdamping trekt', p: 'In de bladeren verdampt water. Dat trekt de waterdraad omhoog: de <b>verdampingsstroom</b>.', sc: P('verdamping') },
-    { t: 'Waterpotentiaal', p: 'De <b>waterpotentiaal</b> (ψ) telt alle invloeden bij elkaar op. Water stroomt naar de laagste ψ.', sc: { type: 'psi', bodem: 'nat', rv: 60 } }] },
+    { id: 'h-houtvaten', t: 'Houtvaten', p: '<b>Houtvaten</b> (xyleem) zijn holle buizen van dode cellen. Houtstof houdt de wand stevig.', sc: P('houtvat') },
+    { id: 'h-echt', t: 'In het echt', p: 'In deze doorsnede zie je vaatbundels. De grote ronde openingen zijn houtvaten.', sc: W('bamboe') },
+    { id: 'h-cohesie', t: 'Water houdt zich vast', p: '<b>Cohesie</b>: watermoleculen trekken elkaar aan. <b>Adhesie</b>: ze trekken ook aan de vaatwand.', sc: P('cohesie') },
+    { id: 'h-capillair', t: 'Niet genoeg voor een boom', p: 'Zo stijgt water in een vat met een straal van 25 µm maar ongeveer 0,6 m.', sc: { type: 'capillair', r: 25 } },
+    { id: 'h-verdamping', t: 'Verdamping trekt', p: 'In de bladeren verdampt water. Dat trekt de waterdraad omhoog: de <b>verdampingsstroom</b>.', sc: P('verdamping') },
+    { id: 'h-waterpotentiaal', t: 'Waterpotentiaal', p: 'De <b>waterpotentiaal</b> (ψ) telt alle invloeden bij elkaar op. Water stroomt naar de laagste ψ.', sc: { type: 'psi', bodem: 'nat', rv: 60 } }] },
   { n: 'Het blad', legUit: ['Een uitgelicht deel heeft een gele rand.', 'Binas 91A (blad).'], stappen: [
-    { t: 'Boven: licht vangen', p: 'In het <b>palissadeparenchym</b> zitten de meeste bladgroenkorrels.', sc: { type: 'blad', deel: 'palissade' } },
-    { t: 'Onder: gassen verspreiden', p: 'In het <b>sponsparenchym</b> liggen luchtholten. Daar diffunderen CO₂, O₂ en waterdamp snel.', sc: { type: 'blad', deel: 'spons' } },
-    { t: 'Beschermen', p: 'De <b>epidermis</b> heeft een waslaagje: de <b>cuticula</b>. Daar gaat bijna geen water doorheen.', sc: { type: 'blad', deel: 'cuticula' } },
-    { t: 'Aanvoer en afvoer', p: 'Een nerf is een vaatbundel. Houtvaten voeren water aan, bastvaten voeren suiker af.', sc: { type: 'blad', deel: 'hout' } }] },
+    { id: 'bl-palissade', t: 'Boven: licht vangen', p: 'In het <b>palissadeparenchym</b> zitten de meeste bladgroenkorrels.', sc: { type: 'blad', deel: 'palissade' } },
+    { id: 'bl-spons', t: 'Onder: gassen verspreiden', p: 'In het <b>sponsparenchym</b> liggen luchtholten. Daar diffunderen CO₂, O₂ en waterdamp snel.', sc: { type: 'blad', deel: 'spons' } },
+    { id: 'bl-cuticula', t: 'Beschermen', p: 'De <b>epidermis</b> heeft een waslaagje: de <b>cuticula</b>. Daar gaat bijna geen water doorheen.', sc: { type: 'blad', deel: 'cuticula' } },
+    { id: 'bl-nerf', t: 'Aanvoer en afvoer', p: 'Een nerf is een vaatbundel. Houtvaten voeren water aan, bastvaten voeren suiker af.', sc: { type: 'blad', deel: 'hout' } }] },
   { n: 'Huidmondjes', legUit: ['Groene ovalen zijn bladgroenkorrels.', 'K⁺ = kaliumion.'], stappen: [
-    { t: 'De opening', p: 'Een <b>huidmondje</b> ligt tussen twee <b>sluitcellen</b>.', sc: W('mondje') },
-    { t: 'Openen', p: 'Sluitcellen nemen actief K⁺ op. Water volgt door osmose. De <b>turgor</b> stijgt en de cellen buigen.', sc: P('huidmondje', { stap: 4 }) },
-    { t: 'Sluiten', p: 'Bij watertekort verliezen de sluitcellen K⁺ en water. Dan sluit het huidmondje.', sc: P('huidmondje', { stap: 5 }) },
-    { t: 'Een andere vorm', p: 'Bij gras en mais lijken de sluitcellen op halters. Ze werken op dezelfde manier.', sc: W('mais') },
-    { t: 'Wat beïnvloedt de verdamping?', p: 'De verdamping stijgt door licht, warmte, wind en droge lucht.', sc: { type: 'meter', wind: 1, T: 28, rv: 35 } },
-    { t: 'Alleen ’s nachts open', p: 'Veel vetplanten openen hun huidmondjes ’s nachts. Ze bewaren CO₂ in appelzuur. Dat zijn <b>CAM-planten</b>.', sc: P('cam') }] },
+    { id: 'm-opening', t: 'De opening', p: 'Een <b>huidmondje</b> ligt tussen twee <b>sluitcellen</b>.', sc: W('mondje') },
+    { id: 'm-openen', t: 'Openen', p: 'Sluitcellen nemen actief K⁺ op. Water volgt door osmose. De <b>turgor</b> stijgt en de cellen buigen.', sc: P('huidmondje', { stap: 4 }) },
+    { id: 'm-sluiten', t: 'Sluiten', p: 'Bij watertekort verliezen de sluitcellen K⁺ en water. Dan sluit het huidmondje.', sc: P('huidmondje', { stap: 5 }) },
+    { id: 'm-halters', t: 'Een andere vorm', p: 'Bij gras en mais lijken de sluitcellen op halters. Ze werken op dezelfde manier.', sc: W('mais') },
+    { id: 'm-factoren', t: 'Wat beïnvloedt de verdamping?', p: 'De verdamping stijgt door licht, warmte, wind en droge lucht.', sc: { type: 'meter', wind: 1, T: 28, rv: 35 } },
+    { id: 'm-cam', t: 'Alleen ’s nachts open', p: 'Veel vetplanten openen hun huidmondjes ’s nachts. Ze bewaren CO₂ in appelzuur. Dat zijn <b>CAM-planten</b>.', sc: P('cam') }] },
   { n: 'Suiker vervoeren', legUit: ['Twee gele zeshoeken samen zijn sacharose.', 'Binas 81E (bastvaten).'], stappen: [
-    { t: 'Bastvaten', p: '<b>Bastvaten</b> (floëem) bestaan uit levende cellen zonder kern. Een <b>begeleidende cel</b> helpt ze.', sc: P('laden', { stap: 1 }) },
-    { t: 'Laden', p: 'Suiker reist als <b>sacharose</b>. De plant laadt die actief in het bastvat.', sc: P('laden') },
-    { t: 'Van source naar sink', p: 'Bij de <b>source</b> wordt de druk hoog, bij de <b>sink</b> laag. Dat verschil laat het sap stromen.', sc: P('drukstroom') },
-    { t: 'Zonder bast', p: 'Haal je een ring bast weg, dan hoopt suiker zich boven de ring op. De wortels krijgen niets meer.', sc: { type: 'snijden', wat: 'bast' } },
-    { t: 'In het bos', p: 'Bij deze boom is een ring bast weggehaald. Zie je de verdikking erboven?', sc: W('ring') },
-    { t: 'Omhoog in de lente', p: 'In het vroege voorjaar zijn de wortels de source. De suiker gaat dan naar de knoppen.', sc: { type: 'seizoen', s: 'lente' } },
-    { t: 'Suiker in het hout', p: 'Bij sommige bomen gaat in het voorjaar ook suiker door de houtvaten. Van dat sap maakt men ahornsiroop.', sc: W('esdoorn') }] }
+    { id: 's-bastvaten', t: 'Bastvaten', p: '<b>Bastvaten</b> (floëem) bestaan uit levende cellen zonder kern. Een <b>begeleidende cel</b> helpt ze.', sc: P('laden', { stap: 1 }) },
+    { id: 's-laden', t: 'Laden', p: 'Suiker reist als <b>sacharose</b>. De plant laadt die actief in het bastvat.', sc: P('laden') },
+    { id: 's-drukstroom', t: 'Van source naar sink', p: 'Bij de <b>source</b> wordt de druk hoog, bij de <b>sink</b> laag. Dat verschil laat het sap stromen.', sc: P('drukstroom') },
+    { id: 's-ringen', t: 'Zonder bast', p: 'Haal je een ring bast weg, dan hoopt suiker zich boven de ring op. De wortels krijgen niets meer.', sc: { type: 'snijden', wat: 'bast' } },
+    { id: 's-bos', t: 'In het bos', p: 'Bij deze boom is een ring bast weggehaald. Zie je de verdikking erboven?', sc: W('ring') },
+    { id: 's-lente', t: 'Omhoog in de lente', p: 'In het vroege voorjaar zijn de wortels de source. De suiker gaat dan naar de knoppen.', sc: { type: 'seizoen', s: 'lente' } },
+    { id: 's-esdoorn', t: 'Suiker in het hout', p: 'Bij sommige bomen gaat in het voorjaar ook suiker door de houtvaten. Van dat sap maakt men ahornsiroop.', sc: W('esdoorn') }] }
 ];
 const tab = (kop, rij) => `<div class="tabelvak"><table class="telling"><thead><tr>${kop.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rij.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 export const NASLAG = `<section class="card uitleg"><h2>Houtvat en bastvat</h2>${tab(['', 'Houtvat (xyleem)', 'Bastvat (floëem)'], [['cellen', 'dood en hol', 'levend, zonder kern'], ['tussenwand', 'verdwenen', 'zeefplaat met gaatjes'], ['vervoert', 'water en zouten', 'sacharose en andere organische stoffen'], ['richting', 'van wortel naar blad', 'van source naar sink'], ['motor', 'verdamping, worteldruk', 'drukverschil door osmose']])}</section>

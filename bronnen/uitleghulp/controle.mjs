@@ -19,6 +19,11 @@ const bio = (naam, map, pagina = `biologie/${map}/index.html`) => ({ naam, vak: 
   stappen: () => alle(stuk(lees(`site/biologie/${map}/inhoud.js`), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/biologie/${map}/uitleghulp.js`)).HULP });
 
+/* Natuurkundelabs met de uitleg in index.html: stappen uit REEKSEN, hulp uit uitleghulp.js in dezelfde map. */
+const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/index.html`), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
+  hulp: async () => (await laad(`site/natuurkunde/${map}/uitleghulp.js`)).HULP });
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -59,7 +64,15 @@ const LABS = [
   bio('DNA veranderen en veredelen', 'dna-veranderen'),
   bio('Dissimilatie', 'dissimilatie'),
   bio('Eiwitten in de cel', 'eiwitten-in-de-cel'),
-  bio('Spieren', 'spieren')
+  bio('Spieren', 'spieren'),
+  bio('Fotosynthese van dichtbij', 'fotosynthese-vwo'),
+  bio('Transport in planten', 'transport-in-planten'),
+  nat('Energiebanden en halfgeleiders', 'energiebanden'),
+  { naam: 'Spectrum van waterstof', vak: 'natuurkunde', pagina: 'natuurkunde/spectrumlab/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/spectrumlab/app.js'), 'const WALK = [', 'let W = 0'), /\{id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/natuurkunde/spectrumlab/uitleghulp.js')).HULP },
+  nat('Kern- en deeltjesprocessen', 'kern-deeltjesprocessen'),
+  nat('Natuurwetten en modellen', 'natuurwetten-modellen')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
