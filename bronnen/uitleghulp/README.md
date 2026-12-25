@@ -169,6 +169,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
   nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
   De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
+- *Scherpstellen* (Zintuigen, stap Scherpstellen): straalspier, lensbandjes en lens samen in beeld, links van voren en rechts van
+  opzij, van ver naar dichtbij. De spier is een ring: trekt hij samen, dan wordt de opening nauwer, hebben de bandjes lengte over
+  en veert de lens terug naar zijn eigen bolle vorm. Het beeld valt eerst achter het netvlies en schuift ernaartoe. De code en het
+  rekenmodel staan in `site/biologie/zintuigen/scherpstellen.js`; het lab registreert de animatie met
+  `scherpstelAnimatie(naam, instelling)`. De instelling bevat de naam van de spier en eventueel andere getallen (`model`: de opening,
+  de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
+  *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
+  zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
 - *Hoeveel stukken?* (DNA veranderen en veredelen, stap Hoeveel stukken?): een ring en een rechte streng DNA naast elkaar. Ze krijgen
   dezelfde zes knippen, één voor één, op dezelfde plekken; een schaar wijst de plek aan. Onder elk staat een teller. De eerste knip
   maakt de ring alleen open, daarna loopt de ring één stuk achter. De code en de rekenregel staan in het lab zelf,
@@ -177,5 +185,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   aantal knippen. De tellers zijn het aantal getekende stukken; de rekenregel (`aantal`) is vastgelegd in
   `bronnen/tests/stukken-tellen.test.mjs`, ook tegen `stukkenRond` en `stukkenRecht` van het lab.
 
-Alle zeventien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle achttien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
