@@ -14518,6 +14518,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2376
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-stijghoogte",
     "publicatiedatum": null,
     "titel": "Transport in planten: stijghoogte in beeld",
