@@ -14356,5 +14356,25 @@
       "aardrijkskunde/platentektonieklab/driecirkels.js",
       "aardrijkskunde/platentektonieklab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-meer-oppervlak",
+    "publicatiedatum": null,
+    "titel": "Vertering: waarom kleine stukjes meer oppervlak hebben",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Meer oppervlak een korte animatie. Een blokje kaas wordt in 8 en daarna in 64 blokjes gesneden. Een teller laat zien hoe het oppervlak groeit, en de nieuwe snijvlakken hebben een eigen kleur.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2362
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/meer-oppervlak.js",
+      "biologie/vertering/uitleghulp.js"
+    ]
   }
 ]
