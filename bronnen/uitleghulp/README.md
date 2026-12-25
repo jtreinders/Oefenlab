@@ -142,5 +142,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
 
-Alle twaalf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+- *Het methylpatroon doorgeven* (Genen aan en uit, stap Doorgeven): twee strengen DNA vlak na het kopiëren. De oude streng heeft
+  methylgroepen, de nieuwe niet. Een enzym loopt langs en stopt bij elke C van de oude streng. Staat die C vóór een G en heeft ze
+  een methylgroep, dan komt er een groep bij op de nieuwe streng, op de C tegenover die G. Bij een C zonder G erna en bij een CG
+  zonder groep gebeurt er niets. Onder de strengen staat per CG een vakje voor de oude en een voor de nieuwe streng; aan het eind
+  zijn de rijen gelijk. De code en de regel staan in `site/biologie/genen-aan-uit/methylpatroon.js`; het lab registreert de
+  animatie met `methylAnimatie(naam, instelling)`. De instelling `model` bevat de oude streng en de plekken met een methylgroep.
+  Waar de nieuwe streng een groep krijgt, wordt nergens ingevuld: dat volgt uit `krijgtGroep`. De regel is vastgelegd in
+  `bronnen/tests/methylpatroon.test.mjs`, voor alle strengen van zes basen en op twee manieren geteld.
+
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
