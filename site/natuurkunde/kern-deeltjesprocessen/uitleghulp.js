@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { annihilatieAnimatie } from './annihilatie.js';
 
 export const HULP = {
   /* ---------- Deeltjes zien ---------- */
@@ -280,7 +281,10 @@ export const HULP = {
 <ul><li>Voor: de totale impuls is nul.</li>
 <li>Na: één foton heeft altijd impuls.</li></ul>
 <p>Dat kan dus niet. Er ontstaan minstens <b>twee</b> fotonen. Ze vliegen precies tegen elkaar in weg, zodat hun impulsen elkaar opheffen. Elk krijgt de helft van de energie: 0,511 MeV.</p>
-<p>Een PET-scanner maakt daar gebruik van. De twee fotonen komen tegelijk aan bij twee detectoren die tegenover elkaar staan. De plek waar ze ontstonden, ligt op de lijn daartussen.</p>`
+<p>Bekijk het in beeld. Je beweegt weer mee met het midden tussen de twee deeltjes.</p>
+<div data-uh-anim="annihilatie-impuls"></div>
+<p>De getallen zijn een voorbeeld. Hier bewegen de deeltjes wél, elk met 0,6·c. Daardoor hebben zij en de fotonen meer energie dan 0,511 MeV. De impuls staat in MeV/c: bij een foton is dat zijn energie gedeeld door c.</p>
+<p>Een PET-scanner gebruikt die twee fotonen. Ze komen tegelijk aan bij twee detectoren die tegenover elkaar staan. De plek waar ze ontstonden, ligt op de lijn daartussen.</p>`
   },
   'bw-omkeren': { geen: 'Wacht op een antwoord van JT over de vakinhoud (issue #2344: het omgekeerde van bètamin-verval en K-vangst). Daarna volgt de hulptekst.' },
   'bw-kruising': {
@@ -377,3 +381,7 @@ export const HULP = {
     { naar: '../quantummechanicalab.html', tekst: 'Quantummechanica', waarom: 'Daar ga je verder met deeltjes die zich als golven gedragen.' }
   ]
 };
+
+/* ---------- animatie: een elektron en een positron vernietigen elkaar (bij Impuls) ----------
+   Het rekenmodel en de tekening staan in annihilatie.js; de impulsen zijn vastgelegd in bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs. */
+annihilatieAnimatie('annihilatie-impuls');
