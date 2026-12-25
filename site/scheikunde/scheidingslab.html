@@ -5174,10 +5174,11 @@ const SCHEIDING_MACRO={};
 
   function proef(m,k,captekst,o={},naAfloop=()=>{}){
     const duur=m==='destilleren'?5600:4400;
-    const omschrijving=opties(m,k,o);
-    const fase=status[m];
+    const {lesFasen,...beeldOpties}=o;
+    const omschrijving=opties(m,k,beeldOpties);
+    const fase=lesFasen||status[m];
     return {html:`<div class="duo2 scheidings-duo"><div class="svgwrap wa"></div><div class="svgwrap wb"></div></div>`,
-      cap:captekst+(`<div class="scheidings-stap" data-scheidings-stap>${fase[0]}</div>`),
+      cap:captekst+(`<div class="scheidings-stap" data-scheidings-stap role="status" aria-atomic="true">${fase[0]}</div>`),
       after:el=>{
         const a=el.querySelector('.wa'), b=el.querySelector('.wb'), tekst=document.querySelector('[data-scheidings-stap]');
         const klok=window.OefenlabAnimatie;
@@ -5314,13 +5315,36 @@ const SCHEIDING_MACRO={};
       if(stap)stap.v=()=>proef(m,k,cap(kop,'In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.'),o);
     }
     stel('sf','Filtreren','filtreren','krijt');
-    stel('sf','Filtreren werkt niet bij een oplossing','filtreren','zout');
+    stel('sf','Filtreren werkt niet bij een oplossing','filtreren','zout',{
+      lesFasen:['Voorspel: blijft het opgeloste zout achter?','Water en opgeloste zoutdeeltjes gaan door het filter.','Het filtraat is helder, maar bevat nog opgelost zout.']
+    });
+    const oplossing=w.sf.find(x=>x.h==='Filtreren werkt niet bij een oplossing');
+    if(oplossing)oplossing.p='Filter je zout water, dan gaan de opgeloste zoutdeeltjes met het water door het filter. De opgeloste deeltjes zijn veel kleiner dan de openingen in het papier. <b>Helder is niet hetzelfde als zuiver:</b> het heldere filtraat bevat nog steeds opgelost zout.';
     stel('sf','Bezinken en afschenken','bezinken','zand');
     stel('sf','Centrifugeren','centrifugeren','krijt');
     stel('se','Extraheren','extraheren','thee');
     stel('se','Adsorberen','adsorberen','kleur');
     stel('sk','Indampen','indampen','zout');
     stel('sk','Destilleren','destilleren','alcohol');
+    // De keten hoort alleen bij Scheidingsmethoden; de gedeelde Stoffenlab-uitleg blijft intact.
+    // Eerst de filteropstelling met de deeltjes, daarna het filtraat in de indampschaal.
+    const twee=w.sch.find(x=>x.h==='Twee stappen');
+    if(twee){
+      twee.h='Twee stappen: eerst filtreren';
+      twee.p='Je hebt zand, zout en water gemengd en geroerd. Het zout is opgelost, het zand niet. <b>Voorspel:</b> wat blijft in het filter achter en wat komt in de opvangkolf? Kijk naar de tekening en de deeltjes.';
+      twee.c='Stap 1: filtreren';
+      twee.v=()=>proef('filtreren','zandzout',cap('Eerst filtreren','Links de opstelling. Rechts: klontjes zijn zand, + en − zijn zoutionen, deeltjes met drie bolletjes zijn water.'),{
+        lesFasen:['Mengsel: zand, opgelost zout en water','Water en opgelost zout gaan door het filter.','Filter (residu): zand. Opvangkolf (filtraat): helder zout water.']
+      });
+      w.sch.splice(w.sch.indexOf(twee)+1,0,{
+        h:'Twee stappen: dan indampen',
+        p:'In de opvangkolf zit helder filtraat. Het zout zit daar nog in, opgelost in het water. Giet dit filtraat in de indampschaal. <b>Voorspel:</b> welke stof verdwijnt en welke stof blijft achter?',
+        c:'Stap 2: indampen',
+        v:()=>proef('indampen','zout',cap('Dan indampen','In de indampschaal zit het filtraat uit stap 1. Rechts: + en − zijn zoutionen, deeltjes met drie bolletjes zijn water.'),{
+          lesFasen:['Indampschaal: helder zout water','Water verdampt; de zoutdeeltjes blijven achter.','Indampschaal: zoutkristallen. Water is als damp verdwenen.']
+        })
+      });
+    }
     return w;
   };
 }

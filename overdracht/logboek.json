@@ -13617,6 +13617,45 @@
     ]
   },
   {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": null,
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-uitleg.js"
+    ]
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2298
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
     "id": "audit-vakinhoud-kleine-punten",
     "publicatiedatum": null,
     "titel": "Uitleg en vragen nagekeken en verbeterd",
