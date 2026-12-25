@@ -3,11 +3,12 @@ import { laadOrganen } from '../processen.js';
 import { LEVELS } from './vragen.js';
 import { SCENES, raakCodon, raakBase, raakExon } from './beeld.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await laadOrganen();
 startLab({
-  app: 'dna-naar-eiwit', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'codetabel', 'mutatie', 'exons', 'chrom', 'ploid', 'exonen', 'gasrem'], beschrijf,
+  app: 'dna-naar-eiwit', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'codetabel', 'mutatie', 'exons', 'chrom', 'ploid', 'exonen', 'gasrem'], beschrijf,
   vrijIntro: 'Schrijf een gen over, vertaal het en verander daarna één base. Voorspel eerst wat er met het eiwit gebeurt.',
   start: { scene: { type: 'proces', id: 'overzicht' }, titel: 'Van DNA naar eiwit', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });

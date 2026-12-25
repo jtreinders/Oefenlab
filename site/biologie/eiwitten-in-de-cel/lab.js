@@ -3,11 +3,12 @@ import { laadOrganen } from '../processen.js';
 import { LEVELS } from './vragen.js';
 import { SCENES, raakAmino, raakOrgaan, raakVlek } from './beeld.js';
 import { FOTOS } from './foto.js';
+import { HULP } from './uitleghulp.js';
 import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.js';
 
 await laadOrganen();
 startLab({
-  app: 'eiwitten-in-de-cel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hoog: ['proces', 'vouwproef', 'warmte', 'cel', 'volg', 'hoeveel', 'lading', 'gelvlek'], beschrijf,
+  app: 'eiwitten-in-de-cel', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, hoog: ['proces', 'vouwproef', 'warmte', 'cel', 'volg', 'hoeveel', 'lading', 'gelvlek'], beschrijf,
   vrijIntro: 'Vouw een keten, volg een eiwit door de cel en ruim het weer op. Voorspel steeds eerst wat er gebeurt.',
   start: { scene: { type: 'proces', id: 'structuren' }, titel: 'Eiwitten in de cel', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
