@@ -124,5 +124,5 @@ Waarom kan de turbine-uitlaat druppels bevatten?|De expansie kan in het tweefase
 Wat sluit de netto-energiebalans?|Ketelwarmte minus condensorwarmte geeft netto arbeid|Ketelwarmte is gelijk aan pomparbeid|Condensorwarmte wordt geheel nuttige arbeid|Trek de afgevoerde warmte af van de toegevoerde warmte.
 Wat is het effect van een lagere condensordruk bij dezelfde keteltoestand?|Er is doorgaans een grotere haalbare enthalpiedaling in de turbine|De keteldruk wordt automatisch lager|De condenswarmte is nul|Bij grotere drukverhouding kan er meer arbeid uit de expansie komen.`)[0],
   draw:(p,r,t,view)=>view.overlay.endsWith('diagram')?diagram(r,view.overlay):
-    view.overlay==='Installatie'?centraleBeeld('Stoomcentrale',t,view.flow,true):detail(p,r,t,view)
+    view.overlay==='Installatie'?centraleBeeld('Stoomcentrale',t,view.flow,true,r):detail(p,r,t,view)
 };

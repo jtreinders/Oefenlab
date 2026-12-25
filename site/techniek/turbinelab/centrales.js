@@ -10,7 +10,7 @@ export function opLijn(p,f){
 }
 const pad=p=>'M'+p.map(q=>q.join(' ')).join('L');
 const stip=(x,y,r,k,rand='none')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${k}" stroke="${rand}"/>`;
-const stoet=(p,t,k,kleur,r=3,tempo=.5)=>reeks(k,i=>{const f=fr(t*tempo+i/k),[x,y]=opLijn(p,f);return stip(x,y,r,typeof kleur==='function'?kleur(f):kleur);});
+const stoet=(p,t,k,kleur,r=3,tempo=.5)=>reeks(k,i=>{const f=fr(t*tempo+i/k),[x,y]=opLijn(p,f);return stip(x,y,r,typeof kleur==='function'?kleur(f,i):kleur);});
 const leiding=(p,w,vul,t,aan,kleur)=>pipe(pad(p),w,vul)+(aan?flow(pad(p),t,kleur,2.4):'');
 
 /** Turbine of compressor in doorsnede op een as (y). h0 en h1: halve hoogte links en rechts. Schoepenrijen schuiven langs: het rotorwiel draait. */
@@ -30,26 +30,40 @@ function generator(x,y,b,h,t){
 }
 const vlam=(x,y,s,t,i)=>{const q=1+.18*Math.sin(t*23+i*2.1);return `<path d="M${x-7*s} ${y}Q${x-8*s} ${n(y-11*s*q)} ${n(x+2*Math.sin(t*17+i))} ${n(y-24*s*q)}Q${x+8*s} ${n(y-11*s)} ${x+7*s} ${y}Z" fill="#f08a2c"/><path d="M${x-3.5*s} ${y}Q${x-4*s} ${n(y-6*s)} ${x} ${n(y-13*s*q)}Q${x+4*s} ${n(y-6*s)} ${x+3.5*s} ${y}Z" fill="#ffd34d"/>`;};
 /** Condensor: stoom komt boven binnen, wordt druppels op de koude buizen en valt als water omlaag. Koelwater stroomt door de buizen en blijft apart. */
-function condensor(x,y,b,h,t,aan,inX){
-  const buizen=[.3,.46,.62].map(f=>y+h*f),pool=y+h*.86;
+function condensor(x,y,b,h,t,aan,inX,phase){
+  const [upper,middle,lower]=[.3,.46,.62].map(f=>y+h*f),pool=y+h*.86;
+  const coolant=[[640,lower],[x+14,lower],[x+14,middle],[x+b-14,middle],[x+b-14,upper],[640,upper]];
+  const coolantPath=pad(coolant);
   return `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="6" fill="#f4f9fc" stroke="${INK}" stroke-width="3"/><rect x="${x+2}" y="${n(pool)}" width="${b-4}" height="${n(h*.14-2)}" fill="#7dbfda"/>`
-    +buizen.map((q,i)=>`<path d="M${x+8} ${n(q)}H${x+b-8}" stroke="${INK}" stroke-width="10"/><path d="M${x+8} ${n(q)}H${x+b-8}" stroke="${['#e9b48f','#c4d3d6','#a9d8ea'][i]}" stroke-width="7"/>`).join('')
-    +[[2,'#a9d8ea'],[0,'#e9b48f']].map(([i,k])=>`<path d="M${x+b-8} ${n(buizen[i])}H640" stroke="${INK}" stroke-width="10"/><path d="M${x+b-8} ${n(buizen[i])}H640" stroke="${k}" stroke-width="7"/>`).join('')
-    +(aan?stoet([[640,buizen[2]],[x+10,buizen[2]],[x+10,buizen[1]],[x+b-10,buizen[1]],[x+b-10,buizen[0]],[640,buizen[0]]],t,16,f=>f<.5?KOUD:'#b5562a',2.4,.16)
-      +reeks(18,i=>{const f=fr(t*.42+i*.382),plek=x+14+fr(i*.618)*(b-28),q=buizen[i%3];return f<.42?stip(meng(inX,plek,Math.min(1,f*2.6)),meng(y+2,q-6,f/.42),3,STOOM):`<path d="M${n(plek)} ${n(meng(q+3,pool-2,(f-.42)/.58))}q-3.4 5 0 7q3.4 -2 0 -7Z" fill="${KOUD}"/>`;}):'');
+    +`<defs><linearGradient id="centrale-koelmedium" x2="0%" y2="100%"><stop stop-color="#e9b48f"/><stop offset="1" stop-color="#a9d8ea"/></linearGradient></defs>
+    <g data-koelwater>${pipe(coolantPath,7,'url(#centrale-koelmedium)')}</g>`
+    +(aan?stoet(coolant,t,16,f=>f<.5?KOUD:'#b5562a',2.4,.16)
+      +reeks(18,i=>{
+        const f=fr(t*.42+i*.382),plek=x+23+fr(i*.618)*(b-46);
+        const zy=y+2+f*(pool-y-3);
+        const xx=meng(inX,plek,Math.min(1,f*3));
+        if ([upper,middle,lower].some(q=>Math.abs(zy-q)<6 && xx>x+14 && xx<x+b-14)) return '';
+        const gas = phase ? phase(f).x > fr(i*.519) : f<.42;
+        return gas?stip(xx,zy,2.7,'#f8fdff',STOOM):
+          `<path d="M${n(xx)} ${n(zy)}q-3.4 5 0 7q3.4 -2 0 -7Z" fill="${KOUD}"/>`;
+      }):'');
 }
 /** Centrifugaalpomp: het schoepenwiel slingert het water naar buiten. */
 const pomp=(x,y,r,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#a5d6e8" stroke="${INK}" stroke-width="3"/><g transform="rotate(${n(fr(t*.6)*360)} ${x} ${y})">${reeks(6,i=>`<path transform="rotate(${i*60} ${x} ${y})" d="M${x} ${y-4}Q${n(x+r*.5)} ${n(y-r*.35)} ${n(x+r*.35)} ${n(y-r*.8)}" fill="none" stroke="#40586c" stroke-width="3.4"/>`)}<circle cx="${x}" cy="${y}" r="4.5" fill="#40586c"/></g>`;
 
-function stoomcentrale(t,aan,d){
+function stoomcentrale(t,aan,d,states){
   const stoom=[[96,74],[96,50],[250,50],[250,96]],water=[[330,312],[330,338],[232,338]],terug=[[208,320],[176,320],[176,206],[150,206]];
+  const exhaust = [[404,170],[404,230]];
   return leiding(stoom,14,'#e3edf2',t,aan,'#607a8d')+leiding(water,12,'#a5d6e8',t,aan,blue)+leiding(terug,12,'#a5d6e8',t,aan,blue)
-    +pipe('M404 176V228',26,'#e3edf2')+(aan?stoet([[404,170],[404,230]],t,4,STOOM,3,.8):'')
+    +pipe(pad(exhaust),26,'#e3edf2')
     // ketel: vuur, kokend water, stoom
     +`<rect x="30" y="72" width="122" height="214" rx="14" fill="#f4f9fc" stroke="${INK}" stroke-width="3"/><path d="M32 152H150V238H32Z" fill="#7dbfda"/><rect x="32" y="238" width="118" height="46" fill="#4a2a1c"/><path d="M32 238H150" stroke="${INK}" stroke-width="4"/>`
     +(aan?reeks(6,i=>vlam(46+i*18,282,1.35,t,i))+reeks(16,i=>{const f=fr(t*.55+i*.618),x=42+fr(i*.754)*98;return stip(x+2*Math.sin(t*9+i),meng(234,152,f),n(1.6+2.6*f),'#eefaff','#4f9dbe');})+reeks(14,i=>{const f=fr(t*.35+i*.618);return stip(meng(42+fr(i*.754)*98,96,f*f),meng(150,78,f),3,STOOM);}):'')
     +schoepenhuis(236,424,138,30,58,d,4)+(aan?[-1,1].map(s=>stoet([[246,138+s*20],[420,138+s*40]],t,7,STOOM,2.8,.7)).join(''):'')
-    +shaft(222,138,240,9)+generator(462,138,120,96,d)+condensor(306,226,176,90,t,aan,404)+pomp(224,328,21,d)
+    +shaft(222,138,240,9)+generator(462,138,120,96,d)
+    +condensor(306,226,176,90,t,aan,404,states ? f=>states.at('Condensor',f) : null)
+    +(aan?stoet([[404,187],exhaust[1]],t,7,(_f,i)=>states && states.states[3].x<fr(i*.618)?KOUD:STOOM,2.7,.8):'')
+    +leiding([[152,206],[137,206]],12,'#a5d6e8',t,aan,blue)+pomp(224,328,21,d)
     +text('Ketel',91,308)+text('Stoomturbine',330,72)+text('Generator',522,80)+text('Condensor',394,336)+text('Pomp',224,298)+text('Koelwater uit',638,246,'end')+text('Koelwater in',638,304,'end');
 }
 function gascentrale(t,aan,d){
@@ -86,6 +100,6 @@ function waterkracht(t,aan,d){
     +text('Stuwmeer',90,84)+text('Stuwdam',210,64)+text('Generator',404,62)+text('Waterturbine',470,292,'start')+text('Hoogteverschil',598,206,'end')+text('Benedenstrooms',560,354);
 }
 /** aan: laat de stromen zien. draait: de machines werken (ingangsvermogen groter dan nul). */
-export function centraleBeeld(type,t,aan,draait=aan){
-  return ({Stoomcentrale:stoomcentrale,Gasturbinecentrale:gascentrale,Combinatiecentrale:combi,Waterkrachtcentrale:waterkracht})[type](t,aan&&draait,draait?t:0);
+export function centraleBeeld(type,t,aan,draait=aan,states){
+  return ({Stoomcentrale:stoomcentrale,Gasturbinecentrale:gascentrale,Combinatiecentrale:combi,Waterkrachtcentrale:waterkracht})[type](t,aan&&draait,draait?t:0,states);
 }

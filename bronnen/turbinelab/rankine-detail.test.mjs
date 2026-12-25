@@ -40,3 +40,12 @@ test('Isentropisch ideaal: s blijft gelijk door de turbine en uitlaat is natter'
   near(ideal.states[2].s,ideal.states[3].s);
   assert.ok(ideal.states[3].x<rankineDetail(base).states[3].x);
 });
+
+test('De koelwaterbaan van de centrale loopt aaneengesloten tussen beide wandpoorten', async ()=>{
+  const {centraleBeeld}=await import('../../site/techniek/turbinelab/centrales.js');
+  const svg=centraleBeeld('Stoomcentrale',.5,true,true,rankineDetail(base));
+  const coolant=svg.match(/<g data-koelwater>(.*?)<\/g>/s)[1];
+  const paths=[...coolant.matchAll(/d="([^"]+)"/g)].map(([,d])=>d);
+  assert.equal(new Set(paths).size,1);
+  assert.match(paths[0],/^M640 [\d.]+L.+L640 [\d.]+$/);
+});
