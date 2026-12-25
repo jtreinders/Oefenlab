@@ -14003,5 +14003,25 @@
       "nederlands/lezen/lezen.css",
       "nederlands/lezen/lezen.js"
     ]
+  },
+  {
+    "id": "audit-2512-nt2-uitleg-start",
+    "publicatiedatum": null,
+    "titel": "Nederlands leren: eerst luisteren, dan kijken en zelf doen",
+    "omschrijving": "Elke route begint met een bestaande opname en maximaal drie herkenbare steunwoorden.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2328
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/app.js",
+      "nederlands/taallabs/nt2/uitleg-start.js"
+    ]
   }
 ]
