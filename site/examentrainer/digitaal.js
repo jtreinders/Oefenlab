@@ -192,7 +192,7 @@
               idx.vakken.filter(function (x) { return x.niveau === "KB"; })[0] || idx.vakken[0];
       return kiesVak(v.id).then(function () {
         var ex = params.get("ex");
-        if (ex && S.bank.examens[ex]) openExamen(ex);
+        if (K.heleExamens(S.bank, v.id).indexOf(ex) >= 0) openExamen(ex);
       });
     }).catch(function () { $("laden").textContent = "De examens konden niet worden geladen. Probeer het later opnieuw."; });
   }

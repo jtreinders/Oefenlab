@@ -39,12 +39,24 @@ async def controle(browser, basis, breedte):
     print(f'{breedte}px: rooster, eigen grafiek, invulveld en correctievoorschrift gecontroleerd')
 
 
+async def controle_afgeschermd(browser, basis):
+    pg = await pagina(browser, basis, 1280)
+    await pg.goto(basis + '/examentrainer/digitaal.html?vak=nask2-gt&ex=NA2-GT-1999-2')
+    await expect(pg.locator('[data-ex="NA2-GT-1999-1"]')).to_be_visible()
+    await expect(pg.locator('[data-ex="NA2-GT-1999-2"]')).to_have_count(0)
+    await expect(pg.locator('#examen')).to_be_hidden()
+    assert not pg._fouten and not pg._extern, (pg._fouten, pg._extern)
+    await pg.context.close()
+    print('NaSk2 GL/TL 1999-II is ook via een directe URL verborgen.')
+
+
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'))
         basis = server()
         for breedte in (1280, 390):
             await controle(browser, basis, breedte)
+        await controle_afgeschermd(browser, basis)
         await browser.close()
 
 
