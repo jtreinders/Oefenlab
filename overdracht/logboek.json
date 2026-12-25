@@ -14127,5 +14127,25 @@
     "bewijsbestanden": [
       "nederlands/taallabs/uitspraak/app.js"
     ]
+  },
+  {
+    "id": "audit-2512-voetbal-lijn",
+    "publicatiedatum": null,
+    "titel": "Voetbal: wanneer is de bal helemaal uit?",
+    "omschrijving": "Bekijk de drie balposities en het grensgeval op de buitenrand van de lijn.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2339
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/lijn-voorbeeld.js"
+    ]
   }
 ]
