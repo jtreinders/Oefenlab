@@ -239,6 +239,8 @@ footer p + p { margin-top: 8px; }
 
 /* Startweergave: Uitgelicht en Nieuw op Oefenlab. */
 .kaart-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.vak-uitgelicht { gap: 12px; }
+@media (min-width: 941px) { .vak-uitgelicht .kaart-rij { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .nieuw-blok { margin-top: 10px; }
 .vak-label { font-weight: 700; }
 .nieuw-datum { font-weight: 700; background: var(--tool-card); }
