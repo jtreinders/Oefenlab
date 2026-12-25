@@ -13735,5 +13735,26 @@
       "aardrijkskunde/weerlab/index.html",
       "aardrijkskunde/weerlab/style.css"
     ]
+  },
+  {
+    "id": "audit-2512-platentektoniek",
+    "publicatiedatum": null,
+    "titel": "Platentektoniek: onderscheid foto en bewegingsmodel",
+    "omschrijving": "Vergelijk echte foto’s van breuken met beweging in het model. De foto laat de breuk zien, het model laat de afgeleide beweging zien.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2308
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/app.js",
+      "aardrijkskunde/platentektonieklab/inhoud.js",
+      "aardrijkskunde/platentektonieklab/stijl.css"
+    ]
   }
 ]
