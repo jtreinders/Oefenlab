@@ -14458,6 +14458,66 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-pcr-rondes",
+    "publicatiedatum": null,
+    "titel": "DNA kopiëren en lezen: drie rondes PCR in beeld",
+    "omschrijving": "Bij de stap PCR staat onder Leg me meer uit een korte animatie van drie rondes. Je ziet waar elke nieuwe streng begint en stopt, en waarom er steeds meer stukken komen die precies tussen de twee primers passen.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/pcr-rondes.js",
+      "biologie/dna-kopieren/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-spierpomp",
+    "publicatiedatum": null,
+    "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Kleppen in aders en Vooruit een korte animatie. Een spier knijpt in het vat: de onderste klep gaat dicht en de bovenste open. Je ziet aan de drukken waarom.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2368
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/spierpomp.js",
+      "biologie/haarvaten/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-niveaus-erbij",
     "publicatiedatum": null,
     "titel": "Energiebanden: van losse niveaus naar een band",
