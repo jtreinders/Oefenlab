@@ -1,5 +1,45 @@
 [
   {
+    "id": "audit-2512-evenwicht",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Chemisch evenwicht: bereken Q na een volumeverandering",
+    "omschrijving": "Vergelijk NO₂/N₂O₄ met H₂/I₂/HI. Reken uit of Q verandert wanneer het volume halveert; K blijft gelijk bij dezelfde temperatuur.",
+    "onderdeel": "Chemisch evenwicht",
+    "url": "scheikunde/evenwicht/"
+  },
+  {
+    "id": "audit-2512-remweg",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",
+    "omschrijving": "Bekijk het voorbeeld bij 36 km/h. Bereken 10 m reactieafstand en 10 m remweg en vergelijk met een langere reactietijd.",
+    "onderdeel": "Remweg en veiligheid",
+    "url": "natuurkunde/verkeerslab.html"
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "onderdeel": "Scheidingsmethoden",
+    "url": "scheikunde/scheidingslab.html"
+  },
+  {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "onderdeel": "Voortplanting",
+    "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
     "id": "bloedsomloop-richting-en-zuurstof",
     "publicatiedatum": "2026-12-25",
     "vak": "biologie",

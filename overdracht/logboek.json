@@ -13597,7 +13597,7 @@
   },
   {
     "id": "audit-2512-voortplanting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Voortplanting: eisprong, bevruchting en innesteling",
     "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
     "vak": "biologie",
@@ -13608,16 +13608,13 @@
     "prs": [
       2296
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/voortplanting/vp-tekeningen.js",
-      "biologie/voortplanting/vp-uitleg.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9335fa880420474a56af598a89cf90161ee4e9cc, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-scheidingsmethoden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
     "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
     "vak": "scheikunde",
@@ -13628,11 +13625,9 @@
     "prs": [
       2298
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/scheidingslab.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9335fa880420474a56af598a89cf90161ee4e9cc, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-vakinhoud-kleine-punten",
@@ -13678,7 +13673,7 @@
   },
   {
     "id": "audit-2512-remweg",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",
     "omschrijving": "Bekijk het voorbeeld bij 36 km/h. Bereken 10 m reactieafstand en 10 m remweg en vergelijk met een langere reactietijd.",
     "vak": "natuurkunde",
@@ -13689,15 +13684,13 @@
     "prs": [
       2301
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/verkeerslab-app.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9335fa880420474a56af598a89cf90161ee4e9cc, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-evenwicht",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Chemisch evenwicht: bereken Q na een volumeverandering",
     "omschrijving": "Vergelijk NO₂/N₂O₄ met H₂/I₂/HI. Reken uit of Q verandert wanneer het volume halveert; K blijft gelijk bij dezelfde temperatuur.",
     "vak": "scheikunde",
@@ -13708,12 +13701,9 @@
     "prs": [
       2305
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/evenwicht/app.js",
-      "scheikunde/evenwicht/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 9335fa880420474a56af598a89cf90161ee4e9cc, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-stuwingsregen",
