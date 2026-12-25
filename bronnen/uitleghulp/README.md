@@ -59,7 +59,8 @@ Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (G
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Hoort ze bij één lab, zet het bestand dan in de map van dat lab
+(voorbeeld: `site/scheikunde/evenwicht/spuit.js`). Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -132,6 +133,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   registreert de animatie met `gelijktijdigAnimatie(naam, instelling)`. De instelling `model` kan de snelheid en de lengte van de
   wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
   vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
+- *De spuit met NO₂* (Chemisch evenwicht, stap Volume kleiner, onder *Leg me meer uit*): een afgesloten spuit met het bruine mengsel
+  2 NO₂ ⇌ N₂O₄. De zuiger gaat erin: het gas wordt donkerder (dezelfde moleculen in de helft van de ruimte) en daarna iets lichter
+  (twee NO₂ vormen één kleurloos N₂O₄), maar blijft donkerder dan aan het begin. Drie kleurstalen onder de spuit bewaren de kleur
+  van het begin, van vlak na het indrukken en van het nieuwe evenwicht. De code en het rekenmodel staan in
+  `site/scheikunde/evenwicht/spuit.js`; het lab registreert de animatie met `spuitAnimatie(naam, instelling)`. De instelling `model`
+  bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
+  Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
+  De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
 - *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
   De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
   terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
@@ -139,5 +148,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
 
-Alle twaalf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle dertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
