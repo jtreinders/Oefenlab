@@ -88,6 +88,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
+  trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
+  0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het
+  scherm, net als bij de lichtklok. De code en het rekenmodel staan in `site/natuurkunde/relativiteit/gelijktijdigheid.js`; het lab
+  registreert de animatie met `gelijktijdigAnimatie(naam, instelling)`. De instelling `model` kan de snelheid en de lengte van de
+  wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
+  vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
 
-Alle zeven spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
