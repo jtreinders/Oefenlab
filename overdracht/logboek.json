@@ -13854,5 +13854,24 @@
     "bewijsbestanden": [
       "natuurkunde/oefenen-in-binas/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-coalitie",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: wanneer heeft een coalitie een meerderheid?",
+    "omschrijving": "Vergelijk 75 met 76 zetels van de 150: één zetel maakt het verschil.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2317
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html"
+    ]
   }
 ]
