@@ -13676,5 +13676,23 @@
       "natuurkunde/quantummechanicalab/lesstof.js",
       "scheikunde/ontleden/kern.js"
     ]
+  },
+  {
+    "id": "druk-hefbomen-getallen",
+    "publicatiedatum": null,
+    "titel": "Druk en Hefbomen: getallen zoals je ze typt",
+    "omschrijving": "Grote getallen staan nu met een spatie in plaats van een punt: 20 000 Pa. Een goed afgerond antwoord telt goed. Typ je 20.000, dan zegt het lab hoe het wel moet.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Druk, Hefbomen en katrollen",
+    "url": null,
+    "type": "opgelost",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/druk.html",
+      "natuurkunde/hefbomen-katrollen.html"
+    ]
   }
 ]
