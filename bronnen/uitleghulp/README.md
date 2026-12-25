@@ -141,6 +141,15 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   bepaalt K, de beginconcentratie, het volume, hoe ver de zuiger erin gaat en hoeveel mmol één getekend molecuul voorstelt.
   Het model heeft twee stappen: indrukken zonder dat er iets reageert, daarna reageren bij een vast volume (heen min terug).
   De concentraties zijn die van het rekenvoorbeeld in dezelfde stap en zijn vastgelegd in `bronnen/tests/spuit-no2.test.mjs`.
+- *De resustijdlijn* (Bloedgroepen en transplantatie, stappen Het eerste kind en Het volgende kind): één tijdlijn over twee
+  zwangerschappen. Bovenaan een balk per kind, daaronder de hoeveelheid anti-D in het bloed van de moeder en een strook met haar
+  B-cellen die op antigeen D passen. Bij de eerste geboorte komt er bloed van het kind bij de moeder; het anti-D komt pas daarna.
+  Er blijven geheugencellen over. In de tweede zwangerschap lekt er een beetje bloed: de geheugencellen delen meteen, er komt
+  vier keer zo veel anti-D en dat gaat door de placenta naar het kind. De code en het rekenmodel staan in
+  `site/biologie/bloedgroepen/resus-tijdlijn.js`; het lab registreert de animatie met `resusAnimatie(naam, instelling)`. De
+  instelling `model` kan de weken en de aantallen cellen veranderen; een instelling waarbij de zinnen niet kloppen, wordt geweigerd.
+  De volgorde en de tijden worden nergens ingevuld: ze volgen uit *na een contact delen de passende cellen zich zes keer*, en zijn
+  vastgelegd in `bronnen/tests/resus-tijdlijn.test.mjs`.
 
-Alle twaalf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle dertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
