@@ -13974,5 +13974,25 @@
       "nederlands/taallabs/klankmaker/app.js",
       "nederlands/taallabs/klankmaker/stand.js"
     ]
+  },
+  {
+    "id": "audit-2512-korfbal-verdedigd",
+    "publicatiedatum": null,
+    "titel": "Korfbal: verdedigd schieten herkennen",
+    "omschrijving": "Vergelijk twee situaties waarin alleen de positie van de verdediger verandert.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/korfbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2325
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/korfbal/inhoud.js",
+      "lo/korfbal/verdedigd-voorbeeld.js"
+    ]
   }
 ]
