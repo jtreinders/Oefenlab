@@ -9,10 +9,10 @@ export const lesstof = {
     hulp: 'Start de meting of voeg één detectie toe. Na een wijziging aan de opstelling begint een nieuwe meting. Bewaar de vorige om te vergelijken.',
     grenzen: 'Een monochromatische, gelijkmatig belichte spleetplaat in het verre veld. Het kansprofiel geldt voor detecties binnen ±15 mm en negeert de verticale structuur. De stand met padinformatie neemt volkomen onderscheidbare paden aan. Bij een Fresnelgetal A²/(λL) vanaf 0,15 (A is de halve totale opening) waarschuwt het lab dat directe voortplanting kan afwijken. De schets is niet op schaal.',
     stappen: [
-      ['Van stip naar patroon', 'Eén detectie levert één stip op een onvoorspelbare plek op. Na veel herhalingen zie je waar de kans groter is.', {}],
-      ['Twee doorgangen', 'Staan er twee spleten open, dan komen er twee golven bij het scherm aan. Op sommige plekken versterken ze elkaar: daar komen veel deeltjes aan. Op andere plekken doven ze elkaar uit: daar komt bijna niets. Dat komt door het verschil in weglengte (faseverschil).', { d: .7 }],
-      ['Breedte en afstand', 'Dicht bij het midden is de afstand tussen twee maxima Δy ≈ λL/d. Staan de spleten dichter bij elkaar, dan liggen de maxima verder uit elkaar. De breedte a van een spleet bepaalt hoe breed het hele patroon is (buiging of diffractie). Daardoor zijn de maxima aan de rand zwakker.', { a: .17 }],
-      ['Padinformatie', 'Meet je door welke spleet elk deeltje gaat (padinformatie), dan verdwijnen de smalle strepen. Je telt dan de kansen van de twee spleten gewoon op. De brede vlek door buiging bij elke spleet blijft.', { modus: 'pad' }]
+      ['Van stip naar patroon', 'Eén detectie levert één stip op een onvoorspelbare plek op. Na veel herhalingen zie je waar de kans groter is.', {}, 'sp-stip'],
+      ['Twee doorgangen', 'Staan er twee spleten open, dan komen er twee golven bij het scherm aan. Op sommige plekken versterken ze elkaar: daar komen veel deeltjes aan. Op andere plekken doven ze elkaar uit: daar komt bijna niets. Dat komt door het verschil in weglengte (faseverschil).', { d: .7 }, 'sp-twee'],
+      ['Breedte en afstand', 'Dicht bij het midden is de afstand tussen twee maxima Δy ≈ λL/d. Staan de spleten dichter bij elkaar, dan liggen de maxima verder uit elkaar. De breedte a van een spleet bepaalt hoe breed het hele patroon is (buiging of diffractie). Daardoor zijn de maxima aan de rand zwakker.', { a: .17 }, 'sp-breedte'],
+      ['Padinformatie', 'Meet je door welke spleet elk deeltje gaat (padinformatie), dan verdwijnen de smalle strepen. Je telt dan de kansen van de twee spleten gewoon op. De brede vlek door buiging bij elke spleet blijft.', { modus: 'pad' }, 'sp-pad']
     ],
     vragen: [
       kies('Voorspel', 'Je vergroot λ en houdt d en L vast. Wat gebeurt er dicht bij het midden met de afstand tussen twee maxima?',
@@ -36,10 +36,10 @@ export const lesstof = {
     hulp: 'Kies een deel en werk van 1 naar 4. Je begint met geluid. Daarna kijk je naar golven van elektronen.',
     grenzen: 'Dit onderdeel is verdieping. In de syllabus natuurkunde vwo 2026 staat de onbepaaldheidsrelatie alleen in de algemene eindterm van F1, zonder formule. Buiging bij één spleet, de golflengte van De Broglie en het deeltje in een put horen wel bij de specificaties. Controleer de syllabus van het examenjaar van je leerlingen. Model: alle spreidingen zijn standaardafwijkingen. De tonen en elektronen hebben een Gaussische verdeling met de kleinst mogelijke spreiding. Het geluid is een vergelijking: ook daar komt de grens uit het golfkarakter, maar er is geen kansverdeling. Een som van een eindig aantal golven herhaalt zich. De metingen zijn willekeurige trekkingen. Een gemeten product kan daardoor iets onder h/(4π) uitkomen. De stofkorrel heeft een gekozen massa van 10⁻¹² kg.',
     stappen: [
-      ['Klap en toon', 'Een klap heeft een duidelijk tijdstip, maar geen duidelijke toonhoogte. Een lange toon heeft een duidelijke toonhoogte, maar geen scherp tijdstip. Een kort geluid bevat namelijk veel verschillende frequenties.', { deel: 'toon', dt: 2 }],
-      ['Een piek uit golven', 'Een smalle piek maak je door veel golven met verschillende golflengtes op te tellen. Volgens De Broglie hoort bij elke golflengte een impuls: p = h/λ. Een scherpe plaats geeft dus een grote spreiding in impuls.', { deel: 'golven', aantal: 15, breed: 16 }],
-      ['Geen meetfout', 'Je meet bij de ene helft van de elektronen de plaats en bij de andere helft de impuls. Geen enkel elektron wordt twee keer gemeten. Toch geeft een kleine Δx een grote Δp. De spreiding hoort bij de toestand van het elektron.', { deel: 'meten', dx: .15, metingen: 1000 }],
-      ['Elektron of voetbal', 'Er geldt Δx · Δp ≥ h/(4π). Met Δv = Δp/m zie je het verschil. Een elektron is heel licht en krijgt een grote Δv. Bij een voetbal is Δv te klein om te merken.', { deel: 'deeltje', deeltje: 'voetbal' }]
+      ['Klap en toon', 'Een klap heeft een duidelijk tijdstip, maar geen duidelijke toonhoogte. Een lange toon heeft een duidelijke toonhoogte, maar geen scherp tijdstip. Een kort geluid bevat namelijk veel verschillende frequenties.', { deel: 'toon', dt: 2 }, 'ob-klap'],
+      ['Een piek uit golven', 'Een smalle piek maak je door veel golven met verschillende golflengtes op te tellen. Volgens De Broglie hoort bij elke golflengte een impuls: p = h/λ. Een scherpe plaats geeft dus een grote spreiding in impuls.', { deel: 'golven', aantal: 15, breed: 16 }, 'ob-piek'],
+      ['Geen meetfout', 'Je meet bij de ene helft van de elektronen de plaats en bij de andere helft de impuls. Geen enkel elektron wordt twee keer gemeten. Toch geeft een kleine Δx een grote Δp. De spreiding hoort bij de toestand van het elektron.', { deel: 'meten', dx: .15, metingen: 1000 }, 'ob-meetfout'],
+      ['Elektron of voetbal', 'Er geldt Δx · Δp ≥ h/(4π). Met Δv = Δp/m zie je het verschil. Een elektron is heel licht en krijgt een grote Δv. Bij een voetbal is Δv te klein om te merken.', { deel: 'deeltje', deeltje: 'voetbal' }, 'ob-voetbal']
     ],
     vragen: [
       kies('Voorspel', 'Een geluid wordt tien keer zo kort. Wat gebeurt er met de kleinst mogelijke Δf?',
@@ -62,10 +62,10 @@ export const lesstof = {
     hulp: 'Pauzeer en kies een tijd. Vergelijk dan een smal en breed beginpakket bij dezelfde impuls en massa.',
     grenzen: 'Een vrij, niet-relativistisch deeltje in één dimensie. Bij t = 0 is het pakket Gaussisch zonder kwadratische beginfase. De grafiek toont een eindig interval. De norm op de hele lijn blijft één.',
     stappen: [
-      ['De vorm van het pakket', 'De golffunctie Ψ heeft twee delen: een reëel deel (Re Ψ) en een imaginair deel (Im Ψ). Tel de kwadraten van die twee op. Dan krijg je |Ψ|²: de kansdichtheid. De oppervlakte onder die grafiek tussen twee plaatsen is de kans dat je het deeltje daar meet.', {}],
-      ['Het midden beweegt', 'Het midden van het pakket beweegt met de snelheid p₀/m. Draai je het teken van p₀ om, dan beweegt het pakket de andere kant op.', { k: -3 }],
-      ['Het pakket wordt breder', 'Het pakket bestaat uit golven met verschillende impulsen. Die bewegen niet even snel, dus het pakket loopt uit elkaar. Een smal beginpakket (kleine Δx₀) heeft een grote spreiding in impuls: Δp = ℏ/(2Δx₀).', { sigma: .5 }],
-      ['Een grens aan spreidingen', 'Voor de spreidingen (standaardafwijkingen) geldt Δx·Δp ≥ ℏ/2. Dat is geen meetfout: het hoort bij de toestand van het deeltje. Het geldt ook als je perfect meet aan deeltjes die steeds op dezelfde manier zijn gemaakt.', { sigma: .8, k: 0 }]
+      ['De vorm van het pakket', 'De golffunctie Ψ heeft twee delen: een reëel deel (Re Ψ) en een imaginair deel (Im Ψ). Tel de kwadraten van die twee op. Dan krijg je |Ψ|²: de kansdichtheid. De oppervlakte onder die grafiek tussen twee plaatsen is de kans dat je het deeltje daar meet.', {}, 'gp-vorm'],
+      ['Het midden beweegt', 'Het midden van het pakket beweegt met de snelheid p₀/m. Draai je het teken van p₀ om, dan beweegt het pakket de andere kant op.', { k: -3 }, 'gp-midden'],
+      ['Het pakket wordt breder', 'Het pakket bestaat uit golven met verschillende impulsen. Die bewegen niet even snel, dus het pakket loopt uit elkaar. Een smal beginpakket (kleine Δx₀) heeft een grote spreiding in impuls: Δp = ℏ/(2Δx₀).', { sigma: .5 }, 'gp-breder'],
+      ['Een grens aan spreidingen', 'Voor de spreidingen (standaardafwijkingen) geldt Δx·Δp ≥ ℏ/2. Dat is geen meetfout: het hoort bij de toestand van het deeltje. Het geldt ook als je perfect meet aan deeltjes die steeds op dezelfde manier zijn gemaakt.', { sigma: .8, k: 0 }, 'gp-grens']
     ],
     vragen: [
       kies('Voorspel', 'Je halveert Δx₀ en houdt de massa en gemiddelde impuls gelijk. Wat gebeurt er met Δp?',
@@ -88,10 +88,10 @@ export const lesstof = {
     hulp: 'Wacht tot het pakket berekend is en speel af. Lees de kansen links, in en rechts van de barrière. Vergelijk ze met R en T.',
     grenzen: 'Niet-relativistisch, één dimensie, rechthoekige verliesvrije barrière. Het golfpakket volgt Crank–Nicolson op een eindig rooster. De grafiek toont een uitsnede. Gemeten pakketkansen omvatten het hele rooster, inclusief kleine staarten.',
     stappen: [
-      ['Een klassiek deeltje', 'Heeft een gewoon (klassiek) deeltje minder energie dan de hoogte van de barrière, dan keert het om. Met meer energie gaat het eroverheen.', { klassiek: true }],
-      ['De golf bij de barrière', 'Is E kleiner dan V₀, dan wordt de golf in de barrière snel zwakker. Is de barrière smal genoeg, dan komt er aan de andere kant toch een zwakke golf uit. Dat heet tunneling.', { energie: 1.7, hoogte: 2.4, breedte: .45 }],
-      ['Reflectie en transmissie', 'R is het deel dat terugkaatst (reflectie). T is het deel dat doorgaat (transmissie). Gaat er niets verloren, dan geldt R + T = 1.', { energie: 3.4, hoogte: 2.2 }],
-      ['Een pakket in de tijd', 'Een golfpakket bestaat uit golven met verschillende energieën. Tijdens de botsing zit een deel van de kans in de barrière. Vergelijk na de botsing de kans links en rechts met R en T bij de gemiddelde energie.', { sigma: .9 }]
+      ['Een klassiek deeltje', 'Heeft een gewoon (klassiek) deeltje minder energie dan de hoogte van de barrière, dan keert het om. Met meer energie gaat het eroverheen.', { klassiek: true }, 'tu-klassiek'],
+      ['De golf bij de barrière', 'Is E kleiner dan V₀, dan wordt de golf in de barrière snel zwakker. Is de barrière smal genoeg, dan komt er aan de andere kant toch een zwakke golf uit. Dat heet tunneling.', { energie: 1.7, hoogte: 2.4, breedte: .45 }, 'tu-golf'],
+      ['Reflectie en transmissie', 'R is het deel dat terugkaatst (reflectie). T is het deel dat doorgaat (transmissie). Gaat er niets verloren, dan geldt R + T = 1.', { energie: 3.4, hoogte: 2.2 }, 'tu-rt'],
+      ['Een pakket in de tijd', 'Een golfpakket bestaat uit golven met verschillende energieën. Tijdens de botsing zit een deel van de kans in de barrière. Vergelijk na de botsing de kans links en rechts met R en T bij de gemiddelde energie.', { sigma: .9 }, 'tu-pakket']
     ],
     vragen: [
       kies('Voorspel', 'Houd E < V₀ vast en maak de barrière breder. Wat gebeurt er met T (het deel dat doorgaat)?',
@@ -118,10 +118,10 @@ export const lesstof = {
     hulp: 'Kies n en tel de nulpunten tussen de wanden. Verander daarna de putbreedte. Vergelijk de energiewaarden in eV.',
     grenzen: 'Oneindig hoge wanden, nul potentiaal binnen de put en geen interacties. De drie grafieken tonen afzonderlijke stationaire toestanden. De vergelijking telt de golffuncties niet bij elkaar op.',
     stappen: [
-      ['Vaste wanden', 'De golffunctie is nul op beide wanden. In de put past daardoor alleen een geheel aantal halve golflengten.', { n: 1 }],
-      ['Energie in niveaus', 'De energie is Eₙ = n²h²/(8mL²). Bij n = 2 is de energie vier keer zo groot als bij n = 1, bij n = 3 negen keer.', { n: 2, ander: 4 }],
-      ['Knopen en buiken', 'In een knoop is Ψ nul. De buiken zijn plekken waar |Ψ| het grootst is. De toestand met n = 3 heeft twee knopen binnen de put.', { n: 3 }],
-      ['Een bredere put', 'In een bredere put liggen de energieniveaus dichter bij elkaar. Maak je L twee keer zo groot, dan wordt de energie vier keer zo klein.', { lengte: 2, n: 2 }]
+      ['Vaste wanden', 'De golffunctie is nul op beide wanden. In de put past daardoor alleen een geheel aantal halve golflengten.', { n: 1 }, 'put-wanden'],
+      ['Energie in niveaus', 'De energie is Eₙ = n²h²/(8mL²). Bij n = 2 is de energie vier keer zo groot als bij n = 1, bij n = 3 negen keer.', { n: 2, ander: 4 }, 'put-niveaus'],
+      ['Knopen en buiken', 'In een knoop is Ψ nul. De buiken zijn plekken waar |Ψ| het grootst is. De toestand met n = 3 heeft twee knopen binnen de put.', { n: 3 }, 'put-knopen'],
+      ['Een bredere put', 'In een bredere put liggen de energieniveaus dichter bij elkaar. Maak je L twee keer zo groot, dan wordt de energie vier keer zo klein.', { lengte: 2, n: 2 }, 'put-breder']
     ],
     vragen: [
       kies('Voorspel', 'Wat gebeurt met Eₙ als je L verdubbelt?', ['Eₙ wordt vier keer zo groot', 'Eₙ wordt vier keer zo klein', 'Eₙ halveert'], 1,
@@ -144,10 +144,10 @@ export const lesstof = {
     hulp: 'Draai met slepen of met de schuifregelaars. Zet de knoopoppervlakken aan en wissel naar een doorsnede. Vergelijk twee orbitalen op dezelfde schaal.',
     grenzen: 'Exacte radiale en reële hoekfuncties voor één elektron in een niet-relativistisch Coulombveld met een vaste kern. De wolk is een herhaalbare steekproef uit |Ψ|². In doorsneden maakt een relatieve, niet-lineaire kleurschaal zwakke lagen zichtbaar. De ruimtelijke schaal is gelijk bij vergelijken.',
     stappen: [
-      ['Wolk als kansverdeling', 'Elke stip is één mogelijke plaats van het elektron, getrokken uit |Ψ|². Waar veel stippen dicht bij elkaar staan, is de kans groot. Op het scherm vallen stippen van voor en achter over elkaar. Draai de wolk om de diepte te zien.', { selectie: 0 }],
-      ['Hoekknopen', 'Een p-orbitaal heeft één knoopvlak: een vlak waar Ψ nul is. Aan de ene kant is Ψ positief, aan de andere kant negatief.', { selectie: 2, variant: 2, knopen: true }],
-      ['Radiale knopen', 'Bij een 2s-orbitaal is Ψ nul op een bol rond de kern. Dat heet een radiale knoop. Kijk in de doorsnede naar de cirkel met straal 2a₀ (bij Z = 1).', { selectie: 1, modus: 'fase', knopen: true }],
-      ['Plaats en afstand', 'P(r) is de kans om het elektron op afstand r van de kern te vinden, in welke richting dan ook (radiale kansdichtheid). Vlak bij de kern is P(r) klein, want een dunne bolschil heeft daar weinig volume. Er geldt P(r) = r²|Rₙₗ(r)|².', { selectie: 0, modus: 'snede' }]
+      ['Wolk als kansverdeling', 'Elke stip is één mogelijke plaats van het elektron, getrokken uit |Ψ|². Waar veel stippen dicht bij elkaar staan, is de kans groot. Op het scherm vallen stippen van voor en achter over elkaar. Draai de wolk om de diepte te zien.', { selectie: 0 }, 'orb-wolk'],
+      ['Hoekknopen', 'Een p-orbitaal heeft één knoopvlak: een vlak waar Ψ nul is. Aan de ene kant is Ψ positief, aan de andere kant negatief.', { selectie: 2, variant: 2, knopen: true }, 'orb-hoek'],
+      ['Radiale knopen', 'Bij een 2s-orbitaal is Ψ nul op een bol rond de kern. Dat heet een radiale knoop. Kijk in de doorsnede naar de cirkel met straal 2a₀ (bij Z = 1).', { selectie: 1, modus: 'fase', knopen: true }, 'orb-radiaal'],
+      ['Plaats en afstand', 'P(r) is de kans om het elektron op afstand r van de kern te vinden, in welke richting dan ook (radiale kansdichtheid). Vlak bij de kern is P(r) klein, want een dunne bolschil heeft daar weinig volume. Er geldt P(r) = r²|Rₙₗ(r)|².', { selectie: 0, modus: 'snede' }, 'orb-afstand']
     ],
     vragen: [
       kies('Voorspel', 'De kernlading Z wordt twee keer zo groot. n en l blijven gelijk. Wat gebeurt er met het orbitaal?',
@@ -173,10 +173,10 @@ export const lesstof = {
     hulp: 'Kies alle vier quantumgetallen. De toelichting vertelt welke regel geldt als een combinatie niet kan.',
     grenzen: 'Het waterstofachtige model heeft een vaste kern en laat fijnstructuur, Lambverschuiving en externe velden weg. De heliumgrafiek heeft een eigen energienulpunt in de grondtoestand en toont een selectie van gemeten niveaus.',
     stappen: [
-      ['Schil en vorm', 'n geeft de schil. Bij een gekozen n mag l lopen van 0 tot n − 1. De letters s, p, d en f horen bij l = 0, 1, 2 en 3.', { n: 3, l: 2 }],
-      ['Richting en spin', 'mₗ zegt hoe het orbitaal in de ruimte gericht is (de projectie van het baanimpulsmoment, in eenheden ℏ). mₛ zegt welke kant de spin op staat: +½ of −½ (spinprojectie).', { n: 3, l: 2, ml: -2 }],
-      ['Eén elektron', 'Bij één elektron hangt de energie alleen af van n: Eₙ ≈ −13,606 Z²/n² eV. Orbitalen met dezelfde n hebben dan dezelfde energie, welke l ze ook hebben.', { n: 3, l: 0, Z: 1 }],
-      ['Meerdere elektronen', 'In helium stoten de twee elektronen elkaar af. Daardoor hebben de toestanden 1s2s en 1s2p een verschillende energie. Bij andere atomen gebruik je de opbouwregel als vuistregel voor de volgorde.', { model: 'helium' }]
+      ['Schil en vorm', 'n geeft de schil. Bij een gekozen n mag l lopen van 0 tot n − 1. De letters s, p, d en f horen bij l = 0, 1, 2 en 3.', { n: 3, l: 2 }, 'qg-schil'],
+      ['Richting en spin', 'mₗ zegt hoe het orbitaal in de ruimte gericht is (de projectie van het baanimpulsmoment, in eenheden ℏ). mₛ zegt welke kant de spin op staat: +½ of −½ (spinprojectie).', { n: 3, l: 2, ml: -2 }, 'qg-richting'],
+      ['Eén elektron', 'Bij één elektron hangt de energie alleen af van n: Eₙ ≈ −13,606 Z²/n² eV. Orbitalen met dezelfde n hebben dan dezelfde energie, welke l ze ook hebben.', { n: 3, l: 0, Z: 1 }, 'qg-een'],
+      ['Meerdere elektronen', 'In helium stoten de twee elektronen elkaar af. Daardoor hebben de toestanden 1s2s en 1s2p een verschillende energie. Bij andere atomen gebruik je de opbouwregel als vuistregel voor de volgorde.', { model: 'helium' }, 'qg-meer']
     ],
     vragen: [
       kies('Voorspel', 'Welke l-waarden kun je kiezen bij n = 3?', ['0 tot en met 2', '1 tot en met 3', '0 tot en met 3'], 0,
