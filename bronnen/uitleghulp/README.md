@@ -186,5 +186,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Waar de nieuwe streng een groep krijgt, wordt nergens ingevuld: dat volgt uit `krijgtGroep`. De regel is vastgelegd in
   `bronnen/tests/methylpatroon.test.mjs`, voor alle strengen van zes basen en op twee manieren geteld.
 
-Alle zeventien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
