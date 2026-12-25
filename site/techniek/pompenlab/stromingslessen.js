@@ -1,4 +1,5 @@
 import {range as R, choice as C, metric as M, bank} from '../machines/gegevens.js';
+import {hammerExperiment, vaporPressure} from './waterslag-demping.js';
 import {centrifugalView} from './beeld.js';
 import {bernoulli, reynolds, lineLoss, parallelNetwork, reservoirDischarge, waterHammer, waveSpeed, rhoWater, g} from './stromingsmodel.js';
 import {venturiView, reynoldsView, lossView, networkView, dischargeView, hammerView} from './stromingsbeeld.js';
@@ -57,6 +58,18 @@ Waarom kan de hevel bij hoge kruin breken?|De absolute druk kan bij de kruin ond
 Waar komt de maximale hoogte zonder verlies bij benadering vandaan?|Uit het verschil tussen atmosferische druk en dampdruk gedeeld door ρg|Uit leidingdiameter maal snelheid|Uit de hoogte van de uitlaat alleen|De dynamische druk en aanloopverliezen verkleinen in bedrijf de beschikbare marge.
 Waarom kan een bredere uitlaat bij gelijke valhoogte en vaste K meer volume leveren?|Het oppervlak neemt toe en de modelsnelheid blijft gelijk|De snelheid is altijd evenredig met diameter|De zwaartekracht wordt groter in de buis|Gebruik Q = A v en neem de aangenomen K als vast.`
 );
+
+let advancedParameters, advancedCase;
+function advancedHammer(p, t) {
+  const key = [p.lengte,p.sluit,p.snelheid,p.begindruk,p.demping].join('/');
+  if (key !== advancedParameters) {
+    advancedParameters = key;
+    advancedCase = hammerExperiment(p);
+  }
+  const {at,duration,limit} = advancedCase;
+  const seconds = Math.min(duration,t/4);
+  return {...at(seconds,p.meet/4),at,duration,seconds,limit,finished:t/4 >= duration};
+}
 
 export const stromingslessen = [
   {
@@ -234,8 +247,35 @@ export const stromingslessen = [
     draw:dischargeView
   }
 
+  ,{
+    id:'waterslag-demping', title:'Waterslag met demping',
+    summary:'Sluit de schuif. Volg de reflecties en bepaal waar de druk de dampdruk bereikt.',
+    inputs:[R('lengte','Leidinglengte','m',160,50,350,5), R('sluit','Sluitingstijd','s',.18,.02,1.2,.01),
+      R('snelheid','Beginsnelheid','m/s',.40,0,2,.05), R('begindruk','Reservoirdruk','kPa abs.',520,80,900,10),
+      R('demping','Lineaire wrijving','1/s',2,0,5,.25), R('meet','Meetpunt A (1) t/m D (4)','−',4,1,4)],
+    overlays:['Leiding en golf','Grafiek bij meetpunt'],
+    steps:[
+      ['De schuif sluit','De schuif remt het water. Eerst loopt een drukgolf naar het reservoir. De snelheid van de golf is 1.000 m/s.',.38],
+      ['Reflecties doven uit','De druk bij het reservoir ligt vast. De drukgolf keert daar van teken om. Met wandwrijving worden de uitslagen na meerdere reflecties kleiner.',4,'Grafiek bij meetpunt'],
+      ['Dampdruk is de grens','Bij circa 2,34 kPa absoluut kan water bij 20 °C plaatselijk verdampen. De proef stopt bij de eerste voorspelde passage. Na kolomscheiding geldt dit model voor één aaneengesloten waterkolom niet meer.',4,'Leiding en golf',{begindruk:160}]
+    ],
+    resetOnInput:true, model:advancedHammer, speed:(_p,r)=>r.finished?0:1,
+    metrics:(r,p)=>[M('Tijd na start',r.seconds,'s',3), M('Gemeten absolute druk',r.absolute/1000,'kPa abs.',1),
+      M('Drukverandering',r.dp/1000,'kPa',1), M('Vloeistofsnelheid',r.v,'m/s',3),
+      M('Dampdruk bij 20 °C',vaporPressure/1000,'kPa abs.',2),
+      M('Toestand',r.limit && r.finished ? `Modelgrens bij ${Math.round(p.lengte*r.limit.fraction)} m vanaf reservoir` : 'Volle leiding')],
+    oefenen:{tijd:0,metingen:['Dampdruk bij 20 °C','Gemeten absolute druk']},
+    draw:hammerView
+  }
 ];
-stromingslessen.forEach((module, i) => { module.questions = questions[i]; });
+stromingslessen.forEach((module, i) => { module.questions = questions[i] ?? bank(`
+Waar zie je het effect van demping?|In de afnemende uitslagen na reflectie|In een lagere golfsnelheid|In een gesloten reservoir|Wandwrijving haalt energie uit de golf.
+Welke druk bepaal je voor dampvorming?|Absolute druk|Overdruk ten opzichte van de start|Alleen dynamische druk|Vergelijk de absolute druk met de dampdruk.
+Waarom stopt de proef bij de dampdruk?|Omdat de waterkolom kan onderbreken|Omdat de schuif dan vanzelf opengaat|Omdat de golfsnelheid oneindig wordt|Dampvorming valt buiten het vloeistofmodel.
+Wat blijft vast aan de reservoirzijde?|De druk|De snelheid|De afsluiterstand|De drukgolf kan de voorwaarde aan het reservoir niet veranderen.
+Waar komt de eerste drukverandering aan?|Bij de schuif|Overal tegelijk|Bij het reservoir|De golf begint op de plaats waar water wordt afgeremd.
+Welk effect heeft een trage sluiting?|De drukstijging wordt doorgaans kleiner|De drukgolf verdwijnt altijd|Het water verandert meteen in damp|Tijdens trager sluiten kaatsen de eerste golven al terug.
+Wat modelleert deze proef na dampvorming?|Alleen het bereiken van de grens|Het dichtklappen van de dampbel|De drukstoot bij het opnieuw sluiten van de kolom|Een aaneengesloten waterkolom is voor dit model vereist.`)[0]; });
 
 function profileAtCenter(speed, blend) {
   return speed * (2 * (1 - blend) + (60 / 49) * blend);
