@@ -13873,5 +13873,24 @@
     "bewijsbestanden": [
       "maatschappijleer/verkiezingen/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-rijksbegroting",
+    "publicatiedatum": null,
+    "titel": "Rijksbegroting: een kleiner tekort is nog geen overschot",
+    "omschrijving": "Vergelijk inkomsten en uitgaven in een eenvoudig voorbeeld. Zie waarom een bezuiniging een tekort kan verkleinen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/rijksbegroting/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2318
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/rijksbegroting/index.html"
+    ]
   }
 ]
