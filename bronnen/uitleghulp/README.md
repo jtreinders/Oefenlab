@@ -60,7 +60,7 @@ Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (G
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
 `site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Hoort ze bij één lab, zet het bestand dan in de map van dat lab
-(voorbeeld: `site/scheikunde/evenwicht/spuit.js`). Verschillen (namen, richting) zijn een
+(voorbeelden: `site/scheikunde/evenwicht/spuit.js`, `site/natuurkunde/energiebanden/niveaus-erbij.js`). Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -87,6 +87,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `site/biologie/klepregel.js`; een lab registreert de animatie met `klepAnimatie(naam, instelling)`. De instelling bevat de namen
   van de twee ruimtes, de klep en de vloeistof, en eventueel andere getallen voor het model (bijvoorbeeld voor een aderklep).
   De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/klepregel.test.mjs`.
+- *Het leesraam* (Van DNA naar eiwit, stappen Het begin en Het leesraam verschuift): de zin ZIE DAT DIT KAN NOU zonder spaties, met
+  een kader om elk groepje van drie en eronder de telcijfers 1, 2, 3. Eén letter doet niet meer mee: bij *Het leesraam verschuift*
+  valt de A van DAT weg en schuiven de letters erna aan, bij *Het begin* wordt de Z overgeslagen en schuiven de kaders op. Daarna
+  wordt opnieuw geteld en krijgt elk groepje een oordeel (klopt of onzin). De code en de rekenregel staan in
+  `site/biologie/dna-naar-eiwit/leesraam.js`; het lab registreert de animatie met `raamAnimatie(naam, instelling)`. De instelling
+  bevat `soort` (`weg` of `laat`), de plek van de letter en eventueel een andere zin. De indeling wordt nergens ingevuld: ze volgt
+  uit *elke drie letters begint een nieuw groepje*, en is vastgelegd in `bronnen/tests/leesraam.test.mjs`.
 - *Terugkoppeling* (Hormonen en regelkringen, stappen Negatieve terugkoppeling en Positieve terugkoppeling): één kring met vier
   vakken (waarde, meten, regelcentrum, reactie) en een signaal dat drie keer rondgaat. Eerst met omkering: de waarde komt terug bij
   de norm. Dan dezelfde kring zonder omkering: de waarde loopt steeds verder weg. De code en het rekenmodel staan in
@@ -126,6 +133,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
   `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
   De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
+- *Stijghoogte* (Transport in planten, stap Niet genoeg voor een boom): twee glazen buisjes in een bak water, een nauw (30 µm) en een
+  wijd (150 µm), naast een maatstreep in centimeters. Het water stijgt tot het gewicht even groot is als de trek van de wand: in het
+  wijde buisje tot 10 cm, in het nauwe tot 50 cm. Twee balken tonen hoe ver het gewicht is. Daarna gaat het beeld naar de schaal van
+  een boom van 30 m: de maatstreep telt in meters, de buisjes zijn een streepje en een pijl toont wat er nog ontbreekt (29,5 m).
+  De code en het rekenmodel staan in `site/biologie/transport-in-planten/stijghoogte.js`; het lab registreert de animatie met
+  `stijgAnimatie(naam, instelling)`. De instelling `model` kan de stralen en de hoogte van de boom veranderen. De hoogtes worden
+  nergens ingevuld: ze volgen uit *trek van de wand = gewicht van het water* (met de oppervlaktespanning van water), en zijn
+  vastgelegd in `bronnen/tests/stijghoogte.test.mjs` (ook tegen de vuistregel van het lab en tegen de oefenvragen).
 - *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
   trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
   0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het
@@ -193,6 +208,23 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `HALVEDRAAI.registreer(naam, { punt: [a, b] })`, met het punt rechts van de imaginaire as. De hoeken worden nergens ingevuld: ze
   volgen uit `machine` (tan⁻¹ van de breuk) en `hoek` (links 180° erbij). De getallen zijn vastgelegd in
   `bronnen/tests/halve-draai.test.mjs`.
+- *Annihilatie en impuls* (Kern- en deeltjesprocessen, stap Impuls, onder *Leg me meer uit*): een elektron en een positron vliegen
+  op elkaar af en verdwijnen, gezien vanuit het standpunt waarin ze samen stilstaan. Boven het toneel met de impulspijlen, onder
+  een balans met drie regels (vóór, na met één foton, na met twee fotonen) waarin de pijlen kop aan staart komen te staan. Met één
+  foton is de impuls na de botsing 1,28 MeV/c en niet 0; met twee fotonen die tegen elkaar in wegvliegen is hij weer 0. De code
+  en het rekenmodel staan in `site/natuurkunde/kern-deeltjesprocessen/annihilatie.js`; het lab registreert de animatie met
+  `annihilatieAnimatie(naam, instelling)`. De instelling `model` kan de snelheid van de deeltjes veranderen. De energie van de
+  fotonen is nergens ingevuld: ze volgt uit behoud van energie en impuls. De getallen zijn vastgelegd in
+  `bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs`.
+- *Niveaus erbij* (Energiebanden en halfgeleiders, stap Heel veel atomen): links twee stroken met energieniveaus (n = 1 en n = 2), rechts
+  een vak met atomen. Er komt steeds één atoom bij, en dan komt er in elke strook één niveau tussen de andere in. De randen van
+  de strook blijven staan, de niveaus komen dichter op elkaar, tot de strepen niet meer los te zien zijn: een band. Een teller
+  toont het aantal atomen en het aantal niveaus per strook (1, 4, 9, 18, 36 en 72 in de stilstaande beelden). De code staat in
+  het lab zelf, `site/natuurkunde/energiebanden/niveaus-erbij.js`; het lab registreert de animatie met
+  `niveausAnimatie(naam, instelling)`. De instelling `model` verandert de afstand tussen de atomen en de zes aantallen. De plek
+  van de niveaus komt uit `banden()` in `model.js` van het lab: hetzelfde model als het labbeeld ernaast. Een instelling waarbij
+  de zinnen niet meer kloppen (de strepen raken elkaar niet waar de zin dat zegt), wordt geweigerd.
+  De plekken zijn vastgelegd in `bronnen/tests/niveaus-erbij.test.mjs`.
 - *NAD⁺ als taxi* (Dissimilatie, stap NAD⁺ raakt op): zes taxi's rijden een rondje tussen de glycolyse, waar ze twee elektronen
   laden, en het mitochondrium, waar ze die afgeven. Een lege taxi is NAD⁺, een volle NADH. Met zuurstof wordt er steeds één
   geladen en één gelost: drie leeg, drie vol. Dan is de zuurstof op. De volle taxi's blijven in een rij staan, er komt geen lege
@@ -201,6 +233,7 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   namen (lege en volle taxi, het proces, de plek) en eventueel andere getallen (aantal taxi's, het moment waarop de zuurstof op is).
   Het model is een dienstregeling per taxi met twee regels: laden kan altijd, lossen alleen met zuurstof. De aantallen zijn geteld
   uit de taxi's en vastgelegd in `bronnen/tests/nad-taxis.test.mjs`.
+
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
