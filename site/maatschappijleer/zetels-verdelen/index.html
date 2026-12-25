@@ -70,7 +70,7 @@ table.uitslag tfoot td{font-weight:700;border-bottom:0}
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
-    <p><b>Wat het lab rekent.</b> De zetelverdeling van de Tweede Kamer: kiesdeler = geldige stemmen ÷ 150. Blanco en ongeldige stemmen tellen niet mee. Een partij die de kiesdeler niet haalt, krijgt geen zetel, ook geen restzetel. Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond. Restzetels gaan één voor één naar het grootste gemiddelde: stemmen ÷ (zetels + 1). Dat is het stelsel van de grootste gemiddelden (D'Hondt). Voor een voorkeurzetel moet een kandidaat minstens 25% van de kiesdeler halen. Als meer kandidaten de drempel halen dan de lijst zetels heeft, gaan de beschikbare zetels naar de kandidaten met de meeste stemmen. Een meerderheid is 76 van de 150 zetels.</p>
+    <p><b>Wat het lab rekent.</b> De zetelverdeling van de Tweede Kamer: kiesdeler = geldige stemmen ÷ 150. Blanco en ongeldige stemmen tellen niet mee. Een partij die de kiesdeler niet haalt, krijgt geen zetel, ook geen restzetel. Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond. Restzetels gaan één voor één naar het grootste gemiddelde: stemmen ÷ (zetels + 1). Dat is het stelsel van de grootste gemiddelden (D'Hondt). Heeft een partij meer dan de helft van de stemmen maar hoogstens 75 zetels? Dan krijgt die partij één zetel extra ten koste van het kleinste toegekende gemiddelde (Kieswet P 9). Bij gelijke kleinste gemiddelden beslist het lot; dit lab kiest de eerste partij. Voor een voorkeurzetel moet een kandidaat minstens 25% van de kiesdeler halen. Als meer kandidaten de drempel halen dan de lijst zetels heeft, gaan de beschikbare zetels naar de kandidaten met de meeste stemmen. Een meerderheid is 76 van de 150 zetels.</p>
     <p><b>Wat het lab niet doet.</b> Lijstencombinaties bestaan sinds 2017 niet meer en zitten er niet in. Bij precies gelijke gemiddelden beslist in het echt het lot; de oefenvragen vermijden dat, en Vrij proberen meldt het. Gemeenteraden met minder dan 19 zetels gebruiken voor restzetels een andere methode (grootste overschotten) en de Eerste Kamer wordt door de Provinciale Staten gekozen; die horen bij andere onderdelen. Alle partijen zijn verzonnen.</p>
     <p><b>Kanttekening.</b> De Kiesraad merkt op dat het stelsel van de grootste gemiddelden in het voordeel van grote partijen werkt. In Vrij proberen kun je dat laten zien met de uitslag "Kleine partijen rond de kiesdeler".</p>
     <p><b>Bronnen.</b> Tweede Kamer, <i>Stemmen tellen: hoeveel zetels krijgt iedere partij?</i> (tweedekamer.nl); Parlement.com, <i>Zetelverdeling na verkiezingen</i>; Kiesraad, advies over restzetelverdeling bij het afschaffen van lijstencombinaties (2015); Kieswet. Leerdoelen: examenprogramma maatschappijleer (politieke besluitvorming) en de SLO-kerndoelen burgerschap.</p>
@@ -262,7 +262,7 @@ function vraagDrempel(){
 }
 function restSituatie(n){
   return nogEens(()=>{const s=maakUitslag(n||rnd(6,9));const u=verdeel(s);return{s,u};},
-    o=>o.u.restzetels>=2&&!o.u.stappen.some(x=>x.gelijkspel)&&o.u.gehaald.filter(Boolean).length>=4&&
+    o=>o.u.restzetels>=2&&!o.u.correctie&&!o.u.stappen.some(x=>x.gelijkspel)&&o.u.gehaald.filter(Boolean).length>=4&&
       (()=>{const g=o.u.stappen[0].gemiddelden.filter(x=>x!==null).sort((a,b)=>b-a);return g[0]-g[1]>g[0]*0.002;})());
 }
 function vraagRest1(){
@@ -441,6 +441,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function uitslagV(){const s=V.s.map(x=>Math.max(0,Math.round(x)||0));return s.some(x=>x>0)?verdeel(s):null;}
 function tussenstand(u,toon){ // zetels na 'toon' restzetels
+  if(toon>=u.restzetels)return{z:u.zetels.slice(),r:u.rest.slice()};
   const z=u.volle.slice(),r=u.volle.map(()=>0);u.stappen.slice(0,toon).forEach(x=>{z[x.partij]++;r[x.partij]++;});return{z,r};}
 function renderVrij(){
   const u=uitslagV();
@@ -465,6 +466,7 @@ function renderVrij(){
       <details class="info"><summary aria-label="Hoe werkt het grootste gemiddelde?"><span aria-hidden="true">?</span></summary><div><p>Reken voor elke partij die de kiesdeler haalt: <b>stemmen ÷ (zetels + 1)</b>. Dat is het gemiddelde aantal stemmen per zetel als die partij er nog een zetel bij krijgt. Het grootste gemiddelde krijgt de restzetel. Tel daarna 1 zetel op bij die partij en reken opnieuw.</p>${NIV==='havo'?'<p>Dit heet ook de methode-D\'Hondt. Grote partijen hebben er een klein voordeel van: hun gemiddelde daalt maar weinig als ze een zetel krijgen.</p>':''}</div></details></div>
     <p>${V.toon} van de ${u.restzetels} restzetels verdeeld.</p>
     ${stap?gemHtml(u,z,stap):'<div class="fb good"><b>Klaar.</b> Alle 150 zetels zijn verdeeld.</div>'}
+    ${!stap&&u.correctie?`<div class="fb info"><b>Bijzondere regel (Kieswet P 9).</b> ${naam(u.correctie.naar)} heeft meer dan de helft van de stemmen maar had nog geen 76 zetels. Daarom gaat één restzetel van ${naam(u.correctie.van)} naar ${naam(u.correctie.naar)}. ${u.correctie.donoren.length>1?'Bij gelijke kleinste gemiddelden beslist in het echt het lot; het lab kiest de eerste partij.':'De afgevende partij kreeg een restzetel met het kleinste gemiddelde.'}</div>`:''}
     ${V.toon===0&&stap?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
       <select id="vpred"><option value="">Wie krijgt de eerste restzetel?</option>${u.gehaald.map((g,i)=>g?`<option value="${i}">${naam(i)}</option>`:'').join('')}</select>`:''}
     <div class="actions">${stap?`<button type="button" class="btn" id="vstap">Volgende restzetel →</button><button type="button" class="btn sec" id="valle">Alle restzetels</button>`:''}
@@ -518,10 +520,10 @@ function koppelV(u){
   $('#vplus').onclick=()=>{V.s.push(100000);V.toon=0;V.i=UITSLAGEN.length-1;bewaarV();renderVrij();};
   $('#vmin').onclick=()=>{V.s.pop();V.toon=0;V.coal=V.coal.filter(i=>i<V.s.length);V.i=UITSLAGEN.length-1;bewaarV();renderVrij();};
   if(!u)return;
-  const stapEen=()=>{const st=u.stappen[V.toon];V.laatste=st.partij;
+  const stapEen=()=>{const st=u.stappen[V.toon];V.laatste=V.toon+1===u.restzetels&&u.correctie?u.correctie.naar:st.partij;
     const p=$('#vpred')?.value;V.toon++;bewaarV();renderVrij();
     const fb=$('#vfb');fb.className='fb info';
-    fb.innerHTML=`${naam(st.partij)} krijgt restzetel ${V.toon}: het grootste gemiddelde (${nl(st.gemiddelden[st.partij],0)}).`+(p!==''&&p!==undefined?(+p===st.partij?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');};
+    fb.innerHTML=`${naam(st.partij)} krijgt restzetel ${V.toon} op basis van het grootste gemiddelde (${nl(st.gemiddelden[st.partij],0)}).`+(V.toon===u.restzetels&&u.correctie?` Daarna volgt de bijzondere meerderheidsregel: ${naam(u.correctie.naar)} krijgt één zetel van ${naam(u.correctie.van)}.`:'')+(p!==''&&p!==undefined?(+p===st.partij?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');};
   $('#vstap')&&($('#vstap').onclick=()=>{clearTimeout(speel);stapEen();$('#vstap')?.focus();});
   $('#valle')&&($('#valle').onclick=()=>{clearTimeout(speel);V.toon=u.restzetels;bewaarV();renderVrij();});
   $('#vterug')&&($('#vterug').onclick=()=>{clearTimeout(speel);V.toon=0;bewaarV();renderVrij();});
@@ -547,7 +549,7 @@ const WALK=[
   {t:'1. 150 zetels',p:'De Tweede Kamer heeft <b>150 zetels</b>. Elke partij krijgt zetels naar verhouding van haar stemmen. Dat heet <b>evenredige vertegenwoordiging</b>: 10% van de stemmen geeft ongeveer 10% van de zetels.',b:{}},
   {t:'2. Tel de geldige stemmen',p:`In dit voorbeeld zijn er <b>${nl(UV.totaal)}</b> geldige stemmen. Een <b>blanco</b> stem (op niemand) en een <b>ongeldige</b> stem (fout ingevuld) tellen mee voor de opkomst, maar niet voor de zetels.`,b:{}},
   {t:'3. De kiesdeler',p:`De <b>kiesdeler</b> is het aantal stemmen voor één zetel: geldige stemmen ÷ 150.<br><span class="formule">${nl(UV.totaal)} ÷ 150 = ${nl(UKD)}</span>`,b:{}},
-  {t:'4. Volle zetels',p:`Deel de stemmen van elke partij door de kiesdeler. Rond <b>naar beneden</b> af. Partij A: ${nl(UITLEG[0])} ÷ ${nl(UKD)} = ${nl(UITLEG[0]/UKD,1)} → <b>${UV.volle[0]}</b> volle zetels. Samen zijn er ${UV.volle.reduce((a,b)=>a+b,0)} volle zetels.`,b:{zetels:UV.volle}},
+  {t:'4. Volle zetels',p:`Deel de stemmen van elke partij door de kiesdeler. Rond <b>naar beneden</b> af. Partij A: ${nl(UITLEG[0])} ÷ ${nl(UKD)} = ${nl(UITLEG[0]/UKD,1)} → <b>${UV.volle[0]}</b> volle zetels. Samen zijn er ${UV.volle.reduce((a,b)=>a+b,0)} volle zetels. Nog ${UV.restzetels} van de 150 zetels te verdelen.`,b:{zetels:UV.volle}},
   {t:'5. Geen kiesdeler, geen zetel',p:`Partij H heeft ${nl(UITLEG[7])} stemmen. Dat is minder dan de kiesdeler van ${nl(UKD)}. Partij H krijgt <b>geen zetel</b>, ook geen restzetel. De kiesdeler is dus ook de <b>kiesdrempel</b>.`,b:{zetels:UV.volle}},
   {t:'6. De eerste restzetel',p:`Er zijn nog <b>${UV.restzetels} restzetels</b>. Reken voor elke partij het <b>gemiddelde</b>: stemmen ÷ (zetels + 1). Partij B: ${nl(UITLEG[1])} ÷ ${UV.volle[1]+1} = ${nl(UV.stappen[0].gemiddelden[1],0)}. Dat is het grootste gemiddelde, dus Partij B krijgt de eerste restzetel.`,b:{zetels:UV.volle.map((v,i)=>i===1?v+1:v),rest:UV.volle.map((_,i)=>i===1?1:0),geel:1}},
   {t:'7. Alle restzetels',p:`Na elke restzetel reken je het gemiddelde van die partij opnieuw uit. Zo gaan de restzetels naar: <b>${restVolg}</b>. Nu zijn alle 150 zetels verdeeld.`,b:{zetels:UV.zetels,rest:UV.rest}},
@@ -555,8 +557,14 @@ const WALK=[
   {t:'9. Een meerderheid',p:`Een kabinet wil steun van de meerderheid van de Kamer: minstens <b>${MEERDERHEID} zetels</b>. Geen partij heeft dat alleen. Partij A, B en D hebben samen ${UV.zetels[0]+UV.zetels[1]+UV.zetels[3]} zetels. Zij kunnen samen een <b>coalitie</b> vormen.`,b:{zetels:[UV.zetels[0],UV.zetels[1],UV.zetels[3]],kleuren:[KLEUR[0],KLEUR[1],KLEUR[3]]},leg:[0,1,3]},
 ];
 let W=0,wspeel=null;
+function uitlegTabelStand(w,u){
+  if(w<3)return null;
+  const toon=w<5?0:w===5?1:u.restzetels;
+  const stand=tussenstand(u,toon);
+  return {...stand,toon,verdeeld:stand.z.reduce((a,b)=>a+b,0)};
+}
 function renderUitleg(){
-  const w=WALK[W];
+  const w=WALK[W],stand=uitlegTabelStand(W,UV);
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
@@ -567,11 +575,12 @@ function renderUitleg(){
       <li>Partij onder de kiesdeler? Dan <b>geen zetel</b>.</li>
       <li><b>Volle zetels</b> = stemmen ÷ kiesdeler, naar beneden afgerond.</li>
       <li><b>Restzetels</b>: één voor één naar het grootste gemiddelde, stemmen ÷ (zetels + 1).</li>
+      <li>Bij meer dan de helft van de stemmen maar hoogstens 75 zetels: één zetel extra, ten koste van de partij met het kleinste toegekende gemiddelde (Kieswet P 9).</li>
       <li><b>Meerderheid</b>: minstens ${MEERDERHEID} van de 150 zetels.</li></ol></section>
     <section class="card"><h2>Het voorbeeld</h2><div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th><th>÷ kiesdeler</th><th>Volle</th><th>Rest</th><th>Zetels</th></tr></thead><tbody>
-      ${UITLEG.map((v,i)=>`<tr class="${UV.gehaald[i]?'':'nee'}"><td>${naam(i)}</td><td>${nl(v)}</td><td>${nl(v/UKD,2)}</td><td>${UV.gehaald[i]?UV.volle[i]:'✗ 0'}</td><td>${UV.rest[i]?'+'+UV.rest[i]:''}</td><td><b>${UV.zetels[i]}</b></td></tr>`).join('')}
-      </tbody><tfoot><tr><td>Totaal</td><td>${nl(UV.totaal)}</td><td></td><td>${UV.volle.reduce((a,b)=>a+b,0)}</td><td>+${UV.restzetels}</td><td>150</td></tr></tfoot></table></div>
-      <p class="small">Dit voorbeeld kun je ook openen bij Vrij proberen. Daar kun je de stemmen veranderen.</p></section>`;
+      ${UITLEG.map((v,i)=>`<tr class="${W>=4&&!UV.gehaald[i]?'nee':''}"><td>${naam(i)}</td><td>${nl(v)}</td><td>${W<2?'—':nl(v/UKD,2)}</td><td>${stand?UV.volle[i]:'—'}</td><td>${W<5?'—':stand.r[i]?'+'+stand.r[i]:'0'}</td><td><b>${stand?stand.z[i]:'—'}</b></td></tr>`).join('')}
+      </tbody><tfoot><tr><td>Totaal</td><td>${nl(UV.totaal)}</td><td></td><td>${stand?UV.volle.reduce((a,b)=>a+b,0):'—'}</td><td>${W<5?'—':'+'+stand.toon}</td><td>${stand?stand.verdeeld:'—'}</td></tr></tfoot></table></div>
+      <p class="small">${!stand?'Eerst bereken je de kiesdeler. De zetelkolommen volgen daarna.':stand.verdeeld<150?`${stand.verdeeld} van de 150 zetels verdeeld. Nog ${150-stand.verdeeld} te verdelen.`:'Alle 150 zetels verdeeld.'}</p><p class="small">Dit voorbeeld kun je ook openen bij Vrij proberen. Daar kun je de stemmen veranderen.</p></section>`;
   kamer(w.b);
   legenda((w.leg||(w.b.zetels?UITLEG.map((_,i)=>i).filter(i=>UV.zetels[i]):[])).map(i=>({i,tekst:`${naam(i)}${w.b.zetels?': '+(w.leg?UV.zetels[i]:w.b.zetels[i]):''}`})));
   caption(w.t,w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');

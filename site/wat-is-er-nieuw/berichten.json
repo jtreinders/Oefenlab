@@ -1,5 +1,55 @@
 [
   {
+    "id": "audit-2512-nieuws",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Nieuws en nepnieuws: controleer bedoeling en context",
+    "omschrijving": "Een fout bericht bewijst niet dat iemand wil misleiden. Controleer ook de oorspronkelijke datum en context van een foto.",
+    "onderdeel": "Nieuws en nepnieuws",
+    "url": "maatschappijleer/nieuws/"
+  },
+  {
+    "id": "audit-2512-nt2-uitleg-start",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Nederlands leren: eerst luisteren, dan kijken en zelf doen",
+    "omschrijving": "Elke route begint met een bestaande opname en maximaal drie herkenbare steunwoorden.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    "id": "audit-2512-lezen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Teksten lezen: onderwerp, kernzin en hoofdgedachte",
+    "omschrijving": "Bekijk één tekst met verschillende markeringen en oefen het onderscheid tussen onderwerp, kernzin en hoofdgedachte.",
+    "onderdeel": "Teksten lezen",
+    "url": "nederlands/lezen/index.html"
+  },
+  {
+    "id": "audit-2512-korfbal-verdedigd",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Korfbal: verdedigd schieten herkennen",
+    "omschrijving": "Vergelijk twee situaties waarin alleen de positie van de verdediger verandert.",
+    "onderdeel": "Korfbal",
+    "url": "lo/korfbal/index.html"
+  },
+  {
+    "id": "audit-2512-klankmaker",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Klankmaker: vergelijk de lipvorm bij ie en uu",
+    "omschrijving": "Houd de tongstand gelijk en verander de lipopening. Luister naar het verschil.",
+    "onderdeel": "Klankmaker",
+    "url": "nederlands/taallabs/klankmaker/index.html"
+  },
+  {
     "id": "audit-2512-hockey-doelpunt",
     "publicatiedatum": "2026-12-25",
     "vak": "lichamelijke-opvoeding",
