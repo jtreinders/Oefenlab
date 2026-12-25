@@ -60,3 +60,7 @@
   #beeld[data-werkvorm="vrij"] .q-terug-uitleg,
   #beeld[data-werkvorm="uitleg"] .q-terug-vrij { display: none; }
 }
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
+.tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}

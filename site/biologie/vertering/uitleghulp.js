@@ -1,6 +1,11 @@
 /* Vertering, opname en lever — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { blokjesAnimatie } from './meer-oppervlak.js';
+
+/* Animatie bij Meer oppervlak: een blokje valt uiteen in 8 en dan in 64 blokjes (zie ./meer-oppervlak.js). Eigen getallen, niet die van de oefenvragen. */
+blokjesAnimatie('meer-oppervlak');
+
 export const HULP = {
   /* ---------- Voeding ---------- */
   'v-stoffen': {
@@ -208,11 +213,12 @@ export const HULP = {
   },
   'k-oppervlak': {
     snap: `<p>Lipase lost niet op in vet. Het kan alleen knippen aan de <b>buitenkant</b> van een druppel. Meer buitenkant betekent sneller knippen.</p>
-<p>Neem een blokje kaas met ribben van 2 cm.</p>
+<p>Neem een blokje kaas met ribben van 2 cm. Snijd het in 8 blokjes en daarna in 64. De hoeveelheid kaas blijft gelijk. Let op de teller.</p>
+<div data-uh-anim="meer-oppervlak"></div>
+<p>Zo reken je het na:</p>
 <p class="uh-som">oppervlak = 6 vlakken × 2 × 2 = 24 cm²</p>
-<p>Snijd het in 8 blokjes met ribben van 1 cm. De hoeveelheid kaas is gelijk.</p>
 <p class="uh-som">oppervlak = 8 blokjes × 6 vlakken × 1 × 1 = 48 cm²</p>
-<p>Bij elke snede komen er nieuwe snijvlakken bij. Die waren eerst binnenkant, nu buitenkant.</p>`,
+<p>Bij elke snede komen er nieuwe snijvlakken bij. Die waren eerst binnenkant, nu buitenkant. Een vetdruppel die uiteenvalt krijgt op dezelfde manier meer buitenkant.</p>`,
     meer: `<p>Voor bolletjes geldt een vaste regel. Verdeel je één druppel in n even grote druppels, dan wordt het totale oppervlak ∛n keer zo groot.</p>
 <div class="tabelvak"><table><thead><tr><th>aantal druppels</th><th>straal</th><th>oppervlak</th></tr></thead><tbody>
 <tr><td>1</td><td>1</td><td>1 ×</td></tr><tr><td>125</td><td>1/5</td><td>5 ×</td></tr><tr><td>1000</td><td>1/10</td><td>10 ×</td></tr></tbody></table></div>

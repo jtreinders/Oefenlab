@@ -40,6 +40,10 @@
 .vrijform select,.vrijform input:not([type=checkbox]){width:100%;min-height:44px}
 @media (max-width:880px){body.vraag-actief .stage{height:260px}}
 @media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
+.tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
