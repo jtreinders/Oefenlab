@@ -14023,5 +14023,24 @@
       "nederlands/taallabs/nt2/app.js",
       "nederlands/taallabs/nt2/uitleg-start.js"
     ]
+  },
+  {
+    "id": "audit-2512-nieuws",
+    "publicatiedatum": null,
+    "titel": "Nieuws en nepnieuws: controleer bedoeling en context",
+    "omschrijving": "Een fout bericht bewijst niet dat iemand wil misleiden. Controleer ook de oorspronkelijke datum en context van een foto.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/nieuws/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2329
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/nieuws/index.html"
+    ]
   }
 ]
