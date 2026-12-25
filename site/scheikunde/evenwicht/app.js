@@ -418,11 +418,11 @@ const WALK = [
   {uid: 'ev-voorwaarde', t: 'De evenwichtsvoorwaarde', id: 'no2', van: 'evenwicht', p: 'Bij evenwicht geldt: [N₂O₄] / [NO₂]² = K. Boven de streep staan de reactieproducten, onder de streep de beginstoffen. De coëfficiënt wordt een macht. Vaste stoffen en vloeistoffen tellen als 1. De breuk heet de <b>concentratiebreuk Q</b>. Bij evenwicht is <b>Q = K</b>.'},
   {uid: 'ev-ligging', t: 'Ligging van het evenwicht', id: 'no2', van: 'evenwicht', Tc: 25, p: 'De waarde van K zegt waar het evenwicht ligt. Is K ≫ 1, dan is er bij evenwicht veel meer product: het evenwicht <b>ligt rechts</b>. Is K ≪ 1, dan ligt het links. Bij 25 °C is K hier ongeveer 170: bijna alles is N₂O₄.'},
   {uid: 'ev-concentratie', t: 'Meer NO₂ erbij', id: 'no2', van: 'evenwicht', v: {soort: 'conc', stof: 'no2', d: 8}, p: 'Je voegt NO₂ toe. Nu is Q kleiner dan K. De heengaande reactie gaat tijdelijk sneller, tot Q weer gelijk is aan K. Het evenwicht <b>verschuift naar rechts</b>. K blijft gelijk.'},
-  {uid: 'ev-volume', t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert en alle concentraties verdubbelen. Omdat [NO₂] in het kwadraat staat, wordt Q kleiner dan K. Het evenwicht verschuift naar de kant met de <b>minste gasdeeltjes</b>: rechts.'},
+  {uid: 'ev-volume', t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert. <b>Direct na de verandering</b>, nog voordat de reactie tijd heeft om te verschuiven, verdubbelen de concentraties. Kijk in het vat en naar Q en K. Bij dezelfde temperatuur blijft K gelijk.'},
   {uid: 'ev-edelgas', t: 'Een edelgas erbij', id: 'no2', van: 'evenwicht', v: {soort: 'edelgas'}, p: 'Je voegt neon toe, maar het volume blijft gelijk. Neon reageert niet mee. De concentraties van NO₂ en N₂O₄ veranderen niet, dus Q ook niet. Er is <b>geen verschuiving</b>.'},
   {uid: 'ev-temperatuur', t: 'Temperatuur hoger', id: 'no2', van: 'evenwicht', v: {soort: 'temp', Tc: 90}, p: 'De heengaande reactie is exotherm (ΔE &lt; 0). Bij verwarmen wordt <b>K kleiner</b>; Q blijft eerst gelijk. Het evenwicht verschuift naar de <b>endotherme kant</b>: links. Het mengsel wordt bruiner. Er stelt zich een nieuw evenwicht in met een nieuwe K.'},
   {uid: 'ev-katalysator', t: 'Een katalysator', id: 'no2', van: 'evenwicht', gm: 'snel', v: {soort: 'kat', aan: true}, p: 'Een katalysator maakt s→ én s← even veel groter. Q en K veranderen niet: het evenwicht <b>verschuift niet</b>. Wel wordt de <b>insteltijd korter</b>.'},
-  {uid: 'ev-evenveel', t: 'Evenveel gasdeeltjes', id: 'hi', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'Bij H₂ + I₂ ⇌ 2 HI staan links en rechts evenveel gasdeeltjes. Een kleiner volume verandert Q dan niet. Het evenwicht <b>verschuift niet</b>, ook al worden alle concentraties groter.'},
+  {uid: 'ev-evenveel', t: 'Evenveel gasdeeltjes', id: 'hi', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'Bij H₂ + I₂ ⇌ 2 HI verdubbelen de concentraties ook als het volume halveert. Links en rechts staan evenveel mol gas. Reken na waarom Q nu gelijk blijft, ook al veranderen de concentraties.'},
   {uid: 'ev-verdunnen', t: 'Verdunnen', id: 'fescn', van: 'evenwicht', v: {soort: 'volume', V: 0.2}, p: 'Verdun je een oplossing, dan worden alle concentraties kleiner. Links staan twee opgeloste deeltjes, rechts één. Q wordt groter dan K en het evenwicht verschuift naar de kant met de <b>meeste deeltjes</b>: links. De kleur wordt lichter dan door alleen verdunnen.'},
   {uid: 'ev-weghalen', t: 'Een stof weghalen', id: 'fescn', van: 'evenwicht', v: {soort: 'conc', stof: 'fe3', d: -5}, p: 'Met een beetje natronloog slaat een deel van de Fe³⁺ neer. [Fe³⁺] daalt, Q wordt groter dan K en het evenwicht verschuift naar <b>dezelfde kant</b>: links. Haal je een stof steeds weg, dan kan de reactie aflopend worden.'},
   {uid: 'ev-delta-g', t: 'Q, K en ΔG', hbo: true, id: 'no2', van: 'links', p: 'De Gibbs-energie van de reactie hangt af van Q: <b>ΔG = RT·ln(Q/K)</b>. Is Q &lt; K, dan is ΔG &lt; 0 en verloopt de heenreactie vanzelf. Bij evenwicht is ΔG = 0. Kijk onder het vat hoe ΔG naar 0 gaat.'},
@@ -438,11 +438,27 @@ function gaStap(i) {
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
 function stopSpeel() { clearInterval(speel); speel = null; }
+// De breuk direct na de verstoring: de hoeveelheden zijn nog gelijk, T blijft gelijk.
+function volumeBreuk(w) {
+  if (w.v?.soort !== 'volume' || !['no2', 'hi'].includes(w.id)) return '';
+  const no2 = w.id === 'no2';
+  const breuk = (boven, onder) => `<span class="frac" role="img" aria-label="${esc(boven)} gedeeld door ${esc(onder)}"><span aria-hidden="true">${boven}</span><span aria-hidden="true">${onder}</span></span>`;
+  const oud = no2 ? breuk('[N₂O₄]', '[NO₂]²') : breuk('[HI]²', '[H₂] · [I₂]');
+  const nieuw = no2 ? breuk('2 · [N₂O₄]', '(2 · [NO₂])²') : breuk('(2 · [HI])²', '(2 · [H₂]) · (2 · [I₂])');
+  const factor = no2 ? breuk('2', '4') : breuk('4', '4');
+  return `<div class="qvolume">
+    <p><b>Vóór:</b> Q = ${oud} = K</p>
+    <p><b>Direct na halveren:</b> Q = ${nieuw} = ${factor} · K</p>
+    <p><b>Daarna:</b> ${no2 ? 'Q is de helft van K. Er ontstaat netto N₂O₄, tot Q weer gelijk is aan K. Het evenwicht verschuift naar rechts.' : 'Q is nog steeds gelijk aan K. Er is geen netto omzetting door deze volumeverandering: het evenwicht verschuift niet.'}</p>
+    <p class="small">De breuken gebruiken de concentraties van vóór de ingreep. K blijft gelijk omdat de temperatuur niet verandert. De deeltjes in het vat schommelen rond het berekende evenwicht.</p>
+    <details><summary>Zelfcheck: wat als je het volume juist verdubbelt?</summary><p>${no2 ? 'Alle concentraties halveren. Q wordt tweemaal K, dus het evenwicht verschuift naar links.' : 'Alle concentraties halveren. Zowel teller als noemer worden vier keer zo klein. Q blijft gelijk aan K; er is geen verschuiving.'}</p></details>
+  </div>`;
+}
 function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p>${volumeBreuk(w)}</div>
     ${UitlegHulp.html(w.uid, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>De evenwichtsvoorwaarde</h2>

@@ -191,3 +191,48 @@ test('Toetslab-bank evenwicht: rekenantwoorden onafhankelijk nagerekend', async 
   assert.equal(JSON.stringify(getallen.map(q => q.id).sort()), JSON.stringify(Object.keys(na).sort()));
   for (const q of getallen) assert.ok(Math.abs(q.a - na[q.id]) <= Math.abs(na[q.id]) * 0.005, `${q.id}: ${q.a} ≠ ${na[q.id]}`);
 });
+
+test('uitleg volume: directe Q-factoren en herstel volgen het bestaande rekenmodel', () => {
+  for (const [id, factor, verschuiving] of [['no2', .5, 'rechts'], ['hi', 1, 'geen']]) {
+    const r = M.REACTIES[id], T = M.kelvin(r.T.start);
+    const voor = M.evenwicht(r, {...r.start}, r.V0, T), KK = M.K(r, T);
+    dichtbij(M.Q(r, voor, r.V0), KK, 1e-6);
+    dichtbij(M.Q(r, voor, r.V0 / 2) / KK, factor, 1e-6);
+    dichtbij(M.Q(r, voor, r.V0 * 2) / KK, 1/factor, 1e-6);
+    assert.equal(M.richting(M.Q(r, voor, r.V0/2), KK), verschuiving);
+    const na = M.evenwicht(r, {...voor}, r.V0/2, T);
+    dichtbij(M.Q(r, na, r.V0/2), KK, 1e-6);
+    if(id==='no2')assert.ok(na.n2o4>voor.n2o4);
+    else for(const stof of M.stoffenVan(r)) dichtbij(na[stof],voor[stof],1e-6);
+  }
+});
+test('uitleg volume: alleen de twee gasstappen tonen de blijvende breuk en zelfcheck', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const app=readFileSync(new URL('../../site/scheikunde/evenwicht/app.js',import.meta.url),'utf8');
+  const src=app.slice(app.indexOf('const WALK = ['),app.indexOf("document.addEventListener('keydown', e => {",app.indexOf('const WALK = [')));
+  const nodes=new Map();
+  const $=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',querySelectorAll:()=>[]});return nodes.get(s);};
+  const {runInNewContext}=await import('node:vm');
+  const {HULP}=await import('../../site/scheikunde/evenwicht/uitleghulp.js');
+  const context={window:{},document:{getElementById:()=>({}),addEventListener:()=>{},querySelectorAll:()=>[]},addEventListener:()=>{}};
+  runInNewContext(readFileSync(new URL('../../site/gedeeld/uitleghulp.js',import.meta.url),'utf8'),context);
+  const UitlegHulp=context.window.UitlegHulp;
+  const run=new Function('$','esc','uHTML','NIV','UitlegHulp','HULP',src+'\nreturn {walk, volumeBreuk, toon:i=>{W=i;renderUitleg();return $("#left").innerHTML;}};');
+  for(const niv of ['havo','hbo']){
+    const o=run($,String,()=>'',niv,UitlegHulp,HULP);
+    const steps=o.walk();
+    for(let i=0;i<steps.length;i++){
+      const w=steps[i], html=o.toon(i);
+      if(w.id==='no2'&&w.v?.soort==='volume'){
+        assert.match(html,/2 · \[N₂O₄\] gedeeld door \(2 · \[NO₂\]\)²/);
+        assert.match(html,/2 gedeeld door 4/);
+        assert.match(html,/Q is de helft van K/);
+        assert.match(html,/Zelfcheck/);
+      }else if(w.id==='hi'&&w.v?.soort==='volume'){
+        assert.match(html,/4 gedeeld door 4/);
+        assert.match(html,/Q is nog steeds gelijk aan K/);
+        assert.match(html,/Zelfcheck/);
+      }else assert.doesNotMatch(html,/class="qvolume"/);
+    }
+  }
+});
