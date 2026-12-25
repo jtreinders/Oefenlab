@@ -155,6 +155,20 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *PCR in drie rondes* (DNA kopiëren en lezen, stap PCR, onder *Leg me meer uit*): één stuk DNA met een gele strook tussen twee
+  primers. Elke ronde gaan de strengen los, hecht op elke streng een primer en groeit daar een nieuwe streng uit, tot het eind van
+  het voorbeeld. Een teller telt de strengen per soort: oorspronkelijk, aan één kant te lang, precies tussen de primers. De code en
+  het rekenmodel staan in `site/biologie/dna-kopieren/pcr-rondes.js` (in de map van het lab, want ze hoort bij één lab); het lab
+  registreert haar met `pcrAnimatie(naam)`. Het model kent alleen de regel voor één kopie; de aantallen zijn geteld.
+  Ze zijn vastgelegd in `bronnen/tests/pcr-rondes.test.mjs`.
+- *De spierpomp* (Haarvaten, lymfe en stolling, stappen Kleppen in aders en Vooruit): een vat met twee kleppen boven elkaar en een
+  spier ernaast. De spier knijpt: de druk tussen de kleppen stijgt, de onderste klep wordt dichtgeduwd en de bovenste gaat open.
+  De spier ontspant: de bovenste klep valt dicht, de onderste gaat open en het vat vult zich van onderaf. De code en het rekenmodel
+  staan in `site/biologie/haarvaten/spierpomp.js` (in de map van het lab, want ze hoort bij één lab); het lab registreert haar twee
+  keer met `pompAnimatie(naam, instelling)`: voor de ader en, met de instelling `LYMFE`, voor het lymfevat. De klepregel zelf, de
+  heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
+  nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
+  De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
 - *Hoeveel stukken?* (DNA veranderen en veredelen, stap Hoeveel stukken?): een ring en een rechte streng DNA naast elkaar. Ze krijgen
   dezelfde zes knippen, één voor één, op dezelfde plekken; een schaar wijst de plek aan. Onder elk staat een teller. De eerste knip
   maakt de ring alleen open, daarna loopt de ring één stuk achter. De code en de rekenregel staan in het lab zelf,
@@ -163,5 +177,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   aantal knippen. De tellers zijn het aantal getekende stukken; de rekenregel (`aantal`) is vastgelegd in
   `bronnen/tests/stukken-tellen.test.mjs`, ook tegen `stukkenRond` en `stukkenRecht` van het lab.
 
-Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle zeventien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
