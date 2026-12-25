@@ -13792,7 +13792,7 @@
   },
   {
     "id": "audit-2512-industrie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Industriële revolutie: historische foto en model onderscheiden",
     "omschrijving": "Bekijk een authentieke bronfoto uit 1908 in de Verenigde Staten en onderscheid de modeluitkomst van historische wetgeving.",
     "vak": "geschiedenis",
@@ -13803,19 +13803,13 @@
     "prs": [
       2313
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "geschiedenis/industriele-revolutie/app.js",
-      "geschiedenis/industriele-revolutie/historisch-beeld.js",
-      "geschiedenis/industriele-revolutie/oefenen.js",
-      "geschiedenis/industriele-revolutie/beeld/bron-hine-whitnel-1908.jpg",
-      "geschiedenis/industriele-revolutie/beeld.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 15c27487786af8c328e717104bfcd7b1d674c3cd, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-proefjes",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Proefjes: oppervlaktespanning bij peper en paperclip",
     "omschrijving": "Voorspel wat er gebeurt, bekijk daarna het beeld en vergelijk het met een echte bronfoto. De uitleg maakt duidelijk wat je wel en niet direct ziet.",
     "vak": "proefjes",
@@ -13826,19 +13820,13 @@
     "prs": [
       2314
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "proefjes/index.html",
-      "proefjes/proefjes.js",
-      "proefjes/beeld/bronnen.csv",
-      "proefjes/beeld/drijvende-paperclip-na.webp",
-      "proefjes/proefbeelden.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 15c27487786af8c328e717104bfcd7b1d674c3cd, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-binas-zelfcheck",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Oefenen in Binas: zoek, lees en controleer",
     "omschrijving": "Controleer de editie, tabel, rij, kolomfactor en eenheid bij het voorbeeld met koper.",
     "vak": "natuurkunde",
@@ -13849,15 +13837,13 @@
     "prs": [
       2316
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/oefenen-in-binas/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 99db02013cc79732e7f89a737662c5f032f326b6, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-coalitie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Verkiezingen: wanneer heeft een coalitie een meerderheid?",
     "omschrijving": "Vergelijk 75 met 76 zetels van de 150: één zetel maakt het verschil.",
     "vak": "maatschappijleer",
@@ -13868,15 +13854,13 @@
     "prs": [
       2317
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/verkiezingen/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b5e745eca002f6b2ba63eae3dbd31b0b94a68375, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-rijksbegroting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Rijksbegroting: een kleiner tekort is nog geen overschot",
     "omschrijving": "Vergelijk inkomsten en uitgaven in een eenvoudig voorbeeld. Zie waarom een bezuiniging een tekort kan verkleinen.",
     "vak": "maatschappijleer",
@@ -13887,11 +13871,9 @@
     "prs": [
       2318
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/rijksbegroting/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b5e745eca002f6b2ba63eae3dbd31b0b94a68375, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-2512-bestuurslagen",
