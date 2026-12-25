@@ -14476,5 +14476,25 @@
       "biologie/dna-kopieren/pcr-rondes.js",
       "biologie/dna-kopieren/uitleghulp.js"
     ]
+  },
+  {
+    "id": "uitleghulp-animatie-nad-taxis",
+    "publicatiedatum": null,
+    "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap NAD⁺ raakt op een korte animatie. Taxi's rijden heen en weer tussen de glycolyse en het mitochondrium. Als de zuurstof op is, blijven de volle taxi's in een rij staan en loopt de glycolyse vast.",
+    "vak": "biologie",
+    "lab": "biologie/dissimilatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2396
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/nad-taxis.js",
+      "biologie/dissimilatie/uitleghulp.js"
+    ]
   }
 ]
