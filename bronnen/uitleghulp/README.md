@@ -155,6 +155,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Overal is de buis even hoog: een lengte is een volume. De code en het rekenmodel staan in het lab zelf,
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
+- *Hoeveel stukken?* (DNA veranderen en veredelen, stap Hoeveel stukken?): een ring en een rechte streng DNA naast elkaar. Ze krijgen
+  dezelfde zes knippen, één voor één, op dezelfde plekken; een schaar wijst de plek aan. Onder elk staat een teller. De eerste knip
+  maakt de ring alleen open, daarna loopt de ring één stuk achter. De code en de rekenregel staan in het lab zelf,
+  `site/biologie/dna-veranderen/stukken.js`; het lab registreert de animatie met `stukkenAnimatie(naam, instelling)`. De instelling
+  bevat de namen onder de tekeningen en `model.plekken`: de knippen, in de volgorde waarin ze vallen. Het aantal fasen volgt uit het
+  aantal knippen. De tellers zijn het aantal getekende stukken; de rekenregel (`aantal`) is vastgelegd in
+  `bronnen/tests/stukken-tellen.test.mjs`, ook tegen `stukkenRond` en `stukkenRecht` van het lab.
 
-Alle veertien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle vijftien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
