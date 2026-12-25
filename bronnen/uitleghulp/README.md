@@ -177,6 +177,14 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
   *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
   zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
+
+- *De raaklijn* (Natuurwetten en modellen, stap De raaklijn): een grafiek van een voorwerp dat optrekt (x = 0,2·t²) met een lijn door
+  twee punten. De punten schuiven naar t = 2 s toe en de lijn draait mee, tot hij de raaklijn is. De steilheid van de lijn staat
+  er steeds bij: van 1,20 m/s naar 0,80 m/s. Een balk op de tijd-as laat zien hoe kort het stuk tussen de punten nog is. De code
+  en het rekenmodel staan in `site/natuurkunde/natuurwetten-modellen/raaklijn.js`; het lab registreert de animatie met
+  `raaklijnAnimatie(naam, instelling)`. De instelling `model` bevat de grafiek (a), het moment, hoe ver de punten links en rechts
+  liggen en de afstand in elk van de zes beelden. De steilheden worden nergens ingevuld: ze zijn Δx/Δt tussen de twee punten, en
+  zijn vastgelegd in `bronnen/tests/raaklijn.test.mjs` (ook tegen de oefenvraag over de raaklijn).
 - *Annihilatie en impuls* (Kern- en deeltjesprocessen, stap Impuls, onder *Leg me meer uit*): een elektron en een positron vliegen
   op elkaar af en verdwijnen, gezien vanuit het standpunt waarin ze samen stilstaan. Boven het toneel met de impulspijlen, onder
   een balans met drie regels (vóór, na met één foton, na met twee fotonen) waarin de pijlen kop aan staart komen te staan. Met één
@@ -186,5 +194,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   fotonen is nergens ingevuld: ze volgt uit behoud van energie en impuls. De getallen zijn vastgelegd in
   `bronnen/kern-deeltjesprocessen/tests/annihilatie.test.mjs`.
 
-Alle achttien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle negentien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
