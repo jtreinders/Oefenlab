@@ -14478,6 +14478,105 @@
     ]
   },
   {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-spierpomp",
+    "publicatiedatum": null,
+    "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Kleppen in aders en Vooruit een korte animatie. Een spier knijpt in het vat: de onderste klep gaat dicht en de bovenste open. Je ziet aan de drukken waarom.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2368
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/spierpomp.js",
+      "biologie/haarvaten/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2376
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": null,
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2374
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/raaklijn.js",
+      "natuurkunde/natuurwetten-modellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": null,
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2370
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-nad-taxis",
     "publicatiedatum": null,
     "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
