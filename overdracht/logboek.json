@@ -13835,5 +13835,24 @@
       "proefjes/beeld/drijvende-paperclip-na.webp",
       "proefjes/proefbeelden.js"
     ]
+  },
+  {
+    "id": "audit-2512-binas-zelfcheck",
+    "publicatiedatum": null,
+    "titel": "Oefenen in Binas: zoek, lees en controleer",
+    "omschrijving": "Controleer de editie, tabel, rij, kolomfactor en eenheid bij het voorbeeld met koper.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/oefenen-in-binas/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2316
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/oefenen-in-binas/index.html"
+    ]
   }
 ]
