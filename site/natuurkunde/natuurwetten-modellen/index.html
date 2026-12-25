@@ -53,6 +53,10 @@
 .echtbeeld figcaption{font-size:.95rem;max-width:68ch}
 .echtbeeld .bron{font-size:.8rem;color:var(--muted)}
 @media (max-width:700px){.stage.echt-aan{height:auto!important;aspect-ratio:auto!important;min-height:0!important}.stage.echt-aan>canvas,.stage.echt-aan>.stage-msg{display:none}.echtbeeld{position:static;grid-template-rows:auto auto auto auto}.echtbeeld img{height:auto;max-height:60vh}}
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
+.tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 <script src="../../gedeeld/animatie-bediening.js"></script>
@@ -111,6 +115,8 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import { maakKernbeeld, PROEF_ELEMENTEN } from '../../gedeeld/kernbeeld.js';
 import { voertuigDefs, teken as tekenVoertuig } from '../../gedeeld/voertuigen.js';
 import { tekenHemellichaam } from '../gravitatielab/planeten.js';
@@ -883,42 +889,42 @@ function bindDeeltjes(s) { const werk = () => { $('#dnO').textContent = V.N; $('
    ===================================================================== */
 const REEKSEN = [
   { n: 'Verbanden en schaalwetten', stappen: [
-    { t: 'Drie verbanden', p: 'Bij <b>recht evenredig</b> wordt y twee keer zo groot als x twee keer zo groot wordt. Bij <b>omgekeerd evenredig</b> twee keer zo klein. Bij de <b>kwadratenwet</b> vier keer zo klein: y ∝ 1/x².', sc: { type: 'drieverbanden' } },
-    { t: 'Een schaalwet', p: 'Vergroot je iets in alle richtingen met factor k, dan worden oppervlakken k² en volumes k³ keer zo groot. Een <b>schaalwet</b> zegt met welke macht van de lengte een grootheid groeit.', sc: { type: 'schaal', obj: 'bol', k: 2 } },
-    { t: 'Kiezelsteentjes', p: 'Een volwassene is een vergrote kleuter. De massa groeit met l³, de voetzolen met l². De druk p = F/A groeit dus met l³/l² = <b>l</b>. Daarom doen de steentjes een volwassene meer pijn.', sc: { type: 'schaal', obj: 'persoon', k: 2 } },
-    { t: 'Substitutie', p: 'Vul de ene formule in de andere in: <b>substitutie</b>. Satelliet vlak boven een planeet: r³/T² = GM/4π² met M = ρ·4/3·πR³ en r ≈ R. R³ valt weg: T hangt alleen af van de dichtheid.', sc: { type: 'schaal', obj: 'satelliet', k: 2.5 } },
-    { t: 'Kernfusie op grote schaal', p: 'In een tokamak groeit de energieproductie met het volume (k³) en het verlies met het buitenoppervlak (k²). De verhouding groeit met <b>k</b>: daarom wordt ITER zo groot gebouwd.', sc: { type: 'schaal', obj: 'tokamak', k: 2 } }] },
+    { id: 'vs-drie-verbanden', t: 'Drie verbanden', p: 'Bij <b>recht evenredig</b> wordt y twee keer zo groot als x twee keer zo groot wordt. Bij <b>omgekeerd evenredig</b> twee keer zo klein. Bij de <b>kwadratenwet</b> vier keer zo klein: y ∝ 1/x².', sc: { type: 'drieverbanden' } },
+    { id: 'vs-schaalwet', t: 'Een schaalwet', p: 'Vergroot je iets in alle richtingen met factor k, dan worden oppervlakken k² en volumes k³ keer zo groot. Een <b>schaalwet</b> zegt met welke macht van de lengte een grootheid groeit.', sc: { type: 'schaal', obj: 'bol', k: 2 } },
+    { id: 'vs-kiezels', t: 'Kiezelsteentjes', p: 'Een volwassene is een vergrote kleuter. De massa groeit met l³, de voetzolen met l². De druk p = F/A groeit dus met l³/l² = <b>l</b>. Daarom doen de steentjes een volwassene meer pijn.', sc: { type: 'schaal', obj: 'persoon', k: 2 } },
+    { id: 'vs-substitutie', t: 'Substitutie', p: 'Vul de ene formule in de andere in: <b>substitutie</b>. Satelliet vlak boven een planeet: r³/T² = GM/4π² met M = ρ·4/3·πR³ en r ≈ R. R³ valt weg: T hangt alleen af van de dichtheid.', sc: { type: 'schaal', obj: 'satelliet', k: 2.5 } },
+    { id: 'vs-kernfusie', t: 'Kernfusie op grote schaal', p: 'In een tokamak groeit de energieproductie met het volume (k³) en het verlies met het buitenoppervlak (k²). De verhouding groeit met <b>k</b>: daarom wordt ITER zo groot gebouwd.', sc: { type: 'schaal', obj: 'tokamak', k: 2 } }] },
   { n: 'Grafiek rechtmaken', stappen: [
-    { t: 'Een kromme', p: 'Je meet de periode T van een slinger bij verschillende lengtes l. De punten liggen op een kromme. Is het een wortelverband? Dat zie je niet met het oog.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y' } },
-    { t: 'Coördinatentransformatie', p: 'De theorie: T = 2π·√(l/g), dus T² = (4π²/g)·l. Zet je <b>T² tegen l</b> uit, dan hoort er een rechte lijn door de oorsprong uit te komen.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²' } },
-    { t: 'De richtingscoëfficiënt', p: 'Trek de beste lijn door de oorsprong. De rc is 4π²/g. Bepaal de rc met een punt ver op de lijn (niet met een losse meetwaarde) en reken g uit.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²', lijn: true } },
-    { t: 'Exponentieel: neem de log', p: 'Onder water neemt rood licht exponentieel af: I = I₀·(½)^(d/d½). Neem links en rechts de log: log(I₀/I) = (log 2/d½)·d. Dat is weer een rechte lijn door de oorsprong.', sc: { type: 'verband', data: 'water', tx: 'x', ty: 'log(y₀/y)', lijn: true } },
-    { t: 'Vergelijkingen oplossen', p: 'Doe links en rechts van het =-teken steeds hetzelfde, in kleine stapjes. Een kwadraat haal je weg met een wortel, een exponent met de log. Reken eerst om naar SI-eenheden.', sc: { type: 'vergelijking', soort: 'kwadratisch' } }] },
+    { id: 'gr-kromme', t: 'Een kromme', p: 'Je meet de periode T van een slinger bij verschillende lengtes l. De punten liggen op een kromme. Is het een wortelverband? Dat zie je niet met het oog.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y' } },
+    { id: 'gr-transformatie', t: 'Coördinatentransformatie', p: 'De theorie: T = 2π·√(l/g), dus T² = (4π²/g)·l. Zet je <b>T² tegen l</b> uit, dan hoort er een rechte lijn door de oorsprong uit te komen.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²' } },
+    { id: 'gr-rc', t: 'De richtingscoëfficiënt', p: 'Trek de beste lijn door de oorsprong. De rc is 4π²/g. Bepaal de rc met een punt ver op de lijn (niet met een losse meetwaarde) en reken g uit.', sc: { type: 'verband', data: 'slinger', tx: 'x', ty: 'y²', lijn: true } },
+    { id: 'gr-log', t: 'Exponentieel: neem de log', p: 'Onder water neemt rood licht exponentieel af: I = I₀·(½)^(d/d½). Neem links en rechts de log: log(I₀/I) = (log 2/d½)·d. Dat is weer een rechte lijn door de oorsprong.', sc: { type: 'verband', data: 'water', tx: 'x', ty: 'log(y₀/y)', lijn: true } },
+    { id: 'gr-oplossen', t: 'Vergelijkingen oplossen', p: 'Doe links en rechts van het =-teken steeds hetzelfde, in kleine stapjes. Een kwadraat haal je weg met een wortel, een exponent met de log. Reken eerst om naar SI-eenheden.', sc: { type: 'vergelijking', soort: 'kwadratisch' } }] },
   { n: 'Raaklijn en afgeleide', stappen: [
-    { t: 'De raaklijn', p: 'In een (u,t)-diagram is de snelheid op één moment de <b>steilheid van de raaklijn</b>: Δu/Δt van die lijn. Kies twee punten ver uit elkaar op de raaklijn.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true } },
-    { t: 'De afgeleide', p: 'Met de afgeleide reken je die steilheid uit. Bij u(t) = A·sin(2π·t/T) is v(t) = (2π·A/T)·cos(2π·t/T). De groene grafiek is de afgeleide.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true, afgeleide: true } },
-    { t: 'De top', p: 'In een top van de grafiek is de raaklijn horizontaal. Daar is de afgeleide nul: de trilling staat even stil.', sc: { type: 'raak', fun: 'sinus', t: 1, raak: true, afgeleide: true } },
-    { t: 'Optrekken', p: 'Bij x(t) = 0,75·t² is v(t) = 1,5·t: de raaklijn wordt steeds steiler. De afgeleide van een kwadratisch verband is een rechte lijn.', sc: { type: 'raak', fun: 'kwadraat', t: 4, raak: true, afgeleide: true } }] },
+    { id: 'ra-raaklijn', t: 'De raaklijn', p: 'In een (u,t)-diagram is de snelheid op één moment de <b>steilheid van de raaklijn</b>: Δu/Δt van die lijn. Kies twee punten ver uit elkaar op de raaklijn.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true } },
+    { id: 'ra-afgeleide', t: 'De afgeleide', p: 'Met de afgeleide reken je die steilheid uit. Bij u(t) = A·sin(2π·t/T) is v(t) = (2π·A/T)·cos(2π·t/T). De groene grafiek is de afgeleide.', sc: { type: 'raak', fun: 'sinus', t: 2, raak: true, afgeleide: true } },
+    { id: 'ra-top', t: 'De top', p: 'In een top van de grafiek is de raaklijn horizontaal. Daar is de afgeleide nul: de trilling staat even stil.', sc: { type: 'raak', fun: 'sinus', t: 1, raak: true, afgeleide: true } },
+    { id: 'ra-optrekken', t: 'Optrekken', p: 'Bij x(t) = 0,75·t² is v(t) = 1,5·t: de raaklijn wordt steeds steiler. De afgeleide van een kwadratisch verband is een rechte lijn.', sc: { type: 'raak', fun: 'kwadraat', t: 4, raak: true, afgeleide: true } }] },
   { n: 'Behoudswetten', stappen: [
-    { t: 'Alle uitkomsten', p: 'Bal 1 botst met 3 m/s op bal 2. Zonder natuurwetten zou elk punt (v₁, v₂) kunnen. Een <b>behoudswet</b> perkt de mogelijkheden in.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null } },
-    { t: 'Behoud van energie', p: 'Gaat er geen energie verloren, dan is ½mv₁² + ½mv₂² = ½mv₀². Bij gelijke massa’s: v₁² + v₂² = 9. Dat is een <b>cirkel</b>: nog steeds oneindig veel mogelijkheden.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null, toonE: true } },
-    { t: 'Een tweede behoudswet', p: 'Ook de <b>impuls</b> m·v blijft behouden: v₁ + v₂ = 3. Dat is een rechte lijn. Cirkel en lijn snijden in twee punten: geen botsing, of bal 1 ligt stil en bal 2 rolt met 3 m/s verder (stop shot).', sc: { type: 'biljart', m2: 1, v0: 3, v1: 0, v2: 3, toonE: true, toonP: true } },
-    { t: 'Het systeem kiezen', p: 'Een behoudswet geldt alleen in een gesloten systeem. Kijk je alleen naar E<sub>k</sub> van een opgegooide bal, dan lijkt energie te verdwijnen. Neem E<sub>z</sub> en de warmte mee: dan is het totaal constant.', sc: { type: 'systeem', delen: { ek: true, ez: true, q: true } } },
-    { t: 'Lading en energie in een kring', p: 'Bij een knooppunt geldt I₁ = I₂ + I₃: <b>behoud van lading</b>. In een kring tellen de spanningen op tot de bronspanning: <b>behoud van energie</b> (spanning is energie per lading).', sc: { type: 'kring', U: 12, R1: 20, R2: 30, R3: 60 } }] },
+    { id: 'bh-uitkomsten', t: 'Alle uitkomsten', p: 'Bal 1 botst met 3 m/s op bal 2. Zonder natuurwetten zou elk punt (v₁, v₂) kunnen. Een <b>behoudswet</b> perkt de mogelijkheden in.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null } },
+    { id: 'bh-energie', t: 'Behoud van energie', p: 'Gaat er geen energie verloren, dan is ½mv₁² + ½mv₂² = ½mv₀². Bij gelijke massa’s: v₁² + v₂² = 9. Dat is een <b>cirkel</b>: nog steeds oneindig veel mogelijkheden.', sc: { type: 'biljart', m2: 1, v0: 3, v1: null, toonE: true } },
+    { id: 'bh-impuls', t: 'Een tweede behoudswet', p: 'Ook de <b>impuls</b> m·v blijft behouden: v₁ + v₂ = 3. Dat is een rechte lijn. Cirkel en lijn snijden in twee punten: geen botsing, of bal 1 ligt stil en bal 2 rolt met 3 m/s verder (stop shot).', sc: { type: 'biljart', m2: 1, v0: 3, v1: 0, v2: 3, toonE: true, toonP: true } },
+    { id: 'bh-systeem', t: 'Het systeem kiezen', p: 'Een behoudswet geldt alleen in een gesloten systeem. Kijk je alleen naar E<sub>k</sub> van een opgegooide bal, dan lijkt energie te verdwijnen. Neem E<sub>z</sub> en de warmte mee: dan is het totaal constant.', sc: { type: 'systeem', delen: { ek: true, ez: true, q: true } } },
+    { id: 'bh-kring', t: 'Lading en energie in een kring', p: 'Bij een knooppunt geldt I₁ = I₂ + I₃: <b>behoud van lading</b>. In een kring tellen de spanningen op tot de bronspanning: <b>behoud van energie</b> (spanning is energie per lading).', sc: { type: 'kring', U: 12, R1: 20, R2: 30, R3: 60 } }] },
   { n: 'Computermodellen', stappen: [
-    { t: 'Kleine stapjes', p: 'Een computermodel rekent in kleine tijdstapjes dt. Bij een eenparige beweging: x := x + v·dt. Elke stap dezelfde verandering: een rechte lijn.', sc: { type: 'model', id: 'eenparig' }, model: 'eenparig' },
-    { t: 'Verval', p: 'Bij radioactief verval is de afname per stap evenredig met N zelf: dN := k·N·dt. Dat geeft exponentiële afname. Wat zit er niet in? Het toeval: welke kern vervalt, is kans.', sc: { type: 'model', id: 'verval' }, model: 'verval' },
-    { t: 'Krachten: twee stappen', p: 'Bij een kracht reken je eerst a = F/m, dan de nieuwe v, dan de nieuwe x. Bij een veer is F = −C·u: de tweede afgeleide is evenredig met −u. Dat geeft een trilling.', sc: { type: 'model', id: 'veer' }, model: 'veer' },
-    { t: 'Teken en Als … Dan', p: 'Luchtweerstand werkt altijd tegen v in: F<sub>w</sub> := −Teken(v)·k·v². Met <b>Als h ≤ 0 Dan Stop EindAls</b> stopt het model op de grond. Gebruik ≤, want precies 0 haal je met stapjes nooit.', sc: { type: 'model', id: 'val' }, model: 'val' },
-    { t: 'Twee dimensies', p: 'In een vlak behandel je x en y apart: a<sub>x</sub> = −(x/r)·a en a<sub>y</sub> = −(y/r)·a. Alleen met de kwadratenwet (macht −2) sluit de ellips.', sc: { type: 'model', id: 'planeet', p: { macht: -2 } }, model: 'planeet' },
-    { t: 'Een beetje anders', p: 'Met macht −1,96 draait de baan steeds een stukje door. Zo kun je met een model testen of een natuurwet precies klopt.', sc: { type: 'model', id: 'planeet', p: { macht: -1.96 } }, model: 'planeet' }] },
+    { id: 'cm-stapjes', t: 'Kleine stapjes', p: 'Een computermodel rekent in kleine tijdstapjes dt. Bij een eenparige beweging: x := x + v·dt. Elke stap dezelfde verandering: een rechte lijn.', sc: { type: 'model', id: 'eenparig' }, model: 'eenparig' },
+    { id: 'cm-verval', t: 'Verval', p: 'Bij radioactief verval is de afname per stap evenredig met N zelf: dN := k·N·dt. Dat geeft exponentiële afname. Wat zit er niet in? Het toeval: welke kern vervalt, is kans.', sc: { type: 'model', id: 'verval' }, model: 'verval' },
+    { id: 'cm-krachten', t: 'Krachten: twee stappen', p: 'Bij een kracht reken je eerst a = F/m, dan de nieuwe v, dan de nieuwe x. Bij een veer is F = −C·u: de tweede afgeleide is evenredig met −u. Dat geeft een trilling.', sc: { type: 'model', id: 'veer' }, model: 'veer' },
+    { id: 'cm-teken-als', t: 'Teken en Als … Dan', p: 'Luchtweerstand werkt altijd tegen v in: F<sub>w</sub> := −Teken(v)·k·v². Met <b>Als h ≤ 0 Dan Stop EindAls</b> stopt het model op de grond. Gebruik ≤, want precies 0 haal je met stapjes nooit.', sc: { type: 'model', id: 'val' }, model: 'val' },
+    { id: 'cm-twee-dim', t: 'Twee dimensies', p: 'In een vlak behandel je x en y apart: a<sub>x</sub> = −(x/r)·a en a<sub>y</sub> = −(y/r)·a. Alleen met de kwadratenwet (macht −2) sluit de ellips.', sc: { type: 'model', id: 'planeet', p: { macht: -2 } }, model: 'planeet' },
+    { id: 'cm-anders', t: 'Een beetje anders', p: 'Met macht −1,96 draait de baan steeds een stukje door. Zo kun je met een model testen of een natuurwet precies klopt.', sc: { type: 'model', id: 'planeet', p: { macht: -1.96 } }, model: 'planeet' }] },
   { n: 'Modellen en hun grenzen', stappen: [
-    { t: 'De modelleercyclus', p: 'Een model maak je in stappen: probleem, begrijpen, <b>vereenvoudigen</b> (aannamen), vergelijkingen opstellen, oplossen, beoordelen, en een nieuwe vraag.', sc: { type: 'cyclus', stap: 0, geval: 'blad' } },
-    { t: 'Aannamen bepalen de geldigheid', p: 'Vallend blad: constante snelheid, horizontaal, C<sub>w</sub> ≈ 1. Dan volgt d = C<sub>w</sub>·ρ<sub>lucht</sub>·v²/(2·ρ<sub>blad</sub>·g). Het model werkt niet meer als het blad dwarrelt.', sc: { type: 'cyclus', stap: 2, geval: 'blad' } },
-    { t: 'Twee ingrediënten: de zonnecel', p: 'Energiebanden met een kloof E<sub>gap</sub> en fotonen met E = h·f. Kleine gap: kleine spanning. Grote gap: kleine stroom. Daartussen ligt een optimum.', sc: { type: 'bandgap', x: 0.5 } },
-    { t: 'Atoommodellen', p: 'Rutherford zag het atoom als mini-zonnestelsel. De kracht heeft dezelfde vorm als bij planeten (∝ 1/r²), maar elektronen gedragen zich als golven: alleen vaste energieën. Bohr verklaarde zo de lijnenspectra.', sc: { type: 'atoom', i: 4 } },
-    { t: 'Het beste model nu', p: 'Schrödinger: het elektron is een golfpatroon rond de kern. Dit model omvat de oudere. Die zijn niet fout, maar hebben een kleiner <b>geldigheidsgebied</b>.', sc: { type: 'atoom', i: 6 } },
-    { t: 'Veel deeltjes', p: 'Bij N sterren reken je per stap N·(N − 1) krachten uit. Tien keer zoveel sterren kost honderd keer zoveel rekentijd. Slim rekenen is een vak apart.', sc: { type: 'deeltjes', N: 10 } }] }
+    { id: 'mg-cyclus', t: 'De modelleercyclus', p: 'Een model maak je in stappen: probleem, begrijpen, <b>vereenvoudigen</b> (aannamen), vergelijkingen opstellen, oplossen, beoordelen, en een nieuwe vraag.', sc: { type: 'cyclus', stap: 0, geval: 'blad' } },
+    { id: 'mg-aannamen', t: 'Aannamen bepalen de geldigheid', p: 'Vallend blad: constante snelheid, horizontaal, C<sub>w</sub> ≈ 1. Dan volgt d = C<sub>w</sub>·ρ<sub>lucht</sub>·v²/(2·ρ<sub>blad</sub>·g). Het model werkt niet meer als het blad dwarrelt.', sc: { type: 'cyclus', stap: 2, geval: 'blad' } },
+    { id: 'mg-zonnecel', t: 'Twee ingrediënten: de zonnecel', p: 'Energiebanden met een kloof E<sub>gap</sub> en fotonen met E = h·f. Kleine gap: kleine spanning. Grote gap: kleine stroom. Daartussen ligt een optimum.', sc: { type: 'bandgap', x: 0.5 } },
+    { id: 'mg-atoommodellen', t: 'Atoommodellen', p: 'Rutherford zag het atoom als mini-zonnestelsel. De kracht heeft dezelfde vorm als bij planeten (∝ 1/r²), maar elektronen gedragen zich als golven: alleen vaste energieën. Bohr verklaarde zo de lijnenspectra.', sc: { type: 'atoom', i: 4 } },
+    { id: 'mg-beste-model', t: 'Het beste model nu', p: 'Schrödinger: het elektron is een golfpatroon rond de kern. Dit model omvat de oudere. Die zijn niet fout, maar hebben een kleiner <b>geldigheidsgebied</b>.', sc: { type: 'atoom', i: 6 } },
+    { id: 'mg-veel-deeltjes', t: 'Veel deeltjes', p: 'Bij N sterren reken je per stap N·(N − 1) krachten uit. Tien keer zoveel sterren kost honderd keer zoveel rekentijd. Slim rekenen is een vak apart.', sc: { type: 'deeltjes', N: 10 } }] }
 ];
 const REEKS_LU = [
   ['In het beeld staan het origineel en de vergrote versie. De balken laten zien met welke factor elke grootheid groeit.', 'De onderste balk is de schaalwet waar het om gaat.'],
@@ -953,6 +959,7 @@ function renderUitleg() {
     <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(w.model, INST.taal, { ...M.standaard(M.modelVan(w.model)), ...(w.sc.p || {}) })}` : ''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
@@ -974,13 +981,16 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
-(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } const h = UitlegHulp.hervat(); kiesTab(h ? 'uitleg' : t); if (h) gaNaarStap(h); })();
 
 /* ---------- Echt bekeken: een echt beeld over de tekening (bestanden in media/, bron eronder) ---------- */
 function toonEcht(lijst, i = 0) {

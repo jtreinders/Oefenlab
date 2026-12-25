@@ -37,6 +37,10 @@
 .bouwrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:6px;margin:6px 0}
 .bouwrij select{min-width:0}
 .vglregel{font-size:1.15rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
+.tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -92,6 +96,8 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
 import { atoomVoor } from '../../gedeeld/kernhulp.js';
 const { fmt, fmtE } = M;
@@ -810,36 +816,36 @@ function renderVrij() {
    ===================================================================== */
 const REEKSEN = [
   { n: 'Deeltjes zien', stappen: [
-    { t: 'Sporen in een bellenvat', p: 'Geladen deeltjes <b>ioniseren</b> de atomen waar ze langs gaan. In een bellenvat ontstaat dan een spoor van belletjes. Ongeladen deeltjes laten geen spoor achter.', sc: { type: 'bellenvat', id: 'e-', Bd: 'in', B: 0.02, v: 2e7, verlies: true } },
-    { t: 'De lorentzkracht', p: 'In een magneetveld werkt op een bewegend geladen deeltje de <b>lorentzkracht</b> F<sub>L</sub> = B·q·v, loodrecht op de snelheid. Het deeltje gaat in een cirkel. Met de linkerhandregel vind je de richting; positief en negatief buigen de andere kant op.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.2, v: 2e7 } },
-    { t: 'De straal van de baan', p: 'De lorentzkracht is de middelpuntzoekende kracht: B·q·v = m·v²/r. Dus <b>r = m·v/(B·q)</b>. Uit de straal op een foto bepaal je de snelheid of de lading.', sc: { type: 'bellenvat', id: 'e+', Bd: 'in', B: 0.02, v: 2e7 } },
-    { t: 'Paarproductie', p: 'Een foton laat geen spoor achter. Bij een kern kan het een <b>elektron en een positron</b> maken. Het positron is het antideeltje van het elektron: dezelfde massa, tegengestelde lading.', sc: { type: 'bellenvat', paar: true } },
-    { t: 'Moderne detectoren', p: 'Een detector heeft lagen: een <b>spoorkamer</b> (dradenkamer of halfgeleiderdetector) voor de baan, <b>calorimeters</b> die alle energie opvangen, en <b>muonkamers</b> buiten. Scintillatoren geven lichtflitsjes en starten de meting.', sc: { type: 'detector', id: 'p' } }] },
+    { id: 'dz-bellenvat', t: 'Sporen in een bellenvat', p: 'Geladen deeltjes <b>ioniseren</b> de atomen waar ze langs gaan. In een bellenvat ontstaat dan een spoor van belletjes. Ongeladen deeltjes laten geen spoor achter.', sc: { type: 'bellenvat', id: 'e-', Bd: 'in', B: 0.02, v: 2e7, verlies: true } },
+    { id: 'dz-lorentzkracht', t: 'De lorentzkracht', p: 'In een magneetveld werkt op een bewegend geladen deeltje de <b>lorentzkracht</b> F<sub>L</sub> = B·q·v, loodrecht op de snelheid. Het deeltje gaat in een cirkel. Met de linkerhandregel vind je de richting; positief en negatief buigen de andere kant op.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.2, v: 2e7 } },
+    { id: 'dz-straal', t: 'De straal van de baan', p: 'De lorentzkracht is de middelpuntzoekende kracht: B·q·v = m·v²/r. Dus <b>r = m·v/(B·q)</b>. Uit de straal op een foto bepaal je de snelheid of de lading.', sc: { type: 'bellenvat', id: 'e+', Bd: 'in', B: 0.02, v: 2e7 } },
+    { id: 'dz-paarproductie', t: 'Paarproductie', p: 'Een foton laat geen spoor achter. Bij een kern kan het een <b>elektron en een positron</b> maken. Het positron is het antideeltje van het elektron: dezelfde massa, tegengestelde lading.', sc: { type: 'bellenvat', paar: true } },
+    { id: 'dz-detectoren', t: 'Moderne detectoren', p: 'Een detector heeft lagen: een <b>spoorkamer</b> (dradenkamer of halfgeleiderdetector) voor de baan, <b>calorimeters</b> die alle energie opvangen, en <b>muonkamers</b> buiten. Scintillatoren geven lichtflitsjes en starten de meting.', sc: { type: 'detector', id: 'p' } }] },
   { n: 'Versnellers en kosmische straling', stappen: [
-    { t: 'Kosmische straling', p: 'Deeltjes uit de ruimte (vooral protonen) botsen hoog in de atmosfeer op kernen. Er ontstaat een <b>regen van secundaire deeltjes</b>. Zo zijn het positron en het muon ontdekt. Nadeel: je hebt er geen controle over.', sc: { type: 'shower', zaad: 11 } },
-    { t: 'Lineaire versneller', p: 'In een <b>lineaire versneller</b> krijgt het deeltje in elke spleet de energie q·U. De buizen worden steeds langer, omdat het deeltje steeds sneller gaat. De lengte van de versneller begrenst de energie.', sc: { type: 'linac', id: 'p', U: 100e3, n: 8 } },
-    { t: 'Grenzen van de klassieke mechanica', p: 'Reken je de snelheid van een elektron na 10 MV uit met ½mv², dan vind je meer dan de lichtsnelheid. Dat kan niet: bij zulke energieën heb je de <b>relativiteitstheorie</b> nodig.', sc: { type: 'linac', id: 'e-', U: 1.6e6, n: 6 } },
-    { t: 'Circulaire versneller', p: 'In een <b>circulaire versneller</b>, zoals de LHC van CERN (27 km), houden magneten de deeltjes in een cirkel. Ze gaan vele rondjes en krijgen elke ronde meer energie.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.5, v: 5e7, ring: true } },
-    { t: 'De kernkracht', p: 'Protonen in een kern stoten elkaar af. Toch blijft de kern bij elkaar: tussen alle nucleonen werkt de <b>kernkracht</b>. Die is veel sterker dan de coulombkracht, maar werkt alleen op heel korte afstand.', sc: { type: 'krachten' } }] },
+    { id: 'vk-kosmisch', t: 'Kosmische straling', p: 'Deeltjes uit de ruimte (vooral protonen) botsen hoog in de atmosfeer op kernen. Er ontstaat een <b>regen van secundaire deeltjes</b>. Zo zijn het positron en het muon ontdekt. Nadeel: je hebt er geen controle over.', sc: { type: 'shower', zaad: 11 } },
+    { id: 'vk-linac', t: 'Lineaire versneller', p: 'In een <b>lineaire versneller</b> krijgt het deeltje in elke spleet de energie q·U. De buizen worden steeds langer, omdat het deeltje steeds sneller gaat. De lengte van de versneller begrenst de energie.', sc: { type: 'linac', id: 'p', U: 100e3, n: 8 } },
+    { id: 'vk-klassiek', t: 'Grenzen van de klassieke mechanica', p: 'Reken je de snelheid van een elektron na 10 MV uit met ½mv², dan vind je meer dan de lichtsnelheid. Dat kan niet: bij zulke energieën heb je de <b>relativiteitstheorie</b> nodig.', sc: { type: 'linac', id: 'e-', U: 1.6e6, n: 6 } },
+    { id: 'vk-circulair', t: 'Circulaire versneller', p: 'In een <b>circulaire versneller</b>, zoals de LHC van CERN (27 km), houden magneten de deeltjes in een cirkel. Ze gaan vele rondjes en krijgen elke ronde meer energie.', sc: { type: 'bellenvat', id: 'p', Bd: 'in', B: 0.5, v: 5e7, ring: true } },
+    { id: 'vk-kernkracht', t: 'De kernkracht', p: 'Protonen in een kern stoten elkaar af. Toch blijft de kern bij elkaar: tussen alle nucleonen werkt de <b>kernkracht</b>. Die is veel sterker dan de coulombkracht, maar werkt alleen op heel korte afstand.', sc: { type: 'krachten' } }] },
   { n: 'Massa en energie', stappen: [
-    { t: 'Massadefect', p: 'Bij het alfaverval van uranium-233 is de massa na het verval 0,00528 u kleiner. Dat heet het <b>massadefect</b>. Reken met atoommassa\'s uit Binas 25: de elektronen vallen links en rechts weg.', sc: { type: 'massa', r: 'U233' } },
-    { t: 'E = m·c²', p: 'Volgens Einstein zijn massa en energie gelijkwaardig: <b>E = m·c²</b>. 1 u komt overeen met 931,49 MeV. Het massadefect van uranium-233 levert 4,9 MeV: het alfadeeltje krijgt 4,83 MeV, de thoriumkern de rest.', sc: { type: 'massa', r: 'U233' } },
-    { t: 'Bindingsenergie', p: 'De losse protonen en neutronen wegen samen meer dan de kern. Het verschil × 931,49 MeV is de <b>bindingsenergie</b>: de energie die je nodig hebt om de kern helemaal uit elkaar te halen.', sc: { type: 'curve', k: 'U-235' } },
-    { t: 'De grafiek per nucleon', p: 'Per nucleon is de bindingsenergie enkele MeV. Tot ijzer-56 stijgt de grafiek, daarna daalt hij. Hoe hoger, hoe sterker gebonden.', sc: { type: 'curve', k: 'Fe-56' } },
-    { t: 'Splijting en fusie', p: 'Splijt je een zware kern of fuseer je lichte kernen, dan ga je <b>omhoog</b> in de grafiek: er komt energie vrij. Een kerncentrale splijt uranium-235; de zon en ITER gebruiken fusie.', sc: { type: 'curve', pijl: 'beide' } }] },
+    { id: 'me-massadefect', t: 'Massadefect', p: 'Bij het alfaverval van uranium-233 is de massa na het verval 0,00528 u kleiner. Dat heet het <b>massadefect</b>. Reken met atoommassa\'s uit Binas 25: de elektronen vallen links en rechts weg.', sc: { type: 'massa', r: 'U233' } },
+    { id: 'me-emc2', t: 'E = m·c²', p: 'Volgens Einstein zijn massa en energie gelijkwaardig: <b>E = m·c²</b>. 1 u komt overeen met 931,49 MeV. Het massadefect van uranium-233 levert 4,9 MeV: het alfadeeltje krijgt 4,83 MeV, de thoriumkern de rest.', sc: { type: 'massa', r: 'U233' } },
+    { id: 'me-bindingsenergie', t: 'Bindingsenergie', p: 'De losse protonen en neutronen wegen samen meer dan de kern. Het verschil × 931,49 MeV is de <b>bindingsenergie</b>: de energie die je nodig hebt om de kern helemaal uit elkaar te halen.', sc: { type: 'curve', k: 'U-235' } },
+    { id: 'me-per-nucleon', t: 'De grafiek per nucleon', p: 'Per nucleon is de bindingsenergie enkele MeV. Tot ijzer-56 stijgt de grafiek, daarna daalt hij. Hoe hoger, hoe sterker gebonden.', sc: { type: 'curve', k: 'Fe-56' } },
+    { id: 'me-splijting-fusie', t: 'Splijting en fusie', p: 'Splijt je een zware kern of fuseer je lichte kernen, dan ga je <b>omhoog</b> in de grafiek: er komt energie vrij. Een kerncentrale splijt uranium-235; de zon en ITER gebruiken fusie.', sc: { type: 'curve', pijl: 'beide' } }] },
   { n: 'Behoudswetten', stappen: [
-    { t: 'Geen legosteentjes', p: 'Bij bètamin-verval verandert een neutron in een proton en een elektron. Het neutron bestaat niet uit een proton en een elektron: er ontstaan nieuwe deeltjes. Welke processen kunnen? Dat bepalen <b>behoudswetten</b>.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-', 'vbe'] } },
-    { t: 'Lading en baryongetal', p: 'Een neutron vervalt nooit in een elektron en een positron, hoewel de lading klopt. Protonen en neutronen hebben <b>baryongetal</b> B = +1, elektronen 0. Het baryongetal moet behouden blijven.', sc: { type: 'behoud', L: ['n'], R: ['e-', 'e+'] } },
-    { t: 'Leptongetal en het neutrino', p: 'Bij bètaverval heeft het elektron geen vaste energie. Er moet dus een derde deeltje zijn: het <b>antineutrino</b>. Het elektron heeft leptongetal +1, dus het antineutrino −1. Zo blijft het leptongetal behouden.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-'] } },
-    { t: 'Impuls', p: 'Eén foton alleen kan geen elektron-positronpaar maken: energie en impuls kunnen dan niet allebei kloppen. Er is een tweede foton of een kern nodig.', sc: { type: 'behoud', L: ['g'], R: ['e-', 'e+'] } },
-    { t: 'Omkeren', p: 'Elk proces kan ook omgekeerd. Keer bètamin-verval om en je krijgt <b>K-vangst</b>: p + e⁻ → n + ν<sub>e</sub>. Komt er de ene kant op energie vrij, dan kost de andere kant energie.', sc: { type: 'behoud', L: ['p', 'e-'], R: ['n', 've'] } },
-    { t: 'Kruisingssymmetrie', p: 'Haal het elektron links weg en zet rechts een positron neer: dan krijg je <b>bètaplus-verval</b>. Een deeltje dat naar de andere kant gaat, wordt zijn antideeltje. Een vrij proton heeft daarvoor te weinig massa; in een kern kan het wel.', sc: { type: 'behoud', L: ['p'], R: ['n', 'e+', 've'], kern: true } }] },
+    { id: 'bw-legosteentjes', t: 'Geen legosteentjes', p: 'Bij bètamin-verval verandert een neutron in een proton en een elektron. Het neutron bestaat niet uit een proton en een elektron: er ontstaan nieuwe deeltjes. Welke processen kunnen? Dat bepalen <b>behoudswetten</b>.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-', 'vbe'] } },
+    { id: 'bw-baryongetal', t: 'Lading en baryongetal', p: 'Een neutron vervalt nooit in een elektron en een positron, hoewel de lading klopt. Protonen en neutronen hebben <b>baryongetal</b> B = +1, elektronen 0. Het baryongetal moet behouden blijven.', sc: { type: 'behoud', L: ['n'], R: ['e-', 'e+'] } },
+    { id: 'bw-leptongetal', t: 'Leptongetal en het neutrino', p: 'Bij bètaverval heeft het elektron geen vaste energie. Er moet dus een derde deeltje zijn: het <b>antineutrino</b>. Het elektron heeft leptongetal +1, dus het antineutrino −1. Zo blijft het leptongetal behouden.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-'] } },
+    { id: 'bw-impuls', t: 'Impuls', p: 'Eén foton alleen kan geen elektron-positronpaar maken: energie en impuls kunnen dan niet allebei kloppen. Er is een tweede foton of een kern nodig.', sc: { type: 'behoud', L: ['g'], R: ['e-', 'e+'] } },
+    { id: 'bw-omkeren', t: 'Omkeren', p: 'Elk proces kan ook omgekeerd. Keer bètamin-verval om en je krijgt <b>K-vangst</b>: p + e⁻ → n + ν<sub>e</sub>. Komt er de ene kant op energie vrij, dan kost de andere kant energie.', sc: { type: 'behoud', L: ['p', 'e-'], R: ['n', 've'] } },
+    { id: 'bw-kruising', t: 'Kruisingssymmetrie', p: 'Haal het elektron links weg en zet rechts een positron neer: dan krijg je <b>bètaplus-verval</b>. Een deeltje dat naar de andere kant gaat, wordt zijn antideeltje. Een vrij proton heeft daarvoor te weinig massa; in een kern kan het wel.', sc: { type: 'behoud', L: ['p'], R: ['n', 'e+', 've'], kern: true } }] },
   { n: 'Het standaardmodel', stappen: [
-    { t: 'Quarks', p: 'Protonen en neutronen zijn geen elementaire deeltjes. Ze bestaan uit drie <b>quarks</b>: proton uud, neutron udd. Een up-quark heeft +⅔ e, een down-quark −⅓ e.', sc: { type: 'hadron', q: ['u', 'u', 'd'] } },
-    { t: 'Kleur', p: 'Quarks hebben een <b>kleurlading</b>: rood, groen of blauw. Een baryon is kleurloos: drie kleuren samen. Een <b>meson</b> is een quark met een antiquark: kleur en antikleur.', sc: { type: 'hadron', q: ['u', 'ad'] } },
-    { t: 'Wisselwerkingsdeeltjes', p: 'Krachten worden overgebracht door deeltjes: het <b>foton</b> (elektromagnetisch), het <b>gluon</b> (sterk) en de <b>W- en Z-deeltjes</b> (zwak). Het W-deeltje kan een d-quark in een u-quark veranderen.', sc: { type: 'standaard', sel: 'W' } },
-    { t: 'Drie generaties', p: 'Het muon lijkt op het elektron, maar is 207 keer zo zwaar. Het heeft een eigen neutrino en een eigen leptongetal. Er zijn <b>drie generaties</b> quarks en leptonen.', sc: { type: 'standaard', sel: 'mu-' } },
-    { t: 'Feynmandiagrammen', p: 'Een <b>feynmandiagram</b> tekent een proces. De tijd loopt omhoog. Bij bètamin-verval zendt een d-quark een W⁻ uit en wordt een u-quark; de W⁻ vervalt in een elektron en een antineutrino.', sc: { type: 'feynman', f: 'beta' } }] }
+    { id: 'sm-quarks', t: 'Quarks', p: 'Protonen en neutronen zijn geen elementaire deeltjes. Ze bestaan uit drie <b>quarks</b>: proton uud, neutron udd. Een up-quark heeft +⅔ e, een down-quark −⅓ e.', sc: { type: 'hadron', q: ['u', 'u', 'd'] } },
+    { id: 'sm-kleur', t: 'Kleur', p: 'Quarks hebben een <b>kleurlading</b>: rood, groen of blauw. Een baryon is kleurloos: drie kleuren samen. Een <b>meson</b> is een quark met een antiquark: kleur en antikleur.', sc: { type: 'hadron', q: ['u', 'ad'] } },
+    { id: 'sm-wisselwerking', t: 'Wisselwerkingsdeeltjes', p: 'Krachten worden overgebracht door deeltjes: het <b>foton</b> (elektromagnetisch), het <b>gluon</b> (sterk) en de <b>W- en Z-deeltjes</b> (zwak). Het W-deeltje kan een d-quark in een u-quark veranderen.', sc: { type: 'standaard', sel: 'W' } },
+    { id: 'sm-generaties', t: 'Drie generaties', p: 'Het muon lijkt op het elektron, maar is 207 keer zo zwaar. Het heeft een eigen neutrino en een eigen leptongetal. Er zijn <b>drie generaties</b> quarks en leptonen.', sc: { type: 'standaard', sel: 'mu-' } },
+    { id: 'sm-feynman', t: 'Feynmandiagrammen', p: 'Een <b>feynmandiagram</b> tekent een proces. De tijd loopt omhoog. Bij bètamin-verval zendt een d-quark een W⁻ uit en wordt een u-quark; de W⁻ vervalt in een elektron en een antineutrino.', sc: { type: 'feynman', f: 'beta' } }] }
 ];
 const REEKS_LU = [
   ['Blauw is de snelheid, rood de lorentzkracht. Het oranje spoor is de baan.', 'Onderaan staan een lengteschaal en een krachtschaal.'],
@@ -873,6 +879,7 @@ function renderUitleg() {
     <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules en gegevens</h2>
@@ -895,13 +902,16 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
-(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } const h = UitlegHulp.hervat(); kiesTab(h ? 'uitleg' : t); if (h) gaNaarStap(h); })();
 </script>
 </body>
 </html>
