@@ -14318,6 +14318,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-manchetdruk",
+    "publicatiedatum": null,
+    "titel": "Hart en bloeddruk: waarom je bij het meten kloppen hoort",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Kloppen een korte animatie. De druk in de manchet zakt langzaam door de golf van de bloeddruk heen. Je ziet wanneer het kloppen begint en wanneer het stopt.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2359
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/manchetdruk.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-meer-oppervlak",
     "publicatiedatum": null,
     "titel": "Vertering: waarom kleine stukjes meer oppervlak hebben",
