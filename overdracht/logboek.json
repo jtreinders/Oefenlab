@@ -14087,5 +14087,26 @@
       "aardrijkskunde/topografie/app.js",
       "aardrijkskunde/topografie/voorbeeld.js"
     ]
+  },
+  {
+    "id": "audit-2512-trainen",
+    "publicatiedatum": null,
+    "titel": "Trainen en conditie: onderscheid vermoeidheid en prestatie",
+    "omschrijving": "Vergelijk dezelfde trainingsprikkel direct na inspanning en na herstel.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2335
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/trainingslab/app.js",
+      "biologie/trainingslab/inhoud.js",
+      "biologie/trainingslab/trainen.css"
+    ]
   }
 ]
