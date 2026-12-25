@@ -14697,6 +14697,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-stukken-tellen",
+    "publicatiedatum": null,
+    "titel": "DNA veranderen: hoeveel stukken geeft een knip?",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Hoeveel stukken? een korte animatie. Een ring en een rechte streng DNA krijgen dezelfde knippen, één voor één. Een teller laat zien dat de ring steeds één stuk achterloopt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-veranderen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2385
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-veranderen/stukken.js",
+      "biologie/dna-veranderen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-resus-tijdlijn",
     "publicatiedatum": null,
     "titel": "Bloedgroepen: waarom pas het tweede kind last heeft van resus",

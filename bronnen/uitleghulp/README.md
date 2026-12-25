@@ -243,6 +243,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   Het model: druk = terugstroom × hartslag × weerstand; de twee zenuwen zijn een vertraging; de hersenstam stuurt bij zolang er te
   weinig impulsen binnenkomen. Een instelling waarbij de druk doorschiet of niet terugkomt, wordt geweigerd. Het begin speelt
   vertraagd af. De getallen zijn vastgelegd in `bronnen/tests/regelkring-bloeddruk.test.mjs`.
+- *Hoeveel stukken?* (DNA veranderen en veredelen, stap Hoeveel stukken?): een ring en een rechte streng DNA naast elkaar. Ze krijgen
+  dezelfde zes knippen, één voor één, op dezelfde plekken; een schaar wijst de plek aan. Onder elk staat een teller. De eerste knip
+  maakt de ring alleen open, daarna loopt de ring één stuk achter. De code en de rekenregel staan in het lab zelf,
+  `site/biologie/dna-veranderen/stukken.js`; het lab registreert de animatie met `stukkenAnimatie(naam, instelling)`. De instelling
+  bevat de namen onder de tekeningen en `model.plekken`: de knippen, in de volgorde waarin ze vallen. Het aantal fasen volgt uit het
+  aantal knippen. De tellers zijn het aantal getekende stukken; de rekenregel (`aantal`) is vastgelegd in
+  `bronnen/tests/stukken-tellen.test.mjs`, ook tegen `stukkenRond` en `stukkenRecht` van het lab.
 - *De resustijdlijn* (Bloedgroepen en transplantatie, stappen Het eerste kind en Het volgende kind): één tijdlijn over twee
   zwangerschappen. Bovenaan een balk per kind, daaronder de hoeveelheid anti-D in het bloed van de moeder en een strook met haar
   B-cellen die op antigeen D passen. Bij de eerste geboorte komt er bloed van het kind bij de moeder; het anti-D komt pas daarna.
