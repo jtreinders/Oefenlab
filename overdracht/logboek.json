@@ -14518,6 +14518,65 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2376
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": null,
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2374
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/raaklijn.js",
+      "natuurkunde/natuurwetten-modellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": null,
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2370
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-niveaus-erbij",
     "publicatiedatum": null,
     "titel": "Energiebanden: van losse niveaus naar een band",
