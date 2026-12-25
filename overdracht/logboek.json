@@ -13714,5 +13714,26 @@
       "scheikunde/evenwicht/app.js",
       "scheikunde/evenwicht/index.html"
     ]
+  },
+  {
+    "id": "audit-2512-stuwingsregen",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: volg stuwingsregen",
+    "omschrijving": "Volg lucht over een gebergte. Vergelijk loef en lij bij omgekeerde wind en zie waarom droge lucht niet altijd regen geeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2306
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/didactiek/basis.js",
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/style.css"
+    ]
   }
 ]
