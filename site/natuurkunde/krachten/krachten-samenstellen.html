@@ -420,7 +420,7 @@ function ballon(O){var x=O.x,y=O.y;
   '<path class="dun" d="M'+(x-12)+','+(y-74)+' Q'+(x-40)+','+(y-150)+' '+(x-14)+','+(y-222)+'"/><path class="dun" d="M'+(x+12)+','+(y-74)+' Q'+(x+40)+','+(y-150)+' '+(x+14)+','+(y-222)+'"/>'+
   '<rect class="f-hout rand" x="'+(x-16)+'" y="'+(y-18)+'" width="32" height="36" rx="3"/>'+L4(x-16,y-6,x+16,y-6,'dun')+L4(x-16,y+6,x+16,y+6,'dun'))}
 
-var KUNST={"kar":["sam-kar.webp",-48,-34,96,96],"fiets":["sam-fiets.webp",-78,-82,156,148],"parachutist":["sam-parachutist.webp",-92,-135,184,193],"touwtrekker":["sam-touwtrekker.webp",-32,-76,66,76],"lift":["sam-lift.webp",-44,-50,88,100],"ballon":["sam-ballon.webp",-76,-232,152,250],"roeiboot":["sam-roeiboot.webp",-120,0,240,110],"schip-boven":["sam-schip-boven.webp",-200,-30,200,60],"stam-boven":["sam-stam-boven.webp",-190,-20,190,40],"slee-boven":["sam-slee-boven.webp",-180,-34,180,68],"auto-boven":["sam-auto-boven.webp",0,-42,156,84],"sleepboot":["sam-sleepboot.webp",0,-13,46,26],"paard":["sam-paard.webp",0,-13,46,26],"hond":["sam-hond.webp",0,-13,46,26],"tractor":["sam-tractor.webp",0,-13,46,26],"vat":["sam-vat.webp",0,0,190,160],"helling-doos":["kracht-helling-doos.webp",-63,-39,119.3,71]};
+var KUNST={"kar":["sam-kar.webp",-48,-34,96,96],"fiets":["sam-fiets.webp",-78,-82,156,148],"parachutist":["sam-parachutist.webp",-92,-135,184,193],"touwtrekker":["sam-touwtrekker.webp",-32,-76,66,76],"lift":["sam-lift.webp",-44,-50,88,100],"ballon":["sam-ballon.webp",-76,-232,152,250],"roeiboot":["sam-roeiboot.webp",-120,0,240,110],"schip-boven":["sam-schip-boven.webp",-229.2,-38.9,259.3,77.8],"stam-boven":["sam-stam-boven.webp",-190,-20,190,40],"slee-boven":["sam-slee-boven.webp",-180,-34,180,68],"auto-boven":["sam-auto-boven.webp",0,-42,156,84],"sleepboot":["sam-sleepboot.webp",-1,-13,46,26],"paard":["sam-paard.webp",0,-13,46,26],"hond":["sam-hond.webp",0,-13,46,26],"tractor":["sam-tractor.webp",0,-13,46,26],"vat":["sam-vat.webp",0,0,190,160],"helling-doos":["kracht-helling-doos.webp",-63,-39,119.3,71]};
 function krObject(id,x,y,voor){
   var m=KUNST[id]; if(!m)return voor;
   var pad='beeld/'+m[0];
@@ -520,6 +520,12 @@ function maakLijnRedeneer(){
   t.opdrachtHTML=t.opdracht;return t;
 }
 /* 2D: trekkers aan het eind van een touw */
+// Het sleepoog zit ongeveer (4,52) in het raster van 192×104.
+// Na projectie ligt het oog in plaatselijke coördinaten op (0,0), exact aan het kabeluiteinde.
+// Het vrachtschipraster heeft transparante marge; de boeg (707,120) is op (0,0) geprojecteerd.
+function sleepoog(x,y){
+  return '<g data-sleepoog="" pointer-events="none" aria-hidden="true"><circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="4" fill="white" stroke="#243d48" stroke-width="1.5"/><circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="1.4" fill="#243d48"/></g>';
+}
 function trekkers(O,as,kl,soort){
   var art={
     schip:'<path class="f-rood rand" d="M0,-11 H28 Q41,-10 46,0 Q41,10 28,11 H0Z"/><rect class="f-staal rand" x="14" y="-7" width="15" height="14" rx="3"/><rect class="f-canvas rand" x="22" y="-5" width="5" height="10" rx="1"/><circle class="f-ink" cx="8" r="2.3"/>',
@@ -529,14 +535,14 @@ function trekkers(O,as,kl,soort){
   };
   return as.map(function(a){
     var p=pol(O,a,222);
-    return L4(O.x,O.y,p.x,p.y,'dun')+'<g transform="translate('+r1(p.x)+' '+r1(p.y)+') rotate('+(-a)+')">'+
-      krObject(({schip:'sleepboot',stam:'paard',slee:'hond',auto:'tractor'})[soort],0,0,art[soort]||'')+'</g>';
+    return L4(O.x,O.y,p.x,p.y,soort==='schip'?'lijn':'dun')+'<g transform="translate('+r1(p.x)+' '+r1(p.y)+') rotate('+(-a)+')">'+
+      krObject(({schip:'sleepboot',stam:'paard',slee:'hond',auto:'tractor'})[soort],0,0,art[soort]||'')+(soort==='schip'?sleepoog(0,0):'')+'</g>';
   }).join('');
 }
 
 var TWEED={
- schip:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-rood','schip')+krObject('schip-boven',O.x,O.y,'<path class="f-hout rand" d="M'+O.x+','+O.y+' L'+(O.x-55)+','+(O.y-30)+' L'+(O.x-175)+','+(O.y-30)+' Q'+(O.x-200)+','+O.y+' '+(O.x-175)+','+(O.y+30)+' L'+(O.x-55)+','+(O.y+30)+' Z"/><rect class="f-karton rand" x="'+(O.x-150)+'" y="'+(O.y-14)+'" width="60" height="28" rx="3"/><circle class="f-staal rand" cx="'+(O.x-70)+'" cy="'+O.y+'" r="8"/>')},
-   tekst:function(w){return 'Twee sleepboten trekken aan een schip (van boven gezien). De krachten zijn '+w+'.'}},
+ schip:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-rood','schip')+krObject('schip-boven',O.x,O.y,'<path class="f-hout rand" d="M'+O.x+','+O.y+' L'+(O.x-55)+','+(O.y-30)+' L'+(O.x-175)+','+(O.y-30)+' Q'+(O.x-200)+','+O.y+' '+(O.x-175)+','+(O.y+30)+' L'+(O.x-55)+','+(O.y+30)+' Z"/><rect class="f-karton rand" x="'+(O.x-150)+'" y="'+(O.y-14)+'" width="60" height="28" rx="3"/><circle class="f-staal rand" cx="'+(O.x-70)+'" cy="'+O.y+'" r="8"/>')+sleepoog(O.x,O.y)},
+   tekst:function(w){return 'Twee sleepboten trekken aan hetzelfde bevestigingspunt op de boeg van een schip (van boven gezien). De krachten zijn '+w+'.'}},
  stam:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton','stam')+krObject('stam-boven',O.x,O.y,'<rect class="f-hout rand" x="'+(O.x-190)+'" y="'+(O.y-20)+'" width="186" height="40" rx="20"/><ellipse class="f-karton rand" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="10" ry="19"/><ellipse class="dun" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="5" ry="10"/>'+L4(O.x-170,O.y-8,O.x-60,O.y-8,'dun')+L4(O.x-150,O.y+7,O.x-40,O.y+7,'dun')+'<circle class="lijn" cx="'+O.x+'" cy="'+O.y+'" r="5"/>')},
    tekst:function(w){return 'Twee paarden slepen samen een boomstam (van boven gezien). Ze trekken met '+w+'.'}},
  slee:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton','slee')+krObject('slee-boven',O.x,O.y,'<rect class="f-karton rand" x="'+(O.x-170)+'" y="'+(O.y-30)+'" width="160" height="60" rx="6"/>'+L4(O.x-160,O.y-12,O.x-20,O.y-12,'dun')+L4(O.x-160,O.y+12,O.x-20,O.y+12,'dun')+L4(O.x-180,O.y-34,O.x-4,O.y-34,'lijn dik')+L4(O.x-180,O.y+34,O.x-4,O.y+34,'lijn dik')+L4(O.x-10,O.y,O.x,O.y))},
