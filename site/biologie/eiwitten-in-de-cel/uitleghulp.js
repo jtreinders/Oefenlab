@@ -395,7 +395,7 @@ export const HULP = {
 <li>Het <b>waterpeil</b> is het aantal eiwitten.</li></ul>
 <p>Kijk naar het bad. Eerst staat de kraan open, daarna gaat hij dicht. Bij dit bad stroomt er minder weg als het peil lager is. De getallen zijn een voorbeeld.</p>
 <div data-uh-anim="bad-halveren"></div>
-<p>Zolang de kraan open staat, blijft het peil gelijk. Toch wordt het water steeds ververst.</p>
+<p>Stroomt er evenveel in als uit, dan blijft het peil gelijk. Toch wordt het water steeds ververst.</p>
 <p>Gaat de kraan dicht, dan halveert het peil steeds in dezelfde tijd. Die tijd is de <b>halveringstijd</b>. Bij eiwitten gaat het net zo. Een voorbeeld: er zijn 1000 moleculen en de aanmaak stopt. De halveringstijd is 2 uur.</p>
 <p class="uh-som">na 2 uur: 500 → na 4 uur: 250 → na 6 uur: 125</p>
 <p>Een eiwit met een korte halveringstijd is snel weg als de kraan dichtgaat. Daarmee kan een cel dus snel bijsturen.</p>`,
