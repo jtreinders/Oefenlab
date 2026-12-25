@@ -18,6 +18,8 @@ Gemaakt bij de nulmeting van 24-12-2026 (twee rondes). Ze lezen alleen en verand
 | `lees.mjs` | Invoerproef: geeft vijftien schrijfwijzen van een getal aan elke `leesGetal` in natuurkunde en scheikunde en toont per groep labs wat niet wordt gelezen zoals bedoeld. Draai vanuit `site/`. | `node ../controles/audits/vakinhoud/lees.mjs` |
 | `uitleg.py` | Opent een lab in de browser (Playwright, lokale server op poort 8765 in `site/`), klikt op *Uitleg* en daarna steeds op *Volgende*, en toont de tekst. Voor labs van één groot html-bestand. | `python3 ../controles/audits/vakinhoud/uitleg.py natuurkunde/druk.html 230 30` (vanuit `site/`) |
 
+Sinds 25-12-2026 lezen en kijken 22 labs getallen na met `site/gedeeld/nakijken.js` (PR #2297). De afrondproef en de invoerproef horen daar op 0 afgekeurde stappen uit te komen; de uitzonderingen staan in de standaard bij V2 (afleesvragen, gemiddelden, massadefect, herkende denkfout).
+
 Een melding van een script is een aanwijzing, nog geen fout: bevestig het punt in de code of in de browser (README van de audits, §3).
 
 Niet elk lab past op deze scripts. Labs met een eigen opbouw (Buffers, Amfolyten, Elektrochemie, Quantummechanica, Stroomnet en transformator) moet je apart openen. Let op bij `kern2.mjs`, `uni.mjs` en `ronde.mjs`: het teken < in een antwoordoptie en opties met een eigen waarde (`v`) geven soms een valse melding 'keuzefout'. Kijk dan in de code.

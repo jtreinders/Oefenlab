@@ -163,16 +163,16 @@ Van de 17 A-punten bij natuurkunde gaan er 16 over het nakijken van getallen; ze
 
 | Nr. | Onderwerp | Besluit |
 |---|---|---|
-| 1 | Wat is redelijk afgerond | **Nog open.** JT: op het vmbo spelen significante cijfers bijna geen rol (alleen bij scheikunde). De regel geldt dus hooguit voor havo/vwo. Zie de open keuze hieronder. |
+| 1 | Wat is redelijk afgerond | **Besloten 25-12-2026:** havo/vwo: goed = de juiste waarde, afgerond op het aantal cijfers dat de leerling typt, minimaal twee. Vmbo: marge 5%. Uitgevoerd in #2297. |
 | 2 | Decimale punt | Akkoord: één punt is altijd een decimaalteken. |
 | 3 | Atoombeeld | Akkoord: schillen volgens Binas. |
-| 4 | Koper | **Nog open.** JT vraagt of *halfedel* ook kan. Dat kan; wacht op bevestiging. |
+| 4 | Koper | **Besloten 25-12-2026:** halfedel in Metalen en Redoxreacties, samen met kwik. Uitgevoerd in #2302. |
 | 5 | Oudere namen | Akkoord: overal goed rekenen, met de melding welke naam de voorkeur heeft. Vervangt de beperking uit #1138. |
 | 6 | Zeven reactieverschijnselen | Akkoord: telvraag schrappen, lijst blijft als voorbeelden. |
 | 7 | Stroomnet en transformator | Akkoord: tegel blijft, met de melding dat het verdieping is. Extra van JT: de uitleg en de animatie van driefasenstroom zijn te beperkt (#2283). |
-| 8 | Quantummechanica | Akkoord: leerlingteksten herschrijven; vaktermen mogen tussen haakjes blijven. **Nog open:** het niveaulabel (zie hieronder). |
+| 8 | Quantummechanica | Akkoord: leerlingteksten herschrijven; vaktermen mogen tussen haakjes blijven. **Besloten 25-12-2026:** het niveaulabel wordt vwo. Uitgevoerd in #2302. |
 | 9 | Binas | Gedaan voor tabel 40A, 48, 49, 56 en 57; zie *Wat vaker voorkomt* punt 5. |
-| 10 | Standaard | Akkoord op de voorstellen; voorstel 1 wacht op besluit 1. |
+| 10 | Standaard | Akkoord op de voorstellen. De standaard is bijgewerkt op 25-12-2026. |
 | 11 | Volgorde van herstel | Akkoord: eerst het gedeelde nakijken, dan het atoombeeld, dan de kleine punten per vak. |
 | 12 | Drie fouten in de uitleg | Akkoord: direct herstellen. |
 | 13 | Tegels met alleen uitleg | Nu meenemen, niet wachten tot maart. |
