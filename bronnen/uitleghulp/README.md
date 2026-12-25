@@ -102,6 +102,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   van de kaart. De afstanden worden nergens ingevuld: ze volgen uit de aankomsttijden, met de golfsnelheden uit `model.js` van
   het lab. De plek van het epicentrum in het beeld volgt uit de drie cirkels, niet uit de bron.
   De getallen zijn vastgelegd in `bronnen/platentektonieklab/tests/driecirkels.test.mjs`.
+- *Meer oppervlak* (Vertering, opname en lever, stap Meer oppervlak): een blokje dat in elke richting doormidden wordt gesneden,
+  eerst tot 8 en dan tot 64 blokjes. Een teller toont het totale oppervlak; de buitenkant die er al was is geel, de nieuwe
+  snijvlakken zijn roze (de kleuren van het vet en van lipase in het lab). Staafjes laten na elke ronde zien hoeveel er van elk is.
+  De code en het rekenmodel staan in `site/biologie/vertering/meer-oppervlak.js`; het lab registreert de animatie met
+  `blokjesAnimatie(naam, instelling)`. De instelling bevat de namen (blokje, blokjes, de stof) en eventueel een andere ribbe.
+  De oppervlakken komen uit het model en zijn vastgelegd in `bronnen/tests/meer-oppervlak.test.mjs`.
 - *Gelijktijdigheid* (Relativiteit, stap Gelijktijdigheid is relatief): een lamp midden in een wagon gaat aan. Boven gezien vanuit de
   trein: de wagon staat stil en het licht is na 40 ns tegelijk bij beide wanden. Onder gezien vanaf het perron: de wagon rijdt met
   0,6·c, het licht is na 20 ns bij de achterwand en pas na 80 ns bij de voorwand. Het licht gaat in beide delen even snel over het
@@ -110,5 +116,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   wagon veranderen. De tijden worden nergens ingevuld: ze volgen uit *het licht en de wand zijn op dezelfde plek*, en zijn
   vastgelegd in `bronnen/tests/gelijktijdigheid.test.mjs` (ook tegen de lorentztransformatie van het lab).
 
-Alle tien spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle elf spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
