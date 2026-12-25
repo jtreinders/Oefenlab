@@ -655,7 +655,7 @@ function bouwVraag(g) {
       prompt: `<div class="ask">Bereken K bij ${g.T2} K.</div><div class="mid">K = ${fmt(g.K1, 2)} bij ${g.T1} K · ΔH° = ${g.dH} kJ/mol</div>`, resTekst: `K(${g.T2} K) = ${fmt(g.K2, 3)}`,
       stappen: [keuze('Wordt K groter of kleiner?', 'Bij een exotherme reactie (ΔH° < 0) wordt K kleiner als de temperatuur stijgt.', 'medium', ['Groter', 'Kleiner'], g.dH > 0 ? 0 : 1,
         ['ΔH° is negatief: de heenreactie is exotherm. Verwarmen maakt K dan kleiner.', 'ΔH° is positief: de heenreactie is endotherm. Verwarmen maakt K dan groter.']),
-        getal(`K bij ${g.T2} K`, "ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁). Reken ΔH° om naar J/mol.", 'altijd', g.K2, {marge: 0.03, antwoord: `K = ${fmt(g.K2, 3)}`,
+        getal(`K bij ${g.T2} K`, "ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁). Reken ΔH° om naar J/mol.", 'altijd', g.K2, {marge: 0.10, antwoord: `K = ${fmt(g.K2, 3)}`,
           fout: v => { const fout = g.K1 * Math.exp(g.dH * 1000 / M.R * (1 / g.T2 - 1 / g.T1)); return M.isGoed(v, fout, 0.03) ? 'Let op het minteken in de formule.' : 'Gebruik ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁), met ΔH° in J/mol en T in kelvin.'; }})],
     };
   }
@@ -701,7 +701,7 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Je mag ook 1,7e-5 of 1,7 × 10^-5 typen.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) {
+    if (!M.antwoordGoed(v, s.juist, s.marge)) {
       Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
       // na 3 fouten het goede antwoord laten zien, zoals in de referentielabs (analyse/app.js)
       if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = inp.value; stapGoed(i); return; }

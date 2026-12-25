@@ -5,6 +5,7 @@
 /* ---------- stoffen ---------- */
 // rho: dichtheid op 1 decimaal (piepschuim 2 decimalen). rond: afgerond getal voor de instap, of null.
 // deeltjes: n = hoeveel deeltjes in een even groot doosje (max 36), z = zwaarte van één deeltje (1 licht … 4 heel zwaar).
+import {leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const STOFFEN={
   piepschuim:{naam:'piepschuim',rho:0.02,rond:null,kleur:'#f1f5f9',n:3,z:1},
   kurk:{naam:'kurk',rho:0.2,rond:null,kleur:'#c99a66',n:8,z:1},
@@ -83,12 +84,10 @@ export function gram(x){ // massa netjes in gram
   return komma(x,1);
 }
 // leest "8", "7,9", "7.9", "8 g/cm³" → getal
-export function leesGetal(t){
-  const s=String(t??'').trim().replace(/\s+/g,' ').replace(',','.').match(/^-?\d+(\.\d+)?/);
-  return s?Number(s[0]):NaN;
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal=t=>leesGedeeld(t);
 export function juistGetal(invoer,antwoord,tol=1e-9){
-  const v=leesGetal(invoer);return Number.isFinite(v)&&Math.abs(v-antwoord)<=tol+1e-9;
+  const v=leesGetal(invoer);return Number.isFinite(v)&&Math.abs(v-antwoord)<=tol+1e-9&&(antwoord===0||v!==0);
 }
 
 /* ---------- leerpad ---------- */

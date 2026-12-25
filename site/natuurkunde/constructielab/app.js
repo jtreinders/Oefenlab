@@ -1,7 +1,7 @@
 /* Constructielab — schermen en beeld. De mechanica staat in model.js. */
 import {
   los, soortKracht, vakwerkbrug, VAKWERKEN, tuibrug, eigenGewicht, staafNaam, voertuigLast, MATERIALEN, benutting,
-  balk, BALK, leesGetal, nl, klopt, maakVraag, LEVELS, constructieVan, G, OVERSPANNING,
+  balk, BALK, leesGetal, nl, klopt, puntAanwijzing, maakVraag, LEVELS, constructieVan, G, OVERSPANNING,
 } from './model.js';
 
 /* ---------- hulpjes ---------- */
@@ -455,7 +455,9 @@ function beoordeel(i, waarde, knop) {
   if (klopt(v, s.antwoord)) { Q.invoer[i] = waarde; Q.stap = i + 1; return volgendeStap(); }
   Q.fout = true; fb.className = 'fb bad';
   let extra = '';
-  if (klopt(v * 1000, s.antwoord) || klopt(v / 1000, s.antwoord)) extra = 'Je zit er een factor 1000 naast: let op ton en kg, of N en kN. ';
+  const punt = puntAanwijzing(waarde, s.antwoord);
+  if (punt) extra = punt + ' ';
+  else if (klopt(v * 1000, s.antwoord) || klopt(v / 1000, s.antwoord)) extra = 'Je zit er een factor 1000 naast: let op ton en kg, of N en kN. ';
   else if (klopt(v * 10, s.antwoord) || klopt(v / 10, s.antwoord)) extra = 'Je zit er een factor 10 naast: vergeet g = 10 N/kg niet. ';
   fb.innerHTML = `<b>Niet goed.</b> ${extra}${s.hint}`;
 }

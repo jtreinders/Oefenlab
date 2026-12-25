@@ -13270,7 +13270,7 @@
   },
   {
     "id": "relativiteit-muon-halveringstijd",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-25",
     "titel": "Relativiteit: halveringstijd van het muon verbeterd",
     "omschrijving": "Bij de muonen rekent het lab nu met een halveringstijd van 1,5 microseconde. Eerder stond daar de gemiddelde levensduur van 2,2 microseconde. De uitkomst van de opgave verandert daardoor.",
     "vak": "natuurkunde",
@@ -13281,12 +13281,9 @@
     "prs": [
       2281
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/relativiteit/model.js",
-      "natuurkunde/relativiteit/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 825bbb7d104888651100b201145c1c7d28839dcd, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "basketbal-loopregel",
@@ -13553,6 +13550,28 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "biologie/bloedsomloop/bloedsomloop-uitleg.js"
+    ]
+  },
+  {
+    "id": "getallen-nakijken-afronden",
+    "publicatiedatum": null,
+    "titel": "Goed afgerond telt nu goed",
+    "omschrijving": "In 22 labs van natuurkunde en scheikunde telt een goed afgerond antwoord nu goed, bijvoorbeeld 12 bij 11,58. Een punt lees je als een komma: 0.075 is 0,075. Een eenheid achter het getal mag.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Getallen nakijken in 22 labs",
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2297
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/nakijken.js",
+      "natuurkunde/warmtelab/kern.js",
+      "natuurkunde/rekenen-met-formules/kern.js",
+      "scheikunde/evenwicht/model.js"
     ]
   },
   {

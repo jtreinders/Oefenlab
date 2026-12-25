@@ -537,7 +537,7 @@ function berKoppel(q,B,{klaar,fout,opnieuw}){
         if(!g){ok=false;const ruw=q.data.find(dd=>dd.g===d.key||(d.key==='s'&&dd.g==='h'));
           const naam=d.key==='dv'?'Δv':(K.GROOTHEDEN[d.key]?.naam||d.key);
           z.push(`<li>Bij ${esc(naam)}: ${!Number.isFinite(w)?'vul een getal in.':ruw&&K.dichtbij(w,ruw.w)&&!K.dichtbij(w,d.w)?'gebruik de omgerekende waarde.':d.key==='dv'?'Δv is de eindsnelheid min de beginsnelheid.':d.key==='dT'?'ΔT is de eindtemperatuur min de begintemperatuur.':K.binasWaarden(q).some(b=>b.voor===d.key)?(()=>{const b=K.binasWaarden(q).find(b=>b.voor===d.key);return `zoek de ${b.naam} op in Binas ${b.tabel}${b.e!==K.rekenE(q,d.key)?' en reken om naar '+K.rekenE(q,d.key):''}.`;})():q.keten.slice(0,-1).some(s=>s.onb===d.key||(q.invul||{})[d.key]===s.onb)?'gebruik je tussenuitkomst.':'dit getal hoort niet bij deze grootheid.'}</li>`);}});
-      const wu=K.leesGetal(B.uit[B.link]),gu=K.dichtbij(wu,x.uit),iu=L.querySelector(`[data-uit="${B.link}"]`);
+      const wu=K.leesGetal(B.uit[B.link]),gu=K.uitkomstGoed(wu,x.uit,q.nv),iu=L.querySelector(`[data-uit="${B.link}"]`);
       iu.classList.toggle('ok',gu);iu.classList.toggle('no',!gu);
       if(ok&&!gu){z.push(`<li>De getallen zijn goed ingevuld, maar de uitkomst klopt niet. Reken het nog eens uit.</li>`);}
       if(!ok||!gu){fout();fb('bad',`<b>Nog niet goed.</b><ul>${z.join('')}</ul>`);return;}

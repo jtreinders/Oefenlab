@@ -814,9 +814,9 @@ function renderVraag() {
   if (st.opts) $('#left').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (st.opts[k] === st.a) goed(); else { b.classList.add('no'); fout(SUB(st.hint)); } });
   else $(`form[data-f="${Q.stap}"]`).addEventListener('submit', e => {
     e.preventDefault(); const inp = e.target.querySelector('input'), v = leesGetal(inp.value);
-    if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
+    if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt.'; return; }
     if (klopt(v, st.a, st.tol)) goed();
-    else { let extra = ''; if (st.unit === 'J' && klopt(v, st.a * 2, Math.abs(st.a) * .02)) extra = ' Vergeet je de ½ in E<sub>k</sub> = ½ · m · v²?'; else if (st.unit === 'm/s' && klopt(v, st.a * st.a, st.a * st.a * .02)) extra = ' Vergeet niet de wortel te nemen.'; else if (st.unit === 'J' && klopt(v, st.a / 1000, Math.abs(st.a) * 2e-5)) extra = ' Let op de eenheden: gebruik kg, m en m/s.'; fout(SUB(st.hint) + extra); }
+    else { let extra = ''; const punt = M.puntAanwijzing(inp.value, st.a); if (punt) extra = ' ' + punt; else if (st.unit === 'J' && klopt(v, st.a * 2, Math.abs(st.a) * .02)) extra = ' Vergeet je de ½ in E<sub>k</sub> = ½ · m · v²?'; else if (st.unit === 'm/s' && klopt(v, st.a * st.a, st.a * st.a * .02)) extra = ' Vergeet niet de wortel te nemen.'; else if (st.unit === 'J' && klopt(v, st.a / 1000, Math.abs(st.a) * 2e-5)) extra = ' Let op de eenheden: gebruik kg, m en m/s.'; fout(SUB(st.hint) + extra); }
   });
 }
 function toonVerder() {
