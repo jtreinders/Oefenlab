@@ -14066,5 +14066,26 @@
       "maatschappijleer/zetels-verdelen/index.html",
       "maatschappijleer/zetels-verdelen/zetels.js"
     ]
+  },
+  {
+    "id": "audit-2512-topografie-voorbeeld",
+    "publicatiedatum": null,
+    "titel": "Topografie: bekijk een voorbeeld bij de gekozen regio",
+    "omschrijving": "Het voorbeeld volgt daadwerkelijk de gekozen kaart en het vraagtype, zonder dat je score verandert.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/topografie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2333
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/topografie/app.css",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/voorbeeld.js"
+    ]
   }
 ]
