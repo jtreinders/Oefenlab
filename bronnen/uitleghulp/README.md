@@ -42,7 +42,7 @@ regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel 
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
-`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js` en `site/biologie/badkuip.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
+`site/biologie/tegenstroom.js`, `site/biologie/klepregel.js`, `site/biologie/terugkoppeling.js`, `site/biologie/verdubbelen.js`, `site/biologie/badkuip.js` en `site/biologie/manchetdruk.js`) en laat elk lab haar onder een eigen naam registreren. Verschillen (namen, richting) zijn een
 instelling, geen kopie. Houd het model vrij van de DOM, zodat een test elk getal in elk beeld kan narekenen.
 Zorg dat de tijden 0, 1/(fasen − 1), … , 1 elk een eigen, af beeld geven: dat zijn de beelden bij *minder beweging*.
 
@@ -88,6 +88,12 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   dichtgaat. Het peil wordt nergens ingevuld: het volgt uit *erbij uit de kranen, eraf door de afvoer*. De animatie loopt naar een
   rond moment, staat daar even stil en loopt door; die ronde momenten zijn de beelden bij *minder beweging*.
   De getallen zijn vastgelegd in `bronnen/tests/badkuip.test.mjs`.
+- *De manchetdruk zakt door de drukgolf* (Hart en bloeddruk, stap Kloppen): een grafiek met de bloeddruk als golf en de manchetdruk
+  als lijn die langzaam zakt. Het stuk van de golf boven de manchetdruk licht op. Eronder staat een streepje bij elke klop en de
+  slagader onder de manchet, die open is zolang de bloeddruk hoger is. Het kloppen begint bij de top van de golf en stopt bij het dal.
+  De code en het rekenmodel staan in `site/biologie/manchetdruk.js`; een lab registreert de animatie met
+  `manchetAnimatie(naam, instelling)`. De instelling kan de getallen van het model veranderen (sterkte van de hartslag, begin- en
+  einddruk van de manchet, aantal slagen). De drukken komen uit het model en zijn vastgelegd in `bronnen/tests/manchetdruk.test.mjs`.
 - *De dode ruimte* (Gaswisseling en hemoglobine, stap Dode ruimte): één teug lucht als kolom in twee kleuren, vers en gebruikt.
   De kolom schuift door de luchtwegen de longblaasjes in en weer naar buiten. Eerst gaat de gebruikte lucht uit de luchtwegen
   terug, dan komt de verse lucht, en het laatste stuk van de teug blijft in de luchtwegen staan en gaat ongebruikt naar buiten.
@@ -95,5 +101,5 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   `site/biologie/gaswisseling/dode-ruimte.js`; het lab registreert de animatie met `doodAnimatie(naam, instelling)`. De
   instelling `model` verandert de teug en de dode ruimte. De volumes zijn vastgelegd in `bronnen/tests/dode-ruimte.test.mjs`.
 
-Alle acht spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle negen spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
