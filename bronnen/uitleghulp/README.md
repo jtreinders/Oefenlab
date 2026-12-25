@@ -217,5 +217,6 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   van de niveaus komt uit `banden()` in `model.js` van het lab: hetzelfde model als het labbeeld ernaast. Een instelling waarbij
   de zinnen niet meer kloppen (de strepen raken elkaar niet waar de zin dat zegt), wordt geweigerd.
   De plekken zijn vastgelegd in `bronnen/tests/niveaus-erbij.test.mjs`.
+
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
