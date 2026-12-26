@@ -3158,7 +3158,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Zintuigen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast.",
+    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast, horizontale cel, amacriene cel, bipolaire cel, ganglioncel, contrast, laterale remming.",
     plaatje: "img/zintuigen.jpg",
     bestand: "biologie/zintuigen/index.html"
   },
