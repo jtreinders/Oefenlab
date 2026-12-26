@@ -14881,5 +14881,27 @@
       "scheikunde/zuren-basen/kern.js",
       "scheikunde/evenwicht/uitleghulp.js"
     ]
+  },
+  {
+    "id": "krachten-geluid-eenheid",
+    "publicatiedatum": null,
+    "titel": "Krachten en Geluid: je mag de eenheid achter je antwoord typen",
+    "omschrijving": "In Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid mag je nu de eenheid achter je antwoord typen, zoals 780 N of 1,3 ms. Het lab leest dan het getal.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/geluidlab.html"
+    ]
   }
 ]
