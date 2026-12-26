@@ -73,3 +73,18 @@ test('Vrij proberen toont alle waarden gewoon', () => {
     K.zet(deel, o); const b = beeld(); assert.doesNotMatch(b.scene + b.uitlees, /\?|NaN|undefined/, deel);
   }
 });
+
+test('het beeld toont de massa, kracht en snelheid uit de vraag (#2415)', () => {
+  const gezien = new Set();
+  for (const [niveau, soort] of [[4, 'Bereken de versnelling.'], [7, 'Bereken de bewegingsenergie.'], [12, 'Bereken de versnelling op dit moment.'], [13, 'Bereken de versnelling van de sprinter.']]) for (let n = 0; n < 500; n++) {
+    const q = K.MAAK[niveau](); if (q.big !== soort) continue;
+    K.zet(q.beeld.deel, {...q.beeld.o, verberg: {}}); const b = beeld(), staat = metEenheid(b.scene + ' ; ' + b.uitlees);
+    for (const [v, e] of metEenheid(kaal(q.ask)).filter(([, e]) => ['kg', 'N', 'm/s'].includes(e))) {
+      if (/km\/h/.test(q.ask) && e === 'kg') continue; // de auto die 36 km/h rijdt: het beeld noemt geen massa
+      assert.ok(staat.some(([x, y]) => y === e && Math.abs(x - v) <= Math.max(.005, v * .002)), `${v} ${e} niet in beeld: ${q.ask}\n${b.scene}`);
+    }
+    if (niveau === 12 || niveau === 13 || q.beeld.deel === 'een') { const a = q.stappen.at(-1); assert.ok(staat.some(([x, y]) => y === a.unit && Math.abs(x - a.a) <= Math.max(.06, a.a * .005)), `antwoord ${a.a} ${a.unit} niet in beeld: ${q.ask}`); }
+    gezien.add(q.ask.split(' ').slice(0, 2).join(' '));
+  }
+  for (const wie of ['Een scooter', 'Een fietser', 'Een hardloper', 'Een voetbal', 'Een skateboarder', 'Een parachutist', 'Een sprinter']) assert.ok(gezien.has(wie), wie);
+});

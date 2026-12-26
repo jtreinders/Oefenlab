@@ -14945,14 +14945,15 @@
     "id": "kracht-beweging-antwoord-verborgen",
     "publicatiedatum": null,
     "titel": "Kracht, beweging en energie: eerst zelf rekenen",
-    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Na je antwoord zie je de waarde en speelt de animatie af.",
+    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Het beeld past nu ook bij de vraag: je ziet bijvoorbeeld de sprinter, de scooter of de parachutist.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/kracht-en-beweging/",
     "onderdeel": null,
     "url": null,
     "type": "opgelost",
     "prs": [
-      2416
+      2416,
+      2420
     ],
     "status": "concept",
     "publicatiebewijs": null,
