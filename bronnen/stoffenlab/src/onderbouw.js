@@ -206,22 +206,22 @@ LABFN.ouit=[labUitzet,'Verwarm een ijzeren kogel en kijk of hij nog door de ring
    UITLEG
    ------------------------------------------------------------ */
 EXTRA_WALKS.omas=()=>[
-  {h:'Massa meet je met een weegschaal',p:'De <b>massa</b> zegt hoeveel stof er is. Je meet massa met een <b>weegschaal</b>, in gram (g) of kilogram (kg).',v:()=>obKijk(vSVG(obWeegschaal('0,0','g',''),cap('Een lege weegschaal wijst 0,0 g aan.')),'stoffenlab-digitale-labweegschaal')},
-  {h:'Weeg eerst het lege glas',p:'Wil je weten hoeveel water er in een bekerglas zit? Weeg dan eerst het <b>lege</b> bekerglas: 85,0 g.',v:()=>vSVG(obWeegschaal('85,0','g',obGlas(0)),cap('Leeg bekerglas: 85,0 g.'))},
-  {h:'Weeg daarna met inhoud',p:'Doe het water erin en weeg opnieuw: 160,0 g. Trek de massa van het lege glas eraf: 160,0 − 85,0 = <b>75,0 g water</b>.',v:()=>vPair(obWeegschaal('85,0','g',obGlas(0)),obWeegschaal('160,0','g',obGlas(.5)),cap('massa inhoud = massa vol − massa leeg'))},
-  {h:'Sneller: de tarra-knop',p:'Zet het lege glas op de weegschaal en druk op <b>tarra</b>. De weegschaal springt op 0,0 g. Doe je er daarna water in, dan zie je meteen alleen de massa van het water.',v:()=>vPair(obWeegschaal('0,0','g',obGlas(0)),obWeegschaal('75,0','g',obGlas(.5)),cap('Tarra: op nul zetten met het glas erop.'))},
+  {uid:'omas-weegschaal',h:'Massa meet je met een weegschaal',p:'De <b>massa</b> zegt hoeveel stof er is. Je meet massa met een <b>weegschaal</b>, in gram (g) of kilogram (kg).',v:()=>obKijk(vSVG(obWeegschaal('0,0','g',''),cap('Een lege weegschaal wijst 0,0 g aan.')),'stoffenlab-digitale-labweegschaal')},
+  {uid:'omas-leeg',h:'Weeg eerst het lege glas',p:'Wil je weten hoeveel water er in een bekerglas zit? Weeg dan eerst het <b>lege</b> bekerglas: 85,0 g.',v:()=>vSVG(obWeegschaal('85,0','g',obGlas(0)),cap('Leeg bekerglas: 85,0 g.'))},
+  {uid:'omas-inhoud',h:'Weeg daarna met inhoud',p:'Doe het water erin en weeg opnieuw: 160,0 g. Trek de massa van het lege glas eraf: 160,0 − 85,0 = <b>75,0 g water</b>.',v:()=>vPair(obWeegschaal('85,0','g',obGlas(0)),obWeegschaal('160,0','g',obGlas(.5)),cap('massa inhoud = massa vol − massa leeg'))},
+  {uid:'omas-tarra',h:'Sneller: de tarra-knop',p:'Zet het lege glas op de weegschaal en druk op <b>tarra</b>. De weegschaal springt op 0,0 g. Doe je er daarna water in, dan zie je meteen alleen de massa van het water.',v:()=>vPair(obWeegschaal('0,0','g',obGlas(0)),obWeegschaal('75,0','g',obGlas(.5)),cap('Tarra: op nul zetten met het glas erop.'))},
 ];
 EXTRA_WALKS.over=()=>[
-  {h:'Welke stof is zwaarder?',p:'Een grote balk hout is zwaarder dan een klein ijzeren spijkertje. Toch zeggen we dat ijzer "zwaarder" is dan hout. Hoe zit dat?',v:()=>vPair(obWeegschaal('2400','g',obBlok('eikenhout',1.8,false)),obWeegschaal('3,9','g',obBlok('ijzer',.25,false)),cap('Groot hout tegen een klein spijkertje: niet eerlijk.'))},
-  {h:'Eerlijk vergelijken',p:'Vergelijk stukjes die <b>even groot</b> zijn. Twee blokjes van 10 cm³: hout 7,8 g, ijzer 78,7 g. Nu zie je het: ijzer is echt zwaarder.',v:()=>vPair(obWeegschaal('7,8','g',obBlok('eikenhout')),obWeegschaal('78,7','g',obBlok('ijzer')),cap('Even groot: 10 cm³.'))},
-  {h:'De massa van 1 cm³',p:'Deel de massa door het volume. 78,7 g : 10 cm³ = <b>7,87 g per cm³</b>. Dat heet de <b>dichtheid</b>.',v:()=>vSVG(obWeegschaal('7,87','g',obBlok('ijzer',.46)),cap('1 cm³ ijzer weegt 7,87 g.'))},
-  {h:'Een stofeigenschap',p:'Groot of klein: elke cm³ ijzer weegt 7,87 g. De dichtheid hangt dus niet af van de grootte, maar van de <b>stof</b>. Dichtheid is een <b>stofeigenschap</b>.',v:()=>vPair(obWeegschaal('39,4','g',obBlok('ijzer',.8)),obWeegschaal('157,4','g',obBlok('ijzer',1.3)),cap('5 cm³ en 20 cm³ ijzer: allebei 7,87 g per cm³.'))},
+  {uid:'over-zwaarder',h:'Welke stof is zwaarder?',p:'Een grote balk hout is zwaarder dan een klein ijzeren spijkertje. Toch zeggen we dat ijzer "zwaarder" is dan hout. Hoe zit dat?',v:()=>vPair(obWeegschaal('2400','g',obBlok('eikenhout',1.8,false)),obWeegschaal('3,9','g',obBlok('ijzer',.25,false)),cap('Groot hout tegen een klein spijkertje: niet eerlijk.'))},
+  {uid:'over-eerlijk',h:'Eerlijk vergelijken',p:'Vergelijk stukjes die <b>even groot</b> zijn. Twee blokjes van 10 cm³: hout 7,8 g, ijzer 78,7 g. Nu zie je het: ijzer is echt zwaarder.',v:()=>vPair(obWeegschaal('7,8','g',obBlok('eikenhout')),obWeegschaal('78,7','g',obBlok('ijzer')),cap('Even groot: 10 cm³.'))},
+  {uid:'over-cm3',h:'De massa van 1 cm³',p:'Deel de massa door het volume. 78,7 g : 10 cm³ = <b>7,87 g per cm³</b>. Dat heet de <b>dichtheid</b>.',v:()=>vSVG(obWeegschaal('7,87','g',obBlok('ijzer',.46)),cap('1 cm³ ijzer weegt 7,87 g.'))},
+  {uid:'over-eigenschap',h:'Een stofeigenschap',p:'Groot of klein: elke cm³ ijzer weegt 7,87 g. De dichtheid hangt dus niet af van de grootte, maar van de <b>stof</b>. Dichtheid is een <b>stofeigenschap</b>.',v:()=>vPair(obWeegschaal('39,4','g',obBlok('ijzer',.8)),obWeegschaal('157,4','g',obBlok('ijzer',1.3)),cap('5 cm³ en 20 cm³ ijzer: allebei 7,87 g per cm³.'))},
 ];
 EXTRA_WALKS.ouit=()=>[
-  {h:'Een kogel en een ring',p:'Een koude ijzeren kogel past precies door een ring.',v:()=>obKijk(vSVG(obKogel(20),cap('Koud: de kogel past.')),'kogel-en-ring-herkenning')},
-  {h:'Verwarmen: de stof zet uit',p:'Verwarm je de kogel, dan bewegen de deeltjes meer en gaan ze iets verder uit elkaar. Het <b>volume</b> wordt groter: de kogel <b>zet uit</b>. Hij past niet meer door de ring.',v:()=>vSVG(obKogel(500),cap('Heet: de kogel past niet meer (overdreven getekend).'))},
-  {h:'Massa gelijk, dichtheid kleiner',p:'De <b>massa</b> blijft gelijk: er komt niets bij. Dezelfde massa in een groter volume: de <b>dichtheid</b> wordt kleiner.',v:()=>vPair(obKogel(20),obKogel(500),cap('78,7 g · 10,00 cm³ → 78,7 g · 10,17 cm³'))},
-  {h:'In de praktijk',p:'Bruggen en spoorrails hebben naden: zo kan het metaal uitzetten als het warm is. Warme lucht heeft een kleinere dichtheid dan koude lucht: daarom stijgt een heteluchtballon op.',v:()=>vSVG(obKogel(300),cap('Stoffen zetten uit als ze warmer worden.'))},
+  {uid:'ouit-kogel',h:'Een kogel en een ring',p:'Een koude ijzeren kogel past precies door een ring.',v:()=>obKijk(vSVG(obKogel(20),cap('Koud: de kogel past.')),'kogel-en-ring-herkenning')},
+  {uid:'ouit-uitzetten',h:'Verwarmen: de stof zet uit',p:'Verwarm je de kogel, dan bewegen de deeltjes meer en gaan ze iets verder uit elkaar. Het <b>volume</b> wordt groter: de kogel <b>zet uit</b>. Hij past niet meer door de ring.',v:()=>vSVG(obKogel(500),cap('Heet: de kogel past niet meer (overdreven getekend).'))},
+  {uid:'ouit-massa',h:'Massa gelijk, dichtheid kleiner',p:'De <b>massa</b> blijft gelijk: er komt niets bij. Dezelfde massa in een groter volume: de <b>dichtheid</b> wordt kleiner.',v:()=>vPair(obKogel(20),obKogel(500),cap('78,7 g · 10,00 cm³ → 78,7 g · 10,17 cm³'))},
+  {uid:'ouit-praktijk',h:'In de praktijk',p:'Bruggen en spoorrails hebben naden: zo kan het metaal uitzetten als het warm is. Warme lucht heeft een kleinere dichtheid dan koude lucht: daarom stijgt een heteluchtballon op.',v:()=>vSVG(obKogel(300),cap('Stoffen zetten uit als ze warmer worden.'))},
 ];
 
 /* ------------------------------------------------------------
@@ -289,9 +289,9 @@ function labOplos(ui){
 }
 LABFN.oopl=[labOplos,'Scheid zand en zout in stappen. PLUS: lost een stof op in water of in alcohol?'];
 EXTRA_WALKS.oopl=()=>[
-  {h:'Een mengsel van zand en zout',p:'Zand en zout zijn allebei korrels. Uitzoeken met een pincet duurt veel te lang. Hoe krijg je het zout terug?',v:obMengselFoto},
-  {h:'Eerst oplossen',p:'Doe er water bij en roer. Het <b>zout lost op</b>: je ziet het niet meer. Het <b>zand lost niet op</b>.',v:()=>vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),cap('Het verschil in oplosbaarheid gebruik je om te scheiden.'))},
-  {h:'Dan filtreren',p:'Giet het mengsel door een filter. Het zand blijft achter: het <b>residu</b>. Het zoute water gaat erdoor: het <b>filtraat</b>.',v:()=>vSVG(obFilter({t:1,labels:true}),cap('Residu en filtraat.'))},
-  {h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>obIndampKijk(vSVG(obIndamp({t:1,labels:true}),cap('Indampen: het zout blijft over.')))},
-  {h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
+  {uid:'oopl-mengsel',h:'Een mengsel van zand en zout',p:'Zand en zout zijn allebei korrels. Uitzoeken met een pincet duurt veel te lang. Hoe krijg je het zout terug?',v:obMengselFoto},
+  {uid:'oopl-oplossen',h:'Eerst oplossen',p:'Doe er water bij en roer. Het <b>zout lost op</b>: je ziet het niet meer. Het <b>zand lost niet op</b>.',v:()=>vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),cap('Het verschil in oplosbaarheid gebruik je om te scheiden.'))},
+  {uid:'oopl-filtreren',h:'Dan filtreren',p:'Giet het mengsel door een filter. Het zand blijft achter: het <b>residu</b>. Het zoute water gaat erdoor: het <b>filtraat</b>.',v:()=>vSVG(obFilter({t:1,labels:true}),cap('Residu en filtraat.'))},
+  {uid:'oopl-indampen',h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>obIndampKijk(vSVG(obIndamp({t:1,labels:true}),cap('Indampen: het zout blijft over.')))},
+  {uid:'oopl-alcohol',h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
 ];

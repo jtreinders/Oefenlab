@@ -227,7 +227,7 @@
         lesFasen:['Mengsel: zand, opgelost zout en water','Water en opgelost zout gaan door het filter.','Filter (residu): zand. Opvangkolf (filtraat): helder zout water.']
       });
       w.sch.splice(w.sch.indexOf(twee)+1,0,{
-        h:'Twee stappen: dan indampen',
+        uid:'sch-indampen',h:'Twee stappen: dan indampen',
         p:'In de opvangkolf zit helder filtraat. Het zout zit daar nog in, opgelost in het water. Giet dit filtraat in de indampschaal. <b>Voorspel:</b> welke stof verdwijnt en welke stof blijft achter?',
         c:'Stap 2: indampen',
         v:()=>proef('indampen','zout',cap('Dan indampen','In de indampschaal zit het filtraat uit stap 1. Rechts: + en − zijn zoutionen, deeltjes met drie bolletjes zijn water.'),{

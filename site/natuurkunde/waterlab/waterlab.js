@@ -8,6 +8,8 @@ import {nieuweOvergangsloep,stelLoep,stapOvergangsloep,loepBeeld} from './overga
 import {branderSVG} from '../../gedeeld/brander.js';
 import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
 import {KOOKVERGELIJK, kookmomentBellen} from './uitleg-fasen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ================= hulpjes ================= */
 const $ = s => document.querySelector(s);
@@ -1043,47 +1045,47 @@ function vrijOvergang() {
    ===================================================================== */
 const WALKS = {
   fasen: [
-    {t: 'Drie fasen', p: 'Water kan <b>vast</b> zijn (ijs), <b>vloeibaar</b> (water) of een <b>gas</b> (waterdamp). Deze drie toestanden heten <b>fasen</b>. In alle drie de fasen blijven het H₂O-moleculen; de moleculen zelf worden niet groter of kleiner. Hun beweging en onderlinge afstand veranderen.', zet: () => { panVraag('ijs0'); }},
-    {t: 'Vast: ijs', p: 'IJs heeft een eigen vorm. In het vergrootglas zie je: de moleculen zitten in een regelmatig patroon. Ze staan niet stil: ze <b>trillen rond hun vaste plek</b>.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
-    {t: 'Vloeibaar: water', p: 'Water heeft geen eigen vorm: het neemt de vorm van het glas aan. De moleculen zitten dicht bij elkaar, maar bewegen <b>langs elkaar</b> en wisselen van buren.', zet: () => { panVraag('water'); V.kijk = 'water'; }},
-    {t: 'Gas: waterdamp', p: 'Waterdamp is <b>onzichtbaar</b>. De H₂O-moleculen zijn even groot als die in ijs of water. Ze zitten ver uit elkaar en bewegen vrij tussen botsingen. Het witte wolkje boven kokend water is géén damp: dat zijn kleine <b>druppeltjes</b>.', zet: () => { panVraag('koken', {gas: true}); V.kijk = 'lucht'; }},
-    {t: 'Kristalstructuur', p: 'Veel vaste stoffen hebben een <b>kristalstructuur</b>: een vast, regelmatig patroon. Bij ijs is dat een <b>zeshoek</b>. Daarom heeft een sneeuwkristal altijd zes armen.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
-    {t: 'PLUS: ijs drijft', p: 'Het zeshoekige patroon is <b>open</b>. Daardoor neemt ijs meer ruimte in dan dezelfde massa water. De <b>dichtheid</b> van ijs is kleiner: ijs drijft.', zet: () => { panVraag('ijs0'); V.kijk = 'water'; }},
+    {id: 'fasen-drie', t: 'Drie fasen', p: 'Water kan <b>vast</b> zijn (ijs), <b>vloeibaar</b> (water) of een <b>gas</b> (waterdamp). Deze drie toestanden heten <b>fasen</b>. In alle drie de fasen blijven het H₂O-moleculen; de moleculen zelf worden niet groter of kleiner. Hun beweging en onderlinge afstand veranderen.', zet: () => { panVraag('ijs0'); }},
+    {id: 'fasen-ijs', t: 'Vast: ijs', p: 'IJs heeft een eigen vorm. In het vergrootglas zie je: de moleculen zitten in een regelmatig patroon. Ze staan niet stil: ze <b>trillen rond hun vaste plek</b>.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
+    {id: 'fasen-water', t: 'Vloeibaar: water', p: 'Water heeft geen eigen vorm: het neemt de vorm van het glas aan. De moleculen zitten dicht bij elkaar, maar bewegen <b>langs elkaar</b> en wisselen van buren.', zet: () => { panVraag('water'); V.kijk = 'water'; }},
+    {id: 'fasen-damp', t: 'Gas: waterdamp', p: 'Waterdamp is <b>onzichtbaar</b>. De H₂O-moleculen zijn even groot als die in ijs of water. Ze zitten ver uit elkaar en bewegen vrij tussen botsingen. Het witte wolkje boven kokend water is géén damp: dat zijn kleine <b>druppeltjes</b>.', zet: () => { panVraag('koken', {gas: true}); V.kijk = 'lucht'; }},
+    {id: 'fasen-kristal', t: 'Kristalstructuur', p: 'Veel vaste stoffen hebben een <b>kristalstructuur</b>: een vast, regelmatig patroon. Bij ijs is dat een <b>zeshoek</b>. Daarom heeft een sneeuwkristal altijd zes armen.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
+    {id: 'fasen-drijft', t: 'PLUS: ijs drijft', p: 'Het zeshoekige patroon is <b>open</b>. Daardoor neemt ijs meer ruimte in dan dezelfde massa water. De <b>dichtheid</b> van ijs is kleiner: ijs drijft.', zet: () => { panVraag('ijs0'); V.kijk = 'water'; }},
   ],
-  neerslag: NEERSLAG.map((n, i) => ({t: n.n[0].toUpperCase() + n.n.slice(1), neerslagVergelijk: ['rijp','ijzel'].includes(n.n), p: `${n.n[0].toUpperCase() + n.n.slice(1)}: ${n.b}. ${n.o} ${n.n[0].toUpperCase() + n.n.slice(1)} is <b>${n.f}</b>.`, zet: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }})),
+  neerslag: NEERSLAG.map((n, i) => ({id: `neerslag-${n.n}`, t: n.n[0].toUpperCase() + n.n.slice(1), neerslagVergelijk: ['rijp','ijzel'].includes(n.n), p: `${n.n[0].toUpperCase() + n.n.slice(1)}: ${n.b}. ${n.o} ${n.n[0].toUpperCase() + n.n.slice(1)} is <b>${n.f}</b>.`, zet: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }})),
   thermo: [
-    {t: 'Reservoir', p: 'Onderin zit het <b>reservoir</b>: een ruimte met een voorraad vloeistof, meestal gekleurde alcohol.', zet: () => thermoVraag({licht: 'reservoir'})},
-    {t: 'Stijgbuis', p: 'Daarboven zit de <b>stijgbuis</b>: een heel smal, doorzichtig buisje.', zet: () => thermoVraag({licht: 'stijgbuis'})},
-    {t: 'Schaalverdeling', p: 'Naast de buis staat de <b>schaalverdeling</b>: streepjes met getallen in graden Celsius (°C).', zet: () => thermoVraag({licht: 'schaal'})},
-    {t: 'Warmer: uitzetten', p: 'Wordt de vloeistof warmer, dan <b>zet hij uit</b>: hij neemt meer ruimte in. In de smalle stijgbuis zie je het niveau dan <b>stijgen</b>.', zet: () => { thermoVraag({T: 10}); setTimeout(() => { V.th.T = 80; }, 400); }},
-    {t: 'Kouder: krimpen', p: 'Wordt de vloeistof kouder, dan <b>krimpt</b> hij. Het niveau <b>daalt</b>.', zet: () => { thermoVraag({T: 80}); setTimeout(() => { V.th.T = 5; }, 400); }},
-    {t: 'Andere thermometers', p: 'Een <b>oventhermometer</b> werkt met een wijzer. Een <b>koortsthermometer</b> werkt elektronisch.', zet: () => thermoVraag({soort: 'oven', T: 180})},
-    {t: 'PLUS: bimetaal', p: 'Een <b>bimetaal</b> is een strip van twee metalen die vastzitten. Het ene metaal zet meer uit dan het andere. Bij verwarmen <b>buigt</b> de strip.', zet: () => { thermoVraag({soort: 'bimetaal', T: 20}); setTimeout(() => { V.th.T = 100; }, 500); }},
+    {id: 'thermo-reservoir', t: 'Reservoir', p: 'Onderin zit het <b>reservoir</b>: een ruimte met een voorraad vloeistof, meestal gekleurde alcohol.', zet: () => thermoVraag({licht: 'reservoir'})},
+    {id: 'thermo-stijgbuis', t: 'Stijgbuis', p: 'Daarboven zit de <b>stijgbuis</b>: een heel smal, doorzichtig buisje.', zet: () => thermoVraag({licht: 'stijgbuis'})},
+    {id: 'thermo-schaal', t: 'Schaalverdeling', p: 'Naast de buis staat de <b>schaalverdeling</b>: streepjes met getallen in graden Celsius (°C).', zet: () => thermoVraag({licht: 'schaal'})},
+    {id: 'thermo-warmer', t: 'Warmer: uitzetten', p: 'Wordt de vloeistof warmer, dan <b>zet hij uit</b>: hij neemt meer ruimte in. In de smalle stijgbuis zie je het niveau dan <b>stijgen</b>.', zet: () => { thermoVraag({T: 10}); setTimeout(() => { V.th.T = 80; }, 400); }},
+    {id: 'thermo-kouder', t: 'Kouder: krimpen', p: 'Wordt de vloeistof kouder, dan <b>krimpt</b> hij. Het niveau <b>daalt</b>.', zet: () => { thermoVraag({T: 80}); setTimeout(() => { V.th.T = 5; }, 400); }},
+    {id: 'thermo-andere', t: 'Andere thermometers', p: 'Een <b>oventhermometer</b> werkt met een wijzer. Een <b>koortsthermometer</b> werkt elektronisch.', zet: () => thermoVraag({soort: 'oven', T: 180})},
+    {id: 'thermo-bimetaal', t: 'PLUS: bimetaal', p: 'Een <b>bimetaal</b> is een strip van twee metalen die vastzitten. Het ene metaal zet meer uit dan het andere. Bij verwarmen <b>buigt</b> de strip.', zet: () => { thermoVraag({soort: 'bimetaal', T: 20}); setTimeout(() => { V.th.T = 100; }, 500); }},
   ],
   schaal: [
-    {t: 'Een lege thermometer', p: 'Een thermometer zonder schaal vertelt je nog niets. Je maakt de schaal zelf. Dat heet <b>ijken</b>.', zet: () => thermoVraag({schaal: 'blanco', T: 20})},
-    {t: 'Het nulpunt', p: 'Zet de thermometer in <b>smeltend ijs</b>. Wacht tot de vloeistof stilstaat en zet een streepje: dat is <b>0 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 0, bad: 'ijs'}); V.th.merk0 = schaalPos(0); }},
-    {t: 'Het honderdpunt', p: 'Zet de thermometer in <b>kokend water</b>. Het streepje dat je nu zet is <b>100 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 100, bad: 'kook'}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); }},
-    {t: 'Tien gelijke delen', p: 'Verdeel de afstand tussen 0 en 100 °C in <b>tien gelijke delen</b>. Tussen twee streepjes zit dan <b>10 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 37}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); V.th.verdeeld = true; }},
-    {t: 'Aflezen', p: 'Kijk <b>recht van voren</b>. Bepaal eerst hoeveel graden één klein streepje is. Onder 0 °C tel je naar beneden: <b>−5 °C</b> is 5 graden onder nul.', zet: () => thermoVraag({T: -5, stapT: 1})},
+    {id: 'schaal-leeg', t: 'Een lege thermometer', p: 'Een thermometer zonder schaal vertelt je nog niets. Je maakt de schaal zelf. Dat heet <b>ijken</b>.', zet: () => thermoVraag({schaal: 'blanco', T: 20})},
+    {id: 'schaal-nulpunt', t: 'Het nulpunt', p: 'Zet de thermometer in <b>smeltend ijs</b>. Wacht tot de vloeistof stilstaat en zet een streepje: dat is <b>0 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 0, bad: 'ijs'}); V.th.merk0 = schaalPos(0); }},
+    {id: 'schaal-honderdpunt', t: 'Het honderdpunt', p: 'Zet de thermometer in <b>kokend water</b>. Het streepje dat je nu zet is <b>100 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 100, bad: 'kook'}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); }},
+    {id: 'schaal-tien-delen', t: 'Tien gelijke delen', p: 'Verdeel de afstand tussen 0 en 100 °C in <b>tien gelijke delen</b>. Tussen twee streepjes zit dan <b>10 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 37}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); V.th.verdeeld = true; }},
+    {id: 'schaal-aflezen', t: 'Aflezen', p: 'Kijk <b>recht van voren</b>. Bepaal eerst hoeveel graden één klein streepje is. Onder 0 °C tel je naar beneden: <b>−5 °C</b> is 5 graden onder nul.', zet: () => thermoVraag({T: -5, stapT: 1})},
   ],
-  overgang: OVERGANGEN.map((o, i) => ({t: o.n[0].toUpperCase() + o.n.slice(1), p: `Van <b>${o.van}</b> naar <b>${o.naar}</b> heet <b>${o.n}</b>. Er ${o.w === 'erbij' ? 'moet warmte bij' : 'gaat warmte af'}. ${o.vb}`, zet: () => { zetBeeld('overgang'); V.ov.licht = i; V.ov.naamVerborgen = false; tekenScene(); }}))
-    .concat([{t: 'PLUS: vriesdrogen', p: 'Bij <b>vriesdrogen</b> wordt voedsel eerst bevroren. In een ruimte met heel weinig lucht <b>vervluchtigt</b> het ijs. Het voedsel blijft droog over.', zet: () => { zetBeeld('overgang'); V.ov.licht = 5; tekenScene(); }}]),
+  overgang: OVERGANGEN.map((o, i) => ({id: `overgang-${o.n}`, t: o.n[0].toUpperCase() + o.n.slice(1), p: `Van <b>${o.van}</b> naar <b>${o.naar}</b> heet <b>${o.n}</b>. Er ${o.w === 'erbij' ? 'moet warmte bij' : 'gaat warmte af'}. ${o.vb}`, zet: () => { zetBeeld('overgang'); V.ov.licht = i; V.ov.naamVerborgen = false; tekenScene(); }}))
+    .concat([{id: 'overgang-vriesdrogen', t: 'PLUS: vriesdrogen', p: 'Bij <b>vriesdrogen</b> wordt voedsel eerst bevroren. In een ruimte met heel weinig lucht <b>vervluchtigt</b> het ijs. Het voedsel blijft droog over.', zet: () => { zetBeeld('overgang'); V.ov.licht = 5; tekenScene(); }}]),
   koken: [
-    {t: 'Je verwarmt water', p: 'Het bekerglas staat op een gaasje boven de brander. De thermometer staat in het water. Het water wordt steeds warmer.', zet: () => panVraag('water', {T: 24, gas: true})},
-    {t: 'Luchtbelletjes', p: 'Bij ongeveer 40 °C zie je <b>kleine luchtbelletjes</b> op de bodem en tegen de wand. Er zit lucht opgelost in water. Die lucht gaat eruit. Het water kookt nog niet.', zet: () => panVraag('water', {T: 58, gas: true, houd: true})},
-    {t: 'Dampbellen die verdwijnen', p: 'Bij bijna 100 °C ontstaan onderin <b>grote dampbellen</b>. Daarin zit waterdamp. Bovenin is het water nog iets koeler. Daar worden de bellen weer water: ze verdwijnen.', zet: () => panVraag('heet', {T: 93, gas: true, houd: true})},
-    {t: 'Het water kookt', p: 'Bij normale luchtdruk kookt water bij <b>100 °C</b>. Bij koken ontstaan ook <b>bellen met waterdamp in de vloeistof</b>. Die halen het oppervlak en barsten open. Waterdamp is onzichtbaar. Het witte wolkje erboven bestaat uit kleine waterdruppeltjes.', zet: () => { panVraag('koken', {gas: true, kijk: 'oppervlak'}); BELLEN.push(...kookmomentBellen(G, niveau())); }},
-    {t: 'Verdampen of koken?', p: 'Vloeibaar water kan al bij 20 °C verdampen. Sommige H₂O-moleculen ontsnappen aan het wateroppervlak. Bij koken gebeurt dat óók in de vloeistof: daar ontstaan dampbellen. Vergelijk de twee beelden bij dezelfde vergroting. H₂O blijft H₂O; alleen de beweging en afstanden veranderen.', vergelijk: true, zet: () => zetKookVergelijking()},
-    {t: 'De temperatuur blijft 100 °C', p: 'Je laat de brander aan. Toch blijft de temperatuur 100 °C. In het diagram zie je een <b>vlak stuk</b>. De warmte gaat naar het verdampen.', zet: () => { panVraag('koken', {gas: true}); V.snel = 40; zetSnel(); }},
+    {id: 'koken-verwarmen', t: 'Je verwarmt water', p: 'Het bekerglas staat op een gaasje boven de brander. De thermometer staat in het water. Het water wordt steeds warmer.', zet: () => panVraag('water', {T: 24, gas: true})},
+    {id: 'koken-luchtbelletjes', t: 'Luchtbelletjes', p: 'Bij ongeveer 40 °C zie je <b>kleine luchtbelletjes</b> op de bodem en tegen de wand. Er zit lucht opgelost in water. Die lucht gaat eruit. Het water kookt nog niet.', zet: () => panVraag('water', {T: 58, gas: true, houd: true})},
+    {id: 'koken-dampbellen', t: 'Dampbellen die verdwijnen', p: 'Bij bijna 100 °C ontstaan onderin <b>grote dampbellen</b>. Daarin zit waterdamp. Bovenin is het water nog iets koeler. Daar worden de bellen weer water: ze verdwijnen.', zet: () => panVraag('heet', {T: 93, gas: true, houd: true})},
+    {id: 'koken-kookt', t: 'Het water kookt', p: 'Bij normale luchtdruk kookt water bij <b>100 °C</b>. Bij koken ontstaan ook <b>bellen met waterdamp in de vloeistof</b>. Die halen het oppervlak en barsten open. Waterdamp is onzichtbaar. Het witte wolkje erboven bestaat uit kleine waterdruppeltjes.', zet: () => { panVraag('koken', {gas: true, kijk: 'oppervlak'}); BELLEN.push(...kookmomentBellen(G, niveau())); }},
+    {id: 'koken-vergelijken', t: 'Verdampen of koken?', p: 'Vloeibaar water kan al bij 20 °C verdampen. Sommige H₂O-moleculen ontsnappen aan het wateroppervlak. Bij koken gebeurt dat óók in de vloeistof: daar ontstaan dampbellen. Vergelijk de twee beelden bij dezelfde vergroting. H₂O blijft H₂O; alleen de beweging en afstanden veranderen.', vergelijk: true, zet: () => zetKookVergelijking()},
+    {id: 'koken-blijft-100', t: 'De temperatuur blijft 100 °C', p: 'Je laat de brander aan. Toch blijft de temperatuur 100 °C. In het diagram zie je een <b>vlak stuk</b>. De warmte gaat naar het verdampen.', zet: () => { panVraag('koken', {gas: true}); V.snel = 40; zetSnel(); }},
   ],
   punten: [
-    {t: 'Kookpunt', p: 'De temperatuur waarbij een vloeistof kookt, heet het <b>kookpunt</b>. Het kookpunt van water is <b>100 °C</b>.', zet: () => { panVraag('heet', {gas: true}); V.snel = 40; zetSnel(); }},
-    {t: 'Smeltpunt en vriespunt', p: 'IJs smelt bij <b>0 °C</b>: het <b>smeltpunt</b> van ijs. Water bevriest ook bij 0 °C: het <b>vriespunt</b>. Bij andere stoffen zeg je <b>stolpunt</b>.', zet: () => { panVraag('ijs', {gas: true}); V.snel = 40; zetSnel(); }},
-    {t: 'Een stofeigenschap', p: 'Elke stof heeft een <b>eigen</b> smeltpunt en kookpunt. Daarom zijn het <b>stofeigenschappen</b>: je kunt er een stof mee herkennen.', zet: () => { zetBeeld('pan'); toonTabelCaption(); }},
-    {t: 'Fase bij een temperatuur', p: 'Onder het smeltpunt is een stof <b>vast</b>. Tussen smeltpunt en kookpunt is hij <b>vloeibaar</b>. Boven het kookpunt is hij een <b>gas</b>.', zet: () => fasebalkVraag(STOFFEN[1], 20, false)},
-    {t: 'Zout op de weg', p: 'Met <b>zout</b> of <b>antivries</b> wordt het vriespunt van water <b>lager</b>. Het water bevriest dan pas bij een lagere temperatuur. IJs met zout wordt zelfs kouder dan 0 °C.', zet: () => { panVraag('ijs0', {zout: true}); }},
-    {t: 'PLUS: het diagram', p: 'In een temperatuur-tijddiagram zie je twee <b>vlakke stukken</b>. Op het eerste <b>smelt</b> de stof, op het tweede <b>kookt</b> hij. Zolang dat duurt, blijft de temperatuur gelijk.', zet: () => { zetBeeld('pan', {grafiek: maakCurve(STOFFEN[0], {begin: -20, eind: 120})}); V.graf.plateauNamen = false; zetCaption('Temperatuur-tijddiagram van water', 'Eerst ijs, dan water, dan waterdamp.'); }},
+    {id: 'punten-kookpunt', t: 'Kookpunt', p: 'De temperatuur waarbij een vloeistof kookt, heet het <b>kookpunt</b>. Het kookpunt van water is <b>100 °C</b>.', zet: () => { panVraag('heet', {gas: true}); V.snel = 40; zetSnel(); }},
+    {id: 'punten-smeltpunt', t: 'Smeltpunt en vriespunt', p: 'IJs smelt bij <b>0 °C</b>: het <b>smeltpunt</b> van ijs. Water bevriest ook bij 0 °C: het <b>vriespunt</b>. Bij andere stoffen zeg je <b>stolpunt</b>.', zet: () => { panVraag('ijs', {gas: true}); V.snel = 40; zetSnel(); }},
+    {id: 'punten-eigenschap', t: 'Een stofeigenschap', p: 'Elke stof heeft een <b>eigen</b> smeltpunt en kookpunt. Daarom zijn het <b>stofeigenschappen</b>: je kunt er een stof mee herkennen.', zet: () => { zetBeeld('pan'); toonTabelCaption(); }},
+    {id: 'punten-fase', t: 'Fase bij een temperatuur', p: 'Onder het smeltpunt is een stof <b>vast</b>. Tussen smeltpunt en kookpunt is hij <b>vloeibaar</b>. Boven het kookpunt is hij een <b>gas</b>.', zet: () => fasebalkVraag(STOFFEN[1], 20, false)},
+    {id: 'punten-zout', t: 'Zout op de weg', p: 'Met <b>zout</b> of <b>antivries</b> wordt het vriespunt van water <b>lager</b>. Het water bevriest dan pas bij een lagere temperatuur. IJs met zout wordt zelfs kouder dan 0 °C.', zet: () => { panVraag('ijs0', {zout: true}); }},
+    {id: 'punten-diagram', t: 'PLUS: het diagram', p: 'In een temperatuur-tijddiagram zie je twee <b>vlakke stukken</b>. Op het eerste <b>smelt</b> de stof, op het tweede <b>kookt</b> hij. Zolang dat duurt, blijft de temperatuur gelijk.', zet: () => { zetBeeld('pan', {grafiek: maakCurve(STOFFEN[0], {begin: -20, eind: 120})}); V.graf.plateauNamen = false; zetCaption('Temperatuur-tijddiagram van water', 'Eerst ijs, dan water, dan waterdamp.'); }},
   ],
 };
 let WI = 0, SPEEL = null, kookKeuze = null;
@@ -1105,6 +1107,7 @@ function renderUitleg() {
       <div class="fb ${kookKeuze ? KOOKVERGELIJK[kookKeuze].goed ? 'good' : 'bad' : ''}" id="kookvergelijk-fb" aria-live="polite">${kookKeuze ? `<b>${KOOKVERGELIJK[kookKeuze].goed ? 'Goed!' : 'Let op:'}</b> ${KOOKVERGELIJK[kookKeuze].feedback}` : ''}</div>
       <p class="small">Kies beide antwoorden om de twee situaties te bekijken. Zet het vergrootglas aan als je het niet ziet. Je bekijkt een momentopname; er is geen score.</p></div>` : ''}
     ${w.neerslagVergelijk ? neerslagVergelijking() : ''}
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === W.length - 1 ? 'disabled' : ''}>Volgende →</button>
       <button type="button" class="btn sec" id="wspeel">${SPEEL ? '■ Stoppen' : '▶ Speel alles af'}</button></div>
     <p class="small">Pijltjestoetsen werken ook.</p></section>${ondNav(() => { WI = 0; zetWalk(); })}`;
@@ -1119,7 +1122,11 @@ function renderUitleg() {
   document.querySelectorAll('.walkdots [data-i]').forEach(b => b.onclick = () => { stopSpeel(); ga(+b.dataset.i); });
   $('#wspeel').onclick = () => { if (SPEEL) { stopSpeel(); renderUitleg(); return; } ga(0); SPEEL = setInterval(() => { if (V.pauze) return; if (WI >= WALKS[OND].length - 1) { stopSpeel(); renderUitleg(); return; } ga(WI + 1); }, 7000); renderUitleg(); };
   bindOnderdeel(() => { WI = 0; zetWalk(); }); bindNav(() => { WI = 0; zetWalk(); });
+  UitlegHulp.koppel({gaNaar: id => { const z = zoekStap(id); if (z) { stopSpeel(); OND = z.ond; WI = z.i; zetWalk(); } }});
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): zoek een stap op zijn vaste ID; hulp openen stopt het afspelen. */
+function zoekStap(id) { for (const [ond, l] of Object.entries(WALKS)) { const i = l.findIndex(x => x.id === id); if (i >= 0) return {ond, i}; } return null; }
+document.addEventListener('click', e => { if (SPEEL && e.target.closest('.uh-knop')) { stopSpeel(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 function ga(i) { WI = klem(i, 0, WALKS[OND].length - 1); zetWalk(); }
 function zetWalk() { kookKeuze = null; V.snel = 8; zetSnel(); const w = WALKS[OND][WI]; w.zet(); if (!CAP && V.beeld !== 'pan') zetCaption(w.t, ''); tekenScene(); tekenGrafiek(); tekenCaption(); renderUitleg(); }
 function stopSpeel() { if (SPEEL) { clearInterval(SPEEL); SPEEL = null; } }
@@ -1134,9 +1141,11 @@ $('#loep').onclick = () => { V.loep = !V.loep; $('#loep').setAttribute('aria-pre
 $('#namen').onclick = () => { V.namen = !V.namen; $('#namen').setAttribute('aria-pressed', String(V.namen)); tekenScene(); };
 
 /* ================= start ================= */
+const HERVAT = zoekStap(UitlegHulp.hervat());   // terug van een ander lab: verder bij dezelfde uitlegstap
+if (HERVAT) { TAB = 'uitleg'; OND = HERVAT.ond; }
 document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB)));
 nieuwWater(BEGINKEUZE); V.kijk=BEGINKEUZE.startsWith('ijs')?'water':'oppervlak'; zetBeeld('pan');
-if (TAB === 'uitleg') { WI = 0; WALKS[OND === 'door' ? 'fasen' : OND][0].zet(); }
+if (TAB === 'uitleg') { WI = HERVAT ? HERVAT.i : 0; WALKS[OND === 'door' ? 'fasen' : OND][WI].zet(); }
 render(); tekenScene(); tekenGrafiek(); tekenCaption();
 requestAnimationFrame(lus);
 /* 3D-moleculen bij het vergrootglas (knoppen 2D · 3D boven het beeld). Pas na het eerste beeld laden: three.js is groot. */
