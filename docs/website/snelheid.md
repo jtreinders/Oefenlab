@@ -21,19 +21,19 @@ Vergeleken met de homepage uit `e35dfdb3`, die de uitgelichte vakrij al bevat. D
 
 ## Zoeken en navigeren
 
-| Profiel | Zoeken per toetsaanslag tot frame | Vaktegel tot frame | Synchrone zoekverwerking | Synchrone vakwissel |
+| Profiel | Zoekreeks tot frame | Vaktegel tot frame | Synchrone zoekverwerking | Synchrone vakwissel |
 | --- | ---: | ---: | ---: | ---: |
 | Mobiel | 1579 → 741 ms | 296 → 302 ms | 823 → 575 ms | 303 → 409 ms |
 | Desktop | 304 → 185 ms | 40 → 50 ms | 199 → 190 ms | 77 → 147 ms |
 
-De zoekkolom tot frame telt de volledige reeks van zes toetsaanslagen. De synchrone proef heeft zeven herhalingen per profiel. De interactietijden schommelden sterker dan de netwerkmetingen. De test toont geen stabiele daling van de bedientijd van de vaktegel. De vakoverzichten gebruiken wel aantoonbaar minder netwerkverkeer.
+De zoekkolom tot frame telt de volledige reeks van zes toetsaanslagen. De synchrone proef heeft zeven herhalingen per profiel. De interactietijden schommelden sterker dan de netwerkmetingen. In deze serie was op mobiel de koude DOM-tijd hoger. De bedientijd van de vaktegel daalde niet aantoonbaar. De netwerkmetingen tonen minder dataverkeer bij de vakoverzichten.
 
 ## Wat de browser deed
 
 - Bij de oude homepage zette JavaScript de afbeeldings-URL vóór `loading="lazy"`. Daardoor waren ook buiten beeld veel downloads al gestart. Nu staan laadwijze, afmetingen en `decoding="async"` vóór de URL. Een losse Chromium-trace op Alle vakken vond op 390 px 324 → 1 volledig geladen kaartafbeeldingen en op 1280 px 324 → 10, kort na het openen zonder scrollen. De browser decodeerde in beide situaties vooral afbeeldingen die hij ging tonen. De trace liet geen betekenisvolle daling in gemeten decodeertijd zien.
 - Het overzicht met 248.239 bytes logboekdata werd eerder bij elk vak en elke start meteen aangevraagd. Nu haalt alleen de startweergave die data op zodra de lezer bij het nieuws komt. Binnenkomend nieuws vervangt de bestaande kaarten niet en laat hun toetsenbordfocus staan.
 - De releasecode wordt pas bij de footer opgevraagd. De Plesk-server gaf voor de oude aanvraag het volledige bestand van ruim 5,4 MB. De gemeten aanvraag met bytebereik gaf HTTP 206 met 512 bytes. Dezelfde releasecode verscheen in beide browsertests. De versievraag is nog steeds `no-store`. Vakoverzichten en zoeken vragen geen versie op zolang de footer buiten bereik blijft.
-- In het koudestartvenster troffen we per afzonderlijke weergave geen herhaalde HTTP-verzoeken met exact dezelfde URL aan. Wel werden veel unieke miniaturen te vroeg opgevraagd. De homepage gebruikt voor zoeken dezelfde catalogus, groepeert die vooraf per vak, bewaart kleine zoekletters en hergebruikt kaarten die bij de volgende zoekterm in de resultaten blijven.
+- In het koudestartvenster troffen we per afzonderlijke weergave geen herhaalde HTTP-verzoeken met exact dezelfde URL aan. Wel werden veel unieke miniaturen te vroeg opgevraagd. De homepage gebruikt voor zoeken dezelfde catalogus, groepeert die vooraf per vak, normaliseert zoekvelden één keer en hergebruikt kaarten die bij de volgende zoekterm in de resultaten blijven.
 - Op productie sturen HTML, JavaScript, CSS en JSON `Cache-Control: no-cache` met validators. Voor `onderdelen.js`, `homepage.js`, het Reactielab-kaartbeeld en het Atkinson-lettertype is een conditionele live GET met HTTP 304 geverifieerd. De wijziging laat het webserverbeleid en de HTTP-cache van de browser zoals ze zijn.
 
 ## Controle
