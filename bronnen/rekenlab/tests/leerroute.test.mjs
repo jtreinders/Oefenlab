@@ -4,7 +4,7 @@ import {LearningPractice} from '../../../site/wiskunde/rekenlab/leerroute.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover, validateSummary} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {generate} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {repetitionSkills} from '../../../site/wiskunde/rekenlab/slimme-herhaling.mjs';
+import {repetitionChoices, repetitionSkills} from '../../../site/wiskunde/rekenlab/slimme-herhaling.mjs';
 import {progressReport} from '../../../site/wiskunde/rekenlab/voortgang.mjs';
 import {newGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
 import {reward} from '../../../site/wiskunde/rekenhuis/rewards.mjs';
@@ -118,4 +118,39 @@ test('oude sessie zonder nieuwe observatievelden hervat met dezelfde vraag en vo
  assert.equal(restored.warning,null);
  assert.deepEqual(restored.practice.question(), expected);
  assert.equal(restored.practice.learner.skills['a.mul'].history.length,1);
+});
+
+test('Slim herhalen kiest eerst een onopgeloste fout en keert na twee verschillende treffers naar de andere vaardigheid', () => {
+ const observation = (at, extra = {}) => ({at, tier:2, correct:true, helped:false, ...extra});
+ const failed = at => observation(at, {correct:false});
+ const solved = [failed(1),
+  observation(2, {contentKey:'andere-opgave-1', coverageKey:'vorm-1'}),
+  observation(3, {contentKey:'andere-opgave-2', coverageKey:'vorm-2'})];
+ const learner = {skills:{
+  'a.mul': {history:[failed(1), failed(2), observation(3, {tier:1})]},
+  'b.recognize': {history:[observation(2, {helped:true})]},
+ }};
+ const selected = ['b.recognize', 'a.mul'];
+ assert.deepEqual(repetitionSkills(learner, selected), ['a.mul', 'b.recognize']);
+ assert.deepEqual(repetitionChoices(learner, selected, [{skillId:'a.mul'}]), ['b.recognize']);
+ learner.skills['a.mul'].history = solved;
+ assert.deepEqual(repetitionChoices(learner, selected, [{skillId:'b.recognize'}]), ['b.recognize']);
+ assert.deepEqual(learner.skills['a.mul'].history, solved);
+});
+
+test('Slim herhalen zoekt nieuwe inhoud ook bij een vaste meetstructuur en hervat dezelfde opgave', () => {
+ const skillId = 'rk.m.028';
+ const practice = new LearningPractice();
+ practice.start(opts('repeat', {mode:'adaptive', skillIds:[skillId]}));
+ const initial = generate(practice.session.pending);
+ practice.submit(initial.questionId, 'onjuist', 120);
+ practice.abort();
+ const historical = structuredClone(practice.learner.skills[skillId].history);
+ practice.learner.skills[skillId].nextVariant = 0;
+ const proposed = practice.start(opts('repeat', {sessionId:'herhaal-meten'}));
+ assert.equal(proposed.variant, initial.variant);
+ assert.notEqual(proposed.seed, initial.seed);
+ assert.notEqual(generate(practice.session.pending).features.contentKey, initial.features.contentKey);
+ assert.deepEqual(reload(practice).question(), proposed);
+ assert.deepEqual(reload(practice).learner.skills[skillId].history, historical);
 });
