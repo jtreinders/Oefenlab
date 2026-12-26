@@ -4,6 +4,8 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from './tekening.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -107,16 +109,16 @@ function toonVrij() {
    ===================================================================== */
 const AM = M.proces('ammoniak');
 const WALK = [
-  {t: 'Een blokschema', b: () => T.blokschema(AM), p: 'Een chemische fabriek teken je als <b>blokschema</b>. Elk blok is een stap: een reactor (R) waarin de reactie plaatsvindt en een scheidingsruimte (S) waarin de stoffen worden gescheiden. De pijlen zijn de <b>stofstromen</b>; bij elke pijl staat welke stoffen erin zitten. Rechts: de productie van ammoniak.'},
-  {t: 'Continu of batch', b: () => T.blokschema(M.proces('methanol')), p: 'Grote fabrieken werken meestal <b>continu</b>: er gaat steeds grondstof in en er komt steeds product uit. Bij een <b>batchproces</b> maak je steeds een portie, zoals in een brouwerij. Een continu proces is goedkoper per kilogram, maar minder flexibel.'},
-  {t: 'Recycling', b: () => T.blokschema(AM, {vraag: 6}), p: 'Bij een evenwichtsreactie reageert per doorgang maar een deel van de grondstoffen. De stoffen die niet hebben gereageerd, worden na de scheiding <b>teruggevoerd</b> naar de reactor (stroom 6). Zo gaat er uiteindelijk bijna niets verloren.'},
-  {t: 'Massabalans', b: () => T.blokschema(M.proces('ester'), {massa: M.blokschema(M.proces('ester'), 10, 50)}), p: 'In een fabriek die continu draait, geldt <b>massabehoud</b>: wat er vers in gaat, komt er als product en bijproduct weer uit. Hier: verse grondstoffen = ester + water. De recyclestroom draait rond en telt niet mee voor wat er in en uit gaat.'},
-  {t: 'Rendement', b: () => T.rendement(1000, 820), p: 'Het <b>rendement</b> vergelijkt wat je echt krijgt met wat je volgens de reactievergelijking maximaal kunt krijgen: rendement = werkelijke opbrengst / theoretische opbrengst × 100 %. De theoretische opbrengst bereken je met de molverhouding.'},
-  {t: 'Atoomeconomie', b: () => T.atoomeconomie(M.proces('ethanol-v')), p: 'De <b>atoomeconomie</b> zegt welk deel van de massa van de beginstoffen in het gewenste product terechtkomt: atoomeconomie = massa gewenst product / massa alle beginstoffen × 100 %. Je rekent met de molaire massa\'s en de coëfficiënten uit de reactievergelijking. Bij vergisting is de atoomeconomie 51,1 %: bijna de helft van de massa komt in CO₂ terecht.'},
-  {t: 'E-factor', b: () => T.efactor(100, 25), p: 'De <b>E-factor</b> (environmental factor) is het aantal kilogram afval per kilogram product: E = massa afval / massa product. Hoe kleiner, hoe beter. Bulkchemie haalt vaak minder dan 1; bij medicijnen is 25 tot 100 normaal.'},
-  {t: 'Groene chemie', b: () => T.atoomeconomie(M.proces('eo-oud')), p: '<b>Groene chemie</b> wil processen schoner maken: weinig afval, een hoge atoomeconomie, katalysatoren in plaats van hulpstoffen die opraken, hernieuwbare grondstoffen, weinig energie (lage temperatuur en druk) en veilige stoffen. Vergelijk de oude route naar epoxyethaan (25,5 %) met de directe oxidatie (100 %).'},
-  {t: 'Rendement over meer stappen', vwo: true, b: () => T.rendement(100, 72), p: 'Gaat een product door meer stappen, dan vermenigvuldig je de rendementen: twee stappen van 90 % en 80 % geven 0,90 × 0,80 = 0,72, dus 72 %. Daarom zoekt de industrie routes met zo weinig mogelijk stappen.'},
-  {t: 'Recyclestroom berekenen', vwo: true, b: () => T.blokschema(AM, {massa: M.blokschema(AM, 10, 25)}), p: 'Reageert per doorgang een fractie <i>c</i> van wat de reactor in gaat, dan geldt in een stabiele fabriek: verse grondstof = <i>c</i> × stroom naar de reactor. Bij 10 ton per uur vers en 25 % omzetting gaat er 40 ton per uur de reactor in; 30 ton per uur wordt teruggevoerd.'},
+  {id: 'b-schema', t: 'Een blokschema', b: () => T.blokschema(AM), p: 'Een chemische fabriek teken je als <b>blokschema</b>. Elk blok is een stap: een reactor (R) waarin de reactie plaatsvindt en een scheidingsruimte (S) waarin de stoffen worden gescheiden. De pijlen zijn de <b>stofstromen</b>; bij elke pijl staat welke stoffen erin zitten. Rechts: de productie van ammoniak.'},
+  {id: 'b-continu', t: 'Continu of batch', b: () => T.blokschema(M.proces('methanol')), p: 'Grote fabrieken werken meestal <b>continu</b>: er gaat steeds grondstof in en er komt steeds product uit. Bij een <b>batchproces</b> maak je steeds een portie, zoals in een brouwerij. Een continu proces is goedkoper per kilogram, maar minder flexibel.'},
+  {id: 'b-recycling', t: 'Recycling', b: () => T.blokschema(AM, {vraag: 6}), p: 'Bij een evenwichtsreactie reageert per doorgang maar een deel van de grondstoffen. De stoffen die niet hebben gereageerd, worden na de scheiding <b>teruggevoerd</b> naar de reactor (stroom 6). Zo gaat er uiteindelijk bijna niets verloren.'},
+  {id: 'b-massabalans', t: 'Massabalans', b: () => T.blokschema(M.proces('ester'), {massa: M.blokschema(M.proces('ester'), 10, 50)}), p: 'In een fabriek die continu draait, geldt <b>massabehoud</b>: wat er vers in gaat, komt er als product en bijproduct weer uit. Hier: verse grondstoffen = ester + water. De recyclestroom draait rond en telt niet mee voor wat er in en uit gaat.'},
+  {id: 'g-rendement', t: 'Rendement', b: () => T.rendement(1000, 820), p: 'Het <b>rendement</b> vergelijkt wat je echt krijgt met wat je volgens de reactievergelijking maximaal kunt krijgen: rendement = werkelijke opbrengst / theoretische opbrengst × 100 %. De theoretische opbrengst bereken je met de molverhouding.'},
+  {id: 'g-atoomeconomie', t: 'Atoomeconomie', b: () => T.atoomeconomie(M.proces('ethanol-v')), p: 'De <b>atoomeconomie</b> zegt welk deel van de massa van de beginstoffen in het gewenste product terechtkomt: atoomeconomie = massa gewenst product / massa alle beginstoffen × 100 %. Je rekent met de molaire massa\'s en de coëfficiënten uit de reactievergelijking. Bij vergisting is de atoomeconomie 51,1 %: bijna de helft van de massa komt in CO₂ terecht.'},
+  {id: 'g-efactor', t: 'E-factor', b: () => T.efactor(100, 25), p: 'De <b>E-factor</b> (environmental factor) is het aantal kilogram afval per kilogram product: E = massa afval / massa product. Hoe kleiner, hoe beter. Bulkchemie haalt vaak minder dan 1; bij medicijnen is 25 tot 100 normaal.'},
+  {id: 'g-groen', t: 'Groene chemie', b: () => T.atoomeconomie(M.proces('eo-oud')), p: '<b>Groene chemie</b> wil processen schoner maken: weinig afval, een hoge atoomeconomie, katalysatoren in plaats van hulpstoffen die opraken, hernieuwbare grondstoffen, weinig energie (lage temperatuur en druk) en veilige stoffen. Vergelijk de oude route naar epoxyethaan (25,5 %) met de directe oxidatie (100 %).'},
+  {id: 'v-stappen', t: 'Rendement over meer stappen', vwo: true, b: () => T.rendement(100, 72), p: 'Gaat een product door meer stappen, dan vermenigvuldig je de rendementen: twee stappen van 90 % en 80 % geven 0,90 × 0,80 = 0,72, dus 72 %. Daarom zoekt de industrie routes met zo weinig mogelijk stappen.'},
+  {id: 'v-recycle', t: 'Recyclestroom berekenen', vwo: true, b: () => T.blokschema(AM, {massa: M.blokschema(AM, 10, 25)}), p: 'Reageert per doorgang een fractie <i>c</i> van wat de reactor in gaat, dan geldt in een stabiele fabriek: verse grondstof = <i>c</i> × stroom naar de reactor. Bij 10 ton per uur vers en 25 % omzetting gaat er 40 ton per uur de reactor in; 30 ton per uur wordt teruggevoerd.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || isVwo());
 let W = 0;
@@ -126,6 +128,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>De formules</h2><ul>
     <li><b>Rendement</b> = werkelijke opbrengst / theoretische opbrengst × 100 %</li>
@@ -136,6 +139,15 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  if (stap.vwo && !isVwo()) zetNiveau('vwo');
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(walk().indexOf(stap)); renderUitleg();
+  const kop = $('#left .wstep h3'); if (kop) { kop.tabIndex = -1; kop.focus(); }
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -363,4 +375,4 @@ function renderResultaat() {
 
 
 /* ---------- start ---------- */
-zetNiveau(NIV); zetTab(TAB);
+zetNiveau(NIV); { const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }
