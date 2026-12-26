@@ -2675,23 +2675,6 @@
     "bewijsbestanden": []
   },
   {
-    "id": "zelf-uitleggen-pilot",
-    "publicatiedatum": "2026-12-06",
-    "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
-    "omschrijving": "Bij Reactievergelijkingen kun je nu ook kiezen voor Zelf uitleggen. Je legt in je eigen woorden uit waarom iets zo is. Daarna vergelijk je met de kernpunten en een voorbeeldantwoord.",
-    "vak": "scheikunde",
-    "lab": "scheikunde/reactielab.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      973
-    ],
-    "status": "gepubliceerd",
-    "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-06, GitHub Actions-run 47643334766 (65d8b971de51). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
-    "bewijsbestanden": []
-  },
-  {
     "id": "vertering-ijzer",
     "publicatiedatum": null,
     "titel": "Vertering: ijzer en zuur",
@@ -2711,6 +2694,23 @@
       "biologie/vertering/inhoud.js",
       "biologie/vertering/vragen.js"
     ]
+  },
+  {
+    "id": "zelf-uitleggen-pilot",
+    "publicatiedatum": "2026-12-06",
+    "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
+    "omschrijving": "Bij Reactievergelijkingen kun je nu ook kiezen voor Zelf uitleggen. Je legt in je eigen woorden uit waarom iets zo is. Daarna vergelijk je met de kernpunten en een voorbeeldantwoord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      973
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-06, GitHub Actions-run 47643334766 (65d8b971de51). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "examentrainer-digitaal",
