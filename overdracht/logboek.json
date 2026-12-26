@@ -15031,5 +15031,22 @@
       "natuurkunde/krachten/veren-krachtmeters.html",
       "scheikunde/buffers/rekenleerpad.js"
     ]
+  },
+  {
+    "bewijsbestanden": [
+      "gedeeld/taallab.js"
+    ],
+    "id": "frans-spatie-voor-leesteken",
+    "lab": null,
+    "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
+    "onderdeel": "Frans",
+    "prs": [],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Franse leestekens met spatie",
+    "type": "verbeterd",
+    "url": "frans/grammatica/index.html",
+    "vak": "frans"
   }
 ]
