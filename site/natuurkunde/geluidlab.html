@@ -106,7 +106,7 @@ function nl(x,d=3){
   if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
   return (neg?'−':'')+i+(f?','+f:'');
 }
-const getal=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-');return s===''?NaN:Number(s);};
+const getal=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(c=>c==='⁻'?'-':'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''));const m=s.match(/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i);return m?Number(m[1])*Math.pow(10,Number(m[2]||m[3]||0)):NaN;};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CS=getComputedStyle(document.body);
 const KL={vak:CS.getPropertyValue('--vak').trim()||'#c2410c',ink:CS.getPropertyValue('--ol-ink').trim()||'#16233b',soft:CS.getPropertyValue('--ol-soft').trim()||'#4a5a72',line:CS.getPropertyValue('--ol-line').trim()||'#c9d4e5',good:'#17703f',bad:'#b3261e'};
@@ -930,9 +930,11 @@ function controleer(si,raw){
   const v=getal(raw);
   if(!Number.isFinite(v)){s.fbk='hint';s.fbt='Vul een getal in.';renderVraag();$(`#in${si}`)?.focus();return;}
   s.gegeven=raw;
-  if(bijna(v,s.a)){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
+  const spec=bijna(v,s.a)?'':(s.wf?s.wf(v):'');
+  /* Berekende uitkomst: vmbo-marge van 5 % (besluit JT 24-12-2026). Niet bij tellen, aflezen of decibel; een herkende denkfout gaat voor. */
+  const ruim=!spec&&/^Bereken/.test(s.title)&&s.unit!=='dB'&&!/aantal/i.test(s.label)&&v*s.a>0&&bijna(v,s.a,.05);
+  if(bijna(v,s.a)||ruim){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
   Q.fout=true;s.pogingen++;s.fbk='bad';
-  const spec=s.wf?s.wf(v):'';
   s.fbt=`<b>Niet goed.</b> ${spec||'Controleer je berekening en probeer het opnieuw.'}${!spec&&R.support==='medium'&&s.hint?' Tip: '+s.hint:''}`;
   renderVraag();const inp=$(`#in${si}`);if(inp){inp.value=raw;inp.focus();inp.select();}
 }

@@ -23,9 +23,5 @@
 .telling th{text-transform:none;letter-spacing:0}
 .telling td{vertical-align:top}
 .tabelvak{overflow-x:auto}
-/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): lange woorden afbreken op een lettergreep, zodat de tabel op een telefoon past.
-   Korte woorden blijven heel. De eerste kolom (de namen) breekt alleen af als het echt niet anders kan. */
-.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto}
-.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 @media (max-width:880px){body:not(.vraag-actief) .stage.hoog{height:min(62vh,360px)}}
 .stage.tikbaar canvas{cursor:pointer}

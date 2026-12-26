@@ -35,20 +35,18 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 
 Een biologielab op `labschil.js` gaat korter: geef de stappen in `REEKSEN` een `id`, schrijf `uitleghulp.js` in de map van het lab,
 geef `hulp: HULP` mee in `lab.js` en zet in `controle.mjs` één regel `bio('Naam', 'map')`. Zet een tabel in een hulptekst in
-`<div class="tabelvak">`: dan past hij ook op een telefoon (`biologie/labschil.css`).
+`<div class="tabelvak">`: dan past hij ook op een telefoon. De opmaak daarvoor staat in `gedeeld/uitleghulp.js` en werkt in elk lab.
 
 Een natuurkundelab met de uitleg in `index.html` (zoals Relativiteit) gaat zo: geef de stappen in `REEKSEN` een `id`, schrijf
 `uitleghulp.js` in de map van het lab, importeer `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet `UitlegHulp.html(…)` onder de
 tekst van de stap, roep aan het eind van `renderUitleg` `UitlegHulp.koppel({ gaNaar: gaNaarStap })` aan en laat de start
-`UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`. Deze labs laden `labschil.css` niet: de drie
-regels voor `.tabelvak` staan daarom in de `<style>` van het lab zelf (voorstel om ze naar `gedeeld/` te verplaatsen: zie #2346).
+`UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel `nat('Naam', 'map')`.
 
 Een scheikundelab met de uitleg in `WALK` in `app.js` (zoals Analysetechnieken en Materialen) gaat zo: geef de stappen in `WALK`
 een `id`, schrijf `uitleghulp.js` in de map van het lab, importeer in `app.js` `../../gedeeld/uitleghulp.js` en `./uitleghulp.js`, zet
 `UitlegHulp.html(…)` onder de `.wstep` (niet erin: die heeft `aria-live`), roep aan het eind van `renderUitleg`
 `UitlegHulp.koppel({gaNaar: gaNaarStap})` aan en laat de start `UitlegHulp.hervat()` lezen. Een stap met `vwo: true` zet bij een sprong
-het niveau op vwo. In `controle.mjs` is dat één regel `sk('Naam', 'map')`. Ook hier staan de drie regels voor `.tabelvak` in de
-`<style>` van het lab (bij Quantummechanica in `stijl.css`).
+het niveau op vwo. In `controle.mjs` is dat één regel `sk('Naam', 'map')`.
 
 Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Quantummechanica), zet de uitvoer van
 `UitlegHulp.html(…)` dan in een eigen `<div>` tussen de staptekst en de knoppen *Vorige* en *Volgende*.
