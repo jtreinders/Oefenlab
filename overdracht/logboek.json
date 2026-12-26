@@ -14838,6 +14838,27 @@
     ]
   },
   {
+    "id": "buffers-amfolyten-elektrochemie-afronden",
+    "publicatiedatum": null,
+    "titel": "Buffers, Amfolyten en Elektrochemie: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt de juiste waarde nu goed als je hem afrondt op het aantal cijfers dat je typt, met een minimum van twee. Bij een pH blijft de tweede decimaal tellen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Buffers, Amfolyten en Elektrochemie",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2404
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/buffers/rekenleerpad.js",
+      "scheikunde/amfolyten/rekenen.js",
+      "scheikunde/elektrochemielab/energiekern.js"
+    ]
+  },
+  {
     "id": "remweg-beweging-afronden",
     "publicatiedatum": null,
     "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
