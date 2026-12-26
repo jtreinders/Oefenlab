@@ -15011,5 +15011,26 @@
       "natuurkunde/krachten/veren-krachtmeters.html",
       "scheikunde/buffers/rekenleerpad.js"
     ]
+  },
+  {
+    "id": "vulkanen-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Vulkanen (havo/vwo)",
+    "omschrijving": "Nieuw lab over vulkanen: meng zelf magma, bouw een schild- of stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en bereken hoeveel tijd een dorp nog heeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/vulkanen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2433
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/vulkanen/index.html",
+      "aardrijkskunde/vulkanen/lab.js",
+      "aardrijkskunde/vulkanen/inhoud.js"
+    ]
   }
 ]
