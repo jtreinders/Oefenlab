@@ -14942,5 +14942,25 @@
     "bewijsbestanden": [
       "natuurkunde/kracht-en-beweging/app.js"
     ]
+  },
+  {
+    "id": "remweg-beweging-afronden",
+    "publicatiedatum": null,
+    "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. De marge is 5 procent. Bij 50 km/h mag je dus 13,9 m/s typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Remweg en veiligheid en Bewegingsdiagrammen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2408
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/bewegingslab/app.js"
+    ]
   }
 ]
