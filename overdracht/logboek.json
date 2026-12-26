@@ -15095,5 +15095,24 @@
       "biologie/hormonen/inhoud.js",
       "biologie/hormonen/vragen.js"
     ]
+  },
+  {
+    "id": "vertering-ijzer",
+    "publicatiedatum": null,
+    "titel": "Vertering: ijzer en zuur",
+    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/ijzer.js",
+      "biologie/vertering/inhoud.js",
+      "biologie/vertering/vragen.js"
+    ]
   }
 ]
