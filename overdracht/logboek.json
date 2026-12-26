@@ -14992,6 +14992,26 @@
     ]
   },
   {
+    "id": "homepage-sneller-laden",
+    "publicatiedatum": null,
+    "titel": "Oefenmateriaal sneller vinden",
+    "omschrijving": "De startpagina gebruikt minder data. Ook bij het zoeken en wisselen van vakken doet de pagina minder dubbel werk.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      2381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js"
+    ]
+  },
+  {
     "id": "water-honderdpunt-veren-voorspellen",
     "publicatiedatum": null,
     "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",

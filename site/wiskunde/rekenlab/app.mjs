@@ -19,6 +19,7 @@ import {parse} from './rational.mjs';
 import {labRoot} from './paths.mjs';
 import {heeftVakuitleg,uitlegPerVaardigheid,heeftStappenbeelden,stappenbeelden} from './uitleg/index.mjs';
 import {maakStappenspeler} from './uitleg/speler.mjs';
+import {zetHulp} from './uitleg/hulpknop.mjs';
 import {diagnosticLimit} from './diagnostiek.mjs';
 import {repetitionSkills} from './slimme-herhaling.mjs';
 import {startAdvice,startNames,startTarget} from './startadvies.mjs';
@@ -157,6 +158,9 @@ function renderExplanation(){
    article.append(alles);
   } else article.append(lijst);
  }
+ const hulp = document.createElement('div');
+ article.append(hulp);
+ zetHulp(hulp, id, titel, naarUitleg);
  if(valkuil){
   addText('h3','Let op');
   addText('p',valkuil);
@@ -179,6 +183,15 @@ function renderExplanation(){
    article.append(video);
   }
  }
+}
+// Sprong vanuit een hulptekst naar een andere vaardigheid in dit lab, en terug.
+function naarUitleg(id){
+ if(!available.some(skill => skill.id === id)) return;
+ explainSkill.value = id;
+ explainSkill.dispatchEvent(new Event('change'));
+ const kop = $('skill-explanation').querySelector('h2');
+ kop.tabIndex = -1;
+ kop.focus();
 }
 // In een los rekenonderdeel ("Rekenen, …") opent Uitleg op de eerste vaardigheid met vakuitleg,
 // niet op de algemene uitleg (besluit JT 10-12-2026). Het volledige Rekenlab blijft op de algemene uitleg.

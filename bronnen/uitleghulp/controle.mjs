@@ -39,6 +39,13 @@ const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(i
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
   hulp: async () => { await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
+/* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
+const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
+const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
+  stappen: () => lab.vaardigheden,
+  hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
+const REKENLABS = ['hele-getallen', 'breuken', 'procenten'];
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -136,12 +143,15 @@ const LABS = [
     hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
-    hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP }
+    hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },
+  ...REKENLABS.map(rekenen)
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const inRekenlab = new Set(REKENLABS.flatMap(id => labPerId.get(id).vaardigheden));
 let fouten = 0; const fout = t => { fouten++; console.log('FOUT  ' + t); };
 const regels = [];
+for (const id of Object.keys(REKENHULP)) if (!inRekenlab.has(id)) fout(`Rekenen: hulp voor ${id}, maar het lab staat niet in REKENLABS`);
 for (const lab of LABS) {
   const stappen = await lab.stappen(), H = await lab.hulp(), map = dirname(resolve(SITE, lab.pagina));
   if (!stappen.length) fout(`${lab.naam}: geen uitlegstappen gevonden`);
