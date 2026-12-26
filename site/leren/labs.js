@@ -515,6 +515,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'hoe-nederland-ontstond', ld: ['krachten', 'grond', 'tijd', 'mens'] }] },
   { id: 'hoogwater', titel: 'Hoogwater', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/hoogwater/index.html', oefen: 'tab',
     banken: [{ bank: 'hoogwater', ld: ['afvoer', 'gevolgen', 'maatregelen', 'kust'] }] },
+  { id: 'continenten-op-drift', titel: "Continenten op drift", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/continenten-op-drift/index.html', oefen: 'tab',
+    banken: [{ bank: 'continenten-op-drift', ld: ["bewijs", "opbouw", "motor", "vervorming", "tijd"] }] },
   { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
     banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',
