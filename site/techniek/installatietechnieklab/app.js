@@ -322,11 +322,17 @@ function seriesGraph(chart, samples) {
 function renderChart(module, m, history) {
   const page = states[id];
   const graph = $('#grafiek');
-  const chart = module.charts[page.chart];
+  const standardChart = module.charts[page.chart];
+  const kind = id === 'wisselaar' ? page.free.p.kind : '';
+  const chart = kind === 'cross' ? {...standardChart,
+    title:'Gemiddelde temperaturen per stroomrichting',x:'Afstand per stroom vanaf de eigen ingang (%)',labels:['Ingangen','Uitgangen']}
+    : kind === 'shell' ? {...standardChart,title:'Mantel en beide buispassen',
+      curves:[{key:'hot',label:'Mantel →'},{key:'cold',label:'Eerste buispas ←'},{key:'return',label:'Tweede buispas →'}]}
+    : standardChart;
   const samples = m.profile ? m.profile.map((point, i, data) => ({ t: i * 100 / (data.length - 1), ...point })) : history;
   const tableOpen = graph.dataset.key?.startsWith(`${id}/`) && graph.querySelector('details')?.open;
-  if (graph.dataset.key !== `${id}/${page.chart}`) {
-    graph.dataset.key = `${id}/${page.chart}`;
+  if (graph.dataset.key !== `${id}/${page.chart}/${kind}`) {
+    graph.dataset.key = `${id}/${page.chart}/${kind}`;
     graph.innerHTML = `<div id="chart-wrap">
       ${module.charts.length > 1 ? `<label for="chart-choice">Kies een grafiek</label><select id="chart-choice">${module.charts.map(({ title }, i) =>
         `<option value="${i}" ${page.chart === i ? 'selected' : ''}>${title}</option>`).join('')}</select>` : ''}

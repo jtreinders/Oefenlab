@@ -1,3 +1,4 @@
+import {waterState} from './stoomgegevens.js';
 import {range as R, choice as C, metric as M, bank} from '../machines/gegevens.js';
 import {pipe, flow, label, chart, blue, cyan, orange, repeat, text} from '../machines/beeld.js';
 
@@ -17,9 +18,8 @@ export function phaseChange(p) {
   const heat = (boiling ? 1 : -1) * p.warmte;
   const at = x => {
     const h = hIn + heat * x;
-    const t = h < hf ? ts + (h - hf) / 4.18 : h > hg ? ts + (h - hg) / 2 : ts;
-    const quality = Math.min(1, Math.max(0, (h - hf) / (hg - hf)));
-    return {h, t, quality, phase: h < hf ? 'Onderkoelde vloeistof' : h > hg ? 'Oververhitte damp' : 'Op de verzadigingslijn'};
+    const {t,x:quality} = waterState(ts,hf,hg,h);
+    return {h,t,quality,phase:h<hf?'Onderkoelde vloeistof':h>hg?'Oververhitte damp':'Op de verzadigingslijn'};
   };
   const last = at(1);
   const latent = (last.quality - at(0).quality) * (hg - hf);
