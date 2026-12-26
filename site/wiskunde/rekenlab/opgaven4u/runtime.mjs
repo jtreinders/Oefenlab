@@ -12,7 +12,7 @@ const definities = [
     {'situatie-naar-bewerking': [1, 0], 'bewerking-naar-situatie': [1, 1], optellen: [1, 0], aftrekken: [1, 1],
       vermenigvuldigen: [2, 0], 'delen-verdelen': [3, 0], 'delen-groeperen': [4, 1]}],
   ['rk.v.022', 'Recepten en mengverhoudingen aanpassen', 'V', ['rk.v.003', 'rk.v.001'],
-    ['Verdubbelen', 'Halveren', 'Niet-gehele factor', 'Geheel in liters of recept schalen', 'Uit één ingrediënt terugrekenen of recept schalen'],
+    ['Verdubbelen', 'Halveren', 'Niet-gehele factor', 'Grotere hoeveelheden', 'Precieze hoeveelheden'],
     {'recept-schalen': [1, 0], 'deel-deel-mengen': [1, 1]}],
   ['rk.b.001', 'Een waarde uit een tabel lezen', 'C', ['rk.g.002'],
     ['Eén meetkolom', 'Twee meetkolommen', 'Kommagetallen in de tabel', 'Grotere tabel', 'Meer onregelmatige tijden'],
