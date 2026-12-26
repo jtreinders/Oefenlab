@@ -15074,5 +15074,24 @@
       "nederlands/rijm-en-vorm/index.html",
       "nederlands/rijm-en-vorm/data.js"
     ]
+  },
+  {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": null,
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/vaten.js",
+      "biologie/haarvaten/inhoud.js",
+      "biologie/haarvaten/vragen.js"
+    ]
   }
 ]
