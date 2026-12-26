@@ -1,7 +1,7 @@
 // Controle van de hulpteksten bij Uitleg (proef, issue #2233). Draai: node bronnen/uitleghulp/controle.mjs [--verslag]
 // Per lab: elke uitlegstap heeft hulp of een reden (`geen`), elke sleutel hoort bij een bestaande stap,
 // elke link wijst naar een bestaand bestand of een bestaande stap, en geen tekst is leeg.
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -68,7 +68,9 @@ const LABS = [
   { naam: 'Franse teksten door de eeuwen', vak: 'frans', pagina: 'frans/teksten-door-de-eeuwen/index.html',
     stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
-  ...['vulkanen:Vulkanen'].map(x => x.split(':')).map(([map, naam]) => ({ naam, vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`, // labs op fotolab.js: voeg een regel 'map:Naam' toe
+  // aardrijkskundelabs met UITLEG in inhoud.js: elke map met een uitleghulp.js doet vanzelf mee
+  ...readdirSync(resolve(ROOT, 'site/aardrijkskunde')).filter(m => m !== 'platentektonieklab' && ['inhoud.js', 'uitleghulp.js'].every(f => existsSync(resolve(ROOT, 'site/aardrijkskunde', m, f)))).map(map => ({
+    naam: lees(`site/aardrijkskunde/${map}/index.html`).match(/<title>([^|<]*)/)[1].split(':')[0].trim(), vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`,
     stappen: async () => (await laad(`site/aardrijkskunde/${map}/inhoud.js`)).UITLEG.map(u => u.id),
     hulp: async () => (await laad(`site/aardrijkskunde/${map}/uitleghulp.js`)).HULP })),
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
@@ -144,6 +146,9 @@ const LABS = [
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },
+  { naam: 'Rijm en vorm in gedichten', vak: 'nederlands', pagina: 'nederlands/rijm-en-vorm/index.html',
+    stappen: () => alle(stuk(lees('site/nederlands/rijm-en-vorm/rijm.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
+    hulp: async () => (await laad('site/nederlands/rijm-en-vorm/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 
