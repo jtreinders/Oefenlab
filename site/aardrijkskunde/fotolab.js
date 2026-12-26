@@ -1,5 +1,7 @@
 // Gedeelde basis voor de fotolabs van aardrijkskunde: foto met bron, tabbladen, stap voor stap en leerpad.
 // Een lab geeft zijn eigen proeven, uitleg en vragen mee aan startLab(). Het juiste antwoord staat in de vragen altijd vooraan.
+// Hulpknoppen (LABSTIJL §7a): geef startLab({ hulp: HULP }) mee en elke uitlegstap een vaste id.
+import '../gedeeld/uitleghulp.js';
 export const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 export const nl = (x, d = 0) => x.toLocaleString('nl-NL', { maximumFractionDigits: d }).replace(/\./g, '\u202f');
 const hussel = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -44,7 +46,7 @@ export function koppel(V, ids, teken) {
 }
 
 /* ---------- het lab ---------- */
-export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderdelen, begin, verder }) {
+export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderdelen, begin, verder, hulp = null }) {
   FOTO = foto; CLIP = clip; START = begin; // bij het beginbeeld hoort geen kijkopdracht
   const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(app + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
   const bewaar = (k, v) => { try { localStorage.setItem(app + '-' + k, JSON.stringify(v)); } catch (e) {} };
@@ -80,11 +82,14 @@ export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderde
     const w = uitleg[W], n = uitleg.length;
     $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
       <div class="wprog">Stap ${W + 1} van ${n}<span class="wdots">${uitleg.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === W ? 'aria-current="step"' : ''} class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-      <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+      <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3>${[].concat(w.p).map(p => `<p>${p}</p>`).join('')}</div>
+      ${hulp ? window.UitlegHulp.html(w.id, hulp, { titel: w.t, laatste: W === n - 1 }) : ''}
       ${w.clip ? `<div class="actions"><button type="button" class="btn sec" id="wclip">▶ ${CLIP[w.clip].knop}</button></div>` : ''}
       <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === n - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${klok ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
       <section class="card"><h2>Samengevat</h2><div class="decide"><div class="a"><b>${samen[0][0]}</b><br>${samen[0][1]}</div><div class="b"><b>${samen[1][0]}</b><br>${samen[1][1]}</div></div></section>`;
     toon(w.foto, { kop: w.t, onder: w.onder || FOTO[w.foto]?.zie || '', grafiek: w.grafiek ? w.grafiek() : '' });
+    w.na?.(); // start bijvoorbeeld een film
+    if (hulp) window.UitlegHulp.koppel({ gaNaar: id => { stop(); W = Math.max(0, uitleg.findIndex(x => x.id === id)); if (TAB !== 'uitleg') kiesTab('uitleg'); else renderUitleg(); } });
     const ga = i => { W = i; renderUitleg(); };
     $('#wvor').onclick = () => { stop(); ga(W - 1); ($('#wvor:not(:disabled)') || $('#wvol')).focus(); };
     $('#wvol').onclick = () => { stop(); ga(W + 1); ($('#wvol:not(:disabled)') || $('#wvor')).focus(); };
@@ -94,6 +99,8 @@ export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderde
   }
   document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav,video')) return;
     if (e.key === 'ArrowRight' && W < uitleg.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click(); });
+
+  document.addEventListener('click', e => { if (klok && e.target.closest('.uh-knop')) { stop(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 
   /* Oefenen */
   const RONDE = 6, GENOEG = 5, HULP = ['veel', 'minder', 'geen'], HNAAM = { veel: 'Met hulp', minder: 'Minder hulp', geen: 'Zelfstandig' };
@@ -115,7 +122,7 @@ export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderde
   function volgende() { const v = Rn.vragen[Rn.i]; Q = { v, opties: hussel(v.opties), fout: false, klaar: false }; render(); scrollTo(0, 0); $('.ask').focus({ preventScroll: true }); }
   function renderVraag() {
     const { v } = Q, h = HULP.indexOf(Rn.hulp);
-    toon(v.foto, { vraag: true, grafiek: v.grafiek ? v.grafiek() : '' });
+    toon(v.foto, { vraag: true, grafiek: v.grafiek ? v.grafiek() : '' }); v.na?.();
     $('#left').innerHTML = `<div class="qhead"><span>${Rn.l.titel} · vraag ${Rn.i + 1} van ${RONDE}</span><span class="sup">${[0, 1, 2].map(k => `<i class="${k <= 2 - h ? 'on' : ''}"></i>`).join('')} ${HNAAM[Rn.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
       <div class="prompt"><div class="ask" tabindex="-1">${v.vraag}</div></div>
       <section class="card">${Rn.hulp === 'veel' ? `<p class="hand">Hint: ${v.hint}</p>` : Rn.hulp === 'minder' ? `<div><button class="link hintbtn" type="button" id="hint">Hint</button><p class="hand" id="hinttekst" hidden>${v.hint}</p></div>` : ''}
@@ -151,6 +158,8 @@ export function startLab({ app, foto, clip = {}, proeven, uitleg, samen, onderde
   }
 
   $('#beeldbronnen').innerHTML = [...Object.values(FOTO), ...Object.values(CLIP)].map(f => `<li>${f.titel}: <a href="${f.url}">${f.maker}</a>, ${f.lic}</li>`).join('');
+  const verderBij = hulp ? uitleg.findIndex(x => x.id === window.UitlegHulp.hervat()) : -1;
+  if (verderBij >= 0) { W = verderBij; return kiesTab('uitleg'); }
   const vraagTab = new URLSearchParams(location.search).get('tab') || location.hash.slice(1);
   kiesTab({ uitleg: 'uitleg', oefen: 'oefen', oefenen: 'oefen' }[vraagTab] || 'vrij');
 }
