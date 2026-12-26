@@ -15186,5 +15186,24 @@
       "natuurkunde/verkeerslab-app.js",
       "natuurkunde/bewegingslab/model.js"
     ]
+  },
+  {
+    "id": "bewegingsdiagrammen-vertragen",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen: remmende auto rijdt altijd nog",
+    "omschrijving": "Bij een vraag over vertragen kon het antwoord een snelheid onder nul zijn. Dat komt niet meer voor: de auto rijdt na het remmen altijd nog.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingslab/app.js"
+    ]
   }
 ]
