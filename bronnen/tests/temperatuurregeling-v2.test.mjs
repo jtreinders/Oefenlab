@@ -20,8 +20,19 @@ assert.equal(s.focus,'kippenvel');
 assert.match(withBalans(s),/Net begonnen/);
 vrijActie(s,'stap-5'); close(s.reeks.at(-1),36.89413196962101);
 assert.equal(s.reeks.length,6);
-assert.equal(count(withBalans(s),'data-detail-hair'),2);
-assert.equal(count(withBalans(s),'data-detail-arrector'),2);
+// De ruststand blijft staan; de huidige huid bevat zeven animatieframes
+// en één stilstaand eindbeeld voor pauze en minder beweging.
+const kippenvel=withBalans(s);
+assert.equal(count(kippenvel,'data-detail-hair'),9);
+assert.equal(count(kippenvel,'data-detail-arrector'),9);
+assert.equal(count(kippenvel,'class="td-animated td-hair-frame'),7);
+assert.equal(count(kippenvel,'class="td-hair-still"'),1);
+const lengtes=[...kippenvel.matchAll(/data-spierlengte="([\d.]+)"/g)].map(m=>Number(m[1]));
+assert.equal(lengtes.length,9);
+close(lengtes[0],lengtes[1]);
+for(let i=2;i<=7;i++) assert.ok(lengtes[i]<lengtes[i-1],'haarspiertje trekt samen');
+close(lengtes[7],lengtes[8]);
+assert.match(detailBeeld(warmtebalans(s.reeks.at(-1),s),{...s,detailPaused:true},'kippenvel'),/data-detail-motion="paused"/);
 assert.match(withBalans(s),/Kippenvel|kippenvel/);
 assert.match(withBalans(s),/data-minuut="5"/);
 assert.match(withBalans(s),/Ildar Sagdejev/);
