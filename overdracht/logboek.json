@@ -15009,5 +15009,183 @@
       "natuurkunde/krachten/krachten-tekenen.html",
       "natuurkunde/geluidlab.html"
     ]
+  },
+  {
+    "id": "temperatuurregeling-haarspiertje",
+    "publicatiedatum": null,
+    "titel": "Temperatuurregeling: zie waardoor kippenvel ontstaat",
+    "omschrijving": "Vergelijk een ontspannen haarspiertje met het samentrekken ervan. Het haartje kantelt omhoog en het huidoppervlak bolt op.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/temperatuurregeling.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1972
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuurregeling.html",
+      "biologie/ademhaling/temperatuur-detail.js",
+      "biologie/ademhaling/temperatuur-detail.css",
+      "biologie/ademhaling/temperatuur-beeld.js"
+    ]
+  },
+  {
+    "id": "pompen-vrije-leidingmontage",
+    "publicatiedatum": null,
+    "titel": "Pompen: zelf een leidingnet maken",
+    "omschrijving": "Verbind pompen, leidingen en reservoirs en onderzoek terugstroming en drukgolven bij het sluiten van een afsluiter.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2354
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/index.html",
+      "techniek/pompenlab/netmodel.js",
+      "techniek/pompenlab/netbouw.js",
+      "techniek/pompenlab/waterslag-demping.js"
+    ]
+  },
+  {
+    "id": "installaties-wisselaars-en-wandvocht",
+    "publicatiedatum": null,
+    "titel": "Installaties in huis: warmte en vocht onderzoeken",
+    "omschrijving": "Vergelijk verschillende warmtewisselaars en onderzoek hoe muren en luchtspouwen warmte, waterdamp en condens beïnvloeden.",
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2382,
+      2387
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/index.html",
+      "techniek/installatietechnieklab/wisselaar-kernen.js",
+      "techniek/gebouwinstallatielab/lucht-en-warmte.html",
+      "techniek/gebouwinstallatielab/wandvochtmodel.js"
+    ]
+  },
+  {
+    "id": "turbines-rankinekringloop",
+    "publicatiedatum": null,
+    "titel": "Turbines: volg de stoomkringloop",
+    "omschrijving": "Verander ketel- en condensordruk en bekijk hoe temperatuur, stoomkwaliteit, energie en rendement veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2383
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/index.html",
+      "techniek/turbinelab/rankinedetail.js",
+      "techniek/turbinelab/stoomgegevens.js"
+    ]
+  },
+  {
+    "id": "warmtepomp-druk-enthalpie",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp: druk en faseverloop",
+    "omschrijving": "Volg het koudemiddel door de koelkringloop en vergelijk de toestanden in een druk-enthalpiediagram.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2384
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "techniek/warmtepomplab/koelkring.js",
+      "techniek/warmtepomplab/propaan-gegevens.js"
+    ]
+  },
+  {
+    "id": "rekenlab-oefenadvies-en-verdieping",
+    "publicatiedatum": null,
+    "titel": "Rekenen: gerichter oefenen en herhalen",
+    "omschrijving": "De starttoets geeft een oefenrichting en legt in leerlingtaal uit welke vaardigheden je kunt oefenen. Slim herhalen en een aantal gevorderde opgaven zijn verbeterd.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2373,
+      2375,
+      2417
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/index.html",
+      "wiskunde/rekenlab/browser/startadvies.js",
+      "wiskunde/rekenlab/browser/slimme-herhaling.js",
+      "wiskunde/rekenlab/browser/generators.js",
+      "wiskunde/rekenlab/browser/skills.js"
+    ]
+  },
+  {
+    "id": "examentrainer-december-bronherstel",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: onvolledige vragen en uitwerkbijlage",
+    "omschrijving": "De ontbrekende grafiek bij een NaSk1-vraag is hersteld. Vragen en examens zonder betrouwbaar correctievoorschrift worden niet getoond.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2351
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/index.html",
+      "examentrainer/kern.js",
+      "examentrainer/data/index.json",
+      "examentrainer/data/nask1-kb.json"
+    ]
+  },
+  {
+    "id": "facet-rekenvak-leestekst",
+    "publicatiedatum": null,
+    "titel": "Examentrainer: rekenvak en leesteksten",
+    "omschrijving": "In toepasselijke digitale rekenvakken kun je breuken, machten en wortels invoeren. Bij lange leesteksten kun je de tekst apart scrollen.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/digitaal.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2355
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/digitaal.html",
+      "examentrainer/digitaal.js",
+      "examentrainer/digitaal-facet.js",
+      "examentrainer/digitaal.css"
+    ]
   }
 ]
