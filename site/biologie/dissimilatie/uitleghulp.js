@@ -1,6 +1,12 @@
 /* Dissimilatie — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { taxiAnimatie } from './nad-taxis.js';
+
+/* Animatie bij NAD⁺ raakt op: taxi's die rondrijden tussen de glycolyse en het mitochondrium, en de rij die ontstaat als de
+   zuurstof op is (zie ./nad-taxis.js). Zes taxi's, net als in het labbeeld bij deze stap. */
+taxiAnimatie('nad-taxis');
+
 export const HULP = {
   /* ---------- ATP: energie voor de cel ---------- */
   'a-waarvoor': {
@@ -141,6 +147,8 @@ export const HULP = {
 <li>Daar gaan ze uiteindelijk naar zuurstof.</li>
 <li>De taxi is leeg en gaat terug naar de glycolyse.</li></ol>
 <p>Zonder zuurstof loopt stap 3 vast. Alle taxi’s staan vol te wachten. Er komt geen NAD⁺ meer terug.</p>
+<p>Bekijk het in de animatie en let op het aantal lege taxi’s. Hier rijden er zes. Een echte cel heeft er veel meer, maar het gaat op dezelfde manier.</p>
+<div data-uh-anim="nad-taxis"></div>
 <p>De glycolyse stopt dan, ook als er nog volop glucose is. Het probleem is niet de brandstof. Het probleem is dat de elektronen nergens heen kunnen.</p>`,
     meer: `<p>NADH uit de glycolyse zit in het grondplasma. De ademhalingsketen zit in het binnenmembraan van het mitochondrium. NADH kan zelf niet door dat membraan.</p>
 <p>De cel lost dat op met een pendeldienst.</p>

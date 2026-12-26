@@ -45,7 +45,7 @@ const ALL_LEVELS={
  gasv:{title:'Gas en druk',desc:'Wat gebeurt er met de druk als je verwarmt, samenperst of gas bijpompt?',ex:'warmer → deeltjes sneller → druk hoger'},
  rek:{title:'Relatieve rek',desc:'ε = Δℓ / ℓ₀. Hoeveel rekt een draad of touw uit?',ex:'10% van 15,0 m = 1,50 m'},
  spa:{title:'Mechanische spanning',desc:'σ = F / A. De doorsnede van een draad is een cirkel: A = π r².',ex:'koperdraad d = 5,64 mm → max. 5,3·10² kg'},
- emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,2·10¹¹ Pa → koper'},
+ emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,24·10¹¹ Pa → koper'},
  gas:{title:'Gaswetten',desc:'p/T, p·V en p/n zijn constant als de rest gelijk blijft. Temperatuur in kelvin.',ex:'gasfles van 20 °C naar 300 °C → p × 1,96'},
  pv:{title:'Algemene gaswet',desc:'p · V = n · R · T. Bereken de hoeveelheid gas, de druk of het volume.',ex:'1,45 atm, 300 mL, 20 °C → 1,81·10⁻² mol'},
  sv:{title:'Elementen en verbindingen',desc:'Herhaling: mengsel of zuivere stof, scheiden of ontleden, element of verbinding. Namen en symbolen.',ex:'CO₂ is ontleedbaar, O₂ niet'},

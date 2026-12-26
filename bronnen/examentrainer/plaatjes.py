@@ -107,6 +107,16 @@ class Plaatjes:
 def herstel_vraag(q, P, meld):
     """Geeft de nieuwe tekst van q (of dezelfde als er niets te doen is)."""
     tekst = q['tekst']
+    # Op blz. 4 van uitwerkbijlage 700045-2-737u staat het rooster bij vraag 31.
+    # Vraag 32 gebruikt die grafiek. De antwoordregel zelf heeft een eigen uitsnede.
+    if q['id'] == 'NA1-KB-2007-2-32':
+        rooster = 'NA1-KB-2007-2_v31u.webp'
+        regel = '*Uitwerkbijlage:*\n{img:NA1-KB-2007-2_v32u.webp}'
+        if rooster not in IMG.findall(tekst) and regel in tekst and os.path.isfile(P.pad(q['ex'], rooster)):
+            meld(f"{q['id']}: rooster uit vraag 31 toegevoegd")
+            return tekst.replace(regel, 'Gebruik de grafiek die je bij vraag 31 hebt getekend. Maak je deze vraag los? '
+                                 'Teken dan eerst de grafiek voor boog D in dit rooster met de waarden uit de bron.\n'
+                                 '{img:' + rooster + '}\n' + regel, 1)
     if q.get('vorm') != 'meerkeuze':
         return tekst
     if q['id'] in LETTERS and LETTERS[q['id']]['oud'] in tekst:

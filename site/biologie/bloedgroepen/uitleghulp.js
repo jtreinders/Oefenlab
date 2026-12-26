@@ -1,6 +1,11 @@
 /* Bloedgroepen en transplantatie — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { resusAnimatie } from './resus-tijdlijn.js';
+
+/* Animatie bij Het eerste kind en Het volgende kind: één tijdlijn over twee zwangerschappen (zie ./resus-tijdlijn.js). Eigen getallen, niet die van de oefenvragen. */
+resusAnimatie('resus-tijdlijn');
+
 const AFWEER = { naar: '../afweer/index.html', tekst: 'Afweer' };
 export const HULP = {
   /* ---------- Antigenen en antistoffen ---------- */
@@ -177,7 +182,9 @@ export const HULP = {
 
   /* ---------- Resus en zwangerschap ---------- */
   'r-eerste': {
-    snap: `<p>Zet de gebeurtenissen op een tijdlijn.</p>
+    snap: `<p>Zet de gebeurtenissen op een tijdlijn. Kijk vooral wanneer het anti-D komt: vóór of na de geboorte?</p>
+<div data-uh-anim="resus-tijdlijn"></div>
+<p>De weken en aantallen in de tijdlijn zijn een voorbeeld. De volgorde is steeds dezelfde:</p>
 <ol><li><b>Tijdens de zwangerschap</b> blijven het bloed van moeder en kind gescheiden. In de placenta gaan alleen stoffen over, geen cellen.</li>
 <li><b>Bij de geboorte</b> laat de placenta los. Er scheuren bloedvaatjes. Rode bloedcellen van het kind komen in het bloed van de moeder.</li>
 <li><b>In de weken daarna</b> herkent haar afweer antigeen D als vreemd. B-cellen delen. Er komen plasmacellen, die anti-D maken, en geheugencellen.</li></ol>
@@ -189,6 +196,8 @@ export const HULP = {
   },
   'r-volgend': {
     snap: `<p>Bij het tweede resuspositieve kind is de situatie anders. De geheugencellen zijn er al.</p>
+<div data-uh-anim="resus-tijdlijn"></div>
+<p>De tijdlijn begint bij het eerste kind. Het tweede kind komt in de tweede helft. De weken en aantallen zijn een voorbeeld.</p>
 <ol><li>Tijdens de zwangerschap lekt er soms een heel klein beetje bloed van het kind naar de moeder.</li>
 <li>De geheugencellen herkennen antigeen D meteen. Dit is een tweede contact: de reactie is snel en sterk.</li>
 <li>Er komt veel anti-D in het bloed van de moeder.</li>
