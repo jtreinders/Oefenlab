@@ -2671,6 +2671,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "vertering-ijzer",
+    "publicatiedatum": null,
+    "titel": "Vertering: ijzer en zuur",
+    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2454
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/ijzer.js",
+      "biologie/vertering/inhoud.js",
+      "biologie/vertering/vragen.js"
+    ]
+  },
+  {
     "id": "examentrainer-digitaal",
     "publicatiedatum": "2026-12-06",
     "titel": "Examentrainer in Facet-stijl: oefen voor de online examens",
@@ -15235,27 +15256,6 @@
     "bewijsbestanden": [
       "nederlands/schematisch-samenvatten/index.html",
       "nederlands/schematisch-samenvatten/steekwoorden.js"
-    ]
-  },
-  {
-    "id": "vertering-ijzer",
-    "publicatiedatum": null,
-    "titel": "Vertering: ijzer en zuur",
-    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
-    "vak": "biologie",
-    "lab": "biologie/vertering/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2454
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/vertering/ijzer.js",
-      "biologie/vertering/inhoud.js",
-      "biologie/vertering/vragen.js"
     ]
   }
 ]
