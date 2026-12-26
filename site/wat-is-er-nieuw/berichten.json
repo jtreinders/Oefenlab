@@ -1,5 +1,95 @@
 [
   {
+    "id": "facet-rekenvak-leestekst",
+    "publicatiedatum": "2026-12-26",
+    "vak": "examentrainer",
+    "type": "verbeterd",
+    "titel": "Examentrainer: rekenvak en leesteksten",
+    "omschrijving": "In toepasselijke digitale rekenvakken kun je breuken, machten en wortels invoeren. Bij lange leesteksten kun je de tekst apart scrollen.",
+    "onderdeel": "Examentrainer in Facet-stijl",
+    "url": "examentrainer/digitaal.html"
+  },
+  {
+    "id": "examentrainer-december-bronherstel",
+    "publicatiedatum": "2026-12-26",
+    "vak": "examentrainer",
+    "type": "opgelost",
+    "titel": "Examentrainer: onvolledige vragen en uitwerkbijlage",
+    "omschrijving": "De ontbrekende grafiek bij een NaSk1-vraag is hersteld. Vragen en examens zonder betrouwbaar correctievoorschrift worden niet getoond.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
+    "id": "rekenlab-oefenadvies-en-verdieping",
+    "publicatiedatum": "2026-12-26",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenen: gerichter oefenen en herhalen",
+    "omschrijving": "De starttoets geeft een oefenrichting en legt in leerlingtaal uit welke vaardigheden je kunt oefenen. Slim herhalen en een aantal gevorderde opgaven zijn verbeterd.",
+    "onderdeel": "Alle onderwerpen",
+    "url": "wiskunde/rekenlab/index.html"
+  },
+  {
+    "id": "warmtepomp-druk-enthalpie",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp: druk en faseverloop",
+    "omschrijving": "Volg het koudemiddel door de koelkringloop en vergelijk de toestanden in een druk-enthalpiediagram.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "turbines-rankinekringloop",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Turbines: volg de stoomkringloop",
+    "omschrijving": "Verander ketel- en condensordruk en bekijk hoe temperatuur, stoomkwaliteit, energie en rendement veranderen.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "installaties-wisselaars-en-wandvocht",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Installaties in huis: warmte en vocht onderzoeken",
+    "omschrijving": "Vergelijk verschillende warmtewisselaars en onderzoek hoe muren en luchtspouwen warmte, waterdamp en condens beïnvloeden.",
+    "onderdeel": "Installaties in huis",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "pompen-vrije-leidingmontage",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Pompen: zelf een leidingnet maken",
+    "omschrijving": "Verbind pompen, leidingen en reservoirs en onderzoek terugstroming en drukgolven bij het sluiten van een afsluiter.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "temperatuurregeling-haarspiertje",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Temperatuurregeling: zie waardoor kippenvel ontstaat",
+    "omschrijving": "Vergelijk een ontspannen haarspiertje met het samentrekken ervan. Het haartje kantelt omhoog en het huidoppervlak bolt op.",
+    "onderdeel": "Temperatuurregeling",
+    "url": "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
+    "id": "oefenlab-op-je-beginscherm",
+    "publicatiedatum": "2026-12-26",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Oefenlab op je beginscherm",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "onderdeel": "Website",
+    "url": "index.html#installeren"
+  },
+  {
     "id": "audit-2512-druk",
     "publicatiedatum": "2026-12-25",
     "vak": "natuurkunde",

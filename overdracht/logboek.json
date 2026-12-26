@@ -14559,7 +14559,7 @@
   },
   {
     "id": "oefenlab-op-je-beginscherm",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Oefenlab op je beginscherm",
     "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
     "vak": null,
@@ -14570,17 +14570,9 @@
     "prs": [
       2356
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "index.html",
-      "installatie.js",
-      "oefenlab.webmanifest",
-      "img/homepage/app-192.png",
-      "img/homepage/app-512.png",
-      "img/homepage/app-masker-512.png",
-      "img/homepage/app-apple-180.png"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "uitleghulp-animatie-scherpstellen",
@@ -15012,7 +15004,7 @@
   },
   {
     "id": "temperatuurregeling-haarspiertje",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Temperatuurregeling: zie waardoor kippenvel ontstaat",
     "omschrijving": "Vergelijk een ontspannen haarspiertje met het samentrekken ervan. Het haartje kantelt omhoog en het huidoppervlak bolt op.",
     "vak": "biologie",
@@ -15023,18 +15015,13 @@
     "prs": [
       1972
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/ademhaling/temperatuurregeling.html",
-      "biologie/ademhaling/temperatuur-detail.js",
-      "biologie/ademhaling/temperatuur-detail.css",
-      "biologie/ademhaling/temperatuur-beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "pompen-vrije-leidingmontage",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Pompen: zelf een leidingnet maken",
     "omschrijving": "Verbind pompen, leidingen en reservoirs en onderzoek terugstroming en drukgolven bij het sluiten van een afsluiter.",
     "vak": "techniek",
@@ -15045,18 +15032,13 @@
     "prs": [
       2354
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pompenlab/index.html",
-      "techniek/pompenlab/netmodel.js",
-      "techniek/pompenlab/netbouw.js",
-      "techniek/pompenlab/waterslag-demping.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "installaties-wisselaars-en-wandvocht",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Installaties in huis: warmte en vocht onderzoeken",
     "omschrijving": "Vergelijk verschillende warmtewisselaars en onderzoek hoe muren en luchtspouwen warmte, waterdamp en condens beïnvloeden.",
     "vak": "techniek",
@@ -15068,18 +15050,13 @@
       2382,
       2387
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/installatietechnieklab/index.html",
-      "techniek/installatietechnieklab/wisselaar-kernen.js",
-      "techniek/gebouwinstallatielab/lucht-en-warmte.html",
-      "techniek/gebouwinstallatielab/wandvochtmodel.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "turbines-rankinekringloop",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Turbines: volg de stoomkringloop",
     "omschrijving": "Verander ketel- en condensordruk en bekijk hoe temperatuur, stoomkwaliteit, energie en rendement veranderen.",
     "vak": "techniek",
@@ -15090,17 +15067,13 @@
     "prs": [
       2383
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/turbinelab/index.html",
-      "techniek/turbinelab/rankinedetail.js",
-      "techniek/turbinelab/stoomgegevens.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "warmtepomp-druk-enthalpie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Warmtepomp: druk en faseverloop",
     "omschrijving": "Volg het koudemiddel door de koelkringloop en vergelijk de toestanden in een druk-enthalpiediagram.",
     "vak": "techniek",
@@ -15111,17 +15084,13 @@
     "prs": [
       2384
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html",
-      "techniek/warmtepomplab/koelkring.js",
-      "techniek/warmtepomplab/propaan-gegevens.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "rekenlab-oefenadvies-en-verdieping",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Rekenen: gerichter oefenen en herhalen",
     "omschrijving": "De starttoets geeft een oefenrichting en legt in leerlingtaal uit welke vaardigheden je kunt oefenen. Slim herhalen en een aantal gevorderde opgaven zijn verbeterd.",
     "vak": "rekenen",
@@ -15134,19 +15103,13 @@
       2375,
       2417
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenlab/index.html",
-      "wiskunde/rekenlab/browser/startadvies.js",
-      "wiskunde/rekenlab/browser/slimme-herhaling.js",
-      "wiskunde/rekenlab/browser/generators.js",
-      "wiskunde/rekenlab/browser/skills.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "examentrainer-december-bronherstel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Examentrainer: onvolledige vragen en uitwerkbijlage",
     "omschrijving": "De ontbrekende grafiek bij een NaSk1-vraag is hersteld. Vragen en examens zonder betrouwbaar correctievoorschrift worden niet getoond.",
     "vak": "examentrainer",
@@ -15157,18 +15120,13 @@
     "prs": [
       2351
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/index.html",
-      "examentrainer/kern.js",
-      "examentrainer/data/index.json",
-      "examentrainer/data/nask1-kb.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "facet-rekenvak-leestekst",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Examentrainer: rekenvak en leesteksten",
     "omschrijving": "In toepasselijke digitale rekenvakken kun je breuken, machten en wortels invoeren. Bij lange leesteksten kun je de tekst apart scrollen.",
     "vak": "examentrainer",
@@ -15179,13 +15137,8 @@
     "prs": [
       2355
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "examentrainer/digitaal.html",
-      "examentrainer/digitaal.js",
-      "examentrainer/digitaal-facet.js",
-      "examentrainer/digitaal.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
