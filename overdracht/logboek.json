@@ -15176,5 +15176,26 @@
       "aardrijkskunde/waterbalans/inhoud.js",
       "aardrijkskunde/waterbalans/uitleghulp.js"
     ]
+  },
+  {
+    "id": "continenten-op-drift-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Continenten op drift (havo/vwo)",
+    "omschrijving": "Nieuw lab over bewegende continenten: draai de aarde en ga terug naar Pangea, zoek het bewijs, volg Nederland vanaf de evenaar, ontdek wat platen snel maakt, maak plooien en slenken en neem de lift naar de aardkern.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/continenten-op-drift/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2462
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/continenten-op-drift/index.html",
+      "aardrijkskunde/continenten-op-drift/lab.js",
+      "aardrijkskunde/continenten-op-drift/inhoud.js"
+    ]
   }
 ]
