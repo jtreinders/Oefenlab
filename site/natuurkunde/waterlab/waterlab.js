@@ -9,6 +9,7 @@ import {branderSVG} from '../../gedeeld/brander.js';
 import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
 import {KOOKVERGELIJK, kookmomentBellen} from './uitleg-fasen.js';
 import '../../gedeeld/uitleghulp.js';
+import {leesGetal} from '../../gedeeld/nakijken.js';
 import {HULP} from './uitleghulp.js';
 
 /* ================= hulpjes ================= */
@@ -631,10 +632,10 @@ const GEN = {
       return {tag: 'werking', ask: warm ? 'Je zet de thermometer in warm water.' : 'Je haalt de thermometer uit warm water.', big: 'Wat doet de vloeistof?', beeld: () => thermoVraag({T: warm ? 20 : 60}),
         stappen: [kies('Wat gebeurt er met de vloeistof in de thermometer?', ['hij zet uit en stijgt', 'hij krimpt en daalt', 'hij blijft even hoog'], warm ? 'hij zet uit en stijgt' : 'hij krimpt en daalt', 'Een vloeistof neemt meer ruimte in als hij warmer wordt.', warm ? 'Warmer: de vloeistof zet uit. In de smalle stijgbuis stijgt hij dan.' : 'Kouder: de vloeistof krimpt. Het niveau in de stijgbuis daalt.')],
         na: () => { V.th.T = warm ? 60 : 20; }}; }
-    if (soort <= 6) { const SIT = [['de temperatuur in een oven meten', 'oventhermometer', 'oven'], ['meten of je koorts hebt', 'koortsthermometer', 'koorts'], ['de temperatuur van water bij een proef meten', 'vloeistofthermometer', 'vloeistof']];
+    if (soort <= 6) { const SIT = [['de temperatuur in een oven', 'oventhermometer', 'oven'], ['koorts', 'koortsthermometer', 'koorts'], ['de temperatuur van water bij een proef', 'vloeistofthermometer', 'vloeistof']];
       const [s, g, k] = pick(SIT);
-      return {tag: 'soorten', ask: 'Welke thermometer gebruik je?', big: s, beeld: () => thermoVraag({}),
-        stappen: [kies(`Welke thermometer gebruik je voor ${s}?`, SIT.map(x => x[1]), g, 'Een oven is heel heet. Koorts meet je op je lichaam.', g === 'oventhermometer' ? 'Een oventhermometer werkt met een wijzer en kan hoge temperaturen aan.' : g === 'koortsthermometer' ? 'Een koortsthermometer werkt elektronisch.' : 'Bij een proef gebruik je meestal een vloeistofthermometer.')],
+      return {tag: 'soorten', ask: 'Welke thermometer gebruik je?', big: `Je meet ${s}.`, beeld: () => thermoVraag({}),
+        stappen: [kies(`Waarmee meet je ${s}?`, SIT.map(x => x[1]), g, 'Een oven is heel heet. Koorts meet je op je lichaam.', g === 'oventhermometer' ? 'Een oventhermometer werkt met een wijzer en kan hoge temperaturen aan.' : g === 'koortsthermometer' ? 'Een koortsthermometer werkt elektronisch.' : 'Bij een proef gebruik je meestal een vloeistofthermometer.')],
         na: () => { V.th.soort = k; V.th.T = k === 'oven' ? 180 : k === 'koorts' ? 38.2 : 20; }}; }
     return {tag: 'PLUS', ask: 'Bimetaal', big: 'Waarom buigt een bimetaal als het warmer wordt?', beeld: () => thermoVraag({soort: 'bimetaal', T: 20}),
       stappen: [kies('Een bimetaal buigt bij verwarmen, omdat …', ['de twee metalen niet even veel uitzetten', 'de twee metalen smelten', 'het metaal krimpt bij verwarmen', 'er een vloeistof in zit'], 'de twee metalen niet even veel uitzetten', 'Een bimetaal is een strip van twee metalen die op elkaar vastzitten.', 'Het ene metaal zet meer uit dan het andere. Daardoor buigt de strip. Een wijzer laat dat zien.')],
@@ -720,7 +721,7 @@ const GEN = {
 };
 /* vragen die een keuze vooraf vragen (dyn) worden hier afgemaakt */
 function maakDyn(q) {
-  if (q.tag === 'ijkpunten') { const nul = q.big.includes('0 °C)'); q.stappen = [kies(q.big, ['in smeltend ijs', 'in kokend water', 'in water van kamertemperatuur'], nul ? 'in smeltend ijs' : 'in kokend water', 'Welke twee temperaturen zijn altijd hetzelfde?', nul ? 'Smeltend ijs is altijd 0 °C. Daar zet je het nulpunt.' : 'Kokend zuiver water is altijd 100 °C (bij normale luchtdruk). Daar zet je het honderdpunt.')];
+  if (q.tag === 'ijkpunten') { const nul = q.big.includes('nulpunt'); /* niet zoeken op '0 °C)': dat staat ook in '100 °C)' (audit Vakinhoud, #2270) */ q.stappen = [kies(q.big, ['in smeltend ijs', 'in kokend water', 'in water van kamertemperatuur'], nul ? 'in smeltend ijs' : 'in kokend water', 'Welke twee temperaturen zijn altijd hetzelfde?', nul ? 'Smeltend ijs is altijd 0 °C. Daar zet je het nulpunt.' : 'Kokend zuiver water is altijd 100 °C (bij normale luchtdruk). Daar zet je het honderdpunt.')];
     q.na = () => { V.th.bad = nul ? 'ijs' : 'kook'; V.th.T = nul ? 0 : 100; V.th.toonWaarde = true; }; }
   if (q.tag === 'begrippen') { const g = q.big.includes('bevriest') ? 'vriespunt' : q.big.includes('smelten') ? 'smeltpunt' : 'kookpunt';
     q.stappen = [kies(q.big.replace(' …', ':'), ['vriespunt', 'smeltpunt', 'kookpunt', 'stolpunt'].filter(x => !(g === 'vriespunt' && x === 'stolpunt')), g, 'Smelten → smeltpunt, koken → kookpunt, bevriezen → vriespunt.', g === 'vriespunt' ? 'Het vriespunt van water is 0 °C. Bij andere stoffen zeg je stolpunt.' : g === 'smeltpunt' ? 'Het smeltpunt van ijs is 0 °C.' : 'Het kookpunt van water is 100 °C.')]; }
@@ -797,7 +798,7 @@ function renderVraag() {
   $('#left').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => antwoord(+b.dataset.i, b.dataset.o));
   $('#left').querySelectorAll('form[data-form]').forEach(f => f.onsubmit = e => { e.preventDefault(); const i = +f.dataset.form, v = $('#in' + i).value.trim();
     if (!v) { const fb = $('#fb' + i); fb.className = 'fb hint'; fb.textContent = 'Vul een getal in.'; return; }
-    antwoord(i, Number(v.replace(',', '.').replace('−', '-').replace(/\s/g, ''))); });
+    antwoord(i, leesGetal(v)); /* gedeelde leesregel: komma of punt, minteken, eenheid erachter mag */ });
   const open = $('#left').querySelector('form[data-form] input:not([disabled])'); if (open) open.focus();
 }
 function antwoord(i, v) {

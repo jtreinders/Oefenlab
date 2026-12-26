@@ -43,3 +43,17 @@ Duizendtallen zoeken: `grep -rn "toLocaleString('nl-NL'" site/<vak>` vindt de pl
 |---|---|
 | `massa.py` | Maakt 2000 vragen van Massa en massapercentage in de browser en zet ze met de tabellen (atoommassa's, molecuulmassa's, massapercentages, verbrandingsreacties) in `/tmp/massa.json`. Draai vanuit `controles/audits/vakinhoud/`, met de lokale server op poort 8765 in `site/`. |
 | `massa-narekenen.py` | Rekent alles uit dat bestand opnieuw uit met een eigen tabel van atoommassa's en controleert elke reactie op balans. |
+
+## Aangevuld op 26-12-2026 (vijfde vervolg)
+
+Zelfde aanpak als hierboven: het lab maakt de vragen in de browser (lokale server op poort 8765 in `site/`), het script zet ze in `/tmp` en een tweede script rekent ze na. Draai ze vanuit `controles/audits/vakinhoud/`.
+
+| Script | Wat het doet |
+|---|---|
+| `veren.py` en `veren-narekenen.py` | Veren en krachtmeters, niveau 1 tot en met 4: 300 opgaven per niveau. Het tweede script leest de wijzer en de grafieklijn uit de tekening en vergelijkt die met het antwoord. |
+| `krachten-samenstellen.py` en `krachten-samenstellen-narekenen.py` | Krachten samenstellen: 250 opgaven per onderdeel. Rekent de resultante, de ontbinding en de schaal na en zet de redeneervragen in `/tmp/krachten-samenstellen-redeneren.json` om te lezen. |
+| `krachten-tekenen.py` | Krachten tekenen: 200 opgaven per niveau in `/tmp/krachten-tekenen.json`. |
+| `stroomnet.mjs` | Stroomnet en transformator: de rekenvragen van het tabblad Oefenen (via de oefenmotor van techniek) in `/tmp/stroomnet.json`. Let op: `questions.js` bevat ook een oudere functie `makeQuestion`; die gebruikt de pagina niet meer. |
+| `water.py` | Water: 300 vragen per onderdeel in `/tmp/water.json`. |
+| `reactievergelijkingen.py` | Reactievergelijkingen: telt alle atomen van de telvragen opnieuw met een eigen formule-ontleder. |
+
