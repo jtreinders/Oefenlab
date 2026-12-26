@@ -15031,5 +15031,24 @@
       "natuurkunde/krachten/veren-krachtmeters.html",
       "scheikunde/buffers/rekenleerpad.js"
     ]
+  },
+  {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": null,
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/ziekmakers.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
   }
 ]
