@@ -1,0 +1,35 @@
+// Schematisch samenvatten: steekwoorden per alinea, bij de teksten van Teksten lezen (../lezen/leesgegevens.js).
+// Met de hand geschreven (Claude, december 2026). Per tekst-ID één regel per alinea, in de volgorde van de tekst.
+// Steekwoorden = de belangrijkste informatie in een paar woorden, geen hele zin. Ze vullen het deelonderwerp aan.
+export default {
+  'NL-a6e06defd37888': ['piepkleine druppels · zweven boven de grond', 'heldere nacht · lucht koelt af · waterdamp wordt druppels', 'licht botst op druppels · minder ver zien', 'zon verwarmt grond · druppels verdampen'],
+  'NL-81079874cab495': ['gekleurde vlek · geen foto · neerslagradar', 'signaal kaatst terug · afstand en sterkte meten', 'reeks kaarten · richting en groei van bui', 'mist te klein · lege kaart ≠ heldere lucht'],
+  'NL-2f2a26a485fe32': ['flits en dreun · zelfde bliksemontlading', 'ladingen verplaatsen snel · felle streep licht', 'lucht warmt op · zet uit · geluidsgolf', 'licht sneller dan geluid · pauze = reistijd'],
+  'NL-b7347b88bff8e8': ['plas verdwijnt · water reist verder', 'water wordt waterdamp · warmte helpt', 'afkoeling · wolk · regen of sneeuw', 'bodem, sloot, rivier, zee · waterkringloop'],
+  'NL-c0476c66a7b2a7': ['sikkel of volle maan · maan zelf verandert niet', 'geen eigen licht · zon verlicht één helft', 'maan draait om aarde · ander deel van verlichte helft zichtbaar', 'ongeveer 29,5 dag · donker deel = geen zonlicht'],
+  'NL-5971b78d368305': ['december: winter hier, zomer in Australië · schuine aarde', 'aardas scheef · wijst steeds dezelfde kant op', 'zon hoger · licht rechter · langere dagen', 'andere kant evenaar · omgekeerd seizoen'],
+  'NL-ccb2f4c99cd44a': ['water zakt · zand- en slikplaten droog', 'geulen dieper · water stroomt via geulen', 'wormen en schelpdieren · vogels prikken met snavel', 'afwisseling nat en droog · getij bepaalt'],
+  'NL-66c88b33260cc2': ['groep op drooggevallen zandplaat · droge plek nodig', 'vis eten in water · uitrusten op plaat', 'jongen zwemmen snel · melk op droge plek', 'vloed · geen vast huis · tijdelijke rustplek'],
+  'NL-83344666edafca': ['takken dwars in beek · huis ligt elders', 'takken, hout, modder · water hoger', 'ingang onder water · veilig voor roofdieren', 'diep water · geen dam nodig'],
+  'NL-e4f22329e575d4': ['roffel en losse tikken · contact met andere spechten', 'snelle reeks slagen · voorjaar · eigen gebied', 'gaten in schors · larven · zaden uit kegels', 'nestholte maken · ritme en plek als aanwijzing'],
+  'NL-f4caa8341ed7e0': ['overdag verborgen · actief in schemering', 'wormen, rupsen, kevers · vetvoorraad opbouwen', 'nest onder heg · lichaam trager · teren op vet', 'soms wakker · vaker in nest'],
+  'NL-b1784a3f2aae23': ['gele bloem en witte pluizenbol · zelfde plant', 'veel kleine bloemetjes · één bloemhoofdje', 'vruchtje met zaadje · witte haartjes · pluis is geen zaad', 'pluis als parachute · wind · nieuwe plekken'],
+  'NL-57762c41588c7d': ['gangen onder gras · gemaakt door wormen', 'oppervlak, bovenlaag of diep · drie groepen', 'weg voor lucht en water · wortels · grond mengen', 'aantal gangen hangt af van soort'],
+  'NL-3e872183e3ac06': ['zand en gras bouwen samen een duin', 'wind blaast zand · hoopje achter obstakel', 'helmgras remt wind · wortels houden zand vast', 'storm neemt zand mee · wind brengt zand terug'],
+  'NL-caa525700538b1': ['grasland tussen rivier en dijk · loopt onder bij hoogwater', 'veel regen · rivier krijgt meer ruimte', 'uiterwaard verlagen · extra geul · dijk verleggen', 'dijk houdt water tegen · uiterwaard mag nat worden'],
+  'NL-d42664aab9ab47': ['lichte en donkere vakjes · informatie voor telefoon', 'hoekvierkanten · begin en draaiing herkennen', 'extra informatie · klein beetje schade herstellen', 'snel adres · zegt niets over maker website'],
+  'NL-3a48ac36832558': ['bedrag bovenop prijs · terug bij inleveren', 'automaat herkent code en vorm · telt verpakkingen', 'plastic en metaal apart · nieuwe grondstof', 'betalen, terugbrengen, terugkrijgen · minder afval'],
+  'NL-7acddbd680dba2': ['pas bij lezer · voor en na de reis', 'beginstation vastleggen · bij lezer op station', 'eindstation vastleggen · reisprijs · zelfde pas', 'begin- en eindteken · geen tussenstops'],
+  'NL-e7fc073fcb7a7e': ['geen stuur · wielen volgen rails · wissel bij splitsing', 'beweegbare railstukken · route klaarzetten', 'stand moet zeker zijn · anders wachten · gevolgen voor andere treinen', 'losse sporen worden netwerk'],
+  'NL-c90bd55a56aef4': ['glasbak · alleen glazen verpakkingen', 'scherven · metaal en papier eruit · zuiver glas', 'verhitten · vloeibaar · nieuwe fles', 'geen drinkglas of raam · ander afval verstoort'],
+  'NL-0a1c528abf2569': ['stroom uit licht · geen brandstof', 'zonnecellen reageren op licht · samen meer stroom', 'omvormer · stroom geschikt voor apparaten', 'donker niets · schaduw · opgevangen licht telt'],
+  'NL-25ac88d698530b': ['warmte gaat naar buiten · isolatie remt dat', 'stilstaande lucht · zoals een dikke jas', 'kieren dichten · wel ventileren', 'maakt niet warm · houdt warmte vast · minder verwarmen'],
+  'NL-b863dd99777e0f': ['lezen met vingers · voelbare puntjes', 'twee rijtjes van drie plaatsen · andere tekens', 'verpakking, liftknop, boeken', 'ook cijfers · betekenis hangt af van teken ervoor'],
+  'NL-371d95e371e698': ['bezoekers en vrijwilligers · kapotte spullen', 'eerst oorzaak zoeken · kennis en gereedschap', 'bezoeker kijkt mee · leert zelf repareren', 'niet alles lukt · langer gebruiken en kennis delen'],
+  'NL-cc2bbd6e67fd3c': ['straatnaam niet genoeg · juiste adres', 'vier cijfers, twee letters · plus huisnummer', 'sorteren · zelfde richting bij elkaar · bezorger', 'steeds kleinere groep · huisnummer voor laatste stuk'],
+  'NL-901a5fcf605024': ['naast wachtwoord · bevestigen dat jij het bent', 'wachtwoord kan uitlekken · code op eigen telefoon', 'bericht bevestigen of tijdelijke code', 'iets langer · veiliger · weten en hebben'],
+  'NL-7ca547a8a7e7ec': ['lijst van collectie · titel en schrijver', 'zoeken op titel, schrijver of onderwerp', 'jaar, uitgever · aanvragen of bekijken', 'eerst vinden · dan zoeken, aanvragen of openen'],
+  'NL-87ddd9acae80fa': ['meterkast · telt energiegebruik op', 'twee standen · verschil = gebruik in die tijd', 'standen doorgeven · ziet geen losse apparaten', 'teller · geen lijst van apparaten'],
+  'NL-377b62fc76d775': ['niemand ziet je keuze · niet meekijken', 'controle mag wel · keuze blijft geheim', 'biljet in stembus · alleen aantallen tellen', 'aantallen bekend · namen niet'],
+  'NL-7c2d9f0f9b4d6f': ['boek niet aanwezig · andere bibliotheek', 'titel en schrijver · juiste boek vinden', 'boek reist · regels verschillen', 'samenwerken · boek keert terug']
+};

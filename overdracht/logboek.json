@@ -4363,6 +4363,25 @@
     "bewijsbestanden": []
   },
   {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/dwars.js",
+      "biologie/zintuigen/inhoud.js",
+      "biologie/zintuigen/vragen.js"
+    ]
+  },
+  {
     "id": "homepage-tegels-gelijk-20261210",
     "publicatiedatum": "2026-12-10",
     "titel": "Rustiger tegels op de homepage",
@@ -15178,22 +15197,63 @@
     ]
   },
   {
-    "id": "zintuigen-netvlies",
+    "id": "de-stad-dieper-20261227",
     "publicatiedatum": null,
-    "titel": "Zintuigen: contrast in je netvlies",
-    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
-    "vak": "biologie",
-    "lab": "biologie/zintuigen/index.html",
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      2439
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "biologie/zintuigen/dwars.js",
-      "biologie/zintuigen/inhoud.js",
-      "biologie/zintuigen/vragen.js"
+      "aardrijkskunde/de-stad/inhoud.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2441
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/inhoud.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2448
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
     ]
   }
 ]
