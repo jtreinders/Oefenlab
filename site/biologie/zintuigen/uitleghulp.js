@@ -421,6 +421,16 @@ export const HULP = {
     voorkennis: [{ ...STELSEL, waarom: 'Daar zie je waar de visuele schors ligt en wat een primair en een secundair gebied doen.' }]
   },
 
+  'n-dwars': {
+    snap: `<p>Denk aan een rij mensen die allemaal praten. Wie hard praat, legt zijn buren het zwijgen op. Zo hoor je precies waar de luide groep begint.</p>
+<ol><li>Belichte cellen geven een sterk signaal.</li>
+<li>Via dwarsverbindingen remmen ze hun buren.</li>
+<li>Buren in het donker geven nu nog minder impulsen.</li>
+<li>Het verschil bij de rand wordt groter.</li></ol>`,
+    meer: `<p>Dit heet <b>laterale remming</b>. Hetzelfde principe zit in je huid. Daardoor voel je precies waar een punt je raakt, ook al vervormt de huid eromheen.</p>
+<p>Je kunt het zelf zien. Leg een grijs vierkantje op wit papier en eenzelfde vierkantje op zwart papier. Het lijkt donkerder op wit en lichter op zwart. Het grijs is toch gelijk.</p>`
+  },
+
   vervolg: [
     { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen', waarom: 'Daar zie je wat de hersenen doen met de impulsen uit je zintuigen.' },
     { naar: '../zenuwcellen/index.html', tekst: 'Zenuwcellen en impulsen', waarom: 'Daar zie je van dichtbij hoe een impuls ontstaat en over een axon loopt.' }

@@ -2065,6 +2065,27 @@
     ]
   },
   {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": null,
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2450
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/vaten.js",
+      "biologie/haarvaten/inhoud.js",
+      "biologie/haarvaten/vragen.js"
+    ]
+  },
+  {
     "id": "hist-nederlands-grammaticalab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Grammatica: alles",
@@ -3221,6 +3242,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": null,
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/duurzaam.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/kringlopen/vragen.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-voorlezen",
     "publicatiedatum": "2026-12-06",
     "titel": "Beter voor te lezen en te bedienen zonder muis",
@@ -3786,6 +3828,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-08, GitHub Actions-run 48137462104 (8d9871f01587). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zenuwstelsel-beloning",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: het beloningscentrum",
+    "omschrijving": "Volg wat er in je hersenen gebeurt als je mooie muziek hoort: van gehoorcentrum tot dopamine in het beloningscentrum.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2459
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/beloning.js",
+      "biologie/zenuwstelsel/inhoud.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
   },
   {
     "id": "schakelingenlab-voorwerpen-meetpennen",
@@ -4361,6 +4424,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-10, GitHub Actions-run 48572427038 (4bd55a3bf6e8). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2457
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/dwars.js",
+      "biologie/zintuigen/inhoud.js",
+      "biologie/zintuigen/vragen.js"
+    ]
   },
   {
     "id": "homepage-tegels-gelijk-20261210",
@@ -15236,6 +15320,25 @@
       "nederlands/schematisch-samenvatten/index.html",
       "nederlands/schematisch-samenvatten/steekwoorden.js"
     ]
+  },
+  {
+    "bewijsbestanden": [
+      "gedeeld/taallab.js"
+    ],
+    "id": "frans-spatie-voor-leesteken",
+    "lab": null,
+    "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
+    "onderdeel": "Frans",
+    "prs": [
+      2440
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Franse leestekens met spatie",
+    "type": "verbeterd",
+    "url": "frans/grammatica/index.html",
+    "vak": "frans"
   },
   {
     "id": "zeestromen-dieper-20261227",

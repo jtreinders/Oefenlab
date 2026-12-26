@@ -11,6 +11,22 @@ const MIX = 'alles-door-elkaar';
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vak = document.body.dataset.vak, taal = document.body.dataset.taal || 'en';
+// Frans: in getoonde Franse tekst staat een smalle vaste spatie vóór ? ! : (besluit JT 22-12-2026, #1570).
+// Alleen bij het tonen: de zinnen in de databestanden en wat de leerling typt blijven zonder die spatie.
+if (taal === 'fr') {
+  const NNBSP = '\u202F', VOOR = /(^|[^\s\d\u00A0\u202F])([?!:])(?=$|[\s»"”')\]])/g;
+  const fixNode = n => {
+    const el = n.parentElement;
+    if (!el || el.closest('input,textarea,script,style,button.teken') || el.closest('[lang]')?.getAttribute('lang') !== 'fr') return;
+    // Leesteken vooraan in een tekstdeel: alleen als er direct ervoor tekst staat (bijvoorbeeld het woord in een eigen span).
+    const ervoor = n.previousSibling || el.previousSibling;
+    const t = n.data.replace(VOOR, (m, a, b, i) => (i === 0 && a === '' && !(ervoor && /\S$/.test(ervoor.textContent || ''))) ? m : a + NNBSP + b);
+    if (t !== n.data) n.data = t;
+  };
+  const loop = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) fixNode(n); };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 3 ? fixNode(n) : n.nodeType === 1 && loop(n)))).observe(document.body, { childList: true, subtree: true });
+  loop(document.body);
+}
 // Alle onderdelen (alleen op Grammatica: alles). "id:tatoeba" = dat onderdeel heeft ook Tatoeba-zinnen.
 const ALLES = (document.body.dataset.labs || '').split(',').filter(Boolean).map(x => { const [id, extra] = x.split(':'); return { id, extra }; });
 // Een taal kan twee verzamellabs hebben (onderbouw en bovenbouw). Met <body data-opslag="bovenbouw"> krijgen de keuze en
