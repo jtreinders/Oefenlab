@@ -15144,7 +15144,7 @@
   },
   {
     "id": "frans-teksten-door-de-eeuwen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Nieuw bij Frans: Franse teksten door de eeuwen",
     "omschrijving": "Lees twaalf korte Franse teksten, van een ridderlied uit 1100 tot Proust in 1913. Klik op een woord voor de betekenis, luister mee en bekijk de vertaling. Oefen met woorden, inhoud en de tijd waarin een tekst thuishoort.",
     "vak": "frans",
@@ -15155,8 +15155,8 @@
     "prs": [
       2422
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51962261847 op 26-12-2026 geslaagd (Git-versie 092662b6e835dc3743a9054e2c814b3139369a65). De pagina is op 26-12-2026 online geopend.",
     "bewijsbestanden": [
       "frans/teksten-door-de-eeuwen/index.html",
       "frans/teksten-door-de-eeuwen/app.js",
@@ -15185,6 +15185,26 @@
       "natuurkunde/hefbomen-katrollen.html",
       "natuurkunde/verkeerslab-app.js",
       "natuurkunde/bewegingslab/model.js"
+    ]
+  },
+  {
+    "id": "frans-bovenbouw-door-elkaar",
+    "publicatiedatum": null,
+    "titel": "Frans bovenbouw: alles door elkaar oefenen",
+    "omschrijving": "In Grammatica bovenbouw: alles kun je nu alle zeventien onderdelen door elkaar oefenen. Je voortgang staat los van die van de onderbouw.",
+    "vak": "frans",
+    "lab": "frans/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2424
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/bovenbouw.html",
+      "gedeeld/taallab.js"
     ]
   }
 ]
