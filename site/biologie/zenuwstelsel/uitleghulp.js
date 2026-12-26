@@ -437,6 +437,16 @@ export const HULP = {
     voorkennis: [{ naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Daar zie je hoe hartslag en de wijdte van bloedvaten samen de bloeddruk bepalen.' }]
   },
 
+  'h-beloning': {
+    snap: `<p>Zie het als een markeerstift. Gebeurt er iets fijns, dan zet het beloningscentrum een streep onder wat je net deed: dit is de moeite waard.</p>
+<ol><li>Iets fijns gebeurt, bijvoorbeeld muziek.</li>
+<li>Cellen in de middenhersenen geven dopamine af in het beloningscentrum.</li>
+<li>Je krijgt zin om het nog eens te doen.</li></ol>
+<p>Zo helpt het je om te eten, te drinken en contact te zoeken.</p>`,
+    meer: `<p>Dopamine wordt vaak het gelukshormoon genoemd. Dat klopt niet goed. Het is hier een neurotransmitter, geen hormoon. En het hoort meer bij <b>zin hebben in</b> dan bij genieten zelf.</p>
+<p>Sommige drugs blokkeren de opnamepompjes. Dopamine blijft dan veel langer in de spleet. De ontvangende cel maakt na een tijd minder receptoren. Gewone dingen geven dan minder zin. Dat is een van de oorzaken van verslaving.</p>`
+  },
+
   vervolg: [
     { naar: '../zintuigen/index.html', tekst: 'Zintuigen', waarom: 'Daar zie je waar de impulsen vandaan komen die het zenuwstelsel verwerkt.' },
     { naar: '../spieren/index.html', tekst: 'Spieren', waarom: 'Daar zie je wat er in een spier gebeurt als de impuls van een bewegingszenuwcel aankomt.' },
