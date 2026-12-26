@@ -15369,7 +15369,9 @@
     "lab": null,
     "omschrijving": "In Stoffen zijn de gevarensymbolen en de meeste veiligheidsborden nu de officiële tekeningen (GHS en ISO 7010), scherp op elk scherm.",
     "onderdeel": "Stoffen",
-    "prs": [],
+    "prs": [
+      2461
+    ],
     "publicatiebewijs": null,
     "publicatiedatum": null,
     "status": "concept",
