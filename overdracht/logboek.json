@@ -14923,5 +14923,24 @@
       "biologie/spieren/impulsen-optellen.js",
       "biologie/spieren/uitleghulp.js"
     ]
+  },
+  {
+    "id": "kracht-beweging-antwoord-verborgen",
+    "publicatiedatum": null,
+    "titel": "Kracht, beweging en energie: eerst zelf rekenen",
+    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Na je antwoord zie je de waarde en speelt de animatie af.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2416
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js"
+    ]
   }
 ]
