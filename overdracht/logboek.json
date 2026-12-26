@@ -14786,7 +14786,9 @@
     "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      2398
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
