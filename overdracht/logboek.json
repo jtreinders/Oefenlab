@@ -15014,5 +15014,25 @@
       "aardrijkskunde/vulkanen/lab.js",
       "aardrijkskunde/vulkanen/inhoud.js"
     ]
+  },
+  {
+    "id": "kaarten-lezen-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Kaarten lezen: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over hoogtelijnen, doorsneden en schaal. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2443
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/inhoud.js",
+      "aardrijkskunde/kaarten-lezen/uitleghulp.js"
+    ]
   }
 ]
