@@ -92,7 +92,15 @@ const LABS = [
   sk('Materialen', 'materialen'),
   { naam: 'Periodiek systeem: ontstaan en grenzen', vak: 'scheikunde', pagina: 'scheikunde/periodiek-systeem/index.html',
     stappen: () => alle(stuk(lees('site/scheikunde/periodiek-systeem/inhoud.js'), 'export const ONDERDELEN', '/* ---------------- oefenvragen'), /\{ id: '([^']+)', t:/g),
-    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP }
+    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP },
+  { naam: 'Bindingen en roosters', vak: 'scheikunde', pagina: 'scheikunde/bindingen/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/bindingen/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/bindingen/uitleghulp.js')).HULP },
+  sk('Energie bij reacties', 'energie'),
+  sk('Industriële chemie', 'industriele-chemie'),
+  sk('Organische naamgeving', 'naamgeving'),
+  sk('Organische reacties', 'organische-reacties'),
+  sk('Reactiemechanismen', 'reactiemechanismen')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

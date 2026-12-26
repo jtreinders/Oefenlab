@@ -23,7 +23,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Spectrum van waterstof | `site/natuurkunde/spectrumlab/uitleghulp.js`; de stappen staan in `WALK` in `app.js` |
 | Gravitatie, Impuls en botsingen (uitrol #2275) | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html`. Bij Gravitatie krijgen de stappen van Newtons kanon hun ID via `kanon('id', …)` |
 | Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
-| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
+| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen, Bindingen en roosters (stap-ID heet daar `uid`), Energie bij reacties, Industriële chemie, Organische naamgeving, Organische reacties, Reactiemechanismen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
 | Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
 
 ## Een lab toevoegen
