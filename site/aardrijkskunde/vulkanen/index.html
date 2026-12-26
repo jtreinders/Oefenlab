@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulkanen – magma, platen en hotspots | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/vulkanen/index.html">
+<meta name="description" content="Meng magma, bouw een schild- of stratovulkaan, laat een caldera instorten en reken met de eilandenrij van Hawaï.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage img{object-fit:cover}#grafiek>svg{display:block;width:100%;height:auto;border-radius:10px}.stappen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Vulkanen <small>van magma tot risico</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=vulkanen">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Voor wie?</b> Bovenbouw vwo; ook goed bruikbaar op havo. De leerling verklaart vulkaantypen en uitbarstingen vanuit de plaatbeweging, legt uit hoe een hotspot werkt en beoordeelt gevaar en risico.</p>
+    <p><b>Lesidee.</b> Laat leerlingen bij <i>Meng je eigen magma</i> eerst voorspellen en pas daarna schuiven. Laat ze bij <i>Waarom ligt hij daar?</i> hun keuze verdedigen met de plaatgrens. De Teide is met opzet een uitzondering.</p>
+    <p><b>Het magmamodel</b> is een vereenvoudiging voor de les. De taaiheid loopt met het silicagehalte van ongeveer 20 tot ruim 100 miljoen Pa·s. Temperatuur, kristallen en opgelost water zijn niet apart in te stellen. De grens tussen rustig en explosief is een keuze van dit model. In het echt telt ook mee hoe snel het magma stijgt.</p>
+    <p><b>Smelten.</b> De smeltlijn (1100 °C, plus 3,5 °C per km) en de temperatuur van de mantel (1350 °C, plus 0,4 °C per km) zijn afgeronde, rechte lijnen. In het echt zijn ze gebogen.</p>
+    <p><b>Hotspot.</b> Afstand en ouderdom van de vulkanen van Hawaï komen uit Clague en Dalrymple (1987), <a href="https://pubs.usgs.gov/pp/1987/1350/">USGS Professional Paper 1350</a>. In de bewegende tekening ontstaat elke 1,1 miljoen jaar een vulkaan; in het echt is dat onregelmatig. Hoogtes en de dikte van de plaat zijn uitvergroot.</p>
+    <p><b>Gevaren.</b> Snelheid en bereik zijn ordes van grootte bij een gewone, forse uitbarsting: <a href="https://www.usgs.gov/programs/VHP/volcano-hazards">USGS Volcano Hazards</a> en <a href="https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm">National Park Service</a>. Gebruik ze niet voor een echte plek.</p>
+    <p><b>Discussie onder onderzoekers.</b> Of elke hotspot een diepe mantelpluim heeft, staat niet vast. Het lab zegt daarom ‘waarschijnlijk’.</p>
+    <p><b>Kaart.</b> Plaatgrenzen: Peter Bird (2003), PB2002, bewerkt door Hugo Ahlenius/Nordpil en csterling, ODC-By 1.0. Land: Natural Earth, publiek domein.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De beelden zijn verkleind of bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Onderzoek wat magma dun of taai maakt en waarom een uitbarsting rustig of explosief is. Bouw een schildvulkaan en een stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en beoordeel het gevaar van gloedwolken en lahars.</p>
+<p>Aardrijkskunde · Platentektoniek · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen hoe silica en gas bepalen of een uitbarsting effusief of explosief is.</li><li>Je kunt de vorm en het ontstaan van een schildvulkaan, een stratovulkaan en een caldera beschrijven.</li><li>Je kunt uit de plaatbeweging afleiden welk type vulkaan en uitbarsting je verwacht.</li><li>Je kunt uitleggen hoe een hotspot werkt en rekenen met een eilandenrij.</li><li>Je kunt gevaar, kwetsbaarheid, risicoperceptie en maatregelen bij vulkanen beoordelen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/platentektonieklab/index.html">Platentektoniek en aardbevingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

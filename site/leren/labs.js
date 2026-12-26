@@ -515,6 +515,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'hoe-nederland-ontstond', ld: ['krachten', 'grond', 'tijd', 'mens'] }] },
   { id: 'hoogwater', titel: 'Hoogwater', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/hoogwater/index.html', oefen: 'tab',
     banken: [{ bank: 'hoogwater', ld: ['afvoer', 'gevolgen', 'maatregelen', 'kust'] }] },
+  { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
+    banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',
     banken: [{ bank: 'zeestromen', ld: ['soorten', 'klimaat', 'diepte'] }] },
   { id: 'voetafdruk', titel: 'Voetafdruk en verborgen water', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/voetafdruk/index.html', oefen: 'tab',
