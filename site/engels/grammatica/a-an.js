@@ -3,21 +3,21 @@ export default {
   titel: 'a of an',
   regels: {
     a: 'Het volgende woord begint met een medeklinkerklank. Dan gebruik je <b>a</b>.',
-    an: 'Het volgende woord begint met een klinkerklank (a, e, i, o, u). Dan gebruik je <b>an</b>.',
+    an: 'Het volgende woord begint bij het uitspreken met een klinkerklank. Dan gebruik je <b>an</b>.',
     'klank-an': 'Let op de klank, niet op de letter. De h hoor je hier niet: het woord begint met een klinkerklank. Dus <b>an</b>.',
-    'klank-a': 'Let op de klank, niet op de letter. Dit woord begint met de klank "joe" of "w". Dat is een medeklinkerklank. Dus <b>a</b>.'
+    'klank-a': 'Let op de klank, niet op de letter. Dit woord begint met een j-klank (zoals in "joe") of een w-klank. Dat zijn medeklinkerklanken. Dus <b>a</b>.'
   },
   uitleg: {
     wat: '<b>A</b> en <b>an</b> betekenen allebei <b>een</b>. Welke je kiest, hangt af van de <b>klank</b> waarmee het volgende woord begint.',
     tabel: [['medeklinkerklank', '<b>a</b> dog', '<b>a</b> big apple', '<b>a</b> uniform'], ['klinkerklank', '<b>an</b> apple', '<b>an</b> old dog', '<b>an</b> hour']],
-    stappen: ['Kijk naar het woord dat direct achter <i>a</i> of <i>an</i> komt.', 'Zeg dat woord hardop. Met welke klank begint het?', 'Een klinkerklank (a, e, i, o, u)? Kies <b>an</b>.', 'Een medeklinkerklank? Kies <b>a</b>.'],
-    letop: ['Staat er een bijvoeglijk naamwoord tussen? Dan kijk je naar dát woord: <i lang="en"><b>an</b> old car, <b>a</b> red apple</i>.', 'Bij <i lang="en">hour</i> en <i lang="en">honest</i> hoor je de h niet: <i lang="en"><b>an</b> hour</i>.', '<i lang="en">University</i>, <i lang="en">uniform</i> en <i lang="en">European</i> beginnen met de klank "joe": <i lang="en"><b>a</b> uniform</i>.'],
+    stappen: ['Kijk naar het woord dat direct achter <i>a</i> of <i>an</i> komt.', 'Zeg dat woord hardop. Met welke klank begint het?', 'Hoor je als eerste een klinkerklank? Kies <b>an</b>, ook als het woord met een medeklinkerletter begint.', 'Een medeklinkerklank? Kies <b>a</b>.'],
+    letop: ['Staat er een bijvoeglijk naamwoord tussen? Dan kijk je naar dát woord: <i lang="en"><b>an</b> old car, <b>a</b> red apple</i>.', 'Bij <i lang="en">hour</i> en <i lang="en">honest</i> hoor je de h niet: <i lang="en"><b>an</b> hour</i>.', '<i lang="en">University</i>, <i lang="en">uniform</i> en <i lang="en">European</i> beginnen met een j-klank (zoals in "joe"): <i lang="en"><b>a</b> uniform</i>.'],
     voorbeelden: [
       { zin: 'I have a [dog] and a [cat].', tekst: '<i>Dog</i> en <i>cat</i> beginnen met een medeklinkerklank. Dus <b>a</b>.' },
       { zin: 'She eats an [apple] every day.', tekst: '<i>Apple</i> begint met een klinkerklank. Dus <b>an</b>.' },
       { zin: 'He lives in an [old] house.', tekst: 'Het woord direct achter het lidwoord is <i>old</i>. Dat begint met een klinkerklank. Dus <b>an</b>.' },
       { zin: 'We wait for an [hour].', tekst: 'Bij <i>hour</i> hoor je de h niet. Het begint met een klinkerklank. Dus <b>an</b>.' },
-      { zin: 'She wears a [uniform] at school.', tekst: '<i>Uniform</i> begint met de klank "joe". Dat is een medeklinkerklank. Dus <b>a</b>.' }
+      { zin: 'She wears a [uniform] at school.', tekst: '<i>Uniform</i> begint bij het uitspreken met een j-klank (zoals in "joe"). Die eerste klank is een medeklinkerklank. Dus <b>a</b>.' }
     ]
   },
   stappen: [

@@ -85,8 +85,8 @@ const DET={
   const bol=E('ellipse',{rx:16,ry:20,fill:materiaal(s,[['0%','#f4d899'],['57%','#d0a252'],['100%','#865422']],true),stroke:'#563719'},s);
   const kruimels=Array.from({length:8},(_,i)=>E('circle',{r:i%3===0?1.3:.85,fill:i%2?'#724c31':'#ffe6b4',opacity:.68},s));
   const ar=E('g',{},s);E('path',{d:'M0 0 L10 0 M6 -5 L11 0 L6 5',stroke:'var(--warn)','stroke-width':2.5,fill:'none'},ar);
-  T(s,250,70,'Ringspieren knijpen',{'font-weight':700});T(s,250,86,'achter de hap samen');
-  T(s,250,120,'Zo schuift de hap',{'font-weight':700});T(s,250,136,'golf voor golf omlaag:');T(s,250,152,'peristaltiek');
+  T(s,212,70,'Kringspieren knijpen',{'font-weight':700});T(s,212,86,'achter de hap samen');
+  T(s,212,120,'Zo schuift de hap',{'font-weight':700});T(s,212,136,'golf voor golf omlaag:');T(s,212,152,'peristaltiek');
   T(s,40,30,'keel',{fill:'var(--soft)'});T(s,40,220,'naar de maag',{fill:'var(--soft)'});
   return t=>{const by=(t*45)%290-30, sq=by-26;
     const w=y=>22-16*Math.exp(-((y-sq)**2)/180)+(Math.abs(y-by)<22?Math.cos((y-by)/22*1.57)*4:0);
@@ -107,7 +107,7 @@ const DET={
   const muc=E('path',{fill:'none',stroke:'#f4e6b8','stroke-width':4,opacity:.9},s);
   const bits=[];for(let i=0;i<14;i++)bits.push({e:E('circle',{r:rnd(3,6),fill:i%3?'#c9a24a':'#e48a8a',stroke:'var(--o-line)','stroke-width':.6},s),a:rnd(0,6.3),r:rnd(10,50),v:rnd(.4,1)});
   const hs=[];for(let i=0;i<10;i++)hs.push({e:T(s,0,0,'H⁺',{'font-size':10,fill:'var(--warn)','font-weight':700}),a:rnd(0,6.3),r:rnd(15,60)});
-  T(s,230,40,'Kneden + maagsap',{'font-weight':700});T(s,230,56,'zoutzuur: pH ≈ 2');T(s,230,72,'slijmlaag beschermt de wand',{fill:'var(--soft)','font-size':11});
+  T(s,196,40,'Kneden + maagsap',{'font-weight':700});T(s,196,56,'zoutzuur: pH ≈ 2');T(s,196,72,'slijmlaag beschermt de wand',{fill:'var(--soft)','font-size':11});
   const ch=chain(s,200,150,7,'eiwit',2,['#e48a8a','#8ec98e','#e6b45a','#86b4e0'],en('pep'));
   T(s,250,206,'eiwit → kortere stukjes',{'text-anchor':'middle'});
   return t=>{let d='';for(let a=0;a<=6.3;a+=.2){const r=70+6*Math.sin(a*3+t*3);d+=(a?'L':'M')+(95+Math.cos(a)*r*1)+' '+(125+Math.sin(a)*r*.82);}
@@ -137,26 +137,32 @@ const DET={
     pk.setAttribute('transform',`translate(${275+Math.min(1,c*1.6)*36},40)`); ch(t);};
  },
  dunne(s){
-  T(s,12,20,'Darmvlokken: voedingsstoffen gaan het bloed in',{'font-weight':700});
+  T(s,12,20,'Darmvlokken: opname in bloed en lymfe',{'font-weight':700});
   const base=170, huid=materiaal(s,[['0%','#a65061'],['25%','#e8a08d'],['53%','#ffcbaf'],['77%','#dc857c'],['100%','#a95561']]);
   E('rect',{x:0,y:base,width:360,height:60,fill:'#9c5365',stroke:'#783248','stroke-width':1},s);
-  const hoogtes=[61,73,65,74,67,72,64];
+  const hoogtes=[61,73,65,74,67,72,64],TOP=i=>base-hoogtes[i];
   for(let i=0;i<7;i++){
     const x=24+i*50,top=base-hoogtes[i];
     E('path',{d:`M${x-25} ${base+8} C${x-10} ${base-6} ${x-16} ${top+18} ${x-9} ${top+6} Q${x} ${top-5} ${x+8} ${top+5} C${x+16} ${top+15} ${x+11} ${base-6} ${x+24} ${base+8} Z`,fill:huid,stroke:'#954c59','stroke-width':1.3},s);
     E('path',{d:`M${x-7} 198 Q${x-4} 160 ${x-6} ${top+13} Q${x} ${top+4} ${x+6} ${top+13} Q${x+5} 152 ${x+8} 198`,fill:'none',stroke:'#943e53','stroke-width':2},s);
     E('path',{d:`M${x-5} 145 Q${x+2} 138 ${x+6} 139 M${x-5} 127 Q${x-1} 120 ${x+6} 122`,fill:'none',stroke:'#a85264','stroke-width':1,opacity:.75},s);
+    // lymfevat in het midden van de vlok: daar gaan de meeste vetten in
+    E('path',{d:`M${x} 186 V${top+17}`,fill:'none',stroke:'#7d7a2c','stroke-width':6.5,'stroke-linecap':'round'},s);E('path',{d:`M${x} 186 V${top+17}`,fill:'none',stroke:'#e9e2a0','stroke-width':4,'stroke-linecap':'round'},s);
     for(let k=0;k<8;k++){const y=top+20+k*5;E('ellipse',{cx:x-10+(k%2)*2,cy:y,rx:1.15,ry:2.1,fill:'#aa5960',opacity:.5},s);}
   }
-  E('path',{d:'M0 200 H360',stroke:'#702743','stroke-width':12},s);
-  E('path',{d:'M0 198 H360',stroke:'#c96c80','stroke-width':4},s);
-  T(s,300,220,'bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
+  E('path',{d:'M0 186 H360',stroke:'#7d7a2c','stroke-width':9},s);
+  E('path',{d:'M0 186 H360',stroke:'#e9e2a0','stroke-width':6},s);
+  E('path',{d:'M0 201 H360',stroke:'#702743','stroke-width':12},s);
+  E('path',{d:'M0 199 H360',stroke:'#c96c80','stroke-width':4},s);
+  T(s,8,222,'geel: lymfevat (vetproducten)',{fill:'#fff','font-size':11,'font-weight':700});T(s,224,222,'rood: bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
   const types=[['zetmeel','glucose'],['eiwit','aminozuur'],['vet','vetzuur']];const ps=[];
-  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{},s);UNIT[ty[0]](g);ps.push({g,x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
-  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuur',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
+  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{'data-opname-route':ty[0]==='vet'?'lymfe':'bloed'},s);UNIT[ty[0]](g);ps.push({g,vet:ty[0]==='vet',x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
+  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuren',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
   return t=>{ps.forEach(p=>{const c=(t*p.v+p.ph)%1;let x=p.x,y;
-    const vx=24+Math.round((x-24)/50)*50; if(c<.5){y=60+c*2*80;} else if(c<.75){x=x+(vx-x)*(c-.5)*4;y=140+(c-.5)*4*60;} else {x=vx+(c-.75)*4*120;y=base+30;}
-    p.g.setAttribute('transform',`translate(${x},${y}) scale(.8)`);p.g.style.opacity=c>.96?0:1;});};
+    // Suikers en aminozuren gaan het haarvat in, vetten het lymfevat. Elk deeltje steekt boven in de vlok de wand over en zakt dan door het vat.
+    const n=Math.max(0,Math.min(6,Math.round((x-24)/50))),vx=24+n*50+(p.vet?0:6),yt=TOP(n)+20,yo=p.vet?186:200;
+    if(c<.4){x=x+(vx+14-x)*c/.4;y=62+(yt-14-62)*c/.4;} else if(c<.52){const q=(c-.4)/.12;x=vx+14*(1-q);y=yt-14+14*q;} else if(c<.75){x=vx;y=yt+(yo-yt)*(c-.52)/.23;} else {x=vx+(c-.75)*4*120;y=yo;}
+    p.g.setAttribute('transform',`translate(${x},${y}) scale(${c<.4?.8:.55})`);p.g.style.opacity=c>.96?0:1;});};
  },
  dikke(s){
   T(s,12,20,'Water gaat terug het bloed in, de rest dikt in',{'font-weight':700});
@@ -169,7 +175,7 @@ const DET={
   const water=[];for(let i=0;i<16;i++)water.push({e:E('path',{d:'M0 -5 Q4 0 0 4 Q-4 0 0 -5 Z',fill:'var(--water)'},s),x:rnd(20,340),o:rnd(0,1),up:i%2});
   const bac=[];for(let i=0;i<10;i++)bac.push({e:E('rect',{width:9,height:4,rx:2,fill:'#5aa36a'},s),x:rnd(30,330),y:rnd(95,145),o:rnd(0,6)});
   E('path',{d:'M10 40 H350 M10 200 H350',stroke:'var(--blood)','stroke-width':6,opacity:.6},s);
-  T(s,12,222,'bloedvat',{'font-size':11,fill:'var(--soft)'});T(s,250,222,'groen = darmbacteriën',{'font-size':11,fill:'var(--soft)'});
+  T(s,12,222,'bloedvat',{'font-size':11,fill:'var(--soft)'});T(s,350,222,'groen = darmbacteriën',{'text-anchor':'end','font-size':11,fill:'var(--soft)'});
   return t=>{const c=(t%8)/8;
     lump.forEach((e,i)=>{const x=40+c*270+(i%3)*12,y=110+Math.floor(i/3)*12;e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',9-c*3.5);e.setAttribute('fill',c>.5?'#5c351d':'#8b5a35');});
     water.forEach(w=>{const k=(t*.35+w.o)%1;const y=w.up?120-k*80:120+k*80;w.e.setAttribute('transform',`translate(${w.x},${y})`);w.e.style.opacity=1-k*.6;});
@@ -179,7 +185,7 @@ const DET={
   const rect=E('path',{fill:'var(--o-colon)',stroke:'var(--o-line)','stroke-width':3,d:'M130 10 L230 10 L230 150 Q230 175 200 182 L160 182 Q130 175 130 150 Z'},s);
   const fill=E('rect',{x:134,width:92,fill:'#6b3e22',rx:10},s);
   const spL=E('rect',{y:182,width:30,height:18,rx:6,fill:'#c9786a',stroke:'var(--o-line)'},s), spR=E('rect',{y:182,width:30,height:18,rx:6,fill:'#c9786a',stroke:'var(--o-line)'},s);
-  const msg=T(s,250,90,'',{'font-weight':700});
+  const msg=T(s,180,220,'',{'font-weight':700,'text-anchor':'middle'});
   T(s,250,140,'kringspier',{fill:'var(--soft)'});E('line',{x1:248,y1:136,x2:212,y2:188,stroke:'var(--soft)'},s);
   return t=>{const c=(t%9)/9; let lvl=Math.min(1,c/.6), open=c>.75&&c<.92?1:0;
     if(c>.75)lvl=Math.max(0,1-(c-.75)/.17);
@@ -204,7 +210,7 @@ const DET={
   wallTube(s,120,360,206,26,'var(--o-si)');
   const drops=[];for(let i=0;i<8;i++)drops.push(E('circle',{r:3.5,fill:'var(--o-gall)',stroke:'#fff'},s));
   const fat=E('circle',{r:9,fill:'#f2d64b',stroke:'var(--o-line)'},s);
-  const msg=T(s,220,60,'',{'font-weight':700});T(s,220,80,'twaalfvingerige darm ↓',{'font-size':11,fill:'var(--soft)'});
+  const msg=T(s,354,60,'',{'font-weight':700,'text-anchor':'end'});T(s,220,80,'twaalfvingerige darm ↓',{'font-size':11,fill:'var(--soft)'});
   return t=>{const c=(t%6)/6, sq=c>.45&&c<.75?Math.sin((c-.45)/.3*Math.PI):0, w=46-sq*14;
     sac.setAttribute('d',`M180 150 C${180-w} 140 ${180-w} 40 180 30 C${180+w} 40 ${180+w} 140 180 150 Z`);
     fat.setAttribute('cx',380-c*260);fat.setAttribute('cy',206);

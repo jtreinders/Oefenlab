@@ -57,8 +57,9 @@ for(let i=0;i<10020;i++){
  if(q.interactive){const force=c.F1*(c.pivot-c.left)/(c.right-c.pivot),position=c.pivot+c.F1*(c.pivot-c.left)/c.F2;
   if(q.interactive==='F2')assert(force>=0&&force<=1200);else assert(position>=1.55&&position<=3);near(q.interactive==='F2'?force:position,q.interactive==='F2'?q.answer:2);
  }else if(typeof expected==='number')near(q.answer,expected);else assert.equal(q.answer,expected);
- assert.equal(q.tolerance,q.exact?0:q.construct?.035:.005000001);
- if(!q.choices&&!q.interactive){assert(m.answer(String(q.answer.toFixed(2)).replace('.',','),q).ok);assert(!m.answer(String(q.answer+1),q).ok);}
+ // vmbo: marge 5 % bij een berekend antwoord (besluit JT 25-12-2026); een gemeten arm en touwdelen blijven streng
+ assert.equal(q.tolerance,q.exact?0:q.construct?.035:Math.max(.005000001,Math.abs(q.answer)*.05));
+ if(!q.choices&&!q.interactive){assert(m.answer(String(q.answer.toFixed(2)).replace('.',','),q).ok);assert(!m.answer(String(q.answer*1.08+1),q).ok,'8 % en 1 ernaast is fout');assert(m.answer(String(q.answer).replace('.',','),q).ok);if(q.answer!==0)assert(!m.answer('0',q).ok,'0 is nooit goed');}
  total++;
 }
 assert.equal(types.size,48);assert(seen.size>200,seen.size);

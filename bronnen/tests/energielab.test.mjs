@@ -25,7 +25,7 @@ test('formules in de schrijfwijze van het niveau',()=>{
 });
 
 test('getallen lezen en tonen',()=>{
-  for(const [t,w] of [['1,5',1.5],['3 600 000',3.6e6],['3,6e6',3.6e6],['3,6 × 10^6',3.6e6],['3,6·10⁶',3.6e6],['€ 2,40',2.4],['1.200',1200],['1.200,50',1200.5],['0.78',0.78]])dicht(K.leesGetal(t),w);
+  for(const [t,w] of [['1,5',1.5],['3 600 000',3.6e6],['3,6e6',3.6e6],['3,6 × 10^6',3.6e6],['3,6·10⁶',3.6e6],['€ 2,40',2.4],['1.200',1.2],['1.200.000',1.2e6],['1.200,50',1200.5],['0.78',0.78]])dicht(K.leesGetal(t),w);
   assert.ok(Number.isNaN(K.leesGetal('abc')));
   assert.equal(K.komma(3600000),'3 600 000');assert.equal(K.komma(0.78),'0,78');assert.equal(K.komma(386038.91),'386 000');
   assert.equal(K.euro(85.4),'€ 85,40');

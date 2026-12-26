@@ -28,9 +28,9 @@ export const modules = [
     fault: ['koeling', 'Minder terugvoer uit de condensor', 'De terugvoerklep laat minder condensaat teruglopen. Minder vloeistof ontmoet de damp, waardoor de productsamenstellingen dichter bij elkaar komen.'],
     parts: ['Voedingsleiding', 'Schotels', 'Condensor'],
     steps: [
-      'De voeding komt halverwege binnen. De ketel verwarmt vloeistof onderaan. De damp stijgt naar koelere delen van de kolom.',
-      'Op elke schotel raken vloeistof en damp elkaar. In de damp zit bij evenwicht meer lichte stof dan in de vloeistof op diezelfde schotel.',
-      'Bovenaan condenseert de damp. Een deel gaat terug als reflux en de rest verlaat de kolom als destillaat. Een hogere reflux kost extra warmte.'
+      'De voeding (1) stroomt vanuit een voorraadvat op de middenschotel. Vloeistof uit de kolombodem (6) gaat naar de verdamper (3). Stoom verwarmt de vloeistof door een afgesloten buis (4) en condenseert daarin tot water. De procesdamp stijgt vanuit de verdamper (2) terug naar de kolom. De twee vloeistoffen mengen niet.',
+      'De procesdamp stroomt omhoog door de openingen in de schotels; de procesvloeistof loopt via de neerlaatkanalen naar beneden. Op elke schotel raken ze elkaar. In de damp zit bij evenwicht meer lichte stof dan in de vloeistof op diezelfde schotel.',
+      'Bovenaan koelt de procesdamp af in de condensor en wordt vloeistof. Koelwater uit een apart koelsysteem (5) neemt warmte op en stroomt terug zonder met het procesmengsel te mengen. Het condensaat verzamelt in het refluxvat. Via een verdeling gaat een deel terug naar de bovenste schotel als reflux; de rest verlaat de installatie als destillaat (7). Een hogere reflux kost extra warmte. Het bodemproduct gaat via de aparte leiding (8) weg.'
     ],
     formula: 'y = αx / [1 + (α − 1)x] met α = 2,2. De twee producten voldoen aan Fz = Dxᴅ + Bxʙ. De effectieve scheiding groeit met 0,32 N R/(1+R) als exponent.',
     limit: 'Een fictief binair mengsel op vaste druk. Het schotelprofiel is een interpolatie tussen productpunten. Ketelvermogen en condensorwarmte zijn schattingen. Geen hydrauliek, azeotroop of rigoureuze schotelberekening.',
@@ -41,19 +41,21 @@ export const modules = [
   },
   {
     id: 'raffinage', group: 0, name: 'Aardolieraffinage',
-    intro: 'Verwarm ruwe olie en volg de vijf productstromen. Bekijk waar de kooktrajecten elkaar overlappen.',
+    intro: 'Volg ruwe olie door de oven naar zeven productstromen. Bekijk waar de kooktrajecten elkaar overlappen.',
     controls: [range('heater', 'Ovenuitlaat ingesteld', '°C', 230, 405, 5, 350), feed(300, 1400, 20, 800),
-      range('cut', 'Bovengrens kerosinesnede', '°C', 210, 275, 5, 240, 1),
+      range('cut', 'Bovengrens kerosinesnede', '°C', 210, 275, 5, 240),
       range('recovery', 'Teruggewonnen voelbare warmte', '%', 0, 65, 5, 35, 2)],
     fault: ['oven', 'Oven levert minder warmte', 'De voeding komt 70 °C kouder binnen. Minder zware bestanddelen bereiken de gasoliesnede. Meer blijft in het residu.'],
-    parts: ['Verhittingsoven', 'Fractioneerkolom', 'Zijafnames'],
+    parts: ['Verhittingsoven', 'Fractioneerkolom', 'Productstromen', 'Verder verwerken', 'Kooktrajecten'],
     steps: [
-      'De oven verwarmt ruwe olie. Een deel verdampt. Een warmtewisselaar kan de voeding voorverwarmen met hete productstromen.',
-      'In de kolom zijn de hoge schotels koeler. Zwaardere fracties worden lager afgetapt. De lichtste fractie gaat bovenlangs.',
-      'Elke fractie bestaat uit meerdere stoffen. Als kooktrajecten overlappen, kan een ruimere kerosinesnede meer materiaal opleveren met een lagere zuiverheid.'
+      'Ruwe aardolie stroomt door gesloten buizen in de oven. De olie raakt de vlammen niet. De verhitte voeding komt onder in de kolom: een deel verdampt, een deel blijft vloeibaar. In de praktijk kunnen hete producten de voeding vooraf verwarmen.',
+      'In de kolom stijgt damp op en loopt vloeistof omlaag over schotels. Bovenin is het koeler. De topdamp gaat naar een koeler en scheiding voor gas en de benzinefractie. Lager volgen nafta, kerosine, gasolie en zware destillaten. Wat niet verdampt, gaat onderaan weg als residu.',
+      'Gas kan bijvoorbeeld worden verwerkt tot LPG. De benzinefractie kan na behandeling autobenzine leveren; kerosine is een grondstof voor vliegtuigbrandstof. Uit gasolie kan diesel worden gemaakt. Zware destillaten leveren na verwerking bijvoorbeeld smeerolie en was; het residu kan worden verwerkt tot bitumen.',
+      'Destilleren is scheiden. Bij kraken splits je juist grote moleculen in kleinere moleculen. Zo kan nafta via kraken etheen en propeen leveren. Bij polymerisatie verbind je veel kleine moleculen tot lange ketens: kunststof. Reformeren is een ander proces waarbij de structuur van moleculen verandert.',
+      'Elke fractie is een mengsel van stoffen met een kooktraject. Kooktrajecten kunnen elkaar overlappen. Verhoog bij Vrij proberen de bovengrens van de kerosinesnede. Een ruimere snede kan meer materiaal opleveren, maar een lager aandeel kerosinefamilie.'
     ],
     formula: 'Verdeel elke pseudofractie uniform over haar kooktraject. Qᵥ = ṁ cₚ ΔT en Qₗ = ṁᵈ λ. De balans van de oven gebruikt de netto warmte na terugwinning.',
-    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Destilleren, kraken en nabehandeling (zoals ontzwavelen) zijn in een raffinaderij verschillende bewerkingen.',
+    limit: 'Fictieve ruwe olie met zeven overlappende kooktrajecten en één verdampingswarmte. De waarden zijn modelwaarden, geen universele kooktrajecten of BINAS-tabel. Topkoeling, reflux, warmtewisselaars en eventuele verdere scheiding zijn vereenvoudigd of niet afzonderlijk getekend. Kraken, reformeren en nabehandeling zijn aparte processen; de fracties zijn geen kant-en-klare brandstoffen.',
     task: ['Verhoog de bovengrens van de kerosinesnede boven 250 °C. Volg het kerosinedebiet en de kerosinefamilie daarin.', 'Het debiet groeit en de zuiverheid daalt.', 'Boven 250 °C levert het model geen extra kerosinefamilie. Er komt wel meer gasolie in de snede.'],
     concept: ['Waarom heeft een aardoliefractie een kooktraject?', 'De fractie bevat verschillende stoffen.', 'Een zuivere stof heeft altijd vijf kookpunten.', 'De kolom houdt de druk overal op nul.'],
     measure: ['Warmteterugwinning', 'Ovenuitlaat'],
@@ -185,16 +187,16 @@ export const modules = [
     fault: ['aanslag', 'Aanslag op verwarmingsbuizen', 'Aanslag verlaagt de warmtedoorgang. Bij dezelfde druk en hetzelfde drogervermogen verlaat meer vocht de lijn in het product.'],
     parts: ['Verwarmingsbundel', 'Dampafvoer', 'Banddroger'],
     steps: [
-      'De buizen brengen warmte over naar natte voeding. Bij lagere absolute druk kookt water op lagere temperatuur.',
-      'De damp verlaat de verdamper. De droge stof blijft in het concentraat. Verdampen vraagt veel energie door de faseovergang.',
-      'De band voert concentraat door verwarmde lucht. Het product verliest nog meer water en koelt later af buiten het model.'
+      'Verwarmingsstoom gaat door één gesloten buizentraject. Op de buiswand condenseert de stoom en stroomt als vloeibaar condensaat verder door dezelfde buis; het condensaat verlaat het vat apart. De warmte gaat door de buiswand naar de voeding, zonder dat beide stromen mengen. Bij lagere absolute druk kookt water op lagere temperatuur.',
+      'Waterdamp uit de voeding verlaat de verdamper bovenaan, apart van het condensaat uit de verwarmingsbuizen. De droge stof blijft in het concentraat. De vacuüm- en condensatie-installatie buiten het vat is niet getekend.',
+      'De pomp voert concentraat naar de bewegende band. Koude lucht passeert de verwarmingsweerstand, wordt warm en komt onder de band. De lucht gaat door openingen in de band en langs de natte productkorrels. Water verdampt uit de korrels en verlaat bovenlangs de droger met de vochtige lucht. De band voert het product af. Bij 0 kW droogt het product in dit model niet verder.'
     ],
     formula: 'Q = UAΔT. De Antoine-relatie uit Pompen geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
-    limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve.',
+    limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve. Stoom, condensaat en lucht zijn hulpstromen: het model berekent hun debieten niet. De luchtpijlen tonen het verwarmen/drogen kwalitatief.',
     task: ['Verlaag de absolute druk. Bekijk de kooktemperatuur en de waterdamp uit de verdamper.', 'De kooktemperatuur daalt. In dit model kan de verdamper meer water afvoeren.', 'Bij een lagere kooktemperatuur is het temperatuurverschil met de buizen groter en kost de voorverwarming minder warmte.'],
     concept: ['Welke massa blijft bij beide stappen in het product?', 'De droge stof uit de voeding', 'Al het voedingswater', 'Alle damp uit de verdamper'],
     measure: ['Productvocht (natte basis)', 'Kooktemperatuur water'],
-    source: 'ops'
+    source: 'verdamping'
   },
   {
     id: 'gaswassing', group: 2, name: 'Absorptie en gaswassing',
@@ -287,9 +289,10 @@ export const modules = [
 
 export const sources = {
   destillatie: ['LearnChemE, Distillation', 'https://learncheme.com/simulations/separations/'],
-  raffinage: ['EIA, Refining crude oil', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php'],
+  raffinage: ['EIA, Refining crude oil', 'https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php'],
   reactor: ['University of Michigan, Elements of Chemical Reaction Engineering', 'https://websites.umich.edu/~elements/'],
   ops: ['LearnChemE, Separations', 'https://learncheme.com/simulations/separations/'],
+  verdamping: ['GEA, steam-heated evaporation', 'https://www.gea.com/en/campaigns/thermal-separation-heating-options/'],
   regeling: ['Åström en Murray, Feedback Systems', 'https://fbsbook.org/']
 };
 

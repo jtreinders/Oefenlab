@@ -2,6 +2,8 @@
 // Dichtheid en drijven (ρ = m : V), vloeistofdruk (kgt: p = ρ · h · g; havo/vwo: p = ρ · g · h),
 // kracht door druk (F = p · A) en de wet van Archimedes (havo/vwo: F_opw = ρ · g · V).
 // Binaswaarden zoals in Rekenen met formules. Geen DOM: getest met node (bronnen/tests/drijvenlab.test.mjs).
+import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {puntAanwijzing};
 
 export const NIVEAUS=[{id:'bb',naam:'basis',rang:0},{id:'kb',naam:'kader',rang:1},{id:'gt',naam:'gl/tl',rang:2},{id:'hv',naam:'havo/vwo',rang:3}];
 const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
@@ -37,16 +39,11 @@ export function komma(x,dec){
 }
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
-export function leesGetal(t){
-  let s=String(t).trim().replace(/\s+/g,'').replace(/−/g,'-');
-  s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(c=>({'⁻':'-','⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9})[c]).join(''));
-  s=s.replace(/(?:[x×·*])10\^?(-?\d+)/i,'e$1');
-  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
-  s=s.replace(/,/g,'.');
-  if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
-  return Number(s);
-}
-export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-9);
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+// nv = het niveau van de leerling: op het vmbo is de marge minstens 5 %. Een opzoekvraag ('Zoek … op') houdt zijn eigen marge.
+export const leesGetal=t=>leesGedeeld(t);
+export const klopt=(gegeven,goed,rel=0.02,nv)=>getalGoed({antwoord:goed,tol:rel,niveau:nv==='hv'?'havo':nv},gegeven);
+export const kloptStap=(st,gegeven,nv)=>klopt(gegeven,st.antwoord,st.rel,/^Zoek /.test(st.vraag)?undefined:nv);
 
 /* ---------- stoffen ---------- */
 // Metalen: dezelfde waarden als Rekenen met formules (basis tabel 13, kgt tabel 15, havo/vwo tabel 8).
@@ -70,6 +67,16 @@ export const rhoMetaal=(naam,nv)=>{const w=METALEN[naam][nv==='bb'?0:HV(nv)?2:1]
 // Een voorwerp drijft als zijn dichtheid kleiner is dan die van de vloeistof. Deel onder de vloeistof = ρ_v / ρ_fl.
 export function drijft(rv,rfl){if(Math.abs(rv-rfl)<1e-9)return 'zweeft';return rv<rfl?'drijft':'zinkt';}
 export const deelOnder=(rv,rfl)=>Math.min(1,rv/rfl);
+// Eén kaarsvetblok, drie modelvloeistoffen. Bij zinken tonen we een moment
+// vóór het raken van de bodem, volledig ondergedompeld; weerstand niet meegerekend.
+// De factoren Fz/Fopw zijn evenredig met de krachten bij gelijk volume en g.
+export const MODEL_VLOEISTOFFEN={drijven:1.50,zweven:0.90,zinken:0.60};
+export function vergelijkDrijven(situatie){
+  const rv=VOORWERPEN.kaars.rho,rf=MODEL_VLOEISTOFFEN[situatie],onder=deelOnder(rv,rf);
+  const Fz=rv,Fopw=rf*onder;
+  return {rv,rf,onder,Fz,Fopw,uit:drijft(rv,rf)};
+}
+
 export const vloeistofdruk=(rho,g,h)=>rho*g*h;       // rho in kg/m³, h in m → Pa
 export const opwaarts=(rho,g,V)=>rho*g*V;            // V in m³ → N
 export const LUCHTDRUK=1.013e5;                      // Pa (Binas havo/vwo tabel 7A; vmbo ongeveer 1 bar)

@@ -1,6 +1,8 @@
 /* Kracht-en-bewegingslab – rekenmodel (zonder beeld, ook te testen met node).
    Eenheden: m, s, kg, N, J. g = 9,8 N/kg tenzij anders opgegeven. */
 
+import {getalGoed, leesGetal as leesGedeeld, puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {puntAanwijzing};
 export const G_AARDE = 9.8;
 
 /* ---------- voortstuwen en tegenwerken ---------- */
@@ -9,8 +11,9 @@ export function ritKrachten(v, p) {
   const g = p.g ?? G_AARDE, rijdt = v > 1e-6;
   const Fl = p.k * v * v;
   const Fr = rijdt || p.Fa > p.crol * p.m * g ? p.crol * p.m * g : Math.min(p.Fa, p.crol * p.m * g);
-  const Frem = rijdt ? (p.Frem || 0) : 0;
   const Fa = p.Fa;
+  // Bij stilstand houdt de rem precies tegen wat er na de rolwrijving overblijft.
+  const Frem = rijdt ? (p.Frem || 0) : Math.min(p.Frem || 0, Math.max(0, Fa - Fr));
   let Fnet = Fa - Fl - Fr - Frem;
   if (!rijdt && Fnet < 0) Fnet = 0; // stilstaand voertuig gaat niet achteruit
   return {Fa, Fl, Fr, Frem, Fnet};
@@ -109,14 +112,10 @@ export function getal(x, dec = 2) {
   const r = Math.round(x * 10 ** dec) / 10 ** dec;
   return r.toLocaleString('nl-NL', {maximumFractionDigits: dec});
 }
-export function leesGetal(t) {
-  let s = String(t).trim().replace(/\s+/g, '').replace('−', '-');
-  if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); // 12.000 = twaalfduizend
-  s = s.replace(',', '.');
-  if (!/^-?\d*(\.\d+)?$/.test(s) || s === '' || s === '-' || s === '.') return NaN;
-  return Number(s);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = t => leesGedeeld(t);
+// tol = een vaste marge in de eenheid van het antwoord (voor de aanwijzingen bij een fout). Zonder tol: vmbo-marge van 5 %.
 export function klopt(waarde, antwoord, tol) {
-  const t = tol ?? Math.max(1e-6, Math.abs(antwoord) * .01);
-  return Number.isFinite(waarde) && Math.abs(waarde - antwoord) <= t + 1e-9;
+  if (tol != null) return Number.isFinite(waarde) && Math.abs(waarde - antwoord) <= tol + 1e-9 && (antwoord === 0 || waarde !== 0);
+  return getalGoed({antwoord, tol: 0.01, niveau: 'vmbo'}, waarde);
 }

@@ -26,12 +26,16 @@
 .gepauzeerd .stroomlijn{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.stroomlijn{animation:none}}
 @media (max-width:880px){
-  body.vraag-actief .stage{height:230px}
+  /* Tijdens een vraag: het beeld (16:9) vult net de breedte, met een lage knoppenbalk eronder. De knop blijft uit het beeld: daar staan meters en labels (#2033). */
+  body.vraag-actief .stage{height:200px}
+  body.vraag-actief .vbar{padding:2px 8px;border-top-width:1px}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:265px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:220px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
 </style>
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -75,7 +79,7 @@
 <p>Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.</p>
 <p>Natuurkunde · Gassen en materialen · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/gaslab.html">Gassen en druk</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
+<ul><li><a href="../../natuurkunde/warm-huis/index.html">Het warme huis</a></li><li><a href="../../natuurkunde/gaslab.html">Gassen en druk</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -540,7 +544,7 @@ function renderOefen(){
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
-function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();}
+function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();vraagInBeeld();}
 function vraagBeeld(){
   const b={...Q.beeld};
   // het beeld laat de situatie zien, niet het antwoord
@@ -577,10 +581,11 @@ function renderVraag(){
   if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
     const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
     if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
-    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    if(K.kloptStap(st,x,NIV)){stapGoed();return;}
     Q.fout=true;fb.className='fb bad';const a=st.antwoord;
     const tip=[[1000,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[0.001,'Let op de eenheden: g of kg, J/(g·K) of J/(kg·K)?'],[1e-6,'Let op: 10⁶ is een miljoen.'],[1e6,'Let op: 10⁶ is een miljoen.']].find(([f])=>K.klopt(x,a*f,0.03));
-    fb.innerHTML=`<b>Niet goed.</b> ${tip?tip[1]:''} ${R.support==='none'?'':esc(st.hint)}`;
+    const punt=K.puntAanwijzing($('#in'+Q.stap).value,a);
+    fb.innerHTML=`<b>Niet goed.</b> ${punt?esc(punt):tip?tip[1]:''} ${R.support==='none'?'':esc(st.hint)}`;
   };
 }
 function stapGoed(){

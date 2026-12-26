@@ -3,6 +3,9 @@
    We rekenen met de verplaatsingsmethode (elke staaf is een veertje met dezelfde stijfheid).
    Positieve staafkracht = trek, negatieve = druk. Eenheden: meter en kilonewton (kN). */
 
+import {getalGoed, leesGetal as leesGedeeld, puntAanwijzing} from '../../gedeeld/nakijken.js';
+export {puntAanwijzing};
+
 export const G = 10;                                   // N/kg, zoals op vmbo
 
 /* ---------- lineaire algebra ---------- */
@@ -178,18 +181,12 @@ export function balk(mat, opKant, massaKg) {
 }
 
 /* ---------- getallen ---------- */
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/(kN|N|ton|kg|%)$/i, '');
-  if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');          // 150.000 = honderdvijftigduizend
-  t = t.replace(',', '.');
-  if (!/^[-+]?\d*\.?\d+$/.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 export function nl(x, d = 0) { return Number(x).toFixed(d).replace('.', ','); }
 export function klopt(invoer, goed, rel = 0.02) {
   const v = typeof invoer === 'number' ? invoer : leesGetal(invoer);
-  return Number.isFinite(v) && Math.abs(v - goed) <= Math.max(Math.abs(goed) * rel, 0.006);
+  return getalGoed({antwoord: goed, tol: rel, minMarge: 0.006, niveau: 'vmbo'}, v);
 }
 
 /* ---------- opgaven ---------- */

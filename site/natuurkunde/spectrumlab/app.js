@@ -1,5 +1,7 @@
 /* Spectrumlab — schermen, beeld en animatie. De natuurkunde staat in model.js. */
 import {overgang, alleLijnen, niveauEV, NMAX, css, kleurnaam, wet, nl, klopt, leesGetal, maakVraag, GEBIED_TEKST, EV, GEMETEN, bohrZichtbaar} from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -436,14 +438,6 @@ function nieuweVraag() {
   $('#left input')?.focus({preventScroll: true});
   vraagInBeeld();
 }
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld() {
-  if (!matchMedia('(max-width:880px)').matches) return;
-  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
-  if (!l || !v) return;
-  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
-  if (d < 0) window.scrollBy(0, d);
-}
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
   if (R.support === 'none') return '';
@@ -540,14 +534,14 @@ function renderResultaat() {
    UITLEG
    ===================================================================== */
 const WALK = [
-  {t: '1. Licht is een golf', p: 'Licht is een elektromagnetische golf. Voor elke golf geldt <b>c = λ · f</b>: lichtsnelheid = golflengte × frequentie. Zichtbaar licht heeft een golflengte van ongeveer 380 nm (violet) tot 750 nm (rood).', doe: () => { B.lijnen.clear(); zetModus('emissie'); }},
-  {t: '2. Licht komt in pakketjes', p: 'Licht wordt uitgezonden en opgenomen in pakketjes: <b>fotonen</b>. Eén foton heeft energie <b>E = h · f</b>. Blauw licht heeft een hogere frequentie dan rood, dus een blauw foton heeft meer energie.', doe: () => { B.lijnen.clear(); speel(overgang(4, 2)); }},
-  {t: '3. Vaste niveaus', p: 'In het model van Bohr kan het elektron alleen op vaste niveaus zitten. Voor waterstof geldt <b>Eₙ = −13,6 eV / n²</b>. Het laagste niveau (n = 1) heet de grondtoestand. Bekijk het ook als energieschema.', doe: () => { B.n = 1; B.pijl = null; }},
-  {t: '4. Terugvallen geeft licht', p: 'Valt het elektron van n = 3 naar n = 2, dan zendt het een foton uit met precies het verschil: <b>ΔE = 1,89 eV</b>. Met <b>λ = h · c / E</b> vind je 656 nm: rood licht.', doe: () => { B.lijnen.clear(); speel(overgang(3, 2)); }},
-  {t: '5. Lijnen in reeksen', p: 'Elke sprong geeft één lijn. Sprongen die op hetzelfde niveau eindigen, vormen een <b>reeks</b>. Eindigt de sprong op n = 2 (Balmer), dan valt het licht in het zichtbare deel. Op n = 1 (Lyman) is het uv, op n = 3 (Paschen) ir.', doe: () => { B.lijnen.clear(); const l = alleLijnen().filter(x => x.laag === 2); let i = 0; const v = () => { if (i < l.length && TAB === 'uitleg' && W === 4) speel(l[i++], {klaar: v}); }; v(); }},
-  {t: '6. Absorptie: donkere lijnen', p: 'Stuur je wit licht door koud waterstof, dan neemt het gas alleen fotonen op die <b>precies</b> passen bij een sprong omhoog. Die kleuren ontbreken: je ziet donkere lijnen, op dezelfde plekken als de emissielijnen.', doe: () => { B.lijnen.clear(); zetModus('absorptie'); speel(overgang(2, 3)); }},
-  {t: '7. De grenzen van Bohr', p: 'Het model van Bohr werkt goed voor waterstof. Voor atomen met meer elektronen klopt het niet. Elektronen draaien ook niet echt in banen: de quantummechanica beschrijft ze met <b>orbitalen</b>. De energieniveaus blijven wel bestaan.', doe: () => { zetModus('emissie'); B.pijl = null; }},
-  {t: '8. Andere elementen', p: 'Het model van Bohr werkt alleen voor waterstof: één elektron rond een kern. Andere atomen hebben meer elektronen, die elkaar beïnvloeden. Toch heeft elk element vaste niveaus en dus <b>eigen lijnen</b>: een vingerafdruk. Zo herken je een gas aan zijn licht, en zo weten sterrenkundigen waar sterren van gemaakt zijn.', doe: () => { B.gemeten = {titel: 'Gemeten spectra', rijen: Object.entries(GEMETEN).map(([k, g]) => ({sym: k, label: g.naam}))}; }},
+  {id: 'golf', t: '1. Licht is een golf', p: 'Licht is een elektromagnetische golf. Voor elke golf geldt <b>c = λ · f</b>: lichtsnelheid = golflengte × frequentie. Zichtbaar licht heeft een golflengte van ongeveer 380 nm (violet) tot 750 nm (rood).', doe: () => { B.lijnen.clear(); zetModus('emissie'); }},
+  {id: 'fotonen', t: '2. Licht komt in pakketjes', p: 'Licht wordt uitgezonden en opgenomen in pakketjes: <b>fotonen</b>. Eén foton heeft energie <b>E = h · f</b>. Blauw licht heeft een hogere frequentie dan rood, dus een blauw foton heeft meer energie.', doe: () => { B.lijnen.clear(); speel(overgang(4, 2)); }},
+  {id: 'niveaus', t: '3. Vaste niveaus', p: 'In het model van Bohr kan het elektron alleen op vaste niveaus zitten. Voor waterstof geldt <b>Eₙ = −13,6 eV / n²</b>. Het laagste niveau (n = 1) heet de grondtoestand. Bekijk het ook als energieschema.', doe: () => { B.n = 1; B.pijl = null; }},
+  {id: 'terugvallen', t: '4. Terugvallen geeft licht', p: 'Valt het elektron van n = 3 naar n = 2, dan zendt het een foton uit met precies het verschil: <b>ΔE = 1,89 eV</b>. Met <b>λ = h · c / E</b> vind je 656 nm: rood licht.', doe: () => { B.lijnen.clear(); speel(overgang(3, 2)); }},
+  {id: 'reeksen', t: '5. Lijnen in reeksen', p: 'Elke sprong geeft één lijn. Sprongen die op hetzelfde niveau eindigen, vormen een <b>reeks</b>. Eindigt de sprong op n = 2 (Balmer), dan valt het licht in het zichtbare deel. Op n = 1 (Lyman) is het uv, op n = 3 (Paschen) ir.', doe: () => { B.lijnen.clear(); const l = alleLijnen().filter(x => x.laag === 2); let i = 0; const v = () => { if (i < l.length && TAB === 'uitleg' && W === 4) speel(l[i++], {klaar: v}); }; v(); }},
+  {id: 'absorptie', t: '6. Absorptie: donkere lijnen', p: 'Stuur je wit licht door waterstofgas, dan neemt het gas alleen fotonen op die <b>precies</b> passen bij een sprong omhoog. Die kleuren ontbreken: je ziet donkere lijnen, op dezelfde plekken als de emissielijnen.', doe: () => { B.lijnen.clear(); zetModus('absorptie'); speel(overgang(2, 3)); }},
+  {id: 'grenzen-bohr', t: '7. De grenzen van Bohr', p: 'Het model van Bohr werkt goed voor waterstof. Voor atomen met meer elektronen klopt het niet. Elektronen draaien ook niet echt in banen: de quantummechanica beschrijft ze met <b>orbitalen</b>. De energieniveaus blijven wel bestaan.', doe: () => { zetModus('emissie'); B.pijl = null; }},
+  {id: 'andere-elementen', t: '8. Andere elementen', p: 'Het model van Bohr werkt alleen voor waterstof: één elektron rond een kern. Andere atomen hebben meer elektronen, die elkaar beïnvloeden. Toch heeft elk element vaste niveaus en dus <b>eigen lijnen</b>: een vingerafdruk. Zo herken je een gas aan zijn licht, en zo weten sterrenkundigen waar sterren van gemaakt zijn.', doe: () => { B.gemeten = {titel: 'Gemeten spectra', rijen: Object.entries(GEMETEN).map(([k, g]) => ({sym: k, label: g.naam}))}; }},
 ];
 let W = 0, speelUit = null;
 function renderUitleg() {
@@ -555,16 +549,21 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><div class="kop"><h2>Formules</h2><details class="info"><summary aria-label="Welke constanten?"><span aria-hidden="true">?</span></summary><div><p>h = 6,626 × 10⁻³⁴ J s · c = 2,998 × 10⁸ m/s · 1 eV = 1,602 × 10⁻¹⁹ J${NIV === 'hbo' ? ' · N<sub>A</sub> = 6,022 × 10²³ mol⁻¹' : ''}</p></div></details></div>
       <div class="formules"><div><b>c = λ · f</b>golf</div><div><b>E = h · f = h · c / λ</b>foton</div><div><b>Eₙ = −13,6 eV / n²</b>${NIV === 'hbo' ? '= −2,179 × 10⁻¹⁸ J / n²' : 'waterstof'}</div><div><b>E<sub>foton</sub> = E<sub>hoog</sub> − E<sub>laag</sub></b>sprong</div></div></section>
     <section class="card"><h2>Reeksen</h2><div class="decide"><div class="a"><b>Lyman</b><br>eindigt op n = 1<br>ultraviolet</div><div class="b"><b>Balmer</b><br>eindigt op n = 2<br>zichtbaar (en een beetje uv)</div></div><p class="small">Paschen eindigt op n = 3 en ligt in het infrarood.</p></section>`;
-  const ga = i => { clearTimeout(speelUit); W = i; B.gemeten = null; WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); teken(); };
+  const ga = gaStap;
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 5200); }; door(); };
   if (!$('#caption').textContent) caption(w.t, w.p.replace(/<[^>]+>/g, ''));
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
 }
+function gaStap(i) { clearTimeout(speelUit); W = i; B.gemeten = null; WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); teken(); }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { const i = WALK.findIndex(x => x.id === id); if (i >= 0) gaStap(i); }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav.tabs')) return;
   if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
@@ -577,8 +576,9 @@ let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '
 zetNiv(/^hbo|^wo/.test(qn) ? 'hbo' : qn === 'vwo' ? 'vwo' : lees('niveau', 'vwo'), false);
 legenda();
 const start = (location.hash || '').slice(1);
-kiesTab(['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij');
-if (TAB === 'uitleg') WALK[0].doe();
+const hervat = UitlegHulp.hervat();
+kiesTab(hervat ? 'uitleg' : ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij');
+if (hervat) gaNaarStap(hervat); else if (TAB === 'uitleg') WALK[0].doe();
 requestAnimationFrame(t => { laatste = t; frame(t); });
 
 /* testhaak (alleen lezen en sturen voor browsertests) */

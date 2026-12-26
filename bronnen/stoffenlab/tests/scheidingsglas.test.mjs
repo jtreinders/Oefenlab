@@ -149,3 +149,60 @@ test('Zand blijft in het filter, het zoute filtraat voedt de tweede stap',()=>{
   p.reset();
   assert.match(p.status(),/Stap 1 van 2/);
 });
+
+test('Uitleg van de keten toont eerst filtreren, dan indampen, met voorspellen en benoemde producten',()=>{
+  const statusNode={};
+  const document={querySelector:id=>id==='[data-scheidings-stap]'?statusNode:null};
+  const frames=[];
+  const matchMedia=()=>({matches:false});
+  const context={window:{matchMedia,OefenlabAnimatie:{now:()=>0,frame:f=>frames.push(f)}},matchMedia,testDocument:document};
+  const walks=runInNewContext(`
+    const lerp=(a,b,t)=>a+(b-a)*t, easeIO=t=>t;
+    ${bron('viz.js')}
+    ${bron('scheidingsglas.js')}
+    globalThis.document=testDocument;
+    ${bron('zoom.js')}
+    ${bron('verken.js')}
+    const LABFN={scheid:[labScheid]};
+    let buildWalks=()=>({
+      sf:[{h:'Filtreren'},{h:'Filtreren werkt niet bij een oplossing'},{h:'Bezinken en afschenken'},{h:'Centrifugeren'}],
+      se:[{h:'Extraheren'},{h:'Adsorberen'}],
+      sk:[{h:'Indampen'},{h:'Destilleren'}],
+      sch:[{h:'Hoe kies je?'},{h:'Niet opgelost'},{h:'Opgelost'},{h:'Twee stappen'}]
+    });
+    const cap=(a,b)=>a+' '+b;
+    ${bron('scheidingsproef.js')}
+    buildWalks()
+  `,context);
+  assert.match(walks.sf[1].p,/Helder is niet hetzelfde als zuiver/);
+  assert.equal(walks.sch.length,5);
+  assert.match(walks.sch[3].p,/Voorspel.*filter.*opvangkolf/);
+  assert.match(walks.sch[4].p,/helder filtraat.*Voorspel/);
+  const run=stap=>{
+    const v=stap.v(), nodes={wa:{parentElement:{dataset:{}},isConnected:true},wb:{}};
+    v.after({querySelector:k=>nodes[k.slice(1)]});
+    assert.match(v.cap,/role="status"/);
+    const start=statusNode.textContent;
+    frames.shift()(2200);
+    const midden=statusNode.textContent;
+    frames.shift()(4400);
+    return {start,midden,eind:statusNode.textContent,...nodes};
+  };
+  const zout=run(walks.sf[1]);
+  assert.match(zout.eind,/helder.*opgelost zout/);
+  assert.doesNotMatch(zout.wa.innerHTML,/data-fase="residu"/);
+  assert.match(zout.wa.innerHTML,/data-fase="filtraat"/);
+  const filter=run(walks.sch[3]);
+  assert.match(filter.start,/Mengsel: zand/);
+  assert.match(filter.midden,/opgelost zout gaan door/);
+  assert.match(filter.eind,/Filter.*zand.*Opvangkolf.*zout water/);
+  assert.match(filter.wa.innerHTML,/data-fase="residu"/);
+  assert.match(filter.wa.innerHTML,/data-fase="filtraat"/);
+  assert.match(filter.wb.innerHTML,/#3f9a4c/);
+  assert.match(filter.wb.innerHTML,/#c9a15a/);
+  const damp=run(walks.sch[4]);
+  assert.match(damp.midden,/Water verdampt/);
+  assert.match(damp.eind,/zoutkristallen/);
+  assert.match(damp.wa.innerHTML,/data-fase="indampresidu"/);
+  assert.doesNotMatch(damp.wb.innerHTML,/#c9a15a/);
+});

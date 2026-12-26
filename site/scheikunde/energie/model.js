@@ -6,32 +6,35 @@
    Reactiewarmte: ΔE = Σ coëf · Ef(reactieproducten) − Σ coëf · Ef(beginstoffen)  (wet van Hess).
    ===================================================================== */
 
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const R = 8.314;
 export const M_CO2 = 44.01;
 
-/* f: formule met toestand · Ef: J/mol · S: J/(mol K) · el: element (Ef = 0 per definitie) */
+/* f: formule met toestand · Ef: J/mol · S: J/(mol K) · el: element (Ef = 0 per definitie)
+   Vormings- en verbrandingswarmten uit Binas havo/vwo (7e editie), tabel 56 en 57 (nagekeken 24-12-2026). */
 export const STOFFEN = {
   h2o_l: {f: 'H₂O(l)', Ef: -2.86e5, S: 69.9},
   h2o_g: {f: 'H₂O(g)', Ef: -2.42e5, S: 188.8},
   co2: {f: 'CO₂(g)', Ef: -3.935e5, S: 213.8},
   co: {f: 'CO(g)', Ef: -1.105e5, S: 197.7},
   ch4: {f: 'CH₄(g)', Ef: -0.75e5, S: 186.3, naam: 'methaan'},
-  c2h6: {f: 'C₂H₆(g)', Ef: -0.85e5, S: 229.6, naam: 'ethaan'},
+  c2h6: {f: 'C₂H₆(g)', Ef: -0.84e5, S: 229.6, naam: 'ethaan'},
   c3h8: {f: 'C₃H₈(g)', Ef: -1.04e5, S: 270.3, naam: 'propaan'},
   c4h10: {f: 'C₄H₁₀(g)', Ef: -1.26e5, S: 310.2, naam: 'butaan'},
   c8h18: {f: 'C₈H₁₈(l)', Ef: -2.50e5, S: 361.1, naam: 'octaan'},
   c2h4: {f: 'C₂H₄(g)', Ef: 0.52e5, S: 219.6, naam: 'etheen'},
   ch3oh: {f: 'CH₃OH(l)', Ef: -2.39e5, S: 126.8, naam: 'methanol'},
   c2h5oh: {f: 'C₂H₅OH(l)', Ef: -2.78e5, S: 160.7, naam: 'ethanol'},
-  glucose: {f: 'C₆H₁₂O₆(s)', Ef: -12.74e5, S: 212.1, naam: 'glucose'},
-  nh3: {f: 'NH₃(g)', Ef: -0.46e5, S: 192.8},
-  no: {f: 'NO(g)', Ef: 0.90e5, S: 210.8},
-  no2: {f: 'NO₂(g)', Ef: 0.33e5, S: 240.1},
-  n2o4: {f: 'N₂O₄(g)', Ef: 0.09e5, S: 304.4},
+  // Glucose staat niet in Binas tabel 57. Ef is zo gekozen dat de verbrandingswarmte gelijk is aan Binas tabel 56: −28,16 × 10⁵ J/mol.
+  glucose: {f: 'C₆H₁₂O₆(s)', Ef: -12.61e5, S: 212.1, naam: 'glucose'},
+  nh3: {f: 'NH₃(g)', Ef: -0.459e5, S: 192.8},
+  no: {f: 'NO(g)', Ef: 0.913e5, S: 210.8},
+  no2: {f: 'NO₂(g)', Ef: 0.332e5, S: 240.1},
+  n2o4: {f: 'N₂O₄(g)', Ef: 0.111e5, S: 304.4},
   so2: {f: 'SO₂(g)', Ef: -2.97e5, S: 248.2},
   so3: {f: 'SO₃(g)', Ef: -3.96e5, S: 256.8},
   h2s: {f: 'H₂S(g)', Ef: -0.206e5, S: 205.8},
-  caco3: {f: 'CaCO₃(s)', Ef: -12.07e5, S: 92.9},
+  caco3: {f: 'CaCO₃(s)', Ef: -12.08e5, S: 92.9},
   cao: {f: 'CaO(s)', Ef: -6.35e5, S: 38.1},
   fe2o3: {f: 'Fe₂O₃(s)', Ef: -8.24e5, S: 87.4},
   al2o3: {f: 'Al₂O₃(s)', Ef: -16.76e5, S: 50.9},
@@ -97,16 +100,8 @@ export const vglTekst = rx => {
    ===================================================================== */
 const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
 const NAAR_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
-  t = t.replace(/,/g, '.');
-  t = t.replace(/(?:[x×*·])10\^?\(?([+-]?\d+)\)?/i, 'e$1');
-  t = t.replace(/^10\^?\(?([+-]?\d+)\)?$/, '1e$1');
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 const sup = e => String(e).split('').map(c => NAAR_SUP[c]).join('');
 const nl = (x, sig) => String(Number(x.toPrecision(sig))).replace('.', ',').replace('-', '−');
 export function fmt(x, sig = 3) {
@@ -122,7 +117,10 @@ export function fmt5(J, sig = 3) {
   const m = J / 1e5, d = Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(m))));
   return `${(m > 0 ? '+' : '−') + Math.abs(m).toFixed(Math.min(3, d)).replace('.', ',')} × 10⁵`;
 }
-export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && Math.abs(v - juist) <= Math.abs(juist) * marge + 1e-12;
+// isGoed: een vaste marge, voor het herkennen van een denkfout. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && (juist === 0 ? Math.abs(v) <= 1e-9 : v !== 0 && Math.abs(v - juist) <= Math.abs(juist) * marge);
+// antwoordGoed: het nakijken van de leerling. Goed afgerond (minstens twee cijfers) is ook goed.
+export const antwoordGoed = (v, juist, marge = 0.02) => getalGoed({antwoord: juist, tol: marge}, v);
 
 /* =====================================================================
    Vraaggeneratoren voor Oefenen
@@ -198,8 +196,9 @@ export function genCalorimeter(rng = Math.random) {
 /* 7. Rendement */
 export function genRendement(rng = Math.random) {
   const rx = kies(REACTIES.filter(r => ['methaan', 'propaan', 'waterstof', 'ethanol'].includes(r.id)), rng), w = reactiewarmte(rx);
-  const eta = kies([0.35, 0.38, 0.40, 0.45, 0.55, 0.60, 0.90], rng);
-  if (rng() < .5) {
+  // Een centrale haalt hoogstens ongeveer 60 % (STEG); de 90 % hoort alleen bij de vraag zonder centrale.
+  const centrale = rng() < .5, eta = kies(centrale ? [0.35, 0.38, 0.40, 0.45, 0.55, 0.60] : [0.35, 0.38, 0.40, 0.45, 0.55, 0.60, 0.90], rng);
+  if (centrale) {
     const P = kies([20, 50, 80, 120, 400], rng); // MW elektrisch
     const nodig = P * 1e6 / eta, mol = nodig / Math.abs(w.perMol);
     return {soort: 'rendement', vorm: 'mol', rx, vgl: vglTekst(rx), eta, P, verbranding: w.perMol, antwoord: mol, label: 'rendement'};
@@ -218,7 +217,7 @@ export const HESS = [
   {doel: 'C(s) + ½ O₂(g) → CO(g)', delen: [['C(s) + O₂(g) → CO₂(g)', -3.935e5], ['CO(g) + ½ O₂(g) → CO₂(g)', -2.830e5]], combi: [1, -1], uitleg: 'Neem de eerste reactie en trek de tweede ervan af (draai hem om): −3,935 − (−2,830) = −1,105 × 10⁵ J mol⁻¹.'},
   {doel: 'H₂O(l) → H₂O(g)', delen: [['H₂(g) + ½ O₂(g) → H₂O(l)', -2.86e5], ['H₂(g) + ½ O₂(g) → H₂O(g)', -2.42e5]], combi: [-1, 1], uitleg: 'Draai de eerste reactie om en tel de tweede erbij op: +2,86 − 2,42 = +0,44 × 10⁵ J mol⁻¹ (verdampen is endotherm).'},
   {doel: 'C₂H₄(g) + H₂(g) → C₂H₆(g)', delen: [['C₂H₄(g) + 3 O₂(g) → 2 CO₂(g) + 2 H₂O(l)', -14.11e5], ['H₂(g) + ½ O₂(g) → H₂O(l)', -2.86e5], ['C₂H₆(g) + 3½ O₂(g) → 2 CO₂(g) + 3 H₂O(l)', -15.60e5]], combi: [1, 1, -1], uitleg: 'Verbranding etheen + verbranding waterstof − verbranding ethaan: −14,11 − 2,86 + 15,60 = −1,37 × 10⁵ J mol⁻¹.'},
-  {doel: '2 NO(g) + O₂(g) → 2 NO₂(g)', delen: [['N₂(g) + O₂(g) → 2 NO(g)', 1.80e5], ['N₂(g) + 2 O₂(g) → 2 NO₂(g)', 0.66e5]], combi: [-1, 1], uitleg: 'Draai de eerste om en tel de tweede erbij op: −1,80 + 0,66 = −1,14 × 10⁵ J mol⁻¹.'},
+  {doel: '2 NO(g) + O₂(g) → 2 NO₂(g)', delen: [['N₂(g) + O₂(g) → 2 NO(g)', 1.826e5], ['N₂(g) + 2 O₂(g) → 2 NO₂(g)', 0.66e5]], combi: [-1, 1], uitleg: 'Draai de eerste om en tel de tweede erbij op: −1,826 + 0,66 = −1,17 × 10⁵ J mol⁻¹.'},
 ];
 export function genHess(rng = Math.random) {
   const h = kies(HESS, rng);

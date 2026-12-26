@@ -4,6 +4,8 @@
 // Eigen formulering op basis van de Nevobo-spelregels (FIVB 2025-2028) en Veranderingen spelregels 2025-2026.
 import {POS, opstellingsfouten} from './regels.js';
 
+import {rotatieVergelijking} from './rotatie-voorbeeld.js';
+
 const A = Object.fromEntries(Object.entries(POS).map(([i, p]) => ['A' + i, p]));
 const B = Object.fromEntries(Object.entries(POS).map(([i, [x, y]]) => ['B' + i, [1 - x, 1 - y]]));
 const L = 18, W = 9;
@@ -41,7 +43,7 @@ export const kaarten = {
     {titel:'De opslag', tekst:'<p>Elke rally begint met een <strong>opslag</strong>. De speler op positie 1 slaat op, van achter de achterlijn.</p><ul><li>Je mag de achterlijn niet raken tot je de bal hebt geslagen.</li><li>Je gooit de bal één keer op en slaat hem met één hand of arm.</li><li>Na het fluitsignaal heb je 8 seconden.</li><li>De bal mag het net raken, als hij er maar overheen gaat.</li></ul>',
       bord:{stand:{...A, A1:[-.015,.81], bal:[-.02,.78], ...B}, nadruk:['A1'], pijlen:[{van:'A1', naar:[.75,.5], soort:'pass', label:'opslag'}]},
       alt:'Blauw 1 staat achter de achterlijn en slaat op naar het veld van oranje.'},
-    {titel:'Wie slaat op?', tekst:'<p>Het team dat de rally wint, krijgt het punt én de opslag.</p><ul><li>Slaat jouw team op en wint het de rally? Dan slaat <strong>dezelfde speler</strong> nog een keer op.</li><li>Wint het andere team de rally? Dan krijgt dat team de opslag. Het moet eerst <strong>doordraaien</strong>.</li></ul>',
+    {titel:'Wie slaat op?', tekst:'<p>Het team dat de rally wint, krijgt het punt én de opslag.</p><ul><li>Slaat jouw team op en wint het de rally? Dan slaat <strong>dezelfde speler</strong> nog een keer op.</li><li>Wint het andere team de rally? Dan krijgt dat team de opslag. Het moet eerst <strong>doordraaien</strong>.</li></ul>' + rotatieVergelijking(),
       bord:{stand:{...A, ...B, B1:[1.015,.19], bal:[1.02,.22]}, nadruk:['B1']},
       alt:'Oranje slaat op: oranje 1 staat achter de achterlijn van oranje.'},
     {titel:'Doordraaien', tekst:'<p>Wint je team de opslag terug? Dan schuift iedereen één positie op, <strong>met de klok mee</strong>.</p><p>De speler van positie 2 gaat naar positie 1 en slaat op. De speler van positie 1 gaat naar 6, enzovoort.</p><p>Zo komt iedereen een keer voor bij het net en een keer achter.</p>',

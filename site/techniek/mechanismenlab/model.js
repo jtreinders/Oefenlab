@@ -13,6 +13,16 @@ export function cardan(hoek, knik, rpm) {
   };
 }
 
+/** Ruimtelijke stand. A: arm in de ingaande vork, B: arm in de uitgaande vork, u: richting van de uitgaande as. */
+export function kruisstand(hoek, knik) {
+  const c = Math.cos(radialen(knik)), s = Math.sin(radialen(knik));
+  const u = [c, s, 0], A = [0, Math.sin(hoek), -Math.cos(hoek)];
+  // B staat haaks op A en op de uitgaande as.
+  const B = [A[1]*u[2]-A[2]*u[1], A[2]*u[0]-A[0]*u[2], A[0]*u[1]-A[1]*u[0]];
+  const lengte = Math.hypot(...B);
+  return {A, B:B.map(x => x / lengte), u};
+}
+
 export function vierstang(hoek, {kruk, stang, schommel}) {
   const grond = 180;
   const a = {x:kruk * Math.cos(hoek), y:kruk * Math.sin(hoek)};
@@ -33,17 +43,19 @@ export function vliegwiel(hoek, {rpm, traagheid, puls, aandrijving}) {
 }
 
 /** Slipfase bij vast ingangstoerental en constante wrijvings- en lastkoppels. */
-export function koppeling(tijd, {rpm, druk, last, voering}) {
+export function koppeling(tijd, {rpm, druk, last, voering, pedaal = 'Los'}) {
   const wIn = omega(rpm);
   const mu = voering === 'Met olie vervuild' ? 0.14 : 0.34;
-  const capaciteit = 2 * mu * druk * 0.095;
+  // Pedaal ingetrapt: de drukplaat drukt niet meer, dus er is geen wrijvingskoppel.
+  const los = pedaal === 'Ingetrapt';
+  const capaciteit = los ? 0 : 2 * mu * druk * 0.095;
   const versnelling = Math.max(0, (capaciteit - last) / 0.23);
   const sync = versnelling ? wIn / versnelling : Infinity;
   const slipTijd = Math.min(tijd, sync);
   const uit = versnelling * slipTijd;
   const slipHoek = wIn * slipTijd - versp(versnelling, slipTijd);
   const hoekUit = versp(versnelling, slipTijd) + uit * Math.max(0, tijd - slipTijd);
-  return {capaciteit, uitRpm:uit * 60 / omwenteling, warmte:capaciteit * slipHoek,
+  return {los, capaciteit, uitRpm:uit * 60 / omwenteling, warmte:capaciteit * slipHoek,
     synchroon:tijd >= sync, hoekIn:wIn * tijd, hoekUit, slipVermogen:capaciteit * (wIn - uit)};
 }
 const versp = (versnelling, tijd) => 0.5 * versnelling * tijd * tijd;

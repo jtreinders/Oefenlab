@@ -301,8 +301,11 @@ export const levels = [
 ];
 
 export const lessons = [
-  {short:'Machines',title:'Werken met machines',text:'Rond 1780 kwamen er in Groot-Brittannië spinmachines. Die deden het werk van veel handspinners. Machines kwamen samen in een <strong>fabriek</strong>.',
-    look:'Je ziet de stad in 1800. De fabrieken hebben een schoorsteen: daar staat een stoommachine. Meer machines betekent meer rook.',
+  {short:'Machines',title:'Werken met machines',text:`Rond 1780 kwamen er in Groot-Brittannië spinmachines. Die deden het werk van veel handspinners. Machines kwamen samen in een <strong>fabriek</strong>.
+      <span class="bronvergelijking"><span class="bronkaart"><strong>Model</strong><br>Stel: we vergelijken kinderarbeid met weinig en veel fabriekstoezicht. In 1870 geeft het model bij veel toezicht ${fmt(T.children)} kinderen in fabrieken, bij weinig toezicht ${fmt(B.children)}. Dat laat zien wat volgens de rekenregels kan veranderen, niet wat er echt is gemeten.</span>
+      <span class="bronkaart"><strong>Historische bron</strong><br>In de Britse fabriekswet van 1833 stond dat kinderen onder negen jaar niet in textielfabrieken mochten werken. Er kwamen inspecteurs. Dit is een samenvatting van de wet, naar <a href="https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/">UK Parliament</a>. Een wet vertelt welke regels zijn opgeschreven, niet of iedereen zich eraan hield.</span></span>
+      <span class="broncontrole"><strong>Controle:</strong> Welke bron heb je nodig om te weten of de wet in de praktijk werkte? Bijvoorbeeld inspectieverslagen en historische tellingen, niet alleen de modelgrafiek.</span>`,
+    look:'Je ziet een reconstructie van de Britse stad in 1800. Vroege spinmachines werden ook door waterkracht aangedreven; het stadsbeeld is geen archieffoto.',
     term:['Mechanisatie','werk dat eerst met de hand ging, gaat nu met machines.'],state:at(1800,presets.basis,'city')},
   {short:'Urbanisatie',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Mensen van het platteland trekken naar de stad. Het deel van de mensen dat in de stad woont, groeit.',
     look:'De lijn van de inwoners stijgt snel. De fabrieksbanen groeien mee.',
@@ -316,7 +319,7 @@ export const lessons = [
     term:['Koopkracht','wat je echt kunt kopen van je loon, na vaste lasten zoals huur.'],state:at(1870,proef.weinigWonen,'chart','income',proef.veelWonen,'veel woningbouw'),
     advanced:'Een woonplek is in dit model een vijfde woning. Echte huishoudens verschilden in grootte.'},
   {short:'Kinderarbeid',title:'Kinderen in de fabriek',text:'Veel arbeidersgezinnen hadden het loon van hun kinderen nodig. Kinderen werkten lange dagen in fabrieken. De slechte leef- en werkomstandigheden van arbeiders heten de <strong>sociale kwestie</strong>.',
-    look:'De kleine poppetjes bij de fabrieken zijn kinderen. Het aantal groeit mee met de fabrieken.',
+    look:'De kleine poppetjes bij de fabrieken zijn kinderen. Het aantal groeit mee met de fabrieken. Vergelijk met de echte foto onder Feiten en berekeningen: kinderarbeid in de VS in 1908.',
     term:['Sociale kwestie','de vraag hoe je de armoede en slechte omstandigheden van arbeiders oplost.'],state:at(1830,presets.basis,'city')},
   {short:'Wetten',title:'Wetten tegen kinderarbeid',text:'In 1833 kwam in Groot-Brittannië de <strong>Factory Act</strong>: geen kinderen onder 9 in textielfabrieken. Nederland volgde in 1874 met het <strong>Kinderwetje van Van Houten</strong>: geen fabriekswerk onder 12.',
     look:'De doorgetrokken lijn toont een stad met sterk toezicht. Na 1833 daalt de kinderarbeid. De stippellijn toont weinig toezicht.',

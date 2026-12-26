@@ -1,4 +1,12 @@
 import {T,Model} from './ruimte-viewer.js';
+// Dezelfde krachtenschaal als in 2D (window.Hefbomen.krachtSchaal): een vast lijntje met het aantal newton.
+// Zonder schaal (open opgave of schematische tekening) staat er dat de pijlen niet op schaal zijn.
+function schaalLijn(m,sch,[x,y,z],lengte){
+  if(!sch){m.label('Krachtpijlen niet op schaal',[x,y,z],.18);return;}
+  const vrij={depthTest:false,depthWrite:false};
+  for(const [a,b] of [[[x,y,z],[x+lengte,y,z]],[[x,y-.06,z],[x,y+.06,z]],[[x+lengte,y-.06,z],[x+lengte,y+.06,z]]]){const staaf=m.rod(a,b,.014,'#16233b',vrij);staaf.renderOrder=30;staaf.name='krachtenschaal';}
+  const tekst=sch.N.toLocaleString('nl-NL')+' N';m.label(tekst,[x+lengte+.1+tekst.length*.055,y,z],.2);
+}
 
 export function leverModel(read,arm){
   const state=read(),{c,topic}=state,m=new Model(),lever=new T.Group();m.g.name='hefboom-model';m.g.add(lever);
@@ -7,22 +15,27 @@ export function leverModel(read,arm){
   const support=new T.Shape();support.moveTo(-.18,-.38);support.lineTo(.18,-.38);support.lineTo(0,-.05);support.closePath();m.mesh(new T.ExtrudeGeometry(support,{depth:.5,bevelEnabled:false}),'#9bafc3',[c.pivot-1.5,0,-.25]);
   m.label('D',[c.pivot-1.5,-.65,.2],.22);
   const force=(x,dx,dy,color,label)=>{const before=m.g.children.length;m.arrow([x-c.pivot,0,.02],[x-c.pivot+dx,dy,.02],color,.022);for(const o of m.g.children.slice(before))add(o);const text=m.label(label,[x-c.pivot+dx,dy+(dy<0?-.15:.15),.1],.22);add(text);};
+  const open=state.mode==='practice'&&!state.solved,werkplaats=state.mode==='free'&&c.workshop&&(topic===2||topic===4),balk=topic===4?c.mass*10:0;
+  const sch=open||topic===6?null:window.Hefbomen.krachtSchaal(topic<2?[c.F]:werkplaats?[...c.weights.map(w=>w.mass*10),balk]:[c.F1,c.F2,balk],100);
+  // 100 eenheden in 2D is hier 0,8. Een kracht van 0 N krijgt geen pijl.
+  const lang=(F,vast)=>open||topic===6?vast:sch?F*sch.px*.008:0;
+  if(sch||open||topic===6)schaalLijn(m,sch,sch?[-.4,-1.25,.2]:[0,-1.25,.2],.32);
   if(topic<2){
-    const a=c.angle*Math.PI/180;force(c.point,.65*Math.cos(a),.65*Math.sin(a),'#c2410c','F');add(m.ball(.045,'#c2410c',[c.point-c.pivot,0,0]));
+    const a=c.angle*Math.PI/180;force(c.point,lang(c.F,.65)*Math.cos(a),lang(c.F,.65)*Math.sin(a),'#c2410c','F');add(m.ball(.045,'#c2410c',[c.point-c.pivot,0,0]));
     if(state.mode!=='explain'||state.step>=1)add(m.rod([c.point-c.pivot-1.5*Math.cos(a),-1.5*Math.sin(a),0],[c.point-c.pivot+1.5*Math.cos(a),1.5*Math.sin(a),0],.008,'#8d99a7'));
     if(state.mode==='free'&&c.guides!==false||state.solved||state.mode==='explain'&&state.step>=2){const foot=arm(c.pivot,c.point,c.angle);add(m.rod([0,0,.05],[foot.x-c.pivot,foot.y,.05],.016,'#1d4fd8'));add(m.label('loodrechte arm',[(foot.x-c.pivot)/2,foot.y/2+.2,.1],.2));}
   }else if(state.mode==='free'&&c.workshop&&(topic===2||topic===4)){
     const balance=window.Hefbomen.model.balance(c);
-    c.weights.forEach((w,i)=>{const stacked=c.weights.slice(0,i).filter(a=>Math.abs(a.x-w.x)<.2).length;add(m.box([.22,.22,.25],'#d1e3d5',[w.x-c.pivot,-.25-stacked*.24,0]));force(w.x,0,-.65,'#c2410c',balance.items[i].F+' N');});
-    if(topic===4&&c.mass>0)force(1.5,0,-.8,'#55647e','Fz');
+    c.weights.forEach((w,i)=>{const stacked=c.weights.slice(0,i).filter(a=>Math.abs(a.x-w.x)<.2).length;add(m.box([.22,.22,.25],'#d1e3d5',[w.x-c.pivot,-.25-stacked*.24,0]));force(w.x,0,-lang(w.mass*10,.65),'#c2410c',balance.items[i].F+' N');});
+    if(topic===4&&c.mass>0)force(1.5,0,-lang(balk,.8),'#55647e','Fz');
   }else{
-    force(c.left,0,-.6,'#c2410c','F₁');force(c.right,0,c.couple?.6:-.6,'#1d4fd8','F₂');if(topic===4&&c.mass>0&&(state.task?.hide!=='Z'||state.mode==='free'||state.solved||state.mode==='explain'&&state.step>=3))force(1.5,0,-.8,'#55647e','Fz');
+    force(c.left,0,-lang(c.F1,.6),'#c2410c','F₁');force(c.right,0,(c.couple?1:-1)*lang(c.F2,.6),'#1d4fd8','F₂');if(topic===4&&c.mass>0&&(state.task?.hide!=='Z'||state.mode==='free'||state.solved||state.mode==='explain'&&state.step>=3))force(1.5,0,-lang(balk,.8),'#55647e','Fz');
   }
   const sync=()=>{const s=read();lever.position.x=s.c.pivot-1.5;lever.rotation.z=-(s.tilt||0)*Math.PI/180;};sync();m.sync=sync;return m;
 }
 
 export function pulleyModel(read){
-  const {c}=read(),model=window.Hefbomen.model,geometry=model.pulleyGeometry(c.kind,c.pull),m=new Model();
+  const state=read(),{c}=state,model=window.Hefbomen.model,geometry=model.pulleyGeometry(c.kind,c.pull),m=new Model();
   const V=(x,y,z=0)=>[(x-400)/100,(350-y)/100,z];
   const parts=[],ropes=[],brackets=[];
   m.box([4.6,.12,.6],'#8b9eae',V(400,55));
@@ -42,8 +55,12 @@ export function pulleyModel(read){
   const load=m.box([.8,.5,.6],'#bd9865',[0,0,0]);load.name='last';
   const hand=m.ball(.1,'#fff8e6',[0,0,.02]);hand.name='vrij-touweinde';
   const arrowGroup=new T.Group();m.g.add(arrowGroup);const before=m.g.children.length;
-  m.arrow([0,0,0],[0,-geometry.free.direction*.55,0],'#c2410c',.026);
+  // Alleen op schaal als de trekkracht ook in 2D te zien is.
+  const bekend=state.solved||state.mode==='explain'&&state.step>=3||state.mode==='free'&&c.guides!==false;
+  const krachten=model.pulley(geometry.n,c.load,c.pull),sch=bekend?window.Hefbomen.krachtSchaal([krachten.load],80):null;
+  m.arrow([0,0,0],[0,-geometry.free.direction*(sch?krachten.force*sch.px/100:.55),0],'#c2410c',.026);
   for(const o of m.g.children.slice(before)){m.g.remove(o);arrowGroup.add(o);}arrowGroup.name='trekkracht';
+  schaalLijn(m,sch,sch?V(590,25):V(400,25),.4);
   const connector=c.kind!=='fixed'?m.rod([0,0,0],[0,.45,0],.022,'#657d92'):null;
   const label=m.label('last',[0,0,.5],.22);
   const setRod=(rod,a,b)=>{if(!rod)return;const A=new T.Vector3(...V(...a)),B=new T.Vector3(...V(...b)),d=B.clone().sub(A),len=d.length();rod.visible=len>1e-8;if(!rod.visible)return;rod.scale.y=len/rod.geometry.parameters.height;rod.position.copy(A).add(B).multiplyScalar(.5);rod.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());};

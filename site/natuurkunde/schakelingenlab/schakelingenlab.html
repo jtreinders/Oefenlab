@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schakelingen bouwen | Oefenlab</title>
-<meta name="description" content="Bouw zelf schakelingen met gelijkstroom. Meet spanning en stroom en zet je metingen in een tabel.">
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/schakelingenlab/schakelingenlab.html">
+<meta name="description" content="Bouw zelf schakelingen met gelijkstroom. Meet spanning en stroom en zet je metingen in een tabel.">
 <!--
   Schakelingenlab – gelijkstroom (stap 1)
   Eén zelfstandig HTML5-bestand, geen externe bestanden nodig.
@@ -126,6 +126,14 @@
   #cv,#toolbox{touch-action:none}
   .tool:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#kirchhoff{position:fixed;z-index:10;inset:12px auto auto max(12px,calc((100svw - 36rem) / 2));margin:0;width:min(36rem,calc(100svw - 24px));max-height:calc(100svh - 24px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:16px;color:#17283f;background:white}
+#kirchhoff::backdrop{background:#1b2c4144}
+#kirchhoff h2{margin:0 0 8px}
+#kirchhoff table{width:100%;border-collapse:collapse}
+#kirchhoff td,#kirchhoff th{overflow-wrap:anywhere;padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+#kirchhoff .kirchhoff-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#btnKirchhoff,#kirchhoff button,#kirchhoff select{min-height:44px}
+@media (max-width:760px){#panel:has(#btnKirchhoff){top:120px;max-height:calc(100% - 186px)}}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#cv"></script></head>
 <body>
@@ -134,6 +142,7 @@
 <p id="sr-schakeling" class="sr-only" aria-live="polite"></p>
 <div id="toolbox" role="region" aria-label="Onderdelen: kies een onderdeel om het op het werkblad te zetten"></div>
 <div id="panel">
+  <button id="btnKirchhoff" type="button">Kirchhoff</button>
   <div class="card">
     <h3 id="kistLab">Onderdelen in de kist</h3>
     <div class="seg row" role="radiogroup" aria-labelledby="kistLab">
@@ -181,6 +190,22 @@
   <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy" title="Kopiëren om in Excel te plakken">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
   <canvas id="mGraph" width="600" height="400"></canvas>
 </div>
+<dialog id="kirchhoff" aria-labelledby="kirchhoff-title">
+  <h2 id="kirchhoff-title">Wetten van Kirchhoff</h2>
+  <div class="kirchhoff-controls">
+    <button id="kirchhoff-read" type="button">Meet opnieuw</button>
+    <button id="kirchhoff-close" type="button">Sluiten</button>
+    <a href="thevenin.html">Thévenin en Norton</a>
+  </div>
+  <p>Sluit dit venster om de knooppuntnummers op het schema te zien. Open het weer voor een nieuwe meting.</p>
+  <label><input id="kirchhoff-labels" type="checkbox" checked> Knoopnummers op het schema</label><br>
+  <label for="kirchhoff-node">Knooppunt</label> <select id="kirchhoff-node"></select>
+  <label for="kirchhoff-ref">Referentie (0 V)</label> <select id="kirchhoff-ref"></select>
+  <div id="kirchhoff-result"></div>
+  <details><summary>Hoe rekent het lab?</summary>
+  <p>Per knooppunt telt het lab de uitgaande stromen op. Voor een weerstand is dat (V<sub>knoop</sub> − V<sub>overkant</sub>) / R. Een spanningsbron voegt ook een vergelijking toe tussen de spanningen op zijn klemmen. Deze methode heet gemodificeerde knooppuntanalyse. De instelbare stroombron heeft een parallelweerstand van 1 kΩ. Dat beperkt de openklemspanning en maakt de uitwendige stroom afhankelijk van de belasting.</p>
+  <p>Verbindingssnoeren hebben een kleine weerstand. Een piepkleine rekengeleiding houdt losse aansluitingen stabiel. Het restverschil hieronder bevat die rekengeleiding.</p></details>
+</dialog>
 <div id="edit" hidden></div>
 <div id="warnbox" role="status" hidden></div>
 <div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>
@@ -299,6 +324,92 @@ class MNA {
   }
 }
 
+// Dezelfde modelstempels leveren per onderdeel de stromen voor de knooppuntcontrole.
+class AuditedMNA extends MNA {
+  constructor(nNodes, nVars) {
+    super(nNodes, nVars);
+    this.parts = [];
+    this.entries = null;
+  }
+  stampPart(element) {
+    const coefficients = [], inputs = [], links = [];
+    this.entries = { coefficients, inputs, links };
+    element.stamp(this, element._n, element._k);
+    this.parts.push({ element, coefficients, inputs, links });
+    this.entries = null;
+  }
+  add(row, col, value) {
+    super.add(row, col, value);
+    if (this.entries && row >= 0 && row < this.n && col >= 0) {
+      this.entries.coefficients.push([row, col, value]);
+    }
+  }
+  G(a, b, value) {
+    super.G(a, b, value);
+    if (value !== 0 && a >= 0 && b >= 0 && a !== b) this.entries.links.push({ a, b });
+  }
+  V(a, b, index, emf, resistance) {
+    super.V(a, b, index, emf, resistance);
+    if (a >= 0 && b >= 0 && a !== b) this.entries.links.push({ a, b });
+  }
+  I(a, b, amps) {
+    super.I(a, b, amps);
+    if (a >= 0) this.entries.inputs.push([a, amps]);
+    if (b >= 0) this.entries.inputs.push([b, -amps]);
+  }
+}
+function nodeBalance(parts, solution, nNodes, numericalLeak) {
+  const sums = Array.from({ length: nNodes }, (_, id) => ({
+    id, volts: solution[id], currents: [], leakage: solution[id] * numericalLeak, residual: solution[id] * numericalLeak
+  }));
+  const edges = [];
+  for (const { element, coefficients, inputs, links } of parts) {
+    const terminalCurrents = new Map();
+    for (const [row, col, value] of coefficients) {
+      terminalCurrents.set(row, (terminalCurrents.get(row) ?? 0) + value * solution[col]);
+    }
+    for (const [row, value] of inputs) {
+      terminalCurrents.set(row, (terminalCurrents.get(row) ?? 0) + value);
+    }
+    for (const [row, amps] of terminalCurrents) {
+      sums[row].currents.push({ name: element.naam || element.type || 'Onderdeel', amps });
+      sums[row].residual += amps;
+    }
+    const name = element.naam || element.type || 'Onderdeel';
+    for (const link of links) edges.push({ ...link, name });
+  }
+  return { sums, edges };
+}
+
+function firstMesh(edges, nodes) {
+  const forest = nodes.map(() => []);
+  for (const { a, b, name } of edges) {
+    const previous = new Map([[b, null]]);
+    const queue = [b];
+    for (const current of queue) {
+      if (current === a) break;
+      for (const next of forest[current]) {
+        if (previous.has(next.to)) continue;
+        previous.set(next.to, { from: current, name: next.name });
+        queue.push(next.to);
+      }
+    }
+    if (!previous.has(a)) {
+      forest[a].push({ to: b, name });
+      forest[b].push({ to: a, name });
+      continue;
+    }
+    const mesh = [];
+    for (let to = a; to !== b;) {
+      const { from, name: branch } = previous.get(to);
+      mesh.unshift({ from, to, name: branch, volts: nodes[to].volts - nodes[from].volts });
+      to = from;
+    }
+    return [{ from: a, to: b, name, volts: nodes[b].volts - nodes[a].volts }, ...mesh];
+  }
+  return [];
+}
+
 const Sol = { x: null, nNodes: 0, nodeCount: [], dt: 1 / 60 };
 
 function connectivity(elements) {
@@ -326,16 +437,24 @@ function solveCircuit(dt = 1 / 60) {
   const els = Circuit.elements;
   const { nNodes, count } = connectivity(els);
   let nv = 0; for (const e of els) { e._k = nv; nv += e.nVars || 0; }
-  let x = null;
+  let x = null, audited;
   Sol.nNodes = nNodes;
   for (let it = 0; it < 100; it++) {
-    const S = new MNA(nNodes, nv);
-    for (const e of els) e.stamp(S, e._n, e._k);
+    const S = Sol.auditRequested ? new AuditedMNA(nNodes, nv) : new MNA(nNodes, nv);
+    for (const e of els) {
+      if (Sol.auditRequested) S.stampPart(e);
+      else e.stamp(S, e._n, e._k);
+    }
+    audited = S.parts;
     for (let i = 0; i < nNodes; i++) S.add(i, i, CFG.gmin);
     x = S.solve();
     let changed = false;
     for (const e of els) if (e.iterate && e.iterate(x, e._n, e._k)) changed = true;
     if (!changed) break;
+  }
+  if (audited) {
+    Sol.audit = nodeBalance(audited, x, nNodes, CFG.gmin);
+    Sol.auditRequested = false;
   }
   Sol.x = x; Sol.nNodes = nNodes; Sol.nodeCount = count;
   for (const e of els) { e.post(x, e._n, e._k); e._v = e._n.map(i => x[i]); }
@@ -830,6 +949,35 @@ class Mod extends El {
     this.T.forEach((t, i) => socket(ctx, t[0], t[1], this.socks[i]));
   }
 }
+
+// Vaste Norton-bron met eindige uitgangsweerstand: maximaal 30 V aan open klemmen.
+class CurrentSource extends Mod {
+  constructor(x, y) { super(x, y); this.setpoint = 20; }
+  get socks() { return ['black', 'red']; }
+  get pw() { return 16; }
+  stamp(S, n) {
+    S.I(n[0], n[1], this.setpoint / 1000);
+    S.G(n[0], n[1], 1 / 1000);
+  }
+  cur(U) { return this.setpoint / 1000 + U / 1000; }
+  value() { return fmtI(this.I); }
+  label() { return this.setpoint + ' mA · 1 kΩ parallel'; }
+  drawSymbol(ctx, x, y, width = 2.5) {
+    oc(ctx, x, y, 16, width);
+    line(ctx, [[x - 9, y], [x + 8, y]], width, SCH);
+    arrowHead(ctx, x + 8, y, 0, 7, SCH);
+  }
+  sym(ctx, width) {
+    line(ctx, [[-50, 0], [-16, 0]], width, SCH);
+    line(ctx, [[16, 0], [50, 0]], width, SCH);
+    this.drawSymbol(ctx, 0, 0, width);
+  }
+  part(ctx) { this.drawSymbol(ctx, 0, -20); }
+  edit() { return [{ kind: 'slider', label: 'Broninstelling', min: 0, max: 30, step: 1,
+    get: () => this.setpoint, set: value => { this.setpoint = clamp(value, 0, 30); }, fmt: value => value + ' mA' }]; }
+  props() { return { setpoint: this.setpoint }; }
+}
+CurrentSource.prototype.type = 'stroombron'; CurrentSource.prototype.naam = 'Stroombron';
 
 // --- Gloeilamp (niet-ohms: weerstand hangt af van de temperatuur van de gloeidraad) ---
 const LS = 1.1;   // vergroting van het lampje
@@ -1888,7 +2036,7 @@ const GROUPS_BASIS = [
 ];
 const GROUPS = [
   ['', ['draad']],
-  ['Bronnen', ['batterij', 'voeding', 'zonnecel']],
+  ['Bronnen', ['batterij', 'voeding', 'stroombron', 'zonnecel']],
   ['Weerstanden en lampjes', ['lamp', 'weerstand', 'schuifweerstand', 'weerstandsdraad']],
   ['Schakelen en beveiligen', ['schakelaar', 'wisselschakelaar', 'drukknop', 'reedcontact', 'magneet', 'zekering']],
   ['Halfgeleiders en sensoren', ['diode', 'led', 'transistor', 'ldr', 'ntc', 'ptc', 'condensator']],
@@ -1897,7 +2045,7 @@ const GROUPS = [
   ['Meters', ['ampmeter', 'voltmeter', 'dstroom', 'dspanning', 'meetpennen']],
 ];
 const TYPES = [
-  ['draad', Wire], ['batterij', Battery], ['voeding', Supply], ['zonnecel', Solar], ['lamp', Lamp], ['weerstand', Resistor],
+  ['draad', Wire], ['batterij', Battery], ['voeding', Supply], ['stroombron', CurrentSource], ['zonnecel', Solar], ['lamp', Lamp], ['weerstand', Resistor],
   ['schuifweerstand', Rheostat], ['weerstandsdraad', ResWire], ['schakelaar', Switch], ['wisselschakelaar', Toggle],
   ['drukknop', PushBtn], ['reedcontact', Reed], ['magneet', Magnet], ['zekering', Fuse], ['diode', Diode], ['led', LED],
   ['transistor', Transistor], ['ldr', LDR], ['ntc', NTC], ['ptc', PTC], ['condensator', Capacitor],
@@ -1996,6 +2144,15 @@ function draw() {
     }
   });
   ctx.setLineDash([]);
+  if (Sol.showNodeLabels) {
+    const labeled = new Set();
+    for (const e of els) e._t.forEach((point, index) => {
+      const node = e._n[index];
+      if (labeled.has(node)) return;
+      labeled.add(node);
+      haloText('K' + (node + 1), point.x, point.y - 17 / cam.s, 13 / cam.s, '#243e69', 'bold');
+    });
+  }
   drawFlow();
   for (const e of els) if (e instanceof DigiMeter || e.onTop) drawEl(e);   // display (en meetpennen) boven de elektronen
   // selectie + draaihendel
@@ -2432,6 +2589,7 @@ function frame(t) {
   for (const e of Circuit.elements) e.update(dt);
   stepFlow(dt);
   draw();
+  Sol.afterAudit?.();
   refreshEdit();
   const wmsg = Circuit.elements.map(e => e.warn()).find(s => s);
   const wb = $('#warnbox'); if (OefenlabAnimatie.now() > meldingTot) { wb.hidden = !wmsg; if (wmsg) wb.textContent = wmsg; }
@@ -2619,6 +2777,67 @@ function toast(msg, undo) {
 }
 $('#btnTidy').onclick = tidyCircuit;
 $('#toastUndo').onclick = () => { if (tidyUndo) { load(JSON.parse(tidyUndo)); tidyUndo = null; } $('#toast').hidden = true; };
+
+const kirchhoffDialog = $('#kirchhoff');
+const kirchhoffNode = $('#kirchhoff-node');
+const kirchhoffRef = $('#kirchhoff-ref');
+const kirchhoffResult = $('#kirchhoff-result');
+const nodeLabel = id => 'K' + (id + 1);
+
+function showKirchhoff() {
+  if (!Sol.audit) return;
+  const { sums, edges } = Sol.audit;
+  const node = sums[Number(kirchhoffNode.value)];
+  if (!node) {
+    kirchhoffResult.textContent = 'Plaats eerst onderdelen en sluit ze aan.';
+    return;
+  }
+  const reference = sums[Number(kirchhoffRef.value)];
+  const potential = node.volts - reference.volts;
+  const loop = firstMesh(edges, sums);
+  const amps = current => Math.abs(current) < 1e-12 ? '0' : nlNum(current * 1000, 5);
+  const potentialText = voltage => nlNum(voltage, 7);
+  const escape = value => String(value).replace(/[&<>]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
+  const table = (headers, rows) => '<table><thead><tr>' + headers.map(text => '<th scope="col">' + text + '</th>').join('')
+    + '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(text => '<td>' + escape(text) + '</td>').join('')).join('') + '</tbody></table>';
+  kirchhoffResult.innerHTML = '<h3>Stroomwet · ' + nodeLabel(node.id) + '</h3>'
+    + '<p>Potentiaal: ' + potentialText(potential) + ' V ten opzichte van ' + nodeLabel(reference.id) + '. Een positief teken betekent stroom die het knooppunt verlaat.</p>'
+    + table(['Aansluiting', 'Uitgaande stroom (mA)'], node.currents.map(row => [row.name, amps(row.amps)]))
+    + '<p>Som takstromen: ' + amps(node.residual - node.leakage) + ' mA. Na de rekengeleiding is het restverschil ' + amps(node.residual) + ' mA.</p>'
+    + '<h3>Spanningswet · één gevonden lus</h3>'
+    + (loop.length ? table(['Stap', 'Onderdeel', 'ΔU (V)'], loop.map(
+      branch => [nodeLabel(branch.from) + ' → ' + nodeLabel(branch.to), branch.name, potentialText(branch.volts)]
+    )) + '<p>Som rond de lus: ' + potentialText(loop.reduce((sum, branch) => sum + branch.volts, 0)) + ' V.</p>'
+      : '<p>Maak een gesloten lus van geleidende verbindingen om de spanningsveranderingen te vergelijken.</p>');
+}
+
+function readKirchhoff() {
+  Sol.showNodeLabels = $('#kirchhoff-labels').checked;
+  Sol.auditRequested = true;
+  kirchhoffResult.textContent = 'Knooppunten worden gemeten…';
+  Sol.afterAudit = () => {
+    Sol.afterAudit = null;
+    const sums = Sol.audit.sums;
+    for (const select of [kirchhoffNode, kirchhoffRef]) {
+      const previous = select.value;
+      select.replaceChildren(...sums.map(node => new Option(nodeLabel(node.id), node.id)));
+      select.disabled = sums.length === 0;
+      if (previous && sums[Number(previous)]) select.value = previous;
+    }
+    showKirchhoff();
+  };
+}
+
+$('#btnKirchhoff').addEventListener('click', () => {
+  readKirchhoff();
+  kirchhoffDialog.showModal();
+});
+$('#kirchhoff-read').addEventListener('click', readKirchhoff);
+$('#kirchhoff-close').addEventListener('click', () => kirchhoffDialog.close());
+kirchhoffNode.addEventListener('change', showKirchhoff);
+kirchhoffRef.addEventListener('change', showKirchhoff);
+
+$('#kirchhoff-labels').addEventListener('change', event => { Sol.showNodeLabels = event.target.checked; draw(); });
 
 </script>
 <script src="../../terug.js" defer></script>

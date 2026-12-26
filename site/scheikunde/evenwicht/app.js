@@ -4,6 +4,8 @@
    ===================================================================== */
 import {Box, tekenStandaard} from '../../gedeeld/deeltjes.js';
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -45,7 +47,8 @@ class Vat extends Box {
     }
   }
   step(dt) {
-    super.step(dt);
+    // hogere temperatuur = snellere deeltjes: v ~ wortel T (schematisch versterkt, zodat je het verschil ziet)
+    super.step(dt * (this.tempo ?? 1));
     for (const p of this.P) if (p.y < this.ymin + 10) { p.y = this.ymin + 10; p.vy = Math.abs(p.vy); }
   }
   draw() {
@@ -178,6 +181,7 @@ class Lab {
       for (const pl of [...this.plannen]) if (this.t >= pl.t) { this.plannen.splice(this.plannen.indexOf(pl), 1); pl.f(); }
       while (this.gebeurd.length && this.gebeurd[0].t < this.t - 30) this.gebeurd.shift();
     }
+    this.vat.tempo = Math.max(.5, Math.min(2.2, (this.T / (this.r?.Tref ?? 298)) ** 1.5));
     this.vat.step(dt);
     this.kleur();
     this.wacht = (this.wacht || 0) - dt;
@@ -407,23 +411,23 @@ setInterval(renderVrijToestand, 500);
    Uitleg: stap voor stap (het beeld loopt mee)
    ===================================================================== */
 const WALK = [
-  {t: 'Omkeerbaar of aflopend?', id: 'no2', van: 'links', p: 'In een gesloten vat zit bruin <b>NO₂</b>. Twee NO₂-moleculen kunnen samen één N₂O₄-molecuul vormen: de <b>heengaande reactie</b>. Kijk naar de gele kringetjes. Een reactie die ook terug kan, heet een <b>omkeerbare reactie</b>. Een <b>aflopende reactie</b> gaat door tot een beginstof op is.'},
-  {t: 'Ook terug', id: 'no2', van: 'rechts', p: 'N₂O₄ kan ook weer uit elkaar vallen in twee NO₂: de <b>teruggaande reactie</b>. Begin je met alleen N₂O₄, dan ontstaat er toch NO₂. Je komt bij hetzelfde mengsel uit.'},
-  {t: 'Chemisch evenwicht', id: 'no2', van: 'links', p: 'Na een tijdje veranderen de concentraties niet meer. Op microniveau gaan de reacties wél door: heen en terug zijn even snel. Dat heet een <b>chemisch evenwicht</b> (dynamisch evenwicht). De tijd tot het evenwicht er is, heet de <b>insteltijd</b>.'},
-  {t: 'Reactiesnelheden', id: 'no2', van: 'links', gm: 'snel', p: 'Dit is het <b>reactiesnelheid-tijddiagram</b>. In het begin is s→ (heen) groot en s← (terug) nul. s→ daalt, s← stijgt, tot ze <b>even groot</b> zijn. Vanaf dat moment is er evenwicht.'},
-  {t: 'De evenwichtsvoorwaarde', id: 'no2', van: 'evenwicht', p: 'Bij evenwicht geldt: [N₂O₄] / [NO₂]² = K. Boven de streep staan de reactieproducten, onder de streep de beginstoffen. De coëfficiënt wordt een macht. Vaste stoffen en vloeistoffen tellen als 1. De breuk heet de <b>concentratiebreuk Q</b>. Bij evenwicht is <b>Q = K</b>.'},
-  {t: 'Ligging van het evenwicht', id: 'no2', van: 'evenwicht', Tc: 25, p: 'De waarde van K zegt waar het evenwicht ligt. Is K ≫ 1, dan is er bij evenwicht veel meer product: het evenwicht <b>ligt rechts</b>. Is K ≪ 1, dan ligt het links. Bij 25 °C is K hier ongeveer 170: bijna alles is N₂O₄.'},
-  {t: 'Meer NO₂ erbij', id: 'no2', van: 'evenwicht', v: {soort: 'conc', stof: 'no2', d: 8}, p: 'Je voegt NO₂ toe. Nu is Q kleiner dan K. De heengaande reactie gaat tijdelijk sneller, tot Q weer gelijk is aan K. Het evenwicht <b>verschuift naar rechts</b>. K blijft gelijk.'},
-  {t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert en alle concentraties verdubbelen. Omdat [NO₂] in het kwadraat staat, wordt Q kleiner dan K. Het evenwicht verschuift naar de kant met de <b>minste gasdeeltjes</b>: rechts.'},
-  {t: 'Een edelgas erbij', id: 'no2', van: 'evenwicht', v: {soort: 'edelgas'}, p: 'Je voegt neon toe, maar het volume blijft gelijk. Neon reageert niet mee. De concentraties van NO₂ en N₂O₄ veranderen niet, dus Q ook niet. Er is <b>geen verschuiving</b>.'},
-  {t: 'Temperatuur hoger', id: 'no2', van: 'evenwicht', v: {soort: 'temp', Tc: 90}, p: 'De heengaande reactie is exotherm (ΔE &lt; 0). Bij verwarmen wordt <b>K kleiner</b>; Q blijft eerst gelijk. Het evenwicht verschuift naar de <b>endotherme kant</b>: links. Het mengsel wordt bruiner. Er stelt zich een nieuw evenwicht in met een nieuwe K.'},
-  {t: 'Een katalysator', id: 'no2', van: 'evenwicht', gm: 'snel', v: {soort: 'kat', aan: true}, p: 'Een katalysator maakt s→ én s← even veel groter. Q en K veranderen niet: het evenwicht <b>verschuift niet</b>. Wel wordt de <b>insteltijd korter</b>.'},
-  {t: 'Evenveel gasdeeltjes', id: 'hi', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'Bij H₂ + I₂ ⇌ 2 HI staan links en rechts evenveel gasdeeltjes. Een kleiner volume verandert Q dan niet. Het evenwicht <b>verschuift niet</b>, ook al worden alle concentraties groter.'},
-  {t: 'Verdunnen', id: 'fescn', van: 'evenwicht', v: {soort: 'volume', V: 0.2}, p: 'Verdun je een oplossing, dan worden alle concentraties kleiner. Links staan twee opgeloste deeltjes, rechts één. Q wordt groter dan K en het evenwicht verschuift naar de kant met de <b>meeste deeltjes</b>: links. De kleur wordt lichter dan door alleen verdunnen.'},
-  {t: 'Een stof weghalen', id: 'fescn', van: 'evenwicht', v: {soort: 'conc', stof: 'fe3', d: -5}, p: 'Met een beetje natronloog slaat een deel van de Fe³⁺ neer. [Fe³⁺] daalt, Q wordt groter dan K en het evenwicht verschuift naar <b>dezelfde kant</b>: links. Haal je een stof steeds weg, dan kan de reactie aflopend worden.'},
-  {t: 'Q, K en ΔG', hbo: true, id: 'no2', van: 'links', p: 'De Gibbs-energie van de reactie hangt af van Q: <b>ΔG = RT·ln(Q/K)</b>. Is Q &lt; K, dan is ΔG &lt; 0 en verloopt de heenreactie vanzelf. Bij evenwicht is ΔG = 0. Kijk onder het vat hoe ΔG naar 0 gaat.'},
-  {t: 'ΔG° en K', hbo: true, id: 'no2', van: 'evenwicht', p: 'Voor de standaardtoestand geldt <b>ΔG° = −RT·ln K</b>. Een negatieve ΔG° hoort bij K &gt; 1. Let op: deze K is dimensieloos. Voor gassen hoort hij bij drukken in bar (Kp); het vat rekent met Kc in mol/L.'},
-  {t: "Van 't Hoff", hbo: true, id: 'no2', van: 'evenwicht', Tc: 25, v: {soort: 'temp', Tc: 100}, p: "Hoe sterk K met de temperatuur verandert, hangt af van ΔH°: <b>ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁)</b>. Bij deze exotherme reactie wordt K van 25 °C naar 100 °C bijna 100 keer kleiner."},
+  {uid: 'ev-omkeerbaar', t: 'Omkeerbaar of aflopend?', id: 'no2', van: 'links', p: 'In een gesloten vat zit bruin <b>NO₂</b>. Twee NO₂-moleculen kunnen samen één N₂O₄-molecuul vormen: de <b>heengaande reactie</b>. Kijk naar de gele kringetjes. Een reactie die ook terug kan, heet een <b>omkeerbare reactie</b>. Een <b>aflopende reactie</b> gaat door tot een beginstof op is.'},
+  {uid: 'ev-terug', t: 'Ook terug', id: 'no2', van: 'rechts', p: 'N₂O₄ kan ook weer uit elkaar vallen in twee NO₂: de <b>teruggaande reactie</b>. Begin je met alleen N₂O₄, dan ontstaat er toch NO₂. Je komt bij hetzelfde mengsel uit.'},
+  {uid: 'ev-evenwicht', t: 'Chemisch evenwicht', id: 'no2', van: 'links', p: 'Na een tijdje veranderen de concentraties niet meer. Op microniveau gaan de reacties wél door: heen en terug zijn even snel. Dat heet een <b>chemisch evenwicht</b> (dynamisch evenwicht). De tijd tot het evenwicht er is, heet de <b>insteltijd</b>.'},
+  {uid: 'ev-snelheden', t: 'Reactiesnelheden', id: 'no2', van: 'links', gm: 'snel', p: 'Dit is het <b>reactiesnelheid-tijddiagram</b>. In het begin is s→ (heen) groot en s← (terug) nul. s→ daalt, s← stijgt, tot ze <b>even groot</b> zijn. Vanaf dat moment is er evenwicht.'},
+  {uid: 'ev-voorwaarde', t: 'De evenwichtsvoorwaarde', id: 'no2', van: 'evenwicht', p: 'Bij evenwicht geldt: [N₂O₄] / [NO₂]² = K. Boven de streep staan de reactieproducten, onder de streep de beginstoffen. De coëfficiënt wordt een macht. Vaste stoffen en vloeistoffen tellen als 1. De breuk heet de <b>concentratiebreuk Q</b>. Bij evenwicht is <b>Q = K</b>.'},
+  {uid: 'ev-ligging', t: 'Ligging van het evenwicht', id: 'no2', van: 'evenwicht', Tc: 25, p: 'De waarde van K zegt waar het evenwicht ligt. Is K ≫ 1, dan is er bij evenwicht veel meer product: het evenwicht <b>ligt rechts</b>. Is K ≪ 1, dan ligt het links. Bij 25 °C is K hier ongeveer 170: bijna alles is N₂O₄.'},
+  {uid: 'ev-concentratie', t: 'Meer NO₂ erbij', id: 'no2', van: 'evenwicht', v: {soort: 'conc', stof: 'no2', d: 8}, p: 'Je voegt NO₂ toe. Nu is Q kleiner dan K. De heengaande reactie gaat tijdelijk sneller, tot Q weer gelijk is aan K. Het evenwicht <b>verschuift naar rechts</b>. K blijft gelijk.'},
+  {uid: 'ev-volume', t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert. <b>Direct na de verandering</b>, nog voordat de reactie tijd heeft om te verschuiven, verdubbelen de concentraties. Kijk in het vat en naar Q en K. Bij dezelfde temperatuur blijft K gelijk.'},
+  {uid: 'ev-edelgas', t: 'Een edelgas erbij', id: 'no2', van: 'evenwicht', v: {soort: 'edelgas'}, p: 'Je voegt neon toe, maar het volume blijft gelijk. Neon reageert niet mee. De concentraties van NO₂ en N₂O₄ veranderen niet, dus Q ook niet. Er is <b>geen verschuiving</b>.'},
+  {uid: 'ev-temperatuur', t: 'Temperatuur hoger', id: 'no2', van: 'evenwicht', v: {soort: 'temp', Tc: 90}, p: 'De heengaande reactie is exotherm (ΔE &lt; 0). Bij verwarmen wordt <b>K kleiner</b>; Q blijft eerst gelijk. Het evenwicht verschuift naar de <b>endotherme kant</b>: links. Het mengsel wordt bruiner. Er stelt zich een nieuw evenwicht in met een nieuwe K.'},
+  {uid: 'ev-katalysator', t: 'Een katalysator', id: 'no2', van: 'evenwicht', gm: 'snel', v: {soort: 'kat', aan: true}, p: 'Een katalysator maakt s→ én s← even veel groter. Q en K veranderen niet: het evenwicht <b>verschuift niet</b>. Wel wordt de <b>insteltijd korter</b>.'},
+  {uid: 'ev-evenveel', t: 'Evenveel gasdeeltjes', id: 'hi', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'Bij H₂ + I₂ ⇌ 2 HI verdubbelen de concentraties ook als het volume halveert. Links en rechts staan evenveel mol gas. Reken na waarom Q nu gelijk blijft, ook al veranderen de concentraties.'},
+  {uid: 'ev-verdunnen', t: 'Verdunnen', id: 'fescn', van: 'evenwicht', v: {soort: 'volume', V: 0.2}, p: 'Verdun je een oplossing, dan worden alle concentraties kleiner. Links staan twee opgeloste deeltjes, rechts één. Q wordt groter dan K en het evenwicht verschuift naar de kant met de <b>meeste deeltjes</b>: links. De kleur wordt lichter dan door alleen verdunnen.'},
+  {uid: 'ev-weghalen', t: 'Een stof weghalen', id: 'fescn', van: 'evenwicht', v: {soort: 'conc', stof: 'fe3', d: -5}, p: 'Met een beetje natronloog slaat een deel van de Fe³⁺ neer. [Fe³⁺] daalt, Q wordt groter dan K en het evenwicht verschuift naar <b>dezelfde kant</b>: links. Haal je een stof steeds weg, dan kan de reactie aflopend worden.'},
+  {uid: 'ev-delta-g', t: 'Q, K en ΔG', hbo: true, id: 'no2', van: 'links', p: 'De Gibbs-energie van de reactie hangt af van Q: <b>ΔG = RT·ln(Q/K)</b>. Is Q &lt; K, dan is ΔG &lt; 0 en verloopt de heenreactie vanzelf. Bij evenwicht is ΔG = 0. Kijk onder het vat hoe ΔG naar 0 gaat.'},
+  {uid: 'ev-delta-g0', t: 'ΔG° en K', hbo: true, id: 'no2', van: 'evenwicht', p: 'Voor de standaardtoestand geldt <b>ΔG° = −RT·ln K</b>. Een negatieve ΔG° hoort bij K &gt; 1. Let op: deze K is dimensieloos. Voor gassen hoort hij bij drukken in bar (Kp); het vat rekent met Kc in mol/L.'},
+  {uid: 'ev-vant-hoff', t: "Van 't Hoff", hbo: true, id: 'no2', van: 'evenwicht', Tc: 25, v: {soort: 'temp', Tc: 100}, p: "Hoe sterk K met de temperatuur verandert, hangt af van ΔH°: <b>ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁)</b>. Bij deze exotherme reactie wordt K van 25 °C naar 100 °C bijna 100 keer kleiner."},
 ];
 const walk = () => WALK.filter(w => !w.hbo || NIV === 'hbo');
 let W = 0, speel = null;
@@ -434,11 +438,28 @@ function gaStap(i) {
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
 function stopSpeel() { clearInterval(speel); speel = null; }
+// De breuk direct na de verstoring: de hoeveelheden zijn nog gelijk, T blijft gelijk.
+function volumeBreuk(w) {
+  if (w.v?.soort !== 'volume' || !['no2', 'hi'].includes(w.id)) return '';
+  const no2 = w.id === 'no2';
+  const breuk = (boven, onder) => `<span class="frac" role="img" aria-label="${esc(boven)} gedeeld door ${esc(onder)}"><span aria-hidden="true">${boven}</span><span aria-hidden="true">${onder}</span></span>`;
+  const oud = no2 ? breuk('[N₂O₄]', '[NO₂]²') : breuk('[HI]²', '[H₂] · [I₂]');
+  const nieuw = no2 ? breuk('2 · [N₂O₄]', '(2 · [NO₂])²') : breuk('(2 · [HI])²', '(2 · [H₂]) · (2 · [I₂])');
+  const factor = no2 ? breuk('2', '4') : breuk('4', '4');
+  return `<div class="qvolume">
+    <p><b>Vóór:</b> Q = ${oud} = K</p>
+    <p><b>Direct na halveren:</b> Q = ${nieuw} = ${factor} · K</p>
+    <p><b>Daarna:</b> ${no2 ? 'Q is de helft van K. Er ontstaat netto N₂O₄, tot Q weer gelijk is aan K. Het evenwicht verschuift naar rechts.' : 'Q is nog steeds gelijk aan K. Er is geen netto omzetting door deze volumeverandering: het evenwicht verschuift niet.'}</p>
+    <p class="small">De breuken gebruiken de concentraties van vóór de ingreep. K blijft gelijk omdat de temperatuur niet verandert. De deeltjes in het vat schommelen rond het berekende evenwicht.</p>
+    <details><summary>Zelfcheck: wat als je het volume juist verdubbelt?</summary><p>${no2 ? 'Alle concentraties halveren. Q wordt tweemaal K, dus het evenwicht verschuift naar links.' : 'Alle concentraties halveren. Zowel teller als noemer worden vier keer zo klein. Q blijft gelijk aan K; er is geen verschuiving.'}</p></details>
+  </div>`;
+}
 function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p>${volumeBreuk(w)}</div>
+    ${UitlegHulp.html(w.uid, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>De evenwichtsvoorwaarde</h2>
     <ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Boven de streep: de stoffen <b>rechts</b> van de pijl. Onder de streep: de stoffen <b>links</b>.</li><li>De coëfficiënt wordt een <b>macht</b>. Concentraties vermenigvuldig je.</li><li>Vaste stoffen (s) en vloeistoffen (l) tellen als 1: je laat ze weg.</li></ol>
@@ -473,7 +494,10 @@ function renderUitleg() {
     gaStap(0); speel = setInterval(() => { if (lab.gepauzeerd || TAB !== 'uitleg') return; if (W < walk().length - 1) { gaStap(W + 1); renderUitleg(); } else { stopSpeel(); renderUitleg(); } }, 10000);
     renderUitleg();
   };
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(uid) { const i = walk().findIndex(w => w.uid === uid); if (i >= 0) { stopSpeel(); gaStap(i); renderUitleg(); } }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' && W < walk().length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
@@ -558,7 +582,7 @@ function bouwVraag(g) {
       stappen: [keuze('Wat vind jij?', 'Denk aan heen- en terugreactie: gaan die door bij evenwicht?', 'altijd', ['Juist', 'Onjuist'], g.juist ? 0 : 1, [g.uitleg, g.uitleg], {uitleg: g.uitleg})],
     };
     case 'ligging': return {
-      prompt: `<div class="ask">Waar ligt dit evenwicht?</div><div class="mid">${g.vgl}</div><div class="gegeven"><span>K = ${fmt(g.K, 2)}</span></div>`, resTekst: `K = ${fmt(g.K, 2)} → evenwicht ligt ${g.antwoord}`,
+      prompt: `<div class="ask">Waar ligt dit evenwicht?</div><div class="mid">${g.vgl}</div><div class="gegeven"><span>Bij een bepaalde temperatuur is K = ${fmt(g.K, 2)}</span></div>`, resTekst: `K = ${fmt(g.K, 2)} → evenwicht ligt ${g.antwoord}`,
       stappen: [keuze('Waar ligt het evenwicht?', 'Bij K ≫ 1 is er bij evenwicht veel meer product (rechts) dan beginstof.', 'altijd', ['Links', 'Rechts'], g.antwoord === 'links' ? 0 : 1,
         ['K is veel groter dan 1: er is bij evenwicht veel meer van de stoffen rechts. Het evenwicht ligt rechts.', 'K is veel kleiner dan 1: er is bij evenwicht veel meer van de stoffen links. Het evenwicht ligt links.'])],
     };
@@ -647,7 +671,7 @@ function bouwVraag(g) {
       prompt: `<div class="ask">Bereken K bij ${g.T2} K.</div><div class="mid">K = ${fmt(g.K1, 2)} bij ${g.T1} K · ΔH° = ${g.dH} kJ/mol</div>`, resTekst: `K(${g.T2} K) = ${fmt(g.K2, 3)}`,
       stappen: [keuze('Wordt K groter of kleiner?', 'Bij een exotherme reactie (ΔH° < 0) wordt K kleiner als de temperatuur stijgt.', 'medium', ['Groter', 'Kleiner'], g.dH > 0 ? 0 : 1,
         ['ΔH° is negatief: de heenreactie is exotherm. Verwarmen maakt K dan kleiner.', 'ΔH° is positief: de heenreactie is endotherm. Verwarmen maakt K dan groter.']),
-        getal(`K bij ${g.T2} K`, "ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁). Reken ΔH° om naar J/mol.", 'altijd', g.K2, {marge: 0.03, antwoord: `K = ${fmt(g.K2, 3)}`,
+        getal(`K bij ${g.T2} K`, "ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁). Reken ΔH° om naar J/mol.", 'altijd', g.K2, {marge: 0.10, antwoord: `K = ${fmt(g.K2, 3)}`,
           fout: v => { const fout = g.K1 * Math.exp(g.dH * 1000 / M.R * (1 / g.T2 - 1 / g.T1)); return M.isGoed(v, fout, 0.03) ? 'Let op het minteken in de formule.' : 'Gebruik ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁), met ΔH° in J/mol en T in kelvin.'; }})],
     };
   }
@@ -693,7 +717,7 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Je mag ook 1,7e-5 of 1,7 × 10^-5 typen.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) {
+    if (!M.antwoordGoed(v, s.juist, s.marge)) {
       Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
       // na 3 fouten het goede antwoord laten zien, zoals in de referentielabs (analyse/app.js)
       if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = inp.value; stapGoed(i); return; }
@@ -736,4 +760,4 @@ function renderResultaat() {
 /* ---------- start ---------- */
 kies('no2', {van: 'links'});
 zetNiveau(NIV);
-zetTab(TAB);
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

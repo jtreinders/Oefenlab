@@ -17,9 +17,9 @@ test('lorentztransformatie zoals in figuur 15 van het boek (β = 0,5)', () => {
   assert.ok(M.gelijktijdigVerschil(0.5, 2.5, 1.5, 0.5) < 0, 'rechts eerder voor B');
 });
 
-test('muonen: zonder tijdrek vrijwel niets, met tijdrek ongeveer 12 %', () => {
+test('muonen: zonder tijdrek vrijwel niets, met tijdrek ongeveer 4 % (halveringstijd 1,5 μs)', () => {
   assert.ok(M.muonen(1e4, 0.98, { rel: false }).fractie < 1e-4);
-  bijna(M.muonen(1e4, 0.98).fractie, 0.118, 0.02, 'met tijdrek');
+  bijna(M.muonen(1e4, 0.98).fractie, 0.044, 0.02, 'met tijdrek');
 });
 
 test('energie: relativistisch ≈ klassiek bij kleine v, veel groter dichtbij c', () => {

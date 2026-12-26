@@ -6,10 +6,10 @@ const STEPS=[
  {k:'slokdarm',r:'r-slokdarm',t:'De slokdarm',chips:['tr'],dur:4,tekst:['De slokdarm is een gespierde buis van je keel naar je maag.','Kringspieren knijpen achter de hap samen. Zo duwen ze de hap omlaag. Dat heet peristaltiek.','In de slokdarm wordt niets verteerd.']},
  {k:'maag',r:'r-maag',t:'De maag',chips:['mech','chem'],dur:5,tekst:['De maagwand kneedt het eten tot een dikke brij.','Maagsap bevat zoutzuur. Dat doodt bacteriën.','{Pep} begint met het afbreken van eiwit.','De maagportier laat de brij beetje bij beetje door naar de darm.']},
  {k:'twaalf',r:'r-twaalf',t:'De twaalfvingerige darm',chips:['chem','help'],dur:5,juice:true,extra:['galblaas','alvleesklier','lever'],tekst:['Hier komen twee sappen bij het eten.','Gal komt uit de lever en de galblaas. Gal maakt vet in kleine druppeltjes. Gal is geen enzym.','Alvleessap komt uit de alvleesklier. Daarin zitten {amy2}, {prot} en {lip}.']},
- {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','De kleine deeltjes gaan door de wand het bloed in. Dat heet opname.']},
+ {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','Glucose en aminozuren gaan door de wand het bloed in. Dat heet opname. Veel vetproducten gaan eerst via de lymfe naar het bloed.']},
  {k:'dikke',r:'r-dikke',t:'De dikke darm',chips:['opn'],dur:5,tekst:['Hier gaat het laatste water terug het bloed in.','De resten worden steeds dikker.','Darmbacteriën breken een deel van de vezels af.']},
  {k:'endel',r:'r-endel',t:'De endeldarm en de anus',chips:['uit'],dur:3,tekst:['De endeldarm bewaart de ontlasting.','Is hij vol, dan voel je aandrang.','Je ontspant de kringspier van de anus. Dan gaat de ontlasting naar buiten.']},
- {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Die kleine deeltjes gaan in de dunne darm het bloed in. Wat overblijft, gaat via de anus naar buiten.']}];
+ {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Bij opname gaan stoffen door de darmwand het lichaam in. Dat is iets anders dan verteren. Onverteerde resten gaan verder naar de dikke darm; uiteindelijk verlaat ontlasting het lichaam.']}];
 const ROUTES=['r-mond','r-slokdarm','r-maag','r-twaalf','r-dunne','r-dikke','r-endel'];
 let cur=0,seen=new Set([0]),all=false,figClk=null,figPP=null,miniClk=null,miniPP=null,miniTick=null,raf=0,phase='playing',doneAt=0,vb=null,vbFrom=null,vbTo=null,vbT=1;
 let S={};
@@ -61,11 +61,44 @@ function buildFig(){
 }
 function bbox(keys){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const g=S.hot[k];if(!g)return;const b=g.getBBox();if(!b.width)return;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height);});
   return x0<1e9?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;}
+function verteringOpname(){
+  return `<div class="detail"><svg viewBox="0 0 360 236" role="img" aria-label="In de darm: enzymen maken zetmeel tot losse glucosemoleculen. Glucose en water gaan door de darmwand naar het bloed; onverteerde resten gaan verder door de darm.">
+   <rect x="4" y="4" width="352" height="128" rx="9" fill="#fff3db" stroke="#997855"/>
+   <rect x="4" y="132" width="352" height="37" fill="#d68c86" stroke="#93545a"/>
+   <rect x="4" y="169" width="352" height="63" rx="7" fill="#fbe1e6" stroke="#a7495a"/>
+   <g font-family="Atkinson Hyperlegible, sans-serif" fill="#272b36" font-size="12">
+    <text x="12" y="20" font-weight="700">Inhoud dunne darm</text>
+    <text x="12" y="43">Zetmeel</text>
+    <text x="139" y="43">Glucose</text>
+    <path d="M37 67 H95" stroke="#765b26" stroke-width="3"/>
+    <g fill="#e8cf6f" stroke="#765b26" stroke-width="1.2">
+     <circle cx="35" cy="67" r="7"/><circle cx="50" cy="67" r="7"/><circle cx="65" cy="67" r="7"/><circle cx="80" cy="67" r="7"/><circle cx="95" cy="67" r="7"/>
+     <circle cx="150" cy="62" r="6"/><circle cx="171" cy="62" r="6"/><circle cx="192" cy="62" r="6"/><circle cx="165" cy="79" r="6"/><circle cx="185" cy="79" r="6"/>
+    </g>
+    <path d="M108 67 H137 L128 61 M137 67 L128 73" fill="none" stroke="#69429a" stroke-width="2.7" stroke-linecap="round"/>
+    <text x="12" y="98" font-weight="700" fill="#69429a">1 Verteren (enzymen)</text>
+    <path d="M239 53 q7 11 0 15 q-7 -4 0 -15" fill="#4485b0" stroke="#255779"/>
+    <text x="231" y="43">Water</text>
+    <path d="M165 92 V196 L159 186 M165 196 L171 186 M239 80 V196 L233 186 M239 196 L245 186" fill="none" stroke="#9e273a" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="12" y="153" font-weight="700">Darmwand</text>
+    <text x="12" y="188" font-weight="700">Bloedvat</text>
+    <text x="12" y="217" font-weight="700" fill="#9e273a">2 Opnemen</text>
+    <circle cx="165" cy="205" r="6" fill="#e8cf6f" stroke="#765b26"/>
+    <path d="M239 198 q7 10 0 14 q-7 -4 0 -14" fill="#4485b0" stroke="#255779"/>
+    <path d="M287 76 q9 -8 16 1 t13 -1" fill="none" stroke="#735239" stroke-width="6" stroke-linecap="round"/>
+    <path d="M276 91 H343 L336 85 M343 91 L336 97" fill="none" stroke="#735239" stroke-width="2"/>
+    <text x="309" y="108" text-anchor="middle" font-size="11">Resten</text><text x="309" y="121" text-anchor="middle" font-size="10">naar dikke darm</text>
+   </g>
+  </svg></div>
+  <p class="small">Vereenvoudigd schema: water, mineralen en vitaminen hoeven niet eerst te worden verteerd. Veel vetproducten gaan eerst via lymfevaten (hier niet getekend) naar het bloed.</p>
+  <details><summary>Zelfcheck: glucose zit nog in de darm. Is het al opgenomen?</summary><p>Nee. Het zetmeel is verteerd, maar pas als glucose de darmwand passeert, is het opgenomen. Water kan worden opgenomen zonder eerst te worden verteerd.</p></details>
+  <p class="small">Bron: <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">NIDDK, Your digestive system</a>.</p>`;
+}
 function go(i,first){
   i=Math.max(0,Math.min(STEPS.length-1,i));cur=i;seen.add(i);const st=STEPS[i];
   $('#svsCount').textContent=`Stap ${i+1} van ${STEPS.length}`;$('#svsTitle').textContent=st.t;
   $('#svsChips').innerHTML=st.chips.map(c=>`<span class="chip ${CH[c][0]}">${CH[c][1]}</span>`).join('');
-  $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('');
+  $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('')+(i===STEPS.length-1?verteringOpname():'');
   $('#svsPrev').disabled=i===0;$('#svsNext').disabled=i===STEPS.length-1;
   $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
   /* kleine animatie van het orgaan */

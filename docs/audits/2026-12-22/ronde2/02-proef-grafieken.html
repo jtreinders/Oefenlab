@@ -1,0 +1,27 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proef — twee horizontale grafieken</title>
+<style>body{font:1.04rem system-ui;max-width:740px;margin:2rem auto;padding:0 1rem;color:#162338;background:#f8fafc}h1{line-height:1.09}svg{width:100%;height:auto;background:white;border:1px solid #cbd5e1;border-radius:12px}fieldset{margin:1rem 0;border:1px solid #cbd5e1}input[type=range]{width:100%}output{display:block;min-height:2em}text{font-family:system-ui;fill:#162338}@media(max-width:420px){text{font-size:15px}}</style>
+<h1>Een horizontale lijn: staat de auto stil?</h1>
+<p>Lees eerst de verticale as. Kies de grafiek en schuif de tijd heen en weer.</p>
+<fieldset><legend>Welke grafiek bekijk je?</legend>
+<label><input name="g" type="radio" value="s" checked> Plaats tegen tijd</label>
+<label><input name="g" type="radio" value="v"> Snelheid tegen tijd</label></fieldset>
+<svg viewBox="0 0 430 185" role="img" aria-labelledby="grafiektitel"><title id="grafiektitel">Grafiek met een horizontale lijn</title>
+<path d="M56 19V130H402" fill="none" stroke="#334155" stroke-width="2"/><text id="y" x="67" y="23">plaats (m)</text><text x="346" y="173">tijd (s)</text>
+<text x="48" y="150">0</text><text x="132" y="150">1</text><text x="218" y="150">2</text><text x="302" y="150">3</text><text x="388" y="150">4</text>
+<path d="M56 65H392" stroke="#0369a1" stroke-width="4"/><text id="hoogte" x="22" y="70">6</text><path id="lijn" d="M56 65V130" stroke="#64748b" stroke-dasharray="4 4"/><circle id="stip" cx="56" cy="65" r="7" fill="#be123c"/>
+</svg>
+<p><label for="tijd">Tijdstip (0–4 seconden)</label><input id="tijd" type="range" min="0" max="4" value="0" step="0.5"></p>
+<svg viewBox="0 0 430 80" role="img" aria-labelledby="baantitel"><title id="baantitel">Weg met een kleine auto</title><path d="M25 57H405" stroke="#475569" stroke-width="3"/><g id="auto"><path d="M0 49v-15l8-5 8-11h23l11 11 15 5v15Z" fill="#0369a1"/><path d="M14 30l7-9h16l8 9Z" fill="#e0f2fe"/><circle cx="13" cy="50" r="7" fill="#162338"/><circle cx="52" cy="50" r="7" fill="#162338"/></g><text x="26" y="75">0 m</text><text x="359" y="75">12 m</text></svg>
+<output id="resultaat" for="tijd"></output>
+<p><strong>Onthoud:</strong> horizontaal betekent dat de <em>grootheid op de verticale as</em> niet verandert.</p>
+<script>
+const el=id=>document.getElementById(id);
+function toon(){
+ const t=Number(el('tijd').value), isPlaats=document.querySelector('[name=g]:checked').value==='s', x=56+84*t, s=isPlaats?6:2*t;
+ const n=v=>String(v).replace('.',',');
+ el('y').textContent=isPlaats?'plaats (m)':'snelheid (m/s)';
+ el('hoogte').textContent=isPlaats?'6':'2';el('stip').setAttribute('cx',x);el('lijn').setAttribute('d','M'+x+' 65V130');el('auto').setAttribute('transform','translate('+(25+s*27)+')');
+ el('resultaat').textContent=n(t)+' s: '+(isPlaats?'De plaats blijft 6 m. De auto staat stil.':'De snelheid blijft 2 m/s. De auto rijdt door en staat nu op '+n(s)+' m.');
+}
+document.addEventListener('input',toon);toon();
+</script></html>

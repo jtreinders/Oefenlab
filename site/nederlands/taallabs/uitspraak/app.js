@@ -60,6 +60,26 @@ function maakRonde() {
 function delen(v) {
   return `<p class="taal-ritme">${v.delen.map(d => /[A-ZÀ-Ü]{2}/.test(d) ? `<strong>${esc(d)}</strong>` : `<span>${esc(d)}</span>`).join(' ')}</p>`;
 }
+// Per klankpaar één aandachtspunt; de volledige modeluitleg blijft rechts staan.
+const kijkpunt = {
+  nl: {a:'Let op de stand van je tong bij de klinker.',oe:'Let op de tong: achterin of voorin? Houd de lippen rond.',p:'Let op de stem. Voel met je hand op je keel of die trilt.'},
+  en: {i:'Let op de hoogte van de tong.',th:'Let op de tongpunt: bij de tanden of bij de tandrand?',v:'Let op de lippen: bij de boventanden of rond?'},
+  de: {u:'Let op de tong: achterin of voorin?',o:'Let op de tong: achterin of voorin?',i:'Let op de hoogte van de tong.'},
+  fr: {u:'Let op de tong: achterin of voorin?',e:'Let op hoe ver de mond open is.',n:'Let op de lucht: alleen door de mond of ook door de neus?'}
+};
+function klankroute(v, stap) {
+  const [a,b] = v.kanten;
+  const titel = ['Luister naar A en B','Kijk naar één verschil','Zeg na en luister opnieuw'][stap];
+  const tekst = [
+    'Luister naar beide woorden. Probeer het verschil te horen.',
+    kijkpunt[s.taal][v.id],
+    'Zeg A en B hardop na. Luister daarna nog een keer naar beide voorbeelden. Je hoeft jezelf niet op te nemen.'
+  ][stap];
+  return `<h3>${titel}</h3><p>${tekst}</p>
+    ${acties(knop(`audio:${audioId(v,0)}:1`,`Luister A: ${a.tekst}`),knop(`audio:${audioId(v,1)}:1`,`Luister B: ${b.tekst}`),knop('audio-stop','Stop audio'))}
+    ${stap===1?`<p><b>A:</b> ${a.uitleg}<br><b>B:</b> ${b.uitleg}</p>`:stap===2?`<details><summary>Meer uitleg over het verschil</summary><p>${v.tip}</p></details>`:''}
+    <p class="small">Synthetische voorbeeldspraak, geen automatische beoordeling.</p>`;
+}
 lab({
   docent: `<p>De doorsnede vereenvoudigt de stand van lippen, tong en zacht gehemelte. De animatie vertaalt twee posities naar een vloeiende overgang. De positie en snelheid zijn schematisch. Voor luistervragen gebruiken we synthetische voorbeeldspraak. Bij zinsritme kun je soms dezelfde tekst met verschillende nadruk inspreken.</p>
   <p>Het spectrogram toont relatieve energie per frequentie en tijd. De punten geven een schatting van 70 tot 450 Hz op hoorbaar periodieke delen. De kolommen geven de relatieve sterkte binnen de clip. Ruis, korte klanken en zachte passages kunnen gaten of verkeerde schattingen geven. De grafiek geeft geen uitspraakoordeel.</p>
@@ -91,7 +111,7 @@ lab({
       <p>Duur: <b>${fmt(s.analyse.duur)} s</b>. Lichte kleuren tonen meer energie. Paarse punten tonen geschatte toonhoogte.</p>`}</div>` : '';
     const afspelen = !oefenen || q ? audioPlus(audioId(v,kant),'Luister') : '';
     const beeld = `<div class="taal-paneel">
-      ${toon ? `<h2 lang="${s.taal}">${esc(voorbeeld.tekst)} ${voorbeeld.ipa ? `<small>${voorbeeld.ipa}</small>` : ''}</h2>${model}<p aria-live="polite">${voorbeeld.uitleg}</p>` :
+      ${toon ? `<h2 lang="${s.taal}">${esc(voorbeeld.tekst)} ${voorbeeld.ipa && ctx.tab !== 'uitleg' ? `<small>${voorbeeld.ipa}</small>` : ''}</h2>${model}<p aria-live="polite">${voorbeeld.uitleg}</p>${voorbeeld.ipa && ctx.tab === 'uitleg' ? `<details><summary>Klankteken (IPA) · verdieping</summary><p>${esc(voorbeeld.ipa)}</p></details>` : ''}` :
         `<h2>${q ? 'Luister naar de voorbeeldspraak' : s.soort}</h2>`}
       ${afspelen}
       ${toon ? acties(knop('analyse','Toon het voorbeeldgeluid')) : ''}</div>${meting}`;
@@ -99,7 +119,7 @@ lab({
     if (ctx.tab === 'vrij') werkblad = `<section class="card"><div class="kop"><h2 tabindex="-1">${v.titel}</h2>${info('<p>Kies een voorbeeld en wissel tussen de twee modellen. Luister, kijk en zeg na.</p>')}</div>
       <p>Hier zijn geen opgaven en geen score.</p><p>${v.tip}</p>
       <div class="taal-keuzes" lang="${s.taal}">${v.kanten.map((v,i)=>`<button type="button" class="btn sec" data-actie="kant:${i}" aria-pressed="${s.kant === i}">${esc(v.tekst)}${v.ipa ? ` · ${v.ipa}` : ` · ${i+1}`}</button>`).join('')}</div></section>`;
-    if (ctx.tab === 'uitleg') werkblad = `<section class="card"><h2 tabindex="-1">Stap ${s.uitleg+1} van 3</h2><p>${[voorbeeld.uitleg,voorbeeld.uitleg,v.tip][s.uitleg]}</p>
+    if (ctx.tab === 'uitleg') werkblad = `<section class="card"><h2 tabindex="-1">Stap ${s.uitleg+1} van 3</h2>${voorbeeld.stand?klankroute(v,s.uitleg):`<p>${[voorbeeld.uitleg,voorbeeld.uitleg,v.tip][s.uitleg]}</p>`}
       ${acties(knop('vorige','← Vorige'),knop('volgende','Volgende →',true),knop('oefen','Naar oefenen'))}</section>`;
     if (oefenen && !r) werkblad = `<section class="card"><h2 tabindex="-1">Leerpad · ${s.soort}</h2><p>${s.soort.startsWith('Klanken') ? 'Luister naar zes woorden en kies het woord dat je hoort.' : 'Luister en zeg na. Vergelijk je eigen nadruk of melodie met de uitleg.'}</p>
       ${acties(knop('start','Start',true))}</section>`;

@@ -9,13 +9,13 @@ export const UITLEG = [
   {doel: 'berg', lagen: ['stromen'],
    tekst: 'De lucht moet over de berg. Hoe hoger de lucht komt, hoe kouder het wordt.'},
   {doel: 'wolk', lagen: ['wolken'],
-   tekst: 'In koude lucht wordt waterdamp weer water. Er ontstaan heel kleine druppeltjes. Samen vormen ze een wolk.'},
+   tekst: 'Als vochtige lucht voldoende afkoelt, condenseert waterdamp. Er ontstaan heel kleine druppeltjes. Samen vormen ze een wolk.'},
   {doel: 'regen', lagen: ['wolken'],
-   tekst: 'De druppeltjes groeien en vallen als regen. Dat gebeurt vóór de berg, aan de kant van de zee.'},
+   tekst: 'Als de druppeltjes groot genoeg worden, vallen ze als regen. In dit voorbeeld gebeurt dat aan de loefzijde, aan de kant van de zee.'},
   {doel: 'rivier', lagen: ['wolken', 'grond'],
    tekst: 'Regenwater stroomt via de rivier terug naar zee. Een deel zakt in de grond. Dat wordt grondwater.'},
   {doel: 'achter', lagen: ['wolken', 'temp'],
-   tekst: 'Achter de berg is bijna geen waterdamp meer over. Daar is het droog. De lucht is daar ook warmer.'}
+   tekst: 'Een deel van het water is als regen gevallen. Achter de berg daalt de lucht en warmt die op. De relatieve vochtigheid (hoe dicht de lucht bij verzadiging is) daalt. Daardoor is het er vaak droger.'}
 ];
 
 export const ONDERDELEN = {
@@ -32,7 +32,7 @@ export const ONDERDELEN = {
   grondwater: {naam: 'Grondwater',
     tekst: ['Een deel van de regen zakt in de bodem.', 'Diep in de grond vormt het grondwater.', 'Grondwater stroomt heel langzaam naar de rivier of de zee.']},
   achter: {naam: 'Achter de berg',
-    tekst: ['Hier komt lucht aan die al over de berg is gegaan.', 'De lucht is zijn waterdamp kwijtgeraakt. Er valt bijna geen regen.', 'Bij het dalen wordt de lucht warmer en droger.']}
+    tekst: ['Hier komt lucht aan die al over de berg is gegaan.', 'Een deel van het water kan als regen zijn gevallen. De lucht bevat nog steeds waterdamp.', 'Bij het dalen warmt de lucht op en daalt de relatieve vochtigheid.']}
 };
 
 // Ideeën in Vrij proberen (geen beoordeling).

@@ -9,7 +9,7 @@ const plantInstap = {
   stappen: [
     ['Een plantencel', '<p>Een plantencel heeft een stevige <strong>celwand</strong>. Daarbinnen zit de celinhoud, met het <strong>celmembraan</strong> eromheen. In het midden zit een grote <strong>vacuole</strong> met celvocht.</p>',
       { soort: 'dichtbij', paneel: paneel(true, 'gelijk', 'start', { pijlen: false }) }],
-    ['Water gaat door het membraan', '<p>Water kan door het celmembraan. De opgeloste stof (de paarse blokjes) niet. Als de druk aan beide kanten gelijk is, gaat er <strong>netto water naar de kant met de meeste opgeloste stof</strong>.</p>',
+    ['Water gaat door het membraan', '<p>Watermoleculen kunnen door het celmembraan in <strong>beide richtingen</strong> bewegen. De opgeloste stof (de paarse blokjes) niet. Bij gelijke druk gaat er netto meer water naar de kant met de meeste opgeloste stof. De dunne pijlen laten beweging zien; de aparte dikke pijl laat het verschil (netto) zien. Bij evenwicht blijven watermoleculen beide kanten op bewegen, maar is er geen netto transport.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 600 }],
     ['Drie baden', '<p>We zetten dezelfde cel in drie baden: zoet water, water dat even zout is als de cel, en zout water. Bij de start zien de cellen er hetzelfde uit.</p>',
       { soort: 'baden', panelen: drie(true, 'start', { pijlen: false }) }],
@@ -17,9 +17,9 @@ const plantInstap = {
       { soort: 'baden', panelen: [paneel(true, 'zoet', 'onderweg')] }],
     ['Zout water: de celinhoud laat los', '<p>In zout water gaat er netto water de cel uit. De celinhoud krimpt en <strong>laat los van de celwand</strong>. Tussen wand en celinhoud komt zout buitenwater.</p>',
       { soort: 'dichtbij', paneel: paneel(true, 'zout', 'onderweg') }],
-    ['Alle drie naast elkaar', '<p>Zo ziet het eruit terwijl het water nog stroomt. De <strong>dikke pijl</strong> wijst de richting waarin netto water gaat: in zoet water naar binnen, in zout water naar buiten. In het middelste bad zijn de pijlen even dik. Daar verandert de cel niet.</p>',
+    ['Alle drie naast elkaar', '<p>Zo ziet het eruit terwijl het water nog stroomt. De <strong>dikke pijl</strong> wijst de richting waarin netto water gaat: in zoet water naar binnen, in zout water naar buiten. In het middelste bad zijn de pijlen even dik. Daar gaat evenveel water in als uit. De cel verandert niet, maar de watermoleculen blijven bewegen.</p>',
       { soort: 'baden', panelen: drie(true, 'onderweg') }],
-    ['Na een tijdje', '<p>Na een tijdje verandert de cel niet meer. Nu zijn in elk bad de pijlen <strong>even dik</strong>: er gaat evenveel water in als uit. De cel in zoet water blijft stevig, de cel in zout water blijft gekrompen.</p>',
+    ['Na een tijdje', '<p>Na een tijdje verandert de cel niet meer. Nu zijn in elk bad de pijlen <strong>even dik</strong>: er gaat evenveel water in als uit. Evenwicht betekent dus niet dat de watermoleculen stil staan. De cel in zoet water blijft stevig, de cel in zout water blijft gekrompen.</p>',
       { soort: 'baden', panelen: drie(true) }]
   ]
 };
@@ -40,9 +40,9 @@ const dierInstap = {
 const begrippenLes = {
   naam: 'Osmose, turgor en plasmolyse',
   stappen: [
-    ['Semipermeabel membraan', '<p>Het celmembraan is <strong>semipermeabel</strong> (selectief doorlaatbaar). Water kan erdoor, de opgeloste stof niet.</p>',
+    ['Semipermeabel membraan', '<p>Het celmembraan is <strong>semipermeabel</strong> (selectief doorlaatbaar). Water kan erdoor, de opgeloste stof in dit model niet. Watermoleculen bewegen in beide richtingen; bij gelijke waterpotentiaal gaan er evenveel heen als terug. De twee dunne pijlen blijven zichtbaar, ook zonder netto transport.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 300 }],
-    ['Osmose', '<p><strong>Osmose</strong> is de netto beweging van water door een semipermeabel membraan. Bij gelijke druk gaat water netto naar de kant met de hoogste concentratie opgeloste stof.</p>',
+    ['Osmose', '<p><strong>Osmose</strong> is de netto beweging van water door een semipermeabel membraan. Bij gelijke druk gaat water netto naar de kant met de hoogste concentratie opgeloste stof. De twee dunne pijlen tonen beweging in beide richtingen; de aparte dikke pijl toont waar per saldo meer water naartoe gaat.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 600 }],
     ['Turgor', '<p>In zoet water neemt de vacuole water op. De celinhoud drukt tegen de celwand. Die druk heet <strong>turgor</strong>. Door turgor staat een plant stevig.</p>',
       { soort: 'dichtbij', paneel: paneel(true, 'zoet', 'onderweg') }],
@@ -58,7 +58,7 @@ const mosmLes = {
   stappen: [
     ['Concentratie in mOsm/L', '<p>De concentratie opgeloste deeltjes geef je aan in <strong>mOsm/L</strong> (milliosmol per liter). Een dierlijke cel bevat ongeveer 300 mOsm/L.</p>',
       { soort: 'dichtbij', paneel: { plant: false, bad: 300, volume: 1, naam: '' }, metingen: [['Binnen', '300 mOsm/L'], ['Buiten', '300 mOsm/L']] }],
-    ['Hypo-, iso- en hypertoon', '<p>Een bad met minder deeltjes dan de cel is <strong>hypotoon</strong>, met evenveel <strong>isotoon</strong>, met meer <strong>hypertoon</strong>. Water gaat naar de hypertone kant.</p>',
+    ['Hypo-, iso- en hypertoon', '<p>Een bad met minder deeltjes dan de cel is <strong>hypotoon</strong>, met evenveel <strong>isotoon</strong>, met meer <strong>hypertoon</strong>. Bij gelijke druk gaat er netto water naar de hypertone kant.</p>',
       { soort: 'baden', panelen: [[100, 'Hypotoon'], [300, 'Isotoon'], [500, 'Hypertoon']].map(([bad, naam]) => ({ plant: false, bad, volume: 1, naam })) }],
     ['Volume en concentratie', '<p>De opgeloste stof blijft in de cel. Concentratie × volume blijft dus gelijk. In 600 mOsm/L krimpt een dierlijke cel tot 300/600 = 50 % van zijn volume.</p>',
       { soort: 'dichtbij', paneel: { plant: false, bad: 600, volume: 0.5, naam: '' }, metingen: [['Volume', '50 %'], ['Binnen', '600 mOsm/L'], ['Buiten', '600 mOsm/L']] }]
@@ -72,7 +72,7 @@ const psiLes = {
       { soort: 'dichtbij', paneel: { plant: true, bad: 100, volume: 1, naam: '' }, metingen: 'psi' }],
     ['Druk telt mee', '<p>In een plantencel met turgor duwt de celwand terug. Die druk heet de drukpotentiaal ψp en is positief. ψ = ψs + ψp.</p>',
       { soort: 'dichtbij', paneel: { plant: true, bad: 100, volume: 1.03, naam: '' }, metingen: 'psi' }],
-    ['Evenwicht met turgor', '<p>Bij evenwicht is ψ binnen gelijk aan ψ buiten. De concentratie binnen is dan nog steeds hoger dan buiten. De turgordruk maakt het verschil goed.</p>',
+    ['Evenwicht met turgor', '<p>Bij evenwicht is ψ binnen gelijk aan ψ buiten. Watermoleculen bewegen dan nog steeds beide kanten op, maar er is geen netto transport. De concentratie binnen is dan nog steeds hoger dan buiten. De turgordruk maakt het verschil goed.</p>',
       { soort: 'dichtbij', paneel: { plant: true, bad: 100, volume: vTurgor, naam: '' }, metingen: 'psi' }],
     ['Plasmolyse: ψp = 0', '<p>Bij plasmolyse raakt de celinhoud de wand niet. Dan is ψp = 0 en is ψ binnen gelijk aan ψs. Evenwicht ontstaat pas als binnen even geconcentreerd is als buiten.</p>',
       { soort: 'dichtbij', paneel: { plant: true, bad: baden.zout, volume: eindVolume(true, baden.zout), naam: '' }, metingen: 'psi' }]

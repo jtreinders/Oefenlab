@@ -14,13 +14,6 @@
 .stage canvas{cursor:default}
 .stage canvas.klikbaar{cursor:pointer}
 @media (max-width:880px){.stage{height:300px}}
-@media (max-width:880px){
-  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565 en #1589); alleen de pauzeknop blijft, klein in de hoek van het beeld. */
-  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
-  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
-  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
-  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
-}
 .inrow .unit{align-self:center;font-weight:700;font-size:1.1rem;min-width:2.5em}
 .ctlgrid{display:grid;gap:10px}
 .ctlgrid label{font-weight:700}
@@ -46,6 +39,7 @@
 .voorspel{display:grid;gap:6px}
 .docent ul{margin:0;padding-left:1.2em}
 </style>
+<script src="../gedeeld/vraag-in-beeld.js"></script>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -63,9 +57,9 @@
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" aria-label="Beeld bij de opdracht">
+    <aside class="viewer-card beeld-klein" aria-label="Beeld bij de opdracht">
       <div class="stage" id="stage"><canvas id="beeld" role="img" aria-label="Beeld"></canvas></div>
-      <div class="vbar"><span class="zlabel" id="vtitel">Beeld</span><span class="grow"></span><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="vbar"><span class="zlabel" id="vtitel">Beeld</span><span class="grow"></span><button type="button" class="chipbtn pauzeknop" id="pauze" aria-pressed="false">Pauzeren</button></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
@@ -112,7 +106,7 @@ function nl(x,d=3){
   if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
   return (neg?'−':'')+i+(f?','+f:'');
 }
-const getal=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-');return s===''?NaN:Number(s);};
+const getal=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(c=>c==='⁻'?'-':'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''));const re=/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i,m=s.match(re)||s.replace(/[a-zA-ZµΩ°%](?:[a-zA-Z\/·]|\^-?\d+)*$/,'').match(re);/* een eenheid achter het getal mag: 1,3 ms */return m?Number(m[1])*Math.pow(10,Number(m[2]||m[3]||0)):NaN;};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CS=getComputedStyle(document.body);
 const KL={vak:CS.getPropertyValue('--vak').trim()||'#c2410c',ink:CS.getPropertyValue('--ol-ink').trim()||'#16233b',soft:CS.getPropertyValue('--ol-soft').trim()||'#4a5a72',line:CS.getPropertyValue('--ol-line').trim()||'#c9d4e5',good:'#17703f',bad:'#b3261e'};
@@ -339,7 +333,7 @@ function deeltjes(c,x0,y0,w,h,t,p){
   const kolom=Math.floor((xb-xa)/dx);
   for(let x=xa;x<xb;x+=4){
     const rel=x-xa;if(rel>front)break;
-    const comp=-Math.cos(2*Math.PI*(fvis*t-rel/lam));
+    const comp=Math.cos(2*Math.PI*(fvis*t-rel/lam)); // dichtheid ∝ −du/dx, bij uitwijking u = sin(…)
     if(comp>0){c.fillStyle=`rgba(194,65,12,${(.16*comp*a/.6).toFixed(3)})`;c.fillRect(x,by-hh-4,4,2*hh+8);}
   }
   for(let i=0;i<=kolom;i++){
@@ -894,14 +888,6 @@ function nieuweVraag(){
   const f=$('#left .step:last-of-type input, #left .step:last-of-type .choice');if(f)f.focus({preventScroll:true});
   vraagInBeeld();
 }
-/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
-function vraagInBeeld(){
-  if(!matchMedia('(max-width:880px)').matches)return;
-  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
-  if(!l||!v)return;
-  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
-  if(d<0)window.scrollBy(0,d);
-}
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hintHtml(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;return `<p class="hand">${t}</p>`;}
 function stapHtml(s,i){
@@ -944,9 +930,11 @@ function controleer(si,raw){
   const v=getal(raw);
   if(!Number.isFinite(v)){s.fbk='hint';s.fbt='Vul een getal in.';renderVraag();$(`#in${si}`)?.focus();return;}
   s.gegeven=raw;
-  if(bijna(v,s.a)){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
+  const spec=bijna(v,s.a)?'':(s.wf?s.wf(v):'');
+  /* Berekende uitkomst: vmbo-marge van 5 % (besluit JT 24-12-2026). Niet bij tellen, aflezen of decibel; een herkende denkfout gaat voor. */
+  const ruim=!spec&&/^Bereken/.test(s.title)&&s.unit!=='dB'&&!/aantal/i.test(s.label)&&v*s.a>0&&bijna(v,s.a,.05);
+  if(bijna(v,s.a)||ruim){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
   Q.fout=true;s.pogingen++;s.fbk='bad';
-  const spec=s.wf?s.wf(v):'';
   s.fbt=`<b>Niet goed.</b> ${spec||'Controleer je berekening en probeer het opnieuw.'}${!spec&&R.support==='medium'&&s.hint?' Tip: '+s.hint:''}`;
   renderVraag();const inp=$(`#in${si}`);if(inp){inp.value=raw;inp.focus();inp.select();}
 }

@@ -3,6 +3,7 @@
    Geen DOM. Getest met node --test bronnen/tests/zuren-basen.test.mjs.
    Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL, hoofdstuk Zuren en basen.
    ===================================================================== */
+import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 import {kleurNaam,vindIndicator,soortBijPH} from '../../gedeeld/indicatoren.js';
 
 /* ---------- oplossingen ---------- */
@@ -19,7 +20,7 @@ export const STOFFEN=[
   {id:'suikerwater',naam:'suikeroplossing',uit:'suiker opgelost in water',soort:'neutraal',pH:7,notatie:'C₁₂H₂₂O₁₁(aq)',deeltjes:{suiker:5},geleidt:false},
   {id:'zoutoplossing',naam:'keukenzoutoplossing',uit:'oplossing van natriumchloride',soort:'neutraal',pH:7,notatie:'Na⁺(aq) + Cl⁻(aq)',deeltjes:{na:5,cl:5},geleidt:true},
   {id:'soda',naam:'sodaoplossing',uit:'oplossing van natriumcarbonaat',soort:'base',pH:11.5,notatie:'2 Na⁺(aq) + CO₃²⁻(aq)',deeltjes:{na:6,co3:3},geleidt:true,actief:'co3',zwak:true},
-  {id:'ammonia',naam:'ammonia',uit:'oplossing van het gas ammoniak',soort:'base',pH:11,notatie:'NH₃(aq)',deeltjes:{nh3:6},geleidt:true,actief:'nh3',zwak:true},
+  {id:'ammonia',naam:'ammonia',uit:'oplossing van het gas ammoniak',soort:'base',pH:11,notatie:'NH₃(aq)',deeltjes:{nh3:6,nh4:1,oh:1},geleidt:true,actief:'nh3',zwak:true},
   {id:'kalkwater',naam:'kalkwater',uit:'oplossing van calciumhydroxide',soort:'base',pH:12.4,notatie:'Ca²⁺(aq) + 2 OH⁻(aq)',deeltjes:{ca:3,oh:6},geleidt:true,actief:'oh'},
   {id:'natronloog',naam:'natronloog',uit:'oplossing van natriumhydroxide',soort:'base',pH:13,notatie:'Na⁺(aq) + OH⁻(aq)',deeltjes:{na:6,oh:6},geleidt:true,actief:'oh'},
 ];
@@ -29,10 +30,10 @@ export const HUIS=[
   {id:'maagsap',naam:'maagsap',uit:'bevat zoutzuur',soort:'zuur',pH:1.5,notatie:null,deeltjes:{h:5,cl:5},geleidt:true,actief:'h',huis:true},
   {id:'antikalk',naam:'antikalkmiddel',uit:'zuur schoonmaakmiddel, bijvoorbeeld met citroenzuur',soort:'zuur',pH:2,notatie:null,deeltjes:{h:5,z:5},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'appelsap',naam:'appelsap',uit:'vruchtensap',soort:'zuur',pH:3.3,notatie:null,deeltjes:{h:2,z:2,suiker:2},geleidt:true,actief:'h',zwak:true,huis:true},
-  {id:'prikwater',naam:'koolzuurhoudend water',uit:'water met opgelost koolstofdioxide',soort:'zuur',pH:4.5,notatie:null,deeltjes:{h:1,co3:0},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'prikwater',naam:'koolzuurhoudend water',uit:'water met opgelost koolstofdioxide',soort:'zuur',pH:4.5,notatie:null,deeltjes:{h:1,z:1,co2:4},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'shampoo',naam:'shampoo',uit:'licht zuur, zo zacht voor je haar en huid',soort:'zuur',pH:5.5,notatie:null,deeltjes:{h:1,z:1},geleidt:true,actief:'h',zwak:true,huis:true},
   {id:'alcohol',naam:'alcoholoplossing',uit:'alcohol opgelost in water',soort:'neutraal',pH:7,notatie:null,deeltjes:{},geleidt:false,huis:true},
-  {id:'zeepsop',naam:'zeepsop',uit:'zeep opgelost in water',soort:'base',pH:9.5,notatie:null,deeltjes:{},geleidt:true,huis:true},
+  {id:'zeepsop',naam:'zeepsop',uit:'zeep opgelost in water',soort:'base',pH:9.5,notatie:null,deeltjes:{na:2,z:2},geleidt:true,huis:true},
   {id:'allesreiniger',naam:'allesreiniger met soda',uit:'basisch schoonmaakmiddel',soort:'base',pH:11.3,notatie:null,deeltjes:{na:2,co3:1},geleidt:true,actief:'co3',zwak:true,huis:true},
   {id:'chloorbleek',naam:'chloorbleekmiddel',uit:'basisch, vaak in wc-reinigers. Nooit mengen met een zuur!',soort:'base',pH:12.7,notatie:null,deeltjes:{na:3,oh:3},geleidt:true,actief:'oh',huis:true},
   {id:'ontstopper',naam:'gootsteenontstopper',uit:'natronloog: zeer basisch en bijtend',soort:'base',pH:13,notatie:null,deeltjes:{na:6,oh:6},geleidt:true,actief:'oh',huis:true},
@@ -112,7 +113,8 @@ export function phVanVat(t,{f=1,zuurRef=null}={}){
   if(h>0){const zwak=zuurRef?.zwak,p0=zuurRef?.pH??1,n0=zuurRef?.deeltjes?.h??6;
     const p=p0+(zwak?.5:1)*(lg(n0/h)+lg(f));return Math.round(klem(p,0,6.8)*10)/10;}
   const oh=n('oh'),nh3=n('nh3'),co3=n('co3');
-  if(oh>0)return Math.round(klem(13-lg(6/oh)-lg(f),7.2,14)*10)/10;
+  // zwakke base: ammonia bevat vooral NH₃ en maar een klein beetje NH₄⁺ en OH⁻; dan bepaalt NH₃ de pH
+  if(oh>0&&!(nh3>0&&oh<=n('nh4')))return Math.round(klem(13-lg(6/oh)-lg(f),7.2,14)*10)/10;
   if(co3>0)return Math.round(klem(11.5-.5*(lg(3/co3)+lg(f)),7.2,14)*10)/10;
   if(nh3>0)return Math.round(klem(11-.5*(lg(6/nh3)+lg(f)),7.2,14)*10)/10;
   return 7;
@@ -127,11 +129,8 @@ export function verdund(ph,keer10=1,zwak=false){
 
 /* ---------- getallen ---------- */
 export const komma=(x,d=1)=>Number(x).toFixed(d).replace('.',',');
-export function leesGetal(s){
-  if(typeof s!=='string')s=String(s??'');
-  const t=s.trim().replace(/\s+/g,'').replace(',','.').replace(/[a-zA-Z/]+$/,'');
-  if(!/^-?\d+(\.\d+)?$/.test(t))return NaN;return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal=s=>leesGedeeld(s);
 export const ongeveer=(v,a,rel=.02,abs=0)=>Number.isFinite(v)&&Math.abs(v-a)<=Math.max(abs,Math.abs(a)*rel)+1e-9;
 
 /* ---------- vraaggenerators ---------- */
@@ -312,12 +311,19 @@ function l5(){
 export const TITRATIESTAPPEN=['Pipetteer de oplossing die je onderzoekt in een erlenmeyer.','Doe een paar druppels indicator in de erlenmeyer.','Vul de buret en lees de beginstand af.','Laat de vloeistof uit de buret druppelen en zwenk de erlenmeyer.','Stop bij de kleuromslag en lees de eindstand af.'];
 export function titratieSom(){
   const s=kies([
-    {stof:'azijnzuur',in:'schoonmaakazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[40,70],v:[10,20,25],eis:'g100'},
-    {stof:'azijnzuur',in:'keukenazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[30,60],v:[10,20,25],eis:'g100'},
+    // doel: geloofwaardig gehalte in g per 100 mL (keukenazijn ongeveer 4, schoonmaakazijn ongeveer 8)
+    {stof:'azijnzuur',in:'schoonmaakazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[40,70],v:[10,20,25],eis:'g100',doel:[7,9]},
+    {stof:'azijnzuur',in:'keukenazijn',met:'natronloog',ind:'fenolftaleïne',medium:'zuur',mg:[30,60],v:[10,20,25],eis:'g100',doel:[3.8,4.5]},
     {stof:'ammoniak',in:'huishoudammonia',met:'zoutzuur',ind:'broomthymolblauw',medium:'base',mg:[20,40],v:[10,20],eis:'gL'},
     {stof:'natriumhydroxide',in:'ontstopper (verdund)',met:'zoutzuur',ind:'fenolftaleïne',medium:'base',mg:[30,45],v:[10,20],eis:'gL'},
   ]);
-  const V=kies(s.v),mgml=tussen(s.mg[0],s.mg[1],5),verbr=Math.round((tussen(60,240)/10)*10)/10;
+  let V=kies(s.v),mgml=tussen(s.mg[0],s.mg[1],5),verbr=Math.round((tussen(60,240)/10)*10)/10;
+  if(s.doel)for(let i=0;i<200;i++){                      // verbruik zo kiezen dat het gehalte bij het product past
+    V=kies(s.v);mgml=tussen(s.mg[0],s.mg[1],5);
+    const g100=s.doel[0]+RNG()*(s.doel[1]-s.doel[0]);
+    verbr=Math.round(g100*10*V/mgml*10)/10;
+    if(verbr>=6&&verbr<=24)break;
+  }
   const mg=Math.round(verbr*mgml*10)/10,conc=mg/V;
   return {...s,V,mgml,verbr,mg,conc,gL:conc,g100:conc*100/1000};
 }
@@ -365,9 +371,10 @@ export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>
 export function controleerGetal(stap,invoer){
   const v=leesGetal(invoer);
   if(!Number.isFinite(v))return {ok:false,leeg:true,msg:'Vul een getal in. Gebruik een komma of een punt.'};
-  if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0))return {ok:true};
+  // tol 0 met abs (een afgelezen verbruik) blijft streng; de rest krijgt de vmbo-marge van 5 %.
+  if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0)||(stap.tol??.02)>0&&getalGoed({antwoord:stap.goed,tol:stap.tol??.02,niveau:'vmbo'},v))return {ok:true};
   for(const [w,m] of stap.fouten||[])if(ongeveer(v,w,.02,.05))return {ok:false,msg:m};
-  return {ok:false,msg:'Dat klopt niet. Kijk nog eens naar de hint.'};
+  return {ok:false,msg:stap.hint||'Reken de som nog een keer na.'};   // de hint zelf, niet een verwijzing ernaar (audit Vakinhoud, V7)
 }
 
 /* =====================================================================

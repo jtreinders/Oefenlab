@@ -59,6 +59,13 @@ table.uitslag tr.jij td{font-weight:700;background:var(--wash)}
 .coalitie label:has(input:checked){border-color:var(--vak);background:var(--wash)}
 .coalitie label.nee{border-style:dashed;color:var(--muted)}
 .coalitie input{width:1.1em;height:1.1em;accent-color:var(--vak)}
+.coal-voorbeeld{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0}
+.coal-voorbeeld h3,.coal-voorbeeld p{margin:0 0 8px}
+.coal-voorbeelden{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.coal-voorbeelden figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px}
+.coal-voorbeelden svg{display:block;width:100%;height:auto}
+.coal-voorbeelden figcaption{font-weight:700;text-align:center;padding:4px}
+
 .tevreden{display:grid;gap:6px}
 .score3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .score3 div{border:2px solid var(--line);border-radius:12px;padding:10px}
@@ -601,6 +608,24 @@ function fRekenen(){
 }
 
 /* 5. Formatie */
+// Vast rekenvoorbeeld: vergelijking verandert de werkelijke speluitslag niet.
+function coalitieVoorbeeld(){
+  const kaart=n=>{
+    const meerderheid=n>=MEERDERHEID;
+    const stoelen=STOEL.map((st,i)=>`<circle cx="${st.x.toFixed(1)}" cy="${st.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="${i<n?'#236795':'#dce2e9'}" stroke="#16233b" stroke-width="1"/>`).join('');
+    const grens=STOEL[MEERDERHEID-1];
+    return `<figure><svg viewBox="0 0 400 214" role="img" aria-label="Tweede Kamer: ${n} van 150 zetels in de voorbeeldcoalitie; ${meerderheid?'wel':'geen'} meerderheid. De omcirkelde zetel maakt het verschil.">
+      <g>${stoelen}<circle cx="${grens.x.toFixed(1)}" cy="${grens.y.toFixed(1)}" r="${(STR+2.5).toFixed(1)}" fill="none" stroke="#172331" stroke-width="2.4" stroke-dasharray="3 2"/></g>
+      </svg><figcaption>${n}/150 · ${meerderheid?'wel meerderheid':'geen meerderheid'}</figcaption></figure>`;
+  };
+  return `<section class="coal-voorbeeld" aria-label="Voorbeeld meerderheid in de Tweede Kamer">
+    <h3>Wanneer heb je een meerderheid?</h3>
+    <p>De Tweede Kamer heeft 150 zetels. 75 is precies de helft; pas bij 76 heb je <b>meer dan de helft</b>.</p>
+    <div class="coal-voorbeelden">${kaart(75)}${kaart(76)}</div>
+    <p class="small">Blauw = voorbeeldcoalitie, grijs = overige zetels. De omcirkelde zetel maakt het verschil tussen de twee fictieve voorbeelden, niet in jouw spel.</p>
+    <p>Genoeg zetels is niet hetzelfde als een akkoord: partijen moeten ook afspraken maken over hun beleid. In dit spel ga je daarom na het kiezen van partners onderhandelen.</p>
+  </section>`;
+}
 function fFormatie(){
   const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],F=G.formatie;
   const grootste=s.partijen.map((q,i)=>i).sort((a,b)=>u.zetels[b]-u.zetels[a])[0];
@@ -609,6 +634,7 @@ function fFormatie(){
     $('#left').innerHTML=`<section class="card"><h2>Zoek partners</h2>${IMG(F.melding?'formatie-mislukt':'formatie-tafel',ALT[F.melding?'formatie-mislukt':'formatie-tafel'])}
       <p>${grootste===mij?'Jouw partij is de grootste. De verkenner adviseert dat jij de formatie leidt.':`De grootste partij is ${esc(s.partijen[grootste].naam)}. In het echt begint de formatie meestal bij de grootste partij. In dit spel probeer jij het.`}</p>
       <p>Kies partijen tot je samen minstens <b>${MEERDERHEID} zetels</b> hebt. Een partij die te ver van je af staat, wil niet praten.</p>
+      ${coalitieVoorbeeld()}
       <div class="coalitie">${s.partijen.map((q,i)=>{if(i===mij||!u.zetels[i])return'';const weg=(F.weg||[]).includes(i),ok=M.wilPraten(p,q)&&!weg;
         return `<label class="${ok?'':'nee'}"><input type="checkbox" data-c="${i}" ${F.partners.includes(i)?'checked':''} ${ok?'':'disabled'}>${esc(q.naam)} (${u.zetels[i]})${weg?' – stapte op':ok?'':' ✗'}</label>`;}).join('')}</div>
       <div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th>${D().map(d=>`<th>${esc(d.naam.split(' ')[0])}</th>`).join('')}<th>Praten?</th></tr></thead><tbody>

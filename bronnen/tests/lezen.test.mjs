@@ -51,3 +51,49 @@ test('hoofdgedachte is niet te raden aan de lengte', () => {
     assert.ok(Math.max(...l) - Math.min(...l) <= 25, `${a.id}: opties hoofdgedachte verschillen te veel in lengte (${l})`);
   }
 });
+
+test('uitleg onderscheidt onderwerp, kernzin en hoofdgedachte met één markering tegelijk', async () => {
+  const bron = readFileSync(new URL('../../site/nederlands/lezen/lezen.js', import.meta.url), 'utf8');
+  const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+  const nodes = new Map();
+  const document = {
+    querySelector(s) {
+      if (!nodes.has(s)) nodes.set(s, { innerHTML: '', textContent: '', focus() {} });
+      return nodes.get(s);
+    },
+    querySelectorAll: () => []
+  };
+  const fetch = async path => ({ json: async () => path.endsWith('leerjaar-1.json') ? lj : { teksten: Object.values(bank) } });
+  const voerUit = new AsyncFunction('LEES', 'document', 'location', 'localStorage', 'fetch',
+    bron.replace(/^import LEES from .*;$/m, '') + '\nreturn { dias, renderUitleg, render, zetStap: k => { UITLEG = k; }, TEKSTEN, vragenStappenplan };');
+  const app = await voerUit(LEES, document, { search: '?tab=uitleg' }, { getItem: () => null, setItem() {} }, fetch);
+  assert.equal(app.TEKSTEN.length, LEES.length);
+  const D = app.dias();
+  assert.equal(D.length, 18);
+  const get = s => nodes.get(s).innerHTML;
+  for (let k = 0; k < D.length; k++) {
+    app.zetStap(k);
+    app.renderUitleg();
+    assert.ok(get('#left').includes(D[k].kop), D[k].kop);
+    assert.ok(get('#stage').length > 100, D[k].kop);
+    if (k === 1) assert.match(get('#left'), /tussenkopjes en plaatjes, als die er zijn/);
+    if (k >= 5 && k <= 8) {
+      assert.match(get('#stage'), /Op de fiets naar school/);
+      assert.match(get('#stage'), /Kort bedacht uitlegvoorbeeld/);
+      const marked = [...get('#stage').matchAll(/<span class="zin kern">([^<]+)<\/span>/g)].map(m => m[1]);
+      if (k === 5) { assert.match(get('#stage'), /<mark>Op de fiets naar school<\/mark>/); assert.equal(marked.length, 0); }
+      else { assert.doesNotMatch(get('#stage'), /<mark>/); assert.equal(marked.length, 1); }
+      if (k === 6 || k === 7) assert.equal(marked[0], 'Een veilige route maakt fietsen naar school makkelijker.');
+      if (k === 8) {
+        assert.match(marked[0], /goede fietsenstalling/);
+        assert.match(get('#left'), /<details><summary>Zelfcheck:/);
+        assert.match(get('#caption'), /Tekstbewijs 2 van 2/);
+      }
+    }
+  }
+  app.zetStap(5); app.renderUitleg(); nodes.get('#w-vol').onclick();
+  assert.match(get('#left'), /Voorbeeld · Kernzin/);
+  nodes.get('#w-vor').onclick();
+  assert.match(get('#left'), /Voorbeeld · Onderwerp/);
+  assert.ok(app.TEKSTEN.every(t => app.vragenStappenplan(t).length === 5));
+});

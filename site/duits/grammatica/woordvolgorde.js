@@ -6,13 +6,13 @@ export default {
     bijzin: 'In een bijzin met <b>weil</b>, <b>dass</b> of <b>wenn</b> staat het werkwoord helemaal <b>achteraan</b>.'
   },
   uitleg: {
-    wat: 'De Duitse woordvolgorde lijkt veel op de Nederlandse. In een <b>hoofdzin</b> staat het werkwoord op de tweede plaats. In een <b>bijzin</b> (na <i lang="de">weil, dass, wenn</i>) gaat het werkwoord naar het einde.',
+    wat: 'De Duitse woordvolgorde lijkt veel op de Nederlandse. In een mededelende <b>hoofdzin</b> staat de persoonsvorm op de tweede <b>zinsdeelplaats</b>, niet noodzakelijk als tweede woord. In een <b>bijzin</b> (na <i lang="de">weil, dass, wenn</i>) gaat het werkwoord naar het einde.',
     tabel: [['hoofdzin', 'Ich <b>gehe</b> heute ins Kino.'], ['hoofdzin, begint met tijd', 'Heute <b>gehe</b> ich ins Kino.'], ['bijzin', '…, weil ich krank <b>bin</b>.'], ['bijzin', '…, dass er morgen <b>kommt</b>.']],
-    stappen: ['Wat staat er vooraan: het onderwerp, of iets anders (tijd, plaats)?', 'Zet het werkwoord op de tweede plaats.', 'Staat er iets anders vooraan? Dan komt het onderwerp direct na het werkwoord.', 'Bijzin met weil, dass of wenn: werkwoord achteraan.'],
+    stappen: ['Wat staat er vooraan: het onderwerp, of iets anders (tijd, plaats)?', 'Zet de persoonsvorm op zinsdeelplaats 2. Het eerste zinsdeel mag uit meerdere woorden bestaan.', 'Staat er iets anders vooraan? Dan komt het onderwerp direct na het werkwoord.', 'Bijzin met weil, dass of wenn: werkwoord achteraan.'],
     letop: ['Vóór <i lang="de">weil, dass</i> en <i lang="de">wenn</i> staat een komma.', 'Net als in het Nederlands: <i>Vandaag <b>ga</b> ik</i> = <i lang="de">Heute <b>gehe</b> ich</i>.', '<i lang="de">Weil</i> = omdat, <i lang="de">dass</i> = dat, <i lang="de">wenn</i> = als.'],
     voorbeelden: [
       { zin: 'Heute [gehe] ich ins Kino.', tekst: '<i>Heute</i> staat vooraan. Het werkwoord <b>gehe</b> staat op plaats twee, daarna het onderwerp <i>ich</i>.' },
-      { zin: 'Am Montag [spielen] wir Fußball.', tekst: '<i>Am Montag</i> is samen plaats één. Dan het werkwoord <b>spielen</b>.' },
+      { zin: 'Am Montag [spielen] wir Fußball.', tekst: '<i>Am Montag</i> is samen plaats één. Dan de persoonsvorm <b>spielen</b>.<br><b>1</b> <span lang="de">Am frühen Morgen</span> · <b>2</b> <span lang="de"><b>gehe</b></span> · <span lang="de">ich zum Bahnhof.</span><br>Drie woorden vormen samen zinsdeel 1. In een bijzin met <i>weil</i> gaat de persoonsvorm juist achteraan.' },
       { zin: 'Ich bleibe zu Hause, weil ich krank [bin].', tekst: 'Bijzin met <i>weil</i>: het werkwoord <b>bin</b> staat achteraan.' }
     ]
   },

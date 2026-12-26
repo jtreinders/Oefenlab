@@ -4,6 +4,8 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from '../naamgeving/tekening.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -17,8 +19,24 @@ function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><di
 function geenBeeld(t) { $('#beeld').hidden = true; $('#leeg').hidden = false; $('#leegtekst').textContent = t; }
 const stofHTML = (s, o = {}) => `<figure class="or-stof">${T.svg(s, {klein: true, label: `structuurformule van ${M.naam(s)}`})}<figcaption>${o.verberg ? '?' : esc(M.naam(s))}</figcaption></figure>`;
 /* het reactieschema: beginstof + reagens → product(en) + bijproduct */
+/* condensatie: de OH van het zuur en de H van het alkanol (gekleurd) vormen samen water */
+function condensatieSVG(r) {
+  const T = (x, y, t, k = '#1d211c', a = 'middle', s = 16) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${s > 14 ? 700 : 400}" fill="${k}">${esc(t)}</text>`;
+  const L = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d211c" stroke-width="2"/>`;
+  const acyl = (x, y) => T(x, y, r.zuur.links) + L(x + 20, y - 5, x + 36, y - 5) + T(x + 44, y, 'C') + L(x + 41, y - 16, x + 41, y - 30) + L(x + 47, y - 16, x + 47, y - 30) + T(x + 44, y - 34, 'O') + L(x + 53, y - 5, x + 69, y - 5);
+  const W = '#b91c1c';
+  return `<svg viewBox="0 0 400 250" role="img" aria-label="${esc(`${r.zuur.naam} en ${r.alkanol.naam} koppelen tot ${r.ester.naam}. De OH van het zuur en de H van het alkanol vormen samen water.`)}" style="display:block;width:100%;max-width:560px;margin:0 auto" font-family="Atkinson Hyperlegible, system-ui, sans-serif">
+    ${acyl(40, 66)}<rect x="110" y="46" width="34" height="28" rx="6" fill="#fee2e2" stroke="${W}"/>${T(127, 66, 'OH', W)}
+    ${T(172, 66, '+')}<rect x="194" y="46" width="24" height="28" rx="6" fill="#fee2e2" stroke="${W}"/>${T(206, 66, 'H', W)}${L(219, 61, 233, 61)}${T(242, 66, 'O')}${L(251, 61, 265, 61)}${T(268, 66, r.alkanol.rechts, '#1d211c', 'start')}
+    ${T(84, 94, r.zuur.naam, '#1d211c', 'middle', 13)}${T(272, 94, r.alkanol.naam, '#1d211c', 'middle', 13)}
+    ${T(200, 134, '⇌', '#1d211c', 'middle', 26)}${T(222, 131, r.voorwaarde, '#4b5563', 'start', 12)}
+    ${acyl(40, 204)}${T(118, 204, 'O')}${L(127, 199, 141, 199)}${T(144, 204, r.alkanol.rechts, '#1d211c', 'start')}
+    ${T(268, 204, '+')}<rect x="292" y="184" width="44" height="28" rx="6" fill="#fee2e2" stroke="${W}"/>${T(314, 204, 'H₂O', W)}
+    ${T(120, 232, r.ester.naam + ' (een ester)', '#1d211c', 'middle', 13)}${T(314, 232, 'water', '#1d211c', 'middle', 13)}</svg>`;
+}
 function schema(r, o = {}) {
   $('#leeg').hidden = true; $('#beeld').hidden = false;
+  if (r.type === 'condensatie') { $('#beeld').innerHTML = condensatieSVG(r) + `<p class="or-vgl onder">${esc(r.vgl)}</p>`; return; }
   let h = `<div class="or-schema"><div class="or-kol">${stofHTML(r.start)}${r.type === 'kraken' ? '' : ''}</div>`;
   h += `<div class="or-pijl"><span class="or-reagens">${r.reagens ? '+ ' + esc(r.reagens) : r.type === 'verbranding' ? '+ O₂' : r.type === 'oxidatie' ? '+ oxidator' : ''}</span><span class="or-arrow">→</span><span class="or-vw">${esc(r.voorwaarde || '')}</span></div>`;
   if (r.type === 'verbranding') h += `<div class="or-kol"><p class="or-vgl">${r.volledig ? 'CO₂ + H₂O' : 'CO + H₂O'}</p></div>`;
@@ -115,15 +133,15 @@ function toonVrij() {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'Reactietypen', r: () => M.additie(M.alkeen(2, 1), 'Br2'), p: 'Bij organische reacties onderscheid je een paar <b>reactietypen</b>: substitutie, additie, eliminatie, kraken, verbranding en condensatie. Aan de beginstof en de producten zie je welk type het is. Rechts: etheen + broom.'},
-  {t: 'Substitutie', r: () => M.substitutie(M.alkaan(3), 'Cl'), p: 'Bij <b>substitutie</b> wordt een H-atoom vervangen door een ander atoom. Een alkaan reageert onder invloed van licht met chloor of broom: C₃H₈ + Cl₂ → C₃H₇Cl + HCl. Er kunnen verschillende producten ontstaan, afhankelijk van welk H-atoom wordt vervangen.'},
-  {t: 'Additie', r: () => M.additie(M.alkeen(3, 1), 'Br2'), p: 'Bij <b>additie</b> koppelt een molecuul aan een dubbele binding. De C=C wordt een enkele binding en de twee moleculen worden samen één molecuul. Broom adderen: broomwater ontkleurt. Zo toon je onverzadigde verbindingen aan.'},
-  {t: 'Additie van H₂, HX en H₂O', r: () => M.additie(M.alkeen(3, 1), 'H2O'), p: 'Ook H₂ (harden), HCl, HBr en H₂O kunnen adderen. Bij H₂O ontstaat een alkanol. Is het alkeen niet symmetrisch, dan kunnen twee producten ontstaan: propeen + water geeft propaan-1-ol of propaan-2-ol. Er ontstaat vooral propaan-2-ol: de OH-groep komt vooral op het C-atoom dat aan de meeste andere C-atomen vastzit. Waarom dat zo is, zie je (vwo) bij Reactiemechanismen.'},
-  {t: 'Eliminatie', r: () => M.eliminatie(M.alkanol(4, 2)), p: '<b>Eliminatie</b> is het omgekeerde van additie: uit een alkanol wordt H₂O afgesplitst en er ontstaat een C=C. Uit butaan-2-ol kan but-1-een of but-2-een ontstaan.'},
-  {t: 'Kraken', r: () => M.kraken(10, 3), p: 'Bij <b>kraken</b> worden lange alkanen bij hoge temperatuur gesplitst in kortere moleculen. Omdat er H-atomen tekort zijn, ontstaat altijd minstens één alkeen: C₁₀H₂₂ → C₇H₁₆ + C₃H₆. Zo maakt de industrie benzine en grondstoffen voor plastic.'},
-  {t: 'Verbranding', r: () => M.verbranding(M.alkaan(3)), p: 'Bij <b>volledige verbranding</b> ontstaan CO₂ en H₂O. Kloppend maken: eerst C (met CO₂), dan H (met H₂O), dan O (met O₂). C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Bij te weinig zuurstof ontstaan CO of roet (C): <b>onvolledige verbranding</b>.'},
-  {t: 'Condensatie', r: () => M.additie(M.alkeen(2, 1), 'H2O'), p: 'Bij <b>condensatie</b> koppelen twee moleculen en komt een klein molecuul vrij, meestal water. Verestering is een condensatiereactie; de omgekeerde reactie is hydrolyse. Dit oefen je in het lab <a href="../polymeren/">Polymeren</a>.'},
-  {t: 'Oxidatie van alkanolen', vwo: true, r: () => M.oxidatie(M.alkanol(3, 1)), p: 'Een alkanol kan reageren met een oxidator (zoals aangezuurd kaliumdichromaat). Een <b>primair</b> alkanol (OH aan het eind) wordt eerst een aldehyde en daarna een alkaanzuur. Een <b>secundair</b> alkanol wordt een keton. Een <b>tertiair</b> alkanol reageert niet.'},
+  {id: 't-typen', t: 'Reactietypen', r: () => M.additie(M.alkeen(2, 1), 'Br2'), p: 'Bij organische reacties onderscheid je een paar <b>reactietypen</b>: substitutie, additie, eliminatie, kraken, verbranding en condensatie. Aan de beginstof en de producten zie je welk type het is. Rechts: etheen + broom.'},
+  {id: 't-substitutie', t: 'Substitutie', r: () => M.substitutie(M.alkaan(3), 'Cl'), p: 'Bij <b>substitutie</b> wordt een H-atoom vervangen door een ander atoom. Een alkaan reageert onder invloed van licht met chloor of broom: C₃H₈ + Cl₂ → C₃H₇Cl + HCl. Er kunnen verschillende producten ontstaan, afhankelijk van welk H-atoom wordt vervangen.'},
+  {id: 't-additie', t: 'Additie', r: () => M.additie(M.alkeen(3, 1), 'Br2'), p: 'Bij <b>additie</b> koppelt een molecuul aan een dubbele binding. De C=C wordt een enkele binding en de twee moleculen worden samen één molecuul. Broom adderen: broomwater ontkleurt. Zo toon je onverzadigde verbindingen aan.'},
+  {id: 't-hx', t: 'Additie van H₂, HX en H₂O', r: () => M.additie(M.alkeen(3, 1), 'H2O'), p: 'Ook H₂ (harden), HCl, HBr en H₂O kunnen adderen. Bij H₂O ontstaat een alkanol. Is het alkeen niet symmetrisch, dan kunnen twee producten ontstaan: propeen + water geeft propaan-1-ol of propaan-2-ol. Er ontstaat vooral propaan-2-ol: de OH-groep komt vooral op het C-atoom dat aan de meeste andere C-atomen vastzit. Waarom dat zo is, zie je (vwo) bij Reactiemechanismen.'},
+  {id: 't-eliminatie', t: 'Eliminatie', r: () => M.eliminatie(M.alkanol(4, 2)), p: '<b>Eliminatie</b> is het omgekeerde van additie: uit een alkanol wordt H₂O afgesplitst en er ontstaat een C=C. Uit butaan-2-ol kan but-1-een of but-2-een ontstaan.'},
+  {id: 't-kraken', t: 'Kraken', r: () => M.kraken(10, 3), p: 'Bij <b>kraken</b> worden lange alkanen bij hoge temperatuur gesplitst in kortere moleculen. Omdat er H-atomen tekort zijn, ontstaat altijd minstens één alkeen: C₁₀H₂₂ → C₇H₁₆ + C₃H₆. Zo maakt de industrie benzine en grondstoffen voor plastic.'},
+  {id: 't-verbranding', t: 'Verbranding', r: () => M.verbranding(M.alkaan(3)), p: 'Bij <b>volledige verbranding</b> ontstaan CO₂ en H₂O. Kloppend maken: eerst C (met CO₂), dan H (met H₂O), dan O (met O₂). C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Bij te weinig zuurstof ontstaan CO of roet (C): <b>onvolledige verbranding</b>.'},
+  {id: 't-condensatie', t: 'Condensatie', r: () => M.verestering(2, 2), p: 'Bij <b>condensatie</b> koppelen twee moleculen en komt een klein molecuul vrij, meestal water. Verestering is een condensatiereactie; de omgekeerde reactie is hydrolyse. Dit oefen je in het lab <a href="../polymeren/">Polymeren</a>.'},
+  {id: 't-oxidatie', t: 'Oxidatie van alkanolen', vwo: true, r: () => M.oxidatie(M.alkanol(3, 1)), p: 'Een alkanol kan reageren met een oxidator (zoals aangezuurd kaliumdichromaat). Een <b>primair</b> alkanol (OH aan het eind) wordt eerst een aldehyde en daarna een alkaanzuur. Een <b>secundair</b> alkanol wordt een keton. Een <b>tertiair</b> alkanol reageert niet.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || isVwo());
 let W = 0;
@@ -133,6 +151,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Herken het type</h2><ul>
     <li><b>Substitutie:</b> alkaan + halogeen → halogeenalkaan + HX.</li><li><b>Additie:</b> C=C + X₂ of HX → de twee moleculen worden één molecuul, C=C verdwijnt.</li>
@@ -142,6 +161,15 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  if (stap.vwo && !isVwo()) zetNiveau('vwo');
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(walk().indexOf(stap)); renderUitleg();
+  const kop = $('#left .wstep h3'); if (kop) { kop.tabIndex = -1; kop.focus(); }
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -340,4 +368,4 @@ function renderResultaat() {
 
 /* ---------- start ---------- */
 zetNiveau(NIV);
-zetTab(TAB);
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

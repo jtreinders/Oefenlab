@@ -4,6 +4,7 @@
 import {voertuigDefs, teken, wielHoek, MATEN} from '../../gedeeld/voertuigen.js';
 import {bereidBeeldVoor, rustigeAchtergrond, beeldDefs, ondergrond, railDetails, voertuigBeeld} from './beeld.js';
 import {beweging, soort, flitsen, stap, getal, leesGetal, klopt} from './model.js';
+import {HELLING, RIJDEN, STILSTAAN, hellingMarkering} from './uitleg-grafiek.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -40,7 +41,7 @@ function zetBeeld(key, o = {}) {
   const S = SCEN[key];
   const vb = o.vb ?? S.vb, hoek = o.hoek ?? S.hoek, a = o.a ?? (hoek != null ? versnHoek(hoek) : S.a), h = o.h ?? S.h, T = o.T ?? (S.val ? valTijd(h, a, vb) : S.T), dt = o.dt ?? S.dt;
   stopSpel();
-  P = {key, S, vb, a, T, dt, h, hoek, m: beweging({vb, a, T}), t: Math.min(o.t ?? 0, T), tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label};
+  P = {key, S, vb, a, T, dt, h, hoek, m: beweging({vb, a, T}), t: Math.min(o.t ?? 0, T), tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label, helling: !!o.helling};
   P.fl = flitsen(T, dt);
   // schaal: past de hele beweging in beeld (met een nette meetlat)
   const sMax = Math.max(P.m.sEind, S.val ? 1 : 2);
@@ -175,15 +176,16 @@ function tekenGrafiek() {
   if (tEnd > 0) s += `<path d="${d}" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linejoin="round"/>`;
   if (toonFlitsen && gTyp !== 'at') P.fl.filter(t => t <= tEnd + 1e-9).forEach(t => s += `<circle cx="${X(t)}" cy="${Y(f(t))}" r="4.5" fill="#fff" stroke="#c2410c" stroke-width="2"/>`);
   if (tEnd > 0) s += `<circle cx="${X(tEnd)}" cy="${Y(f(tEnd))}" r="6" fill="#c2410c"/>`;
+  if (P.helling && gTyp === 'st') s += hellingMarkering(m, tEnd, X, Y);
   $('#grafiek').innerHTML = s;
-  $('#grafiek').setAttribute('aria-label', `${{st: '(s,t)', vt: '(v,t)', at: '(a,t)'}[gTyp]}-diagram van ${P.S.naam}`);
+  $('#grafiek').setAttribute('aria-label', `${{st: '(s,t)', vt: '(v,t)', at: '(a,t)'}[gTyp]}-diagram van ${P.label || P.S.naam}${P.helling && gTyp === 'st' && tEnd >= 4 ? '. Twee gemarkeerde punten: 10 meter bij 2 seconden en 14 meter bij 4 seconden.' : ''}`);
 }
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
 
 /* ---------- tabbladen ---------- */
 let TAB = 'vrij';
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
-function kiesTab(t) { TAB = t; stopSpel(); P = null; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); render(); }
+function kiesTab(t) { if (TAB === 'uitleg' && t !== 'uitleg') clearTimeout(speelAlles); TAB = t; stopSpel(); P = null; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); render(); }
 function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q); $('#score').hidden = !(TAB === 'oefen' && Q); ({oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg})[TAB](); }
 
 /* =====================================================================
@@ -363,7 +365,8 @@ function renderVraag() {
   else $(`form[data-f="${Q.stap}"]`).addEventListener('submit', e => {
     e.preventDefault(); const inp = e.target.querySelector('input'), v = leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
-    if (klopt(v, st.a, st.tol)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
+    /* vmbo-marge van minstens 5 % (audit Vakinhoud, besluit JT 24-12-2026); 0 of het verkeerde teken is nooit goed */
+    if (klopt(v, st.a, Math.max(st.tol ?? 0, Math.abs(st.a) * .05)) && (st.a === 0 || v * st.a > 0)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
   });
 }
 function toonVerder() {
@@ -478,8 +481,8 @@ function vrijTabel() {
 const WALK = [
   {t: '1. Een beweging vastleggen', p: 'Met een flitslamp maak je in het donker steeds na dezelfde tijd een foto. Op één foto zie je dan het voertuig op een paar plekken: een <b>stroboscoopfoto</b>. Met een video kan het ook: je kijkt beeld voor beeld terug.', b: ['scooter', {}], g: 'st'},
   {t: '2. Van foto naar tabel en (s,t)-diagram', p: 'Bij elke foto noteer je de tijd t en de afstand s vanaf de start. Uit die tabel teken je het <b>(s,t)-diagram</b>: de afstand uitgezet tegen de tijd.', b: ['auto', {}], g: 'st'},
-  {t: '3. Gemiddelde snelheid', p: '<span class="formule">v<sub>gem</sub> = s / t</span><br>De auto legt 56 m af in 4 s. v<sub>gem</sub> = 56 / 4 = 14 m/s. Van m/s naar km/h: × 3,6. Dus 14 m/s = 50,4 km/h. Terug: ÷ 3,6.', b: ['auto', {}], g: 'st'},
-  {t: '4. Eenparig: constante snelheid', p: 'De foto’s liggen op <b>gelijke afstanden</b>. Het (s,t)-diagram is een schuine rechte lijn, het (v,t)-diagram een horizontale lijn. Dan is v op elk moment gelijk aan v<sub>gem</sub>.', b: ['hardloper', {}], g: 'vt'},
+  {t: '3. Gemiddelde snelheid uit de grafiek', p: 'De hoogte van de lijn geeft de <b>plaats</b> aan, niet de snelheid. Lees twee punten van de remmende auto af: op t = 2 s is s = 10 m; op t = 4 s is s = 14 m. Hij rijdt dus 4 m in 2 s. De stippellijn is de gemiddelde helling tussen de punten.<br><span class="formule">v<sub>gem</sub> = Δs / Δt = (14 − 10) / (4 − 2) = 2 m/s</span><br>Omrekenen: 2 × 3,6 = 7,2 km/h. Terug: ÷ 3,6.', b: ['auto', HELLING], g: 'st', eindbeeld: true, caption: 'De blauwe driehoek toont het verschil in tijd en plaats. Gebruik Terugkijken om de twee meetpunten te bekijken.'},
+  {t: '4. Eenparig: constante snelheid', p: 'De foto’s liggen op <b>gelijke afstanden</b>. Bij rijden met constante snelheid loopt de (s,t)-lijn schuin en is de (v,t)-lijn horizontaal. Dan is v op elk moment gelijk aan v<sub>gem</sub>. Een horizontale lijn betekent alleen dat de grootheid op de verticale as niet verandert.', b: ['auto', RIJDEN], g: 'vt', vergelijk: true},
   {t: '5. Versnelling', p: 'Neemt de snelheid elke seconde evenveel toe, dan is de beweging <b>eenparig versneld</b>. De snelheidstoename per seconde is de versnelling: <span class="formule">a = Δv / t</span>, in m/s². De scooter gaat in 5 s van 0 naar 10 m/s: a = 2 m/s².', b: ['scooter', {}], g: 'vt'},
   {t: '6. Eenparig versneld rekenen', p: '<span class="formule">v<sub>e</sub> = v<sub>b</sub> + a · t</span><br>De afstand in twee stappen: eerst <span class="formule">v<sub>gem</sub> = (v<sub>b</sub> + v<sub>e</sub>) / 2</span>, dan <span class="formule">s = v<sub>gem</sub> · t</span>. Het (s,t)-diagram is een halve dalparabool. Een karretje op een iets schuine luchtkussenbaan beweegt zo.', b: ['karretje', {}], g: 'st'},
   {t: '7. De valbeweging', p: 'Zonder luchtweerstand valt alles eenparig versneld met de <b>valversnelling g = 9,8 m/s²</b> (in opgaven 10 m/s²). Zwaar en licht vallen even snel. Kijk: de foto’s komen steeds verder uit elkaar.', b: ['bal', {}], g: 'vt'},
@@ -487,18 +490,36 @@ const WALK = [
   {t: '9. Drie bewegingen, drie grafieken', p: '<div class="drie"><div><b>eenparig</b><br>(s,t): rechte lijn<br>(v,t): horizontaal<br>(a,t): a = 0</div><div><b>versneld</b><br>(s,t): steeds steiler<br>(v,t): rechte lijn omhoog<br>(a,t): boven de as</div><div><b>vertraagd</b><br>(s,t): steeds vlakker<br>(v,t): rechte lijn omlaag<br>(a,t): onder de as</div></div>Wissel onder het beeld tussen (s,t), (v,t) en (a,t).', b: ['fietser', {}], g: 'at'},
 ];
 let W = 0, speelAlles = null;
-function renderUitleg() {
+function renderUitleg(nieuwBeeld = false) {
   const w = WALK[W];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${w.vergelijk ? `<section aria-labelledby="vergelijk-vraag"><p id="vergelijk-vraag"><b>Controleer:</b> In welke grafiek betekent een horizontaal stuk boven nul dat de auto stilstaat?</p><div class="actions"><button type="button" class="btn sec" id="wplaats">Plaats (s,t)</button><button type="button" class="btn sec" id="wsnelheid">Snelheid (v,t)</button></div><div class="fb" id="wvergelijk-fb" aria-live="polite"></div></section>` : ''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>De formules</h2><p><span class="formule">v<sub>gem</sub> = s / t</span> <span class="formule">a = Δv / t</span> <span class="formule">v<sub>e</sub> = v<sub>b</sub> ± a · t</span> <span class="formule">s = v<sub>gem</sub> · t</span></p><p class="small">m/s → km/h: × 3,6 · km/h → m/s: ÷ 3,6 · g = 9,8 m/s² (in opgaven 10 m/s²)</p></section>`;
-  const ga = i => { clearTimeout(speelAlles); W = i; const x = WALK[W]; zetBeeld(x.b[0], {...x.b[1], g: x.g, t: 0}); toonFlitsen = true; caption(x.t.replace(/^\d+\. /, ''), 'Het beeld speelt de beweging af.'); renderUitleg(); speel(); };
+    <section class="card"><h2>De formules</h2><p><span class="formule">v<sub>gem</sub> = Δs / Δt</span> <span class="formule">a = Δv / t</span> <span class="formule">v<sub>e</sub> = v<sub>b</sub> ± a · t</span> <span class="formule">s = v<sub>gem</sub> · t</span></p><p class="small">m/s → km/h: × 3,6 · km/h → m/s: ÷ 3,6 · g = 9,8 m/s² (in opgaven 10 m/s²)</p></section>`;
+  const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(true); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 9000); }; door(); };
-  if (!P || P.key !== w.b[0]) { zetBeeld(w.b[0], {g: w.g, t: 0}); speel(); }
+  if (w.vergelijk) {
+    const vergelijk = plaats => {
+      clearTimeout(speelAlles);
+      const geval = plaats ? STILSTAAN : RIJDEN;
+      zetBeeld('auto', {...geval, g: plaats ? 'st' : 'vt', t: geval.T});
+      const tekst = plaats ? 'Goed. Vanaf 2 s blijft de plaats 4 m. De auto staat stil.' : 'Niet goed. De snelheid blijft 2 m/s: de auto rijdt door. Kijk naar de (s,t)-grafiek om stilstand te herkennen.';
+      const fb = $('#wvergelijk-fb'); fb.className = 'fb ' + (plaats ? 'good' : 'bad'); fb.textContent = tekst;
+      caption(geval.label, plaats ? 'Het horizontale stuk in de plaats-tijdgrafiek betekent stilstand.' : 'De horizontale snelheid-tijdgrafiek betekent constante snelheid, niet stilstand.');
+    };
+    $('#wplaats').onclick = () => vergelijk(true);
+    $('#wsnelheid').onclick = () => vergelijk(false);
+  }
+  if (nieuwBeeld || !P || P.key !== w.b[0]) {
+    toonFlitsen = true;
+    zetBeeld(w.b[0], {...w.b[1], g: w.g, t: w.eindbeeld ? (w.b[1].T ?? SCEN[w.b[0]].T) : 0});
+    caption(w.t.replace(/^\d+\. /, ''), w.caption || 'Het beeld speelt de beweging af.');
+    if (!w.eindbeeld) speel();
+  }
 }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click(); });

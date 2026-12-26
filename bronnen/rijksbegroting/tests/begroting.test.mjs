@@ -43,3 +43,25 @@ test('uitdagingen zijn haalbaar binnen de schuifjes (±25%)', () => {
     assert.ok(bereken(niv, { zorg: 10, btw: 10, vpb: 10 }).saldoPct >= -3, 'meer zorg binnen 3%');
   }
 });
+
+test('fictieve saldokaarten onderscheiden bezuiniging van begrotingsoverschot',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const app=readFileSync(new URL('../../../site/maatschappijleer/rijksbegroting/index.html',import.meta.url),'utf8');
+  const bron=app.slice(app.indexOf('function saldoVoorbeeld()'),app.indexOf('const WALK='));
+  const kaarten=new Function(bron+'return saldoVoorbeeld();')();
+  assert.match(kaarten,/Saldo: 100 − 110 = −10/);
+  assert.match(kaarten,/Saldo: 100 − 105 = −5/);
+  assert.match(kaarten,/Tekort: 10/);
+  assert.match(kaarten,/Tekort: 5/);
+  assert.match(kaarten,/geen overschot/);
+  assert.match(kaarten,/100 − 100 = 0/);
+  const svgs=[...kaarten.matchAll(/<svg .*?<\/svg>/gs)].map(m=>m[0]);
+  assert.equal(svgs.length,2);
+  const breed=s=>[...s.matchAll(/width="([^"]+)" height="22" rx="2"/g)].map(m=>Number(m[1]));
+  const [ink1,uit1]=breed(svgs[0]),[ink2,uit2]=breed(svgs[1]);
+  assert.equal(ink1,ink2);
+  assert.ok(Math.abs((uit1-ink1)-16.5)<1e-8);
+  assert.ok(Math.abs((uit2-ink2)-8.25)<1e-8);
+  assert.match(app, /t:'Tekort en schuld',voorbeeld:true/);
+  assert.match(app,/w\.voorbeeld\?saldoVoorbeeld\(\):''/);
+});

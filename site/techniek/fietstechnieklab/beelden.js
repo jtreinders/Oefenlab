@@ -1,31 +1,39 @@
-import {color,bicycle} from './tekenen.js';
-import {bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
+import {color,bicycle,ratelstraal} from './tekenen.js';
+import {gearing,bikeBrake,dynamics,ebike,elevation,ride} from './proeven.js';
 import {clamp} from './model.js';
 const {ink,metal,dark,paper,motion,force,electric,gold}=color;
 const TAU=Math.PI*2;
 
-function chainLoop(d, front, rear, phase, shift, derailleur){
+// Eén schakel is overal even lang: de straal van elk tandwiel volgt uit het aantal tanden.
+const STRAAL=1.5, SCHAKEL=TAU*STRAAL;
+
+// Ketting als riem om schijven [x, y, straal, draairichting (1 = rechtsom, −1 = linksom)], in de looprichting.
+// Elk recht stuk raakt beide schijven; zo kloppen de lus en de draairichting altijd met elkaar.
+export function kettingpad(schijven){
+  const n=schijven.length, van=[], naar=[];
+  schijven.forEach(([x1,y1,r1,d1],i)=>{
+    const [x2,y2,r2,d2]=schijven[(i+1)%n];
+    const dx=x2-x1,dy=y2-y1,k=d1*r1-d2*r2,dd=dx*dx+dy*dy,l=Math.sqrt(dd-k*k);
+    const ux=(l*dx-k*dy)/dd,uy=(l*dy+k*dx)/dd;
+    van[i]=Math.atan2(-d1*ux,d1*uy);
+    naar[(i+1)%n]=Math.atan2(-d2*ux,d2*uy);
+  });
+  const punten=[];
+  schijven.forEach(([x,y,r,d],i)=>{
+    const boog=(((van[i]-naar[i])*d)%TAU+TAU)%TAU, stappen=Math.max(1,Math.ceil(boog/0.12));
+    for(let j=0;j<=stappen;j++){const a=naar[i]+d*boog*j/stappen;punten.push([x+r*Math.cos(a),y+r*Math.sin(a)]);}
+  });
+  return punten;
+}
+
+function chainLoop(d, schijven, phase){
   const {ctx}=d;
-  const dx=270;
-  const tangent=Math.acos((rear-front)/dx);
-  const path=new Path2D();
-  const point=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
-  const a=-tangent,b=tangent;
-  path.moveTo(...point(490,185,front,a));
-  path.arc(490,185,front,a,b);
-  const end=point(220,185,rear,b);
-  if(derailleur){
-    path.lineTo(269,270+shift);
-    path.quadraticCurveTo(256,279+shift,253,257+shift);
-    path.lineTo(222,268+shift);
-    path.quadraticCurveTo(220,297+shift,200,282+shift);
-    path.lineTo(end[0],end[1]);
-  }else path.lineTo(end[0],end[1]);
-  path.arc(220,185,rear,b,TAU+a);
-  path.closePath();
-  ctx.strokeStyle=dark;ctx.lineWidth=8;ctx.stroke(path);
-  ctx.save();ctx.setLineDash([7,5]);ctx.lineDashOffset=-phase*3;
-  ctx.strokeStyle='#c9d6dd';ctx.lineWidth=4.5;ctx.stroke(path);
+  const punten=kettingpad(schijven);
+  const lengte=punten.reduce((som,[x,y],i)=>{const [a,b]=punten[(i+1)%punten.length];return som+Math.hypot(a-x,b-y);},0);
+  const schakel=lengte/Math.round(lengte/SCHAKEL);
+  d.stroke(punten,dark,8,true);
+  ctx.save();ctx.setLineDash([schakel*0.58,schakel*0.42]);ctx.lineDashOffset=-(phase%1)*schakel;
+  d.stroke(punten,'#c9d6dd',4.5,true);
   ctx.restore();
 }
 
@@ -36,13 +44,16 @@ function drivetrain(d,p,s,outside,derailleur){
     d.text(143,320,'Achterwiel');d.text(482,320,'Voorwiel');
     return;
   }
-  const front=41+s.front*0.65;
-  const rear=15+s.rear*1.12;
+  const front=s.front*STRAAL, rear=s.rear*STRAAL;
+  // De kooi met twee wieltjes van elf tanden: boven het leidwieltje, onder het spanwieltje.
+  const klein=11*STRAAL, leid=[232,185+rear+klein+7], span=[leid[0]+17,leid[1]+44];
+  const schijven=[[490,185,front,1],...(derailleur?[[...span,klein,1],[...leid,klein,-1]]:[]),[220,185,rear,1]];
+  const boven=x=>185-rear-(front-rear)*(x-220)/270;
   d.stroke([[154,185],[555,185]],'#adc0d0',2);
   d.part(1,()=>{
     if(derailleur){
-      d.gear(207,185,55,32,s.wheel,'#b5c7d6');
-      d.gear(214,185,44,24,s.wheel,'#c7d5e0');
+      d.gear(207,185,44,32,s.wheel,'#b5c7d6');
+      d.gear(214,185,32,24,s.wheel,'#c7d5e0');
     }
     d.gear(220,185,rear-4,Math.round(s.rear),s.wheel);
     d.label(195,153,82,103,derailleur?'Cassette':'Achtertandwiel');
@@ -56,20 +67,28 @@ function drivetrain(d,p,s,outside,derailleur){
     d.label(529,137,537,103,'Voorblad');
   });
   d.part(derailleur?2:3,()=>{
-    const shift=(s.rear-18)*1.05;
     if(derailleur){
-      d.stroke([[176,207],[194,246],[213,278+shift],[266,258+shift]],dark,9);
-      d.gear(213,278+shift,12,11,-s.angle);
-      d.gear(266,258+shift,12,11,-s.angle);
-      d.label(214,283+shift,237,318,'Derailleur');
-      d.arrow(296,285,296,285+shift,motion);
+      // De arm (parallellogram) schuift de kooi onder het gekozen kransje.
+      d.stroke([[176,207],[196,leid[1]-22],leid],dark,9);
+      d.label(186,227,62,250,'Derailleur');
     }
-    d.label(349,derailleur?267+shift*0.6:244,376,309,'Retourzijde',motion);
+    const [vx,vy]=derailleur?[span[0],span[1]+klein]:[220,185+rear];
+    d.label(400,vy+(185+front-vy)*(400-vx)/(490-vx),420,328,'Retourzijde',motion);
   });
   d.part(derailleur?3:2,()=>{
-    chainLoop(d,front,rear,s.chain,derailleur?(s.rear-18)*1.05:0,derailleur);
-    d.arrow(305,106,300+clamp(p.pedal/6,0,90),106,force);
-    d.label(343,135,301,72,'Trekzijde',force);
+    chainLoop(d,schijven,s.chain);
+    // Spanning in de trekzijde: het verschil tussen beide kettingdelen, bij de kettingproef plus de spanning in de retourzijde.
+    const trek=gearing(s.front,s.rear,0,0.7,p.pedal).pull*(derailleur?1:1.04);
+    d.krachten([trek],90)(305,106,trek,0);
+    d.label(343,boven(343),301,72,'Trekzijde',force);
+  });
+  if(derailleur)d.part(4,()=>{
+    // De ketting loopt achter het spanwieltje en voor het leidwieltje langs: het leidwieltje draait dus andersom.
+    const draai=s.chain/11*TAU;
+    d.gear(...leid,klein-4,11,-draai);
+    d.gear(...span,klein-4,11,draai);
+    d.stroke([leid,span],dark,7);
+    d.label((leid[0]+span[0])/2,(leid[1]+span[1])/2,266,322,'Kooi');
   });
 }
 
@@ -105,13 +124,19 @@ function gearbox(d,p,s,outside){
       const phi=a+i*0.07;
       return [x+132*Math.cos(phi),y-132*Math.sin(phi)];
     });
-    if(p.mode===2)marks.reverse();
+    // Ring en drager draaien in elke stand rechtsom: boven naar rechts, onder naar links.
+    marks.reverse();
     d.flow(marks,s.ring*5,force);
     d.arrow(...marks.at(-3),...marks.at(-1),force);
-    d.arrow(p.mode===2?x+37:x+66,y+57,p.mode===2?x+66:x+37,y+57,motion);
+    d.arrow(x+66,y+57,x+37,y+57,motion);
   }
   d.arrow(480,159,480+Math.min(90,p.torque*1.2),159,force);
   d.text(478,143,['Ring → drager','Directe koppeling','Drager → ring'][p.mode],force);
+}
+
+function veer(d,[x1,y1],[x2,y2]){
+  const l=Math.hypot(x2-x1,y2-y1),nx=(y1-y2)/l*3.5,ny=(x2-x1)/l*3.5;
+  d.stroke(Array.from({length:8},(_,i)=>{const k=i/7,z=i===0||i===7?0:i%2?1:-1;return [x1+(x2-x1)*k+nx*z,y1+(y2-y1)*k+ny*z];}),gold,2);
 }
 
 function freewheel(d,p,s,outside){
@@ -124,16 +149,25 @@ function freewheel(d,p,s,outside){
     return;
   }
   const x=284,y=196;
-  d.part(0,()=>{d.gear(x,y,114,p.engagement,s.inner,'#bcccda',true,true);d.label(197,102,98,72,'Ratelring');});
+  // Stand van de ratelring ten opzichte van de pallen, in tanden. Bij aandrijven staat de steile kant tegen de pal.
+  const steek=TAU/p.engagement, tand=p.mode?(s.inner-s.outer)/steek:0;
+  const tip=0.12, ring=s.outer+tand*steek+tip;
+  const f=((-tand)%1+1)%1, raak=ratelstraal(114,p.engagement,f);
+  d.part(0,()=>{d.gear(x,y,114,p.engagement,ring,'#bcccda',true,true);d.label(197,102,98,72,'Ratelring');});
   d.part(2,()=>{
-    d.at(x,y,s.outer,()=>{d.disk(0,0,73,metal);d.disk(0,0,25,paper);d.stroke([[0,0],[65,0]],dark,5);});
+    d.at(x,y,s.outer,()=>{d.disk(0,0,86,metal);d.disk(0,0,25,paper);d.stroke([[0,0],[65,0]],dark,5);});
     d.label(275,230,106,306,'Vrijlooplichaam');
   });
   d.part(1,()=>{
     if(!p.type){
-      for(let i=0;i<3;i++)d.at(x,y,s.outer+i*TAU/3,()=>{
-        d.disk(60,0,8,dark);d.stroke([[60,-8],[103-climb*14,4],[101-climb*14,12],[60,8]],ink,2,true,'#e2af6a');
-        d.spring(78,-18,0,gold);
+      // De pal scharniert op het vrijlooplichaam. De punt volgt de tand; een veer duwt hem naar buiten.
+      for(let i=0;i<3;i++)d.at(x,y,s.outer+Math.round(i*p.engagement/3)*steek,()=>{
+        const punt=[(raak-1)*Math.cos(tip),(raak-1)*Math.sin(tip)], as=[74*Math.cos(-0.36),74*Math.sin(-0.36)];
+        const rug=[(raak-9)*Math.cos(tip-0.01),(raak-9)*Math.sin(tip-0.01)];
+        const m=[(punt[0]+as[0])/2,(punt[1]+as[1])/2];
+        veer(d,[72*Math.cos(0.12),72*Math.sin(0.12)],[m[0]+2,m[1]+6]);
+        d.stroke([[as[0]+7,as[1]-4],punt,rug,[as[0]-3,as[1]+8]],ink,1.8,true,'#e2af6a');
+        d.disk(...as,6,dark);
       });
       d.label(337,222,462,263,'Geveerde pallen',gold);
     }else{
@@ -158,8 +192,9 @@ function brakes(d,p,s,outside){
   const a=bikeBrake(p);
   if(outside){
     bicycle(d,134,250,1.38,s.angle,s.angle,0);
-    d.arrow(513,231,513,233+Math.min(80,a.frontLoad/11),force);
-    d.arrow(134,231,134,233+Math.min(80,(p.mass*9.81-a.frontLoad)/11),force);
+    const achter=p.mass*9.81-a.frontLoad, pijl=d.krachten([a.frontLoad,achter],80);
+    pijl(513,231,0,a.frontLoad);
+    pijl(134,231,0,achter);
     d.label(514,205,490,123,'Rempunt');
     return;
   }
@@ -209,7 +244,7 @@ function brakes(d,p,s,outside){
       d.label(452,69,485,62,'Remkabel');
     }
   });
-  d.part(3,()=>{d.arrow(227,267,227,268+Math.min(59,a.frontLoad/15),force);d.text(242,342,'Remmen: meer gewicht op het voorwiel',force);});
+  d.part(3,()=>{d.krachten([a.frontLoad],59)(227,267,0,a.frontLoad);if(p.lever)d.text(396,280,'Pijl remblok: niet op schaal',dark,13);d.text(242,342,'Remmen: meer gewicht op het voorwiel',force);});
 }
 
 function electricBike(d,p,s,outside){
@@ -220,6 +255,8 @@ function electricBike(d,p,s,outside){
     d.at(336,165,0.65,()=>{d.box(-53,-12,106,24,'#cbb7e9',electric);if(!outside)for(let i=-43;i<43;i+=15)d.box(i,-8,11,16,'#e7dcf6',electric,2);});
     d.label(331,163,305,71,'Accu',electric);
   });
+  // De ketting loopt mee met de trapas; bij een middenmotor helpt de motor op diezelfde trapas.
+  d.part(3,()=>chainLoop(d,[[290,262,21,1],[134,262,11,1]],s.angle*21/SCHAKEL));
   d.part(1,()=>{
     d.box(322,209,46,22,metal,electric);
     if(a.target>0)d.flow([[339,162],[343,218],[p.motor?134:290,258]],s.flow,electric);
@@ -230,7 +267,6 @@ function electricBike(d,p,s,outside){
     if(outside)d.disk(x,262,30,metal,electric,4);
     else d.motor(x,262,31,p.motor?s.wheel:s.angle);
     d.label(x,278,x+30,320,p.motor?'Naafmotor':'Middenmotor');
-    if(a.target>0&&!p.motor)d.arrow(259,272,179,272,motion);
   });
   d.part(3,()=>{d.disk(313,257,8,paper,electric,3);d.label(313,257,385,279,p.sensor?'Rotatiesensor':'Koppelsensor');});
   d.ctx.restore();
@@ -250,8 +286,9 @@ function lean(d,p,s,outside){
   });
   d.part(0,()=>{d.disk(gx,gy,7,gold,ink);d.label(gx,gy,59,101,'Zwaartepunt',gold);});
   d.part(1,()=>{
-    d.arrow(gx,gy,gx,gy+49,force);
-    d.arrow(x,y,x+Math.min(95,a.force/12),y,force);
+    const Fz=p.mass*9.81, pijl=d.krachten([Fz,a.force],90);
+    pijl(gx,gy,0,Fz);
+    pijl(x,y,a.force,0);
     d.stroke([[gx,gy],[x,y]],'#9f8491',1.5);
     d.text(54,334,'Zwaartekracht en bandkracht',force,14);
   });
@@ -263,7 +300,7 @@ function lean(d,p,s,outside){
     const angle=s.angle*0.62, px=cx+Math.cos(angle)*radius,py=cy+Math.sin(angle)*radius;
     d.at(px,py,angle+Math.PI/2,()=>{d.box(-12,-5,24,10,motion,motion);d.stroke([[9,-8],[9,8]],ink,3);});
     d.arrow(px,py,cx,cy,force,2);
-    d.text(459,289,'Bocht van boven',motion);
+    d.text(459,289,'Bocht van boven',motion);d.text(459,309,'Pijl geeft alleen de richting',dark,13);
   });
   d.part(2,()=>{
     if(outside)return;
@@ -288,12 +325,13 @@ function road(d,p,s,outside){
   d.disk(x,y,5,gold);
   if(outside)return;
   const a=ride(p,s.x);
+  const pijl=d.krachten([a.drag,a.roll,a.climb],80,'N',704,122);
   const parts=[['Lucht',a.drag,force],['Rol',a.roll,gold],['Helling',a.climb,motion]];
   parts.forEach(([name,value,ink],i)=>d.part(i,()=>{
     const x=105+i*220,y=76;
     d.text(x-38,y-15,name,ink);
     d.stroke([[x,y-8],[x,y+8]],dark);
-    d.arrow(x,y,x+clamp(-value*0.73,-80,80),y,ink);
+    pijl(x,y,-value,0,ink);
   }));
 }
 

@@ -319,12 +319,30 @@ function uitleg(r) {
    Naam nakijken
    ===================================================================== */
 const zonderCijfers = t => normaal(t).replace(/\d+(,\d+)*-?/g, '').replace(/-/g, '');
+/* Oudere schrijfwijzen van een naam: het plaatsnummer van de hoofdgroep of de dubbele binding vooraan
+   (propaan-2-ol → 2-propanol, but-2-een → 2-buteen, 3-methylbutaan-2-ol → 3-methyl-2-butanol) en enkele gewone namen. */
+const GEWOON = {ethaanzuur: ['azijnzuur'], methaanzuur: ['mierenzuur'], methaanamine: ['methylamine'], ethaanamine: ['ethylamine'],
+  'propaan-1-amine': ['propylamine', '1-propylamine'], 'propaan-2-amine': ['isopropylamine', '2-propylamine'], propanon: ['aceton'], 'propaan-2-on': ['aceton'],
+  'ethaan-1,2-diol': ['glycol'], 'propaan-1,2,3-triol': ['glycerol'], methanal: ['formaldehyde'], ethanal: ['aceetaldehyde']};
+export function oudereNamen(naam) {
+  const t = normaal(naam), uit = [...(GEWOON[t] || [])];
+  const stammen = STAM.filter(Boolean).sort((a, b) => b.length - a.length).join('|');
+  const m = t.match(new RegExp(`^(.*?)((?:cyclo)?(?:${stammen}))(aan|a|)-(\\d+(?:,\\d+)*)-([a-z]+)$`));
+  if (m) {
+    const [, voor, stam, tussen, nrs, uitgang] = m;
+    // butaan + ol → butanol (open lettergreep), butaan + diol → butaandiol, but + een → buteen
+    const lijf = tussen === 'aan' && /^[aeiou]/.test(uitgang) ? stam + 'an' : stam + tussen;
+    uit.push(`${voor}${voor && !voor.endsWith('-') ? '-' : ''}${nrs}-${lijf}${uitgang}`);
+  }
+  return uit.map(normaal);
+}
 export function controleerNaam(invoer, r) {
   const t = normaal(invoer);
   if (!t) return {goed: false, melding: 'Typ een naam.'};
   if (r.varianten.map(normaal).includes(t)) return {goed: true};
-  // Besluit JT (#1138): 2-propanol telt goed, net als in het correctievoorschrift havo 2023-I. Alleen voor deze stof.
-  if (t === normaal('2-propanol') && normaal(r.volledig) === normaal('propaan-2-ol')) return {goed: true};
+  // Besluit JT 24-12-2026 (audit Vakinhoud, vervangt de beperking uit #1138): de oudere schrijfwijze telt bij elke stof goed,
+  // met de melding welke naam de voorkeur heeft. 2-propanol, 2-buteen, 2-butanon, azijnzuur, methylamine.
+  if (r.varianten.some(v => oudereNamen(v).includes(t))) return {goed: true, ouder: true};
   // dezelfde naam met verkeerde nummers?
   for (const o of r.opties) {
     if (o.p === r.keten) continue;

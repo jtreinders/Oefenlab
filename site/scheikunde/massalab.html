@@ -335,6 +335,10 @@ function geomOf(f){
     const R=rng(hash(f)); const P=atoms.map(el=>({el,p:[R()*2-1,R()*2-1,R()*2-1]}));
     relax(P,[],{iter:500,center:1.2,minD:(i,j)=>(RAD[atoms[i]]+RAD[atoms[j]])*AF*1.02});
     pos=P.map(q=>q.p);
+    const el=Object.keys(m), a=el.find(e=>m[e]===2), b=el.find(e=>m[e]===3);
+    if(el.length===2&&a&&b){ // A₂B₃ (zoals Fe₂O₃): drie B op een rij, twee A in de kuilen. Zo zie je alle vijf atomen.
+      const st=2*Math.max(RAD[a],RAD[b])*AF*1.02, h=Math.sqrt(Math.max(.01,((RAD[a]+RAD[b])*AF*1.02)**2-st*st/4)); let ia=0,ib=0;
+      pos=atoms.map(e=>e===a?[(ia++-.5)*st,h,0]:[(ib++-1)*st,0,0]); }
   } else { const u=layoutSmiles(s.smiles,f); atoms=u.atoms; bonds=u.bonds; pos=u.pos; }
   pos=orient(pos);
   const A=atoms.map((el,i)=>({el,p:pos[i],r:RAD[el]*AF}));
@@ -528,7 +532,8 @@ const VB2=VB.filter(r=>r.L.length===2);
 const mvOf=(rx,i)=>rx.sol[i]*massOf(slots(rx)[i].f); // getal ervoor × molecuulmassa
 const show=x=>nl(x,Math.abs(x)<1?3:Math.abs(x)<10?2:1);
 const fmtM=(x,u)=>u==='kg'?nl(x,1):(Number.isInteger(x)?String(x):show(x));
-const okRel=(v,w)=>Number.isFinite(v)&&Math.abs(v-w)<=Math.max(.02*Math.abs(w),.051);
+/* Berekende massa uit een verhouding: vmbo-marge van 5 % (audit Vakinhoud, besluit JT 24-12-2026). Massa's optellen blijft streng. */
+const okRel=(v,w)=>Number.isFinite(v)&&v*w>0&&Math.abs(v-w)<=Math.max(.05*Math.abs(w),.051);
 const isBegin=(rx,i)=>i<rx.L.length;
 const ratioTxt=(rx,idxs)=>idxs.map(i=>uniF(slots(rx)[i].f)).join(' : ')+' = '+idxs.map(i=>nl(mvOf(rx,i))).join(' : ');
 
@@ -1020,7 +1025,7 @@ function stOmRest(n,sel){
     <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-omr"></div></section>`;
   if(done){ fbSet('#fb-omr','good','<b>Klopt!</b> '+txt); return; }
   wireInputs(sel);
-  $(sel+' .chk').onclick=()=>{ const v=num(q.vals.omr), ok=Number.isFinite(v)&&Math.abs(v-q.rest)<=Math.max(.02*q.react,.051); mark('omr',ok);
+  $(sel+' .chk').onclick=()=>{ const v=num(q.vals.omr), ok=Number.isFinite(v)&&Math.abs(v-q.rest)<=Math.max(.05*q.rest,.02*q.react,.051); mark('omr',ok);
     if(ok){ lock(sel); fbSet('#fb-omr','good','<b>Klopt!</b> '+txt); advance(); return; }
     q.mist++; fbSet('#fb-omr','bad',okRel(v,q.react)?'Dat is de massa die reageert. De overmaat is wat er overblijft: trek af van wat je had.':okRel(v,q.mExc)?'Dat is wat je had. Een deel daarvan reageert. Trek dat deel eraf.':'Nog niet goed. Overmaat = wat je had − wat reageert.');
     revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-omr','bad',txt); advance(); }); };

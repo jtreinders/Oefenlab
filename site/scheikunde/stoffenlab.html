@@ -182,7 +182,8 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .jarsmall svg{max-height:210px}
 .pswrap svg{width:100%;height:auto}
 .fm{white-space:nowrap}
-.v3d{position:relative;min-height:220px}
+.v3d{position:relative;min-height:220px;width:100%}
+.v3dfb svg{display:block;width:100%;max-width:440px;margin:0 auto}
 .v3d canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;border-radius:12px}
 .v3d canvas:active{cursor:grabbing}
 .v3d.on .v3dfb{display:none}
@@ -919,16 +920,18 @@ class GasBox{
     ctx.strokeStyle=ink; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(g.x0,10); ctx.lineTo(g.x0,g.yB); ctx.lineTo(g.x1,g.yB); ctx.lineTo(g.x1,10); ctx.stroke();
     if(!this.o.fixedV){ ctx.fillStyle='#9aa1a8'; ctx.fillRect(g.x0+2,g.yT-12,g.x1-g.x0-4,12); ctx.strokeRect(g.x0+2,g.yT-12,g.x1-g.x0-4,12); ctx.fillRect((g.x0+g.x1)/2-5,0,10,g.yT-12); }
     else { ctx.fillStyle='#9aa1a8'; ctx.fillRect(g.x0,g.yT-6,g.x1-g.x0,6); }
+    // leiding van het gas naar de manometer: onderin, dus bij elke stand van de zuiger op het gas aangesloten
+    if(this.o.showGauge){ const R=Math.min(38,W*.1), px=W*.87-R-7; ctx.beginPath(); ctx.moveTo(g.x1,g.yB-8); ctx.lineTo(px,g.yB-8); ctx.lineTo(px,H*.42); ctx.lineTo(W*.87-R,H*.42); ctx.stroke(); }
     // thermometer
     const tx=W*.7, tTop=40, tBot=H-40, f=Math.max(0,Math.min(1,(this.o.T-200)/500));
     ctx.fillStyle=cssv('--card')||'#fff'; ctx.fillRect(tx-6,tTop,12,tBot-tTop); ctx.strokeRect(tx-6,tTop,12,tBot-tTop);
     ctx.fillStyle='#e0393e'; ctx.fillRect(tx-3,tBot-(tBot-tTop)*f,6,(tBot-tTop)*f); ctx.beginPath(); ctx.arc(tx,tBot+8,9,0,7); ctx.fill(); ctx.stroke();
     // manometer
     if(this.o.showGauge){ const gx=W*.87, gy=H*.42, R=Math.min(38,W*.1); ctx.beginPath(); ctx.arc(gx,gy,R,0,7); ctx.fillStyle=cssv('--card')||'#fff'; ctx.fill(); ctx.stroke();
-      const pr=this.p()/(30*293), ang=Math.PI*.75+Math.min(1,pr/4)*Math.PI*1.5; for(let k=0;k<=8;k++){ const a=Math.PI*.75+k/8*Math.PI*1.5; ctx.beginPath(); ctx.moveTo(gx+Math.cos(a)*R*.78,gy+Math.sin(a)*R*.78); ctx.lineTo(gx+Math.cos(a)*R*.95,gy+Math.sin(a)*R*.95); ctx.lineWidth=1.5; ctx.stroke(); }
+      const pr=this.p()/(30*293), bereik=pr<=4?4:20, ang=Math.PI*.75+Math.min(1,pr/bereik)*Math.PI*1.5; for(let k=0;k<=8;k++){ const a=Math.PI*.75+k/8*Math.PI*1.5; ctx.beginPath(); ctx.moveTo(gx+Math.cos(a)*R*.78,gy+Math.sin(a)*R*.78); ctx.lineTo(gx+Math.cos(a)*R*.95,gy+Math.sin(a)*R*.95); ctx.lineWidth=1.5; ctx.stroke(); }
       ctx.strokeStyle='#e0393e'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx+Math.cos(ang)*R*.8,gy+Math.sin(ang)*R*.8); ctx.stroke(); ctx.strokeStyle=ink;
       ctx.fillStyle=ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.fillText('druk',gx,gy+R+16); if(this.o.pLabel) ctx.fillText(this.o.pLabel,gx,gy+R+32);
-      ctx.beginPath(); ctx.moveTo(g.x1,gy); ctx.lineTo(gx-R,gy); ctx.stroke(); }
+      ctx.font='10px sans-serif'; ctx.fillText('0',gx-R*.45,gy+R*.75); ctx.fillText(bereik+'×',gx+R*.42,gy+R*.75); }
   }
   loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; window.OefenlabAnimatie.frame(this.loop); }
 }
@@ -1012,19 +1015,23 @@ const rad=p=>({z:17,c:17,o:19,s:9,cl:8,w:10,a:12})[p.k]||7;
 /* zoomMix: hoe ziet het scheiden eruit als je heel ver inzoomt? t = 0..1 */
 function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
   const P=zParts(kind), n=P.length; let liq='', deco='', labs='', lev=50;
-  const tint={kleur:'rgba(155,89,201,.22)',thee:'rgba(185,99,31,.22)'}[kind]||'rgba(140,190,236,.25)';
+  const tint={kleur:'rgba(155,89,201,.22)'}[kind]||'rgba(140,190,236,.25)';
   const jit=(p,i)=>[Math.sin(t*26+i*1.7)*2.2,Math.cos(t*23+i*1.3)*2.2];
   const L=(x,y,s,anc='start',c='var(--ink)')=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="${anc}" fill="${c}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${s}</text>`;
   const pos=[];
+  const blad=(y,ry)=>`<ellipse cx="150" cy="${y}" rx="62" ry="${ry}" fill="#5aa84a" stroke="${INK}" stroke-width="2" opacity=".85"/>`;
   if(meth==='filtreren'){
     const holes=[40,100,160,220,270], top=y=>18+(y-60)/165*82;
-    liq=`<rect x="0" y="12" width="300" height="${(100*(1-t)).toFixed(1)}" fill="${tint}"/><rect x="0" y="${(236-90*t).toFixed(1)}" width="300" height="${(90*t).toFixed(1)}" fill="${kind==='kleur'||kind==='thee'?tint:'rgba(140,190,236,.25)'}"/>`;
+    const opp=12+110*t; // de vloeistof staat op het filter; het oppervlak zakt
+    liq=`<rect x="0" y="${opp.toFixed(1)}" width="300" height="${(122-opp).toFixed(1)}" fill="${tint}"/><rect x="0" y="${(236-90*t).toFixed(1)}" width="300" height="${(90*t).toFixed(1)}" fill="${tint}"/>`;
     deco=`<rect x="0" y="122" width="300" height="12" fill="#e9e3d2" stroke="${INK}" stroke-width="1.5"/>${holes.map(h=>`<rect x="${h-10}" y="121" width="20" height="14" fill="var(--card)"/>`).join('')}`;
     P.forEach((p,i)=>{ const y0=top(p.y), big=p.k==='z'||p.k==='c'; const d=i/n*.4, q=clamp01((t-d)/.55);
-      if(big){ pos.push([p.x,lerp(y0,104,q)]); return; }
+      if(big){ pos.push([p.x,Math.min(104,Math.max(lerp(y0,104,q),opp+16))]); return; }
+      if(p.leaf){ pos.push([p.x,88+(p.y-182)*.5]); return; } // niet geëxtraheerd: de smaakstoffen zitten nog in het blad
       const hx=holes.reduce((a,h)=>Math.abs(h-p.x)<Math.abs(a-p.x)?h:a,holes[0]), R=srng(i*7+3), x1=20+R()*260, y1=150+R()*76;
-      pos.push(q<.5?[lerp(p.x,hx,q*2),lerp(y0,128,q*2)]:[lerp(hx,x1,(q-.5)*2),lerp(128,y1,(q-.5)*2)]); });
-    labs=L(6,116,'filter')+L(294,232,'filtraat','end')+(['zand','krijt'].includes(kind)&&t>.5?L(294,92,'residu','end'):'');
+      pos.push(q<.5?[lerp(p.x,hx,q*2),Math.min(128,Math.max(lerp(y0,128,q*2),opp+9))]:[lerp(hx,x1,(q-.5)*2),lerp(128,y1,(q-.5)*2)]); });
+    if(kind==='thee') deco+=blad(94,17);
+    labs=L(6,116,'filter')+L(294,232,'filtraat','end')+(['zand','krijt','thee'].includes(kind)&&t>.5?L(294,92,'residu','end'):'');
   } else if(meth==='bezinken'||meth==='centrifugeren'){
     liq=`<rect x="0" y="${lev}" width="300" height="${240-lev}" fill="${tint}"/>`;
     if(kind==='thee') deco=`<ellipse cx="150" cy="195" rx="62" ry="28" fill="#5aa84a" stroke="${INK}" stroke-width="2" opacity=".85"/>`;
@@ -1049,7 +1056,11 @@ function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
     liq=`<rect x="0" y="${lev.toFixed(1)}" width="300" height="${(240-lev).toFixed(1)}" fill="${tint}"/>`;
     const order=P.map((p,i)=>[p.y,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); const rank=[]; order.forEach((i,r)=>rank[i]=r);
     let ion=0;
-    P.forEach((p,i)=>{ if(vol.includes(p.k)){ const d=rank[i]/n*.6, q=clamp01((t-d)/.4); pos.push([p.x+Math.sin(i)*20*q,lerp(p.y,-24,easeIO(q))]); return; }
+    // Bij destilleren kook je de kolf niet droog: een deel van het water blijft achter.
+    const blijft=meth==='destilleren'&&kind!=='alcohol'?new Set(order.filter(i=>P[i].k==='w').slice(-5)):new Set();
+    if(kind==='thee') deco=blad(212,20);
+    P.forEach((p,i)=>{ if(p.leaf){ pos.push([p.x,203+(p.y-182)*.8]); return; }
+      if(vol.includes(p.k)&&!blijft.has(i)){ const d=rank[i]/n*.6, q=clamp01((t-d)/.4); pos.push([p.x+Math.sin(i)*20*q,lerp(p.y,-24,easeIO(q))]); return; }
       let y=lev+12+(p.y-60)/164*Math.max(0,224-lev-12);
       if(meth==='indampen'&&(p.k==='na'||p.k==='cl')&&t>.7){ const q=clamp01((t-.7)/.3), j=ion++, col=j%4, row=Math.floor(j/4); const gx=114+col*24, gy=200+row*20+(row%2?0:0); const tx=(row+col)%2?'na':'cl';
         // het rooster: om en om natrium- en chloride-ionen
@@ -1058,7 +1069,10 @@ function zoomMix(kind,meth,t){ t=Math.max(0,Math.min(1,+t||0));
     labs=t>.15&&t<.97?L(6,24,meth==='indampen'?`${kind==='alcohol'?'alcohol en water verdampen':'het water verdampt'}`:(kind==='alcohol'?'78 °C: de alcohol verdampt eerst':'het water verdampt naar de koeler')):'';
     if(t>.95) labs=L(6,24,meth==='indampen'?(stay?'dit blijft over':'er blijft niets over'):(kind==='alcohol'?'water blijft in de kolf (residu)':'dit blijft in de kolf (residu)'));
   }
-  const parts=P.map((p,i)=>{ const [x,y]=pos[i]||[p.x,p.y]; if(y<-20) return ''; const [jx,jy]=jit(p,i); return ZM[p.k](x+jx,y+jy,p.a+t*2); }).join('');
+  const parts=P.map((p,i)=>{ const [x,y]=pos[i]||[p.x,p.y]; if(y<-20) return ''; const [jx,jy]=jit(p,i);
+    if(meth==='filtreren'&&p.k==='o'){ // een oliedruppel is zacht en perst zich door het gat
+      const n=Math.max(0,1-Math.abs(y-128)/40); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1-.55*n).toFixed(2)} ${(1+.6*n).toFixed(2)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})">${ZM.o(x,y)}</g>`; }
+    return ZM[p.k](x+jx,y+jy,p.a+t*2); }).join('');
   return `<svg viewBox="0 0 300 240" role="img" aria-label="ingezoomd: ${esc(meth)}"><defs><clipPath id="zc"><rect x="2" y="2" width="296" height="236" rx="16"/></clipPath></defs>
     <g clip-path="url(#zc)">${liq}${deco}${parts}</g>${labs}<rect x="2" y="2" width="296" height="236" rx="16" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
 }
@@ -1166,12 +1180,13 @@ function brandSVG(s,t=1){ const b=s.brand==='brandbaar', f=b?easeIO(t):0;
 function oplosSVG(s,t=1){ const st=s.opl, look=st.startsWith('lost op')?{liquid:'#cfe6f7',clear:true}:st.startsWith('mengt')?{liquid:'#cfe6f7',clear:true}:s.s==='vloeibaar'?{liquid:'#bfe0f5',clear:true,layerTop:s.c}:{liquid:'#d9e8f0',clear:true,sediment:s.c};
   return beakerSVG(t<.5?{liquid:'#bfe0f5',clear:true}:look); }
 /* capillaire buisjes: diameter d (mm), vloeistof water of kwik */
-function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120/d)*k, real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
+function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=liq==='water'?Math.min(150,120/d):-Math.min(38,34/d), real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
   const c=liq==='water'?'rgba(80,140,220,.75)':'rgba(170,175,185,.95)';
   return `<svg viewBox="0 0 260 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="capillair buisje">
     <rect x="20" y="${base}" width="220" height="56" fill="${c}"/><path d="M18 140 L18 248 L242 248 L242 140" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="${130-w/2}" y="${base-h}" width="${w}" height="${Math.max(0,248-(base-h))}" fill="${c}"/>
-    <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="var(--card)" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
+    ${h<0?`<rect x="${130-w/2-1}" y="${base-2}" width="${w+2}" height="${-h+2}" fill="var(--card)"/>`:''}
+    <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="${h<0?c:'var(--card)'}" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
     <path d="M${130-w/2-2} 20 L${130-w/2-2} 236 M${130+w/2+2} 20 L${130+w/2+2} 236" stroke="${INK}" stroke-width="2.5"/>
     <line x1="${130+w/2+10}" y1="${base}" x2="${130+w/2+10}" y2="${base-h}" stroke="var(--red)" stroke-width="2"/>
     <text x="${130+w/2+16}" y="${base-h/2+4}" font-size="13" font-weight="700" fill="var(--red)">${h>0?'stijgt':'zakt'} ${nl(real,real<1?2:1)} cm</text></svg>`; }
@@ -1668,8 +1683,10 @@ GEN.rho=(sup,niv)=>{
     const steps=[]; if(viaDompel&&sup!=='none') steps.push(nf('Bepaal het volume met de maatcilinders',[{id:'V',want:V,tol:.6,unit:'cm³',aria:'volume'}],{hint:'V = eindstand − beginstand; 1 mL = 1 cm³',why:`V = ${e} − ${b} = ${V} mL = ${V} cm³`}));
     steps.push(nf('Bereken de dichtheid',[{id:'r',want:m/V,tol:Math.max(.011,m/V*.01),unit:'g/cm³',aria:'dichtheid',msg:x=>near(x,V/m,.02)?'Andersom gedeeld: ρ = m : V.':'ρ = m : V'}],{hint:'ρ = m : V',why:`ρ = ${nl(m)} : ${V} = ${nl(m/V,2)} g/cm³`}));
     steps.push(ch('Van welke stof is het voorwerp gemaakt?',shuffle([st,...sample(SOLIDS.filter(x=>x!==st),3)]).map(x=>({v:x})),st,{hint:'Zoek de dichtheid op in de tabel.',why:`${st} heeft een dichtheid van ${nl(DENS[st],2)} g/cm³.`}));
-    const obj=pick(['blokje','schaakstuk','sleutel','steentje']);
-    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is dit ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
+    /* Het voorwerp past bij de stof: geen sleutel van kurk of steentje van ijs (audit Vakinhoud, #2269). */
+    const METAAL=['aluminium','goud','ijzer','koper','lood','zilver','zink','tin','magnesium'];
+    const obj=pick(METAAL.includes(st)?['blokje','sleutel','schaakstuk']:st==='eikenhout'?['blokje','schaakstuk']:st==='glas'?['blokje','knikker']:['blokje']), dit=obj==='sleutel'||obj==='knikker'?'deze':'dit';
+    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is ${dit} ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
       view:()=>({html:`<div class="cylpair">${scaleSVG(nl(m),'g',`<rect x="85" y="${50}" width="50" height="30" rx="4" fill="${BLOCKC[st]}" stroke="var(--ink)" stroke-width="2"/>`)}${viaDompel?cylinderSVG({cap:100,lev:b,w:90})+cylinderSVG({cap:100,lev:e,stone:true,w:90}):''}</div>`,cap:cap(viaDompel?'Weeg het voorwerp en bepaal het volume met de onderdompelmethode.':'ρ = m : V')})}; }
   if(v==='m'||v==='V'){ const st=pick(SOLIDS.filter(x=>x!=='ijs')); const big=niv==='havo'&&Math.random()<.6;
     if(v==='m'){ const Vd=pick([0.5,1.2,2.3,4.0,0.25]), Vc=Vd*1000, m=DENS[st]*Vc;
@@ -1829,7 +1846,10 @@ GEN.gasv=(sup,niv)=>{
    HAVO/VWO: REK, SPANNING, ELASTICITEITSMODULUS
    ============================================================ */
 const G=9.81, Rgas=8.31, NA=6.02e23;
-const EMOD={lood:1.6e10,aluminium:7.0e10,koper:1.2e11,ijzer:2.1e11,wolfraam:4.1e11};
+/* Elasticiteitsmodulus in Pa, gelijk aan Binas 7e, tabel 8 (10⁹ Pa: lood 15, aluminium 71, koper 124, ijzer 220, wolfraam 360). */
+const EMOD={lood:1.5e10,aluminium:7.1e10,koper:1.24e11,ijzer:2.2e11,wolfraam:3.6e11};
+/* Aantal cijfers om een E-modulus te tonen zoals in Binas: 1,24·10¹¹ krijgt er drie, de rest twee. */
+const eSig=v=>+v.toPrecision(2)===v?2:3;
 const TREK={koper:2.1e8,messing:4.9e8,staal:5.0e8,aluminium:9.0e7};
 /* Treksterkte (Pa) bij de metalen van de E-modulustabel. Koper en aluminium gelijk aan TREK en Vrij proberen;
    lood, ijzer en wolfraam zijn voorzichtige richtwaarden (zacht/gegloeid materiaal). Alleen om de E-modulusvragen
@@ -1847,7 +1867,7 @@ function emodCombis(met,soort){
   }
   return uit;
 }
-const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,2)}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Afgeronde waarden. In Binas (tabel 8: metalen) kunnen ze iets afwijken.</p>`;
+const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,eSig(v))}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Waarden uit Binas (tabel 8: metalen).</p>`;
 const sciF=(id,pre,want,unit,o={})=>Object.assign({id,pre,want,unit,rel:.02,w:'9em',show:sci(want,3)},o);
 const pctF=(id,want,o={})=>Object.assign({id,want,unit:'%',tol:Math.max(.051,want*.01),msg:x=>near(x,want/100,want/100*.02)?'Je antwoord is een decimaal getal. Gevraagd is in %: doe × 100%.':null},o);
 const sciTip='Tip: typ grote getallen als 2,5e6 of 2,5·10^6.';
@@ -1899,11 +1919,11 @@ GEN.emod=(sup,niv)=>{
     const steps=[]; if(sup!=='none') steps.push(nf('Bereken de spanning σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`F = m · g, A = π r², σ = F / A. ${sciTip}`,why:`F = ${nl(F,1)} N, A = ${sci(A,3)} m², σ = ${sci(s,3)} Pa`}),
       nf('Bereken de rek ε',[sciF('e','ε =',eps2,'',{aria:'rek'})],{hint:'ε = Δℓ / ℓ₀ (Δℓ in meter!)',why:`ε = ${nl(dlmm/1000,6)} / ${nl(l0)} = ${sci(eps2,3)}`}));
     steps.push(nf('Bereken de elasticiteitsmodulus E',[sciF('E','E =',E2,'Pa',{rel:.03,aria:'E'})],{hint:'E = σ / ε',why:`E = ${sci(s,3)} / ${sci(eps2,3)} = ${sci(E2,2)} Pa`}));
-    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,2)} Pa.`}));
+    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,eSig(E))} Pa.`}));
     return {key:'w'+met+l0+d+m,label:`Welk metaal (E): ${met}`,prompt:`<div class="ask">Een draad van ${nl(l0,2)} m met een dikte van ${nl(d,2)} mm rekt ${nl(dlmm)} mm uit als je er ${m} kg aan hangt.</div><div class="big">Van welk metaal is de draad?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
-  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
+  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,eSig(E))} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,eSig(E))} = ${sci(eps,3)}`}));
   steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
@@ -1924,7 +1944,7 @@ GEN.gas=(sup,niv)=>{
     return {key:'pt'+tb+te+pb,label:'p / T = constant',prompt:`<div class="ask">Een gesloten gasfles ${te>tb?'wordt verwarmd':'koelt af'} van ${tb} °C naar ${te} °C. De druk was ${sciHTML(pb)} Pa.</div><div class="big">druk aan het eind?</div>`,steps,
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V = constant en n = constant → p / T = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{T:Tb,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({T:Te,pLabel:sci(pe,2)+' Pa'}),500); }})}; }
   if(v==='pV'){ const Vb=pick([2.0,5.0,8.0])*1e2, pb=pick([1.0,1.2]), pe=pick([0.45,0.6,0.8,2.0,2.5]), Ve=pb*Vb/pe;
-    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht staat onder een stolp. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
+    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht ${pe<pb?'staat onder een stolp':'ligt in een drukvat'}. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
       steps:[...(sup==='full'?[ch('Wat blijft constant?',[{v:'p · V'},{v:'p / V'},{v:'V / p'}],'p · V',{why:'Bij gelijke T en n is p · V constant: halveer je de druk, dan verdubbelt het volume.'})]:[]),
         nf('Bereken het volume',[{id:'V',pre:'V<sub>e</sub> =',want:Ve,rel:.02,unit:'cm³',w:'8em',aria:'volume',msg:x=>nearRel(x,Vb*pe/pb,.02)?'Andersom: bij een lagere druk wordt het volume groter.':null}],{hint:'p_b · V_b = p_e · V_e. De eenheid van p maakt niet uit, als hij maar aan beide kanten hetzelfde is.',why:`V_e = ${nl(pb)} · ${nl(Vb)} / ${nl(pe)} = ${sci(Ve,2)} cm³`})],
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('T en n constant → p · V = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{V:Math.min(1,.5*Vb/Math.max(Vb,Ve)*2),pLabel:nl(pb)+' atm'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({V:Math.min(1,Ve/Math.max(Vb,Ve)),pLabel:nl(pe)+' atm'}),500); }})}; }
@@ -2003,7 +2023,7 @@ const ALL_LEVELS={
  gasv:{title:'Gas en druk',desc:'Wat gebeurt er met de druk als je verwarmt, samenperst of gas bijpompt?',ex:'warmer → deeltjes sneller → druk hoger'},
  rek:{title:'Relatieve rek',desc:'ε = Δℓ / ℓ₀. Hoeveel rekt een draad of touw uit?',ex:'10% van 15,0 m = 1,50 m'},
  spa:{title:'Mechanische spanning',desc:'σ = F / A. De doorsnede van een draad is een cirkel: A = π r².',ex:'koperdraad d = 5,64 mm → max. 5,3·10² kg'},
- emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,2·10¹¹ Pa → koper'},
+ emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,24·10¹¹ Pa → koper'},
  gas:{title:'Gaswetten',desc:'p/T, p·V en p/n zijn constant als de rest gelijk blijft. Temperatuur in kelvin.',ex:'gasfles van 20 °C naar 300 °C → p × 1,96'},
  pv:{title:'Algemene gaswet',desc:'p · V = n · R · T. Bereken de hoeveelheid gas, de druk of het volume.',ex:'1,45 atm, 300 mL, 20 °C → 1,81·10⁻² mol'},
  sv:{title:'Elementen en verbindingen',desc:'Herhaling: mengsel of zuivere stof, scheiden of ontleden, element of verbinding. Namen en symbolen.',ex:'CO₂ is ontleedbaar, O₂ niet'},
@@ -2438,7 +2458,7 @@ function labGas(ui){
 }
 
 /* ---------- trekproef ---------- */
-const TMET={koper:[1.2e11,2.1e8,'#c9763f'],aluminium:[7.0e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
+const TMET={koper:[1.24e11,2.1e8,'#c9763f'],aluminium:[7.1e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
 let tSt={m:'koper',d:1.0,l0:2.0,mass:10};
 function labTrek(ui){
   ui.innerHTML=`<div><div class="small">Metaal</div>${segHTML('tmet',Object.keys(TMET).map(k=>[k,k]),tSt.m)}</div>
@@ -2705,7 +2725,7 @@ function crossSVG(dmm){ return `<svg viewBox="0 0 260 220" role="img" aria-label
 function phaseView(mp,bp,a,b,{pure=true,capt='',dur=3500,sp='water'}={}){
   const M=heatModel({mp,bp,t0:mp-20,tEnd:bp+30,pure}); const tm=M[M.length-1][0], A=a*tm, B=b*tm;
   return {html:'<div class="pv"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
-    const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp,n:24,mode:'solid'}],tint:'rgba(0,0,0,0)',border:false});
+    const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,lattice:!pure,groups:pure?[{sp,n:24,mode:'solid'}]:[{sp,n:16,mode:'solid'},{sp:'alcohol',n:8,mode:'solid'}],tint:'rgba(0,0,0,0)',border:false});
     const ph=t=>{ for(let i=1;i<M.length;i++){ const [x0,y0]=M[i-1],[x1,y1]=M[i]; if(t<=x1){ const f=(t-x0)/((x1-x0)||1), T=y0+(y1-y0)*f;
         if(pure&&y0===y1) return [y0===mp?'smelt':'kook',T,f]; if(!pure&&i===2) return ['smelt',T,f]; if(!pure&&i===4) return ['kook',T,f]; return [T<mp?'vast':T<bp?'vloeibaar':'gas',T,0]; } } return ['gas',M[M.length-1][1],0]; };
     const cv=el.querySelector('.pvc');
@@ -2742,7 +2762,7 @@ function vTrans(name,capt){
 const smallTable=(head,rows)=>`<table class="ctab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function buildWalks(){
-  const dl={l0:2.0,d:1.0,m:10,E:1.2e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
+  const dl={l0:2.0,d:1.0,m:10,E:1.24e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
   const gw={atm:1.45,VmL:300,t:20}; gw.p=gw.atm*1.013e5; gw.V=gw.VmL*1e-6; gw.T=gw.t+273; gw.n=gw.p*gw.V/(8.31*gw.T); gw.N=gw.n*6.02e23;
   const gl={p1:2.0e5,t1:20,t2:300}; gl.T1=gl.t1+273; gl.T2=gl.t2+273; gl.p2=gl.p1*gl.T2/gl.T1;
   const STEP_SCH=(k,kind,o,h,p,c)=>({h,p,c,v:()=>vDuo(t=>APP[k](Object.assign({t,labels:true},o)),t=>zoomMix(kind,k,t),k==='destilleren'?5000:4200,cap(`Links de opstelling, rechts ingezoomd op de deeltjes.`))});
@@ -2762,9 +2782,9 @@ function buildWalks(){
    {h:'Een stof herkennen',p:'Meestal heb je meer eigenschappen nodig. Suiker en keukenzout zijn allebei wit en lossen allebei op. Maar suiker brandt en zout niet!',c:'wit + lost op + brandt → suiker',v:()=>({html:`<div class="cards">${stofCard(SF('suiker'),{big:true,props:['kleur','opl','brand']})}${stofCard(SF('keukenzout'),{big:true,props:['kleur','opl','brand']})}</div>`,cap:cap('Combineer eigenschappen om een stof te herkennen.')})},
   ],
   fa:[
-   {h:'Het deeltjesmodel',p:'Alle stoffen bestaan uit heel kleine deeltjes: <b>moleculen</b>. In het deeltjesmodel teken je ze als bolletjes. Hier zie je watermoleculen. Tussen de moleculen zit niets, zelfs geen lucht.',v:()=>Object.assign(vBox([WATER(16)],{fill:.75,s:11}),{cap:cap('Watermoleculen: rood met twee blauwe bolletjes.')})},
+   {h:'Het deeltjesmodel',p:'Alle stoffen bestaan uit heel kleine deeltjes: <b>moleculen</b>. In het deeltjesmodel teken je ze als bolletjes. Hier zie je watermoleculen. Tussen de moleculen zit niets, zelfs geen lucht.',v:()=>Object.assign(vBox([WATER(16)],{fill:.75,s:11,dense:.5}),{cap:cap('Watermoleculen: rood met twee witte bolletjes.')})},
    {h:'Vast',p:'In een vaste stof zitten de moleculen op een vaste plek. Ze trillen een beetje. Ze blijven bij elkaar. Een vaste stof heeft een eigen vorm en een vast volume.',c:'vast: trillen op een vaste plek',v:()=>Object.assign(vBox([{sp:'water',n:20,mode:'solid'}],{fill:0,s:11,temp:.3}),{cap:cap('Vast: eigen vorm, vast volume.')})},
-   {h:'Vloeibaar',p:'In een vloeistof bewegen de moleculen langs elkaar. Ze blijven wel bij elkaar. Een vloeistof heeft geen eigen vorm, maar wel een vast volume.',c:'vloeibaar: langs elkaar, blijven bij elkaar',v:()=>Object.assign(vBox([WATER(18)],{fill:.6,s:11,temp:.5}),{cap:cap('Vloeibaar: geen eigen vorm, wel een vast volume.')})},
+   {h:'Vloeibaar',p:'In een vloeistof bewegen de moleculen langs elkaar. Ze blijven wel bij elkaar. Een vloeistof heeft geen eigen vorm, maar wel een vast volume.',c:'vloeibaar: langs elkaar, blijven bij elkaar',v:()=>Object.assign(vBox([WATER(18)],{fill:.6,s:11,temp:.5,dense:.5}),{cap:cap('Vloeibaar: geen eigen vorm, wel een vast volume.')})},
    {h:'Gas',p:'In een gas vliegen de moleculen los door de ruimte. Ze blijven niet bij elkaar. Een gas heeft geen eigen vorm en geen vast volume: het vult de hele ruimte.',c:'gas: vliegen vrij, blijven niet bij elkaar',v:()=>Object.assign(vBox([{sp:'water',n:14,mode:'gas'}],{fill:0,s:11,temp:.7}),{cap:cap('Gas: vult de hele ruimte.')})},
    {h:'Snelheid en aantrekkingskracht',p:'Moleculen trekken elkaar aan. Hoe hoger de temperatuur, hoe sneller ze bewegen en hoe verder ze uit elkaar komen. Dan kan de aantrekkingskracht ze minder goed vasthouden. Wordt de snelheid groot genoeg, dan laten ze elkaar los: de fase verandert. Koel je af, dan worden ze langzamer en houdt de aantrekkingskracht ze weer vast.',c:'warmer → sneller → aantrekking houdt minder goed vast',v:()=>Object.assign(vBox([WATER(18)],{fill:.6,s:11,temp:1}),{cap:cap('Warmer: sneller bewegen.')})},
    {h:'Toestandsaanduidingen',p:'In de scheikunde schrijf je de fase achter de stof, tussen haakjes: (s) van solid = vast, (l) van liquid = vloeibaar, (g) van gaseous = gas. Is een stof opgelost in water, dan schrijf je (aq), van aqua.',clr:1,c:['ijs (s) · water (l) · waterdamp (g)','suiker opgelost in water: suiker (aq)'],v:()=>({html:`<div class="bigformula small2">${Object.values(TNAAM).map(x=>`<div>${x}</div>`).join('')}</div>`,cap:cap('s, l, g en aq')})},
@@ -2819,7 +2839,7 @@ function buildWalks(){
    {h:'Vloeibaar water',p:'Nu is alles vloeibaar. De moleculen bewegen langs elkaar. De temperatuur stijgt weer.',v:()=>phaseView(0,100,.24,.66,{capt:cap('Vloeibaar: langs elkaar bewegen.')})},
    {h:'Koken bij 100 °C',p:'Het water kookt. De temperatuur blijft 100 °C tot al het water verdampt is. Dit is het <b>kookpunt</b>.',c:'vlak stuk bij 100 °C → kookpunt',v:()=>phaseView(0,100,.67,.912,{capt:cap('Vlak stuk: koken.')})},
    {h:'Waterdamp',p:'Nu is het een gas. De moleculen vliegen los door de ruimte.',v:()=>phaseView(0,100,.92,1,{capt:cap('Gas: vrij bewegen.')})},
-   {h:'Een mengsel: kooktraject',p:'Een mengsel heeft geen vast smeltpunt en kookpunt. De lijn wordt niet vlak, maar loopt schuin: bij koken heet dat een <b>kooktraject</b>, bij smelten een <b>smelttraject</b> en bij stollen een <b>stoltraject</b>.',c:'schuin stuk → kooktraject of smelttraject (mengsel)',v:()=>phaseView(0,100,0,1,{pure:false,dur:6000,capt:cap('Schuin stuk: kooktraject (mengsel).')})},
+   {h:'Een mengsel: kooktraject',p:'Een mengsel heeft geen vast smeltpunt en kookpunt. De lijn wordt niet vlak, maar loopt schuin: bij koken heet dat een <b>kooktraject</b>, bij smelten een <b>smelttraject</b> en bij stollen een <b>stoltraject</b>.',c:'schuin stuk → kooktraject of smelttraject (mengsel)',v:()=>phaseView(0,100,0,1,{pure:false,dur:6000,capt:cap('Schuin stuk: kooktraject (mengsel).','In het beeld: water en alcohol, twee soorten deeltjes.')})},
    {h:'Zuiver of mengsel?',p:'Zo zie je aan de grafiek of iets een zuivere stof is. Vlakke stukken: zuivere stof. Schuine stukken: mengsel.',c:'vlak = zuivere stof · schuin = mengsel',v:()=>({html:`<div class="svgwrap">${curveSVG(heatModel({mp:0,bp:100,t0:-20,tEnd:140}),{title:'zuivere stof'})}</div><div class="svgwrap">${curveSVG(heatModel({mp:0,bp:100,t0:-20,tEnd:140,pure:false}),{title:'mengsel'})}</div>`,cap:cap('Boven: vlak. Onder: schuin.')})},
   ],
   mg:[
@@ -2924,10 +2944,10 @@ function buildWalks(){
   ],
   emod:[
    {h:'De elasticiteitsmodulus',p:'Hoe stijf een materiaal is, zie je aan de <b>elasticiteitsmodulus</b>: E = σ / ε. Hoe groter E, hoe moeilijker iets uitrekt. E staat per metaal in een tabel.',c:'E = σ / ε (Pa)',v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('E in Pa')})},
-   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,2·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
-   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,2·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
+   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,24·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
+   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,24·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
    {h:'De verlenging',p:'Rek is Δℓ / ℓ₀. Dus Δℓ = ε · ℓ₀.',c:`Δℓ = ${sci(dl.e,3)} · ${nl(dl.l0,1)} = ${sci(dl.dl,2)} m = <b>${nl(dl.dl*1000,1)} mm</b>`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:nl(dl.dl*1000,1)+' mm',m:dl.m+' kg',stretch:.25}),cap('Δℓ = ε · ℓ₀'))},
-   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,4·10⁸ Pa · ε = 2,0·10⁻³','E = 1,4·10⁸ / 2,0·10⁻³ = <b>7,0·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,0·10¹⁰ Pa: aluminium')})},
+   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,42·10⁸ Pa · ε = 2,0·10⁻³','E = 1,42·10⁸ / 2,0·10⁻³ = <b>7,1·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,1·10¹⁰ Pa: aluminium')})},
   ],
   gas:[
    {h:'Temperatuur in kelvin',p:'Bij gassen reken je met de absolute temperatuur T in kelvin: T = t + 273. Bij 0 K (−273 °C) staan de deeltjes stil.',c:`T = t + 273 → ${gl.t1} °C = ${gl.T1} K`,v:()=>gasStep({T:gl.T1},null,cap('T = t + 273'))},
@@ -3200,13 +3220,13 @@ GEN.re=(sup,niv)=>{
     steps:[rw('Kies bij elke stof',all.map(x=>({l:esc(x[0]),right:'('+x[1]+')'})),['(s)','(l)','(g)','(aq)'],{hint:'Denk aan de toestand tijdens de reactie: vast (s), vloeibaar (l), gas (g) of opgelost in water (aq).',why:schemaTxt(R)})],
     view:Q=>({html:schemaHTML(R,{tst:Q.done}),cap:cap(R.n)})};
 };
-/* magnesium in de vlam (animatie) */
-function mgSVG(t){ const burn=t>.25&&t<.8, left=Math.max(0,Math.min(1,(t-.25)/.55));
+/* magnesium in de vlam (animatie): het uiteinde hangt in de punt van de vlam en brandt daarna door naar de tang */
+function mgSVG(t){ const burn=t>.25&&t<.8, left=Math.max(0,Math.min(1,(t-.25)/.55)), y=136, eind=154-left*70;
   return `<svg viewBox="0 0 300 240" role="img" aria-label="magnesium verbrandt">${burner(150,170)}
-   <path d="M20 60 L120 60" stroke="#8a5a2a" stroke-width="6"/><path d="M118 52 l14 8 l-14 8" fill="#999" stroke="var(--ink)" stroke-width="2"/>
-   <rect x="132" y="${57}" width="${(1-left)*70}" height="6" fill="#c8ccd2" stroke="var(--ink)" stroke-width="1"/>
-   ${left>0?`<path d="M${202-left*70} 58 q20 4 40 2" stroke="#f4f4f4" stroke-width="7" stroke-linecap="round" fill="none"/>`:''}
-   ${burn?`<circle cx="${202-left*70}" cy="60" r="${22+Math.sin(t*90)*4}" fill="#fff" opacity=".95"/><circle cx="${202-left*70}" cy="60" r="34" fill="#fffde7" opacity=".55"/>`:''}
+   <path d="M4 ${y} L72 ${y}" stroke="#8a5a2a" stroke-width="6"/><path d="M70 ${y-8} l14 8 l-14 8" fill="#999" stroke="var(--ink)" stroke-width="2"/>
+   <rect x="84" y="${y-3}" width="${(1-left)*70}" height="6" fill="#c8ccd2" stroke="var(--ink)" stroke-width="1"/>
+   ${left>0?`<path d="M${eind} ${y} L154 ${y+2}" stroke="#aab2bb" stroke-width="8" stroke-linecap="round"/><path d="M${eind} ${y} L154 ${y+2}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`:''}
+   ${burn?`<circle cx="${eind}" cy="${y}" r="34" fill="#fff3b0" opacity=".6"/><circle cx="${eind}" cy="${y}" r="${20+Math.sin(t*90)*3}" fill="#fff" stroke="#f3dc7a"/>`:''}
    <text x="150" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${t<.25?'magnesium: grijs, glanzend':t<.8?'fel wit licht!':'magnesiumoxide: wit poeder'}</text></svg>`; }
 /* deeltjes bij een reactie: waterstof + zuurstof → water (atomen hergroeperen) */
 function regroupSVG(t){ const e=easeIO(Math.max(0,Math.min(1,(t-.2)/.6)));
@@ -3229,11 +3249,20 @@ const PROEF={
 function proefSVG(k,t){ const P=PROEF[k]; if(k==='mg') return mgSVG(t);
   const mix=(a,b,f)=>{ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)); const A=h(a),B=h(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')})`; };
   const f=Math.max(0,Math.min(1,(t-.15)/.7)), col=mix(P.c0,P.c1,f);
-  const bub=P.bub&&t>.2?[...Array(8)].map((_,i)=>`<circle cx="${140+((i*37)%40)}" cy="${150-((t*400+i*30)%70)}" r="3.5" fill="#fff" stroke="#2f6fb0"/>`).join(''):'';
-  const damp=(k==='suiker'||k==='water')&&t>.4?[...Array(5)].map((_,i)=>`<path d="M${148+i*4} ${40-i*6} q6 -6 0 -12" stroke="var(--muted)" stroke-width="2" fill="none"/>`).join(''):'';
+  // Vloeistof: het oppervlak blijft horizontaal, ook in een schuine buis (die staat 20 graden gedraaid).
+  const helling=P.heat?5.8:0, vol=(top,kl)=>`<path d="M139 ${top-helling} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${top+helling}Z" fill="${kl}"/>`;
+  const smelt=k==='ijs'||k==='kaarsvet', nat=['oplos','water','bruis'].includes(k), top=nat?100:126;
+  let inhoud;
+  if(smelt){ // ijs drijft en wordt bij smelten iets kleiner; kaarsvet zakt en wordt iets groter
+    const vast=(1-f)*(k==='ijs'?43:40), water=f*(k==='ijs'?39.5:44), s0=k==='ijs'?163-water-vast:163-vast;
+    const blok=vast>1?`<rect x="140" y="${s0.toFixed(1)}" width="30" height="${vast.toFixed(1)}" rx="4" fill="${P.c0}" stroke="#7aa7c7" stroke-width="1.2"/>`:'';
+    inhoud=(water>6?vol(163-water-(k==='ijs'?vast*.9:vast),k==='ijs'?'#9fd0ec':P.c1):'')+blok;
+  } else inhoud=nat?vol(top,col):`<path d="M139 ${top} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${top}Z" fill="${col}" stroke="${k==='suiker'&&f<.2?'#bbb':'none'}"/>`;
+  // bellen blijven binnen het glas en verdwijnen aan het oppervlak
+  const bub=P.bub&&t>.2?[...Array(8)].map((_,i)=>`<circle cx="${145+((i*37)%21)}" cy="${(154-((t*400+i*30)%(154-top-10))).toFixed(1)}" r="3.5" fill="#fff" stroke="#2f6fb0"/>`).join(''):'';
+  const damp=(k==='suiker'||k==='water')&&t>.4?[...Array(5)].map((_,i)=>{ const h=(t*160+i*7)%35; return `<path d="M${122+i*5} ${(34-h).toFixed(1)} q5 -5 0 -10" stroke="var(--muted)" stroke-width="2" fill="none" opacity="${(1-h/40).toFixed(2)}"/>`; }).join(''):'';
   return `<svg viewBox="0 0 300 240" role="img" aria-label="${esc(P.n)}">${P.heat?burner(155,176):''}
-   <g transform="${P.heat?'rotate(-20 155 100)':''}"><path d="M136 30 L136 150 Q136 166 155 166 Q174 166 174 150 L174 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
-   <path d="M139 ${k==='oplos'||k==='water'||k==='bruis'||k==='ijs'&&f>.5||k==='kaarsvet'&&f>.5?100:126} L139 150 Q139 163 155 163 Q171 163 171 150 L171 ${k==='oplos'||k==='water'||k==='bruis'||k==='ijs'&&f>.5||k==='kaarsvet'&&f>.5?100:126}Z" fill="${col}" stroke="${k==='suiker'&&f<.2?'#bbb':'none'}"/>
+   <g transform="${P.heat?'rotate(-20 155 100)':''}">${inhoud}<path d="M136 30 L136 150 Q136 166 155 166 Q174 166 174 150 L174 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
    ${k==='bruis'&&t<.9?`<rect x="145" y="${120+t*20}" width="20" height="${10*(1-t)+2}" fill="#fff" stroke="#999"/>`:''}${bub}</g>${damp}
    <text x="150" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(P.n)}</text></svg>`; }
 
@@ -4016,7 +4045,7 @@ GEN.ps=(sup,niv)=>{ const v=pick(['gp','gp','zoek','mnm','mnm','eig','eh','eh','
 
 /* ---------- 3. HET ATOOMMODEL ---------- */
 const NEUT={H:0,He:2,Li:4,Be:5,B:6,C:6,N:7,O:8,F:10,Ne:10,Na:12,Mg:12,Al:14,Si:14,P:16,S:16,Cl:18,Ar:22,K:20,Ca:20};
-const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',108],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
+const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',107],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
 const DEELTAB=[['proton','1+','1 u','in de kern'],['neutron','geen','1 u','in de kern'],['elektron','1−','verwaarloosbaar','in de elektronenwolk']];
 const AT_Q=[
  ['In welke eenheid druk je de massa van een atoom uit?',['u (atomaire massa-eenheid)','kg','g','mL'],'u (atomaire massa-eenheid)','De massa van een atoom in kilogram is een heel klein getal. Daarom gebruik je de atomaire massa-eenheid u: 1 u = 1,66 · 10⁻²⁷ kg.'],
@@ -4341,16 +4370,16 @@ buildWalks=function(){ const W=_bwDeel3();
   {h:'Elektronen in ringen',p:'Je kunt de elektronen ook tekenen in ringen (schillen) om de kern. In de eerste ring passen 2 elektronen, in de tweede en derde ring 8. Lithium (3 elektronen): 2 in de eerste ring, 1 in de tweede.',clr:1,c:'1e ring: 2 · 2e ring: 8 · 3e ring: 8',v:()=>vPair(shellSVG(3,3,{label:'Li'}),shellSVG(10,10,{label:'Ne'}),cap('Lithium: 2 en 1. Neon: 2 en 8.'))},
   {h:'Van waterstof tot argon',p:'Zo vul je de ringen steeds verder. Natrium (11) heeft 2, 8 en 1. Argon (18) heeft 2, 8 en 8.',c:'Na: 2, 8, 1 · Ar: 2, 8, 8',v:()=>vPair(shellSVG(11,11,{label:'Na'}),shellSVG(18,18,{label:'Ar'}),cap('Natrium en argon'))},
   {h:'De buitenste ring wil vol',p:'Atomen “willen” een volle buitenste ring: 8 elektronen (bij waterstof en helium 2). Edelgassen hebben al een volle buitenste ring. Daarom reageren ze vrijwel niet.',c:'volle buitenste ring = stabiel (edelgas)',v:()=>vSVG(shellSVG(18,18,{label:'Ar',hlOuter:true}),cap('Argon: de buitenste ring is vol.'))},
-  {h:'Het atoom in 3D',p:'Zo kun je je een atoom voorstellen: in het midden de kern, daaromheen draaien de elektronen. Sleep in het beeld om het atoom te draaien.',c:'koolstof: 6 p⁺, 6 n, 6 e⁻ (2 en 4)',v:()=>v3D(atom3D(6,6,6),atomSVG({p:6,n:6,e:6,sym:'C'}),cap('Koolstof in 3D. In het echt is de kern nog veel kleiner.'))}]);
+  {h:'Het atoom in 3D',p:'Zo kun je je een atoom voorstellen: in het midden de kern, daaromheen draaien de elektronen. Sleep in het beeld om het atoom te draaien.',c:'koolstof: 6 p⁺, 6 n, 6 e⁻ (2 en 4)',v:()=>v3D(atom3D(6,6,6),atomSVG({p:6,n:6,e:6,sym:'C'}),cap('Koolstof: kies 3D en sleep om te draaien. In het echt is de kern nog veel kleiner.'))}]);
  W.io[1]=Object.assign({},W.io[1],{p:'Een natriumatoom heeft 11 protonen en 11 elektronen: 2, 8 en 1. Dat ene elektron in de buitenste ring staat het af. Dan is de ring met 8 de buitenste: vol. Er zijn nu 11 protonen en 10 elektronen: lading 1+. Je schrijft Na⁺, het natriumion. Metaalionen zijn altijd positief.',v:()=>({html:'<div class="svgwrap wa"></div>',cap:cap('Natrium: 1 elektron weg, dan een volle ring.'),after:el=>animate(el.querySelector('.wa'),2600,t=>ionFormSVG('Na',1,t))})});
  W.io[2]=Object.assign({},W.io[2],{p:'Een chlooratoom heeft 7 elektronen in de buitenste ring. Er komt er 1 bij: dan zit de ring vol met 8. Nu zijn er 17 protonen en 18 elektronen: lading 1−. Dat is het <b>chloride-ion</b> Cl⁻. Negatieve ionen van één atoomsoort krijgen de uitgang <b>-ide</b>: oxide-ion O²⁻, sulfide-ion S²⁻.'});
  const st=f=>vSVG(shellSVG(EL[f].z,EL[f].z,{sym:f,label:f}),'');
  W.sz=[
   W.sz[0],W.sz[1],W.sz[2],W.sz[3],W.sz[4],
-  {h:'Metalen: elektronen bewegen vrij',p:'Metaalatomen hebben weinig elektronen in hun buitenste ring en staan die gemakkelijk af. In een metaal zitten de atomen dicht op elkaar. De buitenste elektronen bewegen redelijk vrij tussen de atomen. Daarom geleiden metalen stroom.',clr:1,c:'metaal: elektronen bewegen vrij',v:()=>v3D(metaal3D('Cu'),jarSVG2({rooster:'metaal',a:'Cu'}),cap('Koper: sleep om te draaien. De rode bolletjes zijn vrije elektronen.'))},
+  {h:'Metalen: elektronen bewegen vrij',p:'Metaalatomen hebben weinig elektronen in hun buitenste ring en staan die gemakkelijk af. In een metaal zitten de atomen dicht op elkaar. De buitenste elektronen bewegen redelijk vrij tussen de atomen. Daarom geleiden metalen stroom.',clr:1,c:'metaal: elektronen bewegen vrij',v:()=>v3D(metaal3D('Cu'),jarSVG2({rooster:'metaal',a:'Cu'}),cap('Koper: kies 3D en sleep om te draaien. De rode bolletjes zijn vrije elektronen.'))},
   {h:'Niet-metalen: elektronen delen',p:'Koolstof heeft 4 elektronen in de buitenste ring en “wil” er 8. Het deelt elektronen met 4 waterstofatomen. Elk gedeeld paar (geel) telt voor beide atomen mee. Koolstof heeft nu 8 in de buitenste ring, elk waterstofatoom 2. Zo ontstaat een molecuul: CH₄.',clr:1,c:'moleculaire stof: atomen delen elektronen',v:()=>({html:'<div class="svgwrap wa"></div>',cap:cap('Methaan: vier gedeelde elektronenparen.'),after:el=>animate(el.querySelector('.wa'),4200,t=>shareSVG('CH4',t))})},
   {h:'Ook bij water en chloor',p:'Zuurstof (6 in de buitenste ring) deelt met twee waterstofatomen: H₂O. Twee chlooratomen (elk 7) delen één paar: Cl₂. Steeds delen niet-metalen elektronen.',c:'H₂O · Cl₂: gedeelde paren',v:()=>vDuo(t=>shareSVG('H2O',t),t=>shareSVG('Cl2',t),4200,cap('Water en chloor'))},
-  {h:'Moleculen in 3D',p:'Een moleculaire stof bestaat uit losse moleculen. Binnen een molecuul houden de gedeelde elektronen de atomen bij elkaar. Tussen de moleculen zit ruimte.',c:'losse moleculen',v:()=>v3D(mol3D('H2O',7),jarSVG2({mols:[['H2O',10]]}),cap('Watermoleculen: sleep om te draaien.'))},
+  {h:'Moleculen in 3D',p:'Een moleculaire stof bestaat uit losse moleculen. Binnen een molecuul houden de gedeelde elektronen de atomen bij elkaar. Tussen de moleculen zit ruimte.',c:'losse moleculen',v:()=>v3D(mol3D('H2O',7),jarSVG2({mols:[['H2O',10]]}),cap('Watermoleculen: kies 3D en sleep om te draaien.'))},
   {h:'Metaal + niet-metaal: geven en nemen',p:'Een metaal en een niet-metaal delen niet. Het metaalatoom geeft zijn buitenste elektronen weg, het niet-metaalatoom neemt ze op. Zo krijgen allebei een volle buitenste ring. Er ontstaan ionen: Na⁺ en Cl⁻.',clr:1,c:'zout: elektronen weggeven en opnemen → ionen',v:()=>({html:'<div class="svgwrap wa"></div>',cap:cap('Natrium geeft, chloor neemt.'),after:el=>animate(el.querySelector('.wa'),3400,t=>transferSVG('Na','Cl',t))})},
   {h:'Twee elektronen tegelijk',p:'Beryllium heeft 2 elektronen in de buitenste ring, zuurstof 6. Beryllium geeft er 2 aan zuurstof. Zo ontstaan Be²⁺ en O²⁻.',c:'Be → Be²⁺ · O → O²⁻',v:()=>({html:'<div class="svgwrap wa"></div>',cap:cap('Twee elektronen springen over.'),after:el=>animate(el.querySelector('.wa'),3400,t=>transferSVG('Be','O',t))})},
   {h:'Een zout in 3D',p:'Positieve en negatieve ionen trekken elkaar sterk aan: de <b>ionbinding</b>. Ze zitten om en om in een rooster. Daarom zijn zouten bij kamertemperatuur vast.',c:'ionbinding is sterk → zouten zijn vast',v:()=>v3D(zout3D('Na','Cl'),jarSVG2({rooster:'zout',a:'Na',b:'Cl'}),cap('Natriumchloride: Na⁺ (paars, klein) en Cl⁻ (groen, groot).'))},
@@ -4441,8 +4470,8 @@ GEN.iso=(sup,niv)=>{ const v=pick(['lees','lees','schrijf','schrijf','welke','vr
     const steps=[nf('Atoomnummer en massagetal',[{id:'z',pre:'atoomnummer',want:p,tol:.1,w:'4em',aria:'atoomnummer',msg:x=>near(x,A,.1)?'Dat is het massagetal.':near(x,n,.1)?'Dat is het aantal neutronen. Het atoomnummer is het aantal protonen.':'Atoomnummer = aantal protonen.'},
       {id:'a',pre:'massagetal',want:A,tol:.1,w:'4em',aria:'massagetal',msg:x=>near(x,A+p,.1)?'Elektronen tel je niet mee.':near(x,n,.1)?'Tel de protonen erbij.':'Massagetal = protonen + neutronen.'}],{hint:'Atoomnummer = protonen. Massagetal = protonen + neutronen.',why:`Atoomnummer ${p}, massagetal ${p} + ${n} = ${A}.`}),
       ch('Welk element is het?',shuffle([s,...buren]).map(x=>({v:x,h:`${x} <small>${EL[x].n}</small>`})),s,{hint:'Zoek het atoomnummer op in het periodiek systeem.',why:`Atoomnummer ${p}: ${E.n}. Je schrijft ${nucH(A,p,s)} of ${nucTxt(A,s)}.`})];
-    return {key:'is'+s+A,label:`Notatie van ${nucTxt(A,s)}`,prompt:`<div class="ask">Een atoom heeft ${p} protonen en ${n} neutronen.</div><div class="small" style="text-align:center">Schrijf het atoom in de notatie met massagetal en atoomnummer.</div>`,steps,
-      view:Q=>Q.done?vSVG(`<svg viewBox="0 0 300 120" role="img" aria-label="${nucTxt(A,s)}">${nucSVG(150,82,A,p,s,58)}</svg>`,cap(`${E.n}-${A}`)):vSVG(atomSVG({p,n,e:p}),cap(`${p} protonen (blauw) en ${n} neutronen (groen)`))}; }
+    return {key:'is'+s+A,label:`Notatie van ${nucTxt(A,s)}`,prompt:`<div class="ask">Een atoom heeft ${p} ${p===1?'proton':'protonen'} en ${n} ${n===1?'neutron':'neutronen'}.</div><div class="small" style="text-align:center">Schrijf het atoom in de notatie met massagetal en atoomnummer.</div>`,steps,
+      view:Q=>Q.done?vSVG(`<svg viewBox="0 0 300 120" role="img" aria-label="${nucTxt(A,s)}">${nucSVG(150,82,A,p,s,58)}</svg>`,cap(`${E.n}-${A}`)):vSVG(atomSVG({p,n,e:p}),cap(`${p} ${p===1?'proton':'protonen'} (blauw) en ${n} ${n===1?'neutron':'neutronen'} (groen)`))}; }
   if(v==='welke'){ const s=pick(ISO_EL.filter(x=>ISO[x].length>1&&EL[x].z<=35)), E=EL[s], [a,b]=ISO[s], H=([A,x])=>nucH(A,EL[x].z,x), pr=p=>p.map(H).join(' en ');
     const goed=pr([[a[0],s],[b[0],s]]), fout=[pr(pick(ISOBAAR)),pr(pick(ANDERS))];
     if(ISOBAAR.length>1) fout.push(pr(pick(ISOBAAR.filter(x=>pr(x)!==fout[0]))));

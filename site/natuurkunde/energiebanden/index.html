@@ -81,7 +81,7 @@
     <summary>Voor de docent: leerdoelen, model en bronnen</summary>
     <p><b>Leerdoelen (vwo bovenbouw, quantumwereld: vaste stoffen).</b> Benoemen dat in vaste stoffen de discrete atomaire toestanden combineren tot vrijwel continue energiebanden met daartussen band-gaps; materialen en componenten analyseren met het begrip band-gap; geleiders, halfgeleiders en isolatoren onderscheiden; de werking van een zonnecel, LDR en NTC beschrijven. Daarnaast: rekenen met de energie van fotonen en het aantal fotonen of elektronen per seconde, en het practicum <i>de constante van Planck bepalen met leds</i>.</p>
     <p><b>Model.</b> De banden in <i>Van atomen naar banden</i> zijn schematisch: de breedte groeit als de atomen dichter bij elkaar komen; de energieën hebben geen echte waarde. Het aantal getekende elektronen in de geleidingsband volgt e<sup>−E<sub>gap</sub>/2kT</sup> op een logaritmische schaal. NTC: R = R₂₅·e<sup>B(1/T − 1/298)</sup> met R₂₅ = 10 kΩ en B = 3500 K. LDR: een gangbare benadering R ≈ 5 × 10⁵ · (E + 0,5)<sup>−0,85</sup> Ω (E in lux). De gestapelde zonnecel rekent met tien fotonen van 0,9 tot 3,2 eV; elke laag levert per foton zijn gap. De kniespanning van de leds is h·f/e met een kleine meetfout; echte leds wijken iets meer af.</p>
-    <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,42 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,5 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
+    <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,40 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,3 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
     <p><b>Examens.</b> In eigen woorden en getallen naar vwo 2021-I (gestapelde zonnecel) en vwo 2019-I (zonnebrandcrème).</p>
     <p><b>Andere labs.</b> Energieniveaus en spectraallijnen: Spectrum van waterstof. Interferentie, golffuncties en tunneling: Quantummechanica. Het optimum van de band-gap: Natuurwetten en modellen (zonnecel). Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
@@ -102,6 +102,8 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 const { fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -585,30 +587,30 @@ function renderVrij() {
    ===================================================================== */
 const REEKSEN = [
   { n: 'Banden ontstaan', stappen: [
-    { t: 'Eén atoom', p: 'Een elektron in een atoom zit in een energieput. Het kan alleen bepaalde energieën hebben: <b>discrete niveaus</b> (n = 1, n = 2, …).', sc: { type: 'splitsen', N: 1, d: 1.1 } },
-    { t: 'Twee atomen dichtbij', p: 'Staan twee atomen dicht bij elkaar, dan kan het elektron van het ene naar het andere putje <b>tunnelen</b>. Elk niveau splitst in twee toestanden met bijna dezelfde energie.', sc: { type: 'splitsen', N: 2, d: 0.7 } },
-    { t: 'Heel veel atomen', p: 'Bij N atomen splitst elk niveau in N toestanden. In een vaste stof is N ongeveer 10²³: de toestanden liggen zo dicht op elkaar dat het een <b>energieband</b> is. Tussen de banden zit een <b>band-gap</b>.', sc: { type: 'splitsen', N: 40, d: 0.7 } },
-    { t: 'Dichter bij elkaar', p: 'Hoe dichter de atomen, hoe breder de banden. Ze kunnen zelfs <b>overlappen</b>: dan is er geen gap meer.', sc: { type: 'splitsen', N: 40, d: 0.32 } }] },
+    { id: 'bn-een-atoom', t: 'Eén atoom', p: 'Een elektron in een atoom zit in een energieput. Het kan alleen bepaalde energieën hebben: <b>discrete niveaus</b> (n = 1, n = 2, …).', sc: { type: 'splitsen', N: 1, d: 1.1 } },
+    { id: 'bn-twee-atomen', t: 'Twee atomen dichtbij', p: 'Staan twee atomen dicht bij elkaar, dan kan het elektron van het ene naar het andere putje <b>tunnelen</b>. Elk niveau splitst in twee toestanden met bijna dezelfde energie.', sc: { type: 'splitsen', N: 2, d: 0.7 } },
+    { id: 'bn-veel-atomen', t: 'Heel veel atomen', p: 'Bij N atomen splitst elk niveau in N toestanden. In een vaste stof is N ongeveer 10²³: de toestanden liggen zo dicht op elkaar dat het een <b>energieband</b> is. Tussen de banden zit een <b>band-gap</b>.', sc: { type: 'splitsen', N: 40, d: 0.7 } },
+    { id: 'bn-dichter', t: 'Dichter bij elkaar', p: 'Hoe dichter de atomen, hoe breder de banden. Ze kunnen zelfs <b>overlappen</b>: dan is er geen gap meer.', sc: { type: 'splitsen', N: 40, d: 0.32 } }] },
   { n: 'Geleider, halfgeleider, isolator', stappen: [
-    { t: 'Geleider', p: 'Bij natrium is de valentieband maar half vol. Vlak boven de bezette toestanden zijn vrije toestanden. Een kleine spanning (energie per lading) is genoeg: er loopt een stroom.', sc: { type: 'band', mat: 'Na', U: 2 } },
-    { t: 'Isolator', p: 'Bij diamant is de valentieband vol en de gap groot (5,5 eV). Er is heel veel energie nodig om een elektron naar de geleidingsband te brengen. Diamant geleidt bijna niet.', sc: { type: 'band', mat: 'C', U: 2 } },
-    { t: 'Halfgeleider', p: 'Silicium is een isolator met een <b>kleine gap</b> (1,1 eV). Door de warmte zitten er al een paar elektronen in de geleidingsband: silicium geleidt een beetje.', sc: { type: 'band', mat: 'Si', U: 2 } },
-    { t: 'Overlappende banden', p: 'Magnesium heeft twee valentie-elektronen: de band zou vol zijn. Toch geleidt het, omdat de valentieband overlapt met de volgende band.', sc: { type: 'band', mat: 'Mg', U: 2 } }] },
+    { id: 'gh-geleider', t: 'Geleider', p: 'Bij natrium is de valentieband maar half vol. Vlak boven de bezette toestanden zijn vrije toestanden. Een kleine spanning (energie per lading) is genoeg: er loopt een stroom.', sc: { type: 'band', mat: 'Na', U: 2 } },
+    { id: 'gh-isolator', t: 'Isolator', p: 'Bij diamant is de valentieband vol en de gap groot (5,3 eV). Er is heel veel energie nodig om een elektron naar de geleidingsband te brengen. Diamant geleidt bijna niet.', sc: { type: 'band', mat: 'C', U: 2 } },
+    { id: 'gh-halfgeleider', t: 'Halfgeleider', p: 'Silicium is een isolator met een <b>kleine gap</b> (1,1 eV). Door de warmte zitten er al een paar elektronen in de geleidingsband: silicium geleidt een beetje.', sc: { type: 'band', mat: 'Si', U: 2 } },
+    { id: 'gh-overlap', t: 'Overlappende banden', p: 'Magnesium heeft twee valentie-elektronen: de band zou vol zijn. Toch geleidt het, omdat de valentieband overlapt met de volgende band.', sc: { type: 'band', mat: 'Mg', U: 2 } }] },
   { n: 'NTC en LDR', stappen: [
-    { t: 'NTC koud', p: 'Een NTC is een halfgeleider. Bij een lage temperatuur zitten er weinig elektronen in de geleidingsband: de weerstand is groot.', sc: { type: 'ntc', T: 263 } },
-    { t: 'NTC warm', p: 'Wordt het warmer, dan krijgen meer elektronen genoeg energie om de gap over te steken. De weerstand <b>daalt</b>: negatieve temperatuurcoëfficiënt.', sc: { type: 'ntc', T: 353 } },
-    { t: 'LDR in het donker', p: 'Een LDR is ook een halfgeleider. In het donker steken er bijna geen elektronen de gap over: de weerstand is groot.', sc: { type: 'ldr', lux: 1 } },
-    { t: 'LDR in het licht', p: 'Fotonen met genoeg energie brengen elektronen naar de geleidingsband. Hoe meer licht, hoe kleiner de weerstand.', sc: { type: 'ldr', lux: 1000 } }] },
+    { id: 'nl-ntc-koud', t: 'NTC koud', p: 'Een NTC is een halfgeleider. Bij een lage temperatuur zitten er weinig elektronen in de geleidingsband: de weerstand is groot.', sc: { type: 'ntc', T: 263 } },
+    { id: 'nl-ntc-warm', t: 'NTC warm', p: 'Wordt het warmer, dan krijgen meer elektronen genoeg energie om de gap over te steken. De weerstand <b>daalt</b>: negatieve temperatuurcoëfficiënt.', sc: { type: 'ntc', T: 353 } },
+    { id: 'nl-ldr-donker', t: 'LDR in het donker', p: 'Een LDR is ook een halfgeleider. In het donker steken er bijna geen elektronen de gap over: de weerstand is groot.', sc: { type: 'ldr', lux: 1 } },
+    { id: 'nl-ldr-licht', t: 'LDR in het licht', p: 'Fotonen met genoeg energie brengen elektronen naar de geleidingsband. Hoe meer licht, hoe kleiner de weerstand.', sc: { type: 'ldr', lux: 1000 } }] },
   { n: 'Zonnecel en led', stappen: [
-    { t: 'Te weinig energie', p: 'Een foton met minder energie dan de gap wordt <b>niet geabsorbeerd</b>. Voor silicium: alles boven 1130 nm gaat erdoor.', sc: { type: 'zonnecel', l: 1250, mat: 'Si' } },
-    { t: 'Genoeg energie', p: 'Een rood foton (1,9 eV) brengt een elektron hoog in de geleidingsband. Het elektron valt naar de onderkant van de band: <b>0,8 eV wordt warmte</b>, <b>1,1 eV is bruikbaar</b>.', sc: { type: 'zonnecel', l: 650, mat: 'Si' } },
-    { t: 'Lagen stapelen', p: 'Leg laagjes met een grote gap bovenop. Die pakken de energierijke fotonen en leveren per foton meer. De rest gaat door naar de laag eronder.', sc: { type: 'stapel', lagen: ['ZnSe', 'CdTe', 'Si'] } },
-    { t: 'Zonnebrandcrème', p: 'Een stof met een gap absorbeert alles onder λ = h·c/E<sub>gap</sub>. Titaandioxide (3,3 eV) houdt uv-B tegen en laat zichtbaar licht door.', sc: { type: 'zonnebrand', i: 1 } },
-    { t: 'Een led', p: 'Een led werkt andersom: een elektron valt over de gap en zendt een foton uit. De gap bepaalt de kleur.', sc: { type: 'ledgap', gap: 1.97 } }] },
+    { id: 'zl-te-weinig', t: 'Te weinig energie', p: 'Een foton met minder energie dan de gap wordt <b>niet geabsorbeerd</b>. Voor silicium: alles boven 1130 nm gaat erdoor.', sc: { type: 'zonnecel', l: 1250, mat: 'Si' } },
+    { id: 'zl-genoeg', t: 'Genoeg energie', p: 'Een rood foton (1,9 eV) brengt een elektron hoog in de geleidingsband. Het elektron valt naar de onderkant van de band: <b>0,8 eV wordt warmte</b>, <b>1,1 eV is bruikbaar</b>.', sc: { type: 'zonnecel', l: 650, mat: 'Si' } },
+    { id: 'zl-stapelen', t: 'Lagen stapelen', p: 'Leg laagjes met een grote gap bovenop. Die pakken de energierijke fotonen en leveren per foton meer. De rest gaat door naar de laag eronder.', sc: { type: 'stapel', lagen: ['ZnSe', 'CdTe', 'Si'] } },
+    { id: 'zl-zonnebrand', t: 'Zonnebrandcrème', p: 'Een stof met een gap absorbeert alles onder λ = h·c/E<sub>gap</sub>. Titaandioxide (3,3 eV) houdt uv-B tegen en laat zichtbaar licht door.', sc: { type: 'zonnebrand', i: 1 } },
+    { id: 'zl-led', t: 'Een led', p: 'Een led werkt andersom: een elektron valt over de gap en zendt een foton uit. De gap bepaalt de kleur.', sc: { type: 'ledgap', gap: 1.97 } }] },
   { n: 'Fotonen tellen en h bepalen', stappen: [
-    { t: 'Fotonen per seconde', p: 'Een foton heeft E = h·f = h·c/λ. Een lamp van P watt zendt per seconde <b>N = P/E</b> fotonen uit. Dat zijn er zoveel dat je het quantumkarakter niet merkt.', sc: { type: 'fotonen', l: 630, P: 0.12 } },
-    { t: 'Leds en kniespanning', p: 'Een led geeft pas licht boven de <b>kniespanning</b>. Dan krijgt elk elektron precies genoeg energie voor één foton: e·U<sub>k</sub> = h·f.', sc: { type: 'led' } },
-    { t: 'Planck bepalen', p: 'Zet U<sub>k</sub> uit tegen f. Je krijgt een rechte lijn door de oorsprong met <b>rc = h/e</b>. Dus h = rc · e.', sc: { type: 'planck', lijn: true } }] }
+    { id: 'fh-fotonen', t: 'Fotonen per seconde', p: 'Een foton heeft E = h·f = h·c/λ. Een lamp van P watt zendt per seconde <b>N = P/E</b> fotonen uit. Dat zijn er zoveel dat je het quantumkarakter niet merkt.', sc: { type: 'fotonen', l: 630, P: 0.12 } },
+    { id: 'fh-kniespanning', t: 'Leds en kniespanning', p: 'Een led geeft pas licht boven de <b>kniespanning</b>. Dan krijgt elk elektron precies genoeg energie voor één foton: e·U<sub>k</sub> = h·f.', sc: { type: 'led' } },
+    { id: 'fh-planck', t: 'Planck bepalen', p: 'Zet U<sub>k</sub> uit tegen f. Je krijgt een rechte lijn door de oorsprong met <b>rc = h/e</b>. Dus h = rc · e.', sc: { type: 'planck', lijn: true } }] }
 ];
 const REEKS_LU = [
   ['Links de energieniveaus, rechts de energieputjes van de atomen.', 'Hoe meer putjes, hoe meer niveaus: samen vormen ze een band.'],
@@ -642,6 +644,7 @@ function renderUitleg() {
     <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
@@ -660,13 +663,16 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
-(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } const h = UitlegHulp.hervat(); kiesTab(h ? 'uitleg' : t); if (h) gaNaarStap(h); })();
 </script>
 </body>
 </html>

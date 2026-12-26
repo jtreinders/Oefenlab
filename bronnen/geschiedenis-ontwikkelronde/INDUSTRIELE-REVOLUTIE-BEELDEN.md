@@ -24,6 +24,19 @@ is ongewijzigd qua inhoud en verkleind tot WebP. SHA-1 origineel
 `457ef7acd9de0e6abe01f31b377d33ad1b0416dd`. Het bijschrift noemt de prent als
 perspectief van een maker, niet als bewijs dat kinderarbeid daarna ophield.
 
+**Historische vergelijkingsbron bij kinderarbeid.** Lewis Wickes Hine,
+foto van een jonge spinster in Whitnel Cotton Manufacturing Co., december
+1908, Whitnel, North Carolina, Verenigde Staten. National Child Labor
+Committee collection, Library of Congress, Prints and Photographs Division,
+LC-DIG-nclc-01556. [Catalogusrecord](https://www.loc.gov/item/2018674748/):
+geen bekende publicatiebeperkingen. [Commons-reproductie (Public Domain Mark 1.0)](https://commons.wikimedia.org/wiki/File:One_of_spinners_in_Whitnel_Cotton_Mfg._Co._%28N.C.%29_She_was_51_inches_high._Had_been_in_mill_1_year%2C_some_at_night._Runs_4_sides%2C_48_cents_a_day._When_asked_how_old%2C_she_hesitated%2C_then_said_LOC_nclc.01556.jpg).
+Bestand `beeld/bron-hine-whitnel-1908.jpg`: ongewijzigd overgenomen uit het
+auditpakket (1024 × 717 px, 125389 bytes), SHA-256
+`b35a5cdfe76745b91bd2d95c2b4751f5d96604e1f222cd4f0d58f803c5dcea90`.
+Het beeld is geen vervanging van de reconstructies of sprites: de foto is
+Amerikaans en uit 1908, dus geen bewijs voor Nederland in 1874 of de Britse
+stad van het model. Foto en archiefbeschrijving zijn apart herkenbaar.
+
 Vormreferenties (niet overgenomen): [Arkwright Water Frame 1775 – Science Museum
 Group](https://collection.sciencemuseumgroup.org.uk/objects/co44832/arkwrights-water-frame-1775);
 [Textile Mills of Lancashire – Historic England](https://historicengland.org.uk/images-books/publications/textile-mills-lancashire-legacy/textile-mills-lancashire-legacy/);

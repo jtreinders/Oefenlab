@@ -313,3 +313,27 @@ th { font-weight: 700; }
 .monitor-rate:empty { display: none; }
 #bevolkingsmonitor details { margin-bottom: 12px; }
 #bevolkingsmonitor summary { min-height: 44px; align-content: center; cursor: pointer; }
+
+/* Vergelijk twee landen */
+#landenvergelijking { display: grid; gap: 14px; margin-top: 12px; }
+#landenvergelijking > p { margin: 0; }
+.landen-paren button[aria-pressed="true"] { background: var(--vak-soft); border-color: var(--vak); }
+.landen-uit { display: grid; gap: 18px; }
+.landen-groep { display: grid; gap: 10px; }
+.landen-groep h3 { margin: 0; padding-bottom: 4px; border-bottom: 2px solid var(--vak); }
+.landen-rij { padding: 8px 0 12px; border-bottom: 1px solid var(--ol-line); }
+.landen-rij h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.landen-rij h4 small { font-weight: 400; color: var(--ol-soft); }
+.landen-vraag { margin: 0 0 6px; }
+.landen-balken { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.landen-balken li { display: grid; grid-template-columns: 9.5em 1fr 10em; gap: 10px; align-items: center; }
+.landen-baan { height: 18px; background: var(--ol-bg); border-radius: 4px; overflow: hidden; }
+.landen-balk { display: block; height: 100%; background: var(--vak); }
+.landen-balk.is-1 { background: #1f6f8b; }
+.landen-waarde small, .landen-uitleg { color: var(--ol-soft); }
+.landen-uitleg { margin: 6px 0 0; font-size: .95rem; max-width: 68ch; }
+.landen-bron summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+@media (max-width: 600px) {
+  .landen-balken li { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .landen-baan { grid-column: 1 / -1; grid-row: 2; }
+}

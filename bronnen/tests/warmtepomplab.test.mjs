@@ -44,3 +44,68 @@ test('bij gelijk verwarmingswater stijgt de ideale COP met de buitentemperatuur'
   const reeks = [-15, -5, 0, 5, 15].map(buiten => K.cop(warmtepomp, buiten, 35));
   assert.ok(reeks.every((waarde, i) => i === 0 || waarde > reeks[i - 1]));
 });
+
+test('vierwegklep: D en S blijven vast, fysiek aangesloten routes zijn in beide standen gescheiden',async()=>{
+  const {valveRoutes,MODES,cuts,valveImage,circuitSequence}=await import('../../site/techniek/warmtepomplab/vierwegklep.js');
+  const equal=(a,b)=>assert.deepEqual(a,b);
+  const samples=points=>points.slice(1).flatMap(([x,y],i)=>Array.from({length:41},(_,n)=>[points[i][0]+(x-points[i][0])*n/40,points[i][1]+(y-points[i][1])*n/40]));
+  for(const [stand,m] of Object.entries(MODES)){
+    const {high,low}=valveRoutes(stand), [left,right]=m.schuif;
+    equal(high[0],cuts.D);equal(high.at(-1),cuts[m.condenser]);
+    equal(low[0],cuts[m.evaporator]);equal(low.at(-1),cuts.S);
+    assert.notEqual(m.condenser,m.evaporator);
+    // De lage route ligt binnen de schuif, de hoge naast of boven de schuif.
+    assert.ok(samples(high).every(([x,y])=>y<=125||x<left-10||x>right+10));
+    assert.ok(samples(low).every(([x,y])=>x>left+10&&x<right-10&&y>=160));
+    assert.equal(circuitSequence(stand).join(' → '),stand==='koelen'?'S → compressor → D → A → buitenunit → expansieventiel → binnenunit → B → S':'S → compressor → D → B → binnenunit → expansieventiel → buitenunit → A → S');
+    const svg=valveImage(stand);
+    for(const route of [high,low]){
+      const path=route.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ');
+      assert.ok(svg.includes(`class="vk-flow" d="${path}"`));
+    }
+  }
+});
+
+test('vierwegklep: volledige kringloop blijft verbonden en compressor draait niet om',async()=>{
+  const {circuitRoutes,circuitImage,modeExplanation}=await import('../../site/techniek/warmtepomplab/vierwegklep.js');
+  const cooling=circuitRoutes('koelen'),heating=circuitRoutes('verwarmen');
+  assert.deepEqual(cooling[0],heating[0]);assert.deepEqual(cooling.at(-1),heating.at(-1));
+  assert.deepEqual(cooling.find(x=>x.id==='expansie').points,[...heating.find(x=>x.id==='expansie').points].reverse());
+  for(const stand of ['koelen','verwarmen']){
+    const routes=circuitRoutes(stand), svg=circuitImage(stand);
+    for(let i=1;i<routes.length;i++)assert.deepEqual(routes[i-1].points.at(-1),routes[i].points[0],`${stand} · ${routes[i].id}`);
+    assert.deepEqual(routes[0].points[0],[83,126]);assert.deepEqual(routes.at(-1).points.at(-1),[83,208]);
+    for(const r of routes){
+      const path=r.points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ');
+      assert.ok(svg.includes(`class="vk-flow" d="${path}"`),r.id);
+    }
+    assert.ok(modeExplanation(stand).includes('steeds via S aan en perst via D uit'));
+  }
+});
+
+test('vierwegklep: inline modulescript syntactisch geldig, gereduceerde beweging en oorspronkelijke koelmodus behouden',async()=>{
+  const {readFileSync}=await import('node:fs');const {spawnSync}=await import('node:child_process');
+  const html=readFileSync(new URL('../../site/techniek/warmtepomplab/index.html',import.meta.url),'utf8');
+  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+  const r=spawnSync(process.execPath,['--input-type=module','--check'],{input:script,encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+  assert.ok(html.includes('prefers-reduced-motion:reduce'));assert.ok(html.includes('data-vk-stand="koelen"')&&html.includes('data-vk-stand="verwarmen"'));
+  assert.ok(html.includes('airco in koelbedrijf tonen'));assert.ok(!html.includes('data-deel="vierwegklep"'));
+  assert.equal(K.toestel('airco').nuttig,'koud');
+});
+
+test('vierwegklep: oefenfeedback en vraag over omkeerbare airco verwisselen geen compressorrichting',()=>{
+  const r=rng(31);
+  const gevonden=Array.from({length:500},()=>K.maakVraag(7,r)).find(q=>q.vraag.includes('omkeerbare airco'));
+  assert.ok(gevonden);assert.match(gevonden.kort,/vierwegklep wisselt de route/);
+  assert.match(gevonden.uitleg,/compressor blijft in dezelfde richting werken/);
+});
+test('vierwegklep: praktijkfoto bestaat lokaal met zichtbare auteur, bron- en licentielink',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const base=new URL('../../site/techniek/warmtepomplab/', import.meta.url);
+  const html=readFileSync(new URL('index.html',base),'utf8');
+  const foto=readFileSync(new URL('beelden/vierwegklep-w4kda.jpg',base));
+  assert.equal(foto.readUInt16BE(0),0xffd8);
+  assert.match(html,/src="beelden\/vierwegklep-w4kda.jpg"/);assert.match(html,/Foto: W4kda/);
+  assert.match(html,/commons\.wikimedia\.org\/wiki\/File:ReversingValve-1465x1440\.jpg/);
+  assert.match(html,/creativecommons\.org\/licenses\/by\/3\.0\//);
+});

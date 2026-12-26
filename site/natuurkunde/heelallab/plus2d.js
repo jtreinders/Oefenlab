@@ -49,7 +49,7 @@ export function maakPlus(houder, opties = {}) {
   const canvas = document.createElement('canvas'); canvas.className = 'cv3d'; canvas.setAttribute('role', 'img'); houder.append(canvas);
   const g = canvas.getContext('2d');
   const S = {modus: 'komeet', speelt: false, actief: false, namen: true,
-    komeet: {jaar: 1980, zoom: 'heel'},
+    komeet: {jaar: 1986, zoom: 'heel'},
     meteoor: {soort: 'korrel', t: 0},
     satelliet: {h0: 400, t: 0, hoek: Math.PI / 2, jaren: 0, lon: 0.35},
     exo: {planeet: 'jupiter', P: 4, t: 0, punten: [], inzoom: false, vast: null}};
@@ -76,7 +76,7 @@ export function maakPlus(houder, opties = {}) {
     const K = S.komeet, {a, e} = HALLEY, heel = K.zoom === 'heel';
     const bereik = heel ? a * (1 + e) * 1.06 : 3.2;                              // AE van de zon tot de rand
     const k = heel ? Math.min(W * .8 / (a * 2 * 1.02), H * .42 / (a * Math.sqrt(1 - e * e) * 1.15)) : Math.min(W, H) * .45 / bereik;
-    const cx = heel ? W * .1 + a * (1 - e) * k : W / 2, cy = H / 2;
+    const cx = heel ? W * .92 - a * (1 - e) * k : W / 2, cy = H / 2;
     const P = (x, y) => [cx + x * k, cy - y * k];
     /* planeetbanen */
     for (const [n, r] of PLANEETBANEN) { if (r * k < 3) continue; g.strokeStyle = n === 'aarde' ? 'rgba(127,178,255,.8)' : 'rgba(150,165,200,.35)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r * k, 0, 7); g.stroke();

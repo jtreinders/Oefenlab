@@ -2,6 +2,16 @@
    Leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 (Hart en bloedvaten), plus gaswisseling uit 9.3.
    fig: naam van een tekening uit TK.fig, of 'plaat' (het schema; opties: stroom, hl, nummers, namen).
    niv: (mag weg) stap alleen voor deze niveaus, bijvoorbeeld 'k tl'. */
+// Zelfcheck: dezelfde stroomrichting vóór en na het zichtbaar maken van de zuurstoftoestand.
+function bloedsomloopRichtingBeeld(kleur) {
+  var a = kleur ? '#2464ab' : '#333333', b = kleur ? '#ac2438' : '#333333';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 226" role="img" aria-label="Schema: pijl A van rechterkamer naar longen; pijl B van longen naar linkerboezem.' + (kleur ? ' A zuurstofarm, B zuurstofrijk.' : '') + '" style="width:100%;max-width:420px;height:auto;display:block;margin:8px 0">' +
+  '<rect x="22" y="12" width="296" height="48" rx="8" fill="#eef0f2" stroke="#333333" stroke-width="2"/><text x="170" y="41" font-size="17" font-weight="bold" text-anchor="middle" fill="#222222">Longen</text>' +
+  '<rect x="22" y="164" width="296" height="52" rx="8" fill="#eef0f2" stroke="#333333" stroke-width="2"/><path d="M170 165V192" stroke="#333333" stroke-width="2"/><g fill="#222222" font-size="15" text-anchor="middle"><text x="96" y="186">Rechterkamer</text><text x="244" y="186">Linkerboezem</text><text x="170" y="207" font-weight="bold">Hart</text></g>' +
+  '<path d="M96 164V61" stroke="' + a + '" stroke-width="8" fill="none"/><path d="M244 61V164" stroke="' + b + '" stroke-width="8" fill="none"/>' +
+  '<path d="M84 91L96 71L108 91Z" fill="' + a + '"/><path d="M232 133L244 153L256 133Z" fill="' + b + '"/>' +
+  '<g fill="#222222" font-size="18" font-weight="bold"><text x="48" y="119">A</text><text x="276" y="119">B</text></g></svg>';
+}
 window.UITLEG = [
 {
   id: 'nodig', nr: '8.1', kort: 'Waarom?', titel: 'Hoe krijgt elk deel van je lichaam wat nodig is?',
@@ -24,13 +34,18 @@ window.UITLEG = [
   leerdoelen: ['beschrijven hoe het bloed door het lichaam stroomt.', 'de functies van aders, slagaders en haarvaten benoemen.', 'de belangrijkste aders en slagaders aanwijzen en benoemen.'],
   stappen: [
     {titel: 'De kleine bloedsomloop', fig: 'plaat', opt: {stroom: 'klein', hl: ['rechterkamer', 'longslagader', 'longen', 'longader', 'linkerboezem']},
-      tekst: '<p>Het bloed gaat vanuit je hart naar je <b>longen</b> en weer terug naar je hart. Dat is maar een klein stukje. Dit heet de <b>kleine bloedsomloop</b>.</p><p>Route: rechterkamer → longslagader → longen → longader → linkerboezem.</p>'},
+      tekst: '<p>Het bloed gaat vanuit je hart naar je <b>longen</b> en weer terug naar je hart. Dat is maar een klein stukje. Dit heet de <b>kleine bloedsomloop</b>.</p><p>Route: rechterkamer → longslagader → longen → longader → linkerboezem.</p>' +
+        '<p><b>Slagader of ader? Volg de pijl, niet de kleur.</b> Gaat de pijl van het hart weg, dan is het een slagader. Gaat de pijl terug naar het hart, dan is het een ader. Bekijk in dit eenvoudige routeschema eerst A en B zonder kleur.</p>' +
+        bloedsomloopRichtingBeeld(false) + '<p>Welke pijl hoort bij de longslagader?</p><details class="kader"><summary>Bekijk het antwoord en de zuurstoftoestand</summary>' +
+        bloedsomloopRichtingBeeld(true) + '<p><b>A is de longslagader:</b> van het hart naar de longen, met <span class="arm">zuurstofarm</span> bloed. <b>B is de longader:</b> van de longen terug naar het hart, met <span class="rijk">zuurstofrijk</span> bloed. De pijlen zijn ongewijzigd. De kleur vertelt hoeveel zuurstof het bloed bevat, niet of het een slagader of ader is.</p></details>'},
     {titel: 'De grote bloedsomloop', fig: 'plaat', opt: {stroom: 'groot'},
       tekst: '<p>Het bloed gaat vanuit je hart naar <b>alle andere organen</b> en daarna terug naar je hart. Dit heet de <b>grote bloedsomloop</b>.</p><p>Route: linkerkamer → aorta → een orgaan → holle ader → rechterboezem.</p><p class="kader">De kleine en de grote bloedsomloop samen heten de <b>dubbele bloedsomloop</b>. Het bloed komt bij één rondje twee keer door je hart.</p>'},
     {titel: 'Zuurstofrijk en zuurstofarm', fig: 'plaat', opt: {stroom: 'alles'},
       tekst: '<p>In je <b>longen</b> komt zuurstof in het bloed. Koolstofdioxide gaat eruit. Het bloed is nu <span class="rijk">zuurstofrijk</span>.</p><p>In de <b>organen</b> geeft het bloed zuurstof af aan de cellen. Het neemt koolstofdioxide op. Het bloed is nu <span class="arm">zuurstofarm</span>.</p><p>In tekeningen is zuurstofrijk bloed meestal <span class="rijk">rood</span> en zuurstofarm bloed <span class="arm">blauw</span>. Echt bloed is altijd rood.</p>'},
     {titel: 'Slagaders, haarvaten en aders', fig: 'netwerk',
       tekst: '<p>Er zijn drie soorten bloedvaten.</p><ul><li><b>Slagaders</b> vervoeren bloed <b>van het hart naar</b> de organen.</li><li><b>Haarvaten</b> zijn heel dunne bloedvaten <b>in</b> de organen. Ze vormen een netwerk. Hier worden stoffen afgegeven en opgenomen.</li><li><b>Aders</b> vervoeren bloed <b>uit</b> de organen <b>terug naar het hart</b>.</li></ul>'},
+    {titel: 'Langzaam door de haarvaten', fig: 'netwerk',
+      tekst: '<p>Kijk naar de bloedcellen. In de slagader stromen ze <b>snel</b>. In de haarvaten stromen ze <b>langzaam</b> en achter elkaar.</p><p>Hoe kan dat? Eén slagader splitst in heel veel haarvaten. Elk haarvat is heel dun, maar <b>samen</b> hebben ze veel meer ruimte dan de slagader. Het bloed verdeelt zich en gaat langzamer.</p><p>Dat is handig: zo is er genoeg tijd om stoffen uit te wisselen met de cellen. In de ader komt het bloed weer bij elkaar. Daar stroomt het weer sneller.</p>'},
     {titel: 'Hoe zien ze eruit?', fig: 'vaten',
       tekst: '<ul><li>Een <b>slagader</b> heeft een dikke, stevige wand met spierweefsel en elastisch weefsel. De spieren knijpen het bloed verder. Bij je pols en je hals voel je de golf van het bloed: je <b>polsslag</b>.</li><li>Een <b>haarvat</b> heeft een wand van maar één laag platte cellen. Zo kunnen stoffen er makkelijk doorheen.</li><li>Een <b>ader</b> heeft een dunne wand en een grote holte. In aders zitten <b>kleppen</b>.</li></ul>'},
     {titel: 'Kleppen in de aders', fig: 'klepader',

@@ -1,6 +1,11 @@
 import { modules, levels } from './inhoud.js';
 import { mapContext, drawMap, kaartGebied, sites } from './beeld.js';
+import { platesAt, quakeAt } from './model.js';
+import { BREED, HOOG, binnentekst, tekenBinnenin } from './binnenin.js';
+import { maakDetailkaart } from '../../techniek/machines/detailkaart.js';
 import { maakOefenen } from '../oefenmotor.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -161,9 +166,11 @@ function renderLesson() {
   const [title, description, photo] = steps[index];
   const photoHtml = photo ? `<figure class="praktijkfoto">
     <img src="beelden/${photo.file}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" decoding="async">
-    <figcaption>${photo.caption}<small><a href="https://commons.wikimedia.org/wiki/File:${photo.source}">${photo.author}</a>
+    <figcaption><strong>Wat zie je op de foto?</strong> ${photo.caption}<small><a href="https://commons.wikimedia.org/wiki/File:${photo.source}">${photo.author}</a>
     · <a href="https://creativecommons.org/licenses/by/${photo.license}/">CC BY ${photo.license}</a> · verkleind.</small></figcaption>
-  </figure>` : '';
+  </figure>${photo.modelNote ? `<div class="foto-model"><p><strong>Wat laat het model zien?</strong> ${photo.modelNote}</p>
+    <details><summary>${photo.selfcheck[0]}</summary><p>${photo.selfcheck[1]}</p></details>
+    <p class="limit">Achtergrond: <a href="${photo.contextUrl}">${photo.contextLabel}</a>.</p></div>` : ''}` : '';
   panel.innerHTML = `<section class="card pick"><h2>Uitleg</h2>${scenario()}</section>
     <section class="card walk" id="stappen">
       <h2 id="stapkop" tabindex="-1">Stap voor stap · ${active.title}</h2>
@@ -172,6 +179,7 @@ function renderLesson() {
         `<button type="button" data-step="${i}" aria-label="Stap ${i + 1}: ${title}" ${i === index ? 'aria-current="step"' : ''}>${i + 1}</button>`
       )).join('')}</div>
       <div class="wstep"><h3>${title}</h3><p>${description}</p>${photoHtml}</div>
+      ${UitlegHulp.html(stapId(active, index), HULP, { titel: title, laatste: active === modules[modules.length - 1] && index === steps.length - 1 })}
       <div class="actions">
         <button type="button" class="btn sec" id="vorige" ${index === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="volgende" ${index === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -203,6 +211,16 @@ function renderLesson() {
     $('#auto').focus();
     scheduleLesson();
   };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js). De vaste stap-ID is de id van het onderwerp plus het stapnummer, bijvoorbeeld andes-3. */
+const stapId = (module, index) => `${module.id}-${index + 1}`;
+function gaNaarStap(id) {
+  const module = modules.find(m => id.startsWith(m.id + '-'));
+  if (!module) return;
+  stopAuto();
+  seen.set(module, Math.max(0, Math.min(module.steps.length - 1, Number(id.slice(module.id.length + 1)) - 1)));
+  navigate('uitleg', module);
 }
 
 let lessonTimer;
@@ -229,7 +247,33 @@ function scheduleLesson() {
   }, 6500);
 }
 
+// Detailkaart onder het beeld: wat er binnenin gebeurt bij de ingestelde proef.
+const binnentitels = { subductie: 'Kijk in de mantel: zo ontstaat magma', beving: 'Zo beweegt de grond', tsunami: 'Zo tilt de zeebodem het water op' };
+function binnenin() {
+  if (!active || mode === 'oefen') return null;
+  const p = mode === 'vrij' ? state.p : params(active);
+  const sim = mode === 'vrij' ? state.sim : active.example(p, seen.get(active));
+  if (active.id === 'tsunami') return { soort: 'tsunami', lift: p.lift };
+  if (p.station !== undefined && p.depth !== undefined) {
+    const r = quakeAt(p, sim.time);
+    return { soort: 'beving', p: r.pArrival, s: r.sArrival, tijd: sim.time };
+  }
+  if (p.leftCrust === undefined) return null;
+  const r = platesAt(p, 1);
+  if (!r.subducting) return null;
+  return { soort: 'subductie', dip: p.dip, land: (r.subducting === 'left' ? p.rightCrust : p.leftCrust) === 'land' };
+}
+let binnenkaart = null, binnensleutel = '';
+function werkBinnenBij() {
+  const stand = binnenin(), sleutel = JSON.stringify(stand);
+  if (!binnenkaart || sleutel === binnensleutel) return;
+  binnensleutel = sleutel;
+  if (stand) $('#binnenin h2').textContent = binnentitels[stand.soort];
+  binnenkaart();
+}
+
 function draw() {
+  werkBinnenBij();
   if (mode === 'oefen') return;
   const p = mode === 'vrij' ? state.p : params(active);
   const sim = mode === 'vrij' ? state.sim : active.example(p, seen.get(active));
@@ -348,3 +392,6 @@ function questionPicture(vraag, kies, q) {
 const oefenen = maakOefenen({ panel, levels, sleutel: 'platentektoniek-oefenen-v2', toonBeeld: questionPicture });
 
 route();
+{ const h = UitlegHulp.hervat(); if (h) gaNaarStap(h); }
+binnenkaart = maakDetailkaart($('#binnenin'), { titel: binnentitels.subductie, breed: BREED, hoog: HOOG, teken: tekenBinnenin, tekst: binnentekst, haal: binnenin });
+werkBinnenBij();

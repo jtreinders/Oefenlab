@@ -36,3 +36,9 @@ test('referentiereeks wordt gedeeld over variabelen; standaardkeuze rekent geen 
  const b=berekenOnderzoek('amazone',herstelOnderzoek('amazone',{variabele:'vegetatie',waarde:20}));
  assert.equal(a.standaard,a.gewijzigd);assert.equal(a.standaard,b.standaard);
 });
+// Pijlen: elke regio wijst naar het eigen landschap, met een soort per proces en een dikte die meeloopt met het water.
+{const {PROCESSEN,EIGEN_ROUTES,SOORTEN,soortVan,pijlDikte}=await import('../regionaal-onderzoek.mjs');const {strict:eis}=await import('node:assert');
+ for(const p of PROCESSEN)eis.ok(SOORTEN[soortVan(p.id)],p.id);
+ for(const [id,r] of Object.entries(EIGEN_ROUTES))for(const [k,pad] of Object.entries(r)){eis.ok(PROCESSEN.some(p=>p.id===k),id+' '+k);const n=pad.match(/-?[\d.]+/g).map(Number);n.forEach((v,i)=>eis.ok(v>=0&&v<=(i%2?900:1600),id+' '+k));}
+ eis.ok(pijlDikte(0)<pijlDikte(3)&&pijlDikte(3)<pijlDikte(12)&&pijlDikte(500)===pijlDikte(100));
+ console.log('Regiopijlen: routes, soorten en dikte kloppen');}

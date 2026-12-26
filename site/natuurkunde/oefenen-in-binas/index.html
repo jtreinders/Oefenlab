@@ -302,7 +302,18 @@ function renderUitleg(focus=false){
       <p class="small">Stap ${voorbeeldStap+1} van ${stappen.length} · ${esc(B.naam)}</p>
       <div class="voorbeeld-stap"><h3 id="voorbeeld-kop" tabindex="-1">${kop}</h3><p>${tekst}</p></div>
       <div class="ondknoppen"><button type="button" class="btn" id="voorbeeld-vorige" ${voorbeeldStap===0?'disabled':''}>Vorige stap</button>
-       <button type="button" class="btn" id="voorbeeld-volgende">${voorbeeldStap===3?'Opnieuw bekijken':'Volgende stap'}</button></div></section>
+       <button type="button" class="btn" id="voorbeeld-volgende">${voorbeeldStap===3?'Opnieuw bekijken':'Volgende stap'}</button></div>
+      ${voorbeeldStap===stappen.length-1?`<details class="voorbeeld-stap" id="zoekzelfcheck">
+        <summary><b>Zelfcheck vóór je zelfstandig oefent</b></summary>
+        <p>Je hebt een getal gevonden. Welke vier dingen controleer je vóór je het overschrijft?</p>
+        <ol class="stappen">
+          <li>Zoek de <b>tabelnaam</b> in jouw editie en controleer de titel en het nummer van de gevonden tabel.</li>
+          <li>Controleer de regel en de <b>kolomkop</b>: staat daar wat je zoekt?</li>
+          <li>Lees de <b>eenheid</b> uit de kolomkop.</li>
+          <li>Controleer of er een <b>factor</b> staat (zoals 10³). Reken die mee als hij er staat.</li>
+        </ol>
+        <p>Pas dan schrijf je de waarde met de eenheid en het tabelnummer op. Doe dit ook bij de volgende opdracht.</p>
+      </details>`:''}</section>
     <section class="card"><h2>Belangrijke tabellen in jouw Binas</h2><p class="small">${esc(B.naam)}</p>
       <ul><li>Grootheden, symbolen en eenheden: <b>${esc(B.grootheden)}</b>.</li><li>Voorvoegsels (kilo, milli …): <b>${esc(B.voorvoegsels)}</b>.</li>
       <li>Omrekenen: <b>${esc(B.omrekenen)}</b>.</li><li>Constanten, zoals g: <b>${esc(B.constanten)}</b>.</li>

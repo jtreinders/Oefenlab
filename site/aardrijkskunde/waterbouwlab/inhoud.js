@@ -1,5 +1,5 @@
-import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt } from './model.js';
-import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, delen } from './beeld.js';
+import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt, polderTypes, polderLand, polderTool, lozers, newLozing, lozingAt } from './model.js';
+import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, polderTypesView, lozingView, delen } from './beeld.js';
 import { levels } from './vragen.js';
 export { levels };
 
@@ -36,9 +36,10 @@ const lock = {
   ],
   steps:[
     ['Vaar naar de kolk','Een schutsluis verbindt twee wateren met een verschillend peil. Bij een zeesluis kan wisselen welk peil hoger is, door eb en vloed.'],
-    ['Sluit de deur','Na het invaren sluit de deur aan de lage kant. Het schip drijft in de kolk.'],
-    ['Breng water in de kolk','Met beide deuren dicht stroomt water uit de hoge kant door een kanaal naar de kolk. Het schip stijgt met het water.'],
-    ['Open bij gelijk peil','De schuif sluit bij gelijk peil. De deur aan de hoge kant kan open. Voor schutten naar laag loopt de kolk juist leeg.'],
+    ['Sluit de deur en voorspel','Na het invaren sluit de deur aan de lage kant. De kolk staat nog laag. Kijk naar het peilverschil met rechts. Voorspel: welke kant stroomt het water op als je de rechter schuif opent? Gaat het schip dan omhoog of omlaag?'],
+    ['Breng water in de kolk','De rechter schuif maakt een verbinding met de hoge kant. Water stroomt vanzelf van hoog naar laag, dus de kolk in. Het schip stijgt met het water. Volg de pijl in het onderwaterkanaal.'],
+    ['Open bij gelijk peil','De kolk en de rechterkant staan nu even hoog. Bij gelijke peilen is er geen netto stroming meer door die verbinding, ook als die open zou staan (in dit eenvoudige model). De schuif sluit en de rechterdeur kan open.'],
+    ['Schut terug naar laag','Nu vaart het schip van hoog naar laag. Bij geopende linker schuif stroomt water van de hogere kolk naar de lagere linkerkant. Het schip zakt met het water. Welke deur mag pas open als de peilen weer gelijk zijn? De linkerdeur.'],
   ],
   init:lockInit,ready:lockReady,view:lockView,
   act(p,s,action) {
@@ -60,6 +61,10 @@ const lock = {
     return {sim,message,done:!lockReady(p,sim)};
   },
   example(p,i) {
+    if (i===4) {
+      p.direction='high';
+      return {...lockInit(p),ship:'chamber',shipX:300,level:p.lift*.62,target:'low',phase:.43};
+    }
     return [
       {...lockInit(p),gate:'low',lowGate:1},
       {...lockInit(p),ship:'chamber',shipX:300},
@@ -133,6 +138,58 @@ const polder = {
   },
 };
 
+const types = {
+  id:'soorten',title:'Soorten polders · de bodem zakt',
+  intro:'Er zijn drie soorten polders. Kies er een en laat de tijd lopen. Kijk wat er met de hoogte van het land gebeurt. Een tijdstap is 50 jaar.',
+  research:'Welke polder zakt het meest? Zet daarna bij de veenpolder het waterpeil vanaf nu hoog. Wat verandert er tot 2100?',
+  recap:'Een veenpolder is ontgonnen veen en zakt nog steeds. Een droogmakerij is een leeggepompt meer en ligt het diepst. Een zeekleipolder is bedijkte klei en ligt het hoogst.',
+  limit:'Afgeronde lesmodellen, geen echte polders. Veen daalt nu gemiddeld ongeveer 8 mm per jaar, met grote verschillen. Dat een hoog peil de daling halveert, is een aanname. De stijging van het water buiten na 2025 is gekozen, niet voorspeld.',
+  fields:[
+    choice('soort','Soort polder','veen',Object.entries(polderTypes).map(([id,{naam}])=>[id,naam]),true),
+    {...choice('peil','Waterpeil in de sloten vanaf nu','laag',[['laag','Laag: droog land, goed voor zware machines'],['hoog','Hoog: nat land, het veen blijft langer goed']]),show:p=>p.soort==='veen'},
+  ],
+  steps:[
+    ['Veenpolder: van hoog naar laag','Rond het jaar 1000 lag het veen hoger dan de rivier. Boeren groeven sloten. Het water liep weg en er kwam lucht bij het veen.'],
+    ['Het veen zakt','Veen bestaat uit plantenresten. In de lucht verteren ze en komt CO₂ vrij. Het droge veen klinkt ook in. Het land komt lager te liggen dan het water. Eerst pompten windmolens, nu gemalen.'],
+    ['Droogmakerij: een leeg meer','Mensen legden een ringdijk en een ringvaart om een meer. Molens pompten het leeg. De bodem van het meer werd land. Daarom ligt een droogmakerij diep.'],
+    ['Zeekleipolder: land van de zee','De zee legde klei neer. Was dat hoog genoeg, dan kwam er een dijk omheen. Klei zakt weinig. Daarom ligt deze polder hoger dan de andere twee.'],
+  ],
+  detail:(p,s)=>{
+    const { land, sea, lake } = polderLand(p,s.year), tool = polderTool(p,s.year);
+    if (lake) return null;
+    const werk = {sluisje:'sluis',windmolen:'molen',gemaal:'gemaal'}[tool];
+    return {module:'lozen',knop:`Kijk in ${{sluis:'het sluisje',molen:'de windmolen',gemaal:'het gemaal'}[werk]}`,p:{werk,buiten:Math.max(-.5,Math.min(3,Math.round((sea-land+.4)*10)/10))}};
+  },
+  init:p=>({year:polderTypes[p.soort].start}),view:polderTypesView,ready:(_p,s)=>s.year<2100,
+  tick(_p,s,seconds){ const year=Math.min(2100,s.year+seconds*50); return {sim:{year},done:year>=2100}; },
+  example(p,i){ p.soort=['veen','veen','droog','klei'][i]; return {year:[1000,2025,2025,2025][i]}; },
+};
+
+const lozen = {
+  id:'lozen',title:'Hoe gaat het water weg?',
+  intro:'Kijk van opzij in de dijk. Laat de tijd lopen en verander het water buiten. Een tijdstap is één uur.',
+  research:'Zet het water buiten steeds hoger. Welk werktuig houdt het langst vol? En wat gebeurt er bij het sluisje als het eb wordt?',
+  recap:'Een sluisje werkt alleen als het water buiten lager staat. Een scheprad tilt water een klein stuk omhoog, als het waait. Een pomp kan altijd en veel hoger, maar kost energie.',
+  limit:'Lesmodel. De hoogtes, de regen en de snelheden zijn gekozen. Eb en vloed zijn alleen bij het sluisje te zien, met een verschil van 2 meter. Eén scheprad tilt water in het echt ongeveer anderhalve meter op. Voor diepe meren stonden daarom meer molens achter elkaar.',
+  fields:[
+    choice('werk','Werktuig','sluis',Object.entries(lozers),true),
+    range('buiten','Gemiddeld water buiten, boven de normale sloot',.4,-.5,3,.1,'m'),
+    range('regen','Regen en kwel',2,0,8,.5,'cm per uur'),
+    {...range('wind','Wind',5,0,10,1,'(0 = windstil, 10 = storm)'),show:p=>p.werk==='molen'},
+    {...choice('pomp','Pomp','aan',[['aan','aan'],['uit','uit']]),show:p=>p.werk==='gemaal'},
+  ],
+  steps:[
+    ['Eb: de klep gaat open','Buiten staat het water lager dan in de sloot. Het water in de sloot duwt de klep open en stroomt vanzelf weg.'],
+    ['Vloed: de klep gaat dicht','Nu staat het water buiten hoger. Dat water drukt de klep dicht. Zo loopt de polder niet vol. Zakt het land te diep, dan gaat de klep bijna nooit meer open.'],
+    ['Het scheprad tilt water op','De wieken draaien het scheprad. De schoepen duwen het water langs de ronde bodem omhoog. Het rad kan het water maar een klein stuk optillen.'],
+    ['De pomp in een gemaal','Een motor draait het pompwiel snel rond. Het water komt in het midden binnen en wordt naar de rand geslingerd. Daar gaat het de buis in, over de dijk. De klep houdt het buitenwater tegen als de pomp stopt.'],
+  ],
+  detail:()=>({module:'soorten',knop:'Terug naar de polder'}),
+  init:newLozing,view:lozingView,
+  tick(p,s,seconds){ return {sim:lozingAt(p,s,seconds)}; },
+  example(p,i){ Object.assign(p,[{werk:'sluis',buiten:.4},{werk:'sluis',buiten:.4},{werk:'molen',buiten:1.2,wind:6},{werk:'gemaal',buiten:2.6}][i]); return {...newLozing(),...[{t:6.2,peil:.3,weg:3},{t:0,peil:.3},{peil:.1,hoek:20,weg:2},{peil:.1,hoek:15,weg:2}][i]}; },
+};
+
 const wastewater = {
   id:'zuivering',title:'Verdieping · afvalwaterzuivering',
   intro:'Volg afvalwater door vier zuiveringsstappen zoals bij een Nederlandse rioolwaterzuivering. De stapgrootte is één modeluur.',
@@ -178,4 +235,4 @@ const overview = {
   example(_p,i){ return {focus:['polder','dijk','gemaal',''][i]}; },
 };
 
-export const modules = [overview,lock,levee,polder,wastewater];
+export const modules = [overview,lock,levee,polder,types,lozen,wastewater];

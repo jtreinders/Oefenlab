@@ -39,7 +39,10 @@
     <select id="module">
       <option value="transformator">Transformator</option>
       <option value="transport">Elektriciteitstransport</option>
-      <option value="driefasen">Driefasennet</option>
+      <option value="driefasen">Driefasennet (verdieping)</option>
+      <option value="faseverschil">Faseverschil (verdieping)</option>
+      <option value="arbeidsfactor">Arbeidsfactor corrigeren (verdieping)</option>
+      <option value="harmonischen">Harmonischen en vervorming (verdieping)</option>
       <option value="laadpalen">Laadpalen</option>
       <option value="netbalancering">Netbalancering</option>
       <option value="netcongestie">Netcongestie</option>
@@ -61,6 +64,8 @@
           <canvas id="scene" width="520" height="208" role="img" aria-describedby="scene-caption"></canvas>
           <div class="net-visual-bar">
             <button type="button" id="play" class="btn sec" aria-pressed="false">Speel beweging af</button>
+            <button type="button" class="btn sec" id="cycle-step" hidden>Volgende fase</button>
+            <label id="cycle-speed-wrap" hidden>Tempo <select id="cycle-speed"><option value="1">Normaal</option><option value="0.35">Traag</option></select></label>
             <span id="scene-key"></span>
           </div>
         </div>
@@ -84,6 +89,8 @@
   </div>
   <details class="card docent uitklap net-teacher">
     <summary>Voor de docent</summary>
+    <h2>Examenstof en verdieping</h2>
+    <p>De transformator en het transport van elektriciteit horen bij de examenstof van NaSk1 en natuurkunde. Driefasennet, faseverschil, arbeidsfactor (met blindvermogen) en harmonischen staan niet in die examenprogramma’s. Dat is verdieping, vooral voor mbo en hoger. In de lijst met onderdelen staat er (verdieping) achter.</p>
     <h2>Modelgrenzen</h2>
     <p id="limits"></p>
     <p>Gebruik vmbo voor verhoudingen en eenheden, mbo voor het doorrekenen van installaties en hbo voor de extra modelstap en de invloed van grenzen. De tekeningen zijn schematisch. De tempo’s en afmetingen zijn uitvergroot.</p>
@@ -98,6 +105,8 @@
     <ul>
       <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers">OpenStax · University Physics 2 · Transformers</a> (inductie, verhouding en transportverlies).</li>
       <li><a href="https://www.electrical-installation.org/enwiki/Definition_of_reactive_power">Schneider Electric · Electrical Installation Guide · Reactive power</a> (driefasenvermogen en arbeidsfactor).</li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit">OpenStax · Power in an AC Circuit</a> (faseverschil, vermogen en arbeidsfactor).</li>
+      <li><a href="https://www.electrical-installation.org/enwiki/Definition_of_harmonics">Schneider Electric · Definition of harmonics</a> (frequentiespectrum en vervorming).</li>
       <li><a href="https://www.rvo.nl/onderwerpen/elektrisch-vervoer/laadpunten">RVO · Laadpunten</a> (praktijkcontext laden).</li>
       <li><a href="https://www.tennet.eu/nl/de-elektriciteitsmarkt/nederlandse-markt/balanshandhaving">TenneT · Balanshandhaving</a> (praktijkcontext netbalans).</li>
       <li><a href="https://www.netbeheernederland.nl/netcapaciteit-en-flexibiliteit">Netbeheer Nederland · Netcapaciteit en flexibiliteit</a> (transportcapaciteit).</li>
@@ -108,7 +117,7 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.</p>
+<p>Verdieping bij elektriciteit. Transformator en transport zijn examenstof; de rest is verdieping. Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.</p>
 <p>Natuurkunde · Elektriciteit · beide</p>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../natuurkunde/energielab/index.html">Energie en vermogen</a></li></ul>

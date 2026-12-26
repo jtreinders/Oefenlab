@@ -70,7 +70,7 @@ export const modules = {
     ],
     presets: [['Meestroom', {}], ['Tegenstroom', { kind: 'counter' }], ['Platenwisselaar', { kind: 'plate' }]],
     meters: [meter('hotOut', 'Warme uitgang', '°C'), meter('coldOut', 'Koude uitgang', '°C'), meter('heat', 'Overgedragen warmte', 'kW'),
-      meter('effect', 'Effectiviteit', '%'), meter('ua', 'Werkelijke UA', 'kW/K', 2), meter('ntu', 'Overdrachtsgetal NTU', '', 2)],
+      meter('effect', 'Effectiviteit', '%'), meter('ua', 'Werkelijke UA', 'kW/K', 2), meter('ntu', 'Overdrachtsgetal NTU', '', 2), meter('lmtd', 'Logaritmisch gemiddeld temperatuurverschil', 'K', 2)],
     charts: [{ title: 'Temperaturen langs de wisselaar', x: 'Afstand vanaf warme ingang (%)', y: 'Temperatuur (°C)',
       curves: [series('hot', 'Warme stroom'), series('cold', 'Koude stroom')], labels: ['Warme ingang', 'Warme uitgang'] }],
     steps: [
@@ -93,7 +93,7 @@ export const modules = {
       numbers(`Per seconde passeert ${n < 3 ? '0,2' : '0,4'} kg water. Het water warmt 10 K op. Gebruik c = 4,2 kJ/(kg·K). Bereken het vermogen.`, 'Vermenigvuldig het massadebiet, de soortelijke warmte en ΔT.', n < 3 ? 8.4 : 16.8, 'kW', 'Gebruik P = ṁ · c · ΔT. Een kJ per seconde is een kW.'),
       question('Wat betekent een effectiviteit van 80%?', 'Vergelijk met het maximaal mogelijke vermogen bij deze ingangen en debieten.', 'De wisselaar draagt 80% van het theoretisch maximum over', ['De wisselaar raakt 20% warmte kwijt aan de ruimte', 'Het koude water wordt precies 80 °C'], 'Het maximum is Cmin maal het temperatuurverschil tussen beide ingangen.'),
     ],
-    summary: 'Vermogen warm kwijt = vermogen koud erbij. Voor hbo: NTU = UA/Cmin en ε = P/(Cmin · ΔT ingang). Vergelijk bij gelijke Cmin en UA het effect van de stromingsrichting.',
+    summary: 'Vermogen warm kwijt = vermogen koud erbij. Voor hbo: NTU = UA/Cmin en ε = P/(Cmin · ΔT ingang). Vergelijk bij gelijke Cmin en UA het effect van de stromingsrichting. Gebruik ook P = UA × ΔTlm. Hierin is ΔTlm = (ΔT links − ΔT rechts) / ln(ΔT links / ΔT rechts). Zijn beide lokale verschillen gelijk, dan is dat verschil ook de ΔTlm.',
     extension: 'Kies voor beide kanten 0,10 kg/s en zet UA op 0,90 kW/K. Dan is Cmin 0,418 kW/K en NTU ongeveer 2,15. Bij tegenstroom en gelijke C is ε = NTU/(1 + NTU), dus ongeveer 68%. Vergelijk met de grafiek bij meestroom en verklaar het verschil.',
     limit: 'Stationaire ε-NTU-wisselaar met water, zonder omgevingsverlies en met vaste UA per proef. Het plaatpakket is tegenstroom met 1,65 maal de ingestelde UA. Deze factor is een voorbeeld. Drukverlies en lokale menging zijn weggelaten.',
   },

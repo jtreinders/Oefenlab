@@ -123,7 +123,7 @@ function rotor(c, x,y, hoek) {
   cirkel(c,x,y,4,inkt);
 }
 
-export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
+export function voertuigBeeld(canvas, f, p, klok, hoek, accent, proef) {
   const c = tekenvlak(canvas,900,475);
   const type = p.type;
   // De achtergrond en vloer geven snijvlakken oriëntatie.
@@ -154,7 +154,17 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     pad(c,'M 112 265 H 173 V 270 H 112 Z','#856da1');
     tekst(c,'Tank',142,257,19,700,inkt,'center');
     balk(c,244,198,120,59,'#e6d9cd','#8b593a',8);
-    for(let i=0;i<5;i++) balk(c,256+i*19,209,12,30,'#ce9977','#9e6d50',2);
+    // Vier zuigers in doorsnede. Ze staan stil als de brandstofmotor uit is.
+    const loopt = f.fuelKW > 0, kruk = loopt ? klok * 9 : 0.6;
+    pad(c,'M 250 248 H 358',null,'#5b4636',5);
+    for(let i=0;i<4;i++) {
+      const x=264+i*27, a=kruk+[0,Math.PI,Math.PI,0][i], px=x+5*Math.sin(a), py=248-5*Math.cos(a), top=py-22;
+      balk(c,x-9,204,18,30,'#f4efe8','#8b593a',2);
+      if(loopt) balk(c,x-7,206,14,Math.max(1,top-206),Math.sin(a)>0?'#f0a35c':'#cfe0ea',null,1);
+      pad(c,`M${x} ${top+4} L${px} ${py}`,null,'#5b4636',3.5);
+      balk(c,x-7,top,14,8,'#9aa7b0','#5b4636',2);
+      cirkel(c,px,py,3,'#5b4636');
+    }
     if(type==='serie') {
       rotor(c,368,242,f.genKW>0 ? klok*4 : 0);
       tekst(c,'Generator',384,209,21);
@@ -167,8 +177,7 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     stroompad(c,[[180,255],[215,255],[215,215],[245,215]],f.fuelKW,regeling,klok);
     if(type==='serie') stroompad(c,[[374,257],[385,286],[530,286],[530,315]],f.genKW,elektrisch,klok);
     else {
-      stroompad(c,[[306,257],[306,272],[751,272],[751,303]],f.directKW,mechanisch,klok);
-      stroompad(c,[[348,256],[348,292],[540,292],[540,318]], f.genKW,elektrisch,klok);
+      stroompad(c,[[306,257],[306,272],[751,272],[751,303]],f.directKW+f.genKW,mechanisch,klok);
     }
     label(c,'Brandstofmotor',304,102,304,193);
   }
@@ -186,17 +195,26 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
   balk(c,573,324,37,8,'#a5bacd','#647c91',2);
   rotor(c,668,305,hoek*p.i);
   balk(c,728,292,53,43,'#a9c1d1','#456680',10);
-  for (const [x,y,r] of [[742,308,9],[759,315,12]]) {
-    cirkel(c,x,y,r,'#dce7ed','#485e72',2);
-    for(let i=0;i<8;i++) {
-      const a=i*Math.PI/4+hoek;
-      cirkel(c,x+r*Math.cos(a),y+r*Math.sin(a),2.3,'#526d82');
+  // Eerste trap van de reductie: 8 tanden op de motoras, 20 tanden op de tussenas. Ze draaien tegengesteld.
+  const motorhoek=hoek*p.i;
+  for (const [x,y,r,tanden,a0] of [[737,306,5.6,8,motorhoek],[756,314,14,20,-motorhoek*8/20]]) {
+    cirkel(c,x,y,r,'#dce7ed','#485e72',1.6);
+    for(let i=0;i<tanden;i++) {
+      const a=i*Math.PI*2/tanden+a0;
+      cirkel(c,x+(r+1)*Math.cos(a),y+(r+1)*Math.sin(a),1.3,'#526d82');
     }
-    cirkel(c,x,y,3,'#486579');
+    pad(c,`M${x} ${y} L${x+r*Math.cos(a0)} ${y+r*Math.sin(a0)}`,null,'#a9470c',2);
+    cirkel(c,x,y,2.2,'#486579');
   }
   stroompad(c,[[522,330],[545,330],[545,315],[563,315]],f.accuKW,elektrisch,klok);
   for(let i=0;i<3;i++) stroompad(c,[[624,301+i*7],[635,301+i*7]],f.inverterKW,elektrisch,klok+i*0.12);
   stroompad(c,[[701,305],[730,305]],f.asKW,mechanisch,klok);
+  // Parallel: de brandstofmotor drijft via de reductie de elektromotor aan; die werkt dan als generator en laadt de accu.
+  if (type && type !== 'serie' && f.genKW > 0.02) {
+    stroompad(c,[[730,305],[701,305]],f.genKW,mechanisch,klok);
+    stroompad(c,[[638,308],[622,308]],f.genKW,elektrisch,klok);
+    tekst(c,'Elektromotor werkt als generator',52,104,20,700,elektrisch);
+  }
   stroompad(c,[[754,328],[754,351],[721,351]],f.asKW + f.directKW,mechanisch,klok);
   stroompad(c,[[614,322],[635,337],[635,386],[558,386]],f.hulpKW,elektrisch,klok);
   tekst(c,'Hulpverbruik',561,405,21,700,inkt,'right');
@@ -209,7 +227,24 @@ export function voertuigBeeld(canvas, f, p, klok, hoek, accent) {
     tekst(c,'Remschijf',782,405,21,700,rem,'center');
   }
 
-  const modus = type ? (f.fuelKW > 0 ? 'Brandstofmotor actief' : 'Brandstofmotor uit') : f.modus;
+  if (proef) {
+    // Proef bij constante snelheid: krachten op één schaal, en de verwarming als eigen stroom.
+    const schaal = 0.2, krachtpijl = (x, y, N, naam, tx, ty, lijnuit) => {
+      const L = Math.max(10, N * schaal);
+      pad(c,`M${x} ${y} H${x-L+12}`,null,'#a12b56',9);
+      pad(c,`M${x-L} ${y} l 20 -12 v 24 Z`,'#a12b56');
+      tekst(c,`${naam} ${Math.round(N)} N`,tx,ty,21,700,'#8a1f45',lijnuit);
+    };
+    krachtpijl(864,132,proef.lucht,'Luchtweerstand',864,107,'right');
+    krachtpijl(470,456,proef.rol,'Rolweerstand',484,463,'left');
+    if (p.heat > 0) {
+      stroompad(c,[[480,314],[480,236]],p.heat,'#c2521b',klok);
+      for (const x of [452,480,508]) pad(c,`M${x} 226 q -7 -9 0 -18 t 0 -18`,null,'#e0752e',4);
+      tekst(c,`Verwarming ${p.heat.toLocaleString('nl-NL')} kW`,462,252,20,700,'#a3410f','right');
+    }
+  }
+
+  const modus = proef ? 'Constante snelheid' : type ? (f.fuelKW > 0 ? 'Brandstofmotor actief' : 'Brandstofmotor uit') : f.modus;
   balk(c,36,31,276,43,'#fff','#b9ccdb',9);
   tekst(c,modus,52,60,23,700);
   tekst(c,`${Math.round(f.snelheid)} km/h`,854,61,28,700,inkt,'right');
@@ -292,11 +327,14 @@ export function bmsBeeld(canvas, f, klok) {
     if(cel.bleed) {
       pad(c,`M${x+24} 317 l8 7 l8 -7 l8 7 l8 -7 l8 7 l8 -7`,null,mechanisch,3);
     }
-    if(i>0) stroompad(c,[[x-11,318],[x,318]],f.stroom,elektrisch,klok);
+    // Laden (positief): de stroom loopt van plus rechts door de groepen naar min links.
+    if(i>0) stroompad(c,[[x,318],[x-11,318]],f.stroom,elektrisch,klok);
   });
   pad(c,'M 100 318 H 67 V 406 H 388 M 510 406 H 827 V 318 H 791',null,'#54768f',3);
   const toestand=f.fout?'Relais open':'Relais dicht';
-  stroompad(c,[[388,405],[510,405],[827,405],[827,319],[791,319]],f.stroom,elektrisch,klok);
+  stroompad(c,[[100,318],[67,318],[67,406],[388,406],[510,406],[827,406],[827,318],[791,318]],f.stroom,elektrisch,klok);
+  tekst(c,'−',76,304,28,700,inkt,'center');
+  tekst(c,'+',812,304,28,700,inkt,'center');
   balk(c,391,377,115,55,'#fff','#7390a9',8);
   pad(c,`M 408 406 H 426 L 472 ${f.fout?385:406} M 472 406 H 490`,null,f.fout?rem:groen,4);
   tekst(c,toestand,450,461,25,700,f.fout?rem:groen,'center');

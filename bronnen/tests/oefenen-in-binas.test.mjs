@@ -81,3 +81,27 @@ test('voorbeeld: dichtheid koper gebruikt de tabel, kolomfactor en eenheid van d
   }
 });
 
+test('zelfcheck verschijnt alleen na het zoekvoorbeeld, met dezelfde vier controles in alle edities',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const html=readFileSync(new URL('../../site/natuurkunde/oefenen-in-binas/index.html',import.meta.url),'utf8');
+  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^\s*import[^\n]*\n/,'');
+  for(const nv of NV){
+    const nodes=new Map();
+    const el=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',hidden:false,focus(){},classList:{toggle(){}}});return nodes.get(s)};
+    const doc={querySelector:el,querySelectorAll:()=>[],body:el('body')};
+    const storage={getItem:k=>JSON.stringify(k.endsWith('-niveau')?nv:k.endsWith('-tab')?'uitleg':null),setItem(){}};
+    new Function('K','document','localStorage','globalThis',script)(K,doc,storage,{});
+    for(let i=0;i<4;i++){
+      const left=el('#left').innerHTML;
+      assert.match(left,new RegExp('Stap '+(i+1)+' van 4'));
+      assert.equal(left.includes('id="zoekzelfcheck"'),i===3);
+      if(i===3){
+        const check=left.match(/<details class="voorbeeld-stap" id="zoekzelfcheck">[\s\S]*?<\/details>/)[0];
+        for(const term of ['tabelnaam','titel','kolomkop','eenheid','factor','jouw editie'])assert.ok(check.includes(term),term);
+        assert.doesNotMatch(check,/<table|<img|8,96/);
+      }
+      el('#voorbeeld-volgende').onclick();
+    }
+    assert.doesNotMatch(el('#left').innerHTML,/id="zoekzelfcheck"/);
+  }
+});

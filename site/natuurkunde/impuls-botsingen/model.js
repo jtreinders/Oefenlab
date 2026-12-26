@@ -3,6 +3,7 @@
    Geladen door index.html en getest met
    node --test bronnen/impuls-botsingen/tests/model.test.mjs
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 /* ---------------------------------------------------------------- getallen */
 const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
 export const supStr = n => String(n).split('').map(c => SUP[c] || c).join('');
@@ -35,28 +36,16 @@ export function coachGetal(x) {
 /** Getal zoals in Nederlandse Excel: komma als decimaalteken. */
 export const excelGetal = x => coachGetal(x).replace('.', ',');
 
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°%/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,7e-3 of 6,7·10^-3.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
@@ -288,7 +277,7 @@ function i5Elastisch() {
 function i5Wieg() {
   const n = kies([1, 2, 3]);
   return { tag: 'redeneren', ask: `Bij een wieg van Newton hangen vijf even zware stalen kogels tegen elkaar. Je laat aan de linkerkant ${n} kogel${n > 1 ? 's' : ''} los.`, big: 'Wat gebeurt er aan de rechterkant?',
-    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Zowel de impuls als de bewegingsenergie moeten (bijna) behouden blijven.', ...opties(`Er schieten ${n} kogel${n > 1 ? 's' : ''} weg, even snel`, [`Er schiet 1 kogel weg, ${n} keer zo snel`, `Er schieten ${n + 1} kogels weg, langzamer`, 'Alle kogels bewegen samen verder'].filter(t => !t.startsWith(`Er schieten ${n} kogel`))), uitw: `Alleen ${n} kogel${n > 1 ? 's' : ''} met dezelfde snelheid voldoet aan impulsbehoud én energiebehoud. Bijvoorbeeld 1 kogel met ${n} keer de snelheid: impuls klopt, maar E<sub>k</sub> zou ${n} keer zo groot worden.` }],
+    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Zowel de impuls als de bewegingsenergie moeten (bijna) behouden blijven.', ...opties(`Er ${n > 1 ? 'schieten' : 'schiet'} ${n} kogel${n > 1 ? 's' : ''} weg, even snel`, [`Er schiet 1 kogel weg, ${n} keer zo snel`, `Er schieten ${n + 1} kogels weg, langzamer`, 'Alle kogels bewegen samen verder'].filter(t => !t.startsWith(`Er schieten ${n} kogel`) && !t.startsWith(`Er schiet ${n} kogel`))), uitw: `Alleen ${n} kogel${n > 1 ? 's' : ''} met dezelfde snelheid voldoet aan impulsbehoud én energiebehoud. Bijvoorbeeld 1 kogel met ${n} keer de snelheid: impuls klopt, maar E<sub>k</sub> zou ${n} keer zo groot worden.` }],
     scene: { type: 'wieg', n, stil: true }, naScene: { type: 'wieg', n }, res: `${n} kogel(s)` };
 }
 function i6Slinger() {

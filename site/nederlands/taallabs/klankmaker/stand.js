@@ -39,3 +39,14 @@ export function motorStand(standen, { voor, hoog, rond, neus }) {
   const mix = (a, b) => a + (b - a) * rond;
   return { index: mix(open.index, ronde.index), diameter: mix(open.diameter, ronde.diameter), lip: mix(1.5, ronde.lip), neus };
 }
+
+// Gecontroleerde A/B-proef: de tongstand komt in beide gevallen exact uit de ie.
+// Alleen de lipopening wijzigt; dit is een vereenvoudiging, geen nieuwe kalibratie.
+export function lipProefStand(rond = 0) {
+  return { voor: 1, hoog: 1, rond: rond ? 1 : 0, neus: false };
+}
+export function lipProefMotor(standen, rond) {
+  const basis = motorStand(standen, lipProefStand(0));
+  const lip = motorStand(standen, lipProefStand(rond)).lip;
+  return { ...basis, lip };
+}

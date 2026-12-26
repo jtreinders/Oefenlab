@@ -6,6 +6,8 @@
 import {VELD, inGebied, buitenspel, vrijeLijnen} from './regels.js';
 import {passLane} from '../../natuurkunde/tactieklab/opstellingen.js';
 
+import {lijnVergelijking} from './lijn-voorbeeld.js';
+
 const L = VELD.lengte, W = VELD.breedte;
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const stip = team => ({x: team === 'A' ? 11 : L - 11, y: W / 2});
@@ -43,7 +45,7 @@ export const kaarten = {
     {titel:'De aftrap', tekst:'<p>Een wedstrijd duurt bij de senioren twee helften van 45 minuten. Op school speel je korter.</p><p>Elke helft begint met een <strong>aftrap</strong> vanaf de middenstip. Na een doelpunt neemt het team dat het doelpunt <em>tegen</em> kreeg de aftrap.</p><p>Bij de aftrap staat iedereen op de eigen helft. De tegenstanders staan buiten de middencirkel. Je mag uit de aftrap rechtstreeks scoren.</p>',
       bord:{stand:{bal:[.5,.5], A10:[.49,.47], A11:[.46,.6], A7:[.42,.25], B10:[.6,.45], B11:[.6,.58], B7:[.62,.2]}, cirkel:{rond:'bal', r:9.15}},
       alt:'Blauw neemt de aftrap op de middenstip. Oranje staat buiten de middencirkel op de eigen helft.'},
-    {titel:'Wanneer is het een doelpunt?', tekst:'<p>Een doelpunt telt als de bal <strong>helemaal</strong> over de doellijn gaat, tussen de palen en onder de lat.</p><p>Ligt er nog een stukje bal op de lijn? Dan is het geen doelpunt.</p>',
+    {titel:'Wanneer is het een doelpunt?', tekst:'<p>Een doelpunt telt als de bal <strong>helemaal</strong> over de doellijn gaat, tussen de palen en onder de lat.</p><p>Ligt er nog een stukje bal boven de lijn? Dan is het geen doelpunt.</p>' + lijnVergelijking(true),
       bord:{stand:{bal:[1.006,.48], B1:[.985,.55]}, labels:[{x:.9,y:.32,t:'helemaal over de lijn'}]},
       alt:'De bal ligt net achter de doellijn van oranje, tussen de palen.'},
     {titel:'De keeper', tekst:'<p>De keeper mag de bal met zijn handen pakken, maar <strong>alleen in zijn eigen strafschopgebied</strong>. Daarbuiten is hij een gewone veldspeler.</p><p>Houdt de keeper de bal langer dan acht seconden vast? Dan krijgt de tegenstander een hoekschop.</p>',
@@ -51,7 +53,7 @@ export const kaarten = {
       alt:'De keeper van blauw staat in zijn strafschopgebied. Dat gebied is gekleurd.'}
   ],
   hervatten: [
-    {titel:'Wanneer is de bal uit?', tekst:'<p>De bal is pas uit als hij <strong>helemaal</strong> over de zijlijn of de doellijn is. Over de grond of door de lucht.</p><p>Een bal op de lijn is nog in het spel.</p>',
+    {titel:'Wanneer is de bal uit?', tekst:'<p>De bal is pas uit als hij <strong>helemaal</strong> over de zijlijn of de doellijn is. Over de grond of door de lucht.</p><p>Een bal die de lijn van bovenaf gezien nog overlapt, is nog in het spel.</p>' + lijnVergelijking(),
       bord:{stand:{bal:[.4,.001], A7:[.4,.06], B5:[.44,.08]}, labels:[{x:.4,y:.2,t:'op de lijn = nog in'}]},
       alt:'De bal ligt op de zijlijn. Blauw 7 en oranje 5 staan erbij.'},
     {titel:'Wie raakte de bal het laatst?', tekst:'<p>Gaat de bal uit, dan kijkt de scheidsrechter wie de bal het laatst raakte. <strong>Het andere team</strong> krijgt de bal.</p><p>Oranje 5 raakte de bal het laatst. Dus blauw krijgt de bal.</p>',

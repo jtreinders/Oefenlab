@@ -1,4 +1,5 @@
 import { belletjes, fotosynthese } from './model.js';
+import { bladDeeltjes, korrelDeeltjes, pauzeknop, symbool } from './deeltjes.js';
 import { getal, grafiek, reeks, svg } from '../biologie-proeven/beeld.js';
 import { keuze, knop, schuif, startProef } from '../biologie-proeven/proef.js';
 
@@ -137,7 +138,9 @@ function bladBeeld(s) {
     : '<path d="M168 242Q153 252 162 268Q170 278 180 272V244Q175 240 168 242Z M192 242Q207 252 198 268Q190 278 180 272V244Q185 240 192 242Z" fill="url(#sluit)" stroke="#31594a" stroke-width="1.6"/>';
   const [inGas, uitGas] = dag ? ['CO₂', 'O₂'] : ['O₂', 'CO₂'];
   const gassen = !open ? '' : `${pijl(125, 330, 166, 284, dag ? '#294a8d' : '#a23f57')}${pijl(194, 284, 235, 330, dag ? '#a23f57' : '#294a8d')}
-       <text x="118" y="337" text-anchor="end" font-weight="700">${inGas} erin</text><text x="242" y="337" font-weight="700">${uitGas} eruit</text>`;
+       ${symbool(dag ? 'co2' : 'o2', 34, 331)}<text x="118" y="337" text-anchor="end" font-weight="700">${inGas} erin</text>
+       ${symbool(dag ? 'o2' : 'co2', 252, 331)}<text x="266" y="337" font-weight="700">${uitGas} eruit</text>
+       ${dag ? `${symbool('water', 392, 331)}<text x="406" y="337" font-weight="700">water uit de nerf</text>` : ''}`;
   const L = (letter, x, y, naam, lijn) => `<path d="${lijn}" stroke="#55647e" stroke-width="1.5" fill="none"/>` + (s.letters
     ? `<circle cx="${x + 12}" cy="${y - 6}" r="13" fill="#16233b"/><text x="${x + 12}" y="${y}" text-anchor="middle" class="licht" font-weight="700">${letter}</text>`
     : `<text x="${x}" y="${y}">${naam}</text>`);
@@ -163,7 +166,7 @@ function bladBeeld(s) {
       ${[[247,185,5],[258,180,7],[270,187,6],[255,192,4],[266,195,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#b2d8e6" stroke="#447c94" stroke-width="1.7"/>`).join('')}
       ${[[247,206],[256,204],[268,205],[274,210],[249,215],[260,214],[267,220],[258,223]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#caa8c2" stroke="#855579" stroke-width="1"/>`).join('')}
       ${huid(20,5)}${huid(200,5)}
-      ${sluitcel}${gassen}
+      ${sluitcel}${gassen}${bladDeeltjes(open, dag)}
       <circle cx="30" cy="30" r="10" fill="${dag ? '#f5c542' : '#55647e'}" stroke="#16233b" stroke-width="2"/>
       <text x="48" y="36" font-weight="700">${dag ? 'Overdag: genoeg licht' : '’s Nachts: donker'}</text>
       <g font-size="15">
@@ -172,12 +175,12 @@ function bladBeeld(s) {
         ${L('C', 362, 186, 'Sponsachtig weefsel', 'M342 181H358')}
         ${L('E', 362, 228, 'Nerf (hout- en bastvaten)', 'M280 197L358 223')}
         ${L('D', 362, 290, `Huidmondje (${open ? 'open' : 'dicht'})`, 'M196 265L358 285')}
-      </g>`, 560, 345) + (s.letters ? '' : ruimtelijkBeeld('blad-ruimtelijk.webp', 'Ruimtelijke doorsnede van een blad met de verschillende weefsels.', 'Palissadeweefsel, sponsweefsel met luchtruimten, vaatbundel en opperhuid')),
+      </g>`, 560, 345) + pauzeknop() + (s.letters ? '' : ruimtelijkBeeld('blad-ruimtelijk.webp', 'Ruimtelijke doorsnede van een blad met de verschillende weefsels.', 'Palissadeweefsel, sponsweefsel met luchtruimten, vaatbundel en opperhuid')),
     tekst: !open
       ? 'De sluitcellen hebben het huidmondje dichtgedaan. Er gaat bijna geen gas meer in of uit, en er verdampt minder water.'
       : dag
-        ? 'Bij genoeg licht neemt het blad netto CO₂ op en geeft het netto zuurstof af. De celademhaling gaat door. Water komt via de nerf.'
-        : '’s Nachts is er geen fotosynthese. De cellen verbranden glucose: zuurstof gaat erin en CO₂ gaat eruit.'
+        ? 'Bij genoeg licht neemt het blad netto CO₂ op en geeft het netto zuurstof af. De celademhaling gaat door. De deeltjes gaan door de luchtruimten tussen de cellen. Water komt via de nerf.'
+        : '’s Nachts is er geen fotosynthese. De cellen verbranden glucose: zuurstof gaat erin en CO₂ gaat eruit. Veel planten sluiten hun huidmondjes dan grotendeels.'
   };
 }
 
@@ -216,7 +219,41 @@ function reactieBeeld(s) {
   };
 }
 
+// Uitsluitend een didactisch telvoorbeeld voor de uitleg; geen gemeten O₂-snelheden.
+// De bestaande regeling van licht, CO₂, temperatuur en scores blijft apart.
+function zuurstofBalansBeeld(s) {
+  const gemaakt = s.balansGelijk ? 2 : s.dag === 'dag' ? 6 : 0;
+  const verbruikt = 2;
+  const netto = gemaakt - verbruikt;
+  const moment = s.balansGelijk ? 'Weinig licht (even snel)' : s.dag === 'dag' ? 'Genoeg licht' : 'Donker';
+  const richting = netto > 0 ? `${netto} naar buiten` : netto < 0 ? `${-netto} naar binnen` : 'Geen netto opname of afgifte';
+  const lijn = (y, waarde, kleur) => {
+    // Eén denk-eenheid heeft steeds dezelfde pijllengte; nul heeft geen pijlpunt.
+    const begin = 18, einde = begin + 54 * Math.abs(waarde);
+    return `<path d="M18 ${y}H342" stroke="#d5dfe6" stroke-width="10" stroke-linecap="round"/>${waarde === 0 ? '' : pijl(waarde > 0 ? begin : einde, y, waarde > 0 ? einde : begin, y, kleur, 8)}`;
+  };
+  const uitwisseling = netto > 0 ? 'Netto gaat zuurstof uit het blad en CO₂ erin.' : netto < 0 ? 'Netto gaat zuurstof het blad in en CO₂ eruit.' : 'In dit voorbeeld is er geen netto gaswisseling van O₂ of CO₂, terwijl beide processen doorgaan.';
+  return {
+    beeld: svg(`${moment}. In dezelfde tijd maakt fotosynthese ${gemaakt} denk-eenheden zuurstof; verbranding gebruikt ${verbruikt}. Netto ${richting}.`, `
+      <rect x="1" y="1" width="358" height="239" rx="8" fill="#f1f5f8" stroke="#d5dfe6"/>
+      <g font-size="16">
+        <text x="18" y="23" font-weight="700">${moment} · zuurstof (O₂)</text>
+        <text x="18" y="43" font-size="13">Voorbeeld in een gelijke tijd, geen meting</text>
+        <text x="18" y="70" font-weight="700">Gemaakt door fotosynthese: ${gemaakt}</text>
+        ${lijn(88, gemaakt, '#17703f')}
+        <text x="18" y="121" font-weight="700">Verbruikt door verbranding: ${verbruikt}</text>
+        ${lijn(139, -verbruikt, '#8a5a00')}
+        <path d="M18 160H342" stroke="#a8b6c0"/>
+        <text x="18" y="182" font-weight="700">Netto: ${gemaakt} − ${verbruikt} = ${String(netto).replace('-', '−')}</text>
+        ${lijn(201, netto, '#294a8d')}
+        <text x="18" y="226" font-weight="700">${richting}</text>
+      </g>`, 360, 241),
+    tekst: uitwisseling
+  };
+}
+
 function vergelijkBeeld(s) {
+  if (s.toonBalans) return zuurstofBalansBeeld(s);
   const dag = s.dag === 'dag';
   const uit = '#55647e';
   return {
@@ -261,12 +298,13 @@ function bladgroenkorrel(s) {
     <path d="M209 128Q240 133 275 161T351 117Q366 121 395 160M185 184Q246 175 272 161M275 165L311 210" fill="none" stroke="#4c803f" stroke-width="8"/>
     <path d="M209 126Q240 131 275 159T351 115Q366 119 395 158M185 182Q246 173 272 159M275 163L311 208" fill="none" stroke="#a9c967" stroke-width="3"/>
     ${grana}
-    <path d="M47 48L78 72L68 76L109 115" stroke="#966203" stroke-width="${2 + 6 * s.licht / 1600}" fill="none"/>
-    <path d="M110 115l-16 -5 10 -10Z" fill="#966203"/>
+    ${korrelDeeltjes(s)}
+    ${s.licht > 0 ? `<path d="M47 48L78 72L68 76L109 115" stroke="#966203" stroke-width="${2 + 6 * s.licht / 1600}" fill="none"/>
+    <path d="M110 115l-16 -5 10 -10Z" fill="#966203"/>` : ''}
     <path d="M460 40L417 70M46 224L142 213M469 261L335 208" stroke="#314c49" fill="none" stroke-width="2"/>
-    <g font-size="18"><text x="34" y="35">Licht</text><text x="532" y="33" text-anchor="end">Dubbel membraan</text>
+    <g font-size="18"><text x="34" y="35">${s.licht > 0 ? 'Licht' : 'Geen licht'}</text><text x="532" y="33" text-anchor="end">Dubbel membraan</text>
       <text x="25" y="244">Stroma</text><text x="531" y="285" text-anchor="end">Stapel thylakoïden</text>
-      <text x="280" y="307" text-anchor="middle" font-weight="700">Bladgroenkorrel</text></g>
+      <text x="531" y="318" text-anchor="end" font-weight="700">Bladgroenkorrel</text></g>
   `,560,330);
 }
 
@@ -319,8 +357,8 @@ function beeld(s) {
   const waarden = [['Bruto',getal(rond(resultaat.bruto))],['Ademhaling',getal(rond(resultaat.ademhaling))],
     ['Netto',getal(rond(resultaat.netto))],['Beperkend voor bruto',resultaat.beperkend.join(' / ')]];
   const tekst = 'Snelheden in µmol CO₂/m²/s. Netto = bruto − celademhaling.';
-  if (s.zicht === 'korrel') return { beeld:bladgroenkorrel(s) + ruimtelijkBeeld('chloroplast-ruimtelijk.webp', 'Ruimtelijke doorsnede van een chloroplast met stapels thylakoïden en verbindende lamellen.', 'Dubbel membraan, stroma, grana en lamellen'), waarden,
-    tekst:'Bladgroen (chlorofyl) in de thylakoïden vangt licht op. In het stroma gebruikt de plant CO₂ om glucose te maken. ' + tekst };
+  if (s.zicht === 'korrel') return { beeld:bladgroenkorrel(s) + pauzeknop() + ruimtelijkBeeld('chloroplast-ruimtelijk.webp', 'Ruimtelijke doorsnede van een chloroplast met stapels thylakoïden en verbindende lamellen.', 'Dubbel membraan, stroma, grana en lamellen'), waarden,
+    tekst:(resultaat.bruto < .05 ? 'Zonder licht staat de fotosynthese stil. ' : 'Bladgroen (chlorofyl) in de thylakoïden vangt licht op. Daar wordt water gesplitst en komt zuurstof vrij. De energie (gele flitsen) gaat naar het stroma. Daar maakt de plant van zes CO₂ één glucose. ') + tekst };
   const x = assen[s.as];
   const serie = (instellingen, soort) => reeks(x.min,x.max,120,v => fotosynthese({ ...instellingen,[s.as]:v })[soort]);
   const reeksen = [{ naam:'Bruto',punten:serie(s,'bruto') },{ naam:'Netto',punten:serie(s,'netto') }];
@@ -370,7 +408,7 @@ const onderzoek = {
   reactie:'<p>Zeg de reactie hardop: koolstofdioxide plus water geeft glucose plus zuurstof. Waar komt elke stof vandaan, en waar gaat hij heen?</p>',
   vergelijk:'<p>Vergelijk de twee reacties. Wat valt je op aan de stoffen links en rechts? Wissel tussen overdag en ’s nachts.</p>',
   grafiek:'<p>Bewaar de netto curve bij 420 ppm CO₂. Zet CO₂ lager en vergelijk bij weinig en bij veel licht. Kies daarna Temperatuur op de grafiekas. Zoek waar netto opname overgaat in afgifte.</p>',
-  korrel:'<p>Bekijk waar het bladgroen zit: in de stapels thylakoïden. Verander de lichtsterkte en kijk naar de lichtpijl.</p>',
+  korrel:'<p>Bekijk waar het bladgroen zit: in de stapels thylakoïden. Verander de lichtsterkte. Wat gebeurt er met het tempo van de deeltjes?</p>',
   foto:'<p>Zoek de groene bolletjes in de cellen. Dat zijn de bladgroenkorrels. Waar zitten ze in de cel?</p>'
 };
 
@@ -562,8 +600,9 @@ startProef({
     ]},
     {naam:'Fotosynthese en verbranding',stappen:[
       ['Verbranding','<p>Elke levende cel heeft energie nodig. Die haalt de cel uit glucose. Dat heet <strong>verbranding</strong> of <strong>dissimilatie</strong>: grote stoffen worden afgebroken.</p><p><strong>glucose + zuurstof → koolstofdioxide + water + energie</strong></p>',{zicht:'vergelijk',dag:'dag'}],
-      ['Overdag','<p>Overdag lopen beide processen. Bij genoeg licht gaat de fotosynthese sneller dan de celademhaling.</p><p>Dan neemt het blad netto CO₂ op en geeft het zuurstof af. Bij zwak licht kan de richting omkeren.</p>',{zicht:'blad',dag:'dag'}],
-      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Dan neemt de plant zuurstof op en geeft hij CO₂ af, net als een dier.</p>',{zicht:'vergelijk',dag:'nacht'}]
+      ['Overdag','<p>Overdag lopen beide processen: fotosynthese maakt zuurstof en verbranding verbruikt zuurstof.</p><p><strong>Netto betekent het verschil.</strong> Lees in het voorbeeld hoeveel zuurstof er in dezelfde tijd gemaakt en gebruikt wordt: 6 − 2 = 4 eenheden over. Die gaan netto naar buiten; CO₂ gaat netto naar binnen.</p><p>Bij zwak licht kan de richting ook omkeren.</p>',{zicht:'vergelijk',dag:'dag',toonBalans:true}],
+      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Kijk naar de pijlen: 0 gemaakt en 2 gebruikt. De plant neemt netto 2 eenheden zuurstof op uit de lucht en geeft CO₂ af.</p>',{zicht:'vergelijk',dag:'nacht',toonBalans:true}],
+      ['Evenveel gemaakt als verbruikt','<p>Bij een bepaalde zwakke lichtsterkte kan fotosynthese even snel gaan als verbranding. In dit voorbeeld wordt 2 eenheden zuurstof gemaakt én verbruikt.</p><details class="foto-ruimtelijk"><summary>Controleer: netto nul. Stoppen beide processen?</summary><p><strong>Antwoord: nee. Netto is 0.</strong> Beide processen gaan door. De plant gebruikt precies de zuurstof die hij maakt. Netto = gemaakt − verbruikt = 2 − 2 = 0. Ook voor CO₂ houden beide stromen elkaar in dit voorbeeld in evenwicht. Dit heet het compensatiepunt.</p></details>',{zicht:'vergelijk',dag:'dag',toonBalans:true,balansGelijk:true}]
     ]},
     {naam:'Verdieping (havo/vwo): licht vangen',stappen:[
       ['De bladgroenkorrel','<p>In de <strong>chloroplast</strong> (bladgroenkorrel) zit bladgroen, of chlorofyl. Het vangt licht op in de membranen van de thylakoïden: platte zakjes die op stapels liggen.</p>',{zicht:'korrel'}],

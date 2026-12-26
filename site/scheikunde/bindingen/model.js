@@ -6,6 +6,7 @@
    Daarna: databanken en vraaggeneratoren voor Oefenen.
    Smelt- en kookpunten: tabelwaarden bij standaarddruk, afgerond.
    ===================================================================== */
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const NA = 6.022e23;
 
 /* kleuren in de stijl van gedeeld/deeltjes.js; r = getekende straal (pm) */
@@ -308,14 +309,12 @@ export function genRooster(rng = Math.random) {
 }
 
 /* ---------- getallen lezen en tonen (Nederlandse notatie) ---------- */
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
-  t = t.replace(/(?:[x×*·])10\^?\(?([+-]?\d+)\)?/i, 'e$1');
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
-  return Number(t);
-}
-export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && Math.abs(v - juist) <= Math.abs(juist) * marge + 1e-12;
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
+// isGoed: een vaste marge, voor het herkennen van een denkfout. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && (juist === 0 ? Math.abs(v) <= 1e-9 : v !== 0 && Math.abs(v - juist) <= Math.abs(juist) * marge);
+// antwoordGoed: het nakijken van de leerling. Goed afgerond (minstens twee cijfers) is ook goed.
+export const antwoordGoed = (v, juist, marge = 0.02) => getalGoed({antwoord: juist, tol: marge}, v);
 export const komma = (x, d = 2) => x.toFixed(d).replace('.', ',').replace('-', '−');
 /* Z en CN voor de stoffen in Vrij proberen (hbo/wo) */
 export const CEL = {cu: {Z: 4, CN: 12, cel: 'fcc'}, fe: {Z: 2, CN: 8, cel: 'bcc'}, nacl: {Z: 4, CN: 6, cel: 'steenzout'}, mgo: {Z: 4, CN: 6, cel: 'steenzout'}, diamant: {Z: 8, CN: 4, cel: 'diamant'}};
@@ -326,7 +325,7 @@ export const CEL = {cu: {Z: 4, CN: 12, cel: 'fcc'}, fe: {Z: 2, CN: 8, cel: 'bcc'
    Vuistregel: ΔEN ≤ 0,4 apolair; tussen niet-metalen altijd een atoombinding (polair als ΔEN > 0,4);
    metaal met niet-metaal en ΔEN ≥ 1,7: ionbinding.
    ===================================================================== */
-export const EN = {h: 2.1, li: 1.0, b: 2.0, c: 2.5, n: 3.0, o: 3.5, f: 4.0, na: 0.9, mg: 1.2, al: 1.5, si: 1.8, p: 2.1, s: 2.5, cla: 3.0, k: 0.8, ca: 1.0, br: 2.8, i: 2.5};
+export const EN = {h: 2.1, li: 1.0, b: 2.0, c: 2.5, n: 3.0, o: 3.5, f: 4.0, na: 0.9, mg: 1.3, al: 1.5, si: 1.8, p: 2.2, s: 2.6, cla: 3.2, k: 0.8, ca: 1.0, br: 3.0, i: 2.7};   // Binas havo/vwo 7e editie, tabel 40A
 export const SYMBOOL = {h: 'H', li: 'Li', b: 'B', c: 'C', n: 'N', o: 'O', f: 'F', na: 'Na', mg: 'Mg', al: 'Al', si: 'Si', p: 'P', s: 'S', cla: 'Cl', k: 'K', ca: 'Ca', br: 'Br', i: 'I'};
 const METALEN = new Set(['li', 'na', 'mg', 'al', 'k', 'ca']);
 export const dEN = (a, b) => Math.round(Math.abs(EN[a] - EN[b]) * 10) / 10;

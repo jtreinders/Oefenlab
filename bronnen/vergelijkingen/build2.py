@@ -30,7 +30,7 @@ u4=u4.replace('<ol><li>Werk in het rechterlid de <i>x</i> weg.</li><li>Werk in h
 u4+='<p>Het antwoord kan een <b>kommagetal</b> zijn, bijvoorbeeld <span class="math"><i>a</i> = '+M+'0,5</span>.</p>'
 u6=o['p6']['uitleg']
 u6=u6[:u6.index('<ol>')]+'<p><b>Werkschema</b> voor het oplossen van vergelijkingen:</p><ol><li>Staan er haakjes? Werk ze weg!</li><li>Herleid zo nodig het linkerlid en het rechterlid.</li><li>Zorg ervoor dat de variabele uit het rechterlid verdwijnt.</li><li>Zorg ervoor dat in het linkerlid de losse getallen verdwijnen.</li><li>Deel door het getal dat voor de variabele staat.</li></ol>'
-u2=o['p2']['uitleg'].replace('Haal het losse getal bij de <i>x</i> weg.','Werk links de losse getallen weg.').replace('Deel links en rechts door het getal dat voor de <i>x</i> staat.','Deel beide kanten door het getal dat voor de letter staat.')
+u2=o['p2']['uitleg'].replace('Haal het losse getal bij de <i>x</i> weg.','In dit voorbeeld staat de letter links. Werk daar de losse getallen weg.').replace('Deel links en rechts door het getal dat voor de <i>x</i> staat.','Deel beide kanten door het getal dat voor de letter staat.')
 u2+='<p>De letter hoeft geen <i>x</i> te zijn. In 5<i>a</i> + 4 = 34 werkt het precies hetzelfde.</p>'
 ukl='''<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave gewerkt?</i> Dan maak je eerst een <b>vergelijking</b>. Vervang in de formule de grootheid door het getal dat je weet.</p>
 <p><b>Inklemmen</b> is uitproberen. Je vult steeds een ander getal in, tot de vergelijking klopt.</p>
@@ -66,11 +66,18 @@ SITE=[
    [('grafiek',4,'k'),('tabel',4,'k'),('stijg',3,'k'),('teken',3,'th'),('zelf',3,'th'),('punt',4,'th'),('missend',3,'th'),('rc',3,'h'),('opstellen',3,'h'),('even',3,'h')]),
  P('p7','7-door-elkaar.html','Alles door elkaar','Sommen uit alle onderdelen door elkaar. Kies zelf de aanpak.','kth',o['p7']['lead'],o['p7']['uitleg'],[('mix',8)]),
 ]
+BALANS_NOTATIE='''<div class="panel uitleg" aria-label="Hetzelfde voorbeeld in je schrift"><h2>Zo schrijf je het op</h2>
+<p>Dit zijn de drie regels van dezelfde balans. Naast elke regel staat wat je met <b>beide kanten</b> doet.</p>
+<p class="math">3<i>x</i> + 4 = 10 <span>startvergelijking</span></p>
+<p class="math">3<i>x</i> = 6 <span>links én rechts − 4</span></p>
+<p class="math"><i>x</i> = 2 <span>links én rechts : 3</span></p>
+<p><b>Controle:</b> 3 · 2 + 4 = 10. De oplossing klopt.</p></div>'''
 NAV=json.dumps([dict(id=p['id'],f=p['f'],t=p['t'],lv=p['lv']) for p in SITE],ensure_ascii=False)
 def page(p):
     js=open(p['js']+'.js').read()
     if p['id'] in ('p2','p3','p4'): js=bal+js
     vd=' <span class="vd">verdieping</span>' if p['extra'] else ''
+    notatie = '\n    '+BALANS_NOTATIE if p['id']=='p2' else ''
     return f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -97,7 +104,7 @@ def page(p):
 {p['uitleg']}
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
-    <div id="extra"></div>
+    <div id="extra"></div>{notatie}
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </div>

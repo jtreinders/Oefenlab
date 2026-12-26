@@ -105,3 +105,41 @@ test('rekenvragen kloppen met het model', () => {
     close(platesAt({ ...p, leftSpeed, rightSpeed, boundary:'close' }, t).normalDistance, nad.antwoord);
   }
 });
+
+test('praktijkfoto en model onderscheiden waarneming van afgeleide beweging', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const app=readFileSync(new URL('../../../site/aardrijkskunde/platentektonieklab/app.js',import.meta.url),'utf8');
+  // Gebruik de werkelijke Uitleg-renderfunctie, met alleen DOM- en navigatiestubs.
+  const bron=app.slice(app.indexOf('function renderLesson()'),app.indexOf('let lessonTimer;'));
+  const {runInNewContext}=await import('node:vm');
+  const {HULP}=await import('../../../site/aardrijkskunde/platentektonieklab/uitleghulp.js');
+  const context={window:{},document:{getElementById:()=>({}),addEventListener:()=>{},querySelectorAll:()=>[]},addEventListener:()=>{}};
+  runInNewContext(readFileSync(new URL('../../../site/gedeeld/uitleghulp.js',import.meta.url),'utf8'),context);
+  const UitlegHulp=context.window.UitlegHulp;
+  const panel={innerHTML:'',querySelectorAll:()=>[]};
+  const render=new Function('active','seen','panel','scenario','auto','reduced','bindScenario','$','UitlegHulp','HULP','modules',bron+'\nrenderLesson();');
+  for(const id of ['ijsland','san-andreas']){
+    const m=modules.find(x=>x.id===id);
+    const photo=m.steps[0][2], seen=new Map([[m,0]]);
+    const nodes=new Map();
+    const $=s=>{if(!nodes.has(s))nodes.set(s,{});return nodes.get(s);};
+    render(m,seen,panel,()=>'',false,{matches:true},()=>{},$,UitlegHulp,HULP,modules);
+    assert.match(panel.innerHTML,/Wat zie je op de foto\?/);
+    assert.match(panel.innerHTML,/Wat laat het model zien\?/);
+    assert.match(panel.innerHTML,/<details><summary>Kun je/);
+    assert.match(panel.innerHTML,/niet(?: rechtstreeks)? op deze ene foto/i);
+    assert.ok(panel.innerHTML.includes(photo.contextUrl));
+    assert.ok(panel.innerHTML.includes(photo.author));
+    assert.ok(panel.innerHTML.includes('beelden/'+photo.file));
+    assert.match(photo.modelNote,/kompasrichtingen/);
+    if(id==='ijsland') assert.match(photo.modelNote,/uit elkaar/);
+    else assert.match(photo.modelNote,/langs elkaar/);
+    const p=Object.fromEntries(m.fields.map(f=>[f.id,f.value]));
+    const moved=platesAt(p,3);
+    if(id==='ijsland'){assert.ok(moved.normalDistance>0);assert.equal(moved.slipDistance,0);}
+    else {assert.equal(moved.normalDistance,0);assert.ok(moved.slipDistance>0);}
+    seen.set(m,1);
+    render(m,seen,panel,()=>'',false,{matches:true},()=>{},$,UitlegHulp,HULP,modules);
+    assert.doesNotMatch(panel.innerHTML,/Wat zie je op de foto\?/);
+  }
+});

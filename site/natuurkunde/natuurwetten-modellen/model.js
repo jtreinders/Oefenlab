@@ -6,6 +6,7 @@
    Eenheden: SI. Computermodellen rekenen zoals Coach: eerst de kracht,
    dan a, dan v := v + a*dt, dan x := x + v*dt (semi-impliciete Euler).
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 
 export const g = 9.81;
 
@@ -41,28 +42,16 @@ export function coachGetal(x) {
 /** Getal zoals in Nederlandse Excel: komma als decimaalteken. */
 export const excelGetal = x => coachGetal(x).replace('.', ',');
 
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°%/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,7e-3 of 6,7·10^-3.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
@@ -530,7 +519,7 @@ function e3Recht() {
 function e4Raaklijn() {
   const f = kies(FUNS.slice(0, 2)), t0 = f.id === 'sinus' ? kies([0, 2, 4]) : tussen(1, 5, 1), s = f.df(t0), y0 = f.f(t0), dt = 1;
   const p1 = [t0 - dt, y0 - s * dt], p2 = [t0 + dt, y0 + s * dt];
-  return { tag: 'raaklijn', ask: `In de grafiek staat ${f.n}. Bij t = ${t0} s is de raaklijn getekend. Die gaat door (${fmt(p1[0], 2)} ; ${fmt(p1[1], 3)}) en (${fmt(p2[0], 2)} ; ${fmt(p2[1], 3)}).`,
+  return { tag: 'raaklijn', ask: `De grafiek hoort bij ${f.n.split(': ')[0].toLowerCase()}: ${f.n.split(': ')[1]}. Bij t = ${t0} s is de raaklijn getekend. Die gaat door (${fmt(p1[0], 2)} ; ${fmt(p1[1], 3)}) en (${fmt(p2[0], 2)} ; ${fmt(p2[1], 3)}).`,
     big: `Bepaal de snelheid op t = ${t0} s.`,
     steps: [{ t: 'num', kern: true, titel: 'Bepaal de steilheid van de raaklijn', hint: 'v = Δx/Δt van de raaklijn: (y₂ − y₁)/(t₂ − t₁).', label: 'v =', eenheid: 'm/s', ans: s, tol: 0.04, diag: [[y0 / t0, 'Dat is de gemiddelde snelheid vanaf t = 0. Gebruik de raaklijn.']], uitw: `v = (${fmt(p2[1], 3)} − ${fmt(p1[1], 3)})/(${fmt(2 * dt, 2)}) = ${F_(s, 'm/s')}. Met de afgeleide: ${f.afg} → ${F_(s, 'm/s')}.` }],
     scene: { type: 'raak', fun: f.id, t: t0, raak: true, stippen: [p1, p2], verberg: true }, naScene: { type: 'raak', fun: f.id, t: t0, raak: true, afgeleide: true }, res: `v = ${F_(s, 'm/s')}` };
@@ -654,7 +643,7 @@ function e6Voorwaarde(taal = 'coach') {
 function e6Tijdstap() {
   const id = kies(['veer', 'planeet', 'val']), T = { veer: 8.1, planeet: 150, val: 30 }[id];
   const goed = `dt = ${fmt(T / 500, 2)} s`;
-  return { tag: 'tijdstap', ask: `Je modelleert ${modelVan(id).n.toLowerCase()}. Het hele proces duurt ongeveer ${fmt(T, 3)} s.`, big: 'Welke tijdstap kies je?',
+  return { tag: 'tijdstap', ask: `Je maakt een model van ${{ veer: 'een massa aan een veer', planeet: 'de baan van een planeet', val: 'een val met luchtweerstand' }[id]}. Het hele proces duurt ongeveer ${fmt(T, 3)} s.`, big: 'Welke tijdstap kies je?',
     steps: [{ t: 'choice', kern: true, titel: 'Kies dt', hint: 'Je wilt honderden stappen, zodat grootheden per stap weinig veranderen. Controleer daarna met een kleinere dt of de uitkomst gelijk blijft.',
       ...opties(goed, [`dt = ${fmt(T / 3, 2)} s`, `dt = ${fmt(T, 2)} s`, `dt = ${fmt(T / 1e8, 2)} s`], { [`dt = ${fmt(T / 3, 2)} s`]: 'Dan rekent het model maar drie stappen.', [`dt = ${fmt(T, 2)} s`]: 'Eén stap voor het hele proces: dat klopt nooit.', [`dt = ${fmt(T / 1e8, 2)} s`]: 'Veel te klein: honderd miljoen stappen.' }),
       uitw: 'Een paar honderd tot duizend stappen is een goed begin. Snel veranderende grootheden vragen een kleinere dt.' }],

@@ -30,6 +30,14 @@
 .hh b.pijl{text-align:center}
 .brief{border:2px solid #1e3a8a;border-radius:12px;padding:12px 14px;background:#eef2ff}
 .brief b{display:block;margin-bottom:4px}
+.saldo-voorbeeld{border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+.saldo-voorbeeld h3,.saldo-voorbeeld p{margin:0 0 8px}
+.saldo-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0}
+.saldo-rij figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px}
+.saldo-rij svg{display:block;width:100%;height:auto}
+.saldo-rij figcaption{font-weight:700}
+.saldo-voorbeeld summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+
 .uitd{display:grid;gap:8px}
 .uitd button{text-align:left;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font:inherit;cursor:pointer;display:flex;gap:10px;align-items:center}
 .uitd button[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
@@ -196,11 +204,40 @@ function renderOefen(){
 }
 
 /* ---------- Uitleg ---------- */
+// Vast fictief voorbeeld, los van de begrotingscijfers en het spel.
+function saldoVoorbeeld(){
+  const ink=100;
+  const kaart=(uit,titel)=>{
+    const saldo=ink-uit, x=92, schaal=1.65, breedInk=ink*schaal, breedUit=uit*schaal;
+    return `<figure><figcaption>${titel}</figcaption>
+      <svg viewBox="0 0 320 114" role="img" aria-label="Inkomsten ${ink}, uitgaven ${uit}, saldo min ${-saldo}.">
+        <rect width="320" height="114" rx="6" fill="#f8fafc"/>
+        <g font-family="Atkinson Hyperlegible,sans-serif" font-size="13" fill="#16233b">
+          <text x="8" y="33">Inkomsten</text>
+          <text x="8" y="65">Uitgaven</text>
+          <rect x="${x}" y="15" width="${breedInk}" height="22" rx="2" fill="#24698b"/>
+          <rect x="${x}" y="47" width="${breedUit}" height="22" rx="2" fill="#a75b30"/>
+          <text x="${x+breedInk-7}" y="31" fill="#fff" text-anchor="end" font-weight="700">${ink}</text>
+          <text x="${x+breedInk-7}" y="63" fill="#fff" text-anchor="end" font-weight="700">${uit}</text>
+          <path d="M${x+breedInk} 11V77" stroke="#16233b" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <rect x="${x+breedInk}" y="47" width="${breedUit-breedInk}" height="22" fill="none" stroke="#9e273a" stroke-width="2"/>
+          <text x="160" y="94" text-anchor="middle" fill="#9e273a" font-size="16" font-weight="700">Saldo: ${ink} − ${uit} = −${-saldo}</text>
+          <text x="160" y="109" text-anchor="middle">Tekort: ${-saldo}</text>
+        </g></svg></figure>`;
+  };
+  return `<section class="saldo-voorbeeld" aria-label="Fictief voorbeeld van bedrag en saldo">
+    <h3>Een kleiner tekort is nog geen overschot</h3>
+    <p>Reken met fictieve bedragen, niet met de cijfers van de Miljoenennota hiernaast. <b>Saldo = inkomsten − uitgaven.</b></p>
+    <div class="saldo-rij">${kaart(110,'Vóór bezuiniging')}${kaart(105,'Na bezuiniging')}</div>
+    <p>De uitgaven dalen met 5, het saldo stijgt van −10 naar −5. Het saldo blijft negatief: het tekort is kleiner, maar er is nog geen overschot.</p>
+    <details><summary>Zelfcheck: bij 100 inkomsten, hoeveel mag je uitgeven voor precies een saldo van nul?</summary><p>100. Dan is 100 − 100 = 0: geen tekort en geen overschot.</p></details>
+  </section>`;
+}
 const WALK=[
   {t:'Wat is de Rijksbegroting?',p:'Elk jaar maakt de regering een plan voor het geld van het Rijk: de <b>Rijksbegroting</b>. De minister van Financiën biedt die aan op <b>Prinsjesdag</b>, de derde dinsdag van september, samen met de <b>Miljoenennota</b> (de uitleg).',n:null},
   {t:'Waar komt het geld vandaan?',p:'Bijna al het geld komt uit <b>belastingen en premies</b>. De grootste zijn de inkomstenbelasting, de btw (belasting op wat je koopt) en de zorgpremies. In 2027 haalt het Rijk ongeveer 481 miljard euro op.',n:'in'},
   {t:'Waar gaat het geld naartoe?',p:'Het meeste geld gaat naar <b>sociale zekerheid</b> (uitkeringen, AOW, toeslagen) en <b>zorg</b>. Samen is dat ongeveer de helft. Verder onder andere onderwijs, gemeenten en provincies, defensie en veiligheid. In 2027 geeft het Rijk ongeveer 517 miljard euro uit.',n:'uit'},
-  {t:'Tekort en schuld',p:'Geeft de overheid meer uit dan ze ophaalt, dan is er een <b>tekort</b>. Dat geld leent de overheid. Alle leningen samen zijn de <b>staatsschuld</b>. Over die schuld betaalt de overheid <b>rente</b>. In 2027 is het tekort van het Rijk ongeveer 36 miljard.',n:null},
+  {t:'Tekort en schuld',voorbeeld:true,p:'Geeft de overheid meer uit dan ze ophaalt, dan is er een <b>tekort</b>. Dat geld leent de overheid. Alle leningen samen zijn de <b>staatsschuld</b>. Over die schuld betaalt de overheid <b>rente</b>. In 2027 is het tekort van het Rijk ongeveer 36 miljard.',n:null},
   {t:'Europese regels',p:'Landen van de Europese Unie hebben afgesproken: het tekort mag niet hoger zijn dan <b>3%</b> van het <b>bbp</b> (alles wat een land in een jaar verdient), en de schuld niet hoger dan <b>60%</b>. Gaat een land daaroverheen, dan kan de Europese Commissie een procedure starten.',n:null},
   {t:'Keuzes: wie betaalt en wie merkt het?',p:'Elke keuze heeft gevolgen. Meer btw raakt mensen met weinig geld relatief hard, want zij geven bijna alles uit. Meer inkomstenbelasting raakt vooral hoge inkomens. Meer uitgaven aan uitkeringen helpen mensen met een uitkering, maar kosten belastinggeld. Partijen maken hier verschillende keuzes.',n:null},
   {t:'De Tweede Kamer beslist',p:'De begroting is een wet. De <b>Tweede Kamer</b> mag hem veranderen en stemt erover; daarna de <b>Eerste Kamer</b>. Dat heet het <b>budgetrecht</b>: het parlement beslist over het geld van de overheid.',n:null},
@@ -211,12 +248,13 @@ function renderUitleg(){
   const w=WALK[WI],r=bereken(NIV,{});
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p>${w.voorbeeld?saldoVoorbeeld():''}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Begrippen</h2><ul>
       <li><b>Prinsjesdag:</b> de dag waarop de regering de begroting voor volgend jaar presenteert.</li>
       <li><b>Miljoenennota:</b> de uitleg bij de Rijksbegroting.</li>
       <li><b>Tekort:</b> de overheid geeft meer uit dan ze ophaalt. Het omgekeerde is een <b>overschot</b>.</li>
+      <li><b>Begrotingssaldo:</b> inkomsten min uitgaven. Negatief betekent tekort, positief overschot, nul is in evenwicht.</li>
       <li><b>Staatsschuld:</b> al het geld dat de overheid heeft geleend.</li>
       <li><b>Bbp:</b> bruto binnenlands product, de waarde van alles wat in een jaar in Nederland wordt gemaakt en verdiend.</li>
       <li><b>Koopkracht:</b> wat je met je geld kunt kopen.</li>

@@ -4,14 +4,24 @@ import { maakBeeld } from './beeld.js';
 import { makePyramid } from '../bevolkingslab/charts.js';
 import { LABELS } from '../bevolkingslab/model.js';
 import { stedelijkeAandelen } from './stedelijke-aandelen.js';
+import { maakOefenen } from '../oefenmotor.js';
+import { vragen } from './vragen.js';
 
 const $ = id => document.getElementById(id);
 const fmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 }).format;
 const percent = n => `${fmt(n)}%`;
 const withUnit = (n, unit) => `${fmt(n)} ${unit}`;
-const keys = Object.keys(proeven);
-const modes = ['practice', 'free', 'explain'];
 const query = new URLSearchParams(location.search);
+// Vier thema's delen deze pagina. ?thema= kiest het thema, ?proef= opent één proef in het thema waar die bij hoort.
+const themas = {
+  landschappen: ['Landschappen', 'Rivier, kust, gletsjer en bodem'], weer: ['Weer en klimaat', 'Weer en klimaatverandering'],
+  bevolking: ['Bevolking', 'Bevolking en verhuizen'], handel: ['Wereldhandel', 'Grondstoffen en wereldhandel']
+};
+const gevraagd = Object.hasOwn(proeven, query.get('proef')) ? query.get('proef') : null;
+const thema = gevraagd ? Object.keys(themas).find(id => themas[id][0] === proeven[gevraagd].group)
+  : Object.hasOwn(themas, query.get('thema')) ? query.get('thema') : 'landschappen';
+const keys = Object.keys(proeven).filter(id => proeven[id].group === themas[thema][0]);
+const modes = ['free', 'explain', 'practice'];
 const has = (object, key) => Object.hasOwn(object, key);
 const opslag = 'aardrijkskunde-onderzoeken-v1';
 let saved;
@@ -25,11 +35,9 @@ const states = Object.fromEntries(keys.map(key => {
       values[control.key] = value;
     }
   }
-  const scores = saved?.[key]?.best;
-  return [key, { values, preset: '', step: 0, practice: null,
-    best: Number.isInteger(scores) && scores >= 0 && scores <= 6 ? scores : 0 }];
+  return [key, { values, preset: '', step: 0 }];
 }));
-let key = has(proeven, query.get('proef')) ? query.get('proef') : 'rivier';
+let key = gevraagd || keys[0];
 let mode = modes.find(id => ({ practice: 'oefenen', explain: 'uitleg', free: 'vrij' })[id] === query.get('werkvorm')) || 'free';
 let autoplay = null;
 let paused = false;
@@ -39,52 +47,52 @@ let tradeStage = 'winning';
 const view = maakBeeld($('scene'));
 
 const viewInfo = {
-  transitie: ['Tijdlijnen van het geboortecijfer, sterftecijfer en inwonertal. Onder de cijfers staat de leeftijdspiramide.', r => [
+  transitie: ['Boven: geboorte en sterfte per 1.000 inwoners. Onder: het aantal inwoners.', r => [
     ['Inwoners', fmt(r.now.total)], ['Geboorte per 1.000', fmt(r.now.birthRate)], ['Sterfte per 1.000', fmt(r.now.deathRate)],
-    ['Jonger dan 20', percent(r.now.young)], ['65 jaar en ouder', percent(r.now.old)], ['Kindertal', fmt(r.now.fertility)]
+    ['Jonger dan 20', percent(r.now.young)], ['65 jaar en ouder', percent(r.now.old)], ['Kinderen per vrouw', fmt(r.now.fertility)]
   ]],
-  migratie: ['Kaart van een fictieve regio. De pijlen tonen verhuizing tussen dorp en stad en pendel tussen stadsrand en kern.', r => [
-    ['Dorp', fmt(r.dorp)], ['Kernstad', fmt(r.stad)], ['Stadsrand', fmt(r.rand)], ['Stedelijk aandeel', percent(r.urban)],
-    ['Naar de stad dit jaar', fmt(r.heen)], ['Naar het dorp dit jaar', fmt(r.terug)], ['Nieuwe ruimte stadsrand', withUnit(r.ruimte, 'ha')],
-    ['Pendel naar kern', fmt(r.pendel)]
+  migratie: ['Een verzonnen streek. De pijlen tonen wie verhuist en wie heen en weer reist.', r => [
+    ['Dorp', fmt(r.dorp)], ['Stad', fmt(r.stad)], ['Stadsrand', fmt(r.rand)], ['Woont in de stad of stadsrand', percent(r.urban)],
+    ['Naar de stad dit jaar', fmt(r.heen)], ['Naar het dorp dit jaar', fmt(r.terug)], ['Extra grond voor de stadsrand', withUnit(r.ruimte, 'ha')],
+    ['Reist elke dag naar de stad', fmt(r.pendel)]
   ]],
-  weer: ['Doorsnede bij de waarnemer. De inzet toont hoge of lage druk op het noordelijk halfrond.', r => [
-    ['Dauwpunt', withUnit(r.dew, '°C')], ['Condensatiehoogte (indicatie)', withUnit(Math.round(r.cloudBase), 'm')],
-    ['Stijging luchtpakket (schema)', withUnit(Math.round(r.airLift), 'm')], ['Wolken', r.cloud ? 'Vorming bij het front' : 'Geen vorming door stijging'],
-    ['Neerslagtype', r.rain], ['Druk bij de kern', r.wind === 0 ? 'Geen drukverschil' : r.low ? 'Laag' : 'Hoog']
+  weer: ['Je kijkt van opzij naar de lucht. Rechtsboven zie je hoe de wind draait.', r => [
+    ['Bij deze temperatuur ontstaan druppels', withUnit(r.dew, '°C')], ['Wolken beginnen op ongeveer', withUnit(Math.round(r.cloudBase), 'm')],
+    ['De lucht stijgt', withUnit(Math.round(r.airLift), 'm')], ['Wolken', r.cloud ? 'Ja' : 'Nee'],
+    ['Neerslag', r.rain], ['Luchtdruk', r.wind === 0 ? 'Geen drukverschil' : r.low ? 'Laag' : 'Hoog']
   ]],
-  klimaat: ['Tijdlijnen van temperatuurverandering en het mondiale zeeniveau. Onder de cijfers staat de stralingsbalans.', r => [
-    ['CO₂', withUnit(r.now.co2, 'ppm')], ['Temperatuurverandering', withUnit(r.now.temp, '°C')], ['Forcering', withUnit(r.now.forcing, 'W/m²')],
-    ['Netto straling', withUnit(r.now.imbalance, 'W/m²')], ['Uitzetting oceaan', withUnit(r.now.thermal, 'mm')],
-    ['Bijdrage landijs', withUnit(r.now.ice, 'mm')], ['Totale zeespiegelbijdrage', withUnit(r.now.thermal + r.now.ice, 'mm')]
+  klimaat: ['Boven: hoeveel warmer het wordt. Onder: hoeveel de zee stijgt.', r => [
+    ['CO₂', withUnit(r.now.co2, 'ppm')], ['Opwarming', withUnit(r.now.temp, '°C')], ['Extra energie door CO₂ (forcering)', withUnit(r.now.forcing, 'W/m²')],
+    ['Energie die overblijft', withUnit(r.now.imbalance, 'W/m²')], ['Zee stijgt door uitzetten', withUnit(r.now.thermal, 'mm')],
+    ['Zee stijgt door landijs', withUnit(r.now.ice, 'mm')], ['Zee stijgt samen', withUnit(r.now.thermal + r.now.ice, 'mm')]
   ]],
-  rivier: ['Bovenaanzicht van het gekozen rivierdeel. De bewegende punten tonen de stroomrichting van het water.', r => [
-    ['Rivierdeel', r.name], ['Stroomvermogen per bodemoppervlak', withUnit(r.power, 'W/m²')], ['Transportcapaciteit', withUnit(r.capacity, 'index')],
-    ['Meegevoerd sediment', withUnit(r.carried, 'index')], ['Afzetting', withUnit(r.deposited, 'index')],
-    ['Mogelijke beddingserosie', withUnit(r.erosion, 'index')], ['Uiterwaarden', r.flood ? 'Overstroomd in deze proef' : 'Geen overstroming in dit beeld']
+  rivier: ['Je kijkt van boven op de rivier. De pijl wijst waar het water heen stroomt.', r => [
+    ['Rivierdeel', r.name], ['Kracht van het water', withUnit(r.power, 'W/m²')], ['Zand dat het water kan dragen', fmt(r.capacity)],
+    ['Zand dat meegaat', fmt(r.carried)], ['Zand dat blijft liggen', fmt(r.deposited)],
+    ['Grond die losraakt', fmt(r.erosion)], ['Uiterwaarden', r.flood ? 'Onder water' : 'Droog']
   ]],
-  kust: ['Bovenaanzicht van kust, golven, strand en duin. De blauwe pijl geeft de richting van het zandtransport aan.', r => [
-    ['Langstransport', r.transport ? `${withUnit(Math.abs(r.transport), 'm³')}, ${r.transport > 0 ? 'naar oost' : 'naar west'}` : '0 m³'],
-    ['Zand westelijk strand', withUnit(r.west, 'm³')], ['Zand oostelijk strand', withUnit(r.east, 'm³')],
-    ['Toegevoegd met suppletie', withUnit(r.supply, 'm³')], ['Opgenomen door duin', withUnit(r.dune, 'm³')]
+  kust: ['Je kijkt van boven op het strand. De blauwe pijl wijst waar het zand heen gaat.', r => [
+    ['Zand langs de kust', r.transport ? `${withUnit(Math.abs(r.transport), 'm³')}, ${r.transport > 0 ? 'naar oost' : 'naar west'}` : '0 m³'],
+    ['Zand op het westelijk strand', withUnit(r.west, 'm³')], ['Zand op het oostelijk strand', withUnit(r.east, 'm³')],
+    ['Extra zand erbij', withUnit(r.supply, 'm³')], ['Zand naar het duin', withUnit(r.dune, 'm³')]
   ]],
-  gletsjer: ['Daldoorsnede met gletsjertong, evenwichtslijn en morene. De pijl toont waarheen het ijs beweegt.', r => [
-    ['Accumulerende sneeuw', withUnit(r.acc, 'm w.e./jaar')], ['Ablatie', withUnit(r.ablation, 'm w.e./jaar')],
-    ['Massabalans', withUnit(r.balance, 'm w.e./jaar')], ['Evenwichtslijn (schema)', withUnit(r.equilibrium, 'm')],
-    ['Tonglengte', withUnit(r.length, 'model-km')], ['IJsvolume', withUnit(r.volume, 'index')],
-    ['IJsbeweging', withUnit(r.flow, 'index')], ['Erosie onder het ijs', withUnit(r.erosion, 'index')]
+  gletsjer: ['Een gletsjer in een dal. De pijl wijst waar het ijs heen stroomt.', r => [
+    ['Komt erbij', withUnit(r.acc, 'm per jaar')], ['Smelt weg', withUnit(r.ablation, 'm per jaar')],
+    ['Verschil', withUnit(r.balance, 'm per jaar')], ['Sneeuwgrens op ongeveer', withUnit(r.equilibrium, 'm')],
+    ['Lengte van de tong', withUnit(r.length, 'km')], ['Hoeveelheid ijs', fmt(r.volume)],
+    ['Hoe snel het ijs stroomt', fmt(r.flow)], ['Schuren op de bodem', fmt(r.erosion)]
   ]],
-  bodem: ['Doorsnede van vier bodemlagen. Pijlen tonen afstroming, infiltratie en drainage. De resultaten samen vormen de waterbalans van de bui.', r => [
-    ['Afstroming', withUnit(r.runoff, 'mm')], ['Infiltratie', withUnit(r.infiltrated, 'mm')], ['Extra opgeslagen', withUnit(r.stored, 'mm')],
-    ['Drainage uit de laag', withUnit(r.drainage, 'mm')], ['Bodemwater na de bui', withUnit(r.final, 'mm')],
-    ['Opslagcapaciteit', withUnit(r.capacity, 'mm')], ['Erosierisico', withUnit(r.erosion, 'index')],
-    ['Vruchtbaarheid (indicatie)', withUnit(r.vruchtbaarheid, 'index')]
+  bodem: ['Je kijkt van opzij in de grond. De pijlen tonen waar het regenwater heen gaat.', r => [
+    ['Stroomt over de grond weg', withUnit(r.runoff, 'mm')], ['Zakt de grond in', withUnit(r.infiltrated, 'mm')], ['Blijft in de grond', withUnit(r.stored, 'mm')],
+    ['Zakt dieper weg', withUnit(r.drainage, 'mm')], ['Water in de grond na de bui', withUnit(r.final, 'mm')],
+    ['Zoveel past erin', withUnit(r.capacity, 'mm')], ['Kans op wegspoelen', fmt(r.erosion)],
+    ['Vruchtbaarheid', fmt(r.vruchtbaarheid)]
   ]],
-  handel: ['Wereldkaart met voorbeeldlocaties voor winning, verwerking en gebruik. Dikkere pijlen geven grotere stromen in het scenario.', r => [
-    ['Vraag', '100 eenheden'], ['Grootste leverancier levert', withUnit(r.delivered, 'eenheden')],
-    ['Andere leverancier levert', withUnit(r.fromAlt, 'eenheden')], ['Lokaal hergebruik', withUnit(r.secondary, 'eenheden')],
-    ['Totale aanvoer', withUnit(r.arriving, 'eenheden')], ['Tekort', withUnit(r.shortage, 'eenheden')],
-    ['Voorbeeldafstand zeereis', withUnit(r.distance, 'km')], ['Transportwerk op zeeroute', withUnit(r.oceanUnits, 'eenheid·km')]
+  handel: ['De reis van een grondstof. Een dikkere pijl betekent dat er meer wordt vervoerd.', r => [
+    ['Nodig', '100 eenheden'], ['Uit het grootste land', withUnit(r.delivered, 'eenheden')],
+    ['Uit het andere land', withUnit(r.fromAlt, 'eenheden')], ['Uit recycling', withUnit(r.secondary, 'eenheden')],
+    ['Samen', withUnit(r.arriving, 'eenheden')], ['Tekort', withUnit(r.shortage, 'eenheden')],
+    ['Lengte van de zeereis', withUnit(r.distance, 'km')]
   ]]
 };
 const tableInfo = {
@@ -100,7 +108,7 @@ const photoCaptions = [
 ];
 
 function save() {
-  const data = Object.fromEntries(keys.map(id => [id, { values: states[id].values, best: states[id].best }]));
+  const data = { ...saved, ...Object.fromEntries(keys.map(id => [id, { values: states[id].values }])) };
   try { localStorage.setItem(opslag, JSON.stringify(data)); } catch {}
 }
 
@@ -114,10 +122,7 @@ function inputForView() {
   const proef = proeven[key];
   const state = states[key];
   if (mode === 'explain') return { ...defaults(proef), ...proef.steps[state.step].settings };
-  if (mode === 'practice') {
-    const index = state.practice?.index ?? 0;
-    return { ...defaults(proef), ...proef.steps[Math.min(2, Math.floor(index / 2))].settings };
-  }
+  if (mode === 'practice' && vraagbeeld) return { ...defaults(proef), ...vraagbeeld.instellingen };
   return state.values;
 }
 
@@ -159,7 +164,7 @@ function renderPyramid(result) {
 function renderTrade(r) {
   const extra = $('extra-view');
   if (!extra.querySelector('#chain-info')) {
-    extra.innerHTML = `<section class="ancillary"><h3>Onderzoek de keten</h3><div class="research-actions" role="group" aria-label="Knooppunt in de keten">${[
+    extra.innerHTML = `<section class="ancillary"><h3>Onderzoek de keten</h3><div class="research-actions" role="group" aria-label="Stap in de keten">${[
       ['winning', 'Winning'], ['verwerking', 'Verwerking'], ['gebruik', 'Gebruik']
     ].map(([id, label]) => `<button class="ol-btn ol-btn-ghost" type="button" data-stage="${id}">${label}</button>`).join('')}</div>
     <p id="chain-info" aria-live="polite"></p></section>`;
@@ -169,9 +174,9 @@ function renderTrade(r) {
     }));
   }
   const descriptions = {
-    winning: `${r.chain.mine[0]} en ${r.chain.alt[0]} zijn voorbeelden van productielanden. Samen leveren ze in deze proef ${fmt(r.delivered + r.fromAlt)} primaire eenheden.`,
-    verwerking: `In dit voorbeeld gaat de primaire grondstof naar ${r.chain.refinery[0]} voor verwerking. De keten heeft hier één verwerkingsknooppunt.`,
-    gebruik: `Voorbeeldtoepassing in ${r.chain.market[0]}: ${r.chain.product}. Lokaal hergebruik dekt ${fmt(r.secondary)} van 100 gevraagde eenheden.`
+    winning: `${r.chain.mine[0]} en ${r.chain.alt[0]} zijn voorbeelden van productielanden. Samen leveren ze in deze proef ${fmt(r.delivered + r.fromAlt)} eenheden.`,
+    verwerking: `In dit voorbeeld gaat de grondstof naar ${r.chain.refinery[0]} voor verwerking.`,
+    gebruik: `Voorbeeldtoepassing in ${r.chain.market[0]}: ${r.chain.product}. Recycling levert ${fmt(r.secondary)} van 100 gevraagde eenheden.`
   };
   extra.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.stage === tradeStage)));
   $('chain-info').textContent = descriptions[tradeStage];
@@ -202,13 +207,13 @@ function renderEnergy({ now }) {
   const scale = 245;
   const energy = [
     ['Opgenomen zonnestraling', now.absorbed],
-    ['Uitgaande warmtestraling', now.outgoing]
+    ['Uitgestraalde warmte', now.outgoing]
   ];
-  $('extra-view').innerHTML = `<section class="ancillary energy" aria-label="Stralingsbalans">
-    <h3>Stralingsbalans in modeljaar ${now.year}</h3>
+  $('extra-view').innerHTML = `<section class="ancillary energy" aria-label="Energie erin en eruit">
+    <h3>Energie in jaar ${now.year}</h3>
     ${energy.map(([label, amount]) => `<div><span>${label}</span><strong>${withUnit(amount, 'W/m²')}</strong>
       <meter aria-label="${label}" min="0" max="${scale}" value="${amount}">${amount}</meter></div>`).join('')}
-    <p>Opgenomen min uitgaand: <strong>${withUnit(now.imbalance, 'W/m²')}</strong>. Bij een positief saldo houdt het aardesysteem netto energie vast.</p>
+    <p>Verschil: <strong>${withUnit(now.imbalance, 'W/m²')}</strong>. Is dit meer dan nul, dan warmt de aarde op.</p>
   </section>`;
 }
 
@@ -219,6 +224,7 @@ function renderPicture() {
   $('view-caption').textContent = caption;
   $('metrics').innerHTML = metrics(result).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   $('pause').hidden = key === 'transitie' || key === 'klimaat';
+  $('research-results').hidden = mode === 'practice' && !vraagbeeld?.metingen;
   $('extra-view').hidden = !['transitie', 'handel', 'klimaat', 'migratie'].includes(key);
   if (key === 'transitie') renderPyramid(result);
   else if (key === 'handel') renderTrade(result);
@@ -283,100 +289,21 @@ function setStep(step) {
   renderPicture();
 }
 
-function nextExercise(practice) {
-  practice.index++;
-  practice.attempts = 0;
-  practice.hint = false;
-  practice.correct = false;
-  practice.answer = '';
-  practice.feedback = '';
+// Oefenen: het beeld staat in de stand van de vraag. Zonder beeld bij de vraag verdwijnt het.
+let vraagbeeld = null;
+function toonVraag(vraag) {
+  vraagbeeld = vraag?.beeld || null;
+  document.body.classList.toggle('zonder-beeld', !vraagbeeld);
+  document.body.classList.toggle('met-vraag', Boolean(vraagbeeld));
+  renderPicture();
 }
-
-function renderPractice(focus) {
-  const state = states[key];
-  const practice = state.practice;
-  const panel = $('practice');
-  if (!practice || practice.index === 6) {
-    const end = practice?.index === 6;
-    panel.innerHTML = `<h3 tabindex="-1">${end ? 'Ronde afgerond' : 'Oefenleerpad'}</h3>
-      <p>${end ? `${practice.score} van 6 in één keer goed zonder hint. ${practice.score >= 5 ? 'Beheerst.' : 'Bij 5 van 6 heb je deze proef onder de knie.'}`
-        : 'Begin met begrippen en pas daarna toe wat je op de kaart of in het model ziet. Na een fout krijg je meer hulp.'}</p>
-      ${state.best ? `<p>Beste ronde: ${state.best} van 6.</p>` : ''}
-      <button class="ol-btn" type="button" id="start-round">${end ? 'Nieuwe ronde' : 'Start ronde'}</button>`;
-    $('start-round').addEventListener('click', () => {
-      state.practice = { index: -1, score: 0, round: (practice?.round ?? -1) + 1, help: 2 };
-      nextExercise(state.practice);
-      renderPractice(true);
-      renderPicture();
-    });
-  } else {
-    const questionIndex = Math.floor(practice.index / 2) * 2 + (practice.round + practice.index) % 2;
-    const question = proeven[key].questions[questionIndex];
-    const options = [['a', question.correct], ['b', question.wrong]];
-    if ((practice.round + questionIndex * 3 + keys.indexOf(key)) % 4 < 2) options.reverse();
-    panel.innerHTML = `<h3 tabindex="-1">Vraag ${practice.index + 1} van 6</h3>
-      <p>Hulp: ${['weinig', 'gemiddeld', 'veel'][practice.help]}</p>
-      <form><fieldset${practice.correct ? ' disabled' : ''}><legend>${question.ask}</legend>
-      ${options.map(([value, answer]) => `<label class="research-option"><input type="radio" name="answer" value="${value}"${practice.answer === value ? ' checked' : ''}>${answer}</label>`).join('')}
-      </fieldset><div class="research-actions">
-      <button class="ol-btn" type="submit"${practice.correct ? ' disabled' : ''}>Controleer</button>
-      <button class="ol-btn ol-btn-ghost" id="exercise-hint" type="button"${practice.correct || practice.hint ? ' disabled' : ''}>Hint</button>
-      <button class="ol-btn ol-btn-ghost" id="exercise-next" type="button"${practice.correct ? '' : ' disabled'}>${practice.index === 5 ? 'Resultaat' : 'Volgende'}</button>
-      </div></form>
-      <p class="research-feedback" id="exercise-feedback" role="status"${practice.feedback ? '' : ' hidden'}></p>
-      <button class="ol-btn ol-btn-ghost" id="stop-round" type="button">Stoppen</button>`;
-    const form = panel.querySelector('form');
-    const feedback = $('exercise-feedback');
-    function showFeedback() {
-      feedback.textContent = practice.feedback;
-      feedback.dataset.result = practice.correct ? 'good' : practice.attempts ? 'bad' : 'help';
-      feedback.hidden = !practice.feedback;
-    }
-    showFeedback();
-    form.addEventListener('change', event => { practice.answer = event.target.value; });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (practice.correct) return;
-      if (!practice.answer) {
-        practice.feedback = 'Kies eerst een antwoord.';
-      } else if (practice.answer === 'a') {
-        practice.correct = true;
-        if (!practice.hint && practice.attempts === 0) practice.score++;
-        practice.help = Math.max(0, practice.help - 1);
-        practice.feedback = `✓ Goed. ${question.feedback}`;
-        renderPractice();
-        $('exercise-next').focus();
-        return;
-      } else {
-        practice.attempts++;
-        practice.help = Math.min(2, practice.help + 1);
-        practice.feedback = `✗ Probeer het nog eens.${practice.help === 2 ? ` ${question.hint}` : ''}`;
-      }
-      showFeedback();
-    });
-    $('exercise-hint').addEventListener('click', () => {
-      practice.hint = true;
-      practice.feedback = `Hint. ${question.hint}`;
-      $('exercise-hint').disabled = true;
-      showFeedback();
-      form.querySelector('input').focus();
-    });
-    $('exercise-next').addEventListener('click', () => {
-      nextExercise(practice);
-      if (practice.index === 6) {
-        state.best = Math.max(state.best, practice.score);
-        save();
-      }
-      renderPractice(true);
-      renderPicture();
-    });
-    $('stop-round').addEventListener('click', () => {
-      state.practice = null;
-      renderPractice(true);
-      renderPicture();
-    });
-  }
-  if (focus) panel.querySelector('h3').focus();
+const oefeningen = {};
+function oefening() {
+  return oefeningen[key] ||= maakOefenen({
+    panel: $('practice'), sleutel: `aardrijkskunde-onderzoeken-${key}-v2`, toonBeeld: toonVraag,
+    intro: 'Een ronde heeft zes vragen. Bij sommige vragen hoort een beeld uit de proef.',
+    levels: [{ title: proeven[key].title, desc: 'Kijk naar het beeld, leg uit en reken.', vragen: () => vragen[key] }]
+  });
 }
 
 function renderMode() {
@@ -387,7 +314,8 @@ function renderMode() {
     button.tabIndex = active ? 0 : -1;
     $(id).hidden = !active;
   }
-  if (mode === 'practice') renderPractice();
+  document.body.classList.remove('zonder-beeld', 'met-vraag');
+  if (mode === 'practice') { oefening().render(); return; }
   if (mode === 'explain') renderSteps();
   renderPicture();
 }
@@ -415,10 +343,10 @@ function mount() {
   renderMode();
 }
 
-$('topic-select').innerHTML = [...new Set(keys.map(id => proeven[id].group))].map(group => `<optgroup label="${group}">${keys
-  .filter(id => proeven[id].group === group).map(id => `<option value="${id}">${proeven[id].title}</option>`).join('')}</optgroup>`).join('');
+$('topic-select').innerHTML = keys.map(id => `<option value="${id}">${proeven[id].title}</option>`).join('');
 $('topic-select').addEventListener('change', event => {
   stopSteps();
+  oefeningen[key]?.stop();
   key = event.target.value;
   updateUrl();
   mount();
@@ -490,4 +418,8 @@ $('data-details').addEventListener('toggle', () => {
   renderTable(input, model[key](input));
 });
 
+document.querySelector('h1.logo').textContent = themas[thema][1];
+document.title = `${themas[thema][1]} | Oefenlab`;
+$('themas').innerHTML = Object.keys(themas).filter(id => id !== thema).map(id => `<li><a href="?thema=${id}">${themas[id][1]}</a></li>`).join('');
+$('topic-select').closest('div').hidden = keys.length < 2;
 mount();

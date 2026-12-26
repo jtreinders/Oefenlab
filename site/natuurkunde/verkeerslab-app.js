@@ -68,7 +68,14 @@ function cancel(message) {
 let laatsteBeeld;
 bijBeeldGereed(() => { if (!run && !replaying && !anim && TAB === 'vrij') laatsteBeeld?.(); });
 const VX = 220, WEG = 230;   // schermplek van het voertuig en hoogte van het wegdek
+// Botsproef en tweesecondenregel bestaan alleen in 2D: dan is de 3D-knop weg.
+function zet3D(kan) {
+  if ((document.body.dataset.alleen2d === 'ja') === !kan) return;
+  document.body.dataset.alleen2d = kan ? 'nee' : 'ja';
+  if (!kan) document.querySelector('.ol-ruimte[data-mode="3d"] [data-view="2d"]')?.click();
+}
 function draw(x, v, signalX = null, c = null) {
+  zet3D(true);
   laatsteBeeld = () => draw(x, v, signalX, c);
   const id = c?.vehicle || $('vehicle').value, V = vehicles[id], quiet = $('quiet').checked, px = V.pxm;
   scene3d = {x, v, vehicle: id, stopX: c?.obstacle && signalX !== null ? signalX + c.distance : null, quiet};
@@ -203,16 +210,18 @@ function showResults() {
 function overview(s) {
   const extent = Math.max(s.total, s.c.obstacle ? s.c.distance : 0, 1), scale = 680 / extent, start = 60, br = start + s.reaction * scale, end = start + s.total * scale;
   let out = '<path d="M60 70H740" stroke="#c9d4e5" stroke-width="18"/><path d="M60 70H' + br + '" stroke="#8a5a00" stroke-width="18"/><path d="M' + br + ' 70H' + end + '" stroke="#c2410c" stroke-width="18"/>';
-  [[start, 'Signaal', 22], [br, 'Remmen', 111], [end, 'Stilstand', 22]].forEach(([x, label, y]) => out += '<path d="M' + x + ' 52V88" stroke="#16233b" stroke-width="2"/><text x="' + Math.max(55, Math.min(735, x)) + '" y="' + y + '" text-anchor="middle" fill="#16233b" font-size="19">' + label + '</text>');
+  [[start, 'Signaal', 22], [br, 'B · begin remmen', 111], [end, 'Stilstand', 22]].forEach(([x, label, y]) => out += '<path d="M' + x + ' 52V88" stroke="#16233b" stroke-width="2"/><text x="' + Math.max(y === 111 ? 105 : 55, Math.min(y === 111 ? 695 : 735, x)) + '" y="' + y + '" text-anchor="middle" fill="#16233b" font-size="19">' + label + '</text>');
   out += '<text x="60" y="137" fill="#16233b" font-size="18">Reactie: ' + fmt(s.reaction) + ' m · Remmen: ' + fmt(s.braking) + ' m · Totaal: ' + fmt(s.total) + ' m</text>';
   if (s.c.obstacle) { const x = start + s.c.distance * scale; out += '<path d="M' + x + ' 34V96" stroke="#b3261e" stroke-width="3" stroke-dasharray="5 3"/><text x="400" y="47" text-anchor="middle" fill="#b3261e" font-size="18">Stopgrens: ' + fmt(s.c.distance) + ' m</text>'; }
-  $('overview').innerHTML = out; $('overview').setAttribute('aria-label', 'Signaal op 0 meter. Remmen na ' + fmt(s.reaction) + ' meter. Stilstand na ' + fmt(s.total) + ' meter.');
+  $('overview').innerHTML = out; $('overview').setAttribute('aria-label', 'Signaal op 0 meter. Punt B: begin remmen na ' + fmt(s.reaction) + ' meter. Stilstand na ' + fmt(s.total) + ' meter.');
 }
 function graph(s) {
   const duration = s.duration || 1, x = t => 70 + t / duration * 670, y = v => 185 - v / s.c.v * 130;
+  // B markeert dezelfde overgang als in het afstandsoverzicht: x = v · reactietijd, t = reactietijd.
+  const beginRemmen = '<path d="M' + x(s.r) + ' 55V185" stroke="#16233b" stroke-width="2" stroke-dasharray="4 3"/><text x="' + Math.max(92, Math.min(720, x(s.r))) + '" y="43" text-anchor="middle" fill="#16233b" font-size="17" font-weight="700">B</text>';
   const cutoff = s.blocked ? '<path d="M' + x(s.endTime) + ' 45V185" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/><text x="440" y="30" fill="#b3261e" font-size="17">Stippellijn: beeld bevroren</text>' : '';
-  $('graph').innerHTML = '<path d="M70 45V185H755" fill="none" stroke="#16233b" stroke-width="2"/><path d="M70 185V55H' + x(s.r) + 'V185Z" fill="#fbf1da"/><path d="M' + x(s.r) + ' 185V55L740 185Z" fill="#fbe9df"/><path d="M70 55H' + x(s.r) + 'L740 185" fill="none" stroke="#c2410c" stroke-width="4"/><text x="15" y="60" font-size="17" fill="#16233b">' + fmt(s.c.v, 1) + '</text><text x="45" y="190" font-size="17" fill="#16233b">0</text><text x="70" y="215" font-size="17" fill="#16233b">0</text><text x="' + Math.max(125, x(s.r)) + '" y="215" text-anchor="middle" font-size="17" fill="#16233b">' + fmt(s.r, 2) + '</text><text x="740" y="215" text-anchor="middle" font-size="17" fill="#16233b">' + fmt(s.duration, 2) + '</text><text x="70" y="25" font-size="17" fill="#16233b">v (m/s)</text><text x="560" y="238" font-size="17" fill="#16233b">t na het signaal (s)</text><text x="' + (70 + x(s.r)) / 2 + '" y="120" text-anchor="middle" font-size="15" fill="#8a5a00">reactie</text><text x="' + (x(s.r) + 740) / 2 + '" y="120" text-anchor="middle" font-size="15" fill="#c2410c">remmen</text>' + cutoff;
-  $('graph').setAttribute('aria-label', 'De snelheid blijft ' + fmt(s.c.v) + ' meter per seconde tot ' + fmt(s.r, 2) + ' seconden. Daarna daalt de snelheid gelijkmatig tot nul op ' + fmt(s.duration, 2) + ' seconden.');
+  $('graph').innerHTML = '<path d="M70 45V185H755" fill="none" stroke="#16233b" stroke-width="2"/><path d="M70 185V55H' + x(s.r) + 'V185Z" fill="#fbf1da"/><path d="M' + x(s.r) + ' 185V55L740 185Z" fill="#fbe9df"/><path d="M70 55H' + x(s.r) + 'L740 185" fill="none" stroke="#c2410c" stroke-width="4"/><text x="15" y="60" font-size="17" fill="#16233b">' + fmt(s.c.v, 1) + '</text><text x="45" y="190" font-size="17" fill="#16233b">0</text><text x="70" y="215" font-size="17" fill="#16233b">0</text><text x="' + Math.max(125, x(s.r)) + '" y="215" text-anchor="middle" font-size="17" fill="#16233b">' + fmt(s.r, 2) + '</text><text x="740" y="215" text-anchor="middle" font-size="17" fill="#16233b">' + fmt(s.duration, 2) + '</text><text x="70" y="25" font-size="17" fill="#16233b">v (m/s)</text><text x="560" y="238" font-size="17" fill="#16233b">t na het signaal (s)</text><text x="' + (70 + x(s.r)) / 2 + '" y="120" text-anchor="middle" font-size="15" fill="#8a5a00">reactie</text><text x="' + (x(s.r) + 740) / 2 + '" y="120" text-anchor="middle" font-size="15" fill="#c2410c">remmen</text>' + beginRemmen + cutoff;
+  $('graph').setAttribute('aria-label', 'De snelheid blijft ' + fmt(s.c.v) + ' meter per seconde tot ' + fmt(s.r, 2) + ' seconden (punt B: begin remmen). Daarna daalt de snelheid gelijkmatig tot nul op ' + fmt(s.duration, 2) + ' seconden. De oppervlakte van de rechthoek is ' + fmt(s.reaction) + ' meter reactieafstand; de driehoek is ' + fmt(s.braking) + ' meter remweg.');
 }
 function renderAttempts() {
   $('attempts').innerHTML = Array.from({length: 5}, (_, i) => '<li>' + (attempts[i] === undefined ? '—' : fmt(attempts[i], 2) + ' s') + '</li>').join('');
@@ -260,6 +269,7 @@ function animKlaar() { const k = anim?.klaar; animStop(); k && k(); }
 
 /* --- tweesecondenregel --- */
 function tweeTeken(t, v, d, slot) {
+  zet3D(false);
   laatsteBeeld = () => tweeTeken(t, v, d, slot);
   const V = vehicles.car, px = 12, cam = v * t, sx = wx => VX + (wx - cam) * px, paal = 50;
   let s = voertuigDefs() + achtergrond('car', cam, px * .6);
@@ -321,6 +331,7 @@ function botsWaarden() {
   return {v, k, gordel, bag, s, a, F, uitleg};
 }
 function botsTeken(t, B) {
+  zet3D(false);
   laatsteBeeld = () => botsTeken(t, B);
   // t in seconden echte tijd; auto rijdt met v tot de muur, kreukelt over k meter
   // Alleen de beeldschaal: zo is de kooi ook bij 80 km/h al vóór contact geheel zichtbaar.
@@ -574,7 +585,7 @@ function renderOefen() {
   $('secondtrial').onclick = () => { const t = tasks[Number($('task').value)]; preset({...t.base, ...t.change}); };
   $('taskform').onsubmit = e => { e.preventDefault(); const i = Number($('task').value), t = tasks[i], v = Number(String($('answer').value).replace(',', '.'));
     if ($('answer').value === '' || !Number.isFinite(v)) { taskFb('<strong>Vul eerst je antwoord in.</strong> Gebruik eventueel de hint.', 'hint'); return; }
-    if (Math.abs(v - t.answer) < .05) { if (!completed.includes(i)) completed.push(i); try { localStorage.setItem('verkeerslab_completed', JSON.stringify(completed)); } catch {} $('progress').textContent = new Set(completed).size + '/7 onderzoeken afgerond'; taskFb('<strong>Goed.</strong> ' + t.hint + ' Kies daarna een volgend onderzoek.', 'goed'); }
+    if (v > 0 && Math.abs(v - t.answer) <= Math.max(.05, Math.abs(t.answer) * .05)) { /* vmbo-marge van 5 % voor berekende uitkomsten (besluit JT 24-12-2026) */ if (!completed.includes(i)) completed.push(i); try { localStorage.setItem('verkeerslab_completed', JSON.stringify(completed)); } catch {} $('progress').textContent = new Set(completed).size + '/7 onderzoeken afgerond'; taskFb('<strong>Goed.</strong> ' + t.hint + ' Kies daarna een volgend onderzoek.', 'goed'); }
     else taskFb('<strong>Nog niet juist.</strong> Controleer welke grootheid verandert. Vergelijk beide proeven of gebruik de hint.', 'fout'); };
   $('hint').onclick = () => taskFb(tasks[Number($('task').value)].hint, 'hint');
   showTask(); caption('Leerpad en onderzoeken', 'Bij een onderzoek zet je de proef klaar en klik je rechts op Start rit.');
@@ -604,7 +615,7 @@ function renderVraag() {
   if (st.opts) $('dyn').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => { if (st.opts[+b.dataset.k] === st.a) goed(); else { b.classList.add('no'); fout(SUB(st.hint)); } });
   else $('dyn').querySelector(`form[data-f="${Q.stap}"]`).onsubmit = e => { e.preventDefault(); const raw = e.target.querySelector('input').value.trim().replace(',', '.'), v = Number(raw);
     if (raw === '' || !Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in, zonder eenheid.'; return; }
-    const tol = st.tol ?? Math.abs(st.a) * .01; if (Math.abs(v - st.a) <= tol + 1e-9) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < Math.abs(st.a * 3.6) * .03 ? ' Let op: reken met m/s.' : '')); };
+    const tol = Math.max(st.tol ?? 0, Math.abs(st.a) * .05); /* vmbo-marge van minstens 5 % (besluit JT 24-12-2026); 0 of het verkeerde teken is nooit goed */ if (Math.abs(v - st.a) <= tol + 1e-9 && (st.a === 0 || v * st.a > 0)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < Math.abs(st.a * 3.6) * .03 ? ' Let op: reken met m/s.' : '')); };
 }
 function toonVerder() { const laatste = R.i === ROUND_LEN - 1; $('nextwrap').innerHTML = `${Q.melding || ''}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`; $('verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); render(); } else nieuweVraag(); }; $('verder').focus(); $('score').textContent = `${R.goed} van ${R.i + 1} foutloos`; }
 function adapt(schoon) { const i = SUPPORT.indexOf(R.support); if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Nu: <b>${SUP_LABEL[R.support]}</b>.</div>`; } } else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } } return ''; }
@@ -613,11 +624,40 @@ function renderResultaat() { $('score').textContent = ''; $('dyn').innerHTML = `
 /* =====================================================================
    UITLEG – stap voor stap, het beeld speelt mee
    ===================================================================== */
+// Stilstaand, mobiel leesbaar eigen beeld, afgeleid van de auditproef Exact-stopafstand.svg.
+const STOPGRAFIEK = `<figure style="margin:12px 0">
+  <svg viewBox="0 0 360 236" style="display:block;width:100%;height:auto;max-width:440px;margin:auto" role="img" aria-labelledby="stopgrafiekTitel stopgrafiekDesc">
+    <title id="stopgrafiekTitel">Van STOP-signaal tot stilstand bij 36 km/h</title>
+    <desc id="stopgrafiekDesc">Van nul tot één seconde rijdt de auto 10 meter per seconde: een rechthoek van 10 meter. Vanaf punt B na één seconde remt de auto in twee seconden af tot stilstand: een driehoek van 10 meter. De totale stopafstand is 20 meter.</desc>
+    <defs><pattern id="stopgrafiekArcering" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#984913" stroke-width="1.5"/></pattern></defs>
+    <rect width="360" height="236" rx="12" fill="#fafbff"/>
+    <g font-family="system-ui,sans-serif" fill="#17243a" font-size="14">
+      <text x="42" y="23">Snelheid (m/s)</text>
+      <rect x="44" y="48" width="94" height="112" fill="#d1e8fa"/>
+      <path d="M138 48L326 160H138Z" fill="#fff1d2"/>
+      <path d="M138 48L326 160H138Z" fill="url(#stopgrafiekArcering)" opacity=".37"/>
+      <path d="M44 48H138L326 160M44 36V160H340" fill="none" stroke="#17243a" stroke-width="2.5"/>
+      <path d="M138 48V160" stroke="#17243a" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M138 160v5M232 160v5M326 160v5M44 48h-6" fill="none" stroke="#17243a" stroke-width="1.5"/>
+      <text x="34" y="53" text-anchor="end">10</text>
+      <g text-anchor="middle">
+        <text x="44" y="181">0</text><text x="138" y="181">1</text><text x="232" y="181">2</text><text x="326" y="181">3</text>
+        <text x="138" y="42" font-weight="bold">B</text>
+        <text x="91" y="95" font-weight="bold">Reageren</text><text x="91" y="114">10 m</text>
+        <text x="204" y="135" font-weight="bold">Remmen</text><text x="204" y="153">10 m</text>
+      </g>
+      <text x="340" y="199" text-anchor="end">Tijd (s)</text>
+      <text x="44" y="222" font-weight="bold">Stopafstand = 10 + 10 = 20 m</text>
+    </g>
+  </svg>
+  <figcaption class="small">Punt B = begin remmen, na 1 s. De oppervlakte onder de grafiek geeft de afgelegde afstand.</figcaption>
+</figure>
+<details><summary>Controleer jezelf: wat als je pas na 2 s remt?</summary><p>De reactieafstand is dan 10 × 2 = 20 m. De remweg blijft 10 m bij dezelfde beginsnelheid en remvertraging. De stopafstand wordt 30 m.</p></details>`;
 const WALK = [
   {t: '1. Van zien tot stilstaan', p: 'Je ziet gevaar. Eerst reageer je: je hersenen verwerken wat je ziet en je voet gaat naar de rem. Al die tijd rijd je even hard door. Daarna rem je af tot je stilstaat.', doe: () => uitlegRit(50, 1, 5)},
   {t: '2. De reactieafstand', p: 'Tijdens de <b>reactietijd</b> rijd je met constante snelheid. <span class="formule">reactieafstand = v · t<sub>reactie</sub></span> Bij 50 km/h (13,9 m/s) en 1 s reactietijd is dat 13,9 m. Alcohol, drugs, vermoeidheid of je telefoon maken de reactietijd langer.', doe: () => uitlegRit(50, 1, 5)},
-  {t: '3. De remweg', p: 'Bij remmen beweeg je eenparig vertraagd. Eerst de remtijd: t = v / a. Dan <span class="formule">v<sub>gem</sub> = v<sub>b</sub> / 2</span> en <span class="formule">remweg = v<sub>gem</sub> · t</span>. Bij 13,9 m/s en 5 m/s²: t = 2,8 s, remweg = 6,9 × 2,8 = 19,3 m.', doe: () => uitlegRit(50, 1, 5)},
-  {t: '4. Stopafstand en snelheid', p: '<span class="formule">stopafstand = reactieafstand + remweg</span> Twee keer zo snel: de reactieafstand wordt 2 keer zo groot, de remweg zelfs 4 keer. Kijk naar 100 km/h.', doe: () => uitlegRit(100, 1, 5)},
+  {t: '3. Van grafiek naar remweg', p: 'Je rijdt 36 km/h = 10 m/s. Je reageert na 1 s en remt daarna gelijkmatig af met 5 m/s². Eerst de remtijd: t = v / a = 10 / 5 = 2 s. De gemiddelde snelheid tijdens het remmen is (10 + 0) : 2 = 5 m/s. Reactieafstand = 10 × 1 = 10 m (rechthoek); remweg = 5 × 2 = 10 m (driehoek). Samen is dat 20 m. Dit is een rekensituatie, geen voorspelling voor elke werkelijke auto.', extra: STOPGRAFIEK, doe: () => uitlegRit(36, 1, 5)},
+  {t: '4. Stopafstand en snelheid', p: '<span class="formule">stopafstand = reactieafstand + remweg</span> Bij dezelfde reactietijd en remvertraging: verdubbel je de snelheid van 50 naar 100 km/h, dan wordt de reactieafstand 2 keer en de remweg 4 keer zo groot.', doe: () => uitlegRit(100, 1, 5)},
   {t: '5. Afstand houden', p: 'De <b>tweesecondenregel</b>: tussen het moment dat je voorligger een paal passeert en het moment dat jij dat doet, zitten minstens twee seconden. Hoe sneller je rijdt, hoe meer meter dat is.', doe: () => { zetDeel('twee', true); $('tv').value = 100; $('td').value = 40; tweeLabels(); tweeStart(); }},
   {t: '6. Veilige snelheid en APK', p: 'Een veilige snelheid hangt af van het <b>soort weg</b>, het <b>andere verkeer</b> en de <b>omstandigheden</b>. Bij de APK controleert de garage de banden (grip) en de remmen: de remvertraging moet minstens <b>5,8 m/s²</b> zijn. Op ijzel remt de auto veel slechter.', doe: () => { zetDeel('apk', true); $('aweg').value = '1'; apkStart(); }},
   {t: '7. Kreukelzone en kooi', p: 'De voor- en achterkant van een auto vervormen bij een botsing: de <b>kreukelzone</b>. Zo wordt de ‘remweg’ bij de botsing langer en de kracht kleiner. De <b>kooiconstructie</b> om de inzittenden vervormt juist niet.', doe: () => { zetDeel('botsing', true); $('bkreukel').checked = true; $('bgordel').checked = true; $('bairbag').checked = true; botsStart(); }},
@@ -631,7 +671,7 @@ function uitlegRit(kmh, r, a) { zetDeel('remmen', true); extra = {}; preset({spe
 function renderUitleg() {
   const w = WL()[W];
   $('dyn').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wprog">Stap ${W + 1} van ${WL().length}<span class="wdots">${WL().map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p>${w.extra || ''} </div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WL().length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(); WL()[W].doe(); caption(WL()[W].t.replace(/^\d+\. /, ''), 'Het beeld speelt de situatie af.'); };
   $('wvor').onclick = () => ga(W - 1); $('wvol').onclick = () => ga(W + 1);

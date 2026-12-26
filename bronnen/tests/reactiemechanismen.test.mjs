@@ -68,7 +68,7 @@ test('animatie: beelden kloppen voor SN2, SN1, E1 en E2',async()=>{
   // E2: H en Br anti-periplanair (H boven, Br onder) en eindbeeld C=C
   const e=AN.frames('E2','OH⁻');assert.ok(e[0].atomen.H.y<165&&e[0].atomen.X.y>165);assert.ok(e.at(-1).bindingen.some(b=>b[0]==='Cb'&&b[1]==='Ca'&&b[2]===2));
   // SN1: vlak kation met lading, en beide kanten in beeld
-  const n=AN.frames('SN1','H₂O');assert.equal(n[1].atomen.C.q,'+');assert.ok(n[2].atomen.Nu&&n[3].atomen.Nu2);
+  const n=AN.frames('SN1','H₂O');assert.equal(n[1].atomen.C.q,'+');assert.ok(n[2].atomen.Nu&&n[2].atomen.Nu2);
   assert.deepEqual(AN.deeltje('I⁻'),{t:'I',r:'I',q:'-'});assert.deepEqual(AN.deeltje('H₂O'),{t:'H₂O',r:'OH₂'});assert.equal(AN.deeltje('CH₃CH₂O⁻').t,'EtO');
 });
 

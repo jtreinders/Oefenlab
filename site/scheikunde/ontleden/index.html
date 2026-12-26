@@ -61,7 +61,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Nieuwe stoffen maken: stoffen veranderen (reactie, ontleding of verbranding, organische stoffen, zeven reactieverschijnselen), ontleden door warmte, licht en stroom, ontleedbare en niet-ontleedbare stoffen, en toepassingen (dynamiet, groene waterstof, aluminium uit bauxiet). Uit het hoofdstuk Chemische reacties: verbrandingsproducten voorspellen en aantoningsreacties. De 12 leerdoelen staan bij Oefentoetsen (bank <i>Ontleden en aantonen</i>) en in <i>Zo leer je dit</i>.</p>
-    <p><b>Model.</b> De labtafel laat per stof alleen de ontleding uit de leerstof zien; andere energiesoorten geven ‘er gebeurt niets’. Bij de elektrolyse van water is in de praktijk een beetje zout of zuur nodig om stroom te geleiden. Natriumchloride en aluminiumoxide worden gesmolten ontleed. <b>Deeltjes:</b> elke reactie kan als deeltjesanimatie (gedeeld/reactie-animatie.js). Hout, brood en papier zijn mengsels; de animatie gebruikt één bouwsteen van cellulose (C₆H₁₀O₅) en laat de witte rook weg. Bij suiker ontbreekt de brandbare walm. Zouten en metalen staan als losse formule-eenheden. Kaliumchloraat en kwikoxide: alleen als demonstratie; kwik is giftig. De zeven reactieverschijnselen volgen de methode (kleur, geur, smaak, warmte, rook, vlammen, licht).</p>
+    <p><b>Model.</b> De labtafel laat per stof alleen de ontleding uit de leerstof zien; andere energiesoorten geven ‘er gebeurt niets’. Bij de elektrolyse van water is in de praktijk een beetje zout of zuur nodig om stroom te geleiden. Natriumchloride en aluminiumoxide worden gesmolten ontleed. <b>Deeltjes:</b> elke reactie kan als deeltjesanimatie (gedeeld/reactie-animatie.js). Hout, brood en papier zijn mengsels; de animatie gebruikt één bouwsteen van cellulose (C₆H₁₀O₅) en laat de witte rook weg. Bij suiker ontbreekt de brandbare walm. Zouten en metalen staan als losse formule-eenheden. Kaliumchloraat en kwikoxide: alleen als demonstratie; kwik is giftig. De reactieverschijnselen (kleur, geur, smaak, warmte, rook, vlammen, licht) staan er als voorbeelden; het lab vraagt niet naar een aantal.</p>
     <p><b>Verder.</b> Kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>; verbranden en blussen: <a href="../verbranding/">Verbranden en blussen</a>; aluminium en de hoogoven: <a href="../metalen/">Metalen</a>.</p>
   </details>
 </div>
@@ -105,9 +105,11 @@ function tekenLabtafel(){
   if(E==='stroom'){
     svg+=glasbak(90,70,180,234,96,kleur);
     svg+=geleiding(134,'min','M134 60 V30 H154')+geleiding(226,'plus','M226 60 V30 H206')+voeding;
-    if(k&&r.soort==='ontleding'){svg+=bellen(134,190,6)+bellen(226,190,s.id==='water'?3:6);
-      const [a,b]=s.id==='water'?['waterstof','zuurstof']:s.id==='nacl'?['natrium','chloor']:['aluminium','zuurstof'];svg+=T(110,252,a,{a:'middle',s:12,w:700})+T(250,252,b,{a:'middle',s:12,w:700});
-      if(s.id!=='water')svg+=`<rect x="100" y="214" width="160" height="10" fill="#b8c0c8"/>`;}
+    if(k&&r.soort==='ontleding'){
+      // aan de minpool: waterstofgas bij water, maar vloeibaar metaal bij een gesmolten zout (natrium drijft, aluminium zakt)
+      const druppel=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#d5dbe1" stroke="#59636e" stroke-width="1.2"/>`;
+      svg+=bellen(226,190,s.id==='water'?3:6)+(s.id==='water'?bellen(134,190,6):s.id==='nacl'?druppel(122,99,9,4)+druppel(147,99,7,3.5)+druppel(143,140,3.5,3.5)+druppel(143,170,3,3):druppel(134,224,30,5)+druppel(143,180,3.5,4)+druppel(143,204,3.5,4));
+      const [a,b]=s.id==='water'?['waterstof','zuurstof']:s.id==='nacl'?['natrium','chloor']:['aluminium','zuurstof'];svg+=T(110,252,a,{a:'middle',s:12,w:700})+T(250,252,b,{a:'middle',s:12,w:700});}
   }else if(E==='vlam'){
     svg+=statiefSchaal+schaal(140,150,80)+`<ellipse cx="180" cy="147" rx="31" ry="5" fill="${kleur}" stroke="#8c979e" stroke-width=".7"/>`;
     if(k&&r.soort==='verbranding')svg+=vlam(180,140,1.4);
@@ -122,10 +124,10 @@ function tekenLabtafel(){
       if(s.id==='kclo3')svg+=bellen(180,140,6)+T(210,60,'zuurstof',{s:12});
     }
     svg+='</g>';
-    if(E==='warmte')svg+=brander+vlam(180,221,.61);
-    if(E==='licht')svg+=`<path d="M99 84 L155 69 V151 L99 132 Z" fill="#f2c947" opacity=".17"/>${[0,1,2].map(i=>`<path d="M103 ${92+i*14} H151" stroke="#ba7918" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('')}`+T(61,251,'lamp',{a:'middle',s:12});
+    if(E==='warmte')svg+=brander+(k?vlam(180,221,.61):'');
+    if(E==='licht')svg+=(k?`<path d="M99 84 L155 69 V151 L99 132 Z" fill="#f2c947" opacity=".17"/>${[0,1,2].map(i=>`<path d="M103 ${92+i*14} H151" stroke="#ba7918" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('')}`:'')+T(61,251,'lamp',{a:'middle',s:12});
   }
-  svg+=T(16,22,groot(s.naam),{w:700,s:14})+T(16,40,[s.f,B.verberg?'energie: ?':''].filter(Boolean).join(' · '),{s:12});
+  svg+=T(16,22,groot(s.naam.replace(' (gesmolten)','')),{w:700,s:14})+T(16,40,[s.f,/gesmolten/.test(s.naam)?'gesmolten':'',B.verberg?'energie: ?':''].filter(Boolean).join(' · '),{s:12});
   svg+=k?T(344,E==='stroom'?54:250,r.soort==='niets'?'er gebeurt niets':r.soort==='verbranding'?'verbranding':`${r.lyse}`,{a:'end',w:700,s:13,c:'#6d28d9'}):'';
   return [svg+'</svg>',`${groot(s.naam)}, ${e.naam}. ${k?r.uitleg:'Nog niet gestart.'}`];
 }
@@ -332,7 +334,7 @@ function renderVrij(){
    ===================================================================== */
 const WALK=[
   {t:'1. Een chemische reactie',reactie:'ontl-hout',p:'Bij een <b>chemische reactie</b> verdwijnen de beginstoffen en ontstaan nieuwe stoffen. Verhit je hout in een reageerbuis, dan ontstaan koolstof, water en witte rook.',b:{modus:'labtafel',stof:'hout',energie:'warmte'},na:{klaar:true},f:'hout(s) → koolstof(s) + water(l) + witte rook(g)'},
-  {t:'2. Reactieverschijnselen',p:'Een reactie merk je aan <b>zeven reactieverschijnselen</b>: verandering van kleur, geur en smaak, warmte, rook, vlammen en licht.',b:{modus:'labtafel',stof:'hout',energie:'vlam'},na:{klaar:true},f:'kleur · geur · smaak · warmte · rook · vlammen · licht'},
+  {t:'2. Reactieverschijnselen',p:'Een reactie merk je aan <b>reactieverschijnselen</b>. Voorbeelden zijn: verandering van kleur, geur en smaak, warmte, rook, vlammen en licht.',b:{modus:'labtafel',stof:'hout',energie:'vlam'},na:{klaar:true},f:'kleur · geur · smaak · warmte · rook · vlammen · licht'},
   {t:'3. Ontleding of verbranding',reactie:'verbr-hout',p:'Bij een <b>ontleding</b> valt één stof uiteen in twee of meer nieuwe stoffen. Er is geen zuurstof nodig, maar je moet blijven verhitten. Bij een <b>verbranding</b> is <b>zuurstof</b> nodig; die gaat vanzelf door.',b:{modus:'labtafel',stof:'papier',energie:'warmte'},na:{klaar:true},f:'één beginstof → twee of meer producten'},
   {t:'4. Organische stoffen',p:'Hout, brood, papier en suiker zijn <b>organische stoffen</b>. Bij ontleden ontstaan steeds koolstof, water en witte rook.',b:{modus:'labtafel',stof:'brood',energie:'warmte'},na:{klaar:true},f:'organische stof(s) → koolstof(s) + water(l) + witte rook(g)'},
   {t:'5. Drie soorten ontleding',reactie:'ontl-agcl',p:'Voor ontleden is energie nodig. Met warmte: <b>thermolyse</b>. Met licht: <b>fotolyse</b> (zilverchloride op fotopapier). Met elektrische stroom: <b>elektrolyse</b> (water).',b:{modus:'labtafel',stof:'agcl',energie:'licht'},na:{klaar:true},f:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)'},

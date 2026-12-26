@@ -45,3 +45,74 @@ test('hefplatformproef: last verhoogt de persdruk tot de ingestelde begrenzing',
   assert.equal(meet(65).p, 160);
   assert.equal(meet(65).beweegt, false);
 });
+
+test('alle hydraulische stromingsroutes lopen over daadwerkelijk verbonden leidingpunten', async()=>{
+  const {PORT,LEIDINGEN:l,stroomroutes}=await import('../../site/techniek/hydraulieklab/leidingen.js');
+  const eq=(x,y)=>assert.deepEqual(x,y);
+  eq(l.P.at(-1),PORT.P);eq(l.T[0],PORT.T);eq(l.A[0],PORT.A);eq(l.B[0],PORT.B);
+  const geoorloofd=new Set(Object.values(l).flatMap(p=>p.slice(1).flatMap((q,i)=>[JSON.stringify([p[i],q]),JSON.stringify([q,p[i]])])));
+  const routes=(s,o)=>stroomroutes(s,o).map(({id,punten,kleur})=>{
+    for(let i=1;i<punten.length;i++)assert.ok(geoorloofd.has(JSON.stringify([punten[i-1],punten[i]])),id+JSON.stringify(punten.slice(i-1,i+1)));
+    return {id,punten,kleur};
+  });
+  const heffen=routes('uit',false);eq(heffen[1].punten.at(-1),l.A.at(-1));eq(heffen[2].punten[0],l.B.at(-1));eq(heffen[2].punten.at(-1),l.T.at(-1));
+  const zakken=routes('in',false);eq(zakken[1].punten.at(-1),l.B.at(-1));eq(zakken[2].punten[0],l.A.at(-1));
+  const midden=routes('midden',false);eq(midden[1].punten.at(-1),l.T.at(-1));assert.ok(!midden[1].punten.includes(PORT.A)&&!midden[1].punten.includes(PORT.B));
+  for(const stand of ['uit','in']){const open=routes(stand,true);eq(open.map(x=>x.id),['zuig','overdruk','overdrukretour']);eq(open[1].punten.at(-1),l.overdrukUit[0]);eq(open[2].punten.at(-1),l.overdrukUit.at(-1));}
+});
+
+test('doorsnede van overdrukventiel toont alleen een retourroute bij geopende modelklep',async()=>{
+  const {overdrukSvg,OVERDRUK_ROUTE}=await import('../../site/techniek/hydraulieklab/overdrukbeeld.js');
+  const o={D:63,Q:20,pmax:160,F:20};
+  for(const [stand,x,F,open] of [['uit',.4,20,false],['uit',.4,90,true],['uit',1,20,true],['in',0,20,true],['midden',.4,90,false]]){
+    const r=K.hef({...o,F},stand,x),svg=overdrukSvg(r.overdruk,true);
+    assert.equal(r.overdruk,open);
+    assert.equal(svg.includes(OVERDRUK_ROUTE),open);
+    assert.equal(svg.includes('data-klep="open" transform="translate(24 0)"'),open);
+    assert.equal(svg.includes('class="ov-stroom"'),open);
+    assert.equal(overdrukSvg(open,false).includes('class="ov-stroom"'),false);
+  }
+});
+
+test('het inline modulescript van de leerlingpagina is geldige JavaScript', async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {spawnSync}=await import('node:child_process');
+  const html=readFileSync(new URL('../../site/techniek/hydraulieklab/index.html',import.meta.url),'utf8');
+  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/);
+  assert.ok(script,'inline module ontbreekt');
+  const resultaat=spawnSync(process.execPath,['--input-type=module','--check'],{input:script[1],encoding:'utf8'});
+  assert.equal(resultaat.status,0,resultaat.stderr);
+});
+
+test('stuurventieldoorsnede toont de drie werkelijke poortparen en blokkeert de bypass buiten midden',async()=>{
+  const {stuurventielSvg,stuurventielToestand}=await import('../../site/techniek/hydraulieklab/stuurventielbeeld.js');
+  const cases=[['uit',-25,[['P','A'],['B','T']]],['midden',0,[['P','T']]],['in',25,[['P','B'],['A','T']]]];
+  for(const [stand,shift,links] of cases){
+    const g=stuurventielToestand(stand),svg=stuurventielSvg(stand,true,true);
+    assert.deepEqual(g.links,links);assert.equal(g.shift,shift);
+    for(const path of g.paths)assert.ok(svg.includes(path));
+    assert.equal(svg.includes('middenbypass · open'),stand==='midden');
+    assert.ok(!stuurventielSvg(stand,false,false).includes('class="ov-stroom"'));
+    assert.ok(!stuurventielSvg(stand,false,true,true).includes('class="ov-stroom"'));
+    // Werkpoorten hebben in midden volledig dezelfde afdichtkanten, op werkstand vrije doorgang.
+    for(const port of [150,270]){
+      const land=port+shift;
+      if(stand==='midden')assert.ok(land-14<=port-10&&land+14>=port+10);
+      else assert.ok(Math.abs(land-port)>=24);
+    }
+  }
+});
+
+test('doorsneden: de schuif verbindt per stand de juiste poorten en alle kanalen sluiten aan',async()=>{
+  const B=await import('../../site/techniek/hydraulieklab/binnenbeeld.js');
+  const {LEIDINGEN,stroomroutes}=await import('../../site/techniek/hydraulieklab/leidingen.js');
+  for(const [naam,punten] of Object.entries(B.BINNEN)){assert.deepEqual(punten[0],LEIDINGEN[naam][0],naam);assert.deepEqual(punten.at(-1),LEIDINGEN[naam].at(-1),naam);}
+  for(const stand of ['uit','midden','in'])for(const over of [false,true])assert.ok(stroomroutes(stand,over,B.BINNEN).length>=2);
+  // Randen van de schuif: in de middenstand dicht; bij heffen ligt A aan de pompkant en B aan de retourkant, bij zakken andersom.
+  const {A,B:b,P,poort,land}=B.BORING,vrij=(stand,p)=>{const l=[A,b].map(x=>x+B.SCHUIF[stand]);
+    if(l.some(x=>x-land<p+poort&&x+land>p-poort))return 'dicht';return p>l[0]&&p<l[1]?'pomp':'retour';};
+  assert.deepEqual(['midden','uit','in'].map(s=>[vrij(s,A),vrij(s,b),vrij(s,P)]),[['dicht','dicht','pomp'],['pomp','retour','pomp'],['retour','pomp','pomp']]);
+  assert.match(B.overdruk(true,'#dc2626'),/data-kogel="open"/);assert.match(B.overdruk(false,'#dc2626'),/data-kogel="dicht"/);
+  for(const svg of [B.pomp(1.3,'#dc2626'),B.motor(1.3),B.filter(1,true),B.manometer(.5),...['uit','midden','in'].map(B.stuurventiel)])assert.doesNotMatch(svg,/NaN|undefined/);
+  for(const d of Object.keys(B.LOEP))for(const s of ['uit','midden','in'])assert.ok(B.uitlegBinnen(d,s,K.hef({D:63,Q:20,pmax:160,F:90},s,.4)).length>30);
+});

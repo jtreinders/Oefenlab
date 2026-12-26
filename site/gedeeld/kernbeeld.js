@@ -4,10 +4,11 @@
             const beeld = maakKernbeeld(canvas, { element: { Z:79, N:118, sym:'Au', naam:'goud', stof:'metaal', kleur:'#d4a72c' } });
             beeld.zet(anderElement);  beeld.stop();
    opties.banen: false = zonder blauwe stippellijnen (wisselen met beeld.banen(true/false)).
+   opties.kleuren: { proton, neutron, elektron } (hex) = andere kleuren, bijvoorbeeld gelijk aan de andere tekeningen in een lab (#2038).
    stof: 'metaal' | 'twee' (twee-atomige moleculen) | 'los' (losse atomen) | 'rooster' (atoomrooster) | 'geen'
    Pauze en opnieuw: via gedeeld/animatie-bediening.js (OefenlabAnimatie), als die geladen is. */
 
-const PROTON = '#2f86d6', NEUTRON = '#e09a48', ELEKTRON = '#3fbf4a';
+const KLEUREN = { proton: '#2f86d6', neutron: '#e09a48', elektron: '#3fbf4a' };
 const INKT = '#16233b', ZACHT = '#55647e';
 const LETTER = "'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif";
 
@@ -20,6 +21,7 @@ function mix(hex, naar, t) {
   const bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
   return `rgb(${r},${g},${bl})`;
 }
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 function klok() {
   const A = window.OefenlabAnimatie;
   return A ? A.now() : performance.now();
@@ -93,12 +95,16 @@ function pakKern(Z, N) {
   return kern;
 }
 
-/* Elektronen per periode-schil: 2, 8, 8, 18, 18, 32, 32 (zoals het periodiek systeem). */
-function schillen(Z) {
-  const cap = [2, 8, 8, 18, 18, 32, 32], uit = [];
-  let rest = Z;
-  for (const c of cap) { if (rest <= 0) break; uit.push(Math.min(c, rest)); rest -= c; }
-  return uit;
+/* Elektronen per schil (K, L, M, N …) zoals in Binas: K 2, L 8, M 18, N 32. IJzer is 2-8-14-2, koper 2-8-18-1.
+   De tabel volgt de elektronenconfiguratie van de grondtoestand (opvulvolgorde met de bekende uitzonderingen
+   zoals chroom, koper, palladium en goud). Eén teken per schil, in grondtal 36; atoomnummer 1 tot en met 118.
+   Besluit JT 24-12-2026 (audit Vakinhoud): geen schillen van 2-8-8-18 meer, dat zijn de lengtes van de perioden. */
+const SCHILLEN = '1;2;21;22;23;24;25;26;27;28;281;282;283;284;285;286;287;288;2881;2882;2892;28a2;28b2;28d1;28d2;28e2;28f2;28g2;28i1;28i2;28i3;28i4;28i5;28i6;28i7;28i8;28i81;28i82;28i92;28ia2;28ic1;28id1;28id2;28if1;28ig1;28ii;28ii1;28ii2;28ii3;28ii4;28ii5;28ii6;28ii7;28ii8;28ii81;28ii82;28ii92;28ij92;28il82;28im82;28in82;28io82;28ip82;28ip92;28ir82;28is82;28it82;28iu82;28iv82;28iw82;28iw92;28iwa2;28iwb2;28iwc2;28iwd2;28iwe2;28iwf2;28iwh1;28iwi1;28iwi2;28iwi3;28iwi4;28iwi5;28iwi6;28iwi7;28iwi8;28iwi81;28iwi82;28iwi92;28iwia2;28iwk92;28iwl92;28iwm92;28iwo82;28iwp82;28iwp92;28iwr82;28iws82;28iwt82;28iwu82;28iwv82;28iww82;28iww83;28iwwa2;28iwwb2;28iwwc2;28iwwd2;28iwwe2;28iwwf2;28iwwg2;28iwwh2;28iwwi2;28iwwi3;28iwwi4;28iwwi5;28iwwi6;28iwwi7;28iwwi8'.split(';');
+export function schillen(Z) {
+  const rij = SCHILLEN[Math.round(Z) - 1];
+  if (rij) return [...rij].map(c => parseInt(c, 36));
+  const basis = [...SCHILLEN[SCHILLEN.length - 1]].map(c => parseInt(c, 36));   // voorspelde elementen na 118: een nieuwe buitenste schil
+  return Z > SCHILLEN.length ? [...basis, Math.round(Z) - SCHILLEN.length] : [];
 }
 
 /* ---------- 3D draaien en projecteren ---------- */
@@ -112,6 +118,11 @@ function draai(p, a, b) {
 
 export function maakKernbeeld(canvas, opties = {}) {
   const ctx = canvas.getContext('2d');
+  const { proton: PROTON, neutron: NEUTRON, elektron: ELEKTRON } = { ...KLEUREN, ...opties.kleuren };
+  // gloed en wolk: de vaste groene tinten, of de eigen elektronkleur
+  const eigenE = ELEKTRON !== KLEUREN.elektron;
+  const gloed = a => eigenE ? rgba(ELEKTRON, a) : `rgba(90,230,110,${a})`;
+  const WOLK_VOOR = eigenE ? rgba(ELEKTRON, 0.55) : 'rgba(120,240,140,0.55)', WOLK_ACHTER = eigenE ? rgba(ELEKTRON, 0.35) : 'rgba(80,200,110,0.35)';
   let el = opties.element, toonBanen = opties.banen !== false, weergave = opties.weergave || 'schillen', anim = null, wolkDoek = null, wolkSleutel = '', W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
   let elektronen = [], banen = [], stofAtomen = [];
   const t0 = klok();
@@ -296,7 +307,7 @@ export function maakKernbeeld(canvas, opties = {}) {
         const x = cx + q[0] * R, y = cy + q[1] * R, rr = re * (1 + 0.15 * q[2]);
         ctx.globalAlpha = voor ? 1 : 0.55;
         const gg = ctx.createRadialGradient(x, y, 0, x, y, rr * 2.6);
-        gg.addColorStop(0, 'rgba(90,230,110,0.45)'); gg.addColorStop(1, 'rgba(90,230,110,0)');
+        gg.addColorStop(0, gloed(0.45)); gg.addColorStop(1, gloed(0));
         ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, rr * 2.6, 0, Math.PI * 2); ctx.fill();
         ctx.drawImage(se, x - rr, y - rr, rr * 2, rr * 2);
       }
@@ -334,7 +345,7 @@ export function maakKernbeeld(canvas, opties = {}) {
         const d = Math.max(0.02, straal * (1 + (0.16 + 0.1 * (k === n - 1)) * gauss()));
         const x = m + Math.cos(th) * rr * d * schaal, y = m + zz * d * schaal;
         const diep = Math.sin(th) * rr; // voorkant iets lichter
-        g.fillStyle = diep > 0 ? 'rgba(120,240,140,0.55)' : 'rgba(80,200,110,0.35)';
+        g.fillStyle = diep > 0 ? WOLK_VOOR : WOLK_ACHTER;
         g.beginPath(); g.arc(x, y, (1.1 + 0.7 * r()) * dpr, 0, Math.PI * 2); g.fill();
       }
     });

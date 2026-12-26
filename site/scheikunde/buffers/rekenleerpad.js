@@ -1,4 +1,5 @@
 /** Didactische opgavengenerator: ideale verdunningen, pH/pKz/Kz en buffers. */
+import {significantGoed} from '../../gedeeld/nakijken.js'; // afrondregel havo/vwo, besluit JT 24-12-2026
 export const fmt=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
 const sci=n=>n.toExponential(2).replace('.',',').replace('e-',' × 10^−').replace('e+',' × 10^');
 const types=['ph_uit_h','h_uit_ph','pkz_uit_kz','kz_uit_pkz','buffer_ph','buffer_h','buffer_verhouding','buffer_zuur','buffer_samenstellen_base','buffer_samenstellen_zuur'];
@@ -39,4 +40,4 @@ export function makeQuestion(level=1,rng=Math.random){
  return {type,question,steps,answer,unit,tolerance,level};
 }
 export function parseAnswer(input){const s=String(input).trim().replaceAll('−','-').replace(/\s/g,'').replace(',','.').replace(/[×·]/g,'*').replace(/10\^([−-]?\d+)/g,(_,n)=>`1e${n.replace('−','-')}`);if(!s)return NaN;let m=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\*(1e[+-]?\d+))?$/i);if(m)return Number(m[1])*(m[2]?Number(m[2]):1);return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;}
-export function checkAnswer(q,input){const got=parseAnswer(input);if(!Number.isFinite(got))return {ok:false,reason:'Vul een geldig getal in. Gebruik eventueel 1,5e-5 voor de wetenschappelijke notatie.'};const absolute=['ph_uit_h','pkz_uit_kz','buffer_ph','buffer_verhouding'].includes(q.type);const ok=absolute?Math.abs(got-q.answer)<=q.tolerance:Math.abs(got-q.answer)/q.answer<=q.tolerance;return {ok,reason:ok?'Correct.':absolute?'Controleer de logaritme, het teken en de volgorde van de verhouding.':'Controleer het minteken in de exponent, de formule en de eenheid.'};}
+export function checkAnswer(q,input){const got=parseAnswer(input);if(!Number.isFinite(got))return {ok:false,reason:'Vul een geldig getal in. Gebruik eventueel 1,5e-5 voor de wetenschappelijke notatie.'};const absolute=['ph_uit_h','pkz_uit_kz','buffer_ph','buffer_verhouding'].includes(q.type);const ok=absolute?Math.abs(got-q.answer)<=q.tolerance:Math.abs(got-q.answer)/q.answer<=q.tolerance||significantGoed(q.answer,got);return {ok,reason:ok?'Correct.':absolute?'Controleer de logaritme, het teken en de volgorde van de verhouding.':'Controleer het minteken in de exponent, de formule en de eenheid.'};}

@@ -9,6 +9,8 @@
  * Dat is een vereenvoudigd model; de vorm van de veldlijnen klopt kwalitatief.
  */
 
+import {getalGoed as nagekeken, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
+
 export const B = 600, H = 400;            // afmetingen van het beeld
 export const AARDE = 4e-6;                // aardmagnetisch veld (modelwaarde), wijst naar boven (noord)
 
@@ -317,17 +319,7 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 7 ? 1 + Math.floor(rnd() * 6) : niveau;
   return MAKERS[n](rnd);
 }
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  // Kleine antwoorden (zoals Ip): ook goed als het netjes op `afrond` decimalen is afgerond (0,026 A → 0,03 A).
-  if (stap.afrond != null && waarde > 0 && Math.abs(waarde - stap.antwoord) <= 0.5 * 10 ** -stap.afrond + 1e-9) return true;
-  const a = Math.abs(stap.antwoord);
-  const marge = stap.tol === 0 ? 0.001 : Math.max(a * (stap.tol ?? 0.01), Math.min(0.05, a * 0.1));
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
-export function leesGetal(t) {
-  let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');
-  if (s.includes('.') && s.includes(',')) s = s.replace(/\./g, '');
-  s = s.replace(',', '.');
-  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
-}
+// Kleine marge tot 0,05 (hoogstens 10 %). Kleine antwoorden zoals Ip hebben `afrond`: 0,026 A → 0,03 A is goed.
+export const getalGoed = (stap, waarde) => nagekeken({minMarge: 0.05, niveau: 'vmbo', ...stap}, waarde);
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = t => leesGedeeld(t);

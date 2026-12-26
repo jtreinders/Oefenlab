@@ -3,6 +3,7 @@
    Geladen door index.html en getest met
    node --test bronnen/energiebanden/tests/model.test.mjs
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 /* ---------------------------------------------------------------- getallen */
 const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
 export const supStr = n => String(n).split('').map(c => SUP[c] || c).join('');
@@ -35,28 +36,16 @@ export function coachGetal(x) {
 /** Getal zoals in Nederlandse Excel: komma als decimaalteken. */
 export const excelGetal = x => coachGetal(x).replace('.', ',');
 
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°%/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,7e-3 of 6,7·10^-3.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
@@ -122,11 +111,11 @@ export const MATERIALEN = [
   { id: 'Cu', n: 'koper', soort: 'geleider', gap: 0, val: 1, uitleg: 'Een metaal met een deels gevulde band: een kleine spanning is genoeg voor een stroom.' },
   { id: 'Ge', n: 'germanium', soort: 'halfgeleider', gap: 0.72, val: 4, uitleg: 'Volle valentieband, kleine gap van 0,72 eV.' },
   { id: 'Si', n: 'silicium', soort: 'halfgeleider', gap: 1.10, val: 4, uitleg: 'Volle valentieband, gap van 1,1 eV. De basis van bijna alle elektronica en zonnecellen.' },
-  { id: 'GaAs', n: 'galliumarsenide', soort: 'halfgeleider', gap: 1.42, val: 4, uitleg: 'Gap van 1,42 eV: leds en lasers in het infrarood.' },
+  { id: 'GaAs', n: 'galliumarsenide', soort: 'halfgeleider', gap: 1.40, val: 4, uitleg: 'Gap van 1,40 eV: leds en lasers in het infrarood.' },
   { id: 'CdTe', n: 'cadmiumtelluride', soort: 'halfgeleider', gap: 1.58, val: 4, uitleg: 'Gap van 1,58 eV: dunne-film-zonnecellen.' },
   { id: 'ZnSe', n: 'zinkselenide', soort: 'halfgeleider', gap: 2.70, val: 4, uitleg: 'Gap van 2,7 eV: absorbeert alleen blauw en violet.' },
   { id: 'ZnS', n: 'zinksulfide', soort: 'isolator', gap: 3.60, val: 4, uitleg: 'Gap van 3,6 eV: doorzichtig voor zichtbaar licht.' },
-  { id: 'C', n: 'diamant', soort: 'isolator', gap: 5.5, val: 4, uitleg: 'Volle valentieband en een grote gap van 5,5 eV: geleidt slecht.' }
+  { id: 'C', n: 'diamant', soort: 'isolator', gap: 5.3, val: 4, uitleg: 'Volle valentieband en een grote gap van 5,3 eV: geleidt slecht.' }
 ];
 export const materiaal = id => MATERIALEN.find(m => m.id === id);
 /** Relatief aantal elektronen in de geleidingsband (∝ e^(−Eg/2kT)), genormeerd op silicium bij 300 K. */
@@ -230,7 +219,7 @@ function b3Lambda() {
 function b3Waarom() {
   const [v, goed, af] = kies([
     ['Waarom geleidt koper al bij een heel kleine spanning?', 'Vlak boven de bezette toestanden zijn vrije toestanden: elektronen hebben maar een beetje extra energie nodig', ['Koper heeft geen elektronen in de valentieband', 'Koper heeft een grote band-gap', 'De elektronen van koper tunnelen door de draad']],
-    ['Waarom geleidt diamant (gap 5,5 eV) bijna niet?', 'De valentieband is vol en er is heel veel energie nodig om de gap over te steken', ['Diamant heeft geen valentie-elektronen', 'De banden van diamant overlappen', 'Diamant is een metaal']],
+    ['Waarom geleidt diamant (gap 5,3 eV) bijna niet?', 'De valentieband is vol en er is heel veel energie nodig om de gap over te steken', ['Diamant heeft geen valentie-elektronen', 'De banden van diamant overlappen', 'Diamant is een metaal']],
     ['Waarom geleidt silicium toch een beetje, ook al is de valentieband vol?', 'De gap is klein (1,1 eV): door warmte komen er al wat elektronen in de geleidingsband', ['Silicium heeft een half gevulde band', 'Er is geen gap bij silicium', 'Silicium is een isolator, het geleidt nooit']]]);
   return { tag: 'uitleggen', ask: v, big: 'Kies de beste uitleg.', steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Spanning is energie per lading. Kijk of er vrije toestanden vlak boven de bezette zijn.', ...opties(goed, af), uitw: goed }],
     scene: { type: 'band', mat: v.includes('koper') ? 'Cu' : v.includes('diamant') ? 'C' : 'Si', U: 0, stil: true }, naScene: { type: 'band', mat: v.includes('koper') ? 'Cu' : v.includes('diamant') ? 'C' : 'Si', U: 3 }, res: kaal(goed) };
@@ -253,7 +242,7 @@ function b4Deler() {
 }
 /* ===== 5. Zonnecel en led ===== */
 function b5Foton() {
-  const g_ = kies([1.10, 1.42, 0.72]), E = tussen(1.6, 3.0, 0.1);
+  const g_ = kies([1.10, 1.40, 0.72]), E = tussen(1.6, 3.0, 0.1);
   return { tag: 'zonnecel', ask: `Een foton van ${fmt(E, 2)} eV valt op een zonnecel met een band-gap van ${fmt(g_, 3)} eV.`, big: 'Hoeveel energie wordt elektrische energie, en hoeveel warmte?',
     steps: [
       { t: 'num', titel: 'Elektrische energie', hint: 'Het elektron komt eerst hoog in de geleidingsband en valt dan naar de onderkant. Bruikbaar is alleen de gap.', label: 'E<sub>elek</sub> =', eenheid: 'eV', ans: g_, diag: [[E, 'Niet alles is bruikbaar: alleen de gap.']], uitw: `${fmt(g_, 3)} eV` },
@@ -279,7 +268,7 @@ function b5Zonnebrand() {
     scene: { type: 'zonnebrand', i: 0, stil: true }, naScene: { type: 'zonnebrand', i: 1 }, res: 'TiO₂' };
 }
 function b5Led() {
-  const m = kies([['GaAs', 1.42], ['GaP', 2.26], ['InGaN', 2.7], ['AlGaInP', 1.97]]), l = lambdaNm(m[1]);
+  const m = kies([['GaAs', 1.40], ['GaP', 2.26], ['InGaN', 2.7], ['AlGaInP', 1.97]]), l = lambdaNm(m[1]);
   return { tag: 'led', ask: `In een led vallen elektronen van de geleidingsband naar de valentieband en zenden een foton uit. De halfgeleider ${m[0]} heeft een band-gap van ${fmt(m[1], 3)} eV.`, big: 'Welke golflengte heeft het licht van deze led, en wat voor licht is het?',
     steps: [
       { t: 'num', titel: 'Golflengte', hint: 'λ = h·c/E<sub>gap</sub>', label: 'λ =', eenheid: 'nm', ans: l, uitw: `λ = ${F_(l, 'nm')}` },
@@ -317,7 +306,7 @@ export const LEGUIT = Object.fromEntries(Object.entries({
   b2Tellen: ['Elk atoom levert één toestand aan de band; in elke toestand passen twee elektronen.', 'Half vol: geleider. Vol: isolator, tenzij de banden overlappen (zoals bij magnesium).'],
   b2Splitsen: ['Atomen dicht bij elkaar: elektronen tunnelen van het ene naar het andere atoom.', 'Uit N gelijke toestanden ontstaan N toestanden met iets verschillende energie. Bij 10²³ atomen is dat een band.'],
   b2Afstand: ['Hoe dichter de atomen, hoe breder de banden.', 'Als twee banden overlappen, verdwijnt de gap.'],
-  b3Soort: ['Geleider: vrije toestanden vlak boven de bezette.', 'Halfgeleider: een isolator met een kleine gap (silicium 1,1 eV).', 'Isolator: volle valentieband en een grote gap (diamant 5,5 eV).'],
+  b3Soort: ['Geleider: vrije toestanden vlak boven de bezette.', 'Halfgeleider: een isolator met een kleine gap (silicium 1,1 eV).', 'Isolator: volle valentieband en een grote gap (diamant 5,3 eV).'],
   b3Lambda: ['Een foton moet minstens de gap aan energie hebben.', 'De grootste golflengte hoort bij de kleinste energie: λ_max = h·c/E_gap.'],
   b3Waarom: ['Spanning is energie per lading.', 'Een stroom kan alleen lopen als elektronen naar een hogere, vrije toestand kunnen.'],
   b4Richting: ['Bij een NTC brengt warmte elektronen naar de geleidingsband; bij een LDR doet licht dat.', 'Meer elektronen in de geleidingsband: kleinere weerstand.'],

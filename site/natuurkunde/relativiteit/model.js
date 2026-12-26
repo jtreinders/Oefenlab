@@ -3,6 +3,7 @@
    Geladen door index.html en getest met
    node --test bronnen/relativiteit/tests/model.test.mjs
    ===================================================================== */
+import { getalGoed, leesGetal as leesGedeeld } from '../../gedeeld/nakijken.js';
 /* ---------------------------------------------------------------- getallen */
 const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
 export const supStr = n => String(n).split('').map(c => SUP[c] || c).join('');
@@ -35,28 +36,16 @@ export function coachGetal(x) {
 /** Getal zoals in Nederlandse Excel: komma als decimaalteken. */
 export const excelGetal = x => coachGetal(x).replace('.', ',');
 
-export function leesGetal(invoer) {
-  if (invoer === null || invoer === undefined) return NaN;
-  let s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
-  const terug = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  s = s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, p) => '10^' + p.split('').map(c => terug[c]).join(''));
-  s = s.replace(/,/g, '.');
-  s = s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[x×*·⋅])10\^?\(?([+-]?\d+)\)?/i, '$1e$2');
-  s = s.replace(/^([+-]?)10\^\(?([+-]?\d+)\)?/, '$11e$2');
-  const m = s.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
-  if (!m) return NaN;
-  const rest = s.slice(m[0].length);
-  if (rest && !/^[a-zA-Zµ°%/²³^·*\-0-9()]*$/.test(rest)) return NaN;
-  if (rest && /^\d/.test(rest)) return NaN;
-  return parseFloat(m[0]);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = invoer => leesGedeeld(invoer);
 export const dichtbij = (a, b, tol = 0.03) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b) + 1e-300;
 
 export function controleer(stap, invoer) {
   const v = leesGetal(invoer);
   if (!Number.isFinite(v)) return { ok: false, leeg: true, melding: 'Vul een getal in. Gebruik een komma of punt; machten mag je typen als 6,7e-3 of 6,7·10^-3.' };
   const tol = stap.tol ?? 0.03;
-  if (dichtbij(v, stap.ans, tol)) return { ok: true };
+  // Een stap met een marge onder 0,5 % vraagt bewust veel cijfers (massadefect): daar geldt de afrondregel niet.
+  if (getalGoed({ antwoord: stap.ans, tol, streng: stap.streng ?? tol < 0.005 }, v)) return { ok: true };
   for (const [waarde, melding] of stap.diag || []) if (Number.isFinite(waarde) && dichtbij(v, waarde, tol)) return { ok: false, melding };
   if (dichtbij(-v, stap.ans, tol)) return { ok: false, melding: 'Het getal klopt, maar het teken niet. Denk aan de min.' };
   const q = Math.log10(Math.abs(v / stap.ans));
@@ -118,8 +107,9 @@ export const ekKlas = (m, b) => 0.5 * m * (b * c) ** 2;
 /** Constante kracht op een massa: snelheid na tijd t, klassiek en relativistisch (p = γmv = F·t). */
 export const vKlas = (F, m, t) => F * t / m;
 export function vRel(F, m, t) { const p = F * t; return p / Math.sqrt(m * m + (p / c) ** 2); }
-/* Muonen door de atmosfeer (getallen uit het boek: halveringstijd 2,2 μs, 0,98·c, 10 km). */
-export const MUON_T = 2.2e-6;
+/* Muonen door de atmosfeer: 0,98·c en 10 km hoogte. De gemiddelde levensduur van een muon is 2,2 μs;
+   de halveringstijd is dus 2,2 × ln 2 = 1,5 μs (besluit JT 24-12-2026, #2263). */
+export const MUON_T = 1.5e-6;
 export function muonen(h, b, { rel = true } = {}) {
   const v = b * c, t = h / v, teigen = rel ? t / gamma(b) : t;
   return { t, teigen, fractie: 0.5 ** (teigen / MUON_T), halfAfstand: v * MUON_T * (rel ? gamma(b) : 1) };
@@ -227,11 +217,11 @@ function r4Krimp() {
 }
 function r4Muon() {
   const h = 10e3, b = 0.98, kl = muonen(h, b, { rel: false }), re = muonen(h, b);
-  return { tag: 'muonen door de atmosfeer', bron: 'Naar Nova, opdracht Muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 2,2 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
+  return { tag: 'muonen door de atmosfeer', bron: 'Naar Nova, opdracht Muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 1,5 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
     steps: [
-      { t: 'num', titel: 'Afstand in één halveringstijd, zonder tijdrek', hint: 's = v·t = 0,98 × 3,00 × 10⁸ × 2,2 × 10⁻⁶', label: 's =', eenheid: 'm', ans: kl.halfAfstand, uitw: `${fmt(kl.halfAfstand, 3)} m. Zonder tijdrek komt bijna geen muon beneden: (½)^${fmt(kl.t / MUON_T, 3)} = ${pct(kl.fractie)}.` },
+      { t: 'num', titel: 'Afstand in één halveringstijd, zonder tijdrek', hint: 's = v·t = 0,98 × 3,00 × 10⁸ × 1,5 × 10⁻⁶', label: 's =', eenheid: 'm', ans: kl.halfAfstand, uitw: `${fmt(kl.halfAfstand, 3)} m. Zonder tijdrek komt bijna geen muon beneden: (½)^${fmt(kl.t / MUON_T, 3)} = ${pct(kl.fractie)}.` },
       { t: 'num', titel: 'Reistijd volgens het muon', hint: 'Volgens de aarde duurt de reis t = h/v. Voor het muon loopt de tijd γ keer zo langzaam: t<sub>muon</sub> = t/γ.', label: 't<sub>muon</sub> =', eenheid: 's', ans: re.teigen, uitw: `t = ${F_(re.t, 's')}; γ = ${fmt(gamma(b), 3)}; t<sub>muon</sub> = ${F_(re.teigen, 's')}` },
-      { t: 'num', kern: true, titel: 'Percentage dat de grond bereikt', hint: 'Aantal halveringstijden n = t<sub>muon</sub>/2,2 μs; over: (½)ⁿ × 100 %.', label: 'percentage =', eenheid: '%', ans: re.fractie * 100, tol: 0.05, diag: [[kl.fractie * 100, 'Dat is zonder tijdrek.']], uitw: `n = ${fmt(re.teigen / MUON_T, 3)}; (½)ⁿ = ${pct(re.fractie)}` }],
+      { t: 'num', kern: true, titel: 'Percentage dat de grond bereikt', hint: 'Aantal halveringstijden n = t<sub>muon</sub>/1,5 μs; over: (½)ⁿ × 100 %.', label: 'percentage =', eenheid: '%', ans: re.fractie * 100, tol: 0.05, diag: [[kl.fractie * 100, 'Dat is zonder tijdrek.']], uitw: `n = ${fmt(re.teigen / MUON_T, 3)}; (½)ⁿ = ${pct(re.fractie)}` }],
     scene: { type: 'muon', b, rel: false, stil: true }, naScene: { type: 'muon', b, rel: true }, res: pct(re.fractie) };
 }
 function r4Tompkins() {
@@ -254,7 +244,7 @@ function r5Lorentz() {
 }
 function r5Gelijk() {
   const b = kies([0.3, 0.5]), x1 = 0.5, x2 = 2.5, t = 1.5, d = gelijktijdigVerschil(x1, x2, t, b);
-  return { tag: 'gelijktijdigheid', ask: `Volgens A gebeuren twee dingen tegelijk (t = ${t} s): één bij x = ${x1} ls en één bij x = ${x2} ls. B beweegt met ${b}·c naar rechts.`, big: 'Wat ziet B?',
+  return { tag: 'gelijktijdigheid', ask: `Volgens A gebeuren twee dingen tegelijk (t = ${String(t).replace('.', ',')} s): één bij x = ${String(x1).replace('.', ',')} ls en één bij x = ${String(x2).replace('.', ',')} ls. B beweegt met ${String(b).replace('.', ',')}·c naar rechts.`, big: 'Wat ziet B?',
     steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'Lees t\' af langs lijnen evenwijdig aan de x\'-as. Die as kantelt omhoog. t\' = γ(t − β·x): een grotere x geeft een kleinere t\'.', ...opties('Voor B gebeurt het rechter ding eerder', ['Voor B gebeuren ze ook tegelijk', 'Voor B gebeurt het linker ding eerder', 'Voor B gebeuren ze helemaal niet']), uitw: `Het verschil is ${fmt(-d, 3)} s. Gelijktijdigheid is relatief.` }],
     scene: { type: 'ruimtetijd', b, x: x1, t, x2, modus: 'lorentz', stil: true }, naScene: { type: 'ruimtetijd', b, x: x1, t, x2, modus: 'lorentz', lees: true }, res: 'rechts eerder' };
 }

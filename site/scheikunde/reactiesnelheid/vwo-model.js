@@ -10,6 +10,7 @@
    gemiddeld 0,8 keer per seconde een nieuwe snelheid uit de verdeling bij T.
    Eₐ in het model is veel kleiner dan echt (echt ≈ 170 kJ/mol); anders zie je in een minuut geen reactie.
    ===================================================================== */
+import {getalGoed, leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 export const R = 8.314;
 export const W = 360, H = 230, STRAAL = 9;
 export const EA = 12e3, EA_KAT = 7e3;           // J/mol, modelwaarden
@@ -79,14 +80,8 @@ export class Botsing {
    ===================================================================== */
 const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
 const NAAR_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
-export function leesGetal(s) {
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
-  t = t.replace(/,/g, '.').replace(/(?:[x×*·])10\^?\(?([+-]?\d+)\)?/i, 'e$1').replace(/^10\^?\(?([+-]?\d+)\)?$/, '1e$1');
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
-  return Number(t);
-}
+// Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
+export const leesGetal = s => leesGedeeld(s);
 const nl = (x, sig) => String(Number(x.toPrecision(sig))).replace('.', ',').replace('-', '−');
 export function fmt(x, sig = 3) {
   if (!Number.isFinite(x)) return '–'; if (x === 0) return '0';
@@ -94,7 +89,10 @@ export function fmt(x, sig = 3) {
   if (e < -3 || e >= 5) { let m = Number((x / 10 ** e).toPrecision(sig)), ee = e; if (Math.abs(m) >= 10) { m /= 10; ee++; } return `${nl(m, sig)} × 10${String(ee).split('').map(c => NAAR_SUP[c]).join('')}`; }
   return nl(x, sig);
 }
-export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && Math.abs(v - juist) <= Math.abs(juist) * marge + 1e-15;
+// isGoed: een vaste marge, voor het herkennen van een denkfout. 0 is nooit goed bij een antwoord dat niet 0 is.
+export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && (juist === 0 ? Math.abs(v) <= 1e-9 : v !== 0 && Math.abs(v - juist) <= Math.abs(juist) * marge);
+// antwoordGoed: het nakijken van de leerling. Goed afgerond (minstens twee cijfers) is ook goed.
+export const antwoordGoed = (v, juist, marge = 0.02) => getalGoed({antwoord: juist, tol: marge}, v);
 
 /* =====================================================================
    Vraaggeneratoren

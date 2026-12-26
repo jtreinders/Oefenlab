@@ -1,0 +1,39 @@
+Pagina,Aantal lokale bestanden,Statische beelden in map,Beeldmodules op naam
+https://jtreinders.nl/techniek/autotechnieklab/,21,site/techniek/autotechnieklab/beelden/demper.webp | site/techniek/autotechnieklab/beelden/draagarmen.webp | site/techniek/autotechnieklab/beelden/klauw.webp | site/techniek/autotechnieklab/beelden/stuur.webp | site/techniek/autotechnieklab/beelden/trommel.webp | site/techniek/autotechnieklab/tegel.jpg,site/techniek/autotechnieklab/beeld.js | site/techniek/autotechnieklab/beeld.mjs
+https://jtreinders.nl/techniek/bouwtechnieklab/,15,site/techniek/bouwtechnieklab/tegel.jpg,site/techniek/bouwtechnieklab/beeld.js | site/techniek/bouwtechnieklab/beeld.mjs
+https://jtreinders.nl/techniek/duurzame-energielab/,12,site/techniek/duurzame-energielab/tegel.jpg,site/techniek/duurzame-energielab/beeld.js | site/techniek/duurzame-energielab/beeld.mjs
+https://jtreinders.nl/techniek/elektrische-voertuigenlab/,18,site/techniek/elektrische-voertuigenlab/tegel.jpg,site/techniek/elektrische-voertuigenlab/beeld.js | site/techniek/elektrische-voertuigenlab/beeld.mjs | site/techniek/elektrische-voertuigenlab/oefenbeeld.js
+https://jtreinders.nl/techniek/elektromotorlab/,3,,
+https://jtreinders.nl/techniek/fabricagelab/,8,,site/techniek/fabricagelab/beeld.js
+https://jtreinders.nl/techniek/fietstechnieklab/,16,site/techniek/fietstechnieklab/tegel.jpg,site/techniek/fietstechnieklab/beelden.js | site/techniek/fietstechnieklab/beelden.mjs
+https://jtreinders.nl/techniek/gebouwinstallatielab/,14,site/techniek/gebouwinstallatielab/tegel.jpg,site/techniek/gebouwinstallatielab/beeld.js | site/techniek/gebouwinstallatielab/beeld.mjs
+https://jtreinders.nl/techniek/gereedschap/,4,,site/techniek/gereedschap/beeld.js
+https://jtreinders.nl/techniek/hijstechnieklab/,11,site/techniek/hijstechnieklab/tegel.jpg,
+https://jtreinders.nl/techniek/hydraulieklab/,2,,
+https://jtreinders.nl/techniek/industriele-meettechniek/,14,site/techniek/industriele-meettechniek/tegel.jpg,site/techniek/industriele-meettechniek/beeld.js | site/techniek/industriele-meettechniek/beeld.mjs
+https://jtreinders.nl/techniek/installatietechnieklab/,9,site/techniek/installatietechnieklab/tegel.jpg,site/techniek/installatietechnieklab/beeld.js
+https://jtreinders.nl/techniek/laslab/,7,site/techniek/laslab/beelden/beklede-elektrode-bij-buis.webp | site/techniek/laslab/beelden/mig-mag-werkplaats.webp | site/techniek/laslab/beelden/puntlasmachine-werkplaats.webp | site/techniek/laslab/beelden/tig-toorts-en-lasstaaf.webp,
+https://jtreinders.nl/techniek/logische-schakelingen/,4,,site/techniek/logische-schakelingen/beeld.js
+https://jtreinders.nl/techniek/luchtvaarttechnieklab/,12,site/techniek/luchtvaarttechnieklab/tegel.jpg,site/techniek/luchtvaarttechnieklab/beeld.js
+https://jtreinders.nl/techniek/machines/,5,,site/techniek/machines/beeld.js
+https://jtreinders.nl/techniek/mechanismenlab/,11,site/techniek/mechanismenlab/beelden/cardan-vrachtwagen.webp | site/techniek/mechanismenlab/beelden/open-kogellager.webp,site/techniek/mechanismenlab/beeld.js
+https://jtreinders.nl/techniek/mechatronica/,4,,
+https://jtreinders.nl/techniek/motorenlab/,3,,
+https://jtreinders.nl/techniek/oefenen/,9,,
+https://jtreinders.nl/techniek/plclab/,2,,
+https://jtreinders.nl/techniek/pneumatieklab/,7,,site/techniek/pneumatieklab/beeld.js
+https://jtreinders.nl/techniek/pompenlab/,6,,site/techniek/pompenlab/beeld.js
+https://jtreinders.nl/techniek/procesindustrielab/,19,site/techniek/procesindustrielab/beelden/destillatiekolommen.webp | site/techniek/procesindustrielab/tegel.jpg,site/techniek/procesindustrielab/beeld.js | site/techniek/procesindustrielab/beeld.mjs
+https://jtreinders.nl/techniek/productielab/,9,,site/techniek/productielab/beeld.js
+https://jtreinders.nl/techniek/productietechniek/,3,,site/techniek/productietechniek/beeld.js
+https://jtreinders.nl/techniek/regeltechnieklab/,6,,site/techniek/regeltechnieklab/procesbeeld.js
+https://jtreinders.nl/techniek/roboticalab/,7,,site/techniek/roboticalab/beeld.js
+https://jtreinders.nl/techniek/scheepvaarttechnieklab/,12,site/techniek/scheepvaarttechnieklab/tegel.jpg,site/techniek/scheepvaarttechnieklab/beeld.js
+https://jtreinders.nl/techniek/spoorwegtechnieklab/,9,site/techniek/spoorwegtechnieklab/tegel.jpg,site/techniek/spoorwegtechnieklab/beelden.js | site/techniek/spoorwegtechnieklab/beelden.mjs
+https://jtreinders.nl/techniek/stoomlab/,2,,
+https://jtreinders.nl/techniek/storingsdiagnoselab/,6,,site/techniek/storingsdiagnoselab/beeld.js
+https://jtreinders.nl/techniek/transmissielab/,2,,
+https://jtreinders.nl/techniek/turbinelab/,7,,site/techniek/turbinelab/beeld.js
+https://jtreinders.nl/techniek/vermogenselektronicalab/,8,site/techniek/vermogenselektronicalab/tegel.jpg,
+https://jtreinders.nl/techniek/verspaningslab/,8,,site/techniek/verspaningslab/beeld.js | site/techniek/verspaningslab/cnc-beeld.js
+https://jtreinders.nl/techniek/warmtepomplab/,4,site/techniek/warmtepomplab/beelden/warmtepomp-binnenkant.webp | site/techniek/warmtepomplab/beelden/warmtepomp-buitenunit.webp,

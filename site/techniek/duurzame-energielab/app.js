@@ -4,6 +4,9 @@ import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, naarLab } from './oefenmodel.js';
 import { chart, drawings, lossData, metrics, reactions } from './beeld.js';
 
+import { BREED, HOOG, binnentekst, tekenBinnenin } from './binnenin.js';
+import { maakDetailkaart } from '../machines/detailkaart.js';
+
 const $ = selector => document.querySelector(selector);
 const ids = Object.keys(modules);
 const tabs = ['vrij', 'uitleg', 'oefen'];
@@ -123,7 +126,29 @@ function caption(id, p, r) {
     ${row.shortage ? `In dit uur blijft ${fmt(row.shortage)} kWh onvervuld.` : ''}`.trim();
 }
 
+// Detailkaart onder de metingen: wat er in de zonnecel, de elektrolyser of de brandstofcel gebeurt.
+const binnentitels = { zon: 'Kijk in een zonnecel', pem: 'Kijk in de elektrolyser', stroom: 'Kijk in de brandstofcel', uit: 'Kijk in de cel en de tank' };
+function binnenin() {
+  if (tab === 'oefen') return null;
+  const p = params();
+  if (id === 'zonnepanelen') return { soort: 'zon', licht: p.sun / 1200 * (1 - p.shade / 100) };
+  if (id === 'elektrolyse') return { soort: 'pem', stand: p.current > 0 ? 'splitsen' : 'uit', tempo: p.current / 160 };
+  if (id !== 'energieopslag' || p.technology !== 'waterstof') return null;
+  const r = modules[id].run(p), vol = p.input > 0;
+  return { soort: 'pem', stand: vol && p.phase === 'laden' ? 'splitsen' : vol && p.phase === 'ontladen' ? 'stroom' : 'uit',
+    tempo: p.input / 500, tank: Math.min(1, (p.phase === 'laden' ? r.charged : r.stored) / 313) };
+}
+let binnenkaart = null, binnensleutel = '';
+function werkBinnenBij() {
+  const stand = binnenin(), sleutel = JSON.stringify(stand);
+  if (!binnenkaart || sleutel === binnensleutel) return;
+  binnensleutel = sleutel;
+  if (stand) $('#binnenin h2').textContent = binnentitels[stand.soort === 'zon' ? 'zon' : stand.stand === 'stroom' ? 'stroom' : stand.stand === 'uit' && stand.tank !== undefined ? 'uit' : 'pem'];
+  binnenkaart();
+}
+
 function draw() {
+  werkBinnenBij();
   const stage = $('#stage');
   const box = $('#measurements');
   const oldDetails = [...box.querySelectorAll('details')].map((element) => element.open);
@@ -431,3 +456,5 @@ clock.restart = () => {
   draw();
 };
 restoreRoute();
+binnenkaart = maakDetailkaart($('#binnenin'), { titel: binnentitels.zon, breed: BREED, hoog: HOOG, teken: tekenBinnenin, tekst: binnentekst, haal: binnenin });
+werkBinnenBij();

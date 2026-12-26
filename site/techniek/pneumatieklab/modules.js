@@ -19,7 +19,7 @@ export const modules = [
     overlays:['Geen','Temperatuur'],
     steps:[
       ['Aanzuigen','Tijdens de aanzuigfase neemt het beschikbare kamervolume toe. De zuigercompressor krijgt lucht via een inlaatklep. Bij de schroefcompressor vullen de ruimtes tussen de rotoren zich aan de inlaatzijde.',0.36],
-      ['Comprimeren','De kamer vernauwt terwijl de lucht opgesloten zit. Druk en temperatuur stijgen. In de cilinder bewegen de zuiger en drijfstang, tussen de schroefrotoren verplaatsen zich krimpende kamers.',0.72,'Temperatuur'],
+      ['Comprimeren','De kamer vernauwt terwijl de lucht opgesloten zit. Druk en temperatuur stijgen. In de cilinder bewegen de zuiger en drijfstang, tussen de schroefrotoren schuift de kamer naar de perszijde en wordt daar korter.',0.72,'Temperatuur'],
       ['Afvoeren','Aan het einde opent een klep of bereikt de kamer een perspoort. Vergelijk liters aangezogen lucht met liters aan de perszijde. Dezelfde luchtmassa neemt daar minder ruimte in.',0.92]
     ],
     model:compressor,
@@ -48,7 +48,7 @@ export const modules = [
     inputs:[C('type','Cilindertype',cylinderTypes),C('direction','Beweging',['Uitschuiven','Inschuiven']),pressure,R('d','Zuigerdiameter','mm',50,20,100),R('load','Tegenwerkende belasting','N',150,0,2000,25),R('q','Volumestroom in de kamer','L/min',48,0,120),R('stroke','Slaglengte','mm',300,50,500,10)],
     overlays:['Geen','Druk'],
     steps:[
-      ['Enkelwerkend en dubbelwerkend','Een enkelwerkende cilinder krijgt lucht aan één kant en keert terug met een veer. Een dubbelwerkende cilinder gebruikt lucht voor beide richtingen.',0.12,undefined,{type:'Enkelwerkend',load:50}],
+      ['Enkelwerkend en dubbelwerkend','Een enkelwerkende cilinder krijgt lucht aan één kant en keert terug met een veer. De veerkamer kan lucht aanzuigen en uitblazen via een ontluchting. Een dubbelwerkende cilinder gebruikt perslucht voor beide richtingen: terwijl de ene kamer wordt gevuld, loopt de andere leeg.',0.12,undefined,{type:'Enkelwerkend',load:50}],
       ['Twee werkzame oppervlakken','Aan de stangkant neemt de stang oppervlak in. Bij gelijke druk is de intrekkracht kleiner. Bij gelijke volumestroom in de kamer kan de snelheid daar juist groter zijn.',0.3,'Druk'],
       ['Einddemping','Met einddemping wordt lucht vlak voor de eindstand afgeremd via een nauwere uitlaat. Zo komt de zuiger zachter tot stilstand.',0.8,undefined,{type:'Met einddemping'}]
     ],
@@ -64,7 +64,7 @@ export const modules = [
     inputs:[C('type','Ventieltype',['2/2 (NC)','3/2 (NC)','5/2','5/3 (gesloten midden)','Terugslag','Smoor','Smoor-terugslag']),C('position','Stand of stroomrichting',['A','B','Midden']),R('open','Smooropening','%',60,0,100)],
     overlays:['Geen','Druk'],
     steps:[
-      ['Poortnummers','Poort 1 is de toevoer. Poorten 2 en 4 zijn werkaansluitingen. Poorten 3 en 5 voeren lucht af naar de omgeving.',0.2],
+      ['Poortnummers','Poort 1 is de toevoer. Poorten 2 en 4 zijn werkaansluitingen. Poorten 3 en 5 voeren lucht af naar de omgeving. Volg in de doorsnede de lucht langs de schuif, door de open kamers. De schuifafdichtingen sluiten de andere routes af.',0.2],
       ['Schakelstanden','Elke vak in het richtingssymbool is een stand. Een lijn toont een doorgang en een afgesloten uiteinde blokkeert een poort. Bij een 5/3-ventiel met gesloten midden zijn alle aansluitingen in de middelste stand geblokkeerd.',0.5,undefined,{type:'5/3 (gesloten midden)',position:'Midden'}],
       ['Richting en smoring','Een terugslagventiel opent in één richting. Een smoor-terugslagventiel laat in de ene richting lucht via de smoring en in de andere richting via de vrije bypass.',0.8,undefined,{type:'Smoor-terugslag',position:'A'}]
     ],
@@ -85,9 +85,9 @@ export const modules = [
     inputs:[supply,R('d','Effectieve napdiameter','mm',60,20,120),R('leak','Extra lekfactor','',0,0,3,0.1),C('object','Voorwerp',Object.keys(objects)),C('action','Bediening',['Laat los','Grijp'])],
     overlays:['Geen','Druk'],
     steps:[
-      ['Venturi-ejector','Perslucht versnelt door een vernauwing. Bij de mengkamer is de statische druk laag en stroomt lucht uit de zuignap mee naar de uitlaat.',0.2],
-      ['Drukverschil maal oppervlak','De theoretische houdkracht is het drukverschil maal het effectieve oppervlak. De omgeving drukt op het werkstuk en houdt het tegen de nap.',0.5,'Druk'],
-      ['Lekkage en praktijk','Poreus karton en ruwe steen lekken. Een scheef belast voorwerp kan loslaten. Het model vergelijkt het gewicht met de helft van de theoretische houdkracht.',0.7]
+      ['Venturi-ejector','Perslucht versnelt door een vernauwing. Bij de mengkamer is de statische druk laag en stroomt lucht uit de zuignap mee naar de uitlaat.',0.2,undefined,{action:'Grijp'}],
+      ['Drukverschil maal oppervlak','De theoretische houdkracht is het drukverschil maal het effectieve oppervlak. De omgeving drukt op het werkstuk en houdt het tegen de nap.',0.5,'Druk',{action:'Grijp'}],
+      ['Lekkage en praktijk','Poreus karton en ruwe steen lekken. Een scheef belast voorwerp kan loslaten. Het model vergelijkt het gewicht met de helft van de theoretische houdkracht.',0.7,undefined,{action:'Grijp',object:'Karton'}]
     ],
     model:vacuum,
     speed:p=>p.supply/10,

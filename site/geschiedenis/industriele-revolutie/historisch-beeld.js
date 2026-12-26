@@ -73,6 +73,17 @@ export function sprite(ctx,key,x,y,w,h) {
   return true;
 }
 export function contextHref(key) { return url('context-'+key); }
+// Oorspronkelijke historische foto, als afzonderlijke vergelijkingsbron; geen model-sprite.
+export function kinderarbeidBron() {
+  const src = new URL('./beeld/bron-hine-whitnel-1908.jpg',import.meta.url).href;
+  return `<details class="historische-context"><summary>Archieffoto: kinderarbeid in de VS, 1908</summary>
+    <p>Vergelijk het kleine poppetje in het stadsmodel met een echte historische bron. Welke aanwijzingen voor fabrieksarbeid zie je?</p>
+    <figure class="historische-afbeelding"><img src="${src}" width="1024" height="717" alt="Meisje staat naast een lange rij spinmachines in een textielfabriek" loading="lazy" decoding="async">
+      <figcaption>Lewis Wickes Hine, december 1908, Whitnel, North Carolina, Verenigde Staten. National Child Labor Committee, Library of Congress (LC-DIG-nclc-01556). <a href="https://www.loc.gov/item/2018674748/">Bekijk de bron en de originele beschrijving</a>. <a href="https://creativecommons.org/publicdomain/mark/1.0/">Publiek domein</a>; ongewijzigde archiefscan.</figcaption></figure>
+    <p class="small">Hine fotografeerde kinderarbeid voor een organisatie die hiertegen opkwam. De archiefbeschrijving vertelt dat het meisje al een jaar in de fabriek werkte, ook 's nachts. Haar precieze leeftijd wordt niet vastgesteld. De foto gaat over de VS in 1908, niet over Nederland of Groot-Brittannië in 1830 of 1874.</p>
+    <details><summary>Wat kun je met deze bron wel en niet bewijzen?</summary><p>Je ziet dat een kind bij spinmachines staat. De bijbehorende beschrijving vertelt over haar werk. Eén foto bewijst niet hoeveel kinderen in alle fabrieken werkten, hoe lang ze dagelijks werkten of hoe de Nederlandse wet in de praktijk werkte.</p></details>
+  </details>`;
+}
 export function tijdlijnFiguur(index) {
   const [name,alt,caption,credit] = tijdlijnBeelden[index];
   return `<figure class="historische-afbeelding"><img src="${url(name)}" alt="${alt}" loading="lazy" decoding="async">

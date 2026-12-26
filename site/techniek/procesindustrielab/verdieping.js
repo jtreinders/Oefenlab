@@ -13,7 +13,7 @@ export function application(module, p, result) {
         `Met x = ${display(liquid)} komt y uit op ${display(vapor * 100)}%. De damp is rijker aan lichte stof.`);
     }
     case 'raffinage': {
-      const mass = round(result.output[2].mass);
+      const mass = round(result.output.find(product => product.label === 'Kerosine').mass);
       const purity = round(result.readings[1].value);
       return q(`De kerosinesnede is ${display(mass)} kg/h en bevat ${display(purity)}% kerosinefamilie. Hoeveel kg kerosinefamilie gaat per uur naar deze snede?`,
         mass * purity / 100, 'kg/h', 'Vermenigvuldig het massadebiet met de massafractie.',

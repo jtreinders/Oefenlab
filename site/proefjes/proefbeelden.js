@@ -364,13 +364,13 @@ window.PROEFBEELDEN = {
       "file": "beeld/drijvende-paperclip-voor.webp"
     },
     "na": {
-      "alt": "Close-up van een stalen paperclip die in een kuiltje aan het wateroppervlak rust.",
+      "alt": "Een verkoperde stalen paperclip rust in een duidelijk kuiltje aan het oppervlak van een glas water, voordat zeep is toegevoegd.",
       "type": "foto",
-      "credit": "Alvesgaspar",
-      "source": "https://commons.wikimedia.org/wiki/File:Surface_tension_March_2009-3.jpg",
+      "credit": "Armin Kübelbeck",
+      "source": "https://commons.wikimedia.org/wiki/File:Surface_Tension_01.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "note": "Verkleind en omgezet naar WebP.",
+      "note": "Verkleind tot 1200 px en omgezet naar WebP zonder uitsnede.",
       "file": "beeld/drijvende-paperclip-na.webp"
     }
   },

@@ -67,11 +67,12 @@ const ORG={
   'Via één opening komen hier <b>gal</b> (uit lever en galblaas) en <b>alvleessap</b> (uit de alvleesklier) bij de maagbrij.',
   'Gal maakt grote vetdruppels klein: emulgeren. Gal is <b>geen</b> enzym.',
   'Alvleessap bevat {amy2}, {prot} en {lip}. Het maakt de zure maagbrij ook minder zuur, tot ongeveer pH 8.']},
- dunne:{n:'Dunne darm',t:['chem','opn'],tijd:'3 tot 5 uur',kort:'Vertering afmaken en opnemen in het bloed.',s:[
+ dunne:{n:'Dunne darm',t:['chem','opn'],tijd:'3 tot 5 uur',kort:'Vertering afmaken en opnemen via bloed en lymfe.',s:[
   'Ongeveer 6 meter lang en opgerold midden in je buik, binnen de lijst van de dikke darm.',
   'Enzymen maken de vertering af: zetmeel wordt <b>glucose</b>, eiwit wordt <b>aminozuren</b>, vet wordt <b>vetzuren en glycerol</b>.',
   'De binnenwand zit vol <b>darmvlokken</b>: kleine uitstulpingen die het oppervlak enorm groot maken.',
-  'In elke darmvlok lopen haarvaten. De kleine voedingsstoffen gaan door de wand het bloed in. Ook het meeste water wordt hier opgenomen.']},
+  'In elke darmvlok lopen haarvaten. Glucose en aminozuren gaan door de darmwand het bloed in. Ook het meeste water wordt hier opgenomen.',
+  'Veel vetproducten gaan eerst via een <b>lymfevat</b> en komen later in het bloed.']},
  dikke:{n:'Dikke darm',t:['opn'],tijd:'12 tot 48 uur',kort:'Het laatste water gaat terug het bloed in.',s:[
   'Ongeveer 1,5 meter. Hij ligt als een lijst om de dunne darm: rechts omhoog, dwars, links omlaag.',
   'Aan het begin zit de blinde darm met het wormvormig aanhangsel.',

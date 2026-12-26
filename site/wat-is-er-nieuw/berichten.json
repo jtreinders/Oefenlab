@@ -1,5 +1,1015 @@
 [
   {
+    "id": "audit-2512-druk",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Druk: tel beide contactoppervlakken op",
+    "omschrijving": "Bereken stap voor stap de druk op twee schoenzolen en vergelijk één schoen bij dezelfde kracht.",
+    "onderdeel": "Druk",
+    "url": "natuurkunde/druk.html"
+  },
+  {
+    "id": "audit-2512-mvt-frans",
+    "publicatiedatum": "2026-12-25",
+    "vak": "frans",
+    "type": "verbeterd",
+    "titel": "Grammatica frans: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "frans/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-mvt-engels",
+    "publicatiedatum": "2026-12-25",
+    "vak": "engels",
+    "type": "verbeterd",
+    "titel": "Grammatica engels: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "engels/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-mvt-duits",
+    "publicatiedatum": "2026-12-25",
+    "vak": "duits",
+    "type": "verbeterd",
+    "titel": "Grammatica duits: leer van duidelijke voorbeelden",
+    "omschrijving": "Vergelijk de zinsbouw, woordkeuze en grammaticale regel in bestaande uitlegvoorbeelden.",
+    "onderdeel": "Grammatica: alles",
+    "url": "duits/grammatica/index.html"
+  },
+  {
+    "id": "audit-2512-volleybal-rotatie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Volleybal: wanneer draait het team door?",
+    "omschrijving": "Vergelijk dezelfde beginopstelling bij winst en verlies van de rally; alleen het team dat de opslag terugwint draait door.",
+    "onderdeel": "Volleybal",
+    "url": "lo/volleybal/index.html"
+  },
+  {
+    "id": "audit-2512-voetbal-lijn",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Voetbal: wanneer is de bal helemaal uit?",
+    "omschrijving": "Bekijk de drie balposities en het grensgeval op de buitenrand van de lijn.",
+    "onderdeel": "Voetbal",
+    "url": "lo/voetbal/index.html"
+  },
+  {
+    "id": "audit-2512-uitspraak",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Uitspraak: luister, kijk en zeg na",
+    "omschrijving": "Gebruik dezelfde route bij twaalf klankparen in vier talen en kijk naar het bestaande mondmodel.",
+    "onderdeel": "Uitspraak",
+    "url": "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    "id": "audit-2512-trainen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Trainen en conditie: onderscheid vermoeidheid en prestatie",
+    "omschrijving": "Vergelijk dezelfde trainingsprikkel direct na inspanning en na herstel.",
+    "onderdeel": "Trainen en conditie",
+    "url": "biologie/trainingslab/index.html"
+  },
+  {
+    "id": "audit-2512-topografie-voorbeeld",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Topografie: bekijk een voorbeeld bij de gekozen regio",
+    "omschrijving": "Het voorbeeld volgt daadwerkelijk de gekozen kaart en het vraagtype, zonder dat je score verandert.",
+    "onderdeel": "Topografie",
+    "url": "aardrijkskunde/topografie/index.html"
+  },
+  {
+    "id": "audit-2512-zetels-verdelen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Zetels verdelen: volg de verdeling stap voor stap",
+    "omschrijving": "Bekijk het voorbeeld van zetelverdeling en zie waarom een meerderheid in stemmen niet altijd dezelfde meerderheid in zetels is.",
+    "onderdeel": "Zetels verdelen",
+    "url": "maatschappijleer/zetels-verdelen/"
+  },
+  {
+    "id": "audit-2512-wetgeving",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Wetgeving: wie mag een wetsvoorstel wijzigen?",
+    "omschrijving": "De Tweede Kamer kan amenderen; de Eerste Kamer kan alleen aannemen of verwerpen en kan om een novelle vragen.",
+    "onderdeel": "Hoe komt een wet tot stand",
+    "url": "maatschappijleer/wetgeving/"
+  },
+  {
+    "id": "audit-2512-nieuws",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Nieuws en nepnieuws: controleer bedoeling en context",
+    "omschrijving": "Een fout bericht bewijst niet dat iemand wil misleiden. Controleer ook de oorspronkelijke datum en context van een foto.",
+    "onderdeel": "Nieuws en nepnieuws",
+    "url": "maatschappijleer/nieuws/"
+  },
+  {
+    "id": "audit-2512-nt2-uitleg-start",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Nederlands leren: eerst luisteren, dan kijken en zelf doen",
+    "omschrijving": "Elke route begint met een bestaande opname en maximaal drie herkenbare steunwoorden.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    "id": "audit-2512-lezen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Teksten lezen: onderwerp, kernzin en hoofdgedachte",
+    "omschrijving": "Bekijk één tekst met verschillende markeringen en oefen het onderscheid tussen onderwerp, kernzin en hoofdgedachte.",
+    "onderdeel": "Teksten lezen",
+    "url": "nederlands/lezen/index.html"
+  },
+  {
+    "id": "audit-2512-korfbal-verdedigd",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Korfbal: verdedigd schieten herkennen",
+    "omschrijving": "Vergelijk twee situaties waarin alleen de positie van de verdediger verandert.",
+    "onderdeel": "Korfbal",
+    "url": "lo/korfbal/index.html"
+  },
+  {
+    "id": "audit-2512-klankmaker",
+    "publicatiedatum": "2026-12-25",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Klankmaker: vergelijk de lipvorm bij ie en uu",
+    "omschrijving": "Houd de tongstand gelijk en verander de lipopening. Luister naar het verschil.",
+    "onderdeel": "Klankmaker",
+    "url": "nederlands/taallabs/klankmaker/index.html"
+  },
+  {
+    "id": "audit-2512-hockey-doelpunt",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Hockey: wanneer telt een doelpunt?",
+    "omschrijving": "Vergelijk twee gelijke balbanen met verschillend aanvallend contact binnen de cirkel.",
+    "onderdeel": "Hockey",
+    "url": "lo/hockey/index.html"
+  },
+  {
+    "id": "audit-2512-handbal-sprongworp",
+    "publicatiedatum": "2026-12-25",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Handbal: de sprongworp aan de cirkel",
+    "omschrijving": "Vergelijk twee sprongworpen en kijk naar afzet, loslaatmoment en landing.",
+    "onderdeel": "Handbal",
+    "url": "lo/handbal/index.html"
+  },
+  {
+    "id": "audit-2512-haar",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zeep en schoonmaken: bekijk een echte haar onder de microscoop",
+    "omschrijving": "Vergelijk de echte SEM-opname van haar met het afzonderlijke model van de gel. Credits en schaal blijven zichtbaar.",
+    "onderdeel": "Zeep en schoonmaken",
+    "url": "scheikunde/schoonmaak/"
+  },
+  {
+    "id": "audit-2512-bestuurslagen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Bestuurslagen: wie beslist over je schoolroute?",
+    "omschrijving": "Vergelijk bevoegdheden van gemeente, provincie en andere bestuurslagen aan de hand van één herkenbaar voorbeeld.",
+    "onderdeel": "Bestuurslagen",
+    "url": "maatschappijleer/bestuurslagen/"
+  },
+  {
+    "id": "audit-2512-rijksbegroting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Rijksbegroting: een kleiner tekort is nog geen overschot",
+    "omschrijving": "Vergelijk inkomsten en uitgaven in een eenvoudig voorbeeld. Zie waarom een bezuiniging een tekort kan verkleinen.",
+    "onderdeel": "Rijksbegroting",
+    "url": "maatschappijleer/rijksbegroting/"
+  },
+  {
+    "id": "audit-2512-coalitie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "maatschappijleer",
+    "type": "verbeterd",
+    "titel": "Verkiezingen: wanneer heeft een coalitie een meerderheid?",
+    "omschrijving": "Vergelijk 75 met 76 zetels van de 150: één zetel maakt het verschil.",
+    "onderdeel": "Verkiezingen en coalitie",
+    "url": "maatschappijleer/verkiezingen/"
+  },
+  {
+    "id": "audit-2512-binas-zelfcheck",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Oefenen in Binas: zoek, lees en controleer",
+    "omschrijving": "Controleer de editie, tabel, rij, kolomfactor en eenheid bij het voorbeeld met koper.",
+    "onderdeel": "Oefenen in Binas",
+    "url": "natuurkunde/oefenen-in-binas/"
+  },
+  {
+    "id": "audit-2512-proefjes",
+    "publicatiedatum": "2026-12-25",
+    "vak": "proefjes",
+    "type": "verbeterd",
+    "titel": "Proefjes: oppervlaktespanning bij peper en paperclip",
+    "omschrijving": "Voorspel wat er gebeurt, bekijk daarna het beeld en vergelijk het met een echte bronfoto. De uitleg maakt duidelijk wat je wel en niet direct ziet.",
+    "onderdeel": "Proefjes",
+    "url": "proefjes/index.html"
+  },
+  {
+    "id": "audit-2512-industrie",
+    "publicatiedatum": "2026-12-25",
+    "vak": "geschiedenis",
+    "type": "verbeterd",
+    "titel": "Industriële revolutie: historische foto en model onderscheiden",
+    "omschrijving": "Bekijk een authentieke bronfoto uit 1908 in de Verenigde Staten en onderscheid de modeluitkomst van historische wetgeving.",
+    "onderdeel": "Industriële revolutie",
+    "url": "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    "id": "audit-2512-vlakke-figuren",
+    "publicatiedatum": "2026-12-25",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vlakke figuren: herken eigenschappen, ook gedraaid",
+    "omschrijving": "Vergelijk een gedraaid vierkant met een rechtop vierkant en twee verschillende gelijkbenige driehoeken.",
+    "onderdeel": "Vlakke figuren",
+    "url": "wiskunde/vlakke-figuren/index.html"
+  },
+  {
+    "id": "audit-2512-balans",
+    "publicatiedatum": "2026-12-25",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vergelijkingen: het balansvoorbeeld klopt in elke stap",
+    "omschrijving": "De getoonde voorbeeldsom, uitleg en balansdemonstratie gebruiken dezelfde waarden en laten zien waarom beide zijden gelijk blijven.",
+    "onderdeel": "Vergelijkingen oplossen",
+    "url": "wiskunde/vergelijkingen/index.html"
+  },
+  {
+    "id": "audit-2512-krachten-sleepoog",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten: kabels sluiten aan op de sleepboten",
+    "omschrijving": "De krachtkabels blijven bij elke hoek aan de zichtbare sleepogen verbonden.",
+    "onderdeel": "Krachten samenstellen",
+    "url": "natuurkunde/krachten/krachten-samenstellen.html"
+  },
+  {
+    "id": "audit-2512-platentektoniek",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Platentektoniek: onderscheid foto en bewegingsmodel",
+    "omschrijving": "Vergelijk echte foto’s van breuken met beweging in het model. De foto laat de breuk zien, het model laat de afgeleide beweging zien.",
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    "id": "audit-2512-stuwingsregen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Weer en klimaat: volg stuwingsregen",
+    "omschrijving": "Volg lucht over een gebergte. Vergelijk loef en lij bij omgekeerde wind en zie waarom droge lucht niet altijd regen geeft.",
+    "onderdeel": "Weer en klimaat",
+    "url": "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    "id": "audit-2512-evenwicht",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Chemisch evenwicht: bereken Q na een volumeverandering",
+    "omschrijving": "Vergelijk NO₂/N₂O₄ met H₂/I₂/HI. Reken uit of Q verandert wanneer het volume halveert; K blijft gelijk bij dezelfde temperatuur.",
+    "onderdeel": "Chemisch evenwicht",
+    "url": "scheikunde/evenwicht/"
+  },
+  {
+    "id": "audit-2512-remweg",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Remweg: lees reactieafstand en remweg uit de grafiek",
+    "omschrijving": "Bekijk het voorbeeld bij 36 km/h. Bereken 10 m reactieafstand en 10 m remweg en vergelijk met een langere reactietijd.",
+    "onderdeel": "Remweg en veiligheid",
+    "url": "natuurkunde/verkeerslab.html"
+  },
+  {
+    "id": "audit-2512-scheidingsmethoden",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheidingsmethoden: eerst filtreren, dan indampen",
+    "omschrijving": "Volg zand en opgelost zout door twee opeenvolgende scheidingsstappen. Wat blijft in het filter en wat ontstaat na indampen?",
+    "onderdeel": "Scheidingsmethoden",
+    "url": "scheikunde/scheidingslab.html"
+  },
+  {
+    "id": "audit-2512-voortplanting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Voortplanting: eisprong, bevruchting en innesteling",
+    "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
+    "onderdeel": "Voortplanting",
+    "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
+    "id": "bloedsomloop-richting-en-zuurstof",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hart en bloedsomloop: volg de richting van het bloed",
+    "omschrijving": "Vergelijk de longslagader en longader in hetzelfde model. De richting van de bloedstroom bepaalt de naam van het bloedvat, niet de hoeveelheid zuurstof.",
+    "onderdeel": "Hart en bloedsomloop",
+    "url": "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    "id": "ademhaling-druk-en-luchtstroming",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Ademhaling: drukverschil brengt lucht in beweging",
+    "omschrijving": "Bekijk bij borst- en buikademhaling hoe de ruimte verandert en waardoor lucht in- of uitstroomt. Vergelijk beweging en stilstand in het klokmodel.",
+    "onderdeel": "Ademhaling",
+    "url": "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
+    "id": "osmose-beide-richtingen-nettostroom",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Osmose: water beweegt in beide richtingen",
+    "omschrijving": "Volg de beweging van water door het kanaal en vergelijk de aparte nettostroom. Ook als de nettostroom nul is, blijven watermoleculen bewegen.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "spijsvertering-vertering-opname",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Spijsvertering: verteren is iets anders dan opnemen",
+    "omschrijving": "Volg hoe enzymen voedsel afbreken en hoe glucose en aminozuren via bloed, en veel vetproducten via lymfe, worden opgenomen. De enzymtabel onderscheidt maltase en peptidasen.",
+    "onderdeel": "Spijsvertering",
+    "url": "biologie/spijsvertering/spijsverteringslab.html"
+  },
+  {
+    "id": "waterbouw-schutsluis-stroomrichting",
+    "publicatiedatum": "2026-12-25",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Schutsluis: water stroomt van hoog naar laag",
+    "omschrijving": "Voorspel wat er bij het vullen en legen van de kolk gebeurt. Volg de stroomrichting en zie dat bij gelijke waterstanden geen netto stroming meer is.",
+    "onderdeel": "Sluizen, dijken en polders",
+    "url": "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    "id": "warmtepomp-waterpoorten-praktijkfotos",
+    "publicatiedatum": "2026-12-25",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp: wateraansluitingen en echte onderdelen",
+    "omschrijving": "Volg de wateraanvoer en afvoer door de condensor en vergelijk de getekende doorsneden met echte onderdelen op drie foto’s.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "relativiteit-muon-halveringstijd",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Relativiteit: halveringstijd van het muon verbeterd",
+    "omschrijving": "Bij de muonen rekent het lab nu met een halveringstijd van 1,5 microseconde. Eerder stond daar de gemiddelde levensduur van 2,2 microseconde. De uitkomst van de opgave verandert daardoor.",
+    "onderdeel": "Relativiteit",
+    "url": "natuurkunde/relativiteit/index.html"
+  },
+  {
+    "id": "fotosynthese-zuurstofbalans",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Fotosynthese: zuurstof maken én gebruiken",
+    "omschrijving": "Vergelijk zuurstofproductie en verbruik bij licht, donker en een gelijke balans. De animatie toont de nettorichting en de uitleg licht de berekening toe.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    "id": "waterlab-verdampen-en-koken",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Water: verdampen, koken, rijp en ijzel",
+    "omschrijving": "Vergelijk de beweging van even grote watermoleculen bij 20 en 100 °C. Kijk ook naar echte foto’s van rijp en ijzel.",
+    "onderdeel": "Water",
+    "url": "natuurkunde/waterlab/index.html"
+  },
+  {
+    "id": "bewegingsdiagrammen-helling-en-stilstand",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bewegingsdiagrammen: helling en stilstand herkennen",
+    "omschrijving": "Bereken de gemiddelde snelheid tussen twee meetpunten en vergelijk een horizontale plaats-tijdgrafiek met een horizontale snelheid-tijdgrafiek.",
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": "natuurkunde/bewegingslab/"
+  },
+  {
+    "id": "drijven-zweven-zinken-krachten",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Drijven, zweven en zinken: vergelijk krachten",
+    "omschrijving": "Vergelijk één blok in drie voorbeeldvloeistoffen. Je ziet het verschil tussen drijven, zweven en zinken aan de onderdompeling en krachtpijlen.",
+    "onderdeel": "Drijven en zinken",
+    "url": "natuurkunde/drijvenlab/index.html"
+  },
+  {
+    "id": "cellen-ui-waterpest",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Cellen: vergelijk echte plantencellen en kijk verder in detail",
+    "omschrijving": "Vergelijk cellen van een ui met waterpest. Bekijk ook de vergroting van chromosomen, schimmelsporen en een model van dekweefsel.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
+    "id": "duits-keuzevoorzetsels-plaats-richting",
+    "publicatiedatum": "2026-12-24",
+    "vak": "duits",
+    "type": "verbeterd",
+    "titel": "Duits: plaats of richting bij keuzevoorzetsels",
+    "omschrijving": "Je leert waarom beweging binnen een plek de datief kan krijgen, terwijl een bestemming de accusatief vraagt. Voorbeelden en oefenvragen tonen het verschil.",
+    "onderdeel": "Keuzevoorzetsels: wo of wohin?",
+    "url": "duits/grammatica/keuzevoorzetsels.html"
+  },
+  {
+    "id": "basketbal-loopregel",
+    "publicatiedatum": "2026-12-24",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Basketbal: twee stappen en het standbeen",
+    "omschrijving": "Leer wanneer je twee stappen mag zetten, wanneer je moet dribbelen en hoe het standbeen werkt. De oefenvragen sluiten aan bij de uitleg.",
+    "onderdeel": "Basketbal",
+    "url": "lo/basketbal/index.html"
+  },
+  {
+    "id": "titreren-equivalentiepunt-eindpunt",
+    "publicatiedatum": "2026-12-24",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Titreren: verschil tussen equivalentiepunt en eindpunt",
+    "omschrijving": "Bij zoutzuur/natronloog is de pH op het equivalentiepunt ongeveer 7, bij andere combinaties niet. De grafiek toont het berekende punt, de indicatoromslag en het waargenomen eindpunt apart.",
+    "onderdeel": "Titreren",
+    "url": "scheikunde/titreerlab.html"
+  },
+  {
+    "id": "uitleg-hulpknoppen-proef",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Proef: extra hulp bij de uitleg in zes labs",
+    "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
+    "onderdeel": "Uitleg in zes labs",
+    "url": null
+  },
+  {
+    "id": "frans-bovenbouw-alles",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
+    "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
+    "onderdeel": "Grammatica bovenbouw: alles",
+    "url": "frans/grammatica/bovenbouw.html"
+  },
+  {
+    "id": "frans-grammatica-bovenbouw",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
+    "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
+    "onderdeel": "Futur simple",
+    "url": "frans/grammatica/futur-simple.html"
+  },
+  {
+    "id": "frans-literatuur",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Franse literatuur",
+    "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
+    "onderdeel": "Franse literatuur: tijdlijn en stromingen",
+    "url": "frans/literatuur/index.html"
+  },
+  {
+    "id": "frans-passe-compose-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Passé composé of imparfait",
+    "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
+    "onderdeel": "Passé composé of imparfait",
+    "url": "frans/grammatica/passe-compose-imparfait.html"
+  },
+  {
+    "id": "frans-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Imparfait",
+    "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
+    "onderdeel": "Imparfait",
+    "url": "frans/grammatica/imparfait.html"
+  },
+  {
+    "id": "warmtepomp-doorsneden",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp en koelkast: kijk in de onderdelen",
+    "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "techniek-turbines-perslucht-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Turbines, stoom en perslucht van binnen",
+    "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger.",
+    "onderdeel": "Techniek-labs",
+    "url": null
+  },
+  {
+    "id": "aardrijkskunde-beeldfouten-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Platen, golven en ijs in beweging",
+    "omschrijving": "De Himalaya plooit, de zeebodem bij IJsland groeit aan en ijs groeit laag voor laag. Ook golven, fronten en waterroutes bewegen nu de goede kant op.",
+    "onderdeel": "Aardrijkskundelabs",
+    "url": null
+  },
+  {
+    "id": "techniek-mechanismen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Stap voor stap zien hoe het werkt",
+    "omschrijving": "Nieuwe, kloppende beelden van onder meer spuitgieten, plaatbewerking, 3D-printen, de vleugel, de robotarm en het stuurhuis.",
+    "onderdeel": "Technieklabs mechanismen",
+    "url": null
+  },
+  {
+    "id": "scheikunde-beeldfouten-20261223",
+    "publicatiedatum": "2026-12-23",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Scheikunde: animaties kloppen beter",
+    "omschrijving": "In de scheikundelabs zijn beelden hersteld die niet klopten. Zo zie je bij elektrolyse van zoutzuur nu ook chloor ontstaan, reageren in Reactiesnelheid twee zuurdeeltjes per waterstofmolecuul en zijn bij ijzeroxide alle atomen zichtbaar.",
+    "onderdeel": "Scheikundelabs",
+    "url": null
+  },
+  {
+    "id": "natuurkunde-beeldfouten-20261223",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Kloppende beelden in zestien natuurkundelabs",
+    "omschrijving": "Onder meer het relais, de katrollen, de geluidsgolf, de slinger en de zekering laten nu zien wat er echt gebeurt.",
+    "onderdeel": "Natuurkundelabs",
+    "url": null
+  },
+  {
+    "id": "techniek-thermodynamica-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg gas en stoom bij warmte en arbeid",
+    "omschrijving": "Bekijk een zuiger tijdens vier gasprocessen, volg een Carnotcyclus en meet waar water overgaat in stoom.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/#gasprocessen/vrij"
+  },
+  {
+    "id": "techniek-lucht-warmte-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek vochtige lucht en warmte",
+    "omschrijving": "Ontdek wanneer een raam beslaat, wat een vuil filter doet en hoe lucht, straling en een warmtewisselaar energie doorgeven.",
+    "onderdeel": "Installaties in huis",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "techniek-stromingsleer-s26",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Zie wat er in een leiding gebeurt",
+    "omschrijving": "Verander diameter, druk en klepstand. Volg stromend water, een drukgolf of de verdeling over twee leidingen.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/#bernoulli/vrij"
+  },
+  {
+    "id": "kringlopen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Kringlopen en omslagpunten",
+    "omschrijving": "Volg koolstof en stikstof door lucht, bodem en zee. Tik op een loep en zie wat bacteriën doen. Duw een meer, een koraalrif of een heideveld over de rand en probeer het weer te herstellen.",
+    "onderdeel": "Kringlopen en omslagpunten",
+    "url": "biologie/kringlopen/index.html"
+  },
+  {
+    "id": "onderzoeken-themas",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Aardrijkskunde onderzoeken: vier thema's, gewone taal en oefenen op het beeld",
+    "omschrijving": "De negen proeven staan nu bij vier thema's: landschappen, weer en klimaat, bevolking en wereldhandel. De uitleg is eenvoudiger en je oefent met negentig nieuwe vragen, vaak bij het beeld.",
+    "onderdeel": "Rivier, kust, gletsjer en bodem",
+    "url": "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    "id": "poldersoorten",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Sluizen, dijken en polders: soorten polders en bodemdaling",
+    "omschrijving": "Nieuw onderdeel: kies een veenpolder, droogmakerij of zeekleipolder en laat de tijd lopen. Je ziet het land zakken en molens en gemalen verschijnen. Met twaalf oefenvragen.",
+    "onderdeel": "Sluizen, dijken en polders",
+    "url": "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    "id": "dag-van-een-appje",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: De dag van een appje",
+    "omschrijving": "Reis mee met een appje, een filmpje of een vraag aan AI naar het datacentrum en terug. Schat daarna hoeveel er passen in de stroom van een waterkoker, en zie wat heel Nederland samen nodig heeft.",
+    "onderdeel": "De dag van een appje",
+    "url": "aardrijkskunde/dag-van-een-appje/index.html"
+  },
+  {
+    "id": "waar-zet-je-het",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Waar zet je het neer?",
+    "omschrijving": "Zet windmolens, zonneparken en een kerncentrale op een kaart van Nederland. Zes mensen reageren op elke keuze. Test je plan daarna bij storm, zon en een donkere windstille dag.",
+    "onderdeel": "Waar zet je het neer?",
+    "url": "aardrijkskunde/waar-zet-je-het/index.html"
+  },
+  {
+    "id": "warm-huis",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Het warme huis",
+    "omschrijving": "Zoek met een warmtecamera waar een oud huis warmte lekt. Sleep isolatie naar de goede plek en laat het vriezen. In zes winters zie je welke volgorde het meeste gas bespaart.",
+    "onderdeel": "Het warme huis",
+    "url": "natuurkunde/warm-huis/index.html"
+  },
+  {
+    "id": "klimaattop",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw spel: Klimaattop",
+    "omschrijving": "Leid een klimaattop met zes delegaties: verlaag schoorstenen, verdeel hulpgeld en zorg dat iedereen voor stemt. Of bied tegen vier landen op het laatste schip met gas. Alleen of met de hele klas.",
+    "onderdeel": "Klimaattop",
+    "url": "aardrijkskunde/klimaattop/index.html"
+  },
+  {
+    "id": "energie-animaties",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Energietransitie",
+    "omschrijving": "Bekijk waar de energie van Nederland vandaan komt en zorg elk uur voor genoeg stroom met echt weer. Volg koolstof in de kringloop. Met Jouw eeuw zie je de CO₂ van je geboorte tot je tachtigste. Voor vwo is er de wereldmarkt van gas.",
+    "onderdeel": "Energietransitie",
+    "url": "aardrijkskunde/energietransitie/index.html"
+  },
+  {
+    "id": "voetafdruk-interactief",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Voetafdruk en verborgen water",
+    "omschrijving": "Schat hoe groot een land zou moeten zijn om genoeg natuur te hebben en zie het op de kaart. Ontdek hoeveel water er in een T-shirt of hamburger zit. Doe de voetafdruktest en zie je uitslag in aardbollen. Je antwoorden worden niet bewaard.",
+    "onderdeel": "Voetafdruk en verborgen water",
+    "url": "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
+    "id": "hart-en-bloeddruk",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hart en bloeddruk",
+    "omschrijving": "Bekijk één hartslag in slow motion, met de druk en het hartfilmpje erbij. Kijk in een hartspiercel, zie wat er bij de geboorte verandert en ontdek waarom een giraffe een hoge bloeddruk nodig heeft.",
+    "onderdeel": "Hart en bloeddruk",
+    "url": "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    "id": "grondstof-tot-product",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Van grondstof tot product",
+    "omschrijving": "Volg een telefoon van de mijn tot het afval op de wereldkaart. Je ontdekt welke landen de grondstoffen leveren en wat langer gebruiken en inzamelen opleveren.",
+    "onderdeel": "Van grondstof tot product",
+    "url": "aardrijkskunde/grondstof-tot-product/index.html"
+  },
+  {
+    "id": "afweer",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Afweer",
+    "omschrijving": "Volg een bacterie of virus door de drie linies van de afweer. Tik op een cel en zie stap voor stap wat die doet. Vergelijk vaccinatie met antiserum en zie hoe bacteriën resistent worden.",
+    "onderdeel": "Afweer",
+    "url": "biologie/afweer/index.html"
+  },
+  {
+    "id": "nieren",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Nieren",
+    "omschrijving": "Volg de voorurine door één niereenheid en verander ADH, aldosteron of de bloeddruk. Tik op een blok van de regelkring en zie wat er in de nier en de bijnier gebeurt. Bekijk ook hoe een kunstnier werkt.",
+    "onderdeel": "Nieren",
+    "url": "biologie/nieren/index.html"
+  },
+  {
+    "id": "aardrijkskunde-doorsneden",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hoe Nederland ontstond",
+    "omschrijving": "Schuif door 11.000 jaar Nederland en zie hoe ijs, zee, veen en mensen het land maakten. Vergelijk tien plekken op luchtfoto en hoogtekaart en zie de bodem zakken onder een huis op palen. De kaart werkt ook met de pijltjestoetsen.",
+    "onderdeel": "Hoe Nederland ontstond",
+    "url": "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    "id": "de-stad",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: De stad",
+    "omschrijving": "Zie Groningen groeien van 1900 tot nu, schat op luchtfoto's hoe oud een wijk is en ontdek hoe steden in de wereld veranderen.",
+    "onderdeel": "De stad",
+    "url": "aardrijkskunde/de-stad/index.html"
+  },
+  {
+    "id": "hormonen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hormonen en regelkringen",
+    "omschrijving": "Zet een schakel van een regelkring uit en volg de bloedglucose na een maaltijd. Tik op een blok en zie stap voor stap wat er in dat orgaan gebeurt, bijvoorbeeld hoe een cel insuline afgeeft.",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html"
+  },
+  {
+    "id": "zenuwcellen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zenuwcellen en impulsen",
+    "omschrijving": "Geef een axon een prikkel en zie tegelijk de ionpoorten en de membraanpotentiaal. Kijk in het axon hoe een impuls langs myeline springt, volg hem door een synaps en onderzoek wat botox en curare doen.",
+    "onderdeel": "Zenuwcellen en impulsen",
+    "url": "biologie/zenuwcellen/index.html"
+  },
+  {
+    "id": "waterbalans",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Waterbalans en watertekort",
+    "omschrijving": "Pomp grondwater op en zie het zakken, vergelijk manieren van irrigatie en bouw een stuwdam. Ontdek waarom sommige gebieden te weinig water hebben.",
+    "onderdeel": "Waterbalans en watertekort",
+    "url": "aardrijkskunde/waterbalans/index.html"
+  },
+  {
+    "id": "taal-herkennen-feitelijke-bewering",
+    "publicatiedatum": "2026-12-23",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Feitelijke bewering is niet altijd een feit",
+    "omschrijving": "In Taal herkennen kies je nu tussen feitelijke bewering en mening. Een feitelijke bewering kun je controleren en kan waar of onwaar zijn; alleen als ze klopt, is het een feit.",
+    "onderdeel": "Taal herkennen",
+    "url": "nederlands/taal-herkennen/index.html"
+  },
+  {
+    "id": "toetslab-aardrijkskunde-klas2",
+    "publicatiedatum": "2026-12-23",
+    "vak": "toetslab",
+    "type": "nieuw",
+    "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
+    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
+    "id": "zeestromen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zeestromen",
+    "omschrijving": "Volg de Golfstroom en andere zeestromen op echte temperatuurkaarten. Ontdek waarom de winter in Noorwegen zachter is dan in Noord-Canada en waarom koud, zout water zinkt.",
+    "onderdeel": "Zeestromen",
+    "url": "aardrijkskunde/zeestromen/index.html"
+  },
+  {
+    "id": "wereld-in-cijfers-landen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Wereld in cijfers: twee landen vergelijken",
+    "omschrijving": "Zet twee landen naast elkaar en vergelijk inwoners, verstedelijking, welvaart, water en CO2-uitstoot.",
+    "onderdeel": "Wereld in cijfers",
+    "url": "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    "id": "hoogwater",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hoogwater",
+    "omschrijving": "Laat het regenen op bos, akkers of stad en voorspel hoe hoog de rivier komt. Kies maatregelen en ontdek wat het dorp stroomafwaarts merkt.",
+    "onderdeel": "Hoogwater",
+    "url": "aardrijkskunde/hoogwater/index.html"
+  },
+  {
+    "id": "kaarten-lezen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Kaarten lezen",
+    "omschrijving": "Lees hoogtelijnen op echte kaarten van de Posbank, Gulpen en Schoorl. Trek een lijn, bekijk de doorsnede en reken met schaal.",
+    "onderdeel": "Kaarten lezen",
+    "url": "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
+    "id": "van-berg-tot-zandkorrel",
+    "publicatiedatum": "2026-12-23",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Van berg tot zandkorrel",
+    "omschrijving": "Volg een steen van de bergtop naar zee. Onderzoek hoe vorst, wortels en regenwater rots afbreken, wat water en ijs meenemen en hoe zand weer steen wordt.",
+    "onderdeel": "Van berg tot zandkorrel",
+    "url": "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    "id": "examentrainer-scheikunde-frans-vwo",
+    "publicatiedatum": "2026-12-23",
+    "vak": "examentrainer",
+    "type": "nieuw",
+    "titel": "Examentrainer: veel nieuwe examens, ook voor vmbo-BB",
+    "omschrijving": "Oefen nu ook met 131 examens voor vmbo-BB: NaSk1, wiskunde, biologie, Nederlands en Engels. Voor havo, vwo en KB kwamen er zeven vakken bij. In Digitaal examen oefenen staan tien echte digitale examens NaSk1 KB; een deel van de foto’s en filmpjes staat voorlopig achter een wachtwoord. Tabellen en kruisjes vul je nu echt in.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
+    "id": "verbranding-droge-lucht-en-co",
+    "publicatiedatum": "2026-12-22",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Verbranden: luchtbalk en onvolledige verbranding verduidelijkt",
+    "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
+    "onderdeel": "Verbranden en blussen",
+    "url": "scheikunde/verbranding/"
+  },
+  {
+    "id": "reactiesnelheid-oppervlak-temperatuur",
+    "publicatiedatum": "2026-12-22",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Reactiesnelheid: oppervlak en temperatuur duidelijker",
+    "omschrijving": "Leer waarom fijner poeder sneller reageert bij dezelfde hoeveelheid stof en waarom hogere temperatuur de kans op reactie per botsing vergroot. De animatie is een schematische weergave.",
+    "onderdeel": "Reactiesnelheid",
+    "url": "scheikunde/reactiesnelheid/"
+  },
+  {
+    "id": "spoorweg-pneumatische-remroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de lucht bij remmen en lossen",
+    "omschrijving": "De verdeelkleppen hebben zichtbare aanvoer- en uitlaatpoorten. Je ziet per rijtuig hoe het hulpreservoir de remcilinder voedt of lucht naar buiten ontsnapt en hoe de remreactie door de trein loopt.",
+    "onderdeel": "Trein en spoor",
+    "url": "techniek/spoorwegtechnieklab/"
+  },
+  {
+    "id": "ballast-verbonden-routes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Zie water de ballasttanks in en uit stromen",
+    "omschrijving": "De twee ballasttanks hebben nu elk hun eigen schematische pomp- en kleproute naar zee. Pijlen tonen vullen, legen of stilstand; ook de richting van de trim en de waterspiegel bij scheefstand zijn gecorrigeerd.",
+    "onderdeel": "Schepen: drijven en varen",
+    "url": "techniek/scheepvaarttechnieklab/"
+  },
+  {
+    "id": "warmtepomp-vierwegklep",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk binnen in een omkeerbare warmtepomp en de compressor",
+    "omschrijving": "Wissel tussen koelen en verwarmen en volg het koudemiddel door de vierwegklep. Bekijk in de compressor hoe de zuiger en kleppen damp aanzuigen, samendrukken en uitpersen: de damp blijft gas en krijgt een hogere druk en temperatuur.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "stoomcentrale-koelkring",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk binnen in de onderdelen van een stoomcentrale",
+    "omschrijving": "Volg de gescheiden stoom- en koelwaterkringlopen. Vergroot de oververhitter, turbine, generator, transformator, koeltoren en koelpomp en bekijk wat er binnenin gebeurt.",
+    "onderdeel": "Stoom en warmte",
+    "url": "techniek/stoomlab/"
+  },
+  {
+    "id": "turbines-verbonden-stromen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg water, stoom en lucht door turbines",
+    "omschrijving": "De doorsneden van de waterturbines, stoomturbine en gasturbine laten de in- en uitlaat en de stroming langs de as duidelijker zien. Bekijk ook de draaiende lopers van boven.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "pneumatiek-luchtroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Kijk in pneumatische cilinders en ventielen",
+    "omschrijving": "Volg de aan- en afvoer van lucht bij beide bewegingsrichtingen, zie de retourveer en bekijk welke poorten de schuif in elke stand opent of sluit.",
+    "onderdeel": "Perslucht en pneumatiek",
+    "url": "techniek/pneumatieklab/"
+  },
+  {
+    "id": "pompen-tandwielroutes",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de vloeistof in een tandwielpomp",
+    "omschrijving": "De twee buitenroutes door de tandwielpomp zijn duidelijker getekend. Volg hoe de vloeistof langs beide tandwielen wordt meegenomen, niet door het metaal of het midden.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "hydrauliek-verbonden-leidingen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg de olie door het stuurventiel",
+    "omschrijving": "Bekijk bij heffen, zakken en stilstaan welke ventielpoorten open zijn. Volg de olie naar de cilinder of terug naar één tank en kijk in de doorsneden hoe de schuif, veer en overdrukklep bewegen.",
+    "onderdeel": "Hydrauliek",
+    "url": "techniek/hydraulieklab/"
+  },
+  {
+    "id": "procesindustrie-destillatie-aansluitingen",
+    "publicatiedatum": "2026-12-22",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Procestechniek: volg stromen en bekijk echte praktijkvoorbeelden",
+    "omschrijving": "Volg de gescheiden stromen bij destillatie, raffinage, indampen en drogen, met zeven aardoliefracties en duidelijk zichtbare aan- en afvoeren. Bekijk bij alle dertien onderdelen een praktijkfoto of schema met uitleg.",
+    "onderdeel": "Procestechniek",
+    "url": "techniek/procesindustrielab/"
+  },
+  {
     "id": "simmier-bij-biologie",
     "publicatiedatum": "2026-12-20",
     "vak": "biologie",
@@ -356,7 +1366,7 @@
     "type": "opgelost",
     "titel": "Volg wind rond een drukgebied",
     "omschrijving": "Op de weerkaart draait de wind linksom rond lage druk en rechtsom rond hoge druk. Zet het drukverschil op nul en de pijl verdwijnt.",
-    "onderdeel": "Aardrijkskunde onderzoeken",
+    "onderdeel": "Rivier, kust, gletsjer en bodem",
     "url": "aardrijkskunde/verdieping/index.html"
   },
   {
@@ -836,7 +1846,7 @@
     "type": "verbeterd",
     "titel": "Weersystemen: wolken en fronten",
     "omschrijving": "Nieuwe realistische wolkenbeelden maken het verschil tussen koufront, warmtefront en hogedrukgebied beter zichtbaar. De frontpassage, metingen en oefeningen blijven interactief.",
-    "onderdeel": "Aardrijkskunde onderzoeken",
+    "onderdeel": "Rivier, kust, gletsjer en bodem",
     "url": "aardrijkskunde/verdieping/index.html"
   },
   {

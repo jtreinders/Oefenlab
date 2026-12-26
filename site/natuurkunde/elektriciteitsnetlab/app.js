@@ -33,13 +33,15 @@ const dayModules = ['netbalancering', 'netcongestie'];
 const state = () => states[id];
 const module = () => modules[id];
 const hasDay = () => dayModules.includes(id);
+const acModules = ['faseverschil', 'arbeidsfactor', 'harmonischen'];
+const hasCycle = () => id === 'driefasen' || id === 'faseverschil';
 const timeLabel = (index, offset = 0) => {
   const hour = String((Math.floor(index / 4) + offset) % 24).padStart(2, '0');
   return `${hour}:${String((index % 4) * 15).padStart(2, '0')}`;
 };
 
 function timeField() {
-  if (id === 'driefasen') return { key: 'time', label: 'Tijd in de periode', unit: 'ms', min: 0, max: 20, step: 0.1 };
+  if (hasCycle()) return { key: 'time', label: 'Tijd in de periode', unit: 'ms', min: 0, max: 20, step: 0.1 };
   if (hasDay()) return { key: 'time', label: 'Begin van het kwartier', min: 0, max: 95, step: 1 };
   return null;
 }
@@ -158,11 +160,16 @@ function updateModel() {
   $('scene').setAttribute('aria-label', `Schema · ${module().title}`);
   $('scene-help').textContent = module().help;
   $('scene-caption').textContent = module().caption;
-  $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux' :
-    id === 'driefasen' ? 'L1, L2, L3 = fasen' : '» Richting van energieoverdracht';
-  const timed = hasDay() || id === 'driefasen';
+  $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux · 1 lus = 50 windingen' :
+    id === 'driefasen' ? 'L1, L2, L3 = fasen' :
+    id === 'faseverschil' ? 'Oranje: U · Blauw gestreept: I' :
+    id === 'arbeidsfactor' ? 'Oranje: P · Blauw: Q en stroompijlen · Groen gestreept: S' :
+    id === 'harmonischen' ? 'Oranje: grondgolf · Blauw: hogere harmonischen' : '» Richting van energieoverdracht';
+  const timed = hasDay() || hasCycle();
   const canPlay = !reduced.matches && (!timed || mode === 'vrij');
   $('play').hidden = !canPlay;
+  $('cycle-step').hidden = !acModules.includes(id) || mode !== 'vrij';
+  $('cycle-speed-wrap').hidden = $('cycle-step').hidden || !canPlay;
   if (mode === 'vrij') syncControls();
   updateTable();
   draw();
@@ -170,25 +177,27 @@ function updateModel() {
 
 function draw() {
   paintScene($('scene'), id, current, result, phase);
-  paintGraph($('chart'), graph, id === 'transformator' ? phase * 20 : graph.cursor);
+  const cursor = id === 'transformator' || id === 'harmonischen' ? phase * graph.domain : graph.cursor;
+  paintGraph($('chart'), graph, cursor);
 }
 
 function tick(timestamp) {
   if (!playing) return;
   const delta = previousFrame ? timestamp - previousFrame : 0;
   previousFrame = timestamp;
-  elapsed += delta;
-  const timed = mode === 'vrij' && (hasDay() || id === 'driefasen');
+  const speed = acModules.includes(id) ? Number($('cycle-speed').value) : 1;
+  elapsed += delta * speed;
+  const timed = mode === 'vrij' && (hasDay() || hasCycle());
   if (timed && elapsed >= (hasDay() ? 850 : 120)) {
     const a = state().free;
     a.time = hasDay() ? (a.time + 1) % 96 : (Math.round(a.time * 10) + 2) % 201 / 10;
     updateModel();
     elapsed = 0;
   }
-  if (!reduced.matches && id !== 'driefasen') {
-    phase = (phase + delta / 2300) % 1;
+  if (!reduced.matches && !hasCycle()) {
+    phase = (phase + delta * speed / 2300) % 1;
     paintScene($('scene'), id, current, result, phase);
-    if (id === 'transformator') paintGraph($('chart'), graph, phase * 20);
+    if (id === 'transformator' || id === 'harmonischen') paintGraph($('chart'), graph, phase * graph.domain);
   }
   frame = requestAnimationFrame(tick);
 }
@@ -222,6 +231,7 @@ function stopLesson() {
 function show(nextId, nextMode, initial = false) {
   play(false);
   stopLesson();
+  if ((nextId !== id || initial) && acModules.includes(nextId)) $('chart-panel').open = true;
   id = nextId;
   mode = nextMode;
   $('module').value = id;
@@ -238,7 +248,7 @@ function show(nextId, nextMode, initial = false) {
   phase = 0;
   updateModel();
   if (mode !== 'oefenen') {
-    if (!reduced.matches && mode === 'vrij' && id !== 'driefasen' && !hasDay()) play(true);
+    if (!reduced.matches && mode === 'vrij' && !hasCycle() && !hasDay()) play(true);
   }
   const route = `#${id}/${mode}`;
   if (!initial && location.hash !== route) history.replaceState(null, '', route);
@@ -265,6 +275,16 @@ window.addEventListener('hashchange', () => {
   show(Object.hasOwn(modules, target) ? target : 'transformator', modes.includes(tab) ? tab : 'vrij', true);
 });
 $('play').addEventListener('click', () => play(!playing));
+$('cycle-step').addEventListener('click', () => {
+  play(false);
+  if (id === 'faseverschil') {
+    state().free.time = (Math.floor(state().free.time / 2.5) + 1) % 8 * 2.5;
+    updateModel();
+  } else {
+    phase = (Math.floor(phase * 8) + 1) % 8 / 8;
+    draw();
+  }
+});
 reduced.addEventListener('change', event => {
   if (event.matches) play(false);
   updateModel();
