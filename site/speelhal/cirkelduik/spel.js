@@ -78,7 +78,7 @@ function nieuweAanvalProef(serie) {
   ik.x = 10 + (Math.random() - 0.5) * 3; ik.z = 10.5;
   spelers = metVerdediger ? [ik, spelers.find(p => p.rol === 'verdediging' && p.man === ik), kp] : [ik, kp];
   if (metVerdediger) { const v = spelers[1]; v.x = ik.x; v.z = 7.4; v.tx = v.x; v.tz = v.z; }
-  geefBal(ik); wed.pauze = 0.9; wed.aanvalT = 0;
+  geefBal(ik); wed.pauze = 0; wed.aanvalT = 0;
   wed.banner = metVerdediger ? { tekst: 'NU MET VERDEDIGER', sub: 'Blijf in beweging: stilstaan met de bal mag hooguit 3 seconden.', t: 1.4 }
     : { tekst: 'JOUW SPRONGWORP', sub: 'Houd SCHIET vast, laat los als het kruis in een hoek staat.', t: 1.6 };
   meld(metVerdediger ? 'Er staat nu een verdediger. Stilstaan met de bal mag hooguit 3 seconden. Spring vóór de lijn van het doelgebied.' : 'Eén sprongworp, zonder haast. Houd SCHIET vast: het kruis zwaait over het doel. Laat los als het in een hoek staat, ver van de keeper.');
@@ -88,6 +88,7 @@ function eindAanval(soort, tekst) {
   const sr = P.serie; sr.worpen++;
   if (soort === 'raak') { sr.raak++; sr.reeks++; if (sr.reeks > sr.beste) { sr.beste = sr.reeks; try { SH.bewaar('cirkelduik_worp', { beste: sr.beste }); } catch (e) {} } } else sr.reeks = 0;
   sr.score = wed.score; P.einde = { soort, tekst, t: 0 }; richt = null; inv.leeg(); document.body.classList.add('klaar');
+  $('knopOpnieuw').focus({ preventScroll: true });
   meld(`${tekst}. ${sr.raak} van ${sr.worpen} worpen raak. Druk op Opnieuw, spatie of X voor een nieuwe worp.`);
 }
 function keeperTekst() { const P = wed.proef, k = keeper(); if (!P.mik || k.doelX == null) return ''; const goed = Math.abs(k.doelX - P.mik.x) < 0.05; return goed ? 'de keeper koos dezelfde kant' : 'de keeper koos de andere kant'; }
@@ -564,7 +565,10 @@ function pauze(aan) {
 }
 window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((k === 'p' || k === 'escape') && scherm === 'spel') { pauze(true); e.preventDefault(); } else if (k === 'escape' && scherm === 'pauze') pauze(false); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(true); });
-document.querySelector('[data-knop=pauze]').addEventListener('click', () => pauze(true));
+$('knopPauze').addEventListener('click', () => pauze(true));
+$('bediening').addEventListener('keydown', e => {
+  if (e.target.matches('button:not([data-knop])') && (e.key === 'Enter' || e.key === ' ')) e.stopPropagation();
+});
 setInterval(() => { const b = document.querySelector('[data-knop=actie]'); if (b && wed) b.textContent = wed.aanval === 'thuis' ? 'PASS' : 'BLOK'; const s = document.querySelector('[data-knop=schiet]'); if (s && wed) s.disabled = wed.aanval !== 'thuis'; }, 200);
 const bewaarOpties = () => { try { SH.bewaar('cirkelduik_opties', { leren: optie('leren'), niveau: keuze('niveau') }); } catch (x) {} };
 const zetNiveau = n => document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === n)));

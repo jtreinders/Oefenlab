@@ -72,6 +72,7 @@ function nieuweAanvalProef(serie) {
     niveau: keuze('niveau') || 'normaal', leren: false, wissel: 0, statistiek: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null,
     proef: { serie: serie || { aanvallen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0, score: 0 }, einde: null } };
   nieuweAanval('thuis', 'één aanval');
+  wed.pauze = 0;
   wed.schotklok = PROEF_KLOK;
   wed.banner = { tekst: 'LOOP VRIJ', sub: 'Weg bij je verdediger, dan PASS (bal vragen) en SCHIET.', t: 1.6 };
   meld('Eén aanval. Je bestuurt de speler zonder bal. Loop vrij van je verdediger, vraag de bal met PASS en schiet met SCHIET als je vrij staat.');
@@ -81,6 +82,7 @@ function eindAanval(soort, tekst) {
   const sr = P.serie; sr.aanvallen++;
   if (soort === 'raak') { sr.raak++; sr.reeks++; if (sr.reeks > sr.beste) { sr.beste = sr.reeks; try { SH.bewaar('korfkoorts_aanval', { beste: sr.beste }); } catch (e) {} } } else sr.reeks = 0;
   sr.score = wed.score; P.einde = { soort, tekst, t: 0 }; laad = null; inv.leeg(); document.body.classList.add('klaar');
+  $('knopOpnieuw').focus({ preventScroll: true });
   meld(`${tekst}. ${sr.raak} van ${sr.aanvallen} aanvallen raak. Druk op Opnieuw, spatie of X voor een nieuwe aanval.`);
 }
 function opnieuwAanval() { const sr = wed && wed.proef ? wed.proef.serie : null; document.body.classList.remove('klaar'); nieuweAanvalProef(sr); inv.leeg(); cv.focus(); }
@@ -649,7 +651,10 @@ function pauze(aan) {
 }
 window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((k === 'p' || k === 'escape') && scherm === 'spel') { pauze(true); e.preventDefault(); } else if (k === 'escape' && scherm === 'pauze') pauze(false); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(true); });
-document.querySelector('[data-knop=pauze]') && document.querySelector('[data-knop=pauze]').addEventListener('click', () => pauze(true));
+$('knopPauze').addEventListener('click', () => pauze(true));
+$('bediening').addEventListener('keydown', e => {
+  if (e.target.matches('button:not([data-knop])') && (e.key === 'Enter' || e.key === ' ')) e.stopPropagation();
+});
 // knoplabel volgt de situatie: PASS in de aanval, ARMEN in de verdediging
 setInterval(() => { const b = document.querySelector('[data-knop=actie]'); if (b && wed) b.textContent = wed.aanval === 'thuis' ? 'PASS' : 'ARMEN'; const s = document.querySelector('[data-knop=schiet]'); if (s && wed) s.disabled = wed.aanval !== 'thuis'; }, 200);
 

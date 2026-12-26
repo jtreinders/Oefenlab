@@ -1,6 +1,11 @@
 /* Zenuwstelsel en reflexen — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { drukkringAnimatie } from './regelkring-bloeddruk.js';
+
+/* Animatie bij De regelkring: opstaan uit bed, de bloeddruk daalt en komt terug (zie ./regelkring-bloeddruk.js). Eigen getallen, niet die van de oefenvragen. */
+drukkringAnimatie('opstaan');
+
 const CELLEN = { naar: '../zenuwcellen/index.html', tekst: 'Zenuwcellen en impulsen' };
 export const HULP = {
   /* ---------- Bouw van het zenuwstelsel ---------- */
@@ -417,13 +422,15 @@ export const HULP = {
     voorkennis: [{ naar: '../ademhaling/ademhaling-vwo.html', tekst: 'Gaswisseling en hemoglobine', waarom: 'Daar zie je hoe chemoreceptoren de ademhaling bijsturen.' }]
   },
   'a-kring': {
-    snap: `<p>Loop de kring één keer rond met een voorbeeld. Je staat snel op uit bed.</p>
+    snap: `<p>Loop de kring één keer rond met een voorbeeld. Je staat snel op uit bed. Volg de impulsen in de animatie.</p>
+<div data-uh-anim="opstaan"></div>
 <ol><li><b>Verstoring.</b> Bloed zakt naar je benen. De bloeddruk in je halsslagaders daalt.</li>
 <li><b>Receptor.</b> De drukreceptoren worden minder uitgerekt en geven minder impulsen.</li>
 <li><b>Regelcentrum.</b> De hersenstam merkt dat op.</li>
 <li><b>Effectoren.</b> Meer orthosympatische en minder parasympatische impulsen: het hart klopt sneller en slagadertjes worden nauwer.</li>
 <li><b>Resultaat.</b> De bloeddruk stijgt weer.</li></ol>
-<p><b>Negatief</b> betekent: het resultaat werkt de verstoring tegen. Het zegt niets over goed of slecht.</p>`,
+<p><b>Negatief</b> betekent: het resultaat werkt de verstoring tegen. Het zegt niets over goed of slecht.</p>
+<p>De getallen in de animatie zijn een voorbeeld. Het begin speelt vertraagd af, zodat je de impulsen kunt volgen.</p>`,
     meer: `<p>Soms is de kring net te traag. Je staat op en het wordt even zwart voor je ogen. Je hersenen kregen een of twee seconden te weinig bloed. Daarna heeft de reflex de bloeddruk hersteld.</p>
 <p>Dit komt vaker voor als je weinig gedronken hebt, bij warm weer en bij mensen die lang en dun zijn. Er is dan minder bloed beschikbaar, of het bloed moet verder omhoog.</p>
 <p>Bij een giraffe is dit probleem veel groter. Zijn hersenen zitten twee meter boven zijn hart. Hij heeft daarom een heel hoge bloeddruk en een sterke regeling in de bloedvaten van zijn hals.</p>`,

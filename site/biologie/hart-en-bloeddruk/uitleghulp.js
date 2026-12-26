@@ -2,9 +2,12 @@
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
 import { klepAnimatie } from '../klepregel.js';
+import { manchetAnimatie } from '../manchetdruk.js';
 
 /* Animatie bij Diastole: twee drukmeters aan weerszijden van één klep (zie ../klepregel.js). Eigen getallen, niet die van het lab. */
 klepAnimatie('klepregel');
+/* Animatie bij Kloppen: de manchetdruk zakt door de drukgolf heen (zie ../manchetdruk.js). Eigen getallen, niet die van het lab. */
+manchetAnimatie('manchetdruk');
 
 export const HULP = {
   /* ---------- De hartslag ---------- */
@@ -199,6 +202,8 @@ export const HULP = {
 <tr><td>tussen bovendruk en onderdruk</td><td>alleen open rond de top van de golf</td><td>kloppen</td></tr>
 <tr><td>lager dan de onderdruk</td><td>steeds open</td><td>stil</td></tr></tbody></table></div>
 <p>Het kloppen ontstaat doordat het bloed bij elke slag door een nauwe opening schiet en daarna weer wordt afgeknepen. Stroomt het bloed gewoon door, dan hoor je niets.</p>
+<p>Kijk hoe de manchetdruk door de golf heen zakt. Waar de golf boven de lijn uitkomt, is de slagader open: dat stuk licht op. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="manchetdruk"></div>
 <p>De arts leest de meter af op twee momenten: als het kloppen begint en als het ophoudt.</p>`,
     voorkennis: [{ stap: 'b-dicht', tekst: 'Stap: Dichtgedrukt', waarom: 'Daar staat wanneer de manchet de slagader dichtdrukt.' }]
   },

@@ -64,6 +64,9 @@ function krachtenschaal(x, y, pxN) {
   const {N: n, px} = schaalLijn(pxN), t = `${G(n, n < 1 ? 2 : 0)} N`;
   return `<g class="krachtenschaal"><rect x="${x - 8}" y="${y - 13}" width="${f1(px + 26 + t.length * 8.5)}" height="26" rx="5" fill="#fff" opacity=".94"/><path d="M${x} ${y - 5} V${y + 5} M${x} ${y} H${f1(x + px)} M${f1(x + px)} ${y - 5} V${y + 5}" stroke="${INK}" stroke-width="3" fill="none"/><text x="${f1(x + px + 8)}" y="${y + 5}" class="scenetxt" style="font-weight:700">${t}</text></g>`;
 }
+/* Oefenen: `verberg` in een opgave noemt wat nog gevraagd wordt (#2041). Zo'n waarde wordt '?'. Een gevraagde kracht krijgt
+   een vaste pijllengte en het beeld geen krachtenschaal, zodat meten het antwoord niet geeft. Na het goede antwoord is `verberg` leeg. */
+const VASTE_PIJL = 70;
 const f1 = n => (Math.round(n * 10) / 10).toString();
 const N = F => `${G(Math.abs(F), Math.abs(F) < 10 ? 1 : 0)} N`;
 const J = E => E >= 100000 ? `${G(E / 1000, 0)} kJ` : `${G(E, E < 10 ? 2 : E < 100 ? 1 : 0)} J`;
@@ -157,24 +160,24 @@ const rit = {
     // Alle pijlen in dit beeld delen één schaal. Bij remmen is de grootste kracht veel groter: dan hoort er meer newton bij het lijntje.
     const grens = Math.max(D.rem ? 1.45 * V.Frem : V.Fmax, K.Fa, K.Fl, K.Fr, K.Frem, Math.abs(K.Fnet)), np = Math.min(V.npx, 270 / grens);
     const vb = D.verberg || {};
-    w += pijl(XV, GR - h * .42, K.Fa * np, 0, KL.aandrijf, vb.Fa ? 'aandrijfkracht' : `aandrijfkracht ${N(K.Fa)}`, {ly: -12, anker: 'start'});
-    w += pijl(front, GR - h * .78, -K.Fl * np, 0, KL.lucht, vb.Fl ? 'luchtwrijving' : `luchtwrijving ${N(K.Fl)}`, {ly: -12});
+    w += pijl(XV, GR - h * .42, vb.Fa ? VASTE_PIJL : K.Fa * np, 0, KL.aandrijf, vb.Fa ? 'aandrijfkracht ?' : `aandrijfkracht ${N(K.Fa)}`, {ly: -12, anker: 'start'});
+    w += pijl(front, GR - h * .78, vb.Fl ? -VASTE_PIJL : -K.Fl * np, 0, KL.lucht, vb.Fl ? 'luchtwrijving ?' : `luchtwrijving ${N(K.Fl)}`, {ly: -12});
     w += pijl(XV, GR - 4, -K.Fr * np, 0, KL.rol, vb.Fr ? 'rolwrijving' : `rolwrijving ${N(K.Fr)}`, {ly: 18});
     if (K.Frem > 0) w += pijl(XV + 20, GR + 10, -K.Frem * np, 0, KL.rem, `remkracht ${N(K.Frem)}`, {anker: 'middle', tx: XV + 20 - K.Frem * np / 2, ty: GR + 34});
     // nettokracht bovenin
     const soort = M.soortBeweging(K.Fnet, v, Math.max(.5, V.m * .002));
     w += `<rect x="12" y="10" width="776" height="52" rx="10" fill="#fff" opacity=".9" stroke="#dbe3ec"/>`;
-    w += `<text x="24" y="32" class="scenetxt" style="font-weight:700">Nettokracht ${vb.net ? '?' : N(K.Fnet)}</text><text x="24" y="52" class="scenetxt">${vb.net ? '' : soort === 'stilstand' ? 'staat stil' : soort === 'constante snelheid' ? 'krachten in evenwicht: constante snelheid' : soort === 'versneld' ? 'in de bewegingsrichting: versneld' : 'tegen de bewegingsrichting: vertraagd'}</text>`;
+    w += `<text x="24" y="32" class="scenetxt" style="font-weight:700">Nettokracht ${vb.net ? '?' : N(K.Fnet)}</text><text x="24" y="52" class="scenetxt">${vb.net || vb.soort ? '' : soort === 'stilstand' ? 'staat stil' : soort === 'constante snelheid' ? 'krachten in evenwicht: constante snelheid' : soort === 'versneld' ? 'in de bewegingsrichting: versneld' : 'tegen de bewegingsrichting: vertraagd'}</text>`;
     if (!vb.net) { if (Math.abs(K.Fnet) * np >= 3) w += pijl(K.Fnet > 0 ? 210 : 480, 36, K.Fnet * np, 0, KL.net, '', {dik: 6}); else w += `<text x="210" y="41" class="scenetxt" style="font-weight:700">F<tspan baseline-shift="sub" style="font-size:10px">net</tspan> = 0 N</text>`; }
-    w += krachtenschaal(610, 36, np);
+    if (!vb.Fa && !vb.Fl) w += krachtenschaal(610, 36, np);
     // snelheidsmeter
     w += `<g transform="translate(730 112)"><circle r="34" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6].map(k => { const a = (-210 + k * 40) * Math.PI / 180; return `<line x1="${f1(Math.cos(a) * 27)}" y1="${f1(Math.sin(a) * 27)}" x2="${f1(Math.cos(a) * 32)}" y2="${f1(Math.sin(a) * 32)}" stroke="${INK}" stroke-width="2"/>`; }).join('')}`;
     const vmaxM = I.vt === 'fietser' ? 60 : 150, an = (-210 + Math.min(1, v * 3.6 / vmaxM) * 240) * Math.PI / 180;
-    w += `<line x1="0" y1="0" x2="${f1(Math.cos(an) * 25)}" y2="${f1(Math.sin(an) * 25)}" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round"/><circle r="4" fill="${INK}"/><text y="18" text-anchor="middle" style="font-size:14px;font-weight:700">${G(v * 3.6, 0)}</text><text y="29" text-anchor="middle" style="font-size:9px">km/h</text></g>`;
+    w += `${vb.v ? '' : `<line x1="0" y1="0" x2="${f1(Math.cos(an) * 25)}" y2="${f1(Math.sin(an) * 25)}" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round"/>`}<circle r="4" fill="${INK}"/><text y="18" text-anchor="middle" style="font-size:14px;font-weight:700">${vb.v ? '?' : G(v * 3.6, 0)}</text><text y="29" text-anchor="middle" style="font-size:9px">km/h</text></g>`;
     return w;
   },
-  uitlees(D) { const K = rit.krachten(D), v = D.st.v; return [['snelheid', `${G(v, 1)} m/s`], ['aandrijfkracht', N(K.Fa)], ['tegenwerkend', N(K.Fl + K.Fr + K.Frem)], ['nettokracht', N(K.Fnet)]]; },
-  grafiek(D) { const t = D.t; grafiek({xnaam: 't (s)', ynaam: 'v (m/s)', xmax: Math.max(20, Math.ceil(t / 10) * 10), ymax: Math.max(5, ...D.hist.map(p => p[1])) * 1.15, series: [{naam: 'snelheid', kl: '#c2410c', pts: D.hist.concat([[t, D.st.v]])}]}); },
+  uitlees(D) { const K = rit.krachten(D), v = D.st.v, vb = D.verberg || {}; return [['snelheid', vb.v || vb.ms ? '?' : `${G(v, 1)} m/s`], ['aandrijfkracht', vb.Fa ? '?' : N(K.Fa)], ['tegenwerkend', vb.net || vb.Fl ? '?' : N(K.Fl + K.Fr + K.Frem)], ['nettokracht', vb.net ? '?' : N(K.Fnet)]]; },
+  grafiek(D) { if (D.verberg?.v || D.verberg?.ms) return grafiek({leeg: 'De grafiek verschijnt na je antwoord.'}); const t = D.t; grafiek({xnaam: 't (s)', ynaam: 'v (m/s)', xmax: Math.max(20, Math.ceil(t / 10) * 10), ymax: Math.max(5, ...D.hist.map(p => p[1])) * 1.15, series: [{naam: 'snelheid', kl: '#c2410c', pts: D.hist.concat([[t, D.st.v]])}]}); },
 };
 
 /* ---------- 2. trek: F = m · a, traagheid ---------- */
@@ -182,12 +185,14 @@ const trek = {
   naam: 'Optrekken en afremmen: F = m · a',
   init(D, o) {
     D.p = {F: o.F ?? 6000, m1: o.m1 ?? 1200, m2: o.m2 ?? 12000, modus: o.modus || 'optrekken', v0: o.v0 ?? 15};
-    const P = D.p; D.T = P.modus === 'optrekken' ? 6 : 8;
+    D.alleen = o.alleen ?? null; // 0 = alleen de auto, 1 = alleen de vrachtwagen
+    const P = D.p; D.T = P.modus === 'optrekken' ? 6 : D.alleen === null ? 8 : Math.max(8, P.v0 / trek.a(D, D.alleen) + .5);
     D.st = [P.m1, P.m2].map(() => ({s: 0, v: P.modus === 'optrekken' ? 0 : P.v0})); D.t = 0;
     const sT = m => { const a = P.F / m; if (P.modus === 'optrekken') return .5 * a * D.T * D.T; const ts = Math.min(D.T, P.v0 / a); return P.v0 * ts - .5 * a * ts * ts; };
-    D.sMax = Math.max(10, sT(P.m1), sT(P.m2)) * 1.06; D.hist = [[[0, D.st[0].v]], [[0, D.st[1].v]]];
+    D.sMax = Math.max(10, ...[P.m1, P.m2].filter((m, i) => trek.telt(D, i)).map(sT)) * 1.06; D.hist = [[[0, D.st[0].v]], [[0, D.st[1].v]]];
   },
   a: (D, i) => D.p.F / [D.p.m1, D.p.m2][i],
+  telt: (D, i) => D.alleen === null || D.alleen === i,
   stap(D, dt) {
     dt = Math.min(dt, D.T - D.t); if (dt <= 0) return;
     D.st.forEach((st, i) => { const a = trek.a(D, i) * (D.p.modus === 'optrekken' ? 1 : -1); let vn = st.v + a * dt; if (vn < 0) vn = 0; st.s += (st.v + vn) / 2 * dt; st.v = vn; });
@@ -195,10 +200,11 @@ const trek = {
   },
   klaar: D => D.t >= D.T - 1e-9,
   teken(D) {
-    const P = D.p, np = 110 / [600, 3000, 12000].find(v => P.F <= v || v === 12000), X0 = 120, X1 = 740, X = s => X0 + s / D.sMax * (X1 - X0), lat = stap(D.sMax, 8);
+    const P = D.p, vb = D.verberg || {}, np = 110 / ([600, 3000, 12000, 40000].find(v => P.F <= v) ?? P.F), X0 = 120, X1 = 740, X = s => X0 + s / D.sMax * (X1 - X0), lat = stap(D.sMax, 8);
     let w = `<rect x="0" y="0" width="800" height="340" fill="${beeldBestand('weg') ? 'none' : '#eef4fa'}"/>`;
     const banen = [{y: 140, vt: 'auto', m: P.m1, naam: 'auto', schaal: .5, halve: 46}, {y: 300, vt: 'vrachtwagen', m: P.m2, naam: 'vrachtwagen', schaal: .42, halve: 63}];
     banen.forEach((b, i) => {
+      if (!trek.telt(D, i)) return;
       const st = D.st[i], a = trek.a(D, i);
       w += `<rect x="0" y="${b.y + 2}" width="800" height="26" fill="#5f6875"/><line x1="0" y1="${b.y + 15}" x2="800" y2="${b.y + 15}" stroke="#fff" stroke-width="2" stroke-dasharray="22 20"/>`;
       for (let k = 0; k * lat <= D.sMax + 1e-9; k++) w += `<line x1="${f1(X(k * lat))}" y1="${b.y + 2}" x2="${f1(X(k * lat))}" y2="${b.y + 10}" stroke="#fff" stroke-width="2"/><text x="${f1(X(k * lat))}" y="${b.y + 26}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">${G(k * lat)}</text>`;
@@ -206,16 +212,16 @@ const trek = {
       const x = X(st.s);
       w += teken(b.vt, {x, y: b.y + 1, schaal: b.schaal, wiel: wielHoek(st.s, b.vt === 'auto' ? .32 : .5), remlicht: P.modus === 'afremmen' && st.v > 0, wielblur: Math.max(0, Math.min(1, (st.v - 8) / 14))});
       const actief = P.modus === 'optrekken' || st.v > 0;
-      const ay = b.y - (b.vt === 'auto' ? 62 : 70), dx = (P.modus === 'optrekken' ? 1 : -1) * P.F * np;
-      if (actief) w += pijl(x, ay, dx, 0, P.modus === 'optrekken' ? KL.aandrijf : KL.rem, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${N(P.F)}`, {anker: 'middle', tx: x + dx / 2, ty: ay - 12});
-      w += `<text x="20" y="${b.y - 122}" class="scenetxt" style="font-weight:700">${b.naam}, m = ${G(b.m, 0)} kg</text><text x="20" y="${b.y - 102}" class="scenetxt">${D.verberg?.a ? 'a = ?' : `a = F / m = ${G(P.F, 0)} / ${G(b.m, 0)} = ${G(a, 2)} m/s²`} · v = ${D.verberg?.v ? '?' : G(st.v, 1) + ' m/s'}</text>`;
+      const ay = b.y - (b.vt === 'auto' ? 62 : 70), dx = (P.modus === 'optrekken' ? 1 : -1) * (vb.F ? VASTE_PIJL : P.F * np);
+      if (actief) w += pijl(x, ay, dx, 0, P.modus === 'optrekken' ? KL.aandrijf : KL.rem, `F<tspan baseline-shift="sub" style="font-size:9px">net</tspan> = ${vb.F ? '?' : N(P.F)}`, {anker: 'middle', tx: x + dx / 2, ty: ay - 12});
+      w += `<text x="20" y="${b.y - 122}" class="scenetxt" style="font-weight:700">${b.naam}, m = ${vb.m ? '?' : G(b.m, 0) + ' kg'}</text><text x="20" y="${b.y - 102}" class="scenetxt">${vb.a ? 'a = ?' : `a = F / m = ${G(P.F, 0)} / ${G(b.m, 0)} = ${G(a, 2)} m/s²`} · v = ${vb.v ? '?' : G(st.v, 1) + ' m/s'}</text>`;
     });
     w += `<text x="790" y="20" text-anchor="end" class="scenetxt" style="font-weight:700">${P.modus === 'optrekken' ? 'Optrekken vanuit stilstand' : `Afremmen vanaf ${G(P.v0)} m/s`} · t = ${G(D.t, 1)} s</text>`;
-    w += krachtenschaal(640, 42, np);
+    if (!vb.F) w += krachtenschaal(640, 42, np);
     return w;
   },
-  uitlees(D) { return [['t', `${G(D.t, 1)} s`], ['v auto', `${G(D.st[0].v, 1)} m/s`], ['v vrachtwagen', `${G(D.st[1].v, 1)} m/s`], ['F', N(D.p.F)]]; },
-  grafiek(D) { grafiek({xnaam: 't (s)', ynaam: 'v (m/s)', xmax: D.T, ymax: Math.max(5, D.p.modus === 'optrekken' ? D.p.F / D.p.m1 * D.T : D.p.v0) * 1.1, series: [{naam: 'auto', kl: '#c2410c', pts: D.hist[0]}, {naam: 'vrachtwagen', kl: '#1d4fd8', pts: D.hist[1], dash: '10 6'}]}); },
+  uitlees(D) { const vb = D.verberg || {}; return [['t', `${G(D.t, 1)} s`], ...['v auto', 'v vrachtwagen'].map((naam, i) => [naam, vb.v ? '?' : `${G(D.st[i].v, 1)} m/s`]).filter((x, i) => trek.telt(D, i)), ['F', vb.F ? '?' : N(D.p.F)]]; },
+  grafiek(D) { if (D.verberg?.v) return grafiek({leeg: 'De grafiek verschijnt na je antwoord.'}); grafiek({xnaam: 't (s)', ynaam: 'v (m/s)', xmax: D.T, ymax: Math.max(5, D.p.modus === 'optrekken' ? trek.a(D, D.alleen ?? 0) * D.T : D.p.v0) * 1.1, series: [{naam: 'auto', kl: '#c2410c', pts: D.hist[0]}, {naam: 'vrachtwagen', kl: '#1d4fd8', pts: D.hist[1], dash: '10 6'}].filter((x, i) => trek.telt(D, i))}); },
 };
 
 /* ---------- 3. puck: traagheid en van richting veranderen (bovenaanzicht) ---------- */
@@ -310,12 +316,16 @@ const arbeidD = {
   naam: 'Arbeid: duwen en hijsen',
   init(D, o) {
     D.soort = o.soort || 'kist';
-    if (D.soort === 'kist') D.p = {F: o.F ?? 200, s: o.s ?? 6}; else D.p = {m: o.m ?? 500, h: o.h ?? 12, g: o.g ?? 9.8};
-    D.x = 0; D.t = 0; D.hist = [[0, 0]];
+    if (D.soort === 'kist') D.p = {F: o.F ?? 200, s: o.s ?? 6, Fw: o.Fw ?? o.F ?? 200, m: o.m ?? 0}; else D.p = {m: o.m ?? 500, h: o.h ?? 12, g: o.g ?? 9.8};
+    D.x = 0; D.v = 0; D.t = 0; D.hist = [[0, 0]];
   },
   doel: D => D.soort === 'kist' ? D.p.s : D.p.h,
   kracht: D => D.soort === 'kist' ? D.p.F : D.p.m * D.p.g,
-  stap(D, dt) { const sp = D.soort === 'kist' ? 1 : 1.2; D.x = Math.min(arbeidD.doel(D), D.x + sp * dt); D.t += dt; if (D.x - D.hist.at(-1)[0] >= .1 || D.x >= arbeidD.doel(D)) D.hist.push([D.x, arbeidD.kracht(D) * D.x]); },
+  stap(D, dt) {
+    // Normaal een constante snelheid. Is de duwkracht groter dan de wrijving (Fw en m in de opgave), dan versnelt de kist.
+    if (D.soort === 'kist' && D.p.m) D.v += (D.p.F - D.p.Fw) / D.p.m * dt;
+    const sp = D.soort !== 'kist' ? 1.2 : D.p.m ? D.v : 1; D.x = Math.min(arbeidD.doel(D), D.x + sp * dt); D.t += dt; if (D.x - D.hist.at(-1)[0] >= .1 || D.x >= arbeidD.doel(D)) D.hist.push([D.x, arbeidD.kracht(D) * D.x]);
+  },
   klaar: D => D.x >= arbeidD.doel(D) - 1e-9,
   teken(D) {
     const F = arbeidD.kracht(D), W = F * D.x, vb = D.verberg || {};
@@ -326,23 +336,24 @@ const arbeidD = {
       w += foto('werkplaats', 0, 0, 800, gy, .46);
       for (let x = -40; x < 820; x += 80) w += `<line x1="${x}" y1="${gy}" x2="${x + 30}" y2="${gy + 72}" stroke="#b89c75" stroke-width="2"/>`;
       w += `<g class="as"><line x1="${X0}" y1="${gy + 38}" x2="${X(10)}" y2="${gy + 38}" stroke="${INK}" stroke-width="1.5"/>`;
-      for (let k = 0; k <= 10; k++) w += `<line x1="${X(k)}" y1="${gy + 30}" x2="${X(k)}" y2="${gy + 46}" stroke="${INK}"/><text x="${X(k)}" y="${gy + 64}" text-anchor="middle">${k}</text>`;
+      for (let k = 0; k <= 10; k++) w += `<line x1="${X(k)}" y1="${gy + 30}" x2="${X(k)}" y2="${gy + 46}" stroke="${INK}"/><text x="${X(k)}" y="${gy + 64}" text-anchor="middle">${vb.s ? '' : k}</text>`;
       w += `<text x="${X(10) + 18}" y="${gy + 43}" class="lbl">s (m)</text></g>`;
-      w += `<line x1="${X(D.p.s)}" y1="${gy - 100}" x2="${X(D.p.s)}" y2="${gy}" stroke="#15803d" stroke-width="2" stroke-dasharray="6 5"/><text x="${X(D.p.s)}" y="${gy - 106}" text-anchor="middle" class="scenetxt" style="font-weight:700;fill:#15803d">eindpunt</text>`;
+      if (!vb.s) w += `<line x1="${X(D.p.s)}" y1="${gy - 100}" x2="${X(D.p.s)}" y2="${gy}" stroke="#15803d" stroke-width="2" stroke-dasharray="6 5"/><text x="${X(D.p.s)}" y="${gy - 106}" text-anchor="middle" class="scenetxt" style="font-weight:700;fill:#15803d">eindpunt</text>`;
       // kist
       w += `<g transform="translate(${f1(kx)} ${gy})">${foto('kist', 0, -70, 84, 70, 1, true) || `<rect x="0" y="-70" width="84" height="70" rx="3" fill="#c6a06a" stroke="${INK}" stroke-width="2"/><path d="M0 -47 H84 M0 -23 H84" stroke="#8d6c43" stroke-width="2"/><path d="M4 -66 L80 -4 M80 -66 L4 -4" stroke="#8d6c43" stroke-width="3" opacity=".6"/>`}</g>`;
       w += duwer(kx - 14, gy, D.x / 1.2);
       w += pijl(kx, gy - 40, D.p.F * .45, 0, KL.aandrijf, `duwkracht F = ${N(D.p.F)}`, {anker: 'start', ly: -32, lx: -D.p.F * .45 - 8});
-      w += pijl(kx + 84, gy - 4, -D.p.F * .45, 0, KL.rem, `wrijvingskracht ${N(D.p.F)}`, {anker: 'start', lx: D.p.F * .45 + 14, ly: 4});
-      w += `<text x="20" y="28" class="scenetxt">duwkracht = wrijvingskracht, dus nettokracht 0 N: de kist schuift met constante snelheid</text>`;
-      w += krachtenschaal(650, 118, .45);
+      const wl = vb.Fw ? VASTE_PIJL : D.p.Fw * .45;
+      w += pijl(kx + 84, gy - 4, -wl, 0, KL.rem, `wrijvingskracht ${vb.Fw ? '?' : N(D.p.Fw)}`, {anker: 'start', lx: wl + 14, ly: 4});
+      w += `<text x="20" y="28" class="scenetxt">${vb.Fw ? 'de kist schuift met constante snelheid' : D.p.F === D.p.Fw ? 'duwkracht = wrijvingskracht, dus nettokracht 0 N: de kist schuift met constante snelheid' : `duwkracht is groter dan wrijvingskracht: de kist versnelt${vb.net ? '' : `, nettokracht ${N(D.p.F - D.p.Fw)}`}`}</text>`;
+      if (!vb.Fw) w += krachtenschaal(650, 118, .45);
     } else {
       const grond = 316, top = 70, pxm = 11.5, ly = grond - D.x * pxm, xl = 560;
       w += `<rect x="0" y="0" width="800" height="${grond}" fill="#eef4fa"/><rect x="0" y="${grond}" width="800" height="24" fill="#c9b18a"/>`;
       w += foto('bouwplaats', 0, 0, 800, grond, .45);
       w += `<rect x="640" y="${grond - D.p.h * pxm}" width="150" height="${D.p.h * pxm}" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>`;
       for (let y = grond - D.p.h * pxm + 14; y < grond - 6; y += 26) w += `<rect x="656" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/><rect x="700" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/><rect x="744" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/>`;
-      w += `<text x="715" y="${grond - D.p.h * pxm - 8}" text-anchor="middle" class="scenetxt">verdieping op ${G(D.p.h)} m</text>`;
+      w += `<text x="715" y="${grond - D.p.h * pxm - 8}" text-anchor="middle" class="scenetxt">verdieping op ${vb.h ? '?' : G(D.p.h)} m</text>`;
       w += kraanTekening(170, top, grond, xl);
       w += `<line x1="${xl}" y1="${top + 8}" x2="${xl}" y2="${f1(ly - 46)}" stroke="${INK}" stroke-width="2"/><path d="M${xl - 4} ${f1(ly - 46)} h8 v6 q0 8 -6 8" fill="none" stroke="${INK}" stroke-width="3"/>`;
       w += `<path d="M${xl} ${f1(ly - 40)} L${xl - 32} ${f1(ly - 22)} M${xl} ${f1(ly - 40)} L${xl + 32} ${f1(ly - 22)}" stroke="#5b616b" stroke-width="2"/>`;
@@ -356,14 +367,15 @@ const arbeidD = {
       w += `<text x="0" y="16" text-anchor="middle" style="font-size:12px;font-weight:700">${G(D.p.m, 0)} kg</text></g>`;
       // zo gekozen dat ook de pijl van Fz in beeld past als de last nog op de grond staat
       const np = 36 / ([2000, 5000, 10000].find(v => F <= v) || 20000);
-      w += pijl(xl + 52, ly - 14, 0, -F * np, KL.hijs, `hijskracht ${N(F)}`, {anker: 'start', lx: 8, ly: 4});
-      w += pijl(xl, ly - 14, 0, F * np, KL.zw, `F<tspan baseline-shift="sub" style="font-size:9px">z</tspan> = m · g = ${N(F)}`, {anker: 'end', lx: -46, ly: -F * np / 2});
-      w += krachtenschaal(640, 24, np);
+      const kl = vb.F ? 26 : F * np;
+      w += pijl(xl + 52, ly - 14, 0, -kl, KL.hijs, `hijskracht ${vb.F ? '?' : N(F)}`, {anker: 'start', lx: 8, ly: 4});
+      w += pijl(xl, ly - 14, 0, kl, KL.zw, `F<tspan baseline-shift="sub" style="font-size:9px">z</tspan> = m · g = ${vb.F ? '?' : N(F)}`, {anker: 'end', lx: -46, ly: -kl / 2});
+      if (!vb.F) w += krachtenschaal(640, 24, np);
       // meetlat
       w += `<g class="as"><line x1="${xl + 90}" y1="${grond}" x2="${xl + 90}" y2="${grond - 20 * pxm}" stroke="${INK}" stroke-width="1.5"/>`;
-      for (let k = 0; k <= 20; k += 2) w += `<line x1="${xl + 90}" y1="${f1(grond - k * pxm)}" x2="${xl + (k % 4 ? 96 : 100)}" y2="${f1(grond - k * pxm)}" stroke="${INK}"/>${k % 4 ? '' : `<text x="${xl + 104}" y="${f1(grond - k * pxm + 5)}" style="font-size:12px">${k}</text>`}`;
+      for (let k = 0; k <= 20; k += 2) w += `<line x1="${xl + 90}" y1="${f1(grond - k * pxm)}" x2="${xl + (k % 4 ? 96 : 100)}" y2="${f1(grond - k * pxm)}" stroke="${INK}"/>${k % 4 || vb.h ? '' : `<text x="${xl + 104}" y="${f1(grond - k * pxm + 5)}" style="font-size:12px">${k}</text>`}`;
       w += `<text x="${xl + 86}" y="${grond - 20 * pxm - 8}" class="lbl" style="font-size:12px">h (m)</text></g>`;
-      w += `<text x="20" y="28" class="scenetxt">hijskracht = zwaartekracht: de last gaat met constante snelheid omhoog</text>`;
+      w += `<text x="20" y="28" class="scenetxt">${vb.F ? '' : 'hijskracht = zwaartekracht: '}de last gaat met constante snelheid omhoog</text>`;
     }
     // arbeid-teller
     const Wmax = F * arbeidD.doel(D), bw = 300 * W / Wmax;
@@ -371,7 +383,7 @@ const arbeidD = {
     if (D.soort === 'kraan') w += `<text x="10" y="64" class="scenetxt">${vb.W ? '' : `E<tspan baseline-shift="sub" style="font-size:10px">z</tspan> = m · g · h = ${J(D.p.m * D.p.g * D.x)}: de arbeid is opgeslagen als zwaarte-energie`}</text>`;
     return w + '</g>';
   },
-  uitlees(D) { const F = arbeidD.kracht(D), vb = D.verberg || {}; return D.soort === 'kist' ? [['kracht F', N(F)], ['afstand s', `${G(D.x, 1)} m`], ['arbeid W', vb.W ? '?' : J(F * D.x)], ['soort', 'duwen']] : [['hijskracht', N(F)], ['hoogte h', `${G(D.x, 1)} m`], ['arbeid W', vb.W ? '?' : J(F * D.x)], ['zwaarte-energie', vb.W ? '?' : J(F * D.x)]]; },
+  uitlees(D) { const F = arbeidD.kracht(D), vb = D.verberg || {}; return D.soort === 'kist' ? [['kracht F', N(F)], ['afstand s', vb.s ? '?' : `${G(D.x, 1)} m`], ['arbeid W', vb.W ? '?' : J(F * D.x)], ['soort', 'duwen']] : [['hijskracht', vb.F ? '?' : N(F)], ['hoogte h', vb.h ? '?' : `${G(D.x, 1)} m`], ['arbeid W', vb.W ? '?' : J(F * D.x)], ['zwaarte-energie', vb.W ? '?' : J(F * D.x)]]; },
   grafiek(D) { const F = arbeidD.kracht(D), sMax = D.soort === 'kist' ? 10 : 20; if (D.verberg?.W) return grafiek({leeg: 'De grafiek verschijnt na je antwoord.'}); grafiek({xnaam: D.soort === 'kist' ? 's (m)' : 'h (m)', ynaam: 'W (J)', xmax: sMax, ymax: F * sMax, series: [{naam: 'arbeid', kl: KL.W, pts: D.hist}]}); },
 };
 
@@ -406,7 +418,7 @@ const val = {
     D.st.forEach((st, i) => {
       const y = top - 14 + st.y * pxm;
       w += `<g transform="translate(${bx[i]} ${f1(y + 14)})">${teken('bal', {straal: 14, kleur: kl[i], wiel: st.y * 1.5})}</g>`;
-      w += `<text x="${bx[i]}" y="${f1(Math.max(top - 34, y - 24))}" text-anchor="middle" style="font-size:12px;font-weight:700">${een ? '' : 'AB'[i] + ': '}${G(P.m[i])} kg</text>`;
+      w += `<text x="${bx[i]}" y="${f1(Math.max(top - 34, y - 24))}" text-anchor="middle" style="font-size:12px;font-weight:700">${een ? '' : 'AB'[i] + ': '}${vb.m ? '?' : G(P.m[i])} kg</text>`;
     });
     // energiestaven
     const E = D.st.map((st, i) => M.valEnergie(st, val.pp(D, i))), Emax = Math.max(...E.map(e => e.E0)), H = 210, by = 280;
@@ -424,7 +436,7 @@ const val = {
     if (P.lucht) w += `<text x="790" y="${grond + 26}" text-anchor="end" class="scenetxt" style="font-size:12px">met luchtwrijving: een deel wordt warmte</text>`;
     return w;
   },
-  uitlees(D) { const vb = D.verberg || {}, een = D.st.length === 1; return [['t', `${G(D.t, 2)} s`], [een ? 'snelheid' : 'v bal A', vb.v ? '?' : `${G(D.st[0].v, 1)} m/s`], een ? ['massa', `${G(D.p.m[0])} kg`] : ['v bal B', vb.v ? '?' : `${G(D.st[1].v, 1)} m/s`], ['gevallen', `${G(D.st[0].y, 1)} m`]]; },
+  uitlees(D) { const vb = D.verberg || {}, een = D.st.length === 1; return [['t', `${G(D.t, 2)} s`], [een ? 'snelheid' : 'v bal A', vb.v ? '?' : `${G(D.st[0].v, 1)} m/s`], een ? ['massa', vb.m ? '?' : `${G(D.p.m[0])} kg`] : ['v bal B', vb.v ? '?' : `${G(D.st[1].v, 1)} m/s`], ['gevallen', `${G(D.st[0].y, 1)} m`]]; },
   grafiek(D) { if (D.verberg?.v) return grafiek({leeg: 'De grafiek verschijnt na je antwoord.'}); const T = Math.sqrt(2 * D.p.h / D.p.g) * (D.p.lucht ? 1.4 : 1.05); grafiek({xnaam: 't (s)', ynaam: 'v (m/s)', xmax: T, ymax: M.snelheidUitHoogte(D.p.h, D.p.g) * 1.1, series: D.hist.length === 1 ? [{naam: 'de bal', kl: '#c28a00', pts: D.hist[0]}] : [{naam: 'bal A', kl: '#c28a00', pts: D.hist[0]}, {naam: 'bal B', kl: '#5b616b', pts: D.hist[1], dash: '10 6'}]}); },
 };
 
@@ -457,10 +469,10 @@ const pijp = {
     for (let k = 1; k < 8; k++) { const p = BAAN.pos(BAAN.L * k / 8); w += `<line x1="${f1(X(p.x))}" y1="${f1(Y(p.y) + 3)}" x2="${f1(X(p.x))}" y2="${GY}" stroke="#b89c75" stroke-width="2"/>`; }
     w += `<path d="M${f1(X(-BAAN.vlak / 2 - BAAN.R))} ${f1(Y(BAAN.R))} h-2 M${f1(X(BAAN.vlak / 2 + BAAN.R))} ${f1(Y(BAAN.R))}" stroke="#5b616b" stroke-width="6"/>`;
     // starthoogte
-    w += `<line x1="20" y1="${f1(Y(D.h0))}" x2="780" y2="${f1(Y(D.h0))}" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6" opacity=".8"/><text x="${CX}" y="${f1(Y(D.h0) - 6)}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#c2410c;paint-order:stroke;stroke:#eef4fa;stroke-width:4px">starthoogte ${G(D.h0, 1)} m</text>`;
+    if (!vb.h) w += `<line x1="20" y1="${f1(Y(D.h0))}" x2="780" y2="${f1(Y(D.h0))}" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6" opacity=".8"/><text x="${CX}" y="${f1(Y(D.h0) - 6)}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#c2410c;paint-order:stroke;stroke:#eef4fa;stroke-width:4px">starthoogte ${G(D.h0, 1)} m</text>`;
     // hoogteschaal
     w += `<g class="as"><line x1="24" y1="${GY}" x2="24" y2="${f1(Y(3.5))}" stroke="${INK}" stroke-width="1.5"/>`;
-    for (let k = 0; k <= 3.5 + 1e-9; k += .5) w += `<line x1="24" y1="${f1(Y(k))}" x2="${k % 1 ? 30 : 34}" y2="${f1(Y(k))}" stroke="${INK}"/>${k % 1 ? '' : `<text x="38" y="${f1(Y(k) + 5)}" style="font-size:12px">${k}</text>`}`;
+    for (let k = 0; k <= 3.5 + 1e-9; k += .5) w += `<line x1="24" y1="${f1(Y(k))}" x2="${k % 1 ? 30 : 34}" y2="${f1(Y(k))}" stroke="${INK}"/>${k % 1 || vb.h ? '' : `<text x="38" y="${f1(Y(k) + 5)}" style="font-size:12px">${k}</text>`}`;
     w += `<text x="20" y="${f1(Y(3.5) - 10)}" class="lbl" style="font-size:12px">h (m)</text></g>`;
     // de skater
     const p = BAAN.pos(D.st.s), r = D.st.v < -1e-3 ? -1 : 1;
@@ -478,7 +490,7 @@ const pijp = {
     w += `</g>`;
     return w;
   },
-  uitlees(D) { const e = M.pijpEnergie(D.st, D.p, BAAN, D.E0), vb = D.verberg || {}; return [['hoogte', `${G(e.h, 2)} m`], ['snelheid', vb.v ? '?' : `${G(Math.abs(D.st.v), 2)} m/s`], ['massa', `${G(D.p.m, 0)} kg`], ['wrijving', WR[D.p.wrKey][0]]]; },
+  uitlees(D) { const e = M.pijpEnergie(D.st, D.p, BAAN, D.E0), vb = D.verberg || {}; return [['hoogte', vb.h ? '?' : `${G(e.h, 2)} m`], ['snelheid', vb.v ? '?' : `${G(Math.abs(D.st.v), 2)} m/s`], ['massa', `${G(D.p.m, 0)} kg`], ['wrijving', WR[D.p.wrKey][0]]]; },
   grafiek(D) { if (D.verberg?.E) return grafiek({leeg: 'De grafiek verschijnt na je antwoord.'}); grafiek({xnaam: 't (s)', ynaam: 'E (J)', xmax: Math.max(8, Math.ceil(D.t / 4) * 4), ymax: D.E0 * 1.08, series: [{naam: 'zwaarte-energie', kl: KL.Ez, pts: D.hist.Ez}, {naam: 'bewegingsenergie', kl: KL.Ek, pts: D.hist.Ek}, {naam: 'warmte', kl: KL.Q, pts: D.hist.Q, dash: '8 5'}]}); },
 };
 
@@ -597,13 +609,13 @@ const MAAK = {
   },
   3() {
     const q = kies([
-      ['Een lege en een volle vrachtwagen trekken op met dezelfde nettokracht. Welke versnelt het snelst?', ['de lege vrachtwagen', 'de volle vrachtwagen', 'ze versnellen even snel'], 0, 'Welke heeft de kleinste massa?', 'De lege vrachtwagen heeft minder massa en dus minder traagheid. Met dezelfde nettokracht krijgt hij een grotere versnelling (a = F / m).', ['trek', {m1: 1200, m2: 12000}]],
+      ['Een lege en een volle vrachtwagen trekken op met dezelfde nettokracht. Welke versnelt het snelst?', ['de lege vrachtwagen', 'de volle vrachtwagen', 'ze versnellen even snel'], 0, 'Welke heeft de kleinste massa?', 'De lege vrachtwagen heeft minder massa en dus minder traagheid. Met dezelfde nettokracht krijgt hij een grotere versnelling (a = F / m).', ['trek', {m1: 1200, m2: 12000, verberg: {a: 1}}]],
       ['Wat betekent traagheid?', ['Hoe moeilijk het is om de snelheid of de bewegingsrichting van een voorwerp te veranderen.', 'Hoe langzaam een voorwerp beweegt.', 'Hoe lang een voorwerp doorrolt als de motor uit staat.'], 0, 'Het gaat om veranderen van snelheid of richting.', 'Traagheid geeft aan hoe moeilijk het is om de snelheid of de bewegingsrichting te veranderen. Hoe groter de massa, hoe groter de traagheid.', ['trek', {}]],
-      ['Een auto en een vrachtwagen rijden even hard. Ze remmen met dezelfde remkracht. Welke heeft de langste remweg?', ['de vrachtwagen', 'de auto', 'ze hebben dezelfde remweg'], 0, 'Welke heeft de grootste massa?', 'De vrachtwagen heeft een veel grotere massa. Met dezelfde remkracht is zijn vertraging veel kleiner, dus zijn remweg is langer.', ['trek', {modus: 'afremmen', F: 9000}]],
+      ['Een auto en een vrachtwagen rijden even hard. Ze remmen met dezelfde remkracht. Welke heeft de langste remweg?', ['de vrachtwagen', 'de auto', 'ze hebben dezelfde remweg'], 0, 'Welke heeft de grootste massa?', 'De vrachtwagen heeft een veel grotere massa. Met dezelfde remkracht is zijn vertraging veel kleiner, dus zijn remweg is langer.', ['trek', {modus: 'afremmen', F: 9000, verberg: {a: 1}}]],
       ['Een puck glijdt over glad ijs. Er werkt (bijna) geen kracht op. Wat doet de puck?', ['Hij gaat rechtdoor met constante snelheid.', 'Hij gaat steeds langzamer tot hij stilstaat.', 'Hij gaat steeds sneller.'], 0, 'Zonder nettokracht verandert de snelheid niet.', 'Zonder nettokracht blijft de snelheid gelijk: de puck gaat rechtdoor met constante snelheid.', ['puck', {vx: 140, vy: 0, x: 120}]],
       ['Je geeft een glijdende puck een duw van opzij. Wat gebeurt er?', ['Hij verandert van richting.', 'Hij gaat alleen sneller in dezelfde richting.', 'Er gebeurt niets.'], 0, 'De kracht werkt niet in de bewegingsrichting, maar van opzij.', 'Een nettokracht van opzij laat een voorwerp van richting veranderen.', ['puck', {vx: 150, vy: 0, x: 100, y: 230, script: [[1, 0, -1]]}]],
-      ['Een auto rijdt 80 km/h. De nettokracht is 0 N. Wat gebeurt er met de snelheid?', ['Die blijft 80 km/h.', 'Die neemt af.', 'Die neemt toe.'], 0, 'Nettokracht 0 N betekent a = 0 m/s².', 'Als de nettokracht 0 N is, is de versnelling 0 m/s². De snelheid blijft 80 km/h.', ['rit', {vt: 'auto', v: 22.2, vast: {Fa: 400, Fl: 260, Fr: 140}}]],
-      ['Wanneer is de versnelling a = 0 m/s²?', ['als de nettokracht 0 N is', 'als de aandrijfkracht 0 N is', 'als de massa heel groot is'], 0, 'Kijk naar F = m · a.', 'a = F / m. Als de nettokracht 0 N is, is ook a = 0 m/s²: de snelheid blijft gelijk.', ['rit', {vt: 'fietser', v: 6, vast: {Fa: 16, Fl: 11, Fr: 5}}]],
+      ['Een auto rijdt 80 km/h. De nettokracht is 0 N. Wat gebeurt er met de snelheid?', ['Die blijft 80 km/h.', 'Die neemt af.', 'Die neemt toe.'], 0, 'Nettokracht 0 N betekent a = 0 m/s².', 'Als de nettokracht 0 N is, is de versnelling 0 m/s². De snelheid blijft 80 km/h.', ['rit', {vt: 'auto', v: 22.2, vast: {Fa: 400, Fl: 260, Fr: 140}, verberg: {soort: 1}}]],
+      ['Wanneer is de versnelling a = 0 m/s²?', ['als de nettokracht 0 N is', 'als de aandrijfkracht 0 N is', 'als de massa heel groot is'], 0, 'Kijk naar F = m · a.', 'a = F / m. Als de nettokracht 0 N is, is ook a = 0 m/s²: de snelheid blijft gelijk.', ['rit', {vt: 'fietser', v: 6, vast: {Fa: 16, Fl: 11, Fr: 5}, verberg: {net: 1}}]],
       ['Welk voorwerp heeft de grootste traagheid?', ['een volgeladen vrachtwagen', 'een fietser', 'een tennisbal'], 0, 'Traagheid hangt af van de massa.', 'Hoe groter de massa, hoe groter de traagheid. De volle vrachtwagen heeft de grootste massa.', ['trek', {m2: 40000}]],
       ['Een auto remt hard. Waarom schuift een tas op de achterbank naar voren?', ['De tas heeft traagheid: hij beweegt door met de oude snelheid.', 'De remkracht duwt de tas naar voren.', 'De luchtwrijving duwt de tas naar voren.'], 0, 'Werkt er een kracht naar voren op de tas?', 'Op de tas werkt geen kracht naar voren. Door zijn traagheid beweegt hij gewoon door met de oude snelheid, terwijl de auto afremt.', ['trek', {modus: 'afremmen'}]],
     ]);
@@ -612,19 +624,19 @@ const MAAK = {
   4() {
     const vorm = kies(['a', 'F', 'm', 'twee', 'rem']);
     if (vorm === 'a') { const c = kies([['Een scooter met berijder', 180, 540], ['Een auto', 1200, 3000], ['Een vrachtwagen', 15000, 7500], ['Een fietser met fiets', 90, 135]]), a = c[2] / c[1];
-      return {ask: `${c[0]} (m = ${G(c[1], 0)} kg) trekt op met een nettokracht van ${G(c[2], 0)} N.`, big: 'Bereken de versnelling.', t: `a = ${G(c[2], 0)} / ${G(c[1], 0)} = ${G(a)} m/s²`, beeld: {deel: 'trek', o: {F: Math.min(12000, c[2]), m1: c[1] < 2000 ? Math.max(800, c[1]) : 1200, m2: c[1] >= 2000 ? c[1] : 12000, verberg: {a: 1}}},
+      return {ask: `${c[0]} (m = ${G(c[1], 0)} kg) trekt op met een nettokracht van ${G(c[2], 0)} N.`, big: 'Bereken de versnelling.', t: `a = ${G(c[2], 0)} / ${G(c[1], 0)} = ${G(a)} m/s²`, beeld: {deel: 'trek', o: {F: Math.min(12000, c[2]), m1: c[1] < 2000 ? Math.max(800, c[1]) : 1200, m2: c[1] >= 2000 ? c[1] : 12000, verberg: {a: 1, v: 1}}},
         stappen: [num('a in m/s²', a, 'm/s²', 'Schrijf F = m · a om: a = F / m.', `a = ${G(c[2], 0)} / ${G(c[1], 0)} = ${G(a)} m/s².`)]}; }
     if (vorm === 'F') { const m = kies([800, 1000, 1200, 1500]), a = kies([1.5, 2, 2.5, 3]);
-      return {ask: `Een auto van ${G(m, 0)} kg versnelt met ${G(a)} m/s².`, big: 'Hoe groot is de nettokracht op de auto?', t: `F = ${m} × ${G(a)} = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {F: m * a, m1: m, verberg: {a: 1}}},
+      return {ask: `Een auto van ${G(m, 0)} kg versnelt met ${G(a)} m/s².`, big: 'Hoe groot is de nettokracht op de auto?', t: `F = ${m} × ${G(a)} = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {F: m * a, m1: m, verberg: {a: 1, F: 1}}},
         stappen: [num('F in N', m * a, 'N', 'F = m · a.', `F = ${G(m, 0)} × ${G(a)} = ${G(m * a, 0)} N.`)]}; }
     if (vorm === 'm') { const a = kies([.5, .8, 1, 1.25]), m = kies([8000, 10000, 12000, 16000]), F = a * m;
-      return {ask: `Een vrachtwagen krijgt een nettokracht van ${G(F, 0)} N. De versnelling is ${G(a)} m/s².`, big: 'Hoe groot is de massa van de vrachtwagen?', t: `m = ${G(F, 0)} / ${G(a)} = ${G(m, 0)} kg`, beeld: {deel: 'trek', o: {F: Math.min(12000, F), m2: m, verberg: {a: 1}}},
+      return {ask: `Een vrachtwagen krijgt een nettokracht van ${G(F, 0)} N. De versnelling is ${G(a)} m/s².`, big: 'Hoe groot is de massa van de vrachtwagen?', t: `m = ${G(F, 0)} / ${G(a)} = ${G(m, 0)} kg`, beeld: {deel: 'trek', o: {F, m2: m, alleen: 1, verberg: {a: 1, m: 1}}},
         stappen: [num('m in kg', m, 'kg', 'Schrijf F = m · a om: m = F / a.', `m = ${G(F, 0)} / ${G(a)} = ${G(m, 0)} kg.`)]}; }
     if (vorm === 'twee') { const m = kies([900, 1000, 1200]), ve = kies([15, 20, 25]), t = kies([5, 8, 10]), a = ve / t;
-      return {ask: `Een auto van ${G(m, 0)} kg trekt in ${t} s op van 0 tot ${ve} m/s.`, big: 'Bereken de versnelling en daarna de nettokracht.', t: `a = ${G(a)} m/s², F = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {F: m * a, m1: m, verberg: {a: 1}}},
+      return {ask: `Een auto van ${G(m, 0)} kg trekt in ${t} s op van 0 tot ${ve} m/s.`, big: 'Bereken de versnelling en daarna de nettokracht.', t: `a = ${G(a)} m/s², F = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {F: m * a, m1: m, verberg: {a: 1, F: 1}}},
         stappen: [num('a in m/s²', a, 'm/s²', 'a = Δv / t.', `a = ${ve} / ${t} = ${G(a)} m/s².`), num('F in N', m * a, 'N', 'F = m · a.', `F = ${G(m, 0)} × ${G(a)} = ${G(m * a, 0)} N.`)]}; }
     const m = kies([10000, 12000, 15000]), vb = kies([15, 20]), t = kies([8, 10]), a = vb / t;
-    return {ask: `Een vrachtwagen van ${G(m, 0)} kg remt in ${t} s af van ${vb} m/s tot stilstand.`, big: 'Bereken de vertraging en de remkracht (de nettokracht).', t: `a = ${G(a)} m/s², F = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {modus: 'afremmen', v0: vb, F: Math.min(12000, m * a), m2: m, verberg: {a: 1}}},
+    return {ask: `Een vrachtwagen van ${G(m, 0)} kg remt in ${t} s af van ${vb} m/s tot stilstand.`, big: 'Bereken de vertraging en de remkracht (de nettokracht).', t: `a = ${G(a)} m/s², F = ${G(m * a, 0)} N`, beeld: {deel: 'trek', o: {modus: 'afremmen', v0: vb, F: m * a, m2: m, alleen: 1, verberg: {a: 1, F: 1, v: 1}}},
       stappen: [num('vertraging a in m/s²', a, 'm/s²', 'a = Δv / t, met Δv = v_b − 0.', `a = ${vb} / ${t} = ${G(a)} m/s².`), num('F in N', m * a, 'N', 'F = m · a.', `F = ${G(m, 0)} × ${G(a)} = ${G(m * a, 0)} N.`)]};
   },
   5() {
@@ -633,13 +645,13 @@ const MAAK = {
       return {ask: `Iemand duwt een kist ${s} m over de vloer met een kracht van ${F} N.`, big: 'Bereken de arbeid.', t: `W = ${F} × ${s} = ${F * s} J`, beeld: {deel: 'arbeid', o: {soort: 'kist', F, s, verberg: {W: 1}}},
         stappen: [num('W in J', F * s, 'J', 'W = F · s, met F in N en s in m.', `W = ${F} × ${s} = ${F * s} J.`)]}; }
     if (vorm === 'hijs') { const m = kies([200, 400, 500, 800, 1000]), h = kies([5, 8, 10, 12, 15]), F = m * 10;
-      return {ask: `Een kraan hijst een pallet stenen van ${m} kg met constante snelheid ${h} m omhoog. ${gTxt(10)}`, big: 'Bereken de hijskracht en de arbeid.', t: `F = ${G(F, 0)} N, W = ${G(F * h, 0)} J`, beeld: {deel: 'arbeid', o: {soort: 'kraan', m, h, g: 10, verberg: {W: 1}}},
+      return {ask: `Een kraan hijst een pallet stenen van ${m} kg met constante snelheid ${h} m omhoog. ${gTxt(10)}`, big: 'Bereken de hijskracht en de arbeid.', t: `F = ${G(F, 0)} N, W = ${G(F * h, 0)} J`, beeld: {deel: 'arbeid', o: {soort: 'kraan', m, h, g: 10, verberg: {W: 1, F: 1}}},
         stappen: [num('Hijskracht F in N', F, 'N', 'Bij hijzen met constante snelheid is de hijskracht gelijk aan de zwaartekracht: F = m · g.', `F = ${m} × 10 = ${G(F, 0)} N.`), num('W in J', F * h, 'J', 'W = F · s, met s = de hoogte.', `W = ${G(F, 0)} × ${h} = ${G(F * h, 0)} J.`)]}; }
     if (vorm === 'fiets') { const F = kies([15, 20, 25]), km = kies([2, 3, 5]);
       return {ask: `Een fietser rijdt met constante snelheid ${km} km. De aandrijfkracht is ${F} N.`, big: 'Bereken de arbeid die de fietser verricht.', t: `W = ${F} × ${km * 1000} = ${G(F * km * 1000, 0)} J`, beeld: {deel: 'rit', o: {vt: 'fietser', v: 7, vast: {Fa: F, Fl: F - 5, Fr: 5}}},
         stappen: [num('s in m', km * 1000, 'm', '1 km = 1000 m.', `${km} km = ${km * 1000} m.`), num('W in J', F * km * 1000, 'J', 'W = F · s.', `W = ${F} × ${km * 1000} = ${G(F * km * 1000, 0)} J.`)]}; }
     if (vorm === 'terug') { const F = kies([200, 250, 300, 400]), s = kies([3, 4, 5, 6]);
-      return {ask: `Iemand verricht ${F * s} J arbeid door een kist met een kracht van ${F} N te duwen.`, big: 'Over welke afstand is de kist geduwd?', t: `s = ${F * s} / ${F} = ${s} m`, beeld: {deel: 'arbeid', o: {soort: 'kist', F, s, verberg: {W: 1}}},
+      return {ask: `Iemand verricht ${F * s} J arbeid door een kist met een kracht van ${F} N te duwen.`, big: 'Over welke afstand is de kist geduwd?', t: `s = ${F * s} / ${F} = ${s} m`, beeld: {deel: 'arbeid', o: {soort: 'kist', F, s, verberg: {W: 1, s: 1}}},
         stappen: [num('s in m', s, 'm', 'Schrijf W = F · s om: s = W / F.', `s = ${F * s} / ${F} = ${s} m.`)]}; }
     return mcVraag(['In welke situatie verricht je géén arbeid?', ['Je houdt een zware tas stil vast.', 'Je tilt een tas op van de grond.', 'Je duwt een kist over de vloer.'], 0, 'Arbeid = kracht × afgelegde afstand.', 'Als de tas niet beweegt, is de afstand 0 m. Dan is W = F · 0 = 0 J.'], {deel: 'arbeid', o: {soort: 'kraan', m: 300, h: 6}});
   },
@@ -652,10 +664,10 @@ const MAAK = {
       return {ask: `Een bal van ${G(m)} kg ligt bovenop een toren van ${h} m. ${gTxt(g)}`, big: 'Bereken de zwaarte-energie van de bal ten opzichte van de grond.', t: `E_z = ${G(m)} × ${G(g)} × ${h} = ${G(E, 1)} J`, beeld: {deel: 'val', o: {een: true, m1: m, h, g, verberg: {E: 1, v: 1}}},
         stappen: [num('E_z in J', E, 'J', 'E_z = m · g · h.', `E_z = ${G(m)} × ${G(g)} × ${h} = ${G(E, 1)} J.`)]}; }
     if (vorm === 'appel') { const gr = kies([150, 200, 250]), h = kies([2, 3, 4]), m = gr / 1000, E = m * 10 * h;
-      return {ask: `Een appel van ${gr} g hangt ${h} m boven de grond. ${gTxt(10)}`, big: 'Bereken de zwaarte-energie van de appel.', t: `E_z = ${G(m, 3)} × 10 × ${h} = ${G(E)} J`, beeld: {deel: 'val', o: {een: true, m1: m, h: Math.max(5, h), g: 10, verberg: {E: 1, v: 1}}},
+      return {ask: `Een appel van ${gr} g hangt ${h} m boven de grond. ${gTxt(10)}`, big: 'Bereken de zwaarte-energie van de appel.', t: `E_z = ${G(m, 3)} × 10 × ${h} = ${G(E)} J`, beeld: {deel: 'val', o: {een: true, m1: m, h: Math.max(5, h), g: 10, verberg: {E: 1, v: 1, m: 1}}},
         stappen: [num('m in kg', m, 'kg', '1 kg = 1000 g.', `${gr} g = ${G(m, 3)} kg.`, .001), num('E_z in J', E, 'J', 'E_z = m · g · h.', `E_z = ${G(m, 3)} × 10 × ${h} = ${G(E)} J.`)]}; }
     const m = kies([2, 4, 5, 8]), h = kies([1.5, 2, 2.5]), E = m * 10 * h;
-    return {ask: `Een doos van ${m} kg staat op een plank. Hij heeft ${G(E)} J zwaarte-energie ten opzichte van de vloer. ${gTxt(10)}`, big: 'Hoe hoog hangt de plank?', t: `h = ${G(E)} / (${m} × 10) = ${G(h)} m`, beeld: {deel: 'arbeid', o: {soort: 'kraan', m, h, g: 10, verberg: {W: 1}}},
+    return {ask: `Een doos van ${m} kg staat op een plank. Hij heeft ${G(E)} J zwaarte-energie ten opzichte van de vloer. ${gTxt(10)}`, big: 'Hoe hoog hangt de plank?', t: `h = ${G(E)} / (${m} × 10) = ${G(h)} m`, beeld: {deel: 'arbeid', o: {soort: 'kraan', m, h, g: 10, verberg: {W: 1, h: 1}}},
       stappen: [num('h in m', h, 'm', 'Schrijf E_z = m · g · h om: h = E_z / (m · g).', `h = ${G(E)} / (${m} × 10) = ${G(h)} m.`)]};
   },
   7() {
@@ -664,7 +676,7 @@ const MAAK = {
       return {ask: `${c[0]} (m = ${G(c[1])} kg) heeft een snelheid van ${c[2]} m/s.`, big: 'Bereken de bewegingsenergie.', t: `E_k = 0,5 × ${G(c[1])} × ${c[2]}² = ${G(E, 1)} J`, beeld: {deel: 'pijp', o: {m: Math.max(20, Math.min(100, c[1])), h: 2.5}},
         stappen: [num('E_k in J', E, 'J', 'E_k = ½ · m · v². Eerst v², dan × m, dan × 0,5.', `E_k = 0,5 × ${G(c[1])} × ${c[2]}² = 0,5 × ${G(c[1])} × ${c[2] ** 2} = ${G(E, 1)} J.`)]}; }
     if (vorm === 'kmh') { const m = kies([800, 1000, 1200]), k = kies([36, 54, 72, 90]), v = k / 3.6, E = .5 * m * v * v;
-      return {ask: `Een auto van ${m} kg rijdt ${k} km/h.`, big: 'Bereken de bewegingsenergie.', t: `${k} km/h = ${G(v)} m/s, E_k = ${G(E, 0)} J`, beeld: {deel: 'rit', o: {vt: 'auto', v, vast: {Fa: 300, Fl: 180, Fr: 120}}},
+      return {ask: `Een auto van ${m} kg rijdt ${k} km/h.`, big: 'Bereken de bewegingsenergie.', t: `${k} km/h = ${G(v)} m/s, E_k = ${G(E, 0)} J`, beeld: {deel: 'rit', o: {vt: 'auto', v, vast: {Fa: 300, Fl: 180, Fr: 120}, verberg: {ms: 1}}},
         stappen: [num('v in m/s', v, 'm/s', 'Van km/h naar m/s: deel door 3,6.', `${k} / 3,6 = ${G(v)} m/s.`, .01), num('E_k in J', E, 'J', 'E_k = ½ · m · v², met v in m/s.', `E_k = 0,5 × ${m} × ${G(v)}² = ${G(E, 0)} J.`)]}; }
     if (vorm === 'twee') return mcVraag(['Een auto gaat twee keer zo hard rijden. Hoeveel keer zo groot wordt de bewegingsenergie?', ['4 keer zo groot', '2 keer zo groot', 'even groot'], 0, 'In E_k = ½ · m · v² staat v in het kwadraat.', 'v staat in het kwadraat: 2² = 4. De bewegingsenergie wordt 4 keer zo groot. Daarom is hard rijden zo gevaarlijk.'], {deel: 'rit', o: {vt: 'auto', Fa: 900}});
     return mcVraag(['Een lege en een volle vrachtwagen rijden even hard. De volle heeft twee keer zoveel massa. Hoe groot is zijn bewegingsenergie?', ['2 keer zo groot', '4 keer zo groot', 'even groot'], 0, 'In E_k = ½ · m · v² staat m niet in het kwadraat.', 'E_k is evenredig met de massa: twee keer zoveel massa geeft twee keer zoveel bewegingsenergie.'], {deel: 'trek', o: {}});
@@ -682,7 +694,7 @@ const MAAK = {
         stappen: [mc('Welke bal heeft vlak boven de grond de grootste snelheid?', ['bal A', 'bal B', 'ze zijn even snel'], 'ze zijn even snel', 'Reken v uit met m · g · h = ½ · m · v². Wat gebeurt er met m?', 'In m · g · h = ½ · m · v² valt de massa weg: v = √(2 · g · h). Beide ballen zijn even snel.'),
           num('E_k van bal B vlak boven de grond in J', E2, 'J', 'E_k onder = E_z boven = m · g · h.', `E_k = ${m2} × 10 × ${h} = ${G(E2, 0)} J. Bal A heeft maar ${G(E1, 0)} J: tien keer zo weinig.`)]}; }
     const m = kies([40, 50, 60]), v = kies([5, 6, 7]), g = 10, E = .5 * m * v * v, h = E / (m * g);
-    return {ask: `Een skateboarder (m = ${m} kg) rijdt onderin een halfpipe met ${v} m/s. Verwaarloos de wrijving. ${gTxt(g)}`, big: 'Hoe hoog komt hij aan de andere kant?', t: `E_k = ${G(E, 0)} J → h = ${G(h)} m`, beeld: {deel: 'pijp', o: {m, h: Math.min(3.5, h), g, verberg: {E: 1, v: 1}}},
+    return {ask: `Een skateboarder (m = ${m} kg) rijdt onderin een halfpipe met ${v} m/s. Verwaarloos de wrijving. ${gTxt(g)}`, big: 'Hoe hoog komt hij aan de andere kant?', t: `E_k = ${G(E, 0)} J → h = ${G(h)} m`, beeld: {deel: 'pijp', o: {m, h: Math.min(3.5, h), g, verberg: {E: 1, v: 1, h: 1}}},
       stappen: [num('E_k onderin in J', E, 'J', 'E_k = ½ · m · v².', `E_k = 0,5 × ${m} × ${v}² = ${G(E, 0)} J.`), num('h in m', h, 'm', 'Bovenaan is alle bewegingsenergie zwaarte-energie: h = E_z / (m · g).', `h = ${G(E, 0)} / (${m} × 10) = ${G(h)} m.`, .02)]};
   },
 };
@@ -692,12 +704,12 @@ MAAK[11] = () => {
   const vt = kies(['auto', 'auto', 'fietser']), A = vt === 'auto' ? {k: kies([.3, .4, .5]), R: kies([150, 200, 250]), vs: [10, 20, 30, 40], m: kies([900, 1000, 1200]), naam: 'een auto'} : {k: kies([.2, .25]), R: kies([4, 5, 6]), vs: [4, 6, 8, 10], m: kies([75, 80, 90]), naam: 'een wielrenner met fiets'};
   const Fl = v => A.k * v * v, rij = A.vs.map(v => [v, G(Fl(v), 0)]), vorm = kies(['top', 'som', 'acc', 'kwadraat']), i = rnd(1, 3), v = A.vs[i];
   const ask = `Voor ${A.naam} is de luchtwrijving gemeten bij verschillende snelheden:${tabel(['v (m/s)', 'F (N)'], rij)}De rolwrijving is steeds ${A.R} N.`;
-  const rb = (Fa, vv) => ({deel: 'rit', o: {vt, v: vv, vast: {Fa, Fl: Fl(vv), Fr: A.R}, verberg: {net: 1}}}), beeld = rb(Fl(A.vs[1]) + A.R, A.vs[1]);
+  const rb = (Fa, vv, meer = {}) => ({deel: 'rit', o: {vt, v: vv, vast: {Fa, Fl: Fl(vv), Fr: A.R}, verberg: {net: 1, ...meer}}}), beeld = rb(Fl(A.vs[1]) + A.R, A.vs[1]);
   if (vorm === 'top') { const Fa = Fl(v) + A.R;
-    return {ask: ask + ` De aandrijfkracht is ${G(Fa, 0)} N.`, big: 'Bij welke snelheid rijdt het voertuig met constante snelheid?', t: `F_a = F_w bij ${v} m/s`, beeld: rb(Fa, v),
+    return {ask: ask + ` De aandrijfkracht is ${G(Fa, 0)} N.`, big: 'Bij welke snelheid rijdt het voertuig met constante snelheid?', t: `F_a = F_w bij ${v} m/s`, beeld: rb(Fa, v, {Fl: 1, v: 1}),
       stappen: [num('Luchtwrijving bij die constante snelheid in N', Fl(v), 'N', 'Constante snelheid: aandrijfkracht = luchtwrijving + rolwrijving. Trek de rolwrijving af.', `${G(Fa, 0)} − ${A.R} = ${G(Fl(v), 0)} N.`, .5),
         num('Snelheid in m/s', v, 'm/s', 'Zoek in de tabel bij welke snelheid de luchtwrijving zo groot is.', `Bij ${v} m/s is de luchtwrijving ${G(Fl(v), 0)} N. Dan is de nettokracht 0 N: constante snelheid.`, .1)]}; }
-  if (vorm === 'som') return {ask, big: `Hoe groot is de totale tegenwerkende kracht bij ${v} m/s?`, t: `F_w = ${G(Fl(v) + A.R, 0)} N`, beeld: rb(Fl(v) + A.R, v),
+  if (vorm === 'som') return {ask, big: `Hoe groot is de totale tegenwerkende kracht bij ${v} m/s?`, t: `F_w = ${G(Fl(v) + A.R, 0)} N`, beeld: rb(Fl(v) + A.R, v, {Fa: 1}),
     stappen: [num('Totale tegenwerkende kracht in N', Fl(v) + A.R, 'N', 'Lees de luchtwrijving af en tel de rolwrijving erbij op.', `${G(Fl(v), 0)} + ${A.R} = ${G(Fl(v) + A.R, 0)} N.`, .5)]};
   if (vorm === 'acc') { const Fa = Math.round((Fl(A.vs[3]) + A.R) / 10) * 10, Fn = Fa - Fl(v) - A.R, a = Fn / A.m;
     return {ask: ask + ` De massa is ${A.m} kg en de aandrijfkracht is ${G(Fa, 0)} N.`, big: `Bereken de versnelling bij ${v} m/s.`, t: `a = ${G(Fn, 0)} / ${A.m} = ${G(a)} m/s²`, beeld: rb(Fa, v),
@@ -709,10 +721,10 @@ MAAK[11] = () => {
 MAAK[12] = () => {
   const vorm = kies(['v', 'v', 't', 'para', 'zwaar', 'maan', 'eind']), g = 9.8;
   if (vorm === 'v') { const tt = kies([.5, 1, 1.5, 2, 2.5, 3]), v = g * tt;
-    return {ask: `Je laat een steen vallen vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Hoe groot is de snelheid na ${G(tt)} s?`, t: `v = 9,8 × ${G(tt)} = ${G(v)} m/s`, beeld: {deel: 'val', o: {een: true, m1: 1, h: 45, g}},
+    return {ask: `Je laat een steen vallen vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Hoe groot is de snelheid na ${G(tt)} s?`, t: `v = 9,8 × ${G(tt)} = ${G(v)} m/s`, beeld: {deel: 'val', o: {een: true, m1: 1, h: 45, g, verberg: {v: 1, E: 1}}},
       stappen: [num('v in m/s', v, 'm/s', 'Bij een vrije val is a = g = 9,8 m/s². Elke seconde komt er 9,8 m/s bij: v = g · t.', `v = 9,8 × ${G(tt)} = ${G(v)} m/s.`, .05)]}; }
   if (vorm === 't') { const v = kies([4.9, 9.8, 14.7, 19.6, 24.5]), tt = v / g;
-    return {ask: `Een bal valt vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Na hoeveel seconden is de snelheid ${G(v)} m/s?`, t: `t = ${G(v)} / 9,8 = ${G(tt)} s`, beeld: {deel: 'val', o: {een: true, m1: .5, h: 45, g}},
+    return {ask: `Een bal valt vanuit stilstand. Verwaarloos de luchtwrijving. Gebruik g = 9,8 m/s².`, big: `Na hoeveel seconden is de snelheid ${G(v)} m/s?`, t: `t = ${G(v)} / 9,8 = ${G(tt)} s`, beeld: {deel: 'val', o: {een: true, m1: .5, h: 45, g, verberg: {v: 1, E: 1}}},
       stappen: [num('t in s', tt, 's', 'v = g · t, dus t = v : g.', `t = ${G(v)} / 9,8 = ${G(tt)} s.`, .02)]}; }
   if (vorm === 'para') { const m = kies([60, 70, 80, 90]), Fz = m * g, Fl = kies([200, 300, 400, 500]), Fn = Fz - Fl, a = Fn / m;
     return {ask: `Een parachutist (m = ${m} kg, met uitrusting) valt. Op dit moment is de luchtwrijving ${Fl} N. Gebruik g = 9,8 N/kg.`, big: 'Bereken de versnelling op dit moment.', t: `a = ${G(Fn, 0)} / ${m} = ${G(a)} m/s²`, beeld: {deel: 'val', o: {een: true, m1: 10, h: 80, g, lucht: true}},
@@ -725,7 +737,7 @@ MAAK[12] = () => {
 };
 MAAK[13] = () => {
   const vorm = kies(['paar', 'paar', 'constant', 'kist', 'start', 'schaats']), g = 9.8;
-  const kist = (F, s) => ({deel: 'arbeid', o: {soort: 'kist', F, s: s || 4, verberg: {W: 1}}});
+  const kist = (F, o) => ({deel: 'arbeid', o: {soort: 'kist', F, s: 4, ...o}});
   if (vorm === 'paar') { const q = kies([
       ['Je staat op een skateboard en duwt tegen een muur. Wat gebeurt er?', ['De muur duwt jou even hard terug, dus jij rolt achteruit.', 'De muur duwt niet terug, want hij beweegt niet.', 'Jij duwt harder, dus de muur beweegt.']],
       ['Een raket stoot gassen met grote kracht naar achteren uit. Wat duwt de raket vooruit?', ['de gassen die terugduwen op de raket', 'de lucht achter de raket', 'de zwaartekracht']],
@@ -733,10 +745,10 @@ MAAK[13] = () => {
       ['Een vrachtwagen botst op een fietser. Welke kracht is groter: die van de vrachtwagen op de fietser of die van de fietser op de vrachtwagen?', ['ze zijn even groot', 'die op de fietser', 'die op de vrachtwagen']],
     ]); return mcVraag([q[0], q[1], 0, 'Actie en reactie zijn even groot en tegengesteld. Ze werken op twee verschillende voorwerpen.', 'Derde wet van Newton: oefent voorwerp A een kracht uit op B, dan oefent B een even grote, tegengestelde kracht uit op A.' + (q[1][0] === 'ze zijn even groot' ? ' De fietser krijgt wel een veel grotere versnelling, want zijn massa is veel kleiner.' : '')], {deel: 'puck', o: {}}); }
   if (vorm === 'constant') { const F = kies([80, 120, 150, 200, 240]);
-    return {ask: `Je duwt een kist met een constante snelheid over de vloer. Je duwt horizontaal met ${F} N.`, big: 'Hoe groot is de schuifwrijving op de kist?', t: `F_w = ${F} N`, beeld: kist(F),
+    return {ask: `Je duwt een kist met een constante snelheid over de vloer. Je duwt horizontaal met ${F} N.`, big: 'Hoe groot is de schuifwrijving op de kist?', t: `F_w = ${F} N`, beeld: kist(F, {verberg: {W: 1, Fw: 1}}),
       stappen: [num('Schuifwrijving in N', F, 'N', 'Constante snelheid: de nettokracht is 0 N.', `De duwkracht en de schuifwrijving zijn even groot: ${F} N.`, .5)]}; }
   if (vorm === 'kist') { const m = kies([20, 25, 40, 50]), F = kies([150, 200, 250]), Fw = kies([60, 80, 100]), Fn = F - Fw, a = Fn / m;
-    return {ask: `Je duwt een kist van ${m} kg horizontaal met ${F} N. De schuifwrijving is ${Fw} N.`, big: 'Bereken de versnelling van de kist.', t: `a = ${Fn} / ${m} = ${G(a)} m/s²`, beeld: kist(F),
+    return {ask: `Je duwt een kist van ${m} kg horizontaal met ${F} N. De schuifwrijving is ${Fw} N.`, big: 'Bereken de versnelling van de kist.', t: `a = ${Fn} / ${m} = ${G(a)} m/s²`, beeld: kist(F, {Fw, m, verberg: {W: 1, net: 1}}),
       stappen: [num('F_net in N', Fn, 'N', 'Nettokracht = duwkracht − schuifwrijving.', `${F} − ${Fw} = ${Fn} N.`, .5), num('a in m/s²', a, 'm/s²', 'a = F_net : m.', `a = ${Fn} / ${m} = ${G(a)} m/s².`, .02)]}; }
   if (vorm === 'start') { const m = kies([60, 65, 70, 75]), F = kies([600, 750, 900]), a = F / m;
     return {ask: `Een sprinter (${m} kg) duwt bij de start met zijn voeten ${F} N naar achteren tegen het startblok. Verwaarloos de wrijving.`, big: 'Bereken de versnelling van de sprinter.', t: `a = ${F} / ${m} = ${G(a)} m/s²`, beeld: {deel: 'trek', o: {F: 3000, m1: 900, verberg: {a: 1}}},
@@ -747,10 +759,10 @@ MAAK[13] = () => {
 MAAK[14] = () => {
   const vorm = kies(['F', 'F', 'v', 'A']), rho = 1.2, beeld = {deel: 'rit', o: {vt: 'fietser', v: 8}};
   if (vorm === 'F') { const cw = kies([.3, .9]), A = cw < .5 ? kies([2, 2.2]) : kies([.4, .5]), v = cw < .5 ? kies([20, 25, 30]) : kies([8, 10, 12]), F = .5 * cw * rho * A * v * v;
-    return {ask: `${cw < .5 ? 'Een auto' : 'Een wielrenner'} heeft c_w = ${G(cw)} en een frontaal oppervlak A = ${G(A)} m². De dichtheid van lucht is ρ = 1,2 kg/m³. De snelheid is ${v} m/s.`, big: 'Bereken de luchtwrijving.', t: `F = ${G(F, 1)} N`, beeld: {deel: 'rit', o: {vt: cw < .5 ? 'auto' : 'fietser', v, vast: {Fa: F, Fl: F, Fr: 0}, verberg: {net: 1}}},
+    return {ask: `${cw < .5 ? 'Een auto' : 'Een wielrenner'} heeft c_w = ${G(cw)} en een frontaal oppervlak A = ${G(A)} m². De dichtheid van lucht is ρ = 1,2 kg/m³. De snelheid is ${v} m/s.`, big: 'Bereken de luchtwrijving.', t: `F = ${G(F, 1)} N`, beeld: {deel: 'rit', o: {vt: cw < .5 ? 'auto' : 'fietser', v, vast: {Fa: F, Fl: F, Fr: 0}, verberg: {net: 1, Fa: 1, Fl: 1}}},
       stappen: [num('Luchtwrijving in N', F, 'N', 'F = ½ · c_w · ρ · A · v². Reken eerst v² uit.', `F = 0,5 × ${G(cw)} × 1,2 × ${G(A)} × ${v}² = ${G(F, 1)} N.`, Math.max(.1, F * .01))]}; }
   if (vorm === 'v') { const cw = .9, A = .5, Fa = kies([24, 43.2, 67.5]), v = Math.sqrt(Fa / (.5 * cw * rho * A));
-    return {ask: `Een wielrenner heeft c_w = 0,9 en A = 0,5 m². De dichtheid van lucht is ρ = 1,2 kg/m³. Hij trapt met een aandrijfkracht van ${G(Fa, 1)} N. Verwaarloos de rolwrijving.`, big: 'Bereken zijn topsnelheid.', t: `v = ${G(v, 1)} m/s`, beeld: {deel: 'rit', o: {vt: 'fietser', v, vast: {Fa, Fl: Fa, Fr: 0}, verberg: {net: 1}}},
+    return {ask: `Een wielrenner heeft c_w = 0,9 en A = 0,5 m². De dichtheid van lucht is ρ = 1,2 kg/m³. Hij trapt met een aandrijfkracht van ${G(Fa, 1)} N. Verwaarloos de rolwrijving.`, big: 'Bereken zijn topsnelheid.', t: `v = ${G(v, 1)} m/s`, beeld: {deel: 'rit', o: {vt: 'fietser', v, vast: {Fa, Fl: Fa, Fr: 0}, verberg: {net: 1, Fl: 1, v: 1}}},
       stappen: [num('Luchtwrijving bij de topsnelheid in N', Fa, 'N', 'Bij de topsnelheid is de nettokracht 0 N.', `Luchtwrijving = aandrijfkracht = ${G(Fa, 1)} N.`, .1),
         num('v in m/s', v, 'm/s', 'v² = F : (½ · c_w · ρ · A). Neem daarna de wortel.', `v² = ${G(Fa, 1)} / (0,5 × 0,9 × 1,2 × 0,5) = ${G(v * v, 1)}, dus v = ${G(v, 1)} m/s.`, .1)]}; }
   return mcVraag(['Een fietser gaat rechtop zitten. Zijn frontaal oppervlak A wordt twee keer zo groot. De snelheid blijft gelijk. Wat gebeurt er met de luchtwrijving?', ['die wordt twee keer zo groot', 'die wordt vier keer zo groot', 'die blijft gelijk'], 0, 'Kijk hoe A in F = ½ · c_w · ρ · A · v² staat.', 'A staat niet in het kwadraat. Twee keer zo groot oppervlak geeft twee keer zoveel luchtwrijving.'], beeld);

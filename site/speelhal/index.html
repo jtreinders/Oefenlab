@@ -656,11 +656,12 @@
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (demoAan) doeken.forEach((c, i) => { if (zichtbaar.has(c) && !c.parentElement.classList.contains('beeld-klaar')) teken(c, i, dt); });
+    if (demoAan) doeken.forEach((c, i) => { if (zichtbaar.has(c.parentElement) && !c.parentElement.classList.contains('beeld-klaar')) teken(c, i, dt); });
     requestAnimationFrame(lus);
   }
   /* Alleen kasten die in beeld zijn bewegen (scheelt rekenwerk op een telefoon). */
   const zichtbaar = new Set();
+  const schermen = hal.querySelectorAll('.scherm');
   function laadSpelbeeld(scherm) {
     const beeld = scherm.querySelector('img[data-bron]');
     if (!beeld) return;
@@ -671,13 +672,13 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) {
         zichtbaar.add(e.target);
-        laadSpelbeeld(e.target.parentElement);
+        laadSpelbeeld(e.target);
       } else zichtbaar.delete(e.target);
-      e.target.parentElement.classList.toggle('beeld-beweegt', e.isIntersecting);
+      e.target.classList.toggle('beeld-beweegt', e.isIntersecting);
     }));
-    doeken.forEach(c => io.observe(c));
+    schermen.forEach(scherm => io.observe(scherm));
   }
-  else doeken.forEach(c => { zichtbaar.add(c); laadSpelbeeld(c.parentElement); });
+  else schermen.forEach(scherm => { zichtbaar.add(scherm); laadSpelbeeld(scherm); });
   function teken(c, i, dt) {
     const g = c.getContext('2d'), st = staat[i]; st.t = (st.t || 0) + (c.dataset.demo === 'storm' ? 0 : dt);
     g.save(); (DEMOS[c.dataset.demo] || DEMOS.storm)(g, st, dt); g.restore();

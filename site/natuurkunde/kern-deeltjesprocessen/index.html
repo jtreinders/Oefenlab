@@ -37,10 +37,6 @@
 .bouwrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:6px;margin:6px 0}
 .bouwrij select{min-width:0}
 .vglregel{font-size:1.15rem;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
-/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
-.tabelvak{overflow-x:auto}
-.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
-.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -838,8 +834,8 @@ const REEKSEN = [
     { id: 'bw-baryongetal', t: 'Lading en baryongetal', p: 'Een neutron vervalt nooit in een elektron en een positron, hoewel de lading klopt. Protonen en neutronen hebben <b>baryongetal</b> B = +1, elektronen 0. Het baryongetal moet behouden blijven.', sc: { type: 'behoud', L: ['n'], R: ['e-', 'e+'] } },
     { id: 'bw-leptongetal', t: 'Leptongetal en het neutrino', p: 'Bij bètaverval heeft het elektron geen vaste energie. Er moet dus een derde deeltje zijn: het <b>antineutrino</b>. Het elektron heeft leptongetal +1, dus het antineutrino −1. Zo blijft het leptongetal behouden.', sc: { type: 'behoud', L: ['n'], R: ['p', 'e-'] } },
     { id: 'bw-impuls', t: 'Impuls', p: 'Eén foton alleen kan geen elektron-positronpaar maken: energie en impuls kunnen dan niet allebei kloppen. Er is een tweede foton of een kern nodig.', sc: { type: 'behoud', L: ['g'], R: ['e-', 'e+'] } },
-    { id: 'bw-omkeren', t: 'Omkeren', p: 'Elk proces kan ook omgekeerd. Keer bètamin-verval om en je krijgt <b>K-vangst</b>: p + e⁻ → n + ν<sub>e</sub>. Komt er de ene kant op energie vrij, dan kost de andere kant energie.', sc: { type: 'behoud', L: ['p', 'e-'], R: ['n', 've'] } },
-    { id: 'bw-kruising', t: 'Kruisingssymmetrie', p: 'Haal het elektron links weg en zet rechts een positron neer: dan krijg je <b>bètaplus-verval</b>. Een deeltje dat naar de andere kant gaat, wordt zijn antideeltje. Een vrij proton heeft daarvoor te weinig massa; in een kern kan het wel.', sc: { type: 'behoud', L: ['p'], R: ['n', 'e+', 've'], kern: true } }] },
+    { id: 'bw-omkeren', t: 'Omkeren', p: 'Elk proces kan ook omgekeerd: verwissel de linker- en de rechterkant. Keer bètamin-verval om en je krijgt p + e⁻ + ν̄<sub>e</sub> → n. Komt er de ene kant op energie vrij, dan kost de andere kant energie.', sc: { type: 'behoud', L: ['p', 'e-', 'vbe'], R: ['n'] } },
+    { id: 'bw-kruising', t: 'Kruisingssymmetrie', p: 'Een deeltje dat naar de andere kant gaat, wordt zijn antideeltje. Breng in het omgekeerde bètamin-verval het antineutrino naar rechts: het wordt een neutrino. Dat geeft <b>K-vangst</b>: p + e⁻ → n + ν<sub>e</sub>. Breng ook het elektron naar rechts, als positron: dan krijg je <b>bètaplus-verval</b>. Een vrij proton heeft daarvoor te weinig massa; in een kern kan het wel.', sc: { type: 'behoud', L: ['p'], R: ['n', 'e+', 've'], kern: true } }] },
   { n: 'Het standaardmodel', stappen: [
     { id: 'sm-quarks', t: 'Quarks', p: 'Protonen en neutronen zijn geen elementaire deeltjes. Ze bestaan uit drie <b>quarks</b>: proton uud, neutron udd. Een up-quark heeft +⅔ e, een down-quark −⅓ e.', sc: { type: 'hadron', q: ['u', 'u', 'd'] } },
     { id: 'sm-kleur', t: 'Kleur', p: 'Quarks hebben een <b>kleurlading</b>: rood, groen of blauw. Een baryon is kleurloos: drie kleuren samen. Een <b>meson</b> is een quark met een antiquark: kleur en antikleur.', sc: { type: 'hadron', q: ['u', 'ad'] } },

@@ -1,4 +1,5 @@
 import {stralingsproef} from './stralingsproef.js';
+import {wandvocht} from './wandvocht.js';
 import {range as R, choice as C, metric as M, bank} from '../machines/gegevens.js';
 import {airProcess, condensation, fan, convection, exergy} from './klimaatmodel.js';
 import {psychroView, condensView, fanView, convectionView, exergyView} from './klimaatbeeld.js';
@@ -171,4 +172,4 @@ export const klimaatlessen = [
   }
 ];
 klimaatlessen.forEach((module, i) => { module.questions = questions[i]; });
-klimaatlessen.push(stralingsproef);
+klimaatlessen.push(stralingsproef, wandvocht);

@@ -2,7 +2,10 @@
    HAVO/VWO: REK, SPANNING, ELASTICITEITSMODULUS
    ============================================================ */
 const G=9.81, Rgas=8.31, NA=6.02e23;
-const EMOD={lood:1.6e10,aluminium:7.0e10,koper:1.2e11,ijzer:2.1e11,wolfraam:4.1e11};
+/* Elasticiteitsmodulus in Pa, gelijk aan Binas 7e, tabel 8 (10⁹ Pa: lood 15, aluminium 71, koper 124, ijzer 220, wolfraam 360). */
+const EMOD={lood:1.5e10,aluminium:7.1e10,koper:1.24e11,ijzer:2.2e11,wolfraam:3.6e11};
+/* Aantal cijfers om een E-modulus te tonen zoals in Binas: 1,24·10¹¹ krijgt er drie, de rest twee. */
+const eSig=v=>+v.toPrecision(2)===v?2:3;
 const TREK={koper:2.1e8,messing:4.9e8,staal:5.0e8,aluminium:9.0e7};
 /* Treksterkte (Pa) bij de metalen van de E-modulustabel. Koper en aluminium gelijk aan TREK en Vrij proberen;
    lood, ijzer en wolfraam zijn voorzichtige richtwaarden (zacht/gegloeid materiaal). Alleen om de E-modulusvragen
@@ -20,7 +23,7 @@ function emodCombis(met,soort){
   }
   return uit;
 }
-const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,2)}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Afgeronde waarden. In Binas (tabel 8: metalen) kunnen ze iets afwijken.</p>`;
+const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,eSig(v))}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Waarden uit Binas (tabel 8: metalen).</p>`;
 const sciF=(id,pre,want,unit,o={})=>Object.assign({id,pre,want,unit,rel:.02,w:'9em',show:sci(want,3)},o);
 const pctF=(id,want,o={})=>Object.assign({id,want,unit:'%',tol:Math.max(.051,want*.01),msg:x=>near(x,want/100,want/100*.02)?'Je antwoord is een decimaal getal. Gevraagd is in %: doe × 100%.':null},o);
 const sciTip='Tip: typ grote getallen als 2,5e6 of 2,5·10^6.';
@@ -72,11 +75,11 @@ GEN.emod=(sup,niv)=>{
     const steps=[]; if(sup!=='none') steps.push(nf('Bereken de spanning σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`F = m · g, A = π r², σ = F / A. ${sciTip}`,why:`F = ${nl(F,1)} N, A = ${sci(A,3)} m², σ = ${sci(s,3)} Pa`}),
       nf('Bereken de rek ε',[sciF('e','ε =',eps2,'',{aria:'rek'})],{hint:'ε = Δℓ / ℓ₀ (Δℓ in meter!)',why:`ε = ${nl(dlmm/1000,6)} / ${nl(l0)} = ${sci(eps2,3)}`}));
     steps.push(nf('Bereken de elasticiteitsmodulus E',[sciF('E','E =',E2,'Pa',{rel:.03,aria:'E'})],{hint:'E = σ / ε',why:`E = ${sci(s,3)} / ${sci(eps2,3)} = ${sci(E2,2)} Pa`}));
-    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,2)} Pa.`}));
+    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,eSig(E))} Pa.`}));
     return {key:'w'+met+l0+d+m,label:`Welk metaal (E): ${met}`,prompt:`<div class="ask">Een draad van ${nl(l0,2)} m met een dikte van ${nl(d,2)} mm rekt ${nl(dlmm)} mm uit als je er ${m} kg aan hangt.</div><div class="big">Van welk metaal is de draad?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
-  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
+  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,eSig(E))} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,eSig(E))} = ${sci(eps,3)}`}));
   steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
@@ -97,7 +100,7 @@ GEN.gas=(sup,niv)=>{
     return {key:'pt'+tb+te+pb,label:'p / T = constant',prompt:`<div class="ask">Een gesloten gasfles ${te>tb?'wordt verwarmd':'koelt af'} van ${tb} °C naar ${te} °C. De druk was ${sciHTML(pb)} Pa.</div><div class="big">druk aan het eind?</div>`,steps,
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V = constant en n = constant → p / T = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{T:Tb,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({T:Te,pLabel:sci(pe,2)+' Pa'}),500); }})}; }
   if(v==='pV'){ const Vb=pick([2.0,5.0,8.0])*1e2, pb=pick([1.0,1.2]), pe=pick([0.45,0.6,0.8,2.0,2.5]), Ve=pb*Vb/pe;
-    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht staat onder een stolp. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
+    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht ${pe<pb?'staat onder een stolp':'ligt in een drukvat'}. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
       steps:[...(sup==='full'?[ch('Wat blijft constant?',[{v:'p · V'},{v:'p / V'},{v:'V / p'}],'p · V',{why:'Bij gelijke T en n is p · V constant: halveer je de druk, dan verdubbelt het volume.'})]:[]),
         nf('Bereken het volume',[{id:'V',pre:'V<sub>e</sub> =',want:Ve,rel:.02,unit:'cm³',w:'8em',aria:'volume',msg:x=>nearRel(x,Vb*pe/pb,.02)?'Andersom: bij een lagere druk wordt het volume groter.':null}],{hint:'p_b · V_b = p_e · V_e. De eenheid van p maakt niet uit, als hij maar aan beide kanten hetzelfde is.',why:`V_e = ${nl(pb)} · ${nl(Vb)} / ${nl(pe)} = ${sci(Ve,2)} cm³`})],
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('T en n constant → p · V = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{V:Math.min(1,.5*Vb/Math.max(Vb,Ve)*2),pLabel:nl(pb)+' atm'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({V:Math.min(1,Ve/Math.max(Vb,Ve)),pLabel:nl(pe)+' atm'}),500); }})}; }

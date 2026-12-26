@@ -78,16 +78,17 @@
 <body>
 <div id="veld">
   <canvas id="c" width="960" height="540" tabindex="0"
-    aria-label="Grafiekpiloot. Speelveld. Tab of pijltjes links en rechts kiezen een getal in de formule, pijltjes omhoog en omlaag veranderen het, Enter laat het vliegtuig vliegen. P is pauze."></canvas>
+    aria-label="Grafiekpiloot. Speelveld. Pijltjes links en rechts kiezen een getal in de formule, pijltjes omhoog en omlaag veranderen het, Enter laat het vliegtuig vliegen. P is pauze."></canvas>
 
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">GRAFIEKPILOOT</h1>
       <p>Je vliegroute <b>is</b> je grafiek. Stel de getallen in de formule in zodat de grafiek door alle poorten gaat. Druk dan op VLIEG.</p>
-      <p>Hoe sneller je de goede formule vindt, hoe meer punten. Mis je een poort, dan kost dat een leven. Voor je vliegt, voorspel je of het lukt.</p>
+      <p>Hoe sneller je de goede formule vindt, hoe meer punten. Mis je een poort, dan kost dat een leven.</p>
       <div class="rij" role="group" aria-label="Kies een wereld" id="levelknoppen"></div>
       <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustig: zonder tijdslimiet (max. 1 ster)</button></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
+      <div class="rij"><button class="keuze" id="vragenAan" aria-pressed="false">Voorspellen en herkansingsvraag</button></div>
       <p class="klein">← →: kies een getal · ↑ ↓: maak het groter of kleiner · Enter: vlieg · P: pauze. Op een tablet: de knoppen onder het veld.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
