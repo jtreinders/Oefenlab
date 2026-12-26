@@ -1,6 +1,11 @@
 /* Chemisch evenwicht — hulpteksten bij de uitlegstappen (proef, issue #2233).
    Sleutel = `uid` van de stap in WALK (app.js). `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { spuitAnimatie } from './spuit.js';
+
+/* Animatie bij Volume kleiner: de afgesloten spuit met NO₂ (zie ./spuit.js). Dezelfde getallen als het rekenvoorbeeld in die stap. */
+spuitAnimatie('spuit-no2');
+
 export const HULP = {
   'ev-omkeerbaar': {
     snap: `<p>Het verschil zit in de pijl.</p>
@@ -16,7 +21,7 @@ export const HULP = {
   'ev-evenwicht': {
     snap: `<p>Twee denkfouten komen hier vaak voor.</p>
 <ul><li><b>'De reactie is gestopt.'</b> Nee. Vergelijk het met een winkel waar elke minuut evenveel mensen binnenkomen als weggaan. Het aantal mensen binnen blijft gelijk, maar het zijn steeds andere mensen.</li>
-<li><b>'Er is van beide stoffen evenveel.'</b> Nee. De concentraties zijn <b>constant</b>, niet <b>gelijk</b>. In dit vat is er bij evenwicht veel meer N₂O₄ dan NO₂.</li></ul>
+<li><b>'Er is van beide stoffen evenveel.'</b> Nee. De concentraties zijn <b>constant</b>, niet <b>gelijk</b>. In dit vat is er bij evenwicht meer N₂O₄ dan NO₂.</li></ul>
 <p>Wat wél gelijk is: het aantal deeltjes dat per seconde heen reageert en het aantal dat terug reageert.</p>`,
     meer: `<p>Hoe weet je dat de reacties doorgaan, als je buiten niets ziet veranderen? Dat is aangetoond met gemerkte atomen.</p>
 <p>Neem een verzadigde oplossing van een slecht oplosbaar zout, met vast zout op de bodem. Voeg een klein beetje van hetzelfde zout toe waarin radioactieve atomen zitten. Na een tijd vind je die atomen zowel in de oplossing als in de vaste stof. De hoeveelheid opgelost zout is niet veranderd. Er lossen dus steeds deeltjes op, en er slaan er evenveel neer.</p>`
@@ -63,10 +68,12 @@ export const HULP = {
 <p class="uh-som">Q = 0,034 / 0,020² = 0,034 / 0,00040 = 85</p>
 <p>De teller is 2 keer zo groot geworden, de noemer 4 keer zo groot. Q is gehalveerd en dus kleiner dan K = 170. Het evenwicht verschuift naar rechts.</p>
 <p>Rechts staat 1 gasdeeltje, links staan er 2. Vandaar de regel: bij een kleiner volume verschuift het evenwicht naar de kant met de minste gasdeeltjes. K zelf verandert niet.</p>`,
-    meer: `<p>Je kunt dit zien in een afgesloten spuit met het bruine mengsel. Druk je de zuiger snel in, dan gebeurt er twee dingen na elkaar.</p>
+    meer: `<p>Je kunt dit zien in een afgesloten spuit met het bruine mengsel. Druk je de zuiger snel in, dan gebeuren er twee dingen na elkaar. Kijk naar de kleur en naar [NO₂].</p>
+<div data-uh-anim="spuit-no2"></div>
 <ol><li>Het gas wordt meteen <b>donkerder</b>. Alle moleculen zitten dichter op elkaar, ook de bruine NO₂.</li>
 <li>Daarna wordt het weer iets <b>lichter</b>. Het evenwicht verschuift naar het kleurloze N₂O₄.</li></ol>
-<p>Het mengsel blijft wel donkerder dan aan het begin. De verschuiving werkt de verandering voor een deel tegen, niet helemaal.</p>`
+<p>Het mengsel blijft wel donkerder dan aan het begin. De verschuiving werkt de verandering voor een deel tegen, niet helemaal.</p>
+<p>De getallen zijn die van het rekenvoorbeeld bij <i>Ik snap het nog niet</i>. Elk getekend molecuul staat voor heel veel moleculen.</p>`
   },
   'ev-edelgas': {
     snap: `<p>De druk in het vat stijgt, dus je verwacht een verschuiving. Toch gebeurt er niets. Kijk naar wat er in de breuk staat.</p>

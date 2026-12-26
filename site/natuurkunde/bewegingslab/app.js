@@ -365,7 +365,8 @@ function renderVraag() {
   else $(`form[data-f="${Q.stap}"]`).addEventListener('submit', e => {
     e.preventDefault(); const inp = e.target.querySelector('input'), v = leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
-    if (klopt(v, st.a, st.tol)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
+    /* vmbo-marge van minstens 5 % (audit Vakinhoud, besluit JT 24-12-2026); 0 of het verkeerde teken is nooit goed */
+    if (klopt(v, st.a, Math.max(st.tol ?? 0, Math.abs(st.a) * .05)) && (st.a === 0 || v * st.a > 0)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
   });
 }
 function toonVerder() {

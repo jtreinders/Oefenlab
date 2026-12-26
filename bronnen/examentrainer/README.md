@@ -103,3 +103,8 @@ Bij BB schrijft de leerling in het opgavenboekje; er is meestal geen uitwerkbijl
 alleen voor examens met `-BB-`) maakt daarom zelf invulvelden van genummerde stellingen, tabellen en zinnen met puntjes. Een teken- of
 invulvraag krijgt `{"plaat": [afbeelding]}`: de leerling tekent in het plaatje uit de vraag of de bron. Handwerk staat in `vormen-hand/<vak>-bb.json`.
 Extra puntenregel `f`: alle punten, min 1 per fout of leeg veld.
+
+## Herstel NaSk na de export
+
+- #2061 en #2062: de trainer verbergt papieren vragen met een ontbrekend correctievoorschrift of een als concept gemarkeerd antwoord. Een examen met zo'n ontbrekende vraag is niet als heel examen beschikbaar. Ook NaSk1-BB bevat op dezelfde manier gemarkeerde conceptantwoorden. Publiceer zulke vragen weer zodra een origineel correctievoorschrift is gecontroleerd. De PDF die AlleExamens onder NaSk2 1999 tijdvak 2 aanbiedt, vermeldt op het voorblad tijdvak 1.
+- #2074: `plaatjes.py` zet het gedeelde rooster uit vraag 31 ook bij vraag 32. Gecontroleerd tegen pagina 4 van de [originele uitwerkbijlage 700045-2-737u](https://static.alleexamens.nl/VMBO-KB/Natuur-%20en%20scheikunde%201/2007/II/Natuur-%20en%20scheikunde%201/Natuur-%20en%20scheikunde%201%202007%20II_uitwerkbijlage.pdf). In het digitale examen verschijnt de eigen grafiek van vraag 31 bij vraag 32 zodra die is getekend.

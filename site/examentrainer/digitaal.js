@@ -192,7 +192,7 @@
               idx.vakken.filter(function (x) { return x.niveau === "KB"; })[0] || idx.vakken[0];
       return kiesVak(v.id).then(function () {
         var ex = params.get("ex");
-        if (ex && S.bank.examens[ex]) openExamen(ex);
+        if (K.heleExamens(S.bank, v.id).indexOf(ex) >= 0) openExamen(ex);
       });
     }).catch(function () { $("laden").textContent = "De examens konden niet worden geladen. Probeer het later opnieuw."; });
   }
@@ -457,10 +457,34 @@
       zet: function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); } });
     opdrachtVet($("dg-vraaginhoud"));
     schaalAfbeeldingen(scherm);
+    toonGrafiekVraag31(q);
     koppelInvoer(q, s);
     $("dg-bronregel").textContent = K.bronregel(S.bank, q);
     tekenNakijk(q);
     tekenStift();
+  }
+  // Vraag 32 gebruikt het werk van vraag 31 op dezelfde papieren uitwerkbijlage (#2074).
+  function toonGrafiekVraag31(q) {
+    if (q.id !== "NA1-KB-2007-2-32") return;
+    var veld = $("dg-vraaginhoud").querySelector(".dg-in");
+    if (veld) veld.setAttribute("aria-label", "De grootte van de maximale last in ton");
+    var naam = "NA1-KB-2007-2_v31u.webp", src = K.imgPath(q.ex, naam);
+    var img = $("dg-vraaginhoud").querySelector('img[src="' + src + '"]');
+    if (!img) return;
+    img.alt = "Rooster voor maximale last in ton tegen horizontale uitwijking in meter, van 0 tot 40 meter";
+    var vormen = tekenAntw(S.st.antw["NA1-KB-2007-2-31"]).b[naam];
+    if (!vormen || !vormen.length) return;
+    function toon() {
+      if (!img.isConnected || !img.naturalWidth) return;
+      var houder = document.createElement("div");
+      houder.className = "dg-bijlagehouder";
+      houder.setAttribute("role", "img");
+      houder.setAttribute("aria-label", "Jouw grafiek uit vraag 31: " + img.alt);
+      img.replaceWith(houder);
+      window.DGTeken.maak(houder, { src: src, breed: img.naturalWidth, hoog: img.naturalHeight,
+        vormen: vormen, alleenLezen: true });
+    }
+    if (img.complete) toon(); else img.addEventListener("load", toon, { once: true });
   }
   function stelLeesvak(bron, sleutel, positie) {
     bron.classList.toggle("dg-leesvak", !!sleutel);
