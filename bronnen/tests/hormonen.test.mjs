@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/hormonen/model.js';
 import { LEVELS } from '../../site/biologie/hormonen/vragen.js';
 import '../../site/biologie/hormonen/stress.js';
+import '../../site/biologie/hormonen/signalen.js';
 import { controleerLab } from './biologie-lab.mjs';
 
 const top = o => Math.max(...M.glucose(o).map(p => p.G)), laag = o => Math.min(...M.glucose(o).map(p => p.G));
@@ -32,4 +33,12 @@ test('stress: adrenaline eerst, cortisol later en geremd', () => {
   const top = (o, k) => M.stress(o).reduce((a, b) => b[k] > a[k] ? b : a);
   for (const duur of ['kort', 'lang']) { const o = { duur }; assert.ok(top(o, 'a').t < top(o, 'acth').t && top(o, 'acth').t < top(o, 'cort').t, duur); assert.ok(top({ duur, rem: false }, 'cort').cort > top(o, 'cort').cort); }
   assert.ok(top({ duur: 'lang', rem: false }, 'cort').cort > 2 * top({ duur: 'lang' }, 'cort').cort); const p = M.stress(); assert.deepEqual([p[0].a, p[0].cort, p.length], [1, 1, 241]); assert.ok(Math.abs(p.at(-1).a - 1) < .01 && Math.abs(p.at(-1).cort - 1) < .05);
+});
+
+test('cyclus: oestradiol, dan LH, dan progesteron; en de terugkoppeling slaat één keer om', () => {
+  const top = (s, k) => M.cyclus(s).reduce((a, b) => b[k] > a[k] ? b : a), q = M.cyclus(); assert.equal(q.length, 281);
+  assert.ok(top('gewoon', 'o').d < top('gewoon', 'lh').d && top('gewoon', 'lh').d < top('gewoon', 'p').d); assert.ok(Math.abs(top('gewoon', 'lh').d - 14) < .3);
+  assert.ok(top('geenpiek', 'lh').lh < 1 && top('geenpiek', 'p').p < .2); assert.ok(top('pil', 'lh').lh < 1 && top('pil', 'o').o < 1); assert.ok(M.cyclus('zwanger').at(-1).p > 4 && q.at(-1).p < .8 && q.at(-1).fsh > q[220].fsh);
+  assert.deepEqual([2, 10, 13, 21, 28].map(d => M.terug('gewoon', d)), ['zwak', 'min', 'plus', 'min', 'zwak']); assert.equal(M.terug('pil', 13), 'min'); assert.notEqual(M.terug('geenpiek', 13), 'plus');
+  for (const s of Object.keys(M.CYCLUS)) M.cyclus(s).forEach((p, i, L) => { for (const k of ['fsh', 'lh', 'o', 'p']) { assert.ok(p[k] >= 0 && p[k] < 6, `${s} ${k}`); if (i) assert.ok(Math.abs(p[k] - L[i - 1][k]) < .8, `${s} ${k} sprong op dag ${p.d}`); } });
 });
