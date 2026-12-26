@@ -3158,7 +3158,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Zenuwstelsel en reflexen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd.",
+    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd, beloningscentrum, dopamine, motivatie.",
     plaatje: "img/zenuwstelsel.jpg",
     bestand: "biologie/zenuwstelsel/index.html"
   },
