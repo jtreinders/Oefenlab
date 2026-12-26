@@ -14283,26 +14283,6 @@
     ]
   },
   {
-    "id": "uitgelicht-per-vak",
-    "publicatiedatum": null,
-    "titel": "Uitgelichte labs per vak",
-    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
-    "vak": null,
-    "lab": null,
-    "onderdeel": "Website",
-    "url": "index.html#vak-scheikunde",
-    "type": "verbeterd",
-    "prs": [
-      2352
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "homepage.js",
-      "homepage.css"
-    ]
-  },
-  {
     "id": "uitleghulp-animatie-spierpomp",
     "publicatiedatum": null,
     "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
@@ -14325,18 +14305,20 @@
   {
     "id": "oefenlab-op-je-beginscherm",
     "publicatiedatum": "2026-12-26",
-    "titel": "Oefenlab op je beginscherm",
-    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "titel": "Installeren, uitgelichte labs en sneller zoeken",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft. Bij acht grote vakken zie je bovenaan drie uitgelichte labs. De startpagina gebruikt minder data en reageert sneller als je je zoekterm aanvult.",
     "vak": null,
     "lab": null,
     "onderdeel": "Website",
     "url": "index.html#installeren",
     "type": "verbeterd",
     "prs": [
-      2356
+      2352,
+      2356,
+      2381
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd. Uitgelichte labs eerst uitgeleverd op 26 december 2026 via Actions-run 51866522131 (commit efadf8d11a01f7f5e7a3c6831612be19d77df6ba). Git-versie bfa9ce1d3e55b63e28e12745afa3a0b50eede7fe, live manifest en bestandsinhoud op beide adressen gecontroleerd. Snellere homepage. Git-versie f26bb32b8a6edbd7804c69fada2445b6930bee24, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -14992,6 +14974,68 @@
     ]
   },
   {
+    "id": "water-honderdpunt-veren-voorspellen",
+    "publicatiedatum": null,
+    "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
+    "omschrijving": "In Water telt bij de vraag naar het honderdpunt nu 'in kokend water' goed. Je mag de eenheid achter je antwoord typen, zoals 100 °C. In Veren en krachtmeters klopt het antwoord bij 'Bereken de uitrekking' nu met de gegeven getallen. In Buffers telt een antwoord als 1,0·10⁻⁷ nu goed.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2428
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "scheikunde/buffers/rekenleerpad.js"
+    ]
+  },
+  {
+    "id": "vulkanen-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Vulkanen (havo/vwo)",
+    "omschrijving": "Nieuw lab over vulkanen: meng zelf magma, bouw een schild- of stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en bereken hoeveel tijd een dorp nog heeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/vulkanen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2433
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/vulkanen/index.html",
+      "aardrijkskunde/vulkanen/lab.js",
+      "aardrijkskunde/vulkanen/inhoud.js"
+    ]
+  },
+  {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
     "id": "homepage-sneller-laden",
     "publicatiedatum": null,
     "titel": "Oefenmateriaal sneller vinden",
@@ -15012,24 +15056,185 @@
     ]
   },
   {
-    "id": "water-honderdpunt-veren-voorspellen",
+    "id": "rijm-en-vorm",
     "publicatiedatum": null,
-    "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
-    "omschrijving": "In Water telt bij de vraag naar het honderdpunt nu 'in kokend water' goed. Je mag de eenheid achter je antwoord typen, zoals 100 °C. In Veren en krachtmeters klopt het antwoord bij 'Bereken de uitrekking' nu met de gegeven getallen. In Buffers telt een antwoord als 1,0·10⁻⁷ nu goed.",
-    "vak": "natuurkunde",
-    "lab": "natuurkunde/waterlab/index.html",
+    "titel": "Nieuw: Rijm en vorm in gedichten",
+    "omschrijving": "Nieuw lab bij Nederlands: herken eindrijm, het rijmschema (gepaard, gekruist en omarmend), beginrijm, strofen, het kwatrijn en het sonnet. Bij Vrij proberen zet je zelf rijmletters bij echte oude gedichten van onder anderen Heije, Van Alphen en Swarth, in moderne spelling.",
+    "vak": "nederlands",
+    "lab": "nederlands/rijm-en-vorm/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "opgelost",
+    "type": "nieuw",
     "prs": [
-      2428
+      2435
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "natuurkunde/waterlab/waterlab.js",
-      "natuurkunde/krachten/veren-krachtmeters.html",
-      "scheikunde/buffers/rekenleerpad.js"
+      "nederlands/rijm-en-vorm/index.html",
+      "nederlands/rijm-en-vorm/data.js"
+    ]
+  },
+  {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": null,
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2444
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/ziekmakers.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
+    "id": "hormonen-signalen",
+    "publicatiedatum": null,
+    "titel": "Hormonen: cyclus en signalen",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2449
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/signalen.js",
+      "biologie/hormonen/inhoud.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
+    "id": "hoogwater-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2437
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/inhoud.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Van berg tot zandkorrel: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over verwering, erosie, gletsjers en gesteente. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2436
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/inhoud.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "waterbalans-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Waterbalans en watertekort: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over grondwater, verzilting, stuwdammen en soorten tekort. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2438
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/inhoud.js",
+      "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "de-stad-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2439
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/inhoud.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2441
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/inhoud.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2448
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
     ]
   },
   {
