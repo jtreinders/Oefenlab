@@ -901,13 +901,13 @@ function update(dt) {
     }
     playerX -= dt * 2 * sp * pseg.curve * 0.32 * slip;   // middelpuntvliedende kracht in de bocht
     const lowGear = sp < 0.45;
-    if (run.hand) { // versnelling met de hand: LOW trekt snel op maar haalt geen topsnelheid, HIGH andersom
+    if (rem) speed -= MAXV * 0.9 * dt;
+    else if (run.hand) { // versnelling met de hand: LOW trekt snel op maar haalt geen topsnelheid, HIGH andersom
       if (gas) speed += (run.hoog ? (sp < 0.4 ? MAXV / 14 : MAXV / 6.5) : MAXV / 3.2) * dt;
+      else speed -= MAXV / 5 * dt;
       if (!run.hoog && speed > MAXV * 0.55) speed -= MAXV / 2 * dt;
     }
-    if (run.hand) { if (rem) speed -= MAXV * 0.9 * dt; else if (!gas) speed -= MAXV / 5 * dt; }
     else if (gas) speed += (lowGear ? MAXV / 3.2 : MAXV / 6.5) * dt;
-    else if (rem) speed -= MAXV * 0.9 * dt;
     else speed -= MAXV / 5 * dt;
     if (offroad()) {
       if (speed > MAXV / 4) speed -= MAXV / (run.genade > 0 ? 3.2 : 1.6) * dt;
@@ -1408,7 +1408,7 @@ function startRace(tijdrit) {
   [3, 2, 1].forEach((n, i) => setTimeout(() => { if (scherm === 'aftellen') sfx.piep(false); }, i * stap + 200));
   setTimeout(() => { if (scherm === 'spel') sfx.piep(true); }, stap * 3 + 250);
   meld(run.vinger ? 'Drie, twee, één... Houd je vinger op het scherm voor gas en schuif naar links of rechts om te sturen.' : 'Drie, twee, één... Stuur met de pijltjes. Pijltje omhoog is gas, omlaag is remmen. Spatie schakelt tussen LOW en HIGH.');
-  const vk = document.querySelector('[data-knop=versnelling]'); if (vk) vk.textContent = 'HI';
+  toonVersnelling();
   $('info').innerHTML = run.tijdrit ? '<b>TIJDRIT</b>Rijd zo snel mogelijk naar de finish. Na de start eerst een lang recht stuk.' : run.leren ? '<b>OUTLABRUN</b>Stuur door de baan met het goede antwoord. Links afslaan = makkelijker, rechts = moeilijker.' : '<b>OUTLABRUN</b>Vrij racen, zonder vragen. Links afslaan = rustiger, rechts = pittiger.';
   cv.focus();
 }
@@ -1447,7 +1447,13 @@ function toonEind(gehaald) {
   meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent + ' ' + $('eindScore').textContent);
 }
 
-function schakel() { if (!run || scherm !== 'spel') return; run.hand = true; run.hoog = !run.hoog; sfx.bots && toonAan(run.hoog ? 300 : 200, run.hoog ? 420 : 140, 0.08, 0.05, 'square'); meld(run.hoog ? 'Versnelling HIGH' : 'Versnelling LOW'); const b = document.querySelector('[data-knop=versnelling]'); if (b) b.textContent = run.hoog ? 'HI' : 'LO'; }
+function schakel() { if (!run || scherm !== 'spel') return; run.hand = true; run.hoog = !run.hoog; sfx.bots && toonAan(run.hoog ? 300 : 200, run.hoog ? 420 : 140, 0.08, 0.05, 'square'); meld(run.hoog ? 'Versnelling HIGH' : 'Versnelling LOW'); toonVersnelling(); }
+function toonVersnelling() {
+  const knop = document.querySelector('[data-knop=versnelling]');
+  if (!knop) return;
+  knop.textContent = run.hoog ? 'HIGH' : 'LOW';
+  knop.setAttribute('aria-label', run.hoog ? 'HIGH, schakel naar LOW' : 'LOW, schakel naar HIGH');
+}
 /* sturen met je vinger: tik en houd vast = gas, schuif naar links of rechts = sturen (zoals een stuur) */
 const vinger = { aan: false, x0: 0, stuur: 0, id: null };
 cv.addEventListener('pointerdown', e => { if (!run || !run.vinger || scherm !== 'spel' && scherm !== 'aftellen') return; vinger.aan = true; vinger.id = e.pointerId; vinger.x0 = e.clientX; vinger.stuur = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
@@ -1457,7 +1463,7 @@ const TOETS = { arrowleft: 'links', a: 'links', arrowright: 'rechts', d: 'rechts
 window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (TOETS[k] && (scherm === 'spel' || scherm === 'aftellen')) { keys[TOETS[k]] = true; e.preventDefault(); }
-  if ((k === ' ' || k === 'shift') && scherm === 'spel') { schakel(); e.preventDefault(); }
+  if ((k === ' ' || k === 'shift') && scherm === 'spel') { if (!e.repeat) schakel(); e.preventDefault(); }
   if ((k === 'p' || k === 'escape') && scherm === 'spel') { pauze(true); e.preventDefault(); }
   else if ((k === 'escape') && scherm === 'pauze') pauze(false);
   if (scherm === 'eindscene' && (k === 'enter' || k === ' ')) { eind.t = 99; }
@@ -1470,7 +1476,13 @@ document.querySelectorAll('[data-knop]').forEach(b => {
   const aan = e => { e.preventDefault(); if (k === 'pauze') { pauze(true); return; } if (k === 'versnelling') { schakel(); return; } keys[k] = true; b.classList.add('in'); };
   const uit = () => { keys[k] = false; b.classList.remove('in'); };
   b.addEventListener('pointerdown', aan); b.addEventListener('pointerup', uit); b.addEventListener('pointerleave', uit); b.addEventListener('pointercancel', uit);
-  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') aan(e); }); b.addEventListener('keyup', uit);
+  b.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.stopPropagation();
+    if (!e.repeat) aan(e);
+    else e.preventDefault();
+  });
+  b.addEventListener('keyup', uit);
 });
 cv.addEventListener('pointerdown', () => { if (scherm === 'eindscene') eind.t = 99; });
 

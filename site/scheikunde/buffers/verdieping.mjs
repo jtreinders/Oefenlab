@@ -1,4 +1,7 @@
 /** Nieuwe, methode-geïnspireerde opgaven, geen overgenomen boekvragen. */
+import {significantGoed,cijfersVan} from '../../gedeeld/nakijken.js'; // afrondregel havo/vwo, besluit JT 24-12-2026
+// Bij een molbalans (mmol) geldt de afrondregel alleen als het antwoord zelf geen rond getal is: 100 bij 101 mmol is geen afronding maar een vergeten stap.
+const afgerond=(antwoord,waarde,unit)=>unit!=='pH'&&(unit!=='mmol'||cijfersVan(antwoord)>3)&&significantGoed(antwoord,waarde);
 export const cases=[
  {id:'toevoegen',title:'Practicum: zuur toevoegen aan een buffer',source:'§17.2: bufferwerking en rekenen na toevoeging',story:'Je hebt 200 mL buffer met 0,100 mol L⁻¹ HZ en 0,150 mol L⁻¹ Z⁻. De pKz is 4,77. Je voegt 2,00 mmol HCl toe. Neem een verwaarloosbare volumeverandering aan.',steps:[
  {prompt:'Bereken n(Z⁻) vóór toevoegen, in mmol.',answer:30,unit:'mmol',hint:'n = c · V; gebruik 200 mL.',explain:'0,150 mol L⁻¹ × 200 mL = 30,0 mmol.'},
@@ -20,4 +23,4 @@ export const cases=[
 ];
 export const fmt=(n)=>Number(n).toLocaleString('nl-NL',{maximumFractionDigits:5});
 export function parseNum(s){s=String(s).trim().replaceAll('−','-').replaceAll(',','.').replace(/\s/g,'').replace(/[×·]/g,'*');const m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\*(?:10\^([+-]?\d+)|1[eE]([+-]?\d+)))?$/);if(m)return Number(m[1])*10**Number(m[2]??m[3]??0);return /^[-+]?(\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
-export function grade(expected,input,unit){const got=parseNum(input),abs=unit==='pH'||unit==='verhouding'||unit==='mmol';return {ok:Number.isFinite(got)&&(abs?Math.abs(got-expected)<=Math.max(.015,Math.abs(expected)*.002):Math.abs(got-expected)<=Math.abs(expected)*.015),value:got}}
+export function grade(expected,input,unit){const got=parseNum(input),abs=unit==='pH'||unit==='verhouding'||unit==='mmol';return {ok:Number.isFinite(got)&&((abs?Math.abs(got-expected)<=Math.max(.015,Math.abs(expected)*.002):Math.abs(got-expected)<=Math.abs(expected)*.015)||afgerond(expected,got,unit)),value:got}}

@@ -11,11 +11,11 @@ const domains = [
  {id:'C', label:'Verbanden', modules:['C']},
 ];
 
-export const indication = 'Dit overzicht helpt je kiezen wat je kunt oefenen. Het geeft geen cijfer of bewijs van een officieel rekenniveau.';
+export const indication = 'Bekijk wat al lukt en welke oefening je daarna kunt doen. Dit overzicht geeft geen cijfer of officieel rekenniveau.';
 export const evidenceLabels = {
  good: 'Dit gaat goed',
- practice: 'Dit verdient herhaling',
- unknown: 'Dit is nog niet voldoende onderzocht',
+ practice: 'Dit kun je herhalen',
+ unknown: 'Maak meer opgaven om te zien hoe dit gaat',
 };
 
 export function describeEvidence(rows) {

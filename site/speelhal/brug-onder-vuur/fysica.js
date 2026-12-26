@@ -22,10 +22,14 @@
     W.knopen.push(n); return n;
   }
   function staaf(W, a, b, mat) {
-    const L0 = Math.hypot(b.x - a.x, b.y - a.y), M = MAT[mat];
-    const s = { a, b, mat, L0, F: 0, kapot: false, belast: 0 };
-    a.m += L0 * M.dicht / 2; b.m += L0 * M.dicht / 2;
-    W.staven.push(s); return s;
+    const s = { a, b, mat, L0: Math.hypot(b.x - a.x, b.y - a.y), F: 0, kapot: false, belast: 0 };
+    herplaats(W, s);
+    return s;
+  }
+  function herplaats(W, s) {
+    const massa = s.L0 * MAT[s.mat].dicht / 2;
+    s.a.m += massa; s.b.m += massa;
+    W.staven.push(s);
   }
   function weg(W, s) {
     const M = MAT[s.mat]; s.a.m -= s.L0 * M.dicht / 2; s.b.m -= s.L0 * M.dicht / 2;
@@ -65,6 +69,6 @@
     return gebroken;
   }
 
-  wereld.BrugFysica = { G, MAT, nieuw, knoop, staaf, weg, stap };
+  wereld.BrugFysica = { G, MAT, nieuw, knoop, staaf, herplaats, weg, stap };
   if (typeof module !== 'undefined') module.exports = wereld.BrugFysica;
 })(typeof window !== 'undefined' ? window : globalThis);

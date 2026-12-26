@@ -27,34 +27,38 @@ const gradenboog = kandidaat('rk.m.027', ['meten', 'construeren'], (tier, varian
       `Het tweede hoekbeen gaat door het streepje bij ${waarde}° op de schaal die begint bij 0° ${kant}.`, visual);
 });
 
-const hoekrelaties = kandidaat('rk.m.028', ['driehoek', 'rechte-lijn', 'rond-punt'], (tier, variant, trek, herzien) => {
+const hoekrelaties = kandidaat('rk.m.028', ['driehoek', 'rechte-lijn', 'rond-punt'], (tier, variant, trek, herzien, verdiept) => {
   if (herzien && tier >= 4) {
     const vol = variant === 'rond-punt';
     const driehoek = variant === 'driehoek';
     const totaal = vol ? 360 : 180;
-    const bekend = driehoek ? [trek(30, 75)] : vol ? [trek(45, 80), trek(45, 80)] : [];
-    const factor = tier === 4 ? trek(2, 3) : 1;
+    const bekend = driehoek ? [trek(30, 75)] : vol ? [trek(45, 80), trek(45, 80)]
+      : verdiept ? [trek(20, 75)] : [];
+    const factor = tier === 4 ? trek(2, verdiept && !vol && !driehoek ? 5 : 3) : 1;
     let over = totaal - bekend.reduce((som, n) => som + n, 0);
     if (tier === 4 && bekend.length) {
       // Kies een deelbare hoeksom, zodat decimalen geen extra voorwaarde zijn.
       bekend[0] += over % (factor + 1);
       over -= over % (factor + 1);
     }
-    const verschil = tier === 4 ? 0 : 2 * trek(4, 17) + over % 2;
+    const verschil = tier === 4 ? 0 : 2 * trek(4, 17) + over % 2 + (verdiept && !vol && !driehoek ? 0.5 : 0);
     const x = (over - verschil) / (factor + 1);
     const ander = factor * x + verschil;
     const regel = driehoek ? 'De binnenhoeken van een driehoek zijn samen 180°.'
       : vol ? 'Een hele draai rond één punt is 360°.' : 'Een gestrekte hoek op een rechte lijn is 180°.';
     const relatie = tier === 4 ? `De andere onbekende hoek is ${factor} keer zo groot als hoek x.`
-      : `De andere onbekende hoek is ${verschil}° groter dan hoek x.`;
+      : `De andere onbekende hoek is ${toon(verschil)}° groter dan hoek x.`;
     const context = driehoek ? 'De hoeken liggen in een driehoek.' : vol ? 'De hoeken vullen samen een volle draai.' : 'De hoeken liggen naast elkaar op een rechte lijn.';
     const gegeven = bekend.length ? ` Gegeven: ${bekend.map(n => n + '°').join(' en ')}.` : '';
     const hint = `${regel} Trek eerst de bekende hoeken af. ${tier === 4
       ? 'Verdeel wat overblijft in even grote delen.' : 'Haal het verschil tussen de twee onbekende hoeken eraf. Deel dan door twee.'}`;
-    return antwoord(variant, `${context}${gegeven} ${relatie} Bereken hoek x.`, hoek('Hoek x in graden', hint),
+    return antwoord(variant, `${context}${gegeven} ${relatie} Bereken hoek x.`, hoek('Hoek x in graden', hint, verdiept ? {
+      ...(bekend.length ? { [totaal / (factor + 1) - verschil / (factor + 1)]: 'Trek de bekende hoek of hoeken eerst af van de totale hoek.' } : {}),
+      [ander]: 'Dit is de andere onbekende hoek. Bereken de kleinere hoek x.',
+    } : undefined),
       x, hint, tier === 4 ? `De twee onbekende hoeken zijn samen ${over}°. ${over} ÷ ${factor + 1} = ${x}°.`
-        : `De twee onbekende hoeken zijn samen ${over}°. (${over} − ${verschil}) ÷ 2 = ${x}°.`,
-      { soort: 'hoekrelatie', relatie: variant, bekend: [...bekend, ander], hoeklabels: [...bekend.map(n => n + '°'), tier === 4 ? factor + ' × x' : 'x + ' + verschil + '°', 'x'] });
+        : `De twee onbekende hoeken zijn samen ${over}°. (${over} − ${toon(verschil)}) ÷ 2 = ${toon(x)}°.`,
+      { soort: 'hoekrelatie', relatie: variant, bekend: [...bekend, ander], hoeklabels: [...bekend.map(n => n + '°'), tier === 4 ? factor + ' × x' : 'x + ' + toon(verschil) + '°', 'x'] });
   }
   const stap = tier < 3 ? 5 : 1;
   const t = (a, b) => stap * trek(Math.ceil(a / stap), Math.floor(b / stap));

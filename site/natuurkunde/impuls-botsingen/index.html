@@ -102,6 +102,9 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
+
 const { fmt, fmtE } = M;
 import { voertuigDefs, teken as tekenVoertuig } from '../../gedeeld/voertuigen.js';
 
@@ -598,32 +601,32 @@ function bindWieg(s) { document.querySelectorAll('[data-n]').forEach(x => x.oncl
    ===================================================================== */
 const REEKSEN = [
   { n: 'Impuls', stappen: [
-    { t: 'Massa maal snelheid', p: 'Een bewegend voorwerp heeft <b>impuls</b>: p = m·v. Hoe zwaarder en hoe sneller, hoe groter. De eenheid is kg m/s.', sc: { type: 'baan', m1: 3, v1: 1.5, m2: 1, v2: 0, e: 1, alleen1: true } },
-    { t: 'Impuls heeft een richting', p: 'Kies een positieve richting, bijvoorbeeld naar rechts. Een voorwerp dat naar links gaat, heeft een <b>negatieve</b> impuls.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: -1, e: 0, stil: true } },
-    { t: 'De totale impuls', p: 'Tel de impulsen op, met teken. Hier: 1·2 + 2·(−1) = 0. Samen hebben de karretjes geen impuls, ook al bewegen ze allebei.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: -1, e: 0 } }] },
+    { id: 'im-mv', t: 'Massa maal snelheid', p: 'Een bewegend voorwerp heeft <b>impuls</b>: p = m·v. Hoe zwaarder en hoe sneller, hoe groter. De eenheid is kg m/s.', sc: { type: 'baan', m1: 3, v1: 1.5, m2: 1, v2: 0, e: 1, alleen1: true } },
+    { id: 'im-richting', t: 'Impuls heeft een richting', p: 'Kies een positieve richting, bijvoorbeeld naar rechts. Een voorwerp dat naar links gaat, heeft een <b>negatieve</b> impuls.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: -1, e: 0, stil: true } },
+    { id: 'im-totaal', t: 'De totale impuls', p: 'Tel de impulsen op, met teken. Hier: 1·2 + 2·(−1) = 0. Samen hebben de karretjes geen impuls, ook al bewegen ze allebei.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: -1, e: 0 } }] },
   { n: 'Botsen', stappen: [
-    { t: 'Impulsbehoud', p: 'Bij een botsing duwen A en B even hard en even lang op elkaar (derde wet). A verliest precies de impuls die B krijgt: de <b>totale impuls blijft gelijk</b>.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 0 } },
-    { t: 'Samen verder', p: 'Met klittenband blijven ze aan elkaar zitten: (m<sub>A</sub> + m<sub>B</sub>)·u = m<sub>A</sub>·v<sub>A</sub>. Bij gelijke massa’s halveert de snelheid.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 0 } },
-    { t: 'Met een veer', p: 'Met een veer is de botsing <b>volkomen elastisch</b>: ook de bewegingsenergie blijft gelijk. Bij gelijke massa’s staat A daarna stil en rijdt B verder met de snelheid van A.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 1 } },
-    { t: 'Licht tegen zwaar', p: 'Een licht karretje tegen een zwaar karretje kaatst terug. De impuls van A wordt negatief; B krijgt daardoor meer impuls dan A eerst had.', sc: { type: 'baan', m1: 1, v1: 2, m2: 3, v2: 0, e: 1 } }] },
+    { id: 'bo-behoud', t: 'Impulsbehoud', p: 'Bij een botsing duwen A en B even hard en even lang op elkaar (derde wet). A verliest precies de impuls die B krijgt: de <b>totale impuls blijft gelijk</b>.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 0 } },
+    { id: 'bo-samen', t: 'Samen verder', p: 'Met klittenband blijven ze aan elkaar zitten: (m<sub>A</sub> + m<sub>B</sub>)·u = m<sub>A</sub>·v<sub>A</sub>. Bij gelijke massa’s halveert de snelheid.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 0 } },
+    { id: 'bo-veer', t: 'Met een veer', p: 'Met een veer is de botsing <b>volkomen elastisch</b>: ook de bewegingsenergie blijft gelijk. Bij gelijke massa’s staat A daarna stil en rijdt B verder met de snelheid van A.', sc: { type: 'baan', m1: 1, v1: 2, m2: 1, v2: 0, e: 1 } },
+    { id: 'bo-licht-zwaar', t: 'Licht tegen zwaar', p: 'Een licht karretje tegen een zwaar karretje kaatst terug. De impuls van A wordt negatief; B krijgt daardoor meer impuls dan A eerst had.', sc: { type: 'baan', m1: 1, v1: 2, m2: 3, v2: 0, e: 1 } }] },
   { n: 'Uit elkaar', stappen: [
-    { t: 'Vanuit stilstand', p: 'Twee karretjes staan stil met een veer ertussen. De totale impuls is 0. Na het loslaten is die nog steeds 0: <b>m<sub>A</sub>·v<sub>A</sub> = −m<sub>B</sub>·v<sub>B</sub></b>.', sc: { type: 'afduw', m1: 1, m2: 1, v1: 1.5 } },
-    { t: 'Ongelijke massa’s', p: 'Is B twee keer zo zwaar, dan krijgt B een twee keer zo kleine snelheid. De impulsen zijn even groot en tegengesteld.', sc: { type: 'afduw', m1: 1, m2: 2, v1: 1.6 } },
-    { t: 'Terugslag', p: 'Een kanon schiet een kogel weg en rolt zelf terug. Een raket duwt gas naar achteren en gaat zelf naar voren. Dat is hetzelfde principe.', sc: { type: 'afduw', m1: 0.5, m2: 4, v1: 2 } }] },
+    { id: 'ue-stilstand', t: 'Vanuit stilstand', p: 'Twee karretjes staan stil met een veer ertussen. De totale impuls is 0. Na het loslaten is die nog steeds 0: <b>m<sub>A</sub>·v<sub>A</sub> = −m<sub>B</sub>·v<sub>B</sub></b>.', sc: { type: 'afduw', m1: 1, m2: 1, v1: 1.5 } },
+    { id: 'ue-ongelijk', t: 'Ongelijke massa’s', p: 'Is B twee keer zo zwaar, dan krijgt B een twee keer zo kleine snelheid. De impulsen zijn even groot en tegengesteld.', sc: { type: 'afduw', m1: 1, m2: 2, v1: 1.6 } },
+    { id: 'ue-terugslag', t: 'Terugslag', p: 'Een kanon schiet een kogel weg en rolt zelf terug. Een raket duwt gas naar achteren en gaat zelf naar voren. Dat is hetzelfde principe.', sc: { type: 'afduw', m1: 0.5, m2: 4, v1: 2 } }] },
   { n: 'Stoot', stappen: [
-    { t: 'Kracht maal tijd', p: 'Een kracht F die een tijd Δt werkt, verandert de impuls: <b>F·Δt = Δp</b>. Dat heet de stoot.', sc: { type: 'stoot', m: 0.43, vIn: 0, vUit: 20, dt: 0.01 } },
-    { t: 'Oppervlakte onder de grafiek', p: 'De kracht is niet constant. De <b>oppervlakte</b> onder het (F,t)-diagram is Δp. De blauwe rechthoek heeft dezelfde oppervlakte: zijn hoogte is de gemiddelde kracht.', sc: { type: 'stoot', m: 0.43, vIn: 0, vUit: 20, dt: 0.01 } },
-    { t: 'Terugkaatsen', p: 'Kaatst een bal terug, dan keert de snelheid om. Δp = m·(v<sub>heen</sub> + v<sub>terug</sub>): groter dan bij alleen stoppen.', sc: { type: 'stoot', m: 0.43, vIn: 15, vUit: 10, dt: 0.01 } },
-    { t: 'Airbag en kreukelzone', p: 'Een airbag maakt Δt groter. Δp ligt vast, dus de kracht wordt kleiner. In de grafiek: dezelfde oppervlakte, maar lager en breder.', sc: { type: 'stoot', m: 5, vIn: 14, vUit: 0, dt: 0.05, airbag: true } }] },
+    { id: 'st-ft', t: 'Kracht maal tijd', p: 'Een kracht F die een tijd Δt werkt, verandert de impuls: <b>F·Δt = Δp</b>. Dat heet de stoot.', sc: { type: 'stoot', m: 0.43, vIn: 0, vUit: 20, dt: 0.01 } },
+    { id: 'st-oppervlakte', t: 'Oppervlakte onder de grafiek', p: 'De kracht is niet constant. De <b>oppervlakte</b> onder het (F,t)-diagram is Δp. De blauwe rechthoek heeft dezelfde oppervlakte: zijn hoogte is de gemiddelde kracht.', sc: { type: 'stoot', m: 0.43, vIn: 0, vUit: 20, dt: 0.01 } },
+    { id: 'st-terugkaatsen', t: 'Terugkaatsen', p: 'Kaatst een bal terug, dan keert de snelheid om. Δp = m·(v<sub>heen</sub> + v<sub>terug</sub>): groter dan bij alleen stoppen.', sc: { type: 'stoot', m: 0.43, vIn: 15, vUit: 10, dt: 0.01 } },
+    { id: 'st-airbag', t: 'Airbag en kreukelzone', p: 'Een airbag maakt Δt groter. Δp ligt vast, dus de kracht wordt kleiner. In de grafiek: dezelfde oppervlakte, maar lager en breder.', sc: { type: 'stoot', m: 5, vIn: 14, vUit: 0, dt: 0.05, airbag: true } }] },
   { n: 'Energie bij botsingen', stappen: [
-    { t: 'Volkomen elastisch', p: 'Bij een volkomen elastische botsing blijft de bewegingsenergie gelijk. Dat gebeurt bijna bij stalen kogels of een veer.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: 0, e: 1 } },
-    { t: 'Niet elastisch', p: 'Meestal gaat er bewegingsenergie verloren: warmte en vervorming. Bij samen verder het meest. De impuls blijft wel behouden.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: 0, e: 0 } },
-    { t: 'De ballistische slinger', p: 'Een kogel schiet in een blok: eerst <b>impulsbehoud</b> (er gaat veel energie verloren), daarna zwaait het blok omhoog met <b>energiebehoud</b>. Uit h bereken je de snelheid van de kogel.', sc: { type: 'slinger', m: 10, M: 2, v: 300 } },
-    { t: 'Wieg van Newton', p: 'Laat je één kogel los, dan schiet er aan de andere kant één weg. Twee? Twee. Alleen zo kloppen impuls én energie tegelijk.', sc: { type: 'wieg', n: 2 } }] },
+    { id: 'en-elastisch', t: 'Volkomen elastisch', p: 'Bij een volkomen elastische botsing blijft de bewegingsenergie gelijk. Dat gebeurt bijna bij stalen kogels of een veer.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: 0, e: 1 } },
+    { id: 'en-niet-elastisch', t: 'Niet elastisch', p: 'Meestal gaat er bewegingsenergie verloren: warmte en vervorming. Bij samen verder het meest. De impuls blijft wel behouden.', sc: { type: 'baan', m1: 1, v1: 2, m2: 2, v2: 0, e: 0 } },
+    { id: 'en-slinger', t: 'De ballistische slinger', p: 'Een kogel schiet in een blok: eerst <b>impulsbehoud</b> (er gaat veel energie verloren), daarna zwaait het blok omhoog met <b>energiebehoud</b>. Uit h bereken je de snelheid van de kogel.', sc: { type: 'slinger', m: 10, M: 2, v: 300 } },
+    { id: 'en-wieg', t: 'Wieg van Newton', p: 'Laat je één kogel los, dan schiet er aan de andere kant één weg. Twee? Twee. Eén kogel die twee keer zo snel wegschiet, kan niet: dan klopt de impuls wel, maar de bewegingsenergie niet.', sc: { type: 'wieg', n: 2 } }] },
   { n: 'Twee dimensies', stappen: [
-    { t: 'Recht raken', p: 'Een witte bal raakt een gele bal precies in het midden. Bij gelijke massa’s staat de witte bal daarna stil.', sc: { type: 'schuin', v0: 3, b: 0 } },
-    { t: 'Schuin raken', p: 'Raak je schuin, dan gaat de gele bal weg langs de lijn door de middelpunten. De witte bal gaat schuin de andere kant op.', sc: { type: 'schuin', v0: 3, b: 0.5 } },
-    { t: 'Impuls als vector', p: 'Impuls is een vector: de pijlen p₁ en p₂ samen vormen p vóór. Bij gelijke massa’s en een elastische botsing staan p₁ en p₂ <b>loodrecht</b> op elkaar.', sc: { type: 'schuin', v0: 3, b: 0.8 } }] }
+    { id: 'td-recht', t: 'Recht raken', p: 'Een witte bal raakt een gele bal precies in het midden. Bij gelijke massa’s staat de witte bal daarna stil.', sc: { type: 'schuin', v0: 3, b: 0 } },
+    { id: 'td-schuin', t: 'Schuin raken', p: 'Raak je schuin, dan gaat de gele bal weg langs de lijn door de middelpunten. De witte bal gaat schuin de andere kant op.', sc: { type: 'schuin', v0: 3, b: 0.5 } },
+    { id: 'td-vector', t: 'Impuls als vector', p: 'Impuls is een vector: de pijlen p₁ en p₂ samen vormen p vóór. Bij gelijke massa’s en een elastische botsing staan p₁ en p₂ <b>loodrecht</b> op elkaar.', sc: { type: 'schuin', v0: 3, b: 0.8 } }] }
 ];
 const REEKS_LU = [
   ['De staven geven de impuls: naar rechts positief, naar links negatief.', 'Blauw is A, geel is B, oranje is de som.'],
@@ -658,6 +661,7 @@ function renderUitleg() {
     <div class="wex" role="group" aria-label="Onderwerp">${REEKSEN.map((r, i) => `<button type="button" class="chipbtn" data-r="${i}" aria-pressed="${i === WR}">${r.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WR === REEKSEN.length - 1 && WI === rk.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
     <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : `<span class="small">Alle ${REEKSEN.length} onderwerpen achter elkaar, met het beeld.</span>`}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
@@ -676,13 +680,16 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
   $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
   $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) { REEKSEN.forEach((r, ri) => r.stappen.forEach((x, si) => { if (x.id === id) { WR = ri; gaWalk(si); } })); }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
 
 /* Start: rechtstreeks op Vrij proberen (afspraak JT), tenzij de link iets anders kiest (?tab=oefen of #oefen, ?tab=uitleg). */
 maat();
-(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } kiesTab(t); })();
+(() => { let t = 'vrij'; try { const u = new URLSearchParams(location.search).get('tab') || location.hash.slice(1); if (['oefen', 'uitleg', 'vrij'].includes(u)) t = u; } catch (e) { } const h = UitlegHulp.hervat(); kiesTab(h ? 'uitleg' : t); if (h) gaNaarStap(h); })();
 </script>
 </body>
 </html>

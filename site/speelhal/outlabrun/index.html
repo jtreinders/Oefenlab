@@ -81,7 +81,7 @@
     .bediening button { min-width: 56px; pointer-events: auto; background: rgba(7,6,15,.55); }
   }
   .bediening .versn { border-color: var(--geel); color: var(--geel); min-width: 64px; font-family: var(--pixel); font-size: 12px; }
-  body.vinger .bediening [data-knop=links], body.vinger .bediening [data-knop=rechts], body.vinger .bediening [data-knop=gas], body.vinger .bediening [data-knop=rem] { display: none; }
+  body.vinger .bediening [data-knop=links], body.vinger .bediening [data-knop=rechts], body.vinger .bediening [data-knop=gas] { display: none; }
   body:not(.vinger) .bediening .versn { order: 9; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
@@ -173,9 +173,9 @@
 <div class="bediening" id="bediening">
   <button data-knop="links" aria-label="Naar links sturen">◀</button>
   <button data-knop="rechts" aria-label="Naar rechts sturen">▶</button>
-  <button data-knop="pauze" aria-label="Pauze">II</button>
-  <button class="versn" data-knop="versnelling" aria-label="Schakelen tussen LOW en HIGH">HI</button>
-  <button class="rem" data-knop="rem" aria-label="Remmen">REM</button>
+  <button data-knop="pauze">Pauze</button>
+  <button class="versn" data-knop="versnelling" aria-label="HIGH, schakel naar LOW">HIGH</button>
+  <button class="rem" data-knop="rem">REM</button>
   <button class="gas" data-knop="gas" aria-label="Gas geven">GAS</button>
 </div>
 
