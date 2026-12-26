@@ -80,6 +80,16 @@
     "url": "biologie/ademhaling/temperatuurregeling.html"
   },
   {
+    "id": "frans-literaire-begrippen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw bij Frans: Literaire begrippen",
+    "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
+    "onderdeel": "Literaire begrippen",
+    "url": "frans/literaire-begrippen/index.html"
+  },
+  {
     "id": "oefenlab-op-je-beginscherm",
     "publicatiedatum": "2026-12-26",
     "vak": null,
