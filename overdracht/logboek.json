@@ -14796,5 +14796,25 @@
       "natuurkunde/krachten/krachten-samenstellen.html",
       "natuurkunde/geluidlab.html"
     ]
+  },
+  {
+    "id": "binas-7e-waarden-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
+    "omschrijving": "De vormingswarmten van ammoniak en stikstofdioxide en de band-gaps van galliumarsenide en diamant zijn nu gelijk aan Binas (7e editie). Zo krijg je met je eigen Binas hetzelfde antwoord als het lab.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Energie bij reacties en Energiebanden",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2399
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/model.js",
+      "natuurkunde/energiebanden/model.js"
+    ]
   }
 ]
