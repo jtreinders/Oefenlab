@@ -14901,7 +14901,7 @@
   },
   {
     "id": "frans-literaire-begrippen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-26",
     "titel": "Nieuw bij Frans: Literaire begrippen",
     "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
     "vak": "frans",
@@ -14912,8 +14912,8 @@
     "prs": [
       2407
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51925406167 op 26-12-2026 geslaagd (Git-versie ea5f57705d2d93989b453469bf32f70016a1ee41, bevat c68f2dd30). De pagina is op 26-12-2026 online geopend.",
     "bewijsbestanden": [
       "frans/literaire-begrippen/index.html",
       "frans/literaire-begrippen/app.js",
@@ -15141,5 +15141,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "frans-teksten-door-de-eeuwen",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Frans: Franse teksten door de eeuwen",
+    "omschrijving": "Lees twaalf korte Franse teksten, van een ridderlied uit 1100 tot Proust in 1913. Klik op een woord voor de betekenis, luister mee en bekijk de vertaling. Oefen met woorden, inhoud en de tijd waarin een tekst thuishoort.",
+    "vak": "frans",
+    "lab": "frans/teksten-door-de-eeuwen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2422
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/teksten-door-de-eeuwen/index.html",
+      "frans/teksten-door-de-eeuwen/app.js",
+      "frans/teksten-door-de-eeuwen/inhoud.js",
+      "frans/teksten-door-de-eeuwen/vragen.js"
+    ]
   }
 ]
