@@ -93,9 +93,15 @@ function mountHome(){
      begin+=decoder.decode(value.subarray(0,512-begin.length),{stream:true});
     }
    } finally { await reader.cancel(); }
-   const commit=begin.match(/^\s*\{\s*"commit"\s*:\s*"([0-9a-f]{40})"\s*[,}]/)?.[1];
-   const versie=begin.length<512&&begin.match(/"siteversie"\s*:\s*"(v[0-9]+\.[0-9]{3})"/)?.[1];
-   if(versie||commit)versionNode.textContent=" · "+(versie||"release "+commit.slice(0,12));
+   // Lees een klein, compleet manifest ook in het oude siteversie-formaat.
+   // Van het grote manifest bestaat het begin alleen uit de eerste velden.
+   let v;
+   if(begin.length<512){
+    try { v=JSON.parse(begin); } catch { /* mogelijk alleen het begin van de respons */ }
+   }
+   if(!v)v={commit:begin.match(/^\s*\{\s*"commit"\s*:\s*"([0-9a-f]{40})"\s*[,}]/)?.[1]};
+   if(typeof v.siteversie==="string"&&/^v[0-9]+\.[0-9]{3}$/.test(v.siteversie))versionNode.textContent=" · "+v.siteversie;
+   else if(typeof v.commit==="string"&&/^[0-9a-f]{40}$/.test(v.commit))versionNode.textContent=" · release "+v.commit.slice(0,12);
   });
  }
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){

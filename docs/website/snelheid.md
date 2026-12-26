@@ -19,6 +19,17 @@ Vergeleken met de homepage uit `e35dfdb3`, die de uitgelichte vakrij al bevat. D
 | Desktop | Natuurkunde | 589 → 536 ms | 90 → 50 | 1.599 → 585 KiB | 356 → 37 KiB |
 | Desktop | Alle vakken | 586 → 499 ms | 353 → 53 | 7.086 → 596 KiB | 254 → 37 KiB |
 
+### Herhaling van de koude mobiele proef
+
+Dezelfde vier routes zijn nogmaals elk drie keer gemeten zonder gelijktijdige lokale tests. De koude DOM-tijd wisselde tussen meetreeksen. Het grootste zichtbare element verscheen in deze tweede reeks op alle vier routes eerder.
+
+| Route | DOM gereed | Grootste zichtbare element |
+| --- | ---: | ---: |
+| Homepage | 3.128 → 2.964 ms | 1.592 → 1.288 ms |
+| Scheikunde | 3.189 → 2.922 ms | 1.784 → 1.468 ms |
+| Natuurkunde | 3.113 → 3.176 ms | 1.940 → 1.796 ms |
+| Alle vakken | 3.005 → 3.191 ms | 1.740 → 1.728 ms |
+
 ## Zoeken en navigeren
 
 | Profiel | Zoekreeks tot frame | Vaktegel tot frame | Synchrone zoekverwerking | Synchrone vakwissel |
@@ -26,7 +37,7 @@ Vergeleken met de homepage uit `e35dfdb3`, die de uitgelichte vakrij al bevat. D
 | Mobiel | 1579 → 741 ms | 296 → 302 ms | 823 → 575 ms | 303 → 409 ms |
 | Desktop | 304 → 185 ms | 40 → 50 ms | 199 → 190 ms | 77 → 147 ms |
 
-De zoekkolom tot frame telt de volledige reeks van zes toetsaanslagen. De synchrone proef heeft zeven herhalingen per profiel. De interactietijden schommelden sterker dan de netwerkmetingen. In deze serie was op mobiel de koude DOM-tijd hoger. De bedientijd van de vaktegel daalde niet aantoonbaar. De netwerkmetingen tonen minder dataverkeer bij de vakoverzichten.
+De zoekkolom tot frame telt de volledige reeks van zes toetsaanslagen. De synchrone proef heeft zeven herhalingen per profiel. De interactietijden schommelden sterker dan de netwerkmetingen. De koude DOM-tijd op mobiel verschilde per meetreeks. De bedientijd van de vaktegel daalde niet aantoonbaar. De netwerkmetingen tonen minder dataverkeer bij de vakoverzichten.
 
 ## Wat de browser deed
 
