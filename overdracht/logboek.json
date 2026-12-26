@@ -14818,6 +14818,26 @@
     ]
   },
   {
+    "id": "titreren-massa-afronden",
+    "publicatiedatum": null,
+    "titel": "Titreren en Massa: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten, zoals het aantal mmol, de concentratie en de massa uit een massaverhouding, telt een goed afgerond antwoord nu goed. De marge is 5 procent. Aflezen van de buret en het optellen van atoommassa's blijven precies.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Titreren en Massa en massapercentage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2400
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "scheikunde/massalab.html"
+    ]
+  },
+  {
     "id": "remweg-beweging-afronden",
     "publicatiedatum": null,
     "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
