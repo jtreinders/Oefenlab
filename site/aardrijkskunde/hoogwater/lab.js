@@ -2,6 +2,7 @@ import { FOTO } from './foto.js';
 import { filmvak, film, klok as filmtijd, echt, legenda } from '../beweging.js';
 import { helling, kaart, uurNu } from './beeld.js';
 import { MAATREGELEN, TOEN, WIJK, UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP as STAPHULP } from './uitleghulp.js';
 import { bui, LAND, RUIMTE, DUUR } from './model.js';
 
 /* ---------- hulpjes ---------- */
@@ -161,16 +162,19 @@ function renderUitleg() {
   const w = UITLEG[W], n = UITLEG.length;
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${n}<span class="wdots">${UITLEG.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === W ? 'aria-current="step"' : ''} class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3>${[].concat(w.p).map(p => `<p>${p}</p>`).join('')}</div>
+    ${window.UitlegHulp.html(w.id, STAPHULP, { titel: w.t, laatste: W === n - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === n - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${klok ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Samengevat</h2><div class="decide"><div class="a"><b>Piek lager maken</b><br>vasthouden · bergen</div><div class="b"><b>Meer water doorlaten</b><br>ruimte voor de rivier · hogere dijk</div></div></section>`;
   toon(w.foto, { kop: w.t, onder: FOTO[w.foto].zie, grafiek: uitlegGrafiek(w.grafiek) });
   const ga = i => { W = i; renderUitleg(); };
+  window.UitlegHulp.koppel({ gaNaar: id => { stop(); ga(Math.max(0, UITLEG.findIndex(u => u.id === id))); } });
   $('#wvor').onclick = () => { stop(); ga(W - 1); ($('#wvor:not(:disabled)') || $('#wvol')).focus(); };
   $('#wvol').onclick = () => { stop(); ga(W + 1); ($('#wvol:not(:disabled)') || $('#wvor')).focus(); };
   $$('[data-w]').forEach(b => b.onclick = () => { stop(); ga(+b.dataset.w); });
   $('#wspeel').onclick = () => { if (!klok && W === n - 1) W = 0; speel(() => { W++; renderUitleg(); return W < n - 1; }, renderUitleg); renderUitleg(); $('#wspeel').focus(); };
 }
+document.addEventListener('click', e => { if (klok && TAB === 'uitleg' && e.target.closest('.uh-knop')) { stop(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav,video')) return;
   if (e.key === 'ArrowRight' && W < UITLEG.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click(); });
 
@@ -233,4 +237,5 @@ function renderResultaat() {
 /* ---------- bronnen in het docentblok, en starten ---------- */
 $('#beeldbronnen').innerHTML = Object.values(FOTO).map(f => `<li>${f.titel}: <a href="${f.url}">${f.maker}</a>, ${f.lic}</li>`).join('');
 const vraagTab = new URLSearchParams(location.search).get('tab') || location.hash.slice(1);
-kiesTab({ uitleg: 'uitleg', oefen: 'oefen', oefenen: 'oefen' }[vraagTab] || 'vrij');
+const verderBij = UITLEG.findIndex(u => u.id === window.UitlegHulp.hervat()); // terug van een link in de hulp
+if (verderBij >= 0) { W = verderBij; kiesTab('uitleg'); } else kiesTab({ uitleg: 'uitleg', oefen: 'oefen', oefenen: 'oefen' }[vraagTab] || 'vrij');
