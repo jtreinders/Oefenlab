@@ -42,6 +42,8 @@ er vanzelf bij.
 - Meer goede antwoorden: `a/b`.
 - Elke stap heeft minstens 20 zinnen (de eerste vijftien labs 30). De `regel` verwijst naar `regels` in hetzelfde bestand; die tekst staat in de feedback.
 
+**Frans: spatie vóór ? ! :** (besluit JT 22-12-2026, #1570). Schrijf de zinnen in de databestanden zonder spatie vóór het leesteken. `gedeeld/taallab.js` zet bij het tonen van Franse tekst een smalle vaste spatie (U+202F) vóór `?`, `!` en `:`. Wat de leerling typt, wordt niet op die spatie gecontroleerd.
+
 ## Een lab toevoegen
 
 1. Schrijf `site/<vak>/grammatica/<lab>.js` (kopieer een bestaand lab).
