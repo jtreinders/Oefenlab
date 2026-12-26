@@ -14777,6 +14777,27 @@
     ]
   },
   {
+    "id": "krachten-geluid-afronden",
+    "publicatiedatum": null,
+    "titel": "Veren, Krachten samenstellen en Geluid: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. Op het vmbo is de marge 5 procent. Op havo en vwo telt de juiste waarde, afgerond op het aantal cijfers dat je typt. Je mag ook 6,4·10³ typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2398
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
     "id": "binas-7e-waarden-ronde-2",
     "publicatiedatum": null,
     "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
