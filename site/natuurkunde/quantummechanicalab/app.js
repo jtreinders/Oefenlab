@@ -8,6 +8,8 @@ import { orbitalen } from './orbitalen.js';
 import { quantumgetallen } from './quantumgetallen.js';
 import { lesstof, oefenvragen } from './lesstof.js';
 import { oefenbeeld } from './oefenbeeld.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = id => document.getElementById(id);
 const makers = { spleten, onbepaaldheid, golfpakket, tunneling, put, orbitalen, quantumgetallen };
@@ -268,7 +270,7 @@ function toonUitleg(index, doorspelen = false) {
   const status = les.get(onderdeel);
   if (index !== undefined) status.index = index;
   const i = status.index;
-  const [titel, zin, preset] = stappen[i];
+  const [titel, zin, preset, stapId] = stappen[i];
   if (!status.voorbeelden.has(i)) status.voorbeelden.set(i, makers[onderdeel](preset, selecteerOrbitaal));
   const demo = status.voorbeelden.get(i);
   const kaart = werkvormKaart('Stap voor stap');
@@ -283,7 +285,11 @@ function toonUitleg(index, doorspelen = false) {
   });
   const stapkaart = element('div', 'q-inset');
   stapkaart.append(element('h3', '', titel), element('p', '', zin));
+  /* Hulpknoppen onder de stap (gedeeld/uitleghulp.js). Standaard dicht; er klapt niets vanzelf open. */
+  const hulp = element('div');
+  hulp.innerHTML = window.UitlegHulp.html(stapId, HULP, { titel, laatste: onderdeel === onderdelen[onderdelen.length - 1] && i === stappen.length - 1 });
   const links = element('div', 'q-actions');
+  links.dataset.blader = '';
   const vorige = knop('← Vorige', () => gaNaar(i - 1, 0));
   const volgende = knop('Volgende →', () => gaNaar(i + 1, 2), true);
   vorige.disabled = i === 0;
@@ -298,13 +304,14 @@ function toonUitleg(index, doorspelen = false) {
   links.append(vorige, volgende, speelAlles);
   const beeldLink = element('a', 'link q-mobiel-link', 'Naar het voorbeeld');
   beeldLink.href = '#beeld';
-  kaart.append(beeldLink, element('p', 'hand', 'Stap ' + (i + 1) + ' van ' + stappen.length), stapnav, stapkaart, links);
+  kaart.append(beeldLink, element('p', 'hand', 'Stap ' + (i + 1) + ' van ' + stappen.length), stapnav, stapkaart, ...(hulp.firstChild ? [hulp] : []), links);
   $('beeld').dataset.werkvorm = 'uitleg';
   const verdieping = element('details', 'card uitklap q-inset');
   verdieping.append(element('summary', '', 'Verdieping · het rekenmodel'),
     element('p', '', lesstof[onderdeel].verdieping));
   uitleg.classList.add('q-work');
   uitleg.replaceChildren(kaart, verdieping);
+  window.UitlegHulp.koppel({ gaNaar: gaNaarStap });
   toonBeeld(demo);
   if (doorspelen && i < stappen.length - 1) timer = setTimeout(() => {
     const focus = document.activeElement === speelAlles;
@@ -315,7 +322,7 @@ function toonUitleg(index, doorspelen = false) {
     stopUitleg();
     toonUitleg(n);
     const gekozen = uitleg.querySelector('[aria-current="step"]');
-    const nav = uitleg.querySelector('.q-actions + .q-inset + .q-actions');
+    const nav = uitleg.querySelector('.q-actions[data-blader]');
     const doel = richting === 1 ? gekozen : nav?.children[richting === 0 ? 0 : 1];
     (doel && !doel.disabled ? doel : gekozen)?.focus();
   }
@@ -326,6 +333,22 @@ function toonUitleg(index, doorspelen = false) {
     e.preventDefault();
     gaNaar(n, 1);
   });
+}
+
+/* Hulpknoppen: naar een stap springen via zijn vaste ID, ook in een ander onderdeel. */
+function gaNaarStap(id) {
+  for (const o of onderdelen) {
+    const n = lesstof[o].stappen.findIndex(stap => stap[3] === id);
+    if (n < 0) continue;
+    if (!les.has(o)) les.set(o, { index: n, voorbeelden: new Map() });
+    les.get(o).index = n;
+    onderdeel = o;
+    moduleKeuze.value = o;
+    werkvorm = 'uitleg';
+    toonWerkvorm();
+    $('uitleg').querySelector('[aria-current="step"]')?.focus();
+    return;
+  }
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -344,4 +367,7 @@ minderBeweging.addEventListener('change', () => {
   if (onderdelen.includes(o)) { onderdeel = o; moduleKeuze.value = o; }
   if (t) werkvorm = t;
 }
-toonWerkvorm();
+{
+  const terug = window.UitlegHulp.hervat();
+  if (terug) gaNaarStap(terug); else toonWerkvorm();
+}

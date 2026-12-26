@@ -179,3 +179,28 @@ test('opmaak-parser: vet, cursief, tabel en afbeelding', () => {
   assert.ok(!K.blocksHtml('EX', '<script>').includes('<script>'), 'tekst wordt niet ge-escaped');
   assert.equal(K.imgPath('NA2-GT-2017-1', 'a b.png'), 'data/afbeeldingen/NA2-GT-2017-1/a%20b.png');
 });
+
+test('NaSk-bronherstel: onvolledige vragen weg, alleen complete examens in de lijst', () => {
+  const map = path.join(__dirname, '../../site/examentrainer/data');
+  for (const [vak, prefix, aantal] of [
+    ['nask1-gt', '[Concept-antwoord', 13],
+    ['nask1-kb', '[Concept-antwoord', 6],
+    ['nask2-gt', '[Correctievoorschrift ontbreekt', 44],
+  ]) {
+    const data = JSON.parse(fs.readFileSync(path.join(map, vak + '.json'), 'utf8'));
+    const geblokkeerd = data.vragen.filter((q) => q.cv.startsWith(prefix));
+    assert.equal(geblokkeerd.length, aantal);
+    const bank = K.prepare(data);
+    const examens = K.heleExamens(bank, vak);
+    assert.ok(examens.length > 0);
+    for (const q of geblokkeerd) {
+      assert.equal(bank.byId[q.id], undefined, q.id);
+      assert.ok(!examens.includes(q.ex), q.ex);
+    }
+    if (vak === 'nask1-kb') {
+      const ex = 'NA1-KB-2007-2';
+      assert.ok(examens.includes(ex));
+      assert.ok(K.imgNames(bank.byId[ex + '-32'].tekst).includes(ex + '_v31u.webp'));
+    }
+  }
+});

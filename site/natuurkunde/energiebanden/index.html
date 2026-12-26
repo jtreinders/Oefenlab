@@ -47,10 +47,6 @@
 .telling th{text-transform:none;letter-spacing:0}
 .cyclijst{margin:0;padding-left:1.4em;display:grid;gap:4px}
 .cyclijst li[aria-current="step"]{font-weight:700;color:var(--vak)}
-/* Tabellen in een hulptekst (gedeeld/uitleghulp.js): passen op een telefoon, woorden breken af op een lettergreep. */
-.tabelvak{overflow-x:auto}
-.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
-.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -85,7 +81,7 @@
     <summary>Voor de docent: leerdoelen, model en bronnen</summary>
     <p><b>Leerdoelen (vwo bovenbouw, quantumwereld: vaste stoffen).</b> Benoemen dat in vaste stoffen de discrete atomaire toestanden combineren tot vrijwel continue energiebanden met daartussen band-gaps; materialen en componenten analyseren met het begrip band-gap; geleiders, halfgeleiders en isolatoren onderscheiden; de werking van een zonnecel, LDR en NTC beschrijven. Daarnaast: rekenen met de energie van fotonen en het aantal fotonen of elektronen per seconde, en het practicum <i>de constante van Planck bepalen met leds</i>.</p>
     <p><b>Model.</b> De banden in <i>Van atomen naar banden</i> zijn schematisch: de breedte groeit als de atomen dichter bij elkaar komen; de energieën hebben geen echte waarde. Het aantal getekende elektronen in de geleidingsband volgt e<sup>−E<sub>gap</sub>/2kT</sup> op een logaritmische schaal. NTC: R = R₂₅·e<sup>B(1/T − 1/298)</sup> met R₂₅ = 10 kΩ en B = 3500 K. LDR: een gangbare benadering R ≈ 5 × 10⁵ · (E + 0,5)<sup>−0,85</sup> Ω (E in lux). De gestapelde zonnecel rekent met tien fotonen van 0,9 tot 3,2 eV; elke laag levert per foton zijn gap. De kniespanning van de leds is h·f/e met een kleine meetfout; echte leds wijken iets meer af.</p>
-    <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,42 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,5 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
+    <p><b>Band-gaps.</b> Afgeronde tabelwaarden: Ge 0,72 · Si 1,10 · GaAs 1,40 · CdTe 1,58 · ZnSe 2,70 · ZnS 3,60 · diamant 5,3 eV; zonnebrand: Ga₂O₃ 4,4 · TiO₂ 3,3 · Ag₂O 1,9 eV.</p>
     <p><b>Examens.</b> In eigen woorden en getallen naar vwo 2021-I (gestapelde zonnecel) en vwo 2019-I (zonnebrandcrème).</p>
     <p><b>Andere labs.</b> Energieniveaus en spectraallijnen: Spectrum van waterstof. Interferentie, golffuncties en tunneling: Quantummechanica. Het optimum van de band-gap: Natuurwetten en modellen (zonnecel). Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
@@ -597,7 +593,7 @@ const REEKSEN = [
     { id: 'bn-dichter', t: 'Dichter bij elkaar', p: 'Hoe dichter de atomen, hoe breder de banden. Ze kunnen zelfs <b>overlappen</b>: dan is er geen gap meer.', sc: { type: 'splitsen', N: 40, d: 0.32 } }] },
   { n: 'Geleider, halfgeleider, isolator', stappen: [
     { id: 'gh-geleider', t: 'Geleider', p: 'Bij natrium is de valentieband maar half vol. Vlak boven de bezette toestanden zijn vrije toestanden. Een kleine spanning (energie per lading) is genoeg: er loopt een stroom.', sc: { type: 'band', mat: 'Na', U: 2 } },
-    { id: 'gh-isolator', t: 'Isolator', p: 'Bij diamant is de valentieband vol en de gap groot (5,5 eV). Er is heel veel energie nodig om een elektron naar de geleidingsband te brengen. Diamant geleidt bijna niet.', sc: { type: 'band', mat: 'C', U: 2 } },
+    { id: 'gh-isolator', t: 'Isolator', p: 'Bij diamant is de valentieband vol en de gap groot (5,3 eV). Er is heel veel energie nodig om een elektron naar de geleidingsband te brengen. Diamant geleidt bijna niet.', sc: { type: 'band', mat: 'C', U: 2 } },
     { id: 'gh-halfgeleider', t: 'Halfgeleider', p: 'Silicium is een isolator met een <b>kleine gap</b> (1,1 eV). Door de warmte zitten er al een paar elektronen in de geleidingsband: silicium geleidt een beetje.', sc: { type: 'band', mat: 'Si', U: 2 } },
     { id: 'gh-overlap', t: 'Overlappende banden', p: 'Magnesium heeft twee valentie-elektronen: de band zou vol zijn. Toch geleidt het, omdat de valentieband overlapt met de volgende band.', sc: { type: 'band', mat: 'Mg', U: 2 } }] },
   { n: 'NTC en LDR', stappen: [
