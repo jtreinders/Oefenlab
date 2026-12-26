@@ -218,6 +218,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/platentektonieklab/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Vulkanen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Meng magma, bouw een vulkaan, laat hem instorten en reken met een hotspot.", zoektekst: "Onderzoek wat magma dun of taai maakt en waarom een uitbarsting rustig of explosief is. Bouw een schildvulkaan en een stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en beoordeel het gevaar van gloedwolken en lahars.",
+    plaatje: "img/vulkanen.jpg",
+    bestand: "aardrijkskunde/vulkanen/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
     titel: "Sluizen, dijken en polders", soort: "Lab",
     schooltype: "beide", bouw: "beide",

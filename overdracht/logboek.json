@@ -14283,26 +14283,6 @@
     ]
   },
   {
-    "id": "uitgelicht-per-vak",
-    "publicatiedatum": null,
-    "titel": "Uitgelichte labs per vak",
-    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
-    "vak": null,
-    "lab": null,
-    "onderdeel": "Website",
-    "url": "index.html#vak-scheikunde",
-    "type": "verbeterd",
-    "prs": [
-      2352
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "homepage.js",
-      "homepage.css"
-    ]
-  },
-  {
     "id": "uitleghulp-animatie-spierpomp",
     "publicatiedatum": null,
     "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
@@ -14325,18 +14305,20 @@
   {
     "id": "oefenlab-op-je-beginscherm",
     "publicatiedatum": "2026-12-26",
-    "titel": "Oefenlab op je beginscherm",
-    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "titel": "Installeren, uitgelichte labs en sneller zoeken",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft. Bij acht grote vakken zie je bovenaan drie uitgelichte labs. De startpagina gebruikt minder data en reageert sneller als je je zoekterm aanvult.",
     "vak": null,
     "lab": null,
     "onderdeel": "Website",
     "url": "index.html#installeren",
     "type": "verbeterd",
     "prs": [
-      2356
+      2352,
+      2356,
+      2381
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd. Uitgelichte labs eerst uitgeleverd op 26 december 2026 via Actions-run 51866522131 (commit efadf8d11a01f7f5e7a3c6831612be19d77df6ba). Git-versie bfa9ce1d3e55b63e28e12745afa3a0b50eede7fe, live manifest en bestandsinhoud op beide adressen gecontroleerd. Snellere homepage. Git-versie f26bb32b8a6edbd7804c69fada2445b6930bee24, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
   },
   {
@@ -14992,26 +14974,6 @@
     ]
   },
   {
-    "id": "homepage-sneller-laden",
-    "publicatiedatum": null,
-    "titel": "Oefenmateriaal sneller vinden",
-    "omschrijving": "De startpagina gebruikt minder data. Ook bij het zoeken en wisselen van vakken doet de pagina minder dubbel werk.",
-    "vak": null,
-    "lab": null,
-    "onderdeel": "Website",
-    "url": "index.html",
-    "type": "verbeterd",
-    "prs": [
-      2381
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "index.html",
-      "homepage.js"
-    ]
-  },
-  {
     "id": "water-honderdpunt-veren-voorspellen",
     "publicatiedatum": null,
     "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
@@ -15030,6 +14992,27 @@
       "natuurkunde/waterlab/waterlab.js",
       "natuurkunde/krachten/veren-krachtmeters.html",
       "scheikunde/buffers/rekenleerpad.js"
+    ]
+  },
+  {
+    "id": "vulkanen-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Vulkanen (havo/vwo)",
+    "omschrijving": "Nieuw lab over vulkanen: meng zelf magma, bouw een schild- of stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en bereken hoeveel tijd een dorp nog heeft.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/vulkanen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2433
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/vulkanen/index.html",
+      "aardrijkskunde/vulkanen/lab.js",
+      "aardrijkskunde/vulkanen/inhoud.js"
     ]
   },
   {

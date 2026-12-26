@@ -104,8 +104,8 @@
     "publicatiedatum": "2026-12-26",
     "vak": null,
     "type": "verbeterd",
-    "titel": "Oefenlab op je beginscherm",
-    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "titel": "Installeren, uitgelichte labs en sneller zoeken",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft. Bij acht grote vakken zie je bovenaan drie uitgelichte labs. De startpagina gebruikt minder data en reageert sneller als je je zoekterm aanvult.",
     "onderdeel": "Website",
     "url": "index.html#installeren"
   },
