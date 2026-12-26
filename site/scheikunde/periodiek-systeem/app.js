@@ -4,6 +4,8 @@ import { ELEMENTEN, BIJ_Z, BIJ_SYM, NUCLIDEN, SOORT_NAAM, VERVAL, atoomVoor, ver
 import * as P from './platen.js';
 import { EIG_Z } from '../../gedeeld/eigenschappen.js';
 import { ONDERDELEN, LEVELS } from './inhoud.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -283,6 +285,7 @@ function renderUitleg() {
     <h2>${U.o + 1}. ${O.titel}</h2><p class="small">${O.kort}</p>
     <div class="wprog">Stap ${U.s + 1} van ${O.stappen.length}<span class="wdots">${O.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < U.s ? 'done' : ''} ${i === U.s ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: U.o === ONDERDELEN.length - 1 && U.s === O.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.s === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.s === O.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>De vraag van dit lab</h2><p>Hoeveel elementen kunnen er bestaan? Elk onderdeel geeft een stukje van het antwoord. Er zijn er nu 118; vakje 119 is nog leeg.</p></section>`;
   const ga = (o, s) => { U = { o, s }; bewaar('uitleg', U); renderUitleg(); };
@@ -300,6 +303,14 @@ function renderUitleg() {
   toonBeeld(w.beeld);
   if (w.beeld.kern && w.beeld.wolk === undefined) zetWeergave('schillen');
   caption(w.t, '');
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  ONDERDELEN.forEach((O, o) => O.stappen.forEach((x, s) => { if (x.id !== id) return;
+    stopLater(speel); U = { o, s }; bewaar('uitleg', U); TAB = 'uitleg';
+    document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === 'uitleg')));
+    render(); }));
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
@@ -421,4 +432,4 @@ function renderResultaat() {
 /* start op Vrij proberen; een link met #uitleg of #oefenen opent die werkvorm */
 const start = { '#uitleg': 'uitleg', '#oefenen': 'oefen', '#oefen': 'oefen' }[location.hash];
 if (start) { TAB = start; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === start))); }
-render();
+{ const h = UitlegHulp.hervat(); if (h) gaNaarStap(h); else render(); }

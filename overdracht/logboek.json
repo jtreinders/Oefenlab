@@ -12644,7 +12644,7 @@
   },
   {
     "id": "frans-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Imparfait",
     "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
     "vak": "frans",
@@ -12655,8 +12655,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/imparfait.html",
       "frans/grammatica/imparfait.js",
@@ -12665,7 +12665,7 @@
   },
   {
     "id": "frans-passe-compose-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Passé composé of imparfait",
     "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
     "vak": "frans",
@@ -12676,8 +12676,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/passe-compose-imparfait.html",
       "frans/grammatica/passe-compose-imparfait.js",
@@ -12751,7 +12751,7 @@
   },
   {
     "id": "frans-literatuur",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Franse literatuur",
     "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
     "vak": "frans",
@@ -12762,8 +12762,8 @@
     "prs": [
       2231
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/literatuur/index.html",
       "frans/literatuur/app.js",
@@ -13139,7 +13139,7 @@
   },
   {
     "id": "frans-grammatica-bovenbouw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
     "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
     "vak": "frans",
@@ -13150,8 +13150,8 @@
     "prs": [
       2257
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/werkwoorden-ir-re.js",
       "frans/grammatica/onregelmatig-1.js",
@@ -13172,7 +13172,7 @@
   },
   {
     "id": "frans-bovenbouw-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
     "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
     "vak": "frans",
@@ -13183,8 +13183,8 @@
     "prs": [
       2259
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51622713499 op 24-12-2026 geslaagd (Git-versie c1eb42c79459f26476ed78d54c76f05b52883fc7). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/bovenbouw.html",
       "toetslab/banken/frans-bovenbouw.vragen.js",
@@ -14257,6 +14257,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-leesraam",
+    "publicatiedatum": null,
+    "titel": "Van DNA naar eiwit: het leesraam in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het begin en Het leesraam verschuift een korte animatie. Een zin van woorden met drie letters laat zien dat alles onleesbaar wordt als je één letter te laat begint of als er één letter wegvalt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2369
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/leesraam.js",
+      "biologie/dna-naar-eiwit/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-terugkoppeling",
     "publicatiedatum": null,
     "titel": "Hormonen: terugkoppeling in beeld",
@@ -14274,6 +14294,695 @@
     "bewijsbestanden": [
       "biologie/terugkoppeling.js",
       "biologie/hormonen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-verdubbelen",
+    "publicatiedatum": null,
+    "titel": "Afweer: van een paar passende cellen naar duizenden",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De eerste keer een korte animatie. Een paar passende cellen delen zich steeds in tweeën, met een dagteller erbij. Zo zie je waarom het bij een eerste besmetting dagen duurt.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2350
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/verdubbelen.js",
+      "biologie/afweer/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-badkuip",
+    "publicatiedatum": null,
+    "titel": "Kringlopen en Eiwitten in de cel: de badkuip in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat een korte animatie van een bad met een kraan en een afvoer. Je ziet waarom het peil gelijk blijft, waarom het stijgt met een extra kraantje en hoe het steeds halveert als de kraan dichtgaat.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Kringlopen en omslagpunten, Eiwitten in de cel",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2353
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/badkuip.js",
+      "biologie/kringlopen/uitleghulp.js",
+      "biologie/eiwitten-in-de-cel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-manchetdruk",
+    "publicatiedatum": null,
+    "titel": "Hart en bloeddruk: waarom je bij het meten kloppen hoort",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Kloppen een korte animatie. De druk in de manchet zakt langzaam door de golf van de bloeddruk heen. Je ziet wanneer het kloppen begint en wanneer het stopt.",
+    "vak": "biologie",
+    "lab": "biologie/hart-en-bloeddruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2359
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/manchetdruk.js",
+      "biologie/hart-en-bloeddruk/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-drie-cirkels",
+    "publicatiedatum": null,
+    "titel": "Platentektoniek: drie cirkels wijzen het epicentrum aan",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Gebruik het tijdsverschil een korte animatie. Rond drie meetstations groeit een cirkel tot de afstand die bij het tijdsverschil hoort. Samen wijzen de cirkels één plek aan.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2363
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/driecirkels.js",
+      "aardrijkskunde/platentektonieklab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-meer-oppervlak",
+    "publicatiedatum": null,
+    "titel": "Vertering: waarom kleine stukjes meer oppervlak hebben",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Meer oppervlak een korte animatie. Een blokje kaas wordt in 8 en daarna in 64 blokjes gesneden. Een teller laat zien hoe het oppervlak groeit, en de nieuwe snijvlakken hebben een eigen kleur.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2362
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/meer-oppervlak.js",
+      "biologie/vertering/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-stijghoogte",
+    "publicatiedatum": null,
+    "titel": "Transport in planten: stijghoogte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij Niet genoeg voor een boom een korte animatie. Je ziet water in een nauw en een wijd buisje stijgen tot het gewicht even groot is als de trek van de wand. Daarna staat er een boom van 30 m naast.",
+    "vak": "biologie",
+    "lab": "biologie/transport-in-planten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2377
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/transport-in-planten/stijghoogte.js",
+      "biologie/transport-in-planten/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-gelijktijdigheid",
+    "publicatiedatum": null,
+    "titel": "Relativiteit: gelijktijdigheid in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Gelijktijdigheid is relatief een korte animatie. Een lamp gaat aan midden in een wagon. Vanuit de trein is het licht tegelijk bij beide wanden, vanaf het perron eerst bij de achterwand.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/relativiteit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2364
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/gelijktijdigheid.js",
+      "natuurkunde/relativiteit/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-spuit-no2",
+    "publicatiedatum": null,
+    "titel": "Chemisch evenwicht: de spuit met NO₂ in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Volume kleiner een korte animatie van een afgesloten spuit met bruin gas. De zuiger gaat erin: het gas wordt eerst donkerder en daarna iets lichter, doordat het evenwicht verschuift.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2367
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/spuit.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-epsp-optellen",
+    "publicatiedatum": null,
+    "titel": "Zenuwcellen en impulsen: EPSP's optellen in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Samen over de drempel een korte animatie. Je ziet twee EPSP's die los van elkaar te klein zijn, en die samen de drempel wel halen: als ze snel na elkaar komen of tegelijk.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwcellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2365
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwcellen/summatie-animatie.js",
+      "biologie/zenuwcellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-dode-ruimte",
+    "publicatiedatum": null,
+    "titel": "Gaswisseling en hemoglobine: de dode ruimte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Dode ruimte een korte animatie. Eén teug lucht schuift als balk naar binnen en weer naar buiten. Je ziet welk deel in de longblaasjes komt en welk deel in de luchtwegen blijft staan.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhaling-vwo.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2360
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/gaswisseling/dode-ruimte.js",
+      "biologie/gaswisseling/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-pcr-rondes",
+    "publicatiedatum": null,
+    "titel": "DNA kopiëren en lezen: drie rondes PCR in beeld",
+    "omschrijving": "Bij de stap PCR staat onder Leg me meer uit een korte animatie van drie rondes. Je ziet waar elke nieuwe streng begint en stopt, en waarom er steeds meer stukken komen die precies tussen de twee primers passen.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-kopieren/pcr-rondes.js",
+      "biologie/dna-kopieren/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-spierpomp",
+    "publicatiedatum": null,
+    "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Kleppen in aders en Vooruit een korte animatie. Een spier knijpt in het vat: de onderste klep gaat dicht en de bovenste open. Je ziet aan de drukken waarom.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2368
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/spierpomp.js",
+      "biologie/haarvaten/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2376
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": null,
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2374
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/raaklijn.js",
+      "natuurkunde/natuurwetten-modellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": null,
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2370
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-annihilatie-impuls",
+    "publicatiedatum": null,
+    "titel": "Kern- en deeltjesprocessen: impulsbehoud bij annihilatie in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Impuls een korte animatie. Een elektron en een positron vernietigen elkaar. Impulspijlen laten zien waarom er niet één, maar twee fotonen ontstaan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2395
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/annihilatie.js",
+      "natuurkunde/kern-deeltjesprocessen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-niveaus-erbij",
+    "publicatiedatum": null,
+    "titel": "Energiebanden: van losse niveaus naar een band",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Heel veel atomen een korte animatie. Er komt steeds één atoom bij en in elke strook komt er een energieniveau tussen. De strook blijft even breed, tot je een band ziet.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2389
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/niveaus-erbij.js",
+      "natuurkunde/energiebanden/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-methylpatroon",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Doorgeven een korte animatie. Na het kopiëren heeft alleen de oude streng methylgroepen. Een enzym loopt langs en zet ze bij op de nieuwe streng, op dezelfde plekken.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2391
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/methylpatroon.js",
+      "biologie/genen-aan-uit/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-opstaan",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: de regelkring van de bloeddruk in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De regelkring een korte animatie. Je staat op uit bed en je bloeddruk daalt. Je volgt de impulsen van de drukreceptor naar de hersenstam en verder naar hart en vaten, tot de bloeddruk terug is.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2390
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/regelkring-bloeddruk.js",
+      "biologie/zenuwstelsel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-stukken-tellen",
+    "publicatiedatum": null,
+    "titel": "DNA veranderen: hoeveel stukken geeft een knip?",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Hoeveel stukken? een korte animatie. Een ring en een rechte streng DNA krijgen dezelfde knippen, één voor één. Een teller laat zien dat de ring steeds één stuk achterloopt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-veranderen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2385
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-veranderen/stukken.js",
+      "biologie/dna-veranderen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-resus-tijdlijn",
+    "publicatiedatum": null,
+    "titel": "Bloedgroepen: waarom pas het tweede kind last heeft van resus",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het eerste kind en Het volgende kind een korte animatie. Eén tijdlijn over twee zwangerschappen laat zien dat het anti-D van de moeder de eerste keer pas na de geboorte komt, en de tweede keer al tijdens de zwangerschap.",
+    "vak": "biologie",
+    "lab": "biologie/bloedgroepen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2388
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedgroepen/resus-tijdlijn.js",
+      "biologie/bloedgroepen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-cyclus-sluiten",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese van dichtbij: de boekhouding van C-atomen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De cyclus sluiten een korte animatie. Elk bolletje is één C-atoom. Je ziet drie CO₂ erbij komen, zes moleculen C3 ontstaan, één C3 eruit gaan en de rest weer drie moleculen C5 worden. Een teller laat zien dat het klopt.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2386
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/cyclus-sluiten.js",
+      "biologie/fotosynthese-vwo/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-nad-taxis",
+    "publicatiedatum": null,
+    "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap NAD⁺ raakt op een korte animatie. Taxi's rijden heen en weer tussen de glycolyse en het mitochondrium. Als de zuurstof op is, blijven de volle taxi's in een rij staan en loopt de glycolyse vast.",
+    "vak": "biologie",
+    "lab": "biologie/dissimilatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2396
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/nad-taxis.js",
+      "biologie/dissimilatie/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "krachten-geluid-afronden",
+    "publicatiedatum": null,
+    "titel": "Veren, Krachten samenstellen en Geluid: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. Op het vmbo is de marge 5 procent. Op havo en vwo telt de juiste waarde, afgerond op het aantal cijfers dat je typt. Je mag ook 6,4·10³ typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2398
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "binas-7e-waarden-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
+    "omschrijving": "De vormingswarmten van ammoniak en stikstofdioxide en de band-gaps van galliumarsenide en diamant zijn nu gelijk aan Binas (7e editie). Zo krijg je met je eigen Binas hetzelfde antwoord als het lab.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Energie bij reacties en Energiebanden",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2399
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/model.js",
+      "natuurkunde/energiebanden/model.js"
+    ]
+  },
+  {
+    "id": "titreren-massa-afronden",
+    "publicatiedatum": null,
+    "titel": "Titreren en Massa: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten, zoals het aantal mmol, de concentratie en de massa uit een massaverhouding, telt een goed afgerond antwoord nu goed. De marge is 5 procent. Aflezen van de buret en het optellen van atoommassa's blijven precies.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Titreren en Massa en massapercentage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2400
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "scheikunde/massalab.html"
+    ]
+  },
+  {
+    "id": "buffers-amfolyten-elektrochemie-afronden",
+    "publicatiedatum": null,
+    "titel": "Buffers, Amfolyten en Elektrochemie: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt de juiste waarde nu goed als je hem afrondt op het aantal cijfers dat je typt, met een minimum van twee. Bij een pH blijft de tweede decimaal tellen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Buffers, Amfolyten en Elektrochemie",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2404
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/buffers/rekenleerpad.js",
+      "scheikunde/amfolyten/rekenen.js",
+      "scheikunde/elektrochemielab/energiekern.js"
+    ]
+  },
+  {
+    "id": "materiaaleigenschappen-emoduli-binas",
+    "publicatiedatum": null,
+    "titel": "Materiaaleigenschappen: elasticiteitsmodulus gelijk aan Binas",
+    "omschrijving": "De tabel met de elasticiteitsmodulus heeft nu de waarden uit Binas (tabel 8). De uitleg en de oefenvragen rekenen met dezelfde getallen. In Stoffen, Atomen en ionen, Gassen en druk, Zuren en basen en Chemisch evenwicht zijn een paar zinnen verbeterd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/materialenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2411
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "scheikunde/stoffenlab.html",
+      "scheikunde/deeltjeslab.html",
+      "natuurkunde/gaslab.html",
+      "scheikunde/zuren-basen/kern.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "frans-literaire-begrippen",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Frans: Literaire begrippen",
+    "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
+    "vak": "frans",
+    "lab": "frans/literaire-begrippen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2407
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/literaire-begrippen/index.html",
+      "frans/literaire-begrippen/app.js",
+      "frans/literaire-begrippen/inhoud.js",
+      "frans/literaire-begrippen/vragen.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-impulsen-optellen",
+    "publicatiedatum": null,
+    "titel": "Spieren: van losse trekkingen naar één vloeiende samentrekking",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Meer impulsen en Vloeiend bewegen een korte animatie. Je ziet de spanning van één spiervezel bij steeds meer impulsen per seconde: eerst losse trekkingen, dan tellen ze op, dan één bijna vlakke lijn. De vezel trekt daarbij aan een veer.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2409
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/impulsen-optellen.js",
+      "biologie/spieren/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "kracht-beweging-antwoord-verborgen",
+    "publicatiedatum": null,
+    "titel": "Kracht, beweging en energie: eerst zelf rekenen",
+    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Na je antwoord zie je de waarde en speelt de animatie af.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2416
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js"
+    ]
+  },
+  {
+    "id": "remweg-beweging-afronden",
+    "publicatiedatum": null,
+    "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. De marge is 5 procent. Bij 50 km/h mag je dus 13,9 m/s typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Remweg en veiligheid en Bewegingsdiagrammen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2408
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/bewegingslab/app.js"
+    ]
+  },
+  {
+    "id": "krachten-geluid-eenheid",
+    "publicatiedatum": null,
+    "titel": "Krachten en Geluid: je mag de eenheid achter je antwoord typen",
+    "omschrijving": "In Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid mag je nu de eenheid achter je antwoord typen, zoals 780 N of 1,3 ms. Het lab leest dan het getal.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2414
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/geluidlab.html"
     ]
   }
 ]

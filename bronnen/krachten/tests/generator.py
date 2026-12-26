@@ -71,7 +71,7 @@ with sync_playwright() as w:
             check(t,level,()=>P.hoek+=4.01,false);
             check(t,level,()=>P.mm+=lenTol,true);check(t,level,()=>P.mm+=lenTol+.01,false);
           }else{
-            for(const mutate of [()=>el('inLengte').value=t.mm/10-.2,()=>el('inLengte').value=t.mm/10+.2,()=>el('inKracht').value=t.F+t.schaal*.2,()=>el('inKracht').value=t.F-t.schaal*.2,()=>el('inLengte').value='NaN',()=>el('inKracht').value='Infinity',()=>el('inKracht').value=t.F+'abc'])check(t,level,mutate,false);
+            for(const mutate of [()=>el('inLengte').value=t.mm/10-.2,()=>el('inLengte').value=t.mm/10+.2,()=>el('inKracht').value=t.F+t.schaal*.2,()=>el('inKracht').value=t.F-t.schaal*.2,()=>el('inLengte').value='NaN',()=>el('inKracht').value='Infinity',()=>el('inKracht').value='abc'+t.F])check(t,level,mutate,false);
             check(t,level,()=>el('inLengte').value=t.mm/10+.1,true);
             check(t,level,()=>el('inKracht').value=t.F+t.schaal*.1,true);
           }

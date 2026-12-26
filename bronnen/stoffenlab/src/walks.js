@@ -20,7 +20,7 @@ function vTrans(name,capt){
 const smallTable=(head,rows)=>`<table class="ctab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function buildWalks(){
-  const dl={l0:2.0,d:1.0,m:10,E:1.2e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
+  const dl={l0:2.0,d:1.0,m:10,E:1.24e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
   const gw={atm:1.45,VmL:300,t:20}; gw.p=gw.atm*1.013e5; gw.V=gw.VmL*1e-6; gw.T=gw.t+273; gw.n=gw.p*gw.V/(8.31*gw.T); gw.N=gw.n*6.02e23;
   const gl={p1:2.0e5,t1:20,t2:300}; gl.T1=gl.t1+273; gl.T2=gl.t2+273; gl.p2=gl.p1*gl.T2/gl.T1;
   const STEP_SCH=(k,kind,o,h,p,c)=>({h,p,c,v:()=>vDuo(t=>APP[k](Object.assign({t,labels:true},o)),t=>zoomMix(kind,k,t),k==='destilleren'?5000:4200,cap(`Links de opstelling, rechts ingezoomd op de deeltjes.`))});
@@ -202,10 +202,10 @@ function buildWalks(){
   ],
   emod:[
    {h:'De elasticiteitsmodulus',p:'Hoe stijf een materiaal is, zie je aan de <b>elasticiteitsmodulus</b>: E = σ / ε. Hoe groter E, hoe moeilijker iets uitrekt. E staat per metaal in een tabel.',c:'E = σ / ε (Pa)',v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('E in Pa')})},
-   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,2·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
-   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,2·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
+   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,24·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
+   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,24·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
    {h:'De verlenging',p:'Rek is Δℓ / ℓ₀. Dus Δℓ = ε · ℓ₀.',c:`Δℓ = ${sci(dl.e,3)} · ${nl(dl.l0,1)} = ${sci(dl.dl,2)} m = <b>${nl(dl.dl*1000,1)} mm</b>`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:nl(dl.dl*1000,1)+' mm',m:dl.m+' kg',stretch:.25}),cap('Δℓ = ε · ℓ₀'))},
-   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,4·10⁸ Pa · ε = 2,0·10⁻³','E = 1,4·10⁸ / 2,0·10⁻³ = <b>7,0·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,0·10¹⁰ Pa: aluminium')})},
+   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,42·10⁸ Pa · ε = 2,0·10⁻³','E = 1,42·10⁸ / 2,0·10⁻³ = <b>7,1·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,1·10¹⁰ Pa: aluminium')})},
   ],
   gas:[
    {h:'Temperatuur in kelvin',p:'Bij gassen reken je met de absolute temperatuur T in kelvin: T = t + 273. Bij 0 K (−273 °C) staan de deeltjes stil.',c:`T = t + 273 → ${gl.t1} °C = ${gl.T1} K`,v:()=>gasStep({T:gl.T1},null,cap('T = t + 273'))},
