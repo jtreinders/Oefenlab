@@ -19,7 +19,7 @@ In elk lab met een eigen functie om getallen na te kijken zat dezelfde fout als 
 
 | Vak | Bekeken | A | B | C | Issue |
 |---|---|---|---|---|---|
-| Natuurkunde | getallen in 8 labs, oefenvragen van 3 | 5 (hersteld) | 1 (wacht op JT) | 0 | #2270 |
+| Natuurkunde | getallen in 8 labs, oefenvragen van 3 | 5 (hersteld) | 2 (hersteld) | 0 | #2270 |
 | Scheikunde | getallen in 5 labs, oefenvragen van 3 | 5 (hersteld) | 0 | 2 | #2269 |
 
 ## Punten
@@ -45,8 +45,11 @@ In alle tien telt een 0 of het verkeerde teken nooit goed bij een berekende uitk
 - Energie bij reacties: vormingswarmte NH₃(g) −0,459 · 10⁵ en NO₂(g) +0,332 · 10⁵ J/mol.
 - Energiebanden: band-gap GaAs 1,40 eV en diamant 5,3 eV, ook in de hulpknoppen en in de Toetslab-bank.
 
+### Hersteld (overig)
+- **B, regel V4, Materiaaleigenschappen:** de E-moduli zijn gelijk aan Binas tabel 8 (aluminium 71, koper 124, ijzer 220, lood 15, wolfraam 360 GPa). Hersteld door een andere sessie in #2411, na akkoord van JT op het opnieuw vastleggen van het vangnet. In dezelfde PR zijn de kleine tekstpunten uit het eerste vervolg hersteld.
+- **B, regel V3, Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid:** een antwoord met een eenheid erachter (`780 N`) gaf "Vul eerst een getal in." Hersteld in #2414. _Gevonden door de chat van de nulmeting, zie #2270._
+
 ### Open
-- **B, regel V4, Materiaaleigenschappen** (klein, wacht op JT): de E-moduli wijken af van Binas tabel 8: aluminium 70 → 71, koper 120 → 124, ijzer 210 → 220, lood 16 → 15, wolfraam 410 → 360 GPa. Herstel verandert bestaande vragen in het vangnet van `bronnen/stoffenlab`; dat mag alleen met akkoord van JT. _Bewijs: `bronnen/stoffenlab/src/items3.js` regel 5; broncontrole in #2270._
 - **C, regel V5, Chemisch evenwicht en Energie bij reacties** (klein): Chemisch evenwicht noemt voor 2 NO₂ ⇌ N₂O₄ ΔH = −57,2 kJ. Energie bij reacties komt met de Binas-waarden op −55,3 kJ. → Eén waarde kiezen. _Bewijs: `scheikunde/evenwicht/model.js` regel 5; `scheikunde/energie/model.js`._
 - **C, Buffers** (klein): de verdiepingscasussen hebben een veld `source: '§17.2 …'` en een commentaarregel met een paragraafnummer. Het veld wordt niet getoond, maar staat wel in de bestanden op de site. Hoort bij #2153. _Bewijs: `bronnen/buffers/verdieping.mjs`, `examenopgaven.mjs` regel 1._
 - **Keuze voor JT, Energiebanden:** Binas zet diamant bij de halfgeleiders; het lab gebruikt het als voorbeeld van een isolator. Niet veranderd.
