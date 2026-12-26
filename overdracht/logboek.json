@@ -15176,5 +15176,24 @@
       "aardrijkskunde/waterbalans/inhoud.js",
       "aardrijkskunde/waterbalans/uitleghulp.js"
     ]
+  },
+  {
+    "id": "zenuwstelsel-beloning",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: het beloningscentrum",
+    "omschrijving": "Volg wat er in je hersenen gebeurt als je mooie muziek hoort: van gehoorcentrum tot dopamine in het beloningscentrum.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/beloning.js",
+      "biologie/zenuwstelsel/inhoud.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
   }
 ]
