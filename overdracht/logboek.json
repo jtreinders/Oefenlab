@@ -4384,6 +4384,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2457
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/dwars.js",
+      "biologie/zintuigen/inhoud.js",
+      "biologie/zintuigen/vragen.js"
+    ]
+  },
+  {
     "id": "homepage-tegels-gelijk-20261210",
     "publicatiedatum": "2026-12-10",
     "titel": "Rustiger tegels op de homepage",
