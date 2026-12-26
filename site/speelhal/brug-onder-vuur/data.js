@@ -15,7 +15,7 @@ window.BR = {
     ankers: [[400, 320], [400, 400], [560, 320], [560, 400]],
     golf: ['fiets', 'auto', 'bus'], wacht: 2.6,
     uitleg: 'Leg een wegdek van oever naar oever, in twee stukken. Zet er een schoor onder vanaf een laag anker: zo maak je een driehoek.',
-    tip: 'Sleep van een geel anker naar een rasterpunt. Er loopt geen klok: test zo vaak als je wilt.'
+    tip: 'Sleep vanaf een geel anker of tik eerst op het anker en dan op het eindpunt. Er loopt geen klok.'
   },
   levels: [
     {

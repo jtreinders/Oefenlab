@@ -29,7 +29,7 @@
  <section id="learning-routes" class="ol-card" hidden aria-labelledby="learning-routes-title">
   <h2 id="learning-routes-title">Ontdek wat je kunt oefenen</h2>
   <div class="learning-routes">
-   <div><h3>Starttoets</h3><p>Probeer opgaven uit verschillende rekendomeinen. Je krijgt maximaal 14 opgaven en daarna een oefenadvies. De toets geeft geen munten.</p>
+   <div><h3>Starttoets</h3><p>Probeer maximaal 14 rekenopgaven. Je ziet daarna waarmee je kunt beginnen. De starttoets geeft geen cijfer, rekenniveau of munten.</p>
     <button id="start-diagnostic" class="ol-btn" type="button" disabled>Begin de starttoets</button></div>
    <div><h3>Slim herhalen</h3><p id="repetition-info"></p>
     <button id="start-repetition" class="ol-btn-ghost" type="button" disabled>Start slim herhalen</button></div>
@@ -43,6 +43,17 @@
   <h2 id="diagnostic-result-title" tabindex="-1">Jouw oefenadvies</h2>
   <p id="diagnostic-result-text"></p>
   <div id="diagnostic-evidence"></div>
+  <details id="diagnostic-target">
+   <summary>Waar oefen ik naartoe?</summary>
+   <label>Schooltype
+    <select id="diagnostic-school" class="ol-input">
+     <option value="">Kies je schooltype</option>
+     <option value="vmbo">Vmbo</option>
+     <option value="havo-vwo">Havo of vwo</option>
+    </select>
+   </label>
+   <div id="diagnostic-examples" aria-live="polite"></div>
+  </details>
   <p><a class="ol-btn" href="voortgang.html">Bekijk mijn voortgang en oefentips</a></p>
   <button id="diagnostic-again" class="ol-btn-ghost" type="button">Kies een oefening</button>
  </section>

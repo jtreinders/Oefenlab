@@ -81,27 +81,41 @@ function follicle(x,level){
   const surface=`M${x+14} 100 H${x+91} C${x+112} 100 ${x+113} ${y} ${x+128} ${y} C${x+143} ${y} ${x+146} 100 ${x+165} 100 H${x+217}`;
   const fol = `M${x+123} ${y+2} C${x+123} 128 ${x+root-18} 145 ${x+root-12} 164 C${x+root-7} 190 ${x+root+2} 203 ${x+root+13} 194 C${x+root+28} 179 ${x+root+12} 161 ${x+root+3} 142 L${x+132} ${y+3}Z`;
   const hair = `M${x+r-lean} ${y-48} Q${x+r-lean*.7} ${y-27} ${x+128} ${y} C${x+130} 127 ${x+root-1} 159 ${x+root+5} 188`;
-  const ae={x:x+68+level*14,y:112-level*7},be={x:x+root-9,y:164-level*13};
-  const muscle=`M${ae.x} ${ae.y} Q${n((ae.x+be.x)/2)} ${n(ae.y+16)} ${be.x} ${be.y} Q${n((ae.x+be.x)/2+1)} ${n(be.y-1-level*11)} ${ae.x} ${ae.y}Z`;
+  // Dermale aanhechting blijft op zijn plaats. Aanhechting aan de haarzak
+  // schuift omhoog/naar links; de lengte van de spier neemt af, de buik dikt in.
+  const ae={x:x+68,y:110},be={x:x+root-9,y:n(164-level*13)};
+  const lengte=Math.hypot(be.x-ae.x,be.y-ae.y);
+  const midX=(ae.x+be.x)/2,midY=(ae.y+be.y)/2;
+  const nx=(be.y-ae.y)/lengte,ny=-(be.x-ae.x)/lengte;
+  const dikte=4.4+3.1*level;
+  const spierPunt=(v)=>`${n(midX+nx*dikte*v)} ${n(midY+ny*dikte*v)}`;
+  const muscle=`M${ae.x} ${ae.y} Q${spierPunt(2)} ${be.x} ${be.y} Q${spierPunt(-2)} ${ae.x} ${ae.y}Z`;
   const veins = `<path d="M${x+18} 205 Q${x+64} 183 ${x+91} 203 T${x+158} 202 T${x+213} 205" fill="none" stroke="#b36073" stroke-width="3.8"/><path d="M${x+18} 209 Q${x+61} 188 ${x+93} 206 T${x+157} 207 T${x+212} 211" fill="none" stroke="#9b758f" stroke-width="2.8"/>`;
   return `${tissue(x+14,100,203,120,surface)}${veins}
     <path d="${fol}" fill="url(#td-follicle)" stroke="#a15462" stroke-width="2"/>
     <path d="${fol}" fill="url(#td-tissue)" opacity=".25"/>
     <path d="M${x+141} 124 Q${x+155} 112 ${x+162} 117 Q${x+168} 105 ${x+175} 114 Q${x+185} 111 ${x+188} 122 Q${x+186} 130 ${x+173} 130 Q${x+165} 136 ${x+156} 130 L${x+141} 127Z" fill="#edb981" stroke="#ac6b65" stroke-width="1.2" opacity=".92"/>
     <path d="M${x+172} 119 Q${x+161} 127 ${x+139} 125" opacity=".64" fill="none" stroke="#fdddb1" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="${muscle}" fill="${level>.15?'#a63d57':'#ac6970'}" stroke="#823244" stroke-width="${n(2+level*1.3)}" data-detail-arrector="true"/>
-    <path d="M${ae.x+4} ${ae.y+3} L${be.x-5} ${be.y-3}" fill="none" stroke="#ecabab" stroke-width="1.35"/>
+    <path d="${muscle}" fill="${level>.15?'#a63d57':'#ac6970'}" stroke="#823244" stroke-width="${n(2+level*1.3)}" data-detail-arrector="true" data-spierlengte="${n(lengte)}"/>
+    <path d="M${n(ae.x+3)} ${n(ae.y+2)} Q${spierPunt(.55)} ${n(be.x-4)} ${n(be.y-2)}" fill="none" stroke="#fac7b9" stroke-width="1.4" stroke-linecap="round"/>
     <ellipse cx="${x+root+5}" cy="189" rx="7.5" ry="7" fill="#814359"/>
     <path d="${hair}" fill="none" stroke="#342324" stroke-width="5.5" stroke-linecap="round" data-detail-hair="true"/>
     <path d="${hair}" fill="none" stroke="url(#td-hair)" stroke-width="2.5" stroke-linecap="round"/>
     ${level>.12?`<path d="M${x+163} ${y-37} L${x+149} ${y-10}" stroke="#88504d" stroke-width="1.5" fill="none"/>${label(x+210,y-39,'Bobbeltje','text-anchor="end" font-size="14" font-weight="760"')}${leader(`M${x+143} ${y-5} Q${x+135} ${y-3} ${x+130} ${y-2}`)}`:''}
-    ${label(x+24,194,'Haarspiertje','font-size="14" font-weight="750"')}${leader(`M${x+76} 179 Q${x+79} 158 ${x+95} 146`)}
+    ${label(x+24,194,'Haarspiertje','font-size="14" font-weight="750"')}${leader(`M${x+76} 179 Q${x+80} 158 ${n(midX)} ${n(midY)}`)}
     <path d="M${x+17} 217 H${x+215}" stroke="#e07b71" stroke-width="1.2"/>`;
 }
-function kip(b,narrow,paused){
+function kip(b,narrow,clock,paused){
   const level=clip(b.koud/.40);
-  return basis(pair(pane(0,232,'Ruststand')+follicle(0,0),pane(246,234,'Nu: '+(level>.12?'kippenvel':'geen kippenvel'))+follicle(246,level),narrow),
-    'Kippenvel in doorsnede',level>.12?'Vergelijk dezelfde huid. Het haarspiertje trekt samen, het haarzakje kantelt, het haartje komt omhoog en het huidoppervlak bolt op.':'De ruststand en de huidige huid zien er vrijwel hetzelfde uit. Het haartje ligt schuin en de huid blijft vlak.', 'kippenvel',narrow,paused);
+  const actief=level>.12, x=246;
+  const stil=`<g class="td-hair-still">${follicle(x,level)}</g>`;
+  // Zeven tekenstanden verplaatsen haarzak, huid en spier gezamenlijk.
+  // De koude eindstand krijgt ruim de helft van de trage uitlegcyclus.
+  const duur=5.8, stap=.31;
+  const reeks=actief?`<g class="td-hair-frames" aria-hidden="true">${Array.from({length:7},(_,i)=>
+    `<g class="td-animated td-hair-frame${i===6?' td-hair-eind':''}" style="${rhythm(clock,duur,-i*stap+duur)}">${follicle(x,level*(i/6))}</g>`).join('')}</g>`:'';
+  return basis(pair(pane(0,232,'Ruststand')+follicle(0,0),pane(x,234,actief?'Nu: kippenvel':'Nu: geen kippenvel')+reeks+stil,narrow),
+    'Kippenvel in doorsnede',actief?'Het haarspiertje wordt korter en dikker. Het trekt aan het haarzakje: het haartje kantelt en de huid bolt op. De herhaling is vertraagd om de beweging te laten zien.':'Het haarspiertje is ontspannen: het haartje ligt schuin en de huid blijft vlak.', 'kippenvel',narrow,paused);
 }
 function fiberPanel(x,level,clock){
  const x1=22+level*23,x2=208-level*23,w=x2-x1;
@@ -153,7 +167,7 @@ function vaten(b,narrow,clock,paused){
 export function detailBeeld(b={},s={},focus='zweten',narrow=false){
  const paused=Boolean(s.detailPaused), clock=Number.isFinite(s.detailClock)?s.detailClock:time();
  switch(focus){
-  case 'kippenvel':return kip(b,narrow,paused);
+  case 'kippenvel':return kip(b,narrow,clock,paused);
   case 'rillen':return rillen(b,narrow,clock,paused);
   case 'huidvaten':return vaten(b,narrow,clock,paused);
   default:return zweet(b,s,narrow,clock,paused);
