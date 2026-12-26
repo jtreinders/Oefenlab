@@ -676,8 +676,12 @@ $('naarMenu').onclick = toonMenu;
 $('bewaar').onclick = () => { SH.voegToe('korfkoorts', $('letters').value, wed.score); $('eindRecord').hidden = true; vulRecords(); $('opnieuw').focus(); };
 $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar').click(); });
 
-function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(frame); }
-if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
+maat();
+SH.draaiScherm();
+toonMenu();
+requestAnimationFrame(frame);
+// Lettertypen mogen de indeling bijwerken, ook als de training al loopt.
+if (document.fonts) document.fonts.ready.then(maat);
 
 // testhaak (alleen voor geautomatiseerde controles)
 window.__kk = { BEELD, startProef, opnieuwAanval, eindAanval, schotPoging, passeer, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, verdedigdDoor, bestuurd, schiet, passeer, PAAL };

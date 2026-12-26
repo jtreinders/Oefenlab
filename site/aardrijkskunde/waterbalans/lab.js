@@ -4,6 +4,7 @@ import { filmvak, film, echt, legenda } from '../beweging.js';
 import { akker, gebied, stuwbeeld, maandNu, KL } from './beeld.js';
 import { VERLIES, VOORRAAD, grondwater, balans, METHODEN, RIVIER, dam } from './model.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP } from './uitleghulp.js';
 
 const V = { regen: 350, pomp: 80, jaar: 0, regen2: 500, gebruik: 80, hoe: 'voor', spreiden: 0, aftap: 0 };
 const BL = '#1f6f8b', BR = '#7a5a12';
@@ -67,7 +68,7 @@ function stuw(el) {
   koppel(V, ['spreiden', 'aftap'], f); f();
 }
 
-startLab({ app: 'waterbalans', foto: FOTO, begin: 'nat', uitleg: UITLEG, onderdelen: ONDERDELEN,
+startLab({ app: 'waterbalans', foto: FOTO, begin: 'nat', uitleg: UITLEG, hulp: HULP, onderdelen: ONDERDELEN,
   proeven: [['put', 'Hoe lang werkt de put?', put], ['weeg', 'Maak de balans gelijk', weeg], ['bevloei', 'Drie manieren van bevloeien', bevloei], ['stuw', 'Een dam in de rivier', stuw]],
   samen: [['Erin', 'neerslag · rivier die binnenstroomt'], ['Eruit', 'verdamping · gebruik · rivier die wegstroomt']],
   verder: [['../weerlab/index.html', 'Weer en klimaat: de waterkringloop'], ['../voetafdruk/index.html', 'Verborgen water in eten en kleren'], ['../hoogwater/index.html', 'Hoogwater: juist te veel water']] });
