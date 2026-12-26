@@ -3242,6 +3242,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": null,
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/duurzaam.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/kringlopen/vragen.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-voorlezen",
     "publicatiedatum": "2026-12-06",
     "titel": "Beter voor te lezen en te bedienen zonder muis",
