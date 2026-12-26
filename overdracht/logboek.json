@@ -3221,6 +3221,25 @@
     "bewijsbestanden": []
   },
   {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": null,
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/duurzaam.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/kringlopen/vragen.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-voorlezen",
     "publicatiedatum": "2026-12-06",
     "titel": "Beter voor te lezen en te bedienen zonder muis",
@@ -15118,22 +15137,123 @@
     ]
   },
   {
-    "id": "kringlopen-duurzaam",
+    "id": "hoogwater-dieper-20261227",
     "publicatiedatum": null,
-    "titel": "Kringlopen: duurzaam gebruik",
-    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
-    "vak": "biologie",
-    "lab": "biologie/kringlopen/index.html",
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      2437
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "biologie/kringlopen/duurzaam.js",
-      "biologie/kringlopen/inhoud.js",
-      "biologie/kringlopen/vragen.js"
+      "aardrijkskunde/hoogwater/inhoud.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Van berg tot zandkorrel: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over verwering, erosie, gletsjers en gesteente. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2436
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/inhoud.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "waterbalans-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Waterbalans en watertekort: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over grondwater, verzilting, stuwdammen en soorten tekort. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2438
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/inhoud.js",
+      "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "de-stad-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2439
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/inhoud.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2441
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/inhoud.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2448
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
     ]
   }
 ]

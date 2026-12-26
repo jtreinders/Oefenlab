@@ -149,6 +149,9 @@ const LABS = [
   { naam: 'Rijm en vorm in gedichten', vak: 'nederlands', pagina: 'nederlands/rijm-en-vorm/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/rijm-en-vorm/rijm.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/rijm-en-vorm/uitleghulp.js')).HULP },
+  { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
+    stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
+    hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 
