@@ -1,0 +1,54 @@
+/* Schematisch samenvatten: alleen wat bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.stage.leesvak{height:auto;min-height:260px;max-height:72vh;overflow:auto;touch-action:auto;display:block;padding:18px 20px;text-align:left}
+.leestitel{font-family:var(--font-hand);font-size:1.5rem;margin:0 0 10px;line-height:1.2}
+.alinea{position:relative;margin:0 0 12px;padding:6px 8px 6px 34px;border-radius:8px;line-height:1.6;font-size:1.05rem;max-width:68ch}
+.alinea .anr{position:absolute;left:6px;top:7px;width:22px;height:22px;border-radius:50%;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+.alinea.dim{color:var(--muted)}
+.alinea.dim .zin{opacity:.55}
+.alinea.verborgen .zin{filter:blur(4px);user-select:none}
+.alinea .zin.rand{opacity:1;color:var(--ink);background:var(--wash);border-radius:4px}
+.alinea .zin.kern{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 0 -2px 0 var(--good);border-radius:4px}
+.alinea .zin.fout{background:var(--badwash);box-shadow:inset 0 -2px 0 var(--bad);border-radius:4px}
+.alinea .deel{display:block;font-size:.85rem;font-weight:700;color:var(--vak);margin-top:4px}
+.alinea.klikbaar{border:2px dashed var(--vak);background:var(--card)}
+button.zin{all:unset;cursor:pointer;border-radius:4px;padding:1px 2px;outline-offset:2px}
+button.zin:hover{background:var(--wash)}
+button.zin:focus-visible{outline:3px solid var(--vak)}
+button.zin[aria-pressed="true"]{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak)}
+.kort{font-size:1.15rem;line-height:1.6;max-width:62ch}
+.kort mark,.alinea mark{background:#fff3bf;color:inherit;padding:0 2px;border-radius:3px}
+.leestitel mark{background:#fff3bf;color:#3b2c00;padding:0 2px;border-radius:3px}
+.kort mark.doel{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak);font-weight:700}
+.bronregel{font-size:.8rem;color:var(--muted);margin-top:10px}
+.kiezer select{max-width:100%}
+.vraagtekst{font-size:1.25rem!important;text-align:left}
+.alinea.mark{background:#fff3bf;box-shadow:inset 3px 0 0 #a16207}
+/* Het schema als boom: onderwerp bovenaan, deelonderwerpen eronder. Op een smal scherm onder elkaar. */
+.schema{margin:10px 0 4px}
+.sch-onderwerp{max-width:26em;margin:0 auto;border:2px solid var(--vak);border-radius:10px;background:var(--wash);padding:8px 12px;text-align:center;font-weight:700}
+.sch-onderwerp small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+.sch-delen{list-style:none;margin:0;padding:18px 0 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;position:relative}
+.sch-delen::before{content:"";position:absolute;top:0;left:50%;height:10px;border-left:2px solid var(--line)}
+.sch-delen::after{content:"";position:absolute;top:10px;left:12%;right:12%;border-top:2px solid var(--line)}
+.sch-delen li{position:relative;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:4px;align-content:start}
+.sch-delen li::before{content:"";position:absolute;top:-10px;left:50%;height:8px;border-left:2px solid var(--line)}
+.sch-delen .nr{font-size:.75rem;color:var(--muted);font-weight:700}
+.sch-delen .deel{font-weight:700}
+.sch-delen .steek{font-size:.92rem;color:var(--ink)}
+.sch-delen li.vraag{border:2px dashed var(--vak);background:var(--wash)}
+.sch-delen li.goed{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.sch-delen select,.sch-delen input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:.92rem;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff}
+@media (max-width:560px){
+  .sch-delen{grid-template-columns:1fr;padding:12px 0 0 18px}
+  .sch-delen::before{left:8px;height:100%;top:0}
+  .sch-delen::after{display:none}
+  .sch-delen li::before{top:50%;left:-12px;width:10px;height:0;border-left:0;border-top:2px solid var(--line)}
+}
+.woordweb svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+.weergave{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.weergave button[aria-pressed="true"]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.volgorde{display:grid;gap:8px;margin:8px 0}
+.volgorde button{justify-content:flex-start;text-align:left}
+.volgorde button .vnr{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--vak);margin-right:8px;font-weight:700}
+.gekozenrij{margin:6px 0;padding:0 0 0 1.4em}

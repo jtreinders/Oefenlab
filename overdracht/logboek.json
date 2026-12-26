@@ -2065,6 +2065,27 @@
     ]
   },
   {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": null,
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2450
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/vaten.js",
+      "biologie/haarvaten/inhoud.js",
+      "biologie/haarvaten/vragen.js"
+    ]
+  },
+  {
     "id": "hist-nederlands-grammaticalab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Grammatica: alles",
@@ -15218,24 +15239,23 @@
     ]
   },
   {
-    "id": "haarvaten-vaten",
+    "id": "schematisch-samenvatten",
     "publicatiedatum": null,
-    "titel": "Haarvaten: aneurysma en begin van stolling",
-    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
-    "vak": "biologie",
-    "lab": "biologie/haarvaten/index.html",
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "verbeterd",
+    "type": "nieuw",
     "prs": [
-      2450
+      2448
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "biologie/haarvaten/vaten.js",
-      "biologie/haarvaten/inhoud.js",
-      "biologie/haarvaten/vragen.js"
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
     ]
   }
 ]
