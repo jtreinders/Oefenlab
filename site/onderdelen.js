@@ -701,6 +701,13 @@ window.ONDERDELEN = [
     plaatje: "img/verhalen-lezen.jpg",
     bestand: "nederlands/verhalen-lezen/index.html"
   },
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Welke regels rijmen? Gepaard, gekruist of omarmend? Oefen met echte oude gedichten.", zoektekst: "Eindrijm, rijmschema met letters (aabb, abab, abba), gepaard rijm, gekruist rijm, omarmend rijm, beginrijm (alliteratie), versregel, strofe, kwatrijn, terzet en sonnet. Zet zelf rijmletters bij echte oude gedichten.",
+    plaatje: "img/rijm-en-vorm.jpg",
+    bestand: "nederlands/rijm-en-vorm/index.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "lezen",
