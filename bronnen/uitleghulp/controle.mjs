@@ -53,6 +53,9 @@ const LABS = [
   { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
     stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },
+  { naam: 'Franse teksten door de eeuwen', vak: 'frans', pagina: 'frans/teksten-door-de-eeuwen/index.html',
+    stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
+    hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
     stappen: () => { const t = lees('site/aardrijkskunde/platentektonieklab/inhoud.js'), uit = [];
       const ids = alle(t, /\bid:'([a-z-]+)', title:/g);
