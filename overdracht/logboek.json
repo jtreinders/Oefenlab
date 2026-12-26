@@ -15360,5 +15360,22 @@
     "type": "verbeterd",
     "url": "frans/grammatica/index.html",
     "vak": "frans"
+  },
+  {
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ],
+    "id": "stoffen-officiele-pictogrammen",
+    "lab": null,
+    "omschrijving": "In Stoffen zijn de gevarensymbolen en de meeste veiligheidsborden nu de officiële tekeningen (GHS en ISO 7010), scherp op elk scherm.",
+    "onderdeel": "Stoffen",
+    "prs": [],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Officiële gevarensymbolen en borden in Stoffen",
+    "type": "verbeterd",
+    "url": "scheikunde/stoffenlab.html",
+    "vak": "scheikunde"
   }
 ]
