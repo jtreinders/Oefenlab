@@ -12,6 +12,8 @@ LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab','gaslab','materialen
 # Labs die de afbeeldingenbibliotheek (site/afbeeldingen/) gebruiken.
 AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
 AFB_JS={'stoffenlab','scheidingslab'}
+# Labs met hulpknoppen onder de uitlegstappen (src/uitleghulp.js).
+HULP={'stoffenlab','scheidingslab','meetlab'}
 ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-titel">
 <details class="card">
 <summary id="atoomvoorbeelden-titel">Vergelijk goedgekeurde stilstaande atoommodellen</summary>
@@ -104,6 +106,8 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if aid=='deeltjeslab':   # kernbeeld als extra weergave in Vrij proberen (#1840)
     app_js+='\n'+(d/'kernbeeld.js').read_text()
     h=h.replace('</head>','<style>\n'+(d/'kernbeeld.css').read_text()+'</style>\n</head>',1)
+  if aid in HULP:   # hulpknoppen in Uitleg (LABSTIJL.md §7a)
+    app_js=(d/'uitleghulp.js').read_text()+'\n'+app_js
   if aid=='scheidingslab':
     h=h.replace('</head>', '<style>\n'+(d/'scheidingsglas.css').read_text()+'</style>\n</head>',1)
   h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+app_js)
@@ -114,6 +118,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   site=h.replace('/*CSS*/',EXTRA).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
   site=re.sub(r'<link rel="preconnect"[^>]*>\n','',site)
   site=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="../gedeeld/oefenlab.css">\n<link rel="stylesheet" href="../gedeeld/lab.css">',site)
+  if aid in HULP: site=site.replace('<script>\n','<script src="../gedeeld/uitleghulp.js"></script>\n<script>\n',1)
   nav={'prev':{'href':f'../index.html#{vak}','t':'Alle onderdelen'}}
   if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)

@@ -60,6 +60,7 @@ function renderUitleg(){
   left.innerHTML=`<section class="card walk"><div class="parthead"><h2>Uitleg</h2>${partSelect()}</div>
      <div class="wprog"><span>Stap ${i+1} van ${n}</span><span class="wdots">${steps.map((x,k)=>`<button type="button" class="dot2 ${k===i?'on':k<i?'done':''}" data-k="${k}" aria-label="Stap ${k+1}: ${esc(x.h)}"${k===i?' aria-current="step"':''}></button>`).join('')}</span></div>
      <div class="wstep" aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
+     ${window.HULP_STOFFEN&&window.UitlegHulp?UitlegHulp.html(s.uid,HULP_STOFFEN,{titel:s.h}):''}
      <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>← Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende →</button><button class="btn sec" id="wplay" type="button">▶ Speel alles af</button></div>
      <p class="small" style="margin:0">Pijltjestoetsen werken ook.</p>
      ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
@@ -74,6 +75,7 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
+  if(window.HULP_STOFFEN&&window.UitlegHulp) UitlegHulp.koppel({gaNaar:gaNaarStap});
   let v=s.v();
   const praktijk={
     'ovw|Veilig werken':'practicumwerkplek',
@@ -94,6 +96,12 @@ function renderUitleg(){
     else { stapTimer=window.OefenlabAnimatie.timeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
   else vplay(last?'replay':'play');
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js; teksten in uitleghulp.js): zoek een stap op zijn vaste uid, eerst in het gekozen onderdeel. */
+function zoekStap(uid){ const W=buildWalks(), P=parts(); for(const L of [curPart(),...P]){ const st=W[L.id]||W[ONDER_ALIAS[L.id]]||(EXTRA_WALKS[L.id]?EXTRA_WALKS[L.id]():[]), i=st.findIndex(x=>x.uid===uid); if(i>=0) return {id:L.id,i}; } return null; }
+function gaNaarStap(uid){ const z=uid&&zoekStap(uid); if(!z) return false; stopStap(); if(z.id!==CUR) setCur(z.id); STAP.i=z.i; renderUitleg(); return true; }
+/* na een uitstapje naar een ander lab verder bij dezelfde stap (aangeroepen in shell.html, als alle uitleg geladen is) */
+function hervatUitleg(){ const z=window.HULP_STOFFEN&&window.UitlegHulp&&zoekStap(UitlegHulp.hervat()); if(!z) return; tab='uitleg'; if(z.id!==CUR) setCur(z.id); STAP.i=z.i; }
+document.addEventListener('click',e=>{ if(STAP_PLAY&&e.target.closest('.uh-knop')){ if(OefenlabAnimatie.paused) OefenlabAnimatie.pause(false); stopStap(); vplay('play'); } });
 function onVplay(){
   if(OefenlabAnimatie.paused){OefenlabAnimatie.pause(false);vplay(STAP_PLAY?'pause':'play');return;}
   const st=$('#wplay').dataset.state;

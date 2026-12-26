@@ -19,6 +19,7 @@ Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 - **Titel, beschrijving en voorbeeld van elk onderdeel**: `ALL_LEVELS` in `src/core.js`.
 - **Opgaven**: `GEN.<id>`. Een functie geeft `{key,label,prompt,steps,view}` terug. De stappen zijn `ch(...)` (kiezen), `nf(...)` (getal invullen) of `rw(...)` (rijen kiezen).
 - **Uitleg-stappen**: `buildWalks()`. Die wordt per bestand uitgebreid, onder meer in `rekenen.js` en `deel3d.js`.
+- **Hulpknoppen onder een uitlegstap**: `src/uitleghulp.js`, met de `uid` van de stap als sleutel. Een nieuwe stap krijgt een vaste `uid` en hulp of een reden (`geen`). Alleen de labs in `HULP` in `build.py` krijgen de knoppen. Controle: `node bronnen/uitleghulp/controle.mjs`.
 - **Samenvattingen**: `SAMV`.
 - **Vrij proberen**: `LABFN[id]`.
 - **Afbeeldingenbibliotheek** (`site/afbeeldingen/`): welke labs de stijl en `koppelingen.js` laden staat in `AFB_CSS` en `AFB_JS` in `build.py`; de lege plekken onder het beeld maakt `toonAfbeeldingen()` in `src/core.js`. Het blok met atoomvoorbeelden van het Deeltjeslab staat in `ATOOMVOORBEELDEN` in `build.py`.

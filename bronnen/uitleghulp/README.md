@@ -28,6 +28,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
 | NaSk-start (uitrol #2276, ronde 1): Starten met NaSk, Veilig werken, Meetinstrumenten, Onderzoeken, Gereedschap en machines | `uitleghulp.js` in de map van het lab; de stappen staan per onderdeel in `UITLEG` in `kern.js`. Starten met NaSk wordt gebouwd: pas `bronnen/nask-startlab/src/uitleghulp.js` aan |
 | Dichtheid | `site/natuurkunde/dichtheid/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Rest onderbouw (uitrol #2276, ronde 2): Stoffen (alle niveaus), Scheidingsmethoden, Meten en eenheden | Eén bron: `bronnen/stoffenlab/src/uitleghulp.js`, met de `uid` van de stap als sleutel. Daarna bouwen (`bronnen/stoffenlab/BOUWEN.md`). Volume bepalen (`ev-…`) staat in twee labs |
+| Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
+| Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
+| Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
 
 ## Een lab toevoegen
 
@@ -297,3 +301,5 @@ en bladert de leerling zelf door de beelden.
 - *Eerlijk verdelen* (Onderzoeken, stap Reken het gemiddelde uit): blokjes verhuizen van de hoogste naar de laagste stapel tot alles
   gelijk is. Code: `site/natuurkunde/onderzoeken/verdelen.js`; registreren met `verdeelAnimatie(naam, [7, 3, 5])`. Het gemiddelde moet een
   heel getal zijn. Beide zijn getest in `bronnen/tests/uitleghulp-nask-start.test.mjs`.
+- *Kubusjes in 1 dm³* (Volume bepalen, stap cm³ en dm³): een rij van 10, een laag van 100 en dan 10 lagen. Code: `bronnen/stoffenlab/src/uitleghulp.js`,
+  getest in `bronnen/tests/uitleghulp-onderbouw.test.mjs`.

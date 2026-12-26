@@ -34,6 +34,11 @@ const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/ind
   stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
   hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
 
+/* Stoffen, Scheidingsmethoden en Meten en eenheden delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
+const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
+  stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
+  hulp: async () => { await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -116,7 +121,19 @@ const LABS = [
   sk('Industriële chemie', 'industriele-chemie'),
   sk('Organische naamgeving', 'naamgeving'),
   sk('Organische reacties', 'organische-reacties'),
-  sk('Reactiemechanismen', 'reactiemechanismen')
+  sk('Reactiemechanismen', 'reactiemechanismen'),
+  { naam: 'Water', vak: 'natuurkunde', pagina: 'natuurkunde/waterlab/index.html',
+    stappen: () => { const b = lees('site/natuurkunde/waterlab/waterlab.js'); return [...alle(stuk(b, 'const WALKS = {', 'let WI ='), /\{id: '([^']+)', t:/g), ...alle(b, /\{n: '([^']+)', f:/g).map(n => 'neerslag-' + n), ...alle(b, /\{n: '([^']+)', van:/g).map(n => 'overgang-' + n)]; },
+    hulp: async () => (await laad('site/natuurkunde/waterlab/uitleghulp.js')).HULP },
+  stoffen('Stoffen', 'stoffenlab', ['vw', 'eig', 'rho', 'fa', 'zm', 'kt', 'mg', 're', 'oopl', 'omas', 'ev', 'over', 'ouit']),
+  stoffen('Scheidingsmethoden', 'scheidingslab', ['sf', 'se', 'sk', 'sch']),
+  stoffen('Meten en eenheden', 'meetlab', ['gr', 'em', 'ev', 'vv', 'mt', 'sc', 'pc', 'vt', 'cn']),
+  { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
+    stappen: () => alle(lees('site/biologie/cellen/cellen-uitleg.js'), /\{id: '([^']+)', titel:/g),
+    hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
+  { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
+    hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP }
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

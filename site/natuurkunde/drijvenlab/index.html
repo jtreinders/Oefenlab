@@ -80,6 +80,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APP='drijvenlab';
@@ -460,16 +462,16 @@ function vrijBij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'Dichtheid',p:'De <b>dichtheid</b> zegt hoe zwaar 1 cm³ van een stof is. ρ = m : V. IJzer: 7,87 g/cm³. Water: 1,00 g/cm³.',b:{scene:'bak',voorwerp:'ijzer',vloeistof:'water',los:true}},
-  {t:'Drijven, zweven en zinken',p:'Een voorwerp <b>drijft</b> als zijn dichtheid kleiner is dan die van de vloeistof. Groter: het <b>zinkt</b>. Even groot: het <b>zweeft</b>. Een stil drijvend blok ligt deels onder water: de opwaartse kracht omhoog is dan even groot als de zwaartekracht omlaag. Een stil zwevend blok is helemaal onder water. Ook dan zijn beide krachten even groot. Bij een zinkend blok is de zwaartekracht groter dan de opwaartse kracht (we laten weerstand buiten beschouwing). Kies een situatie: hetzelfde blok in drie voorbeeldvloeistoffen.',vergelijk:true},
-  {t:'Hoe diep zakt het?',p:'Hoe dichter de dichtheid bij die van de vloeistof ligt, hoe dieper een drijvend blok zakt. IJs (0,92 g/cm³) steekt bijna helemaal onder water.',b:{scene:'bak',voorwerp:'ijs',voorwerp2:'kurk',vloeistof:'water',los:true}},
-  {t:'Zout water',p:'Zeewater heeft een grotere dichtheid dan zoet water. Daarom drijf je in zee iets makkelijker.',b:{scene:'bak',voorwerp:'kaars',vloeistof:'zeewater',los:true}},
-  {t:'De duikboot',p:'Een duikboot laat water in zijn ballasttank. Dan wordt zijn gemiddelde dichtheid groter en zinkt hij. Pompt hij het water eruit, dan stijgt hij weer.',b:{scene:'bak',duikboot:true,rhoEigen:1.0,vloeistof:'water',los:true}},
-  {t:'Druk en diepte',p:'In een vloeistof is de druk groter naarmate je <b>dieper</b> komt. Daarom gaat water uit het onderste gaatje in dezelfde tijd het verst naar rechts.',b:{scene:'druk',gaatjes:true}},
-  {t:'Vloeistofdruk berekenen',min:'kb',verdieping:true,p:'',b:{scene:'druk',duiker:10,toonP:true}},
-  {t:'Kracht door druk',min:'kb',verdieping:true,p:'Een druk op een oppervlak geeft een kracht: <b>F = p · A</b>. Op 10 m diepte drukt het water op een duikbril van 0,01 m² met 1000 N.',b:{scene:'druk',duiker:10,toonP:true}},
-  {t:'Opwaartse kracht',min:'hv',p:'Water duwt een voorwerp omhoog met de <b>opwaartse kracht</b>: <b>F<sub>opw</sub> = ρ · g · V</b>, met V het volume onder water (Archimedes, Binas 35C2). Een krachtmeter wijst in water daardoor minder aan.',b:{scene:'meter',metaal:'aluminium',Vcm:200,diep:1}},
-  {t:'Drijven met krachten',min:'hv',p:'Een drijvend blok is in evenwicht: <b>F<sub>opw</sub> = F<sub>z</sub></b>. Het zakt tot het genoeg water wegduwt.',b:{scene:'bak',voorwerp:'hout',vloeistof:'water',los:true,krachten:true}},
+  {id:'dichtheid',t:'Dichtheid',p:'De <b>dichtheid</b> zegt hoe zwaar 1 cm³ van een stof is. ρ = m : V. IJzer: 7,87 g/cm³. Water: 1,00 g/cm³.',b:{scene:'bak',voorwerp:'ijzer',vloeistof:'water',los:true}},
+  {id:'drijven-zweven-zinken',t:'Drijven, zweven en zinken',p:'Een voorwerp <b>drijft</b> als zijn dichtheid kleiner is dan die van de vloeistof. Groter: het <b>zinkt</b>. Even groot: het <b>zweeft</b>. Een stil drijvend blok ligt deels onder water: de opwaartse kracht omhoog is dan even groot als de zwaartekracht omlaag. Een stil zwevend blok is helemaal onder water. Ook dan zijn beide krachten even groot. Bij een zinkend blok is de zwaartekracht groter dan de opwaartse kracht (we laten weerstand buiten beschouwing). Kies een situatie: hetzelfde blok in drie voorbeeldvloeistoffen.',vergelijk:true},
+  {id:'hoe-diep',t:'Hoe diep zakt het?',p:'Hoe dichter de dichtheid bij die van de vloeistof ligt, hoe dieper een drijvend blok zakt. IJs (0,92 g/cm³) steekt bijna helemaal onder water.',b:{scene:'bak',voorwerp:'ijs',voorwerp2:'kurk',vloeistof:'water',los:true}},
+  {id:'zout-water',t:'Zout water',p:'Zeewater heeft een grotere dichtheid dan zoet water. Daarom drijf je in zee iets makkelijker.',b:{scene:'bak',voorwerp:'kaars',vloeistof:'zeewater',los:true}},
+  {id:'duikboot',t:'De duikboot',p:'Een duikboot laat water in zijn ballasttank. Dan wordt zijn gemiddelde dichtheid groter en zinkt hij. Pompt hij het water eruit, dan stijgt hij weer.',b:{scene:'bak',duikboot:true,rhoEigen:1.0,vloeistof:'water',los:true}},
+  {id:'druk-diepte',t:'Druk en diepte',p:'In een vloeistof is de druk groter naarmate je <b>dieper</b> komt. Daarom gaat water uit het onderste gaatje in dezelfde tijd het verst naar rechts.',b:{scene:'druk',gaatjes:true}},
+  {id:'druk-berekenen',t:'Vloeistofdruk berekenen',min:'kb',verdieping:true,p:'',b:{scene:'druk',duiker:10,toonP:true}},
+  {id:'kracht-druk',t:'Kracht door druk',min:'kb',verdieping:true,p:'Een druk op een oppervlak geeft een kracht: <b>F = p · A</b>. Op 10 m diepte drukt het water op een duikbril van 0,01 m² met 1000 N.',b:{scene:'druk',duiker:10,toonP:true}},
+  {id:'opwaartse-kracht',t:'Opwaartse kracht',min:'hv',p:'Water duwt een voorwerp omhoog met de <b>opwaartse kracht</b>: <b>F<sub>opw</sub> = ρ · g · V</b>, met V het volume onder water (Archimedes, Binas 35C2). Een krachtmeter wijst in water daardoor minder aan.',b:{scene:'meter',metaal:'aluminium',Vcm:200,diep:1}},
+  {id:'drijven-krachten',t:'Drijven met krachten',min:'hv',p:'Een drijvend blok is in evenwicht: <b>F<sub>opw</sub> = F<sub>z</sub></b>. Het zakt tot het genoeg water wegduwt.',b:{scene:'bak',voorwerp:'hout',vloeistof:'water',los:true,krachten:true}},
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null,VERGELIJK='drijven';
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
@@ -483,6 +485,7 @@ function renderUitleg(){
     ${w.vergelijk?`<div class="seg" role="group" aria-label="Vergelijk de drie vloeistoffen">
       ${Object.keys(K.MODEL_VLOEISTOFFEN).map((id)=>`<button type="button" data-vergelijk="${id}" aria-pressed="${id===VERGELIJK}">${id[0].toUpperCase()+id.slice(1)}</button>`).join('')}
       </div><div class="fb info" id="vergelijk-uit" aria-live="polite"></div>`:''}
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WS===L.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Formules</h2><p class="formule">${K.formule('dichtheid',NIV)}</p><p class="formule">${K.formule('druk',NIV)}</p>${reken()?`<p class="formule">${K.formule('vloeistofdruk',NIV)}</p>${verdiepingTag()}`:''}${isHV()?`<p class="formule">${K.formule('archimedes',NIV)}</p>`:''}
       <p class="small">g = ${komma(K.gVan(NIV))} N/kg. ${reken()?`Vloeistofdruk: Binas ${K.BINAS.vloeistofdruk[NIV]}.`:''}</p></section>`;
@@ -495,8 +498,11 @@ function renderUitleg(){
     toonVergelijk();
   });
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WS<walk().length-1)SPEEL=setTimeout(()=>{if(TAB!=='uitleg')return;WS++;toonStap();renderUitleg();door();},PAUZE?600000:6000);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=walk().findIndex(x=>x.id===id);if(i>=0)ga(i);}});
   toonStap();
 }
+/* Hulp openen stopt het afspelen. */
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(SPEEL);});
 function toonVergelijk(){
   POS={};const c=K.vergelijkDrijven(VERGELIJK),uit={
     drijft:'De pijlen zijn even lang. Het blok ligt stil en is maar voor een deel onder de vloeistof.',
@@ -605,6 +611,7 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 if(zoek.has('selftest'))window.__drijven={Q:()=>Q};
+{const i=walk().findIndex(x=>x.id===UitlegHulp.hervat());if(i>=0){TAB='uitleg';WS=i;}}   // terug van een ander lab
 nivKnoppen();pauzeKnop();
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
 render();

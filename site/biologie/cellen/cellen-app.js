@@ -154,6 +154,9 @@ function tekenUitlegChips() {
   $$('#u-onderwerpen button').forEach(function (b) { b.addEventListener('click', function () { uOnd = +b.dataset.i; uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); tekenStap(); }); });
 }
 function stopFig() { if (uStop) { try { uStop(); } catch (e) {} uStop = null; } }
+/* Hulpknoppen (gedeeld/uitleghulp.js): zoek een stap op zijn vaste id. */
+function zoekStap(id) { for (var o = 0; o < U.length; o++) { var i = U[o].stappen.findIndex(function (x) { return x.id === id; }); if (i >= 0) return {o: o, i: i}; } return null; }
+function naarStap(id) { var z = zoekStap(id); if (z) { uOnd = z.o; uStap = z.i; bewaar('u_ond', uOnd); tekenUitlegChips(); tekenStap(); } }
 function tekenStap() {
   var o = U[uOnd], st = o.stappen;
   if (uStap >= st.length) uStap = st.length - 1;
@@ -162,6 +165,8 @@ function tekenStap() {
   $('#u-stapnr').innerHTML = 'Stap ' + (uStap + 1) + ' van ' + st.length + (s.th ? '<span class="th">extra · vmbo-t, havo, vwo</span>' : '');
   $('#u-titel').textContent = s.titel;
   $('#u-tekst').innerHTML = s.tekst;
+  $('#u-hulp').innerHTML = UitlegHulp.html(s.id, window.HULP_CELLEN, {titel: s.titel});
+  UitlegHulp.koppel({gaNaar: naarStap});
   $('#u-vorige').disabled = uStap === 0;
   var laatste = uStap === st.length - 1 && uOnd === U.length - 1;
   $('#u-volgende').disabled = laatste;
