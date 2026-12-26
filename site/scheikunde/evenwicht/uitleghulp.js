@@ -21,7 +21,7 @@ export const HULP = {
   'ev-evenwicht': {
     snap: `<p>Twee denkfouten komen hier vaak voor.</p>
 <ul><li><b>'De reactie is gestopt.'</b> Nee. Vergelijk het met een winkel waar elke minuut evenveel mensen binnenkomen als weggaan. Het aantal mensen binnen blijft gelijk, maar het zijn steeds andere mensen.</li>
-<li><b>'Er is van beide stoffen evenveel.'</b> Nee. De concentraties zijn <b>constant</b>, niet <b>gelijk</b>. In dit vat is er bij evenwicht veel meer N₂O₄ dan NO₂.</li></ul>
+<li><b>'Er is van beide stoffen evenveel.'</b> Nee. De concentraties zijn <b>constant</b>, niet <b>gelijk</b>. In dit vat is er bij evenwicht meer N₂O₄ dan NO₂.</li></ul>
 <p>Wat wél gelijk is: het aantal deeltjes dat per seconde heen reageert en het aantal dat terug reageert.</p>`,
     meer: `<p>Hoe weet je dat de reacties doorgaan, als je buiten niets ziet veranderen? Dat is aangetoond met gemerkte atomen.</p>
 <p>Neem een verzadigde oplossing van een slecht oplosbaar zout, met vast zout op de bodem. Voeg een klein beetje van hetzelfde zout toe waarin radioactieve atomen zitten. Na een tijd vind je die atomen zowel in de oplossing als in de vaste stof. De hoeveelheid opgelost zout is niet veranderd. Er lossen dus steeds deeltjes op, en er slaan er evenveel neer.</p>`

@@ -4,6 +4,7 @@ import {centrifugal, gear, reciprocating, cavitation} from './model.js';
 import {centrifugalView, gearView, pistonView, pumpChart, pulseChart} from './beeld.js';
 import {questions} from './vragen.js';
 import {oefenvragen} from './oefenvragen.js';
+import {netbouw} from './netbouw.js';
 import {stromingslessen} from './stromingslessen.js';
 
 const rpm=R('n','Toerental','omw/min',1500,0,2400,50);
@@ -129,4 +130,4 @@ for (const module of modules) {
   if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
 }
 
-modules.push(...stromingslessen);
+modules.push(...stromingslessen, netbouw);

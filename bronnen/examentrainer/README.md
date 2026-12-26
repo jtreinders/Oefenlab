@@ -90,9 +90,21 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
     sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
     `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.
 
+## Proef digitale interactie (#2076, #2080)
+
+- De knoppen Breuk, Macht en Wortel plaatsen leesbare rekennotatie in het bestaande rekenvak. Een selectie wordt de teller, het grondtal of het getal onder de wortel. Controle van de berekening loopt via het bestaande correctievoorschrift.
+- Een vraag met `f.leestekst: true` toont `f.bron` in een apart scrollvak. Bij papieren taalexamens geldt dit voor de bestaande tekstbronnen. Bij opeenvolgende vragen over dezelfde tekst blijft de leespositie staan.
+- Een Facet-veld met `t: "klik"` laat één keuze toe. `op` bevat per woord `[id, label]`. Met `zin` voeg je tekst toe vóór ieder klikbaar woord en na het laatste woord. Voor een klikvraag op beeld geeft `beeld` het openbare lokale mediabestand (`src`) en de beschrijving (`alt`), en bevat elke optie ook de horizontale en verticale positie in procenten. Gebruik labels die ook zonder de positie op het scherm duidelijk zijn. Nakijken gebruikt de ID in `decl.RESPONSE.goed` en de bestaande antwoordregel.
+- De proef gebruikt eigen vragen en een eigen afbeelding in `python3 tests/examentrainer/facet-interactie.py`. Op een machine met systeem-Chromium kun je `CHROMIUM_BIN` instellen op het uitvoerbare bestand.
+
 ## Vmbo-BB in het digitale examen
 
 Bij BB schrijft de leerling in het opgavenboekje; er is meestal geen uitwerkbijlage. `vormen_boekje.py` (aangeroepen door `vormen_auto.py`,
 alleen voor examens met `-BB-`) maakt daarom zelf invulvelden van genummerde stellingen, tabellen en zinnen met puntjes. Een teken- of
 invulvraag krijgt `{"plaat": [afbeelding]}`: de leerling tekent in het plaatje uit de vraag of de bron. Handwerk staat in `vormen-hand/<vak>-bb.json`.
 Extra puntenregel `f`: alle punten, min 1 per fout of leeg veld.
+
+## Herstel NaSk na de export
+
+- #2061 en #2062: de trainer verbergt papieren vragen met een ontbrekend correctievoorschrift of een als concept gemarkeerd antwoord. Een examen met zo'n ontbrekende vraag is niet als heel examen beschikbaar. Ook NaSk1-BB bevat op dezelfde manier gemarkeerde conceptantwoorden. Publiceer zulke vragen weer zodra een origineel correctievoorschrift is gecontroleerd. De PDF die AlleExamens onder NaSk2 1999 tijdvak 2 aanbiedt, vermeldt op het voorblad tijdvak 1.
+- #2074: `plaatjes.py` zet het gedeelde rooster uit vraag 31 ook bij vraag 32. Gecontroleerd tegen pagina 4 van de [originele uitwerkbijlage 700045-2-737u](https://static.alleexamens.nl/VMBO-KB/Natuur-%20en%20scheikunde%201/2007/II/Natuur-%20en%20scheikunde%201/Natuur-%20en%20scheikunde%201%202007%20II_uitwerkbijlage.pdf). In het digitale examen verschijnt de eigen grafiek van vraag 31 bij vraag 32 zodra die is getekend.

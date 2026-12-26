@@ -1,4 +1,7 @@
 /** Oorspronkelijke oefencasus, gebaseerd op vaardigheden §17.2; geen boekopgaven overgenomen. */
+import {significantGoed,cijfersVan} from '../../gedeeld/nakijken.js'; // afrondregel havo/vwo, besluit JT 24-12-2026
+// Bij een molbalans (mmol) geldt de afrondregel alleen als het antwoord zelf geen rond getal is: 100 bij 101 mmol is geen afronding maar een vergeten stap.
+const afgerond=(antwoord,waarde,unit)=>unit!=='pH'&&(unit!=='mmol'||cijfersVan(antwoord)>3)&&significantGoed(antwoord,waarde);
 import {parseAnswer} from './rekenleerpad.js';
 const round=(x,d=2)=>Number(x.toFixed(d));
 const choose=(items,rng)=>items[Math.floor(rng()*items.length)];
@@ -22,7 +25,7 @@ export function maakExamenopgave(rng=Math.random){
  const ph=round(p+choose([-.35,-.2,.2,.35],rng),2),cb=choose([.04,.08,.10,.16],rng),h=10**(-ph),k=10**(-p),ca=h*cb/k;
  return {kind,skill:'omgekeerd',title:'Onbekende zuurconcentratie',story:`Bij een ${pair.name}-buffer meet je pH ${ph.toFixed(2).replace('.',',')}. De pKz is ${p.toFixed(2).replace('.',',')} en [Z⁻] = ${cb.toFixed(3).replace('.',',')} mol L⁻¹. Bereken de evenwichtsconcentratie [HZ].`,answer:ca,unit:'mol L⁻¹',steps:[{label:'[H₃O⁺] (mol L⁻¹)',answer:h,unit:'mol L⁻¹',hint:'Gebruik 10^(−pH).',explain:'[H₃O⁺] = 10^(−pH).'}, {label:'Kz',answer:k,unit:'mol L⁻¹',hint:'Gebruik 10^(−pKz).',explain:'Kz = 10^(−pKz).'}, {label:'[HZ] (mol L⁻¹)',answer:ca,unit:'mol L⁻¹',hint:'Herleid de evenwichtsvoorwaarde.',explain:'[HZ] = [H₃O⁺][Z⁻]/Kz.'}]};
 }
-export function beoordeelGetal(answer,raw,unit){const x=parseAnswer(raw);if(!Number.isFinite(x))return {ok:false,message:'Vul een geldig getal in (bijv. 1,8e-5).'};const tol=unit==='pH'?0.015:Math.abs(answer)*.015;return {ok:Math.abs(x-answer)<=tol,message:Math.abs(x-answer)<=tol?'Correct.':'Controleer je berekening, eenheid en afronding.'}}
+export function beoordeelGetal(answer,raw,unit){const x=parseAnswer(raw);if(!Number.isFinite(x))return {ok:false,message:'Vul een geldig getal in (bijv. 1,8e-5).'};const tol=unit==='pH'?0.015:Math.abs(answer)*.015;const ok=Math.abs(x-answer)<=tol||afgerond(answer,x,unit);return {ok,message:ok?'Correct.':'Controleer je berekening, eenheid en afronding.'}}
 export function volgendeHulpniveau(current,history){const last=history.slice(-3);if(last.length===3&&last.every(x=>x.correctFirst&&x.hints===0))return Math.min(2,current+1);if(history.length&& !history.at(-1).correctFirst)return Math.max(0,current-1);return current;}
 
 // Een zelfstandige bereidingsopgave vraagt twee eindantwoorden. Beide blijven

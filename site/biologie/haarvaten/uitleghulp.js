@@ -1,6 +1,13 @@
 /* Haarvaten, lymfe en stolling — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { pompAnimatie, LYMFE } from './spierpomp.js';
+
+/* Animatie bij Kleppen in aders en bij Vooruit: een vat met twee kleppen en een spier ernaast (zie ./spierpomp.js).
+   Het is één animatie; het lymfevat is een instelling. Eigen getallen, niet die van het lab. */
+pompAnimatie('spierpomp-ader');
+pompAnimatie('spierpomp-lymfe', LYMFE);
+
 export const HULP = {
   /* ---------- Bloedvaten ---------- */
   'b-soorten': {
@@ -76,6 +83,8 @@ export const HULP = {
 <li>De klep <b>onder</b> die plek klapt dicht. Naar beneden kan het bloed niet.</li>
 <li>De klep <b>boven</b> die plek gaat open. Het bloed schuift een stukje op.</li>
 <li>De spier ontspant. De klep erboven valt dicht, zodat het bloed niet terugzakt.</li></ol>
+<p>Kijk in de animatie naar de druk tussen de twee kleppen. Een klep gaat open als de druk eronder hoger is dan erboven. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="spierpomp-ader"></div>
 <p>Elke stap die je zet, pompt zo een beetje bloed omhoog.</p>`,
     meer: `<p>Harvey deed een proef die je zelf kunt nadoen. Hij bond een arm licht af, zodat de aders opzwollen. Met een vinger streek hij een ader leeg, van de hand af. De ader vulde zich niet opnieuw vanaf de bovenkant: een klep hield het bloed tegen.</p>
 <p>Hij rekende ook. Het hart pompt per uur veel meer bloed weg dan er in een heel lichaam zit. Dat bloed kan niet steeds nieuw gemaakt worden uit voedsel, zoals men toen dacht. Het moet dus rondgaan.</p>
@@ -254,6 +263,8 @@ export const HULP = {
 <li>De lymfe wordt weggeperst.</li>
 <li>De klep achter die plek klapt dicht. Terug kan niet.</li>
 <li>De klep ervoor gaat open. De lymfe schuift een stukje op.</li></ol>
+<p>In de animatie loopt het lymfevat omhoog, zoals in je been. De klep achter de plek is dan de onderste, de klep ervoor de bovenste. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="spierpomp-lymfe"></div>
 <p>Ook ademen helpt. Bij inademen daalt de druk in je borstholte. Dat zuigt lymfe omhoog uit je buik.</p>
 <p>Bewegen houdt de lymfe dus op gang. Zit of staat iemand lang stil, dan blijft er vocht in de benen staan.</p>`,
     meer: `<p>Grotere lymfevaten doen ook zelf iets. In hun wand zit glad spierweefsel. Elk stukje tussen twee kleppen trekt een paar keer per minuut samen, als het door de lymfe wordt opgerekt.</p>
