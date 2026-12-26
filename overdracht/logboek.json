@@ -15014,5 +15014,25 @@
       "aardrijkskunde/vulkanen/lab.js",
       "aardrijkskunde/vulkanen/inhoud.js"
     ]
+  },
+  {
+    "id": "hoogwater-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "site/aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2437
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/aardrijkskunde/hoogwater/inhoud.js",
+      "site/aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
   }
 ]
