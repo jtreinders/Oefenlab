@@ -20,7 +20,13 @@ export function leesGetal(invoer){
 // Bewust niet gedeeld/nakijken.js: dat laat bij een pH van 4,69 een afwijking van 0,05 toe. Hier telt de tweede decimaal.
 export function toetsAntwoord(antwoord,verwacht,rel=0.025,abs=0){
  const a=leesGetal(antwoord);
- return Number.isFinite(a)&&Number.isFinite(verwacht)&&Math.abs(a-verwacht)<=Math.max(Math.abs(verwacht)*rel,abs);
+ if(!Number.isFinite(a)||!Number.isFinite(verwacht))return false;
+ if(Math.abs(a-verwacht)<=Math.max(Math.abs(verwacht)*rel,abs))return true;
+ // Afrondregel havo/vwo (besluit JT 24-12-2026): de juiste waarde, afgerond op het aantal getypte cijfers (minstens twee), telt goed.
+ // Niet bij een pH (abs > 0) en nooit bij 0 of het verkeerde teken.
+ if(abs>0||!verwacht||a*verwacht<=0)return false;
+ const cijfers=Math.max(2,Math.abs(a).toExponential(11).split('e')[0].replace('.','').replace(/0+$/,'').length);
+ return Math.abs(a-verwacht)<=.5*10**(Math.floor(Math.log10(Math.abs(verwacht))+1e-12)-cijfers+1)*(1+1e-9);
 }
 // Gegenereerde opdrachten met eigen stapwaarden (niet rechtstreeks overgenomen uit leerboek).
 export function maakOpgave(index=0){

@@ -45,6 +45,9 @@ const LABS = [
   { naam: 'Passé composé of imparfait', vak: 'frans', pagina: 'frans/grammatica/passe-compose-imparfait.html',
     stappen: async () => { const d = (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default; return ['wat', ...d.uitleg.voorbeelden.map(v => v.id), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])]; },
     hulp: async () => (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default.hulp },
+  { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
+    stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
+    hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
     stappen: () => { const t = lees('site/aardrijkskunde/platentektonieklab/inhoud.js'), uit = [];
       const ids = alle(t, /\bid:'([a-z-]+)', title:/g);
@@ -89,7 +92,15 @@ const LABS = [
   sk('Materialen', 'materialen'),
   { naam: 'Periodiek systeem: ontstaan en grenzen', vak: 'scheikunde', pagina: 'scheikunde/periodiek-systeem/index.html',
     stappen: () => alle(stuk(lees('site/scheikunde/periodiek-systeem/inhoud.js'), 'export const ONDERDELEN', '/* ---------------- oefenvragen'), /\{ id: '([^']+)', t:/g),
-    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP }
+    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP },
+  { naam: 'Bindingen en roosters', vak: 'scheikunde', pagina: 'scheikunde/bindingen/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/bindingen/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/bindingen/uitleghulp.js')).HULP },
+  sk('Energie bij reacties', 'energie'),
+  sk('Industriële chemie', 'industriele-chemie'),
+  sk('Organische naamgeving', 'naamgeving'),
+  sk('Organische reacties', 'organische-reacties'),
+  sk('Reactiemechanismen', 'reactiemechanismen')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
