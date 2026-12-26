@@ -288,7 +288,7 @@ const MAAK = {
     if (vorm === 'a') { const t = kies([2, 4, 5]), ve = Math.max(0, vb - a * t); const aa = (vb - ve) / t;
       return {ask: `Een fietser remt in ${t} s af van ${vb} m/s naar ${G(ve)} m/s.`, big: 'Bereken de vertraging.', t: `a = (${vb} − ${G(ve)}) / ${t} = ${G(aa)} m/s²`, beeld: {key: 'fietser', o: {vb, a: -aa, T: t, dt: .5, t: 0, verberg: {a: 1, grafiek: 1}}},
         stappen: [num('Δv in m/s', vb - ve, 'm/s', 'Bij remmen is Δv = v_b − v_e.', `Δv = ${vb} − ${G(ve)} = ${G(vb - ve)} m/s.`), num('vertraging a in m/s²', aa, 'm/s²', 'a = Δv / t.', `a = ${G(vb - ve)} / ${t} = ${G(aa)} m/s².`)]}; }
-    if (vorm === 've') { const t = kies([1, 2]), ve = vb - a * t;
+    if (vorm === 've') { let t = kies([1, 2]); if (vb - a * t <= 0) t = 1; /* de auto rijdt daarna nog: nooit 0 of een negatieve snelheid */ const ve = vb - a * t;
       return {ask: `Een auto rijdt ${vb} m/s en remt ${t} s met een vertraging van ${G(a)} m/s².`, big: 'Hoe snel rijdt de auto daarna nog?', t: `v_e = ${vb} − ${G(a)} × ${t} = ${G(ve)} m/s`, beeld: {key: 'auto', o: {vb, a: -a, T: t, dt: .5, t: 0, verberg: {v: 1, grafiek: 1}}},
         stappen: [num('v_e in m/s', ve, 'm/s', 'Bij vertragen: v_e = v_b − a · t.', `v_e = ${vb} − ${G(a)} × ${t} = ${G(ve)} m/s.`)]}; }
     const t = vb / a, vg = vb / 2;

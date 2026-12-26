@@ -352,8 +352,8 @@ def alles_vormen(vak, boven=False):
 def pagina_alles(vak, boven=False):
     """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen.
 
-    boven: de versie met alleen de labs uit BOVENBOUW (bovenbouw.html). Zonder 'alles door elkaar' (de motor bewaart die
-    voortgang per taal, dus die zou samenvallen met de onderbouw) en zonder 'context' (die zinnen zijn onderbouw)."""
+    boven: de versie met alleen de labs uit BOVENBOUW (bovenbouw.html), zonder 'context' (die zinnen zijn onderbouw).
+    data-opslag geeft 'alles door elkaar' daar een eigen voortgang, los van de onderbouw."""
     t = dict(TALEN[vak])
     naam, doel, lerenlab = 'index', 'onderbouw', f"{vak}-{t['map']}"
     beschrijving = ALLES_TEKST[vak]
@@ -366,9 +366,10 @@ def pagina_alles(vak, boven=False):
     data_labs = ','.join(l + (':tatoeba' if heeft_tatoeba(vak, l) else '') for _, l, *_ in labs)
     opties = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{l}">{k}</option>' for _, l, _, k, _, _ in ls) + '</optgroup>'
                      for g, ls in groepen)
-    if not boven:
-        opties = '<option value="alles-door-elkaar">Alle onderdelen door elkaar</option><option value="context">Grammatica in context</option>' + opties
-        data_labs += ',alles-door-elkaar,context'
+    extra = [('alles-door-elkaar', 'Alle onderdelen door elkaar')] + ([] if boven else [('context', 'Grammatica in context')])
+    opties = ''.join(f'<option value="{w}">{n}</option>' for w, n in extra) + opties
+    data_labs += ''.join(',' + w for w, _ in extra)
+    opslag = ' data-opslag="bovenbouw"' if boven else ''
     return f'''<!DOCTYPE html>
 <!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
 <html lang="nl">
@@ -384,7 +385,7 @@ def pagina_alles(vak, boven=False):
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="{vak}" data-labs="{data_labs}" data-taal="{t['taal']}">
+<body data-vak="{vak}" data-labs="{data_labs}" data-taal="{t['taal']}"{opslag}>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">{t['alles']} <small>{t['sub']} · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
