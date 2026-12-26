@@ -113,7 +113,7 @@ function mountHome(){
   if(!zoekvelden.has(item)){
    const velden=[item.titel,item.tekst,item.soort,item.zoektekst,window.HOME_NIVEAUS.zoekLabels(item),s.naam,
     onderwerpNamen.get(s.id+"/"+item.onderwerp),...(item.varianten||[]).map(v=>v.naam)];
-   zoekvelden.set(item,velden.map(v=>String(v||"").toLocaleLowerCase("nl")));
+   zoekvelden.set(item,velden.map(v=>String(v||"").toLowerCase()));
   }
   return zoekvelden.get(item).some(veld=>veld.includes(needle));
  }
@@ -220,7 +220,9 @@ function mountHome(){
  const isStart=()=>!toonAlles&&vak.value==="all"&&!q.value.trim()&&[kind,level,bouw].every(f=>f.value==="all");
  const metVak=(kaart,item)=>{const v=vakVan(item.vak);kaart.querySelector(".kaartlabels")?.prepend(el("span","pill vak-label",v.naam));return kaart;};
  let startGrid,allesLink;
+ let gewoneKaarten=new Map();
  function renderStart(){
+  gewoneKaarten.clear();
   kop.textContent="Uitgelicht";
   counter.textContent="Een keuze uit "+catalog.length+" onderdelen. Kies een vak of Alle vakken om alles te zien.";
   resetKnop.hidden=true;
@@ -247,7 +249,8 @@ function mountHome(){
   if(isStart())return renderStart();
   kop.textContent="Oefenmateriaal";resetKnop.hidden=false;
   const content=document.createDocumentFragment();let count=0;
-  const needle=q.value.trim().toLocaleLowerCase("nl");
+  const volgendeKaarten=new Map();
+  const needle=q.value.trim().toLowerCase();
   const vrijBladeren=!needle&&!aantalFilters();
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
@@ -289,7 +292,11 @@ function mountHome(){
    if(metKop){const topicHead=el("h3","topic-heading",groep.naam);topicHead.id="groep-"+s.id+"-"+i;topicHead.tabIndex=-1;topicSection.append(topicHead);topicSection.setAttribute("aria-labelledby",topicHead.id);topicSection.setAttribute("role","group");}
    for(const item of list){
     count++;
-    grid.append(maakKaart(item,s));
+    // Hergebruik kaarten die in de resultaten blijven als de leerling zijn zoekterm aanvult.
+    const vorigeKaart=gewoneKaarten.get(item);
+    const kaart=vorigeKaart&&!vorigeKaart.querySelector(".image-fallback")?vorigeKaart:maakKaart(item,s);
+    volgendeKaarten.set(item,kaart);
+    grid.append(kaart);
    }
    topicSection.append(grid);topicList.append(topicSection);
    }
@@ -317,6 +324,7 @@ function mountHome(){
   }
   if(!count)content.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
   target.replaceChildren(content);
+  gewoneKaarten=volgendeKaarten;
   if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden")+(vak.value==="all"?"":" bij "+(visibleSubjects.find(s=>s.id===vak.value)?.naam||"dit vak"));
   markeerTegels();
  };

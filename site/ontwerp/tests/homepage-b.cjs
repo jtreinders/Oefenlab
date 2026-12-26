@@ -371,6 +371,19 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#results img').count(),opHome(catalog).filter(x=>x.plaatje).length);
     assert.equal(await page.locator('.image-fallback').count(),0);
   });
+  if (finalHome) await test('Zoekkaarten worden hergebruikt bij het aanvullen van een zoekterm', async () => {
+    await page.goto(url+'#vak-scheikunde');
+    const invoer=page.locator('#q');
+    await invoer.fill('reactie');
+    const link=page.getByRole('link',{name:'Reactievergelijkingen',exact:true});
+    const eerste=await link.elementHandle();
+    assert.ok(eerste);
+    await invoer.fill('reactievergelijkingen');
+    assert.equal(await link.count(),1);
+    assert.ok(await eerste.evaluate(a=>a.isConnected));
+    assert.ok(await invoer.evaluate(a=>a===document.activeElement));
+    await reset();
+  });
   if (finalHome) await test('Nieuws laadt pas onderaan de startpagina en behoudt de focus', async () => {
     const nieuwsPage=await browser.newPage({viewport:{width:1280,height:900}});
     try {
