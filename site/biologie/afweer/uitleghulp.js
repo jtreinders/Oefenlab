@@ -16,6 +16,21 @@ export const HULP = {
     meer: `<p>Op je huid leven miljarden bacteriën die daar thuishoren. Ze doen geen kwaad en ze helpen zelfs. Ze bezetten de ruimte en gebruiken het voedsel. Een ziekteverwekker die erbij wil komen, vindt geen plek.</p>
 <p>Hoe belangrijk de huid is, zie je bij grote brandwonden. De afweercellen in het lichaam werken dan nog gewoon. Toch zijn infecties het grootste gevaar, omdat de muur weg is.</p>`
   },
+  'e-kiemlaag': {
+    snap: `<p>Vergelijk het met een roltrap die nooit stopt. Onderaan stappen steeds nieuwe cellen op. Ze worden door de volgende cellen omhooggeduwd.</p>
+<ol><li>Onderaan: een ronde, levende cel met een kern.</li><li>Halverwege: de cel vult zich met keratine, hetzelfde soort eiwit als in je nagels en haren.</li><li>Bovenaan: alleen een plat, dood schubje is over.</li></ol>
+<p>Een stamcel deelt zich zo dat er één dochtercel in de kiemlaag blijft. Daardoor raakt de voorraad niet op.</p>`,
+    meer: `<p>De kiemlaag past zijn tempo aan. Loop je veel op blote voeten, dan delen de cellen sneller en wordt de hoornlaag dikker: eelt.</p>
+<p>De opperhuid heeft zelf geen bloedvaten. Zuurstof en glucose komen door diffusie uit de lederhuid eronder. De kiemlaag krijgt dus het meest. Hoe hoger een cel komt, hoe minder er bij hem aankomt.</p>
+<p>Bij een ondiepe schaafwond blijft een deel van de kiemlaag over. De huid geneest dan meestal zonder litteken.</p>`
+  },
+  'e-pigment': {
+    snap: `<p>Denk aan een parasol. De straling komt van boven, dus de cel zet zijn parasol <b>boven</b> de kern en niet eronder.</p>
+<p>De huidcel kan die korrels niet zelf maken. Hij krijgt ze van een pigmentcel. Eén pigmentcel heeft lange armen en bedient tientallen huidcellen tegelijk.</p>`,
+    meer: `<p>Uv-straling kan twee bouwstenen in het DNA aan elkaar laten plakken. De cel leest of kopieert dat stuk dan verkeerd. Enzymen herstellen bijna alle schade. Blijft er toch een fout zitten, dan is dat een mutatie. Sommige mutaties leiden na jaren tot huidkanker.</p>
+<p>Bruin worden is een reactie op schade: de pigmentcellen gaan harder werken. Mensen met een lichte en een donkere huid hebben ongeveer evenveel pigmentcellen. Het verschil zit in de hoeveelheid en het soort melanine, en in hoe de korrels verdeeld zijn.</p>`
+  },
+  'e-pigmentfoto': { geen: 'Kijkopdracht bij een foto. Wat melanine doet, staat in de stap ervoor.' },
   'e-slijmvlies': {
     snap: `<p>Een <b>slijmvlies</b> is de natte binnenbekleding van neus, luchtwegen, darm en ogen. Het is dun, want er moeten stoffen doorheen kunnen. Dat maakt het een zwakke plek. Daarom heeft elke plek een eigen wapen.</p>
 <div class="tabelvak"><table><thead><tr><th>plek</th><th>wapen</th><th>hoe het werkt</th></tr></thead><tbody>
@@ -31,6 +46,42 @@ export const HULP = {
 <ul><li>Wordt een blad aangevreten, dan maakt de plant signaalstoffen. Andere bladeren gaan dan alvast gifstoffen maken.</li>
 <li>Veel bekende stoffen zijn zulke gifstoffen. Nicotine en cafeïne zijn voor insecten giftig.</li>
 <li>Sommige planten geven bij vraat geurstoffen af. Die lokken sluipwespen, die hun eitjes in de rupsen leggen.</li></ul>`
+  },
+
+  /* ---------- Hoe ziekteverwekkers je ziek maken ---------- */
+  'z-bacterie': {
+    snap: `<p>De bacterie zelf doet de cel weinig. Het gaat om wat zijn gif ín de cel aanzet. Zet de stappen op een rij:</p>
+<ol><li>Het gif houdt een schakelaar in de cel op <b>aan</b>.</li><li>Zoutionen lekken naar de darm.</li><li>In de darm zitten nu meer opgeloste deeltjes.</li><li>Water gaat door <b>osmose</b> naar de kant met de meeste opgeloste deeltjes.</li></ol>`,
+    meer: `<p>De schakelaar is een G-eiwit dat de aanmaak van cAMP regelt. Normaal gaat het na korte tijd vanzelf uit. Het gif zet het vast.</p>
+<p>Iemand kan zo liters vocht per dag verliezen. De behandeling is verrassend simpel: water met zout én glucose. Een ander transporteiwit in de darmcel neemt Na⁺ en glucose samen op, en dat werkt nog wel. Water volgt.</p>
+<p>Ook andere bacteriën werken met gif. Sommige blauwalgen in zwemwater maken stoffen die de lever of de zenuwen beschadigen.</p>`
+  },
+  'z-virus': {
+    snap: `<p>Zie een virus als een recept in een doosje. Het recept doet niets, tot het in een keuken ligt. De keuken is jouw cel: die heeft de ribosomen, de bouwstenen en de energie.</p>
+<div class="tabelvak"><table><thead><tr><th>van het virus</th><th>van de cel</th></tr></thead><tbody><tr><td>het recept: DNA of RNA</td><td>ribosomen</td></tr><tr><td>de eiwitmantel</td><td>aminozuren en nucleotiden</td></tr><tr><td>soms een eigen enzym</td><td>ATP</td></tr></tbody></table></div>`,
+    meer: `<p>Waarom geeft een griepvirus vooral klachten in je luchtwegen? Een virus komt alleen een cel in als zijn eiwit op een receptor past. Welke cellen die receptor hebben, bepaalt welk orgaan ziek wordt.</p>
+<p>Het kopieerenzym van veel RNA-virussen maakt fouten en verbetert die nauwelijks. Daardoor ontstaan snel varianten. Coronavirussen hebben wel een controle-enzym en veranderen daarom langzamer dan griepvirussen.</p>`
+  },
+  'z-retro': {
+    snap: `<p>Normaal gaat de informatie van DNA naar RNA naar eiwit. Een retrovirus begint een stap terug.</p>
+<div class="tabelvak"><table><thead><tr><th></th><th>coronavirus</th><th>hiv</th></tr></thead><tbody><tr><td>erfelijk materiaal</td><td>RNA</td><td>RNA</td></tr><tr><td>maakt DNA?</td><td>nee</td><td>ja</td></tr><tr><td>komt in de kern?</td><td>nee</td><td>ja</td></tr><tr><td>blijft in de cel?</td><td>nee</td><td>ja, zolang de cel leeft</td></tr></tbody></table></div>`,
+    meer: `<p>Een besmette cel kan jarenlang rustig blijven. Het virus-DNA ligt er dan ongelezen in. De afweer merkt niets, want er komt geen viruseiwit op MHC-I. Medicijnen remmen reverse transcriptase, integrase of andere stappen. Ze houden het virus tegen, maar halen het ingebouwde DNA er niet uit. Daarom moet iemand ze blijven slikken.</p>
+<p>Ongeveer 8% van het DNA van de mens lijkt op resten van oude retrovirussen. Ze zijn ooit in geslachtscellen terechtgekomen en daarna doorgegeven.</p>`
+  },
+  'z-parasiet': {
+    snap: `<p>De cyclus lijkt lang, maar bestaat uit twee helften:</p>
+<ul><li><b>In de mens</b> maakt de parasiet kopieën van zichzelf, zonder bevruchting: eerst in de lever, dan in het bloed. Dit is <b>ongeslachtelijk</b>.</li><li><b>In de mug</b> versmelten een mannelijke en een vrouwelijke cel. Dit is <b>geslachtelijk</b>.</li></ul>
+<p>De mug is dus geen vliegende injectiespuit. Zonder de mug kan de cyclus niet verder.</p>`,
+    meer: `<p>De koorts komt in golven. Bij sommige soorten malaria duurt een ronde in de rode bloedcellen 48 uur, bij een andere soort 72 uur. Doordat de parasieten gelijk oplopen, komen ze ook samen vrij, met afvalstoffen waarop de afweer reageert.</p>
+<p>Door de vele rondes gaan er veel rode bloedcellen kapot. Zo ontstaat bloedarmoede. De parasiet verandert steeds de eiwitten op de buitenkant van de besmette bloedcel. Daardoor passen de antistoffen van vorige week niet meer.</p>`
+  },
+  'z-mug': { geen: 'Kijkopdracht bij een foto. De rol van de mug staat in de stap ervoor.' },
+  'z-bloed': { geen: 'Kijkopdracht bij een foto. Wat er in de bloedcel gebeurt, staat twee stappen eerder.' },
+  'z-schimmel': {
+    snap: `<p>De hoornlaag is een goede muur, maar voor deze schimmel is de muur eetbaar. Hij heeft een enzym dat keratine kan knippen. De meeste bacteriën en andere schimmels hebben dat niet.</p>
+<p>Dieper dan de hoornlaag komt hij meestal niet. Daar zijn levende cellen en afweercellen.</p>`,
+    meer: `<p>Een schimmel is familie van een paddenstoel. Zijn cellen hebben, net als die van jou, een kern en mitochondriën. Dat maakt een medicijn lastig: wat de schimmel raakt, kan ook jouw cellen raken. Schimmelmiddelen richten zich daarom vaak op het celmembraan. Daarin zit bij schimmels een andere stof dan het cholesterol in jouw membranen.</p>
+<p>Antibiotica tegen bacteriën helpen hier niet. Ze kunnen een schimmelinfectie zelfs uitlokken, omdat de bacteriën verdwijnen die de plek bezet hielden.</p>`
   },
 
   /* ---------- Tweede linie: aangeboren afweer ---------- */

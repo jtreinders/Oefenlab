@@ -15076,6 +15076,48 @@
     ]
   },
   {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": null,
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2444
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/ziekmakers.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
+    "id": "hormonen-signalen",
+    "publicatiedatum": null,
+    "titel": "Hormonen: cyclus en signalen",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2449
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/signalen.js",
+      "biologie/hormonen/inhoud.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
     "id": "haarvaten-vaten",
     "publicatiedatum": null,
     "titel": "Haarvaten: aneurysma en begin van stolling",
