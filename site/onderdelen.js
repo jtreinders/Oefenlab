@@ -227,6 +227,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Gesteentekringloop",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat magma stollen, herken gesteente op foto’s en stuur een steen door de kringloop.", zoektekst: "Herken stollingsgesteente, sedimentgesteente en metamorf gesteente op foto’s. Laat magma snel of langzaam stollen, begraaf klei tot leisteen, schist en gneis, zoek waar een gesteente ontstond en laat een gebergte opveren.",
+    plaatje: "img/gesteentekringloop.jpg",
+    bestand: "aardrijkskunde/gesteentekringloop/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
     titel: "Sluizen, dijken en polders", soort: "Lab",
     schooltype: "beide", bouw: "beide",
