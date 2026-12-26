@@ -1121,7 +1121,9 @@ function uitwerking(){
 }
 function sluitAf(){S.klaar=true;$('controleer').disabled=true;$('controleer').className='knop';$('volgende').className='knop hoofd';$('toon').hidden=true;$('doevoor').hidden=S.modus!=='uitleg';tekenPunt();tekenPijl();score()}
 
-function getal(id){var s=$(id).value.replace(',','.').trim(),n=Number(s);return s!==''&&Number.isFinite(n)?n:NaN}
+/* Getallen lezen en nakijken met gedeeld/nakijken.js (audit Vakinhoud, #2270). Tot de module geladen is, geldt de oude controle. */
+var NK=null;try{import('../../gedeeld/nakijken.js').then(function(m){NK=m})['catch'](function(){})}catch(e){}
+function getal(id){if(NK)return NK.leesGetal($(id).value);var s=$(id).value.replace(',','.').trim(),n=Number(s);return s!==''&&Number.isFinite(n)?n:NaN}
 function uitwerkingMeet(){var t=S.taak;return '<ul class="uitleg"><li>De pijl is '+nl(t.mm/10,1)+' cm lang.</li><li>Kracht: '+nl(t.mm/10,1)+' cm × '+nl(t.schaal)+' N per cm = '+nl(t.F)+' N.</li><li>Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.</li><li>'+t.puntHint+'</li></ul>'}
 function chips(c){return '<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>'}
 function controleerMeet(){

@@ -106,7 +106,9 @@ function nl(x,d=3){
   if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
   return (neg?'−':'')+i+(f?','+f:'');
 }
-const getal=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-');return s===''?NaN:Number(s);};
+/* Getallen lezen en nakijken met gedeeld/nakijken.js (audit Vakinhoud, #2270). Tot de module geladen is, geldt de oude controle. */
+let NK=null;try{import('../gedeeld/nakijken.js').then(m=>{NK=m;}).catch(()=>{});}catch(e){}
+const getal=s=>{if(NK)return NK.leesGetal(s);s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-');return s===''?NaN:Number(s);};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CS=getComputedStyle(document.body);
 const KL={vak:CS.getPropertyValue('--vak').trim()||'#c2410c',ink:CS.getPropertyValue('--ol-ink').trim()||'#16233b',soft:CS.getPropertyValue('--ol-soft').trim()||'#4a5a72',line:CS.getPropertyValue('--ol-line').trim()||'#c9d4e5',good:'#17703f',bad:'#b3261e'};
@@ -674,6 +676,9 @@ let PROG=lees('voortgang',{}),R=null,Q=null;
 const mc=(title,juist,fout,x={})=>{const opts=x.vast?[juist,...fout].sort((a,b)=>x.vast.indexOf(a)-x.vast.indexOf(b)):schud([juist,...fout]);return {type:'mc',title,opts,a:opts.indexOf(juist),...x};};
 const num=(title,label,a,unit,x={})=>({type:'num',title,label,a,unit,...x});
 const bijna=(v,a,tol=.025)=>Math.abs(v-a)<=Math.max(1e-9,Math.abs(a)*tol);
+/* Getelde antwoorden (hokjes, keer, leerlingen) en decibel zijn exact. Een berekende uitkomst is ook goed als hij juist is afgerond of binnen 5% ligt. */
+const EXACT=['hokjes','keer','leerlingen','dB'];
+const goedGetal=(v,a,unit,tol=.025)=>EXACT.includes(unit)?Math.abs(v-a)<=1e-6:(bijna(v,a,tol)||!!(NK&&a!==0&&NK.getalGoed({antwoord:a,tol,niveau:'vmbo'},v)));
 const FORMULE='Welke formule gebruik je?';
 
 /* ---- onderdeel 1 ---- */
@@ -930,10 +935,11 @@ function controleer(si,raw){
   const v=getal(raw);
   if(!Number.isFinite(v)){s.fbk='hint';s.fbt='Vul een getal in.';renderVraag();$(`#in${si}`)?.focus();return;}
   s.gegeven=raw;
-  if(bijna(v,s.a)){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
+  if(goedGetal(v,s.a,s.unit)){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
   Q.fout=true;s.pogingen++;s.fbk='bad';
   const spec=s.wf?s.wf(v):'';
-  s.fbt=`<b>Niet goed.</b> ${spec||'Controleer je berekening en probeer het opnieuw.'}${!spec&&R.support==='medium'&&s.hint?' Tip: '+s.hint:''}`;
+  const punt=NK&&NK.puntAanwijzing?NK.puntAanwijzing(raw,s.a):'';
+  s.fbt=`<b>Niet goed.</b> ${punt||spec||'Controleer je berekening en probeer het opnieuw.'}${!punt&&!spec&&R.support==='medium'&&s.hint?' Tip: '+s.hint:''}`;
   renderVraag();const inp=$(`#in${si}`);if(inp){inp.value=raw;inp.focus();inp.select();}
 }
 function volgende(){
@@ -1123,7 +1129,7 @@ const PROEF={
     $('#zend').onclick=()=>{V.estart=T;VIEW.p.start=T;const m=M();const t=2*V.ed/m.v;const fb=$('#ezfb');fb.className='fb info';fb.innerHTML=V.emode==='scopie'?`De echo is terug na <b>${nl(t*1000,3)} ms</b>. Uit al die echo's maakt een computer een beeld.`:`De echo is terug na <b>${nl(t,3)} s</b>. Bereken nu de afstand.`;};
     $('#ef').onsubmit=e=>{e.preventDefault();const v=getal($('#ein').value),fb=$('#efb');const m=M();const juist=V.emode==='scopie'?V.ed*100:V.ed;
       if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
-      if(bijna(v,juist,.03)){fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${toonD()}.`;}
+      if(goedGetal(v,juist,'m',.03)){fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${toonD()}.`;}
       else if(bijna(v,2*juist,.03)){fb.className='fb bad';fb.innerHTML='<b>Niet goed.</b> Dat is heen én terug. Deel door 2.';}
       else{fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> Vermenigvuldig ${nl(m.v,0)} m/s met de tijd en deel door 2.`;}};
     zetSlider();upd(true);

@@ -791,7 +791,7 @@ function maakGewicht(){
   } else if(soort==='vaas'){
     var m=kies(reeks(8,25,1))/10,G=m*GV;
     t=gTaak({soort:'vwoReken',scene:tafelVaas({x:600,y:300}),tekst:'Een vaas met een massa van '+kg(m)+' kg staat stil op een tafel.',opdracht:'Bereken het gewicht van de vaas.',
-      invoer:[{label:'Gewicht',waarde:G,tol:0.06,eenheid:'N'}],fout:[[m*10,'Je rekende met 10 N/kg. Op het vwo gebruik je g = 9,8 N/kg.'],[m,'Dat is de massa in kg. Het gewicht is een kracht, in N.']],
+      invoer:[{label:'Gewicht',waarde:G,tol:0.06,eenheid:'N',rond:true}],fout:[[m*10,'Je rekende met 10 N/kg. Op het vwo gebruik je g = 9,8 N/kg.'],[m,'Dat is de massa in kg. Het gewicht is een kracht, in N.']],
       hint:'De vaas staat stil. Dan is het gewicht even groot als de zwaartekracht: F = m × 9,8 N/kg.',
       uitleg:['Zwaartekracht: F<sub>z</sub> = m × g = '+kg(m)+' × 9,8 = '+f2(G)+' N.','De vaas staat stil op de tafel. De tafel duwt even hard terug (normaalkracht) en de vaas duwt even hard op de tafel.','Het gewicht is dus ook '+f2(G)+' N. Het werkt op de tafel, niet op de vaas.']});
   } else if(soort==='lift'){
@@ -815,7 +815,7 @@ function maakGewicht(){
     var ms=kies(reeks(30,60,5)),f=kies([0.05,0.08,0.10,0.15]),Fz=ms*GV,Fw=f*Fz;
     t=gTaak({soort:'vwoReken',scene:slee({x:520,y:330}),tekst:'Je trekt een slee met een kind over de sneeuw. Slee en kind hebben samen een massa van '+ms+' kg. De wrijving is '+nl(f)+' × de zwaartekracht. Je trekt horizontaal.',
       opdracht:'Met welke kracht moet je trekken om de slee met constante snelheid voort te trekken?',
-      invoer:[{label:'Trekkracht',waarde:Fw,tol:0.06,eenheid:'N'}],fout:[[Fz,'Dat is de zwaartekracht. De wrijving is maar een deel daarvan.'],[f*ms*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.']],
+      invoer:[{label:'Trekkracht',waarde:Fw,tol:0.06,eenheid:'N',rond:true}],fout:[[Fz,'Dat is de zwaartekracht. De wrijving is maar een deel daarvan.'],[f*ms*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.']],
       hint:'Bereken eerst de zwaartekracht. Neem daar het gegeven deel van. Bij constante snelheid is de trekkracht even groot als de wrijving.',
       uitleg:['F<sub>z</sub> = '+ms+' × 9,8 = '+nl(r1(Fz))+' N.','F<sub>w</sub> = '+nl(f)+' × '+nl(r1(Fz))+' = '+f2(Fw)+' N.','Constante snelheid: de resulterende kracht is 0 N. Je trekt dus ook '+f2(Fw)+' N.']});
   } else if(soort==='bob'){
@@ -823,20 +823,20 @@ function maakGewicht(){
     t=gTaak({soort:'vwoReken',scene:bobslee({x:600,y:330}),
       tekst:terug?'Bij de start duwen '+n+' bobsleeërs de bob met constante snelheid over het ijs. Ze duwen elk met '+per+' N.':'Een bob wordt door '+n+' bobsleeërs met constante snelheid over het ijs geduwd. Ze duwen even hard. De wrijving op de bob is '+W+' N.',
       opdracht:terug?'Hoe groot is de wrijving op de bob?':'Met welke kracht duwt één bobsleeër?',
-      invoer:[{label:terug?'Wrijving':'Kracht per persoon',waarde:terug?W:per,tol:0.01,eenheid:'N'}],fout:terug?[[per,'Dat is de kracht van één persoon. Tel alle duwkrachten op.']]:[[W,'Dat is de kracht van alle bobsleeërs samen. Deel door '+n+'.']],
+      invoer:[{label:terug?'Wrijving':'Kracht per persoon',waarde:terug?W:per,tol:0.01,eenheid:'N',rond:true}],fout:terug?[[per,'Dat is de kracht van één persoon. Tel alle duwkrachten op.']]:[[W,'Dat is de kracht van alle bobsleeërs samen. Deel door '+n+'.']],
       hint:'Constante snelheid: de duwkrachten samen zijn even groot als de wrijving.',
       uitleg:['De snelheid is constant, dus de resulterende kracht is 0 N.','Alle duwkrachten samen zijn even groot als de wrijving: '+n+' × '+per+' N = '+W+' N.',terug?'De wrijving is '+W+' N.':'Eén bobsleeër duwt '+W+' N : '+n+' = '+per+' N.']});
   } else if(soort==='kraan'){
     var mk=kies(reeks(200,900,50)),Fs=mk*GV;
     t=gTaak({soort:'vwoReken',scene:kraanKist(),tekst:'Een kraan hijst een kist van '+mk+' kg met constante snelheid omhoog. De luchtweerstand is verwaarloosbaar.',opdracht:'Bereken de spankracht in de kabel.',
-      invoer:[{label:'Spankracht',waarde:Fs,tol:0.5,eenheid:'N'}],fout:[[mk*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.'],[mk,'Dat is de massa in kg. De spankracht is een kracht, in N.']],
+      invoer:[{label:'Spankracht',waarde:Fs,tol:0.5,eenheid:'N',rond:true}],fout:[[mk*10,'Je rekende met 10 N/kg. Gebruik g = 9,8 N/kg.'],[mk,'Dat is de massa in kg. De spankracht is een kracht, in N.']],
       hint:'Constante snelheid: de spankracht omhoog is even groot als de zwaartekracht omlaag.',
       uitleg:['F<sub>z</sub> = '+mk+' × 9,8 = '+getalTekst(Fs)+' N.','De kist gaat met constante snelheid omhoog. De resulterende kracht is 0 N.','De spankracht is even groot als de zwaartekracht: '+getalTekst(Fs)+' N, omhoog.']});
   } else {
     var md=kies(reeks(20,50,5)),fd=kies([0.04,0.06,0.08,0.12]),Ft=Math.round(fd*md*GV*10)/10;
     t=gTaak({soort:'vwoReken',scene:kar({x:600,y:300}),tekst:'Je trekt een kar van '+md+' kg met constante snelheid over een vlakke vloer. Je trekt horizontaal met '+nl(Ft)+' N.',
       opdracht:'De wrijving is een deel van de zwaartekracht. Welk deel? Geef een getal, bijvoorbeeld 0,10.',
-      invoer:[{label:'Deel',waarde:Ft/(md*GV),tol:0.005,eenheid:'× Fz'}],fout:[[md*GV/Ft,'Je deelde andersom. Deel = wrijving : zwaartekracht.']],
+      invoer:[{label:'Deel',waarde:Ft/(md*GV),tol:0.005,eenheid:'× Fz',rond:true}],fout:[[md*GV/Ft,'Je deelde andersom. Deel = wrijving : zwaartekracht.']],
       hint:'Constante snelheid: de wrijving is even groot als je trekkracht. Deel die door de zwaartekracht.',
       uitleg:['Constante snelheid: F<sub>w</sub> = trekkracht = '+nl(Ft)+' N.','F<sub>z</sub> = '+md+' × 9,8 = '+nl(r1(md*GV))+' N.','Deel = '+nl(Ft)+' : '+nl(r1(md*GV))+' ≈ '+f2(Ft/(md*GV))+'. De wrijving is dus ongeveer '+f2(Ft/(md*GV))+' × F<sub>z</sub>.']});
   }
@@ -1062,11 +1062,18 @@ function telExamen(p){var t=S.taak;if(S.sec!=='examen'||!t||t.gescoord)return;t.
 function nieuw(){if(S.modus==='vrij'){toonVrij();return}S.taak=maak();toon()}
 
 /* ---------- nakijken ---------- */
-function getal(id){var e=$(id);return e?parseFloat(e.value.replace(/\s/g,'').replace(',','.')):NaN}
+/* Getallen lezen en nakijken met gedeeld/nakijken.js (audit Vakinhoud, #2270). Tot de module geladen is, geldt de oude controle. */
+var NK=null;try{import('../../gedeeld/nakijken.js').then(function(m){NK=m})['catch'](function(){})}catch(e){}
+function getal(id){var e=$(id);if(!e)return NaN;if(NK)return NK.leesGetal(e.value);return parseFloat(e.value.replace(/\s/g,'').replace(',','.'))}
+function NIVEAU(){return 'vwo'}
+function veldGoed(f,w){if(isNaN(w))return false;if(Math.abs(w-f.waarde)<=f.tol+1e-9)return true;
+  /* Berekende uitkomst: ook goed als hij juist is afgerond (havo/vwo) of binnen 5% ligt (vmbo). Afgelezen waarden blijven streng. */
+  return !!(f.rond&&NK&&f.waarde!==0&&NK.getalGoed({antwoord:f.waarde,tol:0.005,niveau:NIVEAU()},w))}
+
 function lijnGoed(sp){return L.some(function(l){var d=hv(hoekVan({x:l.x1,y:l.y1},{x:l.x2,y:l.y2}),sp.hoek);d=Math.min(d,180-d);return d<=2.5&&dLijn(sp.door,l)<=6&&dSeg(sp.tot,l)<=12})}
 function pijlenGoed(){var t=S.taak,ge=[],ok=true;
   t.doel.forEach(function(d){var f=-1;R.forEach(function(p,i){if(f<0&&ge.indexOf(i)<0&&afst(p,t.O)<=8&&afst(p.tip(),d)<=t.tol)f=i});if(f<0)ok=false;else ge.push(f)});return ok}
-function invoerGoed(){return S.taak.invoer.every(function(f,j){var v=getal('in'+j);return !isNaN(v)&&Math.abs(v-f.waarde)<=f.tol+1e-9})}
+function invoerGoed(){return S.taak.invoer.every(function(f,j){return veldGoed(f,getal('in'+j))})}
 function kloonGoed(){return !!K&&afst(K,S.taak.tips[1-K.i])<=8}
 function cm(a,b){return nl(afst(a,b)/U,1)}
 function uitwerkingExamen(){
