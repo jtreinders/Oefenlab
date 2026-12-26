@@ -252,7 +252,23 @@ export const HULP = {
 <p>De ballistische slinger is bedacht in 1742. Tot er snelle elektronica bestond, was het de enige manier om de snelheid van een kogel te meten. Het apparaat maakt van een snelle beweging die je niet kunt volgen een langzame die je met een liniaal kunt meten.</p>`,
     voorkennis: [{ stap: 'bo-samen', tekst: 'Samen verder', waarom: 'De inslag van de kogel in het blok is een botsing waarbij ze samen verder gaan.' }]
   },
-  'en-wieg': { geen: 'wacht op JT: twijfel over de zin "Alleen zo kloppen impuls én energie tegelijk", zie issue #2358' },
+  'en-wieg': {
+    snap: `<p>Reken het na. Elke kogel heeft massa m. Je laat twee kogels los. Ze komen aan met snelheid v. Vóór de klap is de impuls 2·m·v en de bewegingsenergie 2 × ½·m·v² = m·v².</p>
+<p>Vergelijk twee mogelijke uitkomsten: er schieten twee kogels weg met snelheid v, of er schiet één kogel weg met 2·v.</p>
+<div class="tabelvak"><table><thead><tr><th>Weg</th><th>Impuls</th><th>Energie</th></tr></thead><tbody>
+<tr><td>2 met v</td><td>2·m·v</td><td>m·v²</td></tr>
+<tr><td>1 met 2·v</td><td>2·m·v</td><td>2·m·v²</td></tr></tbody></table></div>
+<p>De impuls klopt bij allebei. Bij één snelle kogel zou de energie verdubbelen. Dat kan niet: er komt nergens energie bij.</p>
+<p>Het verschil komt door het kwadraat. In de impuls telt de snelheid één keer mee, in de energie twee keer. Een dubbele snelheid geeft een dubbele impuls, maar een viervoudige energie.</p>`,
+    meer: `<p>Waarom schieten er precies evenveel kogels weg? De twee behoudswetten leggen dat niet helemaal vast. Bij vijf kogels zijn er meer uitkomsten te bedenken waarbij impuls en energie allebei kloppen.</p>
+<p>Het echte antwoord zit in hoe de klap door de rij gaat. De kogels hangen net niet strak tegen elkaar. De klap is daardoor een reeks losse botsingen, steeds tussen twee gelijke kogels. Bij zo'n botsing ruilen de twee van snelheid: de ene staat stil, de andere gaat verder.</p>
+<ol><li>De losgelaten kogel raakt de eerste stilstaande kogel en staat zelf stil.</li>
+<li>Die geeft de snelheid door aan de volgende, en zo verder door de rij.</li>
+<li>De laatste kogel heeft geen buurman meer en zwaait weg.</li></ol>
+<p>Laat je twee kogels los, dan komen er vlak na elkaar twee van zulke klappen door de rij. Er zwaaien er dan ook twee weg.</p>
+<p>Na een tijd bewegen alle kogels een beetje mee. De botsingen zijn niet volkomen elastisch.</p>`,
+    voorkennis: [{ stap: 'bo-veer', tekst: 'Met een veer', waarom: 'Daar staat waarom twee gelijke voorwerpen bij een elastische botsing van snelheid ruilen.' }]
+  },
 
   /* ---------- Twee dimensies ---------- */
   'td-recht': {
