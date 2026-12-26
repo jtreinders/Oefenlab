@@ -1408,7 +1408,7 @@ function startRace(tijdrit) {
   [3, 2, 1].forEach((n, i) => setTimeout(() => { if (scherm === 'aftellen') sfx.piep(false); }, i * stap + 200));
   setTimeout(() => { if (scherm === 'spel') sfx.piep(true); }, stap * 3 + 250);
   meld(run.vinger ? 'Drie, twee, één... Houd je vinger op het scherm voor gas en schuif naar links of rechts om te sturen.' : 'Drie, twee, één... Stuur met de pijltjes. Pijltje omhoog is gas, omlaag is remmen. Spatie schakelt tussen LOW en HIGH.');
-  const vk = document.querySelector('[data-knop=versnelling]'); if (vk) vk.textContent = 'HI';
+  toonVersnelling();
   $('info').innerHTML = run.tijdrit ? '<b>TIJDRIT</b>Rijd zo snel mogelijk naar de finish. Na de start eerst een lang recht stuk.' : run.leren ? '<b>OUTLABRUN</b>Stuur door de baan met het goede antwoord. Links afslaan = makkelijker, rechts = moeilijker.' : '<b>OUTLABRUN</b>Vrij racen, zonder vragen. Links afslaan = rustiger, rechts = pittiger.';
   cv.focus();
 }
@@ -1447,7 +1447,13 @@ function toonEind(gehaald) {
   meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent + ' ' + $('eindScore').textContent);
 }
 
-function schakel() { if (!run || scherm !== 'spel') return; run.hand = true; run.hoog = !run.hoog; sfx.bots && toonAan(run.hoog ? 300 : 200, run.hoog ? 420 : 140, 0.08, 0.05, 'square'); meld(run.hoog ? 'Versnelling HIGH' : 'Versnelling LOW'); const b = document.querySelector('[data-knop=versnelling]'); if (b) b.textContent = run.hoog ? 'HI' : 'LO'; }
+function schakel() { if (!run || scherm !== 'spel') return; run.hand = true; run.hoog = !run.hoog; sfx.bots && toonAan(run.hoog ? 300 : 200, run.hoog ? 420 : 140, 0.08, 0.05, 'square'); meld(run.hoog ? 'Versnelling HIGH' : 'Versnelling LOW'); toonVersnelling(); }
+function toonVersnelling() {
+  const knop = document.querySelector('[data-knop=versnelling]');
+  if (!knop) return;
+  knop.textContent = run.hoog ? 'HIGH' : 'LOW';
+  knop.setAttribute('aria-label', run.hoog ? 'HIGH, schakel naar LOW' : 'LOW, schakel naar HIGH');
+}
 /* sturen met je vinger: tik en houd vast = gas, schuif naar links of rechts = sturen (zoals een stuur) */
 const vinger = { aan: false, x0: 0, stuur: 0, id: null };
 cv.addEventListener('pointerdown', e => { if (!run || !run.vinger || scherm !== 'spel' && scherm !== 'aftellen') return; vinger.aan = true; vinger.id = e.pointerId; vinger.x0 = e.clientX; vinger.stuur = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
