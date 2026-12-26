@@ -37,3 +37,9 @@ Deze vier scripts openen het lab in de browser (Playwright, lokale server op poo
 
 Duizendtallen zoeken: `grep -rn "toLocaleString('nl-NL'" site/<vak>` vindt de plekken waar een lab een getal van 1000 of meer met een punt kan schrijven. Na `.replace(/\./g,'\u00a0')` staat er een spatie.
 
+## Aangevuld op 26-12-2026 (vierde vervolg)
+
+| Script | Wat het doet |
+|---|---|
+| `massa.py` | Maakt 2000 vragen van Massa en massapercentage in de browser en zet ze met de tabellen (atoommassa's, molecuulmassa's, massapercentages, verbrandingsreacties) in `/tmp/massa.json`. Draai vanuit `controles/audits/vakinhoud/`, met de lokale server op poort 8765 in `site/`. |
+| `massa-narekenen.py` | Rekent alles uit dat bestand opnieuw uit met een eigen tabel van atoommassa's en controleert elke reactie op balans. |
