@@ -23,6 +23,10 @@ test('meer: twee omslagpunten en hysterese', () => {
 test('heide: minder stikstof helpt pas na plaggen', () => {
   const eind = o => M.heide(o).at(-1).gras; assert.ok(eind({ n: 8 }) < .1); assert.ok(eind({ n: 22 }) > .9); assert.ok(eind({ n: 22, n2: 8, van: 20 }) > .5); assert.ok(eind({ n: 22, n2: 8, van: 20, plag: 20 }) < .1); assert.ok(Math.abs(M.molNaarKg(1365) - 19.1) < .1);
 });
+test('visserij met regels en overgang van heide naar bos', () => {
+  const e = r => M.zee(r).at(-1), som = q => q.in + q.uit; assert.ok(som(e('vrij')) < .05 && e('vrij').v < .01); assert.ok(som(e('quotum')) > .6 && e('quotum').v > .09); assert.ok(e('reservaat').v > 10 * e('vrij').v); assert.ok(som(e('beide')) > .6);
+  for (const r of Object.keys(M.REGEL)) assert.ok(M.zee(r).every(q => q.in >= 0 && q.uit >= 0 && som(q) <= 1)); const n = b => M.soortenBij(b).filter(q => q.ok).length; assert.equal(n(.02), 6); assert.equal(n(.6), 10);
+});
 test('koraal, Amazone, vis en successie', () => {
   assert.ok(M.koraal(1, 3).every(q => q.algen > .9)); assert.ok(M.koraal(1, 6).some(q => q.algen < .6) && M.koraal(1, 6).at(-1).algen > .9); assert.ok(M.koraal(2, 8).at(-1).leeft < .5);
   assert.ok(M.amazone(0).soort.every(s => s === 'bos')); assert.equal(M.amazone(2).soort.filter(s => s === 'savanne').length, 3);
