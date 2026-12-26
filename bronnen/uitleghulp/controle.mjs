@@ -141,6 +141,9 @@ const LABS = [
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },
+  { naam: 'Rijm en vorm in gedichten', vak: 'nederlands', pagina: 'nederlands/rijm-en-vorm/index.html',
+    stappen: () => alle(stuk(lees('site/nederlands/rijm-en-vorm/rijm.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
+    hulp: async () => (await laad('site/nederlands/rijm-en-vorm/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 

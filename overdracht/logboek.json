@@ -15031,5 +15031,23 @@
       "natuurkunde/krachten/veren-krachtmeters.html",
       "scheikunde/buffers/rekenleerpad.js"
     ]
+  },
+  {
+    "id": "rijm-en-vorm",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rijm en vorm in gedichten",
+    "omschrijving": "Nieuw lab bij Nederlands: herken eindrijm, het rijmschema (gepaard, gekruist en omarmend), beginrijm, strofen, het kwatrijn en het sonnet. Bij Vrij proberen zet je zelf rijmletters bij echte oude gedichten van onder anderen Heije, Van Alphen en Swarth, in moderne spelling.",
+    "vak": "nederlands",
+    "lab": "nederlands/rijm-en-vorm/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/rijm-en-vorm/index.html",
+      "nederlands/rijm-en-vorm/data.js"
+    ]
   }
 ]
