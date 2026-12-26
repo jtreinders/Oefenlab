@@ -14857,5 +14857,29 @@
       "scheikunde/amfolyten/rekenen.js",
       "scheikunde/elektrochemielab/energiekern.js"
     ]
+  },
+  {
+    "id": "materiaaleigenschappen-emoduli-binas",
+    "publicatiedatum": null,
+    "titel": "Materiaaleigenschappen: elasticiteitsmodulus gelijk aan Binas",
+    "omschrijving": "De tabel met de elasticiteitsmodulus heeft nu de waarden uit Binas (tabel 8). De uitleg en de oefenvragen rekenen met dezelfde getallen. In Stoffen, Atomen en ionen, Gassen en druk, Zuren en basen en Chemisch evenwicht zijn een paar zinnen verbeterd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/materialenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2411
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "scheikunde/stoffenlab.html",
+      "scheikunde/deeltjeslab.html",
+      "natuurkunde/gaslab.html",
+      "scheikunde/zuren-basen/kern.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
   }
 ]
