@@ -10,6 +10,13 @@
   <link rel="stylesheet" href="../../gedeeld/lab.css">
   <link rel="stylesheet" href="../machines/stijl.css">
   <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <style>
+    #praktijk-venturi { margin-block: 1rem; }
+    #praktijk-venturi summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+    #praktijk-venturi .venturi-beelden { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: 16px; }
+    #praktijk-venturi figure { margin: 0; }
+    #praktijk-venturi img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  </style>
 </head>
 <body data-vak="techniek" data-lab="pompenlab">
   <main class="wrap">
@@ -54,6 +61,23 @@
         </div>
       </section>
     </div>
+    <details class="card uitklap" id="praktijk-venturi">
+      <summary>Zo ziet een venturimeting eruit</summary>
+      <p>Deze lesopstelling gebruikt lucht. Twee statische poorten verbinden de brede buis en de keel met dezelfde U-buis. Die meet het drukverschil. Selecteer in <a href="#bernoulli/vrij">Continuïteit en Bernoulli</a> ook de meting met de pitotopening om totale en statische druk te vergelijken.</p>
+      <div class="venturi-beelden">
+        <figure>
+          <img src="beelden/venturi-opstelling.webp" width="1280" height="720" loading="lazy"
+            alt="Horizontale glazen venturibuis op een gele standaard. Onder de buis hangen twee met vloeistof gevulde benen van dezelfde U-manometer.">
+          <figcaption>Voor de foto komt de lucht rechts binnen. De hoogste vloeistofkolom hoort bij de poort met de laagste druk.</figcaption>
+        </figure>
+        <figure>
+          <img src="beelden/venturi-keel.webp" width="1280" height="560" loading="lazy"
+            alt="Detail van de glazen inloop, vernauwde keel, uitloop en neerwaarts aangesloten statische drukpoorten.">
+          <figcaption>De statische meetopeningen zijn aansluitingen in de buiswand. De meetvloeistof zit in de U-buis.</figcaption>
+        </figure>
+      </div>
+      <p>Università di Padova, Laboratorio Aula Rostagni, Roberto Temporin en Sara Magrin. <a href="https://commons.wikimedia.org/wiki/File:Venturi_Tube_en.webm">Bronvideo</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Still en detailuitsnede.</p>
+    </details>
     <details class="card machine-docent"><summary>Voor de docent</summary>
       <p>Voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een onderdeel, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
       <p>Dit lab gebruikt onderwijsmodellen. Gebruik de uitkomsten uitsluitend om principes te onderzoeken. Voor echte installaties gelden fabrikantgegevens, ontwerpberekeningen en veiligheidsprocedures.</p>

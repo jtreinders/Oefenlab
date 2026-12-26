@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { gelijktijdigAnimatie } from './gelijktijdigheid.js';
 
 export const HULP = {
   /* ---------- Klassiek relatief ---------- */
@@ -138,10 +139,12 @@ export const HULP = {
 <p>Wat voor beide waarnemers wél gelijk is, is het <b>interval</b>: s² = (c·t)² − x². Met c = 1 is dat t² − x². Reken het na voor een gebeurtenis: A en B vinden andere waarden voor x en t, maar dezelfde t² − x².</p>`
   },
   'rt-gelijktijdigheid': {
-    snap: `<p>Een gedachteproef. Midden in een rijdende wagon gaat een lamp aan.</p>
+    snap: `<p>Een gedachteproef. Midden in een rijdende wagon gaat een lamp aan. Bekijk het twee keer.</p>
+<div data-uh-anim="gelijktijdig-wagon"></div>
 <ul><li><b>Voor de reiziger</b> staat de wagon stil. Het licht moet naar voren en naar achteren even ver. Het komt tegelijk aan bij beide wanden.</li>
 <li><b>Vanaf het perron</b> rijdt de achterwand het licht tegemoet. De voorwand rijdt ervoor weg. Het licht gaat naar beide kanten met c. Het komt dus eerst bij de achterwand aan.</li></ul>
-<p>Voor de een zijn de twee aankomsten tegelijk, voor de ander niet. Niemand vergist zich. 'Tegelijk' hangt af van de waarnemer.</p>`,
+<p>Niemand vergist zich. 'Tegelijk' hangt af van de waarnemer.</p>
+<p>De getallen zijn een voorbeeld: een wagon van 24 m die met 0,6·c rijdt. Een ns is een miljardste seconde. Vanaf het perron is de wagon korter: dat is de lengtekrimp.</p>`,
     meer: `<p>Kan het gevolg dan vóór de oorzaak komen? Nee. De volgorde van twee gebeurtenissen kan alleen omdraaien als ze zo ver uit elkaar liggen dat zelfs licht niet op tijd van de ene naar de andere kan komen. In het diagram ligt hun verbindingslijn dan platter dan 45°.</p>
 <p>Zulke gebeurtenissen kunnen elkaar niet beïnvloeden. Kan een signaal wel van de ene naar de andere, dan is iedere waarnemer het eens over wat eerst kwam.</p>`
   },
@@ -246,3 +249,7 @@ window.UitlegHulp.animaties['lichtklok-driehoek'] = {
     return { svg: s, tekst: zin };
   }
 };
+
+/* ---------- animatie: de lamp midden in de wagon (bij Gelijktijdigheid is relatief) ----------
+   Het rekenmodel en de tekening staan in gelijktijdigheid.js; de tijden zijn vastgelegd in bronnen/tests/gelijktijdigheid.test.mjs. */
+gelijktijdigAnimatie('gelijktijdig-wagon');

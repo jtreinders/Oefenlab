@@ -42,7 +42,7 @@ function contrast(foreground, background) {
   page.on('pageerror', e => report.errors.push(e.message));
   page.on('request', r => { if (!r.url().startsWith(base + '/') && !/^(data:|blob:|about:)/.test(r.url())) report.externalRequests.push(r.url()); });
   page.on('response', r => { if (r.status() >= 400) report.failedResponses.push({ url: r.url(), status: r.status() }); });
-  const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
+  const titles = () => page.locator('#results .app-link:not(.vak-uitgelicht .app-link), #results .tile > strong').allTextContents();
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(opHome(expected))); }
   // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
@@ -120,6 +120,40 @@ function contrast(foreground, background) {
     const options = await page.locator('#subject option').evaluateAll(items => items.map(item => item.value).filter(value => value !== 'all'));
     assert.deepEqual(options.sort(), [...new Set(catalog.map(subjectOf))].sort());
     await reset();
+  });
+  if (finalHome) await test('Uitgelicht per groot vak, zonder dubbele zoekresultaten', async () => {
+    const featured = page.locator('.vak-uitgelicht');
+    const links = featured.locator('.app-link');
+    await page.goto(url + '#vak-scheikunde');
+    await links.first().waitFor();
+    assert.deepEqual(await links.allTextContents(), ['Reactievergelijkingen', 'Titreren', 'Buffers']);
+    for (const id of ['wiskunde', 'rekenen', 'natuurkunde', 'scheikunde', 'biologie', 'aardrijkskunde', 'techniek', 'nederlands']) {
+      await page.goto(url + '#vak-' + id);
+      await page.locator('#result-vak-' + id).waitFor();
+      const urls = await links.evaluateAll(items => items.map(item => item.href));
+      assert.equal(new Set(urls).size, 3, id);
+      assert.equal(await featured.locator('.kwaliteitslabel-ontwikkeling').count(), 0, id);
+      const regular = await page.locator('.topic-list .app-link').evaluateAll(items => items.map(item => item.href));
+      assert.ok(urls.every(href => regular.includes(href)), id);
+    }
+    await page.goto(url + '#vak-geschiedenis');
+    await page.locator('#result-vak-geschiedenis').waitFor();
+    assert.equal(await featured.count(), 0);
+    await page.goto(url + '#vak-scheikunde');
+    await page.locator('#q').fill('Reactievergelijkingen');
+    assert.equal(await featured.count(), 0);
+    assert.equal((await titles()).filter(title => title === 'Reactievergelijkingen').length, 1);
+    await page.locator('#q').clear();
+    await links.first().waitFor();
+    await openFilters();
+    for (const [id, value] of [['level', 'vwo'], ['bouw', 'bovenbouw'], ['kind', 'Lab']]) {
+      await selectFilter(id, value);
+      assert.equal(await featured.count(), 0, id);
+      await selectFilter(id, 'all');
+      await links.first().waitFor();
+    }
+    await page.goto(allUrl);
+    assert.equal(await featured.count(), 0);
   });
   await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {
     await reset();
@@ -529,6 +563,41 @@ function contrast(foreground, background) {
     }
     await page.goto(url);
   });
+  if (finalHome) await test('Installatie op verzoek met manifest en behoud van het gekozen vak', async () => {
+    const installPage=await browser.newPage({viewport:{width:390,height:844}});
+    try {
+      await installPage.goto(url+'#vak-scheikunde');
+      const manifestUrl=await installPage.locator('link[rel="manifest"]').evaluate(link=>link.href);
+      const manifest=await (await installPage.request.get(manifestUrl)).json();
+      assert.equal(manifest.display,'standalone');
+      assert.equal(new URL(manifest.start_url,manifestUrl).href,base+'/');
+      for(const size of ['192x192','512x512']){
+        const icon=manifest.icons.find(icon=>icon.sizes===size&&icon.purpose==='any');
+        assert.equal((await installPage.request.get(new URL(icon.src,manifestUrl).href)).status(),200);
+      }
+      const details=installPage.locator('#installeren');
+      assert.equal(await details.getAttribute('open'),null);
+      await installPage.locator('#q').fill('buffers');
+      await installPage.locator('.home-menu summary').press('Enter');
+      await installPage.getByRole('link',{name:'Oefenlab installeren'}).press('Enter');
+      assert.notEqual(await details.getAttribute('open'),null);
+      assert.equal(await installPage.locator('#q').inputValue(),'buffers');
+      assert.equal(new URL(installPage.url()).hash,'#vak-scheikunde');
+      assert.match(await details.innerText(),/Je oude voortgang blijft in Safari/);
+      const knop=installPage.getByRole('button',{name:'Installeer Oefenlab'});
+      assert.equal(await knop.isVisible(),false);
+      await installPage.evaluate(()=>{
+        window.installatiepogingen=0;
+        const aanbod=new Event('beforeinstallprompt',{cancelable:true});
+        aanbod.prompt=async()=>{window.installatiepogingen++;return {outcome:'accepted'};};
+        window.dispatchEvent(aanbod);
+      });
+      assert.equal(await installPage.evaluate(()=>window.installatiepogingen),0);
+      await knop.press('Enter');
+      assert.equal(await installPage.evaluate(()=>window.installatiepogingen),1);
+      assert.ok(await details.locator('summary').evaluate(e=>e===document.activeElement));
+    } finally { await installPage.close(); }
+  });
   if(finalHome) await test('Touch, landscape, geblokkeerde opslag en submap blijven bruikbaar', async () => {
     const mobile=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true});
     await mobile.addInitScript(()=>{
@@ -555,7 +624,10 @@ function contrast(foreground, background) {
       const response=await sub.request.get(source);await route.fulfill({response});
     });
     await sub.goto(base+'/submap/index.html#vak-rekenen');
-    const links=await sub.locator('.app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const links=await sub.locator('.topic-list .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const featured=await sub.locator('.vak-uitgelicht .app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.equal(featured.length, 3);
+    assert.ok(featured.every(href => links.includes(href)));
     assert.deepEqual(links.sort(),catalog.filter(x=>x.vak==='rekenen').map(x=>base+'/submap/'+x.bestand).sort());
     // Rekenen heeft nu veel kaarten; laat nog lopende plaatjesverzoeken netjes los vóór het sluiten.
     await sub.unrouteAll({behavior:'ignoreErrors'});

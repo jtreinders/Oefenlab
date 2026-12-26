@@ -1,3 +1,4 @@
+import {crossflow, shellTube, logarithmicMean} from './wisselaar-kernen.js';
 import { toestel, energie, tVerdamper, tCondensor } from '../warmtepomplab/kern.js';
 
 export const CP = 4.18; // kJ/(kg K), water
@@ -32,9 +33,22 @@ export function exchanger(p, s, dt, fault) {
   const hotC = p.hotFlow * CP;
   const coldC = p.coldFlow * CP;
   const min = Math.min(hotC, coldC);
-  const ratio = min / Math.max(hotC, coldC);
+  const ratio = min ? min / Math.max(hotC, coldC) : 0;
   const ua = p.ua * (p.kind === 'plate' ? 1.65 : 1) * (fault === 'fouling' ? 0.35 : 1);
-  const ntu = ua / min;
+  const ntu = min ? ua / min : 0;
+  if (!min) return {next:s,hotOut:p.hot,coldOut:p.cold,heat:0,coldHeat:0,effect:0,ua,ntu,
+    profile:[{hot:p.hot,cold:p.cold,return:p.cold},{hot:p.hot,cold:p.cold,return:p.cold}],
+    lmtd:p.hot-p.cold, correction:'—', streamProfiles:[]};
+  const geometry = p.kind === 'shell' ? shellTube : p.kind === 'cross' ? crossflow : null;
+  if (geometry) {
+    const {heat, profile, streamProfiles} = geometry(p.hot,p.cold,hotC,coldC,ua);
+    const hotOut = profile.at(-1).hot;
+    const coldOut = p.kind === 'shell' ? profile.at(-1).return : profile.at(-1).cold;
+    const lmtd = logarithmicMean(p.hot-coldOut,hotOut-p.cold);
+    return {next:s,heat,hotOut,coldOut,profile,streamProfiles,ua,ntu,lmtd,
+      coldHeat:coldC*(coldOut-p.cold), effect:p.hot===p.cold?0:100*heat/(min*(p.hot-p.cold)),
+      correction:ua && lmtd ? heat/(ua*lmtd) : '—'};
+  }
   const parallel = p.kind === 'parallel';
   const difference = p.hot - p.cold;
   const factor = Math.exp(-ntu * (1 - ratio));
@@ -53,9 +67,8 @@ export function exchanger(p, s, dt, fault) {
   });
   const left = profile[0].hot - profile[0].cold;
   const right = profile.at(-1).hot - profile.at(-1).cold;
-  const lmtd = Math.abs(left - right) < 1e-8
-    ? (left + right) / 2 : (left - right) / Math.log(left / right);
-  return { next: s, hotOut, coldOut, heat, effect: 100 * effect, ua, ntu, profile, lmtd };
+  const lmtd = logarithmicMean(left,right);
+  return { next: s, hotOut, coldOut, heat, effect: 100 * effect, ua, ntu, profile, lmtd, coldHeat:coldC*(coldOut-p.cold), correction:ua && lmtd ? 1 : '—' };
 }
 
 function network(p, s, dt, fault) {

@@ -1,4 +1,5 @@
 import {phaseExchanger} from './fasewisselaar.js';
+import {rankineLesson} from './rankinedetail.js';
 import {gasproceslessen} from './gasproceslessen.js';
 import {wkkModule} from './wkk.js';
 import {turbineCalculations} from '../machines/rekenvragen.js';
@@ -112,7 +113,7 @@ export const modules = [
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];module.oefenen=oefenvragen[module.id];});
 
-modules.push(wkkModule, ...gasproceslessen, phaseExchanger);
+modules.push(wkkModule, ...gasproceslessen, phaseExchanger, rankineLesson);
 
 const onderzoek = {
   "stoomturbine": {

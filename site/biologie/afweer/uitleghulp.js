@@ -1,6 +1,11 @@
 /* Afweer — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { verdubbelAnimatie } from '../verdubbelen.js';
+
+/* Animatie bij De eerste keer: een paar passende cellen delen zich tot het er duizenden zijn (zie ../verdubbelen.js). Eigen getallen, niet die van de oefenvragen. */
+verdubbelAnimatie('eerste-keer');
+
 export const HULP = {
   /* ---------- Eerste linie: buiten houden ---------- */
   'e-huid': {
@@ -206,10 +211,12 @@ export const HULP = {
     snap: `<p>Waarom duurt het dagen? Zet de stappen op een tijdlijn.</p>
 <ol><li>Een dendritische cel neemt de indringer op en reist naar een lymfeknoop.</li>
 <li>Daar moet de ene passende T-helpercel langskomen, en de ene passende B-cel.</li>
-<li>Die paar cellen moeten zich delen tot het er duizenden zijn. Elke deling kost uren.</li>
+<li>Die paar cellen moeten zich delen tot het er duizenden zijn.</li>
 <li>Pas dan zijn er genoeg plasmacellen om veel antistoffen te maken.</li></ol>
+<p>Kijk bij stap 3 hoe weinig cellen er de eerste dagen zijn. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="eerste-keer"></div>
 <p>In die tijd vermeerdert de ziekteverwekker zich gewoon door. Je wordt ziek.</p>
-<p>Let bij de grafiek op de verticale as. Elke stap omhoog is tien keer zoveel. Een lijn die twee stappen stijgt, betekent dus honderd keer zoveel antistoffen.</p>`
+<p>Let bij de grafiek met de antistoffen op de verticale as. Elke stap omhoog is tien keer zoveel. Een lijn die twee stappen stijgt, betekent dus honderd keer zoveel antistoffen.</p>`
   },
   'i-tweede': {
     snap: `<p>Vergelijk de twee lijnen in de grafiek.</p>
