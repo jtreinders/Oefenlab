@@ -15040,7 +15040,9 @@
     "lab": null,
     "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
     "onderdeel": "Frans",
-    "prs": [],
+    "prs": [
+      2440
+    ],
     "publicatiebewijs": null,
     "publicatiedatum": null,
     "status": "concept",
