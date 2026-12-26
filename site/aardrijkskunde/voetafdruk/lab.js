@@ -4,6 +4,7 @@ import { LANDEN, WERELD, HDI, SPULLEN, MENU, TEST, WIE } from './data.js';
 import { NU, aardes, totaal, opdag, bord, nodig, test, naarAardes, vakVan, GOED } from './model.js';
 import { laad, teken } from './kaart.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP } from './uitleghulp.js';
 
 const V = { ol: 'NLD', oef: 0, ohdi: 0, a: 'NLD', b: 'IND', kijk: 'persoon', ding: 'shirt', gok: 100, hoofd: 'rund', bij: 'aardappel', drink: 'melk', jaar: 1961, land: 'NLD', schat: 1 };
 const K1 = '#7a5a12', K2 = '#1f6f8b';
@@ -164,7 +165,7 @@ ONDERDELEN.find(o => o.id === 'ontwikkeling').vragen.forEach(v => { if (v.land) 
 vragen.NLD.grafiek = () => teken(KN, { keer: xn, ruim: xn, naam: 'Kaart. Nederland is bruin. Een rode vorm eromheen is ruim vijf keer zo groot.' });
 vragen.BRA.grafiek = () => teken(KB, { keer: xb, ruim: 1, naam: 'Kaart. Brazilië is bruin. Binnenin ligt een kleinere, lichte vorm.' });
 // De kaart van Nederland en van Brazilië staan ook in de uitleg en bij twee vragen.
-startLab({ app: 'voetafdruk', foto: FOTO, begin: 'aarde', uitleg: UITLEG, onderdelen: ONDERDELEN,
+startLab({ app: 'voetafdruk', foto: FOTO, begin: 'aarde', uitleg: UITLEG, hulp: HULP, onderdelen: ONDERDELEN,
   proeven: [['opblazen', 'Hoe groot moet een land zijn?', opblazen], ['test', 'Doe de voetafdruktest', vragenlijst], ['ontwikkeling', 'Goed leven binnen één aarde', ontwikkeling], ['landen', 'Vergelijk twee landen', landen], ['water', 'Schat het verborgen water', water], ['eten', 'Stel je bord samen', eten], ['jaren', 'De aarde door de jaren', jaren]],
   samen: [['Vraag', 'voetafdruk: wat mensen gebruiken'], ['Aanbod', 'biocapaciteit: wat de natuur levert']],
   verder: [['../wereldcijferslab/index.html#landen', 'Vergelijk twee landen op meer cijfers'], ['../boerenlab-sahel.html', 'Boer in de Sahel'], ['../../scheikunde/broeikaseffect/', 'Broeikaseffect']] });
