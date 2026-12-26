@@ -67,6 +67,21 @@ struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verra
 benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
 is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
 
+### Een rekenlab
+
+Rekenen heeft **één knop per vaardigheid** (besluit JT 26-12-2026), niet per stap: de stappenspeler laat de stappen al los zien. De knop
+staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem daar vanzelf; per lab hoef je alleen teksten te schrijven.
+
+1. Zet in `site/wiskunde/rekenlab/uitleg/hulp.mjs` per vaardigheid uit `site/rekenen/labs.js` een `snap` of `geen: 'reden'`.
+   Voorbeelden: *Hele getallen*, *Breuken* en *Procenten*.
+2. Lees eerst de bestaande uitleg van de vaardigheid. Herhaal die niet: kies het ene punt waar het vaak misgaat en leg dat **anders** uit,
+   met iets om je heen (geld, pizza, een reep) en met andere getallen dan in de uitleg en de opgaven. Ongeveer 50 woorden.
+3. Helpt een beeld, gebruik dan `plaat(alt, breedte, hoogte, items)` met de bouwers uit `beelden.mjs`. Reken na dat het beeld bij de tekst klopt.
+4. Een sprong in `voorkennis` (`stap`) kan alleen naar een vaardigheid uit hetzelfde lab. Naar een ander rekenlab gaat met `naar`, gerekend
+   vanaf `site/rekenen/`. Staat dezelfde vaardigheid ook in het volledige Rekenlab, dan klopt zo'n pad daar niet: gebruik `naar` dus nog niet.
+5. Zet het lab in `REKENLABS` in `controle.mjs`. Draai `python3 bronnen/rekenlab/bouw-browser.py`, `sh bronnen/rekenlab/tests/snel.sh` en
+   `node bronnen/uitleghulp/controle.mjs`, en bekijk elke tekst op 1280 en 390 px.
+
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:

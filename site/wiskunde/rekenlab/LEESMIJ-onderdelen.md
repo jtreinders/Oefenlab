@@ -34,4 +34,6 @@ Voeg in `uitleg/getallen.mjs`, `uitleg/verhoudingen.mjs`, `uitleg/meten.mjs` of 
 
 Bij basisrekenen staat `voorkennis` vóór de uitleg. Zet de uitwerking in `stappen` als lijst met teksten. Gebruik `oefenen` om aan te geven welke opgaven en niveaus aansluiten, en `toepassen` en `herhalen` voor een korte toepassings- en herhaalopdracht. Zie `rk.g.008` voor een voorbeeld.
 
+De knop *Ik snap het nog niet* onder het voorbeeld haalt zijn tekst uit `uitleg/hulp.mjs`. Zie `bronnen/uitleghulp/README.md`, *Een rekenlab*.
+
 Het optionele veld `animatie: {bron, titel}` verwijst naar een lokale video, bijvoorbeeld `uitleg/breuken.webm`, gerekend vanaf de Rekenlab-map. De leerling start en pauzeert de video zelf. De tekst en het voorbeeld beschrijven de rekenstappen ook zonder video.
