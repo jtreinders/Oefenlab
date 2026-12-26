@@ -38,8 +38,8 @@ function maakKaart(item,s){
     const heading=el("h4"),link=el("a","app-link",item.titel);
     link.href=(item.bestand||item.varianten?.[0]?.bestand||"#");
     if(item.plaatje){
-     const img=el("img","tile-image");img.src=item.plaatje;img.alt="";img.loading="lazy";img.width=480;img.height=240;
-     img.addEventListener("error",()=>{const fallback=el("p","image-fallback","Afbeelding niet beschikbaar");img.replaceWith(fallback)},{once:true});card.append(img);
+     const img=el("img","tile-image");img.alt="";img.loading="lazy";img.decoding="async";img.width=480;img.height=240;
+     img.addEventListener("error",()=>{const fallback=el("p","image-fallback","Afbeelding niet beschikbaar");img.replaceWith(fallback)},{once:true});img.src=item.plaatje;card.append(img);
     }
     heading.append(link);card.append(heading);
     card.append(el("p","muted kaarttekst",item.tekst||""));
@@ -59,6 +59,17 @@ function maakKaart(item,s){
     card.append(labels);
     return card;
 }
+/* Haal inhoud onderaan pas op in de buurt van het scherm. */
+function bijScrollen(anker,laad){
+ const start=()=>laad().catch(()=>{});
+ if(!("IntersectionObserver" in window)){start();return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();
+  start();
+ },{rootMargin:"350px"});
+ observer.observe(anker);
+}
 function mountHome(){
  const target=$("results");
  const results=$("zoekresultaten");
@@ -67,14 +78,45 @@ function mountHome(){
  if(site.voettekst) $("voettekst").textContent=site.voettekst;
  // De daadwerkelijke publicatieversie komt uit versie.json, niet uit een ongepubliceerde PR.
  // Alleen op jtreinders.nl: lokaal en in de controles bestaat versie.json niet (dat gaf een 404).
- const versionNode=$("siteversie");if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&/^v[0-9]+\.[0-9]{3}$/.test(v.siteversie))versionNode.textContent=" · "+v.siteversie;else if(v&&typeof v.commit==="string"&&/^[0-9a-f]{40}$/.test(v.commit))versionNode.textContent=" · release "+v.commit.slice(0,12);}).catch(()=>{});}
+ const versionNode=$("siteversie");
+ if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){
+  bijScrollen(versionNode.parentElement,async()=>{
+   // SFTP en de Plesk-ZIP schrijven 'commit' als eerste veld. De rest is een bestandslijst.
+   const response=await fetch("versie.json",{headers:{Range:"bytes=0-511"},cache:"no-store"});
+   if(!response.ok||!response.body)return;
+   const reader=response.body.getReader(),decoder=new TextDecoder();
+   let begin="";
+   try {
+    while(begin.length<512){
+     const {value,done}=await reader.read();
+     if(done)break;
+     begin+=decoder.decode(value.subarray(0,512-begin.length),{stream:true});
+    }
+   } finally { await reader.cancel(); }
+   const commit=begin.match(/^\s*\{\s*"commit"\s*:\s*"([0-9a-f]{40})"\s*[,}]/)?.[1];
+   const versie=begin.length<512&&begin.match(/"siteversie"\s*:\s*"(v[0-9]+\.[0-9]{3})"/)?.[1];
+   if(versie||commit)versionNode.textContent=" · "+(versie||"release "+commit.slice(0,12));
+  });
+ }
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){
   form.replaceWith(el("p","card","De lijst met onderdelen kan niet worden gelezen. Je kunt hieronder wel een vak kiezen."));return;
  }
  const catalog=window.ONDERDELEN,original=window.VAKKEN;
  /* Onderwerpen met een tussenpagina (zie onderdelen.js) staan alleen los in beeld als je zoekt. */
  const opTussenpagina=new Set(original.flatMap(s=>(s.onderwerpen||[]).filter(t=>t.tussenpagina).map(t=>s.id+"/"+t.id)));
- const visibleSubjects=original.filter(s=>catalog.some(x=>x.vak===s.id));
+ const perVak=new Map(original.map(s=>[s.id,[]]));
+ for(const item of catalog)perVak.get(item.vak)?.push(item);
+ const visibleSubjects=original.filter(s=>perVak.get(s.id).length);
+ const onderwerpNamen=new Map(original.flatMap(s=>(s.onderwerpen||[]).map(t=>[s.id+"/"+t.id,t.naam])));
+ const zoekvelden=new WeakMap();
+ function komtOvereen(item,s,needle){
+  if(!zoekvelden.has(item)){
+   const velden=[item.titel,item.tekst,item.soort,item.zoektekst,window.HOME_NIVEAUS.zoekLabels(item),s.naam,
+    onderwerpNamen.get(s.id+"/"+item.onderwerp),...(item.varianten||[]).map(v=>v.naam)];
+   zoekvelden.set(item,velden.map(v=>String(v||"").toLocaleLowerCase("nl")));
+  }
+  return zoekvelden.get(item).some(veld=>veld.includes(needle));
+ }
  const subjectNav=$("subject-nav");
  const fallbackTiles=new Map([...subjectNav.children].map(tile=>[tile.dataset.vakTegel,tile]));
  const toolIds=new Set(["toetslab","presentatielab","examentrainer"]);
@@ -149,8 +191,11 @@ function mountHome(){
  const nieuwKop=el("h2","subject","Nieuw op Oefenlab");nieuwKop.id="nieuwkop";nieuwKop.style.setProperty("--accent","var(--turquoise)");
  const nieuwGrid=el("div","grid kaart-rij"),nieuwLink=el("a","subject-info-link","Alles wat er nieuw is");nieuwLink.href="wat-is-er-nieuw/";
  nieuwBlok.append(nieuwKop,nieuwGrid,nieuwLink);
+ // Houd de startkaarten en hun focus vast wanneer het nieuws later binnenkomt.
  const datumformaat=new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"long",timeZone:"UTC"});
- fetch("wat-is-er-nieuw/berichten.json").then(r=>r.ok?r.json():[]).then(berichten=>{
+ async function laadNieuws(){
+  const response=await fetch("wat-is-er-nieuw/berichten.json");
+  const berichten=response.ok?await response.json():[];
   if(!Array.isArray(berichten))return;
   const gezien=new Set(uitgelicht.map(x=>x.bestand));
   const kaarten=[];
@@ -166,20 +211,28 @@ function mountHome(){
    if(/^\d{4}-\d{2}-\d{2}$/.test(b.publicatiedatum||"")){const t=el("time","pill nieuw-datum","Nieuw sinds "+datumformaat.format(new Date(b.publicatiedatum)));t.dateTime=b.publicatiedatum;kaart.querySelector(".kaartlabels")?.prepend(t);}
    kaarten.push(metVak(kaart,item||b));
   }
-  if(kaarten.length){nieuwGrid.replaceChildren(...kaarten);nieuwBlok.dataset.klaar="ja";render();window.OefenlabPlek?.toon();}
- }).catch(()=>{});
+  if(kaarten.length){
+   nieuwGrid.replaceChildren(...kaarten);
+   nieuwBlok.hidden=false;
+   window.OefenlabPlek?.toon();
+  }
+ }
  const isStart=()=>!toonAlles&&vak.value==="all"&&!q.value.trim()&&[kind,level,bouw].every(f=>f.value==="all");
  const metVak=(kaart,item)=>{const v=vakVan(item.vak);kaart.querySelector(".kaartlabels")?.prepend(el("span","pill vak-label",v.naam));return kaart;};
+ let startGrid,allesLink;
  function renderStart(){
   kop.textContent="Uitgelicht";
   counter.textContent="Een keuze uit "+catalog.length+" onderdelen. Kies een vak of Alle vakken om alles te zien.";
   resetKnop.hidden=true;
-  const grid=el("div","grid kaart-rij");
-  for(const item of uitgelicht)grid.append(metVak(maakKaart(item,vakVan(item.vak)),item));
-  const alles=el("a","subject-info-link","Bekijk alle onderdelen");alles.href=ALLE_HASH;
-  alles.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();kiesAlles();});
-  nieuwBlok.hidden=nieuwBlok.dataset.klaar!=="ja";
-  target.replaceChildren(grid,alles,nieuwBlok);
+  if(!startGrid){
+   startGrid=el("div","grid kaart-rij");
+   for(const item of uitgelicht)startGrid.append(metVak(maakKaart(item,vakVan(item.vak)),item));
+   allesLink=el("a","subject-info-link","Bekijk alle onderdelen");allesLink.href=ALLE_HASH;
+   allesLink.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();kiesAlles();});
+   if(window.OefenlabPlek?.herstel)laadNieuws().catch(()=>{});
+   else bijScrollen(allesLink,laadNieuws);
+  }
+  target.replaceChildren(startGrid,allesLink,nieuwBlok);
   markeerTegels();
  }
  function markeerTegels(){
@@ -198,7 +251,9 @@ function mountHome(){
   const vrijBladeren=!needle&&!aantalFilters();
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
-   const matches=catalog.filter(x=>x.vak===s.id&&(needle||!opTussenpagina.has(x.vak+"/"+x.onderwerp))&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=perVak.get(s.id).filter(item=>(needle||!opTussenpagina.has(item.vak+"/"+item.onderwerp))&&
+    window.HOME_NIVEAUS.matches(item,level.value,bouw.value)&&
+    (kind.value==="all"||item.soort===kind.value)&&(!needle||komtOvereen(item,s,needle)));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
    const keuzes=UITGELICHT_PER_VAK[s.id];
