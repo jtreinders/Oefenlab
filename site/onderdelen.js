@@ -708,6 +708,13 @@ window.ONDERDELEN = [
     plaatje: "img/rijm-en-vorm.jpg",
     bestand: "nederlands/rijm-en-vorm/index.html"
   },
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vat een tekst samen in een schema: onderwerp, deelonderwerpen en steekwoorden.", zoektekst: "Schematische samenvatting maken bij een informatieve tekst: onderwerp bovenaan, per alinea het deelonderwerp, de volgorde van de tekst en steekwoorden in plaats van hele zinnen. Ook als woordweb.",
+    plaatje: "img/schematisch-samenvatten.jpg",
+    bestand: "nederlands/schematisch-samenvatten/index.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "lezen",
