@@ -15074,5 +15074,26 @@
       "nederlands/rijm-en-vorm/index.html",
       "nederlands/rijm-en-vorm/data.js"
     ]
+  },
+  {
+    "id": "gesteentekringloop-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
+    "omschrijving": "Nieuw lab over gesteente: herken elf gesteenten op foto’s, laat magma snel of langzaam stollen, begraaf klei tot het gneis is, stuur een steen door de kringloop en laat een gebergte opveren.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/gesteentekringloop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2451
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/gesteentekringloop/index.html",
+      "aardrijkskunde/gesteentekringloop/lab.js",
+      "aardrijkskunde/gesteentekringloop/inhoud.js"
+    ]
   }
 ]
