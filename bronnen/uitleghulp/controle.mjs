@@ -102,7 +102,15 @@ const LABS = [
   { naam: 'Dichtheid', vak: 'natuurkunde', pagina: 'natuurkunde/dichtheid/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/dichtheid/index.html'), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/dichtheid/uitleghulp.js')).HULP },
-  kern('Gereedschap en machines', 'techniek/gereedschap')
+  kern('Gereedschap en machines', 'techniek/gereedschap'),
+  { naam: 'Bindingen en roosters', vak: 'scheikunde', pagina: 'scheikunde/bindingen/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/bindingen/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/bindingen/uitleghulp.js')).HULP },
+  sk('Energie bij reacties', 'energie'),
+  sk('Industriële chemie', 'industriele-chemie'),
+  sk('Organische naamgeving', 'naamgeving'),
+  sk('Organische reacties', 'organische-reacties'),
+  sk('Reactiemechanismen', 'reactiemechanismen')
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
