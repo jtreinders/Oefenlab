@@ -424,7 +424,7 @@ function renderVrij(){
   $('#vkies').onchange=e=>kies(e.target.value);
   $('#vvor').onclick=()=>kies(OPSTELLINGEN[(i+OPSTELLINGEN.length-1)%OPSTELLINGEN.length][0]);$('#vvol').onclick=()=>kies(OPSTELLINGEN[(i+1)%OPSTELLINGEN.length][0]);
   const op=(id,f)=>{const el=$(id);if(el)el.onclick=()=>{f();bewaarInst();renderVrij();tekenAlles();};};
-  const sch=(id,k,eh='',na)=>{const el=$(id);if(el)el.oninput=e=>{M[k]=+e.target.value;$(id+'w').textContent=(+e.target.value).toLocaleString('nl-NL')+eh;na&&na();bewaarInst();tekenAlles();};};
+  const sch=(id,k,eh='',na)=>{const el=$(id);if(el)el.oninput=e=>{M[k]=+e.target.value;$(id+'w').textContent=(+e.target.value).toLocaleString('nl-NL').replace(/\./g,'\u00a0')+eh;na&&na();bewaarInst();tekenAlles();};};
   op('#vtwee',()=>M.twee=!M.twee);op('#vdraaiA',()=>M.hoekA=(M.hoekA+180)%360);op('#vdraaiB',()=>M.hoekB=(M.hoekB+180)%360);sch('#vafst','afstand',' px');
   sch('#vN','N');sch('#vI','I',' A');op('#vkern',()=>M.kern=!M.kern);op('#vom',()=>M.richting*=-1);op('#vwis',()=>{M.wissel=!M.wissel;t=0;});sch('#vf','f',' Hz');
   if($('#vsoort'))$('#vsoort').onchange=e=>{M.soort=e.target.value;M.aan=false;bewaarInst();renderVrij();legenda();tekenAlles();};

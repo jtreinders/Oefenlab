@@ -81,7 +81,7 @@ function plaats(a){asp=a;const P=[];let h=1;for(const o of ITEMS){const tw=Math.
 function maat(){const b=app.getBoundingClientRect();W=b.width;H=b.height;M=Math.min(W,H);dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const a=Math.min(1.7,Math.max(.62,W/(H*.8)));if(Math.abs(a-asp)>.12)plaats(a);teken()}
 /* getallen */
 const EH=[[1e-15,'fm','femtometer'],[1e-12,'pm','picometer'],[1e-9,'nm','nanometer'],[1e-6,'µm','micrometer'],[1e-3,'mm','millimeter'],[1e-2,'cm','centimeter'],[1,'m','meter'],[1e3,'km','kilometer']],LJ=9.4607e15;
-const nl=(v,c=2)=>Number(v.toPrecision(c)).toLocaleString('nl-NL',{maximumFractionDigits:3});
+const nl=(v,c=2)=>Number(v.toPrecision(c)).toLocaleString('nl-NL',{maximumFractionDigits:3}).replace(/\./g,'\u00a0');
 function groot(v,c=2){for(const[g,n]of[[1e9,'miljard'],[1e6,'miljoen']])if(v>=g)return(v/g>=1e6?nl(v/g/1e6,c)+' miljoen '+n:nl(v/g,c)+' '+n);return nl(v,c)}
 function mens(m,c=3){if(m>=LJ*.5)return groot(m/LJ,c)+' lichtjaar';if(m<5e-17)return'';let u=EH[0];for(const q of EH)if(m>=q[0]*.9999)u=q;return groot(m/u[0],c)+' '+u[2]}
 const kort=o=>o.mt||(mens(o.m,2)||wet(o.m)).replace('kilometer','km').replace('nanometer','nm').replace('picometer','pm').replace('femtometer','fm').replace('micrometer','µm').replace('millimeter','mm').replace('centimeter','cm').replace(/ meter$/,' m');

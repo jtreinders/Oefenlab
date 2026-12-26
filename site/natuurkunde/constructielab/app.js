@@ -321,7 +321,7 @@ function renderVrij() {
   html += `<table class="meters" id="vStatus" aria-live="polite"></table></section>
     <section class="card"><h2>Materialen vergelijken</h2>
     <div class="tabelvak"><table class="mattabel"><thead><tr><th>materiaal</th><th>dichtheid</th><th>op trek</th><th>op druk</th><th>brand</th><th>isolatie</th><th>prijs</th><th>milieu</th><th>gebruik</th></tr></thead><tbody>
-    ${Object.values(MATERIALEN).map(m => `<tr><td>${m.naam}</td><td>${m.rho.toLocaleString('nl-NL')} kg/m³</td><td>${sterkteWoord(m.trek)}</td><td>${sterkteWoord(m.druk)}</td><td>${m.brand}</td><td>${m.isolatie}</td><td>${m.prijs}</td><td>${m.milieu}</td><td>${m.gebruik}</td></tr>`).join('')}
+    ${Object.values(MATERIALEN).map(m => `<tr><td>${m.naam}</td><td>${m.rho.toLocaleString('nl-NL').replace(/\./g,'\u00a0')} kg/m³</td><td>${sterkteWoord(m.trek)}</td><td>${sterkteWoord(m.druk)}</td><td>${m.brand}</td><td>${m.isolatie}</td><td>${m.prijs}</td><td>${m.milieu}</td><td>${m.gebruik}</td></tr>`).join('')}
     </tbody></table></div><p class="small">Dichtheden afgerond. Sterkte: orde van grootte. Prijs en milieu zijn een globale vergelijking.</p></section>`;
   $('#left').innerHTML = html;
   const k = id => $('#' + id);

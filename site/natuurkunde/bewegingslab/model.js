@@ -33,7 +33,7 @@ export const ms = kmh_ => kmh_ / 3.6;
 /* afronden en tonen met komma */
 export function getal(x, dec = 2) {
   const r = Math.round(x * 10 ** dec) / 10 ** dec;
-  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec});
+  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec}).replace(/\./g,'\u00a0');
 }
 
 /* invoer van een leerling: komma of punt, geen duizendtalscheiding */

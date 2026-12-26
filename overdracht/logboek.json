@@ -15163,5 +15163,28 @@
       "frans/teksten-door-de-eeuwen/inhoud.js",
       "frans/teksten-door-de-eeuwen/vragen.js"
     ]
+  },
+  {
+    "id": "natuurkunde-duizendtallen-spatie",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde: grote getallen met een spatie",
+    "omschrijving": "Veertien natuurkundelabs schrijven grote getallen nu met een spatie, zoals 3 750 N. Zo schrijf je het ook in het antwoordveld. In Kracht, beweging en energie staan in de tabel met luchtwrijving alleen nog hele getallen. In Hefbomen en katrollen staat bij drie soorten opgaven de hele berekening in de uitwerking.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2423
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/model.js",
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/bewegingslab/model.js"
+    ]
   }
 ]

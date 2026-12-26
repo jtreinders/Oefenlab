@@ -23,3 +23,17 @@ Sinds 25-12-2026 lezen en kijken 22 labs getallen na met `site/gedeeld/nakijken.
 Een melding van een script is een aanwijzing, nog geen fout: bevestig het punt in de code of in de browser (README van de audits, §3).
 
 Niet elk lab past op deze scripts. Labs met een eigen opbouw (Buffers, Amfolyten, Elektrochemie, Quantummechanica, Stroomnet en transformator) moet je apart openen. Let op bij `kern2.mjs`, `uni.mjs` en `ronde.mjs`: het teken < in een antwoordoptie en opties met een eigen waarde (`v`) geven soms een valse melding 'keuzefout'. Kijk dan in de code.
+
+## Aangevuld op 26-12-2026 (derde vervolg)
+
+Deze vier scripts openen het lab in de browser (Playwright, lokale server op poort 8765 in `site/`) en zetten tijdens de test één regel in de pagina om bij de vragen te kunnen; het bestand in `site/` verandert niet. Draai ze vanuit `controles/audits/vakinhoud/`.
+
+| Script | Wat het doet |
+|---|---|
+| `hefbomen.py` | Zet alle 68 verschillende oefenopgaven van Hefbomen en katrollen in `/tmp/hefbomen.json`, met antwoord, marge, gegevens en uitwerking, om ze na te lezen. |
+| `kracht-beweging.py` | Maakt per niveau 250 vragen van Kracht, beweging en energie en zet ze in `/tmp/kracht-beweging.json`. |
+| `kracht-beweging-narekenen.py` | Rekent elke getalstap uit dat bestand opnieuw uit met de getallen uit de vraagtekst. Tussenstappen die het script niet kent, meldt het als *afwijkend*: kijk die na in de vraag. |
+| `formules.py` | Zet alle 169 stoffen van Formules en namen in `/tmp/formules.json` (formule, naam, goedgerekende varianten en de gebruikte ionen). |
+
+Duizendtallen zoeken: `grep -rn "toLocaleString('nl-NL'" site/<vak>` vindt de plekken waar een lab een getal van 1000 of meer met een punt kan schrijven. Na `.replace(/\./g,'\u00a0')` staat er een spatie.
+

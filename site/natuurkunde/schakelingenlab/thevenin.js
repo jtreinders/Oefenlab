@@ -34,7 +34,7 @@ const questions = [
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify({ config, practice })) } catch {}
 }
-const num = value => value.toLocaleString('nl-NL', { maximumFractionDigits: 3 })
+const num = value => value.toLocaleString('nl-NL', { maximumFractionDigits: 3 }).replace(/\./g,'\u00a0')
 const ma = value => num(value * 1000) + ' mA'
 const text = (x, y, value, position = 'middle') => `<text x="${x}" y="${y}" text-anchor="${position}">${value}</text>`
 const node = (x, y) => `<circle class="junction" cx="${x}" cy="${y}" r="3.5"/>`

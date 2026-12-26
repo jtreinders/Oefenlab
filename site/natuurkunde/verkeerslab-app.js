@@ -6,8 +6,8 @@ import {voertuigDefs, teken, omgeving} from '../gedeeld/voertuigen.js';
 import {bijBeeldGereed, landschap, wegmateriaal, rijkVoertuig, crashdecor, crashmuur, crashkooi, crashfiguren} from './verkeerslab-beeld.js';
 
 const $ = id => document.getElementById(id);
-const fmt = (n, d = 1) => Number(n).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
-const G = (n, d = 2) => Number(Math.round(n * 10 ** d) / 10 ** d).toLocaleString('nl-NL', {maximumFractionDigits: d});
+const fmt = (n, d = 1) => Number(n).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\./g,'\u00a0');
+const G = (n, d = 2) => Number(Math.round(n * 10 ** d) / 10 ** d).toLocaleString('nl-NL', {maximumFractionDigits: d}).replace(/\./g,'\u00a0');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const A = () => window.OefenlabAnimatie || {now: () => performance.now(), frame: f => requestAnimationFrame(f), cancelFrame: i => cancelAnimationFrame(i)};
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;

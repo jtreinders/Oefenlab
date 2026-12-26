@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const U=32,rad=a=>a*Math.PI/180,norm=a=>(a%360+360)%360;
-const nl=(n,d=1)=>Number(n.toFixed(d)).toLocaleString('nl-NL',{maximumFractionDigits:d});
+const nl=(n,d=1)=>Number(n.toFixed(d)).toLocaleString('nl-NL',{maximumFractionDigits:d}).replace(/\./g,'\u00a0');
 const pick=(a,r)=>a[Math.floor(r()*a.length)],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function vector(F,hoek){return {x:F*Math.cos(rad(hoek)),y:F*Math.sin(rad(hoek))};}
 function sum(vectors){
