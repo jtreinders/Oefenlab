@@ -1,5 +1,15 @@
 [
   {
+    "id": "frans-teksten-door-de-eeuwen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw bij Frans: Franse teksten door de eeuwen",
+    "omschrijving": "Lees twaalf korte Franse teksten, van een ridderlied uit 1100 tot Proust in 1913. Klik op een woord voor de betekenis, luister mee en bekijk de vertaling. Oefen met woorden, inhoud en de tijd waarin een tekst thuishoort.",
+    "onderdeel": "Franse teksten door de eeuwen",
+    "url": "frans/teksten-door-de-eeuwen/index.html"
+  },
+  {
     "id": "facet-rekenvak-leestekst",
     "publicatiedatum": "2026-12-26",
     "vak": "examentrainer",
