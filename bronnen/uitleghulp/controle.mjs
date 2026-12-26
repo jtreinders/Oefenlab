@@ -68,6 +68,9 @@ const LABS = [
   { naam: 'Franse teksten door de eeuwen', vak: 'frans', pagina: 'frans/teksten-door-de-eeuwen/index.html',
     stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
+  ...['vulkanen:Vulkanen'].map(x => x.split(':')).map(([map, naam]) => ({ naam, vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`, // labs op fotolab.js: voeg een regel 'map:Naam' toe
+    stappen: async () => (await laad(`site/aardrijkskunde/${map}/inhoud.js`)).UITLEG.map(u => u.id),
+    hulp: async () => (await laad(`site/aardrijkskunde/${map}/uitleghulp.js`)).HULP })),
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
     stappen: () => { const t = lees('site/aardrijkskunde/platentektonieklab/inhoud.js'), uit = [];
       const ids = alle(t, /\bid:'([a-z-]+)', title:/g);
