@@ -96,17 +96,19 @@ export function lineLoss(p) {
   return {v, narrowV, re, f, straight, bend, valve, contraction, expansion, taps, total};
 }
 
+export const pumpHeadCurve = rpm => ({shutoff:26 * (rpm / 1500) ** 2, curvature:.016});
+
 export function parallelNetwork(p) {
   const ra = p.takA;
   const rb = p.takB;
   const ca = 1 / Math.sqrt(ra);
   const cb = p.klep === 'Open' && p.schakeling === 'Parallel' ? 1 / Math.sqrt(rb) : 0;
   const equivalent = p.schakeling === 'Serie' ? ra + rb : 1 / (ca + cb) ** 2;
-  const shutoff = 26 * (p.toeren / 1500) ** 2;
-  const q = Math.sqrt(Math.max(0, (shutoff - p.hoogte) / (0.016 + p.aanvoer + equivalent)));
+  const {shutoff, curvature} = pumpHeadCurve(p.toeren);
+  const q = Math.sqrt(Math.max(0, (shutoff - p.hoogte) / (curvature + p.aanvoer + equivalent)));
   const qa = p.schakeling === 'Serie' ? q : q * ca / (ca + cb);
   const qb = p.schakeling === 'Serie' ? q : q * cb / (ca + cb);
-  const head = shutoff - 0.016 * q ** 2;
+  const head = shutoff - curvature * q ** 2;
   const supply = p.aanvoer * q ** 2;
   return {q, qa, qb, head, supply, dropA: ra * qa ** 2, dropB: rb * qb ** 2,
     open: Boolean(q), residual: p.schakeling === 'Serie' ? q - qa : q - qa - qb};

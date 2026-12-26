@@ -3,12 +3,20 @@ import {skills} from './skills.mjs';
 import {describeEvidence} from './voortgang.mjs';
 
 export function repetitionSkills(learner, scope = Object.keys(skills)) {
- const ranked = scope.map(id => ({id, ...describeEvidence(firstAttempts(learner, id))}))
-  .filter(row => row.status === 'practice')
-  .sort((a, b) => b.errors - a.errors || b.lastDifficulty.at - a.lastDifficulty.at);
- const missed = ranked.filter(row => row.errors);
- const helped = ranked.filter(row => !row.errors);
- return [...diverseModules(missed), ...diverseModules(helped)].slice(0, 4);
+ const ranked = [...new Set(scope)].filter(id => Object.hasOwn(skills, id)).map(id => {
+  const rows = firstAttempts(learner, id);
+  const assessment = describeEvidence(rows);
+  const targetTier = Math.max(2, assessment.lastDifficulty?.tier ?? 2);
+  const recovered = rows.slice(-2).some(row => row.correct && !row.helped && row.tier >= targetTier &&
+   row.at > (assessment.lastDifficulty?.at ?? Infinity));
+  return {id, ...assessment, recovered};
+ }).filter(row => row.status === 'practice')
+  .sort((a, b) => Number(a.recovered) - Number(b.recovered) ||
+   Number(a.lastDifficulty.correct) - Number(b.lastDifficulty.correct) ||
+   b.errors - a.errors || b.lastDifficulty.at - a.lastDifficulty.at);
+ const unresolved = ranked.filter(row => !row.recovered && !row.lastDifficulty.correct);
+ const other = ranked.filter(row => !unresolved.includes(row));
+ return [...diverseModules(unresolved), ...diverseModules(other)].slice(0, 4);
 }
 
 function diverseModules(rows) {
@@ -19,6 +27,14 @@ function diverseModules(rows) {
   modules.add(module);
  }
  return [...first, ...rest];
+}
+
+export function repetitionChoices(learner, selected, results) {
+ const needsPractice = repetitionSkills(learner, selected);
+ const candidates = needsPractice.length ? needsPractice : selected;
+ const previous = results.at(-1)?.skillId;
+ const alternatives = candidates.filter(id => id !== previous);
+ return alternatives.length ? alternatives : candidates;
 }
 
 export function missedVariant(learner, skillId, results, variants, fallback) {

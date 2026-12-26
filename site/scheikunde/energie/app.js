@@ -3,6 +3,8 @@
    Rekenwerk en gegevens staan in model.js.
    ===================================================================== */
 import * as M from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -183,20 +185,20 @@ function uitkomst(rx, w, hbo) {
    Uitleg: stap voor stap
    ===================================================================== */
 const WALK = [
-  {t: 'Elke reactie heeft een energie-effect', rx: 'methaan', p: 'Bij een reactie worden bindingen in de beginstoffen <b>verbroken</b>; dat kost energie. Daarna worden nieuwe bindingen <b>gevormd</b>; dat levert energie op. Wat overblijft, is het energie-effect van de reactie.', speel: true},
-  {t: 'Exotherm', rx: 'methaan', p: 'Bij een <b>exotherme</b> reactie komt energie vrij, meestal als warmte. De producten hebben minder chemische energie dan de beginstoffen: ze liggen <b>lager</b> in het diagram. ΔE is negatief.'},
-  {t: 'Endotherm', rx: 'kalk', p: 'Bij een <b>endotherme</b> reactie is energie nodig. De producten liggen <b>hoger</b> dan de beginstoffen. ΔE is positief. Kalk branden lukt alleen in een hete oven.'},
-  {t: 'Activeringsenergie', rx: 'methaan', p: 'Aardgas brandt niet vanzelf: je hebt een vonk nodig. De beginstoffen moeten eerst in de <b>geactiveerde toestand</b> komen. De energie daarvoor heet de <b>activeringsenergie</b> Eₐ. Daarna loopt de reactie zelf door.', speel: true},
-  {t: 'Een katalysator', rx: 'methaan', kat: true, p: 'Een katalysator zorgt voor een andere route met een <b>lagere activeringsenergie</b>. De reactie gaat sneller. De niveaus van beginstoffen en producten, en dus ΔE, blijven gelijk.'},
-  {t: 'Vormingswarmte', rx: 'koperoxide', p: 'De <b>vormingswarmte</b> Ef is de energie die vrijkomt of nodig is als 1 mol van een stof ontstaat uit de <b>elementen</b>. Voor elementen (O₂, H₂, Cu …) is Ef per afspraak 0. Koper(II)oxide heeft Ef = −1,57 × 10⁵ J mol⁻¹.'},
-  {t: 'De wet van Hess', rx: 'methaan', w: 'hess', p: 'Denk je de reactie in twee stappen: eerst de beginstoffen ontleden tot elementen, dan de producten vormen uit de elementen. Dat geeft <b>ΔE = ΣEf(reactieproducten) − ΣEf(beginstoffen)</b>. Vergeet de coëfficiënten niet.'},
-  {t: 'Rekenvoorbeeld', rx: 'h2s', w: 'hess', p: '2 H₂S + 3 O₂ → 2 SO₂ + 2 H₂O(g). Producten: 2 × −2,97 + 2 × −2,42 = −10,78 × 10⁵. Beginstoffen: 2 × −0,206 = −0,412 × 10⁵. ΔE = −10,37 × 10⁵ J per 2 mol H₂S, dus <b>−5,18 × 10⁵ J per mol H₂S</b>.'},
-  {t: 'Water: vloeistof of gas?', rx: 'methaan', w: 'hess', water: 'g', p: 'H₂O(l) heeft Ef = −2,86 × 10⁵, H₂O(g) heeft Ef = −2,42 × 10⁵ J mol⁻¹. Bij condenseren komt nog energie vrij. Kijk dus altijd of water als vloeistof of als gas ontstaat.'},
-  {t: 'Specifieke CO₂-emissie', rx: 'methaan', p: 'De verbrandingswarmte is de reactiewarmte van een verbranding. De <b>specifieke CO₂-emissie</b> is het aantal gram CO₂ per MJ energie. Methaan: 44,01 g CO₂ per 0,890 MJ = <b>49 g/MJ</b>. Hoe lager, hoe minder CO₂ per hoeveelheid energie.'},
-  {t: 'De calorimeter', rx: 'methaan', p: 'In een <b>calorimeter</b> meet je de temperatuurverandering van water. De warmte is <b>Q = c · m · ΔT</b> (c van water: 4,18 × 10³ J kg⁻¹ K⁻¹, m in kg). Deel door het aantal mol: dan heb je ΔE per mol. Stijgt de temperatuur, dan is ΔE negatief.'},
-  {t: 'Rendement', rx: 'methaan', p: 'Bij een energieomzetting wordt nooit alle energie nuttig gebruikt. Een deel komt vrij in een vorm die je niet gebruikt, meestal warmte. Het <b>rendement</b> η = nuttige opbrengst / theoretische opbrengst × 100%. Een gasturbine haalt ongeveer 40%, een elektromotor ongeveer 90%.'},
-  {t: 'ΔE en ΔH', hbo: true, rx: 'methaan', p: 'In het hoger onderwijs heet de reactiewarmte bij constante druk de <b>reactie-enthalpie ΔH°</b>. Je rekent hem op dezelfde manier uit met vormingsenthalpieën ΔfH°. Voor reacties met vaste stoffen en vloeistoffen is het verschil met ΔE klein.'},
-  {t: 'Entropie en ΔG°', hbo: true, rx: 'kalk', p: 'Of een reactie vanzelf verloopt, hangt ook af van de <b>entropie</b>: <b>ΔG° = ΔH° − T·ΔS°</b>. Kalk branden is endotherm, maar ΔS° is positief (er ontstaat gas). Boven ongeveer 1100 K is ΔG° negatief. Kijk in de tabel bij Vrij proberen.'},
+  {id: 'b-effect', t: 'Elke reactie heeft een energie-effect', rx: 'methaan', p: 'Bij een reactie worden bindingen in de beginstoffen <b>verbroken</b>; dat kost energie. Daarna worden nieuwe bindingen <b>gevormd</b>; dat levert energie op. Wat overblijft, is het energie-effect van de reactie.', speel: true},
+  {id: 'b-exo', t: 'Exotherm', rx: 'methaan', p: 'Bij een <b>exotherme</b> reactie komt energie vrij, meestal als warmte. De producten hebben minder chemische energie dan de beginstoffen: ze liggen <b>lager</b> in het diagram. ΔE is negatief.'},
+  {id: 'b-endo', t: 'Endotherm', rx: 'kalk', p: 'Bij een <b>endotherme</b> reactie is energie nodig. De producten liggen <b>hoger</b> dan de beginstoffen. ΔE is positief. Kalk branden lukt alleen in een hete oven.'},
+  {id: 'b-activering', t: 'Activeringsenergie', rx: 'methaan', p: 'Aardgas brandt niet vanzelf: je hebt een vonk nodig. De beginstoffen moeten eerst in de <b>geactiveerde toestand</b> komen. De energie daarvoor heet de <b>activeringsenergie</b> Eₐ. Daarna loopt de reactie zelf door.', speel: true},
+  {id: 'b-kat', t: 'Een katalysator', rx: 'methaan', kat: true, p: 'Een katalysator zorgt voor een andere route met een <b>lagere activeringsenergie</b>. De reactie gaat sneller. De niveaus van beginstoffen en producten, en dus ΔE, blijven gelijk.'},
+  {id: 'w-vorming', t: 'Vormingswarmte', rx: 'koperoxide', p: 'De <b>vormingswarmte</b> Ef is de energie die vrijkomt of nodig is als 1 mol van een stof ontstaat uit de <b>elementen</b>. Voor elementen (O₂, H₂, Cu …) is Ef per afspraak 0. Koper(II)oxide heeft Ef = −1,57 × 10⁵ J mol⁻¹.'},
+  {id: 'w-hess', t: 'De wet van Hess', rx: 'methaan', w: 'hess', p: 'Denk je de reactie in twee stappen: eerst de beginstoffen ontleden tot elementen, dan de producten vormen uit de elementen. Dat geeft <b>ΔE = ΣEf(reactieproducten) − ΣEf(beginstoffen)</b>. Vergeet de coëfficiënten niet.'},
+  {id: 'w-voorbeeld', t: 'Rekenvoorbeeld', rx: 'h2s', w: 'hess', p: '2 H₂S + 3 O₂ → 2 SO₂ + 2 H₂O(g). Producten: 2 × −2,97 + 2 × −2,42 = −10,78 × 10⁵. Beginstoffen: 2 × −0,206 = −0,412 × 10⁵. ΔE = −10,37 × 10⁵ J per 2 mol H₂S, dus <b>−5,18 × 10⁵ J per mol H₂S</b>.'},
+  {id: 'w-water', t: 'Water: vloeistof of gas?', rx: 'methaan', w: 'hess', water: 'g', p: 'H₂O(l) heeft Ef = −2,86 × 10⁵, H₂O(g) heeft Ef = −2,42 × 10⁵ J mol⁻¹. Bij condenseren komt nog energie vrij. Kijk dus altijd of water als vloeistof of als gas ontstaat.'},
+  {id: 'w-co2', t: 'Specifieke CO₂-emissie', rx: 'methaan', p: 'De verbrandingswarmte is de reactiewarmte van een verbranding. De <b>specifieke CO₂-emissie</b> is het aantal gram CO₂ per MJ energie. Methaan: 44,01 g CO₂ per 0,890 MJ = <b>49 g/MJ</b>. Hoe lager, hoe minder CO₂ per hoeveelheid energie.'},
+  {id: 'w-calorimeter', t: 'De calorimeter', rx: 'methaan', p: 'In een <b>calorimeter</b> meet je de temperatuurverandering van water. De warmte is <b>Q = c · m · ΔT</b> (c van water: 4,18 × 10³ J kg⁻¹ K⁻¹, m in kg). Deel door het aantal mol: dan heb je ΔE per mol. Stijgt de temperatuur, dan is ΔE negatief.'},
+  {id: 'w-rendement', t: 'Rendement', rx: 'methaan', p: 'Bij een energieomzetting wordt nooit alle energie nuttig gebruikt. Een deel komt vrij in een vorm die je niet gebruikt, meestal warmte. Het <b>rendement</b> η = nuttige opbrengst / theoretische opbrengst × 100%. Een gasturbine haalt ongeveer 40%, een elektromotor ongeveer 90%.'},
+  {id: 'h-enthalpie', t: 'ΔE en ΔH', hbo: true, rx: 'methaan', p: 'In het hoger onderwijs heet de reactiewarmte bij constante druk de <b>reactie-enthalpie ΔH°</b>. Je rekent hem op dezelfde manier uit met vormingsenthalpieën ΔfH°. Voor reacties met vaste stoffen en vloeistoffen is het verschil met ΔE klein.'},
+  {id: 'h-entropie', t: 'Entropie en ΔG°', hbo: true, rx: 'kalk', p: 'Of een reactie vanzelf verloopt, hangt ook af van de <b>entropie</b>: <b>ΔG° = ΔH° − T·ΔS°</b>. Kalk branden is endotherm, maar ΔS° is positief (er ontstaat gas). Boven ongeveer 1100 K is ΔG° negatief. Kijk in de tabel bij Vrij proberen.'},
 ];
 const walk = () => WALK.filter(x => !x.hbo || NIV === 'hbo');
 let W = 0, speelInt = null;
@@ -212,6 +214,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speelInt ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>Reactiewarmte berekenen</h2>
     <ol><li>Schrijf de kloppende reactievergelijking op, met toestanden (let op H₂O(l) of H₂O(g)).</li><li>Zoek de vormingswarmten op. Elementen hebben Ef = 0.</li><li>Σ producten: tel coëfficiënt × Ef op. Doe hetzelfde voor de beginstoffen.</li><li>ΔE = Σ producten − Σ beginstoffen.</li><li>Deel door de coëfficiënt als je ΔE per mol van één stof wilt.</li></ol></section>
@@ -231,6 +234,18 @@ function renderUitleg() {
     gaStap(0); speelInt = setInterval(() => { if (gepauzeerd || TAB !== 'uitleg') return; if (W < walk().length - 1) { gaStap(W + 1); renderUitleg(); } else { stopSpeel(); renderUitleg(); } }, 9000);
     renderUitleg();
   };
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Opent een leerling hulp terwijl alles afspeelt, dan stopt het afspelen: anders verdwijnt de hulp bij de volgende stap. */
+$('#left').addEventListener('click', e => { if (speelInt && e.target.closest('.uh-knop')) { stopSpeel(); $('#wspeel').textContent = '▶ Speel alles af'; } });
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  stopSpeel();
+  if (stap.hbo && NIV !== 'hbo') zetNiveau('hbo');
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(walk().indexOf(stap)); renderUitleg();
+  const kop = $('#left .wstep h3'); if (kop) { kop.tabIndex = -1; kop.focus(); }
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -451,4 +466,4 @@ function renderResultaat() {
 /* ---------- start ---------- */
 zetBeeld({rx: vrijRx()});
 zetNiveau(NIV);
-zetTab(TAB);
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

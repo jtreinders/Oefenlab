@@ -1,6 +1,11 @@
 /* DNA kopiëren en lezen — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { pcrAnimatie } from './pcr-rondes.js';
+
+/* Animatie bij PCR: drie rondes achter elkaar, met een teller per soort streng (zie ./pcr-rondes.js). Eigen getallen, niet die van de oefenvragen. */
+pcrAnimatie('pcr-rondes');
+
 export const HULP = {
   /* ---------- Bouw van DNA ---------- */
   'b-nucleotiden': {
@@ -204,9 +209,10 @@ export const HULP = {
 <li><b>Afkoelen:</b> de primers hechten aan de plek waar ze passen.</li>
 <li><b>Iets warmer:</b> polymerase bouwt vanaf elke primer een nieuwe streng.</li></ol>
 <p>Een primer is een kort stukje enkelstrengs DNA dat de onderzoeker laat maken. Hij past maar op één plek. Zo kies je welk stuk wordt gekopieerd. De rest van het DNA blijft liggen.</p>`,
-    meer: `<p>Waarom krijg je precies het stuk tussen de primers? Een primer bepaalt alleen waar een nieuwe streng <b>begint</b>. In de eerste ronde lopen de nieuwe strengen daarom nog te ver door.</p>
-<p>In de tweede ronde dient zo'n nieuwe streng als voorbeeld. De andere primer start erop, en het polymerase loopt tot het einde van dat voorbeeld. Dat einde is precies de plek van de eerste primer.</p>
-<p>Vanaf de derde ronde ontstaan stukken die aan beide kanten precies bij een primer ophouden. Die verdubbelen daarna elke ronde en overheersen al snel.</p>
+    meer: `<p>Waarom krijg je precies het stuk tussen de primers? Een primer bepaalt alleen waar een nieuwe streng <b>begint</b>. Waar ze ophoudt, hangt af van het voorbeeld: het polymerase bouwt door tot het voorbeeld op is.</p>
+<p>Volg dat drie rondes lang. Let op waar elke nieuwe streng stopt.</p>
+<div data-uh-anim="pcr-rondes"></div>
+<p>De strengen die precies passen, verdubbelen daarna bijna elke ronde. Van de te lange komen er per ronde maar een paar bij. Na twintig of dertig rondes vind je die niet meer terug tussen alle precieze stukken. De lengtes in de animatie zijn een voorbeeld.</p>
 <p>PCR staat voor polymerase chain reaction: een kettingreactie met polymerase.</p>`,
     voorkennis: [{ stap: 'k-primer', tekst: 'Stap: Een begin maken', waarom: 'Daar staat waarom polymerase een primer nodig heeft.' }]
   },

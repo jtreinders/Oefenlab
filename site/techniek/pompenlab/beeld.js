@@ -11,7 +11,7 @@ export function centrifugalView(p, r, phase, view) {
   const drukBeeld = view.overlay==='Druk', zuig = cavitation ? r.eye : p.suction, pers = cavitation ? r.eye + r.head*9.79 : p.suction + r.dp;
   const waterColor = drukBeeld ? 'url(#drukloop)' : 'url(#water)';
   const running = r.q > 0;
-  const through = phase * r.q / Math.max(1, 24 * p.n / 1500);
+  const through = (view.flowPhase ?? phase) * r.q / Math.max(1, 24 * p.n / 1500);
   const damage = r.severity > 0.45 && !r.bulkBoiling;
   return `${drukBeeld?`<defs><radialGradient id="drukloop" gradientUnits="userSpaceOnUse" cx="248" cy="215" r="118">${repeat(6,i=>`<stop offset="${.18+i*.164}" stop-color="${kleurKPa(zuig+(pers-zuig)*(i/5)**1.5)}"/>`)}</radialGradient><linearGradient id="drukschaal">${repeat(9,i=>`<stop offset="${i/8}" stop-color="${kleurKPa(i*50)}"/>`)}</linearGradient></defs>`:''}<ellipse cx="321" cy="324" rx="225" ry="12" fill="#e2eaf1"/>
     ${motor(418,166,135)}${shaft(264,215,170,23)}${bearing(400,215,24)}
