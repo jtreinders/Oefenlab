@@ -708,6 +708,13 @@ window.ONDERDELEN = [
     plaatje: "img/rijm-en-vorm.jpg",
     bestand: "nederlands/rijm-en-vorm/index.html"
   },
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vat een tekst samen in een schema: onderwerp, deelonderwerpen en steekwoorden.", zoektekst: "Schematische samenvatting maken bij een informatieve tekst: onderwerp bovenaan, per alinea het deelonderwerp, de volgorde van de tekst en steekwoorden in plaats van hele zinnen. Ook als woordweb.",
+    plaatje: "img/schematisch-samenvatten.jpg",
+    bestand: "nederlands/schematisch-samenvatten/index.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "lezen",
@@ -3109,7 +3116,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "afweer",
     titel: "Afweer", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer.",
+    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer, opperhuid, kiemlaag, hoornlaag, keratine, melanine, pigment, melanocyt, uv-straling, cholera, choleratoxine, coronavirus, retrovirus, reverse transcriptase, integrase, malaria, Plasmodium, malariamug, voetschimmel, schimmelinfectie.",
     plaatje: "img/afweer.jpg",
     bestand: "biologie/afweer/index.html"
   },
