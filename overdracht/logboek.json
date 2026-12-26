@@ -12644,7 +12644,7 @@
   },
   {
     "id": "frans-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Imparfait",
     "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
     "vak": "frans",
@@ -12655,8 +12655,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/imparfait.html",
       "frans/grammatica/imparfait.js",
@@ -12665,7 +12665,7 @@
   },
   {
     "id": "frans-passe-compose-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Passé composé of imparfait",
     "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
     "vak": "frans",
@@ -12676,8 +12676,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/passe-compose-imparfait.html",
       "frans/grammatica/passe-compose-imparfait.js",
@@ -12751,7 +12751,7 @@
   },
   {
     "id": "frans-literatuur",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Franse literatuur",
     "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
     "vak": "frans",
@@ -12762,8 +12762,8 @@
     "prs": [
       2231
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/literatuur/index.html",
       "frans/literatuur/app.js",
@@ -13139,7 +13139,7 @@
   },
   {
     "id": "frans-grammatica-bovenbouw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
     "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
     "vak": "frans",
@@ -13150,8 +13150,8 @@
     "prs": [
       2257
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/werkwoorden-ir-re.js",
       "frans/grammatica/onregelmatig-1.js",
@@ -13172,7 +13172,7 @@
   },
   {
     "id": "frans-bovenbouw-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
     "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
     "vak": "frans",
@@ -13183,8 +13183,8 @@
     "prs": [
       2259
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51622713499 op 24-12-2026 geslaagd (Git-versie c1eb42c79459f26476ed78d54c76f05b52883fc7). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/bovenbouw.html",
       "toetslab/banken/frans-bovenbouw.vragen.js",
@@ -14880,6 +14880,28 @@
       "natuurkunde/gaslab.html",
       "scheikunde/zuren-basen/kern.js",
       "scheikunde/evenwicht/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "frans-literaire-begrippen",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Frans: Literaire begrippen",
+    "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
+    "vak": "frans",
+    "lab": "frans/literaire-begrippen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2407
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/literaire-begrippen/index.html",
+      "frans/literaire-begrippen/app.js",
+      "frans/literaire-begrippen/inhoud.js",
+      "frans/literaire-begrippen/vragen.js"
     ]
   },
   {
