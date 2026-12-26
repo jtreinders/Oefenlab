@@ -126,7 +126,7 @@ window.LEREN_LABS = [
   { id: 'zenuwcellen', titel: 'Zenuwcellen en impulsen', vak: 'biologie', bestand: '../biologie/zenuwcellen/index.html', oefen: 'tab',
     banken: [{ bank: 'zenuwcellen', ld: ['neuron', 'actie', 'alles', 'geleiding', 'synaps', 'summatie'] }] },
   { id: 'hormonen', titel: 'Hormonen en regelkringen', vak: 'biologie', bestand: '../biologie/hormonen/index.html', oefen: 'tab',
-    banken: [{ bank: 'hormonen', ld: ['doelwit', 'kring', 'hypofyse', 'cel', 'glucose', 'overig'] }] },
+    banken: [{ bank: 'hormonen', ld: ['doelwit', 'kring', 'hypofyse', 'cyclus', 'cel', 'glucose', 'overig'] }] },
   { id: 'nieren', titel: 'Nieren', vak: 'biologie', bestand: '../biologie/nieren/index.html', oefen: 'tab',
     banken: [{ bank: 'nieren', ld: ['bouw', 'filter', 'terug', 'henle', 'hormoon', 'rekenen'] }] },
   { id: 'afweer', titel: 'Afweer', vak: 'biologie', bestand: '../biologie/afweer/index.html', oefen: 'tab',
