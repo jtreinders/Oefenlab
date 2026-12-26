@@ -14775,5 +14775,27 @@
       "biologie/dissimilatie/nad-taxis.js",
       "biologie/dissimilatie/uitleghulp.js"
     ]
+  },
+  {
+    "id": "getallen-geluid-krachten",
+    "publicatiedatum": null,
+    "titel": "Geluid en krachten: een goed afgerond antwoord telt goed",
+    "omschrijving": "In Geluid, Veren en krachtmeters en Krachten samenstellen telt een berekend antwoord nu ook goed als je het juist hebt afgerond. Je mag de eenheid erachter typen, zoals 34 N. Aflezen en hokjes tellen blijft precies.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2402
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html"
+    ]
   }
 ]
