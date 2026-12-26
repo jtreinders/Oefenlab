@@ -15,14 +15,14 @@ import {mountFields} from './structured-fields.js';
 import {mountPrecision} from './precision-ui.js';
 import {deliverResult} from './delivery.js';
 import {mountIntegerLine} from './integer-line.js';
-import {prerequisiteFor,skills} from './skills.js';
+import {skills} from './skills.js';
 import {parse} from './rational.js';
 import {labRoot} from './paths.js';
 import {heeftVakuitleg,uitlegPerVaardigheid,heeftStappenbeelden,stappenbeelden} from './uitleg/index.js';
 import {maakStappenspeler} from './uitleg/speler.js';
-import {diagnosticLimit,firstAttempts} from './diagnostiek.js';
+import {diagnosticLimit} from './diagnostiek.js';
 import {repetitionSkills} from './slimme-herhaling.js';
-import {describeEvidence,evidenceLabels} from './voortgang.js';
+import {startAdvice,startNames,startTarget} from './startadvies.js';
 const diagnosticSummary = summary => summary?.contractVersion === 'diagnostic-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
@@ -633,53 +633,66 @@ $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;updatePanels();}else showResults(await rpc('abort'));});
 }
 bindExercise();
-function adviceLink(id){
+function adviceLink(id, label=startNames[id] ?? skillLabel(skills[id])){
  const link=document.createElement('a');
  link.href=new URL(`index.html?tab=oefenen&vaardigheid=${encodeURIComponent(id)}&advies=1`,labRoot);
- link.textContent=skillLabel(skills[id]);
+ link.textContent=label;
  return link;
 }
-function showDiagnosticResults(summary){
- $('diagnostic-result-text').textContent=summary.results.length
-  ? `Je beantwoordde ${summary.results.length} opgaven. Dit is een eerste oefenindicatie. Open Mijn voortgang om ook je eerdere antwoorden te bekijken.`
-  : 'Je hebt in deze ronde nog geen opgaven beantwoord.';
- const groups=new Map();
- for(const row of summary.results){
-  if(!groups.has(row.skillId))groups.set(row.skillId,[]);
-  groups.get(row.skillId).push({...row,contentKey:row.features?.contentKey,coverageKey:row.features?.coverageKey});
+function showTargetExamples(){
+ const box=$('diagnostic-examples');
+ const route=startTarget($('diagnostic-school').value);
+ box.replaceChildren();
+ if(!route)return;
+ const intro=document.createElement('p');
+ intro.textContent=`In Rekenlab oefen je voor ${route.target}. Dat is je richtdoel. Hieronder staan oefeningen die daarbij passen. De starttoets laat zien waar je kunt beginnen.`;
+ const list=document.createElement('ul');
+ for(const [id,label] of route.examples){
+  const item=document.createElement('li');
+  item.append(adviceLink(id,label));
+  list.append(item);
  }
- const labeled=[...groups].map(([id,rows])=>({id,...describeEvidence(rows)}));
- const target=$('diagnostic-evidence');
- target.replaceChildren();
- for(const [status,label] of Object.entries(evidenceLabels)){
-  const heading=document.createElement('h3');
-  heading.textContent=label;
-  target.append(heading);
-  const links=labeled.filter(entry=>entry.status===status);
-  if(links.length){
-   const list=document.createElement('ul');
-   for(const {id,lastDifficulty} of links){
-    const item=document.createElement('li');
-    const prerequisite=status==='practice'&&prerequisiteFor(id,lastDifficulty?.candidate);
-    if(prerequisite&&describeEvidence(firstAttempts(snapshot.learner,prerequisite)).status!=='good'){
-     item.append('Oefen eerst ',adviceLink(prerequisite),' en daarna ',adviceLink(id));
-    }else{
-     item.append(adviceLink(id));
-    }
-    list.append(item);
-   }
-   target.append(list);
-  }
-  const note=document.createElement('p');
-  if(status==='unknown'){
-   note.textContent='Voor alle overige vaardigheden is deze ronde te kort.';
-   target.append(note);
-  }else if(!links.length){
-   note.textContent='Voor deze ronde zijn hier nog geen aanwijzingen.';
-   target.append(note);
-  }
- }
+ box.append(intro,list);
 }
+$('diagnostic-school')?.addEventListener('change',showTargetExamples);
+
+function showDiagnosticResults(summary){
+ const {total,independent,skills:parts}=startAdvice(summary.results);
+ const stopped=summary.status==='aborted'?'Je bent eerder gestopt. ':'';
+ $('diagnostic-result-text').textContent=total
+  ? `${stopped}${independent} van ${total} in één keer goed zonder hulp. Je krijgt een oefenadvies voor de gemaakte opgaven. Er is geen rekenniveau vastgesteld.`
+  : 'Je hebt nog geen opgaven beantwoord. Na je eerste antwoord krijg je oefenadvies.';
+ $('diagnostic-target').hidden=!total;
+ const box=$('diagnostic-evidence');
+ box.replaceChildren();
+ if(!total)return;
+ const practice=parts.filter(part=>part.errors || part.withHelp);
+ const headings=[
+  [practice,'Begin met deze oefeningen','ol'],
+  [parts.filter(part=>!part.errors && !part.withHelp),'Dit ging goed in deze ronde','ul'],
+ ];
+ for(const [entries,title,tag] of headings){
+  if(!entries.length)continue;
+  const heading=document.createElement('h3');
+  heading.textContent=title;
+  const list=document.createElement(tag);
+  for(const {id,errors,withHelp,independent,total} of entries){
+   const item=document.createElement('li');
+   const reason=errors ? `${errors} fout` : withHelp ? `${withHelp} goed met hulp` : `${independent} van ${total} goed zonder hulp`;
+   item.append(adviceLink(id),' · '+reason);
+   if(errors && withHelp)item.append(`, ${withHelp} goed met hulp`);
+   list.append(item);
+  }
+  box.append(heading,list);
+ }
+ const note=document.createElement('p');
+ note.textContent=practice.length
+  ? 'Begin bovenaan. Opdrachten die je lastig vond staan eerst.'
+  : 'Je kunt verder oefenen met een onderwerp uit de lijst of kiezen waar je naartoe wilt oefenen.';
+ box.append(note);
+ showTargetExamples();
+}
+
 function showResults(summary, focus=true){disposeLine();q=null;lastSummary=summary;
  if(diagnosticSummary(summary)){
   showDiagnosticResults(summary);

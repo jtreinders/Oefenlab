@@ -55,7 +55,7 @@ function gonioBeeld(hoek, maten, labelHoek) {
     zijden: ['aanliggende', 'overstaande', 'schuine'].map(rol => maten[rol] ?? ''), hoek: labelHoek };
 }
 
-const goniometrie = kandidaat('rk.m.038', ['verhouding', 'zijde', 'hoek'], (tier, variant, trek, herzien) => {
+const goniometrie = kandidaat('rk.m.038', ['verhouding', 'zijde', 'hoek'], (tier, variant, trek, herzien, verdiept) => {
   const rollen = [
     { naam: 'Sinus', boven: 'overstaande', onder: 'schuine', functie: Math.sin, inverse: Math.asin },
     { naam: 'Cosinus', boven: 'aanliggende', onder: 'schuine', functie: Math.cos, inverse: Math.acos },
@@ -65,6 +65,30 @@ const goniometrie = kandidaat('rk.m.038', ['verhouding', 'zijde', 'hoek'], (tier
   const hint = `${naam} van de hoek is de ${boven} zijde gedeeld door de ${onder} zijde.`;
   if (variant === 'verhouding') {
     const aanwijzing = 'Schrijf bij de gekozen hoek eerst op welke zijden je hebt. Kies de verhouding die precies die twee zijden gebruikt.';
+    if (verdiept && tier >= 4) {
+      const steil = naam === 'Tangens' && tier === 5 && trek(0, 1) === 1;
+      const kort = trek(3, 17);
+      const lang = kort + trek(2, 14);
+      const [teller, noemer] = steil ? [lang, kort] : [kort, lang];
+      const mengEenheden = tier === 5;
+      const tellerTekst = mengEenheden ? `${10 * teller} mm` : `${teller} cm`;
+      const waarde = Math.floor((200 * teller + noemer) / (2 * noemer)) / 100;
+      const rekenHint = (mengEenheden ? 'Zet eerst beide lengtes in dezelfde eenheid. ' : '')
+        + `Deel de ${boven} zijde door de ${onder} zijde. Rond pas aan het eind af.`;
+      const opties = rollen.map(rol => rol.naam);
+      const start = trek(0, opties.length - 1);
+      return {
+        prompt: `Bij hoek A van een rechthoekige driehoek is de ${boven} zijde ${tellerTekst} en de ${onder} zijde ${noemer} cm. Kies de verhouding en bereken de waarde. Rond af op twee decimalen.`,
+        velden: [
+          keuze('verhouding', 'Verhouding', aanwijzing, opties.slice(start).concat(opties.slice(0, start))),
+          getal('waarde', 'Waarde van de verhouding', rekenHint),
+        ],
+        oplossingen: {verhouding: naam, waarde},
+        signalen: [variant],
+        hints: [aanwijzing, rekenHint],
+        uitleg: `${naam} van hoek A = ${teller} cm ÷ ${noemer} cm ≈ ${toon(waarde)}.`,
+      };
+    }
     return antwoord(variant, `In een rechthoekige driehoek gebruik je bij hoek A de ${boven} en de ${onder} zijde. Welke verhouding hoort daarbij?`,
       keuze('waarde', 'Verhouding', aanwijzing, rollen.map(rol => rol.naam)), naam, aanwijzing, hint);
   }

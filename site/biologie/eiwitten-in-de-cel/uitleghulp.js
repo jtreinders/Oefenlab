@@ -1,6 +1,13 @@
 /* Eiwitten in de cel — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { badAnimatie } from '../badkuip.js';
+
+/* Animatie bij Aanmaak en afbraak: dezelfde badkuip als in Kringlopen, met een andere instelling (zie ../badkuip.js).
+   Hier gaat er geen kraantje bij open, maar gaat de kraan dicht. De afvoer groeit mee met het peil: het peil halveert elke 5 minuten.
+   Eigen getallen in liters en minuten, niet die van het lab of van de oefenvragen. */
+badAnimatie('bad-halveren', { model: { begin: 80, vast: 0, halveer: 5, extra: 0, dicht: true, wissel: 10, stap: 5 } });
+
 export const HULP = {
   /* ---------- Bouw van een eiwit ---------- */
   'b-primair': {
@@ -386,8 +393,10 @@ export const HULP = {
 <ul><li>De <b>kraan</b> is de aanmaak.</li>
 <li>De <b>afvoer</b> is de afbraak.</li>
 <li>Het <b>waterpeil</b> is het aantal eiwitten.</li></ul>
+<p>Kijk naar het bad. Eerst staat de kraan open, daarna gaat hij dicht. Bij dit bad stroomt er minder weg als het peil lager is. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="bad-halveren"></div>
 <p>Stroomt er evenveel in als uit, dan blijft het peil gelijk. Toch wordt het water steeds ververst.</p>
-<p>Hoe snel de afbraak gaat, geef je aan met de halveringstijd. Een voorbeeld: er zijn 1000 moleculen en de aanmaak stopt. De halveringstijd is 2 uur.</p>
+<p>Gaat de kraan dicht, dan halveert het peil steeds in dezelfde tijd. Die tijd is de <b>halveringstijd</b>. Bij eiwitten gaat het net zo. Een voorbeeld: er zijn 1000 moleculen en de aanmaak stopt. De halveringstijd is 2 uur.</p>
 <p class="uh-som">na 2 uur: 500 → na 4 uur: 250 → na 6 uur: 125</p>
 <p>Een eiwit met een korte halveringstijd is snel weg als de kraan dichtgaat. Daarmee kan een cel dus snel bijsturen.</p>`,
     meer: `<p>De levensduur van eiwitten loopt enorm uiteen.</p>

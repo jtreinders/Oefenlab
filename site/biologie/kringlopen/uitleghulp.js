@@ -1,12 +1,20 @@
 /* Kringlopen en omslagpunten — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { badAnimatie } from '../badkuip.js';
+
+/* Animatie bij Voorraden en Uit balans: een bad met een kraan en een afvoer, daarna met een extra kraantje (zie ../badkuip.js).
+   Eigen getallen in liters en minuten, niet die van het lab of van de oefenvragen. */
+badAnimatie('badkuip');
+
 export const HULP = {
   /* ---------- Koolstof ---------- */
   'k-voorraden': {
     snap: `<p>Vergelijk een voorraad met een badkuip. Er loopt water in uit de kraan en er loopt water weg door de afvoer.</p>
 <ul><li>Komt er meer in dan er uit gaat, dan stijgt het peil. De voorraad groeit: een <b>sink</b>.</li>
 <li>Gaat er meer uit dan er in komt, dan zakt het peil. De voorraad geeft af: een <b>source</b>.</li></ul>
+<p>Kijk naar het bad. Eerst komt er evenveel in als er uit gaat. Daarna gaat er een extra kraantje open. De getallen zijn een voorbeeld.</p>
+<div data-uh-anim="badkuip"></div>
 <p>Dezelfde plek kan wisselen. Een jong bos dat groeit, legt koolstof vast: een sink. Brandt hetzelfde bos af, dan komt die koolstof vrij: een source.</p>
 <p>Koolstofatomen verdwijnen nooit. Ze verhuizen alleen van de ene voorraad naar de andere.</p>`,
     meer: `<p>De voorraden verschillen enorm in grootte. In gesteente zit verreweg de meeste koolstof. Daarna volgt de diepe oceaan. De lucht is een van de kleinste voorraden: in de oceaan zit ongeveer veertig keer zoveel.</p>
@@ -70,10 +78,11 @@ export const HULP = {
 <p>Vergelijk het met hout stoken. De koolstof in hout zat een paar tientallen jaren geleden nog in de lucht. Die hoort bij de snelle kringloop. Bij aardolie komt er koolstof bij die al heel lang niet meer meedeed.</p>`
   },
   'k-balans': {
-    snap: `<p>Terug naar de badkuip, nu met de lucht als bad.</p>
-<p>De natuurlijke stromen zijn groot: fotosynthese haalt elk jaar veel CO₂ uit de lucht en dissimilatie brengt ongeveer evenveel terug. Kraan en afvoer zijn in evenwicht. Het peil blijft gelijk.</p>
-<p>De mens zet er een extra kraan bij. Die is klein vergeleken met de natuurlijke stromen. Maar er hoort geen extra afvoer bij. Het peil stijgt dus, elk jaar een beetje.</p>
-<p>De zee en de planten nemen ongeveer de helft van het extra CO₂ op. De andere helft blijft in de lucht.</p>`,
+    snap: `<p>Terug naar de badkuip, nu met de lucht als bad. Bekijk eerst het bad. Lees daarna wat de kranen en de afvoer in het echt zijn.</p>
+<div data-uh-anim="badkuip"></div>
+<ul><li><b>De kraan en de afvoer</b> zijn de natuurlijke stromen. Die zijn groot: dissimilatie brengt elk jaar veel CO₂ in de lucht en fotosynthese haalt er ongeveer evenveel uit. Het peil blijft gelijk.</li>
+<li><b>Het extra kraantje</b> is de mens. Dat kraantje is klein vergeleken met de natuurlijke stromen. Maar er hoort geen extra afvoer bij. Het peil stijgt dus, elk jaar een beetje.</li></ul>
+<p>Op één punt klopt het bad niet. In het bad blijft al het extra water staan. De zee en de planten nemen ongeveer de helft van het extra CO₂ op. De andere helft blijft in de lucht.</p>`,
     meer: `<p>Hoe weten onderzoekers dat het extra CO₂ van fossiele brandstof komt en niet uit een natuurlijke bron?</p>
 <ul><li>Koolstof uit levende planten bevat een klein beetje van een radioactieve soort koolstof. In fossiele brandstof is die na miljoenen jaren helemaal vervallen. Het CO₂ in de lucht bevat er steeds minder van. Er komt dus 'oude' koolstof bij.</li>
 <li>Bij verbranding wordt zuurstof verbruikt. De hoeveelheid O₂ in de lucht daalt precies zoveel als bij de gemeten uitstoot past.</li></ul>`
