@@ -243,7 +243,15 @@ function r1(x){return Math.round(x*10)/10}
 function kies(a){return a[Math.floor(Math.random()*a.length)]}
 function reeks(a,b,s){var r=[];for(var i=a;i<=b+1e-9;i+=s)r.push(Math.round(i*1000)/1000);return r}
 function schud(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),q=a[i];a[i]=a[j];a[j]=q}return a}
-function getal(id){var e=$(id);if(!e)return NaN;var s=e.value.replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)}
+function leesTekst(s){s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,function(m){return '^'+m.split('').map(function(c){return c==='⁻'?'-':'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}).join('')});
+  var m=s.match(/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i);if(!m)return{w:NaN,n:0};
+  return{w:Number(m[1])*Math.pow(10,Number(m[2]||m[3]||0)),n:(m[1].indexOf('.')<0?m[1].replace(/0+$/,''):m[1]).replace(/\D/g,'').replace(/^0+/,'').length}}
+/* Berekende uitkomst (audit Vakinhoud, besluit JT 24-12-2026): vmbo 5 % marge; havo/vwo de juiste waarde afgerond op het aantal getypte cijfers, minstens twee. 0 of het verkeerde teken is nooit goed. */
+function rekenGoed(tekst,a,vwo){var g=leesTekst(tekst),d=Math.abs(g.w-a);if(isNaN(g.w)||!a||g.w*a<=0)return false;
+  if(!vwo)return d<=Math.abs(a)*0.05+1e-9;
+  return d<=0.5*Math.pow(10,Math.floor(Math.log10(Math.abs(a))+1e-9)-Math.max(2,g.n)+1)*(1+1e-9)}
+function getal(id){var e=$(id);return e?leesTekst(e.value).w:NaN}
+function veldGoed(v,id){return Math.abs(getal(id)-v.waarde)<=v.tol+1e-9||(!!v.reken&&rekenGoed($(id).value,v.waarde,S.vwo))}
 function hoofd(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function L4(a,b,c,d,k){return '<line class="'+(k||'lijn')+'" x1="'+r1(a)+'" y1="'+r1(b)+'" x2="'+r1(c)+'" y2="'+r1(d)+'"/>'}
 function T(x,y,s,k,anker){return '<text class="'+(k||'t')+'" x="'+r1(x)+'" y="'+r1(y)+'"'+(anker?' text-anchor="'+anker+'"':'')+'>'+s+'</text>'}
@@ -445,7 +453,7 @@ function maak5(){
     var wat=kies([{n:'Een astronaut met ruimtepak',m:kies([90,100,120])},{n:'Een maanwagentje',m:kies([200,210,250])},{n:'Een zak stenen',m:kies([2.5,5,8])}]),Fz=Math.round(wat.m*p.g*1000)/1000;
     var sc=planeetAchtergrond(p)+'<rect class="f-karton rand" x="250" y="470" width="100" height="80" rx="8"/>'+T(300,515,nl(wat.m)+' kg','t-vet','middle');
     return{scene:sc,tekst:wat.n+' heeft een massa van '+nl(wat.m)+' kg. Het staat op '+p.naam+'.',opdracht:'Bereken de zwaartekracht op '+p.naam+'.',gegevens:[['g op '+p.naam,nl(p.g)+' N/kg']],
-      tip:'Gebruik Fz = m × g met de g van '+p.naam+'.',velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,tol:Math.max(0.01,Fz*0.005)}],
+      tip:'Gebruik Fz = m × g met de g van '+p.naam+'.',velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,reken:1,tol:Math.max(0.01,Fz*0.005)}],
       tips:['Fz = m × g = '+nl(wat.m)+' kg × '+nl(p.g)+' N/kg.'],
       uitleg:['Op '+p.naam+' is g = '+nl(p.g)+' N/kg.','Fz = m × g = '+nl(wat.m)+' kg × '+nl(p.g)+' N/kg = '+nl(Fz)+' N.','Op aarde zou dat '+nl(wat.m*10)+' N zijn. De massa is overal '+nl(wat.m)+' kg.']};
   }
@@ -503,7 +511,7 @@ function maakV1(){
     return{scene:sceneC(uB,'F = '+nl(FB)+' N','u = '+nl(uB)+' cm','veer B'),tekst:'Veer A heeft een veerconstante van '+CA+' N/m. Veer B rekt '+nl(uB)+' cm uit als je er met '+nl(FB)+' N aan trekt.',
       opdracht:'Bereken de veerconstante van veer B. Welke veer is het stugst?',gegevens:[['Veer A','C = '+CA+' N/m'],['Veer B','F = '+nl(FB)+' N bij u = '+nl(uB)+' cm']],
       tip:'Reken de uitrekking eerst om naar meter. Gebruik dan F = C × u, dus C = F ÷ u.',
-      velden:[{label:'Uitrekking van veer B',eenheid:'m',waarde:afr(uB/100),tol:0.0005},{label:'Veerconstante van veer B',eenheid:'N/m',waarde:CB,tol:relTol(CB,0.01,0.5)}],
+      velden:[{label:'Uitrekking van veer B',eenheid:'m',waarde:afr(uB/100),tol:0.0005},{label:'Veerconstante van veer B',eenheid:'N/m',waarde:CB,reken:1,tol:relTol(CB,0.01,0.5)}],
       vragen:[{vraag:'Welke veer is het stugst?',opties:['Veer A','Veer B'],goed:stB?1:0}],
       tips:['Deel door 100: '+nl(uB)+' cm = '+nl(afr(uB/100))+' m.','C = F ÷ u = '+nl(FB)+' N ÷ '+nl(afr(uB/100))+' m.','Hoe groter C, hoe stugger de veer. Vergelijk '+CA+' N/m met jouw antwoord.'],
       uitleg:['u = '+nl(uB)+' cm = '+nl(afr(uB/100))+' m.','C = F ÷ u = '+nl(FB)+' ÷ '+nl(afr(uB/100))+' = '+CB+' N/m.','Veer '+(stB?'B':'A')+' heeft de grootste veerconstante ('+(stB?CB:CA)+' N/m). Die is het stugst.']};
@@ -513,13 +521,13 @@ function maakV1(){
   if(soort==='F')return{scene:sceneC(uCm,'F = ? N','u = '+nl(uCm)+' cm','C = '+C+' N/m'),tekst:'Een veer heeft een veerconstante van '+C+' N/m. Je rekt de veer '+nl(uCm)+' cm uit.',
       opdracht:'Bereken de kracht die daarvoor nodig is.',gegevens:[['Veerconstante C',C+' N/m'],['Uitrekking u',nl(uCm)+' cm']],
       tip:'C staat in N/m. Reken de uitrekking dus eerst om naar meter.',
-      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,tol:relTol(F,0.01,0.01)}],
+      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,reken:1,tol:relTol(F,0.01,0.01)}],
       tips:['Deel door 100: '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u = '+C+' N/m × '+nl(um)+' m.'],
       uitleg:['u = '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u = '+C+' × '+nl(um)+' = '+nl(F)+' N.']};
   if(soort==='C')return{scene:sceneC(uCm,'F = '+nl(F)+' N','u = '+nl(uCm)+' cm','C = ?'),tekst:'Je trekt met '+nl(F)+' N aan een veer. De veer rekt '+nl(uCm)+' cm uit.',
       opdracht:'Bereken de veerconstante in N/m.',gegevens:[['Veerkracht F',nl(F)+' N'],['Uitrekking u',nl(uCm)+' cm']],
       tip:'Reken de uitrekking om naar meter. Gebruik F = C × u, dus C = F ÷ u.',
-      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,0.5)}],
+      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerconstante',eenheid:'N/m',waarde:C,reken:1,tol:relTol(C,0.01,0.5)}],
       tips:['Deel door 100: '+nl(uCm)+' cm = '+nl(um)+' m.','C = F ÷ u = '+nl(F)+' N ÷ '+nl(um)+' m.'],
       uitleg:['u = '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u, dus C = F ÷ u = '+nl(F)+' ÷ '+nl(um)+' = '+C+' N/m.']};
   return{scene:sceneC(uCm,'F = '+nl(F)+' N','u = ?','C = '+C+' N/m'),tekst:'Een veer heeft een veerconstante van '+C+' N/m. Je trekt er met '+nl(F)+' N aan.',
@@ -567,7 +575,7 @@ function maakV2(){
     return{scene:sc2,tekst:'Je meet aan een veer. De metingen staan in het diagram. Daarna hang je er een kracht van '+nl(afr(Fn))+' N aan. Die past niet meer in het diagram.',
       opdracht:'Bepaal de veerconstante en bereken de uitrekking bij '+nl(afr(Fn))+' N.',gegevens:[],
       tip:'Bepaal eerst C met een punt uit het diagram. Gebruik daarna u = F ÷ C.',
-      velden:[{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:(as2[1]/4)/uT+0.5},{label:'Uitrekking bij '+nl(afr(Fn))+' N',eenheid:'m',waarde:uN,tol:relTol(uN,0.05,0.005)}],
+      velden:[{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:(as2[1]/4)/uT+0.5},{label:'Uitrekking bij '+nl(afr(Fn))+' N',eenheid:'m',waarde:uN,reken:1,tol:relTol(uN,0.05,0.005)}],
       tips:['Neem het laatste meetpunt: bij u = '+nl(uT)+' m is F = '+nl(FT)+' N. C = F ÷ u.','u = F ÷ C = '+nl(afr(Fn))+' N ÷ jouw C.'],
       uitleg:['Bij u = '+nl(uT)+' m is F = '+nl(FT)+' N. C = '+nl(FT)+' ÷ '+nl(uT)+' = '+C+' N/m.','u = F ÷ C = '+nl(afr(Fn))+' ÷ '+C+' = '+nl(uN)+' m.']};
   }
@@ -591,7 +599,7 @@ function maakV3(){
     return{scene:sc,tekst:'Onder de laadbak van een bakfiets zitten twee veren. Je zet er een lading van '+m+' kg in. Elke veer draagt de helft. De veren worden '+nl(u)+' cm ingedrukt.',
       opdracht:'Bereken de veerconstante van één veer.',gegevens:[['Massa lading',m+' kg'],['Ingedrukt',nl(u)+' cm'],['g',nl(g)+' N/kg']],
       tip:'Bereken eerst de zwaartekracht. Elke veer draagt de helft. Indrukken werkt net als uitrekken: F = C × u.',
-      velden:[{label:'Zwaartekracht op de lading',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Kracht op één veer',eenheid:'N',waarde:Fv,tol:relTol(Fv,0.005,0.1)},{label:'Veerconstante van één veer',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,1)}],
+      velden:[{label:'Zwaartekracht op de lading',eenheid:'N',waarde:Fz,reken:1,tol:relTol(Fz,0.005,0.1)},{label:'Kracht op één veer',eenheid:'N',waarde:Fv,reken:1,tol:relTol(Fv,0.005,0.1)},{label:'Veerconstante van één veer',eenheid:'N/m',waarde:C,reken:1,tol:relTol(C,0.01,1)}],
       tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','Twee veren delen de kracht: deel door 2.','u = '+nl(u)+' cm = '+nl(afr(u/100))+' m. C = F ÷ u.'],
       uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','Per veer: '+nl(Fz)+' ÷ 2 = '+nl(Fv)+' N.','C = '+nl(Fv)+' ÷ '+nl(afr(u/100))+' ≈ '+C+' N/m.']};
   }
@@ -602,7 +610,7 @@ function maakV3(){
     return{scene:sc2,tekst:'Een springer van '+m+' kg maakt een bungeesprong. Na het op en neer gaan hangt hij stil. Het koord is dan '+u+' m langer dan zonder springer.',
       opdracht:'Bereken de veerconstante van het koord en beantwoord de vraag.',gegevens:[['Massa',m+' kg'],['Uitrekking bij stilhangen',u+' m'],['g',nl(g)+' N/kg']],
       tip:'Hangt de springer stil, dan is de veerkracht even groot als de zwaartekracht.',
-      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,0.05)}],
+      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,reken:1,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,reken:1,tol:relTol(C,0.01,0.05)}],
       vragen:[{vraag:'Tijdens de sprong rekt het koord veel verder uit. Daarna schiet de springer weer omhoog. '+LAAG.vraag,opties:LAAG.opties,goed:0}],
       tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','Stil: F<sub>v</sub> = F<sub>z</sub>. C = F ÷ u = F<sub>z</sub> ÷ '+u+' m.','In het laagste punt is het koord verder uitgerekt dan bij stilhangen. Dan is ook de veerkracht groter. Daarom gaat de springer weer omhoog.'],
       uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','Bij stilhangen is F<sub>v</sub> = F<sub>z</sub>. C = '+nl(Fz)+' ÷ '+u+' = '+nl(C,1)+' N/m.','In het laagste punt is u groter, dus F<sub>v</sub> = C × u is groter dan F<sub>z</sub>. De resulterende kracht wijst omhoog: de springer gaat weer omhoog.']};
@@ -615,7 +623,7 @@ function maakV3(){
     return{scene:sc3,tekst:'Je staat stil op een trampoline. Je massa is '+m+' kg. Het doek zakt '+nl(u)+' cm in. Neem aan dat het doek met de veren werkt als één grote veer.',
       opdracht:'Bereken de veerconstante van de trampoline en beantwoord de vraag.',gegevens:[['Massa',m+' kg'],['Inzakken bij stilstaan',nl(u)+' cm'],['g',nl(g)+' N/kg']],
       tip:'Sta je stil, dan is de veerkracht omhoog even groot als de zwaartekracht.',
-      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,1)}],
+      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,reken:1,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,reken:1,tol:relTol(C,0.01,1)}],
       vragen:[{vraag:'Je landt na een hoge sprong. Het doek zakt veel verder in en je wordt weer omhooggeduwd. '+LAAG.vraag,opties:LAAG.opties,goed:0}],
       tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','u = '+nl(u)+' cm = '+nl(afr(u/100))+' m. C = F<sub>z</sub> ÷ u.','Het doek zakt verder in dan bij stilstaan. Dan is de veerkracht ook groter. Het doek moet je afremmen én weer omhoog duwen.'],
       uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','C = '+nl(Fz)+' ÷ '+nl(afr(u/100))+' ≈ '+C+' N/m.','In het laagste punt is de uitrekking groter, dus is de veerkracht groter dan de zwaartekracht. Daardoor ga je weer omhoog.']};
@@ -627,7 +635,7 @@ function maakV3(){
   return{scene:sc4,tekst:'In een knikkerschieter zit een veer met een veerconstante van '+C+' N/m. Je drukt de veer '+nl(u)+' cm in en houdt hem vast.',
     opdracht:'Bereken de veerkracht en beantwoord de vraag.',gegevens:[['Veerconstante',C+' N/m'],['Ingedrukt',nl(u)+' cm']],
     tip:'Indrukken werkt net als uitrekken. Reken de centimeters om naar meter.',
-    velden:[{label:'Ingedrukt',eenheid:'m',waarde:afr(u/100),tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,tol:relTol(F,0.01,0.01)}],
+    velden:[{label:'Ingedrukt',eenheid:'m',waarde:afr(u/100),tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,reken:1,tol:relTol(F,0.01,0.01)}],
     vragen:[{vraag:'Je laat los. De veer duwt de knikker weg en wordt steeds minder ingedrukt. Wat gebeurt er met de veerkracht?',opties:['Die wordt kleiner.','Die blijft gelijk.','Die wordt groter.'],goed:0}],
     tips:['Deel door 100: '+nl(u)+' cm = '+nl(afr(u/100))+' m.','F = C × u = '+C+' × '+nl(afr(u/100))+'.','F = C × u: wordt u kleiner, dan wordt F ook kleiner.'],
     uitleg:['u = '+nl(u)+' cm = '+nl(afr(u/100))+' m.','F = C × u = '+C+' × '+nl(afr(u/100))+' = '+nl(F)+' N.','Tijdens het lanceren wordt u kleiner. Daardoor wordt de veerkracht ook kleiner.']};
@@ -885,7 +893,7 @@ function fout(fbId,tekst){S.fout=true;var fb=$(fbId);fb.className='fb bad';fb.in
 function controleerStap(k){
   if(S.klaar)return;var s=stappen(S.taak)[k],w=getal('in'+k),fb=$('fb'+k);
   if(isNaN(w)){fb.className='fb hint';fb.textContent='Vul eerst een getal in.';return}
-  if(Math.abs(w-s.v.waarde)>s.v.tol+1e-9)return fout('fb'+k,(S.taak.tips[k]||'Kijk nog eens goed.'));
+  if(!veldGoed(s.v,'in'+k))return fout('fb'+k,(S.taak.tips[k]||'Kijk nog eens goed.'));
   S.ant[k]=$('in'+k).value;volgendeStap(k);
 }
 function kiesStap(k,i,b){
@@ -909,7 +917,7 @@ function controleer(){
   if(!S.zelf){var k=S.stap;if(st[k]&&st[k].soort==='veld')controleerStap(k);return}
   for(var i=0;i<st.length;i++){if(st[i].soort==='veld'&&isNaN(getal('in'+i))){fb.className='fb hint';fb.textContent='Vul eerst alle vakjes in.';return}}
   if(S.keuzes.some(function(x){return x===null})){fb.className='fb hint';fb.textContent='Kies eerst bij elke vraag een antwoord.';return}
-  st.forEach(function(s,k){if(s.soort==='veld'){S.ant[k]=$('in'+k).value;c.push([s.v.label,Math.abs(getal('in'+k)-s.v.waarde)<=s.v.tol+1e-9])}
+  st.forEach(function(s,k){if(s.soort==='veld'){S.ant[k]=$('in'+k).value;c.push([s.v.label,veldGoed(s.v,'in'+k)])}
     else c.push([(t.vragen.length>1?'Vraag '+(s.j+1):'Antwoord'),S.keuzes[s.j]===s.v.goed])});
   if(c.every(function(x){return x[1]}))return klaarGoed();
   var eerste=0;while(c[eerste][1])eerste++;

@@ -14777,6 +14777,67 @@
     ]
   },
   {
+    "id": "krachten-geluid-afronden",
+    "publicatiedatum": null,
+    "titel": "Veren, Krachten samenstellen en Geluid: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. Op het vmbo is de marge 5 procent. Op havo en vwo telt de juiste waarde, afgerond op het aantal cijfers dat je typt. Je mag ook 6,4·10³ typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2398
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "binas-7e-waarden-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
+    "omschrijving": "De vormingswarmten van ammoniak en stikstofdioxide en de band-gaps van galliumarsenide en diamant zijn nu gelijk aan Binas (7e editie). Zo krijg je met je eigen Binas hetzelfde antwoord als het lab.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Energie bij reacties en Energiebanden",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2399
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/model.js",
+      "natuurkunde/energiebanden/model.js"
+    ]
+  },
+  {
+    "id": "titreren-massa-afronden",
+    "publicatiedatum": null,
+    "titel": "Titreren en Massa: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten, zoals het aantal mmol, de concentratie en de massa uit een massaverhouding, telt een goed afgerond antwoord nu goed. De marge is 5 procent. Aflezen van de buret en het optellen van atoommassa's blijven precies.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Titreren en Massa en massapercentage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2400
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "scheikunde/massalab.html"
+    ]
+  },
+  {
     "id": "frans-literaire-begrippen",
     "publicatiedatum": null,
     "titel": "Nieuw bij Frans: Literaire begrippen",

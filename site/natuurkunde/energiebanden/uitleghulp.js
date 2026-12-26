@@ -77,16 +77,16 @@ export const HULP = {
   },
   'gh-isolator': {
     snap: `<p>Denk weer aan de zaal met stoelen. Bij diamant is de zaal beneden helemaal vol. Niemand kan opschuiven. Er is wel een leeg balkon, maar dat ligt heel hoog en er is geen trap.</p>
-<p>Het balkon is de geleidingsband. De hoogte ernaartoe is de gap: 5,5 eV.</p>
+<p>Het balkon is de geleidingsband. De hoogte ernaartoe is de gap: 5,3 eV.</p>
 <p>Is dat veel? Vergelijk het met wat er beschikbaar is.</p>
 <div class="tabelvak"><table><thead><tr><th>bron van energie</th><th>energie per elektron</th></tr></thead><tbody>
 <tr><td>warmte bij kamertemperatuur, gemiddeld</td><td>ongeveer 0,03 eV</td></tr>
-<tr><td>nodig bij diamant</td><td>5,5 eV in één keer</td></tr></tbody></table></div>
+<tr><td>nodig bij diamant</td><td>5,3 eV in één keer</td></tr></tbody></table></div>
 <p>Een elektron kan de energie niet opsparen. Het moet de sprong in één keer maken. Dat lukt bijna nooit.</p>`,
     meer: `<p>De grote gap verklaart ook waarom een diamant doorzichtig is.</p>
 <p>Licht bestaat uit fotonen. Een foton van zichtbaar licht heeft een energie tussen ongeveer 1,7 en 3,3 eV. Dat is minder dan de gap van diamant.</p>
 <p>Zo’n foton kan geen elektron naar de geleidingsband brengen. Het wordt dus niet opgenomen en gaat er gewoon doorheen.</p>
-<p>Voor ultraviolet licht met een korte golflengte ligt dat anders. Die fotonen hebben meer dan 5,5 eV. Daarvoor is diamant ondoorzichtig.</p>
+<p>Voor ultraviolet licht met een korte golflengte ligt dat anders. Die fotonen hebben meer dan 5,3 eV. Daarvoor is diamant ondoorzichtig.</p>
 <p>Bij een metaal is het precies omgekeerd. Daar zijn overal lege toestanden vlakbij. Elk foton kan worden opgenomen. Een metaal laat daarom geen licht door.</p>`
   },
   'gh-halfgeleider': {
@@ -94,7 +94,7 @@ export const HULP = {
 <div class="tabelvak"><table><thead><tr><th>stof</th><th>gap</th><th>geleidt?</th></tr></thead><tbody>
 <tr><td>natrium</td><td>geen</td><td>goed</td></tr>
 <tr><td>silicium</td><td>1,1 eV</td><td>een beetje</td></tr>
-<tr><td>diamant</td><td>5,5 eV</td><td>bijna niet</td></tr></tbody></table></div>
+<tr><td>diamant</td><td>5,3 eV</td><td>bijna niet</td></tr></tbody></table></div>
 <p>Warmte verdeelt haar energie niet eerlijk. De meeste elektronen krijgen heel weinig. Een enkel elektron krijgt toevallig veel.</p>
 <p>Bij silicium is 1,1 eV af en toe haalbaar. Er zijn zo veel elektronen dat het toch geregeld lukt. Bij diamant is de sprong vijf keer zo groot. Dat lukt zo zelden dat je er niets van merkt.</p>`,
     meer: `<p>Springt een elektron naar de geleidingsband, dan laat het in de valentieband een lege plek achter. Die lege plek heet een <b>gat</b>.</p>

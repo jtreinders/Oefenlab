@@ -286,7 +286,20 @@ export const HULP = {
 <p>De getallen zijn een voorbeeld. Hier bewegen de deeltjes wél, elk met 0,6·c. Daardoor hebben zij en de fotonen meer energie dan 0,511 MeV. De impuls staat in MeV/c: bij een foton is dat zijn energie gedeeld door c.</p>
 <p>Een PET-scanner gebruikt die twee fotonen. Ze komen tegelijk aan bij twee detectoren die tegenover elkaar staan. De plek waar ze ontstonden, ligt op de lijn daartussen.</p>`
   },
-  'bw-omkeren': { geen: 'Wacht op een antwoord van JT over de vakinhoud (issue #2344: het omgekeerde van bètamin-verval en K-vangst). Daarna volgt de hulptekst.' },
+  'bw-omkeren': {
+    snap: `<p>Omkeren is de film achteruit afspelen. Wat rechts van de pijl stond, komt links. Wat links stond, komt rechts. De deeltjes zelf blijven precies dezelfde: er verandert geen deeltje in een antideeltje.</p>
+<p>Een voorbeeld met een ander proces. Een proton en een neutron smelten samen tot een deuteriumkern. Daarbij komt een foton vrij:</p>
+<p class="uh-som">p + n → d + γ</p>
+<p>Omgekeerd wordt dat:</p>
+<p class="uh-som">d + γ → p + n</p>
+<p>Een foton slaat de deuteriumkern uit elkaar.</p>
+<p>De behoudswetten hoef je niet opnieuw te controleren. Klopten lading, baryongetal en leptongetal de ene kant op, dan kloppen ze de andere kant op ook. Je hebt alleen links en rechts verwisseld.</p>`,
+    meer: `<p>Dat een proces omgekeerd <b>kan</b>, betekent niet dat het even vaak gebeurt. Twee dingen maken het verschil.</p>
+<p><b>Energie.</b> Bij het samensmelten van een proton en een neutron komt 2,2 MeV vrij. Voor het omgekeerde moet het foton dus minstens 2,2 MeV meebrengen. Een foton met minder energie doet niets.</p>
+<p><b>Elkaar vinden.</b> Een deeltje dat vervalt, doet dat in zijn eentje. Voor het omgekeerde moeten alle deeltjes tegelijk op dezelfde plek zijn. Bij twee deeltjes lukt dat nog. Bij drie deeltjes, waarvan één een antineutrino dat bijna nergens op reageert, gebeurt het in de praktijk vrijwel nooit.</p>
+<p>Daarom zie je in de natuur wel bètamin-verval, maar niet het zuivere omgekeerde daarvan. Een proton en een elektron worden wel op een andere manier een neutron. Dat zie je in de volgende stap.</p>`,
+    voorkennis: [{ stap: 'bw-leptongetal', tekst: 'Leptongetal en het neutrino', waarom: 'Daar staat waarom er bij bètaverval een antineutrino ontstaat.' }]
+  },
   'bw-kruising': {
     snap: `<p>Kruisen gaat in drie handelingen.</p>
 <ol><li>Kies één deeltje.</li>
