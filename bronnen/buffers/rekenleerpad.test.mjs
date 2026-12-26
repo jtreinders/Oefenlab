@@ -2,3 +2,4 @@ import test from 'node:test';import assert from 'node:assert/strict';import {mak
 for(const level of [1,2,3])test(`niveau ${level}: 400 vragen`,()=>{for(let i=0;i<400;i++){const q=makeQuestion(level,()=>((i*73+17)%401)/401);assert.ok(Number.isFinite(q.answer)&&q.answer>0);assert.ok(checkAnswer(q,String(q.answer)).ok);assert.equal(q.steps.at(-1)[2],'answer')}});
 test('notatie invoer',()=>{assert.equal(parseAnswer('1,5e-5'),.000015);assert.ok(Math.abs(parseAnswer('1,5 × 10^-5')-.000015)<1e-17);assert.ok(Number.isNaN(parseAnswer('')))});
 test('verkeerde exponent afgekeurd',()=>{const q=makeQuestion(1,()=>.3);assert.ok(!checkAnswer(q,String(q.answer*10)).ok)});
+test('macht van tien met hoge cijfertjes, zoals het lab zelf schrijft',()=>{assert.ok(Math.abs(parseAnswer('1,0·10⁻⁷')-1e-7)<1e-20);assert.ok(Math.abs(parseAnswer('3,4·10⁻²')-.034)<1e-12);assert.equal(parseAnswer('2,5 × 10³'),2500);assert.ok(Number.isNaN(parseAnswer('10⁻')));});

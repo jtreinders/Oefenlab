@@ -15225,5 +15225,26 @@
     "bewijsbestanden": [
       "natuurkunde/bewegingslab/app.js"
     ]
+  },
+  {
+    "id": "water-honderdpunt-veren-voorspellen",
+    "publicatiedatum": null,
+    "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
+    "omschrijving": "In Water telt bij de vraag naar het honderdpunt nu 'in kokend water' goed. Je mag de eenheid achter je antwoord typen, zoals 100 °C. In Veren en krachtmeters klopt het antwoord bij 'Bereken de uitrekking' nu met de gegeven getallen. In Buffers telt een antwoord als 1,0·10⁻⁷ nu goed.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2428
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "scheikunde/buffers/rekenleerpad.js"
+    ]
   }
 ]

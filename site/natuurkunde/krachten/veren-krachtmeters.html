@@ -340,15 +340,16 @@ function meetreeksTekst(R){
 function maak2(){
   var soort=kies(['aflezen','kracht','evenredig','stug','stug']);
   if(soort==='evenredig'){
-    var c=kies([0.5,0.8,1.2,1.5,2]),F1=kies([1,1.5,2,2.5]),k=kies([2,3,4,0.5]),F2=F1*k,u1=r1(F1*c),u2=r1(F2*c),L0=10;
-    if(u2>11||u2<0.5)return maak2();
+    var c=kies([0.5,0.8,1.2,1.5,2]),F1=kies([1,1.5,2,2.5]),k=kies([2,3,4,0.5]),F2=F1*k,u1=r1(F1*c),u2=Math.round(k*u1*100)/100,L0=10;
+    /* De gegeven uitrekking is niet afgerond: het antwoord is precies k × de gegeven waarde (audit Vakinhoud, #2270). */
+    if(Math.abs(F1*c-u1)>1e-9||u2>11||u2<0.5)return maak2();
     var sc=statief(200)+'<rect class="f-staal rand" x="64" y="40" width="420" height="10"/>'+L4(380,50,380,Y0)+veerPad(200,Y0,Y0+(L0+u1)*PX,24)+gewichten(200,Y0+(L0+u1)*PX,0,'')+T(200,Y0+(L0+u1)*PX+30,nl(F1)+' N','t-vet','middle')+T(200,Y0+(L0+u1)*PX+50,'uitrekking '+nl(u1,1)+' cm','t','middle')+
       veerPad(380,Y0,Y0+(L0+u2)*PX,24)+T(380,Y0+(L0+u2)*PX+24,nl(F2)+' N','t-vet','middle')+T(380,Y0+(L0+u2)*PX+44,'uitrekking ?','t','middle');
-    return{scene:sc,tekst:'Aan een veer hangt een kracht van '+nl(F1)+' N. De uitrekking is '+nl(u1,1)+' cm. Daarna hang je er '+nl(F2)+' N aan. Het verband is recht evenredig.',
+    return{scene:sc,tekst:'Aan een veer hangt een gewicht van '+nl(F1)+' N. De uitrekking is '+nl(u1,1)+' cm. Daarna hang je er een gewicht van '+nl(F2)+' N aan. Het verband is recht evenredig.',
       opdracht:'Bereken de uitrekking bij '+nl(F2)+' N.',gegevens:[],tip:'Hoeveel keer zo groot wordt de kracht? Dan wordt de uitrekking ook zoveel keer zo groot.',
       velden:[{label:'Uitrekking bij '+nl(F2)+' N',eenheid:'cm',waarde:u2,tol:0.05}],
       tips:['De kracht wordt '+nl(k)+' keer zo groot ('+nl(F2)+' N ÷ '+nl(F1)+' N = '+nl(k)+'). Vermenigvuldig de uitrekking ook met '+nl(k)+'.'],
-      uitleg:['De kracht wordt '+nl(F2)+' ÷ '+nl(F1)+' = '+nl(k)+' keer zo groot.','Bij een recht evenredig verband wordt de uitrekking dan ook '+nl(k)+' keer zo groot.','Uitrekking = '+nl(k)+' × '+nl(u1,1)+' cm = '+nl(u2,1)+' cm.']};
+      uitleg:['De kracht wordt '+nl(F2)+' ÷ '+nl(F1)+' = '+nl(k)+' keer zo groot.','Bij een recht evenredig verband wordt de uitrekking dan ook '+nl(k)+' keer zo groot.','Uitrekking = '+nl(k)+' × '+nl(u1,1)+' cm = '+nl(u2,Math.abs(u2*10-Math.round(u2*10))<1e-9?1:2)+' cm.']};
   }
   if(soort==='stug'){
     var cs=schud([kies([0.5,0.6,0.8]),kies([1.5,2,2.5])]),A=cs[0],B=cs[1],stug=A<B?0:1,slap=1-stug;
