@@ -15014,5 +15014,25 @@
       "aardrijkskunde/vulkanen/lab.js",
       "aardrijkskunde/vulkanen/inhoud.js"
     ]
+  },
+  {
+    "id": "grondstof-tot-product-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Van grondstof tot product: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over mijnbouw, de productieketen en recyclen. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/grondstof-tot-product/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2447
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/grondstof-tot-product/inhoud.js",
+      "aardrijkskunde/grondstof-tot-product/uitleghulp.js"
+    ]
   }
 ]
