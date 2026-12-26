@@ -244,7 +244,9 @@ function kies(a){return a[Math.floor(Math.random()*a.length)]}
 function reeks(a,b,s){var r=[];for(var i=a;i<=b+1e-9;i+=s)r.push(Math.round(i*1000)/1000);return r}
 function schud(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),q=a[i];a[i]=a[j];a[j]=q}return a}
 function leesTekst(s){s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,function(m){return '^'+m.split('').map(function(c){return c==='⁻'?'-':'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}).join('')});
-  var m=s.match(/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i);if(!m)return{w:NaN,n:0};
+  var re=/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i,m=s.match(re);
+  if(!m)m=s.replace(/[a-zA-ZµΩ°%](?:[a-zA-Z\/·]|\^-?\d+)*$/,'').match(re); /* een eenheid achter het getal mag: 780 N */
+  if(!m)return{w:NaN,n:0};
   return{w:Number(m[1])*Math.pow(10,Number(m[2]||m[3]||0)),n:(m[1].indexOf('.')<0?m[1].replace(/0+$/,''):m[1]).replace(/\D/g,'').replace(/^0+/,'').length}}
 /* Berekende uitkomst (audit Vakinhoud, besluit JT 24-12-2026): vmbo 5 % marge; havo/vwo de juiste waarde afgerond op het aantal getypte cijfers, minstens twee. 0 of het verkeerde teken is nooit goed. */
 function rekenGoed(tekst,a,vwo){var g=leesTekst(tekst),d=Math.abs(g.w-a);if(isNaN(g.w)||!a||g.w*a<=0)return false;
