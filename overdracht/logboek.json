@@ -15016,6 +15016,168 @@
     ]
   },
   {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "homepage-sneller-laden",
+    "publicatiedatum": null,
+    "titel": "Oefenmateriaal sneller vinden",
+    "omschrijving": "De startpagina gebruikt minder data. Ook bij het zoeken en wisselen van vakken doet de pagina minder dubbel werk.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      2381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js"
+    ]
+  },
+  {
+    "id": "rijm-en-vorm",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rijm en vorm in gedichten",
+    "omschrijving": "Nieuw lab bij Nederlands: herken eindrijm, het rijmschema (gepaard, gekruist en omarmend), beginrijm, strofen, het kwatrijn en het sonnet. Bij Vrij proberen zet je zelf rijmletters bij echte oude gedichten van onder anderen Heije, Van Alphen en Swarth, in moderne spelling.",
+    "vak": "nederlands",
+    "lab": "nederlands/rijm-en-vorm/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2435
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/rijm-en-vorm/index.html",
+      "nederlands/rijm-en-vorm/data.js"
+    ]
+  },
+  {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": null,
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2444
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/ziekmakers.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
+    "id": "hormonen-signalen",
+    "publicatiedatum": null,
+    "titel": "Hormonen: cyclus en signalen",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2449
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/signalen.js",
+      "biologie/hormonen/inhoud.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
+    "id": "hoogwater-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2437
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/inhoud.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Van berg tot zandkorrel: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over verwering, erosie, gletsjers en gesteente. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2436
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/inhoud.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "waterbalans-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Waterbalans en watertekort: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over grondwater, verzilting, stuwdammen en soorten tekort. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2438
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/inhoud.js",
+      "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
     "id": "de-stad-dieper-20261227",
     "publicatiedatum": null,
     "titel": "De stad: meer uitleg en hulpknoppen",

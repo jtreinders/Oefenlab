@@ -62,3 +62,18 @@ export function stress({ duur = 'kort', rem = true } = {}) {
   }
   return uit;
 }
+
+/* ---------- de cyclus: vier hormonen in 28 dagen (relatieve hoeveelheden, voorbeeldwaarden) ----------
+   gewoon; pil = hormonen van buiten remmen de hypofyse; geenpiek = geen LH-piek, dus geen eisprong;
+   zwanger = het gele lichaam blijft bestaan. De volgorde en de vorm kloppen, de hoogten zijn gekozen. */
+export const CYCLUS = { gewoon: 'gewone cyclus', geenpiek: 'geen LH-piek', zwanger: 'zwangerschap', pil: 'combinatiepil' };
+const piek = (d, m, b) => Math.exp(-(((d - m) / b) ** 2)), trap = (d, a, b) => { const x = klem((d - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+export function cyclus(soort = 'gewoon') {
+  return Array.from({ length: 281 }, (_, i) => {
+    const d = i / 10; if (soort === 'pil') return { d, fsh: .45, lh: .35, o: .4, p: .15 };
+    const ei = soort !== 'geenpiek', blijf = soort === 'zwanger' && d >= 21 ? 1 : 0, geel = ei ? Math.max(piek(d, 21, 4), blijf) * trap(d, 14, 16.5) : 0;
+    return { d, fsh: .55 + .85 * piek(d, 3, 4) + (ei ? 1.3 * piek(d, 14, .9) : 0) + (ei && !blijf ? .5 * trap(d, 26, 28) : 0), lh: .5 + .25 * trap(d, 4, 12) + (ei ? 4.6 * piek(d, 14, .85) : 0) - .2 * geel, o: .35 + (d < 12.8 ? 3.6 * piek(d, 12.8, 3.6) : 3.6 * piek(d, 12.8, ei ? 1.8 : 4)) + 1.9 * geel, p: .12 + 4.3 * geel };
+  });
+}
+/** Terugkoppeling van de eierstok op de hypofyse: 'plus', 'min' of 'zwak'. */
+export function terug(soort, d) { if (soort === 'pil') return 'min'; if (soort !== 'geenpiek' && d >= 12 && d <= 14.6) return 'plus'; const q = cyclus(soort)[Math.round(d * 10)]; return q.o + q.p > 1 ? 'min' : 'zwak'; }
