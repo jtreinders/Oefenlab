@@ -1,6 +1,6 @@
 import { tekenDichtbij, ZIN, cijfer } from './dichtbij.js';
 import { M, IDS, WINTERS, GASPRIJS, START, SPAAR, nieuw, gas, binnen, koop, terug, winter, beste } from './model.js';
-const $ = s => document.querySelector(s), nl = x => Math.round(x).toLocaleString('nl-NL'), eur = x => '€ ' + nl(x);
+const $ = s => document.querySelector(s), nl = x => Math.round(x).toLocaleString('nl-NL').replace(/\./g,'\u00a0'), eur = x => '€ ' + nl(x);
 const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hv = false, S, fase = 'kies', cam = false, lens = [250, 330], gezien = {}, hand = null, stil = false, W = null, sneeuw = 0;
 try { hv = localStorage.getItem('warmhuis-niveau') === 'hv'; } catch (e) {}

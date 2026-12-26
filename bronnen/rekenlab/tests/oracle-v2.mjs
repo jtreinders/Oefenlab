@@ -23,7 +23,7 @@ export function oracle(q){
  if(id==='b.recognize')return str(f(`${d.n}/${d.d}`));
  if(id==='b.simplify'){
   const reduced=f(`${d.n}/${d.d}`),breuk=reduced.join('/');
-  if(q.generatorVersion!=='2.30.0'||q.tier<4)return breuk;
+  if(!d.fields?.some(field=>field.id==='deler'))return breuk;
   const keuze=d.fields.find(field=>field.id==='voorstel');
   const voorstel=keuze?keuze.options.find(option=>compare(f(option),reduced)===0):q.prompt.match(/ als (\d+\/\d+)/)[1];
   return {breuk,deler:String(gcd(...voorstel.split('/').map(BigInt))),...(keuze?{voorstel}:{})};

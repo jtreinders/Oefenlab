@@ -2,6 +2,13 @@
  * SI intern: J, kg, m³. Geldige getallen moeten eindig en positief zijn.
  * Dit model geeft geen empirische materiaalwaarden: leerlingopgaven leveren data.
  */
+// Afrondregel havo/vwo (besluit JT 24-12-2026): de juiste waarde, afgerond op het aantal getypte cijfers (minstens twee), telt goed.
+// Nooit bij 0 of het verkeerde teken. Zelfde regel als site/gedeeld/nakijken.js (significantGoed).
+const significantGoed=(antwoord,waarde)=>{
+ if(!Number.isFinite(waarde)||!Number.isFinite(antwoord)||!antwoord||waarde*antwoord<=0)return false;
+ const cijfers=Math.max(2,Math.abs(waarde).toExponential(11).split('e')[0].replace('.','').replace(/0+$/,'').length);
+ return Math.abs(waarde-antwoord)<=.5*10**(Math.floor(Math.log10(Math.abs(antwoord))+1e-12)-cijfers+1)*(1+1e-9);
+};
 function positive(value,name){
  if(typeof value!=="number"||!Number.isFinite(value)||value<=0)
    throw new RangeError(name+" moet een positief eindig getal zijn.");
@@ -51,7 +58,7 @@ export function chainEfficiency(stages){
 export function assessCalculation(value,expected,{relativeTolerance=0.005}={}){
  if(typeof value!=="number"||!Number.isFinite(value)||!Number.isFinite(expected))return {correct:false,reason:"Gebruik een geldig getal."};
  if(relativeTolerance<0||relativeTolerance>=1)throw new RangeError("Ongeldige tolerantie.");
- const correct=Math.abs(value-expected)<=Math.max(1e-10,Math.abs(expected)*relativeTolerance);
+ const correct=Math.abs(value-expected)<=Math.max(1e-10,Math.abs(expected)*relativeTolerance)||significantGoed(expected,value);
  return {correct,reason:correct?"Uitkomst klopt binnen de afrondingsmarge.":"Controleer de formule, eenheden en eventuele omzettingen."};
 }
 export function parseDutchNumber(text){

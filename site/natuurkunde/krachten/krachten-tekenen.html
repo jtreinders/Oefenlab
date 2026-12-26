@@ -1121,7 +1121,9 @@ function uitwerking(){
 }
 function sluitAf(){S.klaar=true;$('controleer').disabled=true;$('controleer').className='knop';$('volgende').className='knop hoofd';$('toon').hidden=true;$('doevoor').hidden=S.modus!=='uitleg';tekenPunt();tekenPijl();score()}
 
-function getal(id){var s=$(id).value.replace(',','.').trim(),n=Number(s);return s!==''&&Number.isFinite(n)?n:NaN}
+function getal(id){var s=$(id).value.replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.'),re=/^-?(?:\d+\.?\d*|\.\d+)$/;
+  if(!re.test(s))s=s.replace(/[a-zA-Z°%][a-zA-Z\/²]*$/,''); /* een eenheid achter het getal mag: 30 N of 2,5 cm */
+  return re.test(s)?Number(s):NaN}
 function uitwerkingMeet(){var t=S.taak;return '<ul class="uitleg"><li>De pijl is '+nl(t.mm/10,1)+' cm lang.</li><li>Kracht: '+nl(t.mm/10,1)+' cm × '+nl(t.schaal)+' N per cm = '+nl(t.F)+' N.</li><li>Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.</li><li>'+t.puntHint+'</li></ul>'}
 function chips(c){return '<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>'}
 function controleerMeet(){

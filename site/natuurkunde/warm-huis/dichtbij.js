@@ -1,6 +1,6 @@
 // Detail: hoe gaat de warmte door een muur of een raam? Warmte is een pijl, lucht en gas zijn bolletjes die op hun plek blijven of rondgaan.
 import { doorsnede } from './model.js';
-const L = '#1d211c', MUUR = [150, 240, 360, 450], nl = (x, d = 0) => x.toLocaleString('nl-NL', { maximumFractionDigits: d });
+const L = '#1d211c', MUUR = [150, 240, 360, 450], nl = (x, d = 0) => x.toLocaleString('nl-NL', { maximumFractionDigits: d }).replace(/\./g,'\u00a0');
 const kleur = t => { const k = Math.max(0, Math.min(1, t / 20)); return `rgb(${Math.round(70 + 170 * k)},${Math.round(130 - 20 * k)},${Math.round(200 - 140 * k)})`; };
 const pijl = (x0, x1, y, h, fase) => { const kop = Math.max(14, h * .55), n = 6; let s = ''; for (let i = 0; i < n; i++) { const k = (i + fase % 1) / n, x = x0 + 6 + (x1 - x0 - kop - 18) * k; s += `<path d="M${x} ${y - h / 2 + 1}l${Math.min(9, h / 2)} ${h / 2 - 1}l${-Math.min(9, h / 2)} ${h / 2 - 1}" fill="none" stroke="#fff" stroke-width="2" opacity="${(.9 - .5 * k).toFixed(2)}"/>`; } return `<path d="M${x0} ${y - h / 2}H${x1 - kop}V${y - h / 2 - 7}L${x1} ${y}L${x1 - kop} ${y + h / 2 + 7}V${y + h / 2}H${x0}Z" fill="#e8542f" stroke="${L}" stroke-width="1.5" opacity=".88"/>${s}`; };
 const bol = (x, y, r, t) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${kleur(t)}" stroke="${L}" stroke-width="1"/>`;

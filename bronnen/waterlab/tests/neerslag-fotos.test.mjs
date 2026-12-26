@@ -8,7 +8,7 @@ const src=readFileSync(new URL('waterlab.js',dir),'utf8');
 const extract=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert.ok(i>=0&&j>i,[a,b]);return src.slice(i,j);};
 const nodes=new Map();
 const $=s=>{if(!nodes.has(s))nodes.set(s,{});return nodes.get(s);};
-const context=createContext({$,document:{querySelectorAll:()=>[]},V:{ns:{licht:null},namen:true},GRIJS:'#333',OND:'neerslag',
+const context=createContext({$,UitlegHulp:{html:()=>'',koppel(){}},HULP:{},SPEEL:null,document:{querySelectorAll:()=>[],addEventListener(){}},V:{ns:{licht:null},namen:true},GRIJS:'#333',OND:'neerslag',
   klem:(x,a,b)=>Math.max(a,Math.min(x,b)),zetBeeld:()=>{},tekenScene:()=>{},zetCaption:()=>{},
   vrijKop:()=>'<section>',ondNav:()=>'',kiesOnderdeelSelect:()=>'',bindOnderdeel:()=>{},bindNav:()=>{},renderVrij:()=>{}});
 runInContext(extract('const OVERGANGEN =','const STOFFEN =')+

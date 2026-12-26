@@ -1,6 +1,11 @@
 /* Genen aan en uit — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { methylAnimatie } from './methylpatroon.js';
+
+/* Animatie bij Doorgeven: een enzym zet de methylgroepen bij op de nieuwe streng (zie ./methylpatroon.js). Een eigen basenvolgorde, niet die van het labbeeld. */
+methylAnimatie('methylpatroon');
+
 export const HULP = {
   /* ---------- Genexpressie ---------- */
   'g-zelfde': {
@@ -294,7 +299,9 @@ export const HULP = {
 <li>Een enzym zoekt plekken waar tegenover een C met een methylgroep een C zonder staat.</li>
 <li>Het zet daar een methylgroep op de nieuwe streng.</li>
 <li>Beide dochtercellen hebben weer het volledige patroon.</li></ol>
-<p>Dit kan doordat de plekken symmetrisch zijn. Tegenover de volgorde CG staat op de andere streng, in de andere richting gelezen, ook CG. Er is dus aan beide kanten een C.</p>`,
+<p>Dit kan doordat de plekken symmetrisch zijn. Tegenover de volgorde CG staat op de andere streng, in de andere richting gelezen, ook CG. Er is dus aan beide kanten een C.</p>
+<p>Kijk hoe het enzym langs het DNA loopt. Het stopt bij elke C van de oude streng. De basenvolgorde is een voorbeeld.</p>
+<div data-uh-anim="methylpatroon"></div>`,
     meer: `<p>Ook de merken op de histonen gaan mee bij een deling. Dat werkt op een vergelijkbare manier.</p>
 <ol><li>Bij het kopiëren laten de oude histonen even los van het DNA.</li>
 <li>Ze worden verdeeld over de twee nieuwe dubbele helices. Elk krijgt ongeveer de helft.</li>

@@ -320,6 +320,12 @@ for(const skill of meetRows){
  coveragePolicies[skill.id]={minContents:4,minStructures:2,allowedStructures:skill.variants};
 }
 export const v228CoveragePolicies={...coveragePolicies};
+// Vanaf 2.31.0 beschrijven de twee hoogste stappen de nieuwe mengopgaven.
+// Maak een nieuwe definitie: oudere snapshots behouden de historische labels.
+skills['rk.v.022']={
+ ...skills['rk.v.022'],
+ tiers:[...skills['rk.v.022'].tiers.slice(0,3),'Geheel in liters of recept schalen','Uit één ingrediënt terugrekenen of recept schalen'],
+};
 const assenbeleid = coveragePolicies['rk.b.005'];
 coveragePolicies['rk.b.005'] = {
  ...assenbeleid,

@@ -626,6 +626,20 @@ window.ONDERDELEN = [
     bestand: "frans/literatuur/index.html"
   },
   {
+    vak: "frans", onderwerp: "literatuur",
+    titel: "Literaire begrippen", soort: "Lab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Rijm, klank, beeld en verteller: ontdek ze in echte Franse teksten.", zoektekst: "Literaire begrippen bij Frans: versregel, strofe, sonnet, alexandrijn, rijmschema, enjambement, alliteratie, assonantie, vergelijking, metafoor, personificatie, anafoor, perspectief, alwetende verteller, ironie, monoloog, tragedie en komedie. Met teksten van Hugo, Verlaine, Baudelaire, Racine, La Fontaine en Du Bellay.",
+    plaatje: "img/frans-literaire-begrippen.jpg",
+    bestand: "frans/literaire-begrippen/index.html"
+  },
+  {
+    vak: "frans", onderwerp: "literatuur",
+    titel: "Franse teksten door de eeuwen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lees twaalf korte teksten, van ridderlied tot Proust, met woordhulp en vertaling.", zoektekst: "Franse teksten door de eeuwen: La Chanson de Roland, Louise Labé, La Fontaine, Molière, Perrault, Montesquieu, Voltaire, Olympe de Gouges, Victor Hugo, Zola, Apollinaire en Proust. Oude teksten lezen met woordhulp, vertaling, voorleesstem en vragen.",
+    plaatje: "img/frans-teksten-door-de-eeuwen.jpg",
+    bestand: "frans/teksten-door-de-eeuwen/index.html"
+  },
+  {
     vak: "duits", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in dertig situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio. Ook acht lange gesprekken (A2–B1) met keuzes die het gesprek een andere kant op sturen.",

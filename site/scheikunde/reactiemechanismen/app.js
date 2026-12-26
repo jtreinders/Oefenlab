@@ -4,6 +4,8 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from './tekening.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -76,17 +78,17 @@ function renderVrijKnop() { const b = $('#vspeel'); if (b) b.textContent = speel
    ===================================================================== */
 const S = (id, i, o) => () => T.stap(M.mech(id).stappen[i], o);
 const WALK = [
-  {t: 'Wat is een reactiemechanisme?', b: S('additie-br2', 0, {zonderPijlen: true}), p: 'Een reactievergelijking laat zien wat er reageert en wat er ontstaat. Een <b>reactiemechanisme</b> laat zien hoe dat gebeurt: in welke stappen, welke bindingen breken en welke ontstaan. Daarvoor teken je lewisstructuren met de vrije elektronenparen erbij.'},
-  {t: 'Elektronenpijlen', b: S('additie-br2', 1), p: 'Een gebogen pijl laat zien waar een <b>elektronenpaar</b> naartoe gaat. De pijl begint bij een vrij elektronenpaar of bij een binding. De pijl eindigt bij een atoom (dat krijgt het paar) of tussen twee atomen (daar ontstaat een nieuwe binding). Een halve pijl (vishaak) verplaatst één elektron.'},
-  {t: 'Homolytisch en heterolytisch', b: S('radicaal', 0), p: 'Breekt een binding en krijgt elk atoom één elektron, dan heet dat <b>homolytisch</b>: er ontstaan radicalen. Krijgt één atoom het hele paar, dan is de splitsing <b>heterolytisch</b>: er ontstaan ionen.'},
-  {t: 'Radicaalreactie: initiatie', b: S('radicaal', 0), p: 'Een radicaalreactie begint met de <b>initiatie</b>: licht splitst Cl₂ in twee chloorradicalen. Een <b>radicaal</b> heeft een ongepaard elektron en is heel reactief.'},
-  {t: 'Propagatie', b: S('radicaal', 1), p: 'Bij de <b>propagatie</b> reageert een radicaal met een molecuul. Er ontstaat steeds weer een nieuw radicaal: CH₄ + Cl· → CH₃· + HCl en CH₃· + Cl₂ → CH₃Cl + Cl·. Zo loopt een kettingreactie.'},
-  {t: 'Terminatie', b: S('radicaal', 3), p: 'Bij de <b>terminatie</b> reageren twee radicalen met elkaar. Het aantal radicalen daalt en de keten stopt. Zo ontstaan ook bijproducten, zoals ethaan. Omdat ook CH₃Cl weer een H kan verliezen, ontstaan ook CH₂Cl₂, CHCl₃ en CCl₄.'},
-  {t: 'Nucleofiel en elektrofiel', b: S('additie-br2', 1), p: 'Een <b>nucleofiel</b> heeft een vrij elektronenpaar (of een dubbele binding) en zoekt een positief deel van een ander deeltje. Een <b>elektrofiel</b> heeft een tekort aan elektronen: een positieve lading of δ+. De pijl loopt altijd van het nucleofiel naar het elektrofiel.'},
-  {t: 'Ionaire additie: stap 1', b: S('additie-br2', 0), p: 'Bij de additie van broom aan een alkeen valt de dubbele binding een broomatoom aan. De Br–Br-binding splitst heterolytisch. Er ontstaan een <b>carbokation</b> (positief C-atoom) en een bromide-ion.'},
-  {t: 'Ionaire additie: stap 2', b: S('additie-br2', 1), p: 'Het bromide-ion valt het carbokation aan. Zo ontstaat 1,2-dibroomethaan. Zitten er ook andere nucleofielen in de oplossing, zoals Cl⁻ of watermoleculen, dan kunnen die in stap 2 ook reageren.'},
-  {t: '1,4-additie', b: S('additie-14', 1), p: 'Bij buta-1,3-dieen ligt de positieve lading naast een dubbele binding. Die lading kan verschuiven naar C4. Daarom ontstaan twee producten: 3,4-dibroombut-1-een (1,2-additie) en 1,4-dibroombut-2-een (1,4-additie).'},
-  {t: 'Substitutie en snelheidsbepalende stap', b: S('sn-twee', 0), p: 'Bij een nucleofiele substitutie vervangt een nucleofiel een halogeenatoom. Soms gebeurt dat in één stap, soms via een carbokation. De langzaamste stap is de <b>snelheidsbepalende stap</b>: alleen de deeltjes in die stap bepalen de reactiesnelheid.'},
+  {id: 'm-wat', t: 'Wat is een reactiemechanisme?', b: S('additie-br2', 0, {zonderPijlen: true}), p: 'Een reactievergelijking laat zien wat er reageert en wat er ontstaat. Een <b>reactiemechanisme</b> laat zien hoe dat gebeurt: in welke stappen, welke bindingen breken en welke ontstaan. Daarvoor teken je lewisstructuren met de vrije elektronenparen erbij.'},
+  {id: 'm-pijlen', t: 'Elektronenpijlen', b: S('additie-br2', 1), p: 'Een gebogen pijl laat zien waar een <b>elektronenpaar</b> naartoe gaat. De pijl begint bij een vrij elektronenpaar of bij een binding. De pijl eindigt bij een atoom (dat krijgt het paar) of tussen twee atomen (daar ontstaat een nieuwe binding). Een halve pijl (vishaak) verplaatst één elektron.'},
+  {id: 'm-splitsing', t: 'Homolytisch en heterolytisch', b: S('radicaal', 0), p: 'Breekt een binding en krijgt elk atoom één elektron, dan heet dat <b>homolytisch</b>: er ontstaan radicalen. Krijgt één atoom het hele paar, dan is de splitsing <b>heterolytisch</b>: er ontstaan ionen.'},
+  {id: 'r-initiatie', t: 'Radicaalreactie: initiatie', b: S('radicaal', 0), p: 'Een radicaalreactie begint met de <b>initiatie</b>: licht splitst Cl₂ in twee chloorradicalen. Een <b>radicaal</b> heeft een ongepaard elektron en is heel reactief.'},
+  {id: 'r-propagatie', t: 'Propagatie', b: S('radicaal', 1), p: 'Bij de <b>propagatie</b> reageert een radicaal met een molecuul. Er ontstaat steeds weer een nieuw radicaal: CH₄ + Cl· → CH₃· + HCl en CH₃· + Cl₂ → CH₃Cl + Cl·. Zo loopt een kettingreactie.'},
+  {id: 'r-terminatie', t: 'Terminatie', b: S('radicaal', 3), p: 'Bij de <b>terminatie</b> reageren twee radicalen met elkaar. Het aantal radicalen daalt en de keten stopt. Zo ontstaan ook bijproducten, zoals ethaan. Omdat ook CH₃Cl weer een H kan verliezen, ontstaan ook CH₂Cl₂, CHCl₃ en CCl₄.'},
+  {id: 'i-nucleofiel', t: 'Nucleofiel en elektrofiel', b: S('additie-br2', 1), p: 'Een <b>nucleofiel</b> heeft een vrij elektronenpaar (of een dubbele binding) en zoekt een positief deel van een ander deeltje. Een <b>elektrofiel</b> heeft een tekort aan elektronen: een positieve lading of δ+. De pijl loopt altijd van het nucleofiel naar het elektrofiel.'},
+  {id: 'i-stap1', t: 'Ionaire additie: stap 1', b: S('additie-br2', 0), p: 'Bij de additie van broom aan een alkeen valt de dubbele binding een broomatoom aan. De Br–Br-binding splitst heterolytisch. Er ontstaan een <b>carbokation</b> (positief C-atoom) en een bromide-ion.'},
+  {id: 'i-stap2', t: 'Ionaire additie: stap 2', b: S('additie-br2', 1), p: 'Het bromide-ion valt het carbokation aan. Zo ontstaat 1,2-dibroomethaan. Zitten er ook andere nucleofielen in de oplossing, zoals Cl⁻ of watermoleculen, dan kunnen die in stap 2 ook reageren.'},
+  {id: 'i-14', t: '1,4-additie', b: S('additie-14', 1), p: 'Bij buta-1,3-dieen ligt de positieve lading naast een dubbele binding. Die lading kan verschuiven naar C4. Daarom ontstaan twee producten: 3,4-dibroombut-1-een (1,2-additie) en 1,4-dibroombut-2-een (1,4-additie).'},
+  {id: 's-substitutie', t: 'Substitutie en snelheidsbepalende stap', b: S('sn-twee', 0), p: 'Bij een nucleofiele substitutie vervangt een nucleofiel een halogeenatoom. Soms gebeurt dat in één stap, soms via een carbokation. De langzaamste stap is de <b>snelheidsbepalende stap</b>: alleen de deeltjes in die stap bepalen de reactiesnelheid.'},
 ];
 let W = 0;
 function gaStap(i) { W = Math.max(0, Math.min(WALK.length - 1, i)); beeld(WALK[W].b()); caption(WALK[W].t, `${W + 1} van ${WALK.length}`); }
@@ -95,12 +97,21 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Begrippen</h2><ul>${M.BEGRIPPEN.map(x => `<li><b>${x.b}</b>: ${x.d}</li>`).join('')}</ul>
     <p class="small">Structuurformules en namen oefen je in <a href="../naamgeving/">Organische naamgeving</a>, de reactietypen in <a href="../organische-reacties/">Organische reacties</a>.</p></section>`;
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(WALK.indexOf(stap)); renderUitleg();
+  const kop = $('#left .wstep h3'); if (kop) { kop.tabIndex = -1; kop.focus(); }
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -323,4 +334,4 @@ function renderResultaat() {
 
 
 /* ---------- start ---------- */
-zetTab(TAB);
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

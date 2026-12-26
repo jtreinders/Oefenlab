@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generate} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {startAdvice, startNames, startTarget} from '../../../site/wiskunde/rekenlab/startadvies.mjs';
 import {diagnosticFinished, diagnosticLimit, diagnosticNext, diagnosticSkills, firstAttempts} from '../../../site/wiskunde/rekenlab/diagnostiek.mjs';
 
 test('starttoets kiest alle modules en wisselt probe na eerdere lokale antwoorden', () => {
@@ -53,6 +54,37 @@ test('alle probevarianten kunnen op elk niveau worden gegenereerd', () => {
    for (let tier = 1; tier <= 5; tier++) {
     assert.equal(generate({skillId, variant, tier, seed:37}).tier, tier);
    }
+  }
+ }
+});
+
+test('startadvies rangschikt antwoorden met een fout vóór antwoorden met hulp', () => {
+ const results = [
+  {skillId:'a.mul',correct:true,helped:false},
+  {skillId:'rk.v.001',correct:true,helped:true},
+  {skillId:'b.recognize',correct:false,helped:true},
+  {skillId:'b.recognize',correct:true,helped:false},
+ ];
+ const advice = startAdvice(results);
+ assert.equal(advice.total, 4);
+ assert.equal(advice.independent, 2);
+ assert.deepEqual(advice.skills.map(x => x.id), ['b.recognize', 'rk.v.001', 'a.mul']);
+ assert.deepEqual(advice.skills[0], {id:'b.recognize',total:2,independent:1,errors:1,withHelp:0});
+ assert.deepEqual(startAdvice([]), {total:0,independent:0,skills:[]});
+});
+
+test('alle instapvaardigheden hebben leerlingtaal en beide richtdoelen linken naar oefenroutes', () => {
+ const first = diagnosticSkills();
+ const second = diagnosticSkills({skills:Object.fromEntries(first.map(id =>
+  [id, {history:[{correct:true, helped:false, tier:2, at:1}]}]))});
+ assert.deepEqual(Object.keys(startNames).sort(), [...first,...second].sort());
+ assert.equal(startTarget('vmbo').target, '2F');
+ assert.equal(startTarget('havo-vwo').target, '1S');
+ assert.equal(startTarget(''), undefined);
+ for (const route of ['vmbo','havo-vwo']) {
+  for (const [id,label] of startTarget(route).examples) {
+   assert.ok(Object.hasOwn(skills, id));
+   assert.ok(label);
   }
  }
 });

@@ -1,6 +1,12 @@
 /* Transport in planten — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { stijgAnimatie } from './stijghoogte.js';
+
+/* Animatie bij Niet genoeg voor een boom: een nauw en een wijd buisje in water, daarna een boom ernaast (zie ./stijghoogte.js).
+   Eigen getallen (30 en 150 µm), niet die van de stap of van de oefenvragen. */
+stijgAnimatie('stijghoogte');
+
 export const HULP = {
   /* ---------- Water opnemen ---------- */
   'o-wortelharen': {
@@ -99,6 +105,8 @@ export const HULP = {
   },
   'h-capillair': {
     snap: `<p>Zet een nauw en een wijd glazen buisje rechtop in een bak water. In allebei staat het water hoger dan in de bak. In het nauwe buisje staat het het hoogst.</p>
+<div data-uh-anim="stijghoogte"></div>
+<p>De buisjes zijn veel breder getekend dan ze zijn. De hoogte van het water klopt met de maatstreep.</p>
 <p>Twee krachten werken tegen elkaar in.</p>
 <ul><li><b>Omhoog:</b> de wand trekt aan het water dat de wand raakt (adhesie). Dat water trekt de rest mee (cohesie).</li>
 <li><b>Omlaag:</b> het gewicht van het water in het buisje.</li></ul>

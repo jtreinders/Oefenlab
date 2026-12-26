@@ -1,5 +1,115 @@
 [
   {
+    "id": "frans-teksten-door-de-eeuwen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw bij Frans: Franse teksten door de eeuwen",
+    "omschrijving": "Lees twaalf korte Franse teksten, van een ridderlied uit 1100 tot Proust in 1913. Klik op een woord voor de betekenis, luister mee en bekijk de vertaling. Oefen met woorden, inhoud en de tijd waarin een tekst thuishoort.",
+    "onderdeel": "Franse teksten door de eeuwen",
+    "url": "frans/teksten-door-de-eeuwen/index.html"
+  },
+  {
+    "id": "facet-rekenvak-leestekst",
+    "publicatiedatum": "2026-12-26",
+    "vak": "examentrainer",
+    "type": "verbeterd",
+    "titel": "Examentrainer: rekenvak en leesteksten",
+    "omschrijving": "In toepasselijke digitale rekenvakken kun je breuken, machten en wortels invoeren. Bij lange leesteksten kun je de tekst apart scrollen.",
+    "onderdeel": "Examentrainer in Facet-stijl",
+    "url": "examentrainer/digitaal.html"
+  },
+  {
+    "id": "examentrainer-december-bronherstel",
+    "publicatiedatum": "2026-12-26",
+    "vak": "examentrainer",
+    "type": "opgelost",
+    "titel": "Examentrainer: onvolledige vragen en uitwerkbijlage",
+    "omschrijving": "De ontbrekende grafiek bij een NaSk1-vraag is hersteld. Vragen en examens zonder betrouwbaar correctievoorschrift worden niet getoond.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
+    "id": "rekenlab-oefenadvies-en-verdieping",
+    "publicatiedatum": "2026-12-26",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenen: gerichter oefenen en herhalen",
+    "omschrijving": "De starttoets geeft een oefenrichting en legt in leerlingtaal uit welke vaardigheden je kunt oefenen. Slim herhalen en een aantal gevorderde opgaven zijn verbeterd.",
+    "onderdeel": "Alle onderwerpen",
+    "url": "wiskunde/rekenlab/index.html"
+  },
+  {
+    "id": "warmtepomp-druk-enthalpie",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp: druk en faseverloop",
+    "omschrijving": "Volg het koudemiddel door de koelkringloop en vergelijk de toestanden in een druk-enthalpiediagram.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "turbines-rankinekringloop",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Turbines: volg de stoomkringloop",
+    "omschrijving": "Verander ketel- en condensordruk en bekijk hoe temperatuur, stoomkwaliteit, energie en rendement veranderen.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "installaties-wisselaars-en-wandvocht",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Installaties in huis: warmte en vocht onderzoeken",
+    "omschrijving": "Vergelijk verschillende warmtewisselaars en onderzoek hoe muren en luchtspouwen warmte, waterdamp en condens beïnvloeden.",
+    "onderdeel": "Installaties in huis",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "pompen-vrije-leidingmontage",
+    "publicatiedatum": "2026-12-26",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Pompen: zelf een leidingnet maken",
+    "omschrijving": "Verbind pompen, leidingen en reservoirs en onderzoek terugstroming en drukgolven bij het sluiten van een afsluiter.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "temperatuurregeling-haarspiertje",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Temperatuurregeling: zie waardoor kippenvel ontstaat",
+    "omschrijving": "Vergelijk een ontspannen haarspiertje met het samentrekken ervan. Het haartje kantelt omhoog en het huidoppervlak bolt op.",
+    "onderdeel": "Temperatuurregeling",
+    "url": "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
+    "id": "frans-literaire-begrippen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw bij Frans: Literaire begrippen",
+    "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
+    "onderdeel": "Literaire begrippen",
+    "url": "frans/literaire-begrippen/index.html"
+  },
+  {
+    "id": "oefenlab-op-je-beginscherm",
+    "publicatiedatum": "2026-12-26",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Oefenlab op je beginscherm",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "onderdeel": "Website",
+    "url": "index.html#installeren"
+  },
+  {
     "id": "audit-2512-druk",
     "publicatiedatum": "2026-12-25",
     "vak": "natuurkunde",
@@ -500,6 +610,186 @@
     "url": null
   },
   {
+    "id": "frans-bovenbouw-alles",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
+    "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
+    "onderdeel": "Grammatica bovenbouw: alles",
+    "url": "frans/grammatica/bovenbouw.html"
+  },
+  {
+    "id": "frans-grammatica-bovenbouw",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
+    "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
+    "onderdeel": "Futur simple",
+    "url": "frans/grammatica/futur-simple.html"
+  },
+  {
+    "id": "hormonen-stress",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hormonen: korte en lange stress",
+    "omschrijving": "Vergelijk adrenaline en cortisol bij korte en lange stress. Bekijk stap voor stap wat er gebeurt in het bijniermerg, het hart, de luchtwegen, de darm, de spieren en de lever. Met nieuwe uitleg en vragen.",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html"
+  },
+  {
+    "id": "enzymen-allosterie",
+    "publicatiedatum": "2026-12-24",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Enzymen: schakelaar, keten, cofactor en penicilline",
+    "omschrijving": "Zie hoe een stof een enzym aan- of uitzet en hoe een keten van enzymen zichzelf remt. Ontdek ook wat een cofactor doet en hoe penicilline een enzym van bacteriën blokkeert.",
+    "onderdeel": "Enzymen",
+    "url": "scheikunde/enzymen/"
+  },
+  {
+    "id": "transport-in-planten",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Transport in planten",
+    "omschrijving": "Volg water van wortelhaar tot huidmondje en suiker door de bast. Haal een laag van de stengel weg en voorspel wat er gebeurt. Met oefenvragen en vragen in Toetslab.",
+    "onderdeel": "Transport in planten",
+    "url": "biologie/transport-in-planten/index.html"
+  },
+  {
+    "id": "fotosynthese-vwo",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Fotosynthese van dichtbij",
+    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast en vergelijk C3-, C4- en CAM-planten. Laat ook een voedingselement weg en zie welke bladeren verkleuren.",
+    "onderdeel": "Fotosynthese van dichtbij",
+    "url": "biologie/fotosynthese-vwo/index.html"
+  },
+  {
+    "id": "spieren",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Spieren",
+    "omschrijving": "Zoom in van spier tot myosinekop, haal Ca²⁺ of ATP weg en vergelijk snelle en langzame vezels. Trek en druk ook aan pees, huid, kraakbeen, bot en vet.",
+    "onderdeel": "Spieren",
+    "url": "biologie/spieren/index.html"
+  },
+  {
+    "id": "eiwitten-in-de-cel",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Eiwitten in de cel",
+    "omschrijving": "Vouw zelf een keten, verhit een eiwit en volg het van het ribosoom tot buiten de cel. Bekijk ook hoe een cel oude eiwitten opruimt en hoe onderzoekers eiwitten scheiden. Met oefenvragen en vragen in Toetslab.",
+    "onderdeel": "Eiwitten in de cel",
+    "url": "biologie/eiwitten-in-de-cel/index.html"
+  },
+  {
+    "id": "dissimilatie",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Dissimilatie",
+    "omschrijving": "Volg glucose stap voor stap tot ATP. Zet de ademhalingsketen stil, tel het ATP en vergelijk glucose, vet en eiwit. Met oefenvragen en vragen in Toetslab.",
+    "onderdeel": "Dissimilatie",
+    "url": "biologie/dissimilatie/index.html"
+  },
+  {
+    "id": "dna-veranderen",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: DNA veranderen en veredelen",
+    "omschrijving": "Knip en plak DNA, breng een gen in een plasmide en richt Cas9 op de goede plek. Vergelijk daarna kruisen met klonen. Met oefenvragen en vragen in Toetslab.",
+    "onderdeel": "DNA veranderen en veredelen",
+    "url": "biologie/dna-veranderen/index.html"
+  },
+  {
+    "id": "genen-aan-uit",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Genen aan en uit",
+    "omschrijving": "Zet genen aan en uit in een bacterie en bij de mens, en ontdek waarom een lapjeskat vlekken heeft. Zie ook waarom soms alleen het gen van je vader of moeder werkt.",
+    "onderdeel": "Genen aan en uit",
+    "url": "biologie/genen-aan-uit/index.html"
+  },
+  {
+    "id": "dna-naar-eiwit",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Van DNA naar eiwit",
+    "omschrijving": "Volg een gen van de celkern tot het ribosoom en verander één base. Laat ook een exon overslaan en ontdek het verschil tussen de ziekten van Duchenne en Becker.",
+    "onderdeel": "Van DNA naar eiwit",
+    "url": "biologie/dna-naar-eiwit/index.html"
+  },
+  {
+    "id": "frans-literatuur",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Franse literatuur",
+    "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
+    "onderdeel": "Franse literatuur: tijdlijn en stromingen",
+    "url": "frans/literatuur/index.html"
+  },
+  {
+    "id": "dna-kopieren",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: DNA kopiëren en lezen",
+    "omschrijving": "Volg de enzymen die DNA kopiëren, doe PCR, laat een gel lopen en lees de basen. Zoek ook uit welke soorten in zee zwemmen met DNA uit het water.",
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": "biologie/dna-kopieren/index.html"
+  },
+  {
+    "id": "duurzame-ontwikkeling-biobrandstof",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Rijden op planten en goed leven binnen één aarde",
+    "omschrijving": "In Energietransitie volg je de koolstof bij biobrandstof uit koolzaad, suikerbiet, frituurvet en algen. In Voetafdruk zoek je welke landen goed leven binnen één aarde.",
+    "onderdeel": "Energietransitie",
+    "url": "aardrijkskunde/energietransitie/index.html"
+  },
+  {
+    "id": "zintuigen",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zintuigen",
+    "omschrijving": "Bekijk van dichtbij hoe haarcellen, staafjes en reukcellen een prikkel omzetten in een signaal. Verander toon en kleur, knip een gezichtsbaan door en vind je eigen blinde vlek.",
+    "onderdeel": "Zintuigen",
+    "url": "biologie/zintuigen/index.html"
+  },
+  {
+    "id": "frans-passe-compose-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Passé composé of imparfait",
+    "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
+    "onderdeel": "Passé composé of imparfait",
+    "url": "frans/grammatica/passe-compose-imparfait.html"
+  },
+  {
+    "id": "frans-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Imparfait",
+    "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
+    "onderdeel": "Imparfait",
+    "url": "frans/grammatica/imparfait.html"
+  },
+  {
     "id": "warmtepomp-doorsneden",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",
@@ -508,6 +798,26 @@
     "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
     "onderdeel": "Warmtepomp en koelkast",
     "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "zenuwstelsel",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zenuwstelsel en reflexen",
+    "omschrijving": "Volg een reflex van spier naar ruggenmerg en terug, en knip een zenuw door. Zie ook wat je hersenen doen tussen het startschot en de eerste stap.",
+    "onderdeel": "Zenuwstelsel en reflexen",
+    "url": "biologie/zenuwstelsel/index.html"
+  },
+  {
+    "id": "afweer-auto-immuun-kanker",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Afweer: auto-immuunziekten en immunotherapie",
+    "omschrijving": "Nieuw in het lab: zie hoe T-cellen leren om eigen cellen met rust te laten, wat er misgaat bij diabetes type 1 en hoe T-cellen worden ingezet tegen kanker.",
+    "onderdeel": "Afweer",
+    "url": "biologie/afweer/index.html"
   },
   {
     "id": "techniek-turbines-perslucht-20261224",
@@ -538,6 +848,46 @@
     "omschrijving": "Nieuwe, kloppende beelden van onder meer spuitgieten, plaatbewerking, 3D-printen, de vleugel, de robotarm en het stuurhuis.",
     "onderdeel": "Technieklabs mechanismen",
     "url": null
+  },
+  {
+    "id": "haarvaten",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Haarvaten, lymfe en stolling",
+    "omschrijving": "Zie hoe bloedplaatjes en fibrine een wond dichten en wat er misgaat bij hemofilie. Verander de bloeddruk in een haarvat, ontdek waardoor oedeem ontstaat en volg de lymfe door een lymfeknoop.",
+    "onderdeel": "Haarvaten, lymfe en stolling",
+    "url": "biologie/haarvaten/index.html"
+  },
+  {
+    "id": "bloedgroepen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Bloedgroepen en transplantatie",
+    "omschrijving": "Bepaal bloedgroepen met een testplaat en kijk welke transfusie goed gaat. Zie van dichtbij hoe bloed klontert, hoe resusziekte ontstaat en waarom een lichaam een donororgaan afstoot.",
+    "onderdeel": "Bloedgroepen en transplantatie",
+    "url": "biologie/bloedgroepen/index.html"
+  },
+  {
+    "id": "vertering",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Vertering, opname en lever",
+    "omschrijving": "Kijk van dichtbij hoe enzymen zetmeel, eiwit en vet knippen. Volg glucose en vet door een darmcel en zie wat de lever ermee doet.",
+    "onderdeel": "Vertering, opname en lever",
+    "url": "biologie/vertering/index.html"
+  },
+  {
+    "id": "gaswisseling-vernieuwd",
+    "publicatiedatum": "2026-12-23",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Gaswisseling en hemoglobine flink uitgebreid",
+    "omschrijving": "Kijk in een longblaasje, meet longvolumes en zie wat astma en COPD met de gaswisseling doen. Volg O₂ en CO₂ door een rode bloedcel en ontdek wat je ademhaling regelt. Met acht oefenonderdelen op vwo-niveau.",
+    "onderdeel": "Gaswisseling en hemoglobine (vwo)",
+    "url": "biologie/ademhaling/ademhaling-vwo.html"
   },
   {
     "id": "scheikunde-beeldfouten-20261223",

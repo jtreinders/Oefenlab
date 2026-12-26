@@ -67,6 +67,14 @@ export function water(p) {
   return {flow, hydraulic, mechanical: hydraulic * efficiency, efficiency, fit};
 }
 
+export function rankineEnergy([condenser,pumpOut,turbineIn,turbineOut]) {
+  const heat = turbineIn - pumpOut;
+  const turbine = turbineIn - turbineOut;
+  const pump = pumpOut - condenser;
+  const work = turbine - pump;
+  return {heat,turbine,pump,work,loss:turbineOut-condenser,efficiency:heat?work/heat:0};
+}
+
 // Entalpiepunten in kJ/kg voor één afgeronde Rankine-referentiekring.
 export function rankine(ideal) {
   const condenser = 191.81, pumpIdeal = 199.88, turbineIn = 3349;
@@ -75,10 +83,9 @@ export function rankine(ideal) {
   const turbineIdeal = condenser+idealQuality*vaporization;
   const pumpOut = condenser + (pumpIdeal - condenser) / (ideal ? 1 : 0.8);
   const turbineOut = turbineIn - (turbineIn - turbineIdeal) * (ideal ? 1 : 0.84);
-  const heat = turbineIn - pumpOut;
-  const work = (turbineIn - turbineOut) - (pumpOut - condenser);
+  const h = [condenser,pumpOut,turbineIn,turbineOut];
   const exhaustEntropy = saturatedLiquidEntropy+(turbineOut-condenser)/vaporization*vaporizationEntropy;
-  return {heat, work, loss: heat - work, efficiency: work / heat, h: [condenser, pumpOut, turbineIn, turbineOut], exhaustEntropy};
+  return {...rankineEnergy(h),h,exhaustEntropy};
 }
 
 export function plant(p) {

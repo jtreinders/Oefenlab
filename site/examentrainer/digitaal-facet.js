@@ -83,6 +83,8 @@
     return Object.keys(f.v).map(function (id) {
       var v = f.v[id], g = f.decl[id].goed, naam = function (x) { return (v.op.filter(function (o) { return o[0] === x; })[0] || [x, x])[1].replace(/<\/?(p|div|span)[^>]*>/g, "").trim(); };
       if (!g.length) return "";
+      if (v.t === "klik") return v.op.filter(function (o) { return g.indexOf(o[0]) >= 0; })
+        .map(function (o) { return esc(o[1]); }).join(" of ");
       if (v.t === "in") { var r = gr[id]; return !r ? g.map(nl).join(" of ") : r[0] === r[1] || r[1] == null || r[0] == null ? nl(r[0] == null ? r[1] : r[0]) : nl(r[0]) + " tot en met " + nl(r[1]); }
       if (v.t === "kruis") return v.rij.map(function (y) { return kaal(y[1]) + ": " + v.kol.filter(function (x) { return g.indexOf(y[0] + " " + x[0]) >= 0; }).map(function (x) { return kaal(x[1]); }).join(" en "); }).join("; ");
       if (v.t === "sleep") return v.gaten.map(function (gat, i) { var l = g.filter(function (p) { return p.split(" ")[1] === gat; }).map(function (p) { return naam(p.split(" ")[0]); }); return l.length ? (v.bakken ? v.bakken[i] : i + 1) + ": " + l.join(" of ") : ""; }).filter(Boolean).join("; ");
@@ -101,7 +103,7 @@
     return { regels: r.regels.map(function (x) { return { tekst: (x.m ? "<b>Manier " + x.m + ":</b> " : "") + x.h, p: x.p }; }), rest: r.rest, enkel: !!r.enkel, html: true, manieren: r.regels.some(function (x) { return x.m > 1; }) };
   }
   /* ---------- vraag op het scherm ---------- */
-  function teken(q, a, dicht, bewaar, voegUitkomst) {
+  function teken(q, a, dicht, bewaar, maakRekenbalk) {
     var f = q.f, w = is(a) ? JSON.parse(JSON.stringify(a.fq)) : {}, vak = $("dg-vraaginhoud"), bron = $("dg-bron");
     bron.innerHTML = '<div class="et-tekst fq-tekst">' + f.bron + "</div>";
     vak.innerHTML = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + '</p><div class="et-tekst fq-tekst">' + f.vraag + "</div>";
@@ -117,10 +119,9 @@
         var mask = new RegExp(v.mask || ""), vorig = w[id] || "";
         el.firstChild.oninput = function () { if (!mask.test(this.value)) { this.value = vorig; return; } vorig = this.value; zet(id, this.value); };
       } else if (v.t === "txt") {
-        el.innerHTML = (v.reken ? '<div class="dg-rekenbalk"><button type="button" class="dg-klein"' + uit + ">Uitkomst rekenmachine invoegen</button></div>" : "") +
-          '<textarea class="dg-veld' + (v.reken ? "" : " dg-veld-kort") + '" id="veld" aria-label="' + (v.reken ? "Jouw berekening" : "Jouw antwoord") + '" spellcheck="false"' + uit + ">" + esc(w[id] || "") + "</textarea>";
+        el.innerHTML = '<textarea class="dg-veld' + (v.reken ? "" : " dg-veld-kort") + '" id="veld" aria-label="' + (v.reken ? "Jouw berekening" : "Jouw antwoord") + '" spellcheck="false"' + uit + ">" + esc(w[id] || "") + "</textarea>";
         var ta = el.querySelector("textarea"); ta.oninput = function () { zet(id, ta.value); };
-        if (v.reken) el.querySelector("button").onclick = function () { voegUitkomst(ta); };
+        if (v.reken && !dicht) maakRekenbalk(ta);
       } else if (v.t === "mk") {
         var beeld = v.op.some(function (o) { return /<img/.test(o[1]); });
         el.setAttribute("role", v.meer ? "group" : "radiogroup"); el.setAttribute("aria-label", "Antwoordmogelijkheden"); if (beeld) el.className = "fq-beeldmk";
@@ -129,7 +130,8 @@
           return '<label class="fq-optie' + k + '"><input type="' + (v.meer ? "checkbox" : "radio") + '" name="fq-' + id + '" value="' + o[0] + '"' + (aan ? " checked" : "") + uit + "><span>" + (beeld ? '<span class="ol-sr">Plaatje ' + (i + 1) + "</span>" : "") + o[1] + "</span></label>";
         }).join("");
         el.onchange = function () { var x = Array.prototype.map.call(el.querySelectorAll("input:checked"), function (i) { return i.value; }); zet(id, v.meer ? (x.length ? x : null) : x[0]); };
-      } else if (v.t === "sleep") sleepvraag(vak, el, id, v, f, w, dicht, zet);
+      } else if (v.t === "klik") klikvraag(el, id, v, w, dicht, zet);
+      else if (v.t === "sleep") sleepvraag(vak, el, id, v, f, w, dicht, zet);
       else if (v.t === "kruis") kruistabel(el, id, v, f, w, dicht, zet);
       else if (v.t === "geluid" || v.t === "isolatie") geluid(el, v.t === "isolatie");
       else if (v.t === "meter") meter(el, id, v, w, dicht, zet);
@@ -146,6 +148,44 @@
     if (window.DGSlot.dicht() && /\.slot/.test(JSON.stringify([f.bron, f.vraag, f.v]))) window.DGSlot.formulier(vak, "Bij deze vraag hoort beeld van een andere maker. Dat staat voorlopig achter een wachtwoord. Je krijgt het van je docent.");
     media($("dg-vraagscherm"));
     $("dg-vraagscherm").classList.toggle("met-maat", /meetlat/i.test(vak.textContent));   // meten kan alleen op ware grootte: dan niet verkleinen
+  }
+  // Een klikvraag bewaart de ID van één te kiezen woord of plaats. Bij beeld zijn x en y percentages.
+  function klikvraag(el, id, v, w, dicht, zet) {
+    var beeld = v.beeld;
+    if (beeld && window.DGSlot.opSlot(beeld.src)) return;
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", v.naam || "Kies je antwoord");
+    el.classList.add(beeld ? "fq-klikbeeld" : "fq-kliktekst");
+    if (beeld) {
+      var img = document.createElement("img");
+      img.alt = beeld.alt;
+      img.setAttribute("data-m", beeld.src);
+      el.appendChild(img);
+    }
+    var knoppen = v.op.map(function (optie, i) {
+      if (!beeld && v.zin) el.append(v.zin[i] || "");
+      var knop = document.createElement("button");
+      knop.type = "button";
+      knop.className = "dg-klein fq-klikpunt";
+      knop.disabled = dicht;
+      knop.textContent = beeld ? String(i + 1) : optie[1];
+      knop.setAttribute("aria-label", optie[1]);
+      if (beeld) {
+        knop.style.setProperty("--x", Number(optie[2]) + "%");
+        knop.style.setProperty("--y", Number(optie[3]) + "%");
+      }
+      knop.onclick = function () {
+        zet(id, w[id] === optie[0] ? null : optie[0]);
+        toonKeuze();
+      };
+      el.appendChild(knop);
+      return knop;
+    });
+    if (!beeld && v.zin) el.append(v.zin[v.op.length] || "");
+    function toonKeuze() {
+      knoppen.forEach(function (knop, i) { knop.setAttribute("aria-pressed", String(w[id] === v.op[i][0])); });
+    }
+    toonKeuze();
   }
   function inGoed(q, id, x) {
     var r = grenzen(q.f)[id], n = komma(x); if (r) return n >= (r[0] == null ? -Infinity : r[0]) && n <= (r[1] == null ? Infinity : r[1]);
@@ -291,6 +331,6 @@
     toon();
   }
   var api = { is: is, beantwoord: beantwoord, score: score, teken: teken, oordeel: oordeel, rubric: rubric, media: media, goedeTekst: goedeTekst,
-    HULP: "<b>Digitale vraag.</b> Kies, typ, sleep of teken je antwoord. Slepen kan ook met klikken: eerst op het antwoord, dan op het vak. Je kunt alles veranderen tot je inlevert." };
+    HULP: "<b>Digitale vraag.</b> Kies, typ, sleep of teken je antwoord. Gebruik Tab en Enter of spatie om woorden of plaatsen te kiezen. Slepen kan ook met klikken: eerst op het antwoord, dan op het vak. Je kunt alles veranderen tot je inlevert." };
   if (typeof module === "object" && module.exports) module.exports = api; else window.DGFacet = api;
 })();

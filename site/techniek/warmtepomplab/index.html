@@ -35,7 +35,7 @@
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
   /* Bij de doorsneden laat het plakkende beeld los, anders bedekt het de doorsnede. */
-  body.vrij-actief.doorsnede-in-beeld .viewer-card{position:static}
+  body.vrij-actief.doorsnede-in-beeld .viewer-card,body.vrij-actief:has(#ph-proef[open]) .viewer-card{position:static}
 }
 
 /* Compressor: dezelfde rustige leskaart, met voldoende ruimte op mobiele schermen. */
@@ -77,6 +77,7 @@
 @media(max-width:520px){.wp-fotos{grid-template-columns:1fr}}
 .smalwaarden{display:none;list-style:none;margin:0;padding:8px 12px;font-size:1rem;line-height:1.35}.smalwaarden li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--ol-line)}.smalwaarden b{white-space:nowrap}.smalwaarden .heet{color:#9a3412}.smalwaarden .koud{color:#1e4e8c}
 @media (max-width:620px){.smalwaarden:not(:empty){display:block}}
+#ph-plot svg,#ph-fase svg{display:block;width:100%;height:auto}
 </style>
 <script src="../../gedeeld/vraag-in-beeld.js"></script>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -149,6 +150,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import {refrigeration,cyclePanel,updateCyclePanel} from './koelkring.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 import {valveImage,circuitImage,modeExplanation} from './vierwegklep.js';
 import {COMPRESSOR_FASEN,compressorState,compressorImage} from './compressor.js';
@@ -203,24 +205,30 @@ STUK.forEach(s=>s.l=lengte(s.pt));
 const TOT=STUK.reduce((a,s)=>a+s.l,0);
 function punt(pt,f){let r=f*lengte(pt);for(let i=1;i<pt.length;i++){const d=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);if(r<=d){const g=d?r/d:0;return [pt[i-1][0]+(pt[i][0]-pt[i-1][0])*g,pt[i-1][1]+(pt[i][1]-pt[i-1][1])*g];}r-=d;}return pt.at(-1);}
 /** Toestand van het koudemiddel: dampfractie x (0–1) en temperatuurniveau (0 koud, 1 warm, 2 heet). */
-function toestand(d,p){
-  switch(d){
-    case 'ventiel':return {x:0.2*p,t:1-p};
-    case 'naarV':return {x:0.2,t:0};
-    case 'verdamper':return {x:0.2+0.8*p,t:0};
-    case 'naarC':return {x:1,t:0};
-    case 'compressor':return {x:1,t:2*p};
-    case 'naarK':return {x:1,t:2};
-    case 'condensor':return {x:1-p,t:2-Math.min(1,p*1.5)};
-    default:return {x:0,t:1};
+let detailModel, detailKey;
+function kringModel() {
+  const key = `${tK()}/${tW()}`;
+  if (key !== detailKey) {
+    detailKey = key;
+    detailModel = refrigeration(tK(),tW());
   }
+  return detailModel;
+}
+function toestand(d,p,r){
+  const pair = {naarV:3,naarC:0,naarK:1,naarE:2,ventielIn:2};
+  const part = d === 'ventiel' ? 'expansieventiel' : d;
+  const state = d in pair ? r.states[pair[d]]
+    : ['verdamper','compressor','condensor','expansieventiel'].includes(part) ? r.at(part,p) : r.states[2];
+  const cold = K.tVerdamper(tK()), hot = K.tCondensor(tW());
+  const scale = state.t <= hot ? (state.t-cold)/(hot-cold) : 1+(state.t-hot)/Math.max(1,r.states[1].t-hot);
+  return {x:state.x,t:Math.max(0,Math.min(2,scale))};
 }
 const kleur=t=>t<=1?mix(KL.koud,KL.warm,t):mix(KL.warm,KL.heet,t-1);
 const RND=Array.from({length:60},(_,i)=>((i*0.6180339887)%1));
 function deeltjes(){
-  let o='';const n=46,off=(tijd*0.06*A.snelheid)%1;
+  let o='';const r=kringModel(), n=46,off=(tijd*0.06*A.snelheid)%1;
   for(let i=0;i<n;i++){let s=((i/n+off)%1)*TOT,k=0;while(k<STUK.length-1&&s>STUK[k].l){s-=STUK[k].l;k++;}
-    const st=STUK[k],p=s/st.l,[x,y]=punt(st.pt,p),{x:q,t}=toestand(st.d,p),damp=RND[i]<q,c=kleur(t);
+    const st=STUK[k],p=s/st.l,[x,y]=punt(st.pt,p),{x:q,t}=toestand(st.d,p,r),damp=RND[i]<q,c=kleur(t);
     o+=damp?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${mix(c,'#ffffff',0.6)}" stroke="${c}" stroke-width="1.6"/>`
            :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.3" fill="${c}" stroke="${ink}" stroke-width="1"/>`;}
   return o;
@@ -328,7 +336,7 @@ function legenda(){
 }
 let capNu='';
 function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
-function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#paneelCop').hidden=!A.cop;if(A.energie)tekenEnergie();if(A.cop)tekenCop();if(TAB==='vrij')statusBij();tekenComponent();}
+function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#paneelCop').hidden=!A.cop;if(A.energie)tekenEnergie();if(A.cop)tekenCop();if(TAB==='vrij'){statusBij();updateCyclePanel($('#ph-proef'),kringModel());}tekenComponent();}
 
 /* ---------- animatie ---------- */
 let laatst=null;
@@ -581,6 +589,7 @@ function renderVrij(){
     <table class="telling status"><tbody id="vstatus"></tbody></table>
     <p class="small">De COP is die van een ideaal toestel. Een echt toestel haalt minder.</p>
   </section>
+  ${cyclePanel()}
   ${t.id==='airco'?klepPanel():''}
   ${componentPanel()}
   ${compressorPanel()}
@@ -595,6 +604,10 @@ function renderVrij(){
   const tempBij=()=>{const k=+$('#vk').value,w=+$('#vw').value;zetTemp(k,w);$('#vkw').textContent=`${k} °C`;$('#vww').textContent=`${w} °C`;bewaarInst();tekenAlles();};
   $('#vk').oninput=tempBij;$('#vw').oninput=tempBij;
   if ($('#onderzoek')) onderzoekWarmtepomp(t);
+  const ph=$('#ph-proef'), syncPh=()=>updateCyclePanel(ph,kringModel());
+  ph.addEventListener('toggle',syncPh);
+  ph.querySelector('#ph-deel').addEventListener('change',syncPh);
+  ph.querySelector('#ph-positie').addEventListener('input',syncPh);
   bindKlep();bindCompressor();bindComponent();volgDoorsneden();statusBij();
 }
 

@@ -374,7 +374,7 @@ export function controleerGetal(stap,invoer){
   // tol 0 met abs (een afgelezen verbruik) blijft streng; de rest krijgt de vmbo-marge van 5 %.
   if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0)||(stap.tol??.02)>0&&getalGoed({antwoord:stap.goed,tol:stap.tol??.02,niveau:'vmbo'},v))return {ok:true};
   for(const [w,m] of stap.fouten||[])if(ongeveer(v,w,.02,.05))return {ok:false,msg:m};
-  return {ok:false,msg:'Dat klopt niet. Kijk nog eens naar de hint.'};
+  return {ok:false,msg:stap.hint||'Reken de som nog een keer na.'};   // de hint zelf, niet een verwijzing ernaar (audit Vakinhoud, V7)
 }
 
 /* =====================================================================

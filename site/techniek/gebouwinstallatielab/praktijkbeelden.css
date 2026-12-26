@@ -1,0 +1,30 @@
+.praktijkbeelden {
+  margin-block: 1rem;
+}
+.praktijkbeelden summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.praktijkbeelden .praktijkpaar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr));
+  gap: 16px;
+  align-items: start;
+}
+.praktijkbeelden figure {
+  margin: 0 0 1rem;
+}
+.praktijkbeelden img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.praktijkbeelden figcaption {
+  font-size: .94rem;
+  margin-top: .35rem;
+}
+.praktijkbeelden .raamfoto {
+  max-width: 290px;
+}

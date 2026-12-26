@@ -53,5 +53,45 @@ function meng(tier, trek) {
   };
 }
 
+const toon = n => String(n).replace('.', ',');
+
+function mengMetLiters(tier, trek) {
+  const a = trek(2, 5);
+  const b = a + trek(1, 5);
+  const perDeel = 25 * trek(3, 21);
+  const sap = a * perDeel;
+  const water = b * perDeel;
+  const samen = sap + water;
+  const vanuitSap = tier === 5;
+  const gegevenMl = vanuitSap ? sap : samen;
+  const liters = toon(gegevenMl / 1000) + ' L';
+  const stap = vanuitSap ? 'Deel het aantal mL sap door het aantal sapdelen.'
+    : 'Deel het totale aantal mL door alle delen samen.';
+  return {
+    prompt: `Op ${a} delen sap gebruik je ${b} delen water. ${vanuitSap
+      ? `Je hebt ${liters} sap. Bereken hoeveel water erbij moet en hoeveel drank je krijgt.`
+      : `Maak ${liters} drank. Bereken hoeveel sap en water je nodig hebt.`}`,
+    visual: {soort:'tabellen', tafels:[table('Verhouding in delen',['Sap','Water','Samen'],
+      [[a,b,'?'],[vanuitSap ? liters : '?','?',vanuitSap ? '?' : liters]])]},
+    velden: [
+      getal('perDeel','Eén deel (mL)',stap, {fouten:{
+        [gegevenMl]: 'Dit is de gegeven hoeveelheid. Deel die eerst door het bijbehorende aantal delen.',
+      }}),
+      getal('water','Water (mL)','Vermenigvuldig de inhoud van één deel met het aantal waterdelen.'),
+      vanuitSap
+        ? getal('samen','Drank samen (mL)','Tel de hoeveelheid sap en water in mL bij elkaar op.')
+        : getal('sap','Sap (mL)','Vermenigvuldig de inhoud van één deel met het aantal sapdelen.'),
+    ],
+    oplossingen: {perDeel, water, ...(vanuitSap ? {samen} : {sap})},
+    signalen: ['deel-deel-mengen'],
+    hints: ['Zet de gegeven liters eerst om naar mL. Eén liter is 1000 mL.', stap,
+      `Eén deel is ${gegevenMl} mL ÷ ${vanuitSap ? a : a+b} = ${perDeel} mL.`],
+    uitleg: `${a} delen sap zijn ${sap} mL en ${b} delen water zijn ${water} mL. Samen is dat ${samen} mL.`,
+  };
+}
+
 export const recepten = kandidaat('rk.v.022', ['recept', 'mengsel'],
-  (tier, variant, trek) => variant === 'recept' ? recept(tier, trek) : meng(tier, trek));
+  (tier, variant, trek, _herzien, verdiept) => {
+    if (variant === 'recept') return recept(tier, trek);
+    return verdiept && tier >= 4 ? mengMetLiters(tier, trek) : meng(tier, trek);
+  });

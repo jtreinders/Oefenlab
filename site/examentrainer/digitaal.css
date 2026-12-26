@@ -337,3 +337,20 @@ td .dg-snij{margin:auto}
 .fq-slot{border-left:4px solid #46145a;background:#f1ebf5;padding:10px 14px;margin:0 0 14px}.fq-slot p{margin:0 0 6px!important}.fq-slot input{font:inherit;min-height:44px;padding:4px 8px;border:1px solid #555;width:190px;max-width:100%;box-sizing:border-box}.fq-slot button{min-height:44px}
 .fq-optie>span{min-width:0}.fq-optie .fq-dicht{min-width:0}
 .is-facet #dg-vraaginhoud .fq-tekst{overflow-x:auto}
+
+/* Leestekst en antwoord hebben elk hun eigen scrollruimte. */
+.dg-leesvak{max-height:min(65dvh,42rem);overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--ol-veldrand);border-radius:4px;padding:12px;scrollbar-gutter:stable}
+.dg-leesvak:focus-visible,.dg-rekenbalk button:focus-visible,.fq-klikpunt:focus-visible{
+  outline:3px solid var(--dg-paars-2);outline-offset:2px}
+.dg-rekenbalk .dg-klein,.fq-klikpunt{min-height:44px}
+.fq-kliktekst .fq-klikpunt{margin:2px}
+.fq-klikbeeld{position:relative;display:block;width:fit-content;max-width:100%}
+.fq-klikbeeld img{display:block;max-width:100%;height:auto}
+.fq-klikbeeld .fq-klikpunt{position:absolute;left:clamp(22px,var(--x),100% - 22px);
+  top:clamp(22px,var(--y),100% - 22px);transform:translate(-50%,-50%);min-width:44px;padding:0}
+.fq-klikpunt[aria-pressed="true"]{border:3px solid var(--dg-paars);background:#fff;font-weight:700}
+.fq-klikpunt[aria-pressed="true"]::after{content:" ✓"}
+@media (max-width:820px){
+  .dg-leesvak{max-height:34dvh}
+}

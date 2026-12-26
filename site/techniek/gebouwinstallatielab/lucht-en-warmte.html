@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../gedeeld/lab.css">
   <link rel="stylesheet" href="../machines/stijl.css">
   <link rel="stylesheet" href="../oefenen/oefenen.css">
+  <link rel="stylesheet" href="praktijkbeelden.css">
 </head>
 <body data-vak="techniek" data-lab="gebouw-lucht-en-warmte">
   <main class="wrap">
@@ -55,7 +56,62 @@
       </section>
     </div>
     <p><a href="index.html">Naar Gebouwinstallaties</a> · <a href="../installatietechnieklab/">Naar Installaties in huis</a></p>
+    <details class="card uitklap praktijkbeelden" id="praktijk-lucht">
+      <summary>Luchtbehandeling in de praktijk</summary>
+      <div class="praktijkpaar">
+        <figure>
+          <img src="beelden/luchtbehandelingskast.webp" width="1109" height="738" loading="lazy"
+            alt="Zijkant van een luchtbehandelingskast met zes genummerde onderdelen. Aan weerszijden is een luchtkanaal aangesloten.">
+          <figcaption>Buiten- en retourlucht komen rechts binnen (6). De lucht gaat achtereenvolgens langs filter (5), warmtewisselaar (4) en ventilator (2), en verlaat de kast links (1). De flexibele verbinding (3) beperkt de overdracht van trillingen.
+            <a href="https://commons.wikimedia.org/wiki/File:Air_handling_unit.JPG">P199, Wikimedia Commons, publiek domein</a>.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="beelden/axiaalventilator.webp" width="1200" height="922" loading="lazy"
+            alt="Front van een axiale ventilator in een rond kanaal met schuine schoepen rond de naaf.">
+          <figcaption>Bij deze axiaalventilator voor een windtunnel loopt de lucht langs de schoepen, evenwijdig aan de as. Vergelijk met het rotorfront van de <a href="#ventilatorkromme/vrij">ventilatorproef</a>.
+            <a href="https://commons.wikimedia.org/wiki/File:TCF_Europe_Axial_Fan_for_wind_tunnel.jpg">TCF Vzduchotechnika, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+    <details class="card uitklap praktijkbeelden" id="praktijk-koudebrug">
+      <summary>Raamcondens en koudebrug in de praktijk</summary>
+      <div class="praktijkpaar">
+        <figure class="raamfoto">
+          <img src="beelden/raamcondens.webp" width="668" height="1000" loading="lazy"
+            alt="Veel kleine, samenvloeiende condensdruppels op een raam.">
+          <figcaption>Condensdruppels op glas. Bekijk in de <a href="#condensatie/vrij">dauwpuntproef</a> welke combinatie van luchttemperatuur en vocht dit kan geven.
+            <a href="https://commons.wikimedia.org/wiki/File:Closeup_detail_of_Moisture_condensation_problems._Condensation_drops_on_window.jpg">Shixart1985, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+          </figcaption>
+        </figure>
+        <div>
+          <figure>
+            <img src="beelden/vloerrand-foto.webp" width="595" height="241" loading="lazy"
+              alt="Buitenzijde van een gevel in zichtbaar licht. Links loopt een strook ramen naast de gevelpanelen.">
+            <figcaption>Gewapend betonnen woongebouw in zichtbaar licht. Bij de vloerranden loopt het beton door tot de gevel.</figcaption>
+          </figure>
+          <figure>
+            <img src="beelden/vloerrand-thermogram.webp" width="620" height="254" loading="lazy"
+              alt="Thermogram van dezelfde gevelzijde met warme horizontale stroken bij de vloerranden en de oorspronkelijke schaal van min 15 tot 25 graden Celsius.">
+            <figcaption>Buitenopname van dezelfde gevel, emissiviteit 0,90. Lucht binnen 23,7 °C en buiten −11,8 °C. Het buitenoppervlak was gemiddeld −10,0 °C. De kleurenschaal loopt van −15 tot 25 °C. De bron geeft voor deze meting geen waarde voor de relatieve vochtigheid.</figcaption>
+          </figure>
+          <p>De gele en oranje banden volgen de vloerranden. Daar bereikt meer warmte de buitenkant. Beelden uit <a href="https://doi.org/10.3390/buildings16193896">Joo en Song, tabel 8 en 9</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Bekijk een bouwkundig vloerranddetail</summary>
+        <figure class="raamfoto">
+          <img src="beelden/vloerrand-doorsnede.webp" width="680" height="676" loading="lazy"
+            alt="Maattekening van de aansluiting van een gevelpaneel op een vloer met een stalen verbinding.">
+          <figcaption>In een tweede opstelling verbindt staal het gevelpaneel met de vloer. Via zo’n verbinding kan plaatselijk meer warmte naar buiten.
+            <a href="https://doi.org/10.3390/buildings16193896">Joo en Song, figuur 3a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          </figcaption>
+        </figure>
+      </details>
+    </details>
     <details class="card machine-docent"><summary>Voor de docent</summary>
+      <p>De wandproef berekent stationaire temperatuur en dampdiffusie door droge materiaallagen en twee luchtgrenslagen. Latente warmte telt mee op de plaatsen waar damp verzadigt. Een gesloten spouw heeft een vaste equivalente warmteweerstand. Condenswater verzamelt in de tijd en loopt via een eenvoudige opvangbak weg. Het model bevat geen capillair transport, sorptie, regen, ijs of luchtlekken. Eén echte seconde staat voor 90 seconden in de proef.</p>
       <p>Onderwijsmodellen voor vmbo, havo/vwo, mbo 2–4 en hbo-techniek. Exergie is bedoeld als hbo-verdieping. Ontwerp echte installaties met toepasselijke normen en fabrikantgegevens.</p>
     </details>
   </main>

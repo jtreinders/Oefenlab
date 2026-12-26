@@ -11852,7 +11852,7 @@
   },
   {
     "id": "gaswisseling-vernieuwd",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Gaswisseling en hemoglobine flink uitgebreid",
     "omschrijving": "Kijk in een longblaasje, meet longvolumes en zie wat astma en COPD met de gaswisseling doen. Volg O₂ en CO₂ door een rode bloedcel en ontdek wat je ademhaling regelt. Met acht oefenonderdelen op vwo-niveau.",
     "vak": "biologie",
@@ -11863,20 +11863,13 @@
     "prs": [
       2163
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/ademhaling/ademhaling-vwo.html",
-      "biologie/gaswisseling/lab.js",
-      "biologie/gaswisseling/processen.js",
-      "biologie/gaswisseling/beeld.js",
-      "biologie/gaswisseling/inhoud.js",
-      "biologie/gaswisseling/vragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51437177826 (3e9ef449d453) op 2026-12-23. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "vertering",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Vertering, opname en lever",
     "omschrijving": "Kijk van dichtbij hoe enzymen zetmeel, eiwit en vet knippen. Volg glucose en vet door een darmcel en zie wat de lever ermee doet.",
     "vak": "biologie",
@@ -11887,18 +11880,13 @@
     "prs": [
       2165
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/vertering/index.html",
-      "biologie/vertering/lab.js",
-      "biologie/vertering/vragen.js",
-      "biologie/vertering/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51437177826 (3e9ef449d453) op 2026-12-23. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bloedgroepen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Bloedgroepen en transplantatie",
     "omschrijving": "Bepaal bloedgroepen met een testplaat en kijk welke transfusie goed gaat. Zie van dichtbij hoe bloed klontert, hoe resusziekte ontstaat en waarom een lichaam een donororgaan afstoot.",
     "vak": "biologie",
@@ -11909,18 +11897,13 @@
     "prs": [
       2166
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/bloedgroepen/index.html",
-      "biologie/bloedgroepen/lab.js",
-      "biologie/bloedgroepen/vragen.js",
-      "biologie/bloedgroepen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51440053395 (943782b1df43) op 2026-12-23. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "haarvaten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-23",
     "titel": "Nieuw lab: Haarvaten, lymfe en stolling",
     "omschrijving": "Zie hoe bloedplaatjes en fibrine een wond dichten en wat er misgaat bij hemofilie. Verander de bloeddruk in een haarvat, ontdek waardoor oedeem ontstaat en volg de lymfe door een lymfeknoop.",
     "vak": "biologie",
@@ -11931,14 +11914,9 @@
     "prs": [
       2167
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/haarvaten/index.html",
-      "biologie/haarvaten/lab.js",
-      "biologie/haarvaten/vragen.js",
-      "biologie/haarvaten/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51451892404 (511d9399a329) op 2026-12-23. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek-energie-motoren-20261224",
@@ -12501,7 +12479,7 @@
   },
   {
     "id": "afweer-auto-immuun-kanker",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Afweer: auto-immuunziekten en immunotherapie",
     "omschrijving": "Nieuw in het lab: zie hoe T-cellen leren om eigen cellen met rust te laten, wat er misgaat bij diabetes type 1 en hoe T-cellen worden ingezet tegen kanker.",
     "vak": "biologie",
@@ -12512,35 +12490,27 @@
     "prs": [
       2174
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/afweer/processen.js",
-      "biologie/afweer/vragen.js",
-      "biologie/afweer/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51465033653 (79a7f49db075) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "zenuwstelsel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Zenuwstelsel en reflexen",
-    "omschrijving": "Volg een reflex van spier naar ruggenmerg en terug. Knip een zenuw door en voorspel wat er uitvalt. Wijs gebieden in de hersenen aan en schakel van rust naar actie.",
+    "omschrijving": "Volg een reflex van spier naar ruggenmerg en terug, en knip een zenuw door. Zie ook wat je hersenen doen tussen het startschot en de eerste stap.",
     "vak": "biologie",
     "lab": "biologie/zenuwstelsel/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2175
+      2175,
+      2248
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/zenuwstelsel/index.html",
-      "biologie/zenuwstelsel/lab.js",
-      "biologie/zenuwstelsel/vragen.js",
-      "biologie/zenuwstelsel/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51468478028 (be7ea4da742e) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht zenuwstelsel-bewegen: eerste geslaagde publicatierun 51602853866 (b645a622e4a4) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "elektrische-beveiliging",
@@ -12644,7 +12614,7 @@
   },
   {
     "id": "frans-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Imparfait",
     "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
     "vak": "frans",
@@ -12655,8 +12625,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/imparfait.html",
       "frans/grammatica/imparfait.js",
@@ -12665,7 +12635,7 @@
   },
   {
     "id": "frans-passe-compose-imparfait",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Passé composé of imparfait",
     "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
     "vak": "frans",
@@ -12676,8 +12646,8 @@
     "prs": [
       2222
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/passe-compose-imparfait.html",
       "frans/grammatica/passe-compose-imparfait.js",
@@ -12686,7 +12656,7 @@
   },
   {
     "id": "zintuigen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Zintuigen",
     "omschrijving": "Bekijk van dichtbij hoe haarcellen, staafjes en reukcellen een prikkel omzetten in een signaal. Verander toon en kleur, knip een gezichtsbaan door en vind je eigen blinde vlek.",
     "vak": "biologie",
@@ -12697,18 +12667,13 @@
     "prs": [
       2224
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/zintuigen/index.html",
-      "biologie/zintuigen/lab.js",
-      "biologie/zintuigen/vragen.js",
-      "biologie/zintuigen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51559025779 (b4047df236c8) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "duurzame-ontwikkeling-biobrandstof",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Rijden op planten en goed leven binnen één aarde",
     "omschrijving": "In Energietransitie volg je de koolstof bij biobrandstof uit koolzaad, suikerbiet, frituurvet en algen. In Voetafdruk zoek je welke landen goed leven binnen één aarde.",
     "vak": "aardrijkskunde",
@@ -12719,39 +12684,31 @@
     "prs": [
       2225
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/energietransitie/bio.js",
-      "aardrijkskunde/voetafdruk/lab.js",
-      "aardrijkskunde/voetafdruk/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51560198887 (e71c81e3510d) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "dna-kopieren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: DNA kopiëren en lezen",
-    "omschrijving": "Volg de enzymen die DNA kopiëren en haal er één weg. Doe PCR, laat een gel lopen, zoek uit van wie een spoor is en lees de volgorde van de basen.",
+    "omschrijving": "Volg de enzymen die DNA kopiëren, doe PCR, laat een gel lopen en lees de basen. Zoek ook uit welke soorten in zee zwemmen met DNA uit het water.",
     "vak": "biologie",
     "lab": "biologie/dna-kopieren/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2228
+      2228,
+      2250
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dna-kopieren/index.html",
-      "biologie/dna-kopieren/lab.js",
-      "biologie/dna-kopieren/vragen.js",
-      "biologie/dna-kopieren/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51578468957 (40ac5c1b8b03) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht dna-nieuw-sequencen: eerste geslaagde publicatierun 51602853866 (b645a622e4a4) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "frans-literatuur",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw: Franse literatuur",
     "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
     "vak": "frans",
@@ -12762,8 +12719,8 @@
     "prs": [
       2231
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/literatuur/index.html",
       "frans/literatuur/app.js",
@@ -12772,51 +12729,43 @@
   },
   {
     "id": "dna-naar-eiwit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Van DNA naar eiwit",
-    "omschrijving": "Volg een gen van de celkern tot het ribosoom. Zoek codons op, verander één base en zie meteen wat er met het eiwit gebeurt. Met oefenvragen en vragen in Toetslab.",
+    "omschrijving": "Volg een gen van de celkern tot het ribosoom en verander één base. Laat ook een exon overslaan en ontdek het verschil tussen de ziekten van Duchenne en Becker.",
     "vak": "biologie",
     "lab": "biologie/dna-naar-eiwit/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2234
+      2234,
+      2253
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dna-naar-eiwit/index.html",
-      "biologie/dna-naar-eiwit/lab.js",
-      "biologie/dna-naar-eiwit/vragen.js",
-      "biologie/dna-naar-eiwit/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht eiwit-duchenne: eerste geslaagde publicatierun 51602853866 (b645a622e4a4) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "genen-aan-uit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Genen aan en uit",
-    "omschrijving": "Zet genen aan en uit: in een bacterie met lactose, bij de mens met schakelaars op afstand, en met kleine groepen op het DNA. Ontdek waarom een lapjeskat vlekken heeft.",
+    "omschrijving": "Zet genen aan en uit in een bacterie en bij de mens, en ontdek waarom een lapjeskat vlekken heeft. Zie ook waarom soms alleen het gen van je vader of moeder werkt.",
     "vak": "biologie",
     "lab": "biologie/genen-aan-uit/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2238
+      2238,
+      2255
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/genen-aan-uit/index.html",
-      "biologie/genen-aan-uit/lab.js",
-      "biologie/genen-aan-uit/vragen.js",
-      "biologie/genen-aan-uit/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht genen-inprenting: eerste geslaagde publicatierun 51605383195 (76eb355466f1) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "dna-veranderen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: DNA veranderen en veredelen",
     "omschrijving": "Knip en plak DNA, breng een gen in een plasmide en richt Cas9 op de goede plek. Vergelijk daarna kruisen met klonen. Met oefenvragen en vragen in Toetslab.",
     "vak": "biologie",
@@ -12827,18 +12776,13 @@
     "prs": [
       2239
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dna-veranderen/index.html",
-      "biologie/dna-veranderen/lab.js",
-      "biologie/dna-veranderen/vragen.js",
-      "biologie/dna-veranderen/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "dissimilatie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Dissimilatie",
     "omschrijving": "Volg glucose stap voor stap tot ATP. Zet de ademhalingsketen stil, tel het ATP en vergelijk glucose, vet en eiwit. Met oefenvragen en vragen in Toetslab.",
     "vak": "biologie",
@@ -12849,18 +12793,13 @@
     "prs": [
       2240
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dissimilatie/index.html",
-      "biologie/dissimilatie/lab.js",
-      "biologie/dissimilatie/vragen.js",
-      "biologie/dissimilatie/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "eiwitten-in-de-cel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Eiwitten in de cel",
     "omschrijving": "Vouw zelf een keten, verhit een eiwit en volg het van het ribosoom tot buiten de cel. Bekijk ook hoe een cel oude eiwitten opruimt en hoe onderzoekers eiwitten scheiden. Met oefenvragen en vragen in Toetslab.",
     "vak": "biologie",
@@ -12871,62 +12810,49 @@
     "prs": [
       2241
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/eiwitten-in-de-cel/index.html",
-      "biologie/eiwitten-in-de-cel/lab.js",
-      "biologie/eiwitten-in-de-cel/vragen.js",
-      "biologie/eiwitten-in-de-cel/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "spieren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Spieren",
-    "omschrijving": "Zoom in van spier tot myosinekop en haal Ca²⁺ of ATP weg. Schakel motorische eenheden in, buig een arm en vergelijk snelle en langzame vezels. Met oefenvragen en vragen in Toetslab.",
+    "omschrijving": "Zoom in van spier tot myosinekop, haal Ca²⁺ of ATP weg en vergelijk snelle en langzame vezels. Trek en druk ook aan pees, huid, kraakbeen, bot en vet.",
     "vak": "biologie",
     "lab": "biologie/spieren/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2243
+      2243,
+      2252
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/spieren/index.html",
-      "biologie/spieren/lab.js",
-      "biologie/spieren/vragen.js",
-      "biologie/spieren/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht spieren-bindweefsel: eerste geslaagde publicatierun 51605383195 (76eb355466f1) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "fotosynthese-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Fotosynthese van dichtbij",
-    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast. Haal water of licht weg, zoek de beperkende factor en vergelijk C3-, C4- en CAM-planten. Met oefenvragen en vragen in Toetslab.",
+    "omschrijving": "Volg licht, elektronen en koolstof stap voor stap door een chloroplast en vergelijk C3-, C4- en CAM-planten. Laat ook een voedingselement weg en zie welke bladeren verkleuren.",
     "vak": "biologie",
     "lab": "biologie/fotosynthese-vwo/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      2245
+      2245,
+      2249
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/fotosynthese-vwo/index.html",
-      "biologie/fotosynthese-vwo/lab.js",
-      "biologie/fotosynthese-vwo/vragen.js",
-      "biologie/fotosynthese-vwo/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht fotosynthese-voeding: eerste geslaagde publicatierun 51602853866 (b645a622e4a4) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "transport-in-planten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Nieuw lab: Transport in planten",
     "omschrijving": "Volg water van wortelhaar tot huidmondje en suiker door de bast. Haal een laag van de stengel weg en voorspel wat er gebeurt. Met oefenvragen en vragen in Toetslab.",
     "vak": "biologie",
@@ -12937,144 +12863,31 @@
     "prs": [
       2246
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/transport-in-planten/index.html",
-      "biologie/transport-in-planten/lab.js",
-      "biologie/transport-in-planten/vragen.js",
-      "biologie/transport-in-planten/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "enzymen-allosterie",
-    "publicatiedatum": null,
-    "titel": "Enzymen: schakelaar en keten",
-    "omschrijving": "Zie hoe een stof een enzym aan- of uitzet via een plek buiten het actieve centrum. Regel daarna een keten van drie enzymen die zichzelf remt. Met nieuwe vragen en een nieuwe opgave in examenstijl.",
+    "publicatiedatum": "2026-12-24",
+    "titel": "Enzymen: schakelaar, keten, cofactor en penicilline",
+    "omschrijving": "Zie hoe een stof een enzym aan- of uitzet en hoe een keten van enzymen zichzelf remt. Ontdek ook wat een cofactor doet en hoe penicilline een enzym van bacteriën blokkeert.",
     "vak": "scheikunde",
     "lab": "scheikunde/enzymen/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      2244
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/enzymen/index.html",
-      "scheikunde/enzymen/regeling.js",
-      "scheikunde/enzymen/enzymkern.js"
-    ]
-  },
-  {
-    "id": "dna-nieuw-sequencen",
-    "publicatiedatum": null,
-    "titel": "DNA kopiëren en lezen: miljoenen stukken tegelijk",
-    "omschrijving": "Bekijk hoe een nieuw apparaat DNA leest. Zoek uit welke soorten in zee zwemmen met DNA uit het water en vergelijk groepen op één plek in het DNA.",
-    "vak": "biologie",
-    "lab": "biologie/dna-kopieren/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2250
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dna-kopieren/processen.js",
-      "biologie/dna-kopieren/vragen.js",
-      "biologie/dna-kopieren/inhoud.js"
-    ]
-  },
-  {
-    "id": "zenuwstelsel-bewegen",
-    "publicatiedatum": null,
-    "titel": "Zenuwstelsel: van plan naar beweging",
-    "omschrijving": "Volg wat je hersenen doen tussen het startschot en de eerste stap. Zie hoe een plan ontstaat, hoe de rem op een beweging wegvalt en hoe je houding wordt bijgestuurd. Met nieuwe vragen.",
-    "vak": "biologie",
-    "lab": "biologie/zenuwstelsel/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2248
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/zenuwstelsel/index.html",
-      "biologie/zenuwstelsel/processen.js",
-      "biologie/zenuwstelsel/vragen.js"
-    ]
-  },
-  {
-    "id": "fotosynthese-voeding",
-    "publicatiedatum": null,
-    "titel": "Fotosynthese van dichtbij: mineralen en bloemkleur",
-    "omschrijving": "Laat een voedingselement weg en zie welke bladeren verkleuren. Verander de pH in een bloem en volg hoe een plant stikstof inbouwt.",
-    "vak": "biologie",
-    "lab": "biologie/fotosynthese-vwo/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2249
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/fotosynthese-vwo/inhoud.js",
-      "biologie/fotosynthese-vwo/beeld.js",
-      "biologie/fotosynthese-vwo/vragen.js"
-    ]
-  },
-  {
-    "id": "enzymen-cofactor",
-    "publicatiedatum": null,
-    "titel": "Enzymen: cofactor en penicilline",
-    "omschrijving": "Zie waarom sommige enzymen pas werken met een metaalion, en hoe penicilline een enzym voor de celwand van bacteriën blokkeert. Met nieuwe vragen.",
-    "vak": "scheikunde",
-    "lab": "scheikunde/enzymen/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
+      2244,
       2251
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/enzymen/index.html",
-      "scheikunde/enzymen/regeling.js",
-      "scheikunde/enzymen/enzymkern.js"
-    ]
-  },
-  {
-    "id": "eiwit-duchenne",
-    "publicatiedatum": null,
-    "titel": "Van DNA naar eiwit: het gen voor dystrofine",
-    "omschrijving": "Laat een exon overslaan en zie of het leesraam weer klopt. Zo ontdek je het verschil tussen de ziekte van Duchenne en die van Becker, en hoe een RNA-pleister werkt.",
-    "vak": "biologie",
-    "lab": "biologie/dna-naar-eiwit/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2253
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/dna-naar-eiwit/processen.js",
-      "biologie/dna-naar-eiwit/vragen.js",
-      "biologie/dna-naar-eiwit/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51597736121 (49155e3124eb) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd. Aanvulling uit bericht enzymen-cofactor: eerste geslaagde publicatierun 51602853866 (b645a622e4a4) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hormonen-stress",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Hormonen: korte en lange stress",
     "omschrijving": "Vergelijk adrenaline en cortisol bij korte en lange stress. Bekijk stap voor stap wat er gebeurt in het bijniermerg, het hart, de luchtwegen, de darm, de spieren en de lever. Met nieuwe uitleg en vragen.",
     "vak": "biologie",
@@ -13085,61 +12898,13 @@
     "prs": [
       2254
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/hormonen/index.html",
-      "biologie/hormonen/stress.js",
-      "biologie/hormonen/vragen.js"
-    ]
-  },
-  {
-    "id": "spieren-bindweefsel",
-    "publicatiedatum": null,
-    "titel": "Spieren: bindweefsel en spiertonus",
-    "omschrijving": "Trek en druk aan pees, huid, kraakbeen, bot en vet. Zie wat de cellen doen en wat de stof ertussen doet. Nieuw zijn ook een animatie over spiertonus, drie microscoopfoto’s en extra oefenvragen.",
-    "vak": "biologie",
-    "lab": "biologie/spieren/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2252
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/spieren/index.html",
-      "biologie/spieren/bindweefsel.js",
-      "biologie/spieren/inhoud.js",
-      "biologie/spieren/vragen.js"
-    ]
-  },
-  {
-    "id": "genen-inprenting",
-    "publicatiedatum": null,
-    "titel": "Genen aan en uit: merken weghalen en inprenting",
-    "omschrijving": "Zie hoe enzymen methylgroepen weghalen, wat er rond de bevruchting gebeurt en waarom soms alleen het gen van je vader of moeder werkt. Met een proef over drie generaties en extra oefenvragen.",
-    "vak": "biologie",
-    "lab": "biologie/genen-aan-uit/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      2255
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/genen-aan-uit/index.html",
-      "biologie/genen-aan-uit/inprenting.js",
-      "biologie/genen-aan-uit/inhoud.js",
-      "biologie/genen-aan-uit/vragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste geslaagde publicatierun 51605383195 (76eb355466f1) op 2026-12-24. Op 2026-12-26 stond de wijziging nog online: manifest en bestandsinhoud van versie 2217500b23d1228ad60f7502892fe88b56737e8c op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "frans-grammatica-bovenbouw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
     "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
     "vak": "frans",
@@ -13150,8 +12915,8 @@
     "prs": [
       2257
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51607054203 op 24-12-2026 geslaagd (Git-versie 40a01ff257747e85cb78cba403736750f776c4e3). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/werkwoorden-ir-re.js",
       "frans/grammatica/onregelmatig-1.js",
@@ -13172,7 +12937,7 @@
   },
   {
     "id": "frans-bovenbouw-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-24",
     "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
     "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
     "vak": "frans",
@@ -13183,8 +12948,8 @@
     "prs": [
       2259
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51622713499 op 24-12-2026 geslaagd (Git-versie c1eb42c79459f26476ed78d54c76f05b52883fc7). Op 26-12-2026 staan de bestanden nog in main, dat sindsdien opnieuw met succes is gepubliceerd (run 51880930998).",
     "bewijsbestanden": [
       "frans/grammatica/bovenbouw.html",
       "toetslab/banken/frans-bovenbouw.vragen.js",
@@ -14257,6 +14022,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-leesraam",
+    "publicatiedatum": null,
+    "titel": "Van DNA naar eiwit: het leesraam in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het begin en Het leesraam verschuift een korte animatie. Een zin van woorden met drie letters laat zien dat alles onleesbaar wordt als je één letter te laat begint of als er één letter wegvalt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-naar-eiwit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2369
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-naar-eiwit/leesraam.js",
+      "biologie/dna-naar-eiwit/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-terugkoppeling",
     "publicatiedatum": null,
     "titel": "Hormonen: terugkoppeling in beeld",
@@ -14378,6 +14163,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-stijghoogte",
+    "publicatiedatum": null,
+    "titel": "Transport in planten: stijghoogte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij Niet genoeg voor een boom een korte animatie. Je ziet water in een nauw en een wijd buisje stijgen tot het gewicht even groot is als de trek van de wand. Daarna staat er een boom van 30 m naast.",
+    "vak": "biologie",
+    "lab": "biologie/transport-in-planten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2377
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/transport-in-planten/stijghoogte.js",
+      "biologie/transport-in-planten/uitleghulp.js"
+    ]
+  },
+  {
     "id": "uitleghulp-animatie-gelijktijdigheid",
     "publicatiedatum": null,
     "titel": "Relativiteit: gelijktijdigheid in beeld",
@@ -14495,6 +14300,716 @@
     "bewijsbestanden": [
       "homepage.js",
       "homepage.css"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-spierpomp",
+    "publicatiedatum": null,
+    "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Kleppen in aders en Vooruit een korte animatie. Een spier knijpt in het vat: de onderste klep gaat dicht en de bovenste open. Je ziet aan de drukken waarom.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2368
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/spierpomp.js",
+      "biologie/haarvaten/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "oefenlab-op-je-beginscherm",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Oefenlab op je beginscherm",
+    "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#installeren",
+    "type": "verbeterd",
+    "prs": [
+      2356
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2376
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": null,
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/natuurwetten-modellen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2374
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/natuurwetten-modellen/raaklijn.js",
+      "natuurkunde/natuurwetten-modellen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": null,
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2370
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-annihilatie-impuls",
+    "publicatiedatum": null,
+    "titel": "Kern- en deeltjesprocessen: impulsbehoud bij annihilatie in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Impuls een korte animatie. Een elektron en een positron vernietigen elkaar. Impulspijlen laten zien waarom er niet één, maar twee fotonen ontstaan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kern-deeltjesprocessen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2395
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/annihilatie.js",
+      "natuurkunde/kern-deeltjesprocessen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-niveaus-erbij",
+    "publicatiedatum": null,
+    "titel": "Energiebanden: van losse niveaus naar een band",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Heel veel atomen een korte animatie. Er komt steeds één atoom bij en in elke strook komt er een energieniveau tussen. De strook blijft even breed, tot je een band ziet.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2389
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/niveaus-erbij.js",
+      "natuurkunde/energiebanden/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-methylpatroon",
+    "publicatiedatum": null,
+    "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Doorgeven een korte animatie. Na het kopiëren heeft alleen de oude streng methylgroepen. Een enzym loopt langs en zet ze bij op de nieuwe streng, op dezelfde plekken.",
+    "vak": "biologie",
+    "lab": "biologie/genen-aan-uit/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2391
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/genen-aan-uit/methylpatroon.js",
+      "biologie/genen-aan-uit/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-opstaan",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: de regelkring van de bloeddruk in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De regelkring een korte animatie. Je staat op uit bed en je bloeddruk daalt. Je volgt de impulsen van de drukreceptor naar de hersenstam en verder naar hart en vaten, tot de bloeddruk terug is.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2390
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/regelkring-bloeddruk.js",
+      "biologie/zenuwstelsel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-stukken-tellen",
+    "publicatiedatum": null,
+    "titel": "DNA veranderen: hoeveel stukken geeft een knip?",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Hoeveel stukken? een korte animatie. Een ring en een rechte streng DNA krijgen dezelfde knippen, één voor één. Een teller laat zien dat de ring steeds één stuk achterloopt.",
+    "vak": "biologie",
+    "lab": "biologie/dna-veranderen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2385
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dna-veranderen/stukken.js",
+      "biologie/dna-veranderen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-resus-tijdlijn",
+    "publicatiedatum": null,
+    "titel": "Bloedgroepen: waarom pas het tweede kind last heeft van resus",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het eerste kind en Het volgende kind een korte animatie. Eén tijdlijn over twee zwangerschappen laat zien dat het anti-D van de moeder de eerste keer pas na de geboorte komt, en de tweede keer al tijdens de zwangerschap.",
+    "vak": "biologie",
+    "lab": "biologie/bloedgroepen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2388
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedgroepen/resus-tijdlijn.js",
+      "biologie/bloedgroepen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-cyclus-sluiten",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese van dichtbij: de boekhouding van C-atomen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De cyclus sluiten een korte animatie. Elk bolletje is één C-atoom. Je ziet drie CO₂ erbij komen, zes moleculen C3 ontstaan, één C3 eruit gaan en de rest weer drie moleculen C5 worden. Een teller laat zien dat het klopt.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese-vwo/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2386
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese-vwo/cyclus-sluiten.js",
+      "biologie/fotosynthese-vwo/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-nad-taxis",
+    "publicatiedatum": null,
+    "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap NAD⁺ raakt op een korte animatie. Taxi's rijden heen en weer tussen de glycolyse en het mitochondrium. Als de zuurstof op is, blijven de volle taxi's in een rij staan en loopt de glycolyse vast.",
+    "vak": "biologie",
+    "lab": "biologie/dissimilatie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2396
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/nad-taxis.js",
+      "biologie/dissimilatie/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "krachten-geluid-afronden",
+    "publicatiedatum": null,
+    "titel": "Veren, Krachten samenstellen en Geluid: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. Op het vmbo is de marge 5 procent. Op havo en vwo telt de juiste waarde, afgerond op het aantal cijfers dat je typt. Je mag ook 6,4·10³ typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2398
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "binas-7e-waarden-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
+    "omschrijving": "De vormingswarmten van ammoniak en stikstofdioxide en de band-gaps van galliumarsenide en diamant zijn nu gelijk aan Binas (7e editie). Zo krijg je met je eigen Binas hetzelfde antwoord als het lab.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Energie bij reacties en Energiebanden",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2399
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/model.js",
+      "natuurkunde/energiebanden/model.js"
+    ]
+  },
+  {
+    "id": "titreren-massa-afronden",
+    "publicatiedatum": null,
+    "titel": "Titreren en Massa: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten, zoals het aantal mmol, de concentratie en de massa uit een massaverhouding, telt een goed afgerond antwoord nu goed. De marge is 5 procent. Aflezen van de buret en het optellen van atoommassa's blijven precies.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Titreren en Massa en massapercentage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2400
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "scheikunde/massalab.html"
+    ]
+  },
+  {
+    "id": "buffers-amfolyten-elektrochemie-afronden",
+    "publicatiedatum": null,
+    "titel": "Buffers, Amfolyten en Elektrochemie: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt de juiste waarde nu goed als je hem afrondt op het aantal cijfers dat je typt, met een minimum van twee. Bij een pH blijft de tweede decimaal tellen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Buffers, Amfolyten en Elektrochemie",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2404
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/buffers/rekenleerpad.js",
+      "scheikunde/amfolyten/rekenen.js",
+      "scheikunde/elektrochemielab/energiekern.js"
+    ]
+  },
+  {
+    "id": "materiaaleigenschappen-emoduli-binas",
+    "publicatiedatum": null,
+    "titel": "Materiaaleigenschappen: elasticiteitsmodulus gelijk aan Binas",
+    "omschrijving": "De tabel met de elasticiteitsmodulus heeft nu de waarden uit Binas (tabel 8). De uitleg en de oefenvragen rekenen met dezelfde getallen. In Stoffen, Atomen en ionen, Gassen en druk, Zuren en basen en Chemisch evenwicht zijn een paar zinnen verbeterd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/materialenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2411
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "scheikunde/stoffenlab.html",
+      "scheikunde/deeltjeslab.html",
+      "natuurkunde/gaslab.html",
+      "scheikunde/zuren-basen/kern.js",
+      "scheikunde/evenwicht/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "frans-literaire-begrippen",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Nieuw bij Frans: Literaire begrippen",
+    "omschrijving": "Ontdek 36 literaire begrippen in echte Franse teksten van onder anderen Hugo, Verlaine en Racine. Zet zelf rijmletters, tel lettergrepen, zoek alliteratie en metaforen en bepaal wie er vertelt.",
+    "vak": "frans",
+    "lab": "frans/literaire-begrippen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2407
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51925406167 op 26-12-2026 geslaagd (Git-versie ea5f57705d2d93989b453469bf32f70016a1ee41, bevat c68f2dd30). De pagina is op 26-12-2026 online geopend.",
+    "bewijsbestanden": [
+      "frans/literaire-begrippen/index.html",
+      "frans/literaire-begrippen/app.js",
+      "frans/literaire-begrippen/inhoud.js",
+      "frans/literaire-begrippen/vragen.js"
+    ]
+  },
+  {
+    "id": "uitleghulp-animatie-impulsen-optellen",
+    "publicatiedatum": null,
+    "titel": "Spieren: van losse trekkingen naar één vloeiende samentrekking",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Meer impulsen en Vloeiend bewegen een korte animatie. Je ziet de spanning van één spiervezel bij steeds meer impulsen per seconde: eerst losse trekkingen, dan tellen ze op, dan één bijna vlakke lijn. De vezel trekt daarbij aan een veer.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2409
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/impulsen-optellen.js",
+      "biologie/spieren/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "kracht-beweging-antwoord-verborgen",
+    "publicatiedatum": null,
+    "titel": "Kracht, beweging en energie: eerst zelf rekenen",
+    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Het beeld past nu ook bij de vraag: je ziet bijvoorbeeld de sprinter, de scooter of de parachutist.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2416,
+      2420
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js"
+    ]
+  },
+  {
+    "id": "remweg-beweging-afronden",
+    "publicatiedatum": null,
+    "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. De marge is 5 procent. Bij 50 km/h mag je dus 13,9 m/s typen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Remweg en veiligheid en Bewegingsdiagrammen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2408
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/bewegingslab/app.js"
+    ]
+  },
+  {
+    "id": "krachten-geluid-eenheid",
+    "publicatiedatum": null,
+    "titel": "Krachten en Geluid: je mag de eenheid achter je antwoord typen",
+    "omschrijving": "In Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid mag je nu de eenheid achter je antwoord typen, zoals 780 N of 1,3 ms. Het lab leest dan het getal.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2414
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "temperatuurregeling-haarspiertje",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Temperatuurregeling: zie waardoor kippenvel ontstaat",
+    "omschrijving": "Vergelijk een ontspannen haarspiertje met het samentrekken ervan. Het haartje kantelt omhoog en het huidoppervlak bolt op.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/temperatuurregeling.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1972
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "pompen-vrije-leidingmontage",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Pompen: zelf een leidingnet maken",
+    "omschrijving": "Verbind pompen, leidingen en reservoirs en onderzoek terugstroming en drukgolven bij het sluiten van een afsluiter.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2354
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "installaties-wisselaars-en-wandvocht",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Installaties in huis: warmte en vocht onderzoeken",
+    "omschrijving": "Vergelijk verschillende warmtewisselaars en onderzoek hoe muren en luchtspouwen warmte, waterdamp en condens beïnvloeden.",
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2382,
+      2387
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "turbines-rankinekringloop",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Turbines: volg de stoomkringloop",
+    "omschrijving": "Verander ketel- en condensordruk en bekijk hoe temperatuur, stoomkwaliteit, energie en rendement veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2383
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "warmtepomp-druk-enthalpie",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Warmtepomp: druk en faseverloop",
+    "omschrijving": "Volg het koudemiddel door de koelkringloop en vergelijk de toestanden in een druk-enthalpiediagram.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2384
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "rekenlab-oefenadvies-en-verdieping",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Rekenen: gerichter oefenen en herhalen",
+    "omschrijving": "De starttoets geeft een oefenrichting en legt in leerlingtaal uit welke vaardigheden je kunt oefenen. Slim herhalen en een aantal gevorderde opgaven zijn verbeterd.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2373,
+      2375,
+      2417
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "examentrainer-december-bronherstel",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Examentrainer: onvolledige vragen en uitwerkbijlage",
+    "omschrijving": "De ontbrekende grafiek bij een NaSk1-vraag is hersteld. Vragen en examens zonder betrouwbaar correctievoorschrift worden niet getoond.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2351
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "facet-rekenvak-leestekst",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Examentrainer: rekenvak en leesteksten",
+    "omschrijving": "In toepasselijke digitale rekenvakken kun je breuken, machten en wortels invoeren. Bij lange leesteksten kun je de tekst apart scrollen.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/digitaal.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2355
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie eb3594e1333ae41eed56c67b44d21c146c1322ea, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "frans-teksten-door-de-eeuwen",
+    "publicatiedatum": "2026-12-26",
+    "titel": "Nieuw bij Frans: Franse teksten door de eeuwen",
+    "omschrijving": "Lees twaalf korte Franse teksten, van een ridderlied uit 1100 tot Proust in 1913. Klik op een woord voor de betekenis, luister mee en bekijk de vertaling. Oefen met woorden, inhoud en de tijd waarin een tekst thuishoort.",
+    "vak": "frans",
+    "lab": "frans/teksten-door-de-eeuwen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2422
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Historisch bewijs: publicatierun 51962261847 op 26-12-2026 geslaagd (Git-versie 092662b6e835dc3743a9054e2c814b3139369a65). De pagina is op 26-12-2026 online geopend.",
+    "bewijsbestanden": [
+      "frans/teksten-door-de-eeuwen/index.html",
+      "frans/teksten-door-de-eeuwen/app.js",
+      "frans/teksten-door-de-eeuwen/inhoud.js",
+      "frans/teksten-door-de-eeuwen/vragen.js"
+    ]
+  },
+  {
+    "id": "natuurkunde-duizendtallen-spatie",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde: grote getallen met een spatie",
+    "omschrijving": "Veertien natuurkundelabs schrijven grote getallen nu met een spatie, zoals 3 750 N. Zo schrijf je het ook in het antwoordveld. In Kracht, beweging en energie staan in de tabel met luchtwrijving alleen nog hele getallen. In Hefbomen en katrollen staat bij drie soorten opgaven de hele berekening in de uitwerking.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2423
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/model.js",
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/bewegingslab/model.js"
+    ]
+  },
+  {
+    "id": "frans-bovenbouw-door-elkaar",
+    "publicatiedatum": null,
+    "titel": "Frans bovenbouw: alles door elkaar oefenen",
+    "omschrijving": "In Grammatica bovenbouw: alles kun je nu alle zeventien onderdelen door elkaar oefenen. Je voortgang staat los van die van de onderbouw.",
+    "vak": "frans",
+    "lab": "frans/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2424
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/bovenbouw.html",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "bewegingsdiagrammen-vertragen",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen: remmende auto rijdt altijd nog",
+    "omschrijving": "Bij een vraag over vertragen kon het antwoord een snelheid onder nul zijn. Dat komt niet meer voor: de auto rijdt na het remmen altijd nog.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2425
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingslab/app.js"
+    ]
+  },
+  {
+    "id": "water-honderdpunt-veren-voorspellen",
+    "publicatiedatum": null,
+    "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
+    "omschrijving": "In Water telt bij de vraag naar het honderdpunt nu 'in kokend water' goed. Je mag de eenheid achter je antwoord typen, zoals 100 °C. In Veren en krachtmeters klopt het antwoord bij 'Bereken de uitrekking' nu met de gegeven getallen. In Buffers telt een antwoord als 1,0·10⁻⁷ nu goed.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2428
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "scheikunde/buffers/rekenleerpad.js"
     ]
   }
 ]

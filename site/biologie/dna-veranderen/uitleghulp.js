@@ -1,6 +1,12 @@
 /* DNA veranderen en veredelen — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { stukkenAnimatie } from './stukken.js';
+
+/* Animatie bij Hoeveel stukken?: een ring en een rechte streng krijgen dezelfde knippen, één voor één (zie ./stukken.js).
+   Eigen aantallen: zes knippen, meer dan in de oefenvragen. */
+stukkenAnimatie('stukken-tellen');
+
 export const HULP = {
   /* ---------- Knippen en plakken ---------- */
   'k-schaar': {
@@ -72,6 +78,8 @@ export const HULP = {
     snap: `<p>Vergelijk een stokbrood met een fietsband.</p>
 <ul><li><b>Stokbrood</b> (rechte streng): elke snede geeft er een stuk bij. Drie sneden geven vier stukken.</li>
 <li><b>Fietsband</b> (ring): de eerste knip maakt de ring alleen open. Je houdt één stuk. Pas daarna geeft elke knip er een stuk bij. Drie knippen geven drie stukken.</li></ul>
+<p>Kijk hoe dat gaat. De ring en de rechte streng krijgen dezelfde knippen, op dezelfde plekken.</p>
+<div data-uh-anim="stukken-tellen"></div>
 <p>Tel dus eerst het aantal knipplaatsen. Kijk daarna of het DNA een ring is of recht.</p>
 <p>Een plasmide is een ring. Een chromosoom van een mens is recht. Bij twee enzymen tel je de knipplaatsen van beide bij elkaar op.</p>`,
     meer: `<p>Met de lengte van de stukken kun je uitzoeken wáár de knipplaatsen liggen. Zo maak je een kaart van een plasmide.</p>

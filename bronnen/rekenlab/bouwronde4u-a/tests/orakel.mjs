@@ -58,6 +58,14 @@ function verhouding(vraag) {
     return {factor:`${nieuw[0]}/${oud[0]}`, melk:perPersoon[0]*nieuw[0], graan:perPersoon[1]*nieuw[0]};
   }
   const delen = oud[0]+oud[1];
+  if (nieuw[0].endsWith(' L') || nieuw[2].endsWith(' L')) {
+    const vanuitSap = nieuw[0].endsWith(' L');
+    const [heel, fractie = ''] = (vanuitSap ? nieuw[0] : nieuw[2]).split(' ')[0].split(',');
+    const ml = Number(heel) * 1000 + Number(fractie.padEnd(3, '0'));
+    const perDeel = ml / (vanuitSap ? oud[0] : delen);
+    const water = vanuitSap ? (ml * oud[1]) / oud[0] : (ml * oud[1]) / delen;
+    return {perDeel, water, ...(vanuitSap ? {samen: ml + water} : {sap: ml - water})};
+  }
   const maat = Number(nieuw[2].split(' ')[0]);
   return {delen, sap: maat*(oud[0]/delen), water: maat*(oud[1]/delen)};
 }

@@ -27,12 +27,12 @@ export const meetkundePolicies = Object.fromEntries(meetkundeRows.map(({ id, var
   id, { minContents: 4, minStructures: 2, allowedStructures: variants },
 ]));
 
-export function makeMeetkundeQuestion(id, tier, variant, trek, herzien) {
-  return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0, herzien);
+export function makeMeetkundeQuestion(id, tier, variant, trek, herzien, verdiept) {
+  return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0, herzien, verdiept);
 }
 
-export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity, herzien) {
-  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = maker.make(tier, variant, trek, herzien);
+export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity, herzien, verdiept) {
+  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = maker.make(tier, variant, trek, herzien, verdiept);
   const fields = vraag.velden.map(({ id, label, options }) => ({
     id, label, options, kind: options ? 'keuze' : 'decimaal',
   }));
@@ -46,7 +46,7 @@ export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity, he
       ...(meetbeeld ? { meetbeeld } : vraag.visual ? { round4xVisual: vraag.visual } : {}),
     },
     answer: {
-      kind: 'round4s-fields', hints: [hints[0], vraag.velden[0].feedback, uitleg],
+      kind: 'round4s-fields', hints: [hints[0], hints[1] ?? vraag.velden[0].feedback, uitleg],
       explanation: uitleg, oplossingen, fouten, velden: vraag.velden,
     },
     features: {

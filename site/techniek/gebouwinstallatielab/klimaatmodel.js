@@ -6,7 +6,7 @@ const cpAir = 1.006;
 const cpVapor = 1.86;
 const cpLiquid = 4.186;
 const latent = 2501;
-const vaporPressure = t => dampdrukVerzadigd(t) / 10;
+export const vaporPressure = t => dampdrukVerzadigd(t) / 10;
 const humidityRatio = e => epsilon * e / (atmospheric - e);
 const saturatedRatio = t => humidityRatio(vaporPressure(t));
 const enthalpy = (t, w) => cpAir * t + w * (latent + cpVapor * t);

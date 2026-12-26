@@ -241,7 +241,7 @@ GEN.ps=(sup,niv)=>{ const v=pick(['gp','gp','zoek','mnm','mnm','eig','eh','eh','
 
 /* ---------- 3. HET ATOOMMODEL ---------- */
 const NEUT={H:0,He:2,Li:4,Be:5,B:6,C:6,N:7,O:8,F:10,Ne:10,Na:12,Mg:12,Al:14,Si:14,P:16,S:16,Cl:18,Ar:22,K:20,Ca:20};
-const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',108],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
+const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',107],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
 const DEELTAB=[['proton','1+','1 u','in de kern'],['neutron','geen','1 u','in de kern'],['elektron','1−','verwaarloosbaar','in de elektronenwolk']];
 const AT_Q=[
  ['In welke eenheid druk je de massa van een atoom uit?',['u (atomaire massa-eenheid)','kg','g','mL'],'u (atomaire massa-eenheid)','De massa van een atoom in kilogram is een heel klein getal. Daarom gebruik je de atomaire massa-eenheid u: 1 u = 1,66 · 10⁻²⁷ kg.'],

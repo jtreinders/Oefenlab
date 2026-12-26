@@ -1,6 +1,12 @@
 /* Fotosynthese van dichtbij — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { cyclusAnimatie } from './cyclus-sluiten.js';
+
+/* Animatie bij De cyclus sluiten: de boekhouding van C-atomen met drie CO₂ (zie ./cyclus-sluiten.js).
+   De tabel die hier stond, zei hetzelfde. */
+cyclusAnimatie('cyclus-sluiten');
+
 export const HULP = {
   /* ---------- De chloroplast ---------- */
   'c-vergelijking': {
@@ -200,14 +206,9 @@ export const HULP = {
 <p>Hoe die sacharose bij de wortels en de vruchten komt, zie je bij Transport in planten.</p>`
   },
   'k-sluiten': {
-    snap: `<p>Deze stap is een boekhouding van C-atomen. Reken het na met kleinere getallen: drie CO₂ in plaats van zes.</p>
-<div class="tabelvak"><table><thead><tr><th>moment</th><th>C-atomen</th></tr></thead><tbody>
-<tr><td>begin: 3 moleculen met 5 C</td><td>15</td></tr>
-<tr><td>erbij: 3 CO₂</td><td>3</td></tr>
-<tr><td>samen: 6 moleculen C3</td><td>18</td></tr>
-<tr><td>eruit: 1 molecuul C3</td><td>3</td></tr>
-<tr><td>blijft: 5 moleculen C3</td><td>15</td></tr></tbody></table></div>
-<p>Uit die 15 C-atomen ontstaan weer drie moleculen met vijf C-atomen. De cyclus staat dan precies bij het begin.</p>
+    snap: `<p>Deze stap is een boekhouding van C-atomen. Bekijk haar met kleinere getallen: drie CO₂ in plaats van zes.</p>
+<div data-uh-anim="cyclus-sluiten"></div>
+<p>Alleen de C-atomen zijn getekend. Let op de bovenste teller: aan het eind staat hij weer op het getal van het begin.</p>
 <p>Er gaat dus evenveel koolstof uit als er binnenkwam. De rest draait rond. Reken zelf hetzelfde na met de getallen uit de stap.</p>`,
     meer: `<p>Van C3-suikers weer moleculen met vijf C-atomen maken, gaat niet in één stap. De plant schuift stukjes van twee of drie C-atomen van het ene molecuul naar het andere.</p>
 <p>Onderweg ontstaan suikers met vier, vijf, zes en zeven C-atomen. Aan het eind kost het nog één ATP om het molecuul klaar te maken voor een nieuwe CO₂.</p>

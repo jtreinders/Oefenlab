@@ -88,6 +88,8 @@
 <script type="module">
 import * as K from './kern.js';
 import * as B from './beeldstijl.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -467,14 +469,14 @@ function vrijToren(){
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. Groot of zwaar?',p:'Links ligt een groot blok <b>piepschuim</b>, rechts een klein blokje <b>ijzer</b>. Toch zakt de rechter kant. Groot betekent dus niet altijd zwaar.',s:{scene:'balans',l:{st:'piepschuim',n:12},r:{st:'ijzer',n:1}}},
-  {t:'2. Eerlijk vergelijken',p:'Wil je weten welke stof "zwaarder" is? Neem dan <b>even grote</b> stukjes. Hier allebei 3 kubusjes. Nu zie je het echte verschil tussen hout en ijzer.',s:{scene:'balans',l:{st:'hout',n:3},r:{st:'ijzer',n:3}}},
-  {t:'3. Eén kubusje',p:'Een kubusje is 1 cm lang, 1 cm breed en 1 cm hoog: <b>1 cm³</b>. Eén kubusje ijzer weegt bijna 8 gram. Wat één kubusje van een stof weegt, heet de <b>dichtheid</b>.',s:{scene:'weeg',st:'ijzer',n:1,g:7.9,uitvergroot:true}},
-  {t:'4. Hoe vol gepropt?',p:'Alles bestaat uit heel kleine <b>deeltjes</b>. In ijzer zitten de deeltjes dicht op elkaar en ze zijn zwaar. In hout zitten minder deeltjes in dezelfde ruimte. Daarom heeft ijzer een grotere dichtheid.',s:{scene:'deeltjes',a:'hout',b:'ijzer',namen:true}},
-  {t:'5. Uitrekenen',p:'Een blok ijzer van 5 kubusjes weegt ongeveer 40 gram. Eén kubusje weegt dan <b>40 : 5 = 8 gram</b>. Een verhoudingstabel helpt:<table class="vtabel"><tr><th>gram</th><td>40</td><td>8</td></tr><tr><th>kubusjes</th><td>5</td><td>1</td></tr></table>',s:{scene:'weeg',st:'ijzer',n:5,g:40}},
-  {t:'6. Drijft het?',p:'Eén kubusje water weegt <b>1 gram</b>. Een blok hout van 6 kubusjes weegt 3 gram. Evenveel water weegt 6 gram. Het hout is lichter dan evenveel water: het <b>drijft</b>.',s:{scene:'bak',st:'hout',n:6,g:3,los:true}},
-  {t:'7. Laagjestoren',p:'Vloeistoffen hebben ook een dichtheid. De vloeistof met de <b>grootste</b> dichtheid zakt naar de bodem. Een voorwerp zakt tot het een laag tegenkomt die zwaarder is dan het voorwerp.',s:{scene:'toren',lagen:['honing','siroop','afwas','water','olie'],voorwerpen:['kurk','kraal','druif','moer']}},
-  {t:'8. De formule (klas 1)',p:'In de natuurkunde schrijf je: <b>ρ = m : V</b>. ρ (spreek uit: rho) is de dichtheid, m is de massa in gram, V is het volume in cm³. Aluminium: 27 g : 10 cm³ = <b>2,7 g/cm³</b>.',s:{scene:'weeg',st:'aluminium',n:10,g:27,cm3:10}}
+  {id:'groot-zwaar',t:'1. Groot of zwaar?',p:'Links ligt een groot blok <b>piepschuim</b>, rechts een klein blokje <b>ijzer</b>. Toch zakt de rechter kant. Groot betekent dus niet altijd zwaar.',s:{scene:'balans',l:{st:'piepschuim',n:12},r:{st:'ijzer',n:1}}},
+  {id:'eerlijk',t:'2. Eerlijk vergelijken',p:'Wil je weten welke stof "zwaarder" is? Neem dan <b>even grote</b> stukjes. Hier allebei 3 kubusjes. Nu zie je het echte verschil tussen hout en ijzer.',s:{scene:'balans',l:{st:'hout',n:3},r:{st:'ijzer',n:3}}},
+  {id:'kubusje',t:'3. Eén kubusje',p:'Een kubusje is 1 cm lang, 1 cm breed en 1 cm hoog: <b>1 cm³</b>. Eén kubusje ijzer weegt bijna 8 gram. Wat één kubusje van een stof weegt, heet de <b>dichtheid</b>.',s:{scene:'weeg',st:'ijzer',n:1,g:7.9,uitvergroot:true}},
+  {id:'deeltjes',t:'4. Hoe vol gepropt?',p:'Alles bestaat uit heel kleine <b>deeltjes</b>. In ijzer zitten de deeltjes dicht op elkaar en ze zijn zwaar. In hout zitten minder deeltjes in dezelfde ruimte. Daarom heeft ijzer een grotere dichtheid.',s:{scene:'deeltjes',a:'hout',b:'ijzer',namen:true}},
+  {id:'uitrekenen',t:'5. Uitrekenen',p:'Een blok ijzer van 5 kubusjes weegt ongeveer 40 gram. Eén kubusje weegt dan <b>40 : 5 = 8 gram</b>. Een verhoudingstabel helpt:<table class="vtabel"><tr><th>gram</th><td>40</td><td>8</td></tr><tr><th>kubusjes</th><td>5</td><td>1</td></tr></table>',s:{scene:'weeg',st:'ijzer',n:5,g:40}},
+  {id:'drijft',t:'6. Drijft het?',p:'Eén kubusje water weegt <b>1 gram</b>. Een blok hout van 6 kubusjes weegt 3 gram. Evenveel water weegt 6 gram. Het hout is lichter dan evenveel water: het <b>drijft</b>.',s:{scene:'bak',st:'hout',n:6,g:3,los:true}},
+  {id:'toren',t:'7. Laagjestoren',p:'Vloeistoffen hebben ook een dichtheid. De vloeistof met de <b>grootste</b> dichtheid zakt naar de bodem. Een voorwerp zakt tot het een laag tegenkomt die zwaarder is dan het voorwerp.',s:{scene:'toren',lagen:['honing','siroop','afwas','water','olie'],voorwerpen:['kurk','kraal','druif','moer']}},
+  {id:'formule',t:'8. De formule (klas 1)',p:'In de natuurkunde schrijf je: <b>ρ = m : V</b>. ρ (spreek uit: rho) is de dichtheid, m is de massa in gram, V is het volume in cm³. Aluminium: 27 g : 10 cm³ = <b>2,7 g/cm³</b>.',s:{scene:'weeg',st:'aluminium',n:10,g:27,cm3:10}}
 ];
 let W=0,speel=null;
 function renderUitleg(){
@@ -482,6 +484,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'⏸ Stop afspelen':'▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <p><b>Dichtheid</b> zegt hoe zwaar een stof is voor zijn grootte: hoeveel gram één kubusje (1 cm³) weegt.</p>
@@ -497,7 +500,11 @@ function renderUitleg(){
   $('#wvor').onclick=()=>{stopSpelen();ga(W-1);};$('#wvol').onclick=()=>{stopSpelen();ga(W+1);};
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stopSpelen();ga(+b.dataset.w);});
   $('#wspeel').onclick=()=>{if(speel){stopSpelen();renderUitleg();return;}speel=true;ga(0);volgende();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): spring naar een stap via zijn vaste ID; hulp openen stopt het afspelen. */
+function gaNaarStap(id){const i=WALK.findIndex(x=>x.id===id);if(i<0)return;stopSpelen();W=i;renderUitleg();}
+document.addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopSpelen();$('#wspeel').textContent='▶ Speel alles af';}});
 function stopSpelen(){clearTimeout(speel);speel=null;}
 function volgende(){if(!speel)return;if(W>=WALK.length-1){speel=null;renderUitleg();return;}speel=setTimeout(function wacht(){if(PAUZE){speel=setTimeout(wacht,300);return;}if(TAB!=='uitleg'){speel=null;return;}W++;renderUitleg();volgende();},5000);}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
@@ -506,6 +513,7 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 /* ---------- start: Vrij proberen, of een tab uit de link ---------- */
 try{const t=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(t)){TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));}}catch(e){}
 window.OefenlabDichtheid={vraag:()=>Q};   // voor de browsertest
+{const h=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===h);if(i>=0){W=i;TAB='uitleg';document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab==='uitleg')));}}
 render();
 </script>
 <script src="../../terug.js" defer></script>

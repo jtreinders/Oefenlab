@@ -55,6 +55,51 @@ function plateArt() {
   ${part('koud', label(29, 263, 'Koud uit') + label(530, 263, 'Koud in', 'end'), 21, 208, 514, 64)}
   ${label(280, 65, 'Platenwisselaar · warm en koud om en om', 'middle')}`;
 }
+// De leidingen, temperatuurbaan en bewegende pijlen delen de paden hieronder.
+function shellArt() {
+  const hot = 'M146 36V149 Q146 188 181 195 S221 149 258 149 S303 195 339 195 S382 166 439 166 H524';
+  const first = 'M524 116H155 Q131 116 113 134';
+  const bend = 'M113 134 C72 172 72 185 113 213';
+  const second = 'M113 213 Q131 230 155 230 H524';
+  const body = `${box(103,79,340,175,'hot-space',45)}${box(432,97,53,151,'shell',12)}
+    ${path('M113 105V132 M113 216V239 M435 92V108 M435 124V222 M435 239V246','plate')}
+    ${path('M177 83V171 M259 175V251 M339 83V173','plate')}
+    ${part('wand',arrows('M221 174V133 M365 177V214'),188,122,198,100)}
+    ${part('warm',label(145,27,'Mantel in','middle')+label(524,150,'Mantel uit','end'),26,132,505,60)}
+    ${part('koud',label(524,97,'Buis in','end')+label(524,254,'Buis uit','end'),441,80,87,192)}
+    ${label(106,276,'Keerkamer')}${label(313,65,'Mantel met schotten','middle')}`;
+  return [body,[
+    [hot,'hot','hotOut','hotFlow',undefined,undefined,0],
+    [first,'cold','tubeTurn','coldFlow',undefined,undefined,1],
+    [bend,'tubeTurn','tubeTurn','coldFlow'],
+    [second,'tubeTurn','coldOut','coldFlow',undefined,undefined,2],
+  ],''];
+}
+
+function crossArt() {
+  const rows = [106,139,172,205], cols = [176,239,302,365];
+  const hot = [
+    ['M34 155H116','hot','hot','hotFlow'],
+    ['M116 155V106','hot','hot','hotBranch'],['M116 155V205','hot','hot','hotBranch'],
+    ...rows.map((y,i)=>[`M116 ${y}H449`,'hot','hotOut','hotBranch',undefined,undefined,i]),
+    ['M449 106V155','hotOut','hotOut','hotBranch'],['M449 205V155','hotOut','hotOut','hotBranch'],
+    ['M449 155H524','hotOut','hotOut','hotFlow'],
+  ];
+  const cold = [
+    ['M271 37V69','cold','cold','coldFlow'],
+    ['M271 69H176','cold','cold','coldBranch'],['M271 69H365','cold','cold','coldBranch'],
+    ...cols.map((x,i)=>[`M${x} 69V244`,'cold','coldOut','coldBranch',undefined,undefined,i+4]),
+    ['M176 244H271','coldOut','coldOut','coldBranch'],['M365 244H271','coldOut','coldOut','coldBranch'],
+    ['M271 244V283','coldOut','coldOut','coldFlow'],
+  ];
+  const body = `${box(108,79,348,152)}
+    ${part('wand',arrows('M201 112L224 128 M264 145L287 161 M328 178L351 194'),188,95,195,119)}
+    ${part('warm',label(33,137,'Warm in')+label(526,137,'Warm uit','end'),29,119,503,56)}
+    ${part('koud',label(285,42,'Koud in')+label(284,275,'Koud uit'),259,27,83,261)}
+    ${label(534,305,'Verticale buizen liggen vóór de horizontale','end')}`;
+  return [body,[...hot,...cold],''];
+}
+
 function exchangerArt(p) {
   const plates = path('M107 171H453', 'plate divider');
   return `${box(90, 92, 380, 151)}${box(105, 117, 350, 50, 'hot-space')}${box(105, 175, 350, 51, 'cold-space')}
@@ -126,7 +171,7 @@ const art = {
   cv: () => [cvArt(), cvPipes,
     pump(249, 259) + valve(346, 85, true) +
     `<g class="condensate">${Array.from({ length: 7 }, () => '<path d="M0 -5Q-4 1 0 4Q4 1 0 -5Z"/>').join('')}</g>`],
-  wisselaar: p => p.kind === 'plate' ? [plateArt(), platePipes,
+  wisselaar: p => p.kind === 'shell' ? shellArt() : p.kind === 'cross' ? crossArt() : p.kind === 'plate' ? [plateArt(), platePipes,
     valve(52, 116) + valve(511, 230)] : [exchangerArt(p), [
     [warmPipe, 'hot', 'hotOut', 'hotFlow'],
     [p.kind === 'parallel' ? coldPipe : counterPipe, 'cold', 'coldOut', 'coldFlow'],
@@ -157,7 +202,7 @@ function temperatureColor(temp) {
 }
 
 function createPipe(svg, entry, index) {
-  const [, start, end, rate, dampStart, dampEnd] = entry;
+  const [, start, end, rate, dampStart, dampEnd, profileIndex] = entry;
   const fase = dampStart === undefined ? null : [dampStart, dampEnd];
   const curve = svg.querySelector(`#pipe-${index}`);
   const gradient = svg.querySelector(`#temp-${index}`);
@@ -178,7 +223,7 @@ function createPipe(svg, entry, index) {
     svg.querySelector('.flow').append(arrow);
     return arrow;
   });
-  return { curve, length, pointers, gradient, start, end, rate, fase };
+  return { curve, length, pointers, gradient, start, end, rate, fase, profileIndex };
 }
 
 export function mountDiagram(svg, id, p, title) {
@@ -195,11 +240,16 @@ export function mountDiagram(svg, id, p, title) {
 
 export function updateDiagram(svg, pipes, id, p, m, focus) {
   // Het huiswater wordt net iets minder warm dan het netwater: zonder verschil gaat er geen warmte over.
-  const values = { ...p, ...m, huisWarm: m.arrival - 4, huisRetour: m.remoteReturn - 4 };
+  const values = { ...p, ...m, huisWarm: m.arrival - 4, huisRetour: m.remoteReturn - 4, tubeTurn:m.profile?.[0]?.cold, hotBranch:p.hotFlow/4, coldBranch:p.coldFlow/4 };
   for (const pipe of pipes) {
-    const { gradient, start, end, rate } = pipe;
-    gradient.children[0].setAttribute('stop-color', temperatureColor(values[start]));
-    gradient.children[1].setAttribute('stop-color', temperatureColor(values[end]));
+    const { gradient, start, end, rate, profileIndex } = pipe;
+    const profile = m.streamProfiles?.[profileIndex] ?? [values[start],values[end]];
+    while (gradient.children.length < profile.length) gradient.append(document.createElementNS(ns,'stop'));
+    while (gradient.children.length > profile.length) gradient.lastElementChild.remove();
+    profile.forEach((value,i)=>{
+      gradient.children[i].setAttribute('offset', i/(profile.length-1));
+      gradient.children[i].setAttribute('stop-color', temperatureColor(value));
+    });
     pipe.speed = values[rate] || 0;
   }
   svg.classList.toggle('inactive', !(m.flow ?? m.power ?? 1));
@@ -272,6 +322,8 @@ export function caption(id, p, m) {
     if (m.heat <= 0) return `Cv-water staat stil of draagt geen warmte over. Kamer ${fmt(m.room)} °C.`;
     return `Aanvoer ${fmt(m.supply)} °C naar de radiator. Retour ${fmt(m.ret)} °C naar de ketel. ${m.condensing ? 'Het rookgas condenseert.' : 'Geen condensatiewinst.'}`;
   }
+  if (id === 'wisselaar' && p.kind === 'shell') return `De warme mantelstroom loopt om de schotten. Koud water keert links in de buis om. Overdracht ${fmt(m.heat)} kW.`;
+  if (id === 'wisselaar' && p.kind === 'cross') return `Warm water gaat naar rechts. Koud water gaat omlaag in eigen buizen. Overdracht ${fmt(m.heat)} kW.`;
   if (id === 'wisselaar') return `Warm stroomt van links naar rechts. Koud stroomt ${p.kind === 'parallel' ? 'in dezelfde richting' : 'in de andere richting'}. Overdracht ${fmt(m.heat)} kW.`;
   if (id === 'warmtenet') return `Aanvoer bij de wijk ${fmt(m.arrival)} °C. De afleverset geeft ${fmt(m.delivered)} kW door. Beide netleidingen verliezen samen ${fmt(m.loss)} kW.`;
   if (id === 'zonneboiler') return `De circulatiepomp staat ${m.flow ? 'aan' : 'uit'}. Van de collector gaat ${fmt(m.collected)} kW naar het vat. Vatwater ${fmt(m.tank)} °C.`;

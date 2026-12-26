@@ -107,6 +107,8 @@ export function trap(p) {
     sewerSide: depth - displacement, dryAfter: p.evaporation === 0 ? Infinity : p.seal / p.evaporation };
 }
 
+export const layerResistance = layer => layer.d / layer.k;
+
 export function wall(p) {
   const layers = [
     { name: 'Pleister', d: 0.012, k: 0.35 },
@@ -114,7 +116,7 @@ export function wall(p) {
     { name: materials[p.material].name, d: p.thickness / 1000, k: materials[p.material].k },
     { name: 'Gevelsteen', d: 0.09, k: 0.77 }
   ];
-  const resistance = layers.reduce((sum, layer) => sum + layer.d / layer.k, rInside + rOutside);
+  const resistance = layers.reduce((sum, layer) => sum + layerResistance(layer), rInside + rOutside);
   const u = 1 / resistance;
   const flux = u * (p.inside - p.outside);
   const power = flux * p.area;
@@ -123,7 +125,7 @@ export function wall(p) {
   const profile = [[x, temp]];
   for (const layer of layers) {
     x += layer.d;
-    temp -= flux * layer.d / layer.k;
+    temp -= flux * layerResistance(layer);
     if (layer.d > 0) profile.push([1000 * x, temp]);
   }
   return { resistance, u, power, flux, layers, profile, energy: power * p.hours / 1000 };

@@ -1,8 +1,12 @@
 /* Zintuigen — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { scherpstelAnimatie } from './scherpstellen.js';
+
 const CELLEN = { naar: '../zenuwcellen/index.html', tekst: 'Zenuwcellen en impulsen' };
 const STELSEL = { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen' };
+/* Animatie bij Scherpstellen: straalspier, lensbandjes en lens samen, van ver naar dichtbij (zie ./scherpstellen.js). Eigen getallen uit een rekenmodel. */
+scherpstelAnimatie('scherpstellen');
 export const HULP = {
   /* ---------- Van prikkel naar impuls ---------- */
   'p-adequaat': {
@@ -225,6 +229,9 @@ export const HULP = {
   'o-scherpstellen': {
     snap: `<p>De lens is van zichzelf bol en veerkrachtig. Hij hangt met dunne <b>lensbandjes</b> in een ring van spier: de <b>straalspier</b>.</p>
 <p>Het werkt anders dan je verwacht: de spier trekt samen om de lens te laten <b>ontspannen</b>.</p>
+<p>Bekijk het. Links kijk je van voren tegen de lens aan: de spier is een ring. Trekt een ring samen, dan wordt de opening <b>nauwer</b>. De bandjes hebben dan lengte over.</p>
+<div data-uh-anim="scherpstellen"></div>
+<p>De veranderingen zijn groter getekend dan in een echt oog. De getallen zijn een voorbeeld.</p>
 <div class="tabelvak"><table><thead><tr><th></th><th>ver kijken</th><th>dichtbij kijken</th></tr></thead><tbody>
 <tr><td>straalspier</td><td>ontspannen: de ring is wijd</td><td>samengetrokken: de ring is nauw</td></tr>
 <tr><td>lensbandjes</td><td>strak</td><td>slap</td></tr>

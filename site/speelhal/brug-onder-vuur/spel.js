@@ -56,8 +56,9 @@
   const RUSTIG = { budget: 1.5, wacht: 1.5 };
   const rustig = () => vg.stand === 'rustig';
   let mat = 'weg', sloop = false, krachten = false;
-  let sleep = null;              // { van: knoop, x, y } tijdens het slepen
+  let sleep = null, tikKnoop = null;
   let cursor = { x: 480, y: 320, van: null };   // toetsenbordbediening
+  function wisAanwijzer() { sleep = null; tikKnoop = null; cursor.van = null; }
 
   /* ---------- level opzetten ---------- */
   function nieuwLevel(i) {
@@ -72,6 +73,8 @@
     deel.l.length = 0; ringen.length = 0; banier = 2.6;
     zegHulp('hulp-wijst', L.uitleg.split('. ')[0] + '.', 6);
     S.ankers = L.ankers.map(([x, y]) => F.knoop(W0, x, y, true));
+    wisAanwijzer();
+    cursor = { x: L.links, y: L.dek, van: null };
     $('info').innerHTML = '<b>' + L.naam.toUpperCase() + '</b>' + L.uitleg + '<span class="tip">▶ ' + L.tip + '</span>';
     meld(L.naam + '. ' + L.uitleg + ' ' + L.tip);
     pas();
@@ -86,9 +89,10 @@
   }
 
   /* ---------- bouwen ---------- */
-  function leg(van, x, y) {
+  function leg(van, x, y, bereik) {
     if (!S || (S.fase !== 'bouw' && S.fase !== 'verkeer')) return;
-    let naar = knoopBij(x, y);
+    if (!S.w.knopen.includes(van)) return;
+    let naar = knoopBij(x, y, bereik);
     if (!naar) { x = snap(x); y = snap(y); naar = knoopBij(x, y, 4); }
     const nx = naar ? naar.x : x, ny = naar ? naar.y : y, L = Math.hypot(nx - van.x, ny - van.y);
     if (naar === van || L < 20) return;
@@ -97,36 +101,46 @@
     if (naar && S.w.staven.some(s => !s.kapot && ((s.a === van && s.b === naar) || (s.b === van && s.a === naar)))) return;
     const kost = prijs(mat, L);
     if (kost > S.geld) { zweef('Te weinig geld', nx, ny - 14, '#ff8a8a'); return; }
-    const nieuweKnoop = !naar;
     if (!naar) naar = F.knoop(S.w, nx, ny, false);
     const st = F.staaf(S.w, van, naar, mat);
     S.geld -= kost;
-    S.geschiedenis.push({ st, kost, nieuweKnoop: nieuweKnoop ? naar : null });
+    if (S.fase === 'bouw') S.geschiedenis.push({ st, kost });
     if (!S.klokLoopt && S.fase === 'bouw') { S.klokLoopt = true; if (isFinite(S.bouwklok)) zweef('De bouwklok loopt!', 480, 90, '#3ee8ff'); }
     SH.klank('tik');
     meld(F.MAT[mat].naam + ' gelegd, € ' + kost + '. Nog € ' + S.geld + '.');
   }
-  function sloopBij(x, y) {
-    let best = null, bd = 10;
+  function sloopBij(x, y, bereik = 10) {
+    if (!S || (S.fase !== 'bouw' && S.fase !== 'verkeer')) return;
+    let best = null, bd = bereik;
     for (const s of S.w.staven) {
       if (s.kapot) continue;
       const d = afstandTotLijn(x, y, s.a.x, s.a.y, s.b.x, s.b.y); if (d < bd) { bd = d; best = s; }
     }
     if (!best) return;
     const terug = S.fase === 'bouw' ? prijs(best.mat, best.L0) : Math.floor(prijs(best.mat, best.L0) / 2);
+    if (S.fase === 'bouw') S.geschiedenis.push({ st: best, kost: terug, gesloopt: true });
     F.weg(S.w, best); S.geld += terug; opruimen(); SH.klank('tik');
     meld('Staaf gesloopt, € ' + terug + ' terug.');
   }
   function ongedaan() {
     if (!S || S.fase !== 'bouw') return;
     const h = S.geschiedenis.pop(); if (!h) return;
-    // alleen geld terug als de staaf er nog ligt; was hij al gesloopt, dan kreeg je het geld al terug
-    if (S.w.staven.includes(h.st) && !h.st.kapot) { F.weg(S.w, h.st); S.geld += h.kost; }
+    if (h.gesloopt) {
+      for (const n of [h.st.a, h.st.b]) if (!S.w.knopen.includes(n)) S.w.knopen.push(n);
+      F.herplaats(S.w, h.st);
+      S.geld -= h.kost;
+    } else {
+      F.weg(S.w, h.st);
+      S.geld += h.kost;
+    }
     opruimen();
+    meld('Ongedaan. Nog € ' + S.geld + '.');
   }
   function opruimen() {   // losse knopen zonder staaf weg (alleen tijdens bouwen)
     if (S.fase !== 'bouw') return;
     S.w.knopen = S.w.knopen.filter(n => n.vast || S.w.staven.some(s => s.a === n || s.b === n));
+    if (cursor.van && !S.w.knopen.includes(cursor.van)) cursor.van = null;
+    if (tikKnoop && !S.w.knopen.includes(tikKnoop)) tikKnoop = null;
   }
   function afstandTotLijn(px, py, ax, ay, bx, by) {
     const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l));
@@ -136,6 +150,7 @@
   /* ---------- verkeer ---------- */
   function startVerkeer() {
     if (!S || S.fase !== 'bouw') return;
+    wisAanwijzer();
     S.fase = 'verkeer'; S.spawnKlok = 1.5; S.snap = momentopname(); S.eersteBreuk = null; S.markeer = null; SH.klank('start');
     zweef('Daar komt het verkeer!', 480, 120, '#ffe14d');
     zegHulp('hulp-duim', 'Daar komt het verkeer! Let op de kleuren: blauw = trek, rood = druk.', 4);
@@ -148,11 +163,13 @@
     const staven = S.w.staven.filter(st => !st.kapot);
     staven.forEach((st, k) => { st.snapIdx = k; });
     return { knopen: knopen.map(n => ({ x: n.x, y: n.y, vast: n.vast, anker: S.ankers.includes(n) })),
-      staven: staven.map(st => ({ a: idx.get(st.a), b: idx.get(st.b), mat: st.mat })), geld: S.geld };
+      staven: staven.map(st => ({ a: idx.get(st.a), b: idx.get(st.b), mat: st.mat })), geld: S.geld, mat, sloop, krachten };
   }
   function pasAan() {
     if (!S || !S.snap) return;
     const sn = S.snap, W0 = F.nieuw();
+    wisAanwijzer();
+    ({ mat, sloop, krachten } = sn);
     const kn = sn.knopen.map(k => F.knoop(W0, k.x, k.y, k.vast));
     S.ankers = kn.filter((n, k) => sn.knopen[k].anker);
     const staven = sn.staven.map(st => F.staaf(W0, kn[st.a], kn[st.b], st.mat));
@@ -363,6 +380,10 @@
     // sleeplijn
     if (sleep) tekenVoorbeeld(sleep.van, sleep.x, sleep.y);
     if (cursor.van) tekenVoorbeeld(cursor.van, cursor.x, cursor.y);
+    if (tikKnoop) {
+      g.strokeStyle = '#07060f'; g.lineWidth = 6; g.strokeRect(tikKnoop.x - 15, tikKnoop.y - 15, 30, 30);
+      g.strokeStyle = '#ffe14d'; g.lineWidth = 3; g.strokeRect(tikKnoop.x - 15, tikKnoop.y - 15, 30, 30);
+    }
     if (S.toetsen) { g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.strokeRect(cursor.x - 9, cursor.y - 9, 18, 18); }
     // voertuigen
     for (const a of S.auto) tekenVoertuig(a);
@@ -649,12 +670,13 @@
     }
     // het extra startgeld van de rustige stand telt niet mee voor de score
     const score = gehaald ? S.over * 100 + Math.max(0, S.geld - (S.budget - S.L.budget)) + sterren * 500 : 0;
-    $('eindTitel').textContent = gehaald ? 'DE BRUG HOUDT!' : 'INGESTORT';
+    const deels = S.i < 0 && gehaald && S.verloren > 0;
+    $('eindTitel').textContent = deels ? 'NIET ALLES KWAM OVER' : gehaald ? 'DE BRUG HOUDT!' : 'INGESTORT';
     $('eindOlifant').innerHTML = gehaald && !M.isRetro() ? olifantOverBrug() : '';
     $('eindSterren').textContent = S.i < 0 ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     const eb = S.eersteBreuk;
     $('eindTekst').textContent = gehaald
-      ? `${S.over} voertuigen kwamen over, ${S.verloren} in het water. Je houdt € ${S.geld} over.` + (S.i < 0 ? ` Gelukt${S.pogingen > 1 ? ' in ' + S.pogingen + ' pogingen' : ' in één keer'}!` : ` Score: ${score}.`)
+      ? `${S.over === 1 ? '1 voertuig kwam' : S.over + ' voertuigen kwamen'} over, ${S.verloren} in het water. Je houdt € ${S.geld} over.` + (deels ? ' Geef het wegdek steun en probeer het opnieuw.' : S.i < 0 ? ` Gelukt${S.pogingen > 1 ? ' in ' + S.pogingen + ' pogingen' : ' in één keer'}!` : ` Score: ${score}.`)
       : `Drie voertuigen in het water.` + (eb ? (eb.trek ? ' Eén balk brak als eerste op trek.' : ' Eén balk knikte als eerste op druk.') : '') + ' Je brug staat nog klaar: pas hem aan en test opnieuw.';
     $('eindOpname').textContent = S.i < 0 ? 'Tip: een driehoek kan niet scheef worden geduwd. Daarom zijn schoren zo sterk.'
       : S.rustig ? 'Rustige stand: maximaal 1 ster. Kies Normaal voor 3 sterren.' : 'Sterren: level gehaald · niemand in het water · minstens 30 % van het budget over.';
@@ -719,52 +741,70 @@
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
   }
   function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toonMat(); toon('spel'); }
-  function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
+  function pauze() { if (fase === 'spel') { wisAanwijzer(); toon('pauze'); } else if (fase === 'pauze') toon('spel'); }
   function toonMat() {
     document.querySelectorAll('.mat').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mat === mat)));
     $('knopSloop').setAttribute('aria-pressed', String(sloop)); $('knopKracht').setAttribute('aria-pressed', String(krachten));
-    $('knopStart').disabled = !S || S.fase !== 'bouw'; $('knopTerug').disabled = !S || S.fase !== 'bouw';
+    $('knopStart').disabled = !S || S.fase !== 'bouw'; $('knopTerug').disabled = !S || S.fase !== 'bouw' || !S.geschiedenis.length;
     $('knopStart').hidden = !!(S && S.fase === 'verkeer' && S.snap); $('knopAanpassen').hidden = !(S && S.fase === 'verkeer' && S.snap);
   }
 
   /* ---------- invoer ---------- */
   function naarSpel(e) { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  const aanraakBereik = () => Math.min(34, 14 * W / c.getBoundingClientRect().width);
   c.addEventListener('pointerdown', e => {
-    if (fase !== 'spel' || !S) return;
+    if (fase !== 'spel' || !S || !e.isPrimary || e.button !== 0 || SH.draaiActief()) return;
     const p = naarSpel(e); S.toetsen = false;
-    if (sloop) return sloopBij(p.x, p.y);
-    const van = knoopBij(p.x, p.y, 22);
-    if (van) { sleep = { van, x: p.x, y: p.y }; c.setPointerCapture(e.pointerId); }
+    const aanraken = e.pointerType !== 'mouse', bereik = aanraken ? aanraakBereik() : 22;
+    if (sloop) { sloopBij(p.x, p.y, aanraken ? bereik : 10); toonMat(); return; }
+    cursor.van = null;
+    const van = tikKnoop || knoopBij(p.x, p.y, bereik);
+    if (van) { sleep = { van, id: e.pointerId, x: p.x, y: p.y, startX: e.clientX, startY: e.clientY, aanraken, bereik }; c.setPointerCapture(e.pointerId); }
   });
-  c.addEventListener('pointermove', e => { if (sleep) { const p = naarSpel(e); sleep.x = p.x; sleep.y = p.y; } });
-  c.addEventListener('pointerup', () => { if (sleep) { leg(sleep.van, sleep.x, sleep.y); sleep = null; } });
-  c.addEventListener('pointercancel', () => { sleep = null; });
+  c.addEventListener('pointermove', e => {
+    if (sleep?.id === e.pointerId) { const p = naarSpel(e); sleep.x = p.x; sleep.y = p.y; }
+  });
+  c.addEventListener('pointerup', e => {
+    if (sleep?.id !== e.pointerId) return;
+    const { van, startX, startY, aanraken, bereik } = sleep;
+    sleep = null;
+    const p = naarSpel(e), tik = aanraken && Math.hypot(e.clientX - startX, e.clientY - startY) < 8;
+    if (tik && !tikKnoop) {
+      tikKnoop = van;
+      meld('Startpunt gekozen. Tik op het eindpunt.');
+    } else {
+      tikKnoop = null;
+      leg(van, p.x, p.y, aanraken ? bereik : undefined);
+      toonMat();
+    }
+  });
+  c.addEventListener('lostpointercapture', e => { if (sleep?.id === e.pointerId) sleep = null; });
 
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
     const k = e.key;
-    if (fase === 'spel' && S) {
+    if (fase === 'spel' && S && e.target === c) {
       const stap = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
       if (stap) { e.preventDefault(); S.toetsen = true; cursor.x = Math.max(0, Math.min(W, snap(cursor.x) + stap[0] * RASTER)); cursor.y = Math.max(RASTER, Math.min(WATER, snap(cursor.y) + stap[1] * RASTER)); }
-      if (k === 'Enter' && e.target === c) {
-        S.toetsen = true;
+      if (k === 'Enter' && !e.repeat) {
+        S.toetsen = true; tikKnoop = null;
         if (!cursor.van) { cursor.van = knoopBij(cursor.x, cursor.y, 22); if (!cursor.van) meld('Hier is geen knoop. Ga naar een anker of knoop.'); }
-        else { leg(cursor.van, cursor.x, cursor.y); cursor.van = null; }
+        else { leg(cursor.van, cursor.x, cursor.y); cursor.van = null; toonMat(); }
       }
-      if (k === 'Escape') cursor.van = null;
-      if (k === 'Delete' || k === 'Backspace') sloopBij(cursor.x, cursor.y);
+      if (k === 'Escape') wisAanwijzer();
+      if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); sloopBij(cursor.x, cursor.y); toonMat(); }
       if ('1234'.includes(k) && k.length === 1) { mat = ['weg', 'hout', 'staal', 'kabel'][+k - 1]; sloop = false; toonMat(); }
       if (k === ' ') { e.preventDefault(); startVerkeer(); toonMat(); }
-      if ((k === 'z' || k === 'Z') && !e.altKey) { e.preventDefault(); ongedaan(); }
+      if ((k === 'z' || k === 'Z') && !e.altKey) { e.preventDefault(); ongedaan(); toonMat(); }
     }
     if (k === 'p' || k === 'P') pauze();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
 
   document.querySelectorAll('.mat').forEach(b => b.onclick = () => { mat = b.dataset.mat; sloop = false; toonMat(); });
-  $('knopSloop').onclick = () => { sloop = !sloop; toonMat(); };
+  $('knopSloop').onclick = () => { wisAanwijzer(); sloop = !sloop; toonMat(); };
   $('knopKracht').onclick = () => { krachten = !krachten; toonMat(); };
-  $('knopTerug').onclick = () => { ongedaan(); };
+  $('knopTerug').onclick = () => { ongedaan(); toonMat(); };
   $('knopStart').onclick = () => { startVerkeer(); toonMat(); };
   $('knopAanpassen').onclick = pasAan;
   $('aanpassen').onclick = pasAan;

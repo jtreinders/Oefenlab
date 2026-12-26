@@ -9,7 +9,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'grafiekpiloot_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false, vragen: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const komma = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
   const kies = a => a[(Math.random() * a.length) | 0];
@@ -51,8 +51,10 @@
   }
   function vlieg(zonderVoorspelling) {
     if (!S || S.vlucht || S.klaar) return;
-    if (zonderVoorspelling) { S.voorspelling = null; S.vlucht = { x: XMIN, t: 0, gemist: false }; return; }
-    toon('voorspel');   // eerst voorspellen, dan vliegen
+    if (vg.vragen && !zonderVoorspelling) { toon('voorspel'); return; }
+    S.voorspelling = null;
+    S.vlucht = { x: XMIN, t: 0, gemist: false };
+    $('melding').textContent = 'Je vliegt.';
   }
   function voorspel(ja) {
     S.voorspelling = ja; toon('spel');
@@ -232,7 +234,7 @@
     eind(sterren ? 'WERELD GEHAALD!' : 'NOG EEN KEER', `${S.gehaald} van de ${RONDES} vluchten foutloos. Score: ${S.score}.`, sterren, sterren > 0);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
+    if (vg.vragen && !S.herkansing && VRAGEN.length) return stelVraag();
     S.klaar = true; eind('NEERGESTORT', `Geen levens meer. Score: ${S.score}.`, 0, false);
   }
   function eind(titel, tekstE, sterren, gehaald) {
@@ -279,6 +281,7 @@
   }
   function vulMenu() {
     $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+    $('vragenAan').setAttribute('aria-pressed', String(vg.vragen));
     const box = $('levelknoppen');
     box.innerHTML = WERELDEN.map((Wd, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${Wd.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -297,8 +300,8 @@
   }
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
-    const a = { ArrowLeft: 'vorige', ArrowRight: 'volgende', ArrowUp: 'plus', ArrowDown: 'min', Enter: 'vlieg', ' ': 'vlieg', Tab: 'volgende' }[e.key];
-    if (a && fase === 'spel') { e.preventDefault(); actie(a); }
+    const a = { ArrowLeft: 'vorige', ArrowRight: 'volgende', ArrowUp: 'plus', ArrowDown: 'min', Enter: 'vlieg', ' ': 'vlieg' }[e.key];
+    if (a && fase === 'spel' && e.target === c) { e.preventDefault(); actie(a); }
     if (e.key === 'p' || e.key === 'P') pauze();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
@@ -306,6 +309,7 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+  $('vragenAan').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
   $('voorspelJa').onclick = () => voorspel(true); $('voorspelNee').onclick = () => voorspel(false);
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);

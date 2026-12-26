@@ -51,6 +51,10 @@
 .uhulp .uh-vak ol,.uhulp .uh-vak ul{padding-left:1.3em}
 .uhulp .uh-vak table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .uhulp .uh-vak th,.uhulp .uh-vak td{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line,#c9d3e0)}
+/* Tabel in een hulptekst: zet hem in <div class="tabelvak">. Hij past dan op een telefoon; lange woorden breken af op een lettergreep. */
+.uhulp .tabelvak{overflow-x:auto}
+.uhulp .tabelvak th,.uhulp .tabelvak td{overflow-wrap:break-word;hyphens:auto;vertical-align:top}
+.uhulp .tabelvak th:first-child,.uhulp .tabelvak td:first-child{hyphens:manual}
 .uhulp .uh-som{font-variant-numeric:tabular-nums;background:var(--vak-soft,var(--wash,#eef2fb));border-radius:8px;padding:6px 10px}
 .uhulp .uh-link{border-top:2px dashed var(--line,#c9d3e0);padding-top:8px}
 .uhulp .uh-link ul{list-style:none;padding:0;display:grid;gap:6px}

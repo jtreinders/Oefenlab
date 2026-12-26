@@ -195,8 +195,9 @@ export function signedPlot(points, duration, scale, current) {
 }
 
 export function hammerView(p, r, t, view) {
-  const at = (seconds, x) => waterHammer(p, seconds, x * p.lengte);
+  const at = r.at ?? ((seconds, x) => waterHammer(p, seconds, x * p.lengte));
   if (view.overlay === 'Grafiek bij meetpunt') {
+    if (r.duration === 0) return text('Begindruk ligt al op of onder de dampdruk',320,180);
     return signedPlot(samples(144, x => [x * r.duration, at(x * r.duration, p.meet / 4).dp / 1000]),
       r.duration, Math.max(100, rhoWater * waveSpeed * p.snelheid / 1000), [r.seconds, r.dp / 1000]);
   }
@@ -227,7 +228,8 @@ export function hammerView(p, r, t, view) {
     ${label('Schuif', 554, 70, 554, 114, 'middle')}
     ${text('Oranje: druk stijgt · cyaan: druk daalt', 320, 283)}
     ${text('Blauwe pijlen: richting en grootte van lokale vloeistofsnelheid', 320, 310)}
-    ${r.seconds === r.duration ? text('Einde meetvenster · gebruik Reset voor een nieuwe meting', 320, 338) : ''}`;
+    ${r.seconds === r.duration ? text(r.limit ? 'Dampdruk bereikt · berekening stopt' : 'Einde meetvenster · gebruik Reset voor een nieuwe meting', 320, 338) : ''}
+    ${r.limit && r.seconds === r.duration ? `<circle cx="${xStart+length*r.limit.fraction}" cy="${y}" r="11" fill="none" stroke="#b3261e" stroke-width="3"/>` : ''}`;
 }
 
 export function dischargeView(p, r, t, view) {

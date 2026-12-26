@@ -29,6 +29,16 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* Labs met de uitleg per onderdeel in kern.js (Starten met NaSk en verwante labs): stappen uit UITLEG, hulp uit uitleghulp.js in dezelfde map. */
+const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/index.html`,
+  stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
+  hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
+
+/* Stoffen, Scheidingsmethoden en Meten en eenheden delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
+const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
+  stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
+  hulp: async () => { await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -45,6 +55,12 @@ const LABS = [
   { naam: 'Passé composé of imparfait', vak: 'frans', pagina: 'frans/grammatica/passe-compose-imparfait.html',
     stappen: async () => { const d = (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default; return ['wat', ...d.uitleg.voorbeelden.map(v => v.id), 'zo-doe-je-het', ...(d.uitleg.boom ? ['boom'] : [])]; },
     hulp: async () => (await laad('site/frans/grammatica/passe-compose-imparfait.js')).default.hulp },
+  { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
+    stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
+    hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },
+  { naam: 'Franse teksten door de eeuwen', vak: 'frans', pagina: 'frans/teksten-door-de-eeuwen/index.html',
+    stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
+    hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
     stappen: () => { const t = lees('site/aardrijkskunde/platentektonieklab/inhoud.js'), uit = [];
       const ids = alle(t, /\bid:'([a-z-]+)', title:/g);
@@ -89,7 +105,35 @@ const LABS = [
   sk('Materialen', 'materialen'),
   { naam: 'Periodiek systeem: ontstaan en grenzen', vak: 'scheikunde', pagina: 'scheikunde/periodiek-systeem/index.html',
     stappen: () => alle(stuk(lees('site/scheikunde/periodiek-systeem/inhoud.js'), 'export const ONDERDELEN', '/* ---------------- oefenvragen'), /\{ id: '([^']+)', t:/g),
-    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP }
+    hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP },
+  kern('Starten met NaSk', 'natuurkunde/nask-startlab'),
+  kern('Veilig werken en practicummateriaal', 'natuurkunde/veilig-werken'),
+  kern('Meetinstrumenten aflezen', 'natuurkunde/meetinstrumenten'),
+  kern('Onderzoeken', 'natuurkunde/onderzoeken'),
+  { naam: 'Dichtheid', vak: 'natuurkunde', pagina: 'natuurkunde/dichtheid/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/dichtheid/index.html'), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
+    hulp: async () => (await laad('site/natuurkunde/dichtheid/uitleghulp.js')).HULP },
+  kern('Gereedschap en machines', 'techniek/gereedschap'),
+  { naam: 'Bindingen en roosters', vak: 'scheikunde', pagina: 'scheikunde/bindingen/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/bindingen/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/bindingen/uitleghulp.js')).HULP },
+  sk('Energie bij reacties', 'energie'),
+  sk('Industriële chemie', 'industriele-chemie'),
+  sk('Organische naamgeving', 'naamgeving'),
+  sk('Organische reacties', 'organische-reacties'),
+  sk('Reactiemechanismen', 'reactiemechanismen'),
+  { naam: 'Water', vak: 'natuurkunde', pagina: 'natuurkunde/waterlab/index.html',
+    stappen: () => { const b = lees('site/natuurkunde/waterlab/waterlab.js'); return [...alle(stuk(b, 'const WALKS = {', 'let WI ='), /\{id: '([^']+)', t:/g), ...alle(b, /\{n: '([^']+)', f:/g).map(n => 'neerslag-' + n), ...alle(b, /\{n: '([^']+)', van:/g).map(n => 'overgang-' + n)]; },
+    hulp: async () => (await laad('site/natuurkunde/waterlab/uitleghulp.js')).HULP },
+  stoffen('Stoffen', 'stoffenlab', ['vw', 'eig', 'rho', 'fa', 'zm', 'kt', 'mg', 're', 'oopl', 'omas', 'ev', 'over', 'ouit']),
+  stoffen('Scheidingsmethoden', 'scheidingslab', ['sf', 'se', 'sk', 'sch']),
+  stoffen('Meten en eenheden', 'meetlab', ['gr', 'em', 'ev', 'vv', 'mt', 'sc', 'pc', 'vt', 'cn']),
+  { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
+    stappen: () => alle(lees('site/biologie/cellen/cellen-uitleg.js'), /\{id: '([^']+)', titel:/g),
+    hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
+  { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
+    hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP }
 ];
 
 const woorden = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

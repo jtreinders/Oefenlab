@@ -100,9 +100,13 @@
 
   /* ---------- bank voorbereiden ---------- */
   function prepare(bank) {
-    /* Een vraag zonder bronvermelding (examen onbekend of zonder bron) wordt niet getoond. */
+    /* Alleen vragen met een bron en een bruikbaar correctievoorschrift komen in de trainer.
+       Digitale examens leveren hun antwoordregels en rubrics in q.f. */
     var voor = bank.vragen.length;
-    bank.vragen = bank.vragen.filter(function (q) { var e = bank.examens[q.ex]; return !!(e && e.bron); });
+    bank.vragen = bank.vragen.filter(function (q) {
+      var e = bank.examens[q.ex], cv = String(q.cv || "").trim();
+      return !!(e && e.bron && (q.f || (cv && !/^\[(?:Concept-antwoord|Correctievoorschrift ontbreekt)\b/i.test(cv))));
+    });
     bank.weggelaten = voor - bank.vragen.length;
     bank.formules = heeftFormules(bank);
     bank.byId = {};
@@ -180,7 +184,9 @@
      bevat alleen de gezamenlijke vragen en is dus geen heel examen). */
   function heleExamens(bank, vakId) {
     var ids = Object.keys(bank.examens).filter(function (id) {
-      var e = bank.examens[id]; return !e.soort && e.bron && e.vragen && e.vragen.length;
+      var e = bank.examens[id];
+      return !e.soort && e.bron && e.vragen && e.vragen.length &&
+        e.vragen.every(function (vraag) { return !!bank.byId[vraag]; });
     });
     var niveau = String(vakId || "").split("-").pop().toUpperCase();
     var eigen = ids.filter(function (id) { return id.split("-")[1] === niveau; });

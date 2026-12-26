@@ -86,6 +86,8 @@
   .bediening .opnieuw { border-color: var(--geel); background: var(--geel); color: #1a0a24; font-family: var(--pixel); font-size: 12px; min-width: 110px; }
   body.klaar .bediening .opnieuw, body.klaar .bediening .opnieuw-menu { display: inline-flex; }
   body.klaar .bediening .actie, body.klaar .bediening .schiet { display: none; }
+  #knopFormule[hidden], body:not(.klaar) #knopFormule { display: none; }
+  #formuleProef { flex-basis: 100%; margin: 0; text-align: center; font-size: 15px; }
   .speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
   .speel:hover { background: #fff07a; }
   details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
@@ -121,7 +123,7 @@
           <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
           <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk</button></div>
         <div class="rij"><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
-        <div class="rij"><button class="keuze" id="leren" aria-pressed="true">Leervragen in de wedstrijd (spelregels en parabolen)</button></div>
+        <div class="rij"><button class="keuze" id="leren" aria-pressed="false">Leervragen in de wedstrijd (spelregels en parabolen)</button></div>
         <div class="rij"><button class="groot" id="start">WEDSTRIJD 2 TEGEN 2 ▶</button></div>
         <p class="klein">← ↑ → ↓ of slepen: je speler · spatie: PASS (aanval) of BLOK (verdediging) · X: SCHIET · shift: TURBO · P: pauze.</p>
         <table class="records" id="records"></table>
@@ -166,9 +168,11 @@
   <button class="turbo" data-knop="turbo" aria-label="Turbo: sneller lopen">TURBO</button>
   <button class="actie" data-knop="actie" aria-label="Passen, of in de verdediging blokken">PASS</button>
   <button class="schiet" data-knop="schiet" aria-label="Schieten: ingedrukt houden en loslaten als de baan door de ring gaat">SCHIET</button>
-  <button class="opnieuw" id="knopOpnieuw" aria-label="Opnieuw: dezelfde aanval nog een keer">OPNIEUW</button>
+  <button class="opnieuw" id="knopOpnieuw" aria-label="Opnieuw: speel de volgende aanval">OPNIEUW</button>
+  <button type="button" id="knopFormule" aria-expanded="false" aria-controls="formuleProef" hidden>Formule</button>
   <button class="opnieuw-menu" id="knopMenu" aria-label="Naar het menu">MENU</button>
-  <button data-knop="pauze" aria-label="Pauze">II</button>
+  <button id="knopPauze" aria-label="Pauze">II</button>
+  <p id="formuleProef" hidden></p>
 </div>
 
 <script src="../speelhal.js"></script>

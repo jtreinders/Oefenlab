@@ -5,7 +5,7 @@ import { maakKosmischeWerkvormen } from './kosmische-werkvormen.js';
 
 const $ = id => document.getElementById('kos-'+id);
 const section = $('tab-vrij').closest('.kosmos');
-const decimal = (n, digits=2) => n.toLocaleString('nl-NL',{maximumFractionDigits:digits});
+const decimal = (n, digits=2) => n.toLocaleString('nl-NL',{maximumFractionDigits:digits}).replace(/\./g,'\u00a0');
 const ageText = n => n>1 ? decimal(n)+' miljard jaar' :
   n>.001 ? decimal(n*1000,1)+' miljoen jaar' : decimal(n*1e9,0)+' jaar';
 const MILY = .00326156378; // miljard lichtjaar per Mpc

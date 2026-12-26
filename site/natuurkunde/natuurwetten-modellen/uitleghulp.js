@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { raaklijnAnimatie } from './raaklijn.js';
 
 export const HULP = {
   /* ---------- Verbanden en schaalwetten ---------- */
@@ -163,7 +164,8 @@ export const HULP = {
 <ol><li>Teken een lijn door twee punten van de grafiek, links en rechts van het moment.</li>
 <li>Schuif de twee punten naar elkaar toe.</li>
 <li>Vallen ze samen, dan raakt de lijn de grafiek nog maar in één punt. Dat is de raaklijn.</li></ol>
-<p>De raaklijn heeft daar dezelfde richting als de grafiek.</p>
+<div data-uh-anim="raaklijn-twee-punten"></div>
+<p>De grafiek in de animatie is een voorbeeld: een voorwerp dat optrekt. De raaklijn heeft dezelfde richting als de grafiek op dat moment.</p>
 <p>De steilheid bepaal je met twee punten op de raaklijn zelf. Een voorbeeld: de raaklijn gaat door (1,0 s ; 0,20 m) en (3,0 s ; 0,80 m).</p>
 <p class="uh-som">v = Δu/Δt = (0,80 − 0,20) : (3,0 − 1,0) = 0,30 m/s</p>`,
     meer: `<p>Een raaklijn op het oog tekenen is lastig. Een klein beetje scheef geeft al een andere uitkomst. Er is een trucje met een spiegeltje.</p>
@@ -501,3 +503,7 @@ export const HULP = {
     { naar: '../energiebanden/index.html', tekst: 'Energiebanden en halfgeleiders', waarom: 'Daar zie je het model achter de zonnecel in detail.' }
   ]
 };
+
+/* ---------- animatie: twee punten schuiven naar elkaar toe (bij De raaklijn) ----------
+   Het rekenmodel en de tekening staan in raaklijn.js; de steilheden zijn vastgelegd in bronnen/tests/raaklijn.test.mjs. */
+raaklijnAnimatie('raaklijn-twee-punten');

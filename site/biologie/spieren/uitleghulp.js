@@ -1,6 +1,11 @@
 /* Spieren — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
+import { impulsAnimatie } from './impulsen-optellen.js';
+
+/* Eén animatie voor twee stappen: Meer impulsen en Vloeiend bewegen (uitleg en rekenmodel in impulsen-optellen.js). */
+impulsAnimatie('impulsen-optellen');
+
 export const HULP = {
   /* ---------- Bouw van spier en pees ---------- */
   'b-pezen': {
@@ -342,6 +347,8 @@ export const HULP = {
     snap: `<p>Eén impuls geeft één korte samentrekking: de spanning loopt op en zakt weer weg. Dat heet een trekking.</p>
 <p>Komt de volgende impuls pas als de vezel weer helemaal is ontspannen, dan krijg je twee losse trekkingen van dezelfde hoogte.</p>
 <p>Komt de volgende impuls eerder, terwijl de spanning nog niet terug is bij nul, dan begint de tweede trekking bovenop de rest van de eerste. De top komt hoger uit.</p>
+<p>Bekijk dezelfde vezel bij steeds meer impulsen per seconde. Let op het moment waarop een nieuwe trekking begint: vanaf nul, of bovenop de vorige? De stippellijnen zijn de trekkingen apart, de dikke lijn is wat de vezel echt doet. De getallen zijn een voorbeeld en de tijd is vertraagd.</p>
+<div data-uh-anim="impulsen-optellen"></div>
 <p>Let op wat er <b>niet</b> verandert. De impuls zelf wordt niet groter. Een impuls is altijd even sterk. Het is de <b>spanning</b> in de spier die optelt.</p>
 <p>Je lichaam heeft dus twee knoppen voor kracht: het aantal eenheden, en het aantal impulsen per seconde.</p>`,
     meer: `<p>Hoe snel impulsen op elkaar moeten volgen om op te tellen, verschilt per spier. Het hangt af van hoe lang één trekking duurt.</p>
@@ -352,11 +359,9 @@ export const HULP = {
 <p>Dat past bij de taak. Je ogen moeten razendsnel van richting kunnen veranderen. Je kuit moet vooral lang en zuinig spanning houden.</p>`
   },
   'k-tetanus': {
-    snap: `<p>Voer het aantal impulsen per seconde stap voor stap op. Je krijgt drie beelden.</p>
-<div class="tabelvak"><table><thead><tr><th>impulsen per seconde</th><th>de vezel tussen twee impulsen</th><th>de lijn van de spanning</th></tr></thead><tbody>
-<tr><td>weinig</td><td>ontspant helemaal</td><td>losse pieken</td></tr>
-<tr><td>meer</td><td>ontspant voor een deel</td><td>hoog, met een kartelrand</td></tr>
-<tr><td>veel</td><td>ontspant niet</td><td>hoog en vlak</td></tr></tbody></table></div>
+    snap: `<p>Voer het aantal impulsen per seconde stap voor stap op. Kijk wat de vezel doet <b>tussen</b> twee impulsen: helemaal ontspannen, voor een deel, of niet meer.</p>
+<div data-uh-anim="impulsen-optellen"></div>
+<p>De getallen zijn een voorbeeld en de tijd is vertraagd. De stippellijnen zijn de trekkingen apart, de dikke lijn is wat de vezel echt doet. Onderaan trekt de vezel aan een veer: eerst met schokken, aan het eind gelijkmatig.</p>
 <p>De hoge, vlakke lijn is de gladde tetanus. De spier trekt dan gelijkmatig, zonder schokken.</p>
 <p>Het woord <i>tetanus</i> betekent hier alleen: aanhoudende samentrekking. Het is gewoon hoe je spieren werken. Het is ook de naam van een ziekte, maar daar gaat deze stap niet over.</p>`,
     meer: `<p>Bij gewoon bewegen helpt er nog iets mee om de beweging vloeiend te maken. De motorische eenheden van een spier krijgen hun impulsen niet op precies hetzelfde moment.</p>

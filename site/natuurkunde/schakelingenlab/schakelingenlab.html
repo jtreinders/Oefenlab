@@ -2447,7 +2447,7 @@ function luxDesc(l) { return l < 1 ? 'donker' : l < 50 ? 'schemerig' : l < 1000 
 function updEnv() {
   ENV.T = +$('#tEnv').value; ENV.lux = Math.pow(10, +$('#lEnv').value);
   $('#tVal').textContent = ENV.T + ' °C';
-  $('#lVal').textContent = (ENV.lux < 10 ? nlNum(ENV.lux, 2) : Math.round(ENV.lux).toLocaleString('nl-NL')) + ' lux';
+  $('#lVal').textContent = (ENV.lux < 10 ? nlNum(ENV.lux, 2) : Math.round(ENV.lux).toLocaleString('nl-NL').replace(/\./g,'\u00a0')) + ' lux';
   $('#lDesc').textContent = luxDesc(ENV.lux);
 }
 $('#tEnv').oninput = updEnv; $('#lEnv').oninput = updEnv;

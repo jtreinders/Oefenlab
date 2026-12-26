@@ -452,6 +452,7 @@ const fillHint=(target,getVal)=>()=>{ const v=nl(getVal()); return `De stand is 
 function fb(id,k,m){ const e=$(id); if(e){ e.className='fb '+k; e.innerHTML=m; } }
 const inp=(id,{w='6em',ph='',unit=''}={})=>`<span class="iu"><input class="nin" id="${id}" inputmode="decimal" autocomplete="off" style="width:${w}" placeholder="${ph}" aria-label="${esc(ph||id)}">${unit?` <span>${unit}</span>`:''}</span>`;
 const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+/* Berekende uitkomsten: vmbo-marge van 5 % (audit Vakinhoud, besluit JT 24-12-2026). Aflezen, verbruik en de verdunningsfactor blijven streng; een herkende denkfout gaat voor. */
 const rel=(a,b,r)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.abs(b)*r+1e-9;
 function step(id,n,title,body,{hintId=null}={}){ return `<section class="card step" id="${id}"><h3><span class="num">${n}</span><span>${title}</span></h3>${body}</section>`; }
 function done(id){ const s=$('#'+id); if(!s) return; s.classList.add('done'); s.querySelectorAll('input,button.chk,.choice,.indbtn').forEach(x=>x.disabled=true); }
@@ -558,9 +559,9 @@ function _renderT1(){
   $('#c5').onclick=()=>{ const v=num($('#v1').value), want=S1.e-S1.b; if(near(v,want,0.015)){ S1.v=v; done('s5'); fb('#f5','good',`<b>Klopt:</b> ${nl(S1.e)} − ${nl(S1.b)} = ${nl(want)} mL.`); reveal('s6'); }
     else fb('#f5','bad',near(v,S1.b-S1.e,0.015)?'Andersom: eindstand min beginstand.':'Verbruik = eindstand − beginstand.'); };
   $('#c6').onclick=()=>{ const n=0.100*S1.v, a=num($('#m1').value), b=num($('#m2').value), c=num($('#m3').value); let msg=null;
-    if(!rel(a,n,0.015)) msg=rel(a,n/1000,0.02)?'Reken in mmol: 0,100 mol/L × '+nl(S1.v)+' mL = … mmol.':'mmol OH⁻ = 0,100 × verbruik (mL).';
-    else if(!rel(b,n,0.015)) msg='De verhouding H⁺ : OH⁻ is 1 : 1.';
-    else if(!rel(c,n/10,0.015)) msg=rel(c,n*10,0.02)?'Deel door het volume zoutzuur (10,00 mL), niet vermenigvuldigen.':'Concentratie = mmol H⁺ / 10,00 mL.';
+    if(!rel(a,n,0.05)) msg=rel(a,n/1000,0.02)?'Reken in mmol: 0,100 mol/L × '+nl(S1.v)+' mL = … mmol.':'mmol OH⁻ = 0,100 × verbruik (mL).';
+    else if(!rel(b,n,0.05)) msg='De verhouding H⁺ : OH⁻ is 1 : 1.';
+    else if(!rel(c,n/10,0.05)) msg=rel(c,n*10,0.02)?'Deel door het volume zoutzuur (10,00 mL), niet vermenigvuldigen.':'Concentratie = mmol H⁺ / 10,00 mL.';
     if(msg){ fb('#f6','bad',msg); return; }
     done('s6'); fb('#f6','good',`<b>Klopt:</b> ${nl(n,3)} mmol / 10,00 mL = ${nl(n/10,4)} mol/L. ${Math.abs(n/10-0.1)<0.0011?'Dat is (bijna) precies 0,100 mol/L: je hebt nauwkeurig getitreerd.':n<1?'Dat is iets te laag: de indicator sloeg om vóór het equivalentiepunt.':'Dat is iets te hoog: je ging een klein beetje te ver.'}`);
     if(!VOOR){ PROGT.t1='gedaan'; saveJ('titreerlab-voortgang',PROGT); }
@@ -655,11 +656,11 @@ function checkCalc2(){
   const good=S2.runs.filter(r=>r.ok); const vals=['k1','k2','k3','k4','k5','k6'].map(k=>num($('#'+k).value));
   const [v,nOH,nH,c1,f,c0]=vals; let msg=null, mark=(k,ok)=>{ const e=$('#'+k); e.classList.toggle('ok',ok); e.classList.toggle('no',!ok); };
   const okV=good.some(r=>near(v,r.v,0.02)); mark('k1',okV); if(!okV) msg=good.length?'Vul het verbruik in van een titratie zonder doorschieten (zie de tabel).':'Doe eerst een titratie zonder door te schieten.';
-  const eN=0.100*v, okN=rel(nOH,eN,0.015); mark('k2',okN); if(!msg&&!okN) msg=rel(nOH,eN/1000,0.02)?'Reken in mmol: 0,100 × '+nl(v)+' = … mmol.':'mmol OH⁻ = 0,100 mol/L × verbruik (mL).';
-  const okH=rel(nH,eN,0.015); mark('k3',okH); if(!msg&&!okH) msg='H⁺ : OH⁻ = 1 : 1, dus evenveel mmol.';
-  const eC1=eN/S2.vt, okC1=rel(c1,eC1,0.015); mark('k4',okC1); if(!msg&&!okC1) msg=rel(c1,eN*S2.vt,0.02)?`Deel door ${S2.vt} mL in plaats van vermenigvuldigen.`:`Concentratie = mmol H⁺ / ${S2.vt} mL (het volume dat je getitreerd hebt).`;
+  const eN=0.100*v, okN=rel(nOH,eN,0.05); mark('k2',okN); if(!msg&&!okN) msg=rel(nOH,eN/1000,0.02)?'Reken in mmol: 0,100 × '+nl(v)+' = … mmol.':'mmol OH⁻ = 0,100 mol/L × verbruik (mL).';
+  const okH=rel(nH,eN,0.05); mark('k3',okH); if(!msg&&!okH) msg='H⁺ : OH⁻ = 1 : 1, dus evenveel mmol.';
+  const eC1=eN/S2.vt, okC1=rel(c1,eC1,0.05); mark('k4',okC1); if(!msg&&!okC1) msg=rel(c1,eN*S2.vt,0.02)?`Deel door ${S2.vt} mL in plaats van vermenigvuldigen.`:`Concentratie = mmol H⁺ / ${S2.vt} mL (het volume dat je getitreerd hebt).`;
   const eF=S2.K/S2.P, okF=rel(f,eF,0.001); mark('k5',okF); if(!msg&&!okF) msg=rel(f,1/eF,0.01)?'Andersom: volume maatkolf / volume pipet.':`Verdunningsfactor = ${S2.K} mL / ${S2.P} mL.`;
-  const eC0=eC1*eF, okC0=rel(c0,eC0,0.015); mark('k6',okC0); if(!msg&&!okC0) msg=rel(c0,eC1/eF,0.02)?'De oplossing in de fles was sterker dan de verdunde: vermenigvuldig met de verdunningsfactor.':'Concentratie in de fles = concentratie verdund × verdunningsfactor.';
+  const eC0=eC1*eF, okC0=rel(c0,eC0,0.05); mark('k6',okC0); if(!msg&&!okC0) msg=rel(c0,eC1/eF,0.02)?'De oplossing in de fles was sterker dan de verdunde: vermenigvuldig met de verdunningsfactor.':'Concentratie in de fles = concentratie verdund × verdunningsfactor.';
   if(msg){ fb('#g5','bad',msg); return; }
   done('u5'); const err=(c0-S2.c0)/S2.c0*100;
   const adv=[]; if(v<8) adv.push('Je verbruik was klein. Met minder verdunning of een grotere pipet wordt je meting nauwkeuriger.'); if(v>45) adv.push('Je verbruik was erg groot; de buret raakte bijna leeg.');
@@ -934,7 +935,7 @@ function regels(q){
     fouten:[[v=>near(v,L-.12,.03),'Je las af bij de rand. Lees af bij de <b>onderkant</b> van de gebogen vloeistofrand.'],[v=>!near(v,L,.15)&&(near(v,Math.ceil(L)-(L-Math.floor(L)),.05)||near(v,Math.floor(L)-(L-Math.floor(L)),.05)),'Let op de richting: in een buret worden de getallen naar <b>beneden</b> groter.'],[v=>near(v,L,.15),'Bijna. Elk streepje is 0,1 mL. Schat de tweede decimaal.']],
     uitleg:'Zoek het hele getal boven de vloeistofrand. Tel daarna de streepjes naar beneden.'});
   if(q.soort==='stand') return [stand('rs','stand van de buret',q.stand)];
-  const v=r2(q.e-q.b), reken=(id,label,eenheid,goed,d,hulp,fouten,uitleg)=>({id,label,eenheid,goed,tekst:nl(goed,d),ok:x=>rel(x,goed,.015),hulp,fouten,uitleg});
+  const v=r2(q.e-q.b), reken=(id,label,eenheid,goed,d,hulp,fouten,uitleg)=>({id,label,eenheid,goed,tekst:nl(goed,d),ok:x=>rel(x,goed,.015)||(id!=='rf'&&!fouten.some(([t])=>t(x))&&rel(x,goed,.05)),hulp,fouten,uitleg});
   const verbr={id:'rv',label:'verbruik natronloog',eenheid:'mL',goed:v,tekst:nl(v),ok:x=>near(x,v,q.soort==='verbruik'?.06:.015),hulp:'eindstand − beginstand',fouten:[[x=>near(x,-v,.06),'Andersom: eindstand min beginstand.'],[x=>near(x,q.e,.02)&&q.b>.07,'Dat is de eindstand. Trek de beginstand er nog af.']],uitleg:'Verbruik = eindstand − beginstand.'};
   if(q.soort==='verbruik') return [stand('rb','beginstand',q.b),stand('re','eindstand',q.e),verbr];
   const n=q.cB*v, c1=n/q.vt, f=q.K/q.P, l=[verbr,

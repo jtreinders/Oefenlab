@@ -137,6 +137,18 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .results-section { border-top: 1px solid var(--line); padding-top: 16px; }
 .results-section > h2 { margin-bottom: 0; }
 footer.wrap { padding-block: 18px 26px; border-top: 1px solid var(--line); font-size: .92rem; }
+.installatie { margin-bottom: 12px; }
+.installatie summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+  color: var(--action);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.installatie[open] summary { margin-bottom: 8px; }
+.installatie button { justify-self: start; }
+#installatiestatus:empty { margin: 0; }
 footer p + p { margin-top: 8px; }
 @media (max-width: 1260px) {
   .subject-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }

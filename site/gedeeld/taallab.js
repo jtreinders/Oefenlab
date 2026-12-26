@@ -13,7 +13,11 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const vak = document.body.dataset.vak, taal = document.body.dataset.taal || 'en';
 // Alle onderdelen (alleen op Grammatica: alles). "id:tatoeba" = dat onderdeel heeft ook Tatoeba-zinnen.
 const ALLES = (document.body.dataset.labs || '').split(',').filter(Boolean).map(x => { const [id, extra] = x.split(':'); return { id, extra }; });
-const KEUZE = `taallab_${vak}_alles`;
+// Een taal kan twee verzamellabs hebben (onderbouw en bovenbouw). Met <body data-opslag="bovenbouw"> krijgen de keuze en
+// 'Alle onderdelen door elkaar' een eigen plek. De voortgang per onderdeel blijft gedeeld met het kleine lab.
+const OPSLAG = document.body.dataset.opslag ? `_${document.body.dataset.opslag}` : '';
+const sleutelVoor = id => `taallab_${vak}${id === MIX ? OPSLAG : ''}_${id}`;
+const KEUZE = `taallab_${vak}${OPSLAG}_alles`;
 let labId, LAB, EXTRA, SLEUTEL, STAPPEN;
 // Laadt het databestand (naast de pagina) en eventueel <lab>.tatoeba.js, met vertaling en bronvermelding per zin.
 let laadNr = 0;
@@ -68,7 +72,7 @@ async function laadLab(id, extra) {
   })) : [];
   await bereidAudio(gemengd ? groep.map(g => g.id) : [id]);
   if (nr !== laadNr) return false;
-  labId = id; LAB = bron.data; EXTRA = bron.extra; SLEUTEL = `taallab_${vak}_${id}`;
+  labId = id; LAB = bron.data; EXTRA = bron.extra; SLEUTEL = sleutelVoor(id);
   bronnen = groep;
   STAPPEN = gemengd ? mixStappen : maakStappen(LAB,EXTRA,id);
   S = leesStaat();
@@ -355,7 +359,7 @@ $('#wis-voortgang').onclick = () => {
   const nu = Date.now(), st = $('#docent-status');
   if (!(render.wis && nu - render.wis < 5000)) { render.wis = nu; st.textContent = 'Je voortgang wissen? Klik nog een keer om te bevestigen.'; return; }
   // Op Grammatica: alles wis je de voortgang van alle onderdelen (die is gedeeld met de kleine labs).
-  for (const { id } of ALLES) try { localStorage.removeItem(`taallab_${vak}_${id}`); } catch { /* geen opslag */ }
+  for (const { id } of ALLES) try { localStorage.removeItem(sleutelVoor(id)); } catch { /* geen opslag */ }
   rondes.clear(); render.wis = 0; S = { tab: S.tab, voortgang: {}, gezien: [], uitleg: 0, herhaal: {}, mixGezien: [] }; R = { oefen: null, vrij: null }; render(); st.textContent = 'Voortgang gewist.';
 };
 const docentAantal = () => {

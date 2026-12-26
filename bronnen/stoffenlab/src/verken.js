@@ -150,7 +150,7 @@ function labGas(ui){
 }
 
 /* ---------- trekproef ---------- */
-const TMET={koper:[1.2e11,2.1e8,'#c9763f'],aluminium:[7.0e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
+const TMET={koper:[1.24e11,2.1e8,'#c9763f'],aluminium:[7.1e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
 let tSt={m:'koper',d:1.0,l0:2.0,mass:10};
 function labTrek(ui){
   ui.innerHTML=`<div><div class="small">Metaal</div>${segHTML('tmet',Object.keys(TMET).map(k=>[k,k]),tSt.m)}</div>

@@ -36,6 +36,7 @@ const historischeReeksen = {
   '2.27.0': '5858b4a40f4d168143be5d30eb83f5eb8debc2c9f20994a7c25cd49625db4654',
   '2.28.0': '4d9dae309924225b476993d8a43ee38917422a5e5a6733065f812560a015b656',
   '2.29.0': '267413c658701b21df82ba1d7ad9b8b0e7ce9597e656c784a3ecd25a8fa0108e',
+  '2.30.0': '094559febd68319b1d60ef2ae1b775dfd9d5848dd722b76a9e7cbc16752c875c',
 };
 for (const [generatorVersion, verwacht] of Object.entries(historischeReeksen)) {
   test(generatorVersion + ' behoudt de oorspronkelijke opgaven van alle actieve vaardigheden', () => {
@@ -381,8 +382,9 @@ test('Hoekrelaties gebruiken naast de hoeksom ook een verhouding of een verschil
     const {hoeklabels} = q.data.meetbeeld;
     const bekend = hoeklabels.slice(0,-2).map(s => Number(s.replace('°','')));
     const over = (variant === 'rond-punt' ? 360 : 180) - bekend.reduce((a,b) => a+b,0);
-    const [, n] = q.prompt.match(/is (\d+)(?: keer|° groter)/);
-    const waarde = tier === 4 ? over/(1+Number(n)) : (over-Number(n))/2;
+    const [, n] = q.prompt.match(/is ([\d,]+)(?: keer|° groter)/);
+    const relatie = Number(n.replace(',', '.'));
+    const waarde = tier === 4 ? over/(1+relatie) : (over-relatie)/2;
     assert.equal(check(q,{waarde}).correct,true);
   }
 });
@@ -504,7 +506,7 @@ test('2.30.0 laat cirkeldelen herkennen, omrekenen, vergelijken en het verschil 
 });
 
 test('Breuken en cirkeldelen behouden hun reeksversie, antwoorden en muntbeloning na hervatten', () => {
-  for (const versie of [...Object.keys(historischeReeksen), '2.30.0']) {
+  for (const versie of [...Object.keys(historischeReeksen), '2.31.0']) {
     for (const skillId of ['b.simplify', 'rk.m.029']) {
       const now = 1000;
       let practice = new Practice();
@@ -550,4 +552,69 @@ test('Breuken en cirkeldelen behouden hun reeksversie, antwoorden en muntbelonin
       assert.equal(huis.coins - huis.startCoins, ontvangst.total);
     }
   }
+});
+
+test('Mengsels vragen op stap 4 een totaal in liters en op stap 5 de hoeveelheid van één ingrediënt', () => {
+ for (const tier of [4, 5]) {
+  const situaties = new Set();
+  for (let seed = 0; seed < 32; seed++) {
+   const q = generate({skillId:'rk.v.022', variant:'mengsel', tier, seed});
+   const [, sapdelen, waterdelen, liter] = q.prompt.match(/Op (\d+) delen sap gebruik je (\d+) delen water\. (?:Maak|Je hebt) ([\d,]+) L/);
+   const [sap, water] = [Number(sapdelen), Number(waterdelen)];
+   // Parseer de decimale liters als gehele mL. Geen zwevendekomma-afronding.
+   const [heel, fractie = ''] = liter.split(',');
+   const ml = Number(heel) * 1000 + Number(fractie.padEnd(3, '0'));
+   const perDeel = ml / (tier === 4 ? sap + water : sap);
+   assert.ok(Number.isInteger(perDeel));
+   const antwoord = {perDeel, water: perDeel * water,
+    ...(tier === 4 ? {sap: perDeel * sap} : {samen: perDeel * (sap + water)})};
+   assert.equal(check(q, antwoord).correct, true);
+   const fout = check(q, {...antwoord, perDeel: ml});
+   assert.equal(fout.correct, false);
+   assert.match(fout.fieldFeedback.perDeel, /gegeven hoeveelheid/);
+   situaties.add(q.features.contentKey);
+  }
+  assert.ok(situaties.size >= 24);
+ }
+});
+
+test('Een rechte lijn gebruikt op hoge stappen een bekende hoek naast de relatie tussen resthoeken', () => {
+ for (const tier of [4, 5]) {
+  const situaties = new Set();
+  for (let seed = 0; seed < 32; seed++) {
+   const q = generate({skillId:'rk.m.028', variant:'rechte-lijn', tier, seed});
+   const [, hoek, relatie] = q.prompt.match(/Gegeven: (\d+)°.* is ([\d,]+)(?: keer|° groter)/);
+   const parameter = Number(relatie.replace(',', '.'));
+   const rest = 180 - Number(hoek);
+   const x = tier === 4 ? rest / (parameter + 1) : (rest - parameter) / 2;
+   assert.ok(x > 0 && x < rest / 2);
+   assert.equal(check(q, {waarde:String(x).replace('.', ',')}).correct, true);
+   assert.match(check(q, {waarde:rest - x}).fieldFeedback.waarde, /andere onbekende hoek/);
+   situaties.add(q.features.contentKey);
+  }
+  assert.ok(situaties.size >= 20);
+ }
+});
+
+test('Goniometrie kiest de verhouding en berekent die uit gelijke of gemengde eenheden', () => {
+ for (const tier of [4, 5]) {
+  const rollen = new Set(), posities = new Set();
+  for (let seed = 0; seed < 32; seed++) {
+   const q = generate({skillId:'rk.m.038', variant:'verhouding', tier, seed});
+   const [, tellerRol, teller, eenheid, noemerRol, noemer] =
+    q.prompt.match(/de (\w+) zijde (\d+) (mm|cm) en de (\w+) zijde (\d+) cm/);
+   const verhouding = noemerRol === 'aanliggende' ? 'Tangens' : tellerRol === 'aanliggende' ? 'Cosinus' : 'Sinus';
+   const cm = Number(teller) / (eenheid === 'mm' ? 10 : 1);
+   const waarde = (cm / Number(noemer)).toFixed(2).replace('.', ',');
+   const opties = q.data.fields.find(field => field.id === 'verhouding').options;
+   assert.equal(eenheid, tier === 5 ? 'mm' : 'cm');
+   assert.equal(check(q, {verhouding, waarde}).correct, true);
+   assert.equal(check(q, {verhouding: opties.find(k => k !== verhouding), waarde}).correct, false);
+   if (tier === 5) assert.match(check(q, {verhouding, waarde:teller / noemer}).fieldFeedback.waarde, /dezelfde eenheid/);
+   rollen.add(verhouding);
+   posities.add(opties.indexOf(verhouding));
+  }
+  assert.equal(rollen.size, 3);
+  assert.equal(posities.size, 3);
+ }
 });

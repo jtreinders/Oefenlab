@@ -52,8 +52,8 @@ function netSleutel(cellen) {
   return standen.sort()[0];
 }
 
-export function makeRound4uQuestion(skillId, tier, variant, trek) {
-  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = makers.get(skillId).make(tier, variant, trek);
+export function makeRound4uQuestion(skillId, tier, variant, trek, verdiept) {
+  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = makers.get(skillId).make(tier, variant, trek, false, verdiept);
   const {velden, ...weergave} = vraag;
   const fields = velden.map(({id, label, options, notation}) => ({
     id, label, options, notation,

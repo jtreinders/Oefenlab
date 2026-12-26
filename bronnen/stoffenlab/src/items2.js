@@ -110,8 +110,10 @@ GEN.rho=(sup,niv)=>{
     const steps=[]; if(viaDompel&&sup!=='none') steps.push(nf('Bepaal het volume met de maatcilinders',[{id:'V',want:V,tol:.6,unit:'cm³',aria:'volume'}],{hint:'V = eindstand − beginstand; 1 mL = 1 cm³',why:`V = ${e} − ${b} = ${V} mL = ${V} cm³`}));
     steps.push(nf('Bereken de dichtheid',[{id:'r',want:m/V,tol:Math.max(.011,m/V*.01),unit:'g/cm³',aria:'dichtheid',msg:x=>near(x,V/m,.02)?'Andersom gedeeld: ρ = m : V.':'ρ = m : V'}],{hint:'ρ = m : V',why:`ρ = ${nl(m)} : ${V} = ${nl(m/V,2)} g/cm³`}));
     steps.push(ch('Van welke stof is het voorwerp gemaakt?',shuffle([st,...sample(SOLIDS.filter(x=>x!==st),3)]).map(x=>({v:x})),st,{hint:'Zoek de dichtheid op in de tabel.',why:`${st} heeft een dichtheid van ${nl(DENS[st],2)} g/cm³.`}));
-    const obj=pick(['blokje','schaakstuk','sleutel','steentje']);
-    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is dit ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
+    /* Het voorwerp past bij de stof: geen sleutel van kurk of steentje van ijs (audit Vakinhoud, #2269). */
+    const METAAL=['aluminium','goud','ijzer','koper','lood','zilver','zink','tin','magnesium'];
+    const obj=pick(METAAL.includes(st)?['blokje','sleutel','schaakstuk']:st==='eikenhout'?['blokje','schaakstuk']:st==='glas'?['blokje','knikker']:['blokje']), dit=obj==='sleutel'||obj==='knikker'?'deze':'dit';
+    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is ${dit} ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
       view:()=>({html:`<div class="cylpair">${scaleSVG(nl(m),'g',`<rect x="85" y="${50}" width="50" height="30" rx="4" fill="${BLOCKC[st]}" stroke="var(--ink)" stroke-width="2"/>`)}${viaDompel?cylinderSVG({cap:100,lev:b,w:90})+cylinderSVG({cap:100,lev:e,stone:true,w:90}):''}</div>`,cap:cap(viaDompel?'Weeg het voorwerp en bepaal het volume met de onderdompelmethode.':'ρ = m : V')})}; }
   if(v==='m'||v==='V'){ const st=pick(SOLIDS.filter(x=>x!=='ijs')); const big=niv==='havo'&&Math.random()<.6;
     if(v==='m'){ const Vd=pick([0.5,1.2,2.3,4.0,0.25]), Vc=Vd*1000, m=DENS[st]*Vc;

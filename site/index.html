@@ -7,6 +7,9 @@
   <meta name="description" content="Oefen rekenen, wiskunde en andere vakken met interactieve oefeningen, simulaties en oefentoetsen. Voor vo, mbo en hoger onderwijs. Zonder account.">
   <title>Oefenlab – oefeningen en simulaties voor het voortgezet onderwijs</title>
   <link rel="icon" href="img/homepage/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="oefenlab.webmanifest">
+  <link rel="apple-touch-icon" href="img/homepage/app-apple-180.png" sizes="180x180">
+  <meta name="theme-color" content="#00486b">
   <link rel="stylesheet" href="gedeeld/oefenlab.css">
   <link rel="stylesheet" href="homepage.css">
   <link rel="canonical" href="https://jtreinders.nl/">
@@ -35,6 +38,7 @@
         <a href="voor-docenten.html">Voor docenten</a>
         <a href="over-oefenlab.html">Over Oefenlab</a>
         <a href="wat-is-er-nieuw/">Wat is nieuw</a>
+        <a href="#installeren">Oefenlab installeren</a>
       </nav>
     </details>
   </div>
@@ -115,6 +119,19 @@
   </section>
 </main>
 <footer class="wrap muted" aria-label="Website-informatie">
+  <details class="installatie" id="installeren">
+    <summary>Zet Oefenlab op je beginscherm</summary>
+    <div class="stack" id="installatie-uitleg">
+      <div>
+        <p><strong>iPhone of iPad.</strong> Open Oefenlab in Safari. Tik op <strong>Deel</strong> (soms onder <strong>Meer</strong>) en kies <strong>Zet op beginscherm</strong>. Laat <strong>Open als webapp</strong> aan staan als je die optie ziet. Tik op <strong>Voeg toe</strong>.</p>
+        <p><strong>Android of computer.</strong> Gebruik de knop hieronder als die verschijnt. Je kunt ook in je browsermenu zoeken naar <strong>Installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</p>
+      </div>
+      <button id="installatieknop" type="button" class="secondary" hidden>Installeer Oefenlab</button>
+      <p>Op iPhone en iPad begint de webapp met lege voortgang. Je oude voortgang blijft in Safari. Op andere apparaten kun je verder als de webapp dezelfde browseropslag gebruikt. Voortgang reist niet mee naar een ander profiel, een andere browser of een ander apparaat.</p>
+      <p>Je hebt internet nodig om Oefenlab als webapp te gebruiken.</p>
+    </div>
+  </details>
+  <p id="installatiestatus" role="status"></p>
   <oefenlab-visie></oefenlab-visie>
   <p>© 2026 Oefenlab · <a href="over-oefenlab.html">Over Oefenlab</a> · <a href="voor-docenten.html">Voor docenten</a> · <a href="disclaimer.html">Disclaimer &amp; privacy</a> <a class="paadje" href="speelhal/" aria-label="Speelhal"><svg viewBox="0 0 12 9" width="14" height="11" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h6v1h-6zM2 1h9v1h-9zM1 2h11v1h-11zM1 3h2v1h-2zM4 3h8v1h-8zM0 4h12v1h-12zM0 5h2v1h-2zM4 5h8v1h-8zM0 6h1v1h-1zM4 6h7v1h-7zM0 7h1v1h-1zM4 7h2v1h-2zM7 7h2v1h-2zM10 7h2v1h-2zM0 8h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM10 8h2v1h-2z"/></svg></a> · <a href="toegankelijkheid.html">Toegankelijkheid</a> · <a href="mailto:info@jtreinders.nl">Contact</a> <span id="siteversie"></span></p>
   <p id="voettekst">Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team).</p>
@@ -123,5 +140,6 @@
 <script src="onderdelen.js" defer></script>
 <script src="homepage-niveaus.js" defer></script>
 <script src="homepage.js" defer></script>
+<script src="installatie.js" defer></script>
 </body>
 </html>

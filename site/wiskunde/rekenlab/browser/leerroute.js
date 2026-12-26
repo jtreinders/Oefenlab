@@ -5,7 +5,7 @@ import {check} from './check.js';
 import {relation, skillState} from './adaptive.js';
 import {skills} from './skills.js';
 import {diagnosticFinished, diagnosticNext, diagnosticSkills, firstAttempts} from './diagnostiek.js';
-import {missedVariant, repetitionSkills} from './slimme-herhaling.js';
+import {missedVariant, repetitionChoices, repetitionSkills} from './slimme-herhaling.js';
 
 export const learningModes = ['lesson', 'support', 'adaptive', 'diagnostic', 'repeat'];
 
@@ -46,32 +46,29 @@ export class LearningPractice extends Practice {
   if (session.mode !== 'repeat') return super.next(now);
 
   const selected = session.skillIds;
-  const previous = session.results.at(-1)?.skillId;
-  const alternatives = selected.filter(id => id !== previous);
   let question;
   try {
-   if (alternatives.length && previous) session.skillIds = alternatives;
+   session.skillIds = repetitionChoices(this.learner, selected, session.results);
    question = super.next(now);
   } finally {
    session.skillIds = selected;
   }
   const pending = session.pending;
-  // De planner behoudt voorrang bij voorvaardigheid, G3, tafelfocus en
-  // vaardigheden waar een specifieke structuur of signaal vereist is.
+  // Houd de geplande structuur en de vereiste signalen ook bij een andere seed.
   const policy = this.config.coveragePolicies[pending.skillId];
-  if (pending.routePhase || pending.reviewId || pending.focusTable ||
-      pending.skillId === 'rk.g.038' || policy?.allowedStructures || policy?.signalPolicy) return question;
-
-  const variant = missedVariant(this.learner, pending.skillId, session.results,
+  const planned = pending.routePhase || pending.reviewId || pending.focusTable ||
+   pending.skillId === 'rk.g.038' || policy?.allowedStructures || policy?.signalPolicy;
+  const variant = planned ? pending.variant : missedVariant(this.learner, pending.skillId, session.results,
    skills[pending.skillId].variants, pending.variant);
   const recent = new Set(firstAttempts(this.learner, pending.skillId).slice(-6).map(row => row.contentKey).filter(Boolean));
-  const initial = generate({...pending, variant});
+  const initial = variant === pending.variant ? this.internal : generate({...pending, variant});
   let seed = pending.seed;
   if (recent.has(initial.features.contentKey)) {
-   for (let i = 1; i <= 16; i++) {
+   for (let i = 1; i <= 32; i++) {
     const candidate = (seed + Math.imul(i, 2654435761)) >>> 0;
     const features = generate({...pending, variant, seed:candidate}).features;
-    if (features.coverageKey === initial.features.coverageKey && !recent.has(features.contentKey)) {
+    if (features.coverageKey === initial.features.coverageKey && !recent.has(features.contentKey) &&
+        (initial.features.coverageSignals ?? []).every(signal => features.coverageSignals?.includes(signal))) {
      seed = candidate;
      break;
     }

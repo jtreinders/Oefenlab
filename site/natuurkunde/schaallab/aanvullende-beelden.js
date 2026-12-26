@@ -48,8 +48,8 @@ const centimeter = text(27,41,'Eén kubieke centimeter',26,'#244963','start',650
  '<path d="M187 133 L314 106 L394 165 L267 198 Z" fill="#cbeaf3" stroke="#5288a2" stroke-width="4"/><path d="M187 133 L267 198 L267 294 L187 236 Z" fill="#76b5cf" stroke="#5288a2" stroke-width="4"/><path d="M267 198 L394 165 L394 262 L267 294 Z" fill="#96ccdc" stroke="#5288a2" stroke-width="4"/>'
  +metlijn(435,169,435,260)+text(459,221,'1 cm',26)+midden(317,333,'1 cm × 1 cm × 1 cm = 1 cm³',23);
 const routegegevens = {
- 'aarde-maan':['Aarde','Maan','384.400 km','Gemiddelde afstand tussen de middelpunten','planeet','maan'],
- 'maanbaan-io':['Jupiter','Io','421.700 km','Halve lange as van Io’s baan','jupiter','maan'],
+ 'aarde-maan':['Aarde','Maan','384 400 km','Gemiddelde afstand tussen de middelpunten','planeet','maan'],
+ 'maanbaan-io':['Jupiter','Io','421 700 km','Halve lange as van Io’s baan','jupiter','maan'],
  proxima:['Zon','Proxima Centauri','ca. 4,24 lichtjaar','Afstand van de zon tot de dichtstbijzijnde andere ster','ster','rood'],
  'andromeda-afstand':['Melkweg','Andromeda','ca. 2,54 miljoen lichtjaar','Afstand tussen de centra van de sterrenstelsels','stelsel','stelsel'],
  'm33-afstand':['Melkweg','Driehoekstelsel','ca. 2,73 miljoen lichtjaar','Afstand tussen de centra van de sterrenstelsels','stelsel','stelsel'],

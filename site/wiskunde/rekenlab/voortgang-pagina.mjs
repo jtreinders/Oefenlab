@@ -1,4 +1,5 @@
 import {evidenceLabels, progressReport} from './voortgang.mjs';
+import {startNames} from './startadvies.mjs';
 
 const $ = id => document.getElementById(id);
 const exerciseLink = id => `index.html?tab=oefenen&vaardigheid=${encodeURIComponent(id)}&advies=1`;
@@ -28,7 +29,7 @@ function readReport() {
 }
 
 function exercise(parent, {id, label}) {
- const link = append('a', parent, label);
+ const link = append('a', parent, startNames[id] ?? label);
  link.href = exerciseLink(id);
 }
 
@@ -41,7 +42,7 @@ function render() {
   const details = append('details', domains);
   details.className = 'ol-card';
   const summary = append('summary', details, domain.label);
-  append('span', summary, `${domain.investigated} van ${domain.total} onderzocht · ${domain.good} met voldoende bewijs · ${domain.practice} om te herhalen · ${domain.unknown} nog onvoldoende onderzocht.`);
+  append('span', summary, `${domain.investigated} van ${domain.total} geprobeerd · ${domain.good} gaan goed · ${domain.practice} om te herhalen · ${domain.unknown} nog onduidelijk.`);
   if (!domain.skills.length) append('p', details, 'Er staan nog geen antwoorden in dit domein.');
   for (const [status, title] of Object.entries(evidenceLabels)) {
    const rows = domain.skills.filter(row => row.status === status);
@@ -51,7 +52,7 @@ function render() {
    for (const row of rows) {
     const item = append('li', list);
     exercise(item, row);
-    append('span', item, ` · ${row.independent} van ${row.answers} in één keer goed zonder hulp${row.correctWithHelp ? ` · ${row.correctWithHelp} goed met hulp` : ''}${row.tier ? ` · bewijs vanaf stap ${row.tier}` : ''}`);
+    append('span', item, ` · ${row.independent} van ${row.answers} in één keer goed zonder hulp${row.correctWithHelp ? ` · ${row.correctWithHelp} goed met hulp` : ''}${row.tier ? ` · goed vanaf stap ${row.tier}` : ''}`);
    }
   }
  }
@@ -61,7 +62,7 @@ function render() {
  for (const suggestion of report.suggestions) {
   const item = append('li', advice);
   exercise(item, suggestion);
-  if (suggestion.preparationFor) append('span', item, ` · voorkennis voor ${suggestion.preparationFor}`);
+  if (suggestion.preparationFor) append('span', item, ` · dit helpt bij ${suggestion.preparationFor}`);
  }
  $('advice-empty').hidden = report.suggestions.length > 0;
  const recent = $('recent');

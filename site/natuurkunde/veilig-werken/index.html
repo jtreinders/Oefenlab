@@ -97,6 +97,8 @@ import {lokaal,materiaal,middelTekening,situatieTekening,opstelling,branderNumme
 import {maakBrander} from '../../gedeeld/brander.js';
 import {getAfbeelding} from '../../afbeeldingen/bibliotheek.js';
 import {ONDERDELEN,SITUATIES,MIDDELEN,MATERIAAL,OPSTELLINGEN,BRANDERDELEN,VLAMMEN,UITLEG,mat,schud,vlamSoort,maakRonde,klopt,ROUND_LEN,MASTER} from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -234,6 +236,7 @@ function renderUitleg(){
   const L=UITLEG[U.ond],w=L[U.i],loopt=!!speel;
   $('#left').innerHTML=`<section class="card"><h2>Uitleg</h2>${kiezer(U.ond,'Kies een onderdeel')}</section><section class="card walk"><div class="wprog"><span>Stap ${U.i+1} van ${L.length}</span><span class="wdots">${L.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${x.h}" ${i===U.i?'aria-current="step"':''} class="${i<U.i?'done':''} ${i===U.i?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3><span class="num">${U.i+1}</span>${w.h}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.h,laatste:U.i===L.length-1&&U.ond===ONDERDELEN.at(-1).id})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.i===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.i===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${loopt?'■ Stop':'▶ Speel alles af'}</button></div></section>${U.ond==='veilig'?`<section class="card"><div class="kop"><h3>Gevarensymbolen</h3></div><p>Op flessen staan gevarensymbolen. Die oefen je bij <a href="../../scheikunde/stoffenlab.html">Stoffen</a>.</p></section>`:''}${verder('Zelf proberen','Oefenen met dit onderdeel →')}`;
   toon(w.b);caption(w.h,'');
   koppelKiezer(id=>{stopSpeel();U.ond=id;U.i=0;renderUitleg();});
@@ -242,7 +245,12 @@ function renderUitleg(){
   $$('[data-w]').forEach(b=>b.onclick=()=>{stopSpeel();ga(+b.dataset.w);$(`[data-w="${U.i}"]`).focus();});
   $('#wspeel').onclick=()=>{if(speel){stopSpeel();return;}speel=setInterval(()=>{if(PAUZE)return;if(U.i>=UITLEG[U.ond].length-1)stopSpeel();else ga(U.i+1);},7000);ga(0,'#wspeel');};
   $('#naarA').onclick=()=>{V.ond=U.ond;kiesTab('vrij');};$('#naarB').onclick=()=>{kiesTab('oefen');if(!Q)startRonde(U.ond);};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): spring naar een stap via zijn vaste ID; hulp openen stopt het afspelen. */
+function zoekStap(id){for(const [o,l] of Object.entries(UITLEG)){const i=l.findIndex(x=>x.id===id);if(i>=0)return {ond:o,i};}return null;}
+function gaNaarStap(id){const s=zoekStap(id);if(s){stopSpeel();Object.assign(U,s);renderUitleg();}}
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))stopSpeel();});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,nav'))return;if(e.key==='ArrowRight')$('#wvol')?.click();if(e.key==='ArrowLeft')$('#wvor')?.click();});
 
 /* ---------- Oefenen ---------- */
@@ -330,7 +338,8 @@ function renderResultaat(){
 const par=new URLSearchParams(location.search),o0=ond(par.get('onderdeel'))?.id;
 if(o0){V.ond=o0;U.ond=o0;}
 const t0=TABS.includes(par.get('tab'))?par.get('tab'):'vrij';
-kiesTab(t0);if(t0==='oefen'&&o0)startRonde(o0);
+const h0=zoekStap(UitlegHulp.hervat());if(h0)Object.assign(U,h0);
+kiesTab(h0?'uitleg':t0);if(!h0&&t0==='oefen'&&o0)startRonde(o0);
 </script>
 <script src="../../terug.js" defer></script>
 </body>

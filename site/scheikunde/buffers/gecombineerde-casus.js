@@ -1,6 +1,9 @@
 /** Eigen examencasussen voor 6 vwo: zuur-baseherkenning, reactie, molbalans en pH.
  * Gebruik van een ideaal monoprotisch buffersysteem; géén boekopgaven overgenomen.
  */
+import {significantGoed,cijfersVan} from '../../gedeeld/nakijken.js'; // afrondregel havo/vwo, besluit JT 24-12-2026
+// Bij een molbalans (mmol) geldt de afrondregel alleen als het antwoord zelf geen rond getal is: 100 bij 101 mmol is geen afronding maar een vergeten stap.
+const afgerond=(antwoord,waarde,unit)=>unit!=='pH'&&(unit!=='mmol'||cijfersVan(antwoord)>3)&&significantGoed(antwoord,waarde);
 import {parseAnswer} from './rekenleerpad.js';
 const PAIRS=[
  {name:'ethaanzuur/acetaat',acid:'CH₃COOH',base:'CH₃COO⁻',pKa:4.76},
@@ -38,6 +41,6 @@ export function gradeCombinedStep(step,response){
  const str=String(response).trim(),value=parseAnswer(response);
  if(!str||!Number.isFinite(value))return {ok:false,feedback:'Voer een getal in, bijvoorbeeld 3,6e-5 of 3,6×10^-5.'};
  const tolerance=step.unit==='pH'?0.015:Math.abs(step.answer)*.015;
- const ok=Math.abs(value-step.answer)<=tolerance;
+ const ok=Math.abs(value-step.answer)<=tolerance||afgerond(step.answer,value,step.unit);
  return {ok,feedback:ok?'Correct. '+step.why:'Controleer de verhouding, de hoeveelheid stof, de eenheid en de afronding. De volgende stap wordt nog niet vrijgegeven.'};
 }
