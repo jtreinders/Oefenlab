@@ -83,7 +83,17 @@ export const HULP = {
 <p>Pas 28 jaar later gaf Bohr de verklaring met zijn energieniveaus. De formule van Balmer volgde daar vanzelf uit.</p>
 <p>Zo gaat het vaker in de natuurkunde: eerst het patroon in de metingen, dan pas het model.</p>`
   },
-  'absorptie': { geen: 'Wacht op een antwoord van JT over de vakinhoud (issue #2344: absorptie in het zichtbare deel door koud waterstof). Daarna volgt de hulptekst.' },
+  'absorptie': {
+    snap: `<p>Absorptie is emissie in spiegelbeeld. Bij emissie valt het elektron omlaag en komt er een foton uit. Bij absorptie komt er een foton in en springt het elektron omhoog.</p>
+<p>Het atoom is kieskeurig. Vergelijk het met een automaat die alleen gepast geld aanneemt. Een foton met te weinig energie wordt niet opgenomen. Een foton met te veel energie ook niet. Alleen een foton met precies het verschil tussen twee niveaus.</p>
+<p>Een voorbeeld met een verzonnen atoom. De niveaus liggen op 0 eV, 2,0 eV en 3,0 eV boven de grondtoestand. Vanuit het laagste niveau neemt dit atoom alleen fotonen van 2,0 eV en 3,0 eV op. Een foton van 2,5 eV vliegt er gewoon doorheen.</p>
+<p>De verschillen tussen de niveaus zijn omhoog en omlaag gelijk. Daarom staan de donkere lijnen op dezelfde plekken als de heldere lijnen van het emissiespectrum.</p>`,
+    meer: `<p>Waarom is de lijn donker? Het atoom zendt het opgenomen foton toch weer uit?</p>
+<p>Dat klopt. Maar het nieuwe foton gaat in een willekeurige richting weg. Het licht dat rechtdoor naar jou onderweg was, is voor het grootste deel opzij gegaan. In jouw richting ontbreekt die kleur dus.</p>
+<p>Welke lijnen een gas opneemt, hangt af van de temperatuur. In koud waterstof zitten bijna alle atomen in de grondtoestand (n = 1). Ze kunnen dan alleen uv opnemen. Donkere lijnen in het zichtbare deel beginnen bij n = 2. Die zie je alleen als het gas heet genoeg is om een deel van de atomen daar te brengen, zoals in de buitenste laag van een ster.</p>
+<p>In het licht van de zon zitten honderden donkere lijnen. In 1868 vond men er een lijn die bij geen enkel bekend element paste. Het nieuwe element kreeg de naam helium, naar het Griekse woord voor zon. Pas 27 jaar later werd het op aarde gevonden.</p>`,
+    voorkennis: [{ stap: 'terugvallen', tekst: '4. Terugvallen geeft licht', waarom: 'Daar staat hoe de energie van het foton volgt uit het verschil tussen twee niveaus.' }]
+  },
   'grenzen-bohr': {
     snap: `<p>Een model is een vereenvoudiging. Het hoeft niet in alles te kloppen. Het moet goed voorspellen waarvoor je het gebruikt.</p>
 <div class="tabelvak"><table><thead><tr><th>het model van Bohr</th><th></th></tr></thead><tbody>
