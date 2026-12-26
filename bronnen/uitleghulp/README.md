@@ -77,11 +77,27 @@ staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem 
    Voorbeelden: *Hele getallen*, *Breuken* en *Procenten*.
 2. Lees eerst de bestaande uitleg van de vaardigheid. Herhaal die niet: kies het ene punt waar het vaak misgaat en leg dat **anders** uit,
    met iets om je heen (geld, pizza, een reep) en met andere getallen dan in de uitleg en de opgaven. Ongeveer 50 woorden.
-3. Helpt een beeld, gebruik dan `plaat(alt, breedte, hoogte, items)` met de bouwers uit `beelden.mjs`. Reken na dat het beeld bij de tekst klopt.
+3. Maak er een animatie bij, tenzij er echt niets te laten bewegen is (zie *Animaties in Rekenen* hieronder). Een stilstaand beeld met
+   `plaat(alt, breedte, hoogte, items)` is de tweede keus. Reken na dat het beeld bij de tekst klopt.
 4. Een sprong in `voorkennis` (`stap`) kan alleen naar een vaardigheid uit hetzelfde lab. Naar een ander rekenlab gaat met `naar`, gerekend
    vanaf `site/rekenen/`. Staat dezelfde vaardigheid ook in het volledige Rekenlab, dan klopt zo'n pad daar niet: gebruik `naar` dus nog niet.
 5. Zet het lab in `REKENLABS` in `controle.mjs`. Draai `python3 bronnen/rekenlab/bouw-browser.py`, `sh bronnen/rekenlab/tests/snel.sh` en
    `node bronnen/uitleghulp/controle.mjs`, en bekijk elke tekst op 1280 en 390 px.
+
+### Animaties in Rekenen
+
+**Besluit JT 27-12-2026:** de animaties in de rekenlabs zijn te summier. Ze krijgen zoveel mogelijk aandacht, bij de gewone uitleg
+(stappenspeler) én bij de extra uitleg onder de knop. Voortgang en volgorde: #2455. Uitwerking:
+
+- **Laat de handeling zien**, niet alleen het begin en het eind: een pizza wordt gesneden, blokjes schuiven samen, tien staafjes worden één
+  honderdveld, een punt loopt over de getallenlijn. Alleen getallen of tekst laten verschijnen telt niet als animatie.
+- **Zoveel beelden als de stof vraagt.** Vier is geen norm. Eén denkstap per beeld, en de tekst en het beeld veranderen samen.
+- **Som en beeld horen bij elkaar.** Laat zien welk getal bij welk stuk hoort en wat er in de som verandert als het beeld verandert.
+- **Onder de knop een ander beeld** dan in de stappenspeler, met eigen getallen. Gebruik `UitlegHulp.animaties` (zie *Animaties*).
+  De teksten blijven kort: het beeld doet het werk.
+- **Geen versiering.** Elke beweging legt iets uit. De regels uit `LABSTIJL.md` §7a en §8 blijven gelden: pauze, opnieuw, stil bij
+  *minder beweging*, leesbaar op 390 px, en geen antwoord van een oefenvraag.
+- Een vaardigheid zonder echte animatie krijgt een korte reden in de pull request.
 
 ## Een animatie voor meer labs
 
