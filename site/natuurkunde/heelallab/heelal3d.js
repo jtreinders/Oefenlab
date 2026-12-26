@@ -137,7 +137,7 @@ export function maakHeelal(houder, opties = {}) {
   });
   const mwLbl = {
     centrum: label('centrum van de Melkweg'), zon: label('Zon (wij)', 'jij'), schaal: label('100 000 lichtjaar'),
-    buren: BUREN.map(b => label(`${b.naam} · ${b.afst >= 1000 ? (b.afst / 1000).toLocaleString('nl-NL') + ' miljoen' : b.afst + ' 000'} lj`))
+    buren: BUREN.map(b => label(`${b.naam} · ${b.afst >= 1000 ? (b.afst / 1000).toLocaleString('nl-NL').replace(/\./g,'\u00a0') + ' miljoen' : b.afst + ' 000'} lj`))
   };
   const mwLabels = [mwLbl.centrum, mwLbl.zon, mwLbl.schaal, ...mwLbl.buren];
   labels.length = 0;            // de Melkweg-labels blijven; alleen sterrenbeeld-labels worden gewist

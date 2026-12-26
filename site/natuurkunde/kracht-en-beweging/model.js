@@ -110,7 +110,7 @@ export function stap(max, doel = 6) {
 }
 export function getal(x, dec = 2) {
   const r = Math.round(x * 10 ** dec) / 10 ** dec;
-  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec});
+  return r.toLocaleString('nl-NL', {maximumFractionDigits: dec}).replace(/\./g,'\u00a0');
 }
 // Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
 export const leesGetal = t => leesGedeeld(t);

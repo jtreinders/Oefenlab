@@ -21,6 +21,6 @@ export const cases=[
  {prompt:'Bereken [H₃O⁺] in mol L⁻¹.',answer:10**(-4.2),unit:'mol L⁻¹',hint:'[H₃O⁺] = 10^(−pH).',explain:'10^(-4,20) = 6,31 × 10⁻⁵ mol L⁻¹.'},
  {prompt:'Bereken [HZ] in mol L⁻¹.',answer:10**(-4.2)*.08/(2e-5),unit:'mol L⁻¹',hint:'Herleid Kz = [H₃O⁺][Z⁻]/[HZ] naar [HZ].',explain:'[HZ] = (6,31 × 10⁻⁵ × 0,080)/(2,0 × 10⁻⁵) ≈ 0,252 mol L⁻¹.'}]}
 ];
-export const fmt=(n)=>Number(n).toLocaleString('nl-NL',{maximumFractionDigits:5});
+export const fmt=(n)=>Number(n).toLocaleString('nl-NL',{maximumFractionDigits:5}).replace(/\./g,'\u00a0');
 export function parseNum(s){s=String(s).trim().replaceAll('−','-').replaceAll(',','.').replace(/\s/g,'').replace(/[×·]/g,'*');const m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\*(?:10\^([+-]?\d+)|1[eE]([+-]?\d+)))?$/);if(m)return Number(m[1])*10**Number(m[2]??m[3]??0);return /^[-+]?(\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
 export function grade(expected,input,unit){const got=parseNum(input),abs=unit==='pH'||unit==='verhouding'||unit==='mmol';return {ok:Number.isFinite(got)&&((abs?Math.abs(got-expected)<=Math.max(.015,Math.abs(expected)*.002):Math.abs(got-expected)<=Math.abs(expected)*.015)||afgerond(expected,got,unit)),value:got}}

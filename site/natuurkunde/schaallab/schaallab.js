@@ -38,7 +38,7 @@ function focusObject(o) {
 /* ---------- macht van 10: de knoppen en het zoombeeld lopen gelijk ---------- */
 let huidig = 1;
 function voluit(p) {
-  if (p >= 0 && p <= 12) return (10**p).toLocaleString('nl-NL')+' m';
+  if (p >= 0 && p <= 12) return (10**p).toLocaleString('nl-NL').replace(/\./g,'\u00a0')+' m';
   if (p < 0 && p >= -12) return '0,'+'0'.repeat(-p-1)+'1 m';
   return p > 0 ? 'Een 1 met '+p+' nullen, in meter' : 'Een 1 op plaats '+(-p)+' achter de komma, in meter';
 }

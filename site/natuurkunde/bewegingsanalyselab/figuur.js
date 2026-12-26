@@ -38,7 +38,7 @@ export function arrow(ctx, a, b, color, width = 3.5) {
 function forceScale(ctx, right, y, pxN) {
   const m = 10**Math.floor(Math.log10(60/pxN));
   const n = [5, 2, 1].map(k => k*m).find(v => v*pxN <= 60 + 1e-9), px = n*pxN;
-  const value = `${n.toLocaleString('nl-NL')} N`;
+  const value = `${n.toLocaleString('nl-NL').replace(/\./g,'\u00a0')} N`;
   text(ctx, value, right, y + 5, ink, 13, 'right');
   const x = right - ctx.measureText(value).width - 9 - px;
   for (const [color, width] of [['#fff', 6], [ink, 2.5]]) {
