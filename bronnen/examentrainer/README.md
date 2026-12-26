@@ -90,6 +90,13 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
     sleutel op het apparaat. JT heeft het wachtwoord; zet het nooit in deze repository, een issue of een PR. Volgorde bij opnieuw maken:
     `zetom.py` naar een map buiten de repository, dan `slot.py`, dan `versie.py`. Is er toestemming, draai dan `slot.py … --open`.
 
+## Proef digitale interactie (#2076, #2080)
+
+- De knoppen Breuk, Macht en Wortel plaatsen leesbare rekennotatie in het bestaande rekenvak. Een selectie wordt de teller, het grondtal of het getal onder de wortel. Controle van de berekening loopt via het bestaande correctievoorschrift.
+- Een vraag met `f.leestekst: true` toont `f.bron` in een apart scrollvak. Bij papieren taalexamens geldt dit voor de bestaande tekstbronnen. Bij opeenvolgende vragen over dezelfde tekst blijft de leespositie staan.
+- Een Facet-veld met `t: "klik"` laat één keuze toe. `op` bevat per woord `[id, label]`. Met `zin` voeg je tekst toe vóór ieder klikbaar woord en na het laatste woord. Voor een klikvraag op beeld geeft `beeld` het openbare lokale mediabestand (`src`) en de beschrijving (`alt`), en bevat elke optie ook de horizontale en verticale positie in procenten. Gebruik labels die ook zonder de positie op het scherm duidelijk zijn. Nakijken gebruikt de ID in `decl.RESPONSE.goed` en de bestaande antwoordregel.
+- De proef gebruikt eigen vragen en een eigen afbeelding in `python3 tests/examentrainer/facet-interactie.py`. Op een machine met systeem-Chromium kun je `CHROMIUM_BIN` instellen op het uitvoerbare bestand.
+
 ## Vmbo-BB in het digitale examen
 
 Bij BB schrijft de leerling in het opgavenboekje; er is meestal geen uitwerkbijlage. `vormen_boekje.py` (aangeroepen door `vormen_auto.py`,
