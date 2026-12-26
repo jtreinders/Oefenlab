@@ -1672,8 +1672,10 @@ GEN.rho=(sup,niv)=>{
     const steps=[]; if(viaDompel&&sup!=='none') steps.push(nf('Bepaal het volume met de maatcilinders',[{id:'V',want:V,tol:.6,unit:'cm³',aria:'volume'}],{hint:'V = eindstand − beginstand; 1 mL = 1 cm³',why:`V = ${e} − ${b} = ${V} mL = ${V} cm³`}));
     steps.push(nf('Bereken de dichtheid',[{id:'r',want:m/V,tol:Math.max(.011,m/V*.01),unit:'g/cm³',aria:'dichtheid',msg:x=>near(x,V/m,.02)?'Andersom gedeeld: ρ = m : V.':'ρ = m : V'}],{hint:'ρ = m : V',why:`ρ = ${nl(m)} : ${V} = ${nl(m/V,2)} g/cm³`}));
     steps.push(ch('Van welke stof is het voorwerp gemaakt?',shuffle([st,...sample(SOLIDS.filter(x=>x!==st),3)]).map(x=>({v:x})),st,{hint:'Zoek de dichtheid op in de tabel.',why:`${st} heeft een dichtheid van ${nl(DENS[st],2)} g/cm³.`}));
-    const obj=pick(['blokje','schaakstuk','sleutel','steentje']);
-    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is dit ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
+    /* Het voorwerp past bij de stof: geen sleutel van kurk of steentje van ijs (audit Vakinhoud, #2269). */
+    const METAAL=['aluminium','goud','ijzer','koper','lood','zilver','zink','tin','magnesium'];
+    const obj=pick(METAAL.includes(st)?['blokje','sleutel','schaakstuk']:st==='eikenhout'?['blokje','schaakstuk']:st==='glas'?['blokje','knikker']:['blokje']), dit=obj==='sleutel'||obj==='knikker'?'deze':'dit';
+    return {key:'r'+st+V,label:`Dichtheid → ${st}`,prompt:`<div class="ask">Van welke stof is ${dit} ${obj} gemaakt?</div><div class="meas"><span>massa: <b>${nl(m)} g</b></span>${viaDompel?'':`<span>volume: <b>${V} cm³</b></span>`}</div>`,steps,table:tbl,
       view:()=>({html:`<div class="cylpair">${scaleSVG(nl(m),'g',`<rect x="85" y="${50}" width="50" height="30" rx="4" fill="${BLOCKC[st]}" stroke="var(--ink)" stroke-width="2"/>`)}${viaDompel?cylinderSVG({cap:100,lev:b,w:90})+cylinderSVG({cap:100,lev:e,stone:true,w:90}):''}</div>`,cap:cap(viaDompel?'Weeg het voorwerp en bepaal het volume met de onderdompelmethode.':'ρ = m : V')})}; }
   if(v==='m'||v==='V'){ const st=pick(SOLIDS.filter(x=>x!=='ijs')); const big=niv==='havo'&&Math.random()<.6;
     if(v==='m'){ const Vd=pick([0.5,1.2,2.3,4.0,0.25]), Vc=Vd*1000, m=DENS[st]*Vc;
@@ -1833,7 +1835,10 @@ GEN.gasv=(sup,niv)=>{
    HAVO/VWO: REK, SPANNING, ELASTICITEITSMODULUS
    ============================================================ */
 const G=9.81, Rgas=8.31, NA=6.02e23;
-const EMOD={lood:1.6e10,aluminium:7.0e10,koper:1.2e11,ijzer:2.1e11,wolfraam:4.1e11};
+/* Elasticiteitsmodulus in Pa, gelijk aan Binas 7e, tabel 8 (10⁹ Pa: lood 15, aluminium 71, koper 124, ijzer 220, wolfraam 360). */
+const EMOD={lood:1.5e10,aluminium:7.1e10,koper:1.24e11,ijzer:2.2e11,wolfraam:3.6e11};
+/* Aantal cijfers om een E-modulus te tonen zoals in Binas: 1,24·10¹¹ krijgt er drie, de rest twee. */
+const eSig=v=>+v.toPrecision(2)===v?2:3;
 const TREK={koper:2.1e8,messing:4.9e8,staal:5.0e8,aluminium:9.0e7};
 /* Treksterkte (Pa) bij de metalen van de E-modulustabel. Koper en aluminium gelijk aan TREK en Vrij proberen;
    lood, ijzer en wolfraam zijn voorzichtige richtwaarden (zacht/gegloeid materiaal). Alleen om de E-modulusvragen
@@ -1851,7 +1856,7 @@ function emodCombis(met,soort){
   }
   return uit;
 }
-const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,2)}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Afgeronde waarden. In Binas (tabel 8: metalen) kunnen ze iets afwijken.</p>`;
+const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,eSig(v))}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Waarden uit Binas (tabel 8: metalen).</p>`;
 const sciF=(id,pre,want,unit,o={})=>Object.assign({id,pre,want,unit,rel:.02,w:'9em',show:sci(want,3)},o);
 const pctF=(id,want,o={})=>Object.assign({id,want,unit:'%',tol:Math.max(.051,want*.01),msg:x=>near(x,want/100,want/100*.02)?'Je antwoord is een decimaal getal. Gevraagd is in %: doe × 100%.':null},o);
 const sciTip='Tip: typ grote getallen als 2,5e6 of 2,5·10^6.';
@@ -1903,11 +1908,11 @@ GEN.emod=(sup,niv)=>{
     const steps=[]; if(sup!=='none') steps.push(nf('Bereken de spanning σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`F = m · g, A = π r², σ = F / A. ${sciTip}`,why:`F = ${nl(F,1)} N, A = ${sci(A,3)} m², σ = ${sci(s,3)} Pa`}),
       nf('Bereken de rek ε',[sciF('e','ε =',eps2,'',{aria:'rek'})],{hint:'ε = Δℓ / ℓ₀ (Δℓ in meter!)',why:`ε = ${nl(dlmm/1000,6)} / ${nl(l0)} = ${sci(eps2,3)}`}));
     steps.push(nf('Bereken de elasticiteitsmodulus E',[sciF('E','E =',E2,'Pa',{rel:.03,aria:'E'})],{hint:'E = σ / ε',why:`E = ${sci(s,3)} / ${sci(eps2,3)} = ${sci(E2,2)} Pa`}));
-    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,2)} Pa.`}));
+    steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,eSig(E))} Pa.`}));
     return {key:'w'+met+l0+d+m,label:`Welk metaal (E): ${met}`,prompt:`<div class="ask">Een draad van ${nl(l0,2)} m met een dikte van ${nl(d,2)} mm rekt ${nl(dlmm)} mm uit als je er ${m} kg aan hangt.</div><div class="big">Van welk metaal is de draad?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
-  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
+  const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,eSig(E))} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,eSig(E))} = ${sci(eps,3)}`}));
   steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
@@ -1928,7 +1933,7 @@ GEN.gas=(sup,niv)=>{
     return {key:'pt'+tb+te+pb,label:'p / T = constant',prompt:`<div class="ask">Een gesloten gasfles ${te>tb?'wordt verwarmd':'koelt af'} van ${tb} °C naar ${te} °C. De druk was ${sciHTML(pb)} Pa.</div><div class="big">druk aan het eind?</div>`,steps,
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V = constant en n = constant → p / T = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{T:Tb,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({T:Te,pLabel:sci(pe,2)+' Pa'}),500); }})}; }
   if(v==='pV'){ const Vb=pick([2.0,5.0,8.0])*1e2, pb=pick([1.0,1.2]), pe=pick([0.45,0.6,0.8,2.0,2.5]), Ve=pb*Vb/pe;
-    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht staat onder een stolp. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
+    return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht ${pe<pb?'staat onder een stolp':'ligt in een drukvat'}. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
       steps:[...(sup==='full'?[ch('Wat blijft constant?',[{v:'p · V'},{v:'p / V'},{v:'V / p'}],'p · V',{why:'Bij gelijke T en n is p · V constant: halveer je de druk, dan verdubbelt het volume.'})]:[]),
         nf('Bereken het volume',[{id:'V',pre:'V<sub>e</sub> =',want:Ve,rel:.02,unit:'cm³',w:'8em',aria:'volume',msg:x=>nearRel(x,Vb*pe/pb,.02)?'Andersom: bij een lagere druk wordt het volume groter.':null}],{hint:'p_b · V_b = p_e · V_e. De eenheid van p maakt niet uit, als hij maar aan beide kanten hetzelfde is.',why:`V_e = ${nl(pb)} · ${nl(Vb)} / ${nl(pe)} = ${sci(Ve,2)} cm³`})],
       view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('T en n constant → p · V = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{V:Math.min(1,.5*Vb/Math.max(Vb,Ve)*2),pLabel:nl(pb)+' atm'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({V:Math.min(1,Ve/Math.max(Vb,Ve)),pLabel:nl(pe)+' atm'}),500); }})}; }
@@ -2007,7 +2012,7 @@ const ALL_LEVELS={
  gasv:{title:'Gas en druk',desc:'Wat gebeurt er met de druk als je verwarmt, samenperst of gas bijpompt?',ex:'warmer → deeltjes sneller → druk hoger'},
  rek:{title:'Relatieve rek',desc:'ε = Δℓ / ℓ₀. Hoeveel rekt een draad of touw uit?',ex:'10% van 15,0 m = 1,50 m'},
  spa:{title:'Mechanische spanning',desc:'σ = F / A. De doorsnede van een draad is een cirkel: A = π r².',ex:'koperdraad d = 5,64 mm → max. 5,3·10² kg'},
- emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,2·10¹¹ Pa → koper'},
+ emod:{title:'Elasticiteitsmodulus',desc:'E = σ / ε. Bereken de rek of zoek uit van welk metaal een draad is.',ex:'E = 1,24·10¹¹ Pa → koper'},
  gas:{title:'Gaswetten',desc:'p/T, p·V en p/n zijn constant als de rest gelijk blijft. Temperatuur in kelvin.',ex:'gasfles van 20 °C naar 300 °C → p × 1,96'},
  pv:{title:'Algemene gaswet',desc:'p · V = n · R · T. Bereken de hoeveelheid gas, de druk of het volume.',ex:'1,45 atm, 300 mL, 20 °C → 1,81·10⁻² mol'},
  sv:{title:'Elementen en verbindingen',desc:'Herhaling: mengsel of zuivere stof, scheiden of ontleden, element of verbinding. Namen en symbolen.',ex:'CO₂ is ontleedbaar, O₂ niet'},
@@ -2442,7 +2447,7 @@ function labGas(ui){
 }
 
 /* ---------- trekproef ---------- */
-const TMET={koper:[1.2e11,2.1e8,'#c9763f'],aluminium:[7.0e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
+const TMET={koper:[1.24e11,2.1e8,'#c9763f'],aluminium:[7.1e10,9.0e7,'#c8ccd2'],staal:[2.0e11,5.0e8,'#8a8d91'],messing:[1.0e11,4.9e8,'#d4b04a']};
 let tSt={m:'koper',d:1.0,l0:2.0,mass:10};
 function labTrek(ui){
   ui.innerHTML=`<div><div class="small">Metaal</div>${segHTML('tmet',Object.keys(TMET).map(k=>[k,k]),tSt.m)}</div>
@@ -2746,7 +2751,7 @@ function vTrans(name,capt){
 const smallTable=(head,rows)=>`<table class="ctab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function buildWalks(){
-  const dl={l0:2.0,d:1.0,m:10,E:1.2e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
+  const dl={l0:2.0,d:1.0,m:10,E:1.24e11}; dl.F=dl.m*G; dl.A=Math.PI*(dl.d/2000)**2; dl.s=dl.F/dl.A; dl.e=dl.s/dl.E; dl.dl=dl.e*dl.l0;
   const gw={atm:1.45,VmL:300,t:20}; gw.p=gw.atm*1.013e5; gw.V=gw.VmL*1e-6; gw.T=gw.t+273; gw.n=gw.p*gw.V/(8.31*gw.T); gw.N=gw.n*6.02e23;
   const gl={p1:2.0e5,t1:20,t2:300}; gl.T1=gl.t1+273; gl.T2=gl.t2+273; gl.p2=gl.p1*gl.T2/gl.T1;
   const STEP_SCH=(k,kind,o,h,p,c)=>({h,p,c,v:()=>vDuo(t=>APP[k](Object.assign({t,labels:true},o)),t=>zoomMix(kind,k,t),k==='destilleren'?5000:4200,cap(`Links de opstelling, rechts ingezoomd op de deeltjes.`))});
@@ -2928,10 +2933,10 @@ function buildWalks(){
   ],
   emod:[
    {h:'De elasticiteitsmodulus',p:'Hoe stijf een materiaal is, zie je aan de <b>elasticiteitsmodulus</b>: E = σ / ε. Hoe groter E, hoe moeilijker iets uitrekt. E staat per metaal in een tabel.',c:'E = σ / ε (Pa)',v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('E in Pa')})},
-   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,2·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
-   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,2·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
+   {h:'De draad van net',p:`De koperdraad (d = ${nl(dl.d,1)} mm, ℓ₀ = ${nl(dl.l0,1)} m) met ${dl.m} kg eraan heeft een spanning van ${sci(dl.s,3)} Pa. Hoeveel rekt hij uit?`,c:`σ = ${sci(dl.s,3)} Pa · E(koper) = 1,24·10¹¹ Pa`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:'',m:dl.m+' kg',stretch:.25}),cap('Hoeveel langer?'))},
+   {h:'De rek',p:'Bouw de formule om: E = σ / ε, dus ε = σ / E.',c:`ε = ${sci(dl.s,3)} / 1,24·10¹¹ = <b>${sci(dl.e,3)}</b>`,v:()=>({html:`<div class="bigformula"><div>ε = ${frac('σ','E')}</div><div>ε = <b>${sci(dl.e,3)}</b></div></div>`,cap:cap('Rek heeft geen eenheid.')})},
    {h:'De verlenging',p:'Rek is Δℓ / ℓ₀. Dus Δℓ = ε · ℓ₀.',c:`Δℓ = ${sci(dl.e,3)} · ${nl(dl.l0,1)} = ${sci(dl.dl,2)} m = <b>${nl(dl.dl*1000,1)} mm</b>`,v:()=>vSVG(wireSVG({l0:nl(dl.l0,1)+' m',dl:nl(dl.dl*1000,1)+' mm',m:dl.m+' kg',stretch:.25}),cap('Δℓ = ε · ℓ₀'))},
-   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,4·10⁸ Pa · ε = 2,0·10⁻³','E = 1,4·10⁸ / 2,0·10⁻³ = <b>7,0·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,0·10¹⁰ Pa: aluminium')})},
+   {h:'Welk metaal is het?',p:'Andersom kan ook. Meet je σ en ε, dan bereken je E. Zoek die waarde op in de tabel: zo weet je welk metaal het is.',clr:1,c:['σ = 1,42·10⁸ Pa · ε = 2,0·10⁻³','E = 1,42·10⁸ / 2,0·10⁻³ = <b>7,1·10¹⁰ Pa</b> → aluminium'],v:()=>({html:`<div class="tablewrap">${eTable()}</div>`,cap:cap('7,1·10¹⁰ Pa: aluminium')})},
   ],
   gas:[
    {h:'Temperatuur in kelvin',p:'Bij gassen reken je met de absolute temperatuur T in kelvin: T = t + 273. Bij 0 K (−273 °C) staan de deeltjes stil.',c:`T = t + 273 → ${gl.t1} °C = ${gl.T1} K`,v:()=>gasStep({T:gl.T1},null,cap('T = t + 273'))},
@@ -4029,7 +4034,7 @@ GEN.ps=(sup,niv)=>{ const v=pick(['gp','gp','zoek','mnm','mnm','eig','eh','eh','
 
 /* ---------- 3. HET ATOOMMODEL ---------- */
 const NEUT={H:0,He:2,Li:4,Be:5,B:6,C:6,N:7,O:8,F:10,Ne:10,Na:12,Mg:12,Al:14,Si:14,P:16,S:16,Cl:18,Ar:22,K:20,Ca:20};
-const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',108],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
+const MASSAGETAL=[['Mn',55],['Fe',56],['Al',27],['Cl',35],['Cl',37],['Cu',63],['Zn',64],['Na',23],['Ca',40],['K',39],['Ag',107],['Au',197],['Pb',207],['S',32],['O',16],['C',12],['C',14],['U',238]].filter(x=>EL[x[0]]);
 const DEELTAB=[['proton','1+','1 u','in de kern'],['neutron','geen','1 u','in de kern'],['elektron','1−','verwaarloosbaar','in de elektronenwolk']];
 const AT_Q=[
  ['In welke eenheid druk je de massa van een atoom uit?',['u (atomaire massa-eenheid)','kg','g','mL'],'u (atomaire massa-eenheid)','De massa van een atoom in kilogram is een heel klein getal. Daarom gebruik je de atomaire massa-eenheid u: 1 u = 1,66 · 10⁻²⁷ kg.'],
@@ -4454,8 +4459,8 @@ GEN.iso=(sup,niv)=>{ const v=pick(['lees','lees','schrijf','schrijf','welke','vr
     const steps=[nf('Atoomnummer en massagetal',[{id:'z',pre:'atoomnummer',want:p,tol:.1,w:'4em',aria:'atoomnummer',msg:x=>near(x,A,.1)?'Dat is het massagetal.':near(x,n,.1)?'Dat is het aantal neutronen. Het atoomnummer is het aantal protonen.':'Atoomnummer = aantal protonen.'},
       {id:'a',pre:'massagetal',want:A,tol:.1,w:'4em',aria:'massagetal',msg:x=>near(x,A+p,.1)?'Elektronen tel je niet mee.':near(x,n,.1)?'Tel de protonen erbij.':'Massagetal = protonen + neutronen.'}],{hint:'Atoomnummer = protonen. Massagetal = protonen + neutronen.',why:`Atoomnummer ${p}, massagetal ${p} + ${n} = ${A}.`}),
       ch('Welk element is het?',shuffle([s,...buren]).map(x=>({v:x,h:`${x} <small>${EL[x].n}</small>`})),s,{hint:'Zoek het atoomnummer op in het periodiek systeem.',why:`Atoomnummer ${p}: ${E.n}. Je schrijft ${nucH(A,p,s)} of ${nucTxt(A,s)}.`})];
-    return {key:'is'+s+A,label:`Notatie van ${nucTxt(A,s)}`,prompt:`<div class="ask">Een atoom heeft ${p} protonen en ${n} neutronen.</div><div class="small" style="text-align:center">Schrijf het atoom in de notatie met massagetal en atoomnummer.</div>`,steps,
-      view:Q=>Q.done?vSVG(`<svg viewBox="0 0 300 120" role="img" aria-label="${nucTxt(A,s)}">${nucSVG(150,82,A,p,s,58)}</svg>`,cap(`${E.n}-${A}`)):vSVG(atomSVG({p,n,e:p}),cap(`${p} protonen (blauw) en ${n} neutronen (groen)`))}; }
+    return {key:'is'+s+A,label:`Notatie van ${nucTxt(A,s)}`,prompt:`<div class="ask">Een atoom heeft ${p} ${p===1?'proton':'protonen'} en ${n} ${n===1?'neutron':'neutronen'}.</div><div class="small" style="text-align:center">Schrijf het atoom in de notatie met massagetal en atoomnummer.</div>`,steps,
+      view:Q=>Q.done?vSVG(`<svg viewBox="0 0 300 120" role="img" aria-label="${nucTxt(A,s)}">${nucSVG(150,82,A,p,s,58)}</svg>`,cap(`${E.n}-${A}`)):vSVG(atomSVG({p,n,e:p}),cap(`${p} ${p===1?'proton':'protonen'} (blauw) en ${n} ${n===1?'neutron':'neutronen'} (groen)`))}; }
   if(v==='welke'){ const s=pick(ISO_EL.filter(x=>ISO[x].length>1&&EL[x].z<=35)), E=EL[s], [a,b]=ISO[s], H=([A,x])=>nucH(A,EL[x].z,x), pr=p=>p.map(H).join(' en ');
     const goed=pr([[a[0],s],[b[0],s]]), fout=[pr(pick(ISOBAAR)),pr(pick(ANDERS))];
     if(ISOBAAR.length>1) fout.push(pr(pick(ISOBAAR.filter(x=>pr(x)!==fout[0]))));

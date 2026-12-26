@@ -1062,7 +1062,16 @@ function telExamen(p){var t=S.taak;if(S.sec!=='examen'||!t||t.gescoord)return;t.
 function nieuw(){if(S.modus==='vrij'){toonVrij();return}S.taak=maak();toon()}
 
 /* ---------- nakijken ---------- */
-function getal(id){var e=$(id);return e?parseFloat(e.value.replace(/\s/g,'').replace(',','.')):NaN}
+function leesTekst(s){s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,function(m){return '^'+m.split('').map(function(c){return c==='⁻'?'-':'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}).join('')});
+  var re=/^(-?(?:\d+\.?\d*|\.\d+))(?:[·*x×]10\^(-?\d+)|e(-?\d+))?$/i,m=s.match(re);
+  if(!m)m=s.replace(/[a-zA-ZµΩ°%](?:[a-zA-Z\/·]|\^-?\d+)*$/,'').match(re); /* een eenheid achter het getal mag: 780 N */
+  if(!m)return{w:NaN,n:0};
+  return{w:Number(m[1])*Math.pow(10,Number(m[2]||m[3]||0)),n:(m[1].indexOf('.')<0?m[1].replace(/0+$/,''):m[1]).replace(/\D/g,'').replace(/^0+/,'').length}}
+/* Berekende uitkomst (audit Vakinhoud, besluit JT 24-12-2026): vmbo 5 % marge; havo/vwo de juiste waarde afgerond op het aantal getypte cijfers, minstens twee. 0 of het verkeerde teken is nooit goed. */
+function rekenGoed(tekst,a,vwo){var g=leesTekst(tekst),d=Math.abs(g.w-a);if(isNaN(g.w)||!a||g.w*a<=0)return false;
+  if(!vwo)return d<=Math.abs(a)*0.05+1e-9;
+  return d<=0.5*Math.pow(10,Math.floor(Math.log10(Math.abs(a))+1e-9)-Math.max(2,g.n)+1)*(1+1e-9)}
+function getal(id){var e=$(id);return e?leesTekst(e.value).w:NaN}
 function lijnGoed(sp){return L.some(function(l){var d=hv(hoekVan({x:l.x1,y:l.y1},{x:l.x2,y:l.y2}),sp.hoek);d=Math.min(d,180-d);return d<=2.5&&dLijn(sp.door,l)<=6&&dSeg(sp.tot,l)<=12})}
 function pijlenGoed(){var t=S.taak,ge=[],ok=true;
   t.doel.forEach(function(d){var f=-1;R.forEach(function(p,i){if(f<0&&ge.indexOf(i)<0&&afst(p,t.O)<=8&&afst(p.tip(),d)<=t.tol)f=i});if(f<0)ok=false;else ge.push(f)});return ok}
@@ -1097,6 +1106,7 @@ function controleerExamen(){
   } else if(t.soort==='vwoReken'){
     var w=getal('in0');if(isNaN(w)){meld('Vul eerst een getal in.');return}
     var okR=invoerGoed(),ft=(t.fout||[]).filter(function(f){return Math.abs(w-f[0])<=Math.max(t.invoer[0].tol,Math.abs(f[0])*0.01)})[0];
+    if(!okR&&!ft)okR=rekenGoed($('in0').value,t.invoer[0].waarde,true);
     c=[['Antwoord',okR]];p=okR?1:0;tips=[(ft?ft[1]+' ':'')+t.hint];
   } else {
     var j=0,v;
