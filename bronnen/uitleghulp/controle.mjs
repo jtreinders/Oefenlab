@@ -29,6 +29,11 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* Labs met de uitleg per onderdeel in kern.js (Starten met NaSk en verwante labs): stappen uit UITLEG, hulp uit uitleghulp.js in dezelfde map. */
+const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/index.html`,
+  stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
+  hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
+
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/relativiteit/index.html'), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -93,6 +98,14 @@ const LABS = [
   { naam: 'Periodiek systeem: ontstaan en grenzen', vak: 'scheikunde', pagina: 'scheikunde/periodiek-systeem/index.html',
     stappen: () => alle(stuk(lees('site/scheikunde/periodiek-systeem/inhoud.js'), 'export const ONDERDELEN', '/* ---------------- oefenvragen'), /\{ id: '([^']+)', t:/g),
     hulp: async () => (await laad('site/scheikunde/periodiek-systeem/uitleghulp.js')).HULP },
+  kern('Starten met NaSk', 'natuurkunde/nask-startlab'),
+  kern('Veilig werken en practicummateriaal', 'natuurkunde/veilig-werken'),
+  kern('Meetinstrumenten aflezen', 'natuurkunde/meetinstrumenten'),
+  kern('Onderzoeken', 'natuurkunde/onderzoeken'),
+  { naam: 'Dichtheid', vak: 'natuurkunde', pagina: 'natuurkunde/dichtheid/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/dichtheid/index.html'), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
+    hulp: async () => (await laad('site/natuurkunde/dichtheid/uitleghulp.js')).HULP },
+  kern('Gereedschap en machines', 'techniek/gereedschap'),
   { naam: 'Bindingen en roosters', vak: 'scheikunde', pagina: 'scheikunde/bindingen/index.html',
     stappen: () => alle(stuk(lees('site/scheikunde/bindingen/app.js'), 'const WALK = [', 'const walk ='), /\{uid: '([^']+)', t:/g),
     hulp: async () => (await laad('site/scheikunde/bindingen/uitleghulp.js')).HULP },

@@ -14905,6 +14905,26 @@
     ]
   },
   {
+    "id": "uitleghulp-animatie-impulsen-optellen",
+    "publicatiedatum": null,
+    "titel": "Spieren: van losse trekkingen naar één vloeiende samentrekking",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Meer impulsen en Vloeiend bewegen een korte animatie. Je ziet de spanning van één spiervezel bij steeds meer impulsen per seconde: eerst losse trekkingen, dan tellen ze op, dan één bijna vlakke lijn. De vezel trekt daarbij aan een veer.",
+    "vak": "biologie",
+    "lab": "biologie/spieren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2409
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spieren/impulsen-optellen.js",
+      "biologie/spieren/uitleghulp.js"
+    ]
+  },
+  {
     "id": "remweg-beweging-afronden",
     "publicatiedatum": null,
     "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
