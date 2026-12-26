@@ -48,7 +48,7 @@ function uitlegReactie(b,s,focus) {
   };
   if (focus==='kippenvel') return {
     status:koud?'Haarspiertjes trekken samen':'Haren liggen schuiner',
-    uitleg:koud?'Het spiertje trekt aan de haarzak. Het haartje komt rechterop en de huid trekt bij die haarzak tot een bultje.':'Bij afkoeling trekken kleine spiertjes aan de haarzakjes. Kijk waar de huid rond zo’n haarzak omhoog komt.',
+    uitleg:koud?'Het haarspiertje wordt korter en dikker en trekt aan de haarzak. Het haartje kantelt omhoog en de huid bolt op. De beweging wordt vertraagd herhaald.':'Bij afkoeling trekken kleine spiertjes aan de haarzakjes. Kijk waar de huid rond zo’n haarzak omhoog komt.',
     les:'Bij dieren met een vacht helpt dit een laag stilstaande lucht vast te houden. Bij mensen helpt kippenvel nauwelijks tegen afkoeling.'
   };
   if (focus==='rillen') return {
