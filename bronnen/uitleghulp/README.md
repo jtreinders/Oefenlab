@@ -25,6 +25,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
 | Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen, Bindingen en roosters (stap-ID heet daar `uid`), Energie bij reacties, Industriële chemie, Organische naamgeving, Organische reacties, Reactiemechanismen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
 | Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
+| NaSk-start (uitrol #2276, ronde 1): Starten met NaSk, Veilig werken, Meetinstrumenten, Onderzoeken, Gereedschap en machines | `uitleghulp.js` in de map van het lab; de stappen staan per onderdeel in `UITLEG` in `kern.js`. Starten met NaSk wordt gebouwd: pas `bronnen/nask-startlab/src/uitleghulp.js` aan |
+| Dichtheid | `site/natuurkunde/dichtheid/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
 
 ## Een lab toevoegen
 
@@ -54,6 +56,11 @@ Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Q
 
 Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (Gravitatie), stuur dan bij het hervatten eerst
 `window.dispatchEvent(new Event('keydown'))`: het beginscript slaat zijn klik over zodra het een toets heeft gezien.
+
+Bij eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026) is de hulp **spaarzaam**: *Ik snap het nog niet* alleen bij een echt
+struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verrassends te vertellen is; een stap die alleen iets
+benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
+is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
 
 ## Een animatie voor meer labs
 
@@ -284,3 +291,8 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
+- *Sprongen op een schaal* (Meetinstrumenten aflezen, stap Tel de stukjes): een stip springt van 60 naar 80 en telt de sprongen, niet
+  de streepjes. Code: `site/natuurkunde/meetinstrumenten/sprongen.js`; registreren met `sprongAnimatie(naam, { van, tot, stukjes })`.
+- *Eerlijk verdelen* (Onderzoeken, stap Reken het gemiddelde uit): blokjes verhuizen van de hoogste naar de laagste stapel tot alles
+  gelijk is. Code: `site/natuurkunde/onderzoeken/verdelen.js`; registreren met `verdeelAnimatie(naam, [7, 3, 5])`. Het gemiddelde moet een
+  heel getal zijn. Beide zijn getest in `bronnen/tests/uitleghulp-nask-start.test.mjs`.
