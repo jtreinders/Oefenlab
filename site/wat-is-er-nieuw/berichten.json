@@ -500,6 +500,56 @@
     "url": null
   },
   {
+    "id": "frans-bovenbouw-alles",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Grammatica bovenbouw: alles (Frans), met oefentoets",
+    "omschrijving": "De zeventien Franse grammaticaonderdelen voor havo en vwo bovenbouw staan nu samen in één lab. Met Zo leer je dit plan je je leren, en er is een nieuwe oefentoets met 68 vragen.",
+    "onderdeel": "Grammatica bovenbouw: alles",
+    "url": "frans/grammatica/bovenbouw.html"
+  },
+  {
+    "id": "frans-grammatica-bovenbouw",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Frans: vijftien nieuwe grammaticalabs voor de bovenbouw",
+    "omschrijving": "Voor havo en vwo bovenbouw: onregelmatige werkwoorden, futur simple, conditionnel, impératif, vergelijken, bijwoorden, qui en que, y, voornaamwoorden, landen, wat vertalen en woordvolgorde. Elke zin kun je laten voorlezen.",
+    "onderdeel": "Futur simple",
+    "url": "frans/grammatica/futur-simple.html"
+  },
+  {
+    "id": "frans-literatuur",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Franse literatuur",
+    "omschrijving": "Reis langs dertien perioden en stromingen op een tijdlijn, van ridders tot nu. Bekijk schrijvers en werken, luister naar de uitspraak en oefen met vragen.",
+    "onderdeel": "Franse literatuur: tijdlijn en stromingen",
+    "url": "frans/literatuur/index.html"
+  },
+  {
+    "id": "frans-passe-compose-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Passé composé of imparfait",
+    "omschrijving": "Kies de goede verleden tijd in een Franse zin. Een keuzehulp en de feedback laten zien waarom die tijd past.",
+    "onderdeel": "Passé composé of imparfait",
+    "url": "frans/grammatica/passe-compose-imparfait.html"
+  },
+  {
+    "id": "frans-imparfait",
+    "publicatiedatum": "2026-12-24",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Nieuw: Imparfait",
+    "omschrijving": "Oefen de Franse imparfait voor havo en vwo: de stam, de uitgangen en être. Na elk antwoord kun je de zin beluisteren.",
+    "onderdeel": "Imparfait",
+    "url": "frans/grammatica/imparfait.html"
+  },
+  {
     "id": "warmtepomp-doorsneden",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",

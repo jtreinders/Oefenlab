@@ -27,9 +27,9 @@ export const STOFFEN = {
   c2h5oh: {f: 'C₂H₅OH(l)', Ef: -2.78e5, S: 160.7, naam: 'ethanol'},
   // Glucose staat niet in Binas tabel 57. Ef is zo gekozen dat de verbrandingswarmte gelijk is aan Binas tabel 56: −28,16 × 10⁵ J/mol.
   glucose: {f: 'C₆H₁₂O₆(s)', Ef: -12.61e5, S: 212.1, naam: 'glucose'},
-  nh3: {f: 'NH₃(g)', Ef: -0.46e5, S: 192.8},
+  nh3: {f: 'NH₃(g)', Ef: -0.459e5, S: 192.8},
   no: {f: 'NO(g)', Ef: 0.913e5, S: 210.8},
-  no2: {f: 'NO₂(g)', Ef: 0.33e5, S: 240.1},
+  no2: {f: 'NO₂(g)', Ef: 0.332e5, S: 240.1},
   n2o4: {f: 'N₂O₄(g)', Ef: 0.111e5, S: 304.4},
   so2: {f: 'SO₂(g)', Ef: -2.97e5, S: 248.2},
   so3: {f: 'SO₃(g)', Ef: -3.96e5, S: 256.8},
