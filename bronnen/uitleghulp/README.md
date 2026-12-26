@@ -274,6 +274,13 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
   namen (lege en volle taxi, het proces, de plek) en eventueel andere getallen (aantal taxi's, het moment waarop de zuurstof op is).
   Het model is een dienstregeling per taxi met twee regels: laden kan altijd, lossen alleen met zuurstof. De aantallen zijn geteld
   uit de taxi's en vastgelegd in `bronnen/tests/nad-taxis.test.mjs`.
+- *Impulsen optellen* (Spieren, stappen Meer impulsen en Vloeiend bewegen): de spanning van één spiervezel in één seconde, met een
+  streepje voor elke impuls. Eerst één impuls, dan 2, 9, 18 en 55 per seconde: losse trekkingen, optellen, een kartelrand en één bijna
+  vlakke lijn. Een streepjeslijn blijft op de top van één trekking staan. Onder de grafiek trekt de vezel aan een veer. De code staat
+  in `site/biologie/spieren/impulsen-optellen.js` (in de map van het lab); het lab registreert haar één keer met
+  `impulsAnimatie(naam, instelling)` en gebruikt haar in beide stappen. De instelling `model` verandert de vier tempo's. De spanning
+  komt uit `spanning()` in `model.js` van het lab, hetzelfde model als het labbeeld ernaast. Een instelling waarbij de zinnen niet
+  kloppen, wordt geweigerd. De getallen zijn vastgelegd in `bronnen/tests/impulsen-optellen.test.mjs`.
 
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
