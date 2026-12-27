@@ -115,12 +115,12 @@ const schatten = animatie('Drie breuken krijgen een plek op de getallenlijn: bij
 // ---- Omzetten: 1 uur en 3 kwartier ----
 const klok = [{cx:70, cy:92, straal:62}, {cx:222, cy:92, straal:62}];
 const wijzers = klok.flatMap((p, k) => reeks(12).map(u => { const g = u * Math.PI / 6; return {soort:'snede', id:`u${k}-${u}`, x1:p.cx + (p.straal + 2) * Math.sin(g), y1:p.cy - (p.straal + 2) * Math.cos(g), x2:p.cx + (p.straal + (u % 3 ? 5 : 11)) * Math.sin(g), y2:p.cy - (p.straal + (u % 3 ? 5 : 11)) * Math.cos(g)}; }));
-const kwart = los => [...wijzers, ...delen('a', klok[0], 4, () => ({kleur:1, rand:los ? 1 : 0})), deel('om', klok[0], 0, 1, {wit:0}), ...delen('b', klok[1], 4, i => ({kleur:i < 3 ? 1 : 0}))];
+const kwart = los => [...wijzers, ...delen('a', klok[0], 4, () => ({kleur:1, rand:los ? 1 : 0})), deel('om', klok[0], 0, 1, {wit:0}), ...delen('b', klok[1], 4, i => ({tint:2, kleur:i < 3 ? 1 : 0}))];
 const onder = [tekst('o0', 70, 198, '1 uur', {grootte:20}), tekst('o1', 222, 198, '3 kwartier', {grootte:20})];
 const kwartier = animatie('Twee klokken: 1 heel uur en 3 kwartier. Samen zijn dat 7 kwartier.', [
  {tekst:'Een film duurt 1 uur en 3 kwartier. Dat is 1\u00a03/4 uur.', items:[...kwart(false), ...onder, tekst('h', 332, 104, '1', {grootte:40}), breuk('m', 366, 92, '3', '4', {grootte:28})]},
  {tekst:'Snijd het hele uur ook in kwartieren. Dat zijn er 4.', items:[...kwart(false), ...sneden('c', klok[0], 4), ...onder, tekst('h', 332, 104, '1', {grootte:40}), breuk('m', 366, 92, '3', '4', {grootte:28})]},
- {tekst:'Tel alle kwartieren: 4 + 3 = 7.', items:[...kwart(true), ...onder, ...tel('n', klok[0], 4, 4, {tot:.55}), ...tel('q', klok[1], 4, 3, {eerste:5, van:.55, tot:.95})]},
+ {tekst:'Tel alle kwartieren: 4 + 3 = 7.', items:[...kwart(true), ...onder, ...tel('n', klok[0], 4, 4, {tot:.55}), ...tel('q', klok[1], 4, 3, {eerste:5, van:.55, tot:.95}), tekst('s4', 322, 104, '4', {grootte:32, vlak:1, fase:[.5, .6]}), tekst('sp', 346, 104, '+'), tekst('s3', 370, 104, '3', {grootte:32, vlak:2, fase:[.9, 1]})]},
  {tekst:'7 kwartier is 7/4 uur. Dus 1\u00a03/4 = 7/4.', items:[...kwart(true), ...onder, ...tel('n', klok[0], 4, 4, {nieuw:false}), ...tel('q', klok[1], 4, 3, {eerste:5, nieuw:false}), breuk('r', 350, 90, '7', '4', groot)]}
 ]);
 

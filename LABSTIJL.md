@@ -108,7 +108,8 @@ In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de 
 | `--metal` / `--nonmetal` | `#a9cbe8` / `#f3df7a` | metaal (blauw) / niet-metaal (geel) in tabellen en chips |
 
 Regels:
-- **Eén actiekleur per lab.** Rood alleen voor nummerbollen, de reactiepijl en ✗.
+- **Eén actiekleur per lab.** Rood alleen voor nummerbollen, de reactiepijl en ✗. Dit gaat over knoppen, tabbladen en tekst;
+  voor kleur in tekeningen en animaties geldt §8.5.
 - Kleur nooit als enige drager van betekenis: altijd ✓/✗, tekst of een vorm erbij.
 - Contrast tekst ≥ 4,5 : 1. Lichte vulkleuren (wash, cat, an) alleen achter donkere tekst.
 - **Altijd licht.** Geen `prefers-color-scheme: dark`. Zet `color-scheme:light` in `:root`.
@@ -290,6 +291,20 @@ Volg bij nieuwe of gewijzigde simulaties ook de [simulatiestandaard](docs/SIMULA
   nadat de leerling het antwoord gegeven heeft, of zet vraagtekens op de plek van de getallen.
 - Aantallen in het beeld kloppen met de berekening (zelfde rekenkern), binnen de schaal die eronder staat.
 
+### 8.5 Kleur in een uitlegtekening (besluit JT, 27 december 2026)
+Voor schema's, rekenbeelden en andere getekende uitleg, in de gewone uitleg en onder de hulpknoppen.
+- **De vakkleur is de basis.** Gaat het beeld over één ding, dan blijft het bij één kleur.
+- **Een tweede kleur komt erbij als de leerling twee dingen uit elkaar moet houden:** twee breuken, deel en rest, lengte en breedte.
+  Een derde kleur alleen als er echt drie dingen zijn. Meer kleuren gebruik je niet.
+- **Elke kleur heeft één betekenis**, en houdt die in de hele animatie.
+- **Beeld en som krijgen dezelfde kleur.** Het getal in de som krijgt een vlakje in de kleur van het stuk waar het bij hoort.
+- **Kleur is nooit het enige verschil.** Er staat ook een getal, woord of andere vorm bij.
+- **Rood en groen niet** voor gewone onderdelen: die betekenen al fout en goed.
+- **Vaste kleuren in Rekenen:** 1 = vakkleur (60%), 2 = oranje `#f4b03c`, 3 = roze `#e39bc4`. Donkere tekst is op alle drie goed leesbaar.
+  Oranje en blauw blijven ook bij rood-groenkleurenblindheid duidelijk verschillend. Bruin `#8a5a00` is voor wat er in deze stap verandert
+  (lijnen en losse tekst op wit, niet op een gekleurd vlak).
+- Vaste kleuren uit een vak gaan voor, zoals de atoomkleuren (§8.2). Bestaande tekeningen pas je aan als je er toch aan werkt.
+
 ## 9. Taal en tekst
 
 - Nederlands, **B1**: korte zinnen, je-vorm, actief, één instructie per zin.
@@ -361,6 +376,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Vrij proberen: "geen opgaven en geen score", opvallende keuzelijst, zelf bouwen, voorspellen optioneel.
 - [ ] Uitleg: Stap voor stap met voorbeelden, stipjes, Vorige/Volgende/Speel alles af, beeld loopt mee.
 - [ ] Beeld: deeltjesvat uit `gedeeld/deeltjes.js` of dezelfde kleuren uit §8, legenda, bijschrift, "1 deeltje = …", geel kringetje bij een reactie.
+- [ ] Kleur in tekeningen volgens §8.5: een tweede kleur waar je twee dingen uit elkaar moet houden, met dezelfde kleur in de som.
 - [ ] Animatie pauzeerbaar (eigen pauzeknop of `animatie-bediening.js`), stil bij minder beweging, verklapt geen antwoord.
 - [ ] Feedback met ✓/✗/!, vet oordeel en volgende stap; knoppen ≥ 44 px; focus zichtbaar.
 - [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.
