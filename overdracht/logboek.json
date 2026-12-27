@@ -16203,7 +16203,7 @@
   },
   {
     "id": "reactievergelijkingen-fietsenfabriek",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-27",
     "titel": "Reactievergelijkingen: van fietsenfabriek naar moleculen",
     "omschrijving": "Koop frames en wielsets in, maak fietsen, skelters en driewielers en tel de onderdelen in een tabel. Pas dezelfde methode toe op de vorming van water en vind de kleinste gehele verhouding.",
     "vak": "scheikunde",
@@ -16214,12 +16214,9 @@
     "prs": [
       2523
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/reactielab.html",
-      "scheikunde/reactielab-fabriek.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 500913a8abb25dba1c2b16b7802a73ef3be77bd5, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "2026-12-27-landschapszones",
@@ -16421,6 +16418,295 @@
       "techniek/pompenlab/uitleghulp.js",
       "techniek/logische-schakelingen/index.html",
       "techniek/logische-schakelingen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-1",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij breuken, kommagetallen en negatieve getallen",
+    "omschrijving": "Bij Rekenen met breuken, Rekenen met kommagetallen en Negatieve getallen zie je nu stap voor stap wat er gebeurt: stukken worden gesneden, hokjes geteld en fiches weggehaald. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals papier vouwen, duikers in zee en een lift uit de kelder.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2490
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/rekenen-met-breuken.html",
+      "rekenen/rekenen-met-kommagetallen.html",
+      "rekenen/negatieve-getallen.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij machten, schatten en meten",
+    "omschrijving": "Bij Machten, wortels en grote getallen, Schatten en rekenmachine en Meten en eenheden laat elk voorbeeld nu zien wat er gebeurt: hokjes groeien, een kan loopt vol en een komma springt over de cijfers. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals een bacterie die zich deelt en leerlingen die in busjes stappen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2494
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/machten-wortels.html",
+      "rekenen/schatten-rekenmachine.html",
+      "rekenen/meten.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij formules en vergelijkingen",
+    "omschrijving": "Bij Formules en lineaire verbanden en Vergelijkingen en modellen zie je nu wat er gebeurt: een balans waar je aan twee kanten iets af haalt, punten die in een grafiek worden gezet en een vat dat volloopt. Onder de knop Ik snap het nog niet staan tien nieuwe animaties, zoals een loper die inhaalt en een kassabon waarop een getal ontbreekt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/formules.html",
+      "rekenen/vergelijkingen.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-4",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij tafels, delen en kommagetallen",
+    "omschrijving": "Bij Tafels en vermenigvuldigen, Delen en rest en Kommagetallen zie je nu stap voor stap hoe groepen worden gemaakt, wat er overblijft en wat een cijfer achter de komma waard is. Onder de knop Ik snap het nog niet staan veertien nieuwe animaties, zoals dozen eieren, een fotoalbum en linten langs een liniaal.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2500
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/tafels.html",
+      "rekenen/delen.html",
+      "rekenen/kommagetallen.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-5",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij verhoudingen en procenten",
+    "omschrijving": "In Verhoudingen, Breuk van een hoeveelheid en Procentuele verandering zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een glas limonade, een reep in stroken of een sneeuwbal.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2501
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-verhouding.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-verhouding.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-6",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij snelheid, geld en schaal",
+    "omschrijving": "In Snelheid en prijs, Geld en budget en Schaal zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals wisselgeld neerleggen aan de kassa of vijftig speelgoedauto's achter elkaar.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2502
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-schaal.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-schaal.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-7",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij maten en tijd",
+    "omschrijving": "In Maten omrekenen en Tijd zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een vierkante meter vol tegels of maanden tellen op je knokkels.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2503
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-maten.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-maten.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-8",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij omtrek, oppervlakte en cirkel",
+    "omschrijving": "In Omtrek en oppervlakte en Cirkel zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een mier op de tafelrand, een geit aan een touw of een pizza in een vierkante doos.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2504
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-vlak.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-vlak.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-9",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij inhoud en ruimtefiguren",
+    "omschrijving": "In Inhoud en buitenoppervlak en Ruimtefiguren zie je nu elke denkstap als bewegend beeld: een kubus vouwt zich dicht en drie kegels vullen een cilinder. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een brood in sneetjes of een klassenfoto.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2505
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-ruimte.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-ruimte.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-10",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij hoeken, symmetrie en Pythagoras",
+    "omschrijving": "In Hoeken en figuren, Plaats en symmetrie en Pythagoras zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een laptop openklappen, inktvlekken dubbelvouwen of tegels verhuizen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2506
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-figuur.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-figuur.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-11",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij tabellen, groei en patronen",
+    "omschrijving": "In Tabellen, Groei, machten en omgekeerd evenredig en Patronen zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een stuiterbal, een kast met vakken of vierkantjes van lucifers.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2507
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-tabel.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-tabel.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-12",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij grafieken en kans",
+    "omschrijving": "In Grafieken en Kans zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een bergwandeling, een hijskraan of tien loten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2510
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-grafiek.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-grafiek.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-13",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij Diagrammen en Gemiddelde",
+    "omschrijving": "In Diagrammen en Gemiddelde laten nieuwe animaties elke denkstap zien. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals zakjes snoep eerlijk verdelen. Alle rekenlabs hebben nu zulke animaties.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2511
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-data.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-data.mjs"
+    ]
+  },
+  {
+    "id": "wiskunde-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: uitleg en beelden kloppen beter bij elkaar",
+    "omschrijving": "In Vlakke figuren, Oppervlakte, Statistiek en Pythagoras zijn zeven stappen verbeterd. De vlieger heeft nu twee paar even lange zijden, het gewone trapezium is echt scheef en het beeld blijft staan terwijl je de delen optelt. Het histogram gaat nu over wachttijd in klassen. Bij drie stappen staat een nieuwe hulpknop.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2536
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/door-elkaar.html",
+      "wiskunde/vlakke-figuren/namen.html",
+      "wiskunde/vlakke-figuren/uitleghulp.js",
+      "wiskunde/oppervlaktelab.html",
+      "wiskunde/oppervlaktelab-uitleghulp.js",
+      "wiskunde/statistieklab.html",
+      "wiskunde/statistieklab-uitleghulp.js",
+      "wiskunde/pythagoraslab.html"
     ]
   },
   {

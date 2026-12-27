@@ -120,8 +120,8 @@
       snap: `<p>Hoe zie je dat het de <b>helft</b> is? Kijk naar de vier lege hoekjes. Knip ze los. Ze passen precies óp de vlieger.</p>
 <p>De rechthoek bestaat dus uit de vlieger en nog eens evenveel lege ruimte. Daarom staat er 0,5 in de formule.</p>${anim('op-hoekjes')}`
     },
-    'ruit-uitrekenen': { geen: WACHT },
-    'verdelen-figuur': { geen: WACHT }, 'verdelen-delen': { geen: SOM }, 'verdelen-optellen': { geen: WACHT },
+    'ruit-uitrekenen': { geen: SOM },
+    'verdelen-figuur': { snap: '<p>Waar zet je de lijnen? Begin bij de <b>korte</b> evenwijdige zijde. Trek vanuit elk hoekpunt daarvan een lijn recht naar de overkant.</p><p>Zo krijg je alleen rechte hoeken. In het midden staat een rechthoek. Aan elke kant blijft een rechthoekige driehoek over, en daar ken je de formule van.</p>' }, 'verdelen-delen': { geen: SOM }, 'verdelen-optellen': { geen: SOM },
     'lijst-rechthoek': { geen: BEELD },
     'lijst-hoeken': {
       snap: `<p>Welke maten hoor je te nemen? Kijk naar één driehoek tegelijk. De rechte hoek zit in de <b>hoek van de lijst</b>. Tel de hokjes langs de twee zijden die daar samenkomen.</p>
@@ -151,7 +151,7 @@
       meer: `<p>Een bol kun je niet platleggen zoals een doos. Toch komt er precies <b>vier</b> cirkels uit. Je kunt het zelf proberen met een sinaasappel.</p>
 <p>De Griek Archimedes bewees dit al meer dan 2200 jaar geleden.</p>${anim('op-schil')}`
     },
-    'samen-verdelen': { geen: BEELD }, 'samen-delen': { geen: SOM }, 'samen-optellen': { geen: WACHT },
+    'samen-verdelen': { geen: BEELD }, 'samen-delen': { geen: SOM }, 'samen-optellen': { geen: SOM },
     vervolg: [
       { naar: 'ruimtelab.html', tekst: 'Ruimtefiguren', waarom: 'Daar reken je met de inhoud van balk, prisma, piramide en cilinder.' },
       { naar: 'pythagoraslab.html', tekst: 'Stelling van Pythagoras', waarom: 'Daarmee bereken je een zijde of een hoogte die niet gegeven is.' }]

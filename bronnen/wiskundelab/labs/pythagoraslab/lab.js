@@ -174,7 +174,7 @@ const WALKS=[
     {id:'ruimte-grondvlak',t:'Diagonaal van het grondvlak',p:'Balk ABCD.EFGH met AB = 4, BC = 3 en BF = 12. In het grondvlak: AC² = 4² + 3² = 25.',sc:()=>balk(4,3,12,1,['AB = 4','BC = 3','BF = 12'])},
     {id:'ruimte-lichaam',t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
   {n:'Veelgemaakte fouten',s:[
-    {id:'fout-aftrekken',t:"Rechthoekszijde",p:"Is de schuine zijde gegeven, dan <b>trek je af</b>: AB² = 13² − 5² = 144, dus AB = 12.",sc:()=>foutBeeld("AB² = 13² + 5² = 194","AB² = 13² − 5² = 144\nAB = 12")},
+    {id:'fout-aftrekken',t:"Rechthoekszijde",p:"Is de schuine zijde gegeven, dan <b>trek je af</b>: AC² = 13² − 5² = 144, dus AC = 12.",sc:()=>foutBeeld("AC² = 13² + 5² = 194","AC² = 13² − 5² = 144\nAC = 12")},
     {id:'fout-wortel',t:"Wortel vergeten",p:"AC² = 25 is nog niet het antwoord. Neem de wortel: AC = <b>5</b>.",sc:()=>foutBeeld("AC² = 25\nAC = 25","AC² = 25\nAC = √25 = 5")},
     {id:'fout-optellen',t:"Niet zomaar optellen",p:"De schuine zijde is korter dan de twee andere samen: bij 3 en 4 is die <b>5</b>, niet 7.",sc:()=>foutBeeld("schuin = 3 + 4 = 7","schuin = √(3² + 4²) = 5")}]},
 ];
