@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektriciteit in huis | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/elektriciteit-in-huis/index.html">
+<meta name="description" content="Zet apparaten aan in een huis met drie groepen. Zie wanneer de automaat of de aardlekschakelaar uitschakelt en leer waarom.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Elektriciteit in huis <small>groepen, zekering en aardlek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Huis met meterkast"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Elektriciteit in huis in de onderbouw en NaSk1 vmbo: groepen, overbelasting, kortsluiting, aardlekschakelaar, aarddraad en dubbele isolatie. Klas 1-2 rekent alleen met watt en milliampère. Vanaf basis komt I = P : U erbij, vanaf kader ook P = U · I met de ruimte die over is.</p>
+    <p><b>Model.</b> 230 V, automaten van 16 A en één aardlekschakelaar van 30 mA voor het hele huis. In veel huizen zitten er twee of meer, zodat niet alles tegelijk uitvalt. De hoofdzekering is weggelaten. In het huis is per groep één lijn getekend; de nuldraad terug staat er niet bij. In de andere twee proeven zie je heen en terug apart.</p>
+    <p><b>Tijd.</b> De automaat schakelt hier na 3 seconden uit bij overbelasting. In het echt duurt dat bij een kleine overschrijding minuten tot meer dan een uur. Een echte automaat blijft net boven 16 A ook nog aan. Bij kortsluiting en lekstroom gaat het veel sneller dan in het beeld (delen van een seconde).</p>
+    <p><b>Getallen.</b> De vermogens zijn ronde voorbeeldwaarden. De lekstroom door de aarddraad (2 A) en door een mens (0,12 A) zijn voorbeelden; de echte waarde hangt af van de weerstand. De bolletjes geven de stroom aan: meer bolletjes is meer stroom. Bij heel kleine stromen zijn er wat meer getekend, zodat je ze ziet.</p>
+    <p><b>Veiligheid.</b> Dit lab is geen handleiding voor werk aan een installatie. Proeven met netspanning doen leerlingen niet zelf.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zet apparaten aan in een huis met drie groepen en zie wanneer de groepsautomaat, zekering of aardlekschakelaar uitschakelt. Over overbelasting, kortsluiting, lekstroom, aarddraad, randaarde, fasedraad, nuldraad, dubbele isolatie en de meterkast.</p>
+<p>Natuurkunde · Elektriciteit · vmbo</p>
+<p>Wat je ziet:</p>
+<ul><li>Een huis met een meterkast en drie groepen: keuken, woonkamer en badkamer. In elke groep staan drie apparaten die je aan en uit zet.</li><li>Een aardlekschakelaar die de stroom heen en terug vergelijkt, met een machine, een aarddraad en een mens.</li><li>Een snoer met de bruine fasedraad, de blauwe nuldraad en de geelgroene aarddraad.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../natuurkunde/energielab/index.html">Energie en vermogen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma, GROEPEN, huis, aardlek} = K;
+const FOUTEN = [[null, 'geen fout'], ['kort', 'kortsluiting in het snoer van de waterkoker'], ['lek', 'fasedraad raakt de kast van de wasmachine']];
+const WAAROM = {
+  overbelasting: g => `<b>Overbelasting.</b> In de ${g} loopt meer dan 16 A. De automaat van die groep schakelt uit. Zet een apparaat uit en probeer het opnieuw.`,
+  kortsluiting: () => '<b>Kortsluiting.</b> De stroom gaat van fase naar nul zonder door de waterkoker te gaan. De automaat van de keuken schakelt meteen uit.',
+  lekstroom: () => '<b>Lekstroom.</b> Er loopt stroom via de kast en de aarddraad naar de grond. Er komt minder terug dan er heen gaat. De aardlekschakelaar zet het hele huis uit.'
+};
+let vorig = '';
+const DRADEN = {L: ['Fasedraad: bruin', 'Hier staat spanning op: 230 V. Aanraken is levensgevaarlijk.'], N: ['Nuldraad: blauw', 'Hierdoor gaat de stroom terug naar de meterkast.'], PE: ['Aarddraad: geelgroen', 'Zit vast aan de metalen kast. Voert stroom weg als er iets mis is.'], ISO: ['Dubbel geïsoleerd', 'Geen metalen buitenkant met spanning. Een aarddraad is niet nodig.']};
+const wissel = (n, V) => { V.aan = V.aan.includes(n) ? V.aan.filter(x => x !== n) : [...V.aan, n]; };
+startLab({
+  app: 'elektriciteithuis', niveau: 'ob', kern: K, walk: WALK, hulp: HULP, teken, schrijf: K.schrijf,
+  vrij: {
+    begin: {scene: 'huis', aan: ['koelkast', 'lamp', 'tv'], fout: null, nr: 0, lek: true, aarde: true, raakt: false, draad: 'L'},
+    scenes: [
+      {id: 'huis', n: 'Het hele huis', t: 'Klik op een apparaat om het aan of uit te zetten. Laat jij de stroom uitvallen?'},
+      {id: 'aardlek', n: 'De aardlekschakelaar', t: 'Maak een fout in de machine. Vergelijk de stroom heen en terug.'},
+      {id: 'snoer', n: 'De draden in een snoer', t: 'Bekijk waar elke draad voor is.'}
+    ],
+    bediening: (V, nv, s) => ({
+      huis: [{soort: 'lijst', k: 'fout', label: 'Maak een fout', opties: FOUTEN, na: v => { const n = {kort: 'waterkoker', lek: 'wasmachine'}[v.fout]; if (n && !v.aan.includes(n)) v.aan = [...v.aan, n]; }},
+        {soort: 'doe', label: 'Zet de schakelaars weer aan', doe: v => { v.nr++; }}, {soort: 'doe', label: 'Alle apparaten uit', doe: v => { v.aan = []; v.fout = null; }}],
+      aardlek: [{soort: 'knoppen', k: 'lek', label: 'Fasedraad raakt de kast', opties: [[false, 'nee'], [true, 'ja']]}, {soort: 'knoppen', k: 'aarde', label: 'Aarddraad', opties: [[true, 'aangesloten'], [false, 'ontbreekt']]}, {soort: 'knoppen', k: 'raakt', label: 'Iemand raakt de kast aan', opties: [[false, 'nee'], [true, 'ja']]}],
+      snoer: [{soort: 'knoppen', k: 'draad', label: 'Bekijk', opties: [['L', 'bruin'], ['N', 'blauw'], ['PE', 'geelgroen'], ['ISO', 'zonder aarde']]}]
+    })[s.id],
+    klik: wissel,
+    toestand: (V, nv, s) => {
+      const nu = JSON.stringify([s.id, V.aan, V.fout, V.nr, V.lek, V.aarde, V.raakt]), herstart = nu !== vorig; vorig = nu;
+      if (s.id === 'huis') { const M = huis(V.aan, V.fout), g = M.uit && M.uit.groep != null ? GROEPEN[M.uit.groep].naam : '';
+        return {beeld: {scene: 'huis', aan: V.aan, fout: V.fout, herstart}, rijen: GROEPEN.map((x, i) => [x.naam, V.fout === 'kort' && !i ? 'kortsluiting: heel grote stroom' : K.vanaf(nv, 'bb') ? `${M.P[i]} W · ${komma(M.I[i])} A` : `${M.P[i]} W van de ${K.PMAX} W`]),
+          titel: M.uit ? {overbelasting: 'Te veel stroom in één groep', kortsluiting: 'Kortsluiting', lekstroom: 'Lekstroom'}[M.uit.waarom] : 'Alles werkt', tekst: M.uit ? WAAROM[M.uit.waarom](g).replace(/<b>.*?<\/b> /, '') : 'Een groep kan hoogstens 3680 W leveren.',
+          uit: M.uit ? WAAROM[M.uit.waarom](g) : 'Elk apparaat heeft zijn eigen weg. In elke groep loopt minder dan 16 A, en alle stroom komt terug. Er is geen reden om uit te schakelen. Zet eens twee sterke apparaten in dezelfde groep aan.'}; }
+      if (s.id === 'aardlek') { const M = aardlek(V), v = Math.round(M.lek * 1000);
+        return {beeld: {scene: 'aardlek', lek: V.lek, aarde: V.aarde, raakt: V.raakt, herstart}, rijen: [['heen', `${M.heen.toFixed(2).replace('.', ',')} A`], ['terug', `${M.terug.toFixed(2).replace('.', ',')} A`], ['verschil', `${v} mA`]],
+          titel: M.uit ? 'De aardlekschakelaar gaat uit' : M.gevaar ? 'Gevaar: spanning op de kast' : 'Alles in orde', tekst: M.uit ? `Het verschil is ${v} mA. Dat is meer dan 30 mA.` : M.gevaar ? 'Er loopt nog geen lekstroom. Niemand merkt de fout.' : 'Heen en terug zijn gelijk.',
+          uit: M.via === 'mens' ? 'De stroom loopt door de mens naar de grond. De schakelaar gaat snel uit, maar je voelt wel een schok. Met een aarddraad was de stroom al uit geweest vóór het aanraken.' : M.uit ? 'De stroom loopt door de aarddraad weg. De schakelaar gaat uit voordat iemand de kast aanraakt.' : M.gevaar ? 'Zonder aarddraad kan de stroom nergens heen. De fout blijft verborgen tot iemand de kast aanraakt. Daarom is een aarddraad belangrijk.' : 'Er lekt niets weg. Alle stroom komt terug door de nuldraad.'}; }
+      const d = DRADEN[V.draad]; return {beeld: {scene: 'snoer', kies: V.draad}, rijen: [], titel: d[0], tekst: d[1], uit: `<b>${d[0]}.</b> ${d[1]}`};
+    }
+  },
+  start: () => ({beeld: {scene: 'huis', aan: ['koelkast', 'lamp', 'tv']}, titel: 'Wat gaat er mis?', tekst: 'Kijk eerst waar de stroom langs gaat.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
