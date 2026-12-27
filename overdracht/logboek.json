@@ -16404,5 +16404,25 @@
       "techniek/hydraulieklab/uitleghulp.js",
       "techniek/pompenlab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "reactievergelijkingen-fietsenfabriek",
+    "publicatiedatum": null,
+    "titel": "Reactievergelijkingen: van fietsenfabriek naar moleculen",
+    "omschrijving": "Koop frames en wielsets in, maak fietsen, skelters en driewielers en tel de onderdelen in een tabel. Pas dezelfde methode toe op de vorming van water en vind de kleinste gehele verhouding.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": "scheikunde/reactielab.html?tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      2523
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactielab.html",
+      "scheikunde/reactielab-fabriek.js"
+    ]
   }
 ]
