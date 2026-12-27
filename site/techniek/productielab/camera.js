@@ -94,7 +94,7 @@ export const cameraModule=les({
   stapIds:['camerabeeld','camera-drempel','camera-onderzoek'],
   steps:[
     ['Camerabeeld','De camera maakt een klein raster met per pixel een grijswaarde. Het omlijnde gebied is het meetvenster op de band.',2,'Camera'],
-    ['Drempel en masker','Pixels boven de drempel worden wit en overige pixels worden zwart. De computer zoekt het grootste verbonden witte gebied.',2,'Masker'],
+    ['Drempel en masker','Pixels op of boven de drempel worden wit en overige pixels worden zwart. De computer zoekt het grootste verbonden witte gebied.',2,'Masker'],
     ['Onderzoek misclassificatie','Verlaag de belichting of maak de lens vuil. Stel de drempel opnieuw in en vergelijk het masker met de intensiteit op de middelste rij.',2,'Meetlijn',{licht:40,lens:'Vuil'}],
   ],
 },`

@@ -62,4 +62,24 @@ export const afwas = maak({
     return s + tekst(52, 204, gewassen, { b: 1, s: 17 }) + tekst(142, 204, wacht, { b: 1, s: 17, k: DONKER }) + tekst(310, 204, droog, { b: 1, s: 17 });
   }
 });
-registreer({ 'prod-band': band, 'prod-plank': voorraad, 'prod-afwas': afwas });
+/** Hoogtelat bij een achtbaan: op of boven de lat mag erin. Dezelfde regel en dezelfde getallen gelden voor vier pixels. */
+export const LAT = { grens: 120, rij: [95, 119, 120, 140] };
+export const mag = v => v >= LAT.grens;
+export const lat = maak({
+  duur: 18000, hoogte: 214, naam: 'Vier kinderen bij een hoogtelat van 120 cm. Daarna vier pixels met dezelfde getallen: op of boven 120 wordt wit.',
+  teksten: [
+    'De lat hangt op 120 cm. Wie zo lang is of langer, mag de achtbaan in.',
+    'Precies 120 cm mag dus ook. Met 119 cm mag je niet mee, al scheelt het maar 1 cm.',
+    'De computer doet hetzelfde met pixels. De drempel is hier 120. Op of boven 120 wordt wit, eronder wordt zwart.'
+  ],
+  teken(p, k) {
+    const x = i => 66 + i * 76, y = 150, px = 1, pixel = k(2); let s = '';
+    s += `<g opacity="${f1(1 - pixel)}">` + lijn(12, y, 348, y, INKT, 3) + lijn(12, y - LAT.grens * px, 348, y - LAT.grens * px, DONKER, 4);
+    LAT.rij.forEach((v, i) => { const t = y - v * px; s += lijn(x(i) - 5, y, x(i), y - v * .4, INKT, 6) + lijn(x(i) + 5, y, x(i), y - v * .4, INKT, 6) + vlak(x(i) - 10, t + 22, 20, v * .62 - 22, VAK, 8) + rond(x(i), t + 12, 12, '#e0ac85'); });
+    s += '</g>';
+    if (pixel > 0) s += `<g opacity="${f1(pixel)}">` + LAT.rij.map((v, i) => vlak(x(i) - 27, 30, 54, 44, `rgb(${v},${v},${v})`, 0) + lijn(x(i), 80, x(i), 94, INKT, 2) + `<g data-wit="${mag(v) ? 1 : 0}">${vlak(x(i) - 27, 100, 54, 44, mag(v) ? '#fff' : '#000', 0)}</g>`).join('') + '</g>';
+    LAT.rij.forEach((v, i) => { s += tekst(x(i), 172, v, { b: 1 }); if (k(1) > 0) s += `<g opacity="${f1(k(1))}">${tekst(x(i), 196, pixel > .5 ? (mag(v) ? 'wit' : 'zwart') : (mag(v) ? '✓ mag' : '✗ niet'), { b: 1, k: mag(v) ? '#17703f' : '#b3261e' })}</g>`; });
+    return s;
+  }
+});
+registreer({ 'prod-lat': lat, 'prod-band': band, 'prod-plank': voorraad, 'prod-afwas': afwas });
