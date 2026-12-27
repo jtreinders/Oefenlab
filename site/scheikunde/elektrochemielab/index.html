@@ -119,6 +119,8 @@ import {
   LEVELS, maakVraag, EXAMENS, maakExamen, legUit
 } from './elektrokern.js';
 import { assessFreePEMReaction } from './pem-reactieinvoer.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -879,20 +881,20 @@ function koppelVrijEnergie() {
    UITLEG: stap voor stap
    ===================================================================== */
 const WALK = [
-  { t: 'Redox in twee halfcellen', p: 'Bij een gewone redoxreactie geeft de reductor zijn elektronen direct aan de oxidator. In een <b>elektrochemische cel</b> zitten ze apart, in twee <b>halfcellen</b>. Zo kun je de elektronen door een draad laten lopen.', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
-  { t: 'Zoek oxidator en reductor', p: 'Gebruik de tabel met <b>standaardelektrodepotentialen</b> V₀. De sterkste oxidator heeft de hoogste V₀: Cu²⁺ (+0,34 V). De sterkste reductor hoort bij de laagste V₀: Zn (−0,76 V).', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
-  { t: 'Negatieve en positieve elektrode', p: 'Zn staat elektronen af aan de elektrode: die wordt de <b>negatieve elektrode</b> (−). Cu²⁺ neemt elektronen op van de koperelektrode: dat is de <b>positieve elektrode</b> (+).', b: () => toonCel(CEL.daniell, { draad: false, brug: false }) },
-  { t: 'Alleen een draad: geen stroom', p: 'De elektronen willen door de draad van − naar +. Maar zonder zoutbrug ontstaat in de ene halfcel een overschot aan positieve lading. De stroom stopt meteen. De meter wijst 0 V aan.', b: () => toonCel(CEL.daniell, { draad: true, brug: false }) },
-  { t: 'De zoutbrug sluit de kring', p: 'In de <b>zoutbrug</b> zit een opgelost zout, de <b>elektrolyt</b>. Positieve ionen gaan naar de positieve elektrode, negatieve ionen naar de negatieve elektrode. Zo blijft elke oplossing neutraal. Een <b>membraan</b> kan hetzelfde doen.', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
-  { t: 'De bronspanning', p: '<b>ΔV₀ = V₀(oxidator) − V₀(reductor)</b> = 0,34 − (−0,76) = 1,10 V. Dat is de <b>bronspanning</b> bij standaardomstandigheden (298 K, p₀).', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
-  { t: 'Een batterij', p: 'In een staafbatterij is zink de reductor en bruinsteen (MnO₂) de oxidator. De Zn²⁺-ionen lossen op en blijven niet bij de elektrode. Daarom kun je deze batterij <b>niet opladen</b>.', b: () => toonCel(CEL.zinkbruinsteen, { draad: true }) },
-  { t: 'Een accu levert stroom', p: 'In een loodaccu ontstaat bij stroomlevering aan beide platen vast PbSO₄. Alle stoffen blijven aan de platen zitten. Een zoutbrug is niet nodig: het zwavelzuur is de elektrolyt.', b: () => toonCel(CEL.lood, { draad: true }) },
-  { t: 'Opladen is elektrolyse', p: 'Een lader dwingt de reacties de andere kant op. Dat heet <b>elektrolyse</b>. Plus van de lader aan plus van de accu. De laadspanning moet hoger zijn dan de bronspanning (2,05 V).', b: () => toonCel(CEL.lood, { modus: 'laden', draad: true }) },
-  { t: 'Een brandstofcel', p: 'In een <b>brandstofcel</b> worden brandstof (hier waterstof) en zuurstof steeds aangevoerd. Het membraan laat alleen H⁺ door. De totaalreactie is gelijk aan de verbranding, maar je krijgt elektrische energie.', b: () => toonCel(CEL.pem, { draad: true }) },
-  { t: 'Energiedichtheid', p: 'De <b>energiedichtheid</b> is de energie per kg of per liter. Accu’s hebben een veel lagere energiedichtheid dan brandstoffen. Voor een vliegtuig of vrachtwagen is dat een probleem: veel extra massa.', b: () => toonEnergie({ maat: 'kg' }) },
-  { t: 'Kwaliteit van energie', p: 'Bij elke omzetting wordt een deel van de energie warmte. Dat deel is minder nuttig. De <b>kwaliteit van energie</b> is het nuttige deel. Rendementen in een keten vermenigvuldig je: 0,65 × 0,45 = 0,29.', b: () => toonKeten([['elektrolyse', 65], ['brandstofcel', 45]]) },
-  { t: 'Een elektriciteitscentrale', p: 'Een centrale maakt met warmte stoom. De stoom drijft een turbine en een <b>generator</b> aan. In een <b>STEG-centrale</b> drijven de hete gassen eerst een gasturbine aan. De restwarmte maakt stoom voor een stoomturbine.', b: () => toonSteg() },
-  { t: 'Minder CO₂', p: 'Kies een brandstof met een lage <b>C/H-verhouding</b>. Verhoog het rendement (STEG, <b>warmtekrachtkoppeling</b>). Gebruik biobrandstof of sla CO₂ op. Duurzame energie raakt niet op en is niet schadelijk. De overgang van fossiele naar duurzame energie heet de <b>energietransitie</b>.', b: () => toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'propaan', 'methaan', 'waterstof'] }) }
+  { id: 'e-halfcellen', t: 'Redox in twee halfcellen', p: 'Bij een gewone redoxreactie geeft de reductor zijn elektronen direct aan de oxidator. In een <b>elektrochemische cel</b> zitten ze apart, in twee <b>halfcellen</b>. Zo kun je de elektronen door een draad laten lopen.', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
+  { id: 'e-zoek', t: 'Zoek oxidator en reductor', p: 'Gebruik de tabel met <b>standaardelektrodepotentialen</b> V₀. De sterkste oxidator heeft de hoogste V₀: Cu²⁺ (+0,34 V). De sterkste reductor hoort bij de laagste V₀: Zn (−0,76 V).', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
+  { id: 'e-polen', t: 'Negatieve en positieve elektrode', p: 'Zn staat elektronen af aan de elektrode: die wordt de <b>negatieve elektrode</b> (−). Cu²⁺ neemt elektronen op van de koperelektrode: dat is de <b>positieve elektrode</b> (+).', b: () => toonCel(CEL.daniell, { draad: false, brug: false }) },
+  { id: 'e-draad', t: 'Alleen een draad: geen stroom', p: 'De elektronen willen door de draad van − naar +. Maar zonder zoutbrug ontstaat in de ene halfcel een overschot aan positieve lading. De stroom stopt meteen. De meter wijst 0 V aan.', b: () => toonCel(CEL.daniell, { draad: true, brug: false }) },
+  { id: 'e-zoutbrug', t: 'De zoutbrug sluit de kring', p: 'In de <b>zoutbrug</b> zit een opgelost zout, de <b>elektrolyt</b>. Positieve ionen gaan naar de positieve elektrode, negatieve ionen naar de negatieve elektrode. Zo blijft elke oplossing neutraal. Een <b>membraan</b> kan hetzelfde doen.', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
+  { id: 'e-bron', t: 'De bronspanning', p: '<b>ΔV₀ = V₀(oxidator) − V₀(reductor)</b> = 0,34 − (−0,76) = 1,10 V. Dat is de <b>bronspanning</b> bij standaardomstandigheden (298 K, p₀).', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
+  { id: 'e-batterij', t: 'Een batterij', p: 'In een staafbatterij is zink de reductor en bruinsteen (MnO₂) de oxidator. De Zn²⁺-ionen lossen op en blijven niet bij de elektrode. Daarom kun je deze batterij <b>niet opladen</b>.', b: () => toonCel(CEL.zinkbruinsteen, { draad: true }) },
+  { id: 'e-accu', t: 'Een accu levert stroom', p: 'In een loodaccu ontstaat bij stroomlevering aan beide platen vast PbSO₄. Alle stoffen blijven aan de platen zitten. Een zoutbrug is niet nodig: het zwavelzuur is de elektrolyt.', b: () => toonCel(CEL.lood, { draad: true }) },
+  { id: 'e-opladen', t: 'Opladen is elektrolyse', p: 'Een lader dwingt de reacties de andere kant op. Dat heet <b>elektrolyse</b>. Plus van de lader aan plus van de accu. De laadspanning moet hoger zijn dan de bronspanning (2,05 V).', b: () => toonCel(CEL.lood, { modus: 'laden', draad: true }) },
+  { id: 'e-brandstofcel', t: 'Een brandstofcel', p: 'In een <b>brandstofcel</b> worden brandstof (hier waterstof) en zuurstof steeds aangevoerd. Het membraan laat alleen H⁺ door. De totaalreactie is gelijk aan de verbranding, maar je krijgt elektrische energie.', b: () => toonCel(CEL.pem, { draad: true }) },
+  { id: 'e-dichtheid', t: 'Energiedichtheid', p: 'De <b>energiedichtheid</b> is de energie per kg of per liter. Accu’s hebben een veel lagere energiedichtheid dan brandstoffen. Voor een vliegtuig of vrachtwagen is dat een probleem: veel extra massa.', b: () => toonEnergie({ maat: 'kg' }) },
+  { id: 'e-kwaliteit', t: 'Kwaliteit van energie', p: 'Bij elke omzetting wordt een deel van de energie warmte. Dat deel is minder nuttig. De <b>kwaliteit van energie</b> is het nuttige deel. Rendementen in een keten vermenigvuldig je: 0,65 × 0,45 = 0,29.', b: () => toonKeten([['elektrolyse', 65], ['brandstofcel', 45]]) },
+  { id: 'e-centrale', t: 'Een elektriciteitscentrale', p: 'Een centrale maakt met warmte stoom. De stoom drijft een turbine en een <b>generator</b> aan. In een <b>STEG-centrale</b> drijven de hete gassen eerst een gasturbine aan. De restwarmte maakt stoom voor een stoomturbine.', b: () => toonSteg() },
+  { id: 'e-co2', t: 'Minder CO₂', p: 'Kies een brandstof met een lage <b>C/H-verhouding</b>. Verhoog het rendement (STEG, <b>warmtekrachtkoppeling</b>). Gebruik biobrandstof of sla CO₂ op. Duurzame energie raakt niet op en is niet schadelijk. De overgang van fossiele naar duurzame energie heet de <b>energietransitie</b>.', b: () => toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'propaan', 'methaan', 'waterstof'] }) }
 ];
 const W = { i: 0, speel: null };
 function renderUitleg() {
@@ -902,6 +904,7 @@ function renderUitleg() {
     <div class="wex">${ex.map(([t, i]) => `<button type="button" class="chipbtn" data-wex="${i}" aria-pressed="${W.i >= i && (ex.find(x => x[1] > i)?.[1] ?? 99) > W.i}">${t}</button>`).join('')}</div>
     <div class="wprog">Stap ${W.i + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(WALK[i].t)}" class="${i < W.i ? 'done' : ''} ${i === W.i ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W.i + 1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: W.i === WALK.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W.i === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W.i === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Stappenplan: bronspanning</h2><ol>
       <li>Schrijf op welke deeltjes er zijn. Zoek ze op in de tabel met V₀.</li>
@@ -913,7 +916,7 @@ function renderUitleg() {
       <div class="a"><b>Batterij</b><br>Stoffen zitten erin. Producten lossen op of verdwijnen: niet oplaadbaar.</div>
       <div class="b"><b>Accu</b><br>Producten blijven vast aan de elektroden: oplaadbaar. Opladen = elektrolyse.</div>
       <div class="a"><b>Brandstofcel</b><br>Brandstof en zuurstof worden steeds aangevoerd. Hij raakt niet leeg.</div></div></section>
-    <section class="card uitleg"><h2>Begrippen</h2><table><thead><tr><th>Begrip</th><th>Betekenis</th></tr></thead><tbody>
+    <section class="card uitleg"><h2>Begrippen</h2><div style="overflow-x:auto"><table style="hyphens:auto"><thead><tr><th>Begrip</th><th>Betekenis</th></tr></thead><tbody>
       <tr><td>elektrochemische cel</td><td>Zet met een redoxreactie chemische energie om in elektrische energie.</td></tr>
       <tr><td>halfcel</td><td>Het deel van de cel waar de reactie van de oxidator of de reductor verloopt.</td></tr>
       <tr><td>negatieve / positieve elektrode</td><td>− : de reductor staat elektronen af. + : de oxidator neemt elektronen op.</td></tr>
@@ -928,13 +931,22 @@ function renderUitleg() {
       <tr><td>STEG, warmtekrachtkoppeling</td><td>Restwarmte nog gebruiken: voor een stoomturbine of om huizen te verwarmen.</td></tr>
       <tr><td>CO₂-opslag</td><td>CO₂ afvangen en opslaan in de bodem, bijvoorbeeld in lege gasvelden.</td></tr>
       <tr><td>energietransitie</td><td>De overgang van fossiele naar duurzame energiebronnen.</td></tr>
-    </tbody></table></section>`;
+    </tbody></table></div></section>`;
   const ga = i => { clearTimeout(W.speel); W.i = i; B.uitlegStap = i; WALK[W.i].b(); caption(WALK[W.i].t, WALK[W.i].p.replace(/<[^>]+>/g, '')); renderUitleg(); };
   $('#wvor').onclick = () => ga(W.i - 1); $('#wvol').onclick = () => ga(W.i + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#left').querySelectorAll('[data-wex]').forEach(b => b.onclick = () => ga(+b.dataset.wex));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W.i < WALK.length - 1) W.speel = setTimeout(() => { if (TAB !== 'uitleg') return; ga(W.i + 1); door(); }, minder.matches ? 6000 : 5000); }; door(); };
   if (!$('#stage svg') || B.uitlegStap !== W.i) { B.uitlegStap = W.i; w.b(); caption(w.t, w.p.replace(/<[^>]+>/g, '')); }
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
+}
+/* Opent een leerling hulp terwijl alles afspeelt, dan stopt het afspelen: anders verdwijnt de hulp bij de volgende stap. */
+$('#left').addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(W.speel); });
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const i = WALK.findIndex(x => x.id === id); if (i < 0) return;
+  clearTimeout(W.speel); W.i = i;
+  if (TAB !== 'uitleg') kiesTab('uitleg'); else renderUitleg();
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
@@ -945,7 +957,7 @@ document.addEventListener('keydown', e => {
 /* ---------- start ---------- */
 const hashTab = (location.hash.match(/^#(oefenen|oefen|vrij|uitleg)/) || [])[1];
 B.uitlegStap = -1;
-kiesTab(hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij');
+{ const h = UitlegHulp.hervat(); if (h) gaNaarStap(h); else kiesTab(hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij'); }
 window.__labStarted = true;
 </script>
 <script src="../../terug.js" defer></script>

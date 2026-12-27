@@ -2,7 +2,7 @@
 """Zet de officiële GHS- en ISO 7010-pictogrammen uit svg/ in de onderdelen die ze gebruiken.
 
 Bron: Wikimedia Commons, publiek domein (zie LEESMIJ.md). De tekeningen zelf blijven ongewijzigd.
-Stoffen (bronnen/stoffenlab/) doet nog niet mee; zie #1864.
+Stoffen (bronnen/stoffenlab/src/ghs.js) krijgt de GHS-pictogrammen en de ISO 7010-borden (#1864).
 
 Gebruik:  python3 bronnen/pictogrammen/bouw.py [--check]
 Daarna:   python3 bronnen/toetslab/build.py
@@ -46,9 +46,35 @@ def nooduitgang():
     binnen = re.sub(r'\s+id="[^"]*"', '', binnen)
     return re.sub(r'\s+', ' ', binnen).replace('> <', '><').strip()
 
+# Borden in Stoffen: sleutel -> ISO 7010-code. Ontbreekt het bestand in svg/, dan blijft de oude tekening staan.
+BORDEN_STOFFEN = {
+    'bril': 'M004', 'handen': 'M011', 'gelaat': 'M013',
+    'roken': 'P002', 'vuur': 'P003', 'water': 'P011',
+    'ehbo': 'E003', 'ogen': 'E011', 'douche': 'E012', 'uitgang': 'E002',
+    'blusser': 'F001', 'deken': 'F016',
+}
+
+def svg_uri(bestand):
+    return 'data:image/svg+xml;base64,' + base64.b64encode((HIER / 'svg' / bestand).read_bytes()).decode()
+
+def stoffen():
+    pad = 'bronnen/stoffenlab/src/ghs.js'
+    regels = (ROOT / pad).read_text(encoding='utf-8').split('\n')
+    i = next(n for n, r in enumerate(regels) if r.startswith('const BORD='))
+    bord = json.loads(regels[i][len('const BORD='):].rstrip(';'))
+    for sleutel, code in BORDEN_STOFFEN.items():
+        if (HIER / 'svg' / f'ISO_7010_{code}.svg').is_file():
+            bord[sleutel]['src'] = svg_uri(f'ISO_7010_{code}.svg')
+    return ('/* gevarensymbolen: officiële GHS-pictogrammen (Wikimedia Commons, publiek domein).\n'
+            '   GEMAAKT door bronnen/pictogrammen/bouw.py; niet met de hand wijzigen. */\n'
+            'const GHS=' + tabel(GHS) + ';\n'
+            '/* veiligheidsborden (gebod, verbod, redding, brand): ISO 7010 waar het bestand in bronnen/pictogrammen/svg staat */\n'
+            'const BORD=' + json.dumps(bord, ensure_ascii=False) + ';\n')
+
 def maak():
     onderzoek = 'export const GHS=' + tabel(['ontvlambaar', 'giftig', 'schadelijk']) + ';\n'
     return {
+        'bronnen/stoffenlab/src/ghs.js': stoffen(),
         'bronnen/toetslab/src/banken/_beelden.js':
             vervang('bronnen/toetslab/src/banken/_beelden.js', r'(const GHS=)\{.*?\}(;)', tabel(GHS)),
         'site/presentatielab/dias/stoffen-en-mengsels.dias.js':

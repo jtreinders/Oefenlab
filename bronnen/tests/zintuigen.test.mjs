@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/zintuigen/model.js';
 import { LEVELS } from '../../site/biologie/zintuigen/vragen.js';
 import { ZINTUIG } from '../../site/biologie/zintuigen/processen.js';
+import { DWARS, vuur } from '../../site/biologie/zintuigen/dwars.js';
 import { controleerLab } from './biologie-lab.mjs';
 import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
 
@@ -14,8 +15,9 @@ test('gezichtsbanen: schade geeft de juiste uitval', () => { const u = k => M.KN
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
 test('processen: oplopende stappen en niets verspringt', () => {
   for (const [id, p] of Object.entries(ZINTUIG)) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i} ${z.length}`));
-  assert.deepEqual(beweging(ZINTUIG), []);
+  assert.deepEqual(beweging({ ...ZINTUIG, ...DWARS }), []);
 });
 test('elk beeld is over de hele looptijd te tekenen', async () => {
-  nepBrowser(); const { SCENES } = await import('../../site/biologie/zintuigen/beeld.js'), I = await import('../../site/biologie/zintuigen/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: ZINTUIG }) > 60);
+  nepBrowser(); const { SCENES } = await import('../../site/biologie/zintuigen/beeld.js'), I = await import('../../site/biologie/zintuigen/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: { ...ZINTUIG, ...DWARS } }) > 60);
 });
+test('dwarsverbindingen: naast de lichtvlek de minste impulsen', () => { const r = [0, 1, 2, 3, 4, 5].map(i => vuur(i, 1)); assert.ok(r[1] < r[0] && r[4] < r[5] && r[2] > 3 * r[0]); assert.equal(vuur(0, 0), vuur(1, 0)); });

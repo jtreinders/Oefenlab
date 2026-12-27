@@ -84,3 +84,18 @@ export function successie(j, beheer = false) {
   const op = (a, b) => klem((j - a) / (b - a), 0, 1), gras = op(1, 8), struik = op(8, 28), bos = op(35, 90);
   return beheer ? { gras: gras * .25, heide: op(4, 15), struik: 0, bos: 0 } : { gras: gras * (1 - bos * .7), heide: op(4, 15) * (1 - op(28, 60)), struik: struik * (1 - bos * .6), bos };
 }
+
+/* ---------- visserij met regels: twee gebieden, logistische groei en vissen die heen en weer zwemmen ----------
+   Alle hoeveelheden zijn een deel van de grootst mogelijke populatie. De vloot wil elk jaar 60% vangen van wat er buiten het reservaat zwemt. */
+export const REGEL = { vrij: { n: 'geen regels', deel: 0 }, quotum: { n: 'quotum', deel: 0, max: .1 }, reservaat: { n: 'zeereservaat', deel: .3 }, beide: { n: 'allebei', deel: .3, max: .1 } };
+export function zee(regel = 'vrij', jaren = 40) {
+  const { deel: d, max = 9 } = REGEL[regel], dt = .05, uitD = 1 - d, groei = (b, k) => k ? .5 * b * (1 - b / k) : 0, L = []; let a = .8 * d, b = .8 * uitD, v = 0;
+  for (let i = 0; i <= jaren / dt; i++) { const vang = Math.min(.6 * b, max); if (i % 20 === 0) L.push({ j: i / 20, in: a, uit: b, v: i ? v : vang }); if (i % 20 === 0) v = 0; const stroom = d ? .25 * (a / d - b / uitD) : 0; v += vang * dt; a = Math.max(0, a + (groei(a, d) - stroom * d) * dt); b = Math.max(0, b + (groei(b, uitD) + stroom * d - vang) * dt); }
+  return L;
+}
+
+/* ---------- overgang van heide naar bos: schaduw van 0 (open) tot 1 (dicht bos) ----------
+   breed = welk deel van het gebied de overgang is. Een soort heeft genoeg plek bij minstens 5% van het gebied. */
+export const SOORT = [['struikhei', 0, .2], ['zandhagedis', 0, .3], ['heideblauwtje', 0, .25], ['boompieper', .2, .6], ['braam', .25, .7], ['citroenvlinder', .3, .65], ['koekoeksbloem', .4, .8], ['salomonszegel', .6, 1], ['boomklever', .75, 1], ['bosuil', .8, 1]];
+export const schaduw = (x, breed) => { const u = klem((x - .5) / Math.max(.02, breed) + .5, 0, 1); return u; };
+export function soortenBij(breed) { return SOORT.map(([n, van, tot]) => { let k = 0; for (let i = 0; i < 1000; i++) { const s = schaduw((i + .5) / 1000, breed); if (s >= van && s <= tot) k++; } return { n, deel: k / 1000, ok: k >= 50 }; }); }

@@ -3,6 +3,7 @@ import {apparatusSVG,zoomSVG} from './titratie-apparatuur.mjs';
 import {maakWerkvormen} from './werkvorm.mjs';
 import {maakStapper} from './stapper.mjs';
 import {STAPPEN,BUFFER} from './titratie-uitleg.mjs';
+import {HULP} from './titratie-uitleghulp.mjs';
 import {startOefenen} from './titratie-oefen-ui.mjs';
 import {maakBuffervenster,doelAantallen,hLabel,zetHModus,hModus} from './deeltjesbox.mjs';
 const $=id=>document.getElementById(id);let config,series,r, timer=null, verberg=[], bewaard=null;
@@ -100,11 +101,11 @@ function toonProef({c=BUFFER,van=0,naar=null,view='apparatus',vergelijk=false,ve
  start=setTimeout(()=>{timer=setInterval(()=>{const v=Math.min(naar,+$('added').value+stapje);$('added').value=v;if(v>=naar)stop();draw();},90);},900);
 }
 const oefenen=startOefenen(p=>{if(document.body.dataset.werkvorm==='oefenen')toonProef(p);});
-const uitleg=maakStapper({stappen:STAPPEN,zichtbaar:()=>werk.nu()==='uitleg',beeld:s=>{if(werk.nu()==='uitleg')toonProef(s);}});
+const uitleg=maakStapper({stappen:STAPPEN,hulp:HULP,zichtbaar:()=>werk.nu()==='uitleg',beeld:s=>{if(werk.nu()==='uitleg')toonProef(s);}});
 const werk=maakWerkvormen((nieuw,oud)=>{
  stop();clearTimeout(start);if(nieuw!=='uitleg')uitleg.stop();
  if(oud==='proberen'||oud===null)bewaard={config:config?{...config}:null,added:+$('added').value,compare:$('compare').checked,ions:$('ions').checked,view:document.querySelector('[data-view][aria-pressed=true]').dataset.view};
  if(nieuw==='uitleg')uitleg.toon();else if(nieuw==='oefenen')oefenen.toon();
  else if(oud){verberg=[];$('compare').checked=$('ions').checked=false;bewaard.config?herstel(bewaard):configure();}
 });
-werk.begin();
+if(uitleg.hervat())werk.kies('uitleg');else werk.begin();

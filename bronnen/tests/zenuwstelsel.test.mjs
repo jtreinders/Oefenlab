@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/zenuwstelsel/model.js';
 import { LEVELS } from '../../site/biologie/zenuwstelsel/vragen.js';
 import { STELSEL } from '../../site/biologie/zenuwstelsel/processen.js';
+import { BELONING } from '../../site/biologie/zenuwstelsel/beloning.js';
 import { controleerLab } from './biologie-lab.mjs';
 import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
 
@@ -18,8 +19,8 @@ test('bewegen: eerst premotorcortex, dan motorische schors; remcellen en houding
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
 test('processen: oplopende stappen en niets verspringt', () => {
   for (const [id, p] of Object.entries(STELSEL)) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i} ${z.length}`));
-  assert.deepEqual(beweging(STELSEL), []);
+  assert.deepEqual(beweging({ ...STELSEL, ...BELONING }), []);
 });
 test('elk beeld is over de hele looptijd te tekenen', async () => {
-  nepBrowser(); const { SCENES } = await import('../../site/biologie/zenuwstelsel/beeld.js'), I = await import('../../site/biologie/zenuwstelsel/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: STELSEL }) > 60);
+  nepBrowser(); const { SCENES } = await import('../../site/biologie/zenuwstelsel/beeld.js'), I = await import('../../site/biologie/zenuwstelsel/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: { ...STELSEL, ...BELONING } }) > 60);
 });
