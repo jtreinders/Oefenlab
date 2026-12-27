@@ -56,6 +56,19 @@ test('elke totaalreactie uit elk paar stoffen klopt in atomen en lading', () => 
   assert.ok(n > 100);
 });
 
+test('de z geldt voor de oxidator; een reductor heeft geen zuur nodig (#2465)', () => {
+  const b = ids => M.beoordeel(M.deeltjesVan(ids));
+  assert.equal(b(['broomwater', 'so2']).tot.vgl, 'Br₂ + SO₂ + 2 H₂O → 2 Br⁻ + SO₄²⁻ + 4 H⁺');
+  assert.equal(b(['fe3', 'h2o2']).red.red, 'H₂O₂');
+  assert.equal(b(['h2o2', 'ki']).verloopt, false, 'als oxidator heeft H₂O₂ wel zuur nodig');
+  /* OH⁻ en H⁺ aan dezelfde kant worden samen water */
+  assert.equal(b(['kmno4', 'so2']).tot.vgl, '2 MnO₄⁻ + 2 H₂O + 3 SO₂ → 2 MnO₂ + 3 SO₄²⁻ + 4 H⁺');
+  /* water doet alleen in zuur milieu als reductor mee */
+  for (const x of ['nacl', 'water', 'broomwater', 'chloorwater']) { assert.equal(b(['chloorwater', x]).verloopt, false, x); assert.ok(M.waterWeggelaten(b(['chloorwater', x]))); }
+  assert.equal(M.waterWeggelaten(b(['broomwater', 'nacl'])), false);
+  for (const a of M.OPLOSSINGEN) for (const c of M.OPLOSSINGEN) { const x = b([a.id, c.id]); if (!x.d.includes('H⁺')) assert.ok(!x.reds.some(h => h.red === 'H₂O' && h.ox === 'O₂')); if (x.verloopt) for (const k of [x.tot.links, x.tot.rechts]) assert.ok(!(k.some(y => y[1] === 'H⁺') && k.some(y => y[1] === 'OH⁻')), x.tot.vgl); }
+});
+
 test('generatoren', () => {
   M.zetRandom(zaad(9));
   for (let i = 0; i < 200; i++) {
