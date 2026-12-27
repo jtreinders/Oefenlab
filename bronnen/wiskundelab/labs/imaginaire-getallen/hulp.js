@@ -75,7 +75,7 @@ const HULP={
     snap:`<p>Splits het op. Keer (1 + i) is <b>keer 1</b> en <b>keer i</b>, en die twee tel je op. Neem het punt 3.</p><div data-uh-anim="im-optellen"></div><p>Zo kun je elk punt keer (1 + i) doen.</p>`,
     voorkennis:[{stap:'keer-i-punt',tekst:'Keer i draait elk punt',waarom:'Daar zie je wat keer i doet.'}]},
   'nog-een-keer':{geen:'rekent de vorige stap nog een keer na en vergelijkt met het beeld'},
-  'rekken-draaien':{geen:'de laatste zin ligt bij JT (#2560); daarna volgt eventueel hulp'},
+  'rekken-draaien':{geen:'noemt per soort getal wat het doet; het beeld toont draaien en rekken tegelijk'},
   'vier-kwartslagen':{geen:'het beeld loopt de vier kwartslagen langs'},
   'grote-macht':{
     snap:`<p>Je hoeft niet 30 keer te draaien. Na elke <b>vier</b> kwartslagen sta je weer op je begin. Kijk dus alleen naar wat er overblijft.</p><div data-uh-anim="im-groepjes"></div><p class="uh-som">30 = 7 × 4 + 2, dus i³⁰ = i²</p>`},

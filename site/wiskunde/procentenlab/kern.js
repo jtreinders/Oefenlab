@@ -286,8 +286,8 @@ function g5(r) {
         { v: f * 100, msg: 'Dat is hoeveel procent je overhoudt. Wat is het verschil met 100%?' }, { v: f, msg: 'Dat is de factor. Maak er een percentage van: vergelijk met 1.' }],
       uit: `${fmt(f1)} × ${fmt(f2)} = ${fmt(f)}. Dat is een ${tot >= 0 ? 'toename' : 'afname'} van ${fmt(Math.abs(tot), 1)}%`,
       kort: `${s1 > 0 ? '+' : '−'}${pctTekst(p1)} en ${s2 > 0 ? '+' : '−'}${pctTekst(p2)}`,
-      beeld: strook([{ naam: String(j), waarde: 100, tekst: '100%' }, { naam: String(k), waarde: null }, { naam: String(l), waarde: null }], { factor: `× ${fmt(f1)} en × ${fmt(f2)}` }),
-      beeldNa: strook([{ naam: String(j), waarde: 100, tekst: '100%' }, { naam: String(k), waarde: f1 * 100, tekst: pctTekst(f1 * 100) }, { naam: String(l), waarde: f * 100, tekst: fmt(f * 100, 1) + '%' }], { factor: `× ${fmt(f)}` })
+      beeld: strook([{ naam: String(j), waarde: 100, tekst: '100%' }, { naam: String(k), waarde: null }, { naam: String(l), waarde: null }], { stappen: ['× ' + fmt(f1), '× ' + fmt(f2)] }),
+      beeldNa: strook([{ naam: String(j), waarde: 100, tekst: '100%' }, { naam: String(k), waarde: f1 * 100, tekst: pctTekst(f1 * 100) }, { naam: String(l), waarde: f * 100, tekst: fmt(f * 100, 1) + '%' }], { stappen: ['× ' + fmt(f1), '× ' + fmt(f2)], factor: '× ' + fmt(f) })
     }, PCT, { opdracht: 'Rond af op één decimaal · zet een min voor een afname' });
   }
   const c = kies(r, AANTALLEN), oud = int(r, c.min, c.max), a = oud * f;
@@ -296,8 +296,8 @@ function g5(r) {
     fouten: [{ v: oud * (1 + som / 100), msg: 'Je hebt de percentages opgeteld. Vermenigvuldig de factoren.' }, { v: oud * f1, msg: 'Dit is de tussenwaarde. Er komt nog een verandering.' }],
     uit: `${fmt(f1)} × ${fmt(f2)} × ${fmt(oud)} = ${fmt(a, 2)} ≈ ${fmt(a, 0)}`,
     kort: `${fmt(oud)}, dan ${s1 > 0 ? '+' : '−'}${pctTekst(p1)} en ${s2 > 0 ? '+' : '−'}${pctTekst(p2)}`,
-    beeld: strook([{ naam: String(j), waarde: oud, tekst: fmt(oud) }, { naam: String(k), waarde: null }, { naam: String(l), waarde: null }], { factor: `× ${fmt(f1)} en × ${fmt(f2)}` }),
-    beeldNa: strook([{ naam: String(j), waarde: oud, tekst: fmt(oud) }, { naam: String(k), waarde: oud * f1, tekst: fmt(oud * f1, 0) }, { naam: String(l), waarde: a, tekst: fmt(a, 0) }], { factor: `× ${fmt(f)}` })
+    beeld: strook([{ naam: String(j), waarde: oud, tekst: fmt(oud) }, { naam: String(k), waarde: null }, { naam: String(l), waarde: null }], { stappen: ['× ' + fmt(f1), '× ' + fmt(f2)] }),
+    beeldNa: strook([{ naam: String(j), waarde: oud, tekst: fmt(oud) }, { naam: String(k), waarde: oud * f1, tekst: fmt(oud * f1, 0) }, { naam: String(l), waarde: a, tekst: fmt(a, 0) }], { stappen: ['× ' + fmt(f1), '× ' + fmt(f2)], factor: '× ' + fmt(f) })
   }, HEEL);
 }
 

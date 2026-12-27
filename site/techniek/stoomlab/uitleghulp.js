@@ -39,7 +39,7 @@ export const HULP = {
       <p class="uh-som">700 000 Pa × 0,0002 m³ = 140 J<br>7 × 0,2 = 1,4 en 1,4 × 100 J = 140 J</p>
       <p>In het diagram is dat een rechthoek: 7 bar hoog en 0,2 L breed. Daalt de druk tijdens het duwen, dan is het geen rechthoek meer. De oppervlakte onder de lijn blijft wel de arbeid.</p>`
   },
-  stirling: { geen: 'De zin over de bolletjes en de druk ligt voor aan JT: de temperatuur telt ook mee (#2549).' },
+  stirling: { geen: 'Noemt de onderdelen en de twee oorzaken van een hogere druk; de volgende stap laat het in beweging zien.' },
   'vier-stappen': {
     meer: `<p>Wat doet een regenerator? Je gebruikt er zelf een als je in de vrieskou door een sjaal ademt.</p>
       <div data-uh-anim="stoom-sjaal"></div>
