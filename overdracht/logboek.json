@@ -16835,5 +16835,25 @@
       "toetslab/banken/periodiek-systeem.vragen.js",
       "toetslab/banken/stoffen-en-mengsels.vragen.js"
     ]
+  },
+  {
+    "id": "2026-12-27-wereldsteden-vs",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Wereldsteden in de VS",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: rijd van het centrum naar de suburb, bouw een edge city en onderzoek met echte cijfers wie waar woont in New York, Los Angeles en Washington.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldsteden-vs/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldsteden-vs/lab.js",
+      "aardrijkskunde/wereldsteden-vs/model.js"
+    ]
   }
 ]

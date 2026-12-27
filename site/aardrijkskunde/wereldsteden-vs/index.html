@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wereldsteden in de VS – New York, Los Angeles en Washington | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/wereldsteden-vs/index.html">
+<meta name="description" content="Rijd van het CBD naar de suburb, bouw een edge city en ontdek waarom arm en rijk in New York, Los Angeles en Washington gescheiden wonen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage img{object-fit:cover}.eisen{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.eisen li{padding:6px 10px;border-radius:8px;background:var(--wash)}.eisen .ok{font-weight:700}.opdracht{display:grid;gap:2px;font-size:1.15em}.mini{width:100%;border-collapse:collapse;margin:10px 0}.mini th,.mini td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.mini td{text-align:right;font-weight:700}#halte img{display:block;width:100%;border-radius:8px}.stappen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Wereldsteden in de VS <small>geld, film en macht</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=wereldsteden-vs">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Voor wie?</b> Bovenbouw vwo; ook goed bruikbaar op havo. De leerling vergelijkt de functies van New York, Los Angeles en Washington, verklaart de opbouw van Amerikaanse steden en onderzoekt oorzaken van segregatie.</p>
+    <p><b>Lesidee.</b> Laat elk groepje één stad nemen bij <i>Van centrum naar rand</i> en <i>Stad in cijfers</i>. Laat ze daarna in één zin uitleggen waarom het oude stadsmodel met arme wijken rond het centrum nu minder goed past.</p>
+    <p><b>Van centrum naar rand en Stad in cijfers.</b> <a href="https://www.census.gov/programs-surveys/acs">American Community Survey 2019-2023</a> (inwoners, inkomen, woningen, vervoer, herkomst) en <a href="https://lehd.ces.census.gov/data/">LODES</a> (banen, meest recente jaar), beide van het U.S. Census Bureau. De ritten gaan van Lower Manhattan naar Levittown, van het CBD van Los Angeles naar Irvine en van het Witte Huis naar Reston en verder. Het inkomen is een gewogen gemiddelde van middeninkomens per telgebied, dus een benadering. In 2020-2023 werkten meer mensen thuis; het deel met de auto is daardoor lager dan ervoor.</p>
+    <p><b>Bevolkingsgroepen.</b> De Amerikaanse volkstelling vraagt mensen zelf bij welke groep zij horen. Latino (hispanic) staat apart van huidskleur. ‘Wit’, ‘zwart’ en ‘Aziatisch’ zijn hier steeds zonder latino. Vier groepen zijn een grove indeling.</p>
+    <p><b>Groeien met de auto.</b> Model: straal is snelheid maal drie kwartier, 70 procent van de grond is bebouwd. De snelheden zijn schattingen van deur tot deur.</p>
+    <p><b>Bouw een edge city.</b> Eisen van Joel Garreau, <i>Edge City</i> (1991): 5 miljoen vierkante voet kantoor en 600 000 vierkante voet winkels. Zie ook <a href="https://www.naiop.org/Research-and-Publications/Magazine/2018/Summer-2018/Development-Ownership/Retrofitting-Tysons-From-Edge-City-to--Walkable-Urban-Place">NAIOP over Tysons</a>. Verkeer is geschat.</p>
+    <p><b>De hoogte in.</b> Verzonnen bedragen in een eenvoudig model met stijgende bouwkosten per laag.</p>
+    <p><b>Wie woont naast wie?</b> Model naar Thomas Schelling (1971). Bespreek in de les de grens van dit model: het laat zien wat voorkeur <i>kan</i> doen, niet wat in het echt de oorzaak was. De schakelaar met een oud verbod is daarom belangrijk. Achtergrond bij redlining: <a href="https://ncph.org/wp-content/uploads/2025/07/Redlining-and-Racial-Covenants_pdfversion.pdf">National Council on Public History</a> en <a href="https://ontheline.trincoll.edu/lending.html">Trinity College</a>. Over Levittown: <a href="https://www.searchablemuseum.com/1940s-drawing-the-line">National Museum of African American History and Culture</a>.</p>
+    <p><b>Huis en school.</b> Verzonnen wijken. Aandeel lokaal geld: <a href="https://nces.ed.gov/programs/coe/indicator/cma">National Center for Education Statistics</a>, schooljaar 2020-2021.</p>
+    <p><b>Dicht bij de macht.</b> Reistijden ongeveer, huren en punten verzonnen. Uitgaven aan lobbyen: <a href="https://www.opensecrets.org/federal-lobbying">OpenSecrets</a>.</p>
+    <p><b>Ranglijst.</b> <a href="https://www.kearney.com/service/national-transformations-institute/gcr/2026">Kearney Global Cities Report 2026</a>. Stand van december 2026. Cijfers en beleid over migratie veranderen snel: controleer ze vóór de les.</p>
+    <p><b>Gevoelige onderwerpen.</b> Het lab beschrijft racisme en uitsluiting als feit uit de geschiedenis en laat bij actuele keuzes argumenten van verschillende kanten zien. In de proef met buren staan bewust rondjes en ruiten, geen bevolkingsgroepen.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De foto’s zijn verkleind en soms bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>New York, Los Angeles, Washington, global city, megastad, hub en spoke, CBD, transitiezone, suburb, edge city, urban sprawl, gated community, redlining, segregatie, kettingmigratie, gentrificatie, back office, cluster, lobby, BosWash, megalopolis, Sun Belt.</p>
+<p>Aardrijkskunde · Bevolking · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen waardoor New York, Los Angeles en Washington wereldsteden zijn.</li><li>Je kunt de opbouw en groei van Amerikaanse steden beschrijven en verklaren.</li><li>Je kunt verklaren waarom bedrijven en organisaties zich op een plek vestigen.</li><li>Je kunt migratie, segregatie en ongelijke kansen in Amerikaanse steden verklaren.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/randstad-en-wijk/index.html">Randstad, wijk en buurt</a></li><li><a href="../../aardrijkskunde/zuid-amerika/index.html">Zuid-Amerika</a></li><li><a href="../../aardrijkskunde/globalisering/index.html">Globalisering</a></li><li><a href="../../aardrijkskunde/bevolkingslab/index.html">Bevolking</a></li><li><a href="../../aardrijkskunde/wereldcijferslab/index.html">Wereld in cijfers</a></li><li><a href="../../aardrijkskunde/de-stad/index.html">De stad</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
