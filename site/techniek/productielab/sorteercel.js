@@ -92,6 +92,7 @@ export const sorteercel=les({
   metrics:s=>[metric('Processtap',stappen[s.stap]),metric('Vrijgave veiligheidskring',s.vergrendeld?'Vergrendeld':'Vrij'),
     metric('Band',s.band?'Loopt':'Staat stil'),metric('Stoter',s.stoter?'Actief':'Uit'),
     metric('Procesdiagnose',s.diagnose?'Productsensor gaf geen signaal':'Geen time-out'),metric('Afgevoerde producten',s.aantal,'',0)],
+  stapIds:['cel-volgorde','cel-stop','cel-reset','cel-onderzoek'],
   steps:[
     ['Procesvolgorde','Het product komt tot de sensor. Daarna kiest de volgorde stoter of doorloop. Aanvoeren en uitstoten zijn aparte stappen.',2,'Doorsnede'],
     ['Veiligheidsstop','Open het hek. De beweging stopt. Sluit het hek. De veiligheidsstop blijft vergrendeld.',9,'Doorsnede'],

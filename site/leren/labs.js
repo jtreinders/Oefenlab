@@ -527,6 +527,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'zuid-amerika', ld: ["klimaat", "grondstof", "economie", "ruimte", "risico"] }] },
   { id: 'randstad-en-wijk', titel: "Randstad, wijk en buurt", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/randstad-en-wijk/index.html', oefen: 'tab',
     banken: [{ bank: 'randstad-en-wijk', ld: ["regio", "voorziening", "beleid", "stad", "wijk"] }] },
+  { id: 'wereldsteden-vs', titel: "Wereldsteden in de VS", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/wereldsteden-vs/index.html', oefen: 'tab',
+    banken: [{ bank: 'wereldsteden-vs', ld: ["wereldstad", "opbouw", "economie", "ongelijk"] }] },
   { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
     banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',

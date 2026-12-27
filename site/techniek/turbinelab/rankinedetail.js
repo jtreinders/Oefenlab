@@ -103,6 +103,7 @@ export const rankineLesson = {
     R('stoom','Temperatuur voor turbine','°C',480,350,525,5),C('cycle','Kringloop',['Werkelijk','Ideaal']),
     R('eff','Isentropisch turbinerendement werkelijk','%',84,55,100,1),R('meet','Positie langs faseproces','%',55,0,100,1)],
   overlays:['Installatie','Ketel','Condensor','T-s-diagram','p-h-diagram'],
+  stapIds:['rankine-ketel','rankine-expansie','rankine-pomp'],
   steps:[['Ketel en oververhitter','Water warmt op, verdampt bij nagenoeg constante temperatuur en wordt daarna verder verhit.',.8,'Ketel'],
     ['Expansie in de turbine','De stoom verricht arbeid. De druk daalt. Afhankelijk van de instellingen kan aan het eind een deel van de stoom vloeibaar zijn.',1,'Installatie'],
     ['Condensaat terugpompen','Koelwater voert energie af zonder te mengen met de stoom. De pomp brengt het vloeibare condensaat terug op keteldruk.',1.4,'Condensor']],

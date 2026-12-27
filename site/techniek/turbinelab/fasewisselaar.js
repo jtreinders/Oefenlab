@@ -76,6 +76,7 @@ export const phaseExchanger = {
     R('marge','Temperatuurafstand van verzadiging aan inlaat','K',20,0,35),
     R('warmte','Opgenomen of afgevoerde warmte','kJ/kg',1450,0,2450,10),R('meet','Positie meetpunt','%',75,0,100,5)],
   overlays:['Doorsnede','Temperatuur en positie'],
+  stapIds:['fase-voelbaar','fase-latent','fase-media'],
   steps:[
     ['Voelbare warmte','Vloeistof warmt eerst op tot de verzadigingstemperatuur. Hoe hoog deze temperatuur ligt, hangt af van de absolute druk. Bij een condensor koelt oververhitte damp eerst af.', .3],
     ['Latente warmte','Bij vaste druk en een mengsel van zuiver water en stoom verandert het dampmassaaandeel terwijl de temperatuur gelijk blijft. Dampkwaliteit x = (h − hf)/(hg − hf) in het tweefasengebied.', .8, 'Temperatuur en positie'],

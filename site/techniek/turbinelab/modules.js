@@ -28,6 +28,7 @@ function aircraft(propeller) {
     summary:propeller?'De gasturbine levert asvermogen aan de propeller via een reductiekast.':'Een turbojet versnelt vooral de kernlucht. De turbofan versnelt daarnaast een grotere massa bypasslucht.',
     inputs:[...(propeller?[]:[C('type','Motortype',['Turbojet','Turbofan']),R('bypass','Bypassverhouding','kg/kg',5,0,12,0.5)]),air,fuel,ambient,ambientPressure,speed],
     overlays:['Geen','Temperatuur'],
+    stapIds:propeller?['prop-aandrijving','prop-reductiekast','prop-bijdragen']:['jet-kern','jet-bypass','jet-stuwkracht'],
     steps:propeller?[
       ['Aandrijfvermogen','Na de compressie en verbranding zet gas uit in de turbine. Een deel van het turbinevermogen gaat naar de compressor. Een aparte vermogenturbine drijft via een as de reductiekast aan.',0.2],
       ['Reductiekast en propeller','De reductiekast verlaagt het toerental en verhoogt het beschikbare koppel aan de propelleras. De propeller versnelt een grote hoeveelheid omgevingslucht.',0.52],
@@ -51,6 +52,7 @@ export const modules = [
     summary:'Stoom zet uit over vier trappen. Leidschoepen richten de stoom op de rotor, die asvermogen levert.',
     inputs:[C('type','Trappenprincipe',['Impuls','Reactie']),R('inlet','Inlaatdruk','bar absoluut',18,6,36,0.5),R('outlet','Uitlaatdruk','bar absoluut',2,1.1,5,0.1),R('temp','Inlaattemperatuur','°C',490,440,620,5),R('flow','Stoommassastroom','kg/s',18,0,36)],
     overlays:['Geen','Druk','Temperatuur'],
+    stapIds:['stoom-inlaat','impuls-reactie','stoom-generator'],
     steps:[
       ['Inlaat en uitlaat','De inlaat voert warme stoom aan onder hoge druk. De doorsnede wordt ruimer per trap, omdat de stoom bij expansie meer ruimte inneemt. De stoom passeert de schoepkanalen rond de as en verlaat de behuizing via de uitlaat; de massieve aandrijfas voert zelf geen stoom.',0.2,'Druk'],
       ['Impuls en reactie','In een impulstrap valt de druk vooral over de vaste leidschoepen. In een reactietrap zet stoom ook verder uit in de rotorkanalen. Bij beide ontwerpen verandert de impuls van de stoom.',0.6],
@@ -65,6 +67,7 @@ export const modules = [
     summary:'De turbine drijft de compressor aan via dezelfde as. Het overblijvende vermogen is voor de generator.',
     inputs:[ambient,R('hot','Inlaattemperatuur turbine','°C',1150,940,1400,10),ratio,R('flow','Luchtmassastroom','kg/s',48,0,100),cycle],
     overlays:['Geen','Temperatuur','T-s-diagram'],
+    stapIds:['gas-verbranding','turbine-as','brayton'],
     steps:[
       ['Compressor en verbranding','De compressor verhoogt de lucht­druk. In de verbrandingskamer wordt energie toegevoegd bij ongeveer constante druk.',0.2,'Temperatuur'],
       ['Turbine en as','De turbine onttrekt arbeid aan de hete gassen. Trek het compressorvermogen af van het turbinevermogen om het netto asvermogen te vinden.',0.5],
@@ -81,6 +84,7 @@ export const modules = [
     summary:'Kies Pelton, Francis of Kaplan en vergelijk hun stromingsrichting, schoepen en geschikte vervalhoogte.',
     inputs:[C('site','Locatie',['Eigen instellingen',...Object.keys(locations)]),C('type','Turbinetype',['Pelton','Francis','Kaplan']),R('head','Vervalhoogte','m',80,3,500),R('flow','Beschikbaar debiet','m³/s',6,0,50,0.1),R('blade','Schoepopening of stand','%',100,15,100),R('load','Belasting','%',85,0,100)],
     overlays:['Geen'],
+    stapIds:['pelton','francis','kaplan'],
     steps:[
       ['Pelton','Een straalpijp zet druk om in snelheid. De vrije waterstraal raakt de dubbele bakjes en wordt afgebogen. Het water valt daarna naar de bodemafvoer. Pelton past bij groot verval en relatief klein debiet.',0.25,undefined,{type:'Pelton',head:260}],
       ['Francis','Het spiraalhuis verdeelt water rondom de loper. De twee zijkanten in de doorsnede horen bij dezelfde ringvormige toevoer. Het stroomt ongeveer radiaal naar binnen en axiaal weg via de zuigbuis. Francis past bij middelgroot verval.',0.55,undefined,{type:'Francis',head:75}],
@@ -100,6 +104,7 @@ export const modules = [
     inputs:[C('type','Type centrale',['Stoomcentrale','Gasturbinecentrale','Combinatiecentrale','Waterkrachtcentrale']),cycle,ratio,R('input','Ingangsvermogen','MW',100,0,300,5)],
     overlays:['Installatie','Sankey','T-s-diagram'],
     overlayOptions:p=>['Installatie','Sankey',...(p.type==='Waterkrachtcentrale'?[]:p.type==='Combinatiecentrale'?['Brayton T-s','Rankine T-s']:['T-s-diagram'])],
+    stapIds:['centrale-rankine','afgassen','ideaal-werkelijk'],
     steps:[
       ['Stoomcentrale en Rankine','Ketelwarmte verdampt het water. De turbine levert arbeid en de condensor voert warmte af. De voedingspomp brengt het vloeibare water terug op keteldruk.',0.18],
       ['Afgassen benutten','De gasturbine levert al vermogen. De hete uitlaatgassen verwarmen in een combinatiecentrale een tweede kringloop met stoom. Daardoor kan meer van dezelfde warmte in elektriciteit worden omgezet.',0.4,'Sankey',{type:'Combinatiecentrale'}],
