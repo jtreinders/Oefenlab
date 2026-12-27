@@ -9,7 +9,7 @@ import {makeQuestion,checkAnswer} from "./rekenleerpad.js";
 import {cases,grade} from "./verdieping.js";
 import {maakExamenopgave,beoordeelGetal,volgendeHulpniveau,examenStappen} from "./examenopgaven.js";
 import {volgorde} from "./schudden.js";
-import {startUitleg} from "./uitleg-ui.js";
+import {startUitleg,hervatUitleg} from "./uitleg-ui.js";
 import {startRedeneren} from "./redeneer-ui.js";
 import {maakVoordoen,alsAntwoord} from "./voordoen.js";
 import {makeCombinedCase,gradeCombinedStep} from "./gecombineerde-casus.js";
@@ -258,6 +258,6 @@ function add(which){
 pairSelect.addEventListener('change',init);$('volume').addEventListener('input',init);
 $('zuur').onclick=()=>add('zuur');$('base').onclick=()=>add('base');$('water').onclick=()=>add('water');$('reset').onclick=init;$('vergelijk-paar').onchange=compare;init();
 // Begin op Vrij proberen (besluit JT 31-10-2026); een link mag met ?tab= een ander tabblad kiezen.
-kiesTab({oefen:'oefenen',oefenen:'oefenen',uitleg:'uitleg'}[new URLSearchParams(location.search).get('tab')]||'proberen');
+kiesTab(hervatUitleg()?'uitleg':{oefen:'oefenen',oefenen:'oefenen',uitleg:'uitleg'}[new URLSearchParams(location.search).get('tab')]||'proberen');
 window.__labStarted=true;
 })();

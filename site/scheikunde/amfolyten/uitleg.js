@@ -19,12 +19,12 @@ export function uitlegStappen(id){
  const a=amfolyt(id),s=STELSELS[a.stelsel],k=constanten(id),X=a.formule,z=reactie(id,'zuur'),b=reactie(id,'base'),i=a.vorm,zuur=k.overheerst==='zuur';
  const pV=komma(k.pKzVorig),pN=komma(k.pKzVolgend),pH=ph(id),goedBenaderd=a.benadering!==false;
  return [
-  {titel:'Herken de amfolyt',tekst:`${X} kan een H⁺ afstaan. Dan ontstaat ${z.product}. Het kan ook een H⁺ opnemen. Dan ontstaat ${b.product}. Een deeltje dat allebei kan, heet een **amfolyt**.`,beeld:{type:'schema',midden:X,links:b.product,rechts:z.product}},
-  {titel:'Als zuur',tekst:`Een zuur staat een H⁺ af. Kijk naar de H⁺ met de gele rand: die gaat van ${X} naar water. Water wordt H₃O⁺.`,vergelijking:z.tekst,beeld:{type:'reactie',id,rol:'zuur'}},
-  {titel:'Als base',tekst:`Een base neemt een H⁺ op. Nu geeft water een H⁺ aan ${X}. Er blijft OH⁻ over.`,vergelijking:b.tekst,beeld:{type:'reactie',id,rol:'base'}},
-  {titel:'Bereken Kz',tekst:`Als zuur zet ${X} de stap **erna**: naar ${z.product}. Daar hoort pKz${SUB[i+1]} = ${pN} bij.`,vergelijking:`Kz = ${tienMin(k.pKzVolgend)} = ${wet(k.kz)}`,beeld:{type:'ladder',id,markeer:'kz'}},
-  {titel:'Bereken Kb',tekst:`Als base gaat ${X} terug naar ${b.product}. Dat is de stap **ervoor**, met pKz${SUB[i]} = ${pV}. Gebruik Kb = Kw / Kz${SUB[i]}.`,vergelijking:`Kb = 10⁻¹⁴ / ${tienMin(k.pKzVorig)} = ${wet(k.kb)}`,beeld:{type:'ladder',id,markeer:'kb'}},
-  {titel:'Vergelijk en trek een conclusie',tekst:`${zuur?'Kz is groter dan Kb. Het zuurgedrag wint: de oplossing is **zuur**.':'Kb is groter dan Kz. Het basegedrag wint: de oplossing is **basisch**.'} Het model geeft pH ${komma(pH)} bij 0,10 mol/L ${a.zout}.`+(goedBenaderd?` Benadering: ½ × (${pV} + ${pN}) = ${komma(benadering(id))}.`:''),beeld:{type:'k',id}},
-  {titel:'Bekijk de verdeling',tekst:`De streep staat bij pH ${komma(pH)}, de pH van de oplossing. Waar twee lijnen elkaar kruisen, is de pH gelijk aan de pKz van die stap. ${BIJZONDER[id]}`,beeld:{type:'diagram',stelsel:a.stelsel,ph:Math.max(0,Math.min(14,pH))}}
+  {id:'am-herken',titel:'Herken de amfolyt',tekst:`${X} kan een H⁺ afstaan. Dan ontstaat ${z.product}. Het kan ook een H⁺ opnemen. Dan ontstaat ${b.product}. Een deeltje dat allebei kan, heet een **amfolyt**.`,beeld:{type:'schema',midden:X,links:b.product,rechts:z.product}},
+  {id:'am-zuur',titel:'Als zuur',tekst:`Een zuur staat een H⁺ af. Kijk naar de H⁺ met de gele rand: die gaat van ${X} naar water. Water wordt H₃O⁺.`,vergelijking:z.tekst,beeld:{type:'reactie',id,rol:'zuur'}},
+  {id:'am-base',titel:'Als base',tekst:`Een base neemt een H⁺ op. Nu geeft water een H⁺ aan ${X}. Er blijft OH⁻ over.`,vergelijking:b.tekst,beeld:{type:'reactie',id,rol:'base'}},
+  {id:'am-kz',titel:'Bereken Kz',tekst:`Als zuur zet ${X} de stap **erna**: naar ${z.product}. Daar hoort pKz${SUB[i+1]} = ${pN} bij.`,vergelijking:`Kz = ${tienMin(k.pKzVolgend)} = ${wet(k.kz)}`,beeld:{type:'ladder',id,markeer:'kz'}},
+  {id:'am-kb',titel:'Bereken Kb',tekst:`Als base gaat ${X} terug naar ${b.product}. Dat is de stap **ervoor**, met pKz${SUB[i]} = ${pV}. Gebruik Kb = Kw / Kz${SUB[i]}.`,vergelijking:`Kb = 10⁻¹⁴ / ${tienMin(k.pKzVorig)} = ${wet(k.kb)}`,beeld:{type:'ladder',id,markeer:'kb'}},
+  {id:'am-vergelijk',titel:'Vergelijk en trek een conclusie',tekst:`${zuur?'Kz is groter dan Kb. Het zuurgedrag wint: de oplossing is **zuur**.':'Kb is groter dan Kz. Het basegedrag wint: de oplossing is **basisch**.'} Het model geeft pH ${komma(pH)} bij 0,10 mol/L ${a.zout}.`+(goedBenaderd?` Benadering: ½ × (${pV} + ${pN}) = ${komma(benadering(id))}.`:''),beeld:{type:'k',id}},
+  {id:'am-verdeling',titel:'Bekijk de verdeling',tekst:`De streep staat bij pH ${komma(pH)}, de pH van de oplossing. Waar twee lijnen elkaar kruisen, is de pH gelijk aan de pKz van die stap. ${BIJZONDER[id]}`,beeld:{type:'diagram',stelsel:a.stelsel,ph:Math.max(0,Math.min(14,pH))}}
  ];
 }

@@ -1,5 +1,6 @@
 import { BREED, hoogte, afstand, doorsnede, hoogtelijnen, snijpunten, kaartNaarKm } from './model.js';
 import { GEBIEDEN, ZOOM, UITLEG, ZOOMVRAGEN } from './inhoud.js';
+import { HULP as STAPHULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s), APP = 'kaartenlezen_';
 const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + k) || 'null') ?? f; } catch (e) { return f; } };
@@ -144,10 +145,11 @@ for (const k of ['A', 'B']) {
 let W = 0, speel = null;
 function stopSpeel() { clearTimeout(speel); speel = null; }
 function renderUitleg() {
-  const w = UITLEG[W];
+  const w = UITLEG[W], n = UITLEG.length;
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${UITLEG.length}<span class="wdots">${UITLEG.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${w.t}</h3>${[].concat(w.p).map(p => `<p>${p}</p>`).join('')}</div>
+    ${window.UitlegHulp.html(w.id, STAPHULP, { titel: w.t, laatste: W === n - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W ? '' : 'disabled'}>← Vorige</button><button type="button" class="btn" id="wvol" ${W < UITLEG.length - 1 ? '' : 'disabled'}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? 'Pauze' : '▶ Speel alles af'}</button></div></section>
     <section class="card"><h2>Samengevat</h2><div class="decide"><div class="a"><b>Lijnen dicht bij elkaar</b><br>steile helling</div><div class="b"><b>Lijnen ver uit elkaar</b><br>flauwe helling</div></div><p>Van centimeter naar kilometer: deel door 100 000.</p></section>`;
   if (w.zoom != null) { const z = ZOOM[w.zoom]; toon({ zoom: w.zoom }); profiel(); naamBeeld(`Kaart van ${z.naam}`); caption(`${schaalTekst(z.schaal)}`, `Als je deze kaart 10 centimeter breed afdrukt. Je ziet ${z.naam}.`); }
@@ -157,6 +159,7 @@ function renderUitleg() {
     profiel(w.prof ? profielSvg(doorsnede(w.g, g.A, g.B), { punten: sn }) : ''); naamBeeld(`Kaart van ${g.kort}${w.lijnen ? ' met hoogtelijnen' : ''}`); caption(g.naam, w.prof ? 'Elk rondje hoort bij een kruising met een hoogtelijn.' : g.t);
   }
   const ga = i => { stopSpeel(); W = i; renderUitleg(); };
+  window.UitlegHulp.koppel({ gaNaar: id => { stopSpeel(); ga(Math.max(0, UITLEG.findIndex(u => u.id === id))); } });
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => {
@@ -166,6 +169,8 @@ function renderUitleg() {
     door(); renderUitleg();
   };
 }
+
+document.addEventListener('click', e => { if (speel && TAB === 'uitleg' && e.target.closest('.uh-knop')) { stopSpeel(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 
 /* ---------- Oefenen ---------- */
 const LEVELS = [
@@ -294,4 +299,6 @@ function resultaat() {
   $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>foutloos</div><div><b>${RONDE - R.goed}</b>met een fout</div></div><div class="fb ${ok ? 'good' : 'bad'}">${ok ? '<b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.' : `<b>Nog niet gehaald.</b> Je hebt ${NODIG} van de ${RONDE} vragen foutloos nodig. Oefen dit onderdeel nog een keer.`}</div><div class="actions"><button type="button" class="btn" id="pad">Naar het leerpad</button></div></section>`;
   $('#pad').onclick = () => { R = null; render(); }; $('#pad').focus({ preventScroll: true });
 }
+const verderBij = UITLEG.findIndex(u => u.id === window.UitlegHulp.hervat()); // terug van een link in de hulp
+if (verderBij >= 0) { W = verderBij; TAB = 'uitleg'; }
 render(); document.fonts?.ready.then(teken);

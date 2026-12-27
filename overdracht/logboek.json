@@ -2065,6 +2065,27 @@
     ]
   },
   {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": null,
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2450
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/vaten.js",
+      "biologie/haarvaten/inhoud.js",
+      "biologie/haarvaten/vragen.js"
+    ]
+  },
+  {
     "id": "hist-nederlands-grammaticalab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Grammatica: alles",
@@ -2654,6 +2675,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "vertering-ijzer",
+    "publicatiedatum": null,
+    "titel": "Vertering: ijzer en zuur",
+    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2454
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/ijzer.js",
+      "biologie/vertering/inhoud.js",
+      "biologie/vertering/vragen.js"
+    ]
+  },
+  {
     "id": "zelf-uitleggen-pilot",
     "publicatiedatum": "2026-12-06",
     "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
@@ -3221,6 +3263,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": null,
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/duurzaam.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/kringlopen/vragen.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-voorlezen",
     "publicatiedatum": "2026-12-06",
     "titel": "Beter voor te lezen en te bedienen zonder muis",
@@ -3786,6 +3849,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-08, GitHub Actions-run 48137462104 (8d9871f01587). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zenuwstelsel-beloning",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: het beloningscentrum",
+    "omschrijving": "Volg wat er in je hersenen gebeurt als je mooie muziek hoort: van gehoorcentrum tot dopamine in het beloningscentrum.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2459
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/beloning.js",
+      "biologie/zenuwstelsel/inhoud.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
   },
   {
     "id": "schakelingenlab-voorwerpen-meetpennen",
@@ -4361,6 +4445,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-10, GitHub Actions-run 48572427038 (4bd55a3bf6e8). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2457
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/dwars.js",
+      "biologie/zintuigen/inhoud.js",
+      "biologie/zintuigen/vragen.js"
+    ]
   },
   {
     "id": "homepage-tegels-gelijk-20261210",
@@ -15013,6 +15118,392 @@
       "aardrijkskunde/vulkanen/index.html",
       "aardrijkskunde/vulkanen/lab.js",
       "aardrijkskunde/vulkanen/inhoud.js"
+    ]
+  },
+  {
+    "id": "uitgelicht-per-vak",
+    "publicatiedatum": null,
+    "titel": "Uitgelichte labs per vak",
+    "omschrijving": "Bij grote vakken zie je bovenaan drie uitgelichte labs. Als je zoekt of filtert, zie je daar alleen de gewone resultaten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html#vak-scheikunde",
+    "type": "verbeterd",
+    "prs": [
+      2352
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "homepage-sneller-laden",
+    "publicatiedatum": null,
+    "titel": "Oefenmateriaal sneller vinden",
+    "omschrijving": "De startpagina gebruikt minder data. Ook bij het zoeken en wisselen van vakken doet de pagina minder dubbel werk.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Website",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      2381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js"
+    ]
+  },
+  {
+    "id": "rijm-en-vorm",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rijm en vorm in gedichten",
+    "omschrijving": "Nieuw lab bij Nederlands: herken eindrijm, het rijmschema (gepaard, gekruist en omarmend), beginrijm, strofen, het kwatrijn en het sonnet. Bij Vrij proberen zet je zelf rijmletters bij echte oude gedichten van onder anderen Heije, Van Alphen en Swarth, in moderne spelling.",
+    "vak": "nederlands",
+    "lab": "nederlands/rijm-en-vorm/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2435
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/rijm-en-vorm/index.html",
+      "nederlands/rijm-en-vorm/data.js"
+    ]
+  },
+  {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": null,
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2444
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/ziekmakers.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
+    "id": "hormonen-signalen",
+    "publicatiedatum": null,
+    "titel": "Hormonen: cyclus en signalen",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2449
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/signalen.js",
+      "biologie/hormonen/inhoud.js",
+      "biologie/hormonen/vragen.js"
+    ]
+  },
+  {
+    "id": "hoogwater-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2437
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/inhoud.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "van-berg-tot-zandkorrel-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Van berg tot zandkorrel: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over verwering, erosie, gletsjers en gesteente. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2436
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/inhoud.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "waterbalans-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Waterbalans en watertekort: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over grondwater, verzilting, stuwdammen en soorten tekort. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2438
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/inhoud.js",
+      "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "de-stad-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2439
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/inhoud.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2441
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/inhoud.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2448
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
+    ]
+  },
+  {
+    "bewijsbestanden": [
+      "gedeeld/taallab.js"
+    ],
+    "id": "frans-spatie-voor-leesteken",
+    "lab": null,
+    "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
+    "onderdeel": "Frans",
+    "prs": [
+      2440
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Franse leestekens met spatie",
+    "type": "verbeterd",
+    "url": "frans/grammatica/index.html",
+    "vak": "frans"
+  },
+  {
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ],
+    "id": "stoffen-officiele-pictogrammen",
+    "lab": null,
+    "omschrijving": "In Stoffen zijn de gevarensymbolen en de meeste veiligheidsborden nu de officiële tekeningen (GHS en ISO 7010), scherp op elk scherm.",
+    "onderdeel": "Stoffen",
+    "prs": [
+      2461
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Officiële gevarensymbolen en borden in Stoffen",
+    "type": "verbeterd",
+    "url": "scheikunde/stoffenlab.html",
+    "vak": "scheikunde"
+  },
+  {
+    "id": "gesteentekringloop-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
+    "omschrijving": "Nieuw lab over gesteente: herken elf gesteenten op foto’s, laat magma snel of langzaam stollen, begraaf klei tot het gneis is, stuur een steen door de kringloop en laat een gebergte opveren.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/gesteentekringloop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2451
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/gesteentekringloop/index.html",
+      "aardrijkskunde/gesteentekringloop/lab.js",
+      "aardrijkskunde/gesteentekringloop/inhoud.js"
+    ]
+  },
+  {
+    "id": "continenten-op-drift-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Continenten op drift (havo/vwo)",
+    "omschrijving": "Nieuw lab over bewegende continenten: draai de aarde en ga terug naar Pangea, zoek het bewijs, volg Nederland vanaf de evenaar, ontdek wat platen snel maakt, maak plooien en slenken en neem de lift naar de aardkern.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/continenten-op-drift/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2462
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/continenten-op-drift/index.html",
+      "aardrijkskunde/continenten-op-drift/lab.js",
+      "aardrijkskunde/continenten-op-drift/inhoud.js"
+    ]
+  },
+  {
+    "id": "zeestromen-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Zeestromen: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wind, warmte, opwelling en de diepe kringloop. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/zeestromen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2442
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/zeestromen/inhoud.js",
+      "aardrijkskunde/zeestromen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "kaarten-lezen-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Kaarten lezen: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over hoogtelijnen, doorsneden en schaal. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2443
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/inhoud.js",
+      "aardrijkskunde/kaarten-lezen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-scheikunde-ronde-7",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes scheikundelabs",
+    "omschrijving": "In Polymeren, Chemie van het leven, Buffers, Amfolyten, Elektrochemie en Redoxreacties staan nu twee knoppen onder bijna elke uitlegstap. Ik snap het nog niet legt de stap anders uit, met een eigen voorbeeld. Leg me meer uit vertelt hoe het verder zit.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2467
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/polymeren/uitleghulp.js",
+      "scheikunde/biochemie/uitleghulp.js",
+      "scheikunde/buffers/uitleghulp.js",
+      "scheikunde/amfolyten/uitleghulp.js",
+      "scheikunde/elektrochemielab/uitleghulp.js",
+      "scheikunde/redox/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "voetafdruk-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Voetafdruk en verborgen water: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over biocapaciteit, soorten water en afwenteling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2445
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/inhoud.js",
+      "aardrijkskunde/voetafdruk/uitleghulp.js"
     ]
   },
   {

@@ -1,7 +1,7 @@
 // Controle van de hulpteksten bij Uitleg (proef, issue #2233). Draai: node bronnen/uitleghulp/controle.mjs [--verslag]
 // Per lab: elke uitlegstap heeft hulp of een reden (`geen`), elke sleutel hoort bij een bestaande stap,
 // elke link wijst naar een bestaand bestand of een bestaande stap, en geen tekst is leeg.
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -28,6 +28,11 @@ const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${m
 const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
+
+/* De drie pagina's van Buffers (gebouwd uit bronnen/buffers/): stappen uit STAPPEN, hulp in een eigen bestand per pagina. */
+const buffers = (naam, pagina, stappen, hulp) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/buffers/${pagina}.html`,
+  stappen: () => alle(stuk(lees(`site/scheikunde/buffers/${stappen}.js`), 'export const STAPPEN=[', '\n];'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/scheikunde/buffers/${hulp}.js`)).HULP });
 
 /* Labs met de uitleg per onderdeel in kern.js (Starten met NaSk en verwante labs): stappen uit UITLEG, hulp uit uitleghulp.js in dezelfde map. */
 const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/index.html`,
@@ -68,7 +73,9 @@ const LABS = [
   { naam: 'Franse teksten door de eeuwen', vak: 'frans', pagina: 'frans/teksten-door-de-eeuwen/index.html',
     stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
-  ...['vulkanen:Vulkanen'].map(x => x.split(':')).map(([map, naam]) => ({ naam, vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`, // labs op fotolab.js: voeg een regel 'map:Naam' toe
+  // aardrijkskundelabs met UITLEG in inhoud.js: elke map met een uitleghulp.js doet vanzelf mee
+  ...readdirSync(resolve(ROOT, 'site/aardrijkskunde')).filter(m => m !== 'platentektonieklab' && ['inhoud.js', 'uitleghulp.js'].every(f => existsSync(resolve(ROOT, 'site/aardrijkskunde', m, f)))).map(map => ({
+    naam: lees(`site/aardrijkskunde/${map}/index.html`).match(/<title>([^|<]*)/)[1].split(':')[0].trim(), vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`,
     stappen: async () => (await laad(`site/aardrijkskunde/${map}/inhoud.js`)).UITLEG.map(u => u.id),
     hulp: async () => (await laad(`site/aardrijkskunde/${map}/uitleghulp.js`)).HULP })),
   { naam: 'Platentektoniek en aardbevingen', vak: 'aardrijkskunde', pagina: 'aardrijkskunde/platentektonieklab/index.html',
@@ -132,6 +139,18 @@ const LABS = [
   sk('Organische naamgeving', 'naamgeving'),
   sk('Organische reacties', 'organische-reacties'),
   sk('Reactiemechanismen', 'reactiemechanismen'),
+  sk('Polymeren', 'polymeren'),
+  sk('Chemie van het leven', 'biochemie'),
+  sk('Redoxreacties', 'redox'),
+  { naam: 'Elektrochemie', vak: 'scheikunde', pagina: 'scheikunde/elektrochemielab/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/elektrochemielab/index.html'), 'const WALK = [', 'const W ='), /\{ id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/elektrochemielab/uitleghulp.js')).HULP },
+  buffers('Buffers', 'index', 'uitleg-ui', 'uitleghulp'),
+  buffers('Buffers: titreren', 'titreren', 'titratie-uitleg', 'titratie-uitleghulp'),
+  buffers('Buffers: buffer in je bloed', 'bloed', 'bloed-uitleg', 'bloed-uitleghulp'),
+  { naam: 'Amfolyten', vak: 'scheikunde', pagina: 'scheikunde/amfolyten/index.html',
+    stappen: async () => (await laad('site/scheikunde/amfolyten/uitleg.js')).uitlegStappen('hco3').map(s => s.id),
+    hulp: async () => (await laad('site/scheikunde/amfolyten/uitleghulp.js')).HULP },
   { naam: 'Water', vak: 'natuurkunde', pagina: 'natuurkunde/waterlab/index.html',
     stappen: () => { const b = lees('site/natuurkunde/waterlab/waterlab.js'); return [...alle(stuk(b, 'const WALKS = {', 'let WI ='), /\{id: '([^']+)', t:/g), ...alle(b, /\{n: '([^']+)', f:/g).map(n => 'neerslag-' + n), ...alle(b, /\{n: '([^']+)', van:/g).map(n => 'overgang-' + n)]; },
     hulp: async () => (await laad('site/natuurkunde/waterlab/uitleghulp.js')).HULP },
@@ -144,6 +163,12 @@ const LABS = [
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },
+  { naam: 'Rijm en vorm in gedichten', vak: 'nederlands', pagina: 'nederlands/rijm-en-vorm/index.html',
+    stappen: () => alle(stuk(lees('site/nederlands/rijm-en-vorm/rijm.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
+    hulp: async () => (await laad('site/nederlands/rijm-en-vorm/uitleghulp.js')).HULP },
+  { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
+    stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
+    hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 

@@ -4,6 +4,7 @@ import {koppelBeeld} from './bloed-oefen-ui.mjs';
 import {maakWerkvormen} from './werkvorm.mjs';
 import {maakStapper} from './stapper.mjs';
 import {STAPPEN} from './bloed-uitleg.mjs';
+import {HULP} from './bloed-uitleghulp.mjs';
 const $=id=>document.getElementById(id);
 const rustig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vrij=()=>(document.body.dataset.werkvorm||'proberen')==='proberen';
@@ -31,11 +32,11 @@ function toonBeeld({g,co2=0,pO2=80,hbPh=740,naar,naarPh,hb=false}){
 }
 const oefenBeeld=koppelBeeld(toonBeeld);
 let eigen=null;
-const uitleg=maakStapper({stappen:STAPPEN,zichtbaar:()=>werk.nu()==='uitleg',beeld:s=>{if(werk.nu()==='uitleg')toonBeeld(s);}});
+const uitleg=maakStapper({stappen:STAPPEN,hulp:HULP,zichtbaar:()=>werk.nu()==='uitleg',beeld:s=>{if(werk.nu()==='uitleg')toonBeeld(s);}});
 const werk=maakWerkvormen((nieuw,oud)=>{
   stop();if(nieuw!=='uitleg')uitleg.stop();
   if(oud==='proberen'||oud===null)eigen={stand:leesStand(),g:gekozen()};
   if(nieuw==='uitleg')uitleg.toon();else if(nieuw==='oefenen')oefenBeeld();
   else if(oud){$('hb-figuur').hidden=true;zetStand(eigen.stand);kies(eigen.g);}
 });
-werk.begin();
+if(uitleg.hervat())werk.kies('uitleg');else werk.begin();
