@@ -69,6 +69,18 @@ export function getallenlijn({x = 24, b = 352, y = 140, min = 0, max = 10, per =
  return {pos, items:uit, y};
 }
 
+/** Grafiek met assen: {X, Y, items, punt, lijn}. X(v) en Y(v) geven de plek op het vel; de rest staat bij `grafiek` in beelden.mjs. */
+export function assenstelsel({x = 50, y = 24, b = 300, h = 150, minx = 0, maxx = 10, miny = 0, maxy = 10, id = 'as', ...rest} = {}){
+ const X = v => x + (v - minx) / (maxx - minx) * b, Y = v => y + h - (v - miny) / (maxy - miny) * h;
+ return {X, Y, items:[{soort:'grafiek', id, x, y, b, h, minx, maxx, miny, maxy, letter:16, ...rest}],
+  punt:(pid, px, py, extra = {}) => stip(pid, X(px), Y(py), {straal:7, ...extra}),
+  lijn:(lid, [ax, ay], [bx, by], {groei = false, ...extra} = {}) => ({soort:'lijn', id:lid, x1:X(ax), y1:Y(ay), x2:X(bx), y2:Y(by), ...(groei ? {begin:{x2:X(ax), y2:Y(ay), zicht:1}} : {}), ...extra})};
+}
+/** Tabel van losse cellen: rijen = [[kop, w1, w2, …], …]. f(rij, kolom) geeft per cel de extra's (kleur, tint, fase). */
+export function tabel(id, x, y, rijen, {kop = 44, cel = 48, h = 34, letter = 18, f = () => ({})} = {}){
+ return rijen.flatMap((rij, r) => rij.map((t, k) => ({soort:'stuk', id:`${id}${r}-${k}`, x:x + (k ? kop + (k - 1) * cel : 0), y:y + r * h, b:k ? cel : kop, h, lijn:1.5, kleur:k ? 0 : .35, t:String(t), letter, ...f(r, k)})));
+}
+
 /** Een fiche op (x, y). */
 export const stip = (id, x, y, extra = {}) => ({soort:'fiche', id, x, y, straal:9, kleur:1, ...extra});
 

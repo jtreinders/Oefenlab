@@ -113,8 +113,10 @@ export default {
   uitleg: 'Vervang x door het gegeven getal. Reken daarna uit in de goede volgorde: eerst machten (zoals x²), dan keer en delen, dan plus en min.',
   voorbeeld: 'Gebruik y = 2,5 × x² − 6. Wat is y bij x = 4?',
   stappen: [
-   'x² = 4² = 16.',
-   '2,5 × 16 = 40.',
+   'Zet 4 op de plek van x: y = 2,5 × 4² − 6.',
+   'Eerst de macht: 4² = 4 × 4 = 16.',
+   'Dan keer: 2,5 × 16 is twee en een half vierkant. 16 + 16 + 8 = 40.',
+   'Dan min: haal er 6 af.',
    '40 − 6 = 34. Dus y = 34.'
   ],
   valkuil: 'Reken niet eerst 2,5 × 4 en daarna het kwadraat. Het kwadraat hoort alleen bij x.',
@@ -128,8 +130,10 @@ export default {
   uitleg: 'Neem twee paren. Deel de verandering van y door de verandering van x. Dat is a. Vul daarna één paar in om b te vinden: b = y − a × x.',
   voorbeeld: 'Voor 4 uur huur betaal je 20 euro. Voor 8 uur betaal je 36 euro. Schrijf de regel.',
   stappen: [
-   'De verandering is 36 − 20 = 16 euro bij 8 − 4 = 4 uur. a = 16 : 4 = 4 euro per uur.',
-   'b = 20 − 4 × 4 = 4 euro vaste kosten.',
+   'Zet de twee paren als punten in een grafiek: (4; 20) en (8; 36).',
+   'Kijk naar de verandering. Er komt 8 − 4 = 4 uur bij en 36 − 20 = 16 euro.',
+   'Verdeel de 16 euro over die 4 uur: 16 : 4 = 4 euro per uur. Dat is a.',
+   'Loop met dezelfde stappen terug naar 0 uur. 20 − 4 × 4 = 4 euro. Dat zijn de vaste kosten: b.',
    'De regel is y = 4 × x + 4. Controle bij 8 uur: 4 × 8 + 4 = 36.'
   ],
   valkuil: 'a is niet 20 : 4 = 5. Dan vergeet je de vaste kosten. Gebruik de verandering tussen twee paren.',
@@ -143,9 +147,11 @@ export default {
   uitleg: 'Maak eerst een tabel: vul een paar x-waarden in de regel in. Kies een schaal waarop alle waarden passen. Zet de punten in het assenstelsel. Trek een rechte lijn door de punten.',
   voorbeeld: 'Teken y = 3 × x + 4 voor x = 2, 3, 5 en 8.',
   stappen: [
-   'Tabel: bij x = 2 is y = 10, bij 3 is y = 13, bij 5 is y = 19, bij 8 is y = 28.',
-   'De grootste y is 28. Kies op de y-as bijvoorbeeld stappen van 5.',
-   'Zet de vier punten en trek een rechte lijn erdoor.'
+   'Maak eerst de tabel. Bij x = 2 is y = 10, bij 3 is y = 13, bij 5 is y = 19 en bij 8 is y = 28.',
+   'Kijk naar de grootste y: 28. Teken de y-as tot 30, met stappen van 5.',
+   'Zet het eerste punt. Ga 2 opzij en dan 10 omhoog.',
+   'Doe hetzelfde met de andere drie punten.',
+   'Trek een rechte lijn door de punten. Ligt een punt ernaast? Dan zit er een rekenfout in de tabel.'
   ],
   valkuil: 'Liggen de punten niet op één rechte lijn? Dan heb je een rekenfout in de tabel. Controleer de punten die afwijken.',
   oefenen: 'Je berekent een tabel, kiest een schaal, plaatst de punten en kiest twee punten voor de lijn. Op hogere niveaus is a negatief.',

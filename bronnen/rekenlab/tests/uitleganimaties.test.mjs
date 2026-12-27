@@ -131,6 +131,22 @@ test('machten, schatten en meten: aantallen en maten in het beeld kloppen', () =
  const v = A('rk-1024')[3].items.find(it => it.id === 'veld'); assert.equal(Math.round(v.b / 5.6) * Math.round(v.h / 5.6), 1024);
 });
 
+test('formules en vergelijkingen: punten, tabellen en aantallen kloppen met de formule', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes;
+ // Alle fiches [x, y] op een grafiek, teruggerekend uit hun plek op het vel.
+ const punten = (s, begin) => { const g = s.items.find(it => it.soort === 'grafiek'); return s.items.filter(it => it.soort === 'fiche' && begin.test(it.id)).map(it => [(it.x - g.x) / g.b * (g.maxx - g.minx), (g.y + g.h - it.y) / g.h * (g.maxy - g.miny)].map(v => Math.round(v * 100) / 100)); };
+ const volgt = (s, begin, f, aantal, naam) => { const p = punten(s, begin); assert.equal(p.length, aantal, naam); p.forEach(([x, y]) => assert.equal(y, f(x), `${naam} bij x = ${x}`)); };
+ [2, 3, 4, 5].forEach((i, k) => assert.equal(n(B('c.formula')[i], /^(a\d+-|vier)/), [10, 13, 19, 28][k]));
+ volgt(B('c.graph')[5], /^p/, x => 3 * x + 4, 4, 'c.graph'); volgt(B('rk.b.009')[5], /^p/, x => 4 * x + 4, 3, 'rk.b.009'); volgt(B('rk.b.014')[5], /^q/, x => 2 + 3 * x, 3, 'rk.b.014');
+ [1, 2, 3, 4].forEach(i => { volgt(B('rk.b.015')[i], /^pa/, x => 2 * x, 1, 'tarief A'); volgt(B('rk.b.015')[i], /^pb/, x => 3 + x, 1, 'tarief B'); });
+ volgt(A('rk-spaarpot')[3], /^q/, x => 6 + 2 * x, 4, 'spaarpot'); assert.deepEqual(A('rk-spaarpot').map(s => n(s, /^m\d/)), [6, 8, 10, 12]);
+ assert.deepEqual([2, 3, 5].map(i => n(B('rk.b.008')[i], /^h\d/)), [16, 40, 34]);
+ assert.deepEqual([0, 2, 4, 5].map(i => [n(B('rk.b.035')[i], /^l\d/), n(B('rk.b.035')[i], /^r\d/, true)]), [[4, 19], [0, 15], [0, 5], [4, 19]]);
+ const k = B('rk.b.036')[4].items, breed = id => k.filter(it => id.test(it.id)).reduce((t, it) => t + it.b, 0); assert.equal(breed(/^(v|u\d)$/), breed(/^b$/));
+ assert.deepEqual([1, 2].map(i => [n(B('rk.b.038')[i], /^d\d/), n(B('rk.b.038')[i], /^a\d/)]), [[3, 6], [3, 6]]);
+ assert.deepEqual([1, 2].map(i => [n(A('rk-terrassen')[i], /^t\d/), n(A('rk-terrassen')[i], /^g\d/)]), [[18, 0], [18, 36]]);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

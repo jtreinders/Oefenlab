@@ -388,7 +388,7 @@ function cilinder(it){
 
 // Grafiek met assen, streepjes, reeksen (lijnen), staven en afleeslijnen.
 function grafiek(it){
- const {x=90,y=40,b=420,h=160,minx=0,maxx=10,miny=0,maxy=10,stapx=1,stapy=1,xnaam='',ynaam='',reeksen=[],staven=[],lezen=[],punten=[],labelsy=true,labelsx=true,xlabels=null,zicht=1} = it;
+ const {x=90,y=40,b=420,h=160,minx=0,maxx=10,miny=0,maxy=10,stapx=1,stapy=1,xnaam='',ynaam='',reeksen=[],staven=[],lezen=[],punten=[],labelsy=true,labelsx=true,xlabels=null,letter=14,zicht=1} = it;
  const X = v => x + (v - minx) / (maxx - minx) * b, Y = v => y + h - (v - miny) / (maxy - miny) * h;
  const getal = v => String(Math.round(v * 100) / 100).replace('.', ',');
  const ax = Y(Math.min(Math.max(0, miny), maxy)), ay = X(Math.min(Math.max(0, minx), maxx));
@@ -401,11 +401,11 @@ function grafiek(it){
  }
  s += `<line class="sb-as" x1="${r(x)}" y1="${r(ax)}" x2="${r(x + b + 10)}" y2="${r(ax)}"/><line class="sb-as" x1="${r(ay)}" y1="${r(y + h)}" x2="${r(ay)}" y2="${r(y - 8)}"/>`;
  if(labelsx) for(const [v, t] of (xlabels || (() => { const l = []; for(let v = minx; v <= maxx + 1e-9; v += stapx) l.push([v, getal(v)]); return l; })())){
-  s += `<line class="sb-as" x1="${r(X(v))}" y1="${r(ax)}" x2="${r(X(v))}" y2="${r(ax + 5)}"/><text class="sb-klein" x="${r(X(v))}" y="${r(ax + 20)}" text-anchor="middle" style="font-size:14px">${esc(t)}</text>`;
+  s += `<line class="sb-as" x1="${r(X(v))}" y1="${r(ax)}" x2="${r(X(v))}" y2="${r(ax + 5)}"/><text class="sb-klein" x="${r(X(v))}" y="${r(ax + 20)}" text-anchor="middle" style="font-size:${letter}px">${esc(t)}</text>`;
  }
- if(labelsy) for(let v = miny; v <= maxy + 1e-9; v += stapy) s += `<text class="sb-klein" x="${r(ay - 8)}" y="${r(Y(v) + 5)}" text-anchor="end" style="font-size:14px">${getal(v)}</text>`;
- if(xnaam) s += `<text class="sb-klein" x="${r(x + b + 14)}" y="${r(ax + 5)}" style="font-size:14px">${esc(xnaam)}</text>`;
- if(ynaam) s += `<text class="sb-klein" x="${r(ay + 8)}" y="${r(y - 10)}" style="font-size:14px">${esc(ynaam)}</text>`;
+ if(labelsy) for(let v = miny; v <= maxy + 1e-9; v += stapy) s += `<text class="sb-klein" x="${r(ay - 8)}" y="${r(Y(v) + 5)}" text-anchor="end" style="font-size:${letter}px">${getal(v)}</text>`;
+ if(xnaam) s += `<text class="sb-klein" x="${r(x + b + 14)}" y="${r(ax + 5)}" style="font-size:${letter}px">${esc(xnaam)}</text>`;
+ if(ynaam) s += `<text class="sb-klein" x="${r(ay + 8)}" y="${r(y - 10)}" style="font-size:${letter}px">${esc(ynaam)}</text>`;
  for(const {punten: pp = [], nadruk, stippen, stippel} of reeksen){
   if(pp.length > 1) s += `<path class="${nadruk ? 'sb-lijnnadruk' : stippel ? 'sb-hulplijn sb-stippel' : 'sb-grafieklijn'}" d="${pp.map(([a, c], i) => `${i ? 'L' : 'M'}${r(X(a))} ${r(Y(c))}`).join(' ')}"/>`;
   if(stippen) for(const [a, c] of pp) s += `<circle class="sb-punt" cx="${r(X(a))}" cy="${r(Y(c))}" r="5"/>`;
@@ -489,6 +489,12 @@ function snede(it){
  return `<g opacity="${r2(zicht)}"><line class="sb-as" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}"/><line class="sb-snede" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" style="opacity:${r2(nadruk)}"/></g>`;
 }
 
+// Rechte lijn in kleur 1, 2 of 3, bijvoorbeeld in een grafiek. Laat hem groeien met begin:{x2, y2, zicht:1}.
+function lijn(it){
+ const {x1=0,y1=0,x2=0,y2=0,tint=1,dik=4,stippel=0,zicht=1} = it;
+ return `<line class="sb-sprong${tintklas(tint)}${stippel ? ' sb-stippel' : ''}" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" style="stroke-width:${r(dik)}" stroke-linecap="round" opacity="${r2(zicht)}"/>`;
+}
+
 // Stippellijn om een groep: een rechthoek, of een ring als er een straal is.
 function kader(it){
  const {x=0,y=0,b=100,h=60,cx=0,cy=0,straal=0,zicht=1} = it;
@@ -542,7 +548,7 @@ function poppetje(it){
  return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul${tintklas(tint)}" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
 }
 
-export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, hop, thermometer, vat, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
+export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, hop, lijn, thermometer, vat, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
@@ -570,7 +576,7 @@ const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...
 
 // Waarden die een item heeft als ze er niet bij staan. Zonder deze lijst springt zo'n waarde pas aan het eind van de overgang.
 const VORM = {tint:1, rand:1, wit:1}, LETTERS = {vlak:0, nadruk:false, grootte:22};
-const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, hop:{tint:1}, vat:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
+const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, hop:{tint:1}, lijn:{tint:1}, vat:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
 function mengItem(a, b, t){
  const van = {...STANDAARD[a.soort], ...a}, naar = {...STANDAARD[b.soort], ...b}, uit = mengWaarde(van, naar, t);
  // Kleuren lopen niet in elkaar over: halverwege wisselen ze.
