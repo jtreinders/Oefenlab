@@ -14051,5 +14051,26 @@
     "bewijsbestanden": [
       "natuurkunde/warmtelab/index.html"
     ]
+  },
+  {
+    "id": "natuurkunde-drie-oefentoetsen",
+    "publicatiedatum": null,
+    "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
+    "omschrijving": "Test jezelf over warmte, energie en vermogen, en drijven en vloeistofdruk. Voor basis, kader en tl. Bij een fout zie je wat er misging.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2594
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/warmte.vragen.js",
+      "toetslab/banken/energie-en-vermogen.vragen.js",
+      "toetslab/banken/drijven-en-vloeistofdruk.vragen.js"
+    ]
   }
 ]

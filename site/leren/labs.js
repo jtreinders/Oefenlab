@@ -178,6 +178,15 @@ window.LEREN_LABS = [
   { id: 'magnetismelab', titel: 'Magnetisme', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
     banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
 
+  { id: 'warmtelab', titel: 'Warmte', vak: 'natuurkunde', bestand: '../natuurkunde/warmtelab/index.html', oefen: 'tab',
+    banken: [{ bank: 'warmte', ld: ['temperatuur', 'transport', 'isoleren', 'fasen', 'uitzetten', 'bimetaal', 'kelvin'] }] },
+
+  { id: 'energielab', titel: 'Energie en vermogen', vak: 'natuurkunde', bestand: '../natuurkunde/energielab/index.html', oefen: 'tab',
+    banken: [{ bank: 'energie-en-vermogen', ld: ['omzetten', 'vermogen', 'energie', 'kosten', 'pui', 'rendement'] }] },
+
+  { id: 'drijvenlab', titel: 'Drijven en zinken', vak: 'natuurkunde', bestand: '../natuurkunde/drijvenlab/index.html', oefen: 'tab',
+    banken: [{ bank: 'drijven-en-vloeistofdruk', ld: ['dichtheid', 'drijven', 'diep', 'duikboot', 'druk', 'kracht'] }] },
+
   { id: 'spectrumlab', titel: 'Spectrum van waterstof', vak: 'natuurkunde', bestand: '../natuurkunde/spectrumlab/', oefen: 'hash',
     banken: [{ bank: 'spectrum', ld: ['niveaus', 'foton', 'golflengte', 'gebied', 'reeksen', 'absorptie', 'eenheden'] }] },
 
