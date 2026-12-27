@@ -1,6 +1,14 @@
 /* Elektrochemie — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { brugAnimatie } from './zoutbrug.js';
+import { balkAnimatie } from './energiebalk.js';
+
+/* Animaties (issue #2266). Dezelfde stoffen en getallen als in de hulpteksten hieronder. */
+brugAnimatie('alleen-draad', { brug: false, links: { metaal: 'nikkel', ion: 'Ni²⁺' }, rechts: { metaal: 'koper', ion: 'Cu²⁺' } });
+brugAnimatie('met-zoutbrug', { brug: true, links: { metaal: 'cadmium', ion: 'Cd²⁺' }, rechts: { metaal: 'kobalt', ion: 'Co²⁺' } });
+balkAnimatie('energiebalk', { start: 100, rendement: [.9, .3] });
+
 export const HULP = {
   'e-halfcellen': {
     snap: `<p>Leg je zink direct in een oplossing met koperionen, dan springen de elektronen meteen over. De reactie verloopt en de vloeistof wordt een beetje warm. Aan die elektronen heb je niets.</p>
@@ -33,6 +41,7 @@ export const HULP = {
   'e-draad': {
     snap: `<p>Tel mee wat er in de bakjes gebeurt. Stel dat drie nikkelatomen reageren.</p>
 <ol><li>Er gaan 3 Ni²⁺ de oplossing in. Er vertrekken 6 elektronen door de draad.</li><li>De oplossing krijgt een lading van 6+.</li><li>In het andere bakje verdwijnen positieve ionen. Daar blijven negatieve ionen over.</li></ol>
+<div data-uh-anim="alleen-draad"></div>
 <p>De positieve oplossing trekt de volgende elektronen terug. De negatieve oplossing duwt ze weg. Er komt dus geen elektron meer over.</p>
 <p>Een draad alleen is een halve kring. Stroom loopt alleen in een gesloten kring.</p>`,
     meer: `<p>Hoeveel lading is er nodig om de stroom te stoppen? Onvoorstelbaar weinig. Haal je uit een bekerglas een miljardste mol elektronen weg zonder dat er ionen bij komen, dan zou de spanning al oplopen tot meer dan een miljoen volt. Zo sterk trekken ladingen aan elkaar.</p>
@@ -42,6 +51,7 @@ export const HULP = {
     snap: `<p>Positieve ionen naar de positieve elektrode: dat klinkt vreemd, want gelijke ladingen stoten elkaar af. Kijk daarom niet naar de elektrode, maar naar de <b>oplossing</b>.</p>
 <p>Een voorbeeld: cadmium en kobalt, met natriumsulfaat in de zoutbrug.</p>
 <ul><li>Bij kobalt verdwijnt Co²⁺ uit de oplossing. Er blijft SO₄²⁻ over. Daar is iets positiefs nodig: Na⁺.</li><li>Bij cadmium komt er Cd²⁺ bij. Daar is iets negatiefs nodig: SO₄²⁻.</li></ul>
+<div data-uh-anim="met-zoutbrug"></div>
 <p>De ionen gaan dus naar de plek waar een tekort is. Elektronen gaan nooit door de zoutbrug. Die gaan alleen door de draad.</p>`,
     meer: `<p>Je kunt niet elk zout gebruiken. De ionen mogen niet reageren met wat er in de bakjes zit. Een zoutbrug met sulfaat past bijvoorbeeld niet bij loodionen: er slaat PbSO₄ neer en de brug raakt verstopt.</p>
 <p>In een echte batterij is geen plaats voor een buis met vloeistof. Daar zit een dunne, poreuze laag tussen de elektroden, doordrenkt met elektrolyt. Die laag houdt de elektroden uit elkaar en laat ionen door. Hoe dunner hij is, hoe makkelijker de ionen erdoor gaan en hoe meer stroom de batterij kan leveren.</p>`,
@@ -102,6 +112,7 @@ export const HULP = {
   'e-kwaliteit': {
     snap: `<p>Volg 100 J door de keten. Stap 1 heeft een rendement van 90%, stap 2 van 30%.</p>
 <ol><li>Na stap 1 is er 90 J over.</li><li>Stap 2 krijgt dus geen 100 J, maar 90 J. Daarvan is 30% nuttig: 27 J.</li><li>Van de 100 J is 27 J over: 27%.</li></ol>
+<div data-uh-anim="energiebalk"></div>
 <p class="uh-som">0,90 × 0,30 = 0,27</p>
 <p>Daarom vermenigvuldig je. Elke stap neemt een deel van wat de vorige <b>overliet</b>.</p>
 <p>Een handige controle: het totaal is altijd kleiner dan het kleinste rendement in de keten.</p>`,
@@ -119,7 +130,17 @@ export const HULP = {
 <p>Die restwarmte kun je wel gebruiken om huizen te verwarmen. Dat heet warmtekrachtkoppeling. Je krijgt dan niet meer elektriciteit, maar gooit minder warmte weg.</p>`,
     voorkennis: [{ stap: 'e-kwaliteit', tekst: 'Stap: Kwaliteit van energie', waarom: 'Daar staat hoe je met rendementen rekent.' }]
   },
-  'e-co2': { geen: 'Twijfel over "duurzame energie is niet schadelijk" ligt bij JT (#2465).' },
+  'e-co2': {
+    snap: `<p>De C/H-verhouding deel je zo uit: aantal C gedeeld door aantal H in de formule. Een voorbeeld:</p>
+<div class="tabelvak"><table><thead><tr><th>stof</th><th>formule</th><th>C/H</th></tr></thead><tbody>
+<tr><td>butaan</td><td>C₄H₁₀</td><td>0,40</td></tr><tr><td>ethyn</td><td>C₂H₂</td><td>1,00</td></tr></tbody></table></div>
+<p>Elke C wordt bij volledige verbranding één CO₂. Elke twee H worden één H₂O. Beide leveren warmte, maar alleen de C geeft CO₂.</p>
+<p>Veel H op weinig C betekent dus: meer warmte uit het deel dat geen CO₂ geeft. Daarom geeft een lage C/H-verhouding minder CO₂ per MJ.</p>`,
+    meer: `<p>Duurzaam betekent niet: zonder gevolgen. Kijk naar de hele levensloop.</p>
+<ul><li>Zonnepanelen en windmolens geven tijdens het draaien geen CO₂. Voor het maken ervan is wel energie nodig.</li><li>Een stuwdam verandert een rivier en zet land onder water.</li><li>Hout stoken geeft meteen CO₂. Pas als er nieuwe bomen groeien, wordt die weer opgenomen. Dat duurt tientallen jaren.</li><li>Voor accu's zijn metalen uit mijnen nodig.</li></ul>
+<p>Een eerlijke vergelijking telt de CO₂ van bouw, gebruik en afbraak op, en deelt door alle energie die het apparaat in zijn leven levert.</p>`,
+    voorkennis: [{ stap: 'e-centrale', tekst: 'Stap: Een elektriciteitscentrale', waarom: 'Daar zie je hoe een hoger rendement brandstof scheelt.' }]
+  },
 
   vervolg: [
     { naar: '../redox/index.html', tekst: 'Redoxreacties', waarom: 'Daar oefen je halfreacties en totaalreacties met meer stoffen.' },

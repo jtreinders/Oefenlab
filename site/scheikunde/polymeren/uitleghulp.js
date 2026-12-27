@@ -1,6 +1,13 @@
 /* Polymeren — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { klapAnimatie } from './openklappen.js';
+import { spaghettiAnimatie } from './spaghetti.js';
+
+/* Animaties (issue #2266). Hetzelfde monomeer en dezelfde vergelijking als in de hulpteksten hieronder. */
+klapAnimatie('openklappen', { naam: 'but-1-een', groep: 'C₂H₅', koolstof: 4 });
+spaghettiAnimatie('spaghetti-visnet');
+
 export const HULP = {
   'p-verestering': {
     snap: `<p>Twee moleculen geven allebei een stukje op. Die stukjes vormen samen water. Op de open plekken koppelen de moleculen.</p>
@@ -23,7 +30,20 @@ export const HULP = {
 <p>Kleine esters ruiken sterk. Dat komt door hun bouw. Een ester heeft geen OH-groep meer. De moleculen kunnen onderling dus geen waterstofbruggen vormen. Ze laten elkaar makkelijk los en verdampen snel. Het zuur waar de ester van komt, houdt zijn moleculen veel beter vast en heeft een hoger kookpunt.</p>`,
     voorkennis: [{ naar: '../naamgeving/index.html', tekst: 'Organische naamgeving', waarom: 'Daar oefen je de stamnamen en uitgangen.' }]
   },
-  'p-hydrolyse': { geen: 'Twijfel over "een zuur of base helpt als katalysator" ligt bij JT (#2465).' },
+  'p-hydrolyse': {
+    snap: `<p>Water splitst in twee stukken: <b>H</b> en <b>OH</b>. Elk deel van de ester krijgt er één. Een voorbeeld: propylbutanoaat.</p>
+<p class="uh-som">C₃H₇–CO–O–C₃H₇ + H–OH → C₃H₇–CO–OH + H–O–C₃H₇</p>
+<ol><li>Zoek de C met de dubbel gebonden O.</li><li>Knip tussen die C en de O ernaast.</li><li>Zet OH aan de C=O. Dat is het zuur: butaanzuur.</li><li>Zet H aan de losse O. Dat is het alkanol: propaan-1-ol.</li></ol>
+<p>Knip je aan de andere kant van de O, dan klopt de C=O-kant niet meer met de naam van het zuur.</p>`,
+    meer: `<p>Een katalysator krijg je aan het eind terug. Kijk of dat zo is:</p>
+<div class="tabelvak"><table><thead><tr><th></th><th>met H⁺</th><th>met OH⁻</th></tr></thead><tbody>
+<tr><td>wat ontstaat er?</td><td>zuur + alkanol</td><td>zuurrestion + alkanol</td></tr>
+<tr><td>krijg je het terug?</td><td>ja</td><td>nee</td></tr>
+<tr><td>afloop</td><td>evenwicht</td><td>loopt af</td></tr></tbody></table></div>
+<p class="uh-som">C₃H₇COOC₃H₇ + OH⁻ → C₃H₇COO⁻ + C₃H₇OH</p>
+<p>OH⁻ is een sterke base en neemt de H⁺ van het zuur over. Het zuurrestion dat overblijft, reageert niet terug met het alkanol. Daarom loopt de reactie met base helemaal af. Zo maakt men zeep uit vet.</p>`,
+    voorkennis: [{ stap: 'p-naam', tekst: 'Stap: De naam van een ester', waarom: 'Daar zoek je de plek waar je knipt.' }]
+  },
   'p-polymeren': {
     snap: `<p>Denk aan een kralenketting. Eén kraal is het <b>monomeer</b>. De ketting is het <b>polymeer</b>. De <b>herhalingseenheid</b> is het stukje dat je steeds opnieuw ziet.</p>
 <p>Niemand tekent duizenden kralen. Je tekent er één, tussen haken, met een n. Die n betekent: dit stuk komt n keer achter elkaar.</p>
@@ -36,6 +56,7 @@ export const HULP = {
     snap: `<p>Teken het monomeer eerst om. Zet de twee C-atomen van de C=C <b>naast elkaar</b>. Alles wat eraan vastzit, teken je erboven en eronder. Bij but-1-een:</p>
 <ol><li>De twee C-atomen van de C=C: CH₂ en CH.</li><li>De rest, C₂H₅, hangt aan de tweede C. Teken hem naar beneden.</li><li>Maak van de dubbele binding een enkele.</li><li>Elke C heeft nu één binding over. Die steekt naar buiten.</li></ol>
 <p class="uh-som">–CH₂–CH(C₂H₅)–</p>
+<div data-uh-anim="openklappen"></div>
 <p>De ruggengraat groeit per monomeer dus met precies twee C-atomen, ook als het monomeer er vier heeft. Tel na afloop: elke C heeft vier bindingen.</p>`,
     meer: `<p>De reactie begint niet vanzelf. Er is een starter nodig: een deeltje met een ongepaard elektron, een radicaal. Dat valt een C=C aan en bindt aan één C-atoom. Het ongepaarde elektron zit daarna op de andere C. Die valt het volgende monomeer aan, en zo verder. In een paar seconden is een keten duizenden eenheden lang.</p>
 <p>Soms pakt het groeiende uiteinde een H-atoom uit het midden van een andere keten. Daar groeit dan een zijtak. Polyetheen met veel zijtakken stapelt slecht en is soepel (folie). Zonder zijtakken is het stijf (kratten).</p>`,
@@ -86,6 +107,7 @@ export const HULP = {
   'p-thermo': {
     snap: `<p>Tel per monomeer hoeveel groepen kunnen reageren.</p>
 <ul><li><b>Twee groepen:</b> een rij. De ketens liggen als gekookte spaghetti los door elkaar. Maak je het warm, dan glijden ze langs elkaar.</li><li><b>Drie of meer:</b> een visnet. Alles zit met atoombindingen aan elkaar vast. Er kan niets glijden.</li></ul>
+<div data-uh-anim="spaghetti-visnet"></div>
 <p>Eén monomeer met drie groepen is genoeg, ook als het andere er maar twee heeft. Op elke plek met een derde groep begint een nieuwe tak.</p>
 <p>Waarom ontleedt een netwerk in plaats van te smelten? Om het vloeibaar te maken moet je atoombindingen breken. Dan is het de stof niet meer.</p>`,
     meer: `<p>Tussen de twee uitersten zit rubber. Natuurrubber bestaat uit losse, sterk gekrulde ketens. Het is plakkerig en rekt blijvend uit. Verhit je het met een beetje zwavel, dan komen er hier en daar dwarsverbindingen. De ketens kunnen nog strekken, maar worden teruggetrokken. Zo ontstaat elastisch rubber voor banden. Met heel veel zwavel wordt het keihard.</p>

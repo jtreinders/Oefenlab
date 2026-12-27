@@ -15600,6 +15600,73 @@
     ]
   },
   {
+    "id": "animaties-scheikunde-hulp-20261227",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: animaties onder de hulpknoppen",
+    "omschrijving": "In zes scheikundelabs zitten nu animaties onder de hulpknoppen. Je ziet bijvoorbeeld waarom een cel een zoutbrug nodig heeft, hoe een buffer als een spons H⁺ opneemt en hoe een polymeerketen groeit. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2478
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/elektrochemielab/zoutbrug.js",
+      "scheikunde/buffers/spons.js",
+      "scheikunde/redox/weegschalen.js",
+      "scheikunde/polymeren/openklappen.js",
+      "scheikunde/amfolyten/vinger.js",
+      "scheikunde/biochemie/telefoonsnoer.js"
+    ]
+  },
+  {
+    "id": "animatie-begint-in-beeld",
+    "publicatiedatum": null,
+    "titel": "Animaties beginnen als je ze ziet",
+    "omschrijving": "Een animatie onder Ik snap het nog niet of Leg me meer uit begint pas als ze in beeld is. Op je telefoon mis je het begin niet meer.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Hulpknoppen in Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2482
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "scheikunde-zes-zinnen",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: betere uitleg in zes labs",
+    "omschrijving": "In zes scheikundelabs is een zin verbeterd die niet helemaal klopte, zoals over hydrolyse met een base. Bij vijf stappen staat nu ook extra hulp.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Polymeren, Amfolyten, Bufferpracticum, Elektrochemie, Bindingen en roosters, Organische naamgeving",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2480
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/polymeren/app.js",
+      "scheikunde/amfolyten/uitleg.js",
+      "scheikunde/buffers/titratie-uitleg.js",
+      "scheikunde/elektrochemielab/index.html",
+      "scheikunde/bindingen/app.js",
+      "scheikunde/naamgeving/app.js"
+    ]
+  },
+  {
     "id": "zintuigen-kringspier",
     "publicatiedatum": null,
     "titel": "Zintuigen: één naam voor de spier rond de lens",

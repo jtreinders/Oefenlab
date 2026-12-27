@@ -25,7 +25,8 @@
 
    Een animatie in een hulptekst: zet `<div data-uh-anim="naam"></div>` in de tekst en registreer
      UitlegHulp.animaties.naam = { duur: 9000, fasen: 4, naam: 'Wat je ziet', teken: t => ({ svg: '<svg …>', tekst: 'toestand in woorden' }) };
-   t loopt van 0 tot 1. De animatie speelt één keer, kan op pauze en opnieuw. Bij "minder beweging" staat ze stil
+   t loopt van 0 tot 1. De animatie speelt één keer, kan op pauze en opnieuw. Ze begint pas als ze voor de helft in beeld is
+   (besluit JT 27-12-2026, #2473); tot dan staat het eerste beeld er al. Bij "minder beweging" staat ze stil
    en bladert de leerling zelf door de fasen.
 
    Terugkomen zonder verlies: een link naar een ander lab onthoudt (alleen in sessionStorage van deze browser) bij welke
@@ -129,7 +130,10 @@
         if (t >= 1) { raf = 0; if (knop('pauze')) knop('pauze').disabled = true; return; }
         raf = requestAnimationFrame(stap);
       };
-      const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; lopend.delete(el); };
+      let kijker = null;   // wacht tot de animatie in beeld komt
+      const nietWachten = () => { if (kijker) { kijker.disconnect(); kijker = null; } };
+      const begin = () => { nietWachten(); if (!raf) { vorige = performance.now(); raf = requestAnimationFrame(stap); } };
+      const stop = () => { nietWachten(); if (raf) cancelAnimationFrame(raf); raf = 0; lopend.delete(el); };
       if (stil) {
         const zet = () => { t = fase / (fasen - 1); teken(); knop('vorige').disabled = fase === 0; knop('volgende').disabled = fase === fasen - 1; };
         knop('vorige').onclick = () => { fase = Math.max(0, fase - 1); zet(); };
@@ -137,8 +141,10 @@
         zet();
       } else {
         knop('pauze').onclick = e => { pauze = !pauze; e.currentTarget.textContent = pauze ? 'Afspelen' : 'Pauzeren'; };
-        knop('opnieuw').onclick = () => { t = 0; pauze = false; knop('pauze').textContent = 'Pauzeren'; knop('pauze').disabled = false; if (!raf) { vorige = performance.now(); raf = requestAnimationFrame(stap); } };
-        vorige = performance.now(); raf = requestAnimationFrame(stap);
+        knop('opnieuw').onclick = () => { t = 0; pauze = false; knop('pauze').textContent = 'Pauzeren'; knop('pauze').disabled = false; begin(); };
+        teken();
+        if ('IntersectionObserver' in window) { kijker = new IntersectionObserver(l => { if (l.some(x => x.intersectionRatio >= .5)) begin(); }, { threshold: .5 }); kijker.observe(doek); }
+        else begin();
       }
       lopend.set(el, { stop });
     });
