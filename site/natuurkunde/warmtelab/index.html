@@ -463,7 +463,7 @@ function vrijBij(volledig=true){
     rijen=[['Eindtemperatuur',`${komma(Math.round(Te*10)/10)} °C`]];
     if(reken()){const Q=V.m1*cb*(V.T1-Te);rijen.push(['Q af (blok)',`${komma(Math.round(Q))} J`],['Q op (water)',`${komma(Math.round(Q))} J`]);}
     cap=[B.f>=1?`${komma(Math.round(Te*10)/10)} °C`:'Warm en koud',B.f>=1?'Blok en water hebben nu dezelfde temperatuur.':'Druk op ▶ om het blok in het water te doen.'];
-    uit=`Warmte gaat van het warme blok naar het koude water, tot ze even warm zijn. ${reken()?`Er gaat niets verloren: wat het blok afgeeft, neemt het water op. <b>${K.formule('balans',NIV)}</b>. Water heeft een grote c (4,18 J/(g·K)), daarom verandert de temperatuur van het water maar weinig.`:'Het water wordt maar een beetje warmer.'}`;
+    uit=`Warmte gaat van het warme blok naar het koude water, tot ze even warm zijn. ${reken()?`Er gaat niets verloren: wat het blok afgeeft, neemt het water op. <b>${K.formule('balans',NIV)}</b>. Water heeft een grote c (${isHV()?'4,18 · 10³ J/(kg·K)':'4,18 J/(g·K)'}), daarom verandert de temperatuur van het water maar weinig.`:'Het water wordt maar een beetje warmer.'}`;
     legenda(reken()?[[WARM,'Q af'],[KOUD,'Q op']]:[]);
   }
   if(s.id==='smelten'){
@@ -506,7 +506,7 @@ const WALK=[
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
-const pTekst=w=>w.t==='Warmte berekenen'?`Hoeveel warmte nodig is, hangt af van de massa, de stof en de temperatuurstijging: <b>${K.formule('warmte',NIV)}</b> (Binas ${K.BINAS.warmte[NIV]}). Voorbeeld: ${isHV()?'0,5 kg water van 20 naar 60 °C: Q = 4,18 · 10³ · 0,5 · 40 = 83 600 J.':'500 g water van 20 naar 60 °C: Q = 500 · 4,18 · 40 = 83 600 J.'}`:w.p;
+const pTekst=w=>w.t==='Warmte berekenen'?`Hoeveel warmte nodig is, hangt af van de massa, de stof en de temperatuurstijging: <b>${K.formule('warmte',NIV)}</b> (Binas ${K.BINAS.warmte[NIV]}). Voorbeeld: ${isHV()?'0,5 kg water van 20 naar 60 °C: Q = 4,18 · 10³ · 0,5 · 40 = 83 600 J.':'500 g water van 20 naar 60 °C: Q = 500 · 4,18 · 40 = 83 600 J.'}`:w.id==='soortelijke-warmte'&&isHV()?w.p.replace('1 gram','1 kilogram'):w.p;
 function renderUitleg(){
   const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>

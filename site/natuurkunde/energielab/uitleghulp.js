@@ -60,7 +60,10 @@ export const HULP = {
   spanning: {
     snap: `<p>Zie elke coulomb lading als een koerier met een rugzak vol energie. De <b>spanning</b> zegt hoeveel joule er in <b>elke</b> rugzak zit. De <b>stroomsterkte</b> zegt hoeveel koeriers er per seconde langskomen.</p><div data-uh-anim="en-rugzak"></div><p class="uh-som">ΔE = 6 × 3 = 18 J</p>`
   },
-  wind: { geen: 'twijfelpunt over de woorden "twee keer zoveel wind", voorgelegd aan JT (#2512); tot dan geen hulp' },
+  wind: {
+    snap: `<p>Waarom acht keer, en niet twee keer? De snelheid telt op twee plekken mee.</p><ol><li><b>Meer lucht.</b> Bij een twee keer zo hoge snelheid komt er elke seconde twee keer zoveel lucht door de wieken.</li><li><b>Meer energie per kilogram.</b> De bewegingsenergie is ½ · m · v². Elke kilogram lucht heeft dus 2 × 2 = 4 keer zoveel energie.</li></ol><p class="uh-som">2 × 4 = 8 keer zoveel vermogen</p><p>Bij een drie keer zo hoge snelheid is het 3 × 9 = 27 keer zoveel.</p>`,
+    meer: `<p>Een windmolen kan nooit alle energie uit de wind halen. Dan zou de lucht achter de wieken stilstaan en kon er geen nieuwe lucht meer bij.</p><p>De natuurkundige Betz rekende in 1919 uit dat een molen hoogstens <b>59%</b> van het windvermogen kan benutten. Moderne windturbines halen ongeveer 45 tot 50%.</p>`
+  },
   vervolg: [
     { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Zie hoe de energie van de centrale bij jou thuis komt.' },
     { naar: '../../techniek/duurzame-energielab/index.html', tekst: 'Zonnepanelen, wind en waterstof', waarom: 'Zie hoe je zelf stroom opwekt en opslaat.' }
