@@ -63,10 +63,20 @@ test('de z geldt voor de oxidator; een reductor heeft geen zuur nodig (#2465)', 
   assert.equal(b(['h2o2', 'ki']).verloopt, false, 'als oxidator heeft H₂O₂ wel zuur nodig');
   /* OH⁻ en H⁺ aan dezelfde kant worden samen water */
   assert.equal(b(['kmno4', 'so2']).tot.vgl, '2 MnO₄⁻ + 2 H₂O + 3 SO₂ → 2 MnO₂ + 3 SO₄²⁻ + 4 H⁺');
-  /* water doet alleen in zuur milieu als reductor mee */
+  /* water doet niet als reductor mee, ook niet in zuur milieu (#2531) */
   for (const x of ['nacl', 'water', 'broomwater', 'chloorwater']) { assert.equal(b(['chloorwater', x]).verloopt, false, x); assert.ok(M.waterWeggelaten(b(['chloorwater', x]))); }
   assert.equal(M.waterWeggelaten(b(['broomwater', 'nacl'])), false);
-  for (const a of M.OPLOSSINGEN) for (const c of M.OPLOSSINGEN) { const x = b([a.id, c.id]); if (!x.d.includes('H⁺')) assert.ok(!x.reds.some(h => h.red === 'H₂O' && h.ox === 'O₂')); if (x.verloopt) for (const k of [x.tot.links, x.tot.rechts]) assert.ok(!(k.some(y => y[1] === 'H⁺') && k.some(y => y[1] === 'OH⁻')), x.tot.vgl); }
+  for (const a of M.OPLOSSINGEN) for (const c of M.OPLOSSINGEN) { const x = b([a.id, c.id]); assert.ok(!x.reds.some(h => h.red === 'H₂O' && h.ox === 'O₂')); if (x.verloopt) for (const k of [x.tot.links, x.tot.rechts]) assert.ok(!(k.some(y => y[1] === 'H⁺') && k.some(y => y[1] === 'OH⁻')), x.tot.vgl); }
+});
+
+test('geen reactie met water zelf; zilverionen met een halogenide geven een neerslag (#2531)', () => {
+  const b = ids => M.beoordeel(M.deeltjesVan(ids));
+  for (const id of ['kmno4z', 'dichromaat', 'h2o2z', 'chloorwater', 'jood', 'hno3']) { const x = b([id, 'water']); assert.ok(!x.verloopt || x.red.red !== 'H₂O', id); }
+  assert.equal(b(['kmno4z', 'water']).verloopt, false); assert.ok(M.waterWeggelaten(b(['kmno4z', 'water'])));
+  assert.equal(M.waterWeggelaten(b(['kmno4z', 'fe2'])), false, 'geen melding als er een betere reductor is');
+  assert.ok(M.TABEL.some(h => h.red === 'H₂O' && M.kanRed(h, ['F₂', 'H₂O'])), 'fluor reageert wel met water');
+  const ki = b(['agno3', 'ki']); assert.equal(ki.verloopt, false); assert.equal(ki.tot, null); assert.ok(ki.doorNeerslag); assert.equal(ki.neerslag.vgl, 'Ag⁺ + I⁻ → AgI');
+  assert.equal(b(['agno3', 'kbr']).neerslag.zout, 'AgBr'); assert.equal(b(['agno3', 'nacl']).neerslag.zout, 'AgCl'); assert.equal(b(['agno3', 'cu']).neerslag, null);
 });
 
 test('generatoren', () => {

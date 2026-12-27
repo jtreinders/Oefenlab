@@ -14,7 +14,7 @@ export const ENERGIE=[
 ];
 /* Stoffen op de labtafel. ontleed: per energiesoort het resultaat, of niets. */
 export const STOFFEN=[
-  {id:'suiker',naam:'suiker',f:'C₁₂H₂₂O₁₁',org:true,fase:'s',ontleed:{warmte:{schema:'suiker(s) → koolstof(s) + water(g) + brandbare walm(g)',prod:['koolstof','water','brandbare walm'],versch:['verandering van kleur','verandering van geur','rook']}}},
+  {id:'suiker',naam:'suiker',f:'C₁₂H₂₂O₁₁',org:true,fase:'s',ontleed:{warmte:{schema:'suiker(s) → koolstof(s) + water(g) + brandbare walm',prod:['koolstof','water','brandbare walm'],versch:['verandering van kleur','verandering van geur','rook']}}},
   {id:'hout',naam:'hout',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'hout(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
   {id:'brood',naam:'brood',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'brood(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
   {id:'papier',naam:'papier',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'papier(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
@@ -124,7 +124,7 @@ function l1(){
 /* L2 ontleding of verbranding */
 function l2(){
   const v=kies(['schema','schema','zuurstof','org','stopt']);
-  if(v==='schema'){const sch=kies([['papier(s) → koolstof(s) + water(l) + witte rook','ontleding'],['methaan(g) + zuurstof(g) → koolstofdioxide(g) + water(g)','verbranding'],['hout(s) + zuurstof(g) → verbrandingsproducten','verbranding'],['2 HgO(s) → 2 Hg(l) + O₂(g)','ontleding'],['zwavel(s) + zuurstof(g) → zwaveldioxide(g)','verbranding'],['suiker(s) → koolstof(s) + water(g) + brandbare walm(g)','ontleding']]);
+  if(v==='schema'){const sch=kies([['papier(s) → koolstof(s) + water(l) + witte rook','ontleding'],['methaan(g) + zuurstof(g) → koolstofdioxide(g) + water(g)','verbranding'],['hout(s) + zuurstof(g) → verbrandingsproducten','verbranding'],['2 HgO(s) → 2 Hg(l) + O₂(g)','ontleding'],['zwavel(s) + zuurstof(g) → zwaveldioxide(g)','verbranding'],['suiker(s) → koolstof(s) + water(g) + brandbare walm','ontleding']]);
     return {tag:'ontleding of verbranding',ask:`Reactieschema: ${sch[0]}`,big:'Is dit een ontleding of een verbranding?',beeld:{modus:'labtafel',stof:sch[1]==='ontleding'?'papier':'hout',energie:sch[1]==='ontleding'?'warmte':'vlam',klaar:true},
       stappen:[keuze('Staat er zuurstof voor de pijl?',sch[1]==='verbranding'?'ja':'nee',['ja','nee'],{hint:'Kijk alleen naar de beginstoffen, links van de pijl.'}),
         keuze('Kies het soort reactie.',sch[1],['ontleding','verbranding'],{kern:true,hint:'Ontleding: één beginstof → twee of meer producten. Verbranding: brandstof + zuurstof.'})]};}

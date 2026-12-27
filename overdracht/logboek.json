@@ -16776,5 +16776,44 @@
       "aardrijkskunde/randstad-en-wijk/lab.js",
       "aardrijkskunde/randstad-en-wijk/model.js"
     ]
+  },
+  {
+    "id": "drijven-terug-naar-stap",
+    "publicatiedatum": null,
+    "titel": "Terug bij de juiste stap in Drijven en zinken",
+    "omschrijving": "Ga je vanuit de uitleg naar een ander lab en kom je terug, dan opent Drijven en zinken weer bij de stap waar je was.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/drijvenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2543
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/drijvenlab/index.html"
+    ]
+  },
+  {
+    "id": "2026-12-27-redox-water-neerslag",
+    "publicatiedatum": null,
+    "titel": "Redoxreacties: kloppender in vrij proberen",
+    "omschrijving": "Zilvernitraat met jodide, bromide of chloride geeft nu een neerslag. Water reageert niet meer met aangezuurd permanganaat: die reactie gaat in het echt heel langzaam.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Redoxreacties",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2542
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/model.js",
+      "scheikunde/redox/app.js"
+    ]
   }
 ]

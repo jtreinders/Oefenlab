@@ -358,7 +358,7 @@ function renderUitleg(){const w=WALK[W];
     ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Soorten ontleding</h2><table><thead><tr><th>energie</th><th>naam</th><th>voorbeeld</th></tr></thead><tbody>
-    <tr><td>warmte</td><td>thermolyse</td><td>suiker(s) → koolstof(s) + water(g) + brandbare walm(g)</td></tr>
+    <tr><td>warmte</td><td>thermolyse</td><td>suiker(s) → koolstof(s) + water(g) + brandbare walm</td></tr>
     <tr><td>licht</td><td>fotolyse</td><td>2 AgCl(s) → 2 Ag(s) + Cl₂(g)</td></tr>
     <tr><td>elektrische stroom</td><td>elektrolyse</td><td>2 H₂O(l) → 2 H₂(g) + O₂(g)</td></tr></tbody></table></section>
   <section class="card uitleg"><h2>Aantoningsreacties</h2><table><thead><tr><th>stof</th><th>test of reagens</th><th>positief</th></tr></thead><tbody>${Object.entries(K.AANTONEN).map(([g,[r,p]])=>`<tr><td>${esc(K.GASSEN.find(x=>x.id===g).naam)}</td><td>${esc(r)}</td><td>${esc(p)}</td></tr>`).join('')}</tbody></table>
