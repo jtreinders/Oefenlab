@@ -15689,6 +15689,30 @@
     ]
   },
   {
+    "id": "hulpknoppen-ronde-8",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes labs, met negen nieuwe animaties",
+    "omschrijving": "In Enzymen, Poolvorm en Euler, Vergelijkingen met complexe oplossingen, Stereochemie, Conformaties en Substitutie en eliminatie staan nu twee knoppen onder bijna elke uitlegstap. Je ziet bijvoorbeeld een paraplu die omklapt en een parabool die de as loslaat.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2487
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/enzymen/uitleghulp.js",
+      "wiskunde/poolvorm-euler.html",
+      "wiskunde/complexe-vergelijkingen.html",
+      "hoger-onderwijs/stereolab/uitleghulp.js",
+      "hoger-onderwijs/conformaties/uitleghulp.js",
+      "hoger-onderwijs/reactiemechanismen/uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-hoger-onderwijs-ronde-9",
     "publicatiedatum": null,
     "titel": "Hulpknoppen in vijf labs van Hoger onderwijs",

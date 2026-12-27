@@ -29,6 +29,16 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* Wiskundelabs uit bronnen/wiskundelab/: stappen uit WALKS in lab.js, hulp uit hulp.js in dezelfde map. */
+const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html`,
+  stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
+  hulp: async () => new Function(lees(`bronnen/wiskundelab/labs/${id}/hulp.js`) + ';return HULP;')() });
+
+/* Labs voor het hoger onderwijs met de uitleg in WALK in index.html: hulp uit uitleghulp.js in dezelfde map. */
+const hoger = (naam, map) => ({ naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/hoger-onderwijs/${map}/index.html`), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP });
+
 /* De drie pagina's van Buffers (gebouwd uit bronnen/buffers/): stappen uit STAPPEN, hulp in een eigen bestand per pagina. */
 const buffers = (naam, pagina, stappen, hulp) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/buffers/${pagina}.html`,
   stappen: () => alle(stuk(lees(`site/scheikunde/buffers/${stappen}.js`), 'export const STAPPEN=[', '\n];'), /\{id:'([^']+)',t:/g),
@@ -38,11 +48,6 @@ const buffers = (naam, pagina, stappen, hulp) => ({ naam, vak: 'scheikunde', pag
 const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/index.html`,
   stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
   hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
-
-/* Hoger onderwijs met de uitleg in WALK in index.html (Spectroscopie, Additie, Aromatische substitutie, Orbitalen): hulp uit uitleghulp.js in dezelfde map. */
-const hoger = (naam, map) => ({ naam, vak: 'hoger-onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
-  stappen: () => alle(stuk(lees(`site/hoger-onderwijs/${map}/index.html`), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
-  hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP });
 
 /* Stoffen, Scheidingsmethoden en Meten en eenheden delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
@@ -157,6 +162,14 @@ const LABS = [
   { naam: 'Amfolyten', vak: 'scheikunde', pagina: 'scheikunde/amfolyten/index.html',
     stappen: async () => (await laad('site/scheikunde/amfolyten/uitleg.js')).uitlegStappen('hco3').map(s => s.id),
     hulp: async () => (await laad('site/scheikunde/amfolyten/uitleghulp.js')).HULP },
+  { naam: 'Enzymen', vak: 'scheikunde', pagina: 'scheikunde/enzymen/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/enzymen/index.html'), 'const WALK = [', 'const WK ='), /\{ id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/enzymen/uitleghulp.js')).HULP },
+  wis('Poolvorm en Euler', 'poolvorm-euler'),
+  wis('Vergelijkingen met complexe oplossingen', 'complexe-vergelijkingen'),
+  hoger('Stereochemie', 'stereolab'),
+  hoger('Conformaties', 'conformaties'),
+  hoger('Substitutie en eliminatie', 'reactiemechanismen'),
   hoger('Spectroscopie', 'spectroscopie'),
   hoger('Additie aan alkenen', 'additie'),
   hoger('Aromatische substitutie', 'aromatische-substitutie'),

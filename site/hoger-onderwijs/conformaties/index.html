@@ -91,6 +91,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEG_HULP} from './uitleghulp.js';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -367,17 +369,17 @@ function ringTabel(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
- {t:'Draaien om een enkele binding',b:{modus:'keten',keten:'ethaan',phi:60,weergave:'3d'},p:()=>'Om een enkele C–C-binding kan een molecuul vrij draaien. De verschillende standen die zo ontstaan heten <b>conformaties</b> (<i>conformations</i>). Het blijft hetzelfde molecuul: er breekt geen binding. Een conformatie is dus geen isomeer.'},
- {t:'De Newman-projectie',b:{modus:'keten',keten:'ethaan',phi:60,weergave:'newman'},p:()=>'Kijk recht langs de C–C-binding. Het voorste C-atoom is de punt in het midden; zijn bindingen beginnen in het midden. Het achterste C-atoom is de cirkel; zijn bindingen beginnen aan de rand. De hoek tussen een voorste en een achterste binding heet de <b>tweevlakshoek</b> φ (<i>dihedral angle</i>).'},
- {t:'Ethaan: gestaffeld en verduisterd',b:{modus:'keten',keten:'ethaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Liggen de achterste bindingen precies achter de voorste, dan heet de stand <b>verduisterd</b> (<i>eclipsed</i>). Liggen ze er precies tussen, dan is hij <b>gestaffeld</b> (<i>staggered</i>). Verduisterd ethaan heeft 12 kJ/mol meer energie: drie H↔H-interacties van elk 4,0 kJ/mol. Dat heet <b>torsiespanning</b> (<i>torsional strain</i>).'},
- {t:'Propaan',b:{modus:'keten',keten:'propaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Bij propaan kost de verduisterde stand 14 kJ/mol: twee keer H↔H (2 × 4,0) en één keer H↔CH₃. Dus H↔CH₃ verduisterd kost 14 − 8 = 6,0 kJ/mol.'},
- {t:'Butaan: anti en gauche',b:{modus:'keten',keten:'butaan',phi:60,weergave:'newman',grafiek:true},p:()=>'Bij butaan zijn niet alle gestaffelde standen gelijk. In de <b>anti</b>-stand staan de CH₃-groepen 180° uit elkaar: dat is de laagste energie. In de <b>gauche</b>-stand staan ze 60° uit elkaar: 3,8 kJ/mol hoger, door <b>sterische spanning</b> (<i>steric strain</i>): de groepen zitten elkaar in de weg.'},
- {t:'Butaan: de verduisterde standen',b:{modus:'keten',keten:'butaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Bij 120° is butaan verduisterd: 2 × H↔CH₃ + 1 × H↔H = 2 × 6,0 + 4,0 = 16 kJ/mol. Bij 0° staan de twee CH₃-groepen precies achter elkaar: <b>volledig verduisterd</b>, 19 kJ/mol. Daaruit volgt CH₃↔CH₃ verduisterd = 19 − 2 × 4,0 = 11 kJ/mol. Bij kamertemperatuur draaien de moleculen voortdurend; de meeste zijn op elk moment in de anti-stand.'},
- {t:'Cyclohexaan: de stoel',b:{modus:'ring',ring:'cyclohexaan',axKleur:false},p:()=>'Een vlakke zesring zou hoeken van 120° hebben en verduisterde H-atomen. Cyclohexaan is niet vlak, maar vormt een <b>stoel</b> (<i>chair conformation</i>). Alle hoeken zijn dan ongeveer 111° en alle H-atomen staan gestaffeld. Daardoor heeft de stoel bijna geen spanning.'},
- {t:'Axiaal en equatoriaal',b:{modus:'ring',ring:'cyclohexaan',axKleur:true},p:()=>'Elk C-atoom heeft twee H-atomen. De ene staat evenwijdig aan de as van de ring: <b>axiaal</b> (paars). De andere wijst schuin naar buiten, rond de "evenaar": <b>equatoriaal</b> (groenblauw). De axiale posities wijzen om en om omhoog en omlaag.'},
- {t:'Omklappen',b:{modus:'ring',ring:'methyl',axKleur:true,klap:true},p:()=>'De ring kan <b>omklappen</b> (<i>ring-flip</i>) naar de andere stoel. Daarbij breekt geen binding. Elke axiale positie wordt equatoriaal en omgekeerd. Een groep die boven zit, blijft boven. (De overgang in het beeld is schematisch: de echte route loopt via andere vormen.)'},
- {t:'Eén groep: 1,3-diaxiale spanning',b:{modus:'ring',ring:'methyl',axKleur:true,s:1},p:()=>{const v=K.vergelijk(K.ring('methyl'));return `Staat CH₃ axiaal, dan zit hij dicht bij de axiale H-atomen op C3 en C5: twee <b>1,3-diaxiale interacties</b> van elk 3,8 kJ/mol (net als gauche-butaan). Equatoriaal is dus ${kJ(v.dE)} stabieler. Met ΔE = −RT ln K volgt: bij 25 °C staat in ongeveer ${Math.round(v.procent)} % van de moleculen CH₃ equatoriaal. Hoe groter de groep, hoe groter de spanning (tabel 4.1).`;}},
- {t:'Twee groepen: cis en trans',b:{modus:'ring',ring:'trans12',axKleur:true,s:1},p:()=>'Bij twee groepen tel je alle spanning op, voor allebei de stoelen. <b>trans-1,2-dimethylcyclohexaan</b>: in de ene stoel staan beide CH₃ axiaal (4 × 3,8 = 15,2 kJ/mol), in de andere beide equatoriaal, met alleen een gauche-interactie tussen de CH₃-groepen (3,8). Verschil 11,4 kJ/mol: bijna alles is diequatoriaal. Bij <b>cis</b>-1,2 staat in beide stoelen één groep axiaal: ze zijn even stabiel.'},
+ {id:'cf-draaien',t:'Draaien om een enkele binding',b:{modus:'keten',keten:'ethaan',phi:60,weergave:'3d'},p:()=>'Om een enkele C–C-binding kan een molecuul vrij draaien. De verschillende standen die zo ontstaan heten <b>conformaties</b> (<i>conformations</i>). Het blijft hetzelfde molecuul: er breekt geen binding. Een conformatie is dus geen isomeer.'},
+ {id:'cf-newman',t:'De Newman-projectie',b:{modus:'keten',keten:'ethaan',phi:60,weergave:'newman'},p:()=>'Kijk recht langs de C–C-binding. Het voorste C-atoom is de punt in het midden; zijn bindingen beginnen in het midden. Het achterste C-atoom is de cirkel; zijn bindingen beginnen aan de rand. De hoek tussen een voorste en een achterste binding heet de <b>tweevlakshoek</b> φ (<i>dihedral angle</i>).'},
+ {id:'cf-ethaan',t:'Ethaan: gestaffeld en verduisterd',b:{modus:'keten',keten:'ethaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Liggen de achterste bindingen precies achter de voorste, dan heet de stand <b>verduisterd</b> (<i>eclipsed</i>). Liggen ze er precies tussen, dan is hij <b>gestaffeld</b> (<i>staggered</i>). Verduisterd ethaan heeft 12 kJ/mol meer energie: drie H↔H-interacties van elk 4,0 kJ/mol. Dat heet <b>torsiespanning</b> (<i>torsional strain</i>).'},
+ {id:'cf-propaan',t:'Propaan',b:{modus:'keten',keten:'propaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Bij propaan kost de verduisterde stand 14 kJ/mol: twee keer H↔H (2 × 4,0) en één keer H↔CH₃. Dus H↔CH₃ verduisterd kost 14 − 8 = 6,0 kJ/mol.'},
+ {id:'cf-anti',t:'Butaan: anti en gauche',b:{modus:'keten',keten:'butaan',phi:60,weergave:'newman',grafiek:true},p:()=>'Bij butaan zijn niet alle gestaffelde standen gelijk. In de <b>anti</b>-stand staan de CH₃-groepen 180° uit elkaar: dat is de laagste energie. In de <b>gauche</b>-stand staan ze 60° uit elkaar: 3,8 kJ/mol hoger, door <b>sterische spanning</b> (<i>steric strain</i>): de groepen zitten elkaar in de weg.'},
+ {id:'cf-verduisterd',t:'Butaan: de verduisterde standen',b:{modus:'keten',keten:'butaan',phi:0,weergave:'newman',grafiek:true},p:()=>'Bij 120° is butaan verduisterd: 2 × H↔CH₃ + 1 × H↔H = 2 × 6,0 + 4,0 = 16 kJ/mol. Bij 0° staan de twee CH₃-groepen precies achter elkaar: <b>volledig verduisterd</b>, 19 kJ/mol. Daaruit volgt CH₃↔CH₃ verduisterd = 19 − 2 × 4,0 = 11 kJ/mol. Bij kamertemperatuur draaien de moleculen voortdurend; de meeste zijn op elk moment in de anti-stand.'},
+ {id:'cf-stoel',t:'Cyclohexaan: de stoel',b:{modus:'ring',ring:'cyclohexaan',axKleur:false},p:()=>'Een vlakke zesring zou hoeken van 120° hebben en verduisterde H-atomen. Cyclohexaan is niet vlak, maar vormt een <b>stoel</b> (<i>chair conformation</i>). Alle hoeken zijn dan ongeveer 111° en alle H-atomen staan gestaffeld. Daardoor heeft de stoel bijna geen spanning.'},
+ {id:'cf-axiaal',t:'Axiaal en equatoriaal',b:{modus:'ring',ring:'cyclohexaan',axKleur:true},p:()=>'Elk C-atoom heeft twee H-atomen. De ene staat evenwijdig aan de as van de ring: <b>axiaal</b> (paars). De andere wijst schuin naar buiten, rond de "evenaar": <b>equatoriaal</b> (groenblauw). De axiale posities wijzen om en om omhoog en omlaag.'},
+ {id:'cf-omklappen',t:'Omklappen',b:{modus:'ring',ring:'methyl',axKleur:true,klap:true},p:()=>'De ring kan <b>omklappen</b> (<i>ring-flip</i>) naar de andere stoel. Daarbij breekt geen binding. Elke axiale positie wordt equatoriaal en omgekeerd. Een groep die boven zit, blijft boven. (De overgang in het beeld is schematisch: de echte route loopt via andere vormen.)'},
+ {id:'cf-diaxiaal',t:'Eén groep: 1,3-diaxiale spanning',b:{modus:'ring',ring:'methyl',axKleur:true,s:1},p:()=>{const v=K.vergelijk(K.ring('methyl'));return `Staat CH₃ axiaal, dan zit hij dicht bij de axiale H-atomen op C3 en C5: twee <b>1,3-diaxiale interacties</b> van elk 3,8 kJ/mol (net als gauche-butaan). Equatoriaal is dus ${kJ(v.dE)} stabieler. Met ΔE = −RT ln K volgt: bij 25 °C staat in ongeveer ${Math.round(v.procent)} % van de moleculen CH₃ equatoriaal. Hoe groter de groep, hoe groter de spanning (tabel 4.1).`;}},
+ {id:'cf-cistrans',t:'Twee groepen: cis en trans',b:{modus:'ring',ring:'trans12',axKleur:true,s:1},p:()=>'Bij twee groepen tel je alle spanning op, voor allebei de stoelen. <b>trans-1,2-dimethylcyclohexaan</b>: in de ene stoel staan beide CH₃ axiaal (4 × 3,8 = 15,2 kJ/mol), in de andere beide equatoriaal, met alleen een gauche-interactie tussen de CH₃-groepen (3,8). Verschil 11,4 kJ/mol: bijna alles is diequatoriaal. Bij <b>cis</b>-1,2 staat in beide stoelen één groep axiaal: ze zijn even stabiel.'},
 ];
 let W=0,WV=0,speel=null,vrijS=null;
 function zetStap(i,auto=false){
@@ -391,6 +393,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p()}</p>${b.grafiek?grafiek(K.keten(S.keten),S.phi):''}${b.modus==='ring'&&K.ring(S.ring).sub.length?ringTabel():''}</div>
+    ${UitlegHulp.html(w.id,UITLEG_HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button>
     ${b.modus==='ring'&&b.ring!=='cyclohexaan'?'<button type="button" class="btn sec" id="wklap">Klap om</button>':''}</div></section>
   <section class="card naslag"><h2>Energie per interactie (McMurry, tabel 3.5)</h2><div class="tabelvak"><table><tbody>
@@ -405,7 +408,11 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();$('#wspeel').focus();return;}
     const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,true);door();},9000);}else speel=null;renderUitleg();};
     zetStap(W===WALK.length-1?0:W,true);door();$('#wspeel').focus();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Wie hulp opent, zet 'Speel alles af' stil. */
+function gaNaarStap(id){const i=WALK.findIndex(w=>w.id===id);if(i>=0)zetStap(i);}
+$('#left').addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&speel){clearTimeout(speel);speel=null;const b=$('#wspeel');if(b){b.textContent='▶ Speel alles af';b.setAttribute('aria-pressed','false');}}});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
 
@@ -493,6 +500,7 @@ S.phi=K.hoek(K.keten(S.keten));
 render();teken('begin');
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
+{const h=UitlegHulp.hervat();if(h){if(TAB!=='uitleg')document.querySelector('nav.tabs [data-tab="uitleg"]').click();gaNaarStap(h);}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
