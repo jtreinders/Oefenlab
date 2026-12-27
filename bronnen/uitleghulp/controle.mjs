@@ -74,6 +74,11 @@ const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
   hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
+/* Zes biologielabs voor onderbouw en vmbo: hulp en animaties in gewone scripts (uitleghulp.js en hulpbeelden.js), met de bouwstenen uit biologie/hulpbeeld.js. */
+const onderbouwBio = (naam, pagina, map, hulpnaam, stappen) => ({ naam, vak: 'biologie', pagina: `biologie/${pagina}`, stappen,
+  hulp: async () => { for (const f of ['hulpbeeld.js', `${map}/hulpbeelden.js`, `${map}/uitleghulp.js`]) await laad(`site/biologie/${f}`); return window[hulpnaam]; } });
+const UITLEG_ID = /\{id: '([^']+)', (?:niv: 'vwo', )?titel:/g;
+
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
 const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
 Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/uitleg/hulp-animaties.mjs')).ANIMATIES);
@@ -222,6 +227,13 @@ const LABS = [
   { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
     stappen: () => alle(lees('site/biologie/cellen/cellen-uitleg.js'), /\{id: '([^']+)', titel:/g),
     hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
+  onderbouwBio('Fotosynthese', 'fotosynthese/fotosyntheselab.html', 'fotosynthese', 'HULP_FOTOSYNTHESE', () => { const t = lees('site/biologie/fotosynthese/fotosynthese.js');
+    return [...alle(stuk(t, '  lessen:[', '  routes:['), /\},'([a-z0-9-]+)'\]/g), ...alle(stuk(t, 'const zoomStappen = {', '\n};'), /^  ([a-z]+): \[/gm).map(z => 'zoom-' + z)]; }),
+  onderbouwBio('Spijsvertering', 'spijsvertering/spijsverteringslab.html', 'spijsvertering', 'HULP_SPIJSVERTERING', () => alle(lees('bronnen/spijsverteringslab/src/d_svs.js'), /^ \{id:'([^']+)',k:/gm)),
+  onderbouwBio('Hart en bloedsomloop', 'bloedsomloop/bloedsomlooplab.html', 'bloedsomloop', 'HULP_BLOEDSOMLOOP', () => ['uitleg', 'vwo'].flatMap(f => alle(lees(`site/biologie/bloedsomloop/bloedsomloop-${f}.js`), UITLEG_ID))),
+  onderbouwBio('Ademhaling', 'ademhaling/ademhalingslab.html', 'ademhaling', 'HULP_ADEMHALING', () => alle(lees('site/biologie/ademhaling/ademhaling-uitleg.js'), UITLEG_ID)),
+  onderbouwBio('Voortplanting', 'voortplanting/voortplantingslab.html', 'voortplanting', 'HULP_VOORTPLANTING', () => alle(lees('site/biologie/voortplanting/vp-uitleg.js'), UITLEG_ID)),
+  onderbouwBio('Ecosystemen', 'ecosysteemlab.html', 'ecosysteemlab-hulp', 'HULP_ECOSYSTEMEN', () => ['keten-1', 'keten-2', 'keten-3', ...alle(lees('bronnen/ecosysteemlab/bron/shell.html'), /data-hulp="([^"]+)"/g)]),
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },

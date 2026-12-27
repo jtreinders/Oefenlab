@@ -16355,5 +16355,30 @@
       "wiskunde/statistieklab-uitleghulp.js",
       "wiskunde/kanslab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-biologie-ronde-6",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes biologielabs, met kleine animaties",
+    "omschrijving": "In Fotosynthese, Spijsvertering, Hart en bloedsomloop, Ademhaling, Voortplanting en Ecosystemen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals een spuit die laat zien hoe je inademt. Leg me meer uit vertelt iets verrassends.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Uitleg in zes biologielabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2522
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hulpbeeld.js",
+      "biologie/fotosynthese/uitleghulp.js",
+      "biologie/spijsvertering/uitleghulp.js",
+      "biologie/bloedsomloop/uitleghulp.js",
+      "biologie/ademhaling/uitleghulp.js",
+      "biologie/voortplanting/uitleghulp.js",
+      "biologie/ecosysteemlab-hulp/uitleghulp.js"
+    ]
   }
 ]
