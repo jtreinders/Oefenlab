@@ -339,11 +339,12 @@ function vStaafTeken(){
     res:`Staafdiagram: ${c.titel}`};
 }
 function vHisto(){
-  const opt=kies([{titel:'Lengte van leerlingen (cm)',cats:['150-155','155-160','160-165','165-170','170-175'],eenheid:'leerlingen'},{titel:'Wachttijd bij de kassa (min)',cats:['0-2','2-4','4-6','6-8','8-10'],eenheid:'klanten'}]);
+  const opt=kies([{titel:'Lengte van leerlingen (cm)',cats:['150–<155','155–<160','160–<165','165–<170','170–<175'],eenheid:'leerlingen'},{titel:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8','8–<10'],eenheid:'klanten'}]);
+  const [van,tot]=opt.cats[0].split('–<');
   const freq=opt.cats.map(()=>rnd(2,19)),{stap,ymax}=schaal(Math.max(...freq)),d={titel:opt.titel,cats:opt.cats,vals:freq,ymax,stap,ylab:'frequentie',histo:true};
   return {tag:'histogram',ask:`De turflijst hoort bij: ${esc(opt.titel.toLowerCase())}.`,big:'Maak de frequentietabel en teken het histogram.',cap:[opt.titel,'Eén streepje is één keer. Vijf streepjes zijn een bosje.'],
     scene:(f)=>f>=3?dStaaf(d):f>=1?dTurf({titel:opt.titel,cats:opt.cats,freq,toon:true}):dTurf({titel:opt.titel,cats:opt.cats,freq}),
-    steps:[{t:'Tel de turven',type:'getal',hint:'Tel per rij de streepjes. Een bosje met een schuine streep is 5.',velden:opt.cats.map((x,i)=>({l:x,a:freq[i],e:''})),tip:'Tel eerst de bosjes van 5. Tel daarna de losse streepjes erbij.',uit:'Frequenties: '+opt.cats.map((x,i)=>x+' '+freq[i]).join(', ')},
+    steps:[{t:'Tel de turven',type:'getal',hint:`Tel per rij de streepjes. Een bosje met een schuine streep is 5. ${esc(opt.cats[0])} betekent: vanaf ${van} tot ${tot}. De ${tot} hoort bij de volgende klasse.`,velden:opt.cats.map((x,i)=>({l:x,a:freq[i],e:''})),tip:'Tel eerst de bosjes van 5. Tel daarna de losse streepjes erbij.',uit:'Frequenties: '+opt.cats.map((x,i)=>esc(x)+': '+freq[i]).join(', ')},
       {t:'Wat is anders bij een histogram?',tussen:true,type:'keuze',hint:'Denk aan hoe de staven staan.',opts:hussel([{t:'De staven staan tegen elkaar aan.',ok:true},{t:'De staven zijn dunner.',f:'De dikte maakt niet uit. Kijk naar de ruimte tussen de staven.'},{t:'Er staat geen titel bij.',f:'Een histogram krijgt ook een titel.'}])},
       tekenStap('Teken het histogram','Sleep de bovenkant van elke staaf naar de frequentie. De staven staan tegen elkaar aan.',{soort:'staaf',max:ymax,eenheid:1,start:opt.cats.map(()=>0),doel:freq,namen:opt.cats},v=>dStaaf({...d,vals:v,teken:true}),'Het histogram klopt.')],
     res:`Histogram: ${opt.titel}`};
