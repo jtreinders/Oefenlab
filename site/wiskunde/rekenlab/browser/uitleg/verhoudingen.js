@@ -8,9 +8,10 @@ export default {
   uitleg: 'Lees een verhouding altijd in de volgorde van de woorden. Bij rood : blauw vergelijk je rood met blauw. Blauw is dan de referentie: daarmee vergelijk je. Zeg je "rood is 2 van 5", dan vergelijk je rood met het geheel. Het geheel is alles samen.',
   voorbeeld: 'In een zak zitten 6 rode en 9 blauwe fiches. Wat betekent rood : blauw = 6 : 9? Welk deel van alle fiches is rood?',
   stappen: [
-   'Bij rood : blauw vergelijk je rood met blauw. Blauw is de referentie.',
-   '6 : 9 is hetzelfde als 2 : 3. Bij elke 2 rode fiches horen 3 blauwe.',
-   'Het geheel is 6 + 9 = 15 fiches. Rood is 6 van de 15. Dat is 2 van elke 5 fiches.'
+   'Bij rood : blauw vergelijk je rood met blauw. Blauw is de referentie. Dus rood : blauw = 6 : 9.',
+   'Maak gelijke groepjes. Bij elke 2 rode fiches horen 3 blauwe. 6 : 9 is hetzelfde als 2 : 3.',
+   'Vraagt iemand welk deel van alle fiches rood is? Dan is de referentie het geheel: 6 + 9 = 15.',
+   'Rood is 6 van de 15. In elk groepje van 5 zijn er 2 rood, dus 2 van elke 5 fiches.'
   ],
   valkuil: 'Zeg niet dat rood 6/9 deel is van alle fiches. 6 : 9 vergelijkt rood met blauw. Met het geheel vergeleken is rood 6 van de 15.',
   oefenen: 'Je kiest welke uitspraak bij een verhouding past, of welke groep de referentie is. Op hogere niveaus komt er een derde groep bij. Lees dan goed: gaat het om één groep of om twee groepen samen?',
@@ -23,9 +24,10 @@ export default {
   uitleg: 'Twee verhoudingen zijn gelijkwaardig als je de ene uit de andere krijgt door beide getallen met hetzelfde getal te vermenigvuldigen of te delen. Optellen werkt niet. Dan verandert de verhouding.',
   voorbeeld: 'Een mengsel heeft de verhouding 6 : 9. Is 30 : 45 gelijkwaardig? En 11 : 14?',
   stappen: [
-   'Van 6 naar 30 is × 5. Van 9 naar 45 is ook × 5. Dus 30 : 45 is gelijkwaardig aan 6 : 9.',
-   'Van 6 naar 11 is + 5 en van 9 naar 14 ook + 5. Dat is optellen, geen vermenigvuldigen.',
-   'Controleer: 6 : 9 = 2 : 3. Maar 11 is niet 2/3 van 14. Dus 11 : 14 is niet gelijkwaardig.'
+   'Neem het mengsel van 6 : 9 vijf keer. Dan heb je 30 : 45.',
+   'Beide getallen gingen × 5. Dus 30 : 45 is gelijkwaardig aan 6 : 9.',
+   'Van 6 : 9 naar 11 : 14 gaat het anders: allebei + 5. Dat is optellen.',
+   'Maak groepjes van 2 : 3. Er blijven 3 blauwe en 2 oranje over. 11 : 14 is dus niet gelijkwaardig.'
   ],
   valkuil: 'Bij allebei hetzelfde getal optellen lijkt eerlijk, maar dan verandert de verhouding. Kijk altijd of je met hetzelfde getal vermenigvuldigt of deelt.',
   oefenen: 'Je kiest welke verhouding wel of juist niet gelijkwaardig is. Op hogere niveaus staan er kommagetallen in de verhouding, zoals 0,6 : 1,4.',
@@ -39,8 +41,9 @@ export default {
   voorbeeld: '4 schriften kosten 6 euro. Wat kosten 12 schriften?',
   stappen: [
    'Zet 4 schriften en 6 euro in de eerste kolom. Zet 12 schriften in de tweede kolom.',
-   'Van 4 naar 12 is × 3. De schaalfactor is 3.',
-   'Doe ook in de onderste rij × 3. 6 × 3 = 18 euro. Soms is de factor een breuk: van 4 naar 6 is × 6/4 = × 3/2.'
+   'Van 4 naar 12 is × 3. Je hebt 3 keer zo’n pakje schriften.',
+   'Bij elk pakje hoort 6 euro. Dus ook de euro’s gaan × 3: 6 × 3 = 18 euro.',
+   'De factor hoeft niet heel te zijn. Van 4 naar 6 schriften is × 1,5. Dan betaal je 6 × 1,5 = 9 euro.'
   ],
   valkuil: 'Bereken je de factor van 12 naar 4? Dan krijg je 1/3. Kijk welke kant je op gaat: van de eerste kolom naar de tweede.',
   oefenen: 'Je vult een ontbrekend getal in, of je geeft de schaalfactor. Op hogere niveaus is de factor een breuk, zoals 3/2.',
@@ -53,9 +56,10 @@ export default {
   uitleg: 'Reken eerst terug naar 1. Deel daarvoor door het aantal van de eenheid die achter "per" staat. Daarna vermenigvuldig je met het aantal dat je nodig hebt.',
   voorbeeld: 'Een hardloper loopt 108 meter in 12 seconden. Hoeveel meter is dat per seconde? Hoeveel seconden duurt 45 meter?',
   stappen: [
-   'Per seconde: deel de meters door de seconden. 108 : 12 = 9 meter per seconde.',
-   'Per meter: deel de seconden door de meters. 12 : 108 = 1/9 seconde per meter.',
-   'Voor 45 meter neem je 45 keer 1/9 seconde. 45 × 1/9 = 5 seconden. Controle: 5 × 9 = 45 meter.'
+   'De loper legt elke seconde een even groot stuk af. Verdeel de 108 meter dus in 12 stukken.',
+   'Eén stuk is 108 : 12 = 9 meter. Dat is 9 meter per seconde.',
+   'Zoom in op dat ene stuk. In 1 seconde loop je 9 meter. Over 1 meter doe je dan 12 : 108 = 1/9 seconde.',
+   'Voor 45 meter neem je 45 keer 1/9 seconde. Dat is 5 seconden. Controle: 5 × 9 = 45 meter.'
   ],
   valkuil: 'Deel niet altijd het grootste getal door het kleinste. Kijk wat achter "per" staat. Daardoor deel je. Per meter is 1/9 seconde, niet 9.',
   oefenen: 'Je geeft eerst de waarde per eenheid en daarna de waarde voor een ander aantal. Soms is de vraag andersom gesteld, bijvoorbeeld kilogram per euro. Dan is de eenheidswaarde een breuk.',
@@ -68,9 +72,10 @@ export default {
   uitleg: 'Deel bij elk paar de prijs door het aantal. Krijg je steeds hetzelfde? Dan is het verband evenredig. Zijn er vaste kosten, zoals startkosten? Dan is het niet evenredig. De prijs per stuk verandert dan.',
   voorbeeld: 'Een fiets huren kost 5 euro starttarief en 7 euro per uur. 2 uur kost 19 euro. 4 uur kost 33 euro. Is dit evenredig?',
   stappen: [
-   'Reken de prijs per uur uit. 19 : 2 = 9,50 euro. 33 : 4 = 8,25 euro.',
-   'De prijs per uur is niet gelijk. Dus het verband is niet evenredig.',
-   'De oorzaak is het starttarief van 5 euro. Twee keer zo lang huren kost 33 euro, niet 2 × 19 = 38 euro.'
+   'Bouw de prijs op. Oranje is het starttarief van 5 euro, blauw is 7 euro per uur.',
+   'Reken de prijs per uur uit: 19 : 2 = 9,50 en 33 : 4 = 8,25. Dat is niet gelijk.',
+   'Test het ook met verdubbelen. Twee keer de prijs van 2 uur is 2 × 19 = 38 euro.',
+   'Maar 4 uur kost 33 euro, want het starttarief betaal je één keer. Dus is dit niet evenredig.'
   ],
   valkuil: 'Een tabel die steeds hoger wordt is nog niet evenredig. Controleer altijd de waarde per stuk bij elk paar.',
   oefenen: 'Je beoordeelt een tabel of kiest de uitleg die klopt. Op hogere niveaus staan er breuken in de tabel, of drie paren.',
@@ -83,9 +88,9 @@ export default {
   uitleg: 'Deel de hoeveelheid door de noemer. Dan weet je hoe groot één deel is. Bij een teller groter dan 1 vermenigvuldig je daarna met de teller.',
   voorbeeld: 'Bereken 1/4 van 12 gram.',
   stappen: [
-   'Verdeel 12 gram in 4 gelijke delen.',
+   'De noemer is 4. Verdeel 12 gram in 4 gelijke delen.',
    'Eén deel is 12 : 4 = 3 gram.',
-   'De teller is 1, dus 1/4 van 12 gram is 3 gram.'
+   'De teller is 1, dus je neemt 1 deel. 1/4 van 12 gram is 3 gram.'
   ],
   valkuil: 'Reken niet 12 − 4 of 12 × 4. Een breuk van een hoeveelheid is altijd delen door de noemer.',
   oefenen: 'Je rekent een breuk van een hoeveelheid uit, kaal of in een verhaal.',
@@ -98,8 +103,9 @@ export default {
   uitleg: 'Deel de hoeveelheid eerst door de noemer. Dan weet je hoe groot één deel is. Vermenigvuldig dat met de teller.',
   voorbeeld: 'Je hebt 12 meter touw. Hoeveel meter is 3/8 daarvan?',
   stappen: [
-   'Verdeel 12 meter in 8 gelijke delen. 12 : 8 = 1,5 meter per deel.',
-   'Je neemt 3 delen. 3 × 1,5 = 4,5 meter.',
+   'De noemer is 8. Knip het touw in 8 gelijke delen.',
+   'Eén deel is 12 : 8 = 1,5 meter.',
+   'De teller is 3. Neem 3 delen: 3 × 1,5 = 4,5 meter.',
    'Controleer: 3/8 is minder dan de helft. 4,5 meter is minder dan 6 meter. Dat klopt.'
   ],
   valkuil: 'Deel niet door de teller. 12 : 3 = 4 meter is 1/3 deel, niet 3/8.',
@@ -113,9 +119,10 @@ export default {
   uitleg: 'Je kent een deel en zoekt het geheel. Deel het bekende stuk door de teller. Dan heb je één deel. Vermenigvuldig dat met de noemer. Dan heb je het geheel.',
   voorbeeld: '5/7 deel van een verzameling knikkers is 35 knikkers. Hoeveel knikkers zijn er in totaal? Hoeveel komen er nog bij het bekende deel?',
   stappen: [
-   '5 delen zijn samen 35 knikkers. Eén deel is 35 : 5 = 7 knikkers.',
-   'Het geheel heeft 7 delen. 7 × 7 = 49 knikkers.',
-   'Er ontbreken nog 49 − 35 = 14 knikkers. Dat zijn de 2 delen die nog niet bekend waren.'
+   'Het geheel heeft 7 delen. Je kent er 5. Daarin zitten samen 35 knikkers.',
+   'Eén deel is 35 : 5 = 7 knikkers.',
+   'In elk van de 7 delen zitten er evenveel. Het geheel is 7 × 7 = 49 knikkers.',
+   'Er ontbreken nog 49 − 35 = 14 knikkers. Dat zijn de 2 oranje delen.'
   ],
   valkuil: 'Reken niet 5/7 van 35 uit. Dan krijg je 25, maar dat is kleiner dan het deel dat je al hebt. Het geheel moet groter zijn dan het deel.',
   oefenen: 'Je geeft het geheel, en soms ook hoeveel er nog bij moet. De hoeveelheden zijn meters, euro\'s of losse voorwerpen.',
@@ -128,9 +135,9 @@ export default {
   uitleg: 'De schaalfactor zegt waarmee je de beginhoeveelheid vermenigvuldigt om de eindhoeveelheid te krijgen. Je vindt hem met eind : begin. Wil je terug van eind naar begin? Draai de breuk om.',
   voorbeeld: 'Een plank is 40 meter lang en wordt ingekort tot 24 meter. Wat is de schaalfactor? En de factor terug?',
   stappen: [
-   'Factor = eind : begin = 24/40. Vereenvoudig: 24/40 = 3/5.',
-   'Controleer: 40 × 3/5 = 24. Dat klopt.',
-   'Terug van 24 naar 40 is de omgekeerde breuk: 5/3. 24 × 5/3 = 40.'
+   'Verdeel beide planken in stukken van 8 meter. De factor is eind : begin = 24/40 = 3/5.',
+   'Controleer: van de 5 delen blijven er 3 over. 40 × 3/5 = 24.',
+   'Terug van 24 naar 40 ga je van 3 delen naar 5 delen. De factor is de omgekeerde breuk: 5/3. 24 × 5/3 = 40.'
   ],
   valkuil: 'De factor terug is niet 1 − 3/5 = 2/5. Terugrekenen doe je met de omgekeerde breuk: 5/3.',
   oefenen: 'Je past een gegeven factor toe, of je bepaalt zelf de factor. Op hogere niveaus geef je beide factoren, en zijn de hoeveelheden zelf breuken.',
@@ -226,9 +233,9 @@ export default {
   uitleg: 'Reken met een groeifactor. Bij een stijging tel je het percentage op bij 100%. Bij een daling trek je het af. Schrijf dat als kommagetal: 120% = 1,2 en 80% = 0,8. Vermenigvuldig de oude waarde met die factor.',
   voorbeeld: 'Een prijs van 19200 euro stijgt met 37,5%. Wat is de nieuwe prijs?',
   stappen: [
-   'Nieuw is 100% + 37,5% = 137,5% van oud.',
+   'De oude prijs is 100%. Er komt 37,5% bij. Nieuw is 137,5% van oud.',
    '137,5% als kommagetal is 1,375. Dat is de groeifactor.',
-   '19200 × 1,375 = 26400 euro.'
+   'Vermenigvuldig: 19200 × 1,375 = 26400 euro. In blokken van 12,5% zie je het ook: er komen 3 blokken van 2400 bij.'
   ],
   valkuil: 'Vermenigvuldig niet met 137,5. Dan krijg je een prijs die honderd keer te groot is. Deel het percentage eerst door 100: 137,5% = 1,375.',
   oefenen: 'Je berekent een nieuwe waarde, of je kiest de redenering die een fout verbetert. Op hogere niveaus stijgt de prijs met meer dan 100%, of staan er kosten in de tekst die er los van staan.',
@@ -241,9 +248,9 @@ export default {
   uitleg: 'Bereken eerst het verschil: nieuw − oud. Deel dat verschil door de oude waarde. Die oude waarde is 100%. Vermenigvuldig met 100 voor het percentage. Een plus betekent stijging, een min betekent daling.',
   voorbeeld: 'Een prijs gaat van 19200 euro naar 26400 euro. Met hoeveel procent is hij gestegen?',
   stappen: [
-   'Verschil: 26400 − 19200 = 7200 euro.',
-   'Deel door de oude waarde. 7200 : 19200 = 0,375.',
-   '0,375 × 100 = 37,5. De prijs is met 37,5% gestegen.'
+   'Bereken het verschil: 26400 − 19200 = 7200 euro.',
+   'Vergelijk dat verschil met de oude prijs. De oude prijs is 100%.',
+   '7200 : 19200 = 0,375. Dat is 3 van de 8 blokken, dus 37,5%. De prijs is met 37,5% gestegen.'
   ],
   valkuil: 'Deel niet door de nieuwe waarde. 7200 : 26400 geeft ongeveer 27,3%. De basis is altijd de oude waarde, waar je mee begint.',
   oefenen: 'Je berekent de procentuele verandering, of je kiest welke redenering een fout verbetert. Er komen stijgingen en dalingen voor. Op hogere niveaus staat er een bedrag in de tekst dat niet bij de verandering hoort.',
@@ -256,9 +263,10 @@ export default {
   uitleg: 'Je kent de nieuwe waarde en het percentage. Je zoekt de oude waarde. Bepaal de groeifactor van oud naar nieuw. Deel de nieuwe waarde door die factor.',
   voorbeeld: 'Na een prijsstijging van 37,5% kost iets 26400 euro. Wat was de oude prijs?',
   stappen: [
-   'De groeifactor van oud naar nieuw is 1,375.',
-   'Oud × 1,375 = 26400. Dus oud = 26400 : 1,375.',
-   '26400 : 1,375 = 19200 euro. Controle: 19200 × 1,375 = 26400.'
+   'De nieuwe prijs is 100% + 37,5% = 137,5% van de oude prijs. De groeifactor is 1,375.',
+   'Verdeel de nieuwe prijs in blokken van 12,5%. Dat zijn 11 blokken van 26400 : 11 = 2400 euro.',
+   'De oude prijs is 100%, dus 8 blokken: 19200 euro. In één keer: 26400 : 1,375 = 19200.',
+   'Controle: 19200 × 1,375 = 26400.'
   ],
   valkuil: 'Trek niet 37,5% van 26400 af. Dan krijg je 16500 euro. De 37,5% hoort bij de oude prijs, niet bij de nieuwe. Deel daarom door de groeifactor.',
   oefenen: 'Je rekent de oude waarde uit, of je kiest welke redenering klopt. Het gaat om kortingen en om prijsstijgingen. Op hogere niveaus is de stijging meer dan 100%.',
@@ -271,9 +279,10 @@ export default {
   uitleg: 'Bij veranderingen na elkaar geldt elke stap voor de nieuwe waarde na de vorige stap. Vermenigvuldig daarom de groeifactoren met elkaar. Tel de percentages niet op.',
   voorbeeld: 'Een prijs van 15200 euro stijgt eerst met 25% en daalt daarna met 25%. Wat is de eindprijs?',
   stappen: [
-   'De factoren zijn 1,25 en 0,75.',
-   'Samen: 1,25 × 0,75 = 0,9375.',
-   '15200 × 0,9375 = 14250 euro. De prijs is dus lager dan in het begin.'
+   'Eerst + 25%. Dat is een kwart van 15200 erbij: factor 1,25. Je komt op 19000 euro.',
+   'Dan − 25%. Dat is een kwart van 19000. Dat kwart is groter dan het kwart van daarnet.',
+   'Haal het eraf: factor 0,75. 19000 × 0,75 = 14250 euro.',
+   'In één keer: 1,25 × 0,75 = 0,9375 en 15200 × 0,9375 = 14250. De eindprijs is lager dan het begin.'
   ],
   valkuil: '+25% en −25% heffen elkaar niet op. De daling van 25% gaat over een groter bedrag dan de stijging. Daarom eindig je lager.',
   oefenen: 'Je rekent de eindwaarde of de totale verandering uit, of je kiest de juiste redenering. Op hogere niveaus zijn er drie stappen na elkaar.',
@@ -286,9 +295,10 @@ export default {
   uitleg: 'Vergelijk je twee percentages, dan zijn er twee verschillen. Het verschil in procentpunten is nieuw − oud. Het relatieve verschil is dat verschil gedeeld door het oude percentage, maal 100%.',
   voorbeeld: 'Het aandeel leden dat sport, daalt van 40% naar 25%. Hoe groot is de daling?',
   stappen: [
-   'In procentpunten: 25 − 40 = −15 procentpunt.',
-   'Relatief: −15 : 40 = −0,375.',
-   'Dat is een daling van 37,5%. Het aandeel is 15 procentpunt lager, of 37,5% kleiner.'
+   'Elk hokje is 1% van alle leden. Van 40 hokjes blijven er 25 over.',
+   'Het verschil is 25 − 40 = −15. Dat zijn 15 procentpunten.',
+   'Voor het relatieve verschil vergelijk je met de oude groep. De 40 sporters zijn nu het geheel.',
+   '15 van de 40 zijn gestopt: 15 : 40 = 0,375. Dat is een daling van 37,5%.'
   ],
   valkuil: 'Zeg niet dat het aandeel "met 15% daalt". Het daalt met 15 procentpunt. Relatief is dat 37,5%.',
   oefenen: 'Je geeft het verschil in procentpunten en het relatieve verschil, of je kiest welke uitspraak klopt. Op hogere niveaus staan er kommagetallen in de percentages, of je vergelijkt in een andere volgorde.',
@@ -346,9 +356,11 @@ export default {
   uitleg: 'Tel eerst alle delen op. Deel de totale hoeveelheid door het aantal delen. Dan weet je hoe groot één deel is. Vermenigvuldig met het aantal delen van elk ingrediënt. Bij een recept voor meer personen gebruik je dezelfde factor voor alle ingrediënten.',
   voorbeeld: 'Je maakt 1875 mL drank. Op 2 delen sap gebruik je 3 delen water. Hoeveel sap en water heb je nodig?',
   stappen: [
-   'Samen zijn er 2 + 3 = 5 delen.',
-   'Eén deel is 1875 : 5 = 375 mL.',
-   'Sap: 2 × 375 = 750 mL. Water: 3 × 375 = 1125 mL. Samen 1875 mL.'
+   'Tel eerst alle delen op: 2 + 3 = 5 delen.',
+   'Verdeel 1875 mL over die 5 delen: 1875 : 5 = 375 mL per deel.',
+   'Sap is 2 delen: 2 × 375 = 750 mL.',
+   'Water is 3 delen: 3 × 375 = 1125 mL.',
+   'Controleer: 750 + 1125 = 1875 mL.'
   ],
   valkuil: 'Deel 1875 mL niet door 2 en door 3. Dan klopt het totaal niet meer. Reken altijd eerst uit hoe groot één deel is.',
   oefenen: 'Je verdeelt een mengsel volgens een verhouding, of je past een recept aan voor een ander aantal personen. Op hogere niveaus zijn er meer delen en grotere hoeveelheden.',
