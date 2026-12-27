@@ -34,7 +34,7 @@ export const proeven = {
     presets: [['Krappe woningmarkt', { wonen: 0, banen: 80 }], ['Stad bouwt veel huizen', { wonen: 2300, dichtheid: 90 }], ['Veel banen in de stad', { banen: 100, push: 20 }]],
     steps: [
       step('migratie-dorp', 'Weg uit het dorp, naar de stad', 'Weinig werk duwt mensen weg uit het dorp: een pushfactor. Banen trekken mensen naar de stad: een pullfactor.', { jaar: 5, push: 70, banen: 75 }),
-      step('migratie-rand', 'Wonen aan de stadsrand', 'Is de stad vol, dan gaan mensen in de wijken eromheen wonen. Dat heet suburbanisatie. De stadsrand groeit.', { wonen: 0, jaar: 16 }),
+      step('migratie-rand', 'Wonen aan de stadsrand', 'Is de stad vol of te duur, dan gaan mensen in plaatsen vlak bij de stad wonen. Dat heet suburbanisatie. De stadsrand groeit.', { wonen: 0, jaar: 16 }),
       step('migratie-reizen', 'Meer reizen en minder groen', 'Veel mensen uit de stadsrand reizen elke dag naar hun werk in de stad. Bouw je dichter op elkaar, dan is er minder grond nodig.', { wonen: 0, jaar: 16, dichtheid: 90 })
     ],
     limits: 'Een fictieve gesloten regio met 100.000 inwoners en vaste terugkeerfractie. Alleen beweging en eenvoudige capaciteit tellen mee. De kaart toont geen adressen, gedwongen migratie, woningprijzen of echte pendelstromen.',

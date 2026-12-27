@@ -14,7 +14,7 @@ export const HULP = {
   'migratie-dorp': {
     snap: `<p><b>Pushfactor</b> en <b>pullfactor</b> haal je snel door elkaar. Onthoud de Engelse woorden: <i>push</i> is duwen, <i>pull</i> is trekken.</p>${anim('verdieping-duwtrek')}<p>Vraag je steeds af: gaat het over de plek die iemand verlaat, of over de plek waar hij heen gaat?</p>`
   },
-  'migratie-rand': { geen: 'de uitleg van suburbanisatie moet eerst worden nagekeken: gaat het om wijken van de stad of om plaatsen eromheen? (#2552)' },
+  'migratie-rand': { geen: 'het nieuwe woord wordt in de stap zelf uitgelegd; het beeld laat de verhuizing zien' },
   'migratie-reizen': { geen: 'twee korte gevolgen; het beeld laat het reizen zien' },
   'weer-druk': {
     snap: `<p>Wind lijkt uit het niets te komen. Maar je kunt hem zelf maken met een <b>ballon</b>.</p>${anim('verdieping-ballon')}<p>Een hogedrukgebied is de ballon, maar dan honderden kilometers groot.</p>`,

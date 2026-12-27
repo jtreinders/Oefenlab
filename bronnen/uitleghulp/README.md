@@ -515,7 +515,7 @@ en bladert de leerling zelf door de beelden.
   - Osmose: *winkel* (netto) en *evenveel* (evenwicht) uit één bouwer, *fietsband* (stevig), *infuus*, *vergiet* (semipermeabel), *tegel* (turgor),
     *deeltjes* (osmol), *limonade* (volume en concentratie), *ladder* en *ladder-druk* (waterpotentiaal).
   - Temperatuurregeling: *vacht* (kippenvel), *thermos* (isoleren), *nat* (verdampen), *thermostaat*, *fiets* (negatieve terugkoppeling), *koorts*, *was* (vochtige lucht).
-  - Sluizen, dijken en polders: *slang*, *olifanten* (kracht op een sluisdeur), *duik*, *glijbaan* (verhang), *boot* (balans), *compost* (veen), *zwembad*
+  - Sluizen, dijken en polders: *slang*, *olifanten* (kracht op een sluisdeur), *duik*, *glijbaan* (verhang), *tunneltje* (piping), *boot* (balans), *compost* (veen), *zwembad*
     (droogmakerij), *kattenluik* (eb en vloed), *slacentrifuge* (pomp), *wasstraat* (verblijftijd).
   - Bevolking: *honderd* (aandeel), *dorpen* (kindertal en geboortecijfer), *klas* (aantal en aandeel), *klasfoto* (cohort), *sparen* (prognose).
   - Rivier, kust, gletsjer en bodem en de andere thema's: *bad*, *duwtrek*, *ballon*, *draaimolen* (corioliseffect), *deken*, *pan*, *bocht*, *sneeuwbol*,
