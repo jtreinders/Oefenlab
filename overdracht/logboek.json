@@ -15755,5 +15755,105 @@
       "rekenen/rekenen-met-kommagetallen.html",
       "rekenen/negatieve-getallen.html"
     ]
+  },
+  {
+    "id": "beeldspraak-van-berg-tot-zandkorrel",
+    "publicatiedatum": null,
+    "titel": "Van berg tot zandkorrel: animaties bij vergelijkingen",
+    "omschrijving": "Een zandtaart in de wind, een potlood dat slijt en een groepje dat door de bocht loopt: zeven vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/van-berg-tot-zandkorrel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/van-berg-tot-zandkorrel/beeldspraak.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-hoogwater",
+    "publicatiedatum": null,
+    "titel": "Hoogwater: animaties bij vergelijkingen",
+    "omschrijving": "Een spons en een bord, drie emmers en een bad dat overloopt: acht vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoogwater/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoogwater/beeldspraak.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-waterbalans",
+    "publicatiedatum": null,
+    "titel": "Waterbalans en watertekort: animaties bij vergelijkingen",
+    "omschrijving": "Een spaarpot, een glas knikkers en een regenton: acht vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbalans/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbalans/beeldspraak.js",
+      "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-de-stad",
+    "publicatiedatum": null,
+    "titel": "De stad: animaties bij vergelijkingen",
+    "omschrijving": "Jaarringen, een vollopend bad en tien huizen op elkaar: vijf vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/beeldspraak.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-hoe-nederland-ontstond",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: animaties bij vergelijkingen",
+    "omschrijving": "Een natte spons, een strandwal en een droogmakerij: vijf uitleggen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/beeldspraak.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
   }
 ]
