@@ -162,6 +162,28 @@ test('tafels, delen en kommagetallen: groepen, resten en hokjes kloppen', () => 
  A('rk-rest-te-groot').forEach(s => assert.equal(n(s, /^e\d/), 23)); A('rk-fotoalbum').forEach(s => assert.equal(n(s, /^f\d/), 22));
 });
 
+test('verhoudingen en procenten: aantallen en lengtes kloppen met de verhouding', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, breed = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'stuk').reduce((t, it) => t + it.b, 0), kleur = (s, begin, tint) => s.items.filter(it => begin.test(it.id) && it.soort === 'fiche' && (it.tint || 1) === tint).length;
+ const gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`);
+ B('rk.v.001').forEach(s => assert.deepEqual([n(s, /^r\d/), n(s, /^b\d/)], [6, 9]));
+ assert.deepEqual([0, 1, 2, 3, 4].map(i => [1, 2].map(t => kleur(B('rk.v.002')[i], /^[fepx]/, t))), [[6, 9], [30, 45], [30, 45], [11, 14], [11, 14]]);
+ assert.deepEqual([0, 3, 4].map(i => [n(B('rk.v.003')[i], /^s\d/), n(B('rk.v.003')[i], /^m\d/)]), [[4, 6], [12, 18], [6, 9]]);
+ assert.deepEqual([n(B('rk.v.004')[1], /^b\d/), n(B('rk.v.004')[3], /^m\d/), n(B('rk.v.004')[4], /^b\d/, true)], [12, 9, 5]);
+ const hoog = (s, k) => s.items.filter(it => new RegExp(`^(s|u)${k}`).test(it.id)).reduce((t, it) => t + it.h, 0), f = B('rk.v.005')[3]; gelijk(hoog(f, 'b') / hoog(f, 'a'), 33 / 19, 'fietshuur'); gelijk((hoog(f, 'c') + hoog(f, 'd')) / hoog(f, 'a'), 2, 'dubbel');
+ assert.equal(n(B('rk.v.022')[2], /^d\d/) * 375, 1875);
+ B('b.quantity').forEach(s => assert.equal(n(s, /^g\d/), 12)); assert.equal(n(B('b.quantity')[3], /^g\d/, true), 3);
+ assert.deepEqual([1, 3].map(i => n(B('rk.v.007')[i], /^k\d/)), [35, 49]);
+ gelijk(breed(B('rk.v.008')[1], /^q\d/) / breed(B('rk.v.008')[1], /^p\d/), 24 / 40, 'plank');
+ gelijk(breed(B('rk.v.014')[3], /^b\d/) / breed(B('rk.v.014')[3], /^oud$/), 1.375, 'toename'); gelijk(breed(B('rk.v.015')[1], /^n\d/) / breed(B('rk.v.015')[1], /^o\d/), 26400 / 19200, 'bepalen'); gelijk(breed(B('rk.v.016')[3], /^nw|^o$/) * 1.375, breed(B('rk.v.016')[3], /^n\d/), 'terugrekenen');
+ const q = B('rk.v.017'); gelijk(breed(q[3], /^c$/) / breed(q[3], /^a$/), .9375, 'na elkaar'); gelijk(breed(q[3], /^bh$/) / breed(q[3], /^a$/), 1.25, 'eerst + 25%');
+ assert.deepEqual([n(B('rk.v.018')[2], /^h\d/), n(B('rk.v.018')[2], /^h\d/, true), n(B('rk.v.018')[4], /^h\d/)], [100, 25, 40]);
+ assert.deepEqual([0, 3].map(i => [n(A('rk-pizzatafels')[i], /^m\d/), n(A('rk-pizzatafels')[i], /^p\d/)]), [[5, 2], [15, 6]]);
+ A('rk-kaarten-delen').forEach(s => assert.equal(n(s, /^k\d/), 18)); assert.equal(A('rk-reep-stroken')[2].items.filter(it => /^c\d/.test(it.id) && it.tint === 2).length, 20);
+ assert.deepEqual([n(A('rk-verfpotjes')[3], /^v\d/), n(A('rk-verfpotjes')[3], /^v\d/, true)], [12, 3]);
+ const bal = A('rk-sneeuwbal')[3].items, vlak = id => bal.find(it => it.id === id).straal ** 2; gelijk(vlak('b2') / vlak('b0'), 9 / 4, 'sneeuwbal');
+ A('rk-robothond').forEach(s => assert.equal(n(s, /^h\d/), 100));
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

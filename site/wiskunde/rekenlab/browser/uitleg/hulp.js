@@ -430,5 +430,88 @@ ${anim('rk-keer-tien')}
   snap:`<p>2/5 is niet 2,5. Een breuk is een <b>deel van 1</b>, dus er moet minder dan 1 uitkomen. Denk aan een euro.</p>
 ${anim('rk-twee-vijfde')}
 <p>Een euro is 100 cent. Zo maak je van elke breuk vanzelf honderdsten.</p>`
+ },
+ // ---- Verhoudingen ----
+ 'rk.v.001': {
+  snap:`<p>1 deel siroop op 4 delen water. Is de siroop dan een kwart? Kijk in het <b>glas</b>.</p>
+${anim('rk-siroop')}
+<p>Vraag je altijd af waarmee je vergelijkt: met het andere deel, of met alles samen.</p>`
+ },
+ 'rk.v.002': {
+  snap:`<p>Waarom mag je bij een verhouding wel keer doen, maar niet plus? Probeer eens een <b>foto</b> te vergroten.</p>
+${anim('rk-foto-vergroten')}
+<p>Zelfde verhouding betekent: het lijkt nog precies op elkaar.</p>`
+ },
+ 'rk.v.003': {
+  snap:`<p>Zie elke kolom als een aantal <b>tafels</b>. Komen er meer tafels, dan gaat alles op die tafels mee.</p>
+${anim('rk-pizzatafels')}
+<p>Zoek dus eerst hoeveel keer zoveel het is. Doe daarna in de andere rij precies hetzelfde.</p>`,
+  voorkennis:[{stap:'rk.v.002', tekst:'Gelijkwaardige verhoudingen', waarom:'Daar zie je waarom je keer doet en geen plus.'}]
+ },
+ 'rk.v.004': {
+  snap:`<p>Is de sprong van 4 naar 7 lastig? Maak een <b>tussenstop bij 1</b>.</p>
+${anim('rk-flesjes')}
+<p>Per flesje betekent: voor één flesje. Deel dus door het aantal flesjes.</p>`
+ },
+ 'rk.v.005': {
+  snap:`<p>Niet alles wat samen groter wordt, is evenredig. Kijk naar twee <b>leeftijden</b>.</p>
+${anim('rk-leeftijd')}
+<p>De snelste test: verdubbel de een. Verdubbelt de ander dan ook? Alleen dan is het evenredig.</p>`
+ },
+ 'rk.v.022': {
+  snap:`<p>Bij 1 deel op 3 delen deel je snel door 3. Tel eerst hoeveel potjes er in <b>één setje</b> zitten.</p>
+${anim('rk-verfpotjes')}
+<p>Tel aan het eind altijd alles op. Kom je weer op het totaal uit? Dan klopt het.</p>`,
+  voorkennis:[{stap:'rk.v.001', tekst:'Verhoudingstaal', waarom:'Daar zie je het verschil tussen een deel en het geheel.'}]
+ },
+ // ---- Breuk van een hoeveelheid ----
+ 'b.quantity': {
+  snap:`<p>Wat moet je met de 3 in 1/3? Denk aan <b>kaarten uitdelen</b>.</p>
+${anim('rk-kaarten-delen')}
+<p>Het getal onder de streep zegt hoeveel stapels je maakt. Daarom deel je door dat getal.</p>`
+ },
+ 'rk.v.006': {
+  snap:`<p>Een breuk als 5/6 vraagt twee dingen na elkaar. Breek een <b>reep</b> eerst, en pak daarna.</p>
+${anim('rk-reep-stroken')}
+<p>Onder de streep: in hoeveel stukken breek je? Boven de streep: hoeveel stukken neem je?</p>`,
+  voorkennis:[{stap:'b.quantity', tekst:'Breuk van een hoeveelheid', waarom:'Daar neem je steeds maar één deel.'}]
+ },
+ 'rk.v.007': {
+  snap:`<p>Nu weet je het stuk, maar niet het geheel. Denk aan een <b>film</b> die je nog niet hebt afgekeken.</p>
+${anim('rk-film')}
+<p>Schat vooraf: het geheel is altijd meer dan het stuk dat je al hebt.</p>`,
+  voorkennis:[{stap:'rk.v.006', tekst:'Een breuk van een hoeveelheid', waarom:'Daar ga je de andere kant op.'}]
+ },
+ 'rk.v.008': {
+  snap:`<p>Hoe kom je na × 3/2 weer terug? Rek een <b>elastiek</b> uit en laat het los.</p>
+${anim('rk-elastiek')}
+<p>Een factor groter dan 1 maakt iets langer. Een factor kleiner dan 1 maakt het korter.</p>`
+ },
+ // ---- Procentuele verandering ----
+ 'rk.v.014': {
+  snap:`<p>Bij korting reken je niet uit wat eraf gaat, maar wat <b>overblijft</b>. Dat scheelt een stap.</p>
+${anim('rk-prijskaartje')}
+<p>Komt er iets bij? Dan houd je meer dan 100% over. 20% erbij wordt 120%, dus × 1,2.</p>`
+ },
+ 'rk.v.015': {
+  snap:`<p>Eerst 10 erbij en dan 10 eraf. Toch zijn de percentages <b>niet gelijk</b>. Kijk maar.</p>
+${anim('rk-heen-en-terug')}
+<p>Deel altijd door het getal waar je <b>mee begon</b>. Dat is de 100%.</p>`
+ },
+ 'rk.v.016': {
+  snap:`<p>Na 25% erbij kost iets 75 euro. Haal je dan gewoon 25% van 75 af? Dan kom je verkeerd uit.</p>
+${anim('rk-oude-prijs')}
+<p>Je zoekt de 100%. Tel dus eerst hoeveel blokken de nieuwe prijs heeft.</p>`,
+  voorkennis:[{stap:'rk.v.014', tekst:'Procentuele toename en afname', waarom:'Daar ga je van de oude naar de nieuwe prijs.'}]
+ },
+ 'rk.v.017': {
+  snap:`<p>Twee keer 50% erbij is geen 100% erbij. Rol maar eens een <b>sneeuwbal</b>.</p>
+${anim('rk-sneeuwbal')}
+<p>Elke stap begint bij wat er dan ligt. Daarom vermenigvuldig je de factoren.</p>`
+ },
+ 'rk.v.018': {
+  snap:`<p>“1 procentpunt erbij” en “100% meer” kunnen over <b>hetzelfde</b> gaan. Hoe kan dat?</p>
+${anim('rk-robothond')}
+<p>Procentpunt vergelijkt met alle mensen. Procent vergelijkt met de groep van eerst. Let daarop bij nieuws.</p>`
  }
 };
