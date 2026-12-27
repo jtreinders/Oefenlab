@@ -67,5 +67,10 @@
     "Een schakelschema met een batterij en een, twee of drie weerstanden in serie, parallel of gemengd. Bij elke weerstand staan de spanning en de stroomsterkte.",
     "Bolletjes laten zien hoe de lading van plus naar min stroomt en zich bij een knooppunt verdeelt.",
     "Een draad met lengte en doorsnede, een batterij die leegloopt en een condensator met lading op de platen."
+  ],
+  "natuurkunde/elektriciteit-in-huis/index.html": [
+    "Een huis met een meterkast en drie groepen: keuken, woonkamer en badkamer. In elke groep staan drie apparaten die je aan en uit zet.",
+    "Een aardlekschakelaar die de stroom heen en terug vergelijkt, met een machine, een aarddraad en een mens.",
+    "Een snoer met de bruine fasedraad, de blauwe nuldraad en de geelgroene aarddraad."
   ]
 }
