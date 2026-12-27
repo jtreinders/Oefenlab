@@ -80,8 +80,8 @@
     <p><b>Doelgroep.</b> Mbo (werktuigbouw, constructie, carrosserie) en vmbo PIE als kennismaking. Het lab werkt zonder niveaukeuze en vervangt geen praktijkles. Het hoort bij het ideeënregister Techniek.</p>
     <p><b>Rekenen.</b> Vermogen van de boog: P = U · I. Warmte-inbreng: Q = k · U · I : v (kJ/mm, v in mm/s). Het thermisch rendement k volgt NEN-EN 1011-1 en ISO/TR 17671: 0,8 voor MIG/MAG en BMBE, 0,6 voor TIG. Puntlassen: Q = I² · R · t.</p>
     <p><b>Schematisch model.</b> De vorm van de rups, de doorsnede en het oordeel (te weinig warmte, goed, te veel warmte) komen uit een eenvoudig <b>lesmodel</b>. Daarin hangt het goede gebied voor de warmte-inbreng alleen af van de plaatdikte. Bij puntlassen ligt het tussen 800 en 2000 J voor twee platen van 1 mm. Dit laat de richting zien (meer warmte geeft een diepere inbranding), maar het zijn <b>geen lasinstellingen</b>. In het echt gelden de lasmethodebeschrijving (WPS), het materiaal, de lasnaadvorm en de positie. Daarom staat er in het beeld steeds "schematisch".</p>
-    <p><b>Veiligheid.</b> De vragen gaan over uv-straling, lasrook, brandgevaar, de massaklem en gasflessen. Het lab noemt geen kerngetallen van lasfilters: die hangen af van de methode en de stroom (zie NEN-EN 169 en de handleiding van de helm).</p>
-    <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
+    <p><b>Veiligheid.</b> De vragen gaan over uv-straling, lasrook, brandgevaar, de massaklem en gasflessen. Het lab noemt geen kerngetallen van lasfilters: die hangen af van de methode en de stroom (zie NEN-EN-ISO 16321, de opvolger van NEN-EN 169, en de handleiding van de helm).</p>
+    <p><b>Controle.</b> De vakinhoud is in december 2026 met openbare bronnen gecontroleerd. Een collega techniek leest de veiligheidsregels nog na.</p>
   </details>
 </div>
 
@@ -364,7 +364,7 @@ const WALK=[
       "license": "CC BY-SA 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
   }},
-  {id:'veilig',t:'12. Veilig lassen',m:'mag',p:'Draag een <b>lashelm</b> met een donker filter en bedek je huid: uv-straling verbrandt ogen en huid. Zuig de <b>lasrook</b> af. Haal alles weg wat kan branden en zet een blusmiddel klaar. Zet de <b>massaklem</b> goed vast, dicht bij de las. Zet <b>gasflessen</b> rechtop vast met een ketting.'},
+  {id:'veilig',t:'12. Veilig lassen',m:'mag',p:'Draag een <b>lashelm</b> met een donker filter en bedek je huid: uv-straling verbrandt ogen en huid. Zuig de <b>lasrook</b> af: na jaren kun je er ernstig ziek van worden. Haal alles weg wat kan branden en zet een blusmiddel klaar. Zet de <b>massaklem</b> goed vast, dicht bij de las. Zet <b>gasflessen</b> rechtop vast met een ketting.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.m=w.m;A.inst=std();A.namen=!!w.namen;A.waarden=true;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);

@@ -77,7 +77,6 @@ function wing(p,r,t,highLift=false) {
     <g transform="translate(${x} ${y}) rotate(${p.alpha*.72} 170 0)">
     <path d="${shape}" fill="url(#white-metal)" stroke="#223b55" stroke-width="2.6"/>
     <path d="M37 -15Q104 ${-height*.61-camber} 259 -8L299 -3 256 4Q109 ${height*.36} 38 8Z" fill="none" stroke="#688196" stroke-width="1.25"/>
-    <path d="M77 -8L113 4 144 -16 170 5 205 -11 231 3 260 -6" fill="none" stroke="#426981" stroke-opacity=".72"/>
     <path d="M9 0H330" stroke="#547489" stroke-dasharray="7 5" opacity=".8"/>
     ${hullFasteners(62,-5,9,23)}
     ${highLift?`<path d="M7-17Q-20-19-24 0Q-16 13 3 11Q-8 1 7-17Z" transform="translate(${-slat*.46} ${-slat*.22})" fill="url(#white-metal)" stroke="#264e6b" stroke-width="2"/>

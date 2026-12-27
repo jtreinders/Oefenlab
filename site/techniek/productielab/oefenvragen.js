@@ -102,6 +102,10 @@ const CAMERA_VELDEN = {product: ['Brede dop', 'Smalle dop'], lens: ['Schoon', 'V
 const camT = band => 29 / (band * 0.31);
 const camStart = rng => ({product: kies(rng, CAMERA_VELDEN.product), licht: kies(rng, [50, 60, 65, 70, 80, 90]),
   drempel: kies(rng, [95, 105, 115, 125]), band: kies(rng, [20, 30, 40, 50]), lens: 'Schoon'});
+// Grijswaarde van de dop en van de lege band in cameraFrame(), zonder ruis en bewegingsonscherpte.
+const bandGrijs = p => 35 + p.licht * 0.44;
+const dopGrijs = p => bandGrijs(p) + (p.product === 'Brede dop' ? 125 : 155) * p.licht / 100;
+const grijs = p => `De dop heeft een grijswaarde van ongeveer <b>${fmt(dopGrijs(p), 0)}</b>, de lege band ongeveer <b>${fmt(bandGrijs(p), 0)}</b>.`;
 const camMeet = (ctx, p) => ctx.module.model(p, camT(p.band));
 const richting = (a, b) => Math.abs(b - a) < 1e-9 ? 'Blijft gelijk' : b > a ? 'Neemt toe' : 'Neemt af';
 const RICHTING_FOUT = {
@@ -117,6 +121,8 @@ const voorspelBox = (id, veld, naar, uitleg, hint) => ({
     const a = camMeet(ctx, p), b = camMeet(ctx, q);
     if (!a.box) return null;
     const goed = richting(a.box.pixels, b.box ? b.box.pixels : 0);
+    // Zonder deze keuze is 'Blijft gelijk' te vaak het goede antwoord en is raden lonend.
+    if (goed === 'Blijft gelijk' && rng() < 0.6) return null;
     return {
       tag: 'voorspel en test', params: p, t: camT(p.band), dek: ['Detectiebox', 'Classificatie'],
       vraag: `De camera ziet een ${p.product.toLowerCase()}. ${uitleg(p, q)}`,
@@ -133,17 +139,17 @@ const probeer = maak => (rng, ctx) => { for (let i = 0; i < 30; i++) { const v =
 const cameraOefenen = {
   vragen: [
     voorspelBox('drempel-hoger', 'drempel', p => p.drempel + 40,
-      (p, q) => `Je verhoogt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
-      'Een hogere drempel stelt een strengere eis aan elke pixel.'),
+      (p, q) => `${grijs(p)} Je verhoogt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
+      'Haalt de dop de nieuwe drempel nog?'),
     voorspelBox('drempel-lager', 'drempel', p => p.drempel - 30,
-      (p, q) => `Je verlaagt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
-      'Met een lagere drempel halen meer of minder pixels de eis?'),
+      (p, q) => `${grijs(p)} Je verlaagt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
+      'Halen vagere randpixels of pixels van de lege band nu ook de drempel?'),
     voorspelBox('licht-meer', 'licht', p => Math.min(100, p.licht + 20),
-      (p, q) => `Je zet de belichting van ${p.licht}% naar ${q.licht}%.`,
-      'Meer licht maakt elke pixel van de dop helderder.'),
+      (p, q) => `De grijsdrempel is ${p.drempel}. ${grijs(p)} Je zet de belichting van ${p.licht}% naar ${q.licht}%. Dan wordt de dop ongeveer ${fmt(dopGrijs(q), 0)} en de band ongeveer ${fmt(bandGrijs(q), 0)}.`,
+      'Aan de rand van een bewegende dop liggen vagere pixels. Halen die door het extra licht de drempel?'),
     voorspelBox('licht-minder', 'licht', p => Math.max(20, p.licht - 25),
-      (p, q) => `Je zet de belichting van ${p.licht}% naar ${q.licht}%.`,
-      'Minder licht maakt de grijswaarden lager. Vergelijk ze met de drempel.'),
+      (p, q) => `De grijsdrempel is ${p.drempel}. ${grijs(p)} Je zet de belichting van ${p.licht}% naar ${q.licht}%. Dan wordt de dop ongeveer ${fmt(dopGrijs(q), 0)} en de band ongeveer ${fmt(bandGrijs(q), 0)}.`,
+      'Vergelijk de nieuwe grijswaarde van de dop met de drempel.'),
     {
       id: 'camera-tellen', stap: 'reken', soort: 'reken', niveau: 0,
       maak: probeer((rng, ctx) => {
@@ -188,9 +194,32 @@ const cameraOefenen = {
         };
       })
     },
-    voorspelBox('lens-vuil', 'lens', () => 'Vuil',
-      () => 'Je laat de belichting en de drempel staan. Daarna raakt de lens vuil.',
-      'Een vuile lens geeft ruis: sommige pixels worden lichter, andere donkerder.')
+    {
+      id: 'camera-lens-vuil', stap: 'voorspel', soort: 'voorspel', niveau: 0,
+      maak: probeer((rng, ctx) => {
+        const p = {...camStart(rng), band: 30}, q = {...p, lens: 'Vuil'};
+        // Ruis van de vuile lens in cameraFrame(): hoogstens 48 grijswaarden omhoog of omlaag.
+        const dopOver = dopGrijs(p) - 48 - p.drempel, bandOver = bandGrijs(p) + 48 - p.drempel;
+        if (Math.abs(dopOver) < 8 || Math.abs(bandOver) < 8 || dopGrijs(p) < p.drempel + 10) return null;
+        const goed = dopOver < 0 ? (bandOver > 0 ? 'Allebei' : 'Gaten in de dop') : (bandOver > 0 ? 'Witte vlekjes op de band' : 'Geen van beide');
+        const FOUT = {
+          'Gaten in de dop': 'Trek 48 af van de grijswaarde van de dop en tel 48 op bij die van de band. Vergelijk beide met de drempel.',
+          'Witte vlekjes op de band': 'Reken ook na of een pixel van de dop onder de drempel kan komen, en of een pixel van de band erboven kan komen.',
+          'Allebei': 'Een van de twee blijft altijd aan dezelfde kant van de drempel. Reken met 48 erbij en 48 eraf.',
+          'Geen van beide': 'Reken na: 48 erbij of eraf brengt minstens één van de twee over de drempel.'
+        };
+        const a = camMeet(ctx, p), b = camMeet(ctx, q);
+        return {
+          tag: 'voorspel en test', params: p, t: camT(p.band), dek: ['Detectiebox', 'Classificatie'],
+          vraag: `${grijs(p)} De grijsdrempel is <b>${p.drempel}</b>. Daarna raakt de lens vuil: de grijswaarde van een pixel wordt tot 48 hoger of lager.`,
+          groot: 'Welke fout kan er in het masker komen?',
+          na: {params: q, t: camT(q.band), tekst: `Getest met het model: de detectiebox gaat van ${a.box ? a.box.pixels : 0} naar ${b.box ? b.box.pixels : 0} pixels.`, markeer: 'Detectiebox'},
+          stappen: [keuzeStap('Voorspel', 'Kies wat er kan gebeuren.', goed,
+            Object.keys(FOUT).filter(w => w !== goed).map(w => [w, FOUT[w]]),
+            {hint: 'Kan de dop door 48 lager onder de drempel komen? Kan de band door 48 hoger erboven komen?'})]
+        };
+      })
+    }
   ]
 };
 
