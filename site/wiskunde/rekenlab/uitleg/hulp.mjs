@@ -236,5 +236,121 @@ ${anim('rk-patroon-min')}
   snap:`<p>Reken je bij een verschil van −2 naar 5 snel 5 − 2 = 3? Denk aan een <b>lift</b>. Die moet eerst nog uit de kelder komen.</p>
 ${anim('rk-lift')}
 <p>Liggen beide getallen aan <b>dezelfde</b> kant van nul? Dan ga je niet over nul heen en trek je ze van elkaar af.</p>`
+ },
+ // ---- Machten, wortels en grote getallen ----
+ 'rk.g.047': {
+  snap:`<p>Is 2³ gelijk aan 2 × 3? Nee. Kijk naar een <b>bacterie</b> die zich steeds in tweeën deelt.</p>
+${anim('rk-bacterie')}
+<p>De exponent is dus geen getal waarmee je keer doet. Hij telt <b>hoe vaak</b> je het doet.</p>`
+ },
+ 'rk.g.048': {
+  snap:`<p>Een wortel is geen helft. Denk aan <b>tegels</b> die je in een vierkant legt. De wortel is hoeveel tegels er op één rij liggen.</p>
+${anim('rk-vierkant')}
+<p>Lukt het net niet met een vierkant? Dan ligt de wortel tussen twee hele getallen in.</p>`
+ },
+ 'rk.g.049': {
+  snap:`<p>Zet je bij 2,3 duizend drie nullen achter 23? Dan krijg je 23 000. Kijk of dat kan met <b>blokken</b>.</p>
+${anim('rk-duizendblok')}
+<p>Schat altijd even: 2,3 duizend moet tussen 2000 en 3000 liggen.</p>`
+ },
+ // ---- Schatten en rekenmachine ----
+ 'rk.g.050': {
+  snap:`<p>Bij 20 × 30 raak je snel een nul kwijt. Denk aan <b>briefjes van 10</b>.</p>
+${anim('rk-tientjes')}
+<p>Tientallen keer tientallen worden dus <b>honderdtallen</b>: 2 × 3 = 6 honderdtallen.</p>`
+ },
+ 'rk.g.051': {
+  snap:`<p>Vraag je eerst af: wil ik het <b>ongeveer</b> weten of <b>precies</b>? Kijk naar je boodschappen.</p>
+${anim('rk-genoeg-geld')}
+<p>Dezelfde prijzen, maar een andere vraag. Daarom kies je ook een andere aanpak.</p>`
+ },
+ 'rk.g.052': {
+  snap:`<p>Waarom zijn die haakjes zo belangrijk? Kijk wat er gebeurt als vier vrienden de <b>rekening</b> delen.</p>
+${anim('rk-rekening')}
+<p>Een rekenmachine weet niet wat jij bedoelt. Met haakjes vertel je wat bij elkaar hoort.</p>`
+ },
+ 'rk.g.053': {
+  snap:`<p>Soms moet je juist naar <b>boven</b> afronden, ook als er ,25 staat. Kijk naar deze busjes.</p>
+${anim('rk-busjes')}
+<p>Vraag je steeds af: wat gaat er mis als ik te weinig heb? En wat als ik te veel heb?</p>`
+ },
+ // ---- Meten en eenheden ----
+ 'rk.m.001': {
+  snap:`<p>Haal je grootheid en eenheid door elkaar? De <b>grootheid</b> is wat je meet. De <b>eenheid</b> staat achter het getal.</p>
+${anim('rk-sporter')}
+<p>Vraag je bij een getal steeds af: 48 <b>wat</b>? Zonder eenheid weet niemand wat je bedoelt.</p>`
+ },
+ 'rk.m.002': {
+  snap:`<p>Schatten is geen gokken. Je zoekt iets waarvan je de maat <b>al kent</b> en je kijkt hoe vaak dat past.</p>
+${anim('rk-deuren')}
+<p>Onthoud een paar maten van jezelf: je grote stap, de breedte van je hand, je eigen lengte.</p>`
+ },
+ 'rk.m.008': {
+  snap:`<p>Niet elk streepje is 1. Zie een schaal als een <b>trap</b>. Je telt hoe vaak je omhoog stapt.</p>
+${anim('rk-trap')}
+<p>Tel dus de stappen en niet de streepjes. Tel daarna altijd na of je op het volgende getal uitkomt.</p>`
+ },
+ 'rk.m.010': {
+  snap:`<p>Waarom reken je met een <b>halve</b> stap? Leg een potlood langs een liniaal.</p>
+${anim('rk-potlood')}
+<p>Is het verschil groter dan een halve stap? Dan ligt een ander streepje dichterbij en lees je iets anders af.</p>`
+ },
+ 'rk.m.041': {
+  snap:`<p>Waar komt dat rare getal <b>1024</b> vandaan? Kijk wat er gebeurt als je steeds verdubbelt.</p>
+${anim('rk-1024')}
+<p>1000 is handig voor mensen. 1024 past bij hoe een computer telt.</p>`
+ },
+ // ---- Formules en lineaire verbanden ----
+ 'c.formula': {
+  snap:`<p>Zie een formule als een <b>machine</b>. Je stopt er een getal in en er komt een ander getal uit.</p>
+${anim('rk-machine')}
+<p>Doe voor elke x in de tabel precies hetzelfde. De volgorde verandert nooit: eerst keer, dan plus.</p>`
+ },
+ 'c.graph': {
+  snap:`<p>Bij een punt haal je snel de twee getallen door elkaar. Denk aan <b>lopen</b> en dan pas <b>klimmen</b>.</p>
+${anim('rk-schat')}
+<p>Het eerste getal is altijd opzij. Je loopt eerst naar de ladder en klimt daarna omhoog.</p>`
+ },
+ 'rk.b.008': {
+  snap:`<p>Bij 2 × 3² wil je misschien eerst 2 × 3 doen. Leg de som eens neer als <b>tegels</b>.</p>
+${anim('rk-terrassen')}
+<p>Het kleine tweetje hoort alleen bij wat er <b>direct</b> voor staat.</p>`
+ },
+ 'rk.b.009': {
+  snap:`<p>Je zoekt twee dingen: hoeveel komt er <b>steeds bij</b>, en waar <b>begon</b> het? Kijk naar een plant.</p>
+${anim('rk-plant')}
+<p>Kijk dus altijd naar het verschil tussen twee momenten. Eén moment vertelt je te weinig.</p>`
+ },
+ 'rk.b.014': {
+  snap:`<p>Een verhaal, een formule, een tabel en een grafiek lijken vier dingen. Het is steeds <b>hetzelfde</b>. Kijk naar een spaarpot.</p>
+${anim('rk-spaarpot')}
+<p>Zoek in elk van de vier naar twee dingen: het begin, en wat er steeds bij komt.</p>`
+ },
+ 'rk.b.015': {
+  snap:`<p>Wat betekent het als twee lijnen elkaar snijden? Denk aan <b>inhalen</b>.</p>
+${anim('rk-inhalen')}
+<p>Op het snijpunt is het gelijk. Vóór dat punt ligt de één hoger, erna de ander.</p>`,
+  voorkennis:[{stap:'rk.b.014', tekst:'Tabel, grafiek, formule en verhaal koppelen', waarom:'Daar zie je hoe een verhaal een lijn wordt.'}]
+ },
+ // ---- Vergelijkingen en modellen ----
+ 'rk.b.035': {
+  snap:`<p>Wat moet er eerst weg: de plus of de keer? Denk aan je <b>sokken en schoenen</b>.</p>
+${anim('rk-sokken')}
+<p>Ga dus van achter naar voren, en doe steeds het omgekeerde: min in plaats van plus, delen in plaats van keer.</p>`
+ },
+ 'rk.b.036': {
+  snap:`<p>Een vergelijking is een verhaal in het kort. Zie het als een <b>kassabon</b> waarop één getal ontbreekt.</p>
+${anim('rk-bon')}
+<p>Let op: x is een <b>aantal</b>, geen ding. Hier is x niet de topping, maar hoeveel toppings het zijn.</p>`
+ },
+ 'rk.b.037': {
+  snap:`<p>Een som kan goed zijn en toch onzin opleveren. Kijk naar een kind dat <b>elk jaar 6 cm</b> groeit.</p>
+${anim('rk-reus')}
+<p>Vraag je dus altijd af: kan dit echt? En tot wanneer blijft het zo doorgaan?</p>`
+ },
+ 'rk.b.038': {
+  snap:`<p>Bij 4(x + 1) vergeet je snel dat de 4 ook bij de 1 hoort. Teken het als een <b>tuin</b>.</p>
+${anim('rk-tuin-haakjes')}
+<p>Twijfel je of twee formules gelijk zijn? Vul een getal in. Verschilt de uitkomst, dan zijn ze niet gelijk.</p>`
  }
 };

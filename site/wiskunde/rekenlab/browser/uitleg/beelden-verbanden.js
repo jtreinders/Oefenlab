@@ -121,42 +121,6 @@ export default {
   {items:[tekst('v','10.30 uur: ongeveer 14 °C (schatting)'), graf({minx:9, maxx:12, maxy:20, stapy:4, xlabels:tijdas, reeksen:[{punten:temp, stippen:true}], lezen:[{x:10.5,y:14,t:'≈ 14'}]})]}
  ],
  // ---- Formules ----
- 'c.formula': [
-  {items:[tekst('v','y = 3 × x + 4'), tabel(['x','y'], [['2',''],['3',''],['5',''],['8','']], {x:110, cel:90})]},
-  {items:[tekst('v','x = 2: 3 × 2 + 4 = 10'), tabel(['x','y'], [['2','10'],['3',''],['5',''],['8','']], {x:110, cel:90, nadruk:0})]},
-  {items:[tekst('v','x = 3 geeft 13, x = 5 geeft 19'), tabel(['x','y'], [['2','10'],['3','13'],['5','19'],['8','']], {x:110, cel:90, nadruk:2})]},
-  {items:[tekst('v','x = 8: 3 × 8 + 4 = 28'), tabel(['x','y'], [['2','10'],['3','13'],['5','19'],['8','28']], {x:110, cel:90, nadruk:3})]}
- ],
- 'c.graph': [
-  {items:[tekst('v','Tabel van y = 3 × x + 4'), tabel(['x','y'], [['2','10'],['3','13'],['5','19'],['8','28']], {x:110, cel:90})]},
-  {items:[tekst('v','Grootste y is 28: stappen van 5'), graf({minx:0, maxx:9, maxy:30, stapy:5})]},
-  {items:[tekst('v','Zet de vier punten'), graf({minx:0, maxx:9, maxy:30, stapy:5, reeksen:[{punten:[[2,10],[3,13],[5,19],[8,28]], stippen:true, stippel:true}]})]},
-  {items:[tekst('v','Trek een rechte lijn erdoor'), graf({minx:0, maxx:9, maxy:30, stapy:5, reeksen:[{punten:[[0,4],[26/3,30]]},{punten:[[2,10],[3,13],[5,19],[8,28]], stippen:true, stippel:true}]})]}
- ],
- 'rk.b.008': [
-  {items:[tekst('v','y = 2,5 × x² − 6 bij x = 4'), bord(['y = 2,5 × x² − 6'], 1, {grootte:26, y:100})]},
-  {items:[tekst('v','Eerst de macht: 4² = 16'), bord(['y = 2,5 × x² − 6', ['x² = ','4² = 16','']], 2, {grootte:26, y:90})]},
-  {items:[tekst('v','Dan keer: 2,5 × 16 = 40'), bord(['y = 2,5 × x² − 6', 'x² = 16', ['','2,5 × 16 = 40','']], 3, {grootte:26, y:80})]},
-  {items:[tekst('v','Dan min: 40 − 6 = 34'), bord(['y = 2,5 × x² − 6', 'x² = 16', '2,5 × 16 = 40', ['y = ','34','']], 4, {grootte:26, y:70})]}
- ],
- 'rk.b.009': [
-  {items:[tekst('v','4 uur kost € 20, 8 uur kost € 36'), graf({minx:0, maxx:10, maxy:40, stapy:10, stapx:2, reeksen:[{punten:[[4,20],[8,36]], stippen:true}]})]},
-  {items:[tekst('v','a = 16 : 4 = 4 euro per uur'), graf({minx:0, maxx:10, maxy:40, stapy:10, stapx:2, reeksen:[{punten:[[4,20],[8,36]], stippen:true},{punten:[[4,20],[8,20],[8,36]], nadruk:true}]}), rechts('+16 per 4 uur', {x:530, grootte:18})]},
-  {items:[tekst('v','b = 20 − 4 × 4 = 4 vaste kosten'), graf({minx:0, maxx:10, maxy:40, stapy:10, stapx:2, reeksen:[{punten:[[0,4],[9,40]]},{punten:[[4,20],[8,36]], stippen:true}], punten:[{x:0,y:4}]}), rechts('b = 4', {x:530})]},
-  {items:[tekst('v','y = 4 × x + 4'), graf({minx:0, maxx:10, maxy:40, stapy:10, stapx:2, reeksen:[{punten:[[0,4],[9,40]]},{punten:[[4,20],[8,36]], stippen:true}]}), rechts('y = 4x + 4', {x:530, nadruk:true})]}
- ],
- 'rk.b.014': [
-  {items:[tekst('v','€ 2 bij binnenkomst, € 3 per uur'), bord([['K = ','2 + 3 × t','']], 1, {grootte:26, y:110})]},
-  {items:[tekst('v','t = 0: K = 2. t = 2: K = 8'), tabel(['t','K'], [['0','2'],['1','5'],['2','8'],['3','11']], {x:40, cel:48}), graf({x:420, b:150, minx:0, maxx:4, maxy:14, stapy:2, reeksen:[{punten:park}]})]},
-  {items:[tekst('v','(0; 2) en (2; 8) in tabel én grafiek'), tabel(['t','K'], [['0','2'],['1','5'],['2','8'],['3','11']], {x:40, cel:48, nadruk:2}), graf({x:420, b:150, minx:0, maxx:4, maxy:14, stapy:2, reeksen:[{punten:park}], punten:[{x:0,y:2},{x:2,y:8,t:'(2; 8)'}]})]},
-  {items:[tekst('v','Negatieve tijd past niet'), tabel(['t','K'], [['0','2'],['1','5'],['2','8'],['3','11']], {x:40, cel:48}), graf({x:420, b:150, minx:0, maxx:4, maxy:14, stapy:2, reeksen:[{punten:park}], punten:[{x:0,y:2,t:'start'}]})]}
- ],
- 'rk.b.015': [
-  {items:[tekst('v','A: € 2 per uur. B: € 3 + € 1 per uur'), graf({minx:0, maxx:6, maxy:12, stapy:2, reeksen:[{punten:tarA},{punten:tarB, stippel:true}], punten:[{x:5.5,y:11,t:'A'},{x:5.5,y:8.5,t:'B',onder:true}]})]},
-  {items:[tekst('v','Na 3 uur: A = 6 en B = 6'), graf({minx:0, maxx:6, maxy:12, stapy:2, reeksen:[{punten:tarA},{punten:tarB, stippel:true}], lezen:[{x:3,y:6,t:'snijpunt'}]})]},
-  {items:[tekst('v','Na 5 uur: A = 10 en B = 8'), graf({minx:0, maxx:6, maxy:12, stapy:2, reeksen:[{punten:tarA},{punten:tarB, stippel:true}], punten:[{x:5,y:10,t:'10'},{x:5,y:8,t:'8',onder:true}]})]},
-  {items:[tekst('v','Na het snijpunt is B goedkoper'), graf({minx:0, maxx:6, maxy:12, stapy:2, reeksen:[{punten:tarA},{punten:[[3,6],[6,9]], nadruk:true},{punten:tarB, stippel:true}], punten:[{x:3,y:6}]}), rechts('B', {x:540, nadruk:true})]}
- ],
  // ---- Groei ----
  'rk.b.016': [
   {items:[tekst('v','200 mg halveert elke dag'), graf({minx:0, maxx:5, maxy:200, stapy:50, xnaam:'dag', xlabels:[[1,'0'],[2,'1'],[3,'2'],[4,'3']], staven:[{x:1,v:200,t:'200'}]})]},
@@ -177,30 +141,6 @@ export default {
   {items:[tekst('v','x × y blijft 36: omgekeerd evenredig'), graf({minx:0, maxx:12, maxy:20, stapx:2, stapy:4, xnaam:'mensen', ynaam:'m', reeksen:[{punten:hyper}], punten:[{x:3,y:12},{x:6,y:6},{x:12,y:3}]}), rechts('x × y = 36', {x:520, y:70, nadruk:true})]}
  ],
  // ---- Vergelijkingen ----
- 'rk.b.035': [
-  {items:[tekst('v','Los op: 3x + 4 = 19'), bord(['3x + 4 = 19'], 1, {grootte:30, y:110})]},
-  {items:[tekst('v','Links en rechts 4 eraf'), bord(['3x + 4 = 19', ['','3x = 15','  (− 4)']], 2, {grootte:30, y:96})]},
-  {items:[tekst('v','Links en rechts delen door 3'), bord(['3x + 4 = 19', '3x = 15', ['','x = 5','  (: 3)']], 3, {grootte:30, y:84})]},
-  {items:[tekst('v','Controle: 3 × 5 + 4 = 19'), bord(['3x + 4 = 19', '3x = 15', 'x = 5', ['','3 × 5 + 4 = 19 ✓','']], 4, {grootte:28, y:74, afstand:40})]}
- ],
- 'rk.b.036': [
-  {items:[tekst('v','Kajak: € 7 vooraf, € 4 per uur, totaal € 27'), bord(['x = aantal uren'], 1, {grootte:26, y:110})]},
-  {items:[tekst('v','Kies wat x is'), bord([['x = ','aantal uren','']], 1, {grootte:26, y:110})]},
-  {items:[tekst('v','€ 7 vooraf plus € 4 per uur'), bord(['x = aantal uren', ['kosten: ','7 + 4x','']], 2, {grootte:26, y:96})]},
-  {items:[tekst('v','7 + 4x = 27, dus x = 5 uur'), bord(['x = aantal uren', 'kosten: 7 + 4x', ['','7 + 4x = 27',''], 'x = 5'], 4, {grootte:26, y:74, afstand:40})]}
- ],
- 'rk.b.037': [
-  {items:[tekst('v','Model: inhoud = 5 × t liter'), graf({minx:0, maxx:12, maxy:60, stapx:2, stapy:10, xnaam:'min', ynaam:'L', reeksen:[{punten:[[0,0],[12,60]]}]})]},
-  {items:[tekst('v','Na 10 minuten: 50 liter?'), graf({minx:0, maxx:12, maxy:60, stapx:2, stapy:10, xnaam:'min', ynaam:'L', reeksen:[{punten:[[0,0],[12,60]]}], lezen:[{x:10,y:50,t:'50?'}]})]},
-  {items:[tekst('v','Het vat is vol bij 40 liter: na 8 minuten'), graf({minx:0, maxx:12, maxy:60, stapx:2, stapy:10, xnaam:'min', ynaam:'L', reeksen:[{punten:[[0,0],[12,60]]},{punten:[[0,40],[12,40]], stippel:true}], lezen:[{x:8,y:40,t:'vol'}]})]},
-  {items:[tekst('v','Na 8 minuten klopt het model niet meer'), graf({minx:0, maxx:12, maxy:60, stapx:2, stapy:10, xnaam:'min', ynaam:'L', reeksen:[{punten:[[0,0],[8,40]]},{punten:[[8,40],[12,40]], nadruk:true},{punten:[[8,40],[12,60]], stippel:true}]}), rechts('max 40 L', {x:540, nadruk:true, grootte:18})]}
- ],
- 'rk.b.038': [
-  {items:[tekst('v','Is 3(x + 2) gelijk aan 3x + 2?'), bord(['3(x + 2)  en  3x + 2'], 1, {grootte:28, y:110})]},
-  {items:[tekst('v','Haakjes wegwerken'), bord(['3(x + 2)  en  3x + 2', ['3(x + 2) = ','3x + 6','']], 2, {grootte:28, y:96})]},
-  {items:[tekst('v','3x + 6 is niet 3x + 2'), bord(['3(x + 2)  en  3x + 2', '3(x + 2) = 3x + 6', ['','3x + 6 ≠ 3x + 2','']], 3, {grootte:28, y:84})]},
-  {items:[tekst('v','Vul x = 0 in: 6 en 2'), bord(['x = 0:', '3(0 + 2) = 6', ['3 × 0 + 2 = ','2',''], 'niet gelijkwaardig'], 4, {grootte:26, y:74, afstand:40})]}
- ],
  // ---- Patronen ----
  'rk.b.033': [
   {items:[tekst('v','8, 11, 14, 17, …'), lijn('l',{min:6,max:22,stappen:16,labels:[{v:8,t:'8'},{v:11,t:'11'},{v:14,t:'14'},{v:17,t:'17'}],punten:[{v:8,t:''},{v:11,t:''},{v:14,t:''},{v:17,t:''}]})]},

@@ -153,9 +153,11 @@ export default {
   uitleg: 'Een schatting zegt ongeveer hoe groot de uitkomst is. Rond de getallen vóór het rekenen af volgens de stappen in de vraag. Reken dan met die ronde getallen. De bewerking blijft dezelfde.',
   voorbeeld: 'Schat 287 × 41. Rond het eerste getal af op honderdtallen en het tweede op tientallen.',
   stappen: [
-   'Rond 287 af naar 300. Rond 41 af naar 40.',
-   'Vermenigvuldig 300 × 40. Gebruik 3 × 4 = 12 en vermenigvuldig ook met 100 en met 10. Je schatting is 12 000.',
-   'Als je later exact rekent, kun je de grootte vergelijken. 287 × 41 = 11 767. Dat ligt in de buurt van 12 000.'
+   'Rond 287 af naar 300. Dat is een beetje meer.',
+   'Rond 41 af naar 40. Dat is een beetje minder.',
+   'Verdeel het vlak in honderdtallen en tientallen. Eén vakje is 100 × 10 = 1000.',
+   'Er zijn 3 × 4 = 12 vakjes van 1000. Je schatting is 300 × 40 = 12 000.',
+   'Exact is het 11 767. Dat ligt dicht bij 12 000. Zo weet je dat je geen nul te veel of te weinig hebt.'
   ],
   valkuil: 'Een schatting van 1200 mist een factor 10. Denk aan 3 honderdtallen maal 4 tientallen. Dat zijn 12 duizendtallen.',
   oefenen: 'Begin met optellen met afgeronde tientallen. Op hogere niveaus schat je producten met grotere afrondstappen. Vul afgeronde getallen en een schatting in of kies de passende berekening en grootte.',
@@ -806,9 +808,13 @@ export default {
   uitleg: 'De exponent zegt hoe vaak je het grondtal met zichzelf vermenigvuldigt. 2⁵ = 2 × 2 × 2 × 2 × 2. Bij een grondtal ongelijk aan nul geeft exponent 0 de waarde 1. Een negatieve exponent keert de macht om: 2⁻³ = 1/2³ = 1/8. Bij een negatief grondtal telt het aantal mintekens. (−2)³ = −8 en (−2)⁴ = 16.',
   voorbeeld: 'Bereken 3⁴. Welke exponent hoort bij 6^? = 36?',
   stappen: [
-   '3⁴ = 3 × 3 × 3 × 3.',
-   '3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81.',
-   '6 × 6 = 36. Dus de exponent is 2.'
+   'De exponent is 4. Schrijf dus vier keer een 3 op: 3⁴ = 3 × 3 × 3 × 3.',
+   'Begin met de eerste 3.',
+   'Keer 3: je neemt alles 3 keer. 3 × 3 = 9.',
+   'Weer keer 3: 9 × 3 = 27.',
+   'En nog een keer: 27 × 3 = 81. Dus 3⁴ = 81. Het groeit steeds sneller.',
+   'Nu 6 met een onbekende exponent. Met één 6 heb je nog maar 6, geen 36.',
+   'Neem 6 rijen van 6: 6 × 6 = 36. Je gebruikt twee keer een 6, dus de exponent is 2.'
   ],
   valkuil: '3⁴ is niet 3 × 4 = 12. Het is 3 vier keer met zichzelf vermenigvuldigd.',
   oefenen: 'Je berekent een macht of zoekt de ontbrekende exponent. Een breuk mag als antwoord.',
@@ -821,9 +827,10 @@ export default {
   uitleg: 'Zoek welk getal keer zichzelf het getal onder het wortelteken geeft. Is het geen kwadraat? Zoek dan de kwadraten er net onder en net boven. De wortel ligt daartussen.',
   voorbeeld: 'Tussen welke twee hele getallen ligt √29?',
   stappen: [
-   '5² = 25 en 6² = 36.',
-   '29 ligt tussen 25 en 36.',
-   'Dus √29 ligt tussen 5 en 6.'
+   '√29 is de zijde van een vierkant van 29 hokjes. Probeer het met 5 rijen van 5.',
+   '5² = 25. Er blijven 4 hokjes over. De zijde moet dus langer zijn dan 5.',
+   'Probeer 6 rijen van 6. 6² = 36, dus je komt 7 hokjes te kort. De zijde is korter dan 6.',
+   '29 ligt tussen 25 en 36. Dus √29 ligt tussen 5 en 6.'
   ],
   valkuil: '√29 is niet 29 : 2. Een wortel is geen helft.',
   oefenen: 'Je berekent de wortel van een kwadraat, zoals √289 = 17, of je geeft twee hele getallen waar de wortel tussen ligt.',
@@ -836,9 +843,13 @@ export default {
   uitleg: 'Bij × 10⁵ schuif je de komma 5 plaatsen naar rechts. Bij × 10⁻⁵ schuif je de komma 5 plaatsen naar links. Vul de lege plaatsen met nullen.',
   voorbeeld: 'Schrijf 1,89 miljoen en 1,89 × 10⁻⁵ als gewoon getal.',
   stappen: [
-   '1,89 miljoen = 1,89 × 1 000 000. Schuif de komma 6 plaatsen naar rechts: 1 890 000.',
-   'Bij 10⁻⁵ schuif je de komma 5 plaatsen naar links.',
-   '1,89 × 10⁻⁵ = 0,0000189.'
+   'Een miljoen is een 1 met 6 nullen. De komma gaat dus 6 plaatsen naar rechts.',
+   'De eerste 2 sprongen gaan over de 8 en de 9.',
+   'Nog 4 sprongen. Daar staan geen cijfers. Vul die plekken met nullen.',
+   '1,89 miljoen = 1 890 000. Er kwamen maar 4 nullen bij.',
+   'Nu 1,89 × 10⁻⁵. De exponent is negatief, dus de komma gaat naar links: 5 plaatsen.',
+   'De eerste sprong gaat over de 1. Vul de lege plekken met nullen, ook vóór de komma.',
+   '1,89 × 10⁻⁵ = 0,0000189. Het is een heel klein getal.'
   ],
   valkuil: 'Tel niet alleen nullen achter 189. Bij 1,89 miljoen staan er al twee cijfers achter de komma. Daarom komen er nog maar 4 nullen bij.',
   oefenen: 'Je schrijft miljoenen en miljarden als gewoon getal, of getallen met een macht van tien.',
@@ -851,9 +862,11 @@ export default {
   uitleg: 'Kies de aanpak die past bij de getallen en de vraag. Zijn de getallen handig? Reken dan uit je hoofd. Moet iemand je stappen nakijken? Gebruik papier. Heb je alleen ongeveer een antwoord nodig? Schat.',
   voorbeeld: 'Bereken 202 × 25. Welke aanpak past?',
   stappen: [
-   '202 ligt dicht bij 200. Dat is handig uit je hoofd.',
-   '200 × 25 = 5000 en 2 × 25 = 50.',
-   'Samen 5050. Uit het hoofd met splitsen is hier snel en exact.'
+   'Kijk eerst naar de getallen. 202 ligt vlak bij 200. Splits er 2 af.',
+   '100 × 25 = 2500. Dat neem je twee keer: 200 × 25 = 5000.',
+   'Dan nog de 2 die je had afgesplitst: 2 × 25 = 50.',
+   'Samen 5000 + 50 = 5050.',
+   'Dat ging in een paar stappen, en het is exact. Uit je hoofd past hier dus het best.'
   ],
   valkuil: 'De rekenmachine is niet altijd het beste. Bij handige getallen ben je uit je hoofd vaak sneller. Als je stappen nodig hebt op papier, helpt de rekenmachine ook niet.',
   oefenen: 'Je kiest een passende aanpak bij een situatie, soms met de exacte uitkomst erbij.',
@@ -866,9 +879,11 @@ export default {
   uitleg: 'Staat er een breukstreep met een som erboven of eronder? Zet die som dan tussen haakjes. Controleer de uitkomst altijd met een schatting.',
   voorbeeld: 'Bereken (29 + 7) gedeeld door 3 met de rekenmachine. De rekenmachine geeft 13. Klopt dat?',
   stappen: [
-   'De invoer moet zijn: ( 29 + 7 ) ÷ 3.',
-   '29 + 7 = 36 en 36 : 3 = 12.',
-   '13 klopt dus niet. Misschien is er een toets verkeerd ingedrukt. Zonder haakjes rekent de machine 29 + 7 : 3, en dat is ongeveer 31,3.'
+   'De breukstreep deelt alles wat erboven staat. Zet dat tussen haakjes: ( 29 + 7 ) ÷ 3.',
+   'Controleer het zelf. Eerst wat tussen haakjes staat: 29 + 7 = 36.',
+   'Verdeel de 36 in 3 gelijke groepen: 36 ÷ 3 = 12.',
+   'De rekenmachine gaf 13. Maar 3 × 13 = 39. Je hebt er 36, dus 13 klopt niet. Misschien is er een toets verkeerd ingedrukt.',
+   'Vergeet je de haakjes? Dan deelt de machine alleen de 7: 29 + 7 ÷ 3 is ongeveer 31,3.'
   ],
   valkuil: 'Vergeet de haakjes niet bij een breukstreep. Anders deelt de rekenmachine alleen het laatste getal.',
   oefenen: 'Je kiest de juiste invoer bij een breuk, of je controleert een uitkomst van de rekenmachine en geeft de goede uitkomst.',
@@ -881,9 +896,10 @@ export default {
   uitleg: 'De situatie bepaalt hoe je afrondt. Bij geld rond je af op centen. Bij een meting noteer je zo nauwkeurig als gevraagd. Bij een veilige grens rond je altijd naar de veilige kant af, ook als je normaal naar boven zou afronden.',
   voorbeeld: 'Op een plank mag maximaal 20,8 kg. Op het bord mag alleen een heel aantal kg. Wat zet je op het bord?',
   stappen: [
-   'Gewoon afronden zou 21 kg geven.',
-   'Maar 21 kg is meer dan de grens van 20,8 kg. Dat is niet veilig.',
-   'Rond naar beneden af: 20 kg.'
+   'Gewoon afronden geeft 21, want 20,8 ligt het dichtst bij 21.',
+   'Maar 21 kg is meer dan 20,8 kg. Dan is de plank te zwaar beladen.',
+   'Ga naar de veilige kant: naar beneden. 20 kg mag wel.',
+   'Zet dus 20 kg op het bord. Bij een grens kiest de situatie hoe je afrondt.'
   ],
   valkuil: 'Rond bij een grens niet zomaar af volgens de regel. Kijk welke kant veilig is.',
   oefenen: 'Je rondt af bij geld, bij metingen of bij een veiligheidsgrens.',

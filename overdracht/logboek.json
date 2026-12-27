@@ -15899,6 +15899,147 @@
     ]
   },
   {
+    "id": "beeldspraak-zeestromen",
+    "publicatiedatum": null,
+    "titel": "Zeestromen: animaties bij vergelijkingen",
+    "omschrijving": "Blazen over een kop thee, een kruik en een lopende band: zeven vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/zeestromen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2496
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/zeestromen/beeldspraak.js",
+      "aardrijkskunde/zeestromen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-kaarten-lezen",
+    "publicatiedatum": null,
+    "titel": "Kaarten lezen: animaties bij vergelijkingen",
+    "omschrijving": "Een trap van twintig meter per trede en een taart die je doorsnijdt: vijf vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/kaarten-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2496
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/kaarten-lezen/beeldspraak.js",
+      "aardrijkskunde/kaarten-lezen/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-voetafdruk",
+    "publicatiedatum": null,
+    "titel": "Ecologische voetafdruk: animaties bij vergelijkingen",
+    "omschrijving": "Een voet in het zand, tien bonen en een weegschaal: zes vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2496
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/beeldspraak.js",
+      "aardrijkskunde/voetafdruk/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-energietransitie",
+    "publicatiedatum": null,
+    "titel": "Energietransitie: animaties bij vergelijkingen",
+    "omschrijving": "Een sinaasappel, een leeg blikje en een opgegraven schat: tien vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2496
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/beeldspraak.js",
+      "aardrijkskunde/energietransitie/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "beeldspraak-grondstof-tot-product",
+    "publicatiedatum": null,
+    "titel": "Van grondstof tot product: animaties bij vergelijkingen",
+    "omschrijving": "Rozijnen in deeg, een stoel van 90 euro en een kapotte ruit: vier vergelijkingen in de hulpteksten hebben nu een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/grondstof-tot-product/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2496
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/grondstof-tot-product/beeldspraak.js",
+      "aardrijkskunde/grondstof-tot-product/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij machten, schatten en meten",
+    "omschrijving": "Bij Machten, wortels en grote getallen, Schatten en rekenmachine en Meten en eenheden laat elk voorbeeld nu zien wat er gebeurt: hokjes groeien, een kan loopt vol en een komma springt over de cijfers. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals een bacterie die zich deelt en leerlingen die in busjes stappen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2494
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/machten-wortels.html",
+      "rekenen/schatten-rekenmachine.html",
+      "rekenen/meten.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij formules en vergelijkingen",
+    "omschrijving": "Bij Formules en lineaire verbanden en Vergelijkingen en modellen zie je nu wat er gebeurt: een balans waar je aan twee kanten iets af haalt, punten die in een grafiek worden gezet en een vat dat volloopt. Onder de knop Ik snap het nog niet staan tien nieuwe animaties, zoals een loper die inhaalt en een kassabon waarop een getal ontbreekt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/formules.html",
+      "rekenen/vergelijkingen.html"
+    ]
+  },
+  {
     "id": "afweer-antistoffentest",
     "publicatiedatum": null,
     "titel": "Afweer: een bloedtest lezen",
