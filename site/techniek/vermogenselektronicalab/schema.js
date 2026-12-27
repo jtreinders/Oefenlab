@@ -1,4 +1,5 @@
 import {format} from './scope.js';
+import {OUTPUT_FILTER} from './model.js';
 
 const path = (points, cls = 'wire') => `<path class="${cls}" d="M${points}"/>`;
 const text = (x, y, label, cls = '') => `<text class="${cls}" x="${x}" y="${y}">${label}</text>`;
@@ -236,7 +237,8 @@ export function schematic(id, f, p, stage) {
     case 'converters': return converter(f,p);
     case 'aanloop': return starter(f);
     case 'gatelading': return gateSchema(f,p);
-    case 'frequentieregelaar': return stage === 'front' ? bridge(f,p,true) : inverter(f);
+    case 'frequentieregelaar': return stage === 'front' ? bridge(f,p,true)
+      : stage === 'filter' ? uitgangsfilter(f) : inverter(f);
   }
   return '';
 }
@@ -279,10 +281,13 @@ function junction(f, p) {
 
 function plates(voltage, capacitorCurrent, maxVoltage) {
   const count = Math.min(7, Math.round(7 * Math.abs(voltage) / maxVoltage));
+  const positiveTop = voltage >= 0;
   return layer(127,53,246,141,'frame') + layer(147,75,206,20,'copper') + layer(147,96,206,53,'insulator') +
     layer(147,150,206,20,'metal') + path('250,52 V75 M250,170 V193') + text(250,130,'Isolerende laag') +
-    text(250,39,'Positieve plaat') + text(250,221,'Negatieve plaat') +
-    Array.from({length: count}, (_, i) => text(161 + 29 * i,90,'+') + text(161 + 29 * i,165,'−')).join('') +
+    text(250,39,positiveTop ? 'Positieve plaat' : 'Negatieve plaat') +
+    text(250,221,positiveTop ? 'Negatieve plaat' : 'Positieve plaat') +
+    Array.from({length: count}, (_, i) => text(161 + 29 * i,90,positiveTop ? '+' : '−') +
+      text(161 + 29 * i,165,positiveTop ? '−' : '+')).join('') +
     (Math.abs(capacitorCurrent) > 1e-6
       ? flow('250,49 V75 M250,171 V198', capacitorCurrent < 0) : '');
 }
@@ -326,7 +331,7 @@ function dcRotor(angle, speed, current) {
     (speed ? `<path class="field-arrow" d="M${speed > 0 ? '346,100 Q362,125 340,160' : '340,160 Q362,125 346,100'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
-function rotor(angle, rotating, fieldAngle) {
+function rotor(angle, rotating, fieldAngle, modelRotor = true) {
   const field = fieldAngle !== undefined;
   const a = angle * 180 / Math.PI;
   const stator = circle(250,121,91,'frame') + circle(250,121,65,'rotor-gap') +
@@ -335,7 +340,9 @@ function rotor(angle, rotating, fieldAngle) {
   const hub = rotate(circle(0,0,35,'metal') + rect(-31,-11,62,22,'copper',6) +
     path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,a);
   const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,fieldAngle * 180 / Math.PI) : '';
-  return stator + hub + indicator + text(250,233, field ? 'Draaiveld (pijl) · rotor (koperstaven)' : 'Stator en rotor') +
+  const label = modelRotor ? field ? 'Draaiveld (pijl) · rotor (koperstaven)' : 'Stator en rotor'
+    : 'Draaiveld van de drie spoelen';
+  return stator + (modelRotor ? hub : '') + indicator + text(250,233,label) +
     (rotating && !field ? `<path class="field-arrow" d="M${rotating > 0 ? '332,90 Q361,121 331,155' : '331,155 Q361,121 332,90'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
@@ -358,10 +365,11 @@ export function crossSection(id, f, p, stage, visualAngle, converterPart) {
     pwm: () => dcRotor(visualAngle, f.speed, f.current),
     'h-brug': () => dcRotor(visualAngle, f.speed, f.current),
     converters: () => converterPart === 'spoel' ? winding(f)
-      : plates(Math.abs(f.output), f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
+      : plates(f.output, p.topology === 'inverting' ? -f.capacitor : f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
     frequentieregelaar: () => stage === 'front'
       ? plates(f.bus, f.rectified - f.busCurrent, p.voltage)
-      : rotor(-f.rotorAngle, f.speed, -f.angle),
+      : stage === 'filter' ? plates(f.filtered, f.filterCurrent, p.voltage)
+        : rotor(-f.rotorAngle, f.speed, -f.angle, p.machine === 'motor'),
     aanloop: () => converterPart === 'aanloopmotor'
       ? rotor(f.angle, f.speed, f.phase === 'star' || f.phase === 'delta' ? f.t * Math.PI * 50 : undefined)
       : converterPart === 'stuurrelais' ? stuurrelais(f) : contactor(f),
@@ -464,4 +472,15 @@ function gateDetail(f,p) {
     layer(296,121,168,25,'metal') +
     (p.cooling === 'sink' ? [305,335,365,395,425,453].map(x => rect(x,88,9,38,'metal')).join('') : '') +
     heat + text(380,168,`${format(f.sink,1)} °C behuizing`) + text(380,197,'Warmte naar lucht');
+}
+
+function uitgangsfilter(f) {
+  const fullLoop = '74,105 V57 H302 V203 H74 V143';
+  return path('74,105 V57 H172 M214,57 H302 V118 M302,130 V203 H74 V143 M302,57 H405 M302,203 H405') +
+    source(74,124,true) + resistor(193,57,0,`R · ${format(OUTPUT_FILTER.resistance / 1000)} kΩ`) +
+    capacitor(302,124,`C · ${format(OUTPUT_FILTER.capacitance * 1e6)} µF`) + point(302,57) + point(302,203) +
+    circle(405,57,3,'symbol') + circle(405,203,3,'symbol') +
+    text(89,234,'Ruwe lijnspanning U − V') + text(406,113,'Gefilterde') +
+    text(406,133,'uitgang') + text(432,61,'+') + text(432,207,'−') +
+    (Math.abs(f.filterCurrent) > 1e-6 ? flow(fullLoop, f.filterCurrent < 0) : '');
 }

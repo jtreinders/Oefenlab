@@ -76,6 +76,7 @@ test('Motor en inverter: slip, omkeren, stroomwet, luchtspleetbalans en meetfilt
   assert.ok(range(pwm.frames,'filtered') < range(pwm.frames,'line'));
   for (const f of pwm.frames) {
     close(f.a+f.b+f.c, 0, 1e-9);
+    close(f.filterCurrent, (f.line-f.filtered)/1200, 1e-10);
     close(f.airGap, f.shaftPower+f.rotorLoss, 1e-9);
     close(f.slip, 100*(1-f.speed/1200), 1e-8);
   }

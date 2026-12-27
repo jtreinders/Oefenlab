@@ -94,6 +94,11 @@ def exercise(page, route, width, evidence):
     page.locator("#doorsnede").click()
     expect(circuit.locator(".field-arrow").first).to_be_attached()
     capture("draaiveld")
+    page.locator("#filter").click()
+    expect(circuit).to_contain_text("Isolerende laag")
+    page.locator("#schema").click()
+    expect(circuit).to_contain_text("Gefilterde")
+    capture("rc-uitgangsfilter")
 
     go("gatelading/vrij")
     phase.select_option("miller")

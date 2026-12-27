@@ -194,7 +194,7 @@ function updateStage() {
   el('converter-onderdeel').hidden = lesson().id !== 'converters' || view !== 'doorsnede';
   el('aanloop-onderdeel').hidden = lesson().id !== 'aanloop' || view !== 'doorsnede';
   for (const id of ['spoel','condensator','stuurrelais','contactors','aanloopmotor']) el(id).setAttribute('aria-pressed', String(id === converterPart));
-  for (const id of ['front','output']) el(id).setAttribute('aria-pressed', String(id === stage));
+  for (const id of ['front','output','filter']) el(id).setAttribute('aria-pressed', String(id === stage));
   for (const id of ['schema','doorsnede']) el(id).setAttribute('aria-pressed', String(id === view));
   el('beeldtitel').textContent = view === 'schema' ? 'Schakeling' : 'Technische doorsnede';
   const explanation = {
@@ -209,7 +209,8 @@ function updateStage() {
     converters: converterPart === 'spoel' ? 'De blauwe lijn toont de magnetische flux in de kern.'
       : 'De tekens tonen de lading op de condensatorplaten.',
     frequentieregelaar: stage === 'front' ? 'De tekens tonen de lading op de platen van de tussenkring.'
-      : 'De pijl toont de richting van het draaiveld.'
+      : stage === 'filter' ? 'De lading van de condensator bepaalt de gefilterde uitgangsspanning.'
+        : 'De pijl toont de richting van het draaiveld.'
   };
   const module = lesson();
   el('beeldlegenda').textContent = view === 'schema'
@@ -345,6 +346,7 @@ function paint() {
     'h-brug': () => `Wikkeling ${fmt(f.current,'A')} · toerental ${fmt(f.speed,'omw/min',0)}`,
     converters: () => `Spoelenergie ${fmt(f.energy,'mJ',3)} · condensator ${fmt(f.electric,'mJ',3)}`,
     frequentieregelaar: () => stage === 'front' ? `Tussenkring ${fmt(f.bus,'V')} · brugstroom ${fmt(f.rectified,'A')}`
+      : stage === 'filter' ? `Ruw ${fmt(f.line,'V')} · gefilterd ${fmt(f.filtered,'V')}`
       : `U − V ${fmt(f.line,'V')} · fasestroom U ${fmt(f.a,'A')}` +
         (settings.machine === 'motor' ? ` · rotor ${fmt(f.speed,'omw/min',0)}` : '')
   }[lesson().id]();
@@ -563,7 +565,7 @@ for (const id of ['spoel','condensator','stuurrelais','contactors','aanloopmotor
   updateStage();
   paint();
 });
-for (const id of ['front','output']) el(id).addEventListener('click', () => {
+for (const id of ['front','output','filter']) el(id).addEventListener('click', () => {
   stage = id;
   windowName = initialWindow();
   updateStage();

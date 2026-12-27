@@ -248,9 +248,9 @@ export const modules = [
       ['Actieve invertervector', 'Elke fase vergelijkt zijn sinusreferentie met dezelfde draaggolf. Via de drie takken brengt de inverter spanningspulsen tussen de fasen aan.', '100', {}, 'output'],
       ['Nulvector', 'Met alle fasen op dezelfde rail is de lijnspanning nul. Door de inductantie kan er toch fasestroom lopen.', '000', {}, 'output'],
       ['Draaiveld en slip', 'De rotor loopt achter op het veld. Bij gelijke snelheid zou het inductiekoppel verdwijnen. Vergelijk toerental en slip in de grafieken.', '100', {}, 'output', 'doorsnede'],
-      ['Blokgolf en filter', 'De zesstapsblokgolf gebruikt geen draaggolf. Het meetfilter laat snelle veranderingen minder goed door. Vergelijk de ruwe en gefilterde lijnspanning.', '100', {waveform:'block'}, 'output']
+      ['Blokgolf en filter', 'De zesstapsblokgolf gebruikt geen draaggolf. Het meetfilter laat snelle veranderingen minder goed door. Vergelijk de ruwe en gefilterde lijnspanning.', '100', {waveform:'block'}, 'filter']
     ],
-    limit: 'Eenfase-ingang, ideale inverter en R–L-last of een vereenvoudigde asynchrone motor. Die gebruikt een Kloss-kromme en een afgevlakte V/f-flux. De motor neemt extra actief vermogen op tijdens de actieve schakelfasen. Geen volledig dq-model, schakelverliezen of stroomregeling. Het 130 Hz-meetfilter belast de inverter niet. RMS geldt voor de grondgolf van U−V.',
+    limit: 'Eenfase-ingang, ideale inverter en R–L-last of een vereenvoudigde asynchrone motor. Die gebruikt een Kloss-kromme en een afgevlakte V/f-flux. De motor neemt extra actief vermogen op tijdens de actieve schakelfasen. Geen volledig dq-model, schakelverliezen of stroomregeling. De RC-meettak benadert een uitgangsfilter van circa 130 Hz. Het rekenmodel verwaarloost zijn kleine stroom in de inverterbalans. RMS geldt voor de grondgolf van U−V.',
     exercises: [
       task('Stel het draaiveld in op −900 omw/min bij twee poolparen.',
         'n = 60 × f / poolparen. Draai de fasevolgorde om voor een minteken.',

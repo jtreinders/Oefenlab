@@ -4,6 +4,7 @@ const TAU = 2 * Math.PI;
 const diode = 0.7;
 const sourceR = 1;
 const windingK = DC.K;
+export const OUTPUT_FILTER = {resistance:1200, capacitance:1e-6};
 const inertia = 0.00006;
 const friction = 0.000015;
 const series = (length, sample) => Array.from({length}, (_, index) => sample(index));
@@ -243,7 +244,8 @@ export function inverter({voltage, frequency, carrier, modulation, capacitance, 
   let filtered = 0;
   const sync = omega / poles;
   const motor = machine === 'motor';
-  const filterAlpha = -Math.expm1(-TAU * 130 * dt);
+  const {resistance:filterResistance, capacitance:filterCapacitance} = OUTPUT_FILTER;
+  const filterAlpha = -Math.expm1(-dt / (filterResistance * filterCapacitance));
   for (let k = -Math.ceil(settle / dt); k < Math.ceil(recorded / dt); k++) {
     const t = k * dt;
     const input = voltage * Math.sin(TAU * 50 * t);
@@ -266,16 +268,17 @@ export function inverter({voltage, frequency, carrier, modulation, capacitance, 
     const motorCurrent = vectorSquared > 4 ? voltageVector.map(v => airGap * v / vectorSquared) : [0, 0, 0];
     const actual = currents.map((i, index) => i + motorCurrent[index]);
     const busCurrent = upper.reduce((sum, bit, index) => sum + bit * actual[index], 0);
-    filtered += filterAlpha * (line - filtered);
+    const filterCurrent = (line - filtered) / filterResistance;
     if (k >= 0 && k % 2 === 0) {
       frames.push({t, input, rectified, bus, line, busCurrent, triangle, ref: references[0],
-        a: actual[0], b: actual[1], c: actual[2], filtered, voltagePhase: (upper[0] - neutral) * bus,
+        a: actual[0], b: actual[1], c: actual[2], filtered, filterCurrent, voltagePhase: (upper[0] - neutral) * bus,
         upper, angle: order * omega * t / poles, rotorAngle: order * rotorAngle,
         speed: order * rotorSpeed * 60 / TAU, synchronous: order * nSync(frequency, poles),
         slip: motor ? slip * 100 : 0, torque: order * torque * 1000,
         shaftPower, rotorLoss: airGap - shaftPower, airGap, front: rectified <= 1e-8 ? 'discharge' : input > 0 ? 'positive' : 'negative',
         phase: upper.join('')});
     }
+    filtered += filterAlpha * (line - filtered);
     bus = Math.max(0, bus + dt * (rectified - busCurrent) / cap);
     if (motor) {
       const targetField = Math.min(1.2, bus * (waveform === 'block' ? 4 / Math.PI : m) / 18 * 40 / frequency);
