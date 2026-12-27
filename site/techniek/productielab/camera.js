@@ -91,6 +91,7 @@ export const cameraModule=les({
   metrics:s=>[metric('Detectiebox',s.box?s.box.pixels:0,'pixels',0),
     metric('Breedte van volledig object',s.valid?s.gemeten:'—','pixels',0),metric('Classificatie',s.keuze),
     metric('Product in meetzone',s.voorSensor?'Verwacht':'Buiten zone')],
+  stapIds:['camerabeeld','camera-drempel','camera-onderzoek'],
   steps:[
     ['Camerabeeld','De camera maakt een klein raster met per pixel een grijswaarde. Het omlijnde gebied is het meetvenster op de band.',2,'Camera'],
     ['Drempel en masker','Pixels boven de drempel worden wit en overige pixels worden zwart. De computer zoekt het grootste verbonden witte gebied.',2,'Masker'],

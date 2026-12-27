@@ -63,6 +63,7 @@ export const wkkModule=les({
   metrics:s=>[metric('Brandstofvermogen',s.input,'MW'),metric('Elektriciteit',s.electric,'MW'),
     metric('Afgenomen warmte',s.heat,'MW'),metric('Afvoer en verlies',s.afgevoerd,'MW'),
     metric('Totaal nuttig rendement',100*s.efficiency,'%'),metric('Rookgastemperatuur na wisselaar',s.gasNa,'°C',0)],
+  stapIds:['wkk-elektriciteit','wkk-warmte','wkk-onderzoek'],
   steps:[
     ['Elektriciteit','Hete gassen drijven een turbine aan. De generator maakt van het overblijvende asvermogen elektriciteit.',0.2],
     ['Bruikbare warmte','Rookgas geeft warmte af aan water dat in een apart kanaal stroomt. Het water neemt alleen de gevraagde warmte op binnen de capaciteit van de wisselaar.',0.5],
