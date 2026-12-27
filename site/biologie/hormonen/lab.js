@@ -8,7 +8,7 @@ import { SITUATIES, REEKSEN, NASLAG, LEGENDA, STAND, beschrijf } from './inhoud.
 
 await laadOrganen();
 startLab({
-  app: 'hormonen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, tekeningen: ORGANEN, hoog: ['kring', 'as', 'proces'], beschrijf,
+  app: 'hormonen', levels: LEVELS, scenes: SCENES, situaties: SITUATIES, reeksen: REEKSEN, naslag: NASLAG, legenda: LEGENDA, stand: STAND, fotos: FOTOS, hulp: HULP, tekeningen: ORGANEN, hoog: ['kring', 'as', 'proces', 'ogtt'], beschrijf,
   vrijIntro: 'Verstoor een regelkring en ontdek hoe je lichaam alles in balans houdt.',
   start: { scene: { type: 'kring', kring: 'glucose', r: 1 }, titel: 'Hormonen en regelkringen', tekst: 'Kies een onderdeel. Hier zie je het beeld bij elke vraag.' }
 });
