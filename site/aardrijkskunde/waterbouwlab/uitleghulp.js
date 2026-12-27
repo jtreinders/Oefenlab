@@ -25,7 +25,9 @@ export const HULP = {
   'wb-kwel': {
     snap: `<p><b>Verhang</b> is een moeilijk woord voor: hoe steil is de weg van het water? Kijk naar twee glijbanen.</p>${anim('waterbouw-glijbaan')}<p>Water onder de dijk doet hetzelfde. Bij een lange weg stroomt het langzamer.</p>`
   },
-  'wb-zand': { geen: 'de samenvatting onder deze stap moet eerst worden nagekeken: komt het zand uit de dijk of eronder vandaan? (#2552)' },
+  'wb-zand': {
+    snap: `<p>Een rivierdijk is vaak van stevige klei. Toch kan hij verzakken. Het gevaar zit <b>eronder</b>. Denk aan een muurtje op het strand met een plas ervoor.</p>${anim('waterbouw-tunneltje')}<p>Zo’n kanaaltje onder een dijk heet <i>piping</i>, van het Engelse woord voor pijp.</p>`
+  },
   'wb-remmen': { geen: 'noemt twee maatregelen; het beeld laat zien wat ze doen' },
   'wb-lage-peil': { geen: 'beschrijft de plek; het beeld laat de hoogtes zien' },
   'wb-optellen': { geen: 'twee stromen erbij, één eraf; de som staat uitgelegd bij Vergelijk een zwaardere bui' },

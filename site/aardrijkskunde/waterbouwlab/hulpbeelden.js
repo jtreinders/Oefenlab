@@ -50,6 +50,20 @@ maak('waterbouw-glijbaan', { naam: 'Twee glijbanen zijn even hoog. De lange is m
     }); return s;
   } });
 
+/* Een muurtje op het strand: het water spoelt er een tunneltje onderdoor, van de droge kant terug naar de plas. */
+maak('waterbouw-tunneltje', { naam: 'Water stroomt onder een muurtje op het strand door en neemt zand mee. Het muurtje zakt in', h: 210, duur: 11000,
+  teksten: ['Een muurtje op het strand. Links staat een plas, rechts is het droog.', 'Het water zoekt een weg onder het muurtje door. Rechts komt het omhoog en neemt het zand mee.', 'Het tunneltje groeit terug naar de plas. Er spoelt steeds meer zand weg.', 'Het muurtje heeft geen steun meer en zakt in. Het zand kwam van onderen, niet uit het muurtje.'],
+  teken: p => {
+    const lang = p <= 1 ? 40 * klem(p) : meng(40, 176, klem(p - 1)), zak = 20 * klem(p - 2), hoop = 15 * klem(p / 2); let s = vak(0, 126, 360, 84, '#ecd9a0', { dik: 0, r: 0 }) + vak(0, 86, 116, 40, WATER, { dik: 0, r: 0 });
+    if (lang > 1) s += lijn(`M284 128Q282 144 268 144H${(284 - lang).toFixed(1)}`, BLAUW, 13) + lijn(`M284 128Q282 144 268 144H${(284 - lang).toFixed(1)}`, WATER, 9);
+    if (lang > 170) s += lijn('M100 126Q102 144 116 144', WATER, 9);
+    s += lijn(`M104 126L132 ${50 + zak}H226L254 126L${226 - zak * .4} ${126 + zak * .5}H${132 + zak * .4}Z`, INKT, 2.5, { vul: '#a4713c' }) + tekst(180, 98 + zak * .4, 'muurtje', { kleur: '#fff' });
+    if (hoop > 1) s += lijn(`M${288 - hoop} 126Q290 ${126 - hoop} ${306 + hoop} 126Z`, INKT, 1.6, { vul: '#d9bd72' });
+    if (p > .3 && p < 2.95) for (let i = 0; i < 6; i++) { const u = (p * 2.2 + i / 6) % 1, x = 284 - lang + u * lang; s += bol(x, u > .93 ? 134 : 144, 3, AARDE, { dik: 0 }); }
+    if (p > .5) s += pijl(284, 120, 284, 94, BLAUW, 4);
+    return s + tekst(52, 76, 'plas') + tekst(300, 76, 'droog') + (p > .7 ? tekst(180, 180, p < 2.5 ? 'zand spoelt weg' : 'ingezakt') : '');
+  } });
+
 /* Een lekke boot: hozen helpt tot er meer bij komt dan je weg kunt scheppen. */
 const BOOT = { schep: 4, lek: [3, 7] };
 maak('waterbouw-boot', { naam: 'Een lekke boot wordt leeggeschept. Als het lek groter wordt, stijgt het water toch', h: 210, duur: 11000, model: BOOT,

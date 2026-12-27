@@ -79,7 +79,7 @@ const levee = {
   id:'dijk',title:'Dijk · kwel langs de Lek',
   intro:'Rivierwater drukt tegen de dijk. Een deel kan door een zandlaag onder de dijk naar de landzijde stromen. Dat heet kwel. Een tijdstap duurt één modeluur.',
   research:'Zoek een situatie waarbij zand meekomen kan. Houd de rivierstand gelijk. Vergelijk een dieper scherm, een bredere dijk en een filter bij de uittrede.',
-  recap:'Het peilverschil drijft grondwaterstroming aan. Bij piping stroomt water met zand uit de dijk. In het model zie je het kanaaltje vanaf de uittrede terug naar de rivier groeien.',
+  recap:'Het peilverschil drijft grondwaterstroming aan. Bij piping stroomt er water onder de dijk door. Het neemt zand mee. Zo ontstaat een kanaaltje onder de dijk. In het model zie je het kanaaltje vanaf de uittrede terug naar de rivier groeien.',
   limit:'De rekenkern gebruikt één laag, een vaste laagdikte van 4 m en een gemiddeld verhang. De grens 0,12 is alleen voor de les. Ook de groeisnelheid van het kanaaltje en de maximale getoonde lengte zijn gekozen voor de les. Piping hangt in het echt ook af van korrelgrootte, lokale druk en laagopbouw.',
   fields:[
     range('river','Waterdiepte rivier bij de teen',4.5,2,7,.25,'m'),
