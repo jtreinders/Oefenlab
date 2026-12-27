@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randstad, wijk en buurt – ruimte, groei en leefbaarheid | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/randstad-en-wijk/index.html">
+<meta name="description" content="Verdeel een polder tussen wonen, energie en natuur, reis door 75 jaar Randstad en vergelijk wijken met echte cijfers.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage img{object-fit:cover}.polder .film{position:relative}#vakken{position:absolute;left:0;top:0;width:100%;aspect-ratio:900/480;pointer-events:none}#vakken button{position:absolute;padding:0;background:none;border:0;cursor:pointer;pointer-events:auto}#vakken button:hover{outline:3px solid #fff;outline-offset:-3px}#vakken button:focus-visible{outline:4px solid #1d211c;outline-offset:-4px}.wijkfoto{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}.wijkfoto button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:inherit;font:inherit;cursor:pointer}.wijkfoto button.gekozen{border-color:currentColor;box-shadow:0 0 0 3px var(--wash)}.wijkfoto img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.wijkfoto span{display:block;padding:8px}#wijkfoto img{display:block;width:100%;border-radius:8px}.keuzen{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:10px 0}.keuzen label{display:grid;gap:4px}.keuzen select{min-height:44px;width:100%}.stappen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Randstad, wijk en buurt <small>wie krijgt de ruimte?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=randstad-en-wijk">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Voor wie?</b> Bovenbouw vwo; ook goed bruikbaar op havo. De leerling beschrijft verschillen tussen Randstad en rand, weegt belangen bij schaarse ruimte en onderzoekt een wijk met cijfers.</p>
+    <p><b>Lesidee.</b> Laat elk groepje een plan maken bij <i>Verdeel de polder</i>. Leg de plannen naast elkaar: wie werd tevreden en wie niet? Laat ze daarna de cijfers van hun eigen buurt opzoeken bij het <a href="https://www.cbs.nl/nl-nl/reeksen/publicatie/kerncijfers-wijken-en-buurten">CBS</a> en zelf een wijkprofiel maken.</p>
+    <p><b>Nederland in kaart.</b> CBS, 40 COROP-gebieden: inwoners en 65-plussers 2026, bbp per inwoner 2024, gemiddelde WOZ-waarde 2026. Bij de groei zijn verschuivingen door gemeentelijke herindeling weggelaten. Noordvleugel is hier: Haarlem, IJmond, Zaanstreek, Groot-Amsterdam, het Gooi en Utrecht. Zuidvleugel: Leiden, Den Haag, Delft, Gouda, Rijnmond en Zuidoost-Zuid-Holland. Bronnen kiezen de grens soms anders.</p>
+    <p><b>Wat blijft er open?</b> De drempelwaarden zijn een schets, geen norm. Alleen de volgorde is belangrijk.</p>
+    <p><b>Verdeel de polder.</b> Verzonnen gebied en eenvoudige puntentelling. Er bestaan meer plannen waarbij alle partijen tevreden zijn.</p>
+    <p><b>Tijdmachine.</b> Inwoners per gemeente op 1 januari, 1950 tot 2025 (CBS). Gemeentegrenzen veranderden: bij Utrecht telt vanaf 2001 ook Vleuten-De Meern mee. Officiële groeikernen in de proef zijn Almere, Zoetermeer, Nieuwegein, Houten, Purmerend en Capelle aan den IJssel. Achtergrond: <a href="https://www.pbl.nl/publicaties/nieuwe-steden-in-de-randstad">Planbureau voor de Leefomgeving</a>.</p>
+    <p><b>Wijkprofiel.</b> CBS, Kerncijfers wijken en buurten 2024. Inkomen is het gemiddelde inkomen per inwoner. De wijken zijn gekozen omdat ze sterk verschillen, niet omdat ze goed of slecht zijn. Benoem in de les dat een gemiddelde niets zegt over een persoon.</p>
+    <p><b>Straat in het donker.</b> Verzonnen getallen. Dat verlichting, zichtlijnen, onderhoud en toezicht het gevoel van veiligheid beïnvloeden, staat onder meer in een <a href="https://www.tweedekamer.nl/downloads/document?id=2026D50188">kennisoverzicht over veiligheid rond het openbaar vervoer</a>. De uitkomst per wandelaar is een voorbeeld: beleving verschilt per persoon, niet vast per leeftijd of geslacht.</p>
+    <p><b>Vernieuw een wijk.</b> Verzonnen wijk met inkomens van 24 000, 38 000 en 64 000 euro. De proef laat het samenstellingseffect zien. Hoe groot het waterbedeffect in het echt is, verschilt per project.</p>
+    <p><b>Oude haven.</b> Aantallen mensen per uur zijn een schets. De luchtfoto’s van Cruquius zijn echt.</p>
+    <p><b>Actueel beleid.</b> Nota Ruimte: <a href="https://iplo.nl/nieuws/2026/nota-ruimte-zet-koers-nederland-2050/">Informatiepunt Leefomgeving</a>. Verhuizingen uit de Randstad: <a href="https://www.cbs.nl/nl-nl/nieuws/2025/46/trek-uit-de-randstad-neemt-wat-af-vooral-dertigers-vertrekken">CBS, 2025</a>. Bereikbaarheid van voorzieningen: <a href="https://nos.nl/l/2600865">NOS</a>. Eisen aan huurders en het onderzoek in Rotterdam: <a href="https://nos.nl/l/2419479">NOS, 2022</a>. Leefbaarometer: <a href="https://zoek.officielebekendmakingen.nl/kst-33797-AK.html">brief aan de Eerste Kamer</a>. Stand van december 2026: controleer dit vóór de les.</p>
+    <p><b>Gevoelige onderwerpen.</b> De stappen over segregatie en huurderseisen beschrijven argumenten en geven geen oordeel. Laat leerlingen niet publiek vertellen over inkomen of woonsituatie thuis.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De foto’s zijn verkleind en soms bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Randstad, Noordvleugel en Zuidvleugel, Groene Hart, mainport, krimp, vergrijzing, drempelwaarde en reikwijdte, ruimtelijke ordening, Omgevingswet, Nota Ruimte, groeikernen, Vinex, compacte stad, leefbaarheid, sociale veiligheid, wijkprofiel, herstructurering, gentrificatie en segregatie.</p>
+<p>Aardrijkskunde · Bevolking · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt verschillen tussen de Randstad en de randen van Nederland beschrijven en verklaren.</li><li>Je kunt met drempelwaarde en reikwijdte uitleggen waarom voorzieningen verdwijnen.</li><li>Je kunt ruimtelijk beleid en de belangen van actoren uitleggen en afwegen.</li><li>Je kunt bouwperiodes, functies en de veranderende economie van een stad herkennen.</li><li>Je kunt een wijk met cijfers beschrijven en conclusies over leefbaarheid beoordelen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/zuid-amerika/index.html">Zuid-Amerika</a></li><li><a href="../../aardrijkskunde/globalisering/index.html">Globalisering</a></li><li><a href="../../aardrijkskunde/bevolkingslab/index.html">Bevolking</a></li><li><a href="../../aardrijkskunde/wereldcijferslab/index.html">Wereld in cijfers</a></li><li><a href="../../aardrijkskunde/de-stad/index.html">De stad</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Bevolking en verhuizen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

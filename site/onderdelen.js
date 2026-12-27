@@ -228,6 +228,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Randstad, wijk en buurt",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Verdeel een polder, reis door 75 jaar Randstad en vergelijk wijken met echte cijfers.", zoektekst: "Randstad, Noordvleugel en Zuidvleugel, Groene Hart, mainport, krimp, vergrijzing, drempelwaarde en reikwijdte, ruimtelijke ordening, Omgevingswet, Nota Ruimte, groeikernen, Vinex, compacte stad, leefbaarheid, sociale veiligheid, wijkprofiel, herstructurering, gentrificatie en segregatie.",
+    plaatje: "img/randstad-en-wijk.jpg",
+    bestand: "aardrijkskunde/randstad-en-wijk/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
     titel: "Zuid-Amerika",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

@@ -525,6 +525,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'landschapszones', ld: ["zones", "bodem", "erosie", "droog", "dooi"] }] },
   { id: 'zuid-amerika', titel: "Zuid-Amerika", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zuid-amerika/index.html', oefen: 'tab',
     banken: [{ bank: 'zuid-amerika', ld: ["klimaat", "grondstof", "economie", "ruimte", "risico"] }] },
+  { id: 'randstad-en-wijk', titel: "Randstad, wijk en buurt", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/randstad-en-wijk/index.html', oefen: 'tab',
+    banken: [{ bank: 'randstad-en-wijk', ld: ["regio", "voorziening", "beleid", "stad", "wijk"] }] },
   { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
     banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',

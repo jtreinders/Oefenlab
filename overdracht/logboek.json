@@ -16756,5 +16756,25 @@
       "aardrijkskunde/zuid-amerika/lab.js",
       "aardrijkskunde/zuid-amerika/model.js"
     ]
+  },
+  {
+    "id": "2026-12-27-randstad-en-wijk",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Randstad, wijk en buurt",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: verdeel een polder, reis door 75 jaar Randstad, vergelijk wijken met echte cijfers en vernieuw een wijk.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/randstad-en-wijk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2541
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/randstad-en-wijk/lab.js",
+      "aardrijkskunde/randstad-en-wijk/model.js"
+    ]
   }
 ]
