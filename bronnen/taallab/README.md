@@ -87,3 +87,14 @@ node bronnen/taallab/bouw-audio.mjs --check                                     
 
 Ongeveer 6.200 zinnen kosten met twee processen naast elkaar (`--taal=nl,en` en `--taal=fr,de`) zo'n 35 minuten.
 Waar de stemmodellen vandaan komen, staat in `bronnen/taallabs/piper-stemmen.py`.
+
+## Begrippen voor Nederlands (besluit JT 27-12-2026, #1512)
+
+De labs volgen gangbare schoolbegrippen uit algemene bronnen, niet één methode. Gebruik ze overal hetzelfde, ook in *Stijlfiguren in gedichten* en Oefentoetsen.
+
+| begrip | keuze | bron |
+|---|---|---|
+| bijvoeglijke bepaling | lidwoorden, voornaamwoorden (*mijn, die*) en telwoorden (*drie*) tellen niet mee; het lab zegt dat sommige boeken dat anders doen | [LessonUp havo 2](https://www.lessonup.com/nl/lesson/rnBjfRZu2YhQ8wNiC); anders: [Numo grammatica 3F](https://assets.numo.nl/wp/LesstofGrammatica3F-Numo.pdf) |
+| vergelijking zonder *als* | object en beeld staan er allebei (*Je kamer is een zwijnenstal*); bij een metafoor staat alleen het beeld. Zet in een toets niet *metafoor* als fout antwoord bij zo'n zin | [Letterlievend](https://www.letterlievend.nl/poeezie/literaire-termen/beeldspraak), [Algemeen letterkundig lexicon](https://www.dbnl.org/tekst/dela012alge01_01/dela012alge01_01_02020.php) |
+| drieslag | vaste combinatie van drie (*geloof, hoop en liefde*); ruimer gebruik (elke opsomming van drie) wordt genoemd | [LessonUp](https://www.lessonup.com/nl/lesson/TdJ4SA6ix37EmzyyC); ruimer: [Wikiwijs](https://maken.wikiwijs.nl/bestanden/707365/Stijlmiddelen.pdf) |
+| tangconstructie | stijladvies, geen fout | [SLO](https://www.slo.nl/publish/pages/19758/tangconstructie_woordgroepen_bbvo.pdf) |

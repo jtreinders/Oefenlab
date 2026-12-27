@@ -3,7 +3,7 @@ export default {
   titel: 'Beeldspraak',
   regels: {
     vergelijking: 'In een <b>vergelijking</b> staan het echte ding (het <b>object</b>) en het <b>beeld</b> allebei in de zin, vaak met <i>als</i> of <i>zoals</i>: <i>Hij is zo sterk <b>als</b> een beer.</i>',
-    'zonder-als': 'Ook zonder <i>als</i> is het een <b>vergelijking</b> als het object en het beeld er allebei staan: <i>Je kamer is een zwijnenstal.</i> Dat heet een vergelijking zonder vergelijkingswoord.',
+    'zonder-als': 'Ook zonder <i>als</i> is het een <b>vergelijking</b> als het object en het beeld er allebei staan: <i>Je kamer is een zwijnenstal.</i> Dat heet een vergelijking zonder <i>als</i>. Sommige mensen noemen dit ook een metafoor.',
     metafoor: 'In een <b>metafoor</b> staat alleen het <b>beeld</b>. Het object moet je zelf bedenken: <i>Ruim die zwijnenstal eens op!</i> (de kamer staat er niet).',
     personificatie: 'Bij <b>personificatie</b> krijgt iets wat geen mens is een menselijke eigenschap of handeling: <i>De zon <b>lacht</b> ons toe.</i>',
     beeld: 'Het <b>beeld</b> is het woord dat je niet letterlijk moet nemen: <i>zwijnenstal</i>, <i>beer</i>, <i>lacht</i>.',
@@ -13,7 +13,7 @@ export default {
     wat: '<b>Leerjaar 2.</b> <b>Beeldspraak</b> is figuurlijk taalgebruik: je gebruikt een beeld om iets duidelijk of mooi te zeggen. Er zijn drie soorten: de <b>vergelijking</b>, de <b>metafoor</b> en de <b>personificatie</b>.',
     tabel: [['vergelijking', 'object + beeld (vaak met als)', 'Zij rent als een haas.', 'Je kamer is een zwijnenstal.'], ['metafoor', 'alleen het beeld', 'Ruim die zwijnenstal op!', 'Het schip van de woestijn (kameel)'], ['personificatie', 'iets niet-menselijks doet als een mens', 'De zon lacht.', 'De wind huilt.']],
     stappen: ['Zoek het woord dat je niet letterlijk moet nemen: het beeld.', 'Doet iets wat geen mens is iets wat alleen mensen doen? Dan is het personificatie.', 'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, met of zonder <i>als</i>.', 'Staat alleen het beeld er? Dan is het een metafoor.', 'Bedenk wat object en beeld gemeen hebben. Dat is de bedoeling.'],
-    letop: ['<i>Je kamer is een zwijnenstal</i> is volgens je methode een vergelijking (zonder <i>als</i>), geen metafoor: de kamer staat er nog.', 'Niet elk <i>als</i> is beeldspraak: <i>Ik werk als kok</i> is letterlijk.', 'Bij personificatie zit het beeld meestal in het werkwoord: <i>lacht, huilt, fluistert, kreunt</i>.'],
+    letop: ['<i>Je kamer is een zwijnenstal</i> is in dit lab een vergelijking (zonder <i>als</i>): de kamer staat er nog. Sommige mensen noemen dit ook een metafoor.', 'Niet elk <i>als</i> is beeldspraak: <i>Ik werk als kok</i> is letterlijk.', 'Bij personificatie zit het beeld meestal in het werkwoord: <i>lacht, huilt, fluistert, kreunt</i>.'],
     voorbeelden: [
       { zin: 'Hij is zo sterk als een [beer].', tekst: 'Vergelijking: object <i>hij</i>, beeld <i>beer</i>, met <i>als</i>.' },
       { zin: 'Het [schip] [van] [de] [woestijn] liep door het zand.', tekst: 'Metafoor: alleen het beeld staat er. Bedoeld is een kameel.' },
