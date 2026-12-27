@@ -16795,5 +16795,25 @@
     "bewijsbestanden": [
       "natuurkunde/drijvenlab/index.html"
     ]
+  },
+  {
+    "id": "2026-12-27-redox-water-neerslag",
+    "publicatiedatum": null,
+    "titel": "Redoxreacties: kloppender in vrij proberen",
+    "omschrijving": "Zilvernitraat met jodide, bromide of chloride geeft nu een neerslag. Water reageert niet meer met aangezuurd permanganaat: die reactie gaat in het echt heel langzaam.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Redoxreacties",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2542
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/model.js",
+      "scheikunde/redox/app.js"
+    ]
   }
 ]
