@@ -26,6 +26,12 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+# Valt de verbinding met GitHub stil, dan breekt git na 2 minuten af en probeert checkout het opnieuw.
+# Zonder dit bleef een job hangen tot de tijdslimiet (nachtrun 27-12-2026).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+
 jobs:
   rekenlab:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
@@ -33,8 +39,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Snelle rekenmodellen
@@ -69,8 +75,8 @@ jobs:
             script: browser-language.cjs
     name: browser (${{ matrix.suite }})
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Browser klaarzetten

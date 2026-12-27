@@ -25,7 +25,7 @@ runs:
   using: composite
   steps:
     - name: Browser uit de cache halen
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ inputs.versie }}-${{ inputs.browsers }}
@@ -64,7 +64,16 @@ runs:
             echo "$B start zonder extra systeempakketten."
           else
             echo "$B mist systeempakketten; die worden nu geïnstalleerd."
-            $PW install-deps "$B"
+            # Een trage pakketserver hield de nachtrun van 24-12-2026 bijna 20 minuten op. Daarom hoogstens
+            # 4 minuten per poging en drie pogingen; na de eerste zonder de Azure-server.
+            GELUKT=nee
+            for POGING in 1 2 3; do
+              if sudo env "PATH=$PATH" "HOME=$HOME" timeout -k 10 240 $PW install-deps "$B"; then GELUKT=ja; break; fi
+              echo "::warning::Systeempakketten installeren mislukte of duurde te lang (poging $POGING van 3)."
+              if [ -f /etc/apt/apt-mirrors.txt ]; then sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt; fi
+              sudo dpkg --configure -a || true
+            done
+            [ "$GELUKT" = ja ]
             eval "$START"
           fi
         done

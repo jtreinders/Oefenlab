@@ -17,26 +17,23 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 | `tools/` | Algemene hulpprogramma's, waaronder `controleer.py` en `browsertest.py`. |
 | `controles/` | Controles en inventaris voor de afbeeldingenbibliotheek; geen websitebestanden. |
 | `docs/` | Onderhoudsindexen en uitleg bij de repository; komt niet online. |
-| `.github/workflows/` | De 11 workflowbestanden voor controles, handmatige hulpmiddelen en publicatie. Daarnaast staan onder `.github/` acties, scripts en andere configuratie. |
+| `.github/workflows/` | De workflowbestanden voor controles, handmatige hulpmiddelen en publicatie. Daarnaast staan onder `.github/` acties, scripts en andere configuratie. |
 
 `site/` bevat de publieke bestanden. `bronnen/` bevat niet automatisch de canonieke bron van elke app: raadpleeg de [applicatie-index](docs/APPLICATIE-INDEX.md) en bestaande `README.md`- of `BOUWEN.md`-bestanden voor de vastgestelde relatie tussen bron en uitvoer. Een builder kan alleen een deelbestand genereren; controleer daarom de genoemde outputbestanden.
 
 ## De site online zetten
 
-Publiceren gebeurt **handmatig met een ZIP in Plesk** (besluit van 29-11-2026). Een merge naar `main` publiceert de site niet. Start **Actions → Basiscontrole en downloadpakket → Run workflow** op `main` met *pakket* aan, download het artifact en pak de binnenste `oefenlab-site.zip` uit in `httpdocs`. Controleer daarna `/versie.json`. Zie [handmatige Plesk-publicatie](overdracht/handmatige-plesk-publicatie.md).
+Een merge naar `main` zet de site **vanzelf online** via SFTP. Elke nacht volgt een grondige controle. Zie `AGENTS.md` §3 en [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
 
-Uitpakken verwijdert geen bestanden: wat uit `main` is verdwenen, blijft online staan tot je het in Plesk weghaalt. De SFTP-workflows zijn buiten gebruik.
-
-Een optioneel downloadpakket maak je via **Actions → Basiscontrole en downloadpakket → Run workflow → pakket**. Dit is een artifact van de gekozen commit en publiceert niets.
+De ZIP in Plesk is alleen reserve: zie [handmatige Plesk-publicatie](overdracht/handmatige-plesk-publicatie.md). Er wordt nooit iets verwijderd: wat uit `main` is verdwenen, blijft online staan tot je het in Plesk weghaalt.
 
 ## Zo werk je eraan
 
 - Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
 - GitHub controleert elk voorstel automatisch met de lichte controles (zonder browser). Een groen vinkje betekent:
   geen fouten in de uitgevoerde controles. Welke appcontroles draaien staat bij de workflow; browsercontroles zijn afhankelijk van de workflowkeuze.
-- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. Controles draaien volgens hun workflow; publiceren blijft een afzonderlijke handmatige stap.
-- Een merge publiceert niet automatisch. Publiceer alleen met het pakket in Plesk; zie [De site online zetten](#de-site-online-zetten).
-- Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
+- Agents mergen zelf zodra de vereiste controles slagen. Een merge zet de wijziging vanzelf online.
+- Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Na het mergen daarvan staat de vorige versie weer online.
 
 Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,
 met de vraag hem in te bouwen. Claude maakt er dan een pull request van.

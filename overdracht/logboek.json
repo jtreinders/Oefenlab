@@ -16951,6 +16951,26 @@
       "natuurkunde/verkeerslab-uitleghulp.js"
     ]
   },
+  {
+    "id": "wiskunde-doorklikken-en-klassen",
+    "publicatiedatum": null,
+    "titel": "Driehoeken tekenen en histogram verbeterd",
+    "omschrijving": "Klik je bij Driehoeken tekenen snel door de uitleg, dan staan nu alle lijnen en bogen in de tekening. Bij Statistiek staan de klassen in de oefening over het histogram nu net zo als in de uitleg: 0–<2 betekent vanaf 0 tot 2.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2550
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/driehoeken-tekenen.html",
+      "wiskunde/statistieklab.html"
+    ]
+  },
  {
   "id": "hulpknoppen-wiskunde-ronde-12",
   "publicatiedatum": null,

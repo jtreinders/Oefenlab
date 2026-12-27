@@ -1763,7 +1763,9 @@ function consScript(box,spec,ids){ /* ids: vaste stap-ID's, alleen bij de voorbe
   }
   Script(box,{delay:3400,setup:function(stage){flush();stage.innerHTML='<div class="tbw"></div>';st={pts:clone(pts),segs:[],rays:[],arcs:[]};Object.keys(st.pts).forEach(function(k){st.pts[k]=P(st.pts[k].x,st.pts[k].y)});
       b=Bord($('.tbw',stage),fr,{st:st,title:'Tekenblad met een constructie'});b.draw()},
-    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps).map(function(s,i){if(ids)s.id=ids[i];return s})});
+    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps).map(function(s,i){if(ids)s.id=ids[i];
+      /* eerst de vorige stap afmaken: anders ruimt die het gereedschap van de nieuwe stap op */
+      var doe=s.run;if(doe)s.run=function(){flush();doe()};return s})});
 }
 function consUitleg(box){
   var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43},ids:['vf-hzh-start','vf-hzh-zijde','vf-hzh-koers-a','vf-hzh-lijn-a','vf-hzh-koers-b','vf-hzh-lijn-b','vf-hzh-snijpunt','vf-hzh-controle']},{n:'Twee zijden en de hoek ertussen',
