@@ -16100,5 +16100,25 @@
       "wiskunde/rekenlab/uitleg/beelden-verhouding.mjs",
       "wiskunde/rekenlab/uitleg/hulp-animaties-verhouding.mjs"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-6",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij snelheid, geld en schaal",
+    "omschrijving": "In Snelheid en prijs, Geld en budget en Schaal zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals wisselgeld neerleggen aan de kassa of vijftig speelgoedauto's achter elkaar.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2502
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-schaal.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-schaal.mjs"
+    ]
   }
 ]

@@ -21,7 +21,7 @@ test('uitgebreide animaties: geen dubbele id, geen kapotte getallen en alles op 
   assert.equal(new Set(ids).size, ids.length, `${r.naam} scène ${i}: dubbele id`);
   for(const t of [.25, .5, .75, 1]) assert.doesNotMatch(tekenScene(i ? mengScenes(r.lijst[i - 1], s, t) : s), /NaN|undefined|Infinity/, `${r.naam} scène ${i}`);
   for(const it of s.items){
-   const x = it.soort === 'stuk' ? [it.x, it.x + it.b] : it.soort === 'taartpunt' ? [it.cx, it.cx] : [it.x ?? it.cx ?? it.x1], y = it.soort === 'stuk' ? [it.y, it.y + it.h] : [it.y ?? it.cy ?? it.y1];
+   const x = it.punten && !it.x ? it.punten.map(p => p[0]) : it.soort === 'stuk' ? [it.x, it.x + it.b] : it.soort === 'taartpunt' ? [it.cx, it.cx] : [it.x ?? it.cx ?? it.x1], y = it.punten && !it.x ? it.punten.map(p => p[1]) : it.soort === 'stuk' ? [it.y, it.y + it.h] : [it.y ?? it.cy ?? it.y1];
    assert.ok(x.every(v => v >= 0 && v <= r.maat[0]) && y.every(v => v >= 0 && v <= r.maat[1]), `${r.naam} scène ${i}: ${it.id} valt buiten het vel`);
   }
  });
@@ -182,6 +182,22 @@ test('verhoudingen en procenten: aantallen en lengtes kloppen met de verhouding'
  assert.deepEqual([n(A('rk-verfpotjes')[3], /^v\d/), n(A('rk-verfpotjes')[3], /^v\d/, true)], [12, 3]);
  const bal = A('rk-sneeuwbal')[3].items, vlak = id => bal.find(it => it.id === id).straal ** 2; gelijk(vlak('b2') / vlak('b0'), 9 / 4, 'sneeuwbal');
  A('rk-robothond').forEach(s => assert.equal(n(s, /^h\d/), 100));
+});
+
+test('snelheid, geld en schaal: lengtes, munten en blokken kloppen', () => {
+ const n = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst').length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), breed = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'stuk').reduce((t, it) => t + it.b, 0);
+ const gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`), munten = (s, begin) => Math.round(s.items.filter(it => begin.test(it.id) && it.soort === 'fiche').reduce((t, it) => t + Number(it.t.replace('€ ', '').replace(',', '.')), 0) * 100) / 100;
+ gelijk(breed(B('rk.v.024')[3], /^t0$/) / breed(B('rk.v.024')[3], /^o1$/), 20 / 60, 'tijd');
+ B('rk.v.025').forEach(s => assert.equal(n(s, /^n\d/), 16));
+ gelijk(breed(B('rk.v.023')[2], /^a\d/) / breed(B('rk.v.023')[2], /^bo$/), 1500 / 750, 'havermout'); assert.equal(n(B('rk.v.023')[4], /^b\d/), 4);
+ gelijk(breed(B('rk.v.026')[2], /^d\d/) / breed(B('rk.v.026')[2], /^e$/), 1.1, 'koers'); gelijk(breed(B('rk.v.026')[3], /^od$/) / breed(B('rk.v.026')[1], /^(e|k)$/), 52.25 / 50, 'dollar');
+ assert.equal(munten(B('rk.m.023')[3], /^m\d/), 3.65); assert.equal(munten(A('rk-doortellen')[3], /^m\d/), 3.2);
+ const b = B('rk.m.024'); gelijk(breed(b[1], /^[bi]$/) / breed(b[0], /^b$/), 53.5 / 35, 'inkomsten'); gelijk(breed(b[3], /^(b|v|d)$/), breed(b[1], /^[bi]$/), 'niets verdwenen'); gelijk(breed(b[4], /^pr$/) / breed(b[4], /^b$/), 24 / 21.5, 'proefdruk');
+ assert.equal(n(B('rk.v.019')[2], /^(e\d|echt)/) * 25000, 100000);
+ const d = B('rk.v.020')[3], lang = id => { const l = item(d, id); return Math.hypot(l.x2 - l.x1, l.y2 - l.y1); }; gelijk(lang('de') / lang('ab'), 1.5, 'DE : AB'); gelijk(lang('ef') / lang('bc'), 1.5, 'EF : BC'); gelijk((lang('kop') + lang('half')) / lang('ef'), 1, 'EF');
+ assert.deepEqual([1, 2, 3].map(i => n(B('rk.v.021')[i], /^b\d/)), [3, 9, 27]);
+ const k = B('rk.m.036')[4], f = id => item(k, id); assert.deepEqual([f('k').b / f('g').b, f('k').h / f('g').h, f('f').b / f('g').b, f('f').h / f('g').h].map(v => Math.round(v * 100) / 100), [.5, .5, .5, .7]);
+ assert.deepEqual([1, 2].map(i => n(A('rk-speelgoedauto')[i], /^a\d/)), [50, 50]); assert.equal(n(A('rk-tegelfactor')[3], /^t\d/), 16); assert.equal(n(A('rk-festivalmunten')[3], /^e\d/), 12);
 });
 
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {

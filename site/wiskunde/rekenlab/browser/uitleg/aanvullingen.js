@@ -13,15 +13,17 @@ export default {
  'rk.m.024': {
   stappen: [
    'Begin met € 35,00. Tel de inkomsten erbij: 35,00 + 18,50 = 53,50.',
-   'Haal de uitgaven eraf: 53,50 − 27,00 − 5,00 = 21,50.',
-   '€ 21,50 is minder dan € 24,00. De proefdruk past niet in het budget.'
+   'Haal het drukwerk eraf: 53,50 − 27,00 = 26,50.',
+   'Haal ook de enveloppen eraf: 26,50 − 5,00 = 21,50.',
+   '€ 21,50 is minder dan € 24,00. Je komt € 2,50 tekort. De proefdruk past niet in het budget.'
   ]
  },
  'rk.m.036': {
   stappen: [
    'Vergelijk de breedtes: van 6 naar 3 is × 0,5.',
    'Vergelijk de hoogtes: van 10 naar 5 is ook × 0,5.',
-   'Dezelfde factor, dus gelijkvormig. Bij 3 bij 7 cm verschillen de factoren: de vorm verandert.'
+   'Beide maten hebben dezelfde factor. De kaarten zijn gelijkvormig.',
+   'Bij 3 bij 7 cm is de factor voor de hoogte 0,7. Dat is niet 0,5. De vorm verandert.'
   ]
  },
  'rk.m.001': {
