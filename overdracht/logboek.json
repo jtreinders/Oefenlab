@@ -15622,5 +15622,24 @@
       "scheikunde/amfolyten/vinger.js",
       "scheikunde/biochemie/telefoonsnoer.js"
     ]
+  },
+  {
+    "id": "animatie-begint-in-beeld",
+    "publicatiedatum": null,
+    "titel": "Animaties beginnen als je ze ziet",
+    "omschrijving": "Een animatie onder Ik snap het nog niet of Leg me meer uit begint pas als ze in beeld is. Op je telefoon mis je het begin niet meer.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Hulpknoppen in Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2482
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/uitleghulp.js"
+    ]
   }
 ]
