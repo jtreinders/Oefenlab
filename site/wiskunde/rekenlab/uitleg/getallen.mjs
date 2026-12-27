@@ -4,9 +4,11 @@ const tafels = {
  uitleg: 'Een tafel bestaat uit gelijke sprongen. Ken je één uitkomst al? Zet één sprong erbij of haal er één weg. Bij delen zoek je hoeveel sprongen je nodig hebt.',
  voorbeeld: 'Bereken 7 × 8. Gebruik 5 × 8 = 40.',
  stappen: [
-  'Splits 7 in 5 en 2. Je hebt vijf sprongen van 8 en daarna nog twee.',
-  'Twee sprongen van 8 zijn samen 16. Dus 7 × 8 = 40 + 16 = 56.',
-  'Draai de som om om te delen. 56 : 8 = 7, want 7 sprongen van 8 geven 56.'
+  'Splits 7 in 5 en 2. Je hebt vijf rijen van 8 en dan nog twee.',
+  'De vijf rijen ken je al: 5 × 8 = 40.',
+  'Twee rijen van 8 zijn samen 16.',
+  'Tel ze op: 40 + 16 = 56. Dus 7 × 8 = 56.',
+  'Draai de som om om te delen. In 56 zitten 7 rijen van 8, dus 56 : 8 = 7.'
  ],
  valkuil: 'Krijg je 48? Dat is 6 × 8. Vanaf 40 heb je twee sprongen van 8 nodig. Eén sprong brengt je op 48 en de volgende op 56.',
  oefenen: 'Begin met de tafels van 1, 2, 5 en 10. Daarna krijg je ook andere tafels. Bij grotere getallen kun je splitsen in tientallen en eenheden. Kies Vermenigvuldigen met tafels voor producten of Exact delen voor de omgekeerde som.',
@@ -92,7 +94,8 @@ export default {
   stappen: [
    'Tel de rijen. Dat zijn 5 groepen.',
    'Tel in één rij. Er zijn 4 vakjes per groep, dus schrijf 5 × 4.',
-   'Reken 4 + 4 + 4 + 4 + 4 = 20. Het rek heeft 20 vakjes.'
+   'Neem 4 vijf keer: 4 + 4 + 4 + 4 + 4 = 20. Het rek heeft 20 vakjes.',
+   'Draai het rek een kwartslag. Nu zijn het 4 rijen van 5. Het blijven 20 vakjes.'
   ],
   valkuil: 'Bij 5 + 4 = 9 tel je de twee maten één keer op. Neem 4 precies 5 keer om alle vakjes te tellen. Draai je het rek, dan wisselen de maten maar blijft het totaal gelijk.',
   oefenen: 'Lees eerst een klein rooster af. Bouw daarna zelf een rechthoek of gelijke groepjes met de gevraagde maten. Op hogere niveaus draai je een rooster, vul je het aan of werk je met grotere groepjes.',
@@ -100,7 +103,13 @@ export default {
   herhalen: 'Teken later twee verschillende rechthoeken van 20 vakjes en schrijf de sommen erbij.'
  },
  'a.mul': tafels,
- 'a.divide': tafels,
+ 'a.divide': {...tafels, stappen: [
+  'Spring met sprongen van 8. Na vijf sprongen ben je bij 5 × 8 = 40.',
+  'Doe er een zesde sprong bij: 40 + 8 = 48.',
+  'En nog een zevende: 48 + 8 = 56. Dus 7 × 8 = 56.',
+  'Draai de som om. Bij 56 : 8 vraag je: hoeveel sprongen van 8 heb ik nodig om bij 56 te komen?',
+  'Tel de sprongen. Het zijn er 7, dus 56 : 8 = 7.'
+ ]},
  'rk.g.012': {
   titel: 'Grotere producten berekenen',
   voorkennis: 'Als 4 × 3 = 12, dan is 40 × 3 gelijk aan 12 tientallen, dus 120.',
@@ -108,8 +117,10 @@ export default {
   voorbeeld: 'Bereken 34 × 26 door het eerste getal te splitsen.',
   stappen: [
    'Splits 34 in 30 en 4. Houd 26 heel.',
-   'Bereken 30 × 26 = 780. Drie keer 26 is 78. Dertig keer 26 is tien keer zoveel.',
-   'Bereken 4 × 26 = 104. Tel de deelproducten op. 780 + 104 = 884, dus 34 × 26 = 884.'
+   'Begin met 10 × 26 = 260.',
+   '30 × 26 is 3 keer zoveel: 3 × 260 = 780.',
+   'Dan de 4 die over was: 4 × 26 = 104.',
+   'Tel de deelproducten op: 780 + 104 = 884. Dus 34 × 26 = 884.'
   ],
   valkuil: 'Tel je 78 + 104 op? Dan heb je met 3 gerekend in plaats van 30. De 3 in 34 staat voor 3 tientallen. Schrijf daarom 780 als eerste deelproduct.',
   oefenen: 'Begin met ronde tientallen maal één cijfer. Daarna krijg je twee grotere factoren, soms met een nul ertussen. Bij Deelproducten krijg je de splitsing en vul je elk product en het totaal in.',
@@ -122,9 +133,11 @@ export default {
   uitleg: 'Bij verdelen weet je hoeveel groepen er zijn en zoek je hoeveel er in elke groep komt. Bij groeperen weet je hoeveel er in één groep gaat en zoek je hoeveel groepen je kunt maken.',
   voorbeeld: 'Je hebt 28 stiften. Wat betekent 28 : 4 bij 4 bakjes? En bij 4 stiften per bakje?',
   stappen: [
-   'Zoek een tafelverband. 4 × 7 = 28, dus 28 : 4 = 7.',
-   'Bij 4 bakjes verdeel je de stiften over die bakjes. Er komen 7 stiften in elk bakje.',
-   'Bij 4 stiften per bakje maak je groepjes van 4. Je vult 7 bakjes.'
+   'Zoek een tafelsom die past. 4 × 7 = 28, dus 28 : 4 = 7.',
+   'Je hebt 4 bakjes. Verdeel de stiften eerlijk: steeds één in elk bakje.',
+   'Er komen 7 stiften in elk bakje. Hier is 7 het aantal per bakje.',
+   'Nu gaan er 4 stiften in een bakje. Vul bakje na bakje, tot de stiften op zijn.',
+   'Je vult 7 bakjes. Hier is 7 het aantal bakjes.'
   ],
   valkuil: 'Zeg bij 4 stiften per bakje niet dat er 7 stiften in elk bakje gaan. De groepsgrootte is al gegeven. De 7 is het aantal bakjes.',
   oefenen: 'Oefen beide soorten vragen. Vul het getal in en geef aan wat het antwoord betekent. Later verandert het totaal. Reken uit wat dat doet met de verdeling of reken terug naar het begin.',
@@ -137,9 +150,11 @@ export default {
   uitleg: 'Exact delen betekent hier dat er niets overblijft. Splits een groot deeltal, het getal dat je deelt, in stukken die je door de deler kunt delen. Tel de aantallen groepen bij elkaar op.',
   voorbeeld: 'Bereken 238 : 7 met twee deelstappen.',
   stappen: [
-   'Kies een groot veelvoud van 7 dat past. 30 × 7 = 210. Na 30 groepen blijft 238 − 210 = 28 over.',
-   'In 28 passen nog 4 groepen van 7. Tel de groepen op. 30 + 4 = 34, dus 238 : 7 = 34.',
-   'Controleer door terug te vermenigvuldigen. 34 × 7 = 238. Er is geen rest.'
+   'Kies een groot veelvoud van 7 dat past: 30 × 7 = 210. Dat zijn 30 groepen.',
+   'Er blijft 238 − 210 = 28 over.',
+   'In 28 passen nog 4 groepen van 7.',
+   'Tel de groepen op: 30 + 4 = 34. Dus 238 : 7 = 34.',
+   'Controleer door terug te vermenigvuldigen: 34 × 7 = 238. Er is geen rest.'
   ],
   valkuil: 'Tel niet 210 + 28 op als antwoord. Dat zijn de aantallen voorwerpen. Je zoekt het aantal groepen, dus tel 30 + 4 op.',
   oefenen: 'Begin met ronde getallen. Probeer Splitsen om aantallen per deelstap te oefenen, of Deelstap om een passend veelvoud en het restant te oefenen. Bij Controle vermenigvuldig je terug. Later krijg je ook een grotere deler of een nul in de uitkomst.',
@@ -298,8 +313,10 @@ export default {
   uitleg: 'Zoek je een getal in een vermenigvuldiging? Deel de uitkomst door het getal dat je wel kent. Controleer daarna met vermenigvuldigen.',
   voorbeeld: '? × 6 = 126. Welk getal ontbreekt?',
   stappen: [
-   'Je kent de uitkomst 126 en de factor 6.',
-   'Deel: 126 : 6. Splits 126 in 120 en 6. 120 : 6 = 20 en 6 : 6 = 1. Samen 21.',
+   'Je kent de uitkomst 126 en de factor 6. Draai de som om: 126 : 6.',
+   'Splits 126 in stukken die je makkelijk door 6 deelt: 120 en 6.',
+   '120 : 6 = 20. Dat zijn 20 groepjes van 6.',
+   '6 : 6 = 1. Samen 20 + 1 = 21 groepjes.',
    'Controleer: 21 × 6 = 126. Het ontbrekende getal is 21.'
   ],
   valkuil: 'Trek niet 6 af van 126. Het is een keersom, dus je deelt.',
@@ -313,9 +330,11 @@ export default {
   uitleg: 'Zoek hoeveel volle groepjes je kunt maken. Gebruik daarvoor de tafel. De rest is wat er dan nog over is. De rest is altijd kleiner dan de grootte van één groepje.',
   voorbeeld: 'Verpak 80 kaarten in pakjes van 6. Hoeveel volle pakjes? Hoeveel kaarten blijven over?',
   stappen: [
-   'Zoek in de tafel van 6 het grootste getal tot en met 80. 13 × 6 = 78. 14 × 6 = 84 is te veel.',
-   'Je maakt 13 volle pakjes.',
-   'Rest: 80 − 78 = 2 kaarten. Controleer: 13 × 6 + 2 = 80.'
+   'Begin met een makkelijke tafelsom: 10 × 6 = 60. Er zijn nog 20 kaarten over.',
+   'Er kunnen nog 3 pakjes bij: 13 × 6 = 78. Je maakt 13 volle pakjes.',
+   'Past er nog een pakje? 14 × 6 = 84. Dat is meer dan 80, dus nee.',
+   'Wat over is, is de rest: 80 − 78 = 2 kaarten.',
+   'Controleer: 13 × 6 + 2 = 80. De rest 2 is kleiner dan 6, dus het klopt.'
   ],
   valkuil: 'Een rest van 6 of meer kan niet. Daar kun je nog een pakje van maken. Kijk dan of je één groepje meer kunt vullen.',
   oefenen: 'Je geeft het aantal volle groepjes en de rest. Soms staat de som in een verhaal. Op hogere niveaus zijn de getallen groter.',
@@ -328,9 +347,9 @@ export default {
   uitleg: 'Na een deling met rest moet je kijken wat de vraag is. Gaat het om de rest? Om het aantal volle groepen? Of moet iedereen mee? Dan heb je één groep extra nodig voor de rest.',
   voorbeeld: '65 mensen gaan mee. In een busje passen 14 mensen. Hoeveel busjes zijn nodig?',
   stappen: [
-   '65 : 14 = 4 rest 9. Vier busjes zijn vol, met 56 mensen.',
-   'Er zijn nog 9 mensen over. Die moeten ook mee.',
-   'Je hebt dus 4 + 1 = 5 busjes nodig.'
+   'Vul de busjes. 4 × 14 = 56, dus vier busjes zijn vol.',
+   '65 : 14 = 4 rest 9. Er zijn nog 9 mensen over. Die moeten ook mee.',
+   'Voor die 9 mensen heb je nog een busje nodig: 4 + 1 = 5 busjes.'
   ],
   valkuil: 'Bij "hoeveel busjes nodig" is 4 te weinig, want 9 mensen blijven achter. Bij "hoeveel volle zakjes" is 4 wel goed. Lees de vraag goed.',
   oefenen: 'Je krijgt drie soorten vragen: hoeveel blijft er over, hoeveel volle groepen zijn er, en hoeveel groepen heb je minimaal nodig.',
@@ -623,9 +642,10 @@ export default {
   uitleg: 'De plaats van een cijfer bepaalt de waarde. Het eerste cijfer na de komma zijn tienden, het tweede honderdsten, het derde duizendsten. Nullen achteraan veranderen de waarde niet: 7,5 = 7,50.',
   voorbeeld: 'Welke waarde heeft de 4 in 57,004?',
   stappen: [
-   'Na de komma staan 0, 0 en 4.',
-   'De 4 staat op de derde plaats na de komma: de duizendsten.',
-   'De waarde is 4 duizendsten = 0,004.'
+   'Verdeel 1 hele in 10 stukken. Dat zijn tienden. Het eerste cijfer na de komma telt tienden: 0.',
+   'Zoom in op één tiende en verdeel die weer in 10. Dat zijn honderdsten. Het tweede cijfer is ook 0.',
+   'Zoom nog een keer in. Nu heb je duizendsten. De 4 staat op de derde plaats, dus hij telt duizendsten.',
+   'De 4 is 4 duizendsten waard. Dat schrijf je als 0,004.'
   ],
   valkuil: 'Lees 57,004 niet als "57 komma 4". De nullen zijn belangrijk. Zonder nullen staat de 4 op een andere plaats.',
   oefenen: 'Je geeft de waarde van een cijfer, je maakt een getal uit delen, of je kiest een getal dat even groot is.',
@@ -638,8 +658,9 @@ export default {
   uitleg: 'Vergelijk eerst de gehelen. Zijn die gelijk? Maak dan evenveel cijfers achter de komma en vergelijk van links naar rechts. Op een getallenlijn bereken je eerst hoe groot één stap is.',
   voorbeeld: 'Vul <, = of > in: 18,007 … 18,07.',
   stappen: [
-   'De gehelen zijn gelijk: 18.',
-   'Maak evenveel decimalen: 18,007 en 18,070.',
+   'Vergelijk eerst de helen. Die zijn gelijk: 18.',
+   'Maak evenveel cijfers achter de komma. 18,07 is even groot als 18,070.',
+   'Achter de komma staan nu duizendsten. Het zijn er 7 en 70.',
    '7 duizendsten is minder dan 70 duizendsten. Dus 18,007 < 18,07.'
   ],
   valkuil: 'Meer cijfers achter de komma betekent niet een groter getal. 18,007 is kleiner dan 18,07.',
@@ -653,9 +674,11 @@ export default {
   uitleg: 'Zoek de plaats waarop je afrondt. Kijk naar het cijfer rechts ervan. Is dat 0 tot en met 4? Dan blijft het cijfer gelijk. Is het 5 tot en met 9? Dan gaat het cijfer 1 omhoog. Laat de cijfers daarna weg.',
   voorbeeld: 'Rond 48,9823 af op één decimaal.',
   stappen: [
-   'Eén decimaal: de tienden. Daar staat een 9.',
-   'Rechts ervan staat een 8. Dat is 5 of meer, dus de 9 gaat omhoog.',
-   '9 + 1 = 10 tienden = 1 heel. 48,9 wordt 49,0.'
+   'Eén decimaal betekent: afronden op tienden. Daar staat een 9.',
+   '48,98… ligt tussen 48,9 en 49,0. Naar welke kant ga je?',
+   'Kijk naar het cijfer rechts van de 9. Dat is een 8. Je bent dus voorbij het midden en gaat omhoog.',
+   'De 9 gaat 1 omhoog. 9 + 1 = 10 tienden, en dat is 1 hele erbij.',
+   '48,9823 wordt 49,0. Laat de 0 staan, want er is om één decimaal gevraagd.'
   ],
   valkuil: 'Rond niet in stapjes af van achteren naar voren. Kijk alleen naar het cijfer direct rechts van de afrondplek.',
   oefenen: 'Je rondt af, je beoordeelt of iemand goed afrondde, of je zoekt het kleinste of grootste getal dat nog op een bepaalde uitkomst uitkomt. Bijvoorbeeld: het kleinste getal met twee decimalen dat 7,3 wordt is 7,25.',
@@ -724,9 +747,11 @@ export default {
   uitleg: 'Bij × 10, × 100 of × 1000 schuiven de cijfers 1, 2 of 3 plaatsen naar links. De komma lijkt naar rechts te gaan. Bij delen schuiven de cijfers naar rechts. Vul zo nodig nullen aan.',
   voorbeeld: 'Bereken 72,5 : 1000.',
   stappen: [
-   ': 1000 is drie plaatsen.',
-   'Schuif de komma drie plaatsen naar links. Vul aan met een nul: 0,0725.',
-   'Controle: 0,0725 × 1000 = 72,5.'
+   'Delen door 1000 is drie keer delen door 10. Dat zijn drie plaatsen.',
+   'Deel door 10. Elk cijfer schuift 1 plaats naar rechts: 7,25.',
+   'Nog een keer door 10: 0,725. Vóór de komma zet je een nul.',
+   'En nog een keer: 0,0725. De lege plek bij de tienden krijgt ook een nul.',
+   'Controle: bij × 1000 schuiven de cijfers drie plaatsen terug. 0,0725 × 1000 = 72,5.'
   ],
   valkuil: 'Bij delen door 1000 zet je geen nullen achter het getal. 72,5 : 1000 is niet 72 500. Dat wordt kleiner, niet groter.',
   oefenen: 'Je vermenigvuldigt, deelt, zoekt de ontbrekende factor, of je zegt naar welke plaats een cijfer schuift.',
@@ -739,9 +764,11 @@ export default {
   uitleg: 'Van breuk naar kommagetal: maak een noemer van 10, 100 of 1000, of deel de teller door de noemer. Van kommagetal naar breuk: schrijf het als tienden of honderdsten en vereenvoudig.',
   voorbeeld: 'Zet 3/25 om naar een kommagetal. Schrijf 0,12 als eenvoudige breuk.',
   stappen: [
-   'Maak van de noemer 25 de noemer 100: × 4. 3/25 = 12/100.',
-   '12/100 = 0,12.',
-   'Andersom: 0,12 = 12/100. Deel door 4: 3/25.'
+   '3/25 betekent: 3 van de 25 vakjes.',
+   'Voor een kommagetal wil je honderdsten. Verdeel elk vakje in 4. Dan zijn het 25 × 4 = 100 hokjes.',
+   'Van de 3 gekleurde vakjes krijg je 3 × 4 = 12 hokjes. Dus 3/25 = 12/100.',
+   '12 honderdsten schrijf je als 0,12.',
+   'Andersom: 0,12 = 12/100. Voeg steeds 4 hokjes samen, dus deel door 4: 3/25.'
   ],
   valkuil: '3/25 is niet 3,25 of 0,325. Een breuk is een deling: 3 : 25.',
   oefenen: 'Je zet om in beide richtingen, vult een ontbrekende teller in, of je benadert een breuk zoals 1/6 ≈ 0,17.',

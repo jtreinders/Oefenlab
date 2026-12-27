@@ -147,6 +147,21 @@ test('formules en vergelijkingen: punten, tabellen en aantallen kloppen met de f
  assert.deepEqual([1, 2].map(i => [n(A('rk-terrassen')[i], /^t\d/), n(A('rk-terrassen')[i], /^g\d/)]), [[18, 0], [18, 36]]);
 });
 
+test('tafels, delen en kommagetallen: groepen, resten en hokjes kloppen', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, elk = (id, begin, aantal, vol) => B(id).forEach((s, i) => assert.equal(n(s, begin, vol), aantal, `${id} scène ${i}`));
+ elk('a.mul', /^f\d-/, 56); elk('rk.g.010', /^h\d-/, 20); elk('a.missing', /^c\d/, 126); elk('rk.g.013', /^s\d/, 28); elk('rk.g.017', /^m\d/, 65);
+ elk('a.remainder', /^k\d/, 80, true); assert.deepEqual([2, 4].map(i => n(B('a.remainder')[i], /^p\d/)), [13, 13]);
+ assert.deepEqual([1, 3].map(i => n(B('rk.g.014')[i], /^k\d/)), [30, 34]);
+ assert.deepEqual([3, 4].map(i => n(B('rk.g.013')[i], i === 3 ? /^a\d/ : /^b\d/)), [4, 7]);
+ assert.deepEqual([n(B('rk.g.037')[3], /^v\d/, true), n(B('rk.g.037')[3], /^w\d/, true)], [7, 70]);
+ assert.equal(n(B('rk.g.036')[4], /^f\d/, true), 4);
+ [2, 3, 4, 5].forEach(i => assert.deepEqual([n(B('rk.g.043')[i], /^h\d/), n(B('rk.g.043')[i], /^h\d/, true)], [100, 12]));
+ assert.deepEqual(A('rk-eierdozen').map(s => n(s, /^e\d-/, true)), [60, 60, 54, 54]);
+ A('rk-broodjes').forEach(s => assert.equal(n(s, /^b\d/), 30)); A('rk-koekjes').forEach(s => assert.equal(n(s, /^k\d/), 12));
+ A('rk-samen-delen').forEach(s => assert.equal(10 * n(s, /^t\d/) + n(s, /^e\d/), 84));
+ A('rk-rest-te-groot').forEach(s => assert.equal(n(s, /^e\d/), 23)); A('rk-fotoalbum').forEach(s => assert.equal(n(s, /^f\d/), 22));
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

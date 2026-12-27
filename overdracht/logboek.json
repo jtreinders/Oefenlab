@@ -16038,5 +16038,26 @@
       "rekenen/formules.html",
       "rekenen/vergelijkingen.html"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-4",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij tafels, delen en kommagetallen",
+    "omschrijving": "Bij Tafels en vermenigvuldigen, Delen en rest en Kommagetallen zie je nu stap voor stap hoe groepen worden gemaakt, wat er overblijft en wat een cijfer achter de komma waard is. Onder de knop Ik snap het nog niet staan veertien nieuwe animaties, zoals dozen eieren, een fotoalbum en linten langs een liniaal.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2500
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/tafels.html",
+      "rekenen/delen.html",
+      "rekenen/kommagetallen.html"
+    ]
   }
 ]

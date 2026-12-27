@@ -353,5 +353,82 @@ ${anim('rk-reus')}
   snap:`<p>Bij 4(x + 1) vergeet je snel dat de 4 ook bij de 1 hoort. Teken het als een <b>tuin</b>.</p>
 ${anim('rk-tuin-haakjes')}
 <p>Twijfel je of twee formules gelijk zijn? Vul een getal in. Verschilt de uitkomst, dan zijn ze niet gelijk.</p>`
+ },
+ // ---- Tafels en vermenigvuldigen ----
+ 'a.mul': {
+  snap:`<p>Weet je een tafelsom niet? Begin bij een som die je <b>wel</b> weet en die er vlakbij ligt.</p>
+${anim('rk-eierdozen')}
+<p>Let op wat je eraf haalt: één hele groep. Bij de tafel van 6 is dat dus steeds 6.</p>`
+ },
+ 'rk.g.010': {
+  snap:`<p>Waarom is het keer en niet plus? Kijk naar een <b>raam</b> met ruitjes.</p>
+${anim('rk-ruitjes')}
+<p>De twee getallen zeggen hoeveel rijen er zijn en hoeveel er in één rij zitten. Je wilt alles tellen, niet alleen de rand.</p>`
+ },
+ 'rk.g.012': {
+  snap:`<p>Bij 23 × 14 reken je de 2 snel als 2. Maar het zijn er <b>20</b>. Zet de dozen eens op stapels.</p>
+${anim('rk-stapels')}
+<p>Schat ook even: 20 × 14 is al 280. Een antwoord onder de 280 kan dus niet.</p>`,
+  voorkennis:[{stap:'rk.g.010', tekst:'Vermenigvuldigen met rijen en groepjes', waarom:'Daar zie je wat keer betekent.'}]
+ },
+ 'a.missing': {
+  snap:`<p>Er ontbreekt een getal in een keersom. Stel je voor dat de rijen achter een <b>gordijn</b> liggen.</p>
+${anim('rk-gordijn')}
+<p>Controleer altijd door je getal in te vullen: 6 × 4 = 24. Klopt het? Dan is het goed.</p>`
+ },
+ // ---- Delen en rest ----
+ 'a.divide': {
+  snap:`<p>Vind je delen lastiger dan keer? Delen is dezelfde som, maar dan <b>terug</b>.</p>
+${anim('rk-broodjes')}
+<p>Bij 30 : 6 denk je dus: hoeveel keer 6 is 30? Zo gebruik je de tafel die je al kent.</p>`
+ },
+ 'rk.g.013': {
+  snap:`<p>Bij 12 : 3 kunnen twee heel verschillende verhalen horen. Kijk wat er met de <b>koekjes</b> gebeurt.</p>
+${anim('rk-koekjes')}
+<p>Vraag je af: weet ik al hoeveel groepen er zijn, of weet ik hoeveel er in één groep gaat?</p>`
+ },
+ 'rk.g.014': {
+  snap:`<p>Een groot getal deel je niet in één keer. Doe het zoals met <b>geld</b>: eerst de tientjes, dan de losse euro's.</p>
+${anim('rk-samen-delen')}
+<p>Wat je bij de tientjes overhoudt, gooi je niet weg. Je wisselt het en deelt het daarna uit.</p>`,
+  voorkennis:[{stap:'rk.g.013', tekst:'Verdelen en groepjes maken', waarom:'Daar zie je wat verdelen betekent.'}]
+ },
+ 'a.remainder': {
+  snap:`<p>Hoe weet je of je rest klopt? Kijk of je er <b>nog een groepje</b> van kunt maken.</p>
+${anim('rk-rest-te-groot')}
+<p>De rest is altijd kleiner dan het getal waardoor je deelt. Is hij groter? Ga dan nog even door.</p>`
+ },
+ 'rk.g.017': {
+  snap:`<p>22 : 5 = 4 rest 2. Is het antwoord dan 4, 2 of 5? Dat hangt af van de <b>vraag</b>.</p>
+${anim('rk-fotoalbum')}
+<p>De som is steeds dezelfde. Lees daarom de vraag nog een keer als je klaar bent met rekenen.</p>`,
+  voorkennis:[{stap:'a.remainder', tekst:'Delen met rest', waarom:'Daar reken je de rest uit.'}]
+ },
+ // ---- Kommagetallen ----
+ 'rk.g.036': {
+  snap:`<p>3,05 en 3,5 lijken op elkaar. Toch is het verschil groot. Kijk naar het <b>geld</b>.</p>
+${anim('rk-plek-vrij')}
+<p>Een nul tussen de cijfers houdt een plek vrij. Die mag je dus nooit weglaten.</p>`
+ },
+ 'rk.g.037': {
+  snap:`<p>Meer cijfers achter de komma is niet altijd meer. Leg twee <b>linten</b> langs een liniaal.</p>
+${anim('rk-linten')}
+<p>Zet nullen achter het kortste getal, tot er evenveel cijfers achter de komma staan. Dan kun je eerlijk vergelijken.</p>`,
+  voorkennis:[{stap:'rk.g.036', tekst:'Decimale plaatswaarde', waarom:'Daar zie je wat elk cijfer achter de komma waard is.'}]
+ },
+ 'rk.g.038': {
+  snap:`<p>Afronden doe je in <b>één keer</b>. Doe je het in stapjes, dan kun je aan de verkeerde kant uitkomen.</p>
+${anim('rk-stapjes')}
+<p>Kijk dus alleen naar het eerste cijfer dat je weglaat. Wat daarna komt, telt niet mee.</p>`
+ },
+ 'rk.g.042': {
+  snap:`<p>Bij keer 10 een nul erachter zetten werkt niet bij kommagetallen. Kijk wat er met de <b>munten</b> gebeurt.</p>
+${anim('rk-keer-tien')}
+<p>Elk cijfer schuift een plek op. Bij delen door 10 gaat het precies de andere kant op.</p>`
+ },
+ 'rk.g.043': {
+  snap:`<p>2/5 is niet 2,5. Een breuk is een <b>deel van 1</b>, dus er moet minder dan 1 uitkomen. Denk aan een euro.</p>
+${anim('rk-twee-vijfde')}
+<p>Een euro is 100 cent. Zo maak je van elke breuk vanzelf honderdsten.</p>`
  }
 };
