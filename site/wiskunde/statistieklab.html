@@ -637,18 +637,21 @@ function renderResultaat(){
 const SETS=[
   {id:'vervoer',n:'Vervoer naar school',cats:['fiets','bus','auto','lopend','scooter'],vals:[14,6,3,8,2],ylab:'aantal leerlingen',eenheid:'leerlingen'},
   {id:'temp',n:'Temperatuur deze week',cats:WEEK,vals:[12,14,13,17,19,16,15],ylab:'temperatuur (°C)',eenheid:'°C'},
-  {id:'cijfers',n:'Cijfers van een toets',cats:['3','4','5','6','7','8','9'],vals:[1,2,4,7,6,3,1],ylab:'aantal leerlingen',eenheid:'leerlingen',freq:true}];
+  {id:'cijfers',n:'Cijfers van een toets',cats:['3','4','5','6','7','8','9'],vals:[1,2,4,7,6,3,1],ylab:'aantal leerlingen',eenheid:'leerlingen',freq:true},
+  {id:'wacht',n:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8','8–<10'],vals:[14,18,13,8,4],ylab:'frequentie',eenheid:'klanten',klassen:true}];
 const SOORT={staaf:'Staafdiagram',histo:'Histogram',lijn:'Lijndiagram',cirkel:'Cirkeldiagram',beeld:'Beelddiagram'};
 let V=Object.assign({set:'vervoer',soort:'staaf',gem:false,med:false,mod:false,data:{}},lees('vrij',{}));
 {const q=new URLSearchParams(location.search).get('soort');if(SOORT[q])V.soort=q;}
+// Een histogram hoort bij getallen in klassen. Bij klassen past een lijndiagram niet, bij temperatuur een beelddiagram niet.
+const magSoort=(k,s)=>!(k==='beeld'&&s.eenheid==='°C')&&!(k==='lijn'&&s.klassen);
 const huidigSet=()=>SETS.find(s=>s.id===V.set)||SETS[0];
 const vals=()=>{const s=huidigSet();return (V.data[s.id]&&V.data[s.id].length===s.vals.length)?V.data[s.id]:(V.data[s.id]=s.vals.slice());};
 // Voor de cijfers is elk cijfer een waarde en de staaf de frequentie. Daar rekenen we met de lange rij cijfers.
 function rij(){const s=huidigSet(),v=vals();return s.freq?s.cats.flatMap((c,i)=>Array(v[i]).fill(+c)):v.slice();}
 function vrijScene(){
   const s=huidigSet(),v=vals(),{stap,ymax}=schaal(Math.max(4,...v)),ref=[],r=rij();
-  if(V.gem&&!s.freq)ref.push({naam:'gemiddelde',v:gemid(r)});
-  if(V.med&&!s.freq)ref.push({naam:'mediaan',v:mediaan(r)});
+  if(V.gem&&!s.freq&&!s.klassen)ref.push({naam:'gemiddelde',v:gemid(r)});
+  if(V.med&&!s.freq&&!s.klassen)ref.push({naam:'mediaan',v:mediaan(r)});
   const d={titel:s.n,cats:s.cats,vals:v,ymax,stap,ylab:s.ylab,ref,labels:true};
   if(V.soort==='cirkel'){const t=som(v)||1,pct=v.map(x=>r1(x/t*100));return dCirkel({titel:s.n,ondertitel:`totaal ${som(v)}`,cats:s.cats,hoeken:v.map(x=>x/t*360),pct});}
   if(V.soort==='beeld'){const per=[1,2,5,10,20,50,100,200,500].find(p=>Math.max(...v)/p<=14)||1000;return dBeeld({titel:s.n,cats:s.cats,vals:v.map(x=>Math.round(x/(per/2))*(per/2)),per,eenheid:s.eenheid});}
@@ -658,7 +661,9 @@ function vrijScene(){
 function vrijTabel(){
   const s=huidigSet(),v=vals(),r=rij(),t=som(v),M=modi(r),rw=(a,b)=>`<tr><td>${a}</td><td class="som">${b}</td></tr>`;
   let h='';
-  if(V.soort==='cirkel')h+=s.cats.map((c,i)=>rw(c,`${v[i]} : ${t} × 100% ≈ ${nl(r1(v[i]/t*100))}% → ${Math.round(v[i]/t*360)}°`)).join('');
+  if(V.soort==='cirkel')h+=s.cats.map((c,i)=>rw(esc(c),`${v[i]} : ${t} × 100% ≈ ${nl(r1(v[i]/t*100))}% → ${Math.round(v[i]/t*360)}°`)).join('');
+  if(s.klassen){const top=Math.max(...v),mk=s.cats.filter((c,i)=>v[i]===top);
+    return h+rw('aantal '+s.eenheid,t)+rw('<b>modale klasse</b>',t&&mk.length<v.length?`<b>${mk.map(esc).join(' en ')}</b>`:'geen: elke klasse komt even vaak voor');}
   if(s.freq)h+=rw('aantal leerlingen',r.length);
   h+=rw('<b>gemiddelde</b>',r.length?`${s.freq?'(cijfer × frequentie) : aantal':`${nl(som(r))} : ${r.length}`} ≈ <b>${nl(r1(gemid(r)))}</b>`:'–');
   h+=rw('<b>mediaan</b>',r.length?`<b>${nl(mediaan(r))}</b>`:'–');
@@ -671,27 +676,32 @@ function vrijBeeld(){
   else TK=null;
   const t=$('#vtab');if(t)t.innerHTML=vrijTabel();
   const s=huidigSet();
-  caption(SOORT[V.soort],V.soort==='histo'?'Bij een histogram staan de staven tegen elkaar.':V.soort==='cirkel'?'Elke sector is percentage × 3,6 graden.':V.soort==='beeld'?'Eén poppetje is een vast aantal. Kijk naar de legenda.':s.freq?'Elke staaf is hoe vaak een cijfer voorkomt.':'Sleep de bovenkant van een staaf of een punt.');
+  caption(SOORT[V.soort],V.soort==='histo'?'De klassen sluiten op elkaar aan. Daarom staan de staven tegen elkaar.':V.soort==='cirkel'?'Elke sector is percentage × 3,6 graden.':V.soort==='beeld'?'Eén poppetje is een vast aantal. Kijk naar de legenda.':s.freq?'Elke staaf is hoe vaak een cijfer voorkomt.':'Sleep de bovenkant van een staaf of een punt.');
 }
 function syncInvoer(){vals().forEach((x,i)=>{const el=$('#vd'+i);if(el&&document.activeElement!==el)el.value=x;});}
 function renderVrij(){
-  const s=huidigSet();if(V.soort==='beeld'&&s.eenheid==='°C')V.soort='staaf';
+  if(V.soort==='histo'&&!huidigSet().klassen)V.set='wacht';
+  const s=huidigSet();if(!magSoort(V.soort,s))V.soort=s.klassen?'histo':'staaf';
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div><p>Verander de getallen in de tabel, of sleep in het diagram. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies de gegevens en het soort diagram. Zet gemiddelde, mediaan en modus aan en kijk wat er verandert.</p>
+    <p>Hier zijn geen opgaven en geen score. Kies de gegevens en het soort diagram. ${s.klassen?'Verander een frequentie en kijk wat de modale klasse is: de klasse met de hoogste frequentie.':'Zet gemiddelde, mediaan en modus aan en kijk wat er verandert.'}</p>
     <label class="small" for="vset">Gegevens</label><select id="vset">${SETS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.n}</option>`).join('')}</select>
-    <div class="actions"><span class="seg" role="group" aria-label="Soort diagram">${Object.entries(SOORT).filter(([k])=>k!=='beeld'||s.eenheid!=='°C').map(([k,n])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${n.replace('diagram','')}</button>`).join('')}</span></div>
-    <div class="data">${s.cats.map((c,i)=>`<label><span>${esc(s.freq?'cijfer '+c:c)}</span><input id="vd${i}" type="number" min="0" max="999" inputmode="numeric" value="${vals()[i]}"></label>`).join('')}</div>
-    <div class="actions">${s.freq?'':`<button type="button" class="chipbtn" id="vgem" aria-pressed="${V.gem}">Lijn gemiddelde</button><button type="button" class="chipbtn" id="vmed" aria-pressed="${V.med}">Lijn mediaan</button>`}
-      <button type="button" class="btn sec" id="vuit">Voeg een uitschieter toe</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="actions"><span class="seg" role="group" aria-label="Soort diagram">${Object.entries(SOORT).filter(([k])=>magSoort(k,s)).map(([k,n])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${n.replace('diagram','')}</button>`).join('')}</span></div>
+    <div class="fb" id="vsoortfb" aria-live="polite"></div>
+    <div class="data">${s.cats.map((c,i)=>`<label><span>${esc(s.freq?'cijfer '+c:s.klassen?c+' min':c)}</span><input id="vd${i}" type="number" min="0" max="999" inputmode="numeric" value="${vals()[i]}"></label>`).join('')}</div>
+    <div class="actions">${s.freq||s.klassen?'':`<button type="button" class="chipbtn" id="vgem" aria-pressed="${V.gem}">Lijn gemiddelde</button><button type="button" class="chipbtn" id="vmed" aria-pressed="${V.med}">Lijn mediaan</button>`}
+      ${s.klassen?'':'<button type="button" class="btn sec" id="vuit">Voeg een uitschieter toe</button>'}<button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
     <table class="telling"><tbody id="vtab"></tbody></table></section>`;
-  $('#vset').onchange=e=>{V.set=e.target.value;renderVrij();$('#vset').focus();};
-  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;$('#left').querySelectorAll('[data-soort]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.soort===V.soort)));vrijBeeld();});
+  $('#vset').onchange=e=>{V.set=e.target.value;if(huidigSet().klassen)V.soort='histo';else if(V.soort==='histo')V.soort='staaf';renderVrij();$('#vset').focus();};
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;const fb=$('#vsoortfb');fb.className='fb';fb.innerHTML='';
+    if(V.soort==='histo'&&!s.klassen){renderVrij();$('#left').querySelector('[data-soort="histo"]').focus();const f2=$('#vsoortfb');f2.className='fb info';f2.innerHTML='<b>Andere gegevens.</b> Een histogram hoort bij getallen in klassen, zoals tijd of lengte. Daarom zie je nu de wachttijd bij de kassa.';return;}
+    if(V.soort==='staaf'&&s.klassen){fb.className='fb info';fb.innerHTML='<b>Let op.</b> Deze klassen sluiten op elkaar aan. Dan past een histogram beter dan een staafdiagram.';}
+    $('#left').querySelectorAll('[data-soort]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.soort===V.soort)));vrijBeeld();});
   s.cats.forEach((c,i)=>$('#vd'+i).oninput=e=>{const x=Math.round(+e.target.value);if(Number.isFinite(x)&&x>=0&&x<=999){vals()[i]=x;vrijBeeld();}});
   if($('#vgem'))$('#vgem').onclick=()=>{V.gem=!V.gem;$('#vgem').setAttribute('aria-pressed',String(V.gem));vrijBeeld();};
   if($('#vmed'))$('#vmed').onclick=()=>{V.med=!V.med;$('#vmed').setAttribute('aria-pressed',String(V.med));vrijBeeld();};
-  $('#vuit').onclick=()=>{const v=vals(),r=rij(),g0=gemid(r),m0=mediaan(r);
+  if($('#vuit'))$('#vuit').onclick=()=>{const v=vals(),r=rij(),g0=gemid(r),m0=mediaan(r);
     if(s.freq){v[0]+=3;}else{const i=v.indexOf(Math.max(...v));v[i]=Math.max(...v)*3;}
     const r2=rij(),g1=gemid(r2),m1=mediaan(r2),fb=$('#vfb');renderVrijData();fb.className='fb info';
     fb.innerHTML=`<b>Uitschieter erbij.</b> Het gemiddelde ging van ${nl(r1(g0))} naar ${nl(r1(g1))}. De mediaan ging van ${nl(m0)} naar ${nl(m1)}. Een uitschieter trekt het gemiddelde mee; de mediaan verandert weinig.`;};
