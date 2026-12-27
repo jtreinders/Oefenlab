@@ -24,24 +24,6 @@ const tafel = [
 export default {
  // Hele getallen: zie beelden-heel.mjs.
  // ---- Optellen en aftrekken ----
- 'rk.g.007': [
-  {items:[tekst('v','8 + 7 via 10'), lijn({min:0,max:20,stappen:20,labels:[0,5,10,15,20].map(v => ({v,t:String(v)})),punten:[{v:8,t:'8'}]})]},
-  {items:[tekst('v','8 + 2 = 10'), lijn({min:0,max:20,stappen:20,labels:[0,5,10,15,20].map(v => ({v,t:String(v)})),punten:[{v:10,t:'10'}],sprongen:[{van:8,naar:10,aantal:1,t:'+2'}]})]},
-  {items:[tekst('v','10 + 5 = 15'), lijn({min:0,max:20,stappen:20,labels:[0,5,10,15,20].map(v => ({v,t:String(v)})),punten:[{v:15,t:'15'}],sprongen:[{van:8,naar:10,aantal:1,t:'+2'},{van:10,naar:15,aantal:1,t:'+5'}]})]},
-  {items:[tekst('v','15 − 7: eerst naar 10, dan nog 2'), lijn({min:0,max:20,stappen:20,labels:[0,5,10,15,20].map(v => ({v,t:String(v)})),punten:[{v:8,t:'8'}],sprongen:[{van:15,naar:10,aantal:1,t:'−5'},{van:10,naar:8,aantal:1,t:'−2'}]})]}
- ],
- 'rk.g.008': [
-  {items:[tekst('v','286 + 47 onder elkaar'), som({regels:['286','+ 47'], uitkomst:'333', getoond:0})]},
-  {items:[tekst('v','Eenheden: 6 + 7 = 13'), som({regels:['286','+ 47'], uitkomst:'333', getoond:1, onthoud:['','1'], nadruk:0})]},
-  {items:[tekst('v','Tientallen: 8 + 4 + 1 = 13'), som({regels:['286','+ 47'], uitkomst:'333', getoond:2, onthoud:['','1','1'], nadruk:1})]},
-  {items:[tekst('v','Honderdtallen: 2 + 1 = 3'), som({regels:['286','+ 47'], uitkomst:'333', getoond:3, onthoud:['','1','1'], nadruk:2})]}
- ],
- 'rk.g.009': [
-  {items:[tekst('v','500 − 68 onder elkaar'), som({regels:['500','− 68'], uitkomst:'432', getoond:0})]},
-  {items:[tekst('v','Wissel 1 H voor 10 T'), som({regels:['500','− 68'], uitkomst:'432', getoond:0, onthoud:['','10','4'], nadruk:2})]},
-  {items:[tekst('v','Wissel 1 T voor 10 E'), som({regels:['500','− 68'], uitkomst:'432', getoond:0, onthoud:['10','9','4'], nadruk:1})]},
-  {items:[tekst('v','10 − 8 = 2, 9 − 6 = 3, 4 blijft'), som({regels:['500','− 68'], uitkomst:'432', getoond:3, onthoud:['10','9','4']})]}
- ],
  // ---- Tafels en vermenigvuldigen ----
  'a.mul': tafel,
  'rk.g.010': [

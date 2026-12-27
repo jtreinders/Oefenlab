@@ -113,6 +113,8 @@ Zo bouw je ze (voorbeeld: *Breuken*, in `site/wiskunde/rekenlab/uitleg/`):
   Pas de `stappen` in de vakuitleg mee aan: altijd één beeld meer dan er stappen zijn.
 - Uit `beelden.mjs` ook bruikbaar: `fiche`, `kubus`, `getal` (telt mee tijdens de beweging), `heuvel`, `springer`, `poppetje`; uit
   `bouwstenen.mjs` het honderdveld (`hokjes`) voor procenten en honderdsten.
+- Voor sommen: `somrij` zet losse delen van een som op een rij, zodat ze kunnen schuiven en een kleur kunnen krijgen. `kolomsom` rekent
+  onder elkaar, met `tinten` per regel.
 - `hulp-animaties-<lab>.mjs`, samengevoegd in `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
 - `bronnen/rekenlab/tests/uitleganimaties.test.mjs` controleert aantallen, dubbele id's, of alles op het vel past en of kleur en breuk kloppen.
 - Bekijk ook de tussenbeelden, niet alleen het begin en het eind van een stap.

@@ -20,10 +20,12 @@
 .sb-snede{stroke:#8a5a00;stroke-width:4}
 .sb-as-punt{fill:var(--ol-ink)}
 .sb-sprong{fill:none;stroke:var(--vak);stroke-width:2.5}
+.sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}
 /* Donkerder, zodat een dunne lijn op wit goed te zien is. */
+.sb-punt.sb-tint2{fill:#b86200}
+.sb-punt.sb-tint3{fill:#a8387a}
 .sb-sprong.sb-tint2{stroke:#b86200}
 .sb-sprong.sb-tint3{stroke:#a8387a}
-.sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}
 .sb-tekst{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:22px}
 .sb-klein{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px}
 .sb-vet{font-weight:700}

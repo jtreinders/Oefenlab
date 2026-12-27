@@ -6,6 +6,8 @@
 // hebben een eigen bestand hulp-animaties-<lab>.js, dat hier onderaan wordt samengevoegd.
 import {animatie, reeks, beurt, tekst, breuk, deel, delen, sneden, tel} from './bouwstenen.js';
 import HEEL from './hulp-animaties-heel.js';
+import OPTELLEN from './hulp-animaties-optellen.js';
+import REGELS from './hulp-animaties-rekenregels.js';
 import PROCENT from './hulp-animaties-procent.js';
 
 const pizza = {cx:115, cy:120, straal:92};
@@ -125,7 +127,7 @@ const kwartier = animatie('Twee klokken: 1 heel uur en 3 kwartier. Samen zijn da
 ]);
 
 export const ANIMATIES = {
- ...HEEL, ...PROCENT,
+ ...HEEL, ...OPTELLEN, ...REGELS, ...PROCENT,
  'rk-opgegeten':opgegeten, 'rk-bril':bril, 'rk-reep-op-lijn':reepOpLijn, 'rk-drie-kinderen':drieKinderen, 'rk-doorsnijden':doorsnijden,
  'rk-plakken':plakken, 'rk-meer-mensen':meerMensen, 'rk-schatten':schatten, 'rk-kwartier':kwartier
 };

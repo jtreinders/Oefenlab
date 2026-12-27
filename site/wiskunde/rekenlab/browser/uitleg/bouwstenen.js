@@ -41,6 +41,15 @@ export const tel = (id, plek, n, aantal, {op = 0, van = 0, tot = 1, eerste = 1, 
  return tekst(id + i, x, y, String(i + eerste), nieuw ? {fase:beurt(i, aantal, van, tot)} : {});
 });
 
+/** Een som als losse delen op een rij, zodat ze kunnen schuiven: [[id, tekst, extra], …]. x is het midden. */
+export function somrij(delen, {x = 200, y = 44, grootte = 32} = {}){
+ const breed = t => String(t).length * grootte * .56, gat = grootte * .42;
+ let nu = x - (delen.reduce((n, [, t]) => n + breed(t), 0) + gat * (delen.length - 1)) / 2;
+ return delen.map(([id, t, extra = {}]) => { const b = breed(t), it = tekst(id, nu + b / 2, y, String(t), {grootte, ...extra}); nu += b + gat; return it; });
+}
+/** Een fiche op (x, y). */
+export const stip = (id, x, y, extra = {}) => ({soort:'fiche', id, x, y, straal:9, kleur:1, ...extra});
+
 // ---- animatie onder de knop ----
 const STAP = 4200;       // ms per scène
 const STIL = .5;         // eerste deel van een scène staat het beeld stil, daarna volgt de overgang

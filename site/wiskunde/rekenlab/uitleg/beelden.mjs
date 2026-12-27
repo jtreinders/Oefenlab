@@ -152,7 +152,7 @@ function kaart(it){
 
 // Kolomsom: regels rechts uitgelijnd, streep, uitkomst van rechts naar links zichtbaar.
 function kolomsom(it){
- const {x=330,y=70,regels=[],uitkomst='',getoond=99,onthoud=[],cel=34,zicht=1,nadruk=-1} = it;
+ const {x=330,y=70,regels=[],uitkomst='',getoond=99,onthoud=[],cel=34,zicht=1,nadruk=-1,tinten=[]} = it;
  const kolom = i => x - (i + .5) * cel; // i = 0 is de eenhedenkolom
  let s = `<g opacity="${r(zicht)}">`;
  if(nadruk >= 0) s += `<rect class="sb-kolomnadruk" x="${r(kolom(nadruk) - cel / 2)}" y="${r(y - 50)}" width="${cel}" height="${r(46 * (regels.length + 1) + 30)}" rx="6"/>`;
@@ -160,6 +160,7 @@ function kolomsom(it){
  regels.forEach((regel, j) => {
   const ry = y + j * 40;
   const tekens = [...String(regel)].reverse();
+  if(tinten[j]){ const n = tekens.filter(c => /\d/.test(c)).length; s += achter(tinten[j], x - n * cel, ry - 24, n * cel, 32); }
   tekens.forEach((c, i) => { if(c.trim()) s += `<text class="sb-tekst sb-vet sb-mono" x="${r(kolom(i))}" y="${r(ry)}" text-anchor="middle">${esc(c)}</text>`; });
  });
  const sy = y + regels.length * 40 - 26;
@@ -503,7 +504,7 @@ function springer(it){
  let s = `<g opacity="${r2(zicht)}">`;
  for(let i = 0; i < heel; i++) s += boog(i, 1);
  if(f > .01) s += boog(heel, f);
- return s + `<circle class="sb-punt" cx="${r(x + n * w)}" cy="${r(y - Math.sin(Math.PI * f) * (hoog + 10))}" r="10"/></g>`;
+ return s + `<circle class="sb-punt${tintklas(tint)}" cx="${r(x + n * w)}" cy="${r(y - Math.sin(Math.PI * f) * (hoog + 10))}" r="10"/></g>`;
 }
 
 // Een poppetje, met of zonder bril.
@@ -539,6 +540,16 @@ function mengWaarde(a, b, t){
 }
 const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...it, zicht: 0} : it;
 
+// Waarden die een item heeft als ze er niet bij staan. Zonder deze lijst springt zo'n waarde pas aan het eind van de overgang.
+const VORM = {tint:1, rand:1, wit:1}, LETTERS = {vlak:0, nadruk:false, grootte:22};
+const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
+function mengItem(a, b, t){
+ const van = {...STANDAARD[a.soort], ...a}, naar = {...STANDAARD[b.soort], ...b}, uit = mengWaarde(van, naar, t);
+ // Kleuren lopen niet in elkaar over: halverwege wisselen ze.
+ for(const k of ['tint', 'vlak']) if(k in naar) uit[k] = t < .5 ? van[k] : naar[k];
+ return uit;
+}
+
 // Extra velden op een item in `naar`:
 // fase:[a,b]  het item beweegt alleen in dat deel van de overgang, zodat dingen na elkaar gebeuren;
 // begin:{...} waar een nieuw item begint (anders verschijnt het op zijn eigen plek).
@@ -550,7 +561,7 @@ export function mengScenes(van, naar, t){
  const items = [];
  for(const it of naar?.items || []){
   const vorig = oud.get(it.id);
-  items.push(vorig && vorig.soort === it.soort ? mengWaarde(vorig, it, eigen(it)) : mengWaarde({...it, zicht: 0, ...it.begin}, it, isTekst(it) && !it.fase ? Math.max(0, 2 * t - 1) : eigen(it)));
+  items.push(vorig && vorig.soort === it.soort ? mengItem(vorig, it, eigen(it)) : mengWaarde({...it, zicht: 0, ...it.begin}, it, isTekst(it) && !it.fase ? Math.max(0, 2 * t - 1) : eigen(it)));
   oud.delete(it.id);
  }
  for(const it of oud.values()) items.push({...it, zicht: (it.zicht ?? 1) * (isTekst(it) ? Math.max(0, 1 - 2 * t) : 1 - t)});
