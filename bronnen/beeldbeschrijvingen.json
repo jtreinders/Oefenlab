@@ -62,5 +62,10 @@
   "scheikunde/reactiemechanismen/index.html": [
     "Lewisstructuren met elektronenpijlen: boven de deeltjes vóór een stap, onder de deeltjes erna.",
     "Een animatie waarin de elektronen langs de pijlen bewegen, bij radicaalreacties, ionaire additie en nucleofiele substitutie."
+  ],
+  "natuurkunde/schakelingen-berekenen/index.html": [
+    "Een schakelschema met een batterij en een, twee of drie weerstanden in serie, parallel of gemengd. Bij elke weerstand staan de spanning en de stroomsterkte.",
+    "Bolletjes laten zien hoe de lading van plus naar min stroomt en zich bij een knooppunt verdeelt.",
+    "Een draad met lengte en doorsnede, een batterij die leegloopt en een condensator met lading op de platen."
   ]
 }

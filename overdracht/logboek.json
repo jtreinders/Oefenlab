@@ -13975,5 +13975,24 @@
       "biologie/bloedsomloop/bloedsomloop-uitleg.js",
       "biologie/bloedsomloop/bloedsomloop-vwo.js"
     ]
+  },
+  {
+    "id": "schakelingen-berekenen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schakelingen berekenen",
+    "omschrijving": "Reken stap voor stap aan serie, parallel en gemengde schakelingen. Je ziet de stroom zich verdelen. Ook met de weerstand van een draad en de capaciteit van een batterij.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingen-berekenen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2587
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingen-berekenen/index.html"
+    ]
   }
 ]
