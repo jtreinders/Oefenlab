@@ -2,15 +2,15 @@
 // Hulp bij Uitleg van Rekenen: één knop "Ik snap het nog niet" per vaardigheid (besluit JT 26-12-2026, LABSTIJL.md §7a).
 // app.js zet de knop direct onder het uitgewerkte voorbeeld. Vaardigheden zonder tekst krijgen geen knop.
 // Per vaardigheid: {snap: html} of {geen: 'reden'}. Ongeveer 50 woorden, één struikelpunt, eigen getallen,
-// en liefst een beeld met plaat(...). Voorkennis mag alleen naar een vaardigheid uit hetzelfde rekenlab wijzen.
+// en een animatie met anim(...) (besluit JT 27-12-2026). Een stilstaand beeld met plaat(...) is de tweede keus. Voorkennis mag alleen naar een vaardigheid uit hetzelfde rekenlab wijzen.
 // Controle: node bronnen/uitleghulp/controle.js
 import {tekenScene} from './beelden.js';
 
 /** Stilstaand beeld uit de beeldbouwers. b en h zijn de maten van het doek; maak tekst minstens 26 groot. */
 export const plaat = (alt, b, h, items) => `<svg class="hulp-plaat" viewBox="0 0 ${b} ${h}" role="img" aria-label="${alt}">${tekenScene({items})}</svg>`;
-const taart = (cx, delen, gekleurd) => ({soort:'taart', cx, cy:75, straal:62, delen, gekleurd});
 const strook = (y, b, delen, gekleurd) => ({soort:'strook', x:14, y, b, h:44, delen, gekleurd});
-const tekst = (x, y, t) => ({soort:'tekst', x, y, t, grootte:26, vet:true});
+/** Plek voor een animatie uit hulp-animaties.js. */
+const anim = naam => `<div data-uh-anim="${naam}"></div>`;
 
 export const HULP = {
  // ---- Hele getallen ----
@@ -41,53 +41,54 @@ ${plaat('Getallenlijn van 200 tot 300 met 4 even grote sprongen', 400, 150, [{so
 ${plaat('Getallenlijn van 4000 tot 5000. Het punt 4370 ligt links van het midden 4500.', 400, 150, [{soort:'getallenlijn', x:40, y:85, b:310, min:4000, max:5000, stappen:2, labels:[{v:4000,t:'4000'},{v:4500,t:'4500'},{v:5000,t:'5000'}], punten:[{v:4370,t:'4370'}]}])}
 <p>Het midden is 4500. 4370 ligt links van het midden. Dus wordt het 4000. De regel met het cijfer ernaast zegt precies hetzelfde.</p>`
  },
- // ---- Breuken ----
+ // ---- Breuken: elke tekst heeft een animatie uit hulp-animaties.js ----
  'b.recognize': {
-  snap:`<p>Een pizza is in 4 gelijke punten gesneden. Je eet er 1 op. Welk deel is dat?</p>
-${plaat('Pizza in 4 gelijke punten. Eén punt is gekleurd.', 400, 150, [taart(200, 4, 1)])}
-<p>Veel mensen denken: 1 op en 3 over, dus 1/3. Maar onder de streep staat <b>de hele pizza</b>. Dat zijn 4 punten, ook de punt die jij nam. Dus 1/4.</p>`
+  snap:`<p>Je eet 1 punt van een pizza. Er liggen er nog 3. Heb je dan 1/3 gegeten? Kijk mee.</p>
+${anim('rk-opgegeten')}
+<p>Onder de streep staat <b>de hele pizza</b>, dus ook het stuk dat jij hebt gepakt.</p>`
  },
  'rk.g.024': {
-  snap:`<p>In een groepje van 4 leerlingen dragen er 2 een bril. Dat is 2/4 van het groepje. De klas heeft 24 leerlingen. Van de klas zijn dezelfde twee leerlingen maar 2/24.</p>
-<p>De leerlingen zijn gelijk gebleven. Alleen <b>het geheel</b> is anders. Vraag dus altijd eerst: een deel <b>waarvan</b>?</p>`
+  snap:`<p>Twee leerlingen dragen een bril. Welk deel is dat? Dat hangt ervan af wie je meetelt.</p>
+${anim('rk-bril')}
+<p>De twee leerlingen bleven gelijk. Alleen <b>het geheel</b> veranderde. Vraag dus altijd eerst: een deel <b>waarvan</b>?</p>`
  },
  'rk.g.025': {
-  snap:`<p>Leg in gedachten een reep op de lijn. Hij begint bij 0 en eindigt bij 1. Breek hem in 5 gelijke stukken en neem er 2.</p>
-${plaat('Een reep van 5 stukken boven een getallenlijn van 0 tot 1. Twee stukken zijn gekleurd en eindigen bij 2/5.', 400, 150, [{soort:'strook', x:40, y:20, b:310, h:40, delen:5, gekleurd:2}, {soort:'getallenlijn', x:40, y:95, b:310, min:0, max:1, stappen:5, labels:[{v:0,t:'0'},{v:.4,t:'2/5'},{v:1,t:'1'}]}])}
-<p>Waar het tweede stuk <b>eindigt</b>, ligt 2/5. Bij 0 heb je nog niets. Daarom telt dat streepje niet mee.</p>`
+  snap:`<p>Zie de lijn van 0 tot 1 als een reep chocola. Je legt de stukken er één voor één op.</p>
+${anim('rk-reep-op-lijn')}
+<p>De breuk ligt waar het laatste stuk <b>eindigt</b>. Daarom tel je het streepje bij 0 niet mee.</p>`
  },
  'rk.g.054': {
-  snap:`<p>Doe het echt, met 2 pizza's en 3 kinderen. Snijd <b>elke</b> pizza in 3 gelijke punten. Ieder kind pakt van elke pizza één punt.</p>
-${plaat('Twee pizza’s, elk in 3 gelijke punten. Van elke pizza is één punt gekleurd.', 400, 150, [taart(115, 3, 1), taart(285, 3, 1)])}
-<p>Ieder kind heeft dan 2 punten van 1/3. Dat is 2/3 pizza. En 2 : 3 is dus ook 2/3.</p>`
+  snap:`<p>Er zijn minder pizza's dan kinderen. Toch kun je eerlijk delen. Snijd <b>elke</b> pizza in evenveel punten als er kinderen zijn.</p>
+${anim('rk-drie-kinderen')}
+<p>Dus 2 : 3 = 2/3. De deelsom en de breuk zijn hetzelfde.</p>`
  },
  'b.equivalent': {
-  snap:`<p>Je hebt een halve pizza. Snijd elke helft doormidden. Je hebt nu 2 stukken in plaats van 1. Heb je meer pizza? <b>Nee.</b> De stukken zijn kleiner.</p>
-${plaat('Links een halve pizza. Rechts dezelfde hoeveelheid als 2 van de 4 punten.', 400, 185, [taart(115, 2, 1), taart(285, 4, 2), tekst(115, 172, '1/2'), tekst(285, 172, '2/4')])}
-<p>Er zijn 2 keer zoveel stukken in de hele pizza, en jij hebt er ook 2 keer zoveel. Daarom doe je boven en onder hetzelfde.</p>`
+  snap:`<p>Wat gebeurt er met de breuk als je een stuk pizza verder doorsnijdt? Let op het gekleurde deel.</p>
+${anim('rk-doorsnijden')}
+<p>Er komen meer stukken, maar ze worden <b>kleiner</b>. Boven en onder de streep gebeurt steeds hetzelfde: allebei × 2.</p>`
  },
  'b.simplify': {
-  snap:`<p>Vereenvoudigen is stukken <b>samenvoegen</b>. Neem 6/8. Plak steeds 2 stukken aan elkaar. Je krijgt 3 grote stukken van de 4.</p>
-${plaat('Bovenaan een strook met 6 van de 8 stukken gekleurd. Eronder een even lange strook met 3 van de 4 stukken gekleurd.', 400, 135, [strook(12, 310, 8, 6), strook(76, 310, 4, 3), tekst(362, 43, '6/8'), tekst(362, 107, '3/4')])}
+  snap:`<p>Vereenvoudigen is stukken <b>samenvoegen</b>. Je krijgt minder stukken, maar ze zijn groter.</p>
+${anim('rk-plakken')}
 <p>Zie je geen getal om door te delen? Probeer het op volgorde: eerst 2, dan 3, dan 5.</p>`,
   voorkennis:[{stap:'b.equivalent', tekst:'Gelijkwaardige breuken', waarom:'Daar zie je waarom de breuk even groot blijft.'}]
  },
  'b.compare': {
-  snap:`<p>Wat is meer: 1/3 pizza of 1/6 pizza? De 6 is groter, maar het stuk is <b>kleiner</b>. Je deelt de pizza dan met meer mensen.</p>
-${plaat('Links een pizza met 1 van de 3 punten gekleurd. Rechts een pizza met 1 van de 6 punten gekleurd. Dat stuk is kleiner.', 400, 185, [taart(115, 3, 1), taart(285, 6, 1), tekst(115, 172, '1/3'), tekst(285, 172, '1/6')])}
-<p>Verschillen de tellers én de noemers? Snijd dan eerst beide pizza's in even grote stukken. Pas dan kun je tellen wie er meer heeft.</p>`,
+  snap:`<p>Wat is meer: 1/3 pizza of 1/6 pizza? De 6 is groter dan de 3. Maar kijk wat er met jouw stuk gebeurt.</p>
+${anim('rk-meer-mensen')}
+<p>Verschillen de tellers én de noemers? Maak dan eerst alle stukken even groot. Pas daarna kun je tellen.</p>`,
   voorkennis:[{stap:'b.equivalent', tekst:'Gelijkwaardige breuken', waarom:'Daar leer je hoe je breuken dezelfde noemer geeft.'}]
  },
  'b.order': {
-  snap:`<p>Maak het jezelf makkelijk. Schat eerst elke breuk: is hij bijna 0, ongeveer de helft of bijna 1?</p>
-<ul><li>1/9 is <b>bijna 0</b>.</li><li>4/7 is <b>ongeveer de helft</b>.</li><li>11/12 is <b>bijna 1</b>.</li></ul>
-<p>De volgorde zie je nu meteen. Liggen er twee dicht bij elkaar? Dan hoef je alleen die twee precies te vergelijken.</p>`,
+  snap:`<p>Je hoeft niet altijd te rekenen. Schat eerst elke breuk: is hij bijna 0, ongeveer de helft of bijna 1?</p>
+${anim('rk-schatten')}
+<p>Liggen er twee dicht bij elkaar? Dan hoef je alleen die twee precies te vergelijken.</p>`,
   voorkennis:[{stap:'b.compare', tekst:'Breuken vergelijken', waarom:'Daar vergelijk je twee breuken precies.'}]
  },
  'rk.g.026': {
-  snap:`<p>Je hebt 1 hele pizza en nog 3/4 pizza. Hoeveel kwarten zijn dat? Snijd de hele pizza ook in kwarten. Dat zijn er 4.</p>
-${plaat('Een hele pizza in 4 kwarten en een pizza waarvan 3 van de 4 kwarten gekleurd zijn.', 400, 150, [taart(115, 4, 4), taart(285, 4, 3)])}
-<p>Samen heb je 4 + 3 = 7 kwarten. Dus 1&nbsp;3/4 = 7/4. Terug gaat ook: van 7 kwarten maak je weer 1 hele, en er blijven 3 kwarten over.</p>`
+  snap:`<p>Je doet dit al met de klok. Een kwartier is een kwart van een uur. Hoeveel kwartier is 1 uur en 3 kwartier?</p>
+${anim('rk-kwartier')}
+<p>Terug gaat ook: 4 van de 7 kwartieren maken weer 1 uur. Er blijven 3 kwartieren over.</p>`
  },
  // ---- Procenten ----
  'rk.v.009': {

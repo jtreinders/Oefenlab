@@ -2,10 +2,12 @@
 // Stappenspeler: uitleg in stappen met een bewegend SVG-beeld.
 // Gebruik: maakStappenspeler({titel, stappen:[tekst...], beelden:[scène...]})
 // beelden heeft één scène meer dan stappen: de eerste scène is de beginsituatie.
+// Een scène mag een eigen `duur` hebben (ms, voor een langere beweging). `maat: [breedte, hoogte]` op de eerste scène
+// kiest een ander tekenvel: op 400 breed is tekst ook op een telefoon goed te lezen.
 import {BREEDTE, HOOGTE, tekenScene, mengScenes} from './beelden.js';
 
-const DUUR = 700;          // ms per overgang
-const PAUZE = 3800;        // ms per stap bij afspelen
+const DUUR = 700;          // ms per overgang, als de scène zelf geen `duur` heeft
+const PAUZE = 3800;        // ms per stap bij afspelen (plus wat een langere overgang extra kost)
 
 function rustigeBeweging(){
  try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
@@ -75,9 +77,12 @@ export function maakStappenspeler({titel = '', inleiding = '', stappen = [], bee
 
  let stap = 0, animatie = 0, klok = 0, speelt = false;
 
- function teken(scene){ svg.innerHTML = tekenScene(scene); }
+ function teken(scene){
+  svg.setAttribute('viewBox', `0 0 ${(beelden[0].maat || [BREEDTE, HOOGTE]).join(' ')}`);
+  svg.innerHTML = tekenScene(scene);
+ }
  function toon(nieuw, vloeiend = true){
-  const van = beelden[stap];
+  const van = beelden[stap], terug = nieuw < stap;
   stap = Math.max(0, Math.min(totaal - 1, nieuw));
   const naar = beelden[stap];
   teller.textContent = stap === 0 ? `Voorbeeld · ${totaal - 1} stappen` : `Stap ${stap} van ${totaal - 1}`;
@@ -87,9 +92,9 @@ export function maakStappenspeler({titel = '', inleiding = '', stappen = [], bee
   volgende.disabled = stap === totaal - 1;
   cancelAnimationFrame(animatie);
   if(!vloeiend || rustigeBeweging() || van === naar){ teken(naar); return; }
-  const start = performance.now();
+  const start = performance.now(), duur = terug ? DUUR : naar.duur || DUUR;
   const frame = nu => {
-   const t = Math.min(1, (nu - start) / DUUR);
+   const t = Math.min(1, (nu - start) / duur);
    const zacht = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
    teken(t >= 1 ? naar : mengScenes(van, naar, zacht));
    if(t < 1) animatie = requestAnimationFrame(frame);
@@ -105,7 +110,7 @@ export function maakStappenspeler({titel = '', inleiding = '', stappen = [], bee
   if(!speelt) return;
   if(stap >= totaal - 1){ stop(); return; }
   toon(stap + 1);
-  klok = setTimeout(verder, PAUZE);
+  klok = setTimeout(verder, PAUZE + Math.max(0, (beelden[stap].duur || DUUR) - DUUR));
  }
  speel.addEventListener('click', () => {
   if(speelt){ stop(); return; }

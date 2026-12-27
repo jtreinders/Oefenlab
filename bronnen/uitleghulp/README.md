@@ -102,6 +102,17 @@ staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem 
   *minder beweging*, leesbaar op 390 px, en geen antwoord van een oefenvraag.
 - Een vaardigheid zonder echte animatie krijgt een korte reden in de pull request.
 
+Zo bouw je ze (voorbeeld: *Breuken*, in `site/wiskunde/rekenlab/uitleg/`):
+
+- `bouwstenen.mjs`: een geheel in stukken (`delen`), snijden (`sneden`), tellen (`tel`) en na elkaar bewegen (`beurt`). Een geheel is een
+  strook of een taart; dezelfde reeks werkt met allebei. Nieuwe tekenfuncties komen in `beelden.mjs`.
+- `beelden-*.mjs`: de stappenspeler. Zet `maat: MAAT` (400 × 240) op de eerste scène, dan is tekst op een telefoon leesbaar. Een scène mag
+  een eigen `duur` hebben. Een stuk dat hetzelfde `id` houdt, beweegt vanzelf naar zijn nieuwe plek. `begin` en `fase` staan bij `mengScenes`.
+  Pas de `stappen` in de vakuitleg mee aan: altijd één beeld meer dan er stappen zijn.
+- `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
+- `bronnen/rekenlab/tests/uitleganimaties.test.mjs` controleert aantallen, dubbele id's, of alles op het vel past en of kleur en breuk kloppen.
+- Bekijk ook de tussenbeelden, niet alleen het begin en het eind van een stap.
+
 ## Een animatie voor meer labs
 
 Hoort een animatie bij meer dan één lab, zet de tekenfunctie en het rekenmodel dan in één bestand naast de labs (voorbeeld:
