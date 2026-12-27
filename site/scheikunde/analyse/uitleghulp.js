@@ -3,6 +3,14 @@
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js.
    De voorbeelden gebruiken met opzet andere stoffen en getallen dan de oefenvragen. */
 import '../../gedeeld/uitleghulp.js';
+import { buigAnimatie } from './afbuigen.js';
+import { straatAnimatie } from './winkelstraat.js';
+import { wisselAnimatie } from './wisselgeld.js';
+
+/* Animaties (issue #2266). Wisselgeld gebruikt dezelfde getallen als de hulptekst eronder. */
+buigAnimatie('afbuigen');
+straatAnimatie('winkelstraat');
+wisselAnimatie('wisselgeld');
 
 export const HULP = {
   'ms-apparaat': {
@@ -15,6 +23,7 @@ export const HULP = {
 <p>m/z betekent: massa gedeeld door lading. De lading is bijna altijd 1+. Dan is m/z gewoon de massa van het ion in u.</p>`,
     meer: `<p>Hoe sorteer je ionen op massa? Met een magneetveld.</p>
 <p>De ionen worden eerst versneld en vliegen dan door een magneetveld. Dat veld buigt hun baan af. Een licht ion wordt sterk afgebogen, een zwaar ion weinig. Vergelijk het met de wind: een pingpongbal waait verder uit koers dan een voetbal.</p>
+<div data-uh-anim="afbuigen"></div>
 <p>Elke massa komt dus op een andere plek uit. Door het veld langzaam te veranderen komen de massa's één voor één bij de detector.</p>
 <p>Belangrijk voor het lezen van een spectrum: het apparaat ziet alleen <b>geladen</b> deeltjes. Breekt een ion in twee stukken, dan houdt één stuk de lading. Het andere stuk is neutraal en onzichtbaar. Je ziet het alleen terug als een verschil in massa.</p>`,
     voorkennis: [{ naar: '../deeltjeslab.html', tekst: 'Atomen en ionen', waarom: 'Daar herhaal je wat een ion is en hoe een atoom een lading krijgt.' }]
@@ -129,6 +138,7 @@ export const HULP = {
 <ul><li>Iemand die van winkelen houdt, blijft steeds hangen. Die komt niet ver.</li>
 <li>Iemand die niets met winkels heeft, loopt mee met de groep. Die komt ver.</li></ul>
 <p>Een stof doet hetzelfde. Hecht ze sterk aan het papier, dan blijft ze achter. Lost ze liever op in het loopmiddel, dan gaat ze mee omhoog. Elke stof heeft zijn eigen voorkeur. Daardoor komen de stoffen van een mengsel op verschillende hoogtes uit.</p>
+<div data-uh-anim="winkelstraat"></div>
 <p>Waarom referenties? Een vlek op een bepaalde hoogte zegt op zichzelf niets. Zet je een bekende stof op hetzelfde papier ernaast, dan kun je de hoogtes vergelijken.</p>`,
     meer: `<p>Wat bepaalt of een stof aan het papier blijft hangen? Vooral of de stof <b>polair</b> is.</p>
 <p>Papier bestaat uit cellulose. Dat zit vol OH-groepen en houdt altijd een laagje water vast. Het papier is dus sterk polair. Een polaire stof, die waterstofbruggen kan vormen, hecht daar goed aan. Een apolaire stof nauwelijks.</p>
@@ -208,7 +218,8 @@ export const HULP = {
 <li>Je titreert het zuur dat <b>over</b> is (het wisselgeld).</li>
 <li>Het verschil heeft met de stof gereageerd.</li></ol>
 <p>Voorbeeld: toegevoegd 20,0 mmol H₃O⁺. Bij de titratie blijkt er 8,0 mmol over. Dan heeft 12,0 mmol gereageerd met de stof.</p>
-<p>Daarna gebruik je de molverhouding. Reageert de stof 1 : 2 met H₃O⁺, zoals magnesiumhydroxide, dan was er 12,0 : 2 = 6,0 mmol stof.</p>`,
+<p>Daarna gebruik je de molverhouding. Reageert de stof 1 : 2 met H₃O⁺, zoals magnesiumhydroxide, dan was er 12,0 : 2 = 6,0 mmol stof.</p>
+<div data-uh-anim="wisselgeld"></div>`,
     meer: `<p>Wanneer kies je voor deze omweg? Als een gewone titratie niet goed gaat.</p>
 <ul><li><b>De stof lost slecht op.</b> Kalk in een tablet of in een eierschaal lost niet op in water. Je kunt er geen heldere oplossing van maken om te titreren.</li>
 <li><b>De reactie is traag.</b> Bij een titratie moet de reactie na elke druppel meteen klaar zijn. Anders zie je het omslagpunt te vroeg. Met een overmaat geef je de reactie alle tijd, en kun je zelfs verwarmen.</li>

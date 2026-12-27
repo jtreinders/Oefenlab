@@ -16521,5 +16521,32 @@
       "scheikunde/organische-reacties/knip.js",
       "scheikunde/reactiemechanismen/estafette.js"
     ]
+  },
+  {
+    "id": "animaties-scheikunde-ronde5-20261227",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: negen nieuwe animaties onder de hulpknoppen",
+    "omschrijving": "In Analysetechnieken, Materialen en Periodiek systeem: ontstaan en grenzen zitten nu animaties onder de hulpknoppen. Je ziet bijvoorbeeld hoe een massaspectrometer ionen sorteert, waarom keramiek splijt en een metaal buigt, en hoe een vak met kernen elke halveringstijd half leegloopt. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2528
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/analyse/afbuigen.js",
+      "scheikunde/analyse/winkelstraat.js",
+      "scheikunde/analyse/wisselgeld.js",
+      "scheikunde/materialen/laag-schuiven.js",
+      "scheikunde/materialen/rekken.js",
+      "scheikunde/periodiek-systeem/stapelen.js",
+      "scheikunde/periodiek-systeem/paren.js",
+      "scheikunde/periodiek-systeem/halveren.js",
+      "scheikunde/periodiek-systeem/optellen.js"
+    ]
   }
 ]
