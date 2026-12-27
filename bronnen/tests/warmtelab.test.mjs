@@ -32,7 +32,7 @@ test('getallen lezen',()=>{
 
 test('niveaus',()=>{
   const ids=nv=>K.levelsVoor(nv).map(l=>l.id);
-  assert.deepEqual(ids('bb'),['begrip','transport','opwarmen','smelten','mix']);
+  assert.deepEqual(ids('bb'),['begrip','transport','opwarmen','smelten','uitzetten','kelvin','mix']);
   assert.ok(ids('kb').includes('warmte')&&ids('kb').includes('mengen')&&!ids('kb').includes('terug'));
   assert.ok(ids('gt').includes('terug')&&!ids('gt').includes('wand'));
   assert.ok(ids('hv').includes('wand'));
@@ -48,5 +48,20 @@ test('alle opgaven zijn oplosbaar en kloppen',()=>{
     }
     if(q.level==='warmte'){const [c,dT,,Qs]=q.stappen;const b=q.beeld;const m=nv==='hv'?b.m/1000:b.m;dicht(Qs.antwoord,m*c.antwoord*dT.antwoord,1e-9);}
     if(nv==='bb')assert.ok(!q.stappen.some(s=>s.soort==='getal'),'basis rekent niet');
+  }
+});
+
+test('uitzetten en kelvin',()=>{
+  dicht(K.uitzetting(1.2,50,30),18);dicht(K.alfa(1.7)*30*50*1000,K.uitzetting(1.7,30,50));
+  assert.equal(K.kelvin(-273),0);assert.equal(K.kelvin(20),293);
+  // messing zet meer uit dan staal, anders klopt de buigrichting van het bimetaal niet
+  assert.ok(K.UITZET.messing.u>K.UITZET.staal.u);
+  const r=rng(9);
+  for(const nv of ['kb','gt','hv'])for(let i=0;i<300;i++){
+    const q=K.maakVraag('kelvin',nv,r),s=q.stappen[0];if(s.soort!=='getal')continue;
+    assert.ok([q.beeld.T,q.beeld.T+273].includes(s.antwoord));
+    assert.ok(K.kloptStap(s,s.antwoord,nv));
+    assert.ok(K.kloptStap(s,s.antwoord+(s.eenheid==='K'?.15:-.15),nv),'273,15 mag ook');
+    assert.ok(!K.kloptStap(s,s.antwoord+1,nv),'omrekenen moet precies kloppen');
   }
 });

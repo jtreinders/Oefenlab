@@ -1,5 +1,6 @@
 // Rekenkern van het lab Warmte (natuurkunde/NaSk 1).
 // Opwarmen (Q = m · c · ΔT), warmte uitwisselen (Q_op = Q_af), warmtetransport en isoleren,
+// uitzetten (gegevens in de opgave), kelvin (T in K = T in °C + 273),
 // smelten (havo/vwo: Q_s = r_s · m), warmtestroom (havo: P = λ · A · ΔT / d) en verbranden (havo/vwo: E_ch = r_V · V).
 // Binaswaarden zoals in Rekenen met formules. Geen DOM: getest met node (bronnen/tests/warmtelab.test.mjs).
 import {getalGoed,leesGetal as leesGedeeld,puntAanwijzing} from '../../gedeeld/nakijken.js';
@@ -24,9 +25,11 @@ export function formule(soort,nv){
     smelten:'Q<sub>s</sub> = r<sub>s</sub> · m',
     warmtestroom:'P = λ · A · ΔT / d',
     chemisch:'E<sub>ch</sub> = r<sub>V</sub> · V',
+    uitzetten:'ΔL = α · L<sub>0</sub> · ΔT',
+    kelvin:'T (in K) = T (in °C) + 273',
   }[soort];
 }
-export const BINAS={warmte:{kb:'tabel 10, nr. 1',gt:'tabel 10, nr. 1',hv:'tabel 35C4'},balans:{kb:'tabel 10, nr. 2',gt:'tabel 10, nr. 2',hv:'tabel 35A4 (E in = E uit)'}};
+export const BINAS={warmte:{kb:'tabel 10, nr. 1',gt:'tabel 10, nr. 1',hv:'tabel 35C4'},balans:{kb:'tabel 10, nr. 2',gt:'tabel 10, nr. 2',hv:'tabel 35A4 (E in = E uit)'},kelvin:{bb:'tabel 1',kb:'tabel 1',gt:'tabel 1',hv:'tabel 35C1'}};
 
 /* ---------- getallen ---------- */
 export function komma(x,dec){
@@ -44,10 +47,10 @@ export function komma(x,dec){
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
 // Getallen lezen en nakijken staat voor de hele site in gedeeld/nakijken.js.
-// nv = het niveau van de leerling: op het vmbo is de marge minstens 5 %. Een opzoekvraag ('Zoek … op') houdt zijn eigen marge.
+// nv = het niveau van de leerling: op het vmbo is de marge minstens 5 %. Een opzoekvraag ('Zoek … op') en een stap met precies houden hun eigen marge.
 export const leesGetal=t=>leesGedeeld(t);
 export const klopt=(gegeven,goed,rel=0.02,nv)=>getalGoed({antwoord:goed,tol:rel,niveau:nv==='hv'?'havo':nv},gegeven);
-export const kloptStap=(st,gegeven,nv)=>klopt(gegeven,st.antwoord,st.rel,/^Zoek /.test(st.vraag)?undefined:nv);
+export const kloptStap=(st,gegeven,nv)=>klopt(gegeven,st.antwoord,st.rel,st.precies||/^Zoek /.test(st.vraag)?undefined:nv);
 
 /* ---------- stofgegevens (zelfde waarden als Rekenen met formules) ---------- */
 // c in J/(g·K) zoals in Binas kgt; havo/vwo: × 1000 in J/(kg·K). Tabelnummers: kgt, havo/vwo.
@@ -68,7 +71,21 @@ export const RV_AARDGAS=32e6;              // J/m³, Gronings aardgas, Binas hav
 // Warmtegeleidingscoëfficiënt in W/(m·K): in opgaven gegeven (zoals in Rekenen met formules).
 export const WANDEN={glas:{naam:'enkel glas',lw:0.93},baksteen:{naam:'baksteen',lw:0.6},piepschuim:{naam:'piepschuim',lw:0.035}};
 
+// Uitzetten: zoveel mm wordt 1 m langer als het 100 °C warmer wordt. Afgeronde waarden, in opgaven gegeven.
+export const UITZET={
+  aluminium:{u:2.3,kleur:'#cbd5e1'},
+  messing:{u:1.9,kleur:'#fcd34d'},
+  koper:{u:1.7,kleur:'#fdba74'},
+  staal:{u:1.2,kleur:'#94a3b8'},
+  beton:{u:1.2,kleur:'#d6d3d1'},
+  glas:{u:0.8,kleur:'#bae6fd'},
+};
+export const ABS_NUL=-273;                 // °C, Binas vmbo tabel 1 (havo/vwo: −273,15)
+
 /* ---------- natuurkunde ---------- */
+export const uitzetting=(u,L,dT)=>u*L*dT/100;      // mm, met u in mm per meter per 100 °C en L in m
+export const alfa=u=>u*1e-5;                       // lineaire uitzettingscoëfficiënt in K⁻¹
+export const kelvin=T=>T-ABS_NUL;
 export const warmte=(m,c,dT)=>m*c*dT;
 // Eindtemperatuur bij mengen zonder verlies: m1·c1·(T1−Te) = m2·c2·(Te−T2).
 export const eindTemp=(m1,c1,T1,m2,c2,T2)=>(m1*c1*T1+m2*c2*T2)/(m1*c1+m2*c2);
@@ -108,6 +125,8 @@ export const LEVELS=[
   {id:'terug',titel:'Terugrekenen',ex:'eindtemperatuur of massa',desc:'Bereken de eindtemperatuur of de massa.',min:'gt',verdieping:true},
   {id:'mengen',titel:'Warmte uitwisselen',ex:'Q op = Q af',desc:'Een warm voorwerp geeft warmte aan een koud voorwerp.',min:'kb',verdieping:true},
   {id:'smelten',titel:'Smelten en koken',ex:'temperatuur blijft gelijk',desc:'Wat gebeurt er met de temperatuur bij smelten en koken?',min:'bb'},
+  {id:'uitzetten',titel:'Uitzetten en krimpen',ex:'warm: langer · koud: korter',desc:'Waarom worden dingen langer als ze warm worden?',min:'bb'},
+  {id:'kelvin',titel:'Kelvin en het absolute nulpunt',ex:'0 K = −273 °C',desc:'Een temperatuurschaal die begint bij de laagste temperatuur.',min:'bb'},
   {id:'wand',titel:'Warmtestroom en verbranden',ex:'P = λ · A · ΔT / d · E = r · V',desc:'Warmte die door een muur lekt en energie uit aardgas.',min:'hv'},
   {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
@@ -241,7 +260,59 @@ function genSmelten(r,nv){
   return {tag:'faseovergang',prompt:f.v,groot:'',beeld:{scene:'smelten',fase:f.v.includes('kookt')?'koken':'smelten',verberg:true},stappen:[keuze(r,f.v,f.g,f.f,{hint:f.h})],samen:f.g};
 }
 
-/* 8. Warmtestroom en verbranden (havo/vwo) */
+/* 8. Uitzetten en krimpen */
+const UITZETTEN=[
+  {v:'Een metalen staaf wordt warm en zet uit. Wat doen de deeltjes?',g:'Ze trillen harder en nemen meer ruimte in.',f:['Ze worden zelf groter.','Er komen deeltjes bij.'],h:'Er verandert niets aan de deeltjes zelf. Alleen hun beweging en hun afstand veranderen.'},
+  {v:'Tussen twee delen van een brug zit een smalle kier. Waarom?',g:'Dan heeft het brugdek ruimte om uit te zetten.',f:['Dan weegt de brug minder.','Dan blijft de brug koel.'],h:'Op een warme dag is het brugdek langer dan op een koude dag.'},
+  {v:'Hoogspanningskabels hangen in de zomer lager dan in de winter. Hoe komt dat?',g:'De warme kabels zijn langer.',f:['De warme kabels zijn zwaarder.','Warme lucht duwt de kabels omlaag.'],h:'Metaal zet uit als het warmer wordt.'},
+  {v:'Een metalen deksel zit vast op een glazen pot. Onder de hete kraan gaat het deksel los. Hoe komt dat?',g:'Het metaal zet meer uit dan het glas.',f:['Het glas krimpt door de warmte.','Het deksel wordt lichter.'],h:'Niet elke stof zet even veel uit.'},
+  {v:'Een staaf wordt warm en daardoor langer. Wat gebeurt er met de massa?',g:'Die blijft gelijk.',f:['Die wordt groter.','Die wordt kleiner.'],h:'Er komen geen deeltjes bij en er gaan geen deeltjes weg.'},
+  {v:'Waarom stijgt de vloeistof in een thermometer als het warmer wordt?',g:'De vloeistof zet uit.',f:['De vloeistof wordt lichter en gaat drijven.','Het glas duwt de vloeistof omhoog.'],h:'De vloeistof heeft meer ruimte nodig. Hij kan alleen omhoog in het dunne buisje.'},
+  {v:'Een warme stalen balk koelt af. Wat gebeurt er met de lengte?',g:'De balk wordt korter.',f:['De balk wordt langer.','De lengte blijft gelijk.'],h:'Uitzetten en krimpen zijn elkaars omgekeerde.'},
+  {v:'Een bimetaal is een strip van twee metalen op elkaar. Wat gebeurt er als de strip warm wordt?',g:'De strip buigt, want het ene metaal zet meer uit.',f:['De strip wordt alleen langer en blijft recht.','De twee metalen laten elkaar los.'],h:'De metalen zitten aan elkaar vast, maar ze worden niet even lang.',b:'bimetaal'},
+  {v:'Een warm bimetaal is krom. Waar zit het metaal dat het meest uitzet?',g:'aan de buitenkant van de bocht',f:['aan de binnenkant van de bocht','aan het uiteinde van de strip'],h:'De buitenbocht is langer dan de binnenbocht.',b:'bimetaal'},
+];
+const LANG=[
+  {zin:'Een brugdek van beton',stof:'beton',L:[50,200,10],dT:[20,50,5],waar:'In de zomer is het brugdek'},
+  {zin:'Een spoorrail van staal',stof:'staal',L:[20,120,10],dT:[20,60,10],waar:'In de zon wordt de rail'},
+  {zin:'Een waterleiding van koper',stof:'koper',L:[4,20,2],dT:[30,60,10],waar:'Met heet water erin wordt de leiding'},
+  {zin:'Een dakrand van aluminium',stof:'aluminium',L:[5,20,1],dT:[20,50,10],waar:'In de zon wordt de dakrand'},
+];
+function genUitzetten(r,nv){
+  if(nv==='bb'||r()<.5){const q=kies(r,UITZETTEN);
+    return {tag:'uitzetten',prompt:q.v,groot:'',beeld:{scene:'uitzetten',modus:q.b||'staaf',metaal:'koper',T:20,verberg:true},stappen:[keuze(r,'Kies het goede antwoord.',q.g,q.f,{hint:q.h,toon:{T:q.b?100:220}})],samen:q.g};}
+  const S=kies(r,LANG),L=tussen(r,...S.L),dT=tussen(r,...S.dT),u=UITZET[S.stof].u,per=u*L,dL=uitzetting(u,L,dT);
+  const beeld={scene:'uitzetten',modus:'staaf',metaal:S.stof,L,T:20+dT,vlam:false,verberg:true};
+  if(HV(nv))return {tag:'uitzetting',prompt:`${S.zin} is ${L} m lang. ${S.waar} ${dT} °C warmer. De uitzettingscoëfficiënt van ${S.stof} is α = ${komma(u*10)} · 10⁻⁶ K⁻¹.`,groot:'Hoeveel langer wordt het?',beeld,
+    stappen:[getal('Hoeveel kelvin wordt het warmer?',dT,'K',{hint:'Een verschil van 1 °C is ook 1 K.'}),
+      getal('Bereken de verlenging in mm.',dL,'mm',{hint:`ΔL = α · L₀ · ΔT = ${komma(u*10)} · 10⁻⁶ · ${L} · ${dT}. Dat is in meter. Keer 1000 geeft millimeter.`,toon:{verberg:false}})],samen:`ΔL = ${komma(dL)} mm`};
+  return {tag:'uitzetting',prompt:`${S.zin} is ${L} m lang. ${S.waar} ${dT} °C warmer. Eén meter ${S.stof} wordt ${komma(u)} mm langer als het 100 °C warmer wordt.`,groot:'Hoeveel langer wordt het?',beeld,
+    stappen:[getal(`Hoeveel mm wordt ${L} m ${S.stof} langer bij 100 °C erbij?`,per,'mm',{hint:`Elke meter wordt ${komma(u)} mm langer: ${L} · ${komma(u)}.`}),
+      getal(`Hoeveel mm is dat bij ${dT} °C erbij?`,dL,'mm',{hint:`Deel door 100 en doe dat keer ${dT}: ${komma(per)} / 100 · ${dT}.`,toon:{verberg:false}})],samen:`${komma(dL)} mm langer`};
+}
+
+/* 9. Kelvin en het absolute nulpunt */
+const KELVIN=[
+  {v:'Wat is het absolute nulpunt?',g:'de laagste temperatuur die kan bestaan',f:['de temperatuur waarbij water bevriest','de laagste temperatuur die op aarde is gemeten'],h:'Kouder kan niet: in het deeltjesmodel staan de deeltjes dan stil.'},
+  {v:'Wat doen de deeltjes bij het absolute nulpunt, volgens het deeltjesmodel?',g:'Ze staan stil.',f:['Ze trillen heel hard.','Ze verdwijnen.'],h:'Hoe kouder, hoe langzamer de deeltjes bewegen.'},
+  {v:'Water wordt 10 °C warmer. Hoeveel kelvin warmer is dat?',g:'10 K',f:['283 K','263 K'],h:'De stappen op beide schalen zijn even groot. Alleen het nulpunt ligt anders.'},
+  {v:'Water bevriest bij 0 °C. Hoeveel kelvin is dat?',g:'273 K',f:['0 K','−273 K'],h:'0 K ligt 273 graden lager dan 0 °C.'},
+  {v:'Welke temperatuur kan niet bestaan?',g:'−300 °C',f:['−200 °C','3000 °C'],h:'Kouder dan −273 °C kan niet. Heel heet kan wel.'},
+  {v:'Waarom kan een temperatuur in kelvin nooit onder nul komen?',g:'0 K is al de laagste temperatuur.',f:['Een thermometer kan niet verder meten.','Alles bevriest bij 0 K.'],h:'De schaal van kelvin begint bij het absolute nulpunt.'},
+  {v:'Het is 20 °C in de klas. Hoeveel kelvin is dat?',g:'293 K',f:['20 K','253 K'],h:'Tel 273 op bij de temperatuur in °C.'},
+];
+const TEMPS=[['Een koelkast is',4],['Je lichaam is',37],['Een vriezer is',-18],['Thee is',70],['Kokend water is',100],['Een bakoven is',180],['Een ijskoude nacht is',-10],['Droogijs is',-78],['Een warme zomerdag is',30],['Vloeibare stikstof is',-196]];
+function genKelvin(r,nv){
+  if(nv==='bb'||r()<.4){const q=kies(r,KELVIN);
+    return {tag:'kelvin',prompt:q.v,groot:'',beeld:{scene:'kelvin',T:20,verberg:true},stappen:[keuze(r,'Kies het goede antwoord.',q.g,q.f,{hint:q.h})],samen:q.g};}
+  const [zin,T]=kies(r,TEMPS),K=kelvin(T),precies=x=>({precies:true,rel:0.3/Math.abs(x)});
+  if(T<0||r()<.5)return {tag:'°C naar K',prompt:`${zin} ${komma(T)} °C.`,groot:'Hoeveel kelvin is dat?',beeld:{scene:'kelvin',T,verberg:true},
+    stappen:[getal('Reken om naar kelvin.',K,'K',{hint:`T (in K) = T (in °C) + 273 = ${komma(T)} + 273`,toon:{verberg:false},...precies(K)})],samen:`${komma(T)} °C = ${K} K`};
+  return {tag:'K naar °C',prompt:`${zin} ${K} K.`,groot:'Hoeveel graden Celsius is dat?',beeld:{scene:'kelvin',T,verberg:true},
+    stappen:[getal('Reken om naar graden Celsius.',T,'°C',{hint:`Terug gaat met min: ${K} − 273`,toon:{verberg:false},...precies(T)})],samen:`${K} K = ${T} °C`};
+}
+
+/* 10. Warmtestroom en verbranden (havo/vwo) */
 function genWand(r,nv){
   if(r()<.55){
     const w=kies(r,Object.keys(WANDEN)),W=WANDEN[w];
@@ -261,7 +332,7 @@ function genWand(r,nv){
       getal('Hoeveel J warmte gaat naar het water?',nut,'J',{hint:`${eta}% van ${komma(E)} J.`})],samen:`${komma(V)} m³ → ${komma(E)} J → ${komma(nut)} J nuttig`};
 }
 
-const GEN={begrip:genBegrip,transport:genTransport,opwarmen:genOpwarmen,warmte:genWarmte,terug:genTerug,mengen:genMengen,smelten:genSmelten,wand:genWand};
+const GEN={begrip:genBegrip,transport:genTransport,opwarmen:genOpwarmen,warmte:genWarmte,terug:genTerug,mengen:genMengen,smelten:genSmelten,uitzetten:genUitzetten,kelvin:genKelvin,wand:genWand};
 export function maakVraag(level,nv,r=Math.random){
   let id=level;
   if(level==='mix')id=kies(r,levelsVoor(nv).filter(l=>l.id!=='mix').map(l=>l.id));

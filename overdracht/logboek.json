@@ -14034,6 +14034,25 @@
     ]
   },
   {
+    "id": "warmte-uitzetten-kelvin",
+    "publicatiedatum": null,
+    "titel": "Warmte: uitzetten, bimetaal en kelvin",
+    "omschrijving": "Maak een staaf warm en zie waarom hij langer wordt. Laat een bimetaal een lamp aanzetten en koel een gas af tot het absolute nulpunt. Met nieuwe uitleg en opgaven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2593
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/index.html"
+    ]
+  },
+  {
     "id": "uitleg-verbeterd-kleine-punten",
     "publicatiedatum": null,
     "titel": "Duidelijkere uitleg bij vergelijkingen en procenten",
