@@ -26,7 +26,7 @@ TOETSLAB.add({
  /* ---------- pH en Kz ---------- */
  {id:'bf01',rtti:'R',ld:'ph',type:'getal',q:'In een oplossing is [H₃O⁺] = 3,2 × 10⁻⁴ mol L⁻¹. Bereken de pH in twee decimalen.',a:3.49,tol:0.01,eenheid:'',fouten:[[-3.49,'pH = −log[H₃O⁺]: vergeet het minteken niet.']],ftag:'log',uitleg:'pH = −log(3,2 × 10⁻⁴) = 3,49.'},
  {id:'bf02',rtti:'R',ld:'ph',type:'getal',q:'Een oplossing heeft pH 4,75. Bereken [H₃O⁺]. Geef het getal vóór × 10⁻⁵ mol L⁻¹.',a:1.78,eenheid:'× 10⁻⁵ mol L⁻¹',ftag:'log',uitleg:'[H₃O⁺] = 10^−4,75 = 1,78 × 10⁻⁵ mol L⁻¹.'},
- {id:'bf03',rtti:'T1',ld:'ph',type:'getal',q:'Ethaanzuur heeft pKz = 4,76. Bereken Kz. Geef het getal vóór × 10⁻⁵.',a:1.74,eenheid:'× 10⁻⁵',ftag:'log',uitleg:'Kz = 10^−4,76 = 1,74 × 10⁻⁵. In Binas staat afgerond 1,7 × 10⁻⁵.'},
+ {id:'bf03',rtti:'T1',ld:'ph',type:'getal',q:'Ethaanzuur heeft pKz = 4,76. Bereken Kz. Geef het getal vóór × 10⁻⁵.',a:1.74,tol:.05,eenheid:'× 10⁻⁵',ftag:'log',uitleg:'Kz = 10^−4,76 = 1,74 × 10⁻⁵. In Binas staat afgerond 1,7 × 10⁻⁵.'},
  {id:'bf04',rtti:'T1',ld:'ph',type:'mc',q:'Methaanzuur heeft pKz 3,75 en ethaanzuur pKz 4,76. Welke uitspraak is juist?',opts:['Methaanzuur is het sterkere zuur: het heeft de grotere Kz.','Ethaanzuur is het sterkere zuur: het heeft de grotere pKz.','Ze zijn even sterk, want het zijn allebei zwakke zuren.','Methaanzuur heeft de kleinere Kz.'],a:0,ftag:{1:'log',3:'log'},uitleg:'Hoe kleiner de pKz, hoe groter de Kz en hoe sterker het zuur.'},
 
  /* ---------- bufferwerking ---------- */

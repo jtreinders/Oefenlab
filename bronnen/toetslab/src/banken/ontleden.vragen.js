@@ -16,7 +16,7 @@ TOETSLAB.add({
  },
  leerdoelen:[
   {id:'reactie',t:'Je kunt beschrijven dat bij een chemische reactie de beginstoffen verdwijnen en er nieuwe stoffen ontstaan.',lab:LAB},
-  {id:'verschijnsel',t:'Je kunt de zeven reactieverschijnselen benoemen.',lab:LAB},
+  {id:'verschijnsel',t:'Je kunt reactieverschijnselen benoemen.',lab:LAB},
   {id:'ontlverbr',t:'Je kunt aan een reactieschema zien of het een ontleding of een verbranding is, en weet dat een verbranding zuurstof nodig heeft.',lab:LAB},
   {id:'organisch',t:'Je kunt het reactieschema van de ontleding van een organische stof noteren.',lab:LAB},
   {id:'lyse',t:'Je kunt thermolyse, fotolyse en elektrolyse noemen, de soort energie aangeven en voorbeelden geven.',lab:LAB},
@@ -36,8 +36,7 @@ TOETSLAB.add({
  {id:'on04',rtti:'T2',ld:'reactie',type:'mc',q:'Water koken in een pan. Waarom is dat geen chemische reactie?',opts:['Waterdamp is nog steeds water: er ontstaat geen nieuwe stof.','Omdat er warmte nodig is.','Omdat er gas ontstaat.','Omdat water een element is.'],a:0,uitleg:'Koken is een faseovergang.'},
 
  /* ---------- verschijnsel ---------- */
- {id:'on05',rtti:'R',ld:'verschijnsel',type:'mm',q:'Welke zijn reactieverschijnselen? Kies alle goede antwoorden.',opts:['verandering van kleur','licht','rook','de stof wordt zwaarder'],a:[0,1,2],uitleg:'De zeven reactieverschijnselen: kleur, geur, smaak, warmte, rook, vlammen en licht.'},
- {id:'on06',rtti:'R',ld:'verschijnsel',type:'getal',q:'Hoeveel reactieverschijnselen zijn er in de leerstof?',a:7,tol:0,uitleg:'Kleur, geur, smaak, warmte, rook, vlammen en licht.'},
+ {id:'on05',rtti:'R',ld:'verschijnsel',type:'mm',q:'Welke zijn reactieverschijnselen? Kies alle goede antwoorden.',opts:['verandering van kleur','licht','rook','de stof wordt zwaarder'],a:[0,1,2],uitleg:'Voorbeelden van reactieverschijnselen: verandering van kleur, geur of smaak, warmte, rook, vlammen en licht.'},
  {id:'on07',rtti:'T1',ld:'verschijnsel',type:'mc',q:'Een gegrilde paprika wordt zwart en smaakt bitter. Welke reactieverschijnselen zie of proef je?',opts:['verandering van kleur en smaak','licht en vlammen','alleen warmte','geen, het is geen reactie'],a:0,uitleg:'Kleur en smaak veranderen omdat er nieuwe stoffen ontstaan.'},
  {id:'on08',rtti:'T1',ld:'verschijnsel',type:'mc',q:'Welke reactieverschijnselen zie je bij een brandende kaars?',opts:['vlammen, licht en warmte','alleen geur','verandering van smaak','geen'],a:0,uitleg:'Bij een verbranding komt energie vrij als licht en warmte.'},
 

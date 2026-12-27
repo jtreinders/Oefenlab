@@ -19,7 +19,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | vak | stand | PR |
 |---|---|---|
 | natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | #2272; twijfelpunten in #2273 |
-| scheikunde | nog niet | |
+| scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #PRNR; twijfelpunten in #ISSUENR |
 | wiskunde | nog niet | |
 | biologie | nog niet | |
 | de rest | nog niet | |
@@ -34,3 +34,22 @@ eigen modeltests in `bronnen/toetslab/tests/`. Die zijn niet vraag voor vraag ge
   levensduur. Spectrum sp12: de uitkomst is 658 nm, niet 657 nm.
 - **Eenduidig:** Gravitatie gr26 (baansnelheid in plaats van snelheid).
 - **Op papier te begrijpen:** Geluid ge11 en ge27, Quantummechanica qm02, Starten met NaSk o2.
+
+## Wat bij scheikunde is hersteld
+- **Te krappe marge** (het netjes afgeronde antwoord werd fout gerekend): Amfolyten af07; Buffers bf03;
+  Chemisch rekenen (havo/vwo) crv06; Chemisch evenwicht ev16, ev20; Elektrochemie ec18, ec19;
+  Broeikaseffect br18; Stoffen en mengsels r6b.
+- **Vakinhoud:** Stoffen en mengsels t6 noemde paraffine een zuivere stof met een stolpunt, terwijl ka2 in
+  dezelfde bank paraffine (terecht) een mengsel met een smelttraject noemt; t6 gaat nu over stearinezuur.
+  Verbrandingen vb2: de uitleg telde 78% + 21% + 1% + 0,04% op (#1974).
+- **Besluiten van JT uit de audit Vakinhoud (#2269) doorgevoerd in de banken:** koper is halfedel (Metalen me05
+  en leerdoel, Zuren en basen et2); de telvraag over zeven reactieverschijnselen is geschrapt (Ontleden on06,
+  leerdoel en on05); elektronegativiteit volgens Binas (Bindingen bi24, bi25, bi38); Kz van azijnzuur
+  1,7 × 10⁻⁵ (Zuren en basen havo/vwo zbv12, zbv20, zbv26); oudere namen zijn geen afleider meer
+  (Organische naamgeving ng10, ng16, ng18).
+- **Op papier te begrijpen:** Chemisch rekenen (havo/vwo) crv22, Chemisch evenwicht ev16 en Zouten (havo/vwo)
+  zv11 verwezen naar "de vorige vraag", maar staan niet in een groep; de gegevens staan nu in de vraag zelf.
+  Zouten (havo/vwo) zv04: M(H₂O) toegevoegd. Massa en chemisch rekenen (u-eenheid, aandeel-binasprecisie,
+  zout-naam-bij-formule) en Reacties en reactievergelijkingen (controle-zilveroxide, fotosynthese-koolstofbron)
+  noemden het lab bij naam.
+- **Niet gelezen:** de zeven banken met `vak:'hoger-onderwijs'` (onder meer Additie) horen bij "de rest".
