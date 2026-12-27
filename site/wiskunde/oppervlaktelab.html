@@ -92,6 +92,9 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="oppervlaktelab-uitleghulp.js"></script>
 <script>
 'use strict';
 /* ---------- hulpjes ---------- */
@@ -966,61 +969,61 @@ svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||TA
 const UB={l:6,b:3,h:4,eh:'cm'};
 const WALKS=[
   {n:'Rechthoek',s:[
-    {t:'Hokjes tellen',p:'De oppervlakte zegt hoe groot een vlak is. Deze rechthoek heeft 5 × 3 = 15 hokjes van 1 cm².<br><b>oppervlakte rechthoek = lengte × breedte</b><br>5 × 3 = 15 cm²',sc:()=>scRechthoek({w:5,h:3,lt:'5 cm',bt:'3 cm',grid:true})},
-    {t:'Eenheden gelijk maken',p:'Deze rechthoek is 2 dm bij 15 cm. De lengte en de breedte moeten <b>dezelfde eenheid</b> hebben. Reken eerst om: 2 dm = 20 cm.<br>20 × 15 = 300 cm²',sc:()=>scRechthoek({w:4,h:3,lt:'2 dm = 20 cm',bt:'15 cm',grid:false})},
-    {t:'m² en hectare',p:'Grote oppervlakten geef je in m² of in <b>hectare</b> (ha).<br><b>1 ha = 100 m × 100 m = 10.000 m²</b><br>Een akker van 500 m bij 300 m is 500 × 300 = 150.000 m². Dat is 150.000 : 10.000 = 15 ha.',sc:()=>scRechthoek({w:5,h:3,lt:'500 m',bt:'300 m',grid:false})}]},
+    {id:'rechthoek-hokjes',t:'Hokjes tellen',p:'De oppervlakte zegt hoe groot een vlak is. Deze rechthoek heeft 5 × 3 = 15 hokjes van 1 cm².<br><b>oppervlakte rechthoek = lengte × breedte</b><br>5 × 3 = 15 cm²',sc:()=>scRechthoek({w:5,h:3,lt:'5 cm',bt:'3 cm',grid:true})},
+    {id:'rechthoek-eenheden',t:'Eenheden gelijk maken',p:'Deze rechthoek is 2 dm bij 15 cm. De lengte en de breedte moeten <b>dezelfde eenheid</b> hebben. Reken eerst om: 2 dm = 20 cm.<br>20 × 15 = 300 cm²',sc:()=>scRechthoek({w:4,h:3,lt:'2 dm = 20 cm',bt:'15 cm',grid:false})},
+    {id:'rechthoek-hectare',t:'m² en hectare',p:'Grote oppervlakten geef je in m² of in <b>hectare</b> (ha).<br><b>1 ha = 100 m × 100 m = 10.000 m²</b><br>Een akker van 500 m bij 300 m is 500 × 300 = 150.000 m². Dat is 150.000 : 10.000 = 15 ha.',sc:()=>scRechthoek({w:5,h:3,lt:'500 m',bt:'300 m',grid:false})}]},
   {n:'Driehoek',s:[
-    {t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De <b>hoogte</b> loopt van het punt ertegenover recht naar die zijde. De hoogte staat altijd <b>loodrecht</b> op de zijde. Dat zie je aan het teken van de rechte hoek.',sc:()=>scDriehoek({b:6,h:4,d:4},0,false)},
-    {t:'De rechthoek eromheen',p:'Teken een rechthoek om de driehoek. De lengte is de zijde, de breedte is de hoogte. De driehoek vult precies de <b>helft</b> van de rechthoek.',sc:()=>scDriehoek({b:6,h:4,d:4},1,false)},
-    {t:'Reken het uit',p:'<b>oppervlakte driehoek = 0,5 × zijde × hoogte</b><br>0,5 × 6 × 4 = 12 cm²<br>Elke driehoek heeft drie zijden. Bij elke zijde hoort een eigen hoogte.',sc:()=>scDriehoek({b:6,h:4,d:4},1,true)}]},
+    {id:'driehoek-hoogte',t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De <b>hoogte</b> loopt van het punt ertegenover recht naar die zijde. De hoogte staat altijd <b>loodrecht</b> op de zijde. Dat zie je aan het teken van de rechte hoek.',sc:()=>scDriehoek({b:6,h:4,d:4},0,false)},
+    {id:'driehoek-rechthoek',t:'De rechthoek eromheen',p:'Teken een rechthoek om de driehoek. De lengte is de zijde, de breedte is de hoogte. De driehoek vult precies de <b>helft</b> van de rechthoek.',sc:()=>scDriehoek({b:6,h:4,d:4},1,false)},
+    {id:'driehoek-uitrekenen',t:'Reken het uit',p:'<b>oppervlakte driehoek = 0,5 × zijde × hoogte</b><br>0,5 × 6 × 4 = 12 cm²<br>Elke driehoek heeft drie zijden. Bij elke zijde hoort een eigen hoogte.',sc:()=>scDriehoek({b:6,h:4,d:4},1,true)}]},
   {n:'Stomphoekige driehoek',s:[
-    {t:'De hoogte ligt buiten de driehoek',p:'Deze driehoek heeft een <b>stompe hoek</b> bij B. De hoogte uit C komt niet op zijde AB uit. Maak zijde AB daarom langer met een stippellijn. Teken de hoogte loodrecht op die lijn.',sc:()=>scStomp({b:4,e:2,h:3},0)},
-    {t:'De zijde blijft AB',p:'Het stuk BD is alleen een <b>hulplijn</b>. Het hoort niet bij de driehoek. Je rekent met zijde <b>AB = 4 cm</b>, niet met AD.',sc:()=>scStomp({b:4,e:2,h:3},1)},
-    {t:'Reken het uit',p:'De formule is hetzelfde.<br>0,5 × 4 × 3 = 6 cm²',sc:()=>scStomp({b:4,e:2,h:3},1)}]},
+    {id:'stomp-buiten',t:'De hoogte ligt buiten de driehoek',p:'Deze driehoek heeft een <b>stompe hoek</b> bij B. De hoogte uit C komt niet op zijde AB uit. Maak zijde AB daarom langer met een stippellijn. Teken de hoogte loodrecht op die lijn.',sc:()=>scStomp({b:4,e:2,h:3},0)},
+    {id:'stomp-zijde',t:'De zijde blijft AB',p:'Het stuk BD is alleen een <b>hulplijn</b>. Het hoort niet bij de driehoek. Je rekent met zijde <b>AB = 4 cm</b>, niet met AD.',sc:()=>scStomp({b:4,e:2,h:3},1)},
+    {id:'stomp-uitrekenen',t:'Reken het uit',p:'De formule is hetzelfde.<br>0,5 × 4 × 3 = 6 cm²',sc:()=>scStomp({b:4,e:2,h:3},1)}]},
   {n:'Parallellogram',s:[
-    {t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De hoogte <b>DE</b> staat loodrecht op AB. De schuine zijde AD is <b>niet</b> de hoogte.',sc:()=>scPar({b:5,s:2,h:4},0,true)},
-    {t:'Maak er een rechthoek van',p:'Knip het gele driehoekje links af. Schuif het naar rechts. Je krijgt een <b>rechthoek</b> met dezelfde zijde en dezelfde hoogte. De oppervlakte is niet veranderd.',sc:()=>scPar({b:5,s:2,h:4},1,false)},
-    {t:'Reken het uit',p:'<b>oppervlakte parallellogram = zijde × hoogte</b><br>5 × 4 = 20 cm²',sc:()=>scPar({b:5,s:2,h:4},1,false)}]},
+    {id:'par-hoogte',t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De hoogte <b>DE</b> staat loodrecht op AB. De schuine zijde AD is <b>niet</b> de hoogte.',sc:()=>scPar({b:5,s:2,h:4},0,true)},
+    {id:'par-rechthoek',t:'Maak er een rechthoek van',p:'Knip het gele driehoekje links af. Schuif het naar rechts. Je krijgt een <b>rechthoek</b> met dezelfde zijde en dezelfde hoogte. De oppervlakte is niet veranderd.',sc:()=>scPar({b:5,s:2,h:4},1,false)},
+    {id:'par-uitrekenen',t:'Reken het uit',p:'<b>oppervlakte parallellogram = zijde × hoogte</b><br>5 × 4 = 20 cm²',sc:()=>scPar({b:5,s:2,h:4},1,false)}]},
   {n:'Trapezium',s:[
-    {t:'Twee keer hetzelfde trapezium',p:'Een <b>trapezium</b> is een vierhoek met twee evenwijdige zijden, hier AB en DC. Leg er hetzelfde trapezium omgekeerd tegenaan. Samen vormen ze een <b>parallellogram</b>.',sc:()=>scTrapF({b:6,t:2,o:1,h:4},1,false)},
-    {t:'De formule',p:'Het parallellogram heeft zijde 6 + 2 = 8 cm en hoogte 4 cm. Eén trapezium is de helft daarvan.<br><b>oppervlakte trapezium = 0,5 × (som evenwijdige zijden) × hoogte</b>',sc:()=>scTrapF({b:6,t:2,o:1,h:4},1,false)},
-    {t:'Reken het uit',p:'0,5 × (6 + 2) × 4 = 0,5 × 8 × 4 = <b>16 cm²</b><br>Verdelen in twee driehoeken en een rechthoek geeft hetzelfde antwoord.',sc:()=>scTrapF({b:6,t:2,o:1,h:4},0,false)}]},
+    {id:'trapezium-twee',t:'Twee keer hetzelfde trapezium',p:'Een <b>trapezium</b> is een vierhoek met twee evenwijdige zijden, hier AB en DC. Leg er hetzelfde trapezium omgekeerd tegenaan. Samen vormen ze een <b>parallellogram</b>.',sc:()=>scTrapF({b:6,t:2,o:1,h:4},1,false)},
+    {id:'trapezium-formule',t:'De formule',p:'Het parallellogram heeft zijde 6 + 2 = 8 cm en hoogte 4 cm. Eén trapezium is de helft daarvan.<br><b>oppervlakte trapezium = 0,5 × (som evenwijdige zijden) × hoogte</b>',sc:()=>scTrapF({b:6,t:2,o:1,h:4},1,false)},
+    {id:'trapezium-uitrekenen',t:'Reken het uit',p:'0,5 × (6 + 2) × 4 = 0,5 × 8 × 4 = <b>16 cm²</b><br>Verdelen in twee driehoeken en een rechthoek geeft hetzelfde antwoord.',sc:()=>scTrapF({b:6,t:2,o:1,h:4},0,false)}]},
   {n:'Ruit en vlieger',s:[
-    {t:'De diagonalen',p:'Een <b>diagonaal</b> loopt van een hoekpunt naar het hoekpunt ertegenover. Bij een ruit en een vlieger staan de diagonalen <b>loodrecht</b> op elkaar. Hier is KM = 6 cm en NL = 6 cm.',sc:()=>scRV({d:6,u:2,v:4},0,true)},
-    {t:'De rechthoek eromheen',p:'Teken een rechthoek om de vlieger. De zijden van de rechthoek zijn even lang als de diagonalen. De vlieger is precies de <b>helft</b> van de rechthoek.',sc:()=>scRV({d:6,u:2,v:4},1,true)},
-    {t:'Reken het uit',p:'<b>oppervlakte ruit of vlieger = 0,5 × diagonaal × diagonaal</b><br>0,5 × 6 × 6 = 18 cm²<br>Bij een ruit zijn alle vier de zijden even lang. De formule is hetzelfde.',sc:()=>scRV({d:6,u:3,v:3},1,true)}]},
+    {id:'ruit-diagonalen',t:'De diagonalen',p:'Een <b>diagonaal</b> loopt van een hoekpunt naar het hoekpunt ertegenover. Bij een ruit en een vlieger staan de diagonalen <b>loodrecht</b> op elkaar. Hier is KM = 6 cm en NL = 6 cm.',sc:()=>scRV({d:6,u:2,v:4},0,true)},
+    {id:'ruit-rechthoek',t:'De rechthoek eromheen',p:'Teken een rechthoek om de vlieger. De zijden van de rechthoek zijn even lang als de diagonalen. De vlieger is precies de <b>helft</b> van de rechthoek.',sc:()=>scRV({d:6,u:2,v:4},1,true)},
+    {id:'ruit-uitrekenen',t:'Reken het uit',p:'<b>oppervlakte ruit of vlieger = 0,5 × diagonaal × diagonaal</b><br>0,5 × 6 × 6 = 18 cm²<br>Bij een ruit zijn alle vier de zijden even lang. De formule is hetzelfde.',sc:()=>scRV({d:6,u:3,v:3},1,true)}]},
   {n:'Vierhoek verdelen',s:[
-    {t:'Verdeel de figuur',p:'Voor dit trapezium heb je geen formule. <b>Verdeel</b> het in figuren die je wel kunt berekenen: een driehoek, een rechthoek en nog een driehoek.',sc:()=>scTrap({a:2,m:3,c:1,h:4},0,true)},
-    {t:'Bereken elk deel',p:'① 0,5 × 2 × 4 = 4 cm²<br>② 3 × 4 = 12 cm²<br>③ 0,5 × 1 × 4 = 2 cm²',sc:()=>scTrap({a:2,m:3,c:1,h:4},1,true)},
-    {t:'Tel de delen op',p:'4 + 12 + 2 = <b>18 cm²</b><br>Een vlieger of ruit verdeel je langs een diagonaal in twee driehoeken.',sc:()=>scVlieger({d:6,u:2,v:4},1,true)}]},
+    {id:'verdelen-figuur',t:'Verdeel de figuur',p:'Voor dit trapezium heb je geen formule. <b>Verdeel</b> het in figuren die je wel kunt berekenen: een driehoek, een rechthoek en nog een driehoek.',sc:()=>scTrap({a:2,m:3,c:1,h:4},0,true)},
+    {id:'verdelen-delen',t:'Bereken elk deel',p:'① 0,5 × 2 × 4 = 4 cm²<br>② 3 × 4 = 12 cm²<br>③ 0,5 × 1 × 4 = 2 cm²',sc:()=>scTrap({a:2,m:3,c:1,h:4},1,true)},
+    {id:'verdelen-optellen',t:'Tel de delen op',p:'4 + 12 + 2 = <b>18 cm²</b><br>Een vlieger of ruit verdeel je langs een diagonaal in twee driehoeken.',sc:()=>scVlieger({d:6,u:2,v:4},1,true)}]},
   {n:'Vierhoek inlijsten',s:[
-    {t:'Teken een rechthoek eromheen',p:'Deze vierhoek staat scheef op het rooster. Verdelen lukt niet goed. Teken een <b>rechthoek om de vierhoek</b>. Dat heet <b>inlijsten</b>. De rechthoek is 6 × 4 = 24 cm².',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},1,false)},
-    {t:'Bereken de hoeken',p:'In de hoeken zitten vier rechthoekige driehoeken.<br>① 0,5 × 2 × 2 = 2 · ② 0,5 × 4 × 1 = 2<br>③ 0,5 × 2 × 3 = 3 · ④ 0,5 × 4 × 2 = 4',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)},
-    {t:'Trek ze van de rechthoek af',p:'vierhoek = rechthoek − de vier driehoeken<br>24 − 2 − 2 − 3 − 4 = <b>13 cm²</b>',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)}]},
+    {id:'lijst-rechthoek',t:'Teken een rechthoek eromheen',p:'Deze vierhoek staat scheef op het rooster. Verdelen lukt niet goed. Teken een <b>rechthoek om de vierhoek</b>. Dat heet <b>inlijsten</b>. De rechthoek is 6 × 4 = 24 cm².',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},1,false)},
+    {id:'lijst-hoeken',t:'Bereken de hoeken',p:'In de hoeken zitten vier rechthoekige driehoeken.<br>① 0,5 × 2 × 2 = 2 · ② 0,5 × 4 × 1 = 2<br>③ 0,5 × 2 × 3 = 3 · ④ 0,5 × 4 × 2 = 4',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)},
+    {id:'lijst-aftrekken',t:'Trek ze van de rechthoek af',p:'vierhoek = rechthoek − de vier driehoeken<br>24 − 2 − 2 − 3 − 4 = <b>13 cm²</b>',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)}]},
   {n:'Cirkel',s:[
-    {t:'Straal en diameter',p:'De <b>straal</b> r gaat van het middelpunt M naar de rand. De <b>diameter</b> d gaat door M, van rand tot rand. De diameter is twee keer de straal: d = 2 × r.',sc:()=>scCirkel({r:3,t:'rd',lab:{r:'3 cm',d:'6 cm'},grid:true})},
-    {t:'De omtrek',p:'De omtrek is de lengte van de rand. Bij cirkels reken je met het getal <b>π</b> (pi). π is ongeveer 3,14.<br><b>omtrek cirkel = π × diameter</b><br>π × 6 = 18,849... ≈ 18,8 cm',sc:()=>scCirkel({r:3,t:'d',lab:{d:'6 cm'},grid:true,rand:true})},
-    {t:'De oppervlakte',p:'Om de cirkel past een vierkant van vier vierkantjes van r × r. De cirkel is iets meer dan drie van die vierkantjes.<br><b>oppervlakte cirkel = π × straal × straal</b><br>π × 3 × 3 = 28,274... ≈ 28,3 cm²<br>Gebruik de π-knop op je rekenmachine.',sc:()=>scCirkel({r:3,t:'r',lab:{r:'3 cm'},grid:true,vk:true})}]},
+    {id:'cirkel-straal',t:'Straal en diameter',p:'De <b>straal</b> r gaat van het middelpunt M naar de rand. De <b>diameter</b> d gaat door M, van rand tot rand. De diameter is twee keer de straal: d = 2 × r.',sc:()=>scCirkel({r:3,t:'rd',lab:{r:'3 cm',d:'6 cm'},grid:true})},
+    {id:'cirkel-omtrek',t:'De omtrek',p:'De omtrek is de lengte van de rand. Bij cirkels reken je met het getal <b>π</b> (pi). π is ongeveer 3,14.<br><b>omtrek cirkel = π × diameter</b><br>π × 6 = 18,849... ≈ 18,8 cm',sc:()=>scCirkel({r:3,t:'d',lab:{d:'6 cm'},grid:true,rand:true})},
+    {id:'cirkel-oppervlakte',t:'De oppervlakte',p:'Om de cirkel past een vierkant van vier vierkantjes van r × r. De cirkel is iets meer dan drie van die vierkantjes.<br><b>oppervlakte cirkel = π × straal × straal</b><br>π × 3 × 3 = 28,274... ≈ 28,3 cm²<br>Gebruik de π-knop op je rekenmachine.',sc:()=>scCirkel({r:3,t:'r',lab:{r:'3 cm'},grid:true,vk:true})}]},
   {n:'Balk en kubus',s:[
-    {t:'De buitenkant',p:'De <b>oppervlakte van een ruimtefiguur</b> is de oppervlakte van de hele buitenkant. Deze balk heeft <b>zes zijvlakken</b>. Elk zijvlak is een rechthoek.',sc:()=>scBalk(UB)},
-    {t:'Leg de zijvlakken plat',p:'Dit is de <b>uitslag</b> van de balk. Je ziet alle zes zijvlakken. Ze zijn twee aan twee gelijk: voor en achter, links en rechts, boven en onder.',sc:()=>scUitslag(UB)},
-    {t:'Tel alle zijvlakken op',p:'voor en achter: 2 × 6 × 4 = 48 cm²<br>links en rechts: 2 × 3 × 4 = 24 cm²<br>boven en onder: 2 × 6 × 3 = 36 cm²<br>samen: 48 + 24 + 36 = <b>108 cm²</b>',sc:()=>scUitslag(UB)}]},
+    {id:'balk-buitenkant',t:'De buitenkant',p:'De <b>oppervlakte van een ruimtefiguur</b> is de oppervlakte van de hele buitenkant. Deze balk heeft <b>zes zijvlakken</b>. Elk zijvlak is een rechthoek.',sc:()=>scBalk(UB)},
+    {id:'balk-uitslag',t:'Leg de zijvlakken plat',p:'Dit is de <b>uitslag</b> van de balk. Je ziet alle zes zijvlakken. Ze zijn twee aan twee gelijk: voor en achter, links en rechts, boven en onder.',sc:()=>scUitslag(UB)},
+    {id:'balk-optellen',t:'Tel alle zijvlakken op',p:'voor en achter: 2 × 6 × 4 = 48 cm²<br>links en rechts: 2 × 3 × 4 = 24 cm²<br>boven en onder: 2 × 6 × 3 = 36 cm²<br>samen: 48 + 24 + 36 = <b>108 cm²</b>',sc:()=>scUitslag(UB)}]},
   {n:'Prisma en piramide',s:[
-    {t:'Prisma',p:'Een <b>prisma</b> heeft twee gelijke grondvlakken, voor en achter. De andere zijvlakken zijn rechthoeken. Dit prisma heeft twee driehoeken en drie rechthoeken.',sc:()=>scPrisma({a:4,h:3,c:5,L:6,eh:'cm'})},
-    {t:'Uitslag van het prisma',p:'driehoeken: 2 × 0,5 × 4 × 3 = 12 cm²<br>rechthoeken: 4 × 6 + 3 × 6 + 5 × 6 = 72 cm²<br>samen: 12 + 72 = <b>84 cm²</b>',sc:()=>scUitslagPrisma({a:4,h:3,c:5,L:6})},
-    {t:'Piramide',p:'Een <b>piramide</b> heeft één grondvlak en driehoeken die in de top samenkomen.<br>grondvlak: 4 × 4 = 16 cm²<br>elke driehoek: 0,5 × 4 × 5 = 10 cm²<br>samen: 16 + 4 × 10 = <b>56 cm²</b>',sc:()=>scUitslagPiramide({z:4,s:5})}]},
+    {id:'prisma-wat',t:'Prisma',p:'Een <b>prisma</b> heeft twee gelijke grondvlakken, voor en achter. De andere zijvlakken zijn rechthoeken. Dit prisma heeft twee driehoeken en drie rechthoeken.',sc:()=>scPrisma({a:4,h:3,c:5,L:6,eh:'cm'})},
+    {id:'prisma-uitslag',t:'Uitslag van het prisma',p:'driehoeken: 2 × 0,5 × 4 × 3 = 12 cm²<br>rechthoeken: 4 × 6 + 3 × 6 + 5 × 6 = 72 cm²<br>samen: 12 + 72 = <b>84 cm²</b>',sc:()=>scUitslagPrisma({a:4,h:3,c:5,L:6})},
+    {id:'piramide',t:'Piramide',p:'Een <b>piramide</b> heeft één grondvlak en driehoeken die in de top samenkomen.<br>grondvlak: 4 × 4 = 16 cm²<br>elke driehoek: 0,5 × 4 × 5 = 10 cm²<br>samen: 16 + 4 × 10 = <b>56 cm²</b>',sc:()=>scUitslagPiramide({z:4,s:5})}]},
   {n:'Cilinder',s:[
-    {t:'Grondvlakken en mantel',p:'Een <b>cilinder</b> heeft twee cirkels als grondvlak, boven en onder. De buitenkant ertussen heet de <b>mantel</b>.',sc:()=>scCilinder({r:2,h:5,lr:'2 cm',lh:'5 cm'})},
-    {t:'De mantel is een rechthoek',p:'Rol de mantel uit. Je krijgt een rechthoek. De lengte is de omtrek van de cirkel: π × 4 ≈ 12,6 cm. De breedte is de hoogte: 5 cm.<br><b>mantel cilinder = π × diameter × hoogte</b>',sc:()=>scUitslagCil({r:2,h:5})},
-    {t:'Reken het uit',p:'grondvlakken: 2 × π × 2 × 2 = 25,132...<br>mantel: π × 4 × 5 = 62,831...<br>samen: 25,132... + 62,831... = 87,964... ≈ <b>88,0 cm²</b><br>Rond pas aan het eind af.',sc:()=>scUitslagCil({r:2,h:5})}]},
+    {id:'cilinder-wat',t:'Grondvlakken en mantel',p:'Een <b>cilinder</b> heeft twee cirkels als grondvlak, boven en onder. De buitenkant ertussen heet de <b>mantel</b>.',sc:()=>scCilinder({r:2,h:5,lr:'2 cm',lh:'5 cm'})},
+    {id:'cilinder-mantel',t:'De mantel is een rechthoek',p:'Rol de mantel uit. Je krijgt een rechthoek. De lengte is de omtrek van de cirkel: π × 4 ≈ 12,6 cm. De breedte is de hoogte: 5 cm.<br><b>mantel cilinder = π × diameter × hoogte</b>',sc:()=>scUitslagCil({r:2,h:5})},
+    {id:'cilinder-uitrekenen',t:'Reken het uit',p:'grondvlakken: 2 × π × 2 × 2 = 25,132...<br>mantel: π × 4 × 5 = 62,831...<br>samen: 25,132... + 62,831... = 87,964... ≈ <b>88,0 cm²</b><br>Rond pas aan het eind af.',sc:()=>scUitslagCil({r:2,h:5})}]},
   {n:'Kegel (havo/vwo) en bol',s:[
-    {t:'Kegel (havo/vwo)',p:'Een <b>kegel</b> heeft één cirkel als grondvlak en een punt bovenaan. De lijn van de rand naar de top heet de <b>schuine zijde</b>.<br><b>mantel kegel = π × straal × schuine zijde</b>',sc:()=>scKegel({r:2,H:Math.sqrt(21),lr:'2 cm',ls:'5 cm'})},
-    {t:'Reken het uit',p:'grondvlak: π × 2 × 2 = 12,566...<br>mantel: π × 2 × 5 = 31,415...<br>samen: 12,566... + 31,415... = 43,982... ≈ <b>44,0 cm²</b>',sc:()=>scUitslagKegel({r:2,s:5})},
-    {t:'Bol',p:'Een <b>bol</b> heeft geen grondvlak en geen randen. De oppervlakte is precies vier cirkels met dezelfde straal.<br><b>oppervlakte bol = 4 × π × straal × straal</b><br>4 × π × 3 × 3 = 113,097... ≈ 113,1 cm²',sc:()=>scBol({r:3,lr:'3 cm'})}]},
+    {id:'kegel-wat',t:'Kegel (havo/vwo)',p:'Een <b>kegel</b> heeft één cirkel als grondvlak en een punt bovenaan. De lijn van de rand naar de top heet de <b>schuine zijde</b>.<br><b>mantel kegel = π × straal × schuine zijde</b>',sc:()=>scKegel({r:2,H:Math.sqrt(21),lr:'2 cm',ls:'5 cm'})},
+    {id:'kegel-uitrekenen',t:'Reken het uit',p:'grondvlak: π × 2 × 2 = 12,566...<br>mantel: π × 2 × 5 = 31,415...<br>samen: 12,566... + 31,415... = 43,982... ≈ <b>44,0 cm²</b>',sc:()=>scUitslagKegel({r:2,s:5})},
+    {id:'bol',t:'Bol',p:'Een <b>bol</b> heeft geen grondvlak en geen randen. De oppervlakte is precies vier cirkels met dezelfde straal.<br><b>oppervlakte bol = 4 × π × straal × straal</b><br>4 × π × 3 × 3 = 113,097... ≈ 113,1 cm²',sc:()=>scBol({r:3,lr:'3 cm'})}]},
   {n:'Samengestelde figuur',s:[
-    {t:'Verdeel de figuur',p:'Deze figuur is een rechthoek met een halve cirkel eraan. Verdeel hem in delen die je wel kunt berekenen.',sc:()=>scSamen({l:5,b:4},0,false)},
-    {t:'Bereken elk deel',p:'① rechthoek: 5 × 4 = 20 cm²<br>② halve cirkel: de diameter is 4 cm, dus de straal is 2 cm.<br>0,5 × π × 2 × 2 = 6,283... ≈ 6,3 cm²',sc:()=>scSamen({l:5,b:4},1,true)},
-    {t:'Tel de delen op',p:'20 + 6,3 = <b>26,3 cm²</b><br>Een vijfhoek verdeel je op dezelfde manier, bijvoorbeeld in een rechthoek en een driehoek. Lukt verdelen niet goed? Gebruik dan inlijsten.',sc:()=>scHuis({W:6,H:3,t:3,k:2},1,true)}]},
+    {id:'samen-verdelen',t:'Verdeel de figuur',p:'Deze figuur is een rechthoek met een halve cirkel eraan. Verdeel hem in delen die je wel kunt berekenen.',sc:()=>scSamen({l:5,b:4},0,false)},
+    {id:'samen-delen',t:'Bereken elk deel',p:'① rechthoek: 5 × 4 = 20 cm²<br>② halve cirkel: de diameter is 4 cm, dus de straal is 2 cm.<br>0,5 × π × 2 × 2 = 6,283... ≈ 6,3 cm²',sc:()=>scSamen({l:5,b:4},1,true)},
+    {id:'samen-optellen',t:'Tel de delen op',p:'20 + 6,3 = <b>26,3 cm²</b><br>Een vijfhoek verdeel je op dezelfde manier, bijvoorbeeld in een rechthoek en een driehoek. Lukt verdelen niet goed? Gebruik dan inlijsten.',sc:()=>scHuis({W:6,H:3,t:3,k:2},1,true)}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
@@ -1031,6 +1034,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Kies een voorbeeld">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP_OPPERVLAKTE,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
       <details class="info"><summary aria-label="Wat is oppervlakte?"><span aria-hidden="true">?</span></summary><div><p>De oppervlakte zegt hoe groot een vlak is. Je meet in vierkante eenheden, zoals cm². Eén hokje van 1 cm bij 1 cm is 1 cm².</p></div></details></div>
@@ -1076,12 +1080,16 @@ function renderUitleg(){
     if(W===wk.s.length-1)W=0;
     const door=()=>{speel=setTimeout(()=>{if(W<WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},4500);};
     door();renderUitleg();$('#wspeel').focus();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): spring naar een stap via zijn vaste ID; hulp openen stopt het afspelen. */
+function gaNaarStap(id){WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+document.addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopSpeel();$('#wspeel').textContent='▶ Speel alles af';}});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
   if(e.key==='ArrowRight'&&W<WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
-zetTab(TAB);
+{const terug=UitlegHulp.hervat();zetTab(terug?'uitleg':TAB);if(terug)gaNaarStap(terug);}
 </script>
 </body>
 </html>

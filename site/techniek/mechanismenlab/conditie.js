@@ -93,6 +93,7 @@ export const conditieModule=les({
   metrics:s=>[metric('Bedrijfsuren',s.uur,'uur',0),metric('Laatste meting',s.metingen.at(-1)[1],'mm/s',2),
     metric('Voorspelde tijd tot voorbeeldgrens',s.verwachting&&Number.isFinite(s.wiskundigAlarm)?s.wiskundigAlarm:'Meer meetpunten nodig',s.verwachting?'uur':'',0),
     metric('Eerste overschrijding in metingen',s.alarm?s.alarm[0]:'Nog geen',s.alarm?'uur':'',0)],
+  stapIds:['referentiemeting','meettrend','meetinterval'],
   steps:[
     ['Referentiemeting','Een sensor op het lagerhuis meet de beweging. Gebruik vaste meetomstandigheden om een verandering in de tijd te herkennen.',0],
     ['Meettrend','Na drie metingen schat de werkwijze een rechte trendlijn uit maximaal zes recente punten. Het snijpunt met de grens is een schatting.',12,'Meetreeks en prognose'],

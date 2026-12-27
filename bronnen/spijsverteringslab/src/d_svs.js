@@ -2,14 +2,14 @@
 /* ---------- Uitleg: stap voor stap, geanimeerd ---------- */
 window.SVS=(function(){
 const STEPS=[
- {k:'mond',r:'r-mond',t:'De mond',chips:['mech','chem'],dur:4,tekst:['Je tanden snijden en malen het eten klein. Dat heet mechanische vertering.','Je tong mengt het eten met speeksel. In speeksel zit een enzym: {amy}. Dat begint met het afbreken van zetmeel. Dat heet chemische vertering.','Bij het slikken sluit het strotklepje je luchtpijp af.']},
- {k:'slokdarm',r:'r-slokdarm',t:'De slokdarm',chips:['tr'],dur:4,tekst:['De slokdarm is een gespierde buis van je keel naar je maag.','Kringspieren knijpen achter de hap samen. Zo duwen ze de hap omlaag. Dat heet peristaltiek.','In de slokdarm wordt niets verteerd.']},
- {k:'maag',r:'r-maag',t:'De maag',chips:['mech','chem'],dur:5,tekst:['De maagwand kneedt het eten tot een dikke brij.','Maagsap bevat zoutzuur. Dat doodt bacteriën.','{Pep} begint met het afbreken van eiwit.','De maagportier laat de brij beetje bij beetje door naar de darm.']},
- {k:'twaalf',r:'r-twaalf',t:'De twaalfvingerige darm',chips:['chem','help'],dur:5,juice:true,extra:['galblaas','alvleesklier','lever'],tekst:['Hier komen twee sappen bij het eten.','Gal komt uit de lever en de galblaas. Gal maakt vet in kleine druppeltjes. Gal is geen enzym.','Alvleessap komt uit de alvleesklier. Daarin zitten {amy2}, {prot} en {lip}.']},
- {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','Glucose en aminozuren gaan door de wand het bloed in. Dat heet opname. Veel vetproducten gaan eerst via de lymfe naar het bloed.']},
- {k:'dikke',r:'r-dikke',t:'De dikke darm',chips:['opn'],dur:5,tekst:['Hier gaat het laatste water terug het bloed in.','De resten worden steeds dikker.','Darmbacteriën breken een deel van de vezels af.']},
- {k:'endel',r:'r-endel',t:'De endeldarm en de anus',chips:['uit'],dur:3,tekst:['De endeldarm bewaart de ontlasting.','Is hij vol, dan voel je aandrang.','Je ontspant de kringspier van de anus. Dan gaat de ontlasting naar buiten.']},
- {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Bij opname gaan stoffen door de darmwand het lichaam in. Dat is iets anders dan verteren. Onverteerde resten gaan verder naar de dikke darm; uiteindelijk verlaat ontlasting het lichaam.']}];
+ {id:'mond',k:'mond',r:'r-mond',t:'De mond',chips:['mech','chem'],dur:4,tekst:['Je tanden snijden en malen het eten klein. Dat heet mechanische vertering.','Je tong mengt het eten met speeksel. In speeksel zit een enzym: {amy}. Dat begint met het afbreken van zetmeel. Dat heet chemische vertering.','Bij het slikken sluit het strotklepje je luchtpijp af.']},
+ {id:'slokdarm',k:'slokdarm',r:'r-slokdarm',t:'De slokdarm',chips:['tr'],dur:4,tekst:['De slokdarm is een gespierde buis van je keel naar je maag.','Kringspieren knijpen achter de hap samen. Zo duwen ze de hap omlaag. Dat heet peristaltiek.','In de slokdarm wordt niets verteerd.']},
+ {id:'maag',k:'maag',r:'r-maag',t:'De maag',chips:['mech','chem'],dur:5,tekst:['De maagwand kneedt het eten tot een dikke brij.','Maagsap bevat zoutzuur. Dat doodt bacteriën.','{Pep} begint met het afbreken van eiwit.','De maagportier laat de brij beetje bij beetje door naar de darm.']},
+ {id:'twaalfvingerige-darm',k:'twaalf',r:'r-twaalf',t:'De twaalfvingerige darm',chips:['chem','help'],dur:5,juice:true,extra:['galblaas','alvleesklier','lever'],tekst:['Hier komen twee sappen bij het eten.','Gal komt uit de lever en de galblaas. Gal maakt vet in kleine druppeltjes. Gal is geen enzym.','Alvleessap komt uit de alvleesklier. Daarin zitten {amy2}, {prot} en {lip}.']},
+ {id:'dunne-darm',k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','Glucose en aminozuren gaan door de wand het bloed in. Dat heet opname. Veel vetproducten gaan eerst via de lymfe naar het bloed.']},
+ {id:'dikke-darm',k:'dikke',r:'r-dikke',t:'De dikke darm',chips:['opn'],dur:5,tekst:['Hier gaat het laatste water terug het bloed in.','De resten worden steeds dikker.','Darmbacteriën breken een deel van de vezels af.']},
+ {id:'endeldarm',k:'endel',r:'r-endel',t:'De endeldarm en de anus',chips:['uit'],dur:3,tekst:['De endeldarm bewaart de ontlasting.','Is hij vol, dan voel je aandrang.','Je ontspant de kringspier van de anus. Dan gaat de ontlasting naar buiten.']},
+ {id:'samengevat',k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Bij opname gaan stoffen door de darmwand het lichaam in. Dat is iets anders dan verteren. Onverteerde resten gaan verder naar de dikke darm; uiteindelijk verlaat ontlasting het lichaam.']}];
 const ROUTES=['r-mond','r-slokdarm','r-maag','r-twaalf','r-dunne','r-dikke','r-endel'];
 let cur=0,seen=new Set([0]),all=false,figClk=null,figPP=null,miniClk=null,miniPP=null,miniTick=null,raf=0,phase='playing',doneAt=0,vb=null,vbFrom=null,vbTo=null,vbT=1;
 let S={};
@@ -22,6 +22,7 @@ function mount(){
     <h3 id="svsTitle"></h3>
     <div class="chips" id="svsChips"></div>
     <div id="svsBody" style="display:grid;gap:8px"></div>
+    <div id="svsHulp"></div>
     <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Bewegende tekening bij deze stap"></svg></div>
     <div class="svs-nav"><button class="btn ghost" id="svsPrev">← Vorige</button><button class="btn" id="svsNext">Volgende →</button><button class="btn ghost" id="svsAll">▶ Speel alles af</button></div>
     <div class="svs-dots" role="group" aria-label="Kies een stap">${STEPS.map((s,i)=>`<button data-i="${i}" aria-label="Stap ${i+1}: ${s.t}">${i+1}</button>`).join('')}</div>
@@ -33,6 +34,7 @@ function mount(){
   $('#svsNext').onclick=()=>{all=false;go(cur+1);};
   $('#svsAll').onclick=()=>{all=true;go(0);};
   host.querySelectorAll('.svs-dots button').forEach(b=>b.onclick=()=>{all=false;go(+b.dataset.i);});
+  $('#svsHulp').onclick=e=>{if(e.target.closest('.uh-knop'))all=false;};
   figPP=makePP($('#svsFig'),st=>{
     if(st==='done'){if(all&&cur===STEPS.length-1){go(0);}else play();}
     else{figClk.on=!figClk.on;figPP.set(figClk.on?'playing':'paused');if(all&&!figClk.on)all=false;}
@@ -94,11 +96,15 @@ function verteringOpname(){
   <details><summary>Zelfcheck: glucose zit nog in de darm. Is het al opgenomen?</summary><p>Nee. Het zetmeel is verteerd, maar pas als glucose de darmwand passeert, is het opgenomen. Water kan worden opgenomen zonder eerst te worden verteerd.</p></details>
   <p class="small">Bron: <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">NIDDK, Your digestive system</a>.</p>`;
 }
+/* hulpknoppen (gedeeld/uitleghulp.js): teksten in uitleghulp.js, met de id van de stap als sleutel */
+function naar(id){const i=STEPS.findIndex(s=>s.id===id);if(i<0)return;all=false;openTab('uitleg');go(i);}
+function hulp(st,i){if(!window.UitlegHulp)return;$('#svsHulp').innerHTML=UitlegHulp.html(st.id,window.HULP_SPIJSVERTERING,{titel:st.t,laatste:i===STEPS.length-1});UitlegHulp.koppel({gaNaar:naar});}
 function go(i,first){
   i=Math.max(0,Math.min(STEPS.length-1,i));cur=i;seen.add(i);const st=STEPS[i];
   $('#svsCount').textContent=`Stap ${i+1} van ${STEPS.length}`;$('#svsTitle').textContent=st.t;
   $('#svsChips').innerHTML=st.chips.map(c=>`<span class="chip ${CH[c][0]}">${CH[c][1]}</span>`).join('');
   $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('')+(i===STEPS.length-1?verteringOpname():'');
+  hulp(st,i);
   $('#svsPrev').disabled=i===0;$('#svsNext').disabled=i===STEPS.length-1;
   $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
   /* kleine animatie van het orgaan */
@@ -140,6 +146,6 @@ function loop(now){
   }
 }
 onTab.push(n=>{if(n==='uitleg'&&$('#svsBody'))go(cur,true);});
-return {mount};
+return {mount,naar};
 })();
 </script>

@@ -39,6 +39,12 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
   hulp: async () => new Function(lees(`bronnen/wiskundelab/labs/${id}/hulp.js`) + ';return HULP;')() });
 
+/* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
+await laad('site/wiskunde/uitlegbeeld.js');
+const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,
+  hulp: async () => { await laad(`site/wiskunde/${hulpbestand}`); return window[sleutel]; } });
+const uitWalks = bestand => () => alle(stuk(lees(`site/wiskunde/${bestand}`), 'const WALKS=[', 'let WI=0'), /\{id:'([^']+)',t:/g);
+
 /* Labs voor het hoger onderwijs met de uitleg in WALK in index.html: hulp uit uitleghulp.js in dezelfde map. */
 const hoger = (naam, map) => ({ naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/hoger-onderwijs/${map}/index.html`), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
@@ -67,6 +73,19 @@ const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheik
 const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
   hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+
+/* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek). `machines`: labs op techniek/machines/app.js,
+   met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
+const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+const machines = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: async () => (await laad(`site/techniek/${map}/modules.js`)).modules.flatMap(m => m.steps.map((s, i) => m.stapIds?.[i] ?? `${m.id}: '${s[0]}' heeft geen ID`)),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+/* Zes biologielabs voor onderbouw en vmbo: hulp en animaties in gewone scripts (uitleghulp.js en hulpbeelden.js), met de bouwstenen uit biologie/hulpbeeld.js. */
+const onderbouwBio = (naam, pagina, map, hulpnaam, stappen) => ({ naam, vak: 'biologie', pagina: `biologie/${pagina}`, stappen,
+  hulp: async () => { for (const f of ['hulpbeeld.js', `${map}/hulpbeelden.js`, `${map}/uitleghulp.js`]) await laad(`site/biologie/${f}`); return window[hulpnaam]; } });
+const UITLEG_ID = /\{id: '([^']+)', (?:niv: 'vwo', )?titel:/g;
 
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
 const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
@@ -181,6 +200,15 @@ const LABS = [
     hulp: async () => (await laad('site/scheikunde/enzymen/uitleghulp.js')).HULP },
   wis('Poolvorm en Euler', 'poolvorm-euler'),
   wis('Vergelijkingen met complexe oplossingen', 'complexe-vergelijkingen'),
+  wis('Stelling van Pythagoras', 'pythagoraslab'),
+  wisLos('Geodriehoek', 'geodriehoek.html', 'geodriehoek-uitleghulp.js', 'HULP_GEODRIEHOEK',
+    () => { const b = lees('site/wiskunde/geodriehoek.html'); return [...alle(stuk(b, 'const STEPS=[', 'const S0='), /\{id:'([^']+)',t:/g), ...alle(b, /UitlegHulp\.html\('([a-z-]+)',HULP_GEODRIEHOEK/g)]; }),
+  /* Zeven pagina's met één hulpbestand: blokken in de tekst (data-hulp) en stappen van de speler in vf1.js t/m vf4.js. */
+  wisLos('Vlakke figuren', 'vlakke-figuren/index.html', 'vlakke-figuren/uitleghulp.js', 'HULP_VLAKKE_FIGUREN',
+    () => [...alle(lees('bronnen/vlakke-figuren/build_vf.py'), /data-hulp="(vf-[^"]+)"/g), ...[1, 2, 3, 4].flatMap(n => alle(lees(`bronnen/vlakke-figuren/vf${n}.js`), /'(vf-[a-z0-9-]+)'/g))]),
+  wisLos('Oppervlakte', 'oppervlaktelab.html', 'oppervlaktelab-uitleghulp.js', 'HULP_OPPERVLAKTE', uitWalks('oppervlaktelab.html')),
+  wisLos('Statistiek', 'statistieklab.html', 'statistieklab-uitleghulp.js', 'HULP_STATISTIEK', uitWalks('statistieklab.html')),
+  wisLos('Kans', 'kanslab/index.html', 'kanslab/uitleghulp.js', 'HULP_KANS', () => alle(stuk(lees('site/wiskunde/kanslab/app.js'), 'const lessons = [', 'function stopLesson'), /\{id: '([^']+)', title:/g)),
   hoger('Stereochemie', 'stereolab'),
   hoger('Conformaties', 'conformaties'),
   hoger('Substitutie en eliminatie', 'reactiemechanismen'),
@@ -207,6 +235,13 @@ const LABS = [
   { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
     stappen: () => alle(lees('site/biologie/cellen/cellen-uitleg.js'), /\{id: '([^']+)', titel:/g),
     hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
+  onderbouwBio('Fotosynthese', 'fotosynthese/fotosyntheselab.html', 'fotosynthese', 'HULP_FOTOSYNTHESE', () => { const t = lees('site/biologie/fotosynthese/fotosynthese.js');
+    return [...alle(stuk(t, '  lessen:[', '  routes:['), /\},'([a-z0-9-]+)'\]/g), ...alle(stuk(t, 'const zoomStappen = {', '\n};'), /^  ([a-z]+): \[/gm).map(z => 'zoom-' + z)]; }),
+  onderbouwBio('Spijsvertering', 'spijsvertering/spijsverteringslab.html', 'spijsvertering', 'HULP_SPIJSVERTERING', () => alle(lees('bronnen/spijsverteringslab/src/d_svs.js'), /^ \{id:'([^']+)',k:/gm)),
+  onderbouwBio('Hart en bloedsomloop', 'bloedsomloop/bloedsomlooplab.html', 'bloedsomloop', 'HULP_BLOEDSOMLOOP', () => ['uitleg', 'vwo'].flatMap(f => alle(lees(`site/biologie/bloedsomloop/bloedsomloop-${f}.js`), UITLEG_ID))),
+  onderbouwBio('Ademhaling', 'ademhaling/ademhalingslab.html', 'ademhaling', 'HULP_ADEMHALING', () => alle(lees('site/biologie/ademhaling/ademhaling-uitleg.js'), UITLEG_ID)),
+  onderbouwBio('Voortplanting', 'voortplanting/voortplantingslab.html', 'voortplanting', 'HULP_VOORTPLANTING', () => alle(lees('site/biologie/voortplanting/vp-uitleg.js'), UITLEG_ID)),
+  onderbouwBio('Ecosystemen', 'ecosysteemlab.html', 'ecosysteemlab-hulp', 'HULP_ECOSYSTEMEN', () => ['keten-1', 'keten-2', 'keten-3', ...alle(lees('bronnen/ecosysteemlab/bron/shell.html'), /data-hulp="([^"]+)"/g)]),
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },
@@ -216,6 +251,16 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  { naam: 'Fiets', vak: 'techniek', pagina: 'techniek/fietstechnieklab/index.html',
+    stappen: async () => (await laad('site/techniek/fietstechnieklab/proeven.js')).modules.flatMap(m => m.demo.map(d => d[3]?.id ?? `${m.id}: '${d[0]}' heeft geen ID`)),
+    hulp: async () => (await laad('site/techniek/fietstechnieklab/uitleghulp.js')).HULP },
+  { naam: 'Kranen, takels en liften', vak: 'techniek', pagina: 'techniek/hijstechnieklab/index.html',
+    stappen: async () => Object.values((await laad('site/techniek/hijstechnieklab/content.js')).labs).flatMap(l => l.examples.flatMap(([, stappen]) => stappen.map(s => s.id ?? `'${s.title}' heeft geen ID`))),
+    hulp: async () => (await laad('site/techniek/hijstechnieklab/uitleghulp.js')).HULP },
+  techWalk('Overbrengingen', 'transmissielab'),
+  techWalk('Hydrauliek', 'hydraulieklab'),
+  machines('Lagers, koppelingen en mechanismen', 'mechanismenlab'),
+  machines('Pompen', 'pompenlab'),
   walk('Warmte', 'warmtelab/index.html', 'warmtelab/uitleghulp.js'),
   walk('Geluid', 'geluidlab.html', 'geluidlab-uitleghulp.js'),
   walk('Magnetisme', 'magnetismelab/index.html', 'magnetismelab/uitleghulp.js'),

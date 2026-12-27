@@ -76,7 +76,7 @@ P3.kan=function(){
 };
 
 /* ---------- geanimeerde constructie (uitleg en vrij proberen) ---------- */
-function consScript(box,spec){
+function consScript(box,spec,ids){ /* ids: vaste stap-ID's, alleen bij de voorbeelden in Uitleg */
   var b,st,stopT=function(){},pend=null,fr,pts={};
   function flush(){stopT();if(pend){var p=pend;pend=null;p();b.draw()}}
   function anim(dur,fn,end){flush();pend=end||null;stopT=tween(still()?0:dur,function(e){fn(e);b.draw()},function(){if(pend){var p=pend;pend=null;p();b.draw()}})}
@@ -120,13 +120,15 @@ function consScript(box,spec){
   }
   Script(box,{delay:3400,setup:function(stage){flush();stage.innerHTML='<div class="tbw"></div>';st={pts:clone(pts),segs:[],rays:[],arcs:[]};Object.keys(st.pts).forEach(function(k){st.pts[k]=P(st.pts[k].x,st.pts[k].y)});
       b=Bord($('.tbw',stage),fr,{st:st,title:'Tekenblad met een constructie'});b.draw()},
-    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps)});
+    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps).map(function(s,i){if(ids)s.id=ids[i];return s})});
 }
 function consUitleg(box){
-  var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43}},{n:'Twee zijden en de hoek ertussen',s:{type:'zhz',LM:4,KL:3,a:72}},{n:'Drie zijden',s:{type:'zzz',c:3,b:2,a:1.5}}];
+  var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43},ids:['vf-hzh-start','vf-hzh-zijde','vf-hzh-koers-a','vf-hzh-lijn-a','vf-hzh-koers-b','vf-hzh-lijn-b','vf-hzh-snijpunt','vf-hzh-controle']},{n:'Twee zijden en de hoek ertussen',
+    s:{type:'zhz',LM:4,KL:3,a:72},ids:['vf-zhz-start','vf-zhz-zijde','vf-zhz-koers','vf-zhz-lijn','vf-zhz-afzetten','vf-zhz-klaar']},{n:'Drie zijden',
+    s:{type:'zzz',c:3,b:2,a:1.5},ids:['vf-zzz-start','vf-zzz-zijde','vf-zzz-opening-a','vf-zzz-boog-a','vf-zzz-opening-b','vf-zzz-boog-b','vf-zzz-snijpunt']}];
   box.innerHTML='<div class="dpick" role="group" aria-label="Kies een voorbeeld">'+ex.map(function(e,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+e.n+'</button>'}).join('')+'</div><div class="cs"></div>';
-  function go(i){$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});consScript($('.cs',box),ex[i].s)}
-  $('.dpick',box).onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0);
+  function go(i){$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});consScript($('.cs',box),ex[i].s,ex[i].ids)}
+  $('.dpick',box).onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)};go(Math.max(0,ex.findIndex(function(e){return e.ids.indexOf(HERVAT)>=0})));
 }
 function stepper(id,label,val,step,min,max,unit){return '<div class="stp"><span class="stp-l" id="'+id+'l">'+label+'</span><button type="button" class="btn" data-s="'+id+'" data-d="-1" aria-label="'+label+' kleiner">−</button><output id="'+id+'" aria-labelledby="'+id+'l" data-v="'+val+'" data-step="'+step+'" data-min="'+min+'" data-max="'+max+'" data-u="'+unit+'"></output><button type="button" class="btn" data-s="'+id+'" data-d="1" aria-label="'+label+' groter">+</button></div>'}
 function consVrij(box){

@@ -102,6 +102,9 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="statistieklab-uitleghulp.js"></script>
 <script>
 'use strict';
 /* ---------- hulpjes ---------- */
@@ -704,55 +707,55 @@ const SB={titel:'Leeftijd van de leden van een tennisclub',stammen:[1,2,3,4],bla
 const SBdata=SB.stammen.flatMap((s,i)=>SB.bladen[i].map(b=>s*10+b));
 const WALKS=[
   {n:'Diagram aflezen',s:[
-    {t:'Kijk eerst naar de legenda',p:'In een <b>beelddiagram</b> staat elk plaatje voor een vast aantal. Dat staat in de <b>legenda</b>. Hier is één poppetje 10 leerlingen. Een half poppetje is 5.',sc:()=>dBeeld({titel:'Leerlingen per jaarlaag',cats:['klas 1','klas 2','klas 3','klas 4'],vals:[45,60,35,50],per:10,eenheid:'leerlingen'})},
-    {t:'Lees de as af',p:'In een <b>staafdiagram</b> lees je de hoogte af op de verticale as. Kijk eerst hoe groot één stap is. Hier is één lijn 2 leerlingen. Met de bus komen 7 leerlingen: de staaf eindigt precies tussen 6 en 8.',sc:()=>dStaaf({...VB,labels:false})},
-    {t:'Vergelijk',p:'Hoeveel meer leerlingen komen op de fiets dan lopend? 18 − 9 = <b>9 leerlingen</b>. Lees eerst beide waarden af. Trek dan af.',sc:()=>dStaaf({...VB,labels:true})}]},
+    {id:'aflezen-legenda',t:'Kijk eerst naar de legenda',p:'In een <b>beelddiagram</b> staat elk plaatje voor een vast aantal. Dat staat in de <b>legenda</b>. Hier is één poppetje 10 leerlingen. Een half poppetje is 5.',sc:()=>dBeeld({titel:'Leerlingen per jaarlaag',cats:['klas 1','klas 2','klas 3','klas 4'],vals:[45,60,35,50],per:10,eenheid:'leerlingen'})},
+    {id:'aflezen-as',t:'Lees de as af',p:'In een <b>staafdiagram</b> lees je de hoogte af op de verticale as. Kijk eerst hoe groot één stap is. Hier is één lijn 2 leerlingen. Met de bus komen 7 leerlingen: de staaf eindigt precies tussen 6 en 8.',sc:()=>dStaaf({...VB,labels:false})},
+    {id:'aflezen-vergelijk',t:'Vergelijk',p:'Hoeveel meer leerlingen komen op de fiets dan lopend? 18 − 9 = <b>9 leerlingen</b>. Lees eerst beide waarden af. Trek dan af.',sc:()=>dStaaf({...VB,labels:true})}]},
   {n:'Staafdiagram',s:[
-    {t:'Kies de verdeling van de as',p:'De hoogste waarde is 18. Neem gelijke stappen en begin bij 0. Stappen van 2, van 0 tot 20, passen goed.',sc:()=>dStaaf({...VB,vals:[0,0,0,0],titel:''})},
-    {t:'Teken de staven',p:'Teken voor elke soort een staaf. Alle staven zijn even breed. Tussen de staven zit ruimte.',sc:()=>dStaaf({...VB,titel:''})},
-    {t:'Maak het af',p:'Zet er een <b>titel</b> boven. Schrijf bij de verticale as wat je telt, hier: aantal leerlingen. Schrijf onder elke staaf de naam.',sc:()=>dStaaf(VB)}]},
+    {id:'staaf-as',t:'Kies de verdeling van de as',p:'De hoogste waarde is 18. Neem gelijke stappen en begin bij 0. Stappen van 2, van 0 tot 20, passen goed.',sc:()=>dStaaf({...VB,vals:[0,0,0,0],titel:''})},
+    {id:'staaf-staven',t:'Teken de staven',p:'Teken voor elke soort een staaf. Alle staven zijn even breed. Tussen de staven zit ruimte.',sc:()=>dStaaf({...VB,titel:''})},
+    {id:'staaf-af',t:'Maak het af',p:'Zet er een <b>titel</b> boven. Schrijf bij de verticale as wat je telt, hier: aantal leerlingen. Schrijf onder elke staaf de naam.',sc:()=>dStaaf(VB)}]},
   {n:'Histogram',s:[
-    {t:'Turven',p:'Je telt met <b>turven</b>: elk streepje is één keer. Het vijfde streepje zet je schuin door de andere vier. Zo tel je snel in bosjes van 5.',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8]})},
-    {t:'Frequentietabel',p:'Tel per rij de streepjes. Dat getal heet de <b>frequentie</b>: hoe vaak iets voorkomt.<br>ma 14 · di 20 · wo 13 · do 8',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8],toon:true})},
-    {t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij een frequentietabel.',sc:()=>dStaaf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
+    {id:'histo-turven',t:'Turven',p:'Je telt met <b>turven</b>: elk streepje is één keer. Het vijfde streepje zet je schuin door de andere vier. Zo tel je snel in bosjes van 5.',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8]})},
+    {id:'histo-frequentie',t:'Frequentietabel',p:'Tel per rij de streepjes. Dat getal heet de <b>frequentie</b>: hoe vaak iets voorkomt.<br>ma 14 · di 20 · wo 13 · do 8',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8],toon:true})},
+    {id:'histo-histogram',t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij een frequentietabel.',sc:()=>dStaaf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
   {n:'Steelbladdiagram',s:[
-    {t:'Steel en bladeren',p:'Links van de streep staan de <b>tientallen</b> (de steel). Rechts staan de <b>eenheden</b> (de bladeren). 2 | 3 betekent 23.',sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
-    {t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})}]},
+    {id:'steel-wat',t:'Steel en bladeren',p:'Links van de streep staan de <b>tientallen</b> (de steel). Rechts staan de <b>eenheden</b> (de bladeren). 2 | 3 betekent 23.',sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
+    {id:'steel-aflezen',t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})}]},
   {n:'Lijndiagram',s:[
-    {t:'Zet de punten',p:'Een <b>lijndiagram</b> laat zien hoe iets verandert, bijvoorbeeld de temperatuur per dag. Zet bij elke dag een punt op de goede hoogte.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)',alleenPunten:true})},
-    {t:'Verbind de punten',p:'Verbind de punten met rechte lijnstukken. Nu zie je meteen waar het stijgt en waar het daalt. Van do naar vr daalt de temperatuur 3 graden.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)'})}]},
+    {id:'lijn-punten',t:'Zet de punten',p:'Een <b>lijndiagram</b> laat zien hoe iets verandert, bijvoorbeeld de temperatuur per dag. Zet bij elke dag een punt op de goede hoogte.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)',alleenPunten:true})},
+    {id:'lijn-verbind',t:'Verbind de punten',p:'Verbind de punten met rechte lijnstukken. Nu zie je meteen waar het stijgt en waar het daalt. Van do naar vr daalt de temperatuur 3 graden.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)'})}]},
   {n:'Cirkeldiagram',s:[
-    {t:'Bereken de percentages',p:`Een bibliotheek had 600 bezoekers. Deel elk aantal door 600 en doe keer 100%. Rond af op één decimaal.<br>di: 197 : 600 × 100% = ${nl(BIBp[0])}%`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBp.map(p=>`: ${nl(p)}%`)})},
-    {t:'Bereken de hoeken',p:`Een hele cirkel is 360°. Dus 1% is 3,6°. Doe elk percentage keer 3,6 en rond af op hele graden.<br>di: ${nl(BIBp[0])} × 3,6 ≈ ${BIBh[0]}°`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBh.map(h=>`: ${h}°`)})},
-    {t:'Teken de sectoren',p:'Begin bovenaan. Meet met de geodriehoek de eerste hoek af en ga met de klok mee. Zet er een <b>legenda</b>, de <b>percentages</b>, een <b>titel</b> en het <b>totaal</b> bij.',sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,hoeken:BIBh,pct:BIBp})}]},
+    {id:'cirkel-procent',t:'Bereken de percentages',p:`Een bibliotheek had 600 bezoekers. Deel elk aantal door 600 en doe keer 100%. Rond af op één decimaal.<br>di: 197 : 600 × 100% = ${nl(BIBp[0])}%`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBp.map(p=>`: ${nl(p)}%`)})},
+    {id:'cirkel-hoek',t:'Bereken de hoeken',p:`Een hele cirkel is 360°. Dus 1% is 3,6°. Doe elk percentage keer 3,6 en rond af op hele graden.<br>di: ${nl(BIBp[0])} × 3,6 ≈ ${BIBh[0]}°`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBh.map(h=>`: ${h}°`)})},
+    {id:'cirkel-sector',t:'Teken de sectoren',p:'Begin bovenaan. Meet met de geodriehoek de eerste hoek af en ga met de klok mee. Zet er een <b>legenda</b>, de <b>percentages</b>, een <b>titel</b> en het <b>totaal</b> bij.',sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,hoeken:BIBh,pct:BIBp})}]},
   {n:'Gemiddelde',s:[
-    {t:'Tel op',p:'Je krijgt het <b>gemiddelde</b> door alle getallen op te tellen en te delen door het aantal getallen.<br>8 + 5 + 7 + 9 + 6 = 35',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'som 35'})},
-    {t:'Deel door het aantal',p:'Er zijn 5 cijfers. 35 : 5 = <b>7</b>. Het gemiddelde is 7.',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'35 : 5 = 7'})},
-    {t:'Negatieve getallen',p:'Met negatieve getallen werkt het hetzelfde. Let op het minteken. Gebruik op de rekenmachine de (−)-toets.<br>−7 + (−5) + 4 + (−8) + 6 = −10 en −10 : 5 = <b>−2</b>',sc:()=>dKaartjes({titel:'Temperatuur (°C)',getallen:[-7,-5,4,-8,6],onder:'−10 : 5 = −2'})}]},
+    {id:'gem-optellen',t:'Tel op',p:'Je krijgt het <b>gemiddelde</b> door alle getallen op te tellen en te delen door het aantal getallen.<br>8 + 5 + 7 + 9 + 6 = 35',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'som 35'})},
+    {id:'gem-delen',t:'Deel door het aantal',p:'Er zijn 5 cijfers. 35 : 5 = <b>7</b>. Het gemiddelde is 7.',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'35 : 5 = 7'})},
+    {id:'gem-negatief',t:'Negatieve getallen',p:'Met negatieve getallen werkt het hetzelfde. Let op het minteken. Gebruik op de rekenmachine de (−)-toets.<br>−7 + (−5) + 4 + (−8) + 6 = −10 en −10 : 5 = <b>−2</b>',sc:()=>dKaartjes({titel:'Temperatuur (°C)',getallen:[-7,-5,4,-8,6],onder:'−10 : 5 = −2'})}]},
   {n:'Gewogen gemiddelde',s:[
-    {t:'Frequentietabel',p:'Hoeveel huisdieren hebben de leerlingen? De <b>frequentie</b> zegt hoe vaak elk aantal voorkomt. 3 leerlingen hebben er 0, 8 leerlingen hebben er 1, enzovoort.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie'],rijen:[[0,3],[1,8],[2,6],[3,2],[4,1]]})},
-    {t:'Waarde × frequentie',p:'Doe elk aantal keer de frequentie. Tel op: 0 + 8 + 12 + 6 + 4 = 30 huisdieren. Tel de frequenties op: 3 + 8 + 6 + 2 + 1 = 20 leerlingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4]]})},
-    {t:'Deel door het totaal',p:'30 : 20 = <b>1,5</b> huisdier per leerling.<br>Bij cijfers met een <b>weging</b> werkt het net zo: een cijfer met weging 2 telt twee keer mee. Deel door de som van de wegingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4],['totaal',20,30]]})}]},
+    {id:'gewogen-tabel',t:'Frequentietabel',p:'Hoeveel huisdieren hebben de leerlingen? De <b>frequentie</b> zegt hoe vaak elk aantal voorkomt. 3 leerlingen hebben er 0, 8 leerlingen hebben er 1, enzovoort.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie'],rijen:[[0,3],[1,8],[2,6],[3,2],[4,1]]})},
+    {id:'gewogen-keer',t:'Waarde × frequentie',p:'Doe elk aantal keer de frequentie. Tel op: 0 + 8 + 12 + 6 + 4 = 30 huisdieren. Tel de frequenties op: 3 + 8 + 6 + 2 + 1 = 20 leerlingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4]]})},
+    {id:'gewogen-deel',t:'Deel door het totaal',p:'30 : 20 = <b>1,5</b> huisdier per leerling.<br>Bij cijfers met een <b>weging</b> werkt het net zo: een cijfer met weging 2 telt twee keer mee. Deel door de som van de wegingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4],['totaal',20,30]]})}]},
   {n:'Mediaan en modus',s:[
-    {t:'Zet op volgorde',p:'De <b>mediaan</b> is het middelste getal. Zet de getallen eerst op volgorde, van klein naar groot.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true})},
-    {t:'Het middelste getal',p:'Er zijn 7 getallen. Het middelste staat op plaats 4: de mediaan is <b>6</b>. Bij een even aantal neem je de twee middelste en wat er precies tussen ligt: bij 5 en 7 is dat 6.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true,aan:[3]})},
-    {t:'De modus',p:'De <b>modus</b> is het getal dat het vaakst voorkomt. Hier komt 6 twee keer voor: de modus is <b>6</b>. Komt elk getal maar één keer voor, dan is er geen modus.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],aan:[2,3]})}]},
+    {id:'mediaan-volgorde',t:'Zet op volgorde',p:'De <b>mediaan</b> is het middelste getal. Zet de getallen eerst op volgorde, van klein naar groot.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true})},
+    {id:'mediaan-midden',t:'Het middelste getal',p:'Er zijn 7 getallen. Het middelste staat op plaats 4: de mediaan is <b>6</b>. Bij een even aantal neem je de twee middelste en wat er precies tussen ligt: bij 5 en 7 is dat 6.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true,aan:[3]})},
+    {id:'modus',t:'De modus',p:'De <b>modus</b> is het getal dat het vaakst voorkomt. Hier komt 6 twee keer voor: de modus is <b>6</b>. Komt elk getal maar één keer voor, dan is er geen modus.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],aan:[2,3]})}]},
   {n:'Boxplot',s:[
-    {t:'Kwartielen',p:'Getallen op volgorde: 3, 5, 6, 7, 8, 9, 10, 12, 15. De mediaan is 8. De linkerhelft is 3, 5, 6, 7: het midden daarvan is het <b>eerste kwartiel Q1 = 5,5</b>. De rechterhelft 9, 10, 12, 15 geeft <b>Q3 = 11</b>.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[3,5,6,7,8,9,10,12,15],plaats:true,aan:[4]})},
-    {t:'De boxplot',p:'Een <b>boxplot</b> tekent de vijfgetallensamenvatting: minimum, Q1, mediaan, Q3 en maximum. De doos loopt van Q1 tot Q3.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),punten:[3,5,6,7,8,9,10,12,15],van:0,tot:16})},
-    {t:'Elk stuk is 25%',p:'Tussen twee strepen ligt steeds ongeveer <b>25%</b> van de waarnemingen. In de doos zit 50%. De <b>kwartielafstand</b> is Q3 − Q1 = 5,5; de <b>spreidingsbreedte</b> is max − min = 12.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
+    {id:'box-kwartielen',t:'Kwartielen',p:'Getallen op volgorde: 3, 5, 6, 7, 8, 9, 10, 12, 15. De mediaan is 8. De linkerhelft is 3, 5, 6, 7: het midden daarvan is het <b>eerste kwartiel Q1 = 5,5</b>. De rechterhelft 9, 10, 12, 15 geeft <b>Q3 = 11</b>.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[3,5,6,7,8,9,10,12,15],plaats:true,aan:[4]})},
+    {id:'box-plot',t:'De boxplot',p:'Een <b>boxplot</b> tekent de vijfgetallensamenvatting: minimum, Q1, mediaan, Q3 en maximum. De doos loopt van Q1 tot Q3.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),punten:[3,5,6,7,8,9,10,12,15],van:0,tot:16})},
+    {id:'box-kwart',t:'Elk stuk is 25%',p:'Tussen twee strepen ligt steeds ongeveer <b>25%</b> van de waarnemingen. In de doos zit 50%. De <b>kwartielafstand</b> is Q3 − Q1 = 5,5; de <b>spreidingsbreedte</b> is max − min = 12.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
   {n:'Klassenindeling',s:[
-    {t:'Waarom klassen?',p:'Zijn er veel verschillende waarnemingen, dan maak je <b>klassen</b>: groepjes met even grote breedte. Zo wordt een frequentietabel overzichtelijk.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})},
-    {t:'Wat hoort erbij?',p:'20–&lt;30 betekent: <b>vanaf 20 tot 30</b>. De 20 hoort erbij, de 30 niet. De 30 hoort in de klasse 30–&lt;40. Zo telt elke waarneming precies één keer mee.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})},
-    {t:'Modale klasse',p:'De <b>modale klasse</b> is de klasse met de hoogste frequentie. Hier is dat 20–&lt;30, met 7 waarnemingen. Bij klassen teken je een <b>histogram</b>: de staven staan tegen elkaar.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})}]},
+    {id:'klas-waarom',t:'Waarom klassen?',p:'Zijn er veel verschillende waarnemingen, dan maak je <b>klassen</b>: groepjes met even grote breedte. Zo wordt een frequentietabel overzichtelijk.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})},
+    {id:'klas-grens',t:'Wat hoort erbij?',p:'20–&lt;30 betekent: <b>vanaf 20 tot 30</b>. De 20 hoort erbij, de 30 niet. De 30 hoort in de klasse 30–&lt;40. Zo telt elke waarneming precies één keer mee.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})},
+    {id:'klas-modaal',t:'Modale klasse',p:'De <b>modale klasse</b> is de klasse met de hoogste frequentie. Hier is dat 20–&lt;30, met 7 waarnemingen. Bij klassen teken je een <b>histogram</b>: de staven staan tegen elkaar.',sc:()=>dTabel({titel:'Punten van 20 spelers',kop:['klasse','10–<20','20–<30','30–<40','40–<50'],rijen:[['frequentie',3,7,6,4]]})}]},
   {n:'Boxplot tekenen',s:[
-    {t:'1. Vijf getallen',p:'Bereken eerst de <b>vijfgetallensamenvatting</b>: minimum, Q1, mediaan, Q3 en maximum. Bij een frequentietabel tel je de frequenties op om de middelste waarneming te vinden.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
-    {t:'2. Getallenlijn',p:'Teken een getallenlijn met een handige verdeling, van iets onder het minimum tot iets boven het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
-    {t:'3. Doos en snorharen',p:'Teken de <b>doos</b> van Q1 tot Q3, met een streep bij de mediaan. Teken de <b>snorharen</b> van het minimum naar Q1 en van Q3 naar het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
+    {id:'teken-vijf',t:'1. Vijf getallen',p:'Bereken eerst de <b>vijfgetallensamenvatting</b>: minimum, Q1, mediaan, Q3 en maximum. Bij een frequentietabel tel je de frequenties op om de middelste waarneming te vinden.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
+    {id:'teken-lijn',t:'2. Getallenlijn',p:'Teken een getallenlijn met een handige verdeling, van iets onder het minimum tot iets boven het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
+    {id:'teken-doos',t:'3. Doos en snorharen',p:'Teken de <b>doos</b> van Q1 tot Q3, met een streep bij de mediaan. Teken de <b>snorharen</b> van het minimum naar Q1 en van Q3 naar het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
   {n:'Veelgemaakte fouten',s:[
-    {t:'Eerst sorteren',p:'De mediaan is het <b>middelste getal na sorteren</b>. Bij 7, 2, 9, 4, 5 sorteer je eerst: 2, 4, 5, 7, 9. De mediaan is 5.',sc:()=>foutBeeld('7, 2, 9, 4, 5\nmediaan = 9','2, 4, 5, 7, 9\nmediaan = 5')},
-    {t:'Even aantal',p:'Bij een even aantal zijn er twee middelste getallen. Neem het <b>gemiddelde</b> van die twee: bij 3, 5, 8, 10 is de mediaan (5 + 8) : 2 = 6,5.',sc:()=>foutBeeld('3, 5, 8, 10\nmediaan = 5','3, 5, 8, 10\nmediaan = (5 + 8) : 2 = 6,5')},
-    {t:'Spreidingsbreedte',p:'Spreidingsbreedte = grootste − kleinste. Kwartielafstand = Q3 − Q1. Het zijn <b>verschillen</b>, geen getallen uit de rij.',sc:()=>foutBeeld('min 2, max 9\nspreidingsbreedte = 9','min 2, max 9\nspreidingsbreedte = 9 − 2 = 7')}]},
+    {id:'fout-sorteren',t:'Eerst sorteren',p:'De mediaan is het <b>middelste getal na sorteren</b>. Bij 7, 2, 9, 4, 5 sorteer je eerst: 2, 4, 5, 7, 9. De mediaan is 5.',sc:()=>foutBeeld('7, 2, 9, 4, 5\nmediaan = 9','2, 4, 5, 7, 9\nmediaan = 5')},
+    {id:'fout-even',t:'Even aantal',p:'Bij een even aantal zijn er twee middelste getallen. Neem het <b>gemiddelde</b> van die twee: bij 3, 5, 8, 10 is de mediaan (5 + 8) : 2 = 6,5.',sc:()=>foutBeeld('3, 5, 8, 10\nmediaan = 5','3, 5, 8, 10\nmediaan = (5 + 8) : 2 = 6,5')},
+    {id:'fout-spreiding',t:'Spreidingsbreedte',p:'Spreidingsbreedte = grootste − kleinste. Kwartielafstand = Q3 − Q1. Het zijn <b>verschillen</b>, geen getallen uit de rij.',sc:()=>foutBeeld('min 2, max 9\nspreidingsbreedte = 9','min 2, max 9\nspreidingsbreedte = 9 − 2 = 7')}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
@@ -764,6 +767,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Kies een voorbeeld">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP_STATISTIEK,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
       <details class="info"><summary aria-label="Wat is statistiek?"><span aria-hidden="true">?</span></summary><div><p>Bij statistiek verzamel je gegevens, zet je ze in een tabel of diagram en beschrijf je ze met getallen zoals het gemiddelde.</p></div></details></div>
@@ -801,12 +805,16 @@ function renderUitleg(){
     if(W===wk.s.length-1)W=0;
     const door=()=>{speel=setTimeout(()=>{if(W<WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},4500);};
     door();renderUitleg();$('#wspeel').focus();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen (gedeeld/uitleghulp.js): spring naar een stap via zijn vaste ID; hulp openen stopt het afspelen. */
+function gaNaarStap(id){WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+document.addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopSpeel();$('#wspeel').textContent='▶ Speel alles af';}});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
   if(e.key==='ArrowRight'&&W<WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
-zetTab(TAB);
+{const terug=UitlegHulp.hervat();zetTab(terug?'uitleg':TAB);if(terug)gaNaarStap(terug);}
 </script>
 </body>
 </html>
