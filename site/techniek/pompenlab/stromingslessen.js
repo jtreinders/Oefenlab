@@ -189,7 +189,7 @@ export const stromingslessen = [
     stapIds:['klep-remt','golf-terug','meetvenster'],
     steps: [
       ['De klep remt de vloeistof', 'De klep legt een lineaire afname van de uitstroomsnelheid op. Bij snelle sluiting kan de drukstijging bij de klep ρaΔv bereiken. Gebruik Reset om opnieuw te starten.', .45],
-      ['De golf loopt terug', 'Het drukgebied reist met a = 1.000 m/s. Dat is veel sneller dan de vloeistof. Bij het open reservoir keert het teken van de drukgolf om. Ver weg van de klep zie je daarom later een verandering.', 1.1],
+      ['De golf loopt terug', 'Het drukgebied reist met a = 1.000 m/s. Dat is veel sneller dan de vloeistof. Ver weg van de klep zie je pas later een verandering: de golf moet daar eerst naartoe. Bij het open reservoir keert het teken van de drukgolf om.', 1.1],
       ['Het meetvenster', 'De grafiek toont drukverandering ten opzichte van vóór de sluiting. De tijd in beeld loopt vier keer trager. Het lineaire model heeft geen demping, cavitatie of kolomscheiding. Grote negatieve uitslagen kunnen in echte installaties dampvorming geven.', 2.2, 'Grafiek bij meetpunt']
     ],
     resetOnInput: true,

@@ -16600,5 +16600,31 @@
       "natuurkunde/druk.html",
       "natuurkunde/druk-uitleghulp.js"
     ]
+  },
+  {
+    "id": "techniek-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Hydrauliek, Overbrengingen, Pompen en Digitale techniek: uitleg preciezer",
+    "omschrijving": "Vier stappen in de uitleg zijn verbeterd. Bij Hydrauliek passen de getallen nu bij het beeld. Bij Overbrengingen staat het verschil tussen een sperdifferentieel en een differentieelslot. De teller bij Digitale techniek is nu een synchrone teller, zoals in het beeld. Bij deze stappen staan ook hulpknoppen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2534
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/uitleghulp.js",
+      "techniek/transmissielab/index.html",
+      "techniek/transmissielab/uitleghulp.js",
+      "techniek/pompenlab/stromingslessen.js",
+      "techniek/pompenlab/uitleghulp.js",
+      "techniek/logische-schakelingen/index.html",
+      "techniek/logische-schakelingen/uitleghulp.js"
+    ]
   }
 ]
