@@ -81,6 +81,7 @@ export const stromingslessen = [
       R('verlies', 'Verliesfactor K op keelsnelheid', '−', 0, 0, 1, .05),
       R('meet', 'Meetpunt A (0), B (1), C (2)', '−', 1, 0, 2), C('meter', 'Drukmeting', ['Piëzometers', 'Pitot + statisch'])],
     overlays: ['Doorsnede', 'Energie langs de buis', 'Totale druk en verlies'],
+    stapIds:['volg-het-water','drukbuizen','energietermen'],
     steps: [
       ['Volg het water', 'Q = A × v. Door elk vlak stroomt per seconde hetzelfde watervolume. Als A kleiner wordt, stijgt v. De deeltjes bewegen op basis van deze lokale snelheid door een afgebeelde buis van 4 m.', .2],
       ['Lees de druk af', 'De open buis toont z + p/(ρg). Dit heet de piëzometrische hoogte. Een buis die naar de stroom toe wijst, telt bij dit niveau de dynamische drukhoogte v²/(2g) op.', .4],
@@ -110,6 +111,7 @@ export const stromingslessen = [
       R('snelheid', 'Gemiddelde axiale snelheid', 'm/s', .12, 0, 1, .005), R('diameter', 'Buisdiameter', 'mm', 20, 3, 100),
       R('rho', 'Dichtheid (eigen waarden)', 'kg/m³', 900, 1, 1300), R('mu', 'Dynamische viscositeit (eigen waarden)', 'mPa·s', 2, .01, 50, .01)],
     overlays: ['Doorsnede', 'Snelheidsprofiel'],
+    stapIds:['laminair','turbulent','reynoldsgetal'],
     steps: [
       ['Laminair', 'Lagen glijden langs elkaar. De vloeistof staat direct aan de wand stil. Het ontwikkelde profiel in een rechte ronde buis is parabolisch.', .2, 'Snelheidsprofiel', {medium:'Water', temp:20, snelheid:.08, diameter:20}],
       ['Turbulent', 'Wervels zorgen voor menging dwars op de hoofdrichting. Het gemiddelde axiale profiel is vlakker. Je ziet samenhangende wervels en gebogen banen als schematische weergave.', .7, 'Doorsnede', {medium:'Water', temp:20, snelheid:.55, diameter:20}],
@@ -137,6 +139,7 @@ export const stromingslessen = [
       R('uitlaat', 'Statische uitlaatdruk', 'kPa overdruk', 80, 60, 120, 5),
       R('meet', 'Meetpunt 0 (inlaat) t/m 9 (uitlaat)', '−', 4, 0, 9)],
     overlays: ['Doorsnede', 'Drukverliesprofiel', 'Statisch drukprofiel'],
+    stapIds:['wandwrijving','bochten-schuif','wrijvingsfactor','drukherstel'],
     steps: [
       ['Wandwrijving', 'In een leidingsysteem met vaste doorsnede daalt de druk door wrijving: Δp = f × L/D × ½ρv². Verdubbel L om de bijdrage van de rechte leiding te vergelijken.', .3, 'Drukverliesprofiel'],
       ['Bochten en schuif', 'Bij hulpstukken komt er lokaal een term K × ½ρv² bij. Dit model gebruikt K = 0,9 voor de bochtgroep en stelt de stroming met een externe bron in stand.', .5, 'Doorsnede'],
@@ -159,6 +162,7 @@ export const stromingslessen = [
       R('aanvoer', 'Weerstand hoofdleiding', 'm/(m³/h)²', .025, .005, .09, .005),
       R('takA', 'Weerstand A', 'm/(m³/h)²', .055, .02, .2, .005), R('takB', 'Weerstand B', 'm/(m³/h)²', .08, .02, .2, .005)],
     overlays: ['Leidingnet', 'Pompdoorsnede'],
+    stapIds:['splitsing','weerstanden-serie','pomp-reservoirs'],
     steps: [
       ['Splitsing in parallel', 'In het eerste T-stuk gaat een deel van het water naar A en een deel naar B. De meetwaarden geven Q totaal = Q A + Q B. Beide open takken hebben dezelfde drukhoogteval.', .2, 'Leidingnet', {schakeling:'Parallel', klep:'Open'}],
       ['Twee weerstanden in serie', 'Al het water gaat na elkaar door A en B. Het debiet is hetzelfde en de leidingverliezen tellen op.', .5, 'Leidingnet', {schakeling:'Serie'}],
@@ -182,6 +186,7 @@ export const stromingslessen = [
     inputs: [R('lengte', 'Leidinglengte', 'm', 160, 50, 350, 5), R('sluit', 'Sluitingstijd', 's', .08, .02, 1.2, .01),
       R('snelheid', 'Beginsnelheid water', 'm/s', .65, 0, 2, .05), R('meet', 'Meetpunt A (1) t/m D (4)', '−', 3, 1, 4)],
     overlays: ['Leiding en golf', 'Grafiek bij meetpunt'],
+    stapIds:['klep-remt','golf-terug','meetvenster'],
     steps: [
       ['De klep remt de vloeistof', 'De klep legt een lineaire afname van de uitstroomsnelheid op. Bij snelle sluiting kan de drukstijging bij de klep ρaΔv bereiken. Gebruik Reset om opnieuw te starten.', .45],
       ['De golf loopt terug', 'Het drukgebied reist met a = 1.000 m/s. Dat is veel sneller dan de vloeistof. Bij het open reservoir keert het teken van de drukgolf om. Ver weg van de klep zie je daarom later een verandering.', 1.1],
@@ -234,6 +239,7 @@ export const stromingslessen = [
       R('valhoogte','Uitlaat onder waterspiegel','m',2,.2,6,.1), R('kruin','Kruin boven waterspiegel','m',3,1,10.5,.1),
       R('diameter','Uitlaatdiameter','mm',32,10,75), R('verlies','Totale verliesfactor K','−',.5,0,6,.1)],
     overlays:['Doorsnede'],
+    stapIds:['open-vat','hevel-vullen','hevel-dampdruk'],
     steps:[
       ['Uitstroming uit een open vat','De vrije waterspiegel en uitlaat staan beide onder atmosferische druk. Uit Bernoulli volgt v = √(2gΔz/(1+K)). De waterspiegel blijft in deze proef op peil door een aansluitende toevoer buiten het beeld.',.25,'Doorsnede',{type:'Uitstroming'}],
       ['Hevel vullen','Een gevulde hevel kan over een rand stromen als de uitlaat lager is dan de waterspiegel. De druk in de kruin daalt. De hoogte van de kruin beïnvloedt in dit model vooral of de waterkolom intact blijft.',.6,'Doorsnede',{type:'Sifon',vulling:'Gevuld'}],
@@ -253,6 +259,7 @@ export const stromingslessen = [
       R('snelheid','Beginsnelheid','m/s',.40,0,2,.05), R('begindruk','Reservoirdruk','kPa abs.',520,80,900,10),
       R('demping','Lineaire wrijving','1/s',2,0,5,.25), R('meet','Meetpunt A (1) t/m D (4)','−',4,1,4)],
     overlays:['Leiding en golf','Grafiek bij meetpunt'],
+    stapIds:['schuif-sluit','reflecties','dampdruk-grens'],
     steps:[
       ['De schuif sluit','De schuif remt het water. Eerst loopt een drukgolf naar het reservoir. De snelheid van de golf is 1.000 m/s.',.38],
       ['Reflecties doven uit','De druk bij het reservoir ligt vast. De drukgolf keert daar van teken om. Met wandwrijving worden de uitslagen na meerdere reflecties kleiner.',4,'Grafiek bij meetpunt'],

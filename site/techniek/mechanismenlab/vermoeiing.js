@@ -84,6 +84,7 @@ export const vermoeiingModule=les({
   metrics:s=>[metric('Nominale buigspanning',s.nominaal,'MPa',0),metric('Spanningsamplitude bij overgang',s.amplitude,'MPa',0),
     metric('Afgelezen modellevensduur',s.geldig?10**s.logN:'Buiten de voorbeeldkromme',s.geldig?'cycli':'',0),
     metric('Doorlopen cycli',s.cycli,'cycli',0)],
+  stapIds:['draaien-buigen','levensduur','overgang'],
   steps:[
     ['Draaien en buigen','De kracht werkt steeds in dezelfde richting. Een materiaalpunt draait van de trekzijde naar de drukzijde en weer terug.',1,'Doorsnede'],
     ['Van spanning naar levensduur','Op de S–N-kromme lees je bij een amplitude het aantal cycli af. Eén stap op de x-as is tien keer zoveel cycli.',4,'S–N-kromme'],

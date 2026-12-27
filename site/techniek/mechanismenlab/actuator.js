@@ -126,6 +126,7 @@ export const actuatorModule = les({
   model:metTijd,draw:teken,
   metrics:(s,p)=>[metric('Gevraagd',s.gevraagd,'mm'),metric('Meetpositie',s.positie,'mm'),metric('Volgfout',s.afwijking,'mm'),
     metric('Aandrijfstatus',p.drive==='Stappenmotor'?`${s.gemist} gemiste stappen (model)`:s.begrensd?'Krachtbegrenzing actief':'Positie wordt teruggemeld')],
+  stapIds:['spindel','stappen-tellen','spoelen','terugmelden'],
   steps:[
     ['Draaien en verplaatsen','De motor draait de spindel. De moer kan niet meedraaien en schuift langs de schroefdraad. De spoed bepaalt de afstand per omwenteling.',1],
     ['Stappen tellen','Elke opdrachtpuls vraagt één stap. Bij te veel last mist de motor stappen. De aansturing zonder sensor merkt het positieverschil niet op.',2,'Positiegrafiek',{tempo:'Normaal',last:310}],

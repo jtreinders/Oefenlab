@@ -16380,5 +16380,29 @@
       "biologie/voortplanting/uitleghulp.js",
       "biologie/ecosysteemlab-hulp/uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ronde-7",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij zes onderdelen van Techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Fiets, Kranen, Overbrengingen, Lagers, Hydrauliek en Pompen staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie. Soms is er ook een knop met iets verrassends.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2519
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/uitleghulp.js",
+      "techniek/hijstechnieklab/uitleghulp.js",
+      "techniek/transmissielab/uitleghulp.js",
+      "techniek/mechanismenlab/uitleghulp.js",
+      "techniek/hydraulieklab/uitleghulp.js",
+      "techniek/pompenlab/uitleghulp.js"
+    ]
   }
 ]

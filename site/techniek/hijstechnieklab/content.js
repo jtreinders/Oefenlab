@@ -6,7 +6,7 @@ const select = (key, label, options) => ({ key, label, options });
 const log = (label, value, unit) => ({ label, value, unit });
 const graph = (title, x, y, points, current, other = [], otherLabel = '') =>
   ({ title, x, y, points, current, other, otherLabel });
-const steps = (...entries) => entries.map(([title, text, patch, target]) => ({ title, text, patch, target }));
+const steps = (...entries) => entries.map(([title, text, patch, target, id]) => ({ title, text, patch, target, id }));
 
 function craneReport(kind, settings, result) {
   const reaction = value => value <= 0 ? 'Los' : !result.stable ? 'Geen evenwicht' : number(value, 1) + ' kN';
@@ -59,14 +59,14 @@ export const labs = {
     caption: craneCaption,
     examples: [
       ['Van dichtbij naar ver', steps(
-        ['Hang de last dichtbij', 'De rode pijl is de zwaartekracht op de last. Meet de horizontale arm vanaf de mast.', { reach: 8, mass: 3, ballast: 7 }, 2],
-        ['Rijd de loopkat naar buiten', 'De kracht blijft gelijk. De arm wordt tweemaal zo groot en het lastmoment om de mast ook.', { reach: 16 }, 2],
-        ['Verhoog de haak', 'De kabel wordt korter. Vergelijk het moment voor en na het hijsen: de horizontale arm blijft gelijk.', {}, 9],
+        ['Hang de last dichtbij', 'De rode pijl is de zwaartekracht op de last. Meet de horizontale arm vanaf de mast.', { reach: 8, mass: 3, ballast: 7 }, 2, 'last-dichtbij'],
+        ['Rijd de loopkat naar buiten', 'De kracht blijft gelijk. De arm wordt tweemaal zo groot en het lastmoment om de mast ook.', { reach: 16 }, 2, 'loopkat-buiten'],
+        ['Verhoog de haak', 'De kabel wordt korter. Vergelijk het moment voor en na het hijsen: de horizontale arm blijft gelijk.', {}, 9, 'haak-hoger'],
       )],
       ['Tegenwicht en steun', steps(
-        ['Weinig contragewicht', 'Het zwaartepunt Z is het gewogen gemiddelde van alle massaposities. Bekijk de loodlijn van Z.', { reach: 24, mass: 3.2, ballast: 2 }, 3],
-        ['Vergroot het contragewicht', 'Het zwaartepunt gaat naar links. De linker steun gaat meer dragen en de momentreserve rechts neemt toe.', { ballast: 9 }, 3],
-        ['Lees het lastdiagram', 'De buiggrens hangt hier af van het lastmoment om de mast. Extra ballast verhoogt die grens niet.', { reach: 28 }, 3],
+        ['Weinig contragewicht', 'Het zwaartepunt Z is het gewogen gemiddelde van alle massaposities. Bekijk de loodlijn van Z.', { reach: 24, mass: 3.2, ballast: 2 }, 3, 'weinig-contragewicht'],
+        ['Vergroot het contragewicht', 'Het zwaartepunt gaat naar links. De linker steun gaat meer dragen en de momentreserve rechts neemt toe.', { ballast: 9 }, 3, 'meer-contragewicht'],
+        ['Lees het lastdiagram', 'De buiggrens hangt hier af van het lastmoment om de mast. Extra ballast verhoogt die grens niet.', { reach: 28 }, 3, 'lastdiagram'],
       )],
     ],
     limits: 'Vlak, statisch zijaanzicht op twee modelsteunen met een verzonnen buiggrens. De mast, het giekgewicht en de ballast zijn puntlasten. Geen funderingsankers, wind, zwenken, slingeren, schokbelasting of giekdoorbuiging.',
@@ -85,14 +85,14 @@ export const labs = {
     caption: craneCaption,
     examples: [
       ['Telescoopgiek', steps(
-        ['Meet het bereik', 'De giek staat schuin. Het bereik is de horizontale projectie van de gieklengte: L × cos(hoek).', { length: 18, angle: 55, mass: 2, span: 6 }, 1],
-        ['Schuif de giek uit', 'Bij gelijke hoek groeien het bereik en het lastmoment. De linker steun neemt minder gewicht op.', { length: 25 }, 1],
-        ['Zet de giek steiler', 'Dezelfde giek reikt horizontaal minder ver. Lees de nieuwe positie in het lastdiagram.', { angle: 69 }, 2.5],
+        ['Meet het bereik', 'De giek staat schuin. Het bereik is de horizontale projectie van de gieklengte: L × cos(hoek).', { length: 18, angle: 55, mass: 2, span: 6 }, 1, 'bereik'],
+        ['Schuif de giek uit', 'Bij gelijke hoek groeien het bereik en het lastmoment. De linker steun neemt minder gewicht op.', { length: 25 }, 1, 'giek-uitschuiven'],
+        ['Zet de giek steiler', 'Dezelfde giek reikt horizontaal minder ver. Lees de nieuwe positie in het lastdiagram.', { angle: 69 }, 2.5, 'giek-steiler'],
       )],
       ['Stempels', steps(
-        ['Begin dicht bij de rand', 'In dit voorbeeld draagt de rechter stempel bijna het hele gewicht. Volg de loodlijn van Z.', { length: 24, angle: 30, span: 4.2, mass: 2.1 }, 1],
-        ['Schuif de stempels in', 'De rechter kantellijn komt dichterbij. Als Z voorbij die lijn ligt, komt de linker stempel los.', { span: 3.2 }, 1],
-        ['Vergroot de steunbreedte', 'De lijn waar de kraan om kan kantelen schuift naar buiten. De buiggrens kan nu bepalen waar het diagram ophoudt.', { span: 8 }, 2],
+        ['Begin dicht bij de rand', 'In dit voorbeeld draagt de rechter stempel bijna het hele gewicht. Volg de loodlijn van Z.', { length: 24, angle: 30, span: 4.2, mass: 2.1 }, 1, 'stempels-rand'],
+        ['Schuif de stempels in', 'De rechter kantellijn komt dichterbij. Als Z voorbij die lijn ligt, komt de linker stempel los.', { span: 3.2 }, 1, 'stempels-in'],
+        ['Vergroot de steunbreedte', 'De lijn waar de kraan om kan kantelen schuift naar buiten. De buiggrens kan nu bepalen waar het diagram ophoudt.', { span: 8 }, 2, 'stempels-breed'],
       )],
     ],
     limits: 'Statische 2D-opstelling met gelijkmatige giekmassa, star onderstel en vlakke vaste grond. De lengte verandert bij gelijkblijvende giekmassa. Geen bandenvering, zwenkhoek, bodemdruk, werksector, wind of telescoopvolgorde.',
@@ -117,14 +117,14 @@ export const labs = {
     caption: (r, c) => `${c.parts} dragende kabeldelen. De last stijgt ${number(r.rope / c.parts)} m. De vrije kabel verplaatst ${number(r.rope)} m.`,
     examples: [
       ['Kracht en afstand', steps(
-        ['Eén dragend kabeldeel', 'De vaste katrol verandert de trekrichting. De trekkracht is bij 100% rendement gelijk aan het gewicht.', { parts: 1, efficiency: 1 }, 0.5],
-        ['Vier dragende kabeldelen', 'De ideale trekkracht is een kwart. Elk dragend stuk wordt evenveel korter zodra de last stijgt.', { parts: 4 }, 0.5],
-        ['Trek nog een halve meter hoger', 'Voor een halve meter extra hijshoogte gaat er 2 m kabel door de takel. Kracht × kabelweg blijft gelijk aan gewicht × stijghoogte.', {}, 1],
+        ['Eén dragend kabeldeel', 'De vaste katrol verandert de trekrichting. De trekkracht is bij 100% rendement gelijk aan het gewicht.', { parts: 1, efficiency: 1 }, 0.5, 'een-kabeldeel'],
+        ['Vier dragende kabeldelen', 'De ideale trekkracht is een kwart. Elk dragend stuk wordt evenveel korter zodra de last stijgt.', { parts: 4 }, 0.5, 'vier-kabeldelen'],
+        ['Trek nog een halve meter hoger', 'Voor een halve meter extra hijshoogte gaat er 2 m kabel door de takel. Kracht × kabelweg blijft gelijk aan gewicht × stijghoogte.', {}, 1, 'halve-meter-hoger'],
       )],
       ['Verliezen meten', steps(
-        ['Stel een ideale takel in', 'Drie gekleurde kabeldelen dragen de last. Bij een oneven aantal zit één uiteinde aan het bewegende blok.', { parts: 3, efficiency: 1 }, 0.8],
-        ['Verlaag het rendement', 'Bij 75% rendement komt driekwart van de ingevoerde arbeid terecht in de zwaarte-energie van de last.', { efficiency: 0.75 }, 0.8],
-        ['Vergelijk de lijnen', 'De bovenste lijn toont de extra trekkracht. Het aantal kabeldelen bepaalt nog altijd hoeveel kabel je moet verplaatsen.', { parts: 6 }, 1.4],
+        ['Stel een ideale takel in', 'Drie gekleurde kabeldelen dragen de last. Bij een oneven aantal zit één uiteinde aan het bewegende blok.', { parts: 3, efficiency: 1 }, 0.8, 'ideale-takel'],
+        ['Verlaag het rendement', 'Bij 75% rendement komt driekwart van de ingevoerde arbeid terecht in de zwaarte-energie van de last.', { efficiency: 0.75 }, 0.8, 'rendement'],
+        ['Vergelijk de lijnen', 'De bovenste lijn toont de extra trekkracht. Het aantal kabeldelen bepaalt nog altijd hoeveel kabel je moet verplaatsen.', { parts: 6 }, 1.4, 'lijnen-vergelijken'],
       )],
     ],
     limits: 'Massaloze, onrekbare kabel, vaste geometrieverhouding en beweging op constante snelheid. Eén rendement voor de hele takel. Het model bepaalt geen aparte spanning per kabeldeel.',
@@ -153,14 +153,14 @@ export const labs = {
       `De kabel beweegt bij dit toerental met ${number(r.speed)} m/s. Elke trommelomwenteling verplaatst één omtrek aan kabel.`,
     examples: [
       ['Binnenste en buitenste laag', steps(
-        ['Hijs vanaf laag 1', 'Kijk hoe de trommel draait. Koppel op de trommel = kabelkracht × effectieve straal.', { layer: 1, ratio: 12 }, 0.6],
-        ['Kies laag 5', 'Op een grotere straal windt de trommel per omwenteling meer kabel op. De kabelsnelheid stijgt, maar er is meer koppel nodig.', { layer: 5 }, 1.2],
-        ['Lees beide lijnen', 'Vergelijk het benodigde koppel per laag met wat de motor levert. De afstand tussen de lijnen geeft de koppelreserve.', { torque: 35 }, 1.8],
+        ['Hijs vanaf laag 1', 'Kijk hoe de trommel draait. Koppel op de trommel = kabelkracht × effectieve straal.', { layer: 1, ratio: 12 }, 0.6, 'laag-1'],
+        ['Kies laag 5', 'Op een grotere straal windt de trommel per omwenteling meer kabel op. De kabelsnelheid stijgt, maar er is meer koppel nodig.', { layer: 5 }, 1.2, 'laag-5'],
+        ['Lees beide lijnen', 'Vergelijk het benodigde koppel per laag met wat de motor levert. De afstand tussen de lijnen geeft de koppelreserve.', { torque: 35 }, 1.8, 'lijnen-lier'],
       )],
       ['Overbrenging', steps(
-        ['Probeer weinig vertraging', 'Een kleine verhouding vraagt veel koppel aan de motor. Volg het lastblok wanneer het koppel tekortschiet.', { ratio: 4, mass: 220, torque: 43, layer: 3 }, 0.6],
-        ['Verhoog de verhouding', 'De trommel draait langzamer. De tandwielkast kan een groter trommelkoppel overbrengen.', { ratio: 16 }, 0.9],
-        ['Vergelijk de snelheid', 'Het motortoerental bepaalt samen met de verhouding hoe snel de trommel draait. Een lager rendement verlaagt de trekkrachtgrens.', { efficiency: 0.65 }, 1.8],
+        ['Probeer weinig vertraging', 'Een kleine verhouding vraagt veel koppel aan de motor. Volg het lastblok wanneer het koppel tekortschiet.', { ratio: 4, mass: 220, torque: 43, layer: 3 }, 0.6, 'weinig-vertraging'],
+        ['Verhoog de verhouding', 'De trommel draait langzamer. De tandwielkast kan een groter trommelkoppel overbrengen.', { ratio: 16 }, 0.9, 'grotere-verhouding'],
+        ['Vergelijk de snelheid', 'Het motortoerental bepaalt samen met de verhouding hoe snel de trommel draait. Een lager rendement verlaagt de trekkrachtgrens.', { efficiency: 0.65 }, 1.8, 'snelheid-lier'],
       )],
     ],
     limits: 'Enkele kabel, constante laag per rit, kabellaagdikte 2 cm, vaste overbrengingsverhouding en rendement. Je kijkt in de lengterichting van de assen; motor, tandwielkast en trommel zijn naast elkaar getekend. De motor is een vereenvoudigde doorsnede. Koppelvergelijking bij constante snelheid. Geen motorkarakteristiek, zijdelingse winding, rem, kabelsterkte of inschakelstroom.',
@@ -193,14 +193,14 @@ export const labs = {
       'Het tandwiel loopt langs de vaste tandheugel.' : 'Het tegengewicht beweegt tegengesteld aan de kooi.'}`,
     examples: [
       ['Bouwlift', steps(
-        ['Bekijk het klimtandwiel', 'Het tandwiel grijpt in op de vaste tandheugel. De motor tilt de hele massa van kooi en lading.', { drive: 'rack', mass: 200 }, 1],
-        ['Bekijk de snelheid', 'De lift versnelt, rijdt een stuk gelijkmatig en remt af. De grafiek toont de snelheid op elk moment van de rit.', { speed: 1.5 }, 3],
-        ['Daal met dezelfde lading', 'De zwaarte-energie neemt af. Zonder teruglevering verdwijnt afgevoerde mechanische energie als warmte.', {}, 0],
+        ['Bekijk het klimtandwiel', 'Het tandwiel grijpt in op de vaste tandheugel. De motor tilt de hele massa van kooi en lading.', { drive: 'rack', mass: 200 }, 1, 'klimtandwiel'],
+        ['Bekijk de snelheid', 'De lift versnelt, rijdt een stuk gelijkmatig en remt af. De grafiek toont de snelheid op elk moment van de rit.', { speed: 1.5 }, 3, 'snelheid-lift'],
+        ['Daal met dezelfde lading', 'De zwaarte-energie neemt af. Zonder teruglevering verdwijnt afgevoerde mechanische energie als warmte.', {}, 0, 'dalen-bouwlift'],
       )],
       ['Personenlift', steps(
-        ['Even zware kooi en tegengewicht', 'Kooi en tegengewicht wisselen hoogte in gelijke mate. De verandering van de totale zwaarte-energie is dan nul.', { drive: 'traction', mass: 200, counter: 1000 }, 1],
-        ['Verhoog de belading', 'De kooi is nu zwaarder. Tijdens stijgen is extra energie nodig om het verschil in gewicht op te tillen.', { mass: 450 }, 3],
-        ['Daal met teruglevering', 'De dalende kooi drijft bij remmend bedrijf de motor aan. Een deel van die energie komt terug als elektriciteit.', { regen: true }, 0],
+        ['Even zware kooi en tegengewicht', 'Kooi en tegengewicht wisselen hoogte in gelijke mate. De verandering van de totale zwaarte-energie is dan nul.', { drive: 'traction', mass: 200, counter: 1000 }, 1, 'even-zwaar'],
+        ['Verhoog de belading', 'De kooi is nu zwaarder. Tijdens stijgen is extra energie nodig om het verschil in gewicht op te tillen.', { mass: 450 }, 3, 'meer-belading'],
+        ['Daal met teruglevering', 'De dalende kooi drijft bij remmend bedrijf de motor aan. Een deel van die energie komt terug als elektriciteit.', { regen: true }, 0, 'terugleveren'],
       )],
     ],
     limits: 'Ideale grip of tandingrijping, vaste versnelling van 0,8 m/s², kabel en draaiende delen zonder massa. Constant rendement en symmetrische rit. Geen deuren, vanginrichting, tegengewichtcompensatie, stand-byverbruik of echte liftregeling.',

@@ -1,6 +1,8 @@
 import { labs, number, calculate, makeTask, START_HEIGHT, START_TARGET } from './content.js';
 import { draw, drawGraph } from './drawing.js';
 import { lift, FLOOR, clamp } from './model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const sheet = $('#werkblad');
@@ -164,6 +166,7 @@ function renderLesson() {
     <div class="actions wdots" aria-label="Uitlegstappen">${steps.map((s, i) =>
       `<button class="btn sec" type="button" data-step="${i}" aria-label="Stap ${i + 1}: ${s.title}"${config.step === i ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
     <div class="wstep"><h3>${step.title}</h3><p>${step.text}</p></div>
+    ${window.UitlegHulp.html(step.id, HULP, { titel: step.title, laatste: id === ids.at(-1) && config.example === lab().examples.length - 1 && config.step === steps.length - 1 })}
     <div class="actions">
       <button class="btn sec" id="previous-step" type="button"${config.step === 0 ? ' disabled' : ''}>← Vorige</button>
       <button class="btn" id="next-step" type="button"${config.step >= steps.length - 1 ? ' disabled' : ''}>Volgende →</button>
@@ -207,12 +210,31 @@ function renderLesson() {
     }
     $('#autoplay').focus();
   };
+  // Opent een leerling de hulp, dan stopt Speel alles af.
+  for (const button of sheet.querySelectorAll('.uh-knop')) button.addEventListener('click', () => {
+    if (!auto) return;
+    stopLesson();
+    $('#autoplay').textContent = 'Speel alles af';
+    syncTransport();
+  });
+  window.UitlegHulp.koppel({ gaNaar: goToStep });
   sheet.querySelector('.walk').onkeydown = event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const i = clamp(config.step + (event.key === 'ArrowLeft' ? -1 : 1), 0, steps.length - 1);
     selectStep(i, "[data-step='" + i + "']");
   };
+}
+
+// Vanuit een hulptekst of na terugkomst uit een ander lab: open de stap met deze vaste ID.
+function goToStep(stepId) {
+  for (const module of ids) for (const [example, [, steps]] of labs[module].examples.entries()) {
+    const step = steps.findIndex(s => s.id === stepId);
+    if (step < 0) continue;
+    Object.assign(states[module].uitleg, { example, step });
+    navigate(module, 'uitleg');
+    return;
+  }
 }
 
 function stopLesson() {
@@ -654,3 +676,5 @@ const route = () => {
 };
 window.addEventListener('hashchange', route);
 route();
+const resumed = window.UitlegHulp.hervat();
+if (resumed) goToStep(resumed);
