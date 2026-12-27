@@ -751,5 +751,65 @@ ${anim('rk-tegels-verhuizen')}
 ${anim('rk-hellingen')}
 <p>Sinus en cosinus werken net zo: ook een deling van twee zijden die bij elke hoek vastligt.</p>`,
   voorkennis:[{stap:'rk.m.037', tekst:'De stelling van Pythagoras', waarom:'Daar vind je de schuine zijde.'}]
+ },
+ // ---- Tabellen ----
+ 'c.read': {
+  snap:`<p>Een tabel is een rij <b>kaartjes</b>. Wat onder elkaar staat, hoort bij elkaar. Kijk naar deze ijskaart.</p>
+${anim('rk-ijskaart')}
+<p>Vraag je eerst af: in welke rij moet ik zoeken, en in welke rij staat het antwoord?</p>`
+ },
+ 'rk.b.001': {
+  snap:`<p>Een grote tabel is net een <b>kast met vakken</b>. Je hebt twee dingen nodig om iets te vinden.</p>
+${anim('rk-kast')}
+<p>Leg een liniaal of je vinger onder de rij. Dan spring je niet per ongeluk een regel omhoog of omlaag.</p>`,
+  voorkennis:[{stap:'c.read', tekst:'Een tabel aflezen', waarom:'Daar heeft de tabel maar twee rijen.'}]
+ },
+ 'rk.b.002': {
+  snap:`<p>Hoe vind je zeker de grootste? Ga <b>alle kaarten langs</b> en onthoud er steeds één.</p>
+${anim('rk-hoogste-kaart')}
+<p>Voor de kleinste doe je precies hetzelfde. Verschil is altijd: grootste min kleinste.</p>`,
+  voorkennis:[{stap:'rk.b.001', tekst:'Een waarde uit een tabel lezen', waarom:'Eerst moet je de twee getallen goed aflezen.'}]
+ },
+ 'rk.b.003': {
+  snap:`<p>Gegevens ordenen is net als <b>sokken sorteren</b>. En dan natellen of je alles hebt.</p>
+${anim('rk-sokken-tellen')}
+<p>Streep elk antwoord weg zodra je het geturfd hebt. Dan tel je niets dubbel.</p>`
+ },
+ 'c.fill': {
+  snap:`<p>Een rij getallen met een regel is een <b>trap</b>. Elke trede is even hoog.</p>
+${anim('rk-trap-omlaag')}
+<p>Ga je omlaag, dan is de stap negatief. Gewoon doorgaan, ook onder de nul.</p>`
+ },
+ // ---- Groei, machten en omgekeerd evenredig ----
+ 'rk.b.016': {
+  snap:`<p>Elke keer de helft eraf is iets anders dan elke keer evenveel eraf. Kijk naar een <b>stuiterbal</b>.</p>
+${anim('rk-stuiterbal')}
+<p>Reken steeds verder met de nieuwe hoeveelheid, niet met die van het begin.</p>`
+ },
+ 'rk.b.017': {
+  snap:`<p>Kwadraat en wortel horen bij elkaar. Kijk naar <b>vierkanten van tegels</b>: heen en terug.</p>
+${anim('rk-kwadraten')}
+<p>Staat er een getal voor, zoals in 5 × x²? Doe dan eerst het kwadraat en pas daarna keer 5.</p>`
+ },
+ 'rk.b.018': {
+  snap:`<p>Meer mensen, minder voor ieder. Verdeel <b>12 koekjes</b> en kijk wat gelijk blijft.</p>
+${anim('rk-koekjes-delen')}
+<p>Zoek dus eerst wat er in totaal is. Dat getal deel je daarna steeds opnieuw.</p>`
+ },
+ // ---- Patronen en stappenplannen ----
+ 'rk.b.033': {
+  snap:`<p>Hoe vind je de regel van een patroon? Leg het eens met <b>lucifers</b>.</p>
+${anim('rk-lucifers')}
+<p>Kijk naar wat erbij komt, niet alleen naar hoeveel het er zijn. Controleer de regel bij minstens twee stappen.</p>`
+ },
+ 'rk.b.034': {
+  snap:`<p>“Zolang” betekent: eerst kijken, dan doen. Net als bij een <b>emmer</b> die je vult.</p>
+${anim('rk-emmer')}
+<p>Schrijf bij elke ronde op: wat heb ik nu, en mag ik nog door? Zo zie je precies waar het stopt.</p>`
+ },
+ 'rk.b.040': {
+  snap:`<p>De weg met de minste lijnen is niet altijd de kortste. Loop van <b>huis naar school</b>.</p>
+${anim('rk-wandelroute')}
+<p>Schrijf van elke route de som op. Vergelijk pas daarna.</p>`
  }
 };

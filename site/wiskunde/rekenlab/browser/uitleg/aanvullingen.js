@@ -166,9 +166,9 @@ export default {
   uitleg: "Een tabel heeft een rij voor x en een rij voor y. Zoek eerst de x die je nodig hebt. De y staat in dezelfde kolom.",
   voorbeeld: "Bij x = 5 staat in de rij van y het getal 10. Dus bij x = 5 hoort y = 10.",
   stappen: [
-   "Zoek in de bovenste rij x = 5.",
-   "Kijk recht eronder, in de rij van y.",
-   "Daar staat 10. Bij x = 5 hoort y = 10."
+   'Zoek in de bovenste rij x = 5.',
+   'Kijk recht eronder, in de rij van y.',
+   'Daar staat 10. Bij x = 5 hoort y = 10.'
   ]
  },
  'c.interpret': {
@@ -227,23 +227,25 @@ export default {
  },
  'rk.b.016': {
   stappen: [
-   "De hoeveelheid halveert elke dag. De factor is 0,5.",
-   "200 → 100 → 50 → 25.",
-   "In één keer: 200 × 0,5³ = 25 mg na drie dagen."
+   'Na 1 dag is de helft over. De factor is 0,5. 200 × 0,5 = 100 mg.',
+   'Na 2 dagen weer de helft, maar nu van 100: 50 mg.',
+   'Na 3 dagen: 50 × 0,5 = 25 mg.',
+   'In één keer: 200 × 0,5³ = 25 mg.'
   ]
  },
  'rk.b.017': {
   stappen: [
-   "Bij y = 4 × x² reken je eerst het kwadraat uit: 3² = 9.",
-   "Daarna keer 4: 4 × 9 = 36.",
-   "Bij x = 3 hoort y = 36. Bij een kwadratisch verband stijgt y steeds sneller."
+   'Neem y = 2 × x³ en x = 2. Reken eerst de macht uit: 2³ = 2 × 2 × 2 = 8.',
+   'Doe daarna keer 2: y = 2 × 8 = 16.',
+   'Neem y = 2 × √x en x = 4. Een vierkant van 4 tegels heeft zijde 2, dus √4 = 2. Dan y = 2 × 2 = 4.',
+   'Vergelijk. Bij de macht gaat y van 2 naar 16 als x van 1 naar 2 gaat. Bij de wortel gaat y maar van 2 naar 4, ook al gaat x van 1 naar 4.'
   ]
  },
  'rk.b.018': {
   stappen: [
-   "36 meter werk, 3 mensen: ieder 12 meter. 3 × 12 = 36.",
-   "6 mensen: ieder 36 : 6 = 6 meter. 6 × 6 = 36.",
-   "Het product x × y blijft 36. Dat heet omgekeerd evenredig."
+   'Verdeel 36 meter werk over 3 mensen. Ieder krijgt 12 meter: 3 × 12 = 36.',
+   'Verdeel hetzelfde werk over 6 mensen. Ieder krijgt 6 meter: 6 × 6 = 36.',
+   'Twee keer zoveel mensen, dus de helft per persoon. Het product blijft 36. Dat heet omgekeerd evenredig.'
   ]
  },
  'rk.b.035': {
@@ -283,23 +285,24 @@ export default {
  },
  'rk.b.033': {
   stappen: [
-   "Bereken de stappen: 11 − 8 = 3, 14 − 11 = 3, 17 − 14 = 3.",
-   "De regel is: tel steeds 3 op.",
-   "Het volgende getal is 17 + 3 = 20."
+   'Bereken de stappen: 9 − 6 = 3 en 12 − 9 = 3.',
+   'De regel is: tel steeds 3 op. De volgende term is 12 + 3 = 15.',
+   'Pas op met een kort begin. 6 en 9 passen ook bij “keer 1,5”. Dan is de volgende term 13,5. Pas door de 12 of door de regel weet je het zeker.'
   ]
  },
  'rk.b.034': {
   stappen: [
-   "Start met 4. Is 4 kleiner dan 11? Ja. Tel 3 op: 7.",
-   "7 is kleiner dan 11: 10. 10 is kleiner dan 11: 13.",
-   "13 is niet kleiner dan 11. Stop. De uitkomst is 13."
+   'Start met 4. Is 4 kleiner dan 11? Ja. Tel 3 op: 7.',
+   'Is 7 kleiner dan 11? Ja. Tel 3 op: 10.',
+   'Is 10 kleiner dan 11? Ja. Tel 3 op: 13.',
+   'Is 13 kleiner dan 11? Nee. Stop. De uitkomst is 13.'
   ]
  },
  'rk.b.040': {
   stappen: [
-   "Route A–B–D: 4 + 7 = 11 km.",
-   "Route A–C–D: 6 + 3 = 9 km.",
-   "9 km is minder dan 11 km. A–C–D is de kortste route."
+   'Route A–B–D: 4 + 7 = 11 km.',
+   'Route A–C–D: 6 + 3 = 9 km.',
+   '9 km is minder dan 11 km. A–C–D is de kortste route.'
   ]
  },
  'rk.b.023': {
