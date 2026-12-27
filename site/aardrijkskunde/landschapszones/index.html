@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landschapszones en landdegradatie – bodem, erosie en verwoestijning | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/landschapszones/index.html">
+<meta name="description" content="Maak met temperatuur en regen zelf een landschap, houd de bodem op een helling vast en ontdek hoe zout, vee en dooi het land aantasten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage img{object-fit:cover}.stappen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Landschapszones <small>en landdegradatie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=landschapszones">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Voor wie?</b> Bovenbouw vwo; ook goed bruikbaar op havo. De leerling herkent de zes landschapszones, verklaart bodems met klimaat en planten, en legt vormen van landdegradatie uit met oorzaak en gevolg.</p>
+    <p><b>Lesidee.</b> Speel <i>Hoeveel vee kan dit land aan?</i> met de klas. Elk groepje kiest een aantal dieren zonder te weten dat er droogte komt. Bespreek daarna waarom een gemiddelde neerslag zo weinig zegt.</p>
+    <p><b>Landschap en bodem.</b> De verdamping is berekend met de formule van Turc: E = P / √(0,9 + P² / L²), met L = 300 + 25T + 0,05T³. De grenzen tussen de landschappen zijn afgestemd op bekende plaatsen, met afgeronde klimaatcijfers. Bij strenge kou is de formule minder betrouwbaar. Seizoenen ontbreken: daardoor is de subtropische zone hier vooral een temperatuurband.</p>
+    <p><b>Drie bossen.</b> De verdeling over planten, strooisel en bodem volgt het bekende patroon (regenwoud: vooral planten; naaldbos: vooral strooisel). De getallen en de oogst zijn een schets.</p>
+    <p><b>Erosie.</b> Vereenvoudiging van de Universal Soil Loss Equation. Kale grond telt als 1, gras als 0,01 en bos als 0,001 (<a href="https://www.fao.org/4/t1765e/t1765e0e.htm">FAO</a>). Er wordt gerekend met 13 ton per hectare voor 1 mm en 0,1 mm nieuwe bodem per jaar. De formule geldt niet voor geulen en aardverschuivingen.</p>
+    <p><b>Sahel.</b> Eenvoudig model met grasgroei, begrazing en bodemverlies. De regenreeks is verzonnen. Over herstel door boeren in Niger: <a href="https://www.usgs.gov/centers/eros/science/landscape-restoration-and-re-greening">USGS</a>. Over de sterfte van geplante bomen in eerdere projecten: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7060740">PNAS, 2020</a>.</p>
+    <p><b>Zout.</b> Het gewas heeft 700 mm nodig. Geulen benutten in het model 50 procent, beregenen 72 en druppelen 92 procent. Water kruipt in zand 0,5, in leem 1,5 en in klei 2,5 meter op. Dat zijn afgeronde waarden.</p>
+    <p><b>Permafrost.</b> Ongeveer 15 procent van het land op het noordelijk halfrond (<a href="https://climate.mit.edu/explainers/permafrost">MIT Climate Portal</a>), met ongeveer twee keer zoveel koolstof als de dampkring (<a href="https://arctic.noaa.gov/?p=629">NOAA Arctic Report Card</a>). De dieptes in de proef zijn een schets.</p>
+    <p><b>Stof.</b> Per jaar komt naar schatting 22 000 ton fosfor uit de Sahara in het Amazonegebied terecht (<a href="https://www.nasa.gov/missions/calipso/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants">NASA</a>).</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De foto’s zijn verkleind en soms bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
