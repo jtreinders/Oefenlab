@@ -5,6 +5,8 @@ import {voertuigDefs, teken, wielHoek, MATEN} from '../../gedeeld/voertuigen.js'
 import {bereidBeeldVoor, rustigeAchtergrond, beeldDefs, ondergrond, railDetails, voertuigBeeld} from './beeld.js';
 import {beweging, soort, flitsen, stap, getal, leesGetal, klopt} from './model.js';
 import {HELLING, RIJDEN, STILSTAAN, hellingMarkering} from './uitleg-grafiek.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -479,15 +481,15 @@ function vrijTabel() {
    UITLEG – stap voor stap, het beeld speelt mee
    ===================================================================== */
 const WALK = [
-  {t: '1. Een beweging vastleggen', p: 'Met een flitslamp maak je in het donker steeds na dezelfde tijd een foto. Op één foto zie je dan het voertuig op een paar plekken: een <b>stroboscoopfoto</b>. Met een video kan het ook: je kijkt beeld voor beeld terug.', b: ['scooter', {}], g: 'st'},
-  {t: '2. Van foto naar tabel en (s,t)-diagram', p: 'Bij elke foto noteer je de tijd t en de afstand s vanaf de start. Uit die tabel teken je het <b>(s,t)-diagram</b>: de afstand uitgezet tegen de tijd.', b: ['auto', {}], g: 'st'},
-  {t: '3. Gemiddelde snelheid uit de grafiek', p: 'De hoogte van de lijn geeft de <b>plaats</b> aan, niet de snelheid. Lees twee punten van de remmende auto af: op t = 2 s is s = 10 m; op t = 4 s is s = 14 m. Hij rijdt dus 4 m in 2 s. De stippellijn is de gemiddelde helling tussen de punten.<br><span class="formule">v<sub>gem</sub> = Δs / Δt = (14 − 10) / (4 − 2) = 2 m/s</span><br>Omrekenen: 2 × 3,6 = 7,2 km/h. Terug: ÷ 3,6.', b: ['auto', HELLING], g: 'st', eindbeeld: true, caption: 'De blauwe driehoek toont het verschil in tijd en plaats. Gebruik Terugkijken om de twee meetpunten te bekijken.'},
-  {t: '4. Eenparig: constante snelheid', p: 'De foto’s liggen op <b>gelijke afstanden</b>. Bij rijden met constante snelheid loopt de (s,t)-lijn schuin en is de (v,t)-lijn horizontaal. Dan is v op elk moment gelijk aan v<sub>gem</sub>. Een horizontale lijn betekent alleen dat de grootheid op de verticale as niet verandert.', b: ['auto', RIJDEN], g: 'vt', vergelijk: true},
-  {t: '5. Versnelling', p: 'Neemt de snelheid elke seconde evenveel toe, dan is de beweging <b>eenparig versneld</b>. De snelheidstoename per seconde is de versnelling: <span class="formule">a = Δv / t</span>, in m/s². De scooter gaat in 5 s van 0 naar 10 m/s: a = 2 m/s².', b: ['scooter', {}], g: 'vt'},
-  {t: '6. Eenparig versneld rekenen', p: '<span class="formule">v<sub>e</sub> = v<sub>b</sub> + a · t</span><br>De afstand in twee stappen: eerst <span class="formule">v<sub>gem</sub> = (v<sub>b</sub> + v<sub>e</sub>) / 2</span>, dan <span class="formule">s = v<sub>gem</sub> · t</span>. Het (s,t)-diagram is een halve dalparabool. Een karretje op een iets schuine luchtkussenbaan beweegt zo.', b: ['karretje', {}], g: 'st'},
-  {t: '7. De valbeweging', p: 'Zonder luchtweerstand valt alles eenparig versneld met de <b>valversnelling g = 9,8 m/s²</b> (in opgaven 10 m/s²). Zwaar en licht vallen even snel. Kijk: de foto’s komen steeds verder uit elkaar.', b: ['bal', {}], g: 'vt'},
-  {t: '8. Eenparig vertraagd', p: 'Bij remmen neemt de snelheid elke seconde evenveel af. De <b>vertraging</b> is <span class="formule">a = Δv / t</span> met Δv = v<sub>b</sub> − v<sub>e</sub>. <span class="formule">v<sub>e</sub> = v<sub>b</sub> − a · t</span>. Het (s,t)-diagram is een halve bergparabool.', b: ['fietser', {}], g: 'st'},
-  {t: '9. Drie bewegingen, drie grafieken', p: '<div class="drie"><div><b>eenparig</b><br>(s,t): rechte lijn<br>(v,t): horizontaal<br>(a,t): a = 0</div><div><b>versneld</b><br>(s,t): steeds steiler<br>(v,t): rechte lijn omhoog<br>(a,t): boven de as</div><div><b>vertraagd</b><br>(s,t): steeds vlakker<br>(v,t): rechte lijn omlaag<br>(a,t): onder de as</div></div>Wissel onder het beeld tussen (s,t), (v,t) en (a,t).', b: ['fietser', {}], g: 'at'},
+  {id: 'vastleggen', t: '1. Een beweging vastleggen', p: 'Met een flitslamp maak je in het donker steeds na dezelfde tijd een foto. Op één foto zie je dan het voertuig op een paar plekken: een <b>stroboscoopfoto</b>. Met een video kan het ook: je kijkt beeld voor beeld terug.', b: ['scooter', {}], g: 'st'},
+  {id: 'st-diagram', t: '2. Van foto naar tabel en (s,t)-diagram', p: 'Bij elke foto noteer je de tijd t en de afstand s vanaf de start. Uit die tabel teken je het <b>(s,t)-diagram</b>: de afstand uitgezet tegen de tijd.', b: ['auto', {}], g: 'st'},
+  {id: 'gemiddeld', t: '3. Gemiddelde snelheid uit de grafiek', p: 'De hoogte van de lijn geeft de <b>plaats</b> aan, niet de snelheid. Lees twee punten van de remmende auto af: op t = 2 s is s = 10 m; op t = 4 s is s = 14 m. Hij rijdt dus 4 m in 2 s. De stippellijn is de gemiddelde helling tussen de punten.<br><span class="formule">v<sub>gem</sub> = Δs / Δt = (14 − 10) / (4 − 2) = 2 m/s</span><br>Omrekenen: 2 × 3,6 = 7,2 km/h. Terug: ÷ 3,6.', b: ['auto', HELLING], g: 'st', eindbeeld: true, caption: 'De blauwe driehoek toont het verschil in tijd en plaats. Gebruik Terugkijken om de twee meetpunten te bekijken.'},
+  {id: 'eenparig', t: '4. Eenparig: constante snelheid', p: 'De foto’s liggen op <b>gelijke afstanden</b>. Bij rijden met constante snelheid loopt de (s,t)-lijn schuin en is de (v,t)-lijn horizontaal. Dan is v op elk moment gelijk aan v<sub>gem</sub>. Een horizontale lijn betekent alleen dat de grootheid op de verticale as niet verandert.', b: ['auto', RIJDEN], g: 'vt', vergelijk: true},
+  {id: 'versnelling', t: '5. Versnelling', p: 'Neemt de snelheid elke seconde evenveel toe, dan is de beweging <b>eenparig versneld</b>. De snelheidstoename per seconde is de versnelling: <span class="formule">a = Δv / t</span>, in m/s². De scooter gaat in 5 s van 0 naar 10 m/s: a = 2 m/s².', b: ['scooter', {}], g: 'vt'},
+  {id: 'versneld-rekenen', t: '6. Eenparig versneld rekenen', p: '<span class="formule">v<sub>e</sub> = v<sub>b</sub> + a · t</span><br>De afstand in twee stappen: eerst <span class="formule">v<sub>gem</sub> = (v<sub>b</sub> + v<sub>e</sub>) / 2</span>, dan <span class="formule">s = v<sub>gem</sub> · t</span>. Het (s,t)-diagram is een halve dalparabool. Een karretje op een iets schuine luchtkussenbaan beweegt zo.', b: ['karretje', {}], g: 'st'},
+  {id: 'vallen', t: '7. De valbeweging', p: 'Zonder luchtweerstand valt alles eenparig versneld met de <b>valversnelling g = 9,8 m/s²</b> (in opgaven 10 m/s²). Zwaar en licht vallen even snel. Kijk: de foto’s komen steeds verder uit elkaar.', b: ['bal', {}], g: 'vt'},
+  {id: 'vertraagd', t: '8. Eenparig vertraagd', p: 'Bij remmen neemt de snelheid elke seconde evenveel af. De <b>vertraging</b> is <span class="formule">a = Δv / t</span> met Δv = v<sub>b</sub> − v<sub>e</sub>. <span class="formule">v<sub>e</sub> = v<sub>b</sub> − a · t</span>. Het (s,t)-diagram is een halve bergparabool.', b: ['fietser', {}], g: 'st'},
+  {id: 'drie', t: '9. Drie bewegingen, drie grafieken', p: '<div class="drie"><div><b>eenparig</b><br>(s,t): rechte lijn<br>(v,t): horizontaal<br>(a,t): a = 0</div><div><b>versneld</b><br>(s,t): steeds steiler<br>(v,t): rechte lijn omhoog<br>(a,t): boven de as</div><div><b>vertraagd</b><br>(s,t): steeds vlakker<br>(v,t): rechte lijn omlaag<br>(a,t): onder de as</div></div>Wissel onder het beeld tussen (s,t), (v,t) en (a,t).', b: ['fietser', {}], g: 'at'},
 ];
 let W = 0, speelAlles = null;
 function renderUitleg(nieuwBeeld = false) {
@@ -496,12 +498,14 @@ function renderUitleg(nieuwBeeld = false) {
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     ${w.vergelijk ? `<section aria-labelledby="vergelijk-vraag"><p id="vergelijk-vraag"><b>Controleer:</b> In welke grafiek betekent een horizontaal stuk boven nul dat de auto stilstaat?</p><div class="actions"><button type="button" class="btn sec" id="wplaats">Plaats (s,t)</button><button type="button" class="btn sec" id="wsnelheid">Snelheid (v,t)</button></div><div class="fb" id="wvergelijk-fb" aria-live="polite"></div></section>` : ''}
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>De formules</h2><p><span class="formule">v<sub>gem</sub> = Δs / Δt</span> <span class="formule">a = Δv / t</span> <span class="formule">v<sub>e</sub> = v<sub>b</sub> ± a · t</span> <span class="formule">s = v<sub>gem</sub> · t</span></p><p class="small">m/s → km/h: × 3,6 · km/h → m/s: ÷ 3,6 · g = 9,8 m/s² (in opgaven 10 m/s²)</p></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(true); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 9000); }; door(); };
+  UitlegHulp.koppel({gaNaar: id => { const i = WALK.findIndex(x => x.id === id); if (i >= 0) ga(i); }});
   if (w.vergelijk) {
     const vergelijk = plaats => {
       clearTimeout(speelAlles);
@@ -524,10 +528,15 @@ function renderUitleg(nieuwBeeld = false) {
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click(); });
 
+/* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelAlles); });
+
 /* ---------- start ---------- */
+const terugId = UitlegHulp.hervat(), terug = WALK.findIndex(x => x.id === terugId);   // terug van een ander lab
 const h = /^#niveau(\d+)$/.exec(location.hash || '');
 const tabUrl = new URLSearchParams(location.search).get('tab');
-if (h && LEVELS.some(l => l.id === +h[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+h[1]); }
+if (terug >= 0) { W = terug; TAB = 'uitleg'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); render(); }
+else if (h && LEVELS.some(l => l.id === +h[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+h[1]); }
 else { if (tabUrl && ['oefen', 'vrij', 'uitleg'].includes(tabUrl)) { TAB = tabUrl; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); } zetBeeld('scooter'); render(); }
 window.Bewegingslab = {zetBeeld, speel, toestand: () => ({TAB, P: P && {key: P.key, t: P.t, vb: P.vb, a: P.a, dt: P.dt}, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), maak: MAAK, LEVELS, kiesTab};
 
