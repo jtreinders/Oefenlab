@@ -5,7 +5,8 @@ import { PROCES, proces, venster } from '../processen.js';
 import { STELSEL, SENS, MOT, SCH, HUID, KNIE, KNIEMAAT, kniebanen, been, merg, reeks, zenuw, cellijf, brein, oog, hartje } from './processen.js';
 import { klem, F, meng, INK, TAU, ovaal, vlak, label, zweef, doorzicht, rond, maat } from '../tekenhulp.js';
 import { regelkring } from '../../gedeeld/regelkring.js';
-Object.assign(PROCES, STELSEL);
+import { BELONING } from './beloning.js';
+Object.assign(PROCES, STELSEL, BELONING);
 let SNEE = null;
 export function laadSnee() { return new Promise(r => { const i = new Image(); i.onload = () => { SNEE = i; r(); }; i.onerror = r; setTimeout(r, 4000); i.src = new URL('foto/doorsnede.webp', import.meta.url).href; }); }
 const letter = (g, l, x, y) => { g.bol(x, y, 13, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5.5, { uitlijn: 'center', grootte: 15 }); };
