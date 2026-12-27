@@ -307,37 +307,37 @@ export default {
  },
  'rk.b.023': {
   stappen: [
-   "De sector is 72° van de hele cirkel van 360°.",
-   "72 : 360 = 0,20 = 20%.",
-   "Bij 150 keuzes hoort bij deze sector 0,20 × 150 = 30."
+   'De hele cirkel is 360°. Een sector van 72° past er 5 keer in.',
+   '72 : 360 = 0,20. De sector is 20% van het geheel.',
+   'Bij 150 keuzes hoort bij deze sector 0,20 × 150 = 30.'
   ]
  },
  'rk.b.024': {
   stappen: [
-   "Wat is je doel? Het aantal boeken per genre vergelijken.",
-   "Aantallen vergelijken: kies een staafdiagram.",
-   "Wil je het deel van het geheel laten zien? Kies dan een cirkeldiagram."
+   'Wat is je doel? Het aantal boeken per genre vergelijken.',
+   'Aantallen vergelijken: kies een staafdiagram. Je ziet meteen welke staaf de langste is.',
+   'Wil je het deel van het geheel laten zien? Kies dan een cirkeldiagram.'
   ]
  },
  'rk.b.025': {
   stappen: [
-   "Lees de echte getallen af: 98 en 102 bezoekers.",
-   "De as begint bij 96. Daardoor lijkt de ene staaf drie keer zo hoog.",
-   "Het echte verschil is 102 − 98 = 4 bezoekers."
+   'Lees de echte getallen af: 98 en 102 bezoekers.',
+   'De as begint bij 96. Daardoor lijkt de ene staaf drie keer zo hoog.',
+   'Laat de as bij 0 beginnen en ze zijn bijna gelijk. Het echte verschil is 102 − 98 = 4 bezoekers.'
   ]
  },
  'rk.b.027': {
   stappen: [
-   "Groep 1: 4 lopers × 12 minuten = 48 minuten.",
-   "Groep 2: 6 lopers × 15 minuten = 90 minuten.",
-   "Samen 48 + 90 = 138 minuten voor 10 lopers. 138 : 10 = 13,8 minuten."
+   'Groep 1: 4 lopers × 12 minuten = 48 minuten.',
+   'Groep 2: 6 lopers × 15 minuten = 90 minuten.',
+   'Samen 48 + 90 = 138 minuten voor 10 lopers. 138 : 10 = 13,8 minuten. Dat ligt dichter bij 15 dan bij 12, want groep 2 is groter.'
   ]
  },
  'rk.b.029': {
   stappen: [
-   "Reeks A: 5, 6, 8, 9, 22. Grootste min kleinste: 22 − 5 = 17.",
-   "Reeks B: 6, 7, 8, 9, 10. Spreidingsbreedte: 10 − 6 = 4.",
-   "Allebei mediaan 8. Maar reeks A ligt veel verder uit elkaar."
+   'Reeks A: 5, 6, 8, 9, 22. Grootste min kleinste: 22 − 5 = 17.',
+   'Reeks B: 6, 7, 8, 9, 10. Spreidingsbreedte: 10 − 6 = 4.',
+   'Allebei hebben ze mediaan 8. Maar reeks A ligt veel verder uit elkaar.'
   ]
  }
 };
