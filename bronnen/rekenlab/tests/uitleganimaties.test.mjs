@@ -108,6 +108,29 @@ test('kommagetallen en negatieve getallen: aantallen en plekken kloppen', () => 
  assert.equal(n(B('rk.m.009')[4], /^g\d/), 8);
 });
 
+test('machten, schatten en meten: aantallen en maten in het beeld kloppen', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id);
+ assert.deepEqual([2, 3, 4, 5].map(i => n(B('rk.g.047')[i], /^h\d/)), [3, 9, 27, 81]);
+ assert.deepEqual([6, 7].map(i => n(B('rk.g.047')[i], /^z\d/)), [6, 36]);
+ assert.deepEqual([0, 1, 2, 3].map(i => n(B('rk.g.048')[i], /^h\d/)), [29, 29, 29, 29]);
+ assert.equal(n(B('rk.g.048')[3], /^hl\d/) + 29, 36);
+ assert.equal(B('rk.g.049')[7].items.map(it => it).filter(it => it.id !== 'k5').sort((a, b) => a.x - b.x).map(it => it.t).join(''), '0,0000189');
+ assert.equal(B('rk.g.049')[4].items.filter(it => it.id !== 'k3').sort((a, b) => a.x - b.x).map(it => it.t).join(''), '1890000');
+ assert.equal(n(B('rk.g.050')[3], /^d\d/) * 1000, 12000);
+ [1, 2, 3, 4, 5].forEach(i => assert.equal(n(B('rk.g.052')[i], /^f\d/), 36));
+ assert.deepEqual([2, 4].map(i => n(B('rk.g.053')[i], /^kg\d/)), [21, 20]);
+ assert.deepEqual(A('rk-bacterie').map((s, k) => n(s, new RegExp(`^r${k}-`))), [1, 2, 4, 8, 16]);
+ A('rk-vierkant').forEach(s => assert.equal(n(s, /^t\d/), 16));
+ assert.deepEqual([n(A('rk-tientjes')[1], /^b\d/), n(A('rk-tientjes')[3], /^h\d/)], [60, 6]);
+ A('rk-rekening').forEach(s => assert.equal(n(s, /^m\d/), 20));
+ A('rk-busjes').forEach(s => assert.equal(n(s, /^l\d/), 26));
+ // Meetprecisie: de banden staan op 12,45 – 12,75 – 13,25 – 13,55 g.
+ const s = B('rk.m.010')[5], x = v => item(s, 'as-0').x1 + (v - 12) * (item(s, 'as-4').x1 - item(s, 'as-0').x1) / 2, dicht = (a, b) => assert.ok(Math.abs(a - b) < 1e-6);
+ dicht(item(s, 'il').x, x(12.45)); dicht(item(s, 'l').x, x(12.75)); dicht(item(s, 'r').x + item(s, 'r').b, x(13.25)); dicht(item(s, 'ir').x + item(s, 'ir').b, x(13.55));
+ const o = B('rk.m.041')[5], breed = id => item(o, id).b; dicht((breed('g1') + breed('x1') + breed('g2') + breed('x2')) / (breed('h1') + breed('h2')), 1536 / 1500);
+ const v = A('rk-1024')[3].items.find(it => it.id === 'veld'); assert.equal(Math.round(v.b / 5.6) * Math.round(v.h / 5.6), 1024);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

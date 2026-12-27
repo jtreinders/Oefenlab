@@ -527,6 +527,13 @@ function thermometer(it){
  return s + '</g>';
 }
 
+// Een vat met vloeistof: beker, of fles met een hals (nek:1). v = 0 tot 1: hoe vol het lijf is. x = midden, y = onderkant.
+function vat(it){
+ const {x=60,y=180,b=50,h=100,v=0,nek=0,tint=1,zicht=1} = it, l = x - b / 2, n = b * .32, s1 = h * .2, s2 = h * .14;
+ const d = nek ? `M${r(l)} ${r(y)} v${r(-h)} l${r((b - n) / 2)} ${r(-s1)} v${r(-s2)} h${r(n)} v${r(s2)} l${r((b - n) / 2)} ${r(s1)} v${r(h)} z` : `M${r(l)} ${r(y - h)} V${r(y)} H${r(l + b)} V${r(y - h)}`;
+ return `<g opacity="${r2(zicht)}">${v > .001 ? `<rect class="sb-stukvul${tintklas(tint)}" x="${r(l + 1)}" y="${r(y - h * v)}" width="${r(b - 2)}" height="${r(h * v)}"/>` : ''}<path class="sb-rand" d="${d}" style="stroke-width:3" stroke-linejoin="round"/></g>`;
+}
+
 // Een poppetje, met of zonder bril.
 function poppetje(it){
  const {x=0,y=0,maat=1,bril=0,kleur=0,tint=1,zicht=1} = it;
@@ -534,7 +541,7 @@ function poppetje(it){
  return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul${tintklas(tint)}" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
 }
 
-export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, hop, thermometer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
+export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, hop, thermometer, vat, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
@@ -562,7 +569,7 @@ const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...
 
 // Waarden die een item heeft als ze er niet bij staan. Zonder deze lijst springt zo'n waarde pas aan het eind van de overgang.
 const VORM = {tint:1, rand:1, wit:1}, LETTERS = {vlak:0, nadruk:false, grootte:22};
-const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, hop:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
+const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, hop:{tint:1}, vat:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
 function mengItem(a, b, t){
  const van = {...STANDAARD[a.soort], ...a}, naar = {...STANDAARD[b.soort], ...b}, uit = mengWaarde(van, naar, t);
  // Kleuren lopen niet in elkaar over: halverwege wisselen ze.

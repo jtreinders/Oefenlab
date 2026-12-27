@@ -236,5 +236,68 @@ ${anim('rk-patroon-min')}
   snap:`<p>Reken je bij een verschil van −2 naar 5 snel 5 − 2 = 3? Denk aan een <b>lift</b>. Die moet eerst nog uit de kelder komen.</p>
 ${anim('rk-lift')}
 <p>Liggen beide getallen aan <b>dezelfde</b> kant van nul? Dan ga je niet over nul heen en trek je ze van elkaar af.</p>`
+ },
+ // ---- Machten, wortels en grote getallen ----
+ 'rk.g.047': {
+  snap:`<p>Is 2³ gelijk aan 2 × 3? Nee. Kijk naar een <b>bacterie</b> die zich steeds in tweeën deelt.</p>
+${anim('rk-bacterie')}
+<p>De exponent is dus geen getal waarmee je keer doet. Hij telt <b>hoe vaak</b> je het doet.</p>`
+ },
+ 'rk.g.048': {
+  snap:`<p>Een wortel is geen helft. Denk aan <b>tegels</b> die je in een vierkant legt. De wortel is hoeveel tegels er op één rij liggen.</p>
+${anim('rk-vierkant')}
+<p>Lukt het net niet met een vierkant? Dan ligt de wortel tussen twee hele getallen in.</p>`
+ },
+ 'rk.g.049': {
+  snap:`<p>Zet je bij 2,3 duizend drie nullen achter 23? Dan krijg je 23 000. Kijk of dat kan met <b>blokken</b>.</p>
+${anim('rk-duizendblok')}
+<p>Schat altijd even: 2,3 duizend moet tussen 2000 en 3000 liggen.</p>`
+ },
+ // ---- Schatten en rekenmachine ----
+ 'rk.g.050': {
+  snap:`<p>Bij 20 × 30 raak je snel een nul kwijt. Denk aan <b>briefjes van 10</b>.</p>
+${anim('rk-tientjes')}
+<p>Tientallen keer tientallen worden dus <b>honderdtallen</b>: 2 × 3 = 6 honderdtallen.</p>`
+ },
+ 'rk.g.051': {
+  snap:`<p>Vraag je eerst af: wil ik het <b>ongeveer</b> weten of <b>precies</b>? Kijk naar je boodschappen.</p>
+${anim('rk-genoeg-geld')}
+<p>Dezelfde prijzen, maar een andere vraag. Daarom kies je ook een andere aanpak.</p>`
+ },
+ 'rk.g.052': {
+  snap:`<p>Waarom zijn die haakjes zo belangrijk? Kijk wat er gebeurt als vier vrienden de <b>rekening</b> delen.</p>
+${anim('rk-rekening')}
+<p>Een rekenmachine weet niet wat jij bedoelt. Met haakjes vertel je wat bij elkaar hoort.</p>`
+ },
+ 'rk.g.053': {
+  snap:`<p>Soms moet je juist naar <b>boven</b> afronden, ook als er ,25 staat. Kijk naar deze busjes.</p>
+${anim('rk-busjes')}
+<p>Vraag je steeds af: wat gaat er mis als ik te weinig heb? En wat als ik te veel heb?</p>`
+ },
+ // ---- Meten en eenheden ----
+ 'rk.m.001': {
+  snap:`<p>Haal je grootheid en eenheid door elkaar? De <b>grootheid</b> is wat je meet. De <b>eenheid</b> staat achter het getal.</p>
+${anim('rk-sporter')}
+<p>Vraag je bij een getal steeds af: 48 <b>wat</b>? Zonder eenheid weet niemand wat je bedoelt.</p>`
+ },
+ 'rk.m.002': {
+  snap:`<p>Schatten is geen gokken. Je zoekt iets waarvan je de maat <b>al kent</b> en je kijkt hoe vaak dat past.</p>
+${anim('rk-deuren')}
+<p>Onthoud een paar maten van jezelf: je grote stap, de breedte van je hand, je eigen lengte.</p>`
+ },
+ 'rk.m.008': {
+  snap:`<p>Niet elk streepje is 1. Zie een schaal als een <b>trap</b>. Je telt hoe vaak je omhoog stapt.</p>
+${anim('rk-trap')}
+<p>Tel dus de stappen en niet de streepjes. Tel daarna altijd na of je op het volgende getal uitkomt.</p>`
+ },
+ 'rk.m.010': {
+  snap:`<p>Waarom reken je met een <b>halve</b> stap? Leg een potlood langs een liniaal.</p>
+${anim('rk-potlood')}
+<p>Is het verschil groter dan een halve stap? Dan ligt een ander streepje dichterbij en lees je iets anders af.</p>`
+ },
+ 'rk.m.041': {
+  snap:`<p>Waar komt dat rare getal <b>1024</b> vandaan? Kijk wat er gebeurt als je steeds verdubbelt.</p>
+${anim('rk-1024')}
+<p>1000 is handig voor mensen. 1024 past bij hoe een computer telt.</p>`
  }
 };

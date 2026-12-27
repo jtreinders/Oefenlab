@@ -26,30 +26,39 @@ export default {
  },
  'rk.m.001': {
   stappen: [
-   'Wat wil je weten? Hoeveel water er in een kan past.',
-   'Dat is de grootheid inhoud.',
-   'Een eenheid bij inhoud is liter (L) of milliliter (mL).'
+   'Wat wil je weten? Hoeveel sap er in de fles past.',
+   'Zoek daar een grootheid bij. Wil je de lengte weten, het gewicht of de inhoud?',
+   'Hoeveel erin past, heet de inhoud.',
+   'Kies nu een eenheid. Niet elke eenheid past: met cm meet je lengte en met kg gewicht.',
+   'Bij inhoud hoort liter (L). Voor een klein flesje kun je ook milliliter (mL) nemen.'
   ]
  },
  'rk.m.002': {
   stappen: [
-   'Je schat hoe lang een gang is.',
-   'Een grote stap is ongeveer 1 meter. Dat is je referentiemaat.',
-   'Je telt 12 grote stappen. De gang is ongeveer 12 meter.'
+   'Zoek een bekende maat voor inhoud. In een glas past ongeveer 250 mL. Dat is je referentiemaat.',
+   'Giet het eerste glas in de kan.',
+   'Ga door tot de kan vol is. Er passen 4 glazen in.',
+   '4 × 250 = 1000 mL. De kan bevat dus ongeveer 1000 mL.',
+   'Bij lengte werkt het net zo. Een grote stap is ongeveer 1 meter.',
+   'Tel de stappen. Je zet er 12, dus de gang is ongeveer 12 meter.'
   ]
  },
  'rk.m.008': {
   stappen: [
-   'Zoek twee streepjes met een getal: 20 mL en 30 mL.',
-   'Daartussen zijn 5 ruimtes. Eén stap is (30 − 20) : 5 = 2 mL.',
-   'De pijl staat 3 stappen na 20: 20 + 3 × 2 = 26 mL.'
+   'Zoek twee streepjes met een getal, vlak bij de pijl: 20 mL en 30 mL.',
+   'Tel de ruimtes daartussen, niet de streepjes. Het zijn er 5.',
+   'Van 20 naar 30 is 10 mL. Verdeel dat over 5 ruimtes: 10 : 5 = 2 mL per stap.',
+   'Tel verder vanaf 20, tot aan de pijl: 22, 24, 26.',
+   'Dat zijn 3 stappen: 20 + 3 × 2 = 26 mL.'
   ]
  },
  'rk.m.041': {
   stappen: [
-   'Bij KiB hoort 1 KiB = 1024 B. Dat is de binaire afspraak.',
-   'Bij kB hoort 1 kB = 1000 B. Dat is de decimale afspraak.',
-   '8 KiB = 8 × 1024 = 8192 B. Dat is meer dan 8 kB = 8000 B.'
+   'Begin met GB. Daar is elke stap een factor 1000: 1 GB = 1000 MB.',
+   'De halve GB is 500 MB. Dus 1,5 GB = 1,5 × 1000 = 1500 MB.',
+   'Nu GiB. Daar is elke stap een factor 1024: 1 GiB = 1024 MiB. Dat zijn er 24 meer dan 1000.',
+   'De halve GiB is 512 MiB. Dus 1,5 GiB = 1,5 × 1024 = 1536 MiB.',
+   'Let dus op de letter i. Bij kB, MB en GB reken je met 1000. Bij KiB, MiB en GiB reken je met 1024.'
   ]
  },
  'rk.m.015': {
