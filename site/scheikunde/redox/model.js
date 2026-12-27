@@ -107,11 +107,16 @@ export const deeltjesVan = ids => [...new Set([...ids.flatMap(id => oplossing(id
 const magVoorwaarde = (h, d) => !h.voorwaarde || (h.voorwaarde === 'zuur' ? d.includes('H⁺') : !d.includes('H⁺'));
 export const kanOx = (h, d) => d.includes(h.ox) && magVoorwaarde(h, d) && (h.voorwaarde !== 'niet-zuur' || h.ox !== 'MnO₄⁻' || true);
 /* Een reductor uit een zuur-halfreactie heeft zelf geen H⁺ nodig: SO₂ en H₂O₂ doen ook zonder zuur mee.
-   Uitzondering is water: dat rekent het lab alleen in zuur milieu als reductor (besluit JT 27-12-2026).
-   Anders zou chloorwater volgens de tabel met water zelf reageren, en dat gaat in de praktijk heel langzaam. */
-export const kanRed = (h, d) => d.includes(h.red) && (h.voorwaarde === 'zuur' && h.red !== 'H₂O' ? true : magVoorwaarde(h, d));
+   Uitzondering is water: dat laat het lab weg als reductor (besluit JT 27-12-2026, #2531), behalve bij F₂.
+   Anders zouden chloorwater en aangezuurd permanganaat volgens de tabel met water zelf reageren, en dat gaat in de praktijk heel langzaam. */
+export const kanRed = (h, d) => d.includes(h.red) && (h.red === 'H₂O' ? d.includes('F₂') : h.voorwaarde === 'zuur' || magVoorwaarde(h, d));
 /* staat water als reductor in de tabel onder deze oxidator, terwijl het lab die reactie weglaat? */
-export const waterWeggelaten = b => !!b.ox && !b.d.includes('H⁺') && b.ox.ox !== 'H₂O' && b.ox.E0 > TABEL.find(h => h.red === 'H₂O' && h.ox === 'O₂').E0;
+const V_WATER = TABEL.find(h => h.red === 'H₂O' && h.ox === 'O₂').E0;
+export const waterWeggelaten = b => !!b.ox && b.ox.ox !== 'F₂' && b.ox.E0 > V_WATER && !(b.red && b.red.E0 < V_WATER);
+/* Ag⁺ met een halogenide-ion geeft een neerslag. Bij jodide voorspelt de tabel ook een redoxreactie (2 Ag⁺ + 2 I⁻ → 2 Ag + I₂),
+   maar in de proef zie je alleen het neerslag: het lab laat die redoxreactie weg (#2531). */
+const NEERSLAG = {'I⁻': ['AgI', 'geel'], 'Br⁻': ['AgBr', 'lichtgeel'], 'Cl⁻': ['AgCl', 'wit']};
+export function neerslag(d) { const ion = d.includes('Ag⁺') && Object.keys(NEERSLAG).find(i => d.includes(i)); return ion ? {ion, zout: NEERSLAG[ion][0], kleur: NEERSLAG[ion][1], vgl: `Ag⁺ + ${ion} → ${NEERSLAG[ion][0]}`} : null; }
 export function rolVan(f) {
   const ox = TABEL.some(h => h.ox === f), red = TABEL.some(h => h.red === f);
   return ox && red ? 'beide' : ox ? 'oxidator' : red ? 'reductor' : 'geen';
@@ -137,8 +142,9 @@ export function totaal(ox, red) {
 export function beoordeel(d) {
   const oxen = TABEL.filter(h => kanOx(h, d)), reds = TABEL.filter(h => kanRed(h, d));
   const ox = oxen.reduce((b, h) => !b || h.E0 > b.E0 ? h : b, null), red = reds.reduce((b, h) => !b || h.E0 < b.E0 ? h : b, null);
-  const verloopt = !!(ox && red && ox.E0 > red.E0 && ox !== red);
-  return {d, oxen, reds, ox, red, verloopt, dV: ox && red ? ox.E0 - red.E0 : null, tot: verloopt ? totaal(ox, red) : null};
+  const ns = neerslag(d), doorNeerslag = !!(ns && ox && red && ox.ox === 'Ag⁺' && red.red === ns.ion && ox.E0 > red.E0);   // het neerslag gaat vóór
+  const verloopt = !!(ox && red && ox.E0 > red.E0 && ox !== red) && !doorNeerslag;
+  return {d, oxen, reds, ox, red, verloopt, neerslag: ns, doorNeerslag, dV: ox && red ? ox.E0 - red.E0 : null, tot: verloopt ? totaal(ox, red) : null};
 }
 
 /* =====================================================================
@@ -186,7 +192,7 @@ export function totaalOpties(b) {
   void opgeteld;
   if (b.tot.weggestreept) fout.add(b.tot.ruw);
   fout.add(`${zijde(b.tot.rechts)} → ${zijde(b.tot.links)}`);             // omgekeerd
-  const ander = TABEL.find(h => h !== b.red && h.red !== b.red.red && kanRed(h, b.d) && h.E0 < b.ox.E0);
+  const ander = TABEL.find(h => h !== b.red && h.red !== b.red.red && (kanRed(h, b.d) || (h.red === 'H₂O' && b.red.E0 < V_WATER && magVoorwaarde(h, b.d))) && h.E0 < b.ox.E0);   // water blijft een goede afleider
   if (ander) fout.add(totaal(b.ox, ander).vgl);
   fout.delete(goed);
   return {goed, opties: hussel([goed, ...[...fout].slice(0, 3)])};
