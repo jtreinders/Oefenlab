@@ -667,7 +667,7 @@ const WALK = {
       b: {soort: 'ff', type: 'D', q: 0, x: {D: 1}, verberg: false}},
     {id: 'dt-flipflops', t: '6. D, T en JK', p: '**D**: Q wordt D. **T**: bij T = 1 klapt Q om. **JK**: J zet, K wist, J = K = 1 klapt om. De **SR-latch** mag niet S = R = 1 krijgen.',
       b: {soort: 'ff', type: 'JK', q: 0, x: {J: 1, K: 1}, verberg: false}},
-    {id: 'dt-tellers', t: '7. Tellers', p: 'Zet T-flipflops met T = 1 achter elkaar. **QA** klapt bij elke puls om, **QB** bij elke tweede, **QC** bij elke vierde. Samen tellen ze binair: 000, 001, 010, …',
+    {id: 'dt-tellers', t: '7. Tellers', p: 'Geef alle T-flipflops dezelfde klok. **QA** krijgt T = 1 en klapt bij elke puls om. **QB** krijgt T = QA en klapt dus bij elke tweede puls om. **QC** krijgt T = QA·QB: bij elke vierde puls. Samen tellen ze binair: 000, 001, 010, …',
       b: {soort: 'teller', bits: 3, start: 0, pulsen: 8, mod: 8, op: true, verberg: false}},
     {id: 'dt-toestandsmachine', t: '8. Toestandsmachines', p: 'Een **toestandsmachine** onthoudt in welke toestand hij is. Bij elke klokpuls kiest hij met de invoer de volgende toestand. Deze machine geeft 1 als hij twee enen achter elkaar ziet.',
       b: {soort: 'fsm', fsm: Q.MACHINES[0], huidig: 'S2', invoer: [0, 1, 1], verberg: false}},
