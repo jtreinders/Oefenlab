@@ -16857,9 +16857,33 @@
     ]
   },
   {
-    "id": "hulpknoppen-techniek-ronde-11",
+    "id": "hulpknoppen-techniek-ronde-10",
     "publicatiedatum": null,
     "titel": "Hulpknoppen bij nog zes onderdelen van Techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Verbrandingsmotoren, Stoom en warmte, Warmtepomp en koelkast, Lassen, Besturen met een PLC en Logische schakelingen staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2553
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/uitleghulp.js",
+      "techniek/stoomlab/uitleghulp.js",
+      "techniek/warmtepomplab/uitleghulp.js",
+      "techniek/laslab/uitleghulp.js",
+      "techniek/plclab/uitleghulp.js",
+      "techniek/logische-schakelingen/uitleghulp-basis.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ronde-11",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij Turbines, Perslucht, Trein en meer techniek",
     "omschrijving": "Snap je een stap in de uitleg niet? Bij Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten en 3D-printen en Trein en spoor staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie.",
     "vak": null,
     "lab": null,

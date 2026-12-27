@@ -150,6 +150,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {refrigeration,cyclePanel,updateCyclePanel} from './koelkring.js';
 import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 import {valveImage,circuitImage,modeExplanation} from './vierwegklep.js';
@@ -634,20 +636,20 @@ function onderzoekWarmtepomp(t) {
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. Warmte omhoog pompen',x:'warmtepomp',energie:true,p:'Warmte stroomt vanzelf van warm naar koud. Een <b>warmtepomp</b> laat warmte de andere kant op gaan: van de koude buitenlucht naar het warme huis. Net zoals een waterpomp water omhoog pompt. Dat kost energie: de <b>compressor</b> gebruikt elektriciteit.'},
-  {t:'2. Het koudemiddel',x:'warmtepomp',namen:true,p:'In de buizen stroomt een <b>koudemiddel</b>, bijvoorbeeld propaan. Het kookt al bij een heel lage temperatuur. Het gaat steeds rond door vier onderdelen: <b>verdamper</b>, <b>compressor</b>, <b>condensor</b> en <b>expansieventiel</b>.'},
-  {t:'3. De verdamper',x:'warmtepomp',markeer:'verdamper',p:'In de verdamper is het koudemiddel kouder dan de buitenlucht. Het <b>verdampt</b>. Verdampen kost warmte. Die warmte haalt het uit de buitenlucht. Zelfs lucht van 0 °C bevat nog veel warmte.'},
-  {t:'4. De compressor',x:'warmtepomp',markeer:'compressor',p:'De compressor <b>perst de damp samen</b>. Daardoor stijgen de druk en de temperatuur. De damp wordt heter dan het water van de verwarming. Hiervoor is <b>elektrische energie</b> nodig: W.'},
-  {t:'5. De condensor',x:'warmtepomp',markeer:'condensor',p:'In de condensor geeft de hete damp warmte af aan het water van de verwarming. De damp <b>condenseert</b> tot vloeistof. Bij condenseren komt dezelfde warmte vrij als bij verdampen nodig was.'},
-  {t:'6. Het expansieventiel',x:'warmtepomp',markeer:'expansieventiel',p:'De warme vloeistof gaat door een nauwe opening: het <b>expansieventiel</b>. De druk valt weg. Een deel verdampt meteen en het koudemiddel wordt heel koud. Nu kan het in de verdamper weer warmte opnemen.'},
-  {t:'7. Druk bepaalt het kookpunt',x:'warmtepomp',namen:true,p:'Hoe hoger de druk, hoe hoger het <b>kookpunt</b>. Propaan kookt bij 1 bar al bij −42 °C. In de verdamper is de druk laag: het koudemiddel kookt daar onder de temperatuur van de buitenlucht. In de condensor is de druk hoog: daar condenseert het pas boven de temperatuur van het verwarmingswater. Kijk naar de temperaturen en drukken in het beeld.'},
-  {t:'8. Oververhitting en onderkoeling',x:'warmtepomp',namen:true,p:'Uit de verdamper komt de damp een paar graden warmer dan zijn kookpunt: <b>oververhitting</b>. Zo komen er geen druppels in de compressor; die kan geen vloeistof samenpersen. Uit de condensor komt de vloeistof een paar graden kouder dan het kookpunt: <b>onderkoeling</b>. Zo komt er geen damp in het expansieventiel. De <b>filterdroger</b> houdt vocht en vuil uit de kringloop.'},
-  {t:'9. De energiebalans',x:'warmtepomp',energie:true,p:'Alle energie die erin gaat, komt er aan de warme kant weer uit: <span class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></span>. Het huis krijgt dus méér warmte dan er stroom in gaat. De rest komt uit de buitenlucht.'},
-  {t:'10. De COP',x:'warmtepomp',energie:true,p:'De <b>COP</b> (coefficient of performance) zegt hoeveel nuttige warmte je krijgt per joule elektrische energie. Bij verwarmen: <span class="formule">COP = Q<sub>warm</sub> : W</span>. Een COP van 4 betekent: 1 kJ stroom geeft 4 kJ warmte. Een elektrische kachel heeft COP 1.'},
-  {t:'11. Hoe kleiner het verschil, hoe beter',x:'warmtepomp',cop:true,p:'Hoe groter het temperatuurverschil tussen de koude en de warme kant, hoe harder de compressor moet werken. De hoogst haalbare COP is <span class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</span>, in kelvin. Daarom werkt een warmtepomp het best met lauw water (vloerverwarming) en minder goed als het hard vriest.'},
-  {t:'12. Koelkast en airco',x:'koelkast',energie:true,namen:true,p:'Een <b>koelkast</b> is dezelfde kringloop. De verdamper zit binnen in de koelkast, de condensor achterop. Nu is de warmte uit de <b>koude</b> kant nuttig: <span class="formule">COP = Q<sub>koud</sub> : W</span>. Een <b>airco</b> werkt net zo: de verdamper zit binnen en de condensor buiten. Draai je de stroming om, dan verwarmt de airco.'},
-  {t:'13. Omdraaien en ontdooien',x:'airco',namen:true,p:'Een omkeerbare airco heeft een <b>vierwegklep</b>. De compressor blijft in dezelfde richting werken, maar de klep verbindt de pers- en zuigzijde met de andere warmtewisselaar. Bij verwarmen wordt de binnenunit de condensor. Een luchtwarmtepomp kan zo ook tijdelijk <b>ontdooien</b>: de hete damp gaat dan naar de buitenunit en smelt het ijs. Gebruik de knoppen bij de doorsnede om beide normale klepstanden te vergelijken.'},
-  {t:'14. Veilig werken',x:'warmtepomp',p:'Propaan is een goed koudemiddel, maar het is <b>brandbaar</b>. Daarom zit er maar een kleine hoeveelheid in, staat het deel met propaan vaak buiten, en mag alleen een erkende monteur de kringloop openen. Oudere koudemiddelen zijn niet brandbaar, maar wel sterke broeikasgassen als ze weglekken.'},
+  {id:'omhoog-pompen',t:'1. Warmte omhoog pompen',x:'warmtepomp',energie:true,p:'Warmte stroomt vanzelf van warm naar koud. Een <b>warmtepomp</b> laat warmte de andere kant op gaan: van de koude buitenlucht naar het warme huis. Net zoals een waterpomp water omhoog pompt. Dat kost energie: de <b>compressor</b> gebruikt elektriciteit.'},
+  {id:'koudemiddel',t:'2. Het koudemiddel',x:'warmtepomp',namen:true,p:'In de buizen stroomt een <b>koudemiddel</b>, bijvoorbeeld propaan. Het kookt al bij een heel lage temperatuur. Het gaat steeds rond door vier onderdelen: <b>verdamper</b>, <b>compressor</b>, <b>condensor</b> en <b>expansieventiel</b>.'},
+  {id:'verdamper',t:'3. De verdamper',x:'warmtepomp',markeer:'verdamper',p:'In de verdamper is het koudemiddel kouder dan de buitenlucht. Het <b>verdampt</b>. Verdampen kost warmte. Die warmte haalt het uit de buitenlucht. Zelfs lucht van 0 °C bevat nog veel warmte.'},
+  {id:'compressor',t:'4. De compressor',x:'warmtepomp',markeer:'compressor',p:'De compressor <b>perst de damp samen</b>. Daardoor stijgen de druk en de temperatuur. De damp wordt heter dan het water van de verwarming. Hiervoor is <b>elektrische energie</b> nodig: W.'},
+  {id:'condensor',t:'5. De condensor',x:'warmtepomp',markeer:'condensor',p:'In de condensor geeft de hete damp warmte af aan het water van de verwarming. De damp <b>condenseert</b> tot vloeistof. Bij condenseren komt dezelfde warmte vrij als bij verdampen nodig was.'},
+  {id:'expansieventiel',t:'6. Het expansieventiel',x:'warmtepomp',markeer:'expansieventiel',p:'De warme vloeistof gaat door een nauwe opening: het <b>expansieventiel</b>. De druk valt weg. Een deel verdampt meteen en het koudemiddel wordt heel koud. Nu kan het in de verdamper weer warmte opnemen.'},
+  {id:'druk-kookpunt',t:'7. Druk bepaalt het kookpunt',x:'warmtepomp',namen:true,p:'Hoe hoger de druk, hoe hoger het <b>kookpunt</b>. Propaan kookt bij 1 bar al bij −42 °C. In de verdamper is de druk laag: het koudemiddel kookt daar onder de temperatuur van de buitenlucht. In de condensor is de druk hoog: daar condenseert het pas boven de temperatuur van het verwarmingswater. Kijk naar de temperaturen en drukken in het beeld.'},
+  {id:'oververhitting',t:'8. Oververhitting en onderkoeling',x:'warmtepomp',namen:true,p:'Uit de verdamper komt de damp een paar graden warmer dan zijn kookpunt: <b>oververhitting</b>. Zo komen er geen druppels in de compressor; die kan geen vloeistof samenpersen. Uit de condensor komt de vloeistof een paar graden kouder dan het kookpunt: <b>onderkoeling</b>. Zo komt er geen damp in het expansieventiel. De <b>filterdroger</b> houdt vocht en vuil uit de kringloop.'},
+  {id:'energiebalans',t:'9. De energiebalans',x:'warmtepomp',energie:true,p:'Alle energie die erin gaat, komt er aan de warme kant weer uit: <span class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></span>. Het huis krijgt dus méér warmte dan er stroom in gaat. De rest komt uit de buitenlucht.'},
+  {id:'cop',t:'10. De COP',x:'warmtepomp',energie:true,p:'De <b>COP</b> (coefficient of performance) zegt hoeveel nuttige warmte je krijgt per joule elektrische energie. Bij verwarmen: <span class="formule">COP = Q<sub>warm</sub> : W</span>. Een COP van 4 betekent: 1 kJ stroom geeft 4 kJ warmte. Een elektrische kachel heeft COP 1.'},
+  {id:'temperatuurverschil',t:'11. Hoe kleiner het verschil, hoe beter',x:'warmtepomp',cop:true,p:'Hoe groter het temperatuurverschil tussen de koude en de warme kant, hoe harder de compressor moet werken. De hoogst haalbare COP is <span class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</span>, in kelvin. Daarom werkt een warmtepomp het best met lauw water (vloerverwarming) en minder goed als het hard vriest.'},
+  {id:'koelkast-airco',t:'12. Koelkast en airco',x:'koelkast',energie:true,namen:true,p:'Een <b>koelkast</b> is dezelfde kringloop. De verdamper zit binnen in de koelkast, de condensor achterop. Nu is de warmte uit de <b>koude</b> kant nuttig: <span class="formule">COP = Q<sub>koud</sub> : W</span>. Een <b>airco</b> werkt net zo: de verdamper zit binnen en de condensor buiten. Draai je de stroming om, dan verwarmt de airco.'},
+  {id:'omdraaien',t:'13. Omdraaien en ontdooien',x:'airco',namen:true,p:'Een omkeerbare airco heeft een <b>vierwegklep</b>. De compressor blijft in dezelfde richting werken, maar de klep verbindt de pers- en zuigzijde met de andere warmtewisselaar. Bij verwarmen wordt de binnenunit de condensor. Een luchtwarmtepomp kan zo ook tijdelijk <b>ontdooien</b>: de hete damp gaat dan naar de buitenunit en smelt het ijs. Gebruik de knoppen bij de doorsnede om beide normale klepstanden te vergelijken.'},
+  {id:'veilig',t:'14. Veilig werken',x:'warmtepomp',p:'Propaan is een goed koudemiddel, maar het is <b>brandbaar</b>. Daarom zit er maar een kleine hoeveelheid in, staat het deel met propaan vaak buiten, en mag alleen een erkende monteur de kringloop openen. Oudere koudemiddelen zijn niet brandbaar, maar wel sterke broeikasgassen als ze weglekken.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.toestel=w.x;A.temp={};A.namen=!!w.namen;A.energie=!!w.energie;A.cop=!!w.cop;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
@@ -657,6 +659,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${w.x==='airco'?klepPanel():''}
     ${w.markeer==='compressor'?compressorPanel():''}
@@ -676,6 +679,8 @@ function renderUitleg(){
       <h3>Drie toestellen</h3>${TOESTELTABEL}</section>`;
   bindKlep();bindCompressor();bindComponent();
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga2(i);}});
+  $('#left .uhulp')?.addEventListener('click',()=>clearTimeout(walkTimer));   // Speel alles af stopt als de leerling de hulp opent
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
@@ -802,6 +807,8 @@ function renderResultaat(){
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')kiesTab(h);}
+// Terug uit een ander lab: verder bij dezelfde uitlegstap. hervat() één keer lezen, want het wist zichzelf.
+{const terug=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===terug);if(i>=0){W=i;kiesTab('uitleg');}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
