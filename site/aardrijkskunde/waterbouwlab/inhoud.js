@@ -2,6 +2,7 @@ import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderA
 import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, polderTypesView, lozingView, delen } from './beeld.js';
 import { levels } from './vragen.js';
 export { levels };
+// Een stap in `steps` is [titel, tekst, id]. De hulpteksten bij een id staan in uitleghulp.js.
 
 const range = (id,label,value,min,max,step,unit,reset=false)=>({id,label,value,min,max,step,unit,reset});
 const choice = (id,label,value,options,reset=false)=>({id,label,value,options,reset});
@@ -35,11 +36,11 @@ const lock = {
     ['sail','Vaar schip'],['fill','Vul kolk'],['empty','Laat kolk leeglopen'],
   ],
   steps:[
-    ['Vaar naar de kolk','Een schutsluis verbindt twee wateren met een verschillend peil. Bij een zeesluis kan wisselen welk peil hoger is, door eb en vloed.'],
-    ['Sluit de deur en voorspel','Na het invaren sluit de deur aan de lage kant. De kolk staat nog laag. Kijk naar het peilverschil met rechts. Voorspel: welke kant stroomt het water op als je de rechter schuif opent? Gaat het schip dan omhoog of omlaag?'],
-    ['Breng water in de kolk','De rechter schuif maakt een verbinding met de hoge kant. Water stroomt vanzelf van hoog naar laag, dus de kolk in. Het schip stijgt met het water. Volg de pijl in het onderwaterkanaal.'],
-    ['Open bij gelijk peil','De kolk en de rechterkant staan nu even hoog. Bij gelijke peilen is er geen netto stroming meer door die verbinding, ook als die open zou staan (in dit eenvoudige model). De schuif sluit en de rechterdeur kan open.'],
-    ['Schut terug naar laag','Nu vaart het schip van hoog naar laag. Bij geopende linker schuif stroomt water van de hogere kolk naar de lagere linkerkant. Het schip zakt met het water. Welke deur mag pas open als de peilen weer gelijk zijn? De linkerdeur.'],
+    ['Vaar naar de kolk','Een schutsluis verbindt twee wateren met een verschillend peil. Bij een zeesluis kan wisselen welk peil hoger is, door eb en vloed.','wb-invaren'],
+    ['Sluit de deur en voorspel','Na het invaren sluit de deur aan de lage kant. De kolk staat nog laag. Kijk naar het peilverschil met rechts. Voorspel: welke kant stroomt het water op als je de rechter schuif opent? Gaat het schip dan omhoog of omlaag?','wb-deur-dicht'],
+    ['Breng water in de kolk','De rechter schuif maakt een verbinding met de hoge kant. Water stroomt vanzelf van hoog naar laag, dus de kolk in. Het schip stijgt met het water. Volg de pijl in het onderwaterkanaal.','wb-vullen'],
+    ['Open bij gelijk peil','De kolk en de rechterkant staan nu even hoog. Bij gelijke peilen is er geen netto stroming meer door die verbinding, ook als die open zou staan (in dit eenvoudige model). De schuif sluit en de rechterdeur kan open.','wb-gelijk'],
+    ['Schut terug naar laag','Nu vaart het schip van hoog naar laag. Bij geopende linker schuif stroomt water van de hogere kolk naar de lagere linkerkant. Het schip zakt met het water. Welke deur mag pas open als de peilen weer gelijk zijn? De linkerdeur.','wb-terug'],
   ],
   init:lockInit,ready:lockReady,view:lockView,
   act(p,s,action) {
@@ -89,10 +90,10 @@ const levee = {
     choice('exit','Uittrede aan landzijde','open',[['open','Open zand'],['filter','Zandkerend filter']]),
   ],
   steps:[
-    ['Bekijk de druk','De waterdruk neemt toe met de diepte. De blauwe driehoek toont waar het water harder drukt.'],
-    ['Volg de kwel','Het water gaat langs een doorlatende laag naar de lage kant. Een langere weg verlaagt het gemiddelde verhang.'],
-    ['Zie het begin van zandtransport','Bij een open uittrede kan grondwater zand uittillen. In het echt is een zandmeevoerende wel een signaal om te onderzoeken.'],
-    ['Rem de grondwaterstroming','Een scherm verlengt de stromingsweg. Een zandkerend filter houdt korrels tegen, terwijl water nog kan uitstromen.'],
+    ['Bekijk de druk','De waterdruk neemt toe met de diepte. De blauwe driehoek toont waar het water harder drukt.','wb-druk'],
+    ['Volg de kwel','Het water gaat langs een doorlatende laag naar de lage kant. Een langere weg verlaagt het gemiddelde verhang.','wb-kwel'],
+    ['Zie het begin van zandtransport','Bij een open uittrede kan grondwater zand uittillen. In het echt is een zandmeevoerende wel een signaal om te onderzoeken.','wb-zand'],
+    ['Rem de grondwaterstroming','Een scherm verlengt de stromingsweg. Een zandkerend filter houdt korrels tegen, terwijl water nog kan uitstromen.','wb-remmen'],
   ],
   init:()=>({phase:0,channelLength:0}),view:dikeView,
   tick(p,s,seconds){
@@ -122,10 +123,10 @@ const polder = {
     range('capacity','Capaciteit per pomp',.95,.35,1.5,.05,'m³/s'),
   ],
   steps:[
-    ['Zoek het lage peil','In de Haarlemmermeer houden gemalen water op peil. De polder ligt lager dan het water waar het gemaal op loost.'],
-    ['Tel regen en kwel op','Een deel van de regen komt snel in het water. Kwel komt van onderen. Zolang de afvoer lager is, stijgt het peil.'],
-    ['Laat het gemaal aanslaan','Bij de bovengrens gaan de beschikbare pompen aan. Als hun gezamenlijke debiet groter is dan de toevoer, daalt het polderpeil.'],
-    ['Vergelijk een zwaardere bui','Bij veel regen kan zelfs met draaiende pompen de toevoer groter blijven. Het verschil tussen in en uit maakt de stijging zichtbaar.'],
+    ['Zoek het lage peil','In de Haarlemmermeer houden gemalen water op peil. De polder ligt lager dan het water waar het gemaal op loost.','wb-lage-peil'],
+    ['Tel regen en kwel op','Een deel van de regen komt snel in het water. Kwel komt van onderen. Zolang de afvoer lager is, stijgt het peil.','wb-optellen'],
+    ['Laat het gemaal aanslaan','Bij de bovengrens gaan de beschikbare pompen aan. Als hun gezamenlijke debiet groter is dan de toevoer, daalt het polderpeil.','wb-aanslaan'],
+    ['Vergelijk een zwaardere bui','Bij veel regen kan zelfs met draaiende pompen de toevoer groter blijven. Het verschil tussen in en uit maakt de stijging zichtbaar.','wb-zware-bui'],
   ],
   init:newPolder,view:polderView,onInput:(p,s)=>polderAt(p,s,0),ready:(_p,s)=>s.hours<24,
   tick(p,s,seconds) {
@@ -149,10 +150,10 @@ const types = {
     {...choice('peil','Waterpeil in de sloten vanaf nu','laag',[['laag','Laag: droog land, goed voor zware machines'],['hoog','Hoog: nat land, het veen blijft langer goed']]),show:p=>p.soort==='veen'},
   ],
   steps:[
-    ['Veenpolder: van hoog naar laag','Rond het jaar 1000 lag het veen hoger dan de rivier. Boeren groeven sloten. Het water liep weg en er kwam lucht bij het veen.'],
-    ['Het veen zakt','Veen bestaat uit plantenresten. In de lucht verteren ze en komt CO₂ vrij. Het droge veen klinkt ook in. Het land komt lager te liggen dan het water. Eerst pompten windmolens, nu gemalen.'],
-    ['Droogmakerij: een leeg meer','Mensen legden een ringdijk en een ringvaart om een meer. Molens pompten het leeg. De bodem van het meer werd land. Daarom ligt een droogmakerij diep.'],
-    ['Zeekleipolder: land van de zee','De zee legde klei neer. Was dat hoog genoeg, dan kwam er een dijk omheen. Klei zakt weinig. Daarom ligt deze polder hoger dan de andere twee.'],
+    ['Veenpolder: van hoog naar laag','Rond het jaar 1000 lag het veen hoger dan de rivier. Boeren groeven sloten. Het water liep weg en er kwam lucht bij het veen.','wb-veen-hoog'],
+    ['Het veen zakt','Veen bestaat uit plantenresten. In de lucht verteren ze en komt CO₂ vrij. Het droge veen klinkt ook in. Het land komt lager te liggen dan het water. Eerst pompten windmolens, nu gemalen.','wb-veen-zakt'],
+    ['Droogmakerij: een leeg meer','Mensen legden een ringdijk en een ringvaart om een meer. Molens pompten het leeg. De bodem van het meer werd land. Daarom ligt een droogmakerij diep.','wb-droogmakerij'],
+    ['Zeekleipolder: land van de zee','De zee legde klei neer. Was dat hoog genoeg, dan kwam er een dijk omheen. Klei zakt weinig. Daarom ligt deze polder hoger dan de andere twee.','wb-zeeklei'],
   ],
   detail:(p,s)=>{
     const { land, sea, lake } = polderLand(p,s.year), tool = polderTool(p,s.year);
@@ -179,10 +180,10 @@ const lozen = {
     {...choice('pomp','Pomp','aan',[['aan','aan'],['uit','uit']]),show:p=>p.werk==='gemaal'},
   ],
   steps:[
-    ['Eb: de klep gaat open','Buiten staat het water lager dan in de sloot. Het water in de sloot duwt de klep open en stroomt vanzelf weg.'],
-    ['Vloed: de klep gaat dicht','Nu staat het water buiten hoger. Dat water drukt de klep dicht. Zo loopt de polder niet vol. Zakt het land te diep, dan gaat de klep bijna nooit meer open.'],
-    ['Het scheprad tilt water op','De wieken draaien het scheprad. De schoepen duwen het water langs de ronde bodem omhoog. Het rad kan het water maar een klein stuk optillen.'],
-    ['De pomp in een gemaal','Een motor draait het pompwiel snel rond. Het water komt in het midden binnen en wordt naar de rand geslingerd. Daar gaat het de buis in, over de dijk. De klep houdt het buitenwater tegen als de pomp stopt.'],
+    ['Eb: de klep gaat open','Buiten staat het water lager dan in de sloot. Het water in de sloot duwt de klep open en stroomt vanzelf weg.','wb-eb'],
+    ['Vloed: de klep gaat dicht','Nu staat het water buiten hoger. Dat water drukt de klep dicht. Zo loopt de polder niet vol. Zakt het land te diep, dan gaat de klep bijna nooit meer open.','wb-vloed'],
+    ['Het scheprad tilt water op','De wieken draaien het scheprad. De schoepen duwen het water langs de ronde bodem omhoog. Het rad kan het water maar een klein stuk optillen.','wb-scheprad'],
+    ['De pomp in een gemaal','Een motor draait het pompwiel snel rond. Het water komt in het midden binnen en wordt naar de rand geslingerd. Daar gaat het de buis in, over de dijk. De klep houdt het buitenwater tegen als de pomp stopt.','wb-pomp'],
   ],
   detail:()=>({module:'soorten',knop:'Terug naar de polder'}),
   init:newLozing,view:lozingView,
@@ -202,10 +203,10 @@ const wastewater = {
     range('air','Luchttoevoer (verhouding)',1,0,1.5,.1,'×'),
   ],
   steps:[
-    ['Vang grof vuil af','Een rooster haalt bijvoorbeeld doekjes uit het water. Het voorkomt dat grof vuil de volgende installatieonderdelen verstopt.'],
-    ['Laat deeltjes bezinken','In de voorbezinktank stroomt het water rustig. Zwaarder materiaal zakt en wordt als slib afgevoerd.'],
-    ['Geef micro-organismen lucht','In de beluchting verbruiken micro-organismen zuurstof bij het afbreken van organische stoffen. Veel water in korte tijd betekent minder verblijftijd.'],
-    ['Scheid water en actief slib','In de nabezinking zakken vlokken naar de bodem. Een deel gaat als actief slib terug. Het behandelde water heet effluent.'],
+    ['Vang grof vuil af','Een rooster haalt bijvoorbeeld doekjes uit het water. Het voorkomt dat grof vuil de volgende installatieonderdelen verstopt.','wb-rooster'],
+    ['Laat deeltjes bezinken','In de voorbezinktank stroomt het water rustig. Zwaarder materiaal zakt en wordt als slib afgevoerd.','wb-bezinken'],
+    ['Geef micro-organismen lucht','In de beluchting verbruiken micro-organismen zuurstof bij het afbreken van organische stoffen. Veel water in korte tijd betekent minder verblijftijd.','wb-beluchting'],
+    ['Scheid water en actief slib','In de nabezinking zakken vlokken naar de bodem. Een deel gaat als actief slib terug. Het behandelde water heet effluent.','wb-slib'],
   ],
   init:()=>({elapsed:0}),view:treatmentView,ready:(p,s)=>treatmentPosition(p,s.elapsed).index<4,
   tick(p,s,seconds){
@@ -226,10 +227,10 @@ const overview = {
   limit:'Schematische doorsnede. De hoogtes zijn voorbeelden; elke polder en dijk is anders. De breedte is niet op schaal.',
   fields:[choice('deel','Bekijk een onderdeel','polder',Object.entries(delen).map(([id,[naam]])=>[id,naam]))],
   steps:[
-    ['Nederland ligt laag','De stippellijn is NAP: de nullijn voor hoogtes in Nederland. De zee staat gemiddeld rond NAP. Veel polders liggen eronder.'],
-    ['Water tegenhouden','Aan de kust houden duinen de zee tegen. Langs rivieren liggen dijken. Bij hoog water staat de rivier hoger dan het land.'],
-    ['Water wegpompen','In een polder komt water bij door regen en kwel. Het stroomt niet vanzelf omhoog. Een gemaal pompt het naar de boezem.'],
-    ['Verder onderzoeken','Kies daarna Schutsluis, Dijk of Polder. Daar bedien je zelf een sluis, onderzoek je kwel en houd je het polderpeil op orde.'],
+    ['Nederland ligt laag','De stippellijn is NAP: de nullijn voor hoogtes in Nederland. De zee staat gemiddeld rond NAP. Veel polders liggen eronder.','wb-laag'],
+    ['Water tegenhouden','Aan de kust houden duinen de zee tegen. Langs rivieren liggen dijken. Bij hoog water staat de rivier hoger dan het land.','wb-tegenhouden'],
+    ['Water wegpompen','In een polder komt water bij door regen en kwel. Het stroomt niet vanzelf omhoog. Een gemaal pompt het naar de boezem.','wb-wegpompen'],
+    ['Verder onderzoeken','Kies daarna Schutsluis, Dijk of Polder. Daar bedien je zelf een sluis, onderzoek je kwel en houd je het polderpeil op orde.','wb-verder'],
   ],
   init:()=>({}),view:overviewView,
   example(_p,i){ return {focus:['polder','dijk','gemaal',''][i]}; },

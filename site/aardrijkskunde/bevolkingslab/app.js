@@ -4,7 +4,9 @@ import { number } from './questions.js';
 import { LESSONS } from './lessons.js';
 import { makePyramid, lineChart } from './charts.js';
 import { createPractice } from './practice.js';
+import { HULP } from './uitleghulp.js';
 
+const { UitlegHulp } = window;
 const $ = selector => document.querySelector(selector);
 const options = entries => entries.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
 const years = Array.from({ length: END - START + 1 }, (_, index) => START + index);
@@ -390,8 +392,24 @@ function setLesson(index) {
     button.setAttribute('aria-current', i === lesson ? 'step' : 'false');
     button.classList.toggle('on', i === lesson);
   });
+  if ($('#lesson-help').dataset.stap !== example.id) {
+    $('#lesson-help').dataset.stap = example.id;
+    $('#lesson-help').innerHTML = UitlegHulp.html(example.id, HULP, { titel: example.title, laatste: lesson === LESSONS.length - 1 });
+    UitlegHulp.koppel({ gaNaar: gaNaarStap });
+  }
   renderLesson(false);
 }
+
+function gaNaarStap(id) {
+  const index = LESSONS.findIndex(example => example.id === id);
+  if (index < 0) return;
+  stopLesson();
+  if (mode !== 'explain') openMode($('#tab-explain'));
+  setLesson(index);
+  $(`[data-lesson="${index}"]`).focus();
+}
+// Opent een leerling een hulpknop terwijl alles afspeelt, dan stopt het afspelen.
+$('#lesson-help').onclick = event => { if (allLessons && event.target.closest('.uh-knop')) stopLesson(); };
 
 function renderLesson(animate) {
   const example = LESSONS[lesson];
@@ -495,6 +513,8 @@ $('#scenario').onchange({ target: $('#scenario') });
 {
   const gekozen = { oefen: 'tab-practice', vrij: 'tab-free', uitleg: 'tab-explain' }[new URLSearchParams(location.search).get('tab')];
   if (gekozen) openMode($(`#${gekozen}`));
+  const terug = UitlegHulp.hervat();
+  if (terug) gaNaarStap(terug);
 }
 
 const initialized = $('#scenario').options.length === SCENARIOS.length
