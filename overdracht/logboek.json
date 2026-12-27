@@ -16203,7 +16203,7 @@
   },
   {
     "id": "reactievergelijkingen-fietsenfabriek",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-27",
     "titel": "Reactievergelijkingen: van fietsenfabriek naar moleculen",
     "omschrijving": "Koop frames en wielsets in, maak fietsen, skelters en driewielers en tel de onderdelen in een tabel. Pas dezelfde methode toe op de vorming van water en vind de kleinste gehele verhouding.",
     "vak": "scheikunde",
@@ -16214,12 +16214,9 @@
     "prs": [
       2523
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/reactielab.html",
-      "scheikunde/reactielab-fabriek.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 500913a8abb25dba1c2b16b7802a73ef3be77bd5, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "2026-12-27-landschapszones",
