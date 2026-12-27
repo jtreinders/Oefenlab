@@ -65,7 +65,7 @@ const HULP={
     snap:`<p>Met gewone getallen lukt het niet. 1 × 1 = 1. En (−1) × (−1) is <b>ook</b> 1. Denk daarom aan draaien. Sta op en probeer het zelf.</p><div data-uh-anim="im-omdraaien"></div>`,
     voorkennis:[{naar:'../rekenen/negatieve-getallen.html',tekst:'Negatieve getallen',waarom:'Daar zie je waarom min keer min plus is.'}]},
   'kwartslag-i':{geen:'het beeld laat de kwartslag zien; de hulp staat bij de stap ervoor'},
-  'i-kwadraat':{geen:'de zin over de naam van i ligt bij JT (#2560); daarna volgt hulp'},
+  'i-kwadraat':{geen:'het beeld toont de twee kwartslagen; verder noemt de stap alleen een naam'},
   'elk-punt':{geen:'benoemt de twee richtingen; de hulp staat bij Het getal a + bi'},
   'a-plus-bi':{
     snap:`<p>3 + 2i ziet eruit als een som die nog niet af is. Maar het is <b>één plek</b>. De twee delen kun je niet bij elkaar tellen, net als stappen naar links en stappen omhoog.</p><div data-uh-anim="im-schat"></div>`},

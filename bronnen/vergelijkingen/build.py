@@ -41,7 +41,7 @@ PAGES=[
   uitleg='''<p>Neem <span class="math">12<i>x</i> '''+M+''' 7 = 5<i>x</i> + 28</span>. Met de balansmethode doe je + 7 en '''+M+''' 5<i>x</i> aan beide kanten. Het resultaat: de '''+M+'''7 staat rechts als + 7. De 5<i>x</i> staat links als '''+M+''' 5<i>x</i>.</p>
 <p class="regel">Zet je een term aan de andere kant, dan verandert het teken: + wordt '''+M+''' en '''+M+''' wordt +.</p>
 <ol><li>Zet alle <i>x</i>-termen links en alle getallen rechts.</li><li>Herleid: tel links de <i>x</i>’en bij elkaar en rechts de getallen.</li><li>Deel door het getal voor de <i>x</i>.</li></ol>
-<p>Dit werkt bij elke <b>lineaire vergelijking</b>: een vergelijking met één soort letter en zonder kwadraten.</p>''',
+<p>Dit werkt bij elke <b>lineaire vergelijking</b>: je ziet alleen getallen en getallen keer <i>x</i>. Dus geen <i>x</i>², geen √<i>x</i> en geen delen door <i>x</i>.</p>''',
   parts=[('teken',5),('over',4),('mix',4)]),
  dict(f='6-haakjes.html',t='Vergelijkingen met haakjes',k='Haakjes wegwerken, herleiden en dan oplossen.',p='p6',
   lead='Staan er haakjes in de vergelijking? Werk die eerst weg.',

@@ -165,7 +165,7 @@
       snap: `<p>Waarom verandert het <b>teken</b>? Er verhuist eigenlijk niets. Je doet nog steeds links en rechts hetzelfde, maar je schrijft één regel minder op.</p><div data-uh-anim="ve-verhuizen"></div><p>Bij een plus gaat het net zo, maar dan met min.</p>` },
     'over-regel': { geen: 'één duidelijke regel; waarom hij klopt, staat in de hulp erboven' },
     'over-stappen': { geen: 'het voorbeeld eronder loopt dezelfde stappen langs' },
-    'over-lineair': { geen: 'de omschrijving van een lineaire vergelijking ligt bij JT (#2560)' },
+    'over-lineair': { geen: 'zegt al wat er wel en niet in een lineaire vergelijking staat' },
     'p5-start': { geen: 'zegt alleen wat waarheen moet' }, 'p5-over': { geen: doetVoor }, 'p5-herleid': { geen: doetVoor }, 'p5-deel': { geen: doetVoor },
     'p5v-start': { geen: 'zegt alleen wat waarheen moet' }, 'p5v-getal': { geen: 'het beeld laat de term verhuizen' }, 'p5v-x': { geen: 'het beeld laat de term verhuizen' }, 'p5v-herleid': { geen: 'samen nemen; het beeld doet het voor' }, 'p5v-deel': { geen: 'noemt de oplossing' },
     /* Haakjes */

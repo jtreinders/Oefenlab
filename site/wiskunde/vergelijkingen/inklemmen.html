@@ -285,7 +285,7 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 <p><b>Inklemmen</b> is uitproberen. Je vult steeds een ander getal in, tot de vergelijking klopt.</p>
 <ul><li>Komt er <b>te veel</b> uit? Probeer dan een getal aan de andere kant.</li><li>Heb je een getal met <b>te veel</b> en een met <b>te weinig</b>? Dan ligt de oplossing ertussen: je hebt hem <b>ingeklemd</b>.</li><li>Schrijf al je berekeningen op, met te veel, te weinig of klopt erachter.</li></ul><div data-hulp="klem-uitproberen"></div>
 <p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p><div data-hulp="klem-schatten"></div>
-<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer tenslotte de exacte oplossing.</p><div data-hulp="klem-grenzen"></div>
+<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer ten slotte de exacte oplossing.</p><div data-hulp="klem-grenzen"></div>
 <p>Bij een <b>dalende formule</b> werkt de richting andersom: een te hoge uitkomst betekent dat je proefwaarde te klein is. Probeer dan een grotere waarde.</p><div data-hulp="klem-dalend"></div>
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
@@ -1143,7 +1143,7 @@ function processKlemStep(o){
     if(r.complete){locked=true;return done(it(o.v)+' = '+fmtH(o.ans)+'; twee grenzen gevonden en het interval minstens twee keer verkleind.')}
     render(r.early?'✓ Dit getal klopt. Oefen eerst twee grenzen en maak het interval twee keer kleiner. Controleer daarna opnieuw de oplossing.':'✓ De beoordeling klopt. '+status(engine.state()));
   }
-  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer tenslotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
+  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer ten slotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
     mount:function(b,d,f){box=b;done=d;fail=f;engine=makeKlemProcess(o.side,o.target);locked=false;render();box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='process-x'){e.preventDefault();calculate()}})},
     auto:function(){
       for(var i=0;i<12&&!locked;i++){

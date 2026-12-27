@@ -136,7 +136,7 @@ export const LEVELS=[
   {id:3,title:'Neerslagreacties',ex:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)',desc:'Voeg twee zoutoplossingen samen: neerslag of niet? Welke ionen zijn tribune-ionen?'},
   {id:4,title:'Een zout maken',ex:'mengen → filtreren',desc:'Kies twee oplossingen en haal de neerslag eruit.'},
   {id:5,title:'Ionen verwijderen',ex:'Pb²⁺ + 2 I⁻ → PbI₂(s)',desc:'Haal zware metalen en andere ionen uit water.'},
-  {id:6,title:'Drinkwater en ontharden',ex:'beluchten · filtreren · ontharden',desc:'Grondwater, oppervlaktewater, hard water en MAC-waarden.'},
+  {id:6,title:'Drinkwater en ontharden',ex:'beluchten · filtreren · ontharden',desc:'Grondwater, oppervlaktewater, hard water en normen.'},
   {id:7,title:'Een zout herkennen',ex:'kleur · neerslag · vlam',desc:'Herken een zout aan de kleur, een neerslagreactie of de vlamkleur.'},
   {id:8,title:'Alles door elkaar',ex:'zout of oplossing?',desc:'Vragen uit alle onderdelen.'},
 ];
@@ -254,8 +254,8 @@ function l6(){
       stappen:[keuze('Kies de manier van ontharden.',m.naam,ONTHARDEN.map(x=>x.naam),{kern:true,hint:'Vier manieren: verhitten, ontharder, ionenwisselaar en groene zeep.'}),
         keuze('Welke ionen maken water hard?','Ca²⁺ en Mg²⁺',['Ca²⁺ en Mg²⁺','Na⁺ en K⁺','Cl⁻ en NO₃⁻','H⁺ en OH⁻'],{hint:'Hard water bevat veel kalk: calcium- en magnesium-ionen.'})]};
   }
-  return {tag:'MAC-waarde',ask:'In drinkwater mag per liter 150 mg natrium-ionen zitten, maar maar 0,0001 mg van een bestrijdingsmiddel.',big:'Waarom verschillen die grenzen zo?',beeld:{schema:'opper'},
-    stappen:[keuze('Kies de beste uitleg.','Hoe giftiger de stof, hoe lager de toegestane concentratie.',['Hoe giftiger de stof, hoe lager de toegestane concentratie.','Bestrijdingsmiddelen lossen slechter op.','Natrium is duurder om te verwijderen.','Er zit altijd meer natrium in water, dus dat mag.'],{kern:true,hint:'MAC = maximaal aanvaardbare concentratie. Die hangt af van hoe schadelijk een stof is.'})]};
+  return {tag:'norm',ask:'In drinkwater mag per liter 150 mg natrium-ionen zitten, maar maar 0,0001 mg van een bestrijdingsmiddel.',big:'Waarom verschillen die grenzen zo?',beeld:{schema:'opper'},
+    stappen:[keuze('Kies de beste uitleg.','Hoe giftiger de stof, hoe lager de toegestane concentratie.',['Hoe giftiger de stof, hoe lager de toegestane concentratie.','Bestrijdingsmiddelen lossen slechter op.','Natrium is duurder om te verwijderen.','Er zit altijd meer natrium in water, dus dat mag.'],{kern:true,hint:'De norm is de hoogste concentratie die mag. Die hangt af van hoe schadelijk een stof is.'})]};
 }
 
 /* L7 een zout herkennen */

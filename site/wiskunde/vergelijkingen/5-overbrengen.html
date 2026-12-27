@@ -284,7 +284,7 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 <p>Neem <span class="math">12<i>x</i> − 7 = 5<i>x</i> + 28</span>. Met de balansmethode doe je + 7 en − 5<i>x</i> aan beide kanten. Het resultaat: de −7 staat rechts als + 7. De 5<i>x</i> staat links als − 5<i>x</i>.</p><div data-hulp="over-voorbeeld"></div>
 <p class="regel">Zet je een term aan de andere kant, dan verandert het teken: + wordt − en − wordt +.</p><div data-hulp="over-regel"></div>
 <ol><li>Zet alle <i>x</i>-termen links en alle getallen rechts.</li><li>Herleid: tel links de <i>x</i>’en bij elkaar en rechts de getallen.</li><li>Deel door het getal voor de <i>x</i>.</li></ol><div data-hulp="over-stappen"></div>
-<p>Dit werkt bij elke <b>lineaire vergelijking</b>: een vergelijking met één soort letter en zonder kwadraten.</p><div data-hulp="over-lineair"></div>
+<p>Dit werkt bij elke <b>lineaire vergelijking</b>: je ziet alleen getallen en getallen keer <i>x</i>. Dus geen <i>x</i>², geen √<i>x</i> en geen delen door <i>x</i>.</p><div data-hulp="over-lineair"></div>
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
     <div id="extra"></div>
@@ -1141,7 +1141,7 @@ function processKlemStep(o){
     if(r.complete){locked=true;return done(it(o.v)+' = '+fmtH(o.ans)+'; twee grenzen gevonden en het interval minstens twee keer verkleind.')}
     render(r.early?'✓ Dit getal klopt. Oefen eerst twee grenzen en maak het interval twee keer kleiner. Controleer daarna opnieuw de oplossing.':'✓ De beoordeling klopt. '+status(engine.state()));
   }
-  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer tenslotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
+  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer ten slotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
     mount:function(b,d,f){box=b;done=d;fail=f;engine=makeKlemProcess(o.side,o.target);locked=false;render();box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='process-x'){e.preventDefault();calculate()}})},
     auto:function(){
       for(var i=0;i<12&&!locked;i++){
