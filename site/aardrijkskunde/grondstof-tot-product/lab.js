@@ -4,6 +4,7 @@ import { FOTO } from './foto.js';
 import { STOF, MIJN, CHINA, FABRIEK, ROTTERDAM, ACCRA, ZEE, FASEN, PERJAAR, ACCU } from './data.js';
 import { lengte, kring } from './model.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP } from './uitleghulp.js';
 import { filmvak, film, echt, legenda, vaart, vaartknop } from '../beweging.js';
 import { zuiver, kringbeeld } from './beeld.js';
 
@@ -82,7 +83,7 @@ function rond(el) {
   koppel(V, ['duur', 'inzamel'], f); f();
 }
 
-startLab({ app: 'grondstof-tot-product', foto: FOTO, begin: 'onderdelen', uitleg: UITLEG, onderdelen: ONDERDELEN,
+startLab({ app: 'grondstof-tot-product', foto: FOTO, begin: 'onderdelen', uitleg: UITLEG, hulp: HULP, onderdelen: ONDERDELEN,
   proeven: [['reis', 'De reis van een telefoon', reis], ['landen', 'Wie levert de grondstof?', landen], ['duur', 'Hoelang doe je ermee?', duur], ['rond', 'Van rechte lijn naar kring', rond]],
   samen: [['Rechte lijn (lineair)', 'grondstof → maken → gebruiken → weggooien'], ['Kring (circulair)', 'gebruiken → repareren → opnieuw gebruiken → recyclen']],
   verder: [['../voetafdruk/', 'Voetafdruk en verborgen water'], ['../energietransitie/', 'Energietransitie'], ['../verdieping/?proef=handel', 'Meer over grondstoffen en wereldhandel (vooral vwo)']] });
