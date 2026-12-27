@@ -35,36 +35,6 @@ const som8 = (k) => { let v = ''; for(let i = 1; i <= 6; i++) for(let j = 1; j <
 
 export default {
  // ---- Tabellen ----
- 'c.read': [
-  {items:[tekst('v','Wat is y bij x = 5?'), tab2x()]},
-  {items:[tekst('v','Zoek x = 5 in de bovenste rij'), tab2x({nadruk:4})]},
-  {items:[tekst('v','Kijk eronder, in de rij van y'), tab2x({nadruk:4, pijlen:[{van:4, naar:4, t:'↓'}]})]},
-  {items:[tekst('v','Bij x = 5 hoort y = 10'), tab2x({nadruk:4}), onder('a','y = 10')]}
- ],
- 'rk.b.001': [
-  {items:[tekst('v','Welke temperatuur hoort bij 09:35?'), tabel(['tijd','°C'], [['09:25','12'],['09:30','13'],['09:35','14'],['09:40','15']], {x:90, cel:90})]},
-  {items:[tekst('v','Zoek de kolom van 09:35'), tabel(['tijd','°C'], [['09:25','12'],['09:30','13'],['09:35','14'],['09:40','15']], {x:90, cel:90, nadruk:2})]},
-  {items:[tekst('v','Ga naar de rij van de temperatuur'), tabel(['tijd','°C'], [['09:25','12'],['09:30','13'],['09:35','14'],['09:40','15']], {x:90, cel:90, nadruk:2})]},
-  {items:[tekst('v','Om 09:35 is het 14 °C'), tabel(['tijd','°C'], [['09:25','12'],['09:30','13'],['09:35','14'],['09:40','15']], {x:90, cel:90, nadruk:2}), onder('a','14 °C')]}
- ],
- 'rk.b.002': [
-  {items:[tekst('v','Bezoekers per dag'), graf({minx:0, maxx:6, maxy:250, stapy:50, xlabels:[[1,'ma'],[2,'di'],[3,'wo'],[4,'do'],[5,'vr']], staven:[{x:1,v:150},{x:2,v:128},{x:3,v:170},{x:4,v:190},{x:5,v:213}]})]},
-  {items:[tekst('v','Dinsdag 128, vrijdag 213'), graf({minx:0, maxx:6, maxy:250, stapy:50, xlabels:[[1,'ma'],[2,'di'],[3,'wo'],[4,'do'],[5,'vr']], staven:[{x:1,v:150},{x:2,v:128,t:'128',nadruk:true},{x:3,v:170},{x:4,v:190},{x:5,v:213,t:'213',nadruk:true}]})]},
-  {items:[tekst('v','Groot min klein: 213 − 128'), graf({minx:0, maxx:6, maxy:250, stapy:50, xlabels:[[1,'ma'],[2,'di'],[3,'wo'],[4,'do'],[5,'vr']], staven:[{x:1,v:150},{x:2,v:128,t:'128',nadruk:true},{x:3,v:170},{x:4,v:190},{x:5,v:213,t:'213',nadruk:true}]}), {soort:'lijnen', id:'n', lijnen:[{x1:192,y1:124,x2:390,y2:124,stippel:true}]}]},
-  {items:[tekst('v','Het verschil is 85 bezoekers'), graf({minx:0, maxx:6, maxy:250, stapy:50, xlabels:[[1,'ma'],[2,'di'],[3,'wo'],[4,'do'],[5,'vr']], staven:[{x:1,v:150},{x:2,v:128,t:'128',nadruk:true},{x:3,v:170},{x:4,v:190},{x:5,v:213,t:'213',nadruk:true}]}), rechts('85', {x:520, nadruk:true, grootte:30})]}
- ],
- 'rk.b.003': [
-  {items:[tekst('v','Antwoorden: appel, peer, banaan, appel, peer'), tabel(['fruit','turf'], [['appel',''],['banaan',''],['peer','']], {x:150, cel:100})]},
-  {items:[tekst('v','Categorieën: appel, banaan, peer'), tabel(['fruit','turf'], [['appel',''],['banaan',''],['peer','']], {x:150, cel:100})]},
-  {items:[tekst('v','Turf: appel 2, banaan 1, peer 2'), tabel(['fruit','turf'], [['appel','||'],['banaan','|'],['peer','||']], {x:150, cel:100})]},
-  {items:[tekst('v','Totaal 2 + 1 + 2 = 5 antwoorden'), tabel(['fruit','aantal'], [['appel','2'],['banaan','1'],['peer','2']], {x:150, cel:100}), onder('a','samen 5 ✓')]}
- ],
- 'c.fill': [
-  {items:[tekst('v','Vul de tabel aan'), tabel(['x','y'], [['0','2'],['1','−3'],['2','−8'],['3','?']], {x:110, cel:90})]},
-  {items:[tekst('v','Van 2 naar −3 is − 5'), tabel(['x','y'], [['0','2'],['1','−3'],['2','−8'],['3','?']], {x:110, cel:90, pijlen:[{van:0,naar:1,t:'− 5',onder:true}]})]},
-  {items:[tekst('v','Van −3 naar −8 is ook − 5'), tabel(['x','y'], [['0','2'],['1','−3'],['2','−8'],['3','?']], {x:110, cel:90, pijlen:[{van:0,naar:1,t:'− 5',onder:true},{van:1,naar:2,t:'− 5',onder:true}]})]},
-  {items:[tekst('v','−8 − 5 = −13'), tabel(['x','y'], [['0','2'],['1','−3'],['2','−8'],['3','−13']], {x:110, cel:90, nadruk:3, pijlen:[{van:0,naar:1,t:'− 5',onder:true},{van:1,naar:2,t:'− 5',onder:true},{van:2,naar:3,t:'− 5',onder:true}]})]}
- ],
  // ---- Assenstelsel en grafieken ----
  'rk.b.005': [
   {items:[tekst('v','6 stappen tot minstens 120'), graf({minx:0, maxx:5, maxy:120, stapy:120, labelsx:false, labelsy:false})]},
@@ -122,44 +92,8 @@ export default {
  ],
  // ---- Formules ----
  // ---- Groei ----
- 'rk.b.016': [
-  {items:[tekst('v','200 mg halveert elke dag'), graf({minx:0, maxx:5, maxy:200, stapy:50, xnaam:'dag', xlabels:[[1,'0'],[2,'1'],[3,'2'],[4,'3']], staven:[{x:1,v:200,t:'200'}]})]},
-  {items:[tekst('v','De factor is 0,5'), graf({minx:0, maxx:5, maxy:200, stapy:50, xnaam:'dag', xlabels:[[1,'0'],[2,'1'],[3,'2'],[4,'3']], staven:[{x:1,v:200,t:'200'},{x:2,v:100,t:'× 0,5',nadruk:true}]})]},
-  {items:[tekst('v','200 → 100 → 50 → 25'), graf({minx:0, maxx:5, maxy:200, stapy:50, xnaam:'dag', xlabels:[[1,'0'],[2,'1'],[3,'2'],[4,'3']], staven:[{x:1,v:200,t:'200'},{x:2,v:100,t:'100'},{x:3,v:50,t:'50'},{x:4,v:25,t:'25'}]})]},
-  {items:[tekst('v','200 × 0,5³ = 25 mg'), graf({minx:0, maxx:5, maxy:200, stapy:50, xnaam:'dag', xlabels:[[1,'0'],[2,'1'],[3,'2'],[4,'3']], staven:[{x:1,v:200,t:'200'},{x:2,v:100},{x:3,v:50},{x:4,v:25,t:'25',nadruk:true}], reeksen:[{punten:f(x => 200 * .5 ** (x - 1), 1, 4, .1), stippel:true}]})]}
- ],
- 'rk.b.017': [
-  {items:[tekst('v','y = 4 × x² bij x = 3'), graf({minx:0, maxx:4, maxy:40, stapy:10, reeksen:[{punten:f(x => 4 * x * x, 0, 3.15, .05)}]})]},
-  {items:[tekst('v','Eerst het kwadraat: 3² = 9'), graf({minx:0, maxx:4, maxy:40, stapy:10, reeksen:[{punten:f(x => 4 * x * x, 0, 3.15, .05)}]}), rechts('3² = 9', {x:520})]},
-  {items:[tekst('v','Dan keer 4: 4 × 9 = 36'), graf({minx:0, maxx:4, maxy:40, stapy:10, reeksen:[{punten:f(x => 4 * x * x, 0, 3.15, .05)}], lezen:[{x:3,y:36,t:'36'}]})]},
-  {items:[tekst('v','y stijgt steeds sneller'), graf({minx:0, maxx:4, maxy:40, stapy:10, reeksen:[{punten:f(x => 4 * x * x, 0, 3.15, .05), nadruk:true}], punten:[{x:1,y:4},{x:2,y:16},{x:3,y:36}]})]}
- ],
- 'rk.b.018': [
-  {items:[tekst('v','36 meter werk verdelen'), graf({minx:0, maxx:12, maxy:20, stapx:2, stapy:4, xnaam:'mensen', ynaam:'m', reeksen:[{punten:hyper, stippel:true}]})]},
-  {items:[tekst('v','3 mensen: 12 meter. 3 × 12 = 36'), graf({minx:0, maxx:12, maxy:20, stapx:2, stapy:4, xnaam:'mensen', ynaam:'m', reeksen:[{punten:hyper, stippel:true}], lezen:[{x:3,y:12,t:'12'}]})]},
-  {items:[tekst('v','6 mensen: 6 meter. 6 × 6 = 36'), graf({minx:0, maxx:12, maxy:20, stapx:2, stapy:4, xnaam:'mensen', ynaam:'m', reeksen:[{punten:hyper, stippel:true}], lezen:[{x:3,y:12,t:'12'},{x:6,y:6,t:'6'}]})]},
-  {items:[tekst('v','x × y blijft 36: omgekeerd evenredig'), graf({minx:0, maxx:12, maxy:20, stapx:2, stapy:4, xnaam:'mensen', ynaam:'m', reeksen:[{punten:hyper}], punten:[{x:3,y:12},{x:6,y:6},{x:12,y:3}]}), rechts('x × y = 36', {x:520, y:70, nadruk:true})]}
- ],
  // ---- Vergelijkingen ----
  // ---- Patronen ----
- 'rk.b.033': [
-  {items:[tekst('v','8, 11, 14, 17, …'), lijn('l',{min:6,max:22,stappen:16,labels:[{v:8,t:'8'},{v:11,t:'11'},{v:14,t:'14'},{v:17,t:'17'}],punten:[{v:8,t:''},{v:11,t:''},{v:14,t:''},{v:17,t:''}]})]},
-  {items:[tekst('v','Elke stap is + 3'), lijn('l',{min:6,max:22,stappen:16,labels:[{v:8,t:'8'},{v:11,t:'11'},{v:14,t:'14'},{v:17,t:'17'}],punten:[{v:8,t:''},{v:11,t:''},{v:14,t:''},{v:17,t:''}],sprongen:[{van:8,naar:11,aantal:1,t:'+3'},{van:11,naar:14,aantal:1,t:'+3'},{van:14,naar:17,aantal:1,t:'+3'}]})]},
-  {items:[tekst('v','De regel: tel 3 op'), lijn('l',{min:6,max:22,stappen:16,labels:[{v:8,t:'8'},{v:11,t:'11'},{v:14,t:'14'},{v:17,t:'17'}],punten:[{v:8,t:''},{v:11,t:''},{v:14,t:''},{v:17,t:''}],sprongen:[{van:8,naar:11,aantal:1,t:'+3'},{van:11,naar:14,aantal:1,t:'+3'},{van:14,naar:17,aantal:1,t:'+3'},{van:17,naar:20,aantal:1,t:'+3'}]})]},
-  {items:[tekst('v','17 + 3 = 20'), lijn('l',{min:6,max:22,stappen:16,labels:[{v:8,t:'8'},{v:11,t:'11'},{v:14,t:'14'},{v:17,t:'17'},{v:20,t:'20'}],punten:[{v:8,t:''},{v:11,t:''},{v:14,t:''},{v:17,t:''},{v:20,t:'20'}],sprongen:[{van:17,naar:20,aantal:1,t:'+3'}]})]}
- ],
- 'rk.b.034': [
-  {items:[tekst('v','Start 4. Zolang < 11: tel 3 op'), lijn('l',{min:2,max:15,stappen:13,labels:[{v:4,t:'4'},{v:11,t:'11 grens'}],punten:[{v:4,t:'start'}]})]},
-  {items:[tekst('v','4 < 11: tel 3 op, 7'), lijn('l',{min:2,max:15,stappen:13,labels:[{v:4,t:'4'},{v:7,t:'7'},{v:11,t:'11 grens'}],punten:[{v:7,t:''}],sprongen:[{van:4,naar:7,aantal:1,t:'+3'}]})]},
-  {items:[tekst('v','7 < 11: 10. 10 < 11: 13'), lijn('l',{min:2,max:15,stappen:13,labels:[{v:4,t:'4'},{v:7,t:'7'},{v:10,t:'10'},{v:11,t:'11'},{v:13,t:'13'}],punten:[{v:13,t:''}],sprongen:[{van:4,naar:7,aantal:1,t:'+3'},{van:7,naar:10,aantal:1,t:'+3'},{van:10,naar:13,aantal:1,t:'+3'}]})]},
-  {items:[tekst('v','13 is niet kleiner dan 11: stop'), lijn('l',{min:2,max:15,stappen:13,labels:[{v:4,t:'4'},{v:11,t:'11'},{v:13,t:'13'}],punten:[{v:13,t:'uitkomst 13'}],sprongen:[{van:4,naar:13,aantal:3}]})]}
- ],
- 'rk.b.040': [
-  {items:[tekst('v','Wat is de kortste route van A naar D?'), {soort:'graaf', id:'n', knopen:[{n:'A',x:120,y:130},{n:'B',x:300,y:60},{n:'C',x:300,y:200},{n:'D',x:480,y:130}], kanten:[{a:'A',b:'B',t:'4'},{a:'B',b:'D',t:'7'},{a:'A',b:'C',t:'6'},{a:'C',b:'D',t:'3'}]}]},
-  {items:[tekst('v','A–B–D: 4 + 7 = 11 km'), {soort:'graaf', id:'n', knopen:[{n:'A',x:120,y:130},{n:'B',x:300,y:60},{n:'C',x:300,y:200},{n:'D',x:480,y:130}], kanten:[{a:'A',b:'B',t:'4',nadruk:true},{a:'B',b:'D',t:'7',nadruk:true},{a:'A',b:'C',t:'6'},{a:'C',b:'D',t:'3'}]}, rechts('11 km', {x:550})]},
-  {items:[tekst('v','A–C–D: 6 + 3 = 9 km'), {soort:'graaf', id:'n', knopen:[{n:'A',x:120,y:130},{n:'B',x:300,y:60},{n:'C',x:300,y:200},{n:'D',x:480,y:130}], kanten:[{a:'A',b:'B',t:'4'},{a:'B',b:'D',t:'7'},{a:'A',b:'C',t:'6',nadruk:true},{a:'C',b:'D',t:'3',nadruk:true}]}, rechts('9 km', {x:550})]},
-  {items:[tekst('v','A–C–D is de kortste route'), {soort:'graaf', id:'n', knopen:[{n:'A',x:120,y:130,nadruk:true},{n:'B',x:300,y:60},{n:'C',x:300,y:200,nadruk:true},{n:'D',x:480,y:130,nadruk:true}], kanten:[{a:'A',b:'B',t:'4'},{a:'B',b:'D',t:'7'},{a:'A',b:'C',t:'6',nadruk:true},{a:'C',b:'D',t:'3',nadruk:true}]}, rechts('9 km ✓', {x:550, nadruk:true})]}
- ],
  // ---- Diagrammen ----
  'rk.b.020': [
   {items:[tekst('v','Eén rondje = 5 broodjes'), {soort:'rooster', id:'r', x:140, y:80, rijen:2, kolommen:8, cel:34, vormen:'rrrrrrr-rrrrrrrr', gekleurd:16}, {soort:'tekst', id:'l1', x:126, y:104, t:'do', grootte:18, anker:'end'}, {soort:'tekst', id:'l2', x:126, y:138, t:'di', grootte:18, anker:'end'}]},

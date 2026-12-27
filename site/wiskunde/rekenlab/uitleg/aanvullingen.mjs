@@ -111,51 +111,53 @@ export default {
  },
  'rk.m.027': {
   stappen: [
-   'Leg het midden van de geodriehoek op het hoekpunt.',
-   'Leg de nullijn langs het horizontale been.',
-   'Lees af waar het andere been de schaal kruist: 50°.'
+   'Leg het midden van de gradenboog op het hoekpunt. Leg de rechte kant langs het eerste been.',
+   'Het eerste been wijst naar links. Begin dus bij de 0° aan de linkerkant. Dat is hier de binnenste schaal.',
+   'Volg die schaal tot het tweede been: 35°. Het getal 145 hoort bij de andere schaal.',
+   'Tekenen gaat net zo. Zet een punt bij 35° en trek een lijn vanuit het hoekpunt.'
   ]
  },
  'rk.m.028': {
   stappen: [
-   'De drie hoeken van een driehoek zijn samen 180°.',
-   'Tel de bekende hoeken op: 70° + 45° = 115°.',
-   'De derde hoek is 180° − 115° = 65°.'
+   'Scheur in gedachten de drie hoeken af en leg ze naast elkaar. Ze vormen een rechte lijn: samen 180°.',
+   'Tel de bekende hoeken op: 48° + 57° = 105°.',
+   'De derde hoek is 180° − 105° = 75°.'
   ]
  },
  'rk.m.042': {
   stappen: [
-   'AB loopt recht omhoog, van A(1; −1) naar B(1; 2).',
-   'De hoek bij B is recht. Dan loopt BC horizontaal.',
-   'C ligt 2 eenheden links van B. C is (−1; 2).'
+   'Teken eerst AB. Van A (1; 1) naar B (5; 1) is 4 vakjes naar rechts.',
+   'BC staat loodrecht op AB. Ga vanaf B 3 vakjes recht omhoog.',
+   'C ligt recht boven B: x blijft 5 en y wordt 1 + 3 = 4. C is (5; 4). Verbind C met A.'
   ]
  },
  'rk.m.034': {
   stappen: [
-   'A en B liggen even ver van de y-as: bij −3 en bij 3.',
-   'C ligt precies op de y-as, bij x = 0.',
-   'De symmetrieas is de lijn x = 0.'
+   'Tel de stappen van het punt naar de spiegelas. Van x = 6 naar x = 4 is 2 stappen.',
+   'Ga aan de andere kant van de as ook 2 stappen verder. Je komt bij x = 2.',
+   'De hoogte verandert niet: y blijft 2. Het spiegelbeeld is (2; 2).'
   ]
  },
  'rk.m.035': {
   stappen: [
-   'P is (4; 1). De vector (2; −2) betekent: 2 naar rechts en 2 omlaag.',
-   'x: 4 + 2 = 6. y: 1 − 2 = −1.',
-   'P′ is (6; −1).'
+   'Het punt ligt 4 naar rechts en 1 omhoog. Draai eerst de 4: naar rechts wordt omhoog.',
+   'Draai ook de 1 mee: omhoog wordt naar links.',
+   'Vanaf (0; 0) ga je nu 4 omhoog en 1 naar links. Het beeldpunt is (−1; 4). De afstand tot het draaipunt is gelijk gebleven.'
   ]
  },
  'rk.m.037': {
   stappen: [
-   'Kwadrateer de rechthoekszijden: 15² = 225 en 8² = 64.',
-   'Tel op: 225 + 64 = 289.',
-   'De schuine zijde is √289 = 17 cm.'
+   'Zet op elke rechthoekszijde een vierkant. De oppervlaktes zijn 9² = 81 en 12² = 144.',
+   'Het vierkant op de schuine zijde is even groot als die twee samen: 81 + 144 = 225.',
+   'Neem de wortel om van het vierkant terug te gaan naar de zijde: √225 = 15 cm.'
   ]
  },
  'rk.m.038': {
   stappen: [
-   'Zoek bij hoek A de overstaande zijde (tegenover A) en de aanliggende zijde (langs A).',
-   'Overstaand gedeeld door aanliggend: dat is de tangens.',
-   'tan A = overstaand : aanliggend. Sinus = overstaand : schuin. Cosinus = aanliggend : schuin.'
+   'Zoek bij hoek A de overstaande zijde. Die ligt tegenover A: 5 cm. De aanliggende zijde ligt langs A: 12 cm.',
+   'Overstaand gedeeld door aanliggend is de tangens: tan A = 5 : 12.',
+   'Zoek je de hoek? Gebruik dan de inverse tangens op je rekenmachine: A ≈ 22,6°.',
+   'Hoort de schuine zijde erbij? Sinus = overstaand : schuin. Cosinus = aanliggend : schuin.'
   ]
  },
  'c.read': {
@@ -163,9 +165,9 @@ export default {
   uitleg: "Een tabel heeft een rij voor x en een rij voor y. Zoek eerst de x die je nodig hebt. De y staat in dezelfde kolom.",
   voorbeeld: "Bij x = 5 staat in de rij van y het getal 10. Dus bij x = 5 hoort y = 10.",
   stappen: [
-   "Zoek in de bovenste rij x = 5.",
-   "Kijk recht eronder, in de rij van y.",
-   "Daar staat 10. Bij x = 5 hoort y = 10."
+   'Zoek in de bovenste rij x = 5.',
+   'Kijk recht eronder, in de rij van y.',
+   'Daar staat 10. Bij x = 5 hoort y = 10.'
   ]
  },
  'c.interpret': {
@@ -224,23 +226,25 @@ export default {
  },
  'rk.b.016': {
   stappen: [
-   "De hoeveelheid halveert elke dag. De factor is 0,5.",
-   "200 → 100 → 50 → 25.",
-   "In één keer: 200 × 0,5³ = 25 mg na drie dagen."
+   'Na 1 dag is de helft over. De factor is 0,5. 200 × 0,5 = 100 mg.',
+   'Na 2 dagen weer de helft, maar nu van 100: 50 mg.',
+   'Na 3 dagen: 50 × 0,5 = 25 mg.',
+   'In één keer: 200 × 0,5³ = 25 mg.'
   ]
  },
  'rk.b.017': {
   stappen: [
-   "Bij y = 4 × x² reken je eerst het kwadraat uit: 3² = 9.",
-   "Daarna keer 4: 4 × 9 = 36.",
-   "Bij x = 3 hoort y = 36. Bij een kwadratisch verband stijgt y steeds sneller."
+   'Neem y = 2 × x³ en x = 2. Reken eerst de macht uit: 2³ = 2 × 2 × 2 = 8.',
+   'Doe daarna keer 2: y = 2 × 8 = 16.',
+   'Neem y = 2 × √x en x = 4. Een vierkant van 4 tegels heeft zijde 2, dus √4 = 2. Dan y = 2 × 2 = 4.',
+   'Vergelijk. Bij de macht gaat y van 2 naar 16 als x van 1 naar 2 gaat. Bij de wortel gaat y maar van 2 naar 4, ook al gaat x van 1 naar 4.'
   ]
  },
  'rk.b.018': {
   stappen: [
-   "36 meter werk, 3 mensen: ieder 12 meter. 3 × 12 = 36.",
-   "6 mensen: ieder 36 : 6 = 6 meter. 6 × 6 = 36.",
-   "Het product x × y blijft 36. Dat heet omgekeerd evenredig."
+   'Verdeel 36 meter werk over 3 mensen. Ieder krijgt 12 meter: 3 × 12 = 36.',
+   'Verdeel hetzelfde werk over 6 mensen. Ieder krijgt 6 meter: 6 × 6 = 36.',
+   'Twee keer zoveel mensen, dus de helft per persoon. Het product blijft 36. Dat heet omgekeerd evenredig.'
   ]
  },
  'rk.b.035': {
@@ -280,23 +284,24 @@ export default {
  },
  'rk.b.033': {
   stappen: [
-   "Bereken de stappen: 11 − 8 = 3, 14 − 11 = 3, 17 − 14 = 3.",
-   "De regel is: tel steeds 3 op.",
-   "Het volgende getal is 17 + 3 = 20."
+   'Bereken de stappen: 9 − 6 = 3 en 12 − 9 = 3.',
+   'De regel is: tel steeds 3 op. De volgende term is 12 + 3 = 15.',
+   'Pas op met een kort begin. 6 en 9 passen ook bij “keer 1,5”. Dan is de volgende term 13,5. Pas door de 12 of door de regel weet je het zeker.'
   ]
  },
  'rk.b.034': {
   stappen: [
-   "Start met 4. Is 4 kleiner dan 11? Ja. Tel 3 op: 7.",
-   "7 is kleiner dan 11: 10. 10 is kleiner dan 11: 13.",
-   "13 is niet kleiner dan 11. Stop. De uitkomst is 13."
+   'Start met 4. Is 4 kleiner dan 11? Ja. Tel 3 op: 7.',
+   'Is 7 kleiner dan 11? Ja. Tel 3 op: 10.',
+   'Is 10 kleiner dan 11? Ja. Tel 3 op: 13.',
+   'Is 13 kleiner dan 11? Nee. Stop. De uitkomst is 13.'
   ]
  },
  'rk.b.040': {
   stappen: [
-   "Route A–B–D: 4 + 7 = 11 km.",
-   "Route A–C–D: 6 + 3 = 9 km.",
-   "9 km is minder dan 11 km. A–C–D is de kortste route."
+   'Route A–B–D: 4 + 7 = 11 km.',
+   'Route A–C–D: 6 + 3 = 9 km.',
+   '9 km is minder dan 11 km. A–C–D is de kortste route.'
   ]
  },
  'rk.b.023': {

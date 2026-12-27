@@ -16204,6 +16204,46 @@
     ]
   },
   {
+    "id": "rekenanimaties-ronde-10",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij hoeken, symmetrie en Pythagoras",
+    "omschrijving": "In Hoeken en figuren, Plaats en symmetrie en Pythagoras zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een laptop openklappen, inktvlekken dubbelvouwen of tegels verhuizen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2506
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-figuur.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-figuur.mjs"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-11",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij tabellen, groei en patronen",
+    "omschrijving": "In Tabellen, Groei, machten en omgekeerd evenredig en Patronen zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een stuiterbal, een kast met vakken of vierkantjes van lucifers.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2507
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-tabel.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-tabel.mjs"
+    ]
+  },
+  {
     "id": "hulpknoppen-vmbo-ronde-3",
     "publicatiedatum": null,
     "titel": "Hulpknoppen in zes labs, met negentien nieuwe animaties",

@@ -358,13 +358,13 @@ function lijnen(it){
  return s + '</g>';
 }
 
-// Gradenboog: halve cirkel met streepjes per 10° en getallen per 30°.
+// Gradenboog: halve cirkel met streepjes per 10° en getallen per 30°. dubbel:1 geeft ook een binnenste schaal die links begint.
 function gradenboog(it){
- const {x=300,y=190,straal=150,zicht=1} = it;
+ const {x=300,y=190,straal=150,dubbel=0,zicht=1} = it;
  const p = (g, l) => [x + l * Math.cos(g * Math.PI / 180), y - l * Math.sin(g * Math.PI / 180)];
  let s = `<g opacity="${r(zicht)}"><path class="sb-vlak3 sb-celrand" d="M${r(x - straal)} ${r(y)} A${r(straal)} ${r(straal)} 0 0 1 ${r(x + straal)} ${r(y)} Z"/>`;
  for(let g = 0; g <= 180; g += 10){ const [a, b] = p(g, straal), [c, d] = p(g, straal - (g % 30 ? 8 : 14)); s += `<line class="sb-celrand" x1="${r(a)}" y1="${r(b)}" x2="${r(c)}" y2="${r(d)}"/>`;
-  if(g % 30 === 0){ const [tx, ty] = p(g, straal - 30); s += `<text class="sb-klein" x="${r(tx)}" y="${r(ty + 6)}" text-anchor="middle" style="font-size:14px">${g}</text>`; } }
+  if(g % 30 === 0){ const [tx, ty] = p(g, straal - 30); s += `<text class="sb-klein" x="${r(tx)}" y="${r(ty + (dubbel && g % 180 === 0 ? -5 : 6))}" text-anchor="middle" style="font-size:14px">${g}</text>`; if(dubbel){ const [ix, iy] = p(180 - g, straal - 52); s += `<text class="sb-klein" x="${r(ix)}" y="${r(iy + (g % 180 ? 6 : -5))}" text-anchor="middle" style="font-size:14px">${g}</text>`; } } }
  return s + `<circle class="sb-as-punt" cx="${r(x)}" cy="${r(y)}" r="4"/></g>`;
 }
 

@@ -40,66 +40,6 @@ export default {
  // ---- Inhoud en oppervlak ----
  // ---- Ruimtefiguren ----
  // ---- Lijnen, hoeken en figuren ----
- 'rk.m.025': [
-  {items:[tekst('v','Welke namen passen bij een vierkant?'), vh('v', rechthoek(80, 70, 130, 130))]},
-  {items:[tekst('v','4 hoeken en twee paar evenwijdige zijden'), vh('v', rechthoek(80, 70, 130, 130)), bord(['vierhoek', 'trapezium', 'parallellogram'], 3, {x:420, y:76, grootte:20, afstand:28})]},
-  {items:[tekst('v','Alle hoeken recht, alle zijden even lang'), vh('v', rechthoek(80, 70, 130, 130)), bord(['vierhoek', 'trapezium', 'parallellogram', ['','rechthoek',''], ['','ruit','']], 5, {x:420, y:76, grootte:20, afstand:28})]},
-  {items:[tekst('v','Een vierkant heeft al deze namen'), vh('v', rechthoek(80, 70, 130, 130)), bord(['vierhoek', 'trapezium', 'parallellogram', 'rechthoek', 'ruit', ['','vierkant','']], 6, {x:420, y:70, grootte:20, afstand:28})]}
- ],
- 'rk.m.026': [
-  {items:[tekst('v','Drie hoeken: 120°, 80° en 40°'), {soort:'hoek', id:'a', x:120, y:190, lengte:100, tot:120, t:'120°'}, {soort:'hoek', id:'b', x:280, y:190, lengte:100, tot:80, t:'80°'}, {soort:'hoek', id:'c', x:430, y:190, lengte:110, tot:40, t:'40°'}]},
-  {items:[tekst('v','120° ligt tussen 90° en 180°: stomp'), {soort:'hoek', id:'a', x:120, y:190, lengte:100, tot:120, t:'stomp'}, {soort:'hoek', id:'b', x:280, y:190, lengte:100, tot:80, t:'80°'}, {soort:'hoek', id:'c', x:430, y:190, lengte:110, tot:40, t:'40°'}]},
-  {items:[tekst('v','80° is kleiner dan 90°: scherp'), {soort:'hoek', id:'a', x:120, y:190, lengte:100, tot:120, t:'stomp'}, {soort:'hoek', id:'b', x:280, y:190, lengte:100, tot:80, t:'scherp'}, {soort:'hoek', id:'c', x:430, y:190, lengte:110, tot:40, t:'40°'}]},
-  {items:[tekst('v','40° is ook scherp'), {soort:'hoek', id:'a', x:120, y:190, lengte:100, tot:120, t:'stomp'}, {soort:'hoek', id:'b', x:280, y:190, lengte:100, tot:80, t:'scherp'}, {soort:'hoek', id:'c', x:430, y:190, lengte:110, tot:40, t:'scherp'}]}
- ],
- 'rk.m.027': [
-  {items:[tekst('v','Meet de hoek'), {soort:'hoek', id:'h', x:300, y:200, lengte:190, tot:50, boog:46}]},
-  {items:[tekst('v','Midden van de geodriehoek op het hoekpunt'), {soort:'gradenboog', id:'g', x:300, y:200, straal:150, zicht:.9}, {soort:'hoek', id:'h', x:300, y:200, lengte:190, tot:50, boog:46}]},
-  {items:[tekst('v','Nullijn langs het horizontale been'), {soort:'gradenboog', id:'g', x:300, y:200, straal:150, zicht:.9}, {soort:'hoek', id:'h', x:300, y:200, lengte:190, tot:50, boog:46}, {soort:'lijnen', id:'n', lijnen:[{x1:300,y1:200,x2:490,y2:200,nadruk:true}]}]},
-  {items:[tekst('v','Aflezen: 50°'), {soort:'gradenboog', id:'g', x:300, y:200, straal:150, zicht:.9}, {soort:'hoek', id:'h', x:300, y:200, lengte:190, tot:50, boog:46, t:'50°'}]}
- ],
- 'rk.m.028': [
-  {items:[tekst('v','Twee hoeken: 70° en 45°'), vh('d', drie, [L(214, 192, '70°'), L(345, 192, '45°'), L(233, 82, '?')])]},
-  {items:[tekst('v','De drie hoeken zijn samen 180°'), vh('d', drie, [L(214, 192, '70°'), L(345, 192, '45°'), L(233, 82, '?')]), {soort:'tekst', id:'z', x:500, y:130, t:'samen 180°', vet:true}]},
-  {items:[tekst('v','70° + 45° = 115°'), vh('d', drie, [L(214, 192, '70°', true), L(345, 192, '45°', true), L(233, 82, '?')]), {soort:'tekst', id:'z', x:500, y:130, t:'115°', vet:true}]},
-  {items:[tekst('v','180° − 115° = 65°'), vh('d', drie, [L(214, 192, '70°'), L(345, 192, '45°'), L(233, 82, '65°', true)]), {soort:'tekst', id:'z', x:500, y:130, t:'65°', vet:true, nadruk:true}]}
- ],
- 'rk.m.042': [
-  {items:[tekst('v','A(1; −1) en B(1; 2)'), {soort:'assen', id:'a', x:200, y:48, cel:26, minx:-3, maxx:4, miny:-2, maxy:4, punten:[{px:1,py:-1,t:'A',onder:true},{px:1,py:2,t:'B'}], lijnen:[{van:[1,-1], naar:[1,2]}]}]},
-  {items:[tekst('v','AB loopt recht omhoog'), {soort:'assen', id:'a', x:200, y:48, cel:26, minx:-3, maxx:4, miny:-2, maxy:4, punten:[{px:1,py:-1,t:'A',onder:true},{px:1,py:2,t:'B'}], lijnen:[{van:[1,-1], naar:[1,2]}]}]},
-  {items:[tekst('v','Rechte hoek bij B: BC loopt horizontaal'), {soort:'assen', id:'a', x:200, y:48, cel:26, minx:-3, maxx:4, miny:-2, maxy:4, punten:[{px:1,py:-1,t:'A',onder:true},{px:1,py:2,t:'B'}], lijnen:[{van:[1,-1], naar:[1,2]},{van:[1,2], naar:[-3,2], stippel:true}]}]},
-  {items:[tekst('v','2 links van B: C(−1; 2)'), {soort:'assen', id:'a', x:200, y:48, cel:26, minx:-3, maxx:4, miny:-2, maxy:4, punten:[{px:1,py:-1,t:'A',onder:true},{px:1,py:2,t:'B'},{px:-1,py:2,t:'C'}], lijnen:[{van:[1,-1], naar:[1,2]},{van:[1,2], naar:[-1,2]}], veelhoeken:[{punten:[[1,-1],[1,2],[-1,2]]}]}]}
- ],
  // ---- Plaats, routes en symmetrie ----
- 'rk.m.033': [
-  {items:[tekst('v','Van School naar Station, 1 vak = 100 m'), {soort:'assen', id:'a', x:170, y:50, cel:32, minx:0, maxx:7, miny:0, maxy:5, punten:[{px:1,py:4,t:'School'},{px:3,py:1,t:'Station',onder:true}]}]},
-  {items:[tekst('v','3 vakken naar beneden'), {soort:'assen', id:'a', x:170, y:50, cel:32, minx:0, maxx:7, miny:0, maxy:5, punten:[{px:1,py:4,t:'School'},{px:3,py:1,t:'Station',onder:true}], lijnen:[{van:[1,4], naar:[1,1], pijl:true}]}]},
-  {items:[tekst('v','Dan 2 vakken naar rechts'), {soort:'assen', id:'a', x:170, y:50, cel:32, minx:0, maxx:7, miny:0, maxy:5, punten:[{px:1,py:4,t:'School'},{px:3,py:1,t:'Station',onder:true}], lijnen:[{van:[1,4], naar:[1,1]},{van:[1,1], naar:[3,1], pijl:true}]}]},
-  {items:[tekst('v','3 + 2 = 5 vakken = 500 m'), {soort:'assen', id:'a', x:170, y:50, cel:32, minx:0, maxx:7, miny:0, maxy:5, punten:[{px:1,py:4,t:'School'},{px:3,py:1,t:'Station',onder:true}], lijnen:[{van:[1,4], naar:[1,1]},{van:[1,1], naar:[3,1], pijl:true}]}, {soort:'tekst', id:'z', x:500, y:130, t:'500 m', vet:true, nadruk:true}]}
- ],
- 'rk.m.034': [
-  {items:[tekst('v','Driehoek A(−3; 3), B(3; 3), C(0; 7)'), {soort:'assen', id:'a', x:190, y:48, cel:22, minx:-5, maxx:5, miny:0, maxy:8, veelhoeken:[{punten:[[-3,3],[3,3],[0,7]]}], punten:[{px:-3,py:3,t:'A',onder:true},{px:3,py:3,t:'B',onder:true},{px:0,py:7,t:'C'}]}]},
-  {items:[tekst('v','A en B liggen even ver van de y-as'), {soort:'assen', id:'a', x:190, y:48, cel:22, minx:-5, maxx:5, miny:0, maxy:8, veelhoeken:[{punten:[[-3,3],[3,3],[0,7]]}], punten:[{px:-3,py:3,t:'A',onder:true},{px:3,py:3,t:'B',onder:true},{px:0,py:7,t:'C'}], lijnen:[{van:[-3,2.5], naar:[0,2.5], stippel:true},{van:[3,2.5], naar:[0,2.5], stippel:true}]}, {soort:'tekst', id:'z', x:500, y:130, t:'3 en 3', vet:true}]},
-  {items:[tekst('v','C ligt op de y-as'), {soort:'assen', id:'a', x:190, y:48, cel:22, minx:-5, maxx:5, miny:0, maxy:8, veelhoeken:[{punten:[[-3,3],[3,3],[0,7]]}], punten:[{px:-3,py:3,t:'A',onder:true},{px:3,py:3,t:'B',onder:true},{px:0,py:7,t:'C'}]}, {soort:'tekst', id:'z', x:500, y:130, t:'x = 0', vet:true}]},
-  {items:[tekst('v','De symmetrieas is x = 0'), {soort:'assen', id:'a', x:190, y:48, cel:22, minx:-5, maxx:5, miny:0, maxy:8, veelhoeken:[{punten:[[-3,3],[3,3],[0,7]]}], punten:[{px:-3,py:3,t:'A',onder:true},{px:3,py:3,t:'B',onder:true},{px:0,py:7,t:'C'}], lijnen:[{van:[0,0], naar:[0,8]}]}, {soort:'tekst', id:'z', x:500, y:130, t:'as: x = 0', vet:true, nadruk:true}]}
- ],
- 'rk.m.035': [
-  {items:[tekst('v','Verschuif P(4; 1) met vector (2; −2)'), {soort:'assen', id:'a', x:180, y:48, cel:26, minx:-1, maxx:8, miny:-3, maxy:3, punten:[{px:4,py:1,t:'P'}]}]},
-  {items:[tekst('v','2 naar rechts'), {soort:'assen', id:'a', x:180, y:48, cel:26, minx:-1, maxx:8, miny:-3, maxy:3, punten:[{px:4,py:1,t:'P'}], lijnen:[{van:[4,1], naar:[6,1], pijl:true}]}]},
-  {items:[tekst('v','2 omlaag: x 4 + 2 = 6, y 1 − 2 = −1'), {soort:'assen', id:'a', x:180, y:48, cel:26, minx:-1, maxx:8, miny:-3, maxy:3, punten:[{px:4,py:1,t:'P'}], lijnen:[{van:[4,1], naar:[6,1]},{van:[6,1], naar:[6,-1], pijl:true}]}]},
-  {items:[tekst('v','P′ is (6; −1)'), {soort:'assen', id:'a', x:180, y:48, cel:26, minx:-1, maxx:8, miny:-3, maxy:3, punten:[{px:4,py:1,t:'P'},{px:6,py:-1,t:'P′',onder:true}], lijnen:[{van:[4,1], naar:[6,-1], pijl:true, stippel:false}]}]}
- ],
  // ---- Pythagoras en goniometrie ----
- 'rk.m.037': [
-  {items:[tekst('v','Rechthoekszijden 15 en 8'), vh('d', [[60,200],[285,200],[285,80]], [L(172, 222, '15'), L(302, 146, '8'), L(160, 128, '?')])]},
-  {items:[tekst('v','15² = 225 en 8² = 64'), vh('d', [[60,200],[285,200],[285,80]], [L(172, 222, '15'), L(302, 146, '8'), L(160, 128, '?')]), bord(['15² = 225', '8² = 64'], 2, {x:460, y:84, grootte:24})]},
-  {items:[tekst('v','225 + 64 = 289'), vh('d', [[60,200],[285,200],[285,80]], [L(172, 222, '15'), L(302, 146, '8'), L(160, 128, '?')]), bord(['15² = 225', '8² = 64', ['','225 + 64 = 289','']], 3, {x:460, y:84, grootte:24})]},
-  {items:[tekst('v','√289 = 17 cm'), vh('d', [[60,200],[285,200],[285,80]], [L(172, 222, '15'), L(302, 146, '8'), L(160, 128, '17', true)]), bord(['15² = 225', '8² = 64', '225 + 64 = 289', ['√289 = ','17','']], 4, {x:460, y:70, grootte:24})]}
- ],
- 'rk.m.038': [
-  {items:[tekst('v','Rechthoekige driehoek met hoek A'), vh('d', [[50,200],[290,200],[290,84]], [L(74, 192, 'A'), L(170, 222, 'aanliggend'), L(345, 146, 'overstaand'), L(150, 128, 'schuin')])]},
-  {items:[tekst('v','Overstaand: tegenover A. Aanliggend: langs A.'), vh('d', [[50,200],[290,200],[290,84]], [L(74, 192, 'A'), L(170, 222, 'aanliggend', true), L(345, 146, 'overstaand', true), L(150, 128, 'schuin')]), {soort:'lijnen', id:'n', lijnen:[{x1:50,y1:200,x2:290,y2:200,nadruk:true},{x1:290,y1:200,x2:290,y2:84,nadruk:true}]}]},
-  {items:[tekst('v','Overstaand : aanliggend = tangens'), vh('d', [[50,200],[290,200],[290,84]], [L(74, 192, 'A'), L(170, 222, 'aanliggend'), L(345, 146, 'overstaand'), L(150, 128, 'schuin')]), bord([['tan A = ','ov : aan','']], 1, {x:500, y:110, grootte:18})]},
-  {items:[tekst('v','Sinus, cosinus en tangens'), vh('d', [[50,200],[290,200],[290,84]], [L(74, 192, 'A'), L(170, 222, 'aanliggend'), L(345, 146, 'overstaand'), L(150, 128, 'schuin')]), bord(['sin A = ov : sch', 'cos A = aan : sch', ['tan A = ','ov : aan','']], 3, {x:500, y:84, grootte:18, afstand:36})]}
- ]
 };
