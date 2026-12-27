@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/dna-kopieren/model.js';
 import { LEVELS } from '../../site/biologie/dna-kopieren/vragen.js';
+import { laddernamen } from '../../site/biologie/dna-kopieren/beeld.js';
 import { DNA } from '../../site/biologie/dna-kopieren/processen.js';
 import { controleerLab } from './biologie-lab.mjs';
 import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
@@ -24,4 +25,8 @@ test('processen: oplopende stappen en niets verspringt', () => {
 });
 test('elk beeld is over de hele looptijd te tekenen', async () => {
   nepBrowser(); const { SCENES } = await import('../../site/biologie/dna-kopieren/beeld.js'), I = await import('../../site/biologie/dna-kopieren/inhoud.js'); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: DNA }) > 60);
+});
+test('gel: de lengtes naast de ladder staan nooit over elkaar en aan het eind staan ze er allemaal', () => {
+  for (let T = 0; T <= 1.1001; T += .05) { const Y = bp => 50 + M.afstand(bp, T) * 294, n = [...laddernamen(Y, T)].map(Y).sort((a, b) => a - b); for (let i = 1; i < n.length; i++) assert.ok(n[i] - n[i - 1] >= 12); if (T < .15) assert.equal(n.length, 0); }
+  assert.equal(laddernamen(bp => 50 + M.afstand(bp, .7) * 294, .7).size, 6);
 });

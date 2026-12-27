@@ -13693,6 +13693,28 @@
     ]
   },
   {
+    "id": "animaties-biologie-20261227",
+    "publicatiedatum": null,
+    "titel": "Animaties bij Biologie kloppen beter",
+    "omschrijving": "Bij Temperatuurregeling staat er alleen nog rillen als je lichaam te koud is. Bij Dissimilatie telt de zin mee met het beeld. Bij DNA kopiëren en lezen staan de lengtes naast de gel niet meer over elkaar.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Biologie",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2579
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-hulpbeelden.js",
+      "biologie/dissimilatie/beeld.js",
+      "biologie/dna-kopieren/beeld.js",
+      "biologie/voortplanting/hulpbeelden.js"
+    ]
+  },
+  {
     "id": "krachten-kabels-botsproef",
     "publicatiedatum": null,
     "titel": "Duidelijker: kracht in kabels en de botsproef",
