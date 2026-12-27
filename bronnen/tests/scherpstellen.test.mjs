@@ -8,7 +8,7 @@ import { OOG } from '../../site/biologie/zintuigen/model.js';
 const bijna = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 const VARIANTEN = [
   undefined,                                                                                        // zoals in Zintuigen, stap Scherpstellen
-  { spier: 'de kringspier', model: { lensVrij: 4.65, dikVrij: 3.93, band: 1.5 } }                   // een variant: een lens die minder bol kan worden
+  { spier: 'de ringspier', model: { lensVrij: 4.65, dikVrij: 3.93, band: 1.5 } }                   // een variant: een lens die minder bol kan worden
 ];
 const model = inst => ({ ...STANDAARD, ...(inst && inst.model) });
 const STIL = Array.from({ length: FASEN }, (_, i) => i / (FASEN - 1));   // de beelden bij "minder beweging"
@@ -137,7 +137,7 @@ test('elk getal en elke plek in elk beeld komt uit het model, in alle fasen en v
     assert.ok(svg.includes(`data-bandjes="${woord}"`) && svg.includes(`>bandjes ${woord}<`), wat);
     assert.ok(svg.includes(`>beeld ${O.scherp ? 'scherp' : 'wazig'}<`));
     assert.ok(svg.includes(S.nader > .5 ? '>Je kijkt dichtbij<' : '>Je kijkt ver weg<'));
-    for (const naam of ['straalspier', 'lensbandjes', 'lens', 'hoornvlies', 'netvlies', 'licht']) assert.ok(svg.includes(`>${naam}<`), `legenda: ${naam}`);
+    for (const naam of ['kringspier', 'lensbandjes', 'lens', 'hoornvlies', 'netvlies', 'licht']) assert.ok(svg.includes(`>${naam}<`), `legenda: ${naam}`);
   }
 });
 test('de tekening: veranderingen zijn uitvergroot, maar nooit omgedraaid, en een slap bandje is echt te lang', () => {
@@ -178,7 +178,7 @@ test('elke fase heeft één vaste zin, met alleen getallen uit het model', () =>
     assert.ok(T[0].includes(mm(2 * S[0].ring)) && T[0].includes(mm(S[0].dikte)) && T[1].includes(mm(S[1].achter)) && T[2].includes(mm(2 * S[2].ring)) && T[2].includes(mm(S[2].achter)) && T[3].includes(mm(S[3].dikte)));
     assert.ok(/strak/.test(T[0]) && /wazig\.$/.test(T[1]) && /trekt samen/.test(T[2]) && /minder hard/.test(T[2]) && /hangen slap/.test(T[3]) && /op het netvlies\.$/.test(T[3]));
   }
-  assert.ok(teksten(VARIANTEN[1])[2].startsWith('De kringspier trekt samen.'));
+  assert.ok(teksten(VARIANTEN[1])[2].startsWith('De ringspier trekt samen.'));
 });
 test('een instelling waarbij de zinnen niet kloppen, wordt geweigerd', () => {
   assert.throws(() => beeld(0, { model: { band: 1.2 } }), /bandjes/);        // de bandjes worden nooit slap
@@ -195,7 +195,7 @@ test('past bij het lab, en verklapt geen antwoord van een oefenvraag', () => {
   for (const g of getallen) assert.ok(!new RegExp(`(^|[^\\d,])${g} ?(mm|cm)`).test(vragen), `${g} staat in een oefenvraag`);
   /* de oefenvraag over scherpstellen bestaat nog, en geen zin van de animatie is haar antwoord of een van de afleiders */
   const keuzes = [...vragen.matchAll(/'(De kringspier [^']+)'/g)].map(x => x[1]); assert.ok(keuzes.length >= 3, 'de oefenvraag over scherpstellen is veranderd: leg de animatie er opnieuw naast');
-  for (const z of teksten()) for (const k of keuzes) assert.ok(!z.includes(k) && !z.includes(k.replace('De kringspier', 'De straalspier')));
+  for (const z of teksten()) for (const k of keuzes) assert.ok(!z.includes(k));
   /* de animatie staat één keer in de hulptekst van de stap Scherpstellen */
   assert.equal((hulp.match(/data-uh-anim="scherpstellen"/g) || []).length, 1); assert.match(hulp, /scherpstelAnimatie\('scherpstellen'\)/);
   const stap = hulp.slice(hulp.indexOf("'o-scherpstellen'"), hulp.indexOf("'o-pupil'")); assert.ok(stap.includes('data-uh-anim="scherpstellen"') && stap.indexOf('data-uh-anim') < stap.indexOf('meer:'));

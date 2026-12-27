@@ -5,7 +5,7 @@ import { scherpstelAnimatie } from './scherpstellen.js';
 
 const CELLEN = { naar: '../zenuwcellen/index.html', tekst: 'Zenuwcellen en impulsen' };
 const STELSEL = { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen' };
-/* Animatie bij Scherpstellen: straalspier, lensbandjes en lens samen, van ver naar dichtbij (zie ./scherpstellen.js). Eigen getallen uit een rekenmodel. */
+/* Animatie bij Scherpstellen: kringspier, lensbandjes en lens samen, van ver naar dichtbij (zie ./scherpstellen.js). Eigen getallen uit een rekenmodel. */
 scherpstelAnimatie('scherpstellen');
 export const HULP = {
   /* ---------- Van prikkel naar impuls ---------- */
@@ -227,13 +227,13 @@ export const HULP = {
 <p>Bij ooglaseren haalt een laser een dun laagje van het hoornvlies weg. De kromming verandert, en daarmee de breking. Dat het hoornvlies zo sterk breekt, maakt deze ingreep mogelijk.</p>`
   },
   'o-scherpstellen': {
-    snap: `<p>De lens is van zichzelf bol en veerkrachtig. Hij hangt met dunne <b>lensbandjes</b> in een ring van spier: de <b>straalspier</b>.</p>
+    snap: `<p>De lens is van zichzelf bol en veerkrachtig. Hij hangt met dunne <b>lensbandjes</b> in een ring van spier: de <b>kringspier in het straalvormig lichaam</b>. Hieronder heet hij kort: kringspier.</p>
 <p>Het werkt anders dan je verwacht: de spier trekt samen om de lens te laten <b>ontspannen</b>.</p>
 <p>Bekijk het. Links kijk je van voren tegen de lens aan: de spier is een ring. Trekt een ring samen, dan wordt de opening <b>nauwer</b>. De bandjes hebben dan lengte over.</p>
 <div data-uh-anim="scherpstellen"></div>
 <p>De veranderingen zijn groter getekend dan in een echt oog. De getallen zijn een voorbeeld.</p>
 <div class="tabelvak"><table><thead><tr><th></th><th>ver kijken</th><th>dichtbij kijken</th></tr></thead><tbody>
-<tr><td>straalspier</td><td>ontspannen: de ring is wijd</td><td>samengetrokken: de ring is nauw</td></tr>
+<tr><td>kringspier</td><td>ontspannen: de ring is wijd</td><td>samengetrokken: de ring is nauw</td></tr>
 <tr><td>lensbandjes</td><td>strak</td><td>slap</td></tr>
 <tr><td>lens</td><td>platgetrokken</td><td>veert terug, boller</td></tr></tbody></table></div>
 <p>Dichtbij kijken kost dus spierkracht. Ver kijken is de ruststand. Daarom worden je ogen moe van lang lezen en niet van naar de horizon staren.</p>`,

@@ -1,6 +1,6 @@
 /* Scherpstellen — één verklarende animatie voor de hulpknoppen in Uitleg (issue #2266).
 
-   Straalspier, lensbandjes en lens samen in beeld, van ver naar dichtbij. Links van voren: de spier is een ring om de lens.
+   Kringspier (in het straalvormig lichaam), lensbandjes en lens samen in beeld, van ver naar dichtbij. Links van voren: de spier is een ring om de lens.
    Rechts van opzij: de lens en het licht. De spier trekt samen, de ring wordt nauwer, de bandjes worden slap en de lens
    veert terug naar zijn eigen bolle vorm. Samentrekken geeft hier dus juist slappe bandjes.
 
@@ -9,7 +9,7 @@
      scherpstelAnimatie('scherpstellen');
    en in de hulptekst: <div data-uh-anim="scherpstellen"></div>
    Een variant is een instelling, geen kopie:
-     scherpstelAnimatie('scherpstellen-stijf', { spier: 'de kringspier', model: { lensVrij: 4.65, dikVrij: 3.93, band: 1.5 } });   // een lens die minder bol kan worden
+     scherpstelAnimatie('scherpstellen-stijf', { spier: 'de ringspier', model: { lensVrij: 4.65, dikVrij: 3.93, band: 1.5 } });   // een lens die minder bol kan worden
    `spier` is de naam van de spier met lidwoord, `model` verandert getallen van het rekenmodel.
    De bolling van de lens en de plek van het beeld komen altijd uit `evenwicht` en `oog`.
 
@@ -21,7 +21,7 @@ const SPIER = '#d8665c', SPIERRAND = '#8e2f28', BAND = '#8a6a3a', LENS = '#b9dce
 const klem = x => Math.max(0, Math.min(1, x)), zacht = u => u * u * (3 - 2 * u), EPS = 1e-9;
 
 /** De getallen van het model. Lengtes in mm, sterktes in dioptrie.
-    ringWijd, ringNauw: de straal van de opening in de straalspier, ontspannen en samengetrokken · band: de lengte van een lensbandje
+    ringWijd, ringNauw: de straal van de opening in de kringspier, ontspannen en samengetrokken · band: de lengte van een lensbandje
     als er niet aan getrokken wordt · lensVrij, dikVrij: de straal en de dikte van de lens als niets eraan trekt (zijn eigen vorm) ·
     stijf: hoeveel stijver de bandjes zijn dan de lens · nLens, nVocht: de brekingsindex van de lens en van het vocht eromheen ·
     hoornvlies: de sterkte van het hoornvlies. */
@@ -34,7 +34,7 @@ function model(inst) {
   return m;
 }
 
-/** De opening in de straalspier (straal) bij een aanspanning van 0 (ontspannen) tot 1 (helemaal samengetrokken). Dit is de aandrijving van het model. */
+/** De opening in de kringspier (straal) bij een aanspanning van 0 (ontspannen) tot 1 (helemaal samengetrokken). Dit is de aandrijving van het model. */
 export const ring = (aan, m = STANDAARD) => m.ringWijd - klem(aan) * (m.ringWijd - m.ringNauw);
 /** De aanspanning waarbij de bandjes precies slap worden: de ruimte tussen ring en vrije lens is dan zo lang als een bandje. */
 export const slapVanaf = (m = STANDAARD) => (m.ringWijd - m.lensVrij - m.band) / (m.ringWijd - m.ringNauw);
@@ -86,13 +86,14 @@ export function toestand(t, inst) {
 /** Een lengte zoals hij in het beeld en in de zinnen staat: één decimaal, met een komma. */
 export const mm = x => x.toFixed(1).replace('.', ',');
 const hoofd = s => s[0].toUpperCase() + s.slice(1);
-const NAMEN = { spier: 'de straalspier' };
+/* `spier` = de naam met lidwoord, `waar` = waar de spier zit; dat staat alleen in de eerste zin (besluit JT 27-12-2026, #2380). */
+const NAMEN = { spier: 'de kringspier', waar: ' in het straalvormig lichaam' };
 
 /** De vier vaste zinnen, één per fase. Elk getal komt uit het model, op het stilstaande beeld van die fase. */
 export function teksten(inst) {
   const I = { ...NAMEN, ...inst }, m = model(inst), S = Array.from({ length: FASEN }, (_, i) => toestand(i / (FASEN - 1), inst));
   return [
-    `Je kijkt ver weg. ${hoofd(I.spier)} is ontspannen: de opening is ${mm(2 * S[0].ring)} mm wijd. De lensbandjes staan strak en trekken de lens plat: ${mm(S[0].dikte)} mm dik. Het beeld valt op het netvlies.`,
+    `Je kijkt ver weg. ${hoofd(I.spier)}${I.waar} is ontspannen: de opening is ${mm(2 * S[0].ring)} mm wijd. De lensbandjes staan strak en trekken de lens plat: ${mm(S[0].dikte)} mm dik. Het beeld valt op het netvlies.`,
     `Nu kijk je naar iets op ${Math.round(100 * dichtbij(m))} cm. ${hoofd(I.spier)} is nog ontspannen en de lens is nog plat. Het beeld valt ${mm(S[1].achter)} mm achter het netvlies: je ziet wazig.`,
     `${hoofd(I.spier)} trekt samen. De opening wordt nauwer: ${mm(2 * S[2].ring)} mm. De lensbandjes trekken minder hard. De lens veert terug en wordt boller: ${mm(S[2].dikte)} mm dik. Het beeld valt nog ${mm(S[2].achter)} mm achter het netvlies.`,
     `${hoofd(I.spier)} is samengetrokken: de opening is nog ${mm(2 * S[3].ring)} mm. De lensbandjes hangen slap. De lens heeft zijn eigen bolle vorm: ${mm(S[3].dikte)} mm dik. Het beeld valt weer op het netvlies.`
@@ -160,7 +161,7 @@ export function beeld(t, inst) {
   /* legenda */
   const leg = (x, y, teken, naam) => `${teken(x, y - 5)}<text x="${x + 24}" y="${y}" font-size="14" fill="${INKT}">${naam}</text>`;
   const blok = kl => (x, y) => `<rect x="${x}" y="${y - 6}" width="16" height="12" rx="3" fill="${kl[0]}" stroke="${kl[1]}" stroke-width="1.6"/>`, lijn = (kl, d) => (x, y) => `<line x1="${x}" y1="${y}" x2="${x + 16}" y2="${y}" stroke="${kl}" stroke-width="${d}" stroke-linecap="round"/>`;
-  s += leg(14, 264, blok([SPIER, SPIERRAND]), 'straalspier') + leg(134, 264, lijn(BAND, 2.8), 'lensbandjes') + leg(256, 264, blok([LENS, LENSRAND]), 'lens');
+  s += leg(14, 264, blok([SPIER, SPIERRAND]), 'kringspier') + leg(134, 264, lijn(BAND, 2.8), 'lensbandjes') + leg(256, 264, blok([LENS, LENSRAND]), 'lens');
   s += leg(14, 284, lijn(VLIES, 3), 'hoornvlies') + leg(134, 284, lijn(NET, 3.5), 'netvlies') + leg(256, 284, lijn(LICHT, 3), 'licht');
   return { svg: s + '</svg>', tekst: teksten(inst)[S.fase] };
 }
@@ -172,7 +173,7 @@ export function scherpstelAnimatie(naam, inst) {
   model(inst);
   window.UitlegHulp.animaties[naam] = {
     duur: 20000, fasen: FASEN,
-    naam: 'Straalspier, lensbandjes en lens, van voren en van opzij. Je kijkt eerst ver weg en dan dichtbij. De spier trekt samen, de opening wordt nauwer, de bandjes worden slap en de lens wordt boller.',
+    naam: 'Kringspier in het straalvormig lichaam, lensbandjes en lens, van voren en van opzij. Je kijkt eerst ver weg en dan dichtbij. De spier trekt samen, de opening wordt nauwer, de bandjes worden slap en de lens wordt boller.',
     teken: t => beeld(t, inst)
   };
 }
