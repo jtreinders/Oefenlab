@@ -6,8 +6,12 @@ export const HULP = {
 <ul><li>Kaarsvet <b>smelt</b>. Laat het afkoelen en je hebt weer kaarsvet. Geen reactie.</li><li>Kaarsvet <b>brandt</b>. Het is weg en komt niet terug. Er zijn nieuwe stoffen ontstaan. Wel een reactie.</li></ul>`
   },
   'on-verschijnselen': { geen: 'een lijst met voorbeelden; het beeld laat ze zien' },
-  'on-soorten': { geen: 'twijfelpunt over blijven verhitten: eerst een besluit van JT (#2508)' },
-  'on-organisch': { geen: 'twijfelpunt over steeds dezelfde producten: eerst een besluit van JT (#2508)' },
+  'on-soorten': {
+    snap: `<p>Twee vragen helpen je kiezen.</p>
+<ul><li><b>Wat staat er vóór de pijl?</b> Eén stof: ontleding. Een stof én zuurstof: verbranding.</li><li><b>Wat gebeurt er als je de brander weghaalt?</b> Een kaars brandt door. Een stukje kurk in een buisje wordt dan niet verder zwart.</li></ul>`,
+    meer: `<p>Niet elke ontleding stopt vanzelf. Sommige stoffen geven bij het ontleden zelf veel warmte af. Dan houdt de reactie zichzelf op gang. Zo'n stof kom je tegen bij stap 8.</p>`
+  },
+  'on-organisch': { geen: 'noemt één kenmerk en legt zelf uit waarom rook geen toestand krijgt' },
   'on-drie': {
     snap: `<p>De drie woorden hebben hetzelfde eind: <b>-lyse</b>. Dat betekent <i>losmaken</i>. Kijk dus alleen naar het begin. Dat ken je al van andere woorden:</p>
 <ul><li><b>thermo</b>meter</li><li><b>foto</b>synthese</li><li><b>elektr</b>iciteit</li></ul>`

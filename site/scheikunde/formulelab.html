@@ -1369,7 +1369,7 @@ function FL_WALK(){
   {label:'Romeins cijfer: Fe₂O₃', steps:[
     {uid:'fn-rom-ijzer',t:'1. Een zout met ijzer', h:`<p>Fe (ijzer) is een metaal, dus Fe<sub>2</sub>O<sub>3</sub> is een zout.</p><p>Maar ijzer kan twee soorten ionen vormen: ${ionHTML(ION.Fe2)} en ${ionHTML(Fe3)}. Welke zit hierin?</p>`,
      go:()=>{ setVMode('one'); stageEls([['Fe','ijzer',1],['O','zuurstof',0]],'Een zout. Maar is het Fe²⁺ of Fe³⁺?'); cap('<div class="hand">De lading van het ijzerion is onbekend.</div>'); }},
-    {uid:'fn-rom-bekend',t:'2. Begin bij het ion dat je kent', h:`<p>Zuurstof vormt altijd ${ionHTML(O)}. Er zijn er 3: 3 × 2− = <b>6−</b>.</p>`,
+    {uid:'fn-rom-bekend',t:'2. Begin bij het ion dat je kent', h:`<p>In een oxide is zuurstof altijd ${ionHTML(O)}. Er zijn er 3: 3 × 2− = <b>6−</b>.</p>`,
      go:tok=>{ setVMode('one'); wtBuild([]); walkSeq(tok,[()=>wtAdd('O',true),()=>wtAdd('O',true),()=>wtAdd('O',true)],700); cap('<div class="hand">3 × O²⁻ = 6−</div>'); }},
     {uid:'fn-rom-nul',t:'3. Maak de lading 0', h:'<p>De twee ijzerionen moeten samen <b>6+</b> zijn. 6+ verdeeld over 2 ionen: elk ijzerion is <b>3+</b>.</p>',
      go:tok=>{ setVMode('one'); wtBuild(['O','O','O'],true); walkSeq(tok,[()=>{},()=>wtAdd('Fe3',true),()=>wtAdd('Fe3',true)],700); cap(`<div class="hand">2 × ${ionHTML(Fe3)} = 6+ en 3 × ${ionHTML(O)} = 6−</div>`); }},
