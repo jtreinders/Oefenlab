@@ -6,7 +6,7 @@ import { klem, deel, f, doek, pijl, hand, zie, maak, kop } from '../beeldspraak-
 /* het water is óf ijs op het land, óf zee */
 function verdeel(t) {
   const u = t < .5 ? deel(t, .08, .42) : 1 - deel(t, .56, .92), y = 188 + u * 82, h = 12 + u * 120; let s = `<path d="M320 ${f(y)}H900V340H320Z" fill="${WATER}"/><path d="M0 360V200Q120 176 300 180Q380 184 430 230L520 330H900V360Z" fill="#c9a873" stroke="${INKT}" stroke-width="3"/><path d="M0 206Q120 176 300 181Q300 ${f(190 - h * .5)} 200 ${f(186 - h * .9)}Q100 ${f(186 - h * 1.1)} 0 ${f(188 - h)}Z" fill="#eef7fb" stroke="#8fb9c9" stroke-width="4"/>`;
-  s += zie(t > .08 && t < .42, pijl(700, y - 20, -380, -90 + u * 20, '#1c5f82')) + zie(t > .56 && t < .92, pijl(260, 130, 380, 60, '#1c5f82')) + kop(120, 40, 'ijs op het land') + kop(740, 40, 'zee') + `<path d="M560 188H880" stroke="#b3261e" stroke-width="4" stroke-dasharray="12 10"/>`;
+  s += zie(t > .08 && t < .42, pijl(700, y - 20, -380, -90 + u * 20, '#1c5f82')) + zie(t > .56 && t < .92, pijl(260, 130, 380, 60, '#1c5f82')) + kop(136, 40, 'ijs op het land') + kop(740, 40, 'zee') + `<path d="M560 188H880" stroke="#b3261e" stroke-width="4" stroke-dasharray="12 10"/>`;
   return { svg: doek(s, 360, '#dcebf5'), tekst: t < .5 ? 'IJstijd: sneeuw blijft als ijs op het land liggen. Er is minder over voor de zee.' : 'Het ijs smelt. De zee loopt weer vol. Het totaal is gelijk gebleven.' };
 }
 /* strandwal, moeras, veen */

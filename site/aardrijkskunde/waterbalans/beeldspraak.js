@@ -18,7 +18,7 @@ function knikkers(t) {
   const v = deel(t, .28, .78); let s = '<path d="M0 316H900" stroke="#b98f62" stroke-width="10"/>'; s += `<path d="M334 ${f(300 - v * 220)}H566V300H334Z" fill="${WATER}"/>`;
   for (let r = 0; r < 5; r++) for (let i = 0; i < (r % 2 ? 4 : 5); i++) { const x = 361 + i * 45 + (r % 2 ? 22 : 0), eind = 278 - r * 42, val = deel(t, r * .04, .06 + r * .04), y = -40 + (eind + 40) * val; s += `<circle cx="${f(x)}" cy="${f(y)}" r="22" fill="${['#d9b36b', '#c99a4f', '#e2c48a'][(r + i) % 3]}" stroke="${INKT}" stroke-width="3"/>`; }
   s += `<path d="M328 62V306H572V62" fill="none" stroke="#7d8b9a" stroke-width="8" stroke-linejoin="round"/>`; if (t > .26 && t < .78) s += `<path d="M540 0V${f(300 - v * 220)}" stroke="${WATER}" stroke-width="10"/><g transform="translate(590 34) rotate(-35)"><path d="M-40 -34H34L28 40H-34Z" fill="#dcebf5" stroke="${INKT}" stroke-width="4"/></g>`;
-  s += zie(t > .4, pijl(690, 200, -116, -8, '#1c5f82') + kop(796, 194, 'water in de gaten', 23) + pijl(210, 200, 130, -10, '#8a6a3c') + kop(140, 194, 'zandkorrel', 23));
+  s += zie(t > .4, pijl(642, 206, -68, -8, '#1c5f82') + kop(780, 194, 'water ertussen', 23) + pijl(250, 206, 90, -14, '#8a6a3c') + kop(140, 194, 'zandkorrel', 23));
   return { svg: doek(s), tekst: t < .28 ? 'Het glas is vol. Er past geen knikker meer bij.' : t < .8 ? 'Water past er nog wel bij, in de gaten tussen de knikkers.' : 'Zo zit grondwater in zand: geen meer, maar water tussen de korrels.' };
 }
 /* put: jaren niets merken, dan ineens droog */
@@ -34,7 +34,7 @@ function zoutglas(t) {
   s += `<circle cx="780" cy="80" r="42" fill="#f6b73c" stroke="${INKT}" stroke-width="3"/>${[...Array(10)].map((_, i) => { const h = i * .628 + t * 2; return `<path d="M${f(780 + Math.cos(h) * 54)} ${f(80 + Math.sin(h) * 54)}L${f(780 + Math.cos(h) * 74)} ${f(80 + Math.sin(h) * 74)}" stroke="#f6b73c" stroke-width="8"/>`; }).join('')}`;
   s += `<path d="M358 ${f(300 - laag - vol * 170)}H542V${f(300 - laag)}H358Z" fill="${WATER}"/><path d="M358 ${f(300 - laag)}H542V302H358Z" fill="#fff" stroke="#8d99a8" stroke-width="3"/><path d="M352 60V306H548V60" fill="none" stroke="#7d8b9a" stroke-width="8" stroke-linejoin="round"/>`;
   if (u > .15 && u < .85) for (let i = 0; i < 4; i++) s += `<path d="M${385 + i * 44} ${f(110 - ((t * 500 + i * 21) % 60))}q10 -10 0 -20t0 -20" stroke="#7fa8bd" stroke-width="5" fill="none"/>`;
-  s += kop(170, 130, `keer ${r + 1}`, 32) + zie(laag > 16, kop(200, 290, 'zout blijft', 25) + pijl(270, 282, 74, 8));
+  s += kop(170, 130, `keer ${r + 1}`, 32) + zie(laag > 16, kop(200, 290, 'zout blijft', 25) + pijl(294, 286, 50, 5));
   return { svg: doek(s, 360, '#eef6fb'), tekst: r === 0 ? 'Zeewater in de zon. Het water verdampt, het zout blijft achter.' : r < 3 ? 'Er komt nieuw water bij. Dat verdampt ook. De zoutlaag wordt dikker.' : 'Zo gaat het ook op een akker die steeds water krijgt en niet wordt doorgespoeld.' };
 }
 /* regenton door het jaar */
@@ -64,7 +64,7 @@ function winkel(t) {
 /* balans met twee kanten */
 function kant(t) {
   const a = deel(t, .1, .42), b = deel(t, .52, .88), v = .25 + a * .25 + b * .35; let s = bak(450, 310, 260, 190, v); const d1 = 14 + a * 20, d2 = 34 - b * 20;
-  s += `<path d="M130 110H350V146" fill="none" stroke="${WATER}" stroke-width="${f(d1)}"/><path d="M580 282H790" stroke="${WATER}" stroke-width="${f(d2)}"/>` + pijl(150, 60, 90, 0, '#1c5f82') + pijl(700, 226, 90, 0, '#1c5f82') + kop(120, 180, 'in', 34) + kop(840, 292, 'uit', 34) + zie(t > .12, kop(154, 220, 'regen opvangen, ontzilten', 22)) + zie(t > .54, kop(735, 340, 'zuinig bevloeien, lek dichten', 22)) + kop(450, 90, 'voorraad', 24);
+  s += `<path d="M130 110H350V146" fill="none" stroke="${WATER}" stroke-width="${f(d1)}"/><path d="M580 282H790" stroke="${WATER}" stroke-width="${f(d2)}"/>` + pijl(150, 60, 90, 0, '#1c5f82') + pijl(700, 226, 90, 0, '#1c5f82') + kop(120, 180, 'in', 34) + kop(840, 292, 'uit', 34) + zie(t > .12, kop(160, 220, 'opvangen, ontzilten', 22)) + zie(t > .54, kop(735, 340, 'zuinig, lek dichten', 22)) + kop(450, 90, 'voorraad', 24);
   return { svg: doek(s), tekst: t < .5 ? 'Je kunt de <b>in</b>-kant groter maken. Dan stijgt de voorraad.' : 'Of je maakt de <b>uit</b>-kant kleiner. Ook dan blijft er meer over.' };
 }
 export const BEELDSPRAAK = maak('water', {
