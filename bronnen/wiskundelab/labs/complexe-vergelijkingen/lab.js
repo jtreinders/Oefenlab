@@ -104,26 +104,26 @@ function renderVrij(){
 /* ---------- Uitleg ---------- */
 const WALKS=[
   {n:'Negatieve wortel',s:[
-    {t:'Geen reële oplossing',p:'z² = −9 heeft geen gewone oplossing: een kwadraat is nooit negatief. De parabool y = x² komt niet onder 0.',sc:()=>vlak({kromme:x=>x*x,alt:'De parabool y = x²'})},
-    {t:'Wel met i',p:'Met i lukt het wel: (3i)² = 9 · i² = −9 en (−3i)² = −9. Dus <b>z = 3i of z = −3i</b>, kort: z = ±3i.',sc:()=>vlak({kromme:x=>x*x,punten:[{z:C(0,3),t:'3i'},{z:C(0,-3),t:'−3i'}],alt:'De oplossingen 3i en −3i op de imaginaire as'})}]},
+    {id:'cv-geen',t:'Geen reële oplossing',p:'z² = −9 heeft geen gewone oplossing: een kwadraat is nooit negatief. De parabool y = x² komt niet onder 0.',sc:()=>vlak({kromme:x=>x*x,alt:'De parabool y = x²'})},
+    {id:'cv-meti',t:'Wel met i',p:'Met i lukt het wel: (3i)² = 9 · i² = −9 en (−3i)² = −9. Dus <b>z = 3i of z = −3i</b>, kort: z = ±3i.',sc:()=>vlak({kromme:x=>x*x,punten:[{z:C(0,3),t:'3i'},{z:C(0,-3),t:'−3i'}],alt:'De oplossingen 3i en −3i op de imaginaire as'})}]},
   {n:'abc-formule',s:[
-    {t:'De discriminant',p:'Los op: z² + 2z + 5 = 0. D = b² − 4ac = 4 − 20 = <b>−16</b>. D is negatief: geen reële oplossingen.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
-    {t:'Wortel van D',p:'√−16 = √16 · √−1 = <b>4i</b>. Vul in: z = (−2 ± 4i) / 2 = <b>−1 ± 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
-    {t:'Controle',p:'Vul z = −1 + 2i in: (−1 + 2i)² + 2(−1 + 2i) + 5 = (1 − 4i − 4) + (−2 + 4i) + 5 = <b>0</b>. Klopt!',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
+    {id:'cv-disc',t:'De discriminant',p:'Los op: z² + 2z + 5 = 0. D = b² − 4ac = 4 − 20 = <b>−16</b>. D is negatief: geen reële oplossingen.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
+    {id:'cv-wortel',t:'Wortel van D',p:'√−16 = √16 · √−1 = <b>4i</b>. Vul in: z = (−2 ± 4i) / 2 = <b>−1 ± 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
+    {id:'cv-controle',t:'Controle',p:'Vul z = −1 + 2i in: (−1 + 2i)² + 2(−1 + 2i) + 5 = (1 − 4i − 4) + (−2 + 4i) + 5 = <b>0</b>. Klopt!',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
   {n:'Kwadraat afsplitsen',s:[
-    {t:'Afsplitsen',p:'z² + 2z + 5 = 0 wordt (z + 1)² − 1 + 5 = 0, dus <b>(z + 1)² = −4</b>.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
-    {t:'Wortel nemen',p:'z + 1 = ±2i, dus <b>z = −1 ± 2i</b>. Zelfde antwoord als met de abc-formule.',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
+    {id:'cv-afsplitsen',t:'Afsplitsen',p:'z² + 2z + 5 = 0 wordt (z + 1)² − 1 + 5 = 0, dus <b>(z + 1)² = −4</b>.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
+    {id:'cv-nemen',t:'Wortel nemen',p:'z + 1 = ±2i, dus <b>z = −1 ± 2i</b>. Zelfde antwoord als met de abc-formule.',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
   {n:'De grafiek',s:[
-    {t:'Geen snijpunten',p:'De parabool y = x² + 2x + 5 heeft top (−1, 4) en raakt de x-as niet. Toch zijn er twee oplossingen: <b>−1 + 2i en −1 − 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
-    {t:'Boven en onder de top',p:'Bij z² + bz + c liggen de complexe oplossingen <b>recht boven en onder de top</b>. Het reële deel is de x van de top, het imaginaire deel is ±√(y van de top): √4 = 2.',sc:()=>vlak({kromme:x=>x*x+2*x+5,punten:[{z:C(-1,4),t:'top (−1, 4)',kleur:AMB,links:true},{z:C(-1,2),t:'−1 + 2i'},{z:C(-1,-2),t:'−1 − 2i'}],vlakken:[{pts:[C(-1,2),C(-1,-2)]}],alt:'De top (−1, 4) en de oplossingen −1 ± 2i'})},
-    {t:'Probeer het zelf',p:'Ga naar <b>Vrij proberen</b> en verander c. Zolang de parabool de x-as snijdt, liggen de oplossingen op de reële as. Laat hij los, dan splitsen ze <b>omhoog en omlaag</b>.',sc:()=>beeldWortels(0,1,1,0,1,true)}]},
+    {id:'cv-snijpunten',t:'Geen snijpunten',p:'De parabool y = x² + 2x + 5 heeft top (−1, 4) en raakt de x-as niet. Toch zijn er twee oplossingen: <b>−1 + 2i en −1 − 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
+    {id:'cv-top',t:'Boven en onder de top',p:'Bij z² + bz + c liggen de complexe oplossingen <b>recht boven en onder de top</b>. Het reële deel is de x van de top, het imaginaire deel is ±√(y van de top): √4 = 2.',sc:()=>vlak({kromme:x=>x*x+2*x+5,punten:[{z:C(-1,4),t:'top (−1, 4)',kleur:AMB,links:true},{z:C(-1,2),t:'−1 + 2i'},{z:C(-1,-2),t:'−1 − 2i'}],vlakken:[{pts:[C(-1,2),C(-1,-2)]}],alt:'De top (−1, 4) en de oplossingen −1 ± 2i'})},
+    {id:'cv-zelf',t:'Probeer het zelf',p:'Ga naar <b>Vrij proberen</b> en verander c. Zolang de parabool de x-as snijdt, liggen de oplossingen op de reële as. Laat hij los, dan splitsen ze <b>omhoog en omlaag</b>.',sc:()=>beeldWortels(0,1,1,0,1,true)}]},
   {n:'Paren en meer',s:[
-    {t:'Geconjugeerde paren',p:'Zijn a, b en c gewone getallen, dan zijn de complexe oplossingen altijd elkaars <b>geconjugeerde</b>: z en z̄. Ken je er één, dan ken je de ander.',sc:()=>vlak({punten:[{z:C(2,1),t:'2 + i'},{z:C(2,-1),t:'2 − i',kleur:AMB}],vlakken:[{pts:[C(2,1),C(2,-1)]}],alt:'2 + i en 2 − i'})},
-    {t:'Vergelijking opstellen',p:'Met oplossingen 2 + i en 2 − i: (z − (2 + i))(z − (2 − i)) = z² − 4z + 5. Dus b = −(z₁ + z₂) = −4 en c = z₁ · z₂ = 4 + 1 = 5.',sc:()=>beeldWortels(2,1,1,-4,5,true)},
-    {t:'Hoofdstelling van de algebra',p:'Een vergelijking van graad n heeft precies <b>n oplossingen</b> in de complexe getallen (dubbele meegeteld). z³ = 1 heeft er dus drie: 1 en −½ ± ½√3 · i.',sc:()=>{const ws=[0,120,240].map(g=>C(Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)));return vlak({s:2.6,punten:ws.map((z,k)=>({z,t:['1','−½ + ½√3 i','−½ − ½√3 i'][k],links:k>0})),vlakken:[{pts:ws}],alt:'De drie oplossingen van z³ = 1'});}}]}
+    {id:'cv-paren',t:'Geconjugeerde paren',p:'Zijn a, b en c gewone getallen, dan zijn de complexe oplossingen altijd elkaars <b>geconjugeerde</b>: z en z̄. Ken je er één, dan ken je de ander.',sc:()=>vlak({punten:[{z:C(2,1),t:'2 + i'},{z:C(2,-1),t:'2 − i',kleur:AMB}],vlakken:[{pts:[C(2,1),C(2,-1)]}],alt:'2 + i en 2 − i'})},
+    {id:'cv-opstellen',t:'Vergelijking opstellen',p:'Met oplossingen 2 + i en 2 − i: (z − (2 + i))(z − (2 − i)) = z² − 4z + 5. Dus b = −(z₁ + z₂) = −4 en c = z₁ · z₂ = 4 + 1 = 5.',sc:()=>beeldWortels(2,1,1,-4,5,true)},
+    {id:'cv-hoofd',t:'Hoofdstelling van de algebra',p:'Een vergelijking van graad n heeft precies <b>n oplossingen</b> in de complexe getallen (dubbele meegeteld). z³ = 1 heeft er dus drie: 1 en −½ ± ½√3 · i.',sc:()=>{const ws=[0,120,240].map(g=>C(Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)));return vlak({s:2.6,punten:ws.map((z,k)=>({z,t:['1','−½ + ½√3 i','−½ − ½√3 i'][k],links:k>0})),vlakken:[{pts:ws}],alt:'De drie oplossingen van z³ = 1'});}}]}
 ];
 
-const LAB={id:'complexe-vergelijkingen',titel:'Vergelijkingen met complexe oplossingen',LEVELS,startBeeld,startCap:'Vergelijkingen met complexe oplossingen',WALKS,renderVrij,
+const LAB={id:'complexe-vergelijkingen',titel:'Vergelijkingen met complexe oplossingen',LEVELS,startBeeld,startCap:'Vergelijkingen met complexe oplossingen',WALKS,HULP,renderVrij,
   leerpadNoot:'De abc-formule zonder complexe getallen oefen je bij <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Waarom complexe oplossingen?','Met complexe getallen heeft elke kwadratische vergelijking oplossingen, ook als de parabool de x-as niet snijdt. Zo zijn complexe getallen ooit ontdekt: bij het oplossen van vergelijkingen.'],
   doelen:['Je kunt z² = −k oplossen met i.','Je kunt met de discriminant bepalen of de oplossingen reëel of complex zijn.','Je kunt de abc-formule gebruiken als D negatief is.','Je kunt kwadraat afsplitsen met een complexe uitkomst.','Je weet dat complexe oplossingen in geconjugeerde paren komen en je kunt de vergelijking opstellen.','Je kunt de oplossingen koppelen aan de top van de parabool.'],
@@ -134,3 +134,5 @@ const LAB={id:'complexe-vergelijkingen',titel:'Vergelijkingen met complexe oplos
     <tr><td>paren</td><td>z₁ = p + qi en z₂ = p − qi</td></tr>
     <tr><td>opstellen</td><td>z² − (z₁ + z₂)z + z₁z₂ = 0</td></tr></tbody></table>
     <p class="hand">Bij z² + bz + c: oplossingen recht boven en onder de top van de parabool.</p>`};
+// Opent een leerling een hulpknop, dan stopt Speel alles af: anders springt de stap weg tijdens het lezen.
+document.addEventListener('click',e=>{if(speel&&e.target.closest('.uh-knop')){stopSpeel();const b=$('#wspeel');if(b)b.textContent='▶ Speel alles af';}});

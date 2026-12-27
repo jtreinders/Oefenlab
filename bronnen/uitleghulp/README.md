@@ -27,6 +27,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
 | Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen, Bindingen en roosters (stap-ID heet daar `uid`), Energie bij reacties, Industriële chemie, Organische naamgeving, Organische reacties, Reactiemechanismen, Polymeren, Chemie van het leven (`biochemie`), Redoxreacties | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
 | Elektrochemie | `site/scheikunde/elektrochemielab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Enzymen (uitrol #2275, ronde 8) | `site/scheikunde/enzymen/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Poolvorm en Euler, Vergelijkingen met complexe oplossingen (ronde 8) | `hulp.js` in `bronnen/wiskundelab/labs/<id>/`, met de animaties erboven; daarna `bouw.py`. In `controle.mjs` één regel `wis('Naam', 'id')` |
+| Hoger onderwijs (ronde 8): Stereochemie, Conformaties, Substitutie en eliminatie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Deze labs hebben zelf al een `HULP` (de hulpstanden bij Oefenen): importeer de teksten als `UITLEG_HULP`, anders start het lab niet. In `controle.mjs` één regel `hoger('Naam', 'map')` |
 | Buffers (drie pagina's) | Bron: `bronnen/buffers/uitleghulp.mjs`, `titratie-uitleghulp.mjs` en `bloed-uitleghulp.mjs`; daarna `python3 bronnen/buffers/build.py`. De stappen staan in `STAPPEN` in `uitleg-ui.mjs`, `titratie-uitleg.mjs` en `bloed-uitleg.mjs`. De knoppen komen in `#stap-hulp`; `gedeeld/uitleghulp.js` wordt als gewoon script geladen, zodat de Node-tests blijven werken |
 | Amfolyten | Bron: `bronnen/amfolyten/uitleghulp.mjs`; daarna `python3 bronnen/amfolyten/build.py`. Alle amfolyten delen dezelfde zeven stappen en dus dezelfde hulp, met een verzonnen zuur H₂X als voorbeeld |
 | Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
@@ -372,6 +375,18 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   - *Potloden in een doos* (Chemie van het leven, Verzadigd en onverzadigd): `biochemie/potloden.js`, `potloodAnimatie(naam)`.
   - *Het telefoonsnoer* (Chemie van het leven, Vouwen en Denatureren): `biochemie/telefoonsnoer.js`, `snoerAnimatie(naam, { soort })`.
     Test van deze twee: `biochemie-animaties.test.mjs`.
+
+- **Ronde 8** (issue #2275). Zelfde opzet: `teksten`, `toestand` en `beeld` zonder DOM. Test van alles, ook van de getallen in de hulpteksten:
+  `bronnen/tests/uitleghulp-ronde-8.test.mjs`. R en S in de hulpteksten: `bronnen/stereolab/controleer-hulpteksten.py` (RDKit).
+  - *Kassa's* (Enzymen, Verzadiging): `enzymen/kassas.js`, `kassaAnimatie(naam, { tempo, beelden })`. Bruikbaar bij elke verzadiging.
+  - *De bergpas* (Enzymen, Lagere activeringsenergie): `enzymen/bergpas.js`, `pasAnimatie(naam, { begin, eind, top, pas })`.
+  - *Het telefoonsnoer* uit Chemie van het leven staat ook bij Enzymen (Denaturatie, Eiwitten als enzymen).
+  - *Drie wijzers* (Drie wortels) en *Kleine stapjes* (e^(iφ)): in één naam `POOLANIM` in `poolvorm-euler/hulp.js`.
+  - *Loslaten* (Probeer het zelf): `LOSLATEN` in `complexe-vergelijkingen/hulp.js`. De twee oplossingen terwijl de parabool omhoog schuift.
+  - *De glasplaat* (Stereochemie, R of S en De wig-streeptekening): `stereolab/glasplaat.js`, `glasAnimatie(naam)`.
+  - *Langs de binding* (Conformaties, De Newman-projectie): `conformaties/langs-de-binding.js`, `langsAnimatie(naam)`.
+  - *De paraplu* (Substitutie en eliminatie, SN2: inversie): `reactiemechanismen/paraplu.js`, `parapluAnimatie(naam)`.
+  - *Twee poortjes* (SN1): `reactiemechanismen/poortjes.js`, `poortAnimatie(naam, { deel, perHulp, beelden })`. Bruikbaar bij elke snelheidsbepalende stap.
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent en pas als ze voor de helft in beeld zijn, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.

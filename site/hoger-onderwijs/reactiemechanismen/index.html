@@ -83,6 +83,8 @@
 <script type="module">
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEG_HULP} from './uitleghulp.js';
 import * as AN from './animaties.js';
 import {Afspeler} from '../additie/animatie.js';
 /* ---------- hulpjes ---------- */
@@ -196,15 +198,15 @@ function renderVrij(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
- {t:'Substitutie of eliminatie',m:'SN2',stap:0,p:'In een alkylhalogenide (R–X) is de C–X-binding polair: het C-atoom is een beetje positief (δ+). Een <b>nucleofiel</b> (<i>nucleophile</i>, een deeltje met een vrij elektronenpaar) kan dat C-atoom aanvallen en X vervangen: <b>substitutie</b>. Een <b>base</b> kan ook een H⁺ weghalen van het C-atoom ernaast (het β-C). Dan vertrekt X en ontstaat een C=C: <b>eliminatie</b>. Veel deeltjes zijn allebei: OH⁻ is een nucleofiel én een base.'},
- {t:'SN2: in één stap',m:'SN2',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>2</span></b> komt het nucleofiel van de achterkant, tegenover X. De nieuwe binding vormt zich terwijl C–X breekt: één stap. De snelheid hangt af van beide deeltjes: <b>v = k[RX][Nu⁻]</b>. Daarom heet het bimoleculair (de 2). Het C-atoom moet goed bereikbaar zijn: methyl > primair > secundair; bij tertiair gaat het niet.'},
- {t:'SN2: inversie',m:'SN2',stap:2,p:'Omdat het nucleofiel van de achterkant komt, klappen de drie andere groepen om, als een paraplu in de wind: <b>inversie</b> van configuratie. Uit (R)-2-broombutaan en I⁻ ontstaat (S)-2-joodbutaan. Let op: R/S bepaal je daarna opnieuw met de CIP-regels. Na inversie kan het label gelijk blijven als de prioriteiten veranderen.'},
- {t:'SN1: via een carbokation',m:'SN1',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>1</span></b> vertrekt X eerst. Er ontstaat een vlak <b>carbokation</b> (C⁺). Dat is de langzaamste stap, en daarin doet alleen het substraat mee: <b>v = k[RX]</b>. Daarna valt het nucleofiel het kation aan, van twee kanten. Dat geeft vooral <b>racemisatie</b>, vaak met iets meer inversie. <span class="mn">S<sub>N</sub>1</span> werkt alleen als het kation stabiel genoeg is: tertiair, of allylisch/benzylisch.'},
- {t:'Energiediagrammen',m:'SN1',weergave:'energie',p:'<span class="mn">S<sub>N</sub>2</span> heeft één overgangstoestand (‡). <span class="mn">S<sub>N</sub>1</span> heeft er twee, met het carbokation als tussenproduct in het dal. De eerste top is het hoogst: die stap bepaalt de snelheid. Wissel rechts tussen <b>Mechanisme</b> en <b>Energie</b>.'},
- {t:'Oplosmiddel en vertrekkende groep',m:'SN1',stap:0,p:'Een <b>protisch</b> oplosmiddel (met O–H of N–H, zoals water en ethanol) omringt negatieve ionen en maakt een nucleofiel trager: slecht voor <span class="mn">S<sub>N</sub>2</span>. Het stabiliseert wel het carbokation: goed voor <span class="mn">S<sub>N</sub>1</span>. Een <b>polair aprotisch</b> oplosmiddel (aceton, DMSO, DMF) versnelt <span class="mn">S<sub>N</sub>2</span>. Een goede <b>vertrekkende groep</b> is een zwakke base: I⁻, Br⁻ en tosylaat vertrekken makkelijk, F⁻ slecht.'},
- {t:'E2: in één stap',m:'E2',stap:0,p:'Bij <b>E2</b> haalt een sterke base een H weg van het β-C, terwijl X vertrekt: één stap, <b>v = k[RX][B⁻]</b>. H en X staan daarbij tegenover elkaar: <b>anti-periplanair</b>. Ontstaan er meerdere alkenen, dan is het hoofdproduct meestal het meer gesubstitueerde alkeen (<b>regel van Zaitsev</b>), maar niet altijd.'},
- {t:'E1: samen met SN1',m:'E1',stap:1,p:'<b>E1</b> begint zoals <span class="mn">S<sub>N</sub>1</span>: X vertrekt en er ontstaat een carbokation (<b>v = k[RX]</b>). Daarna neemt het oplosmiddel of een zwakke base een H⁺ weg naast C⁺. E1 en <span class="mn">S<sub>N</sub>1</span> gaan meestal samen, bijvoorbeeld als een tertiair halogenide in zuivere ethanol of water staat.'},
- {t:'Overzicht (§11.12)',m:null,p:'Er zijn geen harde regels, wel deze trends uit McMurry §11.12. <b>Primair:</b> <span class="mn">S<sub>N</sub>2</span> met een goed nucleofiel; E2 met een sterke, gehinderde base. <b>Secundair:</b> <span class="mn">S<sub>N</sub>2</span> met een zwak basisch nucleofiel in een polair aprotisch oplosmiddel; E2 met een sterke base; allylisch of benzylisch ook <span class="mn">S<sub>N</sub>1</span>/E1 in een protisch oplosmiddel. <b>Tertiair:</b> E2 met een base; <span class="mn">S<sub>N</sub>1</span> en E1 samen onder neutrale omstandigheden. <b>Methyl:</b> alleen <span class="mn">S<sub>N</sub>2</span> (geen β-H).'},
+ {id:'rm-kiezen',t:'Substitutie of eliminatie',m:'SN2',stap:0,p:'In een alkylhalogenide (R–X) is de C–X-binding polair: het C-atoom is een beetje positief (δ+). Een <b>nucleofiel</b> (<i>nucleophile</i>, een deeltje met een vrij elektronenpaar) kan dat C-atoom aanvallen en X vervangen: <b>substitutie</b>. Een <b>base</b> kan ook een H⁺ weghalen van het C-atoom ernaast (het β-C). Dan vertrekt X en ontstaat een C=C: <b>eliminatie</b>. Veel deeltjes zijn allebei: OH⁻ is een nucleofiel én een base.'},
+ {id:'rm-sn2',t:'SN2: in één stap',m:'SN2',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>2</span></b> komt het nucleofiel van de achterkant, tegenover X. De nieuwe binding vormt zich terwijl C–X breekt: één stap. De snelheid hangt af van beide deeltjes: <b>v = k[RX][Nu⁻]</b>. Daarom heet het bimoleculair (de 2). Het C-atoom moet goed bereikbaar zijn: methyl > primair > secundair; bij tertiair gaat het niet.'},
+ {id:'rm-inversie',t:'SN2: inversie',m:'SN2',stap:2,p:'Omdat het nucleofiel van de achterkant komt, klappen de drie andere groepen om, als een paraplu in de wind: <b>inversie</b> van configuratie. Uit (R)-2-broombutaan en I⁻ ontstaat (S)-2-joodbutaan. Let op: R/S bepaal je daarna opnieuw met de CIP-regels. Na inversie kan het label gelijk blijven als de prioriteiten veranderen.'},
+ {id:'rm-sn1',t:'SN1: via een carbokation',m:'SN1',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>1</span></b> vertrekt X eerst. Er ontstaat een vlak <b>carbokation</b> (C⁺). Dat is de langzaamste stap, en daarin doet alleen het substraat mee: <b>v = k[RX]</b>. Daarna valt het nucleofiel het kation aan, van twee kanten. Dat geeft vooral <b>racemisatie</b>, vaak met iets meer inversie. <span class="mn">S<sub>N</sub>1</span> werkt alleen als het kation stabiel genoeg is: tertiair, of allylisch/benzylisch.'},
+ {id:'rm-energie',t:'Energiediagrammen',m:'SN1',weergave:'energie',p:'<span class="mn">S<sub>N</sub>2</span> heeft één overgangstoestand (‡). <span class="mn">S<sub>N</sub>1</span> heeft er twee, met het carbokation als tussenproduct in het dal. De eerste top is het hoogst: die stap bepaalt de snelheid. Wissel rechts tussen <b>Mechanisme</b> en <b>Energie</b>.'},
+ {id:'rm-oplosmiddel',t:'Oplosmiddel en vertrekkende groep',m:'SN1',stap:0,p:'Een <b>protisch</b> oplosmiddel (met O–H of N–H, zoals water en ethanol) omringt negatieve ionen en maakt een nucleofiel trager: slecht voor <span class="mn">S<sub>N</sub>2</span>. Het stabiliseert wel het carbokation: goed voor <span class="mn">S<sub>N</sub>1</span>. Een <b>polair aprotisch</b> oplosmiddel (aceton, DMSO, DMF) versnelt <span class="mn">S<sub>N</sub>2</span>. Een goede <b>vertrekkende groep</b> is een zwakke base: I⁻, Br⁻ en tosylaat vertrekken makkelijk, F⁻ slecht.'},
+ {id:'rm-e2',t:'E2: in één stap',m:'E2',stap:0,p:'Bij <b>E2</b> haalt een sterke base een H weg van het β-C, terwijl X vertrekt: één stap, <b>v = k[RX][B⁻]</b>. H en X staan daarbij tegenover elkaar: <b>anti-periplanair</b>. Ontstaan er meerdere alkenen, dan is het hoofdproduct meestal het meer gesubstitueerde alkeen (<b>regel van Zaitsev</b>), maar niet altijd.'},
+ {id:'rm-e1',t:'E1: samen met SN1',m:'E1',stap:1,p:'<b>E1</b> begint zoals <span class="mn">S<sub>N</sub>1</span>: X vertrekt en er ontstaat een carbokation (<b>v = k[RX]</b>). Daarna neemt het oplosmiddel of een zwakke base een H⁺ weg naast C⁺. E1 en <span class="mn">S<sub>N</sub>1</span> gaan meestal samen, bijvoorbeeld als een tertiair halogenide in zuivere ethanol of water staat.'},
+ {id:'rm-overzicht',t:'Overzicht (§11.12)',m:null,p:'Er zijn geen harde regels, wel deze trends uit McMurry §11.12. <b>Primair:</b> <span class="mn">S<sub>N</sub>2</span> met een goed nucleofiel; E2 met een sterke, gehinderde base. <b>Secundair:</b> <span class="mn">S<sub>N</sub>2</span> met een zwak basisch nucleofiel in een polair aprotisch oplosmiddel; E2 met een sterke base; allylisch of benzylisch ook <span class="mn">S<sub>N</sub>1</span>/E1 in een protisch oplosmiddel. <b>Tertiair:</b> E2 met een base; <span class="mn">S<sub>N</sub>1</span> en E1 samen onder neutrale omstandigheden. <b>Methyl:</b> alleen <span class="mn">S<sub>N</sub>2</span> (geen β-H).'},
 ];
 let W=0,speel=null;
 function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];S.weergave=w.weergave||'mech';S.naarBeeld=w.stap||0;zetMech(w.m,'Nu⁻',w.m==='E1'?'B':'B⁻');renderUitleg();
@@ -214,6 +216,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${sub(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,UITLEG_HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card naslag"><h2>Vergelijking</h2><div class="tabelvak"><table><thead><tr><th></th><th><span class="mn">S<sub>N</sub>2</span></th><th><span class="mn">S<sub>N</sub>1</span></th><th>E2</th><th>E1</th></tr></thead><tbody>
     <tr><th>Stappen</th><td>1</td><td>2 (kation)</td><td>1</td><td>2 (kation)</td></tr>
@@ -225,7 +228,11 @@ function renderUitleg(){
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
   $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},9000);};door();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Wie hulp opent, zet 'Speel alles af' stil. */
+function gaNaarStap(id){const i=WALK.findIndex(w=>w.id===id);if(i>=0)zetStap(i);}
+$('#left').addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&speel){clearTimeout(speel);speel=null;}});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
 
@@ -295,6 +302,7 @@ if(!K.SUBSTRATEN.some(x=>x.id===S.s))S.s='2brbu';if(!K.REAGENTIA.some(x=>x.id===
 render();
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
+{const h=UitlegHulp.hervat();if(h){if(TAB!=='uitleg')document.querySelector('nav.tabs [data-tab="uitleg"]').click();gaNaarStap(h);}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
