@@ -63,13 +63,15 @@
 
   /* Koorts: de streefwaarde schuift, de kern volgt. */
   const KOORTS = { streef: [37, 39, 39, 37], kern: [37, 37, 39, 39] }, stap = (r, p) => { const i = Math.min(2, Math.floor(p)); return meng(r[i], r[i + 1], p - i); };
+  /* Het woord volgt uit de getallen in beeld: onder de streefwaarde is het koud, erboven te warm. */
+  const gevoel = (p, verschil) => verschil < 0 ? (p <= 1 ? 'te koud' : 'rillen') : verschil > 0 ? 'zweten' : p < 1 ? 'prettig' : 'niet koud';
   maak('temp-koorts', { naam: 'Bij koorts gaat de streefwaarde omhoog naar 39 graden. De kern volgt later', h: 210, duur: 12000, model: KOORTS,
     teksten: ['Gezond: de streefwaarde is 37 °C en je kern is ook 37 °C.', 'Je wordt ziek. De hypothalamus zet de streefwaarde op 39 °C. Nu is 37 °C ineens te koud.', 'Je gaat rillen. Je kern warmt op tot 39 °C.', 'Je wordt beter. De streefwaarde gaat terug naar 37 °C. Nu ben je te warm en ga je zweten.'],
     teken: p => {
       const S = stap(KOORTS.streef, p), K = stap(KOORTS.kern, p), y = v => 150 - 110 * (v - 36) / 4; let s = meter(110, 150, 110, 36, 40, K);
       for (const v of [36, 37, 38, 39, 40]) s += lijn(`M88 ${y(v)}H98`, INKT, 2) + tekst(80, y(v) + 5, v, { anker: 'end', px: 15 });
       s += lijn(`M124 ${y(S).toFixed(1)}H216`, VAK, 4, { stippel: true }) + tekst(222, y(S) + 6, `streef ${Math.round(S)} °C`, { anker: 'start', kleur: VAK });
-      return s + tekst(110, 200, `kern ${Math.round(K)} °C`, { kleur: ROOD }) + tekst(280, 176, p < .5 ? 'prettig' : p < 2.5 ? 'rillen' : 'zweten', { px: 20 });
+      return s + tekst(110, 200, `kern ${Math.round(K)} °C`, { kleur: ROOD }) + tekst(280, 176, gevoel(p, Math.round(K) - Math.round(S)), { px: 20 });
     } });
 
   /* Natte was in droge en in vochtige lucht. */
