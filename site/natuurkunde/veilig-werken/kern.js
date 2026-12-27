@@ -42,9 +42,9 @@ export const SITUATIES=[
 
 /* ---------- 2. Veiligheidsmiddelen ---------- */
 export const MIDDELEN=[
-  {id:'oogdouche',naam:'Oogdouche',herken:'Een bakje met twee waterstralen omhoog.',functie:'Ogen spoelen met veel water.',weet:'Waarschuw meteen de docent en begin direct met spoelen. Sommige lokalen hebben een oogwasfles.',
+  {id:'oogdouche',naam:'Oogdouche',herken:'Een bakje met twee waterstralen omhoog.',functie:'Ogen spoelen met veel water.',weet:'Waarschuw meteen de docent en begin direct met spoelen. Spoel lang door: minstens 10 minuten. Sommige lokalen hebben een oogwasfles.',
     vraag:['Er spat een druppel vloeistof in iemands oog. Welk middel heb je nodig?','Iemand wrijft met een vieze vinger in zijn oog. Het prikt erg. Welk middel heb je nodig?']},
-  {id:'nooddouche',naam:'Nooddouche',herken:'Een grote douchekop aan een buis, met een trekstang.',functie:'Lichaam en kleding afspoelen met veel water.',weet:'Voor een grote hoeveelheid van een gevaarlijke stof op je lichaam of kleding.',
+  {id:'nooddouche',naam:'Nooddouche',herken:'Een grote douchekop aan een buis, met een trekstang.',functie:'Lichaam en kleding afspoelen met veel water.',weet:'Voor een grote hoeveelheid van een gevaarlijke stof op je lichaam of kleding. Je kunt er ook brandende kleding mee blussen.',
     vraag:['Iemand krijgt een groot glas met een bijtende vloeistof over zijn kleren. Welk middel heb je nodig?','Een bijtende stof loopt over iemands arm en trui. Welk middel heb je nodig?']},
   {id:'branddeken',naam:'Branddeken',herken:'Een rode kast met twee banden eraan.',functie:'Een kleine brand afdekken, zodat er geen zuurstof meer bij komt.',weet:'Trek aan de banden om de deken eruit te halen. Laat de docent handelen.',
     vraag:['Een bakje op tafel brandt. De docent wil het vuur afdekken. Wat pakt de docent?','De mouw van een labjas vat vlam. De docent wil de vlam met een doek verstikken. Wat pakt de docent?']},
