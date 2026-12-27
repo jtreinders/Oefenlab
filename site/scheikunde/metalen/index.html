@@ -99,6 +99,8 @@ input[type=range]{width:100%;min-height:44px}
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
 import {SVG as TEKENING} from './beelden.js';
 import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
@@ -326,17 +328,17 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Wat metalen gemeen hebben',p:'Metalen <b>geleiden stroom en warmte</b>, glanzen en zijn vervormbaar. Bijna alle metalen zijn vast bij kamertemperatuur. Kwik is vloeibaar.',b:{modus:'corrosie',metaal:'au',omg:'droog',tijd:1},f:'geleiden · glanzen · vervormbaar'},
-  {t:'2. Edel en onedel',reactie:'na-water',p:'Een <b>edelmetaal</b> reageert niet met lucht en water: goud, zilver, platina. Een <b>onedel</b> metaal wordt aangetast door zuurstof en water, zoals ijzer. Koper en kwik zijn <b>halfedel</b>: ze worden maar langzaam aangetast. <b>Zeer onedele</b> metalen zoals natrium reageren heftig met water.',b:{modus:'corrosie',metaal:'na',omg:'water',tijd:1},f:'natrium + water: heftig'},
-  {t:'3. Legeringen',p:'Samengesmolten metalen vormen een <b>legering</b>: een homogeen mengsel. Brons (koper en tin) is harder dan de losse metalen. Messing is koper en zink.',b:{modus:'legering',legering:'brons'},f:'brons: koper + tin'},
-  {t:'4. Karaat',p:'Zuiver goud is <b>24 karaat</b>. 14-karaats goud bevat 14 : 24 × 100% = 58% goud. De rest is zilver en koper.',b:{modus:'legering',karaat:14},f:'14 : 24 × 100% = 58%'},
-  {t:'5. Zware metalen',p:'<b>Cadmium, kwik en lood</b> zijn zware metalen: ze hebben een grote dichtheid en zijn giftig. Ze hopen zich op, bijvoorbeeld kwik in vis.',b:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},f:'cadmium · kwik · lood'},
-  {t:'6. Corrosie',reactie:'ox-fe',p:'<b>Corrosie</b> is het aantasten van een metaal door een chemische reactie. Een metaal reageert met zuurstof tot een <b>metaaloxide</b>. Bij ijzer heet dat <b>roesten</b>.',b:{modus:'corrosie',metaal:'fe',omg:'zee',tijd:0},na:{tijd:1},f:'4 Fe + 3 O₂ → 2 Fe₂O₃'},
-  {t:'7. Beschermen',p:'Verf of vet sluit het metaal af van lucht en water. <b>Rvs</b> is ijzer met chroom en nikkel. <b>Gegalvaniseerd ijzer</b> heeft een laagje zink, <b>blik</b> is ijzer met een laagje tin. Aluminium beschermt zichzelf met een dun oxidelaagje.',b:{modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'zink'},na:{tijd:1},f:'gegalvaniseerd ijzer'},
-  {t:'8. De hoogoven',reactie:'hoog-fe',p:'In de hoogoven maak je ijzer uit <b>ijzererts</b> en <b>cokes</b>. Hete lucht maakt koolstofmonoxide. Dat haalt de zuurstof uit het ijzeroxide. Onderin tap je <b>ruwijzer</b> en <b>slak</b> af.',b:{modus:'hoogoven',stap:2},f:'Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g)'},
-  {t:'9. Van ruwijzer naar staal',reactie:'staal',p:'Ruwijzer bevat ongeveer 4% koolstof: hard en breekbaar. Blaas je er zuurstof door, dan gaat koolstof eruit. <b>Constructiestaal</b> bevat nog 0,3% koolstof.',b:{modus:'hoogoven',stap:4},f:'ruwijzer → staal'},
-  {t:'10. Aluminium',reactie:'elektrolyse',p:'<b>Bauxiet</b> is aluminiumoxide met andere stoffen, vooral ijzeroxide. Bij het scheiden blijft <b>rode modder</b> over. Daarna smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
-  {t:'11. Recycling',p:'Ertsen zijn <b>niet-hernieuwbaar</b>. Metalen recyclen bespaart energie (vooral bij aluminium), voorkomt tekorten en vervuiling bij mijnbouw. Zo maak je een <b>gesloten kringloop</b>.',b:{modus:'aluminium',stap:0},f:'gesloten kringloop'},
+  {id:'mt-eigenschappen',t:'1. Wat metalen gemeen hebben',p:'Metalen <b>geleiden stroom en warmte</b>, glanzen en zijn vervormbaar. Bijna alle metalen zijn vast bij kamertemperatuur. Kwik is vloeibaar.',b:{modus:'corrosie',metaal:'au',omg:'droog',tijd:1},f:'geleiden · glanzen · vervormbaar'},
+  {id:'mt-edel',t:'2. Edel en onedel',reactie:'na-water',p:'Een <b>edelmetaal</b> reageert niet met lucht en water: goud, zilver, platina. Een <b>onedel</b> metaal wordt aangetast door zuurstof en water, zoals ijzer. Koper en kwik zijn <b>halfedel</b>: ze worden maar langzaam aangetast. <b>Zeer onedele</b> metalen zoals natrium reageren heftig met water.',b:{modus:'corrosie',metaal:'na',omg:'water',tijd:1},f:'natrium + water: heftig'},
+  {id:'mt-legeringen',t:'3. Legeringen',p:'Samengesmolten metalen vormen een <b>legering</b>: een homogeen mengsel. Brons (koper en tin) is harder dan de losse metalen. Messing is koper en zink.',b:{modus:'legering',legering:'brons'},f:'brons: koper + tin'},
+  {id:'mt-karaat',t:'4. Karaat',p:'Zuiver goud is <b>24 karaat</b>. 14-karaats goud bevat 14 : 24 × 100% = 58% goud. De rest is zilver en koper.',b:{modus:'legering',karaat:14},f:'14 : 24 × 100% = 58%'},
+  {id:'mt-zwaar',t:'5. Zware metalen',p:'<b>Cadmium, kwik en lood</b> zijn zware metalen: ze hebben een grote dichtheid en zijn giftig. Ze hopen zich op, bijvoorbeeld kwik in vis.',b:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},f:'cadmium · kwik · lood'},
+  {id:'mt-corrosie',t:'6. Corrosie',reactie:'ox-fe',p:'<b>Corrosie</b> is het aantasten van een metaal door een chemische reactie. Een metaal reageert met zuurstof tot een <b>metaaloxide</b>. Bij ijzer heet dat <b>roesten</b>.',b:{modus:'corrosie',metaal:'fe',omg:'zee',tijd:0},na:{tijd:1},f:'4 Fe + 3 O₂ → 2 Fe₂O₃'},
+  {id:'mt-beschermen',t:'7. Beschermen',p:'Verf of vet sluit het metaal af van lucht en water. <b>Rvs</b> is ijzer met chroom en nikkel. <b>Gegalvaniseerd ijzer</b> heeft een laagje zink, <b>blik</b> is ijzer met een laagje tin. Aluminium beschermt zichzelf met een dun oxidelaagje.',b:{modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'zink'},na:{tijd:1},f:'gegalvaniseerd ijzer'},
+  {id:'mt-hoogoven',t:'8. De hoogoven',reactie:'hoog-fe',p:'In de hoogoven maak je ijzer uit <b>ijzererts</b> en <b>cokes</b>. Hete lucht maakt koolstofmonoxide. Dat haalt de zuurstof uit het ijzeroxide. Onderin tap je <b>ruwijzer</b> en <b>slak</b> af.',b:{modus:'hoogoven',stap:2},f:'Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g)'},
+  {id:'mt-staal',t:'9. Van ruwijzer naar staal',reactie:'staal',p:'Ruwijzer bevat ongeveer 4% koolstof: hard en breekbaar. Blaas je er zuurstof door, dan gaat koolstof eruit. <b>Constructiestaal</b> bevat nog 0,3% koolstof.',b:{modus:'hoogoven',stap:4},f:'ruwijzer → staal'},
+  {id:'mt-aluminium',t:'10. Aluminium',reactie:'elektrolyse',p:'<b>Bauxiet</b> is aluminiumoxide met andere stoffen, vooral ijzeroxide. Bij het scheiden blijft <b>rode modder</b> over. Daarna smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
+  {id:'mt-recycling',t:'11. Recycling',p:'Ertsen zijn <b>niet-hernieuwbaar</b>. Metalen recyclen bespaart energie (vooral bij aluminium), voorkomt tekorten en vervuiling bij mijnbouw. Zo maak je een <b>gesloten kringloop</b>.',b:{modus:'aluminium',stap:0},f:'gesloten kringloop'},
 ];
 const ILLUSTRATIES=[['corrosie','IJzer roest: nieuw, een beetje en sterk gecorrodeerd.','Drie ijzeren plaatjes: blank, met roestvlekken en helemaal verroest.'],
   ['hoogoven','Doorsnede van een hoogoven met laagjes erts en cokes, hete lucht en het aftappen van ruwijzer en slak.','Doorsnede van een hoogoven.'],
@@ -344,13 +346,14 @@ const ILLUSTRATIES=[['corrosie','IJzer roest: nieuw, een beetje en sterk gecorro
   ['hoogoven-onderdelen','Uitgebreider: de onderdelen van een hoogoven uit elkaar getrokken.','Exploded view van een hoogoven met laadsysteem, mantel, bekleding, haard en blaasmonden.'],
   ['elektrolyse','Elektrolysebak met koolstofblokken in gesmolten aluminiumoxide; onderin vloeibaar aluminium.','Doorsnede van een elektrolysebak voor aluminium.'],
   ['legeringen','Brons, messing, amalgaam, soldeertin, rvs en goud in het dagelijks leven.','Een bronzen beeld, een messing kraan, een kies met amalgaam, een soldeerbout, een rvs-spoelbak en een gouden ring.']];
-let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
+let W=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
   if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:900);if(!stil)renderUitleg();}
 function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Edel en onedel</h2><table><thead><tr><th>edel</th><th style="white-space:nowrap">halfedel</th><th>onedel</th><th>zeer onedel</th></tr></thead><tbody><tr><td>goud, zilver, platina</td><td>koper, kwik</td><td>ijzer, lood, aluminium, zink</td><td>natrium, kalium, barium, calcium</td></tr></tbody></table>
     <p class="small">Giftige zware metalen: cadmium, kwik en lood.</p></section>
@@ -367,13 +370,16 @@ function renderUitleg(){const w=WALK[W];
     <div class="illus">${ILLUSTRATIES.map(([f,t,alt])=>`<figure><a href="beeld/${f}-illustratie.webp" target="_blank" rel="noopener"><img src="beeld/${f}-illustratie.webp" alt="${esc(alt)}" loading="lazy" width="960" height="640"></a><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>

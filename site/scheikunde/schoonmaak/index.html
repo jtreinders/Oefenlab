@@ -75,6 +75,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
 import {tekenAfwas,tekenZeep,tekenPolair,tekenHardheid,tekenFuncties,tekenIndampen,tekenOntsmetten,tekenCosmetica} from './zeepbeeld.js';
 import {RECEPTEN,tekenRecept,labelRecept} from './recepten.js';
@@ -368,31 +370,32 @@ function renderRecept(P){
    UITLEG — stap voor stap (met PLUS-stappen over polair en apolair)
    ===================================================================== */
 const WALK=[
-  {t:'1. Waarvoor gebruik je water?',p:'Water heeft verschillende functies: <b>drinkwater</b>, <b>oplosmiddel</b> (er lost iets in op), <b>spoelmiddel</b> (het spoelt iets weg) en voor het <b>bereiden van voedsel</b>.',b:{scene:'functies',fx:'oplosmiddel'},f:'drinken · oplossen · spoelen · koken'},
-  {t:'2. Schoonmaken met water',p:'Zout en suiker lossen op in water; in warm water gaat dat beter. Zand lost niet op, maar spoelt weg. <b>Vet</b> lost niet op en spoelt niet weg: daarvoor heb je zeep nodig.',b:{scene:'afwas',vuil:'alle',warm:true,zeep:false,gespoeld:true},f:'vet blijft zitten'},
-  {t:'3. Vijf soorten water',p:'<b>Oppervlaktewater</b> zie je: zee, rivieren, sloten. <b>Grondwater</b> zit in de bodem. <b>Drinkwater</b> komt uit de kraan. <b>Zeewater</b> is zout. <b>Gedestilleerd water</b> is zuiver water.',b:{scene:'indampen',sel:null,ingedampt:false},f:'vijf soorten water'},
-  {t:'4. Indampen laat zien wat erin zit',p:'Damp je water in, dan blijft achter wat erin was opgelost. Alleen gedestilleerd water laat niets achter. Alle andere soorten zijn <b>mengsels</b>.',b:{scene:'indampen',sel:null,ingedampt:true,alle:true},f:'zuiver water: niets over'},
-  {t:'5. Het zeepmolecuul',p:'Een zeepmolecuul heeft een <b>kop</b> en een <b>staart</b>. De kop lost goed op in water. De staart lost goed op in vet.',b:{scene:'zeep',molecuul:true},f:'kop → water · staart → vet'},
-  {t:'6. Zeep is een emulgator',p:'Zeep helpt om kleine oliedruppeltjes door water te verdelen. De staarten steken in een oliedruppeltje, de koppen in het water. Zo zweven de druppeltjes: een <b>emulsie</b>.',b:{scene:'zeep',zeep:true},f:'olie + water + zeep → emulsie'},
-  {t:'7. PLUS · Waarom mengen water en vet niet?',plus:1,p:'Een watermolecuul is <b>polair</b>: de O-kant is iets negatief, de H-kanten iets positief. Daardoor trekken watermoleculen elkaar sterk aan.',b:{scene:'polair',fase:'water'},f:'water is polair'},
-  {t:'8. PLUS · Vet is niet polair',plus:1,p:'De moleculen van vet en olie hebben <b>lange apolaire ketens</b>. Daardoor zijn ze overwegend apolair en mengen ze niet met polair water.',b:{scene:'polair',fase:'vet'},f:'polair en apolair mengen niet'},
-  {t:'9. PLUS · Zeep: hydrofoob en hydrofiel',plus:1,p:'Zeep heeft een lange keten met aan het eind een <b>polaire kop</b>. De keten is <b>hydrofoob</b> (waterafstotend), de kop <b>hydrofiel</b>. Zo mengt zeep met vet én met water. In de tekening zie je hoe zeepmoleculen een oliedruppel omringen. Een <b>micel</b> is een groep zeepmoleculen waarvan de staarten samen de kern vormen. Een oliedruppel in een emulsie heeft een kern van vloeibare olie. Op het beeld zie je beide modellen naast elkaar, niet op schaal.',b:{scene:'polair',fase:'micel'},f:'staarten in het vet, koppen in het water'},
-  {t:'10. Schoonmaken, desinfecteren en steriliseren',p:'Bij <b>schoonmaken</b> verwijder je vuil en veel micro-organismen. Bij <b>desinfecteren</b> maak je veel ziekteverwekkers onschadelijk, maar niet noodzakelijk alle micro-organismen. Bij <b>steriliseren</b> is het doel dat ook resistente vormen zoals bacteriesporen niet overleven. Dat gebeurt met een gecontroleerd proces voor materialen of instrumenten.',b:{scene:'ontsmetten',methode:'alcohol'},f:'Desinfecteren is niet hetzelfde als steriliseren'},
-  {t:'11. Hard en zacht water',p:'Water met veel opgeloste kalk is <b>hard</b>. Zeep vormt daarin <b>kalkzeep</b>: een witte stof. Je was wordt grauw en je hebt meer zeep nodig.',b:{scene:'hardheid',dh:17,geschud:true},f:'veel kalk → kalkzeep'},
-  {t:'12. Cosmetica: crème',p:'Een <b>crème</b> is een emulsie van water, een vette stof en een emulgator. Een vette crème verzorgt, een minder vette crème reinigt.',b:{scene:'cosmetica',p:'creme',etiket:true},f:'water + vet + emulgator'},
-  {t:'13. Shampoo en tandpasta',p:'<b>Shampoo</b>: water, zeep en keukenzout (maakt hem dikker). <b>Tandpasta</b>: zeep en een schuurmiddel, vaak met fluoride voor sterk glazuur.',b:{scene:'cosmetica',p:'tandpasta',etiket:true},f:'zeep + schuurmiddel + fluoride'},
-  {t:'14. Zelf tandpasta: krijt lost niet op',p:'Krijt is <b>calciumcarbonaat</b> (CaCO₃), een zout van Ca²⁺- en CO₃²⁻-ionen. Het lost bijna niet op. De korrels zweven in het water: een <b>suspensie</b>. Bij het poetsen schuren ze tandplak weg.',b:{scene:'recept',r:'tandpasta',stap:2,gedaan:true,sinds:-99},f:'krijt = schuurmiddel'},
-  {t:'15. Een netwerk van lange ketens',p:'Xanthaan is een <b>polymeer</b>: een heel lang molecuul. De ketens raken in elkaar verstrikt en vormen een <b>netwerk</b>. Water en krijt zitten daarin vast. Zo wordt de tandpasta dik en zakt het krijt niet uit.',b:{scene:'recept',r:'tandpasta',stap:4,gedaan:true,sinds:-99},f:'bindmiddel: ketens houden water vast'},
-  {t:'16. Micellen: olie in zeep',p:'Pepermuntolie lost niet op in water, wel in zeep. De staarten van de zeepmoleculen gaan om de olie heen; de koppen wijzen naar buiten. Zo\'n bolletje heet een <b>micel</b>. Daarna is het hele mengsel <b>homogeen</b>, maar het is nog steeds een mengsel: er ontstaat geen nieuwe stof.',b:{scene:'recept',r:'tandpasta',stap:5,gedaan:true,sinds:-99},f:'zeep verdeelt de olie'},
-  {t:'17. Haargel: van water naar gel',p:'De gelvormer is een poeder van opgerolde ketenmoleculen. Bij roeren dringt water ertussen. De ketens rollen uit, binden water en raken verstrikt. Zo wordt water met maar 3% gelvormer een <b>gel</b>. Op je haar verdampt het water en blijft een laagje ketens over.',b:{scene:'recept',r:'haargel',stap:2,gedaan:true,sinds:-99},f:'97% water, toch geen vloeistof'},
+  {id:'sm-functies',t:'1. Waarvoor gebruik je water?',p:'Water heeft verschillende functies: <b>drinkwater</b>, <b>oplosmiddel</b> (er lost iets in op), <b>spoelmiddel</b> (het spoelt iets weg) en voor het <b>bereiden van voedsel</b>.',b:{scene:'functies',fx:'oplosmiddel'},f:'drinken · oplossen · spoelen · koken'},
+  {id:'sm-water',t:'2. Schoonmaken met water',p:'Zout en suiker lossen op in water; in warm water gaat dat beter. Zand lost niet op, maar spoelt weg. <b>Vet</b> lost niet op en spoelt niet weg: daarvoor heb je zeep nodig.',b:{scene:'afwas',vuil:'alle',warm:true,zeep:false,gespoeld:true},f:'vet blijft zitten'},
+  {id:'sm-soorten',t:'3. Vijf soorten water',p:'<b>Oppervlaktewater</b> zie je: zee, rivieren, sloten. <b>Grondwater</b> zit in de bodem. <b>Drinkwater</b> komt uit de kraan. <b>Zeewater</b> is zout. <b>Gedestilleerd water</b> is zuiver water.',b:{scene:'indampen',sel:null,ingedampt:false},f:'vijf soorten water'},
+  {id:'sm-indampen',t:'4. Indampen laat zien wat erin zit',p:'Damp je water in, dan blijft achter wat erin was opgelost. Alleen gedestilleerd water laat niets achter. Alle andere soorten zijn <b>mengsels</b>.',b:{scene:'indampen',sel:null,ingedampt:true,alle:true},f:'zuiver water: niets over'},
+  {id:'sm-molecuul',t:'5. Het zeepmolecuul',p:'Een zeepmolecuul heeft een <b>kop</b> en een <b>staart</b>. De kop lost goed op in water. De staart lost goed op in vet.',b:{scene:'zeep',molecuul:true},f:'kop → water · staart → vet'},
+  {id:'sm-emulgator',t:'6. Zeep is een emulgator',p:'Zeep helpt om kleine oliedruppeltjes door water te verdelen. De staarten steken in een oliedruppeltje, de koppen in het water. Zo zweven de druppeltjes: een <b>emulsie</b>.',b:{scene:'zeep',zeep:true},f:'olie + water + zeep → emulsie'},
+  {id:'sm-polair',t:'7. PLUS · Waarom mengen water en vet niet?',plus:1,p:'Een watermolecuul is <b>polair</b>: de O-kant is iets negatief, de H-kanten iets positief. Daardoor trekken watermoleculen elkaar sterk aan.',b:{scene:'polair',fase:'water'},f:'water is polair'},
+  {id:'sm-vet',t:'8. PLUS · Vet is niet polair',plus:1,p:'De moleculen van vet en olie hebben <b>lange apolaire ketens</b>. Daardoor zijn ze overwegend apolair en mengen ze niet met polair water.',b:{scene:'polair',fase:'vet'},f:'polair en apolair mengen niet'},
+  {id:'sm-hydrofoob',t:'9. PLUS · Zeep: hydrofoob en hydrofiel',plus:1,p:'Zeep heeft een lange keten met aan het eind een <b>polaire kop</b>. De keten is <b>hydrofoob</b> (waterafstotend), de kop <b>hydrofiel</b>. Zo mengt zeep met vet én met water. In de tekening zie je hoe zeepmoleculen een oliedruppel omringen. Een <b>micel</b> is een groep zeepmoleculen waarvan de staarten samen de kern vormen. Een oliedruppel in een emulsie heeft een kern van vloeibare olie. Op het beeld zie je beide modellen naast elkaar, niet op schaal.',b:{scene:'polair',fase:'micel'},f:'staarten in het vet, koppen in het water'},
+  {id:'sm-ontsmetten',t:'10. Schoonmaken, desinfecteren en steriliseren',p:'Bij <b>schoonmaken</b> verwijder je vuil en veel micro-organismen. Bij <b>desinfecteren</b> maak je veel ziekteverwekkers onschadelijk, maar niet noodzakelijk alle micro-organismen. Bij <b>steriliseren</b> is het doel dat ook resistente vormen zoals bacteriesporen niet overleven. Dat gebeurt met een gecontroleerd proces voor materialen of instrumenten.',b:{scene:'ontsmetten',methode:'alcohol'},f:'Desinfecteren is niet hetzelfde als steriliseren'},
+  {id:'sm-hard',t:'11. Hard en zacht water',p:'Water met veel opgeloste kalk is <b>hard</b>. Zeep vormt daarin <b>kalkzeep</b>: een witte stof. Je was wordt grauw en je hebt meer zeep nodig.',b:{scene:'hardheid',dh:17,geschud:true},f:'veel kalk → kalkzeep'},
+  {id:'sm-creme',t:'12. Cosmetica: crème',p:'Een <b>crème</b> is een emulsie van water, een vette stof en een emulgator. Een vette crème verzorgt, een minder vette crème reinigt.',b:{scene:'cosmetica',p:'creme',etiket:true},f:'water + vet + emulgator'},
+  {id:'sm-shampoo',t:'13. Shampoo en tandpasta',p:'<b>Shampoo</b>: water, zeep en keukenzout (maakt hem dikker). <b>Tandpasta</b>: zeep en een schuurmiddel, vaak met fluoride voor sterk glazuur.',b:{scene:'cosmetica',p:'tandpasta',etiket:true},f:'zeep + schuurmiddel + fluoride'},
+  {id:'sm-krijt',t:'14. Zelf tandpasta: krijt lost niet op',p:'Krijt is <b>calciumcarbonaat</b> (CaCO₃), een zout van Ca²⁺- en CO₃²⁻-ionen. Het lost bijna niet op. De korrels zweven in het water: een <b>suspensie</b>. Bij het poetsen schuren ze tandplak weg.',b:{scene:'recept',r:'tandpasta',stap:2,gedaan:true,sinds:-99},f:'krijt = schuurmiddel'},
+  {id:'sm-netwerk',t:'15. Een netwerk van lange ketens',p:'Xanthaan is een <b>polymeer</b>: een heel lang molecuul. De ketens raken in elkaar verstrikt en vormen een <b>netwerk</b>. Water en krijt zitten daarin vast. Zo wordt de tandpasta dik en zakt het krijt niet uit.',b:{scene:'recept',r:'tandpasta',stap:4,gedaan:true,sinds:-99},f:'bindmiddel: ketens houden water vast'},
+  {id:'sm-micel',t:'16. Micellen: olie in zeep',p:'Pepermuntolie lost niet op in water, wel in zeep. De staarten van de zeepmoleculen gaan om de olie heen; de koppen wijzen naar buiten. Zo\'n bolletje heet een <b>micel</b>. Daarna is het hele mengsel <b>homogeen</b>, maar het is nog steeds een mengsel: er ontstaat geen nieuwe stof.',b:{scene:'recept',r:'tandpasta',stap:5,gedaan:true,sinds:-99},f:'zeep verdeelt de olie'},
+  {id:'sm-gel',t:'17. Haargel: van water naar gel',p:'De gelvormer is een poeder van opgerolde ketenmoleculen. Bij roeren dringt water ertussen. De ketens rollen uit, binden water en raken verstrikt. Zo wordt water met maar 3% gelvormer een <b>gel</b>. Op je haar verdampt het water en blijft een laagje ketens over.',b:{scene:'recept',r:'haargel',stap:2,gedaan:true,sinds:-99},f:'97% water, toch geen vloeistof'},
 ];
-let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=Math.max(0,Math.min(i,WALK.length-1));const w=WALK[W];zetBeeld(w.b);caption(w.f,w.t);if(!stil)renderUitleg();}
+let W=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=Math.max(0,Math.min(i,WALK.length-1));const w=WALK[W];zetBeeld(w.b);caption(w.f,w.t);if(!stil)renderUitleg();}
 function renderUitleg(){
   const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t.replace(' PLUS ·',''))}${w.plus?'<span class="plus">PLUS</span>':''}</h3><p>${w.p}</p>${w.plus?'<p class="small">PLUS: dit gaat verder dan de toets van 3TL. Handig als je wilt snappen <i>waarom</i>.</p>':''}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(' PLUS ·',''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Water</h2>
     <p><b>Functies:</b> drinkwater · oplosmiddel · spoelmiddel · bereiden van voedsel.</p>
@@ -422,12 +425,14 @@ function renderUitleg(){
   const ga=i=>gaWalk(i);
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
-}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)gaWalk(W+1);if(e.key==='ArrowLeft'&&W>0)gaWalk(W-1);});
 
 /* ---------- start: Vrij proberen (afspraak JT, 31-10-2026), tenzij de link iets anders kiest ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 kiesTab(TAB);
 </script>
 <script src="../../terug.js" defer></script>

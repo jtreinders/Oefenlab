@@ -76,6 +76,8 @@ input[type=range]{width:100%}
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
 
 /* ---------- hulpjes ---------- */
@@ -348,25 +350,26 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Fossiele brandstoffen',p:'<b>Aardgas, aardolie en steenkool</b> zijn in miljoenen jaren in de aardkorst ontstaan uit resten van planten, dieren en plankton. Aardgas bestaat vooral uit <b>methaan</b>.',b:{molecuul:[1,false]},f:'methaan · CH₄'},
-  {t:'2. Aardolie is een mengsel',p:'Aardolie bestaat uit duizenden <b>koolwaterstoffen</b>: stoffen van alleen C en H. Ze hebben verschillende kookpunten. Daarom scheid je aardolie door <b>gefractioneerde destillatie</b>.',b:{kolom:null},f:'destillatiekolom'},
-  {t:'3. Fracties',p:'Bovenin de kolom is het koud. Flessengas komt er daar als gas uit. Iets lager condenseert benzine. Onderin (heet) blijft het <b>residu</b> over: stookolie en asfaltbitumen. <b>Nafta</b> is de grondstof voor plastics.',b:{kolom:'nafta'},f:'nafta → petrochemie'},
-  {t:'4. Alkanen',p:'Een <b>alkaan</b> heeft alleen enkele bindingen: <b>verzadigd</b>. Algemene formule <b>CₙH₂ₙ₊₂</b>. Namen: methaan, ethaan, propaan, butaan, pentaan.',b:{molecuul:[4,false]},f:'butaan · C₄H₁₀'},
-  {t:'5. Alkenen',p:'Een <b>alkeen</b> heeft één <b>dubbele binding</b>: <b>onverzadigd</b>. Algemene formule <b>CₙH₂ₙ</b>. Namen eindigen op -een: etheen, propeen, buteen.',b:{molecuul:[3,true]},f:'propeen · C₃H₆'},
-  {t:'6. Een structuurformule tekenen',p:'Teken eerst de C-atomen naast elkaar (bij een alkeen met één dubbele binding). Vul aan met H-atomen. Controleer: elk <b>C-atoom heeft vier bindingen</b>, elk H-atoom één.',b:{molecuul:[5,false]},f:'pentaan · C₅H₁₂'},
-  {t:'7. Kraken',p:'Lange ketens zijn weinig waard. Bij <b>kraken</b> breek je ze in een kleiner <b>alkaan</b> en een <b>alkeen</b>. Thermisch kraken: sterk verhitten. Katalytisch kraken: met een katalysator, bij lagere temperatuur.',b:{kraak:[10,8],stap:0},na:{kraak:true},f:'C₁₀H₂₂ → C₈H₁₈ + C₂H₄'},
-  {t:'8. Polymerisatie',p:'Moleculen met een dubbele binding (<b>monomeren</b>) koppelen aan elkaar tot een lange keten: een <b>polymeer</b>. De dubbele binding wordt een enkele binding.',b:{polymeer:'etheen',stap:0},na:{polymeer:true},f:'n C₂H₄(g) → (C₂H₄)ₙ(s)'},
-  {t:'9. Thermoplast en thermoharder',p:'Een <b>thermoplast</b> wordt zacht bij verwarmen: de ketens zijn los. Een <b>thermoharder</b> wordt niet zacht: de ketens zitten aan elkaar vast. Hij ontleedt eerder dan dat hij smelt.',b:{ketens:'plast'},na:{warm:true},f:'losse ketens schuiven'},
-  {t:'10. Koolstof en het milieu',p:'Olierampen, schaliegaswinning en verbranding schaden het milieu. Plastic breekt in de natuur niet af: <b>plasticsoep</b> en <b>microplastics</b>. <b>Afbreekbaar plastic</b> kan door micro-organismen worden afgebroken.',b:{milieu:'plasticsoep'},na:{onthul:true},f:'plasticsoep'},
+  {id:'ks-fossiel',t:'1. Fossiele brandstoffen',p:'<b>Aardgas, aardolie en steenkool</b> zijn in miljoenen jaren in de aardkorst ontstaan uit resten van planten, dieren en plankton. Aardgas bestaat vooral uit <b>methaan</b>.',b:{molecuul:[1,false]},f:'methaan · CH₄'},
+  {id:'ks-mengsel',t:'2. Aardolie is een mengsel',p:'Aardolie bestaat uit duizenden <b>koolwaterstoffen</b>: stoffen van alleen C en H. Ze hebben verschillende kookpunten. Daarom scheid je aardolie door <b>gefractioneerde destillatie</b>.',b:{kolom:null},f:'destillatiekolom'},
+  {id:'ks-fracties',t:'3. Fracties',p:'Bovenin de kolom is het koud. Flessengas komt er daar als gas uit. Iets lager condenseert benzine. Onderin (heet) blijft het <b>residu</b> over: stookolie en asfaltbitumen. <b>Nafta</b> is de grondstof voor plastics.',b:{kolom:'nafta'},f:'nafta → petrochemie'},
+  {id:'ks-alkanen',t:'4. Alkanen',p:'Een <b>alkaan</b> heeft alleen enkele bindingen: <b>verzadigd</b>. Algemene formule <b>CₙH₂ₙ₊₂</b>. Namen: methaan, ethaan, propaan, butaan, pentaan.',b:{molecuul:[4,false]},f:'butaan · C₄H₁₀'},
+  {id:'ks-alkenen',t:'5. Alkenen',p:'Een <b>alkeen</b> heeft één <b>dubbele binding</b>: <b>onverzadigd</b>. Algemene formule <b>CₙH₂ₙ</b>. Namen eindigen op -een: etheen, propeen, buteen.',b:{molecuul:[3,true]},f:'propeen · C₃H₆'},
+  {id:'ks-tekenen',t:'6. Een structuurformule tekenen',p:'Teken eerst de C-atomen naast elkaar (bij een alkeen met één dubbele binding). Vul aan met H-atomen. Controleer: elk <b>C-atoom heeft vier bindingen</b>, elk H-atoom één.',b:{molecuul:[5,false]},f:'pentaan · C₅H₁₂'},
+  {id:'ks-kraken',t:'7. Kraken',p:'Lange ketens zijn weinig waard. Bij <b>kraken</b> breek je ze in een kleiner <b>alkaan</b> en een <b>alkeen</b>. Thermisch kraken: sterk verhitten. Katalytisch kraken: met een katalysator, bij lagere temperatuur.',b:{kraak:[10,8],stap:0},na:{kraak:true},f:'C₁₀H₂₂ → C₈H₁₈ + C₂H₄'},
+  {id:'ks-polymeer',t:'8. Polymerisatie',p:'Moleculen met een dubbele binding (<b>monomeren</b>) koppelen aan elkaar tot een lange keten: een <b>polymeer</b>. De dubbele binding wordt een enkele binding.',b:{polymeer:'etheen',stap:0},na:{polymeer:true},f:'n C₂H₄(g) → (C₂H₄)ₙ(s)'},
+  {id:'ks-thermoplast',t:'9. Thermoplast en thermoharder',p:'Een <b>thermoplast</b> wordt zacht bij verwarmen: de ketens zijn los. Een <b>thermoharder</b> wordt niet zacht: de ketens zitten aan elkaar vast. Hij ontleedt eerder dan dat hij smelt.',b:{ketens:'plast'},na:{warm:true},f:'losse ketens schuiven'},
+  {id:'ks-milieu',t:'10. Koolstof en het milieu',p:'Olierampen, schaliegaswinning en verbranding schaden het milieu. Plastic breekt in de natuur niet af: <b>plasticsoep</b> en <b>microplastics</b>. <b>Afbreekbaar plastic</b> kan door micro-organismen worden afgebroken.',b:{milieu:'plasticsoep'},na:{onthul:true},f:'plasticsoep'},
 ];
-let Wi=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);Wi=i;const w=WALK[Wi];zetBeeld(w.b);caption(w.f,w.t);if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:1200);if(!stil)renderUitleg();}
+let Wi=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;Wi=i;const w=WALK[Wi];zetBeeld(w.b);caption(w.f,w.t);if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:1200);if(!stil)renderUitleg();}
 const PLAAT_ALT='Plaat van een destillatiekolom. Aardolie wordt in een oven verhit tot ongeveer 375 °C en gaat onder in de kolom. Boven is het ongeveer 20 °C. Van boven naar beneden komen eruit: flessengas (C1 tot C4, campinggas), benzine en nafta, kerosine of petroleum, gasolie of dieselolie, en onderin het residu dat wordt gescheiden in stookolie en asfaltbitumen.';
 const PLAAT=`<section class="card plaat"><h2>Plaat: de destillatiekolom</h2><figure><a href="destillatiekolom.jpg" target="_blank" rel="noopener"><img src="destillatiekolom.jpg" width="1448" height="1086" loading="lazy" alt="${PLAAT_ALT}"></a><figcaption>Fractioneerkolom is een ander woord voor destillatiekolom. Klik op de plaat om hem groot te openen.</figcaption></figure></section>`;
 function renderUitleg(){const w=WALK[Wi];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${Wi+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<Wi?'done':''} ${i===Wi?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:Wi===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${Wi===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${Wi===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   ${Wi===1||Wi===2?PLAAT:''}
   <section class="card uitleg"><h2>Alkanen en alkenen</h2><table><thead><tr><th>C</th><th>alkaan</th><th>alkeen</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td>${n}</td><td>${esc(K.alkaan(n).naam)} ${esc(K.alkaan(n).f)}</td><td>${n>1?esc(K.alkeen(n).naam)+' '+esc(K.alkeen(n).f):'—'}</td></tr>`).join('')}</tbody></table>
@@ -380,13 +383,16 @@ function renderUitleg(){const w=WALK[Wi];
   <section class="card uitleg"><h2>Milieu</h2><ul>${K.MILIEU.map(m=>`<li><b>${esc(m.begrip)}:</b> ${esc(m.uitleg)}</li>`).join('')}</ul></section>`;
   $('#wvor').onclick=()=>gaWalk(Wi-1);$('#wvol').onclick=()=>gaWalk(Wi+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>gaWalk(+b.dataset.w));
-  $('#wspeel').onclick=()=>{gaWalk(0);const door=()=>{if(Wi<WALK.length-1)speel=setTimeout(()=>{gaWalk(Wi+1);door();},minder()?2500:5500);};door();};}
+  $('#wspeel').onclick=()=>{gaWalk(0);const door=()=>{if(Wi<WALK.length-1)speelt=true,speel=setTimeout(()=>{gaWalk(Wi+1);door();},minder()?2500:5500);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&Wi<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&Wi>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){Wi=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(Wi,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>

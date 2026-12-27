@@ -99,6 +99,8 @@
 <script type="module">
 import {Box,DEELTJES,tekenIcoon} from '../../gedeeld/deeltjes.js';
 import {branderSVG} from '../../gedeeld/brander.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
 
 /* ---------- hulpjes ---------- */
@@ -384,24 +386,25 @@ async function toonVideo(id){const doel=$('#vvideo');if(!doel)return;doel.innerH
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Een zout bestaat uit ionen',p:'Een zout bestaat uit <b>positieve en negatieve ionen</b> in een rooster. Zouten zijn vast, ruiken niet en geleiden stroom als ze <b>opgelost of gesmolten</b> zijn.',b:{zout:['na','cl'],vast:true,deeltjes:true},f:'NaCl(s): Na⁺ en Cl⁻'},
-  {t:'2. Oplossen',p:'Lost een zout goed op, dan laten de ionen los uit het rooster. Je noteert dat in een <b>oplosvergelijking</b>: NaCl(s) → Na⁺(aq) + Cl⁻(aq).',b:{zout:['na','cl'],vast:true,deeltjes:true},na:{oplossen:true},f:'NaCl(s) → Na⁺(aq) + Cl⁻(aq)'},
-  {t:'3. Indampen',p:'Damp je de oplossing in, dan verdampt het water. De ionen vormen weer een rooster: de <b>indampvergelijking</b> is het omgekeerde.',b:{zout:['cu','so4'],deeltjes:true},na:{indampen:true},f:'Cu²⁺(aq) + SO₄²⁻(aq) → CuSO₄(s)'},
-  {t:'4. De oplosbaarheidstabel',p:'Niet elk zout lost goed op. In de <b>oplosbaarheidstabel</b> zoek je de rij van het positieve ion en de kolom van het negatieve ion: g, m of s. Kalksteen (CaCO₃) lost slecht op.',b:{zout:['ca','co3'],vast:true},na:{oplossen:true},f:'Ca²⁺ + CO₃²⁻: s'},
-  {t:'5. Twee oplossingen samen: helder',p:'Giet je twee oplossingen samen, dan kijk je naar de <b>nieuwe combinaties</b>. Lossen die allemaal goed op, dan blijft het mengsel helder.',b:{mengen:['k-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'geen neerslag'},
-  {t:'6. Een neerslag ontstaat',p:'Vormen twee ionen samen een slecht oplosbaar zout, dan ontstaat een <b>neerslag</b>: het mengsel wordt troebel (een suspensie). De andere ionen zijn <b>tribune-ionen</b>.',b:{mengen:['ag-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)'},
-  {t:'7. Filtreren',p:'De neerslag haal je eruit door te <b>filtreren</b>. De vaste stof in het filter is het <b>residu</b>. De vloeistof erdoorheen is het <b>filtraat</b>; daarin zitten de tribune-ionen.',b:{mengen:['ba-cl','na-so4']},na:{mengen:true,filtreren:true},f:'residu en filtraat'},
-  {t:'8. Ionen verwijderen',p:'Zware metalen zoals <b>lood, kwik en cadmium</b> zijn giftig. Je haalt Pb²⁺ uit water met een oplossing met I⁻ (bijvoorbeeld kaliumjodide). Er ontstaat geel lood(II)jodide.',b:{mengen:['pb-no3','k-i']},na:{mengen:true},f:'Pb²⁺(aq) + 2 I⁻(aq) → PbI₂(s)'},
-  {t:'9. Een zout herkennen',p:'Je herkent een zout aan de <b>oplosbaarheid</b>, de <b>kleur</b> (Cu²⁺ blauw, Fe³⁺ bruingeel), een <b>neerslagreactie</b> en de <b>vlamkleur</b>. Natrium kleurt een vlam geel.',b:{vlam:'na',zoutNaam:'natriumchloride'},f:'vlamkleur: geel'},
-  {t:'10. Drinkwater',p:'Grondwater wordt <b>belucht en gefilterd</b>. Oppervlaktewater gaat door meer stappen: zeven, hulpstoffen, slib bezinken, desinfecteren en filters. Hard water (veel Ca²⁺ en Mg²⁺) kun je <b>ontharden</b>.',b:{schema:'opper'},na:{schemaStap:7},f:'zuivering van oppervlaktewater'},
+  {id:'zt-ionen',t:'1. Een zout bestaat uit ionen',p:'Een zout bestaat uit <b>positieve en negatieve ionen</b> in een rooster. Zouten zijn vast, ruiken niet en geleiden stroom als ze <b>opgelost of gesmolten</b> zijn.',b:{zout:['na','cl'],vast:true,deeltjes:true},f:'NaCl(s): Na⁺ en Cl⁻'},
+  {id:'zt-oplossen',t:'2. Oplossen',p:'Lost een zout goed op, dan laten de ionen los uit het rooster. Je noteert dat in een <b>oplosvergelijking</b>: NaCl(s) → Na⁺(aq) + Cl⁻(aq).',b:{zout:['na','cl'],vast:true,deeltjes:true},na:{oplossen:true},f:'NaCl(s) → Na⁺(aq) + Cl⁻(aq)'},
+  {id:'zt-indampen',t:'3. Indampen',p:'Damp je de oplossing in, dan verdampt het water. De ionen vormen weer een rooster: de <b>indampvergelijking</b> is het omgekeerde.',b:{zout:['cu','so4'],deeltjes:true},na:{indampen:true},f:'Cu²⁺(aq) + SO₄²⁻(aq) → CuSO₄(s)'},
+  {id:'zt-tabel',t:'4. De oplosbaarheidstabel',p:'Niet elk zout lost goed op. In de <b>oplosbaarheidstabel</b> zoek je de rij van het positieve ion en de kolom van het negatieve ion: g, m of s. Kalksteen (CaCO₃) lost slecht op.',b:{zout:['ca','co3'],vast:true},na:{oplossen:true},f:'Ca²⁺ + CO₃²⁻: s'},
+  {id:'zt-helder',t:'5. Twee oplossingen samen: helder',p:'Giet je twee oplossingen samen, dan kijk je naar de <b>nieuwe combinaties</b>. Lossen die allemaal goed op, dan blijft het mengsel helder.',b:{mengen:['k-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'geen neerslag'},
+  {id:'zt-neerslag',t:'6. Een neerslag ontstaat',p:'Vormen twee ionen samen een slecht oplosbaar zout, dan ontstaat een <b>neerslag</b>: het mengsel wordt troebel (een suspensie). De andere ionen zijn <b>tribune-ionen</b>.',b:{mengen:['ag-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)'},
+  {id:'zt-filtreren',t:'7. Filtreren',p:'De neerslag haal je eruit door te <b>filtreren</b>. De vaste stof in het filter is het <b>residu</b>. De vloeistof erdoorheen is het <b>filtraat</b>; daarin zitten de tribune-ionen.',b:{mengen:['ba-cl','na-so4']},na:{mengen:true,filtreren:true},f:'residu en filtraat'},
+  {id:'zt-verwijderen',t:'8. Ionen verwijderen',p:'Zware metalen zoals <b>lood, kwik en cadmium</b> zijn giftig. Je haalt Pb²⁺ uit water met een oplossing met I⁻ (bijvoorbeeld kaliumjodide). Er ontstaat geel lood(II)jodide.',b:{mengen:['pb-no3','k-i']},na:{mengen:true},f:'Pb²⁺(aq) + 2 I⁻(aq) → PbI₂(s)'},
+  {id:'zt-herkennen',t:'9. Een zout herkennen',p:'Je herkent een zout aan de <b>oplosbaarheid</b>, de <b>kleur</b> (Cu²⁺ blauw, Fe³⁺ bruingeel), een <b>neerslagreactie</b> en de <b>vlamkleur</b>. Natrium kleurt een vlam geel.',b:{vlam:'na',zoutNaam:'natriumchloride'},f:'vlamkleur: geel'},
+  {id:'zt-drinkwater',t:'10. Drinkwater',p:'Grondwater wordt <b>belucht en gefilterd</b>. Oppervlaktewater gaat door meer stappen: zeven, hulpstoffen, slib bezinken, desinfecteren en filters. Hard water (veel Ca²⁺ en Mg²⁺) kun je <b>ontharden</b>.',b:{schema:'opper'},na:{schemaStap:7},f:'zuivering van oppervlaktewater'},
 ];
-let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);if(w.b.deeltjes)zetWeergave('deeltjes',false);caption(w.f,w.t);
+let W=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=i;const w=WALK[W];zetBeeld(w.b);if(w.b.deeltjes)zetWeergave('deeltjes',false);caption(w.f,w.t);
   if(w.na)speel=setTimeout(()=>{naStap({...w.na,filtreren:false});if(w.na.filtreren)speel=setTimeout(()=>naStap({filtreren:true}),minder()?0:1800);},minder()?0:900);if(!stil)renderUitleg();}
 function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Oplosbaarheidstabel</h2><p class="small">Klik op een vakje: rechts zie je het zout in water.</p>${tabelHTML({klik:true})}
     <p><b>Oplosbaarheidsregel:</b> zouten met Na⁺, K⁺, NH₄⁺ of NO₃⁻ lossen <b>altijd goed</b> op.</p></section>
@@ -419,19 +422,22 @@ function renderUitleg(){const w=WALK[W];
   <section class="card uitleg"><h2>Echte neerslagen</h2><p class="small">Eigen opnames. Een video start pas als je op afspelen drukt.</p><div class="mediarij" id="videos"></div></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
   $('#left').querySelectorAll('.optab button').forEach(b=>b.onclick=()=>{const p=b.dataset.p,n=b.dataset.n;zetBeeld({zout:[p,n],vast:true});caption(esc(K.formule(p,n)),esc(`${K.zoutNaam(p,n)}: ${{g:'goed',m:'matig',s:'slecht'}[K.oplosbaarheid(p,n)]} oplosbaar`));setTimeout(()=>naStap({oplossen:true}),minder()?0:500);});
-  laadVideos();}
+  laadVideos();
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
 async function laadVideos(){const doel=$('#videos');if(!doel)return;
   try{const {laadMedia,maakVideo}=await import('../../afbeeldingen/media.js');const lijst=await laadMedia();const ids=new Set(Object.values(K.VIDEO));
     const items=lijst.filter(m=>ids.has(m.id)&&m.status==='goedgekeurd');if($('#videos')!==doel)return;doel.replaceChildren(...items.map(m=>maakVideo(m)));}
   catch(e){doel.textContent='De video’s konden niet worden geladen.';}}
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>

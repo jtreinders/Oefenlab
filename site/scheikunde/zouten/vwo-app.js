@@ -2,6 +2,8 @@
    Zouten havo/vwo – de app: Vrij proberen, Uitleg, Oefenen
    Rekenwerk in vwo-model.js; tekeningen in vwo-beeld.js.
    ===================================================================== */
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './vwo-uitleghulp.js';
 import * as M from './vwo-model.js';
 import * as T from './vwo-beeld.js';
 const Z = M.Z;
@@ -116,14 +118,14 @@ function toonVrij() {
    ===================================================================== */
 const VB = {h: M.HYDRATEN[0], mH: 2.497, mZ: 1.596};
 const WALK = [
-  {t: 'Hydraten', b: () => T.verhitten(VB, {toonFormule: true}), p: 'Veel zouten bevatten <b>kristalwater</b>: watermoleculen die vast in het ionrooster zitten. Zo’n zout heet een <b>hydraat</b>. Je schrijft het met een punt: CuSO₄·5H₂O. De naam is kopersulfaat-5-water, of kopersulfaatpentahydraat.'},
-  {t: 'Molaire massa van een hydraat', b: () => T.verhitten(VB, {toonFormule: true}), p: 'Tel het water mee: M(CuSO₄·5H₂O) = 159,61 + 5 × 18,02 = 249,71 g/mol. Wil je een oplossing maken met een hydraat, dan reken je met deze molaire massa.'},
-  {t: 'Kristalwater bepalen', b: () => T.verhitten(VB), p: 'Verhit je een hydraat, dan verdampt het water. Uit het massaverlies bereken je het aantal mol water. Uit de massa die overblijft het aantal mol watervrij zout. De verhouding tussen die twee is x in ·xH₂O.'},
-  {t: 'Oplossen van een hydraat', b: () => T.maatkolf({p: 'cu', n: 'so4', V: 250, m: 6.24, cz: 0.1}), p: 'Bij het oplossen komt het kristalwater vrij als gewoon water: CuSO₄·5H₂O(s) → Cu²⁺(aq) + SO₄²⁻(aq) + 5 H₂O(l).'},
-  {t: 'Concentratie van ionen', b: () => T.maatkolf({p: 'ca', n: 'cl', V: 250, m: 2.77, cz: 0.1}, {toon: true}), p: 'Los je 0,100 mol CaCl₂ op per liter, dan is [CaCl₂] = 0,100 M. Elke formule-eenheid geeft één Ca²⁺ en twee Cl⁻. Dus [Ca²⁺] = 0,100 M en [Cl⁻] = 0,200 M. Gebruik de coëfficiënten uit de oplosvergelijking.'},
-  {t: 'Een oplossing maken', b: () => T.maatkolf({p: 'na', n: 'cl', V: 500, m: 2.92, cz: 0.1}), p: 'Nodig: 500,0 mL 0,100 M NaCl. Dat is 0,500 × 0,100 = 0,0500 mol. Met M = 58,44 g/mol: 2,92 g. Los dit op in een maatkolf van 500 mL en vul aan tot de streep.'},
-  {t: 'Rekenen aan een neerslag', vwo: true, b: () => { const n = {ns: M.NEERSLAGEN[1], a: 1, b: 1, z1: ['ba', 'cl'], z2: ['na', 'so4'], V1: 25, V2: 40, c1: 0.1, c2: 0.1, nPos: 2.5, nNeg: 4, nZout: 2.5}; return T.neerslag(n, {toon: true}); }, p: 'Voeg je twee oplossingen samen, dan bereken je eerst de mmol van beide ionen. Het ion dat volgens de molverhouding als eerste opraakt, is <b>beperkend</b>: dat bepaalt hoeveel neerslag ontstaat. Een tabel met begin, reactie en eind houdt het overzichtelijk.'},
-  {t: 'Wat blijft er over?', vwo: true, b: () => { const n = {ns: M.NEERSLAGEN[1], a: 1, b: 1, z1: ['ba', 'cl'], z2: ['na', 'so4'], V1: 25, V2: 40, c1: 0.1, c2: 0.1, nPos: 2.5, nNeg: 4, nZout: 2.5}; return T.neerslag(n, {toon: true}); }, p: 'Het ion in overmaat blijft in oplossing, samen met de tribune-ionen. De concentratie na mengen reken je uit met het <b>totale</b> volume: hier 1,5 mmol SO₄²⁻ in 65 mL = 0,023 M.'},
+  {id: 'zv-hydraten', t: 'Hydraten', b: () => T.verhitten(VB, {toonFormule: true}), p: 'Veel zouten bevatten <b>kristalwater</b>: watermoleculen die vast in het ionrooster zitten. Zo’n zout heet een <b>hydraat</b>. Je schrijft het met een punt: CuSO₄·5H₂O. De naam is kopersulfaat-5-water, of kopersulfaatpentahydraat.'},
+  {id: 'zv-molair', t: 'Molaire massa van een hydraat', b: () => T.verhitten(VB, {toonFormule: true}), p: 'Tel het water mee: M(CuSO₄·5H₂O) = 159,61 + 5 × 18,02 = 249,71 g/mol. Wil je een oplossing maken met een hydraat, dan reken je met deze molaire massa.'},
+  {id: 'zv-kristalwater', t: 'Kristalwater bepalen', b: () => T.verhitten(VB), p: 'Verhit je een hydraat, dan verdampt het water. Uit het massaverlies bereken je het aantal mol water. Uit de massa die overblijft het aantal mol watervrij zout. De verhouding tussen die twee is x in ·xH₂O.'},
+  {id: 'zv-oplossen', t: 'Oplossen van een hydraat', b: () => T.maatkolf({p: 'cu', n: 'so4', V: 250, m: 6.24, cz: 0.1}), p: 'Bij het oplossen komt het kristalwater vrij als gewoon water: CuSO₄·5H₂O(s) → Cu²⁺(aq) + SO₄²⁻(aq) + 5 H₂O(l).'},
+  {id: 'zv-concentratie', t: 'Concentratie van ionen', b: () => T.maatkolf({p: 'ca', n: 'cl', V: 250, m: 2.77, cz: 0.1}, {toon: true}), p: 'Los je 0,100 mol CaCl₂ op per liter, dan is [CaCl₂] = 0,100 M. Elke formule-eenheid geeft één Ca²⁺ en twee Cl⁻. Dus [Ca²⁺] = 0,100 M en [Cl⁻] = 0,200 M. Gebruik de coëfficiënten uit de oplosvergelijking.'},
+  {id: 'zv-maken', t: 'Een oplossing maken', b: () => T.maatkolf({p: 'na', n: 'cl', V: 500, m: 2.92, cz: 0.1}), p: 'Nodig: 500,0 mL 0,100 M NaCl. Dat is 0,500 × 0,100 = 0,0500 mol. Met M = 58,44 g/mol: 2,92 g. Los dit op in een maatkolf van 500 mL en vul aan tot de streep.'},
+  {id: 'zv-neerslag', t: 'Rekenen aan een neerslag', vwo: true, b: () => { const n = {ns: M.NEERSLAGEN[1], a: 1, b: 1, z1: ['ba', 'cl'], z2: ['na', 'so4'], V1: 25, V2: 40, c1: 0.1, c2: 0.1, nPos: 2.5, nNeg: 4, nZout: 2.5}; return T.neerslag(n, {toon: true}); }, p: 'Voeg je twee oplossingen samen, dan bereken je eerst de mmol van beide ionen. Het ion dat volgens de molverhouding als eerste opraakt, is <b>beperkend</b>: dat bepaalt hoeveel neerslag ontstaat. Een tabel met begin, reactie en eind houdt het overzichtelijk.'},
+  {id: 'zv-over', t: 'Wat blijft er over?', vwo: true, b: () => { const n = {ns: M.NEERSLAGEN[1], a: 1, b: 1, z1: ['ba', 'cl'], z2: ['na', 'so4'], V1: 25, V2: 40, c1: 0.1, c2: 0.1, nPos: 2.5, nNeg: 4, nZout: 2.5}; return T.neerslag(n, {toon: true}); }, p: 'Het ion in overmaat blijft in oplossing, samen met de tribune-ionen. De concentratie na mengen reken je uit met het <b>totale</b> volume: hier 1,5 mmol SO₄²⁻ in 65 mL = 0,023 M.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || isVwo());
 let W = 0;
@@ -133,12 +135,14 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Griekse telwoorden</h2><p>${M.GRIEKS.slice(1).map((g, i) => `${i + 1} = ${g}`).join(', ')}.</p>
     <p class="small">Ionen, formules, de oplosbaarheidstabel en neerslagreacties zonder rekenwerk oefen je in de <a href="index.html">vmbo-versie</a>. Molaire massa en de mol oefen je bij <a href="../chemisch-rekenlab/vwo.html?niveau=havo">Chemisch rekenen</a>.</p></section>`;
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: id => { const i = walk().findIndex(x => x.id === id); if (i >= 0) { gaStap(i); renderUitleg(); } }});
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -363,4 +367,5 @@ function renderResultaat() {
 
 
 /* ---------- start ---------- */
+{ const id = UitlegHulp.hervat(), w = WALK.find(x => x.id === id); if (w) { if (w.vwo) NIV = 'vwo'; W = walk().indexOf(w); TAB = 'uitleg'; } }   // terug van een ander lab: verder bij dezelfde stap
 zetNiveau(NIV); zetTab(TAB);
