@@ -56,7 +56,10 @@ export const HULP = {
 <ul><li><b>Onder</b>, zoals in Fe₂: het <b>aantal</b>. Er zijn twee ijzerionen.</li><li><b>Boven</b>, zoals in Fe²⁺: de <b>lading</b> van één ijzerion.</li></ul>
 <p>Uit de 2 onderaan kun je de lading dus nog niet aflezen.</p>`
   },
-  'fn-rom-bekend': { geen: 'twijfelpunt over het woord altijd: eerst een besluit van JT (#2508)' },
+  'fn-rom-bekend': {
+    snap: `<p>Waarom begin je bij zuurstof? Omdat je die lading <b>zeker weet</b>. Bij ijzer weet je het nog niet: het kan 2+ of 3+ zijn.</p>
+<p>Het werkt als een som met één onbekende. Reken eerst uit wat je al weet. Wat overblijft, is voor het ijzer.</p>`
+  },
   'fn-rom-nul': {
     snap: `<p>Zie de min als een <b>schuld</b> die je samen betaalt. Drie vrienden hebben samen 12 euro schuld. Ze betalen evenveel: 12 : 3 = 4 euro per persoon.</p>
 <p>Zo verdeel je de lading ook. Deel de totale lading door het <b>aantal</b> metaalionen.</p>`

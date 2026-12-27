@@ -591,8 +591,13 @@ window.HULP_STOFFEN = {
     meer: `<p>Er is één bekende uitzondering, en die zit in je etui. De stift van een potlood is van <b>grafiet</b>. Dat is koolstof, een niet-metaal. Toch geleidt grafiet stroom.</p>
 <p>In grafiet liggen de atomen in laagjes. Tussen die laagjes kunnen elektronen bewegen, bijna zoals in een metaal.</p>`
   },
-  'ps-edelgassen': { geen: 'twijfelpunt over groep 2: eerst een besluit van JT (#2508)' },
-  'ps-tweeatomig': { geen: 'twijfelpunt over ozon: eerst een besluit van JT (#2508)' },
+  'ps-edelgassen': { geen: 'benoemt twee groepen; het beeld wijst ze aan' },
+  'ps-tweeatomig': {
+    snap: `<p>Zeven formules onthouden is lastig. Een zin helpt. De eerste letters zijn de symbolen:</p>
+<p><b>Cl</b>ara <b>F</b>ietst <b>N</b>ooit <b>I</b>n <b>H</b>aar <b>O</b>ude <b>Br</b>oek.</p>
+<p>Achter elk symbool hoort een kleine 2: Cl₂, F₂, N₂, I₂, H₂, O₂ en Br₂.</p>`,
+    meer: `<p>Zuurstof kan ook anders. Hoog in de lucht zit <b>ozon</b>: O₃, een molecuul van drie zuurstofatomen. Dat is een andere stof dan de zuurstof die je inademt. Ozon houdt daar schadelijke straling van de zon tegen.</p>`
+  },
   /* ---------- Atomen en ionen: atoommodel ---------- */
   'at-kern': { geen: NOEMT }, 'at-wolk': { geen: 'één duidelijke regel; het tellen van ladingen komt terug bij Ionen' },
   'at-leeg': {

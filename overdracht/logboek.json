@@ -16548,5 +16548,33 @@
       "scheikunde/periodiek-systeem/halveren.js",
       "scheikunde/periodiek-systeem/optellen.js"
     ]
+  },
+  {
+    "id": "scheikunde-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: uitleg op zeven plekken preciezer",
+    "omschrijving": "In Ontleden en aantonen, Atomen en ionen, Formules en namen en Spectroscopie zijn zinnen in de uitleg verbeterd. Bij rook staat geen toestand meer, omdat rook een mengsel is van vaste deeltjes en gas. Redoxreacties meldt het nu als het verschil in de tabel klein is en de reactie niet helemaal afloopt. Bij deze stappen staan nu ook hulpknoppen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2530
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js",
+      "scheikunde/ontleden/uitleghulp.js",
+      "scheikunde/deeltjeslab.html",
+      "scheikunde/formulelab.html",
+      "scheikunde/formulelab-uitleghulp.js",
+      "scheikunde/redox/app.js",
+      "hoger-onderwijs/spectroscopie/index.html",
+      "hoger-onderwijs/spectroscopie/uitleghulp.js",
+      "toetslab/banken/ontleden.vragen.js"
+    ]
   }
 ]

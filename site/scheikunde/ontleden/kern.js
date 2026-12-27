@@ -15,9 +15,9 @@ export const ENERGIE=[
 /* Stoffen op de labtafel. ontleed: per energiesoort het resultaat, of niets. */
 export const STOFFEN=[
   {id:'suiker',naam:'suiker',f:'C₁₂H₂₂O₁₁',org:true,fase:'s',ontleed:{warmte:{schema:'suiker(s) → koolstof(s) + water(g) + brandbare walm(g)',prod:['koolstof','water','brandbare walm'],versch:['verandering van kleur','verandering van geur','rook']}}},
-  {id:'hout',naam:'hout',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'hout(s) → koolstof(s) + water(l) + witte rook(g)',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
-  {id:'brood',naam:'brood',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'brood(s) → koolstof(s) + water(l) + witte rook(g)',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
-  {id:'papier',naam:'papier',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'papier(s) → koolstof(s) + water(l) + witte rook(g)',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
+  {id:'hout',naam:'hout',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'hout(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
+  {id:'brood',naam:'brood',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'brood(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
+  {id:'papier',naam:'papier',f:null,org:true,fase:'s',ontleed:{warmte:{schema:'papier(s) → koolstof(s) + water(l) + witte rook',prod:['koolstof','water','witte rook'],versch:['verandering van kleur','verandering van geur','rook']}}},
   {id:'agcl',naam:'zilverchloride',f:'AgCl',fase:'s',ontleed:{licht:{schema:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)',prod:['zilver','chloor'],versch:['verandering van kleur']}}},
   {id:'water',naam:'water',f:'H₂O',fase:'l',ontleed:{stroom:{schema:'2 H₂O(l) → 2 H₂(g) + O₂(g)',prod:['waterstof','zuurstof'],versch:[]}},niet:{warmte:'Water kookt en wordt waterdamp. Dat is een faseovergang, geen reactie.'}},
   {id:'hgo',naam:'kwikoxide',f:'HgO',fase:'s',ontleed:{warmte:{schema:'2 HgO(s) → 2 Hg(l) + O₂(g)',prod:['kwik','zuurstof'],versch:['verandering van kleur']}}},
@@ -97,7 +97,7 @@ const groot=s=>s[0].toUpperCase()+s.slice(1);
 
 export const LEVELS=[
   {id:1,title:'Reactie en reactieverschijnselen',ex:'kleur · geur · smaak · warmte · rook · vlammen · licht',desc:'Herken een chemische reactie en benoem reactieverschijnselen.'},
-  {id:2,title:'Ontleding of verbranding',ex:'organische stof(s) → koolstof(s) + water(l) + witte rook(g)',desc:'Is het een ontleding of een verbranding? Ontleed organische stoffen.'},
+  {id:2,title:'Ontleding of verbranding',ex:'organische stof(s) → koolstof(s) + water(l) + witte rook',desc:'Is het een ontleding of een verbranding? Ontleed organische stoffen.'},
   {id:3,title:'Thermolyse, fotolyse, elektrolyse',ex:'warmte · licht · stroom',desc:'Welke soort energie ontleedt de stof?'},
   {id:4,title:'Ontleedbaar of niet',ex:'Co of CO?',desc:'Verdeel zuivere stoffen in ontleedbare en niet-ontleedbare stoffen.'},
   {id:5,title:'Toepassingen van ontleden',ex:'dynamiet · groene waterstof · aluminium',desc:'Nitroglycerine, waterstof maken en aluminium uit bauxiet.'},
@@ -124,18 +124,18 @@ function l1(){
 /* L2 ontleding of verbranding */
 function l2(){
   const v=kies(['schema','schema','zuurstof','org','stopt']);
-  if(v==='schema'){const sch=kies([['papier(s) → koolstof(s) + water(l) + witte rook(g)','ontleding'],['methaan(g) + zuurstof(g) → koolstofdioxide(g) + water(g)','verbranding'],['hout(s) + zuurstof(g) → verbrandingsproducten','verbranding'],['2 HgO(s) → 2 Hg(l) + O₂(g)','ontleding'],['zwavel(s) + zuurstof(g) → zwaveldioxide(g)','verbranding'],['suiker(s) → koolstof(s) + water(g) + brandbare walm(g)','ontleding']]);
+  if(v==='schema'){const sch=kies([['papier(s) → koolstof(s) + water(l) + witte rook','ontleding'],['methaan(g) + zuurstof(g) → koolstofdioxide(g) + water(g)','verbranding'],['hout(s) + zuurstof(g) → verbrandingsproducten','verbranding'],['2 HgO(s) → 2 Hg(l) + O₂(g)','ontleding'],['zwavel(s) + zuurstof(g) → zwaveldioxide(g)','verbranding'],['suiker(s) → koolstof(s) + water(g) + brandbare walm(g)','ontleding']]);
     return {tag:'ontleding of verbranding',ask:`Reactieschema: ${sch[0]}`,big:'Is dit een ontleding of een verbranding?',beeld:{modus:'labtafel',stof:sch[1]==='ontleding'?'papier':'hout',energie:sch[1]==='ontleding'?'warmte':'vlam',klaar:true},
       stappen:[keuze('Staat er zuurstof voor de pijl?',sch[1]==='verbranding'?'ja':'nee',['ja','nee'],{hint:'Kijk alleen naar de beginstoffen, links van de pijl.'}),
         keuze('Kies het soort reactie.',sch[1],['ontleding','verbranding'],{kern:true,hint:'Ontleding: één beginstof → twee of meer producten. Verbranding: brandstof + zuurstof.'})]};}
   if(v==='zuurstof')return {tag:'verbranding',ask:'Een kaars onder een glazen pot dooft na een tijdje.',big:'Welke stof is nodig voor elke verbranding?',beeld:{modus:'labtafel',stof:'hout',energie:'vlam',klaar:true},
     stappen:[keuze('Kies de stof.','zuurstof',['zuurstof','stikstof','koolstofdioxide','waterstof'],{kern:true,hint:'Bij een ontleding is die stof niet nodig, bij een verbranding wel.'})]};
   if(v==='stopt')return {tag:'ontleding',ask:'Je verhit hout in een reageerbuis. Halverwege haal je de brander weg.',big:'Wat gebeurt er met de ontleding?',beeld:{modus:'labtafel',stof:'hout',energie:'warmte',klaar:true},
-    stappen:[keuze('Kies het antwoord.','De ontleding stopt.',['De ontleding stopt.','De ontleding gaat vanzelf door.','Het hout gaat branden.'],{kern:true,hint:'Een ontleding houd je op gang door te blijven verhitten. Een verbranding gaat vanzelf door.'})]};
+    stappen:[keuze('Kies het antwoord.','De ontleding stopt.',['De ontleding stopt.','De ontleding gaat vanzelf door.','Het hout gaat branden.'],{kern:true,hint:'De ontleding van hout houd je op gang door te blijven verhitten. Een verbranding gaat vanzelf door.'})]};
   const s=stof(kies(['papier','brood','hout']));
   return {tag:'organische stof',ask:`${groot(s.naam)} is een organische stof.`,big:`Welk reactieschema hoort bij het ontleden van ${s.naam}?`,beeld:{modus:'labtafel',stof:s.id,energie:'warmte',klaar:false},
-    stappen:[keuze('Kies het reactieschema.',s.ontleed.warmte.schema,[`${s.naam}(s) + zuurstof(g) → koolstofdioxide(g) + water(g)`,`${s.naam}(s) → koolstof(s) + zuurstof(g)`,`${s.naam}(s) → koolstofdioxide(g) + water(l)`],{kern:true,hint:'Organische stof(s) → koolstof(s) + water(l) + witte rook(g). Er staat geen zuurstof voor de pijl.',na:{klaar:true}}),
-      keuze('Hoe kun je nagaan of een stof organisch is?','Verhit hem: er ontstaan koolstof, water en witte rook.',['Verhit hem: er ontstaan koolstof, water en witte rook.','Kijk of hij oplost in water.','Kijk of hij stroom geleidt.'],{hint:'Bij elke organische stof ontstaan bij ontleden dezelfde stoffen.'})]};
+    stappen:[keuze('Kies het reactieschema.',s.ontleed.warmte.schema,[`${s.naam}(s) + zuurstof(g) → koolstofdioxide(g) + water(g)`,`${s.naam}(s) → koolstof(s) + zuurstof(g)`,`${s.naam}(s) → koolstofdioxide(g) + water(l)`],{kern:true,hint:'Organische stof(s) → koolstof(s) + water(l) + witte rook. Er staat geen zuurstof voor de pijl.',na:{klaar:true}}),
+      keuze('Hoe kun je nagaan of een stof organisch is?','Verhit hem: er ontstaan koolstof, water en witte rook.',['Verhit hem: er ontstaan koolstof, water en witte rook.','Kijk of hij oplost in water.','Kijk of hij stroom geleidt.'],{hint:'Denk aan wat er ontstaat als je hout, brood of papier ontleedt.'})]};
 }
 
 /* L3 soorten ontleding */
