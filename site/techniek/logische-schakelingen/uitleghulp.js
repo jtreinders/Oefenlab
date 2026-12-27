@@ -1,7 +1,7 @@
 /* Digitale techniek (niveau 3 van Logische schakelingen) — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK[3] in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js.
-   Niveau 1 en 2 (systeembord en Booleaanse algebra) horen bij een latere ronde (#2276): die stappen hebben nog geen ID.
+   Niveau 1 en 2 (systeembord en Booleaanse algebra) staan in uitleghulp-basis.js.
    De voorbeelden gebruiken eigen getallen, een eigen tabel en een eigen toestandsmachine: Oefenen kiest zijn opgaven willekeurig. */
 import { latchAnimatie } from './latch-flipflop.js';
 
