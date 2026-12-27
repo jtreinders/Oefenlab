@@ -9,7 +9,7 @@ const tien=n=>`10${SUPS(n)}`;
 /* getal voluit met spaties per duizend en komma: 1 000 000 · 0,001 */
 function voluit(x){ if(!Number.isFinite(x)) return '?'; let s=String(+x.toPrecision(10)); if(/e/.test(s)) s=x.toFixed(12).replace(/0+$/,'');
   let [a,b]=s.split('.'); const neg=a.startsWith('-'); if(neg) a=a.slice(1); a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' '); return (neg?'−':'')+a+(b?','+b:''); }
-/* afronden op n significante cijfers, zoals in het boek: 4,8 · 10² als het anders niet kan */
+/* afronden op n significante cijfers: 4,8 · 10² als het anders niet kan */
 function fmtSig(x,n){ if(x===0) return '0'; const e=Math.floor(Math.log10(Math.abs(x))+1e-12);
   if(e>=n||e<-4){ const m=(x/Math.pow(10,e)).toFixed(n-1).replace('.',','); return `${m} · ${tien(e)}`; }
   return x.toFixed(Math.max(0,n-1-e)).replace('.',','); }
@@ -185,7 +185,7 @@ buildWalks=function(){ const W=_bwMeet(); return Object.assign(W,{
   {uid:'gr-meten',h:'Meten',p:'Bij een proef meet je van alles: de massa van een stof, de tijd, de temperatuur. Wat je meet heet een <b>grootheid</b>.',c:'grootheid = wat je meet',v:()=>({html:grootTabel(),cap:cap('Grootheden en eenheden')})},
   {uid:'gr-eenheid',h:'De eenheid',p:'Het resultaat van je meting druk je uit in een maat: de <b>eenheid</b>. Massa meet je bijvoorbeeld in milligram, gram of kilogram.',c:'eenheid = de maat: g, kg, s, m …',v:()=>({html:grootTabel('massa'),cap:cap('Massa: eenheid kilogram (kg).')})},
   {uid:'gr-symbolen',h:'Symbolen',p:'Elke grootheid heeft een symbool. Massa is <i>m</i>, tijd is <i>t</i>, temperatuur is <i>T</i>. Let op de hoofdletters: <i>t</i> en <i>T</i> zijn verschillende grootheden.',c:'m = massa · t = tijd · T = temperatuur',v:()=>({html:grootTabel('temperatuur'),cap:cap('Temperatuur: symbool T, eenheid kelvin (K).')})},
-  {uid:'gr-binas',h:'In Binas',p:'In Binas staat een tabel met grootheden en eenheden. Daar zie je de vijf basisgrootheden uit het boek, met hun symbool en eenheid.',c:'opzoeken in Binas',v:()=>({html:grootTabel('tijd'),cap:cap('Tijd: symbool t, eenheid seconde (s).')})}],
+  {uid:'gr-binas',h:'In Binas',p:'In Binas staat een tabel met grootheden en eenheden. Daar zie je vijf basisgrootheden, met hun symbool en eenheid.',c:'opzoeken in Binas',v:()=>({html:grootTabel('tijd'),cap:cap('Tijd: symbool t, eenheid seconde (s).')})}],
  vv:[
   {uid:'vv-wat',h:'Voorvoegsels',p:'Vóór een eenheid kan een <b>voorvoegsel</b> staan: kilo, milli, micro … Het voorvoegsel zegt met welke factor je vermenigvuldigt. Kilo is × 1000 = × 10³.',c:'kilo = × 1000 = 10³',v:()=>({html:vvTabel('kilo'),cap:cap('1 kg = 1000 g')})},
   {uid:'vv-milli',h:'Milli en micro',p:'Milli betekent een duizendste: 1 mg = 0,001 g = 10⁻³ g. Micro (µ) betekent een miljoenste: 1 µg = 10⁻⁶ g.',c:'milli = 10⁻³ · micro = 10⁻⁶',v:()=>({html:vvTabel('micro'),cap:cap('1 µg = 0,000001 g')})},

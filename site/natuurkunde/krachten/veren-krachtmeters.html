@@ -208,8 +208,8 @@ body:not(.niv-vwo) .alleen-vwo{display:none!important}
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, aansluiting en bronnen</summary>
-    <p><b>Aansluiting.</b> Nova nask 3TL H3 §3.2 (3.2.1 uitrekking en kracht, 3.2.2 krachtmeter of veerunster, 3.2.3 zwaartekracht berekenen, 3.2.5 g op andere planeten) en de proeven 1, 2, 3 en 5. Ook 4TL H10 §10.1 (10.1.2 een geschikte krachtmeter kiezen, 10.1.5 zwaartekracht) en, voor basis en kader, vmbo-B H4 §4.3.</p>
-    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Dan krijgt de leerling een eigen leerpad bij hoofdstuk Kracht en beweging, paragraaf Krachten meten: veerconstante (F<sub>v</sub> = C × u, C in N/m), het (F,u)-diagram met F verticaal, eenheden N/cm en N/m, veren in de praktijk (indrukken, bungee, trampoline, knikkerschieter) en de krachtmeter. Overal geldt g = 9,8 N/kg. De opgaven zijn eigen varianten, geen kopieën uit het boek. De keuze blijft bewaard in de browser.</p>
+    <p><b>Aansluiting.</b> NaSk1 leerjaar 3 vmbo-TL: uitrekking en kracht, krachtmeter of veerunster, zwaartekracht berekenen, g op andere planeten. Leerjaar 4 vmbo-TL: een geschikte krachtmeter kiezen en zwaartekracht. Ook bruikbaar voor basis en kader.</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Dan krijgt de leerling een eigen leerpad over krachten meten: veerconstante (F<sub>v</sub> = C × u, C in N/m), het (F,u)-diagram met F verticaal, eenheden N/cm en N/m, veren in de praktijk (indrukken, bungee, trampoline, knikkerschieter) en de krachtmeter. Overal geldt g = 9,8 N/kg. Alle opgaven zijn zelf gemaakt. De keuze blijft bewaard in de browser.</p>
     <p><b>Leerpad.</b> Een ronde is 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na 2 (vanaf Met hulp) of 3 (vanaf Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. Met hulp en Minder hulp: de vraag in stappen. Zelfstandig: alle antwoorden in één keer. "Doe voor" en "Toon uitwerking" tellen als niet foutloos. De voortgang staat alleen in deze browser (localStorage).</p>
     <p><b>Model.</b> Veren rekken recht evenredig uit (0,5 tot 3 cm per newton). Het elastiek volgt u = 3·F<sup>0,6</sup> en is dus niet recht evenredig. Een veer die verder uitrekt dan zijn maximum, blijft langer: 0,4 × het teveel, hoogstens 3 cm. g: aarde 10 N/kg (9,8), maan 1,6, Mars 3,7, Venus 8,9, Jupiter 24,8 N/kg. Krachtmeters: bereik 1 tot 50 N, steeds 50 schaaldelen. De tekeningen zijn schematisch en eigen werk.</p>
     <p><b>Links.</b> <code>#niveau1</code> tot en met <code>#niveau6</code> starten direct een ronde; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voor vwo 3: <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau11</code> tot en met <code>#niveau16</code> starten direct een vwo-ronde.</p>
@@ -540,7 +540,7 @@ function maakV1(){
     tips:['u = F ÷ C = '+nl(F)+' N ÷ '+C+' N/m.','Van meter naar centimeter: vermenigvuldig met 100.'],
     uitleg:['u = F ÷ C = '+nl(F)+' ÷ '+C+' = '+nl(um)+' m.',nl(um)+' m × 100 = '+nl(uCm)+' cm.']};
 }
-/* (F,u)-diagram zoals in het boek: uitrekking horizontaal (m), veerkracht verticaal (N) */
+/* (F,u)-diagram: uitrekking horizontaal (m), veerkracht verticaal (N) */
 function grafiekFu(x0,y0,w,h,umax,Fmax,sU,sF,lijnen,titel){
   var t='',u,F,X=function(v){return x0+v/umax*w},Y=function(f){return y0-f/Fmax*h};
   for(u=0;u<=umax+1e-9;u+=sU/2)t+=L4(X(u),y0,X(u),y0-h,'raster');
@@ -1002,7 +1002,7 @@ var W=0,speel=null,HULP=null;   // HULP komt uit veren-uitleghulp.js (module ond
 function stopSpelen(){if(speel){clearTimeout(speel);speel=null}}
 function renderUitleg(){
   var WALK=WK();if(W>=WALK.length)W=0;var w=WALK[W];
-  $('walk').innerHTML='<div class="kop"><h2>Stap voor stap</h2>'+(S.vwo?info('Waarom g = 9,8 N/kg?','<p>Op aarde is g = 9,8 N/kg. Op het vwo reken je met deze waarde. In het vmbo wordt vaak 10 N/kg gebruikt: dat rekent makkelijker.</p>'):info('Waarom g = 10 N/kg?','<p>Precies is g op aarde 9,8 N/kg. In je boek en in dit lab reken je met 10 N/kg. Dat rekent makkelijker en het verschil is klein.</p>'))+'</div>'+
+  $('walk').innerHTML='<div class="kop"><h2>Stap voor stap</h2>'+(S.vwo?info('Waarom g = 9,8 N/kg?','<p>Op aarde is g = 9,8 N/kg. Op het vwo reken je met deze waarde. In het vmbo wordt vaak 10 N/kg gebruikt: dat rekent makkelijker.</p>'):info('Waarom g = 10 N/kg?','<p>Precies is g op aarde 9,8 N/kg. In dit lab reken je met 10 N/kg. Dat rekent makkelijker en het verschil is klein.</p>'))+'</div>'+
     '<div class="wprog">Stap '+(W+1)+' van '+WALK.length+'<span class="wdots">'+WALK.map(function(_,i){return '<button type="button" aria-label="Stap '+(i+1)+'" class="'+(i<W?'done ':'')+(i===W?'on':'')+'" data-w="'+i+'"></button>'}).join('')+'</span></div>'+
     '<div class="wstep"><h3>'+(W+1)+'. '+w.t.replace(/^\d+\.\s*/,'')+'</h3><p>'+w.p+'</p></div>'+(HULP?UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1}):'')+
     '<div class="actions"><button type="button" class="btn sec" id="wvor"'+(W===0?' disabled':'')+'>← Vorige</button><button type="button" class="btn" id="wvol"'+(W===WALK.length-1?' disabled':'')+'>Volgende →</button>'+

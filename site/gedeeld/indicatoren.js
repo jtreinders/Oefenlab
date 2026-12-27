@@ -13,7 +13,7 @@
      kleurNaam('lakmoes-blauw', 7)          // 'blauw'   (blauw lakmoespapier blijft blauw)
 
    Lakmoespapier: het papiertje heeft al een kleur. In het omslaggebied (5,5–8) houdt het
-   zijn eigen kleur. Zo klopt de tabel van de methode: blauw papier wordt alleen rood in een
+   zijn eigen kleur. Zo klopt de vaste regel: blauw papier wordt alleen rood in een
    zure oplossing, rood papier wordt alleen blauw in een basische oplossing.
    Universeel indicatorpapier geeft per hele pH een eigen kleur (gangbare kleurenkaart).
    ===================================================================== */

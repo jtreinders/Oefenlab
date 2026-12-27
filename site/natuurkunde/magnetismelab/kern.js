@@ -1,6 +1,6 @@
 /* Magnetismelab – rekenkern (geen DOM). Getest in bronnen/tests/magnetismelab.test.mjs.
  *
- * Leerlijn: Nova NaSk1 H7 Magnetisme (7.1–7.7) en de syllabus NaSk1 vmbo 2028,
+ * Leerlijn: de syllabus NaSk1 vmbo 2028,
  * eindtermen K5 11–13 (magnetisme bij dynamo, transformator, luidspreker, relais,
  * reedcontact; dynamo; transformator met ideale transformator).
  *

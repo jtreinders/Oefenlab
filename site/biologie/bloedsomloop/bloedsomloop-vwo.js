@@ -1,7 +1,7 @@
 /* Bloedsomlooplab – extra leerstof voor het niveau vwo.
-   Naar Vivo Biologie 2 vwo/gymnasium, hoofdstuk 9 (9.1 t/m 9.8). Alles hier heeft niv: 'vwo':
+   Alles hier heeft niv: 'vwo':
    - extra stappen bij de bestaande onderwerpen van de Uitleg;
-   - twee extra onderwerpen: 9.7 Donororganen en 9.8 Bloedsomloop bij dieren;
+   - twee extra onderwerpen: Donororganen en Bloedsomloop bij dieren;
    - extra oefenvragen;
    - één tekening: TK.fig.dieren.
    Dit bestand wordt geladen na bloedsomloop-uitleg.js en bloedsomloop-vragen.js. */
@@ -94,7 +94,7 @@ var EXTRA = {
   ],
   afweer: [
     {id: 'vwo-afweercellen', niv: 'vwo', titel: 'Vwo · De namen van de afweercellen', fig: 'vreetcel',
-      tekst: '<p>In het vwo-boek hebben de witte bloedcellen een eigen naam.</p><div class="tabelwrap"><table class="tabel"><tr><th>linie</th><th>cel</th><th>wat doet hij?</th></tr><tr><td>tweede</td><td><b>macrofaag</b> (‘grote eter’)</td><td>sluit een ziekteverwekker in en breekt hem af</td></tr><tr><td>tweede</td><td><b>natural-killercel</b></td><td>doodt een lichaamscel waar een virus in zit</td></tr><tr><td>derde</td><td><b>lymfocyt</b></td><td>deelt zich na contact met de ziekteverwekker en maakt antistoffen</td></tr><tr><td>derde</td><td><b>geheugenlymfocyt</b></td><td>onthoudt de ziekteverwekker, onder meer in de lymfeknopen</td></tr></table></div><p><b>Antistoffen</b> zijn eiwitten. Ze hechten aan de ziekteverwekkers, die daardoor samenklonteren.</p>'},
+      tekst: '<p>Elke soort witte bloedcel heeft een eigen naam.</p><div class="tabelwrap"><table class="tabel"><tr><th>linie</th><th>cel</th><th>wat doet hij?</th></tr><tr><td>tweede</td><td><b>macrofaag</b> (‘grote eter’)</td><td>sluit een ziekteverwekker in en breekt hem af</td></tr><tr><td>tweede</td><td><b>natural-killercel</b></td><td>doodt een lichaamscel waar een virus in zit</td></tr><tr><td>derde</td><td><b>lymfocyt</b></td><td>deelt zich na contact met de ziekteverwekker en maakt antistoffen</td></tr><tr><td>derde</td><td><b>geheugenlymfocyt</b></td><td>onthoudt de ziekteverwekker, onder meer in de lymfeknopen</td></tr></table></div><p><b>Antistoffen</b> zijn eiwitten. Ze hechten aan de ziekteverwekkers, die daardoor samenklonteren.</p>'},
     {id: 'vwo-immuun', niv: 'vwo', titel: 'Vwo · Immuun', fig: 'grafiek',
       tekst: '<p>Heb je genoeg antistoffen of geheugenlymfocyten tegen een ziekteverwekker, dan ben je <b>immuun</b>: je wordt er niet of bijna niet meer ziek van.</p><p>De antistoffen zelf zijn na enkele maanden uit je bloed verdwenen. De <b>geheugenlymfocyten</b> blijven. Komt hetzelfde virus jaren later terug, dan maken zij heel snel extra veel antistoffen.</p><ul><li>Lymfocyten maken alleen antistoffen tegen <b>lichaamsvreemde</b> deeltjes. Je eigen gezonde cellen herkennen ze aan herkenningsmoleculen op het celmembraan.</li><li>Een <b>vaccin</b> bevat een verzwakte ziekteverwekker of delen ervan, bijvoorbeeld de buitenkant of een stukje RNA.</li><li>Ingespoten antistoffen (zoals antigif) helpen snel, maar beschermen niet lang: je maakt zelf geen geheugenlymfocyten.</li></ul><p class="kader">Bij een <b>allergie</b> reageert je afweer sterk op stoffen die niet schadelijk zijn, zoals stuifmeel (hooikoorts).</p>'}
   ]
@@ -110,10 +110,10 @@ U.forEach(function (o) {
 });
 
 /* ================= twee extra onderwerpen ================= */
-/* ze komen vóór EHBO te staan, zodat de nummers op volgorde blijven */
+/* ze komen vóór EHBO te staan */
 function voegToe(o) { var i = U.map(function (x) { return x.id; }).indexOf('ehbo'); U.splice(i < 0 ? U.length : i, 0, o); }
 voegToe({
-  id: 'donor', niv: 'vwo', nr: '9.7', nrVwo: '9.7', kort: 'Donororganen', titel: 'Verbreding: Donororganen en transplantaties',
+  id: 'donor', niv: 'vwo', kort: 'Donororganen', titel: 'Verbreding: Donororganen en transplantaties',
   leerdoelen: ['uitleggen waardoor een donororgaan kan worden afgestoten.', 'beschrijven hoe orgaandonatie in Nederland is geregeld.', 'uitleggen dat bij een bloedtransfusie bloedgroepbepaling noodzakelijk is.'],
   stappen: [
     {id: 'donororgaan', titel: 'Een orgaan van een ander', fig: 'nieren',
@@ -123,11 +123,11 @@ voegToe({
     {id: 'donorregister', titel: 'Het Donorregister', fig: 'cellen',
       tekst: '<p>In Nederland zijn er te weinig organen. Er staan veel mensen op een wachtlijst.</p><p>Om donatie te bevorderen is er het <b>Donorregister</b>. Vanaf 18 jaar sta je erin. Je vult in of je je organen en weefsels na je dood beschikbaar stelt. Je kunt je keuze altijd veranderen.</p><p>Vanaf je <b>twaalfde</b> kun je al laten vastleggen of je orgaandonor wilt zijn.</p>'},
     {id: 'bloedgroepen', titel: 'Bloedgroepen', fig: 'buis',
-      tekst: '<p>Ook bloed van een ander is lichaamsvreemd. Er zijn vier <b>AB0-bloedgroepen</b>: A, B, AB en 0.</p><p>Bij een <b>bloedtransfusie</b> moet het bloed van de donor passen bij dat van de ontvanger. Daarom is eerst een <b>bloedgroepbepaling</b> nodig.</p><p class="let-op">De tabel met welke bloedgroep bij welke past, staat in je boek (9.7). Die zit niet in dit lab.</p>'}
+      tekst: '<p>Ook bloed van een ander is lichaamsvreemd. Er zijn vier <b>AB0-bloedgroepen</b>: A, B, AB en 0.</p><p>Bij een <b>bloedtransfusie</b> moet het bloed van de donor passen bij dat van de ontvanger. Daarom is eerst een <b>bloedgroepbepaling</b> nodig.</p><p class="let-op">Welke bloedgroep bij welke past, zie je in het lab <a href="../bloedgroepen/">Bloedgroepen en transplantatie</a>.</p>'}
   ]
 });
 voegToe({
-  id: 'dieren', niv: 'vwo', nr: '9.8', nrVwo: '9.8', kort: 'Dieren', titel: 'Verdieping: Bloedsomloop bij dieren',
+  id: 'dieren', niv: 'vwo', kort: 'Dieren', titel: 'Verdieping: Bloedsomloop bij dieren',
   leerdoelen: ['de kenmerken van een open bloedsomloop benoemen en in een figuur aanwijzen.', 'de kenmerken van de enkelvoudige gesloten bloedsomloop van een vis benoemen.', 'de kenmerken van de dubbele gesloten bloedsomloop van amfibieën, reptielen, vogels en zoogdieren benoemen.'],
   stappen: [
     {id: 'open-omloop', titel: 'Open bloedsomloop', fig: 'dieren', opt: {soort: 'open'},
