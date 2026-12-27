@@ -13772,5 +13772,28 @@
       "aardrijkskunde/verdieping/inhoud.js",
       "aardrijkskunde/verdieping/vragen.js"
     ]
+  },
+  {
+    "id": "uitleg-verbeterd-wiskunde-techniek",
+    "publicatiedatum": null,
+    "titel": "Uitleg verbeterd in Procenten en Techniek",
+    "omschrijving": "Bij twee procentuele veranderingen staat nu bij elke pijl de juiste factor. Bij Stoom en warmte, Warmtepomp en koelkast, Lassen en Imaginaire getallen zijn zinnen verbeterd die niet precies klopten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wiskunde en techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2578
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/procentenlab/beeld.js",
+      "wiskunde/imaginaire-getallen.html",
+      "techniek/stoomlab/index.html",
+      "techniek/warmtepomplab/index.html",
+      "techniek/laslab/index.html"
+    ]
   }
 ]
