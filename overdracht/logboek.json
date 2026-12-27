@@ -15517,5 +15517,25 @@
       "aardrijkskunde/grondstof-tot-product/inhoud.js",
       "aardrijkskunde/grondstof-tot-product/uitleghulp.js"
     ]
+  },
+  {
+    "id": "vulkanen-beeldspraak-20261227",
+    "publicatiedatum": null,
+    "titel": "Vulkanen: animaties bij de vergelijkingen",
+    "omschrijving": "Bij de extra uitleg in Vulkanen horen nu elf nieuwe animaties: onder andere een volle koffer, een pan havermout, een vel papier boven een kaars en een luchtbed dat leegloopt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/vulkanen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2475
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/vulkanen/uitleghulp.js",
+      "aardrijkskunde/vulkanen/beeldspraak.js"
+    ]
   }
 ]
