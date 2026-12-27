@@ -1,4 +1,4 @@
-/* Verkeerslab – reageren, remmen en veilig rijden (Nova 4 TL §15.4 en §16.3). Labstijl.
+/* Verkeerslab – reageren, remmen en veilig rijden (vmbo-TL leerjaar 4). Labstijl.
    Het rijmodel, de reactietest, de proeven, het terugkijken en de zeven onderzoeken komen uit de vorige versie.
    Nieuw: tekeningen uit gedeeld/voertuigen.js met een afstandsschaal die bij het voertuig past,
    tweesecondenregel, remtest/wegdek, botsing (kreukelzone, gordel, airbag), veilige snelheid, leerpad en uitleg. */

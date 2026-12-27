@@ -246,6 +246,15 @@ except FileNotFoundError:
 except subprocess.CalledProcessError as e:
     fout('onderdelen.js', 'kan niet gelezen worden (komma of aanhalingsteken vergeten?): ' + e.stderr.strip().splitlines()[-1][:200])
 
+# Geen verwijzingen naar lesmethodes op de site (#2153). Echte examens en teksten in de tekstenbank tellen niet mee.
+METHODE = re.compile(r'\b(?:Nova (?:nask|natuurkunde|scheikunde|\d|H\d|TL|vmbo|gebruikt|noemt)|(?:Naar|Volgens|uit|in) Nova\b|Vivo (?:Biologie|\d)|Explora (?:biologie|bron|§))|\b(?:vwo|havo|vmbo|kgt|TH)-boek\b', re.I)
+for _map, _mappen, _namen in os.walk(ROOT):
+    _mappen[:] = [m for m in _mappen if m not in ('examentrainer', 'tekstenbank', 'three', 'three-r128', 'lib')]
+    for _naam in _namen:
+        if _naam.endswith(('.html', '.js', '.mjs', '.json')):
+            with open(os.path.join(_map, _naam), encoding='utf-8', errors='replace') as _f: _m = METHODE.search(_f.read())
+            if _m: fout(os.path.relpath(os.path.join(_map, _naam), ROOT), f'verwijst naar een lesmethode: "{_m.group(0)}" (noem het leerdoel of het leerjaar)')
+
 if '--rapport' in sys.argv:
     from pathlib import Path
     rapport = Path(sys.argv[sys.argv.index('--rapport')+1])

@@ -3,7 +3,7 @@
    ============================================================ */
 const loadJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-/* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, Nova H2 Stoffen) */
+/* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, onderbouw) */
 const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
 let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
 /* niveau uit de link: ?niveau=onder|vmbo|havo (bijvoorbeeld vanuit Zo leer je dit of de oude Stoffenonderzoekslab-link) */

@@ -1,4 +1,4 @@
-/* Bewegingslab – H15 Bewegingen (Nova 4 TL). Labstijl: Oefenen (leerpad) · Vrij proberen · Uitleg.
+/* Bewegingslab – bewegingen, vmbo-TL leerjaar 4. Labstijl: Oefenen (leerpad) · Vrij proberen · Uitleg.
    Het beeld: een voertuig rijdt over een meetlat; bij elke flits wordt het beeld wit en blijft er een
    "foto" staan (stroboscoop). Onder het beeld groeit het (s,t)-, (v,t)- of (a,t)-diagram mee. */
 import {voertuigDefs, teken, wielHoek, MATEN} from '../../gedeeld/voertuigen.js';

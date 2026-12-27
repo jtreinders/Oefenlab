@@ -15,7 +15,7 @@ const NIETMET=new Set('H He B C N O F Ne Si P S Cl Ar Ge As Se Br Kr Sb Te I Xe 
 const isMetaal=s=>!NIETMET.has(s);
 const EDEL=['He','Ne','Ar','Kr','Xe','Rn'], HALO=['F','Cl','Br','I'];
 const TWEE=[['H','waterstof','g'],['N','stikstof','g'],['O','zuurstof','g'],['F','fluor','g'],['Cl','chloor','g'],['Br','broom','l'],['I','jood','s']];
-/* ionen uit het boek (tabel 1) en de samengestelde ionen */
+/* enkelvoudige ionen en de samengestelde ionen */
 const IONEN=[['Ag',1,'zilverion'],['K',1,'kaliumion'],['Na',1,'natriumion'],['Ba',2,'bariumion'],['Ca',2,'calciumion'],['Cu',2,'koperion'],['Mg',2,'magnesiumion'],['Pb',2,'loodion'],['Sn',2,'tinion'],['Zn',2,'zinkion'],['Al',3,'aluminiumion'],
  ['Fe',2,'ijzer(II)-ion'],['Fe',3,'ijzer(III)-ion'],['Br',-1,'bromide-ion'],['Cl',-1,'chloride-ion'],['F',-1,'fluoride-ion'],['I',-1,'jodide-ion'],['O',-2,'oxide-ion'],['S',-2,'sulfide-ion']];
 const SAMION=[['OH',-1,'hydroxide-ion'],['NO3',-1,'nitraat-ion'],['CO3',-2,'carbonaat-ion'],['SO4',-2,'sulfaat-ion'],['PO4',-3,'fosfaat-ion'],['NH4',1,'ammonium-ion']];
@@ -42,7 +42,7 @@ function psSVG(o={}){ const W=31,H=34,x0=26,y0=26, mode=o.mode||'binas', mark=ne
   return `<svg viewBox="0 0 ${x0+18*W+6} ${y0+7*H+(gh.some(g=>g[1])?22:8)}" role="img" aria-label="periodiek systeem" class="pssvg">${s}${lg}${o.extra||''}</svg>`; }
 const vPS=(o,capt)=>({html:`<div class="svgwrap pswrap">${psSVG(o)}</div>`,cap:capt});
 
-/* ---------- een atoom met kern (protonen blauw, neutronen groen) en elektronenwolk (rood), zoals in het boek ---------- */
+/* ---------- een atoom met kern (protonen blauw, neutronen groen) en elektronenwolk (rood) ---------- */
 function atomSVG({p,n,e,sym=''}){ const N=p+n, rnd=SR(p*31+n*7+3), cx=150, cy=120;
   const kind=[...Array(p).fill('p'),...Array(n).fill('n')]; for(let i=kind.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [kind[i],kind[j]]=[kind[j],kind[i]]; }
   let nuc='', rN;

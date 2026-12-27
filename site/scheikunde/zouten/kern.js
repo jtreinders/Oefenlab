@@ -2,7 +2,7 @@
    Zoutenlab – kern: ionen, oplosbaarheidstabel, namen en formules,
    vergelijkingen, waterzuivering, vlamkleuren en vraaggenerators.
    Geen DOM. Getest met node --test bronnen/tests/zouten.test.mjs.
-   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL, hoofdstuk Zouten.
+   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL over zouten.
    ===================================================================== */
 
 /* ---------- ionen ---------- */

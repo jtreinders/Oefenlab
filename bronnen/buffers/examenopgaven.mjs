@@ -1,4 +1,4 @@
-/** Oorspronkelijke oefencasus, gebaseerd op vaardigheden §17.2; geen boekopgaven overgenomen. */
+/** Oorspronkelijke oefencasus, zelf gemaakt. */
 import {significantGoed,cijfersVan} from '../../site/gedeeld/nakijken.js'; // afrondregel havo/vwo, besluit JT 24-12-2026
 // Bij een molbalans (mmol) geldt de afrondregel alleen als het antwoord zelf geen rond getal is: 100 bij 101 mmol is geen afronding maar een vergeten stap.
 const afgerond=(antwoord,waarde,unit)=>unit!=='pH'&&(unit!=='mmol'||cijfersVan(antwoord)>3)&&significantGoed(antwoord,waarde);
