@@ -15755,5 +15755,26 @@
       "rekenen/rekenen-met-kommagetallen.html",
       "rekenen/negatieve-getallen.html"
     ]
+  },
+  {
+    "id": "hormonen-glucosetest",
+    "publicatiedatum": null,
+    "titel": "Hormonen: zwangerschap en de glucosetest",
+    "omschrijving": "Volg de glucosetolerantietest van Eva, een verzonnen persoon, en vergelijk haar uitslag met de grenzen. Zie wat hormonen uit de placenta doen en waarom er dan meer insuline nodig is. Met nieuwe uitleg en vragen.",
+    "vak": "biologie",
+    "lab": "biologie/hormonen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2495
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/hormonen/zwangerschap.js",
+      "biologie/hormonen/inhoud.js",
+      "biologie/hormonen/vragen.js"
+    ]
   }
 ]
