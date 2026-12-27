@@ -258,10 +258,13 @@ class Configuratie(unittest.TestCase):
                         self.assertIn("github.event_name != 'pull_request'", step['if'])
                         self.assertIn('inputs.browsertests', step['if'])
             self.assertTrue(any(p.startswith('site/') for p in w['on']['pull_request']['paths']))
-        # De twee afzonderlijke hulpmiddelen blijven handmatig en buiten de hostingroute.
-        for naam in ('weerlab-referentiearchief.yml', 'rekenhuis-4d-beoordeling.yml'):
-            self.assertEqual(set(WORKFLOWS[naam]['on']), {'workflow_dispatch'})
         self.assertIn('workflow_call', WORKFLOWS['diagnose-publicatie.yml']['on'])
+
+    def test_stilgevallen_verbinding_breekt_af_in_alle_publicatiecontroles(self):
+        # Nachtrun 27-12-2026: checkout bleef 30 minuten hangen en de publicatie verviel.
+        for naam in ('publiceer-automatisch.yml', 'controle-en-zip.yml', 'rekenlab.yml', 'rekenhuis.yml',
+                     'nask-startlab.yml', 'kwaliteitscontrole.yml'):
+            self.assertEqual(WORKFLOWS[naam]['env'], {'GIT_HTTP_LOW_SPEED_LIMIT': '1', 'GIT_HTTP_LOW_SPEED_TIME': '120'})
 
     def test_geen_dubbele_snellere_bouwchecks_in_main_aanroepen(self):
         commands = []

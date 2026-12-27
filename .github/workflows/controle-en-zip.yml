@@ -37,6 +37,12 @@ concurrency:
   group: controle-en-zip-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
+# Valt de verbinding met GitHub stil, dan breekt git na 2 minuten af en probeert checkout het opnieuw.
+# Zonder dit bleef een job hangen tot de tijdslimiet (nachtrun 27-12-2026).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+
 jobs:
   controle:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
@@ -45,7 +51,7 @@ jobs:
     outputs:
       publicatie: ${{ steps.wijzigingen.outputs.publicatie }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Publicatiewijzigingen herkennen
@@ -65,7 +71,7 @@ jobs:
         run: python3 tools/controleer.py --rapport controlerapport.json
       - name: Controlerapport bewaren
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: controlerapport
           path: controlerapport.json
@@ -85,8 +91,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install 'paramiko==3.5.1' 'PyYAML==6.0.2'
@@ -109,7 +115,7 @@ jobs:
       matrix:
         deel: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/browser
         with:
           versie: 1.47.0
@@ -144,10 +150,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Zip maken van site/
         run: python3 tools/maak-site-zip.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: oefenlab-site-${{ github.sha }}
           path: oefenlab-site.zip

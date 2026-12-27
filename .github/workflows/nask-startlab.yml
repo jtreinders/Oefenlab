@@ -24,13 +24,19 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+# Valt de verbinding met GitHub stil, dan breekt git na 2 minuten af en probeert checkout het opnieuw.
+# Zonder dit bleef een job hangen tot de tijdslimiet (nachtrun 27-12-2026).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+
 jobs:
   leerdoelen-en-browser:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Leerdoelen en overeenstemming bron/site controleren
         timeout-minutes: 3
         run: python3 bronnen/nask-startlab/build.py --check
@@ -50,7 +56,7 @@ jobs:
           python3 bronnen/nask-startlab/tests/browser.py
       - name: Schermafbeeldingen bewaren
         if: failure() && github.event_name != 'pull_request' && inputs.browsertests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nask-startlab-beelden
           path: /tmp/nask-startlab-tests/

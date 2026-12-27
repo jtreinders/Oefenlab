@@ -1,5 +1,7 @@
 # Workflows: inventaris en nieuw proces
 
+> **Bijgewerkt 27-12-2026:** `rekenhuis-4d-beoordeling.yml` en `weerlab-referentiearchief.yml` zijn verwijderd (besluit JT); ze werden niet gebruikt. De tabel hieronder is historisch.
+
 Geïnventariseerd vóór opschoning: alle tien workflows op main `a5f2717` en de eerste versie van PR #439 (`957f7b1`). Op main had de handmatige oude publicatieworkflow nog vijf herbruikbare controleaanroepen; in de eerste PR-versie waren die vervangen door één script dat alle snelle appchecks herhaalde. Alleen `publiceer.yml → diagnose-publicatie.yml` werd in die PR-versie nog als workflowaanroep gebruikt. Onderstaande opschoning verbindt de bestaande appworkflows opnieuw met de ene publicatieroute.
 
 | Bestand | Main vóór deze PR: triggers en aanroepen | Nieuw proces |

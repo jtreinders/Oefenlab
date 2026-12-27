@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: python3 bronnen/toetslab/build.py --check
       - name: Tests van de controle
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: python3 bronnen/vlakke-figuren/build_vf.py --check
   stoffenlab:
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: python3 bronnen/stoffenlab/build.py --check
       - name: Tests van de controle
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: python3 bronnen/weerlab/build.py --check
       - name: Tests van de controle
@@ -93,7 +93,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: python3 bronnen/wiskundelab/bouw.py --check
       - name: Modeltests Rekenen met letters
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: main ophalen (een test vergelijkt met origin/main)
         run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Contracttests van de presentaties
@@ -113,6 +113,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Bron en site vergelijken
         run: PYTHONDONTWRITEBYTECODE=1 python3 bronnen/vergelijkingen/build2.py --check
