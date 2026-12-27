@@ -2,6 +2,8 @@
    Het rijmodel, de reactietest, de proeven, het terugkijken en de zeven onderzoeken komen uit de vorige versie.
    Nieuw: tekeningen uit gedeeld/voertuigen.js met een afstandsschaal die bij het voertuig past,
    tweesecondenregel, remtest/wegdek, botsing (kreukelzone, gordel, airbag), veilige snelheid, leerpad en uitleg. */
+import '../gedeeld/uitleghulp.js';
+import {HULP} from './verkeerslab-uitleghulp.js';
 import {voertuigDefs, teken, omgeving} from '../gedeeld/voertuigen.js';
 import {bijBeeldGereed, landschap, wegmateriaal, rijkVoertuig, crashdecor, crashmuur, crashkooi, crashfiguren} from './verkeerslab-beeld.js';
 
@@ -654,16 +656,16 @@ const STOPGRAFIEK = `<figure style="margin:12px 0">
 </figure>
 <details><summary>Controleer jezelf: wat als je pas na 2 s remt?</summary><p>De reactieafstand is dan 10 × 2 = 20 m. De remweg blijft 10 m bij dezelfde beginsnelheid en remvertraging. De stopafstand wordt 30 m.</p></details>`;
 const WALK = [
-  {t: '1. Van zien tot stilstaan', p: 'Je ziet gevaar. Eerst reageer je: je hersenen verwerken wat je ziet en je voet gaat naar de rem. Al die tijd rijd je even hard door. Daarna rem je af tot je stilstaat.', doe: () => uitlegRit(50, 1, 5)},
-  {t: '2. De reactieafstand', p: 'Tijdens de <b>reactietijd</b> rijd je met constante snelheid. <span class="formule">reactieafstand = v · t<sub>reactie</sub></span> Bij 50 km/h (13,9 m/s) en 1 s reactietijd is dat 13,9 m. Alcohol, drugs, vermoeidheid of je telefoon maken de reactietijd langer.', doe: () => uitlegRit(50, 1, 5)},
-  {t: '3. Van grafiek naar remweg', p: 'Je rijdt 36 km/h = 10 m/s. Je reageert na 1 s en remt daarna gelijkmatig af met 5 m/s². Eerst de remtijd: t = v / a = 10 / 5 = 2 s. De gemiddelde snelheid tijdens het remmen is (10 + 0) : 2 = 5 m/s. Reactieafstand = 10 × 1 = 10 m (rechthoek); remweg = 5 × 2 = 10 m (driehoek). Samen is dat 20 m. Dit is een rekensituatie, geen voorspelling voor elke werkelijke auto.', extra: STOPGRAFIEK, doe: () => uitlegRit(36, 1, 5)},
-  {t: '4. Stopafstand en snelheid', p: '<span class="formule">stopafstand = reactieafstand + remweg</span> Bij dezelfde reactietijd en remvertraging: verdubbel je de snelheid van 50 naar 100 km/h, dan wordt de reactieafstand 2 keer en de remweg 4 keer zo groot.', doe: () => uitlegRit(100, 1, 5)},
-  {t: '5. Afstand houden', p: 'De <b>tweesecondenregel</b>: tussen het moment dat je voorligger een paal passeert en het moment dat jij dat doet, zitten minstens twee seconden. Hoe sneller je rijdt, hoe meer meter dat is.', doe: () => { zetDeel('twee', true); $('tv').value = 100; $('td').value = 40; tweeLabels(); tweeStart(); }},
-  {t: '6. Veilige snelheid en APK', p: 'Een veilige snelheid hangt af van het <b>soort weg</b>, het <b>andere verkeer</b> en de <b>omstandigheden</b>. Bij de APK controleert de garage de banden (grip) en de remmen: de remvertraging moet minstens <b>5,8 m/s²</b> zijn. Op ijzel remt de auto veel slechter.', doe: () => { zetDeel('apk', true); $('aweg').value = '1'; apkStart(); }},
-  {t: '7. Kreukelzone en kooi', p: 'De voor- en achterkant van een auto vervormen bij een botsing: de <b>kreukelzone</b>. Zo wordt de ‘remweg’ bij de botsing langer en de kracht kleiner. De <b>kooiconstructie</b> om de inzittenden vervormt juist niet.', doe: () => { zetDeel('botsing', true); $('bkreukel').checked = true; $('bgordel').checked = true; $('bairbag').checked = true; botsStart(); }},
-  {t: '8. Gordel en airbag', p: 'Zonder gordel schiet je naar voren en klap je tegen het stuur: je remt af over een paar centimeter. De <b>gordel</b> en de <b>airbag</b> laten je zo geleidelijk mogelijk afremmen en verdelen de kracht over je lichaam. <span class="formule">F = m · a</span>', doe: () => { zetDeel('botsing', true); $('bgordel').checked = false; $('bairbag').checked = false; botsStart(); }},
-  {vwo: true, t: 'Vwo 3: botsingstijd', p: 'Bij een botsing verandert de snelheid in heel korte tijd. De gemiddelde kracht is <span class="formule">F = m · Δv / Δt</span>. De massa en de snelheidsverandering liggen vast. Een kreukelzone, gordel, airbag of vangnet maakt <b>Δt</b> groter, dus de kracht kleiner. Een helm doet twee dingen: het schuim maakt Δt groter en de schaal verdeelt de kracht over een groter oppervlak, zodat de druk <span class="formule">p = F / A</span> kleiner wordt.', doe: () => uitlegRit(50, 1, 5)},
-  {vwo: true, t: 'Vwo 3: remweg met v²', p: 'Combineer de stappen van de remweg: remweg = v<sub>gem</sub> · t = (v / 2) · (v / a). Dat geeft <span class="formule">remweg = v² / (2a)</span>. Twee keer zo snel: vier keer zo’n lange remweg. Drie keer zo snel: negen keer.', doe: () => uitlegRit(100, 1, 5)},
+  {id: 'zien-stilstaan', t: '1. Van zien tot stilstaan', p: 'Je ziet gevaar. Eerst reageer je: je hersenen verwerken wat je ziet en je voet gaat naar de rem. Al die tijd rijd je even hard door. Daarna rem je af tot je stilstaat.', doe: () => uitlegRit(50, 1, 5)},
+  {id: 'reactieafstand', t: '2. De reactieafstand', p: 'Tijdens de <b>reactietijd</b> rijd je met constante snelheid. <span class="formule">reactieafstand = v · t<sub>reactie</sub></span> Bij 50 km/h (13,9 m/s) en 1 s reactietijd is dat 13,9 m. Alcohol, drugs, vermoeidheid of je telefoon maken de reactietijd langer.', doe: () => uitlegRit(50, 1, 5)},
+  {id: 'grafiek-remweg', t: '3. Van grafiek naar remweg', p: 'Je rijdt 36 km/h = 10 m/s. Je reageert na 1 s en remt daarna gelijkmatig af met 5 m/s². Eerst de remtijd: t = v / a = 10 / 5 = 2 s. De gemiddelde snelheid tijdens het remmen is (10 + 0) : 2 = 5 m/s. Reactieafstand = 10 × 1 = 10 m (rechthoek); remweg = 5 × 2 = 10 m (driehoek). Samen is dat 20 m. Dit is een rekensituatie, geen voorspelling voor elke werkelijke auto.', extra: STOPGRAFIEK, doe: () => uitlegRit(36, 1, 5)},
+  {id: 'stop-snelheid', t: '4. Stopafstand en snelheid', p: '<span class="formule">stopafstand = reactieafstand + remweg</span> Bij dezelfde reactietijd en remvertraging: verdubbel je de snelheid van 50 naar 100 km/h, dan wordt de reactieafstand 2 keer en de remweg 4 keer zo groot.', doe: () => uitlegRit(100, 1, 5)},
+  {id: 'afstand-houden', t: '5. Afstand houden', p: 'De <b>tweesecondenregel</b>: tussen het moment dat je voorligger een paal passeert en het moment dat jij dat doet, zitten minstens twee seconden. Hoe sneller je rijdt, hoe meer meter dat is.', doe: () => { zetDeel('twee', true); $('tv').value = 100; $('td').value = 40; tweeLabels(); tweeStart(); }},
+  {id: 'veilige-snelheid', t: '6. Veilige snelheid en APK', p: 'Een veilige snelheid hangt af van het <b>soort weg</b>, het <b>andere verkeer</b> en de <b>omstandigheden</b>. Bij de APK controleert de garage de banden (grip) en de remmen: de remvertraging moet minstens <b>5,8 m/s²</b> zijn. Op ijzel remt de auto veel slechter.', doe: () => { zetDeel('apk', true); $('aweg').value = '1'; apkStart(); }},
+  {id: 'kreukelzone', t: '7. Kreukelzone en kooi', p: 'De voor- en achterkant van een auto vervormen bij een botsing: de <b>kreukelzone</b>. Zo wordt de ‘remweg’ bij de botsing langer en de kracht kleiner. De <b>kooiconstructie</b> om de inzittenden vervormt juist niet.', doe: () => { zetDeel('botsing', true); $('bkreukel').checked = true; $('bgordel').checked = true; $('bairbag').checked = true; botsStart(); }},
+  {id: 'gordel', t: '8. Gordel en airbag', p: 'Zonder gordel schiet je naar voren en klap je tegen het stuur: je remt af over een paar centimeter. De <b>gordel</b> en de <b>airbag</b> laten je zo geleidelijk mogelijk afremmen en verdelen de kracht over je lichaam. <span class="formule">F = m · a</span>', doe: () => { zetDeel('botsing', true); $('bgordel').checked = false; $('bairbag').checked = false; botsStart(); }},
+  {id: 'botsingstijd', vwo: true, t: 'Vwo 3: botsingstijd', p: 'Bij een botsing verandert de snelheid in heel korte tijd. De gemiddelde kracht is <span class="formule">F = m · Δv / Δt</span>. De massa en de snelheidsverandering liggen vast. Een kreukelzone, gordel, airbag of vangnet maakt <b>Δt</b> groter, dus de kracht kleiner. Een helm doet twee dingen: het schuim maakt Δt groter en de schaal verdeelt de kracht over een groter oppervlak, zodat de druk <span class="formule">p = F / A</span> kleiner wordt.', doe: () => uitlegRit(50, 1, 5)},
+  {id: 'remweg-v2', vwo: true, t: 'Vwo 3: remweg met v²', p: 'Combineer de stappen van de remweg: remweg = v<sub>gem</sub> · t = (v / 2) · (v / a). Dat geeft <span class="formule">remweg = v² / (2a)</span>. Twee keer zo snel: vier keer zo’n lange remweg. Drie keer zo snel: negen keer.', doe: () => uitlegRit(100, 1, 5)},
 ];
 const WL = () => VWO ? WALK : WALK.filter(w => !w.vwo);
 let W = 0, speelAlles = null;
@@ -672,13 +674,17 @@ function renderUitleg() {
   const w = WL()[W];
   $('dyn').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wprog">Stap ${W + 1} van ${WL().length}<span class="wdots">${WL().map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p>${w.extra || ''} </div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WL().length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WL().length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(); WL()[W].doe(); caption(WL()[W].t.replace(/^\d+\. /, ''), 'Het beeld speelt de situatie af.'); };
   $('wvor').onclick = () => ga(W - 1); $('wvol').onclick = () => ga(W + 1);
   $('dyn').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('wspeel').onclick = () => { ga(0); const door = () => { if (W < WL().length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 12000); }; door(); };
+  UitlegHulp.koppel({gaNaar: id => { const i = WL().findIndex(x => x.id === id); if (i >= 0) ga(i); }});
 }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight' && W < WL().length - 1) $('wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('wvor').click(); });
+/* Afspelen stopt zodra je een hulpknop opent: dan kun je rustig lezen. */
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelAlles); });
 
 /* ---------- knoppen van de rit ---------- */
 $('start').onclick = start; $('reset').onclick = () => { animStop(); if (deel === 'remmen' || deel === 'veilig') reset(); else zetDeel(deel); }; $('pause').onclick = pause; $('replay').onclick = replay;
@@ -709,7 +715,9 @@ document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
 { const m = /^#niveau(\d+)$/.exec(location.hash || ''), tabUrl = new URLSearchParams(location.search).get('tab');
   let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
   zetNiv((m && +m[1] > 10) || /^vwo/.test(qn) ? 'vwo' : (qn === 'tl' || qn === 'vmbo' ? 'tl' : lees('niveau', 'tl')), false);
-  if (m && LEVELS.some(l => l.id === +m[1])) { kiesTab('oefen'); startRonde(+m[1]); }
+  const terugId = UitlegHulp.hervat(), stap = WALK.find(x => x.id === terugId);   // terug van een ander lab, bij dezelfde stap (één keer lezen: hervat() wist zichzelf)
+  if (stap) { if (stap.vwo && !VWO) zetNiv('vwo', false); W = WL().indexOf(stap); kiesTab('uitleg'); }
+  else if (m && LEVELS.some(l => l.id === +m[1])) { kiesTab('oefen'); startRonde(+m[1]); }
   else kiesTab(['oefen', 'vrij', 'uitleg'].includes(tabUrl) ? tabUrl : 'vrij'); }
 window.Verkeerslab = {physics, getScene: () => ({...scene3d}), getResult: () => lastResult ? JSON.parse(JSON.stringify(lastResult)) : null, getState: () => ({running: !!run, paused: run?.paused || false, signal: run?.signalT !== null && !!run, reacted: run?.r !== null && !!run, attempts: [...attempts]}), kiesTab, zetDeel, toestand: () => ({TAB, deel, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), botsWaarden, MAAK};
 window.Verkeerslab.oefen = () => Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)};
