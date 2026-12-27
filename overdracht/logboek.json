@@ -15755,5 +15755,26 @@
       "rekenen/rekenen-met-kommagetallen.html",
       "rekenen/negatieve-getallen.html"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij machten, schatten en meten",
+    "omschrijving": "Bij Machten, wortels en grote getallen, Schatten en rekenmachine en Meten en eenheden laat elk voorbeeld nu zien wat er gebeurt: hokjes groeien, een kan loopt vol en een komma springt over de cijfers. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals een bacterie die zich deelt en leerlingen die in busjes stappen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2494
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/machten-wortels.html",
+      "rekenen/schatten-rekenmachine.html",
+      "rekenen/meten.html"
+    ]
   }
 ]

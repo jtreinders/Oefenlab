@@ -83,9 +83,11 @@ export default {
   uitleg: 'Lees eerst af hoe groot één schaalstap is. Een aflezing is afgerond op die stap. De echte waarde kan dus een halve stap lager of hoger liggen. Heeft het meetinstrument zelf ook een fout? Dan tel je die er nog bij.',
   voorbeeld: 'Een weegschaal heeft stappen van 0,5 g. Je leest 13 g af. Het instrument zelf kan 0,3 g afwijken. Tussen welke waarden ligt het echte gewicht?',
   stappen: [
-   'Een halve stap is 0,5 : 2 = 0,25 g. Door afronden ligt de waarde tussen 12,75 g en 13,25 g.',
-   'De instrumentfout van 0,3 g komt daar nog bij.',
-   'Het echte gewicht ligt tussen 12,45 g en 13,55 g.'
+   'Kijk hoe groot één stap van de schaal is: 0,5 g.',
+   'De weegschaal kiest het dichtstbijzijnde streepje. De echte waarde kan dus een halve stap lager of hoger zijn: 0,5 : 2 = 0,25 g.',
+   'Door het afronden ligt de waarde tussen 12,75 g en 13,25 g.',
+   'Het instrument zelf kan ook nog 0,3 g afwijken. Dat komt er aan beide kanten bij.',
+   '12,75 − 0,3 = 12,45 en 13,25 + 0,3 = 13,55. Het echte gewicht ligt tussen 12,45 g en 13,55 g.'
   ],
   valkuil: 'De afrondfout is een halve stap, geen hele stap. En vergeet de aparte instrumentfout niet.',
   oefenen: 'Je bepaalt de schaalstap en leest een waarde af. Op hogere niveaus bereken je de grenzen van de echte waarde, of hoe groot de fouten samen mogen zijn.',

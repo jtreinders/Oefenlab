@@ -34,36 +34,6 @@ const drie = [[180,200],[380,200],[233,53]];
 
 export default {
  // ---- Meten en eenheden ----
- 'rk.m.001': [
-  {items:[tekst('v','Hoeveel water past in een kan?'), bord(['Wat wil je weten?'], 1, {grootte:24, y:110})]},
-  {items:[tekst('v','Wat wil je weten?'), bord([['','hoeveel erin past','']], 1, {grootte:24, y:110})]},
-  {items:[tekst('v','De grootheid is inhoud'), bord(['hoeveel erin past', ['grootheid: ','inhoud','']], 2, {grootte:24, y:100})]},
-  {items:[tekst('v','De eenheid: liter of milliliter'), bord(['hoeveel erin past', 'grootheid: inhoud', ['eenheid: ','liter (L) of mL','']], 3, {grootte:24, y:90})]}
- ],
- 'rk.m.002': [
-  {items:[tekst('v','Hoe lang is de gang?'), lijn('l',{min:0,max:14,stappen:14,labels:[0,2,4,6,8,10,12,14].map(v => ({v,t:v + ' m'}))})]},
-  {items:[tekst('v','1 grote stap ≈ 1 meter'), lijn('l',{min:0,max:14,stappen:14,labels:[0,2,4,6,8,10,12,14].map(v => ({v,t:v + ' m'})),sprongen:[{van:0,naar:1,aantal:1,t:'1 stap'}]})]},
-  {items:[tekst('v','Tel 12 grote stappen'), lijn('l',{min:0,max:14,stappen:14,labels:[0,2,4,6,8,10,12,14].map(v => ({v,t:v + ' m'})),sprongen:[{van:0,naar:12,aantal:12,t:'12 stappen'}]})]},
-  {items:[tekst('v','De gang is ongeveer 12 meter'), lijn('l',{min:0,max:14,stappen:14,labels:[0,2,4,6,8,10,12,14].map(v => ({v,t:v + ' m'})),punten:[{v:12,t:'≈ 12 m'}],sprongen:[{van:0,naar:12,aantal:12}]})]}
- ],
- 'rk.m.008': [
-  {items:[tekst('v','Welke waarde wijst de pijl aan?'), lijn('l',{min:20,max:30,stappen:5,labels:[{v:20,t:'20 mL'},{v:30,t:'30 mL'}],punten:[{v:26,t:'?'}]})]},
-  {items:[tekst('v','Van 20 naar 30 zijn 5 ruimtes'), lijn('l',{min:20,max:30,stappen:5,labels:[{v:20,t:'20 mL'},{v:30,t:'30 mL'}],punten:[{v:26,t:'?'}],sprongen:[{van:20,naar:30,aantal:5}]})]},
-  {items:[tekst('v','Eén stap = 10 : 5 = 2 mL'), lijn('l',{min:20,max:30,stappen:5,labels:[{v:20,t:'20'},{v:22,t:'22'},{v:24,t:'24'},{v:26,t:'26'},{v:28,t:'28'},{v:30,t:'30'}],punten:[{v:26,t:'?'}],sprongen:[{van:20,naar:22,aantal:1,t:'+2'}]})]},
-  {items:[tekst('v','20 + 3 × 2 = 26 mL'), lijn('l',{min:20,max:30,stappen:5,labels:[{v:20,t:'20'},{v:22,t:'22'},{v:24,t:'24'},{v:26,t:'26'},{v:28,t:'28'},{v:30,t:'30'}],punten:[{v:26,t:'26 mL'}],sprongen:[{van:20,naar:26,aantal:3}]})]}
- ],
- 'rk.m.010': [
-  {items:[tekst('v','Afgelezen: 13 g, stappen van 0,5 g'), lijn('l',{min:12,max:14,stappen:4,labels:[{v:12,t:'12'},{v:12.5,t:'12,5'},{v:13,t:'13'},{v:13.5,t:'13,5'},{v:14,t:'14'}],punten:[{v:13,t:'13 g'}]})]},
-  {items:[tekst('v','Een halve stap: tussen 12,75 en 13,25'), lijn('l',{min:12,max:14,stappen:4,labels:[{v:12,t:'12'},{v:13,t:'13'},{v:14,t:'14'}],punten:[{v:12.75,t:'12,75'},{v:13.25,t:'13,25'}]})]},
-  {items:[tekst('v','De instrumentfout 0,3 g komt erbij'), lijn('l',{min:12,max:14,stappen:4,labels:[{v:12,t:'12'},{v:13,t:'13'},{v:14,t:'14'}],punten:[{v:12.45,t:'12,45'},{v:13.55,t:'13,55'}]})]},
-  {items:[tekst('v','Het echte gewicht ligt hiertussen'), lijn('l',{min:12,max:14,stappen:4,labels:[{v:12,t:'12'},{v:13,t:'13'},{v:14,t:'14'}],punten:[{v:12.45,t:'12,45'},{v:13.55,t:'13,55'}],sprongen:[{van:12.45,naar:13.55,aantal:1,t:'1,1 g breed'}]})]}
- ],
- 'rk.m.041': [
-  {items:[tekst('v','Twee afspraken voor opslag'), bord(['8 KiB of 8 kB?'], 1, {grootte:24, y:110})]},
-  {items:[tekst('v','Binair: 1 KiB = 1024 B'), bord([['1 KiB = ','1024',' B'], '1 kB = 1000 B'], 1, {grootte:24, y:100})]},
-  {items:[tekst('v','Decimaal: 1 kB = 1000 B'), bord(['1 KiB = 1024 B', ['1 kB = ','1000',' B']], 2, {grootte:24, y:100})]},
-  {items:[tekst('v','8 KiB is meer dan 8 kB'), bord(['1 KiB = 1024 B', '1 kB = 1000 B', ['8 KiB = ','8192 B',' > 8000 B']], 3, {grootte:24, y:90})]}
- ],
  // ---- Maten omrekenen ----
  'rk.m.003': omreken('dm', 'cm', '10', '16', '160', 'één stap kleiner, × 10', '160 cm − 80 cm = 80 cm'),
  'rk.m.004': omreken('g', 'mg', '1000', '16', '16 000', '× 1000', '16 000 mg − 8000 mg = 8000 mg'),
