@@ -30,7 +30,7 @@ TOETSLAB.add({
  {id:'crv05',rtti:'T2',ld:'mol',type:'mc',q:'Hoeveel H-atomen zitten er in 3,0 mol water? Nₐ = 6,02·10²³ mol⁻¹.',opts:['3,6·10²⁴','1,8·10²⁴','5,4·10²⁴','6,0'],a:0,uitleg:'3,0 × 6,02·10²³ = 1,8·10²⁴ moleculen; elk molecuul heeft 2 H-atomen: 3,6·10²⁴.'},
 
  /* ---------- dichtheid ---------- */
- {id:'crv06',rtti:'T1',ld:'dichtheid',type:'getal',q:'Hoeveel mol is 50,0 mL methanol? ρ = 0,79 g mL⁻¹, M = 32,04 g mol⁻¹.',a:1.23,tol:.02,eenheid:'mol',fouten:[[1.56,'Je hebt het volume als massa gebruikt. Reken eerst met ρ om naar gram.']],uitleg:'m = 0,79 × 50,0 = 39,5 g; n = 39,5 : 32,04 = 1,2 mol.'},
+ {id:'crv06',rtti:'T1',ld:'dichtheid',type:'getal',q:'Hoeveel mol is 50,0 mL methanol? ρ = 0,79 g mL⁻¹, M = 32,04 g mol⁻¹.',a:1.23,tol:.04,eenheid:'mol',fouten:[[1.56,'Je hebt het volume als massa gebruikt. Reken eerst met ρ om naar gram.']],uitleg:'m = 0,79 × 50,0 = 39,5 g; n = 39,5 : 32,04 = 1,23 mol; in twee significante cijfers 1,2 mol.'},
  {id:'crv07',rtti:'R',ld:'dichtheid',type:'koppel',q:'Koppel de stap in het rekenschema aan de bewerking.',paren:[['volume → massa','× ρ'],['massa → chemische hoeveelheid',': M'],['chemische hoeveelheid → aantal deeltjes','× Nₐ'],['chemische hoeveelheid → molariteit',': V(oplossing)']],uitleg:'Terug ga je met de omgekeerde bewerking.'},
 
  {id:'crv24',rtti:'T1',ld:'dichtheid',type:'getal',q:'Hoeveel mL ethanol moet je afmeten voor 0,50 mol ethanol? M = 46,07 g mol⁻¹, ρ = 0,80 g mL⁻¹.',a:28.8,tol:.5,eenheid:'mL',fouten:[[18.4,'Delen door ρ, niet vermenigvuldigen: V = m : ρ.']],ftag:'omgekeerd',uitleg:'m = 0,50 × 46,07 = 23,0 g; V = 23,0 : 0,80 = 29 mL.'},
@@ -56,7 +56,7 @@ TOETSLAB.add({
 
  /* ---------- overmaat ---------- */
  {id:'crv21',rtti:'T2',ld:'overmaat',type:'mc',q:'2 Mg + O₂ → 2 MgO. Je laat 12,0 g Mg (M = 24,31) reageren met 12,0 g O₂ (M = 32,00). Welke stof is in overmaat?',opts:['O₂','Mg','Geen van beide: de massa’s zijn gelijk.','MgO'],a:0,ftag:{1:'molverhouding',2:'molverhouding'},uitleg:'0,494 mol Mg heeft 0,247 mol O₂ nodig. Er is 0,375 mol O₂: zuurstof is in overmaat.'},
- {id:'crv22',rtti:'T2',ld:'overmaat',type:'getal',q:'Bij de reactie van vraag hierboven (12,0 g Mg en 12,0 g O₂): hoeveel gram zuurstof blijft over?',a:4.10,tol:.05,eenheid:'g',uitleg:'Nodig: 0,247 mol O₂ = 7,90 g. Over: 12,0 − 7,90 = 4,10 g.'},
+ {id:'crv22',rtti:'T2',ld:'overmaat',type:'getal',q:'2 Mg + O₂ → 2 MgO. Je laat 12,0 g Mg (M = 24,31 g mol⁻¹) reageren met 12,0 g O₂ (M = 32,00 g mol⁻¹). Al het magnesium reageert. Hoeveel gram zuurstof blijft over?',a:4.10,tol:.05,eenheid:'g',uitleg:'12,0 : 24,31 = 0,494 mol Mg. Nodig: 0,247 mol O₂ = 7,90 g. Over: 12,0 − 7,90 = 4,10 g.'},
  {id:'crv23',rtti:'I',ld:'overmaat',type:'mc',q:'Waarom doet een fabriek vaak een goedkope beginstof in overmaat?',opts:['Dan reageert de dure beginstof zo volledig mogelijk.','Dan ontstaat er meer product dan de molverhouding toelaat.','Dan is er geen reactievergelijking nodig.','Dan verloopt de reactie zonder energie.'],a:0,uitleg:'De stof in ondermaat bepaalt hoeveel product ontstaat. Die wil je helemaal laten reageren.'},
  ],
 });

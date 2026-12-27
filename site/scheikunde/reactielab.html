@@ -121,6 +121,29 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
   body:has(#left .prompt) .shelfrow .lbl{display:none}
   body:has(#left .prompt) .tile .tadd svg{width:34px;height:26px}
 }
+/* Fietsenfabriek: introductie vóór de gewone uitleg, eigen tweekolomskaart. */
+#fabriek{margin:0 0 16px}
+#fabriek>summary{cursor:pointer;min-height:44px;font-weight:700;display:list-item;padding:6px 0}
+.ff-content{display:grid;gap:12px}
+.ff-head,.ff-steps,.ff-picture-labels{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ff-head{justify-content:space-between}
+.ff-head h2,#fabriek h3,#fabriek p{margin:0}
+.ff-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.ff-work,.ff-picture{display:grid;gap:10px;min-width:0}
+.ff-picture{border:1px solid var(--line);border-radius:10px;padding:12px}
+.ff-picture-labels{justify-content:space-around;flex-wrap:nowrap}
+.ff-svg{display:block;width:100%;height:auto}
+.ff-coef{display:grid;grid-template-columns:minmax(0,1fr) 44px 2em 44px;gap:5px;align-items:center;margin:5px 0}
+.ff-coef output{font-weight:700;text-align:center;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.ff-table caption{text-align:left;padding:.4em 0}
+.ff-table tbody th{font-weight:700;text-transform:none;font-size:.95rem;color:var(--ink)}
+.ff-table td,.ff-table th{padding:5px 6px}
+.ff-result{border-left:4px solid var(--vak);padding:8px 10px;background:var(--wash);border-radius:6px}
+.ff-good{border-left-color:var(--good)}
+.ff-hint summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700;color:var(--vak)}
+.ff-alt{font-weight:700;text-align:center}
+.ff-transfer{border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:880px){.ff-grid{grid-template-columns:minmax(0,1fr);gap:12px}.ff-picture{order:-1;padding:8px}.ff-steps .chipbtn{min-height:44px}.ff-head .btn{width:auto}.ff-table th,.ff-table td{padding:4px}.ff-table th{font-size:.77rem}.ff-picture-labels{font-size:.9rem}}
 </style>
 
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script><script src="../gedeeld/onderwijsvisie.js" defer></script>
@@ -137,6 +160,7 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
     </nav>
     <a class="leren-link" href="../leren/index.html?lab=reactielab">Zo leer je dit</a>
   </header>
+  <details class="card" id="fabriek" open hidden></details>
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Moleculen van de reactie">
@@ -182,6 +206,7 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
 </script>
 <script type="module">
 import { HULP } from './reactielab-uitleghulp.js';
+import { startFabriek } from './reactielab-fabriek.js';
 import { EL_NAAM as EL_NAME, STOF, lesReactiebank } from "../gedeeld/chemiegegevens.js";
 
 /* ============================================================
@@ -1293,7 +1318,8 @@ function rlWalkSteps(rx){
 }
 
 /* ---------- tabbladen en knoppen ---------- */
-function render(){ document.body.classList.toggle('tab-verken',tab==='verken'); updatePlayBtn(); const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+const FABRIEK=startFabriek(document.getElementById('fabriek'),()=>document.getElementById('walk')?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}));
+function render(){ if(tab==='uitleg') FABRIEK.toon(!uitlegCustom); else FABRIEK.verberg(); document.body.classList.toggle('tab-verken',tab==='verken'); updatePlayBtn(); const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); render(); if(t==='oefen'&&Q) wireAfterTab(); };
 function wireAfterTab(){}
@@ -1311,7 +1337,7 @@ st.addEventListener('drop',e=>{ e.preventDefault(); st.classList.remove('drop');
 Stage.init();
 const terugBij=UitlegHulp.hervat(); if(terugBij) tab='uitleg';   // terug van een ander lab
 document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+tab));
-render(); if(terugBij) WALK.naar(terugBij);
+render(); if(terugBij){ FABRIEK.toon(false); WALK.naar(terugBij); }
 let startMode='2d'; try{ if(localStorage.getItem('reactielab-modus')==='3d') startMode='3d'; }catch(e){}
 Stage.setMode(startMode);
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{Stage.play(()=>updatePlayBtn());}};

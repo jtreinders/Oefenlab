@@ -15,7 +15,7 @@ TOETSLAB.add({
  },
  leerdoelen:[
   {id:'eig',t:'Je kunt enkele gemeenschappelijke eigenschappen van metalen noemen.',lab:LAB},
-  {id:'edel',t:'Je kunt edelmetalen, onedele en zeer onedele metalen en hun belangrijkste eigenschappen noemen.',lab:LAB},
+  {id:'edel',t:'Je kunt edelmetalen, halfedele, onedele en zeer onedele metalen en hun belangrijkste eigenschappen noemen.',lab:LAB},
   {id:'legering',t:'Je kunt enkele legeringen, hun samenstelling en eigenschappen noemen en rekenen met karaat.',lab:LAB},
   {id:'zwaar',t:'Je kunt enkele zware metalen en hun schadelijke effecten noemen.',lab:LAB},
   {id:'corrosie',t:'Je kunt uitleggen wat corrosie is.',lab:LAB},
@@ -38,7 +38,7 @@ TOETSLAB.add({
  {id:'me04',rtti:'T1',ld:'eig',type:'jo',q:'Juist of onjuist?',rij:[['Metalen zijn vervormbaar.',true],['Een pan is van metaal omdat metaal warmte goed geleidt.',true],['Metalen geleiden geen warmte.',false]],uitleg:'Metalen zijn vervormbaar en geleiden stroom en warmte.'},
 
  /* ---------- edel ---------- */
- {id:'me05',rtti:'R',ld:'edel',type:'mm',q:'Welke metalen zijn edelmetalen? Kies alle goede antwoorden.',opts:['goud','zilver','platina','ijzer','natrium'],a:[0,1,2],uitleg:'Edelmetalen reageren niet met lucht en water: goud, zilver en platina.'},
+ {id:'me05',rtti:'R',ld:'edel',type:'mm',q:'Welke metalen zijn edelmetalen? Kies alle goede antwoorden.',opts:['goud','zilver','platina','ijzer','natrium'],a:[0,1,2],uitleg:'Edelmetalen reageren niet met lucht en water: goud, zilver en platina. Koper en kwik zijn halfedel: ze worden maar langzaam aangetast.'},
  {id:'me06',rtti:'R',ld:'edel',type:'mc',q:'Wanneer noem je een metaal onedel?',opts:['Als het wordt aangetast door zuurstof en water.','Als het goedkoop is.','Als het zacht is.','Als het geen stroom geleidt.'],a:0,uitleg:'Een onedel metaal reageert met zuurstof en water, zoals ijzer.'},
  {id:'me07',rtti:'T1',ld:'edel',type:'mc',q:'Natrium wordt onder een laagje olie bewaard. Waarom?',opts:['Natrium is zeer onedel en reageert heftig met water en zuurstof.','Natrium is een edelmetaal.','Olie maakt natrium harder.','Natrium smelt anders.'],a:0,uitleg:'Zeer onedele metalen reageren heftig met water; de olie sluit het af.'},
  {id:'me08',rtti:'T1',ld:'edel',type:'mc',q:'Waarom vind je goud soms als klompjes in een rivier, maar ijzer nooit als zuiver metaal?',opts:['Goud is edel en reageert niet; ijzer is onedel en zit in verbindingen zoals ijzeroxide.','Goud is lichter dan ijzer.','IJzer lost op in rivierwater.','Er is meer goud dan ijzer op aarde.'],a:0,uitleg:'Onedele metalen vind je als verbinding (erts), edele metalen soms als element.'},
