@@ -75,10 +75,10 @@ function welkeScript(box){
     if(stage>=3)an.grp.forEach(function(g,i){if(g)F.ticks(ps[i],ps[(i+1)%4],g)});
     if(stage>=4){var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=EX[k][0]}}
   var ID=[['vf-herken-ruit-paren','vf-herken-ruit-recht','vf-herken-ruit-lang','vf-herken-ruit-naam'],['vf-herken-trapezium-paren','vf-herken-trapezium-recht','vf-herken-trapezium-lang','vf-herken-trapezium-naam'],['vf-herken-vlieger-paren','vf-herken-vlieger-recht','vf-herken-vlieger-lang','vf-herken-vlieger-naam']];
-  var steps=[];EX.forEach(function(e,k){var an=analyse(e[1].map(function(q){return P(q[0],q[1])}),{ta:1,tl:0.02}),np=an.pars.length,nr=an.right.filter(Boolean).length,eq=an.grp.filter(Boolean).length;
+  var steps=[];EX.forEach(function(e,k){var an=analyse(e[1].map(function(q){return P(q[0],q[1])}),{ta:1,tl:0.02}),np=an.pars.length,nr=an.right.filter(Boolean).length,eq=an.grp.filter(Boolean).length,ng=new Set(an.grp.filter(Boolean)).size;
     steps.push({id:ID[k][0],t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
     steps.push({id:ID[k][1],t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
-    steps.push({id:ID[k][2],t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
+    steps.push({id:ID[k][2],t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4&&ng===1?'alle vier.':eq===4?'twee paar.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
     steps.push({id:ID[k][3],t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
   Script(box,{delay:3600,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.8,x1:5.8,y0:-0.8,y1:3.6,maxW:480,title:'Vierhoek die je stap voor stap herkent'});show(0,0)},
     steps:[{id:'vf-herken-start',t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{id:'vf-herken-nieuw-1',t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{id:'vf-herken-nieuw-2',t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});

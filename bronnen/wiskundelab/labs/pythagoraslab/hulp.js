@@ -91,7 +91,7 @@ const HULP={
   'ruimte-grondvlak':{geen:'gewone Pythagoras in een rechthoek; het beeld toont de streep'},
   'ruimte-lichaam':{
     snap:`<p>Waar zit die <b>tweede</b> rechte hoek? In de tekening lijkt hij scheef. Denk aan een paal die rechtop op een vloer staat. Welke streep je ook over de vloer trekt: de paal staat er altijd loodrecht op.</p><div data-uh-anim="py-paal"></div>`},
-  'fout-aftrekken':{geen:'wacht op JT: twijfelpunt in de gewone uitleg (#2516)'},
+  'fout-aftrekken':{geen:'fout en goed staan naast elkaar; aftrekken wordt uitgelegd bij Rechthoekszijde'},
   'fout-wortel':{geen:'fout en goed staan naast elkaar; de wortel wordt uitgelegd bij Schuine zijde'},
   'fout-optellen':{
     snap:`<p>Waarom mag je de zijden niet optellen? Dan loop je <b>om</b>. De schuine zijde is de weg die afsnijdt, en die is altijd korter. Alleen de <b>kwadraten</b> mag je optellen.</p><div data-uh-anim="py-gras"></div>`},

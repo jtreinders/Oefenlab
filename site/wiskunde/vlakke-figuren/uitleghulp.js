@@ -114,7 +114,7 @@
       snap: `<p>Hoe kan een vierkant ook een rechthoek zijn? Denk aan een <b>labrador</b>. Dat is ook een hond, en ook een dier. Toch zeg je labrador, want die naam vertelt het meest.</p>
 <p>Een vierkant heeft vier rechte hoeken. Dus is het een rechthoek. Maar het heeft nog iets extra's: vier gelijke zijden.</p>${anim('vf-dozen')}`
     },
-    'vf-fam-gewoon': { geen: 'noemt alleen het begin' }, 'vf-fam-trapezium': { geen: WACHT }, 'vf-fam-gelijkbenig': { geen: WACHT }, 'vf-fam-rechthoekig': { geen: BEELD },
+    'vf-fam-gewoon': { geen: 'noemt alleen het begin' }, 'vf-fam-trapezium': { geen: BEELD }, 'vf-fam-gelijkbenig': { geen: BEELD }, 'vf-fam-rechthoekig': { geen: BEELD },
     'vf-fam-parallellogram': { geen: BEELD }, 'vf-fam-rechthoek': { geen: BEELD }, 'vf-fam-vierkant': { geen: 'waarom dit ook een rechthoek is, staat in de tekst erboven' },
     'vf-fam-ruit': {
       meer: `<p>Bij het scheef duwen gebeurt iets geks. De zijden blijven even lang, dus de <b>omtrek</b> verandert niet. Toch wordt de <b>oppervlakte</b> kleiner.</p>
@@ -184,7 +184,7 @@
     },
     /* 7 · alles door elkaar */
     'vf-herken-vragen': { geen: 'drie duidelijke vragen; het voorbeeld eronder doet ze voor' }, 'vf-herken-start': { geen: 'alleen de vraag' },
-    ...Object.fromEntries(['ruit', 'trapezium', 'vlieger'].flatMap(n => ['paren', 'recht', 'lang', 'naam'].map(s => [`vf-herken-${n}-${s}`, { geen: `${n}-${s}` === 'vlieger-lang' ? WACHT : BEELD }]))),
+    ...Object.fromEntries(['ruit', 'trapezium', 'vlieger'].flatMap(n => ['paren', 'recht', 'lang', 'naam'].map(s => [`vf-herken-${n}-${s}`, `${n}-${s}` === 'vlieger-lang' ? { snap: '<p>Twee paar even lange zijden: dat heeft een parallellogram ook. Kijk daarom <b>waar</b> ze liggen.</p><p>Bij een vlieger liggen de even lange zijden <b>naast</b> elkaar: ze komen samen in één hoekpunt. Bij een parallellogram liggen ze <b>tegenover</b> elkaar.</p>' } : { geen: BEELD }]))),
     'vf-herken-nieuw-1': { geen: 'alleen een overgang' }, 'vf-herken-nieuw-2': { geen: 'alleen een overgang' },
     vervolg: [
       { naar: '../oppervlaktelab.html', tekst: 'Oppervlakte', waarom: 'Daar bereken je hoe groot deze figuren zijn.' },

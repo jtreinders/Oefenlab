@@ -991,11 +991,11 @@ const WALKS=[
   {n:'Ruit en vlieger',s:[
     {id:'ruit-diagonalen',t:'De diagonalen',p:'Een <b>diagonaal</b> loopt van een hoekpunt naar het hoekpunt ertegenover. Bij een ruit en een vlieger staan de diagonalen <b>loodrecht</b> op elkaar. Hier is KM = 6 cm en NL = 6 cm.',sc:()=>scRV({d:6,u:2,v:4},0,true)},
     {id:'ruit-rechthoek',t:'De rechthoek eromheen',p:'Teken een rechthoek om de vlieger. De zijden van de rechthoek zijn even lang als de diagonalen. De vlieger is precies de <b>helft</b> van de rechthoek.',sc:()=>scRV({d:6,u:2,v:4},1,true)},
-    {id:'ruit-uitrekenen',t:'Reken het uit',p:'<b>oppervlakte ruit of vlieger = 0,5 × diagonaal × diagonaal</b><br>0,5 × 6 × 6 = 18 cm²<br>Bij een ruit zijn alle vier de zijden even lang. De formule is hetzelfde.',sc:()=>scRV({d:6,u:3,v:3},1,true)}]},
+    {id:'ruit-uitrekenen',t:'Reken het uit',p:'<b>oppervlakte ruit of vlieger = 0,5 × diagonaal × diagonaal</b><br>0,5 × 6 × 6 = 18 cm²<br>Bij een ruit zijn alle vier de zijden even lang. De formule is hetzelfde: deze ruit heeft diagonalen van 8 en 6 cm, dus 0,5 × 8 × 6 = 24 cm².',sc:()=>scRV({d:8,u:3,v:3},1,true)}]},
   {n:'Vierhoek verdelen',s:[
-    {id:'verdelen-figuur',t:'Verdeel de figuur',p:'Voor dit trapezium heb je geen formule. <b>Verdeel</b> het in figuren die je wel kunt berekenen: een driehoek, een rechthoek en nog een driehoek.',sc:()=>scTrap({a:2,m:3,c:1,h:4},0,true)},
+    {id:'verdelen-figuur',t:'Verdeel de figuur',p:'Dit trapezium kun je ook zonder formule berekenen. <b>Verdeel</b> het in figuren die je wel kunt berekenen: een driehoek, een rechthoek en nog een driehoek.',sc:()=>scTrap({a:2,m:3,c:1,h:4},0,true)},
     {id:'verdelen-delen',t:'Bereken elk deel',p:'① 0,5 × 2 × 4 = 4 cm²<br>② 3 × 4 = 12 cm²<br>③ 0,5 × 1 × 4 = 2 cm²',sc:()=>scTrap({a:2,m:3,c:1,h:4},1,true)},
-    {id:'verdelen-optellen',t:'Tel de delen op',p:'4 + 12 + 2 = <b>18 cm²</b><br>Een vlieger of ruit verdeel je langs een diagonaal in twee driehoeken.',sc:()=>scVlieger({d:6,u:2,v:4},1,true)}]},
+    {id:'verdelen-optellen',t:'Tel de delen op',p:'4 + 12 + 2 = <b>18 cm²</b><br>Een vlieger of ruit verdeel je langs een diagonaal in twee driehoeken.',sc:()=>scTrap({a:2,m:3,c:1,h:4},1,true)}]},
   {n:'Vierhoek inlijsten',s:[
     {id:'lijst-rechthoek',t:'Teken een rechthoek eromheen',p:'Deze vierhoek staat scheef op het rooster. Verdelen lukt niet goed. Teken een <b>rechthoek om de vierhoek</b>. Dat heet <b>inlijsten</b>. De rechthoek is 6 × 4 = 24 cm².',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},1,false)},
     {id:'lijst-hoeken',t:'Bereken de hoeken',p:'In de hoeken zitten vier rechthoekige driehoeken.<br>① 0,5 × 2 × 2 = 2 · ② 0,5 × 4 × 1 = 2<br>③ 0,5 × 2 × 3 = 3 · ④ 0,5 × 4 × 2 = 4',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)},
@@ -1023,7 +1023,7 @@ const WALKS=[
   {n:'Samengestelde figuur',s:[
     {id:'samen-verdelen',t:'Verdeel de figuur',p:'Deze figuur is een rechthoek met een halve cirkel eraan. Verdeel hem in delen die je wel kunt berekenen.',sc:()=>scSamen({l:5,b:4},0,false)},
     {id:'samen-delen',t:'Bereken elk deel',p:'① rechthoek: 5 × 4 = 20 cm²<br>② halve cirkel: de diameter is 4 cm, dus de straal is 2 cm.<br>0,5 × π × 2 × 2 = 6,283... ≈ 6,3 cm²',sc:()=>scSamen({l:5,b:4},1,true)},
-    {id:'samen-optellen',t:'Tel de delen op',p:'20 + 6,3 = <b>26,3 cm²</b><br>Een vijfhoek verdeel je op dezelfde manier, bijvoorbeeld in een rechthoek en een driehoek. Lukt verdelen niet goed? Gebruik dan inlijsten.',sc:()=>scHuis({W:6,H:3,t:3,k:2},1,true)}]},
+    {id:'samen-optellen',t:'Tel de delen op',p:'20 + 6,3 = <b>26,3 cm²</b><br>Een vijfhoek verdeel je op dezelfde manier, bijvoorbeeld in een rechthoek en een driehoek. Lukt verdelen niet goed? Gebruik dan inlijsten.',sc:()=>scSamen({l:5,b:4},1,true)}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
