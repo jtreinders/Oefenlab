@@ -1,0 +1,32 @@
+// Beelden met maker, licentie en bronpagina. zie = beschrijving zonder het antwoord op een vraag te verklappen.
+const F = (f, titel, zie, maker, lic, url, soort) => ({ f, titel, zie, maker, lic, url, ...(soort ? { soort } : {}) }), fl = p => 'https://www.flickr.com/photos/' + p + '/';
+export const FOTO = {
+  altiplano: F('altiplano.webp', 'Hoogvlakte in Bolivia', 'Een groene vlakte met plassen, graspollen en een kudde lama’s en alpaca’s.', 'jlbartos', 'CC BY 2.0', fl('jlbartos/133751223')),
+  brasilia: F('brasilia.webp', 'Brasília, hoofdstad van Brazilië', 'Een breed grasveld tussen lange rijen kantoren, met in de verte twee smalle torens.', 'mattk1979', 'CC BY-SA 2.0', fl('mattkieffer/45988429254')),
+  kust: F('kust.webp', 'Kust ten zuiden van Lima, Peru', 'Kleine, lage huizen op een kale, grijsbruine zandvlakte.', 'ryan.dowd', 'CC BY-SA 2.0', fl('rdowd/414602384')),
+  atacama: F('atacama.webp', 'Valle de la Luna, Atacama, Chili', 'Kale, grillige heuvels van rood gesteente met een witte zoutkorst.', 'justin_vidamo', 'CC BY 2.0', fl('21160499@N04/11461676636')),
+  caatinga: F('caatinga.webp', 'Overgang van cerrado naar caatinga, Brazilië', 'Droge vlakte met lage cactussen, doornstruiken en een rij palmen.', 'A. Duarte', 'CC BY-SA 2.0', fl('aduarteweb/50839190863')),
+  steppe: F('steppe.webp', 'Patagonië, Argentinië', 'Een eindeloze, vlakke vlakte met kort bruin gras en een hek.', 'JohnSeb', 'CC BY 2.0', fl('johnseb/2434085712')),
+  paramo: F('paramo.webp', 'Los Patos, Colombia', 'Hoge planten met een rozet van dikke, grijsgroene bladeren bij een meertje.', 'Aztlek', 'CC BY-SA 2.0', fl('aztlek/8423990455')),
+  cacao: F('cacao.webp', 'Vrucht aan de stam', 'Een grote, paarsrode, geribbelde vrucht hangt direct aan een boomstam.', 'krossbow', 'CC BY 2.0', fl('krossbow/32627791177')),
+  aardappel: F('aardappel.webp', 'Aardappelrassen uit de Andes', 'Een mand met knobbelige paarse, roze en gele aardappels.', 'H. Holmes, RTB', 'CC BY 2.0', fl('129099219@N03/40867643140')),
+  terras: F('terras.webp', 'Machu Picchu, Peru', 'Tientallen smalle, vlakke stroken met stenen muurtjes op een steile helling.', 'Shashi Bellamkonda', 'CC BY 2.0', fl('drbeachvacation/3157169423')),
+  iguacu: F('iguacu.webp', 'Watervallen van de Iguaçu', 'Brede watervallen in twee trappen tussen dicht groen bos.', 'kasio69', 'CC BY 2.0', fl('kasio69/46528880675')),
+  rivier: F('rivier.webp', 'Zijrivier in het Amazonegebied, Brazilië', 'Een heel brede rivier met een eiland, met bos tot aan de horizon.', 'CIAT', 'CC BY-SA 2.0', fl('ciat/5641586406')),
+  amazone: F('amazone.webp', 'Amazonegebied bij Manaus, Brazilië', 'Een donkere rivier kronkelt door dicht bos, gezien vanuit de lucht.', 'CIAT', 'CC BY-SA 2.0', fl('ciat/5641587148')),
+  koper: F('koper.webp', 'Chuquicamata, Chili, vanuit de ruimte', 'Een enorme ovale kuil met trappen in een kaal berggebied, met wegen en grijze vlaktes eromheen.', 'Alexander Gerst', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Chuquicamata_copper_mine_-_Chuquicamata-Kupfermine.jpg'),
+  potosi: F('potosi.webp', 'Potosí, Bolivia', 'Een kale berghelling met hopen steen en een paar kleine gebouwtjes.', 'Dan Lundberg', 'CC BY-SA 2.0', fl('9508280@N07/24128334058')),
+  salar: F('salar.webp', 'Salar de Uyuni, Bolivia', 'Een volkomen vlakke, witte korst met zeshoekige randen, tot aan de horizon.', 'Dimitry B', 'CC BY 2.0', fl('ru_boff/14863560864')),
+  lithium: F('lithium.webp', 'Salar de Atacama, Chili', 'Satellietbeeld: blokken met felblauwe en gele rechthoekige vijvers op een grijze vlakte.', 'NASA/METI/AIST/Japan Space Systems en het ASTER-team', 'publiek domein', 'https://photojournal.jpl.nasa.gov/catalog/PIA23420', 'Satellietbeeld'),
+  soja: F('soja.webp', 'Akkers in het oosten van Brazilië', 'Satellietbeeld: heel grote, rechthoekige akkers op een plateau. Links een ruig, onbebouwd gebied.', 'ESA, met bewerkte Copernicus Sentinel-data', 'CC BY-SA 2.0', fl('europeanspaceagency/33897609591'), 'Satellietbeeld'),
+  vee: F('vee.webp', 'Kudde in Mato Grosso, Brazilië', 'Een ruiter met hoed drijft een grote kudde witte runderen over een zandweg.', 'Bernard Dupont', 'CC BY-SA 2.0', fl('berniedup/28059238281')),
+  rondonia: F('rondonia.webp', 'Rondônia, Brazilië, in 1992', 'Vanuit de ruimte: donker bos met lichte, rechte lijnen en zijtakken.', 'NASA', 'publiek domein', 'https://images.nasa.gov/details/sts046-103-053'),
+  stad: F('stad.webp', 'Avenida Paulista, São Paulo', 'Een brede straat vol wandelaars tussen hoge kantoortorens.', 'Kleist Berlin', 'publiek domein', fl('kleist_d/31918041571')),
+  contrast: F('contrast.webp', 'Rocinha, Rio de Janeiro', 'Witte flats met palmen ervoor. Daarachter een helling vol kleine huizen.', 'ra_o', 'CC BY 2.0', fl('ra_o/7487030862')),
+  favela: F('favela.webp', 'Rocinha, Rio de Janeiro', 'Bakstenen huizen dicht op en tegen elkaar, met watertanks op de daken.', 'Carlos Varela', 'CC BY 2.0', fl('c32/6867503869')),
+  kabelbaan: F('kabelbaan.webp', 'Metrocable in Medellín, Colombia', 'Gondels hangen aan kabels boven een dal vol huizen.', 'Jorge Láscar', 'CC BY 2.0', fl('jlascar/5083090610')),
+  vliegtuig: F('vliegtuig.webp', 'Embraer 190, gebouwd in Brazilië', 'Een wit passagiersvliegtuig met twee motoren raakt net een landingsbaan.', 'Bernal Saborío', 'CC BY-SA 2.0', fl('44073224@N04/23955854401')),
+  quito: F('quito.webp', 'Quito, Ecuador, met de Cotopaxi', 'Een helling vol huizen. Daarachter een kegelvormige berg met sneeuw.', 'waldopics', 'CC BY 2.0', fl('85056813@N00/36902047726')),
+  ruiz: F('ruiz.webp', 'Nevado del Ruiz, Colombia', 'Een brede berg met sneeuw en een pluim achter een stad met flats.', 'andymako', 'CC BY 2.0', fl('andymako/15846185957')),
+  aardbeving: F('aardbeving.webp', 'Chili, na de aardbeving van 2010', 'Een brok muur is van een oud huis gevallen. Je ziet leem en scheuren.', '/pitzyper!', 'CC BY 2.0', fl('pitzyper/4395866405'))
+};

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuid-Amerika – Andes, El Niño, grondstoffen en ongelijkheid | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/zuid-amerika/index.html">
+<meta name="description" content="Zet El Niño aan, boor naar koper en olie, regeer een land dat van grondstoffen leeft en bescherm een dorp onder een vulkaan.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../fotolab.css">
+<style>.stage img{object-fit:cover}.stappen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}</style>
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zuid-Amerika <small>rijk aan grondstoffen, ongelijk verdeeld</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zuid-amerika">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="stage" id="stage"></div>
+      <p class="bron" id="bron"></p>
+      <div id="grafiek" hidden></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Voor wie?</b> Bovenbouw vwo; ook goed bruikbaar op havo. De leerling verklaart klimaat, landschap en grondstoffen van Zuid-Amerika, en legt verbanden tussen grondbezit, handel, ongelijkheid, ontbossing en risico.</p>
+    <p><b>Lesidee.</b> Speel <i>Regeer een koperland</i> met de klas. Elk groepje kiest percentages zonder de prijzen te kennen. Vergelijk daarna crisisjaren en het aandeel ander inkomen. Sluit af met de vraag wie er in het echt over zo’n keuze beslist. <i>Bescherm het dorp</i> werkt goed als tegenhanger: ook daar kies je zonder te weten wat er komt.</p>
+    <p><b>Wind tegen de Andes.</b> Neerslag per breedte is afgerond naar klimaatgemiddelden van plaatsen op ongeveer die breedte; ertussen is geschat. <i>Zonder Andes</i> is een denkproef, geen klimaatmodel.</p>
+    <p><b>El Niño.</b> Schema naar <a href="https://www.noaa.gov/jetstream/tropical/enso/enso-patterns">NOAA</a>: normaal ligt de grens met koud water bij Peru op ongeveer 30 meter en bij Indonesië op 150 meter. Temperatuur en vis volgen in de proef rechtstreeks uit de windkracht. In het echt spelen tijd en toeval mee.</p>
+    <p><b>Hoogte.</b> Temperatuur = 27 °C − 5,2 °C per kilometer. Dat past ongeveer bij Quito, Bogotá en La Paz. Zonegrenzen verschillen per bron en per streek.</p>
+    <p><b>Drie rivieren.</b> Afgeronde maandcijfers voor Óbidos (Amazone), Ciudad Bolívar (Orinoco) en Corrientes (Paraná). Lange gemiddelden zijn ongeveer 170 000, 31 000 en 17 000 m³ per seconde. De Rijn is op 2200 gezet.</p>
+    <p><b>Vlakke subductie.</b> De rol van de Nazcarug is de meest genoemde verklaring, maar er is nog discussie (<a href="https://people.earth.yale.edu/sites/default/files/files/Long/bishop_et_al_2017_geosphere.pdf">Bishop en anderen, 2017</a>).</p>
+    <p><b>Koperland.</b> Verzonnen model. Investeringen leveren na vijf jaar 16 procent van de inleg per jaar op als ander inkomen. Een crisisjaar is een jaar met minder dan 90 procent van wat nodig is. Over afhankelijkheid van grondstoffen in alle twaalf landen: <a href="https://unctad.org/publication/state-commodity-dependence-2025">UNCTAD, 2025</a>.</p>
+    <p><b>Inkomen.</b> Aandelen per vijfde deel en Gini komen van de Wereldbank (<a href="https://data.worldbank.org/indicator/SI.DST.FRST.20/countries">SI.DST en SI.POV.GINI</a>, geraadpleegd in december 2026). Argentinië: alleen stedelijke gebieden. De proef berekent de Gini uit vijf groepen en komt daardoor lager uit.</p>
+    <p><b>Ontbossing.</b> De proef is verzonnen. Jaarcijfers voor het Braziliaanse deel (13 038 km² in 2021 en 5796 km² in 2025) komen van INPE, via de <a href="https://www.gov.br/secom/en/latest-news/2025/10/in-2025-deforestation-fell-by-11-08-percent-in-the-amazon-and-by-11-49-percent-in-the-cerrado">Braziliaanse regering</a>. Cerrado: <a href="https://brasil.mapbiomas.org/en/?p=7715">MapBiomas</a>.</p>
+    <p><b>Risico.</b> De factoren in <i>Bescherm het dorp</i> zijn gekozen om de samenhang te laten zien. Armero: <a href="https://www.usgs.gov/center-news/volcano-watch-lessons-learned-armero-colombia-tragedy">USGS</a> en <a href="https://www.nap.edu/read/1784/chapter/6">National Research Council</a>. Beving van 1960: <a href="https://ncei.noaa.gov/node/171">NOAA</a>.</p>
+    <p><b>Politiek en migratie.</b> Deze stap beschrijft en oordeelt niet. Aantallen over Venezuela: <a href="https://www.unhcr.org/venezuela-emergency">UNHCR</a>. Handelsverdrag met Mercosur: <a href="https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/mercosur_en?prefLang=pl">Europese Commissie</a>. Zulke cijfers verouderen: controleer ze vóór de les.</p>
+    <p><b>Kaart.</b> Natural Earth, publiek domein, vereenvoudigd. De Orinoco is met de hand getekend.</p>
+    <p><b>Oefenen.</b> Een ronde telt zes vragen. Vijf in één keer goed is beheerst. Er wordt niets verstuurd.</p>
+    <h3>Beelden</h3>
+    <p>De foto’s zijn verkleind en soms bijgesneden. De licentie van elk beeld blijft gelden als je het verder gebruikt.</p>
+    <ul id="beeldbronnen"></ul>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Andes, Amazone, El Niño, hoogtezones, vlakke subductie, koper, lithium, aardolie, grondstoffenvloek, Gini en Lorenzcurve, favela, ontbossing, Mercosur, cliëntelisme, natuurrampen en hazard management.</p>
+<p>Aardrijkskunde · Bevolking · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt klimaten en landschappen in Zuid-Amerika verklaren met wind, reliëf en zeestromen.</li><li>Je kunt de ligging van grondstoffen verklaren met platen en processen.</li><li>Je kunt uitleggen hoe grondstoffen, handel en ongelijkheid samenhangen.</li><li>Je kunt ontbossing, verstedelijking en beelden van gebieden verklaren en beoordelen.</li><li>Je kunt risico analyseren met aard, blootstelling en kwetsbaarheid.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../aardrijkskunde/globalisering/index.html">Globalisering</a></li><li><a href="../../aardrijkskunde/bevolkingslab/index.html">Bevolking</a></li><li><a href="../../aardrijkskunde/wereldcijferslab/index.html">Wereld in cijfers</a></li><li><a href="../../aardrijkskunde/de-stad/index.html">De stad</a></li><li><a href="../../aardrijkskunde/verdieping/index.html">Bevolking en verhuizen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

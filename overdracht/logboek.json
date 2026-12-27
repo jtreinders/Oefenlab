@@ -16736,5 +16736,25 @@
       "biologie/spijsvertering/spijsverteringslab.html",
       "toetslab/banken/ademhaling-en-verbranding.vragen.js"
     ]
+  },
+  {
+    "id": "2026-12-27-zuid-amerika",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zuid-Amerika",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: zet El Niño aan, boor naar koper en olie, regeer een land dat van grondstoffen leeft en bescherm een dorp onder een vulkaan.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/zuid-amerika/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2538
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/zuid-amerika/lab.js",
+      "aardrijkskunde/zuid-amerika/model.js"
+    ]
   }
 ]
