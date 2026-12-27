@@ -115,7 +115,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting en model</summary>
-    <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat bij Massa en massapercentage, §8.6 (reactiesnelheid) bij Reactiesnelheid.</p>
+    <p><b>Aansluiting.</b> NaSk2 leerjaar 4 vmbo-TL: verbrandingsreacties, brand blussen, volledige en onvolledige verbranding en milieuvervuiling (alleen in Uitleg en Oefenen). Rekenen aan verbrandingen staat bij Massa en massapercentage, reactiesnelheid bij Reactiesnelheid.</p>
     <p><b>Model.</b> Bij de explosie is koolstof de brandstof (C + O₂ → CO₂). Elk bolletje stelt een klein beetje koolstof voor. Beide bakken bevatten evenveel brandstof en zuurstof; alleen de verdeling verschilt. In het echt loopt er een vlamfront door het stof. De stikstof is weggelaten en de tijd is niet op schaal. De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De brandklassen worden als lesvoorbeelden getoond, niet als noodinstructie. Bekijk bij noodsituaties de informatie van de <a href="https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/">Brandweer over blusmiddelen</a> en <a href="https://www.brandweer.nl/onderwerpen/koolmonoxide/">over koolmonoxide</a>.</p>
     <p><b>Samenstelling lucht.</b> De afgeronde verdeling (78%, 21%, 1%) geldt voor droge lucht. Bron: <a href="https://www.noaa.gov/jetstream/atmosphere">NOAA, The Atmosphere</a>; CO₂ behoort tot de overige gassen.</p>
     <details class="uitklap">
@@ -239,7 +239,7 @@ function driehoekSVG(weg=''){
 function driehoekFiguur(weg=''){return `<figure class="vb-drieluik">${driehoekSVG(weg)}${weg?'':vbBron('hout')}</figure>`;}
 function toonDriehoek(weg=''){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld een">${driehoekFiguur(weg)}</div>`; }
 
-/* blusmiddelen per brandklasse (Nova) */
+/* blusmiddelen per brandklasse */
 const KLASSEN=[['A','vaste stoffen'],['B','vloeistoffen'],['C','gassen'],['D','metalen'],['F','vetten']];
 const MIDDEL=[['Waterblusser (A)','A'],['CO₂-blusser (B)','B'],['ABC-poederblusser','ABC'],['Metaalbrandpoeder (D)','D'],['Schuimblusser met AB-markering','AB'],['Vetbrandblusser (F)','F']];
 function tabelHTML(klasse='',middel=''){

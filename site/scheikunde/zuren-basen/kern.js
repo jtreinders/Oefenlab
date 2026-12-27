@@ -1,7 +1,7 @@
 /* =====================================================================
    Zuren-en-basenlab – kern: stoffen, reacties, pH-model en vraaggenerators.
    Geen DOM. Getest met node --test bronnen/tests/zuren-basen.test.mjs.
-   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL, hoofdstuk Zuren en basen.
+   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL over zuren en basen.
    ===================================================================== */
 import {getalGoed,leesGetal as leesGedeeld} from '../../gedeeld/nakijken.js';
 import {kleurNaam,vindIndicator,soortBijPH} from '../../gedeeld/indicatoren.js';
@@ -378,7 +378,7 @@ export function controleerGetal(stap,invoer){
 }
 
 /* =====================================================================
-   NIVEAU 3TL (NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: zure en basische oplossingen, zuur-basereacties)
+   NIVEAU 3TL (NaSk leerjaar 3 vmbo-TL: zure en basische oplossingen, zuur-basereacties)
    Zonder ionen en formules: reacties als reactieschema in woorden (zuur + base → reactieproducten).
    Eigen onderdelen 31–37, met eigen voortgang. De 4TL-onderdelen 1–7 blijven precies zoals ze waren.
    ===================================================================== */

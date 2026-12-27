@@ -13772,5 +13772,24 @@
       "aardrijkskunde/verdieping/inhoud.js",
       "aardrijkskunde/verdieping/vragen.js"
     ]
+  },
+  {
+    "id": "bloedsomloop-zonder-hoofdstuknummers",
+    "publicatiedatum": null,
+    "titel": "Hart en bloedsomloop past bij elk boek",
+    "omschrijving": "De onderwerpen in Hart en bloedsomloop hebben geen hoofdstuknummers meer. Je kiest nu gewoon Hart, Bloed of Afweer. Bij bloedgroepen kun je doorklikken naar het lab Bloedgroepen en transplantatie.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Hart en bloedsomloop",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomloop-app.js",
+      "biologie/bloedsomloop/bloedsomloop-uitleg.js",
+      "biologie/bloedsomloop/bloedsomloop-vwo.js"
+    ]
   }
 ]

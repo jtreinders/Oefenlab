@@ -37,7 +37,7 @@ test('werkelijke tekenStap toont de neutrale proef en in details de kleurlaag op
   assert.ok(begin>=0&&end>begin);
   const el=new Map(), get=s=>el.get(s)??(el.set(s,{}),el.get(s));
   for (const niv of ['bb','k','tl','vwo']){
-    const scope={tekenHulp(){},U,uOnd:U.findIndex(o=>o.id==='omloop'),uStap:0,niv,ondZichtbaar:()=>true,stappenVan:o=>o.stappen,nrVan:o=>o.nr,esc:String,$:s=>s==='#tr-lijst'?null:get(s),$$:()=>[],volgendOnd:()=>1,stopFig:()=>{},toonFig:()=>null,uStop:null};
+    const scope={tekenHulp(){},U,uOnd:U.findIndex(o=>o.id==='omloop'),uStap:0,niv,ondZichtbaar:()=>true,stappenVan:o=>o.stappen,esc:String,$:s=>s==='#tr-lijst'?null:get(s),$$:()=>[],volgendOnd:()=>1,stopFig:()=>{},toonFig:()=>null,uStop:null};
     const run=new Function(...Object.keys(scope),js.slice(begin,end)+'\ntekenStap();');
     run(...Object.values(scope));
     assert.equal(get('#u-titel').textContent,'De kleine bloedsomloop');

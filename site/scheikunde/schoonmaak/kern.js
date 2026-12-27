@@ -1,7 +1,7 @@
 /* =====================================================================
    Schoonmaaklab – kern: inhoud en vraaggenerators. Geen DOM.
    Getest met node --test bronnen/tests/schoonmaak.test.mjs.
-   Inhoud volgt de leerdoelen van NaSk leerjaar 3 vmbo-TL, hoofdstuk Water:
+   Inhoud volgt de leerdoelen van NaSk leerjaar 3 vmbo-TL over water:
    water gebruiken, soorten water, zeep, ontsmetten, hard en zacht water, cosmetica.
    Een vraag: {tag, ask, big, beeld:{scene,…}, stappen:[{titel,type:'keuze'|'getal',opties,goed,hint,kern,na,uitleg,fb}]}
    ===================================================================== */

@@ -759,7 +759,7 @@ function exUitrijden() {
 }
 function exZonneauto() {
   const soort = kies(['afstand', 'dag', 'snelheid']);
-  const basis = { tag: 'context: zonneauto', bron: 'Context: World Solar Challenge (eindopdracht van het hoofdstuk)', scene: { type: 'model', id: 'zonneauto', stil: true }, naScene: { type: 'model', id: 'zonneauto' } };
+  const basis = { tag: 'context: zonneauto', bron: 'Context: World Solar Challenge', scene: { type: 'model', id: 'zonneauto', stil: true }, naScene: { type: 'model', id: 'zonneauto' } };
   if (soort === 'afstand') { const p = tussen(2.0, 4.0, 0.1), f = 1 / (1 - p / 100) ** 2;
     return { ...basis, ask: `In januari staat de aarde ${fmt(p, 2)} % dichter bij de zon dan in juli.`, big: 'Hoeveel procent meer zonlicht valt er dan per m² op de aarde?', steps: [
       { t: 'choice', titel: 'Welk verband geldt?', hint: 'Het licht verspreidt zich over een bol met oppervlakte 4πr².', ...opties('de kwadratenwet: I ∝ 1/r²', ['recht evenredig: I ∝ r', 'omgekeerd evenredig: I ∝ 1/r', 'I hangt niet van r af']), uitw: 'I = P/(4π·r²)' },

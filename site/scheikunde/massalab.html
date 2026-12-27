@@ -526,7 +526,7 @@ function makeItem(type){
     return {type,rx,lim,exc,mLim,mExc,react:need,rest:mExc-need,unit:'g'}; }
   return {type:'meet',C,target,m1,m2,given:m1/m2*100};
 }
-/* §8.3 rekenen aan verbrandingsreacties: massaverhouding, verhoudingstabel en overmaat (Nova 4TL NaSk2 H8) */
+/* rekenen aan verbrandingsreacties: massaverhouding, verhoudingstabel en overmaat */
 const VB=RX_OK.filter(r=>r.L.some(t=>t.f==='O2')); // reacties met zuurstof: verbrandingen
 const VB2=VB.filter(r=>r.L.length===2);
 const mvOf=(rx,i)=>rx.sol[i]*massOf(slots(rx)[i].f); // getal ervoor × molecuulmassa
@@ -953,7 +953,7 @@ function stName(n,sel){
     else { q.mist++; b.classList.add('no'); b.disabled=true; fbSet('#fb-nm','bad','Nog niet. '+(q.support==='none'?'':'Reken de lading van het metaalion uit met de formule.')); } });
 }
 
-/* ---------- §8.3 massaverhouding (stappenplan Nova: vergelijking → molecuulmassa → × coëfficiënt) ---------- */
+/* ---------- massaverhouding (stappenplan: vergelijking → molecuulmassa → × coëfficiënt) ---------- */
 function mvRows(n,sel,idxs,key,title){
   const q=Q, rx=q.rx, S=slots(rx), full=q.support==='full', done=isDone(key);
   const row=i=>{ const t=S[i], M=massOf(t.f); return `<tr><td>${fmt(t.f)}</td><td class="num2">${rx.sol[i]}</td><td class="op">×</td>

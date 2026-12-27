@@ -327,7 +327,7 @@ F.hemo = function () {
   }};
 };
 
-/* ================= GASWISSELING (H9) ================= */
+/* ================= GASWISSELING ================= */
 F.gaswisseling = function () {
   return {svg: doek(460, 520, 'Boven: een haarvat langs een longblaasje. Zuurstof gaat van de lucht naar het bloed, koolstofdioxide van het bloed naar de lucht. Onder: een haarvat langs spiercellen. Zuurstof gaat van het bloed naar de cellen, koolstofdioxide van de cellen naar het bloed.'), start: function (root) {
     var cv = q(root, 'canvas');
