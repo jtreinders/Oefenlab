@@ -2,6 +2,10 @@ import { belletjes, fotosynthese } from './model.js';
 import { bladDeeltjes, korrelDeeltjes, pauzeknop, symbool } from './deeltjes.js';
 import { getal, grafiek, reeks, svg } from '../biologie-proeven/beeld.js';
 import { keuze, knop, schuif, startProef } from '../biologie-proeven/proef.js';
+import '../../gedeeld/uitleghulp.js';
+import '../hulpbeeld.js';
+import './hulpbeelden.js';
+import './uitleghulp.js';
 
 // Eén decimaal: twee decimalen zou schijnprecisie zijn voor een lesmodel.
 const rond = n => Math.round(n * 10) / 10;
@@ -568,7 +572,7 @@ const routeVerdieping = [
     {feedback:[null,'Een deel van de zuurstof gebruikt de plant zelf. Dat komt niet naar buiten.','Celademhaling verbruikt zuurstof. De belletjes ontstaan door fotosynthese.']}]
 ];
 
-startProef({
+const lab = {
   id:'fotosyntheselab', begin, beeld, proef:'Hoe maakt een plant voedsel?',
   instructie:s => s.zicht === 'grafiek' || s.zicht === 'korrel'
     ? 'Dit is verdieping voor havo en vwo. Verander licht, CO₂ en temperatuur. Onderzoek met de grafiek waar meer of minder CO₂ wordt opgenomen.'
@@ -585,36 +589,36 @@ startProef({
   },
   lessen:[
     {naam:'Wat heeft een plant nodig?',stappen:[
-      ['Een plant maakt zelf voedsel','<p>Een plant eet niet. Hij maakt zelf voedsel in zijn bladeren. Dat heet <strong>fotosynthese</strong>.</p><p>De reactie in woorden: <strong>koolstofdioxide + water → glucose + zuurstof</strong>. Daarvoor zijn licht en bladgroen nodig.</p>',{zicht:'reactie'}],
-      ['Waar komen de stoffen vandaan?','<p>Koolstofdioxide (CO₂) komt uit de lucht. Water komt uit de bodem, via de wortels en de <strong>houtvaten</strong> in de nerven.</p><p>Licht komt van de zon. <strong>Bladgroen</strong> zit in de bladgroenkorrels en vangt het licht op.</p>',{zicht:'blad'}],
-      ['Huidmondjes','<p>Aan de onderkant van een blad zitten kleine openingen: <strong>huidmondjes</strong>. Twee sluitcellen maken ze open of dicht.</p><p>Bij genoeg licht gaat er netto CO₂ naar binnen en zuurstof naar buiten. Er verdampt ook water door open huidmondjes.</p>',{zicht:'blad',dag:'dag'}],
-      ['Dicht bij droogte','<p>Is het heet en droog? Dan doet de plant zijn huidmondjes dicht. Zo verdampt er minder water.</p><p>Maar dan komt er ook minder CO₂ in. De fotosynthese gaat dus langzamer.</p>',{zicht:'blad',huidmondje:'dicht'}],
-      ['Wat doet de plant met glucose?','<p>Glucose is een suiker. De plant haalt er <strong>energie</strong> uit, maakt er <strong>bouwstoffen</strong> van, zoals celwanden, en slaat het op als <strong>zetmeel</strong>.</p><p>Van kleine stoffen grotere stoffen maken heet <strong>assimilatie</strong>. Fotosynthese is daar een voorbeeld van.</p>',{zicht:'reactie'}]
+      ['Een plant maakt zelf voedsel','<p>Een plant eet niet. Hij maakt zelf voedsel in zijn bladeren. Dat heet <strong>fotosynthese</strong>.</p><p>De reactie in woorden: <strong>koolstofdioxide + water → glucose + zuurstof</strong>. Daarvoor zijn licht en bladgroen nodig.</p>',{zicht:'reactie'},'eigen-voedsel'],
+      ['Waar komen de stoffen vandaan?','<p>Koolstofdioxide (CO₂) komt uit de lucht. Water komt uit de bodem, via de wortels en de <strong>houtvaten</strong> in de nerven.</p><p>Licht komt van de zon. <strong>Bladgroen</strong> zit in de bladgroenkorrels en vangt het licht op.</p>',{zicht:'blad'},'herkomst'],
+      ['Huidmondjes','<p>Aan de onderkant van een blad zitten kleine openingen: <strong>huidmondjes</strong>. Twee sluitcellen maken ze open of dicht.</p><p>Bij genoeg licht gaat er netto CO₂ naar binnen en zuurstof naar buiten. Er verdampt ook water door open huidmondjes.</p>',{zicht:'blad',dag:'dag'},'huidmondjes'],
+      ['Dicht bij droogte','<p>Is het heet en droog? Dan doet de plant zijn huidmondjes dicht. Zo verdampt er minder water.</p><p>Maar dan komt er ook minder CO₂ in. De fotosynthese gaat dus langzamer.</p>',{zicht:'blad',huidmondje:'dicht'},'droogte'],
+      ['Wat doet de plant met glucose?','<p>Glucose is een suiker. De plant haalt er <strong>energie</strong> uit, maakt er <strong>bouwstoffen</strong> van, zoals celwanden, en slaat het op als <strong>zetmeel</strong>.</p><p>Van kleine stoffen grotere stoffen maken heet <strong>assimilatie</strong>. Fotosynthese is daar een voorbeeld van.</p>',{zicht:'reactie'},'glucose']
     ]},
     {naam:'De belletjesproef met waterpest',stappen:[
-      ['De opstelling','<p><strong>Waterpest</strong> is een waterplant. Je zet een stengel in een bekerglas met water, met een lamp ernaast.</p><p>Uit de stengel komen belletjes. Die zijn vooral <strong>zuurstof</strong>. Je telt hoeveel belletjes er per minuut komen.</p>',{zicht:'proef'}],
-      ['Lamp dichterbij','<p>Zet je de lamp dichterbij, dan krijgt de plant meer licht. Er komen meer belletjes.</p><p>Heel dichtbij helpt het niet meer: dan remt iets anders, bijvoorbeeld te weinig CO₂.</p>',{zicht:'proef',afstand:10}],
-      ['Meer CO₂','<p>Los je <strong>natriumwaterstofcarbonaat</strong> op in het water, dan komt er meer CO₂ in. De plant kan dan sneller werken.</p>',{zicht:'proef',afstand:10,bicarbonaat:'veel'}],
-      ['Lamp uit','<p>Zonder licht is er geen fotosynthese. Er komen geen belletjes meer.</p>',{zicht:'proef',lamp:'uit'}],
-      ['Eerlijk onderzoek','<p>Verander maar <strong>één ding</strong> tegelijk. Wil je het effect van licht weten? Houd de temperatuur en de hoeveelheid CO₂ dan gelijk.</p><p>Let op: een gloeilamp maakt het water ook warm. Zet er een bak water tussen of gebruik een ledlamp.</p>',{zicht:'proef',afstand:25}]
+      ['De opstelling','<p><strong>Waterpest</strong> is een waterplant. Je zet een stengel in een bekerglas met water, met een lamp ernaast.</p><p>Uit de stengel komen belletjes. Die zijn vooral <strong>zuurstof</strong>. Je telt hoeveel belletjes er per minuut komen.</p>',{zicht:'proef'},'opstelling'],
+      ['Lamp dichterbij','<p>Zet je de lamp dichterbij, dan krijgt de plant meer licht. Er komen meer belletjes.</p><p>Heel dichtbij helpt het niet meer: dan remt iets anders, bijvoorbeeld te weinig CO₂.</p>',{zicht:'proef',afstand:10},'lamp-dichterbij'],
+      ['Meer CO₂','<p>Los je <strong>natriumwaterstofcarbonaat</strong> op in het water, dan komt er meer CO₂ in. De plant kan dan sneller werken.</p>',{zicht:'proef',afstand:10,bicarbonaat:'veel'},'meer-co2'],
+      ['Lamp uit','<p>Zonder licht is er geen fotosynthese. Er komen geen belletjes meer.</p>',{zicht:'proef',lamp:'uit'},'lamp-uit'],
+      ['Eerlijk onderzoek','<p>Verander maar <strong>één ding</strong> tegelijk. Wil je het effect van licht weten? Houd de temperatuur en de hoeveelheid CO₂ dan gelijk.</p><p>Let op: een gloeilamp maakt het water ook warm. Zet er een bak water tussen of gebruik een ledlamp.</p>',{zicht:'proef',afstand:25},'eerlijk']
     ]},
     {naam:'Fotosynthese en verbranding',stappen:[
-      ['Verbranding','<p>Elke levende cel heeft energie nodig. Die haalt de cel uit glucose. Dat heet <strong>verbranding</strong> of <strong>dissimilatie</strong>: grote stoffen worden afgebroken.</p><p><strong>glucose + zuurstof → koolstofdioxide + water + energie</strong></p>',{zicht:'vergelijk',dag:'dag'}],
-      ['Overdag','<p>Overdag lopen beide processen: fotosynthese maakt zuurstof en verbranding verbruikt zuurstof.</p><p><strong>Netto betekent het verschil.</strong> Lees in het voorbeeld hoeveel zuurstof er in dezelfde tijd gemaakt en gebruikt wordt: 6 − 2 = 4 eenheden over. Die gaan netto naar buiten; CO₂ gaat netto naar binnen.</p><p>Bij zwak licht kan de richting ook omkeren.</p>',{zicht:'vergelijk',dag:'dag',toonBalans:true}],
-      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Kijk naar de pijlen: 0 gemaakt en 2 gebruikt. De plant neemt netto 2 eenheden zuurstof op uit de lucht en geeft CO₂ af.</p>',{zicht:'vergelijk',dag:'nacht',toonBalans:true}],
-      ['Evenveel gemaakt als verbruikt','<p>Bij een bepaalde zwakke lichtsterkte kan fotosynthese even snel gaan als verbranding. In dit voorbeeld wordt 2 eenheden zuurstof gemaakt én verbruikt.</p><details class="foto-ruimtelijk"><summary>Controleer: netto nul. Stoppen beide processen?</summary><p><strong>Antwoord: nee. Netto is 0.</strong> Beide processen gaan door. De plant gebruikt precies de zuurstof die hij maakt. Netto = gemaakt − verbruikt = 2 − 2 = 0. Ook voor CO₂ houden beide stromen elkaar in dit voorbeeld in evenwicht. Dit heet het compensatiepunt.</p></details>',{zicht:'vergelijk',dag:'dag',toonBalans:true,balansGelijk:true}]
+      ['Verbranding','<p>Elke levende cel heeft energie nodig. Die haalt de cel uit glucose. Dat heet <strong>verbranding</strong> of <strong>dissimilatie</strong>: grote stoffen worden afgebroken.</p><p><strong>glucose + zuurstof → koolstofdioxide + water + energie</strong></p>',{zicht:'vergelijk',dag:'dag'},'verbranding'],
+      ['Overdag','<p>Overdag lopen beide processen: fotosynthese maakt zuurstof en verbranding verbruikt zuurstof.</p><p><strong>Netto betekent het verschil.</strong> Lees in het voorbeeld hoeveel zuurstof er in dezelfde tijd gemaakt en gebruikt wordt: 6 − 2 = 4 eenheden over. Die gaan netto naar buiten; CO₂ gaat netto naar binnen.</p><p>Bij zwak licht kan de richting ook omkeren.</p>',{zicht:'vergelijk',dag:'dag',toonBalans:true},'overdag'],
+      ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Kijk naar de pijlen: 0 gemaakt en 2 gebruikt. De plant neemt netto 2 eenheden zuurstof op uit de lucht en geeft CO₂ af.</p>',{zicht:'vergelijk',dag:'nacht',toonBalans:true},'nacht'],
+      ['Evenveel gemaakt als verbruikt','<p>Bij een bepaalde zwakke lichtsterkte kan fotosynthese even snel gaan als verbranding. In dit voorbeeld wordt 2 eenheden zuurstof gemaakt én verbruikt.</p><details class="foto-ruimtelijk"><summary>Controleer: netto nul. Stoppen beide processen?</summary><p><strong>Antwoord: nee. Netto is 0.</strong> Beide processen gaan door. De plant gebruikt precies de zuurstof die hij maakt. Netto = gemaakt − verbruikt = 2 − 2 = 0. Ook voor CO₂ houden beide stromen elkaar in dit voorbeeld in evenwicht. Dit heet het compensatiepunt.</p></details>',{zicht:'vergelijk',dag:'dag',toonBalans:true,balansGelijk:true},'evenveel']
     ]},
     {naam:'Verdieping (havo/vwo): licht vangen',stappen:[
-      ['De bladgroenkorrel','<p>In de <strong>chloroplast</strong> (bladgroenkorrel) zit bladgroen, of chlorofyl. Het vangt licht op in de membranen van de thylakoïden: platte zakjes die op stapels liggen.</p>',{zicht:'korrel'}],
-      ['Van lichtenergie naar suikers','<p>De lichtreacties in de thylakoïden leveren energie aan de reacties die <strong>CO₂ vastleggen</strong> in het stroma. Zo ontstaat glucose. De zuurstof die vrijkomt, komt uit water.</p>',{zicht:'korrel',licht:1100}],
-      ['Bruto en netto','<p>Cellen gebruiken glucose en geven CO₂ af. Dat gaat ook in het donker door. De <strong>netto opname</strong> is de bruto vastlegging min de afgifte door celademhaling.</p>',{zicht:'grafiek',licht:0}]
+      ['De bladgroenkorrel','<p>In de <strong>chloroplast</strong> (bladgroenkorrel) zit bladgroen, of chlorofyl. Het vangt licht op in de membranen van de thylakoïden: platte zakjes die op stapels liggen.</p>',{zicht:'korrel'},'korrel'],
+      ['Van lichtenergie naar suikers','<p>De lichtreacties in de thylakoïden leveren energie aan de reacties die <strong>CO₂ vastleggen</strong> in het stroma. Zo ontstaat glucose. De zuurstof die vrijkomt, komt uit water.</p>',{zicht:'korrel',licht:1100},'naar-suikers'],
+      ['Bruto en netto','<p>Cellen gebruiken glucose en geven CO₂ af. Dat gaat ook in het donker door. De <strong>netto opname</strong> is de bruto vastlegging min de afgifte door celademhaling.</p>',{zicht:'grafiek',licht:0},'bruto-netto']
     ]},
     {naam:'Verdieping (havo/vwo): een grafiek lezen',stappen:[
-      ['Licht wordt beperkend','<p>Volg de curve vanaf weinig licht. Extra licht helpt eerst. Op het vlakke deel is een andere factor <strong>beperkend</strong>: die remt de snelheid.</p>',{zicht:'grafiek',licht:100,co2:420}],
-      ['CO₂ verschuift het plafond','<p>Bij veel licht kan de plant met meer CO₂ meer vastleggen. Bij weinig licht liggen de netto curves op elkaar.</p>',{zicht:'grafiek',licht:1400,co2:1000,referentie:{licht:1400,co2:420,temperatuur:25}}],
-      ['Temperatuur en compensatiepunt','<p>Bij een lage of hoge temperatuur is de bruto snelheid lager. De celademhaling neemt in dit bereik toe met temperatuur. Bij het <strong>compensatiepunt</strong> is netto nul.</p>',{zicht:'grafiek',as:'temperatuur',temperatuur:37,licht:1000,co2:900}]
+      ['Licht wordt beperkend','<p>Volg de curve vanaf weinig licht. Extra licht helpt eerst. Op het vlakke deel is een andere factor <strong>beperkend</strong>: die remt de snelheid.</p>',{zicht:'grafiek',licht:100,co2:420},'licht-beperkend'],
+      ['CO₂ verschuift het plafond','<p>Bij veel licht kan de plant met meer CO₂ meer vastleggen. Bij weinig licht liggen de netto curves op elkaar.</p>',{zicht:'grafiek',licht:1400,co2:1000,referentie:{licht:1400,co2:420,temperatuur:25}},'co2-plafond'],
+      ['Temperatuur en compensatiepunt','<p>Bij een lage of hoge temperatuur is de bruto snelheid lager. De celademhaling neemt in dit bereik toe met temperatuur. Bij het <strong>compensatiepunt</strong> is netto nul.</p>',{zicht:'grafiek',as:'temperatuur',temperatuur:37,licht:1000,co2:900},'temperatuur']
     ]}
-    ,{naam:'Van plant naar bladgroenkorrel',stappen:Object.entries(zoomStappen).map(([zoom,[titel,,,tekst]])=>[titel,`<p>${tekst}</p>${zoom==='plant'?'<p><a href="https://www.youtube.com/watch?v=RUq-OmqVArk" target="_blank" rel="noopener noreferrer">Bekijk de bijbehorende lesvideo (YouTube)</a>.</p>':''}`,{zicht:'zoom',zoom}])}
+    ,{naam:'Van plant naar bladgroenkorrel',stappen:Object.entries(zoomStappen).map(([zoom,[titel,,,tekst]])=>[titel,`<p>${tekst}</p>${zoom==='plant'?'<p><a href="https://www.youtube.com/watch?v=RUq-OmqVArk" target="_blank" rel="noopener noreferrer">Bekijk de bijbehorende lesvideo (YouTube)</a>.</p>':''}`,{zicht:'zoom',zoom},`zoom-${zoom}`])}
   ],
   routes:[
     { naam:'Fotosynthese en het blad', doel:'De reactie in woorden, bladgroen en huidmondjes. Basisstof vmbo.', vragen:routeBlad },
@@ -634,4 +638,7 @@ startProef({
     <a href="https://www.sciencebuddies.org/teacher-resources/lesson-plans/bubbling-plants-experiment-to-quantify-photosynthesis">Science Buddies · Bubbling plants</a>.
     Microscoopfoto <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a>,
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bestaande uitsnede uit Cellen.</p>`
-});
+};
+startProef(lab);
+// Hulpknoppen onder de uitlegstappen; de id van een stap is het vierde veld (uitleghulp.js).
+globalThis.koppelFotosyntheseHulp?.(lab.lessen);

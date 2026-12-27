@@ -106,6 +106,19 @@ window.ECO_APP={tab,get previous(){return previous;},changed(){if(!busy){scene()
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
+// Hulpknoppen bij Uitleg (gedeeld/uitleghulp.js). Teksten: ecosysteemlab-hulp/uitleghulp.js, met de data-hulp van het blok als sleutel.
+window.ECO_HULP = (function () {
+  const blokken = [...document.querySelectorAll('#uitleg [data-hulp]')], stapKnop = i => document.querySelector(`[data-ketenstap="${i - 1}"]`);
+  function toon(plek, id, groep, titel, laatste) { plek.innerHTML = UitlegHulp.html(id, window.HULP_ECOSYSTEMEN, { groep, titel, laatste }); UitlegHulp.koppel({ gaNaar }); }
+  function gaNaar(id) {
+    window.ECO_APP.tab('uitleg');
+    const keten = /^keten-(\d)$/.exec(id); if (keten) { stapKnop(+keten[1]).click(); stapKnop(+keten[1]).focus(); return; }
+    const kop = document.querySelector(`#uitleg [data-hulp="${id}"]`)?.closest('section').querySelector('h3'); if (kop) { kop.tabIndex = -1; kop.focus(); kop.scrollIntoView({ block: 'start' }); }
+  }
+  blokken.forEach((b, i) => toon(b, b.dataset.hulp, b.dataset.hulp, b.closest('section').querySelector('h3').textContent, i === blokken.length - 1));
+  return { toon, gaNaar };
+})();
+
 (function voedselketen() {
   const box = document.getElementById('bosketen');
   const keuzes = [...box.querySelectorAll('[data-ketenstap]')];
@@ -130,6 +143,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       else knop.removeAttribute('aria-current');
     });
     const focus = document.activeElement;
+    window.ECO_HULP.toon(document.getElementById('keten-hulp'), `keten-${i + 1}`, 'keten', lessen[i].slice(8).split('.')[0]);
     vorige.disabled = i === 0;
     volgende.disabled = i === lessen.length - 1;
     if ((focus === vorige && vorige.disabled) || (focus === volgende && volgende.disabled)) keuzes[i].focus();
@@ -137,4 +151,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   keuzes.forEach((knop, i) => knop.addEventListener('click', () => toon(i)));
   vorige.addEventListener('click', () => toon(stap - 1));
   volgende.addEventListener('click', () => toon(stap + 1));
+  toon(0);
 })();
+
+// Terug uit een ander lab: open de uitleg bij het blok waar de leerling was.
+{ const terug = UitlegHulp.hervat(); if (terug) window.ECO_HULP.gaNaar(terug); }

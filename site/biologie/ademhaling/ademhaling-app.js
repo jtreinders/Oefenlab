@@ -76,6 +76,11 @@ function tekenUitlegChips() {
   $$('#u-onderwerpen button').forEach(function (b) { b.addEventListener('click', function () { uOnd = +b.dataset.i; uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); tekenStap(); }); });
 }
 function stopFig() { if (uStop) { try { uStop(); } catch (e) {} uStop = null; } }
+function gaNaarStap(id) {
+  for (var i = 0; i < U.length; i++) for (var j = 0; j < U[i].stappen.length; j++) if (U[i].stappen[j].id === id) { uOnd = i; uStap = j; bewaar('u_ond', uOnd); tekenUitlegChips(); zetTab('uitleg'); $('#u-titel').focus(); return; }
+}
+/* Hulpknoppen onder de staptekst (gedeeld/uitleghulp.js): de teksten staan in uitleghulp.js, met de id van de stap als sleutel. */
+function tekenHulp(s, laatste) { $('#u-hulp').innerHTML = UitlegHulp.html(s.id, window.HULP_ADEMHALING, {titel: s.titel, laatste: laatste}); UitlegHulp.koppel({gaNaar: gaNaarStap}); }
 function tekenStap() {
   var o = U[uOnd], st = o.stappen;
   if (uStap >= st.length) uStap = st.length - 1;
@@ -87,6 +92,7 @@ function tekenStap() {
   $('#u-vorige').disabled = uStap === 0;
   var laatste = uStap === st.length - 1 && uOnd === U.length - 1;
   $('#u-volgende').disabled = laatste;
+  tekenHulp(s, laatste);
   $('#u-volgende').textContent = uStap === st.length - 1 && !laatste ? 'Volgende onderwerp →' : 'Volgende →';
   $('#u-bol').innerHTML = st.map(function (x, i) { return '<button' + (i === uStap ? ' aria-current="step"' : '') + ' aria-label="Stap ' + (i + 1) + ': ' + esc(x.titel) + '">' + (i + 1) + '</button>'; }).join('');
   $$('#u-bol button').forEach(function (b, i) { b.addEventListener('click', function () { uStap = i; tekenStap(); }); });
@@ -550,4 +556,6 @@ var eerste = tabVanHash() || urlKeuze.get('tab') || lees('tab', null);
 if (eerste === 'oefen') eerste = 'oefenen';
 tekenUitlegChips();
 zetTab(eerste && TABS.indexOf(eerste) >= 0 ? eerste : 'vrij');
+var terugNaar = UitlegHulp.hervat();
+if (terugNaar) gaNaarStap(terugNaar);
 })();

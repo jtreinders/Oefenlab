@@ -48,6 +48,15 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Lagers, koppelingen en mechanismen, Pompen (ronde 7) | `uitleghulp.js` in de map van het lab; de stappen staan in `steps` per module, met de ID's ernaast in `stapIds`. In `controle.mjs` één regel `machines('Naam', 'map')` |
 | Fiets (ronde 7) | `site/techniek/fietstechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element: `{id:'…'}` |
 | Kranen, takels en liften (ronde 7) | `site/techniek/hijstechnieklab/uitleghulp.js`; de stappen staan in `examples` in `content.js`, met de ID als vijfde element van elke stap |
+| Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
+| Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
+| Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
+| Wiskunde (uitrol #2276, ronde 5): Geodriehoek, Oppervlakte, Statistiek, Kans | `site/wiskunde/<lab>-uitleghulp.js` (gewoon script, zet `HULP_…`) en `site/wiskunde/kanslab/uitleghulp.js`; de stappen staan in `STEPS`, `WALKS` of `lessons`. In `controle.mjs` één regel `wisLos(…)` |
+| Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
+| Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
+| Natuurkunde (uitrol #2276, ronde 4): Warmte, Magnetisme, Energie en vermogen, Bewegingsdiagrammen | `uitleghulp.js` in de map van het lab; de stappen staan in `WALK` in `index.html` (Bewegingsdiagrammen: `app.js`). In `controle.mjs` één regel `walk('Naam', 'pagina', 'hulpbestand')` |
+| Geluid | `site/natuurkunde/geluidlab-uitleghulp.js`; de stappen staan in `WALK` in `geluidlab.html` |
+| Druk | `site/natuurkunde/druk-uitleghulp.js`; de teksten staan in `lessons` in `druk.html` (vijf onderwerpen van vier stappen). `STAPPEN` in het hulpbestand geeft ze in dezelfde volgorde een ID. De knoppen komen in `#uitleghulp`, onder de theorie |
 
 ## Een lab toevoegen
 
@@ -460,7 +469,29 @@ en bladert de leerling zelf door de beelden.
   - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
   - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
   - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
+- **Biologie onderbouw en vmbo, ronde 6 van #2276.** De bouwstenen staan in `site/biologie/hulpbeeld.js`. Een animatie is
+  `HulpBeeld.maak('naam', { naam, h, teksten: ['zin 1', 'zin 2'], teken: p => '…' })`: één zin per beeld, en bij `p = 1` is beeld 2 af.
+  De tijd, het stilstaan per beeld en de beelden bij *minder beweging* gaan vanzelf. Alles is getest in
+  `bronnen/tests/uitleghulp-ronde-6.test.mjs`, ook de sommen in de hulpteksten.
+  - Fotosynthese: *boom op de weegschaal*, *sluitcellen*, *fietsen bouwen* (beperkende factor), *munten* (netto), *kleuren*.
+  - Spijsvertering: *papier* (mechanisch en chemisch), *vetdruppel*, *darmvlokken uitrollen*, *donut*.
+  - Ademhaling: *spuit*, *touw* (middenrif), *twee lokalen* (van veel naar weinig), *bus* (koolmonoxide), *kieuwplaatjes*, *twee straten* (vogel).
+  - Hart en bloedsomloop: *baan in een 8*, *beek*, *kuitspier*, *omdraaien* (links en rechts), *tankwagen* (kransslagaders), *drie namen*.
+  - Voortplanting: *ontvanger* (hormoon), *terugtellen*, *theezakje* (placenta). Ecosystemen: *van 100 naar 1*, *legosteentjes*.
+- **Een lab op `biologie-proeven/proef.js`** (Fotosynthese; ook Osmose en Temperatuurregeling): dat bestand kent de hulpknoppen niet.
+  `koppelFotosyntheseHulp` in `fotosynthese/uitleghulp.js` hangt ze na het tekenen onder de stap en stopt *Speel alles af*.
 
+- **Wiskunde, ronde 5 van #2276.** Tekenhulp: `site/wiskunde/uitlegbeeld.js` (`WisBeeld`). Je schrijft scènes `[zin, getallen]` en één tekenfunctie; tussen twee scènes
+  lopen de getallen in elkaar over. Bouwstenen voor lijnen, bogen, hoeken, draaien en een punt dat een route loopt. Uitleg staat bovenin dat bestand.
+  Test van elk beeld en elk rekenvoorbeeld: `bronnen/tests/uitleghulp-wiskunde.test.mjs`.
+  - Geodriehoek: `geo-papier`, `geo-benen` (langere benen, zelfde hoek), `geo-kanten` (van rechts of van links tellen).
+  - Vlakke figuren: `vf-dozen`, `vf-latjes` (omtrek gelijk, oppervlakte kleiner), `vf-potlood` (gestrekte hoek), `vf-lijnen` (hoogtelijn, zwaartelijn, deellijn,
+    middelloodlijn), `vf-wereldbol`, `vf-klok` (360 min de hoek), `vf-krijtje` (waarom een boog), `vf-brug` (bestaat de driehoek?), `vf-ladder`, `vf-waaier`.
+  - Oppervlakte: `op-tuin` (omtrek en oppervlakte), `op-strookjes` (eenheden gelijk maken), `op-helft`, `op-toren`, `op-kaarten`, `op-hoekjes`, `op-wiel` (π),
+    `op-pizza`, `op-klimmer`, `op-etiket`, `op-schil`.
+  - Pythagoras: `py-draaien`, `py-bewijs`, `py-water`, `py-touw`, `py-nul`, `py-paal`, `py-gras`.
+  - Statistiek: `st-as`, `st-laden`, `st-nacht`, `st-honderd`, `st-delen`, `st-zakjes` en `st-weging` (zelfde bouwer), `st-lengte`, `st-zakgeld`, `st-elastiek`.
+  - Kans: `ka-siroop`, `ka-stenen`, `ka-bakje`, `ka-handen`, `ka-routes`.
 - **Scheikunde vmbo, ronde 3 van #2276.** Deze vergelijkingen zijn gemaakt met `site/scheikunde/uitlegbeeld.js`: je schrijft scènes met één zin en een lijst dingen
   (`blok`, `bol`, `tekst`, `lijn`, `pijl`, `mens` of een eigen soort). Een ding met hetzelfde id schuift naar zijn nieuwe plek. Uitleg staat bovenin dat bestand.
   Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-3.test.mjs`. Gebruik in de eigenschappen van een ding niet de namen `s`, `x`, `y` en `o`.
@@ -470,3 +501,13 @@ en bladert de leerling zelf door de beelden.
   - Formules en namen: `fn-torens`, `fn-dambord`, `fn-tasjes`. Reactievergelijkingen: `rv-fietsen`, `rv-pakken`, `rv-recept`.
     De torens komen uit `UitlegBeeld.torens({ a, b, … })`: bruikbaar bij elk kleinste gemeenschappelijke veelvoud.
   - Verbranden en blussen: `vb-kruk` (branddriehoek), `vb-co` (CO₂, CO of roet), `vb-bus` (CO in je bloed) en `vb-oppervlak` (*Meer oppervlak* uit Vertering, met steenkool).
+- **Natuurkunde, ronde 4** (issue #2276). Getekend met `scheikunde/uitlegbeeld.js`. `site/natuurkunde/hulpbeeld.js` geeft de kleuren van natuurkunde, een
+  meelopende teller (`getal`) en een klok (`klok.s`) voor dingen die blijven bewegen. Noem een eigen getal in een ding niet `s`, `x`, `y` of `o`: die gebruikt de motor zelf.
+  Test: `bronnen/tests/uitleghulp-ronde-4.test.mjs`.
+  - Warmte: *De rij kinderen* (geleiding), *Sneeuwpop met een jas* (isoleren), *Blokjes van 2 J* (Q berekenen), *Pakketjes warmte* (Q op = Q af).
+  - Geluid: *De wave* (tussenstof), *Harder of hoger* (amplitude), *Stofzuigers* (decibel).
+  - Magnetisme: *De gebroken magneet* (magneten), *De kraan op de schroothoop* (elektromagneet).
+  - Energie en vermogen: *Twee kranen* (E = P × t), *Hometrainer* (kWh), *Koeriers met een rugzak* (spanning).
+  - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
+  - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
+- **`hervat()` wist zichzelf.** Lees hem één keer in een variabele en zoek daarna de stap; niet binnen `findIndex`.

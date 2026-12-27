@@ -153,32 +153,32 @@ function vrijBeeld(){
 /* ---------- Uitleg ---------- */
 const WALKS=[
   {n:'De stelling',s:[
-    {t:'Rechthoekige driehoek',p:'Driehoek ABC heeft een <b>rechte hoek</b> bij C. De zijden aan de rechte hoek heten <b>rechthoekszijden</b>. De zijde tegenover de rechte hoek is de <b>schuine zijde</b>; dat is altijd de langste.',sc:()=>rechth(4,3,0,['A','B','C'],['BC = 4','AC = 3','AB = 5'],{hl:2})},
-    {t:'Vierkanten op de zijden',p:'Zet op elke zijde een vierkant. De oppervlakten zijn 4² = 16, 3² = 9 en 5² = 25.',sc:()=>rechth(4,3,0,['A','B','C'],[null,null,null],{kwadraten:['16','9','25']})},
-    {t:'De stelling van Pythagoras',p:'De twee kleine vierkanten zijn samen even groot als het grote: 16 + 9 = 25. Dus <b>BC² + AC² = AB²</b>. Dit geldt alleen in een rechthoekige driehoek.',sc:()=>rechth(4,3,0,['A','B','C'],[null,null,null],{kwadraten:['16','9','25'],hl:2})}]},
+    {id:'zijden',t:'Rechthoekige driehoek',p:'Driehoek ABC heeft een <b>rechte hoek</b> bij C. De zijden aan de rechte hoek heten <b>rechthoekszijden</b>. De zijde tegenover de rechte hoek is de <b>schuine zijde</b>; dat is altijd de langste.',sc:()=>rechth(4,3,0,['A','B','C'],['BC = 4','AC = 3','AB = 5'],{hl:2})},
+    {id:'vierkanten',t:'Vierkanten op de zijden',p:'Zet op elke zijde een vierkant. De oppervlakten zijn 4² = 16, 3² = 9 en 5² = 25.',sc:()=>rechth(4,3,0,['A','B','C'],[null,null,null],{kwadraten:['16','9','25']})},
+    {id:'stelling',t:'De stelling van Pythagoras',p:'De twee kleine vierkanten zijn samen even groot als het grote: 16 + 9 = 25. Dus <b>BC² + AC² = AB²</b>. Dit geldt alleen in een rechthoekige driehoek.',sc:()=>rechth(4,3,0,['A','B','C'],[null,null,null],{kwadraten:['16','9','25'],hl:2})}]},
   {n:'Schuine zijde',s:[
-    {t:'Wat weet je?',p:'Hoek C is recht. BC = 6 en AC = 8. Gevraagd: AB, de schuine zijde.',sc:()=>rechth(6,8,0,['A','B','C'],['BC = 6','AC = 8','AB = ?'])},
-    {t:'Kwadrateer en tel op',p:'AB² = 6² + 8² = 36 + 64 = <b>100</b>.',sc:()=>rechth(6,8,0,['A','B','C'],[null,null,null],{kwadraten:['36','64','100']})},
-    {t:'Neem de wortel',p:'AB = √100 = <b>10</b>. Komt er geen mooi getal uit, rond dan af, meestal op één decimaal.',sc:()=>rechth(6,8,0,['A','B','C'],['BC = 6','AC = 8','AB = 10'])}]},
+    {id:'schuin-weten',t:'Wat weet je?',p:'Hoek C is recht. BC = 6 en AC = 8. Gevraagd: AB, de schuine zijde.',sc:()=>rechth(6,8,0,['A','B','C'],['BC = 6','AC = 8','AB = ?'])},
+    {id:'schuin-kwadraat',t:'Kwadrateer en tel op',p:'AB² = 6² + 8² = 36 + 64 = <b>100</b>.',sc:()=>rechth(6,8,0,['A','B','C'],[null,null,null],{kwadraten:['36','64','100']})},
+    {id:'schuin-wortel',t:'Neem de wortel',p:'AB = √100 = <b>10</b>. Komt er geen mooi getal uit, rond dan af, meestal op één decimaal.',sc:()=>rechth(6,8,0,['A','B','C'],['BC = 6','AC = 8','AB = 10'])}]},
   {n:'Rechthoekszijde',s:[
-    {t:'Wat weet je?',p:'Hoek C is recht. AB = 13 (de schuine zijde) en BC = 5. Gevraagd: AC.',sc:()=>rechth(5,12,0,['A','B','C'],['BC = 5','AC = ?','AB = 13'])},
-    {t:'Groot min klein',p:'Nu trek je af: AC² = 13² − 5² = 169 − 25 = <b>144</b>. Je trekt af omdat AC níet de schuine zijde is.',sc:()=>rechth(5,12,0,['A','B','C'],[null,null,null],{kwadraten:['25','144','169']})},
-    {t:'Neem de wortel',p:'AC = √144 = <b>12</b>.',sc:()=>rechth(5,12,0,['A','B','C'],['BC = 5','AC = 12','AB = 13'])}]},
+    {id:'recht-weten',t:'Wat weet je?',p:'Hoek C is recht. AB = 13 (de schuine zijde) en BC = 5. Gevraagd: AC.',sc:()=>rechth(5,12,0,['A','B','C'],['BC = 5','AC = ?','AB = 13'])},
+    {id:'recht-aftrekken',t:'Groot min klein',p:'Nu trek je af: AC² = 13² − 5² = 169 − 25 = <b>144</b>. Je trekt af omdat AC níet de schuine zijde is.',sc:()=>rechth(5,12,0,['A','B','C'],[null,null,null],{kwadraten:['25','144','169']})},
+    {id:'recht-wortel',t:'Neem de wortel',p:'AC = √144 = <b>12</b>.',sc:()=>rechth(5,12,0,['A','B','C'],['BC = 5','AC = 12','AB = 13'])}]},
   {n:'Is hij rechthoekig?',s:[
-    {t:'Drie zijden',p:'Een driehoek heeft zijden 7, 9 en 12. Is hij rechthoekig? Als dat zo is, dan ligt de rechte hoek tegenover de langste zijde, 12.',sc:()=>driehoek({pts:hoekpunten(7,9,12),namen:['P','Q','R'],zijden:['7','9','12']})},
-    {t:'Vergelijk de kwadraten',p:'7² + 9² = 49 + 81 = <b>130</b>. 12² = <b>144</b>. Dat is niet gelijk. De driehoek is dus <b>niet rechthoekig</b>. 130 is kleiner, dus de grootste hoek is stomp.',sc:()=>driehoek({pts:hoekpunten(7,9,12),namen:['P','Q','R'],zijden:['7','9','12'],kwadraten:['49','81','144']})}]},
+    {id:'controle-zijden',t:'Drie zijden',p:'Een driehoek heeft zijden 7, 9 en 12. Is hij rechthoekig? Als dat zo is, dan ligt de rechte hoek tegenover de langste zijde, 12.',sc:()=>driehoek({pts:hoekpunten(7,9,12),namen:['P','Q','R'],zijden:['7','9','12']})},
+    {id:'controle-kwadraten',t:'Vergelijk de kwadraten',p:'7² + 9² = 49 + 81 = <b>130</b>. 12² = <b>144</b>. Dat is niet gelijk. De driehoek is dus <b>niet rechthoekig</b>. 130 is kleiner, dus de grootste hoek is stomp.',sc:()=>driehoek({pts:hoekpunten(7,9,12),namen:['P','Q','R'],zijden:['7','9','12'],kwadraten:['49','81','144']})}]},
   {n:'In het assenstelsel',s:[
-    {t:'Twee punten',p:'Hoe ver liggen A(1, 2) en B(7, 10) uit elkaar?',sc:()=>G.grafiek({v:G.venster([[1,2],[7,10]],5),punten:[{x:1,y:2,t:'A(1, 2)'},{x:7,y:10,t:'B(7, 10)'}],segment:[{x1:1,y1:2,x2:7,y2:10}]})},
-    {t:'Maak een driehoek',p:'Ga van A eerst 6 naar rechts en dan 8 omhoog. AB is de schuine zijde. AB = √(6² + 8²) = √100 = <b>10</b>.',sc:()=>G.grafiek({v:G.venster([[1,2],[7,10]],5),punten:[{x:1,y:2,t:'A(1, 2)'},{x:7,y:10,t:'B(7, 10)'}],segment:[{x1:1,y1:2,x2:7,y2:10},{x1:1,y1:2,x2:7,y2:2,cls:'g-seg2',t:'6'},{x1:7,y1:2,x2:7,y2:10,cls:'g-seg2',t:'8'}]})}]},
+    {id:'assen-punten',t:'Twee punten',p:'Hoe ver liggen A(1, 2) en B(7, 10) uit elkaar?',sc:()=>G.grafiek({v:G.venster([[1,2],[7,10]],5),punten:[{x:1,y:2,t:'A(1, 2)'},{x:7,y:10,t:'B(7, 10)'}],segment:[{x1:1,y1:2,x2:7,y2:10}]})},
+    {id:'assen-driehoek',t:'Maak een driehoek',p:'Ga van A eerst 6 naar rechts en dan 8 omhoog. AB is de schuine zijde. AB = √(6² + 8²) = √100 = <b>10</b>.',sc:()=>G.grafiek({v:G.venster([[1,2],[7,10]],5),punten:[{x:1,y:2,t:'A(1, 2)'},{x:7,y:10,t:'B(7, 10)'}],segment:[{x1:1,y1:2,x2:7,y2:10},{x1:1,y1:2,x2:7,y2:2,cls:'g-seg2',t:'6'},{x1:7,y1:2,x2:7,y2:10,cls:'g-seg2',t:'8'}]})}]},
   {n:'In de ruimte',s:[
-    {t:'Diagonaal van het grondvlak',p:'Balk ABCD.EFGH met AB = 4, BC = 3 en BF = 12. In het grondvlak: AC² = 4² + 3² = 25.',sc:()=>balk(4,3,12,1,['AB = 4','BC = 3','BF = 12'])},
-    {t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
+    {id:'ruimte-grondvlak',t:'Diagonaal van het grondvlak',p:'Balk ABCD.EFGH met AB = 4, BC = 3 en BF = 12. In het grondvlak: AC² = 4² + 3² = 25.',sc:()=>balk(4,3,12,1,['AB = 4','BC = 3','BF = 12'])},
+    {id:'ruimte-lichaam',t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
   {n:'Veelgemaakte fouten',s:[
-    {t:"Rechthoekszijde",p:"Is de schuine zijde gegeven, dan <b>trek je af</b>: AB² = 13² − 5² = 144, dus AB = 12.",sc:()=>foutBeeld("AB² = 13² + 5² = 194","AB² = 13² − 5² = 144\nAB = 12")},
-    {t:"Wortel vergeten",p:"AC² = 25 is nog niet het antwoord. Neem de wortel: AC = <b>5</b>.",sc:()=>foutBeeld("AC² = 25\nAC = 25","AC² = 25\nAC = √25 = 5")},
-    {t:"Niet zomaar optellen",p:"De schuine zijde is korter dan de twee andere samen: bij 3 en 4 is die <b>5</b>, niet 7.",sc:()=>foutBeeld("schuin = 3 + 4 = 7","schuin = √(3² + 4²) = 5")}]},
+    {id:'fout-aftrekken',t:"Rechthoekszijde",p:"Is de schuine zijde gegeven, dan <b>trek je af</b>: AB² = 13² − 5² = 144, dus AB = 12.",sc:()=>foutBeeld("AB² = 13² + 5² = 194","AB² = 13² − 5² = 144\nAB = 12")},
+    {id:'fout-wortel',t:"Wortel vergeten",p:"AC² = 25 is nog niet het antwoord. Neem de wortel: AC = <b>5</b>.",sc:()=>foutBeeld("AC² = 25\nAC = 25","AC² = 25\nAC = √25 = 5")},
+    {id:'fout-optellen',t:"Niet zomaar optellen",p:"De schuine zijde is korter dan de twee andere samen: bij 3 en 4 is die <b>5</b>, niet 7.",sc:()=>foutBeeld("schuin = 3 + 4 = 7","schuin = √(3² + 4²) = 5")}]},
 ];
-const LAB={id:'pythagoraslab',titel:'Stelling van Pythagoras',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,renderVrij,
+const LAB={id:'pythagoraslab',titel:'Stelling van Pythagoras',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,HULP,renderVrij,
   leerpadNoot:'Oppervlakte van figuren oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. Exact rekenen met wortels (vwo) oefen je bij <a href="herleidlab.html?niveau=vwo">Herleiden</a>.',
   uitlegInfo:['Wie was Pythagoras?','Pythagoras was een Griekse wiskundige (ongeveer 570 tot 495 voor Christus). De stelling is naar hem genoemd, maar was al eerder bekend in Babylonië en India.'],
   doelen:['Je kunt in een rechthoekige driehoek de schuine zijde en de rechthoekszijden aanwijzen.','Je kunt met de stelling van Pythagoras de schuine zijde berekenen.','Je kunt met de stelling van Pythagoras een rechthoekszijde berekenen.','Je kunt controleren of een driehoek rechthoekig is.','Je kunt de stelling toepassen in een situatie en in een assenstelsel.','Je kunt de lichaamsdiagonaal van een balk berekenen.'],

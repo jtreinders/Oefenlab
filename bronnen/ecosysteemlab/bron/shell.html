@@ -364,7 +364,7 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
       <h3>Het spel</h3>
       <p>Elke ronde is één jaar. Je kunt de omgeving veranderen met de schuifjes en per ronde één gebeurtenis kiezen. Klik daarna op <b>Volgende ronde</b>. Het logboek noemt de grootste veranderingen en waarschijnlijke verklaringen op basis van het model.</p>
       <p>In dit model verdwijnt een soort uit het gebied als er minder dan 2% van over is (bij planten 1%). Dat noemen we hier lokaal uitsterven. De drempel is een modelkeuze. Terugkeer van buitenaf wordt niet berekend; herstel kan alleen zolang de soort nog aanwezig is.</p>
-    </section>
+    <div data-hulp="spel"></div></section>
     <section>
       <h3>Het voedselweb lezen</h3>
       <div id="bosketen" class="bosketen">
@@ -379,6 +379,7 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
           <figure><img src="ecosysteemlab-beeld/mees.webp" width="297" height="221" alt="" loading="lazy"><figcaption>Koolmees</figcaption></figure>
         </div>
         <p id="keten-tekst" role="status">1 van 3. De eik maakt met zonlicht zelf glucose. De eik is een producent.</p>
+        <div id="keten-hulp"></div>
         <div class="keten-bediening" role="group" aria-label="Stappen in de voedselketen">
           <button type="button" class="btn-ghost" id="keten-vorige" disabled>← Vorige</button>
           <button type="button" class="btn-ghost" data-ketenstap="0" aria-label="Stap 1: eik" aria-current="step">1</button>
@@ -390,18 +391,18 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
       </div>
       <p>De soorten staan in overzichtelijke groepen. Alleseters kunnen op meer dan één voedselniveau eten: onderaan de <b>producenten</b> (planten en algen), daarboven de <b>herbivoren</b> (planteneters), dan de <b>kleine carnivoren en alleseters</b> en bovenaan de <b>toppredatoren</b>. In de complexe spelvorm staan de <b>reducenten</b> eronder.</p>
       <p>Een pijl wijst van het voedsel naar wie het eet. Zo zie je welke kant de energie op stroomt. Soms slaat een pijl een rij over: de vos eet ook bosbessen, de koolmees ook zaden van de eik.</p>
-    </section>
+    <div data-hulp="web-lezen"></div></section>
     <section>
       <h3>Waar blijft het voedsel? De 10%-regel</h3>
       <p>Bij elke stap in een voedselketen wordt een deel van de energie doorgegeven in nieuwe biomassa. Veel energie komt vrij als warmte bij de verbranding. Ook wordt niet alles opgegeten of verteerd. De 10%-regel is een vuistregel voor energieoverdracht tussen voedselniveaus, geen vaste bovengrens.</p>
       <p>Dit model rekent met koolstof. Van de gegeten koolstof wordt bij zoogdieren en vogels 4% nieuwe biomassa en bij de andere dieren 10%. Dit zijn vereenvoudigde modelkeuzes, geen universele percentages. De rest gaat naar CO₂ of ontlasting. Warmte is energie en heeft hier geen massa in gram.</p>
       <p><b>Biomassa is niet hetzelfde als aantal dieren.</b> De waarden zijn kg koolstof per hectare (kg C/ha), niet het totale lichaamsgewicht. Een biomassapiramide kan in water omgekeerd zijn: weinig algenbiomassa kan door snelle groei veel consumenten onderhouden. Een energiepiramide is wel altijd rechtop.</p>
-    </section>
+    <div data-hulp="tien-procent"></div></section>
     <section>
       <h3>Verzadiging en honger</h3>
       <p>Een roofdier kan niet onbeperkt eten. Als er veel prooi is, eet het tot het vol zit (verzadiging). De voedselopname per dier groeit dan nauwelijks verder mee. Is er weinig prooi, dan krijgt het honger. Bij ernstige honger gaan tot 2,5 keer zoveel dieren dood als normaal.</p>
       <p>Een dier met meer soorten voedsel eet vooral wat er veel is. Wordt één prooi zeldzaam, dan schakelt het over op een andere.</p>
-    </section>
+    <div data-hulp="verzadiging"></div></section>
     <section>
       <h3>Planten en de schuifjes</h3>
       <ul>
@@ -410,21 +411,21 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
         <li><b>Zoetwaterinstroom</b> in de Noordzee: veel rivierwater maakt de zee minder zout. Zeesterren en zee-egels kunnen daar slecht tegen. In de complexe spelvorm voeren rivieren dan ook extra nitraat aan.</li>
         <li><b>Houtkap en jacht</b> haalt hout, herten en vossen weg. <b>Visserij</b> haalt haring, kabeljauw, zandspiering en mosselen weg.</li>
       </ul>
-    </section>
+    <div data-hulp="schuifjes"></div></section>
     <section>
       <h3>Kringlopen (complexe spelvorm)</h3>
       <p>Planten nemen CO₂ op uit de lucht (of het water) en nitraat uit de bodem. Dieren eten de planten. Bij ademhaling komt de koolstof weer vrij als CO₂. Dode resten en ontlasting worden afgebroken door schimmels en bacteriën. Daarbij komen CO₂ en nitraat vrij, die de planten weer gebruiken.</p>
       <p>Het model houdt een vereenvoudigde stoffenboekhouding bij: er komt geen koolstof of stikstof bij en er verdwijnt niets. Alleen wat de mens weghaalt (hout, vis), wat er van buiten bij komt (kunstmest, insecten) en stikstof die uitspoelt of als stikstofgas ontsnapt, wordt apart bijgehouden. Het blokje <b>Kringlopen</b> rekent elke ronde na dat de som klopt.</p>
       <p>Bij te weinig actieve reducenten stapelen de dode resten zich op, kan nitraat schaars worden en neemt de plantengroei af. Te veel stikstof is ook niet goed: in dit model remt een overschot de bosbes rechtstreeks. Concurrentie met gras wordt niet afzonderlijk berekend.</p>
-    </section>
+    <div data-hulp="kringlopen"></div></section>
     <section>
       <h3>Zuurstof en de dode zone (Noordzee)</h3>
       <p>Als er heel veel algen groeien (bijvoorbeeld door kunstmest uit de rivieren), sterven die ook massaal. Bacteriën breken ze af en verbruiken daarbij zuurstof. Op de bodem kan de zuurstof dan bijna op raken: een dode zone. Zeesterren, zee-egels en krabben gaan als eerste dood. Mosselen kunnen hun schelp sluiten en houden het langer vol.</p>
-    </section>
+    <div data-hulp="zuurstof"></div></section>
     <section>
-      <h3>Weide en sloot</h3><p>Dierlijke mest bevat organisch materiaal en stikstof. Een deel van de stikstof is direct beschikbaar, de rest komt geleidelijk vrij bij afbraak. Regen verplaatst een deel van het overschot uit de bodem naar de sloot. Een onbemeste oeverstrook remt dit transport; de stoffen blijven wel in het systeem.</p><p>Meer gras kan pinksterbloemen beschaduwen. De rupsen van het oranjetipje hebben in dit model alleen pinksterbloem als waardplant. Meer algen en kroos nemen licht weg bij hoornblad. Afbraak van organisch materiaal verbruikt zuurstof in het water. De reiger kan vis, kikkers en muizen eten en verbindt zo beide voedselwebben.</p><p>Maaien en afvoeren verwijdert koolstof en stikstof. Het opent het grasdek, maar raakt ook bloeiende planten. Maaimomenten, broedseizoenen en levensstadia zijn niet afzonderlijk gemodelleerd. Regenwormen zijn afvaleters; bacteriën en schimmels zijn reducenten.</p><p>Fosfaat wordt voldoende beschikbaar verondersteld. De uitkomsten zijn een didactisch model, geen bemestingsadvies. Ook zonder ingrepen kunnen soorten en voorraden veranderen door voedselrelaties en stoftransport; het is geen exact evenwicht zoals de standaardstand van bos en Noordzee.</p></section><section><h3>Over het model</h3>
+      <h3>Weide en sloot</h3><p>Dierlijke mest bevat organisch materiaal en stikstof. Een deel van de stikstof is direct beschikbaar, de rest komt geleidelijk vrij bij afbraak. Regen verplaatst een deel van het overschot uit de bodem naar de sloot. Een onbemeste oeverstrook remt dit transport; de stoffen blijven wel in het systeem.</p><p>Meer gras kan pinksterbloemen beschaduwen. De rupsen van het oranjetipje hebben in dit model alleen pinksterbloem als waardplant. Meer algen en kroos nemen licht weg bij hoornblad. Afbraak van organisch materiaal verbruikt zuurstof in het water. De reiger kan vis, kikkers en muizen eten en verbindt zo beide voedselwebben.</p><p>Maaien en afvoeren verwijdert koolstof en stikstof. Het opent het grasdek, maar raakt ook bloeiende planten. Maaimomenten, broedseizoenen en levensstadia zijn niet afzonderlijk gemodelleerd. Regenwormen zijn afvaleters; bacteriën en schimmels zijn reducenten.</p><p>Fosfaat wordt voldoende beschikbaar verondersteld. De uitkomsten zijn een didactisch model, geen bemestingsadvies. Ook zonder ingrepen kunnen soorten en voorraden veranderen door voedselrelaties en stoftransport; het is geen exact evenwicht zoals de standaardstand van bos en Noordzee.</p><div data-hulp="weide-sloot"></div></section><section><h3>Over het model</h3>
       <p>Het spel rekent met een uitgebreid Lotka-Volterra-model: groei van planten met een draagkracht, eten volgens een Holling-type-II-respons (verzadiging), vaste omzettingspercentages en concurrentie binnen de soort. In elk jaar zitten veel kleine rekenstapjes. De standaardbegintoestand is een evenwicht: als je niets verandert, blijft alles gelijk. Met aangepaste beginvoorraden in de complexe stand kan het systeem ook zonder verdere ingreep veranderen. De getallen zijn bedacht om te laten zien hoe het werkt. Het zijn geen metingen uit een echt bos of een echte zee.</p>
-    </section>
+    <div data-hulp="model"></div></section>
   </div>
 </section>
 <details class="card docent uitklap" id="voorDeDocent"><summary>Voor de docent: aansluiting, model en bronnen</summary><div class="theory">

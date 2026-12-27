@@ -106,15 +106,15 @@ P1.raadsel=function(){
 };
 /* uitleg: van gewone vierhoek naar vierkant */
 var FAM=[
- ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.'],
- ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).'],
- ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.'],
- ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.'],
- ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.'],
- ['rechthoek',[[0,0],[5,0],[5,3],[0,3]],'Zet het parallellogram rechtop. Vier rechte hoeken: een <b>rechthoek</b>.'],
- ['vierkant',[[0.5,0],[4.5,0],[4.5,4],[0.5,4]],'Maak alle zijden even lang. Een <b>vierkant</b>: vier rechte hoeken én vier even lange zijden.'],
- ['ruit',[[0,0],[4,0],[6,3.4641],[2,3.4641]],'Duw het vierkant scheef, maar houd de zijden even lang. Dat is een <b>ruit</b>.'],
- ['vlieger',[[0,1.7],[1.6,0],[6,1.7],[1.6,3.4]],'Twee paar even lange zijden die naast elkaar liggen: een <b>vlieger</b>. Eén diagonaal is de symmetrieas.']
+ ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.','vf-fam-gewoon'],
+ ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).','vf-fam-trapezium'],
+ ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.','vf-fam-gelijkbenig'],
+ ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.','vf-fam-rechthoekig'],
+ ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.','vf-fam-parallellogram'],
+ ['rechthoek',[[0,0],[5,0],[5,3],[0,3]],'Zet het parallellogram rechtop. Vier rechte hoeken: een <b>rechthoek</b>.','vf-fam-rechthoek'],
+ ['vierkant',[[0.5,0],[4.5,0],[4.5,4],[0.5,4]],'Maak alle zijden even lang. Een <b>vierkant</b>: vier rechte hoeken én vier even lange zijden.','vf-fam-vierkant'],
+ ['ruit',[[0,0],[4,0],[6,3.4641],[2,3.4641]],'Duw het vierkant scheef, maar houd de zijden even lang. Dat is een <b>ruit</b>.','vf-fam-ruit'],
+ ['vlieger',[[0,1.7],[1.6,0],[6,1.7],[1.6,3.4]],'Twee paar even lange zijden die naast elkaar liggen: een <b>vlieger</b>. Eén diagonaal is de symmetrieas.','vf-fam-vlieger']
 ];
 function famScript(box){
   var F,cur=null,stop=function(){};
@@ -125,7 +125,7 @@ function famScript(box){
   function go(k){stop();var to=FAM[k][1].map(function(q){return P(q[0],q[1])}),from=cur||to;
     stop=tween(1100,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});show(ps,e>=1?FAM[k][0]:null);if(e>=1)cur=to})}
   Script(box,{delay:4200,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.6,x1:6.6,y0:-0.8,y1:4.6,maxW:520,title:'Vierhoek die van vorm verandert'});cur=null;stop();go(0)},
-    steps:FAM.map(function(f,k){return {t:f[2],run:function(){go(k)}}})});
+    steps:FAM.map(function(f,k){return {id:f[3],t:f[2],run:function(){go(k)}}})});
 }
 function galerij(box){
   function card(name,o){return '<figure class="gal">'+shapeSVG(name,Object.assign({w:150,rot:0},o||{}))+'<figcaption><b>'+name+'</b><span>'+DEF[name]+'</span></figcaption></figure>'}
@@ -246,11 +246,11 @@ function scheurScript(box){
       F.poly(ps,'s1 papier');F.label(ps,0,'A');F.label(ps,1,'B');F.label(ps,2,'C');
       grp=[sector(A,B,C,cols[0],deg(angs[0])),sector(B,C,A,cols[1],deg(angs[1])),sector(C,A,B,cols[2],deg(angs[2]))];},
     steps:[
-      {t:'Knip een driehoek uit papier. Kleur de drie hoeken.'},
-      {t:'Scheur de drie hoeken eraf.',run:function(){grp.forEach(function(s,i){var c=centroid(ps),o=vmul(unit(vsub(s.V,c)),0.6);move(s,vadd(s.V,o),0,800)})}},
-      {t:'Leg de hoeken tegen elkaar, met de punten op één plek.',run:function(){
+      {id:'vf-scheur-knip',t:'Knip een driehoek uit papier. Kleur de drie hoeken.'},
+      {id:'vf-scheur-scheur',t:'Scheur de drie hoeken eraf.',run:function(){grp.forEach(function(s,i){var c=centroid(ps),o=vmul(unit(vsub(s.V,c)),0.6);move(s,vadd(s.V,o),0,800)})}},
+      {id:'vf-scheur-leg',t:'Leg de hoeken tegen elkaar, met de punten op één plek.',run:function(){
         var O=P(3.5,-1.9), base=0; F.seg(P(0.6,-1.9),P(6.4,-1.9),'help');
         grp.forEach(function(s){var sw=Math.abs(s.sw), start=s.sw>0?s.a0:s.a0+s.sw;move(s,O,base-start,1400);base+=sw})}},
-      {t:'Samen vormen ze een rechte lijn: een <b>gestrekte hoek</b> van 180°. Dat geldt voor élke driehoek.',run:function(){var t=F.el('text',{x:F.X(3.5),y:F.Y(-2.45),'class':'fname'},F.T);t.textContent=angs.join('° + ')+'° = 180°'}}
+      {id:'vf-scheur-lijn',t:'Samen vormen ze een rechte lijn: een <b>gestrekte hoek</b> van 180°. Dat geldt voor élke driehoek.',run:function(){var t=F.el('text',{x:F.X(3.5),y:F.Y(-2.45),'class':'fname'},F.T);t.textContent=angs.join('° + ')+'° = 180°'}}
     ]});
 }

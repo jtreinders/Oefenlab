@@ -1,0 +1,98 @@
+/* Hulpteksten bij Uitleg van Warmte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in index.html.
+   Spaarzaam: alleen bij een echt struikelpunt. De rekenvoorbeelden gebruiken verzonnen stoffen en komen niet in Oefenen voor. */
+import { maak, zet, INKT, VAK, BLAUW, GRIJS, BRUIN, f, klem, rij, klok, getal } from '../hulpbeeld.js';
+
+/* Geleiding: de trilling gaat de rij langs, niemand loopt weg. h = hoe ver de trilling is. */
+const N = 8, uitslag = (r, i) => 5 * klem(r.h - i) * Math.sin(2 * Math.PI * 1.4 * klok.s + i);
+const kind = `<circle cy="-30" r="9"/><path d="M-13 14V-8q0 -11 13 -11t13 11V14z"/>`;
+const kinderen = r => Array.from({ length: N }, (_, i) => `<g data-plek="${i}" transform="translate(${f((i - 3.5) * 36 + uitslag(r, i))} 0)" fill="${r.h > i + .5 ? VAK : GRIJS}" stroke="${INKT}" stroke-width="1.5">${r.bol ? '<circle r="15"/>' : kind}</g>`).join('');
+export const RIJ = zet('wa-rij', maak({ naam: 'Een rij kinderen, schouder aan schouder. Het wiebelen gaat van links naar rechts de rij langs. Niemand loopt weg.', hoog: 170, soorten: { kinderen }, scenes: [
+  { tekst: 'Een rij kinderen staat schouder aan schouder. Alleen het eerste kind wiebelt.', items: { a: ['kinderen', 180, 100, { h: 1 }], t: ['tekst', 40, 38, { t: 'wiebelt', a: 'start' }] } },
+  { tekst: 'Het stoot zijn buurkind aan. Dat gaat ook wiebelen, en dan het volgende.', items: { a: ['kinderen', 180, 100, { h: 4 }], p: ['pijl', 60, 34, { dx: 110, dy: 0 }] } },
+  { tekst: 'Nu wiebelt de hele rij. Toch staat ieder kind nog op zijn eigen plek.', items: { a: ['kinderen', 180, 100, { h: 8 }], p: ['pijl', 60, 34, { dx: 240, dy: 0 }] } },
+  { tekst: 'Zo gaat warmte door metaal. De deeltjes blijven op hun plek. Alleen het trillen gaat verder.', items: { b: ['kinderen', 180, 96, { h: 8, bol: 1 }], t: ['tekst', 180, 150, { t: 'deeltjes in een metalen staaf' }] } }
+] }));
+
+/* Isoleren: een jas houdt de warmte van buiten tegen. maat = hoe groot de sneeuwpop nog is. */
+const pop = r => `<g transform="scale(${r.maat.toFixed(3)})"><circle cy="-34" r="34" fill="#fff" stroke="${INKT}" stroke-width="2"/><circle cy="-88" r="23" fill="#fff" stroke="${INKT}" stroke-width="2"/><circle cx="-8" cy="-93" r="2.5" fill="${INKT}"/><circle cx="8" cy="-93" r="2.5" fill="${INKT}"/><path d="M0 -88L16 -84L0 -81Z" fill="${VAK}" stroke="${INKT}"/>${r.jas > .02 ? `<g opacity="${r.jas.toFixed(2)}"><path d="M-22 -72Q-42 -60 -40 -8H40Q42 -60 22 -72Q0 -60 -22 -72Z" fill="${BLAUW}" stroke="${INKT}" stroke-width="2"/><path d="M0 -65V-8" stroke="${INKT}" stroke-width="2"/></g>` : ''}</g>`;
+const grond = { g: ['lijn', 20, 176, { dx: 320, dy: 0, d: 3 }], l: ['tekst', 95, 200, { t: 'zonder jas' }], r: ['tekst', 265, 200, { t: 'met jas' }] };
+export const POP = zet('wa-pop', maak({ naam: 'Twee sneeuwpoppen in de dooi. De pop met een jas aan smelt veel langzamer.', hoog: 212, soorten: { pop }, scenes: [
+  { tekst: 'Het dooit. Twee sneeuwpoppen zijn even groot. Eén krijgt een dikke jas aan.', items: { ...grond, a: ['pop', 95, 176, { maat: 1, jas: 0 }], b: ['pop', 265, 176, { maat: 1, jas: 1 }] } },
+  { tekst: 'De lucht is warmer dan de sneeuw. Er gaat dus warmte naar de poppen toe. De jas laat maar weinig door.', items: { ...grond, a: ['pop', 95, 176, { maat: .85, jas: 0 }], b: ['pop', 265, 176, { maat: .97, jas: 1 }], p1: ['pijl', 14, 80, { dx: 44, dy: 0 }], p2: ['pijl', 14, 110, { dx: 40, dy: 0 }], p3: ['pijl', 14, 140, { dx: 40, dy: 0 }], q1: ['pijl', 196, 126, { dx: 20, dy: 0 }], w: ['tekst', 14, 58, { t: 'warmte', a: 'start', k: BRUIN }] } },
+  { tekst: 'De pop zonder jas is bijna weg. De pop met de jas staat er nog.', items: { ...grond, a: ['pop', 95, 176, { maat: .35, jas: 0 }], b: ['pop', 265, 176, { maat: .88, jas: 1 }] } }
+] }));
+
+/* Q = m · c · ΔT als blokjes: 3 gram naast elkaar, 5 graden op elkaar, elk blokje 2 J. */
+export const VOORBEELD = { c: 2, m: 3, dT: 5 };
+const { c, m, dT } = VOORBEELD, stapel = (g, h) => rij(g * h, k => [`b${k % g}-${Math.floor(k / g)}`, ['blok', 124 + (k % g) * 56, 172 - Math.floor(k / g) * 29, { b: 54, h: 27, k: VAK, t: `${c} J` }]]);
+const voet = g => ({ v: ['tekst', 180, 206, { t: g === 1 ? '1 gram' : `${g} gram naast elkaar` }] });
+export const STAPEL = zet('wa-stapel', maak({ naam: 'Blokjes van 2 joule: drie naast elkaar en vijf lagen hoog. Samen 30 joule.', hoog: 216, soorten: { getal }, scenes: [
+  { tekst: `Eén blokje is 1 gram die 1 graad warmer wordt. Dat kost bij deze stof ${c} J.`, items: { ...stapel(1, 1), v: ['tekst', 124, 206, { t: '1 gram' }], n: ['getal', 318, 176, { v: c, na: ' J', m: 20 }] } },
+  { tekst: `Je hebt ${m} gram. Voor 1 graad is dat ${m} · ${c} = ${m * c} J.`, items: { ...stapel(m, 1), ...voet(m), n: ['getal', 318, 176, { v: m * c, na: ' J', m: 20 }] } },
+  { tekst: `De stof wordt ${dT} graden warmer. Dat zijn ${dT} lagen van ${m * c} J: samen ${m * c * dT} J.`, items: { ...stapel(m, dT), ...voet(m), l: ['tekst', 48, 118, { t: `${dT} graden` }], n: ['getal', 318, 118, { v: m * c * dT, na: ' J', m: 20 }] } }
+] }));
+
+/* Q op = Q af: het blok geeft pakketjes van 250 J aan het water. Verzonnen getallen: het blok heeft 40 J per graad nodig, het water 400 J. */
+export const RUIL = { blok: 40, water: 400, Tb: 75, Tw: 20, pak: 250 };
+export const naPakjes = n => ({ blok: RUIL.Tb - n * RUIL.pak / RUIL.blok, water: RUIL.Tw + n * RUIL.pak / RUIL.water });
+const bak = r => `<rect x="-62" y="-54" width="124" height="108" rx="8" fill="${r.k}" stroke="${INKT}" stroke-width="2"/>`;
+const pakjes = n => rij(8, i => ['p' + i, ['blok', (i < 8 - n ? 58 : 238) + (i % 4) * 22 + 3, 92 + Math.floor(i / 4) * 26, { b: 19, h: 19, k: '#fde68a' }]]);
+const ruil = n => { const T = naPakjes(n); return { bk: ['bak', 94, 104, { k: VAK }], wt: ['bak', 274, 104, { k: BLAUW }], nb: ['tekst', 94, 36, { t: 'blok' }], nw: ['tekst', 274, 36, { t: 'water' }], ...pakjes(n), tb: ['getal', 94, 184, { v: T.blok, na: ' °C' }], tw: ['getal', 274, 184, { v: T.water, d: n === 4 ? 1 : 0, na: ' °C' }] }; };
+export const PAKJES = zet('wa-pakjes', maak({ naam: 'Pakketjes warmte gaan van een warm blok naar koud water. Het blok koelt 50 graden af, het water wordt 5 graden warmer.', hoog: 200, soorten: { bak, getal }, scenes: [
+  { tekst: 'Een warm blok en koud water. Elk geel vierkantje is een pakketje warmte van 250 J.', items: ruil(0) },
+  { tekst: 'De helft is overgestapt. Wat het blok kwijt is, zit nu in het water. Er verdwijnt geen pakketje.', items: ruil(4) },
+  { tekst: 'Alle 8 pakketjes zijn over: 2000 J eraf en 2000 J erbij. Het blok is 50 graden kouder, het water maar 5 graden warmer.', items: ruil(8) }
+] }));
+
+export const HULP = {
+  temperatuur: { geen: 'één duidelijke regel, en het beeld laat hem zien' },
+  'warm-koud': {
+    snap: `<p>Temperatuur en warmte lijken hetzelfde, maar dat is niet zo. Een kaarsvlam is veel <b>heter</b> dan een radiator. Toch krijg je een koude kamer niet warm met één kaars. De radiator geeft veel meer <b>warmte</b>.</p>
+<ul><li><b>Temperatuur</b>: hoe heet iets is (°C).</li><li><b>Warmte</b>: hoeveel energie er overgaat (J).</li></ul>`
+  },
+  geleiding: {
+    snap: `<p>Denk aan een rij kinderen, schouder aan schouder. Het eerste kind wiebelt en stoot het tweede aan. Zo gaat het <b>wiebelen</b> de hele rij langs. Niemand loopt weg.</p><div data-uh-anim="wa-rij"></div>`,
+    meer: `<p>Leg je ene hand op een metalen tafelpoot en je andere op het houten blad. Het metaal voelt kouder. Toch zijn ze <b>even warm</b>: allebei zo warm als de kamer.</p>
+<p>Je hand voelt niet de temperatuur, maar hoe snel hij warmte verliest. Metaal geleidt goed en haalt de warmte snel uit je hand. Hout doet dat langzaam.</p>`
+  },
+  stroming: {
+    snap: `<p>Waarom stijgt warme lucht op? De deeltjes bewegen sneller en gaan <b>verder uit elkaar</b>. In een liter warme lucht zitten dus minder deeltjes. Die liter is lichter dan een liter koude lucht.</p>
+<p>De zwaardere koude lucht zakt en duwt de warme lucht omhoog. Bij de radiator wordt zij ook warm. Zo ontstaat een rondje.</p>`,
+    voorkennis: [{ naar: '../dichtheid/index.html', tekst: 'Dichtheid', waarom: 'Daar zie je waarom iets lichts op iets zwaars drijft.' }]
+  },
+  straling: {
+    meer: `<p>Niet alleen hete dingen stralen. <b>Jij straalt ook</b>, de hele dag. Je ogen zien die straling niet, want het is infrarood.</p>
+<p>Een warmtebeeldcamera ziet haar wel. Daarmee vindt de brandweer mensen in een kamer vol rook.</p>`
+  },
+  isoleren: {
+    snap: `<p>Een trui voelt warm, maar hij <b>maakt</b> geen warmte. Leg een thermometer in een trui op tafel. Hij wijst gewoon de temperatuur van de kamer aan.</p>
+<p>Jij bent de kachel. De trui houdt jouw warmte alleen tegen. Isolatie in een muur doet hetzelfde met de warmte van de verwarming.</p>`,
+    meer: `<p>Geef je een sneeuwpop een jas, smelt hij dan sneller? Nee, juist <b>langzamer</b>. Isolatie remt warmte in beide richtingen: ook de warmte die naar binnen wil. Zo houdt een koeltas je drinken koud.</p><div data-uh-anim="wa-pop"></div>`
+  },
+  'soortelijke-warmte': { geen: 'twijfelpunt over gram of kilogram bij havo/vwo, voorgelegd aan JT (#2512); tot dan geen hulp' },
+  berekenen: {
+    snap: `<p>De formule telt blokjes. Neem een verzonnen stof: 1 gram heeft ${c} J nodig om 1 graad warmer te worden. Je hebt ${m} gram en wilt ${dT} graden erbij.</p><div data-uh-anim="wa-stapel"></div>
+<p class="uh-som">Q = ${m} · ${c} · ${dT} = ${m * c * dT} J</p><p>Reken je in kilogram? Dan gaat het net zo. Kijk altijd of c bij jouw eenheid past.</p>`
+  },
+  'op-is-af': {
+    snap: `<p>Het gaat om evenveel <b>joule</b>, niet om evenveel <b>graden</b>. Vergelijk het met geld. Geef jij een vriend 10 euro, dan heb jij 10 euro minder en hij 10 euro meer. Er raakt niets kwijt.</p><div data-uh-anim="wa-pakjes"></div>`
+  },
+  'smelten-koken': {
+    snap: `<p>Je verwarmt door, maar het wordt niet warmer. Waar blijft die energie dan? De temperatuur zegt hoe <b>snel</b> de deeltjes bewegen. Tijdens het smelten gaan ze niet sneller. Alle energie is nodig om ze van elkaar <b>los te maken</b>. Pas als alles los is, gaan ze weer sneller bewegen.</p>`,
+    meer: `<p>Stoom van 100 °C geeft een veel ergere brandwond dan water van 100 °C. Hoe kan dat bij dezelfde temperatuur?</p>
+<p>Om water te laten verdampen was veel energie nodig. Op je huid wordt de stoom weer water. Dan komt al die energie in één keer <b>vrij</b>: ruim 2000 J per gram.</p>`
+  },
+  smeltwarmte: {
+    meer: `<p>Smelten kost verrassend veel energie. Met de energie om 1 kg ijs te smelten kun je 1 kg water van 0 °C naar ongeveer <b>80 °C</b> verwarmen.</p>
+<p class="uh-som">334 000 / (4180 · 1) ≈ 80 °C</p><p>Daarom koelt een ijsblokje je drinken zo goed: het smelten haalt veel warmte uit het drinken.</p>`
+  },
+  warmtestroom: {
+    snap: `<p>Kijk per letter of er meer of minder warmte lekt. Grotere muur (A) of groter verschil (ΔT): <b>meer</b>. Dikkere muur (d): <b>minder</b>. Daarom staat d onder de streep.</p>
+<p>Verzonnen wand: λ = 0,5 W/(m·K), A = 4 m², ΔT = 10 °C, d = 0,2 m.</p><p class="uh-som">P = 0,5 · 4 · 10 / 0,2 = 100 W</p><p>Maak je hem twee keer zo dik, dan lekt er nog 50 W.</p>`
+  },
+  verbranden: { geen: 'één vermenigvuldiging, op dezelfde manier als bij smeltwarmte' },
+  vervolg: [
+    { naar: '../warm-huis/index.html', tekst: 'Het warme huis', waarom: 'Isoleer zelf een huis met een budget.' },
+    { naar: '../energielab/index.html', tekst: 'Energie en vermogen', waarom: 'Reken verder met joule, watt en kWh.' }
+  ]
+};

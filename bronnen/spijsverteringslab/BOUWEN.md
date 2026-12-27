@@ -16,6 +16,7 @@ Controle na bouwen (optioneel): haal de scripts eruit en draai `node --check` er
 | Bestand | Inhoud |
 |---|---|
 | a_head.html | `<title>` en alle CSS (lokale @font-face naar `fonts/`) |
+| a_hulp.html | laadt de hulpknoppen bij Uitleg; de teksten en animaties staan los in `site/biologie/spijsvertering/uitleghulp.js` en `hulpbeelden.js` |
 | b_body.html | kop met niveauknop en tabbladen, de 2D-plaat als SVG met klikgebieden (`#body`), Vrij proberen, Enzymlab, Oefenen, navigatie onderaan, voettekst |
 | c_core.js | hulpfuncties, afspeelknop (`makePP`), pauzeerbare klok, `PNAV` (navigatie onderaan), niveau onderbouw/bovenbouw (`ENZN`, `tx()`), tabbladen, orgaangegevens `ORG`, labels `LAB` |
 | d_head.js | uitlegkaart naast het lichaam, inzoomen in 2D, detailkaart met mini-animatie |

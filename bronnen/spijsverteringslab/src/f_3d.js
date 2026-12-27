@@ -504,5 +504,7 @@ return S;
 setLevel(LEVEL);
 openSub(store.get('sub','lichaam'));
 onTab.push(n=>{if(n==='vrij'&&store.get('dim','2')==='3'&&!(window.V3&&V3.on))setDim('3');});
-(function(){const h=location.hash.slice(1),t=['uitleg','vrij','oefen'].includes(h)?h:store.get('tab','uitleg');openTab(['uitleg','vrij','oefen'].includes(t)?t:'uitleg');})();
+(function(){const h=location.hash.slice(1),t=['uitleg','vrij','oefen'].includes(h)?h:store.get('tab','uitleg');openTab(['uitleg','vrij','oefen'].includes(t)?t:'uitleg');
+  /* terug uit een ander lab: naar de stap waar de leerling was; de toets hieronder houdt het beginscript (naar Vrij proberen) tegen */
+  const terug=window.UitlegHulp&&UitlegHulp.hervat();if(terug)addEventListener('load',()=>{dispatchEvent(new Event('keydown'));SVS.naar(terug);});})();
 </script>
