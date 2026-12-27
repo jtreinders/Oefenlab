@@ -13741,6 +13741,27 @@
     ]
   },
   {
+    "id": "animaties-scheikunde-20261227",
+    "publicatiedatum": null,
+    "titel": "Animaties bij Scheikunde lopen gelijk met de tekst",
+    "omschrijving": "Bij Meten en eenheden, Elektrochemie en Buffers wacht het beeld in de uitleganimaties nu tot je de zin hebt gelezen. De getallen in de tekst kloppen steeds met wat je ziet.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2584
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/meetlab.html",
+      "scheikunde/elektrochemielab/zoutbrug.js",
+      "scheikunde/buffers/spons.mjs"
+    ]
+  },
+  {
     "id": "krachten-kabels-botsproef",
     "publicatiedatum": null,
     "titel": "Duidelijker: kracht in kabels en de botsproef",

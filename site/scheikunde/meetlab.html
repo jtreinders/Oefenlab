@@ -352,7 +352,7 @@ const INKT = '#16233b', VAK = '#6d28d9', V1 = '#ede9fe', V2 = '#c4b5fd', V3 = '#
 const FASE = [[1, 1, 1], [10, 1, 1], [10, 10, 1], [10, 10, 5], [10, 10, 10]];
 const KZIN = ['Eén kubusje van 1 cm³.', 'Een rij: 10 kubusjes. Dat is 10 cm lang.', 'Tien rijen naast elkaar: één laag van 100 kubusjes.', 'Stapel de lagen. Na 5 lagen heb je 500 kubusjes.', '10 lagen van 100: samen 1000 kubusjes. 1 dm³ = 1000 cm³.'];
 function kubusTeken(t) {
-  const f = Math.max(0, Math.min(4, Math.round(t * 4 - .001))), n = Math.max(0, Math.min(1, t)) * 4, i = Math.min(3, Math.floor(n + 1e-9)), d = n - i, A = FASE[i], B = FASE[i + 1];
+  const f = Math.max(0, Math.min(4, Math.round(t * 4 - .001))), n = Math.max(0, Math.min(1, t)) * 4, A = FASE[Math.max(0, f - 1)], B = FASE[f], d = Math.max(0, Math.min(1, (n - f + .5) / .5));   // eerst wisselt de zin, dan telt het beeld door tot het getal in die zin en wacht daar
   const [x, y, z] = A.map((a, k) => Math.round(a + (B[k] - a) * d));
   const p = (a, b, c) => `${(40 + a * E + b * E * .5).toFixed(1)},${(212 - c * E - b * E * .38).toFixed(1)}`;
   const vlak = (P, k) => `<polygon points="${P.join(' ')}" fill="${k}" stroke="${INKT}" stroke-width="1.6"/>`, lijn = (a, b) => `<polyline points="${a} ${b}" fill="none" stroke="${INKT}" stroke-width=".6"/>`;
