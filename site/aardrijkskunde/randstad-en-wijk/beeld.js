@@ -33,7 +33,7 @@ export function voorzieningen(o, t) {
 export function reikwijdte(t) { // cirkels van winkels: kleine en grote drempelwaarde
   let s = vlak(400, '#e3edd3'); const D = [[170, 120], [330, 250], [150, 300], [420, 90], [560, 210], [700, 100], [740, 300], [500, 340]], fase = t % 12 < 6; for (let i = 0; i < 90; i++) { const d = D[i % 8]; s += stip(d[0] + (toeval(i, 4) - .5) * 70, d[1] + (toeval(i, 5) - .5) * 60, 4, '#7d93b8'); }
   const u = klem((t % 6) / 1.6); if (fase) D.forEach(d => { s += `<circle cx="${d[0]}" cy="${d[1]}" r="${f(78 * u)}" fill="#f2c94c" fill-opacity=".28" stroke="#9a7413" stroke-width="3"/>` + rh(d[0] - 13, d[1] - 13, 26, 26, '#f2c94c'); }); else s += `<circle cx="440" cy="205" r="${f(360 * u)}" fill="#c0392b" fill-opacity=".13" stroke="#9b2d1f" stroke-width="4"/>` + rh(412, 177, 56, 56, '#fff') + `<path d="M440 187v36m-18 -18h36" stroke="#c0392b" stroke-width="10"/>`;
-  return s + rh(20, 340, 420, 46, '#fff', 8) + tekst(230, 371, fase ? 'supermarkt: weinig klanten nodig' : 'ziekenhuis: veel klanten nodig', { ...M, m: 21 });
+  return s + rh(14, 340, 500, 46, '#fff', 8) + tekst(264, 371, fase ? 'supermarkt: weinig klanten nodig' : 'ziekenhuis: veel klanten nodig', { ...M, m: 21 });
 }
 
 /* 3. polder verdelen */
@@ -85,7 +85,7 @@ export function avond(k, o, wie, t) {
   if (h('camera')) s += `<path d="M846 352V200" stroke="#8b98a6" stroke-width="7"/><g transform="rotate(${f(Math.sin(t) * 14)} 846 200)"><rect x="806" y="188" width="46" height="20" rx="4" fill="#e4e9ee" stroke="${INKT}" stroke-width="2"/></g><circle cx="814" cy="184" r="4" fill="#e74c3c"/>`;
   if (h('buurt')) s += `<path d="M470 352l30 -70l30 70M500 282h60l28 70" stroke="#f2c94c" stroke-width="6" fill="none"/>${[0, 1, 2, 3].map(i => poppetje(476 + i * 34, 350 - Math.abs(Math.sin(t * 3 + i)) * 7, ['#c4568a', '#6fa7d6', '#f2c94c', '#8fc46a'][i])).join('')}<path d="M440 250Q520 284 610 250" stroke="#fff" stroke-width="2" fill="none"/>${[0, 1, 2, 3, 4].map(i => `<path d="M${456 + i * 32} ${f(258 + 12 * Math.sin((i + .5) * .63))}l8 16l8 -16z" fill="${['#e74c3c', '#f2c94c', '#6fa7d6'][i % 3]}"/>`).join('')}`;
   const v = 34 + (60 - o.gevoel) * .3, x = (t * v) % 980 - 40; s += poppetje(x, 392, { meisje: '#d9694a', man: '#4a86b8', oma: '#a98bc4' }[wie], 1.25) + `<ellipse cx="${f(x + 46)}" cy="318" rx="34" ry="20" fill="#fff" stroke="${INKT}" stroke-width="2"/><text x="${f(x + 46)}" y="327" text-anchor="middle" style="font-size:26px;font-weight:700">${o.gevoel >= 65 ? '♪' : o.gevoel >= 45 ? '…' : '!'}</text>`;
-  s += rh(16, 14, 330, 104, '#fff', 10); const bk = (y, n, w, q) => tekst(30, y, n, { m: 18 }) + rh(178, y - 17, 150, 20, '#eef1f5', 4, 1.5) + rh(178, y - 17, 150 * w, 20, q, 4, 1.5); return s + bk(50, 'Gevoel', o.gevoel / 100, o.gevoel >= 65 ? '#4f8f3d' : o.gevoel >= 45 ? '#c99a1f' : '#b3261e') + bk(92, 'Meldingen', o.meldingen / 40, '#6c8794');
+  s += rh(16, 14, 350, 104, '#fff', 10); const bk = (y, n, w, q) => tekst(30, y, n, { m: 18 }) + rh(200, y - 17, 150, 20, '#eef1f5', 4, 1.5) + rh(200, y - 17, 150 * w, 20, q, 4, 1.5); return s + bk(50, 'Gevoel', o.gevoel / 100, o.gevoel >= 65 ? '#4f8f3d' : o.gevoel >= 45 ? '#c99a1f' : '#b3261e') + bk(92, 'Meldingen', o.meldingen / 40, '#6c8794');
 }
 
 /* 7. wijk vernieuwen */
