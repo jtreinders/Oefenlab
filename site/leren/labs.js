@@ -517,6 +517,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'hoogwater', ld: ['afvoer', 'gevolgen', 'maatregelen', 'kust'] }] },
   { id: 'gesteentekringloop', titel: "Gesteentekringloop", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/gesteentekringloop/index.html', oefen: 'tab',
     banken: [{ bank: 'gesteentekringloop', ld: ["groepen", "kenmerk", "kringloop", "processen", "continent"] }] },
+  { id: 'continenten-op-drift', titel: "Continenten op drift", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/continenten-op-drift/index.html', oefen: 'tab',
+    banken: [{ bank: 'continenten-op-drift', ld: ["bewijs", "opbouw", "motor", "vervorming", "tijd"] }] },
   { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
     banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',
