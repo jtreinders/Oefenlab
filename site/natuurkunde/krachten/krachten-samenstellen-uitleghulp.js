@@ -61,6 +61,18 @@ export const DRAGEN = zet('ks-dragen', maak({ naam: 'Een tas hangt aan een hand.
   { tekst: 'Laat de tas los. Je hand voelt niets meer: het gewicht is weg. De zwaartekracht trekt nog steeds, dus de tas valt.', items: draag(150, 1, 0) }
 ] }));
 
+/* Een natte trui van 40 N aan een waslijn die 120, 60 en 20 px doorhangt. De palen staan 240 px uit elkaar; kracht = 20 N / cos(halve hoek). */
+export const WAS = { F: 40, half: 120, zak: [120, 60, 20], T: d => 20 * Math.hypot(120, d) / d };
+const trui = () => `<path d="M-9 4L-30 14L-24 30L-16 27V54H16V27L24 30L30 14L9 4Q0 12 -9 4Z" fill="${BLAUW}" stroke="${INKT}" stroke-width="2" stroke-linejoin="round"/>`;
+const lijn = i => { const d = WAS.zak[i], y = 34 + d, T = WAS.T(d), n = Math.hypot(WAS.half, d), dx = T * .85 * WAS.half / n, dy = -T * .85 * d / n;
+  return { gr: ['lijn', 30, 222, { dx: 300, dy: 0, d: 3 }], p1: ['lijn', 60, 222, { dx: 0, dy: -192, d: 6 }], p2: ['lijn', 300, 222, { dx: 0, dy: -192, d: 6 }], l1: ['lijn', 60, 34, { dx: 120, dy: d, d: 3, k: BRUIN }], l2: ['lijn', 300, 34, { dx: -120, dy: d, d: 3, k: BRUIN }], j: ['trui', 180, y, {}],
+    k1: ['pijl', 180, y, { dx: -dx, dy, k: ROOD }], k2: ['pijl', 180, y, { dx, dy, k: ROOD }], ['t' + i]: ['tekst', 180, 246, { t: `elke kant trekt met ${Math.round(T)} N`, m: 17 }] }; };
+export const WASLIJN = zet('ks-waslijn', maak({ naam: 'Een natte trui van 40 newton hangt aan een waslijn. Hoe strakker en vlakker de lijn, hoe langer de twee krachtpijlen.', hoog: 256, soorten: { trui }, scenes: [
+  { tekst: 'Een natte trui van 40 N hangt aan een slappe waslijn. De twee kanten lopen steil omhoog. Elke kant trekt met 28 N.', items: lijn(0) },
+  { tekst: 'Span de lijn strakker. De hoek tussen de twee kanten wordt groter. Elke kant trekt nu met 45 N.', items: lijn(1) },
+  { tekst: 'Span hem heel strak, bijna vlak. Dezelfde trui, maar elke kant trekt nu met 122 N.', items: lijn(2) }
+] }));
+
 export const STAPPEN = ['lijn', 'kopstaart', 'para', 'ontbind', 'examen', 'gewicht'];
 export const HULP = {
   lijn: { snap: `<p>Waarom trek je krachten van elkaar af als ze tegen elkaar in werken? Denk aan <b>touwtrekken</b>.</p><div data-uh-anim="ks-touw"></div><p>Zijn beide kanten even sterk, dan streep je iedereen weg. Er blijft dan 0 N over.</p>` },
@@ -73,7 +85,10 @@ export const HULP = {
     snap: `<p>Hoe kan één kracht ineens <b>twee</b> krachten zijn? Er komt niets bij. Je kijkt wat die ene kracht in elke richting doet.</p><div data-uh-anim="ks-trekken"></div><p>Na het ontbinden reken je met de twee delen, of met de ene kracht. Nooit met alle drie tegelijk.</p>`,
     voorkennis: [{ stap: 'para', tekst: 'Parallellogram', waarom: 'Ontbinden is dezelfde tekening, maar dan andersom.' }]
   },
-  examen: { geen: 'twijfel over de zin "Hoe steiler een kabel, hoe groter de kracht": ligt bij JT (#2548)' },
+  examen: {
+    snap: `<p>Waarom trekken vlakke kabels harder dan steile? Denk aan een <b>waslijn</b> met een natte trui eraan.</p><div data-uh-anim="ks-waslijn"></div><p>Een vlakke lijn trekt vooral opzij en maar een klein beetje omhoog. Om de trui te dragen, moet hij dus veel harder trekken. Helemaal recht krijg je de lijn daarom nooit.</p>`,
+    voorkennis: [{ stap: 'ontbind', tekst: 'Ontbinden', waarom: 'Daar zie je hoe één kracht twee richtingen op werkt.' }]
+  },
   gewicht: { snap: `<p>In het dagelijks leven zeg je ‘gewicht’ als je kilo's bedoelt. In de natuurkunde is het een <b>kracht op iets anders</b>: op je hand, de vloer of een touw.</p><div data-uh-anim="ks-dragen"></div>` },
   vervolg: [
     { naar: '../hefbomen-katrollen.html', tekst: 'Hefbomen en katrollen', waarom: 'Krachten kunnen ook iets laten draaien.' },
