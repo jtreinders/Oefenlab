@@ -4,7 +4,8 @@ import * as M from './model.js';
 import { PROCES, proces, venster } from '../processen.js';
 import { AFWEER } from './processen.js';
 import { ZIEK } from './ziekmakers.js';
-Object.assign(PROCES, AFWEER, ZIEK);
+import { TESTPROCES, ebv } from './bloedtest.js';
+Object.assign(PROCES, AFWEER, ZIEK, TESTPROCES);
 
 const KL = { apc: '#f6b26b', th: '#8cc4ec', tc: '#7a9be0', b: '#a9da8e', plasma: '#6cbf6c', geheugen: '#c3b1e1', macro: '#f6d28b', nk: '#e59ac0', virus: '#d5524a', bact: '#7a9a3a', eigen: '#4a86d8' };
 function cel(g, x, y, r, kleur, { kern = true, uit = 0, dof = false } = {}) {
@@ -114,4 +115,4 @@ function resistent(g, S) {
   });
 }
 
-export const SCENES = { barriere, aangeboren, mhc, route, antistoffen, titer, resistent, allergie, proces: los };
+export const SCENES = { barriere, aangeboren, mhc, route, antistoffen, titer, resistent, allergie, proces: los, ebv };
