@@ -2,6 +2,7 @@ import {defaults} from './model.js';
 import {drawing,paintBase,color,toonSchaal} from './tekenen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {canvasModule} from '../oefenen/adapter-werkbank.js';
+import '../../gedeeld/uitleghulp.js';
 
 const modes=['vrij','uitleg','oefenen'];
 const levels=['vmbo','mbo','hbo'];
@@ -46,7 +47,8 @@ export function oefenModule(module,scene,cfg={}){
   return canvasModule(module,{scene,tekening:ctx=>drawing(ctx,-1),cfg});
 }
 
-export function startLab({id,modules,scenes,oefenvragen={}}){
+// hulp: optioneel, teksten voor de hulpknoppen onder een uitlegstap (sleutel: het id in het vierde element van de stap).
+export function startLab({id,modules,scenes,oefenvragen={},hulp=null}){
   const key=id+'-instellingen';
   const restored=stored(key);
   const data=Object.fromEntries(modules.map(module=>[module.id,{
@@ -313,12 +315,22 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
       const step=entry().demo, [title,,desc,extra={}]=module.demo[step];
       work.innerHTML='<section class="card walk"><h2>Stap voor stap</h2><p>Stap '+(step+1)+' van '+module.demo.length+'</p>'+
         '<div class="actions">'+module.demo.map(([label],i)=>'<button type="button" class="btn sec" aria-pressed="'+(i===step)+'" data-demo="'+i+'">'+label+'</button>').join('')+
-        '</div><div class="demotext"><h3>'+title+'</h3><p>'+desc+'</p>'+(extra.meer||'')+demoFoto(extra.foto)+'</div><div class="actions">'+btn('← Vorige','demo-prev')+btn('Volgende →','demo-next','')+
+        '</div><div class="demotext"><h3>'+title+'</h3><p>'+desc+'</p>'+(extra.meer||'')+demoFoto(extra.foto)+'</div>'+
+        (hulp&&extra.id?window.UitlegHulp.html(extra.id,hulp,{titel:title,laatste:index===modules.length-1&&step===module.demo.length-1}):'')+'<div class="actions">'+btn('← Vorige','demo-prev')+btn('Volgende →','demo-next','')+
         btn(autorun?'Stop afspelen':'Speel alles af','demo-play')+(module.action?btn(module.action[0],'experiment'):'')+
         '</div></section><section class="card"><h3>Zo rekent de proef</h3><p>'+module.formula+'</p></section>';
       work.querySelector('[data-action="demo-prev"]').disabled=step===0;
       work.querySelector('[data-action="demo-next"]').disabled=step===module.demo.length-1;
+      if(hulp)window.UitlegHulp.koppel({gaNaar:naarStap});
     }else oefen.toon(oefenModules[index]);
+  }
+  // Vanuit een hulptekst of na terugkomst uit een ander lab: open de stap met deze vaste ID.
+  function naarStap(stapId){
+    const m=modules.findIndex(module=>module.demo.some(d=>d[3]?.id===stapId));
+    if(m<0)return;
+    data[modules[m].id].demo=modules[m].demo.findIndex(d=>d[3]?.id===stapId);
+    if(m===index&&mode==='uitleg'){autorun=false;demonstrate(entry().demo);}
+    else navigate(m,'uitleg');
   }
   function demonstrate(i){
     const module=current();
@@ -344,6 +356,11 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
   work.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button||mode==='oefenen')return;
+    if(button.closest('.uhulp')){
+      // Opent een leerling de hulp, dan stopt Speel alles af.
+      if(autorun){autorun=false;work.querySelector('[data-action="demo-play"]').textContent='Speel alles af';}
+      return;
+    }
     const module=current();
     if(button.dataset.demo!==undefined){
       autorun=false;demonstrate(Number(button.dataset.demo));
@@ -373,4 +390,6 @@ export function startLab({id,modules,scenes,oefenvragen={}}){
 
   window.addEventListener('hashchange',readRoute);
   syncPlay();readRoute();
+  const terug=hulp&&window.UitlegHulp.hervat();
+  if(terug)naarStap(terug);
 }

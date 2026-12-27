@@ -54,6 +54,15 @@ const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(i
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
   hulp: async () => { await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
+/* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek). `machines`: labs op techniek/machines/app.js,
+   met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
+const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+const machines = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: async () => (await laad(`site/techniek/${map}/modules.js`)).modules.flatMap(m => m.steps.map((s, i) => m.stapIds?.[i] ?? `${m.id}: '${s[0]}' heeft geen ID`)),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
+
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
 const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
 Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/uitleg/hulp-animaties.mjs')).ANIMATIES);
@@ -196,6 +205,16 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  { naam: 'Fiets', vak: 'techniek', pagina: 'techniek/fietstechnieklab/index.html',
+    stappen: async () => (await laad('site/techniek/fietstechnieklab/proeven.js')).modules.flatMap(m => m.demo.map(d => d[3]?.id ?? `${m.id}: '${d[0]}' heeft geen ID`)),
+    hulp: async () => (await laad('site/techniek/fietstechnieklab/uitleghulp.js')).HULP },
+  { naam: 'Kranen, takels en liften', vak: 'techniek', pagina: 'techniek/hijstechnieklab/index.html',
+    stappen: async () => Object.values((await laad('site/techniek/hijstechnieklab/content.js')).labs).flatMap(l => l.examples.flatMap(([, stappen]) => stappen.map(s => s.id ?? `'${s.title}' heeft geen ID`))),
+    hulp: async () => (await laad('site/techniek/hijstechnieklab/uitleghulp.js')).HULP },
+  techWalk('Overbrengingen', 'transmissielab'),
+  techWalk('Hydrauliek', 'hydraulieklab'),
+  machines('Lagers, koppelingen en mechanismen', 'mechanismenlab'),
+  machines('Pompen', 'pompenlab'),
   ...REKENLABS.map(rekenen)
 ];
 

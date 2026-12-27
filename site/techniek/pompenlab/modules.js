@@ -21,6 +21,7 @@ function strokeModule(diaphragm) {
     inputs:[R('s','Slaglengte','mm',45,10,75,5),R('d',diaphragm?'Membraandiameter':'Zuigerdiameter','mm',62,25,100,1),strokes,back,
       ...(diaphragm?[C('fluid','Vloeistof',['Schoon water','Slijphoudende suspensie','Viskeuze olie','Corrosieve vloeistof'])]:[])],
     overlays:['Geen','Druk','Pulsatiegrafiek'],
+    stapIds:diaphragm?['membraan-vullen','membraan-persen','membraan-materiaal']:['zuigslag','persslag','pulsaties'],
     steps:diaphragm?[
       ['Pompkamer vullen','De drijfstang trekt het midden van het membraan terug. Het kamervolume groeit, de zuigklep opent en vloeistof stroomt naar binnen.',0.25],
       ['Persslag','De drijfstang duwt het membraan weer naar voren. De zuigklep sluit. Vloeistof gaat langs de persklep naar de afvoer.',0.72],
@@ -43,6 +44,7 @@ export const modules = [
     summary:'Water komt axiaal in het waaieroog binnen. De draaiende waaier voert het radiaal naar het slakkenhuis.',
     inputs:[rpm,resistance,R('d','Waaierdiameter','mm',180,140,210,1),R('rho','Vloeistofdichtheid','kg/m³',998,800,1250),R('suction','Zuigdruk','kPa absoluut',100,20,180)],
     overlays:pressureOverlay,
+    stapIds:['waaieroog','snelheid-druk','energie-toepassing'],
     steps:[
       ['Van het oog naar buiten','Bij het oog komt de vloeistof langs de as binnen. Tussen de waaierbladen beweegt ze naar de buitenrand.',0.2],
       ['Snelheid en druk','De waaier geeft energie aan de vloeistof. In het wijder wordende pomphuis neemt de gemiddelde snelheid plaatselijk af en kan de statische druk stijgen.',0.4,'Druk'],
@@ -58,6 +60,7 @@ export const modules = [
     summary:'Twee tegengesteld draaiende tandwielen nemen vloeistof mee in de ruimtes tussen de tanden en de wand.',
     inputs:[rpm,R('v','Verdringingsvolume','cm³/omw',12,2,40),back,R('leak','Lekcoëfficiënt','L/(min·bar)',0.12,0,0.5,0.01)],
     overlays:pressureOverlay.slice(0,2),
+    stapIds:['tandruimtes','buitenroutes','lekkage'],
     steps:[
       ['Vullen van tandruimtes','Aan de zuigzijde gaan tanden uit elkaar. Vloeistof vult de vrijgekomen ruimtes bij de wand.',0.1],
       ['Twee buitenroutes','De tanden sluiten in het midden op elkaar aan. De vloeistof wordt in de tandruimtes bovenlangs of onderlangs meegenomen en aan de perszijde verdrongen. De stippellijn toont de route schematisch; de kleine speling bij de wand is in de tekening vergroot.',0.4,'Druk'],
@@ -75,6 +78,7 @@ export const modules = [
     summary:'Verlaag de absolute zuigdruk of verwarm het water en volg wat er bij het waaieroog gebeurt.',
     inputs:[R('suction','Totale druk vóór zuigleiding','kPa absoluut',61,8,150),R('temp','Watertemperatuur','°C',60,5,90),rpm,R('k','Zuigleidingweerstand','m/(m³/h)²',0.018,0.001,0.075,0.001)],
     overlays:['Druk','Geen'],
+    stapIds:['dampvorming','implosie','npsh'],
     steps:[
       ['Dampvorming','De druk daalt in de zuigleiding en bij het waaieroog. Onder de dampdruk verdampt plaatselijk vloeibaar water. De bellen bevatten waterdamp. Aangezogen lucht kan ook bellen geven, maar die ontstaan door lucht die van buiten binnenkomt en staan los van de dampdruk.',0.18,'Druk'],
       ['Implosie en schade','Verder naar buiten stijgt de druk. De damp condenseert en een bel klapt in. Dicht bij metaal kan dit putjes veroorzaken.',0.55],
@@ -90,6 +94,7 @@ export const modules = [
     summary:'Het snijpunt van de pomp- en systeemkromme bepaalt het werkpunt.',
     inputs:[rpm,resistance,C('arrangement','Opstelling',['Eén pomp','Serie','Parallel'])],
     overlays:['Opvoerhoogte','Rendement','Vermogen','Pompdoorsnede'],
+    stapIds:['werkpunt','weerstand-werkpunt','serie-parallel','werkpunt-pomp'],
     steps:[
       ['Werkpunt','De dalende lijn geeft de opvoerhoogte die de pomp levert. De stijgende lijn geeft de hoogte die de leiding vraagt. Beide waarden zijn gelijk bij het werkpunt.',0.1],
       ['Van lijn naar meting','Verhoog de leidingweerstand. De systeemkromme wordt steiler. Volg het werkpunt richting kleiner debiet.',0.3],

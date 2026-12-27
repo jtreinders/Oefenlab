@@ -103,6 +103,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {PORT, LEIDINGEN as LDN, stroomroutes} from './leidingen.js';
 import * as B from './binnenbeeld.js';
 import {overdrukSvg} from './overdrukbeeld.js';
@@ -431,16 +433,16 @@ function onderzoekHefplatform() {
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. Druk',x:'krik',p:'<b>Druk</b> is kracht per oppervlakte: <span class="formule">p = F : A</span>. Duw je met 200 N op een zuiger van 1,77 cm², dan is de druk 113 N/cm². In de techniek reken je in <b>bar</b>: 1 bar = 10 N/cm² = 100 000 Pa.'},
-  {t:'2. De wet van Pascal',x:'krik',pomp:true,p:'In een afgesloten vloeistof is de druk <b>overal even groot</b>. De olie geeft de druk van de kleine zuiger door aan de grote zuiger. De grote zuiger heeft een grotere oppervlakte, dus een grotere kracht: <span class="formule">F₂ = F₁ · A₂ : A₁</span>.'},
-  {t:'3. Kracht maal weg',x:'krik',pomp:true,p:'Je krijgt geen energie cadeau. De olie die de kleine zuiger wegduwt, verdeelt zich over de grote zuiger. Die gaat dus maar een klein stukje omhoog: <span class="formule">s₂ = s₁ · A₁ : A₂</span>. Kracht maal weg is aan beide kanten gelijk. Twee <b>terugslagkleppen</b> laten de olie maar één kant op: bij het omhoog halen van de hendel zuigt de <b>zuigklep</b> olie uit het reservoir, bij het omlaag duwen gaat die via de <b>persklep</b> naar de grote cilinder. De last zakt pas als je de <b>aftapkraan</b> opendraait.',namen:true},
-  {t:'4. Een hydraulisch systeem',x:'hef',namen:true,stand:'midden',p:'Een <b>pomp</b> zuigt olie uit de <b>tank</b> en pompt die rond. Het <b>stuurventiel</b> stuurt de olie naar de <b>cilinder</b>. Het <b>overdrukventiel</b> beveiligt het systeem. Op de <b>manometer</b> lees je de druk af. Een <b>retourfilter</b> houdt de olie schoon. De pomp is meestal een <b>tandwielpomp</b>: twee tandwielen nemen olie mee langs de buitenkant en persen die eruit. Hij levert per omwenteling een vast volume.'},
-  {t:'5. Het stuurventiel',x:'hef',demo:true,p:'Een 4/3-ventiel heeft 4 aansluitingen (P pomp, T tank, A en B naar de cilinder) en 3 standen. <b>Heffen</b>: P → A en B → T, de olie duwt de zuiger omhoog. <b>Zakken</b>: P → B en A → T. Volg de kleur en de pijlen in het lichtgrijze actieve vak; de andere twee vakken zijn alternatieve standen. <b>Middenstand</b>: A en B dicht, het platform blijft in dit ideale model staan en de pomp draait drukloos rond naar de tank. <b>Veren</b> aan beide kanten zetten het ventiel terug in de middenstand als de spoelen geen stroom krijgen.'},
-  {t:'6. De last bepaalt de druk',x:'hef',demo:true,p:'Een pomp maakt geen druk, maar een <b>debiet</b>: liters per minuut. De druk ontstaat door de last: <span class="formule">p = F : A</span>. Zonder last is de druk bijna 0. Met een zwaardere last loopt de druk op.'},
-  {t:'7. Het overdrukventiel',x:'hef',stand:'uit',F:90,p:'Is de last te zwaar, of staat de cilinder aan het eind, dan kan de olie nergens heen. De druk stijgt tot het <b>overdrukventiel</b> opengaat. Dan gaat alle olie terug naar de tank. Zo wordt de modeldruk begrensd; echte hydrauliek vraagt aanvullende beveiliging. De hoogste last is <span class="formule">F = p<sub>max</sub> · A</span>.'},
-  {t:'8. Debiet en snelheid',x:'hef',demo:true,p:'Het debiet bepaalt hoe snel de cilinder gaat: <span class="formule">v = Q : A</span>. Bij het zakken gaat de olie naar de stangzijde. Daar is minder ruimte (de <b>ringoppervlakte</b>), dus de cilinder gaat sneller in dan uit, maar met minder kracht.'},
-  {t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte: de olie wordt heet. Daarom laat je een cilinder niet lang tegen de eindstand drukken.'},
-  {t:'10. Schema lezen',x:'hef',symbolen:true,namen:true,stand:'midden',p:'Een hydraulisch schema tekent elk onderdeel als <b>symbool</b> (NEN-ISO 1219). Een cirkel met een dicht driehoekje is een <b>pomp</b>, een cirkel met M een <b>elektromotor</b>, een open bak een <b>tank</b>. Een vierkantje met een pijl en een veer is een <b>overdrukventiel</b>, een ruit een <b>filter</b>. Elk vakje van het stuurventiel is één stand. Volg de olie altijd van P (pomp) naar T (tank).'},
+  {id:'druk',t:'1. Druk',x:'krik',p:'<b>Druk</b> is kracht per oppervlakte: <span class="formule">p = F : A</span>. Duw je met 200 N op een zuiger van 1,77 cm², dan is de druk 113 N/cm². In de techniek reken je in <b>bar</b>: 1 bar = 10 N/cm² = 100 000 Pa.'},
+  {id:'pascal',t:'2. De wet van Pascal',x:'krik',pomp:true,p:'In een afgesloten vloeistof is de druk <b>overal even groot</b>. De olie geeft de druk van de kleine zuiger door aan de grote zuiger. De grote zuiger heeft een grotere oppervlakte, dus een grotere kracht: <span class="formule">F₂ = F₁ · A₂ : A₁</span>.'},
+  {id:'kracht-maal-weg',t:'3. Kracht maal weg',x:'krik',pomp:true,p:'Je krijgt geen energie cadeau. De olie die de kleine zuiger wegduwt, verdeelt zich over de grote zuiger. Die gaat dus maar een klein stukje omhoog: <span class="formule">s₂ = s₁ · A₁ : A₂</span>. Kracht maal weg is aan beide kanten gelijk. Twee <b>terugslagkleppen</b> laten de olie maar één kant op: bij het omhoog halen van de hendel zuigt de <b>zuigklep</b> olie uit het reservoir, bij het omlaag duwen gaat die via de <b>persklep</b> naar de grote cilinder. De last zakt pas als je de <b>aftapkraan</b> opendraait.',namen:true},
+  {id:'systeem',t:'4. Een hydraulisch systeem',x:'hef',namen:true,stand:'midden',p:'Een <b>pomp</b> zuigt olie uit de <b>tank</b> en pompt die rond. Het <b>stuurventiel</b> stuurt de olie naar de <b>cilinder</b>. Het <b>overdrukventiel</b> beveiligt het systeem. Op de <b>manometer</b> lees je de druk af. Een <b>retourfilter</b> houdt de olie schoon. De pomp is meestal een <b>tandwielpomp</b>: twee tandwielen nemen olie mee langs de buitenkant en persen die eruit. Hij levert per omwenteling een vast volume.'},
+  {id:'stuurventiel',t:'5. Het stuurventiel',x:'hef',demo:true,p:'Een 4/3-ventiel heeft 4 aansluitingen (P pomp, T tank, A en B naar de cilinder) en 3 standen. <b>Heffen</b>: P → A en B → T, de olie duwt de zuiger omhoog. <b>Zakken</b>: P → B en A → T. Volg de kleur en de pijlen in het lichtgrijze actieve vak; de andere twee vakken zijn alternatieve standen. <b>Middenstand</b>: A en B dicht, het platform blijft in dit ideale model staan en de pomp draait drukloos rond naar de tank. <b>Veren</b> aan beide kanten zetten het ventiel terug in de middenstand als de spoelen geen stroom krijgen.'},
+  {id:'last-bepaalt-druk',t:'6. De last bepaalt de druk',x:'hef',demo:true,p:'Een pomp maakt geen druk, maar een <b>debiet</b>: liters per minuut. De druk ontstaat door de last: <span class="formule">p = F : A</span>. Zonder last is de druk bijna 0. Met een zwaardere last loopt de druk op.'},
+  {id:'overdrukventiel',t:'7. Het overdrukventiel',x:'hef',stand:'uit',F:90,p:'Is de last te zwaar, of staat de cilinder aan het eind, dan kan de olie nergens heen. De druk stijgt tot het <b>overdrukventiel</b> opengaat. Dan gaat alle olie terug naar de tank. Zo wordt de modeldruk begrensd; echte hydrauliek vraagt aanvullende beveiliging. De hoogste last is <span class="formule">F = p<sub>max</sub> · A</span>.'},
+  {id:'debiet-snelheid',t:'8. Debiet en snelheid',x:'hef',demo:true,p:'Het debiet bepaalt hoe snel de cilinder gaat: <span class="formule">v = Q : A</span>. Bij het zakken gaat de olie naar de stangzijde. Daar is minder ruimte (de <b>ringoppervlakte</b>), dus de cilinder gaat sneller in dan uit, maar met minder kracht.'},
+  {id:'vermogen',t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte: de olie wordt heet. Daarom laat je een cilinder niet lang tegen de eindstand drukken.'},
+  {id:'schema-lezen',t:'10. Schema lezen',x:'hef',symbolen:true,namen:true,stand:'midden',p:'Een hydraulisch schema tekent elk onderdeel als <b>symbool</b> (NEN-ISO 1219). Een cirkel met een dicht driehoekje is een <b>pomp</b>, een cirkel met M een <b>elektromotor</b>, een open bak een <b>tank</b>. Een vierkantje met een pijl en een veer is een <b>overdrukventiel</b>, een ruit een <b>filter</b>. Elk vakje van het stuurventiel is één stand. Volg de olie altijd van P (pomp) naar T (tank).'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:12,d2:80,F1:200,m:800};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.symbolen=!!w.symbolen;A.markeer=null;A.demo=!!w.demo;demoT=0;
@@ -451,6 +453,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>${W===4?`<div class="knoprij" role="group" aria-label="Stuurventiel demonstreren"><button class="btn sec" id="svuit" type="button">Heffen</button><button class="btn sec" id="svmid" type="button">Middenstand</button><button class="btn sec" id="svin" type="button">Zakken</button></div>${stuurventielKaart()}` : ''}${W===6?`<div class="knoprij" role="group" aria-label="Overdruk demonstreren"><button class="btn sec" type="button" id="ovlicht">Lichte last</button><button class="btn sec" type="button" id="ovzwaar">Te zware last</button></div>${overdrukKaart()}`:''}
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>
@@ -466,6 +469,9 @@ function renderUitleg(){
   if($('#svuit')){const probeer=stand=>{A.demo=false;A.stand=stand;A.x=.4;tekenAlles();};$('#svuit').onclick=()=>probeer('uit');$('#svmid').onclick=()=>probeer('midden');$('#svin').onclick=()=>probeer('in');}
   if($('#ovlicht')){const probeer=F=>{A.hef.F=F;A.stand='uit';A.x=.25;tekenAlles();};$('#ovlicht').onclick=()=>probeer(20);$('#ovzwaar').onclick=()=>probeer(90);}
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  // Hulpknoppen: opent een leerling de hulp, dan stopt Speel alles af. Een sprong naar een andere stap gaat via ga2.
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga2(i);}});
+  $('#left').querySelectorAll('.uh-knop').forEach(b=>b.addEventListener('click',()=>clearTimeout(walkTimer)));
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
@@ -593,6 +599,8 @@ function renderResultaat(){
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')kiesTab(h);}
+// Terug van een hulplink naar een ander lab: open dezelfde uitlegstap weer.
+{const terug=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===terug);if(i>=0){W=i;kiesTab('uitleg');}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

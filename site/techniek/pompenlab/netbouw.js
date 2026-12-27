@@ -165,6 +165,7 @@ export const netbouw = {
   id:'net-montage',title:'Leidingnet vrij monteren',
   summary:'Bouw knooppunten en reservoirs. Volg de debieten, ook bij terugstroming in een buis.',
   inputs:[],overlays:['Leidingnet','Pompdoorsnede'],builder,
+  stapIds:['net-splitsing','net-terugstroming','net-pomp'],
   steps:[
     ['Splitsing en samenvoeging','Bij elk knooppunt gaat evenveel water weg als erin komt.',.4],
     ['Terugstroming','Vergelijk bij een buis het teken van het debiet met de pijl. Verander de tweede pomp of het peil van een vat.',1],

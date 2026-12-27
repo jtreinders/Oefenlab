@@ -41,6 +41,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Techniek (uitrol #2276, ronde 7): Overbrengingen, Hydrauliek | `uitleghulp.js` in de map van het lab (`site/techniek/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `techWalk('Naam', 'map')` |
+| Lagers, koppelingen en mechanismen, Pompen (ronde 7) | `uitleghulp.js` in de map van het lab; de stappen staan in `steps` per module, met de ID's ernaast in `stapIds`. In `controle.mjs` één regel `machines('Naam', 'map')` |
+| Fiets (ronde 7) | `site/techniek/fietstechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element: `{id:'…'}` |
+| Kranen, takels en liften (ronde 7) | `site/techniek/hijstechnieklab/uitleghulp.js`; de stappen staan in `examples` in `content.js`, met de ID als vijfde element van elke stap |
 
 ## Een lab toevoegen
 
@@ -82,6 +86,21 @@ Bij eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026) is de hulp **spaa
 struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verrassends te vertellen is; een stap die alleen iets
 benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
 is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
+
+### Een technieklab
+
+De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
+
+- **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC): geef de stappen een `id`, zet `UitlegHulp.html(…)`
+  boven de knoppen *Vorige* en *Volgende* en roep `UitlegHulp.koppel(…)` aan onder `const ga2`. Vraag `hervat()` onderaan **één keer** op en bewaar het
+  antwoord: een tweede aanroep geeft niets meer.
+- **`machines/app.js`** (Pompen, Lagers en verder Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
+  `index.html` vóór `start(modules)`: `hulpknoppen(modules, HULP)` uit `techniek/mechanismenlab/uitlegknoppen.js`. `machines/app.js` zelf blijft ongewijzigd.
+- **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element en geef `hulp: HULP` mee aan `startLab`.
+  Zonder `hulp` verandert er niets.
+- **Een eigen `app.js`** (Kranen): volg `renderLesson` en `goToStep` in `hijstechnieklab/app.js`.
+
+Bouwstenen voor animaties in de technieklabs staan in `techniek/mechanismenlab/animatiebasis.js` (`maak`, pijl, maatlijn, poppetje).
 
 ### Een rekenlab
 
@@ -428,3 +447,12 @@ en bladert de leerling zelf door de beelden.
   heel getal zijn. Beide zijn getest in `bronnen/tests/uitleghulp-nask-start.test.mjs`.
 - *Kubusjes in 1 dm³* (Volume bepalen, stap cm³ en dm³): een rij van 10, een laag van 100 en dan 10 lagen. Code: `bronnen/stoffenlab/src/uitleghulp.js`,
   getest in `bronnen/tests/uitleghulp-onderbouw.test.mjs`.
+- **Techniek, ronde 7** (issue #2276). Alle animaties staan in `uitleganimaties.js` in de map van het lab, op de bouwstenen uit
+  `mechanismenlab/animatiebasis.js`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek.test.mjs`.
+  - *Eén traprondje* en *De liniaal op het potlood* (Fiets, Zwaar verzet, Vertragen en Versnellen).
+  - *De tas*, *De schaduw van een plank*, *Drie kabeldelen* en *Twee wc-rollen* (Kranen, takels en liften).
+  - *De draaimolen* (Overbrengingen, Synchroniseren).
+  - *Met je ogen dicht* en *De paperclip* (Lagers, Stappen tellen en Draaien en buigen).
+  - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
+  - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
+  - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
