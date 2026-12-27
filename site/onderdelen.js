@@ -227,6 +227,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Globalisering",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat de wereld krimpen, stuur een container om Afrika en verplaats een fabriek.", zoektekst: "Tijd-ruimtecompressie, relatieve ligging, container, interactietheorie, ruilvoet, productieketen, multinationals, hegemoniale staten, kolonialisme, global shift, culturele globalisering, backwash en spread.",
+    plaatje: "img/globalisering.jpg",
+    bestand: "aardrijkskunde/globalisering/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
     titel: "Continenten op drift",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
