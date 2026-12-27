@@ -53,8 +53,8 @@ TOETSLAB.add({
 
  /* ---------- energie ---------- */
  {id:'ec17',rtti:'T1',ld:'energie',type:'getal',q:'Een accu van 12 kg slaat 1,8 MJ op. Bereken de energiedichtheid per massa.',a:0.15,tol:0.002,eenheid:'MJ/kg',fouten:[[6.67,'Je deelde de massa door de energie. Energiedichtheid = energie : massa.']],uitleg:'1,8 MJ : 12 kg = 0,15 MJ/kg.'},
- {id:'ec18',rtti:'R',ld:'energie',type:'getal',q:'Reken 3,0 kWh om naar MJ. (1 kWh = 3,6 MJ)',a:10.8,tol:0.01,eenheid:'MJ',fouten:[[0.83,'Je deelde door 3,6. Van kWh naar MJ vermenigvuldig je.']],uitleg:'3,0 × 3,6 = 10,8 MJ.'},
- {id:'ec19',rtti:'T2',ld:'energie',type:'getal',q:'Waterstof wordt gemaakt met elektrolyse (rendement 70%) en daarna in een brandstofcel omgezet in elektriciteit (rendement 55%). Bereken het ketenrendement in procenten.',a:38.5,tol:0.1,eenheid:'%',fouten:[[125,'Je telde de rendementen op. Vermenigvuldig ze.'],[62.5,'Je nam het gemiddelde. Vermenigvuldig de rendementen.']],ftag:'rendement',uitleg:'0,70 × 0,55 = 0,385 = 38,5%.'},
+ {id:'ec18',rtti:'R',ld:'energie',type:'getal',q:'Reken 3,0 kWh om naar MJ. (1 kWh = 3,6 MJ)',a:10.8,tol:0.2,eenheid:'MJ',fouten:[[0.83,'Je deelde door 3,6. Van kWh naar MJ vermenigvuldig je.']],uitleg:'3,0 × 3,6 = 10,8 MJ (in twee significante cijfers 11 MJ).'},
+ {id:'ec19',rtti:'T2',ld:'energie',type:'getal',q:'Waterstof wordt gemaakt met elektrolyse (rendement 70%) en daarna in een brandstofcel omgezet in elektriciteit (rendement 55%). Bereken het ketenrendement in procenten.',a:38.5,tol:0.5,eenheid:'%',fouten:[[125,'Je telde de rendementen op. Vermenigvuldig ze.'],[62.5,'Je nam het gemiddelde. Vermenigvuldig de rendementen.']],ftag:'rendement',uitleg:'0,70 × 0,55 = 0,385 = 38,5% (afgerond 39%).'},
  {id:'ec20',rtti:'T1',ld:'energie',type:'getal',q:'Een centrale krijgt 250 MJ chemische energie en levert 90 MJ elektrische energie. Bereken het rendement in procenten.',a:36,tol:0.1,eenheid:'%',uitleg:'90 : 250 × 100% = 36%.'},
 
  /* ---------- energietransitie ---------- */
