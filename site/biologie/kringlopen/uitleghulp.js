@@ -426,6 +426,41 @@ export const HULP = {
 <p>De aanwas is het grootst ergens halverwege. Daar ligt de grootste vangst die je elk jaar kunt volhouden. Onderzoekers schatten die waarde per vissoort. Op basis daarvan worden vangstquota afgesproken.</p>`
   },
 
+  'w-hormoon': {
+    snap: `<p>Denk aan een sleutel en een slot. Het hormoon is de sleutel, de receptor is het slot. Een stof uit plastic is een namaaksleutel die toevallig past.</p>
+<ol><li>De stof komt in de cel.</li>
+<li>Hij bindt aan de receptor van het hormoon.</li>
+<li>Het gen gaat aan, zonder dat het lichaam daarom vroeg.</li></ol>
+<p>Het omgekeerde kan ook. Dan past de namaaksleutel wel, maar draait hij niet. Het echte hormoon kan er dan niet meer bij.</p>`,
+    meer: `<p>Dieren in het water zijn extra kwetsbaar. Zij nemen zulke stoffen dag en nacht op via hun kieuwen en hun voedsel.</p>
+<p>Niet al deze stoffen komen uit plastic. In afvalwater zitten ook hormonen uit urine en resten van medicijnen. Die komen via de rioolzuivering in de rivier.</p>
+<p>Hoe een gewoon steroïdhormoon een gen aanzet, zie je in het lab <a href="../hormonen/index.html">Hormonen en regelkringen</a>.</p>`
+  },
+  'h-gradient': {
+    snap: `<p>Vergelijk het met een trap en een helling. Bij een trap is er alleen boven of beneden. Op een helling vind je elke hoogte.</p>
+<ul><li>Harde grens: alleen vol licht of diepe schaduw.</li>
+<li>Brede overgang: ook halflicht, halfschaduw en alles ertussen.</li></ul>
+<p>Elke soort heeft een eigen <b>tolerantiegebied</b>. Hoe meer verschillende plekken, hoe meer soorten er passen.</p>`,
+    meer: `<p>Licht is maar één voorbeeld. Langs een beek loopt een gradiënt van nat naar droog. In de duinen loopt er één van kalkrijk naar kalkarm.</p>
+<p>Een brede rand kost wel ruimte. Is een natuurgebied klein, dan kan de rand zo groot worden dat er voor echte bossoorten te weinig over is. Zet de schuif helemaal naar rechts en let op de onderste balken.</p>`
+  },
+  'h-bio': {
+    snap: `<p>Twee begrippen lijken op elkaar:</p>
+<ul><li><b>Biologisch</b> gaat over <b>middelen</b>: geen kunstmest en geen chemische bestrijding.</li>
+<li><b>Kringlooplandbouw</b> gaat over <b>stromen</b>: wat van het land gaat, komt er ook weer op terug.</li></ul>
+<p>Een bedrijf kan het ene zijn, het andere, of allebei.</p>`,
+    meer: `<p>Onderzoekers vergeleken bijna honderd studies. Op biologische bedrijven leefden gemiddeld ongeveer 30% meer soorten. In andere overzichten was de opbrengst ongeveer 19 tot 25% lager.</p>
+<p>Daardoor is de vergelijking lastig. Per hectare is biologisch vaak beter voor de natuur. Voor dezelfde hoeveelheid voedsel is wel meer land nodig.</p>`
+  },
+  'h-quotum': {
+    snap: `<p>Een vispopulatie is als een spaarrekening. De aanwas is de rente.</p>
+<ul><li><b>Quotum</b>: je spreekt af dat je niet meer opneemt dan de rente.</li>
+<li><b>Reservaat</b>: je zet een deel van het geld vast. Dat blijft groeien.</li></ul>
+<p>Zonder regels neemt iedereen zoveel mogelijk op. De eerste jaren gaat dat goed, daarna is de rekening leeg.</p>`,
+    meer: `<p>Uit onderzoek blijkt dat er in goed beschermde reservaten meer vis zwemt dan erbuiten. Hoeveel de visserij in de buurt daarvan merkt, verschilt per gebied. Dat hangt af van de grootte van het reservaat en van hoe ver een soort zwemt.</p>
+<p>Een tonijn trekt duizenden kilometers. Voor zo’n soort helpt een klein reservaat weinig. Dan zijn afspraken tussen landen nodig.</p>`
+  },
+
   vervolg: [
     { naar: '../fotosynthese-vwo/index.html', tekst: 'Fotosynthese van dichtbij', waarom: 'Daar zie je hoe planten koolstof uit de lucht vastleggen.' },
     { naar: '../dissimilatie/index.html', tekst: 'Dissimilatie', waarom: 'Daar zie je hoe organismen die koolstof weer vrijmaken, met en zonder zuurstof.' }

@@ -227,6 +227,24 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Continenten op drift",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif de aarde terug naar Pangea, zoek het bewijs en volg Nederland vanaf de evenaar.", zoektekst: "Draai de aarde en ga 320 miljoen jaar terug naar Pangea. Zoek bewijs in fossielen, landijs en gebergten, volg een plek door de tijd, ontdek ridge push en slab pull, maak plooien, horsten en slenken en neem de lift naar de aardkern.",
+    plaatje: "img/continenten-op-drift.jpg",
+    bestand: "aardrijkskunde/continenten-op-drift/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Gesteentekringloop",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat magma stollen, herken gesteente op foto’s en stuur een steen door de kringloop.", zoektekst: "Herken stollingsgesteente, sedimentgesteente en metamorf gesteente op foto’s. Laat magma snel of langzaam stollen, begraaf klei tot leisteen, schist en gneis, zoek waar een gesteente ontstond en laat een gebergte opveren.",
+    plaatje: "img/gesteentekringloop.jpg",
+    bestand: "aardrijkskunde/gesteentekringloop/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
     titel: "Sluizen, dijken en polders", soort: "Lab",
     schooltype: "beide", bouw: "beide",
@@ -700,6 +718,20 @@ window.ONDERDELEN = [
     tekst: "Fictie of non-fictie, welk genre, wie vertelt? Oefen met korte verhaalfragmenten.", zoektekst: "Fictie of non-fictie, genre, ik-verteller of hij/zij-verteller, hoofdpersoon en bijfiguur, setting, sfeer, flashback, flashforward, cliffhanger, vooruitwijzing, verhaallijnen en dystopie. Oefen met korte verhaalfragmenten.",
     plaatje: "img/verhalen-lezen.jpg",
     bestand: "nederlands/verhalen-lezen/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Welke regels rijmen? Gepaard, gekruist of omarmend? Oefen met echte oude gedichten.", zoektekst: "Eindrijm, rijmschema met letters (aabb, abab, abba), gepaard rijm, gekruist rijm, omarmend rijm, beginrijm (alliteratie), versregel, strofe, kwatrijn, terzet en sonnet. Zet zelf rijmletters bij echte oude gedichten.",
+    plaatje: "img/rijm-en-vorm.jpg",
+    bestand: "nederlands/rijm-en-vorm/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vat een tekst samen in een schema: onderwerp, deelonderwerpen en steekwoorden.", zoektekst: "Schematische samenvatting maken bij een informatieve tekst: onderwerp bovenaan, per alinea het deelonderwerp, de volgorde van de tekst en steekwoorden in plaats van hele zinnen. Ook als woordweb.",
+    plaatje: "img/schematisch-samenvatten.jpg",
+    bestand: "nederlands/schematisch-samenvatten/index.html"
   },
 
   {
@@ -3088,7 +3120,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger.",
+    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger, G-eiwit, cAMP, cyclus, FSH, LH, oestradiol, oestrogeen, progesteron, LH-piek, eisprong, geel lichaam, combinatiepil, inhibiting hormoon, groeifactor, gastrine, secretine, neuropeptide Y, osteocyt, botcel.",
     plaatje: "img/hormonen.jpg",
     bestand: "biologie/hormonen/index.html"
   },
@@ -3102,7 +3134,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "afweer",
     titel: "Afweer", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer.",
+    tekst: "Laat een indringer binnen. Welke cellen beschermen je, en wat gebeurt er als er één ontbreekt?", zoektekst: "Afweersysteem, immuunsysteem, macrofaag, fagocytose, complement, NK-cel, MHC-I, MHC-II, antigeen, dendritische cel, T-helpercel, cytotoxische T-cel, B-cel, plasmacel, antistof, geheugencel, vaccinatie, antiserum, immuniteit, hiv, aids, antibiotica, resistentie, plasmide, bacteriofaag, allergie, IgE, histamine, hooikoorts, thymus, auto-immuunziekte, diabetes type 1, MS, reuma, kanker, immunotherapie, T-celtherapie, CAR-T, checkpointremmer, opperhuid, kiemlaag, hoornlaag, keratine, melanine, pigment, melanocyt, uv-straling, cholera, choleratoxine, coronavirus, retrovirus, reverse transcriptase, integrase, malaria, Plasmodium, malariamug, voetschimmel, schimmelinfectie.",
     plaatje: "img/afweer.jpg",
     bestand: "biologie/afweer/index.html"
   },
@@ -3116,14 +3148,14 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Kringlopen en omslagpunten", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg koolstof en stikstof van dichtbij. Wanneer slaat een helder meer om naar troebel?", zoektekst: "Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, overbevissing, biologische bestrijding.",
+    tekst: "Volg koolstof en stikstof van dichtbij. Wanneer slaat een helder meer om naar troebel?", zoektekst: "Koolstofkringloop, stikstofkringloop, CO2, methaan, lachgas, broeikaseffect, GWP, sink, source, fossiele brandstof, kalk, zeeverzuring, stikstofbinding, wortelknolletjes, Rhizobium, nitrogenase, ammonificatie, nitrificatie, denitrificatie, nitraat, nitriet, ammonium, kunstmest, uitspoeling, depositie, verzuring, vermesting, heide, plaggen, eutrofiëring, algenbloei, hypoxie, dode zone, microplastics, persistent, omslagpunt, hysterese, veerkracht, terugkoppeling, koraalverbleking, permafrost, toendra, Amazone, successie, climax, kringlooplandbouw, biologische landbouw, overbevissing, visquotum, zeereservaat, gradiëntecosysteem, hormoonverstorend, bisfenol A, pcb, biologische bestrijding.",
     plaatje: "img/kringlopen.jpg",
     bestand: "biologie/kringlopen/index.html"
   },
   {
     vak: "biologie", onderwerp: "spijsvertering",
     titel: "Vertering, opname en lever", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zie enzymen knippen, vet emulgeren en darmcellen voedingsstoffen opnemen.", zoektekst: "Vertering, voedingsstoffen, ADI, E-nummer, peristaltiek, slikreflex, maagsap, pepsine, amylase, trypsine, lipase, nuclease, gal, galzouten, emulgeren, micel, alvleesklier, twaalfvingerige darm, darmvlokken, microvilli, tight junction, symport, chylomicron, lymfevat, leverlobje, poortader, sinusoïde, glycogeen, transaminering, ureum, LDL, HDL, cholesterol, lactose-intolerantie, coeliakie.",
+    tekst: "Zie enzymen knippen, vet emulgeren en darmcellen voedingsstoffen opnemen.", zoektekst: "Vertering, voedingsstoffen, ADI, E-nummer, peristaltiek, slikreflex, maagsap, pepsine, amylase, trypsine, lipase, nuclease, gal, galzouten, emulgeren, micel, alvleesklier, twaalfvingerige darm, darmvlokken, microvilli, tight junction, symport, chylomicron, lymfevat, leverlobje, poortader, sinusoïde, glycogeen, transaminering, ureum, LDL, HDL, cholesterol, lactose-intolerantie, coeliakie, gastrine, secretine, ijzer, ferritine, heem, biliverdine, bilirubine, geelzucht, macrofaag.",
     plaatje: "img/vertering.jpg",
     bestand: "biologie/vertering/index.html"
   },
@@ -3137,21 +3169,21 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "bloedsomloop",
     titel: "Haarvaten, lymfe en stolling", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat een wond stollen, volg vocht door een haarvatwand en ontdek hoe lymfe terugkomt.", zoektekst: "Haarvat, slagader, ader, bloedvat, dekweefsel, endotheel, basale membraan, stroomsnelheid, bloedstolling, bloedplaatje, trombine, protrombine, fibrine, fibrinogeen, cascade, hemofilie, vitamine K, plasmine, weefselvloeistof, filtratiedruk, colloïd-osmotische druk, plasma-eiwit, lymfe, lymfevat, lymfeknoop, borstbuis, oedeem, elefantiasis, atherosclerose, plaque, trombose, infarct, stent.",
+    tekst: "Laat een wond stollen, volg vocht door een haarvatwand en ontdek hoe lymfe terugkomt.", zoektekst: "Haarvat, slagader, ader, bloedvat, dekweefsel, endotheel, basale membraan, stroomsnelheid, bloedstolling, bloedplaatje, trombine, protrombine, fibrine, fibrinogeen, cascade, hemofilie, vitamine K, plasmine, weefselvloeistof, filtratiedruk, colloïd-osmotische druk, plasma-eiwit, lymfe, lymfevat, lymfeknoop, borstbuis, oedeem, elefantiasis, atherosclerose, plaque, trombose, infarct, stent, aneurysma, voorkeurskanaal, tromboplastine, weefselfactor, plaatjesfactor, stollingsfactor.",
     plaatje: "img/haarvaten.jpg",
     bestand: "biologie/haarvaten/index.html"
   },
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Zenuwstelsel en reflexen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd.",
+    tekst: "Tik op een knie en knip een zenuw door. Wat valt uit, en wat doen je hersenen?", zoektekst: "Zenuwstelsel, hersenen, ruggenmerg, centraal, perifeer, grijze stof, witte stof, hersenschors, motorische schors, sensorische schors, Broca, Wernicke, thalamus, hypothalamus, hersenbalk, kleine hersenen, hersenstam, verlengde merg, bloed-hersenbarrière, astrocyt, reflex, reflexboog, kniepeesreflex, terugtrekreflex, schakelcel, spierspoeltje, peeslichaampje, animaal, autonoom, parasympatisch, orthosympatisch, zwervende zenuw, grensstreng, pupilreflex, drukreceptor, beroerte, dwarslaesie, Parkinson, reactietijd, beloningscentrum, dopamine, motivatie.",
     plaatje: "img/zenuwstelsel.jpg",
     bestand: "biologie/zenuwstelsel/index.html"
   },
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Zintuigen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast.",
+    tekst: "Volg licht, geluid en beweging tot in de zintuigcel. Wat zie of hoor je niet als iets kapot is?", zoektekst: "Zintuigen, zintuigcel, receptor, adequate prikkel, drempelwaarde, adaptatie, gewenning, oog, hoornvlies, iris, pupil, lens, accommoderen, netvlies, gele vlek, blinde vlek, staafje, kegeltje, rodopsine, kleurenblind, receptief veld, ganglioncel, optisch chiasma, gezichtsveld, stereoscopisch, diepte, oor, trommelvlies, hamer, aambeeld, stijgbeugel, slakkenhuis, haarcel, orgaan van Corti, basilair membraan, gehoorschade, decibel, evenwicht, halfcirkelvormige kanalen, macula, wagenziek, geur, smaak, tast, horizontale cel, amacriene cel, bipolaire cel, ganglioncel, contrast, laterale remming.",
     plaatje: "img/zintuigen.jpg",
     bestand: "biologie/zintuigen/index.html"
   },

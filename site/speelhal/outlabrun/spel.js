@@ -1515,12 +1515,19 @@ $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar
 (function () { const b = $('autogas'); const opgeslagen = SH.lees ? SH.lees('outlabrun_autogas', null) : null; const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches; b.setAttribute('aria-pressed', String(opgeslagen == null ? touch : opgeslagen)); })();
 
 /* start */
-function begin() {
-  maakSprites(); maakModerneVoertuigen(); maat(); SH.draaiScherm(); toonMenu();
-  requestAnimationFrame(frame);
-}
-if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin);
-else begin();
+const spriteLettertype = '700 16px "Atkinson Hyperlegible"';
+const wachtOpSpriteLettertype = document.fonts && !document.fonts.check(spriteLettertype);
+maakSprites();
+maakModerneVoertuigen();
+maat();
+SH.draaiScherm();
+toonMenu();
+requestAnimationFrame(frame);
+if (document.fonts) document.fonts.ready.then(() => {
+  // Teken de letters in de sprites opnieuw zodra het spellettertype beschikbaar is.
+  if (wachtOpSpriteLettertype && document.fonts.check(spriteLettertype)) maakSprites();
+  maat();
+});
 
 window.__olrGameOver = () => gameOver();
 // testhaak (alleen voor geautomatiseerde controles)

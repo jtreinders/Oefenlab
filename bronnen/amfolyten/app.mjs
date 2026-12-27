@@ -6,6 +6,7 @@ import {teken,beschrijf} from './beeld.mjs';
 import {STAPPEN,RONDE,BEHEERST,maakVraag,noot,schud,rng} from './leerpad.mjs';
 import {SETS,migreer} from './opgaven.mjs';
 import {uitlegStappen,BIJZONDER} from './uitleg.mjs';
+import {HULP as UITLEGHULP} from './uitleghulp.mjs';
 import {toetsAntwoord,leesGetal} from './rekenen.mjs';
 import {leesVoortgang,bewaarVoortgang} from './voortgang.mjs';
 
@@ -130,6 +131,7 @@ function renderUitleg(){
   <label class="small" for="wAnder">Of kies een andere amfolyt</label><select id="wAnder"><option value="">Kies …</option>${opties(anders?W.id:'',AMFOLYTEN.filter(a=>!VOORBEELDEN.includes(a.id)))}</select>
   <div class="wprog"><span>Stap ${W.i+1} van ${st.length}</span><span class="wdots" role="group" aria-label="Stappen">${st.map((x,i)=>`<button type="button" data-w="${i}" class="${i<W.i?'done':''} ${i===W.i?'on':''}" aria-label="Stap ${i+1}: ${esc(x.titel)}" ${i===W.i?'aria-current="step"':''}></button>`).join('')}</span></div>
   <div class="wstep" aria-live="polite"><h3>${W.i+1}. ${esc(s.titel)}</h3><p>${vet(s.tekst)}</p>${s.vergelijking?`<p class="vgl">${esc(s.vergelijking)}</p>`:''}</div>
+  ${UitlegHulp.html(s.id,UITLEGHULP,{titel:s.titel,laatste:W.i===st.length-1})}
   <div class="actions"><button type="button" class="btn sec" id="walkVorige" ${W.i===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="walkVolgende" ${W.i===st.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="walkSpeel">${W.timer?'Pauzeren':'▶ Speel alles af'}</button></div></section>`;
  const naar=(i,focus)=>{stopSpeel();W.i=i;renderUitleg();if(focus){const k=$(focus);(k.disabled?$(focus==='walkVolgende'?'walkVorige':'walkVolgende'):k).focus()}};
  const stof=(id,sel)=>{stopSpeel();W.id=id;W.i=0;renderUitleg();werk.querySelector(sel).focus()};
@@ -140,7 +142,11 @@ function renderUitleg(){
  $('walkSpeel').addEventListener('click',()=>{if(W.timer){stopSpeel();stopAnimatie();return}
   if(W.i===st.length-1)W.i=0;W.timer=setInterval(()=>{if(W.i<st.length-1){W.i++;if(W.i===st.length-1){clearInterval(W.timer);W.timer=null}const had=werk.contains(document.activeElement);renderUitleg();if(had)$('walkSpeel').focus({preventScroll:true})}},7000);renderUitleg();$('walkSpeel').focus()});
  toonBeeld(s.beeld,`${amfolyt(W.id).formule}: ${s.titel.toLowerCase().replace('kz','Kz').replace('kb','Kb')}`,s.beeld.type==='reactie'?'Volg de H⁺ met de gele rand.':'',{speel:s.beeld.type==='reactie'});
+ UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+// Hulpknoppen (gedeeld/uitleghulp.js, als gewoon script in index.html). Hulp openen stopt Speel alles af: anders verdwijnt de hulp bij de volgende stap.
+werk.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))stopSpeel()});
+function gaNaarStap(id){const i=uitlegStappen(W.id).findIndex(x=>x.id===id);if(i<0)return;stopSpeel();W.i=i;if(TAB!=='uitleg')kiesTab('uitleg');else renderUitleg()}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[role=tab]'))return;
  if(e.key==='ArrowRight'&&!$('walkVolgende').disabled)$('walkVolgende').click();if(e.key==='ArrowLeft'&&!$('walkVorige').disabled)$('walkVorige').click()});
 
@@ -247,6 +253,6 @@ function opgave(){
 /* ---------- start ---------- */
 // Vrij proberen (besluit JT 31-10-2026). Een tab in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen.
 {const h=location.hash.slice(1),bezig=Object.keys(P.stappen).length||Object.keys(S.klaar).length||S.nu;
- kiesTab(['oefenen','uitleg','proberen'].includes(h)?h:bezig?'oefenen':'proberen')}
+ const terug=UitlegHulp.hervat();if(terug)gaNaarStap(terug);else kiesTab(['oefenen','uitleg','proberen'].includes(h)?h:bezig?'oefenen':'proberen')}
 // Voor tests: de huidige vraag.
 window.__amfolyten={vraag:()=>R?.q,opgave:()=>O&&{o:O.o,stap:O.stap}};

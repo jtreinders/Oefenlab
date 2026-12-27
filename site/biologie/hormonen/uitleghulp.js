@@ -412,6 +412,121 @@ export const HULP = {
     voorkennis: [{ stap: 'r-negatief', tekst: 'Stap: Negatieve terugkoppeling', waarom: 'Daar staat hoe je in een rondje ziet dat het gevolg de oorzaak afremt.' }]
   },
 
+  'm-start': {
+    snap: `<p>Denk aan een kachel met drie bazen boven elkaar. De hypothalamus geeft een seintje aan de hypofyse. De hypofyse geeft een seintje aan de eierstok.</p>
+<ol><li>Releasing hormoon: van de hypothalamus naar de hypofyse.</li>
+<li>FSH: van de hypofyse naar de eierstok.</li>
+<li>Oestradiol: van de follikel naar het hele lichaam, ook terug naar de hypofyse.</li></ol>
+<p>Een <b>follikel</b> is een blaasje van cellen met daarin één eicel.</p>`,
+    meer: `<p>FSH en LH bestaan ook bij jongens en mannen. In de teelballen stimuleert LH de aanmaak van testosteron. FSH helpt bij het maken van zaadcellen.</p>
+<p>De namen komen dus van de eierstok, maar de hormonen zijn niet alleen vrouwelijk. FSH betekent follikelstimulerend hormoon. LH betekent luteïniserend hormoon, naar het gele lichaam (<i>corpus luteum</i>).</p>`
+  },
+  'm-rem': {
+    snap: `<p>Lees de pijl van rechts naar links: de eierstok praat terug tegen de hypofyse.</p>
+<ol><li>De follikel groeit en maakt meer oestradiol.</li>
+<li>Oestradiol remt de hypofyse.</li>
+<li>Er komt minder FSH.</li></ol>
+<p>Kleine follikels hebben veel FSH nodig. Zij stoppen met groeien. De grootste follikel kan met weinig FSH toe en gaat door.</p>`,
+    meer: `<p>De follikel maakt naast oestradiol ook <b>inhibine</b>. Dat remt alleen FSH. In de grafiek is inhibine niet getekend.</p>
+<p>Bij een vruchtbaarheidsbehandeling krijgt iemand extra FSH. De natuurlijke daling valt dan weg. Daardoor kunnen meer follikels tegelijk rijpen.</p>`
+  },
+  'm-plus': {
+    snap: `<p>Vergelijk het met geluid. Fluistert een microfoon in een speaker, dan gebeurt er weinig. Staat hij te hard, dan gaat het rondzingen en wordt het steeds luider.</p>
+<ul><li>Weinig tot matig oestradiol: de hypofyse wordt <b>geremd</b>.</li>
+<li>Veel oestradiol, ongeveer twee dagen lang: de hypofyse wordt <b>gestimuleerd</b>.</li></ul>
+<p>Het gaat dus om twee dingen: hoe veel én hoe lang.</p>`,
+    meer: `<p>Positieve terugkoppeling moet altijd ergens stoppen. Hier gebeurt dat door de eisprong. De follikel verandert en maakt even minder oestradiol. Daarna komt er progesteron, dat weer remt.</p>
+<p>Bij de bevalling werkt het net zo: de geboorte stopt de kring van oxytocine.</p>`
+  },
+  'm-piek': {
+    snap: `<p>Volg in de animatie drie stappen:</p>
+<ol><li>Oestradiol gaat de hypofysecel in en zet genen aan. De cel krijgt meer receptoren.</li>
+<li>Door die extra receptoren reageert de cel sterker op hetzelfde releasing hormoon.</li>
+<li>De voorraad blaasjes met LH komt in één keer vrij.</li></ol>
+<p>De piek ontstaat dus doordat er al een voorraad LH klaarlag.</p>`,
+    meer: `<p>Een ovulatietest meet LH in de urine. De test kleurt vlak <b>vóór</b> de eisprong, want eerst komt de LH-piek.</p>
+<p>De tijd tussen de piek en de eisprong verschilt per persoon. Ook de lengte van de cyclus verschilt, vooral het deel vóór de eisprong.</p>`
+  },
+  'm-geel': {
+    snap: `<p>Het gele lichaam is geen nieuw orgaan. Het is de lege follikel die overblijft na de eisprong.</p>
+<ul><li>Vóór de eisprong: vooral oestradiol.</li>
+<li>Na de eisprong: progesteron en ook weer wat oestradiol.</li></ul>
+<p>Samen remmen ze de hypofyse sterk. FSH blijft laag en er start geen nieuwe follikel.</p>`,
+    meer: `<p>Progesteron zorgt ook dat het baarmoederslijmvlies voedingsstoffen gaat afgeven. Daar kan een embryo zich innestelen.</p>
+<p>Is er een embryo, dan maakt dat <b>hCG</b>. Dat lijkt op LH en houdt het gele lichaam in leven. Een zwangerschapstest meet hCG.</p>`
+  },
+  'm-eind': {
+    snap: `<p>Zie remming als een voet op de rem. Zolang er veel progesteron en oestradiol is, staat de voet op de rem. FSH blijft dan laag.</p>
+<p>Verschrompelt het gele lichaam, dan gaat de voet eraf. FSH stijgt vanzelf. Er is geen extra gaspedaal nodig.</p>
+<p>Het slijmvlies verliest ook zijn steun door progesteron. Dat is de menstruatie.</p>`,
+    meer: `<p>De eierstokken bevatten bij de geboorte al alle follikels. Is de voorraad bijna op, dan maken ze weinig oestradiol en progesteron. Dat heet de <b>overgang</b>.</p>
+<p>De remming valt dan blijvend weg. FSH en LH zijn daarna steeds hoog.</p>`
+  },
+  'm-pil': {
+    snap: `<p>De hypofyse kan niet zien waar een hormoon vandaan komt. Ze meet alleen dat er iets op de receptor past.</p>
+<ol><li>De stoffen uit de pil lijken op oestradiol en progesteron.</li>
+<li>De hypofyse wordt geremd, net als na een eisprong.</li>
+<li>FSH en LH blijven laag.</li>
+<li>Er rijpt geen follikel en er is geen LH-piek.</li></ol>`,
+    meer: `<p>Waarom geven de hormonen uit de pil zelf geen LH-piek? Daarvoor is lang veel oestradiol nodig <b>zonder</b> progesteron. In de pil zit altijd ook een stof die op progesteron lijkt. Die houdt de piek tegen.</p>
+<p>Andere hormonale methoden werken deels anders. Sommige veranderen vooral het slijm in de baarmoederhals.</p>`
+  },
+  'd-geiwit': {
+    snap: `<p>Vergelijk het met een deurbel. De bezoeker blijft buiten, maar binnen gaat er iets rinkelen.</p>
+<ol><li>Het hormoon drukt op de bel: het bindt aan de receptor.</li>
+<li>Het G-eiwit is de draad: het krijgt GTP en gaat aan.</li>
+<li>Een enzym in het membraan is de bel: het maakt cAMP.</li>
+<li>cAMP is het geluid: het bereikt de hele cel.</li></ol>
+<p>Eén keer drukken geeft veel geluid. Zo wordt het signaal versterkt.</p>`,
+    meer: `<p>Een G-eiwit heeft een ingebouwde uitknop. Het breekt GTP zelf af tot GDP en een fosfaatgroep. Daarna staat het weer uit.</p>
+<p>Het gif van de cholerabacterie maakt die uitknop kapot. De darmcel blijft dan cAMP maken en verliest veel zout en water.</p>
+<p>Niet elk hydrofiel hormoon gebruikt een G-eiwit. Insuline bindt aan een receptor die zelf als enzym werkt.</p>`
+  },
+  'd-tyrosine': {
+    snap: `<p>Twee hormonen kunnen dezelfde grondstof hebben en toch heel anders zijn. Vergelijk het met meel: je maakt er brood van, maar ook lijm.</p>
+<ul><li><b>Adrenaline</b> is klein en hydrofiel. Het blijft buiten en werkt binnen seconden.</li>
+<li><b>T₃ en T₄</b> zijn hydrofoob. Ze gaan de cel in en werken uren tot dagen.</li></ul>
+<p>De regel is dus: hydrofiel blijft buiten, hydrofoob gaat naar binnen.</p>`,
+    meer: `<p>T₄ bestaat uit twee stukken tyrosine met vier jodiumatomen. T₃ heeft er drie. In de cel wordt T₄ omgezet in T₃. Dat is de vorm die het best aan de receptor bindt.</p>
+<p>T₃ en T₄ gaan niet zomaar door het membraan. Speciale transporteiwitten helpen ze naar binnen.</p>`
+  },
+  'd-groeifactor': {
+    snap: `<p>Een hormoon is een omroep door het hele gebouw. Een groeifactor bij een wond is een gesprek met de buren.</p>
+<ol><li>Cellen gaan kapot en bloedplaatjes komen op de plek.</li>
+<li>Er komen groeifactoren vrij.</li>
+<li>Buurcellen met een receptor gaan delen.</li>
+<li>Is de wond dicht, dan verdwijnt het signaal.</li></ol>`,
+    meer: `<p>Een celdeling start alleen als er een signaal is. Dat voorkomt dat weefsel zomaar doorgroeit.</p>
+<p>Bij kanker kan zo’n receptor door een mutatie altijd aan staan. De cel deelt dan ook zonder groeifactor. Sommige medicijnen blokkeren juist die receptor.</p>`
+  },
+  'd-gastrine': {
+    snap: `<p>Het zijn twee schakels na elkaar:</p>
+<ul><li><b>Gastrine</b>: er is eten, dus maak zuur.</li>
+<li><b>Secretine</b>: het zuur is in de darm, dus maak het onschadelijk.</li></ul>
+<p>HCO₃⁻ reageert met H⁺ tot water en CO₂. De pH stijgt weer. De enzymen uit de alvleesklier werken daardoor goed, want zij hebben een pH van ongeveer 7 tot 8 nodig.</p>`,
+    meer: `<p>Secretine was in 1902 de eerste stof die als hormoon werd ontdekt. Bayliss en Starling sneden bij een hond de zenuwen van een stuk darm door. Toch reageerde de alvleesklier op zuur in dat stuk. Het signaal moest dus via het bloed gaan.</p>
+<p>De darmwand maakt nog een hormoon: <b>CCK</b>. Dat laat de galblaas samentrekken en de alvleesklier enzymen afgeven.</p>`
+  },
+  'y-rem': {
+    snap: `<p>Een auto heeft een gaspedaal en een rem. De hypothalamus heeft ze voor sommige hormonen allebei.</p>
+<ul><li><b>Releasing hormoon</b>: de hypofyse geeft meer af.</li>
+<li><b>Inhibiting hormoon</b>: de hypofyse geeft minder af.</li></ul>
+<p>Dit is iets anders dan terugkoppeling. Bij terugkoppeling remt het <b>eindhormoon</b> de keten. Hier remt de hypothalamus zelf.</p>`,
+    meer: `<p>De rem op groeihormoon heet <b>somatostatine</b>. Ook de alvleesklier en de maag maken die stof. Daar remt somatostatine onder meer insuline, glucagon en maagzuur.</p>
+<p>Voor prolactine, het hormoon voor melkproductie, is <b>dopamine</b> de rem. Dezelfde stof is in de hersenen een neurotransmitter.</p>`
+  },
+  'c-botcel': {
+    snap: `<p>Er zijn drie cellen met een bijna gelijke naam:</p>
+<ul><li><b>Osteoblast</b>: bouwt bot.</li>
+<li><b>Osteoclast</b>: breekt bot af.</li>
+<li><b>Osteocyt</b>: een vroegere osteoblast die vastzit in het bot.</li></ul>
+<p>Een osteocyt is dus geen apart soort cel vanaf het begin. Het is het eindpunt van een deel van de osteoblasten.</p>`,
+    meer: `<p>Buig je een bot een klein beetje, dan stroomt er vocht door de kanaaltjes langs de botcellen. Dat merken ze. Zo weet je bot waar het sterker moet worden.</p>
+<p>Zonder belasting, bijvoorbeeld in de ruimte of bij lang op bed liggen, valt dat signaal weg. De afbraak wint dan van de opbouw.</p>`
+  },
+  'm-foto': { geen: 'Foto bij de stap ervoor; daar staan de hulpteksten.' },
+  'c-botcel-foto': { geen: 'Foto bij de stap ervoor; daar staan de hulpteksten.' },
+
   vervolg: [
     { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar zie je hoe ADH en aldosteron de hoeveelheid water en zout regelen.' },
     { naar: '../zenuwstelsel/index.html', tekst: 'Zenuwstelsel en reflexen', waarom: 'Daar ga je verder met het andere systeem dat je organen aanstuurt.' }

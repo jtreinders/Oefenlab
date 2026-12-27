@@ -5,7 +5,9 @@ import * as M from '../../site/biologie/afweer/model.js';
 import { LEVELS } from '../../site/biologie/afweer/vragen.js';
 import { controleerLab } from './biologie-lab.mjs';
 import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
-import { AFWEER } from '../../site/biologie/afweer/processen.js';
+import { AFWEER as A1 } from '../../site/biologie/afweer/processen.js';
+import { ZIEK } from '../../site/biologie/afweer/ziekmakers.js';
+const AFWEER = { ...A1, ...ZIEK };
 
 const na = o => M.respons(o).filter(p => p.t >= M.TWEEDE), ziek = o => Math.max(...na(o).map(p => p.ziek)) > .5, top = o => Math.max(...na(o).map(M.totaal));
 test('alleen geheugen tegen dezelfde ziekteverwekker beschermt in week 20', () => {

@@ -4,6 +4,7 @@ import { fmt } from '../labkern.js';
 import { PROCES, proces } from '../processen.js';
 import { STIKSTOF, F, meng, ran, klem, INK, ovaal, vlak, label, doorzicht, mol, bacterie } from './stikstof.js';
 import { KOOLSTOF } from './koolstof.js';
+import { duurzaam } from './duurzaam.js';
 
 /* ---------- beelden laden ---------- */
 const P = f => new URL(f, import.meta.url).href, IMG = {};
@@ -179,6 +180,8 @@ Object.assign(PROCES, STIKSTOF, KOOLSTOF, {
     if (t > 10.4) for (let k = 0; k < 7; k++) bacterie(g, 120 + k * 50, 300 + (k % 2) * 8, 34 * F(t, 10.4, 12) + 1, 15 * F(t, 10.4, 12) + 1, '#e0a060', t); [[200, 220], [300, 250], [380, 214]].forEach(([x, y], i) => { const u = F(t, 16 + i * .4, 19.4 + i * .4); beeld(g, 'vis', x + u * 320 - 32 + Math.sin(t + i) * 6, meng(y, 110, u) - 14, 64, 27); }); [[150, 292], [250, 294], [350, 292]].forEach(([x, y], i) => { const d = F(t, 18.4 + i * .3, 20); doorzicht(g, 1 - d * .4, () => [-1, 1].forEach(s => ovaal(g, x + s * (4 + d * 7), y - 4, 12, 7, d > .5 ? '#d8d2c2' : '#3b4a78', INK, 1.4, s * (.5 + d * .5)))); }); if (!o.mini && t > 15) label(g, 'bijna geen zuurstof', 270, 226); if (!o.mini && t > 3) { label(g, 'warm en zoet', 402, 84); label(g, 'koud en zout', 402, 184); }
   } }
 });
+const DZ = duurzaam({ beeld, knip, rand, stroom, struikhei }); Object.assign(PROCES, DZ.PROCES);
+export const DUURZAAM = DZ.PROCES;
 export const PROC = Object.keys({ ...STIKSTOF, ...KOOLSTOF });
 const dicht = (g, S) => { SCHEMA = null; proces(g, S); };
-export const SCENES = { koolstof, stikstof, meer, bal, heide, rif, amazone, vis: visserij, gwp, successie, boerderij, proces: dicht };
+export const SCENES = { koolstof, stikstof, meer, bal, heide, rif, amazone, vis: visserij, gwp, successie, boerderij, proces: dicht, ...Object.fromEntries(Object.entries(DZ.SCENES).map(([k, f]) => [k, (g, S) => { SCHEMA = null; f(g, S); }])) };

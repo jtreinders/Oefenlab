@@ -36,4 +36,6 @@ Bij basisrekenen staat `voorkennis` vóór de uitleg. Zet de uitwerking in `stap
 
 De knop *Ik snap het nog niet* onder het voorbeeld haalt zijn tekst uit `uitleg/hulp.mjs`. Zie `bronnen/uitleghulp/README.md`, *Een rekenlab*.
 
+De beelden van de stappenspeler staan in `uitleg/beelden-*.mjs`. Besluit JT 27-12-2026: ze worden uitgebreider en laten de handeling zelf zien. De eisen staan in `bronnen/uitleghulp/README.md`, *Animaties in Rekenen* (#2455).
+
 Het optionele veld `animatie: {bron, titel}` verwijst naar een lokale video, bijvoorbeeld `uitleg/breuken.webm`, gerekend vanaf de Rekenlab-map. De leerling start en pauzeert de video zelf. De tekst en het voorbeeld beschrijven de rekenstappen ook zonder video.

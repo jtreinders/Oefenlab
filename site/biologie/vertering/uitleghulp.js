@@ -406,6 +406,24 @@ export const HULP = {
     voorkennis: [{ stap: 'g-lipoproteine', tekst: 'Stap: Lipoproteïne', waarom: 'Daar staat hoe zo\'n deeltje is opgebouwd.' }]
   },
 
+  'w-gastrine': {
+    snap: `<p>Er zijn twee signalen, na elkaar:</p>
+<ul><li><b>Gastrine</b> zegt: er is eten, maak zuur.</li>
+<li><b>Secretine</b> zegt: het zuur is in de darm, maak het onschadelijk.</li></ul>
+<p>Beide gaan door het bloed. Alleen cellen met de goede receptor reageren. Is het zuur weg, dan stopt secretine vanzelf. Dat is negatieve terugkoppeling.</p>`,
+    meer: `<p>De darmwand geeft ook <b>CCK</b> af als er vet en eiwit in de darm komen. Dat laat de galblaas samentrekken. De alvleesklier geeft dan enzymen af.</p>
+<p>Secretine en CCK vertragen allebei de maag. Zo krijgt de dunne darm tijd om de brij te verwerken.</p>`
+  },
+  'l-ijzer': {
+    snap: `<p>Volg hemoglobine als een auto op de sloop. Alles krijgt een eigen bestemming.</p>
+<ul><li><b>Eiwit</b>: wordt geknipt tot aminozuren. Die gebruikt je lichaam opnieuw.</li>
+<li><b>IJzer</b>: gaat in opslag en daarna naar het beenmerg.</li>
+<li><b>De rest van heem</b>: wordt afval, eerst groen en dan geel. Dat gaat met de gal weg.</li></ul>`,
+    meer: `<p>Je ziet dezelfde kleuren bij een blauwe plek. Eerst is hij rood of blauw, daarna groen (biliverdine) en dan geel (bilirubine). Macrofagen ruimen daar het gelekte bloed op.</p>
+<p>Darmbacteriën zetten bilirubine om in een bruine stof. Daardoor is ontlasting bruin. Bij een afgesloten galgang wordt die juist heel licht.</p>`
+  },
+  'l-ferritine': { geen: 'Afbeelding bij de stap ervoor; daar staan de hulpteksten.' },
+
   vervolg: [
     { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar zie je hoe het ureum uit de lever je lichaam verlaat.' },
     { naar: '../hormonen/index.html', tekst: 'Hormonen en regelkringen', waarom: 'Daar ga je verder met insuline en glucagon, die de lever aansturen.' },

@@ -159,8 +159,10 @@ export default {
   voorbeeld: 'Zet 3/4 op de getallenlijn. Verdeel de afstand van 0 tot 1 in vier gelijke stukken. Tel vanaf 0 drie stukken naar rechts. Daar ligt 3/4.',
   stappen: [
    'Verdeel de afstand van 0 tot 1 in 4 gelijke stukken. De noemer is 4.',
-   'Tel vanaf 0 drie stukken naar rechts. De teller is 3.',
-   'Daar ligt 3/4. Het ligt tussen 1/2 en 1.'
+   'Zet je vinger op 0. Dat is de start. Je hebt nog geen stuk gehad.',
+   'Spring 3 stukken naar rechts: 1, 2, 3. De teller is 3.',
+   'Hier ligt 3/4.',
+   'Controleer het: 3/4 is meer dan 1/2 en minder dan 1. Dat klopt.'
   ],
   valkuil: 'Tel de stukjes tussen de streepjes. Het streepje bij 0 is je startpunt.'
  },
@@ -185,8 +187,9 @@ export default {
   uitleg: 'Een breuk zegt welk deel van het geheel je hebt. Het getal onder de streep heet de noemer: zoveel gelijke delen heeft het geheel. Het getal boven de streep heet de teller: zoveel delen neem je.',
   voorbeeld: 'Een strook is verdeeld in 5 gelijke delen. Er zijn 3 delen gekleurd. Welke breuk hoort erbij?',
   stappen: [
-   'Tel alle gelijke delen: 5. Dat is de noemer.',
-   'Tel de gekleurde delen: 3. Dat is de teller.',
+   'Schuif de delen even los. Ze zijn allemaal even groot.',
+   'Tel alle delen: 1, 2, 3, 4, 5. De noemer is 5.',
+   'Tel de gekleurde delen: 1, 2, 3. De teller is 3.',
    'De breuk is 3/5: drie van de vijf delen.'
   ],
   valkuil: 'Zet de gekleurde delen niet tegenover de witte delen. 3/2 is fout. De noemer telt álle delen.',
@@ -410,9 +413,10 @@ export default {
   uitleg: 'Bepaal eerst wat het geheel is. Tel hoeveel even grote stukken in dat geheel passen. Dat is de noemer. Tel de gekleurde stukken. Dat is de teller. Kies je een ander geheel? Dan verandert de breuk.',
   voorbeeld: 'Een strook heeft 5 even grote stukken. Er zijn 2 stukken gekleurd. Welke breuk is gekleurd? En als het geheel een strook van 4 van die stukken is?',
   stappen: [
-   'Geheel = de strook van 5 stukken. Noemer 5.',
-   'Gekleurd: 2 stukken. De breuk is 2/5.',
-   'Is het geheel een strook van 4 stukken? Dan is hetzelfde gekleurde deel 2/4.'
+   'Het geheel is alles bij elkaar. Dat zijn 5 stukken. De noemer is 5.',
+   'Tel de gekleurde stukken: 2. De breuk is 2/5.',
+   'Kies nu een ander geheel: 4 stukken. Eén stuk hoort er niet meer bij.',
+   'Dezelfde 2 gekleurde stukken zijn nu 2 van de 4. De breuk is 2/4.'
   ],
   valkuil: 'Tel alleen even grote stukken. Zijn de stukken niet even groot? Dan kun je de breuk niet zomaar aflezen.',
   oefenen: 'Je kiest welk kader het geheel is en leest de breuk af. Op hogere niveaus wissel je van geheel.',
@@ -425,9 +429,11 @@ export default {
   uitleg: 'Van gemengd naar breuk: vermenigvuldig de gehelen met de noemer en tel de teller erbij. Van breuk naar gemengd: deel de teller door de noemer. Het aantal keer is het aantal gehelen. De rest wordt de nieuwe teller.',
   voorbeeld: 'Schrijf 2 3/5 als één breuk. Schrijf 17/5 als gemengd getal.',
   stappen: [
-   '2 gehelen = 2 × 5 = 10 vijfden. Plus 3 vijfden = 13/5.',
-   '17 : 5 = 3 rest 2.',
-   '17/5 = 3 2/5.'
+   'Snijd de 2 gehelen in vijfden: 2 × 5 = 10 vijfden.',
+   'Tel de 3 losse vijfden erbij: 10 + 3 = 13. Dus 2 3/5 = 13/5.',
+   'Nu andersom. Je hebt 17 losse vijfden: 17/5.',
+   'Maak steeds een geheel van 5 stukken. 17 : 5 = 3 rest 2.',
+   'Je hebt 3 gehelen en 2 vijfden over. Dus 17/5 = 3 2/5.'
   ],
   valkuil: 'Schrijf 2 3/5 niet als 23/5 of 5/5. Je rekent 2 × 5 + 3 = 13.',
   oefenen: 'Je zet een gemengd getal om naar een breuk of andersom. Op hogere niveaus zijn de getallen ook negatief. Het minteken geldt dan voor het hele getal.',
@@ -440,9 +446,10 @@ export default {
   uitleg: 'Een breuk blijft even groot als je teller en noemer met hetzelfde getal vermenigvuldigt of door hetzelfde getal deelt. Zoek het getal waarmee de noemer verandert. Doe hetzelfde met de teller.',
   voorbeeld: '1/4 = ?/12. Welke teller ontbreekt?',
   stappen: [
-   'Van noemer 4 naar 12 is × 3.',
-   'Doe de teller ook × 3: 1 × 3 = 3.',
-   '1/4 = 3/12.'
+   'Van 4 stukken naar 12 stukken: snijd elk stuk in 3.',
+   'De noemer gaat dus × 3: 4 × 3 = 12.',
+   'Het gekleurde stuk is ook in 3 gesneden. De teller gaat ook × 3: 1 × 3 = 3.',
+   'Er is niets bij gekomen en niets weg. Dus 1/4 = 3/12.'
   ],
   valkuil: 'Tel niet op. 1/4 is niet 9/12, omdat 4 + 8 = 12. Gebruik dezelfde keer- of deelstap.',
   oefenen: 'Je vult de ontbrekende teller of noemer in. Op hogere niveaus vereenvoudig je eerst, zoals 6/48 = 1/8 = 5/40.',
@@ -455,9 +462,10 @@ export default {
   uitleg: 'Zoek het grootste getal waar teller en noemer allebei door deelbaar zijn. Deel allebei door dat getal. Lukt dat in één keer niet? Deel dan een paar keer na elkaar.',
   voorbeeld: 'Vereenvoudig 36/32 zo ver mogelijk.',
   stappen: [
-   '36 en 32 zijn allebei deelbaar door 4.',
-   '36 : 4 = 9 en 32 : 4 = 8.',
-   '9 en 8 hebben geen gemeenschappelijke deler meer. 36/32 = 9/8.'
+   '36 en 32 zijn allebei deelbaar door 4. Maak groepjes van 4 stukken.',
+   'Plak elk groepje aan elkaar. Je krijgt grotere stukken.',
+   'Tel de grote stukken: 36 : 4 = 9 gekleurd, en 32 : 4 = 8 in één hele.',
+   '9 en 8 kun je niet meer door hetzelfde getal delen. Je bent klaar: 36/32 = 9/8.'
   ],
   valkuil: 'Stop niet te vroeg. 36/32 → 18/16 is goed, maar nog niet zo ver mogelijk. Deel nog eens door 2.',
   oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1. Bij een voorgestelde breuk controleer je twee dingen. Heeft die dezelfde waarde? En hebben teller en noemer nog een gemeenschappelijke deler groter dan 1?',
@@ -470,9 +478,11 @@ export default {
   uitleg: 'Zijn de noemers gelijk? Vergelijk de tellers. Zijn de tellers gelijk? Dan is de breuk met de kleinste noemer het grootst, want de stukken zijn groter. Anders maak je de noemers gelijk, of vergelijk je met 1/2 of 1.',
   voorbeeld: 'Vul <, = of > in: 3/4 … 5/8.',
   stappen: [
-   'De noemers zijn verschillend. Maak van 3/4 achtsten: 3/4 = 6/8.',
-   'Vergelijk 6/8 met 5/8.',
-   '6 is groter dan 5. Dus 3/4 > 5/8.'
+   'De noemers zijn verschillend. Eén stuk is dus niet even groot. Je kunt nog niet tellen.',
+   'Snijd elk stuk van 3/4 doormidden. Je krijgt achtsten: 3/4 = 6/8.',
+   'Nu zijn alle stukken even groot. Tel ze: 6 stukken en 5 stukken.',
+   '6/8 heeft één stuk meer dan 5/8.',
+   'Dus 3/4 > 5/8.'
   ],
   valkuil: 'Een grotere noemer betekent niet een grotere breuk. 9/10 is kleiner dan 9/8, want tienden zijn kleiner dan achtsten.',
   oefenen: 'Je vergelijkt breuken met dezelfde noemer, dezelfde teller of allebei verschillend. Soms vergelijk je met 1.',
@@ -485,9 +495,10 @@ export default {
   uitleg: 'Maak alle breuken gelijknamig, of vergelijk ze twee aan twee. Hebben ze dezelfde teller? Dan hoort de grootste noemer bij de kleinste breuk.',
   voorbeeld: 'Zet 7/6, 7/8 en 7/5 van klein naar groot.',
   stappen: [
-   'De tellers zijn gelijk: 7.',
-   'Achtsten zijn het kleinst, dan zesden, dan vijfden.',
-   'Van klein naar groot: 7/8 ; 7/6 ; 7/5.'
+   'Kijk eerst naar één stuk. Achtsten zijn het kleinst, dan zesden, dan vijfden.',
+   'De tellers zijn gelijk. Leg van elke breuk 7 stukken achter elkaar.',
+   'Zet de kortste rij bovenaan. Van klein naar groot: 7/8 ; 7/6 ; 7/5.',
+   'Controle: 7/8 is minder dan 1. 7/6 en 7/5 zijn meer dan 1. Dat klopt.'
   ],
   valkuil: 'Lees goed of je van klein naar groot of van groot naar klein moet ordenen.',
   oefenen: 'Je ordent drie breuken van klein naar groot of van groot naar klein. Scheid de breuken met een puntkomma.',
@@ -830,8 +841,11 @@ export default {
   uitleg: 'Verdeel je hele dingen eerlijk over een groep? Dan krijgt iedereen aantal dingen / aantal personen. Is het aantal dingen groter dan het aantal personen? Dan krijgt ieder meer dan één heel.',
   voorbeeld: 'Verdeel 3 repen eerlijk over 8 leerlingen. Hoeveel reep krijgt ieder?',
   stappen: [
-   'Je deelt 3 repen door 8 leerlingen: 3 : 8.',
-   'Als breuk is dat 3/8.',
+   'Snijd elke reep in 8 gelijke stukken. Er zijn 8 leerlingen.',
+   'Verdeel de eerste reep. Iedereen krijgt 1 stuk.',
+   'Verdeel de tweede reep. Iedereen heeft nu 2 stukken.',
+   'Verdeel de derde reep. Iedereen heeft nu 3 stukken.',
+   'Leg de 3 stukken van één leerling in een hele reep. Dat is 3/8 reep.',
    'Controle: 8 leerlingen × 3/8 = 24/8 = 3 repen.'
   ],
   valkuil: 'Draai de breuk niet om. 8/3 zou betekenen dat ieder meer dan twee repen krijgt, en dat kan niet met 3 repen voor 8 leerlingen.',

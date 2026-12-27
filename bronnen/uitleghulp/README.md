@@ -19,13 +19,16 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Franse teksten door de eeuwen | `site/frans/teksten-door-de-eeuwen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Literaire begrippen (Frans) | `site/frans/literaire-begrippen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Platentektoniek en aardbevingen | `site/aardrijkskunde/platentektonieklab/uitleghulp.js` |
-| Aardrijkskunde op `fotolab.js` (begonnen met Vulkanen) | `uitleghulp.js` in de map van het lab; de stappen staan met een `id` in `UITLEG` in `inhoud.js`. Geef in `lab.js` `hulp: HULP` mee aan `startLab` en zet het lab in de lijst bovenaan de aardrijkskunderegels in `controle.mjs` |
+| Aardrijkskunde op `fotolab.js` (begonnen met Vulkanen) | `uitleghulp.js` in de map van het lab; de stappen staan met een `id` in `UITLEG` in `inhoud.js`. Geef in `lab.js` `hulp: HULP` mee aan `startLab`; `controle.mjs` vindt het lab daarna vanzelf |
 | Biologie vwo op `labschil.js` (uitrol #2275): Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk, Kringlopen en omslagpunten, Vertering, opname en lever, Bloedgroepen en transplantatie, Haarvaten, lymfe en stolling, Zenuwstelsel en reflexen, Zintuigen, DNA kopiëren en lezen, Van DNA naar eiwit, Genen aan en uit, DNA veranderen en veredelen, Dissimilatie, Eiwitten in de cel, Spieren, Fotosynthese van dichtbij, Transport in planten | `uitleghulp.js` in de map van het lab (`site/biologie/<lab>/`), via `lab.js` met optie `hulp` |
 | Natuurkunde vwo (uitrol #2275): Energiebanden en halfgeleiders, Kern- en deeltjesprocessen, Natuurwetten en modellen | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html` |
 | Spectrum van waterstof | `site/natuurkunde/spectrumlab/uitleghulp.js`; de stappen staan in `WALK` in `app.js` |
 | Gravitatie, Impuls en botsingen (uitrol #2275) | `uitleghulp.js` in de map van het lab (`site/natuurkunde/<lab>/`); de stappen staan in `REEKSEN` in `index.html`. Bij Gravitatie krijgen de stappen van Newtons kanon hun ID via `kanon('id', …)` |
 | Quantummechanica | `site/natuurkunde/quantummechanicalab/uitleghulp.js`; de stappen staan in `lesstof.js`, met de ID als vierde veld van elke stap. De pagina is `natuurkunde/quantummechanicalab.html`: links in de hulp zijn relatief vanaf die pagina |
-| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen, Bindingen en roosters (stap-ID heet daar `uid`), Energie bij reacties, Industriële chemie, Organische naamgeving, Organische reacties, Reactiemechanismen | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
+| Scheikunde havo/vwo (uitrol #2275): Analysetechnieken, Materialen, Bindingen en roosters (stap-ID heet daar `uid`), Energie bij reacties, Industriële chemie, Organische naamgeving, Organische reacties, Reactiemechanismen, Polymeren, Chemie van het leven (`biochemie`), Redoxreacties | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `app.js` |
+| Elektrochemie | `site/scheikunde/elektrochemielab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Buffers (drie pagina's) | Bron: `bronnen/buffers/uitleghulp.mjs`, `titratie-uitleghulp.mjs` en `bloed-uitleghulp.mjs`; daarna `python3 bronnen/buffers/build.py`. De stappen staan in `STAPPEN` in `uitleg-ui.mjs`, `titratie-uitleg.mjs` en `bloed-uitleg.mjs`. De knoppen komen in `#stap-hulp`; `gedeeld/uitleghulp.js` wordt als gewoon script geladen, zodat de Node-tests blijven werken |
+| Amfolyten | Bron: `bronnen/amfolyten/uitleghulp.mjs`; daarna `python3 bronnen/amfolyten/build.py`. Alle amfolyten delen dezelfde zeven stappen en dus dezelfde hulp, met een verzonnen zuur H₂X als voorbeeld |
 | Periodiek systeem: ontstaan en grenzen | `site/scheikunde/periodiek-systeem/uitleghulp.js`; de stappen staan in `ONDERDELEN` in `inhoud.js` |
 | NaSk-start (uitrol #2276, ronde 1): Starten met NaSk, Veilig werken, Meetinstrumenten, Onderzoeken, Gereedschap en machines | `uitleghulp.js` in de map van het lab; de stappen staan per onderdeel in `UITLEG` in `kern.js`. Starten met NaSk wordt gebouwd: pas `bronnen/nask-startlab/src/uitleghulp.js` aan |
 | Dichtheid | `site/natuurkunde/dichtheid/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
@@ -77,11 +80,38 @@ staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem 
    Voorbeelden: *Hele getallen*, *Breuken* en *Procenten*.
 2. Lees eerst de bestaande uitleg van de vaardigheid. Herhaal die niet: kies het ene punt waar het vaak misgaat en leg dat **anders** uit,
    met iets om je heen (geld, pizza, een reep) en met andere getallen dan in de uitleg en de opgaven. Ongeveer 50 woorden.
-3. Helpt een beeld, gebruik dan `plaat(alt, breedte, hoogte, items)` met de bouwers uit `beelden.mjs`. Reken na dat het beeld bij de tekst klopt.
+3. Maak er een animatie bij, tenzij er echt niets te laten bewegen is (zie *Animaties in Rekenen* hieronder). Een stilstaand beeld met
+   `plaat(alt, breedte, hoogte, items)` is de tweede keus. Reken na dat het beeld bij de tekst klopt.
 4. Een sprong in `voorkennis` (`stap`) kan alleen naar een vaardigheid uit hetzelfde lab. Naar een ander rekenlab gaat met `naar`, gerekend
    vanaf `site/rekenen/`. Staat dezelfde vaardigheid ook in het volledige Rekenlab, dan klopt zo'n pad daar niet: gebruik `naar` dus nog niet.
 5. Zet het lab in `REKENLABS` in `controle.mjs`. Draai `python3 bronnen/rekenlab/bouw-browser.py`, `sh bronnen/rekenlab/tests/snel.sh` en
    `node bronnen/uitleghulp/controle.mjs`, en bekijk elke tekst op 1280 en 390 px.
+
+### Animaties in Rekenen
+
+**Besluit JT 27-12-2026:** de animaties in de rekenlabs zijn te summier. Ze krijgen zoveel mogelijk aandacht, bij de gewone uitleg
+(stappenspeler) én bij de extra uitleg onder de knop. Voortgang en volgorde: #2455. Uitwerking:
+
+- **Laat de handeling zien**, niet alleen het begin en het eind: een pizza wordt gesneden, blokjes schuiven samen, tien staafjes worden één
+  honderdveld, een punt loopt over de getallenlijn. Alleen getallen of tekst laten verschijnen telt niet als animatie.
+- **Zoveel beelden als de stof vraagt.** Vier is geen norm. Eén denkstap per beeld, en de tekst en het beeld veranderen samen.
+- **Som en beeld horen bij elkaar.** Laat zien welk getal bij welk stuk hoort en wat er in de som verandert als het beeld verandert.
+- **Onder de knop een ander beeld** dan in de stappenspeler, met eigen getallen. Gebruik `UitlegHulp.animaties` (zie *Animaties*).
+  De teksten blijven kort: het beeld doet het werk.
+- **Geen versiering.** Elke beweging legt iets uit. De regels uit `LABSTIJL.md` §7a en §8 blijven gelden: pauze, opnieuw, stil bij
+  *minder beweging*, leesbaar op 390 px, en geen antwoord van een oefenvraag.
+- Een vaardigheid zonder echte animatie krijgt een korte reden in de pull request.
+
+Zo bouw je ze (voorbeeld: *Breuken*, in `site/wiskunde/rekenlab/uitleg/`):
+
+- `bouwstenen.mjs`: een geheel in stukken (`delen`), snijden (`sneden`), tellen (`tel`) en na elkaar bewegen (`beurt`). Een geheel is een
+  strook of een taart; dezelfde reeks werkt met allebei. Nieuwe tekenfuncties komen in `beelden.mjs`.
+- `beelden-*.mjs`: de stappenspeler. Zet `maat: MAAT` (400 × 240) op de eerste scène, dan is tekst op een telefoon leesbaar. Een scène mag
+  een eigen `duur` hebben. Een stuk dat hetzelfde `id` houdt, beweegt vanzelf naar zijn nieuwe plek. `begin` en `fase` staan bij `mengScenes`.
+  Pas de `stappen` in de vakuitleg mee aan: altijd één beeld meer dan er stappen zijn.
+- `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
+- `bronnen/rekenlab/tests/uitleganimaties.test.mjs` controleert aantallen, dubbele id's, of alles op het vel past en of kleur en breuk kloppen.
+- Bekijk ook de tussenbeelden, niet alleen het begin en het eind van een stap.
 
 ## Een animatie voor meer labs
 

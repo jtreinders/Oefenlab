@@ -5,6 +5,8 @@
 import * as M from './model.js';
 import * as T from './tekening.js';
 import * as A from './animatie.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -109,18 +111,18 @@ function toonVrij() {
    ===================================================================== */
 const d = ids => M.deeltjesVan(ids), bo = ids => M.beoordeel(d(ids));
 const WALK = [
-  {t: 'Elektronenoverdracht', anim: ['cuso4', 'zn'], b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Bij een <b>redoxreactie</b> gaan elektronen van het ene deeltje naar het andere. Een <b>reductor</b> staat elektronen af, een <b>oxidator</b> neemt ze op. Zet je zink in een kopersulfaatoplossing, dan geeft Zn elektronen aan Cu²⁺: er slaat koper neer en het zink lost op.'},
-  {t: 'Halfreacties', b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Je schrijft de reactie op in twee <b>halfreacties</b>. Oxidator: Cu²⁺ + 2 e⁻ → Cu. Reductor: Zn → Zn²⁺ + 2 e⁻. Bij de oxidator staan de elektronen links, bij de reductor rechts. Atomen en lading moeten links en rechts gelijk zijn.'},
-  {t: 'De redoxtabel', b: () => ({alles: true}), p: 'In de <b>redoxtabel</b> staan halfreacties met hun <b>standaardelektrodepotentiaal V₀</b>. Links staan de oxidatoren: hoe hoger, hoe sterker. Rechts de reductoren: hoe lager, hoe sterker. In deze tabel is F₂ de sterkste oxidator en K de sterkste reductor. In de Binas staan nog meer halfreacties, bijvoorbeeld Li (−3,04 V) onder K. De letter z betekent: alleen in zuur milieu (met H⁺); b: alleen in neutraal of basisch milieu.'},
-  {t: 'Welke deeltjes zijn er?', b: () => ({aanwezig: d(['kmno4z', 'fe2'])}), p: 'Stap 1: schrijf alle deeltjes op die aanwezig zijn, ook water. Een aangezuurde kaliumpermanganaatoplossing bevat K⁺, MnO₄⁻, H⁺ en SO₄²⁻. Een ijzer(II)sulfaatoplossing bevat Fe²⁺ en SO₄²⁻. In de tabel zie je ze vet.'},
-  {t: 'Sterkste oxidator en reductor', b: () => ({aanwezig: d(['kmno4z', 'fe2']), ox: bo(['kmno4z', 'fe2']).ox, red: bo(['kmno4z', 'fe2']).red}), p: 'Stap 2: zoek de <b>sterkste oxidator</b> (het hoogst in de linkerkolom) en de <b>sterkste reductor</b> (het laagst in de rechterkolom). Hier: MnO₄⁻ (met H⁺) en Fe²⁺. Let op: Fe²⁺ staat twee keer in de tabel, als oxidator en als reductor.'},
-  {t: 'Verloopt de reactie?', b: () => ({aanwezig: d(['hcl', 'cu']), ox: bo(['hcl', 'cu']).ox, red: bo(['hcl', 'cu']).red, pijl: false}), p: 'Stap 3: een redoxreactie verloopt als de oxidator <b>hoger</b> in de tabel staat dan de reductor (V₀ oxidator > V₀ reductor). Koper in zoutzuur: H⁺ (0,00 V) staat lager dan Cu (+0,34 V). Er gebeurt niets. Zink in zoutzuur reageert wel.'},
-  {t: 'Elektronen gelijk maken', anim: ['agno3', 'cu'], b: () => ({aanwezig: d(['agno3', 'cu']), ox: bo(['agno3', 'cu']).ox, red: bo(['agno3', 'cu']).red}), p: 'Stap 4: de reductor moet evenveel elektronen afstaan als de oxidator opneemt. Ag⁺ + e⁻ → Ag (× 2) en Cu → Cu²⁺ + 2 e⁻. Opgeteld: 2 Ag⁺ + Cu → 2 Ag + Cu²⁺. De elektronen vallen weg.'},
-  {t: 'Halfreacties met H⁺ en H₂O', anim: ['kmno4z', 'fe2'], b: () => ({aanwezig: d(['kmno4z', 'fe2']), ox: bo(['kmno4z', 'fe2']).ox, red: bo(['kmno4z', 'fe2']).red}), p: 'Sommige halfreacties hebben H⁺ en H₂O nodig: MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O. Die werken alleen in zuur milieu. Met Fe²⁺ → Fe³⁺ + e⁻ (× 5): MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺. De paarse kleur verdwijnt.'},
-  {t: 'Metalen en zuren', b: () => ({aanwezig: d(['hcl', 'mg']), ox: bo(['hcl', 'mg']).ox, red: bo(['hcl', 'mg']).red}), p: 'Onedele metalen (onder H₂ in de tabel) reageren met H⁺ uit een zuur: Mg + 2 H⁺ → Mg²⁺ + H₂. Je ziet gasbelletjes. Koper en kwik zijn halfedel, zilver en goud zijn edel. Ze staan boven H₂ in de tabel en reageren niet met zoutzuur. Koper reageert wel met verdund salpeterzuur: daar is NO₃⁻ (met H⁺) de oxidator.'},
-  {t: 'Water als oxidator of reductor', b: () => ({aanwezig: d(['water', 'na']), ox: bo(['water', 'na']).ox, red: bo(['water', 'na']).red}), p: 'Water staat twee keer in de tabel. Met een heel sterke reductor, zoals natrium, is water de oxidator: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. De oplossing wordt basisch. Daarom bewaar je natrium onder olie.'},
-  {t: 'Halfreacties zelf opstellen', vwo: true, b: () => ({aanwezig: ['Cr₂O₇²⁻', 'Cr³⁺', 'H⁺', 'H₂O'], alles: false}), p: 'Staat een halfreactie niet in de tabel, dan stel je hem zelf op (zuur milieu): 1. zet de deeltjes neer en maak de atomen behalve O en H kloppend; 2. maak O kloppend met H₂O; 3. maak H kloppend met H⁺; 4. maak de lading kloppend met e⁻. Voor Cr₂O₇²⁻ → 2 Cr³⁺ krijg je zo: Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O. In basisch milieu tel je daarna aan beide kanten OH⁻ op om de H⁺ weg te werken.'},
-  {t: 'Bronspanning', vwo: true, b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Laat je de oxidator en reductor in twee halfcellen reageren, dan krijg je een elektrochemische cel. De <b>bronspanning</b> is ΔV₀ = V₀(oxidator) − V₀(reductor). Daniellcel: 0,34 − (−0,76) = 1,10 V. Meer over cellen in het lab <a href="../elektrochemielab/">Elektrochemie</a>.'},
+  {id: 'r-overdracht', t: 'Elektronenoverdracht', anim: ['cuso4', 'zn'], b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Bij een <b>redoxreactie</b> gaan elektronen van het ene deeltje naar het andere. Een <b>reductor</b> staat elektronen af, een <b>oxidator</b> neemt ze op. Zet je zink in een kopersulfaatoplossing, dan geeft Zn elektronen aan Cu²⁺: er slaat koper neer en het zink lost op.'},
+  {id: 'r-half', t: 'Halfreacties', b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Je schrijft de reactie op in twee <b>halfreacties</b>. Oxidator: Cu²⁺ + 2 e⁻ → Cu. Reductor: Zn → Zn²⁺ + 2 e⁻. Bij de oxidator staan de elektronen links, bij de reductor rechts. Atomen en lading moeten links en rechts gelijk zijn.'},
+  {id: 'r-tabel', t: 'De redoxtabel', b: () => ({alles: true}), p: 'In de <b>redoxtabel</b> staan halfreacties met hun <b>standaardelektrodepotentiaal V₀</b>. Links staan de oxidatoren: hoe hoger, hoe sterker. Rechts de reductoren: hoe lager, hoe sterker. In deze tabel is F₂ de sterkste oxidator en K de sterkste reductor. In de Binas staan nog meer halfreacties, bijvoorbeeld Li (−3,04 V) onder K. De letter z betekent: alleen in zuur milieu (met H⁺); b: alleen in neutraal of basisch milieu.'},
+  {id: 'r-deeltjes', t: 'Welke deeltjes zijn er?', b: () => ({aanwezig: d(['kmno4z', 'fe2'])}), p: 'Stap 1: schrijf alle deeltjes op die aanwezig zijn, ook water. Een aangezuurde kaliumpermanganaatoplossing bevat K⁺, MnO₄⁻, H⁺ en SO₄²⁻. Een ijzer(II)sulfaatoplossing bevat Fe²⁺ en SO₄²⁻. In de tabel zie je ze vet.'},
+  {id: 'r-sterkste', t: 'Sterkste oxidator en reductor', b: () => ({aanwezig: d(['kmno4z', 'fe2']), ox: bo(['kmno4z', 'fe2']).ox, red: bo(['kmno4z', 'fe2']).red}), p: 'Stap 2: zoek de <b>sterkste oxidator</b> (het hoogst in de linkerkolom) en de <b>sterkste reductor</b> (het laagst in de rechterkolom). Hier: MnO₄⁻ (met H⁺) en Fe²⁺. Let op: Fe²⁺ staat twee keer in de tabel, als oxidator en als reductor.'},
+  {id: 'r-verloopt', t: 'Verloopt de reactie?', b: () => ({aanwezig: d(['hcl', 'cu']), ox: bo(['hcl', 'cu']).ox, red: bo(['hcl', 'cu']).red, pijl: false}), p: 'Stap 3: een redoxreactie verloopt als de oxidator <b>hoger</b> in de tabel staat dan de reductor (V₀ oxidator > V₀ reductor). Koper in zoutzuur: H⁺ (0,00 V) staat lager dan Cu (+0,34 V). Er gebeurt niets. Zink in zoutzuur reageert wel.'},
+  {id: 'r-elektronen', t: 'Elektronen gelijk maken', anim: ['agno3', 'cu'], b: () => ({aanwezig: d(['agno3', 'cu']), ox: bo(['agno3', 'cu']).ox, red: bo(['agno3', 'cu']).red}), p: 'Stap 4: de reductor moet evenveel elektronen afstaan als de oxidator opneemt. Ag⁺ + e⁻ → Ag (× 2) en Cu → Cu²⁺ + 2 e⁻. Opgeteld: 2 Ag⁺ + Cu → 2 Ag + Cu²⁺. De elektronen vallen weg.'},
+  {id: 'r-zuur', t: 'Halfreacties met H⁺ en H₂O', anim: ['kmno4z', 'fe2'], b: () => ({aanwezig: d(['kmno4z', 'fe2']), ox: bo(['kmno4z', 'fe2']).ox, red: bo(['kmno4z', 'fe2']).red}), p: 'Sommige halfreacties hebben H⁺ en H₂O nodig: MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O. Die werken alleen in zuur milieu. Met Fe²⁺ → Fe³⁺ + e⁻ (× 5): MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺. De paarse kleur verdwijnt.'},
+  {id: 'r-metalen', t: 'Metalen en zuren', b: () => ({aanwezig: d(['hcl', 'mg']), ox: bo(['hcl', 'mg']).ox, red: bo(['hcl', 'mg']).red}), p: 'Onedele metalen (onder H₂ in de tabel) reageren met H⁺ uit een zuur: Mg + 2 H⁺ → Mg²⁺ + H₂. Je ziet gasbelletjes. Koper en kwik zijn halfedel, zilver en goud zijn edel. Ze staan boven H₂ in de tabel en reageren niet met zoutzuur. Koper reageert wel met verdund salpeterzuur: daar is NO₃⁻ (met H⁺) de oxidator.'},
+  {id: 'r-water', t: 'Water als oxidator of reductor', b: () => ({aanwezig: d(['water', 'na']), ox: bo(['water', 'na']).ox, red: bo(['water', 'na']).red}), p: 'Water staat twee keer in de tabel. Met een heel sterke reductor, zoals natrium, is water de oxidator: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. De oplossing wordt basisch. Daarom bewaar je natrium onder olie.'},
+  {id: 'r-opstellen', t: 'Halfreacties zelf opstellen', vwo: true, b: () => ({aanwezig: ['Cr₂O₇²⁻', 'Cr³⁺', 'H⁺', 'H₂O'], alles: false}), p: 'Staat een halfreactie niet in de tabel, dan stel je hem zelf op (zuur milieu): 1. zet de deeltjes neer en maak de atomen behalve O en H kloppend; 2. maak O kloppend met H₂O; 3. maak H kloppend met H⁺; 4. maak de lading kloppend met e⁻. Voor Cr₂O₇²⁻ → 2 Cr³⁺ krijg je zo: Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O. In basisch milieu tel je daarna aan beide kanten OH⁻ op om de H⁺ weg te werken.'},
+  {id: 'r-bron', t: 'Bronspanning', vwo: true, b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Laat je de oxidator en reductor in twee halfcellen reageren, dan krijg je een elektrochemische cel. De <b>bronspanning</b> is ΔV₀ = V₀(oxidator) − V₀(reductor). Daniellcel: 0,34 − (−0,76) = 1,10 V. Meer over cellen in het lab <a href="../elektrochemielab/">Elektrochemie</a>.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || isVwo());
 let W = 0;
@@ -130,6 +132,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Stappenplan</h2><ol>
     <li>Schrijf alle deeltjes op, ook H₂O.</li><li>Zoek de sterkste oxidator (hoog, links) en de sterkste reductor (laag, rechts).</li>
@@ -137,6 +140,14 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const stap = WALK.find(x => x.id === id); if (!stap) return;
+  if (stap.vwo && !isVwo()) zetNiveau('vwo');
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(walk().indexOf(stap)); renderUitleg();
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -316,4 +327,5 @@ function renderResultaat() {
 
 /* ---------- start ---------- */
 zetNiveau(NIV);
-zetTab(TAB);
+/* Komt de leerling terug van een link in een hulptekst, dan gaat Uitleg open bij de stap waar hij was. */
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }
