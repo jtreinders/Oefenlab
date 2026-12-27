@@ -36,55 +36,7 @@ export default {
  // ---- Maten omrekenen ----
  // ---- Tijd en kalender ----
  // ---- Omtrek en oppervlakte ----
- 'rk.m.011': [
-  {items:[tekst('v','Omtrek 38 cm, lengte 11 cm'), r11([L(168, 52, '11 cm'), L(282, 130, '?')])]},
-  {items:[tekst('v','Lengte + breedte = 38 : 2 = 19'), r11([L(168, 52, '11 cm'), L(282, 130, '?')]), {soort:'lijnen', id:'n', lijnen:[{x1:80,y1:60,x2:256,y2:60,nadruk:true},{x1:256,y1:60,x2:256,y2:188,nadruk:true}]}, {soort:'tekst', id:'z', x:440, y:130, t:'samen 19 cm', vet:true}]},
-  {items:[tekst('v','Breedte = 19 − 11 = 8 cm'), r11([L(168, 52, '11 cm'), L(286, 130, '8 cm', true)]), {soort:'tekst', id:'z', x:440, y:130, t:'19 − 11 = 8', vet:true}]},
-  {items:[tekst('v','Controle: 11 + 8 + 11 + 8 = 38'), r11([L(168, 52, '11'), L(278, 130, '8'), L(168, 212, '11'), L(62, 130, '8')]), {soort:'tekst', id:'z', x:440, y:130, t:'38 cm ✓', vet:true}]}
- ],
- 'rk.m.012': [
-  {items:[tekst('v','Rechthoek van 7 bij 5'), {soort:'rooster', id:'g', x:150, y:60, rijen:5, kolommen:7, cel:30, gekleurd:35}]},
-  {items:[tekst('v','7 × 5 = 35 cm²'), {soort:'rooster', id:'g', x:150, y:60, rijen:5, kolommen:7, cel:30, gekleurd:35}, {soort:'tekst', id:'z', x:470, y:140, t:'35 cm²', vet:true}]},
-  {items:[tekst('v','Breedte 3: 7 × 3 = 21 cm²'), {soort:'rooster', id:'g', x:150, y:60, rijen:5, kolommen:7, cel:30, gekleurd:21}, {soort:'tekst', id:'z', x:470, y:140, t:'21 cm²', vet:true}]},
-  {items:[tekst('v','Er gaat 35 − 21 = 14 cm² af'), {soort:'rooster', id:'g', x:150, y:60, rijen:5, kolommen:7, cel:30, gekleurd:21}, {soort:'tekst', id:'z', x:470, y:140, t:'− 14 cm²', vet:true, nadruk:true}, {soort:'tekst', id:'z2', x:470, y:170, t:'(2 rijen van 7)', grootte:18}]}
- ],
- 'rk.m.013': [
-  {items:[tekst('v','Grondlijn 8, hoogte 5'), vh('r', rechthoek(80, 90, 160, 100), [L(160, 214, '8'), L(256, 146, '5')])]},
-  {items:[tekst('v','8 × 5 = 40'), vh('r', rechthoek(80, 90, 160, 100), [L(160, 214, '8'), L(256, 146, '5'), L(160, 146, '40', true)])]},
-  {items:[tekst('v','Een driehoek is de helft: 20'), vh('r', rechthoek(80, 90, 160, 100), [L(160, 214, '8'), L(256, 146, '5')], {vul:false}), vh('d', [[80,190],[240,190],[150,90]], [L(160, 170, '20', true)])]},
-  {items:[tekst('v','Driehoek 20 cm², parallellogram 40 cm²'), vh('d', [[80,190],[240,190],[150,90]], [L(160, 170, '20 cm²', true)]), vh('p', [[320,190],[480,190],[530,90],[370,90]], [L(425, 146, '40 cm²', true)])]}
- ],
- 'rk.m.014': [
-  {items:[tekst('v','Bereken de oppervlakte van de L-vorm'), vh('l', Lvorm, [L(152, 222, '8'), L(64, 150, '6'), L(197, 84, '3'), L(240, 114, '2')])]},
-  {items:[tekst('v','Aanvullen: 8 × 6 = 48, er mist 3 × 2 = 6'), vh('l', Lvorm, [L(152, 222, '8'), L(64, 150, '6')]), vh('m', [[170,92],[224,92],[224,128],[170,128]], [L(197, 116, '6', true)], {vul:false}), {soort:'tekst', id:'z', x:430, y:140, t:'48 − 6', vet:true}]},
-  {items:[tekst('v','48 − 6 = 42 cm²'), vh('l', Lvorm, [L(152, 222, '8'), L(64, 150, '6'), L(125, 160, '42', true)]), {soort:'tekst', id:'z', x:430, y:140, t:'42 cm²', vet:true}]},
-  {items:[tekst('v','Controle: 32 + 10 = 42 cm²'), vh('l', Lvorm, [L(152, 222, '8'), L(64, 150, '6'), L(152, 172, '32', true), L(125, 116, '10', true)]), {soort:'lijnen', id:'n', lijnen:[{x1:80,y1:128,x2:170,y2:128,stippel:true}]}, {soort:'tekst', id:'z', x:430, y:140, t:'32 + 10 = 42', vet:true}]}
- ],
- 'rk.m.015': [
-  {items:[tekst('v','Omtrek 20 cm, één zijde 6 cm'), vh('r', rechthoek(100, 80, 150, 100), [L(175, 72, '6 cm'), L(274, 136, '?')])]},
-  {items:[tekst('v','Twee zijden samen: 20 : 2 = 10 cm'), vh('r', rechthoek(100, 80, 150, 100), [L(175, 72, '6 cm'), L(274, 136, '?')]), {soort:'lijnen', id:'n', lijnen:[{x1:100,y1:80,x2:250,y2:80,nadruk:true},{x1:250,y1:80,x2:250,y2:180,nadruk:true}]}, {soort:'tekst', id:'z', x:440, y:136, t:'samen 10 cm', vet:true}]},
-  {items:[tekst('v','De andere zijde: 10 − 6 = 4 cm'), vh('r', rechthoek(100, 80, 150, 100), [L(175, 72, '6 cm'), L(280, 136, '4 cm', true)]), {soort:'tekst', id:'z', x:440, y:136, t:'10 − 6 = 4', vet:true}]},
-  {items:[tekst('v','Controle: 6 + 4 + 6 + 4 = 20'), vh('r', rechthoek(100, 80, 150, 100), [L(175, 72, '6'), L(266, 136, '4'), L(175, 204, '6'), L(84, 136, '4')]), {soort:'tekst', id:'z', x:440, y:136, t:'20 cm ✓', vet:true}]}
- ],
- 'rk.m.016': [
-  {items:[tekst('v','Rechthoek A en rechthoek B'), vh('a', rechthoek(70, 100, 128, 80), [L(134, 94, 'A: 8'), L(214, 146, '5')]), vh('b', rechthoek(330, 84, 112, 96), [L(386, 78, 'B: 7'), L(458, 138, '6')])]},
-  {items:[tekst('v','Allebei een omtrek van 26 cm'), vh('a', rechthoek(70, 100, 128, 80), [L(134, 94, 'A: 8'), L(214, 146, '5'), L(134, 212, 'omtrek 26')]), vh('b', rechthoek(330, 84, 112, 96), [L(386, 78, 'B: 7'), L(458, 138, '6'), L(386, 212, 'omtrek 26')])]},
-  {items:[tekst('v','Oppervlakte: 40 cm² en 42 cm²'), vh('a', rechthoek(70, 100, 128, 80), [L(134, 94, 'A: 8'), L(214, 146, '5'), L(134, 146, '40', true)]), vh('b', rechthoek(330, 84, 112, 96), [L(386, 78, 'B: 7'), L(458, 138, '6'), L(386, 138, '42', true)])]},
-  {items:[tekst('v','Bijna een vierkant: grootste oppervlakte'), vh('a', rechthoek(70, 100, 128, 80), [L(134, 146, '40')]), vh('b', rechthoek(330, 84, 112, 96), [L(386, 138, '42 ✓', true)]), onder('a2','zelfde omtrek, andere oppervlakte')]}
- ],
  // ---- Cirkel ----
- 'rk.m.029': [
-  {items:[tekst('v','Een ronde knop'), {soort:'cirkel', id:'c', cx:240, cy:130, straal:80}]},
-  {items:[tekst('v','Het middelpunt'), {soort:'cirkel', id:'c', cx:240, cy:130, straal:80, toon:['middelpunt'], labels:[L(240, 154, 'M', true)]}]},
-  {items:[tekst('v','Straal: van M naar de rand = 9 mm'), {soort:'cirkel', id:'c', cx:240, cy:130, straal:80, toon:['straal'], labels:[L(240, 154, 'M'), L(280, 120, '9 mm', true)]}]},
-  {items:[tekst('v','Diameter: 2 × 9 = 18 mm'), {soort:'cirkel', id:'c', cx:240, cy:130, straal:80, toon:['diameter','middelpunt'], labels:[L(240, 154, 'M'), L(240, 120, '18 mm', true)]}, {soort:'tekst', id:'z', x:440, y:140, t:'d = 2 × r', vet:true}]}
- ],
- 'rk.m.039': [
-  {items:[tekst('v','Straal 8 cm'), {soort:'cirkel', id:'c', cx:200, cy:130, straal:80, toon:['straal'], labels:[L(240, 120, '8 cm', true)]}]},
-  {items:[tekst('v','Diameter 2 × 8 = 16 cm'), {soort:'cirkel', id:'c', cx:200, cy:130, straal:80, toon:['diameter','middelpunt'], labels:[L(200, 120, '16 cm', true)]}]},
-  {items:[tekst('v','Omtrek = π × 16 ≈ 50,3 cm'), {soort:'cirkel', id:'c', cx:200, cy:130, straal:80, vul:false, toon:['boog','middelpunt'], boogVan:0, boogTot:359.9}, {soort:'tekst', id:'z', x:440, y:140, t:'π × 16 ≈ 50,3 cm', vet:true}]},
-  {items:[tekst('v','Oppervlakte = π × 8 × 8 ≈ 201,1 cm²'), {soort:'cirkel', id:'c', cx:200, cy:130, straal:80, toon:['straal'], labels:[L(240, 120, '8')]}, {soort:'tekst', id:'z', x:440, y:140, t:'π × 8 × 8 ≈ 201,1 cm²', vet:true}]}
- ],
  // ---- Inhoud en oppervlak ----
  'rk.m.017': [
   {items:[tekst('v','Een bak van 10 L, 2,5 dm lang, 2 dm hoog'), {soort:'blok', id:'b', x:120, y:200, l:125, h:100, d:100, labels:[L(182, 222, '2,5 dm'), L(100, 154, '2 dm'), L(280, 160, '?')]}]},

@@ -217,6 +217,23 @@ test('maten en tijd: blokjes, peilen en wijzers kloppen', () => {
  assert.deepEqual([2, 3].map(i => n(A('rk-plaatsje')[i], /^t\d/)), [100, 100]); assert.equal(n(A('rk-meetstokken')[2], /^d\d/), 30); assert.equal(n(A('rk-literpak')[1], /^l\d/), 10); assert.deepEqual([1, 2].map(i => [n(A('rk-pannetje')[i], /^b\d/), item(A('rk-pannetje')[i], 'pan').v]), [[10, 1], [4, .4]]);
 });
 
+test('omtrek, oppervlakte en cirkel: vakjes tellen en randen meten', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`);
+ const lang = l => Math.hypot(l.x2 - l.x1, l.y2 - l.y1), rand = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'lijn').reduce((t, l) => t + lang(l), 0);
+ const vlak = p => Math.abs(p.reduce((t, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return t + x * b - a * y; }, 0)) / 2;
+ const o = B('rk.m.011'); gelijk(rand(o[3], /^w/) / lang(item(o[3], 'wo')), 38 / 11, 'omtrek'); gelijk(rand(o[1], /^[or]2$/), rand(o[3], /^w/) / 2, 'halve omtrek');
+ assert.deepEqual([n(B('rk.m.012')[1], /^v\d/), n(B('rk.m.012')[3], /^v\d/, it => it.tint === 2)], [35, 14]);
+ const d = B('rk.m.013'), heel = d[2].items.filter(it => it.soort === 'veelhoek').reduce((t, it) => t + vlak(it.punten), 0), u = d[1].items.find(it => it.id === 'd1').punten; gelijk(vlak(u) / heel, .5, 'driehoek'); gelijk(vlak(item(d[1], 'd2').punten), vlak(u), 'gelijke driehoeken'); gelijk(item(d[2], 'rh').b * item(d[2], 'rh').h, heel, 'rechthoek');
+ assert.deepEqual([n(B('rk.m.014')[0], /^v\d/, it => it.kleur), n(B('rk.m.014')[1], /^v\d/, it => it.tint === 2), n(B('rk.m.014')[3], /^v\d/, it => it.kleur && it.tint === 2)], [42, 6, 10]);
+ const z = B('rk.m.015')[2]; gelijk(item(z, 'k1').b / item(z, 'l1').b, 7 / 12, 'lint');
+ const v = B('rk.m.016')[3]; assert.deepEqual([n(v, /^a\d/), n(v, /^b\d/)], [24, 24]); gelijk(rand(v, /^ra/) / rand(v, /^rb/), 22 / 20, 'randen');
+ const r = B('rk.m.029')[4]; gelijk(item(r, 'c').straal / item(r, 'c2').straal, 9 / 10, 'stralen');
+ const c = B('rk.m.039'); gelijk(lang(item(c[1], 'uit')) / lang(item(c[1], 'd')), Math.PI, 'omtrek cirkel'); assert.equal(n(c[4], /^p\d/), 12); gelijk(item(c[4], 'rh').b * item(c[4], 'rh').h, Math.PI * item(c[4], 'p0').straal ** 2, 'oppervlakte cirkel');
+ assert.equal(n(A('rk-gymmatten')[3], /^m\d/), 18); assert.equal(n(A('rk-zwembad')[3], /^g\d/, it => it.tint !== 2), 24); A('rk-tegelpad').forEach(s => assert.equal(n(s, /^t\d/), 24));
+ const w = A('rk-weitje'); [5, 8, 9].forEach((k, i) => { assert.equal(n(w[i], /^w\d/, it => it.zicht !== 0), k); gelijk(rand(w[i], /^h/), 12 * 30, 'hek'); });
+ const b = A('rk-boterham'); gelijk(vlak(item(b[2], 'd1').punten), vlak(item(b[3], 'd1').punten), 'boterham');
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

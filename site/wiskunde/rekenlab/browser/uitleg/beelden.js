@@ -277,11 +277,12 @@ function dubbelstrook(it){
 }
 
 // Veelhoek met hoekpunten en labels (bijv. driehoeken of rechthoeken bij gelijkvormigheid).
+// Met kleur (0 tot 1) en tint krijgt hij dezelfde kleuren als een `stuk`.
 function veelhoek(it){
- const {punten=[],labels=[],vul=true,zicht=1} = it;
+ const {punten=[],labels=[],vul=true,zicht=1,kleur=null,tint=1} = it;
  if(!punten.length) return '';
  const d = punten.map(([px, py], i) => `${i ? 'L' : 'M'}${r(px)} ${r(py)}`).join(' ') + ' Z';
- let s = `<g opacity="${r(zicht)}"><path class="${vul ? 'sb-vlak1' : 'sb-leeg'} sb-celrand" d="${d}"/>`;
+ let s = `<g opacity="${kleur === null ? r(zicht) : r2(zicht)}">` + (kleur === null ? `<path class="${vul ? 'sb-vlak1' : 'sb-leeg'} sb-celrand" d="${d}"/>` : `<path class="sb-leeg" d="${d}"/><path class="sb-stukvul${tintklas(tint)}" d="${d}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${d}" stroke-linejoin="round"/>`);
  for(const {x: lx, y: ly, t, nadruk} of labels) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
  return s + '</g>';
 }

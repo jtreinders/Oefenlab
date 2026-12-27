@@ -100,9 +100,9 @@ export default {
   uitleg: 'Tel alle zijden van de rand op. Bij een rechthoek is dat 2 × lengte + 2 × breedte. Bij een vierkant is het 4 × zijde. Ken je de omtrek en één zijde? Deel de omtrek door 2 en trek de bekende zijde eraf.',
   voorbeeld: 'Een rechthoek heeft een omtrek van 38 cm. Eén zijde is 11 cm. Hoe lang is de andere zijde?',
   stappen: [
-   'De helft van de omtrek is één lengte plus één breedte: 38 : 2 = 19 cm.',
-   '19 − 11 = 8 cm.',
-   'Controle: 11 + 8 + 11 + 8 = 38 cm.'
+   'Eén lengte en één breedte zijn samen de helft van de omtrek: 38 : 2 = 19 cm.',
+   'Haal de bekende zijde eraf: 19 − 11 = 8 cm.',
+   'Controle: loop de hele rand langs. 11 + 8 + 11 + 8 = 38 cm.'
   ],
   valkuil: 'Bereken niet de oppervlakte. Omtrek is optellen langs de rand, in cm. Oppervlakte is in cm².',
   oefenen: 'Je berekent de omtrek van een vierkant, een rechthoek of een figuur met hoeken. Soms kies je eerst de randstukken. Op hogere niveaus zoek je een onbekende zijde.',
@@ -115,8 +115,8 @@ export default {
   uitleg: 'Oppervlakte zegt hoeveel vierkantjes in een figuur passen. Bij een rechthoek is dat lengte × breedte. Lengte en breedte moeten in dezelfde maat staan. Het antwoord krijgt een vierkante maat, zoals cm².',
   voorbeeld: 'Een rechthoek is 7 cm lang en 5 cm breed. Wat is de oppervlakte? Hoeveel gaat eraf als de breedte 2 cm kleiner wordt?',
   stappen: [
-   '7 × 5 = 35 cm².',
-   'De breedte wordt 3 cm. 7 × 3 = 21 cm².',
+   'Leg rijen van 7 vierkantjes. Er passen 5 rijen in: 7 × 5 = 35 cm².',
+   'De breedte wordt 5 − 2 = 3 cm. Er blijven 3 rijen over: 7 × 3 = 21 cm².',
    'Er gaat 35 − 21 = 14 cm² af. Dat zijn 2 hele rijen van 7 vakjes.'
   ],
   valkuil: 'Tel lengte en breedte niet op. 7 + 5 = 12 is geen oppervlakte.',
@@ -130,9 +130,9 @@ export default {
   uitleg: 'Parallellogram: grondlijn × hoogte. Driehoek: grondlijn × hoogte : 2. Een driehoek is namelijk de helft van een parallellogram. Gebruik de hoogte die loodrecht op de grondlijn staat, niet de schuine zijde.',
   voorbeeld: 'Een driehoek heeft een grondlijn van 8 cm en een loodrechte hoogte van 5 cm. Wat is de oppervlakte?',
   stappen: [
-   'Grondlijn × hoogte = 8 × 5 = 40.',
-   'Een driehoek is de helft: 40 : 2 = 20.',
-   'De oppervlakte is 20 cm². Een parallellogram met dezelfde maten is 40 cm².'
+   'Leg een tweede, gelijke driehoek ertegenaan. Samen zijn ze een parallellogram.',
+   'Knip links een stuk af en schuif het naar rechts. Je krijgt een rechthoek: 8 × 5 = 40 cm².',
+   'Eén driehoek is de helft: 40 : 2 = 20 cm².'
   ],
   valkuil: 'Gebruik de schuine zijde niet als hoogte. Zoek de lijn die een rechte hoek maakt met de grondlijn.',
   oefenen: 'Je kiest eerst de lijn die de loodrechte hoogte is. Daarna bereken je de oppervlakte van een driehoek of een parallellogram.',
@@ -146,7 +146,7 @@ export default {
   voorbeeld: 'Een L-vorm past in een rechthoek van 8 cm breed en 6 cm hoog. Rechtsboven ontbreekt een stuk van 3 cm breed en 2 cm hoog. Wat is de oppervlakte?',
   stappen: [
    'Aanvullen: de hele rechthoek is 8 × 6 = 48 cm². Het ontbrekende stuk is 3 × 2 = 6 cm².',
-   '48 − 6 = 42 cm².',
+   'Haal dat stuk eraf: 48 − 6 = 42 cm².',
    'Controle met ontleden: onderste deel 8 × 4 = 32 cm², bovenste deel 5 × 2 = 10 cm². Samen 42 cm².'
   ],
   valkuil: 'Tel een stuk niet twee keer. Bij ontleden mogen de delen niet overlappen en moeten ze samen de hele figuur bedekken.',
