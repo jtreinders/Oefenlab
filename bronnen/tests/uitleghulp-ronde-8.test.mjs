@@ -74,6 +74,7 @@ test('Poolvorm: getallen', () => {
   bijna(5 * Math.cos(20 * G), 4.70, .005); bijna(5 * Math.sin(20 * G), 1.71, .005); bijna(5 * Math.cos(110 * G), -1.71, .005); bijna(5 * Math.sin(110 * G), 4.70, .005);
   assert.equal(180 / 20, 9); assert.equal(2 * 180 / 5, 72); assert.equal(50 / 180, 5 / 18); bijna(180 / Math.PI, 57.3, .05);
   bijna(Math.cos(25 * G), .91, .005); bijna(Math.sin(25 * G), .42, .005); assert.equal(3 ** 4, 81); assert.equal(7 * 80 - 360, 200); assert.equal(4 ** 3, 64);
+  assert.equal(2 ** 8, 256); const H = [...Array(9)].map((_, k) => 40 / 8 + k * 360 / 8); assert.equal(H[8] % 360, H[0]); staat(H_POOL, 'pe-nhoek', 'snap', H.slice(0, 8).map(h => h + '°').join(', ')); H.slice(0, 8).forEach(h => assert.equal((h * 8) % 360, 40));
   const m = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c], z = [-1, Math.sqrt(3)], z2 = m(z, z), z3 = m(z2, z); bijna(z2[0], -2, 1e-9); bijna(z2[1], -2 * Math.sqrt(3), 1e-9); bijna(z3[0], 8, 1e-9); bijna(z3[1], 0, 1e-9);
   bijna(2 * Math.cos(120 * G), -1, 1e-9); bijna(2 * Math.sin(120 * G), Math.sqrt(3), 1e-9);
   for (const n of [2, 3, 8]) { let a = 0, b = 0; for (let k = 0; k < n; k++) { a += Math.cos(k * 360 / n * G); b += Math.sin(k * 360 / n * G); } bijna(a, 0, 1e-9); bijna(b, 0, 1e-9); }
