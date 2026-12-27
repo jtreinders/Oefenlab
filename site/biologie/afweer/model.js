@@ -35,3 +35,17 @@ export const CELLEN = { apc: 'dendritische cel (APC)', th: 'T-helpercel', tc: 'c
 export function keten(uit = '') {
   const a = {}; a.apc = uit !== 'apc'; a.th = a.apc && uit !== 'th'; a.tc = a.th && uit !== 'tc'; a.b = a.th && uit !== 'b'; a.plasma = a.b; a.geheugen = a.b || a.tc; return a;
 }
+
+/* ---------- antistoffen bij een eerste besmetting met het Epstein-Barr-virus (relatief; 1 = net aantoonbaar) ----------
+   Tijd in weken na de eerste klachten. Volgens CDC: IgM tegen de mantel verdwijnt meestal in 4 tot 6 weken; IgG tegen de mantel
+   piekt na 2 tot 4 weken en blijft; IgG tegen EBNA verschijnt pas na 2 tot 4 maanden en blijft. De hoogten zijn gekozen. Op dag 0 is er
+   nog te weinig om te meten. */
+export const EBV_DUUR = 26;
+export function ebv(week, wie = 'besmet') {
+  if (wie === 'nooit') return { igm: .2, igg: .3, ebna: .12 }; const w = Math.max(0, week), x = w / 1.5 + .05;
+  return { igm: 5 * x * Math.exp(1 - x), igg: 6 * (1 - Math.exp(-(w + .1) / 1.1)) * (.72 + .28 * Math.exp(-Math.max(0, w - 3) / 8)), ebna: w < 8 ? 0 : 3.2 * (1 - Math.exp(-(w - 8) / 7)) };
+}
+/** Uitslag van de drie testen: [IgM, IgG, EBNA], true = positief. */
+export const uitslag = (week, wie) => { const p = ebv(week, wie); return [p.igm, p.igg, p.ebna].map(v => v >= 1); };
+/** Wat het patroon meestal betekent (LCI-richtlijn en CDC): nooit, nu, eerder of onduidelijk. */
+export const duid = ([m, g, e]) => !m && !g && !e ? 'nooit' : m && g && !e ? 'nu' : !m && g && e ? 'eerder' : 'onduidelijk';
