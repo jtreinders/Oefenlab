@@ -13713,6 +13713,25 @@
     ]
   },
   {
+    "id": "statistiek-histogram-klassen-vrij",
+    "publicatiedatum": null,
+    "titel": "Statistiek: histogram met klassen in Vrij proberen",
+    "omschrijving": "Kies je in Vrij proberen een histogram, dan werk je nu met wachttijden in klassen. Verander de frequenties en kijk wat de modale klasse wordt. Bij losse soorten, zoals fiets en bus, teken je een staafdiagram.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Statistiek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2573
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/statistieklab.html"
+    ]
+  },
+  {
     "id": "techniek-uitleg-verbeterd-2554",
     "publicatiedatum": null,
     "titel": "Duidelijkere uitleg bij camera en verspanen",
