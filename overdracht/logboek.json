@@ -14113,5 +14113,25 @@
       "aardrijkskunde/klimaattop/app.js",
       "aardrijkskunde/klimaattop/beeld/top-akkoord.webp"
     ]
+  },
+  {
+    "id": "natuurkunde-fotos-aardlek-brugvoeg",
+    "publicatiedatum": null,
+    "titel": "Echte foto’s bij Elektriciteit in huis en Warmte",
+    "omschrijving": "Bekijk een echte aardlekschakelaar bij Elektriciteit in huis. Bij Warmte zie je de voeg in een brug: de ruimte om uit te zetten.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteit-in-huis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2601
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektriciteit-in-huis/foto/aardlekschakelaar.webp",
+      "natuurkunde/warmtelab/foto/brugvoeg.webp"
+    ]
   }
 ]
