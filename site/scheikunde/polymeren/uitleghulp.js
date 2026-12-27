@@ -1,6 +1,13 @@
 /* Polymeren — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { klapAnimatie } from './openklappen.js';
+import { spaghettiAnimatie } from './spaghetti.js';
+
+/* Animaties (issue #2266). Hetzelfde monomeer en dezelfde vergelijking als in de hulpteksten hieronder. */
+klapAnimatie('openklappen', { naam: 'but-1-een', groep: 'C₂H₅', koolstof: 4 });
+spaghettiAnimatie('spaghetti-visnet');
+
 export const HULP = {
   'p-verestering': {
     snap: `<p>Twee moleculen geven allebei een stukje op. Die stukjes vormen samen water. Op de open plekken koppelen de moleculen.</p>
@@ -36,6 +43,7 @@ export const HULP = {
     snap: `<p>Teken het monomeer eerst om. Zet de twee C-atomen van de C=C <b>naast elkaar</b>. Alles wat eraan vastzit, teken je erboven en eronder. Bij but-1-een:</p>
 <ol><li>De twee C-atomen van de C=C: CH₂ en CH.</li><li>De rest, C₂H₅, hangt aan de tweede C. Teken hem naar beneden.</li><li>Maak van de dubbele binding een enkele.</li><li>Elke C heeft nu één binding over. Die steekt naar buiten.</li></ol>
 <p class="uh-som">–CH₂–CH(C₂H₅)–</p>
+<div data-uh-anim="openklappen"></div>
 <p>De ruggengraat groeit per monomeer dus met precies twee C-atomen, ook als het monomeer er vier heeft. Tel na afloop: elke C heeft vier bindingen.</p>`,
     meer: `<p>De reactie begint niet vanzelf. Er is een starter nodig: een deeltje met een ongepaard elektron, een radicaal. Dat valt een C=C aan en bindt aan één C-atoom. Het ongepaarde elektron zit daarna op de andere C. Die valt het volgende monomeer aan, en zo verder. In een paar seconden is een keten duizenden eenheden lang.</p>
 <p>Soms pakt het groeiende uiteinde een H-atoom uit het midden van een andere keten. Daar groeit dan een zijtak. Polyetheen met veel zijtakken stapelt slecht en is soepel (folie). Zonder zijtakken is het stijf (kratten).</p>`,
@@ -86,6 +94,7 @@ export const HULP = {
   'p-thermo': {
     snap: `<p>Tel per monomeer hoeveel groepen kunnen reageren.</p>
 <ul><li><b>Twee groepen:</b> een rij. De ketens liggen als gekookte spaghetti los door elkaar. Maak je het warm, dan glijden ze langs elkaar.</li><li><b>Drie of meer:</b> een visnet. Alles zit met atoombindingen aan elkaar vast. Er kan niets glijden.</li></ul>
+<div data-uh-anim="spaghetti-visnet"></div>
 <p>Eén monomeer met drie groepen is genoeg, ook als het andere er maar twee heeft. Op elke plek met een derde groep begint een nieuwe tak.</p>
 <p>Waarom ontleedt een netwerk in plaats van te smelten? Om het vloeibaar te maken moet je atoombindingen breken. Dan is het de stof niet meer.</p>`,
     meer: `<p>Tussen de twee uitersten zit rubber. Natuurrubber bestaat uit losse, sterk gekrulde ketens. Het is plakkerig en rekt blijvend uit. Verhit je het met een beetje zwavel, dan komen er hier en daar dwarsverbindingen. De ketens kunnen nog strekken, maar worden teruggetrokken. Zo ontstaat elastisch rubber voor banden. Met heel veel zwavel wordt het keihard.</p>
