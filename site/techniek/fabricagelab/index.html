@@ -82,6 +82,9 @@
 <script type="module">
     import {start} from '../machines/app.js';
     import {modules} from './modules.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './uitleghulp.js';
+    hulpknoppen(modules,HULP);
     start(modules);
     await import('./snijbediening.js');
   </script>

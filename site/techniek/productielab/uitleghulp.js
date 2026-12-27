@@ -1,0 +1,64 @@
+// Hulpteksten bij Uitleg (issue #2276, ronde 11). Sleutel: een ID uit `stapIds` naast `steps` in de modules van dit lab.
+// Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
+import './uitleganimaties.js';
+
+export const HULP = {
+  'band-aandrijving': { geen: 'De stap benoemt de onderdelen van de band.' },
+  'band-sensor': { geen: 'Het beeld laat de lichtbundel zien.' },
+  'band-capaciteit': {
+    snap: `<p>Waarom deel je de snelheid door de afstand? Ga naast de band staan en <strong>tel</strong> de dozen die langskomen.</p>
+      <div data-uh-anim="prod-band"></div>
+      <p>Leg je de dozen verder uit elkaar, dan komen er in dezelfde seconde minder langs.</p>`
+  },
+  'band-wachtrij': { geen: 'De stap laat de rij groeien. Daar gaat ook een oefenvraag over.' },
+  'sorteer-meten': { geen: 'De stap noemt per eigenschap een sensor.' },
+  'sorteer-beslissen': { geen: 'De stap geeft één regel.' },
+  'sorteer-afbuigen': { geen: 'Het beeld laat het afbuigen zien. Over het juiste moment gaat een oefenvraag.' },
+  'robot-positioneren': { geen: 'De stap beschrijft één beweging, die je in het beeld ziet.' },
+  'robot-grip': { geen: 'Waarom een zuignap een dicht oppervlak nodig heeft, is een oefenvraag.' },
+  'robot-verplaatsen': { geen: 'De volgorde van de bewegingen is een oefenvraag.' },
+  'verpak-vullen': { geen: 'De stap benoemt twee stations.' },
+  'verpak-sluiten': { geen: 'De stap benoemt twee stations.' },
+  'verpak-controleren': { geen: 'Waar het werk zich ophoopt, is een oefenvraag.' },
+  montage: { geen: 'De stap legt twee woorden uit.' },
+  buffer: {
+    snap: `<p>Een buffer maakt de lijn niet sneller. Hij vangt een <strong>korte</strong> storing op.</p>
+      <div data-uh-anim="prod-plank"></div>
+      <p>Is station 1 altijd te langzaam, dan helpt geen enkele plank. Hij raakt dan een keer leeg en blijft leeg.</p>`
+  },
+  parallel: { geen: 'De stap geeft één regel. Daar gaan ook oefenvragen over.' },
+  'montage-controle': { geen: 'De stap zegt welke producten meetellen.' },
+  'bouw-plaatsen': { geen: 'Een aanwijzing voor het bouwen.' },
+  'bouw-verbinden': { geen: 'Een aanwijzing voor het bouwen.' },
+  'bouw-configureren': { geen: 'Een aanwijzing voor het bouwen.' },
+  'bouw-testen': { geen: 'Een aanwijzing voor het testen.' },
+  'knelpunt-vinden': {
+    snap: `<p>Het knelpunt vind je door naar de <strong>stapels</strong> te kijken. Denk aan samen de afwas doen.</p>
+      <div data-uh-anim="prod-afwas"></div>
+      <p>In een fabriek is het net zo. Loop langs de lijn en zoek de plek waar het werk ligt te wachten. De stap erna is het knelpunt.</p>`
+  },
+  'knelpunt-versnellen': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
+  'knelpunt-stilstand': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
+  'oee-beschikbaarheid': { geen: 'De stap geeft één deling. Het hele rekenvoorbeeld staat bij de volgende stap.' },
+  'oee-vermenigvuldigen': {
+    snap: `<p>Waarom vermenigvuldigen? Omdat elk verlies af gaat van wat er <strong>nog over</strong> was. Een machine zou in 10 uur 1000 producten kunnen maken.</p>
+      <div class="tabelvak"><table><thead><tr><th>Verlies</th><th>Fractie</th><th>Nog over</th></tr></thead><tbody>
+      <tr><td>draait maar 8 van de 10 uur</td><td>0,80</td><td>800</td></tr>
+      <tr><td>maakt er in die tijd 600</td><td>600 ÷ 800 = 0,75</td><td>600</td></tr>
+      <tr><td>540 daarvan zijn goed</td><td>540 ÷ 600 = 0,90</td><td>540</td></tr></tbody></table></div>
+      <p class="uh-som">0,80 × 0,75 × 0,90 = 0,54 &nbsp;·&nbsp; en 540 van de 1000 is ook 54%</p>`
+  },
+  'oee-controlekaart': { geen: 'De stap zegt welke grenzen in dit voorbeeld gelden.' },
+  'oee-drift': { geen: 'Over patronen en over het verschil tussen de grenzen gaan oefenvragen.' },
+  'cel-volgorde': { geen: 'Het beeld laat de volgorde zien.' },
+  'cel-stop': { geen: 'De stap laat je het zelf proberen. Daar gaan ook oefenvragen over.' },
+  'cel-reset': { geen: 'Waarom de lijn niet vanzelf start, is een oefenvraag.' },
+  'cel-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
+  camerabeeld: { geen: 'Het beeld laat de pixels zien.' },
+  'camera-drempel': { geen: 'Twijfelpunt over de grens van de drempel, voorgelegd in #2554.' },
+  'camera-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
+  vervolg: [
+    { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Hier schrijf je zelf de regels voor een machine.' },
+    { naar: '../roboticalab/index.html', tekst: 'Robotica', waarom: 'Hier kijk je hoe een robotarm zijn plek vindt.' }
+  ]
+};

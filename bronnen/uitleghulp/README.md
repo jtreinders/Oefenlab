@@ -49,6 +49,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Lagers, koppelingen en mechanismen, Pompen (ronde 7) | `uitleghulp.js` in de map van het lab; de stappen staan in `steps` per module, met de ID's ernaast in `stapIds`. In `controle.mjs` één regel `machines('Naam', 'map')` |
 | Fiets (ronde 7) | `site/techniek/fietstechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element: `{id:'…'}` |
 | Kranen, takels en liften (ronde 7) | `site/techniek/hijstechnieklab/uitleghulp.js`; de stappen staan in `examples` in `content.js`, met de ID als vijfde element van elke stap |
+| Techniek (uitrol #2276, ronde 11): Turbines en centrales, Perslucht en pneumatiek, Productielijn en kwaliteit, Draaien, frezen en CNC, Gieten, vormen en 3D-printen | `uitleghulp.js` en `uitleganimaties.js` in de map van het lab; de ID's staan in `stapIds` bij `steps` per module (ook in de losse modulebestanden, zoals `wkk.js`). In `controle.mjs` één regel `machines('Naam', 'map')` |
+| Trein en spoor (ronde 11) | `site/techniek/spoorwegtechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element, net als bij Fiets |
 | Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
 | Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
 | Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
@@ -107,7 +109,7 @@ De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
 - **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC; allemaal klaar): geef de stappen een `id`, zet `UitlegHulp.html(…)`
   boven de knoppen *Vorige* en *Volgende* en roep `UitlegHulp.koppel(…)` aan onder `const ga2`. Vraag `hervat()` onderaan **één keer** op en bewaar het
   antwoord: een tweede aanroep geeft niets meer.
-- **`machines/app.js`** (Pompen, Lagers en verder Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
+- **`machines/app.js`** (Pompen, Lagers, Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
   `index.html` vóór `start(modules)`: `hulpknoppen(modules, HULP)` uit `techniek/mechanismenlab/uitlegknoppen.js`. `machines/app.js` zelf blijft ongewijzigd.
 - **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element, importeer in `app.js`
   `gedeeld/uitleghulp.js` en geef `hulp: HULP` mee aan `startLab`.
