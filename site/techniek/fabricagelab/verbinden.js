@@ -93,7 +93,7 @@ export const verbindingModule=les({
     metric('Uitkomst proeflast',s.klok<6?'Nog niet belast':s.verschuift?(p.type==='Lijm'?s.breuk+' breuk':'Schuift of laat los'):'Houdt')],
   stapIds:['bout','schroef','klinknagel','blindklinken','lijmen','lijmbreuk','zachtsolderen','hardsolderen','verbind-veiligheid','verbind-onderzoek'],
   steps:[
-    ['Bout','Een schroefdraad is een spiraal. Bij draaien verplaatst de moer zich langs de as. Na contact rekt de bout. De bout trekt en de platen worden samengedrukt. Wrijving draagt de afschuiflast tot de platen slippen.',4,'Schroefdraad vergroot'],
+    ['Bout','Een schroefdraad loopt als een schroeflijn om de bout. Bij draaien verplaatst de moer zich langs de as. Na contact rekt de bout. De bout trekt en de platen worden samengedrukt. Wrijving draagt de afschuiflast tot de platen slippen.',4,'Schroefdraad vergroot'],
     ['Schroef','Een schroef kan in draad in het basismateriaal grijpen. Vergelijk met de losse moer bij een bout. Combineer dit met <a href="../../natuurkunde/materialenlab.html">rek en spanning in Materiaaleigenschappen</a>.',4,'Doorsnede',{type:'Schroef'}],
     ['Klinknagel','Een tweede kop ontstaat door blijvende vormverandering. Die kop houdt de platen op elkaar.',4,'Doorsnede',{type:'Klinknagel'}],
     ['Blindklinken','De trekpen zet de holle huls aan de onbereikbare zijde uit. De pen breekt na het vormen. De vervormde huls houdt de platen op elkaar.',6,'Doorsnede',{type:'Blindklinknagel'}],

@@ -55,7 +55,11 @@ export const HULP = {
   'cel-reset': { geen: 'Waarom de lijn niet vanzelf start, is een oefenvraag.' },
   'cel-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   camerabeeld: { geen: 'Het beeld laat de pixels zien.' },
-  'camera-drempel': { geen: 'Twijfelpunt over de grens van de drempel, voorgelegd in #2554.' },
+  'camera-drempel': {
+    snap: `<p>De drempel werkt als de <strong>hoogtelat</strong> bij een achtbaan.</p>
+      <div data-uh-anim="prod-lat"></div>
+      <p>De computer kent geen twijfel en geen grijs. Elke pixel krijgt één antwoord: wit of zwart.</p>`
+  },
   'camera-onderzoek': { geen: 'Een onderzoeksopdracht. Hulp zou de uitkomst verklappen.' },
   vervolg: [
     { naar: '../plclab/index.html', tekst: 'Besturen met een PLC', waarom: 'Hier schrijf je zelf de regels voor een machine.' },

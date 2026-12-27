@@ -9,8 +9,8 @@ const { keur, tijden, tel } = await import('./animatie-keuring.mjs');
 const bijna = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} ≠ ${b}`);
 
 test('elke animatie: eigen zin per stilstaand beeld, leesbare letters, geen NaN', () => {
-  for (const a of [U.sproeier, U.skateboard, U.muur, U.pan, P.fietspomp, P.symbool, P.deur, P.zuignap, B.band, B.voorraad, B.afwas, V.schillen, V.rollen, V.straat, F.wasmodel, F.deeg, F.gum, F.bout, S.beker, S.treinbreuk]) keur(a);
-  assert.equal(Object.keys(window.UitlegHulp.animaties).length, 20);
+  for (const a of [U.sproeier, U.skateboard, U.muur, U.pan, P.fietspomp, P.symbool, P.deur, P.zuignap, B.band, B.voorraad, B.afwas, B.lat, V.schillen, V.rollen, V.straat, F.wasmodel, F.deeg, F.gum, F.bout, S.beker, S.treinbreuk]) keur(a);
+  assert.equal(Object.keys(window.UitlegHulp.animaties).length, 21);
 });
 test('elke stap in de zes labs heeft een eigen vaste ID; titels zijn uniek per onderdeel', async () => {
   for (const l of ['turbinelab', 'pneumatieklab', 'productielab', 'verspaningslab', 'fabricagelab']) {
@@ -30,6 +30,10 @@ test('Pneumatiek: cilinder, zuignap en halve bollen', () => {
   bijna(4 * 50 * 10, 2000); bijna(4 * 40 * 10, 1600); bijna(400 / 50, 8); bijna(400 / 40, 10);
   bijna((P.DRUK.buiten - P.DRUK.binnen) * 1000 * 20e-4, 120); assert.ok(Math.abs(Math.PI * 25 ** 2 - 2000) < 50);
   assert.equal(tel(P.fietspomp.beeld(0).svg, 'data-deeltje'), tel(P.fietspomp.beeld(1).svg, 'data-deeltje'));
+});
+test('Camera: de hoogtelat volgt dezelfde regel als het masker en de uitleg', async () => {
+  assert.deepEqual(B.LAT.rij.map(B.mag), [false, false, true, true]); assert.equal(tel(B.lat.beeld(1).svg, 'data-wit="1"'), 2);
+  const { modules } = await laad('productielab/modules.js'); assert.match(modules.find(m => m.id === 'camera').steps[1][1], /op of boven de drempel worden wit/);
 });
 test('Productielijn: drie dozen per seconde, plank leeg na 30 s, stapel borden en OEE', () => {
   assert.equal(tel(B.band.beeld(1).svg, 'data-voorbij="1"'), 3); bijna(B.BAND.v / B.BAND.afstand, 3);
