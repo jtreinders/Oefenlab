@@ -187,7 +187,8 @@ const WALK = [
   {id: 's-spiegel', t: 'Spiegelbeeldisomerie', vwo: true, st: () => ({spec: s1(4, [{p: 2, g: 'OH'}]), ch: true}), p: 'Een C-atoom met vier <b>verschillende</b> groepen heet een <b>asymmetrisch C-atoom</b> (aangegeven met *). Het molecuul en zijn spiegelbeeld passen niet op elkaar, zoals je linker- en rechterhand: het zijn twee <b>spiegelbeeldisomeren</b>. Rechts: butaan-2-ol. Op C2 zitten H, OH, CH₃ en C₂H₅. Bij propaan-2-ol zitten twee CH₃-groepen op C2: geen asymmetrisch C-atoom.'},
   {id: 's-aantal', t: 'Hoeveel stereo-isomeren?', vwo: true, st: () => ({spec: s1(4, [{p: 2, g: 'OH'}, {p: 3, g: 'Cl'}]), ch: true}), p: 'Cis-trans-isomerie en spiegelbeeldisomerie heten samen <b>stereo-isomerie</b>: dezelfde structuurformule, een andere ruimtelijke bouw. Elke dubbele binding met cis-trans en elk asymmetrisch C-atoom verdubbelt het aantal mogelijkheden: <b>maximaal 2<sup>n</sup></b>. Rechts: 3-chloorbutaan-2-ol, met twee asymmetrische C-atomen: maximaal 4 stereo-isomeren. Is een molecuul symmetrisch, dan kunnen het er minder zijn.'},
   {id: 'r-cyclo', t: 'Cycloalkanen', ring: 'mc6', p: 'Een ring van C-atomen krijgt het voorvoegsel <b>cyclo</b>: cyclohexaan, C₆H₁₂. Een cycloalkaan heeft twee H-atomen minder dan het alkaan met evenveel C. Rechts: methylcyclohexaan. Met één zijgroep is geen nummer nodig.'},
-  {id: 'r-isomeren', t: 'Isomeren', s: s1(3, [{p: 2, g: 'me'}]), p: '<b>Isomeren</b> hebben dezelfde molecuulformule maar een andere structuurformule. Butaan en methylpropaan zijn allebei C₄H₁₀. Ook propaan-1-ol en propaan-2-ol zijn isomeren, en propaanzuur en methylethanoaat (C₃H₆O₂). Isomeren hebben andere namen en andere eigenschappen.'},
+  {id: 'r-isomeren', t: 'Isomeren', s: s1(3, [{p: 2, g: 'me'}]), p: '<b>Isomeren</b> hebben dezelfde molecuulformule maar een andere structuurformule. Butaan en methylpropaan zijn allebei C₄H₁₀. Ook propaan-1-ol en propaan-2-ol zijn isomeren, en propaanzuur en methylethanoaat (C₃H₆O₂). Isomeren hebben andere namen en andere eigenschappen.',
+   pVwo: '<b>Structuurisomeren</b> hebben dezelfde molecuulformule maar een andere structuurformule. Butaan en methylpropaan zijn allebei C₄H₁₀. Ook propaan-1-ol en propaan-2-ol zijn structuurisomeren, en propaanzuur en methylethanoaat (C₃H₆O₂). Structuurisomeren hebben andere namen en andere eigenschappen. Stereo-isomeren zijn ook isomeren, maar die hebben juist dezelfde structuurformule.'},
 ];
 const walk = () => WALK.filter(x => !x.vwo || VWO());
 let W = 0;
@@ -202,7 +203,7 @@ function renderUitleg() {
   const L = walk(), w = L[W] || L[0];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${L.length}<span class="wdots">${L.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${VWO() && w.pVwo || w.p}</p></div>
     ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === L.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Stappenplan</h2>

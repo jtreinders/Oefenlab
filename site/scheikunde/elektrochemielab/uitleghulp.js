@@ -119,7 +119,17 @@ export const HULP = {
 <p>Die restwarmte kun je wel gebruiken om huizen te verwarmen. Dat heet warmtekrachtkoppeling. Je krijgt dan niet meer elektriciteit, maar gooit minder warmte weg.</p>`,
     voorkennis: [{ stap: 'e-kwaliteit', tekst: 'Stap: Kwaliteit van energie', waarom: 'Daar staat hoe je met rendementen rekent.' }]
   },
-  'e-co2': { geen: 'Twijfel over "duurzame energie is niet schadelijk" ligt bij JT (#2465).' },
+  'e-co2': {
+    snap: `<p>De C/H-verhouding deel je zo uit: aantal C gedeeld door aantal H in de formule. Een voorbeeld:</p>
+<div class="tabelvak"><table><thead><tr><th>stof</th><th>formule</th><th>C/H</th></tr></thead><tbody>
+<tr><td>butaan</td><td>C₄H₁₀</td><td>0,40</td></tr><tr><td>ethyn</td><td>C₂H₂</td><td>1,00</td></tr></tbody></table></div>
+<p>Elke C wordt bij volledige verbranding één CO₂. Elke twee H worden één H₂O. Beide leveren warmte, maar alleen de C geeft CO₂.</p>
+<p>Veel H op weinig C betekent dus: meer warmte uit het deel dat geen CO₂ geeft. Daarom geeft een lage C/H-verhouding minder CO₂ per MJ.</p>`,
+    meer: `<p>Duurzaam betekent niet: zonder gevolgen. Kijk naar de hele levensloop.</p>
+<ul><li>Zonnepanelen en windmolens geven tijdens het draaien geen CO₂. Voor het maken ervan is wel energie nodig.</li><li>Een stuwdam verandert een rivier en zet land onder water.</li><li>Hout stoken geeft meteen CO₂. Pas als er nieuwe bomen groeien, wordt die weer opgenomen. Dat duurt tientallen jaren.</li><li>Voor accu's zijn metalen uit mijnen nodig.</li></ul>
+<p>Een eerlijke vergelijking telt de CO₂ van bouw, gebruik en afbraak op, en deelt door alle energie die het apparaat in zijn leven levert.</p>`,
+    voorkennis: [{ stap: 'e-centrale', tekst: 'Stap: Een elektriciteitscentrale', waarom: 'Daar zie je hoe een hoger rendement brandstof scheelt.' }]
+  },
 
   vervolg: [
     { naar: '../redox/index.html', tekst: 'Redoxreacties', waarom: 'Daar oefen je halfreacties en totaalreacties met meer stoffen.' },
