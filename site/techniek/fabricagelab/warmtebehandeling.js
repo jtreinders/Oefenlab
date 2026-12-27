@@ -132,6 +132,7 @@ export const warmteModule=les({
   metrics:s=>[metric(s.oppervlakte?'Temperatuur huid (model)':'Temperatuur (model)',s.temperatuur,'°C',0),
     ...(s.oppervlakte?[metric('Temperatuur kern (model)',s.kern,'°C',0)]:[]),metric('Structuur',s.fase),
     metric('Hardheid na behandeling',s.r.hardheid),metric('Taaiheid na behandeling',s.r.taaiheid),metric('Brosheid na behandeling',s.r.brosheid)],
+  stapIds:['harden','ontlaten','gloeien','normaliseren','oppervlakteharden','staal-diagrammen'],
   steps:[
     ['Austeniet en harden','Warm het voorbeeldstaal op tot het austenietgebied. Bij snelle afkoeling krijgt koolstof weinig tijd om te diffunderen. Onder de martensietstarttemperatuur kan harde en relatief brosse martensiet ontstaan.',8,'Temperatuurverloop'],
     ['Ontlaten','Begin met martensiet en verwarm zonder opnieuw austeniet te vormen. Koolstof kan zich herschikken en carbiden vormen. De laag wordt doorgaans minder hard en minder bros.',8,'Microstructuur',{proces:'Ontlaten'}],
