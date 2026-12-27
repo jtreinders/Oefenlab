@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektronica en netwerken – meten en verklaren | Oefenlab</title>
+<meta name="description" content="Verken elektrische netwerken, componenten en filters. Meet in het schema, bekijk doorsneden en vergelijk grafieken.">
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/schakelingenlab/elektronica.html">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="elektronica.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="natuurkunde">
+<main class="wrap elektronica">
+  <header class="top">
+    <h1 class="logo">Elektronica en netwerken <small>Schakelingen bouwen</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-selected="true" aria-controls="werkblad">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-selected="false" aria-controls="werkblad" tabindex="-1">Uitleg</button>
+      <button id="tab-oefenen" type="button" role="tab" data-tab="oefenen" aria-selected="false" aria-controls="werkblad" tabindex="-1">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=schakelingenlab">Zo leer je dit</a>
+  </header>
+  <div class="card proefkeuze">
+    <label for="proef">Proef</label>
+    <select id="proef"></select>
+  </div>
+  <div class="layout">
+    <div class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij"></div>
+    <aside class="viewer-card" id="viewer" aria-label="Schakeling en meetgrafieken">
+      <div id="beeld">
+        <div id="schema"></div>
+        <div class="caption" id="legenda"></div>
+        <div class="vbar" id="detailknoppen" role="group" aria-label="Componentdoorsneden"></div>
+        <div id="doorsnede" hidden></div>
+      </div>
+      <div id="grafieken"></div>
+      <details class="meetpunten">
+        <summary>Meetpunten als tabel</summary>
+        <div id="meetpunten"></div>
+      </details>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent</summary>
+    <p>De tijd van een staprespons of wisselperiode is in beeld vertraagd. Veldlijnen en dragers zijn schematisch. De blauwe pijlen tonen conventionele stroom. In de doorsneden van halfgeleiders tonen de blauwe stippen elektronen. Begintoestanden voor laden en ontladen zijn vooraf ingesteld.</p>
+    <p>De proeven gebruiken vaste topologieën, ideale voedingen en compacte componentmodellen. Bij RLC zie je stationair sinusbedrijf. De opamp heeft ideale ingangen en vaste rails. Led en diode gebruiken een temperatuurcoëfficiënt zonder doorslag. De BJT heeft drie stukgewijs benaderde gebieden. De NMOS heeft constante gatecapaciteit. Het EMC-model rekent met voorbeeldkoppelingen per frequentie. Driefasen gebruikt een ideale sinusbron en zuiver ohmse takken.</p>
+    <ul>
+      <li><a href="https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules">OpenStax · De wetten van Kirchhoff</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">OpenStax · RC-kringen</a> en <a href="https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits">RL-kringen</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-5-resonance-in-an-ac-circuit">OpenStax · Resonantie in wisselstroomkringen</a></li>
+      <li><a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/08%3A_Resonance">Fiore · Serie- en parallelresonantie</a></li>
+      <li><a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)">Fiore · Operationele versterkers en filters</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices">OpenStax · Halfgeleidercomponenten</a> en <a href="https://www.ti.com/lit/an/slua618a/slua618a.pdf">Texas Instruments · MOSFET-gatelading</a></li>
+      <li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-095.pdf">Analog Devices · EMI, afscherming en filtering</a></li>
+      <li><a href="https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor">Schneider Electric · De nulleider bij onbalans</a></li>
+    </ul>
+  </details>
+  <p><a href="schakelingenlab.html">Schakelingen bouwen</a> · <a href="../elektriciteitsnetlab/#driefasen/vrij">Stroomnet en transformator</a></p>
+</main>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#beeld" defer></script>
+<script src="../../gedeeld/uitleghulp.js" defer></script>
+<script src="../../terug.js" defer></script>
+<script type="module" src="elektronica.mjs"></script>
+</body>
+</html>

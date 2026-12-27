@@ -1,0 +1,28 @@
+.elektronica .proefkeuze { margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.elektronica select { font: inherit; max-width: 100%; min-height: 44px; }
+.elektronica svg { display: block; width: 100%; height: auto; }
+.elektronica svg text { fill: var(--ol-ink); stroke: none; font-size: 13px; text-anchor: middle; font-weight: 700; }
+.elektronica .viewer-card { padding: .65rem; max-height: 95vh; overflow-y: auto; }
+.elektronica .docent { margin-top: 16px; }
+.proefvelden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem 1rem; }
+.proefveld { min-width: 0; display: grid; align-content: start; gap: .2rem; }
+.proefveld output { font-weight: 700; }
+.proefveld input[type=range] { width: 100%; min-height: 44px; }
+.proefmetingen { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .55rem; }
+.proefmetingen dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.proefknoppen, .proefopties { display: flex; flex-wrap: wrap; gap: .5rem; }
+.proefopties { flex-direction: column; align-items: stretch; }
+.proefopties button { text-align: left; }
+.elektronica #doorsnede { border-top: 2px dashed var(--ol-line); }
+.elektronica #grafieken figure { margin: .55rem 0; padding-block-start: .4rem; border-top: 1px solid var(--ol-line); }
+.elektronica #grafieken figcaption { font-weight: 700; }
+.grafieklegenda { padding-inline-start: 1.15rem; margin-block: 0 .45rem; font-size: .88rem; }
+.grafieklegenda li::marker { color: var(--reekskleur); }
+.meetpunten summary { padding: .7rem .2rem; cursor: pointer; }
+#meetpunten { overflow-x: auto; }
+#meetpunten th, #meetpunten td { text-align: right; padding: .15rem .35rem; }
+.elektronica [hidden] { display: none !important; }
+@media (max-width: 880px) {
+  .elektronica .viewer-card { position: static; max-height: none; }
+  .elektronica .proefkeuze select { width: 100%; }
+}
