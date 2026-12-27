@@ -15,3 +15,7 @@ test('Alleen de labs met hulpteksten laden de knoppen', () => {
   for (const f of ['scheikunde/stoffenlab', 'scheikunde/scheidingslab', 'scheikunde/meetlab', 'scheikunde/deeltjeslab', 'natuurkunde/materialenlab']) assert(heeft(f), f);
   for (const f of ['natuurkunde/gaslab']) assert(!heeft(f), f);
 });
+test('Drijven en zinken leest hervat() één keer: het wist zichzelf (#2513)', () => {
+  const s = readFileSync(new URL('../../site/natuurkunde/drijvenlab/index.html', import.meta.url), 'utf8');
+  assert.equal(s.split('UitlegHulp.hervat()').length - 1, 1); assert(!/=== ?UitlegHulp\.hervat/.test(s));
+});

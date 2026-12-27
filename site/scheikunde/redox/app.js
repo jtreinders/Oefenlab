@@ -88,6 +88,8 @@ function uitwerking(b) {
   st.push(b.ox ? `<b>Sterkste oxidator:</b> ${b.ox.ox} (V₀ = ${M.volt(b.ox.E0)}).` : '<b>Sterkste oxidator:</b> geen.');
   st.push(b.red ? `<b>Sterkste reductor:</b> ${b.red.red} (V₀ = ${M.volt(b.red.E0)}).` : '<b>Sterkste reductor:</b> geen.');
   if (M.waterWeggelaten(b)) st.push('Let op: volgens de tabel kan water hier ook reductor zijn (+1,23 V). Die reactie gaat heel langzaam. Daarom laat het lab haar weg.');
+  if (b.neerslag) st.push(`<b>Neerslag:</b> ${b.neerslag.vgl}. Je ziet een ${b.neerslag.kleur} neerslag van ${b.neerslag.zout}. Dat is geen redoxreactie: er gaan geen elektronen over.`);
+  if (b.doorNeerslag) { st.push(`<b>Verloopt er ook een redoxreactie?</b> Volgens de tabel kan dat (ΔV₀ = ${M.komma(b.dV)} V). In de proef zie je alleen het neerslag. Daarom laat het lab de redoxreactie weg.`); return st; }
   if (!b.verloopt) { st.push(`<b>Verloopt de reactie?</b> Nee. ${b.ox && b.red ? `De oxidator staat niet hoger in de tabel dan de reductor (${M.volt(b.ox.E0)} tegen ${M.volt(b.red.E0)}).` : ''}`); return st; }
   st.push(`<b>Verloopt de reactie?</b> Ja: de oxidator staat hoger in de tabel dan de reductor (ΔV₀ = ${M.komma(b.ox.E0)} − ${M.komma(b.red.E0)} = ${M.komma(b.dV)} V > 0).`);
   if (Math.round(b.dV * 100) < 30) st.push('Let op: het verschil is klein (ΔV₀ kleiner dan 0,3 V). De reactie loopt dan niet helemaal af: er ontstaat een evenwicht. In een proef zie je soms weinig.');
@@ -102,11 +104,12 @@ function uitwerking(b) {
 }
 function toonVrij() {
   const b = M.beoordeel(M.deeltjesVan([V.a, V.b]));
-  if ($('#uitw')) $('#uitw').innerHTML = `<p class="naamgroot">${b.verloopt ? esc(b.tot.vgl) : 'Er treedt geen redoxreactie op.'}</p><ol>${uitwerking(b).map(t => `<li>${t}</li>`).join('')}</ol>`;
+  if ($('#uitw')) $('#uitw').innerHTML = `<p class="naamgroot">${b.verloopt ? esc(b.tot.vgl) : b.neerslag ? `Er ontstaat een neerslag: ${esc(b.neerslag.vgl)}` : 'Er treedt geen redoxreactie op.'}</p><ol>${uitwerking(b).map(t => `<li>${t}</li>`).join('')}</ol>`;
+  const geen = () => b.neerslag ? caption('Neerslag, geen redoxreactie', `Er ontstaat een ${b.neerslag.kleur} neerslag van ${b.neerslag.zout}. Er gaan geen elektronen over.`) : caption('Geen reactie', b.ox && b.red ? 'De sterkste oxidator staat niet boven de sterkste reductor.' : `Er is geen ${b.ox ? 'reductor' : 'oxidator'} die meedoet.`);
   if (V.beeld === 'elektronen' && b.verloopt) { toonAnim(b); caption('Elektronenoverdracht', `Elk geel bolletje is een elektron. ${b.tot.b} × ${b.red.red} geeft ${b.tot.k} e⁻ aan ${b.tot.a} × ${b.ox.ox}.`); return; }
-  if (V.beeld === 'elektronen') { geenBeeld('Er treedt geen redoxreactie op: er gaan geen elektronen over.'); caption('Geen reactie', 'De sterkste oxidator staat niet boven de sterkste reductor.'); return; }
+  if (V.beeld === 'elektronen') { geenBeeld('Er treedt geen redoxreactie op: er gaan geen elektronen over.'); geen(); return; }
   toonTabel({aanwezig: b.d, ox: b.ox, red: b.red, alles: V.alles, pijl: b.verloopt});
-  caption(b.verloopt ? 'Er treedt een reactie op' : 'Geen reactie', b.verloopt ? 'De reductor (rechts) geeft elektronen aan de oxidator (links), die hoger in de tabel staat.' : 'De sterkste oxidator staat niet boven de sterkste reductor.');
+  if (b.verloopt) caption('Er treedt een reactie op', 'De reductor (rechts) geeft elektronen aan de oxidator (links), die hoger in de tabel staat.'); else geen();
 }
 
 /* =====================================================================
@@ -217,7 +220,8 @@ function bouwVraag(soort) {
       stappen: [keuze('Halfreactie', x.alsOx ? 'Een reductor staat elektronen af: de e⁻ staan rechts. Tel atomen en lading.' : 'Een oxidator neemt elektronen op: de e⁻ staan links. Tel atomen en lading.', 'altijd', x.opties, x.opties.indexOf(x.goed), x.opties.map(() => 'Controleer de kant van de elektronen en tel de lading links en rechts.'))]};
   }
   if (soort === 'sterkste') {
-    const b = M.genMengsel(x => x.ox && x.red), oxen = [...new Set(b.oxen.map(h => h.ox))], reds = [...new Set(b.reds.map(h => h.red))];
+    const b = M.genMengsel(x => x.ox && x.red), vul = (l, goed) => { const k = [...new Set([goed, ...l, ...b.d])].slice(0, Math.max(4, new Set(l).size)); return b.d.filter(x => k.includes(x)); },   // altijd genoeg keuzes: vul aan met andere aanwezige deeltjes
+      oxen = vul(b.oxen.map(h => h.ox), b.ox.ox), reds = vul(b.reds.map(h => h.red), b.red.red).filter(x => x !== 'H₂O' || b.red.E0 < 1.23);   // staat water lager dan de reductor, dan is water geen eerlijke afleider
     return {sleutel: 's' + b.ids.join(), label: 'sterkste', resTekst: `OX ${b.ox.ox}, RED ${b.red.red}`, beeld: na => toonTabel({aanwezig: b.d, ox: na ? b.ox : null, red: na ? b.red : null, pijl: na && b.verloopt}),
       cap: 'De vetgedrukte deeltjes zijn aanwezig.',
       prompt: `<div class="ask">Je voegt deze stoffen samen.</div><div class="mid">${esc(b.namen.join(' + '))}</div>`,
