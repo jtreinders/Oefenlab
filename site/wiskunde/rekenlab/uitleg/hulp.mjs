@@ -811,5 +811,127 @@ ${anim('rk-emmer')}
   snap:`<p>De weg met de minste lijnen is niet altijd de kortste. Loop van <b>huis naar school</b>.</p>
 ${anim('rk-wandelroute')}
 <p>Schrijf van elke route de som op. Vergelijk pas daarna.</p>`
+ },
+ // ---- Grafieken ----
+ 'rk.b.005': {
+  snap:`<p>Meer streepjes is niet altijd hoger. Vergelijk <b>twee ladders</b>.</p>
+${anim('rk-ladders')}
+<p>Lees op een as altijd eerst twee getallen. Hoeveel zit ertussen, en in hoeveel stapjes?</p>`
+ },
+ 'rk.b.006': {
+  snap:`<p>Haal je x en y door elkaar? Denk aan een <b>hijskraan</b>: eerst rijden, dan hijsen.</p>
+${anim('rk-hijskraan')}
+<p>In het alfabet komt x ook vóór y. Eerst opzij, dan omhoog.</p>`
+ },
+ 'c.point': {
+  snap:`<p>En als er een min voor staat? Loop door de <b>gang</b> en neem de <b>lift</b>.</p>
+${anim('rk-gang-en-lift')}
+<p>Begin altijd in het midden, bij (0; 0). Ook als het vorige punt ergens anders lag.</p>`,
+  voorkennis:[{stap:'rk.b.006', tekst:'Coördinaten aflezen', waarom:'Daar doe je hetzelfde, maar dan andersom.'}]
+ },
+ 'c.interpret': {
+  snap:`<p>Een grafiek lezen is als <b>wandelen op een berg</b>. Hoe ver ben je, en hoe hoog sta je?</p>
+${anim('rk-bergtocht')}
+<p>Gebruik een liniaal of de rand van een blaadje. Dan ga je echt recht omhoog en recht opzij.</p>`
+ },
+ 'rk.b.011': {
+  snap:`<p>De hoogste top telt niet altijd mee. Kijk eens <b>door een raam</b> naar een rij huizen.</p>
+${anim('rk-door-het-raam')}
+<p>Vergeet de randen niet: het hoogste punt kan ook precies aan de rand van het stuk liggen.</p>`,
+  voorkennis:[{stap:'c.interpret', tekst:'Een grafiek aflezen', waarom:'Daar lees je de y bij een punt af.'}]
+ },
+ 'rk.b.012': {
+  snap:`<p>Stijgt hij of daalt hij? <b>Rijd over de grafiek</b>, van links naar rechts.</p>
+${anim('rk-autorit')}
+<p>Komt dezelfde vorm steeds terug? Meet dan van een punt tot precies hetzelfde punt in de volgende vorm.</p>`
+ },
+ 'rk.b.013': {
+  snap:`<p>Waarom staat er een min bij? Kijk naar een <b>bad dat leegloopt</b>.</p>
+${anim('rk-bad-leeg')}
+<p>Eerst wat het nu is, dan min wat het was. Is het minder geworden, dan komt er vanzelf een min.</p>`,
+  voorkennis:[{stap:'c.interpret', tekst:'Een grafiek aflezen', waarom:'Eerst moet je begin en eind goed aflezen.'}]
+ },
+ 'rk.b.019': {
+  snap:`<p>Meet je de amplitude van top tot dal? Dan heb je het dubbele. Kijk naar een <b>boei op de golven</b>.</p>
+${anim('rk-boei')}
+<p>Periode lees je opzij af, amplitude omhoog. Zoek dus eerst de lijn in het midden.</p>`,
+  voorkennis:[{stap:'rk.b.012', tekst:'Grafiekverloop en perioden', waarom:'Daar zoek je de periode voor het eerst.'}]
+ },
+ 'rk.b.022': {
+  snap:`<p>De lijn tussen twee punten is niet gemeten. Wat weet je dan echt? Kijk naar een <b>plant</b>.</p>
+${anim('rk-plant-meten')}
+<p>Een stip is een meting, een lijn is een hulpje. Schrijf bij een punt op de lijn dus “ongeveer”.</p>`
+ },
+ // ---- Kans ----
+ 'rk.b.030': {
+  snap:`<p>Waar deel je door? Niet door de andere ballen, maar door <b>alle ballen</b>.</p>
+${anim('rk-ballen-in-doos')}
+<p>Een kans is nooit meer dan 1. Komt er toch meer uit, dan heb je de getallen omgedraaid.</p>`
+ },
+ 'rk.b.031': {
+  snap:`<p>Hoe weet je dat je alle mogelijkheden hebt? Maak ze <b>op volgorde</b>, zoals met kleren.</p>
+${anim('rk-kledingsetjes')}
+<p>Houd steeds één ding vast en wissel het andere. Zo sla je niets over.</p>`,
+  voorkennis:[{stap:'rk.b.030', tekst:'Kans in woorden en getallen', waarom:'Daar zie je wat gunstig en mogelijk is.'}]
+ },
+ 'rk.b.032': {
+  snap:`<p>Gemiddeld winnen is iets anders dan echt winnen. Kijk naar <b>tien loten</b>.</p>
+${anim('rk-loten')}
+<p>Doe alsof elke uitkomst precies zo vaak komt als de kans zegt. Verdeel dan alles eerlijk.</p>`
+ },
+ // ---- Diagrammen ----
+ 'rk.b.020': {
+  snap:`<p>Een plaatje is bijna nooit precies één. Kijk wat er gebeurt als de <b>legenda</b> verandert.</p>
+${anim('rk-legenda')}
+<p>Schrijf de waarde in elk plaatje. Dan tel je vanzelf goed, ook bij een half plaatje.</p>`
+ },
+ 'rk.b.021': {
+  snap:`<p>Waarom moet een as bij 0 beginnen? Kijk naar twee kinderen <b>achter een muur</b>.</p>
+${anim('rk-muurtje')}
+<p>Kijk daarom altijd eerst helemaal onderaan de as: staat daar een 0?</p>`
+ },
+ 'rk.b.023': {
+  snap:`<p>Een cirkeldiagram is een klas in een <b>kring</b>. Wie bij elkaar hoort, staat naast elkaar.</p>
+${anim('rk-kring')}
+<p>Hoek delen door 360 geeft het deel. Dat deel keer het totaal geeft het aantal.</p>`
+ },
+ 'rk.b.024': {
+  snap:`<p>Welk diagram je kiest, hangt af van je <b>vraag</b>. Dezelfde getallen, steeds een andere vraag.</p>
+${anim('rk-drie-vragen')}
+<p>Schrijf je vraag dus eerst op. Pas daarna kies je de tekening.</p>`
+ },
+ 'rk.b.025': {
+  snap:`<p>Twee staven gaan samen omhoog. Is het ene dan de <b>oorzaak</b> van het andere?</p>
+${anim('rk-ijs-en-zon')}
+<p>Let bij een diagram op twee dingen: waar begint de as, en wat staat er níét bij?</p>`,
+  voorkennis:[{stap:'rk.b.021', tekst:'Een staafdiagram lezen', waarom:'Daar zie je wat er misgaat als de as niet bij 0 begint.'}]
+ },
+ // ---- Gemiddelde, mediaan en spreiding ----
+ 'rk.b.026': {
+  snap:`<p>Gemiddeld is eigenlijk: <b>eerlijk verdelen</b>. Doe het met drie zakjes snoep.</p>
+${anim('rk-snoepzakjes')}
+<p>Ken je het gemiddelde al? Dan ga je terug: gemiddelde keer aantal geeft de hele hoop.</p>`
+ },
+ 'rk.b.027': {
+  snap:`<p>Het ene getal telt zwaarder dan het andere. Denk aan een toets die <b>2 keer telt</b>.</p>
+${anim('rk-telt-dubbel')}
+<p>Bij groepen is het hetzelfde. Een groep van 6 telt 6 keer mee, een groep van 4 maar 4 keer.</p>`,
+  voorkennis:[{stap:'rk.b.026', tekst:'Gemiddelde berekenen', waarom:'Daar telt elk getal nog even zwaar.'}]
+ },
+ 'rk.b.028': {
+  snap:`<p>De mediaan is de middelste. Maar laat ze eerst <b>op lengte staan</b>.</p>
+${anim('rk-giraffe')}
+<p>Zijn het er een even aantal, dan is er geen middelste. Neem dan wat precies tussen de twee middelste ligt.</p>`
+ },
+ 'rk.b.029': {
+  snap:`<p>Twee bussen zijn in het midden even laat. Toch neem je liever de ene. Kijk naar de <b>spreiding</b>.</p>
+${anim('rk-bussen-te-laat')}
+<p>Voor de spreidingsbreedte heb je maar twee getallen nodig: de grootste en de kleinste.</p>`,
+  voorkennis:[{stap:'rk.b.028', tekst:'Mediaan en modus', waarom:'Daar zoek je het midden van een reeks.'}]
+ },
+ 'rk.b.039': {
+  snap:`<p>Wanneer zegt een klein groepje iets over iedereen? Net als bij <b>soep proeven</b>.</p>
+${anim('rk-soep')}
+<p>Vraag je steeds af: wie zijn er gevraagd, en wie niet? Alleen over de eersten mag je iets zeggen.</p>`
  }
 };

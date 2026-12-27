@@ -283,6 +283,35 @@ test('tabellen, groei en patronen: cellen, stapels en balken kloppen', () => {
  assert.deepEqual(A('rk-emmer').map(s => Math.round(item(s, 'em').v * 13)), [2, 5, 8, 11, 11]);
 });
 
+test('grafieken en kans: punten staan goed en uitkomsten zijn te tellen', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`), rond = v => Math.round(v * 100) / 100;
+ const op = (s, x, y) => { const g = s.items.find(it => it.soort === 'grafiek'); return [g.minx + (x - g.x) / g.b * (g.maxx - g.minx), g.miny + (g.y + g.h - y) / g.h * (g.maxy - g.miny)].map(rond); }, punt = (s, id) => op(s, item(s, id).x, item(s, id).y);
+ assert.equal(n(B('rk.b.005')[1], /^r\d/), 6); assert.equal(n(B('rk.b.005')[1], /^s\d/), 7); assert.deepEqual(punt(B('rk.b.006')[3], 'p'), [4, 2]); assert.deepEqual([1, 2, 3].map(i => punt(B('c.point')[i], 'b')), [[0, 0], [5, 0], [5, 3]]);
+ // De grafiek van c.interpret gaat echt door (4, 4) en de hoogste waarde tussen 8 en 20 is 7.
+ const eind = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'lijn').flatMap(l => [op(s, l.x1, l.y1), op(s, l.x2, l.y2)]); assert.ok(eind(B('c.interpret')[3], /^k\d/).some(([x, y]) => x === 4 && y === 4));
+ const t = B('rk.b.011')[3], alle = eind(t, /^k\d/); assert.equal(Math.max(...alle.filter(([x]) => x >= 8 && x <= 20).map(q => q[1])), 7); assert.ok(Math.max(...alle.map(q => q[1])) > 7); assert.deepEqual(punt(t, 't'), [14, 7]);
+ assert.deepEqual([0, 1, 2].map(i => punt(B('rk.b.012')[2], 't' + i)[0]), [2, 6, 10]); const top = Math.max(...eind(B('rk.b.012')[2], /^k\d/).map(q => q[1])); [0, 1, 2].forEach(i => assert.equal(punt(B('rk.b.012')[2], 't' + i)[1], top));
+ const v = B('rk.b.013')[3]; assert.deepEqual([punt(v, 'a'), punt(v, 'b')], [[12, 30], [20, 18]]); assert.equal(n(v, /^sv\d/), 8); const a = B('rk.b.019')[4]; assert.deepEqual(['t1', 't2', 'd'].map(id => punt(a, id)), [[4, 12], [16, 12], [10, 4]]); assert.deepEqual([eind(a, /^am$/), eind(a, /^mid$/)[0][1]], [[[16, 8], [16, 12]], 8]);
+ assert.deepEqual(['p1', 's', 'p2'].map(id => punt(B('rk.b.022')[3], id)), [[10, 12], [10.5, 14], [11, 16]]);
+ [0, 1, 2].forEach(i => assert.deepEqual([n(B('rk.b.030')[i], /^f\d/), n(B('rk.b.030')[i], /^f\d/, it => it.t === '★')], [12, 3])); gelijk(item(B('rk.b.030')[3], 'b1').b / item(B('rk.b.030')[3], 'b0').b, 3 / 12, 'kans');
+ assert.deepEqual([n(B('rk.b.031')[2], /^h\d/), n(B('rk.b.031')[2], /^h\d/, it => it.t === '8' && it.tint === 3), n(B('rk.b.031')[2], /^h\d/, it => it.t === '8')], [36, 5, 5]); [2, 3].forEach(i => assert.equal(n(B('rk.b.032')[i], /^m\d/), 12));
+ const berg = A('rk-bergtocht')[2], bg = berg.items.filter(it => /^bg\d/.test(it.id)); assert.ok(bg.some(l => l.x1 === item(berg, 'op').x2 && l.y1 === item(berg, 'op').y2)); assert.deepEqual([1, 2].map(i => n(A('rk-loten')[i], /^eu\d/)), [20, 20]);
+ assert.equal(n(A('rk-bad-leeg')[3], /^m\d/), 6); assert.deepEqual(A('rk-ladders').map(s => [n(s, /^a\d/), n(s, /^b\d/)])[0], [8, 4]);
+});
+
+test('diagrammen en gemiddelde: staven, sectoren en stapels kloppen', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`), som = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'fiche').reduce((t, it) => t + Number(it.t), 0);
+ assert.deepEqual([som(B('rk.b.020')[3], /^d\d/), som(B('rk.b.020')[3], /^t\d/)], [35, 40]);
+ const st = (id, i) => item(B(id)[i], 'st1').h / item(B(id)[i], 'st0').h; gelijk(st('rk.b.021', 0), 5, 'as vanaf 40'); gelijk(st('rk.b.021', 3), 50 / 42, 'as vanaf 0'); gelijk(st('rk.b.025', 0), 3, 'as vanaf 96'); gelijk(st('rk.b.025', 3), 102 / 98, 'as vanaf 0');
+ const hoek = (s, id) => item(s, id).tot - item(s, id).van; gelijk(hoek(B('rk.b.023')[1], 'p0') / 360, .2, 'sector'); assert.equal(n(B('rk.b.023')[1], /^p\d/), 5); [40, 30, 20, 10].forEach((v, i) => { gelijk(hoek(B('rk.b.024')[3], 't' + i), v * 3.6, 'genre'); gelijk(item(B('rk.b.024')[2], 's' + i).h, v * 3.2, 'genre'); });
+ const g = B('rk.b.026'), kol = s => { const q = {}; s.items.filter(it => /^b\d-/.test(it.id)).forEach(it => { q[it.x] = (q[it.x] || 0) + 1; }); return Object.keys(q).map(Number).sort((a, b) => a - b).map(x => q[x]); }; assert.deepEqual(kol(g[3]), [10, 7, 11, 9, 8]); assert.deepEqual(kol(g[4]), [9, 9, 9, 9, 9]); assert.equal(n(g[1], /^v\d/), 45); assert.equal(new Set(g[4].items.filter(it => /^b\d-/.test(it.id)).map(it => `${it.x} ${it.y}`)).size, 45);
+ const opp = s => s.items.filter(it => /^[ke]\d$/.test(it.id)).reduce((t, it) => t + it.h, 0); gelijk(opp(B('rk.b.027')[3]), opp(B('rk.b.027')[0]), 'minuten samen'); gelijk(opp(B('rk.b.027')[0]) / 9, 138, 'minuten');
+ assert.deepEqual(B('rk.b.028')[1].items.filter(it => /^k\d/.test(it.id)).sort((a, b) => a.x - b.x).map(it => it.t), ['3', '4', '5', '7', '8', '10']);
+ const s = B('rk.b.029')[0], x0 = item(s, 'as-0').x1, u = (item(s, 'as-20').x1 - x0) / 20, w = k => s.items.filter(it => it.soort === 'fiche' && it.id[0] === k).map(it => Math.round(4 + (it.x - x0) / u)); assert.deepEqual([w('a'), w('b')], [[5, 6, 8, 9, 22], [6, 7, 8, 9, 10]]);
+ B('rk.b.039').forEach(q => assert.deepEqual([n(q, /^l\d/), n(q, /^l\d/, it => it.tint === 1)], [25, 18]));
+ assert.equal(n(A('rk-kring')[1], /^l\d/, it => it.tint === 2) / 20, 90 / 360); A('rk-snoepzakjes').forEach(q => assert.equal(n(q, /^s\d-/), 15)); A('rk-soep').forEach(q => assert.equal(n(q, /^zo\d/), 24)); gelijk(['ma', 'di', 'wo', 'do'].reduce((t, _, i) => t + hoek(A('rk-drie-vragen')[3], 't' + i), 0), 360, 'hele cirkel');
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());
