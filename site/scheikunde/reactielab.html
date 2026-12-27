@@ -176,10 +176,12 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
 <ul><li><a href="../scheikunde/reactiesnelheid/index.html">Reactiesnelheid</a></li><li><a href="../scheikunde/evenwicht/index.html">Chemisch evenwicht</a></li><li><a href="../scheikunde/energie/index.html">Energie bij reacties</a></li><li><a href="../scheikunde/verbranding/index.html">Verbranden en blussen</a></li><li><a href="../scheikunde/ontleden/index.html">Ontleden en aantonen</a></li><li><a href="../scheikunde/broeikaseffect/index.html">Broeikaseffect</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
+<script src="../gedeeld/uitleghulp.js"></script>
 <script type="importmap">
 {"imports":{"three":"../gedeeld/three/three.module.min.js","three/addons/":"../gedeeld/three/addons/"}}
 </script>
 <script type="module">
+import { HULP } from './reactielab-uitleghulp.js';
 import { EL_NAAM as EL_NAME, STOF, lesReactiebank } from "../gedeeld/chemiegegevens.js";
 
 /* ============================================================
@@ -1107,6 +1109,7 @@ function walkHTML(examples,title='Stap voor stap',extra=''){
    ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>${extra}
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
+   <div id="whulp"></div>
    <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
 }
 function wireWalk(examples){
@@ -1120,6 +1123,8 @@ function wireWalk(examples){
     if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>';}
     const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
     if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
+    document.getElementById('whulp').innerHTML=UitlegHulp.html(st[i].uid,HULP,{titel:st[i].t.replace(/<[^>]+>/g,''),laatste:i===st.length-1&&!examples[ex].custom});
+    UitlegHulp.koppel({gaNaar:WALK.naar});
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
@@ -1131,8 +1136,12 @@ function wireWalk(examples){
   WALK.stop=()=>{ stop(); WALK.token++; };
   WALK.show=x=>{ stop(); ex=x; document.querySelectorAll('#walk [data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ex===x))); go(0); };
   OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
+  /* hulpknoppen: het afspelen stopt als de leerling hulp opent; naar() springt naar een vaste stap-ID, eerst in het gekozen voorbeeld */
+  WALK.wacht=()=>{ if(WALK.timer){ if(OefenlabAnimatie.paused) OefenlabAnimatie.pause(false); stop(); } };
+  WALK.naar=uid=>{ const x=[ex,...examples.keys()].find(n=>examples[n].steps.some(s=>s.uid===uid)); if(x==null) return; if(x!==ex) WALK.show(x); else stop(); go(examples[x].steps.findIndex(s=>s.uid===uid)); };
   go(0);
 }
+document.addEventListener('click',e=>{ if(e.target.closest('.uh-knop')) WALK.wacht?.(); });
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
 function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
@@ -1145,36 +1154,36 @@ function wEq(rx,c,newI=-1){ const isNew=i=>Array.isArray(newI)?newI.includes(i):
 function wShow(rx,c,txt){ Stage.set(rx,c,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,c)}</span></div>${txt?`<div class="hand">${txt}</div>`:''}`); }
 function RL_WALK(){
   const A=RX.find(r=>r.key==='CH4 + 2 O2 -> CO2 + 2 H2O'), B=RX.find(r=>r.key==='4 Al + 3 O2 -> 2 Al2O3'), M=RX.find(r=>r.key==='2 CH4O + 3 O2 -> 2 CO2 + 4 H2O');
-  const s=(rx,c,t,h,hi,newI,txt,extra={})=>Object.assign({t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,c,txt)},extra);
+  const s=(uid,rx,c,t,h,hi,newI,txt,extra={})=>Object.assign({uid,t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,c,txt)},extra);
   return [
   {label:'Methaan verbranden', steps:[
-    s(A,[1,1,1,1],'1. Schrijf de reactie in formules','<p>Methaan + zuurstof → koolstofdioxide + water. Zuurstof is O<sub>2</sub>: het bestaat uit moleculen van twee atomen.</p>',null,-1,'Nog zonder getallen.'),
-    s(A,[1,1,1,1],'2. Tel per atoomsoort','<p>Tel de bolletjes per kleur vóór en na de pijl. C klopt al. H en O nog niet.</p>',null,-1,'Tel de bolletjes per kleur.'),
-    s(A,[1,1,1,1],'3. Begin met C','<p>C zit in één stof vóór en één stof na de pijl: 1 = 1. Hier hoef je niets te doen.</p>','C',-1,'C: 1 en 1.'),
-    s(A,[1,1,1,2],'4. Dan H: zet een 2 vóór H₂O','<p>Vóór de pijl 4 H, na de pijl 2 H. Pak nog een molecuul water: 2 H<sub>2</sub>O heeft 4 H.</p><p class="small">Verander nooit het kleine getal: H<sub>4</sub>O is een andere stof!</p>','H',3,'Er komt een watermolecuul bij.'),
-    s(A,[1,2,1,2],'5. O als laatste: zet een 2 vóór O₂','<p>Na de pijl nu 2 + 2 = 4 O. Vóór de pijl 2. Pak nog een molecuul zuurstof: 2 O<sub>2</sub> heeft 4 O.</p>','O',1,'Er komt een zuurstofmolecuul bij.'),
-    s(A,[1,2,1,2],'6. Controleer','<p>Tel opnieuw: alles is gelijk. De getallen zijn zo klein mogelijk. Een 1 schrijf je niet op.</p>',null,-1,'Kloppend!'),
-    {t:'7. Kijk wat er gebeurt',h:'<p>De moleculen vallen uit elkaar. De atomen vormen nieuwe moleculen. Er verdwijnt geen enkel atoom.</p>'+wEq(A,[1,2,1,2]),dur:6,
+    s('rv-formules',A,[1,1,1,1],'1. Schrijf de reactie in formules','<p>Methaan + zuurstof → koolstofdioxide + water. Zuurstof is O<sub>2</sub>: het bestaat uit moleculen van twee atomen.</p>',null,-1,'Nog zonder getallen.'),
+    s('rv-tellen',A,[1,1,1,1],'2. Tel per atoomsoort','<p>Tel de bolletjes per kleur vóór en na de pijl. C klopt al. H en O nog niet.</p>',null,-1,'Tel de bolletjes per kleur.'),
+    s('rv-eerste',A,[1,1,1,1],'3. Begin met C','<p>C zit in één stof vóór en één stof na de pijl: 1 = 1. Hier hoef je niets te doen.</p>','C',-1,'C: 1 en 1.'),
+    s('rv-waterstof',A,[1,1,1,2],'4. Dan H: zet een 2 vóór H₂O','<p>Vóór de pijl 4 H, na de pijl 2 H. Pak nog een molecuul water: 2 H<sub>2</sub>O heeft 4 H.</p><p class="small">Verander nooit het kleine getal: H<sub>4</sub>O is een andere stof!</p>','H',3,'Er komt een watermolecuul bij.'),
+    s('rv-zuurstof',A,[1,2,1,2],'5. O als laatste: zet een 2 vóór O₂','<p>Na de pijl nu 2 + 2 = 4 O. Vóór de pijl 2. Pak nog een molecuul zuurstof: 2 O<sub>2</sub> heeft 4 O.</p>','O',1,'Er komt een zuurstofmolecuul bij.'),
+    s('rv-controle',A,[1,2,1,2],'6. Controleer','<p>Tel opnieuw: alles is gelijk. De getallen zijn zo klein mogelijk. Een 1 schrijf je niet op.</p>',null,-1,'Kloppend!'),
+    {uid:'rv-kijk',t:'7. Kijk wat er gebeurt',h:'<p>De moleculen vallen uit elkaar. De atomen vormen nieuwe moleculen. Er verdwijnt geen enkel atoom.</p>'+wEq(A,[1,2,1,2]),dur:6,
      go:tok=>{ wShow(A,[1,2,1,2],'De atomen worden alleen anders gegroepeerd.'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },400); }},
   ]},
   {label:'Aluminium + zuurstof', steps:[
-    s(B,[1,1,1],'1. Formules en tellen','<p>Aluminium + zuurstof → aluminiumoxide. Al en O kloppen allebei nog niet.</p>',null,-1,'Nog zonder getallen.'),
-    s(B,[2,1,1],'2. Begin met Al: zet een 2 vóór Al','<p>Na de pijl 2 Al (in Al<sub>2</sub>O<sub>3</sub>). Vóór de pijl 1. Pak nog een Al-atoom.</p>','Al',0,'Al: 2 en 2.'),
-    s(B,[2,3,2],'3. Dan O: 2 tegen 3','<p>O<sub>2</sub> geeft O per 2, Al<sub>2</sub>O<sub>3</sub> per 3. Zoek het kleinste getal dat in allebei past: <b>6</b>.</p><p>3 O<sub>2</sub> = 6 O en 2 Al<sub>2</sub>O<sub>3</sub> = 6 O.</p>','O',1,'O: 6 en 6.',{dur:7}),
-    s(B,[4,3,2],'4. Al klopt nu niet meer','<p>Door de 2 vóór Al<sub>2</sub>O<sub>3</sub> staan er na de pijl 4 Al. Zet een 4 vóór Al.</p><p class="small">Dat gebeurt vaak: als je één getal verandert, moet je opnieuw tellen.</p>','Al',0,'Al: 4 en 4.'),
-    {t:'5. Controleer en kijk',h:wEq(B,[4,3,2])+'<p>Alles klopt: 4 Al en 6 O aan beide kanten.</p>'+wTable(B,[4,3,2]),dur:6,
+    s('rv-al-formules',B,[1,1,1],'1. Formules en tellen','<p>Aluminium + zuurstof → aluminiumoxide. Al en O kloppen allebei nog niet.</p>',null,-1,'Nog zonder getallen.'),
+    s('rv-al-begin',B,[2,1,1],'2. Begin met Al: zet een 2 vóór Al','<p>Na de pijl 2 Al (in Al<sub>2</sub>O<sub>3</sub>). Vóór de pijl 1. Pak nog een Al-atoom.</p>','Al',0,'Al: 2 en 2.'),
+    s('rv-al-samen',B,[2,3,2],'3. Dan O: 2 tegen 3','<p>O<sub>2</sub> geeft O per 2, Al<sub>2</sub>O<sub>3</sub> per 3. Zoek het kleinste getal dat in allebei past: <b>6</b>.</p><p>3 O<sub>2</sub> = 6 O en 2 Al<sub>2</sub>O<sub>3</sub> = 6 O.</p>','O',1,'O: 6 en 6.',{dur:7}),
+    s('rv-al-opnieuw',B,[4,3,2],'4. Al klopt nu niet meer','<p>Door de 2 vóór Al<sub>2</sub>O<sub>3</sub> staan er na de pijl 4 Al. Zet een 4 vóór Al.</p><p class="small">Dat gebeurt vaak: als je één getal verandert, moet je opnieuw tellen.</p>','Al',0,'Al: 4 en 4.'),
+    {uid:'rv-al-kijk',t:'5. Controleer en kijk',h:wEq(B,[4,3,2])+'<p>Alles klopt: 4 Al en 6 O aan beide kanten.</p>'+wTable(B,[4,3,2]),dur:6,
      go:tok=>{ wShow(B,[4,3,2],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
   ]},
   {label:'Methanol: met een half', steps:[
-    s(M,[1,1,1,1],'1. Formules en tellen','<p>Methanol + zuurstof → koolstofdioxide + water. Methanol is CH<sub>4</sub>O: er zit al één O-atoom in.</p>',null,-1,'Nog zonder getallen.'),
-    s(M,[1,1,1,1],'2. Begin met C','<p>C zit in één stof vóór en één stof na de pijl: 1 = 1. Hier hoef je niets te doen.</p>','C',-1,'C: 1 en 1.'),
-    s(M,[1,1,1,2],'3. Dan H: zet een 2 vóór H₂O','<p>Vóór de pijl 4 H, na de pijl 2 H. Met 2 H<sub>2</sub>O heb je ook 4 H.</p>','H',3,'H: 4 en 4.'),
-    {t:'4. O als laatste: dat komt niet uit',h:wEq(M,[1,1,1,2])+'<p>Na de pijl: 2 + 2 = <b>4 O</b>. Vóór de pijl zit al 1 O in methanol. Uit O<sub>2</sub> moeten dus nog <b>3 O</b> komen.</p><p>Maar O<sub>2</sub> geeft O-atomen altijd per 2. Met 1 O<sub>2</sub> heb je er te weinig, met 2 O<sub>2</sub> te veel.</p>'+wTable(M,[1,1,1,2],'O'),dur:7,
+    s('rv-me-formules',M,[1,1,1,1],'1. Formules en tellen','<p>Methanol + zuurstof → koolstofdioxide + water. Methanol is CH<sub>4</sub>O: er zit al één O-atoom in.</p>',null,-1,'Nog zonder getallen.'),
+    s('rv-me-c',M,[1,1,1,1],'2. Begin met C','<p>C zit in één stof vóór en één stof na de pijl: 1 = 1. Hier hoef je niets te doen.</p>','C',-1,'C: 1 en 1.'),
+    s('rv-me-h',M,[1,1,1,2],'3. Dan H: zet een 2 vóór H₂O','<p>Vóór de pijl 4 H, na de pijl 2 H. Met 2 H<sub>2</sub>O heb je ook 4 H.</p>','H',3,'H: 4 en 4.'),
+    {uid:'rv-me-zuurstof',t:'4. O als laatste: dat komt niet uit',h:wEq(M,[1,1,1,2])+'<p>Na de pijl: 2 + 2 = <b>4 O</b>. Vóór de pijl zit al 1 O in methanol. Uit O<sub>2</sub> moeten dus nog <b>3 O</b> komen.</p><p>Maar O<sub>2</sub> geeft O-atomen altijd per 2. Met 1 O<sub>2</sub> heb je er te weinig, met 2 O<sub>2</sub> te veel.</p>'+wTable(M,[1,1,1,2],'O'),dur:7,
      go:()=>wShow(M,[1,1,1,2],'O: 3 tegen 4. Met hele moleculen O₂ lukt dit niet.')},
-    {t:'5. Reken met een half: 1½ O₂',h:wEq(M,[1,1.5,1,2],1)+'<p>3 O = <b>1½</b> molecuul O<sub>2</sub>. Op papier mag je even een half gebruiken. Nu klopt alles.</p><p class="small">Een half molecuul bestaat niet. Daarom is dit nog niet het antwoord.</p>'+wTable(M,[1,1.5,1,2],'O'),dur:7,
+    {uid:'rv-me-half',t:'5. Reken met een half: 1½ O₂',h:wEq(M,[1,1.5,1,2],1)+'<p>3 O = <b>1½</b> molecuul O<sub>2</sub>. Op papier mag je even een half gebruiken. Nu klopt alles.</p><p class="small">Een half molecuul bestaat niet. Daarom is dit nog niet het antwoord.</p>'+wTable(M,[1,1.5,1,2],'O'),dur:7,
      go:()=>wShow(M,[1,1,1,2],'Op papier: ½ O₂ is één O-atoom. Tekenen kan niet: een half molecuul bestaat niet.')},
-    s(M,[2,3,2,4],'6. Alles keer 2','<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen: 2, 3, 2 en 4.</p>',null,-1,'Alles keer 2: hele moleculen.'),
-    {t:'7. Controleer en kijk',h:wEq(M,[2,3,2,4])+'<p>2 C, 8 H en 8 O aan beide kanten. Kleiner kan niet.</p>'+wTable(M,[2,3,2,4]),dur:6,
+    s('rv-me-dubbel',M,[2,3,2,4],'6. Alles keer 2','<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen: 2, 3, 2 en 4.</p>',null,-1,'Alles keer 2: hele moleculen.'),
+    {uid:'rv-me-kijk',t:'7. Controleer en kijk',h:wEq(M,[2,3,2,4])+'<p>2 C, 8 H en 8 O aan beide kanten. Kleiner kan niet.</p>'+wTable(M,[2,3,2,4]),dur:6,
      go:tok=>{ wShow(M,[2,3,2,4],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
   ]},
   ];
@@ -1239,19 +1248,19 @@ function rlWalkSteps(rx){
   const draw=c=>c.map(x=>Number.isInteger(x)?x:Math.max(1,Math.floor(x)));
   const one=subs.map(()=>1), L0=sideCount(rx,one,'L'), R0=sideCount(rx,one,'R'), els=elementsOf(rx);
   const okEls=els.filter(e=>L0[e]===R0[e]), noEls=els.filter(e=>L0[e]!==R0[e]);
-  const st=(c,t,h,hi,newI,txt,extra={})=>Object.assign({t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,draw(c),txt)},extra);
+  const st=(uid,c,t,h,hi,newI,txt,extra={})=>Object.assign({uid,t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,draw(c),txt)},extra);
   const steps=[
-    st(one,'1. Schrijf de reactie in formules',`<p>${names(rx.L)} → ${names(rx.R)}. Elke stof begint met 1.</p>`,null,-1,'Nog zonder getallen.'),
-    st(one,'2. Tel per atoomsoort',`<p>${okEls.length?`${okEls.join(', ')} ${okEls.length>1?'kloppen':'klopt'} al. `:''}${noEls.length?`${noEls.join(', ')} ${noEls.length>1?'kloppen':'klopt'} nog niet.`:'Alles klopt al.'}</p>`,null,-1,'Tel de bolletjes per kleur.')];
+    st('rv-formules',one,'1. Schrijf de reactie in formules',`<p>${names(rx.L)} → ${names(rx.R)}. Elke stof begint met 1.</p>`,null,-1,'Nog zonder getallen.'),
+    st('rv-tellen',one,'2. Tel per atoomsoort',`<p>${okEls.length?`${okEls.join(', ')} ${okEls.length>1?'kloppen':'klopt'} al. `:''}${noEls.length?`${noEls.join(', ')} ${noEls.length>1?'kloppen':'klopt'} nog niet.`:'Alles klopt al.'}</p>`,null,-1,'Tel de bolletjes per kleur.')];
   let g=rlGreedy(rx); const redo=gg=>{ const seen=new Set(); let n=0; gg.moves.forEach(m=>{ if(seen.has(m.e)) n++; seen.add(m.e); }); return n; };
   if(!g.ok||redo(g)>2){ const a=rlAnchor(rx); if(a&&(!g.ok||redo(a)<redo(g))) g=a; }
   if(redo(g)>2) g={ok:false,moves:[]};
   let k=3;
   if(!g.ok){
-    steps.push(st(rx.sol,`${k++}. Deze reactie is lastig`,'<p>Met het stappenplan kom je hier niet makkelijk uit. Probeer verschillende getallen en tel na elke verandering opnieuw. Zo klopt hij:</p>',null,rx.sol.map((_,i)=>i),'Kloppend!'));
+    steps.push(st('rv-lastig',rx.sol,`${k++}. Deze reactie is lastig`,'<p>Met het stappenplan kom je hier niet makkelijk uit. Probeer verschillende getallen en tel na elke verandering opnieuw. Zo klopt hij:</p>',null,rx.sol.map((_,i)=>i),'Kloppend!'));
   } else {
     const seen=new Set(); let first=true;
-    if(g.anchor!=null) steps.push(st(subs.map(()=>1),`${k++}. Begin bij de grootste stof`,`<p>Bij deze reactie loopt het gewone stappenplan in rondjes. Daarom een andere aanpak: zet een <b>1</b> vóór de grootste stof, ${fmt(subs[g.anchor].f)}. Maak daarna de andere stoffen één voor één kloppend.</p>`,null,g.anchor,'Begin bij de grootste stof.'));
+    if(g.anchor!=null) steps.push(st('rv-grootste',subs.map(()=>1),`${k++}. Begin bij de grootste stof`,`<p>Bij deze reactie loopt het gewone stappenplan in rondjes. Daarom een andere aanpak: zet een <b>1</b> vóór de grootste stof, ${fmt(subs[g.anchor].f)}. Maak daarna de andere stoffen één voor één kloppend.</p>`,null,g.anchor,'Begin bij de grootste stof.'));
     const inL=e=>rx.L.filter(t=>parseFormula(t.f)[e]).length, inR=e=>rx.R.filter(t=>parseFormula(t.f)[e]).length;
     g.moves.forEach(m=>{
       const {e,i,c,before}=m, f=fmt(subs[i].f), side=i<nL?'vóór':'na', La=sideCount(rx,c,'L')[e], Ra=sideCount(rx,c,'R')[e];
@@ -1266,18 +1275,19 @@ function rlWalkSteps(rx){
       if(m.half){ title+=': reken met een half';
         h+=`<p>${f} geeft ${e}-atomen per ${P[i][e]}. Met hele moleculen lukt het niet. Gebruik even een half: <b>${nf(c[i])} ${f}</b>. Een half ${f} is één ${e}-atoom.</p>`; }
       else h+=`<p>Zet ${c[i]===2?'een 2':'een '+c[i]} vóór ${f} (${side} de pijl).${La===Ra?` Dan heb je aan beide kanten ${nf(La)} ${e}.`:` Nu zijn het er ${nf(La)} tegen ${nf(Ra)}: tel straks opnieuw.`}</p>`;
-      steps.push(st(c,`${k++}. ${title}`,h,e,i,m.half?'Op papier: een half. Tekenen kan niet: een half molecuul bestaat niet.':`${e}: ${nf(La)} en ${nf(Ra)}.`,m.half?{dur:7}:{}));
+      const uid=m.half&&subs[i].f==='O2'?'rv-me-half':seen.has(e)?'rv-al-opnieuw':!m.half&&subs[i].f==='O2'&&noEls.length>1?'rv-zuurstof':e==='H'?'rv-waterstof':'rv-al-begin';
+      steps.push(st(uid,c,`${k++}. ${title}`,h,e,i,m.half?'Op papier: een half. Tekenen kan niet: een half molecuul bestaat niet.':`${e}: ${nf(La)} en ${nf(Ra)}.`,m.half?{dur:7}:{}));
       seen.add(e); first=false;
     });
     let c=g.c;
     if(c.some(x=>!Number.isInteger(x))){ c=c.map(x=>x*2);
-      steps.push(st(c,`${k++}. Alles keer 2`,'<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen.</p>',null,c.map((_,i)=>i),'Alles keer 2: hele moleculen.')); }
+      steps.push(st('rv-me-dubbel',c,`${k++}. Alles keer 2`,'<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen.</p>',null,c.map((_,i)=>i),'Alles keer 2: hele moleculen.')); }
     const gg=gcdAll(c);
     if(gg>1){ c=c.map(x=>x/gg);
-      steps.push(st(c,`${k++}. Maak de getallen kleiner`,`<p>Alle getallen zijn deelbaar door ${gg}. Deel ze allemaal door ${gg}.</p>`,null,c.map((_,i)=>i),'Zo klein mogelijk.')); }
+      steps.push(st('rv-kleiner',c,`${k++}. Maak de getallen kleiner`,`<p>Alle getallen zijn deelbaar door ${gg}. Deel ze allemaal door ${gg}.</p>`,null,c.map((_,i)=>i),'Zo klein mogelijk.')); }
   }
   const fin=rx.sol;
-  steps.push({t:`${k}. Controleer en kijk`,h:wEq(rx,fin)+'<p>Tel opnieuw: van elke atoomsoort zijn er vóór en na de pijl evenveel. Een 1 schrijf je niet op.</p>'+wTable(rx,fin),dur:6,
+  steps.push({uid:'rv-controle',t:`${k}. Controleer en kijk`,h:wEq(rx,fin)+'<p>Tel opnieuw: van elke atoomsoort zijn er vóór en na de pijl evenveel. Een 1 schrijf je niet op.</p>'+wTable(rx,fin),dur:6,
     go:tok=>{ wShow(rx,fin,'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }});
   return steps;
 }
@@ -1299,8 +1309,9 @@ st.addEventListener('dragleave',()=>st.classList.remove('drop'));
 st.addEventListener('drop',e=>{ e.preventDefault(); st.classList.remove('drop'); const i=+e.dataTransfer.getData('text/plain'); if(!isNaN(i)) changeCoef(i,+1); });
 
 Stage.init();
+const terugBij=UitlegHulp.hervat(); if(terugBij) tab='uitleg';   // terug van een ander lab
 document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+tab));
-render();
+render(); if(terugBij) WALK.naar(terugBij);
 let startMode='2d'; try{ if(localStorage.getItem('reactielab-modus')==='3d') startMode='3d'; }catch(e){}
 Stage.setMode(startMode);
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{Stage.play(()=>updatePlayBtn());}};

@@ -35,60 +35,6 @@ const som8 = (k) => { let v = ''; for(let i = 1; i <= 6; i++) for(let j = 1; j <
 export default {
  // ---- Tabellen ----
  // ---- Assenstelsel en grafieken ----
- 'rk.b.005': [
-  {items:[tekst('v','6 stappen tot minstens 120'), graf({minx:0, maxx:5, maxy:120, stapy:120, labelsx:false, labelsy:false})]},
-  {items:[tekst('v','6 stappen tot minstens 120'), graf({minx:0, maxx:5, maxy:120, stapy:20, labelsx:false, labelsy:false})]},
-  {items:[tekst('v','120 : 6 = 20 per stap'), graf({minx:0, maxx:5, maxy:120, stapy:20, labelsx:false})]},
-  {items:[tekst('v','0, 20, 40 … 120: past precies'), graf({minx:0, maxx:5, maxy:120, stapy:20, labelsx:false}), rechts('stap 20', {nadruk:true})]}
- ],
- 'rk.b.006': [
-  {items:[tekst('v','Welke coördinaten heeft P?'), graf({minx:0, maxx:6, maxy:5, punten:[{x:4,y:2,t:'P'}]})]},
-  {items:[tekst('v','Eerst x: recht naar beneden, x = 4'), graf({minx:0, maxx:6, maxy:5, punten:[{x:4,y:2,t:'P'}], reeksen:[{punten:[[4,2],[4,0]], nadruk:true}]})]},
-  {items:[tekst('v','Dan y: naar links, y = 2'), graf({minx:0, maxx:6, maxy:5, punten:[{x:4,y:2,t:'P'}], reeksen:[{punten:[[4,0],[4,2],[0,2]], nadruk:true}]})]},
-  {items:[tekst('v','P = (4; 2)'), graf({minx:0, maxx:6, maxy:5, punten:[{x:4,y:2,t:'P(4; 2)'}], lezen:[{x:4,y:2}]})]}
- ],
- 'c.point': [
-  {items:[tekst('v','Zet het punt (5; 3)'), graf({minx:0, maxx:7, maxy:5, punten:[{x:0,y:0,t:'start',onder:true}]})]},
-  {items:[tekst('v','Begin bij (0; 0)'), graf({minx:0, maxx:7, maxy:5, punten:[{x:0,y:0,t:'start',onder:true}]})]},
-  {items:[tekst('v','5 stappen naar rechts'), graf({minx:0, maxx:7, maxy:5, reeksen:[{punten:[[0,0],[5,0]], nadruk:true}]})]},
-  {items:[tekst('v','3 stappen omhoog: (5; 3)'), graf({minx:0, maxx:7, maxy:5, reeksen:[{punten:[[0,0],[5,0],[5,3]], nadruk:true}], punten:[{x:5,y:3,t:'(5; 3)'}]})]}
- ],
- 'c.interpret': [
-  {items:[tekst('v','Wat is y bij x = 4?'), graf({minx:0, maxx:6, miny:-4, maxy:8, stapy:2, reeksen:[{punten:[[0,-4],[6,8]]}]})]},
-  {items:[tekst('v','Zoek x = 4 op de x-as'), graf({minx:0, maxx:6, miny:-4, maxy:8, stapy:2, reeksen:[{punten:[[0,-4],[6,8]]}], punten:[{x:4,y:0}]})]},
-  {items:[tekst('v','Recht omhoog tot de grafiek'), graf({minx:0, maxx:6, miny:-4, maxy:8, stapy:2, reeksen:[{punten:[[0,-4],[6,8]]},{punten:[[4,0],[4,4]], nadruk:true}]})]},
-  {items:[tekst('v','Naar links: y = 4'), graf({minx:0, maxx:6, miny:-4, maxy:8, stapy:2, reeksen:[{punten:[[0,-4],[6,8]]}], lezen:[{x:4,y:4,t:'y = 4'}]})]}
- ],
- 'rk.b.011': [
-  {items:[tekst('v','Hoogste punt tussen x = 8 en x = 20?'), graf({minx:0, maxx:24, maxy:16, stapx:4, stapy:4, reeksen:[{punten:heuvel}]})]},
-  {items:[tekst('v','Kijk alleen tussen 8 en 20'), graf({minx:0, maxx:24, maxy:16, stapx:4, stapy:4, reeksen:[{punten:heuvel},{punten:[[8,6],[12,9],[15,14],[20,8]], nadruk:true}]})]},
-  {items:[tekst('v','Het hoogste punt in dat stuk'), graf({minx:0, maxx:24, maxy:16, stapx:4, stapy:4, reeksen:[{punten:heuvel},{punten:[[8,6],[12,9],[15,14],[20,8]], nadruk:true}], punten:[{x:15,y:14}]})]},
-  {items:[tekst('v','Lees y af: 14'), graf({minx:0, maxx:24, maxy:16, stapx:4, stapy:4, reeksen:[{punten:heuvel}], lezen:[{x:15,y:14,t:'14'}]})]}
- ],
- 'rk.b.012': [
-  {items:[tekst('v','Een grafiek die zich herhaalt'), graf({minx:0, maxx:12, maxy:6, stapx:2, reeksen:[{punten:golf}]})]},
-  {items:[tekst('v','De toppen herhalen zich'), graf({minx:0, maxx:12, maxy:6, stapx:2, reeksen:[{punten:golf}], punten:[{x:2,y:5},{x:6,y:5},{x:10,y:5}]})]},
-  {items:[tekst('v','Van 2 tot 6 is 4, van 6 tot 10 ook'), graf({minx:0, maxx:12, maxy:6, stapx:2, reeksen:[{punten:golf},{punten:[[2,5.6],[6,5.6]], nadruk:true},{punten:[[6,5.8],[10,5.8]], nadruk:true}], punten:[{x:2,y:5},{x:6,y:5},{x:10,y:5}]})]},
-  {items:[tekst('v','De periode is 4'), graf({minx:0, maxx:12, maxy:6, stapx:2, reeksen:[{punten:golf},{punten:[[2,5.6],[6,5.6]], nadruk:true}], punten:[{x:4,y:5.6,t:'4'}]})]}
- ],
- 'rk.b.013': [
-  {items:[tekst('v','Van (12; 30) naar (20; 18)'), graf({minx:8, maxx:24, maxy:36, stapx:4, stapy:6, reeksen:[{punten:[[8,36],[12,30],[20,18],[24,12]]}], punten:[{x:12,y:30,t:'(12; 30)'},{x:20,y:18,t:'(20; 18)'}]})]},
-  {items:[tekst('v','Verandering y: 18 − 30 = −12'), graf({minx:8, maxx:24, maxy:36, stapx:4, stapy:6, reeksen:[{punten:[[8,36],[12,30],[20,18],[24,12]]},{punten:[[20,30],[20,18]], nadruk:true}], punten:[{x:12,y:30},{x:20,y:18}]}), rechts('−12', {x:540})]},
-  {items:[tekst('v','Lengte interval: 20 − 12 = 8'), graf({minx:8, maxx:24, maxy:36, stapx:4, stapy:6, reeksen:[{punten:[[8,36],[12,30],[20,18],[24,12]]},{punten:[[12,30],[20,30],[20,18]], nadruk:true}], punten:[{x:12,y:30},{x:20,y:18}]}), rechts('8', {x:540})]},
-  {items:[tekst('v','Per eenheid: −12 : 8 = −1,5'), graf({minx:8, maxx:24, maxy:36, stapx:4, stapy:6, reeksen:[{punten:[[8,36],[12,30],[20,18],[24,12]]}], punten:[{x:12,y:30},{x:20,y:18}]}), rechts('−1,5', {x:540, nadruk:true})]}
- ],
- 'rk.b.019': [
-  {items:[tekst('v','Een beweging die zich herhaalt'), graf({minx:0, maxx:20, maxy:14, stapx:4, stapy:2, xnaam:'s', ynaam:'dm', reeksen:[{punten:golf2}]})]},
-  {items:[tekst('v','Twee toppen: bij 4 s en bij 16 s'), graf({minx:0, maxx:20, maxy:14, stapx:4, stapy:2, xnaam:'s', ynaam:'dm', reeksen:[{punten:golf2}], punten:[{x:4,y:12},{x:16,y:12}]})]},
-  {items:[tekst('v','Periode: 16 − 4 = 12 s'), graf({minx:0, maxx:20, maxy:14, stapx:4, stapy:2, xnaam:'s', ynaam:'dm', reeksen:[{punten:golf2},{punten:[[4,13],[16,13]], nadruk:true}], punten:[{x:10,y:13,t:'12 s'}]})]},
-  {items:[tekst('v','Amplitude: (12 − 4) : 2 = 4 dm'), graf({minx:0, maxx:20, maxy:14, stapx:4, stapy:2, xnaam:'s', ynaam:'dm', reeksen:[{punten:golf2},{punten:[[0,8],[20,8]], stippel:true},{punten:[[4,8],[4,12]], nadruk:true}], punten:[{x:4,y:12},{x:10,y:4}]}), rechts('4 dm', {x:540, nadruk:true})]}
- ],
- 'rk.b.022': [
-  {items:[tekst('v','Temperatuur gemeten elk uur'), graf({minx:9, maxx:12, maxy:20, stapy:4, xlabels:tijdas, reeksen:[{punten:temp, stippen:true}]})]},
-  {items:[tekst('v','10.00 uur: 12 °C, 11.00 uur: 16 °C'), graf({minx:9, maxx:12, maxy:20, stapy:4, xlabels:tijdas, reeksen:[{punten:temp, stippen:true}], lezen:[{x:10,y:12,t:'12'},{x:11,y:16,t:'16'}]})]},
-  {items:[tekst('v','Toename: 16 − 12 = 4 °C'), graf({minx:9, maxx:12, maxy:20, stapy:4, xlabels:tijdas, reeksen:[{punten:temp, stippen:true},{punten:[[10,12],[11,16]], nadruk:true}]}), rechts('+4 °C', {x:540})]},
-  {items:[tekst('v','10.30 uur: ongeveer 14 °C (schatting)'), graf({minx:9, maxx:12, maxy:20, stapy:4, xlabels:tijdas, reeksen:[{punten:temp, stippen:true}], lezen:[{x:10.5,y:14,t:'≈ 14'}]})]}
- ],
  // ---- Formules ----
  // ---- Groei ----
  // ---- Vergelijkingen ----
@@ -156,22 +102,4 @@ export default {
   {items:[tekst('v','Niet: iets over de hele school'), tabel(['vervoer','aantal'], [['fiets','18'],['bus','5'],['lopen','2']], {x:140, cel:100}), onder('a','✗ "de meeste leerlingen van de school"')]}
  ],
  // ---- Kans ----
- 'rk.b.030': [
-  {items:[tekst('v','12 knikkers, 3 zijn rood'), {soort:'rooster', id:'r', x:180, y:70, rijen:2, kolommen:6, cel:40, vorm:'rond', gekleurd:3}]},
-  {items:[tekst('v','Gunstig 3, mogelijk 12'), {soort:'rooster', id:'r', x:180, y:70, rijen:2, kolommen:6, cel:40, vorm:'rond', gekleurd:3}, onder('a','3 gunstig van 12 mogelijk')]},
-  {items:[tekst('v','Kans = 3/12 = 1/4'), {soort:'rooster', id:'r', x:180, y:70, rijen:2, kolommen:6, cel:40, vorm:'rond', gekleurd:3}, {soort:'breuk', id:'b', x:500, y:110, teller:'1', noemer:'4'}]},
-  {items:[tekst('v','1/4 = 0,25 = 25%'), {soort:'rooster', id:'r', x:180, y:70, rijen:2, kolommen:6, cel:40, vorm:'rond', gekleurd:3}, rechts('25%', {nadruk:true, grootte:30})]}
- ],
- 'rk.b.031': [
-  {items:[tekst('v','Twee dobbelstenen: som 8?'), {soort:'rooster', id:'r', x:180, y:52, rijen:6, kolommen:6, cel:28, vormen:som8(false)}]},
-  {items:[tekst('v','6 × 6 = 36 uitkomsten'), {soort:'rooster', id:'r', x:180, y:52, rijen:6, kolommen:6, cel:28, vormen:som8(false), rijlabels:true}, rechts('36', {x:480})]},
-  {items:[tekst('v','Som 8: (2,6) (3,5) (4,4) (5,3) (6,2)'), {soort:'rooster', id:'r', x:180, y:52, rijen:6, kolommen:6, cel:28, vormen:som8(true), rijlabels:true}, rechts('5 keer', {x:480})]},
-  {items:[tekst('v','Kans = 5/36'), {soort:'rooster', id:'r', x:180, y:52, rijen:6, kolommen:6, cel:28, vormen:som8(true), rijlabels:true}, {soort:'breuk', id:'b', x:480, y:120, teller:'5', noemer:'36'}]}
- ],
- 'rk.b.032': [
-  {items:[tekst('v','Rad met 4 vakken: € 0, € 0, € 2, € 10'), ...rad(), bord(['€ 0', '€ 0', '€ 2', '€ 10'], 4, {x:440, y:70, grootte:20, afstand:30})]},
-  {items:[tekst('v','Elk vak heeft kans 1/4'), ...rad(1), bord(['€ 0  · 1/4', '€ 0  · 1/4', '€ 2  · 1/4', '€ 10 · 1/4'], 4, {x:440, y:70, grootte:20, afstand:30})]},
-  {items:[tekst('v','0 + 0 + 0,50 + 2,50'), ...rad(), bord(['0 × 1/4 = 0', '0 × 1/4 = 0', '2 × 1/4 = 0,50', '10 × 1/4 = 2,50'], 4, {x:440, y:70, grootte:20, afstand:30})]},
-  {items:[tekst('v','Gemiddeld € 3 per draai'), ...rad(), bord(['0 + 0 + 0,50 + 2,50', ['= ','€ 3',' per draai']], 2, {x:440, y:110, grootte:22, afstand:36})]}
- ]
 };
