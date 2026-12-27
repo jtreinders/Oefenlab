@@ -1,6 +1,14 @@
 /* Chemie van het leven — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { potloodAnimatie } from './potloden.js';
+import { snoerAnimatie } from './telefoonsnoer.js';
+
+/* Animaties (issue #2266). Dezelfde vergelijkingen als in de hulpteksten hieronder. */
+potloodAnimatie('potloden');
+snoerAnimatie('snoer-vouwen', { soort: 'vouwen' });
+snoerAnimatie('snoer-los', { soort: 'denatureren' });
+
 export const HULP = {
   'b-vet': {
     snap: `<p>Zie glycerol als een kapstok met drie haken. Elke haak is een OH-groep. Aan elke haak hang je één vetzuur. Per haak ontstaat één esterbinding en komt één H₂O vrij.</p>
@@ -16,7 +24,8 @@ export const HULP = {
     snap: `<p>Je kunt aan de formule zien hoeveel C=C er is. Neem arachidonzuur, C₁₉H₃₁COOH.</p>
 <ol><li>Kijk alleen naar de staart: 19 C en 31 H.</li><li>Hoeveel H zou er zitten als de staart vol was? 2 × 19 + 1 = 39.</li><li>Er missen 39 − 31 = 8 H.</li><li>Elke C=C kost 2 H. Dus zijn er 4 dubbele bindingen.</li></ol>
 <p>Verzadigd betekent: vol. Er kan geen H meer bij.</p>
-<p>Waarom maakt een knik het vet vloeibaar? Rechte staarten liggen als potloden in een doos. Geknikte staarten passen niet goed. Ze raken elkaar op minder plekken en laten makkelijker los.</p>`,
+<p>Waarom maakt een knik het vet vloeibaar? Rechte staarten liggen als potloden in een doos. Geknikte staarten passen niet goed. Ze raken elkaar op minder plekken en laten makkelijker los.</p>
+<div data-uh-anim="potloden"></div>`,
     meer: `<p>Op verpakkingen lees je <b>omega-3</b>. Dat getal vertelt waar de laatste C=C zit, geteld vanaf het uiteinde met CH₃. Bij omega-3 begint hij bij het derde C-atoom. Je lichaam kan op die plek zelf geen dubbele binding maken. Daarom moet je omega-3-vetzuren eten.</p>
 <p>Een dubbele binding kan ook <b>trans</b> zijn. De staart blijft dan bijna recht. Een transvet gedraagt zich daardoor als een verzadigd vet en is ongezond voor hart en vaten. In melk en vlees van koeien zit er van nature een klein beetje van.</p>`,
     voorkennis: [{ naar: '../naamgeving/index.html', tekst: 'Organische naamgeving', waarom: 'Daar staat wat cis en trans betekenen.' }]
@@ -71,6 +80,7 @@ export const HULP = {
   'b-vouwen': {
     snap: `<p>Denk aan een telefoonsnoer.</p>
 <ul><li>De draad zelf is de keten.</li><li>De krul in de draad is de <b>secundaire</b> structuur.</li><li>Ligt het krullende snoer in een knoedel op tafel, dan is die knoedel de <b>tertiaire</b> structuur.</li></ul>
+<div data-uh-anim="snoer-vouwen"></div>
 <p>Het struikelpunt is wat de vorm vasthoudt. Vraag je af welke delen elkaar aantrekken:</p>
 <ul><li>C=O en N–H uit de <b>hoofdketen</b>: die zitten in elk aminozuur. Daardoor is het patroon zo regelmatig.</li><li><b>Zijgroepen</b> R: die verschillen per aminozuur. Daardoor heeft elk eiwit zijn eigen knoedel.</li></ul>`,
     meer: `<p>De belangrijkste hulp bij het vouwen komt van het water eromheen. Apolaire zijgroepen passen slecht bij water. Ze komen binnenin terecht, tegen elkaar aan. Polaire en geladen zijgroepen blijven aan de buitenkant. In een celmembraan is het andersom: daar zitten de apolaire groepen juist buiten.</p>
@@ -82,6 +92,7 @@ export const HULP = {
     snap: `<p>Kook een ei. Het wit wordt van doorzichtig vloeibaar naar wit en vast. Er is niets bij gekomen en niets weg. Alleen de vorm van de eiwitten is veranderd.</p>
 <p>Bindingen zijn niet allemaal even sterk:</p>
 <ul><li>De keten hangt aan elkaar met atoombindingen. Kokend water is niet heet genoeg om die te breken.</li><li>De vouwing hangt aan veel zwakke bindingen. Die laten bij verhitten los.</li></ul>
+<div data-uh-anim="snoer-los"></div>
 <p>De losse ketens raken daarna in elkaar verward. Daarom wordt een gekookt ei niet meer vloeibaar als je het afkoelt.</p>`,
     meer: `<p>Waarom werkt zuur ook? H⁺ bindt aan geladen zijgroepen. –COO⁻ wordt –COOH en verliest zijn lading. De aantrekking met een positieve groep valt weg en de vouwing gaat los. Zo wordt melk dik als hij zuur wordt.</p>
 <p>Bij een permanent gebruikt de kapper dit met opzet. Een middel breekt de zwavelbruggen in het haar. Het haar gaat om rollers. Een tweede middel maakt nieuwe zwavelbruggen, op andere plekken. De krul zit vast tot het haar is uitgegroeid.</p>`,
