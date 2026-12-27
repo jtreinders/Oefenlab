@@ -234,6 +234,21 @@ test('omtrek, oppervlakte en cirkel: vakjes tellen en randen meten', () => {
  const b = A('rk-boterham'); gelijk(vlak(item(b[2], 'd1').punten), vlak(item(b[3], 'd1').punten), 'boterham');
 });
 
+test('inhoud en ruimtefiguren: blokken, plakken en vlakken kloppen', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`);
+ const vlak = p => Math.abs(p.reduce((t, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return t + x * b - a * y; }, 0)) / 2, breed = it => it.punten[1][0] - it.punten[0][0], hoog = it => it.punten[1][1] - it.punten[2][1];
+ assert.equal(n(B('rk.m.017')[1], /^k\dv$/), 10); assert.equal(n(B('rk.m.017')[3], /^s\dv$/), 2); gelijk(breed(item(B('rk.m.017')[0], 'dv')) / hoog(item(B('rk.m.017')[0], 'dv')), 2.5 / 2, 'balk');
+ [0, 3].forEach(i => assert.equal(n(B('rk.m.018')[i], /^t\d/), 6)); const t = item(B('rk.m.018')[1], 't0').punten; gelijk((t[1][0] - t[0][0]) / (t[0][1] - t[2][1]), 5 / 3, 'driehoek');
+ assert.deepEqual([n(B('rk.m.019')[1], /^u\d/), n(B('rk.m.019')[2], /^w\d/)], [6, 6]); gelijk(vlak(item(B('rk.m.019')[0], 'gv').punten) / vlak(item(B('rk.m.019')[0], 'kv').punten), 16 / 4, 'kubussen'); gelijk(vlak(item(B('rk.m.019')[3], 'vl').punten), vlak(item(B('rk.m.019')[3], 'kb').punten), 'plek onder de kleine kubus');
+ const k = item(B('rk.m.040')[0], 'kl').punten; gelijk((k[0][1] - k[1][1]) / (k[2][0] - k[1][0]), 8 / 3, 'kegel'); assert.equal(n(B('rk.m.040')[3], /^p\d/), 3);
+ B('rk.m.031').slice(1).forEach((s, i) => assert.deepEqual([n(s, /^p0-/), n(s, /^p1-/)], [3, i ? 2 : 0])); assert.deepEqual(['a', 'b', 'c'].map(q => n(B('rk.m.031')[0], new RegExp(`^${q}\\dv$`))), [3, 1, 2]);
+ // De uitslag heeft 6 vlakken. Dicht hebben ze alle zes een andere plek.
+ B('rk.m.032').forEach(s => assert.equal(n(s, /^[a-f]$/), 6)); const plek = B('rk.m.032')[4].items.filter(it => /^[a-f]$/.test(it.id)).map(it => it.punten.map(p => p.map(Math.round).join()).sort().join(' ')); assert.equal(new Set(plek).size, 6);
+ const mis = A('rk-vouw-mislukt')[3], pl = id => item(mis, id).punten.map(p => p.map(Math.round).join()).sort().join(' '); assert.equal(pl('D'), pl('C'));
+ assert.deepEqual(A('rk-suikerklontjes').map(s => n(s, /^k\d+v$/)), [5, 15, 30, 30]); assert.equal(n(A('rk-sneetjes')[3], /^p\dv$/), 10);
+ gelijk(A('rk-cadeau')[2].items.filter(it => /^u/.test(it.id)).reduce((q, it) => q + it.b * it.h, 0) / 26 ** 2, 22, 'papier');
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

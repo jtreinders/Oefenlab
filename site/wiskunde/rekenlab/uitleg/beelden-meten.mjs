@@ -38,49 +38,7 @@ export default {
  // ---- Omtrek en oppervlakte ----
  // ---- Cirkel ----
  // ---- Inhoud en oppervlak ----
- 'rk.m.017': [
-  {items:[tekst('v','Een bak van 10 L, 2,5 dm lang, 2 dm hoog'), {soort:'blok', id:'b', x:120, y:200, l:125, h:100, d:100, labels:[L(182, 222, '2,5 dm'), L(100, 154, '2 dm'), L(280, 160, '?')]}]},
-  {items:[tekst('v','10 L = 10 dm³'), {soort:'blok', id:'b', x:120, y:200, l:125, h:100, d:100, labels:[L(182, 222, '2,5 dm'), L(100, 154, '2 dm'), L(280, 160, '?')]}, {soort:'tekst', id:'z', x:450, y:140, t:'10 dm³', vet:true}]},
-  {items:[tekst('v','Lengte × hoogte = 2,5 × 2 = 5 dm²'), {soort:'blok', id:'b', x:120, y:200, l:125, h:100, d:100, nadruk:'voor', labels:[L(182, 222, '2,5 dm'), L(100, 154, '2 dm'), L(182, 156, '5 dm²', true), L(280, 160, '?')]}, {soort:'tekst', id:'z', x:450, y:140, t:'10 dm³', vet:true}]},
-  {items:[tekst('v','Breedte = 10 : 5 = 2 dm'), {soort:'blok', id:'b', x:120, y:200, l:125, h:100, d:100, labels:[L(182, 222, '2,5 dm'), L(100, 154, '2 dm'), L(290, 160, '2 dm', true)]}, {soort:'tekst', id:'z', x:450, y:140, t:'10 : 5 = 2', vet:true}]}
- ],
- 'rk.m.018': [
-  {items:[tekst('v','Prisma: driehoek 5 bij 3, lengte 6'), vh('d', [[100,200],[200,200],[100,140]], [L(150, 222, '5'), L(84, 174, '3')]), {soort:'lijnen', id:'n', lijnen:[{x1:100,y1:200,x2:280,y2:92},{x1:200,y1:200,x2:380,y2:92},{x1:100,y1:140,x2:280,y2:32},{x1:280,y1:92,x2:380,y2:92},{x1:380,y1:92,x2:280,y2:32},{x1:280,y1:32,x2:280,y2:92,stippel:true}], labels:[L(316, 160, '6')]}]},
-  {items:[tekst('v','Grondvlak: 5 × 3 : 2 = 7,5 cm²'), vh('d', [[100,200],[200,200],[100,140]], [L(150, 222, '5'), L(84, 174, '3'), L(126, 188, '7,5', true)]), {soort:'lijnen', id:'n', lijnen:[{x1:100,y1:200,x2:280,y2:92},{x1:200,y1:200,x2:380,y2:92},{x1:100,y1:140,x2:280,y2:32},{x1:280,y1:92,x2:380,y2:92},{x1:380,y1:92,x2:280,y2:32},{x1:280,y1:32,x2:280,y2:92,stippel:true}], labels:[L(316, 160, '6')]}]},
-  {items:[tekst('v','Inhoud: 7,5 × 6 = 45 cm³'), vh('d', [[100,200],[200,200],[100,140]], [L(126, 188, '7,5')]), {soort:'lijnen', id:'n', lijnen:[{x1:100,y1:200,x2:280,y2:92},{x1:200,y1:200,x2:380,y2:92},{x1:100,y1:140,x2:280,y2:32},{x1:280,y1:92,x2:380,y2:92},{x1:380,y1:92,x2:280,y2:32},{x1:280,y1:32,x2:280,y2:92,stippel:true}], labels:[L(316, 160, '6')]}, {soort:'tekst', id:'z', x:490, y:140, t:'45 cm³', vet:true, nadruk:true}]},
-  {items:[tekst('v','Samengesteld: 140 + 18 = 158 cm³'), {soort:'blok', id:'a', x:100, y:200, l:140, h:100, d:60, labels:[L(170, 160, 'A: 140')]}, {soort:'blok', id:'c', x:240, y:200, l:120, h:20, d:40, labels:[L(300, 194, 'B: 18')]}, {soort:'tekst', id:'z', x:490, y:140, t:'158 cm³', vet:true, nadruk:true}]}
- ],
- 'rk.m.019': [
-  {items:[tekst('v','Balk van 6 bij 5 bij 4 cm'), {soort:'blok', id:'b', x:120, y:200, l:120, h:80, d:100, labels:[L(180, 222, '6'), L(104, 164, '4'), L(286, 196, '5')]}]},
-  {items:[tekst('v','Voor en achter: 6 × 4 = 24 cm²'), {soort:'blok', id:'b', x:120, y:200, l:120, h:80, d:100, nadruk:'voor', labels:[L(180, 222, '6'), L(104, 164, '4'), L(286, 196, '5'), L(180, 166, '24', true)]}, bord(['2 × 24'], 1, {x:470, y:100, grootte:22})]},
-  {items:[tekst('v','Boven en onder 30, zijkanten 20'), {soort:'blok', id:'b', x:120, y:200, l:120, h:80, d:100, nadruk:'boven zij', labels:[L(180, 222, '6'), L(104, 164, '4'), L(286, 196, '5'), L(210, 112, '30', true), L(270, 150, '20', true)]}, bord(['2 × 24', '2 × 30', '2 × 20'], 3, {x:470, y:80, grootte:22})]},
-  {items:[tekst('v','2 × (24 + 30 + 20) = 148 cm²'), {soort:'blok', id:'b', x:120, y:200, l:120, h:80, d:100, labels:[L(180, 222, '6'), L(104, 164, '4'), L(286, 196, '5')]}, bord(['2 × 24', '2 × 30', '2 × 20', ['= ','148 cm²','']], 4, {x:470, y:70, grootte:22})]}
- ],
- 'rk.m.040': [
-  {items:[tekst('v','Cilinder: straal 5 cm, hoogte 4 cm'), {soort:'cilinder', id:'c', x:180, y:190, straal:90, h:72, labels:[L(225, 214, 'r = 5'), L(305, 158, 'h = 4')]}]},
-  {items:[tekst('v','Grondvlak: π × 5 × 5 ≈ 78,54 cm²'), {soort:'cilinder', id:'c', x:180, y:190, straal:90, h:72, nadruk:'grondvlak', labels:[L(225, 214, 'r = 5'), L(305, 158, 'h = 4')]}, {soort:'tekst', id:'z', x:450, y:130, t:'≈ 78,54 cm²', vet:true}]},
-  {items:[tekst('v','Inhoud: 78,54 × 4 ≈ 314,2 cm³'), {soort:'cilinder', id:'c', x:180, y:190, straal:90, h:72, labels:[L(225, 214, 'r = 5'), L(305, 158, 'h = 4')]}, {soort:'tekst', id:'z', x:450, y:130, t:'≈ 314,2 cm³', vet:true, nadruk:true}]},
-  {items:[tekst('v','Kegel: een derde, ≈ 104,7 cm³'), {soort:'cilinder', id:'c', x:150, y:190, straal:70, h:72, labels:[L(150, 104, '314,2')]}, {soort:'cilinder', id:'k', x:370, y:190, straal:70, h:72, kegel:true, labels:[L(370, 104, '104,7', true)]}, {soort:'tekst', id:'z', x:520, y:140, t:': 3', vet:true, nadruk:true}]}
- ],
  // ---- Ruimtefiguren ----
- 'rk.m.030': [
-  {items:[tekst('v','Welk lichaam is dit?'), {soort:'cilinder', id:'c', x:240, y:200, straal:70, h:130}]},
-  {items:[tekst('v','2 vlakke oppervlakken: de cirkels'), {soort:'cilinder', id:'c', x:240, y:200, straal:70, h:130, nadruk:'grondvlak'}, {soort:'tekst', id:'z', x:440, y:130, t:'2 vlak', vet:true}]},
-  {items:[tekst('v','1 gebogen oppervlak'), {soort:'cilinder', id:'c', x:240, y:200, straal:70, h:130, nadruk:'mantel'}, {soort:'tekst', id:'z', x:440, y:130, t:'1 gebogen', vet:true}]},
-  {items:[tekst('v','Dat is een cilinder'), {soort:'cilinder', id:'c', x:240, y:200, straal:70, h:130}, {soort:'tekst', id:'z', x:440, y:130, t:'cilinder', vet:true, nadruk:true}]}
- ],
- 'rk.m.031': [
-  {items:[tekst('v','Bovenaanzicht met aantallen blokjes'), tabel([], [['3','1'],['2','2']], {x:110, y:80, cel:60}), {soort:'tekst', id:'k', x:230, y:212, t:'kolom 1 · kolom 2', grootte:18}]},
-  {items:[tekst('v','Kolom 1: hoogste stapel is 3'), tabel([], [['3','1'],['2','2']], {x:110, y:80, cel:60, nadruk:0}), {soort:'rooster', id:'r', x:390, y:60, rijen:3, kolommen:2, cel:44, vormen:'v-v-v-', gekleurd:6}]},
-  {items:[tekst('v','Kolom 2: hoogste stapel is 2'), tabel([], [['3','1'],['2','2']], {x:110, y:80, cel:60, nadruk:1}), {soort:'rooster', id:'r', x:390, y:60, rijen:3, kolommen:2, cel:44, vormen:'v-vvvv', gekleurd:6}]},
-  {items:[tekst('v','Vooraanzicht: 3 hoog naast 2 hoog'), tabel([], [['3','1'],['2','2']], {x:110, y:80, cel:60}), {soort:'rooster', id:'r', x:390, y:60, rijen:3, kolommen:2, cel:44, vormen:'v-vvvv', gekleurd:6}, {soort:'tekst', id:'k', x:434, y:212, t:'vooraanzicht', grootte:18}]}
- ],
- 'rk.m.032': [
-  {items:[tekst('v','Is dit een kubusuitslag?'), {soort:'rooster', id:'u', x:180, y:60, rijen:3, kolommen:4, cel:50, vormen:'-v--vvvv-v--'}]},
-  {items:[tekst('v','Het tweede vierkant is de bodem'), {soort:'rooster', id:'u', x:180, y:60, rijen:3, kolommen:4, cel:50, vormen:'-v--vvvv-v--'}, vh('m', rechthoek(235, 115, 40, 40)), {soort:'tekst', id:'z', x:500, y:140, t:'bodem', vet:true, nadruk:true}]},
-  {items:[tekst('v','De rij en de twee losse vierkanten worden zijkanten'), {soort:'rooster', id:'u', x:180, y:60, rijen:3, kolommen:4, cel:50, vormen:'-v--vvvv-v--', gekleurd:0}, vh('m', rechthoek(235, 115, 40, 40)), {soort:'tekst', id:'z', x:500, y:140, t:'bodem', vet:true}, {soort:'lijnen', id:'n', lijnen:[{x1:185,y1:135,x2:225,y2:135,nadruk:true},{x1:285,y1:135,x2:375,y2:135,nadruk:true},{x1:255,y1:65,x2:255,y2:105,nadruk:true},{x1:255,y1:165,x2:255,y2:205,nadruk:true}]}]},
-  {items:[tekst('v','Niets dubbel: een kubusuitslag'), {soort:'rooster', id:'u', x:180, y:60, rijen:3, kolommen:4, cel:50, vormen:'-v--vvvv-v--', gekleurd:6}, {soort:'tekst', id:'z', x:490, y:140, t:'✓', grootte:44, vet:true}]}
- ],
  // ---- Lijnen, hoeken en figuren ----
  'rk.m.025': [
   {items:[tekst('v','Welke namen passen bij een vierkant?'), vh('v', rechthoek(80, 70, 130, 130))]},

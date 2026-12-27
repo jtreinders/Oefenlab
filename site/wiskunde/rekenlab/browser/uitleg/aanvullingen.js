@@ -96,16 +96,18 @@ export default {
  },
  'rk.m.019': {
   stappen: [
-   'Een balk heeft 6 vlakken: 3 paren van gelijke vlakken.',
-   'Voor en achter: 6 × 4 = 24 cm². Boven en onder: 6 × 5 = 30 cm². Zijkanten: 5 × 4 = 20 cm².',
-   'Buitenoppervlak: 2 × (24 + 30 + 20) = 148 cm².'
+   'Vouw de grote kubus open. Hij heeft 6 vlakken van 4 × 4 = 16 cm². Samen 96 cm².',
+   'Vouw de kleine kubus open: 6 vlakken van 2 × 2 = 4 cm². Samen 24 cm².',
+   'Lijm de kleine op de grote. De onderkant van de kleine zie je niet meer. De plek eronder ook niet. Dat is 2 × 4 = 8 cm².',
+   'Haal die eraf: 96 + 24 − 8 = 112 cm².'
   ]
  },
  'rk.m.040': {
   stappen: [
-   'Het grondvlak is een cirkel: π × 5 × 5 ≈ 78,54 cm².',
-   'Inhoud cilinder = grondvlak × hoogte = 78,54 × 4 ≈ 314,2 cm³.',
-   'Een kegel met hetzelfde grondvlak en dezelfde hoogte is een derde daarvan: ≈ 104,7 cm³.'
+   'Het grondvlak is een cirkel: π × 3 × 3 ≈ 28,3 cm².',
+   'Denk aan een cilinder met hetzelfde grondvlak en dezelfde hoogte. Inhoud: grondvlak × hoogte ≈ 226,2 cm³.',
+   'Vul de kegel met water en giet hem leeg in de cilinder. Na 3 keer is de cilinder vol.',
+   'De kegel is dus een derde: 226,2 : 3 ≈ 75,4 cm³. In één keer: 1/3 × π × 3² × 8.'
   ]
  },
  'rk.m.027': {

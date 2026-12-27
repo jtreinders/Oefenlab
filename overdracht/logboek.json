@@ -16182,5 +16182,25 @@
       "wiskunde/rekenlab/uitleg/beelden-vlak.mjs",
       "wiskunde/rekenlab/uitleg/hulp-animaties-vlak.mjs"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-9",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij inhoud en ruimtefiguren",
+    "omschrijving": "In Inhoud en buitenoppervlak en Ruimtefiguren zie je nu elke denkstap als bewegend beeld: een kubus vouwt zich dicht en drie kegels vullen een cilinder. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een brood in sneetjes of een klassenfoto.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2505
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-ruimte.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-ruimte.mjs"
+    ]
   }
 ]
