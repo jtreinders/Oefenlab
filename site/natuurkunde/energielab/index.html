@@ -398,7 +398,7 @@ const WALK=[
   {id:'groepen',t:'Groepen en zekeringen',min:'kb',p:'In de meterkast zitten groepen. Een groep kan bijvoorbeeld <b>16 A</b> aan. Zet je te veel tegelijk aan, dan wordt de stroom te groot en slaat de zekering door.',b:{scene:'huis',aan:['waterkoker','wasmachine','stofzuiger']}},
   {id:'rendement',t:'Rendement',p:'Het <b>rendement</b> η zegt welk deel nuttig is. Een elektromotor maakt van 1000 J er 800 J beweging van: η = 800 : 1000 × 100% = 80%.',b:{scene:'stroom',stroom:{...K.STROMEN[2],Ein:1000}}},
   {id:'spanning',t:'Spanning is energie per lading',min:'hv',p:'Een spanning van 1 V betekent: elke coulomb lading krijgt 1 J. <b>U = ΔE / Q</b>. Met I coulomb per seconde geeft dat P = U · I joule per seconde.',b:{scene:'kring',U:12,I:2,naam:'lampje',lading:true}},
-  {id:'wind',t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft twee keer zoveel wind acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
+  {id:'wind',t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft een twee keer zo hoge windsnelheid acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));

@@ -62,7 +62,9 @@ export const HULP = {
   'vierkante-meter': {
     snap: `<p>1 m is 100 cm. Waarom is 1 m² dan geen 100 cm²? Een vierkant is niet alleen 100 cm <b>breed</b>, maar ook 100 cm <b>hoog</b>.</p><div data-uh-anim="dr-meter"></div>`
   },
-  'oppervlakte-getal': { geen: 'twijfelpunt over de woorden "voor dezelfde kracht", voorgelegd aan JT (#2512); tot dan geen hulp' },
+  'oppervlakte-getal': {
+    snap: `<p>De oppervlakte verandert niet. Alleen de maat waarmee je telt. Met een <b>grote</b> maat heb je er weinig nodig, met een <b>kleine</b> maat veel.</p><p>Het is net als geld: één briefje van 10 euro is evenveel als 1000 centen. Het getal bij de grote eenheid is kleiner.</p>`
+  },
   'druk-getal': {
     snap: `<p>Het getal wordt groter, maar de druk niet. Je kijkt alleen naar een groter stuk. Stel: op <b>elke</b> cm² drukt 1 N. Hoeveel drukt er dan op een hele m²?</p><p>In 1 m² zitten 10 000 stukjes van 1 cm². Op elk stukje drukt 1 N. Samen is dat 10 000 N op 1 m², dus 10 000 Pa.</p>`
   },
