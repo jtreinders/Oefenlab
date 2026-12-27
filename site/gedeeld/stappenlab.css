@@ -1,0 +1,24 @@
+/* stappenlab.css – opmaak bij stappenlab.js, naast oefenlab.css en lab.css. */
+.stage{background:#fff;padding:6px}
+.stage>svg{width:100%;height:100%;display:block}
+.stage text{font-family:"Atkinson Hyperlegible",sans-serif}
+.stage [data-klik]{cursor:pointer}
+.stage [data-klik]:focus-visible{outline:3px solid var(--ol-ink,#16233b);outline-offset:2px}
+.stage [data-sleep]{cursor:grab;touch-action:none}
+.schuif{display:grid;gap:2px;margin:8px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif select{min-height:44px;font:inherit}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.status{width:100%;border-collapse:collapse;margin-top:8px}
+.status :is(td,th){padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.status th{color:var(--muted);width:55%;font-weight:400}
+.formule{font-size:1.15rem;font-weight:700;margin:6px 0}
+sub{line-height:0}
+@media (max-width:880px){
+  body.vraag-actief .stage,body.vrij-actief .stage{height:var(--beeldhoogte,262px);min-height:0}
+  body.vraag-actief .vbar{padding:2px 8px;border-top-width:1px}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:calc(var(--beeldhoogte,262px) + 65px)}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}

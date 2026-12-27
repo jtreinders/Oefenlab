@@ -1,0 +1,235 @@
+/* stappenlab.js – gedeelde motor voor labs met Vrij proberen, Uitleg en Oefenen (opbouw van Energie en vermogen, Warmte en Drijven).
+
+   Een lab levert zijn eigen rekenkern, beeld, uitlegstappen en hulpteksten. Deze motor regelt wat in elk lab hetzelfde is:
+   tabbladen, niveau, leerpad, rondes van 6 vragen met minder of meer hulp, stap-voor-stap-uitleg, pauze en bewaren.
+
+   Gebruik (zie natuurkunde/schakelingen-berekenen/index.html voor de vaste html eromheen):
+     import {startLab} from '../../gedeeld/stappenlab.js';
+     startLab({
+       app: 'naam',                    // voorvoegsel in localStorage
+       kern: K,                        // NIVEAUS, vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
+       walk: WALK,                     // [{id, t, p, b: beeld, min?, voor?: [niveaus]}]; p mag een functie van het niveau zijn
+       hulp: HULP,                     // teksten voor gedeeld/uitleghulp.js
+       teken: (B, niv) => ({vast, los, label, legenda}),   // los(t) is optioneel: de bewegende laag, t in seconden
+       vrij: {scenes, begin, bediening, toestand},         // zie hieronder
+       start: niv => ({beeld, titel, tekst}),              // beeld bij het leerpad
+       naslag: niv => html,                                // kaarten onder de uitleg
+       schrijf: (tekst, niv) => tekst                      // schrijfwijze van het niveau (× en : of · en /)
+     });
+
+   vrij.scenes      [{id, n: naam, t: één zin, min?}]
+   vrij.bediening   (V, niv, scene) => [{soort: 'schuif', k, label, min, max, step, toon: x => tekst} |
+                    {soort: 'knoppen'|'lijst', k, label, opties: [[waarde, tekst], …]} | {soort: 'doe', label, doe: V => …} | {soort: 'html', html}]
+   vrij.toestand    (V, niv, scene) => ({beeld, rijen: [[naam, waarde]], titel, tekst, uit})
+   vrij.klik        (naam, V) => …     bij een element met data-klik="naam" in het beeld (ook met Enter en spatie)
+   vrij.sleep       (naam, x, y, V)    bij een element met data-sleep="naam"; geef altijd ook een schuif voor het toetsenbord
+
+   Een vraag uit maakVraag: {tag, prompt, groot, beeld, stappen, samen}. Een stap is soort 'keuze' (vraag, opties, goed) of
+   'getal' (vraag, antwoord, eenheid, rel, fouten: [[waarde, tekst]]), met hint en toon (wat het beeld na deze stap laat zien).
+   Het beeld krijgt open: true zolang de vraag loopt; teken() laat dan niet zien wat de leerling nog moet vinden. */
+import './uitleghulp.js';
+import {metIndex} from './letterindex.js';
+
+const RONDE = 6, BEHEERST = 5, HULPSTAND = ['full', 'medium', 'none'], HULPNAAM = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
+const $ = s => document.querySelector(s);
+export const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const T = t => metIndex(esc(t));
+
+export function startLab(o) {
+  const K = o.kern, svg = $('#beeld'), links = $('#left'), zoek = new URLSearchParams(location.search);
+  const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(o.app + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+  const bewaar = (k, v) => { try { localStorage.setItem(o.app + '-' + k, JSON.stringify(v)); } catch (e) { /* zonder opslag werkt het lab ook */ } };
+  const MINDER = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const schrijf = t => metIndex(o.schrijf ? o.schrijf(t, NIV) : t);
+  let NIV = K.NIVEAUS.some(n => n.id === zoek.get('niveau')) ? zoek.get('niveau') : lees('niveau', o.niveau || 'gt');
+  if (!K.NIVEAUS.some(n => n.id === NIV)) NIV = K.NIVEAUS[0].id;
+
+  /* ---------- beeld: een vaste laag en een bewegende laag ---------- */
+  let PAUZE = MINDER || lees('pauze', false), klok = 0, vorig = null, los = null, scene = null;
+  function zetBeeld(B) {
+    const uit = o.teken(B, NIV);
+    if (B.scene !== scene || B.herstart) { klok = 0; scene = B.scene; }
+    const actief = document.activeElement?.dataset?.klik;
+    svg.innerHTML = `<g>${uit.vast}</g><g id="los" aria-hidden="true">${uit.los ? uit.los(klok) : ''}</g>${uit.boven || ''}`;
+    los = uit.los || null;
+    svg.setAttribute('aria-label', (uit.label || '').replace(/_/g, ' '));
+    svg.setAttribute('role', /data-klik/.test(uit.vast + (uit.boven || '')) ? 'group' : 'img');
+    if (actief) svg.querySelector(`[data-klik="${actief}"]`)?.focus();
+    $('#legenda').innerHTML = (uit.legenda || []).map(([k, t]) => `<span><i class="dot" style="background:${k}"></i>${t}</span>`).join('');
+    $('#pauze').hidden = !los;
+  }
+  function loop(t) {
+    if (vorig != null && !PAUZE && los && !document.hidden) { klok += Math.min(.1, (t - vorig) / 1000); const g = $('#los'); if (g) g.innerHTML = los(klok); }
+    vorig = t; requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  function pauzeKnop() { $('#pauze').setAttribute('aria-pressed', String(PAUZE)); $('#pauze').textContent = PAUZE ? 'Verder' : 'Pauzeren'; }
+  $('#pauze').onclick = () => { PAUZE = !PAUZE; bewaar('pauze', PAUZE); pauzeKnop(); };
+  function bijschrift(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
+
+  /* ---------- tabbladen en niveau ---------- */
+  let TAB = ['oefen', 'vrij', 'uitleg'].includes(zoek.get('tab')) ? zoek.get('tab') : 'vrij';
+  const tabs = [...document.querySelectorAll('nav.tabs button')];
+  const toonTab = () => tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === TAB)));
+  tabs.forEach(b => b.onclick = () => { clearTimeout(SPEEL); TAB = b.dataset.tab; toonTab(); render(); });
+  $('nav.tabs').addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const i = tabs.findIndex(b => b.dataset.tab === TAB), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+  });
+  $('#niv').innerHTML = K.NIVEAUS.map(n => `<button type="button" data-n="${n.id}">${n.naam}</button>`).join('');
+  const nivKnoppen = () => document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === NIV)));
+  document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { clearTimeout(SPEEL); NIV = b.dataset.n; bewaar('niveau', NIV); nivKnoppen(); R = Q = null; WS = 0; render(); });
+  function render() {
+    document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
+    document.body.classList.toggle('vrij-actief', TAB === 'vrij');
+    $('#score').hidden = !(TAB === 'oefen' && Q);
+    ({oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg})[TAB]();
+  }
+
+  /* ---------- Vrij proberen ---------- */
+  const past = x => (!x.min || K.vanaf(NIV, x.min)) && (!x.voor || x.voor.includes(NIV));
+  let V = {...o.vrij.begin, ...lees('vrij', {})};
+  if (o.vrij.scenes.some(s => s.id === zoek.get('scene'))) V.scene = zoek.get('scene');
+  const sceneNu = () => { const zicht = o.vrij.scenes.filter(past), s = zicht.find(x => x.id === V.scene) || zicht[0]; V.scene = s.id; return s; };
+  let UIT = false;
+  function renderVrij() {
+    const s = sceneNu(), zicht = o.vrij.scenes.filter(past), i = zicht.indexOf(s), B = o.vrij.bediening(V, NIV, s);
+    const veld = (b, k) => b.soort === 'schuif' ? `<div class="schuif"><label for="b${k}">${b.label}: <span class="waarde" id="w${k}">${b.toon(V[b.k])}</span></label><input type="range" id="b${k}" data-i="${k}" min="${b.min}" max="${b.max}" step="${b.step}" value="${V[b.k]}" aria-valuetext="${esc(b.toon(V[b.k]))}"></div>`
+      : b.soort === 'knoppen' ? `<div class="knoprij"><span class="small" id="l${k}">${b.label}</span><span class="seg" role="group" aria-labelledby="l${k}">${b.opties.map(([w, t], j) => `<button type="button" data-i="${k}" data-j="${j}" aria-pressed="${V[b.k] === w}">${t}</button>`).join('')}</span></div>`
+      : b.soort === 'lijst' ? `<div class="schuif"><label for="b${k}">${b.label}</label><select id="b${k}" data-i="${k}">${b.opties.map(([w, t], j) => `<option value="${j}" ${V[b.k] === w ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
+      : b.soort === 'doe' ? `<div class="knoprij"><button type="button" class="btn sec" data-i="${k}">${b.label}</button></div>` : b.html;
+    links.innerHTML = `<section class="card"><h2>Vrij proberen</h2><p>Hier zijn geen opgaven en geen score. ${s.t}</p>
+      <div class="pick"><div class="picklabel">Kies een proef <span>(${zicht.length} proeven)</span></div><div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige proef">←</button>
+        <select id="vkies" aria-label="Proef">${zicht.map((x, j) => `<option value="${j}" ${x === s ? 'selected' : ''}>${x.n}</option>`).join('')}</select><button type="button" class="btn sec" id="vvol" aria-label="Volgende proef">→</button></div></div>
+      ${B.map(veld).join('')}
+      <table class="status"><tbody id="vstatus"></tbody></table>
+      <div class="knoprij"><button type="button" class="btn sec" id="leguit" aria-expanded="${UIT}">Leg uit</button></div><div class="fb info" id="vuitleg" aria-live="polite" ${UIT ? '' : 'hidden'}></div></section>`;
+    const kies = j => { V.scene = zicht[(j + zicht.length) % zicht.length].id; UIT = false; renderVrij(); };
+    $('#vkies').onchange = e => kies(+e.target.value); $('#vvor').onclick = () => { kies(i - 1); $('#vvor').focus(); }; $('#vvol').onclick = () => { kies(i + 1); $('#vvol').focus(); };
+    links.querySelectorAll('[data-i]').forEach(el => {
+      const b = B[+el.dataset.i];
+      if (b.soort === 'schuif') el.oninput = () => { V[b.k] = +el.value; $('#w' + el.dataset.i).textContent = b.toon(V[b.k]); el.setAttribute('aria-valuetext', b.toon(V[b.k])); b.na?.(V); vrijBij(); };
+      else if (b.soort === 'lijst') el.onchange = () => { V[b.k] = b.opties[+el.value][0]; b.na?.(V); renderVrij(); $('#' + el.id)?.focus(); };
+      else el.onclick = () => { if (b.soort === 'doe') b.doe(V); else { V[b.k] = b.opties[+el.dataset.j][0]; b.na?.(V); } renderVrij(); links.querySelector(`button[data-i="${el.dataset.i}"]${el.dataset.j ? `[data-j="${el.dataset.j}"]` : ''}`)?.focus(); };
+    });
+    $('#leguit').onclick = () => { UIT = !UIT; $('#vuitleg').hidden = !UIT; $('#leguit').setAttribute('aria-expanded', String(UIT)); };
+    vrijBij();
+  }
+  function vrijBij() {
+    const T = o.vrij.toestand(V, NIV, sceneNu()); bewaar('vrij', V);
+    zetBeeld({...T.beeld, vrij: true}); bijschrift(T.titel, T.tekst);
+    $('#vstatus').innerHTML = (T.rijen || []).map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
+    $('#vuitleg').innerHTML = T.uit || ''; $('#leguit').hidden = !T.uit;
+  }
+  const klik = el => { if (TAB === 'vrij' && el && o.vrij.klik) { o.vrij.klik(el.dataset.klik, V); renderVrij(); } };
+  svg.addEventListener('click', e => klik(e.target.closest('[data-klik]')));
+  svg.addEventListener('keydown', e => { const el = e.target.closest('[data-klik]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); klik(el); } });
+  let SLEEP = null;
+  const punt = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
+  svg.addEventListener('pointerdown', e => { const el = e.target.closest('[data-sleep]'); if (!el || TAB !== 'vrij' || !o.vrij.sleep) return; SLEEP = el.dataset.sleep; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if (!SLEEP) return; o.vrij.sleep(SLEEP, ...punt(e), V); vrijBij(); });
+  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { if (SLEEP) { SLEEP = null; renderVrij(); } });
+
+  /* ---------- Uitleg ---------- */
+  let WS = Math.max(0, (+zoek.get('stap') || 1) - 1), SPEEL = null;
+  const walk = () => o.walk.filter(past);
+  const tekstVan = w => schrijf(typeof w.p === 'function' ? w.p(NIV) : w.p);
+  function toonStap() { const w = walk()[WS]; zetBeeld(typeof w.b === 'function' ? w.b(NIV) : w.b); bijschrift(schrijf(w.t), w.zie ? schrijf(w.zie) : tekstVan(w).replace(/<[^>]+>/g, '')); }
+  function renderUitleg() {
+    const L = walk(); if (WS >= L.length) WS = 0; const w = L[WS];
+    links.innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+      <div class="wprog">Stap ${WS + 1} van ${L.length}<span class="wdots">${L.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === WS ? 'aria-current="step"' : ''} class="${i < WS ? 'done' : ''} ${i === WS ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+      <div class="wstep" aria-live="polite"><h3>${WS + 1}. ${schrijf(w.t)}</h3><p>${tekstVan(w)}</p></div>
+      ${schrijf(window.UitlegHulp.html(w.id, o.hulp, {titel: w.t, laatste: WS === L.length - 1}))}
+      <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>${o.naslag ? o.naslag(NIV) : ''}`;
+    const ga = i => { clearTimeout(SPEEL); WS = i; renderUitleg(); };
+    $('#wvor').onclick = () => { ga(WS - 1); ($('#wvor').disabled ? $('#wvol') : $('#wvor')).focus(); };
+    $('#wvol').onclick = () => { ga(WS + 1); ($('#wvol').disabled ? $('#wvor') : $('#wvol')).focus(); };
+    links.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
+    $('#wspeel').onclick = () => { ga(0); const door = () => { if (WS < walk().length - 1) SPEEL = setTimeout(() => { if (TAB !== 'uitleg') return; if (!PAUZE || MINDER) { WS++; renderUitleg(); } door(); }, 7000); }; door(); };
+    window.UitlegHulp.koppel({gaNaar: id => { const i = walk().findIndex(x => x.id === id); if (i >= 0) ga(i); }});
+    toonStap();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(SPEEL); });   // hulp openen stopt het afspelen
+  document.addEventListener('keydown', e => {
+    if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
+    const b = e.key === 'ArrowRight' ? $('#wvol') : e.key === 'ArrowLeft' ? $('#wvor') : null; if (b && !b.disabled) b.click();
+  });
+
+  /* ---------- Oefenen ---------- */
+  let PROG = lees('voortgang', {}), R = null, Q = null;
+  const sleutel = id => NIV + ':' + id;
+  function renderOefen() {
+    if (R?.klaar) return renderResultaat();
+    if (Q) { zetBeeld(vraagBeeld()); bijschrift(T(Q.groot || Q.tag), T(Q.prompt)); return renderVraag(); }
+    const LV = K.levelsVoor(NIV), volgende = LV.find(l => !PROG[sleutel(l.id)]?.mastered) || LV.at(-1), s = o.start(NIV);
+    zetBeeld(s.beeld); bijschrift(s.titel, s.tekst);
+    links.innerHTML = `<section class="card"><h2>Leerpad</h2>
+      <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+      <ol class="path">${LV.map((l, i) => { const p = PROG[sleutel(l.id)] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === volgende ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : i + 1}</span>
+        <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${schrijf(l.ex)}</span></div>
+        <div class="lvact"><button type="button" class="btn ${l === volgende ? '' : 'sec'}" data-start="${l.id}" aria-label="Start ${esc(l.titel)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${RONDE}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+      <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
+    links.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { R = {level: b.dataset.start, i: 0, goed: 0, fout: 0, hints: 0, stand: 'full', reeks: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); });
+  }
+  function nieuweVraag() { Q = K.maakVraag(R.level, NIV); Q.stap = 0; Q.fout = false; Q.mis = 0; Q.beeld = {...Q.beeld, herstart: true}; render(); Q.beeld.herstart = false; window.vraagInBeeld?.(); }
+  function vraagBeeld() { const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); return b; }
+  const stipjes = () => { const i = HULPSTAND.indexOf(R.stand); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.stand]}</span>`; };
+  const hint = t => !t || R.stand === 'none' ? '' : R.stand === 'medium' ? `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${T(t)}</p></div>` : `<p class="hand">${T(t)}</p>`;
+  const antw = st => st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? ' ' + st.eenheid : ''}`;
+  function renderVraag() {
+    const L = K.levelsVoor(NIV).find(l => l.id === R.level);
+    links.innerHTML = `<div class="qhead"><span>${L.titel} · vraag ${R.i + 1} van ${RONDE}</span><span class="tag">${T(Q.tag)}</span>${stipjes()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+      <div class="prompt"><div class="ask">${T(Q.prompt)}</div>${Q.groot ? `<div class="big" style="font-size:clamp(1.2rem,3vw,1.7rem)">${T(Q.groot)}</div>` : ''}</div>`
+      + Q.stappen.map((st, i) => { if (i > Q.stap) return ''; const klaar = i < Q.stap;
+        return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${T(st.vraag)}</span></h3>${klaar ? '' : hint(st.hint)}`
+          + (st.soort === 'keuze' ? `<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${klaar && t === st.goed ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${T(t)}</button>`).join('')}</div>`
+            : klaar ? `<p><b>${T(antw(st))}</b> ✓</p>` : `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Jouw antwoord${st.eenheid ? ` (in ${st.eenheid})` : ''}:</label><input id="in${i}" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>`)
+          + `<div class="fb" id="fb${i}" aria-live="polite"></div></section>`; }).join('')
+      + `<div id="nextwrap">${Q.stap < Q.stappen.length ? '<button type="button" class="link" id="voor">Doe alles voor</button>' : ''}</div>`;
+    $('#stop').onclick = () => { R = Q = null; render(); };
+    links.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+    const st = Q.stappen[Q.stap]; if (!st) return;
+    $('#voor').onclick = () => { Q.fout = true; Q.voor = true; while (Q.stap < Q.stappen.length - 1) Q.stap++; stapGoed(); };
+    const mis = tekst => { Q.fout = true; Q.mis++; const fb = $('#fb' + Q.stap); fb.className = 'fb bad';
+      fb.innerHTML = Q.mis > 1 ? `<b>Niet goed.</b> ${T(st.hint || '')} Het antwoord is <b>${T(antw(st))}</b>. ${st.soort === 'keuze' ? 'Kies dat antwoord om verder te gaan.' : 'Vul dat in om verder te gaan.'}` : `<b>Niet goed.</b> ${tekst} ${T(st.hint || '')} Probeer het nog een keer.`; };
+    if (st.soort === 'keuze') links.querySelectorAll('.choice:not(:disabled)').forEach(b => b.onclick = () => {
+      const t = st.opties[+b.dataset.k]; if (t === st.goed) return stapGoed(); b.classList.add('no'); b.disabled = true; mis(T(st.foutbij?.[t] || '')); });
+    else $(`[data-f="${Q.stap}"]`).onsubmit = e => { e.preventDefault();
+      const tekst = $('#in' + Q.stap).value, x = K.leesGetal(tekst), fb = $('#fb' + Q.stap);
+      if (!Number.isFinite(x)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Gebruik een komma voor decimalen.'; return; }
+      if (K.kloptStap(st, x, NIV)) return stapGoed();
+      const f = (st.fouten || []).find(([w]) => Math.abs(x - w) <= .02 * Math.abs(w));
+      mis(T(K.puntAanwijzing?.(tekst, st.antwoord) || f?.[1] || '')); };
+  }
+  function stapGoed() {
+    Q.stap++; Q.mis = 0; zetBeeld(vraagBeeld());
+    if (Q.stap < Q.stappen.length) { renderVraag(); const fb = $('#fb' + (Q.stap - 1)); fb.className = 'fb good'; fb.innerHTML = `<b>Goed!</b> ${T(Q.stappen[Q.stap - 1].goedtekst || '')}`; const v = $('#in' + Q.stap); if (v && matchMedia('(min-width:881px)').matches) v.focus(); return; }
+    const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.samen}); schoon ? R.goed++ : R.fout++;
+    const melding = pasHulpAan(schoon); renderVraag();
+    const fb = $('#fb' + (Q.stappen.length - 1)); fb.className = Q.voor ? 'fb info' : 'fb good'; fb.innerHTML = `<b>${Q.voor ? 'Zo doe je het.' : 'Goed!'}</b> ${T(Q.samen)}`;
+    bijschrift('Opgelost', T(Q.samen));
+    $('#nextwrap').innerHTML = `${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i === RONDE - 1 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+    $('#verder').onclick = () => { R.i++; if (R.i < RONDE) return nieuweVraag(); R.klaar = true; Q = null; const k = sleutel(R.level), p = PROG[k] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= BEHEERST) p.mastered = true; PROG[k] = p; bewaar('voortgang', PROG); render(); };
+    $('#verder').focus(); $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+  }
+  function pasHulpAan(schoon) {
+    const i = HULPSTAND.indexOf(R.stand);
+    if (schoon) { R.reeks++; if (i < 2 && R.reeks >= (R.stand === 'full' ? 2 : 3)) { R.stand = HULPSTAND[i + 1]; R.reeks = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${HULPNAAM[R.stand]}</b>.</div>`; } }
+    else { R.reeks = 0; if (i > 0) { R.stand = HULPSTAND[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${HULPNAAM[R.stand]}</b>.</div>`; } }
+    return '';
+  }
+  function renderResultaat() {
+    $('#score').textContent = '';
+    links.innerHTML = `<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+      ${R.goed >= BEHEERST ? '<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>' : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${BEHEERST} van de ${RONDE} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+      <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${T(r.t)}</li>`).join('')}</ul>
+      <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+    $('#terug').onclick = () => { R = null; render(); };
+  }
+
+  /* ---------- start ---------- */
+  if (zoek.has('selftest')) window.__lab = {vraag: () => Q};
+  const terug = window.UitlegHulp.hervat(), ti = walk().findIndex(x => x.id === terug); if (ti >= 0) { TAB = 'uitleg'; WS = ti; }
+  nivKnoppen(); pauzeKnop(); toonTab(); render();
+}

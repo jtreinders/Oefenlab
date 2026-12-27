@@ -1990,6 +1990,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/energielab/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Schakelingen berekenen", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken stap voor stap aan serie, parallel en gemengd. Ook met draden en batterijen.", zoektekst: "Reken aan serieschakelingen, parallelschakelingen en gemengde schakelingen: vervangingsweerstand, spanning, stroomsterkte en vermogen. Met de wet van Ohm, soortelijke weerstand en draadweerstand, capaciteit en lading van een batterij en voor havo/vwo de condensator.",
+    plaatje: "img/schakelingen-berekenen.jpg",
+    bestand: "natuurkunde/schakelingen-berekenen/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw",

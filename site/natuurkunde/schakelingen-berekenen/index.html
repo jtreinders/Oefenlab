@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schakelingen berekenen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/schakelingen-berekenen/index.html">
+<meta name="description" content="Reken stap voor stap aan serie, parallel en gemengde schakelingen, de weerstand van een draad en de capaciteit van een batterij.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Schakelingen berekenen <small>serie, parallel, draad en batterij</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Schakeling"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Formules en schrijfwijze volgen de Binas van elk niveau. Vmbo-basis: tabel 10, zonder 1/R; parallel gaat daar via de takstromen. Vmbo-kgt: tabel 12 (nr. 1, 4, 6 en 7), soortelijke weerstand uit tabel 15. Havo/vwo: tabel 35D1 en tabel 8. De condensator (tabel 35D2) staat in de kolom <i>overige</i> en is hier verdieping.</p>
+    <p><b>Model.</b> De batterij is ideaal: de spanning blijft gelijk, hoeveel stroom hij ook levert. De verbindingsdraden hebben geen weerstand. De weerstanden worden niet warm en veranderen dus niet van waarde.</p>
+    <p><b>De bolletjes</b> bewegen van + naar −, de afgesproken stroomrichting. Ze bewegen altijd even snel; een grotere stroom is te zien als méér bolletjes per seconde. In een echte draad is de hoeveelheid vrije lading vast en verandert juist de (heel lage) snelheid. Bij een knooppunt verdwijnen geen bolletjes: over elke tak gaat het deel dat bij de takstroom hoort. Tijdens een opgave is het aantal bolletjes geen maat voor het antwoord.</p>
+    <p><b>Draad en batterij.</b> Lengte en dikte van de draad zijn niet op ware schaal. De batterij loopt versneld leeg en levert tot het einde dezelfde stroom. Bij de condensator is het aantal plus- en mintekens een aanduiding.</p>
+    <p><b>Nakijken.</b> Vmbo: minstens 5% speling. Havo/vwo: 2%, of goed afgerond.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Reken aan serieschakelingen, parallelschakelingen en gemengde schakelingen: vervangingsweerstand, spanning, stroomsterkte en vermogen. Met de wet van Ohm, soortelijke weerstand en draadweerstand, capaciteit en lading van een batterij en voor havo/vwo de condensator.</p>
+<p>Natuurkunde · Elektriciteit · beide</p>
+<p>Wat je ziet:</p>
+<ul><li>Een schakelschema met een batterij en een, twee of drie weerstanden in serie, parallel of gemengd. Bij elke weerstand staan de spanning en de stroomsterkte.</li><li>Bolletjes laten zien hoe de lading van plus naar min stroomt en zich bij een knooppunt verdeelt.</li><li>Een draad met lengte en doorsnede, een batterij die leegloopt en een condensator met lading op de platen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../natuurkunde/energielab/index.html">Energie en vermogen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {w, serie, par, komma, RV} = K;
+const R = (V, n) => V['los' + n] ? Infinity : V['R' + n], W = (V, n) => w(n, R(V, n));
+const uSchuif = {soort: 'schuif', k: 'U', label: 'Spanning van de batterij', min: 6, max: 12, step: 1, toon: x => `${x} V`};
+const rSchuif = n => ({soort: 'schuif', k: 'R' + n, label: `Weerstand R<sub>${n}</sub>`, min: 10, max: 60, step: 5, toon: x => `${x} Ω`});
+const losKnop = {soort: 'knoppen', k: 'los1', label: 'Draad bij R<sub>1</sub>', opties: [[false, 'vast'], [true, 'los']]};
+const aantal = {soort: 'knoppen', k: 'n', label: 'Aantal weerstanden', opties: [[2, '2'], [3, '3']]};
+const rij = (V, D) => Object.keys(D).map(n => [`R<sub>${n}</sub>`, Number.isFinite(D[n].R) ? `${komma(D[n].U)} V · ${komma(D[n].I)} A · ${komma(D[n].P)} W` : 'los: 0 A']);
+const nrs = V => V.n === 3 ? [1, 2, 3] : [1, 2];
+const UITLEG = {
+  ohm: 'Maak de spanning twee keer zo groot: de stroom wordt ook twee keer zo groot. Maak de weerstand twee keer zo groot: de stroom wordt de helft.',
+  serie: 'Er is maar één route. Daarom is de stroom overal gelijk. Een extra weerstand maakt de hele weerstand groter, dus de stroom kleiner. Maak je de draad bij R_1 los, dan stopt alles.',
+  parallel: 'Elke tak krijgt de hele spanning. Een extra tak geeft de stroom een extra route. De batterij levert dan meer stroom. Maak je de draad bij R_1 los, dan werken de andere takken gewoon door.',
+  gemengd: 'Verander R_1 en kijk naar de spanning over R_2 en R_3. Die is altijd voor allebei gelijk, want zij staan parallel. Wat R_1 aan spanning krijgt, blijft niet over voor het blokje.',
+  gemengd2: 'R_3 krijgt altijd de hele spanning van de batterij. R_1 en R_2 moeten die spanning samen delen.',
+  draad: 'Twee keer zo lang geeft twee keer zoveel weerstand. Een twee keer zo grote doorsnede geeft de helft.',
+  batterij: 'Trekt de lamp twee keer zoveel stroom, dan is de batterij in de helft van de tijd leeg.',
+  condensator: 'Bij een twee keer zo grote spanning zit er twee keer zoveel lading op. De energie wordt dan vier keer zo groot.'
+};
+const schema = (boom, f) => (V, nv) => { const b = boom(V), D = K.verdeel(b, V.U), Rt = K.Rv(b), I = Number.isFinite(Rt) ? V.U / Rt : 0, naam = K.schrijf(RV(nv), nv).replace(/_(\w+)/, '<sub>$1</sub>');
+  return {beeld: {scene: 'schema', boom: b, U: V.U}, rijen: [...(b.t === 'R' ? [] : [[`vervangingsweerstand ${naam}`, `${komma(Rt)}${I ? ' Ω' : ''}`]]), ['stroom uit de batterij', `${komma(I)} A`], ...rij(V, D)],
+    titel: I ? `I = ${komma(V.U)} ${nv === 'bb' ? ':' : '/'} ${komma(Rt)} = ${komma(I)} A` : 'Er loopt geen stroom.', tekst: f}; };
+const TOESTAND = {
+  ohm: schema(V => w(1, V.R1), 'Verander de spanning of de weerstand.'),
+  serie: schema(V => serie(...nrs(V).map(n => W(V, n))), 'Overal dezelfde stroom.'),
+  parallel: schema(V => par(...nrs(V).map(n => W(V, n))), 'Overal dezelfde spanning.'),
+  gemengd: schema(V => serie(w(1, V.R1), par(w(2, V.R2), w(3, V.R3))), 'R<sub>2</sub> en R<sub>3</sub> staan parallel.'),
+  gemengd2: schema(V => par(serie(w(1, V.R1), w(2, V.R2)), w(3, V.R3)), 'R<sub>1</sub> en R<sub>2</sub> staan in serie.'),
+  draad: (V, nv) => ({beeld: {scene: 'draad', stof: V.stof, l: V.l, A: V.A}, rijen: [['weerstand', `${komma(K.Rdraad(K.STOFFEN[V.stof], V.l, V.A))} Ω`]], titel: 'R = ρ · l / A', tekst: 'Verander lengte, dikte of metaal.'}),
+  batterij: (V, nv) => ({beeld: {scene: 'batterij', C: V.C, I: V.mA / 1000}, rijen: [[nv === 'hv' ? 'lading' : 'capaciteit', nv === 'hv' ? `${komma(V.C)} mAh = ${komma(V.C * 3.6)} C` : `${V.C} mAh`], ['leeg na', `${komma(V.C / V.mA)} uur`]], titel: `${V.C} ${nv === 'bb' ? ':' : '/'} ${V.mA} = ${komma(V.C / V.mA)} uur`, tekst: 'De batterij loopt hier versneld leeg.'}),
+  condensator: V => ({beeld: {scene: 'condensator', C: V.uF, U: V.Uc}, rijen: [['lading Q', `${komma(V.uF * 1e-6 * V.Uc)} C`], ['energie E', `${komma(.5e-6 * V.uF * V.Uc ** 2)} J`]], titel: 'Q = C · U', tekst: 'Verander de spanning en de capaciteit.'})
+};
+const HTML = t => t.replace(/([A-Z])_(\d|[a-z]+)/g, '$1<sub>$2</sub>');
+startLab({
+  app: 'schakelingenrekenen', kern: K, walk: WALK, hulp: HULP, teken, schrijf: K.schrijf,
+  vrij: {
+    begin: {scene: 'parallel', U: 12, R1: 20, R2: 30, R3: 60, n: 2, los1: false, stof: 'koper', l: 25, A: 1.5, C: 2000, mA: 100, uF: 470, Uc: 12},
+    scenes: [
+      {id: 'ohm', n: 'Eén weerstand', t: 'Verander de spanning en de weerstand. Let op de stroom.'},
+      {id: 'serie', n: 'Serieschakeling', t: 'Zet twee of drie weerstanden achter elkaar.'},
+      {id: 'parallel', n: 'Parallelschakeling', t: 'Geef de stroom twee of drie takken.'},
+      {id: 'gemengd', n: 'Gemengd: blokje achter R₁', t: 'R₂ en R₃ staan parallel. R₁ staat ervoor.', min: 'gt'},
+      {id: 'gemengd2', n: 'Gemengd: twee in één tak', t: 'R₁ en R₂ staan samen in één tak.', min: 'gt'},
+      {id: 'draad', n: 'Weerstand van een draad', t: 'Maak een draad langer, dikker of van een ander metaal.', min: 'kb'},
+      {id: 'batterij', n: 'Batterij', t: 'Kijk hoe lang de batterij het doet.'},
+      {id: 'condensator', n: 'Condensator', t: 'Laad een condensator op.', min: 'hv'}
+    ],
+    bediening: (V, nv, s) => ({
+      ohm: [uSchuif, rSchuif(1)], serie: [aantal, uSchuif, ...nrs(V).map(rSchuif), losKnop], parallel: [aantal, uSchuif, ...nrs(V).map(rSchuif), losKnop],
+      gemengd: [uSchuif, rSchuif(1), rSchuif(2), rSchuif(3)], gemengd2: [uSchuif, rSchuif(1), rSchuif(2), rSchuif(3)],
+      draad: [{soort: 'lijst', k: 'stof', label: 'Metaal', opties: Object.keys(K.STOFFEN).filter(x => nv !== 'hv' || x !== 'constantaan').map(x => [x, x])}, {soort: 'schuif', k: 'l', label: 'Lengte', min: 1, max: 50, step: 1, toon: x => `${x} m`}, {soort: 'schuif', k: 'A', label: 'Doorsnede', min: .25, max: 2.5, step: .25, toon: x => `${komma(x)} mm²`}],
+      batterij: [{soort: 'schuif', k: 'C', label: 'Capaciteit', min: 500, max: 5000, step: 250, toon: x => `${x} mAh`}, {soort: 'schuif', k: 'mA', label: 'Stroomsterkte van de lamp', min: 25, max: 500, step: 25, toon: x => `${x} mA`}],
+      condensator: [{soort: 'schuif', k: 'uF', label: 'Capaciteit', min: 10, max: 1000, step: 10, toon: x => `${x} μF`}, {soort: 'schuif', k: 'Uc', label: 'Spanning', min: 1, max: 24, step: 1, toon: x => `${x} V`}]
+    })[s.id],
+    toestand: (V, nv, s) => { if (nv === 'hv' && V.stof === 'constantaan') V.stof = 'koper'; return {...TOESTAND[s.id](V, nv), uit: HTML(UITLEG[s.id])}; }
+  },
+  start: () => ({beeld: {scene: 'schema', boom: par(w(1, 20), w(2, 30)), U: 12}, titel: 'Kijk eerst: serie, parallel of allebei?', tekst: 'Reken daarna in kleine stappen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

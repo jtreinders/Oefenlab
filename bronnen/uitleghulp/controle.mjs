@@ -320,6 +320,7 @@ const LABS = [
   walk('Geluid', 'geluidlab.html', 'geluidlab-uitleghulp.js'),
   walk('Magnetisme', 'magnetismelab/index.html', 'magnetismelab/uitleghulp.js'),
   walk('Energie en vermogen', 'energielab/index.html', 'energielab/uitleghulp.js'),
+  walk('Schakelingen berekenen', 'schakelingen-berekenen/index.html', 'schakelingen-berekenen/uitleghulp.js', 'schakelingen-berekenen/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
   { naam: 'Druk', vak: 'natuurkunde', pagina: 'natuurkunde/druk.html',
     stappen: async () => { const uit = (await laad('site/natuurkunde/druk-uitleghulp.js')).STAPPEN, L = new Function(lees('site/natuurkunde/druk.html').match(/^const lessons=\[\n[\s\S]*?\];/m)[0] + 'return lessons;')();
