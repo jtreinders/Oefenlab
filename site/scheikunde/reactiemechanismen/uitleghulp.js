@@ -1,6 +1,12 @@
 /* Reactiemechanismen (vwo) — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { estafetteAnimatie } from './estafette.js';
+import { kassaAnimatie } from './kassa.js';
+/* Animaties (issue #2266, ronde 6) */
+estafetteAnimatie('estafette');
+kassaAnimatie('kassa');
+
 export const HULP = {
   'm-wat': {
     snap: `<p>Een reactievergelijking is een foto van het begin en een foto van het eind. Het mechanisme is de <b>film</b> ertussen.</p>
@@ -57,6 +63,7 @@ export const HULP = {
 <p>Een voorbeeld: propaan met broom.</p>
 <ol><li>C₃H₈ + Br· → C₃H₇· + HBr</li><li>C₃H₇· + Br₂ → C₃H₇Br + Br·</li></ol>
 <p>Tel de radicalen: in elke stap één erin en één eruit. In stap 2 komt Br· terug, en dat kan weer aan stap 1 beginnen.</p>
+<div data-uh-anim="estafette"></div>
 <p>Tel de twee stappen bij elkaar op en streep weg wat links en rechts staat. Je houdt de gewone vergelijking over:</p>
 <p class="uh-som">C₃H₈ + Br₂ → C₃H₇Br + HBr</p>`,
     meer: `<p>Een kettingreactie kan heel lang doorgaan. Eén chloorradicaal kan zo duizenden moleculen omzetten.</p>
@@ -133,6 +140,7 @@ export const HULP = {
   },
   's-substitutie': {
     snap: `<p>Denk aan een rij bij een kassa. Pakken gaat snel, betalen gaat langzaam. Extra mensen die pakken helpen niet. Alleen een snellere kassa helpt. De kassa is de <b>snelheidsbepalende stap</b>.</p>
+<div data-uh-anim="kassa"></div>
 <p>Pas dat toe op de twee routes van een substitutie.</p>
 <div class="tabelvak"><table><thead><tr><th>route</th><th>in de langzaamste stap</th></tr></thead><tbody>
 <tr><td>één stap</td><td>halogeenalkaan én nucleofiel</td></tr>

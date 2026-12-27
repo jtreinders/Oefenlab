@@ -1,6 +1,10 @@
 /* Organische reacties — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { knipAnimatie } from './knip.js';
+/* Animatie (issue #2266, ronde 6) */
+knipAnimatie('knip');
+
 export const HULP = {
   't-typen': {
     snap: `<p>Je hoeft de namen niet te raden. <b>Tel</b> eerst de moleculen vóór en na de pijl en kijk dan naar C=C.</p>
@@ -66,7 +70,8 @@ export const HULP = {
 <ol><li>Het alkaan met 9 C heeft 2 × 9 + 2 = 20 H nodig: C₉H₂₀.</li>
 <li>Over: 34 − 20 = 14 H.</li><li>Het andere stuk is C₇H₁₄.</li></ol>
 <p>Voor een alkaan met 7 C zijn 16 H nodig. Er zijn er 14. Twee tekort: precies één dubbele binding. Dus een alkeen.</p>
-<p>Waarom is er tekort? Er ontstaan bij het knippen twee nieuwe uiteinden. Elk uiteinde wil een extra H, en die zijn er niet.</p>`,
+<p>Waarom is er tekort? Er ontstaan bij het knippen twee nieuwe uiteinden. Elk uiteinde wil een extra H, en die zijn er niet.</p>
+<div data-uh-anim="knip"></div>`,
     meer: `<p>Aardolie levert te veel lange moleculen en te weinig korte. Naar stookolie is weinig vraag, naar benzine en grondstoffen voor plastic veel. Kraken lost dat op.</p>
 <ul><li><b>Katalytisch kraken</b> gaat bij ongeveer 500 °C en levert vooral benzine.</li>
 <li><b>Stoomkraken</b> gaat bij ruim 800 °C. De moleculen zijn minder dan een seconde in de oven. Er ontstaat vooral etheen en propeen, de bouwstenen van polyetheen en polypropeen.</li></ul>

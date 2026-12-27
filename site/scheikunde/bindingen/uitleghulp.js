@@ -1,6 +1,14 @@
 /* Bindingen en roosters — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID `uid` uit WALK in app.js (`id` is daar al de stof in beeld). `snap` = Ik snap het nog niet,
    `meer` = Leg me meer uit, `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { duwAnimatie } from './zelfde-duw.js';
+import { deelAnimatie } from './eerlijk-delen.js';
+import { pijlAnimatie } from './kop-aan-staart.js';
+/* Animaties (issue #2266, ronde 6). Dezelfde duw staat bij twee stappen: Metalen zijn vervormbaar en Zouten zijn bros. */
+duwAnimatie('zelfde-duw');
+deelAnimatie('eerlijk-delen');
+pijlAnimatie('kop-aan-staart');
+
 export const HULP = {
   /* ---------- Soorten stoffen en lewisstructuren ---------- */
   's-soorten': {
@@ -61,6 +69,7 @@ export const HULP = {
 <li>Voor de <b>formele lading</b> verdeel je de binding eerlijk: elk atoom krijgt er één.</li></ul>
 <p>Een voorbeeld: het amide-ion NH₂⁻. N heeft 2 vrije paren en 2 bindingen.</p>
 <p class="uh-som">op N: 2 × 2 + 2 = 6 elektronen<br>N heeft normaal 5 valentie-elektronen<br>formele lading: 5 − 6 = −1</p>
+<div data-uh-anim="eerlijk-delen"></div>
 <p>Eén elektron te veel geeft −1. Dat voelt omgekeerd, maar elektronen zijn negatief.</p>`,
     meer: `<p>Met wat oefening zie je de lading aan het aantal bindingen. Heeft het atoom een oktet, dan geldt:</p>
 <ul><li>net zoveel bindingen als zijn covalentie: lading 0;</li>
@@ -161,6 +170,8 @@ export const HULP = {
 <p>Twee voorbeelden met een tetraëder:</p>
 <ul><li>CF₄: vier gelijke C–F-bindingen, rondom verdeeld. Geen dipool.</li>
 <li>CH₃F: één F trekt, de drie H-atomen niet. Wel een dipool.</li></ul>
+<p>In de animatie is elk touw een pijl. Liggen de pijlen achter elkaar en kom je terug bij het begin, dan heffen ze elkaar op.</p>
+<div data-uh-anim="kop-aan-staart"></div>
 <p>Teken dus altijd eerst de ruimtelijke bouw. Op plat papier vergis je je snel.</p>`,
     meer: `<p>CO₂ is geen dipool. Toch is het een broeikasgas, en broeikasgassen nemen infrarode straling op doordat er een wisselende dipool ontstaat. Hoe kan dat?</p>
 <p>De atomen in een molecuul staan niet stil. Ze trillen. Bij één van die trillingen wordt de ene C=O-binding langer terwijl de andere korter wordt. Op dat moment zijn de twee kanten niet gelijk en is het molecuul even wél een dipool. Een halve trilling later is het andersom.</p>
@@ -246,6 +257,8 @@ export const HULP = {
 <ol><li>De hamer duwt een laag atoomresten opzij.</li>
 <li>Elke atoomrest krijgt nieuwe buren. Maar alle buren zijn gelijk: positieve resten.</li>
 <li>De vrije elektronen stromen mee en zitten er meteen weer tussen.</li></ol>
+<p>Kijk in de animatie naar het bovenste rooster. Het onderste is een zout, ter vergelijking.</p>
+<div data-uh-anim="zelfde-duw"></div>
 <p>Na het schuiven is de situatie dus hetzelfde als ervoor. Er is geen reden om te breken. Daarom kun je van koper een dunne draad trekken en van aluminium folie walsen.</p>`,
     meer: `<p>In het echt schuift een laag niet in één keer. Dat zou heel veel kracht kosten. Vergelijk het met een zwaar tapijt. Het hele tapijt verschuiven lukt niet. Maak je er een plooi in en duw je die plooi naar de overkant, dan gaat het makkelijk.</p>
 <p>In een metaalkristal zitten zulke plooien al: foutjes in de stapeling, <b>dislocaties</b>. Bij buigen lopen die door het kristal.</p>
@@ -283,6 +296,8 @@ export const HULP = {
 <li>Over de hele naad stoten de ionen elkaar af.</li>
 <li>De helften springen uit elkaar.</li></ol>
 <p>Bij een metaal is het bord maar één kleur. Daar maakt schuiven niets uit.</p>
+<p>Kijk in de animatie naar het onderste rooster. Het bovenste is een metaal, ter vergelijking.</p>
+<div data-uh-anim="zelfde-duw"></div>
 <p><b>Bros</b> is iets anders dan zwak. Een zoutkristal is hard: het kost moeite om er een kras in te maken. Maar als het bezwijkt, breekt het ineens.</p>`,
     meer: `<p>Een kristal breekt niet willekeurig. Het <b>splijt</b> langs vlakken waar de ionen netjes naast elkaar liggen. Sla een blokje keukenzout stuk en je krijgt kleinere blokjes, weer met rechte hoeken. Bekijk ze met een loep. De vorm van het rooster is dus met het blote oog te zien.</p>
 <p>Je botten en tanden bestaan voor een groot deel uit een zout van calcium en fosfaat. Alleen dat zout zou veel te bros zijn. In bot zit er een netwerk van taaie eiwitvezels doorheen. Het zout geeft de hardheid, de vezels voorkomen dat een scheur doorloopt.</p>`,

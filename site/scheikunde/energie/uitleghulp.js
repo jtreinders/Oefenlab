@@ -1,6 +1,10 @@
 /* Energie bij reacties — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { omwegAnimatie } from './omweg.js';
+/* Animatie (issue #2266, ronde 6) */
+omwegAnimatie('omweg');
+
 export const HULP = {
   'b-effect': {
     snap: `<p>Veel leerlingen denken dat er bij het <b>breken</b> van een binding energie vrijkomt. Het is andersom. Twee magneten uit elkaar trekken kost moeite. Laat je ze naar elkaar toe klikken, dan komt er energie vrij.</p>
@@ -69,6 +73,7 @@ export const HULP = {
 <p>Bij een reactie zijn de elementen het zeeniveau.</p>
 <ol><li><b>Beginstoffen → elementen.</b> Dit is vormen in de omgekeerde richting. Het teken draait om: −Ef.</li>
 <li><b>Elementen → producten.</b> Dit is gewoon vormen: +Ef.</li></ol>
+<div data-uh-anim="omweg"></div>
 <p>Tel je die twee op, dan krijg je: Ef van de producten min Ef van de beginstoffen. De min in de formule komt dus van stap 1.</p>
 <p>Ef geldt per mol. Staat er een 3 voor een stof, dan telt zijn Ef drie keer.</p>`,
     meer: `<p>De wet is handig als je een reactie niet kunt meten. Probeer maar eens ethanol te maken uit grafiet, waterstof en zuurstof. Dat lukt niet in één stap. Toch staat de vormingswarmte in Binas.</p>
