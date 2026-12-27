@@ -6,7 +6,9 @@ import { LABELS } from '../bevolkingslab/model.js';
 import { stedelijkeAandelen } from './stedelijke-aandelen.js';
 import { maakOefenen } from '../oefenmotor.js';
 import { vragen } from './vragen.js';
+import { HULP } from './uitleghulp.js';
 
+const { UitlegHulp } = window;
 const $ = id => document.getElementById(id);
 const fmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 }).format;
 const percent = n => `${fmt(n)}%`;
@@ -281,7 +283,25 @@ function renderSteps() {
   }));
   $('prev-step').disabled = state.step === 0;
   $('next-step').disabled = state.step === steps.length - 1;
+  $('steps-help').innerHTML = UitlegHulp.html(step.id, HULP, { titel: step.title });
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+
+// De stap kan bij een andere proef in hetzelfde thema horen.
+function gaNaarStap(id) {
+  const doel = keys.find(proef => proeven[proef].steps.some(step => step.id === id));
+  if (!doel) return;
+  stopSteps();
+  if (key !== doel) oefeningen[key]?.stop();
+  key = doel;
+  states[key].step = proeven[key].steps.findIndex(step => step.id === id);
+  mode = 'explain';
+  updateUrl();
+  mount();
+  $('steps').querySelector('[aria-current]').focus();
+}
+// Opent een leerling een hulpknop terwijl alles afspeelt, dan stopt het afspelen.
+$('steps-help').addEventListener('click', event => { if (autoplay !== null && event.target.closest('.uh-knop')) stopSteps(); });
 
 function setStep(step) {
   states[key].step = step;
@@ -423,3 +443,4 @@ document.title = `${themas[thema][1]} | Oefenlab`;
 $('themas').innerHTML = Object.keys(themas).filter(id => id !== thema).map(id => `<li><a href="?thema=${id}">${themas[id][1]}</a></li>`).join('');
 $('topic-select').closest('div').hidden = keys.length < 2;
 mount();
+{ const terug = UitlegHulp.hervat(); if (terug) gaNaarStap(terug); }

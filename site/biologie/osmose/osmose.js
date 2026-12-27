@@ -4,6 +4,12 @@ import { baden as tekenBaden, beschrijf, dichtbij, membraan } from './beeld.js';
 import { niveaus } from './vragen.js';
 import { lessen } from './inhoud.js';
 import { maakOefenen } from '../../aardrijkskunde/oefenmotor.js';
+import '../../gedeeld/uitleghulp.js';
+import '../hulpbeeld.js';
+import './hulpbeelden.js';
+import './uitleghulp.js';
+
+const { UitlegHulp, HULP_OSMOSE: HULP } = window;
 
 const $ = s => document.querySelector(s);
 const werkblad = $('#werkblad');
@@ -273,13 +279,14 @@ function renderUitleg(focusKop = false) {
   if (!lijst[st.les]) st.les = 0;
   const les = lijst[st.les];
   if (!les.stappen[st.stap]) st.stap = 0;
-  const [titel, tekst, spec] = les.stappen[st.stap];
+  const [titel, tekst, spec, id] = les.stappen[st.stap];
   werkblad.innerHTML = `<section class="card walk">
     <h2>Stap voor stap</h2>
     <div class="wex" role="group" aria-label="Kies een voorbeeld">${lijst.map((l, i) => `<button type="button" class="chipbtn" data-les="${i}" aria-pressed="${i === st.les}">${l.naam}</button>`).join('')}</div>
     <p class="wprog">Stap ${st.stap + 1} van ${les.stappen.length}</p>
     <div class="wdots" role="group" aria-label="Kies een stap">${les.stappen.map(([n], i) => `<button type="button" data-stap="${i}" class="${i === st.stap ? 'on' : i < st.stap ? 'done' : ''}" aria-label="Stap ${i + 1}: ${n}" ${i === st.stap ? 'aria-current="step"' : ''}></button>`).join('')}</div>
     <div class="wstep"><h3 id="stapkop" tabindex="-1">${titel}</h3>${tekst}</div>
+    ${UitlegHulp.html(id, HULP, { titel, laatste: st.les === lijst.length - 1 && st.stap === les.stappen.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="vorige" ${st.stap === 0 ? 'disabled' : ''}>← Vorige</button>
       <button type="button" class="btn" id="volgende" ${st.stap === les.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button>
       <button type="button" class="btn sec" id="auto">${autoTimer ? 'Pauzeren' : '▶ Speel alles af'}</button></div>
@@ -290,7 +297,7 @@ function renderUitleg(focusKop = false) {
   $('#vorige').onclick = () => { stopAuto(); naar(st.stap - 1); };
   $('#volgende').onclick = () => { stopAuto(); naar(st.stap + 1); };
   werkblad.querySelector('.walk').onkeydown = e => {
-    if (e.target.tagName === 'SELECT') return;
+    if (e.target.tagName === 'SELECT' || e.target.closest('.uhulp')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); naar(st.stap + (e.key === 'ArrowRight' ? 1 : -1)); }
   };
   $('#auto').onclick = () => {
@@ -307,9 +314,24 @@ function renderUitleg(focusKop = false) {
     renderUitleg();
     $('#auto').focus();
   };
+  // Opent een leerling een hulpknop terwijl alles afspeelt, dan stopt het afspelen.
+  werkblad.querySelector('.walk').onclick = e => { if (autoTimer && e.target.closest('.uh-knop')) { stopAuto(); $('#auto').textContent = '▶ Speel alles af'; } };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
   $('#zichtbalk').hidden = true;
   tekenSpec(spec);
   if (focusKop) $('#stapkop').focus();
+}
+// Een stap kan in meer niveaus staan: zoek eerst in het gekozen niveau.
+function gaNaarStap(id) {
+  for (const niveau of [st.niveau, ...Object.keys(lessen)]) {
+    const les = lessen[niveau].findIndex(l => l.stappen.some(s => s[3] === id));
+    if (les < 0) continue;
+    stopAuto();
+    Object.assign(st, { tab: 'uitleg', niveau, les, stap: lessen[niveau][les].stappen.findIndex(s => s[3] === id) });
+    render();
+    $('#stapkop').focus();
+    return;
+  }
 }
 
 // ---------- Oefenen ----------
@@ -380,3 +402,4 @@ minderBeweging.addEventListener('change', () => { stopSpelen(); renderVrijKnoppe
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stopSpelen(); stopAuto(); renderVrijKnoppen(); } });
 
 render();
+{ const terug = UitlegHulp.hervat(); if (terug) gaNaarStap(terug); }

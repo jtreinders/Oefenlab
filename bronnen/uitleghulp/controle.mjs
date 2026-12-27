@@ -19,6 +19,10 @@ const bio = (naam, map, pagina = `biologie/${map}/index.html`) => ({ naam, vak: 
   stappen: () => alle(stuk(lees(`site/biologie/${map}/inhoud.js`), 'export const REEKSEN', 'export const NASLAG'), /\{ id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/biologie/${map}/uitleghulp.js`)).HULP });
 
+/* Aardrijkskundelabs met een eigen opbouw van de uitleg (ronde 13 van #2276): hulp uit uitleghulp.js in dezelfde map. */
+const aard = (naam, map, stappen) => ({ naam, vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`, stappen,
+  hulp: async () => (await laad(`site/aardrijkskunde/${map}/uitleghulp.js`)).HULP });
+
 /* Natuurkundelabs met de uitleg in index.html: stappen uit REEKSEN, hulp uit uitleghulp.js in dezelfde map. */
 const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/index.html`), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
@@ -118,7 +122,7 @@ const LABS = [
     stappen: async () => (await laad('site/frans/teksten-door-de-eeuwen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/teksten-door-de-eeuwen/uitleghulp.js')).HULP },
   // aardrijkskundelabs met UITLEG in inhoud.js: elke map met een uitleghulp.js doet vanzelf mee
-  ...readdirSync(resolve(ROOT, 'site/aardrijkskunde')).filter(m => m !== 'platentektonieklab' && ['inhoud.js', 'uitleghulp.js'].every(f => existsSync(resolve(ROOT, 'site/aardrijkskunde', m, f)))).map(map => ({
+  ...readdirSync(resolve(ROOT, 'site/aardrijkskunde')).filter(m => m !== 'platentektonieklab' && ['inhoud.js', 'uitleghulp.js'].every(f => existsSync(resolve(ROOT, 'site/aardrijkskunde', m, f))) && lees(`site/aardrijkskunde/${m}/inhoud.js`).includes('export const UITLEG')).map(map => ({
     naam: lees(`site/aardrijkskunde/${map}/index.html`).match(/<title>([^|<]*)/)[1].split(':')[0].trim(), vak: 'aardrijkskunde', pagina: `aardrijkskunde/${map}/index.html`,
     stappen: async () => (await laad(`site/aardrijkskunde/${map}/inhoud.js`)).UITLEG.map(u => u.id),
     hulp: async () => (await laad(`site/aardrijkskunde/${map}/uitleghulp.js`)).HULP })),
@@ -129,6 +133,9 @@ const LABS = [
         const blok = t.slice(t.indexOf('steps:[', a), b), n = (blok.match(/^\s{6}\['/gm) || []).length; for (let k = 1; k <= n; k++) uit.push(`${id}-${k}`); });
       return uit; },
     hulp: async () => (await laad('site/aardrijkskunde/platentektonieklab/uitleghulp.js')).HULP },
+  aard('Sluizen, dijken en polders', 'waterbouwlab', async () => (await laad('site/aardrijkskunde/waterbouwlab/inhoud.js')).modules.flatMap(m => m.steps.map(s => s[2] ?? `${m.id}: '${s[0]}' heeft geen ID`))),
+  aard('Bevolking', 'bevolkingslab', async () => (await laad('site/aardrijkskunde/bevolkingslab/lessons.js')).LESSONS.map(s => s.id)),
+  aard('Rivier, kust, gletsjer en bodem', 'verdieping', async () => Object.values((await laad('site/aardrijkskunde/verdieping/inhoud.js')).proeven).flatMap(p => p.steps.map(s => s.id))),
   bio('Gaswisseling en hemoglobine', 'gaswisseling', 'biologie/ademhaling/ademhaling-vwo.html'),
   bio('Hormonen en regelkringen', 'hormonen'),
   bio('Nieren', 'nieren'),
@@ -245,6 +252,12 @@ const LABS = [
   onderbouwBio('Ademhaling', 'ademhaling/ademhalingslab.html', 'ademhaling', 'HULP_ADEMHALING', () => alle(lees('site/biologie/ademhaling/ademhaling-uitleg.js'), UITLEG_ID)),
   onderbouwBio('Voortplanting', 'voortplanting/voortplantingslab.html', 'voortplanting', 'HULP_VOORTPLANTING', () => alle(lees('site/biologie/voortplanting/vp-uitleg.js'), UITLEG_ID)),
   onderbouwBio('Ecosystemen', 'ecosysteemlab.html', 'ecosysteemlab-hulp', 'HULP_ECOSYSTEMEN', () => ['keten-1', 'keten-2', 'keten-3', ...alle(lees('bronnen/ecosysteemlab/bron/shell.html'), /data-hulp="([^"]+)"/g)]),
+  { naam: 'Osmose', vak: 'biologie', pagina: 'biologie/osmose/osmoselab.html',
+    stappen: async () => [...new Set(Object.values((await laad('site/biologie/osmose/inhoud.js')).lessen).flat().flatMap(l => l.stappen.map(s => s[3])))],
+    hulp: async () => { for (const f of ['hulpbeeld.js', 'osmose/hulpbeelden.js', 'osmose/uitleghulp.js']) await laad(`site/biologie/${f}`); return window.HULP_OSMOSE; } },
+  { naam: 'Temperatuurregeling', vak: 'biologie', pagina: 'biologie/ademhaling/temperatuurregeling.html',
+    stappen: () => alle(stuk(lees('site/biologie/ademhaling/temperatuur.js'), '  lessen:[', '  routes:['), /,'(tr-[a-z0-9-]+)'\]/g),
+    hulp: async () => { for (const f of ['hulpbeeld.js', 'ademhaling/temperatuur-hulpbeelden.js', 'ademhaling/temperatuur-uitleghulp.js']) await laad(`site/biologie/${f}`); return window.HULP_TEMPERATUUR; } },
   { naam: 'Drijven en zinken', vak: 'natuurkunde', pagina: 'natuurkunde/drijvenlab/index.html',
     stappen: () => alle(stuk(lees('site/natuurkunde/drijvenlab/index.html'), 'const WALK=[', 'let WS='), /\{id:'([^']+)',t:/g),
     hulp: async () => (await laad('site/natuurkunde/drijvenlab/uitleghulp.js')).HULP },

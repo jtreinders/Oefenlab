@@ -1,5 +1,6 @@
 /* Hulpbeeld — bouwstenen voor de kleine animaties onder de hulpknoppen in zes biologielabs voor onderbouw en vmbo
    (Fotosynthese, Spijsvertering, Hart en bloedsomloop, Ademhaling, Voortplanting, Ecosystemen; #2276 ronde 6).
+   Ook gebruikt door Osmose, Temperatuurregeling en drie aardrijkskundelabs (waterbouwlab, bevolkingslab, verdieping; ronde 13).
    Gewoon script, geen DOM. Laad eerst gedeeld/uitleghulp.js. De animaties staan per lab in hulpbeelden.js.
      HulpBeeld.maak('naam', { naam: 'wat je ziet', h: 200, teksten: ['zin 1', 'zin 2'], teken: p => '<rect …>' });
    Eén zin per beeld. p loopt van 0 naar (aantal zinnen − 1): bij p = 1 is beeld 2 af. Tussen twee beelden staat het beeld even stil. */
