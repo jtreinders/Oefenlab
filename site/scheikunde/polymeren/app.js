@@ -5,6 +5,8 @@
 import * as M from './model.js';
 import * as T from './tekening.js';
 import * as N from '../naamgeving/model.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -138,18 +140,18 @@ function toonEiwit() {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'Verestering', b: () => beeldEster(2, 2), p: 'Een alkaanzuur en een alkanol reageren tot een <b>ester</b> en water. Het zuur verliest de OH van de COOH-groep, het alkanol de H van zijn OH-groep. Er komt een watermolecuul vrij: een <b>condensatiereactie</b>. Rechts: ethaanzuur + ethanol → ethylethanoaat + water.'},
-  {t: 'De naam van een ester', b: () => beeldEster(4, 1), p: 'De naam heeft twee delen. Eerst de alkylgroep van het alkanol (methyl, ethyl …), dan het zuurdeel met de uitgang <b>-oaat</b>. Butaanzuur + methanol → <b>methylbutanoaat</b>. Het C-atoom met de =O hoort bij het zuurdeel.'},
-  {t: 'Hydrolyse', b: () => beeldEster(2, 2, true), p: 'Bij <b>hydrolyse</b> splitst water een ester weer in het zuur en het alkanol. Het is de omgekeerde reactie. Een zuur of base helpt als katalysator. Verestering en hydrolyse vormen samen een evenwicht.'},
-  {t: 'Polymeren', b: () => toon([[{rij: M.stukjeAdditie(M.additie('etheen'), 4)}], [{rij: M.herhaalRij(M.additie('etheen'))}]], 'polyetheen'), p: 'Een <b>polymeer</b> is een heel lang molecuul uit duizenden kleine moleculen: de <b>monomeren</b>. Het stukje dat steeds terugkomt, is de <b>herhalingseenheid</b>. Die teken je tussen haken met een n. De bindingen aan beide kanten lopen door de haken heen.'},
-  {t: 'Additiepolymerisatie', b: () => beeldAdditie(M.additie('propeen')), p: 'Monomeren met een <b>C=C</b> kunnen aan elkaar koppelen. De dubbele binding klapt open en elk C-atoom bindt aan een buurmolecuul. Er komt niets vrij. Propeen geeft zo <b>polypropeen</b>. Let op: de CH₃-groep hangt aan de keten, hij hoort er niet in.'},
-  {t: 'Terug naar het monomeer', b: () => beeldAdditie(M.additie('chlooretheen')), p: 'Van een additiepolymeer vind je het monomeer zo: neem twee C-atomen uit de keten met hun groepen, en zet er een dubbele binding tussen. Polychlooretheen (PVC) komt van chlooretheen, CH₂=CHCl.'},
-  {t: 'Polyesters', b: () => beeldCondensatie(M.DIOLEN[0], M.DIZUREN[1]), p: 'Een monomeer met <b>twee</b> OH-groepen (een diol) en een monomeer met <b>twee</b> COOH-groepen (een dizuur) koppelen steeds verder via estergroepen. Bij elke koppeling komt water vrij: <b>condensatiepolymerisatie</b>. Het product is een <b>polyester</b>. PET (van petflessen) is zo gemaakt.'},
-  {t: 'Polyamiden', b: () => beeldCondensatie(M.DIAMINES[1], M.DIZUREN[2]), p: 'Een diamine (twee NH₂-groepen) en een dizuur geven <b>amidebindingen</b> –CO–NH–. Het product is een <b>polyamide</b>. Hexaan-1,6-diamine + hexaandizuur → nylon-6,6. Ook hier komt per binding een watermolecuul vrij.'},
-  {t: 'Eén monomeer, twee groepen', b: () => beeldCondensatie(M.EEN[0], null), p: 'Een monomeer kan ook zelf twee verschillende groepen hebben, zoals 2-hydroxypropaanzuur (melkzuur). Het reageert met zichzelf tot een polyester: <b>PLA</b>. PLA is afbreekbaar door hydrolyse en wordt gebruikt voor bekers en hechtdraad.'},
-  {t: 'Thermoplast of thermoharder', b: () => toon([[{rij: {units: [{t: 'label', l: 'H'}, {t: 'O'}, {t: 'C'}, {t: 'C', down: 'OH'}, {t: 'C'}, {t: 'O'}, {t: 'label', l: 'H'}]}}], [P('propaan-1,2,3-triol (glycerol): drie OH-groepen')]], 'propaan-1,2,3-triol'), p: 'Monomeren met twee reactieve groepen geven lange, losse ketens: een <b>thermoplast</b>. Die wordt zacht bij verwarmen en kun je opnieuw vormen. Heeft een monomeer <b>drie</b> reactieve groepen, zoals propaan-1,2,3-triol, dan ontstaan dwarsverbindingen: een <b>netwerk</b>. Dat is een <b>thermoharder</b>: bij verwarmen ontleedt hij voordat hij smelt.'},
-  {t: 'Eiwitten', b: () => toon([[{rij: M.aminozuurRij(M.aminozuur('Gly'))}, P('+'), {rij: M.aminozuurRij(M.aminozuur('Ala'))}], [P('→'), {rij: M.peptideRij(['Gly', 'Ala'])}, P('+ H₂O')]], 'glycine en alanine'), p: 'Eiwitten zijn polyamiden uit <b>aminozuren</b>. De COOH-groep van het ene aminozuur reageert met de NH₂-groep van het volgende. Zo ontstaat een <b>peptidebinding</b> –CO–NH– en komt water vrij. n aminozuren geven n − 1 peptidebindingen.'},
-  {t: 'Afbreken door hydrolyse', b: () => toon([[{rij: M.peptideRij(['Gly', 'Ala'])}, P('+ H₂O')], [P('→'), {rij: M.aminozuurRij(M.aminozuur('Gly'))}, P('+'), {rij: M.aminozuurRij(M.aminozuur('Ala'))}]], 'hydrolyse van een dipeptide'), p: 'Ester- en amidebindingen kun je met water weer verbreken. Bij de vertering splitsen enzymen zo eiwitten in aminozuren en vetten in glycerol en vetzuren. Condensatiepolymeren zoals PLA breken op dezelfde manier af; additiepolymeren zoals PE niet, daarom zijn die zo lang houdbaar in het milieu.'},
+  {id: 'p-verestering', t: 'Verestering', b: () => beeldEster(2, 2), p: 'Een alkaanzuur en een alkanol reageren tot een <b>ester</b> en water. Het zuur verliest de OH van de COOH-groep, het alkanol de H van zijn OH-groep. Er komt een watermolecuul vrij: een <b>condensatiereactie</b>. Rechts: ethaanzuur + ethanol → ethylethanoaat + water.'},
+  {id: 'p-naam', t: 'De naam van een ester', b: () => beeldEster(4, 1), p: 'De naam heeft twee delen. Eerst de alkylgroep van het alkanol (methyl, ethyl …), dan het zuurdeel met de uitgang <b>-oaat</b>. Butaanzuur + methanol → <b>methylbutanoaat</b>. Het C-atoom met de =O hoort bij het zuurdeel.'},
+  {id: 'p-hydrolyse', t: 'Hydrolyse', b: () => beeldEster(2, 2, true), p: 'Bij <b>hydrolyse</b> splitst water een ester weer in het zuur en het alkanol. Het is de omgekeerde reactie. Een zuur of base helpt als katalysator. Verestering en hydrolyse vormen samen een evenwicht.'},
+  {id: 'p-polymeren', t: 'Polymeren', b: () => toon([[{rij: M.stukjeAdditie(M.additie('etheen'), 4)}], [{rij: M.herhaalRij(M.additie('etheen'))}]], 'polyetheen'), p: 'Een <b>polymeer</b> is een heel lang molecuul uit duizenden kleine moleculen: de <b>monomeren</b>. Het stukje dat steeds terugkomt, is de <b>herhalingseenheid</b>. Die teken je tussen haken met een n. De bindingen aan beide kanten lopen door de haken heen.'},
+  {id: 'p-additie', t: 'Additiepolymerisatie', b: () => beeldAdditie(M.additie('propeen')), p: 'Monomeren met een <b>C=C</b> kunnen aan elkaar koppelen. De dubbele binding klapt open en elk C-atoom bindt aan een buurmolecuul. Er komt niets vrij. Propeen geeft zo <b>polypropeen</b>. Let op: de CH₃-groep hangt aan de keten, hij hoort er niet in.'},
+  {id: 'p-terug', t: 'Terug naar het monomeer', b: () => beeldAdditie(M.additie('chlooretheen')), p: 'Van een additiepolymeer vind je het monomeer zo: neem twee C-atomen uit de keten met hun groepen, en zet er een dubbele binding tussen. Polychlooretheen (PVC) komt van chlooretheen, CH₂=CHCl.'},
+  {id: 'p-polyester', t: 'Polyesters', b: () => beeldCondensatie(M.DIOLEN[0], M.DIZUREN[1]), p: 'Een monomeer met <b>twee</b> OH-groepen (een diol) en een monomeer met <b>twee</b> COOH-groepen (een dizuur) koppelen steeds verder via estergroepen. Bij elke koppeling komt water vrij: <b>condensatiepolymerisatie</b>. Het product is een <b>polyester</b>. PET (van petflessen) is zo gemaakt.'},
+  {id: 'p-polyamide', t: 'Polyamiden', b: () => beeldCondensatie(M.DIAMINES[1], M.DIZUREN[2]), p: 'Een diamine (twee NH₂-groepen) en een dizuur geven <b>amidebindingen</b> –CO–NH–. Het product is een <b>polyamide</b>. Hexaan-1,6-diamine + hexaandizuur → nylon-6,6. Ook hier komt per binding een watermolecuul vrij.'},
+  {id: 'p-een', t: 'Eén monomeer, twee groepen', b: () => beeldCondensatie(M.EEN[0], null), p: 'Een monomeer kan ook zelf twee verschillende groepen hebben, zoals 2-hydroxypropaanzuur (melkzuur). Het reageert met zichzelf tot een polyester: <b>PLA</b>. PLA is afbreekbaar door hydrolyse en wordt gebruikt voor bekers en hechtdraad.'},
+  {id: 'p-thermo', t: 'Thermoplast of thermoharder', b: () => toon([[{rij: {units: [{t: 'label', l: 'H'}, {t: 'O'}, {t: 'C'}, {t: 'C', down: 'OH'}, {t: 'C'}, {t: 'O'}, {t: 'label', l: 'H'}]}}], [P('propaan-1,2,3-triol (glycerol): drie OH-groepen')]], 'propaan-1,2,3-triol'), p: 'Monomeren met twee reactieve groepen geven lange, losse ketens: een <b>thermoplast</b>. Die wordt zacht bij verwarmen en kun je opnieuw vormen. Heeft een monomeer <b>drie</b> reactieve groepen, zoals propaan-1,2,3-triol, dan ontstaan dwarsverbindingen: een <b>netwerk</b>. Dat is een <b>thermoharder</b>: bij verwarmen ontleedt hij voordat hij smelt.'},
+  {id: 'p-eiwitten', t: 'Eiwitten', b: () => toon([[{rij: M.aminozuurRij(M.aminozuur('Gly'))}, P('+'), {rij: M.aminozuurRij(M.aminozuur('Ala'))}], [P('→'), {rij: M.peptideRij(['Gly', 'Ala'])}, P('+ H₂O')]], 'glycine en alanine'), p: 'Eiwitten zijn polyamiden uit <b>aminozuren</b>. De COOH-groep van het ene aminozuur reageert met de NH₂-groep van het volgende. Zo ontstaat een <b>peptidebinding</b> –CO–NH– en komt water vrij. n aminozuren geven n − 1 peptidebindingen.'},
+  {id: 'p-afbreken', t: 'Afbreken door hydrolyse', b: () => toon([[{rij: M.peptideRij(['Gly', 'Ala'])}, P('+ H₂O')], [P('→'), {rij: M.aminozuurRij(M.aminozuur('Gly'))}, P('+'), {rij: M.aminozuurRij(M.aminozuur('Ala'))}]], 'hydrolyse van een dipeptide'), p: 'Ester- en amidebindingen kun je met water weer verbreken. Bij de vertering splitsen enzymen zo eiwitten in aminozuren en vetten in glycerol en vetzuren. Condensatiepolymeren zoals PLA breken op dezelfde manier af; additiepolymeren zoals PE niet, daarom zijn die zo lang houdbaar in het milieu.'},
 ];
 let W = 0;
 function gaStap(i) { W = i; const w = WALK[W]; w.b(); caption(w.t, `${W + 1} van ${WALK.length}`); }
@@ -158,6 +160,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Kort overzicht</h2><ul>
     <li><b>Additie:</b> monomeer met C=C, niets komt vrij, keten van alleen C-atomen.</li>
@@ -168,6 +171,13 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const i = WALK.findIndex(x => x.id === id); if (i < 0) return;
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(i); renderUitleg();
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -373,4 +383,5 @@ function renderResultaat() {
 }
 
 /* ---------- start ---------- */
-zetTab(TAB);
+/* Komt de leerling terug van een link in een hulptekst, dan gaat Uitleg open bij de stap waar hij was. */
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }
