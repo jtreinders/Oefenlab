@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licht en schaduw | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/licht-en-schaduw/index.html">
+<meta name="description" content="Verschuif een lamp, een voorwerp en een spiegel. Leer over schaduw, kernschaduw en halfschaduw, de spiegelwet, het spiegelbeeld en het gezichtsveld.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Licht en schaduw <small>schaduw, spiegels en gezichtsveld</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Lamp en voorwerp"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Licht in de onderbouw en NaSk1 vmbo: zien, lichtbronnen, schaduw, kernschaduw en halfschaduw, spiegelwet, spiegelbeeld en gezichtsveld. Rekenen met de grootte van de schaduw begint bij basis. Het gezichtsveld construeren begint ook bij basis.</p>
+    <p><b>Model.</b> Licht loopt in rechte lijnen. Buiging, verstrooiing in de lucht en terugkaatsing van de muren zijn weggelaten. In het echt is een kernschaduw daardoor nooit helemaal zwart. De lampen in <i>Schaduw</i> zijn puntbronnen.</p>
+    <p><b>Twee lampen of één grote lamp.</b> De randen van de schaduw liggen op dezelfde plek. Bij twee lampen heeft de halfschaduw één grijstint. Bij een grote lamp loopt hij geleidelijk over; dat staat in het beeld als één grijstint.</p>
+    <p><b>Bewegende stipjes</b> laten de richting van het licht zien. Echt licht gaat 300 000 km per seconde. Er is maar een klein deel van alle stralen getekend.</p>
+    <p><b>Schaal.</b> In <i>Schaduw</i> is 6 beeldpunten 1 cm. Bij het spiegelbeeld is 80 beeldpunten 1 m.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Lichtbronnen, lichtstralen en schaduw: puntbron, kernschaduw, halfschaduw en de grootte van een schaduw berekenen. Met de spiegelwet, hoek van inval en hoek van terugkaatsing, de normaal, het spiegelbeeld en het gezichtsveld van een spiegel.</p>
+<p>Natuurkunde · Licht · vmbo</p>
+<p>Wat je ziet:</p>
+<ul><li>Een lamp, een voorwerp en een scherm. De lichtstralen langs de randen laten zien waar de schaduw komt. Met twee lampen ontstaan een kernschaduw en een halfschaduw.</li><li>Een spiegel met een invallende en een teruggekaatste straal, de normaal en de twee hoeken.</li><li>Een vlag met het spiegelbeeld achter de spiegel, en een kamer van boven met het gezichtsveld van het oog.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/reflections.html">Reflections</a></li><li><a href="../../natuurkunde/reflections-kleur.html">Reflections Kleur</a></li><li><a href="../../natuurkunde/lenzenlab/index.html">Lenzen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma} = K, S = 440, klem = (x, a, b) => Math.round(Math.max(a, Math.min(b, x)));
+const cm = x => `${komma((x / 6).toFixed(1))} cm`, schuif = (k, label, min, max, toon, step = 1) => ({soort: 'schuif', k, label, min, max, step, toon});
+const PERSONEN = [[110, 160], [310, 200], [420, 280]];
+startLab({
+  app: 'lichtenschaduw', niveau: 'ob', kern: K, walk: WALK, hulp: HULP, teken, schrijf: K.schrijf,
+  vrij: {
+    begin: {scene: 'schaduw', aan: true, plank: false, lx: 50, ly: 143, vx: 230, h: 60, l1: 95, l2: 190, hx: 300, hh: 60, groot: false, i: 40, vlx: 110, vly: 90, ex: 90, ey: 220, sb: 120, ox: 180, oy: 260},
+    scenes: [
+      {id: 'zien', n: 'Hoe zie je iets?', t: 'Doe de lamp uit of zet er een plank voor.'},
+      {id: 'schaduw', n: 'Schaduw van één lamp', t: 'Sleep de lamp en het voorwerp. Of gebruik de schuifjes.'},
+      {id: 'half', n: 'Twee lampen of een grote lamp', t: 'Maak een kernschaduw en een halfschaduw.'},
+      {id: 'spiegel', n: 'De spiegelwet', t: 'Sleep de lamp. Vergelijk de twee hoeken.'},
+      {id: 'spiegelbeeld', n: 'Het spiegelbeeld', t: 'Sleep de vlag en het oog.'},
+      {id: 'veld', n: 'Het gezichtsveld', t: 'Wie ziet het oog in de spiegel?'}
+    ],
+    bediening: (V, nv, s) => ({
+      zien: [{soort: 'knoppen', k: 'aan', label: 'Lamp', opties: [[true, 'aan'], [false, 'uit']]}, {soort: 'knoppen', k: 'plank', label: 'Plank voor het licht', opties: [[false, 'nee'], [true, 'ja']]}],
+      schaduw: [schuif('lx', 'Lamp tot scherm', 30, 120, x => cm(S - x)), schuif('ly', 'Hoogte van de lamp', 60, 226, x => cm(262 - x)), schuif('vx', 'Voorwerp tot scherm', 160, 420, x => cm(S - x)), schuif('h', 'Hoogte van het voorwerp', 24, 90, cm, 6)],
+      half: [{soort: 'knoppen', k: 'groot', label: 'Licht', opties: [[false, 'twee lampen'], [true, 'grote lamp']]}, schuif('l1', V.groot ? 'Bovenkant van de lamp' : 'Bovenste lamp', 40, 138, x => cm(262 - x)), schuif('l2', V.groot ? 'Onderkant van de lamp' : 'Onderste lamp', 148, 246, x => cm(262 - x)), schuif('hx', 'Voorwerp tot scherm', 140, 400, x => cm(S - x)), schuif('hh', 'Hoogte van het voorwerp', 24, 120, cm, 6)],
+      spiegel: [schuif('i', 'Hoek van inval', 0, 80, x => `${x}°`)],
+      spiegelbeeld: [schuif('vlx', 'Vlag tot spiegel', 34, 210, x => `${komma((250 - x) / 80)} m`, 4), schuif('vly', 'Hoogte van de vlag', 50, 250, x => `${komma((284 - x) / 80)} m`, 4), schuif('ex', 'Oog tot spiegel', 34, 210, x => `${komma((250 - x) / 80)} m`, 4), schuif('ey', 'Hoogte van het oog', 40, 260, x => `${komma((284 - x) / 80)} m`, 4)],
+      veld: [schuif('sb', 'Breedte van de spiegel', 40, 240, x => `${komma(x / 100)} m`, 10), schuif('ox', 'Oog naar links of rechts', 40, 440, x => `${komma(x / 100)} m`, 5), schuif('oy', 'Afstand van oog tot muur', 110, 295, x => `${komma((x - 60) / 100)} m`, 5)]
+    })[s.id],
+    sleep: (n, x, y, V) => {
+      if (V.scene === 'schaduw') { if (n === 'lamp') { V.lx = klem(x, 30, 120); V.ly = klem(y, 60, 226); } else V.vx = klem(x, 160, 420); }
+      if (V.scene === 'half') V.hx = klem(x, 140, 400);
+      if (V.scene === 'spiegel') V.i = klem(Math.atan2(240 - x, 262 - y) * 180 / Math.PI, 0, 80);
+      if (V.scene === 'spiegelbeeld') { const p = n === 'oog' ? ['ex', 'ey', 40, 260] : ['vlx', 'vly', 50, 250]; V[p[0]] = klem(x, 34, 210); V[p[1]] = klem(y, p[2], p[3]); }
+      if (V.scene === 'veld') { V.ox = klem(x, 40, 440); V.oy = klem(y, 110, 295); }
+    },
+    toestand: (V, nv, s) => {
+      if (s.id === 'zien') { const zie = V.aan && !V.plank; return {beeld: {scene: 'zien', aan: V.aan, plank: V.plank}, titel: zie ? 'Je ziet het boek' : 'Je ziet het boek niet', tekst: zie ? 'Licht kaatst van het boek naar je oog.' : 'Er komt geen licht van het boek in je oog.', uit: zie ? 'Het licht gaat van de lamp naar het boek. Het papier kaatst het alle kanten op terug. Een deel komt in je oog.' : V.aan ? 'De plank houdt het licht tegen. Er komt geen licht op het boek. In een echte kamer komt er nog wat licht via de muren.' : 'Zonder lichtbron is er geen licht dat kan terugkaatsen.'}; }
+      if (s.id === 'schaduw') { const f = (S - V.lx) / (V.vx - V.lx); return {beeld: {scene: 'schaduw', lx: V.lx, ly: V.ly, vx: V.vx, h: V.h}, rijen: [['hoogte van het voorwerp', cm(V.h)], ['hoogte van de schaduw', cm(V.h * f)]], titel: `De schaduw is ${komma(f)} keer zo hoog`, tekst: 'Kijk naar de stralen langs de randen.', uit: `De lamp staat ${cm(V.vx - V.lx)} van het voorwerp en ${cm(S - V.lx)} van het scherm. Dat is ${komma(f)} keer zo ver. Daarom is de schaduw ook ${komma(f)} keer zo hoog.`}; }
+      if (s.id === 'half') { const v = {x: V.hx, boven: 143 - V.hh / 2, onder: 143 + V.hh / 2}, Z = K.stukken([[44, V.l1], [44, V.l2]], v, S, 24, 262, V.groot), som = n => cm(Z.filter(z => z[2] === n).reduce((t, z) => t + z[1] - z[0], 0)); const kern = Z.some(z => z[2] === 'kernschaduw');
+        return {beeld: {scene: 'half', l1: V.l1, l2: V.l2, vx: V.hx, h: V.hh, groot: V.groot}, rijen: [['kernschaduw op het scherm', som('kernschaduw')], ['halfschaduw op het scherm', som('halfschaduw')]], titel: kern ? 'Kernschaduw en halfschaduw' : 'Geen kernschaduw op het scherm', tekst: kern ? 'In de kernschaduw komt van geen enkele kant licht.' : 'Overal op het scherm komt nog licht.', uit: kern ? 'Schuif het voorwerp naar het scherm. De kernschaduw wordt groter en de halfschaduw smaller.' : 'Het voorwerp is klein vergeleken met het licht. Vanaf elke plek op het scherm zie je nog een stuk licht.'}; }
+      if (s.id === 'spiegel') return {beeld: {scene: 'spiegel', i: V.i}, rijen: [['hoek van inval i', `${V.i}°`], ['hoek van terugkaatsing t', `${V.i}°`], ['hoek met de spiegel', `${90 - V.i}°`]], titel: `i = t = ${V.i}°`, tekst: V.i ? 'Je meet de hoeken vanaf de normaal.' : 'Het licht komt loodrecht binnen en gaat recht terug.', uit: 'Bij elke hoek zijn i en t even groot. De hoek met de spiegel is de rest tot 90°.'};
+      if (s.id === 'spiegelbeeld') { const d = (250 - V.vlx) / 80; return {beeld: {scene: 'spiegelbeeld', lx: V.vlx, ly: V.vly, ex: V.ex, ey: V.ey}, rijen: [['vlag tot spiegel', `${komma(d)} m`], ['spiegel tot spiegelbeeld', `${komma(d)} m`]], titel: 'Even ver achter de spiegel', tekst: 'Beweeg het oog. Het spiegelbeeld blijft op zijn plek.', uit: 'Het spiegelbeeld hangt alleen af van de plek van de vlag. Beweeg je het oog, dan verandert alleen het punt op de spiegel waar het licht terugkaatst.'}; }
+      const a = 240 - V.sb / 2, b = 240 + V.sb / 2, E = [V.ox, V.oy], wie = PERSONEN.map((p, i) => K.zietVia(E, p, 60, a, b) ? 'ABC'[i] : '').filter(Boolean).join(', ');
+      return {beeld: {scene: 'veld', a, b, oog: E, P: PERSONEN}, rijen: [['te zien in de spiegel', wie || 'niemand']], titel: wie ? `Je ziet: ${wie}` : 'Je ziet niemand', tekst: 'Alles in het gele deel is te zien.', uit: 'Kom dichter bij de spiegel of neem een grotere spiegel. Het gele deel wordt dan groter. Kun jij iemand zien, dan kan die persoon jou ook zien: licht kan de weg ook andersom lopen.'};
+    }
+  },
+  start: () => ({beeld: {scene: 'schaduw', lx: 50, ly: 143, vx: 230, h: 60}, titel: 'Volg het licht', tekst: 'Licht gaat rechtdoor. Teken in gedachten de stralen.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
