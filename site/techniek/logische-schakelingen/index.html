@@ -110,7 +110,8 @@ import * as K from './kern.js';
 import * as Q from './vragen.js';
 import {teken} from './beeld.js';
 import '../../gedeeld/uitleghulp.js';
-import {HULP as UITLEGHULP} from './uitleghulp.js';
+import {HULP as HULP3} from './uitleghulp.js';
+import {HULP1, HULP2} from './uitleghulp-basis.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -621,37 +622,37 @@ function renderVrij() { ({1: vrijSysteembord, 2: vrijFormule, 3: vrijTechniek})[
 const f2 = s => { const f = K.leesFormule(s); return K.naarSchakeling(f); };
 const WALK = {
   1: [
-    {t: '1. Hoog en laag', p: 'Op het systeembord is elk signaal **hoog** (5 V, we schrijven 1) of **laag** (0 V, we schrijven 0). Een lampje op een blok laat zien of de uitgang hoog is.',
+    {id: 'sb-hoog-laag', t: '1. Hoog en laag', p: 'Op het systeembord is elk signaal **hoog** (5 V, we schrijven 1) of **laag** (0 V, we schrijven 0). Een lampje op een blok laat zien of de uitgang hoog is.',
       b: {soort: 'bord', net: [bron('A', 'drukschakelaar'), {id: 'L', t: 'uit', in: ['A'], label: 'led'}], inp: {A: 1}}},
-    {t: '2. Invoer, verwerking, uitvoer', p: 'Links staat de **invoer**: schakelaars en sensoren. In het midden de **verwerking**: poorten en andere blokken. Rechts de **uitvoer**: led, zoemer of relais.',
+    {id: 'sb-invoer-uitvoer', t: '2. Invoer, verwerking, uitvoer', p: 'Links staat de **invoer**: schakelaars en sensoren. In het midden de **verwerking**: poorten en andere blokken. Rechts de **uitvoer**: led, zoemer of relais.',
       b: {soort: 'bord', net: SB[0].net, inp: {S: 1.6, 'C.ref': 2.5}}},
-    {t: '3. Sensor en comparator', p: 'Een sensor geeft een spanning tussen 0 en 5 V. De **comparator** vergelijkt die met de **referentiespanning**. Is de sensorspanning hoger, dan is de uitgang hoog.',
+    {id: 'sb-comparator', t: '3. Sensor en comparator', p: 'Een sensor geeft een spanning tussen 0 en 5 V. De **comparator** vergelijkt die met de **referentiespanning**. Is de sensorspanning hoger, dan is de uitgang hoog.',
       b: {soort: 'bord', net: [{id: 'S', t: 'sensor', label: 'lichtsensor'}, {id: 'C', t: 'comp', in: ['S'], ref: 2.5}, {id: 'L', t: 'uit', in: ['C'], label: 'led'}], inp: {S: 3.1}}},
-    {t: '4. De EN-poort', p: 'De uitgang van een **EN-poort** is alleen hoog als **alle** ingangen hoog zijn. Hier is A hoog en B laag. De led blijft dus uit.',
+    {id: 'sb-en', t: '4. De EN-poort', p: 'De uitgang van een **EN-poort** is alleen hoog als **alle** ingangen hoog zijn. Hier is A hoog en B laag. De led blijft dus uit.',
       b: {soort: 'bord', net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'AND', in: ['A', 'B']}, {id: 'L', t: 'uit', in: ['P'], label: 'led'}], inp: {A: 1, B: 0}}},
-    {t: '5. De OF-poort', p: 'De uitgang van een **OF-poort** is hoog als **minstens één** ingang hoog is. Met A hoog en B laag brandt de led.',
+    {id: 'sb-of', t: '5. De OF-poort', p: 'De uitgang van een **OF-poort** is hoog als **minstens één** ingang hoog is. Met A hoog en B laag brandt de led.',
       b: {soort: 'bord', net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'OR', in: ['A', 'B']}, {id: 'L', t: 'uit', in: ['P'], label: 'led'}], inp: {A: 1, B: 0}}},
-    {t: '6. Invertor en NOR', p: 'Een **invertor** draait het signaal om: hoog wordt laag. Een OF-poort met een invertor erachter heet een **NOR**. Die is alleen hoog als alle ingangen laag zijn.',
+    {id: 'sb-nor', t: '6. Invertor en NOR', p: 'Een **invertor** draait het signaal om: hoog wordt laag. Een OF-poort met een invertor erachter heet een **NOR**. Die is alleen hoog als alle ingangen laag zijn.',
       b: {soort: 'bord', net: SB[3].net, inp: {A: 0, B: 0}}},
-    {t: '7. Geheugencel', p: 'Een **geheugencel** onthoudt. Een korte puls op set maakt de uitgang hoog. Die blijft hoog, ook als je loslaat. Alleen **reset** maakt hem weer laag.',
+    {id: 'sb-geheugencel', t: '7. Geheugencel', p: 'Een **geheugencel** onthoudt. Een korte puls op set maakt de uitgang hoog. Die blijft hoog, ook als je loslaat. Alleen **reset** maakt hem weer laag.',
       b: {soort: 'bord', net: SB[5].net, inp: {}, st: {M: 1}}},
-    {t: '8. Teller', p: 'Een **teller** telt pulsen. De vier leds geven de stand binair: 8, 4, 2 en 1. Stand 6 = 4 + 2: die twee leds branden.',
+    {id: 'sb-teller', t: '8. Teller', p: 'Een **teller** telt pulsen. De vier leds geven de stand binair: 8, 4, 2 en 1. Stand 6 = 4 + 2: die twee leds branden.',
       b: {soort: 'bord', net: SB[6].net, inp: {}, st: {T: {n: 6, vorig: 0}}}},
   ],
   2: [
-    {t: '1. Notatie', p: 'In Booleaanse algebra zijn er alleen 0 en 1. **A·B** is A EN B. **A + B** is A OF B. **¬A** is NIET A. Je ziet ook A̅, A\' of !A voor NIET A.',
+    {id: 'ba-notatie', t: '1. Notatie', p: 'In Booleaanse algebra zijn er alleen 0 en 1. **A·B** is A EN B. **A + B** is A OF B. **¬A** is NIET A. Je ziet ook A̅, A\' of !A voor NIET A.',
       b: {soort: 'poorten', net: f2('A·B'), inp: {A: 1, B: 1}}},
-    {t: '2. Volgorde', p: 'Net als bij rekenen geldt een volgorde: eerst **¬**, dan **·**, dan **+**. Dus A + B·C betekent A + (B·C). Haakjes gaan altijd voor.',
+    {id: 'ba-volgorde', t: '2. Volgorde', p: 'Net als bij rekenen geldt een volgorde: eerst **¬**, dan **·**, dan **+**. Dus A + B·C betekent A + (B·C). Haakjes gaan altijd voor.',
       b: {soort: 'poorten', net: f2('A + B·C'), inp: {A: 0, B: 1, C: 1}}},
-    {t: '3. Poortsymbolen', p: 'In Europa gebruik je rechthoeken: **&** = AND, **≥1** = OR, **1** = NOT, **=1** = XOR. Een **rondje** aan de uitgang draait de uitkomst om. Onder het beeld kun je de Amerikaanse vormen kiezen.',
+    {id: 'ba-symbolen', t: '3. Poortsymbolen', p: 'In Europa gebruik je rechthoeken: **&** = AND, **≥1** = OR, **1** = NOT, **=1** = XOR. Een **rondje** aan de uitgang draait de uitkomst om. Onder het beeld kun je de Amerikaanse vormen kiezen.',
       b: {soort: 'poorten', net: f2('¬A·B'), inp: {A: 0, B: 1}}},
-    {t: '4. NAND en NOR', p: '**NAND** = NIET (A·B): alleen 0 als alles 1 is. **NOR** = NIET (A + B): alleen 1 als alles 0 is. Met alleen NAND-poorten kun je elke schakeling bouwen.',
+    {id: 'ba-nand-nor', t: '4. NAND en NOR', p: '**NAND** = NIET (A·B): alleen 0 als alles 1 is. **NOR** = NIET (A + B): alleen 1 als alles 0 is. Met alleen NAND-poorten kun je elke schakeling bouwen.',
       b: {soort: 'poorten', net: f2('¬(A·B)'), inp: {A: 1, B: 1}}},
-    {t: '5. XOR', p: '**XOR** (exclusieve OF) is 1 als de ingangen **verschillen**. A ⊕ B = A·¬B + ¬A·B. XOR zit in elke opteller.',
+    {id: 'ba-xor', t: '5. XOR', p: '**XOR** (exclusieve OF) is 1 als de ingangen **verschillen**. A ⊕ B = A·¬B + ¬A·B. XOR zit in elke opteller.',
       b: {soort: 'poorten', net: f2('A ⊕ B'), inp: {A: 1, B: 0}}},
-    {t: '6. De Morgan', p: '**¬(A·B) = ¬A + ¬B** en **¬(A + B) = ¬A·¬B**. Breek de streep, en verander · in + (of + in ·). Zo kun je een NAND omschrijven naar een OF met omgekeerde ingangen.',
+    {id: 'ba-de-morgan', t: '6. De Morgan', p: '**¬(A·B) = ¬A + ¬B** en **¬(A + B) = ¬A·¬B**. Breek de streep, en verander · in + (of + in ·). Zo kun je een NAND omschrijven naar een OF met omgekeerde ingangen.',
       b: {soort: 'poorten', net: f2('¬A + ¬B'), inp: {A: 1, B: 1}}},
-    {t: '7. De volle opteller', p: 'Een **volle opteller** telt drie bits op: A, B en de carry Cᵢₙ. De som **S** = A ⊕ B ⊕ Cᵢₙ. De carry **Cᵤᵢₜ** is 1 bij twee of meer enen. Vier optellers achter elkaar tellen twee getallen van 4 bits op.',
+    {id: 'ba-opteller', t: '7. De volle opteller', p: 'Een **volle opteller** telt drie bits op: A, B en de carry Cᵢₙ. De som **S** = A ⊕ B ⊕ Cᵢₙ. De carry **Cᵤᵢₜ** is 1 bij twee of meer enen. Vier optellers achter elkaar tellen twee getallen van 4 bits op.',
       b: {soort: 'poorten', net: Q.VOLLE_OPTELLER, inp: {A: 1, B: 1, Ci: 0}}},
   ],
   3: [
@@ -695,7 +696,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap · ${NIVNAAM[NIV]}</h2>
     <div class="wprog">Stap ${w + 1} van ${lijst.length}<span class="wdots">${lijst.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < w ? 'done' : ''} ${i === w ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(x.t)}</h3><p>${vet(x.p)}</p></div>
-    ${x.id ? UitlegHulp.html(x.id, UITLEGHULP, {titel: x.t, laatste: w === lijst.length - 1}) : ''}
+    ${UitlegHulp.html(x.id, UITLEGHULP[NIV], {titel: x.t.replace(/^\d+\.\s*/, ''), laatste: w === lijst.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${w === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${w === lijst.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
     ${NASLAG[NIV]}`;
   toon(x.b); caption(esc(x.t), '');
@@ -709,8 +710,10 @@ function renderUitleg() {
     speel = 1; door(); renderUitleg(); $('#wspeel').focus();
   };
   UitlegHulp.koppel({gaNaar: gaNaarStap});
+  $('#left .uhulp')?.addEventListener('click', () => { if (speel) { stopSpeel(); $('#wspeel').textContent = '▶ Speel alles af'; } });
 }
-/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Alleen niveau 3 heeft ID's. */
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Elk niveau heeft zijn eigen teksten en eigen vervolg. */
+const UITLEGHULP = {1: HULP1, 2: HULP2, 3: HULP3};
 function gaNaarStap(id) {
   const n = [1, 2, 3].find(k => WALK[k].some(x => x.id === id)); if (!n) return;
   stopSpeel(); W[n] = WALK[n].findIndex(x => x.id === id);
