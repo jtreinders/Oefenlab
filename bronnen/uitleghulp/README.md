@@ -445,7 +445,6 @@ en bladert de leerling zelf door de beelden.
   - Voortplanting: *ontvanger* (hormoon), *terugtellen*, *theezakje* (placenta). Ecosystemen: *van 100 naar 1*, *legosteentjes*.
 - **Een lab op `biologie-proeven/proef.js`** (Fotosynthese; ook Osmose en Temperatuurregeling): dat bestand kent de hulpknoppen niet.
   `koppelFotosyntheseHulp` in `fotosynthese/uitleghulp.js` hangt ze na het tekenen onder de stap en stopt *Speel alles af*.
-
 - **Scheikunde vmbo, ronde 3 van #2276.** Deze vergelijkingen zijn gemaakt met `site/scheikunde/uitlegbeeld.js`: je schrijft scènes met één zin en een lijst dingen
   (`blok`, `bol`, `tekst`, `lijn`, `pijl`, `mens` of een eigen soort). Een ding met hetzelfde id schuift naar zijn nieuwe plek. Uitleg staat bovenin dat bestand.
   Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-3.test.mjs`. Gebruik in de eigenschappen van een ding niet de namen `s`, `x`, `y` en `o`.

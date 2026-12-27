@@ -34,9 +34,9 @@ test('werkelijke uitleg-render opent het eindbeeld en keert via Volgende naar de
   }
   const bron=lees('vp-app.js');
   const helpers=bron.slice(bron.indexOf('/* een tekening in een doos zetten'),bron.indexOf('/* ================= VRIJ PROBEREN'));
-  const api=new Function('$','$$','U','F','VP','lees','bewaar','esc','opTab','wegTab','BRON_ANA','BRON_UIT',
+  const api=new Function('$','$$','U','F','VP','lees','bewaar','esc','opTab','wegTab','BRON_ANA','BRON_UIT','UitlegHulp','window',
     helpers+'\nreturn {tekenStap, kies:(o,s)=>{uOnd=o;uStap=s;tekenStap();}};')(
-    node,()=>[],UITLEG,VP.fig,VP,(_,v)=>v,()=>{},s=>s,{}, {},'','');
+    node,()=>[],UITLEG,VP.fig,VP,(_,v)=>v,()=>{},s=>s,{}, {},'','',{html:()=>'',koppel(){}},{});
   const i=UITLEG.findIndex(o=>o.id==='bevruchting');
   api.kies(i,UITLEG[i].stappen.length-1);
   assert.match(node('#u-fig').innerHTML,/data-stap="3"/);
