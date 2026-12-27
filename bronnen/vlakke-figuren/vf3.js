@@ -59,12 +59,12 @@ function parScript(box){
   function stair(from,col){var m=vadd(from,P(2,0)),e=vadd(from,P(2,3));F.seg(from,m,'stair');F.seg(m,e,'stair');F.text(vmul(vadd(from,m),.5),'2','sttx',0,18);F.text(vmul(vadd(m,e),.5),'3','sttx',14,4)}
   Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Parallellogram in een rooster'});
       F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
-    steps:[{t:'A, B en C zijn gegeven. Waar ligt D, zodat ABCD een parallellogram is?'},
-      {t:'Van B naar C ga je 2 hokjes naar rechts en 3 hokjes omhoog.',run:function(){stair(B)}},
-      {t:'Doe hetzelfde vanaf A. Daar ligt D.',run:function(){stair(A);lab([A,B,C,D],['A','B','C','D'])}},
-      {t:'Trek de zijden. De overstaande zijden zijn evenwijdig en even lang.',run:function(){base();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));lab(ps,['A','B','C','D'])}},
-      {t:'Teken de diagonalen. Ze delen elkaar <b>middendoor</b>: S ligt in het midden van AC én van BD.',run:function(){var S=vmul(vadd(A,C),.5);F.seg(A,C,'help');F.seg(B,D,'help');F.ticks(A,S,1);F.ticks(S,C,1);F.ticks(B,S,2);F.ticks(S,D,2);ptLabel(F,S,'S',P(S.x,S.y+5),'pt')}},
-      {t:'Maak alle zijden even lang: een <b>ruit</b>. Nu staan de diagonalen ook loodrecht op elkaar, en ze zijn symmetrieassen.',run:function(){var from=[A,B,C,D];stop();
+    steps:[{id:'vf-par-vraag',t:'A, B en C zijn gegeven. Waar ligt D, zodat ABCD een parallellogram is?'},
+      {id:'vf-par-hokjes',t:'Van B naar C ga je 2 hokjes naar rechts en 3 hokjes omhoog.',run:function(){stair(B)}},
+      {id:'vf-par-stap',t:'Doe hetzelfde vanaf A. Daar ligt D.',run:function(){stair(A);lab([A,B,C,D],['A','B','C','D'])}},
+      {id:'vf-par-zijden',t:'Trek de zijden. De overstaande zijden zijn evenwijdig en even lang.',run:function(){base();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));lab(ps,['A','B','C','D'])}},
+      {id:'vf-par-diagonalen',t:'Teken de diagonalen. Ze delen elkaar <b>middendoor</b>: S ligt in het midden van AC én van BD.',run:function(){var S=vmul(vadd(A,C),.5);F.seg(A,C,'help');F.seg(B,D,'help');F.ticks(A,S,1);F.ticks(S,C,1);F.ticks(B,S,2);F.ticks(S,D,2);ptLabel(F,S,'S',P(S.x,S.y+5),'pt')}},
+      {id:'vf-par-ruit',t:'Maak alle zijden even lang: een <b>ruit</b>. Nu staan de diagonalen ook loodrecht op elkaar, en ze zijn symmetrieassen.',run:function(){var from=[A,B,C,D];stop();
         stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(R[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1){var M=P(5,3);F.marks(ps,analyse(ps),{par:false});F.seg(ps[0],ps[2],'symax');F.seg(ps[1],ps[3],'symax');F.rightMark(M,ps[2],ps[3])}lab(ps,['A','B','C','D'])})}}]});
 }
 
@@ -126,11 +126,11 @@ function vliegScript(box){
   function morph(from,to,names,after){stop();stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1&&after)after(ps);lab(ps,names)})}
   Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Vlieger en trapezium in een rooster'});
       F.seg(A,C,'symax');F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
-    steps:[{t:'AC is de symmetrieas van vlieger ABCD. A, B en C zijn gegeven.'},
-      {t:'Spiegel B in AC. B ligt 2 hokjes onder AC, dus D ligt 2 hokjes erboven.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);var g=F.dot(B,'pt new',6);var s0=F.S(B),s1=F.S(D);
+    steps:[{id:'vf-vlieger-gegeven',t:'AC is de symmetrieas van vlieger ABCD. A, B en C zijn gegeven.'},
+      {id:'vf-vlieger-spiegel',t:'Spiegel B in AC. B ligt 2 hokjes onder AC, dus D ligt 2 hokjes erboven.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);var g=F.dot(B,'pt new',6);var s0=F.S(B),s1=F.S(D);
         if(!still()){g.style.transition='transform 1.2s ease-in-out';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transform='translate(0px,'+(s1.y-s0.y)+'px)'})})}else g.setAttribute('cy',s1.y);ptLabel(F,D,'D',P(3,3),'pt')}},
-      {t:'Trek de zijden. AB = AD en CB = CD: twee paar even lange zijden die naast elkaar liggen.',run:function(){F.clear();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));F.seg(A,C,'symax');lab(ps,['A','B','C','D'])}},
-      {t:'De diagonalen staan loodrecht op elkaar. Diagonaal AC deelt BD middendoor.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);F.ticks(B,P(3,3),1);F.ticks(P(3,3),D,1)}},
-      {t:'Een <b>gelijkbenig trapezium</b> heeft ook een symmetrieas. Die gaat door het midden van de twee evenwijdige zijden.',run:function(){morph([A,B,C,D],[P(1,1),P(8,1),P(6,5),P(3,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps));F.seg(P(4.5,0),P(4.5,6),'symax')})}},
-      {t:'Een <b>rechthoekig trapezium</b> heeft twee evenwijdige zijden en twee rechte hoeken.',run:function(){morph([P(1,1),P(8,1),P(6,5),P(3,5)],[P(1,1),P(8,1),P(5,5),P(1,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps))})}}]});
+      {id:'vf-vlieger-zijden',t:'Trek de zijden. AB = AD en CB = CD: twee paar even lange zijden die naast elkaar liggen.',run:function(){F.clear();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));F.seg(A,C,'symax');lab(ps,['A','B','C','D'])}},
+      {id:'vf-vlieger-diagonalen',t:'De diagonalen staan loodrecht op elkaar. Diagonaal AC deelt BD middendoor.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);F.ticks(B,P(3,3),1);F.ticks(P(3,3),D,1)}},
+      {id:'vf-vlieger-gbt',t:'Een <b>gelijkbenig trapezium</b> heeft ook een symmetrieas. Die gaat door het midden van de twee evenwijdige zijden.',run:function(){morph([A,B,C,D],[P(1,1),P(8,1),P(6,5),P(3,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps));F.seg(P(4.5,0),P(4.5,6),'symax')})}},
+      {id:'vf-vlieger-rht',t:'Een <b>rechthoekig trapezium</b> heeft twee evenwijdige zijden en twee rechte hoeken.',run:function(){morph([P(1,1),P(8,1),P(6,5),P(3,5)],[P(1,1),P(8,1),P(5,5),P(1,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps))})}}]});
 }

@@ -41,6 +41,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Wiskunde (uitrol #2276, ronde 5): Geodriehoek, Oppervlakte, Statistiek, Kans | `site/wiskunde/<lab>-uitleghulp.js` (gewoon script, zet `HULP_…`) en `site/wiskunde/kanslab/uitleghulp.js`; de stappen staan in `STEPS`, `WALKS` of `lessons`. In `controle.mjs` één regel `wisLos(…)` |
+| Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
+| Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
 
 ## Een lab toevoegen
 
@@ -428,3 +431,15 @@ en bladert de leerling zelf door de beelden.
   heel getal zijn. Beide zijn getest in `bronnen/tests/uitleghulp-nask-start.test.mjs`.
 - *Kubusjes in 1 dm³* (Volume bepalen, stap cm³ en dm³): een rij van 10, een laag van 100 en dan 10 lagen. Code: `bronnen/stoffenlab/src/uitleghulp.js`,
   getest in `bronnen/tests/uitleghulp-onderbouw.test.mjs`.
+
+- **Wiskunde, ronde 5 van #2276.** Tekenhulp: `site/wiskunde/uitlegbeeld.js` (`WisBeeld`). Je schrijft scènes `[zin, getallen]` en één tekenfunctie; tussen twee scènes
+  lopen de getallen in elkaar over. Bouwstenen voor lijnen, bogen, hoeken, draaien en een punt dat een route loopt. Uitleg staat bovenin dat bestand.
+  Test van elk beeld en elk rekenvoorbeeld: `bronnen/tests/uitleghulp-wiskunde.test.mjs`.
+  - Geodriehoek: `geo-papier`, `geo-benen` (langere benen, zelfde hoek), `geo-kanten` (van rechts of van links tellen).
+  - Vlakke figuren: `vf-dozen`, `vf-latjes` (omtrek gelijk, oppervlakte kleiner), `vf-potlood` (gestrekte hoek), `vf-lijnen` (hoogtelijn, zwaartelijn, deellijn,
+    middelloodlijn), `vf-wereldbol`, `vf-klok` (360 min de hoek), `vf-krijtje` (waarom een boog), `vf-brug` (bestaat de driehoek?), `vf-ladder`, `vf-waaier`.
+  - Oppervlakte: `op-tuin` (omtrek en oppervlakte), `op-strookjes` (eenheden gelijk maken), `op-helft`, `op-toren`, `op-kaarten`, `op-hoekjes`, `op-wiel` (π),
+    `op-pizza`, `op-klimmer`, `op-etiket`, `op-schil`.
+  - Pythagoras: `py-draaien`, `py-bewijs`, `py-water`, `py-touw`, `py-nul`, `py-paal`, `py-gras`.
+  - Statistiek: `st-as`, `st-laden`, `st-nacht`, `st-honderd`, `st-delen`, `st-zakjes` en `st-weging` (zelfde bouwer), `st-lengte`, `st-zakgeld`, `st-elastiek`.
+  - Kans: `ka-siroop`, `ka-stenen`, `ka-bakje`, `ka-handen`, `ka-routes`.

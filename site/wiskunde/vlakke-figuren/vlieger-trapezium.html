@@ -366,6 +366,7 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 <p><b>Vlieger</b></p><ul><li>Eén diagonaal is een symmetrieas.</li><li>De diagonalen staan loodrecht op elkaar.</li><li>Er zijn twee paar even lange zijden die naast elkaar liggen. Twee hoeken zijn even groot.</li></ul>
 <p><b>Trapezium</b>: twee zijden zijn evenwijdig.</p><ul><li><b>Rechthoekig trapezium</b>: ook twee rechte hoeken.</li><li><b>Gelijkbenig trapezium</b>: een symmetrieas, de schuine zijden zijn even lang en de hoeken zijn twee aan twee gelijk.</li></ul>
 <p class="regel">Vierde punt van een vlieger? Spiegel het punt in de symmetrieas.</p>
+<div data-hulp="vf-vlieger-eigenschappen"></div><div data-hulp="vf-trapezium-eigenschappen"></div>
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
     <div id="extra"></div>
@@ -373,6 +374,9 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </main>
 <script src="../koershoekmeter-instrument.js"></script>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script>
 var SITE=[{"id": "p1", "f": "namen.html", "t": "Namen van vlakke figuren", "lv": "kt"}, {"id": "p2", "f": "hoeken-driehoek.html", "t": "Hoeken in een driehoek", "lv": "kt"}, {"id": "p3", "f": "driehoeken-tekenen.html", "t": "Driehoeken tekenen", "lv": "kt"}, {"id": "p4", "f": "parallellogram-ruit.html", "t": "Parallellogram en ruit", "lv": "kt"}, {"id": "p5", "f": "vlieger-trapezium.html", "t": "Vlieger en trapezium", "lv": "kt"}, {"id": "p6", "f": "hoeken-vierhoek.html", "t": "Hoeken in vierhoeken", "lv": "kt"}, {"id": "p7", "f": "door-elkaar.html", "t": "Alles door elkaar", "lv": "kt"}], THIS='p5';
 'use strict';
@@ -555,12 +559,16 @@ function Player(box,ex){
 
 /* ---------- een script met eigen tekening: afspelen, volgende, opnieuw ---------- */
 function Script(box,opt){
-  /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
+  /* opt.setup(stage), opt.steps=[{id:'vf-…', t:'tekst', run:function(stage){}}]; stappen met een id krijgen hulpknoppen (uitleghulp.js) */
   var i=0, play=false, t=0, n=opt.steps.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
-    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
-  var stage=$('.sc-stage',box);
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div><div class="sc-hulp"></div>';
+  var stage=$('.sc-stage',box), hulpI=-1;
+  function hulp(){ if(hulpI===i) return; hulpI=i; hulpVak($('.sc-hulp',box),opt.steps[i].id,'speler',THIS==='p7'&&i===n-1) }
+  /* wie de hulp opent, wil lezen: het afspelen stopt */
+  box.addEventListener('click',function(e){ if(play&&e.target.closest('.uh-knop')){play=false;clearTimeout(t);show()} });
   function show(){
+    hulp();
     $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
@@ -572,6 +580,14 @@ function Script(box,opt){
   $('.sc-again',box).onclick=function(){play=false;start()};
   $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
   start();
+  /* terug uit een ander lab: ga naar de stap waar de leerling was */
+  var doel=opt.steps.map(function(s){return s.id}).indexOf(HERVAT); if(HERVAT&&doel>=0){HERVAT=null;while(i<doel)next()}
+}
+/* Hulpknoppen onder een stap of een stuk uitleg (gedeeld/uitleghulp.js). Zonder id of zonder hulptekst blijft het vak leeg. */
+var HERVAT=null;
+function hulpVak(el,id,groep,laatste){
+  if(!el||!id||!window.UitlegHulp||!window.HULP_VLAKKE_FIGUREN) return;
+  el.innerHTML=UitlegHulp.html(id,HULP_VLAKKE_FIGUREN,{groep:groep,laatste:laatste}); UitlegHulp.koppel({});
 }
 
 /* ---------- termen die verhuizen (FLIP-animatie) ---------- */
@@ -688,14 +704,15 @@ function initPage(page){
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
   // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
-  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
+  if(window.UitlegHulp) HERVAT=UitlegHulp.hervat();
+  showView(HERVAT?'uitleg':h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(!MOUNTED[v]){
     MOUNTED[v]=true;
-    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='uitleg'){ $$('[data-hulp]').forEach(function(d){hulpVak(d,d.dataset.hulp,d.dataset.hulp)}); if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
     if(v==='vrij'){ PG.vrij($('#vrij')) }
     if(v==='oefen'){ selectPart(CUR) }
   }
@@ -1476,15 +1493,15 @@ P1.raadsel=function(){
 };
 /* uitleg: van gewone vierhoek naar vierkant */
 var FAM=[
- ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.'],
- ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).'],
- ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.'],
- ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.'],
- ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.'],
- ['rechthoek',[[0,0],[5,0],[5,3],[0,3]],'Zet het parallellogram rechtop. Vier rechte hoeken: een <b>rechthoek</b>.'],
- ['vierkant',[[0.5,0],[4.5,0],[4.5,4],[0.5,4]],'Maak alle zijden even lang. Een <b>vierkant</b>: vier rechte hoeken én vier even lange zijden.'],
- ['ruit',[[0,0],[4,0],[6,3.4641],[2,3.4641]],'Duw het vierkant scheef, maar houd de zijden even lang. Dat is een <b>ruit</b>.'],
- ['vlieger',[[0,1.7],[1.6,0],[6,1.7],[1.6,3.4]],'Twee paar even lange zijden die naast elkaar liggen: een <b>vlieger</b>. Eén diagonaal is de symmetrieas.']
+ ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.','vf-fam-gewoon'],
+ ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).','vf-fam-trapezium'],
+ ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.','vf-fam-gelijkbenig'],
+ ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.','vf-fam-rechthoekig'],
+ ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.','vf-fam-parallellogram'],
+ ['rechthoek',[[0,0],[5,0],[5,3],[0,3]],'Zet het parallellogram rechtop. Vier rechte hoeken: een <b>rechthoek</b>.','vf-fam-rechthoek'],
+ ['vierkant',[[0.5,0],[4.5,0],[4.5,4],[0.5,4]],'Maak alle zijden even lang. Een <b>vierkant</b>: vier rechte hoeken én vier even lange zijden.','vf-fam-vierkant'],
+ ['ruit',[[0,0],[4,0],[6,3.4641],[2,3.4641]],'Duw het vierkant scheef, maar houd de zijden even lang. Dat is een <b>ruit</b>.','vf-fam-ruit'],
+ ['vlieger',[[0,1.7],[1.6,0],[6,1.7],[1.6,3.4]],'Twee paar even lange zijden die naast elkaar liggen: een <b>vlieger</b>. Eén diagonaal is de symmetrieas.','vf-fam-vlieger']
 ];
 function famScript(box){
   var F,cur=null,stop=function(){};
@@ -1495,7 +1512,7 @@ function famScript(box){
   function go(k){stop();var to=FAM[k][1].map(function(q){return P(q[0],q[1])}),from=cur||to;
     stop=tween(1100,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});show(ps,e>=1?FAM[k][0]:null);if(e>=1)cur=to})}
   Script(box,{delay:4200,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.6,x1:6.6,y0:-0.8,y1:4.6,maxW:520,title:'Vierhoek die van vorm verandert'});cur=null;stop();go(0)},
-    steps:FAM.map(function(f,k){return {t:f[2],run:function(){go(k)}}})});
+    steps:FAM.map(function(f,k){return {id:f[3],t:f[2],run:function(){go(k)}}})});
 }
 function galerij(box){
   function card(name,o){return '<figure class="gal">'+shapeSVG(name,Object.assign({w:150,rot:0},o||{}))+'<figcaption><b>'+name+'</b><span>'+DEF[name]+'</span></figcaption></figure>'}
@@ -1616,12 +1633,12 @@ function scheurScript(box){
       F.poly(ps,'s1 papier');F.label(ps,0,'A');F.label(ps,1,'B');F.label(ps,2,'C');
       grp=[sector(A,B,C,cols[0],deg(angs[0])),sector(B,C,A,cols[1],deg(angs[1])),sector(C,A,B,cols[2],deg(angs[2]))];},
     steps:[
-      {t:'Knip een driehoek uit papier. Kleur de drie hoeken.'},
-      {t:'Scheur de drie hoeken eraf.',run:function(){grp.forEach(function(s,i){var c=centroid(ps),o=vmul(unit(vsub(s.V,c)),0.6);move(s,vadd(s.V,o),0,800)})}},
-      {t:'Leg de hoeken tegen elkaar, met de punten op één plek.',run:function(){
+      {id:'vf-scheur-knip',t:'Knip een driehoek uit papier. Kleur de drie hoeken.'},
+      {id:'vf-scheur-scheur',t:'Scheur de drie hoeken eraf.',run:function(){grp.forEach(function(s,i){var c=centroid(ps),o=vmul(unit(vsub(s.V,c)),0.6);move(s,vadd(s.V,o),0,800)})}},
+      {id:'vf-scheur-leg',t:'Leg de hoeken tegen elkaar, met de punten op één plek.',run:function(){
         var O=P(3.5,-1.9), base=0; F.seg(P(0.6,-1.9),P(6.4,-1.9),'help');
         grp.forEach(function(s){var sw=Math.abs(s.sw), start=s.sw>0?s.a0:s.a0+s.sw;move(s,O,base-start,1400);base+=sw})}},
-      {t:'Samen vormen ze een rechte lijn: een <b>gestrekte hoek</b> van 180°. Dat geldt voor élke driehoek.',run:function(){var t=F.el('text',{x:F.X(3.5),y:F.Y(-2.45),'class':'fname'},F.T);t.textContent=angs.join('° + ')+'° = 180°'}}
+      {id:'vf-scheur-lijn',t:'Samen vormen ze een rechte lijn: een <b>gestrekte hoek</b> van 180°. Dat geldt voor élke driehoek.',run:function(){var t=F.el('text',{x:F.X(3.5),y:F.Y(-2.45),'class':'fname'},F.T);t.textContent=angs.join('° + ')+'° = 180°'}}
     ]});
 }
 /* ================= 3 · driehoeken tekenen ================= */
@@ -1702,7 +1719,7 @@ P3.kan=function(){
 };
 
 /* ---------- geanimeerde constructie (uitleg en vrij proberen) ---------- */
-function consScript(box,spec){
+function consScript(box,spec,ids){ /* ids: vaste stap-ID's, alleen bij de voorbeelden in Uitleg */
   var b,st,stopT=function(){},pend=null,fr,pts={};
   function flush(){stopT();if(pend){var p=pend;pend=null;p();b.draw()}}
   function anim(dur,fn,end){flush();pend=end||null;stopT=tween(still()?0:dur,function(e){fn(e);b.draw()},function(){if(pend){var p=pend;pend=null;p();b.draw()}})}
@@ -1746,13 +1763,15 @@ function consScript(box,spec){
   }
   Script(box,{delay:3400,setup:function(stage){flush();stage.innerHTML='<div class="tbw"></div>';st={pts:clone(pts),segs:[],rays:[],arcs:[]};Object.keys(st.pts).forEach(function(k){st.pts[k]=P(st.pts[k].x,st.pts[k].y)});
       b=Bord($('.tbw',stage),fr,{st:st,title:'Tekenblad met een constructie'});b.draw()},
-    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps)});
+    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps).map(function(s,i){if(ids)s.id=ids[i];return s})});
 }
 function consUitleg(box){
-  var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43}},{n:'Twee zijden en de hoek ertussen',s:{type:'zhz',LM:4,KL:3,a:72}},{n:'Drie zijden',s:{type:'zzz',c:3,b:2,a:1.5}}];
+  var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43},ids:['vf-hzh-start','vf-hzh-zijde','vf-hzh-koers-a','vf-hzh-lijn-a','vf-hzh-koers-b','vf-hzh-lijn-b','vf-hzh-snijpunt','vf-hzh-controle']},{n:'Twee zijden en de hoek ertussen',
+    s:{type:'zhz',LM:4,KL:3,a:72},ids:['vf-zhz-start','vf-zhz-zijde','vf-zhz-koers','vf-zhz-lijn','vf-zhz-afzetten','vf-zhz-klaar']},{n:'Drie zijden',
+    s:{type:'zzz',c:3,b:2,a:1.5},ids:['vf-zzz-start','vf-zzz-zijde','vf-zzz-opening-a','vf-zzz-boog-a','vf-zzz-opening-b','vf-zzz-boog-b','vf-zzz-snijpunt']}];
   box.innerHTML='<div class="dpick" role="group" aria-label="Kies een voorbeeld">'+ex.map(function(e,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+e.n+'</button>'}).join('')+'</div><div class="cs"></div>';
-  function go(i){$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});consScript($('.cs',box),ex[i].s)}
-  $('.dpick',box).onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0);
+  function go(i){$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});consScript($('.cs',box),ex[i].s,ex[i].ids)}
+  $('.dpick',box).onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)};go(Math.max(0,ex.findIndex(function(e){return e.ids.indexOf(HERVAT)>=0})));
 }
 function stepper(id,label,val,step,min,max,unit){return '<div class="stp"><span class="stp-l" id="'+id+'l">'+label+'</span><button type="button" class="btn" data-s="'+id+'" data-d="-1" aria-label="'+label+' kleiner">−</button><output id="'+id+'" aria-labelledby="'+id+'l" data-v="'+val+'" data-step="'+step+'" data-min="'+min+'" data-max="'+max+'" data-u="'+unit+'"></output><button type="button" class="btn" data-s="'+id+'" data-d="1" aria-label="'+label+' groter">+</button></div>'}
 function consVrij(box){
@@ -1831,12 +1850,12 @@ function parScript(box){
   function stair(from,col){var m=vadd(from,P(2,0)),e=vadd(from,P(2,3));F.seg(from,m,'stair');F.seg(m,e,'stair');F.text(vmul(vadd(from,m),.5),'2','sttx',0,18);F.text(vmul(vadd(m,e),.5),'3','sttx',14,4)}
   Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Parallellogram in een rooster'});
       F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
-    steps:[{t:'A, B en C zijn gegeven. Waar ligt D, zodat ABCD een parallellogram is?'},
-      {t:'Van B naar C ga je 2 hokjes naar rechts en 3 hokjes omhoog.',run:function(){stair(B)}},
-      {t:'Doe hetzelfde vanaf A. Daar ligt D.',run:function(){stair(A);lab([A,B,C,D],['A','B','C','D'])}},
-      {t:'Trek de zijden. De overstaande zijden zijn evenwijdig en even lang.',run:function(){base();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));lab(ps,['A','B','C','D'])}},
-      {t:'Teken de diagonalen. Ze delen elkaar <b>middendoor</b>: S ligt in het midden van AC én van BD.',run:function(){var S=vmul(vadd(A,C),.5);F.seg(A,C,'help');F.seg(B,D,'help');F.ticks(A,S,1);F.ticks(S,C,1);F.ticks(B,S,2);F.ticks(S,D,2);ptLabel(F,S,'S',P(S.x,S.y+5),'pt')}},
-      {t:'Maak alle zijden even lang: een <b>ruit</b>. Nu staan de diagonalen ook loodrecht op elkaar, en ze zijn symmetrieassen.',run:function(){var from=[A,B,C,D];stop();
+    steps:[{id:'vf-par-vraag',t:'A, B en C zijn gegeven. Waar ligt D, zodat ABCD een parallellogram is?'},
+      {id:'vf-par-hokjes',t:'Van B naar C ga je 2 hokjes naar rechts en 3 hokjes omhoog.',run:function(){stair(B)}},
+      {id:'vf-par-stap',t:'Doe hetzelfde vanaf A. Daar ligt D.',run:function(){stair(A);lab([A,B,C,D],['A','B','C','D'])}},
+      {id:'vf-par-zijden',t:'Trek de zijden. De overstaande zijden zijn evenwijdig en even lang.',run:function(){base();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));lab(ps,['A','B','C','D'])}},
+      {id:'vf-par-diagonalen',t:'Teken de diagonalen. Ze delen elkaar <b>middendoor</b>: S ligt in het midden van AC én van BD.',run:function(){var S=vmul(vadd(A,C),.5);F.seg(A,C,'help');F.seg(B,D,'help');F.ticks(A,S,1);F.ticks(S,C,1);F.ticks(B,S,2);F.ticks(S,D,2);ptLabel(F,S,'S',P(S.x,S.y+5),'pt')}},
+      {id:'vf-par-ruit',t:'Maak alle zijden even lang: een <b>ruit</b>. Nu staan de diagonalen ook loodrecht op elkaar, en ze zijn symmetrieassen.',run:function(){var from=[A,B,C,D];stop();
         stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(R[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1){var M=P(5,3);F.marks(ps,analyse(ps),{par:false});F.seg(ps[0],ps[2],'symax');F.seg(ps[1],ps[3],'symax');F.rightMark(M,ps[2],ps[3])}lab(ps,['A','B','C','D'])})}}]});
 }
 
@@ -1898,13 +1917,13 @@ function vliegScript(box){
   function morph(from,to,names,after){stop();stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1&&after)after(ps);lab(ps,names)})}
   Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Vlieger en trapezium in een rooster'});
       F.seg(A,C,'symax');F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
-    steps:[{t:'AC is de symmetrieas van vlieger ABCD. A, B en C zijn gegeven.'},
-      {t:'Spiegel B in AC. B ligt 2 hokjes onder AC, dus D ligt 2 hokjes erboven.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);var g=F.dot(B,'pt new',6);var s0=F.S(B),s1=F.S(D);
+    steps:[{id:'vf-vlieger-gegeven',t:'AC is de symmetrieas van vlieger ABCD. A, B en C zijn gegeven.'},
+      {id:'vf-vlieger-spiegel',t:'Spiegel B in AC. B ligt 2 hokjes onder AC, dus D ligt 2 hokjes erboven.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);var g=F.dot(B,'pt new',6);var s0=F.S(B),s1=F.S(D);
         if(!still()){g.style.transition='transform 1.2s ease-in-out';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transform='translate(0px,'+(s1.y-s0.y)+'px)'})})}else g.setAttribute('cy',s1.y);ptLabel(F,D,'D',P(3,3),'pt')}},
-      {t:'Trek de zijden. AB = AD en CB = CD: twee paar even lange zijden die naast elkaar liggen.',run:function(){F.clear();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));F.seg(A,C,'symax');lab(ps,['A','B','C','D'])}},
-      {t:'De diagonalen staan loodrecht op elkaar. Diagonaal AC deelt BD middendoor.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);F.ticks(B,P(3,3),1);F.ticks(P(3,3),D,1)}},
-      {t:'Een <b>gelijkbenig trapezium</b> heeft ook een symmetrieas. Die gaat door het midden van de twee evenwijdige zijden.',run:function(){morph([A,B,C,D],[P(1,1),P(8,1),P(6,5),P(3,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps));F.seg(P(4.5,0),P(4.5,6),'symax')})}},
-      {t:'Een <b>rechthoekig trapezium</b> heeft twee evenwijdige zijden en twee rechte hoeken.',run:function(){morph([P(1,1),P(8,1),P(6,5),P(3,5)],[P(1,1),P(8,1),P(5,5),P(1,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps))})}}]});
+      {id:'vf-vlieger-zijden',t:'Trek de zijden. AB = AD en CB = CD: twee paar even lange zijden die naast elkaar liggen.',run:function(){F.clear();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));F.seg(A,C,'symax');lab(ps,['A','B','C','D'])}},
+      {id:'vf-vlieger-diagonalen',t:'De diagonalen staan loodrecht op elkaar. Diagonaal AC deelt BD middendoor.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);F.ticks(B,P(3,3),1);F.ticks(P(3,3),D,1)}},
+      {id:'vf-vlieger-gbt',t:'Een <b>gelijkbenig trapezium</b> heeft ook een symmetrieas. Die gaat door het midden van de twee evenwijdige zijden.',run:function(){morph([A,B,C,D],[P(1,1),P(8,1),P(6,5),P(3,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps));F.seg(P(4.5,0),P(4.5,6),'symax')})}},
+      {id:'vf-vlieger-rht',t:'Een <b>rechthoekig trapezium</b> heeft twee evenwijdige zijden en twee rechte hoeken.',run:function(){morph([P(1,1),P(8,1),P(6,5),P(3,5)],[P(1,1),P(8,1),P(5,5),P(1,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps))})}}]});
 }
 /* ================= 6 · hoeken in vierhoeken en veelhoeken ================= */
 function quadAng(a,b,c,d,w,p){w=w||5;p=p||rf(2.6,3.4);var A=P(0,0),B=P(w,0),D=vmul(dv(a),p),C=interLines(B,dv(180-b),D,dv(a+180+d));
@@ -1960,11 +1979,11 @@ function vierScript(box){
   function base(){F.clear();F.poly(ps,'s1');L.split('').forEach(function(l,i){F.label(ps,i,l)})}
   Script(box,{delay:3800,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:7,y0:-0.6,y1:4.6,maxW:520,title:'Vierhoek verdeeld in twee driehoeken'});base();
       ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))})},
-    steps:[{t:'Hoeveel graden zijn de vier hoeken van een vierhoek samen?'},
-      {t:'Trek diagonaal AC. Nu heb je twee driehoeken.',run:function(){base();F.poly([ps[0],ps[1],ps[2]],'tri1');F.poly([ps[0],ps[2],ps[3]],'tri2');F.seg(ps[0],ps[2],'help');L.split('').forEach(function(l,i){F.label(ps,i,l)})}},
-      {t:'De hoeken van elke driehoek zijn samen 180°.',run:function(){var c1=centroid([ps[0],ps[1],ps[2]]),c2=centroid([ps[0],ps[2],ps[3]]);F.text(c1,'180°','fname',0,6);F.text(c2,'180°','fname',0,6)}},
-      {t:'Samen vormen de hoeken van de twee driehoeken precies de hoeken van de vierhoek. Dus: 180 + 180 = <b>360°</b>.',run:function(){ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))});var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=an.join('° + ')+'° = 360°'}},
-      {t:'Bij een vijfhoek passen er drie driehoeken in: 3 × 180 = 540°. Bij een zeshoek vier: 4 × 180 = 720°.',run:function(){F.clear();var q=[];for(var i=0;i<5;i++){var w=i/5*2*Math.PI-Math.PI/2-Math.PI/5;q.push(P(3.2+2.1*Math.cos(w),2+2.1*Math.sin(w)))}
+    steps:[{id:'vf-vier-vraag',t:'Hoeveel graden zijn de vier hoeken van een vierhoek samen?'},
+      {id:'vf-vier-diagonaal',t:'Trek diagonaal AC. Nu heb je twee driehoeken.',run:function(){base();F.poly([ps[0],ps[1],ps[2]],'tri1');F.poly([ps[0],ps[2],ps[3]],'tri2');F.seg(ps[0],ps[2],'help');L.split('').forEach(function(l,i){F.label(ps,i,l)})}},
+      {id:'vf-vier-180',t:'De hoeken van elke driehoek zijn samen 180°.',run:function(){var c1=centroid([ps[0],ps[1],ps[2]]),c2=centroid([ps[0],ps[2],ps[3]]);F.text(c1,'180°','fname',0,6);F.text(c2,'180°','fname',0,6)}},
+      {id:'vf-vier-samen',t:'Samen vormen de hoeken van de twee driehoeken precies de hoeken van de vierhoek. Dus: 180 + 180 = <b>360°</b>.',run:function(){ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))});var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=an.join('° + ')+'° = 360°'}},
+      {id:'vf-vier-veelhoek',t:'Bij een vijfhoek passen er drie driehoeken in: 3 × 180 = 540°. Bij een zeshoek vier: 4 × 180 = 720°.',run:function(){F.clear();var q=[];for(var i=0;i<5;i++){var w=i/5*2*Math.PI-Math.PI/2-Math.PI/5;q.push(P(3.2+2.1*Math.cos(w),2+2.1*Math.sin(w)))}
         F.poly(q,'s1');F.poly([q[0],q[1],q[2]],'tri1');F.poly([q[0],q[2],q[3]],'tri2');F.poly([q[0],q[3],q[4]],'tri1');F.seg(q[0],q[2],'help');F.seg(q[0],q[3],'help');'ABCDE'.split('').forEach(function(l,i){F.label(q,i,l)});
         var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent='3 × 180° = 540°'}}]});
 }
@@ -1982,13 +2001,14 @@ function welkeScript(box){
     if(stage>=2)an.right.forEach(function(r,i){if(r)F.rightMark(ps[i],ps[(i+3)%4],ps[(i+1)%4])});
     if(stage>=3)an.grp.forEach(function(g,i){if(g)F.ticks(ps[i],ps[(i+1)%4],g)});
     if(stage>=4){var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=EX[k][0]}}
+  var ID=[['vf-herken-ruit-paren','vf-herken-ruit-recht','vf-herken-ruit-lang','vf-herken-ruit-naam'],['vf-herken-trapezium-paren','vf-herken-trapezium-recht','vf-herken-trapezium-lang','vf-herken-trapezium-naam'],['vf-herken-vlieger-paren','vf-herken-vlieger-recht','vf-herken-vlieger-lang','vf-herken-vlieger-naam']];
   var steps=[];EX.forEach(function(e,k){var an=analyse(e[1].map(function(q){return P(q[0],q[1])}),{ta:1,tl:0.02}),np=an.pars.length,nr=an.right.filter(Boolean).length,eq=an.grp.filter(Boolean).length;
-    steps.push({t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
-    steps.push({t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
-    steps.push({t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
-    steps.push({t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
+    steps.push({id:ID[k][0],t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
+    steps.push({id:ID[k][1],t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
+    steps.push({id:ID[k][2],t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
+    steps.push({id:ID[k][3],t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
   Script(box,{delay:3600,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.8,x1:5.8,y0:-0.8,y1:3.6,maxW:480,title:'Vierhoek die je stap voor stap herkent'});show(0,0)},
-    steps:[{t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});
+    steps:[{id:'vf-herken-start',t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{id:'vf-herken-nieuw-1',t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{id:'vf-herken-nieuw-2',t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});
 }
 
 /* ================= pagina's ================= */

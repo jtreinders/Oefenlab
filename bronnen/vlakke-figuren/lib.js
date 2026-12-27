@@ -178,12 +178,16 @@ function Player(box,ex){
 
 /* ---------- een script met eigen tekening: afspelen, volgende, opnieuw ---------- */
 function Script(box,opt){
-  /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
+  /* opt.setup(stage), opt.steps=[{id:'vf-…', t:'tekst', run:function(stage){}}]; stappen met een id krijgen hulpknoppen (uitleghulp.js) */
   var i=0, play=false, t=0, n=opt.steps.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
-    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
-  var stage=$('.sc-stage',box);
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div><div class="sc-hulp"></div>';
+  var stage=$('.sc-stage',box), hulpI=-1;
+  function hulp(){ if(hulpI===i) return; hulpI=i; hulpVak($('.sc-hulp',box),opt.steps[i].id,'speler',THIS==='p7'&&i===n-1) }
+  /* wie de hulp opent, wil lezen: het afspelen stopt */
+  box.addEventListener('click',function(e){ if(play&&e.target.closest('.uh-knop')){play=false;clearTimeout(t);show()} });
   function show(){
+    hulp();
     $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
@@ -195,6 +199,14 @@ function Script(box,opt){
   $('.sc-again',box).onclick=function(){play=false;start()};
   $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
   start();
+  /* terug uit een ander lab: ga naar de stap waar de leerling was */
+  var doel=opt.steps.map(function(s){return s.id}).indexOf(HERVAT); if(HERVAT&&doel>=0){HERVAT=null;while(i<doel)next()}
+}
+/* Hulpknoppen onder een stap of een stuk uitleg (gedeeld/uitleghulp.js). Zonder id of zonder hulptekst blijft het vak leeg. */
+var HERVAT=null;
+function hulpVak(el,id,groep,laatste){
+  if(!el||!id||!window.UitlegHulp||!window.HULP_VLAKKE_FIGUREN) return;
+  el.innerHTML=UitlegHulp.html(id,HULP_VLAKKE_FIGUREN,{groep:groep,laatste:laatste}); UitlegHulp.koppel({});
 }
 
 /* ---------- termen die verhuizen (FLIP-animatie) ---------- */
@@ -311,14 +323,15 @@ function initPage(page){
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
   // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
-  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
+  if(window.UitlegHulp) HERVAT=UitlegHulp.hervat();
+  showView(HERVAT?'uitleg':h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(!MOUNTED[v]){
     MOUNTED[v]=true;
-    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='uitleg'){ $$('[data-hulp]').forEach(function(d){hulpVak(d,d.dataset.hulp,d.dataset.hulp)}); if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
     if(v==='vrij'){ PG.vrij($('#vrij')) }
     if(v==='oefen'){ selectPart(CUR) }
   }
