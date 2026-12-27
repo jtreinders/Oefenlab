@@ -441,7 +441,7 @@ export default {
   voorbeeld: 'Schrijf 2 3/5 als één breuk. Schrijf 17/5 als gemengd getal.',
   stappen: [
    'Snijd de 2 gehelen in vijfden: 2 × 5 = 10 vijfden.',
-   'Tel de 3 losse vijfden erbij: 10 + 3 = 13. Dus 2 3/5 = 13/5.',
+   'Tel alles op: 5 + 5 + 3 = 13 vijfden. Dus 2 3/5 = 13/5.',
    'Nu andersom. Je hebt 17 losse vijfden: 17/5.',
    'Maak steeds een geheel van 5 stukken. 17 : 5 = 3 rest 2.',
    'Je hebt 3 gehelen en 2 vijfden over. Dus 17/5 = 3 2/5.'

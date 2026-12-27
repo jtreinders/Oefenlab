@@ -15537,5 +15537,66 @@
       "aardrijkskunde/continenten-op-drift/uitleghulp.js",
       "aardrijkskunde/continenten-op-drift/beeldspraak.js"
     ]
+  },
+  {
+    "id": "gesteente-beeldspraak-20261227",
+    "publicatiedatum": null,
+    "titel": "Gesteentekringloop: animaties bij de vergelijkingen",
+    "omschrijving": "Bij de extra uitleg in Gesteentekringloop horen nu twaalf nieuwe animaties: onder andere een koekje dat verkruimelt, een ei in de pan, een zandkasteel in de wind en spaghetti tussen twee planken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/gesteentekringloop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2474
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/gesteentekringloop/uitleghulp.js",
+      "aardrijkskunde/gesteentekringloop/beeldspraak.js"
+    ]
+  },
+  {
+    "id": "vulkanen-beeldspraak-20261227",
+    "publicatiedatum": null,
+    "titel": "Vulkanen: animaties bij de vergelijkingen",
+    "omschrijving": "Bij de extra uitleg in Vulkanen horen nu elf nieuwe animaties: onder andere een volle koffer, een pan havermout, een vel papier boven een kaars en een luchtbed dat leegloopt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/vulkanen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2475
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/vulkanen/uitleghulp.js",
+      "aardrijkskunde/vulkanen/beeldspraak.js"
+    ]
+  },
+  {
+    "id": "redox-letter-z",
+    "publicatiedatum": null,
+    "titel": "Redoxreacties: meer reacties kloppen",
+    "omschrijving": "Broomwater met zwaveldioxide reageert nu ook in het lab. De uitleg zegt duidelijker wat de letter z in de redoxtabel betekent, met extra hulp bij die stap.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Redoxreacties",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/model.js",
+      "scheikunde/redox/app.js",
+      "scheikunde/redox/uitleghulp.js"
+    ]
   }
 ]

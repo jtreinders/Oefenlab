@@ -8,7 +8,7 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. De maat is **WCAG 2.2, n
 |---|---|---|
 | G1 | Alles werkt met alleen het toetsenbord. Voor slepen is er een andere manier. | A |
 | G2 | Je kunt inzoomen en er gaat dan niets verloren. | A |
-| G3 | Goed en fout zie je nooit alleen aan kleur. Dat geldt ook voor lijnen en deeltjes in een beeld. | A |
+| G3 | Goed en fout zie je nooit alleen aan kleur. Dat geldt ook voor lijnen, deeltjes en gekleurde stukken in een beeld. | A |
 | G4 | Niets flitst vaker dan drie keer per seconde. | A |
 | G5 | Tekst heeft een contrast van minstens 4,5 : 1. Randen van invoervelden minstens 3 : 1. ★ Dit geldt ook voor tekst in tekeningen. | B |
 | G6 | De focusrand is 3 px, zichtbaar en valt niet achter iets anders. Na een klik springt de focus niet terug naar het begin. | B |

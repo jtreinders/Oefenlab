@@ -117,7 +117,7 @@ const afronden = (() => {
   {duur:900, items:[...cijfers(['2', '6', '4', '8'], [1]), ...basis, ...bij('beide'), punt(2648)]},
   {duur:900, items:[...cijfers(['2', '6', '4', '8'], [2]), ...basis, ...bij(), punt(2648), {soort:'pijl', id:'pijl', x1:182, y1:66, x2:216, y2:66}]},
   {duur:1100, items:[...cijfers(['2', '6', '4', '8'], [2]), ...basis, ...bij(), ...midden, punt(2648)]},
-  {duur:1600, items:[...cijfers(['2', '6', '4', '8'], []), ...basis, ...bij(2600), punt(2648), stuk('a', 2600, 2648, '48', {kleur:1, begin:{x:L(2648), b:0, zicht:1}, fase:[0, .5]}), stuk('b', 2648, 2700, '52', {begin:{b:0, zicht:1}, fase:[.5, 1]})]},
+  {duur:1600, items:[...cijfers(['2', '6', '4', '8'], []), ...basis, ...bij(2600), punt(2648), stuk('a', 2600, 2648, '48', {kleur:1, begin:{x:L(2648), b:0, zicht:1}, fase:[0, .5]}), stuk('b', 2648, 2700, '52', {kleur:1, tint:2, begin:{b:0, zicht:1}, fase:[.5, 1]})]},
   {duur:1600, items:[...cijfers(['2', '6', '0', '0'], [2, 3]), ...basis, ...bij(2600, .3), punt(2600)]}
  ]);
 })();
