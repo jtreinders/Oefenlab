@@ -62,10 +62,10 @@ export const BUIGEN = zet('vk-buigen', maak({ naam: 'Een ijzerdraad in een klem.
   { tekst: 'Laat los. Hij veert een stukje terug, maar blijft krom: plastisch.', items: buig(44, 'plastisch') }
 ] }));
 
-/* Bungeesprong. Het koord is slap 60 px lang; veerkracht (px) = uitrekking (px); zwaartekracht = 40 px. Laagste punt uit de energie: Fz(L + u) = ½u². */
+/* Bungeesprong. Het koord is slap 60 px lang; veerkracht (px) = uitrekking (px); zwaartekracht = 40 px = 600 N (60 kg). Beide pijlen beginnen op de springer. Laagste punt uit de energie: Fz(L + u) = ½u². */
 export const SPRONG = { L: 60, Fz: 40, Fv: u => Math.max(0, u), laagst: 40 + Math.sqrt(40 * 40 + 2 * 40 * 60) };
-const TOP = 14, spring = u => { const y = TOP + SPRONG.L + u; return { pl: plafond(180, 120, TOP), ko: ['lijn', 180, TOP, { dx: 0, dy: SPRONG.L + u - 30, d: 3, k: '#7a3fc0' }], m: ['mens', 180, y, { k: BLAUW }], fz: ['pijl', 204, y - 14, { dx: 0, dy: SPRONG.Fz, k: ROOD }], tz: ['tekst', 214, y + 14, { t: 'zwaartekracht', a: 'start' }],
-  ...(u ? { fv: ['pijl', 156, y - 14, { dx: 0, dy: -SPRONG.Fv(u), k: '#7a3fc0' }], tv: ['tekst', 146, y - 14 - SPRONG.Fv(u) / 2, { t: 'veerkracht', a: 'end' }] } : {}) }; };
+const TOP = 14, spring = u => { const y = TOP + SPRONG.L + u; return { pl: plafond(180, 120, TOP), ko: ['lijn', 180, TOP, { dx: 0, dy: SPRONG.L + u - 30, d: 3, k: '#8a93a6' }], m: ['mens', 180, y, { k: BLAUW }], fz: ['pijl', 180, y - 10, { dx: 0, dy: SPRONG.Fz, k: ROOD }], tz: ['tekst', 194, y + 16, { t: 'zwaartekracht', a: 'start' }], sl: ['lijn', 14, 232, { dx: 20, dy: 0, d: 3 }], st: ['tekst', 42, 237, { t: '= 300 N', a: 'start', m: 14 }],
+  ...(u ? { fv: ['pijl', 188, y - 10, { dx: 0, dy: -SPRONG.Fv(u), k: '#7a3fc0' }], tv: ['tekst', 202, y - 10 - SPRONG.Fv(u) / 2, { t: 'veerkracht', a: 'start' }] } : {}) }; };
 export const BUNGEE = zet('vk-bungee', maak({ naam: 'Een springer aan een bungeekoord. De veerkracht groeit van nul, via even groot als de zwaartekracht, tot veel groter in het laagste punt.', hoog: 246, scenes: [
   { tekst: 'Het koord is nog niet uitgerekt. Alleen de zwaartekracht werkt: de springer gaat steeds sneller.', items: spring(0) },
   { tekst: 'Hier zijn de krachten even groot. Toch stopt hij niet. Hij heeft nog veel vaart.', items: spring(40) },

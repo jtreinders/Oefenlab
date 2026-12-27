@@ -104,6 +104,7 @@ test('breder en lager: zinnen en beelden', () => { keur(REK); keur(REK, KORT); }
 test('breder en lager: elk stilstaand beeld heeft een gekozen remtijd, en kracht × tijd is steeds de stoot', () => {
   for (const inst of [undefined, KORT]) {
     const m = { ...REK.STANDAARD, ...inst }; let vorig = 0;
+    for (const t of tijden(307)) { const T = REK.toestand(t, inst); assert.ok(T.dt <= m.tijden[T.fase] + 1e-12 && (!T.fase || T.dt > m.tijden[T.fase - 1] + 1e-12 || Math.abs(T.dt - m.tijden[T.fase]) < 1e-12), 'de zin wisselt zodra de bult verandert'); }
     [0, 1 / 3, 2 / 3, 1].forEach((t, i) => bijna(REK.toestand(t, inst).dt, m.tijden[i], 1e-12));
     for (const t of tijden(150)) {
       const svg = REK.beeld(t, inst).svg, dt = +svg.match(/data-remtijd="([\d.]+)"/)[1], F = +svg.match(/data-kracht="([\d.]+)"/)[1];

@@ -13774,6 +13774,7 @@
     ]
   },
   {
+<<<<<<< HEAD
     "id": "bloedsomloop-zonder-hoofdstuknummers",
     "publicatiedatum": null,
     "titel": "Hart en bloedsomloop past bij elk boek",
@@ -13790,6 +13791,29 @@
       "biologie/bloedsomloop/bloedsomloop-app.js",
       "biologie/bloedsomloop/bloedsomloop-uitleg.js",
       "biologie/bloedsomloop/bloedsomloop-vwo.js"
+=======
+    "id": "animaties-natuurkunde-20261227",
+    "publicatiedatum": null,
+    "titel": "Duidelijkere animaties bij Natuurkunde",
+    "omschrijving": "In de hulp bij Uitleg beginnen de krachtpijlen nu op het voorwerp waar de kracht op werkt. Bij Remweg loopt de teller mee met de auto. Bij Kracht, beweging en energie verdwijnt de wrijving als de winkelwagen stilstaat.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Natuurkunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2577
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-uitleghulp.js",
+      "natuurkunde/impuls-botsingen/stootvlak.js",
+      "natuurkunde/kracht-en-beweging/uitleghulp.js",
+      "natuurkunde/krachten/veren-uitleghulp.js",
+      "natuurkunde/hefbomen-uitleghulp.js",
+      "natuurkunde/krachten/krachten-samenstellen-uitleghulp.js"
+>>>>>>> 09a2c91ebf76f8a25214067130d4644ea9d25be0
     ]
   }
 ]

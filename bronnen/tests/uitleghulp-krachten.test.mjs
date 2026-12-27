@@ -51,3 +51,10 @@ test('Remweg: 100 m in 5 s, 36 en 18 m, vier driehoeken, botsingstijd', () => {
 test('open hulp stopt het afspelen, en elk lab leest hervat() één keer', () => {
   for (const p of ['krachten/veren-krachtmeters.html', 'krachten/krachten-tekenen.html', 'krachten/krachten-samenstellen.html', 'hefbomen-katrollen.html', 'kracht-en-beweging/app.js', 'verkeerslab-app.js']) { const s = lees(p); assert.match(s, /closest\('\.uh-knop'\)/, p); assert.equal(tel(s, 'UitlegHulp.hervat()'), 1, p); }
 });
+test('teller, pijlen en beeld horen bij elkaar (audit 27-12-2026, #2566)', () => {
+  const plek = (svg, id) => svg.match(new RegExp(`data-id="${id}"[^>]*translate\\(([-\\d.]+) ([-\\d.]+)\\)`)).slice(1).map(Number);
+  for (let t = 0; t <= 1; t += .02) { const s = R.TELEFOON.beeld(t).svg, m = +s.match(/: (\d+) m</)[1]; bijna((plek(s, 'a')[0] - 30) / 3, m, 1.1); }
+  for (let t = 0; t <= 1; t += .02) { const s = K.KAR.beeld(t).svg; assert.equal(s.includes('data-wrijving'), K.rijd(t * K.WAGEN.duur).v > 0); }
+  assert.ok(!K.KAR.beeld(1).svg.includes('data-wrijving'), 'een stilstaande wagen heeft geen wrijving');
+  for (const t of [.5, .8, .9]) { const s = K.BOOTJES.beeld(t).svg; for (const p of ['a', 'b']) assert.ok(Math.abs(plek(s, 'p' + p)[0] - plek(s, 'm' + p)[0]) <= 8, 'de pijl begint op de persoon'); }
+});

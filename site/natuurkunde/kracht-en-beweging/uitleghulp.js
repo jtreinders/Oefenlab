@@ -17,14 +17,15 @@ export function rijd(s) {   // snelheid (m/s) en afstand (m) na s seconden
 const vloer = () => { const o = (rijd(klok.s).x * 50) % 50; return `<path d="M20 0H340" stroke="${INKT}" stroke-width="3"/><path d="${Array.from({ length: 8 }, (_, i) => { const x = 20 + i * 50 - o; return x >= 14 && x <= 336 ? `M${f(x)} 2l-7 10` : ''; }).join('')}" stroke="${INKT}" stroke-width="2"/>`; };
 const wagen = () => `<path d="M-60 -78H-46L-34 -30H34L44 -66H-42M-34 -30L-28 -16H32" fill="none" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M-41 -62H42L34 -32H-34Z" fill="${BLAUW}" stroke="${INKT}" stroke-width="2"/><circle cx="-22" cy="-8" r="8" fill="${INKT}"/><circle cx="26" cy="-8" r="8" fill="${INKT}"/>`;
 const snel = () => letter(0, 0, `snelheid: ${nl(rijd(klok.s).v, 1)} m/s`, 17);
-const rit = i => ({ v: ['vloer', 0, 146, {}], w: ['wagen', 180, 146, {}], s: ['snel', 180, 30, {}], fw: ['pijl', 236, 130, { dx: 40, dy: 0, k: BRUIN }], tw: ['tekst', 256, 116, { t: 'wrijving 20 N', m: 14, a: 'start' }],
-  ...(WAGEN.duw[i] ? { fd: ['pijl', 118 - WAGEN.duw[i] * 2, 72, { dx: WAGEN.duw[i] * 2, dy: 0, k: ROOD }], td: ['tekst', 116, 60, { t: `duw ${WAGEN.duw[i]} N`, m: 14, a: 'end' }] } : {}) });
-/* De wrijving wijst tegen de beweging in: van rechts naar links. */
-const ritten = [0, 1, 2].map(i => { const r = rit(i); r.fw = ['pijl', 290, 130, { dx: -40, dy: 0, k: BRUIN }]; r.tw = ['tekst', 246, 116, { t: 'wrijving 20 N', m: 14, a: 'start' }]; return r; });
-export const KAR = zet('kb-kar', maak({ naam: 'Een winkelwagen. Duw je harder dan de wrijving, dan gaat hij sneller. Duw je even hard, dan blijft de snelheid gelijk. Laat je los, dan gaat hij langzamer.', hoog: 170, duur: WAGEN.duur * 1000, soorten: { vloer, wagen, snel }, scenes: [
+/* Elke pijl begint waar de kracht aangrijpt, 2 px = 1 N. De wrijving werkt bij de wielen, tegen de beweging in. Staat de wagen stil, dan is ze weg. */
+const wrijving = () => rijd(klok.s).v > 0 ? `<path data-wrijving d="M0 0H${-2 * WAGEN.w}m9 -6l-9 6l9 6" fill="none" stroke="${BRUIN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${letter(4, 31, `wrijving ${WAGEN.w} N`, 14, INKT, 'end')}` : '';
+const rit = i => ({ v: ['vloer', 0, 146, {}], w: ['wagen', 180, 146, {}], s: ['snel', 180, 30, {}], fw: ['wrijving', 151, 142, {}],
+  ...(WAGEN.duw[i] ? { fd: ['pijl', 122, 70, { dx: WAGEN.duw[i] * 2, dy: 0, k: ROOD }], td: ['tekst', 122, 56, { t: `duw ${WAGEN.duw[i]} N`, m: 14, a: 'start' }] } : {}) });
+const ritten = [0, 1, 2].map(rit);
+export const KAR = zet('kb-kar', maak({ naam: 'Een winkelwagen. Duw je harder dan de wrijving, dan gaat hij sneller. Duw je even hard, dan blijft de snelheid gelijk. Laat je los, dan gaat hij langzamer.', hoog: 180, duur: WAGEN.duur * 1000, soorten: { vloer, wagen, snel, wrijving }, scenes: [
   { tekst: 'Je duwt met 30 N, de wrijving is 20 N. Er blijft 10 N over: de wagen gaat steeds sneller.', items: ritten[0] },
   { tekst: 'Nu duw je met 20 N. De nettokracht is 0 N. De wagen stopt niet, maar houdt dezelfde snelheid.', items: ritten[1] },
-  { tekst: 'Je laat los. Alleen de wrijving werkt nog. De wagen gaat steeds langzamer, tot hij stilstaat.', items: ritten[2] }
+  { tekst: 'Je laat los. Alleen de wrijving werkt nog. De wagen gaat steeds langzamer, tot hij stilstaat. Dan is ook de wrijving weg.', items: ritten[2] }
 ] }));
 
 /* Het tafelkleed. */
@@ -59,10 +60,12 @@ export const BEKERS = zet('kb-bekers', maak({ naam: 'Een bal valt. Twee glazen t
 /* Twee bootjes duwen zich af. Even zwaar, dus even ver. */
 const boot = r => `<path d="M-52 0H52L38 22H-38Z" fill="${r.k}" stroke="${INKT}" stroke-width="2" stroke-linejoin="round"/>`;
 const varen = d => ({ wa: ['lijn', 10, 150, { dx: 340, dy: 0, d: 4, k: '#5b93c7' }], a: ['boot', 122 - d, 128, { k: VAK }], b: ['boot', 238 + d, 128, { k: BLAUW }], ma: ['mens', 134 - d, 128, { k: VAK }], mb: ['mens', 226 + d, 128, { k: BLAUW }], ta: ['tekst', 122 - d, 178, { t: 'A', m: 17 }], tb: ['tekst', 238 + d, 178, { t: 'B', m: 17 }] });
+/* Elke pijl begint op de persoon waarop de kracht werkt, en vaart mee terwijl hij vervaagt. */
+const duwen = (d, o) => ({ pa: ['pijl', 128 - d, 117, { dx: -60, dy: 0, k: ROOD, o }], pb: ['pijl', 232 + d, 117, { dx: 60, dy: 0, k: ROOD, o }], la: ['tekst', 96 - d, 102, { t: 'op A', o }], lb: ['tekst', 264 + d, 102, { t: 'op B', o }] });
 export const BOOTJES = zet('kb-bootjes', maak({ naam: 'Twee mensen in twee bootjes. A duwt tegen B. Er zijn twee even lange pijlen. Beide bootjes varen weg.', hoog: 190, soorten: { boot }, scenes: [
   { tekst: 'A en B zitten elk in een bootje. Ze zijn even zwaar.', items: varen(0) },
-  { tekst: 'Alleen A duwt. Op B werkt een kracht naar rechts. Op A werkt een even grote kracht naar links.', items: { ...varen(0), pa: ['pijl', 124, 72, { dx: -60, dy: 0, k: ROOD }], pb: ['pijl', 236, 72, { dx: 60, dy: 0, k: ROOD }], la: ['tekst', 94, 56, { t: 'op A' }], lb: ['tekst', 266, 56, { t: 'op B' }] } },
-  { tekst: 'Beide bootjes varen weg. Eén kracht voor elk bootje: ze heffen elkaar dus niet op.', items: varen(50) }
+  { tekst: 'Alleen A duwt. Op B werkt een kracht naar rechts. Op A werkt een even grote kracht naar links.', items: { ...varen(0), ...duwen(0, 1) } },
+  { tekst: 'Beide bootjes varen weg. Eén kracht voor elk bootje: ze heffen elkaar dus niet op.', items: { ...varen(50), ...duwen(50, 0) } }
 ] }));
 
 export const HULP = {
