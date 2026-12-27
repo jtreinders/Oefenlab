@@ -15997,5 +15997,27 @@
       "aardrijkskunde/grondstof-tot-product/beeldspraak.js",
       "aardrijkskunde/grondstof-tot-product/uitleghulp.js"
     ]
+  },
+  {
+    "id": "globalisering-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Globalisering",
+    "omschrijving": "Laat de wereld krimpen, stuur een container door het Suezkanaal of om Afrika, zoek de beste plek voor een fabriek en ruil koffie voor een tractor. Met uitleg, hulpknoppen met animaties en oefenvragen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/globalisering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2499
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/globalisering/lab.js",
+      "aardrijkskunde/globalisering/inhoud.js",
+      "aardrijkskunde/globalisering/uitleghulp.js",
+      "aardrijkskunde/globalisering/beeldspraak.js"
+    ]
   }
 ]
