@@ -13693,6 +13693,26 @@
     ]
   },
   {
+    "id": "krachten-kabels-botsproef",
+    "publicatiedatum": null,
+    "titel": "Duidelijker: kracht in kabels en de botsproef",
+    "omschrijving": "In Krachten samenstellen staat nu beter uitgelegd wanneer een kabel harder trekt, met een animatie van een waslijn. In Remweg en veiligheid zie je bij de vwo-stap over botsingstijd nu een echte botsproef.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Krachten samenstellen, Remweg en veiligheid",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2575
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/verkeerslab-app.js"
+    ]
+  },
+  {
     "id": "techniek-uitleg-verbeterd-2554",
     "publicatiedatum": null,
     "titel": "Duidelijkere uitleg bij camera en verspanen",
