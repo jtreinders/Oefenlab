@@ -40,6 +40,7 @@ const pvt = {
     R('verhouding','Eindwaarde V of T (% van begin)','%',170,55,220,5), R('fase','Toon het proces tot','%',100,0,100,5)],
   overlays:['Cilinder','p-V-diagram','T-V-diagram'],
   resetOnInput:true,
+  stapIds:['gas-pvt','gas-voelbaar','gas-arbeid'],
   steps:[
     ['Meet druk, volume en temperatuur','Voor dit gas geldt pV = nRT. Het volume verandert met de zuigerstand. Eén mol ideaal tweeatomig gas zit in een beginkamer van 10 L.',1.2],
     ['Voelbare energie','Bij vast volume verricht het gas geen grensarbeid. De warmtetoevoer verandert de inwendige energie met ΔU = n Cv ΔT. Bij isobaar verwarmen zet het gas ook uit en levert arbeid.',2.1,'Cilinder',{proces:'Isochoor'}],
@@ -67,6 +68,7 @@ const carnotModule = {
   inputs:[R('warm','Warm reservoir','°C',115,65,155,5),R('koud','Koud reservoir','°C',20,0,55,5),
     R('expansie','Volumeverhouding bij hete expansie','%',160,110,220,5)],
   overlays:['Cilinder','p-V-diagram','T-s-diagram'], resetOnInput:true,
+  stapIds:['carnot-isotherm-uit','carnot-adiabaat-uit','carnot-isotherm-in','carnot-adiabaat-in'],
   steps:[
     ['Isotherm uitzetten','Het gas zet uit bij de temperatuur van het hete reservoir. Het ontvangt warmte en duwt de zuiger naar buiten. De inwendige energie blijft gelijk.',1,'Cilinder'],
     ['Adiabaat uitzetten','Isoleer het gas. Het levert nog steeds arbeid. Zijn temperatuur daalt naar die van het koude reservoir.',3,'p-V-diagram'],

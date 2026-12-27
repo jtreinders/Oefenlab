@@ -4,6 +4,8 @@ import {BREED, HOOG, motortekst, tekenMotor} from '../machines/motordetail.js';
 import {diesel, modules, traction} from './proeven.js';
 import {scenes} from './beelden.js';
 import {oefenvragen} from './oefenvragen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 // Detailkaart bij S1 en S2: wat er in de tractiemotor of de generator gebeurt bij de ingestelde proef.
 let nu=null,sleutel='',kaart=null;
@@ -34,7 +36,7 @@ const metDetail=Object.fromEntries(Object.entries(scenes).map(([id,teken])=>[id,
   teken(d,p,s,buiten);
 }]));
 
-startLab({id:'spoorwegtechnieklab', modules, scenes:metDetail, oefenvragen});
+startLab({id:'spoorwegtechnieklab', modules, scenes:metDetail, oefenvragen, hulp:HULP});
 kaart=maakDetailkaart(document.getElementById('motordetail'),{titel:titels['elektrische-tractie'],breed:BREED,hoog:HOOG,
   teken:tekenMotor,tekst:motortekst,haal:detail});
 sleutel='';bij();

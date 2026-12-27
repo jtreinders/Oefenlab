@@ -68,6 +68,7 @@ export const straalmodule = les({
   metrics:s=>[metric('Relatieve energie per lengte',s.energiePerLengte,'',2),metric('Modeldiepte',s.diepte,'mm',2),
     metric('Spoorbreedte in model',s.kerf,'mm',2),metric('Warmtezone (index)',s.warmte,'',2),
     metric('Resultaat',s.graveer?'Oppervlak gegraveerd':s.door?'Doorgaande snede':'Onvolledige snede')],
+  stapIds:['laser-snijden','straal-pomp','straal-mondstuk','snij-vergelijken','laser-graveren','straal-onderzoek'],
   steps:[
     ['Lasersnijden','Een lens bundelt licht. De plaat warmt plaatselijk op. Hulpgas voert materiaal uit de spleet af. De snijkop volgt de ingestelde lijn.',3],
     ['Hogedrukpomp','De kruk verplaatst de plunjer. Bij het vergroten van de kamer opent de inlaatklep. Bij verkleinen opent de persklep. In een echte installatie kunnen meerdere plunjers of een drukbuffer de pulsaties dempen.',1.8,'Hogedrukpomp',{proces:waterSnijden}],
@@ -139,3 +140,6 @@ Wat is het verschil met snijbranden in dit schema?|Plasma smelt met een elektris
 Waarom bevat de modelcurve geen voorspelling voor mondstukslijtage?|Gasdynamica en elektrische belasting zijn niet doorgerekend|Een mondstuk slijt nooit|De kerfbreedte meet de slijtage direct|De geschetste vernauwing verklaart concentratie, maar het onderwijsmodel voorspelt geen levensduur.
 Waarom wijst een zichtbaar spoor niet per se op een complete snede?|Er kan nog een materiaalbrug onder het spoor zitten|Een getekend bovenaanzicht toont altijd de achterkant|De boog verwijdert nooit materiaal|Vergelijk de doorsnede met de plaatdikte om een doorgaande snede te beoordelen.
 `);
+
+snijbrander.stapIds=['brand-voorverwarmen','brand-oxidatie','brand-materiaal','brand-toepassing'];
+plasma.stapIds=['plasma-gas','plasma-boog','plasma-afvoer','plasma-toepassing'];
