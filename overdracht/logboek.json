@@ -14234,5 +14234,26 @@
       "biologie/zenuwstelsel/vragen.js",
       "biologie/zintuigen/inhoud.js"
     ]
+  },
+  {
+    "id": "nederlands-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Kleine labs Nederlands nagekeken",
+    "omschrijving": "Alle oefenzinnen en begrippen in de kleine labs Nederlands zijn nagekeken. Foute antwoorden en onduidelijke zinnen zijn verbeterd, onder andere bij beeldspraak en stijlfiguren.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/beeldspraak.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2609
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "nederlands/schematisch-samenvatten/steekwoorden.js",
+      "nederlands/stijlfiguren-in-gedichten/gedichten.js"
+    ]
   }
 ]
