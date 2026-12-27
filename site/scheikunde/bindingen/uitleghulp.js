@@ -313,7 +313,21 @@ export const HULP = {
 <tr><td>stroom</td><td>nee</td><td>ja</td></tr></tbody></table></div>
 <p>Tussen de lagen werkt alleen een zwakke vanderwaalsbinding. De lagen glijden daardoor makkelijk over elkaar. Het vierde valentie-elektron van elk C-atoom is over en kan door de laag bewegen. Daarom geleidt grafiet. Eén losse laag heet grafeen.</p>`
   },
-  'n-overzicht': { geen: 'Wacht op JT: de zin over de bindingen die bij een reactie verbroken worden, klopt niet voor reacties met een metaal (#2405).' },
+  'n-overzicht': {
+    snap: `<p>Stel twee vragen, in deze volgorde.</p>
+<ol><li><b>Ontstaat er een nieuwe stof?</b> Zo nee, dan is het smelten, koken of oplossen. Zo ja, dan is het een reactie.</li><li><b>Wat voor stof is het?</b> Een moleculaire stof, een zout, een metaal of een atoomrooster.</li></ol>
+<div class="tabelvak"><table><thead><tr><th>gebeurtenis</th><th>nieuwe stof?</th><th>verbroken</th></tr></thead><tbody>
+<tr><td>kaarsvet smelt</td><td>nee</td><td>binding tussen moleculen</td></tr>
+<tr><td>lood smelt</td><td>nee</td><td>deel van de metaalbinding</td></tr>
+<tr><td>kaliumbromide smelt</td><td>nee</td><td>ionbinding</td></tr>
+<tr><td>waterstof verbrandt</td><td>ja</td><td>atoombindingen in H₂ en O₂</td></tr></tbody></table></div>
+<p>De fout die het vaakst voorkomt: denken dat een molecuul bij koken uit elkaar valt.</p>`,
+    meer: `<p>Ook een metaal kan reageren. Neem natrium in chloorgas:</p>
+<p class="uh-som">2 Na + Cl₂ → 2 NaCl</p>
+<ul><li>In natrium verdwijnt het metaalrooster: de <b>metaalbinding</b> wordt verbroken.</li><li>In Cl₂ breekt de <b>atoombinding</b>.</li><li>In het zout ontstaan <b>ionbindingen</b>.</li></ul>
+<p>Bindingen verbreken kost altijd energie. Bindingen vormen levert energie op. Hier levert het vormen van het ionrooster veel meer op dan het verbreken kost. Daarom komt er warmte en licht vrij.</p>`,
+    voorkennis: [{ stap: 'm-smelten', tekst: 'Stap: Smelten en koken', waarom: 'Daar zie je dat moleculen heel blijven.' }, { stap: 't-binding', tekst: 'Stap: De metaalbinding', waarom: 'Daar staat wat een metaal bij elkaar houdt.' }]
+  },
 
   /* ---------- hbo/wo ---------- */
   'h-cel': {

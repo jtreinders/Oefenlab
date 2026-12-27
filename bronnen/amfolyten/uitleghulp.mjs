@@ -74,7 +74,17 @@ export const HULP={
 <p>De amfolyt reageert vooral met zichzelf, dus [X²⁻] en [H₂X] zijn bijna gelijk. Dan blijft [H₃O⁺]² over. Neem de wortel en daarna −log, en je hebt het gemiddelde van de pKz-waarden.</p>`,
     voorkennis: [{ stap: 'am-kb', tekst: 'Stap: Bereken Kb', waarom: 'Daar staat hoe je aan de tweede constante komt.' }]
   },
-  'am-verdeling': { geen: 'Twijfel over "waar twee lijnen elkaar kruisen" ligt bij JT (#2465).' },
+  'am-verdeling': {
+    snap: `<p>Elke lijn hoort bij één vorm van het deeltje. De hoogte is het percentage van die vorm. Bij elke pH zijn alle lijnen samen 100%.</p>
+<ol><li>Zoek de pH op de horizontale as.</li><li>Ga recht omhoog tot je een lijn raakt.</li><li>Lees links het percentage af.</li><li>Doe dat voor elke lijn.</li></ol>
+<p>Een voorbeeld met een verzonnen zuur. Je leest af: H₂X 20% en HX⁻ 78%. Dan blijft er 2% over voor X²⁻. De vorm met de hoogste lijn is er het meest.</p>
+<p>Ga je naar rechts, dan stijgt de pH. De vormen met minder H⁺ nemen het dan over.</p>`,
+    meer: `<p>Waarom is pH = pKz op zo'n kruispunt? Neem H₂X en HX⁻. Die verschillen één H⁺.</p>
+<p class="uh-som">Kz₁ = [H₃O⁺] × [HX⁻] / [H₂X]</p>
+<p>Op het kruispunt zijn [HX⁻] en [H₂X] gelijk. De breuk is dan 1, dus [H₃O⁺] = Kz₁ en pH = pKz₁.</p>
+<p>Ook de lijnen van H₂X en X²⁻ kruisen elkaar. Die vormen verschillen <b>twee</b> H⁺. Dan geldt [H₃O⁺]² = Kz₁ × Kz₂. De pH is daar het gemiddelde van pKz₁ en pKz₂. Dat punt is dus geen pKz. Meestal ligt het zo laag dat je het niet ziet. Liggen de pKz-waarden dicht bij elkaar, dan zie je het wel.</p>`,
+    voorkennis: [{ stap: 'am-kb', tekst: 'Stap: Bereken Kb', waarom: 'Daar staat hoe Kz en Kb van twee vormen samenhangen.' }]
+  },
 
   vervolg: [
     { naar: '../buffers/index.html', tekst: 'Buffers', waarom: 'Daar zie je wat er gebeurt met een mengsel van twee vormen.' },

@@ -15641,5 +15641,29 @@
     "bewijsbestanden": [
       "gedeeld/uitleghulp.js"
     ]
+  },
+  {
+    "id": "scheikunde-zes-zinnen",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: betere uitleg in zes labs",
+    "omschrijving": "In zes scheikundelabs is een zin verbeterd die niet helemaal klopte, zoals over hydrolyse met een base. Bij vijf stappen staat nu ook extra hulp.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Polymeren, Amfolyten, Bufferpracticum, Elektrochemie, Bindingen en roosters, Organische naamgeving",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2480
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/polymeren/app.js",
+      "scheikunde/amfolyten/uitleg.js",
+      "scheikunde/buffers/titratie-uitleg.js",
+      "scheikunde/elektrochemielab/index.html",
+      "scheikunde/bindingen/app.js",
+      "scheikunde/naamgeving/app.js"
+    ]
   }
 ]
