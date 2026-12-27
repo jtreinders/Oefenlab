@@ -175,23 +175,24 @@ export default {
   uitleg: "Zoek de x op de x-as. Ga recht omhoog of omlaag tot je de grafiek raakt. Ga dan naar de y-as en lees de y af.",
   voorbeeld: "Bij x = 4 raak je de grafiek op hoogte 4. Dus bij x = 4 hoort y = 4.",
   stappen: [
-   "Zoek x = 4 op de x-as.",
-   "Ga recht omhoog tot je de grafiek raakt.",
-   "Ga vandaar naar links naar de y-as. Daar lees je y = 4."
+   'Zoek x = 4 op de x-as.',
+   'Ga recht omhoog tot je de grafiek raakt.',
+   'Ga vandaar naar links naar de y-as. Daar lees je y = 4.'
   ]
  },
  'rk.b.019': {
   stappen: [
-   "Zoek twee toppen na elkaar: bij 4 s en bij 16 s.",
-   "De periode is 16 − 4 = 12 seconden.",
-   "Hoogste punt 12 dm, laagste punt 4 dm. De amplitude is (12 − 4) : 2 = 4 dm."
+   'Zoek twee toppen na elkaar: bij 4 s en bij 16 s.',
+   'De periode is 16 − 4 = 12 seconden.',
+   'Hoogste punt 12 dm, laagste punt 4 dm. Het hoogteverschil is 8 dm.',
+   'De middellijn ligt precies halverwege. De amplitude is de helft: 8 : 2 = 4 dm.'
   ]
  },
  'rk.b.022': {
   stappen: [
-   "Om 10.00 uur is het 12 °C. Om 11.00 uur is het 16 °C.",
-   "De toename is 16 − 12 = 4 °C.",
-   "Om 10.30 uur ligt de lijn bij 14 °C. Dat is een schatting: op dat moment is niet gemeten."
+   'Om 10.00 uur is het 12 °C. Om 11.00 uur is het 16 °C.',
+   'De toename is 16 − 12 = 4 °C.',
+   'De lijn ligt om 10.30 uur bij 14 °C. Dat is een schatting: op dat moment is niet gemeten.'
   ]
  },
  'c.formula': {

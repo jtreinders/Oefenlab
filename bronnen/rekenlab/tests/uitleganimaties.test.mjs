@@ -283,6 +283,22 @@ test('tabellen, groei en patronen: cellen, stapels en balken kloppen', () => {
  assert.deepEqual(A('rk-emmer').map(s => Math.round(item(s, 'em').v * 13)), [2, 5, 8, 11, 11]);
 });
 
+test('grafieken en kans: punten staan goed en uitkomsten zijn te tellen', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`), rond = v => Math.round(v * 100) / 100;
+ const op = (s, x, y) => { const g = s.items.find(it => it.soort === 'grafiek'); return [g.minx + (x - g.x) / g.b * (g.maxx - g.minx), g.miny + (g.y + g.h - y) / g.h * (g.maxy - g.miny)].map(rond); }, punt = (s, id) => op(s, item(s, id).x, item(s, id).y);
+ assert.equal(n(B('rk.b.005')[1], /^r\d/), 6); assert.equal(n(B('rk.b.005')[1], /^s\d/), 7); assert.deepEqual(punt(B('rk.b.006')[3], 'p'), [4, 2]); assert.deepEqual([1, 2, 3].map(i => punt(B('c.point')[i], 'b')), [[0, 0], [5, 0], [5, 3]]);
+ // De grafiek van c.interpret gaat echt door (4, 4) en de hoogste waarde tussen 8 en 20 is 7.
+ const eind = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'lijn').flatMap(l => [op(s, l.x1, l.y1), op(s, l.x2, l.y2)]); assert.ok(eind(B('c.interpret')[3], /^k\d/).some(([x, y]) => x === 4 && y === 4));
+ const t = B('rk.b.011')[3], alle = eind(t, /^k\d/); assert.equal(Math.max(...alle.filter(([x]) => x >= 8 && x <= 20).map(q => q[1])), 7); assert.ok(Math.max(...alle.map(q => q[1])) > 7); assert.deepEqual(punt(t, 't'), [14, 7]);
+ assert.deepEqual([0, 1, 2].map(i => punt(B('rk.b.012')[2], 't' + i)[0]), [2, 6, 10]); const top = Math.max(...eind(B('rk.b.012')[2], /^k\d/).map(q => q[1])); [0, 1, 2].forEach(i => assert.equal(punt(B('rk.b.012')[2], 't' + i)[1], top));
+ const v = B('rk.b.013')[3]; assert.deepEqual([punt(v, 'a'), punt(v, 'b')], [[12, 30], [20, 18]]); assert.equal(n(v, /^sv\d/), 8); const a = B('rk.b.019')[4]; assert.deepEqual(['t1', 't2', 'd'].map(id => punt(a, id)), [[4, 12], [16, 12], [10, 4]]); assert.deepEqual([eind(a, /^am$/), eind(a, /^mid$/)[0][1]], [[[16, 8], [16, 12]], 8]);
+ assert.deepEqual(['p1', 's', 'p2'].map(id => punt(B('rk.b.022')[3], id)), [[10, 12], [10.5, 14], [11, 16]]);
+ [0, 1, 2].forEach(i => assert.deepEqual([n(B('rk.b.030')[i], /^f\d/), n(B('rk.b.030')[i], /^f\d/, it => it.t === '★')], [12, 3])); gelijk(item(B('rk.b.030')[3], 'b1').b / item(B('rk.b.030')[3], 'b0').b, 3 / 12, 'kans');
+ assert.deepEqual([n(B('rk.b.031')[2], /^h\d/), n(B('rk.b.031')[2], /^h\d/, it => it.t === '8' && it.tint === 3), n(B('rk.b.031')[2], /^h\d/, it => it.t === '8')], [36, 5, 5]); [2, 3].forEach(i => assert.equal(n(B('rk.b.032')[i], /^m\d/), 12));
+ const berg = A('rk-bergtocht')[2], bg = berg.items.filter(it => /^bg\d/.test(it.id)); assert.ok(bg.some(l => l.x1 === item(berg, 'op').x2 && l.y1 === item(berg, 'op').y2)); assert.deepEqual([1, 2].map(i => n(A('rk-loten')[i], /^eu\d/)), [20, 20]);
+ assert.equal(n(A('rk-bad-leeg')[3], /^m\d/), 6); assert.deepEqual(A('rk-ladders').map(s => [n(s, /^a\d/), n(s, /^b\d/)])[0], [8, 4]);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());
