@@ -550,3 +550,17 @@ en bladert de leerling zelf door de beelden.
   - Niet gebouwd: *Een piek uit golven* (`ob-piek`). Het labbeeld telt de golven bij die stap al op, met een eigen schuif.
   - Een stilstaand beeld (t = 0, 1/(fasen − 1), …) mag niet midden in een overgang vallen: laat een stoot of een schuif af zijn
     vóór dat moment, anders staat er bij *minder beweging* een tussenwaarde naast een zin met de eindwaarde.
+- **Scheikunde, de ideeën uit ronde 5** (issue #2266): negen animaties, elk in een eigen bestand in de map van het lab, met een rekenmodel zonder DOM.
+  Tests: `bronnen/tests/analyse-animaties.test.mjs`, `materialen-animaties.test.mjs` en `periodiek-systeem-animaties.test.mjs`.
+  - Analysetechnieken: *Afbuigen* (`afbuigen.js`, stap Een massaspectrometer): drie ionen maken elk een eigen halve cirkel; de straal volgt uit
+    versnellen en afbuigen. *De winkelstraat* (`winkelstraat.js`, Chromatografie): links de wandeltocht, rechts het papier, met één functie
+    (`afstand`) voor wandelaar en vlek. *Wisselgeld* (`wisselgeld.js`, Terugtitratie): twee balken van twintig blokjes; het model rekent heen en terug.
+  - Materialen: *Een laag opschuiven* (`laag-schuiven.js`, Waarom is keramiek bros?): metaal en ionrooster naast elkaar, met de kleuren van `opbouw`
+    in `tekening.js`; wat er boven elkaar staat is geteld. *Rekken en loslaten* (`rekken.js`, Kunststoffen): elke keten houdt zijn eigen lengte,
+    de golfhoogte volgt uit de afstand tussen de uiteinden.
+  - Periodiek systeem: *Knippen en stapelen* (`stapelen.js`, Een patroon): eerst de kalender, dan de elementen van 1869 uit `gedeeld/elementen.js`;
+    `periode` zoekt zelf waar geknipt wordt. *Buren en paren* (`paren.js`, Lood is de grens): lijnen geteld, niet berekend. *Halveren* (`halveren.js`,
+    Steeds korter): 64 kernen met elk een eigen moment; de klok staat stil op elke halveringstijd. *Optellen op de kernkaart* (`optellen.js`,
+    Er komen is lastig): kernen uit `gedeeld/nucliden.js`, alles in beeld via `opKaart(N, Z, zoom)`.
+  - Niet verklappen, getest: de massa's zijn geen pieken uit de spectra, de loopverhoudingen geen Rf-waarden van de kleurstoffen, de fusie
+    (calcium-48 op curium-248) is geen oefenvraag en de naam van element 116 staat nergens, en bij Halveren staan aantallen in plaats van percentages.
