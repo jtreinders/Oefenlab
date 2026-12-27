@@ -478,9 +478,9 @@ function uitgangsfilter(f) {
   const fullLoop = '74,105 V57 H302 V203 H74 V143';
   return path('74,105 V57 H172 M214,57 H302 V118 M302,130 V203 H74 V143 M302,57 H405 M302,203 H405') +
     source(74,124,true) + resistor(193,57,0,`R · ${format(OUTPUT_FILTER.resistance / 1000)} kΩ`) +
-    capacitor(302,124,`C · ${format(OUTPUT_FILTER.capacitance * 1e6)} µF`) + point(302,57) + point(302,203) +
+    capacitor(302,124,`C · ${format(OUTPUT_FILTER.capacitance * 1e6)} µF`,-49) + point(302,57) + point(302,203) +
     circle(405,57,3,'symbol') + circle(405,203,3,'symbol') +
-    text(89,234,'Ruwe lijnspanning U − V') + text(406,113,'Gefilterde') +
+    text(93,234,'Ingang U − V') + text(406,113,'Gefilterde') +
     text(406,133,'uitgang') + text(432,61,'+') + text(432,207,'−') +
     (Math.abs(f.filterCurrent) > 1e-6 ? flow(fullLoop, f.filterCurrent < 0) : '');
 }
