@@ -110,6 +110,8 @@ import {
   ENERGIE, ea, reactieEnergie, LEVELS, maakVraag, kromme, EXAMENS, maakExamen,
   ZIJGROEPEN, fractieBase, activiteitGroepen
 } from './enzymkern.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import { MODI, schakelSVG, nieuweKeten, ketenStap, ketenLoop, ketenSVG, vrijDeel, BAAN, enzymOp } from './regeling.js';
 
 /* ---------- hulpjes ---------- */
@@ -1017,28 +1019,28 @@ function tekenVrijBeeld() {
    UITLEG
    ===================================================================== */
 const WALK = [
-  { t: 'Een enzym is een biokatalysator', p: 'Een <b>enzym</b> is een eiwit dat een reactie versnelt. Het wordt zelf niet verbruikt. De stof die het omzet heet het <b>substraat</b>. Veel enzymen hebben een <b>co-enzym</b> (een klein organisch molecuul) of een metaalion nodig.', b: () => { toonVat({ enzym: 'amylase', nE: 5, nS: 14 }); } },
-  { t: 'Cofactor', p: 'Veel enzymen werken pas met een hulpstuk: een <b>cofactor</b>. Dat kan een metaalion zijn, zoals Mg²⁺ of Zn²⁺, of een klein organisch molecuul: een <b>co-enzym</b>. Veel co-enzymen maakt je lichaam uit vitaminen.', b: () => toonSchakelaar({ modus: 'cofactor' }) },
-  { t: 'Het actieve centrum', p: 'Het substraat bindt in een holte van het enzym: het <b>actieve centrum</b>. Alleen een deeltje met de passende vorm en lading bindt. Daarom is een enzym <b>specifiek</b>. Vaak is het ook <b>stereospecifiek</b>: van spiegelbeeld- of cis-trans-isomeren zet het er maar één om.', b: () => toonPas({ vorm: 'vierkant', kandidaten: [{ soort: 'pas', label: 'A' }, { soort: 'spiegel', label: 'B' }, { soort: 'anders', label: 'C' }], onthuld: true }) },
-  { t: 'Vier stappen: E + S ⇄ ES ⇄ EP ⇄ E + P', p: 'Het substraat bindt: het <b>enzym-substraatcomplex</b> (ES). Daarbij verandert het enzym iets van vorm (<b>induced fit</b>). In het enzym-productcomplex (EP) is een atoombinding verbroken. Dan laten de producten los. Alle stappen zijn <b>evenwichten</b>.', b: () => toonEenEnzym() },
-  { t: 'Hoe zit het substraat vast?', p: 'In het actieve centrum houden <b>vanderwaalsbindingen</b>, <b>waterstofbruggen</b> en <b>ionbindingen</b> het substraat vast. Die bindingen verzwakken een atoombinding in het substraat: zo gaat de reactie sneller.', b: () => toonEenEnzym({ fase: 1 }) },
-  { t: 'Een echt enzym sluit zich', p: 'Zo ziet een echt enzym eruit; elk bolletje is een atoom. Adenylaatkinase heeft twee beweeglijke delen (geel en rood). Als de substraten binden, klappen die delen dicht over het actieve centrum: <b>induced fit</b>.', b: () => toonEcht({ welk: 'adk' }) },
-  { t: 'Veel enzymen tegelijk', p: 'In een oplossing werken veel enzymen tegelijk. Elk enzym zet steeds opnieuw substraat om. Kijk naar het gele kringetje en naar de grafiek met het product.', b: () => toonVat({ enzym: 'lactase', nE: 5, nS: 18 }) },
-  { t: 'Lagere activeringsenergie', p: 'Een enzym geeft de reactie een andere route met een lagere <b>activeringsenergie</b>. Daardoor verloopt de reactie sneller. Het energieverschil tussen beginstoffen en producten verandert niet.', b: () => toonEnergie() },
-  { t: 'Temperatuur', p: 'Bij hogere temperatuur bewegen deeltjes sneller en botsen ze vaker: de reactie gaat sneller. Boven het <b>optimum</b> gaat de activiteit steil omlaag: het enzym denatureert.', b: () => toonT({ enzym: 'amylase', alle: true }) },
-  { t: 'Denaturatie kan blijvend zijn', p: 'Bij hoge temperatuur gaan de zwakke bindingen in het eiwit kapot. De vorm van het actieve centrum is weg: <b>denaturatie</b>. In dit model komt de vorm na afkoelen niet terug. Kijk: de enzymen worden grijs.', b: () => { toonVat({ enzym: 'amylase', nE: 6, nS: 14, T: 60 }); } },
-  { t: 'pH-optimum', p: 'Elk enzym heeft een <b>pH-optimum</b>. Pepsine werkt in de zure maag (pH ≈ 2), speekselamylase bij pH ≈ 7.', b: () => toonPh({ enzym: 'pepsine', alle: true }) },
-  { t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
-  { t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
-  { t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
-  { t: 'Een competitieve remmer van dichtbij', p: 'Substraat en remmer passen in hetzelfde actieve centrum. Zolang de remmer erin zit, stuit het substraat af. De remmer laat na een tijd weer los.', b: () => toonSchakelaar({ modus: 'competitief' }) },
-  { t: 'Penicilline', p: 'Het antibioticum <b>penicilline</b> past in het actieve centrum van een enzym dat bacteriën nodig hebben voor hun celwand. Het strijdt met het substraat, maar laat daarna bijna niet meer los. Menselijke cellen hebben geen celwand en dit enzym niet.', b: () => toonSchakelaar({ modus: 'penicilline' }) },
-  { t: 'Allosterische remming', p: 'Sommige enzymen hebben nog een tweede bindingsplek: de <b>allosterische plek</b>. Bindt daar een remmer, dan verandert het hele enzym van vorm. Het substraat past niet meer. Dit is een vorm van niet-competitieve remming.', b: () => toonSchakelaar({ modus: 'remmer' }) },
-  { t: 'Allosterische activatie', p: 'Het kan ook andersom. Een <b>activator</b> op de allosterische plek geeft het actieve centrum juist de goede vorm. Zo kan een cel een enzym aanzetten.', b: () => toonSchakelaar({ modus: 'activator' }) },
-  { t: 'Eindproductremming', p: 'In een cel werken enzymen vaak in een keten. Is er veel <b>eindproduct</b>, dan bindt het aan de allosterische plek van het eerste enzym. De keten gaat trager. Dit is <b>negatieve terugkoppeling</b>: de cel maakt niet te veel.', b: () => toonKeten({ keuze: () => ({ rem: true, verbruik: 1 }), nieuw: true }) },
-  { t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
-  { t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
-  { t: 'Eiwitten als enzymen', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
+  { id: 'ez-katalysator', t: 'Een enzym is een biokatalysator', p: 'Een <b>enzym</b> is een eiwit dat een reactie versnelt. Het wordt zelf niet verbruikt. De stof die het omzet heet het <b>substraat</b>. Veel enzymen hebben een <b>co-enzym</b> (een klein organisch molecuul) of een metaalion nodig.', b: () => { toonVat({ enzym: 'amylase', nE: 5, nS: 14 }); } },
+  { id: 'ez-cofactor', t: 'Cofactor', p: 'Veel enzymen werken pas met een hulpstuk: een <b>cofactor</b>. Dat kan een metaalion zijn, zoals Mg²⁺ of Zn²⁺, of een klein organisch molecuul: een <b>co-enzym</b>. Veel co-enzymen maakt je lichaam uit vitaminen.', b: () => toonSchakelaar({ modus: 'cofactor' }) },
+  { id: 'ez-centrum', t: 'Het actieve centrum', p: 'Het substraat bindt in een holte van het enzym: het <b>actieve centrum</b>. Alleen een deeltje met de passende vorm en lading bindt. Daarom is een enzym <b>specifiek</b>. Vaak is het ook <b>stereospecifiek</b>: van spiegelbeeld- of cis-trans-isomeren zet het er maar één om.', b: () => toonPas({ vorm: 'vierkant', kandidaten: [{ soort: 'pas', label: 'A' }, { soort: 'spiegel', label: 'B' }, { soort: 'anders', label: 'C' }], onthuld: true }) },
+  { id: 'ez-toestanden', t: 'Vier stappen: E + S ⇄ ES ⇄ EP ⇄ E + P', p: 'Het substraat bindt: het <b>enzym-substraatcomplex</b> (ES). Daarbij verandert het enzym iets van vorm (<b>induced fit</b>). In het enzym-productcomplex (EP) is een atoombinding verbroken. Dan laten de producten los. Alle stappen zijn <b>evenwichten</b>.', b: () => toonEenEnzym() },
+  { id: 'ez-vast', t: 'Hoe zit het substraat vast?', p: 'In het actieve centrum houden <b>vanderwaalsbindingen</b>, <b>waterstofbruggen</b> en <b>ionbindingen</b> het substraat vast. Die bindingen verzwakken een atoombinding in het substraat: zo gaat de reactie sneller.', b: () => toonEenEnzym({ fase: 1 }) },
+  { id: 'ez-sluit', t: 'Een echt enzym sluit zich', p: 'Zo ziet een echt enzym eruit; elk bolletje is een atoom. Adenylaatkinase heeft twee beweeglijke delen (geel en rood). Als de substraten binden, klappen die delen dicht over het actieve centrum: <b>induced fit</b>.', b: () => toonEcht({ welk: 'adk' }) },
+  { id: 'ez-veel', t: 'Veel enzymen tegelijk', p: 'In een oplossing werken veel enzymen tegelijk. Elk enzym zet steeds opnieuw substraat om. Kijk naar het gele kringetje en naar de grafiek met het product.', b: () => toonVat({ enzym: 'lactase', nE: 5, nS: 18 }) },
+  { id: 'ez-energie', t: 'Lagere activeringsenergie', p: 'Een enzym geeft de reactie een andere route met een lagere <b>activeringsenergie</b>. Daardoor verloopt de reactie sneller. Het energieverschil tussen beginstoffen en producten verandert niet.', b: () => toonEnergie() },
+  { id: 'ez-temperatuur', t: 'Temperatuur', p: 'Bij hogere temperatuur bewegen deeltjes sneller en botsen ze vaker: de reactie gaat sneller. Boven het <b>optimum</b> gaat de activiteit steil omlaag: het enzym denatureert.', b: () => toonT({ enzym: 'amylase', alle: true }) },
+  { id: 'ez-denaturatie', t: 'Denaturatie kan blijvend zijn', p: 'Bij hoge temperatuur gaan de zwakke bindingen in het eiwit kapot. De vorm van het actieve centrum is weg: <b>denaturatie</b>. In dit model komt de vorm na afkoelen niet terug. Kijk: de enzymen worden grijs.', b: () => { toonVat({ enzym: 'amylase', nE: 6, nS: 14, T: 60 }); } },
+  { id: 'ez-ph', t: 'pH-optimum', p: 'Elk enzym heeft een <b>pH-optimum</b>. Pepsine werkt in de zure maag (pH ≈ 2), speekselamylase bij pH ≈ 7.', b: () => toonPh({ enzym: 'pepsine', alle: true }) },
+  { id: 'ez-zijgroepen', t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
+  { id: 'ez-remmers', t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
+  { id: 'ez-hiv', t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
+  { id: 'ez-competitief', t: 'Een competitieve remmer van dichtbij', p: 'Substraat en remmer passen in hetzelfde actieve centrum. Zolang de remmer erin zit, stuit het substraat af. De remmer laat na een tijd weer los.', b: () => toonSchakelaar({ modus: 'competitief' }) },
+  { id: 'ez-penicilline', t: 'Penicilline', p: 'Het antibioticum <b>penicilline</b> past in het actieve centrum van een enzym dat bacteriën nodig hebben voor hun celwand. Het strijdt met het substraat, maar laat daarna bijna niet meer los. Menselijke cellen hebben geen celwand en dit enzym niet.', b: () => toonSchakelaar({ modus: 'penicilline' }) },
+  { id: 'ez-allosterisch', t: 'Allosterische remming', p: 'Sommige enzymen hebben nog een tweede bindingsplek: de <b>allosterische plek</b>. Bindt daar een remmer, dan verandert het hele enzym van vorm. Het substraat past niet meer. Dit is een vorm van niet-competitieve remming.', b: () => toonSchakelaar({ modus: 'remmer' }) },
+  { id: 'ez-activatie', t: 'Allosterische activatie', p: 'Het kan ook andersom. Een <b>activator</b> op de allosterische plek geeft het actieve centrum juist de goede vorm. Zo kan een cel een enzym aanzetten.', b: () => toonSchakelaar({ modus: 'activator' }) },
+  { id: 'ez-eindproduct', t: 'Eindproductremming', p: 'In een cel werken enzymen vaak in een keten. Is er veel <b>eindproduct</b>, dan bindt het aan de allosterische plek van het eerste enzym. De keten gaat trager. Dit is <b>negatieve terugkoppeling</b>: de cel maakt niet te veel.', b: () => toonKeten({ keuze: () => ({ rem: true, verbruik: 1 }), nieuw: true }) },
+  { id: 'ez-snelheid', t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
+  { id: 'ez-verzadiging', t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
+  { id: 'ez-structuur', t: 'Eiwitten als enzymen', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
 ];
 const WK = { i: 0, speel: null, getekend: -1 };
 function renderUitleg() {
@@ -1046,6 +1048,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WK.i + 1} van ${WALK.length}<span class="wdots">${WALK.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < WK.i ? 'done' : ''} ${i === WK.i ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${WK.i + 1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: WK.i === WALK.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WK.i === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WK.i === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card uitleg"><h2>Wat beïnvloedt de snelheid?</h2><table><thead><tr><th>Je verandert</th><th>Effect</th><th>Blijvend?</th></tr></thead><tbody>
       <tr><td>meer enzym</td><td>sneller; evenveel product</td><td>–</td></tr>
@@ -1078,7 +1081,11 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (WK.i < WALK.length - 1) WK.speel = setTimeout(() => { if (TAB !== 'uitleg') return; ga(WK.i + 1); door(); }, 6000); }; door(); };
   if (WK.getekend !== WK.i) { WK.getekend = WK.i; w.b(); caption(w.t, w.p.replace(/<[^>]+>/g, '')); }
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Wie hulp opent, zet 'Speel alles af' stil. */
+function gaNaarStap(id) { const i = WALK.findIndex(w => w.id === id); if (i < 0) return; clearTimeout(WK.speel); WK.i = i; renderUitleg(); }
+$('#left').addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(WK.speel); });
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
   if (e.key === 'ArrowRight' && WK.i < WALK.length - 1) $('#wvol').click();
@@ -1088,7 +1095,9 @@ document.addEventListener('keydown', e => {
 /* ---------- start ---------- */
 vat.vul({ enzym: V.enzym });
 const hashTab = (location.hash.match(/^#(oefenen|oefen|vrij|uitleg)/) || [])[1];
-kiesTab(hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij');
+const hervat = UitlegHulp.hervat();
+kiesTab(hervat ? 'uitleg' : hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij');
+if (hervat) gaNaarStap(hervat);
 window.__labStarted = true;
 </script>
 <script src="../../terug.js" defer></script>
