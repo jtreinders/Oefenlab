@@ -15999,6 +15999,89 @@
     ]
   },
   {
+    "id": "rekenanimaties-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij machten, schatten en meten",
+    "omschrijving": "Bij Machten, wortels en grote getallen, Schatten en rekenmachine en Meten en eenheden laat elk voorbeeld nu zien wat er gebeurt: hokjes groeien, een kan loopt vol en een komma springt over de cijfers. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals een bacterie die zich deelt en leerlingen die in busjes stappen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2494
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/machten-wortels.html",
+      "rekenen/schatten-rekenmachine.html",
+      "rekenen/meten.html"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij formules en vergelijkingen",
+    "omschrijving": "Bij Formules en lineaire verbanden en Vergelijkingen en modellen zie je nu wat er gebeurt: een balans waar je aan twee kanten iets af haalt, punten die in een grafiek worden gezet en een vat dat volloopt. Onder de knop Ik snap het nog niet staan tien nieuwe animaties, zoals een loper die inhaalt en een kassabon waarop een getal ontbreekt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/formules.html",
+      "rekenen/vergelijkingen.html"
+    ]
+  },
+  {
+    "id": "afweer-antistoffentest",
+    "publicatiedatum": null,
+    "titel": "Afweer: een bloedtest lezen",
+    "omschrijving": "Zie hoe een laboratorium antistoffen zichtbaar maakt en lees de uitslag van een test op de ziekte van Pfeiffer. Ontdek waarom IgM iets anders zegt dan IgG. Met nieuwe uitleg en vragen.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2497
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/bloedtest.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-4",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij tafels, delen en kommagetallen",
+    "omschrijving": "Bij Tafels en vermenigvuldigen, Delen en rest en Kommagetallen zie je nu stap voor stap hoe groepen worden gemaakt, wat er overblijft en wat een cijfer achter de komma waard is. Onder de knop Ik snap het nog niet staan veertien nieuwe animaties, zoals dozen eieren, een fotoalbum en linten langs een liniaal.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2500
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/tafels.html",
+      "rekenen/delen.html",
+      "rekenen/kommagetallen.html"
+    ]
+  },
+  {
     "id": "globalisering-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Globalisering",

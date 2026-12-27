@@ -25,30 +25,39 @@ export default {
  },
  'rk.m.001': {
   stappen: [
-   'Wat wil je weten? Hoeveel water er in een kan past.',
-   'Dat is de grootheid inhoud.',
-   'Een eenheid bij inhoud is liter (L) of milliliter (mL).'
+   'Wat wil je weten? Hoeveel sap er in de fles past.',
+   'Zoek daar een grootheid bij. Wil je de lengte weten, het gewicht of de inhoud?',
+   'Hoeveel erin past, heet de inhoud.',
+   'Kies nu een eenheid. Niet elke eenheid past: met cm meet je lengte en met kg gewicht.',
+   'Bij inhoud hoort liter (L). Voor een klein flesje kun je ook milliliter (mL) nemen.'
   ]
  },
  'rk.m.002': {
   stappen: [
-   'Je schat hoe lang een gang is.',
-   'Een grote stap is ongeveer 1 meter. Dat is je referentiemaat.',
-   'Je telt 12 grote stappen. De gang is ongeveer 12 meter.'
+   'Zoek een bekende maat voor inhoud. In een glas past ongeveer 250 mL. Dat is je referentiemaat.',
+   'Giet het eerste glas in de kan.',
+   'Ga door tot de kan vol is. Er passen 4 glazen in.',
+   '4 × 250 = 1000 mL. De kan bevat dus ongeveer 1000 mL.',
+   'Bij lengte werkt het net zo. Een grote stap is ongeveer 1 meter.',
+   'Tel de stappen. Je zet er 12, dus de gang is ongeveer 12 meter.'
   ]
  },
  'rk.m.008': {
   stappen: [
-   'Zoek twee streepjes met een getal: 20 mL en 30 mL.',
-   'Daartussen zijn 5 ruimtes. Eén stap is (30 − 20) : 5 = 2 mL.',
-   'De pijl staat 3 stappen na 20: 20 + 3 × 2 = 26 mL.'
+   'Zoek twee streepjes met een getal, vlak bij de pijl: 20 mL en 30 mL.',
+   'Tel de ruimtes daartussen, niet de streepjes. Het zijn er 5.',
+   'Van 20 naar 30 is 10 mL. Verdeel dat over 5 ruimtes: 10 : 5 = 2 mL per stap.',
+   'Tel verder vanaf 20, tot aan de pijl: 22, 24, 26.',
+   'Dat zijn 3 stappen: 20 + 3 × 2 = 26 mL.'
   ]
  },
  'rk.m.041': {
   stappen: [
-   'Bij KiB hoort 1 KiB = 1024 B. Dat is de binaire afspraak.',
-   'Bij kB hoort 1 kB = 1000 B. Dat is de decimale afspraak.',
-   '8 KiB = 8 × 1024 = 8192 B. Dat is meer dan 8 kB = 8000 B.'
+   'Begin met GB. Daar is elke stap een factor 1000: 1 GB = 1000 MB.',
+   'De halve GB is 500 MB. Dus 1,5 GB = 1,5 × 1000 = 1500 MB.',
+   'Nu GiB. Daar is elke stap een factor 1024: 1 GiB = 1024 MiB. Dat zijn er 24 meer dan 1000.',
+   'De halve GiB is 512 MiB. Dus 1,5 GiB = 1,5 × 1024 = 1536 MiB.',
+   'Let dus op de letter i. Bij kB, MB en GB reken je met 1000. Bij KiB, MiB en GiB reken je met 1024.'
   ]
  },
  'rk.m.015': {
@@ -181,23 +190,29 @@ export default {
   uitleg: "Een formule zegt wat je met x doet om y te krijgen. Vul elke x uit de tabel in de formule in. Reken eerst keer, dan plus.",
   voorbeeld: "Bij y = 3 × x + 4 en x = 2 reken je 3 × 2 + 4 = 10. Zet 10 in de tabel onder x = 2.",
   stappen: [
-   "Vul x = 2 in: 3 × 2 + 4 = 10.",
-   "Vul x = 3 en x = 5 in: 13 en 19.",
-   "Vul x = 8 in: 3 × 8 + 4 = 28."
+   'Vul x = 2 in. Reken eerst keer: 3 × 2 = 6.',
+   'Dan plus: 6 + 4 = 10. Zet 10 in de tabel onder x = 2.',
+   'Bij x = 3 komt er één rijtje van 3 bij. De 4 blijft. 3 × 3 + 4 = 13.',
+   'Bij x = 5: 3 × 5 + 4 = 19.',
+   'Bij x = 8: 3 × 8 + 4 = 28. De tabel is klaar.'
   ]
  },
  'rk.b.014': {
   stappen: [
-   "Lees uit de tekst: € 2 bij binnenkomst en € 3 per uur. Dus K = 2 + 3 × t.",
-   "Bij t = 0 is K = 2. Bij t = 2 is K = 2 + 6 = 8.",
-   "De punten (0; 2) en (2; 8) staan in de tabel én in de grafiek. Negatieve tijd past hier niet."
+   'Maak van het verhaal een formule. € 2 betaal je altijd. € 3 betaal je per uur. Dus K = 2 + 3 × t.',
+   'Bij t = 0 betaal je alleen de € 2. Zet 2 in de tabel en teken het punt (0; 2).',
+   'Na 1 uur komt er € 3 bij: K = 5.',
+   'Na 2 uur komt er weer € 3 bij: K = 2 + 6 = 8. Dat is het punt (2; 8).',
+   'Verhaal, formule, tabel en grafiek vertellen hetzelfde. De lijn begint bij t = 0, want een negatieve tijd past hier niet.'
   ]
  },
  'rk.b.015': {
   stappen: [
-   "Tarief A kost € 2 per uur. Tarief B kost € 3 start plus € 1 per uur.",
-   "Na 3 uur: A = 2 × 3 = 6 en B = 3 + 3 = 6. Even duur: het snijpunt.",
-   "Na 5 uur: A = 10 en B = 8. Na het snijpunt is B goedkoper."
+   'Bij de start betaal je bij A nog niets. Bij B betaal je al € 3.',
+   'Na 1 uur: A is € 2 en B is € 4. A is goedkoper.',
+   'A stijgt sneller. Na 3 uur: A = 2 × 3 = 6 en B = 3 + 3 = 6. Even duur: hier snijden de lijnen elkaar.',
+   'Na 5 uur: A = 10 en B = 8. Nu ligt de lijn van B lager.',
+   'Tot 3 uur is A dus goedkoper. Na 3 uur is B goedkoper.'
   ]
  },
  'rk.b.016': {
@@ -223,30 +238,37 @@ export default {
  },
  'rk.b.035': {
   stappen: [
-   "Haal aan beide kanten 4 weg: 3x + 4 = 19 wordt 3x = 15.",
-   "Deel beide kanten door 3: x = 5.",
-   "Controle: 3 × 5 + 4 = 19. Klopt."
+   'Haal aan beide kanten 4 weg. Dan blijft de balans in evenwicht.',
+   'Er blijft over: 3x = 15. Drie dozen wegen evenveel als 15.',
+   'Deel beide kanten door 3. Verdeel de 15 in 3 gelijke groepen.',
+   'Bij elke doos hoort 1 groep van 5. Dus x = 5.',
+   'Controle: zet 5 op de plek van x. 3 × 5 + 4 = 19. Links en rechts is het gelijk.'
   ]
  },
  'rk.b.036': {
   stappen: [
-   "Kies wat x is: het aantal uren.",
-   "Vooraf € 7, en € 4 per uur: samen 7 + 4x.",
-   "De klant betaalt € 27: 7 + 4x = 27. Dan is 4x = 20 en x = 5 uur."
+   'Kies eerst wat x is: het aantal uren.',
+   'Vooraf betaal je € 7. Dat bedrag verandert niet.',
+   'Per uur komt er € 4 bij. Voor x uren is dat 4 × x. Samen: 7 + 4x.',
+   'De klant betaalt € 27. Dat moet gelijk zijn aan 7 + 4x. De vergelijking is 7 + 4x = 27.',
+   'Zonder de € 7 blijft er 4x = 20 over. Dus x = 5 uur.'
   ]
  },
  'rk.b.037': {
   stappen: [
-   "Het model zegt: 5 × t liter. Na 10 minuten geeft dat 50 liter.",
-   "Het vat kan maar 40 liter bevatten. Na 8 minuten is het vol.",
-   "Na 8 minuten beschrijft het model de inhoud niet meer."
+   'Het model zegt: 5 × t liter. Na 4 minuten is dat 20 liter. Dat klopt met het vat.',
+   'Na 8 minuten geeft het model 40 liter. Het vat is dan precies vol.',
+   'Na 10 minuten zegt het model 50 liter. Maar er kan maar 40 liter in. De rest loopt over.',
+   'In het echt blijft de inhoud na 8 minuten 40 liter.',
+   'De berekening 5 × 10 = 50 is goed. Toch past de uitkomst niet. Het model klopt alleen tot en met 8 minuten.'
   ]
  },
  'rk.b.038': {
   stappen: [
-   "Werk de haakjes weg: 3(x + 2) = 3x + 6.",
-   "Vergelijk met 3x + 2. Dat is niet hetzelfde.",
-   "Vul x = 0 in: 3(0 + 2) = 6, maar 3 × 0 + 2 = 2. Niet gelijkwaardig."
+   '3(x + 2) betekent: 3 keer het hele stuk tussen haakjes. Dus 3 keer een x en 3 keer een 2.',
+   'Leg soort bij soort. Je hebt 3 keer x en 3 × 2 = 6 losse. Dus 3(x + 2) = 3x + 6.',
+   'Vergelijk met 3x + 2. Daar liggen maar 2 losse. Er ontbreken er 4.',
+   'Controleer met x = 0. 3 × (0 + 2) = 6, maar 3 × 0 + 2 = 2. De formules zijn niet gelijkwaardig.'
   ]
  },
  'rk.b.033': {

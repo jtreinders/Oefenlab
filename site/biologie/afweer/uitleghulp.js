@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
 import { verdubbelAnimatie } from '../verdubbelen.js';
+import './bloedtest.js';   // registreert de animatie blauwe-plek bij Eerst IgM, dan IgG
 
 /* Animatie bij De eerste keer: een paar passende cellen delen zich tot het er duizenden zijn (zie ../verdubbelen.js). Eigen getallen, niet die van de oefenvragen. */
 verdubbelAnimatie('eerste-keer');
@@ -297,6 +298,61 @@ export const HULP = {
 <ul><li><b>Voordeel:</b> de antistoffen werken meteen. Je hoeft geen week te wachten.</li>
 <li><b>Nadeel:</b> je eigen B-cellen zijn niet actief geworden. Er zijn geen plasmacellen en geen geheugencellen. Antistoffen zijn eiwitten en worden in een paar weken afgebroken. Dan is de bescherming weg.</li></ul>
 <p>Een antiserum is nuttig als er geen tijd is, bijvoorbeeld na een slangenbeet. Een baby krijgt antistoffen via de placenta en de moedermelk. Die beschermen hem in de eerste maanden, terwijl zijn eigen afweer nog op gang komt.</p>`
+  },
+
+  /* ---------- Een bloedtest lezen ---------- */
+  'b-virus': {
+    snap: `<p>Het bijzondere aan dit virus is <b>welke</b> cellen het kiest: B-cellen. Dat zijn zelf afweercellen.</p>
+<ol><li>Het virus gaat een B-cel in.</li>
+<li>De besmette B-cel toont viruseiwit op MHC-I.</li>
+<li>Cytotoxische T-cellen herkennen dat en delen zich massaal.</li>
+<li>Ze doden de besmette B-cellen.</li></ol>
+<p>De grote lymfocyten op de foto zijn vooral zulke actieve T-cellen. Lymfeknopen zwellen op, omdat daar veel cellen delen.</p>`,
+    meer: `<p>De meeste volwassenen hebben het virus ooit gehad. Vaak gebeurt dat als klein kind, met weinig klachten. Word je pas als puber of volwassene besmet, dan krijg je vaker de ziekte van Pfeiffer.</p>
+<p>Het virus hoort bij de <b>herpesvirussen</b>. Die blijven na de infectie in rust in het lichaam. Bij dit virus ligt het DNA los in de kern van een paar B-cellen. Dat is anders dan bij hiv, dat zijn DNA in dat van de cel inbouwt.</p>`,
+    voorkennis: [{ stap: 'd-killer', tekst: 'Stap: De cytotoxische T-cel', waarom: 'Daar zie je hoe een besmette cel wordt gedood.' }]
+  },
+  'b-verloop': {
+    snap: `<p>Denk aan een val. Eerst heb je een blauwe plek én een wondje. De blauwe plek verdwijnt. Het litteken blijft.</p>
+<div data-uh-anim="blauwe-plek"></div>
+<p><b>IgM</b> lijkt op de blauwe plek: zie je het, dan is het kort geleden. <b>IgG</b> lijkt op het litteken: het zegt dat het gebeurd is, maar niet wanneer.</p>`,
+    meer: `<p>Een B-cel maakt eerst altijd IgM. Dat bestaat uit <b>vijf</b> Y-vormen aan elkaar. Met hulp van een T-helpercel stapt de B-cel daarna over op IgG. De armen blijven gelijk, dus het past op hetzelfde antigeen. Alleen de steel verandert.</p>
+<p>Omdat de steel verschilt, kan een laboratorium IgM en IgG apart meten.</p>`
+  },
+  'b-elisa': {
+    snap: `<p>De truc is het <b>spoelen</b>. Na elke stap blijft alleen over wat vastzit.</p>
+<ol><li>Het antigeen zit vast aan het putje.</li>
+<li>De antistof uit het bloed zit vast aan het antigeen.</li>
+<li>De tweede antistof zit vast aan de eerste.</li>
+<li>Het enzym zit vast aan de tweede antistof.</li></ol>
+<p>Ontbreekt schakel 2, dan kan ook de rest niet blijven zitten. Er is dan geen enzym en dus geen kleur.</p>`,
+    meer: `<p>Deze test heet <b>ELISA</b>. Eén enzym kan steeds opnieuw een molecuul omzetten. Zo geeft een klein beetje antistof toch een zichtbare kleur: het signaal wordt versterkt.</p>
+<p>Kies je een tweede antistof die alleen op de steel van IgM past, dan meet je IgM. Past hij op de steel van IgG, dan meet je IgG. Met een ander antigeen op de bodem test je op een andere ziekte.</p>`
+  },
+  'b-plaat': { geen: 'Foto bij de stap ervoor; daar staan de hulpteksten.' },
+  'b-ebna': {
+    snap: `<p>Waarom komen deze antistoffen zo laat? Een antistof ontstaat pas als de afweer het antigeen te zien krijgt.</p>
+<ul><li>Het eiwit van de <b>mantel</b> zit aan de buitenkant van het virus. Dat ziet de afweer meteen.</li>
+<li><b>EBNA</b> zit in de kern van besmette B-cellen. Het komt pas vrij als veel van die cellen dood zijn.</li></ul>
+<p>Antistoffen tegen EBNA betekenen dus: de infectie is al een paar maanden oud.</p>`
+  },
+  'b-lezen': {
+    snap: `<p>Lees de drie putjes in een vaste volgorde.</p>
+<ol><li><b>IgG tegen de mantel.</b> Negatief? Dan is er waarschijnlijk nooit een infectie geweest.</li>
+<li><b>EBNA.</b> Positief? Dan was de infectie maanden of jaren geleden.</li>
+<li><b>IgM.</b> Positief, en EBNA negatief? Dan is de infectie van nu of kort geleden.</li></ol>
+<p>Past het patroon nergens bij, dan is de uitslag onduidelijk. Zet bij Vrij proberen de schuif maar eens op week 8.</p>`
+  },
+  'b-grenzen': {
+    snap: `<p>Een test meet <b>antistoffen</b>, niet het virus en niet hoe ziek je bent. Vergelijk:</p>
+<div class="tabelvak"><table><thead><tr><th>de test zegt</th><th>de test zegt niet</th></tr></thead><tbody>
+<tr><td>Er zijn antistoffen.</td><td>Hoe ziek iemand is.</td></tr>
+<tr><td>Het patroon past bij nu of vroeger.</td><td>Of deze klachten door dit virus komen.</td></tr>
+<tr><td>Er is niets gevonden.</td><td>Dat er over twee weken ook niets is.</td></tr></tbody></table></div>`,
+    meer: `<p>Een test kan zich op twee manieren vergissen.</p>
+<ul><li><b>Vals-positief:</b> wel kleur, maar geen infectie. Bijvoorbeeld als een antistof tegen een ander virus ook een beetje past.</li>
+<li><b>Vals-negatief:</b> geen kleur, maar wel een infectie. Bijvoorbeeld als het bloed te vroeg is afgenomen.</li></ul>
+<p>Door drie antistoffen tegelijk te meten, vallen zulke fouten eerder op.</p>`
   },
 
   /* ---------- Resistentie en allergie ---------- */

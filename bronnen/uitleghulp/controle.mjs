@@ -60,7 +60,7 @@ Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/u
 const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
   stappen: () => lab.vaardigheden,
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
-const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'procenten'];
+const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'meten', 'formules', 'vergelijkingen'];
 
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
