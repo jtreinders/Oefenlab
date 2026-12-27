@@ -8,7 +8,7 @@ export const HULP = {
   stroomkring: { geen: 'De stroom is in het beeld te volgen. Over de massaklem gaat een oefenvraag.' },
   'mig-mag': { geen: 'De stap beschrijft de methode. De foto laat de toorts zien.' },
   tig: { geen: 'De stap beschrijft de methode. De foto laat de twee handen zien.' },
-  elektrode: { geen: 'Het woord verbrandt bij de bekleding ligt voor aan JT (#2549).' },
+  elektrode: { geen: 'De stap zegt al wat de bekleding doet en waarom er geen gasfles nodig is.' },
   'plus-min': {
     snap: `<p>Waarom blijft de punt bij TIG koeler aan de <strong>−</strong>? In de boog vliegen elektronen. Waar ze op botsen, wordt het het heetst.</p>
       <div data-uh-anim="las-elektronen"></div>
@@ -17,7 +17,7 @@ export const HULP = {
       <p>Het metaal eronder is dus allang vloeibaar terwijl het velletje nog heel is. Zo vloeien de twee kanten niet samen.</p>
       <p>Bij wisselstroom wisselen + en − steeds. Is de elektrode even +, dan breekt de boog het oxide open. Is hij −, dan gaat de warmte het werkstuk in en koelt de punt af.</p>`
   },
-  gas: { geen: 'De zin dat je bij TIG altijd argon gebruikt, ligt voor aan JT (#2549).' },
+  gas: { geen: 'De stap noemt per metaal welk gas je gebruikt.' },
   lasnaden: { geen: 'De stap benoemt naden en posities, met steeds een korte reden.' },
   'steken-trekken': {
     snap: `<p>Twee dingen haal je snel door elkaar: welke kant de toorts op wijst, en waarom dat iets uitmaakt. Let op het vloeibare metaal onder de boog.</p>

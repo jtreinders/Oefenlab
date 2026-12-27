@@ -8,7 +8,7 @@ const W = 520, INK = 'var(--ol-ink)', LIJN = 'var(--ol-line)', VAK = 'var(--vak)
 const tekst = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 15}" font-weight="${o.w || 400}" fill="${o.f || INK}" text-anchor="${o.a || 'start'}">${esc(t)}</text>`;
 const svg = (h, alt, inhoud) => `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(alt)}" font-family="inherit">${inhoud}</svg>`;
 
-/* ---- procentenstrook: de eerste rij is 100% ---- */
+/* ---- procentenstrook: de eerste rij is 100%. Bij twee veranderingen geeft `stappen` de factor per pijl; `factor` staat dan eronder als totaal. ---- */
 function strook(s) {
   const rijen = s.rijen, x0 = 128, maxB = 340, rijH = 62, y0 = 46, bekend = rijen.filter(r => r.waarde !== null && r.waarde !== undefined);
   const max = Math.max(...bekend.map(r => r.waarde), 1e-9), ref = rijen[s.ref || 0], h = y0 + rijen.length * rijH + 44;
@@ -32,15 +32,18 @@ function strook(s) {
       uit += tekst(binnen ? x0 + 10 : x0 + Math.max(l, refL || 0) + 8, y + 26, label, { w: 700, s: 15 });
       alt.push(`${r.naam}: ${label}`);
     }
-    if (i < rijen.length - 1 && s.factor && (rijen.length === 2 || i === 0))
+    if (i < rijen.length - 1 && (s.stappen ? s.stappen[i] : s.factor && (rijen.length === 2 || i === 0))) {
       uit += `<path d="M ${x0 - 86} ${y + 34} q -16 ${rijH / 2} 0 ${rijH - 6}" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#pijl)"/>`;
+      if (s.stappen) { uit += tekst(x0 - 80, y + 57, s.stappen[i], { w: 700, f: '#b3261e' }); alt.push(`van ${r.naam} naar ${rijen[i + 1].naam}: ${s.stappen[i]}`); }
+    }
   });
   if (ref && ref.waarde != null && s.refNaam !== false) {
     const xr = x0 + lengte(ref.waarde), yb = y0 + rijen.length * rijH - 14;
     uit += `<line x1="${xr}" y1="${y0 - 8}" x2="${xr}" y2="${yb}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 4"/>` + tekst(xr, y0 - 14, s.refTekst || '100%', { a: 'middle', s: 13, w: 700 });
   }
   let yv = y0 + rijen.length * rijH + 6;
-  if (s.factor) { uit += tekst(8, y0 + rijH - 2, s.factor, { w: 700, s: s.factor.length > 9 ? 11 : 15, f: '#b3261e' }); alt.push(`factor ${s.factor}`); }
+  if (s.stappen && s.factor) { uit += tekst(x0, yv + 11, 'samen: ' + s.factor, { w: 700, f: '#b3261e' }); alt.push(`samen ${s.factor}`); yv += 26; }
+  else if (s.factor) { uit += tekst(8, y0 + rijH - 2, s.factor, { w: 700, s: s.factor.length > 9 ? 11 : 15, f: '#b3261e' }); alt.push(`factor ${s.factor}`); }
   if (s.verschil) { uit += `<rect x="${x0}" y="${yv - 4}" width="18" height="18" fill="${GEEL}" stroke="${INK}" stroke-width="1.5"/>` + tekst(x0 + 26, yv + 11, 'verschil: ' + s.verschil, { w: 700 }); alt.push(`verschil ${s.verschil}`); yv += 26; }
   if (s.noot) { uit += tekst(x0, yv + 11, s.noot, { f: VAK, s: 14 }); alt.push(s.noot); }
   return svg(h, 'Procentenstrook. ' + alt.join('; '),

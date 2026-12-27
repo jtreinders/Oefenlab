@@ -14,7 +14,7 @@ export const HULP = {
     snap: `<p>De damp uit de verdamper is kouder dan het water van de verwarming. Zo stroomt er geen warmte naar het huis. Eerst moet de damp heter worden. Dat doet samenpersen, net als in een fietspomp.</p>
       <div data-uh-anim="wp-damppomp"></div>`
   },
-  condensor: { geen: 'De zin over dezelfde warmte ligt voor aan JT: de condensor geeft meer af dan de verdamper opneemt (#2549).' },
+  condensor: { geen: 'De stap zegt al waar de warmte vandaan komt; hoeveel het is, volgt bij de energiebalans.' },
   expansieventiel: {
     snap: `<p>Hoe wordt een warme vloeistof ineens koud, zonder koelkast? Je hebt het zelf gevoeld bij een spuitbus.</p>
       <div data-uh-anim="wp-spuitbus"></div>
