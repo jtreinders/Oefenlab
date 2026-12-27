@@ -13691,5 +13691,27 @@
       "wiskunde/procentenlab/uitleghulp.js",
       "wiskunde/imaginaire-getallen.html"
     ]
+  },
+  {
+    "id": "piping-en-suburbanisatie",
+    "publicatiedatum": null,
+    "titel": "Dijken en verhuizen beter uitgelegd",
+    "omschrijving": "In Sluizen, dijken en polders staat nu dat water bij piping onder de dijk door stroomt. Een animatie met een muurtje op het strand laat het zien. In Verhuizen naar de stad is suburbanisatie duidelijker uitgelegd.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Sluizen, dijken en polders en Bevolking en verhuizen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2576
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/inhoud.js",
+      "aardrijkskunde/waterbouwlab/uitleghulp.js",
+      "aardrijkskunde/verdieping/inhoud.js",
+      "aardrijkskunde/verdieping/vragen.js"
+    ]
   }
 ]
