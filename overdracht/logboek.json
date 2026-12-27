@@ -16855,5 +16855,29 @@
       "aardrijkskunde/wereldsteden-vs/lab.js",
       "aardrijkskunde/wereldsteden-vs/model.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-krachten",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes labs over krachten, met 31 korte animaties",
+    "omschrijving": "Snap je een stuk uitleg niet? In Krachten tekenen, Veren en krachtmeters, Krachten samenstellen, Hefbomen en katrollen, Kracht, beweging en energie, en Remweg en veiligheid krijg je met één knop een andere uitleg. Je ziet bijvoorbeeld touwtrekken, een winkelwagen of een springer aan een bungeekoord.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2556
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen-uitleghulp.js",
+      "natuurkunde/krachten/veren-uitleghulp.js",
+      "natuurkunde/krachten/krachten-samenstellen-uitleghulp.js",
+      "natuurkunde/hefbomen-uitleghulp.js",
+      "natuurkunde/kracht-en-beweging/uitleghulp.js",
+      "natuurkunde/verkeerslab-uitleghulp.js"
+    ]
   }
 ]
