@@ -10,7 +10,7 @@ export default {
   stappen: [
    'Zoek de rij van 09:35.',
    'Ga in die rij naar de kolom temperatuur.',
-   'Lees het getal af, bijvoorbeeld 14. De eenheid staat in de kop: 14 °C.'
+   'Waar ze elkaar kruisen, staat 14. De eenheid staat in de kop: 14 °C.'
   ],
   valkuil: 'Lees niet in de rij erboven of eronder. Leg zo nodig een liniaal onder de rij.',
   oefenen: 'Je leest een waarde af met eenheid, of je zoekt terug bij welk tijdstip een waarde hoort.',
@@ -24,8 +24,8 @@ export default {
   voorbeeld: 'Op dinsdag zijn er 128 bezoekers en op vrijdag 213. Hoe groot is het verschil?',
   stappen: [
    'Lees af: dinsdag 128, vrijdag 213.',
-   'Groot − klein: 213 − 128.',
-   'Het verschil is 85 bezoekers.'
+   'Leg ze naast elkaar. Verschil is groot − klein: 213 − 128.',
+   'Vul aan. Van 128 naar 200 is 72, van 200 naar 213 is 13. Het verschil is 85 bezoekers.'
   ],
   valkuil: 'Geef bij het grootste of kleinste aantal zowel de dag als het aantal. En sla geen rij over.',
   oefenen: 'Je berekent het verschil tussen twee dagen, of je zoekt de dag met het grootste of kleinste aantal.',
@@ -38,9 +38,9 @@ export default {
   uitleg: 'Maak per antwoord een categorie. Loop de antwoorden één voor één langs en zet een turfstreepje bij de goede categorie. Tel per categorie. Tel daarna alle aantallen op. Het totaal moet gelijk zijn aan het aantal antwoorden.',
   voorbeeld: 'Vijf leerlingen kiezen fruit: appel, peer, appel, banaan, peer. Maak de tabel.',
   stappen: [
-   'Categorieën: appel, banaan, peer.',
-   'Turf: appel 2, banaan 1, peer 2.',
-   'Totaal: 2 + 1 + 2 = 5. Dat zijn alle vijf antwoorden.'
+   'Welke antwoorden zijn er? Appel, banaan en peer. Maak voor elk een rij.',
+   'Loop de antwoorden één voor één langs. Zet bij elk antwoord één streepje in de goede rij.',
+   'Tel per rij: appel 2, banaan 1, peer 2. Samen 5. Dat zijn alle vijf antwoorden.'
   ],
   valkuil: 'Controleer altijd het totaal. Komt het niet uit, dan heb je een antwoord overgeslagen of dubbel geteld.',
   oefenen: 'Je vult een tabel in met turven, aantallen en een totaal, of je verbetert een tabel met fouten. Op hogere niveaus zet je de categorieën op alfabet.',
@@ -55,7 +55,7 @@ export default {
   stappen: [
    'Van 2 naar −3 is − 5. Van −3 naar −8 is ook − 5.',
    'De stap is steeds − 5.',
-   '−8 − 5 = −13.'
+   'Doe dezelfde stap nog een keer: −8 − 5 = −13.'
   ],
   valkuil: 'Kijk of de stap omhoog of omlaag gaat. Bij een dalende rij trek je af.',
   oefenen: 'Je vult de volgende waarde of een gat in de tabel in. Op hogere niveaus zijn de waarden negatief.',
