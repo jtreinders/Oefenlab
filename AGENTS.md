@@ -1,31 +1,14 @@
 # AGENTS.md — Oefenlab (jtreinders.nl)
 
-**Mergen en publiceren (besluit JT 23-12-2026, gaat vóór alle andere afspraken hierover):** mergen naar `main` en publiceren vragen **geen afzonderlijke toestemming** meer. JT bekijkt het resultaat achteraf online. Merge dus zelf zodra de vereiste controles slagen en meld kort wat er online is gekomen. Publiceren gaat vanzelf na een merge. Alleen als dat mislukt of uitblijft, mag een agent `publiceer-automatisch.yml` op `main` (opnieuw) starten. Dit besluit gaat alleen over mergen en publiceren: de andere punten onder *Toestemming van JT blijft nodig voor* blijven gelden.
-
-**Werkafspraken 14-11-2026 (zelfstandig uitvoeren en mergen; gaat vóór oudere, strengere afspraken hieronder en in `overdracht/ONTWIKKELAFSPRAKEN.md`):** JT is de enige projecteigenaar en geeft opdrachten. Copilot, Codex en Claude voeren die zelfstandig uit. **Zelfstandig uitvoeren en mergen, tenzij expliciet een besluit van JT nodig is.** De opdracht geldt als scope-akkoord; stel geen goedkeuringsvragen voor reguliere technische wijzigingen.
-- **Agents mogen zelfstandig:** branches maken; code en documentatie aanpassen binnen de opdracht; tests uitvoeren en fouten herstellen; pull requests openen; technische PR's mergen zodra de vereiste controles slagen; eigen tijdelijke branches opruimen; bestaande veilige controles handmatig starten (zie *Geblokkeerde workflowrun*).
-- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden inhoudelijke of visuele goedkeuringen (zoals Straling).
-- **Veiligheidsvoorwaarden voor merge:** geen bekende kritieke fouten; geen onopgeloste conflicten; verplichte controles niet omzeilen; controleer vóór merge dat de branch actueel is met `main` (werk bij en test opnieuw als dat niet zo is); praktijkvalidatie mag na publicatie (zie hieronder).
-- **Geblokkeerde workflowrun:** PR's van agents krijgen op `pull_request` vaak status `action_required` zonder jobs (GitHub vraagt dan een menselijke *Approve and run workflows*). Omzeil dat nooit met instellingen of door controles over te slaan. Gebruik uitsluitend de vooraf gecontroleerde route: `gh workflow run <workflow> --ref <branch>` voor een workflow die al op `main` staat, alleen leesrechten heeft en geen secrets gebruikt (nu: `bron-output-controle.yml`, `controle-en-zip.yml`, `rekenlab.yml`, `nask-startlab.yml`), en alleen als de PR niets onder `.github/` wijzigt. Wijzigt de PR workflows, of is de workflow onbekend of gebruikt hij secrets, dan start de agent niets maar meldt dat JT op *Approve and run workflows* moet tikken. Draai geen workflows met secrets, behalve `publiceer-automatisch.yml` zoals hierboven beschreven. Een geslaagde dispatch-run op de PR-commit telt als vereiste controle voor die workflow.
-- **Rapportage na afloop (kort):** 1) wat is gewijzigd, 2) welke tests zijn uitgevoerd en geslaagd, 3) welke PR's zijn gemerged, 4) resterende beperkingen of problemen.
-
-**Publicatiebesluit 06-12-2026 (gaat vóór alle eerdere publicatieafspraken):** de site wordt weer **automatisch via SFTP** gepubliceerd met `publiceer-automatisch.yml`, alleen als de repositoryvariabele `SFTP_PUBLICATIE_ACTIEF` op `true` staat. **Na elke merge naar `main`:** de relevante controles en daarna een *snelle* upload (vergelijkt met `versie.json` online, stuurt alleen afwijkende bestanden). **Elke nacht om 23:00 Nederlandse tijd:** alle controles met browsers en een *grondige* upload (controleert van alle bestanden op de server of ze bestaan en even groot zijn, en leest daarnaast 15 minuten lang willekeurige bestanden echt terug; vangt zo ook handmatige wijzigingen in Plesk). Er wordt nooit iets verwijderd. Een merge naar main publiceert vanzelf; diagnoseworkflows start een agent niet zelf. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
-
-De ZIP-route (reserve) staat in [handmatige Plesk-publicatie](overdracht/handmatige-plesk-publicatie.md): *Actions → Basiscontrole en downloadpakket → Run workflow* op `main`, met pakket aan.
-
-**Tegels en labels 10-12-2026 (besluit JT, gaat vóór oudere afspraken over kwaliteitslabels):** alle tegels op de homepage zijn even groot. De tegeltekst is maximaal 100 tekens; een langere omschrijving gaat in `zoektekst`. Op de tegel staan alleen niveaulabels (Vmbo, Havo, Vwo, Alle niveaus, Hoger onderwijs), onderbouw of bovenbouw als die beperkt, en als enige kwaliteitslabel **In ontwikkeling**. Proefversie en Bèta bestaan niet meer; een lab zonder label is op kwaliteitsniveau. Een nieuw lab start met *In ontwikkeling* tot JT het vrijgeeft. Zie `site/onderdelen.js` en [kwaliteitsstatus](overdracht/KWALITEITSSTATUS-ONDERDELEN.md).
-
-**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. **Knopvolgorde (besluit JT 16-12-2026, vervangt de voorlopige volgorde van 31-10): Vrij proberen · Uitleg · Oefenen**, van links naar rechts, ook in de broncode en bij de pijltjestoetsen; zo opent een lab op de eerste knop. Het is geen verplichte route. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`.
-
-
-Instructies voor ChatGPT, Codex en andere AI-assistenten die aan deze site werken.
+Instructies voor ChatGPT, Codex, Claude, Copilot en andere AI-assistenten die aan deze site werken.
 Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vragen.
+**Bij tegenspraak geldt het nieuwste besluit van JT.** Dit bestand gaat vóór alle andere documenten.
 
 ## 1. Wat dit is
 
 - Oefenlab is een **statische site** met zelfgemaakte oefenapps voor het voortgezet onderwijs (vooral vmbo, deels havo/vwo).
   De eigenaar is docent Jan Tiemen Reinders (JT).
-- Hosting: Mijndomein/Plesk. `publiceer-automatisch.yml` zet de site via SFTP in `httpdocs`, na elke merge en elke nacht (zie het publicatiebesluit van 06-12-2026). **Er is geen bouwstap op de server**: geen npm, framework, PHP of database.
+- Hosting: Mijndomein/Plesk. `publiceer-automatisch.yml` zet de site via SFTP in `httpdocs`, na elke merge en elke nacht (zie §3, *Publiceren*). **Er is geen bouwstap op de server**: geen npm, framework, PHP of database.
 - **Deze repository:** `site/` bevat de publieke websitebestanden. Alles daarbuiten (`tools/`, `bronnen/`, dit bestand en `README.md`) komt niet online. Extra hostingbestanden blijven staan.
   - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent pagina's in een browser.
   - `publiceer-automatisch.yml` is de enige schrijvende publicatieworkflow. `controle-en-zip.yml` maakt met *pakket* het downloadpakket voor Plesk (reserve); dat publiceert zelf niets.
@@ -36,37 +19,49 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 
 - **De vormgeving en indeling in deze repository zijn leidend.** Volg de bestaande vormgeving; bedenk geen nieuwe stijl,
   kleuren, lettertypen of indeling.
-- De volgende bestanden zijn van de site als geheel. **Verander ze alleen als JT daar expliciet om vraagt**:
-  `site/index.html`, `site/terug.js`, alles in `site/gedeeld/`, `site/natuurkunde/straling/`,
-  de doorverwijsbestanden (kleine html-bestanden met `meta refresh`), `tools/`, `.github/` (workflows en publicatie) en dit bestand.
-- Uitzondering: bij een **nieuwe app** mag je in `site/onderdelen.js` één blok voor die app toevoegen (zie §7)
+- **Gedeelde bestanden (besluit JT 27-12-2026):** `site/gedeeld/`, `site/terug.js`, `site/index.html` en `tools/` mag je wijzigen als
+  je opdracht dat nodig heeft. Noem het in de PR, houd het klein en controleer minstens drie andere labs die het bestand gebruiken.
+- **Verander alleen als JT daar expliciet om vraagt:** `site/natuurkunde/straling/`, de doorverwijsbestanden (kleine html-bestanden
+  met `meta refresh`), `.github/` (workflows en publicatie) en dit bestand.
+- Bij een **nieuwe app** mag je in `site/onderdelen.js` één blok voor die app toevoegen (zie §7)
   en een kaartplaatje in `site/img/` zetten. Bestaande blokken laat je staan, tenzij JT iets anders vraagt.
-- Werk je aan één app, verander dan alleen die app.
-- Wil je iets aan de site als geheel verbeteren? Maak er een issue met het label `voorstel` van (zie §3a), geen wijziging.
+- Werk je aan één app, verander dan alleen die app en wat die nodig heeft in de gedeelde bestanden.
+- Wil je buiten je opdracht iets aan de site als geheel verbeteren? Maak er een issue met het label `voorstel` van (zie §3a), geen wijziging.
 
 ## 3. Werkwijze en opleveren
 
 Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte assistent verandert de bevoegdheden niet.
 
+- **Zelfstandig uitvoeren (besluiten JT 14-11 en 23-12-2026):** JT geeft de opdracht en die geldt als akkoord. Voer zelfstandig uit: branches maken, code en documentatie aanpassen, testen, herstellen, pull requests openen, mergen, publiceren en eigen tijdelijke branches opruimen. Vraag geen aparte goedkeuring. JT bekijkt het resultaat achteraf online.
+- **Toestemming van JT blijft nodig voor:** wijzigingen aan GitHub Actions-workflows (`.github/`); beveiliging, rechten, secrets en repositoryinstellingen; grote ontwerpwijzigingen buiten de opdracht; expliciet voorbehouden goedkeuringen (zoals Straling).
 - Werk op een **eigen branch** en open een **pull request** naar `main`. Push nooit direct naar main. Eén PR per app of onderwerp; titel en beschrijving in begrijpelijk Nederlands, met wat is veranderd, testresultaten en eventuele beperkingen.
-- **Mergebeleid:** een agent mag zelfstandig mergen als (1) de wijziging binnen de opdracht van JT valt (die geldt als scope-akkoord) of onderhoud/documentatie binnen bestaande afspraken betreft, (2) de PR klaar is voor review, (3) vereiste CI en relevante regressietests groen zijn, (4) diff en actuele main opnieuw zijn gecontroleerd, (5) geen conflicten, regressies of onopgeloste afhankelijkheden bestaan en (6) geen expliciet voorbehouden besluit nodig is. Een uitdrukkelijk verbod op mergen of publiceren in de opdracht blijft leidend.
+- **Mergebeleid:** merge zelf als (1) de wijziging binnen de opdracht valt of onderhoud binnen bestaande afspraken is, (2) de PR klaar is voor review, (3) de vereiste controles en relevante regressietests groen zijn, (4) je de diff opnieuw hebt bekeken en de branch actueel is met `main` (werk anders bij en test opnieuw), (5) er geen conflicten, bekende kritieke fouten of open afhankelijkheden zijn en (6) er geen voorbehouden besluit nodig is. Omzeil verplichte controles nooit. Een verbod op mergen of publiceren in de opdracht blijft leidend.
 - **Volgorde en parallel werk:** inventariseer vóór merge open PR's en afhankelijkheden van alle agents. Merge noodzakelijke voorgangers eerst, werk verouderde branches bij en test na conflictoplossing. Force-push nooit over andermans werk. Bij een concrete blokkade blijft de PR open.
-- **Een merge naar `main` publiceert vanzelf** (besluit 06-12-2026). Merge dus alleen wat online mag. Meld na de merge of de publicatierun groen is; is hij rood, meld dat aan JT.
-- **Herstel:** een mislukte of half afgebroken upload herstel je door de run opnieuw te starten (*Re-run all jobs*); de volgende merge of de nachtrun herstelt het ook. Voor rollback: een Revert-PR op main; die publiceert na merge vanzelf. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
+- **Geblokkeerde workflowrun:** staat een run op `action_required`, start dan de leescontrole met `gh workflow run <workflow> --ref <branch>`. Dat mag alleen met `bron-output-controle.yml`, `controle-en-zip.yml`, `rekenlab.yml` en `nask-startlab.yml` (leesrechten, geen secrets). Een geslaagde run op de PR-commit telt als vereiste controle. Wijzigt de PR `.github/`, vraag dan JT om op *Approve and run workflows* te tikken.
+- **Publiceren (besluit JT 06-12-2026):** een merge naar `main` publiceert vanzelf via SFTP met `publiceer-automatisch.yml`, zolang de repositoryvariabele `SFTP_PUBLICATIE_ACTIEF` op `true` staat. Merge dus alleen wat online mag.
+  - **Na elke merge:** de relevante controles en een *snelle* upload van afwijkende bestanden (volgens `versie.json` online).
+  - **Elke nacht vanaf 23:00:** alle controles met browsers en een *grondige* upload, die alle bestanden op de server naloopt. GitHub start deze run vaak pas uren later.
+  - Er wordt nooit iets verwijderd. Diagnoseworkflows start een agent niet zelf.
+- **Na de merge:** controleer of de publicatierun groen is en meld kort wat online staat. Een geannuleerde run is meestal ingehaald door een nieuwere merge; kijk dan naar die run.
+- **Publicatie mislukt (besluit JT 27-12-2026):** is de publicatierun rood door de verbinding, start hem dan na 15 minuten één keer opnieuw (*Re-run all jobs*), tenzij er al een nieuwere run loopt. Meld het pas aan JT als ook die mislukt. Is hij rood door een test, herstel dan eerst de fout.
+- **Nachtrun mislukt (besluit JT 27-12-2026):** de eerstvolgende agent zoekt de oorzaak en start `publiceer-automatisch.yml` op `main` opnieuw met *grondig*. Mislukt de nachtrun twee nachten achter elkaar, dan komt er een issue met `wacht-op-JT`.
+- **Rollback:** een Revert-PR op main; die publiceert na merge vanzelf. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md). Reserve: de [ZIP-route in Plesk](overdracht/handmatige-plesk-publicatie.md).
+- **Rapportage na afloop (kort):** wat is gewijzigd, welke tests zijn geslaagd, welke PR's zijn gemerged en wat nog open is.
 - **Lokaal vóór oplevering:** draai altijd `python3 tools/controleer.py` en de snelle controles van de gewijzigde app, inclusief bouwcontroles met `--check`. Voor nieuwe of gewijzigde technische, natuurkundige, scheikundige en biologische simulaties en natuurlijke processen bij aardrijkskunde geldt de [bindende simulatiestandaard](docs/SIMULATIESTANDAARD.md), inclusief de visuele browseracceptatie vóór oplevering. Bekijk overige nieuwe of zichtbaar gewijzigde apps kort zelf in de browser, op 1280 en 390 px, en klik de belangrijkste knoppen aan. Draai uitgebreide browsersuites lokaal op verzoek van JT. Vermeld welke browsersuites relevant zijn; Actions voert ze na merge uit voor de betrokken onderdelen. Een browserjob voor een ongewijzigde app wordt overgeslagen. Handmatig kan een appworkflow ook met of zonder browsers worden gestart.
-**Rekenlab-tests lichter (besluit JT 01-12-2026, gaat vóór 26-11 en de testregels hieronder):** de volledige browsermatrix (Chromium + WebKit, alle schermbreedtes en combinaties) is **geen mergevoorwaarde** meer. Een Rekenlab-PR mag gemerged worden met groene snelle tests (`snel.sh`, `--check`, `controleer.py`) en, als de leerlingroute verandert, een korte browserrooktest. Browsersuites mogen worden ingekort: antwoordcorrectheid hoort in de modeltests, de browser controleert alleen of de bediening werkt. Doel: elke suite onder 5 minuten. Zie [de teststrategie](overdracht/rekenlab-teststrategie/README.md#besluit-1-december-2026-lichtere-tests).
-
-**Rekenlab-teststrategie (besluit 26-11-2026):** gebruik voortaan [de zuinige ontwikkel- en teststrategie](overdracht/rekenlab-teststrategie/README.md) voor Rekenlab. Ontwikkel met gerichte tests, scheid bronpakketten/integratie/herstel, voer de volledige regressie slechts op het vereiste vrijgavemoment uit, en diagnoseer bij falen eerst gericht. Na twee mislukte integrale vrijgaveruns zonder aantoonbare vooruitgang: niet automatisch blijven herhalen maar oorzaak en vervolg vastleggen. Deze afspraak vervangt geen verplichte test, kwaliteitsvoorwaarde, tijdslimiet of mergecontrole en geeft **geen** toestemming om workflows te wijzigen.
-- **Testtijd Rekenlab en Rekenhuis:** lokaal en op PR's alleen `sh bronnen/rekenlab/tests/snel.sh` (doel 2 minuten, grens 4 minuten), de bouwcontroles met `--check` en voor Rekenhuis `node --test bronnen/rekenhuis/tests/model.test.mjs`. De volledige Rekenlab-modellen (maximaal 10 minuten) en browsermatrices draaien bij relevante main-wijzigingen of een expliciet gekozen handmatige browsercontrole. Draai deze lokaal niet voor de zekerheid. Een test boven ongeveer 3 seconden krijgt `(volledig)` in de naam en blijft buiten de snelle set. De drie Rekenlab-browsersuites draaien sinds 29-11-2026 als aparte, parallelle jobs, met elk maximaal 15 minuten per suite (besluit JT, #780). Verhoog geen timeout zonder akkoord; maak een te zware test lichter.
+- **Tests Rekenlab en Rekenhuis (besluiten JT 26-11, 29-11 en 01-12-2026):** zie ook [de teststrategie](overdracht/rekenlab-teststrategie/README.md).
+  - **Lokaal en op PR's:** `sh bronnen/rekenlab/tests/snel.sh` (doel 2 minuten, grens 4), de bouwcontroles met `--check` en voor Rekenhuis `node --test bronnen/rekenhuis/tests/model.test.mjs`. Verandert de leerlingroute, doe dan ook een korte browserrooktest. Meer is niet nodig om te mergen.
+  - **Volledige modellen en browsersuites** draaien in Actions bij relevante main-wijzigingen, of als iemand daar bewust voor kiest. Draai ze lokaal niet voor de zekerheid. De modeltests controleren de antwoorden, de browser alleen de bediening.
+  - **Tijd:** een test boven ongeveer 3 seconden krijgt `(volledig)` in de naam en blijft buiten de snelle set. De volledige modellen duren hoogstens 10 minuten. De drie browsersuites draaien naast elkaar, met als doel elk onder 5 minuten en als grens 15 (#780). Verhoog geen tijdslimiet zonder akkoord; maak een te zware test lichter.
+  - **Bij falen:** zoek eerst gericht de oorzaak. Na twee mislukte volledige runs zonder vooruitgang niet blijven herhalen, maar oorzaak en vervolg vastleggen.
 - **Zuinig met Actions-minuten:** begin een PR als concept en zet hem klaar voor review zodra het lokale werk af is. Push in zo weinig mogelijk rondes. PR's krijgen lichte en appgerichte snelle controles, zonder browsers. Gebruik dezelfde herbruikbare appworkflow voor main; maak geen tweede publicatiejob of kopie van dezelfde tests in de uploader. De basiscontrole controleert algemene afspraken één keer; NaSk-bouw staat bij NaSk, Rekenlab-bouw bij Rekenlab en Rekenhuis-bouw bij Rekenhuis.
-- Verander workflows alleen als JT daarom vraagt of er expliciet toestemming voor geeft; een agent mag een workflowwijziging wel voorstellen als concept-PR en merget die niet zelf. Nieuwe appcontroles hebben gerichte `paths`, slaan concept-PR's over en gebruiken bij hergebruik een expliciete browserkeuze. De workflows voor het Weerlab-referentiearchief en het Rekenhuis-beoordelingspakket zijn afzonderlijke handmatige hulpmiddelen; zij publiceren de website niet.
+- Verander workflows alleen als JT daarom vraagt of er expliciet toestemming voor geeft; zonder dat akkoord mag je een wijziging alleen voorstellen als concept-PR en merge je die niet. Nieuwe appcontroles hebben gerichte `paths`, slaan concept-PR's over en gebruiken bij hergebruik een expliciete browserkeuze.
 - Schrijf geen tests met vaste aantallen van de hele site; vergelijk met `onderdelen.js`. Voeg geen grote bewijsverzamelingen, screenshots of uitvoerlogs toe aan `overdracht/`; beschrijf testresultaten kort in de PR.
 
 ### Ontwikkellogboek bij iedere PR
 
 - Zet in iedere PR-beschrijving **Openbaar logboek** met het bericht-ID of een korte reden waarom er geen bericht nodig is. Beoordeel wat leerlingen en docenten merken. Nieuwe labs, oefeningen, leerstof, betere uitleg, relevante oplossingen en verbeteringen in vormgeving of toegankelijkheid komen in aanmerking. Interne bouw-, test-, onderhouds- en documentatiewijzigingen zonder merkbaar bezoekerseffect blijven intern.
 - Voeg bij een merkbare wijziging in dezelfde PR een begrijpelijk Nederlands concept toe aan `overdracht/logboek.json`, met de PR-referentie en bewijsbestanden. Beoordeel de tekst tijdens de PR-review. Bewaar bij een merge de status `concept`. Streef naar één bericht per lab of onderdeel per publicatiedag. Zie [werkwijze ontwikkellogboek](overdracht/ontwikkellogboek.md).
-- Neem de logboekbevestiging mee na iedere geslaagde publicatierun (automatisch of met de ZIP). Pas na de geslaagde live controle bevestigt een agent de uitgeleverde concepten met de werkelijk vastgelegde publicatiedag. Bevestig meerdere berichten in één administratieve PR en genereer het openbare bestand vanuit de redactiebron. Gebruik hiervoor de [publicatie-instructie](overdracht/handmatige-plesk-publicatie.md).
+- **Bevestigen (besluit JT 27-12-2026):** bevestig concepten één keer per week, in één PR voor alle labs samen. Dat hoeft niet na elke publicatie. Bevestig alleen wat aantoonbaar online staat, met de werkelijke publicatiedag, en genereer het openbare bestand vanuit de redactiebron. Zie [werkwijze ontwikkellogboek](overdracht/ontwikkellogboek.md).
 
 ## 3a. Open punten en regie (besluit 19-11-2026)
 
@@ -88,7 +83,7 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 - Voor merge blijven de toepasselijke technische controles, bron-outputcontroles, relevante regressietests, inhoudelijke controles en het bestaande scope-/mergebeleid gelden. Leg ontbrekende praktijkvalidatie vast als vervolgstap, **niet** als blokkade.
 - Na publicatie registreer je praktijkbevindingen als issues en herstel je ze in afzonderlijke PR's. Het label *In ontwikkeling* gaat er pas af na akkoord van JT (besluit 10-12-2026).
 - **Bekende kritieke vakinhoudelijke fouten, ernstige regressies, beveiligings- of veiligheidsproblemen** blijven wel een reden om merge of publicatie tegen te houden. Een niet-uitgevoerde praktijktest is op zichzelf geen aanwijzing voor zo'n fout.
-- Dit besluit heft expliciet voorbehouden ontwerpkeuzes of afzonderlijk vereiste visuele goedkeuring niet op. Publiceren gebeurt via de automatische run na een merge of 's nachts (zie het besluit van 23-12-2026 bovenaan).
+- Dit besluit heft expliciet voorbehouden ontwerpkeuzes of afzonderlijk vereiste visuele goedkeuring niet op. Publiceren gaat zoals in §3.
 
 ## 4. Mappen
 
@@ -174,6 +169,8 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Vakkleuren: wiskunde `#1d4fd8`, natuurkunde `#c2410c`, scheikunde `#6d28d9`, biologie `#15803d`,
   aardrijkskunde `#7a5a12`, engels `#be185d`, nederlands `#9f1239`, frans `#3730a3`, duits `#4d7c0f`, maatschappijleer `#86198f`,
   geschiedenis `#8a4826`, lichamelijke opvoeding `#0f6b54`, techniek `#475569`. Goed `#17703f`, fout `#b3261e`, hint `#8a5a00`.
+  Deze kleuren gelden **in de labs**. Op de startpagina hebben natuurkunde, scheikunde en biologie een eigen kleur (`site/onderdelen.js`).
+  Dat is bewust (besluit JT 27-12-2026); trek het niet gelijk.
 - **Altijd licht.** Geen donkere modus toevoegen.
 - Tekst 17 px, regelafstand 1,5, tekstblokken maximaal 68 tekens breed.
   Atkinson Hyperlegible voor tekst en knoppen; een eigen letter (bijvoorbeeld Kalam) alleen voor de titel
@@ -181,8 +178,13 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Knoppen minstens 44 px hoog. Volgorde: **Controleer** (gevuld, vakkleur), dan Hint, Opnieuw, Volgende (omlijnd).
 - Feedback: één blok onder de invoer met ✓, ✗ of !, een vetgedrukt oordeel, wat er mis is en de volgende stap.
   Nooit alleen kleur gebruiken om goed/fout te tonen.
-- Tabbladen heten **Vrij proberen · Uitleg · Oefenen**, in deze volgorde. Niet "Verken" of "Probeer zelf".
+- Tabbladen heten **Vrij proberen · Uitleg · Oefenen**, in deze volgorde, ook in de broncode en bij de pijltjestoetsen
+  (besluit JT 16-12-2026). Niet "Verken" of "Probeer zelf".
   Uitzondering: de pagina Zo leer je dit (`leren/`) heeft **Oefenen · Planning · Uitleg**.
+- **Beginwerkvorm (besluit JT 31-10-2026):** een lab start in **Vrij proberen**. Een expliciete deeplink, hervatten en apart beoordeelde
+  uitzonderingen gaan vóór. Het is geen verplichte route. Vervang de tijdelijke klik-na-laden uit #316 bij gericht werk door
+  rechtstreeks starten. Voortgang en vrije invoer blijven bewaard als de leerling van werkvorm wisselt.
+  *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = ondersteuning bij de handeling.
 - Toegankelijkheid (WCAG 2.2 AA): tekstcontrast minstens 4,5:1, zichtbare focus (3 px), alles met het toetsenbord te bedienen,
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.
   Animaties respecteren `prefers-reduced-motion` en hebben een pauzeknop.
@@ -215,7 +217,12 @@ Zoek bij elk nieuw of uitgebreid onderdeel **uit jezelf** naar vrij te gebruiken
   - Kaartplaatje: een uitsnede van het meest kenmerkende beeld uit de app (niet van een instellingenscherm),
     480 × 240 pixels, jpg, in `site/img/` met dezelfde naam als de app.
   - Past de app bij geen bestaand onderwerp, voeg dan bij het vak in `VAKKEN` een onderwerp toe en noem dat in je pull request.
+- **Tegels en labels (besluit JT 10-12-2026):** alle tegels op de homepage zijn even groot. De tegeltekst is maximaal 100 tekens;
+  een langere omschrijving gaat in `zoektekst`. Op de tegel staan alleen niveaulabels (Vmbo, Havo, Vwo, Alle niveaus, Hoger onderwijs),
+  onderbouw of bovenbouw als die beperkt, en als enige kwaliteitslabel **In ontwikkeling**. Een nieuw lab start met dat label tot JT het
+  vrijgeeft. Een lab zonder label is op kwaliteitsniveau. Zie [kwaliteitsstatus](overdracht/KWALITEITSSTATUS-ONDERDELEN.md).
 - Oefentoetsen horen in het Toetslab (`site/toetslab/`, een vragenbank per onderwerp), niet als losse tegel.
+  De bestaande afbeeldingen in het Toetslab hebben geen prioriteit; meld inhoudelijke fouten daarin wel.
 - **Zo leer je dit** (`site/leren/`): een lab kan een link krijgen naar `../leren/index.html?lab=<id>`, met de knoptekst
   "Zo leer je dit", naast de tabbladen. Het lab moet dan in `leren/labs.js` staan, met leerdoelen uit een Toetslab-bank.
 
@@ -248,7 +255,6 @@ Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Volg voor simula
 - Schakelingenlab heeft de terug-link in de onderbalk (`#bar`); `terug.js` regelt dat. Het Schakelingenlab en het practicum
   scrollen op een telefoon horizontaal; dat is bekend (bouwen gaat op een groot scherm).
 - `natuurkunde/straling/index.html` (de vraagpagina) heeft een eigen terug-link in plaats van `terug.js`.
-- Het onderdeel Engels staat er tijdelijk.
 - **Speelhal (besluit JT 12-12-2026):** `site/speelhal/` en `site/deeltjesstorm/` (en alles eronder) zijn verborgen spellen (paaseitjes).
   Daar mag bewust worden afgeweken van §5 en §6: een eigen arcadestijl, donker, een eigen lettertype (lokaal in de map of in
   `gedeeld/lettertypen/`), geen `oefenlab.css`, geen `terug.js` (wel een eigen link terug naar de startpagina), geen `data-vak`,
