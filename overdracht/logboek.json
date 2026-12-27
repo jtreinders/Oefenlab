@@ -14013,5 +14013,24 @@
     "bewijsbestanden": [
       "natuurkunde/elektriciteit-in-huis/index.html"
     ]
+  },
+  {
+    "id": "licht-en-schaduw-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Licht en schaduw",
+    "omschrijving": "Verschuif een lamp, een voorwerp en een spiegel en volg de lichtstralen. Je leert over kernschaduw en halfschaduw, de spiegelwet, het spiegelbeeld en het gezichtsveld. Vanaf vmbo-basis bereken je ook hoe groot een schaduw is.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/licht-en-schaduw/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2591
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/licht-en-schaduw/index.html"
+    ]
   }
 ]

@@ -1,0 +1,20 @@
+export const WALK=[
+  {id:'zien',t:'Je ziet iets als er licht in je oog komt', p: 'Een <b>lichtbron</b> maakt zelf licht. Denk aan de zon, een vlam of een lamp. Een boek maakt geen licht. Toch zie je het. Het licht van de lamp <b>kaatst terug</b> op het boek. Een deel daarvan komt in je oog. Is het helemaal donker, dan zie je het boek niet.',
+    b: {scene: 'zien', aan: true}, zie: 'Lamp → boek → oog.'},
+  {id:'rechtdoor',t:'Licht gaat rechtdoor', p: 'Licht beweegt in een <b>rechte lijn</b>. Zo’n lijn teken je als een <b>lichtstraal</b>. Een voorwerp dat geen licht doorlaat, houdt stralen tegen. Achter het voorwerp blijft een plek donker. Dat is de <b>schaduw</b>. Je vindt de rand van de schaduw met de twee stralen die net langs het voorwerp gaan.',
+    b: {scene: 'schaduw', lx: 50, ly: 143, vx: 230, h: 60}, zie: 'De twee randstralen bepalen waar de schaduw begint en eindigt.'},
+  {id:'groter',t:'Dichter bij de lamp: grotere schaduw', p: 'Zet je het voorwerp <b>dichter bij de lamp</b>, dan houdt het meer licht tegen. De schaduw wordt groter. Zet je het dicht bij het scherm, dan is de schaduw bijna net zo groot als het voorwerp.',
+    b: {scene: 'schaduw', lx: 50, ly: 143, vx: 160, h: 60}, zie: 'Hetzelfde voorwerp, maar een grotere schaduw.'},
+  {id:'berekenen',t:'De grootte van de schaduw berekenen', min: 'bb', p: 'Kijk hoeveel keer zo ver het scherm van de lamp staat als het voorwerp. Hier staat het voorwerp op 20 cm en het scherm op 60 cm. Dat is <b>60 / 20 = 3 keer</b> zo ver. De schaduw is dan ook 3 keer zo hoog: 3 · 8 = 24 cm. Meet beide afstanden vanaf de lamp.',
+    b: {scene: 'grootte', fac: 3, a: 20, b: 60, h: 8, S: 24}, zie: '3 keer zo ver: 3 keer zo hoog.'},
+  {id:'halfschaduw',t:'Twee lampen: kernschaduw en halfschaduw', p: 'Met twee lampen krijg je twee schaduwen. Waar ze over elkaar vallen, komt van geen enkele lamp licht. Dat is de <b>kernschaduw</b>. Waar wel licht komt van de ene lamp, maar niet van de andere, is het half donker. Dat is de <b>halfschaduw</b>.',
+    b: {scene: 'half', l1: 95, l2: 190, vx: 300, h: 60}, zie: 'Kijk vanaf een plek op het scherm terug. Hoeveel lampen zie je?'},
+  {id:'grote-lamp',t:'Een grote lamp doet hetzelfde', p: 'Een grote lamp kun je zien als heel veel kleine lampjes naast elkaar. Daardoor krijgt de schaduw een <b>wazige rand</b>: de halfschaduw. Een klein lampje geeft een scherpe schaduw. De zon is ook een grote lamp. Daarom heeft jouw schaduw buiten geen scherpe rand.',
+    b: {scene: 'half', l1: 110, l2: 176, vx: 300, h: 60, groot: true}, zie: 'Hoe groter de lamp, hoe breder de halfschaduw.'},
+  {id:'spiegelwet',t:'De spiegelwet', p: 'Een spiegel kaatst licht terug in één richting. Teken eerst de <b>normaal</b>: een stippellijn loodrecht op de spiegel. De <b>hoek van inval</b> i meet je tussen de straal en de normaal. De <b>hoek van terugkaatsing</b> t is even groot. Dus <b>i = t</b>. Meet de hoek nooit vanaf de spiegel.',
+    b: {scene: 'spiegel', i: 40}, zie: 'i = t = 40°'},
+  {id:'spiegelbeeld',t:'Het spiegelbeeld', p: 'Kijk je in een spiegel, dan lijkt het licht van <b>achter de spiegel</b> te komen. Daar zie je het <b>spiegelbeeld</b>. Het is even groot als het voorwerp en ligt <b>even ver achter</b> de spiegel als het voorwerp ervoor staat. Achter de spiegel is echt geen licht. Daarom teken je daar stippellijnen.',
+    b: {scene: 'spiegelbeeld', lx: 110, ly: 90, ex: 90, ey: 220}, zie: 'Het licht gaat van de vlag via de spiegel naar je oog.'},
+  {id:'gezichtsveld',t:'Het gezichtsveld', min: 'bb', p: 'In een spiegel zie je maar een deel van de ruimte. Dat deel heet het <b>gezichtsveld</b>. Je vindt het zo. Teken van je oog een straal naar de linkerrand en naar de rechterrand van de spiegel. Kaats ze terug met de spiegelwet. Alles tussen die twee stralen kun je zien. Een grotere spiegel geeft een groter gezichtsveld.',
+    b: {scene: 'veld', a: 180, b: 300, oog: [180, 260], P: [[110, 160], [310, 200], [420, 280]]}, zie: 'B en C liggen in het gele deel. A niet.'}
+];
