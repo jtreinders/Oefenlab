@@ -249,6 +249,25 @@ test('inhoud en ruimtefiguren: blokken, plakken en vlakken kloppen', () => {
  gelijk(A('rk-cadeau')[2].items.filter(it => /^u/.test(it.id)).reduce((q, it) => q + it.b * it.h, 0) / 26 ** 2, 22, 'papier');
 });
 
+test('hoeken, symmetrie en Pythagoras: graden, plekken en oppervlaktes kloppen', () => {
+ const n = (s, begin, f = () => true) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && f(it)).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`);
+ const vlak = p => Math.abs(p.reduce((t, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return t + x * b - a * y; }, 0)) / 2, lang = l => Math.hypot(l.x2 - l.x1, l.y2 - l.y1), graden = s => Math.round((s.tot - s.van) * 100) / 100;
+ // Plek op het rooster, teruggerekend uit de plek op het vel.
+ const plek = (s, id) => { const a = item(s, 'as'), p = item(s, id); return [(p.x - a.x) / a.cel + a.minx, a.maxy - (p.y - a.y) / a.cel].map(v => Math.round(v * 100) / 100); };
+ assert.deepEqual([graden(item(B('rk.m.026')[0], 's1')), graden(item(B('rk.m.026')[0], 's2')), graden(item(B('rk.m.026')[3], 's2'))], [80, 40, 40]);
+ const b2 = item(B('rk.m.027')[3], 'b2'); gelijk(Math.atan2(b2.y1 - b2.y2, b2.x1 - b2.x2) * 180 / Math.PI, 35, 'gemeten hoek'); assert.equal(graden(item(B('rk.m.027')[3], 's')), 35);
+ const h = B('rk.m.028')[1]; assert.deepEqual(['m1', 'm2', 'm3'].map(id => graden(item(h, id))), [48, 57, 75]); const d = item(h, 'd').punten, hk = (p, q, r) => { const a = Math.atan2(q[1] - p[1], q[0] - p[0]), b = Math.atan2(r[1] - p[1], r[0] - p[0]); return Math.abs(a - b) * 180 / Math.PI; }; gelijk(hk(d[0], d[1], d[2]), 48, 'hoek A');
+ assert.deepEqual(['a', 'b', 'c'].map(id => plek(B('rk.m.042')[3], id)), [[1, 1], [5, 1], [5, 4]]);
+ assert.equal(n(B('rk.m.033')[3], /^s\d/, it => it.tint === 1), 3); assert.equal(n(B('rk.m.033')[3], /^s\d/, it => it.tint === 2), 2);
+ assert.deepEqual(['p', 'q'].map(id => plek(B('rk.m.034')[3], id)), [[6, 2], [2, 2]]); assert.deepEqual(['p', 'q'].map(id => plek(B('rk.m.035')[3], id)), [[4, 1], [-1, 4]]); gelijk(lang(item(B('rk.m.035')[3], 's1')), lang(item(B('rk.m.035')[3], 's2')), 'afstand tot het draaipunt');
+ const p = B('rk.m.037')[2], q = id => vlak(item(p, id).punten); gelijk(q('qa') + q('qb'), q('qc'), 'Pythagoras'); gelijk(q('qa') / q('qb'), 81 / 144, 'vierkanten');
+ const t = B('rk.m.038')[3]; gelijk(lang(item(t, 'ov')) / lang(item(t, 'aa')), 5 / 12, 'tangens'); assert.ok(Math.abs(graden(item(t, 's')) - Math.atan(5 / 12) * 180 / Math.PI) < .01);
+ assert.deepEqual(A('rk-laptop').map(s => graden(item(s, 's'))), [40, 90, 130, 180]); assert.deepEqual(['p1', 'p2', 'r'].map(id => graden(item(A('rk-taart-360')[2], id))), [90, 150, 120]);
+ const l = A('rk-latjes')[2]; gelijk(lang(item(l, 'a')) / lang(item(l, 'c')), 3 / 6, 'latje a'); gelijk(lang(item(l, 'b')) / lang(item(l, 'c')), 5 / 6, 'latje b');
+ A('rk-tegels-verhuizen').forEach(s => assert.deepEqual([n(s, /^a\d/), n(s, /^b\d/)], [9, 16])); assert.equal(n(A('rk-stappen-tellen')[2], /^p\d/), 4);
+ A('rk-inktvlek').slice(1).forEach(s => [0, 1, 2].forEach(i => gelijk(200 - item(s, 'l' + i).x, item(s, 'r' + i).x - 200, 'vlek')));
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());
