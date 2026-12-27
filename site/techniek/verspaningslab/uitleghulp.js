@@ -9,7 +9,10 @@ export const HULP = {
     snap: `<p>Waarom gaat er twee keer zoveel van de diameter af? De beitel zit maar aan één kant, maar het werkstuk <strong>draait</strong>. Er gaat dus rondom iets af, net als bij schillen.</p>
       <div data-uh-anim="versp-schillen"></div>`
   },
-  'draai-energie': { geen: 'Twijfelpunt over het deel dat warmte wordt, voorgelegd in #2554.' },
+  'draai-energie': {
+    meer: `<p>Aan de kleur van een stalen spaan kun je zien hoe heet hij was. Een glimmende spaan bleef minder heet. Een <strong>blauwe</strong> spaan was ongeveer 300 °C. Door de hitte kwam er een dun laagje oxide op, en dat laagje geeft de kleur.</p>
+      <p>Een blauwe spaan is niet per se slecht nieuws. De warmte vliegt dan met de spaan weg en blijft niet in de beitel of het werkstuk. Pak een spaan nooit met je hand: hij is heet en vlijmscherp.</p>`
+  },
   'draai-rekenen': {
     snap: `<p>De snijsnelheid is het aantal <strong>meters metaal</strong> dat in een minuut langs de beitel komt. Eén rondje is één omtrek.</p>
       <div data-uh-anim="versp-rollen"></div>
@@ -49,7 +52,7 @@ export const HULP = {
   snijkant: { geen: 'De stap benoemt twee vlakken. Het beeld toont ze.' },
   snijhoeken: { geen: 'De stap geeft de rekenregel. Daar gaan ook oefenvragen over.' },
   spanen: { geen: 'Het beeld laat de twee soorten spanen zien.' },
-  slijtage: { geen: 'Twijfelpunt over het deel dat warmte wordt, voorgelegd in #2554.' },
+  slijtage: { geen: 'De stap geeft één regel. Waar de warmte heen gaat, staat bij Materiaal en energie.' },
   'reken-toerental': { geen: 'Waar de formule vandaan komt, staat bij Rekenvoorbeeld van de draaibank.' },
   'reken-voeding': {
     snap: `<p>Elke tand neemt een <strong>hapje</strong>. Reken van één tand naar één rondje, en dan naar één minuut. Neem 3 tanden, 0,12 mm per tand en 900 omw/min.</p>

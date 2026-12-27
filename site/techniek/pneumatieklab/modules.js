@@ -37,7 +37,7 @@ export const modules = [
     steps:[
       ['Filter en afscheider','Het filter houdt vaste deeltjes tegen. Een waterafscheider verwijdert vloeibare druppels. Een droger verlaagt ook het gehalte aan waterdamp.',0.1],
       ['Reservoir en regelaar','Het reservoir buffert vraagpieken. De drukregelaar verlaagt de druk. Als de toevoerdruk te laag is of het filter verstopt raakt, zakt de werkdruk onder de instelling.',0.5,'Druk'],
-      ['Gebruik op de werkvloer','In een verfspuitlijn zijn water en olie vaak ongewenst. Gebruik een olienevelaar alleen als een downstream onderdeel volgens fabrikant smering met nevel nodig heeft.',0.8,undefined,{application:'Nevelgesmeerde luchtmotor'}]
+      ['Gebruik op de werkvloer','In een verfspuitlijn zijn water en olie vaak ongewenst. Gebruik een olienevelaar alleen als een onderdeel verderop in de leiding volgens de fabrikant smering met nevel nodig heeft.',0.8,undefined,{application:'Nevelgesmeerde luchtmotor'}]
     ],
     model:treatment,
     speed:p=>(p.use+p.leak)/600,
@@ -69,7 +69,7 @@ export const modules = [
     stapIds:['poortnummers','schakelstanden','richting-smoring'],
     steps:[
       ['Poortnummers','Poort 1 is de toevoer. Poorten 2 en 4 zijn werkaansluitingen. Poorten 3 en 5 voeren lucht af naar de omgeving. Volg in de doorsnede de lucht langs de schuif, door de open kamers. De schuifafdichtingen sluiten de andere routes af.',0.2],
-      ['Schakelstanden','Elke vak in het richtingssymbool is een stand. Een lijn toont een doorgang en een afgesloten uiteinde blokkeert een poort. Bij een 5/3-ventiel met gesloten midden zijn alle aansluitingen in de middelste stand geblokkeerd.',0.5,undefined,{type:'5/3 (gesloten midden)',position:'Midden'}],
+      ['Schakelstanden','Elk vak in het richtingssymbool is een stand. Een lijn toont een doorgang en een afgesloten uiteinde blokkeert een poort. Bij een 5/3-ventiel met gesloten midden zijn alle aansluitingen in de middelste stand geblokkeerd.',0.5,undefined,{type:'5/3 (gesloten midden)',position:'Midden'}],
       ['Richting en smoring','Een terugslagventiel opent in één richting. Een smoor-terugslagventiel laat in de ene richting lucht via de smoring en in de andere richting via de vrije bypass.',0.8,undefined,{type:'Smoor-terugslag',position:'A'}]
     ],
     change:(p,id)=>{
