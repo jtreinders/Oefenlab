@@ -43,6 +43,10 @@ De essentiële mechanismen staan per onderdeel in de tabel. De aanloop toont de 
 
 ## Verificatie
 
+- 40 modeltests geslaagd, inclusief de oorspronkelijke suites van de drie labs.
+- Chromium-proeven voor de nieuwe routes op 1280 en 390 px geslaagd. De bestaande suites van Vermogenselektronica en Elektrische voertuigen slagen ook op 320 px en controleren lokale opslag, toetsenbordbediening en geselecteerde axe-regels.
+- `tools/controleer.py` slaagt met één waarschuwing over een ontbrekend tabblad bij Topografie. De bestaande geregistreerde uitleghulp slaagt voor `bronnen/uitleghulp/controle.mjs`; de nieuwe hulp in dit lab is binnen deze sessie met de browserproef gecontroleerd.
+
 ```sh
 node --test overdracht/sessie-27c-techniek/model.test.mjs bronnen/vermogenselektronicalab/tests/model.test.mjs bronnen/elektromotorlab/tests/model.test.mjs bronnen/elektrische-voertuigenlab/tests/model.test.mjs
 python3 tools/controleer.py
