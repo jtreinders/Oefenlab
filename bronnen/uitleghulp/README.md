@@ -41,6 +41,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
+| Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
+| Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
+| Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
 
 ## Een lab toevoegen
 
@@ -428,3 +431,14 @@ en bladert de leerling zelf door de beelden.
   heel getal zijn. Beide zijn getest in `bronnen/tests/uitleghulp-nask-start.test.mjs`.
 - *Kubusjes in 1 dm³* (Volume bepalen, stap cm³ en dm³): een rij van 10, een laag van 100 en dan 10 lagen. Code: `bronnen/stoffenlab/src/uitleghulp.js`,
   getest in `bronnen/tests/uitleghulp-onderbouw.test.mjs`.
+- **Biologie onderbouw en vmbo, ronde 6 van #2276.** De bouwstenen staan in `site/biologie/hulpbeeld.js`. Een animatie is
+  `HulpBeeld.maak('naam', { naam, h, teksten: ['zin 1', 'zin 2'], teken: p => '…' })`: één zin per beeld, en bij `p = 1` is beeld 2 af.
+  De tijd, het stilstaan per beeld en de beelden bij *minder beweging* gaan vanzelf. Alles is getest in
+  `bronnen/tests/uitleghulp-ronde-6.test.mjs`, ook de sommen in de hulpteksten.
+  - Fotosynthese: *boom op de weegschaal*, *sluitcellen*, *fietsen bouwen* (beperkende factor), *munten* (netto), *kleuren*.
+  - Spijsvertering: *papier* (mechanisch en chemisch), *vetdruppel*, *darmvlokken uitrollen*, *donut*.
+  - Ademhaling: *spuit*, *touw* (middenrif), *twee lokalen* (van veel naar weinig), *bus* (koolmonoxide), *kieuwplaatjes*, *twee straten* (vogel).
+  - Hart en bloedsomloop: *baan in een 8*, *beek*, *kuitspier*, *omdraaien* (links en rechts), *tankwagen* (kransslagaders), *drie namen*.
+  - Voortplanting: *ontvanger* (hormoon), *terugtellen*, *theezakje* (placenta). Ecosystemen: *van 100 naar 1*, *legosteentjes*.
+- **Een lab op `biologie-proeven/proef.js`** (Fotosynthese; ook Osmose en Temperatuurregeling): dat bestand kent de hulpknoppen niet.
+  `koppelFotosyntheseHulp` in `fotosynthese/uitleghulp.js` hangt ze na het tekenen onder de stap en stopt *Speel alles af*.

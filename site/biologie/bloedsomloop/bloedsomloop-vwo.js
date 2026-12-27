@@ -65,37 +65,37 @@ F.dieren = function (opt) {
 /* ================= extra stappen bij de bestaande onderwerpen ================= */
 var EXTRA = {
   omloop: [
-    {niv: 'vwo', titel: 'Vwo · Twee gassen in je bloed', fig: 'plaat', opt: {stroom: 'alles'},
+    {id: 'vwo-twee-gassen', niv: 'vwo', titel: 'Vwo · Twee gassen in je bloed', fig: 'plaat', opt: {stroom: 'alles'},
       tekst: '<p>Je bloed vervoert twee gassen: <b>zuurstof</b> en <b>koolstofdioxide</b>.</p><ul><li>In de longen neemt het bloed zuurstof op en staat het koolstofdioxide af. Het bloed is dan zuurstofrijk en <b>koolstofdioxidearm</b>.</li><li>In de weefsels geeft het bloed zuurstof af en neemt het koolstofdioxide op. Het bloed is dan zuurstofarm en <b>koolstofdioxiderijk</b>.</li></ul><p>Bij één rondje door de dubbele bloedsomloop gaat het bloed <b>twee keer</b> door het hart, elke keer via een andere route.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Slagaders verdelen het bloed', fig: 'vaten',
+    {id: 'vwo-slagaders', niv: 'vwo', titel: 'Vwo · Slagaders verdelen het bloed', fig: 'vaten',
       tekst: '<p>De wand van een slagader past bij wat hij doet.</p><ul><li>Veel <b>elastisch weefsel</b>: de wand zet uit door de golf bloed en veert weer terug. Zo wordt het bloed verder geduwd.</li><li>Veel <b>spierweefsel</b>: trekt het samen, dan wordt het bloedvat nauwer. Bij ontspanning wordt het wijder. Zo komt het bloed vooral waar het nodig is.</li></ul><p>Als je sport, gaat er veel bloed naar je skeletspieren en minder naar je verteringsorganen. Na een maaltijd is het andersom.</p><p class="kader">Slagaders liggen diep in je lichaam, goed beschermd. Een slagaderlijke bloeding is moeilijk te stoppen: het bloed spuit met kracht uit de wond.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Voedingsstoffen in slagader en ader', fig: 'plaat', opt: {hl: ['darm', 'poortader', 'lever', 'leverader', 'leverslagader', 'holle-ader']},
+    {id: 'vwo-voedingsstoffen', niv: 'vwo', titel: 'Vwo · Voedingsstoffen in slagader en ader', fig: 'plaat', opt: {hl: ['darm', 'poortader', 'lever', 'leverader', 'leverslagader', 'holle-ader']},
       tekst: '<p>Elk orgaan verbruikt voedingsstoffen. De ader die het bloed afvoert, bevat daarom altijd <b>minder voedingsstoffen</b> dan de slagader die het bloed aanvoert.</p><p>Eén ader is anders: de <b>poortader</b>. Na een maaltijd zit hij vol verteerde voedingsstoffen uit de darm, zoals glucose. De glucoseconcentratie in de poortader is dus soms hoog en soms laag. De lever geeft de voedingsstoffen via de leverader door aan je lichaam.</p><p>De aders uit het lichaam komen uit in de <b>bovenste holle ader</b> (van hoofd en armen) en de <b>onderste holle ader</b> (van de rest).</p>'}
   ],
   hart: [
-    {niv: 'vwo', titel: 'Vwo · Bouw past bij functie', fig: 'hart', opt: {hl: ['rechterboezem', 'linkerboezem', 'hartklep', 'wand']},
+    {id: 'vwo-hartbouw', niv: 'vwo', titel: 'Vwo · Bouw past bij functie', fig: 'hart', opt: {hl: ['rechterboezem', 'linkerboezem', 'hartklep', 'wand']},
       tekst: '<ul><li>De <b>boezems</b> hebben een dunne, elastische wand met weinig spierweefsel. Ze verplaatsen het bloed maar een klein stukje: naar de kamers. Een deel van het bloed stroomt zelfs vanzelf door, omdat de hartkleppen dan openstaan.</li><li>De <b>kamers</b> hebben een dikke, gespierde wand. De wand van de linkerkamer is het dikst.</li><li>Aan de hartkleppen zitten <b>spiertjes met pezen</b>. Daardoor schieten de kleppen bij het dichtslaan niet door naar de boezems.</li></ul>'},
-    {niv: 'vwo', titel: 'Vwo · Je hart bij inspanning', fig: 'pols',
+    {id: 'vwo-inspanning', niv: 'vwo', titel: 'Vwo · Je hart bij inspanning', fig: 'pols',
       tekst: '<p>Als je je inspant, krijgen je spieren op twee manieren meer bloed:</p><ul><li>je <b>hartslag wordt sneller</b>;</li><li>je hart pompt <b>met meer kracht</b>: per hartslag gaat er meer bloed de aorta en de longslagader in.</li></ul><p>In rust pompt je hart per slag ongeveer 70 mL. Bij maximale inspanning pompt het ongeveer <b>20 liter per minuut</b>.</p><p class="kader">Topsporters hebben in rust vaak een langzamere hartslag. Hun maximale hartslag is niet hoger, maar hun hart pompt krachtiger.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Kransvaten', fig: 'krans',
+    {id: 'vwo-kransvaten', niv: 'vwo', titel: 'Vwo · Kransvaten', fig: 'krans',
       tekst: '<p>De twee <b>kransslagaders</b> zijn aftakkingen van de aorta, vlak bij het hart. Ze liggen als een krans om het hart. Ze vertakken in kleine slagaders en een groot netwerk van haarvaten in de hartspier.</p><p>De <b>kransaders</b> voeren koolstofdioxide en afvalstoffen af. Ze komen direct uit in de <b>rechterboezem</b>.</p><p>Je hart is klein, maar gebruikt bij sporten ongeveer evenveel zuurstof en voedingsstoffen als al je skeletspieren samen.</p>'}
   ],
   bloed: [
-    {niv: 'vwo', titel: 'Vwo · Rode bloedcellen: bouw past bij functie', fig: 'micro',
+    {id: 'vwo-rode-bloedcellen', niv: 'vwo', titel: 'Vwo · Rode bloedcellen: bouw past bij functie', fig: 'micro',
       tekst: '<ul><li>Plat en afgerond: ze zijn <b>vervormbaar</b> en passen door de kleinste haarvaten.</li><li>Klein en ingedeukt, en met heel veel: samen hebben ze een <b>groot oppervlak</b>. Zo nemen ze snel veel zuurstof op en geven ze het snel af.</li><li><b>Geen kern</b> en geen andere celorganellen: er is extra ruimte voor hemoglobine.</li><li>Zonder kern leven ze kort: ongeveer <b>honderd dagen</b>. Daarna worden ze afgebroken in de lever en het rode beenmerg. Het rode beenmerg maakt nieuwe.</li></ul><p><b>Hemoglobine</b> is een eiwit met ijzer. Zuurstof gaat eraan vastzitten.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Wat zit er in bloedplasma?', fig: 'buis',
+    {id: 'vwo-bloedplasma', niv: 'vwo', titel: 'Vwo · Wat zit er in bloedplasma?', fig: 'buis',
       tekst: '<p>Bloedplasma bestaat voor 90% uit water. Verder zitten erin:</p><ul><li><b>bloedeiwitten</b>, zoals <b>stollingseiwitten</b>;</li><li><b>voedingsstoffen</b>, zoals glucose;</li><li><b>afvalstoffen</b>, zoals koolstofdioxide;</li><li><b>hormonen</b>, zoals adrenaline. Hormoonklieren maken ze; het bloed brengt ze naar de doelorganen.</li></ul><p>Bij een wond veranderen stollingseiwitten uit het bloedplasma in stevige <b>eiwitdraden</b>. Samen met de bloedplaatjes vormen ze een stolsel. De draden trekken samen, zodat de wondranden bij elkaar komen.</p><p class="kader">Een diepe wond herstelt met bindweefsel van een andere structuur. Dat zie je als litteken. Ook bij een blauwe plek stolt het bloed, onder je huid.</p>'}
   ],
   transport: [
-    {niv: 'vwo', titel: 'Vwo · Lymfevaten en lymfeknopen', fig: 'transport',
+    {id: 'vwo-lymfeknopen', niv: 'vwo', titel: 'Vwo · Lymfevaten en lymfeknopen', fig: 'transport',
       tekst: '<p>Een klein deel van de weefselvloeistof gaat niet terug het haarvat in, maar stroomt een <b>lymfevat</b> in. Zo hoopt er geen vloeistof op in de weefsels. De lymfevaten vormen samen het <b>lymfevatenstelsel</b>. Het brengt de lymfe in de richting van het hart.</p><p>Op veel plaatsen zitten <b>lymfeknopen</b>: kleine ronde orgaantjes met veel witte bloedcellen. Die maken ziekteverwekkers in de lymfe onschadelijk. De lymfe is dus gezuiverd voordat ze terugkomt in het bloed.</p><p>De meeste lymfeknopen zitten in je <b>liezen, oksels en hals</b>.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Lever en nieren in cijfers', fig: 'nieren',
+    {id: 'vwo-lever-nieren', niv: 'vwo', titel: 'Vwo · Lever en nieren in cijfers', fig: 'nieren',
       tekst: '<p>De <b>lever</b> houdt de samenstelling van het bloed constant:</p><ul><li>giftige stoffen zoals alcohol en drugs maakt hij onschadelijk;</li><li>bij een overvloed slaat hij stoffen op, bijvoorbeeld ijzer en bepaalde vitaminen;</li><li>bij een tekort maakt hij stoffen aan, bijvoorbeeld bloedeiwitten;</li><li>breekt de lever eiwitten af, dan ontstaat de afvalstof <b>ureum</b>.</li></ul><p>Per minuut stroomt er ruim <b>1 liter bloed</b> door je <b>nieren</b>. Per 24 uur maak je ongeveer <b>1,5 liter urine</b>. Nieren, urineleiders, blaas en plasbuis vormen samen het <b>uitscheidingsstelsel</b>.</p><p class="kader">Werken de nieren niet goed, dan kan een kunstnier het bloed zuiveren. Dat heet <b>nierdialyse</b>.</p>'}
   ],
   afweer: [
-    {niv: 'vwo', titel: 'Vwo · De namen van de afweercellen', fig: 'vreetcel',
+    {id: 'vwo-afweercellen', niv: 'vwo', titel: 'Vwo · De namen van de afweercellen', fig: 'vreetcel',
       tekst: '<p>In het vwo-boek hebben de witte bloedcellen een eigen naam.</p><div class="tabelwrap"><table class="tabel"><tr><th>linie</th><th>cel</th><th>wat doet hij?</th></tr><tr><td>tweede</td><td><b>macrofaag</b> (‘grote eter’)</td><td>sluit een ziekteverwekker in en breekt hem af</td></tr><tr><td>tweede</td><td><b>natural-killercel</b></td><td>doodt een lichaamscel waar een virus in zit</td></tr><tr><td>derde</td><td><b>lymfocyt</b></td><td>deelt zich na contact met de ziekteverwekker en maakt antistoffen</td></tr><tr><td>derde</td><td><b>geheugenlymfocyt</b></td><td>onthoudt de ziekteverwekker, onder meer in de lymfeknopen</td></tr></table></div><p><b>Antistoffen</b> zijn eiwitten. Ze hechten aan de ziekteverwekkers, die daardoor samenklonteren.</p>'},
-    {niv: 'vwo', titel: 'Vwo · Immuun', fig: 'grafiek',
+    {id: 'vwo-immuun', niv: 'vwo', titel: 'Vwo · Immuun', fig: 'grafiek',
       tekst: '<p>Heb je genoeg antistoffen of geheugenlymfocyten tegen een ziekteverwekker, dan ben je <b>immuun</b>: je wordt er niet of bijna niet meer ziek van.</p><p>De antistoffen zelf zijn na enkele maanden uit je bloed verdwenen. De <b>geheugenlymfocyten</b> blijven. Komt hetzelfde virus jaren later terug, dan maken zij heel snel extra veel antistoffen.</p><ul><li>Lymfocyten maken alleen antistoffen tegen <b>lichaamsvreemde</b> deeltjes. Je eigen gezonde cellen herkennen ze aan herkenningsmoleculen op het celmembraan.</li><li>Een <b>vaccin</b> bevat een verzwakte ziekteverwekker of delen ervan, bijvoorbeeld de buitenkant of een stukje RNA.</li><li>Ingespoten antistoffen (zoals antigif) helpen snel, maar beschermen niet lang: je maakt zelf geen geheugenlymfocyten.</li></ul><p class="kader">Bij een <b>allergie</b> reageert je afweer sterk op stoffen die niet schadelijk zijn, zoals stuifmeel (hooikoorts).</p>'}
   ]
 };
@@ -116,13 +116,13 @@ voegToe({
   id: 'donor', niv: 'vwo', nr: '9.7', nrVwo: '9.7', kort: 'Donororganen', titel: 'Verbreding: Donororganen en transplantaties',
   leerdoelen: ['uitleggen waardoor een donororgaan kan worden afgestoten.', 'beschrijven hoe orgaandonatie in Nederland is geregeld.', 'uitleggen dat bij een bloedtransfusie bloedgroepbepaling noodzakelijk is.'],
   stappen: [
-    {titel: 'Een orgaan van een ander', fig: 'nieren',
+    {id: 'donororgaan', titel: 'Een orgaan van een ander', fig: 'nieren',
       tekst: '<p>Werkt een orgaan niet meer, dan kan een <b>transplantatie</b> helpen: je krijgt een orgaan van een <b>donor</b>. Bij een niertransplantatie komt de nier vaak van een gezonde, levende donor. Met één nier kun je goed verder leven.</p><p>Na overlijden kunnen meer organen worden gebruikt, zoals de lever en het hart.</p>'},
-    {titel: 'Afstoting', fig: 'antistoffen',
+    {id: 'afstoting', titel: 'Afstoting', fig: 'antistoffen',
       tekst: '<p>Een donororgaan is <b>lichaamsvreemd</b>. Het afweersysteem van de ontvanger kan het orgaan aanvallen. Dat heet <b>afstoting</b>.</p><ul><li>Hoe meer het <b>weefseltype</b> van donor en ontvanger overeenkomt, hoe kleiner de kans op afstoting. Organen van familieleden passen het best.</li><li>Het weefseltype komt bijna nooit voor 100% overeen. De ontvanger krijgt daarom <b>medicijnen die het afweersysteem onderdrukken</b>.</li></ul><p class="kader">Een orgaan van een dier is nog lichaamsvreemder dan dat van een ander mens. Het probleem van afstoting is dan groter.</p>'},
-    {titel: 'Het Donorregister', fig: 'cellen',
+    {id: 'donorregister', titel: 'Het Donorregister', fig: 'cellen',
       tekst: '<p>In Nederland zijn er te weinig organen. Er staan veel mensen op een wachtlijst.</p><p>Om donatie te bevorderen is er het <b>Donorregister</b>. Vanaf 18 jaar sta je erin. Je vult in of je je organen en weefsels na je dood beschikbaar stelt. Je kunt je keuze altijd veranderen.</p><p>Vanaf je <b>twaalfde</b> kun je al laten vastleggen of je orgaandonor wilt zijn.</p>'},
-    {titel: 'Bloedgroepen', fig: 'buis',
+    {id: 'bloedgroepen', titel: 'Bloedgroepen', fig: 'buis',
       tekst: '<p>Ook bloed van een ander is lichaamsvreemd. Er zijn vier <b>AB0-bloedgroepen</b>: A, B, AB en 0.</p><p>Bij een <b>bloedtransfusie</b> moet het bloed van de donor passen bij dat van de ontvanger. Daarom is eerst een <b>bloedgroepbepaling</b> nodig.</p><p class="let-op">De tabel met welke bloedgroep bij welke past, staat in je boek (9.7). Die zit niet in dit lab.</p>'}
   ]
 });
@@ -130,13 +130,13 @@ voegToe({
   id: 'dieren', niv: 'vwo', nr: '9.8', nrVwo: '9.8', kort: 'Dieren', titel: 'Verdieping: Bloedsomloop bij dieren',
   leerdoelen: ['de kenmerken van een open bloedsomloop benoemen en in een figuur aanwijzen.', 'de kenmerken van de enkelvoudige gesloten bloedsomloop van een vis benoemen.', 'de kenmerken van de dubbele gesloten bloedsomloop van amfibieën, reptielen, vogels en zoogdieren benoemen.'],
   stappen: [
-    {titel: 'Open bloedsomloop', fig: 'dieren', opt: {soort: 'open'},
+    {id: 'open-omloop', titel: 'Open bloedsomloop', fig: 'dieren', opt: {soort: 'open'},
       tekst: '<p>Bij een <b>open bloedsomloop</b> stroomt het bloed niet de hele weg door bloedvaten. Het stroomt vrij door de <b>lichaamsholte</b>, tussen de organen door.</p><p>Veel van deze dieren hebben aan de rugzijde een <b>rij harten</b> achter elkaar. Een voorbeeld is de sprinkhaan.</p><p class="kader">Slakken, inktvissen en kreeften hebben blauw of kleurloos bloed. Daarin zit <b>hemocyanine</b>, met koper in plaats van ijzer.</p>'},
-    {titel: 'Gesloten bloedsomloop: de vis', fig: 'dieren', opt: {soort: 'vis'},
+    {id: 'vis', titel: 'Gesloten bloedsomloop: de vis', fig: 'dieren', opt: {soort: 'vis'},
       tekst: '<p>Bij een <b>gesloten bloedsomloop</b> blijft het bloed in een gesloten netwerk van bloedvaten. Gewervelde dieren hebben dit, en ook regenwormen en inktvissen.</p><p>Een vis heeft een <b>enkelvoudige</b> gesloten bloedsomloop. Het hart heeft <b>één boezem en één kamer</b>.</p><p>Route: hart → kieuwen → organen → hart. Het bloed komt bij één rondje maar <b>één keer</b> door het hart.</p><p>Nadeel: in de kieuwen gaat het bloed door veel dunne haarvaten. Daarna stroomt het met minder kracht naar de andere organen.</p>'},
-    {titel: 'Dubbele bloedsomloop', fig: 'plaat', opt: {stroom: 'alles'},
+    {id: 'dubbele-omloop', titel: 'Dubbele bloedsomloop', fig: 'plaat', opt: {stroom: 'alles'},
       tekst: '<p><b>Amfibieën, reptielen, vogels en zoogdieren</b> hebben een <b>dubbele</b> gesloten bloedsomloop, net als jij. Het bloed gaat twee keer door het hart: één keer op weg naar de longen en één keer op weg naar de rest van het lichaam.</p><p>Bij vogels en zoogdieren zorgt dat voor een voortdurende aanvoer van zuurstofrijk bloed naar de organen.</p><p class="kader">Amfibieën nemen onder water zuurstof op door hun huid. Ze ademen dan niet met hun longen.</p>'},
-    {titel: 'Vier harten vergeleken', fig: 'dieren', opt: {soort: 'harten'},
+    {id: 'vier-harten', titel: 'Vier harten vergeleken', fig: 'dieren', opt: {soort: 'harten'},
       tekst: '<p>Het verschil zit in de wand tussen de kamers.</p><ol style="padding-left:1.3em"><li><b>Amfibieën:</b> geen tussenwand tussen de linker- en de rechterkamer. Zuurstofrijk en zuurstofarm bloed mengen.</li><li><b>Schildpadden, slangen en hagedissen:</b> een onvolledige tussenwand.</li><li><b>Krokodillen:</b> een volledige tussenwand.</li><li><b>Vogels en zoogdieren:</b> een volledige tussenwand. Het bloed mengt niet.</li></ol>'}
   ]
 });
