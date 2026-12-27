@@ -54,8 +54,9 @@ export const afwas = maak({
     'Na 1 minuut: 10 gewassen, 4 droog. Er wachten 6 natte borden.',
     'Na 2 minuten wachten er 12. Zo vind je de langzame stap: kijk waar de stapel groeit.'
   ],
-  teken(p) {
-    const { gewassen, droog, wacht } = borden(klem(p, 0, 2)), stapel = (x, n, k) => Array.from({ length: n }, (_, i) => `<g data-bord="${k === WATER ? 'nat' : 'droog'}"><ellipse cx="${x}" cy="${f1(150 - i * 8)}" rx="28" ry="6" fill="${k}" stroke="${INKT}" stroke-width="1.5"/></g>`).join('');
+  /* Eerst wisselt de zin, dan tellen de stapels door tot het getal in die zin. Daar staan ze even stil. */
+  teken(p, k) {
+    const { gewassen, droog, wacht } = borden(k(1) + k(2)), stapel = (x, n, kleur) => Array.from({ length: n }, (_, i) => `<g data-bord="${kleur === WATER ? 'nat' : 'droog'}"><ellipse cx="${x}" cy="${f1(150 - i * 8)}" rx="28" ry="6" fill="${kleur}" stroke="${INKT}" stroke-width="1.5"/></g>`).join('');
     let s = lijn(8, 160, 352, 160, INKT, 4) + mens(52, 158, lijn(56, 94, 82, 104, INKT, 6)) + mens(232, 158, lijn(228, 94, 204, 104, INKT, 6));
     s += stapel(142, wacht, WATER) + stapel(310, droog, '#fff');
     s += tekst(52, 182, 'wassen') + tekst(142, 182, 'wacht') + tekst(232, 182, 'drogen') + tekst(310, 182, 'droog');
