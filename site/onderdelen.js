@@ -2128,6 +2128,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/lenzenlab/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Licht en schaduw", schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Verschuif een lamp, een voorwerp en een spiegel. Voorspel waar de schaduw en het spiegelbeeld komen.", zoektekst: "Lichtbronnen, lichtstralen en schaduw: puntbron, kernschaduw, halfschaduw en de grootte van een schaduw berekenen. Met de spiegelwet, hoek van inval en hoek van terugkaatsing, de normaal, het spiegelbeeld en het gezichtsveld van een spiegel.",
+    plaatje: "img/licht-en-schaduw.jpg",
+    bestand: "natuurkunde/licht-en-schaduw/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Straling",
     soort: "Animatie",
