@@ -15687,5 +15687,28 @@
       "biologie/zintuigen/processen.js",
       "biologie/zintuigen/vragen.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-hoger-onderwijs-ronde-9",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in vijf labs van Hoger onderwijs",
+    "omschrijving": "In Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en Digitale techniek staan nu twee knoppen onder bijna elke uitlegstap. Ik snap het nog niet legt de stap anders uit, met een eigen voorbeeld. Leg me meer uit vertelt hoe het verder zit. Drie stappen hebben een nieuwe animatie.",
+    "vak": "hoger-onderwijs",
+    "lab": null,
+    "onderdeel": "Hoger onderwijs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2489
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/spectroscopie/uitleghulp.js",
+      "hoger-onderwijs/additie/uitleghulp.js",
+      "hoger-onderwijs/aromatische-substitutie/uitleghulp.js",
+      "hoger-onderwijs/orbitallab/uitleghulp.js",
+      "techniek/logische-schakelingen/uitleghulp.js"
+    ]
   }
 ]
