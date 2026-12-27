@@ -96,22 +96,22 @@ initPage({id:'pg',
    var Gr, xs=[0,2,4];
    Script(box,{delay:4000,setup:function(st){st.innerHTML='<p class="math kd-eq">Vivian: inkomsten (€) = 7,50 + 2,50<i>t</i><br>Gaby: inkomsten (€) = 2,50 + 5<i>t</i></p><div class="gbox"></div><div class="gr-tabel"></div>';
       Gr=Graph($('.gbox',st),{x0:0,x1:5,y0:0,y1:25,xs:1,ys:5,xl:'t (uren)',yl:'inkomsten (€)'})},
-    steps:[{t:'Vivian en Gaby hebben een bijbaantje. Wanneer verdienen ze evenveel? Dat zie je met grafieken.'},
-     {t:'Maak een tabel voor Vivian. Vul <i>t</i> = 0, 2 en 4 in de formule in: 7,50, 12,50 en 17,50.',run:function(st){$('.gr-tabel',st).innerHTML='<table class="tbl"><tr><th><i>t</i></th><td>0</td><td>2</td><td>4</td></tr><tr><th>Vivian</th><td>7,50</td><td>12,50</td><td>17,50</td></tr></table>';xs.forEach(function(x){Gr.dot(x,7.5+2.5*x,'s1')})}},
-     {t:'Trek een rechte lijn door de punten. Schrijf de naam erbij.',run:function(){Gr.line(2.5,7.5,'s1',true,'Vivian')}},
-     {t:'Doe hetzelfde voor Gaby: 2,50, 12,50 en 22,50.',run:function(st){$('.gr-tabel table',st).insertAdjacentHTML('beforeend','<tr><th>Gaby</th><td>2,50</td><td>12,50</td><td>22,50</td></tr>');xs.forEach(function(x){Gr.dot(x,2.5+5*x,'s2')});Gr.line(5,2.5,'s2',true,'Gaby')}},
-     {t:'Zoek het snijpunt: daar zijn de grafieken even hoog. Het snijpunt is (2; 12,50).',run:function(){Gr.guide(2,12.5,'tgt');Gr.dot(2,12.5,'snij','(2; 12,50)')}},
-     {t:'Bij 2 uur werken verdienen ze evenveel: € 12,50. Na 2 uur ligt de lijn van Gaby hoger: dan verdient Gaby meer.'}]});
+    steps:[{hid:'pg-vraag',t:'Vivian en Gaby hebben een bijbaantje. Wanneer verdienen ze evenveel? Dat zie je met grafieken.'},
+     {hid:'pg-tabel',t:'Maak een tabel voor Vivian. Vul <i>t</i> = 0, 2 en 4 in de formule in: 7,50, 12,50 en 17,50.',run:function(st){$('.gr-tabel',st).innerHTML='<table class="tbl"><tr><th><i>t</i></th><td>0</td><td>2</td><td>4</td></tr><tr><th>Vivian</th><td>7,50</td><td>12,50</td><td>17,50</td></tr></table>';xs.forEach(function(x){Gr.dot(x,7.5+2.5*x,'s1')})}},
+     {hid:'pg-lijn',t:'Trek een rechte lijn door de punten. Schrijf de naam erbij.',run:function(){Gr.line(2.5,7.5,'s1',true,'Vivian')}},
+     {hid:'pg-tweede',t:'Doe hetzelfde voor Gaby: 2,50, 12,50 en 22,50.',run:function(st){$('.gr-tabel table',st).insertAdjacentHTML('beforeend','<tr><th>Gaby</th><td>2,50</td><td>12,50</td><td>22,50</td></tr>');xs.forEach(function(x){Gr.dot(x,2.5+5*x,'s2')});Gr.line(5,2.5,'s2',true,'Gaby')}},
+     {hid:'pg-snijpunt',t:'Zoek het snijpunt: daar zijn de grafieken even hoog. Het snijpunt is (2; 12,50).',run:function(){Gr.guide(2,12.5,'tgt');Gr.dot(2,12.5,'snij','(2; 12,50)')}},
+     {hid:'pg-antwoord',t:'Bij 2 uur werken verdienen ze evenveel: € 12,50. Na 2 uur ligt de lijn van Gaby hoger: dan verdient Gaby meer.'}]});
  },
  uitlegExtra:function(box){
    if(LVL==='k') return;
    box.innerHTML='<div class="panel"><h2>Snijpunt berekenen</h2><p class="intro">Bij het snijpunt zijn de formules gelijk. Dan kun je het snijpunt ook berekenen met de balansmethode.</p><div id="vbS"></div></div>';
    Player($('#vbS'),{lines:[
-    {l:'2<i>x</i> − 2',r:'−<i>x</i> + 7',note:'De grafieken van <i>y</i> = 2<i>x</i> − 2 en <i>y</i> = −<i>x</i> + 7 snijden elkaar. Zet de formules gelijk.'},
-    {l:'3<i>x</i> − 2',r:'7',op:'+ <i>x</i>',mark:{r:'<u class="hl">−<i>x</i></u> + 7'},note:'Zorg dat de <i>x</i> uit het rechterlid verdwijnt: tel links en rechts <i>x</i> op.'},
-    {l:'3<i>x</i>',r:'9',op:'+ 2',note:'Werk het losse getal weg.'},
-    {l:'<i>x</i>',r:'3',op:': 3',note:'Deel door 3.',fin:true},
-    {l:'<i>y</i>',r:'2 · 3 − 2 = 4',note:'Vul <i>x</i> = 3 in. Het snijpunt is (3; 4).'}]});
+    {hid:'pgs-gelijk',l:'2<i>x</i> − 2',r:'−<i>x</i> + 7',note:'De grafieken van <i>y</i> = 2<i>x</i> − 2 en <i>y</i> = −<i>x</i> + 7 snijden elkaar. Zet de formules gelijk.'},
+    {hid:'pgs-x',l:'3<i>x</i> − 2',r:'7',op:'+ <i>x</i>',mark:{r:'<u class="hl">−<i>x</i></u> + 7'},note:'Zorg dat de <i>x</i> uit het rechterlid verdwijnt: tel links en rechts <i>x</i> op.'},
+    {hid:'pgs-getal',l:'3<i>x</i>',r:'9',op:'+ 2',note:'Werk het losse getal weg.'},
+    {hid:'pgs-deel',l:'<i>x</i>',r:'3',op:': 3',note:'Deel door 3.',fin:true},
+    {hid:'pgs-y',l:'<i>y</i>',r:'2 · 3 − 2 = 4',note:'Vul <i>x</i> = 3 in. Het snijpunt is (3; 4).'}]});
  },
  vrij:function(box){
    var v={b1:7.5,a1:2.5,b2:2.5,a2:5};

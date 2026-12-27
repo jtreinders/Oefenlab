@@ -110,19 +110,19 @@ initPage({id:'pl',
    if(LVL==='k'){
      Script(box,{delay:4200,setup:function(st){st.innerHTML='<div class="gbox"></div><div class="schema"><span class="sc-v">?</span> = <span class="sc-b">?</span> + <span class="sc-a">?</span><span class="sc-l">?</span></div>';
        Gr=Graph($('.gbox',st),{x0:0,x1:5,y0:0,y1:5000,xs:1,ys:1000,xl:'t (jaren)',yl:'bedrag (€)'});Gr.line(500,2000,'s1')},
-      steps:[{t:'Bij deze grafiek maak je een formule. In de grafiek is <i>t</i> de tijd in jaren.'},
-       {t:'Bij de verticale as staat bedrag (€). Daar begint de formule mee.',run:function(st){$('.sc-v',st).textContent='bedrag (€)';$('.sc-v',st).classList.add('on')}},
-       {t:'Het begingetal is de hoogte bij <i>t</i> = 0: 2000.',run:function(st){Gr.dot(0,2000,'snij','2000');$('.sc-b',st).textContent='2000';$('.sc-b',st).classList.add('on')}},
-       {t:'De grafiek stijgt. Ga 1 jaar naar rechts: er komt 500 bij. Het stijggetal is 500.',run:function(st){Gr.stair(0,2000,1,500,'',true);Gr.stair(1,2500,1,500,'',true);$('.sc-a',st).textContent='500';$('.sc-a',st).classList.add('on')}},
-       {t:'De letter van de horizontale as komt achter het stijggetal: bedrag (€) = 2000 + 500<i>t</i>.',run:function(st){$('.sc-l',st).innerHTML='<i>t</i>';$('.sc-l',st).classList.add('on')}}]});
+      steps:[{hid:'plk-vraag',t:'Bij deze grafiek maak je een formule. In de grafiek is <i>t</i> de tijd in jaren.'},
+       {hid:'plk-as',t:'Bij de verticale as staat bedrag (€). Daar begint de formule mee.',run:function(st){$('.sc-v',st).textContent='bedrag (€)';$('.sc-v',st).classList.add('on')}},
+       {hid:'plk-begin',t:'Het begingetal is de hoogte bij <i>t</i> = 0: 2000.',run:function(st){Gr.dot(0,2000,'snij','2000');$('.sc-b',st).textContent='2000';$('.sc-b',st).classList.add('on')}},
+       {hid:'plk-stijg',t:'De grafiek stijgt. Ga 1 jaar naar rechts: er komt 500 bij. Het stijggetal is 500.',run:function(st){Gr.stair(0,2000,1,500,'',true);Gr.stair(1,2500,1,500,'',true);$('.sc-a',st).textContent='500';$('.sc-a',st).classList.add('on')}},
+       {hid:'plk-letter',t:'De letter van de horizontale as komt achter het stijggetal: bedrag (€) = 2000 + 500<i>t</i>.',run:function(st){$('.sc-l',st).innerHTML='<i>t</i>';$('.sc-l',st).classList.add('on')}}]});
    } else {
      Script(box,{delay:4200,setup:function(st){st.innerHTML='<div class="gbox"></div><div class="schema"><i>y</i> = <span class="sc-a">?</span><i>x</i> + <span class="sc-b">?</span></div>';
        Gr=Graph($('.gbox',st),{x0:-2,x1:4,y0:-2,y1:12,xs:1,ys:2,xl:'x',yl:'y'})},
-      steps:[{t:'De grafiek van <i>y</i> = 2<i>x</i> + 3 is een rechte lijn. Je kunt aflezen wat de getallen betekenen.'},
-       {t:'Het getal 3 is de hoogte waar de lijn de <i>y</i>-as snijdt: het punt (0; 3).',run:function(st){Gr.dot(0,3,'snij','(0; 3)');$('.sc-b',st).textContent='3';$('.sc-b',st).classList.add('on')}},
-       {t:'Ga je 1 naar rechts, dan ga je 2 omhoog. Het getal 2 heet de richtingscoëfficiënt.',run:function(st){Gr.stair(0,3,1,2,'',true);Gr.stair(1,5,1,2,'',true);Gr.stair(2,7,1,2,'',true);$('.sc-a',st).textContent='2';$('.sc-a',st).classList.add('on')}},
-       {t:'Trek de lijn door de punten.',run:function(){Gr.line(2,3,'s1',true,'y = 2x + 3')}},
-       {t:'Ligt (4; 11) op de lijn? Vul <i>x</i> = 4 in: 2 · 4 + 3 = 11. Ja, het punt ligt op de lijn.',run:function(){Gr.dot(4,11,'s2','(4; 11)')}}]});
+      steps:[{hid:'plt-vraag',t:'De grafiek van <i>y</i> = 2<i>x</i> + 3 is een rechte lijn. Je kunt aflezen wat de getallen betekenen.'},
+       {hid:'plt-b',t:'Het getal 3 is de hoogte waar de lijn de <i>y</i>-as snijdt: het punt (0; 3).',run:function(st){Gr.dot(0,3,'snij','(0; 3)');$('.sc-b',st).textContent='3';$('.sc-b',st).classList.add('on')}},
+       {hid:'plt-a',t:'Ga je 1 naar rechts, dan ga je 2 omhoog. Het getal 2 heet de richtingscoëfficiënt.',run:function(st){Gr.stair(0,3,1,2,'',true);Gr.stair(1,5,1,2,'',true);Gr.stair(2,7,1,2,'',true);$('.sc-a',st).textContent='2';$('.sc-a',st).classList.add('on')}},
+       {hid:'plt-lijn',t:'Trek de lijn door de punten.',run:function(){Gr.line(2,3,'s1',true,'y = 2x + 3')}},
+       {hid:'plt-punt',t:'Ligt (4; 11) op de lijn? Vul <i>x</i> = 4 in: 2 · 4 + 3 = 11. Ja, het punt ligt op de lijn.',run:function(){Gr.dot(4,11,'s2','(4; 11)')}}]});
    }
  },
  vrij:function(box){

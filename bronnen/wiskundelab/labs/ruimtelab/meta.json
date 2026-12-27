@@ -6,5 +6,9 @@
  "beeldnaam": "De ruimtefiguur",
  "delen": [
   "driehoek"
+ ],
+ "scripts": [
+  "uitlegbeeld.js",
+  "meetinstrumenten.js"
  ]
 }

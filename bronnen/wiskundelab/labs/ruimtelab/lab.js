@@ -232,26 +232,26 @@ function vrijBeeld(){
 /* ---------- Uitleg ---------- */
 const WALKS=[
   {n:'Ruimtefiguren',s:[
-    {t:'Prisma en piramide',p:'Een <b>prisma</b> heeft een grondvlak en een bovenvlak die precies gelijk zijn, zoals de balk. Een <b>piramide</b> loopt vanaf het grondvlak naar één punt: de <b>top</b>.',sc:()=>figuurBeeld('prisma')},
-    {t:'Tellen',p:'Een balk heeft <b>8 hoekpunten</b>, <b>12 ribben</b> en <b>6 zijvlakken</b>. De stippellijnen zijn ribben die je niet ziet: tel ze mee.',sc:()=>ruimte(balkModel(6,3,3.5),'Balk')},
-    {t:'Ronde figuren',p:'Een <b>cilinder</b> heeft twee ronde vlakken, een <b>kegel</b> één rond vlak en een top, een <b>bol</b> is helemaal rond.',sc:()=>rondFiguur('kegel')}]},
+    {id:'prisma-piramide',t:'Prisma en piramide',p:'Een <b>prisma</b> heeft een grondvlak en een bovenvlak die precies gelijk zijn, zoals de balk. Een <b>piramide</b> loopt vanaf het grondvlak naar één punt: de <b>top</b>.',sc:()=>figuurBeeld('prisma')},
+    {id:'tellen',t:'Tellen',p:'Een balk heeft <b>8 hoekpunten</b>, <b>12 ribben</b> en <b>6 zijvlakken</b>. De stippellijnen zijn ribben die je niet ziet: tel ze mee.',sc:()=>ruimte(balkModel(6,3,3.5),'Balk')},
+    {id:'ronde-figuren',t:'Ronde figuren',p:'Een <b>cilinder</b> heeft twee ronde vlakken, een <b>kegel</b> één rond vlak en een top, een <b>bol</b> is helemaal rond.',sc:()=>rondFiguur('kegel')}]},
   {n:'Uitslag en aanzicht',s:[
-    {t:'Uitslag van een kubus',p:'Een <b>uitslag</b> is de figuur die je krijgt als je de ruimtefiguur openvouwt. Bij een kubus zijn het zes vierkanten. Vier op een rij met aan elke kant één extra vierkant werkt altijd.',sc:()=>netBeeld([[0,1],[1,1],[2,1],[3,1],[1,0],[2,2]],'Uitslag van een kubus')},
-    {t:'Aanzichten',p:'Een <b>vooraanzicht</b> teken je zoals je het van voren ziet: van elke kolom de hoogste stapel. Het <b>bovenaanzicht</b> laat zien welke plekken bezet zijn. Het <b>rechterzijaanzicht</b> zie je van rechts.',sc:()=>bouwselBeeld([[2,1],[1,0],[3,1]])}]},
+    {id:'uitslag-kubus',t:'Uitslag van een kubus',p:'Een <b>uitslag</b> is de figuur die je krijgt als je de ruimtefiguur openvouwt. Bij een kubus zijn het zes vierkanten. Vier op een rij met aan elke kant één extra vierkant werkt altijd.',sc:()=>netBeeld([[0,1],[1,1],[2,1],[3,1],[1,0],[2,2]],'Uitslag van een kubus')},
+    {id:'aanzichten',t:'Aanzichten',p:'Een <b>vooraanzicht</b> teken je zoals je het van voren ziet: van elke kolom de hoogste stapel. Het <b>bovenaanzicht</b> laat zien welke plekken bezet zijn. Het <b>rechterzijaanzicht</b> zie je van rechts.',sc:()=>bouwselBeeld([[2,1],[1,0],[3,1]])}]},
   {n:'Perspectief',s:[
-    {t:'Drie regels',p:'1. Evenwijdige lijnen die van je af lopen, snijden elkaar in het <b>verdwijnpunt</b>. 2. Het verdwijnpunt ligt op de <b>horizon</b>, op ooghoogte. 3. Verticale lijnen blijven verticaal.',sc:()=>perspectiefBeeld(420,140,[[420,140,'V']])}]},
+    {id:'perspectief-regels',t:'Drie regels',p:'1. Evenwijdige lijnen die van je af lopen, snijden elkaar in het <b>verdwijnpunt</b>. 2. Het verdwijnpunt ligt op de <b>horizon</b>, op ooghoogte. 3. Verticale lijnen blijven verticaal.',sc:()=>perspectiefBeeld(420,140,[[420,140,'V']])}]},
   {n:'Rekenen in de balk',s:[
-    {t:'Diagonaalvlak',p:'Het vlak <b>ACGE</b> gaat door twee tegenover elkaar liggende ribben. Het is een <b>rechthoek</b> met zijden AC en AE. AC bereken je met Pythagoras in het grondvlak.',sc:()=>startBeeld()},
-    {t:'Coördinaten in de ruimte',p:'Zet A in de oorsprong. Dan heeft G de coördinaten (lengte, breedte, hoogte). Eerst x (opzij), dan y (naar achteren), dan z (omhoog).',sc:()=>{const m=balkModel(5,3,4);const ax=assen(5,3,4);m.lijnen.push(...ax.lijnen);m.letters=m.letters.slice(1).concat(ax.letters);return ruimte(m,'Balk in assenstelsel');}}]},
+    {id:'diagonaalvlak',t:'Diagonaalvlak',p:'Het vlak <b>ACGE</b> gaat door twee tegenover elkaar liggende ribben. Het is een <b>rechthoek</b> met zijden AC en AE. AC bereken je met Pythagoras in het grondvlak.',sc:()=>startBeeld()},
+    {id:'coordinaten',t:'Coördinaten in de ruimte',p:'Zet A in de oorsprong. Dan heeft G de coördinaten (lengte, breedte, hoogte). Eerst x (opzij), dan y (naar achteren), dan z (omhoog).',sc:()=>{const m=balkModel(5,3,4);const ax=assen(5,3,4);m.lijnen.push(...ax.lijnen);m.letters=m.letters.slice(1).concat(ax.letters);return ruimte(m,'Balk in assenstelsel');}}]},
   {n:'Hoogtelijnen',s:[
-    {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]},
+    {id:'hoogtelijnen',t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]},
   {n:'Veelgemaakte fouten',s:[
-    {t:"Vooraanzicht of bovenaanzicht",p:"Het <b>vooraanzicht</b> zie je als je recht van voren kijkt. Het bovenaanzicht zie je van boven. Een blokje achteraan zie je in het vooraanzicht niet apart.",sc:()=>foutBeeld("vooraanzicht = wat je\nvan boven ziet","vooraanzicht = wat je\nrecht van voren ziet")},
-    {t:"Uitslag met overlap",p:"Bij een uitslag van een kubus mogen twee vlakken na het vouwen <b>niet op elkaar</b> komen. Een rij van 4 met boven en onder elk één vlak werkt wel.",sc:()=>foutBeeld("5 vlakken op een rij","4 op een rij\n+ 1 erboven en 1 eronder")},
-    {t:"Volgorde van coördinaten",p:"Een punt in de ruimte schrijf je als <b>(x, y, z)</b>. De z-coördinaat is de hoogte en staat altijd als laatste.",sc:()=>foutBeeld("P = (hoogte, x, y)","P = (x, y, z)\nz = hoogte")}]},
+    {id:'fout-vooraanzicht',t:"Vooraanzicht of bovenaanzicht",p:"Het <b>vooraanzicht</b> zie je als je recht van voren kijkt. Het bovenaanzicht zie je van boven. Een blokje achteraan zie je in het vooraanzicht niet apart.",sc:()=>foutBeeld("vooraanzicht = wat je\nvan boven ziet","vooraanzicht = wat je\nrecht van voren ziet")},
+    {id:'fout-uitslag',t:"Uitslag met overlap",p:"Bij een uitslag van een kubus mogen twee vlakken na het vouwen <b>niet op elkaar</b> komen. Een rij van 4 met boven en onder elk één vlak werkt wel.",sc:()=>foutBeeld("5 vlakken op een rij","4 op een rij\n+ 1 erboven en 1 eronder")},
+    {id:'fout-volgorde',t:"Volgorde van coördinaten",p:"Een punt in de ruimte schrijf je als <b>(x, y, z)</b>. De z-coördinaat is de hoogte en staat altijd als laatste.",sc:()=>foutBeeld("P = (hoogte, x, y)","P = (x, y, z)\nz = hoogte")}]},
 ];
 
-const LAB={id:'ruimtelab',titel:'Ruimtefiguren',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,renderVrij,
+const LAB={id:'ruimtelab',titel:'Ruimtefiguren',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,HULP,renderVrij,
   leerpadNoot:'Oppervlakte en inhoud oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. De lichaamsdiagonaal en "over drie ribben" bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>, hoeken in de ruimte bij <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',
   uitlegInfo:['Wat is ruimtemeetkunde?','Rekenen en tekenen met figuren die lengte, breedte én hoogte hebben, zoals een balk, prisma of piramide.'],
   doelen:['Je kunt ruimtefiguren herkennen en hun hoekpunten, ribben en zijvlakken tellen.','Je kunt beslissen of een figuur een uitslag van een kubus is.','Je kunt het voor-, boven- en zijaanzicht van een bouwsel kiezen.','Je kent de regels van perspectief: horizon, verdwijnpunt, verticale lijnen.','Je kunt de oppervlakte van een diagonaalvlak berekenen.','Je kunt coördinaten in de ruimte geven.','Je kunt hoogtes aflezen op een kaart met hoogtelijnen.'],

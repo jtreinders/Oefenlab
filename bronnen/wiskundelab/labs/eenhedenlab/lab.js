@@ -186,20 +186,20 @@ function vrijBeeld(){
 /* ---------- Uitleg ---------- */
 const WALKS=[
   {n:'Afronden en grote getallen',s:[
-    {t:'Afronden',p:'Kijk naar het eerste cijfer dat wegvalt. Is dat 0, 1, 2, 3 of 4, dan rond je <b>naar beneden</b> af. Is het 5 of meer, dan <b>naar boven</b>. 3,4682 op twee decimalen: het derde cijfer is 8, dus 3,47.',sc:()=>kaart('3,4682 ≈ 3,47','op twee decimalen')},
-    {t:'Grote getallen',p:'1 miljoen = 1 000 000 (6 nullen). 1 miljard = 1 000 000 000 (9 nullen). 2,4 miljoen = 2 400 000.',sc:()=>kaart('2,4 miljoen','= 2 400 000')},
-    {t:'Wetenschappelijke notatie',p:'Schrijf een getal als <b>een getal tussen 1 en 10</b> keer een macht van 10. 45 000 000 = 4,5 × 10⁷. 0,00032 = 3,2 × 10⁻⁴: bij kleine getallen is de macht negatief.',sc:()=>kaart('4,5 × 10⁷','= 45 000 000')}]},
+    {id:'afronden',t:'Afronden',p:'Kijk naar het eerste cijfer dat wegvalt. Is dat 0, 1, 2, 3 of 4, dan rond je <b>naar beneden</b> af. Is het 5 of meer, dan <b>naar boven</b>. 3,4682 op twee decimalen: het derde cijfer is 8, dus 3,47.',sc:()=>kaart('3,4682 ≈ 3,47','op twee decimalen')},
+    {id:'grote-getallen',t:'Grote getallen',p:'1 miljoen = 1 000 000 (6 nullen). 1 miljard = 1 000 000 000 (9 nullen). 2,4 miljoen = 2 400 000.',sc:()=>kaart('2,4 miljoen','= 2 400 000')},
+    {id:'notatie',t:'Wetenschappelijke notatie',p:'Schrijf een getal als <b>een getal tussen 1 en 10</b> keer een macht van 10. 45 000 000 = 4,5 × 10⁷. 0,00032 = 3,2 × 10⁻⁴: bij kleine getallen is de macht negatief.',sc:()=>kaart('4,5 × 10⁷','= 45 000 000')}]},
   {n:'Eenheden',s:[
-    {t:'De trap',p:'Van een grote naar een kleine eenheid ga je de trap <b>af</b>: het getal wordt groter. Bij lengte en gewicht is elke trede × 10.',sc:()=>trap(LENGTE,10,0,3)},
-    {t:'Oppervlakte en inhoud',p:'Bij oppervlakte is elke trede × <b>100</b>, bij inhoud × <b>1000</b>. Handig: 1 dm³ = 1 liter en 1 cm³ = 1 ml.',sc:()=>trap(OPP,100,3,5)},
-    {t:'Tijd en snelheid',p:'Een uur heeft <b>60</b> minuten: 1,5 uur = 1 uur en 30 minuten. Snelheid: km/u gedeeld door 3,6 geeft m/s. Afstand = snelheid × tijd.',sc:()=>kaart('72 km/u = 20 m/s','72 : 3,6 = 20')}]},
+    {id:'trap',t:'De trap',p:'Van een grote naar een kleine eenheid ga je de trap <b>af</b>: het getal wordt groter. Bij lengte en gewicht is elke trede × 10.',sc:()=>trap(LENGTE,10,0,3)},
+    {id:'opp-inhoud',t:'Oppervlakte en inhoud',p:'Bij oppervlakte is elke trede × <b>100</b>, bij inhoud × <b>1000</b>. Handig: 1 dm³ = 1 liter en 1 cm³ = 1 ml.',sc:()=>trap(OPP,100,3,5)},
+    {id:'tijd-snelheid',t:'Tijd en snelheid',p:'Een uur heeft <b>60</b> minuten: 1,5 uur = 1 uur en 30 minuten. Snelheid: km/u gedeeld door 3,6 geeft m/s. Afstand = snelheid × tijd.',sc:()=>kaart('72 km/u = 20 m/s','72 : 3,6 = 20')}]},
   {n:'Veelgemaakte fouten',s:[
-    {t:"Oppervlakte",p:"Bij oppervlakte is elke trede <b>× 100</b>: 1 m² = 100 dm² = 10 000 cm².",sc:()=>foutBeeld("1 m² = 10 dm²","1 m² = 100 dm²")},
-    {t:"Tijd",p:"Een uur heeft 60 minuten, geen 100. 1,5 uur = 1 uur en <b>30</b> minuten.",sc:()=>foutBeeld("1,5 uur = 1 uur 50 min","1,5 uur = 1 uur 30 min")},
-    {t:"Snelheid",p:"Van km/u naar m/s deel je door 3,6. 72 km/u = <b>20</b> m/s.",sc:()=>foutBeeld("72 km/u = 72 × 3,6 m/s","72 km/u = 72 : 3,6 = 20 m/s")}]},
+    {id:'fout-oppervlakte',t:"Oppervlakte",p:"Bij oppervlakte is elke trede <b>× 100</b>: 1 m² = 100 dm² = 10 000 cm².",sc:()=>foutBeeld("1 m² = 10 dm²","1 m² = 100 dm²")},
+    {id:'fout-tijd',t:"Tijd",p:"Een uur heeft 60 minuten, geen 100. 1,5 uur = 1 uur en <b>30</b> minuten.",sc:()=>foutBeeld("1,5 uur = 1 uur 50 min","1,5 uur = 1 uur 30 min")},
+    {id:'fout-snelheid',t:"Snelheid",p:"Van km/u naar m/s deel je door 3,6. 72 km/u = <b>20</b> m/s.",sc:()=>foutBeeld("72 km/u = 72 × 3,6 m/s","72 km/u = 72 : 3,6 = 20 m/s")}]},
 ];
 
-const LAB={id:'eenhedenlab',titel:'Afronden en omrekenen',LEVELS,startBeeld,startCap:'Omrekenen met de trap',WALKS,renderVrij,vb:'0 0 560 460',
+const LAB={id:'eenhedenlab',titel:'Afronden en omrekenen',LEVELS,startBeeld,startCap:'Omrekenen met de trap',WALKS,HULP,renderVrij,vb:'0 0 560 460',
   leerpadNoot:'Procenten oefen je bij <a href="procentenlab/index.html">Procenten</a>, het gemiddelde bij <a href="statistieklab.html">Statistiek</a>.',
   uitlegInfo:['Waarom eenheden?','Een getal zonder eenheid zegt weinig. 5 kan 5 mm zijn, of 5 km. Omrekenen helpt je getallen te vergelijken.'],
   doelen:['Je kunt afronden op decimalen, ronde getallen en centen.','Je kunt werken met grote getallen (miljoen, miljard).','Je kunt de wetenschappelijke notatie gebruiken bij grote en kleine getallen.','Je kunt eenheden van lengte en gewicht omrekenen.','Je kunt eenheden van oppervlakte en inhoud omrekenen.','Je kunt rekenen met tijd.','Je kunt snelheid omrekenen en afstand berekenen.','Je kunt een vuistregel gebruiken om te schatten.'],

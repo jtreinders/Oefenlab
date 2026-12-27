@@ -51,6 +51,7 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
 
 /* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
 await laad('site/wiskunde/uitlegbeeld.js');
+await laad('site/wiskunde/meetinstrumenten.js');
 const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,
   hulp: async () => { await laad(`site/wiskunde/${hulpbestand}`); return window[sleutel]; } });
 const uitWalks = bestand => () => alle(stuk(lees(`site/wiskunde/${bestand}`), 'const WALKS=[', 'let WI=0'), /\{id:'([^']+)',t:/g);
@@ -214,6 +215,16 @@ const LABS = [
   wis('Poolvorm en Euler', 'poolvorm-euler'),
   wis('Vergelijkingen met complexe oplossingen', 'complexe-vergelijkingen'),
   wis('Stelling van Pythagoras', 'pythagoraslab'),
+  wis('Ruimtefiguren', 'ruimtelab'),
+  wis('Afronden en omrekenen', 'eenhedenlab'),
+  wis('Imaginaire getallen', 'imaginaire-getallen'),
+  wisLos('Procenten', 'procentenlab/index.html', 'procentenlab/uitleghulp.js', 'HULP_PROCENTEN',
+    () => { const t = lees('site/wiskunde/procentenlab/index.html'); return [...alle(stuk(t, 'const VOORBEELDEN=[', 'let U={'), /\{id:'([^']+)',t:/g), ...alle(t, /hulp\('(kaart-[a-z]+)'/g)]; }),
+  wisLos('Koershoekmeter', 'koershoekmeter.html', 'koershoekmeter-uitleghulp.js', 'HULP_KOERSHOEKMETER',
+    () => { const t = lees('site/wiskunde/koershoekmeter.html'); return [...alle(stuk(t, 'const STEPS=[', '];'), /\{id:'([^']+)',t:/g), ...alle(t, /html\('(koers-kaart)'/g)]; }),
+  /* Tien pagina's met één hulpbestand: stukken uitleg (H('id') in build2.py) en stappen van de voorbeelden (hid in p1.js t/m pl.js). */
+  wisLos('Vergelijkingen oplossen', 'vergelijkingen/index.html', 'vergelijkingen/uitleghulp.js', 'HULP_VERGELIJKINGEN',
+    () => [...alle(lees('bronnen/vergelijkingen/build2.py'), /H\('([a-z-]+)'\)/g), ...['p1', 'pg', 'pk', 'p2', 'p3', 'p4', 'p5', 'p6', 'pl', 'p7'].flatMap(f => alle(lees(`bronnen/vergelijkingen/${f}.js`), /\{hid:'([^']+)'/g))]),
   wisLos('Geodriehoek', 'geodriehoek.html', 'geodriehoek-uitleghulp.js', 'HULP_GEODRIEHOEK',
     () => { const b = lees('site/wiskunde/geodriehoek.html'); return [...alle(stuk(b, 'const STEPS=[', 'const S0='), /\{id:'([^']+)',t:/g), ...alle(b, /UitlegHulp\.html\('([a-z-]+)',HULP_GEODRIEHOEK/g)]; }),
   /* Zeven pagina's met één hulpbestand: blokken in de tekst (data-hulp) en stappen van de speler in vf1.js t/m vf4.js. */

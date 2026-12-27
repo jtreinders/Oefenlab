@@ -1,18 +1,18 @@
 initPage({id:'p5',
  example:{lines:[
-  {l:'12<i>x</i> − 7',r:'5<i>x</i> + 28',note:'De <i>x</i>-termen moeten naar links, de getallen naar rechts.'},
-  {l:'12<i>x</i> − 5<i>x</i>',r:'28 + 7',mark:{l:'12<i>x</i> <u class="hl">− 7</u>',r:'<u class="hl">5<i>x</i></u> + 28'},note:'−7 gaat naar rechts en wordt + 7. 5<i>x</i> gaat naar links en wordt − 5<i>x</i>.'},
-  {l:'7<i>x</i>',r:'35',note:'Herleid beide kanten: 12<i>x</i> − 5<i>x</i> = 7<i>x</i> en 28 + 7 = 35.'},
-  {l:'<i>x</i>',r:'5',op:': 7',mark:{l:'<u class="hl">7</u><i>x</i>'},note:'Deel door het getal voor de <i>x</i>.',fin:true}]},
+  {hid:'p5-start',l:'12<i>x</i> − 7',r:'5<i>x</i> + 28',note:'De <i>x</i>-termen moeten naar links, de getallen naar rechts.'},
+  {hid:'p5-over',l:'12<i>x</i> − 5<i>x</i>',r:'28 + 7',mark:{l:'12<i>x</i> <u class="hl">− 7</u>',r:'<u class="hl">5<i>x</i></u> + 28'},note:'−7 gaat naar rechts en wordt + 7. 5<i>x</i> gaat naar links en wordt − 5<i>x</i>.'},
+  {hid:'p5-herleid',l:'7<i>x</i>',r:'35',note:'Herleid beide kanten: 12<i>x</i> − 5<i>x</i> = 7<i>x</i> en 28 + 7 = 35.'},
+  {hid:'p5-deel',l:'<i>x</i>',r:'5',op:': 7',mark:{l:'<u class="hl">7</u><i>x</i>'},note:'Deel door het getal voor de <i>x</i>.',fin:true}]},
  uitlegExtra:function(box){
    box.innerHTML='<div class="panel"><h2>Kijk hoe de termen verhuizen</h2><div id="moveAnim"></div></div>';
    var tb;
    Script($('#moveAnim'),{setup:function(st){st.innerHTML='<div class="tbw"></div><p class="tb-res math"></p>';tb=TermBoard($('.tbw',st),{slow:true});tb.set({L:[T(12,true),T(-7,false)],R:[T(5,true),T(28,false)]})},
-    steps:[{t:'Dit is de vergelijking. De <i>x</i>-termen moeten naar links, de getallen naar rechts.'},
-     {t:'−7 gaat naar rechts. Kijk naar het teken: aan de andere kant wordt het + 7.',run:function(){tb.move(tb.find(function(t){return !t.x&&t.c.n===-7}))}},
-     {t:'5<i>x</i> gaat naar links. Kijk naar het teken: aan de andere kant wordt het − 5<i>x</i>.',run:function(){tb.move(tb.find(function(t,s){return t.x&&s==='R'}))}},
-     {t:'Herleid: 12<i>x</i> − 5<i>x</i> = 7<i>x</i> en 28 + 7 = 35.',run:function(){tb.combine()}},
-     {t:'Deel door 7. De oplossing is <i>x</i> = 5.',run:function(st){$('.tb-res',st).innerHTML='<i>x</i> = 5'}}],delay:5600});
+    steps:[{hid:'p5v-start',t:'Dit is de vergelijking. De <i>x</i>-termen moeten naar links, de getallen naar rechts.'},
+     {hid:'p5v-getal',t:'−7 gaat naar rechts. Kijk naar het teken: aan de andere kant wordt het + 7.',run:function(){tb.move(tb.find(function(t){return !t.x&&t.c.n===-7}))}},
+     {hid:'p5v-x',t:'5<i>x</i> gaat naar links. Kijk naar het teken: aan de andere kant wordt het − 5<i>x</i>.',run:function(){tb.move(tb.find(function(t,s){return t.x&&s==='R'}))}},
+     {hid:'p5v-herleid',t:'Herleid: 12<i>x</i> − 5<i>x</i> = 7<i>x</i> en 28 + 7 = 35.',run:function(){tb.combine()}},
+     {hid:'p5v-deel',t:'Deel door 7. De oplossing is <i>x</i> = 5.',run:function(st){$('.tb-res',st).innerHTML='<i>x</i> = 5'}}],delay:5600});
  },
  vrij:function(box){
    box.innerHTML='<p class="intro">Typ een vergelijking en tik op een term. Hij verhuist naar de andere kant en zijn teken verandert. Er is geen score.</p>'+

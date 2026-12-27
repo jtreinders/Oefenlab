@@ -148,8 +148,9 @@ function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
-    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
+    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div><div class="pl-hulp"></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.pl-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function draw(anim){
     var h='';
     for(var k=0;k<=i;k++){
@@ -163,6 +164,7 @@ function Player(box,ex){
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.pl-hulp',box),ex.lines[i].hid,ex.lines[0].hid);
   }
   function next(){ if(i<n-1){i++;draw(true)} if(i>=n-1){play=false;draw(true)} else if(play){t=setTimeout(next,still()?1800:3800)} }
   $('.pl-next',box).onclick=function(){play=false;clearTimeout(t);next()};
@@ -174,6 +176,7 @@ function Player(box,ex){
     if(i>=n-1){i=0;draw(false)}
     play=true;draw(false);t=setTimeout(next,still()?600:1400);
   };
+  i=hervatStap(ex.lines);   /* terug uit een ander lab: ga naar de stap waar de leerling was */
   draw(false);
 }
 
@@ -182,12 +185,14 @@ function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
-    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div><div class="sc-hulp"></div>';
   var stage=$('.sc-stage',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.sc-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function show(){
     $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.sc-hulp',box),opt.steps[i].hid,opt.steps[0].hid);
   }
   function start(){clearTimeout(t);i=0;opt.setup(stage);show()}
   function next(){ if(i>=n-1){play=false;show();return} i++; if(opt.steps[i].run)opt.steps[i].run(stage); if(i>=n-1)play=false; show(); if(play)t=setTimeout(next,still()?1800:(opt.delay||3600)) }
@@ -195,8 +200,19 @@ function Script(box,opt){
   $('.sc-next',box).onclick=function(){play=false;clearTimeout(t);next()};
   $('.sc-again',box).onclick=function(){play=false;start()};
   $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
-  start();
+  var doel=hervatStap(opt.steps); start(); while(i<doel)next();
 }
+
+/* ---------- hulpknoppen onder een stap of een stuk uitleg (gedeeld/uitleghulp.js) ----------
+   Een stap heeft een vaste ID in `hid`; een stuk tekst staat in build2.py als een vak met data-hulp. Teksten: uitleghulp.js. */
+var HERVAT=null;
+function hulpVak(el,id,groep,laatste){
+  if(!el||!id||!window.UitlegHulp||!window.HULP_VERGELIJKINGEN) return;
+  if(el.dataset.stap===id) return; el.dataset.stap=id;   /* zelfde stap: een open vak blijft staan */
+  el.innerHTML=UitlegHulp.html(id,HULP_VERGELIJKINGEN,{groep:groep||id,laatste:laatste}); UitlegHulp.koppel({});
+}
+function hulpStopt(box,stop){ box.addEventListener('click',function(e){ if(e.target.closest('.uh-knop')) stop() }) }   /* wie hulp opent, wil lezen */
+function hervatStap(stappen){ var k=HERVAT?stappen.map(function(s){return s.hid}).indexOf(HERVAT):-1; return Math.max(0,k) }
 
 /* ---------- termen die verhuizen (FLIP-animatie) ---------- */
 function TermBoard(box,opt){
@@ -312,14 +328,16 @@ function initPage(page){
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
   // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
-  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
+  if(window.UitlegHulp) HERVAT=UitlegHulp.hervat();
+  showView(HERVAT?'uitleg':h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(!MOUNTED[v]){
     MOUNTED[v]=true;
-    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='uitleg'){ var vakken=$$('#v-uitleg [data-hulp]'); vakken.forEach(function(d){hulpVak(d,d.dataset.hulp,'',d.dataset.hulp==='elkaar-controle')}); if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra'));
+      if(HERVAT){var plek=$('[data-uh="'+HERVAT+'"]');HERVAT=null;if(plek)plek.scrollIntoView({block:'center'})} }
     if(v==='vrij'){ PG.vrij($('#vrij')) }
     if(v==='oefen'){ selectPart(CUR) }
   }

@@ -1,12 +1,12 @@
 function stepper(id,label,val){return '<div class="stp"><span class="stp-l">'+label+'</span><button type="button" class="btn" data-s="'+id+'" data-d="-1" aria-label="'+label+' kleiner">−</button><output id="'+id+'">'+val+'</output><button type="button" class="btn" data-s="'+id+'" data-d="1" aria-label="'+label+' groter">+</button></div>'}
 initPage({id:'p6',
  example:{lines:[
-  {l:'3(2<i>x</i> − 4) + 5',r:'2<i>x</i> + 13',note:'Er staan haakjes. Die werk je eerst weg.'},
-  {l:'6<i>x</i> − 12 + 5',r:'2<i>x</i> + 13',mark:{l:'<u class="hl">3(2<i>x</i> − 4)</u> + 5'},note:'3 keer 2<i>x</i> is 6<i>x</i>. 3 keer −4 is −12.'},
-  {l:'6<i>x</i> − 7',r:'2<i>x</i> + 13',mark:{l:'6<i>x</i> <u class="hl">− 12 + 5</u>'},note:'Herleid het linkerlid: −12 + 5 = −7.'},
-  {l:'6<i>x</i> − 2<i>x</i>',r:'13 + 7',mark:{l:'6<i>x</i> <u class="hl">− 7</u>',r:'<u class="hl">2<i>x</i></u> + 13'},note:'Breng 2<i>x</i> naar links en −7 naar rechts. Het teken verandert.'},
-  {l:'4<i>x</i>',r:'20',note:'Herleid beide kanten.'},
-  {l:'<i>x</i>',r:'5',op:': 4',mark:{l:'<u class="hl">4</u><i>x</i>'},note:'Deel door het getal voor de <i>x</i>.',fin:true}]},
+  {hid:'p6-start',l:'3(2<i>x</i> − 4) + 5',r:'2<i>x</i> + 13',note:'Er staan haakjes. Die werk je eerst weg.'},
+  {hid:'p6-haakjes',l:'6<i>x</i> − 12 + 5',r:'2<i>x</i> + 13',mark:{l:'<u class="hl">3(2<i>x</i> − 4)</u> + 5'},note:'3 keer 2<i>x</i> is 6<i>x</i>. 3 keer −4 is −12.'},
+  {hid:'p6-herleid',l:'6<i>x</i> − 7',r:'2<i>x</i> + 13',mark:{l:'6<i>x</i> <u class="hl">− 12 + 5</u>'},note:'Herleid het linkerlid: −12 + 5 = −7.'},
+  {hid:'p6-over',l:'6<i>x</i> − 2<i>x</i>',r:'13 + 7',mark:{l:'6<i>x</i> <u class="hl">− 7</u>',r:'<u class="hl">2<i>x</i></u> + 13'},note:'Breng 2<i>x</i> naar links en −7 naar rechts. Het teken verandert.'},
+  {hid:'p6-samen',l:'4<i>x</i>',r:'20',note:'Herleid beide kanten.'},
+  {hid:'p6-deel',l:'<i>x</i>',r:'5',op:': 4',mark:{l:'<u class="hl">4</u><i>x</i>'},note:'Deel door het getal voor de <i>x</i>.',fin:true}]},
  uitlegExtra:function(box){
    var ex=[[3,2,4],[-2,3,-4],[-1,3,-3]], cur=0;
    box.innerHTML='<div class="panel"><h2>Haakjes wegwerken, geanimeerd</h2><p class="intro">Het getal voor de haakjes gaat keer elke term binnen de haakjes.</p><div class="dpick" id="hkPick"></div><div id="hkA"></div><div class="bar"><button type="button" class="btn primary" id="hkPlay">Speel nog een keer af</button></div></div>';

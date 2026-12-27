@@ -16970,5 +16970,30 @@
       "wiskunde/vlakke-figuren/driehoeken-tekenen.html",
       "wiskunde/statistieklab.html"
     ]
-  }
+  },
+ {
+  "id": "hulpknoppen-wiskunde-ronde-12",
+  "publicatiedatum": null,
+  "titel": "Hulpknoppen in nog zes wiskundelabs",
+  "omschrijving": "In Vergelijkingen oplossen, Koershoekmeter, Ruimtefiguren, Afronden en omrekenen, Procenten en Imaginaire getallen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals een taximeter, een uitslag die dichtvouwt of de koershoekmeter die het voordoet.",
+  "vak": "wiskunde",
+  "lab": null,
+  "onderdeel": "Uitleg in zes labs",
+  "url": null,
+  "type": "verbeterd",
+  "prs": [
+   2561
+  ],
+  "status": "concept",
+  "publicatiebewijs": null,
+  "bewijsbestanden": [
+   "wiskunde/vergelijkingen/uitleghulp.js",
+   "wiskunde/koershoekmeter-uitleghulp.js",
+   "wiskunde/meetinstrumenten.js",
+   "wiskunde/ruimtelab.html",
+   "wiskunde/eenhedenlab.html",
+   "wiskunde/procentenlab/uitleghulp.js",
+   "wiskunde/imaginaire-getallen.html"
+  ]
+ }
 ]
