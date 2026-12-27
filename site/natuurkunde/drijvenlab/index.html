@@ -611,7 +611,7 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 if(zoek.has('selftest'))window.__drijven={Q:()=>Q};
-{const i=walk().findIndex(x=>x.id===UitlegHulp.hervat());if(i>=0){TAB='uitleg';WS=i;}}   // terug van een ander lab
+{const h=UitlegHulp.hervat(),i=walk().findIndex(x=>x.id===h);if(i>=0){TAB='uitleg';WS=i;}}   // terug van een ander lab
 nivKnoppen();pauzeKnop();
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
 render();
