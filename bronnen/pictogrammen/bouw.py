@@ -46,7 +46,7 @@ def nooduitgang():
     binnen = re.sub(r'\s+id="[^"]*"', '', binnen)
     return re.sub(r'\s+', ' ', binnen).replace('> <', '><').strip()
 
-# Borden in Stoffen: sleutel -> ISO 7010-code. Ontbreekt het bestand in svg/, dan blijft de oude tekening staan.
+# Borden in Stoffen: sleutel -> ISO 7010-code. Eerst svg/, anders png/ (verkleind). Ontbreken beide, dan blijft de oude tekening staan.
 BORDEN_STOFFEN = {
     'bril': 'M004', 'handen': 'M011', 'gelaat': 'M013',
     'roken': 'P002', 'vuur': 'P003', 'water': 'P011',
@@ -54,8 +54,12 @@ BORDEN_STOFFEN = {
     'blusser': 'F001', 'deken': 'F016',
 }
 
-def svg_uri(bestand):
-    return 'data:image/svg+xml;base64,' + base64.b64encode((HIER / 'svg' / bestand).read_bytes()).decode()
+def bord_uri(code):
+    for map_, soort in (('svg', 'image/svg+xml'), ('png', 'image/png')):
+        bestand = HIER / map_ / f'ISO_7010_{code}.{map_}'
+        if bestand.is_file():
+            return f'data:{soort};base64,' + base64.b64encode(bestand.read_bytes()).decode()
+    return None
 
 def stoffen():
     pad = 'bronnen/stoffenlab/src/ghs.js'
@@ -63,12 +67,13 @@ def stoffen():
     i = next(n for n, r in enumerate(regels) if r.startswith('const BORD='))
     bord = json.loads(regels[i][len('const BORD='):].rstrip(';'))
     for sleutel, code in BORDEN_STOFFEN.items():
-        if (HIER / 'svg' / f'ISO_7010_{code}.svg').is_file():
-            bord[sleutel]['src'] = svg_uri(f'ISO_7010_{code}.svg')
+        uri_ = bord_uri(code)
+        if uri_:
+            bord[sleutel]['src'] = uri_
     return ('/* gevarensymbolen: officiële GHS-pictogrammen (Wikimedia Commons, publiek domein).\n'
             '   GEMAAKT door bronnen/pictogrammen/bouw.py; niet met de hand wijzigen. */\n'
             'const GHS=' + tabel(GHS) + ';\n'
-            '/* veiligheidsborden (gebod, verbod, redding, brand): ISO 7010 waar het bestand in bronnen/pictogrammen/svg staat */\n'
+            '/* veiligheidsborden (gebod, verbod, redding, brand): ISO 7010, uit bronnen/pictogrammen/svg of png */\n'
             'const BORD=' + json.dumps(bord, ensure_ascii=False) + ';\n')
 
 def maak():
