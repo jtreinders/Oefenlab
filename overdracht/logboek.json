@@ -14072,5 +14072,25 @@
       "toetslab/banken/energie-en-vermogen.vragen.js",
       "toetslab/banken/drijven-en-vloeistofdruk.vragen.js"
     ]
+  },
+  {
+    "id": "klimaattop-akkoord-en-fotos",
+    "publicatiedatum": null,
+    "titel": "Klimaattop: echte foto’s en een beeld van het akkoord",
+    "omschrijving": "Stemt iedereen voor, dan zie je de onderhandelaars elkaar de hand geven. Bij het nieuws over de orkaan en de olieprijs staan nu echte foto’s.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/klimaattop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2597
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/klimaattop/app.js",
+      "aardrijkskunde/klimaattop/beeld/top-akkoord.webp"
+    ]
   }
 ]
