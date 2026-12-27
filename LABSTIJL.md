@@ -234,6 +234,7 @@ Onder de tekst van een uitlegstap staan, altijd op dezelfde plek en standaard di
 - Richtlijn: ongeveer 100 woorden per tekst, B1. Vraagt de stof om precieze vaktaal (bovenbouw vwo), gebruik die dan en leg haar uit. Vereenvoudig de inhoud niet.
 - **Eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026): spaarzaam.** *Ik snap het nog niet* alleen bij een echt struikelpunt, in ongeveer 50 woorden. *Leg me meer uit* alleen als er iets verrassends te vertellen is. Een stap die alleen iets benoemt, krijgt geen knop.
 - **Beeld en animatie:** zoek bij elke hulptekst of een beeld meer helpt dan woorden. Een animatie toont het echte mechanisme, start pas als de leerling de hulp opent, speelt één keer, heeft *Pauzeren* en *Opnieuw* en staat stil bij *minder beweging* (de leerling bladert dan zelf). Ze volgt §8 en de [simulatiestandaard](docs/SIMULATIESTANDAARD.md). Hergebruik eerst het beeld en de bouwstenen van het lab zelf.
+- **Woorden die een beeld oproepen (besluit JT 27-12-2026):** *"Als de woorden een beeld oproepen wil ik dat je probeert een animatie ervan toe te voegen."* Dit geldt ook voor simpele vergelijkingen en voorbeelden, zoals een krant die je verscheurt of een continent dat als een deken werkt, en onder beide knoppen. Zo'n animatie helpt de leerling de aandacht bij de tekst te houden. Teken wat er in de zin staat, in dezelfde volgorde en met dezelfde woorden, en laat zien waar de vergelijking voor staat (de deken is het continent). Lukt het niet of voegt het niets toe, laat haar dan weg en noem dat in de pull request.
 - **Voorkennis** (*Eerst iets herhalen?*): een link naar een eerdere stap of een bestaand lab, met één zin waarom dat helpt. De leerling komt terug bij de stap waar hij was.
 - **Vervolg:** bij de laatste stap *Waar kun je hierna verder mee?* met één tot drie links naar bestaande stof die er echt op aansluit. Is er niets passends, laat het blok weg. Geen "Uitbreiding volgt" en geen oproep om te mailen; ontbrekende onderwerpen gaan naar #2265.
 - Een bestaand **?-knopje bij een uitlegstap** gaat op in deze knoppen, zonder dat er inhoud verloren gaat. Andere ?-knopjes (bij een kop, bij Vrij proberen) blijven.
@@ -365,6 +366,7 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.
 - [ ] Extra uitleg achter ?-knopjes; ingeklapt blok *Voor de docent* onderaan.
 - [ ] Uitleg: per stap *Ik snap het nog niet* en waar het kan *Leg me meer uit* (§7a), of een vastgelegde reden waarom niet; `bronnen/uitleghulp/controle.mjs` slaagt.
+- [ ] Hulpteksten: roepen de woorden een beeld op, dan is geprobeerd er een animatie van te maken, ook bij een simpele vergelijking (§7a).
 - [ ] Altijd licht, niets van buiten, `localStorage` met voorvoegsel in try/catch.
 - [ ] Bekeken op 390 en 1280 px.
 - [ ] Bij een nieuwe of gewijzigde simulatie is de [acceptatiechecklist voor simulaties](docs/SIMULATIESTANDAARD.md#10-acceptatiechecklist) afgerond.

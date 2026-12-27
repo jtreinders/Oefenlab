@@ -133,6 +133,9 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
 
 ## Animaties
 
+**Besluit JT 27-12-2026:** *"Als de woorden een beeld oproepen wil ik dat je probeert een animatie ervan toe te voegen."* Dat geldt ook voor
+simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
+
 - *De driehoek van de lichtklok* (Relativiteit, stap De gammafactor): één heenweg van het licht, getekend voor ongeveer 0,8·c.
   Het lichtpuntje gaat in de stilstaande en in de bewegende klok even snel over het scherm.
 - *Tijdlijn* (Passé composé of imparfait): een balk voor wat bezig was, een stip voor één gebeurtenis.
