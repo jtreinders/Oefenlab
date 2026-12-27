@@ -608,7 +608,17 @@ const HULP={
 <p>De derde oplossing, −1 − √3 · i, is de geconjugeerde. Dat moet ook wel: z³ − 8 = 0 heeft alleen gewone getallen als coëfficiënten, en dan komen complexe oplossingen in paren.</p>`,
     voorkennis:[{stap:'pe-moivre',tekst:'Stap: De Moivre',waarom:'Daar staat waarom de hoek keer n gaat.'}]
   },
-  'pe-nhoek':{geen:'Twijfelpunt over "altijd n oplossingen" (w = 0): wacht op JT (#2484).'},
+  'pe-nhoek':{
+    snap:`<p>Zoek één oplossing en zet daarna steeds dezelfde stap. Neem z⁸ = 256 · e^(i·40°).</p>
+<ol><li><b>Afstand:</b> de achtste-machtswortel van 256 is 2, want 2⁸ = 256.</li><li><b>Eerste hoek:</b> 40° : 8 = 5°.</li><li><b>Stap:</b> 360° : 8 = 45°.</li></ol>
+<p class="uh-som">5°, 50°, 95°, 140°, 185°, 230°, 275°, 320°</p>
+<p>Nog een stap geeft 365°, en dat is weer 5°. Je hebt er dus precies acht.</p>
+<p>Verwar de twee delingen niet. De eerste hoek hangt af van w. De stap hangt alleen af van n.</p>`,
+    meer:`<p>Bij kleine n ziet de figuur er anders uit. Bij n = 2 liggen de oplossingen recht tegenover elkaar, 180° uit elkaar. Dat ken je: een getal heeft twee wortels, met plus en met min.</p>
+<p>Waarom moet w ≠ 0 zijn? Alleen 0 heeft macht 0, dus zⁿ = 0 heeft één oplossing. Laat je w naar 0 gaan, dan krimpt de n-hoek tot één punt. De n oplossingen vallen dan samen.</p>
+<p>Draai je w een heel rondje om 0, dan draait de n-hoek maar 1/n rondje. Elk hoekpunt schuift dan één plek op. De figuur ziet er weer precies hetzelfde uit.</p>`,
+    voorkennis:[{stap:'pe-drie',tekst:'Stap: Drie wortels',waarom:'Daar staat waarom een hele ronde extra een nieuwe oplossing geeft.'}]
+  },
   'pe-eenheid':{
     snap:`<p>Neem zⁿ = 1 met n = 8. Je hebt maar twee vragen nodig:</p>
 <ol><li><b>Waar begin ik?</b> Bij 1, want 1⁸ = 1. Hoek 0°.</li><li><b>Hoe ver is het naar de volgende?</b> 360° : 8 = 45°.</li></ol>
@@ -766,7 +776,7 @@ const WALKS=[
     {id:'pe-moivre',t:'De Moivre',p:'Machten worden dan makkelijk: (r · e^(iφ))ⁿ = <b>rⁿ · e^(inφ)</b>. Voorbeeld: (1 + i)⁸ = (√2)⁸ · e^(i·8·π/4) = 16 · e^(i·2π) = <b>16</b>.',sc:()=>{const alle=[1,2,3,4,5,6,7,8].map(k=>P(Math.SQRT2**k,45*k));return beweeg(t=>{const m=1+Math.floor(t*7+1e-9),pts=alle.slice(0,m);return vlak({s:.27,pijlen:pts.map((p,i)=>({z:p,kleur:i===7?INKT:VAK,stippel:i<m-1})),punten:m===8?[{z:pts[7],t:'(1 + i)⁸ = 16',kleur:INKT,links:true}]:[],alt:'De machten van 1 + i draaien steeds 45° en rekken met √2'});},4000);}}]},
   {n:'Wortels',s:[
     {id:'pe-drie',t:'Drie wortels',p:'Los op: z³ = 8. Eén oplossing ken je: 2. Maar 8 = 8 · e^(i·2π) = 8 · e^(i·4π) ook. Delen door 3 geeft drie hoeken: <b>0, 2π/3 en 4π/3</b>.',sc:()=>{const ws=[0,120,240].map(g=>P(2,g));return vlak({s:1.3,vlakken:[{pts:ws}],pijlen:ws.map(z=>({z})),punten:ws.map((z,k)=>({z,t:['2','2e^(i·2π/3)','2e^(i·4π/3)'][k],links:k===2})),alt:'De drie oplossingen van z³ = 8 vormen een gelijkzijdige driehoek'});}},
-    {id:'pe-nhoek',t:'Een regelmatige n-hoek',p:'zⁿ = w heeft altijd <b>n oplossingen</b>. Ze liggen allemaal op afstand ⁿ√|w| van 0 en <b>360° : n</b> uit elkaar: de hoekpunten van een regelmatige n-hoek.',sc:()=>startBeeld()},
+    {id:'pe-nhoek',t:'Een regelmatige n-hoek',p:'zⁿ = w (met w ≠ 0) heeft altijd <b>n oplossingen</b>. Ze liggen allemaal op afstand ⁿ√|w| van 0 en <b>360° : n</b> uit elkaar. Vanaf n = 3 zijn het de hoekpunten van een regelmatige n-hoek.',sc:()=>startBeeld()},
     {id:'pe-eenheid',t:'Eenheidswortels',p:'De oplossingen van zⁿ = 1 heten de <b>eenheidswortels</b>. Bij n = 6: zes punten op de eenheidscirkel, om de 60°. 1 is er altijd een van.',sc:()=>{const ws=[0,60,120,180,240,300].map(g=>P(1,g));return vlak({s:2.6,vlakken:[{pts:ws}],punten:ws.map(z=>({z})),alt:'De zes zesdemachtswortels van 1'});}}]}
 ];
 

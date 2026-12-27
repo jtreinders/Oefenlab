@@ -42,7 +42,17 @@ export const HULP = {
 <p>Voor medicijnen is dit belangrijk. Van twee spiegelbeelden past er vaak maar één goed op het enzym.</p>`,
     voorkennis: [{ naar: '../biochemie/index.html', tekst: 'Chemie van het leven', waarom: 'Daar staat hoe een eiwit is opgebouwd uit aminozuren.' }]
   },
-  'ez-toestanden': { geen: 'Twijfelpunt over het aantal stappen: wacht op JT (#2484).' },
+  'ez-toestanden': {
+    snap: `<p>Tel de <b>pijlen</b>, niet de lettergroepen. Bij elke pijl gebeurt er één ding:</p>
+<div class="tabelvak"><table><thead><tr><th>pijl</th><th>wat gebeurt er?</th><th>daarna</th></tr></thead><tbody>
+<tr><td>1</td><td>binden</td><td>ES</td></tr><tr><td>2</td><td>omzetten</td><td>EP</td></tr><tr><td>3</td><td>loslaten</td><td>E + P</td></tr></tbody></table></div>
+<p>Er zijn dus drie stappen en vier toestanden. Alleen bij pijl 2 verandert er een atoombinding in het substraat. Bij pijl 1 en 3 gaat het om de zwakke bindingen met het enzym.</p>
+<p>Kijk ook naar de E. Die staat links en rechts. Na pijl 3 kan het enzym dus opnieuw beginnen.</p>`,
+    meer: `<p>De dubbele pijl betekent dat elke stap ook terug kan. Een substraat dat net gebonden is, laat vaak weer los voordat er iets is gebeurd. Niet elke binding levert dus product op.</p>
+<p>De drie stappen gaan niet even snel. De traagste bepaalt het tempo. Vaak is dat het omzetten. Maar bij sommige enzymen is het loslaten de rem: het product blijft dan even plakken.</p>
+<p>Een enzym mag het product dus niet te stevig vasthouden. Anders blijft het actieve centrum bezet, en dan werkt het product als een remmer.</p>`,
+    voorkennis: [{ stap: 'ez-centrum', tekst: 'Stap: Het actieve centrum', waarom: 'Daar staat waar het substraat bindt.' }, { naar: '../evenwicht/index.html', tekst: 'Chemisch evenwicht', waarom: 'Daar staat wat de dubbele pijl betekent.' }]
+  },
   'ez-vast': {
     snap: `<p>De drie bindingen horen bij verschillende stukjes van het substraat. Kijk dus per stukje wat er tegenover zit.</p>
 <div class="tabelvak"><table><thead><tr><th>stukje substraat</th><th>binding</th></tr></thead><tbody>
@@ -122,8 +132,25 @@ export const HULP = {
 <p>De pKz in een tabel geldt voor een los aminozuur in water. Diep in een enzym kan hij flink anders zijn. Naast een groep met een plus staat –COOH zijn H⁺ makkelijker af. De min die dan ontstaat, trekt de plus immers aan. De pKz wordt lager.</p>`,
     voorkennis: [{ stap: 'ez-vast', tekst: 'Stap: Hoe zit het substraat vast?', waarom: 'Daar staat wat een ionbinding in het enzym doet.' }, { naar: '../buffers/index.html', tekst: 'Buffers', waarom: 'Daar reken je met pH en pKz.' }]
   },
-  'ez-remmers': { geen: 'Twijfelpunt over de omschrijving van een remmer: wacht op JT (#2484).' },
-  'ez-hiv': { geen: 'Twijfelpunt over het woord medicijn: wacht op JT (#2484).' },
+  'ez-remmers': {
+    snap: `<p>Hoe kan een stof wel passen en toch niet reageren? Splits het in twee vragen:</p>
+<ol><li><b>Past het in de holte?</b> Ja. De buitenkant lijkt genoeg op het substraat.</li><li><b>Zit er een binding in die het enzym kan omzetten?</b> Nee. Er gebeurt dus niets.</li></ol>
+<p>De remmer houdt de plek alleen bezet. Zolang hij er zit, kan er geen substraat in.</p>
+<p>Het woord <i>competitief</i> betekent: in wedstrijd. Substraat en remmer strijden om dezelfde plek. Er bestaan ook remmers die ergens anders binden. Die komen verderop.</p>`,
+    meer: `<p>Remmers verschillen ook in hoe lang ze blijven.</p>
+<ul><li><b>Omkeerbaar:</b> de remmer zit vast met zwakke bindingen en laat weer los. Zo werken veel middelen tegen hoge bloeddruk.</li><li><b>Onomkeerbaar:</b> de remmer reageert met het enzym en maakt er een atoombinding mee. Zo werkt aspirine.</li></ul>
+<p>Aspirine zet een groepje vast op een enzym dat je bloedplaatjes nodig hebben om te klonteren. Bloedplaatjes hebben geen celkern en maken het enzym niet opnieuw. Eén kleine dosis werkt daarom nog dagen door in je bloed.</p>`,
+    voorkennis: [{ stap: 'ez-centrum', tekst: 'Stap: Het actieve centrum', waarom: 'Daar staat wat er nodig is om te passen.' }]
+  },
+  'ez-hiv': {
+    snap: `<p>Zoek in het beeld drie dingen:</p>
+<ol><li>De bolletjes eromheen: het enzym. Elk bolletje is een atoom.</li><li>De holte in het midden: het actieve centrum.</li><li>De gele stof: de remmer. Die vult de holte bijna helemaal.</li></ol>
+<p>Een protease knipt eiwitten in stukken. Het eiwit moet daarvoor in de holte liggen. Dat kan nu niet, want de plek is bezet.</p>
+<p>Je kijkt naar een doorsnede: de voorkant is weggehaald. In het echt zit de remmer dus midden in het enzym en niet erbovenop.</p>`,
+    meer: `<p>Waarom is juist dit enzym een doelwit? Het virus laat je cellen lange eiwitten maken waar de onderdelen nog aan elkaar vastzitten. HIV-protease knipt ze los. Lukt dat niet, dan ontstaan er wel virusdeeltjes, maar die zijn niet af. Ze kunnen geen nieuwe cellen besmetten.</p>
+<p>Het virus verandert snel. Soms wordt de holte net iets anders, zodat een remmer minder goed past. Daarom krijgen patiënten altijd een combinatie van middelen. Het virus moet dan op een paar plekken tegelijk veranderen, en die kans is heel klein.</p>`,
+    voorkennis: [{ stap: 'ez-remmers', tekst: 'Stap: Remmers', waarom: 'Daar staat wat een remmer doet.' }]
+  },
   'ez-competitief': {
     snap: `<p>Zie het als een kans. Een leeg actief centrum pakt het eerste passende deeltje dat langskomt. Stel dat substraat (S) en remmer (R) even goed binden. In de tabel staat hoeveel er van elk in de buurt zijn.</p>
 <div class="tabelvak"><table><thead><tr><th>S</th><th>R</th><th>kans op S</th></tr></thead><tbody>
