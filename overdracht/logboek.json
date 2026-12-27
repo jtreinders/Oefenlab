@@ -16855,5 +16855,29 @@
       "aardrijkskunde/wereldsteden-vs/lab.js",
       "aardrijkskunde/wereldsteden-vs/model.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ronde-11",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij nog zes onderdelen van Techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten en 3D-printen en Trein en spoor staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2555
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/uitleghulp.js",
+      "techniek/pneumatieklab/uitleghulp.js",
+      "techniek/productielab/uitleghulp.js",
+      "techniek/verspaningslab/uitleghulp.js",
+      "techniek/fabricagelab/uitleghulp.js",
+      "techniek/spoorwegtechnieklab/uitleghulp.js"
+    ]
   }
 ]
