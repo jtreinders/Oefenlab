@@ -16815,5 +16815,25 @@
       "scheikunde/redox/model.js",
       "scheikunde/redox/app.js"
     ]
+  },
+  {
+    "id": "2026-12-27-oefentoetsen-scheikunde-uitleg",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen scheikunde: meer uitleg",
+    "omschrijving": "Bij 39 vragen over het periodiek systeem en over stoffen en mengsels staat nu uitleg bij het antwoord. Een paar vragen zijn preciezer gemaakt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Oefentoetsen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2544
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/periodiek-systeem.vragen.js",
+      "toetslab/banken/stoffen-en-mengsels.vragen.js"
+    ]
   }
 ]
