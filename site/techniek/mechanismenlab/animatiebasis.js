@@ -25,6 +25,11 @@ export const maat = (x1, x2, y, t, onder = false, k = INKT) => lijn(x1, y, x2, y
 /** Hoofd en romp van opzij of van voren; (x, y) is de onderkant van de voeten. */
 export const mens = (x, y, armen = '') => lijn(x - 5, y, x, y - 34, INKT, 7) + lijn(x + 5, y, x, y - 34, INKT, 7) + `<rect x="${f1(x - 11)}" y="${f1(y - 76)}" width="22" height="46" rx="10" fill="${VAK}" stroke="${INKT}" stroke-width="2"/>` + armen + rond(x, y - 90, 13, '#e0ac85');
 
+/** Hetzelfde poppetje, geschaald. Hoogte is 103 × schaal. */
+export const popje = (x, y, schaal = .5) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${schaal.toFixed(3)})">${mens(0, 0)}</g>`;
+/** Thermometer met voet op (x, y): u = vulling van 0 tot 1, t = tekst ernaast. */
+export const thermometer = (x, y, u, t, h = 100) => vlak(x - 7, y - h - 8, 14, h + 8, '#fff', 7) + vlak(x - 3, y - 2 - (h - 4) * klem(u), 6, (h - 4) * klem(u) + 4, TWEE, 2, TWEE, 0) + rond(x, y + 6, 12, TWEE) + (t ? tekst(x + 18, y - h * klem(u, .12, .92) + 4, t, { a: 'start', b: 1 }) : '');
+
 export function maak({ duur = 14000, naam, hoogte = 190, teksten, teken }) {
   const FASEN = teksten.length;
   const beeld = t => {

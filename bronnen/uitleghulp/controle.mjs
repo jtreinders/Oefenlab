@@ -74,7 +74,7 @@ const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
   hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
-/* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek). `machines`: labs op techniek/machines/app.js,
+/* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
 const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
@@ -216,7 +216,10 @@ const LABS = [
   hoger('Additie aan alkenen', 'additie'),
   hoger('Aromatische substitutie', 'aromatische-substitutie'),
   hoger('Orbitalen en elektronenconfiguratie', 'orbitallab'),
-  /* Digitale techniek = niveau 3 van Logische schakelingen. Niveau 1 en 2 volgen in #2276 en hebben nog geen stap-ID's. */
+  /* Logische schakelingen: per niveau eigen stappen in WALK en eigen teksten. Digitale techniek = niveau 3. */
+  ...[['Logische schakelingen, Systeembord', 'sb', 'HULP1'], ['Logische schakelingen, Booleaanse algebra', 'ba', 'HULP2']].map(([naam, voor, sleutel]) => ({ naam, vak: 'techniek', pagina: 'techniek/logische-schakelingen/index.html',
+    stappen: () => alle(stuk(lees('site/techniek/logische-schakelingen/index.html'), 'const WALK = {', 'const NASLAG'), new RegExp(`\\{id: '(${voor}-[^']+)', t:`, 'g')),
+    hulp: async () => (await laad('site/techniek/logische-schakelingen/uitleghulp-basis.js'))[sleutel] })),
   { naam: 'Digitale techniek', vak: 'techniek', pagina: 'techniek/logische-schakelingen/index.html',
     stappen: () => alle(stuk(lees('site/techniek/logische-schakelingen/index.html'), 'const WALK = {', 'const NASLAG'), /\{id: '(dt-[^']+)', t:/g),
     hulp: async () => (await laad('site/techniek/logische-schakelingen/uitleghulp.js')).HULP },
@@ -259,6 +262,11 @@ const LABS = [
     hulp: async () => (await laad('site/techniek/hijstechnieklab/uitleghulp.js')).HULP },
   techWalk('Overbrengingen', 'transmissielab'),
   techWalk('Hydrauliek', 'hydraulieklab'),
+  techWalk('Verbrandingsmotoren', 'motorenlab'),
+  techWalk('Stoom en warmte', 'stoomlab'),
+  techWalk('Warmtepomp en koelkast', 'warmtepomplab'),
+  techWalk('Lassen', 'laslab'),
+  techWalk('Besturen met een PLC', 'plclab'),
   machines('Lagers, koppelingen en mechanismen', 'mechanismenlab'),
   machines('Pompen', 'pompenlab'),
   walk('Warmte', 'warmtelab/index.html', 'warmtelab/uitleghulp.js'),
