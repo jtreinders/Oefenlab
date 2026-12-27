@@ -1,6 +1,8 @@
 import { modules, levels } from './inhoud.js';
 import { maakOefenen } from '../oefenmotor.js';
+import { HULP } from './uitleghulp.js';
 
+const { UitlegHulp } = window;
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const names = tabs.map(button => button.dataset.tab);
@@ -170,6 +172,7 @@ function renderLesson() {
         `<button type="button" data-step="${i}" aria-label="Stap ${i + 1}: ${title}" ${i === index ? 'aria-current="step"' : ''}>${i + 1}</button>`
       )).join('')}</div>
       <div class="wstep"><h3>${steps[index][0]}</h3><p>${steps[index][1]}</p></div>
+      ${UitlegHulp.html(steps[index][2], HULP, { titel: steps[index][0], laatste: active === modules.at(-1) && index === steps.length - 1 })}
       <div class="actions">
         <button type="button" class="btn sec" id="vorige" ${index === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="volgende" ${index === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -186,7 +189,11 @@ function renderLesson() {
   panel.querySelectorAll('[data-step]').forEach(button => button.onclick = () => move(Number(button.dataset.step)));
   $('#vorige').onclick = () => move(index - 1);
   $('#volgende').onclick = () => move(index + 1);
+  // Opent een leerling een hulpknop terwijl alles afspeelt, dan stopt het afspelen.
+  $('#stappen').onclick = event => { if (auto && event.target.closest('.uh-knop')) stopAuto(); };
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
   $('#stappen').onkeydown = event => {
+    if (event.target.closest('.uhulp')) return;
     if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       move(index + (event.key === 'ArrowRight' ? 1 : -1));
@@ -201,6 +208,14 @@ function renderLesson() {
     $('#auto').focus();
     scheduleLesson();
   };
+}
+
+function gaNaarStap(id) {
+  const module = modules.find(m => m.steps.some(step => step[2] === id));
+  if (!module) return;
+  seen.set(module, module.steps.findIndex(step => step[2] === id));
+  navigate('uitleg', module);
+  $('#stapkop').focus();
 }
 
 let lessonTimer;
@@ -336,3 +351,4 @@ function questionPicture(vraag) {
 const oefenen = maakOefenen({ panel, levels, sleutel: 'waterbouw-oefenen-v2', toonBeeld: questionPicture });
 
 route();
+{ const terug = UitlegHulp.hervat(); if (terug) gaNaarStap(terug); }

@@ -16815,5 +16815,28 @@
       "scheikunde/redox/model.js",
       "scheikunde/redox/app.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-biologie-aardrijkskunde-ronde-13",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij Osmose, Temperatuurregeling en drie aardrijkskundelabs",
+    "omschrijving": "In Osmose, Temperatuurregeling, Sluizen, dijken en polders, Bevolking en Rivier, kust, gletsjer en bodem staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een lekke boot, een kattenluik of een fietsband. Leg me meer uit vertelt iets verrassends.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in vijf labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/uitleghulp.js",
+      "biologie/ademhaling/temperatuur-uitleghulp.js",
+      "aardrijkskunde/waterbouwlab/uitleghulp.js",
+      "aardrijkskunde/bevolkingslab/uitleghulp.js",
+      "aardrijkskunde/verdieping/uitleghulp.js"
+    ]
   }
 ]
