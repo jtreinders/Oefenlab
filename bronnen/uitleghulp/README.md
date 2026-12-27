@@ -371,7 +371,7 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   - *Het telefoonsnoer* (Chemie van het leven, Vouwen en Denatureren): `biochemie/telefoonsnoer.js`, `snoerAnimatie(naam, { soort })`.
     Test van deze twee: `biochemie-animaties.test.mjs`.
 
-Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
+Alle animaties spelen één keer, alleen nadat de leerling de hulp opent en pas als ze voor de helft in beeld zijn, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.
 - *Sprongen op een schaal* (Meetinstrumenten aflezen, stap Tel de stukjes): een stip springt van 60 naar 80 en telt de sprongen, niet
   de streepjes. Code: `site/natuurkunde/meetinstrumenten/sprongen.js`; registreren met `sprongAnimatie(naam, { van, tot, stukjes })`.
