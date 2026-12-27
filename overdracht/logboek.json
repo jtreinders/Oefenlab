@@ -16262,5 +16262,29 @@
       "wiskunde/rekenlab/uitleg/beelden-grafiek.mjs",
       "wiskunde/rekenlab/uitleg/hulp-animaties-grafiek.mjs"
     ]
+  },
+  {
+    "id": "hulpknoppen-vmbo-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes labs, met negentien nieuwe animaties",
+    "omschrijving": "In Atomen en ionen, Materiaaleigenschappen, Formules en namen, Reactievergelijkingen, Verbranden en blussen en Ontleden en aantonen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals uitzoomen van een knikker tot een atoom van 1 kilometer of een kruk die omvalt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2509
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html",
+      "natuurkunde/materialenlab.html",
+      "scheikunde/formulelab-uitleghulp.js",
+      "scheikunde/reactielab-uitleghulp.js",
+      "scheikunde/verbranding/uitleghulp.js",
+      "scheikunde/ontleden/uitleghulp.js"
+    ]
   }
 ]

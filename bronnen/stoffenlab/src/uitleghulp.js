@@ -1,6 +1,6 @@
-/* Hulpteksten bij Uitleg van Stoffen, Scheidingsmethoden en Meten en eenheden (site/gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a).
-   Kort: alleen bij een echt struikelpunt. De sleutel is de uid van de stap (walks.js, rekenen.js, concentratie.js, onderbouw.js).
-   build.py zet dit bestand alleen in de drie labs hierboven. Voorbeelden hebben eigen getallen: die komen niet in Oefenen voor.
+/* Hulpteksten bij Uitleg van Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen (site/gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a).
+   Kort: alleen bij een echt struikelpunt. De sleutel is de uid van de stap (walks.js, rekenen.js, concentratie.js, onderbouw.js, deeltjes.js, deel3d.js, isotopen.js).
+   build.py zet dit bestand alleen in de labs hierboven. Voorbeelden hebben eigen getallen: die komen niet in Oefenen voor.
    Er is geen blok vervolg: onder de laatste stap staan al links naar verwante labs. */
 (function () {
 const NOEMT = 'noemt en toont één ding; het beeld is genoeg', EEN = 'één duidelijke regel of handeling', ZELFDE = 'volgt uit de vorige stap';
@@ -23,6 +23,93 @@ function kubusTeken(t) {
   return { svg: `<svg viewBox="0 0 360 236" xmlns="http://www.w3.org/2000/svg" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700">${s}<text x="296" y="120" text-anchor="middle" font-size="30" fill="${VAK}">${x * y * z}</text><text x="296" y="144" text-anchor="middle" font-size="16" fill="${INKT}">cm³</text></svg>`, tekst: KZIN[f] };
 }
 if (window.UitlegHulp) window.UitlegHulp.animaties.kubus = { duur: 9000, fasen: 5, naam: 'Kubusjes van 1 cm³ vullen een kubus van 1 dm³', teken: kubusTeken };
+
+/* ---------- Animaties bij Atomen en ionen en Materiaaleigenschappen (tekenmotor: site/scheikunde/uitlegbeeld.js, alleen in die twee labs) ---------- */
+if (window.UitlegBeeld) {
+  const { maak, zet } = window.UitlegBeeld, rij = (n, f) => Object.fromEntries(Array.from({ length: n }, (_, i) => f(i)));
+  /* Scheiden of ontleden: torentjes van twee blokjes en losse blokjes. */
+  const T = (px, py, los) => Object.assign(rij(3, i => [`o${i}`, ['blok', los ? 40 + i * 32 : px[i], los ? 150 : py[i], { b: 26, h: 22, k: 2 }]]), rij(3, i => [`p${i}`, ['blok', los ? 154 + i * 32 : px[i], los ? 150 : py[i] + 22, { b: 26, h: 22, k: 1 }]]));
+  const R = (px, py) => rij(3, i => [`r${i}`, ['blok', px[i], py[i], { b: 26, h: 22, k: 3 }]]);
+  zet('sv-bouwsels', maak({ naam: 'Een doos met torentjes en losse blokjes wordt eerst gesorteerd. Daarna gaan de torentjes uit elkaar.', hoog: 200, scenes: [
+    { tekst: 'Een doos met twee soorten dingen: torentjes en losse blokjes. Dit is het mengsel.', items: { doos: ['blok', 180, 110, { b: 250, h: 140, k: 'wit' }], ...T([90, 180, 250], [70, 126, 74]), ...R([134, 232, 108], [80, 146, 150]) } },
+    { tekst: 'Scheiden: je sorteert. De torentjes gaan links, de losse blokjes rechts. Alle torentjes zijn nog heel.', items: { ...T([50, 90, 130], [139, 139, 139]), ...R([240, 280, 320], [161, 161, 161]), n1: ['tekst', 90, 30, { t: 'torentjes' }], n2: ['tekst', 280, 30, { t: 'blokjes' }] } },
+    { tekst: 'Ontleden: je haalt de torentjes zelf uit elkaar. Nu heb je twee nieuwe soorten: oranje en paarse blokjes.', items: { ...T(0, 0, 1), ...R([262, 294, 326], [150, 150, 150]), n1: ['tekst', 72, 30, { t: 'oranje' }], n3: ['tekst', 186, 30, { t: 'paars' }] } }
+  ] }));
+  /* Kalender: een kolom hoort bij elkaar, een rij is de volgende ronde. */
+  const D = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], cel = kies => ({ ...rij(7, i => ['d' + i, ['tekst', 54 + i * 42, 28, { t: D[i] }]]), ...rij(21, i => ['c' + i, ['blok', 54 + (i % 7) * 42, 56 + Math.floor(i / 7) * 42, { b: 38, h: 36, k: kies(i % 7, Math.floor(i / 7)) ? 2 : 'wit', t: String(i + 1) }]]) });
+  zet('ps-kalender', maak({ naam: 'Een kalender met drie weken. Eerst kleurt een kolom, daarna een rij.', hoog: 176, scenes: [
+    { tekst: 'Een kalender loopt door van links naar rechts, net als het periodiek systeem.', items: cel(() => 0) },
+    { tekst: 'Een kolom: alle dinsdagen. Je hebt dan steeds hetzelfde rooster. Zo lijken ook de elementen in een groep op elkaar.', items: cel(k => k === 1) },
+    { tekst: 'Een rij: één week. Alle dagen zijn anders. Dat is een periode.', items: cel((k, r) => r === 1) }
+  ] }));
+  /* Uitzoomen van een knikker van 1 cm tot een atoom van 1 km. z = de macht van tien van de breedte van het beeld in meter. */
+  const Z = [-1.2, .9, 2.15, 3.27], ZT = ['Stel: de kern is een knikker van 1 cm.', 'We zoomen uit. Naast een deur van 2 meter hoog is de knikker nog maar een stipje.', 'Verder uitzoomen: een voetbalveld van 100 meter. De knikker ligt op de middenstip. Je ziet hem niet meer.', 'Pas hier houdt het atoom op: 1 kilometer breed. Dat zijn 10 voetbalvelden achter elkaar. Alles ertussen is leeg.'];
+  const zoom = t => { const p = Math.max(0, Math.min(1, t)) * 3, i = Math.min(3, Math.floor(p + .5)), u = i ? Math.min(1, (p - i + .5) / .44) : 1, g = u * u * (3 - 2 * u); return { i, z: Z[Math.max(0, i - 1)] + (Z[i] - Z[Math.max(0, i - 1)]) * g }; };
+  const zoomBeeld = t => { const { i, z } = zoom(t), px = m => m * 360 / 10 ** z, X = 180, Y = 104, I = '#16233b'; let s = '<svg viewBox="0 0 360 236" xmlns="http://www.w3.org/2000/svg" font-family="inherit">';
+    const label = (y, l) => `<text x="180" y="${y}" font-size="16" font-weight="700" text-anchor="middle" fill="${I}" stroke="#fff" stroke-width="4" paint-order="stroke">${l}</text>`, r = px(500), v = px(100), d = px(2), k = px(.005);
+    if (r < 900) s += `<circle data-maat="atoom" cx="${X}" cy="${Y}" r="${r.toFixed(2)}" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 5"/>`;
+    if (v < 2000) s += `<rect data-maat="veld" x="${(X - v / 2).toFixed(2)}" y="${(Y - v * .33).toFixed(2)}" width="${v.toFixed(2)}" height="${(v * .66).toFixed(2)}" fill="#cfe3c4" stroke="${I}" stroke-width="1.4"/>${v > 60 ? `<path d="M${X} ${(Y - v * .33).toFixed(1)}V${(Y + v * .33).toFixed(1)}" stroke="${I}"/><circle cx="${X}" cy="${Y}" r="${(v * .09).toFixed(1)}" fill="none" stroke="${I}"/>` : ''}`;
+    if (d < 900 && d > 5) s += `<rect data-maat="deur" x="${(X + d * .22).toFixed(2)}" y="${(Y + k - d).toFixed(2)}" width="${(d * .45).toFixed(2)}" height="${d.toFixed(2)}" fill="#f4b03c" stroke="${I}" stroke-width="1.6"/>`;
+    if (i < 2) s += `<circle data-maat="kern" cx="${X}" cy="${Y}" r="${Math.max(1.5, k).toFixed(2)}" fill="${k < 1.5 ? I : '#7aa3d8'}" stroke="${I}" stroke-width="${Math.min(1.6, k).toFixed(2)}"/>`;
+    if (i === 1 && k < 3) s += `<path d="M${X - 46} ${Y}H${X - 8}m-8 -5l8 5l-8 5" fill="none" stroke="#8a5a00" stroke-width="2.5"/><text x="${X - 52}" y="${Y + 5}" font-size="15" font-weight="700" text-anchor="end" fill="#8a5a00">knikker</text>`;
+    return { svg: s + label(226, ['kern: 1 cm', 'deur: 2 meter', 'voetbalveld: 100 meter', 'atoom: 1 kilometer'][i]) + '</svg>', tekst: ZT[i] }; };
+  window.UitlegHulp.animaties['at-zoom'] = { duur: 22000, fasen: 4, naam: 'Uitzoomen van een knikker naar een deur, een voetbalveld en een cirkel van 1 kilometer', teken: zoomBeeld };
+  /* Theater: elf bezoekers vullen de rijen van voren naar achteren. */
+  const RIJ = [2, 8, 8], stoel = n => { const r = n < 2 ? 0 : n < 10 ? 1 : 2, k = n - [0, 2, 10][r]; return [180 + (k - (RIJ[r] - 1) / 2) * 34, 66 + r * 46]; };
+  const zaal = n => ({ toneel: ['blok', 180, 20, { b: 150, h: 22, k: 'grijs', t: 'toneel (de kern)' }], ...rij(18, i => ['s' + i, ['blok', ...stoel(i), { b: 28, h: 28, k: 'wit' }]]), ...rij(n, i => ['m' + i, ['bol', ...stoel(i), { r: 10, k: 2 }]]) });
+  zet('at-theater', maak({ naam: 'Een zaal met rijen van 2, 8 en 8 stoelen. Elf bezoekers gaan van voren naar achteren zitten.', hoog: 180, scenes: [
+    { tekst: 'Een zaal met 2 stoelen op de eerste rij. Op de tweede en derde rij staan er 8.', items: zaal(0) },
+    { tekst: 'De eerste 2 bezoekers gaan vooraan zitten. Die rij is vol.', items: zaal(2) },
+    { tekst: 'De volgende 8 vullen de tweede rij.', items: zaal(10) },
+    { tekst: 'Bezoeker 11 zit alleen op de derde rij. Dat is het ene elektron in de buitenste ring.', items: zaal(11) }
+  ] }));
+  /* Wip: het gewogen gemiddelde is het punt waar de wip in balans is. */
+  const X = c => 180 + (c - 6) * 52, wip = (n8, steun, k) => { const y = c => 110 + (X(c) - X(steun)) * k; return {
+    ...rij(5, i => ['t' + i, ['tekst', X(i + 4), 190, { t: String(i + 4) }]]), balk: ['lijn', X(3.6), y(3.6), { dx: X(8.4) - X(3.6), dy: y(8.4) - y(3.6), d: 5 }], steun: ['steun', X(steun), 113, {}],
+    vier: ['blok', X(4), y(4) - 16, { b: 30, h: 26, k: 2, t: '4' }], ...rij(n8, i => ['a' + i, ['blok', X(8), y(8) - 16 - i * 28, { b: 30, h: 26, k: 1, t: '8' }]]) }; };
+  zet('gam-wip', maak({ naam: 'Een wip met cijfers als blokken. Het steunpunt schuift naar het gemiddelde.', hoog: 200, soorten: { steun: () => '<path d="M0 0L16 52H-16Z" fill="#e5e8ee" stroke="#16233b" stroke-width="1.6"/>' }, scenes: [
+    { tekst: 'Eén 8 en één 4: de wip is in balans in het midden, bij 6.', items: wip(1, 6, 0) },
+    { tekst: 'Nu heb je drie keer een 8 en één keer een 4. Met het steunpunt op 6 zakt de kant van de 8.', items: wip(3, 6, .2) },
+    { tekst: 'Schuif het steunpunt naar 7. Nu is het in balans. Het gemiddelde ligt dichter bij het cijfer dat vaker voorkomt.', items: wip(3, 7, 0) }
+  ] }));
+  /* Plus en min strepen elkaar weg. Verzonnen atoom met 5 protonen. */
+  const fiche = (n, zicht) => ({ ...rij(5, i => ['p' + i, ['bol', 60 + i * 60, 60, { r: 19, k: 4, t: '+', m: 20 }]]), ...rij(5, i => ['m' + i, ['bol', 60 + i * 60, i < n ? 104 : 176, { r: 19, k: 2, t: '−', m: 20, o: i < n ? 1 : zicht }]]) });
+  zet('io-fiches', maak({ naam: 'Vijf plussen en vijf minnen in paren. Twee minnen gaan weg.', hoog: 206, scenes: [
+    { tekst: '5 protonen (+) en 5 elektronen (−). Elke plus heeft een min: samen 0.', items: { ...fiche(5, 1), t: ['tekst', 180, 26, { t: 'lading: 0' }] } },
+    { tekst: 'Twee elektronen gaan weg. De protonen blijven zitten.', items: { ...fiche(3, 1), t: ['tekst', 180, 26, { t: '5 plus, 3 min' }] } },
+    { tekst: 'Twee plussen hebben geen min meer. De lading is dus 2+. Er is min weggegaan, dus er blijft plus over.', items: { ...fiche(3, 0), k: ['blok', 270, 60, { b: 108, h: 50, k: 'none', streep: 1, rond: 12 }], t: ['tekst', 180, 26, { t: 'lading: 2+' }] } }
+  ] }));
+  /* Trap met 8 treden: de kortste weg naar 0 of 8. */
+  const tree = n => [38 + n * 36, 186 - n * 18], trap = (n, extra = {}) => ({ ...rij(9, i => ['b' + i, ['blok', tree(i)[0], (tree(i)[1] + 200) / 2, { b: 36, h: 200 - tree(i)[1], k: i === 0 || i === 8 ? 1 : 'grijs', rond: 0 }]]), ...rij(9, i => ['n' + i, ['tekst', tree(i)[0], 218, { t: String(i) }]]), man: ['mens', ...tree(n), { k: 2 }], ...extra });
+  zet('io-trap', maak({ naam: 'Een trap met treden van 0 tot 8. Een poppetje kiest de kortste weg.', hoog: 226, scenes: [
+    { tekst: 'Een trap met 8 treden. Alleen helemaal onderaan (0) of bovenaan (8) sta je goed. Je staat op tree 2.', items: trap(2) },
+    { tekst: 'Omlaag is 2 stappen, omhoog 6. Je gaat omlaag: 2 elektronen weg.', items: trap(0) },
+    { tekst: 'Een ander atoom begint op tree 6.', items: trap(6) },
+    { tekst: 'Nu is omhoog korter: 2 stappen. Er komen 2 elektronen bij.', items: trap(8) }
+  ] }));
+  /* Een zout breekt: na één plek schuiven staan gelijke ladingen tegenover elkaar. */
+  const laag = (r, dx, y) => rij(6, i => { const plus = (i + r) % 2 === 0; return [`i${r}${i}`, ['bol', 80 + i * 40 + dx, y, { r: plus ? 14 : 19, k: plus ? 4 : 2, t: plus ? '+' : '−', m: 18 }]]; });
+  zet('sz-barst', maak({ naam: 'Twee lagen ionen. De bovenste laag schuift één plek op en springt dan weg.', hoog: 200, scenes: [
+    { tekst: 'Twee lagen van een zout. Boven elke plus zit een min. Alles trekt elkaar aan.', items: { ...laag(0, 0, 90), ...laag(1, 0, 130) } },
+    { tekst: 'Iemand slaat ertegen. De bovenste laag schuift één plek op. Nu zit plus boven plus en min boven min.', items: { slag: ['pijl', 14, 90, { dx: 40, dy: 0 }], ...laag(0, 40, 90), ...laag(1, 0, 130) } },
+    { tekst: 'Gelijke ladingen duwen elkaar weg. De lagen laten los: het zout breekt.', items: { ...laag(0, 44, 46), ...laag(1, 0, 150) } }
+  ] }));
+  /* Capillair: de voorste pakt de wand, de rest komt mee. */
+  const keten = P => ({ wand: ['blok', 70, 110, { b: 24, h: 200, k: 'grijs', rond: 0 }], glas: ['tekst', 28, 112, { t: 'glas' }], ...rij(4, i => ['l' + i, ['lijn', P[i][0], P[i][1], { dx: P[i + 1][0] - P[i][0], dy: P[i + 1][1] - P[i][1], d: 4 }]]), ...rij(5, i => ['w' + i, ['bol', ...P[i], { r: 14, k: i ? 4 : 2, t: i ? '' : '1' }]]) });
+  zet('co-keten', maak({ naam: 'Vijf watermoleculen houden elkaar vast. De voorste klimt langs het glas en trekt de rest mee.', hoog: 220, scenes: [
+    { tekst: 'Watermoleculen houden elkaar vast, als kinderen hand in hand. Nummer 1 staat bij het glas.', items: keten([[97, 190], [135, 194], [173, 194], [211, 194], [249, 194]]) },
+    { tekst: 'Het glas trekt aan nummer 1. Die klimt een stukje omhoog. Dat is adhesie.', items: keten([[97, 146], [118, 176], [153, 190], [190, 194], [228, 194]]) },
+    { tekst: 'Nummer 1 laat de anderen niet los. De rest komt mee. Dat is cohesie.', items: keten([[97, 100], [100, 136], [116, 169], [147, 188], [184, 194]]) },
+    { tekst: 'Zo gaat het steeds verder, tot het water te zwaar wordt.', items: keten([[97, 40], [97, 77], [98, 114], [104, 151], [126, 181]]) }
+  ] }));
+  /* Spanning: dezelfde kracht op minder touwtjes. */
+  const TX = [150, 210, 90, 270], touw = n => ({ balk: ['blok', 180, 16, { b: 260, h: 16, k: 'grijs' }], ...rij(4, i => ['t' + i, ['lijn', TX[i], 24, { dx: 0, dy: i < n ? 106 : 34, d: 4 }]]), ...rij(n, i => ['f' + i, ['tekst', TX[i] + 6, 84, { t: 200 / n + ' N', a: 'start' }]]), last: ['blok', 180, 160, { b: 230, h: 60, k: 2, t: 'trekt met 200 N', m: 17 }] });
+  zet('spa-touwtjes', maak({ naam: 'Een blok hangt aan vier touwtjes, dan aan twee en dan aan één.', hoog: 200, scenes: [
+    { tekst: 'Een blok trekt met 200 N. Vier even dikke touwtjes verdelen dat: elk 50 N.', items: touw(4) },
+    { tekst: 'Twee touwtjes zijn door. De kracht is nog 200 N, maar elk touwtje krijgt nu 100 N.', items: touw(2) },
+    { tekst: 'Eén touwtje draagt alles: 200 N. Een draad met een kleine doorsnede heeft het dus zwaarder. De spanning is groter.', items: touw(1) }
+  ] }));
+}
 
 window.HULP_STOFFEN = {
   /* ---------- Stoffen: veilig werken ---------- */
@@ -480,6 +567,184 @@ window.HULP_STOFFEN = {
   'cn-verdunnen': {
     snap: `<p>Er is 4 g zout opgelost in 1 L water. De concentratie is 4 g/L. Je giet er 1 L water bij.</p>
 <ul><li>Zout: nog steeds <b>4 g</b>. Er kwam alleen water bij.</li><li>Volume: nu <b>2 L</b>.</li><li>Concentratie: 4 : 2 = 2 g/L.</li></ul>`
-  }
+  },
+  /* ---------- Atomen en ionen: elementen en verbindingen ---------- */
+  'sv-groepen': { geen: 'noemt de indeling; het verschil zelf staat bij Stoffen' },
+  'sv-scheiden': { geen: 'het verschil met ontleden komt bij de volgende stap' },
+  'sv-verbinding': {
+    snap: `<p>Scheiden en ontleden lijken op elkaar. Denk aan een doos met torentjes en losse blokjes.</p>
+<ul><li><b>Scheiden</b> is sorteren. De torentjes blijven heel.</li><li><b>Ontleden</b> is een torentje zelf uit elkaar halen. Dan krijg je iets nieuws.</li></ul><div data-uh-anim="sv-bouwsels"></div>`
+  },
+  'sv-element': {
+    snap: `<p>Tel de <b>soorten</b> atomen, niet het aantal. Een nieuwe hoofdletter is een nieuwe soort.</p>
+<ul><li>P₄: vier atomen, maar alleen P. Eén soort, dus een element.</li><li>C₃H₈O: C, H en O. Drie soorten, dus een verbinding.</li></ul>`
+  },
+  'sv-symbolen': { geen: 'één duidelijke regel met voorbeelden' }, 'sv-verder': { geen: 'overzicht van wat nog komt' },
+  /* ---------- Atomen en ionen: periodiek systeem ---------- */
+  'ps-systeem': { geen: NOEMT },
+  'ps-groepen': {
+    snap: `<p>Haal je groep en periode door elkaar? Denk aan een kalender.</p>
+<ul><li>Alle dinsdagen staan <b>onder elkaar</b>. Ze lijken op elkaar. Dat is een <b>groep</b>.</li><li>Een week loopt <b>van links naar rechts</b>. Dat is een <b>periode</b>.</li></ul><div data-uh-anim="ps-kalender"></div>`
+  },
+  'ps-metalen': { geen: NOEMT }, 'ps-eigenschappen-metaal': { geen: 'noemt drie eigenschappen; het beeld laat ze zien' },
+  'ps-eigenschappen-niet-metaal': {
+    meer: `<p>Er is één bekende uitzondering, en die zit in je etui. De stift van een potlood is van <b>grafiet</b>. Dat is koolstof, een niet-metaal. Toch geleidt grafiet stroom.</p>
+<p>In grafiet liggen de atomen in laagjes. Tussen die laagjes kunnen elektronen bewegen, bijna zoals in een metaal.</p>`
+  },
+  'ps-edelgassen': { geen: 'twijfelpunt over groep 2: eerst een besluit van JT (#2508)' },
+  'ps-tweeatomig': { geen: 'twijfelpunt over ozon: eerst een besluit van JT (#2508)' },
+  /* ---------- Atomen en ionen: atoommodel ---------- */
+  'at-kern': { geen: NOEMT }, 'at-wolk': { geen: 'één duidelijke regel; het tellen van ladingen komt terug bij Ionen' },
+  'at-leeg': {
+    snap: `<p>100 000 keer zo groot: hoeveel is dat? Maak in gedachten de kern zo groot als een <b>knikker</b> van 1 cm. Dan is het hele atoom <b>1 kilometer</b> breed.</p>
+<p>Reken maar na: 100 000 × 1 cm = 1 km.</p><div data-uh-anim="at-zoom"></div>`
+  },
+  'at-massa': { geen: 'de tabel zet de deeltjes al naast elkaar' },
+  'at-massagetal': {
+    snap: `<p>Er zijn twee getallen. Neem een atoom met 40 protonen en 50 neutronen.</p>
+<ul><li><b>Atoomnummer</b>: alleen de protonen. Dus 40.</li><li><b>Massagetal</b>: alles in de kern. Dus 40 + 50 = 90.</li></ul>
+<p>De 40 elektronen tel je bij geen van beide mee. Ze wegen bijna niets.</p>`
+  },
+  'at-neutronen': {
+    snap: `<p>Het is dezelfde som als deze: in een klas zitten 28 leerlingen. 13 zijn jongens. Hoeveel meisjes zijn er? 28 − 13 = 15.</p>
+<p>Het massagetal is de hele klas. Het atoomnummer is het aantal protonen. Wat overblijft, zijn de neutronen.</p>`,
+    voorkennis: [{ stap: 'at-massagetal', tekst: 'Het massagetal', waarom: 'Daar zie je wat je bij elkaar optelt.' }]
+  },
+  'at-atoommassa': {
+    snap: `<p>Denk aan een doos eieren. Er zitten er 12 in: dat is een <b>aantal</b>. De doos weegt 700 gram: dat is een <b>massa</b>.</p>
+<p>Zo is het ook bij een atoom. Het massagetal telt de deeltjes. De atoommassa zegt hoe zwaar ze samen zijn, in u.</p>`
+  },
+  'at-ringen': {
+    snap: `<p>De ringen vullen zich als een zaal met stoelen. Iedereen gaat zo ver mogelijk <b>vooraan</b> zitten. Op de eerste rij staan maar 2 stoelen, op de rijen erna 8.</p>
+<p>Pas als een rij vol is, begint de volgende.</p><div data-uh-anim="at-theater"></div>`
+  },
+  'at-argon': { geen: ZELFDE }, 'at-vol': { geen: 'één duidelijke regel; bij Ionen zie je wat ermee gebeurt' },
+  'at-3d': {
+    meer: `<p>Elektronen draaien niet echt in <b>rondjes</b>, zoals planeten om de zon. Je kunt nooit precies zeggen waar een elektron is. Je kunt alleen zeggen waar je het de meeste kans hebt om het te vinden.</p>
+<p>Daarom teken je soms ringen en soms een wolk. De ringen zijn handig om te tellen. De wolk lijkt meer op het echte atoom.</p>`
+  },
+  /* ---------- Atomen en ionen: isotopen ---------- */
+  'iso-wat': {
+    snap: `<p>Zet twee dezelfde fietsen naast elkaar. Aan één fiets hangt een volle tas. Het is nog steeds dezelfde <b>soort</b> fiets. Hij is alleen zwaarder.</p>
+<p>Die tas is als de extra neutronen. Het aantal protonen bepaalt welk element het is. Neutronen veranderen alleen de massa.</p>`
+  },
+  'iso-notatie': {
+    snap: `<p>Weet je niet welk getal boven hoort? Boven tel je <b>protonen en neutronen</b> samen. Onder tel je <b>alleen protonen</b>.</p>
+<p>Het bovenste getal is dus nooit kleiner dan het onderste. Staat het kleinste getal boven? Dan heb je ze omgedraaid.</p>`
+  },
+  'iso-neutronen': { geen: 'zelfde som als bij het atoommodel' },
+  'iso-chemie': {
+    meer: `<p>Hiermee kun je de leeftijd van een mummie meten. Planten nemen een heel klein beetje <b>koolstof-14</b> op, net zo makkelijk als gewone koolstof. Via het eten komt het ook in mensen.</p>
+<p>Na de dood komt er niets meer bij. Koolstof-14 valt langzaam uit elkaar: na ongeveer 5700 jaar is de helft weg. Hoe minder er over is, hoe ouder de mummie.</p>`
+  },
+  'iso-ander-element': { geen: 'de stap legt zelf het verschil uit' },
+  /* ---------- Atomen en ionen: gemiddelde atoommassa (havo/vwo) ---------- */
+  'gam-isotopenmassa': {
+    meer: `<p>Waar is die massa gebleven? Los van elkaar wegen 17 protonen, 18 neutronen en 17 elektronen samen ongeveer 35,29 u. Een atoom chloor-35 weegt 34,97 u. Dat is bijna 1% minder.</p>
+<p>Toen de kern ontstond, kwam er energie vrij. Volgens E = m · c² hoort daar massa bij. Dit heet het <b>massadefect</b>. Kerncentrales en de zon gebruiken dit verschil.</p>`
+  },
+  'gam-mengsel': { geen: 'het spectrum in beeld laat het zien' },
+  'gam-gewogen': {
+    snap: `<p>Je doet dit ook met je cijfers. Je haalt drie keer een 8 en één keer een 4. Je gemiddelde is dan niet 6, het midden van 8 en 4.</p>
+<p class="uh-som">0,75 × 8 + 0,25 × 4 = 7</p><p>De 8 komt vaker voor en trekt het gemiddelde naar zich toe.</p><div data-uh-anim="gam-wip"></div>`
+  },
+  'gam-piek': { geen: ZELFDE },
+  'gam-terug': {
+    snap: `<p>Kijk <b>hoe ver</b> het gemiddelde van de lichtste isotoop af ligt. Verzonnen element: isotopen van 20,0 u en 22,0 u, gemiddeld 20,5 u.</p>
+<ol><li>Tussen de isotopen zit 2,0 u.</li><li>Het gemiddelde ligt 0,5 u boven de lichtste.</li><li>0,5 : 2,0 = 0,25. Dus 25% is de zware en 75% de lichte isotoop.</li></ol>`,
+    voorkennis: [{ stap: 'gam-gewogen', tekst: 'Een gewogen gemiddelde', waarom: 'Daar reken je dezelfde som de andere kant op.' }]
+  },
+  /* ---------- Atomen en ionen: ionen ---------- */
+  'io-elektronen': { geen: 'het beeld laat het zien; het tellen komt bij de volgende stap' },
+  'io-positief': {
+    snap: `<p>Er gaat iets <b>weg</b>, en toch wordt het <b>plus</b>. Hoe kan dat? Een elektron is negatief. Haal je min weg, dan blijft er plus over.</p>
+<p>Streep in gedachten elke plus weg tegen een min. Wat overblijft, is de lading.</p><div data-uh-anim="io-fiches"></div>`
+  },
+  'io-negatief': { geen: 'zelfde telling als de vorige stap, de andere kant op' },
+  'io-groep': {
+    snap: `<p>Je hoeft de ladingen niet los te leren. Een atoom wil een volle buitenste ring en kiest de <b>kortste weg</b>: een paar elektronen weg, of een paar erbij tot 8.</p>
+<p>De groep vertelt hoeveel elektronen er in de buitenste ring zitten.</p><div data-uh-anim="io-trap"></div>`,
+    voorkennis: [{ stap: 'at-vol', tekst: 'De buitenste ring wil vol', waarom: 'Daar lees je waarom 8 zo belangrijk is.' }]
+  },
+  'io-romeins': {
+    snap: `<p>Het Romeinse cijfer zegt <b>niet</b> hoeveel ionen er zijn. Het zegt welke <b>lading</b> één ion heeft.</p>
+<p>Neem kobalt(III). Dat is één kobaltion met lading 3+: Co³⁺. Het zijn dus geen drie kobaltionen.</p>`
+  },
+  'io-samengesteld': {
+    snap: `<p>Kijk goed waar een cijfer staat. Een klein cijfer <b>onder</b> telt atomen. Het cijfer <b>rechtsboven</b> is de lading.</p>
+<p>Die lading hoort bij het hele groepje. Het is als de punten van een voetbalteam. Die zijn van het team, niet van één speler.</p>`
+  },
+  'io-zout': { geen: 'het beeld laat het elektron overspringen' },
+  /* ---------- Atomen en ionen: soorten stoffen ---------- */
+  'sz-drie': { geen: NOEMT }, 'sz-kleuren': { geen: EEN },
+  'sz-zout': {
+    snap: `<p>Waarom is NH₄Cl een zout? Er zit geen metaal in. Het groepje NH₄ heeft samen een <b>pluslading</b>: NH₄⁺. Het neemt de plaats in van een metaalion.</p>
+<p>Zoek dus niet alleen naar een metaal. Begint de formule met NH₄, dan is het ook een zout.</p>`,
+    voorkennis: [{ stap: 'io-samengesteld', tekst: 'Samengestelde ionen', waarom: 'Daar zie je welke groepjes samen een lading hebben.' }]
+  },
+  'sz-moleculair': { geen: EEN }, 'sz-metaal': { geen: EEN }, 'sz-vrije-elektronen': { geen: 'het 3D-beeld laat de vrije elektronen zien' },
+  'sz-delen': {
+    snap: `<p>Hoe kan één elektron voor <b>twee</b> atomen meetellen? Denk aan twee huisgenoten met samen één televisie. Vraag je het aan de een, dan zegt hij: <i>ik heb een tv</i>. De ander zegt dat ook.</p>
+<p>Er is maar één tv, maar allebei hebben ze er wat aan. Zo telt een gedeeld paar bij beide atomen mee.</p>`
+  },
+  'sz-water-chloor': { geen: ZELFDE }, 'sz-moleculen-3d': { geen: 'het 3D-beeld laat het zien' }, 'sz-geven': { geen: 'zelfde overgang als bij Ionen; het beeld laat het zien' }, 'sz-twee-elektronen': { geen: ZELFDE },
+  'sz-rooster': {
+    meer: `<p>Een lepel kun je buigen. Een korrel zout <b>breekt</b>. Toch zitten in allebei de deeltjes stevig vast.</p>
+<p>In een metaal kunnen de lagen langs elkaar schuiven; de vrije elektronen houden alles bij elkaar. Schuift een laag in een zout één plek op, dan komt plus naast plus. Die duwen elkaar weg.</p><div data-uh-anim="sz-barst"></div>`
+  },
+  'sz-verschil': { geen: 'overzicht in een tabel' }, 'sz-naam': { geen: 'verwijst naar Formules en namen; daar staat de uitleg' },
+  /* ---------- Materiaaleigenschappen: cohesie en adhesie ---------- */
+  'co-aantrekken': { geen: 'twee begrippen met een ezelsbruggetje; de voorbeelden volgen' },
+  'co-druppels': {
+    meer: `<p>Leg een paperclip heel voorzichtig <b>plat</b> op water. Hij blijft liggen, terwijl metaal zou moeten zinken.</p>
+<p>De watermoleculen aan het oppervlak trekken elkaar aan. Samen vormen ze een soort strak vel. De paperclip maakt er een kuiltje in, maar komt er niet doorheen. Met een druppel afwasmiddel zinkt hij meteen.</p>`
+  },
+  'co-hol': {
+    snap: `<p>Zie het als <b>touwtrekken</b> om de watermoleculen aan de rand. Aan de ene kant trekt het glas. Aan de andere kant trekt de rest van het water.</p>
+<p>Wint de wand, dan kruipt de rand omhoog. Winnen de eigen moleculen, dan trekt de vloeistof zich juist terug.</p>`
+  },
+  'co-kwik': { geen: 'het tegendeel van de vorige stap; het beeld laat het zien' },
+  'co-capillair': {
+    snap: `<p>Water dat vanzelf omhoog gaat, lijkt vreemd. Er zijn twee helpers. Het <b>glas</b> trekt de voorste moleculen omhoog. Die laten hun <b>buren</b> niet los.</p>
+<p>In een dun buisje zit weinig water. Er hoeft dus minder gewicht mee omhoog.</p><div data-uh-anim="co-keten"></div>`,
+    meer: `<p>Een hoge boom redt het hier niet mee. In zijn dunne vaten komt het water zo nog geen <b>meter</b> hoog. De top zit soms op 30 meter.</p>
+<p>De bladeren doen de rest. Daar verdampt water. Door de cohesie trekt elk molecuul dat verdwijnt het volgende omhoog. Zo hangt er één lange draad water van de wortel tot het blad.</p>`
+  },
+  /* ---------- Materiaaleigenschappen: rek (havo/vwo) ---------- */
+  'rek-verlenging': { geen: 'één aftreksom' },
+  'rek-relatief': {
+    snap: `<p>Waarom deel je door de beginlengte? Twee elastieken worden allebei 10 cm langer.</p>
+<ul><li>Het ene was 20 cm: 10 / 20 = 0,50. Dat is flink uitgerekt.</li><li>Het andere was 200 cm: 10 / 200 = 0,050. Dat merk je amper.</li></ul>
+<p>Met de rek kun je ze eerlijk vergelijken.</p>`
+  },
+  'rek-procent': { geen: EEN },
+  'rek-andersom': {
+    snap: `<p>Het gaat vaak mis bij kleine percentages. Procent betekent <b>gedeeld door 100</b>, ook als het getal al kleiner is dan 1.</p>
+<ul><li>3% = 3 / 100 = 0,03</li><li>0,3% = 0,3 / 100 = 0,003</li></ul>
+<p>Vul in de formule altijd dit decimale getal in, nooit het percentage.</p>`
+  },
+  /* ---------- Materiaaleigenschappen: spanning (havo/vwo) ---------- */
+  'spa-draad': { geen: 'stelt de vraag en noemt de gegevens' }, 'spa-kracht': { geen: EEN },
+  'spa-doorsnede': {
+    snap: `<p>Doe het in een vaste volgorde. Voorbeeld: d = 4,0 mm.</p>
+<ol><li>Halveer: r = 2,0 mm.</li><li>Reken om naar meter: r = 2,0·10⁻³ m.</li><li>Kwadrateer en doe × π: A = π · (2,0·10⁻³)² = 1,3·10⁻⁵ m².</li></ol>
+<p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>`
+  },
+  'spa-spanning': {
+    snap: `<p>De kracht zegt niet genoeg. Het gaat erom hoeveel materiaal die kracht moet <b>dragen</b>. Zie een draad als een bundel dunne touwtjes. Een dikke draad heeft er veel. Dan krijgt elk touwtje maar een klein deel.</p><div data-uh-anim="spa-touwtjes"></div>`
+  },
+  'spa-breekt': { geen: 'vergelijkt alleen twee getallen' },
+  /* ---------- Materiaaleigenschappen: elasticiteitsmodulus (havo/vwo) ---------- */
+  'emod-wat': {
+    snap: `<p>Stijf is niet hetzelfde als <b>sterk</b>.</p>
+<ul><li><b>Stijf</b> (grote E): het rekt bijna niet uit.</li><li><b>Sterk</b> (grote treksterkte): het breekt niet snel.</li></ul>
+<p>Een elastiek is niet stijf: E is klein. Glas is wel stijf, maar het breekt snel. E vertelt je dus niets over breken.</p>`
+  },
+  'emod-draad': { geen: 'stelt de vraag en noemt de gegevens' },
+  'emod-rek': {
+    snap: `<p>Twijfel je bij het ombouwen? Probeer het eerst met <b>makkelijke getallen</b>. Neem 3 = 12 / 4. Dan geldt ook 4 = 12 / 3.</p>
+<p>De 3 en de 4 wisselen van plaats. De 12 blijft boven staan. Bij E = σ / ε gaat het precies zo: E en ε wisselen, σ blijft boven.</p>`
+  },
+  'emod-verlenging': { geen: 'zelfde formule als bij Rek' }, 'emod-welk-metaal': { geen: 'één keer invullen en opzoeken' }
 };
 })();
