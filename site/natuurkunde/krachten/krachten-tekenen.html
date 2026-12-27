@@ -313,6 +313,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
           <li>De <b>lengte</b> laat zien hoe groot de kracht is. De krachtenschaal zegt hoeveel newton 1 cm is. Kracht meet je in <b>newton</b> (N); het symbool is F.</li>
           <li>Extra: de lijn waarop de pijl ligt, heet de <b>werklijn</b>. Waarheen de pijlpunt wijst, noemen sommige boeken de <b>zin</b>.</li>
         </ul>
+        <div data-hulp="pijl"></div>
         <h3>Krachten herkennen</h3>
         <ul>
           <li>Een kracht kun je niet zien. Je ziet wel wat hij doet: de <b>snelheid</b> verandert, de <b>bewegingsrichting</b> verandert of de <b>vorm</b> verandert.</li>
@@ -320,6 +321,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
           <li>Twee magneten: een noordpool en een zuidpool trekken elkaar aan. Twee gelijke polen stoten elkaar af. Bij elektrische lading: + en − trekken elkaar aan, gelijke ladingen stoten elkaar af.</li>
           <li>Hangt of staat een voorwerp stil, dan houdt een andere kracht de zwaartekracht in evenwicht. Die kracht ontstaat doordat iets wordt uitgerekt (veer, touw) of ingedrukt (tafel, vloer).</li>
         </ul>
+        <div data-hulp="herkennen"></div>
         <h3>Waar begint de pijl?</h3>
         <ul>
           <li>Zwaartekracht: in het zwaartepunt Z. Bij een rechte balk met gelijkmatige massaverdeling ligt Z in het midden. Bij andere voorwerpen hoeft dat niet zo te zijn.</li>
@@ -327,7 +329,8 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
           <li>Opwaartse kracht: in het drukkingspunt D, het midden van de verplaatste vloeistof. Dat hoeft niet het zwaartepunt van het voorwerp te zijn.</li>
           <li>Normaalkracht: in deze symmetrische situaties midden op het contactvlak. In andere situaties kan de plaats van de resulterende normaalkracht anders zijn.</li>
         </ul>
-        <h3>Van kracht naar moment</h3><p>Een kracht kan ook een draaiend effect hebben. Daarvoor is de afstand van het draaipunt tot de werklijn van belang. Oefen het verlengen van de werklijn en het tekenen van de loodrechte arm in <a href="../hefbomen-katrollen.html">Hefbomen en katrollen</a>.</p><h3>Rekenen</h3>
+        <div data-hulp="beginpunt"></div>
+        <h3>Van kracht naar moment</h3><p>Een kracht kan ook een draaiend effect hebben. Daarvoor is de afstand van het draaipunt tot de werklijn van belang. Oefen het verlengen van de werklijn en het tekenen van de loodrechte arm in <a href="../hefbomen-katrollen.html">Hefbomen en katrollen</a>.</p><div data-hulp="moment"></div><h3>Rekenen</h3>
         <ul>
           <li>Zwaartekracht: F = m × g. Met g = 10 N/kg en de massa in kg.</li>
           <li>Lengte van de pijl = kracht ÷ krachtenschaal.</li>
@@ -336,9 +339,11 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
             Je deelt beide getallen door hetzelfde: 70 ÷ 20 = 3,5. De pijl wordt 3,5 cm.</li>
           <li>Kies je zelf de schaal? Kies een rond getal waarbij de pijl niet te kort en niet te lang wordt, bijvoorbeeld tussen 1,5 cm en 7 cm.</li>
         </ul>
+        <div data-hulp="rekenen"></div>
         </div></details>
         <h3>Stap voor stap</h3>
         <p>Klik op Afspelen of op Stap voor stap. De pijl wordt dan in de tekening voorgedaan.</p>
+        <div data-hulp="voordoen"></div>
       </div>
 
       <div class="theorie" id="blokVrij" hidden>
@@ -1574,6 +1579,15 @@ window.KT={start:startRonde,ronde:function(){return R},optellen:Optellen,nieuweS
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
+<script type="module">/* Hulpknoppen onder elk stuk van de samenvatting (krachten-tekenen-uitleghulp.js, LABSTIJL.md §7a). */
+import "../../gedeeld/uitleghulp.js";import {HULP} from "./krachten-tekenen-uitleghulp.js";
+const vakken=[...document.querySelectorAll('#blokUitleg [data-hulp]')];
+vakken.forEach((el,i)=>{el.innerHTML=UitlegHulp.html(el.dataset.hulp,HULP,{groep:el.dataset.hulp,laatste:i===vakken.length-1});});
+UitlegHulp.koppel({});
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&KT.S.demo&&KT.S.demo.auto&&!OefenlabAnimatie.paused)document.getElementById('afspelen').click();});
+const terug=UitlegHulp.hervat(),el=vakken.find(x=>x.dataset.hulp===terug);
+if(el){dispatchEvent(new Event('keydown'));KT.modus('uitleg');document.getElementById('samenvatting').open=true;el.scrollIntoView({block:'center'});}
+</script>
 <script src="../../terug.js" defer></script>
 <script type="module" src="../../gedeeld/ruimte-apps.js" data-ruimte-app="kracht"></script>
 </body>

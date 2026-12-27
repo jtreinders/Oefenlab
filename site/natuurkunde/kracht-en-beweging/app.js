@@ -2,6 +2,8 @@
    Labstijl: Oefenen (leerpad) · Vrij proberen · Uitleg. Zes animaties:
    rit (voortstuwen en tegenwerken), trek (F = m · a), puck (traagheid en richting),
    arbeid (W = F · s), val (twee ballen, E_z en E_k) en pijp (skateboarder in een halfpipe). */
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {voertuigDefs, teken, wielHoek, omgeving, MATEN} from '../../gedeeld/voertuigen.js';
 import * as M from './model.js';
 
@@ -1017,20 +1019,20 @@ function renderVrij() {
    UITLEG – stap voor stap, het beeld speelt mee
    ===================================================================== */
 const WALK = [
-  {t: '1. Voortstuwen en tegenwerken', p: 'Een fietser trapt: de <b>aandrijfkracht</b> (voortstuwende kracht) duwt hem vooruit. Zodra hij rijdt, werken er ook <b>tegenwerkende krachten</b>: de <b>luchtwrijving</b> en de <b>rolwrijving</b>.', b: ['rit', {vt: 'fietser', Fa: 40}]},
-  {t: '2. Luchtwrijving en stroomlijnen', p: 'De luchtwrijving ontstaat doordat je de lucht voor je opzij moet duwen. Hoe sneller je gaat, hoe groter de luchtwrijving. Je maakt hem kleiner door te <b>stroomlijnen</b>: gebukt zitten, geen dakkoffer, een spoiler op de vrachtwagen.', b: ['rit', {vt: 'fietser', strak: true, Fa: 40}]},
-  {t: '3. Rolwrijving', p: 'De rolwrijving ontstaat doordat de banden en de weg vervormen. Je maakt hem kleiner met <b>hard opgepompte banden</b> en een <b>glad wegdek</b>. Kijk: met zachte banden op klinkers is de paarse pijl veel langer.', b: ['rit', {vt: 'auto', banden: 'zacht', weg: 'klinker', Fa: 700}]},
-  {t: '4. De nettokracht bepaalt de beweging', p: 'Tel alle krachten samen: dat is de <b>nettokracht</b> (resultante). <div class="drie"><div><b>in de bewegingsrichting</b><br>versneld</div><div><b>0 N</b><br>constante snelheid</div><div><b>tegen de bewegingsrichting</b><br>vertraagd</div></div>Kijk: de luchtwrijving groeit tot hij samen met de rolwrijving even groot is als de aandrijfkracht. Dan rijdt de auto met constante snelheid.', b: ['rit', {vt: 'auto', Fa: 1200, v: 25}], tempo: 4},
-  {t: '5. Traagheid', p: 'Een voorwerp met een grote massa heeft een grote <b>traagheid</b>: het is moeilijk in beweging te krijgen, af te remmen en van richting te veranderen. Met dezelfde kracht trekt de auto veel sneller op dan de vrachtwagen.', b: ['trek', {}]},
-  {t: '6. F = m · a', p: '<span class="formule">F = m · a</span><br>F is de nettokracht in N, m de massa in kg en a de versnelling (of vertraging) in m/s². Bij afremmen met dezelfde remkracht: de auto staat snel stil, de vrachtwagen rolt nog lang door.', b: ['trek', {modus: 'afremmen', F: 9000}]},
-  {t: '7. Van richting veranderen', p: 'Zonder nettokracht gaat de puck rechtdoor met constante snelheid. Een kracht <b>in</b> de bewegingsrichting maakt hem sneller, een kracht <b>tegen</b> de bewegingsrichting langzamer. Een kracht <b>van opzij</b> laat hem van richting veranderen.', b: ['puck', {x: 90, y: 250, script: [[.2, 1, 0], [1.6, 0, -1], [3.2, -1, 0]]}]},
-  {t: '8. Arbeid: W = F · s', p: '<span class="formule">W = F · s</span><br>De <b>arbeid</b> W in joule (J) is de kracht F in N keer de afgelegde afstand s in m. 1 J = 1 Nm. Bij hijsen met constante snelheid is de hijskracht gelijk aan de zwaartekracht: F = m · g.', b: ['arbeid', {soort: 'kraan', m: 600, h: 12}], tempo: 2},
-  {t: '9. Zwaarte-energie en bewegingsenergie', p: '<span class="formule">E<sub>z</sub> = m · g · h</span> <span class="formule">E<sub>k</sub> = ½ · m · v²</span><br>Tijdens het vallen neemt de zwaarte-energie af en de bewegingsenergie toe. De zware bal heeft tien keer zoveel energie, maar beide ballen zijn even snel!', b: ['val', {m1: .5, m2: 5, h: 20}]},
-  {t: '10. Energie blijft behouden', p: 'Zonder wrijving geldt: <b>zwaarte-energie op het hoogste punt = bewegingsenergie op het laagste punt</b>. Daarmee bereken je de snelheid onderin: m · g · h = ½ · m · v². De skateboarder komt aan de andere kant weer even hoog. Met wrijving wordt een deel warmte en komt hij steeds minder hoog.', b: ['pijp', {h: 3, m: 50}]},
+  {id: 'voortstuwen', t: '1. Voortstuwen en tegenwerken', p: 'Een fietser trapt: de <b>aandrijfkracht</b> (voortstuwende kracht) duwt hem vooruit. Zodra hij rijdt, werken er ook <b>tegenwerkende krachten</b>: de <b>luchtwrijving</b> en de <b>rolwrijving</b>.', b: ['rit', {vt: 'fietser', Fa: 40}]},
+  {id: 'luchtwrijving', t: '2. Luchtwrijving en stroomlijnen', p: 'De luchtwrijving ontstaat doordat je de lucht voor je opzij moet duwen. Hoe sneller je gaat, hoe groter de luchtwrijving. Je maakt hem kleiner door te <b>stroomlijnen</b>: gebukt zitten, geen dakkoffer, een spoiler op de vrachtwagen.', b: ['rit', {vt: 'fietser', strak: true, Fa: 40}]},
+  {id: 'rolwrijving', t: '3. Rolwrijving', p: 'De rolwrijving ontstaat doordat de banden en de weg vervormen. Je maakt hem kleiner met <b>hard opgepompte banden</b> en een <b>glad wegdek</b>. Kijk: met zachte banden op klinkers is de paarse pijl veel langer.', b: ['rit', {vt: 'auto', banden: 'zacht', weg: 'klinker', Fa: 700}]},
+  {id: 'nettokracht', t: '4. De nettokracht bepaalt de beweging', p: 'Tel alle krachten samen: dat is de <b>nettokracht</b> (resultante). <div class="drie"><div><b>in de bewegingsrichting</b><br>versneld</div><div><b>0 N</b><br>constante snelheid</div><div><b>tegen de bewegingsrichting</b><br>vertraagd</div></div>Kijk: de luchtwrijving groeit tot hij samen met de rolwrijving even groot is als de aandrijfkracht. Dan rijdt de auto met constante snelheid.', b: ['rit', {vt: 'auto', Fa: 1200, v: 25}], tempo: 4},
+  {id: 'traagheid', t: '5. Traagheid', p: 'Een voorwerp met een grote massa heeft een grote <b>traagheid</b>: het is moeilijk in beweging te krijgen, af te remmen en van richting te veranderen. Met dezelfde kracht trekt de auto veel sneller op dan de vrachtwagen.', b: ['trek', {}]},
+  {id: 'fma', t: '6. F = m · a', p: '<span class="formule">F = m · a</span><br>F is de nettokracht in N, m de massa in kg en a de versnelling (of vertraging) in m/s². Bij afremmen met dezelfde remkracht: de auto staat snel stil, de vrachtwagen rolt nog lang door.', b: ['trek', {modus: 'afremmen', F: 9000}]},
+  {id: 'richting', t: '7. Van richting veranderen', p: 'Zonder nettokracht gaat de puck rechtdoor met constante snelheid. Een kracht <b>in</b> de bewegingsrichting maakt hem sneller, een kracht <b>tegen</b> de bewegingsrichting langzamer. Een kracht <b>van opzij</b> laat hem van richting veranderen.', b: ['puck', {x: 90, y: 250, script: [[.2, 1, 0], [1.6, 0, -1], [3.2, -1, 0]]}]},
+  {id: 'arbeid', t: '8. Arbeid: W = F · s', p: '<span class="formule">W = F · s</span><br>De <b>arbeid</b> W in joule (J) is de kracht F in N keer de afgelegde afstand s in m. 1 J = 1 Nm. Bij hijsen met constante snelheid is de hijskracht gelijk aan de zwaartekracht: F = m · g.', b: ['arbeid', {soort: 'kraan', m: 600, h: 12}], tempo: 2},
+  {id: 'energie', t: '9. Zwaarte-energie en bewegingsenergie', p: '<span class="formule">E<sub>z</sub> = m · g · h</span> <span class="formule">E<sub>k</sub> = ½ · m · v²</span><br>Tijdens het vallen neemt de zwaarte-energie af en de bewegingsenergie toe. De zware bal heeft tien keer zoveel energie, maar beide ballen zijn even snel!', b: ['val', {m1: .5, m2: 5, h: 20}]},
+  {id: 'behoud', t: '10. Energie blijft behouden', p: 'Zonder wrijving geldt: <b>zwaarte-energie op het hoogste punt = bewegingsenergie op het laagste punt</b>. Daarmee bereken je de snelheid onderin: m · g · h = ½ · m · v². De skateboarder komt aan de andere kant weer even hoog. Met wrijving wordt een deel warmte en komt hij steeds minder hoog.', b: ['pijp', {h: 3, m: 50}]},
 ];
 WALK.push(
-  {vwo: true, t: 'Vwo 3: vrije val', p: 'Zonder luchtwrijving werkt alleen de zwaartekracht. Dan geldt voor elk voorwerp <span class="formule">a = g = 9,8 m/s²</span>. Zwaar en licht vallen even snel: de zware bal krijgt meer zwaartekracht, maar heeft ook meer massa. Mét luchtwrijving wordt de versnelling kleiner, tot de luchtwrijving even groot is als de zwaartekracht. Dan valt het voorwerp met constante snelheid.', b: ['val', {m1: .5, m2: 5, h: 45, g: 9.8, lucht: true}]},
-  {vwo: true, t: 'Vwo 3: luchtwrijving, actie en reactie', p: 'De luchtwrijving groeit met v²: twee keer zo snel geeft vier keer zoveel luchtwrijving. Verdieping: <span class="formule">F = ½ · c<sub>w</sub> · ρ · A · v²</span>. Bij de topsnelheid is de aandrijfkracht even groot als alle wrijving samen.<br><b>Derde wet van Newton:</b> duwt A op B, dan duwt B even hard terug op A. Je voet duwt de grond naar achteren; de grond duwt jou naar voren. Actie en reactie werken op verschillende voorwerpen en heffen elkaar dus niet op.', b: ['rit', {vt: 'auto'}]});
+  {id: 'vrije-val', vwo: true, t: 'Vwo 3: vrije val', p: 'Zonder luchtwrijving werkt alleen de zwaartekracht. Dan geldt voor elk voorwerp <span class="formule">a = g = 9,8 m/s²</span>. Zwaar en licht vallen even snel: de zware bal krijgt meer zwaartekracht, maar heeft ook meer massa. Mét luchtwrijving wordt de versnelling kleiner, tot de luchtwrijving even groot is als de zwaartekracht. Dan valt het voorwerp met constante snelheid.', b: ['val', {m1: .5, m2: 5, h: 45, g: 9.8, lucht: true}]},
+  {id: 'newton3', vwo: true, t: 'Vwo 3: luchtwrijving, actie en reactie', p: 'De luchtwrijving groeit met v²: twee keer zo snel geeft vier keer zoveel luchtwrijving. Verdieping: <span class="formule">F = ½ · c<sub>w</sub> · ρ · A · v²</span>. Bij de topsnelheid is de aandrijfkracht even groot als alle wrijving samen.<br><b>Derde wet van Newton:</b> duwt A op B, dan duwt B even hard terug op A. Je voet duwt de grond naar achteren; de grond duwt jou naar voren. Actie en reactie werken op verschillende voorwerpen en heffen elkaar dus niet op.', b: ['rit', {vt: 'auto'}]});
 const WL = () => VWO ? WALK : WALK.filter(w => !w.vwo);
 let W = 0, speelAlles = null;
 function renderUitleg() {
@@ -1038,14 +1040,18 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WL().length}<span class="wdots">${WL().map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WL().length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WL().length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>De formules</h2><p><span class="formule">F = m · a</span> <span class="formule">W = F · s</span> <span class="formule">E<sub>z</sub> = m · g · h</span> <span class="formule">E<sub>k</sub> = ½ · m · v²</span></p><p class="small">F in N · m in kg · a in m/s² · s en h in m · v in m/s · W en E in J · g = 9,8 N/kg (in opgaven soms 10 N/kg)</p></section>`;
   const ga = i => { clearTimeout(speelAlles); W = i; const x = WL()[W]; zet(x.b[0], x.b[1]); tempo = x.tempo || 1; $('#tempo').value = String(tempo); caption(x.t.replace(/^\d+\. /, ''), 'Het beeld speelt mee.'); renderUitleg(); speel(true); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WL().length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 11000); }; door(); };
+  UitlegHulp.koppel({gaNaar: id => { const i = WL().findIndex(x => x.id === id); if (i >= 0) ga(i); }});
   if (!D || D.key !== w.b[0] || D.o !== w.b[1]) { zet(w.b[0], w.b[1]); speel(true); }
 }
+/* Afspelen stopt zodra je een hulpknop opent: dan kun je rustig lezen. */
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelAlles); });
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' && W < WL().length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click(); });
 
@@ -1066,6 +1072,8 @@ document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
 const hh = /^#niveau(\d+)$/.exec(location.hash || '');
 let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
 zetNiv((hh && +hh[1] > 10) || /^vwo/.test(qn) ? 'vwo' : (qn === 'tl' || qn === 'vmbo' ? 'tl' : lees('niveau', 'tl')), false);
-const tabUrl = new URLSearchParams(location.search).get('tab');
-if (hh && LEVELS.some(l => l.id === +hh[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+hh[1]); }
+let tabUrl = new URLSearchParams(location.search).get('tab');
+const terugId = UitlegHulp.hervat();   // terug van een ander lab, bij dezelfde stap (één keer lezen: hervat() wist zichzelf)
+if (terugId && WALK.some(x => x.id === terugId)) { if (WALK.find(x => x.id === terugId).vwo && !VWO) zetNiv('vwo', false); W = WL().findIndex(x => x.id === terugId); tabUrl = 'uitleg'; }
+if (tabUrl !== 'uitleg' && hh && LEVELS.some(l => l.id === +hh[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+hh[1]); }
 else { if (tabUrl && ['oefen', 'vrij', 'uitleg'].includes(tabUrl)) { TAB = tabUrl; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); } render(); }
