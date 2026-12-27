@@ -44,16 +44,16 @@ const wisselen = animatie('Tien briefjes van 10 worden gewisseld voor één brie
 
 // ---- Vergelijken: 890 en 908 euro ----
 const S = .36, X = 66;
-const balk = (naam, y, honderden, rest, restKleur, f = {}) => [
+const balk = (naam, y, honderden, rest, f = {}) => [
  ...reeks(honderden).map(i => ({soort:'stuk', id:`${naam}${i}`, x:X + i * 100 * S, y, b:100 * S, h:44, kleur:1, ...(f.nieuw ? {begin:{x:X + i * 100 * S - 14, zicht:0}, fase:beurt(i, 9)} : {}), ...(f.dof ? {kleur:i < 8 ? .3 : 1} : {})})),
- ...(rest ? [{soort:'stuk', id:naam + 'r', x:X + honderden * 100 * S, y, b:rest * S, h:44, kleur:restKleur, begin:{b:0, zicht:1}}] : [])];
+ ...(rest ? [{soort:'stuk', id:naam + 'r', x:X + honderden * 100 * S, y, b:rest * S, h:44, kleur:1, tint:2, begin:{b:0, zicht:1}}] : [])];
 const prijs = [tekst('pa', 32, 66, '890', {grootte:26}), tekst('pb', 32, 146, '908', {grootte:26})];
 const laptops = animatie('Twee prijzen als balken: 890 en 908 euro.', [
  {tekst:'Welke laptop is duurder: 890 of 908 euro? In allebei zit een 9.', items:prijs},
- {tekst:'Leg eerst de honderdjes neer: 8 en 9.', items:[...prijs, ...balk('a', 36, 8, 0, 0, {nieuw:true}), ...balk('b', 116, 9, 0, 0, {nieuw:true})]},
- {tekst:'908 heeft al een honderdje meer.', items:[...prijs, ...balk('a', 36, 8, 0, 0, {dof:true}), ...balk('b', 116, 9, 0, 0, {dof:true}), {soort:'kader', id:'k', x:X + 800 * S - 3, y:110, b:100 * S + 6, h:56}]},
- {tekst:'De 9 in 890 is maar 9 tientjes: 90 euro. Dat past niet over een heel honderdje.', items:[...prijs, ...balk('a', 36, 8, 90, 0), ...balk('b', 116, 9, 0, 0), tekst('r', X + 845 * S, 28, '90', {grootte:20, nadruk:true}), {soort:'lijnstuk', id:'l', x1:X + 900 * S, x2:X + 900 * S, y1:30, y2:172}]},
- {tekst:'908 heeft ook nog 8 losse euro’s. Dus 908 is meer dan 890.', items:[...prijs, ...balk('a', 36, 8, 90, 0), ...balk('b', 116, 9, 8, 0), tekst('s', 200, 216, '908 > 890', {grootte:32, nadruk:true})]}
+ {tekst:'Leg eerst de honderdjes neer: 8 en 9.', items:[...prijs, ...balk('a', 36, 8, 0, {nieuw:true}), ...balk('b', 116, 9, 0, {nieuw:true})]},
+ {tekst:'908 heeft al een honderdje meer.', items:[...prijs, ...balk('a', 36, 8, 0, {dof:true}), ...balk('b', 116, 9, 0, {dof:true}), {soort:'kader', id:'k', x:X + 800 * S - 3, y:110, b:100 * S + 6, h:56}]},
+ {tekst:'De 9 in 890 is maar 9 tientjes: 90 euro. Dat past niet over een heel honderdje.', items:[...prijs, ...balk('a', 36, 8, 90), ...balk('b', 116, 9, 0), tekst('r', X + 845 * S, 28, '90', {grootte:18, vlak:2}), {soort:'lijnstuk', id:'l', x1:X + 900 * S, x2:X + 900 * S, y1:30, y2:172}]},
+ {tekst:'908 heeft ook nog 8 losse euro’s. Dus 908 is meer dan 890.', items:[...prijs, ...balk('a', 36, 8, 90), ...balk('b', 116, 9, 8), tekst('s', 200, 216, '908 > 890', {grootte:32, nadruk:true})]}
 ]);
 
 // ---- Getallenlijn: 5 streepjes, 4 sprongen ----

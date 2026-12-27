@@ -97,6 +97,9 @@ staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem 
 - **Som en beeld horen bij elkaar.** Laat zien welk getal bij welk stuk hoort en wat er in de som verandert als het beeld verandert.
 - **Onder de knop een ander beeld** dan in de stappenspeler, met eigen getallen. Gebruik `UitlegHulp.animaties` (zie *Animaties*).
   De teksten blijven kort: het beeld doet het werk.
+- **Een tweede kleur als er twee dingen zijn** (besluit JT 27-12-2026, `LABSTIJL.md` §8.5): twee getallen, deel en rest, lengte en breedte.
+  Gebruik `tint: 2` (oranje) of `tint: 3` (roze) op `stuk`, `taartpunt`, `fiche`, `poppetje` en `springer`, en `vlak: 1`, `2` of `3` op een
+  `tekst`, `breuk` of `getal` in de som. Gaat het om één ding, dan blijft alles blauw.
 - **Geen versiering.** Elke beweging legt iets uit. De regels uit `LABSTIJL.md` §7a en §8 blijven gelden: pauze, opnieuw, stil bij
   *minder beweging*, leesbaar op 390 px, en geen antwoord van een oefenvraag.
 - Een vaardigheid zonder echte animatie krijgt een korte reden in de pull request.
@@ -134,7 +137,9 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
 ## Animaties
 
 **Besluit JT 27-12-2026:** *"Als de woorden een beeld oproepen wil ik dat je probeert een animatie ervan toe te voegen."* Dat geldt ook voor
-simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
+simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden. Voorbeelden: `beeldspraak.js` in de map van
+*Continenten op drift*, *Gesteentekringloop* en *Vulkanen*. De bouwstenen (hand, pijl, tijdvakken) staan in `site/aardrijkskunde/beeldspraak-basis.js`;
+`bronnen/tests/beeldspraak-aardrijkskunde.test.mjs` controleert elk lab met zo'n bestand vanzelf.
 
 - *De driehoek van de lichtklok* (Relativiteit, stap De gammafactor): één heenweg van het licht, getekend voor ongeveer 0,8·c.
   Het lichtpuntje gaat in de stilstaande en in de bewegende klok even snel over het scherm.
