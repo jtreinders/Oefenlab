@@ -17,14 +17,15 @@ export const STRAAT = zet('hk-straat', maak({ naam: 'Iemand staat in een veld en
   { tekst: 'Recht op de straat af is het kortst: 13 m. Je weg staat dan haaks op de straat. Zo meet je ook de arm.', items: lopen(2) }
 ] }));
 
-/* Een deur van boven gezien. 220 px = 1 m. Duwkracht 20 N. */
+/* Een deur van boven gezien. 220 px = 1 m. Duwkracht 20 N = 40 px; de pijl begint op de deur, waar je duwt. */
 export const DEUR = { F: 20, dicht: .1, ver: .9, M: l => 20 * l };
-const deur = r => { const s = 220; return `<g transform="rotate(${f(-r.hoek)})"><rect x="0" y="-6" width="${s}" height="12" rx="3" fill="${HOUT}" stroke="${INKT}" stroke-width="2"/><path d="M${s - 18} -6v-8h12" fill="none" stroke="${INKT}" stroke-width="3"/>${r.l ? `<path d="M${f(r.l * s)} 52V10M${f(r.l * s - 7)} 20L${f(r.l * s)} 10L${f(r.l * s + 7)} 20" fill="none" stroke="${ROOD}" stroke-width="4" stroke-linecap="round"/>` : ''}</g><circle r="9" fill="${GRIJS}" stroke="${INKT}" stroke-width="2.5"/>`; };
-const muur = { mu: ['blok', 36, 176, { b: 52, h: 16, k: GRIJS, rond: 0 }], m2: ['blok', 316, 176, { b: 52, h: 16, k: GRIJS, rond: 0 }] };
+const deur = r => { const s = 220; return `<g transform="rotate(${f(-r.hoek)})"><rect x="0" y="-6" width="${s}" height="12" rx="3" fill="${HOUT}" stroke="${INKT}" stroke-width="2"/><path d="M${s - 18} 6v8h12" fill="none" stroke="${INKT}" stroke-width="3"/>${r.l ? `<path d="M${f(r.l * s)} 0V-40M${f(r.l * s - 7)} -30L${f(r.l * s)} -40L${f(r.l * s + 7)} -30" fill="none" stroke="${ROOD}" stroke-width="4" stroke-linecap="round"/><circle cx="${f(r.l * s)}" r="4.5" fill="${ROOD}"/>` : ''}</g><circle r="9" fill="${GRIJS}" stroke="${INKT}" stroke-width="2.5"/>`; };
+const muur = { mu: ['blok', 36, 188, { b: 52, h: 16, k: GRIJS, rond: 0 }], m2: ['blok', 316, 188, { b: 52, h: 16, k: GRIJS, rond: 0 }] };
+const duwschaal = { sl: ['lijn', 14, 234, { dx: 40, dy: 0, d: 3 }], sn: ['tekst', 62, 239, { t: '= 20 N', a: 'start', m: 14 }] };
 export const DEUREN = zet('hk-deur', maak({ naam: 'Een deur van boven gezien. Duw je vlak bij het scharnier, dan beweegt hij bijna niet. Duw je even hard bij de klink, dan gaat hij ver open.', hoog: 250, soorten: { deur }, scenes: [
-  { tekst: 'Je kijkt van boven op een deur. Links zit het scharnier. Daar draait hij om.', items: { ...muur, d: ['deur', 68, 176, { hoek: 0, l: 0 }] } },
-  { tekst: 'Duw met 20 N, 0,1 m van het scharnier. De deur beweegt bijna niet: 20 × 0,1 = 2 N·m.', items: { ...muur, d: ['deur', 68, 176, { hoek: 5, l: DEUR.dicht }], t: ['tekst', 230, 226, { t: '2 N·m', m: 18 }] } },
-  { tekst: 'Duw net zo hard bij de klink, op 0,9 m. Nu gaat hij makkelijk open: 20 × 0,9 = 18 N·m.', items: { ...muur, d: ['deur', 68, 176, { hoek: 48, l: DEUR.ver }], t: ['tekst', 230, 226, { t: '18 N·m', m: 18 }] } }
+  { tekst: 'Je kijkt van boven op een deur. Links zit het scharnier. Daar draait hij om.', items: { ...muur, d: ['deur', 68, 188, { hoek: 0, l: 0 }] } },
+  { tekst: 'Duw met 20 N, 0,1 m van het scharnier. De deur beweegt bijna niet: 20 × 0,1 = 2 N·m.', items: { ...muur, ...duwschaal, d: ['deur', 68, 188, { hoek: 5, l: DEUR.dicht }], t: ['tekst', 240, 238, { t: '2 N·m', m: 18 }] } },
+  { tekst: 'Duw net zo hard bij de klink, op 0,9 m. Nu gaat hij makkelijk open: 20 × 0,9 = 18 N·m.', items: { ...muur, ...duwschaal, d: ['deur', 68, 188, { hoek: 48, l: DEUR.ver }], t: ['tekst', 240, 238, { t: '18 N·m', m: 18 }] } }
 ] }));
 
 /* Een tang: haal de pen eruit en tel de delen. */

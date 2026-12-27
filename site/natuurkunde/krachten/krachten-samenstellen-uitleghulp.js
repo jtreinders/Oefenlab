@@ -54,7 +54,7 @@ export const TREKKEN = zet('ks-trekken', maak({ naam: 'Je trekt schuin aan een k
 /* Een tas aan je hand: zwaartekracht op de tas, gewicht op je hand. */
 const hand = () => `<path d="M-120 -14H-6q14 0 14 12t-12 12H-120Z" fill="#f3c9a5" stroke="${INKT}" stroke-width="2"/>`;
 const tas = () => `<path d="M-20 0V-22q0 -20 20 -20t20 20V0" fill="none" stroke="${INKT}" stroke-width="4"/><path d="M-36 0H36L30 62H-30Z" fill="${VAK}" stroke="${INKT}" stroke-width="2"/>`;
-const draag = (y, zw, ge) => ({ h: ['hand', 122, 60, {}], t: ['tas', 116, y, {}], ...(zw ? { z: ['pijl', 116, y + 30, { dx: 0, dy: 60, k: ROOD }], tz: ['tekst', 160, y + 50, { t: 'zwaartekracht op de tas', a: 'start', m: 14 }] } : {}), ...(ge ? { g: ['pijl', 68, 60, { dx: 0, dy: 60, k: '#1d5fa8' }], tg: ['tekst', 14, 34, { t: 'gewicht op je hand', a: 'start', m: 14 }] } : {}) });
+const draag = (y, zw, ge) => ({ h: ['hand', 122, 60, {}], t: ['tas', 116, y, {}], ...(zw ? { z: ['pijl', 116, y + 30, { dx: 0, dy: 60, k: ROOD }], tz: ['tekst', 160, y + 50, { t: 'zwaartekracht op de tas', a: 'start', m: 14 }] } : {}), ...(ge ? { g: ['pijl', 116, 56, { dx: 0, dy: 60, k: '#1d5fa8' }], tg: ['tekst', 14, 34, { t: 'gewicht op je hand', a: 'start', m: 14 }] } : {}) });
 export const DRAGEN = zet('ks-dragen', maak({ naam: 'Een tas hangt aan een hand. De zwaartekracht werkt op de tas, het gewicht op de hand. Laat je los, dan is het gewicht weg en de zwaartekracht niet.', hoog: 250, soorten: { hand, tas }, scenes: [
   { tekst: 'Een tas hangt stil aan je hand. De aarde trekt aan de tas. Dat is de zwaartekracht.', items: draag(92, 1, 0) },
   { tekst: 'De tas trekt aan je hand. Dat voel je. Dat is het gewicht. Het is hier even groot, maar werkt op iets anders.', items: draag(92, 1, 1) },
