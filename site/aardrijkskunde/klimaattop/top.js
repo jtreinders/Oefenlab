@@ -19,7 +19,7 @@ export function stemming(s, i) {
   return { t: Math.max(0, Math.min(100, b.start + (m.start || 0) + r.last + r.klimaat + r.geld + r.eerlijk)), r };
 }
 export const NIEUWS = [
-  { kop: 'Orkaan treft eilandstaten', t: 'Op de schermen in de zaal zie je daken wegwaaien. De eilanden eisen meer hulp.', beeld: 'orkaan', mod: { eiland: { start: -10 }, eu: { zorg: 6 } } },
+  { kop: 'Orkaan treft eilandstaten', t: 'Op de schermen in de zaal zie je verwoeste huizen. De eilanden eisen meer hulp.', beeld: 'orkaan', mod: { eiland: { start: -10 }, eu: { zorg: 6 } } },
   { kop: 'Zonnepanelen weer goedkoper', t: 'Overstappen kost minder dan gedacht. Vooral in India en China is dat goed nieuws.', beeld: 'zon', mod: { india: { last: -10 }, china: { last: -6 }, eu: { last: -5 }, vs: { last: -5 } } },
   { kop: 'Boze kiezers thuis', t: 'In de Verenigde Staten en de EU vrezen mensen een hogere energierekening. De onderhandelaars worden voorzichtiger.', beeld: 'energie', mod: { vs: { start: -5 }, eu: { start: -4 } } },
   { kop: 'Hittegolf in India', t: 'Het is al weken bijna 50 graden. Ziekenhuizen liggen vol. India wil nu echt een akkoord.', beeld: 'hitte', mod: { india: { zorg: 14 } } },
