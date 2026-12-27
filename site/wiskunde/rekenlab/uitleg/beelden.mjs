@@ -59,19 +59,24 @@ function getallenlijn(it){
  return s + '</g>';
 }
 
+// Kleur 2 en 3 (LABSTIJL.md §8.5): tint op een vorm, vlak achter een getal in de som. Zonder tint is het de vakkleur.
+const tintklas = tint => tint && Math.round(tint) > 1 ? ` sb-tint${Math.round(tint)}` : '';
+const achter = (vlak, x, y, b, h, zicht = 1) => vlak ? `<rect class="sb-stukvul${tintklas(vlak)}" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${r(h)}" rx="6" opacity="${r(zicht)}"/>` : '';
+
 function breuk(it){
- const {x=300,y=120,teller='',noemer='',grootte=30,zicht=1,nadruk=''} = it;
+ const {x=300,y=120,teller='',noemer='',grootte=30,zicht=1,nadruk='',vlak=0} = it;
  const b = Math.max(String(teller).length, String(noemer).length) * grootte * .62 + 10;
  const tk = nadruk === 'teller' ? ' sb-nadruk' : '', nk = nadruk === 'noemer' ? ' sb-nadruk' : '';
- return `<g opacity="${r(zicht)}">` +
+ return `<g opacity="${r(zicht)}">` + achter(vlak, x - b / 2 - 5, y - grootte - 6, b + 10, grootte * 2.1 + 8) +
   `<text class="sb-tekst sb-vet${tk}" x="${r(x)}" y="${r(y - 8)}" style="font-size:${grootte}px" text-anchor="middle">${esc(teller)}</text>` +
   `<line class="sb-breukstreep" x1="${r(x - b / 2)}" y1="${r(y)}" x2="${r(x + b / 2)}" y2="${r(y)}"/>` +
   `<text class="sb-tekst sb-vet${nk}" x="${r(x)}" y="${r(y + grootte * .95)}" style="font-size:${grootte}px" text-anchor="middle">${esc(noemer)}</text></g>`;
 }
 
 function tekst(it){
- const {x=300,y=40,t='',grootte=22,anker='middle',zicht=1,vet=false,nadruk=false} = it;
- return `<text class="sb-tekst${vet ? ' sb-vet' : ''}${nadruk ? ' sb-nadruk' : ''}" x="${r(x)}" y="${r(y)}" style="font-size:${grootte}px" text-anchor="${anker}" opacity="${r(zicht)}">${esc(t)}</text>`;
+ const {x=300,y=40,t='',grootte=22,anker='middle',zicht=1,vet=false,nadruk=false,vlak=0} = it;
+ const b = String(t).length * grootte * .56 + 12, links = anker === 'start' ? x - 6 : anker === 'end' ? x - b + 6 : x - b / 2;
+ return achter(vlak, links, y - grootte * .92, b, grootte * 1.24, zicht) + `<text class="sb-tekst${vet ? ' sb-vet' : ''}${nadruk ? ' sb-nadruk' : ''}" x="${r(x)}" y="${r(y)}" style="font-size:${grootte}px" text-anchor="${anker}" opacity="${r(zicht)}">${esc(t)}</text>`;
 }
 
 function pijl(it){
@@ -433,16 +438,16 @@ const r2 = getal => Math.round(getal * 100) / 100;
 // Eén rechthoekig stuk. kleur: 0 = wit, 1 = vol. rand: 0 = geen lijn (het stuk zit nog vast aan de rest). wit: 0 = doorzichtig.
 // lijn: dikte van de rand (voor heel kleine stukjes). t: tekst in het stuk, met letter als grootte.
 function stuk(it){
- const {x=0,y=0,b=40,h=40,kleur=0,rand=1,wit=1,lijn=2,t='',letter=16,zicht=1} = it;
+ const {x=0,y=0,b=40,h=40,kleur=0,rand=1,wit=1,lijn=2,t='',letter=16,tint=1,zicht=1} = it;
  const vak = `x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${r(h)}"`;
- return `<g opacity="${r2(zicht)}"><rect class="sb-leeg" ${vak} style="opacity:${r2(wit)}"/><rect class="sb-stukvul" ${vak} style="opacity:${r2(kleur)};stroke-width:${r2(Math.min(lijn, 2))}"/><rect class="sb-rand" ${vak} style="opacity:${r2(rand)};stroke-width:${r2(lijn)}"/>${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x + b / 2)}" y="${r(y + h / 2 + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
+ return `<g opacity="${r2(zicht)}"><rect class="sb-leeg" ${vak} style="opacity:${r2(wit)}"/><rect class="sb-stukvul${tintklas(tint)}" ${vak} style="opacity:${r2(kleur)};stroke-width:${r2(Math.min(lijn, 2))}"/><rect class="sb-rand" ${vak} style="opacity:${r2(rand)};stroke-width:${r2(lijn)}"/>${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x + b / 2)}" y="${r(y + h / 2 + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
 }
 
 // Een fiche of knikker: rond, of vierkant met vierkant:1.
 function fiche(it){
- const {x=0,y=0,straal=14,vierkant=0,kleur=0,t='',letter=16,zicht=1} = it;
+ const {x=0,y=0,straal=14,vierkant=0,kleur=0,t='',letter=16,tint=1,zicht=1} = it;
  const vorm = (klas, stijl = '') => vierkant ? `<rect class="${klas}" x="${r(x - straal)}" y="${r(y - straal)}" width="${r(2 * straal)}" height="${r(2 * straal)}"${stijl}/>` : `<circle class="${klas}" cx="${r(x)}" cy="${r(y)}" r="${r(straal)}"${stijl}/>`;
- return `<g opacity="${r2(zicht)}">${vorm('sb-leeg')}${vorm('sb-stukvul', ` style="opacity:${r2(kleur)}"`)}${vorm('sb-rand')}${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x)}" y="${r(y + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
+ return `<g opacity="${r2(zicht)}">${vorm('sb-leeg')}${vorm('sb-stukvul' + tintklas(tint), ` style="opacity:${r2(kleur)}"`)}${vorm('sb-rand')}${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x)}" y="${r(y + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
 }
 
 // Een duizendblok: een vierkant met een dak en een zijkant.
@@ -454,9 +459,9 @@ function kubus(it){
 
 // Een getal dat meetelt terwijl het beeld beweegt: v loopt van de oude naar de nieuwe waarde.
 function getal(it){
- const {x=0,y=0,v=0,dec=0,voor='',na='',grootte=22,anker='middle',nadruk=false,zicht=1} = it;
+ const {x=0,y=0,v=0,dec=0,voor='',na='',grootte=22,anker='middle',nadruk=false,vlak=0,zicht=1} = it;
  const kleinste = Math.pow(10, -dec) / 1000;
- return tekst({x, y, grootte, anker, nadruk, vet:true, zicht, t:voor + (Math.floor((v + kleinste) * 10 ** dec) / 10 ** dec).toFixed(dec).replace('.', ',') + na});
+ return tekst({x, y, grootte, anker, nadruk, vlak, vet:true, zicht, t:voor + (Math.floor((v + kleinste) * 10 ** dec) / 10 ** dec).toFixed(dec).replace('.', ',') + na});
 }
 
 // Een heuvel met een bal: v = 0 links beneden, .5 op de top, 1 rechts beneden.
@@ -470,10 +475,10 @@ function heuvel(it){
 
 // Eén punt van een taart, van hoek `van` tot `tot` (graden, 0 = boven). uit: zo ver schuift de punt naar buiten.
 function taartpunt(it){
- const {cx=100,cy=100,straal=60,van=0,tot=90,uit=0,kleur=0,rand=1,wit=1,zicht=1} = it;
+ const {cx=100,cy=100,straal=60,van=0,tot=90,uit=0,kleur=0,rand=1,wit=1,tint=1,zicht=1} = it;
  const g = (van + tot) / 2 * Math.PI / 180;
  const d = tot - van > 359.5 ? `M${r(cx)} ${r(cy - straal)} a${r(straal)} ${r(straal)} 0 1 1 -.01 0 Z` : sector(cx + uit * Math.sin(g), cy - uit * Math.cos(g), straal, van, tot);
- return `<g opacity="${r2(zicht)}"><path class="sb-leeg" d="${d}" style="opacity:${r2(wit)}"/><path class="sb-stukvul" d="${d}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${d}" stroke-linejoin="round" style="opacity:${r2(rand)}"/></g>`;
+ return `<g opacity="${r2(zicht)}"><path class="sb-leeg" d="${d}" style="opacity:${r2(wit)}"/><path class="sb-stukvul${tintklas(tint)}" d="${d}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${d}" stroke-linejoin="round" style="opacity:${r2(rand)}"/></g>`;
 }
 
 // Snijlijn. Laat hem groeien met begin:{x2:x1, y2:y1, zicht:1}.
@@ -492,9 +497,9 @@ function kader(it){
 
 // Een punt dat over de getallenlijn springt: v loopt van 0 naar 1, met `stukken` sprongen op de hele lijn.
 function springer(it){
- const {x=30,y=120,b=340,stukken=4,v=0,hoog=34,zicht=1} = it;
+ const {x=30,y=120,b=340,stukken=4,v=0,hoog=34,tint=1,zicht=1} = it;
  const w = b / stukken, n = v * stukken, heel = Math.floor(n + 1e-6), f = Math.max(0, n - heel);
- const boog = (i, tot) => { let d = ''; for(let k = 0; k <= 12; k++){ const q = tot * k / 12; d += `${k ? 'L' : 'M'}${r(x + (i + q) * w)} ${r(y - 10 - Math.sin(Math.PI * q) * hoog)}`; } return `<path class="sb-sprong" d="${d}"/>`; };
+ const boog = (i, tot) => { let d = ''; for(let k = 0; k <= 12; k++){ const q = tot * k / 12; d += `${k ? 'L' : 'M'}${r(x + (i + q) * w)} ${r(y - 10 - Math.sin(Math.PI * q) * hoog)}`; } return `<path class="sb-sprong${tintklas(tint)}" d="${d}"/>`; };
  let s = `<g opacity="${r2(zicht)}">`;
  for(let i = 0; i < heel; i++) s += boog(i, 1);
  if(f > .01) s += boog(heel, f);
@@ -503,9 +508,9 @@ function springer(it){
 
 // Een poppetje, met of zonder bril.
 function poppetje(it){
- const {x=0,y=0,maat=1,bril=0,kleur=0,zicht=1} = it;
+ const {x=0,y=0,maat=1,bril=0,kleur=0,tint=1,zicht=1} = it;
  const lijf = 'M-15 32 Q-15 11 0 11 Q15 11 15 32 Z';
- return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
+ return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul${tintklas(tint)}" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
 }
 
 export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};

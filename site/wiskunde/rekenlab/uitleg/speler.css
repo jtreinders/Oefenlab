@@ -14,9 +14,15 @@
 .sb-as,.sb-streep{stroke:var(--ol-ink);stroke-width:2}
 /* Dekkend, met een dun randje in dezelfde kleur: zo zie je geen naad tussen stukken die nog vastzitten. */
 .sb-stukvul{fill:var(--vak);fill:color-mix(in srgb,var(--vak) 60%,#fff);stroke:var(--vak);stroke:color-mix(in srgb,var(--vak) 60%,#fff);stroke-width:2}
+/* Kleur 2 en 3: alleen als twee of drie dingen uit elkaar gehouden moeten worden (LABSTIJL.md §8.5). */
+.sb-stukvul.sb-tint2{fill:#f4b03c;stroke:#f4b03c}
+.sb-stukvul.sb-tint3{fill:#e39bc4;stroke:#e39bc4}
 .sb-snede{stroke:#8a5a00;stroke-width:4}
 .sb-as-punt{fill:var(--ol-ink)}
 .sb-sprong{fill:none;stroke:var(--vak);stroke-width:2.5}
+/* Donkerder, zodat een dunne lijn op wit goed te zien is. */
+.sb-sprong.sb-tint2{stroke:#b86200}
+.sb-sprong.sb-tint3{stroke:#a8387a}
 .sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}
 .sb-tekst{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:22px}
 .sb-klein{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px}
