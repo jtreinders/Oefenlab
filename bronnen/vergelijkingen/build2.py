@@ -36,13 +36,13 @@ ukl='''<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave ge
 <p><b>Inklemmen</b> is uitproberen. Je vult steeds een ander getal in, tot de vergelijking klopt.</p>
 <ul><li>Komt er <b>te veel</b> uit? Probeer dan een getal aan de andere kant.</li><li>Heb je een getal met <b>te veel</b> en een met <b>te weinig</b>? Dan ligt de oplossing ertussen: je hebt hem <b>ingeklemd</b>.</li><li>Schrijf al je berekeningen op, met te veel, te weinig of klopt erachter.</li></ul>
 <p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p>
-<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer tenslotte de exacte oplossing.</p>
+<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer ten slotte de exacte oplossing.</p>
 <p>Bij een <b>dalende formule</b> werkt de richting andersom: een te hoge uitkomst betekent dat je proefwaarde te klein is. Probeer dan een grotere waarde.</p>'''
 ugr='''<p>Je kunt twee formules vergelijken door hun grafieken te tekenen.</p>
 <ol><li>Maak bij elke formule een tabel.</li><li>Teken de grafieken en zet de namen erbij.</li><li>Bekijk het <b>snijpunt</b>. Daar zijn de twee formules gelijk.</li></ol>
 <p class="regel">De tijd lees je af op de horizontale as, de uitkomst op de verticale as.</p>
 <p>Bij <b>Zelf tekenen</b> kies je zelf twee tabelwaarden. Plaats eerst de punten. Kies daarna twee posities om de rechte lijn te tekenen en klik op Controleer.</p>
-<p>Wie is ergens het meest? Kijk welke grafiek daar het hoogst ligt.</p>'''
+<p>Wie heeft op een bepaald moment het meest? Kijk welke grafiek daar het hoogst ligt.</p>'''
 uli='''<div data-lv="k"><p>Is een grafiek een rechte lijn, dan kun je er een formule bij maken. Gebruik dit schema:</p>
 <p class="math">wat bij de verticale as staat = begingetal + stijggetal · letter</p>
 <ul><li>Het <b>begingetal</b> is de waarde bij 0.</li><li>Het <b>stijggetal</b> is wat er per 1 bij komt. Gaat er iets af? Dan heet het <b>daalgetal</b> en schrijf je '''+M+'''.</li><li>Kun je het niet aflezen? Neem twee punten. Deel wat erbij komt door het aantal stappen ertussen.</li></ul>

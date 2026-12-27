@@ -13,6 +13,7 @@ function strook(s) {
   const rijen = s.rijen, x0 = 128, maxB = 340, rijH = 62, y0 = 46, bekend = rijen.filter(r => r.waarde !== null && r.waarde !== undefined);
   const max = Math.max(...bekend.map(r => r.waarde), 1e-9), ref = rijen[s.ref || 0], h = y0 + rijen.length * rijH + 44;
   const lengte = v => Math.max(4, v / max * maxB);
+  const pijlen = s.stappen || (s.factor ? [s.factor] : []);
   let uit = '', alt = [];
   rijen.forEach((r, i) => {
     const y = y0 + i * rijH, onbekend = r.waarde === null || r.waarde === undefined;
@@ -32,9 +33,9 @@ function strook(s) {
       uit += tekst(binnen ? x0 + 10 : x0 + Math.max(l, refL || 0) + 8, y + 26, label, { w: 700, s: 15 });
       alt.push(`${r.naam}: ${label}`);
     }
-    if (i < rijen.length - 1 && (s.stappen ? s.stappen[i] : s.factor && (rijen.length === 2 || i === 0))) {
+    if (i < rijen.length - 1 && pijlen[i]) {
       uit += `<path d="M ${x0 - 86} ${y + 34} q -16 ${rijH / 2} 0 ${rijH - 6}" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#pijl)"/>`;
-      if (s.stappen) { uit += tekst(x0 - 80, y + 57, s.stappen[i], { w: 700, f: '#b3261e' }); alt.push(`van ${r.naam} naar ${rijen[i + 1].naam}: ${s.stappen[i]}`); }
+      uit += tekst(x0 - 80, y + 57, pijlen[i], { w: 700, f: '#b3261e' }); alt.push(`van ${r.naam} naar ${rijen[i + 1].naam}: ${pijlen[i]}`);
     }
   });
   if (ref && ref.waarde != null && s.refNaam !== false) {
@@ -43,8 +44,8 @@ function strook(s) {
   }
   let yv = y0 + rijen.length * rijH + 6;
   if (s.stappen && s.factor) { uit += tekst(x0, yv + 11, 'samen: ' + s.factor, { w: 700, f: '#b3261e' }); alt.push(`samen ${s.factor}`); yv += 26; }
-  else if (s.factor) { uit += tekst(8, y0 + rijH - 2, s.factor, { w: 700, s: s.factor.length > 9 ? 11 : 15, f: '#b3261e' }); alt.push(`factor ${s.factor}`); }
-  if (s.verschil) { uit += `<rect x="${x0}" y="${yv - 4}" width="18" height="18" fill="${GEEL}" stroke="${INK}" stroke-width="1.5"/>` + tekst(x0 + 26, yv + 11, 'verschil: ' + s.verschil, { w: 700 }); alt.push(`verschil ${s.verschil}`); yv += 26; }
+  /* het blokje ziet eruit als het verschil in de strook: geel bij een toename, gestippeld bij een afname */
+  if (s.verschil) { uit += `<rect x="${x0}" y="${yv - 4}" width="18" height="18" fill="${/^[−-]/.test(s.verschil) ? 'none' : GEEL}" stroke="${INK}" stroke-width="1.5"${/^[−-]/.test(s.verschil) ? ' stroke-dasharray="4 4"' : ''}/>` + tekst(x0 + 26, yv + 11, 'verschil: ' + s.verschil, { w: 700 }); alt.push(`verschil ${s.verschil}`); yv += 26; }
   if (s.noot) { uit += tekst(x0, yv + 11, s.noot, { f: VAK, s: 14 }); alt.push(s.noot); }
   return svg(h, 'Procentenstrook. ' + alt.join('; '),
     `<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>` + uit);

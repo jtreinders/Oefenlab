@@ -1249,7 +1249,7 @@ function ML_WALK(){
     {uid:'ma-procent',t:'7. Keer 100%',h:'<p class="wmass">0,699 × 100% = <b>69,9%</b></p><p>69,9% van de massa van ijzer(III)oxide is ijzer.</p>',go:()=>wtMassView(f,'Fe',6)},
   ]},
   {label:'Welk zout? FeO, Fe₂O₃ of Fe₃O₄', steps:[
-    {uid:'ma-meting',t:'1. De meting',h:`<p>Ijzerwol is verbrand. Het ijzeroxide dat ontstaat, bevat <b>${nl(given)}%</b> ijzer. Is het FeO, Fe<sub>2</sub>O<sub>3</sub> of Fe<sub>3</sub>O<sub>4</sub>?</p>`,go:()=>wtCandView(C,given,0)},
+    {uid:'ma-meting',t:'1. De meting',h:`<p>IJzerwol is verbrand. Het ijzeroxide dat ontstaat, bevat <b>${nl(given)}%</b> ijzer. Is het FeO, Fe<sub>2</sub>O<sub>3</sub> of Fe<sub>3</sub>O<sub>4</sub>?</p>`,go:()=>wtCandView(C,given,0)},
     {uid:'ma-feo',t:'2. Bereken FeO',h:`<p class="wmass">55,8 / (55,8 + 16,0) × 100% = <b>${nl(pctOf('FeO','Fe'))}%</b></p><p>Dat is te veel ijzer.</p>`,go:()=>wtCandView(C,given,1)},
     {uid:'ma-fe2o3',t:'3. Bereken Fe₂O₃',h:`<p class="wmass">111,6 / 159,6 × 100% = <b>${nl(pctOf('Fe2O3','Fe'))}%</b></p><p>Dat is te weinig ijzer.</p>`,go:()=>wtCandView(C,given,2)},
     {uid:'ma-fe3o4',t:'4. Bereken Fe₃O₄',h:`<p class="wmass">3 × 55,8 = 167,4 u ijzer; totaal 167,4 + 64,0 = 231,4 u<br>167,4 / 231,4 × 100% = <b>${nl(pctOf('Fe3O4','Fe'))}%</b></p>`,go:()=>wtCandView(C,given,3)},
