@@ -45,7 +45,7 @@ De borden van Gereedschap en machines hebben hun eigen map: `bronnen/gereedschap
 
 | Stoffen (alle negen GHS-symbolen en de borden) | `bronnen/stoffenlab/src/ghs.js`, daarna `python3 bronnen/stoffenlab/build.py` |
 
-**Borden in Stoffen.** Alle twaalf borden komen van ISO 7010-tekeningen op Wikimedia Commons. Van M013, E012 en F016 weigerde Wikimedia de svg (HTTP 429). Daarvoor staat in `png/` een verkleinde versie van de png die Commons van hetzelfde bestand maakt. Zet je later de svg in `svg/`, dan gaat die voor. De licentie is op 28-12-2026 op de bronpagina gecontroleerd voor M013, P003, P011, E003, E011, E012, F001 en F016. M004 is op 19-12-2026 gecontroleerd bij Gereedschap. Nog niet te openen (HTTP 429): M011 en P002, uit dezelfde reeks.
+**Borden in Stoffen.** Alle twaalf borden komen van ISO 7010-tekeningen op Wikimedia Commons. Van M013, E012 en F016 weigerde Wikimedia de svg (HTTP 429). Daarvoor staat in `png/` een verkleinde versie van de png die Commons van hetzelfde bestand maakt. Zet je later de svg in `svg/`, dan gaat die voor. De licentie is op 28-12-2026 op de bronpagina gecontroleerd voor alle borden behalve E002 (23-12-2026) en M004 ( 19-12-2026 bij Gereedschap.
 
 ## Bouwen
 
