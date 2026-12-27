@@ -261,7 +261,7 @@ export function reactieTekst(r) {
   const extra = { 'b-': ' + e⁻ + ν̄', 'b+': ' + e⁺ + ν', zon: ' + 2 e⁺ + 2 ν' }[r.soort] || '';
   return `${deel(r.L)} → ${deel(r.R)}${extra}`;
 }
-/** Bindingsenergie van een kern uit de atoommassa (zoals in het boek: kernmassa = atoommassa − Z·mₑ). */
+/** Bindingsenergie van een kern uit de atoommassa (kernmassa = atoommassa − Z·mₑ). */
 export function bindingsenergie(naam) {
   const o = ontleed(naam), Z = o.Z, A = o.A, N = A - Z, mAtoom = massa(naam), mKern = mAtoom - Z * me_u, mLos = Z * mp_u + N * mn_u, dm = mLos - mKern;
   return { Z, N, A, mAtoom, mKern, mLos, dm, Eb: dm * uMeV, perN: dm * uMeV / A };
@@ -460,7 +460,7 @@ function d6Naam() {
 }
 function d6Waterstof() {
   const dm = massa('H-1') - mn_u, E = dm * uMeV;
-  return { tag: 'waarom geen verval?', bron: 'Naar Nova, opdracht K-vangst', ask: 'Bij K-vangst vangt een proton een elektron: p + e⁻ → n + ν<sub>e</sub>. Een waterstofatoom (¹H) bestaat uit precies een proton en een elektron.', big: 'Kan een waterstofatoom zo vervallen tot een neutron?', ctx: 'm(¹H-atoom) = 1,007825 u · m<sub>n</sub> = 1,008665 u',
+  return { tag: 'waarom geen verval?', ask: 'Bij K-vangst vangt een proton een elektron: p + e⁻ → n + ν<sub>e</sub>. Een waterstofatoom (¹H) bestaat uit precies een proton en een elektron.', big: 'Kan een waterstofatoom zo vervallen tot een neutron?', ctx: 'm(¹H-atoom) = 1,007825 u · m<sub>n</sub> = 1,008665 u',
     steps: [
       { t: 'num', titel: 'Massadefect', hint: 'Δm = m(¹H-atoom) − m<sub>n</sub>', label: 'Δm =', eenheid: 'u', ans: dm, uitw: `Δm = 1,007825 − 1,008665 = ${fmt(dm, 3)} u (negatief)` },
       { t: 'choice', kern: true, titel: 'Conclusie', hint: 'Een negatief massadefect betekent dat er energie bij moet.', ...opties('Nee: het massadefect is negatief, er zou energie bij moeten', ['Ja: alle behoudswetten kloppen, dus het gebeurt', 'Nee: de lading is niet behouden', 'Ja: er komt ' + fmt(-E, 2) + ' MeV vrij']), uitw: `Er is ${fmt(-E, 2)} MeV nodig. Waterstof is stabiel.` }],

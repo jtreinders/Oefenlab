@@ -1,5 +1,5 @@
 /* Vragenbank: Hart en bloedvaten (biologie)
-   Eigen vragen, gemaakt naar de leerdoelen van Vivo Biologie 2 kgt, hoofdstuk 8.
+   Eigen vragen, gemaakt naar de leerdoelen van hart en bloedvaten, vmbo-kgt leerjaar 2.
    Niveaus zoals in het Bloedsomlooplab: BB (vmbo-bk), kader (vmbo-kgt) en TL (vmbo-gt).
    De schema's hieronder komen uit bronnen/bloedsomlooplab/maak-toetsfiguren.cjs (hetzelfde schema als in het lab). */
 (function(){

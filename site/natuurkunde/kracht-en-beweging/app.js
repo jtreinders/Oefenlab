@@ -1,4 +1,4 @@
-/* Kracht-en-bewegingslab – H16 Kracht en beweging (Nova 4 TL), §16.1, §16.2 en §16.4.
+/* Kracht-en-bewegingslab – kracht en beweging, vmbo-TL leerjaar 4.
    Labstijl: Oefenen (leerpad) · Vrij proberen · Uitleg. Zes animaties:
    rit (voortstuwen en tegenwerken), trek (F = m · a), puck (traagheid en richting),
    arbeid (W = F · s), val (twee ballen, E_z en E_k) en pijp (skateboarder in een halfpipe). */

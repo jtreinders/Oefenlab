@@ -82,7 +82,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen en keuzes</summary>
-    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen bij <a href="procentenlab/index.html">Procenten</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Kwartielen bepaalt het lab zoals in het boek: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
+    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen bij <a href="procentenlab/index.html">Procenten</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Zo bepaalt het lab de kwartielen: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
     <p>Voor vwo 3 staat ook <i>Boxplot tekenen</i>: vanuit een frequentietabel de vijfgetallensamenvatting bepalen en de boxplot opbouwen. De uitleg heeft stappen over klassenindeling en het tekenen van een boxplot.</p>
     <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
     <p>Afronden: percentages op één decimaal, hoeken op hele graden, een gemiddelde op één decimaal. Een sector telt goed als hij tot 2° naast de juiste hoek ligt. Alle getallen en situaties zijn verzonnen.</p>
@@ -444,7 +444,7 @@ function vMedMod(){
 }
 
 /* ---------- spreiding: kwartielen, boxplot, klassen ---------- */
-// Kwartielen zoals in het boek: Q1 is de mediaan van de linkerhelft, Q3 van de rechterhelft (bij een oneven aantal zonder de mediaan).
+// Kwartielen: Q1 is de mediaan van de linkerhelft, Q3 van de rechterhelft (bij een oneven aantal zonder de mediaan).
 function kwartielen(a){const s=opVolgorde(a),n=s.length,h=Math.floor(n/2),links=s.slice(0,h),rechts=s.slice(n%2?h+1:h);return {min:s[0],q1:mediaan(links),med:mediaan(s),q3:mediaan(rechts),max:s[n-1]};}
 function dBoxplot(d){
   const k=d.k,lo=d.van??Math.floor(k.min-1),hi=d.tot??Math.ceil(k.max+1),st=schaal(hi-lo).stap,X=v=>PL+(v-lo)/(hi-lo)*PW,y=d.punten?230:190,h=60;

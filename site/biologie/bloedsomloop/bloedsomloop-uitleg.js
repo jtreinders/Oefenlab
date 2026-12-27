@@ -1,5 +1,5 @@
 /* Bloedsomlooplab – uitleg per onderwerp, stap voor stap.
-   Leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 (Hart en bloedvaten), plus gaswisseling uit 9.3.
+   Leerdoelen voor vmbo-kgt leerjaar 2: hart en bloedvaten, plus gaswisseling.
    fig: naam van een tekening uit TK.fig, of 'plaat' (het schema; opties: stroom, hl, nummers, namen).
    niv: (mag weg) stap alleen voor deze niveaus, bijvoorbeeld 'k tl'. */
 // Zelfcheck: dezelfde stroomrichting vóór en na het zichtbaar maken van de zuurstoftoestand.
@@ -14,7 +14,7 @@ function bloedsomloopRichtingBeeld(kleur) {
 }
 window.UITLEG = [
 {
-  id: 'nodig', nr: '8.1', kort: 'Waarom?', titel: 'Hoe krijgt elk deel van je lichaam wat nodig is?',
+  id: 'nodig', kort: 'Waarom?', titel: 'Hoe krijgt elk deel van je lichaam wat nodig is?',
   leerdoelen: ['uitleggen waarvoor organismen een bloedsomloop hebben.', 'uitleggen hoe het bloed op alle plaatsen in je lichaam komt.', 'benoemen dat het ademhalingsstelsel, het verteringsstelsel en het bloedvatenstelsel samenwerken.'],
   stappen: [
     {id: 'rond', titel: 'Bloed gaat rond', fig: 'plaat', opt: {stroom: 'alles'},
@@ -30,7 +30,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'omloop', nr: '8.2', kort: 'Bloedsomloop', titel: 'Bloedsomloop',
+  id: 'omloop', kort: 'Bloedsomloop', titel: 'Bloedsomloop',
   leerdoelen: ['beschrijven hoe het bloed door het lichaam stroomt.', 'de functies van aders, slagaders en haarvaten benoemen.', 'de belangrijkste aders en slagaders aanwijzen en benoemen.'],
   stappen: [
     {id: 'kleine-omloop', titel: 'De kleine bloedsomloop', fig: 'plaat', opt: {stroom: 'klein', hl: ['rechterkamer', 'longslagader', 'longen', 'longader', 'linkerboezem']},
@@ -57,7 +57,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'hart', nr: '8.3', kort: 'Hart', titel: 'Hart',
+  id: 'hart', kort: 'Hart', titel: 'Hart',
   leerdoelen: ['de functie en de onderdelen van het hart benoemen.', 'beschrijven hoe bloed door het hart stroomt.', 'de functie van kransslagaders en kransaders benoemen.'],
   stappen: [
     {id: 'holle-spier', titel: 'Een holle spier', fig: 'hart', opt: {hl: ['rechterboezem', 'linkerboezem', 'rechterkamer', 'linkerkamer']},
@@ -79,7 +79,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'bloed', nr: '8.4', kort: 'Bloed', titel: 'Bloed',
+  id: 'bloed', kort: 'Bloed', titel: 'Bloed',
   leerdoelen: ['benoemen waar bloed uit bestaat.', 'functies van de verschillende bestanddelen van bloed benoemen.', 'uitleggen hoe zuurstof door het bloed wordt vervoerd.'],
   stappen: [
     {id: 'bestanddelen', titel: 'Waar bestaat bloed uit?', fig: 'micro',
@@ -92,12 +92,12 @@ window.UITLEG = [
       tekst: '<ol class="ol-steps" style="padding-left:1.3em"><li>Er komt bloed uit de wond.</li><li>Bloedplaatjes plakken vast aan de wand van de wond.</li><li>Er ontstaat een prop van bloedplaatjes. Dit stopt de bloeding.</li><li>Bloedplaatjes geven stofjes af. Daardoor ontstaan eiwitdraden. De draden trekken samen. Zo ontstaat een korstje.</li></ol><p>Het korstje sluit de wond af. Zo komen er minder snel bacteriën in je lichaam.</p>'},
     {id: 'hemoglobine', titel: 'Zo reist zuurstof mee', fig: 'hemo',
       tekst: '<p>In rode bloedcellen zit de stof <b>hemoglobine</b>. Hemoglobine bevat ijzer en geeft bloed de rode kleur.</p><p>In de longen gaat zuurstof aan de hemoglobine vastzitten. Via het hart en de grote bloedsomloop komt de zuurstof bij alle organen. Daar laat de zuurstof weer los.</p><p>Met zuurstof is bloed <b>helderrood</b>. Zonder zuurstof is het <b>donkerrood</b>.</p><p class="kader">Bij <b>bloedarmoede</b> zit er te weinig hemoglobine in het bloed. Het bloed kan dan niet genoeg zuurstof vervoeren.</p>'},
-    {id: 'gaswisseling', titel: 'Gaswisseling (hoofdstuk 9)', fig: 'gaswisseling',
+    {id: 'gaswisseling', titel: 'Gaswisseling', fig: 'gaswisseling',
       tekst: '<p>Rond elk longblaasje ligt een netje van haarvaten. Zuurstof gaat van het longblaasje naar het bloed. Koolstofdioxide gaat van het bloed naar het longblaasje.</p><p>In de organen gaat het andersom: zuurstof gaat van het bloed naar de cellen, koolstofdioxide van de cellen naar het bloed.</p><p>Dit uitwisselen van gassen heet <b>gaswisseling</b>.</p>'}
   ]
 },
 {
-  id: 'transport', nr: '8.5', kort: 'Transport', titel: 'Transport van stoffen',
+  id: 'transport', kort: 'Transport', titel: 'Transport van stoffen',
   leerdoelen: ['uitleggen hoe stoffen vanuit het bloed naar de cellen gaan.', 'uitleggen hoe afvalstoffen vanuit de cellen het lichaam verlaten.', 'de verschillende functies van de lever benoemen.'],
   stappen: [
     {id: 'naar-je-cellen', titel: 'Van het bloed naar je cellen', fig: 'transport',
@@ -113,7 +113,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'afweer', nr: '8.6', kort: 'Afweer', titel: 'Afweersysteem',
+  id: 'afweer', kort: 'Afweer', titel: 'Afweersysteem',
   leerdoelen: ['benoemen hoe je lichaam indringers afweert of uitschakelt.', 'uitleggen wat je kunt doen om ziekten te voorkomen.', 'beschrijven hoe witte bloedcellen indringers herkennen en uitschakelen.'],
   stappen: [
     {id: 'ziekteverwekkers', titel: 'Ziekteverwekkers', fig: 'verwekkers',
@@ -133,7 +133,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'ehbo', nr: '8.7', nrVwo: '', kort: 'EHBO', titel: 'Extra: Eerste hulp bij ongelukken',
+  id: 'ehbo', kort: 'EHBO', titel: 'Extra: Eerste hulp bij ongelukken',
   leerdoelen: ['uitleggen hoe je kleine ongevallen (zelf) behandelt.', 'uitleggen hoe je moet handelen bij een ongeval.', 'uitleggen welke hulpmiddelen je gebruikt bij een ongeval.'],
   stappen: [
     {id: 'kleine-ongelukjes', titel: 'Kleine ongelukjes', fig: 'bloedneus',

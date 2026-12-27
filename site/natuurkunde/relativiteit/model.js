@@ -160,7 +160,7 @@ function r1Bal() {
 /* ===== 2. De lichtsnelheid ===== */
 function r2Geluid() {
   const u = kies([100, 200, 300]), g_ = geluidVoorAchter(u);
-  return { tag: 'golven en waarnemers', bron: 'Naar Nova §2', ask: `Een vliegtuig vliegt met ${u} m/s laag over en maakt een knal. Het geluid gaat met 343 m/s door de stilstaande lucht.`, big: 'Hoe snel gaat het geluid volgens de piloot, vóór en achter het vliegtuig?',
+  return { tag: 'golven en waarnemers', ask: `Een vliegtuig vliegt met ${u} m/s laag over en maakt een knal. Het geluid gaat met 343 m/s door de stilstaande lucht.`, big: 'Hoe snel gaat het geluid volgens de piloot, vóór en achter het vliegtuig?',
     steps: [
       { t: 'num', titel: 'Vóór het vliegtuig', hint: 'De piloot beweegt mee met de bron, maar het geluid gaat door de lucht. Vooruit: 343 − u.', label: 'v<sub>voor</sub> =', eenheid: 'm/s', ans: g_.voor, uitw: `343 − ${u} = ${g_.voor} m/s` },
       { t: 'num', kern: true, titel: 'Achter het vliegtuig', hint: 'Achteruit: 343 + u.', label: 'v<sub>achter</sub> =', eenheid: 'm/s', ans: g_.achter, uitw: `343 + ${u} = ${g_.achter} m/s. Voor geluid hangt de gemeten snelheid af van je beweging door de lucht; voor licht niet.` }],
@@ -193,7 +193,7 @@ function r3Beta() {
 }
 function r3Klein() {
   const v = kies([30, 300, 7800]), d = gammaMin1(v);
-  return { tag: 'slimmer dan de rekenmachine', bron: 'Naar Nova, opdracht Slimmer dan de rekenmachine', ask: `Bij v = ${v} m/s geeft je rekenmachine voor γ gewoon 1. Voor kleine snelheden geldt: γ ≈ 1 + v²/(2c²).`, big: 'Hoeveel wijkt γ af van 1?',
+  return { tag: 'slimmer dan de rekenmachine', ask: `Bij v = ${v} m/s geeft je rekenmachine voor γ gewoon 1. Voor kleine snelheden geldt: γ ≈ 1 + v²/(2c²).`, big: 'Hoeveel wijkt γ af van 1?',
     steps: [{ t: 'num', kern: true, titel: 'γ − 1', hint: 'Bereken v²/(2c²), met c = 3,00 × 10⁸ m/s.', label: 'γ − 1 =', eenheid: '', ans: d, diag: [[v / (2 * c), 'Kwadrateer v en c.'], [v * v / (c * c), 'Deel ook nog door 2.']], uitw: `${v}²/(2 × (3,00 × 10⁸)²) = ${fmt(d, 2)}` + (v === 7800 ? ' (een gps-satelliet)' : '') }],
     scene: { type: 'gamma', b: 0.05, stil: true }, naScene: { type: 'gamma', b: 0.05 }, res: fmt(d, 2) };
 }
@@ -217,7 +217,7 @@ function r4Krimp() {
 }
 function r4Muon() {
   const h = 10e3, b = 0.98, kl = muonen(h, b, { rel: false }), re = muonen(h, b);
-  return { tag: 'muonen door de atmosfeer', bron: 'Naar Nova, opdracht Muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 1,5 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
+  return { tag: 'muonen door de atmosfeer', ask: 'Hoog in de atmosfeer ontstaan muonen met een halveringstijd van 1,5 μs. Ze bewegen met 0,98·c en ontstaan op 10 km hoogte.', big: 'Hoeveel procent bereikt het aardoppervlak?',
     steps: [
       { t: 'num', titel: 'Afstand in één halveringstijd, zonder tijdrek', hint: 's = v·t = 0,98 × 3,00 × 10⁸ × 1,5 × 10⁻⁶', label: 's =', eenheid: 'm', ans: kl.halfAfstand, uitw: `${fmt(kl.halfAfstand, 3)} m. Zonder tijdrek komt bijna geen muon beneden: (½)^${fmt(kl.t / MUON_T, 3)} = ${pct(kl.fractie)}.` },
       { t: 'num', titel: 'Reistijd volgens het muon', hint: 'Volgens de aarde duurt de reis t = h/v. Voor het muon loopt de tijd γ keer zo langzaam: t<sub>muon</sub> = t/γ.', label: 't<sub>muon</sub> =', eenheid: 's', ans: re.teigen, uitw: `t = ${F_(re.t, 's')}; γ = ${fmt(gamma(b), 3)}; t<sub>muon</sub> = ${F_(re.teigen, 's')}` },
@@ -226,7 +226,7 @@ function r4Muon() {
 }
 function r4Tompkins() {
   const L0 = 40, L1 = kies([30, 35, 20]), b = Math.sqrt(1 - (L1 / L0) ** 2);
-  return { tag: 'lengtekrimp', bron: 'Naar Nova, opdracht Meneer Tompkins en Maud', ask: `De buik van meneer Tompkins steekt ${L0} cm naar voren. Hij wil voor de stilstaande Maud maar ${L1} cm dik lijken.`, big: 'Hoe snel moet hij bewegen?',
+  return { tag: 'lengtekrimp', ask: `De buik van meneer Tompkins steekt ${L0} cm naar voren. Hij wil voor de stilstaande Maud maar ${L1} cm dik lijken.`, big: 'Hoe snel moet hij bewegen?',
     steps: [
       { t: 'num', titel: 'Gammafactor', hint: 'L\' = L/γ, dus γ = L/L\'.', label: 'γ =', eenheid: '', ans: L0 / L1, uitw: `γ = ${L0}/${L1} = ${fmt(L0 / L1, 4)}` },
       { t: 'num', kern: true, titel: 'Snelheid', hint: 'β = √(1 − 1/γ²)', label: 'v/c =', eenheid: '', ans: b, tol: 0.01, uitw: `v = ${fmt(b, 3)}·c` }],

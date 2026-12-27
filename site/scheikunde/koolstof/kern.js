@@ -2,7 +2,7 @@
    Koolstoflab – kern: alkanen en alkenen (namen, formules, structuur),
    aardoliefracties, kraken, polymeren, kunststoffen, milieu en vraaggenerators.
    Geen DOM. Getest met node --test bronnen/tests/koolstof.test.mjs.
-   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL, hoofdstuk Koolstofchemie.
+   Inhoud volgt de leerdoelen van NaSk2 4 vmbo-TL over koolstofchemie.
    ===================================================================== */
 
 /* ---------- namen en formules ---------- */
