@@ -18,7 +18,7 @@ function sonar(t) {
   s += `<path d="${pad}V360H60Z" fill="#8a7a68"/><path d="${pad}" fill="none" stroke="${INKT}" stroke-width="5"/>`;
   const y = bodem(x); if (u < 1) for (const k of [0, .5]) { const v = (p + k) % 1, z = v < .5 ? 84 + (y - 84) * v * 2 : y - (y - 84) * (v - .5) * 2; s += `<path d="M${f(x - 20)} ${f(z)}q20 ${v < .5 ? 12 : -12} 40 0" fill="none" stroke="#fff" stroke-width="5"/>`; }
   s += `<path d="M${f(x - 46)} 54H${f(x + 46)}L${f(x + 30)} 78H${f(x - 32)}Z" fill="#b3261e" stroke="${INKT}" stroke-width="3"/><rect x="${f(x - 16)}" y="32" width="30" height="22" fill="#fff" stroke="${INKT}" stroke-width="3"/>`;
-  if (t > .84) s += `<circle cx="450" cy="196" r="46" fill="none" stroke="#ffd23f" stroke-width="7"/>` + tekst(520, 150, 'een dal, precies op de top', { m: 24 });
+  if (t > .84) s += `<circle cx="450" cy="196" r="46" fill="none" stroke="#ffd23f" stroke-width="7"/>` + tekst(470, 150, 'een dal, precies op de top', { m: 24 });
   return { svg: doek(s), tekst: t < .3 ? 'Een schip stuurt geluid naar beneden en vangt de echo op.' : t < .84 ? 'Hoe eerder de echo terug is, hoe ondieper het is. Zo ontstaat een lijn.' : 'Op de top van de rug zit een diep dal. Daar wordt de bodem uit elkaar getrokken.' };
 }
 /* twee lopende banden met cijfers */
@@ -52,7 +52,7 @@ function drijven(t) {
   const val = deel(t, .05, .25), dein = t > .25 ? Math.sin((t - .25) * 34) * 12 * Math.exp(-(t - .25) * 9) : 0, W = 170; let s = `<rect y="${W}" width="900" height="190" fill="${WATER}"/>`;
   const y1 = -70 + val * (W - 38 + 70 - 22) + dein, y2 = -30 + val * (W + 30) - dein * .6; // piepschuim steekt uit, plank ligt bijna helemaal onder
   s = `<g>${`<rect x="150" y="${f(y1)}" width="250" height="120" rx="8" fill="#fff" stroke="${INKT}" stroke-width="4"/>`}${[...Array(26)].map((_, i) => `<circle cx="${f(165 + toeval(i, 1) * 220)}" cy="${f(y1 + 14 + toeval(i, 2) * 92)}" r="7" fill="#e6ebf2"/>`).join('')}<rect x="500" y="${f(y2)}" width="270" height="34" fill="#a9713f" stroke="${INKT}" stroke-width="4"/><path d="M515 ${f(y2 + 12)}h230M530 ${f(y2 + 23)}h200" stroke="#7a4a2b" stroke-width="3"/></g><rect y="${W}" width="900" height="190" fill="${WATER}" opacity=".55"/><path d="M0 ${W}H900" stroke="#2f7da6" stroke-width="4"/>`;
-  if (t > .55) s += tekst(275, 330, 'dik en licht: continent', { ...M, m: 25 }) + tekst(635, 330, 'dun en zwaar: oceaanbodem', { ...M, m: 25 });
+  if (t > .55) s += tekst(245, 330, 'dik, licht: continent', { ...M, m: 23 }) + tekst(655, 330, 'dun, zwaar: oceaanbodem', { ...M, m: 23 });
   return { svg: doek(s, 360, '#dcebf5'), tekst: t < .25 ? 'Een blok piepschuim en een plank van eikenhout vallen in het water.' : t < .55 ? 'Het piepschuim steekt hoog uit. De plank ligt bijna helemaal onder.' : 'Zo drijft lichte, dikke korst hoog en ligt zware, dunne korst laag.' };
 }
 /* ketting die van een tafel glijdt */
@@ -78,7 +78,7 @@ function deken(t) {
   const o = scheur * 34, wol = (a, b) => { let p = `M${f(a)} 204V168`; const m = Math.round((b - a) / 32); for (let i = 0; i < m; i++) p += `q${f((b - a) / m / 2)} -20 ${f((b - a) / m)} 0`; return p + `V204Z`; };
   s += scheur < .01 ? `<path d="${wol(190, 710)}" fill="#7a9a5a" stroke="${INKT}" stroke-width="4"/>` : `<path d="${wol(190 - o, 450 - o)}" fill="#7a9a5a" stroke="${INKT}" stroke-width="4"/><path d="${wol(450 + o, 710 + o)}" fill="#7a9a5a" stroke="${INKT}" stroke-width="4"/>`; for (const x of [220, 280, 340, 400]) s += `<path d="M${f(x - o)} 174v26M${f(x + 280 + o)} 174v26" stroke="#4f6b38" stroke-width="4" stroke-dasharray="6 5"/>`;
   if (scheur > .05) { s += `<rect x="${f(450 - o)}" y="176" width="${f(o * 2)}" height="30" fill="#e8552b"/><path d="M${f(450 - o * .6)} 214L450 ${f(210 - lava * 50)}L${f(450 + o * .6)} 214Z" fill="#e8552b"/><path d="M${f(450 - o)} 158Q${f(450 - o - lava * 150)} ${f(158 - 10 * lava)} ${f(450 - o - lava * 190)} 164H${f(450 + o + lava * 190)}Q${f(450 + o + lava * 150)} ${f(158 - 10 * lava)} ${f(450 + o)} 158Q450 ${f(158 - lava * 74)} ${f(450 - o)} 158Z" fill="#e8552b" stroke="${INKT}" stroke-width="3"/>`; for (let i = 0; i < 8; i++) { const u = (t * 7 + i / 8) % 1; s += stip(450 + (i - 3.5) * 16 * u, 150 - 90 * Math.sin(Math.PI * u) * lava, 5, '#ffd23f'); } }
-  s += tekst(450, 44, t < .66 ? 'Pangea, het enorme continent' : 'basaltstromen', { ...M, m: 27 }) + tekst(450, 344, heet > .6 ? 'extra heet' : 'mantel', { ...M, m: 25 }) + zie(t < .66, tekst(90, 180, 'warmte kan weg', { ...M, m: 21 }));
+  s += tekst(450, 44, t < .66 ? 'Pangea, het enorme continent' : 'basaltstromen', { ...M, m: 27 }) + tekst(450, 344, heet > .6 ? 'extra heet' : 'mantel', { ...M, m: 25 }) + zie(t < .66, tekst(124, 180, 'warmte kan weg', { ...M, m: 21 }));
   return { svg: doek(s, 360, '#dcebf5'), tekst: t < .2 ? 'Het continent ligt als een deken op de warme mantel.' : t < .66 ? 'Ernaast kan de warmte weg. Onder de deken blijft ze hangen en wordt het steeds heter.' : 'De deken scheurt. Er stroomt enorm veel basalt naar buiten.' };
 }
 /* twee drijvende matrassen */

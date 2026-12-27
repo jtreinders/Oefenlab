@@ -69,7 +69,7 @@ function risico(t) {
   for (let i = 0; i < 12; i++) s += huisje(690 + (i % 6) * 36, 272 + Math.floor(i / 6) * 42, .72, ['#d9a583', '#e8d5b5', '#c98f86'][i % 3]);
   if (t > .22) for (const [x, y, g] of [[215, 70, 1.5], [585, 160, .8]]) for (let i = 0; i < 9; i++) { const v = (t * 5 + i / 9) % 1; s += `<circle cx="${f(x + (toeval(i, 1) - .5) * 90 * v * g + v * 40 * g)}" cy="${f(y - Math.sin(v * 2.2) * 62 * g)}" r="${f((9 + v * 18) * g)}" fill="${i % 3 ? '#8d8a88' : '#e8552b'}" opacity="${f((.9 - .7 * v) * u)}"/>`; }
   const balk = (x, y, n, w, k) => tekst(x, y, n, { m: 23 }) + `<rect x="${x + 86}" y="${y - 18}" width="100" height="20" fill="#fff" stroke="${INKT}" stroke-width="2.5"/><rect x="${x + 86}" y="${y - 18}" width="${f(w * deel(t, .55, .8))}" height="20" fill="${k}"/>`;
-  s += zie(t > .5, balk(14, 306, 'gevaar', 95, '#6f6a68') + balk(14, 340, 'risico', 6, '#b3261e') + balk(484, 306 - 270, 'gevaar', 45, '#6f6a68') + balk(484, 340 - 270, 'risico', 95, '#b3261e')) + zie(t > .1, tekst(330, 40, 'geen mensen', { ...M, m: 24 })) + zie(t > .1, tekst(790, 212, 'miljoenenstad', { ...M, m: 24 }));
+  s += zie(t > .5, balk(14, 306, 'gevaar', 95, '#6f6a68') + balk(14, 340, 'risico', 6, '#b3261e') + balk(484, 306 - 270, 'gevaar', 45, '#6f6a68') + balk(484, 340 - 270, 'risico', 95, '#b3261e')) + zie(t > .1, tekst(330, 40, 'geen mensen', { ...M, m: 24 })) + zie(t > .1, tekst(776, 212, 'miljoenenstad', { ...M, m: 24 }));
   return { svg: doek(s, 360, '#dcebf5'), tekst: t < .5 ? 'Links een grote vulkaan op een leeg eiland. Rechts een kleinere naast een miljoenenstad.' : 'Links is het gevaar groot, maar het risico klein. Rechts is het andersom, want er wonen veel mensen.' };
 }
 /* schip met ijsberg: nee. Cola: korset. Flank glijdt weg en de druk valt weg */
@@ -78,14 +78,14 @@ function flank(t) {
   s += `<path d="M150 310L400 90H470Q500 230 600 310Z" fill="#6f6a68" stroke="${INKT}" stroke-width="4"/><path d="M400 310Q404 210 440 170Q${f(480 + bol * .4)} 190 ${f(512 + bol * .5)} 310Z" fill="#e8552b" stroke="${INKT}" stroke-width="3"/>`;
   if (pang > 0) for (let i = 0; i < 24; i++) { const v = klem(pang * 1.5 - toeval(i, 1) * .5), h = (toeval(i, 2) - .35) * 1.1; if (v > 0) s += `<circle cx="${f(530 + Math.cos(h) * v * 330)}" cy="${f(205 - Math.sin(h) * v * 200)}" r="${f(10 + v * 30)}" fill="${i % 4 ? '#8d8a88' : '#e8552b'}" opacity="${f(1 - v * .55)}"/>`; }
   s += `<g transform="translate(${f(glij * 210)} ${f(glij * 96)}) rotate(${f(glij * 20)} 600 260)" opacity="${f(1 - deel(t, .78, .95) * .75)}"><path d="M470 90Q${f(610 + bol * 1.6)} ${f(170 - bol * .7)} 720 310H600Q500 230 470 90Z" fill="#8d8378" stroke="${INKT}" stroke-width="4"/></g>`;
-  s += zie(t > .1 && t < .44, pijl(520, 205, 60, -14, '#ffd23f') + tekst(700, 150, 'flank bolt op', { m: 25 })) + zie(t > .74, tekst(690, 60, 'opzij!', { m: 32 }));
+  s += zie(t > .1 && t < .44, pijl(520, 205, 60, -14, '#ffd23f') + tekst(676, 150, 'flank bolt op', { m: 25 })) + zie(t > .74, tekst(690, 60, 'opzij!', { m: 32 }));
   return { svg: doek(s, 360, '#dcebf5'), tekst: t < .42 ? 'Magma drukt de flank wekenlang naar buiten.' : t < .66 ? 'Een aardbeving geeft de laatste duw. De flank glijdt weg.' : 'De druk op het magma valt meteen weg. De explosie gaat opzij in plaats van omhoog.' };
 }
 /* ketting van waarschuwen */
 function schakels(t) {
   const N = ['meten', 'waarschuwen', 'begrijpen', 'handelen'], br = deel(t, .55, .7); let s = `<path d="M20 90H880" stroke="#8a5a3c" stroke-width="14"/>`;
   N.forEach((n, i) => { const y0 = 100 + i * 56, val = i >= 2 ? br * 40 + (br > .9 ? (t - .69) * 420 : 0) : 0, aan = t > .05 + i * .1, y = y0 + val; if (y < 380) s += `<rect x="${380}" y="${f(y)}" width="60" height="68" rx="28" fill="none" stroke="${aan ? (i === 1 && t > .48 ? '#b3261e' : '#4a5568') : '#c3cad3'}" stroke-width="15" ${i === 1 && br > .3 ? 'stroke-dasharray="150 60"' : ''}/>` + (aan ? tekst(470, y + 44, n, { m: 27, k: i === 1 && t > .48 ? '#b3261e' : INKT }) : ''); });
-  s += zie(t > .75, tekst(700, 176, 'te zwak', { m: 27, k: '#b3261e' })) + tekst(40, 60, 'de keten', { m: 27 });
+  s += zie(t > .75, tekst(745, 176, 'te zwak', { m: 27, k: '#b3261e' })) + tekst(40, 60, 'de keten', { m: 27 });
   return { svg: doek(s), tekst: t < .48 ? 'Meten, waarschuwen, begrijpen en in actie komen vormen samen een ketting.' : t < .72 ? 'Eén schakel is zwak: de waarschuwing komt niet goed aan.' : 'De hele ketting breekt. In Armero waren de metingen er wel, maar de mensen vertrokken niet.' };
 }
 /* aswolk dempt zonlicht */

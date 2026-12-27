@@ -24,6 +24,26 @@ export function glucose({ wie = 'gezond', maaltijd = 1, spuit = 0, sport = false
   return uit;
 }
 
+/* ---------- de glucosetolerantietest (75 g glucose; tijd in minuten, glucose in mmol/L, insuline relatief) ----------
+   gevoelig = hoe goed cellen op insuline reageren (1 = niet zwanger), maak = hoeveel insuline de alvleesklier afgeeft bij
+   dezelfde glucose. Eén verzonnen persoon in drie situaties. Grenzen: NVOG-richtlijn Diabetes mellitus en zwangerschap 3.0 (2018),
+   veneus plasma: te hoog vanaf 7,0 nuchter of 7,8 na 2 uur. Eén te hoge waarde is genoeg. */
+export const GRENS = { nuchter: 7, twee: 7.8 };
+export const TEST = {
+  voor: { n: 'niet zwanger', gevoelig: 1, maak: 1 }, zwanger: { n: 'zwanger, genoeg extra insuline', gevoelig: .25, maak: 3 }, gdm: { n: 'zwangerschapsdiabetes', gevoelig: .25, maak: 1 }
+};
+export function tolerantie({ wie, gevoelig = 1, maak = 1, duur = 180 } = {}) {
+  if (wie) ({ gevoelig, maak } = TEST[wie]); const uit = [], dt = .5; let G = 5, I = 1, L = 1;
+  const stap = t => {
+    G = Math.max(1.5, G + dt * ((t < 0 ? 0 : .017 * t * Math.exp(-t / 46)) + .1 * L - .008 * G - .006 * gevoelig * I * G - Math.max(0, G - 10) * .02));
+    I += dt * (maak * Math.max(0, G - 3.3) ** 1.3 - I) / 18; L += dt * (klem(1 + (4.5 - G) * .9, .15, 4) - L) / 9; return { G, I: I / 1.55 };
+  };
+  for (let i = 0; i < 3000; i++) stap(-1); for (let t = 0; t <= duur; t += dt) { const r = stap(t); if (t % 1 === 0) uit.push({ t, ...r }); }
+  return uit;
+}
+/** Oordeel over een uitslag: welke waarden zijn te hoog? Rekent met één decimaal, zoals op een uitslag. */
+export function oordeel(nuchter, twee) { const r = v => Math.round(v * 10) / 10, a = r(nuchter) >= GRENS.nuchter, b = r(twee) >= GRENS.twee; return { nuchter: a, twee: b, gdm: a || b }; }
+
 /* ---------- as van hypothalamus, hypofyse en klier (1 = normaal) ---------- */
 export const ASSEN = {
   schild: { rh: 'TRH', st: 'TSH', e: 'T₃ en T₄', klier: 'schildklier', doel: 'meer verbranding, meer warmte' },

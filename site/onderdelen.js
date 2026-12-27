@@ -3120,7 +3120,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "regeling",
     titel: "Hormonen en regelkringen", soort: "Lab", schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger, G-eiwit, cAMP, cyclus, FSH, LH, oestradiol, oestrogeen, progesteron, LH-piek, eisprong, geel lichaam, combinatiepil, inhibiting hormoon, groeifactor, gastrine, secretine, neuropeptide Y, osteocyt, botcel.",
+    tekst: "Verstoor een regelkring en zie wat hormonen doen, van bloedglucose tot schildklier.", zoektekst: "Hormoon, hormoonklier, doelwitorgaan, receptor, homeostase, negatieve en positieve terugkoppeling, norm, effector, hypothalamus, hypofyse, TRH, TSH, schildklier, struma, cortisol, adrenaline, insuline, glucagon, diabetes type 1 en 2, hypo, calcium, PTH, calcitonine, osteoporose, epo, ADH, oxytocine, leptine, steroïdhormoon, second messenger, G-eiwit, cAMP, cyclus, FSH, LH, oestradiol, oestrogeen, progesteron, LH-piek, eisprong, geel lichaam, combinatiepil, inhibiting hormoon, groeifactor, gastrine, secretine, neuropeptide Y, osteocyt, botcel, zwangerschapsdiabetes, insulineresistentie, placenta, glucosetolerantietest, OGTT, nuchter.",
     plaatje: "img/hormonen.jpg",
     bestand: "biologie/hormonen/index.html"
   },
