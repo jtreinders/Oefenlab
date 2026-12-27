@@ -64,30 +64,33 @@ export default {
  },
  'rk.m.015': {
   stappen: [
-   'De omtrek is 20 cm. Eén lengte plus één breedte is de helft: 20 : 2 = 10 cm.',
-   'Eén zijde is 6 cm. De andere zijde is 10 − 6 = 4 cm.',
-   'Controle: 6 + 4 + 6 + 4 = 20 cm.'
+   'Leg een lint om de hele rand: 38 cm. Vouw het dubbel. Eén lengte en één breedte zijn samen 19 cm.',
+   'De breedte is 7 cm. Knip die eraf: 19 − 7 = 12 cm. Dat is de lengte.',
+   'Controle: 2 × (12 + 7) = 2 × 19 = 38 cm.'
   ]
  },
  'rk.m.016': {
   stappen: [
-   'Omtrek A: 5 + 8 + 5 + 8 = 26 cm. Omtrek B: 6 + 7 + 6 + 7 = 26 cm.',
-   'Oppervlakte A: 5 × 8 = 40 cm². Oppervlakte B: 6 × 7 = 42 cm².',
-   'Dezelfde omtrek, toch is B groter. Hoe meer een rechthoek op een vierkant lijkt, hoe groter de oppervlakte.'
+   'Tel de vierkantjes. 3 × 8 = 24 en 4 × 6 = 24. De oppervlakte is gelijk.',
+   'Loop langs de rand van de eerste: 8 + 3 + 8 + 3 = 22 cm.',
+   'Loop langs de rand van de tweede: 6 + 4 + 6 + 4 = 20 cm.',
+   'Even veel vlak, maar een andere rand. Hoe meer een rechthoek op een vierkant lijkt, hoe korter de rand.'
   ]
  },
  'rk.m.029': {
   stappen: [
    'Het middelpunt ligt precies in het midden van de cirkel.',
-   'De straal loopt van het middelpunt naar de rand: 9 mm.',
-   'De diameter loopt door het middelpunt van rand naar rand: 2 × 9 = 18 mm.'
+   'De straal loopt van het middelpunt naar de rand: 18 : 2 = 9 mm.',
+   'Draai de straal door. Van rand naar rand door het midden is 2 × 9 = 18 mm: de diameter.',
+   'Vergelijk met een straal van 1 cm. Dat is 10 mm, dus die cirkel is groter.'
   ]
  },
  'rk.m.039': {
   stappen: [
-   'De straal is 8 cm, dus de diameter is 16 cm.',
-   'Omtrek = π × diameter = π × 16 ≈ 50,3 cm.',
-   'Oppervlakte = π × straal × straal = π × 8 × 8 ≈ 201,1 cm².'
+   'Rol de rand van de cirkel uit. De diameter past er 3 keer in en er blijft een stukje over.',
+   'Dat aantal keer heet π, ongeveer 3,14. De omtrek is π × 10 ≈ 31,42 cm.',
+   'Snijd de cirkel in punten en leg ze om en om. Het lijkt op een rechthoek: 5 cm hoog en een halve omtrek lang.',
+   'De halve omtrek is π × 5. De oppervlakte is dus π × 5 × 5 ≈ 78,54 cm².'
   ]
  },
  'rk.m.019': {

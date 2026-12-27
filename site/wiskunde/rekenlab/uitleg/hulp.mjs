@@ -611,5 +611,51 @@ ${anim('rk-lesuur')}
   snap:`<p>Weet je niet hoeveel dagen een maand heeft? Dat zit in je <b>vuist</b>.</p>
 ${anim('rk-knokkels')}
 <p>Tel de dag van vandaag niet mee. Morgen is dag 1.</p>`
+ },
+ // ---- Omtrek en oppervlakte ----
+ 'rk.m.011': {
+  snap:`<p>Lengte plus breedte is niet de hele rand. Loop mee met de <b>mier</b>.</p>
+${anim('rk-mier-op-rand')}
+<p>Omtrek is een lengte: je kunt hem uitrollen als een touw. Daarom staat er cm en geen cm².</p>`
+ },
+ 'rk.m.012': {
+  snap:`<p>Waarom doe je keer en geen plus? Leg een vloer vol met <b>matten</b>.</p>
+${anim('rk-gymmatten')}
+<p>Denk bij oppervlakte altijd aan rijen: hoeveel vakjes in één rij, en hoeveel rijen?</p>`
+ },
+ 'rk.m.013': {
+  snap:`<p>Waar komt die “gedeeld door 2” vandaan? Snijd een <b>boterham</b> schuin door.</p>
+${anim('rk-boterham')}
+<p>De hoogte is altijd de rechte lijn van de punt naar de onderkant, nooit de schuine zijde.</p>`,
+  voorkennis:[{stap:'rk.m.012', tekst:'Oppervlakte van rechthoeken', waarom:'Een driehoek is de helft van zo’n rechthoek.'}]
+ },
+ 'rk.m.014': {
+  snap:`<p>Een rare vorm? Kijk of je er iets <b>bij kunt denken</b> of iets uit kunt halen. Zoals bij deze tuin.</p>
+${anim('rk-zwembad')}
+<p>Zoek eerst de grote rechthoek waar alles in past. Dat is vaak de kortste weg.</p>`,
+  voorkennis:[{stap:'rk.m.012', tekst:'Oppervlakte van rechthoeken', waarom:'Daar reken je elk stuk mee uit.'}]
+ },
+ 'rk.m.015': {
+  snap:`<p>Soms weet je de oppervlakte al. Dan reken je <b>terug</b>. Leg een pad van losse tegels.</p>
+${anim('rk-tegelpad')}
+<p>Kijk goed wat er gegeven is. Een omtrek halveer je eerst. Een oppervlakte deel je door de zijde die je kent.</p>`,
+  voorkennis:[{stap:'rk.m.011', tekst:'Omtrek berekenen', waarom:'Daar zie je waarom je de omtrek halveert.'}]
+ },
+ 'rk.m.016': {
+  snap:`<p>Is een langere rand ook een groter vlak? Zet met <b>hetzelfde hek</b> drie weitjes neer.</p>
+${anim('rk-weitje')}
+<p>Omtrek is het hek, oppervlakte is het gras. Vraag je bij elke som af welke van de twee je nodig hebt.</p>`
+ },
+ // ---- Cirkel ----
+ 'rk.m.029': {
+  snap:`<p>Straal, diameter, boog: wat is wat? Kijk naar een <b>geit aan een touw</b>.</p>
+${anim('rk-geit')}
+<p>De straal is altijd de korte van de twee. De diameter gaat helemaal naar de overkant.</p>`
+ },
+ 'rk.m.039': {
+  snap:`<p>Haal je de formules voor omtrek en oppervlakte door elkaar? Leg een <b>pizza in een doos</b>.</p>
+${anim('rk-pizzadoos')}
+<p>Een rand meet je met een lengte: π keer de diameter. Een vlak meet je met vierkanten: π keer straal keer straal.</p>`,
+  voorkennis:[{stap:'rk.m.029', tekst:'Straal en diameter', waarom:'Daar zie je hoe die twee bij elkaar horen.'}]
  }
 };
