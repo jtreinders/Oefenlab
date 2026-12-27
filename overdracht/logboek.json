@@ -13624,6 +13624,32 @@
     ]
   },
   {
+    "id": "hulpknoppen-vmbo-ronde-9",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes scheikundelabs, met 31 nieuwe animaties",
+    "omschrijving": "In Massa en massapercentage, Zouten, Metalen, Zeep en schoonmaken, Aardolie en kunststoffen en Broeikaseffect staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals fietsen bouwen bij overmaat of een schommel bij het broeikaseffect.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2558,
+      2583
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/massalab-uitleghulp.js",
+      "scheikunde/zouten/uitleghulp.js",
+      "scheikunde/zouten/vwo-uitleghulp.js",
+      "scheikunde/metalen/uitleghulp.js",
+      "scheikunde/schoonmaak/uitleghulp.js",
+      "scheikunde/koolstof/uitleghulp.js",
+      "scheikunde/broeikaseffect/uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-krachten",
     "publicatiedatum": null,
     "titel": "Hulpknoppen in zes labs over krachten, met 31 korte animaties",
@@ -13840,6 +13866,27 @@
       "techniek/stoomlab/index.html",
       "techniek/warmtepomplab/index.html",
       "techniek/laslab/index.html"
+    ]
+  },
+  {
+    "id": "uitleg-zeep-en-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Preciezere uitleg over zeep en broeikasgassen",
+    "omschrijving": "Bij Zeep en schoonmaken lees je wat warm water echt doet en waarom tandpasta een mengsel blijft. Bij Broeikaseffect staat duidelijker waar methaan vandaan komt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zeep en schoonmaken en Broeikaseffect",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2585
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/recepten.js",
+      "scheikunde/broeikaseffect/index.html"
     ]
   },
   {

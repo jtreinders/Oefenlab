@@ -178,7 +178,9 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 <ul><li><a href="../scheikunde/meetlab.html">Meten en eenheden</a></li><li><a href="../scheikunde/industriele-chemie/index.html">Industriële chemie</a></li><li><a href="../scheikunde/chemisch-rekenlab/index.html">Chemisch rekenen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
+<script src="../gedeeld/uitleghulp.js"></script>
 <script type="module">
+import { HULP } from "./massalab-uitleghulp.js";
 import { AM, ZN, EL_NAAM as EL_NAME, STOF, lesReactiebank } from "../gedeeld/chemiegegevens.js";
 
 /* ============================================================
@@ -1165,6 +1167,7 @@ function walkHTML(examples,title='Stap voor stap'){
    ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
+   <div id="whulp"></div>
    <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
 }
 function wireWalk(examples){
@@ -1178,6 +1181,8 @@ function wireWalk(examples){
     if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>'+st[i].h;}
     const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
     if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
+    document.getElementById('whulp').innerHTML=UitlegHulp.html(st[i].uid,HULP,{titel:st[i].t,laatste:i===st.length-1});
+    UitlegHulp.koppel({gaNaar:WALK.naar});
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
@@ -1188,8 +1193,12 @@ function wireWalk(examples){
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
   OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
+  /* hulpknoppen: het afspelen stopt als de leerling hulp opent; naar() springt naar een vaste stap-ID */
+  WALK.wacht=()=>{ if(WALK.timer){ if(OefenlabAnimatie.paused) OefenlabAnimatie.pause(false); stop(); } };
+  WALK.naar=uid=>{ const x=examples.findIndex(e=>e.steps.some(s=>s.uid===uid)); if(x<0) return; stop(); ex=x; document.querySelectorAll('#walk [data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ex===x))); go(examples[x].steps.findIndex(s=>s.uid===uid)); };
   go(0);
 }
+document.addEventListener('click',e=>{ if(e.target.closest('.uh-knop')) WALK.wacht?.(); });
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
 function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
@@ -1231,34 +1240,34 @@ function ML_WALK(){
   const omKG={type:'om',rx:kg,lim:1,exc:0,mLim:20,mExc:10,react:2.5,rest:7.5,unit:'g'};
   return [
   {label:'Massapercentage ijzer in Fe₂O₃', steps:[
-    {t:'1. De vraag',h:'<p>Hoeveel procent van de massa van ijzer(III)oxide, Fe<sub>2</sub>O<sub>3</sub>, komt van het ijzer?</p><p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>',go:()=>wtMassView(f,'Fe',0)},
-    {t:'2. Tel de atomen',h:'<p>Fe<sub>2</sub>O<sub>3</sub>: <b>2</b> ijzeratomen en <b>3</b> zuurstofatomen.</p>',go:()=>wtMassView(f,'Fe',1)},
-    {t:'3. Zoek de atoommassa’s op in Binas',h:'<p>Fe = <b>55,8 u</b> en O = <b>16,0 u</b>.</p><p>In de staaf rechts is elk atoom een stukje, zo breed als zijn massa. Een ijzeratoom is veel zwaarder dan een zuurstofatoom.</p>',dur:6,go:()=>wtMassView(f,'Fe',2)},
-    {t:'4. Massa per atoomsoort',h:'<p class="wmass">ijzer: 2 × 55,8 = <b>111,6 u</b><br>zuurstof: 3 × 16,0 = <b>48,0 u</b></p>',go:()=>wtMassView(f,'Fe',3)},
-    {t:'5. De totale massa',h:'<p class="wmass">111,6 + 48,0 = <b>159,6 u</b></p><p>Dat is de massa van één formule-eenheid Fe<sub>2</sub>O<sub>3</sub>.</p>',go:()=>wtMassView(f,'Fe',4)},
-    {t:'6. Deel door het totaal',h:'<p>Het deel is het ijzer: 111,6 u. Deel door de totale massa:</p><p class="wmass">111,6 / 159,6 = 0,699</p>',go:()=>wtMassView(f,'Fe',5)},
-    {t:'7. Keer 100%',h:'<p class="wmass">0,699 × 100% = <b>69,9%</b></p><p>69,9% van de massa van ijzer(III)oxide is ijzer.</p>',go:()=>wtMassView(f,'Fe',6)},
+    {uid:'ma-vraag',t:'1. De vraag',h:'<p>Hoeveel procent van de massa van ijzer(III)oxide, Fe<sub>2</sub>O<sub>3</sub>, komt van het ijzer?</p><p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>',go:()=>wtMassView(f,'Fe',0)},
+    {uid:'ma-tel',t:'2. Tel de atomen',h:'<p>Fe<sub>2</sub>O<sub>3</sub>: <b>2</b> ijzeratomen en <b>3</b> zuurstofatomen.</p>',go:()=>wtMassView(f,'Fe',1)},
+    {uid:'ma-atoommassa',t:'3. Zoek de atoommassa’s op in Binas',h:'<p>Fe = <b>55,8 u</b> en O = <b>16,0 u</b>.</p><p>In de staaf rechts is elk atoom een stukje, zo breed als zijn massa. Een ijzeratoom is veel zwaarder dan een zuurstofatoom.</p>',dur:6,go:()=>wtMassView(f,'Fe',2)},
+    {uid:'ma-soort',t:'4. Massa per atoomsoort',h:'<p class="wmass">ijzer: 2 × 55,8 = <b>111,6 u</b><br>zuurstof: 3 × 16,0 = <b>48,0 u</b></p>',go:()=>wtMassView(f,'Fe',3)},
+    {uid:'ma-totaal',t:'5. De totale massa',h:'<p class="wmass">111,6 + 48,0 = <b>159,6 u</b></p><p>Dat is de massa van één formule-eenheid Fe<sub>2</sub>O<sub>3</sub>.</p>',go:()=>wtMassView(f,'Fe',4)},
+    {uid:'ma-delen',t:'6. Deel door het totaal',h:'<p>Het deel is het ijzer: 111,6 u. Deel door de totale massa:</p><p class="wmass">111,6 / 159,6 = 0,699</p>',go:()=>wtMassView(f,'Fe',5)},
+    {uid:'ma-procent',t:'7. Keer 100%',h:'<p class="wmass">0,699 × 100% = <b>69,9%</b></p><p>69,9% van de massa van ijzer(III)oxide is ijzer.</p>',go:()=>wtMassView(f,'Fe',6)},
   ]},
   {label:'Welk zout? FeO, Fe₂O₃ of Fe₃O₄', steps:[
-    {t:'1. De meting',h:`<p>Ijzerwol is verbrand. Het ijzeroxide dat ontstaat, bevat <b>${nl(given)}%</b> ijzer. Is het FeO, Fe<sub>2</sub>O<sub>3</sub> of Fe<sub>3</sub>O<sub>4</sub>?</p>`,go:()=>wtCandView(C,given,0)},
-    {t:'2. Bereken FeO',h:`<p class="wmass">55,8 / (55,8 + 16,0) × 100% = <b>${nl(pctOf('FeO','Fe'))}%</b></p><p>Dat is te veel ijzer.</p>`,go:()=>wtCandView(C,given,1)},
-    {t:'3. Bereken Fe₂O₃',h:`<p class="wmass">111,6 / 159,6 × 100% = <b>${nl(pctOf('Fe2O3','Fe'))}%</b></p><p>Dat is te weinig ijzer.</p>`,go:()=>wtCandView(C,given,2)},
-    {t:'4. Bereken Fe₃O₄',h:`<p class="wmass">3 × 55,8 = 167,4 u ijzer; totaal 167,4 + 64,0 = 231,4 u<br>167,4 / 231,4 × 100% = <b>${nl(pctOf('Fe3O4','Fe'))}%</b></p>`,go:()=>wtCandView(C,given,3)},
-    {t:'5. Kies de formule die past',h:'<p>72,3% past bij <b>Fe<sub>3</sub>O<sub>4</sub></b>. Het zout heet ijzer(II,III)oxide: er zitten Fe<sup>2+</sup>- én Fe<sup>3+</sup>-ionen in.</p>',go:()=>wtCandView(C,given,3,'Fe3O4')},
+    {uid:'ma-meting',t:'1. De meting',h:`<p>Ijzerwol is verbrand. Het ijzeroxide dat ontstaat, bevat <b>${nl(given)}%</b> ijzer. Is het FeO, Fe<sub>2</sub>O<sub>3</sub> of Fe<sub>3</sub>O<sub>4</sub>?</p>`,go:()=>wtCandView(C,given,0)},
+    {uid:'ma-feo',t:'2. Bereken FeO',h:`<p class="wmass">55,8 / (55,8 + 16,0) × 100% = <b>${nl(pctOf('FeO','Fe'))}%</b></p><p>Dat is te veel ijzer.</p>`,go:()=>wtCandView(C,given,1)},
+    {uid:'ma-fe2o3',t:'3. Bereken Fe₂O₃',h:`<p class="wmass">111,6 / 159,6 × 100% = <b>${nl(pctOf('Fe2O3','Fe'))}%</b></p><p>Dat is te weinig ijzer.</p>`,go:()=>wtCandView(C,given,2)},
+    {uid:'ma-fe3o4',t:'4. Bereken Fe₃O₄',h:`<p class="wmass">3 × 55,8 = 167,4 u ijzer; totaal 167,4 + 64,0 = 231,4 u<br>167,4 / 231,4 × 100% = <b>${nl(pctOf('Fe3O4','Fe'))}%</b></p>`,go:()=>wtCandView(C,given,3)},
+    {uid:'ma-kies',t:'5. Kies de formule die past',h:'<p>72,3% past bij <b>Fe<sub>3</sub>O<sub>4</sub></b>. Het zout heet ijzer(II,III)oxide: er zitten Fe<sup>2+</sup>- én Fe<sup>3+</sup>-ionen in.</p>',go:()=>wtCandView(C,given,3,'Fe3O4')},
   ]},
   {label:'Massaverhouding en overmaat', steps:[
-    {t:'1. De reactie',h:`<p>Houtskool verbrandt: ${eqHTML(hk,hk.sol)}. In welke verhouding reageren de stoffen?</p>`,go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
-    {t:'2. Molecuulmassa’s',h:'<p class="wmass">C: 12,0 u · O<sub>2</sub>: 2 × 16,0 = 32,0 u · CO<sub>2</sub>: 12,0 + 2 × 16,0 = 44,0 u</p>',go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
-    {t:'3. Keer de coëfficiënt',h:'<p>Alle coëfficiënten zijn 1. De massaverhouding is <b>12,0 : 32,0 : 44,0</b>.</p><p>In de staven rechts is elk atoom een stukje, zo breed als zijn massa.</p>',go:()=>{ VK={type:'mv',rx:hk,showAll:true}; renderView(); }},
-    {t:'4. De verhoudingstabel',h:'<p>Hoeveel CO<sub>2</sub> ontstaat uit 3,0 kg houtskool?</p><p class="wmass">factor = 3,0 / 12,0 = 0,25<br>CO<sub>2</sub>: 44,0 × 0,25 = <b>11 kg</b></p>',dur:6,go:()=>{ VK={type:'vt',rx:hk,a:0,b:2,unit:'kg',given:3,want:11,showAll:true}; renderView(); }},
-    {t:'5. Overmaat: schat eerst',h:'<p>Je mengt 10 g waterstof en 20 g zuurstof: '+eqHTML(kg,kg.sol)+'.</p><p>De massaverhouding is 4,0 : 32 = 1,0 : 8,0. Je hebt veel meer zuurstof nodig dan waterstof. Je houdt dus waarschijnlijk waterstof over.</p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:false}); renderView(); }},
-    {t:'6. Reken de overmaat uit',h:'<p>De zuurstof raakt als eerste op. Met 20 g zuurstof reageert 20 / 8,0 = 2,5 g waterstof.</p><p class="wmass">overmaat = 10 − 2,5 = <b>7,5 g waterstof</b></p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:true}); renderView(); }},
+    {uid:'ma-houtskool',t:'1. De reactie',h:`<p>Houtskool verbrandt: ${eqHTML(hk,hk.sol)}. In welke verhouding reageren de stoffen?</p>`,go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
+    {uid:'ma-molecuulmassa',t:'2. Molecuulmassa’s',h:'<p class="wmass">C: 12,0 u · O<sub>2</sub>: 2 × 16,0 = 32,0 u · CO<sub>2</sub>: 12,0 + 2 × 16,0 = 44,0 u</p>',go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
+    {uid:'ma-verhouding',t:'3. Keer de coëfficiënt',h:'<p>Alle coëfficiënten zijn 1. De massaverhouding is <b>12,0 : 32,0 : 44,0</b>.</p><p>In de staven rechts is elk atoom een stukje, zo breed als zijn massa.</p>',go:()=>{ VK={type:'mv',rx:hk,showAll:true}; renderView(); }},
+    {uid:'ma-tabel',t:'4. De verhoudingstabel',h:'<p>Hoeveel CO<sub>2</sub> ontstaat uit 3,0 kg houtskool?</p><p class="wmass">factor = 3,0 / 12,0 = 0,25<br>CO<sub>2</sub>: 44,0 × 0,25 = <b>11 kg</b></p>',dur:6,go:()=>{ VK={type:'vt',rx:hk,a:0,b:2,unit:'kg',given:3,want:11,showAll:true}; renderView(); }},
+    {uid:'ma-overmaat',t:'5. Overmaat: schat eerst',h:'<p>Je mengt 10 g waterstof en 20 g zuurstof: '+eqHTML(kg,kg.sol)+'.</p><p>De massaverhouding is 4,0 : 32 = 1,0 : 8,0. Je hebt veel meer zuurstof nodig dan waterstof. Je houdt dus waarschijnlijk waterstof over.</p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:false}); renderView(); }},
+    {uid:'ma-overmaat-reken',t:'6. Reken de overmaat uit',h:'<p>De zuurstof raakt als eerste op. Met 20 g zuurstof reageert 20 / 8,0 = 2,5 g waterstof.</p><p class="wmass">overmaat = 10 − 2,5 = <b>7,5 g waterstof</b></p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:true}); renderView(); }},
   ]},
   {label:'Massa bij een reactie', steps:[
-    {t:'1. De reactie',h:`<p>Methaan verbrandt: ${eqHTML(rx,rx.sol)}. Wat gebeurt er met de massa?</p>`,go:()=>{ VK={type:'rx',rx,showAll:false}; renderView(); }},
-    {t:'2. Massa vóór de pijl',h:`<p class="wmass">CH<sub>4</sub>: 16,0 u · 2 O<sub>2</sub>: 2 × 32,0 = 64,0 u<br>samen <b>${nl(tot('L'))} u</b></p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
-    {t:'3. Massa na de pijl',h:`<p class="wmass">CO<sub>2</sub>: 44,0 u · 2 H<sub>2</sub>O: 2 × 18,0 = 36,0 u<br>samen <b>${nl(tot('R'))} u</b></p><p>Beide staven rechts zijn even lang.</p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
-    {t:'4. Waarom is dat zo?',h:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij. Ze worden alleen anders gegroepeerd. Daarom blijft de massa gelijk: de <b>wet van behoud van massa</b>.</p>',dur:6,
+    {uid:'ma-methaan',t:'1. De reactie',h:`<p>Methaan verbrandt: ${eqHTML(rx,rx.sol)}. Wat gebeurt er met de massa?</p>`,go:()=>{ VK={type:'rx',rx,showAll:false}; renderView(); }},
+    {uid:'ma-voor',t:'2. Massa vóór de pijl',h:`<p class="wmass">CH<sub>4</sub>: 16,0 u · 2 O<sub>2</sub>: 2 × 32,0 = 64,0 u<br>samen <b>${nl(tot('L'))} u</b></p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
+    {uid:'ma-na',t:'3. Massa na de pijl',h:`<p class="wmass">CO<sub>2</sub>: 44,0 u · 2 H<sub>2</sub>O: 2 × 18,0 = 36,0 u<br>samen <b>${nl(tot('R'))} u</b></p><p>Beide staven rechts zijn even lang.</p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
+    {uid:'ma-behoud',t:'4. Waarom is dat zo?',h:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij. Ze worden alleen anders gegroepeerd. Daarom blijft de massa gelijk: de <b>wet van behoud van massa</b>.</p>',dur:6,
      go:tok=>{ VK={type:'rx',rx,showAll:true}; renderView(); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&view2) view2.play(buildScene(rx,rx.sol)); },500); }},
   ]},
   ];
@@ -1269,8 +1278,9 @@ function render(){ const note=document.getElementById('walkSceneNote');if(note)n
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); if(t!=='oefen') VK=null; render(); };
 $('#vPlay').onclick=()=>{ const it=tab==='oefen'?Q:VK; if(it&&it.rx&&view2) view2.play(buildScene(it.rx,it.rx.sol)); };
+const terugBij=UitlegHulp.hervat(); if(terugBij) tab='uitleg';   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+tab));
-render();
+render(); if(terugBij) WALK.naar(terugBij);
 window.OefenlabRuimteData=()=>{
  const it=tab==='oefen'?Q:VK;if(!it)return null;
  const item=(f,pos=[0,0,0])=>({geo:geomOf(f),pos,color:COLOR,label:uniF(f)});

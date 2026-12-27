@@ -118,7 +118,7 @@ function l1(){
     if(u.zeep)st.push(keuze('Waarom lukt het niet met alleen water?','Vet lost niet op in water en spoelt niet weg.',['Het water is te koud.','Vet lost niet op in water en spoelt niet weg.','Vet is zwaarder dan water.'],{hint:'Kijk wat er met het vet gebeurt in het beeld.'}));
     return {tag:'schoon met water?',ask:`Op een bord zit ${u.naam}.`,big:'Krijg je het schoon met water?',beeld:{scene:'afwas',vuil:u.id,warm:true,zeep:false,gespoeld:false},stappen:st};}
   return {tag:'warm water',ask:'Bij schoonmaken gebruik je vaak warm water.',big:'Waarom?',beeld:{scene:'afwas',vuil:'zout',warm:true,zeep:false,gespoeld:false},
-    stappen:[keuze('Waarom gebruik je warm water?','In warm water lossen vaste stoffen en vloeistoffen beter op.',['In warm water lossen vaste stoffen en vloeistoffen beter op.','Warm water doodt alle bacteriën.','Warm water lost vet op zonder zeep.'],{kern:true,hint:'Denk aan suiker in koude en in warme thee.',na:{gespoeld:true},fb:{'Warm water lost vet op zonder zeep.':'Ook in warm water lost vet niet op. Daarvoor heb je zeep nodig.'}})]};
+    stappen:[keuze('Waarom gebruik je warm water?','In warm water lossen vaste stoffen en vloeistoffen sneller op.',['In warm water lossen vaste stoffen en vloeistoffen sneller op.','Warm water doodt alle bacteriën.','Warm water lost vet op zonder zeep.'],{kern:true,hint:'Denk aan suiker in koude en in warme thee.',na:{gespoeld:true},fb:{'Warm water lost vet op zonder zeep.':'Ook in warm water lost vet niet op. Daarvoor heb je zeep nodig.'}})]};
 }
 
 /* L2 soorten water */
