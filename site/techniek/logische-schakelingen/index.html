@@ -109,6 +109,8 @@ if (new URLSearchParams(location.search).get('niveau') === '3') document.body.da
 import * as K from './kern.js';
 import * as Q from './vragen.js';
 import {teken} from './beeld.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEGHULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -653,21 +655,21 @@ const WALK = {
       b: {soort: 'poorten', net: Q.VOLLE_OPTELLER, inp: {A: 1, B: 1, Ci: 0}}},
   ],
   3: [
-    {t: '1. Talstelsels', p: 'Een **bit** is 0 of 1. Van rechts naar links tellen de plekken 1, 2, 4, 8, … mee. 4 bits vormen één **hexadecimaal** cijfer (0–9, A–F).',
+    {id: 'dt-talstelsels', t: '1. Talstelsels', p: 'Een **bit** is 0 of 1. Van rechts naar links tellen de plekken 1, 2, 4, 8, … mee. 4 bits vormen één **hexadecimaal** cijfer (0–9, A–F).',
       b: {soort: 'bits', waarde: 0b10110110, verberg: ''}},
-    {t: '2. Van tabel naar formule', p: 'Elke rij met Q = 1 is een **minterm**, zoals ¬A·B·C. Tel ze op met +. Dat heet een **som van producten**. Hij klopt altijd, maar is vaak te lang.',
+    {id: 'dt-minterm', t: '2. Van tabel naar formule', p: 'Elke rij met Q = 1 is een **minterm**, zoals ¬A·B·C. Tel ze op met +. Dat heet een **som van producten**. Hij klopt altijd, maar is vaak te lang.',
       b: {soort: 'kmap', n: 3, vars: ['A', 'B', 'C'], cellen: [0, 0, 0, 1, 0, 1, 1, 1]}},
-    {t: '3. Het Karnaugh-diagram', p: 'In een **Karnaugh-diagram** staan de rijen van de tabel als vakjes. De volgorde is **00, 01, 11, 10** (Gray-code). Naast elkaar verschilt steeds maar één bit. Het kleine getal in een vakje is het rijnummer.',
+    {id: 'dt-karnaugh', t: '3. Het Karnaugh-diagram', p: 'In een **Karnaugh-diagram** staan de rijen van de tabel als vakjes. De volgorde is **00, 01, 11, 10** (Gray-code). Naast elkaar verschilt steeds maar één bit. Het kleine getal in een vakje is het rijnummer.',
       b: {soort: 'kmap', n: 4, vars: ['A', 'B', 'C', 'D'], cellen: [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]}},
-    {t: '4. Groepen maken', p: 'Omcirkel enen in groepen van **1, 2, 4 of 8**, zo groot mogelijk. De randen lopen door, ook de vier hoeken. Per groep houd je alleen de letters die niet veranderen.',
+    {id: 'dt-groepen', t: '4. Groepen maken', p: 'Omcirkel enen in groepen van **1, 2, 4 of 8**, zo groot mogelijk. De randen lopen door, ook de vier hoeken. Per groep houd je alleen de letters die niet veranderen.',
       b: {soort: 'kmap', n: 4, vars: ['A', 'B', 'C', 'D'], cellen: [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1], groepen: K.vereenvoudig(4, [0, 2, 5, 7, 8, 10, 13, 15])}},
-    {t: '5. Latch en flipflop', p: 'Een **latch** reageert zolang de enable hoog is. Een **flipflop** reageert alleen op de **klokflank** (het moment dat de klok van 0 naar 1 gaat). Daardoor verandert alles in een schakeling tegelijk.',
+    {id: 'dt-latch-flipflop', t: '5. Latch en flipflop', p: 'Een **latch** reageert zolang de enable hoog is. Een **flipflop** reageert alleen op de **klokflank** (het moment dat de klok van 0 naar 1 gaat). Daardoor verandert alles in een schakeling tegelijk.',
       b: {soort: 'ff', type: 'D', q: 0, x: {D: 1}, verberg: false}},
-    {t: '6. D, T en JK', p: '**D**: Q wordt D. **T**: bij T = 1 klapt Q om. **JK**: J zet, K wist, J = K = 1 klapt om. De **SR-latch** mag niet S = R = 1 krijgen.',
+    {id: 'dt-flipflops', t: '6. D, T en JK', p: '**D**: Q wordt D. **T**: bij T = 1 klapt Q om. **JK**: J zet, K wist, J = K = 1 klapt om. De **SR-latch** mag niet S = R = 1 krijgen.',
       b: {soort: 'ff', type: 'JK', q: 0, x: {J: 1, K: 1}, verberg: false}},
-    {t: '7. Tellers', p: 'Zet T-flipflops met T = 1 achter elkaar. **QA** klapt bij elke puls om, **QB** bij elke tweede, **QC** bij elke vierde. Samen tellen ze binair: 000, 001, 010, …',
+    {id: 'dt-tellers', t: '7. Tellers', p: 'Zet T-flipflops met T = 1 achter elkaar. **QA** klapt bij elke puls om, **QB** bij elke tweede, **QC** bij elke vierde. Samen tellen ze binair: 000, 001, 010, …',
       b: {soort: 'teller', bits: 3, start: 0, pulsen: 8, mod: 8, op: true, verberg: false}},
-    {t: '8. Toestandsmachines', p: 'Een **toestandsmachine** onthoudt in welke toestand hij is. Bij elke klokpuls kiest hij met de invoer de volgende toestand. Deze machine geeft 1 als hij twee enen achter elkaar ziet.',
+    {id: 'dt-toestandsmachine', t: '8. Toestandsmachines', p: 'Een **toestandsmachine** onthoudt in welke toestand hij is. Bij elke klokpuls kiest hij met de invoer de volgende toestand. Deze machine geeft 1 als hij twee enen achter elkaar ziet.',
       b: {soort: 'fsm', fsm: Q.MACHINES[0], huidig: 'S2', invoer: [0, 1, 1], verberg: false}},
   ],
 };
@@ -693,6 +695,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap · ${NIVNAAM[NIV]}</h2>
     <div class="wprog">Stap ${w + 1} van ${lijst.length}<span class="wdots">${lijst.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < w ? 'done' : ''} ${i === w ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(x.t)}</h3><p>${vet(x.p)}</p></div>
+    ${x.id ? UitlegHulp.html(x.id, UITLEGHULP, {titel: x.t, laatste: w === lijst.length - 1}) : ''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${w === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${w === lijst.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
     ${NASLAG[NIV]}`;
   toon(x.b); caption(esc(x.t), '');
@@ -705,6 +708,14 @@ function renderUitleg() {
     ga(0); const door = () => { speel = setTimeout(() => { if (W[NIV] < WALK[NIV].length - 1 && TAB === 'uitleg') { ga(W[NIV] + 1); door(); } else { stopSpeel(); TAB === 'uitleg' && renderUitleg(); } }, STIL ? 6000 : 4500); };
     speel = 1; door(); renderUitleg(); $('#wspeel').focus();
   };
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. Alleen niveau 3 heeft ID's. */
+function gaNaarStap(id) {
+  const n = [1, 2, 3].find(k => WALK[k].some(x => x.id === id)); if (!n) return;
+  stopSpeel(); W[n] = WALK[n].findIndex(x => x.id === id);
+  if (NIV !== n) { NIV = n; bewaar('niveau', n); document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === n))); }
+  zetTab('uitleg');
 }
 function stopSpeel() { if (speel) { clearTimeout(speel); speel = null; } }
 document.addEventListener('keydown', e => {
@@ -719,6 +730,7 @@ document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-press
 tabs.forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB)));
 zetStijl(INST.stijl || 'iec');
 render();
+{ const terug = UitlegHulp.hervat(); if (terug) gaNaarStap(terug); }
 </script>
 </body>
 </html>

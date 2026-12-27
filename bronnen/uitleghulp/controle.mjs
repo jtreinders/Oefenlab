@@ -39,6 +39,11 @@ const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/ind
   stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
   hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
 
+/* Hoger onderwijs met de uitleg in WALK in index.html (Spectroscopie, Additie, Aromatische substitutie, Orbitalen): hulp uit uitleghulp.js in dezelfde map. */
+const hoger = (naam, map) => ({ naam, vak: 'hoger-onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/hoger-onderwijs/${map}/index.html`), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/hoger-onderwijs/${map}/uitleghulp.js`)).HULP });
+
 /* Stoffen, Scheidingsmethoden en Meten en eenheden delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
 const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
   stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
@@ -152,6 +157,14 @@ const LABS = [
   { naam: 'Amfolyten', vak: 'scheikunde', pagina: 'scheikunde/amfolyten/index.html',
     stappen: async () => (await laad('site/scheikunde/amfolyten/uitleg.js')).uitlegStappen('hco3').map(s => s.id),
     hulp: async () => (await laad('site/scheikunde/amfolyten/uitleghulp.js')).HULP },
+  hoger('Spectroscopie', 'spectroscopie'),
+  hoger('Additie aan alkenen', 'additie'),
+  hoger('Aromatische substitutie', 'aromatische-substitutie'),
+  hoger('Orbitalen en elektronenconfiguratie', 'orbitallab'),
+  /* Digitale techniek = niveau 3 van Logische schakelingen. Niveau 1 en 2 volgen in #2276 en hebben nog geen stap-ID's. */
+  { naam: 'Digitale techniek', vak: 'techniek', pagina: 'techniek/logische-schakelingen/index.html',
+    stappen: () => alle(stuk(lees('site/techniek/logische-schakelingen/index.html'), 'const WALK = {', 'const NASLAG'), /\{id: '(dt-[^']+)', t:/g),
+    hulp: async () => (await laad('site/techniek/logische-schakelingen/uitleghulp.js')).HULP },
   { naam: 'Water', vak: 'natuurkunde', pagina: 'natuurkunde/waterlab/index.html',
     stappen: () => { const b = lees('site/natuurkunde/waterlab/waterlab.js'); return [...alle(stuk(b, 'const WALKS = {', 'let WI ='), /\{id: '([^']+)', t:/g), ...alle(b, /\{n: '([^']+)', f:/g).map(n => 'neerslag-' + n), ...alle(b, /\{n: '([^']+)', van:/g).map(n => 'overgang-' + n)]; },
     hulp: async () => (await laad('site/natuurkunde/waterlab/uitleghulp.js')).HULP },

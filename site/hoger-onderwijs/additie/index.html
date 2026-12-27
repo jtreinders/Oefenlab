@@ -86,6 +86,8 @@
 <script type="module">
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEGHULP} from './uitleghulp.js';
 import {Afspeler} from './animatie.js';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -154,16 +156,16 @@ function renderVrij(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
- {t:'Wat is een additie?',a:'etheen',r:'hbr',i:2,p:'Een C=C-binding bestaat uit een σ-binding en een π-binding. De π-elektronen zitten boven en onder het vlak van het molecuul en zijn makkelijk bereikbaar. Bij een <b>additie</b> breekt de π-binding en komt er op elk C-atoom een nieuwe groep. Etheen en HBr worden zo broomethaan.'},
- {t:'Elektrofiele additie van HBr',a:'propeen',r:'hbr',i:0,p:'HBr is een sterk zuur. Het H-atoom is een <b>elektrofiel</b> (zoekt elektronen). De π-elektronen van C=C vallen H aan: de eerste kromme pijl. De H–Br-binding breekt en Br houdt beide elektronen: de tweede pijl. Druk op ▶ Afspelen.'},
- {t:'Carbokation en Markovnikov',a:'propeen',r:'hbr',i:1,p:'Na stap 1 is er een <b>carbokation</b>: een C-atoom met maar drie bindingen en een positieve lading. Hoe meer alkylgroepen eraan, hoe stabieler: tertiair > secundair > primair. Daarom gaat H⁺ naar het C-atoom met de meeste H-atomen. Dat is de <b>regel van Markovnikov</b>. Soms schuift een carbokation om naar een stabielere vorm (omlegging, §7.11); dat laat dit lab buiten beschouwing.'},
- {t:'Hydratatie met zuur',a:'methylpropeen',r:'water',i:0,p:'Met water en een zuur (H₂SO₄) ontstaat een alcohol. Het mechanisme lijkt op dat van HBr: eerst H⁺ erop, dan valt water het carbokation aan, en tot slot gaat er weer een H⁺ af. Het zuur wordt niet verbruikt: het is een <b>katalysator</b>. Ook hier geldt Markovnikov.'},
- {t:'Br₂: het bromoniumion',a:'cyclohexeen',r:'br2',i:1,p:'Br₂ vormt geen carbokation, maar een <b>bromoniumion</b>: een driering waarin Br beide C-atomen overbrugt. Br zit aan één kant van het vlak. Br⁻ kan dan alleen nog van de andere kant aanvallen. Zo komen de twee Br-atomen tegenover elkaar: <b>anti-additie</b>. Cyclohexeen geeft trans-1,2-dibroomcyclohexaan.'},
- {t:'Anti-additie en stereo-isomeren',a:'ebuteen',r:'br2',i:2,p:'Bij but-2-een ontstaan twee stereocentra. (E)-but-2-een + Br₂ (anti) geeft één stof: <b>meso</b>-2,3-dibroombutaan. (Z)-but-2-een + Br₂ geeft een <b>racemisch mengsel</b> van (2R,3R) en (2S,3S). Probeer het in Vrij proberen, en gebruik het lab Stereochemie om R en S te controleren.'},
- {t:'Bromohydrine: water doet mee',a:'methylpropeen',r:'brwater',i:1,p:'Is er veel water, dan valt water het bromoniumion aan in plaats van Br⁻. Dat gebeurt op het <b>meest gesubstitueerde</b> C-atoom: daar is de positieve lading het grootst. Je krijgt een <b>bromohydrine</b>: Br en OH, anti, met OH volgens Markovnikov.'},
- {t:'Hydrogenering: syn',a:'zbuteen',r:'h2',i:1,p:'Met H₂ en een metaal (Pd op koolstof) wordt een alkeen een alkaan. De reactie gebeurt op het <b>oppervlak</b> van het metaal. Beide H-atomen komen van het metaal, dus van dezelfde kant: <b>syn-additie</b>.'},
- {t:'Hydroborering: anti-Markovnikov',a:'mcyclohexeen',r:'bh3',i:1,p:'B en H hechten in één stap aan dezelfde kant van het alkeen (syn). B hecht aan het minst gesubstitueerde C-atoom, waar het meer ruimte heeft. In de overgangstoestand stabiliseren alkylgroepen de gedeeltelijke positieve lading (δ+) op het meer gesubstitueerde C-atoom. Daar hecht H. In een aparte oxidatiestap komt OH op de plaats van B, met behoud van configuratie: zo ontstaat het anti-Markovnikov-product.'},
- {t:'Overzicht',a:'propeen',r:'bh3',i:3,p:'Kijk bij elke additie naar drie vragen. <b>Wat komt erbij?</b> <b>Op welk C-atoom?</b> (Markovnikov, behalve bij BH₃.) <b>Aan welke kant?</b> (Via een carbokation van twee kanten, via een bromoniumion anti, op een metaal of met BH₃ syn.) De tabel hieronder zet alles op een rij.'},
+ {id:'ad-wat',t:'Wat is een additie?',a:'etheen',r:'hbr',i:2,p:'Een C=C-binding bestaat uit een σ-binding en een π-binding. De π-elektronen zitten boven en onder het vlak van het molecuul en zijn makkelijk bereikbaar. Bij een <b>additie</b> breekt de π-binding en komt er op elk C-atoom een nieuwe groep. Etheen en HBr worden zo broomethaan.'},
+ {id:'ad-hbr',t:'Elektrofiele additie van HBr',a:'propeen',r:'hbr',i:0,p:'HBr is een sterk zuur. Het H-atoom is een <b>elektrofiel</b> (zoekt elektronen). De π-elektronen van C=C vallen H aan: de eerste kromme pijl. De H–Br-binding breekt en Br houdt beide elektronen: de tweede pijl. Druk op ▶ Afspelen.'},
+ {id:'ad-markovnikov',t:'Carbokation en Markovnikov',a:'propeen',r:'hbr',i:1,p:'Na stap 1 is er een <b>carbokation</b>: een C-atoom met maar drie bindingen en een positieve lading. Hoe meer alkylgroepen eraan, hoe stabieler: tertiair > secundair > primair. Daarom gaat H⁺ naar het C-atoom met de meeste H-atomen. Dat is de <b>regel van Markovnikov</b>. Soms schuift een carbokation om naar een stabielere vorm (omlegging, §7.11); dat laat dit lab buiten beschouwing.'},
+ {id:'ad-hydratatie',t:'Hydratatie met zuur',a:'methylpropeen',r:'water',i:0,p:'Met water en een zuur (H₂SO₄) ontstaat een alcohol. Het mechanisme lijkt op dat van HBr: eerst H⁺ erop, dan valt water het carbokation aan, en tot slot gaat er weer een H⁺ af. Het zuur wordt niet verbruikt: het is een <b>katalysator</b>. Ook hier geldt Markovnikov.'},
+ {id:'ad-bromonium',t:'Br₂: het bromoniumion',a:'cyclohexeen',r:'br2',i:1,p:'Br₂ vormt geen carbokation, maar een <b>bromoniumion</b>: een driering waarin Br beide C-atomen overbrugt. Br zit aan één kant van het vlak. Br⁻ kan dan alleen nog van de andere kant aanvallen. Zo komen de twee Br-atomen tegenover elkaar: <b>anti-additie</b>. Cyclohexeen geeft trans-1,2-dibroomcyclohexaan.'},
+ {id:'ad-stereo',t:'Anti-additie en stereo-isomeren',a:'ebuteen',r:'br2',i:2,p:'Bij but-2-een ontstaan twee stereocentra. (E)-but-2-een + Br₂ (anti) geeft één stof: <b>meso</b>-2,3-dibroombutaan. (Z)-but-2-een + Br₂ geeft een <b>racemisch mengsel</b> van (2R,3R) en (2S,3S). Probeer het in Vrij proberen, en gebruik het lab Stereochemie om R en S te controleren.'},
+ {id:'ad-bromohydrine',t:'Bromohydrine: water doet mee',a:'methylpropeen',r:'brwater',i:1,p:'Is er veel water, dan valt water het bromoniumion aan in plaats van Br⁻. Dat gebeurt op het <b>meest gesubstitueerde</b> C-atoom: daar is de positieve lading het grootst. Je krijgt een <b>bromohydrine</b>: Br en OH, anti, met OH volgens Markovnikov.'},
+ {id:'ad-hydrogenering',t:'Hydrogenering: syn',a:'zbuteen',r:'h2',i:1,p:'Met H₂ en een metaal (Pd op koolstof) wordt een alkeen een alkaan. De reactie gebeurt op het <b>oppervlak</b> van het metaal. Beide H-atomen komen van het metaal, dus van dezelfde kant: <b>syn-additie</b>.'},
+ {id:'ad-hydroborering',t:'Hydroborering: anti-Markovnikov',a:'mcyclohexeen',r:'bh3',i:1,p:'B en H hechten in één stap aan dezelfde kant van het alkeen (syn). B hecht aan het minst gesubstitueerde C-atoom, waar het meer ruimte heeft. In de overgangstoestand stabiliseren alkylgroepen de gedeeltelijke positieve lading (δ+) op het meer gesubstitueerde C-atoom. Daar hecht H. In een aparte oxidatiestap komt OH op de plaats van B, met behoud van configuratie: zo ontstaat het anti-Markovnikov-product.'},
+ {id:'ad-overzicht',t:'Overzicht',a:'propeen',r:'bh3',i:3,p:'Kijk bij elke additie naar drie vragen. <b>Wat komt erbij?</b> <b>Op welk C-atoom?</b> (Markovnikov, behalve bij BH₃.) <b>Aan welke kant?</b> (Via een carbokation van twee kanten, via een bromoniumion anti, op een metaal of met BH₃ syn.) De tabel hieronder zet alles op een rij.'},
 ];
 let W=0;
 function zetStap(i){W=i;const w=WALK[W];renderUitleg();laad(w.a,w.r,w.i);}
@@ -172,12 +174,16 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p><p class="small">Rechts: ${esc(K.alkeen(w.a).naam)} + ${esc(K.reagens(w.r).naam)}.</p></div>
+    ${UitlegHulp.html(w.id,UITLEGHULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
   <section class="card naslag"><h2>Overzicht (H8)</h2><div class="tabelvak"><table><thead><tr><th>reagens</th><th>erbij</th><th>via</th><th>regio</th><th>kant</th></tr></thead><tbody>
     ${K.REAGENTIA.map(r=>`<tr><td>${esc(r.naam)}</td><td>${esc(K.toevoeging(r))}</td><td>${esc(r.via)}</td><td>${esc(r.regel||'–')}</td><td>${esc(r.wijze)}</td></tr>`).join('')}</tbody></table></div></section>`;
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id){const i=WALK.findIndex(w=>w.id===id);if(i<0)return;if(TAB!=='uitleg'){document.querySelector('nav.tabs [data-tab="uitleg"]').click();}zetStap(i);}
 
 /* ============================================================
    OEFENEN
@@ -240,7 +246,7 @@ function renderResultaat(){
 /* ---------- start ---------- */
 render();
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
-{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
+{const terug=UitlegHulp.hervat(),h=location.hash.slice(1);if(terug)gaNaarStap(terug);else if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
