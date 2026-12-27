@@ -11,7 +11,7 @@ const H = await laad('hefbomen-uitleghulp.js'), K = await laad('kracht-en-bewegi
 const A = window.UitlegHulp.animaties, bijna = (a, b, m = 1e-9) => assert.ok(Math.abs(a - b) <= m, `${a} is geen ${b}`);
 
 test('elke animatie: eigen zin per beeld, letters minstens 14 px, geen NaN', () => {
-  assert.equal(Object.keys(A).length, 31);
+  assert.equal(Object.keys(A).length, 32);
   for (const a of Object.values(A)) { const Z = Array.from({ length: a.fasen }, (_, i) => a.teken(i / (a.fasen - 1)).tekst); keur({ FASEN: a.fasen, teksten: () => Z, beeld: a.teken }); }
 });
 test('Veren: groei 12 en 3 cm, dubbele uitrekking, evenveel knikkers, bungee volgt uit de energie', () => {
@@ -30,6 +30,10 @@ test('Krachten samenstellen: 100 N over, de hulplijnen komen in één punt uit, 
   const s = S.PARA.beeld(1).svg, kb = plek(s, 'kb'), ka = plek(s, 'ka'); assert.deepEqual([kb[0] + b[0], kb[1] + b[1]], [ka[0] + a[0], ka[1] + a[1]]); assert.deepEqual([kb[0] + b[0], kb[1] + b[1]], [x + a[0] + b[0], y + a[1] + b[1]]);
   assert.deepEqual([S.TREK.v[0] + S.TREK.o[0], S.TREK.v[1] + S.TREK.o[1]], [120, -80]);
 });
+test('waslijn: 28, 45 en 122 N, en samen houden de twee kanten de trui van 40 N', () => {
+  assert.deepEqual(S.WAS.zak.map(d => Math.round(S.WAS.T(d))), [28, 45, 122]); for (const d of S.WAS.zak) bijna(2 * S.WAS.T(d) * d / Math.hypot(S.WAS.half, d), S.WAS.F, 1e-9);
+});
+test('Remweg: de vwo-stap Botsingstijd laat de botsproef zien', () => { assert.match(lees('verkeerslab-app.js'), /id: 'botsingstijd'[^\n]*doe: botsUitleg\}/); });
 test('Hefbomen: 24, 16 en 13 m, de haakse weg is het kortst, 2 en 18 N·m, touwdelen, rekenvoorbeeld', () => {
   assert.deepEqual(H.WEG.doel.map(x => Math.round(H.WEG.d(x))), [24, 16, 13]); for (let x = 0; x <= 360; x++) assert.ok(H.WEG.d(x) >= H.WEG.d(H.WEG.ik[0]));
   bijna(H.DEUR.M(H.DEUR.dicht), 2); bijna(H.DEUR.M(H.DEUR.ver), 18); assert.deepEqual(H.TOUWEN.n.map(n => H.TOUWEN.F / n), [120, 60, 40]); bijna(300 * .4, 120); bijna(120 / 150, .8);
