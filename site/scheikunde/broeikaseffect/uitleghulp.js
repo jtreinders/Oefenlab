@@ -50,7 +50,7 @@ export const ZWAAR = zet('bk-zwaar', maak({ naam: 'Een koolstofatoom van 12 krij
 ] }));
 
 export const HULP = {
-  'bk-zon': { geen: 'twijfel over dwars door de dampkring, voorgelegd aan JT in #2557' },
+  'bk-zon': { geen: 'één gebeurtenis, die het beeld laat zien' },
   'bk-aarde': {
     meer: `<p>Niet alleen de aarde straalt warmte uit. <b>Jij ook.</b> Je ziet dat zelf niet, want infrarood is onzichtbaar. Een <b>warmtecamera</b> kan het wel zien. Daarmee vindt de politie iemand in het pikdonker, en ziet een monteur waar warmte uit een huis lekt.</p>`
   },
@@ -61,7 +61,7 @@ export const HULP = {
   'bk-gassen': {
     snap: `<p>Het broeikaseffect is niet slecht. Zonder zou het overal vriezen. Vergelijk broeikasgassen met een <b>deken</b>. Een deken is zelf niet warm, maar je verliest minder snel je eigen warmte.</p><div data-uh-anim="bk-deken"></div>`
   },
-  'bk-meer': { geen: 'twijfel over de bron van methaan, voorgelegd aan JT in #2557' },
+  'bk-meer': { geen: 'noemt alleen waar de gassen vandaan komen' },
   'bk-versterkt': {
     snap: `<p>Blijft de aarde dan altijd maar opwarmen? Nee, tot er weer <b>evenveel</b> warmte uitgaat als er binnenkomt. Vergelijk het met een bad waarvan de afvoer een beetje verstopt raakt.</p><div data-uh-anim="bk-bad"></div>`
   },

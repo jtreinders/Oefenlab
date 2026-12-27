@@ -31,7 +31,7 @@ export const LUIER = zet('sm-luier', maak({ naam: 'Een korreltje uit een luier n
 
 export const HULP = {
   'sm-functies': { geen: 'noemt vier functies met een voorbeeld' },
-  'sm-water': { geen: 'twijfel over warm water en zout, voorgelegd aan JT in #2557' },
+  'sm-water': { geen: 'zegt per soort vuil al wat er gebeurt; waarom vet blijft zitten, volgt bij het zeepmolecuul' },
   'sm-soorten': { geen: 'noemt vijf soorten; de tabel eronder geeft uitleg' },
   'sm-indampen': { geen: 'het beeld laat zien wat er overblijft' },
   'sm-molecuul': { geen: 'noemt twee delen; het beeld laat ze zien' },
@@ -57,7 +57,7 @@ export const HULP = {
 <p>Miljoenen jaren later is die laag een krijtrots, soms wel honderden meters dik. De witte kliffen van <b>Dover</b> zijn zo ontstaan.</p>`
   },
   'sm-netwerk': { geen: 'het beeld laat het netwerk zien' },
-  'sm-micel': { geen: 'twijfel over het woord homogeen, voorgelegd aan JT in #2557' },
+  'sm-micel': { geen: 'het beeld laat de micel zien; hoe zeep olie verdeelt, staat al bij de stappen over zeep' },
   'sm-gel': {
     meer: `<p>In een <b>luier</b> zit bijna dezelfde truc. De korrels in een luier bestaan ook uit lange, opgerolde ketens. Komt er vocht bij, dan rollen ze uit en ontstaat er een gel. Daarom loopt een volle luier niet leeg.</p><div data-uh-anim="sm-luier"></div>`
   },
