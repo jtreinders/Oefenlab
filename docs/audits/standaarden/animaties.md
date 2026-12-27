@@ -1,6 +1,6 @@
 # Standaard: animaties en simulaties in de audit
 
-Versie 24 december 2026, met JT doorgelopen en akkoord. De [simulatiestandaard](../../SIMULATIESTANDAARD.md) blijft leidend, ook bij verschil. Dit blad geeft de regels een nummer voor het auditrapport. ★ = nieuwe regel.
+Versie 24 december 2026, met JT doorgelopen en akkoord. Regel S13 is toegevoegd op 27 december 2026 (besluit JT). De [simulatiestandaard](../../SIMULATIESTANDAARD.md) blijft leidend, ook bij verschil. Dit blad geeft de regels een nummer voor het auditrapport. ★ = nieuwe regel.
 
 ## Regels
 
@@ -18,13 +18,14 @@ Versie 24 december 2026, met JT doorgelopen en akkoord. De [simulatiestandaard](
 | S10 | ★ De beweging is met het oog te volgen. Niets lijkt door de snelheid achteruit te draaien. | | B; A als de richting verkeerd lijkt |
 | S11 | Labels zijn leesbaar, ook op 390 px. | §10 | C |
 | S12 | Een krachtpijl begint in het aangrijpingspunt (A) en heeft een zichtbare schaal (B). Besluit JT 16-12-2026. | | A of B |
+| S13 | ★ Moet de leerling twee dingen uit elkaar houden, dan hebben ze een eigen kleur. De som of tekst gebruikt dezelfde kleur. Elke kleur heeft één betekenis en er zijn er hoogstens drie. | LABSTIJL §8.5 | C; A als de kleur iets verkeerds zegt |
 
 ## Wat hoort erbij?
 
 - **Ook de animaties in de hulp bij een uitlegstap** (LABSTIJL.md §7a). Ze starten pas als de leerling de hulp opent, spelen één keer en hebben *Pauzeren* en *Opnieuw*.
 
 - **Alle regels:** natuurkunde, scheikunde, biologie, techniek, hoger onderwijs en natuurlijke processen bij aardrijkskunde.
-- **Wiskunde en Rekenen:** alleen S1, S3, S4, S7, S10 en S11.
+- **Wiskunde en Rekenen:** alleen S1, S3, S4, S7, S10, S11 en S13.
 - **Niet:** de Speelhal. Straling alleen bekijken, zie de [werkwijze](../README.md#3-zo-gaat-een-audit).
 
 ## Zo controleer je

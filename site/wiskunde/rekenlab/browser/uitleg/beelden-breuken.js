@@ -128,16 +128,16 @@ const vereenvoudigen = (() => {
 // ---- Vergelijken: 3/4 en 5/8 ----
 const vergelijken = beide(rond => {
  const a = rond ? {cx:100, cy:86, straal:76} : {x:20, y:14, b:300, h:52}, b = rond ? {cx:300, cy:86, straal:76} : {x:20, y:112, b:300, h:52};
- const pa = rond ? [100, 200] : [360, 38], pb = rond ? [300, 200] : [360, 136];
+ const pa = rond ? [100, 204] : [360, 40], pb = rond ? [300, 204] : [360, 138];
  const fijn = (extra = () => ({})) => delen('f', a, 8, i => ({kleur:i < 6 ? 1 : 0, rand:0, ...extra(i)})), grof = delen('g', a, 4, () => ({wit:0}));
- const onder = (extra = () => ({})) => delen('o', b, 8, i => ({kleur:i < 5 ? 1 : 0, ...extra(i)}));
- const ba = (t, n, e) => breuk('a', ...pa, t, n, {grootte:30, ...e}), bb = e => breuk('b', ...pb, '5', '8', {grootte:30, ...e});
+ const onder = (extra = () => ({})) => delen('o', b, 8, i => ({tint:2, kleur:i < 5 ? 1 : 0, ...extra(i)}));
+ const ba = (t, n, e) => breuk('a', ...pa, t, n, {grootte:rond ? 24 : 26, ...e, vlak:1, nadruk:''}), bb = e => breuk('b', ...pb, '5', '8', {grootte:rond ? 24 : 26, ...e, vlak:2, nadruk:''});
  const teken = rond ? [200, 208] : [200, 215];
  const plek6 = deel('extra', a, 5, 8);
  const om = rond ? {soort:'taartpunt', id:'extra', cx:a.cx, cy:a.cy, straal:a.straal, van:225, tot:270, uit:14, kleur:1} : {...plek6, y:a.y, kleur:1};
  return metMaat(MAAT, [
   {items:[...fijn(), ...grof, ...onder(), ba('3', '4'), bb()]},
-  {duur:900, items:[...fijn(i => rond && i < 2 ? {kleur:0} : {}), ...grof, ...onder(i => rond && !i ? {kleur:0} : {}), rond ? deel('m1', a, 0, 4, {op:8, kleur:1, begin:{uit:0, zicht:1}}) : {soort:'kader', id:'m1', x:a.x - 4, y:a.y - 6, b:a.b / 4 + 8, h:a.h + 12}, rond ? deel('m2', b, 0, 8, {op:8, kleur:1, begin:{uit:0, zicht:1}}) : {soort:'kader', id:'m2', x:b.x - 4, y:b.y - 6, b:b.b / 8 + 8, h:b.h + 12}, ba('3', '4', {nadruk:'noemer'}), bb({nadruk:'noemer'})]},
+  {duur:900, items:[...fijn(i => rond && i < 2 ? {kleur:0} : {}), ...grof, ...onder(i => rond && !i ? {kleur:0} : {}), rond ? deel('m1', a, 0, 4, {op:8, kleur:1, begin:{uit:0, zicht:1}}) : {soort:'kader', id:'m1', x:a.x - 4, y:a.y - 6, b:a.b / 4 + 8, h:a.h + 12}, rond ? deel('m2', b, 0, 8, {op:8, tint:2, kleur:1, begin:{uit:0, zicht:1}}) : {soort:'kader', id:'m2', x:b.x - 4, y:b.y - 6, b:b.b / 8 + 8, h:b.h + 12}, ba('3', '4', {nadruk:'noemer'}), bb({nadruk:'noemer'})]},
   {duur:2200, items:[...fijn(), ...grof, ...sneden('c', a, 8, 4, {}, 0, .8), ...onder(), ba('6', '8', {fase:[.7, 1]}), bb()]},
   {duur:3200, items:[...fijn(() => ({rand:1, fase:[0, .1]})), ...onder(), ...tel('x', a, 8, 6, {van:.05, tot:.5}), ...tel('y', b, 8, 5, {van:.55, tot:.95}), ba('6', '8', {nadruk:'teller'}), bb({nadruk:'teller'})]},
   {duur:1600, items:[...fijn(i => ({rand:1, ...(rond && i === 5 ? {kleur:0} : {})})), ...onder(), {...om, begin:{uit:0, zicht:1}}, ...(rond ? [] : [{soort:'kader', id:'ex', x:a.x + 5 * a.b / 8 - 3, y:a.y - 6, b:a.b / 8 + 6, h:a.h + 12}, {soort:'lijnstuk', id:'h', x1:a.x + 5 * a.b / 8, x2:a.x + 5 * a.b / 8, y1:a.y, y2:b.y + b.h}]), ba('6', '8'), bb(), tekst('t', ...teken, rond ? '>' : '1 stuk meer', {nadruk:true, grootte:rond ? 40 : 22, fase:[.5, 1]})]},
@@ -171,14 +171,15 @@ const omzetten = beide(rond => {
  const leeg = (k, extra = {}) => deel('h' + k, vak(k), 0, 1, {wit:0, ...extra});
  const s = rond ? [200, 175] : [348, 70], cijfer = (k, t, e = {}) => rond ? tekst('c' + k, vak(k).cx, 124, t, {grootte:22, nadruk:true, ...e}) : tekst('c' + k, 278, vak(k).y + 23, t, {grootte:20, nadruk:true, anker:'start', ...e});
  const gem = (id, x, y, h, t, n) => [tekst(id + 'h', x - 18, y + 12, h, {grootte:38}), breuk(id, x + 18, y, t, n, {grootte:28})];
- const g3 = f => reeks(13).map(i => thuis(i, f(i)));
+ // Hele pizza's in kleur 1, de 3 losse vijfden in kleur 2.
+ const g3 = f => reeks(13).map(i => thuis(i, {tint:i < 10 ? 1 : 2, ...f(i)}));
  return metMaat([400, rond ? 290 : 270], [
   {items:[...g3(i => ({rand:i < 10 ? 0 : 1})), ...[0, 1, 2].map(k => leeg(k)), ...gem('m', ...s, '2', '3', '5')]},
   {duur:2400, items:[...g3(i => ({rand:i < 10 ? 0 : 1})), ...[0, 1, 2].map(k => leeg(k)), ...sneden('c0', vak(0), 5, 1, {}, 0, .5), ...sneden('c1', vak(1), 5, 1, {}, .5, 1), ...gem('m', ...s, '2', '3', '5')]},
-  {duur:2400, items:[...g3(() => ({rand:1})), ...[0, 1, 2].map(k => leeg(k)), cijfer(0, '5', {fase:[.1, .3]}), cijfer(1, '10', {fase:[.4, .6]}), cijfer(2, '13', {fase:[.7, .9]}), breuk('r', ...s, '13', '5', {grootte:40, fase:[.8, 1]})]},
+  {duur:2400, items:[...g3(() => ({rand:1})), ...[0, 1, 2].map(k => leeg(k)), cijfer(0, '5', {nadruk:false, vlak:1, fase:[.1, .3]}), cijfer(1, '5', {nadruk:false, vlak:1, fase:[.4, .6]}), cijfer(2, '3', {nadruk:false, vlak:2, fase:[.7, .9]}), breuk('r', ...s, '13', '5', {grootte:40, fase:[.8, 1]})]},
   {duur:1600, items:[...reeks(17).map(hoop), breuk('r', ...(rond ? [200, 244] : [348, 70]), '17', '5', {grootte:rond ? 34 : 40})]},
-  {duur:4200, items:[...reeks(17).map(i => thuis(i, {fase:beurt(i, 17)})), ...[0, 1, 2, 3].map(k => leeg(k, {fase:[0, .1]})), ...[0, 1, 2].map(k => cijfer(k, String(k + 1), {fase:[(k * 5 + 5) / 17 - .02, (k * 5 + 5) / 17 + .04]})), breuk('r', ...(rond ? [200, 244] : [348, 70]), '17', '5', {grootte:rond ? 34 : 40, fase:[0, .1]})]},
-  {duur:1200, items:[...reeks(17).map(i => thuis(i, {rand:i < 15 ? .3 : 1})), ...[0, 1, 2, 3].map(k => leeg(k)), ...[0, 1, 2].map(k => cijfer(k, String(k + 1))), ...gem('m', ...(rond ? [200, 244] : [348, 70]), '3', '2', '5')]}
+  {duur:4200, items:[...reeks(17).map(i => thuis(i, {tint:i < 15 ? 1 : 2, fase:beurt(i, 17)})), ...[0, 1, 2, 3].map(k => leeg(k, {fase:[0, .1]})), ...[0, 1, 2].map(k => cijfer(k, String(k + 1), {fase:[(k * 5 + 5) / 17 - .02, (k * 5 + 5) / 17 + .04]})), breuk('r', ...(rond ? [200, 244] : [348, 70]), '17', '5', {grootte:rond ? 34 : 40, fase:[0, .1]})]},
+  {duur:1200, items:[...reeks(17).map(i => thuis(i, {tint:i < 15 ? 1 : 2, rand:i < 15 ? .3 : 1})), ...[0, 1, 2, 3].map(k => leeg(k)), ...[0, 1, 2].map(k => cijfer(k, String(k + 1))), ...gem('m', ...(rond ? [200, 244] : [348, 70]), '3', '2', '5')]}
  ]);
 });
 
