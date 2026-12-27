@@ -43,7 +43,10 @@ export const HULP = {
       <p class="uh-som">480 + 520 = 1000 = 2 × 500</p>
       <p>Rechtdoor draaien ze allebei 500.</p>`
   },
-  sperdifferentieel: { geen: 'Er staat een vraag open over deze uitleg (#2514). Hulp volgt als die beantwoord is.' },
+  sperdifferentieel: {
+    meer: `<p>Waarom staat een differentieelslot niet altijd aan? Met het slot erop <strong>moeten</strong> beide wielen even snel draaien. In een bocht kan dat niet: het buitenwiel legt een langere weg af.</p>
+      <p>De banden gaan dan schuiven en wringen. Op modder is dat niet erg, op asfalt slijt alles snel. Een bestuurder zet het slot dus alleen even aan als een wiel doordraait.</p>`
+  },
   'ketting-riem-planeet': { geen: 'De stap noemt varianten van dezelfde formule. Het planeetstelsel staat uitgelegd in het lab Fiets.' },
 
   vervolg: [

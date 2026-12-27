@@ -3,7 +3,11 @@
 import './uitleganimaties.js';
 
 export const HULP = {
-  druk: { geen: 'Er staat een vraag open over de getallen in deze stap (#2514). Hulp volgt als die beantwoord is.' },
+  druk: {
+    snap: `<p>Waar komt de oppervlakte vandaan? Een zuiger is rond. Je rekent met de <strong>straal</strong>: de helft van de diameter. Reken in centimeters, dan komt de druk uit in N/cm².</p>
+      <p>Neem een zuiger van 20 mm. De straal is 1 cm.</p>
+      <p class="uh-som">A = π × 1 × 1 = 3,14 cm² &nbsp;·&nbsp; p = 314 : 3,14 = 100 N/cm² = 10 bar</p>`
+  },
   pascal: {
     snap: `<p>De druk is aan beide kanten gelijk, maar de <strong>kracht</strong> niet. Dat lijkt gek. Druk is de kracht op <em>één</em> cm². Verdeel de zuigers dus eens in vakjes van 1 cm² en tel ze.</p>
       <div data-uh-anim="hydr-vakjes"></div>`,

@@ -98,7 +98,14 @@ export const HULP = {
       <p class="uh-som">Δp = ρ × a × Δv = 998 × 1000 × 1,3 ≈ 1.300.000 Pa = 13 bar</p>
       <p>Dat is ongeveer vijf keer de druk in een autoband. Die komt <strong>bovenop</strong> de druk die er al was. Thuis hoor je het soms: een klap in de leiding als een wasmachine de kraan in één keer dichtzet.</p>`
   },
-  'golf-terug': { geen: 'Er staat een vraag open over deze uitleg (#2514). Hulp volgt als die beantwoord is.' },
+  'golf-terug': {
+    snap: `<p>De golf is geen water dat terugstroomt. Het is een <strong>bericht</strong> dat wordt doorgegeven: stop, het is hier vol. Elk laagje water geeft het door aan het laagje erachter.</p>
+      <p>Neem een leiding van 500 m. Het bericht reist met 1.000 m/s.</p>
+      <p class="uh-som">500 : 1.000 = 0,5 s tot het reservoir &nbsp;·&nbsp; na 1 s is de golf terug bij de klep</p>
+      <p>Halverwege de leiding merk je dus een kwart seconde lang nog niets.</p>`,
+    meer: `<p>Waarom keert het teken om? In het open reservoir bepaalt de waterhoogte de druk. Die kan daar niet oplopen: het water kan gewoon omhoog.</p>
+      <p>De samengeperste vloeistof in de leiding veert dus terug het reservoir in. Daardoor zakt de druk in de leiding, en die <strong>drukdaling</strong> loopt als nieuwe golf terug naar de klep. Bij de dichte klep gebeurt het omgekeerde niet: daar kaatst de golf terug met hetzelfde teken.</p>`
+  },
   meetvenster: { geen: 'De stap zegt wat de grafiek wel en niet laat zien.' },
 
   'open-vat': {

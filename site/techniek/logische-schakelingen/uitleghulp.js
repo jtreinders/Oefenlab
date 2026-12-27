@@ -100,7 +100,12 @@ export const HULP = {
     voorkennis: [{ stap: 'dt-latch-flipflop', tekst: 'Latch en flipflop', waarom: 'Daar zie je wat een klokflank is en waarom Q alleen dan verandert.' }]
   },
   'dt-tellers': {
-    geen: 'Wacht op een antwoord van JT in #2485: hoe de flipflops aan elkaar zitten bepaalt of de teller op- of aftelt.'
+    snap: `<p>Denk aan een kilometerteller. Het volgende cijfer springt pas als alle cijfers rechts ervan op hun hoogste stand staan. Binair is de hoogste stand een 1.</p>
+<ul><li><b>QA</b> klapt altijd om: T = 1.</li><li><b>QB</b> klapt alleen om als QA nu 1 is: T = QA.</li><li><b>QC</b> klapt alleen om als QA en QB nu allebei 1 zijn: T = QA·QB.</li></ul>
+<p>Loop één puls na vanaf 011 (QC = 0, QB = 1, QA = 1). QA klapt om naar 0. QB krijgt T = 1 en klapt om naar 0. QC krijgt T = 1·1 = 1 en klapt om naar 1. De nieuwe stand is 100. Alle drie kijken naar de <b>oude</b> waarden en veranderen tegelijk.</p>`,
+    meer: `<p>Dit heet een <b>synchrone</b> teller: alle flipflops hangen aan dezelfde klok. Er bestaat ook een <b>asynchrone</b> teller. Daar krijgt alleen de eerste flipflop de klok. Elke volgende gebruikt de uitgang van de vorige als klok. Dat scheelt poorten.</p>
+<p>Het heeft twee nadelen. De uitgangen veranderen na elkaar, als een rimpeling door de rij. Heel even staat er dus een verkeerde stand. En de richting hangt af van hoe je doorverbindt. Reageren de flipflops op de stijgende flank en hang je de klok van QB aan QA, dan telt de schakeling <b>af</b>: 000, 111, 110, … Wil je optellen, dan hang je de klok aan ¬QA.</p>`,
+    voorkennis: [{ stap: 'dt-flipflops', tekst: 'D, T en JK', waarom: 'Daar zie je wat een T-flipflop doet bij T = 0 en T = 1.' }]
   },
   'dt-toestandsmachine': {
     snap: `<p>Volg een machine stap voor stap, met een tabel. Dit voorbeeld is een andere machine dan in het beeld. Hij geeft 1 als hij een 0 ziet met direct daarna een 1.</p>
