@@ -16308,6 +16308,30 @@
     ]
   },
   {
+    "id": "hulpknoppen-natuurkunde-ronde-4",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes natuurkundelabs, met achttien nieuwe animaties",
+    "omschrijving": "In Warmte, Geluid, Magnetisme, Energie en vermogen, Bewegingsdiagrammen en Druk staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals een wave in een stadion of twee kranen met een emmer. Bij Leg me meer uit zie je bijvoorbeeld een hamer en een veer vallen op de maan.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2518
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/uitleghulp.js",
+      "natuurkunde/geluidlab-uitleghulp.js",
+      "natuurkunde/magnetismelab/uitleghulp.js",
+      "natuurkunde/energielab/uitleghulp.js",
+      "natuurkunde/bewegingslab/uitleghulp.js",
+      "natuurkunde/druk-uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-wiskunde-ronde-5",
     "publicatiedatum": null,
     "titel": "Hulpknoppen in zes wiskundelabs",

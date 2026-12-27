@@ -95,6 +95,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APP='magnetismelab';
@@ -438,18 +440,18 @@ function renderVrij(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
-  {t:'1. Magneten',b:{opstelling:'magneten',twee:true,hoekA:0,hoekB:180,afstand:260,lijnen:false},p:'Een magneet heeft een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Gelijke polen <b>stoten elkaar af</b>, ongelijke polen <b>trekken elkaar aan</b>. Een magneet trekt alleen <b>ijzer</b> (en staal), <b>nikkel</b> en <b>kobalt</b> aan. Breek je een magneet doormidden, dan heeft elk stuk weer een N en een Z.'},
-  {t:'2. Het magnetisch veld',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,vijlsel:true},p:'Rond een magneet zit een <b>magnetisch veld</b>. Met ijzervijlsel zie je de <b>veldlijnen</b>. Buiten de magneet lopen ze van de <b>noordpool naar de zuidpool</b>. Waar de lijnen dicht bij elkaar liggen, bij de polen, is het veld het sterkst.'},
-  {t:'3. Het kompas',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,kompassen:true},p:'Een <b>kompasnaald</b> is een klein magneetje. De noordpool van de naald wijst langs de veldlijn. Ver van een magneet wijst hij naar het <b>noorden</b>: de aarde werkt zelf als een grote magneet.'},
-  {t:'4. De elektromagneet',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:false,richting:1,lijnen:true},p:'Stroom door een draad maakt een magnetisch veld. Wikkel je de draad tot een <b>spoel</b>, dan wordt het veld sterker. Met een <b>weekijzeren kern</b> erin heb je een <b>elektromagneet</b>. Gaat de stroom uit, dan is hij niet meer magnetisch. Weekijzer verliest zijn magnetisme meteen.'},
-  {t:'5. Sterker maken',b:{opstelling:'elektromagneet',N:400,I:1.5,kern:true,wissel:false,richting:1,lijnen:true},p:'Een elektromagneet wordt sterker met <b>meer windingen</b>, een <b>grotere stroom</b> en een <b>weekijzeren kern</b>. Probeer het in Vrij proberen: kijk hoeveel paperclips hij optilt.'},
-  {t:'6. Gelijkstroom en wisselstroom',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:true,f:0.5,lijnen:true,kompassen:false},p:'Bij <b>gelijkstroom</b> hebben de polen een vaste plaats. Draai je de stroom om, dan wisselen N en Z. <b>Wisselstroom</b> verandert steeds van richting: de polen wisselen steeds. Het stopcontact geeft 50 Hz: 50 keer per seconde heen en terug.'},
-  {t:'7. Relais en reedcontact',b:{opstelling:'toepassing',soort:'relais',auto:true},p:'In een <b>relais</b> trekt een elektromagneet een ijzeren <b>anker</b> aan. Dat sluit de <b>contacten</b> van een tweede stroomkring. Zo schakel je met een kleine stroom een grote stroom. In een <b>reedcontact</b> zitten twee ijzeren tongetjes in een glazen buisje. Komt er een magneet bij, dan trekken ze elkaar aan en sluit het contact.'},
-  {t:'8. De luidspreker',b:{opstelling:'toepassing',soort:'luidspreker',f:1},p:'In een <b>luidspreker</b> zit een spoel bij een vaste magneet. Door de spoel loopt wisselstroom: de polen wisselen steeds. De magneet trekt de spoel aan en stoot hem af. De <b>conus</b> beweegt mee en laat de lucht trillen: je hoort geluid.'},
-  {t:'9. Stroom opwekken',b:{opstelling:'opwekken',osoort:'spoel',oauto:true,snel:1,ON:200},p:'Beweeg je een magneet in een spoel, dan ontstaat er <b>spanning</b>. Ligt de magneet stil, dan niet. Beweeg je terug, dan keert de spanning om. Meer spanning krijg je met <b>sneller bewegen</b>, <b>meer windingen</b> of een <b>sterkere magneet</b>.'},
-  {t:'10. De dynamo',b:{opstelling:'opwekken',osoort:'dynamo',n:1,ON:300},p:'In een <b>dynamo</b> of <b>generator</b> draait een magneet bij een spoel met een kern. De noordpool en de zuidpool komen om de beurt langs: de dynamo levert <b>wisselspanning</b>. Draait de magneet 50 keer per seconde rond, dan is de frequentie <b>50 Hz</b>. Een elektriciteitscentrale werkt ook zo.'},
-  {t:'11. De transformator',b:{opstelling:'transformator',preset:'adapter',Up:230,Np:1150,Ns:60,P:12,wissel:true},p:'Een <b>transformator</b> heeft een <b>primaire spoel</b> en een <b>secundaire spoel</b> om een <b>weekijzeren kern</b>. De wisselspanning op de primaire spoel maakt een wisselend veld in de kern. Dat wekt spanning op in de secundaire spoel. De spoel met de <b>meeste windingen</b> heeft de <b>hoogste spanning</b>: Up : Us = Np : Ns. Op gelijkspanning werkt hij niet.'},
-  {t:'12. Vermogen en hoogspanning',b:{opstelling:'transformator',preset:'centrale',Up:10000,Np:100,Ns:3800,P:50000,wissel:true},p:'Een <b>ideale transformator</b> verliest geen energie: Pp = Ps, dus Up × Ip = Us × Is. Gaat de spanning omhoog, dan gaat de stroom omlaag. Daarom maken centrales de spanning heel hoog voor het <b>elektriciteitstransport</b>: een kleine stroom maakt de kabels minder warm. In de wijk gaat de spanning weer omlaag naar 230 V. Een <b>adapter</b> doet hetzelfde voor je oplader.'},
+  {id:'magneten',t:'1. Magneten',b:{opstelling:'magneten',twee:true,hoekA:0,hoekB:180,afstand:260,lijnen:false},p:'Een magneet heeft een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Gelijke polen <b>stoten elkaar af</b>, ongelijke polen <b>trekken elkaar aan</b>. Een magneet trekt alleen <b>ijzer</b> (en staal), <b>nikkel</b> en <b>kobalt</b> aan. Breek je een magneet doormidden, dan heeft elk stuk weer een N en een Z.'},
+  {id:'veld',t:'2. Het magnetisch veld',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,vijlsel:true},p:'Rond een magneet zit een <b>magnetisch veld</b>. Met ijzervijlsel zie je de <b>veldlijnen</b>. Buiten de magneet lopen ze van de <b>noordpool naar de zuidpool</b>. Waar de lijnen dicht bij elkaar liggen, bij de polen, is het veld het sterkst.'},
+  {id:'kompas',t:'3. Het kompas',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,kompassen:true},p:'Een <b>kompasnaald</b> is een klein magneetje. De noordpool van de naald wijst langs de veldlijn. Ver van een magneet wijst hij naar het <b>noorden</b>: de aarde werkt zelf als een grote magneet.'},
+  {id:'elektromagneet',t:'4. De elektromagneet',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:false,richting:1,lijnen:true},p:'Stroom door een draad maakt een magnetisch veld. Wikkel je de draad tot een <b>spoel</b>, dan wordt het veld sterker. Met een <b>weekijzeren kern</b> erin heb je een <b>elektromagneet</b>. Gaat de stroom uit, dan is hij niet meer magnetisch. Weekijzer verliest zijn magnetisme meteen.'},
+  {id:'sterker',t:'5. Sterker maken',b:{opstelling:'elektromagneet',N:400,I:1.5,kern:true,wissel:false,richting:1,lijnen:true},p:'Een elektromagneet wordt sterker met <b>meer windingen</b>, een <b>grotere stroom</b> en een <b>weekijzeren kern</b>. Probeer het in Vrij proberen: kijk hoeveel paperclips hij optilt.'},
+  {id:'stroomsoort',t:'6. Gelijkstroom en wisselstroom',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:true,f:0.5,lijnen:true,kompassen:false},p:'Bij <b>gelijkstroom</b> hebben de polen een vaste plaats. Draai je de stroom om, dan wisselen N en Z. <b>Wisselstroom</b> verandert steeds van richting: de polen wisselen steeds. Het stopcontact geeft 50 Hz: 50 keer per seconde heen en terug.'},
+  {id:'relais',t:'7. Relais en reedcontact',b:{opstelling:'toepassing',soort:'relais',auto:true},p:'In een <b>relais</b> trekt een elektromagneet een ijzeren <b>anker</b> aan. Dat sluit de <b>contacten</b> van een tweede stroomkring. Zo schakel je met een kleine stroom een grote stroom. In een <b>reedcontact</b> zitten twee ijzeren tongetjes in een glazen buisje. Komt er een magneet bij, dan trekken ze elkaar aan en sluit het contact.'},
+  {id:'luidspreker',t:'8. De luidspreker',b:{opstelling:'toepassing',soort:'luidspreker',f:1},p:'In een <b>luidspreker</b> zit een spoel bij een vaste magneet. Door de spoel loopt wisselstroom: de polen wisselen steeds. De magneet trekt de spoel aan en stoot hem af. De <b>conus</b> beweegt mee en laat de lucht trillen: je hoort geluid.'},
+  {id:'opwekken',t:'9. Stroom opwekken',b:{opstelling:'opwekken',osoort:'spoel',oauto:true,snel:1,ON:200},p:'Beweeg je een magneet in een spoel, dan ontstaat er <b>spanning</b>. Ligt de magneet stil, dan niet. Beweeg je terug, dan keert de spanning om. Meer spanning krijg je met <b>sneller bewegen</b>, <b>meer windingen</b> of een <b>sterkere magneet</b>.'},
+  {id:'dynamo',t:'10. De dynamo',b:{opstelling:'opwekken',osoort:'dynamo',n:1,ON:300},p:'In een <b>dynamo</b> of <b>generator</b> draait een magneet bij een spoel met een kern. De noordpool en de zuidpool komen om de beurt langs: de dynamo levert <b>wisselspanning</b>. Draait de magneet 50 keer per seconde rond, dan is de frequentie <b>50 Hz</b>. Een elektriciteitscentrale werkt ook zo.'},
+  {id:'transformator',t:'11. De transformator',b:{opstelling:'transformator',preset:'adapter',Up:230,Np:1150,Ns:60,P:12,wissel:true},p:'Een <b>transformator</b> heeft een <b>primaire spoel</b> en een <b>secundaire spoel</b> om een <b>weekijzeren kern</b>. De wisselspanning op de primaire spoel maakt een wisselend veld in de kern. Dat wekt spanning op in de secundaire spoel. De spoel met de <b>meeste windingen</b> heeft de <b>hoogste spanning</b>: Up : Us = Np : Ns. Op gelijkspanning werkt hij niet.'},
+  {id:'hoogspanning',t:'12. Vermogen en hoogspanning',b:{opstelling:'transformator',preset:'centrale',Up:10000,Np:100,Ns:3800,P:50000,wissel:true},p:'Een <b>ideale transformator</b> verliest geen energie: Pp = Ps, dus Up × Ip = Us × Is. Gaat de spanning omhoog, dan gaat de stroom omlaag. Daarom maken centrales de spanning heel hoog voor het <b>elektriciteitstransport</b>: een kleine stroom maakt de kabels minder warm. In de wijk gaat de spanning weer omlaag naar 230 V. Een <b>adapter</b> doet hetzelfde voor je oplader.'},
 ];
 let W=0,walkTimer=null;
 function zetWalk(){const w=WALK[W];M={...M,...STD,...w.b,kompas:null,kompasVerberg:false,verbergUs:false,kracht:true};zetSpelen(!MINDER);t=0;syncChips();legenda();caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');}
@@ -458,6 +460,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2><div class="tabelvak"><table class="telling"><thead><tr><th>Begrip</th><th>Kort</th></tr></thead><tbody>
       <tr><td>Polen</td><td>N en Z. Gelijke polen stoten af, ongelijke trekken aan.</td></tr>
@@ -473,7 +476,10 @@ function renderUitleg(){
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)walkTimer=setTimeout(()=>{ga(W+1);door();},MINDER?6000:9000);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga(i);}});
 }
+/* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(walkTimer);});
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
 
@@ -579,6 +585,7 @@ try{const q=new URLSearchParams(location.search),tb=q.get('tab'),st=+q.get('stap
   if(st>=1&&st<=WALK.length)W=st-1;
   if(tb==='oefen'||tb==='uitleg'){TAB=tb;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===tb)));if(tb==='uitleg')zetWalk();}
 }catch(e){}
+{const h=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===h);if(i>=0){W=i;TAB='uitleg';tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));zetWalk();}}   // terug van een ander lab
 zetSpelen(speelt);render();requestAnimationFrame(stap);
 </script>
 <script src="../../terug.js" defer></script>

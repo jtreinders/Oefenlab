@@ -47,6 +47,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Wiskunde (uitrol #2276, ronde 5): Geodriehoek, Oppervlakte, Statistiek, Kans | `site/wiskunde/<lab>-uitleghulp.js` (gewoon script, zet `HULP_…`) en `site/wiskunde/kanslab/uitleghulp.js`; de stappen staan in `STEPS`, `WALKS` of `lessons`. In `controle.mjs` één regel `wisLos(…)` |
 | Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
 | Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
+| Natuurkunde (uitrol #2276, ronde 4): Warmte, Magnetisme, Energie en vermogen, Bewegingsdiagrammen | `uitleghulp.js` in de map van het lab; de stappen staan in `WALK` in `index.html` (Bewegingsdiagrammen: `app.js`). In `controle.mjs` één regel `walk('Naam', 'pagina', 'hulpbestand')` |
+| Geluid | `site/natuurkunde/geluidlab-uitleghulp.js`; de stappen staan in `WALK` in `geluidlab.html` |
+| Druk | `site/natuurkunde/druk-uitleghulp.js`; de teksten staan in `lessons` in `druk.html` (vijf onderwerpen van vier stappen). `STAPPEN` in het hulpbestand geeft ze in dezelfde volgorde een ID. De knoppen komen in `#uitleghulp`, onder de theorie |
 
 ## Een lab toevoegen
 
@@ -455,3 +458,13 @@ en bladert de leerling zelf door de beelden.
   - Formules en namen: `fn-torens`, `fn-dambord`, `fn-tasjes`. Reactievergelijkingen: `rv-fietsen`, `rv-pakken`, `rv-recept`.
     De torens komen uit `UitlegBeeld.torens({ a, b, … })`: bruikbaar bij elk kleinste gemeenschappelijke veelvoud.
   - Verbranden en blussen: `vb-kruk` (branddriehoek), `vb-co` (CO₂, CO of roet), `vb-bus` (CO in je bloed) en `vb-oppervlak` (*Meer oppervlak* uit Vertering, met steenkool).
+- **Natuurkunde, ronde 4** (issue #2276). Getekend met `scheikunde/uitlegbeeld.js`. `site/natuurkunde/hulpbeeld.js` geeft de kleuren van natuurkunde, een
+  meelopende teller (`getal`) en een klok (`klok.s`) voor dingen die blijven bewegen. Noem een eigen getal in een ding niet `s`, `x`, `y` of `o`: die gebruikt de motor zelf.
+  Test: `bronnen/tests/uitleghulp-ronde-4.test.mjs`.
+  - Warmte: *De rij kinderen* (geleiding), *Sneeuwpop met een jas* (isoleren), *Blokjes van 2 J* (Q berekenen), *Pakketjes warmte* (Q op = Q af).
+  - Geluid: *De wave* (tussenstof), *Harder of hoger* (amplitude), *Stofzuigers* (decibel).
+  - Magnetisme: *De gebroken magneet* (magneten), *De kraan op de schroothoop* (elektromagneet).
+  - Energie en vermogen: *Twee kranen* (E = P × t), *Hometrainer* (kWh), *Koeriers met een rugzak* (spanning).
+  - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
+  - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
+- **`hervat()` wist zichzelf.** Lees hem één keer in een variabele en zoek daarna de stap; niet binnen `findIndex`.

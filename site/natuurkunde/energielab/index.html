@@ -92,6 +92,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APP='energielab';
@@ -385,18 +387,18 @@ function vrijBij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'Energie omzetten',p:'Een apparaat zet energie om. Een ledlamp krijgt <b>elektrische energie</b> en maakt <b>licht</b>. Een deel wordt ook warmte.',b:{scene:'stroom',stroom:{...K.STROMEN[1],Ein:100}}},
-  {t:'Energie gaat niet verloren',p:'Wat erin gaat, komt er ook uit. Een deel is <b>nuttig</b>, de rest wordt meestal <b>warmte</b>. Die warmte noemen we verlies.',b:{scene:'stroom',stroom:{...K.STROMEN[0],Ein:100}}},
-  {t:'Vermogen',p:'Het <b>vermogen</b> P zegt hoeveel energie per seconde een apparaat gebruikt. De eenheid is <b>watt</b> (W): 1 W = 1 J per seconde. 1 kW = 1000 W.',b:{scene:'huis',aan:['waterkoker','led']}},
-  {t:'Energie: E = P × t',p:'Hoe langer een apparaat aan staat, hoe meer energie het gebruikt. <b>E = P × t</b>. Met P in W en t in s krijg je joule (J).',b:{scene:'huis',aan:['tv']}},
-  {t:'De kilowattuur',p:'Thuis meet de meter in <b>kWh</b>. Reken dan met P in kW en t in uur. Een apparaat van 1 kW dat 1 uur aan staat, gebruikt 1 kWh.',b:{scene:'huis',aan:['waterkoker']}},
-  {t:'kWh en joule',min:'kb',p:'1 kWh = 1000 W × 3600 s = <b>3 600 000 J</b> (3,6 MJ). Van kWh naar J: maal 3 600 000. Van J naar kWh: gedeeld door 3 600 000.',b:{scene:'huis',aan:['waterkoker']}},
-  {t:'Energiekosten',p:'Je betaalt per kWh. <b>Kosten = energie in kWh × prijs per kWh</b>. Voorbeeld: 2 kWh × € 0,30 = € 0,60.',b:{scene:'huis',aan:['wasmachine']}},
-  {t:'P = U × I',p:'Het vermogen hangt af van de <b>spanning</b> U (in volt) en de <b>stroomsterkte</b> I (in ampère): <b>P = U × I</b>. Een waterkoker van 2200 W op 230 V: I = 2200 : 230 = 9,6 A.',b:{scene:'kring',U:230,I:9.6,naam:'waterkoker'}},
-  {t:'Groepen en zekeringen',min:'kb',p:'In de meterkast zitten groepen. Een groep kan bijvoorbeeld <b>16 A</b> aan. Zet je te veel tegelijk aan, dan wordt de stroom te groot en slaat de zekering door.',b:{scene:'huis',aan:['waterkoker','wasmachine','stofzuiger']}},
-  {t:'Rendement',p:'Het <b>rendement</b> η zegt welk deel nuttig is. Een elektromotor maakt van 1000 J er 800 J beweging van: η = 800 : 1000 × 100% = 80%.',b:{scene:'stroom',stroom:{...K.STROMEN[2],Ein:1000}}},
-  {t:'Spanning is energie per lading',min:'hv',p:'Een spanning van 1 V betekent: elke coulomb lading krijgt 1 J. <b>U = ΔE / Q</b>. Met I coulomb per seconde geeft dat P = U · I joule per seconde.',b:{scene:'kring',U:12,I:2,naam:'lampje',lading:true}},
-  {t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft twee keer zoveel wind acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
+  {id:'omzetten',t:'Energie omzetten',p:'Een apparaat zet energie om. Een ledlamp krijgt <b>elektrische energie</b> en maakt <b>licht</b>. Een deel wordt ook warmte.',b:{scene:'stroom',stroom:{...K.STROMEN[1],Ein:100}}},
+  {id:'behoud',t:'Energie gaat niet verloren',p:'Wat erin gaat, komt er ook uit. Een deel is <b>nuttig</b>, de rest wordt meestal <b>warmte</b>. Die warmte noemen we verlies.',b:{scene:'stroom',stroom:{...K.STROMEN[0],Ein:100}}},
+  {id:'vermogen',t:'Vermogen',p:'Het <b>vermogen</b> P zegt hoeveel energie per seconde een apparaat gebruikt. De eenheid is <b>watt</b> (W): 1 W = 1 J per seconde. 1 kW = 1000 W.',b:{scene:'huis',aan:['waterkoker','led']}},
+  {id:'energie',t:'Energie: E = P × t',p:'Hoe langer een apparaat aan staat, hoe meer energie het gebruikt. <b>E = P × t</b>. Met P in W en t in s krijg je joule (J).',b:{scene:'huis',aan:['tv']}},
+  {id:'kwh',t:'De kilowattuur',p:'Thuis meet de meter in <b>kWh</b>. Reken dan met P in kW en t in uur. Een apparaat van 1 kW dat 1 uur aan staat, gebruikt 1 kWh.',b:{scene:'huis',aan:['waterkoker']}},
+  {id:'kwh-joule',t:'kWh en joule',min:'kb',p:'1 kWh = 1000 W × 3600 s = <b>3 600 000 J</b> (3,6 MJ). Van kWh naar J: maal 3 600 000. Van J naar kWh: gedeeld door 3 600 000.',b:{scene:'huis',aan:['waterkoker']}},
+  {id:'kosten',t:'Energiekosten',p:'Je betaalt per kWh. <b>Kosten = energie in kWh × prijs per kWh</b>. Voorbeeld: 2 kWh × € 0,30 = € 0,60.',b:{scene:'huis',aan:['wasmachine']}},
+  {id:'p-is-ui',t:'P = U × I',p:'Het vermogen hangt af van de <b>spanning</b> U (in volt) en de <b>stroomsterkte</b> I (in ampère): <b>P = U × I</b>. Een waterkoker van 2200 W op 230 V: I = 2200 : 230 = 9,6 A.',b:{scene:'kring',U:230,I:9.6,naam:'waterkoker'}},
+  {id:'groepen',t:'Groepen en zekeringen',min:'kb',p:'In de meterkast zitten groepen. Een groep kan bijvoorbeeld <b>16 A</b> aan. Zet je te veel tegelijk aan, dan wordt de stroom te groot en slaat de zekering door.',b:{scene:'huis',aan:['waterkoker','wasmachine','stofzuiger']}},
+  {id:'rendement',t:'Rendement',p:'Het <b>rendement</b> η zegt welk deel nuttig is. Een elektromotor maakt van 1000 J er 800 J beweging van: η = 800 : 1000 × 100% = 80%.',b:{scene:'stroom',stroom:{...K.STROMEN[2],Ein:1000}}},
+  {id:'spanning',t:'Spanning is energie per lading',min:'hv',p:'Een spanning van 1 V betekent: elke coulomb lading krijgt 1 J. <b>U = ΔE / Q</b>. Met I coulomb per seconde geeft dat P = U · I joule per seconde.',b:{scene:'kring',U:12,I:2,naam:'lampje',lading:true}},
+  {id:'wind',t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft twee keer zoveel wind acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
@@ -406,6 +408,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WS+1}. ${metNiv(w.t)}</h3><p>${metNiv(w.p)}</p></div>
+    ${metNiv(UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WS===L.length-1}))}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Formules</h2>
       <p class="formule">${K.formule('energie',NIV)}</p><p class="formule">${K.formule('elvermogen',NIV)}</p><p class="formule">${K.formule('rendement',NIV)}</p>
@@ -414,8 +417,11 @@ function renderUitleg(){
   $('#wvor').onclick=()=>ga(WS-1);$('#wvol').onclick=()=>ga(WS+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WS<walk().length-1)SPEEL=setTimeout(()=>{if(TAB!=='uitleg')return;WS++;toonStap();renderUitleg();door();},PAUZE?600000:6000);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=walk().findIndex(x=>x.id===id);if(i>=0)ga(i);}});
   toonStap();
 }
+/* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(SPEEL);});
 function toonStap(){const w=walk()[WS];zetBeeld({...w.b,klaar:true});legenda(w.b.scene==='stroom'?[[NUT,'nuttig'],[VERLIES,'verlies (warmte)']]:[]);caption(metNiv(w.t),metNiv(w.p).replace(/<[^>]+>/g,''));render2();}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&$('#wvol')&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&$('#wvor')&&!$('#wvor').disabled)$('#wvor').click();});
@@ -519,6 +525,7 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 if(zoek.has('selftest'))window.__energie={Q:()=>Q};
+{const h=UitlegHulp.hervat(),i=walk().findIndex(x=>x.id===h);if(i>=0){TAB='uitleg';WS=i;}}   // terug van een ander lab
 nivKnoppen();pauzeKnop();
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
 render();

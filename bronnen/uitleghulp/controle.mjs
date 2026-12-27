@@ -24,6 +24,11 @@ const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${m
   stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/index.html`), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/natuurkunde/${map}/uitleghulp.js`)).HULP });
 
+/* Natuurkundelabs met één rij stappen in WALK (ronde 4 van #2276): stappen uit de pagina of uit een los script, hulp uit een eigen bestand. */
+const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${pagina}`,
+  stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?t: ?'/g),
+  hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
+
 /* Scheikundelabs met de uitleg in WALK in app.js: stappen uit WALK, hulp uit uitleghulp.js in dezelfde map. */
 const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
@@ -226,6 +231,15 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  walk('Warmte', 'warmtelab/index.html', 'warmtelab/uitleghulp.js'),
+  walk('Geluid', 'geluidlab.html', 'geluidlab-uitleghulp.js'),
+  walk('Magnetisme', 'magnetismelab/index.html', 'magnetismelab/uitleghulp.js'),
+  walk('Energie en vermogen', 'energielab/index.html', 'energielab/uitleghulp.js'),
+  walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
+  { naam: 'Druk', vak: 'natuurkunde', pagina: 'natuurkunde/druk.html',
+    stappen: async () => { const uit = (await laad('site/natuurkunde/druk-uitleghulp.js')).STAPPEN, L = new Function(lees('site/natuurkunde/druk.html').match(/^const lessons=\[\n[\s\S]*?\];/m)[0] + 'return lessons;')();
+      return L.map(l => l.length).join() === uit.map(r => r.length).join() ? uit.flat() : []; },
+    hulp: async () => (await laad('site/natuurkunde/druk-uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 
