@@ -34,19 +34,21 @@ export function rots(w, soort, temp, t) { // w = uitkomst van verwering()
 /* ---------- 2. Meenemen of laten liggen ---------- */
 const straal = d => 4 + (Math.log10(d) + 3) * 8.5; // korrels zijn uitvergroot; grotere korrel = grotere bol
 const steentje = (x, y, r, k = '#c9a27a', h = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${h.toFixed(0)})"><path d="M${-r} 0Q${-r * .9} ${-r * .8} ${-r * .1} ${-r}Q${r * .9} ${-r * .8} ${r} ${-r * .1}Q${r * .8} ${r * .9} 0 ${r * .92}Q${-r * .9} ${r * .8} ${-r} 0Z" fill="${k}" stroke="${INKT}" stroke-width="1.8"/><path d="M${-r * .5} ${-r * .3}L${r * .3} ${-r * .5}" stroke="${INKT}" stroke-width="1" opacity=".5"/></g>`;
-export function vervoer(door, d, v, uit, t) {
-  const r = straal(d), bodem = 340; let s = '', zin = '';
+// onder = { d, laag }: er ligt al een laag grotere korrels (d in mm); de nieuwe korrels vormen daarbovenop een laag die groeit (laag van 0 tot 1).
+export function vervoer(door, d, v, uit, t, onder = null) {
+  const r = straal(d), grond = 340, bodem = onder ? grond - straal(onder.d) * 1.6 : grond; let s = '', zin = '';
   if (door === 'ijs') { const x = (t * 9) % 130;
     s = `<rect width="900" height="430" fill="#dcebf5"/><path d="M0 118Q300 92 620 120Q760 150 800 ${bodem}H0Z" fill="#cfe9f6" stroke="${INKT}" stroke-width="3"/>`;
     for (let i = -1; i < 26; i++) { const q = 3 + [2, 14, 5, 30, 8, 3, 20][(i + 28) % 7], px = ((i * 71 + 900 + t * 9) % 820) - 20, py = 160 + toeval(i + 2, 4) * 160; if (px < 640 + (py - 120) * .55) s += steentje(px, py, q, ['#8d8378', '#c9a27a', '#a9a4a0'][(i + 3) % 3], i * 40); }
     s += `<path d="M0 ${bodem}H900V430H0Z" fill="#8c6b40" stroke="${INKT}" stroke-width="2"/>${Array.from({ length: 12 }, (_, i) => steentje(800 + toeval(i, 1) * 90, bodem - 6 - toeval(i, 2) * 26, 4 + toeval(i, 3) * 20, ['#8d8378', '#c9a27a'][i % 2], i * 50)).join('')}<path d="M${60 + x} 84H${190 + x}M${174 + x} 72L${192 + x} 84L${174 + x} 96" stroke="#b3261e" stroke-width="6" fill="none"/>`;
     return s + tekst(450, 414, 'groot en klein samen, langzaam vooruit', { a: 'middle', m: 23, k: '#fff', rand: INKT }) + tekst(886, 290, 'smelt', { a: 'end', m: 22 }); }
   const water = door === 'water', tempo = water ? 40 + 95 * (Math.log10(v) + 1) : 420;
-  s = `<rect width="900" height="430" fill="${water ? '#dcebf5' : '#e9e3d2'}"/>${water ? `<rect y="70" width="900" height="${bodem - 70}" fill="${WATER}"/>` : ''}`;
+  s = `<rect width="900" height="430" fill="${water ? '#dcebf5' : '#e9e3d2'}"/>${water ? `<rect y="70" width="900" height="${grond - 70}" fill="${WATER}"/>` : ''}`;
   for (let i = 0; i < 16; i++) { const y = 92 + toeval(i, 1) * 210, x = (toeval(i, 2) * 1000 + t * tempo * (.6 + (bodem - y) / 500)) % 1000 - 60, l = 14 + tempo * .1; s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}h${l.toFixed(0)}" stroke="${water ? '#e6f6fd' : '#b7ab8c'}" stroke-width="3" stroke-linecap="round"/>`; }
-  s += `<path d="M0 ${bodem}H900V430H0Z" fill="#a5814f" stroke="${INKT}" stroke-width="2"/>`;
+  s += `<path d="M0 ${grond}H900V430H0Z" fill="#a5814f" stroke="${INKT}" stroke-width="2"/>`;
   const stand = water ? uit : d < .063 ? 'zweef' : d < 2 ? 'los' : 'neer', k = d < .063 ? '#8a6a4a' : d < 2 ? '#e2c27a' : '#a9a4a0', afst = Math.max(r * 2.05, 16), sn = Math.min(260, tempo * .6);
-  for (let i = 0; i < 900 / afst + 1; i++) s += steentje(i * afst, bodem - r * .75, r, k, i * 67); // de rustende laag op de bodem
+  if (onder) { const g = straal(onder.d); for (let i = 0; i < 900 / (g * 2.05) + 1; i++) s += steentje(i * g * 2.05, grond - g * .75, g, '#a9a4a0', i * 67); }
+  for (let i = 0; i < 900 / afst + 1; i++) if (!onder || (i * .618) % 1 < onder.laag) s += steentje(i * afst, bodem - r * .75, r, k, i * 67); // de rustende laag op de bodem
   const n = d > 60 ? 2 : d > 2 ? 4 : 9;
   for (let i = 0; i < n; i++) { const p = (i + toeval(i, 3) * .55) / n;
     if (stand === 'zweef' || (stand !== 'neer' && d < .01)) { const x = (p * 1000 + t * sn) % 1000 - 40; s += steentje(x, 110 + toeval(i, 5) * 190 + Math.sin(t * 2 + i) * 10, r, k, t * 60 + i * 40); }

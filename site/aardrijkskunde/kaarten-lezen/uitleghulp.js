@@ -3,7 +3,7 @@ import '../../gedeeld/uitleghulp.js';
 import { BEELDSPRAAK } from './beeldspraak.js';
 Object.assign(window.UitlegHulp.animaties, BEELDSPRAAK);
 const INKT = '#1d211c', anim = n => `<div data-uh-anim="${n}"></div>`, A = window.UitlegHulp.animaties;
-const tekst = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:24px;font-weight:700;fill:${INKT};stroke:#fff;stroke-width:5px;paint-order:stroke">${t}</text>`;
+const tekst = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:calc(var(--bs,1)*24px);font-weight:700;fill:${INKT};stroke:#fff;stroke-width:5px;paint-order:stroke">${t}</text>`;
 /* Een heuvel met een steile kant links en een flauwe kant rechts. Bij hoogte h ligt de rand op L(h) en R(h). */
 const L = h => 190 + h * 1.15, R = h => 760 - h * 3.55, NIVEAU = [0, 20, 40, 60, 80], Y = h => 270 - h * 2;
 A['kaart-heuvel'] = { duur: 13000, fasen: 5, naam: 'Water zakt langs een heuvel. Elke keer blijft een lijn achter: een hoogtelijn.', teken: t => {

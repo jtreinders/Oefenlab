@@ -19,7 +19,7 @@ function knikkers(t) {
   for (let r = 0; r < 5; r++) for (let i = 0; i < (r % 2 ? 4 : 5); i++) { const x = 361 + i * 45 + (r % 2 ? 22 : 0), eind = 278 - r * 42, val = deel(t, r * .04, .06 + r * .04), y = -40 + (eind + 40) * val; s += `<circle cx="${f(x)}" cy="${f(y)}" r="22" fill="${['#d9b36b', '#c99a4f', '#e2c48a'][(r + i) % 3]}" stroke="${INKT}" stroke-width="3"/>`; }
   s += `<path d="M328 62V306H572V62" fill="none" stroke="#7d8b9a" stroke-width="8" stroke-linejoin="round"/>`; if (t > .26 && t < .78) s += `<path d="M540 0V${f(300 - v * 220)}" stroke="${WATER}" stroke-width="10"/><g transform="translate(590 34) rotate(-35)"><path d="M-40 -34H34L28 40H-34Z" fill="#dcebf5" stroke="${INKT}" stroke-width="4"/></g>`;
   s += zie(t > .4, pijl(642, 206, -68, -8, '#1c5f82') + kop(780, 194, 'water ertussen', 23) + pijl(250, 206, 90, -14, '#8a6a3c') + kop(140, 194, 'zandkorrel', 23));
-  return { svg: doek(s), tekst: t < .28 ? 'Het glas is vol. Er past geen knikker meer bij.' : t < .8 ? 'Water past er nog wel bij, in de gaten tussen de knikkers.' : 'Zo zit grondwater in zand: geen meer, maar water tussen de korrels.' };
+  return { svg: doek(s), tekst: t < .28 ? 'Je vult het glas met knikkers, tot er geen knikker meer bij past.' : t < .8 ? 'Water past er nog wel bij, in de gaten tussen de knikkers.' : 'Zo zit grondwater in zand: geen meer, maar water tussen de korrels.' };
 }
 /* put: jaren niets merken, dan ineens droog */
 function put(t) {

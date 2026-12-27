@@ -27,8 +27,9 @@ export function bol(t, { lon = 0, lat = 15, grenzen = true, namen = true, punten
 
 /* ---------- de motor: rug, plaat en duikende plaat ---------- */
 export function motor(slab, oud, v, t) {
+  // Rechts het continent: de korst met daaronder het harde deel van de mantel. Daaronder loopt de asthenosfeer door.
   const s0 = slab / 100, schuif = (t * v * 9) % 60, L = 60 + s0 * 150; let s = `<rect width="900" height="430" fill="#dcebf5"/><path d="M0 96H900V430H0Z" fill="${WATER}"/><path d="M0 190H900V430H0Z" fill="#c96a4a"/>`;
-  s += `<path d="M640 430V150Q700 118 760 110L900 104V430Z" fill="#cbb79a" stroke="${INKT}" stroke-width="3"/>` + boom(800, 110, .6) + boom(860, 107, .5) + `<path d="M716 128L744 70H760L790 112Z" fill="#6f6a68" stroke="${INKT}" stroke-width="2.5"/>`;
+  s += `<path d="M640 186L640 150Q700 118 760 110L900 104V252H716Z" fill="#5f6b70" stroke="${INKT}" stroke-width="3"/><path d="M640 186L640 150Q700 118 760 110L900 104V196H652Z" fill="#cbb79a" stroke="${INKT}" stroke-width="3"/>` + boom(800, 110, .6) + boom(860, 107, .5) + `<path d="M716 128L744 70H760L790 112Z" fill="#6f6a68" stroke="${INKT}" stroke-width="2.5"/>`;
   const dik = 14 + oud * .22, top = x => 128 + 46 * Math.sqrt(klem((x - 130) / 470)); // plaat zakt en wordt dikker met de ouderdom
   const xs = [...Array(24)].map((_, i) => 130 + i * 20.5), hoek = 40 * RAD, ex = 600, ey = top(600);
   s += `<path d="M130 128L${xs.map(x => f1(x) + ' ' + f1(top(x))).join('L')}Q${ex + 26} ${f1(ey + 4)} ${f1(ex + 26 + L * Math.cos(hoek))} ${f1(ey + 14 + L * Math.sin(hoek))}l${f1(-dik * .75)} ${f1(dik * .8)}Q${ex - 6} ${f1(ey + dik + 10)} ${ex - 20} ${f1(ey + dik)}L${[...xs].reverse().map(x => f1(x) + ' ' + f1(top(x) + 5 + (dik - 5) * Math.sqrt(klem((x - 130) / 470)))).join('L')}Z" fill="#5f6b70" stroke="${INKT}" stroke-width="3"/>`;

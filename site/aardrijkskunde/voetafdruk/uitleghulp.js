@@ -3,7 +3,7 @@ import '../../gedeeld/uitleghulp.js';
 import { BEELDSPRAAK } from './beeldspraak.js';
 Object.assign(window.UitlegHulp.animaties, BEELDSPRAAK);
 const INKT = '#1d211c', anim = n => `<div data-uh-anim="${n}"></div>`, MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
-const tekst = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:26px;font-weight:700;fill:${INKT}">${t}</text>`;
+const tekst = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:calc(var(--bs,1)*26px);font-weight:700;fill:${INKT}">${t}</text>`;
 /* Eén jaar: de natuur maakt 1,5 globale hectare per persoon, gebruikt wordt 2,6 (cijfers uit de stap, 2023). */
 window.UitlegHulp.animaties['voet-voorraad'] = { duur: 12000, fasen: 4, naam: 'Eerst raakt op wat dit jaar groeit, daarna gaat het van de voorraad af', teken: t => {
   const op = 1.5 / 2.6, over = Math.max(0, 1 - t / op), diep = Math.max(0, t - op) / (1 - op), h = 210 * over, v = 230 - 60 * diep, m = Math.min(11, Math.floor(t * 12));
