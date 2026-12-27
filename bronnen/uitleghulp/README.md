@@ -134,7 +134,9 @@ De controle draait nog niet in GitHub Actions; een workflow aanpassen vraagt akk
 ## Animaties
 
 **Besluit JT 27-12-2026:** *"Als de woorden een beeld oproepen wil ik dat je probeert een animatie ervan toe te voegen."* Dat geldt ook voor
-simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
+simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden. Voorbeelden: `beeldspraak.js` in de map van
+*Continenten op drift*, *Gesteentekringloop* en *Vulkanen*. De bouwstenen (hand, pijl, tijdvakken) staan in `site/aardrijkskunde/beeldspraak-basis.js`;
+`bronnen/tests/beeldspraak-aardrijkskunde.test.mjs` controleert elk lab met zo'n bestand vanzelf.
 
 - *De driehoek van de lichtklok* (Relativiteit, stap De gammafactor): één heenweg van het licht, getekend voor ongeveer 0,8·c.
   Het lichtpuntje gaat in de stilstaande en in de bewegende klok even snel over het scherm.
