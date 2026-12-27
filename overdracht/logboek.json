@@ -16330,5 +16330,30 @@
       "natuurkunde/bewegingslab/uitleghulp.js",
       "natuurkunde/druk-uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-5",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes wiskundelabs",
+    "omschrijving": "In Geodriehoek, Vlakke figuren, Oppervlakte, Stelling van Pythagoras, Statistiek en Kans staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een fietswiel dat één keer rolt of een krijtje aan een touw.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2521
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/uitlegbeeld.js",
+      "wiskunde/geodriehoek-uitleghulp.js",
+      "wiskunde/vlakke-figuren/uitleghulp.js",
+      "wiskunde/oppervlaktelab-uitleghulp.js",
+      "wiskunde/pythagoraslab.html",
+      "wiskunde/statistieklab-uitleghulp.js",
+      "wiskunde/kanslab/uitleghulp.js"
+    ]
   }
 ]

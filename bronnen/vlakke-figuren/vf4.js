@@ -52,11 +52,11 @@ function vierScript(box){
   function base(){F.clear();F.poly(ps,'s1');L.split('').forEach(function(l,i){F.label(ps,i,l)})}
   Script(box,{delay:3800,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:7,y0:-0.6,y1:4.6,maxW:520,title:'Vierhoek verdeeld in twee driehoeken'});base();
       ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))})},
-    steps:[{t:'Hoeveel graden zijn de vier hoeken van een vierhoek samen?'},
-      {t:'Trek diagonaal AC. Nu heb je twee driehoeken.',run:function(){base();F.poly([ps[0],ps[1],ps[2]],'tri1');F.poly([ps[0],ps[2],ps[3]],'tri2');F.seg(ps[0],ps[2],'help');L.split('').forEach(function(l,i){F.label(ps,i,l)})}},
-      {t:'De hoeken van elke driehoek zijn samen 180°.',run:function(){var c1=centroid([ps[0],ps[1],ps[2]]),c2=centroid([ps[0],ps[2],ps[3]]);F.text(c1,'180°','fname',0,6);F.text(c2,'180°','fname',0,6)}},
-      {t:'Samen vormen de hoeken van de twee driehoeken precies de hoeken van de vierhoek. Dus: 180 + 180 = <b>360°</b>.',run:function(){ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))});var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=an.join('° + ')+'° = 360°'}},
-      {t:'Bij een vijfhoek passen er drie driehoeken in: 3 × 180 = 540°. Bij een zeshoek vier: 4 × 180 = 720°.',run:function(){F.clear();var q=[];for(var i=0;i<5;i++){var w=i/5*2*Math.PI-Math.PI/2-Math.PI/5;q.push(P(3.2+2.1*Math.cos(w),2+2.1*Math.sin(w)))}
+    steps:[{id:'vf-vier-vraag',t:'Hoeveel graden zijn de vier hoeken van een vierhoek samen?'},
+      {id:'vf-vier-diagonaal',t:'Trek diagonaal AC. Nu heb je twee driehoeken.',run:function(){base();F.poly([ps[0],ps[1],ps[2]],'tri1');F.poly([ps[0],ps[2],ps[3]],'tri2');F.seg(ps[0],ps[2],'help');L.split('').forEach(function(l,i){F.label(ps,i,l)})}},
+      {id:'vf-vier-180',t:'De hoeken van elke driehoek zijn samen 180°.',run:function(){var c1=centroid([ps[0],ps[1],ps[2]]),c2=centroid([ps[0],ps[2],ps[3]]);F.text(c1,'180°','fname',0,6);F.text(c2,'180°','fname',0,6)}},
+      {id:'vf-vier-samen',t:'Samen vormen de hoeken van de twee driehoeken precies de hoeken van de vierhoek. Dus: 180 + 180 = <b>360°</b>.',run:function(){ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))});var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=an.join('° + ')+'° = 360°'}},
+      {id:'vf-vier-veelhoek',t:'Bij een vijfhoek passen er drie driehoeken in: 3 × 180 = 540°. Bij een zeshoek vier: 4 × 180 = 720°.',run:function(){F.clear();var q=[];for(var i=0;i<5;i++){var w=i/5*2*Math.PI-Math.PI/2-Math.PI/5;q.push(P(3.2+2.1*Math.cos(w),2+2.1*Math.sin(w)))}
         F.poly(q,'s1');F.poly([q[0],q[1],q[2]],'tri1');F.poly([q[0],q[2],q[3]],'tri2');F.poly([q[0],q[3],q[4]],'tri1');F.seg(q[0],q[2],'help');F.seg(q[0],q[3],'help');'ABCDE'.split('').forEach(function(l,i){F.label(q,i,l)});
         var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent='3 × 180° = 540°'}}]});
 }
@@ -74,13 +74,14 @@ function welkeScript(box){
     if(stage>=2)an.right.forEach(function(r,i){if(r)F.rightMark(ps[i],ps[(i+3)%4],ps[(i+1)%4])});
     if(stage>=3)an.grp.forEach(function(g,i){if(g)F.ticks(ps[i],ps[(i+1)%4],g)});
     if(stage>=4){var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=EX[k][0]}}
+  var ID=[['vf-herken-ruit-paren','vf-herken-ruit-recht','vf-herken-ruit-lang','vf-herken-ruit-naam'],['vf-herken-trapezium-paren','vf-herken-trapezium-recht','vf-herken-trapezium-lang','vf-herken-trapezium-naam'],['vf-herken-vlieger-paren','vf-herken-vlieger-recht','vf-herken-vlieger-lang','vf-herken-vlieger-naam']];
   var steps=[];EX.forEach(function(e,k){var an=analyse(e[1].map(function(q){return P(q[0],q[1])}),{ta:1,tl:0.02}),np=an.pars.length,nr=an.right.filter(Boolean).length,eq=an.grp.filter(Boolean).length;
-    steps.push({t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
-    steps.push({t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
-    steps.push({t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
-    steps.push({t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
+    steps.push({id:ID[k][0],t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
+    steps.push({id:ID[k][1],t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
+    steps.push({id:ID[k][2],t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
+    steps.push({id:ID[k][3],t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
   Script(box,{delay:3600,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.8,x1:5.8,y0:-0.8,y1:3.6,maxW:480,title:'Vierhoek die je stap voor stap herkent'});show(0,0)},
-    steps:[{t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});
+    steps:[{id:'vf-herken-start',t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{id:'vf-herken-nieuw-1',t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{id:'vf-herken-nieuw-2',t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});
 }
 
 /* ================= pagina's ================= */

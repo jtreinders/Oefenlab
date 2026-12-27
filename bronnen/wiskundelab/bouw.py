@@ -7,6 +7,7 @@ Per lab staat in labs/<id>/:
   lab.js      het object LAB en de vragen (gebruikt motor.js)
   lab.css     (mag ontbreken) extra opmaak voor dit lab
   hulp.js     (mag ontbreken) `const HULP={…}`: hulpteksten bij de uitlegstappen (zet HULP in LAB en geef elke stap een id)
+  "scripts" in meta.json (mag ontbreken): losse scripts naast het lab in site/wiskunde/, bijvoorbeeld uitlegbeeld.js voor de animaties in hulp.js
   "delen" in meta.json: gedeelde stukken uit delen/<naam>.js en .css (bijv. driehoek)
 
 Gebruik:
@@ -46,7 +47,7 @@ def bouw(lab_id: str) -> str:
         '{{CSS}}': css,
         '{{DOCENT}}': (map_ / 'docent.html').read_text(encoding='utf-8').rstrip(),
         '{{MOTOR}}': (BRON / 'motor.js').read_text(encoding='utf-8').rstrip(),
-        '{{HULPSCRIPT}}': '\n<script src="../gedeeld/uitleghulp.js"></script>' if hulp else '',
+        '{{HULPSCRIPT}}': ('\n<script src="../gedeeld/uitleghulp.js"></script>' if hulp else '') + ''.join(f'\n<script src="{x}"></script>' for x in meta.get('scripts', [])),
         '{{LAB}}': (js_delen + hulp + (map_ / 'lab.js').read_text(encoding='utf-8')).rstrip(),
     }
     uit = (BRON / 'sjabloon.html').read_text(encoding='utf-8')
