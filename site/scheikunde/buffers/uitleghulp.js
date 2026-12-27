@@ -1,6 +1,14 @@
 /* Buffers — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit STAPPEN in uitleg-ui.mjs. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import {sponsAnimatie} from './spons.js';
+
+/* Animaties (issue #2266). Dezelfde getallen als in de hulpteksten hieronder. */
+const MIEREN={base:20,zuur:20,erbij:5,namen:{base:'HCOO⁻',zuur:'HCOOH'}};
+sponsAnimatie('spons-zuur',{...MIEREN,deeltje:'H₃O⁺'});
+sponsAnimatie('spons-base',{...MIEREN,deeltje:'OH⁻'});
+sponsAnimatie('spons-op',{base:8,zuur:8,erbij:11,deeltje:'H₃O⁺',namen:{base:'Z⁻',zuur:'HZ'},volume:100});
+
 export const HULP={
   'bu-paar': {
     snap: `<p>Leg de twee formules naast elkaar en zoek het verschil. Een voorbeeld met mierenzuur:</p>
@@ -16,6 +24,7 @@ export const HULP={
   'bu-zuur': {
     snap: `<p>Zie de base als een spons voor H⁺. Er komt H₃O⁺ bij, en de spons zuigt het op. Tel mee met een andere buffer: 20 mmol HCOOH en 20 mmol HCOO⁻. Je voegt 5 mmol H₃O⁺ toe.</p>
 <ol><li>Alle 5 mmol H₃O⁺ reageert met HCOO⁻.</li><li>HCOO⁻ gaat van 20 naar 15 mmol.</li><li>HCOOH gaat van 20 naar 25 mmol.</li></ol>
+<div data-uh-anim="spons-zuur"></div>
 <p>Wat er bij de ene af gaat, komt er bij de andere bij. Samen blijft het 40 mmol.</p>
 <p>Het toegevoegde zuur is dus niet weg. Het zit nu in HCOOH, een zwak zuur dat zijn H⁺ grotendeels vasthoudt.</p>`,
     meer: `<p>Waarom verandert de pH dan toch een beetje? De verhouding is veranderd. In het voorbeeld was er evenveel zuur als base. Nu is er 25 tegen 15. Het evenwicht past zich daaraan aan en er komt iets meer H₃O⁺ vrij. In de volgende stappen reken je dat uit.</p>
@@ -25,7 +34,8 @@ export const HULP={
     snap: `<p>OH⁻ zoekt een H⁺ om water te worden. In de buffer is er een deeltje dat er een kan missen: het zuur.</p>
 <p>Een voorbeeld: 20 mmol HCOOH en 20 mmol HCOO⁻. Je voegt 5 mmol OH⁻ toe.</p>
 <p class="uh-som">HCOOH + OH⁻ → HCOO⁻ + H₂O</p>
-<p>Het zuur gaat naar 15 mmol, de base naar 25 mmol. Het is het spiegelbeeld van de vorige stap.</p>
+<p>Het zuur gaat naar 15 mmol, de base naar 25 mmol. Het is het spiegelbeeld van de vorige stap. De spons geeft nu H⁺ af.</p>
+<div data-uh-anim="spons-base"></div>
 <p>Een ezelsbruggetje: tegenpolen reageren. Komt er zuur bij, dan werkt de base. Komt er base bij, dan werkt het zuur. Daarom heb je ze allebei nodig.</p>`,
     meer: `<p>Een zwak zuur staat aan water bijna geen H⁺ af. Waarom aan OH⁻ dan wel? OH⁻ is een veel sterkere base dan water. Dat zie je aan de evenwichtsconstante. Voor HCOOH met OH⁻ is</p>
 <p class="uh-som">K = Kz / Kw = 1,8 × 10⁻⁴ / 1,0 × 10⁻¹⁴ = 1,8 × 10¹⁰</p>
@@ -65,6 +75,7 @@ export const HULP={
     snap: `<p>Vergelijk altijd eerst de aantallen. Kan de base al het toegevoegde zuur aan?</p>
 <p>Een voorbeeld: 100 mL buffer met 8 mmol Z⁻. Je voegt 11 mmol H₃O⁺ toe.</p>
 <ol><li>8 mmol H₃O⁺ reageert. Dan is Z⁻ op.</li><li>Er blijft 11 − 8 = 3 mmol H₃O⁺ over.</li><li>[H₃O⁺] = 3 mmol / 100 mL = 0,03 mol/L.</li><li>pH = −log(0,03) = 1,5.</li></ol>
+<div data-uh-anim="spons-op"></div>
 <p>Waarom mag de bufferformule niet meer? Vul je n(Z⁻) = 0 in, dan deel je door nul. Je rekent nu gewoon met het zuur dat over is, zoals bij een sterk zuur in water.</p>`,
     meer: `<p>Er is nu ook veel HZ. Moet je het H₃O⁺ daarvan niet meetellen? Nee. Het overgebleven sterke zuur geeft al veel H₃O⁺. Dat duwt het evenwicht van HZ naar links. Van het zwakke zuur splitst dan bijna niets meer.</p>
 <p>De overgang gaat snel. Zolang er een paar procent Z⁻ over is, daalt de pH nog geleidelijk. Is de laatste base weg, dan maakt een kleine toevoeging opeens een groot verschil. In een titratiecurve zie je dat als een steil stuk.</p>`,

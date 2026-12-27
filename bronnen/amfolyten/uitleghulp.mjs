@@ -2,6 +2,12 @@
    Sleutel = de vaste stap-ID uit uitlegStappen() in uitleg.mjs. Elke amfolyt heeft dezelfde zeven stappen, dus ook
    dezelfde hulp. De voorbeelden gebruiken een verzonnen zuur H₂X met pKz₁ = 4,00 en pKz₂ = 9,00: dat staat in geen
    enkele oefenvraag. De knoppen komen uit gedeeld/uitleghulp.js. */
+import {ladderAnimatie} from './vinger.mjs';
+
+/* Animaties (issue #2266). Hetzelfde verzonnen zuur H₂X als in de hulpteksten hieronder. */
+ladderAnimatie('vinger-kz',{rol:'zuur'});
+ladderAnimatie('vinger-kb',{rol:'base'});
+
 export const HULP={
   'am-herken': {
     snap: `<p>Stel twee vragen over het deeltje. Neem een verzonnen zuur H₂X, dat twee H⁺ kan afstaan.</p>
@@ -38,6 +44,7 @@ export const HULP={
     snap: `<p>Teken de vormen op een rij, met de pKz op de pijl ertussen. Voor het verzonnen zuur H₂X:</p>
 <p class="uh-som">H₂X —(4,00)→ HX⁻ —(9,00)→ X²⁻</p>
 <ol><li>Zet je vinger op HX⁻.</li><li>Als zuur staat het een H⁺ af. Dan ga je naar rechts.</li><li>Op die pijl staat 9,00. Dat is de pKz die je nodig hebt.</li><li>Kz = 10⁻⁹·⁰⁰ = 1,0 × 10⁻⁹.</li></ol>
+<div data-uh-anim="vinger-kz"></div>
 <p>De pKz links van HX⁻ hoort bij een ander zuur, namelijk H₂X. Die heb je voor deze stap niet nodig.</p>`,
     meer: `<p>Wat zegt zo'n getal? Hoe kleiner Kz, hoe minder H⁺ er wordt afgestaan. Bij Kz = 1,0 × 10⁻⁹ en een oplossing van 0,10 mol/L staat in water maar ongeveer één op de tienduizend ionen een H⁺ af, als alleen deze reactie zou verlopen.</p>
 <p>Tel de pKz-stap altijd vanaf het deeltje met de meeste H. Een zuur met drie H-atomen heeft drie waarden en twee amfolyten ertussen. De volgende stap van de ene amfolyt is dan de vorige stap van de andere.</p>`,
@@ -47,6 +54,7 @@ export const HULP={
     snap: `<p>Gebruik dezelfde rij. Nu neemt HX⁻ een H⁺ op. Je gaat dus naar <b>links</b>.</p>
 <p class="uh-som">H₂X —(4,00)→ HX⁻ —(9,00)→ X²⁻</p>
 <ol><li>Links van HX⁻ staat 4,00.</li><li>Dat is een pKz, geen pKb. Hij hoort bij het zuur H₂X.</li><li>Reken om: Kb = 10⁻¹⁴ / 10⁻⁴·⁰⁰ = 1,0 × 10⁻¹⁰.</li></ol>
+<div data-uh-anim="vinger-kb"></div>
 <p>De valkuil is de pKz van de stap erna gebruiken. Dan krijg je de Kb van X²⁻. Zuur en base in Kz × Kb = Kw moeten altijd een paar zijn dat één H⁺ verschilt.</p>`,
     meer: `<p>Waar komt Kz × Kb = Kw vandaan? Schrijf beide voorwaarden op voor het paar H₂X en HX⁻.</p>
 <p class="uh-som">Kz₁ = [HX⁻] × [H₃O⁺] / [H₂X]<br>Kb = [H₂X] × [OH⁻] / [HX⁻]</p>
