@@ -16424,5 +16424,25 @@
       "scheikunde/reactielab.html",
       "scheikunde/reactielab-fabriek.js"
     ]
+  },
+  {
+    "id": "2026-12-27-landschapszones",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Landschapszones en landdegradatie",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: maak zelf een landschap met warmte en regen, houd de bodem op een helling vast en ontdek hoe zout, vee en dooi het land aantasten.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/landschapszones/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2524
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/landschapszones/lab.js",
+      "aardrijkskunde/landschapszones/model.js"
+    ]
   }
 ]
