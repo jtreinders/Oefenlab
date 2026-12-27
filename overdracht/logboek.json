@@ -14093,5 +14093,24 @@
       "toetslab/banken/energie-en-vermogen.vragen.js",
       "toetslab/banken/drijven-en-vloeistofdruk.vragen.js"
     ]
+  },
+  {
+    "id": "proefjes-uitleg-veiligheid",
+    "publicatiedatum": null,
+    "titel": "Proefjes: uitleg en veiligheid nagekeken",
+    "omschrijving": "Alle 38 proefjes zijn opnieuw nagelezen. De uitleg over de möbiusband klopt nu, en bij magneten, soda en spiritus staat een betere waarschuwing.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2597
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js"
+    ]
   }
 ]
