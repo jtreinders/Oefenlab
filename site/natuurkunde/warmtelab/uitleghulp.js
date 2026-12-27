@@ -69,7 +69,10 @@ export const HULP = {
 <p>Jij bent de kachel. De trui houdt jouw warmte alleen tegen. Isolatie in een muur doet hetzelfde met de warmte van de verwarming.</p>`,
     meer: `<p>Geef je een sneeuwpop een jas, smelt hij dan sneller? Nee, juist <b>langzamer</b>. Isolatie remt warmte in beide richtingen: ook de warmte die naar binnen wil. Zo houdt een koeltas je drinken koud.</p><div data-uh-anim="wa-pop"></div>`
   },
-  'soortelijke-warmte': { geen: 'twijfelpunt over gram of kilogram bij havo/vwo, voorgelegd aan JT (#2512); tot dan geen hulp' },
+  'soortelijke-warmte': {
+    snap: `<p>Een grote c klinkt als: wordt snel warm. Het is <b>andersom</b>. Zie c als de prijs van één graad. Water is duur: elke graad kost veel energie.</p>
+<p>Daarom is de zee in de zomer nog koud als het zand al heet is. Ze krijgen evenveel zon.</p>`
+  },
   berekenen: {
     snap: `<p>De formule telt blokjes. Neem een verzonnen stof: 1 gram heeft ${c} J nodig om 1 graad warmer te worden. Je hebt ${m} gram en wilt ${dT} graden erbij.</p><div data-uh-anim="wa-stapel"></div>
 <p class="uh-som">Q = ${m} · ${c} · ${dT} = ${m * c * dT} J</p><p>Reken je in kilogram? Dan gaat het net zo. Kijk altijd of c bij jouw eenheid past.</p>`

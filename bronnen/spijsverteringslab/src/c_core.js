@@ -45,7 +45,7 @@ function openSub(name){$$('.subnav button').forEach(b=>b.setAttribute('aria-pres
 $$('.subnav button').forEach(b=>b.onclick=()=>openSub(b.dataset.sub));
 
 /* ---------- gegevens per orgaan ---------- */
-const CH={mech:['c-mech','mechanisch'],chem:['c-chem','chemisch'],opn:['c-opn','opname'],tr:['c-tr','transport'],help:['c-help','hulporgaan'],uit:['c-tr','uitscheiding']};
+const CH={mech:['c-mech','mechanisch'],chem:['c-chem','chemisch'],opn:['c-opn','opname'],tr:['c-tr','transport'],help:['c-help','hulporgaan'],uit:['c-tr','ontlasting']};
 const ORG={
  mond:{n:'Mond',t:['mech','chem'],tijd:'ongeveer een halve minuut kauwen',kort:'Kauwen en speeksel: de vertering van zetmeel begint.',s:[
   'Snijtanden bijten af, kiezen malen het voedsel fijn. Dat is mechanische vertering: de stof zelf verandert niet.',

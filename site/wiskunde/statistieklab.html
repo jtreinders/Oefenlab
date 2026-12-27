@@ -339,7 +339,7 @@ function vStaafTeken(){
     res:`Staafdiagram: ${c.titel}`};
 }
 function vHisto(){
-  const opt=kies([{titel:'Fietsers in de Dorpsstraat',cats:DAGEN,eenheid:'fietsers'},{titel:'Lengte van leerlingen (cm)',cats:['150-155','155-160','160-165','165-170','170-175'],eenheid:'leerlingen'},{titel:'Wachttijd bij de kassa (min)',cats:['0-2','2-4','4-6','6-8','8-10'],eenheid:'klanten'}]);
+  const opt=kies([{titel:'Lengte van leerlingen (cm)',cats:['150-155','155-160','160-165','165-170','170-175'],eenheid:'leerlingen'},{titel:'Wachttijd bij de kassa (min)',cats:['0-2','2-4','4-6','6-8','8-10'],eenheid:'klanten'}]);
   const freq=opt.cats.map(()=>rnd(2,19)),{stap,ymax}=schaal(Math.max(...freq)),d={titel:opt.titel,cats:opt.cats,vals:freq,ymax,stap,ylab:'frequentie',histo:true};
   return {tag:'histogram',ask:`De turflijst hoort bij: ${esc(opt.titel.toLowerCase())}.`,big:'Maak de frequentietabel en teken het histogram.',cap:[opt.titel,'Eén streepje is één keer. Vijf streepjes zijn een bosje.'],
     scene:(f)=>f>=3?dStaaf(d):f>=1?dTurf({titel:opt.titel,cats:opt.cats,freq,toon:true}):dTurf({titel:opt.titel,cats:opt.cats,freq}),
@@ -715,9 +715,9 @@ const WALKS=[
     {id:'staaf-staven',t:'Teken de staven',p:'Teken voor elke soort een staaf. Alle staven zijn even breed. Tussen de staven zit ruimte.',sc:()=>dStaaf({...VB,titel:''})},
     {id:'staaf-af',t:'Maak het af',p:'Zet er een <b>titel</b> boven. Schrijf bij de verticale as wat je telt, hier: aantal leerlingen. Schrijf onder elke staaf de naam.',sc:()=>dStaaf(VB)}]},
   {n:'Histogram',s:[
-    {id:'histo-turven',t:'Turven',p:'Je telt met <b>turven</b>: elk streepje is één keer. Het vijfde streepje zet je schuin door de andere vier. Zo tel je snel in bosjes van 5.',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8]})},
-    {id:'histo-frequentie',t:'Frequentietabel',p:'Tel per rij de streepjes. Dat getal heet de <b>frequentie</b>: hoe vaak iets voorkomt.<br>ma 14 · di 20 · wo 13 · do 8',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8],toon:true})},
-    {id:'histo-histogram',t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij een frequentietabel.',sc:()=>dStaaf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
+    {id:'histo-turven',t:'Turven',p:'Je telt met <b>turven</b>: elk streepje is één keer. Het vijfde streepje zet je schuin door de andere vier. Zo tel je snel in bosjes van 5.',sc:()=>dTurf({titel:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8'],freq:[14,20,13,8]})},
+    {id:'histo-frequentie',t:'Frequentietabel',p:'Tel per rij de streepjes. Dat getal heet de <b>frequentie</b>: hoe vaak iets voorkomt.<br>De klasse 0–&lt;2 betekent: van 0 tot 2 minuten. Daar staan 14 streepjes, dus de frequentie is 14.',sc:()=>dTurf({titel:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8'],freq:[14,20,13,8],toon:true})},
+    {id:'histo-histogram',t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij getallen in klassen, zoals tijd of lengte.',sc:()=>dStaaf({titel:'Wachttijd bij de kassa (min)',cats:['0–<2','2–<4','4–<6','6–<8'],vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
   {n:'Steelbladdiagram',s:[
     {id:'steel-wat',t:'Steel en bladeren',p:'Links van de streep staan de <b>tientallen</b> (de steel). Rechts staan de <b>eenheden</b> (de bladeren). 2 | 3 betekent 23.',sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
     {id:'steel-aflezen',t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})}]},
@@ -787,7 +787,7 @@ function renderUitleg(){
     <section class="card uitleg"><h2>Op een rij</h2>
       <table><thead><tr><th>Diagram</th><th>Gebruik je voor</th></tr></thead><tbody>
         <tr><td>staafdiagram</td><td>aantallen per soort vergelijken</td></tr>
-        <tr><td>histogram</td><td>een frequentietabel; staven tegen elkaar</td></tr>
+        <tr><td>histogram</td><td>getallen in klassen, zoals tijd of lengte; staven tegen elkaar</td></tr>
         <tr><td>lijndiagram</td><td>verandering in de tijd</td></tr>
         <tr><td>cirkeldiagram</td><td>delen van een geheel (samen 100%)</td></tr></tbody></table>
       <table><thead><tr><th>Maat</th><th>Zo vind je hem</th></tr></thead><tbody>

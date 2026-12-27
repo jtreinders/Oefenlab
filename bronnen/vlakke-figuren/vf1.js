@@ -107,7 +107,7 @@ P1.raadsel=function(){
 /* uitleg: van gewone vierhoek naar vierkant */
 var FAM=[
  ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.','vf-fam-gewoon'],
- ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).','vf-fam-trapezium'],
+ ['trapezium',[[0,0],[6,0],[5,3],[2,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).','vf-fam-trapezium'],
  ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.','vf-fam-gelijkbenig'],
  ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.','vf-fam-rechthoekig'],
  ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.','vf-fam-parallellogram'],

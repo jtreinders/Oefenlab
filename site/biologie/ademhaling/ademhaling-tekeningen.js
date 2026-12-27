@@ -211,12 +211,12 @@ F.gaswisseling = function (opt) {
 };
 
 /* ================= LUCHT IN EN UIT ================= */
-/* waarden uit het boek: stikstof 78/78, zuurstof 21/16, koolstofdioxide 0,03/4, edelgassen 0,9/0,9 (procent) */
-var GASSEN = [['stikstof', 78, 78], ['zuurstof', 21, 16], ['koolstofdioxide', 0.03, 4], ['edelgassen', 0.9, 0.9]];
+/* stikstof 78/78, zuurstof 21/16, koolstofdioxide 0,04/4, edelgassen 0,9/0,9 (procent). Koolstofdioxide in de buitenlucht: 0,04% (WMO 2025: 427 ppm); lesboeken noemen vaak nog 0,03% (besluit JT 27-12-2026, #2520). */
+var GASSEN = [['stikstof', 78, 78], ['zuurstof', 21, 16], ['koolstofdioxide', 0.04, 4], ['edelgassen', 0.9, 0.9]];
 F.lucht = function (opt) {
   opt = opt || {};
   var toon = opt.toon || 'beide';
-  var s = svgOpen('0 0 560 360', 'Staafdiagram van ingeademde en uitgeademde lucht. Stikstof: 78 procent en 78 procent. Zuurstof: 21 procent en 16 procent. Koolstofdioxide: 0,03 procent en 4 procent. Edelgassen: 0,9 procent en 0,9 procent. Uitgeademde lucht is ook warmer en bevat meer waterdamp.');
+  var s = svgOpen('0 0 560 360', 'Staafdiagram van ingeademde en uitgeademde lucht. Stikstof: 78 procent en 78 procent. Zuurstof: 21 procent en 16 procent. Koolstofdioxide: 0,04 procent en 4 procent. Edelgassen: 0,9 procent en 0,9 procent. Uitgeademde lucht is ook warmer en bevat meer waterdamp.');
   var x0 = 70, y0 = 280, h = 230, max = 80;
   for (var g = 0; g <= 80; g += 20) s += '<path d="M' + x0 + ' ' + (y0 - g / max * h) + ' H540" stroke="var(--ol-line)" stroke-width="1"/>' + T(x0 - 8, y0 - g / max * h + 5, g + '%', 'end', 'k zacht');
   GASSEN.forEach(function (r, i) {

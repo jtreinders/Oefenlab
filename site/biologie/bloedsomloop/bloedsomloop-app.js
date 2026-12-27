@@ -509,7 +509,7 @@ var hartLab = (function () {
   $$('#v-hart [data-bpm]').forEach(function (b) { b.addEventListener('click', function () { zetBpm(+b.dataset.bpm); }); });
   $('#h-verkalk').addEventListener('change', function () {
     if (kr && kr._zetVerkalk) kr._zetVerkalk(this.checked);
-    $('#h-verkalktekst').innerHTML = this.checked ? fb('fout', 'Vernauwde kransslagader.', 'Er komt minder bloed door. Een deel van de hartspier krijgt te weinig zuurstof en voedingsstoffen. Het hart kan onregelmatig gaan pompen of stoppen: een hartinfarct.') : '';
+    $('#h-verkalktekst').innerHTML = this.checked ? fb('fout', 'Vernauwde kransslagader.', 'Er komt minder bloed door. Een deel van de hartspier krijgt te weinig zuurstof en voedingsstoffen. Gaat het bloedvat helemaal dicht, dan sterft dat deel af: een hartinfarct. Het hart kan daardoor onregelmatig gaan pompen of stoppen.') : '';
   });
   return {start: start, stop: function () { if (api && api.speler) api.speler.pauze(); zetKnop(); }};
 })();

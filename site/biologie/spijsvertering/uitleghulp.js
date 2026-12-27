@@ -20,7 +20,7 @@ window.HULP_SPIJSVERTERING = {
   'dikke-darm': {
     meer: '<p>In je dikke darm wonen heel veel bacteriën. Onderzoekers schatten dat het er ongeveer <b>evenveel</b> zijn als jij lichaamscellen hebt.</p><p>Samen wegen ze maar zo’n 200 gram, want ze zijn heel klein. De meeste maken je niet ziek. Ze helpen juist met vezels die jij niet kunt verteren.</p>'
   },
-  'endeldarm': { geen: 'twijfelpunt over het woord uitscheiding bij deze stap (issue #2520)' },
+  'endeldarm': { geen: 'beschrijft één handeling; het beeld laat het zien' },
   'samengevat': {
     meer: '<p>Eten in je darm zit eigenlijk nog <b>buiten je lichaam</b>. Dat klinkt gek. Kijk eens naar een donut.</p><div data-uh-anim="eten-donut"></div><p>Pas als een stof door de darmwand gaat, komt ze echt in je lichaam.</p>'
   },
