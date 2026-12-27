@@ -42,6 +42,22 @@ test('de gekleurde stukken horen bij de breuk ernaast', () => {
  ANIMATIES['rk-plakken'].scenes.forEach(s => gelijk(deel(s, /^p\d/), 3 / 4, 'plakken'));
 });
 
+test('hele getallen en procenten: aantallen in het beeld kloppen', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && (!vol || it.kleur === 1)).length;
+ const pw = stappenbeelden.get('rk.g.003');
+ pw.forEach(s => assert.deepEqual([n(s, /^d\d/), n(s, /^t\d/), n(s, /^e\d/)], [3, 12, 6], 'er komt niets bij en er gaat niets af'));
+ assert.equal(n(stappenbeelden.get('rk.v.009')[2], /^h\d/, true), 75);
+ assert.equal(n(stappenbeelden.get('rk.v.009')[4], /^m\d/, true), 45);
+ assert.equal(n(stappenbeelden.get('rk.v.010')[1], /^v\d/, true), 17);
+ assert.equal(n(stappenbeelden.get('rk.v.011')[3], /^h\d/, true), 75);
+ assert.deepEqual([0, 4].map(i => n(stappenbeelden.get('rk.v.013')[i], /^h\d/)), [75, 100]);
+ const A = (naam, k) => ANIMATIES[naam].scenes[k];
+ assert.deepEqual([0, 3].map(k => 100 * n(A('rk-wisselen', k), /^h\d/) + 10 * n(A('rk-wisselen', k), /^t\d/)), [440, 440]);
+ assert.deepEqual([n(A('rk-helft', 2), /^a\d/, true), n(A('rk-helft', 2), /^b\d/, true)], [5, 15]);
+ assert.equal(n(A('rk-euro', 2), /^c\d/, true), 25);
+ assert.equal(n(A('rk-bus', 0), /^s\d/, true), 7);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

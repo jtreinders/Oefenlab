@@ -80,8 +80,7 @@ staat direct onder het uitgewerkte voorbeeld, boven *Let op*. `app.mjs` zet hem 
    Voorbeelden: *Hele getallen*, *Breuken* en *Procenten*.
 2. Lees eerst de bestaande uitleg van de vaardigheid. Herhaal die niet: kies het ene punt waar het vaak misgaat en leg dat **anders** uit,
    met iets om je heen (geld, pizza, een reep) en met andere getallen dan in de uitleg en de opgaven. Ongeveer 50 woorden.
-3. Maak er een animatie bij, tenzij er echt niets te laten bewegen is (zie *Animaties in Rekenen* hieronder). Een stilstaand beeld met
-   `plaat(alt, breedte, hoogte, items)` is de tweede keus. Reken na dat het beeld bij de tekst klopt.
+3. Maak er een animatie bij, tenzij er echt niets te laten bewegen is (zie *Animaties in Rekenen* hieronder). Reken na dat het beeld bij de tekst klopt.
 4. Een sprong in `voorkennis` (`stap`) kan alleen naar een vaardigheid uit hetzelfde lab. Naar een ander rekenlab gaat met `naar`, gerekend
    vanaf `site/rekenen/`. Staat dezelfde vaardigheid ook in het volledige Rekenlab, dan klopt zo'n pad daar niet: gebruik `naar` dus nog niet.
 5. Zet het lab in `REKENLABS` in `controle.mjs`. Draai `python3 bronnen/rekenlab/bouw-browser.py`, `sh bronnen/rekenlab/tests/snel.sh` en
@@ -109,7 +108,9 @@ Zo bouw je ze (voorbeeld: *Breuken*, in `site/wiskunde/rekenlab/uitleg/`):
 - `beelden-*.mjs`: de stappenspeler. Zet `maat: MAAT` (400 × 240) op de eerste scène, dan is tekst op een telefoon leesbaar. Een scène mag
   een eigen `duur` hebben. Een stuk dat hetzelfde `id` houdt, beweegt vanzelf naar zijn nieuwe plek. `begin` en `fase` staan bij `mengScenes`.
   Pas de `stappen` in de vakuitleg mee aan: altijd één beeld meer dan er stappen zijn.
-- `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
+- Uit `beelden.mjs` ook bruikbaar: `fiche`, `kubus`, `getal` (telt mee tijdens de beweging), `heuvel`, `springer`, `poppetje`; uit
+  `bouwstenen.mjs` het honderdveld (`hokjes`) voor procenten en honderdsten.
+- `hulp-animaties-<lab>.mjs`, samengevoegd in `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
 - `bronnen/rekenlab/tests/uitleganimaties.test.mjs` controleert aantallen, dubbele id's, of alles op het vel past en of kleur en breuk kloppen.
 - Bekijk ook de tussenbeelden, niet alleen het begin en het eind van een stap.
 

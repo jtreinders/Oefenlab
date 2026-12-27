@@ -22,44 +22,7 @@ const tafel = [
 ];
 
 export default {
- // ---- Hele getallen ----
- 'rk.g.001': [
-  {items:[tekst('v','Hoeveel rondjes zie je?'), {soort:'rooster', id:'r', x:150, y:90, kolommen:5, cel:60, vormen:'r-rr-'}, {soort:'rooster', id:'q', x:150, y:90, kolommen:5, cel:60, vormen:'-v--v'}]},
-  {items:[tekst('v','Kijk alleen naar de rondjes'), {soort:'rooster', id:'r', x:150, y:90, kolommen:5, cel:60, vormen:'r-rr-'}, {soort:'rooster', id:'q', x:150, y:90, kolommen:5, cel:60, vormen:'-v--v', zicht:.25}]},
-  {items:[tekst('v','Wijs aan en tel: 1, 2, 3'), {soort:'rooster', id:'r', x:150, y:90, kolommen:5, cel:60, vormen:'r-rr-', gekleurd:5}, {soort:'rooster', id:'q', x:150, y:90, kolommen:5, cel:60, vormen:'-v--v', zicht:.25},
-   {soort:'tekst', id:'n1', x:180, y:80, t:'1', vet:true}, {soort:'tekst', id:'n2', x:300, y:80, t:'2', vet:true}, {soort:'tekst', id:'n3', x:360, y:80, t:'3', vet:true}]},
-  {items:[tekst('v','Het laatste getal is het aantal'), {soort:'rooster', id:'r', x:150, y:90, kolommen:5, cel:60, vormen:'r-rr-', gekleurd:5}, {soort:'rooster', id:'q', x:150, y:90, kolommen:5, cel:60, vormen:'-v--v', zicht:.25}, onder('a','3 rondjes', {grootte:30})]}
- ],
- 'rk.g.002': [
-  {items:[tekst('v','tweeduizend vierhonderdvijf'), kaart([['','','','']])]},
-  {items:[tekst('v','tweeduizend → 2 duizendtallen'), kaart([['2','','','']],{nadruk:0})]},
-  {items:[tekst('v','vierhonderd → 4 H, vijf → 5 E'), kaart([['2','4','','5']],{nadruk:1})]},
-  {items:[tekst('v','geen tientallen → 0'), kaart([['2','4','0','5']],{nadruk:2}), onder('a','2405', {grootte:30})]}
- ],
- 'rk.g.003': [
-  {items:[tekst('v','3 D, 12 T en 6 E'), kaart([['3','','12','6']])]},
-  {items:[tekst('v','10 tientallen = 1 honderdtal'), kaart([['3','1','2','6']],{nadruk:1}), {soort:'pijl', id:'p', x1:336, y1:172, x2:268, y2:172, t:'10 T → 1 H'}]},
-  {items:[tekst('v','Lees van links naar rechts'), kaart([['3','1','2','6']])]},
-  {items:[tekst('v','Tel de waarden op'), kaart([['3','1','2','6']],{nadruk:2}), onder('a','3000 + 100 + 20 + 6 = 3126')]}
- ],
- 'rk.g.004': [
-  {items:[tekst('v','Vergelijk 5104 en 5041'), kaart([['5','1','0','4'],['5','0','4','1']])]},
-  {items:[tekst('v','Allebei 4 cijfers'), kaart([['5','1','0','4'],['5','0','4','1']])]},
-  {items:[tekst('v','D gelijk. Bij H: 1 tegenover 0'), kaart([['5','1','0','4'],['5','0','4','1']],{nadruk:1})]},
-  {items:[tekst('v','1 > 0'), kaart([['5','1','0','4'],['5','0','4','1']],{nadruk:1}), onder('a','5104 > 5041', {grootte:28})]}
- ],
- 'rk.g.005': [
-  {items:[tekst('v','Welk getal hoort bij de pijl?'), lijn({min:6000,max:7000,stappen:10,labels:[{v:6000,t:'6000'},{v:7000,t:'7000'}],punten:[{v:6900,t:'?'}]})]},
-  {items:[tekst('v','Verschil: 7000 − 6000 = 1000'), lijn({min:6000,max:7000,stappen:10,labels:[{v:6000,t:'6000'},{v:7000,t:'7000'}],punten:[{v:6900,t:'?'}],sprongen:[{van:6000,naar:7000,aantal:1,t:'1000'}]})]},
-  {items:[tekst('v','Eén stap: 1000 : 10 = 100'), lijn({min:6000,max:7000,stappen:10,labels:[{v:6000,t:'6000'},{v:6100,t:'6100'},{v:7000,t:'7000'}],punten:[{v:6900,t:'?'}],sprongen:[{van:6000,naar:6100,aantal:1,t:'100'}]})]},
-  {items:[tekst('v','9 stappen: 6000 + 900'), lijn({min:6000,max:7000,stappen:10,labels:[{v:6000,t:'6000'},{v:7000,t:'7000'}],punten:[{v:6900,t:'6900'}],sprongen:[{van:6000,naar:6900,aantal:9}]})]}
- ],
- 'rk.g.006': [
-  {items:[tekst('v','Rond 2648 af op honderdtallen'), lijn({min:2600,max:2700,stappen:10,labels:[{v:2600,t:'2600'},{v:2650,t:'2650'},{v:2700,t:'2700'}],punten:[{v:2648,t:'2648'}]})]},
-  {items:[tekst('v','Honderdtallen: 2600 of 2700'), lijn({min:2600,max:2700,stappen:10,labels:[{v:2600,t:'2600'},{v:2650,t:'2650'},{v:2700,t:'2700'}],punten:[{v:2648,t:'2648'}]})]},
-  {items:[tekst('v','Na de 6 staat een 4: naar beneden'), lijn({min:2600,max:2700,stappen:10,labels:[{v:2600,t:'2600'},{v:2650,t:'2650'},{v:2700,t:'2700'}],punten:[{v:2648,t:'2648'}]}), {soort:'lijnstuk', id:'h', x1:300, y1:96, x2:300, y2:184}]},
-  {items:[tekst('v','Afgerond: 2600'), lijn({min:2600,max:2700,stappen:10,labels:[{v:2600,t:'2600'},{v:2650,t:'2650'},{v:2700,t:'2700'}],punten:[{v:2600,t:'2600'}],sprongen:[{van:2648,naar:2600,aantal:1,t:'48'}]})]}
- ],
+ // Hele getallen: zie beelden-heel.mjs.
  // ---- Optellen en aftrekken ----
  'rk.g.007': [
   {items:[tekst('v','8 + 7 via 10'), lijn({min:0,max:20,stappen:20,labels:[0,5,10,15,20].map(v => ({v,t:String(v)})),punten:[{v:8,t:'8'}]})]},
