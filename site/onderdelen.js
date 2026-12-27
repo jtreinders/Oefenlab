@@ -227,6 +227,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Landschapszones en landdegradatie",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Maak een landschap met warmte en regen en ontdek hoe zout, vee en dooi het land aantasten.", zoektekst: "Landschapszones, geofactoren, humus, podzol, zwarte aarde, nuttige neerslag, bodemerosie, terrassen, verzilting, irrigatie, verwoestijning, overbeweiding, Sahel, Grote Groene Muur, permafrost en monocultuur.",
+    plaatje: "img/landschapszones.jpg",
+    bestand: "aardrijkskunde/landschapszones/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "bevolking",
     titel: "Globalisering",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
