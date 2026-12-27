@@ -15,6 +15,7 @@ import MACHTEN from './hulp-animaties-machten.js';
 import MEETBASIS from './hulp-animaties-meetbasis.js';
 import FORMULES from './hulp-animaties-formules.js';
 import TAFELS from './hulp-animaties-tafels.js';
+import VERHOUDING from './hulp-animaties-verhouding.js';
 import PROCENT from './hulp-animaties-procent.js';
 
 const pizza = {cx:115, cy:120, straal:92};
@@ -134,7 +135,7 @@ const kwartier = animatie('Twee klokken: 1 heel uur en 3 kwartier. Samen zijn da
 ]);
 
 export const ANIMATIES = {
- ...HEEL, ...OPTELLEN, ...REGELS, ...PROCENT, ...TAFELS, ...FORMULES, ...MEETBASIS, ...MACHTEN, ...NEGATIEF, ...REKENKOMMA, ...REKENBREUKEN,
+ ...HEEL, ...OPTELLEN, ...REGELS, ...PROCENT, ...VERHOUDING, ...TAFELS, ...FORMULES, ...MEETBASIS, ...MACHTEN, ...NEGATIEF, ...REKENKOMMA, ...REKENBREUKEN,
  'rk-opgegeten':opgegeten, 'rk-bril':bril, 'rk-reep-op-lijn':reepOpLijn, 'rk-drie-kinderen':drieKinderen, 'rk-doorsnijden':doorsnijden,
  'rk-plakken':plakken, 'rk-meer-mensen':meerMensen, 'rk-schatten':schatten, 'rk-kwartier':kwartier
 };

@@ -16080,5 +16080,25 @@
       "rekenen/delen.html",
       "rekenen/kommagetallen.html"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-5",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij verhoudingen en procenten",
+    "omschrijving": "In Verhoudingen, Breuk van een hoeveelheid en Procentuele verandering zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een glas limonade, een reep in stroken of een sneeuwbal.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2501
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-verhouding.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-verhouding.mjs"
+    ]
   }
 ]
