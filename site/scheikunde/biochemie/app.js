@@ -4,6 +4,8 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from './tekening.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -119,17 +121,17 @@ function toonDNA() {
    Uitleg
    ===================================================================== */
 const WALK = [
-  {t: 'Vetten zijn esters', b: () => T.vetSvg(['ste', 'ste', 'ste']), p: 'Een <b>vet</b> (triglyceride) is een ester van <b>glycerol</b> (propaan-1,2,3-triol) en drie <b>vetzuren</b>: lange alkaanzuren. Bij de vorming ontstaan drie esterbindingen en komen 3 H₂O vrij. Rechts: tristearine, C₅₇H₁₁₀O₆.'},
-  {t: 'Verzadigd en onverzadigd', b: () => T.vetSvg(['ole', 'lin', 'lnn']), p: 'Een vetzuur zonder C=C is <b>verzadigd</b> (C<sub>n</sub>H<sub>2n+1</sub>COOH). Met C=C is het <b>onverzadigd</b>. In natuurlijke vetten zijn die dubbele bindingen <b>cis</b>: de staart knikt. De moleculen passen dan slechter op elkaar, dus het smeltpunt is lager. Onverzadigde vetten zijn meestal vloeibaar: oliën.'},
-  {t: 'Harden en verzepen', b: () => T.vetSvg(['ole', 'ole', 'pal'], {verzeping: true}), p: '<b>Harden</b>: H₂ adderen aan de C=C maakt een vet verzadigd en vaster (margarine). Per C=C is één H₂ nodig. <b>Verzepen</b>: met natronloog splitsen de drie esterbindingen. Er ontstaan glycerol en drie zeepionen (RCOO⁻). Zeep heeft een polaire kop en een apolaire staart.'},
-  {t: 'Monosachariden', b: () => T.suikerSvg('glc'), p: '<b>Koolhydraten</b> zijn suikers en hun polymeren. Glucose, fructose en galactose zijn <b>monosachariden</b>: alle drie C₆H₁₂O₆, dus isomeren. In water vormen ze vooral een ring met een O-atoom erin. Glucose is de brandstof van je cellen.'},
-  {t: 'Disachariden', b: () => T.suikerSvg('glc', 'fru', {los: true}), p: 'Twee monosachariden koppelen door <b>condensatie</b>: er komt H₂O vrij en er blijft een O-brug over. Glucose + fructose → sacharose (kristalsuiker). Glucose + glucose → maltose; glucose + galactose → lactose. Allemaal C₁₂H₂₂O₁₁.'},
-  {t: 'Polysachariden', b: () => T.polySvg(5), p: 'Lange ketens van glucose heten <b>polysachariden</b>: zetmeel (opslag in planten), glycogeen (opslag in lever en spieren) en cellulose (celwanden). n glucose-eenheden → n − 1 H₂O. Bij de vertering hydrolyseren enzymen zetmeel weer tot glucose.'},
-  {t: 'Eiwitten: primaire structuur', b: () => T.eiwitSvg('primair'), p: 'Een eiwit is een keten van <b>aminozuren</b>, gekoppeld door <b>peptidebindingen</b>. De volgorde van de aminozuren is de <b>primaire structuur</b>. Die ligt vast in het DNA.'},
-  {t: 'Vouwen: secundair en tertiair', b: () => T.eiwitSvg('secundair'), p: 'De keten vormt spiralen (α-helix) en vlakke stukken (β-plaat). Die worden bij elkaar gehouden door <b>waterstofbruggen</b> tussen C=O en N–H: de <b>secundaire structuur</b>. De hele keten vouwt verder tot een vaste vorm (<b>tertiaire structuur</b>), door bindingen tussen de zijgroepen, zoals zwavelbruggen.'},
-  {t: 'Denatureren', b: () => T.eiwitSvg('tertiair'), p: 'Bij verhitten, of in zuur of alcohol, gaat de vouwing verloren: het eiwit <b>denatureert</b>. De peptidebindingen blijven heel, dus de primaire structuur blijft. Een enzym werkt daarna niet meer, want de vorm van de actieve plaats is weg.'},
-  {t: 'DNA en basenparing', b: () => T.dnaSvg('ATGCGTA'), p: '<b>DNA</b> bestaat uit twee strengen nucleotiden (fosfaat, deoxyribose, base). De basen vormen paren: <b>A–T</b> met 2 waterstofbruggen en <b>G–C</b> met 3. Daardoor is de ene streng <b>complementair</b> aan de andere. De strengen draaien om elkaar heen: de dubbele helix.'},
-  {t: 'Van DNA naar RNA', b: () => T.dnaSvg('ATGCGTA', {rna: true}), p: 'Bij <b>transcriptie</b> wordt een RNA-kopie gemaakt van een stuk DNA. RNA heeft ribose in plaats van deoxyribose en <b>U</b> (uracil) in plaats van T. Het RNA bepaalt daarna de volgorde van de aminozuren in een eiwit.'},
+  {id: 'b-vet', t: 'Vetten zijn esters', b: () => T.vetSvg(['ste', 'ste', 'ste']), p: 'Een <b>vet</b> (triglyceride) is een ester van <b>glycerol</b> (propaan-1,2,3-triol) en drie <b>vetzuren</b>: lange alkaanzuren. Bij de vorming ontstaan drie esterbindingen en komen 3 H₂O vrij. Rechts: tristearine, C₅₇H₁₁₀O₆.'},
+  {id: 'b-verzadigd', t: 'Verzadigd en onverzadigd', b: () => T.vetSvg(['ole', 'lin', 'lnn']), p: 'Een vetzuur zonder C=C is <b>verzadigd</b> (C<sub>n</sub>H<sub>2n+1</sub>COOH). Met C=C is het <b>onverzadigd</b>. In natuurlijke vetten zijn die dubbele bindingen <b>cis</b>: de staart knikt. De moleculen passen dan slechter op elkaar, dus het smeltpunt is lager. Onverzadigde vetten zijn meestal vloeibaar: oliën.'},
+  {id: 'b-harden', t: 'Harden en verzepen', b: () => T.vetSvg(['ole', 'ole', 'pal'], {verzeping: true}), p: '<b>Harden</b>: H₂ adderen aan de C=C maakt een vet verzadigd en vaster (margarine). Per C=C is één H₂ nodig. <b>Verzepen</b>: met natronloog splitsen de drie esterbindingen. Er ontstaan glycerol en drie zeepionen (RCOO⁻). Zeep heeft een polaire kop en een apolaire staart.'},
+  {id: 'b-mono', t: 'Monosachariden', b: () => T.suikerSvg('glc'), p: '<b>Koolhydraten</b> zijn suikers en hun polymeren. Glucose, fructose en galactose zijn <b>monosachariden</b>: alle drie C₆H₁₂O₆, dus isomeren. In water vormen ze vooral een ring met een O-atoom erin. Glucose is de brandstof van je cellen.'},
+  {id: 'b-di', t: 'Disachariden', b: () => T.suikerSvg('glc', 'fru', {los: true}), p: 'Twee monosachariden koppelen door <b>condensatie</b>: er komt H₂O vrij en er blijft een O-brug over. Glucose + fructose → sacharose (kristalsuiker). Glucose + glucose → maltose; glucose + galactose → lactose. Allemaal C₁₂H₂₂O₁₁.'},
+  {id: 'b-poly', t: 'Polysachariden', b: () => T.polySvg(5), p: 'Lange ketens van glucose heten <b>polysachariden</b>: zetmeel (opslag in planten), glycogeen (opslag in lever en spieren) en cellulose (celwanden). n glucose-eenheden → n − 1 H₂O. Bij de vertering hydrolyseren enzymen zetmeel weer tot glucose.'},
+  {id: 'b-primair', t: 'Eiwitten: primaire structuur', b: () => T.eiwitSvg('primair'), p: 'Een eiwit is een keten van <b>aminozuren</b>, gekoppeld door <b>peptidebindingen</b>. De volgorde van de aminozuren is de <b>primaire structuur</b>. Die ligt vast in het DNA.'},
+  {id: 'b-vouwen', t: 'Vouwen: secundair en tertiair', b: () => T.eiwitSvg('secundair'), p: 'De keten vormt spiralen (α-helix) en vlakke stukken (β-plaat). Die worden bij elkaar gehouden door <b>waterstofbruggen</b> tussen C=O en N–H: de <b>secundaire structuur</b>. De hele keten vouwt verder tot een vaste vorm (<b>tertiaire structuur</b>), door bindingen tussen de zijgroepen, zoals zwavelbruggen.'},
+  {id: 'b-denatureren', t: 'Denatureren', b: () => T.eiwitSvg('tertiair'), p: 'Bij verhitten, of in zuur of alcohol, gaat de vouwing verloren: het eiwit <b>denatureert</b>. De peptidebindingen blijven heel, dus de primaire structuur blijft. Een enzym werkt daarna niet meer, want de vorm van de actieve plaats is weg.'},
+  {id: 'b-dna', t: 'DNA en basenparing', b: () => T.dnaSvg('ATGCGTA'), p: '<b>DNA</b> bestaat uit twee strengen nucleotiden (fosfaat, deoxyribose, base). De basen vormen paren: <b>A–T</b> met 2 waterstofbruggen en <b>G–C</b> met 3. Daardoor is de ene streng <b>complementair</b> aan de andere. De strengen draaien om elkaar heen: de dubbele helix.'},
+  {id: 'b-rna', t: 'Van DNA naar RNA', b: () => T.dnaSvg('ATGCGTA', {rna: true}), p: 'Bij <b>transcriptie</b> wordt een RNA-kopie gemaakt van een stuk DNA. RNA heeft ribose in plaats van deoxyribose en <b>U</b> (uracil) in plaats van T. Het RNA bepaalt daarna de volgorde van de aminozuren in een eiwit.'},
 ];
 let W = 0;
 function gaStap(i) { W = i; const w = WALK[W]; toon(w.b()); caption(w.t, `${W + 1} van ${WALK.length}`); }
@@ -138,6 +140,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t, laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Kort overzicht</h2><ul>
     <li><b>Vet:</b> glycerol + 3 vetzuren → triglyceride + 3 H₂O.</li><li><b>Suikers:</b> C₆H₁₂O₆ → disacharide C₁₂H₂₂O₁₁ → polysacharide (C₆H₁₀O₅)ₙ.</li>
@@ -146,6 +149,13 @@ function renderUitleg() {
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });
+  UitlegHulp.koppel({gaNaar: gaNaarStap});
+}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id) {
+  const i = WALK.findIndex(x => x.id === id); if (i < 0) return;
+  if (TAB !== 'uitleg') zetTab('uitleg');
+  gaStap(i); renderUitleg();
 }
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return;
@@ -340,4 +350,5 @@ function renderResultaat() {
 }
 
 /* ---------- start ---------- */
-zetTab(TAB);
+/* Komt de leerling terug van een link in een hulptekst, dan gaat Uitleg open bij de stap waar hij was. */
+{ const h = UitlegHulp.hervat(); zetTab(h ? 'uitleg' : TAB); if (h) gaNaarStap(h); }

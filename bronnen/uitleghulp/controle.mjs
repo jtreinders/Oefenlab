@@ -29,6 +29,11 @@ const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
 
+/* De drie pagina's van Buffers (gebouwd uit bronnen/buffers/): stappen uit STAPPEN, hulp in een eigen bestand per pagina. */
+const buffers = (naam, pagina, stappen, hulp) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/buffers/${pagina}.html`,
+  stappen: () => alle(stuk(lees(`site/scheikunde/buffers/${stappen}.js`), 'export const STAPPEN=[', '\n];'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/scheikunde/buffers/${hulp}.js`)).HULP });
+
 /* Labs met de uitleg per onderdeel in kern.js (Starten met NaSk en verwante labs): stappen uit UITLEG, hulp uit uitleghulp.js in dezelfde map. */
 const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/index.html`,
   stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
@@ -134,6 +139,18 @@ const LABS = [
   sk('Organische naamgeving', 'naamgeving'),
   sk('Organische reacties', 'organische-reacties'),
   sk('Reactiemechanismen', 'reactiemechanismen'),
+  sk('Polymeren', 'polymeren'),
+  sk('Chemie van het leven', 'biochemie'),
+  sk('Redoxreacties', 'redox'),
+  { naam: 'Elektrochemie', vak: 'scheikunde', pagina: 'scheikunde/elektrochemielab/index.html',
+    stappen: () => alle(stuk(lees('site/scheikunde/elektrochemielab/index.html'), 'const WALK = [', 'const W ='), /\{ id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/scheikunde/elektrochemielab/uitleghulp.js')).HULP },
+  buffers('Buffers', 'index', 'uitleg-ui', 'uitleghulp'),
+  buffers('Buffers: titreren', 'titreren', 'titratie-uitleg', 'titratie-uitleghulp'),
+  buffers('Buffers: buffer in je bloed', 'bloed', 'bloed-uitleg', 'bloed-uitleghulp'),
+  { naam: 'Amfolyten', vak: 'scheikunde', pagina: 'scheikunde/amfolyten/index.html',
+    stappen: async () => (await laad('site/scheikunde/amfolyten/uitleg.js')).uitlegStappen('hco3').map(s => s.id),
+    hulp: async () => (await laad('site/scheikunde/amfolyten/uitleghulp.js')).HULP },
   { naam: 'Water', vak: 'natuurkunde', pagina: 'natuurkunde/waterlab/index.html',
     stappen: () => { const b = lees('site/natuurkunde/waterlab/waterlab.js'); return [...alle(stuk(b, 'const WALKS = {', 'let WI ='), /\{id: '([^']+)', t:/g), ...alle(b, /\{n: '([^']+)', f:/g).map(n => 'neerslag-' + n), ...alle(b, /\{n: '([^']+)', van:/g).map(n => 'overgang-' + n)]; },
     hulp: async () => (await laad('site/natuurkunde/waterlab/uitleghulp.js')).HULP },
