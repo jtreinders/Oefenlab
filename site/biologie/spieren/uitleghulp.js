@@ -420,7 +420,7 @@ export const HULP = {
 <p>Een beweging is dus bijna nooit het werk van één spier. Het zenuwstelsel stuurt steeds een hele groep aan, elk met de juiste kracht op het juiste moment.</p>`
   },
   'k-slokdarm': {
-    snap: `<p>In de wand van de slokdarm liggen twee lagen glad spierweefsel. De vezels lopen in een andere richting.</p>
+    snap: `<p>In de wand van de slokdarm liggen twee lagen spierweefsel. De vezels lopen in een andere richting. Bovenin is het vooral dwarsgestreept, onderin glad spierweefsel.</p>
 <div class="tabelvak"><table><thead><tr><th>laag</th><th>de vezels lopen</th><th>bij samentrekken wordt de buis</th></tr></thead><tbody>
 <tr><td>kringspieren</td><td>rond de buis</td><td>nauwer</td></tr>
 <tr><td>lengtespieren</td><td>in de lengte van de buis</td><td>korter en wijder</td></tr></tbody></table></div>

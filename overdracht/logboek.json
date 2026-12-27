@@ -14211,5 +14211,28 @@
       "natuurkunde/onderzoeken/kern.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "biologie-vwo-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Biologie vwo bovenbouw nagekeken",
+    "omschrijving": "De uitleg en vragen voor vwo bovenbouw zijn met bronnen nagekeken. Er zijn kleine verbeteringen bij Zintuigen, Spieren, Zenuwstelsel en Dissimilatie.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2607
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/inhoud.js",
+      "biologie/spieren/processen.js",
+      "biologie/spieren/uitleghulp.js",
+      "biologie/zenuwstelsel/vragen.js",
+      "biologie/zintuigen/inhoud.js"
+    ]
   }
 ]
