@@ -44,6 +44,15 @@ export const PAKJES = zet('wa-pakjes', maak({ naam: 'Pakketjes warmte gaan van e
   { tekst: 'Alle 8 pakketjes zijn over: 2000 J eraf en 2000 J erbij. Het blok is 50 graden kouder, het water maar 5 graden warmer.', items: ruil(8) }
 ] }));
 
+/* Uitzetten: wie wiebelt, heeft meer ruimte nodig. a = afstand tussen de kinderen, w = hoe hard ze wiebelen. */
+const zwaai = r => Array.from({ length: 6 }, (_, i) => `<g transform="translate(${f((i + .5) * r.a + 4 * r.w * Math.sin(2 * Math.PI * 1.4 * klok.s + i * 2))} 0)" fill="${r.w > .5 ? VAK : GRIJS}" stroke="${INKT}" stroke-width="1.5">${r.bol ? '<circle r="14"/>' : kind}</g>`).join('');
+const streep = { s: ['lijn', 224, 50, { dx: 0, dy: 80, d: 2 }] };
+export const RUIMTE = zet('wa-ruimte', maak({ naam: 'Zes kinderen in een rij. Als ze gaan wiebelen, staan ze verder uit elkaar en wordt de rij langer.', hoog: 170, soorten: { zwaai }, scenes: [
+  { tekst: 'Zes kinderen staan stil naast elkaar. De rij past precies tot de streep.', items: { ...streep, a: ['zwaai', 32, 100, { a: 32, w: 0 }] } },
+  { tekst: 'Ze gaan wiebelen. Nu heeft ieder kind meer ruimte nodig. De rij wordt langer.', items: { ...streep, a: ['zwaai', 32, 100, { a: 46, w: 1 }] } },
+  { tekst: 'Zo gaat het ook met deeltjes in een warme staaf. Het zijn er nog steeds zes, en ze zijn niet groter.', items: { ...streep, a: ['zwaai', 32, 90, { a: 46, w: 1, bol: 1 }] } }
+] }));
+
 export const HULP = {
   temperatuur: { geen: 'één duidelijke regel, en het beeld laat hem zien' },
   'warm-koud': {
@@ -84,6 +93,25 @@ export const HULP = {
     snap: `<p>Je verwarmt door, maar het wordt niet warmer. Waar blijft die energie dan? De temperatuur zegt hoe <b>snel</b> de deeltjes bewegen. Tijdens het smelten gaan ze niet sneller. Alle energie is nodig om ze van elkaar <b>los te maken</b>. Pas als alles los is, gaan ze weer sneller bewegen.</p>`,
     meer: `<p>Stoom van 100 °C geeft een veel ergere brandwond dan water van 100 °C. Hoe kan dat bij dezelfde temperatuur?</p>
 <p>Om water te laten verdampen was veel energie nodig. Op je huid wordt de stoom weer water. Dan komt al die energie in één keer <b>vrij</b>: ruim 2000 J per gram.</p>`
+  },
+  uitzetten: {
+    snap: `<p>Denk aan een rij kinderen. Staan ze stil, dan passen ze dicht naast elkaar. Gaan ze wiebelen, dan heeft ieder kind meer ruimte nodig. De rij wordt <b>langer</b>. Toch komt er geen kind bij en groeit er niemand.</p><div data-uh-anim="wa-ruimte"></div>`,
+    meer: `<p>Water doet het anders. Koel je water af van 4 °C naar 0 °C, dan zet het juist een beetje <b>uit</b>. En ijs neemt nog meer ruimte in dan water.</p>
+<p>Daarom drijft ijs, en daarom kan een waterleiding barsten als het hard vriest.</p>`
+  },
+  bimetaal: {
+    snap: `<p>Kijk naar een bocht in een atletiekbaan. De buitenste baan is <b>langer</b> dan de binnenste. Bij het bimetaal gaat het andersom: het ene metaal <b>wordt</b> langer dan het andere. Ze zitten aan elkaar vast, dus schuiven kan niet. De strip kan alleen buigen. Het langste metaal ligt dan in de buitenbocht.</p>`,
+    meer: `<p>Koel je het bimetaal af, dan buigt het de andere kant op. Het metaal dat het meest uitzet, krimpt ook het meest. Het is nu het <b>kortst</b> en ligt in de binnenbocht.</p>`
+  },
+  'uitzetting-berekenen': {
+    snap: `<p>Reken in twee stappen. Neem een verzonnen stof: 1 meter wordt 3 mm langer als het 100 °C warmer wordt. Je hebt een staaf van 6 meter, en die wordt 25 °C warmer.</p>
+<ul><li>Eerst alle meters: 6 · 3 = 18 mm. Dat hoort bij 100 °C.</li><li>Nu de temperatuur: 25 °C is een vierde van 100 °C.</li></ul><p class="uh-som">18 / 100 · 25 = 4,5 mm</p>`
+  },
+  kelvin: {
+    snap: `<p>De twee schalen hebben <b>even grote stappen</b>. Alleen het nulpunt ligt op een andere plek. Celsius begint te tellen bij smeltend ijs. Kelvin begint 273 stappen lager, bij het absolute nulpunt. In kelvin is het getal dus altijd <b>273 groter</b>.</p>
+<p class="uh-som">15 °C → 15 + 273 = 288 K</p><p>Wordt het 5 °C warmer, dan is het ook 5 K warmer.</p>`,
+    meer: `<p>Het absolute nulpunt is nog nooit helemaal bereikt. In een laboratorium komen onderzoekers wel heel dichtbij: minder dan een miljoenste graad erboven.</p>
+<p>Het heelal is ook koud. Ver van alle sterren is het ongeveer <b>3 K</b>. Dat is −270 °C.</p>`
   },
   smeltwarmte: {
     meer: `<p>Smelten kost verrassend veel energie. Met de energie om 1 kg ijs te smelten kun je 1 kg water van 0 °C naar ongeveer <b>80 °C</b> verwarmen.</p>
