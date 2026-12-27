@@ -2,6 +2,12 @@
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js.
    De voorbeelden hebben meestal zeven of acht C-atomen: de oefenvragen gebruiken kortere ketens. */
+import { vingerAnimatie } from './vinger.js';
+import { spiegelAnimatie } from './spiegelbeeld.js';
+/* Animaties (issue #2266, ronde 6) */
+vingerAnimatie('vinger');
+spiegelAnimatie('spiegelbeeld');
+
 export const HULP = {
   'a-structuur': {
     snap: `<p>Zie de bindingen als handen. Elk atoom moet precies al zijn handen kwijt.</p>
@@ -48,6 +54,7 @@ export const HULP = {
 <p class="uh-som">CH₃–CH(C₂H₅)–CH₂–CH₂–CH₂–CH₂–CH₃</p>
 <ul><li>Rechtdoor: 7 C-atomen.</li>
 <li>Beginnen in de zijtak: 2 van C₂H₅, dan nog 6. Samen 8.</li></ul>
+<div data-uh-anim="vinger"></div>
 <p>De hoofdketen is dus octaan. De CH₃ links is nu de zijgroep. Geteld vanaf de zijtak zit die op C3: 3-methyloctaan, en niet 2-ethylheptaan.</p>`,
     meer: `<p>Je kunt een fout zien zonder de structuur te tekenen.</p>
 <div class="tabelvak"><table><thead><tr><th>zijgroep</th><th>kan nooit op</th></tr></thead><tbody>
@@ -213,6 +220,8 @@ export const HULP = {
     snap: `<p>Zoek een C-atoom met vier enkele bindingen. Schrijf op wat eraan zit, en kijk daarbij naar de <b>hele</b> groep, niet alleen naar het eerste atoom.</p>
 <ul><li>Octaan-3-ol, C3: H, OH, C₂H₅ en C₅H₁₁. Vier verschillende: asymmetrisch.</li>
 <li>Heptaan-4-ol, C4: H, OH, C₃H₇ en C₃H₇. Twee gelijke: niet asymmetrisch.</li></ul>
+<p>Waarom vier verschillende? Alleen dan is het spiegelbeeld een ander molecuul. Kijk maar.</p>
+<div data-uh-anim="spiegelbeeld"></div>
 <p>Drie soorten C-atomen kun je meteen overslaan: CH₃, CH₂ en elke C met een dubbele binding. Die hebben nooit vier verschillende groepen.</p>
 <p>Bij twijfel: kun je het molecuul door het midden in twee gelijke helften verdelen, dan ligt daar geen asymmetrisch C-atoom.</p>`,
     meer: `<p>Spiegelbeelden hebben hetzelfde smeltpunt, kookpunt en dezelfde kleur. Je merkt pas verschil als ze iets tegenkomen dat zelf links- of rechtshandig is. Een linkerhand past wel in een linkerhandschoen, maar niet in een rechter.</p>

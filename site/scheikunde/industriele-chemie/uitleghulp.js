@@ -1,6 +1,12 @@
 /* Industriële chemie — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { startAnimatie } from './opstarten.js';
+import { stapAnimatie } from './stap-voor-stap.js';
+/* Animaties (issue #2266, ronde 6) */
+startAnimatie('opstarten');
+stapAnimatie('stap-voor-stap');
+
 export const HULP = {
   'b-schema': {
     snap: `<p>Een blokschema is een plattegrond. Je ziet geen buizen of ketels, alleen <b>wat er gebeurt</b> en <b>wat waarheen gaat</b>.</p>
@@ -110,6 +116,7 @@ export const HULP = {
     snap: `<p>Waarom vermenigvuldigen en niet het gemiddelde nemen? Volg 100 kg door de fabriek. Neem twee stappen van 50%.</p>
 <ul><li>Na stap 1 is er 50 kg over.</li><li>Stap 2 geeft 50% van die <b>50 kg</b>, niet van de 100. Er blijft 25 kg over.</li></ul>
 <p class="uh-som">0,50 × 0,50 = 0,25 → 25%</p>
+<div data-uh-anim="stap-voor-stap"></div>
 <p>Elke stap werkt met wat de vorige heeft overgelaten. De uitkomst is daarom altijd lager dan de slechtste stap.</p>
 <p>Zo gaat het snel achteruit. Vijf stappen van 80%, elk op zich best goed:</p>
 <p class="uh-som">0,80⁵ = 0,33 → 33%</p>`,
@@ -126,7 +133,9 @@ export const HULP = {
 <li>Die 12 ton is 30% van wat de reactor in gaat.</li>
 <li>De reactor in: 12 / 0,30 = 40 ton per uur.</li>
 <li>Terug: 40 − 12 = 28 ton per uur.</li></ol>
-<p>Controle: van de 40 ton reageert 30%, dat is 12. De andere 28 gaat terug. Bij het mengpunt komen 12 en 28 weer samen tot 40.</p>`,
+<p>Controle: van de 40 ton reageert 30%, dat is 12. De andere 28 gaat terug. Bij het mengpunt komen 12 en 28 weer samen tot 40.</p>
+<p>Hoe komt een fabriek daar? Kijk hoe de kring zich vult na de start.</p>
+<div data-uh-anim="opstarten"></div>`,
     meer: `<p>Hoe lager de omzetting, hoe groter de kring. Per ton vers draait er mee:</p>
 <div class="tabelvak"><table><thead><tr><th>omzetting</th><th>recycle per ton vers</th></tr></thead><tbody>
 <tr><td>80%</td><td>0,25 ton</td></tr><tr><td>30%</td><td>2,3 ton</td></tr><tr><td>5%</td><td>19 ton</td></tr></tbody></table></div>
