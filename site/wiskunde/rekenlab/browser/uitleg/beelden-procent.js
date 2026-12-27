@@ -44,7 +44,7 @@ const verbinden = (() => {
   {duur:2200, items:[...vakjes(), ...honderd(true), tekst('som', 200, 208, '× 2,5: van 40 naar 100', {grootte:22})]},
   {duur:900, items:[...vakjes(), ...honderd(false), tekst('som', 200, 208, '42,5/100 = 0,425 = 42,5%', {grootte:24})]},
   {duur:1500, items:[...vakjes(), {soort:'kader', id:'k1', x:X - 4, y:y - 6, b:17 * w + 6, h:56, begin:{b:4, zicht:0}, fase:[0, .4]}, {soort:'kader', id:'k2', x:X - 10, y:y - 12, b:B + 20, h:68, begin:{b:4, zicht:0}, fase:[.4, .8]}, tekst('d', 200, 146, 'deel : geheel', {grootte:22}), tekst('e', 200, 186, '17 : 40', {grootte:34, nadruk:true})]},
-  {duur:1500, items:[...vakjes(i => i < 17 ? {x:X + i * w - 10} : {x:X + i * w + 10}), tekst('l', 87, 100, '17', {grootte:24}), tekst('r', 286, 100, '23', {grootte:24}), tekst('d', 200, 146, 'gekleurd : niet gekleurd', {grootte:22}), tekst('e', 200, 186, '17 : 23', {grootte:34, nadruk:true})]}
+  {duur:1500, items:[...vakjes(i => i < 17 ? {x:X + i * w - 10} : {x:X + i * w + 10, tint:2, kleur:1}), tekst('l', 87, 100, '17', {grootte:24}), tekst('r', 286, 100, '23', {grootte:24}), tekst('d', 200, 146, 'gekleurd : niet gekleurd', {grootte:22}), tekst('e1', 160, 190, '17', {grootte:34, vlak:1}), tekst('e2', 200, 190, ':', {grootte:34}), tekst('e3', 240, 190, '23', {grootte:34, vlak:2})]}
  ]);
 })();
 
@@ -67,13 +67,13 @@ const vanHoeveel = (() => {
 const alsPercentage = (() => {
  const X = 20, B = 360, ya = 44, yb = 128, p = B * .75;
  const euro = [{soort:'stuk', id:'heel', x:X, y:ya, b:B, h:40}, {soort:'stuk', id:'deel', x:X, y:ya, b:p, h:40, kleur:1}];
- const boven = (d, g) => [tekst('td', X + p / 2, ya + 28, '780 euro', {nadruk:d}), tekst('tg', X + B - 40, 30, '1040 euro', {grootte:20, nadruk:g})];
+ const boven = g => [tekst('td', X + p / 2, ya + 28, '780 euro'), tekst('tg', X + B - 40, 30, '1040 euro', {grootte:20, nadruk:g})];
  const honderd = (vol, extra = {}) => [{soort:'stuk', id:'vol', x:X, y:yb, b:B * vol, h:34, kleur:1, rand:0, ...extra}, ...reeks(10).map(i => ({soort:'stuk', id:'t' + i, x:X + i * B / 10, y:yb, b:B / 10, h:34, wit:0}))];
  const neer = {soort:'lijnstuk', id:'neer', x1:X + p, x2:X + p, y1:ya, y2:yb + 40};
  return metMaat(MAAT, [
   {items:[...euro, ...boven()]},
-  {duur:1200, items:[...euro, ...boven(false, true), {soort:'kader', id:'k', x:X - 6, y:ya - 6, b:B + 12, h:52, begin:{b:10, zicht:0}}, tekst('som', 200, 150, 'geheel = 1040 euro = 100%', {grootte:24})]},
-  {duur:1200, items:[...euro, ...boven(true), tekst('som', 200, 150, '780 : 1040 = 0,75', {grootte:30}), tekst('s2', 200, 188, 'deel : geheel', {grootte:20})]},
+  {duur:1200, items:[...euro, ...boven(true), {soort:'kader', id:'k', x:X - 6, y:ya - 6, b:B + 12, h:52, begin:{b:10, zicht:0}}, tekst('som', 200, 150, 'geheel = 1040 euro = 100%', {grootte:24})]},
+  {duur:1200, items:[...euro, ...boven(), tekst('som', 200, 150, '780 : 1040 = 0,75', {grootte:30}), tekst('s2', 200, 188, 'deel : geheel', {grootte:20})]},
   {duur:2600, items:[...euro, ...boven(), ...honderd(.75, {begin:{b:0, zicht:1}, fase:[.15, 1]}), neer, {soort:'getal', id:'g', x:X + p, y:204, v:75, na:'%', grootte:32, nadruk:true, begin:{v:0, x:X + 20, zicht:1}, fase:[.15, 1]}]},
   {duur:1000, items:[...euro, ...boven(), ...honderd(.75), neer, {soort:'getal', id:'g', x:X + p, y:204, v:75, na:'%', grootte:32}, tekst('ok', 130, 204, '75% van 1040 = 780', {grootte:20, nadruk:true})]}
  ]);
