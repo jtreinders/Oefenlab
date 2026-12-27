@@ -36,6 +36,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | NaSk-start (uitrol #2276, ronde 1): Starten met NaSk, Veilig werken, Meetinstrumenten, Onderzoeken, Gereedschap en machines | `uitleghulp.js` in de map van het lab; de stappen staan per onderdeel in `UITLEG` in `kern.js`. Starten met NaSk wordt gebouwd: pas `bronnen/nask-startlab/src/uitleghulp.js` aan |
 | Dichtheid | `site/natuurkunde/dichtheid/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
 | Rest onderbouw (uitrol #2276, ronde 2): Stoffen (alle niveaus), Scheidingsmethoden, Meten en eenheden | Eén bron: `bronnen/stoffenlab/src/uitleghulp.js`, met de `uid` van de stap als sleutel. Daarna bouwen (`bronnen/stoffenlab/BOUWEN.md`). Volume bepalen (`ev-…`) staat in twee labs |
+| Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
+| Digitale techniek (niveau 3 van Logische schakelingen) | `site/techniek/logische-schakelingen/uitleghulp.js`; de stappen staan in `WALK[3]` in `index.html`. Alleen niveau 3 heeft stap-ID's (`dt-…`); niveau 1 en 2 volgen in #2276 en krijgen dan hun eigen ID's in dezelfde `WALK` en hetzelfde hulpbestand |
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
@@ -62,6 +64,13 @@ een `id`, schrijf `uitleghulp.js` in de map van het lab, importeer in `app.js` `
 `UitlegHulp.html(…)` onder de `.wstep` (niet erin: die heeft `aria-live`), roep aan het eind van `renderUitleg`
 `UitlegHulp.koppel({gaNaar: gaNaarStap})` aan en laat de start `UitlegHulp.hervat()` lezen. Een stap met `vwo: true` zet bij een sprong
 het niveau op vwo. In `controle.mjs` is dat één regel `sk('Naam', 'map')`.
+
+Een lab van Hoger onderwijs met de uitleg in `WALK` in `index.html` (zoals Spectroscopie) gaat zo: geef de stappen in `WALK` een `id`,
+schrijf `uitleghulp.js` in de map van het lab, importeer `../../gedeeld/uitleghulp.js` en `{HULP as UITLEGHULP}` uit `./uitleghulp.js`
+(de naam `HULP` is in deze labs al bezet), zet `UitlegHulp.html(…)` onder de `.wstep`, roep aan het eind van `renderUitleg`
+`UitlegHulp.koppel({gaNaar: gaNaarStap})` aan en laat de start `UitlegHulp.hervat()` lezen. In `controle.mjs` is dat één regel
+`hoger('Naam', 'map')`. De oefenvragen van deze labs trekken uit de lijsten in `kern.js` (alle moleculen, alkenen, substraten):
+gebruik in de hulp stoffen die daar niet in staan.
 
 Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Quantummechanica), zet de uitvoer van
 `UitlegHulp.html(…)` dan in een eigen `<div>` tussen de staptekst en de knoppen *Vorige* en *Volgende*.
@@ -263,6 +272,24 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   de lengte van een bandje, de eigen vorm en de stijfheid van de lens). De bolling van de lens wordt nergens ingevuld: ze volgt uit
   *trekkracht van de bandjes = veerkracht van de lens*, en de plek van het beeld uit de lensformule. De veranderingen zijn 2,5 keer
   zo groot getekend; de getallen in het beeld zijn die van het model. Vastgelegd in `bronnen/tests/scherpstellen.test.mjs`.
+
+- *De buren splitsen het signaal* (Spectroscopie, stap Splitsing: de n+1-regel): één lijn van een NMR-signaal. Er komt steeds één
+  buur-H bij. Elke lijn splitst dan in twee halve lijnen, een halve koppeling naar links en naar rechts. Stukjes die op dezelfde
+  plek uitkomen, stapelen: 1 : 1, 1 : 2 : 1 en 1 : 3 : 3 : 1. Onder de lijnen staat hoeveel stukjes er op elkaar staan. De code en
+  het rekenmodel staan in `site/hoger-onderwijs/spectroscopie/splitsing.js`; het lab registreert de animatie met
+  `splitsAnimatie(naam)`. De verhoudingen worden nergens ingevuld: ze volgen uit *elke buur splitst elke lijn in twee*, en zijn
+  vastgelegd in `bronnen/tests/splitsing-nmr.test.mjs` (ook tegen `pascal` en `MULT` van het lab).
+- *Hokjes vullen* (Orbitalen en elektronenconfiguratie, stap Regel van Hund): de drie hokjes van een p-subniveau. De elektronen
+  komen er één voor één bij: eerst in elk hokje één pijl omhoog, daarna pas de pijlen omlaag. Twee tellers tonen het aantal
+  elektronen en het aantal ongepaarde. De code staat in `site/hoger-onderwijs/orbitallab/hokjes-vullen.js`; het lab registreert de
+  animatie met `hokjesAnimatie(naam, instelling)`. Met de instelling `{ sub: '3d' }` vult ze vijf hokjes. De bezetting komt uit
+  `hokjes` in `kern.js` van het lab en is vastgelegd in `bronnen/tests/hokjes-vullen.test.mjs`.
+- *Latch en flipflop naast elkaar* (Digitale techniek, stap Latch en flipflop): een tijdvolgordediagram met de klok, de ingang D en
+  de uitgang van een D-latch en van een D-flipflop. Een streep loopt van links naar rechts. De latch volgt D zolang de klok hoog
+  is; de flipflop verandert alleen op een flank (streepjeslijn). D verandert één keer terwijl de klok hoog is en geeft één korte
+  puls tussen twee flanken. De code en het rekenmodel staan in `site/techniek/logische-schakelingen/latch-flipflop.js`; het lab
+  registreert de animatie met `latchAnimatie(naam)`. De uitgangen worden nergens ingevuld: ze volgen uit de klok en D, de flipflop
+  met `ffVolgende` uit `kern.js`. Vastgelegd in `bronnen/tests/latch-flipflop.test.mjs`.
 
 - *De raaklijn* (Natuurwetten en modellen, stap De raaklijn): een grafiek van een voorwerp dat optrekt (x = 0,2·t²) met een lijn door
   twee punten. De punten schuiven naar t = 2 s toe en de lijn draait mee, tot hij de raaklijn is. De steilheid van de lijn staat

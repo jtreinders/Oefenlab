@@ -88,6 +88,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEGHULP} from './uitleghulp.js';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -317,16 +319,16 @@ function uitlegSignaal(m,s){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
- {t:'Wat meet ¹H-NMR?',m:'chloorethaan',w:'nmr',p:'Een H-kern gedraagt zich als een klein magneetje. In een sterk magneetveld neemt hij radiogolven op. De precieze frequentie hangt af van de elektronen om de kern: elke <b>omgeving</b> geeft een eigen signaal. De plaats geef je aan als <b>chemische verschuiving</b> δ in ppm, gemeten vanaf de referentiestof TMS (0 ppm). Links in het spectrum is hoge ppm.'},
- {t:'Gelijkwaardige H: aantal signalen',m:'ether',w:'nmr',p:'H-atomen in precies dezelfde omgeving zijn <b>gelijkwaardig</b> en geven samen één signaal. Diethylether heeft tien H-atomen, maar door de symmetrie maar twee soorten: de CH₃-groepen en de CH₂-groepen. Dus twee signalen. Kies in Vrij proberen ook p-xyleen of 2,2-dimethylpropaan.'},
- {t:'Integratie: hoeveel H',m:'ethylacetaat',w:'nmr',p:'De <b>oppervlakte</b> onder een signaal is evenredig met het aantal H-atomen. Het apparaat geeft een verhouding, geen absolute aantallen. Ethylethanoaat geeft 3 : 3 : 2 (in de volgorde van het spectrum). Met de molecuulformule reken je terug naar echte aantallen.'},
- {t:'Ligging: de omgeving telt',m:'broompropaan1',w:'nmr',p:'Een elektronegatief atoom (O, Cl, Br) trekt elektronen weg bij naburige H-atomen. Die H-kernen zijn minder <b>afgeschermd</b> en komen bij hogere ppm. In 1-broompropaan ligt de CH₂ naast Br rond 3 ppm, de CH₃ verderop rond 1 ppm. H aan een benzeenring (6,5–8) en H van een aldehyde (9,7–10) liggen nog hoger.'},
- {t:'Splitsing: de n+1-regel',m:'broompropaan2',w:'nmr',p:'De H-atomen op een naburig C-atoom beïnvloeden het magneetveld een beetje. Heeft een H <b>n</b> gelijkwaardige buur-H-atomen, dan splitst het signaal in <b>n+1</b> pieken. In 2-broompropaan heeft de CH zes buren: een <b>septet</b>. De twee CH₃-groepen hebben één buur: een <b>doublet</b>. De verhouding van de piekhoogtes volgt de driehoek van Pascal.'},
- {t:'Wanneer splitst het niet?',m:'ethanol',w:'nmr',p:'Drie gevallen geven <b>geen</b> splitsing. Gelijkwaardige H-atomen splitsen elkaar niet. H-atomen die meer dan twee C-atomen uit elkaar zitten, koppelen meestal niet. En de H van O–H wisselt snel uit: in ethanol is dat een <b>breed singlet</b>, en de CH₂ is een kwartet (alleen door de CH₃).'},
- {t:'Een benadering: buren die verschillen',m:'broompropaan1',w:'nmr',p:'De middelste CH₂ van 1-broompropaan heeft vijf buren: drie aan de ene kant en twee aan de andere. Die zijn niet gelijkwaardig. Als de koppelingen toevallig even groot zijn, zie je toch n+1 = 6 pieken: een <b>sextet</b>. Het lab zet bij zo’n signaal een sterretje: de n+1-regel is hier een benadering.'},
- {t:'Wat meet IR?',m:'aceton',w:'ir',p:'Bindingen trillen. Infraroodstraling met precies de goede energie laat een binding sterker trillen; die straling wordt geabsorbeerd. Je ziet dan een dal in het spectrum. De plaats geef je aan als <b>golfgetal</b> in cm⁻¹. Elke soort binding heeft een eigen gebied. Boven 1500 cm⁻¹ herken je functionele groepen; daaronder ligt het <b>vingerafdrukgebied</b>.'},
- {t:'IR: O–H en C=O herkennen',m:'azijnzuur',w:'ir',p:'Een O–H van een alcohol geeft een brede, sterke band bij 3400–3650 cm⁻¹. Een O–H van een carbonzuur is nog breder: 2500–3100. Een C=O geeft een scherpe, sterke band rond 1700: keton 1715, aldehyde 1730, ester 1735, carbonzuur 1710. Conjugatie met een ring verlaagt dat met 20–30 cm⁻¹ (benzaldehyde: 1705).'},
- {t:'Samen: welk molecuul is het?',m:'methylpropanoaat',w:'nmr',p:'Ethylethanoaat en methylpropanoaat hebben allebei de formule C₄H₈O₂ en een C=O van een ester. Het NMR-spectrum maakt het verschil: bij ethylethanoaat ligt de CH₂ (kwartet) naast O, rond 4 ppm. Bij methylpropanoaat ligt de CH₂ naast C=O, rond 2,2 ppm, en is de CH₃ naast O een singlet. Vergelijk ze in Vrij proberen.'},
+ {id:'sp-nmr',t:'Wat meet ¹H-NMR?',m:'chloorethaan',w:'nmr',p:'Een H-kern gedraagt zich als een klein magneetje. In een sterk magneetveld neemt hij radiogolven op. De precieze frequentie hangt af van de elektronen om de kern: elke <b>omgeving</b> geeft een eigen signaal. De plaats geef je aan als <b>chemische verschuiving</b> δ in ppm, gemeten vanaf de referentiestof TMS (0 ppm). Links in het spectrum is hoge ppm.'},
+ {id:'sp-gelijkwaardig',t:'Gelijkwaardige H: aantal signalen',m:'ether',w:'nmr',p:'H-atomen in precies dezelfde omgeving zijn <b>gelijkwaardig</b> en geven samen één signaal. Diethylether heeft tien H-atomen, maar door de symmetrie maar twee soorten: de CH₃-groepen en de CH₂-groepen. Dus twee signalen. Kies in Vrij proberen ook p-xyleen of 2,2-dimethylpropaan.'},
+ {id:'sp-integratie',t:'Integratie: hoeveel H',m:'ethylacetaat',w:'nmr',p:'De <b>oppervlakte</b> onder een signaal is evenredig met het aantal H-atomen. Het apparaat geeft een verhouding, geen absolute aantallen. Ethylethanoaat geeft 3 : 3 : 2 (in de volgorde van het spectrum). Met de molecuulformule reken je terug naar echte aantallen.'},
+ {id:'sp-ligging',t:'Ligging: de omgeving telt',m:'broompropaan1',w:'nmr',p:'Een elektronegatief atoom (O, Cl, Br) trekt elektronen weg bij naburige H-atomen. Die H-kernen zijn minder <b>afgeschermd</b> en komen bij hogere ppm. In 1-broompropaan ligt de CH₂ naast Br rond 3 ppm, de CH₃ verderop rond 1 ppm. H aan een benzeenring (6,5–8) en H van een aldehyde (9,7–10) liggen nog hoger.'},
+ {id:'sp-splitsing',t:'Splitsing: de n+1-regel',m:'broompropaan2',w:'nmr',p:'De H-atomen op een naburig C-atoom beïnvloeden het magneetveld een beetje. Heeft een H <b>n</b> gelijkwaardige buur-H-atomen, dan splitst het signaal in <b>n+1</b> pieken. In 2-broompropaan heeft de CH zes buren: een <b>septet</b>. De twee CH₃-groepen hebben één buur: een <b>doublet</b>. De verhouding van de piekhoogtes volgt de driehoek van Pascal.'},
+ {id:'sp-geen-splitsing',t:'Wanneer splitst het niet?',m:'ethanol',w:'nmr',p:'Drie gevallen geven <b>geen</b> splitsing. Gelijkwaardige H-atomen splitsen elkaar niet. H-atomen die meer dan twee C-atomen uit elkaar zitten, koppelen meestal niet. En de H van O–H wisselt snel uit: in ethanol is dat een <b>breed singlet</b>, en de CH₂ is een kwartet (alleen door de CH₃).'},
+ {id:'sp-benadering',t:'Een benadering: buren die verschillen',m:'broompropaan1',w:'nmr',p:'De middelste CH₂ van 1-broompropaan heeft vijf buren: drie aan de ene kant en twee aan de andere. Die zijn niet gelijkwaardig. Als de koppelingen toevallig even groot zijn, zie je toch n+1 = 6 pieken: een <b>sextet</b>. Het lab zet bij zo’n signaal een sterretje: de n+1-regel is hier een benadering.'},
+ {id:'sp-ir',t:'Wat meet IR?',m:'aceton',w:'ir',p:'Bindingen trillen. Infraroodstraling met precies de goede energie laat een binding sterker trillen; die straling wordt geabsorbeerd. Je ziet dan een dal in het spectrum. De plaats geef je aan als <b>golfgetal</b> in cm⁻¹. Elke soort binding heeft een eigen gebied. Boven 1500 cm⁻¹ herken je functionele groepen; daaronder ligt het <b>vingerafdrukgebied</b>.'},
+ {id:'sp-ir-banden',t:'IR: O–H en C=O herkennen',m:'azijnzuur',w:'ir',p:'Een O–H van een alcohol geeft een brede, sterke band bij 3400–3650 cm⁻¹. Een O–H van een carbonzuur is nog breder: 2500–3100. Een C=O geeft een scherpe, sterke band rond 1700: keton 1715, aldehyde 1730, ester 1735, carbonzuur 1710. Conjugatie met een ring verlaagt dat met 20–30 cm⁻¹ (benzaldehyde: 1705).'},
+ {id:'sp-samen',t:'Samen: welk molecuul is het?',m:'methylpropanoaat',w:'nmr',p:'Ethylethanoaat en methylpropanoaat hebben allebei de formule C₄H₈O₂ en een C=O van een ester. Het NMR-spectrum maakt het verschil: bij ethylethanoaat ligt de CH₂ (kwartet) naast O, rond 4 ppm. Bij methylpropanoaat ligt de CH₂ naast C=O, rond 2,2 ppm, en is de CH₃ naast O een singlet. Vergelijk ze in Vrij proberen.'},
 ];
 let W=0,speel=null;
 function zetStap(i,auto){if(!auto){clearTimeout(speel);speel=null;}W=i;const w=WALK[W];const m=K.molecuul(w.m),sig=signalen(m);
@@ -337,6 +339,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,UITLEGHULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="spec"><svg viewBox="${w.w==='nmr'?'0 0 640 250':'0 0 640 245'}" role="img" aria-label="Spectrum van ${esc(m.naam)}">${w.w==='nmr'?nmrSVG(sig):irSVG(K.ir(m))}</svg></div>
     <p class="small">${esc(m.naam)} (${esc(m.cond)})${w.w==='nmr'?' · integratie '+K.verhouding(sig):''}</p>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button></div></section>
@@ -348,7 +351,10 @@ function renderUitleg(){
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
   $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();return;}
     const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,true);door();},10000);}else speel=null;renderUitleg();};zetStap(W===WALK.length-1?0:W,true);door();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id){const i=WALK.findIndex(w=>w.id===id);if(i<0)return;if(TAB!=='uitleg'){document.querySelector('nav.tabs [data-tab="uitleg"]').click();}zetStap(i);}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
 
@@ -430,7 +436,7 @@ function renderResultaat(){
 /* ---------- start ---------- */
 render(true);
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
-{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
+{const terug=UitlegHulp.hervat(),h=location.hash.slice(1);if(terug)gaNaarStap(terug);else if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

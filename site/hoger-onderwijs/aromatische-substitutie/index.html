@@ -85,6 +85,8 @@
 <script type="module">
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP as UITLEGHULP} from './uitleghulp.js';
 import {Afspeler} from '../additie/animatie.js';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -160,16 +162,16 @@ function renderVrij(){
 
 /* ---------- Uitleg ---------- */
 const WALK=[
- {t:'Substitutie, geen additie',s:'benzeen',r:'brom',i:0,p:'Benzeen heeft drie C=C in de ring, maar reageert niet zoals een alkeen. De π-elektronen zijn over de hele ring verdeeld: de ring is <b>aromatisch</b> en extra stabiel. Met Br₂ alleen gebeurt er niets. Met een katalysator (FeBr₃) wordt Br₂ een sterk <b>elektrofiel</b>. Dan wordt één H vervangen door Br: <b>substitutie</b>. Zo blijft de ring aromatisch.'},
- {t:'Het σ-complex',s:'benzeen',r:'brom',i:1,p:'De π-elektronen vallen het elektrofiel aan. Er ontstaat een carbokation: het <b>σ-complex</b> (areniumion). Het C-atoom met E en H heeft vier bindingen. De positieve lading is verdeeld over drie C-atomen: de twee ortho-posities en de para-positie ten opzichte van E. Druk op Stap → om de resonantievormen te zien.'},
- {t:'Terug naar aromatisch',s:'benzeen',r:'brom',i:3,p:'Een base (hier FeBr₄⁻) neemt het H⁺ weg van het C-atoom met E. De elektronen van die C–H-binding gaan terug in de ring. De ring is weer aromatisch. De eerste stap (het σ-complex maken) is de langzame stap.'},
- {t:'Nitreren en sulfoneren',s:'benzeen',r:'nitr',i:0,p:'Met salpeterzuur en zwavelzuur ontstaat het <b>nitroniumion</b> NO₂⁺. Met rokend zwavelzuur ontstaat HSO₃⁺. Het mechanisme is steeds hetzelfde: σ-complex, dan H⁺ eraf. Sulfoneren is omkeerbaar.'},
- {t:'Friedel-Crafts',s:'benzeen',r:'acyl',i:0,p:'AlCl₃ maakt van een alkylhalogenide een carbokation (<b>alkylering</b>) of van een zuurchloride een acyliumion (<b>acylering</b>). Alkylering heeft drie nadelen: het product reageert verder (polyalkylering), het carbokation kan omleggen, en het lukt niet bij een ring met een sterk elektronenzuigende groep. Acylering heeft de eerste twee problemen niet.'},
- {t:'Activerende groepen: ortho en para',s:'fenol',r:'brom',i:3,p:'Bij fenol valt E aan op ortho of para. In één resonantievorm staat de + dan op het C-atoom met OH. Het vrije elektronenpaar van O kan die lading opvangen: een extra resonantievorm, waarin elk atoom een octet heeft. Het σ-complex is daardoor stabieler. Gevolg: de reactie is sneller (<b>activerend</b>) en gaat naar ortho en para.'},
- {t:'Alkylgroepen',s:'tolueen',r:'nitr',i:2,p:'Een CH₃-groep heeft geen vrij elektronenpaar. Maar bij aanval op ortho of para staat de + in één resonantievorm op het C-atoom met CH₃: een <b>tertiair</b> carbokation, het stabielst. Daarom is CH₃ ook activerend en ortho/para-sturend. Tabel 16.1: ortho 63%, meta 3%, para 34%.'},
- {t:'Meta-sturende groepen',s:'nitrobenzeen',r:'brom',i:2,p:'NO₂, CN en C=O-groepen trekken elektronen weg. Bij aanval op ortho of para zou de + op het C-atoom naast die groep komen: heel ongunstig. Bij meta-aanval gebeurt dat nooit. Daarom gaat de reactie naar <b>meta</b>, maar wel veel langzamer dan bij benzeen: <b>deactiverend</b>.'},
- {t:'Halogenen: de uitzondering',s:'chloorbenzeen',r:'nitr',i:3,p:'Halogenen trekken elektronen weg (ze zijn elektronegatief): de ring wordt langzamer, dus <b>deactiverend</b>. Maar ze hebben ook vrije elektronenparen die het σ-complex bij ortho/para-aanval kunnen helpen. Gevolg: deactiverend, maar toch <b>ortho/para</b>-sturend.'},
- {t:'Overzicht',s:'tolueen',r:'nitr',i:0,p:'Kijk eerst naar het atoom aan de ring. Heeft het een vrij elektronenpaar (O, N) of is het een alkylgroep: activerend, ortho/para. Is het een halogeen: deactiverend, ortho/para. Zit er een C=O, C≡N of NO₂ aan de ring: deactiverend, meta. Er bestaan geen meta-sturende activerende groepen.'},
+ {id:'ar-substitutie',t:'Substitutie, geen additie',s:'benzeen',r:'brom',i:0,p:'Benzeen heeft drie C=C in de ring, maar reageert niet zoals een alkeen. De π-elektronen zijn over de hele ring verdeeld: de ring is <b>aromatisch</b> en extra stabiel. Met Br₂ alleen gebeurt er niets. Met een katalysator (FeBr₃) wordt Br₂ een sterk <b>elektrofiel</b>. Dan wordt één H vervangen door Br: <b>substitutie</b>. Zo blijft de ring aromatisch.'},
+ {id:'ar-sigma',t:'Het σ-complex',s:'benzeen',r:'brom',i:1,p:'De π-elektronen vallen het elektrofiel aan. Er ontstaat een carbokation: het <b>σ-complex</b> (areniumion). Het C-atoom met E en H heeft vier bindingen. De positieve lading is verdeeld over drie C-atomen: de twee ortho-posities en de para-positie ten opzichte van E. Druk op Stap → om de resonantievormen te zien.'},
+ {id:'ar-terug',t:'Terug naar aromatisch',s:'benzeen',r:'brom',i:3,p:'Een base (hier FeBr₄⁻) neemt het H⁺ weg van het C-atoom met E. De elektronen van die C–H-binding gaan terug in de ring. De ring is weer aromatisch. De eerste stap (het σ-complex maken) is de langzame stap.'},
+ {id:'ar-nitreren',t:'Nitreren en sulfoneren',s:'benzeen',r:'nitr',i:0,p:'Met salpeterzuur en zwavelzuur ontstaat het <b>nitroniumion</b> NO₂⁺. Met rokend zwavelzuur ontstaat HSO₃⁺. Het mechanisme is steeds hetzelfde: σ-complex, dan H⁺ eraf. Sulfoneren is omkeerbaar.'},
+ {id:'ar-friedel-crafts',t:'Friedel-Crafts',s:'benzeen',r:'acyl',i:0,p:'AlCl₃ maakt van een alkylhalogenide een carbokation (<b>alkylering</b>) of van een zuurchloride een acyliumion (<b>acylering</b>). Alkylering heeft drie nadelen: het product reageert verder (polyalkylering), het carbokation kan omleggen, en het lukt niet bij een ring met een sterk elektronenzuigende groep. Acylering heeft de eerste twee problemen niet.'},
+ {id:'ar-activerend',t:'Activerende groepen: ortho en para',s:'fenol',r:'brom',i:3,p:'Bij fenol valt E aan op ortho of para. In één resonantievorm staat de + dan op het C-atoom met OH. Het vrije elektronenpaar van O kan die lading opvangen: een extra resonantievorm, waarin elk atoom een octet heeft. Het σ-complex is daardoor stabieler. Gevolg: de reactie is sneller (<b>activerend</b>) en gaat naar ortho en para.'},
+ {id:'ar-alkyl',t:'Alkylgroepen',s:'tolueen',r:'nitr',i:2,p:'Een CH₃-groep heeft geen vrij elektronenpaar. Maar bij aanval op ortho of para staat de + in één resonantievorm op het C-atoom met CH₃: een <b>tertiair</b> carbokation, het stabielst. Daarom is CH₃ ook activerend en ortho/para-sturend. Tabel 16.1: ortho 63%, meta 3%, para 34%.'},
+ {id:'ar-meta',t:'Meta-sturende groepen',s:'nitrobenzeen',r:'brom',i:2,p:'NO₂, CN en C=O-groepen trekken elektronen weg. Bij aanval op ortho of para zou de + op het C-atoom naast die groep komen: heel ongunstig. Bij meta-aanval gebeurt dat nooit. Daarom gaat de reactie naar <b>meta</b>, maar wel veel langzamer dan bij benzeen: <b>deactiverend</b>.'},
+ {id:'ar-halogenen',t:'Halogenen: de uitzondering',s:'chloorbenzeen',r:'nitr',i:3,p:'Halogenen trekken elektronen weg (ze zijn elektronegatief): de ring wordt langzamer, dus <b>deactiverend</b>. Maar ze hebben ook vrije elektronenparen die het σ-complex bij ortho/para-aanval kunnen helpen. Gevolg: deactiverend, maar toch <b>ortho/para</b>-sturend.'},
+ {id:'ar-overzicht',t:'Overzicht',s:'tolueen',r:'nitr',i:0,p:'Kijk eerst naar het atoom aan de ring. Heeft het een vrij elektronenpaar (O, N) of is het een alkylgroep: activerend, ortho/para. Is het een halogeen: deactiverend, ortho/para. Zit er een C=O, C≡N of NO₂ aan de ring: deactiverend, meta. Er bestaan geen meta-sturende activerende groepen.'},
 ];
 let W=0;
 function zetStap(i){W=i;const w=WALK[W];renderUitleg();laad(w.s,w.r,w.i);}
@@ -178,13 +180,17 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p><p class="small">Rechts: ${esc(K.substraat(w.s).naam)} + ${esc(K.reactie(w.r).reagens)}.</p></div>
+    ${UitlegHulp.html(w.id,UITLEGHULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
   <section class="card naslag"><h2>Overzicht substituenten</h2><div class="tabelvak"><table><thead><tr><th>groep</th><th>soort</th><th>o / m / p (%) bij nitrering</th></tr></thead><tbody>
     ${K.SUBSTRATEN.filter(s=>s.y).map(s=>`<tr><td>${esc(s.y)}</td><td>${esc(K.KLASSE_TEKST[s.klasse])}</td><td>${s.nitro?s.nitro.join(' / '):'–'}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">Percentages: tabel 16.1. Indeling: figuur 16.12. Bij methylbenzoaat staan (nog) geen percentages: die staan niet in tabel 16.1.</p></section>`;
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): naar een stap springen via zijn vaste ID. */
+function gaNaarStap(id){const i=WALK.findIndex(w=>w.id===id);if(i<0)return;if(TAB!=='uitleg'){document.querySelector('nav.tabs [data-tab="uitleg"]').click();}zetStap(i);}
 
 /* ============================================================
    OEFENEN
@@ -247,7 +253,7 @@ function renderResultaat(){
 /* ---------- start ---------- */
 render();
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
-{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
+{const terug=UitlegHulp.hervat(),h=location.hash.slice(1);if(terug)gaNaarStap(terug);else if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
