@@ -16521,5 +16521,29 @@
       "scheikunde/organische-reacties/knip.js",
       "scheikunde/reactiemechanismen/estafette.js"
     ]
+  },
+  {
+    "id": "natuurkunde-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Warmte, Energie en vermogen, Druk: uitleg preciezer",
+    "omschrijving": "Drie zinnen in de uitleg kloppen nu beter. Op havo en vwo hoort de soortelijke warmte bij 1 kilogram. Bij windvermogen gaat het om een twee keer zo hoge windsnelheid. Bij het omrekenen van cm² naar m² staat nu een voorbeeld. Bij deze stappen staan ook hulpknoppen, onder meer over waarom een dubbele windsnelheid acht keer zoveel vermogen geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2532
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/warmtelab/uitleghulp.js",
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/energielab/uitleghulp.js",
+      "natuurkunde/druk.html",
+      "natuurkunde/druk-uitleghulp.js"
+    ]
   }
 ]
