@@ -6,5 +6,9 @@
  "beeldnaam": "Het complexe vlak",
  "delen": [
   "complexvlak"
+ ],
+ "scripts": [
+  "uitlegbeeld.js",
+  "meetinstrumenten.js"
  ]
 }

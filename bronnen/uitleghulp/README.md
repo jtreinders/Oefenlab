@@ -54,6 +54,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Wiskunde (uitrol #2276, ronde 5): Geodriehoek, Oppervlakte, Statistiek, Kans | `site/wiskunde/<lab>-uitleghulp.js` (gewoon script, zet `HULP_…`) en `site/wiskunde/kanslab/uitleghulp.js`; de stappen staan in `STEPS`, `WALKS` of `lessons`. In `controle.mjs` één regel `wisLos(…)` |
 | Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
 | Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
+| Ruimtefiguren, Afronden en omrekenen, Imaginaire getallen (uitrol #2276, ronde 12) | `hulp.js` in `bronnen/wiskundelab/labs/<id>/`, daarna `bouw.py`. In `controle.mjs` één regel `wis('Naam', 'id')` |
+| Procenten (ronde 12) | `site/wiskunde/procentenlab/uitleghulp.js`; de stappen staan in `VOORBEELDEN` in `index.html`. De ID's `kaart-…` horen bij twee vaste blokken onder de stappen |
+| Koershoekmeter (ronde 12) | `site/wiskunde/koershoekmeter-uitleghulp.js`; de stappen staan in `STEPS` in `koershoekmeter.html`, `koers-kaart` hoort bij de lijst eronder |
+| Vergelijkingen oplossen (ronde 12) | Bron: `bronnen/vergelijkingen/uitleghulp.js`, één bestand voor tien pagina's; daarna `build2.py`. Een stuk uitleg krijgt `H('id')` in `build2.py`, een stap van een voorbeeld een `hid` in `p1.js` t/m `pl.js`. De balansmethode zelf (`balansmethode.html`, in een iframe) heeft geen knoppen |
 | Natuurkunde (uitrol #2276, ronde 4): Warmte, Magnetisme, Energie en vermogen, Bewegingsdiagrammen | `uitleghulp.js` in de map van het lab; de stappen staan in `WALK` in `index.html` (Bewegingsdiagrammen: `app.js`). In `controle.mjs` één regel `walk('Naam', 'pagina', 'hulpbestand')` |
 | Geluid | `site/natuurkunde/geluidlab-uitleghulp.js`; de stappen staan in `WALK` in `geluidlab.html` |
 | Druk | `site/natuurkunde/druk-uitleghulp.js`; de teksten staan in `lessons` in `druk.html` (vijf onderwerpen van vier stappen). `STAPPEN` in het hulpbestand geeft ze in dezelfde volgorde een ID. De knoppen komen in `#uitleghulp`, onder de theorie |
@@ -492,6 +496,18 @@ en bladert de leerling zelf door de beelden.
   - Pythagoras: `py-draaien`, `py-bewijs`, `py-water`, `py-touw`, `py-nul`, `py-paal`, `py-gras`.
   - Statistiek: `st-as`, `st-laden`, `st-nacht`, `st-honderd`, `st-delen`, `st-zakjes` en `st-weging` (zelfde bouwer), `st-lengte`, `st-zakgeld`, `st-elastiek`.
   - Kans: `ka-siroop`, `ka-stenen`, `ka-bakje`, `ka-handen`, `ka-routes`.
+- **Wiskunde onderbouw, ronde 12 van #2276.** Ook met `WisBeeld`. Test: `bronnen/tests/uitleghulp-ronde-12.test.mjs`.
+  - **De echte koershoekmeter en geodriehoek** (wens JT 27-12-2026) staan als bouwsteen in `site/wiskunde/meetinstrumenten.js` (`WisMeet`). Gebruik ze als er in een
+    animatie een hoek wordt gemeten. Laad het bestand na `uitlegbeeld.js`; voor de koershoekmeter ook `koershoekmeter-instrument.js`. Zet de uitkomst groot ernaast.
+    Voorbeelden: `ko-wijzer`, `ko-lang` (met vergrootglas), `ru-plank` (90°) en `im-optellen` (45°).
+  - Ruimtefiguren: `ru-tent` (een prisma dat ligt), `ru-lagen` (ribben tellen), `ru-vouw` (uitslag vouwen, echt in 3D), `ru-plat` (vooraanzicht), `ru-rails`
+    (verdwijnpunt), `ru-plank` (diagonaalvlak), `ru-lift` (coördinaten), `ru-water` (hoogtelijnen), `ru-vijf`. `RUIMTEANIM.kijk` draait een punt in de ruimte.
+  - Afronden en omrekenen: `ee-heuvel`, `ee-seconden` (miljoen en miljard), `ee-komma`, `ee-plank`, `ee-kubus` (1000 blokjes), `ee-tegels`, `ee-klok`, `ee-loper` (3,6).
+  - Imaginaire getallen: `im-halverwege`, `im-omdraaien`, `im-schat`, `im-hoekje` (waar de min vandaan komt), `im-optellen`, `im-groepjes`.
+  - Procenten: `pr-euro`, `pr-honderd`, `pr-reep`, `pr-terug`, `pr-plant` (interpoleren), `pr-baby` (extrapoleren), `pr-punt` (procentpunt), `pr-snoep`.
+  - Koershoekmeter: `ko-weegschaal`, `ko-wijzer`, `ko-lang` (groter dan 180°), `ko-baan` (baannummers).
+  - Vergelijkingen: `ve-doosjes`, `ve-pakje` (volgorde), `ve-schuld`, `ve-glazen`, `ve-zakjes`, `ve-verhuizen`, `ve-tassen` (haakjes), `ve-inhalen` (snijpunt), `ve-raad`,
+    `ve-kaars` (dalend), `ve-taxi`, `ve-trap` (richtingscoëfficiënt).
 - **Scheikunde vmbo, ronde 3 van #2276.** Deze vergelijkingen zijn gemaakt met `site/scheikunde/uitlegbeeld.js`: je schrijft scènes met één zin en een lijst dingen
   (`blok`, `bol`, `tekst`, `lijn`, `pijl`, `mens` of een eigen soort). Een ding met hetzelfde id schuift naar zijn nieuwe plek. Uitleg staat bovenin dat bestand.
   Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-3.test.mjs`. Gebruik in de eigenschappen van een ding niet de namen `s`, `x`, `y` en `o`.

@@ -12,3 +12,5 @@
 .r-txt{font-size:18px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
 .r-klein{font-size:15px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
 .r-pt{fill:var(--vak,#1d4fd8)}
+/* Smalle telefoon: de tabel bij Op een rij past, lange woorden breken af. */
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}}

@@ -15,20 +15,20 @@ function klemDemo(box){
     return h+'</table>'}
   function show(st,n){$('.kd-t',st).innerHTML=tbl(n);$('.kd-l',st).innerHTML=lineH(n)}
   Script(box,{delay:4200,setup:function(st){st.innerHTML='<p class="math kd-eq">6,50 + 4,80<i>t</i> = 88,10</p><div class="kd"><div class="kd-t"></div><div class="kd-l"></div></div>';show(st,0)},
-   steps:[{t:'Dave verdient 6,50 + 4,80<i>t</i> euro. Hij krijgt € 88,10. Welk getal moet je voor <i>t</i> invullen?'},
-    {t:'Probeer <i>t</i> = 20. Er komt 102,5 uit. Dat is te veel, dus <i>t</i> is kleiner dan 20.',run:function(st){show(st,1)}},
-    {t:'Probeer <i>t</i> = 15. Er komt 78,5 uit. Dat is te weinig. De oplossing ligt dus tussen 15 en 20: je hebt hem ingeklemd.',run:function(st){show(st,2)}},
-    {t:'Probeer <i>t</i> = 18. Te veel. De oplossing ligt nu tussen 15 en 18.',run:function(st){show(st,3)}},
-    {t:'Probeer <i>t</i> = 17. Er komt 88,1 uit. Dat klopt! Dave heeft 17 uur gewerkt.',run:function(st){show(st,4)}}]});
+   steps:[{hid:'pk-vraag',t:'Dave verdient 6,50 + 4,80<i>t</i> euro. Hij krijgt € 88,10. Welk getal moet je voor <i>t</i> invullen?'},
+    {hid:'pk-20',t:'Probeer <i>t</i> = 20. Er komt 102,5 uit. Dat is te veel, dus <i>t</i> is kleiner dan 20.',run:function(st){show(st,1)}},
+    {hid:'pk-15',t:'Probeer <i>t</i> = 15. Er komt 78,5 uit. Dat is te weinig. De oplossing ligt dus tussen 15 en 20: je hebt hem ingeklemd.',run:function(st){show(st,2)}},
+    {hid:'pk-18',t:'Probeer <i>t</i> = 18. Te veel. De oplossing ligt nu tussen 15 en 18.',run:function(st){show(st,3)}},
+    {hid:'pk-17',t:'Probeer <i>t</i> = 17. Er komt 88,1 uit. Dat klopt! Dave heeft 17 uur gewerkt.',run:function(st){show(st,4)}}]});
 }
 initPage({id:'pk',
  player:klemDemo,
  uitlegExtra:function(box){
    box.innerHTML='<div class="panel"><h2>Van verhaal naar vergelijking</h2><div id="vbV"></div></div>';
    Player($('#vbV'),{lines:[
-    {l:'inkomsten (€)',r:'6,50 + 4,80<i>t</i>',note:'Dave berekent zijn inkomsten met deze formule. Hierin is <i>t</i> de tijd in uren.'},
-    {l:'88,10',r:'6,50 + 4,80<i>t</i>',mark:{l:'<u class="hl">inkomsten (€)</u>'},note:'Dave verdient € 88,10. Vervang inkomsten (€) door 88,10. Nu heb je een vergelijking.'},
-    {l:'6,50 + 4,80<i>t</i>',r:'88,10',note:'Draai de vergelijking om, zodat 88,10 achteraan staat. Dat mag altijd.',fin:true}]});
+    {hid:'pkv-formule',l:'inkomsten (€)',r:'6,50 + 4,80<i>t</i>',note:'Dave berekent zijn inkomsten met deze formule. Hierin is <i>t</i> de tijd in uren.'},
+    {hid:'pkv-invullen',l:'88,10',r:'6,50 + 4,80<i>t</i>',mark:{l:'<u class="hl">inkomsten (€)</u>'},note:'Dave verdient € 88,10. Vervang inkomsten (€) door 88,10. Nu heb je een vergelijking.'},
+    {hid:'pkv-omdraaien',l:'6,50 + 4,80<i>t</i>',r:'88,10',note:'Draai de vergelijking om, zodat 88,10 achteraan staat. Dat mag altijd.',fin:true}]});
  },
  vrij:function(box){
    box.innerHTML='<p class="intro">Typ een vergelijking en probeer getallen. Met de knoppen ga je 1 omhoog of omlaag. Er is geen score.</p><div id="im"></div>';

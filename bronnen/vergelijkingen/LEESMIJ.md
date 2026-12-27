@@ -12,7 +12,8 @@ De pagina's in `site/wiskunde/vergelijkingen/` worden gebouwd uit deze bestanden
 | graph.js | Grafieken, tabel-, plot- en inklemstappen |
 | gen.js | Sommen- en verhaaltjesgenerator |
 | balpage.js | Gemeenschappelijke opbouw van de balanslessen (iframe naar balansmethode.html) |
-| p1.js … p7.js, pg.js, pk.js, pl.js | Script per pagina |
+| p1.js … p7.js, pg.js, pk.js, pl.js | Script per pagina. Elke stap van een voorbeeld heeft een vaste ID in `hid` |
+| uitleghulp.js | Teksten en animaties van de hulpknoppen in Uitleg. Het vak per stuk uitleg staat als `H('id')` in build2.py. Zie `bronnen/uitleghulp/README.md` |
 | base.css, extra.css | Opmaak |
 | fonts.css | Atkinson Hyperlegible als base64 |
 | index.tpl | Overzichtspagina in labopmaak (`gedeeld/lab.css`): tabbladen Oefenen (leerpad) · Vrij proberen (balans in een iframe) · Uitleg (kern per onderdeel) |

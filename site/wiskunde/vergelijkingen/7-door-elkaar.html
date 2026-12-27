@@ -258,6 +258,9 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 .process-input label{display:flex;align-items:center;gap:8px;max-width:100%}
 .in .process-input input[type=text]{flex:0 0 auto;width:7em;min-width:0;height:46px}
 .klem-process .btn{min-height:44px}
+
+/* Ruimte onder de hulpknoppen in de uitleg (gedeeld/uitleghulp.js) */
+[data-hulp]:not(:empty){margin:0 0 14px}
 </style>
 <meta name="description" content="Los allerlei vergelijkingen door elkaar op: met minnen, haakjes en x aan beide kanten.">
 <style>
@@ -282,14 +285,17 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 <ol><li><b>Staan er haakjes?</b> Werk ze eerst weg en herleid.</li>
 <li><b>Staat er een <i>x</i> aan beide kanten?</b> Zet de <i>x</i>-termen links en de getallen rechts.</li>
 <li><b>Staat er een los getal bij de <i>x</i>?</b> Werk het weg: links en rechts hetzelfde doen.</li>
-<li><b>Staat er een getal voor de <i>x</i>?</b> Deel daardoor.</li></ol>
-<p class="regel">Controleer je antwoord altijd door het in te vullen.</p>
+<li><b>Staat er een getal voor de <i>x</i>?</b> Deel daardoor.</li></ol><div data-hulp="elkaar-vragen"></div>
+<p class="regel">Controleer je antwoord altijd door het in te vullen.</p><div data-hulp="elkaar-controle"></div>
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
     <div id="extra"></div>
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </div>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script>
 var SITE=[{"id": "p1", "f": "1-oplossing.html", "t": "Wat is een vergelijking?", "lv": "kth"}, {"id": "pg", "f": "grafieken.html", "t": "Oplossen met grafieken", "lv": "kt"}, {"id": "pk", "f": "inklemmen.html", "t": "Inklemmen", "lv": "kth"}, {"id": "p2", "f": "2-balans.html", "t": "De balansmethode", "lv": "kth"}, {"id": "p3", "f": "3-minnen.html", "t": "Minnen en kommagetallen", "lv": "kth"}, {"id": "p4", "f": "4-beide-kanten.html", "t": "x aan beide kanten", "lv": "th"}, {"id": "p5", "f": "5-overbrengen.html", "t": "Termen overbrengen", "lv": "th"}, {"id": "p6", "f": "6-haakjes.html", "t": "Vergelijkingen met haakjes", "lv": "h"}, {"id": "pl", "f": "lijnen.html", "t": "Formules en lijnen", "lv": "kth"}, {"id": "p7", "f": "7-door-elkaar.html", "t": "Alles door elkaar", "lv": "kth"}], THIS='p7';
 'use strict';
@@ -442,8 +448,9 @@ function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
-    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
+    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div><div class="pl-hulp"></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.pl-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function draw(anim){
     var h='';
     for(var k=0;k<=i;k++){
@@ -457,6 +464,7 @@ function Player(box,ex){
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.pl-hulp',box),ex.lines[i].hid,ex.lines[0].hid);
   }
   function next(){ if(i<n-1){i++;draw(true)} if(i>=n-1){play=false;draw(true)} else if(play){t=setTimeout(next,still()?1800:3800)} }
   $('.pl-next',box).onclick=function(){play=false;clearTimeout(t);next()};
@@ -468,6 +476,7 @@ function Player(box,ex){
     if(i>=n-1){i=0;draw(false)}
     play=true;draw(false);t=setTimeout(next,still()?600:1400);
   };
+  i=hervatStap(ex.lines);   /* terug uit een ander lab: ga naar de stap waar de leerling was */
   draw(false);
 }
 
@@ -476,12 +485,14 @@ function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
-    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div><div class="sc-hulp"></div>';
   var stage=$('.sc-stage',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.sc-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function show(){
     $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.sc-hulp',box),opt.steps[i].hid,opt.steps[0].hid);
   }
   function start(){clearTimeout(t);i=0;opt.setup(stage);show()}
   function next(){ if(i>=n-1){play=false;show();return} i++; if(opt.steps[i].run)opt.steps[i].run(stage); if(i>=n-1)play=false; show(); if(play)t=setTimeout(next,still()?1800:(opt.delay||3600)) }
@@ -489,8 +500,19 @@ function Script(box,opt){
   $('.sc-next',box).onclick=function(){play=false;clearTimeout(t);next()};
   $('.sc-again',box).onclick=function(){play=false;start()};
   $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
-  start();
+  var doel=hervatStap(opt.steps); start(); while(i<doel)next();
 }
+
+/* ---------- hulpknoppen onder een stap of een stuk uitleg (gedeeld/uitleghulp.js) ----------
+   Een stap heeft een vaste ID in `hid`; een stuk tekst staat in build2.py als een vak met data-hulp. Teksten: uitleghulp.js. */
+var HERVAT=null;
+function hulpVak(el,id,groep,laatste){
+  if(!el||!id||!window.UitlegHulp||!window.HULP_VERGELIJKINGEN) return;
+  if(el.dataset.stap===id) return; el.dataset.stap=id;   /* zelfde stap: een open vak blijft staan */
+  el.innerHTML=UitlegHulp.html(id,HULP_VERGELIJKINGEN,{groep:groep||id,laatste:laatste}); UitlegHulp.koppel({});
+}
+function hulpStopt(box,stop){ box.addEventListener('click',function(e){ if(e.target.closest('.uh-knop')) stop() }) }   /* wie hulp opent, wil lezen */
+function hervatStap(stappen){ var k=HERVAT?stappen.map(function(s){return s.hid}).indexOf(HERVAT):-1; return Math.max(0,k) }
 
 /* ---------- termen die verhuizen (FLIP-animatie) ---------- */
 function TermBoard(box,opt){
@@ -606,14 +628,16 @@ function initPage(page){
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
   // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
-  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
+  if(window.UitlegHulp) HERVAT=UitlegHulp.hervat();
+  showView(HERVAT?'uitleg':h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(!MOUNTED[v]){
     MOUNTED[v]=true;
-    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='uitleg'){ var vakken=$$('#v-uitleg [data-hulp]'); vakken.forEach(function(d){hulpVak(d,d.dataset.hulp,'',d.dataset.hulp==='elkaar-controle')}); if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra'));
+      if(HERVAT){var plek=$('[data-uh="'+HERVAT+'"]');HERVAT=null;if(plek)plek.scrollIntoView({block:'center'})} }
     if(v==='vrij'){ PG.vrij($('#vrij')) }
     if(v==='oefen'){ selectPart(CUR) }
   }
@@ -1419,12 +1443,12 @@ function mixPart(pool,goal,intro,title){
 $$('[data-lv]').forEach(function(e){e.hidden=e.dataset.lv.indexOf(LVL)<0});
 initPage({id:'p7',
  example:{lines:[
-  {l:'2(<i>x</i> + 3) − 4',r:'5<i>x</i> − 13',note:'Staan er haakjes? Ja. Dus eerst de haakjes weg.'},
-  {l:'2<i>x</i> + 6 − 4',r:'5<i>x</i> − 13',mark:{l:'<u class="hl">2(<i>x</i> + 3)</u> − 4'},note:'2 keer <i>x</i> is 2<i>x</i>, 2 keer 3 is 6.'},
-  {l:'2<i>x</i> + 2',r:'5<i>x</i> − 13',note:'Herleid het linkerlid: 6 − 4 = 2.'},
-  {l:'2<i>x</i> − 5<i>x</i>',r:'−13 − 2',mark:{l:'2<i>x</i> <u class="hl">+ 2</u>',r:'<u class="hl">5<i>x</i></u> − 13'},note:'Staat er een <i>x</i> aan beide kanten? Ja. Breng 5<i>x</i> naar links en 2 naar rechts.'},
-  {l:'−3<i>x</i>',r:'−15',note:'Herleid beide kanten.'},
-  {l:'<i>x</i>',r:'5',op:': −3',mark:{l:'<u class="hl">−3</u><i>x</i>'},note:'Deel door −3. Min gedeeld door min is plus.',fin:true}]},
+  {hid:'p7-start',l:'2(<i>x</i> + 3) − 4',r:'5<i>x</i> − 13',note:'Staan er haakjes? Ja. Dus eerst de haakjes weg.'},
+  {hid:'p7-haakjes',l:'2<i>x</i> + 6 − 4',r:'5<i>x</i> − 13',mark:{l:'<u class="hl">2(<i>x</i> + 3)</u> − 4'},note:'2 keer <i>x</i> is 2<i>x</i>, 2 keer 3 is 6.'},
+  {hid:'p7-herleid',l:'2<i>x</i> + 2',r:'5<i>x</i> − 13',note:'Herleid het linkerlid: 6 − 4 = 2.'},
+  {hid:'p7-over',l:'2<i>x</i> − 5<i>x</i>',r:'−13 − 2',mark:{l:'2<i>x</i> <u class="hl">+ 2</u>',r:'<u class="hl">5<i>x</i></u> − 13'},note:'Staat er een <i>x</i> aan beide kanten? Ja. Breng 5<i>x</i> naar links en 2 naar rechts.'},
+  {hid:'p7-samen',l:'−3<i>x</i>',r:'−15',note:'Herleid beide kanten.'},
+  {hid:'p7-deel',l:'<i>x</i>',r:'5',op:': −3',mark:{l:'<u class="hl">−3</u><i>x</i>'},note:'Deel door −3. Min gedeeld door min is plus.',fin:true}]},
  vrij:function(box){
    box.innerHTML='<p class="intro">Typ een vergelijking, ook met haakjes, en probeer getallen voor de letter. Zo controleer je een antwoord. Er is geen score.</p><div id="im"></div>';
    InvulMachine($('#im'),'2(x + 3) − 4 = 5x − 13');

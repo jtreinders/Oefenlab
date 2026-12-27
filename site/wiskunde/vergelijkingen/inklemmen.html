@@ -258,6 +258,9 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 .process-input label{display:flex;align-items:center;gap:8px;max-width:100%}
 .in .process-input input[type=text]{flex:0 0 auto;width:7em;min-width:0;height:46px}
 .klem-process .btn{min-height:44px}
+
+/* Ruimte onder de hulpknoppen in de uitleg (gedeeld/uitleghulp.js) */
+[data-hulp]:not(:empty){margin:0 0 14px}
 </style>
 <meta name="description" content="Los vergelijkingen op door getallen uit te proberen en de oplossing steeds verder in te klemmen.">
 <style>
@@ -278,18 +281,21 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
   <section class="view" id="v-vrij" hidden><div class="panel"><h2>Vrij proberen</h2><div id="vrij"></div></div></section>
   <section class="view" id="v-uitleg" hidden>
     <div class="panel uitleg"><h2>Uitleg</h2>
-<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave gewerkt?</i> Dan maak je eerst een <b>vergelijking</b>. Vervang in de formule de grootheid door het getal dat je weet.</p>
+<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave gewerkt?</i> Dan maak je eerst een <b>vergelijking</b>. Vervang in de formule de grootheid door het getal dat je weet.</p><div data-hulp="klem-vergelijking"></div>
 <p><b>Inklemmen</b> is uitproberen. Je vult steeds een ander getal in, tot de vergelijking klopt.</p>
-<ul><li>Komt er <b>te veel</b> uit? Probeer dan een getal aan de andere kant.</li><li>Heb je een getal met <b>te veel</b> en een met <b>te weinig</b>? Dan ligt de oplossing ertussen: je hebt hem <b>ingeklemd</b>.</li><li>Schrijf al je berekeningen op, met te veel, te weinig of klopt erachter.</li></ul>
-<p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p>
-<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer tenslotte de exacte oplossing.</p>
-<p>Bij een <b>dalende formule</b> werkt de richting andersom: een te hoge uitkomst betekent dat je proefwaarde te klein is. Probeer dan een grotere waarde.</p>
+<ul><li>Komt er <b>te veel</b> uit? Probeer dan een getal aan de andere kant.</li><li>Heb je een getal met <b>te veel</b> en een met <b>te weinig</b>? Dan ligt de oplossing ertussen: je hebt hem <b>ingeklemd</b>.</li><li>Schrijf al je berekeningen op, met te veel, te weinig of klopt erachter.</li></ul><div data-hulp="klem-uitproberen"></div>
+<p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p><div data-hulp="klem-schatten"></div>
+<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer tenslotte de exacte oplossing.</p><div data-hulp="klem-grenzen"></div>
+<p>Bij een <b>dalende formule</b> werkt de richting andersom: een te hoge uitkomst betekent dat je proefwaarde te klein is. Probeer dan een grotere waarde.</p><div data-hulp="klem-dalend"></div>
     </div>
     <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
     <div id="extra"></div>
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </div>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script>
 var SITE=[{"id": "p1", "f": "1-oplossing.html", "t": "Wat is een vergelijking?", "lv": "kth"}, {"id": "pg", "f": "grafieken.html", "t": "Oplossen met grafieken", "lv": "kt"}, {"id": "pk", "f": "inklemmen.html", "t": "Inklemmen", "lv": "kth"}, {"id": "p2", "f": "2-balans.html", "t": "De balansmethode", "lv": "kth"}, {"id": "p3", "f": "3-minnen.html", "t": "Minnen en kommagetallen", "lv": "kth"}, {"id": "p4", "f": "4-beide-kanten.html", "t": "x aan beide kanten", "lv": "th"}, {"id": "p5", "f": "5-overbrengen.html", "t": "Termen overbrengen", "lv": "th"}, {"id": "p6", "f": "6-haakjes.html", "t": "Vergelijkingen met haakjes", "lv": "h"}, {"id": "pl", "f": "lijnen.html", "t": "Formules en lijnen", "lv": "kth"}, {"id": "p7", "f": "7-door-elkaar.html", "t": "Alles door elkaar", "lv": "kth"}], THIS='pk';
 'use strict';
@@ -442,8 +448,9 @@ function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
-    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
+    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div><div class="pl-hulp"></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.pl-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function draw(anim){
     var h='';
     for(var k=0;k<=i;k++){
@@ -457,6 +464,7 @@ function Player(box,ex){
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.pl-hulp',box),ex.lines[i].hid,ex.lines[0].hid);
   }
   function next(){ if(i<n-1){i++;draw(true)} if(i>=n-1){play=false;draw(true)} else if(play){t=setTimeout(next,still()?1800:3800)} }
   $('.pl-next',box).onclick=function(){play=false;clearTimeout(t);next()};
@@ -468,6 +476,7 @@ function Player(box,ex){
     if(i>=n-1){i=0;draw(false)}
     play=true;draw(false);t=setTimeout(next,still()?600:1400);
   };
+  i=hervatStap(ex.lines);   /* terug uit een ander lab: ga naar de stap waar de leerling was */
   draw(false);
 }
 
@@ -476,12 +485,14 @@ function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
   box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
-    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div><div class="sc-hulp"></div>';
   var stage=$('.sc-stage',box);
+  hulpStopt(box,function(){if(play){play=false;clearTimeout(t);$('.sc-play',box).textContent='Afspelen';setOvl($('.ovl',box),'play')}});
   function show(){
     $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
     setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+    hulpVak($('.sc-hulp',box),opt.steps[i].hid,opt.steps[0].hid);
   }
   function start(){clearTimeout(t);i=0;opt.setup(stage);show()}
   function next(){ if(i>=n-1){play=false;show();return} i++; if(opt.steps[i].run)opt.steps[i].run(stage); if(i>=n-1)play=false; show(); if(play)t=setTimeout(next,still()?1800:(opt.delay||3600)) }
@@ -489,8 +500,19 @@ function Script(box,opt){
   $('.sc-next',box).onclick=function(){play=false;clearTimeout(t);next()};
   $('.sc-again',box).onclick=function(){play=false;start()};
   $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
-  start();
+  var doel=hervatStap(opt.steps); start(); while(i<doel)next();
 }
+
+/* ---------- hulpknoppen onder een stap of een stuk uitleg (gedeeld/uitleghulp.js) ----------
+   Een stap heeft een vaste ID in `hid`; een stuk tekst staat in build2.py als een vak met data-hulp. Teksten: uitleghulp.js. */
+var HERVAT=null;
+function hulpVak(el,id,groep,laatste){
+  if(!el||!id||!window.UitlegHulp||!window.HULP_VERGELIJKINGEN) return;
+  if(el.dataset.stap===id) return; el.dataset.stap=id;   /* zelfde stap: een open vak blijft staan */
+  el.innerHTML=UitlegHulp.html(id,HULP_VERGELIJKINGEN,{groep:groep||id,laatste:laatste}); UitlegHulp.koppel({});
+}
+function hulpStopt(box,stop){ box.addEventListener('click',function(e){ if(e.target.closest('.uh-knop')) stop() }) }   /* wie hulp opent, wil lezen */
+function hervatStap(stappen){ var k=HERVAT?stappen.map(function(s){return s.hid}).indexOf(HERVAT):-1; return Math.max(0,k) }
 
 /* ---------- termen die verhuizen (FLIP-animatie) ---------- */
 function TermBoard(box,opt){
@@ -606,14 +628,16 @@ function initPage(page){
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
   // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
-  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
+  if(window.UitlegHulp) HERVAT=UitlegHulp.hervat();
+  showView(HERVAT?'uitleg':h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
   ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(!MOUNTED[v]){
     MOUNTED[v]=true;
-    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='uitleg'){ var vakken=$$('#v-uitleg [data-hulp]'); vakken.forEach(function(d){hulpVak(d,d.dataset.hulp,'',d.dataset.hulp==='elkaar-controle')}); if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra'));
+      if(HERVAT){var plek=$('[data-uh="'+HERVAT+'"]');HERVAT=null;if(plek)plek.scrollIntoView({block:'center'})} }
     if(v==='vrij'){ PG.vrij($('#vrij')) }
     if(v==='oefen'){ selectPart(CUR) }
   }
@@ -1434,20 +1458,20 @@ function klemDemo(box){
     return h+'</table>'}
   function show(st,n){$('.kd-t',st).innerHTML=tbl(n);$('.kd-l',st).innerHTML=lineH(n)}
   Script(box,{delay:4200,setup:function(st){st.innerHTML='<p class="math kd-eq">6,50 + 4,80<i>t</i> = 88,10</p><div class="kd"><div class="kd-t"></div><div class="kd-l"></div></div>';show(st,0)},
-   steps:[{t:'Dave verdient 6,50 + 4,80<i>t</i> euro. Hij krijgt € 88,10. Welk getal moet je voor <i>t</i> invullen?'},
-    {t:'Probeer <i>t</i> = 20. Er komt 102,5 uit. Dat is te veel, dus <i>t</i> is kleiner dan 20.',run:function(st){show(st,1)}},
-    {t:'Probeer <i>t</i> = 15. Er komt 78,5 uit. Dat is te weinig. De oplossing ligt dus tussen 15 en 20: je hebt hem ingeklemd.',run:function(st){show(st,2)}},
-    {t:'Probeer <i>t</i> = 18. Te veel. De oplossing ligt nu tussen 15 en 18.',run:function(st){show(st,3)}},
-    {t:'Probeer <i>t</i> = 17. Er komt 88,1 uit. Dat klopt! Dave heeft 17 uur gewerkt.',run:function(st){show(st,4)}}]});
+   steps:[{hid:'pk-vraag',t:'Dave verdient 6,50 + 4,80<i>t</i> euro. Hij krijgt € 88,10. Welk getal moet je voor <i>t</i> invullen?'},
+    {hid:'pk-20',t:'Probeer <i>t</i> = 20. Er komt 102,5 uit. Dat is te veel, dus <i>t</i> is kleiner dan 20.',run:function(st){show(st,1)}},
+    {hid:'pk-15',t:'Probeer <i>t</i> = 15. Er komt 78,5 uit. Dat is te weinig. De oplossing ligt dus tussen 15 en 20: je hebt hem ingeklemd.',run:function(st){show(st,2)}},
+    {hid:'pk-18',t:'Probeer <i>t</i> = 18. Te veel. De oplossing ligt nu tussen 15 en 18.',run:function(st){show(st,3)}},
+    {hid:'pk-17',t:'Probeer <i>t</i> = 17. Er komt 88,1 uit. Dat klopt! Dave heeft 17 uur gewerkt.',run:function(st){show(st,4)}}]});
 }
 initPage({id:'pk',
  player:klemDemo,
  uitlegExtra:function(box){
    box.innerHTML='<div class="panel"><h2>Van verhaal naar vergelijking</h2><div id="vbV"></div></div>';
    Player($('#vbV'),{lines:[
-    {l:'inkomsten (€)',r:'6,50 + 4,80<i>t</i>',note:'Dave berekent zijn inkomsten met deze formule. Hierin is <i>t</i> de tijd in uren.'},
-    {l:'88,10',r:'6,50 + 4,80<i>t</i>',mark:{l:'<u class="hl">inkomsten (€)</u>'},note:'Dave verdient € 88,10. Vervang inkomsten (€) door 88,10. Nu heb je een vergelijking.'},
-    {l:'6,50 + 4,80<i>t</i>',r:'88,10',note:'Draai de vergelijking om, zodat 88,10 achteraan staat. Dat mag altijd.',fin:true}]});
+    {hid:'pkv-formule',l:'inkomsten (€)',r:'6,50 + 4,80<i>t</i>',note:'Dave berekent zijn inkomsten met deze formule. Hierin is <i>t</i> de tijd in uren.'},
+    {hid:'pkv-invullen',l:'88,10',r:'6,50 + 4,80<i>t</i>',mark:{l:'<u class="hl">inkomsten (€)</u>'},note:'Dave verdient € 88,10. Vervang inkomsten (€) door 88,10. Nu heb je een vergelijking.'},
+    {hid:'pkv-omdraaien',l:'6,50 + 4,80<i>t</i>',r:'88,10',note:'Draai de vergelijking om, zodat 88,10 achteraan staat. Dat mag altijd.',fin:true}]});
  },
  vrij:function(box){
    box.innerHTML='<p class="intro">Typ een vergelijking en probeer getallen. Met de knoppen ga je 1 omhoog of omlaag. Er is geen score.</p><div id="im"></div>';

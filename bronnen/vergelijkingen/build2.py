@@ -53,18 +53,39 @@ uli='''<div data-lv="k"><p>Is een grafiek een rechte lijn, dan kun je er een for
 <li>Ligt een punt op de grafiek? Vul de <i>x</i> in. Komt de <i>y</i> van het punt eruit? Dan ligt het erop.</li></ul></div>
 <div data-lv="h"><ul><li><i>b</i> is de hoogte waar de lijn de <i>y</i>-as snijdt.</li><li><i>a</i> is de <b>richtingscoëfficiënt</b>: ga je 1 naar rechts, dan ga je <i>a</i> omhoog.</li>
 <li>Lijnen met dezelfde <i>a</i> zijn evenwijdig.</li><li>Lijn door twee punten: <i>a</i> = verschil in <i>y</i> : verschil in <i>x</i>. Vul daarna een punt in om <i>b</i> te vinden.</li></ul></div>'''
+# Hulpknoppen (gedeeld/uitleghulp.js): een vak per stuk uitleg. De teksten en de redenen staan in uitleghulp.js, met dezelfde ID.
+def H(id): return '<div data-hulp="'+id+'"></div>'
+def erna(tekst, *paren):
+    for stuk, vak in paren:
+        assert tekst.count(stuk) == 1, (tekst.count(stuk), stuk)
+        tekst = tekst.replace(stuk, stuk + vak)
+    return tekst
+def in_li(tekst, begin, vak):   # het vak komt onderaan in het punt van de lijst dat zo begint
+    i = tekst.index('</li>', tekst.index(begin)); return tekst[:i] + vak + tekst[i:]
+u1=erna(o['p1']['uitleg'],('door het in te vullen.</p>',H('begrippen')))+H('bedekken')
+u2=erna(u2,('<b>hetzelfde</b> doet.</p>',H('balans-waarom')),('door het in te vullen.</li></ol>',H('balans-stappen')),('of : 3.</p>',H('balans-schrift')))+H('balans-letter')
+u3=o['p3']['uitleg'].replace('<li><b>Een min voor de','<li data-lv="th"><b>Een min voor de').replace('<li><b>'+M+'<i>x</i> betekent','<li data-lv="th"><b>'+M+'<i>x</i> betekent')
+for begin, vak in [('<b>Een min-getal',H('min-weghalen')),('<b>Een min voor',H('min-voor-x')),('<b>'+M+'<i>x</i> betekent',H('min-een-x')),('<b>Een kommagetal',H('kommagetal'))]: u3=in_li(u3,begin,vak)
+u3+=H('min-regel')
+u4=erna(u4,('het <b>rechterlid</b>.</p>',H('beide-leden')),('voor de variabele staat.</li></ol>',H('beide-stappen')))+H('beide-komma')
+u5=erna(o['p5']['uitleg'],('als '+M+' 5<i>x</i>.</p>',H('over-voorbeeld')),(M+' wordt +.</p>',H('over-regel')),('voor de <i>x</i>.</li></ol>',H('over-stappen')))+H('over-lineair')
+u6=erna(u6,('6<i>x</i> + 12</p>',H('haakjes-keer')),('voor de haakjes</span></p>',H('haakjes-min')))+H('haakjes-schema')
+u7=erna(o['p7']['uitleg'],('Deel daardoor.</li></ol>',H('elkaar-vragen')))+H('elkaar-controle')
+ukl=erna(ukl,('het getal dat je weet.</p>',H('klem-vergelijking')),('klopt erachter.</li></ul>',H('klem-uitproberen')),('bij je schatting.</p>',H('klem-schatten')),('de exacte oplossing.</p>',H('klem-grenzen')))+H('klem-dalend')
+ugr=erna(ugr,('twee formules gelijk.</li></ol>',H('grafiek-stappen')),('de verticale as.</p>',H('grafiek-assen')),('klik op Controleer.</p>',H('grafiek-zelf')))+H('grafiek-hoogste')
+uli=erna(uli,('ertussen.</li></ul>',H('lijn-schema')),('onder de 0.</p>',H('lijn-letter')),('ligt het erop.</li></ul>',H('lijn-lineair')),('om <i>b</i> te vinden.</li></ul>',H('lijn-rc')))
 SITE=[
- P('p1','1-oplossing.html','Wat is een vergelijking?',o['p1']['k'],'kth',o['p1']['lead'],o['p1']['uitleg'],[('klopt',4),('bedek',4),('zoek',5)]),
+ P('p1','1-oplossing.html','Wat is een vergelijking?',o['p1']['k'],'kth',o['p1']['lead'],u1,[('klopt',4),('bedek',4),('zoek',5)]),
  P('pg','grafieken.html','Oplossen met grafieken','Tabellen en grafieken tekenen, het snijpunt aflezen.','kt','Twee formules vergelijken? Teken de grafieken en zoek het snijpunt.',ugr,[('lezen',3),('teken',2),('zelf',2),('kaart',3),('bereken',3,'th')]),
  P('pk','inklemmen.html','Inklemmen','Vergelijking maken bij een verhaal en oplossen door uitproberen.','kth','Inklemmen is slim uitproberen: steeds een ander getal invullen tot het klopt.',ukl,[('verg',4),('klem',3),('proces',3),('graf',3),('kaal',3),('mix',4)]),
  P('p2','2-balans.html','De balansmethode',o['p2']['k'],'kth',o['p2']['lead'],u2,[('b1',3),('b2',3),('b3',3),('n1',3),('verhaal',4),('mix',4)]),
- P('p3','3-minnen.html','Minnen en kommagetallen','Min-getallen weghalen en kommagetallen voor de letter.','kth',o['p3']['lead'],o['p3']['uitleg'].replace('<li><b>Een min voor de','<li data-lv="th"><b>Een min voor de').replace('<li><b>'+M+'<i>x</i> betekent','<li data-lv="th"><b>'+M+'<i>x</i> betekent'),[('b5',3),('n2',3),('n3',3),('verhaal',4),('mix',4)]),
+ P('p3','3-minnen.html','Minnen en kommagetallen','Min-getallen weghalen en kommagetallen voor de letter.','kth',o['p3']['lead'],u3,[('b5',3),('n2',3),('n3',3),('verhaal',4),('mix',4)]),
  P('p4','4-beide-kanten.html','x aan beide kanten','Linkerlid en rechterlid, drie vaste stappen, raadsels.','th',o['p4']['lead'],u4,[('b4',3),('n4',3),('verhaal',4),('mix',4)]),
- P('p5','5-overbrengen.html','Termen overbrengen',o['p5']['k'],'th',o['p5']['lead'],o['p5']['uitleg'],[('teken',5),('over',4),('mix',4)],extra=True),
+ P('p5','5-overbrengen.html','Termen overbrengen',o['p5']['k'],'th',o['p5']['lead'],u5,[('teken',5),('over',4),('mix',4)],extra=True),
  P('p6','6-haakjes.html','Vergelijkingen met haakjes',o['p6']['k'],'h',o['p6']['lead'],u6,[('weg',5),('som',3),('min',3),('mix',4)]),
  P('pl','lijnen.html','Formules en lijnen','Formule bij een grafiek of tabel; lineaire formules.','kth','Bij een rechte lijn hoort een formule. Je leest hem af uit de grafiek of de tabel.',uli,
    [('grafiek',4,'k'),('tabel',4,'k'),('stijg',3,'k'),('teken',3,'th'),('zelf',3,'th'),('punt',4,'th'),('missend',3,'th'),('rc',3,'h'),('opstellen',3,'h'),('even',3,'h')]),
- P('p7','7-door-elkaar.html','Alles door elkaar','Sommen uit alle onderdelen door elkaar. Kies zelf de aanpak.','kth',o['p7']['lead'],o['p7']['uitleg'],[('mix',8)]),
+ P('p7','7-door-elkaar.html','Alles door elkaar','Sommen uit alle onderdelen door elkaar. Kies zelf de aanpak.','kth',o['p7']['lead'],u7,[('mix',8)]),
 ]
 BALANS_NOTATIE='''<div class="panel uitleg" aria-label="Hetzelfde voorbeeld in je schrift"><h2>Zo schrijf je het op</h2>
 <p>Dit zijn de drie regels van dezelfde balans. Naast elke regel staat wat je met <b>beide kanten</b> doet.</p>
@@ -108,6 +129,9 @@ def page(p):
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </div>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script>
 var SITE={NAV}, THIS='{p['id']}';
 {lib}
@@ -122,6 +146,7 @@ meta=[dict(f=p['f'],t=p['t'],k=p['k'],lead=re.sub(r'<[^>]+>','',p['lead']),id=p[
 index=open('index.tpl').read().replace('/*CSS*/',open('hub.css').read()).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
 open(OUT+'index.html','w').write(index)
 shutil.copy(root/'balansmethode.html',OUT+'balansmethode.html')
+shutil.copy(root/'uitleghulp.js',OUT+'uitleghulp.js')
 for bestand in [p['f'] for p in SITE] + ['index.html', 'balansmethode.html']:
     pad = uit / bestand
     html = maak_site(pad.read_text())

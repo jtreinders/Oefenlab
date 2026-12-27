@@ -178,6 +178,7 @@ svg text{font-family:var(--ol-font)}
       </div>
       <ol class="ol-steps k-steps" id="u-steps"></ol>
       <p id="u-say" class="ol-feedback is-info" aria-live="polite"></p>
+      <div id="u-hulp"></div>
 
       <h2 class="ol-h2">Zo meet je een koershoek op een kaart</h2>
       <ol class="ol-steps">
@@ -187,6 +188,7 @@ svg text{font-family:var(--ol-font)}
         <li>Draai de rode lijn met de klok mee, tot hij door de bestemming gaat.</li>
         <li>Lees bij de rode lijn de koershoek af.</li>
       </ol>
+      <div id="kaart-hulp"></div>
     </div>
   </section>
 </main>
@@ -204,6 +206,10 @@ svg text{font-family:var(--ol-font)}
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="koershoekmeter-instrument.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="meetinstrumenten.js"></script>
+<script src="koershoekmeter-uitleghulp.js"></script>
 <script>
 (function(){
 'use strict';
@@ -557,22 +563,27 @@ drawLegs(bU.angle,UV,UD1,UD1+UT,200);
 el('path',{d:arcD(UV,UD1,UT,26),fill:'none',stroke:'var(--k-red)','stroke-width':1.8},bU.angle);
 label(bU.angle,dir(UV,UD1,216),'A'); label(bU.angle,dir(UV,UD1+UT,216),'C'); label(bU.angle,dir(UV,UD1+UT/2+180,18),'B');
 const STEPS=[
-  {t:'Zet de koershoekmeter in de beginstand: draai de rode lijn op de noordpijl.',
+  {id:'beginstand',t:'Zet de koershoekmeter in de beginstand: draai de rode lijn op de noordpijl.',
    s:'De rode lijn ligt nu precies op de noordpijl. Dat is de beginstand.'},
-  {t:'Leg het midden van de koershoekmeter op het hoekpunt.',
+  {id:'midden',t:'Leg het midden van de koershoekmeter op het hoekpunt.',
    s:'Het gaatje in het midden ligt nu precies op hoekpunt B.'},
-  {t:'Draai de koershoekmeter. Leg de noordpijl op één been van de hoek. Kies het been waarvan je met de klok mee over het boogje kunt draaien.',
+  {id:'noordpijl',t:'Draai de koershoekmeter. Leg de noordpijl op één been van de hoek. Kies het been waarvan je met de klok mee over het boogje kunt draaien.',
    s:'De noordpijl ligt op been BA. Vanaf hier draai je met de klok mee over het boogje.'},
-  {t:'Draai de rode lijn met de klok mee over het boogje, tot hij op het andere been ligt.',
+  {id:'rode-lijn',t:'Draai de rode lijn met de klok mee over het boogje, tot hij op het andere been ligt.',
    s:'De rode lijn ligt nu op been BC.'},
-  {t:'Lees bij de rode lijn af hoeveel graden de hoek is.',
+  {id:'aflezen',t:'Lees bij de rode lijn af hoeveel graden de hoek is.',
    s:`De rode lijn staat bij ${UT}°. Dus ∠B = ${UT}°.`}
 ];
 const S0={x:450,y:455,rot:0,a:205};
 const STATES=[S0,{...S0,a:0},{...S0,a:0,x:UV.x,y:UV.y},{x:UV.x,y:UV.y,rot:UD1,a:0},{x:UV.x,y:UV.y,rot:UD1,a:UT},{x:UV.x,y:UV.y,rot:UD1,a:UT}];
 const U={i:0,tok:null,playing:false,started:false};
 $('#u-steps').innerHTML=STEPS.map((s,i)=>`<li data-i="${i}" tabindex="0">${s.t}</li>`).join('');
-function uMark(i){$$('#u-steps li').forEach((li,j)=>{if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});}
+function uMark(i){$$('#u-steps li').forEach((li,j)=>{if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});uHulp(i);}
+/* Hulpknoppen (gedeeld/uitleghulp.js), met de teksten uit koershoekmeter-uitleghulp.js. De lijst voor de kaart heeft een eigen groep. */
+const UH={gaNaar:id=>{const i=STEPS.findIndex(s=>s.id===id);if(i>=0)uOne(i);}};
+function uHulp(i){const v=$('#u-hulp');if(v.dataset.i===String(i))return;v.dataset.i=i;v.innerHTML=UitlegHulp.html(STEPS[i].id,HULP_KOERSHOEKMETER,{titel:STEPS[i].t});UitlegHulp.koppel(UH);}
+$('#kaart-hulp').innerHTML=UitlegHulp.html('koers-kaart',HULP_KOERSHOEKMETER,{groep:'kaart',laatste:true});
+document.addEventListener('click',e=>{if(U.playing&&e.target.closest('.uh-knop'))U.stop();});   // wie hulp opent, wil lezen
 function uSet(st){Object.assign(mU,st);mU.draw();}
 U.stop=()=>{if(U.tok){U.tok.dead=true;U.tok.timers.forEach(clearTimeout);}U.tok=null;U.playing=false;$('#u-play').textContent='▶ Afspelen';};
 async function uRun(i,tok){
@@ -607,7 +618,8 @@ let start='oefenen'; try{start=localStorage.getItem('koershoekmeter-tab')||start
 const h=location.hash.slice(1); if(TABS.includes(h)) start=h;
 // Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
 {const t=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[t])start=m[t];}
-openTab(TABS.includes(start)?start:'oefenen');
+{const terug=UitlegHulp.hervat();openTab(terug?'uitleg':TABS.includes(start)?start:'oefenen');   // terug uit een ander lab: naar dezelfde stap
+  if(terug){UH.gaNaar(terug);if(terug==='koers-kaart')$('#kaart-hulp').scrollIntoView({block:'center'});}}
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>

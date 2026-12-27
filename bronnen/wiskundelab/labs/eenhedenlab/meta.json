@@ -5,5 +5,8 @@
  "beeldnaam": "Omrekenen",
  "delen": [
   "driehoek"
+ ],
+ "scripts": [
+  "uitlegbeeld.js"
  ]
 }

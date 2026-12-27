@@ -79,6 +79,9 @@
 <!-- /over-dit-onderdeel -->
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script>
 <script src="kern.js"></script>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script src="beeld.js"></script>
 <script>
 'use strict';
@@ -313,25 +316,29 @@ const rij=(naam,waarde,tekst)=>({naam,waarde,tekst});
 const CLUB=[[2005,42],[2010,50],[2018,66],[2022,70]], lijn=x=>Object.assign({type:'lijn',titel:'Leden van een club',punten:CLUB,dec:0},x);
 const VOORBEELDEN=[
   {n:'Procentuele verandering',w:[
-    {t:'1. OUD is 100%',p:'Een jas kostte € 80. Nu kost hij € 92. De prijs van het begin heet <b>OUD</b>. OUD is altijd 100%. De prijs van nu heet <b>NIEUW</b>.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')]}},
-    {t:'2. Het verschil',p:'Reken eerst het verschil uit: NIEUW − OUD = 92 − 80 = 12. De jas is € 12 duurder. In het beeld is dat het gele stuk.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'€ 12'}},
-    {t:'3. Deel door OUD',p:'Je vergelijkt met de oude prijs. Deel het verschil daarom door <b>OUD</b>: 12 : 80 = 0,15.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'12 : 80 = 0,15'}},
-    {t:'4. Maal 100%',p:'0,15 × 100% = 15%. De prijs is <b>15,0%</b> gestegen. In één regel: (NIEUW − OUD) : OUD × 100%.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'+ 15,0%'}},
-    {t:'5. Een afname',p:'Een trui gaat van € 50 naar € 42. (42 − 50) : 50 × 100% = −16%. Het minteken betekent: afname. Je zegt: de prijs is <b>16,0% gedaald</b>.',b:{type:'strook',rijen:[rij('OUD',50,'€ 50'),rij('NIEUW',42,'€ 42')],verschil:'− 16,0%'}}]},
+    {id:'oud-100',t:'1. OUD is 100%',p:'Een jas kostte € 80. Nu kost hij € 92. De prijs van het begin heet <b>OUD</b>. OUD is altijd 100%. De prijs van nu heet <b>NIEUW</b>.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')]}},
+    {id:'verschil',t:'2. Het verschil',p:'Reken eerst het verschil uit: NIEUW − OUD = 92 − 80 = 12. De jas is € 12 duurder. In het beeld is dat het gele stuk.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'€ 12'}},
+    {id:'delen-oud',t:'3. Deel door OUD',p:'Je vergelijkt met de oude prijs. Deel het verschil daarom door <b>OUD</b>: 12 : 80 = 0,15.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'12 : 80 = 0,15'}},
+    {id:'maal-100',t:'4. Maal 100%',p:'0,15 × 100% = 15%. De prijs is <b>15,0%</b> gestegen. In één regel: (NIEUW − OUD) : OUD × 100%.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'+ 15,0%'}},
+    {id:'afname',t:'5. Een afname',p:'Een trui gaat van € 50 naar € 42. (42 − 50) : 50 × 100% = −16%. Het minteken betekent: afname. Je zegt: de prijs is <b>16,0% gedaald</b>.',b:{type:'strook',rijen:[rij('OUD',50,'€ 50'),rij('NIEUW',42,'€ 42')],verschil:'− 16,0%'}}]},
   {n:'Factor en terugrekenen',w:[
-    {t:'1. Van procent naar factor',p:'Een prijs stijgt 12%. Je had 100%. Er komt 12% bij. Samen is dat 112%. Dat is × 1,12. Dit getal heet de <b>vermenigvuldigingsfactor</b>.',b:{type:'strook',rijen:[rij('OUD',100,'100%'),rij('NIEUW',112,'112%')],factor:'× 1,12'}},
-    {t:'2. NIEUW uitrekenen',p:'Een fiets kost € 250 en wordt 12% duurder. NIEUW = factor × OUD = 1,12 × 250 = <b>€ 280</b>.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
-    {t:'3. Een afname',p:'Bij 8% eraf houd je 100% − 8% = 92% over. De factor is 0,92. Een factor <b>kleiner dan 1</b> is een afname. 0,92 × 250 = € 230.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',230,'€ 230')],factor:'× 0,92'}},
-    {t:'4. Terug naar OUD',p:'Je weet NIEUW (€ 280) en de toename (12%). Deel dan door de factor: OUD = 280 : 1,12 = <b>€ 250</b>. Haal er niet 12% van 280 af. Die 12% hoort bij OUD.',b:{type:'strook',rijen:[rij('OUD',null),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
-    {t:'5. Twee veranderingen',p:'Eerst 20% erbij, daarna 50% erbij. Vermenigvuldig de factoren: 1,2 × 1,5 = 1,8. Samen is dat <b>80%</b> erbij, niet 70%.',b:{type:'strook',rijen:[rij('begin',100,'100%'),rij('na stap 1',120,'120%'),rij('na stap 2',180,'180%')],factor:'× 1,8'}}]},
+    {id:'naar-factor',t:'1. Van procent naar factor',p:'Een prijs stijgt 12%. Je had 100%. Er komt 12% bij. Samen is dat 112%. Dat is × 1,12. Dit getal heet de <b>vermenigvuldigingsfactor</b>.',b:{type:'strook',rijen:[rij('OUD',100,'100%'),rij('NIEUW',112,'112%')],factor:'× 1,12'}},
+    {id:'nieuw',t:'2. NIEUW uitrekenen',p:'Een fiets kost € 250 en wordt 12% duurder. NIEUW = factor × OUD = 1,12 × 250 = <b>€ 280</b>.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
+    {id:'factor-afname',t:'3. Een afname',p:'Bij 8% eraf houd je 100% − 8% = 92% over. De factor is 0,92. Een factor <b>kleiner dan 1</b> is een afname. 0,92 × 250 = € 230.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',230,'€ 230')],factor:'× 0,92'}},
+    {id:'terug-oud',t:'4. Terug naar OUD',p:'Je weet NIEUW (€ 280) en de toename (12%). Deel dan door de factor: OUD = 280 : 1,12 = <b>€ 250</b>. Haal er niet 12% van 280 af. Die 12% hoort bij OUD.',b:{type:'strook',rijen:[rij('OUD',null),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
+    {id:'twee-veranderingen',t:'5. Twee veranderingen',p:'Eerst 20% erbij, daarna 50% erbij. Vermenigvuldig de factoren: 1,2 × 1,5 = 1,8. Samen is dat <b>80%</b> erbij, niet 70%.',b:{type:'strook',rijen:[rij('begin',100,'100%'),rij('na stap 1',120,'120%'),rij('na stap 2',180,'180%')],factor:'× 1,8'}}]},
   {n:'Schatten in een tabel',w:[
-    {t:'1. Wat staat er in de tabel?',p:'De tabel geeft het aantal leden van een club in vier jaren. Het jaar 2013 staat er niet in. Je kunt wel een schatting maken.',b:lijn({doel:2013})},
-    {t:'2. Kies twee waarnemingen',p:'2013 ligt tussen 2010 en 2018. Gebruik die twee jaren. In 8 jaar komen er 66 − 50 = 16 leden bij. Per jaar is dat 16 : 8 = 2.',b:lijn({doel:2013,paar:[1,2]})},
-    {t:'3. Interpoleren',p:'2013 is 3 jaar na 2010. De schatting is 50 + 3 × 2 = <b>56 leden</b>. Een waarde tussen twee waarnemingen schatten heet <b>interpoleren</b>.',b:lijn({doel:2013,paar:[1,2],schatting:56})},
-    {t:'4. Extrapoleren',p:'2026 ligt buiten de tabel. Gebruik de laatste twee waarnemingen: 2018 en 2022. Per jaar komt er (70 − 66) : 4 = 1 lid bij. Schatting: 70 + 4 × 1 = <b>74</b>. Dit heet <b>extrapoleren</b>.',b:lijn({doel:2026,paar:[2,3],schatting:74})},
-    {t:'5. Wees voorzichtig',p:'Een schatting is geen meting. Je weet niet of het na 2022 zo doorgaat. Ook tussen twee waarnemingen kan het aantal op en neer gaan.',b:lijn({doel:2026,paar:[2,3],schatting:74})}]}];
+    {id:'tabel',t:'1. Wat staat er in de tabel?',p:'De tabel geeft het aantal leden van een club in vier jaren. Het jaar 2013 staat er niet in. Je kunt wel een schatting maken.',b:lijn({doel:2013})},
+    {id:'waarnemingen',t:'2. Kies twee waarnemingen',p:'2013 ligt tussen 2010 en 2018. Gebruik die twee jaren. In 8 jaar komen er 66 − 50 = 16 leden bij. Per jaar is dat 16 : 8 = 2.',b:lijn({doel:2013,paar:[1,2]})},
+    {id:'interpoleren',t:'3. Interpoleren',p:'2013 is 3 jaar na 2010. De schatting is 50 + 3 × 2 = <b>56 leden</b>. Een waarde tussen twee waarnemingen schatten heet <b>interpoleren</b>.',b:lijn({doel:2013,paar:[1,2],schatting:56})},
+    {id:'extrapoleren',t:'4. Extrapoleren',p:'2026 ligt buiten de tabel. Gebruik de laatste twee waarnemingen: 2018 en 2022. Per jaar komt er (70 − 66) : 4 = 1 lid bij. Schatting: 70 + 4 × 1 = <b>74</b>. Dit heet <b>extrapoleren</b>.',b:lijn({doel:2026,paar:[2,3],schatting:74})},
+    {id:'voorzichtig',t:'5. Wees voorzichtig',p:'Een schatting is geen meting. Je weet niet of het na 2022 zo doorgaat. Ook tussen twee waarnemingen kan het aantal op en neer gaan.',b:lijn({doel:2026,paar:[2,3],schatting:74})}]}];
 let U={v:0,s:0},speel=null;
 function stopSpeel(){if(speel!==null){klok?klok.clear(speel):clearTimeout(speel);speel=null;}}
+/* Hulpknoppen (gedeeld/uitleghulp.js), met de teksten uit uitleghulp.js. De twee vaste blokken onder de stappen hebben een eigen groep. */
+const hulp=(id,groep,titel,laatste)=>UitlegHulp.html(id,HULP_PROCENTEN,{groep,titel,laatste});
+function gaNaarStap(id){VOORBEELDEN.forEach((x,v)=>x.w.forEach((y,s)=>{if(y.id===id){stopSpeel();U={v,s};renderUitleg();}}));}
+document.addEventListener('click',e=>{if(speel!==null&&e.target.closest('.uh-knop'))stopSpeel();});   // wie hulp opent, wil lezen
 function renderUitleg(){
   const vb=VOORBEELDEN[U.v],w=vb.w[U.s],n=vb.w.length;
   beeld(w.b,w.t,vb.n);
@@ -340,6 +347,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Voorbeeld">${VOORBEELDEN.map((x,i)=>`<button type="button" class="chipbtn" data-vb="${i}" aria-pressed="${i===U.v}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${U.s+1} van ${n}<span class="wdots">${vb.w.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<U.s?'done':''} ${i===U.s?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${hulp(w.id,'stap',w.t,U.v===VOORBEELDEN.length-1&&U.s===n-1)}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.s===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.s===n-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card uitleg"><h2>Formules op een rij</h2>
       <table><thead><tr><th>Vraag</th><th>Berekening</th></tr></thead><tbody>
@@ -355,10 +363,10 @@ function renderUitleg(){
     <section class="card"><div class="kop"><h2>Procent of procentpunt?</h2>
       <details class="info"><summary aria-label="Waarom twee woorden?"><span aria-hidden="true">?</span></summary><div><p>Zegt iemand “het aandeel steeg met 5%”, dan weet je niet wat hij bedoelt. Met het woord procentpunt is het duidelijk.</p></div></details></div>
       <p>Een aandeel gaat van 20% naar 25%. Het verschil tussen de percentages is 5. Dat is <b>5 procentpunt</b>.</p>
-      <p>In procenten is de toename groter: 5 : 20 × 100% = <b>25%</b>. Je deelt door het oude percentage.</p></section>
+      <p>In procenten is de toename groter: 5 : 20 × 100% = <b>25%</b>. Je deelt door het oude percentage.</p>${hulp('kaart-procentpunt','procentpunt')}</section>
     <section class="card"><h2>Promille en verhoudingen</h2>
       <p>Promille (‰) betekent <b>per duizend</b>. 3‰ van 12 000 = 0,003 × 12 000 = <b>36</b>. Hoeveel promille: deel : geheel × 1000‰.</p>
-      <p>Verdelen in de verhouding 2 : 3 betekent: <b>5 gelijke delen</b>. € 100 in 2 : 3 geeft € 40 en € 60. Bij een recept reken je eerst uit hoeveel er nodig is voor één persoon.</p></section>
+      <p>Verdelen in de verhouding 2 : 3 betekent: <b>5 gelijke delen</b>. € 100 in 2 : 3 geeft € 40 en € 60. Bij een recept reken je eerst uit hoeveel er nodig is voor één persoon.</p>${hulp('kaart-verhouding','verhouding')}</section>
     <section class="card uitleg"><h2>Vuistregels</h2>
       <ol><li>Geef procenten op één decimaal.</li><li>Rond tussendoor niet af. Rond alleen je eindantwoord af.</li><li>Kijk bij een tabel naar de getallen. Rond je schatting net zo af.</li></ol>
       <h3>Welk diagram past?</h3>
@@ -371,12 +379,14 @@ function renderUitleg(){
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ga(U.v,+b.dataset.w);$(`[data-w="${U.s}"]`).focus();});
   $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{ga(+b.dataset.vb,0);$(`[data-vb="${U.v}"]`).focus();});
   $('#wspeel').onclick=()=>{stopSpeel();ga(U.v,0);const door=()=>{if(U.s<VOORBEELDEN[U.v].w.length-1)speel=(klok?klok.timeout:setTimeout)(()=>{speel=null;ga(U.v,U.s+1,true);door();},4500);};door();};
+  UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
   if(e.key==='ArrowRight'&&U.s<VOORBEELDEN[U.v].w.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&U.s>0)$('#wvor').click();});
 if(klok)klok.restart=()=>{if(TAB==='uitleg')$('#wspeel')?.click();};
 
-kiesTab(TAB);
+{const terug=UitlegHulp.hervat();kiesTab(terug?'uitleg':TAB);
+  if(terug){gaNaarStap(terug);if(terug.startsWith('kaart-'))document.querySelector(`[data-uh="${terug}"]`)?.scrollIntoView({block:'center'});}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
