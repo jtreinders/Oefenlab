@@ -8,9 +8,9 @@ export default {
   uitleg: 'Ga je naar een kleinere maat? Dan vermenigvuldig je: het getal wordt groter. Ga je naar een grotere maat? Dan deel je: het getal wordt kleiner. Tel hoeveel stappen je zet. Elke stap is × 10 of : 10. Reken eerst alles om naar dezelfde maat voordat je optelt of vergelijkt.',
   voorbeeld: 'Vergelijk 16 dm met 80 cm. Hoeveel cm is de eerste maat langer?',
   stappen: [
-   'Van dm naar cm is één stap naar een kleinere maat: × 10.',
-   '16 dm = 160 cm.',
-   '160 cm − 80 cm = 80 cm.'
+   'Van dm naar cm is één stap naar een kleinere maat. In 1 dm passen 10 cm. Dus × 10.',
+   '16 dm = 16 × 10 = 160 cm.',
+   'Nu staan beide maten in cm. 160 cm − 80 cm = 80 cm.'
   ],
   valkuil: 'Krijg je 1,6 cm? Dan heb je gedeeld in plaats van vermenigvuldigd. Een kleinere maat geeft een groter getal.',
   oefenen: 'Je vergelijkt twee maten of telt ze op en geeft het antwoord in de gevraagde maat. Soms verbeter je het antwoord van een leerling. Op hogere niveaus reken je van m naar km.',
@@ -23,8 +23,8 @@ export default {
   uitleg: 'Bij massa zit tussen ton, kg, g en mg steeds × 1000. Naar een kleinere maat vermenigvuldig je met 1000. Naar een grotere maat deel je door 1000. Maak de maten eerst gelijk voordat je rekent.',
   voorbeeld: 'Vergelijk 16 g met 8000 mg. Hoeveel mg is de eerste maat zwaarder?',
   stappen: [
-   'Van g naar mg is × 1000.',
-   '16 g = 16 000 mg.',
+   'Van g naar mg is × 1000. In 1 gram zitten 10 keer 100 mg.',
+   '16 g = 16 × 1000 = 16 000 mg.',
    '16 000 mg − 8000 mg = 8000 mg.'
   ],
   valkuil: 'Bij massa is de stap 1000, niet 10. En naar een kleinere maat wordt het getal groter. 0,016 mg is dus fout.',
@@ -38,9 +38,9 @@ export default {
   uitleg: 'Naar een kleinere maat vermenigvuldig je met 10 per stap. Naar een grotere maat deel je door 10 per stap. Maak beide maten gelijk voordat je optelt of vergelijkt.',
   voorbeeld: 'Tel 5,3 dl en 0,3975 l op. Hoeveel liter is dat?',
   stappen: [
-   'Van dl naar l is één stap naar een grotere maat: : 10.',
-   '5,3 dl = 0,53 l.',
-   '0,53 l + 0,3975 l = 0,9275 l.'
+   'Van dl naar l is één stap naar een grotere maat. In 1 liter passen 10 dl. Dus : 10.',
+   '5,3 dl = 0,53 l. Dat is iets meer dan een halve liter.',
+   'Schenk ze bij elkaar: 0,53 l + 0,3975 l = 0,9275 l.'
   ],
   valkuil: '5,3 dl is geen 53 l. Een deciliter is kleiner dan een liter, dus in liters wordt het getal kleiner.',
   oefenen: 'Je vergelijkt of telt hoeveelheden op in de gevraagde maat, of je verbetert een fout antwoord.',
@@ -53,8 +53,8 @@ export default {
   uitleg: 'Bij oppervlaktematen zit tussen twee buren steeds × 100, niet × 10. Dat komt doordat je in twee richtingen rekent. Naar een kleinere maat vermenigvuldig je met 100 per stap. Een hectare (ha) is 10 000 m².',
   voorbeeld: 'Vergelijk 16 dm² met 800 cm². Hoeveel cm² is de eerste maat groter?',
   stappen: [
-   'Van dm² naar cm² is één stap: × 100.',
-   '16 dm² = 1600 cm².',
+   'In 1 dm² passen 10 rijen van 10 vierkantjes. Van dm² naar cm² is dus × 100.',
+   '16 dm² = 16 × 100 = 1600 cm².',
    '1600 cm² − 800 cm² = 800 cm².'
   ],
   valkuil: 'Gebruik geen × 10 bij vierkante maten. 16 dm² is niet 160 cm².',
@@ -68,9 +68,9 @@ export default {
   uitleg: 'Onthoud drie bruggen: 1 dm³ = 1 l, 1 cm³ = 1 ml en 1 m³ = 1000 l. Tussen twee kubieke maten zit × 1000, want je rekent in drie richtingen.',
   voorbeeld: 'Vergelijk 16 cm³ met 8 ml. Hoeveel ml is de eerste maat meer?',
   stappen: [
-   '1 cm³ = 1 ml, dus 16 cm³ = 16 ml.',
-   '16 ml − 8 ml = 8 ml.',
-   'Het verschil is 8 ml.'
+   'Een blokje van 1 cm³ gevuld met water is precies 1 ml.',
+   'Giet de 16 blokjes in een maatglas: 16 cm³ = 16 ml.',
+   'Vergelijk: 16 ml − 8 ml = 8 ml. Het verschil is 8 ml.'
   ],
   valkuil: 'Een kubieke centimeter is geen liter. 5,3 cm³ is 5,3 ml = 0,0053 l, en geen 5300 l.',
   oefenen: 'Je vergelijkt of telt hoeveelheden in kubieke maten en liters op, of je verbetert een fout antwoord.',
@@ -190,8 +190,8 @@ export default {
   uitleg: 'De kleine wijzer wijst de uren aan, de grote wijzer de minuten. Elk getal op de klok staat voor 5 minuten. Is het na één uur \'s middags? Tel dan 12 op bij het uur op de klok. Tussen 12 en 1 uur \'s middags schrijf je 12, tussen middernacht en 1 uur \'s nachts 00.',
   voorbeeld: 'De klok wijst kwart over drie aan. Het is middag. Hoe schrijf je dat?',
   stappen: [
-   'Kwart over drie is 3 uur en 15 minuten.',
-   'Het is middag: 3 + 12 = 15.',
+   'De kleine wijzer staat net voorbij de 3. De grote wijzer staat op 3 keer 5 minuten. Het is 3 uur en 15 minuten.',
+   'Het is middag. De dag is al over de helft: 3 + 12 = 15.',
    'Je schrijft 15:15.'
   ],
   valkuil: 'Verwissel de wijzers niet. En \'s nachts kort na twaalven schrijf je 00:20, niet 12:20.',
@@ -205,9 +205,10 @@ export default {
   uitleg: 'Bereken een tijdsduur in sprongen. Spring eerst naar het volgende hele uur, dan in hele uren, en dan naar de eindtijd. Tel de sprongen op. Voor een eindtijd tel je de duur in dezelfde sprongen op bij de begintijd.',
   voorbeeld: 'Start 12:41, einde 15:14. Hoeveel minuten duurt dit?',
   stappen: [
-   'Van 12:41 naar 13:00 is 19 minuten.',
-   'Van 13:00 naar 15:00 is 2 uur = 120 minuten. Van 15:00 naar 15:14 is 14 minuten.',
-   '19 + 120 + 14 = 153 minuten.'
+   'Spring naar het volgende hele uur. Van 12:41 naar 13:00 is 19 minuten.',
+   'Spring in hele uren. Van 13:00 naar 15:00 is 2 uur = 120 minuten.',
+   'Spring naar de eindtijd. Van 15:00 naar 15:14 is 14 minuten.',
+   'Tel op: 19 + 120 + 14 = 153 minuten.'
   ],
   valkuil: 'Trek de tijden niet af als kommagetallen. 15,14 − 12,41 = 2,73 klopt niet, want een uur heeft 60 minuten.',
   oefenen: 'Je berekent een tijdsduur, of je kiest de eindtijd bij een begintijd en een duur. Soms gaat het over middernacht heen.',
@@ -220,9 +221,9 @@ export default {
   uitleg: 'Tel bij de kalender de dagen één voor één door en let op het einde van de maand. Bij een dienstregeling kies je de eerste rit die vertrekt nadat jij klaar bent, en die op tijd aankomt.',
   voorbeeld: 'Vandaag is het zondag 27 februari 2028. Welke datum en weekdag is het over 5 dagen?',
   stappen: [
-   '2028 is een schrikkeljaar. Februari heeft dan 29 dagen.',
-   'Tel door: 28 feb, 29 feb, 1 maart, 2 maart, 3 maart.',
-   'Over 5 dagen is het 3 maart. Zondag + 5 dagen is vrijdag.'
+   '2028 is een schrikkeljaar. Februari heeft dan 29 dagen. Na 28 februari komt dus nog een dag.',
+   'Tel 5 dagen door: 28 feb, 29 feb, 1 maart, 2 maart, 3 maart.',
+   'Over 5 dagen is het 3 maart. Kijk boven de kolom: het is een vrijdag.'
   ],
   valkuil: 'Vergeet niet hoeveel dagen een maand heeft. Na 28 februari komt in een schrikkeljaar nog 29 februari.',
   oefenen: 'Je zoekt een weekdag of datum op de kalender, of je kiest de eerste passende rit uit een dienstregeling.',

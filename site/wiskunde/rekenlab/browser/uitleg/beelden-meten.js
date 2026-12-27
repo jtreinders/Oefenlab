@@ -35,30 +35,7 @@ const drie = [[180,200],[380,200],[233,53]];
 export default {
  // ---- Meten en eenheden ----
  // ---- Maten omrekenen ----
- 'rk.m.003': omreken('dm', 'cm', '10', '16', '160', 'één stap kleiner, × 10', '160 cm − 80 cm = 80 cm'),
- 'rk.m.004': omreken('g', 'mg', '1000', '16', '16 000', '× 1000', '16 000 mg − 8000 mg = 8000 mg'),
- 'rk.m.005': omreken('dl', 'l', '0,1', '5,3', '0,53', 'één stap groter, : 10', '0,53 l + 0,3975 l = 0,9275 l'),
- 'rk.m.006': omreken('dm²', 'cm²', '100', '16', '1600', 'bij oppervlakte × 100', '1600 cm² − 800 cm² = 800 cm²'),
- 'rk.m.007': omreken('cm³', 'ml', '1', '16', '16', '1 cm³ = 1 ml', '16 ml − 8 ml = 8 ml'),
  // ---- Tijd en kalender ----
- 'rk.m.020': [
-  {items:[tekst('v','Hoe laat is het?'), klok, wijzers]},
-  {items:[tekst('v','Kwart over drie: 3 uur en 15 minuten'), klok, wijzers, {soort:'tekst', id:'t', x:420, y:140, t:'3:15', grootte:44, vet:true}]},
-  {items:[tekst('v','Het is middag: 3 + 12 = 15'), klok, wijzers, {soort:'tekst', id:'t', x:420, y:140, t:'3 + 12 = 15', grootte:34, vet:true}]},
-  {items:[tekst('v','Je schrijft 15:15'), klok, wijzers, {soort:'tekst', id:'t', x:420, y:140, t:'15:15', grootte:44, vet:true, nadruk:true}]}
- ],
- 'rk.m.021': [
-  {items:[tekst('v','Van 12:41 tot 15:14'), lijn('l',{min:30,max:210,stappen:6,labels:[{v:60,t:'13:00'},{v:120,t:'14:00'},{v:180,t:'15:00'}],punten:[{v:41,t:'12:41'},{v:194,t:'15:14'}]})]},
-  {items:[tekst('v','Naar het hele uur: 19 minuten'), lijn('l',{min:30,max:210,stappen:6,labels:[{v:60,t:'13:00'},{v:120,t:'14:00'},{v:180,t:'15:00'}],punten:[{v:41,t:'12:41'},{v:194,t:'15:14'}],sprongen:[{van:41,naar:60,aantal:1,t:'19'}]})]},
-  {items:[tekst('v','Dan 120 minuten en nog 14'), lijn('l',{min:30,max:210,stappen:6,labels:[{v:60,t:'13:00'},{v:120,t:'14:00'},{v:180,t:'15:00'}],punten:[{v:41,t:'12:41'},{v:194,t:'15:14'}],sprongen:[{van:41,naar:60,aantal:1,t:'19'},{van:60,naar:180,aantal:1,t:'120'},{van:180,naar:194,aantal:1,t:'14'}]})]},
-  {items:[tekst('v','19 + 120 + 14 = 153 minuten'), lijn('l',{min:30,max:210,stappen:6,labels:[{v:60,t:'13:00'},{v:120,t:'14:00'},{v:180,t:'15:00'}],punten:[{v:41,t:'12:41'},{v:194,t:'15:14'}],sprongen:[{van:41,naar:194,aantal:1,t:'153 minuten'}]})]}
- ],
- 'rk.m.022': [
-  {items:[tekst('v','Zondag 27 februari 2028. Over 5 dagen?'), tabel(['datum','dag'], dagen.slice(0, 1), {x:24, cel:76})]},
-  {items:[tekst('v','2028 is een schrikkeljaar: 29 februari'), tabel(['datum','dag'], dagen.slice(0, 3), {x:24, cel:76, nadruk:2})]},
-  {items:[tekst('v','Tel 5 dagen door'), tabel(['datum','dag'], dagen, {x:24, cel:76, pijlen:[{van:0,naar:1,t:'+1'},{van:1,naar:2,t:'+1'},{van:2,naar:3,t:'+1'},{van:3,naar:4,t:'+1'},{van:4,naar:5,t:'+1'}]})]},
-  {items:[tekst('v','Over 5 dagen: vrijdag 3 maart'), tabel(['datum','dag'], dagen, {x:24, cel:76, nadruk:5})]}
- ],
  // ---- Omtrek en oppervlakte ----
  'rk.m.011': [
   {items:[tekst('v','Omtrek 38 cm, lengte 11 cm'), r11([L(168, 52, '11 cm'), L(282, 130, '?')])]},

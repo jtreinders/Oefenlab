@@ -200,6 +200,23 @@ test('snelheid, geld en schaal: lengtes, munten en blokken kloppen', () => {
  assert.deepEqual([1, 2].map(i => n(A('rk-speelgoedauto')[i], /^a\d/)), [50, 50]); assert.equal(n(A('rk-tegelfactor')[3], /^t\d/), 16); assert.equal(n(A('rk-festivalmunten')[3], /^e\d/), 12);
 });
 
+test('maten en tijd: blokjes, peilen en wijzers kloppen', () => {
+ const n = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst').length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id), gelijk = (a, b, naam) => assert.ok(Math.abs(a - b) < 1e-6, `${naam}: ${a} is niet ${b}`);
+ const som = (s, begin) => s.items.filter(it => begin.test(it.id) && it.soort === 'stuk').reduce((t, it) => t + Number(it.t), 0);
+ assert.equal(som(B('rk.m.003')[2], /^d\d/), 160); assert.equal(som(B('rk.m.003')[3], /^c\d/), 80); assert.equal(som(B('rk.m.004')[1], /^h\d/), 1000); assert.equal(som(B('rk.m.004')[2], /^g\d/), 16000);
+ const v = B('rk.m.005')[3]; gelijk(item(v, 'a').v + item(v, 'bij').h / item(v, 'a').h, .9275, 'liter');
+ assert.equal(n(B('rk.m.006')[1], /^c\d/), 100); assert.equal(som(B('rk.m.006')[2], /^d\d/), 1600); assert.equal(som(B('rk.m.006')[3], /^o\d/), 800);
+ assert.equal(n(B('rk.m.007')[0], /^k\d/), 16); gelijk(item(B('rk.m.007')[3], 'h').v / item(B('rk.m.007')[3], 'g').v, 2, 'ml');
+ // Wijzers: de hoek in graden vanaf de 12, met de klok mee.
+ const hoek = (s, id) => { const l = item(s, id); return Math.round(((Math.atan2(l.x2 - l.x1, l.y1 - l.y2) * 180 / Math.PI + 360) % 360) * 10) / 10; };
+ assert.deepEqual([hoek(B('rk.m.020')[0], 'klku'), hoek(B('rk.m.020')[0], 'klkm')], [97.5, 90]);
+ assert.deepEqual(A('rk-lesuur').map(s => hoek(s, 'klkm')), [300, 300, 0, 120]); A('rk-rondjes').forEach(s => assert.equal(hoek(s, 'klku'), 240));
+ const L = B('rk.m.021')[4], px = (item(L, 'h2').x2 - item(L, 'h2').x1) / 120, duur = id => (item(L, id).x2 - item(L, id).x1) / px; gelijk(duur('h1'), 19, 'sprong 1'); gelijk(duur('h3'), 14, 'sprong 3');
+ B('rk.m.022').forEach(s => assert.deepEqual(s.items.filter(it => /^c1-/.test(it.id)).map(it => it.t), ['28', '29', '1', '2', '3', '4', '5']));
+ assert.equal(new Date(Date.UTC(2028, 1, 27)).getUTCDay(), 0); assert.equal(new Date(Date.UTC(2028, 1, 32)).getUTCDate(), 3);
+ assert.deepEqual([2, 3].map(i => n(A('rk-plaatsje')[i], /^t\d/)), [100, 100]); assert.equal(n(A('rk-meetstokken')[2], /^d\d/), 30); assert.equal(n(A('rk-literpak')[1], /^l\d/), 10); assert.deepEqual([1, 2].map(i => [n(A('rk-pannetje')[i], /^b\d/), item(A('rk-pannetje')[i], 'pan').v]), [[10, 1], [4, .4]]);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

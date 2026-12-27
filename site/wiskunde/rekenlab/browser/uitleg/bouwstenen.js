@@ -85,6 +85,13 @@ export function tabel(id, x, y, rijen, {kop = 44, cel = 48, h = 34, letter = 18,
 /** Een fiche op (x, y). */
 export const stip = (id, x, y, extra = {}) => ({soort:'fiche', id, x, y, straal:9, kleur:1, ...extra});
 
+/** Klok met middelpunt (cx, cy): uren in kleur 1, minuten in kleur 2. */
+export function klok(cx, cy, r, uur, min){
+ const p = (g, l) => [cx + l * Math.sin(g * Math.PI / 180), cy - l * Math.cos(g * Math.PI / 180)], wijzer = (id, g, l, extra) => { const [x2, y2] = p(g, l); return {soort:'lijn', id, x1:cx, y1:cy, x2, y2, ...extra}; };
+ return [{soort:'cirkel', id:'klk', cx, cy, straal:r, vul:false}, ...reeks(12).map(i => { const [x, y] = p((i + 1) * 30, r - 15); return tekst('klk' + (i + 1), x, y + 6, String(i + 1), {grootte:17, vet:false}); }),
+  wijzer('klku', (uur % 12) * 30 + min / 2, r * .48, {dik:7}), wijzer('klkm', min * 6, r * .7, {dik:5, tint:2}), stip('klkp', cx, cy, {straal:4})];
+}
+
 // ---- animatie onder de knop ----
 const STAP = 4200;       // ms per scène
 const STIL = .5;         // eerste deel van een scène staat het beeld stil, daarna volgt de overgang
