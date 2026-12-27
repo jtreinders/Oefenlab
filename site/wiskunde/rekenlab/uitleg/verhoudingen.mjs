@@ -142,9 +142,10 @@ export default {
   uitleg: 'Een percentage zegt hoeveel honderdsten je neemt van de referentie. De referentie is het geheel en telt als 100%. Minder dan 100% is minder dan het geheel. Meer dan 100% is meer dan het geheel.',
   voorbeeld: 'Een zak met 60 knikkers is de referentie. Wat betekent 75%?',
   stappen: [
-   '75% is 75/100 deel van de zak.',
-   '75/100 = 3/4. Je neemt dus 3 van de 4 gelijke delen.',
-   '75% is minder dan 100%, dus minder dan de hele zak. Het is niet 75 knikkers.'
+   'Verdeel het geheel in 100 gelijke delen. Elk deel is 1%.',
+   '75% zijn 75 van de 100 delen.',
+   '75/100 = 3/4. Dat zijn 3 van de 4 gelijke stukken.',
+   'Doe dat met de 60 knikkers. 75% is 3 van de 4 groepjes. Dat zijn 45 knikkers, geen 75.'
   ],
   valkuil: '75% is alleen 75 stuks als de referentie precies 100 stuks is. Kijk altijd eerst wat het geheel is.',
   oefenen: 'Je kiest welke betekenis bij een percentage past. Je rekent hier niet uit hoeveel het is. Op hogere niveaus is het percentage groter dan 100%, of staat er een tweede hoeveelheid die niet de referentie is.',
@@ -157,9 +158,11 @@ export default {
   uitleg: 'Een deel van een geheel kun je op vier manieren schrijven: als breuk, kommagetal, percentage en verhouding. Begin bij de breuk deel/geheel. Maak er honderdsten van. Dan lees je het kommagetal en het percentage af. Let op of de verhouding deel : geheel is of deel : rest.',
   voorbeeld: 'Een strook heeft 40 gelijke vakjes. Er zijn 17 vakjes gekleurd. Schrijf dit deel op vier manieren.',
   stappen: [
-   'Breuk: 17 van de 40, dus 17/40.',
-   'Maak er honderdsten van. 40 × 2,5 = 100, dus 17 × 2,5 = 42,5. Je krijgt 42,5/100 = 0,425 = 42,5%.',
-   'Verhouding deel : geheel = 17 : 40. Gekleurd : niet gekleurd = 17 : 23.'
+   'Breuk: 17 van de 40 vakjes zijn gekleurd. Dat is 17/40.',
+   'Maak er honderdsten van. 40 × 2,5 = 100, dus 17 × 2,5 = 42,5.',
+   '42,5 van de 100 is 0,425. Dat is 42,5%.',
+   'Verhouding deel : geheel. Neem alle 40 vakjes: 17 : 40.',
+   'Verhouding gekleurd : niet gekleurd. Haal de twee delen uit elkaar: 17 : 23.'
   ],
   valkuil: 'Haal deel : geheel en deel : rest niet door elkaar. 17 : 23 is gekleurd tegenover niet gekleurd. Als breuk van het geheel hoort daar 17/40 bij, niet 17/23.',
   oefenen: 'Je vult de ontbrekende vormen in, of je kiest welke vier vormen bij elkaar horen. Op hogere niveaus is de gegeven verhouding niet vereenvoudigd, zoals 34 : 80. Ook kan het deel groter zijn dan het geheel.',
@@ -172,9 +175,11 @@ export default {
   uitleg: 'Zoek eerst de referentie: dat is 100%. Bereken 1% door te delen door 100. Vermenigvuldig dan met het percentage. Bij handige percentages kan het sneller: 50% is de helft, 25% is een kwart.',
   voorbeeld: 'Een schoolbudget is 1040 euro. Hoeveel euro is 75% daarvan?',
   stappen: [
-   'De referentie is 1040 euro. Dat is 100%.',
-   '1% is 1040 : 100 = 10,40 euro. 75% is 75 × 10,40 = 780 euro.',
-   'Het kan ook sneller. 75% = 3/4. 1040 : 4 = 260 en 3 × 260 = 780 euro.'
+   'Het hele budget is 100%. Verdeel het in 100 gelijke hokjes.',
+   'Eén hokje is 1%. Dat is 1040 : 100 = 10,40 euro.',
+   'Neem 75 hokjes. 75 × 10,40 = 780 euro.',
+   'Het kan ook sneller. 75% = 3/4. Verdeel het budget in 4 stukken: 1040 : 4 = 260.',
+   'Neem 3 van de 4 stukken: 3 × 260 = 780 euro.'
   ],
   valkuil: 'Gebruik geen getal dat niet bij de referentie hoort. Staat er nog een losse voorraad in de opgave? Die laat je weg als die niet 100% is.',
   oefenen: 'Je rekent een percentage uit, of je kiest welke berekening en welke basis kloppen. Op hogere niveaus is het percentage een breuk, zoals 125/2%, of staan er getallen in de tekst die je niet nodig hebt.',
@@ -187,8 +192,9 @@ export default {
   uitleg: 'Deel het stuk door het geheel. Dan krijg je een kommagetal. Vermenigvuldig met 100 om het percentage te krijgen. Het geheel is altijd de referentie: dat is 100%.',
   voorbeeld: 'Van een budget van 1040 euro is 780 euro uitgegeven. Welk percentage is dat?',
   stappen: [
+   'Zoek het geheel. Het hele budget is 1040 euro. Dat is 100%.',
    'Deel het deel door het geheel. 780 : 1040 = 0,75.',
-   '0,75 × 100 = 75. Er is 75% uitgegeven.',
+   '0,75 is 75 van de 100. 0,75 × 100 = 75. Er is 75% uitgegeven.',
    'Controleer: 75% van 1040 euro is 780 euro. Dat klopt.'
   ],
   valkuil: 'Deel niet het geheel door het deel. 1040 : 780 ≈ 1,33 geeft 133%. Dat is te veel: een deel is kleiner dan het geheel.',
@@ -202,9 +208,11 @@ export default {
   uitleg: 'Je weet hoeveel een percentage is, maar niet het geheel. Deel het bekende stuk door het percentage. Dan heb je 1%. Vermenigvuldig met 100. Dan heb je het geheel.',
   voorbeeld: '75% van een budget is 780 euro. Hoe groot is het hele budget?',
   stappen: [
-   '75% is 780 euro.',
-   '1% is 780 : 75 = 10,40 euro.',
-   '100% is 100 × 10,40 = 1040 euro. Controle: 75% van 1040 is 780.'
+   '75% zijn 75 hokjes. Samen zijn ze 780 euro.',
+   'Eén hokje is 1%. Dat is 780 : 75 = 10,40 euro.',
+   'Het geheel heeft 100 hokjes. Vul de rest aan.',
+   '100 × 10,40 = 1040 euro. Dat is het hele budget.',
+   'Controle: 75% is 3 van de 4 stukken. 3 × 260 = 780. Dat klopt.'
   ],
   valkuil: 'Tel niet 25% van 780 op bij 780. Dan krijg je 975 euro, maar 25% van 780 is niet hetzelfde als 25% van het geheel. Reken altijd eerst terug naar 1%.',
   oefenen: 'Je rekent het geheel uit, of je kiest welke berekening klopt. Op hogere niveaus is het percentage een breuk, of staan er getallen die niet bij het geheel horen.',

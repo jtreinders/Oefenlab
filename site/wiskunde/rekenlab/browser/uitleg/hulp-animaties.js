@@ -2,26 +2,11 @@
 // Animaties onder de knop "Ik snap het nog niet" in Rekenen (besluit JT 27-12-2026).
 // Een ander beeld dan in de stappenspeler, met eigen getallen. In de hulptekst: <div data-uh-anim="naam"></div>.
 // Elke animatie is een lijst scènes met een korte zin. Afspelen, pauze, opnieuw en stil bij "minder beweging"
-// regelt gedeeld/uitleghulp.js; hulpknop.js meldt de animaties daar aan.
-import {tekenScene, mengScenes} from './beelden.js';
-import {MAAT, reeks, beurt, tekst, breuk, deel, delen, sneden, tel} from './bouwstenen.js';
-
-const STAP = 4200;       // ms per scène
-const STIL = .5;         // eerste deel van een scène staat het beeld stil, daarna volgt de overgang
-
-/** Maakt van scènes [{tekst, items}] een animatie voor UitlegHulp. Fase k toont precies scène k. */
-export function animatie(naam, scenes, {maat = MAAT, stap = STAP} = {}){
- const n = scenes.length;
- return {duur:(n - 1) * stap, fasen:n, naam, scenes, teken(t){
-  const p = Math.max(0, Math.min(1, t)) * (n - 1), i = Math.min(n - 1, Math.floor(p + 1e-9)), f = Math.max(0, p - i);
-  const bezig = i < n - 1 && f > STIL, q = bezig ? (f - STIL) / (1 - STIL) : 0;
-  const zacht = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
-  return {
-   svg:`<svg viewBox="0 0 ${maat.join(' ')}" aria-hidden="true">${tekenScene(bezig ? mengScenes(scenes[i], scenes[i + 1], zacht) : scenes[i])}</svg>`,
-   tekst:scenes[bezig ? i + 1 : i].tekst
-  };
- }};
-}
+// regelt gedeeld/uitleghulp.js; hulpknop.js meldt de animaties daar aan. Dit bestand bevat Breuken; de andere labs
+// hebben een eigen bestand hulp-animaties-<lab>.js, dat hier onderaan wordt samengevoegd.
+import {animatie, reeks, beurt, tekst, breuk, deel, delen, sneden, tel} from './bouwstenen.js';
+import HEEL from './hulp-animaties-heel.js';
+import PROCENT from './hulp-animaties-procent.js';
 
 const pizza = {cx:115, cy:120, straal:92};
 const S = [310, 114];                                 // plek van de som naast een pizza
@@ -140,6 +125,7 @@ const kwartier = animatie('Twee klokken: 1 heel uur en 3 kwartier. Samen zijn da
 ]);
 
 export const ANIMATIES = {
+ ...HEEL, ...PROCENT,
  'rk-opgegeten':opgegeten, 'rk-bril':bril, 'rk-reep-op-lijn':reepOpLijn, 'rk-drie-kinderen':drieKinderen, 'rk-doorsnijden':doorsnijden,
  'rk-plakken':plakken, 'rk-meer-mensen':meerMensen, 'rk-schatten':schatten, 'rk-kwartier':kwartier
 };

@@ -75,37 +75,7 @@ export default {
   {items:[tekst('v','24/40 = 3/5'), balk('a',1.1,'40 m',70), balk('b',.66,'24 m',130), breuk('f','3','5',{grootte:36})]},
   {items:[tekst('v','Terug van 24 naar 40: × 5/3'), balk('a',1.1,'40 m',70), balk('b',.66,'24 m',130), {soort:'pijl', id:'p', x1:262, y1:126, x2:388, y2:112, boog:-30, t:'× 5/3'}]}
  ],
- // ---- Procenten ----
- 'rk.v.009': [
-  {items:[tekst('v','Een zak met 60 knikkers is 100%'), dubbel({vul:1, boven:[pct(0),pct(100)], onder:[{v:0,t:'0'},{v:1,t:'60'}]})]},
-  {items:[tekst('v','75% = 75 honderdsten'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:1,t:'60'}]})]},
-  {items:[tekst('v','75/100 = 3/4'), dubbel({vul:.75, boven:[pct(0),pct(25),pct(50),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:1,t:'60'}]})]},
-  {items:[tekst('v','Minder dan het geheel, niet 75 knikkers'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'3/4 van de zak'},{v:1,t:'60'}]})]}
- ],
- 'rk.v.010': [
-  {items:[tekst('v','17 van de 40 vakjes'), strook('s',40,17,{x:80,b:440})]},
-  {items:[tekst('v','Breuk: 17/40'), strook('s',40,17,{x:80,b:440}), onder('a','17/40')]},
-  {items:[tekst('v','× 2,5: 42,5/100 = 0,425 = 42,5%'), dubbel({vul:.425, boven:[pct(0),pct(42.5),pct(100)], onder:[{v:0,t:'0'},{v:.425,t:'17'},{v:1,t:'40'}]})]},
-  {items:[tekst('v','deel : geheel = 17 : 40'), bord(['17/40 = 0,425 = 42,5%', ['deel : geheel = ','17 : 40',''], 'gekleurd : wit = 17 : 23'], 3, {grootte:24})]}
- ],
- 'rk.v.011': [
-  {items:[tekst('v','75% van 1040 euro'), dubbel({vul:0, boven:[pct(0),pct(100)], onder:[{v:0,t:'0'},{v:1,t:'1040'}]})]},
-  {items:[tekst('v','1% = 1040 : 100 = 10,40'), dubbel({vul:.01, boven:[pct(1),pct(100)], onder:[{v:.01,t:'10,40'},{v:1,t:'1040'}]})]},
-  {items:[tekst('v','75% = 75 × 10,40 = 780'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]})]},
-  {items:[tekst('v','Sneller: 75% = 3/4'), dubbel({vul:.75, boven:[pct(0),pct(25),pct(50),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.25,t:'260'},{v:.75,t:'780'},{v:1,t:'1040'}]})]}
- ],
- 'rk.v.012': [
-  {items:[tekst('v','780 van 1040 euro: hoeveel procent?'), dubbel({vul:.75, boven:[pct(0),{v:.75,t:'?%'},pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]})]},
-  {items:[tekst('v','Deel : geheel = 780 : 1040 = 0,75'), dubbel({vul:.75, boven:[pct(0),{v:.75,t:'?%'},pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]}), onder('a','780 : 1040 = 0,75')]},
-  {items:[tekst('v','0,75 × 100 = 75%'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]})]},
-  {items:[tekst('v','Controle: 75% van 1040 = 780'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]}), onder('a','klopt ✓')]}
- ],
- 'rk.v.013': [
-  {items:[tekst('v','75% is 780 euro. Wat is 100%?'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'?'}]})]},
-  {items:[tekst('v','75% = 780'), dubbel({vul:.75, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'?'}], markeerVan:0, markeerTot:.75})]},
-  {items:[tekst('v','1% = 780 : 75 = 10,40'), dubbel({vul:.01, boven:[pct(1),pct(75),pct(100)], onder:[{v:.01,t:'10,40'},{v:1,t:'?'}]})]},
-  {items:[tekst('v','100% = 100 × 10,40 = 1040'), dubbel({vul:1, boven:[pct(0),pct(75),pct(100)], onder:[{v:0,t:'0'},{v:.75,t:'780'},{v:1,t:'1040'}]})]}
- ],
+ // Procenten: zie beelden-procent.js.
  // ---- Procentuele verandering ----
  'rk.v.014': [
   {items:[tekst('v','19 200 euro stijgt met 37,5%'), balk('o',1,'oud: 100%',70)]},

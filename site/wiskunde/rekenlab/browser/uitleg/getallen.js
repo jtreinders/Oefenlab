@@ -22,9 +22,11 @@ export default {
   uitleg: 'De plek van een cijfer bepaalt hoeveel het waard is. Begin rechts bij de eenheden en ga dan naar de tientallen, honderdtallen en duizendtallen. Een lege plek krijgt een 0.',
   voorbeeld: 'Welk getal vormen 3 duizendtallen, 12 tientallen en 6 eenheden?',
   stappen: [
-   'Wissel 10 van de 12 tientallen in voor 1 honderdtal. Je houdt 2 tientallen over.',
-   'Lees de plaatsen van links naar rechts. Je hebt 3 duizendtallen, 1 honderdtal, 2 tientallen en 6 eenheden.',
-   'Tel de waarden op. 3000 + 100 + 20 + 6 = 3126. Het cijfer 2 is hier 20 waard.'
+   'Op elke plek past één cijfer. Je hebt 12 tientallen. Dat zijn er te veel.',
+   'Schuif 10 tientallen tegen elkaar. Samen zijn ze even groot als 1 honderdtal.',
+   'Wissel ze in: 1 honderdtal erbij. Je houdt 2 tientallen over.',
+   'Lees van links naar rechts: 3, 1, 2, 6. Het getal is 3126.',
+   'Controle: 3000 + 100 + 20 + 6 = 3126. Het cijfer 2 is hier 20 waard.'
   ],
   valkuil: 'Schrijf 12 niet als twee cijfers op de plek van de tientallen. Wissel eerst 10 tientallen om voor 1 honderdtal. Dan past op elke plek één cijfer.',
   oefenen: 'Begin met de waarde van cijfers in getallen met twee cijfers. Oefen daarna met samenstellen en splitsen. Geef losse waarden in de gevraagde volgorde. Op hogere niveaus wissel je ook plaatsen om bij grotere getallen.',
@@ -37,9 +39,11 @@ export default {
   uitleg: 'Zoek de gevraagde afrondplek. Kijk naar het cijfer direct rechts ervan. Bij 0 tot en met 4 blijft het cijfer op de afrondplek gelijk. Bij 5 tot en met 9 verhoog je het met 1. Maak de cijfers rechts van de afrondplek nul.',
   voorbeeld: 'Rond 2648 af op honderdtallen.',
   stappen: [
-   'Zoek de honderdtallen. Het cijfer op die plek is 6.',
-   'Kijk één plek naar rechts. De 4 zegt dat je naar beneden afrondt, dus de 6 blijft staan.',
-   'Vervang de 4 en de 8 door nullen. Afgerond wordt het 2600. Dat ligt 48 van 2648 af. Naar 2700 is het 52.'
+   'Zoek de honderdtallen. Daar staat een 6. Het wordt dus 2600 of 2700.',
+   'Kijk één plek naar rechts. Daar staat een 4.',
+   'Een 4 betekent: je bent nog niet op de helft. Het midden is 2650.',
+   'Naar 2600 is het 48. Naar 2700 is het 52. Dus 2600 is dichterbij.',
+   'De 6 blijft staan. De 4 en de 8 worden 0. Afgerond is het 2600.'
   ],
   valkuil: 'Wie eerst afrondt op tientallen, krijgt 2650 en daarna ten onrechte 2700. Kijk meteen in 2648 naar de 4 naast de honderdtallen. Precies halverwege, bij 2650 zelf, zou je wel naar boven afronden.',
   oefenen: 'Begin met tientallen en probeer daarna ook honderdtallen en grotere plaatsen. Typ de uitkomst of kies hem uit de opties. Wordt een 9 groter? Schrijf op die plek 0 en schuif 1 door naar links.',
@@ -204,8 +208,9 @@ export default {
   voorbeeld: 'In een rij liggen fiches: drie rondjes en twee vierkantjes. Hoeveel rondjes zie je?',
   stappen: [
    'Kijk alleen naar de rondjes. De vierkantjes tel je niet mee.',
-   'Wijs elk rondje één keer aan en tel: 1, 2, 3.',
-   'Het laatste getal is 3. Er zijn 3 rondjes. Zijn er geen rondjes? Dan is het antwoord 0.'
+   'Schuif elk rondje één keer opzij en tel: 1, 2, 3.',
+   'Het laatste getal is 3. Er zijn 3 rondjes.',
+   'Haal je alle rondjes weg? Dan is er niets meer. Het aantal is 0.'
   ],
   valkuil: 'Tel geen fiche twee keer en sla er geen over. Werk van links naar rechts en houd bij waar je bent.',
   oefenen: 'Je telt fiches, of je maakt zelf een verzameling met het gevraagde aantal. Op hogere niveaus tel je alleen één soort fiche.',
@@ -218,9 +223,11 @@ export default {
   uitleg: 'Een getalnaam lees je van groot naar klein. Bij getallen onder de honderd zeg je eerst de eenheden en daarna de tientallen: zevenentwintig is 7 en 20. Ontbreekt een plaats? Schrijf daar een 0.',
   voorbeeld: 'Schrijf in cijfers: tweeduizend vierhonderdvijf.',
   stappen: [
-   'Tweeduizend: 2 duizendtallen.',
-   'Vierhonderd: 4 honderdtallen. Vijf: 5 eenheden.',
-   'Er zijn geen tientallen. Daar komt een 0. Het getal is 2405.'
+   'Tweeduizend: zet een 2 bij de duizendtallen (D).',
+   'Vierhonderd: zet een 4 bij de honderdtallen (H).',
+   'Vijf: zet een 5 bij de eenheden (E).',
+   'Je hoort geen tientallen (T). Die plek blijft niet leeg: zet daar een 0.',
+   'Het getal is 2405. Controle: 2000 + 400 + 0 + 5.'
   ],
   valkuil: 'Schrijf niet 200045 of 20004005. Elke plaats krijgt één cijfer. Een lege plaats wordt 0.',
   oefenen: 'Je schrijft een getalnaam in cijfers, of je kiest de juiste getalnaam bij een getal. Op hogere niveaus zijn de getallen groter.',
@@ -233,9 +240,11 @@ export default {
   uitleg: 'Heeft een getal meer cijfers? Dan is het groter. Hebben de getallen evenveel cijfers? Vergelijk dan van links naar rechts. Het eerste cijfer dat verschilt, beslist.',
   voorbeeld: 'Vergelijk 5104 en 5041.',
   stappen: [
-   'Beide getallen hebben vier cijfers.',
-   'De duizendtallen zijn gelijk: 5 en 5. Bij de honderdtallen staat 1 tegenover 0.',
-   '1 is groter dan 0. Dus 5104 > 5041.'
+   'Tel de cijfers. Beide getallen hebben er vier.',
+   'Begin links. De duizendtallen zijn gelijk: 5 en 5.',
+   'Ga één plek naar rechts. Bij de honderdtallen staat 1 tegenover 0. Dit cijfer beslist.',
+   'De 4 tientallen van 5041 maken dat niet goed. 1 honderdtal is meer dan 4 tientallen.',
+   'Dus 5104 > 5041.'
   ],
   valkuil: 'Kijk niet naar het laatste cijfer. In 5041 staat een 4 achteraan, maar de honderdtallen beslissen eerder.',
   oefenen: 'Je vult <, > of = in, of je zet getallen van klein naar groot. Op hogere niveaus lijken de getallen veel op elkaar.',
@@ -249,8 +258,10 @@ export default {
   voorbeeld: 'Bij twee streepjes staan 6000 en 7000. Daartussen zitten 10 stappen. De pijl staat 9 stappen na 6000. Welk getal is dat?',
   stappen: [
    'Het verschil is 7000 − 6000 = 1000.',
+   'Tel de stappen tussen 6000 en 7000. Het zijn er 10.',
    'Eén stap is 1000 : 10 = 100.',
-   '9 stappen na 6000 is 6000 + 900 = 6900.'
+   'Spring vanaf 6000 steeds 100 verder, tot de pijl. Dat zijn 9 stappen.',
+   '9 stappen is 900. De pijl staat bij 6000 + 900 = 6900.'
   ],
   valkuil: 'Een stap is niet altijd 1. Reken eerst uit hoe groot één stap is.',
   oefenen: 'Je leest af welk getal bij een pijl hoort, of je vult een ontbrekend getal in. Op hogere niveaus is de stap 10, 100 of meer.',

@@ -48,6 +48,3 @@
 .stappenspeler .sb-vlak3{fill:#eef1fb}
 .stappenspeler path.sb-hulplijn{fill:none}
 .stappenspeler .sb-grafieklijn{fill:none;stroke:var(--vak);stroke-width:3;stroke-linejoin:round}
-/* Stilstaand beeld in een hulptekst (zie uitleg/hulp.mjs). */
-.hulp-plaat{display:block;width:100%;max-width:400px;height:auto}
-.hulp-plaat .sb-klein{font-size:22px}

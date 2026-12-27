@@ -3,6 +3,8 @@
 // Gebruikt door de stappenbeelden (beelden-breuken.js) en de animaties onder de knop (hulp-animaties.js).
 // De tekenfuncties staan in beelden.js. Hoe het moet: bronnen/uitleghulp/README.md, Animaties in Rekenen.
 
+import {tekenScene, mengScenes} from './beelden.js';
+
 export const MAAT = [400, 240];
 export const reeks = n => Array.from({length: n}, (_, i) => i);
 /** Deel van de overgang waarin nummer i van n aan de beurt is; van en tot begrenzen de hele groep. */
@@ -38,3 +40,31 @@ export const tel = (id, plek, n, aantal, {op = 0, van = 0, tot = 1, eerste = 1, 
  const [x, y] = midden(plek, i, n, op);
  return tekst(id + i, x, y, String(i + eerste), nieuw ? {fase:beurt(i, aantal, van, tot)} : {});
 });
+
+// ---- animatie onder de knop ----
+const STAP = 4200;       // ms per scène
+const STIL = .5;         // eerste deel van een scène staat het beeld stil, daarna volgt de overgang
+
+/** Maakt van scènes [{tekst, items}] een animatie voor UitlegHulp. Fase k toont precies scène k. */
+export function animatie(naam, scenes, {maat = MAAT, stap = STAP} = {}){
+ const n = scenes.length;
+ return {duur:(n - 1) * stap, fasen:n, naam, scenes, teken(t){
+  const p = Math.max(0, Math.min(1, t)) * (n - 1), i = Math.min(n - 1, Math.floor(p + 1e-9)), f = Math.max(0, p - i);
+  const bezig = i < n - 1 && f > STIL, q = bezig ? (f - STIL) / (1 - STIL) : 0;
+  const zacht = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+  return {
+   svg:`<svg viewBox="0 0 ${maat.join(' ')}" aria-hidden="true">${tekenScene(bezig ? mengScenes(scenes[i], scenes[i + 1], zacht) : scenes[i])}</svg>`,
+   tekst:scenes[bezig ? i + 1 : i].tekst
+  };
+ }};
+}
+
+// ---- honderdveld: 10 bij 10 hokjes, in vier kwarten van 25 ----
+export const VELD = {x:16, y:18, cel:19};
+/** Plek van hokje k (0-99). Hokje 0-24 is het eerste kwart, 25-49 het tweede, … gat: ruimte tussen de kwarten. */
+export function hokje(k, gat = 0, veld = VELD){
+ const q = Math.floor(k / 25), n = k % 25;
+ return {x:veld.x + (q % 2) * (5 * veld.cel + gat) + (n % 5) * veld.cel, y:veld.y + (q > 1 ? 1 : 0) * (5 * veld.cel + gat) + Math.floor(n / 5) * veld.cel, b:veld.cel, h:veld.cel};
+}
+/** Hokjes van tot (niet meegerekend) tot; f(k) geeft per hokje de extra's. */
+export const hokjes = (f = () => ({}), {van = 0, tot = 100, gat = 0} = {}) => reeks(tot - van).map(i => ({soort:'stuk', id:'h' + (van + i), ...hokje(van + i, gat), lijn:1, kleur:0, ...f(van + i)}));

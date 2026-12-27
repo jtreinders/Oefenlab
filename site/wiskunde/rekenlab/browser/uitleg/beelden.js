@@ -432,10 +432,41 @@ function graaf(it){
 const r2 = getal => Math.round(getal * 100) / 100;
 
 // Eén rechthoekig stuk. kleur: 0 = wit, 1 = vol. rand: 0 = geen lijn (het stuk zit nog vast aan de rest). wit: 0 = doorzichtig.
+// lijn: dikte van de rand (voor heel kleine stukjes). t: tekst in het stuk, met letter als grootte.
 function stuk(it){
- const {x=0,y=0,b=40,h=40,kleur=0,rand=1,wit=1,zicht=1} = it;
+ const {x=0,y=0,b=40,h=40,kleur=0,rand=1,wit=1,lijn=2,t='',letter=16,zicht=1} = it;
  const vak = `x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${r(h)}"`;
- return `<g opacity="${r2(zicht)}"><rect class="sb-leeg" ${vak} style="opacity:${r2(wit)}"/><rect class="sb-stukvul" ${vak} style="opacity:${r2(kleur)}"/><rect class="sb-rand" ${vak} style="opacity:${r2(rand)}"/></g>`;
+ return `<g opacity="${r2(zicht)}"><rect class="sb-leeg" ${vak} style="opacity:${r2(wit)}"/><rect class="sb-stukvul" ${vak} style="opacity:${r2(kleur)};stroke-width:${r2(Math.min(lijn, 2))}"/><rect class="sb-rand" ${vak} style="opacity:${r2(rand)};stroke-width:${r2(lijn)}"/>${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x + b / 2)}" y="${r(y + h / 2 + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
+}
+
+// Een fiche of knikker: rond, of vierkant met vierkant:1.
+function fiche(it){
+ const {x=0,y=0,straal=14,vierkant=0,kleur=0,t='',letter=16,zicht=1} = it;
+ const vorm = (klas, stijl = '') => vierkant ? `<rect class="${klas}" x="${r(x - straal)}" y="${r(y - straal)}" width="${r(2 * straal)}" height="${r(2 * straal)}"${stijl}/>` : `<circle class="${klas}" cx="${r(x)}" cy="${r(y)}" r="${r(straal)}"${stijl}/>`;
+ return `<g opacity="${r2(zicht)}">${vorm('sb-leeg')}${vorm('sb-stukvul', ` style="opacity:${r2(kleur)}"`)}${vorm('sb-rand')}${t === '' ? '' : `<text class="sb-tekst sb-vet" x="${r(x)}" y="${r(y + letter * .36)}" style="font-size:${letter}px" text-anchor="middle">${esc(t)}</text>`}</g>`;
+}
+
+// Een duizendblok: een vierkant met een dak en een zijkant.
+function kubus(it){
+ const {x=0,y=0,maat=54,diep=12,kleur=1,zicht=1} = it, a = r(maat), d = r(diep);
+ const vlakken = [`M${r(x)} ${r(y)}h${a}v${a}h${-a}z`, `M${r(x)} ${r(y)}l${d} ${-d}h${a}l${-d} ${d}z`, `M${r(x + maat)} ${r(y)}l${d} ${-d}v${a}l${-d} ${d}z`];
+ return `<g opacity="${r2(zicht)}">${vlakken.map(p => `<path class="sb-leeg" d="${p}"/><path class="sb-stukvul" d="${p}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${p}" stroke-linejoin="round"/>`).join('')}</g>`;
+}
+
+// Een getal dat meetelt terwijl het beeld beweegt: v loopt van de oude naar de nieuwe waarde.
+function getal(it){
+ const {x=0,y=0,v=0,dec=0,voor='',na='',grootte=22,anker='middle',nadruk=false,zicht=1} = it;
+ const kleinste = Math.pow(10, -dec) / 1000;
+ return tekst({x, y, grootte, anker, nadruk, vet:true, zicht, t:voor + (Math.floor((v + kleinste) * 10 ** dec) / 10 ** dec).toFixed(dec).replace('.', ',') + na});
+}
+
+// Een heuvel met een bal: v = 0 links beneden, .5 op de top, 1 rechts beneden.
+function heuvel(it){
+ const {x=30,y=170,b=340,h=90,v=.5,bal=1,zicht=1} = it;
+ const hoogte = q => y - h * (1 - Math.cos(2 * Math.PI * q)) / 2;
+ let d = ''; for(let k = 0; k <= 40; k++) d += `${k ? 'L' : 'M'}${r(x + b * k / 40)} ${r(hoogte(k / 40))}`;
+ const helling = -Math.PI * h / b * Math.sin(2 * Math.PI * v), lang = Math.hypot(1, helling);
+ return `<g opacity="${r2(zicht)}"><path class="sb-sprong" d="${d}"/>${bal ? `<circle class="sb-punt" cx="${r(x + b * v + 11 * helling / lang)}" cy="${r(hoogte(v) - 11 / lang)}" r="10"/>` : ''}</g>`;
 }
 
 // Eén punt van een taart, van hoek `van` tot `tot` (graden, 0 = boven). uit: zo ver schuift de punt naar buiten.
@@ -478,7 +509,7 @@ function poppetje(it){
  return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
 }
 
-export const bouwers = {stuk, taartpunt, snede, kader, springer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
+export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
@@ -509,7 +540,7 @@ const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...
 // begin:{...} waar een nieuw item begint (anders verschijnt het op zijn eigen plek).
 export function mengScenes(van, naar, t){
  // Oude tekst verdwijnt voordat nieuwe verschijnt; anders staan ze even door elkaar.
- const isTekst = it => it.soort === 'tekst' || it.soort === 'breuk';
+ const isTekst = it => it.soort === 'tekst' || it.soort === 'breuk' || it.soort === 'getal';
  const eigen = it => it.fase ? Math.max(0, Math.min(1, (t - it.fase[0]) / (it.fase[1] - it.fase[0]))) : t;
  const oud = new Map((van?.items || []).map(it => [it.id, it]));
  const items = [];
