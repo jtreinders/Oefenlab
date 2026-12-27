@@ -47,6 +47,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
 | Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
 | Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
+| Wiskunde (uitrol #2276, ronde 5): Geodriehoek, Oppervlakte, Statistiek, Kans | `site/wiskunde/<lab>-uitleghulp.js` (gewoon script, zet `HULP_…`) en `site/wiskunde/kanslab/uitleghulp.js`; de stappen staan in `STEPS`, `WALKS` of `lessons`. In `controle.mjs` één regel `wisLos(…)` |
+| Vlakke figuren (ronde 5) | Bron: `bronnen/vlakke-figuren/uitleghulp.js`, één bestand voor zeven pagina's; daarna `build_vf.py`. Onder een stuk uitlegtekst staat `<div data-hulp="vf-…">` (in `build_vf.py`), de stappen van de speler hebben een `id` in `vf1.js` t/m `vf4.js` |
+| Stelling van Pythagoras (ronde 5) | `hulp.js` in `bronnen/wiskundelab/labs/pythagoraslab/`, daarna `bouw.py`. Een lab dat de tekenhulp nodig heeft, zet `"scripts": ["uitlegbeeld.js"]` in `meta.json` |
 | Natuurkunde (uitrol #2276, ronde 4): Warmte, Magnetisme, Energie en vermogen, Bewegingsdiagrammen | `uitleghulp.js` in de map van het lab; de stappen staan in `WALK` in `index.html` (Bewegingsdiagrammen: `app.js`). In `controle.mjs` één regel `walk('Naam', 'pagina', 'hulpbestand')` |
 | Geluid | `site/natuurkunde/geluidlab-uitleghulp.js`; de stappen staan in `WALK` in `geluidlab.html` |
 | Druk | `site/natuurkunde/druk-uitleghulp.js`; de teksten staan in `lessons` in `druk.html` (vijf onderwerpen van vier stappen). `STAPPEN` in het hulpbestand geeft ze in dezelfde volgorde een ID. De knoppen komen in `#uitleghulp`, onder de theorie |
@@ -448,6 +451,18 @@ en bladert de leerling zelf door de beelden.
   - Voortplanting: *ontvanger* (hormoon), *terugtellen*, *theezakje* (placenta). Ecosystemen: *van 100 naar 1*, *legosteentjes*.
 - **Een lab op `biologie-proeven/proef.js`** (Fotosynthese; ook Osmose en Temperatuurregeling): dat bestand kent de hulpknoppen niet.
   `koppelFotosyntheseHulp` in `fotosynthese/uitleghulp.js` hangt ze na het tekenen onder de stap en stopt *Speel alles af*.
+
+- **Wiskunde, ronde 5 van #2276.** Tekenhulp: `site/wiskunde/uitlegbeeld.js` (`WisBeeld`). Je schrijft scènes `[zin, getallen]` en één tekenfunctie; tussen twee scènes
+  lopen de getallen in elkaar over. Bouwstenen voor lijnen, bogen, hoeken, draaien en een punt dat een route loopt. Uitleg staat bovenin dat bestand.
+  Test van elk beeld en elk rekenvoorbeeld: `bronnen/tests/uitleghulp-wiskunde.test.mjs`.
+  - Geodriehoek: `geo-papier`, `geo-benen` (langere benen, zelfde hoek), `geo-kanten` (van rechts of van links tellen).
+  - Vlakke figuren: `vf-dozen`, `vf-latjes` (omtrek gelijk, oppervlakte kleiner), `vf-potlood` (gestrekte hoek), `vf-lijnen` (hoogtelijn, zwaartelijn, deellijn,
+    middelloodlijn), `vf-wereldbol`, `vf-klok` (360 min de hoek), `vf-krijtje` (waarom een boog), `vf-brug` (bestaat de driehoek?), `vf-ladder`, `vf-waaier`.
+  - Oppervlakte: `op-tuin` (omtrek en oppervlakte), `op-strookjes` (eenheden gelijk maken), `op-helft`, `op-toren`, `op-kaarten`, `op-hoekjes`, `op-wiel` (π),
+    `op-pizza`, `op-klimmer`, `op-etiket`, `op-schil`.
+  - Pythagoras: `py-draaien`, `py-bewijs`, `py-water`, `py-touw`, `py-nul`, `py-paal`, `py-gras`.
+  - Statistiek: `st-as`, `st-laden`, `st-nacht`, `st-honderd`, `st-delen`, `st-zakjes` en `st-weging` (zelfde bouwer), `st-lengte`, `st-zakgeld`, `st-elastiek`.
+  - Kans: `ka-siroop`, `ka-stenen`, `ka-bakje`, `ka-handen`, `ka-routes`.
 - **Scheikunde vmbo, ronde 3 van #2276.** Deze vergelijkingen zijn gemaakt met `site/scheikunde/uitlegbeeld.js`: je schrijft scènes met één zin en een lijst dingen
   (`blok`, `bol`, `tekst`, `lijn`, `pijl`, `mens` of een eigen soort). Een ding met hetzelfde id schuift naar zijn nieuwe plek. Uitleg staat bovenin dat bestand.
   Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-3.test.mjs`. Gebruik in de eigenschappen van een ding niet de namen `s`, `x`, `y` en `o`.

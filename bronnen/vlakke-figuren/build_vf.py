@@ -27,6 +27,7 @@ U['p1']='''<p>Een <b>vlakke figuur</b> is plat: je tekent hem op papier. Een fig
 <p><b>Driehoeken</b>: gewone, rechthoekige, gelijkbenige, gelijkzijdige en gelijkbenige rechthoekige driehoek.</p>
 <p><b>Vierhoeken</b>: vierkant, rechthoek, parallellogram, ruit, vlieger, trapezium, gelijkbenig trapezium, rechthoekig trapezium en gewone vierhoek.</p>
 <p class="regel">Kies altijd de naam die het best past. Een vierkant is ook een rechthoek, maar je noemt het een vierkant.</p>
+<div data-hulp="vf-beste-naam"></div>
 <div style="max-width:560px">
 <figure style="margin:12px 0">
 <svg viewBox="0 0 320 106" style="display:block;width:100%;height:auto;max-width:380px;margin:auto" role="img" aria-label="Twee even grote vierkanten: links rechtop, rechts 45 graden gedraaid. Elk heeft vier gelijke zijden en vier rechte hoeken."><g transform="translate(78 53)"><g fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"><rect x="-28" y="-28" width="56" height="56"/><path d="M-28 -18H-18V-28M18 -28V-18H28M28 18H18V28M-18 28V18H-28" fill="none" stroke-width="1.5"/><path d="M0 -33V-23M33 0H23M0 33V23M-33 0H-23" stroke-width="2"/></g></g><g transform="translate(242 53) rotate(45)"><g fill="#e1edf9" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"><rect x="-28" y="-28" width="56" height="56"/><path d="M-28 -18H-18V-28M18 -28V-18H28M28 18H18V28M-18 28V18H-28" fill="none" stroke-width="1.5"/><path d="M0 -33V-23M33 0H23M0 33V23M-33 0H-23" stroke-width="2"/></g></g></svg>
@@ -43,29 +44,37 @@ U['p2']='''<ul><li>De drie hoeken van een driehoek zijn samen <b>180°</b>. Dat 
 <li>In een <b>gelijkzijdige</b> driehoek zijn alle hoeken 60°.</li>
 <li>In een <b>rechthoekige</b> driehoek is één hoek 90°. De andere twee zijn samen 90°.</li>
 <li>Twee hoeken die samen een rechte lijn vormen, zijn samen 180°: een <b>gestrekte hoek</b>.</li></ul>
+<div data-hulp="vf-driehoek-bijzonder"></div>
 <p>Zijn er bij één hoekpunt meer hoeken? Dan geef je ze een nummer: <span class="math">∠D₁</span> en <span class="math">∠D₂</span>.</p>
+<div data-hulp="vf-driehoek-gestrekt"></div>
 <p class="regel">Reken een ontbrekende hoek uit met 180 min de hoeken die je al weet.</p>
 <p><b>Bijzondere lijnen</b> (TL):</p><ul><li>Een <b>hoogtelijn</b> loopt vanuit een hoekpunt loodrecht naar de overstaande zijde.</li>
 <li>Een <b>zwaartelijn</b> loopt vanuit een hoekpunt naar het midden van de overstaande zijde.</li>
 <li>Een <b>deellijn</b> deelt een hoek in twee gelijke hoeken.</li>
-<li>Een <b>middelloodlijn</b> staat loodrecht op een zijde, precies in het midden.</li></ul>'''
+<li>Een <b>middelloodlijn</b> staat loodrecht op een zijde, precies in het midden.</li></ul>
+<div data-hulp="vf-driehoek-lijnen"></div>'''
 U['p3']='''<ol><li>Maak eerst een <b>schets</b>. Zet de letters en de maten erbij.</li>
 <li>Teken de zijde die je kent met de liniaal.</li>
 <li>Ken je een hoek? Gebruik de <b>koershoekmeter</b>. Zet het midden op het hoekpunt en draai de noordpijl over de zijde. Draai de rode lijn met de klok mee naar het aantal graden en teken langs de rode lijn. Kom je aan de verkeerde kant uit? Neem dan 360 min het aantal graden.</li>
 <li>Ken je alleen zijden? Gebruik de <b>passer</b>. Stel de opening in op de liniaal, zet de punt op een hoekpunt en teken een boog. Het snijpunt van de twee bogen is het derde hoekpunt.</li></ol>
 <p class="regel">Gum de bogen van de passer niet uit. Zo laat je zien hoe je getekend hebt.</p>
-<p>Een driehoek bestaat niet altijd. Zijn twee hoeken samen 180° of meer, dan snijden de benen elkaar niet.</p>'''
+<div data-hulp="vf-tekenen-koers"></div><div data-hulp="vf-tekenen-passer"></div>
+<p>Een driehoek bestaat niet altijd. Zijn twee hoeken samen 180° of meer, dan snijden de benen elkaar niet.</p>
+<div data-hulp="vf-tekenen-bestaat"></div>'''
 U['p4']='''<p><b>Parallellogram</b></p><ul><li>De overstaande zijden zijn evenwijdig en even lang.</li><li>De overstaande hoeken zijn even groot.</li><li>De diagonalen delen elkaar middendoor.</li></ul>
 <p><b>Ruit</b>: een parallellogram met vier even lange zijden. Daarom geldt ook:</p><ul><li>De diagonalen staan loodrecht op elkaar.</li><li>De diagonalen zijn symmetrieassen en delen de hoeken middendoor.</li></ul>
 <p class="regel">Vierde punt zoeken in een rooster? Tel de hokjes van B naar C. Ga vanaf A net zo veel hokjes. Daar ligt D.</p>
-<p>Tekenen met maten? Teken twee zijden en de hoek ertussen. Het vierde punt vind je met de passer: de overstaande zijden zijn even lang.</p>'''
+<p>Tekenen met maten? Teken twee zijden en de hoek ertussen. Het vierde punt vind je met de passer: de overstaande zijden zijn even lang.</p>
+<div data-hulp="vf-par-eigenschappen"></div><div data-hulp="vf-ruit-eigenschappen"></div><div data-hulp="vf-par-vierde"></div>'''
 U['p5']='''<p><b>Vlieger</b></p><ul><li>Eén diagonaal is een symmetrieas.</li><li>De diagonalen staan loodrecht op elkaar.</li><li>Er zijn twee paar even lange zijden die naast elkaar liggen. Twee hoeken zijn even groot.</li></ul>
 <p><b>Trapezium</b>: twee zijden zijn evenwijdig.</p><ul><li><b>Rechthoekig trapezium</b>: ook twee rechte hoeken.</li><li><b>Gelijkbenig trapezium</b>: een symmetrieas, de schuine zijden zijn even lang en de hoeken zijn twee aan twee gelijk.</li></ul>
-<p class="regel">Vierde punt van een vlieger? Spiegel het punt in de symmetrieas.</p>'''
+<p class="regel">Vierde punt van een vlieger? Spiegel het punt in de symmetrieas.</p>
+<div data-hulp="vf-vlieger-eigenschappen"></div><div data-hulp="vf-trapezium-eigenschappen"></div>'''
 U['p6']='''<ul><li>De vier hoeken van een vierhoek zijn samen <b>360°</b>. Een diagonaal verdeelt de vierhoek in twee driehoeken: 2 × 180° = 360°.</li>
 <li>Gebruik eerst de eigenschappen van de figuur. In een parallellogram zijn de overstaande hoeken gelijk. In een vlieger en een gelijkbenig trapezium helpt de symmetrieas.</li>
 <li>Een veelhoek verdeel je met diagonalen vanuit één hoekpunt in driehoeken. Een vijfhoek: 3 driehoeken, dus 540°. Een zeshoek: 4 driehoeken, dus 720°.</li></ul>
-<p class="regel">Hoekensom van een veelhoek: (aantal hoekpunten − 2) × 180°.</p>'''
+<p class="regel">Hoekensom van een veelhoek: (aantal hoekpunten − 2) × 180°.</p>
+<div data-hulp="vf-vierhoek-som"></div><div data-hulp="vf-vierhoek-eigenschappen"></div>'''
 J='<td class="j">✓</td>'; N='<td class="n">–</td>'
 rows=[('twee paar evenwijdige zijden','VRrP'),('minstens één paar evenwijdige zijden','VRrPGTt'),('alle zijden even lang','Vr'),('overstaande zijden even lang','VRrP'),('vier rechte hoeken','VR'),
  ('diagonalen staan loodrecht op elkaar','Vrv'),('diagonalen delen elkaar middendoor','VRrP'),('diagonalen even lang','VRG'),('minstens één symmetrieas','VRrvG')]
@@ -76,7 +85,8 @@ tbl+='</table></div>'
 U['p7']='''<p>Hoe heet een vierhoek? Stel jezelf drie vragen, in deze volgorde:</p>
 <ol><li>Hoeveel paar <b>evenwijdige zijden</b>? Twee paar: parallellogram, ruit, rechthoek of vierkant. Eén paar: een trapezium. Geen: vlieger of gewone vierhoek.</li>
 <li>Zijn er <b>rechte hoeken</b>?</li><li>Welke zijden zijn <b>even lang</b>?</li></ol>'''+tbl+'''
-<p class="regel">Hoeken: driehoek samen 180°, vierhoek samen 360°.</p>'''
+<p class="regel">Hoeken: driehoek samen 180°, vierhoek samen 360°.</p>
+<div data-hulp="vf-herken-vragen"></div>'''
 def P(id,f,t,k,lead,parts):return dict(id=id,f=f,t=t,k=k,lv='kt',lead=lead,parts=parts)
 SITE=[
  P('p1','namen.html','Namen van vlakke figuren','Driehoeken, vierhoeken, veelhoeken en de tekens in een tekening.','Elke figuur heeft een naam. Die naam vertelt iets over de zijden en de hoeken.',[('tekens',4),('drie',4),('vier',5),('veel',3),('raadsel',4)]),
@@ -126,6 +136,9 @@ def page(p):
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </main>
 <script src="../koershoekmeter-instrument.js"></script>
+<script src="../../gedeeld/uitleghulp.js"></script>
+<script src="../uitlegbeeld.js"></script>
+<script src="uitleghulp.js"></script>
 <script>
 var SITE={NAV}, THIS='{p['id']}';
 {lib}
@@ -142,6 +155,7 @@ hubcss=rd('hub.css')+rd('fig.css')
 hublib=rd('lib.js')+rd('fig.js')+rd('tools.js')
 idx=rd('index_vf.tpl').replace('/*CSS*/',hubcss).replace('/*LIB*/',hublib).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
 BOUW['wiskunde/vlakke-figuren/index.html']=idx.encode('utf-8')
+BOUW['wiskunde/vlakke-figuren/uitleghulp.js']=open(SRC+'uitleghulp.js','rb').read()
 BOUW['wiskunde/koershoekmeter-instrument.js']=open(SRC+'koershoekmeter-instrument.js','rb').read()
 # Niet gegenereerd en dus niet gecontroleerd: wiskunde/vlakke-figuren/info.html (handmatig beheerd).
 for _rel in [r for r in BOUW if r.endswith('.html')]:

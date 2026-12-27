@@ -401,31 +401,31 @@
   const rechts = [1, 0, 1, 0, 0];
   M.boek(galtonExample, {rechts, index: M.som(rechts)});
   const lessons = [
-    {title: 'Wat is toeval?', text: 'Bij toeval kun je vóór de proef niet met zekerheid zeggen wat er gebeurt. Bij een muntworp kun je wel de mogelijke uitkomsten noemen.',
+    {id: 'toeval', title: 'Wat is toeval?', text: 'Bij toeval kun je vóór de proef niet met zekerheid zeggen wat er gebeurt. Bij een muntworp kun je wel de mogelijke uitkomsten noemen.',
       exp: 'coin', settings: coinExample.settings, caption: 'De munt kan op kop of munt landen.'},
-    {title: 'Wat is een uitkomst?', text: 'Een uitkomst is wat er bij één proef gebeurt. Bij een muntworp is dat kop of munt. Met twee dobbelstenen kun je de geworpen ogen opschrijven en de som berekenen.',
+    {id: 'uitkomst', title: 'Wat is een uitkomst?', text: 'Een uitkomst is wat er bij één proef gebeurt. Bij een muntworp is dat kop of munt. Met twee dobbelstenen kun je de geworpen ogen opschrijven en de som berekenen.',
       exp: 'dice', settings: {k: 2}, data: {laatste: {ogen: [2, 5]}}, caption: 'Deze worp geeft 2 en 5 ogen. De som is 7.'},
-    {title: 'Wat is theoretische kans?', text: 'De theoretische kans volgt uit het kansmodel. Als alle uitkomsten even waarschijnlijk zijn, deel je het aantal gunstige uitkomsten door het aantal mogelijke uitkomsten.',
+    {id: 'theoretisch', title: 'Wat is theoretische kans?', text: 'De theoretische kans volgt uit het kansmodel. Als alle uitkomsten even waarschijnlijk zijn, deel je het aantal gunstige uitkomsten door het aantal mogelijke uitkomsten.',
       html: () => B.grafiek('coin', coinExample.settings, null), caption: 'Een eerlijke munt heeft één kant met kop en twee even waarschijnlijke kanten. De kans op kop is 1/2 = 50%.'},
-    {title: 'Wat is experimentele kans?', text: 'Voer dezelfde proef meerdere keren uit en tel hoe vaak de uitkomst voorkomt. De experimentele kans is een schatting op basis van die metingen.',
+    {id: 'experimenteel', title: 'Wat is experimentele kans?', text: 'Voer dezelfde proef meerdere keren uit en tel hoe vaak de uitkomst voorkomt. De experimentele kans is een schatting op basis van die metingen.',
       html: () => B.tabel('coin', coinExample.settings, coinExample), caption: 'In deze proef viel 6 keer kop en 4 keer munt.'},
-    {title: 'Wat is relatieve frequentie?', text: 'De relatieve frequentie is het deel van alle waarnemingen waarin de gekozen uitkomst voorkomt. Deel het aantal gunstige uitkomsten door het totale aantal waarnemingen. Vermenigvuldig met 100% om het deel als percentage te schrijven.',
+    {id: 'relatief', title: 'Wat is relatieve frequentie?', text: 'De relatieve frequentie is het deel van alle waarnemingen waarin de gekozen uitkomst voorkomt. Deel het aantal gunstige uitkomsten door het totale aantal waarnemingen. Vermenigvuldig met 100% om het deel als percentage te schrijven.',
       html: () => B.grafiek('coin', coinExample.settings, coinExample), caption: '6 van de 10 worpen geven kop. De relatieve frequentie is 6 ÷ 10 × 100% = 60%.'},
-    {title: 'Meer herhalingen', text: 'Eén worp telt bij 1.000 worpen minder zwaar mee dan bij 10. Daardoor is de relatieve frequentie doorgaans stabieler. Soms ligt een kleine steekproef toevallig dichter bij de theoretische kans dan een grotere.',
+    {id: 'herhalingen', title: 'Meer herhalingen', text: 'Eén worp telt bij 1.000 worpen minder zwaar mee dan bij 10. Daardoor is de relatieve frequentie doorgaans stabieler. Soms ligt een kleine steekproef toevallig dichter bij de theoretische kans dan een grotere.',
       html: () => B.grafiek('coin', largeExample.settings, largeExample), caption: 'Blauw toont het percentage kop tot die worp. De gestreepte lijn blijft op 50%.'},
-    {title: 'Waarom komt 7 vaker voor dan 2?', text: 'Met twee eerlijke dobbelstenen zijn er 36 even waarschijnlijke paren. Zes paren geven som 7 en één paar geeft som 2. De kans op 7 is dus 6/36 en de kans op 2 is 1/36.',
+    {id: 'zeven', title: 'Waarom komt 7 vaker voor dan 2?', text: 'Met twee eerlijke dobbelstenen zijn er 36 even waarschijnlijke paren. Zes paren geven som 7 en één paar geeft som 2. De kans op 7 is dus 6/36 en de kans op 2 is 1/36.',
       html: B.combinatietabel, caption: 'Lees de eerste dobbelsteen links en de tweede bovenaan.'},
-    {title: 'Tellen met een boomdiagram', text: 'Kies je eerst een voorgerecht (2 soorten) en dan een hoofdgerecht (3 soorten), dan zijn er 2 × 3 = 6 menu’s. Eerst … en dan …: vermenigvuldig. Het een óf het ander: tel op.',
+    {id: 'boom', title: 'Tellen met een boomdiagram', text: 'Kies je eerst een voorgerecht (2 soorten) en dan een hoofdgerecht (3 soorten), dan zijn er 2 × 3 = 6 menu’s. Eerst … en dan …: vermenigvuldig. Het een óf het ander: tel op.',
       html: () => `<p class="summary-text">soep → vis · vlees · vega<br>salade → vis · vlees · vega<br><b>2 × 3 = 6 menu’s</b></p>`, caption: 'Vermenigvuldigingsregel en somregel.'},
-    {title: 'Met en zonder herhaling', text: 'Een pincode van 4 cijfers waarin cijfers vaker mogen: 10 × 10 × 10 × 10 = 10.000. Mogen de cijfers niet herhalen, dan wordt het aantal keuzes elke plek één kleiner: 10 × 9 × 8 × 7 = 5.040.',
+    {id: 'herhaling', title: 'Met en zonder herhaling', text: 'Een pincode van 4 cijfers waarin cijfers vaker mogen: 10 × 10 × 10 × 10 = 10.000. Mogen de cijfers niet herhalen, dan wordt het aantal keuzes elke plek één kleiner: 10 × 9 × 8 × 7 = 5.040.',
       html: () => `<p class="summary-text">met herhaling: <b>10 × 10 × 10 × 10</b><br>zonder herhaling: <b>10 × 9 × 8 × 7</b></p>`, caption: 'Mag hetzelfde nog een keer gekozen worden?'},
-    {title: 'Kans berekenen door te tellen', text: 'Zijn alle uitkomsten even waarschijnlijk, dan is de kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Kans op dubbel met twee dobbelstenen: 6 van de 36, dus 1/6 ≈ 16,67%.',
+    {id: 'tellen', title: 'Kans berekenen door te tellen', text: 'Zijn alle uitkomsten even waarschijnlijk, dan is de kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Kans op dubbel met twee dobbelstenen: 6 van de 36, dus 1/6 ≈ 16,67%.',
       html: B.combinatietabel, caption: 'Tel de gunstige vakjes in het rooster.'},
-    {title: 'Verwacht aantal en toernooien', text: 'Verwacht aantal = kans × aantal keer: bij 20% kans en 50 keer verwacht je 10 keer. Halve competitie met n teams: n × (n − 1) : 2 wedstrijden. Hele competitie: n × (n − 1). Afvalsysteem: er valt per wedstrijd één speler af, dus n − 1 wedstrijden.',
+    {id: 'verwacht', title: 'Verwacht aantal en toernooien', text: 'Verwacht aantal = kans × aantal keer: bij 20% kans en 50 keer verwacht je 10 keer. Halve competitie met n teams: n × (n − 1) : 2 wedstrijden. Hele competitie: n × (n − 1). Afvalsysteem: er valt per wedstrijd één speler af, dus n − 1 wedstrijden.',
       html: () => `<p class="summary-text">6 teams, halve competitie: <b>6 × 5 : 2 = 15</b><br>hele competitie: <b>6 × 5 = 30</b><br>afvalsysteem met 8 spelers: <b>7 wedstrijden</b></p>`, caption: 'Tellen bij toernooien.'},
-    {title: 'Grafen', text: 'Een graaf bestaat uit punten en lijnen, bijvoorbeeld plaatsen en wegen. Bij een pijl mag je maar één kant op. Zoek de kortste route door alle mogelijke routes te vergelijken. Een stamboom en een stroomdiagram zijn ook schema’s met punten en lijnen.',
+    {id: 'graaf', title: 'Grafen', text: 'Een graaf bestaat uit punten en lijnen, bijvoorbeeld plaatsen en wegen. Bij een pijl mag je maar één kant op. Zoek de kortste route door alle mogelijke routes te vergelijken. Een stamboom en een stroomdiagram zijn ook schema’s met punten en lijnen.',
       html: () => `<p class="summary-text">A–B 4 · B–D 5 · A–C 3 · C–D 7<br>via B: <b>4 + 5 = 9</b> · via C: <b>3 + 7 = 10</b><br>kortste route: <b>A-B-D, 9 km</b></p>`, caption: 'Vergelijk de routes.'},
-    {title: 'Hoe ontstaat de binomiale verdeling?', text: 'Bij iedere rij kiest een balletje onafhankelijk links of rechts, met steeds dezelfde kans op rechts. Het eindvak telt hoeveel keer het balletje rechts ging. Meerdere routes kunnen bij hetzelfde vak uitkomen.',
+    {id: 'binomiaal', title: 'Hoe ontstaat de binomiale verdeling?', text: 'Bij iedere rij kiest een balletje onafhankelijk links of rechts, met steeds dezelfde kans op rechts. Het eindvak telt hoeveel keer het balletje rechts ging. Meerdere routes kunnen bij hetzelfde vak uitkomen.',
       exp: 'galton', settings: galtonExample.settings, data: galtonExample,
       html: () => B.grafiek('galton', galtonExample.settings, null),
       caption: 'Deze route gaat twee keer rechts. Bij vijf rijen zijn er tien routes naar vak 2. Iedere route met k stappen rechts heeft kans pᵏ × (1 − p)ⁿ⁻ᵏ. Hier is p de kans op rechts en n het aantal rijen. Vermenigvuldig de kans op één route met het aantal routes naar vak k.'}
@@ -456,6 +456,7 @@
         <div class="wdots" role="group" aria-label="Kies een stap">${lessons.map((item, j) =>
           `<button type="button" data-step="${j}" aria-label="Stap ${j + 1} · ${item.title}" ${j === i ? 'aria-current="step"' : ''}></button>`).join('')}</div></div>
       <div class="wstep" aria-live="polite"><h3>${step.title}</h3><p>${step.text}</p></div>
+      ${UitlegHulp.html(step.id, HULP_KANS, {titel: step.title, laatste: i === lessons.length - 1})}
       <div class="actions">
         <button type="button" class="btn sec" id="lesson-prev" ${i === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="lesson-next" ${i === lessons.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -490,14 +491,28 @@
       event.preventDefault();
       go(i + (event.key === 'ArrowLeft' ? -1 : 1), '#lesson-' + (event.key === 'ArrowLeft' ? 'prev' : 'next'));
     };
+    UitlegHulp.koppel({gaNaar: gaNaarStap});
     if (['play', 'lesson-next', 'lesson-prev'].includes(activeId) && !$('#' + activeId)?.disabled) {
       $('#' + activeId)?.focus();
     }
   }
+  // Hulpknoppen (gedeeld/uitleghulp.js): spring naar een stap via zijn vaste ID; hulp openen stopt het afspelen.
+  function gaNaarStap(id) {
+    const index = lessons.findIndex(les => les.id === id);
+    if (index < 0) return;
+    stopLesson();
+    state.uitleg = index;
+    renderLesson();
+  }
+  document.addEventListener('click', event => {
+    if (lessonTimer && event.target.closest('.uh-knop')) stopLesson();
+  });
   reduced.addEventListener('change', () => {
     if (state.mode === 'uitleg') { stopLesson(); renderLesson(); }
   });
 
   $('#dice-combinations').innerHTML = B.combinatietabel();
   renderControls();
+  const terug = UitlegHulp.hervat();
+  if (terug) { gaNaarStap(terug); setMode('uitleg'); }
 })();

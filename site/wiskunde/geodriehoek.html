@@ -42,6 +42,9 @@ svg text{font-family:var(--ol-font)}
 .leren-link{display:inline-flex;align-items:center;text-decoration:none;align-self:center}
 </style>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<script src="geodriehoek-uitleghulp.js"></script>
 </head>
 <body data-vak="wiskunde">
 <main class="ol-wrap">
@@ -159,11 +162,13 @@ svg text{font-family:var(--ol-font)}
       </div>
       <ol class="ol-steps k-steps" id="u-steps"></ol>
       <p id="u-say" class="ol-feedback is-info" aria-live="polite"></p>
+      <div id="u-hulp"></div>
       <h2 class="ol-h2">Twee getallenbogen</h2>
       <div class="ol-text">
         <p>Op de gradenboog staan twee rijen getallen. De ene rij begint rechts bij 0, de andere links. Je gebruikt de rij die bij 0 begint op het been langs de geodriehoek.</p>
         <p>Twijfel je? Kijk dan of de hoek scherp of stomp is. Bij een stompe hoek past alleen het getal boven de 90.</p>
       </div>
+      <div id="u-hulp-bogen"></div>
     </div>
   </section>
 </main>
@@ -488,16 +493,21 @@ const UV={x:300,y:190}, UA=345, UT=126;
   el('path',{d:arcD(UV,UA,UT,24),fill:'none',stroke:'var(--k-red)','stroke-width':1.8},g);
   label(g,pt(UV,UA+UT/2+180,20),'P',18,true);})();
 const STEPS=[
-  {t:'Is de hoek scherp of stomp?', s:'Het tweede been ligt verder dan een rechte hoek (de stippellijn). ∠P is dus stomp: groter dan 90°.'},
-  {t:'Leg de geodriehoek met de nul op het hoekpunt en de lange kant langs een been.', s:'De nul ligt op P. De lange kant ligt langs het ene been. Het andere been ligt onder de geodriehoek.'},
-  {t:'Loop vanaf dat been langs de gradenboog: 10°, 20°, 30°, … tot aan het andere been.', s:'Je telt op de binnenste (blauwe) getallenboog, want die begint bij 0 op het been langs de geodriehoek.'},
-  {t:'Lees het aantal graden af.', s:`Het andere been komt uit bij ${UT}. Dus ∠P = ${UT}°. Klopt dat met stomp? Ja, ${UT}° is groter dan 90°.`}
+  {id:'scherp-stomp',t:'Is de hoek scherp of stomp?', s:'Het tweede been ligt verder dan een rechte hoek (de stippellijn). ∠P is dus stomp: groter dan 90°.'},
+  {id:'neerleggen',t:'Leg de geodriehoek met de nul op het hoekpunt en de lange kant langs een been.', s:'De nul ligt op P. De lange kant ligt langs het ene been. Het andere been ligt onder de geodriehoek.'},
+  {id:'tellen',t:'Loop vanaf dat been langs de gradenboog: 10°, 20°, 30°, … tot aan het andere been.', s:'Je telt op de binnenste (blauwe) getallenboog, want die begint bij 0 op het been langs de geodriehoek.'},
+  {id:'aflezen',t:'Lees het aantal graden af.', s:`Het andere been komt uit bij ${UT}. Dus ∠P = ${UT}°. Klopt dat met stomp? Ja, ${UT}° is groter dan 90°.`}
 ];
 const S0={x:300,y:400,rot:0};
 const STATES=[S0,S0,{x:UV.x,y:UV.y,rot:UA},{x:UV.x,y:UV.y,rot:UA},{x:UV.x,y:UV.y,rot:UA}];
 const U={i:0,tok:null,playing:false,started:false,done:false};
 $('#u-steps').innerHTML=STEPS.map((s,i)=>`<li data-i="${i}" tabindex="0">${s.t}</li>`).join('');
-function uMark(i){$$('#u-steps li').forEach((li,j)=>{if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});}
+/* Hulpknoppen (gedeeld/uitleghulp.js): onder elke stap en onder het blok Twee getallenbogen. Hulp openen stopt het afspelen. */
+function uHulp(i){const s=STEPS[i];$('#u-hulp').innerHTML=UitlegHulp.html(s.id,HULP_GEODRIEHOEK,{titel:s.t,laatste:i===STEPS.length-1});UitlegHulp.koppel({gaNaar:uNaar});}
+function uNaar(id){const i=STEPS.findIndex(s=>s.id===id);if(i>=0){U.done=false;uOne(i);}}
+$('#u-hulp-bogen').innerHTML=UitlegHulp.html('getallenbogen',HULP_GEODRIEHOEK,{groep:'bogen'});
+document.addEventListener('click',e=>{if(U.playing&&e.target.closest('.uh-knop'))U.stop();});
+function uMark(i){uHulp(i);$$('#u-steps li').forEach((li,j)=>{if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});}
 function uSet(st){Object.assign(gU,st);gU.draw();}
 U.stop=()=>{if(U.tok){U.tok.dead=true;U.tok.timers.forEach(clearTimeout);}U.tok=null;U.playing=false;$('#u-play').textContent=U.done?'▶ Opnieuw afspelen':'▶ Afspelen';};
 async function uRun(i,tok){
@@ -549,7 +559,8 @@ let start='oefenen'; try{start=localStorage.getItem('geodriehoek-tab')||start;}c
 const h=location.hash.slice(1); if(TABS.includes(h)) start=h;
 // Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
 {const t=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[t])start=m[t];}
-openTab(TABS.includes(start)?start:'oefenen');
+const terug=UitlegHulp.hervat();
+openTab(terug?'uitleg':TABS.includes(start)?start:'oefenen'); if(terug){uNaar(terug);addEventListener('DOMContentLoaded',()=>dispatchEvent(new Event('keydown')));}  // het beginscript hieronder slaat zijn klik dan over
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>

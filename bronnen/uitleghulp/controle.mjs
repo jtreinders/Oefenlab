@@ -39,6 +39,12 @@ const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
   hulp: async () => new Function(lees(`bronnen/wiskundelab/labs/${id}/hulp.js`) + ';return HULP;')() });
 
+/* Wiskundelabs met een los hulpbestand (gewoon script) dat window[naam] zet; de tekenhulp is site/wiskunde/uitlegbeeld.js. */
+await laad('site/wiskunde/uitlegbeeld.js');
+const wisLos = (naam, pagina, hulpbestand, sleutel, stappen) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${pagina}`, stappen,
+  hulp: async () => { await laad(`site/wiskunde/${hulpbestand}`); return window[sleutel]; } });
+const uitWalks = bestand => () => alle(stuk(lees(`site/wiskunde/${bestand}`), 'const WALKS=[', 'let WI=0'), /\{id:'([^']+)',t:/g);
+
 /* Labs voor het hoger onderwijs met de uitleg in WALK in index.html: hulp uit uitleghulp.js in dezelfde map. */
 const hoger = (naam, map) => ({ naam, vak: 'hoger onderwijs', pagina: `hoger-onderwijs/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/hoger-onderwijs/${map}/index.html`), 'const WALK=[', 'let W=0'), /\{id:'([^']+)',t:/g),
@@ -186,6 +192,15 @@ const LABS = [
     hulp: async () => (await laad('site/scheikunde/enzymen/uitleghulp.js')).HULP },
   wis('Poolvorm en Euler', 'poolvorm-euler'),
   wis('Vergelijkingen met complexe oplossingen', 'complexe-vergelijkingen'),
+  wis('Stelling van Pythagoras', 'pythagoraslab'),
+  wisLos('Geodriehoek', 'geodriehoek.html', 'geodriehoek-uitleghulp.js', 'HULP_GEODRIEHOEK',
+    () => { const b = lees('site/wiskunde/geodriehoek.html'); return [...alle(stuk(b, 'const STEPS=[', 'const S0='), /\{id:'([^']+)',t:/g), ...alle(b, /UitlegHulp\.html\('([a-z-]+)',HULP_GEODRIEHOEK/g)]; }),
+  /* Zeven pagina's met één hulpbestand: blokken in de tekst (data-hulp) en stappen van de speler in vf1.js t/m vf4.js. */
+  wisLos('Vlakke figuren', 'vlakke-figuren/index.html', 'vlakke-figuren/uitleghulp.js', 'HULP_VLAKKE_FIGUREN',
+    () => [...alle(lees('bronnen/vlakke-figuren/build_vf.py'), /data-hulp="(vf-[^"]+)"/g), ...[1, 2, 3, 4].flatMap(n => alle(lees(`bronnen/vlakke-figuren/vf${n}.js`), /'(vf-[a-z0-9-]+)'/g))]),
+  wisLos('Oppervlakte', 'oppervlaktelab.html', 'oppervlaktelab-uitleghulp.js', 'HULP_OPPERVLAKTE', uitWalks('oppervlaktelab.html')),
+  wisLos('Statistiek', 'statistieklab.html', 'statistieklab-uitleghulp.js', 'HULP_STATISTIEK', uitWalks('statistieklab.html')),
+  wisLos('Kans', 'kanslab/index.html', 'kanslab/uitleghulp.js', 'HULP_KANS', () => alle(stuk(lees('site/wiskunde/kanslab/app.js'), 'const lessons = [', 'function stopLesson'), /\{id: '([^']+)', title:/g)),
   hoger('Stereochemie', 'stereolab'),
   hoger('Conformaties', 'conformaties'),
   hoger('Substitutie en eliminatie', 'reactiemechanismen'),
