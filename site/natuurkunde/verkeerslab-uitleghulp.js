@@ -7,8 +7,10 @@ const ROOD = '#c2410c', GRAS = '#b9d8a8';
 export const BLIND = { v: 20, t: 5, s: t => 20 * t };
 const veld = `<rect x="30" y="26" width="300" height="104" fill="${GRAS}" stroke="${INKT}" stroke-width="2"/><path d="M180 26V130M30 56H62V100H30M330 56H298V100H330" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="180" cy="78" r="24" fill="none" stroke="#fff" stroke-width="2.5"/>`;
 const auto = () => `<rect x="-26" y="-11" width="26" height="22" rx="6" fill="${VAK}" stroke="${INKT}" stroke-width="2"/><path d="M-9 -8V8" stroke="${INKT}" stroke-width="3"/>`;
-const blind = t => ({ sp: ['lijn', 30, 78, { dx: BLIND.s(t) * 3, dy: 0, d: 5, k: ROOD }], a: ['auto', 30 + BLIND.s(t) * 3, 78, {}], n: ['tekst', 180, 160, { t: `na ${nl(t, t % 1 ? 1 : 0)} s: ${BLIND.s(t)} m`, m: 18 }] });
-export const TELEFOON = zet('rv-telefoon', maak({ naam: 'Een auto rijdt over de lengte van een voetbalveld, terwijl de bestuurder vijf seconden op zijn telefoon kijkt.', hoog: 176, achter: veld, duur: 12000, soorten: { auto }, scenes: [
+const blind = t => ({ sp: ['lijn', 30, 78, { dx: BLIND.s(t) * 3, dy: 0, d: 5, k: ROOD }], a: ['auto', 30 + BLIND.s(t) * 3, 78, {}], n: ['rit', 180, 160, { tijd: t }] });
+/* De teller loopt mee met de auto: de tijd en de afstand horen bij de plek waar hij nu is. */
+const rit = r => { const t = Math.round(r.tijd * 10) / 10; return letter(0, 0, `na ${nl(t, t % 1 ? 1 : 0)} s: ${nl(BLIND.s(t))} m`, 18); };
+export const TELEFOON = zet('rv-telefoon', maak({ naam: 'Een auto rijdt over de lengte van een voetbalveld, terwijl de bestuurder vijf seconden op zijn telefoon kijkt.', hoog: 176, achter: veld, duur: 12000, soorten: { auto, rit }, scenes: [
   { tekst: 'Je rijdt 72 km/h. Dat is 20 m/s. Je kijkt op je telefoon.', items: blind(0) },
   { tekst: 'Na 2,5 seconde ben je al 50 m verder.', items: blind(2.5) },
   { tekst: 'Na 5 seconden kijk je weer op. Je hebt 100 m gereden zonder te kijken: een heel voetbalveld.', items: blind(5) }
@@ -49,7 +51,7 @@ export const SPRINGEN = zet('rv-springen', maak({ naam: 'Twee mensen springen va
 
 /* Staan in een bus die remt. */
 const bus = () => `<rect x="-130" y="-96" width="260" height="96" rx="12" fill="${WIT}" stroke="${INKT}" stroke-width="3"/><path d="M96 -80H130V-40H96Z" fill="${BLAUW}" stroke="${INKT}" stroke-width="2"/><circle cx="-84" cy="4" r="15" fill="${INKT}"/><circle cx="84" cy="4" r="15" fill="${INKT}"/>`;
-const inBus = (x, vb, vm, t) => ({ we: ['lijn', 10, 150, { dx: 340, dy: 0, d: 3 }], b: ['bus', 180, 130, {}], m: ['mens', x, 113, { k: VAK }], ...(vm ? { pm: ['pijl', x + 14, 90, { dx: vm, dy: 0, k: ROOD }] } : {}), ...(vb ? { pb: ['pijl', 150, 178, { dx: vb, dy: 0, k: '#1d5fa8' }], tb: ['tekst', 140, 184, { t: 'bus', a: 'end', m: 16 }] } : { ts: ['tekst', 180, 184, { t, m: 16 }] }) });
+const inBus = (x, vb, vm, t) => ({ we: ['lijn', 10, 150, { dx: 340, dy: 0, d: 3 }], b: ['bus', 180, 130, {}], m: ['mens', x, 113, { k: VAK }], ...(vm ? { pm: ['pijl', x + 14, 90, { dx: vm, dy: 0, k: ROOD }], tm: ['tekst', x + 14, 78, { t: 'snelheid', a: 'start', m: 14 }] } : {}), ...(vb ? { pb: ['pijl', 150, 178, { dx: vb, dy: 0, k: '#1d5fa8' }], tb: ['tekst', 140, 184, { t: 'snelheid bus', a: 'end', m: 14 }] } : { ts: ['tekst', 180, 184, { t, m: 16 }] }) });
 export const BUS = zet('rv-bus', maak({ naam: 'Iemand staat in een rijdende bus. De bus stopt. De persoon beweegt binnen door naar voren.', hoog: 200, soorten: { bus }, scenes: [
   { tekst: 'Je staat in een bus en houdt je niet vast. Jij en de bus gaan even snel.', items: inBus(110, 60, 60) },
   { tekst: 'De bus remt hard. Aan jou trekt niets. Jij gaat dus gewoon door met de oude snelheid.', items: inBus(170, 20, 60) },

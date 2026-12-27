@@ -100,12 +100,13 @@ export const STRIJK = { STANDAARD: S_STANDAARD, FASEN: 4, DRAAIBOEK: S_DRAAI, to
 /* ---------------------------------------------------------------- REK ---------------------------------------------------------------- */
 const R_STANDAARD = { dp: 600, tijden: [0.010, 0.020, 0.050, 0.10] }, START = .08, KLAAR = .05;
 const rModel = inst => ({ ...R_STANDAARD, ...inst });
-/** De remtijd op tijdstip t. Elk stilstaand beeld (t = 0, 1/3, 2/3, 1) heeft precies een van de gekozen tijden. */
+/** De remtijd op tijdstip t. Elk stilstaand beeld (t = 0, 1/3, 2/3, 1) heeft precies een van de gekozen tijden.
+    De zin wisselt zodra de bult begint te veranderen: hij hoort bij de verandering die je ziet. */
 function rToestand(t, inst) {
   const m = rModel(inst), n = m.tijden.length - 1; t = klem(t);
   const k = Math.min(n - 1, Math.floor(t * n + 1e-9)), u = deel(t, k / n + START, (k + 1) / n - KLAAR);
   const dt = m.tijden[k] + (m.tijden[k + 1] - m.tijden[k]) * u * u * (3 - 2 * u);
-  return { m, dt, fase: t >= 1 - KLAAR ? n : k + (u >= 1 ? 1 : 0), nu: { dp: m.dp, dt } };
+  return { m, dt, fase: k + (u > 0 ? 1 : 0), nu: { dp: m.dp, dt } };
 }
 function rTeksten(inst) {
   const m = rModel(inst), T = m.tijden, F = dt => getal(Math.round(m.dp / dt)), keer = i => getal(T[i] / T[0], Number.isInteger(T[i] / T[0]) ? 0 : 1), dp = getal(m.dp);
