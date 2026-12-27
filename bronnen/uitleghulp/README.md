@@ -64,6 +64,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Krachten tekenen (ronde 8) | `site/natuurkunde/krachten/krachten-tekenen-uitleghulp.js`. De uitleg is één blad met kopjes: onder elk stuk staat `<div data-hulp="…">`, de module onderaan de pagina vult die |
 | Krachten samenstellen, Hefbomen en katrollen (ronde 8) | `krachten/krachten-samenstellen-uitleghulp.js` en `hefbomen-uitleghulp.js` in `site/natuurkunde/`. Eén hulpblok per onderdeel, onder de theorie. Het voordoen in de tekening kiest zelf een opgave en heeft geen eigen knoppen. Hefbomen wordt gebouwd: pas `bronnen/hefbomen/hefbomen-work/` aan |
 | Kracht, beweging en energie, Remweg en veiligheid (ronde 8) | `kracht-en-beweging/uitleghulp.js` en `verkeerslab-uitleghulp.js` in `site/natuurkunde/`; de stappen staan in `WALK` in `app.js` en `verkeerslab-app.js` |
+| Osmose (uitrol #2276, ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/biologie/osmose/`; de id is het vierde veld van een stap in `inhoud.js`. Een les kan in twee niveaus staan: `gaNaarStap` in `osmose.js` zoekt eerst in het gekozen niveau |
+| Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
+| Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
+| Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen
 
@@ -501,6 +505,17 @@ en bladert de leerling zelf door de beelden.
   - Voortplanting: *ontvanger* (hormoon), *terugtellen*, *theezakje* (placenta). Ecosystemen: *van 100 naar 1*, *legosteentjes*.
 - **Een lab op `biologie-proeven/proef.js`** (Fotosynthese; ook Osmose en Temperatuurregeling): dat bestand kent de hulpknoppen niet.
   `koppelFotosyntheseHulp` in `fotosynthese/uitleghulp.js` hangt ze na het tekenen onder de stap en stopt *Speel alles af*.
+  Sinds ronde 13 staat dezelfde code voor elk lab in `biologie-proeven/hulpknoppen.js`: `koppelProefHulp(lab.lessen, HULP)`.
+- **Biologie en aardrijkskunde, ronde 13 van #2276.** Alles is getekend met `biologie/hulpbeeld.js` en getest in `bronnen/tests/uitleghulp-ronde-13.test.mjs`,
+  ook de getallen in de hulpteksten.
+  - Osmose: *winkel* (netto) en *evenveel* (evenwicht) uit één bouwer, *fietsband* (stevig), *infuus*, *vergiet* (semipermeabel), *tegel* (turgor),
+    *deeltjes* (osmol), *limonade* (volume en concentratie), *ladder* en *ladder-druk* (waterpotentiaal).
+  - Temperatuurregeling: *vacht* (kippenvel), *thermos* (isoleren), *nat* (verdampen), *thermostaat*, *fiets* (negatieve terugkoppeling), *koorts*, *was* (vochtige lucht).
+  - Sluizen, dijken en polders: *slang*, *olifanten* (kracht op een sluisdeur), *duik*, *glijbaan* (verhang), *boot* (balans), *compost* (veen), *zwembad*
+    (droogmakerij), *kattenluik* (eb en vloed), *slacentrifuge* (pomp), *wasstraat* (verblijftijd).
+  - Bevolking: *honderd* (aandeel), *dorpen* (kindertal en geboortecijfer), *klas* (aantal en aandeel), *klasfoto* (cohort), *sparen* (prognose).
+  - Rivier, kust, gletsjer en bodem en de andere thema's: *bad*, *duwtrek*, *ballon*, *draaimolen* (corioliseffect), *deken*, *pan*, *bocht*, *sneeuwbol*,
+    *zigzag* (zand langs de kust), *sneeuwbal*, *loopband* (gletsjertong), *knikkers*.
 
 - **Wiskunde, ronde 5 van #2276.** Tekenhulp: `site/wiskunde/uitlegbeeld.js` (`WisBeeld`). Je schrijft scènes `[zin, getallen]` en één tekenfunctie; tussen twee scènes
   lopen de getallen in elkaar over. Bouwstenen voor lijnen, bogen, hoeken, draaien en een punt dat een route loopt. Uitleg staat bovenin dat bestand.
