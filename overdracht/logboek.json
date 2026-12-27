@@ -16262,5 +16262,25 @@
       "wiskunde/rekenlab/uitleg/beelden-grafiek.mjs",
       "wiskunde/rekenlab/uitleg/hulp-animaties-grafiek.mjs"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-13",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij Diagrammen en Gemiddelde",
+    "omschrijving": "In Diagrammen en Gemiddelde laten nieuwe animaties elke denkstap zien. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals zakjes snoep eerlijk verdelen. Alle rekenlabs hebben nu zulke animaties.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2511
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-data.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-data.mjs"
+    ]
   }
 ]
