@@ -227,6 +227,24 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Continenten op drift",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schuif de aarde terug naar Pangea, zoek het bewijs en volg Nederland vanaf de evenaar.", zoektekst: "Draai de aarde en ga 320 miljoen jaar terug naar Pangea. Zoek bewijs in fossielen, landijs en gebergten, volg een plek door de tijd, ontdek ridge push en slab pull, maak plooien, horsten en slenken en neem de lift naar de aardkern.",
+    plaatje: "img/continenten-op-drift.jpg",
+    bestand: "aardrijkskunde/continenten-op-drift/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Gesteentekringloop",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat magma stollen, herken gesteente op foto’s en stuur een steen door de kringloop.", zoektekst: "Herken stollingsgesteente, sedimentgesteente en metamorf gesteente op foto’s. Laat magma snel of langzaam stollen, begraaf klei tot leisteen, schist en gneis, zoek waar een gesteente ontstond en laat een gebergte opveren.",
+    plaatje: "img/gesteentekringloop.jpg",
+    bestand: "aardrijkskunde/gesteentekringloop/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
     titel: "Sluizen, dijken en polders", soort: "Lab",
     schooltype: "beide", bouw: "beide",
