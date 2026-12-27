@@ -1896,7 +1896,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Veilig werken en practicummateriaal",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",
@@ -1905,7 +1905,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Meetinstrumenten aflezen",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Kies het juiste instrument, reken uit wat één streepje is en lees precies af.", zoektekst: "Kies het juiste meetinstrument, leer grootheid, meetwaarde en eenheid, reken uit hoeveel één streepje is en lees liniaal, maatcilinder, thermometer, stopwatch en weegschaal precies af. Met ooghoogte, holle waterspiegel, nulpunt, analoog en digitaal.",
     plaatje: "img/meetinstrumenten.jpg",
@@ -1913,7 +1913,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Doe zelf onderzoek met een stuiterbal, slinger en ballonnen: van vraag tot conclusie.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.",
     plaatje: "img/onderzoeken.jpg",
@@ -2727,7 +2727,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "basis",
     titel: "Veilig werken en practicummateriaal",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",

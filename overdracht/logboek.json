@@ -14171,5 +14171,26 @@
     "bewijsbestanden": [
       "techniek/productielab/oefenvragen.js"
     ]
+  },
+  {
+    "id": "nask-basis-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Veilig werken, Meetinstrumenten en Onderzoeken nagekeken",
+    "omschrijving": "De uitleg en vragen van drie basislabs zijn met bronnen nagekeken. Bij Veilig werken staat nu duidelijker hoe lang je een oog spoelt en wanneer je de nooddouche gebruikt. Het label In ontwikkeling is eraf.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2605
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/kern.js",
+      "natuurkunde/onderzoeken/kern.js",
+      "onderdelen.js"
+    ]
   }
 ]
