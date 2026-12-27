@@ -325,7 +325,7 @@ lab.lucht = (function () {
   var GAS = {
     stikstof: ['Stikstof', 'In: 78%. Uit: 78%. Je lichaam doet niets met stikstof. Je ademt het in en weer uit.'],
     zuurstof: ['Zuurstof', 'In: 21%. Uit: 16%. Een deel van de zuurstof gaat in de longblaasjes je bloed in. Er blijft nog 16% over: genoeg voor mond-op-mondbeademing.'],
-    koolstofdioxide: ['Koolstofdioxide', 'In: 0,03%. Uit: 4%. Koolstofdioxide komt uit je cellen. Het bloed brengt het naar de longblaasjes en je ademt het uit.'],
+    koolstofdioxide: ['Koolstofdioxide', 'In: 0,04%. Uit: 4%. Koolstofdioxide komt uit je cellen. Het bloed brengt het naar de longblaasjes en je ademt het uit.'],
     waterdamp: ['Waterdamp', 'De hoeveelheid waterdamp in de lucht wisselt: op een regenachtige dag is het meer. Uitgeademde lucht bevat altijd meer waterdamp. Adem maar eens tegen een koude ruit. Uitgeademde lucht is ook warmer.']
   };
   function teken() { toonFig($('#l-fig'), 'lucht', {toon: toon}); seg('#l-toon', 't', toon); }
@@ -365,8 +365,8 @@ lab.gezond = (function () {
     fijnstof: '<h3>Fijnstof</h3><p>Grote stofdeeltjes blijven in het slijm hangen. Fijnstof niet: het komt tot in de longblaasjes en blijft daar plakken. Er blijft minder oppervlak over voor de gaswisseling. Fijnstof kan ook ontstekingen veroorzaken.</p><p>Fijnstof komt uit het verkeer, huishoudens, de industrie en de landbouw.</p>',
     roken: '<h3>Roken</h3><p><b>Teer</b> legt een laagje op de longblaasjes (de bruine rand) en maakt de trilhaartjes kapot. Er hoopt zich slijm op: rokers hoesten. <b>Koolmonoxide</b> hecht zich aan hemoglobine, zodat het bloed minder zuurstof vervoert. <b>Nicotine</b> maakt verslaafd.</p><p>Een vape bevat ook nicotine. Wie de rook van een ander inademt, is een meeroker.</p>',
     astma: '<h3>Astma-aanval</h3><p>De spiertjes in de wand van de luchtweg trekken samen (de dikke rode ring) en het slijmvlies zwelt op. Er kan veel minder lucht door. Je wordt benauwd.</p><p>Een aanval kan komen door koud, mistig weer of door stoffen in de lucht, zoals fijnstof. Medicijnen uit een puffer laten de spiertjes ontspannen.</p>',
-    bronchitis: '<h3>Bronchitis</h3><p>De kleinste luchtwegen zijn ontstoken: het slijmvlies is rood en dik, en er is extra slijm. Je bent benauwd en hoest.</p><p>Vaak door een virus, een bacterie of rookdeeltjes. Meestal gaat het na een paar weken over. Chronische bronchitis gaat niet meer over; die komt vaak door roken.</p>',
-    emfyseem: '<h3>Longemfyseem (COPD)</h3><p>De longblaasjes zijn kapot. Een trosje longblaasjes is één groot, slap blaasje geworden. Het oppervlak is veel kleiner, dus er is veel minder gaswisseling. Je bent snel benauwd.</p><p>Chronische bronchitis en longemfyseem heten samen COPD. COPD gaat niet over. Veel mensen met COPD krijgen extra zuurstof via een neusbril.</p>'
+    bronchitis: '<h3>Bronchitis</h3><p>De bronchiën (de vertakkingen van de luchtpijp) zijn ontstoken: het slijmvlies is rood en dik, en er is extra slijm. Je bent benauwd en hoest.</p><p>Vaak door een virus, een bacterie of rookdeeltjes. Meestal gaat het na een paar weken over. Chronische bronchitis gaat niet meer over; die komt vaak door roken.</p>',
+    emfyseem: '<h3>Longemfyseem (COPD)</h3><p>De longblaasjes zijn kapot. Een trosje longblaasjes is één groot, slap blaasje geworden. Het oppervlak is veel kleiner, dus er is veel minder gaswisseling. Je bent snel benauwd.</p><p>Chronische bronchitis en longemfyseem heten samen COPD. COPD gaat niet over. Bij ernstige COPD kan iemand extra zuurstof krijgen via een neusbril.</p>'
   };
   function teken() {
     if (stop) stop();

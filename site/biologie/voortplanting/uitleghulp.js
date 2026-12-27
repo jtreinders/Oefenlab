@@ -77,7 +77,9 @@ window.HULP_VOORTPLANTING = {
   'noodgevallen': { geen: 'advies dat in één keer duidelijk moet zijn' },
   'soa-wat': { geen: 'legt het begrip uit' },
   'soa-merken': { geen: 'noemt de klachten' },
-  'bacterie-virus': { geen: 'twijfelpunt over HPV (issue #2520)' },
+  'bacterie-virus': {
+    snap: '<p>Waarom helpen antibiotica niet tegen een virus? Een bacterie is een levend celletje. Antibiotica maken zo’n celletje kapot.</p><p>Een virus is geen cel. Het zit verstopt <b>in je eigen cellen</b>. Daar kunnen antibiotica niets tegen doen. Je afweer moet het virus zelf opruimen, soms met hulp van andere medicijnen.</p>'
+  },
   'soa-testen': { geen: 'advies dat in één keer duidelijk moet zijn' },
   'penis-schoon': { geen: 'praktisch advies met de reden erbij' },
   'vulva-schoon': { geen: 'praktisch advies met de reden erbij' },

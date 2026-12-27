@@ -16708,5 +16708,33 @@
       "wiskunde/statistieklab-uitleghulp.js",
       "wiskunde/pythagoraslab.html"
     ]
+  },
+  {
+    "id": "biologie-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Hart en bloedsomloop, Ademhaling, Voortplanting, Spijsvertering: uitleg verbeterd",
+    "omschrijving": "Twaalf zinnen in de uitleg zijn verbeterd. Je leest nu wat een hartinfarct precies is, dat bronchitis in de bronchiën zit en dat je lichaam HPV meestal zelf opruimt. In de lucht zit 0,04% koolstofdioxide. Dezelfde verbeteringen staan in de oefenvragen en de oefentoets. Bij tien stappen staat een nieuwe hulpknop.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Biologie",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2537
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomloop-uitleg.js",
+      "biologie/bloedsomloop/bloedsomloop-vwo.js",
+      "biologie/bloedsomloop/uitleghulp.js",
+      "biologie/ademhaling/ademhaling-uitleg.js",
+      "biologie/ademhaling/ademhaling-tekeningen.js",
+      "biologie/ademhaling/uitleghulp.js",
+      "biologie/voortplanting/vp-uitleg.js",
+      "biologie/voortplanting/uitleghulp.js",
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "toetslab/banken/ademhaling-en-verbranding.vragen.js"
+    ]
   }
 ]

@@ -30,7 +30,9 @@ window.HULP_ADEMHALING = {
     snap: '<p>Hoe weet zuurstof welke kant het op moet? Dat weet het niet. Deeltjes bewegen zomaar rond. Toch gaan er meer van <b>veel naar weinig</b>.</p><div data-uh-anim="adem-lokalen"></div><p>In je longen wordt het nooit gelijk. Er stroomt steeds nieuw bloed langs en je ademt steeds nieuwe lucht in.</p>'
   },
   'wisseling-cellen': { geen: 'dezelfde regel als in de stap ervoor' },
-  'in-en-uit': { geen: 'twijfelpunt over het percentage koolstofdioxide in de buitenlucht (issue #2520)' },
+  'in-en-uit': {
+    snap: '<p>Je ademt geen pure koolstofdioxide uit. De lucht die eruit komt, lijkt nog erg op de lucht die erin ging. Er is alleen een klein deel <b>omgeruild</b>.</p><p>Van elke 100 delen lucht zijn er ongeveer 5 delen zuurstof weg. Daarvoor zijn 4 delen koolstofdioxide teruggekomen. De rest is hetzelfde gebleven.</p>'
+  },
   'fijnstof': { geen: 'heeft al een vergelijking met een haar' },
   'fijnstof-in-blaasjes': { geen: 'oorzaak en gevolg staan er al in kleine stappen' },
   'roken': {
@@ -38,8 +40,10 @@ window.HULP_ADEMHALING = {
   },
   'vapen': { geen: 'benoemt gevolgen in gewone woorden' },
   'astma': { geen: 'oorzaak en gevolg staan er al in kleine stappen; het beeld laat het zien' },
-  'bronchitis': { geen: 'twijfelpunt over de plek van de ontsteking (issue #2520)' },
-  'emfyseem': { geen: 'twijfelpunt over extra zuurstof bij COPD (issue #2520)' },
+  'bronchitis': { geen: 'oorzaak en gevolg staan er al in kleine stappen; het beeld laat het zien' },
+  'emfyseem': {
+    snap: '<p>Waarom is één groot blaasje slechter dan veel kleine? Zuurstof gaat door de <b>wand</b> naar het bloed. Het gaat dus om hoeveel wand er is.</p><p>Snijd een brood in plakken. Het blijft evenveel brood, maar er is veel meer snijvlak. Veel kleine blaasjes hebben samen ook veel meer wand dan één groot blaasje.</p>'
+  },
   'energie': {
     meer: '<p>Je lichaam is een kacheltje. Als je stilzit, geef je ongeveer <b>100 watt</b> warmte af. Dat is evenveel als een ouderwetse, felle gloeilamp.</p><p>Met 25 leerlingen is dat samen 2500 watt. Dat is meer dan een elektrisch kacheltje van 2000 watt. Daarom wordt het in een vol lokaal vanzelf warm.</p>'
   },
