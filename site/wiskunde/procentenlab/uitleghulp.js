@@ -85,7 +85,7 @@
       snap: `<p>Gaat er 30% af? Dan is de factor <b>niet</b> 0,3. Vraag je af: hoeveel houd ik over?</p><div data-uh-anim="pr-reep"></div><p>Reken bij korting dus eerst uit hoeveel procent je nog betaalt.</p>` },
     'terug-oud': {
       snap: `<p>20% erbij en daarna 20% eraf: ben je dan terug bij het begin? Nee! De tweede 20% is van een <b>ander</b> bedrag.</p><div data-uh-anim="pr-terug"></div><p>Wil je terug naar OUD, deel dan door de factor.</p>` },
-    'twee-veranderingen': { geen: 'de factorpijl in het beeld klopt niet (#2560); daarna volgt hulp' },
+    'twee-veranderingen': { geen: 'het beeld toont beide factoren; dat het tweede percentage bij een ander bedrag hoort, staat in de hulp bij de vorige stap' },
     'tabel': { geen: 'stelt alleen de vraag' },
     'waarnemingen': { geen: 'de hulp staat bij de volgende stap, waar je de schatting uitrekent' },
     'interpoleren': {

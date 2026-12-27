@@ -249,7 +249,7 @@ function vrijFactor(kop){
     const f1=factor(V.p1),f2=factor(V.p2),twee=V.p2!==0,eind=V.oud*f1*f2,tot=(f1*f2-1)*100,som=V.p1+V.p2,verborgen=twee&&!V.toon;
     const rijen=[{naam:'begin',waarde:V.oud,tekst:T(V.oud)},{naam:'na stap 1',waarde:V.oud*f1,tekst:T(V.oud*f1)}];
     if(twee)rijen.push({naam:'na stap 2',waarde:eind,tekst:T(eind)});
-    beeld({type:'strook',ref:0,rijen,factor:twee?(verborgen?'× ?':'× '+fmt(f1*f2)):'× '+fmt(f1)},
+    beeld({type:'strook',ref:0,rijen,stappen:twee?['× '+fmt(f1),'× '+fmt(f2)]:null,factor:twee?(verborgen?'× ?':'× '+fmt(f1*f2)):'× '+fmt(f1)},
       twee?`× ${fmt(f1)} en dan × ${fmt(f2)}`:`${teken(V.p1)} is × ${fmt(f1)}`,
       twee?(verborgen?'Voorspel eerst het totaal. Of klik op “Laat het totaal zien”.':`Samen: × ${fmt(f1*f2)}. Dat is ${teken(K.rond(tot,1))}`+(Math.abs(tot-som)<1e-9?'.':`, niet ${teken(som)}.`))
           :`Terug naar het begin? Deel door ${fmt(f1)}. Dat is ${teken(K.rond((1/f1-1)*100,1))}, niet ${teken(-V.p1)}.`);
@@ -326,7 +326,7 @@ const VOORBEELDEN=[
     {id:'nieuw',t:'2. NIEUW uitrekenen',p:'Een fiets kost € 250 en wordt 12% duurder. NIEUW = factor × OUD = 1,12 × 250 = <b>€ 280</b>.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
     {id:'factor-afname',t:'3. Een afname',p:'Bij 8% eraf houd je 100% − 8% = 92% over. De factor is 0,92. Een factor <b>kleiner dan 1</b> is een afname. 0,92 × 250 = € 230.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',230,'€ 230')],factor:'× 0,92'}},
     {id:'terug-oud',t:'4. Terug naar OUD',p:'Je weet NIEUW (€ 280) en de toename (12%). Deel dan door de factor: OUD = 280 : 1,12 = <b>€ 250</b>. Haal er niet 12% van 280 af. Die 12% hoort bij OUD.',b:{type:'strook',rijen:[rij('OUD',null),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
-    {id:'twee-veranderingen',t:'5. Twee veranderingen',p:'Eerst 20% erbij, daarna 50% erbij. Vermenigvuldig de factoren: 1,2 × 1,5 = 1,8. Samen is dat <b>80%</b> erbij, niet 70%.',b:{type:'strook',rijen:[rij('begin',100,'100%'),rij('na stap 1',120,'120%'),rij('na stap 2',180,'180%')],factor:'× 1,8'}}]},
+    {id:'twee-veranderingen',t:'5. Twee veranderingen',p:'Eerst 20% erbij, daarna 50% erbij. Vermenigvuldig de factoren: 1,2 × 1,5 = 1,8. Samen is dat <b>80%</b> erbij, niet 70%.',b:{type:'strook',rijen:[rij('begin',100,'100%'),rij('na stap 1',120,'120%'),rij('na stap 2',180,'180%')],stappen:['× 1,2','× 1,5'],factor:'× 1,8'}}]},
   {n:'Schatten in een tabel',w:[
     {id:'tabel',t:'1. Wat staat er in de tabel?',p:'De tabel geeft het aantal leden van een club in vier jaren. Het jaar 2013 staat er niet in. Je kunt wel een schatting maken.',b:lijn({doel:2013})},
     {id:'waarnemingen',t:'2. Kies twee waarnemingen',p:'2013 ligt tussen 2010 en 2018. Gebruik die twee jaren. In 8 jaar komen er 66 − 50 = 16 leden bij. Per jaar is dat 16 : 8 = 2.',b:lijn({doel:2013,paar:[1,2]})},
