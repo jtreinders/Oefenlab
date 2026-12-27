@@ -16465,5 +16465,37 @@
       "toetslab/banken/stoffen-en-mengsels.vragen.js",
       "toetslab/banken/zuren-basen-vwo.vragen.js"
     ]
+  },
+  {
+    "id": "animaties-natuurkunde-hulp-ronde-5",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde: animaties onder de hulpknoppen",
+    "omschrijving": "In Impuls en botsingen, Gravitatie en Quantummechanica staan nu twaalf korte animaties onder de hulpknoppen. Je ziet bijvoorbeeld hoe impuls bij een botsing van het ene karretje naar het andere gaat, waarom een satelliet valt zonder dichterbij te komen en waarom een smal golfpakket het snelst breder wordt. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2527
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/overboeking.js",
+      "natuurkunde/impuls-botsingen/stootvlak.js",
+      "natuurkunde/impuls-botsingen/kop-aan-staart.js",
+      "natuurkunde/impuls-botsingen/uitleghulp.js",
+      "natuurkunde/gravitatielab/vallen-en-wegbuigen.js",
+      "natuurkunde/gravitatielab/overgangsbaan.js",
+      "natuurkunde/gravitatielab/perken.js",
+      "natuurkunde/gravitatielab/tijdstap.js",
+      "natuurkunde/gravitatielab/bal-en-trein.js",
+      "natuurkunde/gravitatielab/uitleghulp.js",
+      "natuurkunde/quantummechanicalab/twee-golven.js",
+      "natuurkunde/quantummechanicalab/hardlopers.js",
+      "natuurkunde/quantummechanicalab/bolschil.js",
+      "natuurkunde/quantummechanicalab/uitleghulp.js"
+    ]
   }
 ]

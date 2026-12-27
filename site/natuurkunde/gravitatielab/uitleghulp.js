@@ -2,6 +2,11 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { valAnimatie } from './vallen-en-wegbuigen.js';
+import { overgangAnimatie } from './overgangsbaan.js';
+import { perkAnimatie } from './perken.js';
+import { tijdstapAnimatie } from './tijdstap.js';
+import { treinAnimatie } from './bal-en-trein.js';
 
 export const HULP = {
   /* ---------- Gravitatiekracht ---------- */
@@ -95,6 +100,7 @@ export const HULP = {
   'nk-cirkel': {
     snap: `<p>Een satelliet in een baan <b>valt</b> de hele tijd. Hij komt alleen nooit dichterbij.</p>
 <p>Reken het na op 400 km hoogte. Daar is g ongeveer 8,7 m/s². In één seconde valt de kogel dan ruim 4 m. In diezelfde seconde gaat hij 7,7 km vooruit. Over 7,7 km buigt een cirkel met de straal van die baan ook ruim 4 m omlaag.</p>
+<div data-uh-anim="vallen-en-wegbuigen"></div>
 <p>De kogel valt dus precies evenveel als de grond onder hem wegbuigt. Zijn hoogte blijft gelijk. Na een rondje is hij terug bij het kanon.</p>
 <p>In de formule v = √(G·M/r) staat de massa van de kogel niet. Een bout en een ruimtestation hebben op dezelfde hoogte dezelfde snelheid.</p>`,
     meer: `<p>De snelheid volgt uit twee formules die je aan elkaar gelijk zet. De gravitatiekracht is de enige kracht, en die moet precies de middelpuntzoekende kracht leveren.</p>
@@ -115,6 +121,7 @@ export const HULP = {
 <ol><li>De satelliet draait in een lage cirkelbaan. De motor geeft een korte stoot vooruit.</li>
 <li>De baan wordt een ellips. Het punt van de stoot blijft het laagste punt. De overkant komt hoger te liggen.</li>
 <li>Op het hoogste punt geeft de motor een tweede stoot. De baan wordt weer een cirkel, nu op de grote hoogte.</li></ol>
+<div data-uh-anim="overgangsbaan"></div>
 <p>Een stoot verandert dus vooral de <b>andere kant</b> van de baan. Wil een astronaut een voorwerp inhalen dat vóór hem in dezelfde baan vliegt, dan helpt gas geven niet: hij komt dan in een hogere, tragere baan en raakt juist achterop.</p>`,
     voorkennis: [{ stap: 'nk-cirkel', tekst: 'Precies snel genoeg: een cirkelbaan', waarom: 'Daar staat welke snelheid precies een cirkel geeft.' }]
   },
@@ -275,6 +282,8 @@ export const HULP = {
 <p>Vergelijk twee taartpunten van bijvoorbeeld elk tien dagen:</p>
 <ul><li><b>Ver van de zon</b> is de taartpunt lang. Om dezelfde oppervlakte te krijgen moet hij smal zijn. De komeet legt een klein stukje baan af: hij gaat langzaam.</li>
 <li><b>Dicht bij de zon</b> is de taartpunt kort. Hij moet dus breed zijn. De komeet legt een groot stuk baan af: hij gaat snel.</li></ul>
+<p>Kijk hoe de twee taartpunten tegelijk groeien.</p>
+<div data-uh-anim="perken"></div>
 <p>De wet zegt niet waaróm de komeet versnelt. Dat weet je uit de vorige reeks: dicht bij de zon is gravitatie-energie omgezet in bewegingsenergie.</p>`,
     meer: `<p>Achter de perkenwet zit een behoudswet. In het perihelium en het aphelium staat de snelheid loodrecht op de lijn naar de zon. Voor die twee punten geldt dan een eenvoudige regel:</p>
 <p class="uh-som">r<sub>P</sub> · v<sub>P</sub> = r<sub>A</sub> · v<sub>A</sub></p>
@@ -326,6 +335,8 @@ export const HULP = {
     snap: `<p>Teken een cirkel met twaalf rechte lijntjes. Je krijgt een twaalfhoek. Hij lijkt op een cirkel, maar hij is het niet. Met honderd lijntjes zie je het verschil niet meer.</p>
 <p>Het model doet iets vergelijkbaars. Binnen één tijdstap gaat de satelliet rechtdoor, met een vaste snelheid. Pas aan het eind van de stap wordt de richting bijgestuurd.</p>
 <p>Bij een grote dt is dat bijsturen steeds te laat. De satelliet is al een flink stuk rechtdoor gevlogen. Die fout wordt niet hersteld: het volgende stapje begint op de verkeerde plek. Zo stapelen de fouten zich op en schuift de baan weg.</p>
+<p>Hier is dezelfde baan drie keer doorgerekend, met steeds meer stappen.</p>
+<div data-uh-anim="tijdstap"></div>
 <p>Het is dus geen fout in de natuurkunde, maar een fout in het rekenen.</p>`,
     meer: `<p>Hoe weet je of dt klein genoeg is? Twee controles die je altijd kunt doen:</p>
 <ul><li><b>Halveer dt</b> en reken opnieuw. Verandert de uitkomst niet meer merkbaar, dan was dt klein genoeg. Verandert ze wel, halveer dan nog eens.</li>
@@ -348,6 +359,7 @@ export const HULP = {
 <p>De bal komt aan met 10 m/s. De trein rijdt de bal tegemoet met 20 m/s.</p>
 <ol><li><b>Vanuit de trein gezien</b> komt de bal aan met 10 + 20 = 30 m/s. Hij kaatst terug met ook 30 m/s.</li>
 <li><b>Vanaf het perron gezien</b> tel je de snelheid van de trein er weer bij: 30 + 20 = 50 m/s.</li></ol>
+<div data-uh-anim="bal-en-trein"></div>
 <p>Voor de machinist is er niets bijzonders gebeurd. Voor iemand op het perron is de bal veel sneller geworden.</p>
 <p>Jupiter is de trein, de sonde is de bal, en de zon is het perron. De sonde raakt Jupiter niet aan: de gravitatie doet het werk van de botsing.</p>`,
     meer: `<p>Zonder deze truc zouden de buitenste planeten bijna onbereikbaar zijn. Een raket kan niet genoeg brandstof meenemen.</p>
@@ -377,3 +389,12 @@ export const HULP = {
     { naar: '../relativiteit/index.html', tekst: 'Relativiteit', waarom: 'Daar zie je waar de wetten van Newton niet meer genoeg zijn.' }
   ]
 };
+
+/* Verklarende animaties bij de hulpknoppen (issue #2266, ronde 5). Elk bestand heeft een rekenmodel zonder DOM, gebouwd op
+   model.js van dit lab; de getallen zijn vastgelegd in bronnen/tests/gravitatie-animaties.test.mjs.
+   Getallen die ook in de hulptekst staan (7,7 km en ruim 4 m; 10, 20, 30 en 50 m/s) bewaakt de test. */
+valAnimatie('vallen-en-wegbuigen');
+overgangAnimatie('overgangsbaan');
+perkAnimatie('perken');
+tijdstapAnimatie('tijdstap');
+treinAnimatie('bal-en-trein');
