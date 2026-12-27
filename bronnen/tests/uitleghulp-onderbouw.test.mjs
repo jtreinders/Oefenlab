@@ -9,6 +9,7 @@ test('Kubus: het getal in beeld is steeds het aantal getekende kubusjes', () => 
   wil.forEach((n, i) => assert(A.teken(i / (wil.length - 1)).svg.includes(`>${n}<`)));
   let vorig = 0; for (let t = 0; t <= 1.0001; t += .01) { const n = +A.teken(t).svg.match(/>(\d+)<\/text>/)[1]; assert(n >= vorig); vorig = n; }
   assert.equal(vorig, 1000);
+  for (const [i, n] of wil.entries()) for (const d of i < 4 ? [.05, .1] : [0]) assert(A.teken(i / 4 + d).svg.includes(`>${n}<`), 'de teller wacht bij het getal in de zin');
 });
 test('Alleen de labs met hulpteksten laden de knoppen', () => {
   const heeft = f => readFileSync(new URL(`../../site/${f}.html`, import.meta.url), 'utf8').includes('window.HULP_STOFFEN = {');

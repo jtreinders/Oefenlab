@@ -7,6 +7,7 @@ const DRAAD = { brug: false, links: { metaal: 'nikkel', ion: 'Ni²⁺' }, rechts
 test('zinnen en beelden', () => { keur(Z, DRAAD); keur(Z, BRUG); });
 test('alleen een draad: 3 atomen geven 6+ en 6−, daarna stopt de stroom', () => {
   assert.deepEqual([0, 1 / 3, 2 / 3, 1].map(t => { const q = Z.toestand(t, DRAAD).lading; return [q.L, q.R]; }), [[0, 0], [2, -2], [6, -6], [6, -6]]);
+  for (const t of tijden(300)) { const S = Z.toestand(t, DRAAD); if (S.fase === 1) assert.deepEqual(S.lading, { L: 2, R: -2 }, 'het beeld wacht op 2+ en 2− zolang die zin er staat'); }
   assert.equal(Z.toestand(1, DRAAD).stroom, false); assert.equal(Z.toestand(1, DRAAD).op, 3);
 });
 test('met zoutbrug: de ionen herstellen de lading, de stroom blijft lopen', () => {

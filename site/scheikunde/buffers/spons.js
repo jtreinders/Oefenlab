@@ -40,7 +40,7 @@ export function teksten(inst){
   const eerste=`De spons is de buffer. Elk leeg gaatje is 1 mmol ${b}, elk gaatje met H is 1 mmol ${z}.`;
   if(S[3].los)return [
     `${eerste} Er zijn ${S[0].base} lege gaatjes. Er komt ${m.erbij} mmol H₃O⁺ aan.`,
-    `Elk H₃O⁺ geeft zijn H⁺ aan een leeg gaatje en wordt water. Er zijn nog ${S[1].base} lege gaatjes.`,
+    `Elk H₃O⁺ geeft zijn H⁺ aan een leeg gaatje en wordt water. Tel mee: er zijn steeds minder lege gaatjes.`,
     `De spons is vol: ${b} is op. Verder toegevoegd H₃O⁺ kan nergens meer heen.`,
     `Er blijft ${S[3].los} mmol H₃O⁺ los in de oplossing.`+(m.volume?` In ${m.volume} mL is dat ${getal(S[3].los/m.volume,2)} mol/L: de pH is ${getal(pHlos(S[3].los,m.volume))}.`:'')
   ];

@@ -28,3 +28,4 @@ test('het zwembad: evenveel erbij, zoals in de hulptekst', () => {
   const a0 = evenwicht(0), a1 = evenwicht(.01); assert.ok(Math.abs((V.hco3.wordt - V.hco3.was) - V.erbij - 1000 * (a0.oh - a1.oh)) < 1e-9); assert.ok(V.hco3.wordt - V.hco3.was < .001); assert.equal(Z.mmolL(V.erbij), '0,00033'); assert.equal(Math.floor(V.keer), 9);
   const a = Z.peil(0), b = Z.peil(1); assert.ok(Math.abs(b.zwembad - a.zwembad) < .01); assert.ok(Math.abs(b.glaasje / a.glaasje - V.keer) < 1e-6);
 });
+test('spons die op is: de zin noemt geen aantal dat in beeld al verder loopt', () => { assert.doesNotMatch(S.teksten({ base: 8, zuur: 8, erbij: 11 })[1], /\d+ lege/); });
