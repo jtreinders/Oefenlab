@@ -508,6 +508,26 @@ function springer(it){
  return s + `<circle class="sb-punt${tintklas(tint)}" cx="${r(x + n * w)}" cy="${r(y - Math.sin(Math.PI * f) * (hoog + 10))}" r="10"/></g>`;
 }
 
+// Sprongen van x1 naar x2, naar links of naar rechts. v = 0 tot 1: hoe ver de bal is. n sprongen; bal: 0 = alleen de bogen.
+function hop(it){
+ const {x1=0,x2=100,y=120,n=1,v=1,hoog=34,bal=1,tint=1,zicht=1} = it;
+ const w = (x2 - x1) / n, ver = v * n, heel = Math.floor(ver + 1e-6), f = Math.max(0, ver - heel);
+ const boog = (i, tot) => { let d = ''; for(let k = 0; k <= 12; k++){ const q = tot * k / 12; d += `${k ? 'L' : 'M'}${r(x1 + (i + q) * w)} ${r(y - 10 - Math.sin(Math.PI * q) * hoog)}`; } return `<path class="sb-sprong${tintklas(tint)}" d="${d}"/>`; };
+ let s = `<g opacity="${r2(zicht)}">`;
+ for(let i = 0; i < heel; i++) s += boog(i, 1);
+ if(f > .01) s += boog(heel, f);
+ return s + (bal ? `<circle class="sb-punt${tintklas(tint)}" cx="${r(x1 + ver * w)}" cy="${r(y - Math.sin(Math.PI * f) * (hoog + 10))}" r="10"/>` : '') + '</g>';
+}
+
+// Thermometer. v = stand; schaal van min tot max, met een streepje per graad en een getal per `per` graden.
+function thermometer(it){
+ const {x=60,y=20,h=180,min=-8,max=4,v=0,per=2,zicht=1} = it, Y = q => y + (max - q) / (max - min) * h;
+ let s = `<g opacity="${r2(zicht)}"><rect class="sb-leeg" x="${r(x - 9)}" y="${r(y - 12)}" width="18" height="${r(h + 24)}" rx="9"/><rect class="sb-stukvul" x="${r(x - 5)}" y="${r(Y(v))}" width="10" height="${r(y + h + 10 - Y(v))}"/><circle class="sb-stukvul" cx="${r(x)}" cy="${r(y + h + 16)}" r="13"/>`;
+ s += `<rect class="sb-rand" x="${r(x - 9)}" y="${r(y - 12)}" width="18" height="${r(h + 18)}" rx="9"/><circle class="sb-rand" cx="${r(x)}" cy="${r(y + h + 16)}" r="14"/><rect class="sb-stukvul" x="${r(x - 5)}" y="${r(y + h - 4)}" width="10" height="16"/>`;
+ for(let q = min; q <= max; q++){ const groot = q % per === 0; s += `<line class="sb-streep" x1="${r(x + 9)}" y1="${r(Y(q))}" x2="${r(x + (groot ? 21 : 15))}" y2="${r(Y(q))}"/>`; if(groot) s += `<text class="sb-klein${q === 0 ? ' sb-vet' : ''}" x="${r(x + 26)}" y="${r(Y(q) + 6)}">${String(q).replace('-', '−')}</text>`; }
+ return s + '</g>';
+}
+
 // Een poppetje, met of zonder bril.
 function poppetje(it){
  const {x=0,y=0,maat=1,bril=0,kleur=0,tint=1,zicht=1} = it;
@@ -515,7 +535,7 @@ function poppetje(it){
  return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul${tintklas(tint)}" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
 }
 
-export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
+export const bouwers = {stuk, fiche, kubus, getal, heuvel, taartpunt, snede, kader, springer, hop, thermometer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
@@ -543,7 +563,7 @@ const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...
 
 // Waarden die een item heeft als ze er niet bij staan. Zonder deze lijst springt zo'n waarde pas aan het eind van de overgang.
 const VORM = {tint:1, rand:1, wit:1}, LETTERS = {vlak:0, nadruk:false, grootte:22};
-const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
+const STANDAARD = {stuk:VORM, taartpunt:{...VORM, uit:0}, fiche:{tint:1}, poppetje:{tint:1, kleur:0}, springer:{tint:1}, hop:{tint:1}, tekst:LETTERS, getal:LETTERS, breuk:{vlak:0}};
 function mengItem(a, b, t){
  const van = {...STANDAARD[a.soort], ...a}, naar = {...STANDAARD[b.soort], ...b}, uit = mengWaarde(van, naar, t);
  // Kleuren lopen niet in elkaar over: halverwege wisselen ze.
