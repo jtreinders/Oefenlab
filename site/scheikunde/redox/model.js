@@ -18,7 +18,8 @@ export function lees(f) {
 /* ---------- de redoxtabel ----------
    links: oxidator-kant (met de elektronen), rechts: reductor-kant.
    Waarden: Binas havo/vwo 7e editie, tabel 48 (nagekeken 16-12-2026); Br₂ is hier opgelost broom (broomwater).
-   voorwaarde: 'zuur' = alleen met H⁺ erbij, 'niet-zuur' = alleen zonder H⁺. */
+   voorwaarde: 'zuur' = als oxidator alleen met H⁺ erbij (H⁺ staat links), 'niet-zuur' = alleen zonder H⁺.
+   Lees je een zuur-halfreactie andersom (reductor), dan ontstaat er juist H⁺: zuur is dan niet nodig (#2465). Zie kanRed. */
 const H = (E0, links, e, rechts, o = {}) => ({E0, links, e, rechts, ...o});
 export const TABEL = [
   H(2.87, [[1, 'F₂']], 2, [[2, 'F⁻']]),
@@ -105,7 +106,12 @@ export const deeltjesVan = ids => [...new Set([...ids.flatMap(id => oplossing(id
 /* welke halfreacties kunnen meedoen? */
 const magVoorwaarde = (h, d) => !h.voorwaarde || (h.voorwaarde === 'zuur' ? d.includes('H⁺') : !d.includes('H⁺'));
 export const kanOx = (h, d) => d.includes(h.ox) && magVoorwaarde(h, d) && (h.voorwaarde !== 'niet-zuur' || h.ox !== 'MnO₄⁻' || true);
-export const kanRed = (h, d) => d.includes(h.red) && magVoorwaarde(h, d);
+/* Een reductor uit een zuur-halfreactie heeft zelf geen H⁺ nodig: SO₂ en H₂O₂ doen ook zonder zuur mee.
+   Uitzondering is water: dat rekent het lab alleen in zuur milieu als reductor (besluit JT 27-12-2026).
+   Anders zou chloorwater volgens de tabel met water zelf reageren, en dat gaat in de praktijk heel langzaam. */
+export const kanRed = (h, d) => d.includes(h.red) && (h.voorwaarde === 'zuur' && h.red !== 'H₂O' ? true : magVoorwaarde(h, d));
+/* staat water als reductor in de tabel onder deze oxidator, terwijl het lab die reactie weglaat? */
+export const waterWeggelaten = b => !!b.ox && !b.d.includes('H⁺') && b.ox.ox !== 'H₂O' && b.ox.E0 > TABEL.find(h => h.red === 'H₂O' && h.ox === 'O₂').E0;
 export function rolVan(f) {
   const ox = TABEL.some(h => h.ox === f), red = TABEL.some(h => h.red === f);
   return ox && red ? 'beide' : ox ? 'oxidator' : red ? 'reductor' : 'geen';
@@ -119,6 +125,8 @@ export function totaal(ox, red) {
   const zet = (m, l, f) => l.forEach(([n, s]) => m.set(s, (m.get(s) || 0) + n * f));
   zet(L, ox.links, a); zet(R, ox.rechts, a); zet(L, red.rechts, b); zet(R, red.links, b);
   const ruw = {L: new Map(L), R: new Map(R)};
+  /* H⁺ en OH⁻ aan dezelfde kant vormen samen water */
+  for (const m of [L, R]) { const w = Math.min(m.get('H⁺') || 0, m.get('OH⁻') || 0); if (w) { m.set('H⁺', m.get('H⁺') - w); m.set('OH⁻', m.get('OH⁻') - w); m.set('H₂O', (m.get('H₂O') || 0) + w); } }
   for (const s of [...L.keys()]) if (R.has(s)) { const m = Math.min(L.get(s), R.get(s)); L.set(s, L.get(s) - m); R.set(s, R.get(s) - m); }
   const lijst = m => [...m].filter(([, n]) => n > 0).map(([s, n]) => [n, s]);
   const tekst = (l, r) => `${zijde(l)} → ${zijde(r)}`;
