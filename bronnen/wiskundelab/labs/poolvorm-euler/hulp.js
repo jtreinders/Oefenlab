@@ -3,7 +3,7 @@
    bouw.py zet dit bestand in de pagina; alles van de animaties staat daarom in één naam (POOLANIM).
    Getest met: node --test bronnen/tests/uitleghulp-ronde-8.test.mjs */
 const POOLANIM=(()=>{
-  const INKT='#16233b',ZACHT='#4f5a6e',AS='#8a94a6',KLEUR=['#1d4fd8','#b45309','#17703f'],G=Math.PI/180;
+  const INKT='#16233b',ZACHT='#4f5a6e',AS='#8a94a6',KLEUR=['#1d4fd8','#b45309','#be185d'],G=Math.PI/180;
   const klem=x=>Math.max(0,Math.min(1,x)),deel=(x,a,b)=>klem((x-a)/(b-a)),glad=u=>u*u*(3-2*u),f1=x=>(+x).toFixed(1);
   const nl=(x,d=0)=>x.toFixed(d).replace('-','−').replace('.',',');
 
