@@ -16817,6 +16817,94 @@
     ]
   },
   {
+    "id": "2026-12-27-oefentoetsen-scheikunde-uitleg",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen scheikunde: meer uitleg",
+    "omschrijving": "Bij 39 vragen over het periodiek systeem en over stoffen en mengsels staat nu uitleg bij het antwoord. Een paar vragen zijn preciezer gemaakt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Oefentoetsen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2544
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/periodiek-systeem.vragen.js",
+      "toetslab/banken/stoffen-en-mengsels.vragen.js"
+    ]
+  },
+  {
+    "id": "2026-12-27-wereldsteden-vs",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Wereldsteden in de VS",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: rijd van het centrum naar de suburb, bouw een edge city en onderzoek met echte cijfers wie waar woont in New York, Los Angeles en Washington.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldsteden-vs/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldsteden-vs/lab.js",
+      "aardrijkskunde/wereldsteden-vs/model.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ronde-10",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij nog zes onderdelen van Techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Verbrandingsmotoren, Stoom en warmte, Warmtepomp en koelkast, Lassen, Besturen met een PLC en Logische schakelingen staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2553
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/uitleghulp.js",
+      "techniek/stoomlab/uitleghulp.js",
+      "techniek/warmtepomplab/uitleghulp.js",
+      "techniek/laslab/uitleghulp.js",
+      "techniek/plclab/uitleghulp.js",
+      "techniek/logische-schakelingen/uitleghulp-basis.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ronde-11",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij Turbines, Perslucht, Trein en meer techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten en 3D-printen en Trein en spoor staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2555
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/uitleghulp.js",
+      "techniek/pneumatieklab/uitleghulp.js",
+      "techniek/productielab/uitleghulp.js",
+      "techniek/verspaningslab/uitleghulp.js",
+      "techniek/fabricagelab/uitleghulp.js",
+      "techniek/spoorwegtechnieklab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-biologie-aardrijkskunde-ronde-13",
     "publicatiedatum": null,
     "titel": "Hulpknoppen bij Osmose, Temperatuurregeling en drie aardrijkskundelabs",
