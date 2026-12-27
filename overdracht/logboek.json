@@ -16018,5 +16018,25 @@
       "rekenen/schatten-rekenmachine.html",
       "rekenen/meten.html"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij formules en vergelijkingen",
+    "omschrijving": "Bij Formules en lineaire verbanden en Vergelijkingen en modellen zie je nu wat er gebeurt: een balans waar je aan twee kanten iets af haalt, punten die in een grafiek worden gezet en een vat dat volloopt. Onder de knop Ik snap het nog niet staan tien nieuwe animaties, zoals een loper die inhaalt en een kassabon waarop een getal ontbreekt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/formules.html",
+      "rekenen/vergelijkingen.html"
+    ]
   }
 ]
