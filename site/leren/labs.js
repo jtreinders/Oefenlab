@@ -521,6 +521,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'continenten-op-drift', ld: ["bewijs", "opbouw", "motor", "vervorming", "tijd"] }] },
   { id: 'globalisering', titel: "Globalisering", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/globalisering/index.html', oefen: 'tab',
     banken: [{ bank: 'globalisering', ld: ["krimp", "handel", "macht", "productie", "gevolg"] }] },
+  { id: 'landschapszones', titel: "Landschapszones en landdegradatie", vak: 'aardrijkskunde', bestand: '../aardrijkskunde/landschapszones/index.html', oefen: 'tab',
+    banken: [{ bank: 'landschapszones', ld: ["zones", "bodem", "erosie", "droog", "dooi"] }] },
   { id: 'vulkanen', titel: 'Vulkanen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/vulkanen/index.html', oefen: 'tab',
     banken: [{ bank: 'vulkanen', ld: ['magma', 'typen', 'platen', 'hotspot', 'risico'] }] },
   { id: 'zeestromen', titel: 'Zeestromen', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/zeestromen/index.html', oefen: 'tab',
