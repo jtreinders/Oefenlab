@@ -16404,5 +16404,26 @@
       "techniek/hydraulieklab/uitleghulp.js",
       "techniek/pompenlab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-scheikunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen scheikunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor scheikunde zijn vraag voor vraag nagekeken. Bij negen rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Ook zijn een paar vakfouten en onduidelijke vragen verbeterd.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2526
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/evenwicht.vragen.js",
+      "toetslab/banken/stoffen-en-mengsels.vragen.js",
+      "toetslab/banken/zuren-basen-vwo.vragen.js"
+    ]
   }
 ]
