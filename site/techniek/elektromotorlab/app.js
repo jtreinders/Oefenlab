@@ -537,7 +537,8 @@ function renderVrij() {
       ${schuif('vL', 'Belasting', 0, 150, 10, Math.round(DSP.last * 100), '% van nominaal', v => String(Math.round(v)))}
       <p><label for="vPlaat"><b>Motorplaatje</b></label><br><select id="vPlaat"><option value="230,400" ${DSP.plaat[0] === 230 ? 'selected' : ''}>230/400 V Δ/Y</option><option value="400,690" ${DSP.plaat[0] === 400 ? 'selected' : ''}>400/690 V Δ/Y</option></select> <span class="small">net: 400 V tussen twee fasen</span></p>
       <span class="seg" id="vSch" role="group" aria-label="Schakeling"><button type="button" data-s="ster" aria-pressed="${DSP.schakeling === 'ster'}">Ster (Y)</button><button type="button" data-s="driehoek" aria-pressed="${DSP.schakeling === 'driehoek'}">Driehoek (Δ)</button></span>
-      <p class="small" id="vSchUitleg">Spanning op één wikkeling: <b>${nl(wikkelSpanning(DSP.net, DSP.schakeling), 0)} V</b>. Gemaakt voor ${DSP.plaat[0]} V. ${DSP.schakeling === goed ? 'Dat klopt.' : `Dat klopt niet: kies ${goed}.`}</p>`;
+      <p class="small" id="vSchUitleg">Spanning op één wikkeling: <b>${nl(wikkelSpanning(DSP.net, DSP.schakeling), 0)} V</b>. Gemaakt voor ${DSP.plaat[0]} V. ${DSP.schakeling === goed ? 'Dat klopt.' : `Dat klopt niet: kies ${goed}.`}</p>
+      <p><a href="../vermogenselektronicalab/#aanloop/vrij">Relais, contactors en ster-driehoekaanloop</a></p>`;
   }
   html += `<table class="meters" id="vMeters" aria-live="off"></table>`;
   const lijst = STORINGEN[m];

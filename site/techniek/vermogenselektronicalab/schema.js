@@ -1,3 +1,5 @@
+import {format} from './scope.js';
+
 const path = (points, cls = 'wire') => `<path class="${cls}" d="M${points}"/>`;
 const text = (x, y, label, cls = '') => `<text class="${cls}" x="${x}" y="${y}">${label}</text>`;
 const point = (x, y) => `<circle class="node" cx="${x}" cy="${y}" r="3.5"/>`;
@@ -118,7 +120,70 @@ function fullBridge(f) {
   );
 }
 
+function rectifierVariant(f, p) {
+  const three = p.topology === 'three';
+  const lines = three ? [71, 121, 171] : [76, 174];
+  const conducting = f.charging > 1e-8;
+  const top = 27, bottom = 219;
+  const legs = lines.map((y,i) => {
+    const x = 181 + i * 57;
+    const lead = `90,${y} H${x}`;
+    const upper = `${x},${y} V${top}`;
+    return path(lead) + point(x,y) + path(`${x},${y} V${(y+top)/2+11} M${x},${(y+top)/2-11} V${top}`) +
+      diode(x,(y+top)/2,-90) + point(x,top) +
+      (three ? path(`${x},${y} V${(y+bottom)/2-11} M${x},${(y+bottom)/2+11} V${bottom}`) +
+        diode(x,(y+bottom)/2,-90) + point(x,bottom) : '') +
+      (conducting && i === f.high ? flow(lead) + flow(upper) : '') +
+      (three && conducting && i === f.low ? flow(`${x},${bottom} V${y} H90`,false,true) : '') +
+      text(111,y-10,three ? ['L1','L2','L3'][i] : ['A','B'][i]);
+  }).join('');
+  const left = three
+    ? path('38,71 V171') + point(38,121) + lines.map(y =>
+      path(`38,${y} H45 M83,${y} H90`) + source(64,y,true)).join('') +
+      (conducting ? flow(`90,${lines[f.low]} H38 V${lines[f.high]} H90`,false,true) : '')
+    : path('90,76 H63 V81 M63,119 V131 M63,169 V174 H90 M63,125 H32 V219 H181') +
+      source(63,100,true) + source(63,150,true) + point(63,125) + text(80,244,'Middenaftakking') +
+      (conducting ? flow(`181,219 H32 V125 H63 V${lines[f.high]} H90`,false,true) : '');
+  const capacitorLeg = '365,27 V118 M365,130 V219';
+  return left + legs + path('181,27 H446 M181,219 H446 M446,27 V103 M446,145 V219') +
+    resistor(446,124,90,'R',27,5) +
+    (p.capacitance ? path(capacitorLeg) + capacitor(365,124,'C') +
+      point(365,top) + point(365,bottom) +
+      (Math.abs(f.capacitor) > 1e-8 ? flow(capacitorLeg,f.capacitor < 0,true) : '') : '') +
+    (f.load > 1e-8 ? flow('446,27 V219') : '') +
+    (conducting ? flow(`${181 + f.high * 57},27 H446`) +
+      flow(`446,219 H${three ? 181 + f.low * 57 : 181}`,false,true) : '') +
+    text(478,44,'+') + text(478,216,'−');
+}
+
+function buckBoost(f, p) {
+  const invert = p.topology === 'inverting';
+  const store = f.phase === 'store';
+  const transfer = f.phase === 'transfer';
+  if (invert) {
+    return path('52,106 V48 H112 M146,48 H190 V95 M190,151 V191 H52 V144 M190,48 H240 M262,48 H438 V103 M438,145 V191 H190 M358,48 V118 M358,130 V191') +
+      source(52,125,false) + sw(129,48,0,store,'S') + coil(190,123,90,'L',-28,0) +
+      diode(251,48,180,'D') + capacitor(358,124,'C') + resistor(438,124,90,'R',26,5) +
+      [[190,48],[190,191],[358,48],[358,191]].map(([x,y]) => point(x,y)).join('') +
+      text(438,30,'− uitgang') + text(438,218,'+ gemeen') +
+      (store ? flow('52,106 V48 H190 V191 H52 V144') :
+        transfer ? flow('358,48 H190 V191 H358') : '') +
+      (f.output < 0 ? flow('358,191 H438 V48 H358',false,true) : '') +
+      (Math.abs(f.capacitor) > 1e-6 ? flow('358,191 V130 M358,118 V48',f.capacitor < 0,true) : '');
+  }
+  return path('52,105 V35 H144 V48 M144,82 V151 M144,185 V208 H52 V143 M144,208 H444 M144,114 H206 M262,114 H317 M317,114 V82 M317,48 V35 H444 V103 M317,114 V151 M317,185 V208 M444,145 V208 M381,35 V118 M381,130 V208') +
+    source(52,124,false) + sw(144,65,90,store,'S1',-29,3) + sw(144,168,90,transfer,'S2',-29,3) +
+    sw(317,65,90,transfer,'S3',-29,3) + sw(317,168,90,store,'S4',-29,3) +
+    coil(234,114,0,'L') + capacitor(381,124,'C') + resistor(444,124,90,'R',25,5) +
+    [[144,114],[317,114],[144,208],[317,208],[381,35],[381,208]].map(([x,y]) => point(x,y)).join('') +
+    (store ? flow('52,105 V35 H144 V114 H317 V208 H52 V143') :
+      transfer ? flow('144,208 V114 H317 V35 H381') : '') +
+    (f.output > 0 ? flow('381,35 H444 V208 H381',false,true) : '') +
+    (Math.abs(f.capacitor) > 1e-6 ? flow('381,35 V118 M381,130 V208',f.capacitor < 0,true) : '');
+}
+
 function converter(f, p) {
+  if (p.topology === 'inverting' || p.topology === 'noninverting') return buckBoost(f,p);
   const boost = p.topology === 'boost';
   const store = f.phase === 'store';
   const transfer = f.phase === 'transfer';
@@ -164,11 +229,13 @@ function inverter(f) {
 export function schematic(id, f, p, stage) {
   switch (id) {
     case 'diode': return half(f,p);
-    case 'brug': return bridge(f,p);
+    case 'brug': return p.topology && p.topology !== 'bridge' ? rectifierVariant(f,p) : bridge(f,p);
     case 'schakelaar': return transistor(f,p);
     case 'pwm': return pwm(f);
     case 'h-brug': return fullBridge(f);
     case 'converters': return converter(f,p);
+    case 'aanloop': return starter(f);
+    case 'gatelading': return gateSchema(f,p);
     case 'frequentieregelaar': return stage === 'front' ? bridge(f,p,true) : inverter(f);
   }
   return '';
@@ -259,15 +326,16 @@ function dcRotor(angle, speed, current) {
     (speed ? `<path class="field-arrow" d="M${speed > 0 ? '346,100 Q362,125 340,160' : '340,160 Q362,125 346,100'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
-function rotor(angle, rotating, field = false) {
+function rotor(angle, rotating, fieldAngle) {
+  const field = fieldAngle !== undefined;
   const a = angle * 180 / Math.PI;
   const stator = circle(250,121,91,'frame') + circle(250,121,65,'rotor-gap') +
     Array.from({length: field ? 6 : 2}, (_, i) => rotate(layer(-31,-83,62,20,i % 2 ? 'n-type' : 'p-type'),
       250,121,i * (field ? 60 : 180))).join('');
   const hub = rotate(circle(0,0,35,'metal') + rect(-31,-11,62,22,'copper',6) +
     path('-22,0 H22') + circle(0,0,8,'symbol'),250,121,a);
-  const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,a) : '';
-  return stator + hub + indicator + text(250,233, field ? 'Rotor volgt het draaiveld · zonder slip' : 'Stator en rotor') +
+  const indicator = field ? rotate(arrow(-58,0,58,0,'field-arrow'),250,121,fieldAngle * 180 / Math.PI) : '';
+  return stator + hub + indicator + text(250,233, field ? 'Draaiveld (pijl) · rotor (koperstaven)' : 'Stator en rotor') +
     (rotating && !field ? `<path class="field-arrow" d="M${rotating > 0 ? '332,90 Q361,121 331,155' : '331,155 Q361,121 332,90'}" marker-end="url(#section-arrow)"/>` : '');
 }
 
@@ -284,16 +352,116 @@ function winding(f) {
 export function crossSection(id, f, p, stage, visualAngle, converterPart) {
   const parts = {
     diode: () => junction(f,p),
-    brug: () => p.capacitance ? plates(f.output, f.capacitor, p.voltage) :
+    brug: () => p.capacitance ? plates(Math.abs(f.output), f.capacitor, p.voltage) :
       junction({phase: f.charging ? 'conduct' : 'threshold'}, {direction: 1, voltage: p.voltage}),
     schakelaar: () => silicon(f,p),
     pwm: () => dcRotor(visualAngle, f.speed, f.current),
     'h-brug': () => dcRotor(visualAngle, f.speed, f.current),
     converters: () => converterPart === 'spoel' ? winding(f)
-      : plates(f.output, f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
+      : plates(Math.abs(f.output), f.capacitor, p.topology === 'buck' ? p.voltage : p.voltage / (1 - p.duty / 100)),
     frequentieregelaar: () => stage === 'front'
       ? plates(f.bus, f.rectified - f.busCurrent, p.voltage)
-      : rotor(-f.angle, true, true)
+      : rotor(-f.rotorAngle, f.speed, -f.angle),
+    aanloop: () => converterPart === 'aanloopmotor'
+      ? rotor(f.angle, f.speed, f.phase === 'star' || f.phase === 'delta' ? f.t * Math.PI * 50 : undefined)
+      : converterPart === 'stuurrelais' ? stuurrelais(f) : contactor(f),
+    gatelading: () => gateDetail(f,p)
   };
   return sectionDefs + parts[id]();
+}
+
+function starter(f) {
+  const terminals = [115,235,355];
+  return terminals.map((cx,i) => {
+    const starX = cx - 27;
+    const deltaX = cx + 28;
+    const next = terminals[(i + 1) % 3] + 17;
+    const level = 190 + i * 13;
+    const upper = `${cx},26 V48 M${cx},82 V109`;
+    const starTop = `${cx},171 H${starX} V181`;
+    const starBottom = `${starX},215 V229`;
+    const deltaIn = `${cx},171 H${deltaX} V${level}`;
+    const deltaOut = `${deltaX+34},${level} H${next} V100 H${terminals[(i+1)%3]}`;
+    const forward = Math.sin(2 * Math.PI * 50 * f.t - 2 * Math.PI * i / 3) >= 0;
+    return path(upper) + sw(cx,65,90,f.gesloten[0],'K1',23,4) +
+      path(`${cx},109 V111 M${cx},167 V171`) + coil(cx,139,90,'') +
+      text(cx,18,'L'+(i+1)) + text(cx-28,113,['U1','V1','W1'][i]) +
+      text(cx-28,164,['U2','V2','W2'][i]) + point(cx,100) + point(cx,171) +
+      path(starTop) + sw(starX,198,90,f.gesloten[1],'') + path(starBottom) + point(starX,229) +
+      path(deltaIn) + sw(deltaX+17,level,0,f.gesloten[2],'') + path(deltaOut) +
+      (f.phase === 'star' || f.phase === 'delta' ? flow(`${cx},26 V171`,!forward) : '') +
+      (f.phase === 'star' ? flow(`${starTop} V229`,!forward) : '') +
+      (f.phase === 'delta' ? flow(`${deltaIn} H${deltaX+34}`,!forward) + flow(deltaOut,!forward) : '');
+  }).join('') + path('88,229 H328') + text(56,231,'K★') + text(445,216,'KΔ');
+}
+
+function stuurrelais(f) {
+  const coilLoop = '56,100 V66 H186 V190 H56 V138';
+  const pivot = [329,137];
+  const tip = [379,168 - 59 * f.relayTravel];
+  const on = f.stuur;
+  const rest = f.relayTravel <= 0.04;
+  const active = '379,109 H421 V131 M421,169 V190';
+  return rect(19,28,193,204,'frame',9) + text(115,50,'Spoelkring') +
+    path('56,100 V66 H186 V100 M186,156 V190 H56 V138') +
+    source(56,119,false) + coil(186,128,90,'') +
+    (f.relayCoil ? flow(coilLoop,false,true) : '') +
+    rect(236,28,243,204,'frame',9) + text(357,51,'Gescheiden stuurkring') +
+    path('421,190 V207 H265 V200 M265,144 V137 H329') +
+    path(active) + coil(265,172,90,'K1',26,5) + source(421,150,false) +
+    path('379,168 H438') + point(...pivot) + point(379,109) + point(379,168) +
+    path(`${pivot.join(',')} L${tip.join(',')}`) +
+    (on ? flow('421,169 V207 H265 V137 H329 L379,109 H421 V131',false,true) : '') +
+    text(408,99,'NO → K1') + text(409,187,rest ? 'NC dicht' : 'NC open') +
+    text(250,246,on ? 'Relais aangetrokken' : 'Relais niet aangetrokken');
+}
+
+function contactor(f) {
+  return f.ankers.map((travel,i) => {
+    const x = 12 + i * 161;
+    const y = 116 + 19 * travel;
+    const spring = Array.from({length: 7}, (_,j) => `L${x+84+(j % 2 ? 5 : -5)},${75 + (y-78) * j / 6}`).join(' ');
+    const terminals = [31,76,121].map(offset => {
+      const px = x + offset;
+      return path(`${px-13},200 V137 H${px-7} M${px+13},200 V137 H${px+7}`) +
+        circle(px-8,137,3,'node') + circle(px+8,137,3,'node') +
+        rect(px-11,y-3,22,6,'copper',2) +
+        (f.gesloten[i] && f.current ? flow(`${px-13},200 V137 H${px+13} V200`) : '');
+    }).join('');
+    const stuur = `${x+26},61 H${x+127}`;
+    return rect(x,29,150,178,'frame',8) + rect(x+45,48,63,29,'metal',3) +
+      rect(x+54,52,45,21,'copper',4) + path(stuur) + path(`${x+26},61 V43 H${x+60} M${x+94},43 H${x+127} V61`) +
+      sw(x+77,43,0,f.spoelen[i],'') + (f.spoelen[i] ? flow(stuur,false,true) : '') +
+      path(`${x+84},74 ${spring}`) + rect(x+13,y-12,125,7,'metal',2) + terminals +
+      text(x+75,23,['K1 · lijn','K★ · ster','KΔ · driehoek'][i]) +
+      text(x+75,227,f.gesloten[i] ? 'Contact dicht' : 'Contact open');
+  }).join('');
+}
+
+function gateSchema(f,p) {
+  const gatePath = '52,141 V103 H231';
+  const diodeAmps = f.current < p.current;
+  return path('52,141 V103 H155 M205,103 H231 M52,179 V205 H340 M283,205 V148 M283,106 V90 M283,34 V23 H389 V61 M389,83 V96 H283 M389,23 H450 V95 M450,133 V205 H340') + source(450,114,false) +
+    source(52,160,false) + resistor(180,103,0,'Rg') + coil(283,62,90,'L',-26,1) +
+    diode(389,72,-90,'D',25,6) + rect(231,104,104,44,'symbol',4) + text(283,132,'MOSFET') +
+    point(283,96) + point(283,205) + text(342,19,'+ bus') +
+    (f.phase !== 'on' ? flow(gatePath,['release','millerOff','off'].includes(f.phase),true) : '') +
+    (f.current > 0 ? flow('450,95 V23 H283 V205 H450 V133') : '') +
+    (diodeAmps ? flow('283,96 H389 V23 H283 V96',false,true) : '');
+}
+
+function gateDetail(f,p) {
+  const gate = layer(91,48,102,19,'metal') + layer(91,67,102,8,'insulator') +
+    layer(49,75,187,86,'p-type') + layer(56,76,37,29,'n-type') + layer(193,76,37,29,'n-type');
+  const marks = Array.from({length:Math.round(f.charge / 4)}, (_,i) => text(99+i*9,63,'+')).join('');
+  const progress = (f.t / (p.gateR * 18e-9)) % 1;
+  const heat = f.rejected > 0 ? [320,380,440].map(x =>
+    arrow(x,104,x,66,'heat-arrow') +
+    `<circle class="warmtepunt" cx="${x}" cy="${104 - 31 * progress}" r="3"/>`).join('') : '';
+  return gate + marks + (f.current > 0.05 ? layer(93,76,100,6,'channel') : '') +
+    text(141,35,'Gate · oxide · kanaal') + text(72,127,'S') + text(213,127,'D') +
+    text(141,187,`${format(f.temperature,1)} °C junctie`) +
+    layer(296,121,168,25,'metal') +
+    (p.cooling === 'sink' ? [305,335,365,395,425,453].map(x => rect(x,88,9,38,'metal')).join('') : '') +
+    heat + text(380,168,`${format(f.sink,1)} °C behuizing`) + text(380,197,'Warmte naar lucht');
 }

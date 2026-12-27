@@ -329,12 +329,25 @@ function motorNu() {
   if (tab==='oefenen' || id==='accupakket' || id==='bms') return null;
   const f=meetmoment();
   if (!f) return null;
-  let kw=f.inverterKW, snelheid=f.snelheid;
-  if (id==='actieradius' && afspeel!=='rit' && model.stationair) { kw=model.stationair.kw-model.stationair.hulp; snelheid=model.invoer.snelheid; }
-  const dieselOfBenzine=id==='hybride' && model.invoer.type!=='serie' && f.genKW>0.02 && !(f.remKW>0);
-  if (dieselOfBenzine) kw=-f.genKW;
+  let kw=f.inverterKW, snelheid=f.snelheid, rpm=f.rpm, torque=f.motorNm;
+  if (id==='actieradius' && afspeel!=='rit' && model.stationair) {
+    kw=model.stationair.kw-model.stationair.hulp;
+    snelheid=model.invoer.snelheid;
+    rpm=null;
+    torque=null;
+  }
+  const dieselOfBenzine=id==='hybride' && model.invoer.type!=='serie' && f.genKW>0.02 && !(f.remKW>0) && kw < 0.05;
+  if (dieselOfBenzine) {
+    kw=-f.genKW;
+    rpm=null;
+    torque=null;
+  }
+  const bron = dieselOfBenzine ? 'de elektrische bus' : f.accuKW < -0.05
+    ? 'de accu en de aangesloten verbruikers' : 'de aangesloten verbruikers';
   return { stand:kw>0.05?'aandrijven':kw<-0.05?'remmen':'uit', draait:snelheid>0, sterkte:Math.min(1,0.4+Math.abs(kw)/60),
-    bron:'de accu', aandrijver:dieselOfBenzine?'De brandstofmotor draait':'De wielen draaien' };
+    rpm, torque, kw, rotorClock:rpm == null ? 1 : rpm / 3500,
+    bron,
+    aandrijver:dieselOfBenzine?'De brandstofmotor draait':'De wielen draaien' };
 }
 let motorkaart=null, motorsleutel='';
 function werkMotorBij() {
@@ -655,4 +668,22 @@ new ResizeObserver(()=>{
 
 routeLezen();
 document.fonts.ready.then(()=>{ tekenBeeld(); tekenGrafiek(); });
-motorkaart=maakDetailkaart($('motordetail'),{ titel:'Kijk in de inverter en de motor', breed:BREED, hoog:HOOG, teken:tekenMotor, tekst:motortekst, haal:motorNu });
+let motorTijd = 0;
+let vorigeMotorTijd = 0;
+motorkaart=maakDetailkaart($('motordetail'),{
+  titel:'Kijk in de inverter en de motor', breed:BREED, hoog:HOOG,
+  teken(ctx, stand, tijd) {
+    motorTijd += (tijd - vorigeMotorTijd) * stand.rotorClock;
+    vorigeMotorTijd = tijd;
+    tekenMotor(ctx, stand, motorTijd);
+  },
+  tekst:stand => motortekst(stand) + (stand.rpm == null ? '' :
+    ` In de ritmeting: ${n(stand.rpm,0)} omw/min, ${n(stand.torque,1)} N·m en ${n(stand.kw,1)} kW aan de motorzijde van de inverter. De doorsnede draait vertraagd.`),
+  haal:motorNu });
+const motorKnop = $('motordetail').querySelector('button');
+function naamMotorKnop() {
+  if (motorKnop.textContent === 'Pauzeren') motorKnop.textContent = 'Motordetail stilzetten';
+  if (motorKnop.textContent === 'Afspelen') motorKnop.textContent = 'Motordetail starten';
+}
+naamMotorKnop();
+new MutationObserver(naamMotorKnop).observe(motorKnop,{childList:true});

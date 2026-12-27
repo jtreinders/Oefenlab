@@ -94,7 +94,7 @@
 .powerlab .ol-animatie-bediening[hidden] { display: none; }
 .phase-picker label, .scope-label { font-weight: 700; font-size: .9rem; }
 .powerlab #phase { margin: 8px 0; min-height: 2em; padding: 5px 0; }
-#trap, #converter-onderdeel { margin-bottom: 6px; }
+#trap, #converter-onderdeel, #aanloop-onderdeel { margin-bottom: 6px; }
 #bediening { display: grid; gap: 12px; margin-bottom: 8px; }
 .setting { display: grid; gap: 3px; }
 .setting .setting-name { display: flex; justify-content: space-between; gap: 8px; }
@@ -149,3 +149,5 @@
   :is(#circuit, .proefcircuit) text { font-size: 19px; }
   .scope-plot text { font-size: 21px; }
 }
+:is(#circuit, .proefcircuit) .heat-arrow { stroke: #a64b18; stroke-width: 4; fill: none; }
+:is(#circuit, .proefcircuit) .warmtepunt { fill: #fff3da; stroke: #8d4419; stroke-width: 1.2; }

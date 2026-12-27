@@ -1,3 +1,5 @@
+import '../../gedeeld/uitleghulp.js';
+import { hulp, registreerHulp } from './uitleghulp.js';
 import { modules } from './lessen.js';
 import { schematic, crossSection } from './schema.js';
 import { format, prepareScope } from './scope.js';
@@ -6,6 +8,8 @@ import { startMeetonderzoek } from '../oefenen/meetonderzoek.js';
 const el = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const clock = window.OefenlabAnimatie;
+const uitlegHulp = window.UitlegHulp;
+registreerHulp(uitlegHulp);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const modes = ['vrij','uitleg','oefen'];
 const frontPhases = {positive: 'Positief diodepaar laadt de tussenkring',
@@ -72,6 +76,8 @@ const visiblePhase = f => lesson().id === 'frequentieregelaar' && stage === 'fro
 const phaseNames = () => lesson().id === 'frequentieregelaar' && stage === 'front' ? frontPhases : lesson().phases;
 const updateHash = () => history.replaceState(null, '', '#' + lesson().id + '/' + mode);
 const fmt = (value, unit, digits) => [format(value, digits), unit].filter(Boolean).join(' ');
+const formatTime = seconds => lesson().id === 'gatelading' ? fmt(seconds * 1e6,'µs',3)
+  : lesson().id === 'aanloop' ? fmt(seconds,'s',2) : fmt(seconds * 1000,'ms');
 const initialWindow = () => lesson().id === 'frequentieregelaar'
   ? stage === 'front' ? 'Netperiode' : 'Motorperiode' : 'Hele opname';
 
@@ -86,11 +92,13 @@ function stopLesson() {
 
 function refreshMeasurements() {
   const hideAnswer = mode === 'oefen' && exercise().evaluate && !exerciseState().passed;
-  el('meetwaarden').innerHTML = lesson().metrics.map(({label, unit, digits}, i) => {
+  const rows = lesson().metrics.map(({label, unit, digits, bottom}, i) => {
     const value = calculation.metrics[i];
     const answer = hideAnswer && value === exercise().evaluate(calculation) && unit === exercise().unit;
-    return `<div><dt>${label}</dt><dd>${answer ? '—' : fmt(value,unit,digits)}</dd></div>`;
-  }).join('');
+    return {bottom, html: `<div><dt>${label}</dt><dd>${answer ? '—' : fmt(value,unit,digits)}</dd></div>`};
+  });
+  el('meetwaarden').innerHTML = rows.sort((a,b) => Number(Boolean(a.bottom)) - Number(Boolean(b.bottom)))
+    .map(row => row.html).join('');
 }
 
 function updateControls() {
@@ -151,11 +159,14 @@ function updateWork() {
   }
   if (mode === 'uitleg') {
     const [title, body] = m.steps[step];
+    const stapId = m.stapIds?.[step];
     work.innerHTML = `<h2>${m.title}</h2><p class="module-level">Stap ${step + 1} van ${m.steps.length}</p>
       <h3>${title}</h3><p class="lesson-step">${body}</p>
+      ${stapId ? uitlegHulp.html(stapId, hulp, {titel:title, laatste:step === m.steps.length - 1}) : ''}
       <div class="buttons"><button class="btn sec" data-step="-1"${step === 0 ? ' disabled' : ''}>← Vorige</button>
       <button class="btn sec" data-step="1"${step + 1 === m.steps.length ? ' disabled' : ''}>Volgende →</button>
       <button class="btn sec" data-action="play-lesson">Speel alle stappen af</button></div>`;
+    uitlegHulp.koppel({});
     return;
   }
   const state = exerciseState();
@@ -181,23 +192,29 @@ function updateStage() {
   const vfd = lesson().id === 'frequentieregelaar';
   el('trap').hidden = !vfd;
   el('converter-onderdeel').hidden = lesson().id !== 'converters' || view !== 'doorsnede';
-  for (const id of ['spoel','condensator']) el(id).setAttribute('aria-pressed', String(id === converterPart));
+  el('aanloop-onderdeel').hidden = lesson().id !== 'aanloop' || view !== 'doorsnede';
+  for (const id of ['spoel','condensator','stuurrelais','contactors','aanloopmotor']) el(id).setAttribute('aria-pressed', String(id === converterPart));
   for (const id of ['front','output']) el(id).setAttribute('aria-pressed', String(id === stage));
   for (const id of ['schema','doorsnede']) el(id).setAttribute('aria-pressed', String(id === view));
   el('beeldtitel').textContent = view === 'schema' ? 'Schakeling' : 'Technische doorsnede';
   const explanation = {
     diode: 'De lichte strook is de verarmingslaag.',
-    brug: 'De tekens tonen de lading op de platen. Zonder condensator zie je een brugdiode.',
+    brug: 'De tekens tonen de lading op de platen. Zonder condensator zie je een gelijkrichtdiode.',
     schakelaar: 'De lagen tonen de aansluitingen en het geleidende gebied.',
     pwm: 'De as draait met het gemeten toerental op vertraagde tijd.',
     'h-brug': 'De pijl naast de rotor wijst in de draairichting.',
+    aanloop: converterPart === 'aanloopmotor' ? 'Pijl: draaiveld. De rotor draait langzamer bij positieve slip.'
+      : converterPart === 'stuurrelais' ? 'De relaisspoel en het wisselcontact hebben gescheiden stroomkringen.'
+      : lesson().detail,
     converters: converterPart === 'spoel' ? 'De blauwe lijn toont de magnetische flux in de kern.'
       : 'De tekens tonen de lading op de condensatorplaten.',
     frequentieregelaar: stage === 'front' ? 'De tekens tonen de lading op de platen van de tussenkring.'
       : 'De pijl toont de richting van het draaiveld.'
   };
+  const module = lesson();
   el('beeldlegenda').textContent = view === 'schema'
-    ? 'De gekleurde pijltjes volgen de conventionele stroom.' : explanation[lesson().id];
+    ? module.legenda ?? 'De gekleurde pijltjes volgen de conventionele stroom.'
+    : explanation[module.id] ?? module.detail;
 }
 
 function anchorsFor(samples) {
@@ -226,7 +243,7 @@ function updateScope() {
   phaseAnchors = anchorsFor(frames);
   el('fasekeuze').innerHTML = Object.entries(phaseNames()).filter(([id]) => phaseAnchors.has(id)).map(([id,label]) =>
     `<option value="${id}">${label}</option>`).join('');
-  plotCursor = prepareScope(el('plots'), el('cursorwaarden'), frames, lesson().traces, hidden, seek);
+  plotCursor = prepareScope(el('plots'), el('cursorwaarden'), frames, lesson().traces, hidden, seek, formatTime);
   drawnFrame = null;
   paint();
 }
@@ -249,10 +266,10 @@ function focusPhase(id) {
 }
 
 function applyLesson() {
-  const [, , phase, overrides, targetStage] = lesson().steps[step];
+  const [, , phase, overrides, targetStage, targetView] = lesson().steps[step];
   settings = {...defaults(lesson()), ...lesson().lessonSettings, ...overrides};
   if (targetStage) stage = targetStage;
-  if (step === 0) view = 'schema';
+  view = targetView ?? 'schema';
   windowName = initialWindow();
   clock.pause(true);
   updateStage();
@@ -267,10 +284,11 @@ function show() {
   const m = lesson();
   settings = mode === 'oefen' ? exerciseState().settings : free[m.id];
   position = 0;
+  rondes = 0;
   step = 0;
   view = 'schema';
   stage = 'front';
-  converterPart = 'spoel';
+  converterPart = m.id === 'aanloop' ? 'contactors' : 'spoel';
   windowName = initialWindow();
   el('module').value = m.id;
   el('vorige-module').disabled = moduleIndex === 0;
@@ -319,7 +337,7 @@ function paint() {
   drawnFrame = f;
   const phase = visiblePhase(f);
   const phaseLabel = phaseNames()[phase];
-  const currentDetail = {
+  const currentDetail = lesson().moment?.(f) ?? {
     diode: () => `Belasting ${fmt(f.current * 1000,'mA',1)}`,
     brug: () => `Uitgang ${fmt(f.output,'V')} · laadstroom ${fmt(f.charging,'A')}`,
     schakelaar: () => `Belasting ${fmt(f.current,'A',3)} · schakelaarverlies ${fmt(f.loss,'W',3)}`,
@@ -327,13 +345,14 @@ function paint() {
     'h-brug': () => `Wikkeling ${fmt(f.current,'A')} · toerental ${fmt(f.speed,'omw/min',0)}`,
     converters: () => `Spoelenergie ${fmt(f.energy,'mJ',3)} · condensator ${fmt(f.electric,'mJ',3)}`,
     frequentieregelaar: () => stage === 'front' ? `Tussenkring ${fmt(f.bus,'V')} · brugstroom ${fmt(f.rectified,'A')}`
-      : `U − V ${fmt(f.line,'V')} · fasestroom U ${fmt(f.a,'A')}`
+      : `U − V ${fmt(f.line,'V')} · fasestroom U ${fmt(f.a,'A')}` +
+        (settings.machine === 'motor' ? ` · rotor ${fmt(f.speed,'omw/min',0)}` : '')
   }[lesson().id]();
   const caption = phaseLabel + ' · ' + currentDetail;
   setText(el('phase'), caption);
   el('fasekeuze').value = phase;
   el('tijdwijzer').value = Math.round(position * 1000);
-  const timeLabel = fmt(f.t * 1000,'ms');
+  const timeLabel = formatTime(f.t);
   el('tijdwijzer').setAttribute('aria-valuetext', timeLabel + ' · ' + phaseLabel);
   setText(el('tijdstip'), timeLabel);
   plotCursor(f);
@@ -401,6 +420,10 @@ function nextLesson(index, focus) {
     next?.focus();
   }
 }
+
+el('opdracht').addEventListener('click', event => {
+  if (event.target.closest('.uh-knop')) stopLesson();
+});
 
 function playLesson() {
   stopLesson();
@@ -534,7 +557,7 @@ for (const id of ['schema','doorsnede']) el(id).addEventListener('click', () => 
   updateStage();
   paint();
 });
-for (const id of ['spoel','condensator']) el(id).addEventListener('click', () => {
+for (const id of ['spoel','condensator','stuurrelais','contactors','aanloopmotor']) el(id).addEventListener('click', () => {
   converterPart = id;
   drawnFrame = null;
   updateStage();

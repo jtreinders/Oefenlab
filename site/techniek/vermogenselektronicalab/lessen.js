@@ -1,3 +1,4 @@
+import {aanloopLes, gateLes} from './uitbreiding.js';
 import { halfWave, rectifier, transistor, pwm, hBridge, converter, inverter } from './model.js';
 
 const range = (id, label, unit, value, min, max, step = 1) => ({id, label, unit, value, min, max, step});
@@ -41,20 +42,27 @@ export const modules = [
     ]
   },
   {
-    id: 'brug', title: 'Bruggelijkrichter en afvlakcondensator', short: 'Bruggelijkrichter', level: 'vmbo · mbo · hbo', model: rectifier,
+    id: 'brug', title: 'Gelijkrichters en afvlakcondensator', short: 'Bruggelijkrichter', level: 'vmbo · mbo · hbo', model: rectifier,
     intro: 'Vergelijk een pulserende uitgang met een afgevlakte uitgang en meet het effect van de belasting.',
-    controls: [peak(16), lineFrequency, range('resistance', 'Belasting R', 'Ω', 100, 25, 300, 5),
+    controls: [select('topology','Gelijkrichter','bridge', [['bridge','Graetzbrug'], ['center','Middenaftakking'], ['three','Driefasenbrug']]),
+      {...peak(16), label:'Fasespanning / halve wikkeling (piek)'}, lineFrequency, range('resistance', 'Belasting R', 'Ω', 100, 25, 300, 5),
       select('capacitance', 'Afvlakcondensator', 470, [[0, 'Geen condensator'], ...[100, 220, 470, 1000, 2200].map(v => [v, v + ' µF'])])],
     metrics: [measurement('Gemiddelde uitgang', 'V'), measurement('Rimpel top–top', 'V'),
       measurement('Piek laadstroom', 'A'), measurement('Herhaalfrequentie', 'Hz', 0)],
     traces: [['V', trace('input', 'Bron'), trace('output', 'Uitgang')],
       ['A', trace('charging', 'Brug'), trace('load', 'Belasting'), trace('capacitor', 'Condensator')]],
     phases: {positive: 'Positief diodepaar', negative: 'Negatief diodepaar', discharge: 'Condensator voedt de belasting',
-      blocked: 'Geen geleidend diodepaar'},
+      blocked: 'Geen geleidend diodepaar',
+      pair01:'L1 naar plus · L2 naar min', pair02:'L1 naar plus · L3 naar min',
+      pair10:'L2 naar plus · L1 naar min', pair12:'L2 naar plus · L3 naar min',
+      pair20:'L3 naar plus · L1 naar min', pair21:'L3 naar plus · L2 naar min'},
+    stapIds: ['gelijkrichting-positief','gelijkrichting-negatief','gelijkrichting-buffer','gelijkrichting-midden','gelijkrichting-drie'],
     steps: [
       ['Positieve bronhelft', 'Het eerste diodepaar voert stroom naar de positieve uitgang. Over twee diodes gaat telkens ongeveer 1,4 V verloren.', 'positive'],
       ['Negatieve bronhelft', 'Het andere paar geleidt. Door de belasting blijft de stroom in dezelfde richting lopen.', 'negative'],
-      ['Tussen de toppen', 'Als de bron onder de condensatorspanning plus twee diodedalingen komt, stopt de brugstroom. De condensator voedt de belasting en de spanning daalt.', 'discharge']
+      ['Tussen de toppen', 'Als de bron onder de condensatorspanning plus twee diodedalingen komt, stopt de brugstroom. De condensator voedt de belasting en de spanning daalt.', 'discharge'],
+      ['Met middenaftakking', 'De twee halve secundaire wikkelingen zijn tegengesteld. Per halve periode geleidt één diode; de middenaftakking is de retour.', 'positive', {topology:'center', capacitance:0}],
+      ['Met drie fasen', 'De hoogste fase voedt plus. De laagste fase vormt de retour. Zes verschillende paren volgen elkaar per netperiode op.', 'pair02', {topology:'three', capacitance:0}]
     ],
     lessonSettings: {capacitance: 470},
     limit: 'Een weerstand van 1 Ω in serie met de bron beperkt de laadpieken. De condensator is ideaal. De scoop toont twee perioden na het inschakelverschijnsel.',
@@ -63,11 +71,14 @@ export const modules = [
         'Een grotere capaciteit verliest per milliseconde minder spanning bij dezelfde stroom.',
         'Het spanningsverschil tussen dieptepunt en top is kleiner dan 2 V.', (f, _, p) =>
           p.voltage === 16 && p.frequency === 50 && p.resistance === 100 && f.metrics[1] < 2),
-      reading('Hoe vaak per seconde herhaalt de gelijkgerichte golf zich?', 'Tel beide toppen binnen één bronperiode.',
-        'Beide bronhelften leveren een positieve top. De herhaalfrequentie is tweemaal de bronfrequentie.', 'Hz', 0.1, f => f.metrics[3]),
+      reading('Hoe vaak per seconde herhaalt de gelijkgerichte golf zich?', 'Tel de toppen binnen één bronperiode.',
+        'Een eenfasebrug of middenaftakking levert twee toppen. Een driefasenbrug levert er zes.', 'Hz', 0.1, f => f.metrics[3]),
       task('Zet de tijdwijzer zo dat de condensator de belasting voedt zonder stroom uit de bron.',
         'Zoek een plaats tussen de laadpulsen op het onderste scherm.',
-        'Bij nul brugstroom levert de condensator alle belastingstroom.', (_, frame) => frame.phase === 'discharge')
+        'Bij nul brugstroom levert de condensator alle belastingstroom.', (_, frame) => frame.phase === 'discharge'),
+      task('Kies een schakeling met middenaftakking en laat de bron geleiden.', 'Kies de schakeling met twee diodes.', 'Eén diode en één halve wikkeling voeren stroom.', (_,f,p) => p.topology === 'center' && f.charging > 0),
+      task('Maak een driefasengelijkrichter met 300 Hz rimpel.', 'Kies zes pulsen per periode bij 50 Hz.', 'Zes paren per periode geven 300 pulsen per seconde.', (m,_,p) => p.topology === 'three' && m.metrics[3] === 300),
+      task('Zoek het driefasenpaar met L3 aan plus en L2 aan min.', 'Pauzeer en bekijk de fasekeuze.', 'L3 is hier het hoogst en L2 het laagst.', (_,f) => f.phase === 'pair21')
     ]
   },
   {
@@ -161,27 +172,34 @@ export const modules = [
     ]
   },
   {
-    id: 'converters', title: 'Buck- en boostconverter', short: 'Buck en boost', level: 'mbo · hbo', model: converter,
+    id: 'converters', title: 'Buck, boost en buck-boost', short: 'Converters', level: 'mbo · hbo', model: converter,
     intro: 'Schakel tussen verlagen en verhogen. Meet hoe spoel en condensator energie opslaan en afgeven.',
-    controls: [select('topology', 'Converter', 'buck', [['buck', 'Buck · verlagen'], ['boost', 'Boost · verhogen']]),
+    controls: [select('topology', 'Converter', 'buck', [['buck', 'Buck · verlagen'], ['boost', 'Boost · verhogen'],
+      ['inverting','Buck-boost · inverterend'], ['noninverting','Buck-boost · niet-inverterend']]),
+      select('losses','Verliesmodel','ideal',[['ideal','Ideaal'],['real','Met weerstand en diodedaling']]),
       supply(12), {...duty, max: 65}, range('frequency', 'Schakelfrequentie', 'Hz', 2000, 500, 4000, 250),
       inductance, range('capacitance', 'Uitgangscondensator', 'µF', 100, 22, 470, 1),
       range('resistance', 'Belasting R', 'Ω', 30, 12, 68)],
     metrics: [measurement('Gemiddelde uitgang', 'V'), measurement('Spanningsrimpel top–top', 'mV', 1),
       measurement('Spoelstroomrimpel top–top', 'A', 3), measurement('Ideale uitgang bij continue geleiding', 'V'),
-      measurement('Tijd zonder spoelstroom', '%', 1)],
+      measurement('Tijd zonder spoelstroom', '%', 1), measurement('Ingangsvermogen','W'),
+      measurement('Uitgangsvermogen','W'), measurement('Verliesvermogen','W'), measurement('Rendement','%')],
     traces: [['V', trace('output', 'Uitgang'), trace('winding', 'Spoel')], ['A', trace('current', 'Spoel'), trace('capacitor', 'Condensator')],
-      ['mJ', trace('energy', 'Magnetisch · spoel'), trace('electric', 'Elektrisch · condensator')]],
+      ['mJ', trace('energy', 'Magnetisch · spoel'), trace('electric', 'Elektrisch · condensator')],
+      ['W',trace('inputPower','Ingang'),trace('outputPower','Uitgang'),trace('loss','Verlies')]],
     phases: {store: 'Aan · energie in de spoel', transfer: 'Uit · spoel levert energie', idle: 'Uit · spoelstroom is nul'},
+    stapIds: ['buck-aan','buck-uit','boost-aan','boost-uit','converter-nulstroom','buckboost-inverterend','buckboost-vier-schakelaars'],
     steps: [
       ['Buck aan', 'De bron levert aan de belasting én bouwt magnetische energie in de spoel op. De uitgang ligt onder de ingang.', 'store', {topology: 'buck'}],
       ['Buck uit', 'De diode sluit een kring via spoel en belasting. De spoelspanning wisselt van teken en de stroom daalt.', 'transfer', {topology: 'buck'}],
       ['Boost aan', 'De schakelaar verbindt de spoel met min. De diode spert. De belasting krijgt stroom uit de condensator.', 'store', {topology: 'boost'}],
       ['Boost uit', 'De bron en spoel leveren samen aan de belasting en de condensator. Daardoor kan de uitgang boven de ingang liggen.', 'transfer', {topology: 'boost'}],
       ['Spoelstroom wordt nul', 'Bij lage frequentie, kleine inductantie en een lichte belasting raakt de spoel haar energie al vóór de volgende puls kwijt. De condensator voedt de belasting en de continue-formule wijkt af.',
-        'idle', {topology: 'buck', inductance: 2, frequency: 500, resistance: 68}]
+        'idle', {topology: 'buck', inductance: 2, frequency: 500, resistance: 68}],
+      ['Inverterende buck-boost', 'De spoel laadt vanuit de bron. In de uitfase geeft de spoel haar energie af via de diode. De uitgang wordt negatief ten opzichte van de gemeenschappelijke rail.', 'transfer', {topology:'inverting'}],
+      ['Niet-inverterende buck-boost', 'S1 en S4 laden de spoel. Daarna verbinden S2 en S3 de spoel met de uitgang. De uitgang blijft positief.', 'transfer', {topology:'noninverting'}]
     ],
-    limit: 'Ideale diode en schakelaar. Geen spoelverzadiging, ESR of terugkoppeling. Bij discontinue geleiding (DCM) valt de spoelstroom een deel van de periode stil. Dan geldt de eenvoudige dutycycleformule voor continue geleiding niet.',
+    limit: 'Ideaal of met vaste doorlaatspanning en serieweerstand. Geen spoelverzadiging, ESR, schakelverliezen of terugkoppeling. De vier-schakelaarvariant gebruikt twee diagonale fasen en blokkeert terugstroom. Bij discontinue geleiding (DCM) valt de spoelstroom een deel van de periode stil. Dan geldt de eenvoudige dutycycleformule voor continue geleiding niet.',
     exercises: [
       task('Bouw een boostproef met 12 V ingang en een uitgang tussen 19 en 21 V in continue geleiding.',
         'Start rond 40% dutycycle. Kijk of de tijd zonder spoelstroom 0% bedraagt.',
@@ -191,14 +209,20 @@ export const modules = [
         'Verlaag L en de schakelfrequentie, of gebruik een grotere belastingsweerstand.',
         'De diode blokkeert zodra de spoelstroom nul wordt. De condensator draagt de belasting.', (_, f) => f.phase === 'idle'),
       reading('Bereken de ideale uitgangsspanning volgens de continue-geleidingsformule.',
-        'Buck: D × Uin. Boost: Uin / (1 − D). Gebruik D als fractie.',
-        'Vergelijk je berekening met de gemeten uitgang. Alleen bij continue geleiding vallen beide vrijwel samen.', 'V', 0.12, f => f.metrics[3])
+        'Buck: D × Uin. Boost: Uin / (1 − D). Buck-boost: ±Uin × D / (1 − D). Gebruik D als fractie.',
+        'Vergelijk je berekening met de gemeten uitgang. Alleen bij continue geleiding vallen beide vrijwel samen.', 'V', 0.12, f => f.metrics[3]),
+      task('Maak een negatieve uitgang.', 'Kies de inverterende buck-boost.', 'Tijdens de overdracht laadt de spoel de condensator met omgekeerde polariteit.', m => m.metrics[0] < 0),
+      task('Verhoog de spanning met een niet-inverterende buck-boost.', 'Stel D groter dan 50% in.', 'Bij D > 0,5 is D / (1 − D) groter dan 1.', (m,_,p) => p.topology === 'noninverting' && m.metrics[0] > p.voltage),
+      task('Meet verlies en een rendement onder 99%.', 'Kies het niet-ideale verliesmodel.', 'Spanningsval over de diode en weerstand zetten energie om in warmte.', m => m.metrics[7] > 0 && m.metrics[8] < 99)
     ]
   },
   {
     id: 'frequentieregelaar', title: 'Frequentieregelaar', short: 'Frequentieregelaar', level: 'mbo · hbo', model: inverter,
     intro: 'Volg de energie van de ingang via de tussenkring naar drie geschakelde uitgangen.',
-    controls: [peak(24), range('frequency', 'Motorfrequentie', 'Hz', 40, 10, 70, 5),
+    controls: [select('machine','Belasting','motor',[['motor','Asynchrone motor'],['rl','Symmetrische R–L-last']]),
+      select('waveform','Schakelwijze','pwm',[['pwm','Sinus-PWM'],['block','Driefasenblokgolf']]),
+      range('shaftLoad','Mechanisch lastkoppel','mN·m',5,0,38,1),
+      peak(24), range('frequency', 'Motorfrequentie', 'Hz', 40, 10, 70, 5),
       select('carrier', 'PWM-draaggolf', 1200, [[600, '600 Hz'], [1200, '1.200 Hz'], [1800, '1.800 Hz']]),
       range('modulation', 'Modulatiegraad', '%', 80, 10, 100, 5),
       select('capacitance', 'Tussenkringcondensator', 470, [[100, '100 µF'], [220, '220 µF'], [470, '470 µF'], [1000, '1.000 µF']]),
@@ -206,22 +230,27 @@ export const modules = [
       select('sequence', 'Fasevolgorde', 'forward', [['forward', 'U–V–W'], ['reverse', 'U–W–V']]),
       range('poles', 'Aantal poolparen', '', 2, 1, 4)],
     metrics: [measurement('Gemiddelde tussenkring', 'V'), measurement('Rimpel tussenkring', 'V'),
-      measurement('Grondgolf lijnspanning RMS', 'V'), measurement('Synchroon toerental met richting', 'omw/min', 0)],
-    traces: [['V', trace('input', 'Bron · 50 Hz'), trace('bus', 'Tussenkring'), trace('line', 'Lijn U − V')],
+      measurement('Grondgolf lijnspanning RMS', 'V'), {...measurement('Synchroon toerental met richting', 'omw/min', 0), bottom:true}, measurement('Rotortoerental','omw/min',0),
+      measurement('Slip','%'), measurement('Motorkoppel','mN·m'), measurement('Rotorverlies','W',3)],
+    traces: [['V', trace('input', 'Bron · 50 Hz'), trace('bus', 'Tussenkring'), trace('line', 'Lijn U − V'),trace('filtered','U − V na meetfilter')],
       ['A', trace('a', 'Fase U'), trace('b', 'Fase V'), trace('c', 'Fase W')],
-      ['p.u.', trace('triangle', 'Driehoekdraaggolf'), trace('ref', 'Sinusreferentie U')]],
+      ['p.u.', trace('triangle', 'Driehoekdraaggolf'), trace('ref', 'Sinusreferentie U')],
+      ['omw/min',trace('speed','Rotor'),trace('synchronous','Draaiveld')],['%',trace('slip','Slip')], ['mN·m',trace('torque','Koppel')]],
     phases: {'000': 'Nulvector · alle onderste schakelaars', '111': 'Nulvector · alle bovenste schakelaars',
       '001': 'Actieve vector · alleen W boven', '010': 'Actieve vector · alleen V boven', '011': 'Actieve vector · V en W boven',
       '100': 'Actieve vector · alleen U boven', '101': 'Actieve vector · U en W boven', '110': 'Actieve vector · U en V boven'},
+    stapIds: ['vfd-gelijkrichten','vfd-buffer','vfd-actief','vfd-nul','vfd-slip','vfd-filter'],
     steps: [
       ['Van AC naar DC', 'De ingang is een virtuele 50 Hz-bron. De diodebrug laadt de tussenkring bij de toppen van beide helften.',
         'positive', {}, 'front'],
       ['Tussenkring als buffer', 'De condensator levert energie wanneer de brug spert. De ingang blijft 50 Hz, ook als je de motorfrequentie wijzigt.',
         'discharge', {}, 'front'],
       ['Actieve invertervector', 'Elke fase vergelijkt zijn sinusreferentie met dezelfde draaggolf. Via de drie takken brengt de inverter spanningspulsen tussen de fasen aan.', '100', {}, 'output'],
-      ['Nulvector', 'Met alle fasen op dezelfde rail is de lijnspanning nul. Door de inductantie kan er toch fasestroom lopen.', '000', {}, 'output']
+      ['Nulvector', 'Met alle fasen op dezelfde rail is de lijnspanning nul. Door de inductantie kan er toch fasestroom lopen.', '000', {}, 'output'],
+      ['Draaiveld en slip', 'De rotor loopt achter op het veld. Bij gelijke snelheid zou het inductiekoppel verdwijnen. Vergelijk toerental en slip in de grafieken.', '100', {}, 'output', 'doorsnede'],
+      ['Blokgolf en filter', 'De zesstapsblokgolf gebruikt geen draaggolf. Het meetfilter laat snelle veranderingen minder goed door. Vergelijk de ruwe en gefilterde lijnspanning.', '100', {waveform:'block'}, 'output']
     ],
-    limit: 'Eenfase-ingang, ideale inverter en symmetrische R–L-sterlast zonder nulgeleider. Geen slip, echt toerental, magnetische verzadiging of dode tijd. Het toerental en het draaiveld volgen de ingestelde grondfrequentie en fasevolgorde. RMS geldt voor de grondgolf van U−V.',
+    limit: 'Eenfase-ingang, ideale inverter en R–L-last of een vereenvoudigde asynchrone motor. Die gebruikt een Kloss-kromme en een afgevlakte V/f-flux. De motor neemt extra actief vermogen op tijdens de actieve schakelfasen. Geen volledig dq-model, schakelverliezen of stroomregeling. Het 130 Hz-meetfilter belast de inverter niet. RMS geldt voor de grondgolf van U−V.',
     exercises: [
       task('Stel het draaiveld in op −900 omw/min bij twee poolparen.',
         'n = 60 × f / poolparen. Draai de fasevolgorde om voor een minteken.',
@@ -232,9 +261,12 @@ export const modules = [
         (_, f) => f.line === 0 && Math.max(Math.abs(f.a), Math.abs(f.b), Math.abs(f.c)) > 0.05),
       reading('Bereken het synchrone toerental met teken.',
         'Vermenigvuldig de motorfrequentie met 60 en deel door het aantal poolparen. Gebruik de fasevolgorde voor het teken.',
-        'Dit toerental hoort bij het draaiveld. Een belaste asynchrone motor draait iets langzamer.', 'omw/min', 1, f => f.metrics[3])
+        'Dit toerental hoort bij het draaiveld. Een belaste asynchrone motor draait iets langzamer.', 'omw/min', 1, f => f.metrics[3]),
+      task('Maak positieve slip met een draaiende rotor onder last.', 'Kies de motor en stel een kleine mechanische last in.', 'De rotor draait iets langzamer dan het veld en levert koppel.', m => m.metrics[4] > 0 && m.metrics[5] > 0 && m.metrics[5] < 100),
+      task('Laat de rotor omgekeerd draaien.', 'Wissel twee fasen en gebruik de motorlast.', 'De fasevolgorde keert het draaiveld en daarna de rotor om.', m => m.metrics[4] < 0),
+      task('Kies de driefasenblokgolf en controleer dat de ruwe lijnspanning pulst.', 'Wissel schakelwijze en bekijk U − V.', 'Zes actieve toestanden geven samen een driefasige blokgolf.', (m,_,p) => p.waveform === 'block' && m.metrics[2] > 0)
     ]
-  }
+  }, aanloopLes, gateLes
 ];
 
 const onderzoek = {
