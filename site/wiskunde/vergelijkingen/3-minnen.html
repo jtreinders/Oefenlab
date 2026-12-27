@@ -1142,7 +1142,7 @@ function processKlemStep(o){
     if(r.complete){locked=true;return done(it(o.v)+' = '+fmtH(o.ans)+'; twee grenzen gevonden en het interval minstens twee keer verkleind.')}
     render(r.early?'✓ Dit getal klopt. Oefen eerst twee grenzen en maak het interval twee keer kleiner. Controleer daarna opnieuw de oplossing.':'✓ De beoordeling klopt. '+status(engine.state()));
   }
-  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer tenslotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
+  return {kind:'custom',q:'Zoek twee grenzen. Maak het interval daarna twee keer kleiner. Controleer ten slotte de oplossing.',hint:'Vergelijk de uitkomst met de doelwaarde. Bij een dalende formule hoort bij een te hoge uitkomst juist een te kleine proefwaarde.',show:it(o.v)+' = '+fmtH(o.ans)+'. Zoek twee grenzen en probeer daarna getallen daarbinnen.',
     mount:function(b,d,f){box=b;done=d;fail=f;engine=makeKlemProcess(o.side,o.target);locked=false;render();box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='process-x'){e.preventDefault();calculate()}})},
     auto:function(){
       for(var i=0;i<12&&!locked;i++){

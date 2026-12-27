@@ -13866,6 +13866,27 @@
     ]
   },
   {
+    "id": "uitleg-verbeterd-kleine-punten",
+    "publicatiedatum": null,
+    "titel": "Duidelijkere uitleg bij vergelijkingen en procenten",
+    "omschrijving": "Je leest nu preciezer wat een lineaire vergelijking is. Bij Procenten staat de factor netjes naast de pijl. In Zouten heet de grens voor drinkwater nu de norm.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wiskunde en scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2592
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vergelijkingen/5-overbrengen.html",
+      "wiskunde/procentenlab/beeld.js",
+      "scheikunde/zouten/index.html"
+    ]
+  },
+  {
     "id": "piping-en-suburbanisatie",
     "publicatiedatum": null,
     "titel": "Dijken en verhuizen beter uitgelegd",
