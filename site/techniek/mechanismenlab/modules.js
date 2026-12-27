@@ -32,6 +32,7 @@ const modules = [
     },
     metrics:s=>[m('Relatieve smeerfilm',s.film,'',2),m('Relatief trillingssignaal',s.signaal,'',2),m('Kogelpassage buitenring',s.passageHz,'Hz')],
     draw:beeld.lagerBeeld,
+    stapIds:['lager-ringen','lager-smeerfilm','lager-put'],
     steps:[
       ['As en ringen','De binnenring draait mee met de as. De buitenring zit in de behuizing. De kooi houdt ruimte tussen de kogels. ' + praktijkfoto({
           "file": "open-kogellager.webp",
@@ -69,6 +70,7 @@ Bereken de kogelpassagefrequentie bij 900 omw/min, acht kogels en een kooisnelhe
     metrics:s=>[m('Maximaal wrijvingskoppel',s.capaciteit,'Nm'),m('Uitgaand toerental',s.uitRpm,'omw/min',0),
       m('Slipwarmte sinds begin',s.warmte,'J',0),m('Toestand',s.los?'Ontkoppeld':s.synchroon?'Gesynchroniseerd':'Slip')],
     draw:beeld.koppelingBeeld,
+    stapIds:['koppeling-drukplaat','koppeling-slip','koppeling-los','koppeling-storing'],
     steps:[
       ['Drukplaat','De veren drukken de voering tegen het vliegwiel. De twee wrijvingsvlakken brengen koppel over.',0.05],
       ['Slip','Zolang de assen verschillend draaien, zet wrijving een deel van het vermogen om in warmte.',0.2],
@@ -98,6 +100,7 @@ Bereken het grensmoment bij 1000 N, μ = 0,34 en twee wrijvingsvlakken van effec
     metrics:s=>[m('Toerental',s.rpm,'omw/min',0),m('Opgeslagen draai-energie',s.energie,'J',0),
       m('Verschil piek–dal',Math.max(...s.reeks.map(p=>p[1]))-Math.min(...s.reeks.map(p=>p[1])),'omw/min',0)],
     draw:beeld.vliegwielBeeld,
+    stapIds:['vliegwiel-opslaan','vliegwiel-tempo','vliegwiel-puls'],
     steps:[
       ['Energie opslaan','Het vliegwiel slaat bewegingsenergie op als het draait. De rand zit ver van de as en draagt sterk bij aan het traagheidsmoment.',0],
       ['Versnellen en vertragen','Bij een overschot aan koppel versnelt het wiel. Bij een tekort vertraagt het wiel en levert het energie terug.',2.6,'Grafiek'],
@@ -126,6 +129,7 @@ Hoeveel draai-energie bevat een vliegwiel met I = 0,4 kg·m² bij ω = 40 rad/s?
     metrics:s=>[m('Ingaande hoek',model.graden(s.hoek),'°',0),m('Uitgaande hoek',s.uit??'Buiten bereik',s.dicht?'°':''),
       m('Volledige omwenteling',s.reeks.length?'Mogelijk':'Geblokkeerd')],
     draw:beeld.vierstangBeeld,
+    stapIds:['vierstang-schakels','vierstang-schommelen','vierstang-grens'],
     steps:[
       ['Vier schakels','De basis tussen beide vaste draaipunten is de vierde schakel. Kruk, koppelstang en schommel bewegen.',1],
       ['Van draaien naar schommelen','De kruk kan rond terwijl de uitgaande schommel heen en weer gaat. Vergelijk beide hoeken in de grafiek.',3,'Grafiek'],
@@ -152,6 +156,7 @@ Hoe ver liggen krukpen en uitgaand vast draaipunt uit elkaar als een kruk van 50
     metrics:(s,p)=>[m('Ingaand toerental',p.rpm,'omw/min',0),m('Uitgaand toerental',s.rpm,'omw/min',0),
       m('Uitgaande hoek',(model.graden(s.uit)+360)%360,'°',0)],
     draw:beeld.cardanBeeld,
+    stapIds:['cardan-kruisstuk','cardan-twee-keer','cardan-uitlijnfout'],
     steps:[
       ['Vorken en kruisstuk','Twee vorken scharnieren op het kruisstuk. Daardoor kan de uitgaande as onder een hoek staan. ' + praktijkfoto({
           "file": "cardan-vrachtwagen.webp",
