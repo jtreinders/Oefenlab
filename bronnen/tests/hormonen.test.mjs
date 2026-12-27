@@ -6,6 +6,7 @@ import { LEVELS } from '../../site/biologie/hormonen/vragen.js';
 import '../../site/biologie/hormonen/stress.js';
 import '../../site/biologie/hormonen/signalen.js';
 import { controleerLab } from './biologie-lab.mjs';
+import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
 
 const top = o => Math.max(...M.glucose(o).map(p => p.G)), laag = o => Math.min(...M.glucose(o).map(p => p.G));
 test('glucose: gezond blijft binnen de band, diabetes niet', () => {
@@ -41,4 +42,21 @@ test('cyclus: oestradiol, dan LH, dan progesteron; en de terugkoppeling slaat é
   assert.ok(top('geenpiek', 'lh').lh < 1 && top('geenpiek', 'p').p < .2); assert.ok(top('pil', 'lh').lh < 1 && top('pil', 'o').o < 1); assert.ok(M.cyclus('zwanger').at(-1).p > 4 && q.at(-1).p < .8 && q.at(-1).fsh > q[220].fsh);
   assert.deepEqual([2, 10, 13, 21, 28].map(d => M.terug('gewoon', d)), ['zwak', 'min', 'plus', 'min', 'zwak']); assert.equal(M.terug('pil', 13), 'min'); assert.notEqual(M.terug('geenpiek', 13), 'plus');
   for (const s of Object.keys(M.CYCLUS)) M.cyclus(s).forEach((p, i, L) => { for (const k of ['fsh', 'lh', 'o', 'p']) { assert.ok(p[k] >= 0 && p[k] < 6, `${s} ${k}`); if (i) assert.ok(Math.abs(p[k] - L[i - 1][k]) < .8, `${s} ${k} sprong op dag ${p.d}`); } });
+});
+
+test('glucosetest: de drie situaties van Eva vallen aan de goede kant van de grens', () => {
+  const u = o => { const r = M.tolerantie(o); return [r[0].G, r[120].G, Math.max(...r.map(p => p.I))]; }, [v, z, g] = ['voor', 'zwanger', 'gdm'].map(wie => u({ wie }));
+  assert.deepEqual(M.GRENS, { nuchter: 7, twee: 7.8 }); for (const [q, hoog] of [[v, false], [z, false], [g, true]]) assert.equal(M.oordeel(q[0], q[1]).gdm, hoog);
+  assert.ok(g[0] < 7 && g[1] > 8.5, 'alleen de tweede waarde is te hoog, ook volgens de WHO'); assert.ok(z[1] < 7.4 && z[0] < 5.1 && v[0] < 5.1); assert.ok(z[2] > g[2] && g[2] > v[2], 'insuline: zwanger het meest, dan zwangerschapsdiabetes');
+  for (const p of M.tolerantie({ gevoelig: .2, maak: .5 })) assert.ok(p.G < 20 && p.I >= 0); assert.ok(u({ gevoelig: .5, maak: .5 })[1] > u({ gevoelig: .5, maak: 4 })[1]);
+  assert.deepEqual([M.oordeel(6.9, 7.7).gdm, M.oordeel(7, 5).gdm, M.oordeel(5, 7.8).gdm, M.oordeel(6.96, 5).gdm], [false, true, true, true]);
+});
+test('glucosetest: het goede antwoord bij een uitslag klopt met het model', () => {
+  const f = LEVELS.find(l => l.id === 10).vragen.filter(v => typeof v === 'function').find(v => v().gen === 'zw-uitslag'), gezien = new Set();
+  for (let i = 0; i < 300; i++) { const q = f(), [a, b] = q.naScene.punten, o = M.oordeel(a, b); assert.equal(q.steps[1].goedTekst.startsWith('Ja'), o.gdm); assert.equal(q.steps[0].goedTekst, o.nuchter ? 'allebei' : o.twee ? 'alleen de waarde na 2 uur' : 'geen van beide'); assert.ok(o.gdm ? b >= 8.5 : a < 5.1 && b < 8.5, 'zelfde oordeel met de WHO-grenzen'); gezien.add(q.steps[0].goedTekst); }
+  assert.equal(gezien.size, 3);
+});
+test('placenta en alle beelden: niets verspringt en alles is te tekenen', async () => {
+  nepBrowser(); const { SCENES } = await import('../../site/biologie/hormonen/beeld.js'), I = await import('../../site/biologie/hormonen/inhoud.js'), { PROCES } = await import('../../site/biologie/processen.js'), { rumoerBeeld } = await import('../../site/biologie/hormonen/zwangerschap.js');
+  assert.deepEqual(beweging({ zwPlacenta: PROCES.zwPlacenta }), []); assert.ok(tekenAlles({ SCENES, LEVELS, ...I }) > 60); for (let t = 0; t <= 1; t += .01) assert.ok(!/NaN|undefined/.test(JSON.stringify(rumoerBeeld(t))));
 });

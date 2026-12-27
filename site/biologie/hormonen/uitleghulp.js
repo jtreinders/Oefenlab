@@ -2,6 +2,7 @@
    Sleutel = de vaste stap-ID uit REEKSEN in inhoud.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js (via labschil.js). */
 import { kringAnimatie } from '../terugkoppeling.js';
+import './zwangerschap.js';   // registreert de animatie harder-praten bij Meer insuline nodig
 
 /* Animatie bij Negatieve en Positieve terugkoppeling: dezelfde kring met en zonder omkering (zie ../terugkoppeling.js).
    Eigen getallen, niet die van het lab of van de oefenvragen. */
@@ -337,6 +338,66 @@ export const HULP = {
 <tr><td>behandeling</td><td>altijd insuline</td><td>leefstijl, medicijnen, soms insuline</td></tr></tbody></table></div>
 <p>Bij type 2 is de sleutel er wel, maar het slot gaat stroef. De alvleesklier maakt eerst extra insuline om dat goed te maken. Na jaren raken de bètacellen uitgeput.</p>
 <p>Bewegen helpt op twee manieren. Werkende spieren nemen ook zonder insuline glucose op. En de cellen worden weer gevoeliger voor insuline.</p>`
+  },
+
+  /* ---------- Zwangerschap en de glucosetest ---------- */
+  'w-plaats': { geen: 'Benoemt alleen de plaats. De werking volgt in de volgende stap.' },
+  'w-placenta': {
+    snap: `<p>Insulineresistentie klinkt als een ziekte. Hier is het eerst iets nuttigs.</p>
+<ol><li>De cellen van de moeder nemen minder glucose op.</li>
+<li>Er blijft dus meer glucose in haar bloed.</li>
+<li>Het kind krijgt zijn glucose uit dat bloed.</li></ol>
+<p>De placenta zorgt er zo voor dat er steeds genoeg over is voor het kind. Er is wel <b>insuline</b>, en de receptoren zijn er ook nog. Maar het signaal in de cel is zwakker.</p>`,
+    meer: `<p>De placenta maakt onder meer <b>humaan placentalactogeen</b> (hPL), een variant van groeihormoon, progesteron en oestrogenen. Ze worden vooral in de tweede helft van de zwangerschap in grote hoeveelheden gemaakt. Daarom wordt de test meestal tussen week 24 en 28 gedaan.</p>
+<p>De placenta is dus behalve een uitwisselingsorgaan ook een <b>hormoonklier</b>. Hij verdwijnt weer na de geboorte.</p>`,
+    voorkennis: [{ stap: 'g-werking', tekst: 'Stap: Hoe insuline werkt', waarom: 'Daar zie je hoe insuline glucosepoortjes naar het membraan brengt.' }]
+  },
+  'w-extra': {
+    snap: `<p>Vergelijk het met praten in een zaal vol rumoer. Je moet harder praten om nog verstaan te worden.</p>
+<div data-uh-anim="harder-praten"></div>
+<p>De spreker is de alvleesklier. Zijn stem is de insuline. Het rumoer zijn de placentahormonen. Luisteren de cellen slechter, dan is er <b>meer insuline</b> nodig voor hetzelfde effect.</p>`,
+    meer: `<p>Hoe weten de bètacellen dat er meer insuline nodig is? Ze meten de glucose. Blijft die iets hoger, dan geven ze meer insuline af. Het is dezelfde regelkring als altijd.</p>
+<p>Tijdens een zwangerschap komen er ook bètacellen bij en worden ze groter. Hormonen uit de placenta helpen daarbij. De placenta maakt het probleem dus groter, maar helpt ook bij de oplossing.</p>`
+  },
+  'w-tekort': {
+    snap: `<p>Kijk in de grafiek naar de blauwe lijn. Er <b>is</b> insuline, zelfs meer dan vóór de zwangerschap. Toch is de glucose te hoog.</p>
+<p>Dat kan, omdat het om de verhouding gaat: de cellen vragen veel meer insuline dan de alvleesklier kan leveren.</p>
+<div class="tabelvak"><table><thead><tr><th></th><th>cellen reageren</th><th>insuline</th><th>glucose</th></tr></thead><tbody>
+<tr><td>niet zwanger</td><td>goed</td><td>gewoon</td><td>normaal</td></tr>
+<tr><td>zwanger</td><td>minder goed</td><td>veel meer</td><td>bijna normaal</td></tr>
+<tr><td>zwangerschapsdiabetes</td><td>minder goed</td><td>te weinig meer</td><td>te hoog</td></tr></tbody></table></div>`,
+    meer: `<p>Zwangerschapsdiabetes lijkt op <b>type 2</b>: de cellen reageren slechter en de alvleesklier kan het niet bijhouden. Bij <b>type 1</b> is dat anders. Daar zijn de bètacellen vernietigd.</p>
+<p>De zwangerschap werkt een beetje als een inspanningstest. Bètacellen die onder gewone omstandigheden net genoeg leveren, komen nu tekort. Dat verklaart ook waarom de kans op type 2 later groter is.</p>`
+  },
+  'w-test': {
+    snap: `<p>Waarom twee keer prikken? De twee metingen beantwoorden elk een andere vraag.</p>
+<ul><li><b>Nuchter:</b> houdt het lichaam de glucose laag als er niets binnenkomt?</li>
+<li><b>Na 2 uur:</b> kan het lichaam een grote hoeveelheid glucose snel opruimen?</li></ul>
+<p>Heb je net gegeten, dan weet je niet waar de glucose vandaan komt. Daarom moet de eerste meting nuchter zijn, en krijgt iedereen precies evenveel glucose.</p>`,
+    meer: `<p><b>Tolerantie</b> betekent hier: hoe goed kun je een lading glucose verdragen? Biologen gebruiken zo'n belastingtest vaker. Bij de dorstproef mag iemand niet drinken en kijkt men of de nieren water vasthouden.</p>
+<p>In rust kan een regelkring nog goed lijken. Pas onder belasting zie je dat hij tekortschiet.</p>`
+  },
+  'w-aflezen': {
+    snap: `<p>Vergelijk elke waarde met zijn <b>eigen</b> grens.</p>
+<div class="tabelvak"><table><thead><tr><th>voorbeeld</th><th>nuchter (grens 7,0)</th><th>na 2 uur (grens 7,8)</th><th>te hoog?</th></tr></thead><tbody>
+<tr><td>A</td><td>4,6</td><td>6,1</td><td>nee</td></tr>
+<tr><td>B</td><td>4,9</td><td>9,6</td><td>ja, de tweede</td></tr>
+<tr><td>C</td><td>7,4</td><td>11,2</td><td>ja, allebei</td></tr></tbody></table></div>
+<p>Let op B. De nuchtere waarde is normaal. Toch past de uitslag bij zwangerschapsdiabetes.</p>`,
+    meer: `<p>Een grens is een <b>afspraak</b>. De kans op problemen neemt geleidelijk toe met de glucose. Er is geen waarde waarbij het ineens misgaat.</p>
+<p>Daarom verschillen de grenzen. De Wereldgezondheidsorganisatie koos in 2013 een veel lagere nuchtere grens: 5,1 mmol/L. Na 2 uur is de grens daar 8,5 mmol/L. Een lagere grens vindt meer mensen, maar ook mensen die misschien geen behandeling nodig hebben. Ook in Nederland rekenen niet alle ziekenhuizen hetzelfde.</p>`
+  },
+  'w-kind': {
+    snap: `<p>De placenta laat niet alles door.</p>
+<ul><li><b>Glucose</b> is klein en heeft eigen poortjes in de placenta. Het gaat mee met het concentratieverval.</li>
+<li><b>Insuline</b> is een eiwit en komt er niet door.</li></ul>
+<p>Het kind krijgt dus wel de glucose van de moeder, maar niet haar insuline. Het moet zelf insuline maken. Insuline zorgt voor opslag. Meer glucose en meer insuline geven samen meer vet.</p>`,
+    meer: `<p>Na de geboorte stopt de aanvoer van glucose in één keer. De alvleesklier van het kind maakt dan nog even veel insuline. Zijn bloedglucose kan daardoor te laag worden: een <b>hypo</b>. In het ziekenhuis wordt daar daarom op gelet.</p>
+<p>Je ziet hier een regelkring met vertraging. De afgifte van insuline past zich niet meteen aan de nieuwe situatie aan.</p>`
+  },
+  'w-daarna': {
+    snap: `<p>Volg de oorzaak terug. De cellen reageerden slecht <b>door</b> de placentahormonen. Die hormonen kwamen uit de placenta. Na de geboorte is de placenta weg. De hormonen worden afgebroken en het probleem verdwijnt meestal.</p>
+<p>Dat is het verschil met diabetes type 1. Daar komen de bètacellen niet terug.</p>`
   },
 
   /* ---------- Calcium, zuurstof en honger ---------- */
