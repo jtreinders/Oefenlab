@@ -20,9 +20,6 @@ import beeldenMachten from './beelden-machten.js';
 import beeldenMeetbasis from './beelden-meetbasis.js';
 import beeldenFormules from './beelden-formules.js';
 import beeldenTafels from './beelden-tafels.js';
-import beeldenVerhoudingen from './beelden-verhoudingen.js';
-import beeldenMeten from './beelden-meten.js';
-import beeldenVerbanden from './beelden-verbanden.js';
 import beeldenKomma from './beelden-komma.js';
 import beeldenVerhouding from './beelden-verhouding.js';
 import beeldenSchaal from './beelden-schaal.js';
@@ -32,6 +29,7 @@ import beeldenRuimte from './beelden-ruimte.js';
 import beeldenFiguur from './beelden-figuur.js';
 import beeldenTabel from './beelden-tabel.js';
 import beeldenGrafiek from './beelden-grafiek.js';
+import beeldenData from './beelden-data.js';
 import aanvullingen from './aanvullingen.js';
 
 export const uitlegPerVaardigheid = new Map(
@@ -57,7 +55,7 @@ export function heeftVakuitleg(id){
 }
 
 // Stappenbeelden voor de stappenspeler: één beginbeeld plus één beeld per stap.
-export const stappenbeelden = new Map([beeldenBreuken, beeldenHeel, beeldenProcent, beeldenOptellen, beeldenRegels, beeldenGrafiek, beeldenTabel, beeldenFiguur, beeldenRuimte, beeldenVlak, beeldenMaten, beeldenSchaal, beeldenVerhouding, beeldenKomma, beeldenTafels, beeldenFormules, beeldenMeetbasis, beeldenMachten, beeldenNegatief, beeldenRekenkomma, beeldenRekenbreuken, beeldenVerhoudingen, beeldenMeten, beeldenVerbanden].flatMap(groep => Object.entries(groep)));
+export const stappenbeelden = new Map([beeldenBreuken, beeldenHeel, beeldenProcent, beeldenOptellen, beeldenRegels, beeldenData, beeldenGrafiek, beeldenTabel, beeldenFiguur, beeldenRuimte, beeldenVlak, beeldenMaten, beeldenSchaal, beeldenVerhouding, beeldenKomma, beeldenTafels, beeldenFormules, beeldenMeetbasis, beeldenMachten, beeldenNegatief, beeldenRekenkomma, beeldenRekenbreuken].flatMap(groep => Object.entries(groep)));
 
 export function heeftStappenbeelden(id){
  const uitleg = uitlegPerVaardigheid.get(id);

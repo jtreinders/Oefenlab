@@ -209,7 +209,7 @@ export default {
   uitleg: 'Kijk eerst in de legenda hoeveel één plaatje waard is. Tel de plaatjes in de rij. Vermenigvuldig. Een half plaatje is de helft waard.',
   voorbeeld: 'Eén plaatje = 5 broodjes. Op donderdag staan 7 plaatjes, op dinsdag 8. Hoeveel broodjes zijn het samen?',
   stappen: [
-   'Donderdag: 7 × 5 = 35 broodjes.',
+   'Kijk in de legenda: één plaatje is 5 broodjes. Donderdag: 7 × 5 = 35 broodjes.',
    'Dinsdag: 8 × 5 = 40 broodjes.',
    'Samen 35 + 40 = 75 broodjes.'
   ],
@@ -224,9 +224,9 @@ export default {
   uitleg: 'Lees bij de top van de staaf opzij af op de as. Let op de stap van de as. Maak je zelf een staafdiagram? Laat de as bij 0 beginnen. Alleen dan laten de lengtes van de staven de echte verhouding zien.',
   voorbeeld: 'Twee diagrammen tonen dezelfde telling. In diagram A begint de as bij 40, in diagram B bij 0. Welk diagram laat de verhouding goed zien?',
   stappen: [
-   'In A lijkt een staaf van 50 vijf keer zo lang als een staaf van 42. Maar 50 is lang niet vijf keer 42.',
-   'In B beginnen alle staven bij 0.',
-   'Diagram B laat de verhouding goed zien.'
+   'In A lijkt de staaf van 50 vijf keer zo lang als die van 42. Maar 50 is lang niet vijf keer 42.',
+   'In B begint de as bij 0. Nu zie je de staven in hun geheel.',
+   'De staven verschillen maar een beetje, net als de getallen. Diagram B laat de verhouding goed zien.'
   ],
   valkuil: 'Een as die niet bij 0 begint, overdrijft de verschillen. Kijk altijd waar de as begint.',
   oefenen: 'Je leest een staaf af, kiest het diagram dat de verhouding eerlijk laat zien, of je stelt de hoogtes van staven in.',
@@ -239,9 +239,10 @@ export default {
   uitleg: 'Tel alle waarden op en deel door het aantal waarden. Laat ongeldige metingen weg. Ken je het gemiddelde en ontbreekt er één waarde? Reken dan het totaal uit met gemiddelde × aantal, en trek de bekende waarden eraf.',
   voorbeeld: 'Op 5 dagen zijn gemiddeld 9 appels per dag verkocht. Op vier dagen waren het er 10, 7, 11 en 9. Hoeveel op de vijfde dag?',
   stappen: [
-   'Totaal: 5 × 9 = 45 appels.',
-   'Bekende dagen samen: 10 + 7 + 11 + 9 = 37.',
-   'Vijfde dag: 45 − 37 = 8 appels.'
+   'Gemiddeld 9 op 5 dagen. Dan is het totaal 5 × 9 = 45 appels.',
+   'Tel de bekende dagen op: 10 + 7 + 11 + 9 = 37.',
+   'Vijfde dag: 45 − 37 = 8 appels.',
+   'Controleer. Schuif wat boven de 9 zit naar de lage dagen. Alle dagen komen op 9.'
   ],
   valkuil: 'Deel door het aantal waarden, niet door het grootste getal. En tel een ongeldige meting niet mee.',
   oefenen: 'Je berekent het gemiddelde en zegt wat het betekent. Op hogere niveaus laat je een ongeldige meting weg, of zoek je een ontbrekende waarde.',
@@ -254,9 +255,9 @@ export default {
   uitleg: 'De mediaan is de middelste waarde. Bij een even aantal waarden neem je het gemiddelde van de twee middelste. De modus is de waarde die het vaakst voorkomt. Komt elke waarde even vaak voor? Dan is er geen modus.',
   voorbeeld: 'Bepaal de mediaan van 3, 8, 5, 10, 7 en 4.',
   stappen: [
-   'Op volgorde: 3, 4, 5, 7, 8, 10.',
-   'Er zijn 6 getallen. De twee middelste zijn 5 en 7.',
-   'Mediaan = (5 + 7) : 2 = 6.'
+   'Zet de getallen op volgorde: 3, 4, 5, 7, 8, 10.',
+   'Er zijn 6 getallen. Links en rechts vallen er 2 af. De twee middelste zijn 5 en 7.',
+   'De mediaan ligt daar precies tussenin: (5 + 7) : 2 = 6.'
   ],
   valkuil: 'Neem niet het middelste getal van de lijst zoals hij gegeven is. Zet de getallen eerst op volgorde.',
   oefenen: 'Je geeft de middelste waarde(n) en de mediaan, of je bepaalt de modus.',
@@ -314,9 +315,9 @@ export default {
   uitleg: 'Kijk eerst wie er gevraagd is, wanneer en hoeveel antwoorden er zijn. Een conclusie mag alleen over die groep gaan. Hebben mensen zich vrijwillig gemeld? Dan zijn het misschien vooral liefhebbers. Dan geldt de uitkomst niet voor iedereen.',
   voorbeeld: 'Een leerling vroeg op maandag aan klas 1A hoe ze naar school komen. 18 van de 25 komen op de fiets. Welke conclusie mag je trekken?',
   stappen: [
-   'Gevraagd: klas 1A, op maandag, 25 antwoorden.',
-   'Wel: "Op maandag kwamen 18 van de 25 leerlingen van 1A op de fiets."',
-   'Niet: "De meeste leerlingen van de school fietsen altijd." Daarover zegt de tabel niets.'
+   'Kijk eerst wie er gevraagd is: klas 1A, op maandag, 25 antwoorden.',
+   'Wel: “Op maandag kwamen 18 van de 25 leerlingen van 1A op de fiets.”',
+   'Niet: “De meeste leerlingen van de school fietsen altijd.” Aan de rest van de school is niets gevraagd.'
   ],
   valkuil: 'Maak de conclusie niet groter dan de groep die gevraagd is.',
   oefenen: 'Je zegt wie er in de tabel staan en hoeveel antwoorden er zijn, of je kiest de conclusie die rechtstreeks uit de tabel volgt.',
