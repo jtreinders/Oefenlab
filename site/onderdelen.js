@@ -228,6 +228,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Wereldsteden in de VS",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Rijd van centrum naar suburb, bouw een edge city en onderzoek wie waar woont.", zoektekst: "New York, Los Angeles, Washington, global city, megastad, hub en spoke, CBD, transitiezone, suburb, edge city, urban sprawl, gated community, redlining, segregatie, kettingmigratie, gentrificatie, back office, cluster, lobby, BosWash, megalopolis, Sun Belt.",
+    plaatje: "img/wereldsteden-vs.jpg",
+    bestand: "aardrijkskunde/wereldsteden-vs/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
     titel: "Randstad, wijk en buurt",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

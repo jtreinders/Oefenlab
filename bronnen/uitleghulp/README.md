@@ -42,7 +42,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Massa en massapercentage (uitrol #2276, ronde 9) | `site/scheikunde/massalab-uitleghulp.js`; de stappen staan met een `uid` in `ML_WALK` in `massalab.html`. In `controle.mjs` één regel `skLos(…)` |
 | Zouten, Metalen, Zeep en schoonmaken, Aardolie en kunststoffen, Broeikaseffect (ronde 9) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`; Zeep is `schoonmaak`, Aardolie is `koolstof`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')`. Zouten voor havo/vwo heeft een eigen bestand: `zouten/vwo-uitleghulp.js`, met de stappen in `vwo-app.js` |
 | Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
-| Digitale techniek (niveau 3 van Logische schakelingen) | `site/techniek/logische-schakelingen/uitleghulp.js`; de stappen staan in `WALK[3]` in `index.html`. Alleen niveau 3 heeft stap-ID's (`dt-…`); niveau 1 en 2 volgen in #2276 en krijgen dan hun eigen ID's in dezelfde `WALK` en hetzelfde hulpbestand |
+| Logische schakelingen | De stappen staan per niveau in `WALK` in `site/techniek/logische-schakelingen/index.html`, met ID's `sb-…` (Systeembord), `ba-…` (Booleaanse algebra) en `dt-…` (Digitale techniek). Teksten: `uitleghulp-basis.js` (`HULP1` en `HULP2`, ronde 10) en `uitleghulp.js` (niveau 3). Elk niveau heeft een eigen `vervolg` |
+| Techniek (uitrol #2276, ronde 10): Verbrandingsmotoren, Stoom en warmte, Warmtepomp en koelkast, Lassen, Besturen met een PLC | `uitleghulp.js` in de map van het lab (`site/techniek/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `techWalk('Naam', 'map')` |
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
@@ -105,7 +106,7 @@ is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *
 
 De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
 
-- **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC): geef de stappen een `id`, zet `UitlegHulp.html(…)`
+- **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC; allemaal klaar): geef de stappen een `id`, zet `UitlegHulp.html(…)`
   boven de knoppen *Vorige* en *Volgende* en roep `UitlegHulp.koppel(…)` aan onder `const ga2`. Vraag `hervat()` onderaan **één keer** op en bewaar het
   antwoord: een tweede aanroep geeft niets meer.
 - **`machines/app.js`** (Pompen, Lagers en verder Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
@@ -471,6 +472,16 @@ en bladert de leerling zelf door de beelden.
   - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
   - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
   - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
+- **Techniek, ronde 10** (issue #2276). Zelfde opzet: `uitleganimaties.js` in de map van het lab. In `animatiebasis.js` staan nu ook `popje` (geschaald poppetje) en
+  `thermometer`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs`.
+  - Verbrandingsmotoren: *De nokkenas* (half zo snel), *Dieselpomp* (samenpersen maakt heet), *De knijpfles* (carter als pomp).
+  - Stoom en warmte: *Van water naar stoom* (12 × 12 × 12), *De dampbel* (druk en kookpunt), *De munt op een spijker* (excentriek), *De trapper* (dode punt),
+    *Tegendruk* (condensor), *De sjaal* (regenerator).
+  - Warmtepomp en koelkast: *Het blikje* (verdamper), *Damppomp* (compressor), *De spuitbus* (expansieventiel), *Blokjes van 1 kJ* (energiebalans), *De emmer* (temperatuurverschil).
+  - Lassen: *Elektronen* (plus en min bij TIG), *Duwend of trekkend* (inbranding), *Het strijkijzer* (warmte-inbreng).
+  - Besturen met een PLC: *Foto's* (scan), *Ophaalbruggen* (EN en OF), *Twee wegen* (zelfhouding).
+  - Logische schakelingen: *De meetlat* (comparator), *Ophaalbruggen* (OF), *Bel en lichtschakelaar* (geheugencel), *Betalen met munten* (teller), *De traplamp* (XOR), *Twee stoelen* (De Morgan).
+  - Herbruikbaar: `motorenlab/fietspomp.js` (`pomp({ ruimte, graden, … })`: een gas samenpersen, met thermometer) en `plclab/bruggen.js` (`bruggen({ beelden })`: contacten als ophaalbruggen, EN en OF).
 - **Biologie onderbouw en vmbo, ronde 6 van #2276.** De bouwstenen staan in `site/biologie/hulpbeeld.js`. Een animatie is
   `HulpBeeld.maak('naam', { naam, h, teksten: ['zin 1', 'zin 2'], teken: p => '…' })`: één zin per beeld, en bij `p = 1` is beeld 2 af.
   De tijd, het stilstaan per beeld en de beelden bij *minder beweging* gaan vanzelf. Alles is getest in
