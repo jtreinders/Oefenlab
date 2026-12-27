@@ -15519,6 +15519,26 @@
     ]
   },
   {
+    "id": "continenten-beeldspraak-20261227",
+    "publicatiedatum": null,
+    "titel": "Continenten op drift: animaties bij de vergelijkingen",
+    "omschrijving": "Bij de extra uitleg in Continenten op drift horen nu dertien nieuwe animaties: onder andere een krant die je verscheurt, een continent dat als een deken werkt, een ketting die van tafel glijdt en een reep chocola die breekt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/continenten-op-drift/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2472
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/continenten-op-drift/uitleghulp.js",
+      "aardrijkskunde/continenten-op-drift/beeldspraak.js"
+    ]
+  },
+  {
     "id": "gesteente-beeldspraak-20261227",
     "publicatiedatum": null,
     "titel": "Gesteentekringloop: animaties bij de vergelijkingen",
