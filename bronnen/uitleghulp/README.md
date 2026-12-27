@@ -510,4 +510,23 @@ en bladert de leerling zelf door de beelden.
   - Energie en vermogen: *Twee kranen* (E = P × t), *Hometrainer* (kWh), *Koeriers met een rugzak* (spanning).
   - Bewegingsdiagrammen: *Hamer en veer* (vallen), *Remweg* (vertraagd), *Eén rit, drie grafieken*.
   - Druk: *Kracht verdelen* (groter oppervlak), *Een vierkante meter vullen*, *Het spijkerbed*.
+- **Scheikunde, ronde 6** (issue #2266). Elf animaties in zes labs, elk in de map van het lab, met het rekenmodel in hetzelfde bestand.
+  Tests: `bronnen/tests/<lab>-animaties.test.mjs` (bindingen, energie, industriele-chemie, naamgeving, organische-reacties, reactiemechanismen).
+  - Bindingen: *Dezelfde duw* (`zelfde-duw.js`, bij Metalen zijn vervormbaar én Zouten zijn bros: één registratie, twee stappen),
+    *Eerlijk delen* (`eerlijk-delen.js`, formele lading van NH₂⁻) en *Kop aan staart* (`kop-aan-staart.js`, CF₄ en CH₃F).
+  - Energie bij reacties: *De omweg via zeeniveau* (`omweg.js`, wet van Hess; instelling `{ begin, eind }`).
+  - Industriële chemie: *De fabriek start op* (`opstarten.js`, recyclestroom; instelling `{ vers, omzetting }`) en
+    *Stap voor stap minder* (`stap-voor-stap.js`; instelling `{ start, rendement: [a, b] }`).
+  - Organische naamgeving: *De vinger* (`vinger.js`, langste keten) en *Het spiegelbeeld* (`spiegelbeeld.js`).
+  - Organische reacties: *De knip* (`knip.js`, kraken).
+  - Reactiemechanismen: *De estafette* (`estafette.js`, propagatie) en *De rij bij de kassa* (`kassa.js`, snelheidsbepalende stap).
+  - **Fasen op een vast ritme.** Deze bestanden delen één opzet: `faseVan(t)` en `naar(t, k)`. Elk beeld krijgt een even lang stuk
+    van de tijd: eerst staat het vorige beeld stil, dan wisselt de zin, dan loopt de beweging, en het laatste stuk staat het nieuwe
+    beeld stil. Zo klopt elk stilstaand beeld vanzelf met zijn zin (de keuring in `animatie-keuring.mjs` controleert dat).
+  - **Een tetraëder in 2D.** `kop-aan-staart.js` en `spiegelbeeld.js` rekenen met echte richtingen in 3D en tekenen die schuin van
+    voren (`plat`). `spiegelbeeld.js` heeft de twaalf draaiingen van een tetraëder (`draaiingen`, `gedraaid`): bruikbaar voor elk
+    idee over spiegelbeelden of R en S.
+  - **Een getal in een atoom.** In *De vinger* krijgt een geteld atoom zijn nummer in plaats van de C. Een los nummer ernaast
+    botst op een telefoon met de zijtak.
+  - **Let op bij tests die een breedte uit de svg lezen:** zoek op ` width="` met een spatie ervoor, anders lees je `stroke-width`.
 - **`hervat()` wist zichzelf.** Lees hem één keer in een variabele en zoek daarna de stap; niet binnen `findIndex`.

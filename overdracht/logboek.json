@@ -16404,5 +16404,29 @@
       "techniek/hydraulieklab/uitleghulp.js",
       "techniek/pompenlab/uitleghulp.js"
     ]
+  },
+  {
+    "id": "animaties-scheikunde-hulp-ronde-6",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: elf nieuwe animaties onder de hulpknoppen",
+    "omschrijving": "In Bindingen, Energie bij reacties, Industriële chemie, Naamgeving, Organische reacties en Reactiemechanismen zitten nu animaties onder Ik snap het nog niet. Je ziet bijvoorbeeld waarom een zout breekt en een metaal buigt, hoe een fabriek met een recyclestroom opstart en waarom een spiegelbeeld nooit past. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/zelfde-duw.js",
+      "scheikunde/energie/omweg.js",
+      "scheikunde/industriele-chemie/opstarten.js",
+      "scheikunde/naamgeving/spiegelbeeld.js",
+      "scheikunde/organische-reacties/knip.js",
+      "scheikunde/reactiemechanismen/estafette.js"
+    ]
   }
 ]
