@@ -4,6 +4,7 @@ import {BREED, CASSETTE, HOOG, begin, kransNr, schakel, schakeltekst, tekenSchak
 import {modules} from './proeven.js';
 import {scenes} from './beelden.js';
 import {oefenvragen} from './oefenvragen.js';
+import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
 
 // Detailkaart bij F1: hoe de ketting van kransje wisselt bij de ingestelde proef.

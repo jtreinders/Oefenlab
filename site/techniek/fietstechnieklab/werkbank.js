@@ -2,7 +2,6 @@ import {defaults} from './model.js';
 import {drawing,paintBase,color,toonSchaal} from './tekenen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {canvasModule} from '../oefenen/adapter-werkbank.js';
-import '../../gedeeld/uitleghulp.js';
 
 const modes=['vrij','uitleg','oefenen'];
 const levels=['vmbo','mbo','hbo'];

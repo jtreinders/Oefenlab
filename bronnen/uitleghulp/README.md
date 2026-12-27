@@ -99,7 +99,8 @@ De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
   antwoord: een tweede aanroep geeft niets meer.
 - **`machines/app.js`** (Pompen, Lagers en verder Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
   `index.html` vóór `start(modules)`: `hulpknoppen(modules, HULP)` uit `techniek/mechanismenlab/uitlegknoppen.js`. `machines/app.js` zelf blijft ongewijzigd.
-- **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element en geef `hulp: HULP` mee aan `startLab`.
+- **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element, importeer in `app.js`
+  `gedeeld/uitleghulp.js` en geef `hulp: HULP` mee aan `startLab`.
   Zonder `hulp` verandert er niets.
 - **Een eigen `app.js`** (Kranen): volg `renderLesson` en `goToStep` in `hijstechnieklab/app.js`.
 
