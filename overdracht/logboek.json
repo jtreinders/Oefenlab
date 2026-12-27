@@ -15598,5 +15598,29 @@
       "scheikunde/redox/app.js",
       "scheikunde/redox/uitleghulp.js"
     ]
+  },
+  {
+    "id": "animaties-scheikunde-hulp-20261227",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: animaties onder de hulpknoppen",
+    "omschrijving": "In zes scheikundelabs zitten nu animaties onder de hulpknoppen. Je ziet bijvoorbeeld waarom een cel een zoutbrug nodig heeft, hoe een buffer als een spons H⁺ opneemt en hoe een polymeerketen groeit. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2478
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/elektrochemielab/zoutbrug.js",
+      "scheikunde/buffers/spons.js",
+      "scheikunde/redox/weegschalen.js",
+      "scheikunde/polymeren/openklappen.js",
+      "scheikunde/amfolyten/vinger.js",
+      "scheikunde/biochemie/telefoonsnoer.js"
+    ]
   }
 ]

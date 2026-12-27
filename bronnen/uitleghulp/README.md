@@ -348,6 +348,28 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   komt uit `spanning()` in `model.js` van het lab, hetzelfde model als het labbeeld ernaast. Een instelling waarbij de zinnen niet
   kloppen, wordt geweigerd. De getallen zijn vastgelegd in `bronnen/tests/impulsen-optellen.test.mjs`.
 
+- **Scheikunde, ronde 7** (issue #2266). Elke module heeft `teksten`, `toestand` en `beeld` zonder DOM. De getallen volgen uit een
+  rekenmodel en worden in het beeld nageteld. Gedeelde keuring: `bronnen/tests/animatie-keuring.mjs`.
+  - *Twee bakjes* (Elektrochemie, stappen Alleen een draad en De zoutbrug): `elektrochemielab/zoutbrug.js`, `brugAnimatie(naam, { brug, links, rechts })`.
+    De ladingsteller is de som van de getekende ionen. Test: `zoutbrug.test.mjs`.
+  - *De energiebalk* (Elektrochemie, Kwaliteit van energie): `elektrochemielab/energiebalk.js`, `balkAnimatie(naam, { start, rendement })`.
+    Bruikbaar voor elke keten van twee stappen. Test: `energiebalk.test.mjs`.
+  - *De spons voor H⁺* (Buffers, Er komt zuur bij, Er komt base bij, Op is op): `bronnen/buffers/spons.mjs`,
+    `sponsAnimatie(naam, { base, zuur, erbij, deeltje, namen, volume })`. Leeg gaatje = base, gaatje met H = zuur.
+  - *Steeds dezelfde druppel* (Bufferpracticum, De bufferzone): `bronnen/buffers/druppel.mjs`, `druppelAnimatie(naam, { half, laat })`.
+  - *Het zwembad en het glaasje* (Buffer in je bloed, Een nieuw evenwicht): `bronnen/buffers/zwembad.mjs`, `zwembadAnimatie(naam)`.
+    De peilen komen uit `bloed-evenwicht.mjs`. Test van deze drie: `buffers-animaties.test.mjs`.
+  - *Twee vingers* (Redoxreacties, Sterkste oxidator en reductor): `redox/vingers.js`, `vingerAnimatie(naam, { tabel, aanwezig })`.
+  - *Vier weegschalen* (Redoxreacties, Halfreacties zelf opstellen): `redox/weegschalen.js`, `weegAnimatie(naam, { hoofd, standen })`.
+    Vijf beelden. De tellingen komen uit de formules. Test van deze twee: `redox-animaties.test.mjs`.
+  - *Openklappen* (Polymeren, Additiepolymerisatie): `polymeren/openklappen.js`, `klapAnimatie(naam, { naam, groep, koolstof })`.
+  - *Spaghetti en visnet* (Polymeren, Thermoplast of thermoharder): `polymeren/spaghetti.js`, `spaghettiAnimatie(naam)`.
+    Test van deze twee: `polymeren-animaties.test.mjs`.
+  - *De vinger op de rij* (Amfolyten, Bereken Kz en Bereken Kb): `bronnen/amfolyten/vinger.mjs`, `ladderAnimatie(naam, { rol, vormen, pKz })`.
+    Test: `amfolyten-animaties.test.mjs`.
+  - *Potloden in een doos* (Chemie van het leven, Verzadigd en onverzadigd): `biochemie/potloden.js`, `potloodAnimatie(naam)`.
+  - *Het telefoonsnoer* (Chemie van het leven, Vouwen en Denatureren): `biochemie/telefoonsnoer.js`, `snoerAnimatie(naam, { soort })`.
+    Test van deze twee: `biochemie-animaties.test.mjs`.
 
 Alle animaties spelen één keer, alleen nadat de leerling de hulp opent, met *Pauzeren* en *Opnieuw*. Bij *minder beweging* staan ze stil
 en bladert de leerling zelf door de beelden.

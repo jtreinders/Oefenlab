@@ -1,6 +1,13 @@
 /* Redoxreacties — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit WALK in app.js. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
+import { vingerAnimatie } from './vingers.js';
+import { weegAnimatie } from './weegschalen.js';
+
+/* Animaties (issue #2266). Dezelfde verzonnen tabel en dezelfde halfreactie als in de hulpteksten hieronder. */
+vingerAnimatie('twee-vingers', { tabel: [['A²⁺', 'A'], ['B²⁺', 'B'], ['C²⁺', 'C'], ['D²⁺', 'D']], aanwezig: ['B²⁺', 'C²⁺', 'A', 'C'] });
+weegAnimatie('weegschalen');
+
 export const HULP = {
   'r-overdracht': {
     snap: `<p>Kijk naar de <b>lading</b>. Wordt een deeltje positiever, dan is het elektronen kwijt. Een elektron is immers negatief.</p>
@@ -50,7 +57,8 @@ export const HULP = {
 <p>Oefen het met een verzonnen tabel. Aanwezig zijn B²⁺, C²⁺, A en C.</p>
 <div class="tabelvak"><table><thead><tr><th>oxidator</th><th>reductor</th></tr></thead><tbody>
 <tr><td>A²⁺</td><td>A</td></tr><tr><td>B²⁺</td><td>B</td></tr><tr><td>C²⁺</td><td>C</td></tr><tr><td>D²⁺</td><td>D</td></tr></tbody></table></div>
-<p>Links kom je A²⁺ tegen: niet aanwezig. Dan B²⁺: raak. Rechts kom je D tegen: niet aanwezig. Dan C: raak.</p>`,
+<p>Links kom je A²⁺ tegen: niet aanwezig. Dan B²⁺: raak. Rechts kom je D tegen: niet aanwezig. Dan C: raak.</p>
+<div data-uh-anim="twee-vingers"></div>`,
     meer: `<p>Waarom alleen de sterkste twee? In een mengsel botsen alle deeltjes met elkaar. Het paar met het grootste verschil in V₀ heeft de sterkste drijfkracht. Is een van de twee op, dan komt de volgende aan de beurt. Bij een overmaat oxidator kun je zo eerst de ene en daarna de andere reductor zien verdwijnen.</p>
 <p>De tabel geldt voor oplossingen van 1 mol/L. Is de oplossing veel verdunder, dan schuiven de waarden een beetje. Liggen twee deeltjes vlak bij elkaar in de tabel, dan kan de volgorde zelfs omdraaien.</p>`,
     voorkennis: [{ stap: 'r-deeltjes', tekst: 'Stap: Welke deeltjes zijn er?', waarom: 'Zonder complete lijst zoek je de verkeerde.' }]
@@ -105,6 +113,7 @@ export const HULP = {
     snap: `<p>Werk altijd in dezelfde volgorde: <b>hoofdatoom, O, H, lading</b>. Een voorbeeld: IO₃⁻ → I₂.</p>
 <ol><li>Hoofdatoom: rechts 2 I, dus links 2 IO₃⁻.</li><li>O: links 6 O, dus rechts 6 H₂O.</li><li>H: rechts 12 H, dus links 12 H⁺.</li><li>Lading: links 2− en 12+ is 10+. Rechts 0. Zet links 10 e⁻ erbij.</li></ol>
 <p class="uh-som">2 IO₃⁻ + 12 H⁺ + 10 e⁻ → I₂ + 6 H₂O</p>
+<div data-uh-anim="weegschalen"></div>
 <p>Sla je stap 1 over, dan klopt alles daarna niet meer. De elektronen zet je er altijd als laatste bij, aan de kant die te positief is.</p>`,
     meer: `<p>In basisch milieu is er geen H⁺. Je maakt de halfreactie eerst alsof het zuur is. Daarna werk je H⁺ weg. Een voorbeeld met het hypochlorietion uit bleekwater:</p>
 <ol><li>Zuur: ClO⁻ + 2 H⁺ + 2 e⁻ → Cl⁻ + H₂O.</li><li>Tel links en rechts 2 OH⁻ op.</li><li>Links wordt 2 H⁺ met 2 OH⁻ samen 2 H₂O.</li><li>Streep één H₂O weg, want die staat aan beide kanten.</li></ol>

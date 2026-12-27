@@ -1,5 +1,10 @@
 /* Buffer in je bloed — hulpteksten bij de uitlegstappen (uitrol #2275, regels in LABSTIJL.md §7a).
    Sleutel = de vaste stap-ID uit STAPPEN in bloed-uitleg.mjs. De knoppen komen uit gedeeld/uitleghulp.js. */
+import {zwembadAnimatie} from './zwembad.mjs';
+
+/* Animatie bij Een nieuw evenwicht (issue #2266). De getallen komen uit bloed-evenwicht.mjs. */
+zwembadAnimatie('zwembad');
+
 export const HULP={
   'bl-buffer': {
     snap: `<p>CO₂ heeft geen H-atoom. Hoe kan het dan een zuur zijn? Het reageert eerst met water. Samen vormen ze H₂CO₃, en dat kan wel een H⁺ afstaan. In de vergelijking zijn die twee stappen samengenomen.</p>
@@ -37,8 +42,10 @@ export const HULP={
 <p>Kijk wat er al was, in mmol/L:</p>
 <div class="tabelvak"><table><thead><tr><th>deeltje</th><th>was</th><th>erbij</th></tr></thead><tbody>
 <tr><td>HCO₃⁻</td><td>24</td><td>0,00033</td></tr><tr><td>H₃O⁺</td><td>0,00004</td><td>0,00033</td></tr></tbody></table></div>
-<p>Een druppel in een vol zwembad merk je niet. Dezelfde druppel in een bijna leeg glaasje wel.</p>`,
-    meer: `<p>Een buffer kan zijn eigen zuur niet goed opvangen. Voeg je CO₂ toe, dan voeg je juist het zuur van deze buffer toe. Daarom daalt de pH in dit model zo sterk.</p>
+<p>Een druppel in een vol zwembad merk je niet. Dezelfde druppel in een bijna leeg glaasje wel. Het zwembad is HCO₃⁻, het glaasje is H₃O⁺.</p>
+<div data-uh-anim="zwembad"></div>`,
+    meer: `<p>Precies genomen komt er iets meer HCO₃⁻ bij dan H₃O⁺. Een deel van het nieuwe H₃O⁺ reageert namelijk meteen met OH⁻. Op 24 mmol/L maakt dat niets uit.</p>
+<p>Een buffer kan zijn eigen zuur niet goed opvangen. Voeg je CO₂ toe, dan voeg je juist het zuur van deze buffer toe. Daarom daalt de pH in dit model zo sterk.</p>
 <p>In echt bloed zijn er meer buffers. De belangrijkste is hemoglobine. Het heeft zijgroepen die H⁺ kunnen opnemen. En er is een slim samenspel: hemoglobine dat zijn zuurstof heeft afgegeven, neemt H⁺ beter op dan hemoglobine met zuurstof. Precies in de spier, waar CO₂ erbij komt, is er dus de meeste ruimte voor H⁺.</p>`,
     voorkennis: [{ stap: 'bl-erbij', tekst: 'Stap: Er komt CO₂ bij', waarom: 'Daar staat waarom het evenwicht verstoord is.' }]
   },
