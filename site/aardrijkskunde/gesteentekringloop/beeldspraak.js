@@ -8,13 +8,14 @@ import { KOEL } from './model.js';
 /* zelfde meel en eieren, anders gemaakt */
 function bakken(t) {
   const u = deel(t, .12, .4), g = deel(t, .45, .75); let s = '';
-  const ei = (x, y) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="15" ry="20" fill="#f6e3c5" stroke="${INKT}" stroke-width="3"/>`, meel = (x, y) => `<path d="M${f(x - 26)} ${f(y + 26)}V${f(y - 20)}l8 -10h36l8 10V${f(y + 26)}Z" fill="#fff" stroke="${INKT}" stroke-width="3"/><text x="${f(x)}" y="${f(y + 10)}" text-anchor="middle" style="font-size:18px;font-weight:700">meel</text>`;
+  const ei = (x, y) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="15" ry="20" fill="#f6e3c5" stroke="${INKT}" stroke-width="3"/>`, meel = (x, y) => `<path d="M${f(x - 32)} ${f(y + 26)}V${f(y - 20)}l8 -10h48l8 10V${f(y + 26)}Z" fill="#fff" stroke="${INKT}" stroke-width="3"/><text x="${f(x)}" y="${f(y + 10)}" text-anchor="middle" style="font-size:calc(var(--bs,1)*19px);font-weight:700">meel</text>`;
   for (const k of [-1, 1]) s += `<g opacity="${f(1 - g)}">${meel(450 + k * (34 + u * 190), 80 + u * 40)}${ei(450 + k * (90 + u * 200), 84 + u * 40)}</g>`;
   s += `<g opacity="${f(g)}"><path d="M120 250H380L350 310H150Z" fill="#c98f6b" stroke="${INKT}" stroke-width="4"/><path d="M112 250Q150 ${f(250 - 70 * g)} 250 ${f(250 - 80 * g)}T388 250Z" fill="#e0a95c" stroke="${INKT}" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<path d="M${170 + i * 44} 244q20 -46 46 -60" stroke="#8a5a2b" stroke-width="7" fill="none"/>`).join('')}<path d="M520 290H780Q776 312 740 312H560Q524 312 520 290Z" fill="#4a5568" stroke="${INKT}" stroke-width="4"/><path d="M776 296H870" stroke="#4a5568" stroke-width="16"/><ellipse cx="650" cy="284" rx="118" ry="13" fill="#e8c274" stroke="${INKT}" stroke-width="3"/></g>`;
   s += zie(t > .45, tekst(250, 346, 'oven: appeltaart', { ...M, m: 25 }) + tekst(650, 346, 'pan: pannenkoek', { ...M, m: 25 })) + zie(t < .45, tekst(450, 210, 'dezelfde ingrediënten', { ...M, m: 27 }));
   return { svg: doek(s), tekst: t < .45 ? 'Twee keer meel en ei. De ingrediënten zijn de mineralen.' : 'Anders gemaakt, dus iets anders geworden. Zo krijg je ook verschillende gesteenten.' };
 }
-const porfier = t => ({ svg: `<svg viewBox="0 0 900 430">${stolling(KOEL[1], 'zuur', true, t * 8.6)}</svg>`, tekst: t < .45 ? 'In de magmakamer groeien langzaam een paar grote kristallen.' : t < .85 ? 'De uitbarsting! De rest koelt nu snel af.' : 'Grote kristallen in een fijne massa: porfier.' });
+/* eerst langzaam, kilometers diep in de magmakamer; na de uitbarsting snel in een dunne lavastroom */
+const porfier = t => ({ svg: `<svg viewBox="0 0 900 430">${stolling(KOEL[t < .45 ? 3 : 1], 'zuur', true, t * 8.6)}</svg>`, tekst: t < .45 ? 'In de magmakamer groeien langzaam een paar grote kristallen.' : t < .85 ? 'De uitbarsting! De rest koelt nu snel af.' : 'Grote kristallen in een fijne massa: porfier.' });
 /* koekje: verkruimelen, wegvegen, prullenbak */
 function koekje(t) {
   const b = deel(t, .08, .34), v = deel(t, .4, .66), p = deel(t, .68, .92); let s = `<ellipse cx="240" cy="282" rx="190" ry="22" fill="#fff" stroke="${INKT}" stroke-width="4"/><path d="M60 304H640" stroke="#b98f62" stroke-width="14"/><path d="M690 210H830L812 340H708Z" fill="#9fb4bd" stroke="${INKT}" stroke-width="4"/>`;

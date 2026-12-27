@@ -6,6 +6,8 @@ export const deel = (t, a, b) => glad((t - a) / (b - a)); // 0 vóór moment a, 
 export const f = v => v.toFixed(1), M = { a: 'middle' };
 // Op een telefoon worden de woorden in de tekening groter (--bs), anders zijn ze niet te lezen.
 export const doek = (s, h = 360, k = '#f3f6fa') => `<svg viewBox="0 0 900 ${h}" class="bsp"><style>.bsp{--bs:1}@media(max-width:600px){.bsp{--bs:1.45}}</style><rect width="900" height="${h}" fill="${k}"/>${s}</svg>`;
+// Dat geldt ook voor tekeningen uit het lab zelf (beeld.js) die onder een hulpknop staan.
+if (typeof document !== 'undefined' && document.head) { const s = document.createElement('style'); s.textContent = '@media(max-width:600px){.uh-doek svg{--bs:1.45}}'; document.head.appendChild(s); }
 export const pijl = (x, y, dx, dy, k = '#b3261e', b = 8) => { const l = Math.hypot(dx, dy) || 1, u = dx / l, v = dy / l; return `<path d="M${f(x)} ${f(y)}l${f(dx)} ${f(dy)}M${f(x + dx - 16 * u + 11 * v)} ${f(y + dy - 16 * v - 11 * u)}L${f(x + dx)} ${f(y + dy)}L${f(x + dx - 16 * u - 11 * v)} ${f(y + dy - 16 * v + 11 * u)}" fill="none" stroke="${k}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"/>`; };
 export const hand = (x, y, s = 1) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s} 1)"><rect x="-60" y="-19" width="62" height="38" rx="10" fill="#7d93b8" stroke="${INKT}" stroke-width="3"/><path d="M0 -17H34Q46 -17 46 -8H22M22 -8H48Q56 -4 48 2H22M22 2H44Q52 7 44 11H22M22 11H34Q42 16 32 19H0Z" fill="#e0ac85" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/></g>`;
 export const zie = (a, b) => a ? b : '';

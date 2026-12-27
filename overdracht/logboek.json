@@ -13803,6 +13803,30 @@
     ]
   },
   {
+    "id": "animaties-aardrijkskunde-20261227",
+    "publicatiedatum": null,
+    "titel": "Animaties bij Aardrijkskunde kloppen beter",
+    "omschrijving": "Bij Continenten op drift zakt de oceaanplaat nu zichtbaar in de mantel. Ook bij Gesteentekringloop, Hoogwater, Van berg tot zandkorrel en Waterbalans passen beeld en tekst beter bij elkaar. Op een telefoon zijn de letters in de animaties groter.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Aardrijkskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2589
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/continenten-op-drift/beeld.js",
+      "aardrijkskunde/gesteentekringloop/beeldspraak.js",
+      "aardrijkskunde/hoogwater/uitleghulp.js",
+      "aardrijkskunde/van-berg-tot-zandkorrel/uitleghulp.js",
+      "aardrijkskunde/waterbalans/beeldspraak.js",
+      "aardrijkskunde/beeldspraak-basis.js"
+    ]
+  },
+  {
     "id": "statistiek-histogram-klassen-vrij",
     "publicatiedatum": null,
     "titel": "Statistiek: histogram met klassen in Vrij proberen",

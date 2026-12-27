@@ -3,7 +3,7 @@ import '../../gedeeld/uitleghulp.js';
 import { BEELDSPRAAK } from './beeldspraak.js';
 Object.assign(window.UitlegHulp.animaties, BEELDSPRAAK);
 const INKT = '#1d211c', anim = n => `<div data-uh-anim="${n}"></div>`;
-const tekst = (x, y, t, a = 'middle', k = INKT) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:25px;font-weight:700;fill:${k};stroke:#fff;stroke-width:5px;paint-order:stroke">${t}</text>`;
+const tekst = (x, y, t, a = 'middle', k = INKT) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:calc(var(--bs,1)*25px);font-weight:700;fill:${k};stroke:#fff;stroke-width:5px;paint-order:stroke">${t}</text>`;
 /* Verzonnen getallen: centrales op volgorde van kosten (breedte = hoeveel ze leveren, hoogte = kosten per MWh). */
 const BLOK = [['wind en zon', 300, 6, '#7fb377'], ['kern', 90, 25, '#c9a3d6'], ['kolen', 170, 75, '#8a8172'], ['gas', 220, 125, '#e0a13a']];
 window.UitlegHulp.animaties['energie-prijs'] = { duur: 13000, fasen: 4, naam: 'De laatste centrale die nodig is, bepaalt de prijs', teken: t => {
