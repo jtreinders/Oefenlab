@@ -86,8 +86,9 @@
 <ul><li>Je kunt uitleggen dat geluid ontstaat door een trilling, en dat geluid een stof (zoals lucht) nodig heeft.</li><li>Je kunt uitleggen wat frequentie is (in Hz) en dat een hogere frequentie een hogere toon geeft.</li><li>Je kunt uitleggen wat amplitude is en dat een grotere amplitude een harder geluid geeft.</li><li>Je kunt uitleggen dat de golfvorm de klankkleur bepaalt: een sinus is een zuivere toon.</li><li>Je kunt rekenen met de trillingstijd: T = 1/f en f = 1/T, ook in milliseconden.</li><li>Je kunt de golflengte berekenen met λ = v/f, met v = 340 m/s in lucht.</li><li>Je weet dat mensen ongeveer 20 Hz tot 20 kHz kunnen horen, en dat dit per persoon verschilt.</li><li>Je kunt de delen van het oor noemen en uitleggen hoe een trilling van het trommelvlies naar de gehoorzenuw gaat.</li><li>Je kunt rekenen met de geluidssnelheid (s = v · t), ook bij echo en een echolood, waar het geluid heen en terug gaat.</li><li>Je kunt op een oscilloscoop de trillingstijd aflezen en daaruit de frequentie berekenen.</li><li>Je kunt geluidsniveaus in dB vergelijken: gehoordrempel, pijngrens, en wat er gebeurt bij twee keer zoveel bronnen of twee keer zo ver weg.</li><li>Je kunt uitleggen hoe gehoorschade ontstaat en hoe je je gehoor beschermt tegen geluidshinder.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
-<script>
-'use strict';
+<script type="module">
+import '../gedeeld/uitleghulp.js';
+import {HULP} from './geluidlab-uitleghulp.js';
 (()=>{
 /* ================= hulpjes ================= */
 const $=s=>document.querySelector(s);
@@ -1263,16 +1264,16 @@ function antwoordCheck(ja){
 
 /* ================= Uitleg ================= */
 const WALK=[
-  {t:'1. Geluid begint bij een trilling',p:'Alle geluid komt uit een <b>geluidsbron</b>. Een geluidsbron <b>trilt</b>: je stembanden, een snaar of de conus van een luidspreker.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Geluidsbron']},
-  {t:'2. Geluid heeft een tussenstof nodig',p:'De trilling gaat via een <b>tussenstof</b> naar de <b>ontvanger</b>, bijvoorbeeld je oor. De deeltjes trillen heen en weer rond hun plek. Er ontstaan <b>verdichtingen</b> en <b>verdunningen</b>. In vacuüm hoor je niets.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Bron → tussenstof → ontvanger']},
-  {t:'3. Snel, maar niet even snel',p:'Geluid gaat in lucht ongeveer <b>340 m/s</b>, in water ongeveer 1480 m/s en in ijzer ongeveer 5100 m/s. Met <b>s = v · t</b> reken je de afstand uit.',v:['deeltjes',{stof:'water',f:300,amp:.8},'Geluid in water']},
-  {t:'4. Je oor vangt de trilling op',p:'Oorschelp → gehoorgang → <b>trommelvlies</b> → gehoorbeentjes (<b>hamer, aambeeld, stijgbeugel</b>) → <b>slakkenhuis</b>. Zintuigcellen met haartjes maken er <b>impulsen</b> van. De gehoorzenuw brengt die naar je hersenen.',v:['oor',{labels:true,hl:['trommelvlies']},'Het oor']},
-  {t:'5. Frequentie en toonhoogte',p:'De <b>frequentie</b> is het aantal trillingen per seconde, in <b>hertz (Hz)</b>. Hoe hoger de frequentie, hoe <b>hoger de toon</b>. Een jong mens hoort van <b>20 Hz tot 20 000 Hz</b>.',v:['scope',{f:250,amp:2.2,twee:{f:750,amp:2.2},tdiv:1,naamA:'lage toon',naamB:'hoge toon'},'Oscilloscoop']},
-  {t:'6. De trillingstijd aflezen',p:'De <b>trillingstijd T</b> is de tijd van één trilling. Tel de hokjes van één trilling en vermenigvuldig met de tijdbasis. Dan geldt <b>f = 1 / T</b> (T in seconden).',v:['scope',{f:250,amp:2.2,tdiv:1,markT:true},'Oscilloscoop']},
-  {t:'7. Amplitude en geluidssterkte',p:'De <b>amplitude</b> is de grootste uitwijking, gemeten vanaf de middenlijn. Hoe groter de amplitude, hoe <b>harder</b> het geluid. De toon wordt er niet hoger van.',v:['scope',{f:250,amp:3,twee:{f:250,amp:1.2},tdiv:1,markA:true,naamA:'hard',naamB:'zacht'},'Oscilloscoop']},
-  {t:'8. Echo',p:'Geluid kaatst terug tegen een muur of de zeebodem: een <b>echo</b>. De echo hoor je later, want het geluid gaat heen én terug. Een <b>echolood</b>, een vleermuis en <b>echoscopie</b> gebruiken dit.',v:['echo',{mode:'muur',d:85,v:340,start:0},'Echo'],start:true},
-  {t:'9. Decibel en je gehoor',p:'Geluidssterkte meet je in <b>decibel (dB)</b>. Tweemaal zoveel bronnen: <b>3 dB erbij</b>. De <b>gehoordrempel</b> is 0 dB, de <b>pijngrens</b> 140 dB(A). Vanaf <b>80 dB</b> is er kans op gehoorschade.',v:['db',{niveau:80},'Decibel']},
-  {t:'10. Geluidshinder aanpakken',p:'Je kunt lawaai aanpakken <b>bij de bron</b> (stiller asfalt), <b>in de tussenstof</b> (geluidsscherm) of <b>bij de ontvanger</b> (dubbel glas, oordoppen). Gehoorschade hangt af van hoe hard én hoe lang.',v:['hinder',{m:{asfalt:true,scherm:true,glas:true}},'Geluidshinder']}
+  {id:'bron',t:'1. Geluid begint bij een trilling',p:'Alle geluid komt uit een <b>geluidsbron</b>. Een geluidsbron <b>trilt</b>: je stembanden, een snaar of de conus van een luidspreker.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Geluidsbron']},
+  {id:'tussenstof',t:'2. Geluid heeft een tussenstof nodig',p:'De trilling gaat via een <b>tussenstof</b> naar de <b>ontvanger</b>, bijvoorbeeld je oor. De deeltjes trillen heen en weer rond hun plek. Er ontstaan <b>verdichtingen</b> en <b>verdunningen</b>. In vacuüm hoor je niets.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Bron → tussenstof → ontvanger']},
+  {id:'snelheid',t:'3. Snel, maar niet even snel',p:'Geluid gaat in lucht ongeveer <b>340 m/s</b>, in water ongeveer 1480 m/s en in ijzer ongeveer 5100 m/s. Met <b>s = v · t</b> reken je de afstand uit.',v:['deeltjes',{stof:'water',f:300,amp:.8},'Geluid in water']},
+  {id:'oor',t:'4. Je oor vangt de trilling op',p:'Oorschelp → gehoorgang → <b>trommelvlies</b> → gehoorbeentjes (<b>hamer, aambeeld, stijgbeugel</b>) → <b>slakkenhuis</b>. Zintuigcellen met haartjes maken er <b>impulsen</b> van. De gehoorzenuw brengt die naar je hersenen.',v:['oor',{labels:true,hl:['trommelvlies']},'Het oor']},
+  {id:'frequentie',t:'5. Frequentie en toonhoogte',p:'De <b>frequentie</b> is het aantal trillingen per seconde, in <b>hertz (Hz)</b>. Hoe hoger de frequentie, hoe <b>hoger de toon</b>. Een jong mens hoort van <b>20 Hz tot 20 000 Hz</b>.',v:['scope',{f:250,amp:2.2,twee:{f:750,amp:2.2},tdiv:1,naamA:'lage toon',naamB:'hoge toon'},'Oscilloscoop']},
+  {id:'trillingstijd',t:'6. De trillingstijd aflezen',p:'De <b>trillingstijd T</b> is de tijd van één trilling. Tel de hokjes van één trilling en vermenigvuldig met de tijdbasis. Dan geldt <b>f = 1 / T</b> (T in seconden).',v:['scope',{f:250,amp:2.2,tdiv:1,markT:true},'Oscilloscoop']},
+  {id:'amplitude',t:'7. Amplitude en geluidssterkte',p:'De <b>amplitude</b> is de grootste uitwijking, gemeten vanaf de middenlijn. Hoe groter de amplitude, hoe <b>harder</b> het geluid. De toon wordt er niet hoger van.',v:['scope',{f:250,amp:3,twee:{f:250,amp:1.2},tdiv:1,markA:true,naamA:'hard',naamB:'zacht'},'Oscilloscoop']},
+  {id:'echo',t:'8. Echo',p:'Geluid kaatst terug tegen een muur of de zeebodem: een <b>echo</b>. De echo hoor je later, want het geluid gaat heen én terug. Een <b>echolood</b>, een vleermuis en <b>echoscopie</b> gebruiken dit.',v:['echo',{mode:'muur',d:85,v:340,start:0},'Echo'],start:true},
+  {id:'decibel',t:'9. Decibel en je gehoor',p:'Geluidssterkte meet je in <b>decibel (dB)</b>. Tweemaal zoveel bronnen: <b>3 dB erbij</b>. De <b>gehoordrempel</b> is 0 dB, de <b>pijngrens</b> 140 dB(A). Vanaf <b>80 dB</b> is er kans op gehoorschade.',v:['db',{niveau:80},'Decibel']},
+  {id:'hinder',t:'10. Geluidshinder aanpakken',p:'Je kunt lawaai aanpakken <b>bij de bron</b> (stiller asfalt), <b>in de tussenstof</b> (geluidsscherm) of <b>bij de ontvanger</b> (dubbel glas, oordoppen). Gehoorschade hangt af van hoe hard én hoe lang.',v:['hinder',{m:{asfalt:true,scherm:true,glas:true}},'Geluidshinder']}
 ];
 let W=0,WSPEEL=null;
 function renderUitleg(){
@@ -1280,6 +1281,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card naslag"><h2>Formules</h2>
       <table><thead><tr><th>Wat</th><th>Formule</th><th>Eenheden</th></tr></thead><tbody>
@@ -1301,7 +1303,10 @@ function renderUitleg(){
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)WSPEEL=setTimeout(()=>{W++;toonStap();renderUitleg();door();},5000);};door();};
   $('#left').querySelectorAll('[data-oor]').forEach(b=>b.onclick=()=>{clearTimeout(WSPEEL);const id=b.dataset.oor;beeld('oor',{labels:true,hl:[id]},'Het oor',OOR[id].n,OOR[id].f+'.');});
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga(i);}});
 }
+/* Hulp openen stopt het afspelen (gedeeld/uitleghulp.js). */
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(WSPEEL);});
 function toonStap(){const w=WALK[W];const [n,p,ti]=w.v;const pp={...p};if(w.start)pp.start=T;beeld(n,pp,ti,w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
@@ -1311,6 +1316,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stilAlles(
 window.addEventListener('pagehide',stilAlles);
 {const t=new URLSearchParams(location.search).get('tab');
   if(t==='oefen'||t==='oefenen')TAB='oefen';else if(t==='uitleg')TAB='uitleg';else TAB='vrij';
+  const h=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===h);if(i>=0){TAB='uitleg';W=i;}   // terug van een ander lab
   if(TAB==='uitleg')toonStap();
   tabs.forEach(x=>{const on=x.dataset.tab===TAB;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;});
   render();}

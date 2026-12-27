@@ -10,8 +10,8 @@ test('Kubus: het getal in beeld is steeds het aantal getekende kubusjes', () => 
   let vorig = 0; for (let t = 0; t <= 1.0001; t += .01) { const n = +A.teken(t).svg.match(/>(\d+)<\/text>/)[1]; assert(n >= vorig); vorig = n; }
   assert.equal(vorig, 1000);
 });
-test('Alleen de drie labs met hulpteksten laden de knoppen', () => {
+test('Alleen de labs met hulpteksten laden de knoppen', () => {
   const heeft = f => readFileSync(new URL(`../../site/${f}.html`, import.meta.url), 'utf8').includes('window.HULP_STOFFEN = {');
-  for (const f of ['scheikunde/stoffenlab', 'scheikunde/scheidingslab', 'scheikunde/meetlab']) assert(heeft(f), f);
-  for (const f of ['scheikunde/deeltjeslab', 'natuurkunde/gaslab', 'natuurkunde/materialenlab']) assert(!heeft(f), f);
+  for (const f of ['scheikunde/stoffenlab', 'scheikunde/scheidingslab', 'scheikunde/meetlab', 'scheikunde/deeltjeslab', 'natuurkunde/materialenlab']) assert(heeft(f), f);
+  for (const f of ['natuurkunde/gaslab']) assert(!heeft(f), f);
 });

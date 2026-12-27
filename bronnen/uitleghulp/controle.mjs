@@ -24,6 +24,11 @@ const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${m
   stappen: () => alle(stuk(lees(`site/natuurkunde/${map}/index.html`), 'const REEKSEN = [', 'const REEKS_LU'), /\{ id: '([^']+)', t:/g),
   hulp: async () => (await laad(`site/natuurkunde/${map}/uitleghulp.js`)).HULP });
 
+/* Natuurkundelabs met één rij stappen in WALK (ronde 4 van #2276): stappen uit de pagina of uit een los script, hulp uit een eigen bestand. */
+const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${pagina}`,
+  stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?t: ?'/g),
+  hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
+
 /* Scheikundelabs met de uitleg in WALK in app.js: stappen uit WALK, hulp uit uitleghulp.js in dezelfde map. */
 const sk = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/scheikunde/${map}/app.js`), 'const WALK = [', 'const walk ='), /\{id: '([^']+)', t:/g),
@@ -49,10 +54,19 @@ const kern = (naam, map) => ({ naam, vak: map.split('/')[0], pagina: `${map}/ind
   stappen: async () => Object.values((await laad(`site/${map}/kern.js`)).UITLEG).flat().map(s => s.id),
   hulp: async () => (await laad(`site/${map}/uitleghulp.js`)).HULP });
 
-/* Stoffen, Scheidingsmethoden en Meten en eenheden delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
-const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
-  stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
-  hulp: async () => { await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
+/* Scheikundelabs met de uitleg in WALK in index.html (Verbranden en blussen, Ontleden en aantonen). */
+const skIndex = (naam, map) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${map}/index.html`,
+  stappen: () => alle(stuk(lees(`site/scheikunde/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
+  hulp: async () => (await laad(`site/scheikunde/${map}/uitleghulp.js`)).HULP });
+/* Formules en namen, Reactievergelijkingen: stappen met een vaste uid; een zelfgekozen stof of reactie gebruikt dezelfde ID's. */
+const skLos = (naam, bestand, re) => ({ naam, vak: 'scheikunde', pagina: `scheikunde/${bestand}.html`,
+  stappen: () => [...new Set(alle(lees(`site/scheikunde/${bestand}.html`), re))],
+  hulp: async () => (await laad(`site/scheikunde/${bestand}-uitleghulp.js`)).HULP });
+
+/* Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen delen één bron (bronnen/stoffenlab/): stappen met een vaste uid, hulp in src/uitleghulp.js. */
+const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id => delen.includes(id.split('-')[0]); return { naam, vak, pagina: `${vak}/${bestand}.html`,
+  stappen: () => ['walks', 'rekenen', 'concentratie', 'onderbouw', 'scheidingsproef', 'deeltjes', 'deel3d', 'isotopen'].flatMap(f => alle(lees(`bronnen/stoffenlab/src/${f}.js`), /(?:uid:'|STEP_SCH\(')([a-z]+-[^']+)'/g)).filter(hoort),
+  hulp: async () => { await laad('site/scheikunde/uitlegbeeld.js'); await laad('bronnen/stoffenlab/src/uitleghulp.js'); return Object.fromEntries(Object.entries(window.HULP_STOFFEN).filter(([id]) => hoort(id))); } }; };
 
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
 const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
@@ -60,7 +74,7 @@ Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/u
 const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
   stappen: () => lab.vaardigheden,
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };
-const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'kans', 'meten', 'formules', 'vergelijkingen'];
+const REKENLABS = ['hele-getallen', 'optellen-aftrekken', 'tafels', 'delen', 'rekenregels', 'delers-veelvouden', 'breuken', 'rekenen-met-breuken', 'kommagetallen', 'rekenen-met-kommagetallen', 'negatieve-getallen', 'machten-wortels', 'schatten-rekenmachine', 'procenten', 'verhoudingen', 'breuk-van-hoeveelheid', 'procentuele-verandering', 'snelheid-prijs', 'geld-budget', 'schaal', 'maten-omrekenen', 'tijd', 'omtrek-oppervlakte', 'cirkel', 'inhoud', 'ruimtefiguren', 'hoeken-figuren', 'plaats-symmetrie', 'pythagoras', 'tabellen', 'groei', 'patronen', 'grafieken', 'diagrammen', 'gemiddelde', 'kans', 'meten', 'formules', 'vergelijkingen'];
 
 const LABS = [
   { naam: 'Relativiteit', vak: 'natuurkunde', pagina: 'natuurkunde/relativiteit/index.html',
@@ -184,6 +198,12 @@ const LABS = [
   stoffen('Stoffen', 'stoffenlab', ['vw', 'eig', 'rho', 'fa', 'zm', 'kt', 'mg', 're', 'oopl', 'omas', 'ev', 'over', 'ouit']),
   stoffen('Scheidingsmethoden', 'scheidingslab', ['sf', 'se', 'sk', 'sch']),
   stoffen('Meten en eenheden', 'meetlab', ['gr', 'em', 'ev', 'vv', 'mt', 'sc', 'pc', 'vt', 'cn']),
+  stoffen('Atomen en ionen', 'deeltjeslab', ['sv', 'ps', 'at', 'iso', 'gam', 'io', 'sz']),
+  stoffen('Materiaaleigenschappen', 'materialenlab', ['co', 'rek', 'spa', 'emod'], 'natuurkunde'),
+  skLos('Formules en namen', 'formulelab', /uid:'(fn-[^']+)'/g),
+  skLos('Reactievergelijkingen', 'reactielab', /'(rv-[a-z0-9-]+)'/g),
+  skIndex('Verbranden en blussen', 'verbranding'),
+  skIndex('Ontleden en aantonen', 'ontleden'),
   { naam: 'Cellen', vak: 'biologie', pagina: 'biologie/cellen/cellenlab.html',
     stappen: () => alle(lees('site/biologie/cellen/cellen-uitleg.js'), /\{id: '([^']+)', titel:/g),
     hulp: async () => { await laad('site/biologie/cellen/cellen-uitleghulp.js'); return window.HULP_CELLEN; } },
@@ -196,6 +216,15 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  walk('Warmte', 'warmtelab/index.html', 'warmtelab/uitleghulp.js'),
+  walk('Geluid', 'geluidlab.html', 'geluidlab-uitleghulp.js'),
+  walk('Magnetisme', 'magnetismelab/index.html', 'magnetismelab/uitleghulp.js'),
+  walk('Energie en vermogen', 'energielab/index.html', 'energielab/uitleghulp.js'),
+  walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
+  { naam: 'Druk', vak: 'natuurkunde', pagina: 'natuurkunde/druk.html',
+    stappen: async () => { const uit = (await laad('site/natuurkunde/druk-uitleghulp.js')).STAPPEN, L = new Function(lees('site/natuurkunde/druk.html').match(/^const lessons=\[\n[\s\S]*?\];/m)[0] + 'return lessons;')();
+      return L.map(l => l.length).join() === uit.map(r => r.length).join() ? uit.flat() : []; },
+    hulp: async () => (await laad('site/natuurkunde/druk-uitleghulp.js')).HULP },
   ...REKENLABS.map(rekenen)
 ];
 

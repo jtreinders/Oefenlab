@@ -879,5 +879,60 @@ ${anim('rk-kledingsetjes')}
   snap:`<p>Gemiddeld winnen is iets anders dan echt winnen. Kijk naar <b>tien loten</b>.</p>
 ${anim('rk-loten')}
 <p>Doe alsof elke uitkomst precies zo vaak komt als de kans zegt. Verdeel dan alles eerlijk.</p>`
+ },
+ // ---- Diagrammen ----
+ 'rk.b.020': {
+  snap:`<p>Een plaatje is bijna nooit precies één. Kijk wat er gebeurt als de <b>legenda</b> verandert.</p>
+${anim('rk-legenda')}
+<p>Schrijf de waarde in elk plaatje. Dan tel je vanzelf goed, ook bij een half plaatje.</p>`
+ },
+ 'rk.b.021': {
+  snap:`<p>Waarom moet een as bij 0 beginnen? Kijk naar twee kinderen <b>achter een muur</b>.</p>
+${anim('rk-muurtje')}
+<p>Kijk daarom altijd eerst helemaal onderaan de as: staat daar een 0?</p>`
+ },
+ 'rk.b.023': {
+  snap:`<p>Een cirkeldiagram is een klas in een <b>kring</b>. Wie bij elkaar hoort, staat naast elkaar.</p>
+${anim('rk-kring')}
+<p>Hoek delen door 360 geeft het deel. Dat deel keer het totaal geeft het aantal.</p>`
+ },
+ 'rk.b.024': {
+  snap:`<p>Welk diagram je kiest, hangt af van je <b>vraag</b>. Dezelfde getallen, steeds een andere vraag.</p>
+${anim('rk-drie-vragen')}
+<p>Schrijf je vraag dus eerst op. Pas daarna kies je de tekening.</p>`
+ },
+ 'rk.b.025': {
+  snap:`<p>Twee staven gaan samen omhoog. Is het ene dan de <b>oorzaak</b> van het andere?</p>
+${anim('rk-ijs-en-zon')}
+<p>Let bij een diagram op twee dingen: waar begint de as, en wat staat er níét bij?</p>`,
+  voorkennis:[{stap:'rk.b.021', tekst:'Een staafdiagram lezen', waarom:'Daar zie je wat er misgaat als de as niet bij 0 begint.'}]
+ },
+ // ---- Gemiddelde, mediaan en spreiding ----
+ 'rk.b.026': {
+  snap:`<p>Gemiddeld is eigenlijk: <b>eerlijk verdelen</b>. Doe het met drie zakjes snoep.</p>
+${anim('rk-snoepzakjes')}
+<p>Ken je het gemiddelde al? Dan ga je terug: gemiddelde keer aantal geeft de hele hoop.</p>`
+ },
+ 'rk.b.027': {
+  snap:`<p>Het ene getal telt zwaarder dan het andere. Denk aan een toets die <b>2 keer telt</b>.</p>
+${anim('rk-telt-dubbel')}
+<p>Bij groepen is het hetzelfde. Een groep van 6 telt 6 keer mee, een groep van 4 maar 4 keer.</p>`,
+  voorkennis:[{stap:'rk.b.026', tekst:'Gemiddelde berekenen', waarom:'Daar telt elk getal nog even zwaar.'}]
+ },
+ 'rk.b.028': {
+  snap:`<p>De mediaan is de middelste. Maar laat ze eerst <b>op lengte staan</b>.</p>
+${anim('rk-giraffe')}
+<p>Zijn het er een even aantal, dan is er geen middelste. Neem dan wat precies tussen de twee middelste ligt.</p>`
+ },
+ 'rk.b.029': {
+  snap:`<p>Twee bussen zijn in het midden even laat. Toch neem je liever de ene. Kijk naar de <b>spreiding</b>.</p>
+${anim('rk-bussen-te-laat')}
+<p>Voor de spreidingsbreedte heb je maar twee getallen nodig: de grootste en de kleinste.</p>`,
+  voorkennis:[{stap:'rk.b.028', tekst:'Mediaan en modus', waarom:'Daar zoek je het midden van een reeks.'}]
+ },
+ 'rk.b.039': {
+  snap:`<p>Wanneer zegt een klein groepje iets over iedereen? Net als bij <b>soep proeven</b>.</p>
+${anim('rk-soep')}
+<p>Vraag je steeds af: wie zijn er gevraagd, en wie niet? Alleen over de eersten mag je iets zeggen.</p>`
  }
 };
