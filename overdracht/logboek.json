@@ -15665,5 +15665,27 @@
       "scheikunde/bindingen/app.js",
       "scheikunde/naamgeving/app.js"
     ]
+  },
+  {
+    "id": "zintuigen-kringspier",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: één naam voor de spier rond de lens",
+    "omschrijving": "De spier die de lens boller maakt, heet nu overal kringspier. Eerst stonden er twee namen, alsof het twee spieren waren.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Zintuigen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2481
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/scherpstellen.js",
+      "biologie/zintuigen/uitleghulp.js",
+      "biologie/zintuigen/processen.js",
+      "biologie/zintuigen/vragen.js"
+    ]
   }
 ]
