@@ -92,6 +92,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -399,19 +401,19 @@ function renderVrij(){
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. Wat is een PLC?',x:'band',demo:true,namen:true,p:'Een <b>PLC</b> (programmable logic controller) is een kleine computer die een machine bestuurt. Hij leest <b>ingangen</b> (knoppen en sensoren), rekent met een <b>programma</b> en zet <b>uitgangen</b> aan of uit (motoren, lampen, kleppen).'},
-  {t:'2. Ingangen en uitgangen',x:'band',demo:true,markeer:'plc',p:'Elke aansluiting heeft een <b>adres</b>. Ingangen beginnen met I, uitgangen met Q. Op de PLC zit bij elke aansluiting een <b>LED</b>. Brandt de LED, dan is het signaal 1.'},
-  {t:'3. De scan',x:'band',demo:true,ladder:true,p:'Een PLC werkt in een kringetje, de <b>scan</b>: 1. alle ingangen inlezen, 2. het programma van boven naar beneden uitrekenen, 3. de uitgangen schrijven. Dat gebeurt vele keren per seconde. Hier elke 20 ms.'},
-  {t:'4. Het contactplan',x:'band',demo:true,ladder:true,p:'Een veelgebruikte programmeertaal is het <b>contactplan</b> (ladder). Links staat de plus, rechts de min. Elke rij heet een <b>sport</b>. Links in de sport staan <b>contacten</b>, rechts een <b>spoel</b>: de uitgang. Loopt er stroom tot de spoel, dan gaat de uitgang aan.'},
-  {t:'5. Maak- en verbreekcontact',x:'band',ladder:true,storing:'stopdraad',p:'Een <b>maakcontact</b> <span class="symbool">| |</span> is dicht als de ingang 1 is. Een <b>verbreekcontact</b> <span class="symbool">|/|</span> is dicht als de ingang 0 is. De stopknop is in het echt aangesloten als verbreekcontact: in rust geeft hij 1. Breekt de draad, dan wordt het 0 en stopt de machine. Dat is <b>draadbreukveilig</b>. Hier zie je zo\'n draadbreuk: de band start niet.'},
-  {t:'6. Aansluiten',x:'band',namen:true,p:'Elke knop en sensor heeft een <b>eigen draad</b> naar een ingang. De voeding geeft 24 V. Is een ingang verbonden met 24 V, dan is het signaal 1 en brandt de LED. Een <b>maakknop</b> (start) maakt de verbinding als je drukt. Een <b>verbreekknop</b> (stop) is in rust dicht en verbreekt de verbinding als je drukt. Elke uitgang heeft ook een eigen draad, naar de motor of de lamp. Bij de motor zit nog een <b>motorbeveiliging</b>.'},
-  {t:'7. EN en OF',x:'band',demo:true,ladder:true,p:'Contacten <b>in serie</b> (na elkaar) vormen een <b>EN</b>: ze moeten allemaal dicht zijn. Contacten <b>parallel</b> (naast elkaar) vormen een <b>OF</b>: één dicht contact is genoeg.'},
-  {t:'8. Zelfhouding',x:'band',demo:true,ladder:true,p:'Je drukt maar kort op start. Toch blijft de motor draaien. Dat komt door het contact <b>Q0.0</b> parallel aan de startknop: de uitgang houdt zichzelf vast. Dat heet <b>zelfhouding</b>. De stopknop of de fotocel verbreekt die.'},
-  {t:'9. Een niveauregeling',x:'tank',demo:true,ladder:true,p:'Bij de tank start de pomp als het water onder de lage sensor komt. Met zelfhouding blijft hij pompen tot de hoge sensor. Daartussen gebeurt niets. Zo slaat de pomp niet steeds aan en uit.'},
-  {t:'10. Timers en veiligheid',x:'pers',demo:true,ladder:true,p:'Een <b>TON</b> (inschakelvertraging) zet zijn uitgang pas aan als de ingang een tijdje 1 is. Bij de pers start T1 bij de eerste knop. De pers gaat alleen omlaag als je de tweede knop indrukt vóórdat T1 af is (0,5 s). Zo heb je twee handen nodig en zitten die niet in de pers.'},
-  {t:'11. Storing zoeken',x:'band',demo:true,ladder:true,storing:'fotocelvuil',p:'Zoek een storing met de LED\'s. <b>Ingang</b>: klopt de LED met wat er echt gebeurt? Hier brandt I0.2, maar er ligt geen pakket bij de fotocel: de fout zit vóór de PLC. <b>Uitgang</b>: brandt de LED, maar beweegt er niets? Dan zit de fout na de PLC.'},
-  {t:'12. De noodstop',x:'pers',namen:true,p:'Een <b>noodstop</b> (rode paddenstoelknop op geel) gaat <b>niet alleen</b> via het programma. Hij is <b>vast bedraad</b>: hij onderbreekt zelf de stroom naar de motoren en kleppen, via een veiligheidsrelais. Zo werkt hij ook als de PLC vastloopt of het programma een fout heeft. Na een noodstop start de machine niet vanzelf: je moet hem eerst ontgrendelen en opnieuw starten.'},
-  {t:'13. Merker of uitgang',x:'band',ladder:true,p:'Een <b>uitgang</b> (Q) is aangesloten op iets echts: een motor of lamp. Een <b>merker</b> (M) is een geheugenplaatsje in de PLC zelf. Je gebruikt een merker om een tussenresultaat te onthouden, bijvoorbeeld "er is een storing geweest". Een merker kun je als contact gebruiken, net als een ingang of uitgang, maar er gaat geen draad naar buiten.'},
+  {id:'wat-is-plc',t:'1. Wat is een PLC?',x:'band',demo:true,namen:true,p:'Een <b>PLC</b> (programmable logic controller) is een kleine computer die een machine bestuurt. Hij leest <b>ingangen</b> (knoppen en sensoren), rekent met een <b>programma</b> en zet <b>uitgangen</b> aan of uit (motoren, lampen, kleppen).'},
+  {id:'ingangen-uitgangen',t:'2. Ingangen en uitgangen',x:'band',demo:true,markeer:'plc',p:'Elke aansluiting heeft een <b>adres</b>. Ingangen beginnen met I, uitgangen met Q. Op de PLC zit bij elke aansluiting een <b>LED</b>. Brandt de LED, dan is het signaal 1.'},
+  {id:'scan',t:'3. De scan',x:'band',demo:true,ladder:true,p:'Een PLC werkt in een kringetje, de <b>scan</b>: 1. alle ingangen inlezen, 2. het programma van boven naar beneden uitrekenen, 3. de uitgangen schrijven. Dat gebeurt vele keren per seconde. Hier elke 20 ms.'},
+  {id:'contactplan',t:'4. Het contactplan',x:'band',demo:true,ladder:true,p:'Een veelgebruikte programmeertaal is het <b>contactplan</b> (ladder). Links staat de plus, rechts de min. Elke rij heet een <b>sport</b>. Links in de sport staan <b>contacten</b>, rechts een <b>spoel</b>: de uitgang. Loopt er stroom tot de spoel, dan gaat de uitgang aan.'},
+  {id:'maak-verbreek',t:'5. Maak- en verbreekcontact',x:'band',ladder:true,storing:'stopdraad',p:'Een <b>maakcontact</b> <span class="symbool">| |</span> is dicht als de ingang 1 is. Een <b>verbreekcontact</b> <span class="symbool">|/|</span> is dicht als de ingang 0 is. De stopknop is in het echt aangesloten als verbreekcontact: in rust geeft hij 1. Breekt de draad, dan wordt het 0 en stopt de machine. Dat is <b>draadbreukveilig</b>. Hier zie je zo\'n draadbreuk: de band start niet.'},
+  {id:'aansluiten',t:'6. Aansluiten',x:'band',namen:true,p:'Elke knop en sensor heeft een <b>eigen draad</b> naar een ingang. De voeding geeft 24 V. Is een ingang verbonden met 24 V, dan is het signaal 1 en brandt de LED. Een <b>maakknop</b> (start) maakt de verbinding als je drukt. Een <b>verbreekknop</b> (stop) is in rust dicht en verbreekt de verbinding als je drukt. Elke uitgang heeft ook een eigen draad, naar de motor of de lamp. Bij de motor zit nog een <b>motorbeveiliging</b>.'},
+  {id:'en-of',t:'7. EN en OF',x:'band',demo:true,ladder:true,p:'Contacten <b>in serie</b> (na elkaar) vormen een <b>EN</b>: ze moeten allemaal dicht zijn. Contacten <b>parallel</b> (naast elkaar) vormen een <b>OF</b>: één dicht contact is genoeg.'},
+  {id:'zelfhouding',t:'8. Zelfhouding',x:'band',demo:true,ladder:true,p:'Je drukt maar kort op start. Toch blijft de motor draaien. Dat komt door het contact <b>Q0.0</b> parallel aan de startknop: de uitgang houdt zichzelf vast. Dat heet <b>zelfhouding</b>. De stopknop of de fotocel verbreekt die.'},
+  {id:'niveauregeling',t:'9. Een niveauregeling',x:'tank',demo:true,ladder:true,p:'Bij de tank start de pomp als het water onder de lage sensor komt. Met zelfhouding blijft hij pompen tot de hoge sensor. Daartussen gebeurt niets. Zo slaat de pomp niet steeds aan en uit.'},
+  {id:'timers',t:'10. Timers en veiligheid',x:'pers',demo:true,ladder:true,p:'Een <b>TON</b> (inschakelvertraging) zet zijn uitgang pas aan als de ingang een tijdje 1 is. Bij de pers start T1 bij de eerste knop. De pers gaat alleen omlaag als je de tweede knop indrukt vóórdat T1 af is (0,5 s). Zo heb je twee handen nodig en zitten die niet in de pers.'},
+  {id:'storing',t:'11. Storing zoeken',x:'band',demo:true,ladder:true,storing:'fotocelvuil',p:'Zoek een storing met de LED\'s. <b>Ingang</b>: klopt de LED met wat er echt gebeurt? Hier brandt I0.2, maar er ligt geen pakket bij de fotocel: de fout zit vóór de PLC. <b>Uitgang</b>: brandt de LED, maar beweegt er niets? Dan zit de fout na de PLC.'},
+  {id:'noodstop',t:'12. De noodstop',x:'pers',namen:true,p:'Een <b>noodstop</b> (rode paddenstoelknop op geel) gaat <b>niet alleen</b> via het programma. Hij is <b>vast bedraad</b>: hij onderbreekt zelf de stroom naar de motoren en kleppen, via een veiligheidsrelais. Zo werkt hij ook als de PLC vastloopt of het programma een fout heeft. Na een noodstop start de machine niet vanzelf: je moet hem eerst ontgrendelen en opnieuw starten.'},
+  {id:'merker',t:'13. Merker of uitgang',x:'band',ladder:true,p:'Een <b>uitgang</b> (Q) is aangesloten op iets echts: een motor of lamp. Een <b>merker</b> (M) is een geheugenplaatsje in de PLC zelf. Je gebruikt een merker om een tussenresultaat te onthouden, bijvoorbeeld "er is een storing geweest". Een merker kun je als contact gebruiken, net als een ingang of uitgang, maar er gaat geen draad naar buiten.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.storing=w.storing||'geen';reset(w.x);A.namen=!!w.namen;A.ladder=w.ladder!==false&&!!w.ladder;A.markeer=w.markeer||null;A.stil=false;A.demo=!!w.demo;tijd=0;zetSpelen(!MINDER);
@@ -422,6 +424,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="telling"><thead><tr><th>Symbool</th><th>Naam</th><th>Dicht of aan als…</th></tr></thead><tbody>
@@ -434,6 +437,8 @@ function renderUitleg(){
       <h3>Storing zoeken</h3>
       <ol><li>Wat merk je? Wat doet de machine wel en niet?</li><li>Klopt elke ingangs-LED met de werkelijkheid? Nee: fout vóór de PLC (sensor, knop, kabel).</li><li>Is de uitgangs-LED aan, maar gebeurt er niets? Dan zit de fout na de PLC (zekering, motor, klep).</li><li>Kloppen alle LED's en toch gaat het mis? Kijk dan in het programma.</li></ol></section>`;
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga2(i);}});
+  $('#left .uhulp')?.addEventListener('click',()=>clearTimeout(walkTimer));   // Speel alles af stopt als de leerling de hulp opent
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
@@ -562,6 +567,8 @@ function renderResultaat(){
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
 // Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
 {const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')kiesTab(h);}
+// Terug uit een ander lab: verder bij dezelfde uitlegstap. hervat() één keer lezen, want het wist zichzelf.
+{const terug=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===terug);if(i>=0){W=i;kiesTab('uitleg');}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

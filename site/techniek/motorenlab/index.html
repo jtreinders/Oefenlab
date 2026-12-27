@@ -110,6 +110,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as M from './meercilinder.js';
 
 /* ---------- hulpjes ---------- */
@@ -553,20 +555,20 @@ function renderVrij(){
 
 /* ---------- Uitleg: stap voor stap ---------- */
 const WALK=[
-  {t:'1. Van verbranding naar beweging',m:'viertakt-benzine',lus:[0,720],p:'In een <b>verbrandingsmotor</b> verbrandt brandstof ín de cilinder. Het hete gas krijgt een hoge druk en duwt de <b>zuiger</b> omlaag. De <b>drijfstang</b> en de <b>krukas</b> maken daar een draaibeweging van.'},
-  {t:'2. De onderdelen',m:'viertakt-benzine',hoek:300,namen:true,p:'Boven zit de <b>cilinderkop</b> met de kleppen en de bougie. De zuiger beweegt in de <b>cilinder</b>. Onder zit het <b>carter</b> met de krukas. Het hoogste punt van de zuiger heet het <b>BDP</b> (bovenste dode punt), het laagste het <b>ODP</b> (onderste dode punt).'},
-  {t:'3. Inlaatslag',m:'viertakt-benzine',lus:[0,180],p:'De zuiger gaat van BDP naar ODP. De <b>inlaatklep</b> is open. Er stroomt een mengsel van lucht en benzine de cilinder in. Eén slag is een halve omwenteling: 180°.'},
-  {t:'4. Compressieslag',m:'viertakt-benzine',lus:[180,360],p:'Beide kleppen zijn dicht. De zuiger gaat omhoog en perst het mengsel samen. Daardoor stijgen de druk en de temperatuur.'},
-  {t:'5. Arbeidsslag',m:'viertakt-benzine',lus:[330,540],pv:true,p:'Vlak vóór het BDP geeft de <b>bougie</b> een vonk. Het mengsel verbrandt snel. De druk wordt heel hoog en duwt de zuiger omlaag. Alleen in deze slag levert de motor arbeid.'},
-  {t:'6. Uitlaatslag',m:'viertakt-benzine',lus:[540,720],p:'De <b>uitlaatklep</b> is open. De zuiger gaat omhoog en duwt het verbrande gas naar buiten. Daarna begint alles opnieuw. Vier slagen zijn samen twee omwentelingen: 720°.'},
-  {t:'7. Kleppen en nokkenas',m:'viertakt-benzine',lus:[0,720],diag:true,p:'De <b>nokkenas</b> duwt de kleppen open. Hij draait <b>half zo snel</b> als de krukas: elke klep gaat één keer per twee omwentelingen open. De kleppen zijn langer open dan één slag (ongeveer 230°). Rond het BDP zijn ze even allebei open: de <b>klepoverlap</b>.'},
-  {t:'8. De dieselmotor',m:'viertakt-diesel',lus:[180,540],diag:true,p:'Een diesel zuigt <b>alleen lucht</b> aan en perst die heel sterk samen (ε ongeveer 12 tot 22). De lucht wordt zo heet dat de ingespoten dieselolie <b>vanzelf ontbrandt</b>. Er is geen bougie, maar een <b>verstuiver</b>.'},
-  {t:'9. Tweetakt: boven de zuiger',m:'tweetakt',lus:[0,360],diag:true,namen:true,p:'Een tweetakt doet alles in <b>één omwenteling</b>. Er zijn geen kleppen: de zuiger opent en sluit <b>poorten</b> in de cilinderwand. Gaat de zuiger omlaag, dan komt eerst de <b>uitlaatpoort</b> vrij: het gas stroomt weg. Iets later komt de <b>spoelpoort</b> vrij: vers mengsel duwt de rest van het gas eruit. Dat heet <b>spoelen</b>. Gaat de zuiger omhoog, dan sluiten de poorten en wordt het mengsel samengeperst.'},
-  {t:'10. Tweetakt: onder de zuiger',m:'tweetakt',lus:[0,360],namen:true,p:'Onder de zuiger werkt het <b>carter</b> als pomp. Gaat de zuiger omhoog, dan ontstaat er onderdruk: de <b>membraanklep</b> gaat open en vers mengsel stroomt binnen. Gaat de zuiger omlaag, dan wordt dat mengsel samengeperst (<b>voorcompressie</b>) en stroomt het door het spoelkanaal naar boven. Omdat het carter vol mengsel zit, kan er geen oliebad in. De olie zit daarom in de benzine (<b>mengsmering</b>).'},
-  {t:'11. Tweetakt en viertakt naast elkaar',vergelijk:true,lus:[0,720],diag:true,p:'De krukassen draaien even snel. De <b>tweetakt</b> heeft bij elke omwenteling een arbeidsslag, de <b>viertakt</b> maar bij één op de twee. Toch levert een tweetakt geen dubbel vermogen: bij het spoelen gaat vers mengsel verloren en de cilinder wordt minder goed gevuld. De tabel hieronder zet de verschillen op een rij.'},
-  {t:'12. Rekenen aan de cilinder',m:'viertakt-benzine',hoek:180,maten:true,p:`Het <b>slagvolume</b> is Vs = π/4 · D² · S. Hier: D = 8,0 cm en S = 8,6 cm, dus Vs = ${komma(K.slagvolume(80,86))} cm³. De <b>cilinderinhoud</b> van de motor is Vs × het aantal cilinders. De <b>compressieverhouding</b> is ε = (Vs + Vc) : Vc. Bij ε = 10 is Vc = Vs : 9 = ${komma(K.slagvolume(80,86)/9)} cm³.`},
-  {t:'13. Storingen zoeken',m:'viertakt-benzine',lus:[0,720],storing:'bougie',pv:true,p:'Een storing zoek je stap voor stap. <b>1. Wat merk je?</b> Start hij niet, hapert hij, rookt hij, tikt hij? <b>2. Welke slag of welk onderdeel?</b> Hier: de motor zuigt aan en perst samen, maar er komt geen vonk. In het pV-diagram blijft de drukpiek weg. <b>3. Wat is de oorzaak?</b> De bougie. <b>4. Wat doe je?</b> Bougie controleren of vervangen. In Vrij proberen en bij Oefenen vind je meer storingen.'},
-  {t:'14. Vier cilinders op één krukas',m:'viertakt-benzine',meer:true,p:'De bougies vonken in de volgorde <b>1–3–4–2</b>. Tussen twee vonken draait de krukas 180°. Cilinders 1 en 4 bewegen tegelijk op en neer, maar zijn in een andere slag. De arbeidsslagen volgen elkaar op. In Vrij proberen kun je één bougie uitschakelen en de ontbrekende koppelpiek zoeken.'},
+  {id:'beweging',t:'1. Van verbranding naar beweging',m:'viertakt-benzine',lus:[0,720],p:'In een <b>verbrandingsmotor</b> verbrandt brandstof ín de cilinder. Het hete gas krijgt een hoge druk en duwt de <b>zuiger</b> omlaag. De <b>drijfstang</b> en de <b>krukas</b> maken daar een draaibeweging van.'},
+  {id:'onderdelen',t:'2. De onderdelen',m:'viertakt-benzine',hoek:300,namen:true,p:'Boven zit de <b>cilinderkop</b> met de kleppen en de bougie. De zuiger beweegt in de <b>cilinder</b>. Onder zit het <b>carter</b> met de krukas. Het hoogste punt van de zuiger heet het <b>BDP</b> (bovenste dode punt), het laagste het <b>ODP</b> (onderste dode punt).'},
+  {id:'inlaatslag',t:'3. Inlaatslag',m:'viertakt-benzine',lus:[0,180],p:'De zuiger gaat van BDP naar ODP. De <b>inlaatklep</b> is open. Er stroomt een mengsel van lucht en benzine de cilinder in. Eén slag is een halve omwenteling: 180°.'},
+  {id:'compressieslag',t:'4. Compressieslag',m:'viertakt-benzine',lus:[180,360],p:'Beide kleppen zijn dicht. De zuiger gaat omhoog en perst het mengsel samen. Daardoor stijgen de druk en de temperatuur.'},
+  {id:'arbeidsslag',t:'5. Arbeidsslag',m:'viertakt-benzine',lus:[330,540],pv:true,p:'Vlak vóór het BDP geeft de <b>bougie</b> een vonk. Het mengsel verbrandt snel. De druk wordt heel hoog en duwt de zuiger omlaag. Alleen in deze slag levert de motor arbeid.'},
+  {id:'uitlaatslag',t:'6. Uitlaatslag',m:'viertakt-benzine',lus:[540,720],p:'De <b>uitlaatklep</b> is open. De zuiger gaat omhoog en duwt het verbrande gas naar buiten. Daarna begint alles opnieuw. Vier slagen zijn samen twee omwentelingen: 720°.'},
+  {id:'kleppen',t:'7. Kleppen en nokkenas',m:'viertakt-benzine',lus:[0,720],diag:true,p:'De <b>nokkenas</b> duwt de kleppen open. Hij draait <b>half zo snel</b> als de krukas: elke klep gaat één keer per twee omwentelingen open. De kleppen zijn langer open dan één slag (ongeveer 230°). Rond het BDP zijn ze even allebei open: de <b>klepoverlap</b>.'},
+  {id:'diesel',t:'8. De dieselmotor',m:'viertakt-diesel',lus:[180,540],diag:true,p:'Een diesel zuigt <b>alleen lucht</b> aan en perst die heel sterk samen (ε ongeveer 12 tot 22). De lucht wordt zo heet dat de ingespoten dieselolie <b>vanzelf ontbrandt</b>. Er is geen bougie, maar een <b>verstuiver</b>.'},
+  {id:'tweetakt-boven',t:'9. Tweetakt: boven de zuiger',m:'tweetakt',lus:[0,360],diag:true,namen:true,p:'Een tweetakt doet alles in <b>één omwenteling</b>. Er zijn geen kleppen: de zuiger opent en sluit <b>poorten</b> in de cilinderwand. Gaat de zuiger omlaag, dan komt eerst de <b>uitlaatpoort</b> vrij: het gas stroomt weg. Iets later komt de <b>spoelpoort</b> vrij: vers mengsel duwt de rest van het gas eruit. Dat heet <b>spoelen</b>. Gaat de zuiger omhoog, dan sluiten de poorten en wordt het mengsel samengeperst.'},
+  {id:'tweetakt-onder',t:'10. Tweetakt: onder de zuiger',m:'tweetakt',lus:[0,360],namen:true,p:'Onder de zuiger werkt het <b>carter</b> als pomp. Gaat de zuiger omhoog, dan ontstaat er onderdruk: de <b>membraanklep</b> gaat open en vers mengsel stroomt binnen. Gaat de zuiger omlaag, dan wordt dat mengsel samengeperst (<b>voorcompressie</b>) en stroomt het door het spoelkanaal naar boven. Omdat het carter vol mengsel zit, kan er geen oliebad in. De olie zit daarom in de benzine (<b>mengsmering</b>).'},
+  {id:'tweetakt-viertakt',t:'11. Tweetakt en viertakt naast elkaar',vergelijk:true,lus:[0,720],diag:true,p:'De krukassen draaien even snel. De <b>tweetakt</b> heeft bij elke omwenteling een arbeidsslag, de <b>viertakt</b> maar bij één op de twee. Toch levert een tweetakt geen dubbel vermogen: bij het spoelen gaat vers mengsel verloren en de cilinder wordt minder goed gevuld. De tabel hieronder zet de verschillen op een rij.'},
+  {id:'rekenen',t:'12. Rekenen aan de cilinder',m:'viertakt-benzine',hoek:180,maten:true,p:`Het <b>slagvolume</b> is Vs = π/4 · D² · S. Hier: D = 8,0 cm en S = 8,6 cm, dus Vs = ${komma(K.slagvolume(80,86))} cm³. De <b>cilinderinhoud</b> van de motor is Vs × het aantal cilinders. De <b>compressieverhouding</b> is ε = (Vs + Vc) : Vc. Bij ε = 10 is Vc = Vs : 9 = ${komma(K.slagvolume(80,86)/9)} cm³.`},
+  {id:'storingen',t:'13. Storingen zoeken',m:'viertakt-benzine',lus:[0,720],storing:'bougie',pv:true,p:'Een storing zoek je stap voor stap. <b>1. Wat merk je?</b> Start hij niet, hapert hij, rookt hij, tikt hij? <b>2. Welke slag of welk onderdeel?</b> Hier: de motor zuigt aan en perst samen, maar er komt geen vonk. In het pV-diagram blijft de drukpiek weg. <b>3. Wat is de oorzaak?</b> De bougie. <b>4. Wat doe je?</b> Bougie controleren of vervangen. In Vrij proberen en bij Oefenen vind je meer storingen.'},
+  {id:'vier-cilinders',t:'14. Vier cilinders op één krukas',m:'viertakt-benzine',meer:true,p:'De bougies vonken in de volgorde <b>1–3–4–2</b>. Tussen twee vonken draait de krukas 180°. Cilinders 1 en 4 bewegen tegelijk op en neer, maar zijn in een andere slag. De arbeidsslagen volgen elkaar op. In Vrij proberen kun je één bougie uitschakelen en de ontbrekende koppelpiek zoeken.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){
@@ -581,6 +583,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t.replace(/^\d+\.\s*/,''),laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <h3>De viertakt</h3>
@@ -594,6 +597,8 @@ function renderUitleg(){
       <h3>Tweetakt of viertakt?</h3>${VERGELIJK}
       <div class="decide" style="margin-top:12px"><div class="a"><b>Benzine</b><br>vers mengsel · bougie · ε ≈ 8–12</div><div class="b"><b>Diesel</b><br>alleen lucht · zelfontbranding · ε ≈ 12–22</div></div></section>`;
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga2(i);}});
+  $('#left .uhulp')?.addEventListener('click',()=>clearTimeout(walkTimer));   // Speel alles af stopt als de leerling de hulp opent
   $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
@@ -819,6 +824,8 @@ $('#chipDiag').textContent=A.motor.takt===4?'Kleppen':'Poorten';
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
 // Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
 {const t=link.get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
+// Terug uit een ander lab: verder bij dezelfde uitlegstap. hervat() één keer lezen, want het wist zichzelf.
+{const terug=UitlegHulp.hervat(),i=WALK.findIndex(x=>x.id===terug);if(i>=0){W=i;kiesTab('uitleg');}}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

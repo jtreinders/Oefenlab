@@ -40,7 +40,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Formules en namen, Reactievergelijkingen (ronde 3) | `site/scheikunde/formulelab-uitleghulp.js` en `reactielab-uitleghulp.js`; de stappen staan in `FL_WALK` en `RL_WALK` in de html. Een zelfgekozen stof of reactie gebruikt dezelfde stap-ID's, dus schrijf de hulp zo dat hij bij elke stof klopt |
 | Verbranden en blussen, Ontleden en aantonen (ronde 3) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')` |
 | Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
-| Digitale techniek (niveau 3 van Logische schakelingen) | `site/techniek/logische-schakelingen/uitleghulp.js`; de stappen staan in `WALK[3]` in `index.html`. Alleen niveau 3 heeft stap-ID's (`dt-…`); niveau 1 en 2 volgen in #2276 en krijgen dan hun eigen ID's in dezelfde `WALK` en hetzelfde hulpbestand |
+| Logische schakelingen | De stappen staan per niveau in `WALK` in `site/techniek/logische-schakelingen/index.html`, met ID's `sb-…` (Systeembord), `ba-…` (Booleaanse algebra) en `dt-…` (Digitale techniek). Teksten: `uitleghulp-basis.js` (`HULP1` en `HULP2`, ronde 10) en `uitleghulp.js` (niveau 3). Elk niveau heeft een eigen `vervolg` |
+| Techniek (uitrol #2276, ronde 10): Verbrandingsmotoren, Stoom en warmte, Warmtepomp en koelkast, Lassen, Besturen met een PLC | `uitleghulp.js` in de map van het lab (`site/techniek/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `techWalk('Naam', 'map')` |
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
 | Cellen | `site/biologie/cellen/cellen-uitleghulp.js` (gewoon script); de stappen staan in `cellen-uitleg.js` |
 | Drijven en zinken | `site/natuurkunde/drijvenlab/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
@@ -48,6 +49,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Lagers, koppelingen en mechanismen, Pompen (ronde 7) | `uitleghulp.js` in de map van het lab; de stappen staan in `steps` per module, met de ID's ernaast in `stapIds`. In `controle.mjs` één regel `machines('Naam', 'map')` |
 | Fiets (ronde 7) | `site/techniek/fietstechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element: `{id:'…'}` |
 | Kranen, takels en liften (ronde 7) | `site/techniek/hijstechnieklab/uitleghulp.js`; de stappen staan in `examples` in `content.js`, met de ID als vijfde element van elke stap |
+| Techniek (uitrol #2276, ronde 11): Turbines en centrales, Perslucht en pneumatiek, Productielijn en kwaliteit, Draaien, frezen en CNC, Gieten, vormen en 3D-printen | `uitleghulp.js` en `uitleganimaties.js` in de map van het lab; de ID's staan in `stapIds` bij `steps` per module (ook in de losse modulebestanden, zoals `wkk.js`). In `controle.mjs` één regel `machines('Naam', 'map')` |
+| Trein en spoor (ronde 11) | `site/techniek/spoorwegtechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element, net als bij Fiets |
 | Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
 | Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
 | Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
@@ -103,10 +106,10 @@ is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *
 
 De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
 
-- **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC): geef de stappen een `id`, zet `UitlegHulp.html(…)`
+- **`WALK` in `index.html`** (Overbrengingen, Hydrauliek, Verbrandingsmotoren, Stoom, Warmtepomp, Lassen, PLC; allemaal klaar): geef de stappen een `id`, zet `UitlegHulp.html(…)`
   boven de knoppen *Vorige* en *Volgende* en roep `UitlegHulp.koppel(…)` aan onder `const ga2`. Vraag `hervat()` onderaan **één keer** op en bewaar het
   antwoord: een tweede aanroep geeft niets meer.
-- **`machines/app.js`** (Pompen, Lagers en verder Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
+- **`machines/app.js`** (Pompen, Lagers, Turbines, Perslucht, Productielijn, Draaien en frezen, Gieten): zet per module `stapIds` naast `steps` en in
   `index.html` vóór `start(modules)`: `hulpknoppen(modules, HULP)` uit `techniek/mechanismenlab/uitlegknoppen.js`. `machines/app.js` zelf blijft ongewijzigd.
 - **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element, importeer in `app.js`
   `gedeeld/uitleghulp.js` en geef `hulp: HULP` mee aan `startLab`.
@@ -469,6 +472,16 @@ en bladert de leerling zelf door de beelden.
   - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
   - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
   - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
+- **Techniek, ronde 10** (issue #2276). Zelfde opzet: `uitleganimaties.js` in de map van het lab. In `animatiebasis.js` staan nu ook `popje` (geschaald poppetje) en
+  `thermometer`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs`.
+  - Verbrandingsmotoren: *De nokkenas* (half zo snel), *Dieselpomp* (samenpersen maakt heet), *De knijpfles* (carter als pomp).
+  - Stoom en warmte: *Van water naar stoom* (12 × 12 × 12), *De dampbel* (druk en kookpunt), *De munt op een spijker* (excentriek), *De trapper* (dode punt),
+    *Tegendruk* (condensor), *De sjaal* (regenerator).
+  - Warmtepomp en koelkast: *Het blikje* (verdamper), *Damppomp* (compressor), *De spuitbus* (expansieventiel), *Blokjes van 1 kJ* (energiebalans), *De emmer* (temperatuurverschil).
+  - Lassen: *Elektronen* (plus en min bij TIG), *Duwend of trekkend* (inbranding), *Het strijkijzer* (warmte-inbreng).
+  - Besturen met een PLC: *Foto's* (scan), *Ophaalbruggen* (EN en OF), *Twee wegen* (zelfhouding).
+  - Logische schakelingen: *De meetlat* (comparator), *Ophaalbruggen* (OF), *Bel en lichtschakelaar* (geheugencel), *Betalen met munten* (teller), *De traplamp* (XOR), *Twee stoelen* (De Morgan).
+  - Herbruikbaar: `motorenlab/fietspomp.js` (`pomp({ ruimte, graden, … })`: een gas samenpersen, met thermometer) en `plclab/bruggen.js` (`bruggen({ beelden })`: contacten als ophaalbruggen, EN en OF).
 - **Biologie onderbouw en vmbo, ronde 6 van #2276.** De bouwstenen staan in `site/biologie/hulpbeeld.js`. Een animatie is
   `HulpBeeld.maak('naam', { naam, h, teksten: ['zin 1', 'zin 2'], teken: p => '…' })`: één zin per beeld, en bij `p = 1` is beeld 2 af.
   De tijd, het stilstaan per beeld en de beelden bij *minder beweging* gaan vanzelf. Alles is getest in
