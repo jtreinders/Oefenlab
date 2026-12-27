@@ -14188,9 +14188,9 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/natuurkunde/veilig-werken/kern.js",
-      "site/natuurkunde/onderzoeken/kern.js",
-      "site/onderdelen.js"
+      "natuurkunde/veilig-werken/kern.js",
+      "natuurkunde/onderzoeken/kern.js",
+      "onderdelen.js"
     ]
   }
 ]
