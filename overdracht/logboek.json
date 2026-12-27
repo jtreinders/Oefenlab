@@ -14120,9 +14120,9 @@
     "titel": "Alle veiligheidsborden in Stoffen zijn officieel",
     "omschrijving": "Ook de borden voor gelaatsbescherming, eerste hulp, de veiligheidsdouche en de blusdeken zijn nu officiële tekeningen (ISO 7010).",
     "vak": "scheikunde",
-    "lab": "scheikunde/stoffenlab.html",
-    "onderdeel": null,
-    "url": null,
+    "lab": null,
+    "onderdeel": "Stoffen",
+    "url": "scheikunde/stoffenlab.html",
     "type": "verbeterd",
     "prs": [
       2600
