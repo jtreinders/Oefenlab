@@ -90,6 +90,7 @@ function uitwerking(b) {
   if (M.waterWeggelaten(b)) st.push('Let op: volgens de tabel kan water hier ook reductor zijn (+1,23 V). Die reactie gaat heel langzaam. Daarom laat het lab haar weg.');
   if (!b.verloopt) { st.push(`<b>Verloopt de reactie?</b> Nee. ${b.ox && b.red ? `De oxidator staat niet hoger in de tabel dan de reductor (${M.volt(b.ox.E0)} tegen ${M.volt(b.red.E0)}).` : ''}`); return st; }
   st.push(`<b>Verloopt de reactie?</b> Ja: de oxidator staat hoger in de tabel dan de reductor (ΔV₀ = ${M.komma(b.ox.E0)} − ${M.komma(b.red.E0)} = ${M.komma(b.dV)} V > 0).`);
+  if (Math.round(b.dV * 100) < 30) st.push('Let op: het verschil is klein (ΔV₀ kleiner dan 0,3 V). De reactie loopt dan niet helemaal af: er ontstaat een evenwicht. In een proef zie je soms weinig.');
   const t = b.tot;
   st.push(`<b>Halfreacties:</b><br>OX: ${M.alsReductie(b.ox)}${t.a > 1 ? ` &nbsp;(× ${t.a})` : ''}<br>RED: ${M.alsOxidatie(b.red)}${t.b > 1 ? ` &nbsp;(× ${t.b})` : ''}`);
   st.push(`<b>Elektronen gelijk maken:</b> ${b.ox.e === b.red.e ? `beide ${b.ox.e} e⁻, dus niets vermenigvuldigen.` : `${b.ox.e} en ${b.red.e} e⁻ worden allebei ${t.k}.`}`);

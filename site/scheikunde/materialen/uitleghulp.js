@@ -3,6 +3,12 @@
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js.
    De rekenvoorbeelden gebruiken verzonnen materialen, zodat ze geen oefenvraag verklappen. */
 import '../../gedeeld/uitleghulp.js';
+import { schuifAnimatie } from './laag-schuiven.js';
+import { rekAnimatie } from './rekken.js';
+
+/* Animaties (issue #2266). */
+schuifAnimatie('laag-schuiven');
+rekAnimatie('rekken');
 
 export const HULP = {
   'soorten': {
@@ -52,6 +58,7 @@ export const HULP = {
     snap: `<p>Leg het naast het metaal uit de vorige stap. In allebei probeer je een laag een plekje op te schuiven.</p>
 <ul><li><b>Metaal.</b> Vóór het schuiven zitten de atoomresten in een wolk van elektronen. Na het schuiven is dat nog steeds zo. Het metaal buigt.</li>
 <li><b>Ionrooster.</b> Vóór het schuiven staat plus naast min: ze trekken elkaar aan. Na het schuiven staat plus naast plus en min naast min: ze stoten elkaar af. Het kristal splijt.</li></ul>
+<div data-uh-anim="laag-schuiven"></div>
 <p>In een ionrooster wisselen plus en min elkaar af, als de velden van een dambord. Schuif één rij een veld op en overal staan gelijke kleuren tegen elkaar. De aantrekking wordt in één keer afstoting.</p>
 <p><b>Bros</b> is niet hetzelfde als zwak. Keramiek is juist heel sterk. Bros betekent: het breekt zonder eerst te vervormen. Er is geen waarschuwing.</p>`,
     meer: `<p>In de praktijk breekt keramiek al bij een veel kleinere kracht dan je uit de sterkte van de bindingen zou verwachten. Dat komt door <b>scheurtjes</b>.</p>
@@ -74,6 +81,7 @@ export const HULP = {
 <ol><li>Trek je aan het rubber, dan worden de kluwens uitgerekt. De ketens komen rechter te liggen.</li>
 <li>De paar dwarsverbindingen zorgen dat de ketens niet van elkaar af glijden.</li>
 <li>Laat je los, dan krullen de ketens terug naar hun kluwen. Het rubber krijgt zijn oude vorm.</li></ol>
+<div data-uh-anim="rekken"></div>
 <p>Zonder dwarsverbindingen werkt het niet. Natuurrubber uit de rubberboom is in de zomer plakkerig en vloeit langzaam uit. In 1839 ontdekte Charles Goodyear dat rubber stevig en veerkrachtig wordt als je het verhit met zwavel. De zwavelatomen vormen bruggetjes tussen de ketens. Dat heet <b>vulkaniseren</b>.</p>
 <p>Voeg je steeds meer zwavel toe, dan komen er steeds meer bruggetjes. Het rubber wordt dan hard: je hebt er een thermoharder van gemaakt.</p>`,
     voorkennis: [{ naar: '../polymeren/', tekst: 'Polymeren', waarom: 'Daar zie je hoe de lange ketens uit kleine moleculen worden gemaakt.' }]

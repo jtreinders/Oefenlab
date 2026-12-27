@@ -32,7 +32,17 @@ export const HULP = {
     voorkennis: [{ naar: '../stereolab/index.html', tekst: 'Stereochemie', waarom: 'Daar oefen je met spiegelvlakken in een molecuul. Een spiegelvlak maakt H-atomen gelijkwaardig.' }]
   },
   'sp-integratie': {
-    geen: 'Wacht op een antwoord van JT in #2485: in welke richting de verhouding 3 : 3 : 2 gelezen wordt.'
+    snap: `<p>De integratie geeft een <b>verhouding</b>. Met de molecuulformule maak je er echte aantallen van:</p>
+<ol><li>Tel de getallen van de verhouding op.</li>
+<li>Deel het aantal H-atomen uit de formule door die som.</li>
+<li>Vermenigvuldig elk getal van de verhouding met de uitkomst.</li></ol>
+<p>Voorbeeld: 3,3-dimethylbutaan-2-on, CH₃COC(CH₃)₃, met formule C₆H₁₂O. De integratie is 3 : 1.</p>
+<p class="uh-som">3 + 1 = 4 &nbsp;·&nbsp; 12 H : 4 = 3 &nbsp;·&nbsp; dus 9 H en 3 H</p>
+<p>De 9 H zijn de drie CH₃-groepen aan één C-atoom (rond 1,1 ppm). De 3 H zijn de CH₃ naast C=O (rond 2,1 ppm).</p>
+<p>Dit lab noemt de verhouding steeds <b>van rechts naar links</b> in het spectrum: van lage naar hoge ppm.</p>`,
+    meer: `<p>Een echt apparaat tekent de integratie als een <b>trapje</b> over het spectrum. Bij elk signaal gaat de lijn een stuk omhoog. De hoogte van die trede is de oppervlakte van het signaal.</p>
+<p>Je meet dus nooit precies hele getallen. Je vindt bijvoorbeeld 2,9 : 9,2 en rondt af naar 3 : 9. Een afwijking van ongeveer tien procent is gewoon.</p>
+<p>H-atomen aan O geven vaak een breed, laag signaal. Daar is de integratie het minst betrouwbaar.</p>`
   },
   'sp-ligging': {
     snap: `<p>Bouw het op in drie denkstappen:</p>

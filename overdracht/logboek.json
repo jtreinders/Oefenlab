@@ -16523,6 +16523,61 @@
     ]
   },
   {
+    "id": "animaties-scheikunde-ronde5-20261227",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: negen nieuwe animaties onder de hulpknoppen",
+    "omschrijving": "In Analysetechnieken, Materialen en Periodiek systeem: ontstaan en grenzen zitten nu animaties onder de hulpknoppen. Je ziet bijvoorbeeld hoe een massaspectrometer ionen sorteert, waarom keramiek splijt en een metaal buigt, en hoe een vak met kernen elke halveringstijd half leegloopt. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2528
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/analyse/afbuigen.js",
+      "scheikunde/analyse/winkelstraat.js",
+      "scheikunde/analyse/wisselgeld.js",
+      "scheikunde/materialen/laag-schuiven.js",
+      "scheikunde/materialen/rekken.js",
+      "scheikunde/periodiek-systeem/stapelen.js",
+      "scheikunde/periodiek-systeem/paren.js",
+      "scheikunde/periodiek-systeem/halveren.js",
+      "scheikunde/periodiek-systeem/optellen.js"
+    ]
+  },
+  {
+    "id": "scheikunde-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: uitleg op zeven plekken preciezer",
+    "omschrijving": "In Ontleden en aantonen, Atomen en ionen, Formules en namen en Spectroscopie zijn zinnen in de uitleg verbeterd. Bij rook staat geen toestand meer, omdat rook een mengsel is van vaste deeltjes en gas. Redoxreacties meldt het nu als het verschil in de tabel klein is en de reactie niet helemaal afloopt. Bij deze stappen staan nu ook hulpknoppen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2530
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js",
+      "scheikunde/ontleden/uitleghulp.js",
+      "scheikunde/deeltjeslab.html",
+      "scheikunde/formulelab.html",
+      "scheikunde/formulelab-uitleghulp.js",
+      "scheikunde/redox/app.js",
+      "hoger-onderwijs/spectroscopie/index.html",
+      "hoger-onderwijs/spectroscopie/uitleghulp.js",
+      "toetslab/banken/ontleden.vragen.js"
+    ]
+  },
+  {
     "id": "natuurkunde-uitleg-twijfelpunten",
     "publicatiedatum": null,
     "titel": "Warmte, Energie en vermogen, Druk: uitleg preciezer",

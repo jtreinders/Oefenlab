@@ -3,6 +3,16 @@
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js.
    De voorbeelden gebruiken met opzet andere elementen en getallen dan de oefenvragen. */
 import '../../gedeeld/uitleghulp.js';
+import { stapelAnimatie } from './stapelen.js';
+import { parenAnimatie } from './paren.js';
+import { halveerAnimatie } from './halveren.js';
+import { optelAnimatie } from './optellen.js';
+
+/* Animaties (issue #2266). Halveren gebruikt de halveringstijd uit de hulptekst eronder. */
+stapelAnimatie('stapelen');
+parenAnimatie('buren-en-paren');
+halveerAnimatie('halveren');
+optelAnimatie('optellen-kernkaart');
 
 export const HULP = {
   /* ---------- 1. Ordenen als Mendelejev ---------- */
@@ -20,6 +30,7 @@ export const HULP = {
   'me-patroon': {
     snap: `<p>Denk aan een kalender. Schrijf je alle dagen van een maand achter elkaar op één lange rij, dan komt er om de zeven dagen een maandag voorbij. Knip je de rij in stukken van zeven en leg je die onder elkaar, dan staan alle maandagen in één kolom.</p>
 <p>Dat deed Mendelejev met de elementen. In de lange rij kwam steeds na een vast aantal stappen een element terug dat op een eerder element leek. Door de rij op de goede plekken af te breken kwamen de elementen die op elkaar lijken onder elkaar.</p>
+<div data-uh-anim="stapelen"></div>
 <p><b>Periodiek</b> betekent: het komt met regelmaat terug. Daar komt de naam van het systeem vandaan.</p>
 <p>De kolommen (groepen) zijn de "weekdagen": families met vergelijkbaar gedrag. Hoe verder je in een kolom omlaag gaat, hoe zwaarder het element.</p>`,
     meer: `<p>In de tabel van nu komt het patroon in de eerste rijen niet na zeven, maar na <b>acht</b> elementen terug. Wat is er veranderd?</p>
@@ -353,6 +364,7 @@ export const HULP = {
 <tr><td>10</td><td>45</td></tr>
 <tr><td>40</td><td>780</td></tr>
 <tr><td>82</td><td>3321</td></tr></tbody></table></div>
+<div data-uh-anim="buren-en-paren"></div>
 <p>Acht keer zoveel protonen geeft ruim zeventig keer zoveel afstoting. De afstoting groeit dus veel sneller dan de aantrekking. Er komt een punt waarop extra neutronen het niet meer goedmaken. Dat punt ligt bij lood.</p>`,
     meer: `<p>Lood is niet alleen de grens. Het is ook het <b>eindstation</b> voor zwaardere kernen.</p>
 <p>Een kern die te zwaar is, valt niet in één keer uit elkaar. Hij zendt een klein brokje uit en wordt een iets lichtere kern. Die is meestal ook niet stabiel en vervalt weer. Zo ontstaat een keten van tien of meer stappen. De keten stopt pas bij een stabiele kern. Dat is bijna altijd een isotoop van lood.</p>
@@ -375,6 +387,7 @@ export const HULP = {
 <p>Voorbeeld: een stof met een halveringstijd van 10 minuten. Je begint met 100%.</p>
 <p class="uh-som">100% → 50% → 25% → 12,5% → 6,25% → 3,1%</p>
 <p>Elke pijl is 10 minuten. Na 50 minuten is er nog ongeveer 3% over.</p>
+<div data-uh-anim="halveren"></div>
 <p>Een <b>korte</b> halveringstijd betekent dus: een instabiele kern die snel verdwijnt. Een <b>lange</b> halveringstijd: een bijna stabiele kern.</p>
 <p>In het beeld staan de halveringstijden op een schaal met machten van tien. Elke stap op de as is tien keer zo lang of zo kort. Dat is nodig omdat de waarden lopen van minder dan een milliseconde tot veel langer dan de leeftijd van het heelal.</p>`,
     meer: `<p>De halveringstijd zegt niets over één kern. Een kern met een halveringstijd van een uur kan na een seconde vervallen, of na een week. Wanneer het gebeurt is toeval. Alleen bij grote aantallen komt de regel van de helft netjes uit.</p>
@@ -485,6 +498,7 @@ export const HULP = {
 <li>Een zware kern heeft ongeveer anderhalf keer zoveel neutronen als protonen.</li>
 <li>Voor het eiland zijn er nog meer nodig.</li></ul>
 <p>Tel je een lichte en een zware kern bij elkaar op, dan kom je met de protonen goed uit, maar met de neutronen te laag. Er is geen combinatie van bestaande kernen die genoeg neutronen meebrengt.</p>
+<div data-uh-anim="optellen-kernkaart"></div>
 <p>Daar komt het afkoelen bij. De nieuwe kern heeft te veel energie. Die raakt hij kwijt door een paar neutronen weg te schieten. Juist de deeltjes waar hij er al te weinig van had.</p>`,
     meer: `<p>Onderzoekers proberen andere routes naar het eiland.</p>
 <ul><li><b>Radioactieve bundels.</b> In plaats van een stabiele kern schiet je een instabiele kern met extra neutronen af. Zulke bundels zijn nog veel te zwak: er zitten te weinig kernen in.</li>
