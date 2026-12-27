@@ -10,7 +10,7 @@
        kern: K,                        // NIVEAUS, vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
        walk: WALK,                     // [{id, t, p, b: beeld, min?, voor?: [niveaus]}]; p mag een functie van het niveau zijn
        hulp: HULP,                     // teksten voor gedeeld/uitleghulp.js
-       teken: (B, niv) => ({vast, los, label, legenda}),   // los(t) is optioneel: de bewegende laag, t in seconden
+       teken: (B, niv) => ({vast, los, label, legenda, eind}),   // los(t) is optioneel: de bewegende laag, t in seconden; eind = tijd van de eindstand bij een stil beeld
        vrij: {scenes, begin, bediening, toestand},         // zie hieronder
        start: niv => ({beeld, titel, tekst}),              // beeld bij het leerpad
        naslag: niv => html,                                // kaarten onder de uitleg
@@ -48,7 +48,7 @@ export function startLab(o) {
   let PAUZE = MINDER || lees('pauze', false), klok = 0, vorig = null, los = null, scene = null;
   function zetBeeld(B) {
     const uit = o.teken(B, NIV);
-    if (B.scene !== scene || B.herstart) { klok = 0; scene = B.scene; }
+    if (B.scene !== scene || B.herstart) { klok = PAUZE && uit.eind || 0; scene = B.scene; }   // stil beeld: meteen de eindstand
     const actief = document.activeElement?.dataset?.klik;
     svg.innerHTML = `<g>${uit.vast}</g><g id="los" aria-hidden="true">${uit.los ? uit.los(klok) : ''}</g>${uit.boven || ''}`;
     los = uit.los || null;
@@ -170,13 +170,14 @@ export function startLab(o) {
         <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${schrijf(l.ex)}</span></div>
         <div class="lvact"><button type="button" class="btn ${l === volgende ? '' : 'sec'}" data-start="${l.id}" aria-label="Start ${esc(l.titel)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${RONDE}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
       <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
-    links.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { R = {level: b.dataset.start, i: 0, goed: 0, fout: 0, hints: 0, stand: 'full', reeks: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); });
+    links.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { R = {level: b.dataset.start, i: 0, goed: 0, fout: 0, hints: 0, stand: 'full', reeks: 0, res: [], gezien: new Set()}; $('#score').textContent = ''; nieuweVraag(); });
   }
-  function nieuweVraag() { Q = K.maakVraag(R.level, NIV); Q.stap = 0; Q.fout = false; Q.mis = 0; Q.beeld = {...Q.beeld, herstart: true}; render(); Q.beeld.herstart = false; window.vraagInBeeld?.(); }
+  function nieuweVraag() { for (let i = 0; i < 25; i++) { Q = K.maakVraag(R.level, NIV); if (!R.gezien.has(Q.prompt)) break; } R.gezien.add(Q.prompt);   // liefst geen vraag twee keer in een ronde
+     Q.stap = 0; Q.fout = false; Q.mis = 0; Q.beeld = {...Q.beeld, herstart: true}; render(); Q.beeld.herstart = false; window.vraagInBeeld?.(); }
   function vraagBeeld() { const b = {...Q.beeld, open: Q.stap < Q.stappen.length}; for (let i = 0; i < Q.stap; i++) Object.assign(b, Q.stappen[i].toon || {}); return b; }
   const stipjes = () => { const i = HULPSTAND.indexOf(R.stand); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${HULPNAAM[R.stand]}</span>`; };
   const hint = t => !t || R.stand === 'none' ? '' : R.stand === 'medium' ? `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${T(t)}</p></div>` : `<p class="hand">${T(t)}</p>`;
-  const antw = st => st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? ' ' + st.eenheid : ''}`;
+  const antw = st => st.soort === 'keuze' ? st.goed : `${K.komma(st.antwoord)}${st.eenheid ? (st.eenheid === '°' ? '' : ' ') + st.eenheid : ''}`;
   function renderVraag() {
     const L = K.levelsVoor(NIV).find(l => l.id === R.level);
     links.innerHTML = `<div class="qhead"><span>${L.titel} · vraag ${R.i + 1} van ${RONDE}</span><span class="tag">${T(Q.tag)}</span>${stipjes()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>

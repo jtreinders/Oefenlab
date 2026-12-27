@@ -1991,6 +1991,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektriciteit in huis", schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat de stroom uitvallen in een huis. Ontdek wat de automaat en de aardlekschakelaar doen.", zoektekst: "Zet apparaten aan in een huis met drie groepen en zie wanneer de groepsautomaat, zekering of aardlekschakelaar uitschakelt. Over overbelasting, kortsluiting, lekstroom, aarddraad, randaarde, fasedraad, nuldraad, dubbele isolatie en de meterkast.",
+    plaatje: "img/elektriciteit-in-huis.jpg",
+    bestand: "natuurkunde/elektriciteit-in-huis/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Schakelingen berekenen", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Reken stap voor stap aan serie, parallel en gemengd. Ook met draden en batterijen.", zoektekst: "Reken aan serieschakelingen, parallelschakelingen en gemengde schakelingen: vervangingsweerstand, spanning, stroomsterkte en vermogen. Met de wet van Ohm, soortelijke weerstand en draadweerstand, capaciteit en lading van een batterij en voor havo/vwo de condensator.",
