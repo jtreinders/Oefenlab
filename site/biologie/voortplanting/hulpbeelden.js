@@ -26,10 +26,11 @@
     } });
 
   /* Theezakje: kleur en smaak gaan door de wand, de blaadjes niet. */
+  const NAT = 'M80 56V150Q80 176 106 176H230Q256 176 256 150V56Z';   // water en thee: hetzelfde peil
   maak('vp-theezakje', { naam: 'Uit een theezakje komen kleur en smaak in het water, maar de blaadjes blijven in het zakje', h: 200,
     teksten: ['Een theezakje hangt in heet water.', 'Kleur en smaak gaan door het zakje heen. Het water wordt bruin.', 'De theeblaadjes zijn te groot. Die blijven in het zakje.'],
     teken: p => {
-      const k = klem(p); let s = lijn('M80 40V150Q80 176 106 176H230Q256 176 256 150V40', INKT, 4, { vul: '#dff0f7' }) + vak(82, 56, 172, 118, '#c98a4a', { dik: 0, r: 22, v: .75 * k }) + lijn('M256 70Q296 70 296 104T256 138', INKT, 4);
+      const k = klem(p); let s = lijn(NAT, 'none', 0, { vul: '#dff0f7' }) + lijn(NAT, 'none', 0, { vul: '#c98a4a', v: .75 * k }) + lijn('M80 40V150Q80 176 106 176H230Q256 176 256 150V40', INKT, 4) + lijn('M256 70Q296 70 296 104T256 138', INKT, 4);
       s += lijn('M168 86V14H200', INKT, 2) + vak(200, 6, 30, 20, VAK) + vak(134, 86, 68, 70, '#fff', { stippel: true, v: .95 });
       for (let i = 0; i < 9; i++) s += `<ellipse cx="${148 + (i % 3) * 20}" cy="${102 + Math.floor(i / 3) * 18}" rx="7" ry="4.5" fill="#5a3a20" transform="rotate(${i * 40} ${148 + (i % 3) * 20} ${102 + Math.floor(i / 3) * 18})"/>`;
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .3; if (k > .05) s += bol(168 + Math.cos(a) * meng(20, 62, k), 121 + Math.sin(a) * meng(20, 44, k), 3.5, '#8a5a34', { dik: .5 }); }

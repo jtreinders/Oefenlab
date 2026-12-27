@@ -58,3 +58,6 @@ test('Loopband: het ijs schuift altijd vooruit, terwijl het eindpunt teruggaat',
 test('alle labs zetten de knoppen onder de stap, lezen hervat() één keer en stoppen het afspelen', () => {
   for (const p of ['biologie/osmose/osmose.js', 'biologie/biologie-proeven/hulpknoppen.js', 'aardrijkskunde/waterbouwlab/app.js', 'aardrijkskunde/bevolkingslab/app.js', 'aardrijkskunde/verdieping/app.js']) { const s = lees(p); assert.equal(tel(s, 'UitlegHulp.hervat()'), 1, p); assert.equal(tel(s, 'UitlegHulp.koppel('), 1, p); assert.ok(s.includes('.uh-knop'), p); }
 });
+test('koorts: rillen staat er alleen als de kern onder de streefwaarde ligt', () => {
+  for (let t = 0; t <= 1; t += .005) { const s = A['temp-koorts'].teken(t).svg, g = w => +s.match(new RegExp(`${w} (\\d+) °C`))[1]; assert.ok(!s.includes('>rillen<') || g('kern') < g('streef')); assert.ok(!s.includes('>zweten<') || g('kern') > g('streef')); }
+});

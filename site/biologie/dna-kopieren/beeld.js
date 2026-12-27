@@ -30,9 +30,14 @@ function pcrtel(g, S) {
 }
 /* ---------- gel ---------- */
 const LADDER = [1000, 700, 500, 300, 200, 100], MONSTER = [[600], [350, 150], [900, 400, 120]];
+/** Welke lengtes er naast de ladder passen: van onder naar boven, minstens 12 px uit elkaar. Bij de start liggen alle banden op elkaar en staat er niets. */
+export function laddernamen(Y, tijd) {
+  let vorige = Infinity;
+  return new Set(tijd < .15 ? [] : [...LADDER].reverse().filter(bp => { const y = Y(bp); if (y > 350 || vorige - y < 12) return false; vorige = y; return true; }));
+}
 function gelproef(g, S) {
-  const T = S.tijd ?? .7, om = S.pool === 'om', M2 = S.monsters || MONSTER; g.kader(460, 404, () => { g.vak(60, 26, 270, 330, 8, '#1c2340', '#7f9bb5', 4); const X = i => 100 + i * 62, start = om ? 330 : 50, Y = bp => start + (om ? 1 : 1) * M.afstand(bp, T) * 300 * .98; [0, 1, 2, 3].slice(0, M2.length + 1).forEach(i => { g.vak(X(i) - 20, 42, 40, 9, 2, '#8296ab', null); g.tekst(i ? 'ABC'[i - 1] : 'ladder', X(i), 18, { uitlijn: 'center', grootte: 14 }); });
-    if (om) { g.tekst('Het DNA loopt de verkeerde kant op', 195, 180, { uitlijn: 'center', grootte: 15, kleur: '#fff', max: 220 }); g.tekst('en verdwijnt uit de gel.', 195, 220, { uitlijn: 'center', grootte: 15, kleur: '#fff' }); } else [LADDER, ...M2].forEach((L, i) => L.forEach(bp => { const y = Y(bp); if (y > 350) return; doorzicht(g, .35, () => g.vak(X(i) - 22, y - 5, 44, 11, 4, '#7dff6a', null)); g.vak(X(i) - 19, y - 2.5, 38, 6, 2, '#b6ffa8', null); if (!i) g.tekst(String(bp), 54, y + 6, { uitlijn: 'right', grootte: 13, vet: false }); }));
+  const T = S.tijd ?? .7, om = S.pool === 'om', M2 = S.monsters || MONSTER; g.kader(460, 404, () => { g.vak(60, 26, 270, 330, 8, '#1c2340', '#7f9bb5', 4); const X = i => 100 + i * 62, start = om ? 330 : 50, Y = bp => start + (om ? 1 : 1) * M.afstand(bp, T) * 300 * .98, namen = laddernamen(Y, T); [0, 1, 2, 3].slice(0, M2.length + 1).forEach(i => { g.vak(X(i) - 20, 42, 40, 9, 2, '#8296ab', null); g.tekst(i ? 'ABC'[i - 1] : 'ladder', X(i), 18, { uitlijn: 'center', grootte: 14 }); });
+    if (om) { g.tekst('Het DNA loopt de verkeerde kant op', 195, 180, { uitlijn: 'center', grootte: 15, kleur: '#fff', max: 220 }); g.tekst('en verdwijnt uit de gel.', 195, 220, { uitlijn: 'center', grootte: 15, kleur: '#fff' }); } else [LADDER, ...M2].forEach((L, i) => L.forEach(bp => { const y = Y(bp); if (y > 350) return; doorzicht(g, .35, () => g.vak(X(i) - 22, y - 5, 44, 11, 4, '#7dff6a', null)); g.vak(X(i) - 19, y - 2.5, 38, 6, 2, '#b6ffa8', null); if (!i && namen.has(bp)) g.tekst(String(bp), 54, y + 6, { uitlijn: 'right', grootte: 13, vet: false }); }));
     const [bo, on] = om ? ['+', '−'] : ['−', '+']; [[bo, 30], [on, 352]].forEach(([s, y]) => { g.bol(362, y + 4, 14, s === '+' ? '#c2352b' : '#1d4fd8', INK, 1.4); g.tekst(s, 362, y + 11, { uitlijn: 'center', grootte: 20, kleur: '#fff' }); }); g.pijl(362, om ? 326 : 60, 362, om ? 60 : 326, INK, 2.4); g.tekst('DNA is', 382, 176, { grootte: 14 }); g.tekst('negatief', 382, 194, { grootte: 14 }); g.tekst('ladder: lengte in basenparen', 195, 384, { uitlijn: 'center', grootte: 14, vet: false }); });
 }
 /* ---------- DNA-profielen: kleine gel per plek ---------- */
