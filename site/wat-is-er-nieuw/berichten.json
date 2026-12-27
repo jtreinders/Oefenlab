@@ -1,5 +1,105 @@
 [
   {
+    "id": "2026-12-27-oefentoetsen-scheikunde-uitleg",
+    "publicatiedatum": "2026-12-27",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Oefentoetsen scheikunde: meer uitleg",
+    "omschrijving": "Bij 39 vragen over het periodiek systeem en over stoffen en mengsels staat nu uitleg bij het antwoord. Een paar vragen zijn preciezer gemaakt.",
+    "onderdeel": "Oefentoetsen",
+    "url": null
+  },
+  {
+    "id": "drijven-terug-naar-stap",
+    "publicatiedatum": "2026-12-27",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Terug bij de juiste stap in Drijven en zinken",
+    "omschrijving": "Ga je vanuit de uitleg naar een ander lab en kom je terug, dan opent Drijven en zinken weer bij de stap waar je was.",
+    "onderdeel": "Drijven en zinken",
+    "url": "natuurkunde/drijvenlab/index.html"
+  },
+  {
+    "id": "2026-12-27-randstad-en-wijk",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Randstad, wijk en buurt",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: verdeel een polder, reis door 75 jaar Randstad, vergelijk wijken met echte cijfers en vernieuw een wijk.",
+    "onderdeel": "Randstad, wijk en buurt",
+    "url": "aardrijkskunde/randstad-en-wijk/index.html"
+  },
+  {
+    "id": "2026-12-27-zuid-amerika",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zuid-Amerika",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: zet El Niño aan, boor naar koper en olie, regeer een land dat van grondstoffen leeft en bescherm een dorp onder een vulkaan.",
+    "onderdeel": "Zuid-Amerika",
+    "url": "aardrijkskunde/zuid-amerika/index.html"
+  },
+  {
+    "id": "biologie-uitleg-twijfelpunten",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hart en bloedsomloop, Ademhaling, Voortplanting, Spijsvertering: uitleg verbeterd",
+    "omschrijving": "Twaalf zinnen in de uitleg zijn verbeterd. Je leest nu wat een hartinfarct precies is, dat bronchitis in de bronchiën zit en dat je lichaam HPV meestal zelf opruimt. In de lucht zit 0,04% koolstofdioxide. Dezelfde verbeteringen staan in de oefenvragen en de oefentoets. Bij tien stappen staat een nieuwe hulpknop.",
+    "onderdeel": "Biologie",
+    "url": null
+  },
+  {
+    "id": "wiskunde-uitleg-twijfelpunten",
+    "publicatiedatum": "2026-12-27",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Wiskunde: uitleg en beelden kloppen beter bij elkaar",
+    "omschrijving": "In Vlakke figuren, Oppervlakte, Statistiek en Pythagoras zijn zeven stappen verbeterd. De vlieger heeft nu twee paar even lange zijden, het gewone trapezium is echt scheef en het beeld blijft staan terwijl je de delen optelt. Het histogram gaat nu over wachttijd in klassen. Bij drie stappen staat een nieuwe hulpknop.",
+    "onderdeel": "Wiskunde",
+    "url": null
+  },
+  {
+    "id": "techniek-uitleg-twijfelpunten",
+    "publicatiedatum": "2026-12-27",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Hydrauliek, Overbrengingen, Pompen en Digitale techniek: uitleg preciezer",
+    "omschrijving": "Vier stappen in de uitleg zijn verbeterd. Bij Hydrauliek passen de getallen nu bij het beeld. Bij Overbrengingen staat het verschil tussen een sperdifferentieel en een differentieelslot. De teller bij Digitale techniek is nu een synchrone teller, zoals in het beeld. Bij deze stappen staan ook hulpknoppen.",
+    "onderdeel": "Techniek",
+    "url": null
+  },
+  {
+    "id": "animaties-natuurkunde-hulp-ronde-5",
+    "publicatiedatum": "2026-12-27",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Natuurkunde: animaties onder de hulpknoppen",
+    "omschrijving": "In Impuls en botsingen, Gravitatie en Quantummechanica staan nu twaalf korte animaties onder de hulpknoppen. Je ziet bijvoorbeeld hoe impuls bij een botsing van het ene karretje naar het andere gaat, waarom een satelliet valt zonder dichterbij te komen en waarom een smal golfpakket het snelst breder wordt. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken. Verder: preciezere uitleg bij Warmte, Energie en vermogen en Druk.",
+    "onderdeel": "Natuurkunde",
+    "url": null
+  },
+  {
+    "id": "oefentoetsen-scheikunde-nagekeken",
+    "publicatiedatum": "2026-12-27",
+    "vak": "toetslab",
+    "type": "verbeterd",
+    "titel": "Oefentoetsen scheikunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor scheikunde zijn vraag voor vraag nagekeken. Bij negen rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Ook zijn een paar vakfouten en onduidelijke vragen verbeterd.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
+    "id": "2026-12-27-landschapszones",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Landschapszones en landdegradatie",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: maak zelf een landschap met warmte en regen, houd de bodem op een helling vast en ontdek hoe zout, vee en dooi het land aantasten.",
+    "onderdeel": "Landschapszones en landdegradatie",
+    "url": "aardrijkskunde/landschapszones/index.html"
+  },
+  {
     "id": "reactievergelijkingen-fietsenfabriek",
     "publicatiedatum": "2026-12-27",
     "vak": "scheikunde",
@@ -10,12 +110,312 @@
     "url": "scheikunde/reactielab.html?tab=uitleg"
   },
   {
+    "id": "hulpknoppen-techniek-ronde-7",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Hulpknoppen bij zes onderdelen van Techniek",
+    "omschrijving": "Snap je een stap in de uitleg niet? Bij Fiets, Kranen, Overbrengingen, Lagers, Hydrauliek en Pompen staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie. Soms is er ook een knop met iets verrassends.",
+    "onderdeel": "Techniek",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-biologie-ronde-6",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes biologielabs, met kleine animaties",
+    "omschrijving": "In Fotosynthese, Spijsvertering, Hart en bloedsomloop, Ademhaling, Voortplanting en Ecosystemen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals een spuit die laat zien hoe je inademt. Leg me meer uit vertelt iets verrassends.",
+    "onderdeel": "Uitleg in zes biologielabs",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-5",
+    "publicatiedatum": "2026-12-27",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes wiskundelabs",
+    "omschrijving": "In Geodriehoek, Vlakke figuren, Oppervlakte, Stelling van Pythagoras, Statistiek en Kans staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een fietswiel dat één keer rolt of een krijtje aan een touw.",
+    "onderdeel": "Uitleg in zes labs",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-natuurkunde-ronde-4",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes natuurkundelabs, met achttien nieuwe animaties",
+    "omschrijving": "In Warmte, Geluid, Magnetisme, Energie en vermogen, Bewegingsdiagrammen en Druk staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals een wave in een stadion of twee kranen met een emmer. Bij Leg me meer uit zie je bijvoorbeeld een hamer en een veer vallen op de maan.",
+    "onderdeel": "Uitleg in zes natuurkundelabs",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-vmbo-ronde-3",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes labs, met negentien nieuwe animaties",
+    "omschrijving": "In Atomen en ionen, Materiaaleigenschappen, Formules en namen, Reactievergelijkingen, Verbranden en blussen en Ontleden en aantonen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals uitzoomen van een knikker tot een atoom van 1 kilometer of een kruk die omvalt.",
+    "onderdeel": "Uitleg in zes vmbo-labs scheikunde",
+    "url": null
+  },
+  {
+    "id": "globalisering-nieuw",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Globalisering",
+    "omschrijving": "Laat de wereld krimpen, stuur een container door het Suezkanaal of om Afrika, zoek de beste plek voor een fabriek en ruil koffie voor een tractor. Met uitleg, hulpknoppen met animaties en oefenvragen.",
+    "onderdeel": "Globalisering",
+    "url": "aardrijkskunde/globalisering/index.html"
+  },
+  {
+    "id": "vijf-zinnen-ronde-8",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Enzymen, Conformaties en Poolvorm: vijf zinnen verbeterd",
+    "omschrijving": "In drie labs zijn vijf zinnen in de uitleg verbeterd die niet helemaal klopten, zoals over het aantal stappen van een enzymreactie. Bij die stappen staan nu ook de hulpknoppen.",
+    "onderdeel": "Enzymen, Conformaties, Poolvorm en Euler",
+    "url": null
+  },
+  {
+    "id": "rekenanimaties-alle-labs",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Nieuwe animaties in 39 rekenlabs",
+    "omschrijving": "In 39 rekenlabs laten nieuwe animaties elke denkstap zien, van breuken en procenten tot kans. Onder de knop Ik snap het nog niet staat bij elke vaardigheid een ander voorbeeld met eigen beelden.",
+    "onderdeel": "Rekenen",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-hoger-onderwijs-ronde-9",
+    "publicatiedatum": "2026-12-27",
+    "vak": "hoger-onderwijs",
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in vijf labs van Hoger onderwijs",
+    "omschrijving": "In Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en Digitale techniek staan nu twee knoppen onder bijna elke uitlegstap. Ik snap het nog niet legt de stap anders uit, met een eigen voorbeeld. Leg me meer uit vertelt hoe het verder zit. Drie stappen hebben een nieuwe animatie.",
+    "onderdeel": "Hoger onderwijs",
+    "url": null
+  },
+  {
+    "id": "hulpknoppen-ronde-8",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes labs, met negen nieuwe animaties",
+    "omschrijving": "In Enzymen, Poolvorm en Euler, Vergelijkingen met complexe oplossingen, Stereochemie, Conformaties en Substitutie en eliminatie staan nu twee knoppen onder bijna elke uitlegstap. Je ziet bijvoorbeeld een paraplu die omklapt en een parabool die de as loslaat.",
+    "onderdeel": "Uitleg in zes labs",
+    "url": null
+  },
+  {
+    "id": "zintuigen-kringspier",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zintuigen: één naam voor de spier rond de lens",
+    "omschrijving": "De spier die de lens boller maakt, heet nu overal kringspier. Eerst stonden er twee namen, alsof het twee spieren waren.",
+    "onderdeel": "Zintuigen",
+    "url": null
+  },
+  {
+    "id": "scheikunde-zes-zinnen",
+    "publicatiedatum": "2026-12-27",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheikunde: betere uitleg in zes labs",
+    "omschrijving": "In zes scheikundelabs is een zin verbeterd die niet helemaal klopte, zoals over hydrolyse met een base. Bij vijf stappen staat nu ook extra hulp.",
+    "onderdeel": "Polymeren, Amfolyten, Bufferpracticum, Elektrochemie, Bindingen en roosters, Organische naamgeving",
+    "url": null
+  },
+  {
+    "id": "animatie-begint-in-beeld",
+    "publicatiedatum": "2026-12-27",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Animaties beginnen als je ze ziet",
+    "omschrijving": "Een animatie onder Ik snap het nog niet of Leg me meer uit begint pas als ze in beeld is. Op je telefoon mis je het begin niet meer.",
+    "onderdeel": "Hulpknoppen in Uitleg",
+    "url": null
+  },
+  {
+    "id": "redox-letter-z",
+    "publicatiedatum": "2026-12-27",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Redoxreacties: meer reacties kloppen",
+    "omschrijving": "Broomwater met zwaveldioxide reageert nu ook in het lab. De uitleg zegt duidelijker wat de letter z in de redoxtabel betekent, met extra hulp bij die stap. Verder: de voorspellingen bij Vrij proberen kloppen beter.",
+    "onderdeel": "Redoxreacties",
+    "url": null
+  },
+  {
+    "id": "grondstof-tot-product-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Van grondstof tot product: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over mijnbouw, de productieketen en recyclen. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Van grondstof tot product",
+    "url": "aardrijkskunde/grondstof-tot-product/index.html"
+  },
+  {
+    "id": "energietransitie-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Energietransitie: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over bronnen, het stroomnet, Groningen en geopolitiek. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Energietransitie",
+    "url": "aardrijkskunde/energietransitie/index.html"
+  },
+  {
+    "id": "voetafdruk-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Voetafdruk en verborgen water: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over biocapaciteit, soorten water en afwenteling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Voetafdruk en verborgen water",
+    "url": "aardrijkskunde/voetafdruk/index.html"
+  },
+  {
+    "id": "hulpknoppen-scheikunde-ronde-7",
+    "publicatiedatum": "2026-12-27",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Hulpknoppen in zes scheikundelabs",
+    "omschrijving": "In Polymeren, Chemie van het leven, Buffers, Amfolyten, Elektrochemie en Redoxreacties staan nu twee knoppen onder bijna elke uitlegstap. Ik snap het nog niet legt de stap anders uit, met een eigen voorbeeld. Leg me meer uit vertelt hoe het verder zit. Verder: nieuwe animaties onder de hulpknoppen in vijftien scheikundelabs; de uitleg is op zeven plekken preciezer.",
+    "onderdeel": "Scheikunde",
+    "url": null
+  },
+  {
+    "id": "kaarten-lezen-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Kaarten lezen: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over hoogtelijnen, doorsneden en schaal. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Kaarten lezen",
+    "url": "aardrijkskunde/kaarten-lezen/index.html"
+  },
+  {
+    "id": "zeestromen-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Zeestromen: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wind, warmte, opwelling en de diepe kringloop. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Zeestromen",
+    "url": "aardrijkskunde/zeestromen/index.html"
+  },
+  {
+    "id": "continenten-op-drift-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Continenten op drift (havo/vwo)",
+    "omschrijving": "Nieuw lab over bewegende continenten: draai de aarde en ga terug naar Pangea, zoek het bewijs, volg Nederland vanaf de evenaar, ontdek wat platen snel maakt, maak plooien en slenken en neem de lift naar de aardkern. Verder: animaties bij de vergelijkingen.",
+    "onderdeel": "Continenten op drift",
+    "url": "aardrijkskunde/continenten-op-drift/index.html"
+  },
+  {
+    "id": "gesteentekringloop-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
+    "omschrijving": "Nieuw lab over gesteente: herken elf gesteenten op foto’s, laat magma snel of langzaam stollen, begraaf klei tot het gneis is, stuur een steen door de kringloop en laat een gebergte opveren. Verder: animaties bij de vergelijkingen.",
+    "onderdeel": "Gesteentekringloop",
+    "url": "aardrijkskunde/gesteentekringloop/index.html"
+  },
+  {
+    "id": "stoffen-officiele-pictogrammen",
+    "publicatiedatum": "2026-12-27",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Officiële gevarensymbolen en borden in Stoffen",
+    "omschrijving": "In Stoffen zijn de gevarensymbolen en de meeste veiligheidsborden nu de officiële tekeningen (GHS en ISO 7010), scherp op elk scherm.",
+    "onderdeel": "Stoffen",
+    "url": "scheikunde/stoffenlab.html"
+  },
+  {
+    "id": "frans-spatie-voor-leesteken",
+    "publicatiedatum": "2026-12-27",
+    "vak": "frans",
+    "type": "verbeterd",
+    "titel": "Franse leestekens met spatie",
+    "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
+    "onderdeel": "Frans",
+    "url": "frans/grammatica/index.html"
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": "2026-12-27",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "onderdeel": "Schematisch samenvatten",
+    "url": "nederlands/schematisch-samenvatten/index.html"
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Hoe Nederland ontstond",
+    "url": "aardrijkskunde/hoe-nederland-ontstond/index.html"
+  },
+  {
+    "id": "de-stad-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "De stad",
+    "url": "aardrijkskunde/de-stad/index.html"
+  },
+  {
+    "id": "waterbalans-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Waterbalans en watertekort: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over grondwater, verzilting, stuwdammen en soorten tekort. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Waterbalans en watertekort",
+    "url": "aardrijkskunde/waterbalans/index.html"
+  },
+  {
+    "id": "van-berg-tot-zandkorrel-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Van berg tot zandkorrel: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over verwering, erosie, gletsjers en gesteente. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Van berg tot zandkorrel",
+    "url": "aardrijkskunde/van-berg-tot-zandkorrel/index.html"
+  },
+  {
+    "id": "hoogwater-dieper-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Hoogwater: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over stroomgebieden, dijken en ruimte voor de rivier. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie. Verder: animaties bij vergelijkingen.",
+    "onderdeel": "Hoogwater",
+    "url": "aardrijkskunde/hoogwater/index.html"
+  },
+  {
     "id": "hormonen-signalen",
     "publicatiedatum": "2026-12-27",
     "vak": "biologie",
     "type": "verbeterd",
     "titel": "Hormonen: cyclus en signalen",
-    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap. Verder: zwangerschap en de glucosetest.",
     "onderdeel": "Hormonen en regelkringen",
     "url": "biologie/hormonen/index.html"
   },
@@ -25,9 +425,29 @@
     "vak": "biologie",
     "type": "verbeterd",
     "titel": "Afweer: hoe word je ziek?",
-    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv. Verder: een bloedtest lezen.",
     "onderdeel": "Afweer",
     "url": "biologie/afweer/index.html"
+  },
+  {
+    "id": "rijm-en-vorm",
+    "publicatiedatum": "2026-12-27",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Rijm en vorm in gedichten",
+    "omschrijving": "Nieuw lab bij Nederlands: herken eindrijm, het rijmschema (gepaard, gekruist en omarmend), beginrijm, strofen, het kwatrijn en het sonnet. Bij Vrij proberen zet je zelf rijmletters bij echte oude gedichten van onder anderen Heije, Van Alphen en Swarth, in moderne spelling.",
+    "onderdeel": "Rijm en vorm in gedichten",
+    "url": "nederlands/rijm-en-vorm/index.html"
+  },
+  {
+    "id": "vulkanen-20261227",
+    "publicatiedatum": "2026-12-27",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Vulkanen (havo/vwo)",
+    "omschrijving": "Nieuw lab over vulkanen: meng zelf magma, bouw een schild- of stratovulkaan, laat een caldera instorten, schuif een plaat over een hotspot en bereken hoeveel tijd een dorp nog heeft. Verder: animaties bij de vergelijkingen.",
+    "onderdeel": "Vulkanen",
+    "url": "aardrijkskunde/vulkanen/index.html"
   },
   {
     "id": "zintuigen-netvlies",
@@ -78,6 +498,36 @@
     "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
     "onderdeel": "Haarvaten, lymfe en stolling",
     "url": "biologie/haarvaten/index.html"
+  },
+  {
+    "id": "water-honderdpunt-veren-voorspellen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Water en Veren: twee vragen rekenden een goed antwoord fout",
+    "omschrijving": "In Water telt bij de vraag naar het honderdpunt nu 'in kokend water' goed. Je mag de eenheid achter je antwoord typen, zoals 100 °C. In Veren en krachtmeters klopt het antwoord bij 'Bereken de uitrekking' nu met de gegeven getallen. In Buffers telt een antwoord als 1,0·10⁻⁷ nu goed.",
+    "onderdeel": "Water",
+    "url": "natuurkunde/waterlab/index.html"
+  },
+  {
+    "id": "bewegingsdiagrammen-vertragen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bewegingsdiagrammen: remmende auto rijdt altijd nog",
+    "omschrijving": "Bij een vraag over vertragen kon het antwoord een snelheid onder nul zijn. Dat komt niet meer voor: de auto rijdt na het remmen altijd nog.",
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": null
+  },
+  {
+    "id": "frans-bovenbouw-door-elkaar",
+    "publicatiedatum": "2026-12-26",
+    "vak": "frans",
+    "type": "verbeterd",
+    "titel": "Frans bovenbouw: alles door elkaar oefenen",
+    "omschrijving": "In Grammatica bovenbouw: alles kun je nu alle zeventien onderdelen door elkaar oefenen. Je voortgang staat los van die van de onderbouw.",
+    "onderdeel": "Grammatica bovenbouw: alles",
+    "url": "frans/grammatica/bovenbouw.html"
   },
   {
     "id": "frans-teksten-door-de-eeuwen",
@@ -170,6 +620,46 @@
     "url": "biologie/ademhaling/temperatuurregeling.html"
   },
   {
+    "id": "krachten-geluid-eenheid",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten en Geluid: je mag de eenheid achter je antwoord typen",
+    "omschrijving": "In Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid mag je nu de eenheid achter je antwoord typen, zoals 780 N of 1,3 ms. Het lab leest dan het getal.",
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen, Krachten tekenen en Geluid",
+    "url": null
+  },
+  {
+    "id": "remweg-beweging-afronden",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Remweg en Bewegingsdiagrammen: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. De marge is 5 procent. Bij 50 km/h mag je dus 13,9 m/s typen.",
+    "onderdeel": "Remweg en veiligheid en Bewegingsdiagrammen",
+    "url": null
+  },
+  {
+    "id": "kracht-beweging-antwoord-verborgen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Kracht, beweging en energie: eerst zelf rekenen",
+    "omschrijving": "Bij Oefenen staat een vraagteken op de plek van het antwoord. Het beeld past nu ook bij de vraag: je ziet bijvoorbeeld de sprinter, de scooter of de parachutist. Verder: veertien natuurkundelabs schrijven grote getallen nu met een spatie, zoals 3 750 N.",
+    "onderdeel": "Kracht, beweging en energie",
+    "url": "natuurkunde/kracht-en-beweging/"
+  },
+  {
+    "id": "uitleghulp-animatie-impulsen-optellen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Spieren: van losse trekkingen naar één vloeiende samentrekking",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Meer impulsen en Vloeiend bewegen een korte animatie. Je ziet de spanning van één spiervezel bij steeds meer impulsen per seconde: eerst losse trekkingen, dan tellen ze op, dan één bijna vlakke lijn. De vezel trekt daarbij aan een veer.",
+    "onderdeel": "Spieren",
+    "url": "biologie/spieren/index.html"
+  },
+  {
     "id": "frans-literaire-begrippen",
     "publicatiedatum": "2026-12-26",
     "vak": "frans",
@@ -180,6 +670,166 @@
     "url": "frans/literaire-begrippen/index.html"
   },
   {
+    "id": "materiaaleigenschappen-emoduli-binas",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Materiaaleigenschappen: elasticiteitsmodulus gelijk aan Binas",
+    "omschrijving": "De tabel met de elasticiteitsmodulus heeft nu de waarden uit Binas (tabel 8). De uitleg en de oefenvragen rekenen met dezelfde getallen. In Stoffen, Atomen en ionen, Gassen en druk, Zuren en basen en Chemisch evenwicht zijn een paar zinnen verbeterd.",
+    "onderdeel": "Materiaaleigenschappen",
+    "url": "natuurkunde/materialenlab.html"
+  },
+  {
+    "id": "buffers-amfolyten-elektrochemie-afronden",
+    "publicatiedatum": "2026-12-26",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Buffers, Amfolyten en Elektrochemie: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt de juiste waarde nu goed als je hem afrondt op het aantal cijfers dat je typt, met een minimum van twee. Bij een pH blijft de tweede decimaal tellen.",
+    "onderdeel": "Buffers, Amfolyten en Elektrochemie",
+    "url": null
+  },
+  {
+    "id": "titreren-massa-afronden",
+    "publicatiedatum": "2026-12-26",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Titreren en Massa: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten, zoals het aantal mmol, de concentratie en de massa uit een massaverhouding, telt een goed afgerond antwoord nu goed. De marge is 5 procent. Aflezen van de buret en het optellen van atoommassa's blijven precies.",
+    "onderdeel": "Titreren en Massa en massapercentage",
+    "url": null
+  },
+  {
+    "id": "binas-7e-waarden-ronde-2",
+    "publicatiedatum": "2026-12-26",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Energie bij reacties en Energiebanden: getallen gelijk aan Binas",
+    "omschrijving": "De vormingswarmten van ammoniak en stikstofdioxide en de band-gaps van galliumarsenide en diamant zijn nu gelijk aan Binas (7e editie). Zo krijg je met je eigen Binas hetzelfde antwoord als het lab.",
+    "onderdeel": "Energie bij reacties en Energiebanden",
+    "url": null
+  },
+  {
+    "id": "krachten-geluid-afronden",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Veren, Krachten samenstellen en Geluid: goed afgeronde antwoorden tellen goed",
+    "omschrijving": "Bij berekende uitkomsten telt een goed afgerond antwoord nu goed. Op het vmbo is de marge 5 procent. Op havo en vwo telt de juiste waarde, afgerond op het aantal cijfers dat je typt. Je mag ook 6,4·10³ typen.",
+    "onderdeel": "Veren en krachtmeters, Krachten samenstellen en Geluid",
+    "url": null
+  },
+  {
+    "id": "uitleghulp-animatie-nad-taxis",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Dissimilatie: NAD⁺ als taxi in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap NAD⁺ raakt op een korte animatie. Taxi's rijden heen en weer tussen de glycolyse en het mitochondrium. Als de zuurstof op is, blijven de volle taxi's in een rij staan en loopt de glycolyse vast.",
+    "onderdeel": "Dissimilatie",
+    "url": "biologie/dissimilatie/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-cyclus-sluiten",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Fotosynthese van dichtbij: de boekhouding van C-atomen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De cyclus sluiten een korte animatie. Elk bolletje is één C-atoom. Je ziet drie CO₂ erbij komen, zes moleculen C3 ontstaan, één C3 eruit gaan en de rest weer drie moleculen C5 worden. Een teller laat zien dat het klopt.",
+    "onderdeel": "Fotosynthese van dichtbij",
+    "url": "biologie/fotosynthese-vwo/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-resus-tijdlijn",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Bloedgroepen: waarom pas het tweede kind last heeft van resus",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het eerste kind en Het volgende kind een korte animatie. Eén tijdlijn over twee zwangerschappen laat zien dat het anti-D van de moeder de eerste keer pas na de geboorte komt, en de tweede keer al tijdens de zwangerschap.",
+    "onderdeel": "Bloedgroepen en transplantatie",
+    "url": "biologie/bloedgroepen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-stukken-tellen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "DNA veranderen: hoeveel stukken geeft een knip?",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Hoeveel stukken? een korte animatie. Een ring en een rechte streng DNA krijgen dezelfde knippen, één voor één. Een teller laat zien dat de ring steeds één stuk achterloopt.",
+    "onderdeel": "DNA veranderen en veredelen",
+    "url": "biologie/dna-veranderen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-opstaan",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zenuwstelsel: de regelkring van de bloeddruk in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De regelkring een korte animatie. Je staat op uit bed en je bloeddruk daalt. Je volgt de impulsen van de drukreceptor naar de hersenstam en verder naar hart en vaten, tot de bloeddruk terug is.",
+    "onderdeel": "Zenuwstelsel en reflexen",
+    "url": "biologie/zenuwstelsel/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-methylpatroon",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Genen aan en uit: het methylpatroon doorgeven in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Doorgeven een korte animatie. Na het kopiëren heeft alleen de oude streng methylgroepen. Een enzym loopt langs en zet ze bij op de nieuwe streng, op dezelfde plekken.",
+    "onderdeel": "Genen aan en uit",
+    "url": "biologie/genen-aan-uit/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-niveaus-erbij",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Energiebanden: van losse niveaus naar een band",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Heel veel atomen een korte animatie. Er komt steeds één atoom bij en in elke strook komt er een energieniveau tussen. De strook blijft even breed, tot je een band ziet.",
+    "onderdeel": "Energiebanden en halfgeleiders",
+    "url": "natuurkunde/energiebanden/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-annihilatie-impuls",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Kern- en deeltjesprocessen: impulsbehoud bij annihilatie in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Impuls een korte animatie. Een elektron en een positron vernietigen elkaar. Impulspijlen laten zien waarom er niet één, maar twee fotonen ontstaan.",
+    "onderdeel": "Kern- en deeltjesprocessen",
+    "url": "natuurkunde/kern-deeltjesprocessen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-halve-draai",
+    "publicatiedatum": "2026-12-26",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Complexe getallen: waarom je op het kwadrant moet letten",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Let op het kwadrant een korte animatie. Twee punten recht tegenover elkaar geven dezelfde breuk. Je ziet welke hoek tan⁻¹ geeft, en dat die voor het punt links een halve draai ernaast zit.",
+    "onderdeel": "Rekenen met complexe getallen",
+    "url": "wiskunde/complexe-getallen.html"
+  },
+  {
+    "id": "uitleghulp-animatie-raaklijn",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Natuurwetten en modellen: de raaklijn in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De raaklijn een korte animatie. Twee punten op een grafiek schuiven naar elkaar toe. De lijn erdoor draait mee tot hij de raaklijn is. De steilheid staat er steeds bij.",
+    "onderdeel": "Natuurwetten en modellen",
+    "url": "natuurkunde/natuurwetten-modellen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-scherpstellen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zintuigen: scherpstellen in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Scherpstellen een korte animatie. Je ziet straalspier, lensbandjes en lens samen. De spier trekt samen, de bandjes worden slap en de lens wordt boller.",
+    "onderdeel": "Zintuigen",
+    "url": "biologie/zintuigen/index.html"
+  },
+  {
     "id": "oefenlab-op-je-beginscherm",
     "publicatiedatum": "2026-12-26",
     "vak": null,
@@ -188,6 +838,166 @@
     "omschrijving": "Je kunt Oefenlab als webapp op je beginscherm zetten. Op de startpagina lees je hoe dat gaat en waar je opgeslagen voortgang blijft. Bij acht grote vakken zie je bovenaan drie uitgelichte labs. De startpagina gebruikt minder data en reageert sneller als je je zoekterm aanvult.",
     "onderdeel": "Website",
     "url": "index.html#installeren"
+  },
+  {
+    "id": "uitleghulp-animatie-spierpomp",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Haarvaten, lymfe en stolling: de spierpomp in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Kleppen in aders en Vooruit een korte animatie. Een spier knijpt in het vat: de onderste klep gaat dicht en de bovenste open. Je ziet aan de drukken waarom.",
+    "onderdeel": "Haarvaten, lymfe en stolling",
+    "url": "biologie/haarvaten/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-pcr-rondes",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "DNA kopiëren en lezen: drie rondes PCR in beeld",
+    "omschrijving": "Bij de stap PCR staat onder Leg me meer uit een korte animatie van drie rondes. Je ziet waar elke nieuwe streng begint en stopt, en waarom er steeds meer stukken komen die precies tussen de twee primers passen.",
+    "onderdeel": "DNA kopiëren en lezen",
+    "url": null
+  },
+  {
+    "id": "uitleghulp-animatie-dode-ruimte",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Gaswisseling en hemoglobine: de dode ruimte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Dode ruimte een korte animatie. Eén teug lucht schuift als balk naar binnen en weer naar buiten. Je ziet welk deel in de longblaasjes komt en welk deel in de luchtwegen blijft staan.",
+    "onderdeel": "Gaswisseling en hemoglobine (vwo)",
+    "url": "biologie/ademhaling/ademhaling-vwo.html"
+  },
+  {
+    "id": "uitleghulp-animatie-epsp-optellen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zenuwcellen en impulsen: EPSP's optellen in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Samen over de drempel een korte animatie. Je ziet twee EPSP's die los van elkaar te klein zijn, en die samen de drempel wel halen: als ze snel na elkaar komen of tegelijk.",
+    "onderdeel": "Zenuwcellen en impulsen",
+    "url": "biologie/zenuwcellen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-spuit-no2",
+    "publicatiedatum": "2026-12-26",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Chemisch evenwicht: de spuit met NO₂ in beeld",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Volume kleiner een korte animatie van een afgesloten spuit met bruin gas. De zuiger gaat erin: het gas wordt eerst donkerder en daarna iets lichter, doordat het evenwicht verschuift.",
+    "onderdeel": "Chemisch evenwicht",
+    "url": "scheikunde/evenwicht/"
+  },
+  {
+    "id": "uitleghulp-animatie-gelijktijdigheid",
+    "publicatiedatum": "2026-12-26",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Relativiteit: gelijktijdigheid in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Gelijktijdigheid is relatief een korte animatie. Een lamp gaat aan midden in een wagon. Vanuit de trein is het licht tegelijk bij beide wanden, vanaf het perron eerst bij de achterwand.",
+    "onderdeel": "Relativiteit",
+    "url": "natuurkunde/relativiteit/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-stijghoogte",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Transport in planten: stijghoogte in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij Niet genoeg voor een boom een korte animatie. Je ziet water in een nauw en een wijd buisje stijgen tot het gewicht even groot is als de trek van de wand. Daarna staat er een boom van 30 m naast.",
+    "onderdeel": "Transport in planten",
+    "url": "biologie/transport-in-planten/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-meer-oppervlak",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Vertering: waarom kleine stukjes meer oppervlak hebben",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Meer oppervlak een korte animatie. Een blokje kaas wordt in 8 en daarna in 64 blokjes gesneden. Een teller laat zien hoe het oppervlak groeit, en de nieuwe snijvlakken hebben een eigen kleur.",
+    "onderdeel": "Vertering, opname en lever",
+    "url": "biologie/vertering/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-drie-cirkels",
+    "publicatiedatum": "2026-12-26",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Platentektoniek: drie cirkels wijzen het epicentrum aan",
+    "omschrijving": "Onder Leg me meer uit staat bij de stap Gebruik het tijdsverschil een korte animatie. Rond drie meetstations groeit een cirkel tot de afstand die bij het tijdsverschil hoort. Samen wijzen de cirkels één plek aan.",
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-manchetdruk",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hart en bloeddruk: waarom je bij het meten kloppen hoort",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Kloppen een korte animatie. De druk in de manchet zakt langzaam door de golf van de bloeddruk heen. Je ziet wanneer het kloppen begint en wanneer het stopt.",
+    "onderdeel": "Hart en bloeddruk",
+    "url": "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-badkuip",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Kringlopen en Eiwitten in de cel: de badkuip in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat een korte animatie van een bad met een kraan en een afvoer. Je ziet waarom het peil gelijk blijft, waarom het stijgt met een extra kraantje en hoe het steeds halveert als de kraan dichtgaat.",
+    "onderdeel": "Kringlopen en omslagpunten, Eiwitten in de cel",
+    "url": null
+  },
+  {
+    "id": "uitleghulp-animatie-verdubbelen",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Afweer: van een paar passende cellen naar duizenden",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap De eerste keer een korte animatie. Een paar passende cellen delen zich steeds in tweeën, met een dagteller erbij. Zo zie je waarom het bij een eerste besmetting dagen duurt.",
+    "onderdeel": "Afweer",
+    "url": "biologie/afweer/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-leesraam",
+    "publicatiedatum": "2026-12-26",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Van DNA naar eiwit: het leesraam in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Het begin en Het leesraam verschuift een korte animatie. Een zin van woorden met drie letters laat zien dat alles onleesbaar wordt als je één letter te laat begint of als er één letter wegvalt.",
+    "onderdeel": "Van DNA naar eiwit",
+    "url": "biologie/dna-naar-eiwit/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-terugkoppeling",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hormonen: terugkoppeling in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stappen Negatieve en Positieve terugkoppeling een korte animatie. Een signaal gaat drie keer een regelkring rond. Met omkering komt de waarde terug bij de norm, zonder omkering loopt ze steeds verder weg.",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-klepregel",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hart en bloeddruk: de klepregel in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij de stap Diastole een korte animatie. Twee drukmeters laten zien dat een klep opengaat zodra de druk ervoor hoger wordt, en weer dichtslaat als die lager is.",
+    "onderdeel": "Hart en bloeddruk",
+    "url": "biologie/hart-en-bloeddruk/index.html"
+  },
+  {
+    "id": "uitleghulp-animatie-tegenstroom",
+    "publicatiedatum": "2026-12-25",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Nieren en Gaswisseling: tegenstroom in beeld",
+    "omschrijving": "Onder Ik snap het nog niet staat bij tegenstroom en meestroom een korte animatie. Je ziet met getallen waarom er bij tegenstroom overal een verschil blijft en bij meestroom niet.",
+    "onderdeel": "Nieren, Gaswisseling en hemoglobine",
+    "url": null
   },
   {
     "id": "audit-2512-druk",
@@ -510,6 +1320,26 @@
     "url": "natuurkunde/verkeerslab.html"
   },
   {
+    "id": "druk-hefbomen-getallen",
+    "publicatiedatum": "2026-12-25",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Druk en Hefbomen: getallen zoals je ze typt",
+    "omschrijving": "Grote getallen staan nu met een spatie in plaats van een punt: 20 000 Pa. Een goed afgerond antwoord telt goed. Typ je 20.000, dan zegt het lab hoe het wel moet.",
+    "onderdeel": "Druk, Hefbomen en katrollen",
+    "url": null
+  },
+  {
+    "id": "audit-vakinhoud-kleine-punten",
+    "publicatiedatum": "2026-12-25",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Uitleg en vragen nagekeken en verbeterd",
+    "omschrijving": "In 23 labs van natuurkunde en scheikunde zijn fouten en slordige zinnen hersteld. Oudere namen zoals 2-butanol tellen nu goed. Koper heet halfedel. De teksten van Quantummechanica zijn eenvoudiger.",
+    "onderdeel": "Natuurkunde en scheikunde",
+    "url": null
+  },
+  {
     "id": "audit-2512-scheidingsmethoden",
     "publicatiedatum": "2026-12-25",
     "vak": "scheikunde",
@@ -528,6 +1358,36 @@
     "omschrijving": "Vergelijk de drie verschillende gebeurtenissen op herkenbare plaatsen. Het model laat zien dat een bevruchte eicel niet altijd innestelt.",
     "onderdeel": "Voortplanting",
     "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
+    "id": "binas-7e-waarden-scheikunde",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Getallen gelijk aan Binas",
+    "omschrijving": "Zuurconstanten, elektronegativiteiten en vormingswarmten zijn gelijk gemaakt aan Binas havo/vwo (7e editie). Een S–H-binding telt nu als polair.",
+    "onderdeel": "Zuren en basen, Bindingen en roosters, Energie bij reacties",
+    "url": null
+  },
+  {
+    "id": "atoombeeld-schillen-binas",
+    "publicatiedatum": "2026-12-25",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Atoombeeld: schillen zoals in Binas",
+    "omschrijving": "Het draaiende atoom laat de elektronen nu per schil zien zoals in Binas. IJzer heeft 2, 8, 14 en 2 elektronen. Dit geldt in zes labs, waaronder Periodiek systeem en Radioactief verval.",
+    "onderdeel": "Atoombeeld in zes labs",
+    "url": null
+  },
+  {
+    "id": "getallen-nakijken-afronden",
+    "publicatiedatum": "2026-12-25",
+    "vak": null,
+    "type": "opgelost",
+    "titel": "Goed afgerond telt nu goed",
+    "omschrijving": "In 22 labs van natuurkunde en scheikunde telt een goed afgerond antwoord nu goed, bijvoorbeeld 12 bij 11,58. Een punt lees je als een komma: 0.075 is 0,075. Een eenheid achter het getal mag.",
+    "onderdeel": "Getallen nakijken in 22 labs",
+    "url": null
   },
   {
     "id": "bloedsomloop-richting-en-zuurstof",
@@ -650,6 +1510,16 @@
     "url": "biologie/cellen/cellenlab.html"
   },
   {
+    "id": "uitleg-hulpknoppen-biologie-vwo-1",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Extra hulp bij de uitleg in zes biologielabs (vwo)",
+    "omschrijving": "Onder elke stap van Uitleg staan nu de knoppen Ik snap het nog niet en Leg me meer uit. Het gaat om Gaswisseling en hemoglobine, Hormonen en regelkringen, Nieren, Afweer, Hart en bloeddruk en Kringlopen en omslagpunten.",
+    "onderdeel": "Uitleg in zes biologielabs",
+    "url": null
+  },
+  {
     "id": "duits-keuzevoorzetsels-plaats-richting",
     "publicatiedatum": "2026-12-24",
     "vak": "duits",
@@ -680,6 +1550,16 @@
     "url": "scheikunde/titreerlab.html"
   },
   {
+    "id": "oefentoetsen-natuurkunde-nagekeken",
+    "publicatiedatum": "2026-12-24",
+    "vak": "toetslab",
+    "type": "verbeterd",
+    "titel": "Oefentoetsen natuurkunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor natuurkunde zijn vraag voor vraag nagekeken. Bij tien rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Twee vakfouten en vijf onduidelijke vragen zijn verbeterd.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
     "id": "uitleg-hulpknoppen-proef",
     "publicatiedatum": "2026-12-24",
     "vak": "natuurkunde",
@@ -688,6 +1568,16 @@
     "omschrijving": "In zes labs staan onder de stappen van Uitleg twee knoppen: Ik snap het nog niet en Leg me meer uit. Het gaat om Relativiteit, Chemisch evenwicht, Zenuwcellen en impulsen, Rekenen met complexe getallen, Passé composé of imparfait en Platentektoniek.",
     "onderdeel": "Uitleg in zes labs",
     "url": null
+  },
+  {
+    "id": "presentaties-powerpoint",
+    "publicatiedatum": "2026-12-24",
+    "vak": "presentatielab",
+    "type": "verbeterd",
+    "titel": "Presentaties: download als PowerPoint",
+    "omschrijving": "Bij elke presentatie kun je de gekozen dia’s nu ook als PowerPoint downloaden. Tekst, opsommingen, sommen en tabellen kun je in PowerPoint aanpassen. Grafieken en tekeningen zijn plaatjes met een beschrijving. Antwoorden staan op een eigen dia als je daarvoor kiest.",
+    "onderdeel": "Presentaties",
+    "url": "presentatielab/index.html"
   },
   {
     "id": "frans-bovenbouw-alles",
@@ -870,6 +1760,16 @@
     "url": "frans/grammatica/imparfait.html"
   },
   {
+    "id": "klimaatspellen-portretten",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Klimaatspellen: mensen die op je keuzes reageren",
+    "omschrijving": "In Klimaattop en Waar zet je het neer hebben alle personen een geschilderd portret. Aan hun gezicht zie je of ze tevreden zijn, twijfelen of boos zijn. In Klimaattop staan nu echte beelden bij het nieuws over de hittegolf en de zonnepanelen.",
+    "onderdeel": "Klimaattop",
+    "url": "aardrijkskunde/klimaattop/index.html"
+  },
+  {
     "id": "warmtepomp-doorsneden",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",
@@ -878,6 +1778,36 @@
     "omschrijving": "Bekijk bewegende doorsneden van de condensor, de verdamper, de filterdroger en het expansieventiel. Je ziet waar het koudemiddel vloeistof of damp is en welke kant de warmte op gaat.",
     "onderdeel": "Warmtepomp en koelkast",
     "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "stroomnet-wisselstroom",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Vergelijk fasen, arbeidsfactor en harmonischen",
+    "omschrijving": "Vergelijk spanning en stroom bij een weerstand, spoel of condensator. Onderzoek arbeidsfactorcorrectie en stel een stroomgolf samen.",
+    "onderdeel": "Stroomnet en transformator",
+    "url": "natuurkunde/elektriciteitsnetlab/index.html#faseverschil/vrij"
+  },
+  {
+    "id": "schakelingen-kirchhoff-thevenin-norton",
+    "publicatiedatum": "2026-12-24",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Meet stroom en spanning per knooppunt",
+    "omschrijving": "Controleer de wetten van Kirchhoff in je eigen schakeling. Meet of een netwerk en zijn vervangingsschema dezelfde uitgang geven.",
+    "onderdeel": "Schakelingen bouwen",
+    "url": "natuurkunde/schakelingenlab/schakelingenlab.html"
+  },
+  {
+    "id": "elektrische-beveiliging",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek elektrische beveiliging",
+    "omschrijving": "Volg een foutstroom via de beschermingsleiding. Bekijk wat er beweegt in een zekering, automaat en aardlekschakelaar.",
+    "onderdeel": "Elektrische beveiliging",
+    "url": "techniek/gebouwinstallatielab/beveiligingen.html#overstroom/vrij"
   },
   {
     "id": "zenuwstelsel",
@@ -900,13 +1830,223 @@
     "url": "biologie/afweer/index.html"
   },
   {
+    "id": "ecosysteem-kringloop-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Zie hoe koolstof en stikstof rondgaan",
+    "omschrijving": "Bij ecosystemen in de stand Complex laat een schema zien door welke processen koolstof en stikstof van plek naar plek gaan.",
+    "onderdeel": "Ecosystemen",
+    "url": null
+  },
+  {
+    "id": "techniek-telefoonnamen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Techniektekeningen leesbaar op je telefoon",
+    "omschrijving": "Bij acht techniekonderdelen, zoals pompen en turbines, staan op je telefoon nu nummers in de tekening met de namen eronder. Bij de warmtepomp staan de temperaturen en drukken eronder.",
+    "onderdeel": "Pompen, turbines en andere machines",
+    "url": null
+  },
+  {
+    "id": "centrales-doorsneden-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in vier energiecentrales",
+    "omschrijving": "Je ziet nu van binnen hoe een stoom-, gas-, combinatie- en waterkrachtcentrale werken: van het vuur of het stuwmeer tot de draaiende generator.",
+    "onderdeel": "Turbines en centrales",
+    "url": null
+  },
+  {
+    "id": "zonnecel-waterstof-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in een zonnecel en een brandstofcel",
+    "omschrijving": "Je ziet hoe licht in een zonnecel elektronen losmaakt en hoe een elektrolyser water splitst. In de brandstofcel loopt dat andersom.",
+    "onderdeel": "Zonnepanelen, wind en waterstof",
+    "url": null
+  },
+  {
+    "id": "biologie-teksten-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Teksten in beeld beter leesbaar",
+    "omschrijving": "Bij spijsvertering vallen teksten niet meer buiten beeld. Bij de koolstofkringloop staat nu wat elke pijlkleur betekent.",
+    "onderdeel": "Spijsvertering, zenuwcellen en kringlopen",
+    "url": null
+  },
+  {
+    "id": "biologie-telefoonnamen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Tekeningen leesbaar op je telefoon",
+    "omschrijving": "Bij voortplanting en ademhaling staan op je telefoon nu nummers in de tekening, met de namen in een lijst eronder.",
+    "onderdeel": "Voortplanting en ademhaling",
+    "url": null
+  },
+  {
+    "id": "fotosynthese-stofstromen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Volg de stoffen door een blad",
+    "omschrijving": "Bij fotosynthese zie je nu CO₂, water en zuurstof door het blad bewegen. In de bladgroenkorrel zie je hoe daar met licht glucose van wordt gemaakt.",
+    "onderdeel": "Fotosynthese",
+    "url": null
+  },
+  {
+    "id": "huidvaten-stroming-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Zie bloed door je huid stromen",
+    "omschrijving": "Bij temperatuurregeling zie je nu hoe bloed bij warmte door meer en wijdere vaatjes vlak onder je huid stroomt, en bij kou juist niet.",
+    "onderdeel": "Temperatuurregeling",
+    "url": null
+  },
+  {
+    "id": "platentektoniek-binnenin-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Zie hoe magma en een tsunami ontstaan",
+    "omschrijving": "Bij platentektoniek zie je nu hoe water uit de duikende plaat de mantel laat smelten, hoe de grond beweegt bij een P-golf en een S-golf, en hoe de zeebodem water optilt.",
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": null
+  },
+  {
+    "id": "derailleur-schakelen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Zo wisselt je fietsketting van kransje",
+    "omschrijving": "In het fietslab zie je van achteren hoe de derailleur de ketting opzij duwt en hoe die naar een ander kransje klimt. Van opzij zie je de kooi meedraaien.",
+    "onderdeel": "Fiets",
+    "url": null
+  },
+  {
+    "id": "motor-inverter-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in de motor van een elektrische auto en een trein",
+    "omschrijving": "Je ziet hoe schakelaars van gelijkstroom wisselstroom maken en hoe een draaiend magneetveld de motor laat draaien. Rem je, dan wordt de motor een generator.",
+    "onderdeel": "Elektrische auto en trein",
+    "url": null
+  },
+  {
+    "id": "abs-remcircuit-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in het remcircuit van ABS",
+    "omschrijving": "Bij ABS zie je nu hoe twee kleppen en een pomp de remdruk opbouwen, vasthouden en verlagen.",
+    "onderdeel": "Auto: remmen, sturen en veren",
+    "url": null
+  },
+  {
+    "id": "expansieventiel-deeltjes-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk met deeltjes in het expansieventiel",
+    "omschrijving": "Bij Warmtepomp en koelkast zie je nu met deeltjes waarom het koudemiddel koud wordt in het expansieventiel.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": null
+  },
+  {
+    "id": "hydrauliek-doorsneden-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in de onderdelen van een hefplatform",
+    "omschrijving": "Bij Hydrauliek zie je nu hoe de tandwielpomp, de ventielen, het filter en de manometer van binnen werken. Een loep vergroot elk onderdeel.",
+    "onderdeel": "Hydrauliek",
+    "url": null
+  },
+  {
+    "id": "motoren-inlaatkanaal-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Inlaatkanaal van de viertaktmotor hersteld",
+    "omschrijving": "In de doorsnede van de viertaktmotor loopt het inlaatkanaal nu goed door de cilinderkop naar de klep.",
+    "onderdeel": "Verbrandingsmotoren",
+    "url": null
+  },
+  {
+    "id": "techniek-diode-lager-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kijk in een diode en in een slijtend lager",
+    "omschrijving": "In de doorsnede van diode en transistor zie je nu gaten en elektronen. Bij lagerconditie zie je de kogels draaien en de slijtage groeien.",
+    "onderdeel": "Vermogenselektronica en lagers",
+    "url": null
+  },
+  {
+    "id": "hartschema-kleppen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Kleppen in het hartschema kloppen met de bloedstroom",
+    "omschrijving": "In het schema van de bloedsomloop staan de hartkleppen nu open waar het bloed doorheen stroomt. Bij Hart zie je hoe ze open en dicht gaan. Verder: Bekijk haarvaten en wondjes van dichtbij.",
+    "onderdeel": "Hart en bloedsomloop",
+    "url": null
+  },
+  {
+    "id": "weerlab-regiopijlen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Waterpijlen passen nu bij elk landschap",
+    "omschrijving": "In het Weerlab wijzen de pijlen bij Regio's nu de juiste plek aan. Een legenda noemt elk proces, en een dikkere pijl betekent meer water.",
+    "onderdeel": "Weerlab",
+    "url": null
+  },
+  {
+    "id": "landijs-stuwwal-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Zie hoe landijs een stuwwal maakt",
+    "omschrijving": "Bij Hoe Nederland ontstond staat een nieuwe proef. Met een schuif zie je hoe landijs vlakke lagen opduwt tot een heuvel, en wat er na het smelten overblijft.",
+    "onderdeel": "Hoe Nederland ontstond",
+    "url": null
+  },
+  {
+    "id": "biologie-in-beweging-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Celdeling en placenta in beweging",
+    "omschrijving": "Je ziet een celdeling nu als één doorlopende beweging. In de placenta volg je zuurstof en voedingsstoffen van moeder naar kind, en in de darmvlokken zie je dat vetten een andere weg nemen dan suikers.",
+    "onderdeel": "Biologie-labs",
+    "url": null
+  },
+  {
     "id": "techniek-turbines-perslucht-20261224",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",
     "type": "opgelost",
     "titel": "Turbines, stoom en perslucht van binnen",
-    "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger.",
+    "omschrijving": "Je ziet nu hoe schoepen in een turbine draaien, hoe stoom in een condensor water wordt en hoe kleppen in een compressor open en dicht gaan. Bij perslucht volg je vuil en water door het filter, de waterafscheider en de droger. Verder: Techniek van binnen bekeken; Energie, installaties en motoren van binnen; Storingen zien in het beeld; Krachten zien bij robotgrijper en elektrische auto; Koppeling intrappen en meekijken.",
     "onderdeel": "Techniek-labs",
+    "url": null
+  },
+  {
+    "id": "aardrijkskunde-ho-animaties-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Aardrijkskunde en hoger onderwijs: beelden die meer laten zien",
+    "omschrijving": "Je ziet nu een pakketje lucht over de berg trekken, een rivier die in de buitenbocht sneller stroomt en een gletsjer die stenen meeneemt. In Spectroscopie trilt de binding die bij een IR-band hoort.",
+    "onderdeel": "Verdieping, Weerlab en hoger onderwijs",
     "url": null
   },
   {
@@ -920,6 +2060,26 @@
     "url": null
   },
   {
+    "id": "biologie-beeldfouten-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Kleppen, nieren en bladgroen",
+    "omschrijving": "Een lekkende hartklep zie je nu alleen links. Zonder voorurine staat het nierbuisje stil en zonder licht is er geen lichtpijl. Verder: in meer biologielabs zie je het proces zelf bewegen, zoals de gaswisseling en de impuls over een zenuwcel.",
+    "onderdeel": "Biologielabs",
+    "url": null
+  },
+  {
+    "id": "techniek-stromingen-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Volg lucht, olie en warmte door de machine",
+    "omschrijving": "Vernieuwde beelden van onder meer de schroefcompressor, cardankoppeling, stappenmotor, centrifuge, warmtepomp, tweetakt en viercilinder.",
+    "onderdeel": "Technieklabs stromingen",
+    "url": null
+  },
+  {
     "id": "techniek-mechanismen-20261224",
     "publicatiedatum": "2026-12-24",
     "vak": "techniek",
@@ -927,6 +2087,26 @@
     "titel": "Stap voor stap zien hoe het werkt",
     "omschrijving": "Nieuwe, kloppende beelden van onder meer spuitgieten, plaatbewerking, 3D-printen, de vleugel, de robotarm en het stuurhuis.",
     "onderdeel": "Technieklabs mechanismen",
+    "url": null
+  },
+  {
+    "id": "techniek-beeldfouten-energie-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kloppende beelden in nog eens twaalf technieklabs",
+    "omschrijving": "Onder meer de hydraulische krik, de accu, de airco, de versnellingsbak en de drukmeters laten nu zien wat er echt gebeurt.",
+    "onderdeel": "Technieklabs energie en installaties",
+    "url": null
+  },
+  {
+    "id": "techniek-beeldfouten-mobiliteit-20261224",
+    "publicatiedatum": "2026-12-24",
+    "vak": "techniek",
+    "type": "opgelost",
+    "titel": "Kloppende beelden in tien technieklabs",
+    "omschrijving": "Onder meer de fietsketting, de scheepsschroef, de spoorwissel, de boor en de lasstroom bewegen nu zoals in het echt. Verder: in veel andere technieklabs bewegen nu ook de onderdelen waar het om gaat, zoals de versnellingsbak en de regelklep.",
+    "onderdeel": "Technieklabs",
     "url": null
   },
   {
@@ -1018,6 +2198,26 @@
     "omschrijving": "Verander diameter, druk en klepstand. Volg stromend water, een drukgolf of de verdeling over twee leidingen.",
     "onderdeel": "Pompen",
     "url": "techniek/pompenlab/#bernoulli/vrij"
+  },
+  {
+    "id": "sessie25-fabricage",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Snijden, verbinden en warmtebehandeling in Fabricagelab",
+    "omschrijving": "Open de waterstraalpomp en de snijkop. Vergelijk snijbranden, plasma en laser, vorm een sluitkop en kijk hoe staal verandert door warmtebehandeling.",
+    "onderdeel": "Gieten, vormen en 3D-printen",
+    "url": "techniek/fabricagelab/"
+  },
+  {
+    "id": "sessie25-lassen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Lassen van dichtbij: vier processen en zes inspectieproeven",
+    "omschrijving": "Bekijk een smeltbad terwijl de naad ontstaat. Vergelijk praktijkfoto’s, noteer je bevindingen en volg een geluidspuls met een meetgrafiek.",
+    "onderdeel": "Lassen",
+    "url": "techniek/laslab/"
   },
   {
     "id": "kringlopen",
@@ -1170,6 +2370,16 @@
     "url": "aardrijkskunde/de-stad/index.html"
   },
   {
+    "id": "fiets-derailleur-uitleg",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Fiets: wat doen de derailleur en de kooi?",
+    "omschrijving": "De uitleg bij de derailleurversnellingen heeft nu zeven stappen, met een tekening en een foto. Je leest wat een kransje is, hoe de derailleur schakelt en waarom de kooi de ketting strak houdt.",
+    "onderdeel": "Fiets",
+    "url": "techniek/fietstechnieklab/"
+  },
+  {
     "id": "hormonen",
     "publicatiedatum": "2026-12-23",
     "vak": "biologie",
@@ -1210,12 +2420,102 @@
     "url": "nederlands/taal-herkennen/index.html"
   },
   {
+    "id": "krachtpijlen-op-schaal-3d",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachtpijlen op schaal in 3D",
+    "omschrijving": "Ook in de 3D-weergave van Hefbomen en katrollen en Krachten tekenen zie je nu aan een lijntje hoeveel newton een pijl voorstelt.",
+    "onderdeel": "Krachten in 3D",
+    "url": "natuurkunde/hefbomen-katrollen.html"
+  },
+  {
+    "id": "amfolyten-labstijl",
+    "publicatiedatum": "2026-12-23",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Amfolyten: zie de H⁺ overspringen",
+    "omschrijving": "Kies uit negen amfolyten en zie hoe een H⁺ van het ene naar het andere deeltje gaat. Elke amfolyt heeft nu een uitleg in zeven stappen. Het leerpad heeft acht stappen, met nieuwe casussen over sulfiet in wijn en het aminozuur glycine.",
+    "onderdeel": "Amfolyten",
+    "url": "scheikunde/amfolyten/"
+  },
+  {
+    "id": "natuurkunde-telefoon-vraag-vrij",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Natuurkunde op de telefoon: de vraag blijft in beeld",
+    "omschrijving": "Bij Energie en vermogen, Warmte, Drijven en Lenzen valt het beeld niet meer over de vraag. Bij Bruggen en constructies staat de pauzeknop nu naast de tekening.",
+    "onderdeel": "Natuurkunde op de telefoon",
+    "url": null
+  },
+  {
+    "id": "krachtpijlen-op-schaal-presentatie",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Presentatie Krachten: schaal bij de pijlen",
+    "omschrijving": "In de presentatie over krachten staat nu bij elke figuur met newton een lijntje dat de schaal geeft.",
+    "onderdeel": "Presentatie Krachten",
+    "url": "presentatielab/index.html"
+  },
+  {
+    "id": "krachtpijlen-op-schaal-techniek",
+    "publicatiedatum": "2026-12-23",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Krachtpijlen op schaal bij Techniek",
+    "omschrijving": "Bij onder meer kranen, bruggen, schepen en de fiets zie je nu aan de lengte van een pijl hoe groot de kracht is. Het lijntje in de tekening geeft de schaal.",
+    "onderdeel": "Krachten in de techniek",
+    "url": "techniek/hijstechnieklab/index.html"
+  },
+  {
+    "id": "krachtpijlen-op-schaal",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachtpijlen op schaal",
+    "omschrijving": "In de natuurkundelabs met krachten staat nu een lijntje met het aantal newton. Zo kun je aan de lengte van een pijl zien hoe groot de kracht is.",
+    "onderdeel": "Krachten",
+    "url": "natuurkunde/kracht-en-beweging/index.html"
+  },
+  {
+    "id": "elektromotoren-nask-route",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Elektromotoren: korte route voor NaSk",
+    "omschrijving": "Via Natuurkunde open je nu een korte route over de gelijkstroommotor: vrij proberen, zeven stappen uitleg en drie oefenonderdelen. De zuidpool is groen, net als bij Magnetisme.",
+    "onderdeel": "Elektromotoren",
+    "url": "techniek/elektromotorlab/?route=nask"
+  },
+  {
+    "id": "deeltjeslab-kernbeeld",
+    "publicatiedatum": "2026-12-23",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Atomen en ionen: van stof naar kern",
+    "omschrijving": "Zoom in Vrij proberen in van een stof naar één atoom en de kern. Kies een element en vergelijk hoeveel protonen, neutronen en elektronen het heeft.",
+    "onderdeel": "Atomen en ionen",
+    "url": "scheikunde/deeltjeslab.html"
+  },
+  {
+    "id": "nask-start-oplossen",
+    "publicatiedatum": "2026-12-23",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Starten met NaSk: suiker oplossen",
+    "omschrijving": "Bekijk wat er met de deeltjes gebeurt als suiker oplost in water. Beslis daarna zelf: is het nog dezelfde stof of een nieuwe stof?",
+    "onderdeel": "Starten met NaSk",
+    "url": "natuurkunde/nask-startlab/index.html"
+  },
+  {
     "id": "toetslab-aardrijkskunde-klas2",
     "publicatiedatum": "2026-12-23",
     "vak": "toetslab",
     "type": "nieuw",
     "titel": "Oefentoetsen aardrijkskunde klas 1 en 2",
-    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit.",
+    "omschrijving": "Test jezelf met zes nieuwe oefentoetsen: kaarten lezen, hoe Nederland ontstond, hoogwater, zeestromen, voetafdruk en energietransitie. Elk lab heeft nu ook de knop Zo leer je dit. Verder: de officiële gevarensymbolen, scherp op elk scherm; een oefentoets downloaden in Word.",
     "onderdeel": "Oefentoetsen",
     "url": "toetslab/toetslab.html"
   },
@@ -1280,6 +2580,16 @@
     "url": "examentrainer/index.html"
   },
   {
+    "id": "nevelvat-positron-geiger-marsden",
+    "publicatiedatum": "2026-12-22",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Nevelvatfilm, eerste positron en de proef van Geiger en Marsden",
+    "omschrijving": "In Kern- en deeltjesprocessen zie je nu een film van alfasporen in een nevelvat en de foto van het eerste positron uit 1932, met vragen. Bij de atoommodellen in Natuurwetten en modellen zie je hoe de opstelling van Geiger en Marsden eruitzag.",
+    "onderdeel": "Kern- en deeltjesprocessen",
+    "url": "natuurkunde/kern-deeltjesprocessen/index.html"
+  },
+  {
     "id": "verbranding-droge-lucht-en-co",
     "publicatiedatum": "2026-12-22",
     "vak": "scheikunde",
@@ -1288,6 +2598,16 @@
     "omschrijving": "De luchtbalk telt nu op tot 100%. Je ziet dat CO₂ al bij de overige gassen hoort en leert dat je koolstofmonoxide niet betrouwbaar aan vlamkleur kunt herkennen.",
     "onderdeel": "Verbranden en blussen",
     "url": "scheikunde/verbranding/"
+  },
+  {
+    "id": "gravitatie-relativiteit-echte-beelden",
+    "publicatiedatum": "2026-12-22",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Echte beelden bij Gravitatie en Relativiteit",
+    "omschrijving": "Bij Gravitatie zie je nu een foto van het ISS en van komeet 67P vlak na zijn dichtste nadering tot de zon. Bij Relativiteit zie je de opstelling en de meting uit het originele artikel van Michelson en Morley (1887).",
+    "onderdeel": "Relativiteit",
+    "url": "natuurkunde/relativiteit/index.html"
   },
   {
     "id": "reactiesnelheid-oppervlak-temperatuur",
@@ -1390,6 +2710,116 @@
     "url": "techniek/procesindustrielab/"
   },
   {
+    "id": "toetslab-natuurkunde-vwo",
+    "publicatiedatum": "2026-12-21",
+    "vak": "toetslab",
+    "type": "nieuw",
+    "titel": "Oefentoetsen bij vijf natuurkundelabs",
+    "omschrijving": "Natuurwetten en modellen, Impuls en botsingen, Energiebanden, Kern- en deeltjesprocessen en Relativiteit hebben nu een oefentoets en een knop Zo leer je dit.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
+    "id": "bronnen-reclame-oefenadvertentie",
+    "publicatiedatum": "2026-12-21",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Bekijk een reclame met een feit en een claim",
+    "omschrijving": "Op de verzonnen Zoemr-advertentie zie je welke informatie je kunt nameten en welke zin vooral wil overtuigen.",
+    "onderdeel": "Bronnen en reclame",
+    "url": "nederlands/spelling/bronnen-en-reclame.html"
+  },
+  {
+    "id": "osmose-dikke-pijl",
+    "publicatiedatum": "2026-12-21",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Osmose: de dikke pijl laat zien waar het water heen gaat",
+    "omschrijving": "In de uitleg zie je nu het moment waarop het water nog stroomt. De dikke pijl wijst naar binnen in zoet water en naar buiten in zout water. Een nieuwe stap laat zien dat de pijlen na een tijdje even dik zijn.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "relativiteit",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Relativiteit",
+    "omschrijving": "Zie een bewegende lichtklok langzamer tikken, laat muonen door de atmosfeer vallen en lees ruimtetijddiagrammen af. Voor vwo.",
+    "onderdeel": "Relativiteit",
+    "url": "natuurkunde/relativiteit/index.html"
+  },
+  {
+    "id": "kern-en-deeltjesprocessen",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Kern- en deeltjesprocessen",
+    "omschrijving": "Bekijk sporen in een bellenvat, versnel deeltjes, reken met het massadefect en ontdek met behoudswetten en quarks welke deeltjesprocessen kunnen. Verder: Echte bellenvatfoto's van CERN.",
+    "onderdeel": "Kern- en deeltjesprocessen",
+    "url": "natuurkunde/kern-deeltjesprocessen/index.html"
+  },
+  {
+    "id": "vakken-per-groep",
+    "publicatiedatum": "2026-12-21",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Sneller vinden wat je zoekt",
+    "omschrijving": "Kies je een vak, dan staan de onderdelen in een paar duidelijke groepen, met knoppen om er meteen heen te springen. De filters staan nu onder Uitgebreid zoeken.",
+    "onderdeel": "Oefenlab",
+    "url": "index.html"
+  },
+  {
+    "id": "energiebanden-en-halfgeleiders",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Energiebanden en halfgeleiders",
+    "omschrijving": "Ontdek waarom metalen geleiden en diamant niet. Met NTC, LDR, zonnecel, led en het practicum Planck bepalen met leds.",
+    "onderdeel": "Energiebanden en halfgeleiders",
+    "url": "natuurkunde/energiebanden/index.html"
+  },
+  {
+    "id": "rekenen-met-formules-themablokken",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Rekenen met formules per thema",
+    "omschrijving": "Vind sneller het onderwerp dat je wilt oefenen. De oefeningen staan nu per thema bij elkaar, en snelheidsopgaven gebruiken afstanden en reistijden die passen bij de situatie.",
+    "onderdeel": "Rekenen met formules",
+    "url": "natuurkunde/rekenen-met-formules/"
+  },
+  {
+    "id": "impuls-en-botsingen",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Impuls en botsingen",
+    "omschrijving": "Laat karretjes botsen, kaats een bal tegen een muur en schiet in een ballistische slinger. Oefen met impulsbehoud, de stoot en elastische botsingen.",
+    "onderdeel": "Impuls en botsingen",
+    "url": "natuurkunde/impuls-botsingen/index.html"
+  },
+  {
+    "id": "natuurwetten-en-modellen",
+    "publicatiedatum": "2026-12-21",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Natuurwetten en modellen",
+    "omschrijving": "Oefen voor vwo met schaalwetten, grafieken rechtmaken, raaklijnen, behoudswetten en computermodellen in Coach of Excel. Met een modelbouwer en examenopgaven.",
+    "onderdeel": "Natuurwetten en modellen",
+    "url": "natuurkunde/natuurwetten-modellen/index.html"
+  },
+  {
+    "id": "tekstenbank-leerlingstart-1f",
+    "publicatiedatum": "2026-12-21",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Begin met korte teksten op 1F",
+    "omschrijving": "De Tekstenbank opent met een korte leesselectie. Met Toon alle teksten zie je weer de hele verzameling.",
+    "onderdeel": "Tekstenbank",
+    "url": "nederlands/tekstenbank/index.html"
+  },
+  {
     "id": "simmier-bij-biologie",
     "publicatiedatum": "2026-12-20",
     "vak": "biologie",
@@ -1398,6 +2828,66 @@
     "omschrijving": "Verzamel voedsel, graaf gangen en sticht nieuwe kolonies in huis en tuin. Met Snelle start heb je meteen een paar kolonies.",
     "onderdeel": "Simmier",
     "url": "biologie/simmier/index.html"
+  },
+  {
+    "id": "presentaties-complexe-getallen",
+    "publicatiedatum": "2026-12-19",
+    "vak": "presentatielab",
+    "type": "nieuw",
+    "titel": "Presentaties over complexe getallen",
+    "omschrijving": "Vier nieuwe presentaties voor de klas: van i × i = −1 tot de abc-formule met complexe oplossingen, met klasvragen en tekeningen.",
+    "onderdeel": "Presentaties",
+    "url": "presentatielab/index.html"
+  },
+  {
+    "id": "complexe-vergelijkingen-nieuw",
+    "publicatiedatum": "2026-12-19",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Vergelijkingen met complexe oplossingen",
+    "omschrijving": "De abc-formule als de discriminant negatief is. Zie hoe de oplossingen boven en onder de top van de parabool verschijnen.",
+    "onderdeel": "Vergelijkingen met complexe oplossingen",
+    "url": "wiskunde/complexe-vergelijkingen.html"
+  },
+  {
+    "id": "poolvorm-euler-nieuw",
+    "publicatiedatum": "2026-12-19",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Poolvorm en Euler",
+    "omschrijving": "Schrijf complexe getallen als r · e^(iφ), ontdek waarom e^(iπ) = −1 en vind alle wortels van zⁿ = w als regelmatige veelhoek.",
+    "onderdeel": "Poolvorm en Euler",
+    "url": "wiskunde/poolvorm-euler.html"
+  },
+  {
+    "id": "complexe-getallen-nieuw",
+    "publicatiedatum": "2026-12-19",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Rekenen met complexe getallen",
+    "omschrijving": "Optellen, vermenigvuldigen en delen met a + bi, en de modulus en het argument. Zie in het vlak dat vermenigvuldigen hoeken optelt.",
+    "onderdeel": "Rekenen met complexe getallen",
+    "url": "wiskunde/complexe-getallen.html"
+  },
+  {
+    "id": "imaginaire-getallen-nieuw",
+    "publicatiedatum": "2026-12-19",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Imaginaire getallen",
+    "omschrijving": "Waarom is i × i = −1? Zie hoe vermenigvuldigen de getallenlijn rekt en draait, en reken met punten a + bi. Verder: Zie de getallenlijn rekken en draaien.",
+    "onderdeel": "Imaginaire getallen",
+    "url": "wiskunde/imaginaire-getallen.html"
+  },
+  {
+    "id": "gereedschap-en-machines-nieuw",
+    "publicatiedatum": "2026-12-19",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Gereedschap en machines",
+    "omschrijving": "Nieuw lab voor de onderbouw: herken en kies gereedschap, zet de werkvolgorde goed en zoek de gevaren in de werkplaats. Met zeven machines uit het technieklokaal en een oefentoets.",
+    "onderdeel": "Gereedschap en machines",
+    "url": "techniek/gereedschap/index.html"
   },
   {
     "id": "zetels-verdelen-voorkeursdrempel",
@@ -1585,7 +3075,7 @@
     "vak": "techniek",
     "type": "verbeterd",
     "titel": "Meet aan een lager en een vliegwiel",
-    "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken.",
+    "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken. Verder: Bekijk een kogellager en een cardankoppeling.",
     "onderdeel": "Lagers, koppelingen en mechanismen",
     "url": "techniek/mechanismenlab/"
   },
@@ -1615,7 +3105,7 @@
     "vak": "techniek",
     "type": "verbeterd",
     "titel": "Vind de storing in een filterpers",
-    "omschrijving": "Kies een meting, herstel de filterpers en controleer het debiet. Op je telefoon staan de namen van de onderdelen bij de nummers uit de tekening.",
+    "omschrijving": "Kies een meting, herstel de filterpers en controleer het debiet. Op je telefoon staan de namen van de onderdelen bij de nummers uit de tekening. Verder: Bekijk echte destillatiekolommen.",
     "onderdeel": "Procestechniek",
     "url": "techniek/procesindustrielab/"
   },
@@ -1628,6 +3118,46 @@
     "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
     "onderdeel": "Techniek",
     "url": null
+  },
+  {
+    "id": "ecosystemen-voedselketen-in-drie-beelden",
+    "publicatiedatum": "2026-12-18",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Volg de voedselketen in het bos",
+    "omschrijving": "Bekijk in drie stappen hoe energie van de eik via de rups naar de koolmees gaat.",
+    "onderdeel": "Ecosystemen",
+    "url": "biologie/ecosysteemlab.html"
+  },
+  {
+    "id": "kernsplijting-kernfusie-nieuw",
+    "publicatiedatum": "2026-12-18",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Kernsplijting en kernfusie",
+    "omschrijving": "Start een kettingreactie en regel hem met regelstaven. Ontdek hoe een kerncentrale werkt, waar kernafval blijft en waarom de zon schijnt. Op havo en vwo met bindingsenergie, op vwo met E = Δm·c².",
+    "onderdeel": "Kernsplijting en kernfusie",
+    "url": "natuurkunde/kernsplijting-kernfusie/index.html"
+  },
+  {
+    "id": "radioactief-verval-nieuw",
+    "publicatiedatum": "2026-12-18",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Radioactief verval",
+    "omschrijving": "Laat kernen vervallen en volg een vervalreeks tot een stabiele kern. Oefen vervalvergelijkingen, halveringstijd, activiteit, halveringsdikte en dosis, en op vwo de energie bij verval. Verder: een vmbo-niveau, toepassingen en een GM-teller; oefentoetsen bij Periodiek systeem, Radioactief verval en Kernsplijting.",
+    "onderdeel": "Radioactief verval",
+    "url": "natuurkunde/radioactief-verval/index.html"
+  },
+  {
+    "id": "periodiek-systeem-nieuw",
+    "publicatiedatum": "2026-12-18",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Periodiek systeem, ontstaan en grenzen",
+    "omschrijving": "Hoe Mendelejev lege vakjes voorspelde, waarom kernen na lood radioactief zijn en hoe onderzoekers naar element 119 zoeken. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen. Verder: isotopen en trends.",
+    "onderdeel": "Periodiek systeem: ontstaan en grenzen",
+    "url": "scheikunde/periodiek-systeem/index.html"
   },
   {
     "id": "dichtheid-smal-scherm",
@@ -1665,7 +3195,7 @@
     "vak": "techniek",
     "type": "verbeterd",
     "titel": "Lees druk en temperatuur af bij de stoomketel",
-    "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak.",
+    "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak. Verder: op je telefoon staan de ketelwaarden in gewone tekst onder de machine.",
     "onderdeel": "Stoom en warmte",
     "url": "techniek/stoomlab/"
   },
@@ -1698,6 +3228,16 @@
     "omschrijving": "Zoom in op de maag. Vergelijk een echte microscoopfoto met de tekening en herken de kuiltjes en celkernen.",
     "onderdeel": "Cellen",
     "url": "biologie/cellen/cellenlab.html"
+  },
+  {
+    "id": "onderzoeken-schatten",
+    "publicatiedatum": "2026-12-18",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Onderzoeken: schat eerst",
+    "omschrijving": "Hoeveel rijstkorrels kan een heliumballon laten zweven? Schat het eerst en vergelijk je schatting. Bekijk daarna een foto van de echte proef in de klas.",
+    "onderdeel": "Onderzoeken",
+    "url": "natuurkunde/onderzoeken/index.html"
   },
   {
     "id": "wereldcijferslab-laadherstel",

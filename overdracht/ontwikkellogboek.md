@@ -28,6 +28,8 @@ Herhaal `--id` alleen voor bewust gekozen berichten met dezelfde bewezen dag; dr
 
 Verwijder `--alleen-controleren` pas als de publicatiedag is vastgesteld. Commit de bevestigde bron en gegenereerde JSON samen in één administratieve PR. Het openbare bericht gaat met de volgende normale publicatie mee; de geregistreerde datum blijft die van de eerste publicatie van de inhoud. Publicatiedatums van al bevestigde berichten blijven ongewijzigd.
 
+Voeg je concepten samen in één bericht, haal de samengevoegde concepten dan uit `overdracht/logboek.json`. Noem hun ID's bij `publicatiebewijs` ("Samengevoegd met …"). Zo laat het aantal concepten zien wat echt nog openstaat.
+
 Is de oorspronkelijke live commit inmiddels vervangen? Gebruik dan de gekoppelde historische geslaagde publicatierun of andere bewaarde live verificatie **én** controleer dat de wijziging nog online staat; leg het specifieke historische bewijs vast bij de administratieve wijziging. Vul geen historische datum in op basis van alleen een latere live versie. Laat het bericht concept zolang de datum niet bewezen is. Bij een terugzetactie naar een pakket van vóór het logboek blijven extra bestanden in Plesk staan. Ruim de map `wat-is-er-nieuw/` dan op als het logboek van die versie moet verdwijnen.
 
 ## Historische vulling
