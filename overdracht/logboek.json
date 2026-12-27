@@ -14113,5 +14113,24 @@
       "aardrijkskunde/klimaattop/app.js",
       "aardrijkskunde/klimaattop/beeld/top-akkoord.webp"
     ]
+  },
+  {
+    "id": "proefjes-uitleg-veiligheid",
+    "publicatiedatum": null,
+    "titel": "Proefjes: uitleg en veiligheid nagekeken",
+    "omschrijving": "Alle 38 proefjes zijn opnieuw nagelezen. De uitleg over de möbiusband klopt nu, en bij magneten, soda en spiritus staat een betere waarschuwing.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2598
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js"
+    ]
   }
 ]
