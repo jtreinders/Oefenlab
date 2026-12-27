@@ -1,5 +1,75 @@
 [
   {
+    "id": "hormonen-signalen",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Hormonen: cyclus en signalen",
+    "omschrijving": "Volg de cyclus als regelkring en zie waardoor remming omslaat in een LH-piek. Bekijk ook een G-eiwit, een wond, gastrine en secretine, trek en een botcel stap voor stap.",
+    "onderdeel": "Hormonen en regelkringen",
+    "url": "biologie/hormonen/index.html"
+  },
+  {
+    "id": "afweer-ziekmakers",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Afweer: hoe word je ziek?",
+    "omschrijving": "Volg een cholerabacterie, twee virussen, de malariaparasiet en voetschimmel stap voor stap in je lichaam. Zie ook hoe je huid zich vernieuwt en hoe pigment beschermt tegen uv.",
+    "onderdeel": "Afweer",
+    "url": "biologie/afweer/index.html"
+  },
+  {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "onderdeel": "Zintuigen",
+    "url": "biologie/zintuigen/index.html"
+  },
+  {
+    "id": "zenuwstelsel-beloning",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Zenuwstelsel: het beloningscentrum",
+    "omschrijving": "Volg wat er in je hersenen gebeurt als je mooie muziek hoort: van gehoorcentrum tot dopamine in het beloningscentrum.",
+    "onderdeel": "Zenuwstelsel en reflexen",
+    "url": "biologie/zenuwstelsel/index.html"
+  },
+  {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "onderdeel": "Kringlopen en omslagpunten",
+    "url": "biologie/kringlopen/index.html"
+  },
+  {
+    "id": "vertering-ijzer",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Vertering: ijzer en zuur",
+    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
+    "onderdeel": "Vertering, opname en lever",
+    "url": "biologie/vertering/index.html"
+  },
+  {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": "2026-12-27",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "onderdeel": "Haarvaten, lymfe en stolling",
+    "url": "biologie/haarvaten/index.html"
+  },
+  {
     "id": "frans-teksten-door-de-eeuwen",
     "publicatiedatum": "2026-12-26",
     "vak": "frans",
