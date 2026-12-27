@@ -262,8 +262,8 @@ export const proeven = {
     solve(a, f) {
       const r = onbalans(a), s = r.sample(f);
       return { ...r, ...s, currents: [...s.i, s.neutral],
-        readings: [meter('Nulstroom', r.iN, 'A eff.'), meter('Sterpuntverschuiving', r.shift, 'V eff.'),
-          ...r.currents.map((i, n) => meter(`L${n + 1} · effectief`, i, 'A')), ...s.u.map((u, n) => meter(`L${n + 1} · takspanning nu`, u, 'V'))],
+        readings: [meter('Nulstroom', r.iN, 'A eff.'), meter('Sterpuntverschuiving', r.shift ?? 'Ongedefinieerd', r.shift === null ? '' : 'V eff.'),
+          ...r.currents.map((i, n) => meter(`L${n + 1} · effectief`, i, 'A')), ...s.u.map((u, n) => meter(`L${n + 1} · takspanning nu`, u ?? 'Ongedefinieerd', u === null ? '' : 'V'))],
         graphs: [{ ...sweep('Tijd', 'ms', 0, 20, [
           ...[0, 1, 2].map(n => series(`L${n + 1}`, 'A', x => r.sample(x / 20).i[n])),
           series('Nulleider', 'A', x => r.sample(x / 20).neutral),

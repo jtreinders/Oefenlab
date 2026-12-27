@@ -84,6 +84,10 @@ def main():
                     capture(page, f"{topic}-{width}-nulleider-los")
                     page.locator("#veld-neutral").select_option("vast")
                     expect(page.locator("#metingen")).to_contain_text("2,887 A eff.")
+                    page.locator("#veld-neutral").select_option("los")
+                    for key in ("r1", "r2", "r3"):
+                        set_range(page, key, 0)
+                    expect(page.locator("#metingen")).to_contain_text("Ongedefinieerd")
                 if topic in ("diode", "led", "emc", "opamp", "filters", "bjt", "mazen"):
                     capture(page, f"{topic}-{width}")
                 page.get_by_role("tab", name="Uitleg").click()

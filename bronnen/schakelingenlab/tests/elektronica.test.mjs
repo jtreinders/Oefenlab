@@ -140,6 +140,10 @@ test('nulleider en zwevend sterpunt sluiten de knoopwet, inclusief nul of één 
   near(loaded.iN, 400 / Math.sqrt(3) / 80);
   const open = onbalans({ ...a, neutral: 'los', r1: 40 });
   near(open.shift, (400 / Math.sqrt(3)) / 4);
+  const allOpen = onbalans({ ...a, neutral: 'los', r1: 0, r2: 0, r3: 0 });
+  assert.equal(allOpen.shift, null);
+  assert.deepEqual(allOpen.sample(.25).u, [null, null, null]);
+  assert.deepEqual(allOpen.sample(.25).i, [0, 0, 0]);
   for (const fraction of [0, .13, .32, .91]) {
     const w = loaded.sample(fraction);
     near(w.neutral, w.i.reduce((total, current) => total + current, 0));
