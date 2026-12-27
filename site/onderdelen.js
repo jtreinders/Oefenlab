@@ -227,6 +227,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/vulkanen/index.html"
   },
   {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Zuid-Amerika",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zet El Niño aan, boor naar koper, regeer een grondstoffenland en bescherm een dorp.", zoektekst: "Andes, Amazone, El Niño, hoogtezones, vlakke subductie, koper, lithium, aardolie, grondstoffenvloek, Gini en Lorenzcurve, favela, ontbossing, Mercosur, cliëntelisme, natuurrampen en hazard management.",
+    plaatje: "img/zuid-amerika.jpg",
+    bestand: "aardrijkskunde/zuid-amerika/index.html"
+  },
+  {
     vak: "aardrijkskunde", onderwerp: "landschappen",
     titel: "Landschapszones en landdegradatie",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
