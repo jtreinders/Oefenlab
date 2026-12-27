@@ -33,7 +33,16 @@ export const HULP={
 <p>Heb je aan het eind toch een concentratie nodig, dan deel je door het <b>totale</b> volume: wat er in de erlenmeyer zat plus wat er uit de buret kwam.</p>`,
     voorkennis: [{ stap: 'ti-proef', tekst: 'Stap: De proef', waarom: 'Daar staat hoe je van mL naar mmol rekent.' }]
   },
-  'ti-ph': { geen: 'Twijfel over de afronding in de berekening ligt bij JT (#2465).' },
+  'ti-ph': {
+    snap: `<p>Bedenk eerst wat je verwacht. Is er meer base dan zuur, dan ligt de pH <b>boven</b> pKz. Reken daarna. Een voorbeeld met andere getallen: 3,20 mmol zuur en 1,60 mmol base.</p>
+<ol><li>Er is meer zuur dan base. De pH moet dus onder 4,76 uitkomen.</li><li>De breuk is zuur gedeeld door base: 3,20 / 1,60 = 2,00.</li><li>[H₃O⁺] = 10⁻⁴·⁷⁶ × 2,00 = 3,5 × 10⁻⁵ mol/L.</li><li>pH = −log(3,5 × 10⁻⁵) = 4,46. Dat klopt met stap 1.</li></ol>
+<p>Kom je aan de verkeerde kant van 4,76 uit, dan heb je de breuk omgedraaid.</p>`,
+    meer: `<p>Waarom mag je mmol gebruiken in plaats van mol/L? Beide deeltjes zitten in hetzelfde volume V.</p>
+<p class="uh-som">[HZ] / [Z⁻] = (n(HZ) / V) / (n(Z⁻) / V) = n(HZ) / n(Z⁻)</p>
+<p>V valt weg. De pH van een buffer verandert daarom bijna niet als je er water bij doet.</p>
+<p>Waarom 10⁻⁴·⁷⁶ en niet 1,7 × 10⁻⁵? Het tweede getal is afgerond. Reken je daarmee verder, dan kan de laatste decimaal van de pH verschuiven. Rond pas af bij het antwoord.</p>`,
+    voorkennis: [{ stap: 'ti-mmol', tekst: 'Stap: Tel in mmol', waarom: 'Daar reken je de hoeveelheden zuur en base uit.' }]
+  },
   'ti-zone': {
     snap: `<p>De pH hangt af van de logaritme van de verhouding. Een logaritme groeit langzaam. Kijk hoeveel de pH boven pKz komt:</p>
 <div class="tabelvak"><table><thead><tr><th>base : zuur</th><th>pH boven pKz</th></tr></thead><tbody>

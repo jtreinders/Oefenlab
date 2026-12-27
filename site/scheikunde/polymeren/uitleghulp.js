@@ -30,7 +30,20 @@ export const HULP = {
 <p>Kleine esters ruiken sterk. Dat komt door hun bouw. Een ester heeft geen OH-groep meer. De moleculen kunnen onderling dus geen waterstofbruggen vormen. Ze laten elkaar makkelijk los en verdampen snel. Het zuur waar de ester van komt, houdt zijn moleculen veel beter vast en heeft een hoger kookpunt.</p>`,
     voorkennis: [{ naar: '../naamgeving/index.html', tekst: 'Organische naamgeving', waarom: 'Daar oefen je de stamnamen en uitgangen.' }]
   },
-  'p-hydrolyse': { geen: 'Twijfel over "een zuur of base helpt als katalysator" ligt bij JT (#2465).' },
+  'p-hydrolyse': {
+    snap: `<p>Water splitst in twee stukken: <b>H</b> en <b>OH</b>. Elk deel van de ester krijgt er één. Een voorbeeld: propylbutanoaat.</p>
+<p class="uh-som">C₃H₇–CO–O–C₃H₇ + H–OH → C₃H₇–CO–OH + H–O–C₃H₇</p>
+<ol><li>Zoek de C met de dubbel gebonden O.</li><li>Knip tussen die C en de O ernaast.</li><li>Zet OH aan de C=O. Dat is het zuur: butaanzuur.</li><li>Zet H aan de losse O. Dat is het alkanol: propaan-1-ol.</li></ol>
+<p>Knip je aan de andere kant van de O, dan klopt de C=O-kant niet meer met de naam van het zuur.</p>`,
+    meer: `<p>Een katalysator krijg je aan het eind terug. Kijk of dat zo is:</p>
+<div class="tabelvak"><table><thead><tr><th></th><th>met H⁺</th><th>met OH⁻</th></tr></thead><tbody>
+<tr><td>wat ontstaat er?</td><td>zuur + alkanol</td><td>zuurrestion + alkanol</td></tr>
+<tr><td>krijg je het terug?</td><td>ja</td><td>nee</td></tr>
+<tr><td>afloop</td><td>evenwicht</td><td>loopt af</td></tr></tbody></table></div>
+<p class="uh-som">C₃H₇COOC₃H₇ + OH⁻ → C₃H₇COO⁻ + C₃H₇OH</p>
+<p>OH⁻ is een sterke base en neemt de H⁺ van het zuur over. Het zuurrestion dat overblijft, reageert niet terug met het alkanol. Daarom loopt de reactie met base helemaal af. Zo maakt men zeep uit vet.</p>`,
+    voorkennis: [{ stap: 'p-naam', tekst: 'Stap: De naam van een ester', waarom: 'Daar zoek je de plek waar je knipt.' }]
+  },
   'p-polymeren': {
     snap: `<p>Denk aan een kralenketting. Eén kraal is het <b>monomeer</b>. De ketting is het <b>polymeer</b>. De <b>herhalingseenheid</b> is het stukje dat je steeds opnieuw ziet.</p>
 <p>Niemand tekent duizenden kralen. Je tekent er één, tussen haken, met een n. Die n betekent: dit stuk komt n keer achter elkaar.</p>
