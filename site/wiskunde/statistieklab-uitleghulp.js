@@ -81,7 +81,7 @@
       meer: `<p>Waarom begin je bij 0? Met een andere as kun je mensen <b>voor de gek houden</b>, zonder één getal te veranderen. Begint de as ergens halverwege, dan zie je van elke staaf alleen het <b>topje</b>. Een klein verschil lijkt dan heel groot.</p>${anim('st-as')}`
     },
     'staaf-staven': { geen: BEELD }, 'staaf-af': { geen: BEELD },
-    'histo-turven': { geen: BEELD }, 'histo-frequentie': { geen: NOEMT }, 'histo-histogram': { geen: WACHT },
+    'histo-turven': { geen: BEELD }, 'histo-frequentie': { geen: NOEMT }, 'histo-histogram': { snap: '<p>Waarom staan de staven nu tegen elkaar? Bij een staafdiagram staan er <b>losse soorten</b> op de as: hond, kat, vis. Daar zit ruimte tussen.</p><p>Bij een histogram staan er <b>getallen</b> op de as die op elkaar aansluiten. Na 0 tot 2 minuten komt meteen 2 tot 4 minuten. Er zit niets tussen, dus de staven raken elkaar.</p>' },
     'steel-wat': {
       snap: `<p>Zie de steel als een <b>kast met laden</b>. Elke la is voor één tiental. Je hoeft het tiental niet steeds opnieuw op te schrijven, want dat staat al op de la.</p>${anim('st-laden')}`
     },
