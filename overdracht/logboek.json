@@ -15505,5 +15505,25 @@
       "aardrijkskunde/voetafdruk/inhoud.js",
       "aardrijkskunde/voetafdruk/uitleghulp.js"
     ]
+  },
+  {
+    "id": "energietransitie-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Energietransitie: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over bronnen, het stroomnet, Groningen en geopolitiek. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/energietransitie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2446
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/energietransitie/inhoud.js",
+      "aardrijkskunde/energietransitie/uitleghulp.js"
+    ]
   }
 ]
