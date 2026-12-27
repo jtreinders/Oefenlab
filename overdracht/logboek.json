@@ -15485,5 +15485,25 @@
       "scheikunde/elektrochemielab/uitleghulp.js",
       "scheikunde/redox/uitleghulp.js"
     ]
+  },
+  {
+    "id": "voetafdruk-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Voetafdruk en verborgen water: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over biocapaciteit, soorten water en afwenteling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/voetafdruk/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2445
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/voetafdruk/inhoud.js",
+      "aardrijkskunde/voetafdruk/uitleghulp.js"
+    ]
   }
 ]
