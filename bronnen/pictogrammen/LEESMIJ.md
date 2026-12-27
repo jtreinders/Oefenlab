@@ -23,6 +23,13 @@ UNECE, de VN-organisatie achter GHS. De ISO-norm zelf is niet vrij; we gebruiken
 | ISO_7010_E011.svg | Oogspoelfles | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_E011.svg |
 | ISO_7010_F001.svg | Brandblusser | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_F001.svg |
 | ISO_7010_E002.svg | Nooduitgang (rechts), ISO 7010 E002; tekening MaxxL | 2026-04-03 | https://commons.wikimedia.org/wiki/File:ISO_7010_E002.svg |
+| ISO_7010_E003.svg | Eerste hulp; tekening MaxxL, bewerkt door AnonMoos | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_E003_-_First_aid_sign.svg |
+
+| Bestand in `png/` (360 × 360) | Betekenis | Opgehaald | Licentie op de bronpagina | Bron |
+|---|---|---|---|---|
+| ISO_7010_M013.png | Gelaatsbescherming verplicht | 2026-12-27 | publiek domein | https://commons.wikimedia.org/wiki/File:ISO_7010_M013.svg |
+| ISO_7010_E012.png | Veiligheidsdouche; tekening MaxxL | 2026-12-27 | publiek domein (officieel werk, § 5 UrhG) | https://commons.wikimedia.org/wiki/File:ISO_7010_E012.svg |
+| ISO_7010_F016.png | Blusdeken; tekening Clemenspool | 2026-12-27 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:ISO_7010_F016.svg |
 
 ## Waar ze staan
 
@@ -38,7 +45,7 @@ De borden van Gereedschap en machines hebben hun eigen map: `bronnen/gereedschap
 
 | Stoffen (alle negen GHS-symbolen en de borden) | `bronnen/stoffenlab/src/ghs.js`, daarna `python3 bronnen/stoffenlab/build.py` |
 
-**Borden in Stoffen (27-12-2026).** De zeven nieuwe ISO 7010-bestanden zijn op 27-12-2026 opgehaald via upload.wikimedia.org, uit dezelfde reeks als E002 en de borden van Gereedschap (publiek domein). De licentiepagina's konden die dag niet worden geopend door de limiet van Wikimedia (HTTP 429); controleer ze bij de volgende gelegenheid. Nog niet opgehaald (zelfde limiet): M013 (gelaatsbescherming), E003 (eerste hulp), E012 (veiligheidsdouche) en F016 (blusdeken). Die vier tonen nog de oude tekening. Zet het bestand in `svg/` en draai `bouw.py`; de koppeling staat al in `BORDEN_STOFFEN`.
+**Borden in Stoffen.** Alle twaalf borden komen van ISO 7010-tekeningen op Wikimedia Commons. Van M013, E012 en F016 weigerde Wikimedia de svg (HTTP 429). Daarvoor staat in `png/` een verkleinde versie van de png die Commons van hetzelfde bestand maakt. Zet je later de svg in `svg/`, dan gaat die voor. De licentie is op 28-12-2026 op de bronpagina gecontroleerd voor M013, P011, E003, E011, E012, F001 en F016. M004 is op 19-12-2026 gecontroleerd bij Gereedschap. Nog niet te openen (HTTP 429): M011, P002 en P003, uit dezelfde reeks.
 
 ## Bouwen
 
