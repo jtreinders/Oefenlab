@@ -64,6 +64,10 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Natuurkunde (uitrol #2276, ronde 4): Warmte, Magnetisme, Energie en vermogen, Bewegingsdiagrammen | `uitleghulp.js` in de map van het lab; de stappen staan in `WALK` in `index.html` (Bewegingsdiagrammen: `app.js`). In `controle.mjs` één regel `walk('Naam', 'pagina', 'hulpbestand')` |
 | Geluid | `site/natuurkunde/geluidlab-uitleghulp.js`; de stappen staan in `WALK` in `geluidlab.html` |
 | Druk | `site/natuurkunde/druk-uitleghulp.js`; de teksten staan in `lessons` in `druk.html` (vijf onderwerpen van vier stappen). `STAPPEN` in het hulpbestand geeft ze in dezelfde volgorde een ID. De knoppen komen in `#uitleghulp`, onder de theorie |
+| Krachten (uitrol #2276, ronde 8): Veren en krachtmeters | `site/natuurkunde/krachten/veren-uitleghulp.js`; de stappen staan met een `id` in `WALK` en `WALK_VWO`. De pagina is een gewoon script: een module onderaan geeft de teksten door met `VK.hulp(HULP)` |
+| Krachten tekenen (ronde 8) | `site/natuurkunde/krachten/krachten-tekenen-uitleghulp.js`. De uitleg is één blad met kopjes: onder elk stuk staat `<div data-hulp="…">`, de module onderaan de pagina vult die |
+| Krachten samenstellen, Hefbomen en katrollen (ronde 8) | `krachten/krachten-samenstellen-uitleghulp.js` en `hefbomen-uitleghulp.js` in `site/natuurkunde/`. Eén hulpblok per onderdeel, onder de theorie. Het voordoen in de tekening kiest zelf een opgave en heeft geen eigen knoppen. Hefbomen wordt gebouwd: pas `bronnen/hefbomen/hefbomen-work/` aan |
+| Kracht, beweging en energie, Remweg en veiligheid (ronde 8) | `kracht-en-beweging/uitleghulp.js` en `verkeerslab-uitleghulp.js` in `site/natuurkunde/`; de stappen staan in `WALK` in `app.js` en `verkeerslab-app.js` |
 | Osmose (uitrol #2276, ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/biologie/osmose/`; de id is het vierde veld van een stap in `inhoud.js`. Een les kan in twee niveaus staan: `gaNaarStap` in `osmose.js` zoekt eerst in het gekozen niveau |
 | Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
 | Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
@@ -101,6 +105,10 @@ gebruik in de hulp stoffen die daar niet in staan.
 
 Bouwt een lab de uitleg op met DOM-elementen in plaats van met een html-tekst (Quantummechanica), zet de uitvoer van
 `UitlegHulp.html(…)` dan in een eigen `<div>` tussen de staptekst en de knoppen *Vorige* en *Volgende*.
+
+Staat de uitleg op één blad met kopjes, of kies je er een onderwerp (Krachten tekenen, Krachten samenstellen, Hefbomen)? Zet dan de ID's in
+`STAPPEN` in het hulpbestand en gebruik in `controle.mjs` de regel `blad(…)`. Teken het hulpblok alleen opnieuw als het onderwerp wisselt:
+anders klapt open hulp dicht bij elke stap van het voordoen.
 
 Opent een lab bij het laden vanzelf *Vrij proberen* met het losse beginscript (Gravitatie), stuur dan bij het hervatten eerst
 `window.dispatchEvent(new Event('keydown'))`: het beginscript slaat zijn klik over zodra het een toets heeft gezien.

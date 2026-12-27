@@ -270,6 +270,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
           <div class="pickrow"><select id="uitlegSec"><option value="lijn">1. Op één lijn (nettokracht)</option><option value="kopstaart">2. Kop-staartmethode</option><option value="para">3. Parallellogram</option><option value="ontbind">4. Ontbinden</option><option value="examen">5. Examenopgaven</option><option value="gewicht" class="alleen-vwo">6. Gewicht en wrijving (vwo 3)</option></select></div>
         </div>
         <details id="samenvatting" open><summary>Samenvatting</summary><div class="theorie" id="uitlegTekst"></div></details>
+        <div id="uitlegHulp"></div>
         <h3>Stap voor stap</h3>
         <p>Klik op Afspelen. De uitleg loopt dan vanzelf van begin tot eind, en je kunt pauzeren. Liever in je eigen tempo? Klik op Stap voor stap.</p>
       </div>
@@ -1507,7 +1508,7 @@ function zichtbaarheid(){
   ['score','controleer','volgende','opnieuw'].forEach(function(id){$(id).hidden=!oef});
   $('ander').hidden=!uit;$('afspelen').hidden=!uit;
   if(vrij)['kloon0','kloon1','lijnknop','lijnweg'].forEach(function(id){$(id).hidden=true});
-  if(uit){$('uitlegKop').textContent=THEORIE[S.sec][0];$('uitlegTekst').innerHTML=THEORIE[S.sec][1]}
+  if(uit){$('uitlegKop').textContent=THEORIE[S.sec][0];$('uitlegTekst').innerHTML=THEORIE[S.sec][1];if(window.KS&&KS.hulp)KS.hulp(S.sec)}
   $('vrijSec').value=S.sec==='kopstaart'?'para':S.sec;$('uitlegSec').value=S.sec;
 }
 function zetModus(m,metHash){
@@ -1666,11 +1667,22 @@ kiesSec(startSec||'lijn',false);
 if(hs==='vrij'||hs==='uitleg')zetModus(hs,false);
 else if(startSec)startRonde(startSec,false);
 else oefStaat();
-window.KS={start:startRonde,ronde:function(){return RONDE},S:S,G:G,get R(){return R},get L(){return L},get K(){return K},set K(v){K=v;tekenKloon()},lijn:function(a,b){L.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,el:el('line',{'class':'werklijn',x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('lijnen'))})},controleer:controleer,nieuw:nieuw,modus:zetModus,kies:kiesKeuze,klopt:function(){var t=S.taak;if(t.soort==='redeneer')return S.keuze===t.goed;if(t.soort==='vwoReken')return invoerGoed();if(S.sec==='examen')return t.soort==='redeneer'?S.keuze===t.goed:((t.soort==='kabel'?t.lijnen.every(lijnGoed):t.lijnen.some(lijnGoed))&&pijlenGoed()&&invoerGoed());if(S.sec==='lijn')return S.sub==='reken'?(invoerGoed()&&S.richting===t.richting):(afst(R[0],t.O)<=6&&afst(R[0].tip(),t.doel[0])<=2);return (S.sec==='kopstaart'?kloonGoed():t.lijnen.every(lijnGoed))&&pijlenGoed()&&invoerGoed()},tekenGeo:tekenGeo};
+window.KS={sectie:kiesSec,niv:function(n){zetNiv(n,true)},start:startRonde,ronde:function(){return RONDE},S:S,G:G,get R(){return R},get L(){return L},get K(){return K},set K(v){K=v;tekenKloon()},lijn:function(a,b){L.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,el:el('line',{'class':'werklijn',x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('lijnen'))})},controleer:controleer,nieuw:nieuw,modus:zetModus,kies:kiesKeuze,klopt:function(){var t=S.taak;if(t.soort==='redeneer')return S.keuze===t.goed;if(t.soort==='vwoReken')return invoerGoed();if(S.sec==='examen')return t.soort==='redeneer'?S.keuze===t.goed:((t.soort==='kabel'?t.lijnen.every(lijnGoed):t.lijnen.some(lijnGoed))&&pijlenGoed()&&invoerGoed());if(S.sec==='lijn')return S.sub==='reken'?(invoerGoed()&&S.richting===t.richting):(afst(R[0],t.O)<=6&&afst(R[0].tip(),t.doel[0])<=2);return (S.sec==='kopstaart'?kloonGoed():t.lijnen.every(lijnGoed))&&pijlenGoed()&&invoerGoed()},tekenGeo:tekenGeo};
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
+<script type="module">/* Hulpknoppen onder de samenvatting van elk onderdeel (krachten-samenstellen-uitleghulp.js, LABSTIJL.md §7a). */
+import "../../gedeeld/uitleghulp.js";import {HULP} from "./krachten-samenstellen-uitleghulp.js";
+const vak=document.getElementById('uitlegHulp'),kies=document.getElementById('uitlegSec');let nu='';
+/* Alleen opnieuw tekenen als het onderdeel wisselt: Ander voorbeeld laat open hulp staan. */
+KS.hulp=sec=>{const titel=[...kies.options].find(o=>o.value===sec).textContent.replace(/^\d+\. /,''),laatste=sec===(KS.S.vwo?'gewicht':'examen'),sleutel=sec+laatste;if(sleutel===nu)return;nu=sleutel;
+  vak.innerHTML=UitlegHulp.html(sec,HULP,{titel,laatste});UitlegHulp.koppel({gaNaar:id=>KS.sectie(id,false)});};
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop')&&KS.S.demo&&KS.S.demo.auto&&!OefenlabAnimatie.paused)document.getElementById('afspelen').click();});
+const terug=UitlegHulp.hervat();
+if(terug&&HULP[terug]){dispatchEvent(new Event('keydown'));if(terug==='gewicht'&&!KS.S.vwo)KS.niv('vwo');KS.modus('uitleg');KS.sectie(terug,false);}
+else KS.hulp(KS.S.sec);
+</script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

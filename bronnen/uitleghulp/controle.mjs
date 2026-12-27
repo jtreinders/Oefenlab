@@ -30,7 +30,13 @@ const nat = (naam, map) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${m
 
 /* Natuurkundelabs met één rij stappen in WALK (ronde 4 van #2276): stappen uit de pagina of uit een los script, hulp uit een eigen bestand. */
 const walk = (naam, pagina, hulp, bron = pagina) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${pagina}`,
-  stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?t: ?'/g),
+  stappen: () => alle(stuk(lees(`site/natuurkunde/${bron}`).replace(/const WALK ?= ?\[/, 'const WALK=['), 'const WALK=[', '\n];'), /\{id: ?'([^']+)', ?(?:vwo: true, )?t: ?'/g),
+  hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
+
+/* Labs waarvan de uitleg een blad met kopjes of een onderwerpkeuze is (ronde 8 van #2276): de lijst STAPPEN staat in het hulpbestand;
+   nu leest de ID's of het aantal in de pagina zelf. Wijken die af, dan zijn er geen stappen en faalt de controle. */
+const blad = (naam, pagina, hulp, nu) => ({ naam, vak: 'natuurkunde', pagina: `natuurkunde/${pagina}`,
+  stappen: async () => { const S = (await laad(`site/natuurkunde/${hulp}`)).STAPPEN, uit = nu(lees(`site/natuurkunde/${pagina}`)); return (typeof uit === 'number' ? uit === S.length : uit.join() === S.join()) ? S : []; },
   hulp: async () => (await laad(`site/natuurkunde/${hulp}`)).HULP });
 
 /* Scheikundelabs met de uitleg in WALK in app.js: stappen uit WALK, hulp uit uitleghulp.js in dezelfde map. */
@@ -310,6 +316,16 @@ const LABS = [
     stappen: async () => { const uit = (await laad('site/natuurkunde/druk-uitleghulp.js')).STAPPEN, L = new Function(lees('site/natuurkunde/druk.html').match(/^const lessons=\[\n[\s\S]*?\];/m)[0] + 'return lessons;')();
       return L.map(l => l.length).join() === uit.map(r => r.length).join() ? uit.flat() : []; },
     hulp: async () => (await laad('site/natuurkunde/druk-uitleghulp.js')).HULP },
+  { naam: 'Veren en krachtmeters', vak: 'natuurkunde', pagina: 'natuurkunde/krachten/veren-krachtmeters.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/krachten/veren-krachtmeters.html'), 'var WALK=[', 'function WK()'), /\{id:'([^']+)',t:'/g),
+    hulp: async () => (await laad('site/natuurkunde/krachten/veren-uitleghulp.js')).HULP },
+  blad('Krachten tekenen', 'krachten/krachten-tekenen.html', 'krachten/krachten-tekenen-uitleghulp.js', s => alle(s, /data-hulp="([^"]+)"/g)),
+  blad('Krachten samenstellen', 'krachten/krachten-samenstellen.html', 'krachten/krachten-samenstellen-uitleghulp.js', s => alle(stuk(s, 'id="uitlegSec"', '</select>'), /<option value="([^"]+)"/g)),
+  blad('Hefbomen en katrollen', 'hefbomen-katrollen.html', 'hefbomen-uitleghulp.js', s => alle(stuk(s, 'const topics=[', '];'), /name:'([^']+)'/g).length),
+  { naam: 'Kracht, beweging en energie', vak: 'natuurkunde', pagina: 'natuurkunde/kracht-en-beweging/index.html',
+    stappen: () => alle(stuk(lees('site/natuurkunde/kracht-en-beweging/app.js'), 'const WALK = [', 'const WL ='), /\{id: '([^']+)', (?:vwo: true, )?t: '/g),
+    hulp: async () => (await laad('site/natuurkunde/kracht-en-beweging/uitleghulp.js')).HULP },
+  walk('Remweg en veiligheid', 'verkeerslab.html', 'verkeerslab-uitleghulp.js', 'verkeerslab-app.js'),
   ...REKENLABS.map(rekenen)
 ];
 
