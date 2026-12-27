@@ -41,11 +41,34 @@ export const tel = (id, plek, n, aantal, {op = 0, van = 0, tot = 1, eerste = 1, 
 });
 
 /** Een som als losse delen op een rij, zodat ze kunnen schuiven: [[id, tekst, extra], …]. x is het midden. */
-export function somrij(delen, {x = 200, y = 44, grootte = 32} = {}){
- const breed = t => String(t).length * grootte * .56, gat = grootte * .42;
+export function somrij(delen, {x = 200, y = 44, grootte = 32, ruimte = .42} = {}){
+ const breed = t => String(t).length * grootte * .56, gat = grootte * ruimte;
  let nu = x - (delen.reduce((n, [, t]) => n + breed(t), 0) + gat * (delen.length - 1)) / 2;
  return delen.map(([id, t, extra = {}]) => { const b = breed(t), it = tekst(id, nu + b / 2, y, String(t), {grootte, ...extra}); nu += b + gat; return it; });
 }
+/** Som op een rij met breuken: een deel [id, [teller, noemer], extra] wordt een breuk, elk ander deel gewone tekst. */
+export function breuksom(delen, {x = 200, y = 200, grootte = 28, gat = .4} = {}){
+ const breed = t => Array.isArray(t) ? Math.max(...t.map(c => String(c).length)) * grootte * .56 + 14 : String(t).length * grootte * .56;
+ let nu = x - (delen.reduce((n, [, t]) => n + breed(t), 0) + gat * grootte * (delen.length - 1)) / 2;
+ return delen.map(([id, t, extra = {}]) => { const b = breed(t), m = nu + b / 2; nu += b + gat * grootte; return Array.isArray(t) ? breuk(id, m, y, t[0], t[1], {grootte:grootte * .9, ...extra}) : tekst(id, m, y + grootte * .33, String(t), {grootte, ...extra}); });
+}
+/** Zet de maat van het tekenvel op de eerste scène. */
+export const metMaat = (maat, scenes) => { scenes[0].maat = maat; return scenes; };
+/** Stippellijn om een groep. */
+export const kader = (id, x, y, b, h, extra = {}) => ({soort:'kader', id, x, y, b, h, ...extra});
+/** Rechte lijn; laat hem groeien met groei: true. */
+export const streep = (id, x1, y1, x2, y2, {groei = false, ...extra} = {}) => ({soort:'snede', id, x1, y1, x2, y2, ...(groei ? {begin:{x2:x1, y2:y1, zicht:1}} : {}), ...extra});
+/** Vlakjes achter de getallen in een som: kleur 1, 2 of 3 (LABSTIJL.md §8.5). */
+export const V1 = {vlak:1}, V2 = {vlak:2}, V3 = {vlak:3};
+export const NADRUK = {nadruk:true};
+/** Getallenlijn van min tot max op hoogte y: {pos, items}. per: om de hoeveel een getal; kort: om de hoeveel een streepje. */
+export function getallenlijn({x = 24, b = 352, y = 140, min = 0, max = 10, per = 1, kort = 1, grootte = 18, schrijf = v => String(Math.round(v * 1000) / 1000).replace('-', '−').replace('.', ',')} = {}){
+ const pos = v => x + (v - min) / (max - min) * b, uit = [streep('as', x - 8, y, x + b + 8, y)];
+ const n = Math.round((max - min) / kort), m = Math.round(per / kort), nul = Math.round(-min / kort);
+ for(let i = 0; i <= n; i++){ const v = min + i * kort, groot = (i - nul) % m === 0; uit.push(streep('as-' + i, pos(v), y - (groot ? 9 : 5), pos(v), y + (groot ? 9 : 5))); if(groot) uit.push(tekst('asl-' + i, pos(v), y + 30, schrijf(v), {grootte, vet:false})); }
+ return {pos, items:uit, y};
+}
+
 /** Een fiche op (x, y). */
 export const stip = (id, x, y, extra = {}) => ({soort:'fiche', id, x, y, straal:9, kleur:1, ...extra});
 

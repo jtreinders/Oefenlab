@@ -15734,5 +15734,26 @@
       "hoger-onderwijs/orbitallab/uitleghulp.js",
       "techniek/logische-schakelingen/uitleghulp.js"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-1",
+    "publicatiedatum": null,
+    "titel": "Nieuwe animaties bij breuken, kommagetallen en negatieve getallen",
+    "omschrijving": "Bij Rekenen met breuken, Rekenen met kommagetallen en Negatieve getallen zie je nu stap voor stap wat er gebeurt: stukken worden gesneden, hokjes geteld en fiches weggehaald. Onder de knop Ik snap het nog niet staan twaalf nieuwe animaties, zoals papier vouwen, duikers in zee en een lift uit de kelder.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2490
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/rekenen-met-breuken.html",
+      "rekenen/rekenen-met-kommagetallen.html",
+      "rekenen/negatieve-getallen.html"
+    ]
   }
 ]

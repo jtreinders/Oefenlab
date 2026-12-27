@@ -17,68 +17,6 @@ const som = (extra) => ({soort:'kolomsom', id:'s', x:380, y:110, ...extra});
 export default {
  // ---- Delers en veelvouden ----
  // ---- Rekenen met breuken ----
- 'b.add': {
-  strook: [
-   {items:[tekst('v','1/4 + 1/6'), strook('a',4,1,{y:56}), strook('b',6,1,{y:120}), breuk('ba','1','4',{y:80}), breuk('bb','1','6',{y:144})]},
-   {items:[tekst('v','Twaalfden passen bij 4 én 6'), strook('a',12,3,{y:56}), strook('b',12,2,{y:120}), breuk('ba','?','12',{y:80}), breuk('bb','?','12',{y:144})]},
-   {items:[tekst('v','1/4 = 3/12 en 1/6 = 2/12'), strook('a',12,3,{y:56}), strook('b',12,2,{y:120}), breuk('ba','3','12',{y:80,nadruk:'teller'}), breuk('bb','2','12',{y:144,nadruk:'teller'})]},
-   {items:[tekst('v','3/12 + 2/12 = 5/12'), strook('a',12,5,{y:90}), breuk('ba','5','12',{y:114,grootte:36})]}
-  ],
-  taart: [
-   {items:[tekst('v','1/4 + 1/6'), taart('a',4,1,{cx:150}), taart('b',6,1,{cx:340}), breuk('ba','1','4',{x:150,y:214,grootte:22}), breuk('bb','1','6',{x:340,y:214,grootte:22})]},
-   {items:[tekst('v','Twaalfden passen bij 4 én 6'), taart('a',12,3,{cx:150}), taart('b',12,2,{cx:340}), breuk('ba','?','12',{x:150,y:214,grootte:22}), breuk('bb','?','12',{x:340,y:214,grootte:22})]},
-   {items:[tekst('v','1/4 = 3/12 en 1/6 = 2/12'), taart('a',12,3,{cx:150}), taart('b',12,2,{cx:340}), breuk('ba','3','12',{x:150,y:214,grootte:22,nadruk:'teller'}), breuk('bb','2','12',{x:340,y:214,grootte:22,nadruk:'teller'})]},
-   {items:[tekst('v','3/12 + 2/12 = 5/12'), taart('a',12,5,{cx:245}), breuk('ba','5','12',{x:450,y:110,grootte:36})]}
-  ]
- },
- 'b.subtract': {
-  strook: [
-   {items:[tekst('v','3/4 − 1/6'), strook('a',4,3,{y:56}), strook('b',6,1,{y:120}), breuk('ba','3','4',{y:80}), breuk('bb','1','6',{y:144})]},
-   {items:[tekst('v','Twaalfden passen bij 4 én 6'), strook('a',12,9,{y:56}), strook('b',12,2,{y:120}), breuk('ba','?','12',{y:80}), breuk('bb','?','12',{y:144})]},
-   {items:[tekst('v','3/4 = 9/12 en 1/6 = 2/12'), strook('a',12,9,{y:56}), strook('b',12,2,{y:120}), breuk('ba','9','12',{y:80,nadruk:'teller'}), breuk('bb','2','12',{y:144,nadruk:'teller'})]},
-   {items:[tekst('v','9/12 − 2/12 = 7/12'), strook('a',12,7,{y:90,markeer:9}), breuk('ba','7','12',{y:114,grootte:36})]}
-  ],
-  taart: [
-   {items:[tekst('v','3/4 − 1/6'), taart('a',4,3,{cx:150}), taart('b',6,1,{cx:340}), breuk('ba','3','4',{x:150,y:214,grootte:22}), breuk('bb','1','6',{x:340,y:214,grootte:22})]},
-   {items:[tekst('v','Twaalfden passen bij 4 én 6'), taart('a',12,9,{cx:150}), taart('b',12,2,{cx:340}), breuk('ba','?','12',{x:150,y:214,grootte:22}), breuk('bb','?','12',{x:340,y:214,grootte:22})]},
-   {items:[tekst('v','3/4 = 9/12 en 1/6 = 2/12'), taart('a',12,9,{cx:150}), taart('b',12,2,{cx:340}), breuk('ba','9','12',{x:150,y:214,grootte:22,nadruk:'teller'}), breuk('bb','2','12',{x:340,y:214,grootte:22,nadruk:'teller'})]},
-   {items:[tekst('v','9/12 − 2/12 = 7/12'), taart('a',12,7,{cx:245,markeer:9}), breuk('ba','7','12',{x:450,y:110,grootte:36})]}
-  ]
- },
- 'rk.g.033': {
-  strook: [
-   {items:[tekst('v','4 keer 2 3/5 liter'), strook('a',5,5,{x:40,b:260,y:52,h:30}), strook('b',5,5,{x:40,b:260,y:90,h:30}), strook('c',5,3,{x:40,b:260,y:128,h:30})]},
-   {items:[tekst('v','2 3/5 = 13 vijfden'), strook('a',5,5,{x:40,b:260,y:52,h:30}), strook('b',5,5,{x:40,b:260,y:90,h:30}), strook('c',5,3,{x:40,b:260,y:128,h:30}), breuk('r','13','5',{x:440,y:100,grootte:34})]},
-   {items:[tekst('v','13/5 × 4 = 52/5'), bord(['13/5 × 4 = 52/5'], 1, {y:120})]},
-   {items:[tekst('v','52/5 = 10 2/5'), bord(['13/5 × 4 = 52/5','52 : 5 = 10 rest 2', ['= ','10 2/5',' liter']], 3, {x:300,y:80,grootte:26})]}
-  ],
-  taart: [
-   {items:[tekst('v','4 keer 2 3/5 liter'), taart('a',5,5,{cx:120,straal:52}), taart('b',5,5,{cx:250,straal:52}), taart('c',5,3,{cx:380,straal:52})]},
-   {items:[tekst('v','2 3/5 = 13 vijfden'), taart('a',5,5,{cx:120,straal:52,nummers:true}), taart('b',5,5,{cx:250,straal:52}), taart('c',5,3,{cx:380,straal:52}), breuk('r','13','5',{x:520,y:110,grootte:34})]},
-   {items:[tekst('v','13/5 × 4 = 52/5'), bord(['13/5 × 4 = 52/5'], 1, {y:120})]},
-   {items:[tekst('v','52/5 = 10 2/5'), bord(['13/5 × 4 = 52/5','52 : 5 = 10 rest 2', ['= ','10 2/5',' liter']], 3, {x:300,y:80,grootte:26})]}
-  ]
- },
- 'rk.g.034': [
-  {items:[tekst('v','2/3 × 3/4 en 1 1/2 × 2/3'), bord(['2/3 × 3/4', '1 1/2 × 2/3'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','Teller × teller, noemer × noemer'), bord([['2/3 × 3/4 = ','6/12',' = 1/2'], '1 1/2 × 2/3'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','Gemengd getal eerst omzetten'), bord(['2/3 × 3/4 = 1/2', ['','1 1/2 = 3/2','']], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','3/2 × 2/3 = 6/6 = 1'), bord(['2/3 × 3/4 = 1/2', ['3/2 × 2/3 = ','6/6 = 1','']], 2, {y:100, afstand:70})]}
- ],
- 'rk.g.035': {
-  strook: [
-   {items:[tekst('v','Hoe vaak past 1/8 in 3/4?'), strook('a',4,3,{y:80,h:50})]},
-   {items:[tekst('v','Delen door 1/8 = keer 8'), strook('a',8,6,{y:80,h:50,nummers:true})]},
-   {items:[tekst('v','3/4 × 8'), strook('a',8,6,{y:80,h:50,nummers:true,markeer:6}), onder('a2','3/4 : 1/8 = 3/4 × 8')]},
-   {items:[tekst('v','24/4 = 6 stukjes van 1/8'), strook('a',8,6,{y:80,h:50,nummers:true}), onder('a2','3/4 : 1/8 = 6', {grootte:28})]}
-  ],
-  taart: [
-   {items:[tekst('v','Hoe vaak past 1/8 in 3/4?'), taart('a',4,3,{cx:300})]},
-   {items:[tekst('v','Delen door 1/8 = keer 8'), taart('a',8,6,{cx:300,nummers:true})]},
-   {items:[tekst('v','3/4 × 8'), taart('a',8,6,{cx:300,nummers:true,markeer:6})]},
-   {items:[tekst('v','24/4 = 6 stukjes van 1/8'), taart('a',8,6,{cx:300,nummers:true}), {soort:'tekst', id:'u', x:480, y:130, t:'= 6', grootte:34, vet:true}]}
-  ]
- },
  // ---- Kommagetallen ----
  'rk.g.036': [
   {items:[tekst('v','Welke waarde heeft de 4 in 57,004?'), kaart([['5','7','0','0','4']],{kolommen:['T','E','t','h','d'], cel:64, x:140}), komma()]},
@@ -111,49 +49,7 @@ export default {
   {items:[tekst('v','12 honderdsten = 0,12'), {soort:'rooster', id:'r', x:150, y:56, rijen:10, kolommen:10, cel:16, gekleurd:12}, {soort:'tekst', id:'u', x:470, y:120, t:'0,12', grootte:36, vet:true}]}
  ],
  // ---- Rekenen met kommagetallen ----
- 'rk.g.039': [
-  {items:[tekst('v','4,09 + 7,898'), som({regels:['4,09 ','+ 7,898'], uitkomst:'11,988', getoond:0})]},
-  {items:[tekst('v','Komma onder komma, vul aan met 0'), som({regels:['4,090','+ 7,898'], uitkomst:'11,988', getoond:0})]},
-  {items:[tekst('v','Van rechts: 8, dan 9 + 9 = 18, dan 0 + 8 + 1 = 9'), som({regels:['4,090','+ 7,898'], uitkomst:'11,988', getoond:3, onthoud:['','','1']})]},
-  {items:[tekst('v','Komma op dezelfde plek: 11,988'), som({regels:['4,090','+ 7,898'], uitkomst:'11,988', getoond:6, onthoud:['','','1']})]}
- ],
- 'rk.g.040': [
-  {items:[tekst('v','2,5 × 0,3'), bord(['2,5 × 0,3'], 1, {y:110})]},
-  {items:[tekst('v','Reken eerst zonder komma'), bord(['2,5 × 0,3', ['','25 × 3 = 75','']], 2, {y:90})]},
-  {items:[tekst('v','Samen 2 cijfers achter de komma'), bord(['2,5 × 0,3', '25 × 3 = 75', ['1 + 1 = ','2',' decimalen']], 3, {y:80})]},
-  {items:[tekst('v','Antwoord en schatting'), bord(['25 × 3 = 75', ['2,5 × 0,3 = ','0,75',''], 'schatting: iets minder dan 1'], 3, {y:80, grootte:24})]}
- ],
- 'rk.g.041': [
-  {items:[tekst('v','0,594 : 0,54'), bord(['0,594 : 0,54'], 1, {y:110})]},
-  {items:[tekst('v','Beide × 100: de deler wordt heel'), bord(['0,594 : 0,54', ['= ','59,4 : 54','']], 2, {y:90})]},
-  {items:[tekst('v','54 past 1 keer, 5,4 blijft over'), bord(['59,4 : 54', '54 → 1 keer', '5,4 : 54 = 0,1'], 3, {y:80})]},
-  {items:[tekst('v','Samen 1,1'), bord(['59,4 : 54 = 1,1', ['0,594 : 0,54 = ','1,1',''], 'controle: 1,1 × 0,54 = 0,594'], 3, {y:80, grootte:24})]}
- ],
  // ---- Negatieve getallen ----
- 'rk.g.044': [
-  {items:[tekst('v','Zet −6, 6, 4 en −5 op volgorde'), lijn({min:-8,max:8,stappen:16,labels:[-8,-4,0,4,8].map(v => ({v,t:String(v).replace('-','−')}))})]},
-  {items:[tekst('v','Negatieve getallen links van 0'), lijn({min:-8,max:8,stappen:16,labels:[-8,-4,0,4,8].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:-5,t:'−5'}]})]},
-  {items:[tekst('v','Positieve getallen rechts van 0'), lijn({min:-8,max:8,stappen:16,labels:[-8,-4,0,4,8].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:-5,t:'−5'},{v:4,t:'4'},{v:6,t:'6'}]})]},
-  {items:[tekst('v','−6 < −5 < 4 < 6', {vet:true}), lijn({min:-8,max:8,stappen:16,labels:[-8,-4,0,4,8].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:-5,t:'−5'},{v:4,t:'4'},{v:6,t:'6'}]}), {soort:'pijl', id:'p', x1:150, y1:200, x2:450, y2:200, t:'groter'}]}
- ],
- 'rk.g.045': [
-  {items:[tekst('v','−6 − (−2)'), lijn({min:-8,max:2,stappen:10,labels:[-8,-6,-4,-2,0,2].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'}]})]},
-  {items:[tekst('v','Min een negatief getal = plus'), lijn({min:-8,max:2,stappen:10,labels:[-8,-6,-4,-2,0,2].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'}]}), onder('a','−6 − (−2) = −6 + 2')]},
-  {items:[tekst('v','Ga 2 stappen naar rechts'), lijn({min:-8,max:2,stappen:10,labels:[-8,-6,-4,-2,0,2].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-4,t:''}],sprongen:[{van:-6,naar:-4,aantal:2,t:'+2'}]}), onder('a','−6 + 2')]},
-  {items:[tekst('v','Je komt uit bij −4'), lijn({min:-8,max:2,stappen:10,labels:[-8,-6,-4,-2,0,2].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-4,t:'−4'}],sprongen:[{van:-6,naar:-4,aantal:2,t:'+2'}]}), onder('a','−6 − (−2) = −4')]}
- ],
- 'rk.g.046': [
-  {items:[tekst('v','−8 × 4 en −32 ÷ (−4)'), bord(['−8 × 4', '−32 ÷ (−4)'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','Eerst zonder minteken'), bord([['−8 × 4 → ','8 × 4 = 32',''], ['−32 ÷ (−4) → ','32 ÷ 4 = 8','']], 2, {y:100, afstand:70, grootte:24})]},
-  {items:[tekst('v','Tekens verschillend → min'), bord([['−8 × 4 = ','−32',''], '−32 ÷ (−4) → 8'], 2, {y:100, afstand:70, grootte:24})]},
-  {items:[tekst('v','Tekens gelijk → plus'), bord(['−8 × 4 = −32', ['−32 ÷ (−4) = ','8','']], 2, {y:100, afstand:70, grootte:24})]}
- ],
- 'rk.m.009': [
-  {items:[tekst('v','Van −6 °C naar 2 °C'), lijn({min:-8,max:4,stappen:12,labels:[-8,-6,-4,-2,0,2,4].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:2,t:'2'}]})]},
-  {items:[tekst('v','Van −6 naar 0: 6 graden'), lijn({min:-8,max:4,stappen:12,labels:[-8,-6,-4,-2,0,2,4].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:2,t:'2'}],sprongen:[{van:-6,naar:0,aantal:1,t:'6'}]})]},
-  {items:[tekst('v','Van 0 naar 2: nog 2 graden'), lijn({min:-8,max:4,stappen:12,labels:[-8,-6,-4,-2,0,2,4].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:2,t:'2'}],sprongen:[{van:-6,naar:0,aantal:1,t:'6'},{van:0,naar:2,aantal:1,t:'2'}]})]},
-  {items:[tekst('v','6 + 2 = 8 °C verschil'), lijn({min:-8,max:4,stappen:12,labels:[-8,-6,-4,-2,0,2,4].map(v => ({v,t:String(v).replace('-','−')})),punten:[{v:-6,t:'−6'},{v:2,t:'2'}],sprongen:[{van:-6,naar:2,aantal:1,t:'8 °C'}]})]}
- ],
  // ---- Machten, wortels en grote getallen ----
  'rk.g.047': [
   {items:[tekst('v','3⁴ betekent 3 vier keer met zichzelf'), bord(['3⁴'], 1, {y:120, grootte:40})]},

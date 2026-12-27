@@ -74,6 +74,40 @@ test('optellen, rekenregels en delers: er komt niets bij en er verdwijnt niets',
  assert.deepEqual([0, 4].map(i => n(A('rk-tegels')[i], /^t\d/)), [15, 15]);
 });
 
+test('rekenen met breuken: de stukken in beeld kloppen met de som', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes;
+ for(const m of ['strook', 'taart']){
+  B('b.add')[m].forEach(s => assert.equal(n(s, /^[ab]\d/, true), 5));                                     // 3 + 2 twaalfden, er komt niets bij
+  assert.equal(n(B('b.add')[m][5], /^fc\d/), 12);
+  B('b.subtract')[m].forEach(s => assert.equal(n(s, /^a\d/, true), 9));                                  // 7 blijven, 2 verhuizen
+  assert.deepEqual(B('rk.g.033')[m].map(s => n(s, /^s\d-/)), [13, 13, 13, 52, 52, 52]);
+  assert.deepEqual([1, 2, 3, 4].map(k => n(B('rk.g.035')[m][k], /^p\d/, true)), [8, 6, 6, 6]);
+ }
+ const k = B('rk.g.034');
+ assert.deepEqual([k[3], k[4], k[6], k[7]].map(s => s.items.filter(it => /^[hz]\d/.test(it.id) && it.kleur === 1 && it.tint === 2 && it.zicht !== 0).length), [6, 6, 6, 6]);
+ assert.deepEqual([n(A('rk-munten-wisselen')[3], /^m\d/), n(A('rk-munten-wisselen')[3], /^e\d/)], [7, 10]);
+ assert.deepEqual([3, 4].map(i => n(A('rk-klok-af')[i], /^p\d/, true)), [9, 5]);
+ [1, 2, 3, 4].forEach(i => assert.equal(n(A('rk-bekers')[i], /^l\d/), 8));
+ A('rk-porties').forEach(s => assert.equal(n(s, /^s\d/), 12));
+});
+
+test('kommagetallen en negatieve getallen: aantallen en plekken kloppen', () => {
+ const n = (s, begin, vol) => s.items.filter(it => begin.test(it.id) && it.soort !== 'tekst' && (!vol || (it.kleur === 1 && (it.zicht ?? 1) === 1))).length, B = id => stappenbeelden.get(id), A = naam => ANIMATIES[naam].scenes, item = (s, id) => s.items.find(it => it.id === id);
+ assert.deepEqual([4, 5].map(i => n(B('rk.g.039')[i], /^e\d/)), [18, 18]);
+ assert.deepEqual([3, 4, 5, 6].map(i => n(B('rk.g.040')[i], /^c\d/)), [75, 75, 75, 75]);
+ const s = B('rk.g.041')[5]; assert.ok(Math.abs(s.items.filter(it => /^(t\d|extra)/.test(it.id)).reduce((t, it) => t + it.b, 0) - item(s, 'ba').b) < 1e-6, '11 stukken van 5,4 zijn samen 59,4');
+ assert.deepEqual(A('rk-repen-tiende').map(s => n(s, /^b\d/, true)), [0, 15, 15, 15, 15]);
+ assert.deepEqual([1, 2, 3, 4].map(i => n(A('rk-pennen')[i], /^f\d/)), [24, 24, 24, 24]);
+ assert.deepEqual([1, 2, 3].map(i => n(B('rk.g.045')[i], /^m\d/, true)), [6, 4, 4]);
+ // Getallenlijnen: elke bal staat op het getal waar het om gaat.
+ const op = (s, id) => { const [a, b] = ['asl-', 'as-'].map(k => s.items.filter(it => it.id.startsWith(k))), l = a[0], r = a.at(-1), v = it => Number(it.t.replace('−', '-')); const it = item(s, id), x = it.soort === 'hop' ? it.x2 : it.x; return Math.round((v(l) + (x - l.x) / (r.x - l.x) * (v(r) - v(l))) * 100) / 100 + 0; };
+ assert.deepEqual([-6, -5, 4, 6].map(v => op(B('rk.g.044')[5], 'p' + v)), [-6, -5, 4, 6]);
+ assert.equal(op(B('rk.g.045')[6], 'h'), -4);
+ assert.deepEqual([op(B('rk.g.046')[2], 'h'), op(B('rk.g.046')[5], 'q'), item(B('rk.g.046')[5], 'q').n], [-32, -32, 8]);
+ assert.deepEqual(A('rk-patroon-min').map(s => op(s, 'p')), [-6, -2, 0, 2, 4]);
+ assert.equal(n(B('rk.m.009')[4], /^g\d/), 8);
+});
+
 test('elke animatie onder de knop wordt gebruikt en geeft per fase precies het beeld van die scène', () => {
  const gebruikt = [...Object.values(HULP).map(h => h.snap || '').join('').matchAll(/data-uh-anim="([^"]+)"/g)].map(m => m[1]);
  assert.deepEqual(gebruikt.sort(), Object.keys(ANIMATIES).sort());

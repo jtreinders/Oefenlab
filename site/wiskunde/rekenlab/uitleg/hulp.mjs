@@ -170,5 +170,71 @@ ${anim('rk-bus')}
 ${anim('rk-hele-reep')}
 <p>Is het stuk minder dan 100%? Dan moet het geheel <b>groter</b> zijn dan het stuk.</p>`,
   voorkennis:[{stap:'rk.v.011', tekst:'Percentage van een hoeveelheid berekenen', waarom:'Daar ga je de andere kant op: van het geheel naar het stuk.'}]
+ },
+ // ---- Rekenen met breuken ----
+ 'b.add': {
+  snap:`<p>Is 1/2 + 1/5 gelijk aan 2/7? Kijk eens naar <b>geld</b>. Een munt van 50 cent is 1/2 euro. Een munt van 20 cent is 1/5 euro.</p>
+${anim('rk-munten-wisselen')}
+<p>Gelijknamig maken is <b>wisselen</b> voor kleinere munten die bij allebei passen. Daarna kun je gewoon tellen.</p>`
+ },
+ 'b.subtract': {
+  snap:`<p>Je moet 3/4 uur fietsen en je bent al 1/3 uur onderweg. Hoelang nog? Op de <b>klok</b> kun je dat zien.</p>
+${anim('rk-klok-af')}
+<p>Eerst snijd je alles in even grote stukjes. Pas daarna haal je er stukjes af. De noemer 12 blijft staan.</p>`,
+  voorkennis:[{stap:'b.add', tekst:'Breuken optellen', waarom:'Daar maak je breuken op dezelfde manier gelijknamig.'}]
+ },
+ 'rk.g.033': {
+  snap:`<p>Waarom doe je alleen de teller keer? Kijk naar bekers met sap. In elke beker zit <b>2/3 liter</b>.</p>
+${anim('rk-bekers')}
+<p>De teller telt <b>hoeveel</b> lagen je hebt. De noemer zegt <b>hoe groot</b> een laag is. Die grootte verandert niet.</p>`
+ },
+ 'rk.g.034': {
+  snap:`<p>Bij breuken betekent keer: <b>een deel van een deel</b>. Pak een blad papier en vouw mee.</p>
+${anim('rk-papier-vouwen')}
+<p>Lees 1/3 × 1/2 dus als: een derde <b>van</b> een half. Dan snap je ook waarom de uitkomst kleiner is.</p>`
+ },
+ 'rk.g.035': {
+  snap:`<p>Waarom draai je de tweede breuk om? Kijk wat je doet als je repen verdeelt in <b>porties</b>.</p>
+${anim('rk-porties')}
+<p>De noemer 3 zegt: breek in 3 stukken, dus × 3. De teller 2 zegt: neem er steeds 2 samen, dus : 2.</p>`,
+  voorkennis:[{stap:'rk.g.034', tekst:'Breuken vermenigvuldigen', waarom:'Na het omdraaien reken je zo verder.'}]
+ },
+ // ---- Rekenen met kommagetallen ----
+ 'rk.g.039': {
+  snap:`<p>Waarom moeten de komma’s onder elkaar? Kijk naar <b>geld</b>. Dubbeltjes tel je bij dubbeltjes, niet bij centen.</p>
+${anim('rk-soort-bij-soort')}
+<p>Achter 2,4 mag je een nul zetten: 2,40. Dat betekent alleen: er zijn 0 losse centen bij.</p>`
+ },
+ 'rk.g.040': {
+  snap:`<p>Is 5 × 0,3 gelijk aan 15? Dat kan niet. Je neemt steeds <b>minder dan een hele</b>.</p>
+${anim('rk-repen-tiende')}
+<p>5 × 3 = 15 klopt wel, maar je telt <b>tienden</b>. De komma vertelt je hoe groot de stukjes zijn.</p>`
+ },
+ 'rk.g.041': {
+  snap:`<p>Delen door een kommagetal is lastig. Doe daarom alsof je het bedrag <b>wisselt</b> voor kleinere munten. Dan verdwijnt de komma.</p>
+${anim('rk-pennen')}
+<p>Wissel altijd <b>beide</b> bedragen. Dan past het nog steeds even vaak.</p>`,
+  voorkennis:[{stap:'rk.g.040', tekst:'Kommagetallen vermenigvuldigen', waarom:'Daarmee controleer je je antwoord.'}]
+ },
+ // ---- Negatieve getallen ----
+ 'rk.g.044': {
+  snap:`<p>7 is groter dan 3. Waarom is −7 dan <b>kleiner</b> dan −3? Denk aan duikers in zee.</p>
+${anim('rk-duikers')}
+<p>Zet de getallenlijn in gedachten rechtop. Wat <b>lager</b> ligt, is kleiner.</p>`
+ },
+ 'rk.g.045': {
+  snap:`<p>Waarom wordt min min plus? Denk aan een <b>schuld</b>. Wat gebeurt er als je een schuld weghaalt?</p>
+${anim('rk-schuld-weg')}
+<p>Iets naars dat weggaat, is een voordeel. Zo wordt − (−3) hetzelfde als + 3.</p>`
+ },
+ 'rk.g.046': {
+  snap:`<p>Min keer min is plus. Dat hoef je niet zomaar te geloven. Kijk naar het <b>patroon</b> in dit rijtje.</p>
+${anim('rk-patroon-min')}
+<p>Let op: deze regel geldt voor keer en delen. Bij −2 + −2 gebruik je hem niet. Dat is gewoon −4.</p>`
+ },
+ 'rk.m.009': {
+  snap:`<p>Reken je bij een verschil van −2 naar 5 snel 5 − 2 = 3? Denk aan een <b>lift</b>. Die moet eerst nog uit de kelder komen.</p>
+${anim('rk-lift')}
+<p>Liggen beide getallen aan <b>dezelfde</b> kant van nul? Dan ga je niet over nul heen en trek je ze van elkaar af.</p>`
  }
 };

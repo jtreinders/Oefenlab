@@ -536,9 +536,11 @@ export default {
   uitleg: 'Je kunt alleen gelijke stukken optellen. Zijn de noemers gelijk? Tel de tellers op en houd de noemer. Zijn ze niet gelijk? Maak ze eerst gelijknamig. Vereenvoudig daarna als dat kan.',
   voorbeeld: 'Bereken 1/4 + 1/6.',
   stappen: [
-   'Een noemer die bij 4 en 6 past, is 12.',
-   '1/4 = 3/12 en 1/6 = 2/12.',
-   '3/12 + 2/12 = 5/12.'
+   'Leg de stukken bij elkaar. Je ziet hoe groot het samen is, maar de stukken zijn niet even groot. Hoe heet dit deel?',
+   'Snijd alles in even grote stukken. Een noemer die bij 4 en 6 past, is 12.',
+   'Tel de stukken: 1/4 = 3/12 en 1/6 = 2/12.',
+   'Nu zijn alle stukken even groot. Je mag ze samen tellen: 3 + 2 = 5 stukken.',
+   '3/12 + 2/12 = 5/12. De noemer blijft 12, want de stukken worden niet kleiner.'
   ],
   valkuil: 'Tel de noemers niet op. 1/4 + 1/6 is niet 2/10. Dan krijg je een kleinere breuk dan 1/4, en dat kan niet.',
   oefenen: 'Je telt breuken op met gelijke en ongelijke noemers. Op hogere niveaus is de uitkomst groter dan 1.',
@@ -551,9 +553,11 @@ export default {
   uitleg: 'Maak de breuken gelijknamig. Trek de tellers van elkaar af en houd de noemer. Vereenvoudig daarna als dat kan.',
   voorbeeld: 'Bereken 3/4 − 1/6.',
   stappen: [
-   'Een noemer die bij 4 en 6 past, is 12.',
-   '3/4 = 9/12 en 1/6 = 2/12.',
-   '9/12 − 2/12 = 7/12.'
+   'Maak de stukken even groot. Een noemer die bij 4 en 6 past, is 12.',
+   'Tel de stukken: 3/4 = 9/12 en 1/6 = 2/12.',
+   'Van de 9 stukken moeten er 2 af.',
+   'Haal die 2 stukken weg. Ze zijn samen precies 1/6.',
+   'Er blijven 7 stukken over: 9/12 − 2/12 = 7/12. De noemer blijft 12.'
   ],
   valkuil: 'Trek de noemers niet van elkaar af. Alleen de tellers. De noemer zegt hoe groot de stukken zijn.',
   oefenen: 'Je trekt breuken af met gelijke en ongelijke noemers. Op hogere niveaus is de eerste breuk groter dan 1.',
@@ -566,9 +570,11 @@ export default {
   uitleg: 'Vermenigvuldig je een breuk met een heel getal? Vermenigvuldig dan alleen de teller. De noemer blijft gelijk. Vereenvoudig daarna, of schrijf als gemengd getal. Bij een gemengd getal maak je eerst één breuk.',
   voorbeeld: 'Je neemt 4 keer 2 3/5 liter. Hoeveel liter is dat?',
   stappen: [
-   'Schrijf 2 3/5 als één breuk: 2 × 5 + 3 = 13, dus 13/5.',
-   '13/5 × 4 = 52/5.',
-   '52/5 = 10 2/5 liter.'
+   'Maak van 2 3/5 één breuk. Snijd daarvoor de hele liters in vijfden.',
+   '2 × 5 + 3 = 13 stukken van 1/5. Dus 2 3/5 = 13/5.',
+   'Neem dat 4 keer: 4 × 13 = 52 stukken. Dus 4 × 13/5 = 52/5. De stukken blijven vijfden.',
+   'Maak weer hele liters: leg steeds 5 stukken bij elkaar.',
+   'Je krijgt 10 hele liters en 2 stukken over. 52/5 = 10 2/5 liter.'
   ],
   valkuil: 'Vermenigvuldig de noemer niet ook. 2/5 × 3 is niet 6/15. Dat is gewoon 2/5.',
   oefenen: 'Je rekent een product uit of een verhaal met herhalen. Op hogere niveaus staat er een gemengd getal in.',
@@ -581,9 +587,13 @@ export default {
   uitleg: 'Vermenigvuldig teller met teller en noemer met noemer. Vereenvoudig daarna. Staat er een gemengd getal? Maak er eerst één breuk van.',
   voorbeeld: 'Bereken 2/3 × 3/4. Bereken ook 1 1/2 × 2/3.',
   stappen: [
-   'Tellers: 2 × 3 = 6. Noemers: 3 × 4 = 12. Je krijgt 6/12 = 1/2.',
-   '1 1/2 = 3/2.',
-   '3/2 × 2/3 = 6/6 = 1.'
+   'Begin met 3/4. Verdeel het vak in 4 kolommen en kleur er 3.',
+   'Neem daar 2/3 van. Snijd het vak in 3 rijen en neem er 2.',
+   'Tel de oranje stukken: 2 × 3 = 6. Het hele vak heeft 3 × 4 = 12 stukken. Je krijgt 6/12.',
+   'Schuif de stukken bij elkaar. Ze vullen precies de helft: 6/12 = 1/2.',
+   'Nu 1 1/2 × 2/3. Maak van 1 1/2 eerst één breuk: 3/2.',
+   'Snijd in 3 rijen en neem er 2. Dat zijn 3 × 2 = 6 stukken. In één hele passen 2 × 3 = 6 stukken, dus elk stuk is 1/6.',
+   'Schuif de 6 stukken bij elkaar: 3/2 × 2/3 = 6/6 = 1.'
   ],
   valkuil: 'Bij een gemengd getal mag je niet alleen de breukdelen vermenigvuldigen. 1 1/2 × 2/3 is niet 1 + 1/2 × 2/3. Maak eerst een onechte breuk.',
   oefenen: 'Je rekent een product uit, soms met teller en noemer apart. Op hogere niveaus zijn het gemengde getallen.',
@@ -596,9 +606,10 @@ export default {
   uitleg: 'Delen door een breuk is hetzelfde als vermenigvuldigen met het omgekeerde van die breuk. Draai dus de deler om. Bij gemengde getallen maak je eerst gewone breuken.',
   voorbeeld: 'Bereken 3/4 : 1/8.',
   stappen: [
-   'Het omgekeerde van 1/8 is 8.',
-   '3/4 : 1/8 = 3/4 × 8.',
-   '3/4 × 8 = 24/4 = 6. Controle: 6 × 1/8 = 6/8 = 3/4.'
+   'Kijk eerst naar 1 hele. Daar past 1/8 precies 8 keer in. Het omgekeerde van 1/8 is 8.',
+   'Je hebt geen hele, maar 3/4. Dan past het ook maar 3/4 deel van 8 keer. Dus 3/4 : 1/8 = 3/4 × 8.',
+   '3/4 × 8 = 24/4 = 6. Tel maar na: 1/8 past 6 keer.',
+   'Controle: leg de 6 stukken op 3/4. 6 × 1/8 = 6/8 = 3/4.'
   ],
   valkuil: 'Draai niet de eerste breuk om, maar de tweede. En vergeet niet van delen keer te maken.',
   oefenen: 'Je rekent een deling uit. Soms vul je eerst de omkeerfactor in. Op hogere niveaus staan er gemengde getallen.',
@@ -656,9 +667,14 @@ export default {
   uitleg: 'Zet komma onder komma. Vul lege plaatsen aan met nullen. Reken dan zoals met gehele getallen en zet de komma op dezelfde plek in het antwoord.',
   voorbeeld: 'Bereken 4,09 + 7,898.',
   stappen: [
-   'Zet onder elkaar: 4,090 en 7,898. De komma\'s staan onder elkaar.',
-   'Tel op van rechts naar links: 0 + 8 = 8, 9 + 9 = 18, 0 + 8 + 1 = 9, 4 + 7 = 11.',
-   'Het antwoord is 11,988.'
+   'Zet de getallen onder elkaar. Schuif tot de komma’s onder elkaar staan. Dan staan tienden onder tienden en honderdsten onder honderdsten.',
+   '4,09 heeft geen duizendsten. Zet daar een nul: 4,090. Het getal blijft even groot.',
+   'Tel op van rechts naar links. Duizendsten: 0 + 8 = 8.',
+   'Honderdsten: 9 + 9 = 18.',
+   'Tien honderdsten zijn samen 1 tiende. Schrijf 8 op en onthoud 1 bij de tienden.',
+   'Tienden: 0 + 8 + 1 = 9.',
+   'Eenheden: 4 + 7 = 11.',
+   'Zet de komma op dezelfde plek. Het antwoord is 11,988.'
   ],
   valkuil: 'Zet de getallen niet rechts tegen elkaar. Dan staan tienden onder honderdsten.',
   oefenen: 'Je telt op, trekt af, zoekt een ontbrekend getal of rekent handig, zoals 6,999 + 4,348 = 7 + 4,348 − 0,001. Soms staat de som in een verhaal.',
@@ -671,9 +687,12 @@ export default {
   uitleg: 'Reken eerst zonder komma\'s. Tel daarna hoeveel cijfers er samen achter de komma staan in de getallen van de som. Zoveel cijfers zet je ook achter de komma in het antwoord. Schat altijd even of het antwoord past.',
   voorbeeld: 'Bereken 2,5 × 0,3.',
   stappen: [
-   'Zonder komma\'s: 25 × 3 = 75.',
-   'Achter de komma staan samen 2 cijfers: één in 2,5 en één in 0,3.',
-   'Het antwoord is 0,75. Schatting: 0,3 is ongeveer een derde, en een derde van 2,5 is iets minder dan 1. Dat klopt.'
+   'Verdeel elke hele in 10 bij 10 hokjes. Eén hokje is dan een honderdste: 0,1 × 0,1 = 0,01.',
+   '2,5 is 25 hokjes breed. 0,3 is 3 hokjes hoog.',
+   'Reken zonder komma’s, in hokjes: 25 × 3 = 75 hokjes.',
+   'Honderd hokjes zijn samen 1 hele. Je hebt 75 honderdsten, dus 0,75.',
+   'Snelle regel: in de som staan samen 2 cijfers achter de komma, één in 2,5 en één in 0,3. In het antwoord dus ook 2.',
+   'Controleer met een schatting. 0,3 is ongeveer een derde, en een derde van 2,5 is iets minder dan 1. 0,75 klopt.'
   ],
   valkuil: 'Keer een getal kleiner dan 1 maakt het kleiner. 8 × 0,4 is minder dan 8. Het antwoord is 3,2, niet 32.',
   oefenen: 'Je rekent een product uit, zoekt een ontbrekende factor, schat, of rekent in een verhaal. Geef de exacte uitkomst.',
@@ -686,9 +705,12 @@ export default {
   uitleg: 'Maak de deler een heel getal. Schuif daarvoor de komma bij beide getallen evenveel plaatsen naar rechts. Deel daarna. Moet je afronden? Reken eerst één cijfer verder en rond dan pas af.',
   voorbeeld: 'Bereken 0,594 : 0,54.',
   stappen: [
-   'Vermenigvuldig beide getallen met 100: 59,4 : 54.',
-   '54 past 1 keer in 59,4. Er blijft 5,4 over.',
-   '5,4 : 54 = 0,1. Samen 1,1. Controle: 1,1 × 0,54 = 0,594.'
+   'Je deelt het makkelijkst door een heel getal. Schuif de komma van 0,54 twee plaatsen naar rechts. Dat is × 100. Je krijgt 54.',
+   'Doe bij 0,594 precies hetzelfde: 59,4. Beide getallen zijn nu 100 keer zo groot, dus de uitkomst blijft gelijk.',
+   'Kijk hoe vaak 54 in 59,4 past. Dat is 1 keer.',
+   'Er blijft 59,4 − 54 = 5,4 over.',
+   'Verdeel 54 in 10 stukken. Eén stuk is 5,4. Dat past precies in het gat: 0,1 keer.',
+   'Samen 1 + 0,1 = 1,1. Dus 0,594 : 0,54 = 1,1. Controle: 1,1 × 0,54 = 0,594.'
   ],
   valkuil: 'Schuif de komma niet bij maar één van de getallen. Dan verandert de uitkomst.',
   oefenen: 'Je deelt exact, of je rondt af op een gevraagd aantal decimalen. Soms staat de deling in een verhaal.',
@@ -731,9 +753,11 @@ export default {
   uitleg: 'Op een getallenlijn liggen negatieve getallen links van 0. Hoe verder naar links, hoe kleiner. −6 is dus kleiner dan −5. De afstand tot nul is het getal zonder minteken.',
   voorbeeld: 'Zet −6, 6, 4 en −5 van klein naar groot.',
   stappen: [
-   'De negatieve getallen zijn het kleinst. −6 ligt verder links dan −5.',
-   'Dan de positieve getallen: 4 en 6.',
-   'Van klein naar groot: −6, −5, 4, 6.'
+   'Kijk eerst naar nul. Negatieve getallen liggen links van 0, positieve getallen rechts.',
+   '−6 is 6 stappen naar links.',
+   '−5 is maar 5 stappen naar links. −6 ligt dus verder links en is kleiner.',
+   '4 en 6 liggen rechts van nul. 6 ligt het verst naar rechts.',
+   'Lees de lijn van links naar rechts. Van klein naar groot: −6, −5, 4, 6.'
   ],
   valkuil: '−6 is niet groter dan −5, ook al is 6 groter dan 5. Onder nul draait het om.',
   oefenen: 'Je leest een getal af op een getallenlijn, je ordent getallen, of je geeft de afstand tot nul.',
@@ -746,9 +770,12 @@ export default {
   uitleg: 'Plus een negatief getal is hetzelfde als min: −6 + (−2) = −6 − 2. Min een negatief getal is hetzelfde als plus: −6 − (−2) = −6 + 2. Gebruik daarna de getallenlijn.',
   voorbeeld: 'Bereken −6 − (−2).',
   stappen: [
-   'Min een negatief getal wordt plus: −6 + 2.',
-   'Begin bij −6 en ga 2 stappen naar rechts.',
-   'Je komt uit bij −4.'
+   'Leg −6 neer als 6 fiches van −1.',
+   '− (−2) betekent: haal twee fiches van −1 weg.',
+   'Er blijven 4 fiches van −1 over. Dat is −4. Dat is meer dan −6, want er ging iets negatiefs weg.',
+   'Iets negatiefs weghalen is hetzelfde als erbij doen. Dus min een negatief getal wordt plus: −6 + 2.',
+   'Controleer op de getallenlijn. Begin bij −6 en ga 2 stappen naar rechts.',
+   'Je komt uit bij −4. Dus −6 − (−2) = −6 + 2 = −4.'
   ],
   valkuil: '−6 − (−2) is niet −8. Twee mintekens achter elkaar worden plus.',
   oefenen: 'Je telt op en trekt af met negatieve getallen. Op hogere niveaus zijn beide getallen negatief.',
@@ -761,9 +788,12 @@ export default {
   uitleg: 'Reken eerst zonder mintekens. Bepaal dan het teken. Zijn de tekens gelijk? Dan is de uitkomst positief. Zijn ze verschillend? Dan is de uitkomst negatief. Keer 0 of 0 delen geeft 0.',
   voorbeeld: 'Bereken −8 × 4 en −32 ÷ (−4).',
   stappen: [
-   '8 × 4 = 32. Eén minteken: verschillende tekens. −8 × 4 = −32.',
-   '32 ÷ 4 = 8.',
-   'Twee mintekens: gelijke tekens. −32 ÷ (−4) = 8.'
+   '−8 is een sprong van 8 naar links.',
+   'Doe die sprong 4 keer. 8 × 4 = 32, en je gaat steeds naar links.',
+   'Je komt uit op −32. De tekens zijn verschillend (één minteken), dus de uitkomst is negatief: −8 × 4 = −32.',
+   'Nu −32 ÷ (−4). Dat betekent: hoeveel sprongen van −4 heb je nodig om bij −32 te komen?',
+   'Tel de sprongen. 32 ÷ 4 = 8.',
+   'Je telt 8 sprongen. Een aantal is gewoon positief. De tekens zijn gelijk (twee mintekens), dus −32 ÷ (−4) = 8.'
   ],
   valkuil: 'Het teken van het grootste getal beslist niet. Kijk alleen of de tekens gelijk of verschillend zijn.',
   oefenen: 'Je vermenigvuldigt en deelt met negatieve getallen. Op hogere niveaus reken je twee sommen, ook met 0.',

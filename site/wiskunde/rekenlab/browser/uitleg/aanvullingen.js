@@ -4,6 +4,7 @@
 export default {
  'rk.m.009': {
   stappen: [
+   'Het wordt warmer. Je begint bij −6 °C. De stippellijn is 0 °C.',
    'Van −6 °C naar 0 °C is 6 graden.',
    'Van 0 °C naar 2 °C is nog 2 graden.',
    'Samen 6 + 2 = 8. Het verschil is 8 °C.'
