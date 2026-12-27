@@ -12947,6 +12947,25 @@
     "vak": "scheikunde"
   },
   {
+    "id": "stoffen-veiligheidsborden-compleet",
+    "publicatiedatum": null,
+    "titel": "Alle veiligheidsborden in Stoffen zijn officieel",
+    "omschrijving": "Ook de borden voor gelaatsbescherming, eerste hulp, de veiligheidsdouche en de blusdeken zijn nu officiële tekeningen (ISO 7010).",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Stoffen",
+    "url": "scheikunde/stoffenlab.html",
+    "type": "verbeterd",
+    "prs": [
+      2600
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ]
+  },
+  {
     "id": "gesteentekringloop-20261227",
     "publicatiedatum": "2026-12-27",
     "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
@@ -14134,22 +14153,23 @@
     ]
   },
   {
-    "id": "stoffen-veiligheidsborden-compleet",
+    "id": "natuurkunde-fotos-aardlek-brugvoeg",
     "publicatiedatum": null,
-    "titel": "Alle veiligheidsborden in Stoffen zijn officieel",
-    "omschrijving": "Ook de borden voor gelaatsbescherming, eerste hulp, de veiligheidsdouche en de blusdeken zijn nu officiële tekeningen (ISO 7010).",
-    "vak": "scheikunde",
-    "lab": null,
-    "onderdeel": "Stoffen",
-    "url": "scheikunde/stoffenlab.html",
+    "titel": "Echte foto’s bij Elektriciteit in huis en Warmte",
+    "omschrijving": "Bekijk een echte aardlekschakelaar bij Elektriciteit in huis. Bij Warmte zie je de voeg in een brug: de ruimte om uit te zetten.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteit-in-huis/index.html",
+    "onderdeel": null,
+    "url": null,
     "type": "verbeterd",
     "prs": [
-      2600
+      2601
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "scheikunde/stoffenlab.html"
+      "natuurkunde/elektriciteit-in-huis/foto/aardlekschakelaar.webp",
+      "natuurkunde/warmtelab/foto/brugvoeg.webp"
     ]
   }
 ]
