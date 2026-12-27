@@ -310,8 +310,9 @@ export default {
   uitleg: 'Schaal 1 : 25000 betekent: 1 cm op de kaart is 25000 cm in het echt. Van kaart naar echt vermenigvuldig je. Van echt naar kaart deel je. Zet het antwoord daarna in een handige eenheid. Een schaalbalk werkt op dezelfde manier, bijvoorbeeld "2 cm is 5 m".',
   voorbeeld: 'Op een kaart met schaal 1 : 25000 liggen twee punten 4 cm uit elkaar. Hoe ver is dat in het echt?',
   stappen: [
-   '4 cm × 25000 = 100000 cm in het echt.',
-   '100000 cm : 100 = 1000 m.',
+   'Schaal 1 : 25000 betekent: 1 cm op de kaart is 25000 cm in het echt.',
+   'Je hebt 4 van die stukken: 4 × 25000 = 100000 cm in het echt.',
+   'In 1 meter gaan 100 centimeters. 100000 cm : 100 = 1000 m. Elk stuk is 250 m.',
    '1000 m = 1 km.'
   ],
   valkuil: '100000 is hier centimeters, geen meters. Schaal 1 : 25000 rekent altijd in dezelfde eenheid op de kaart en in het echt.',
@@ -325,9 +326,9 @@ export default {
   uitleg: 'Zoek eerst welke zijden bij elkaar horen. Dat zijn de overeenkomstige zijden: ze liggen tussen dezelfde hoeken. Deel twee bekende overeenkomstige zijden door elkaar. Dat geeft de schaalfactor. Gebruik die factor voor de andere zijden.',
   voorbeeld: 'Driehoek ABC en driehoek DEF zijn gelijkvormig. AB = 4 cm en DE = 6 cm. BC = 6 cm. Hoe lang is EF?',
   stappen: [
-   'AB hoort bij DE, en BC hoort bij EF.',
-   'De factor van ABC naar DEF is 6 : 4 = 1,5.',
-   'EF = 1,5 × 6 = 9 cm.'
+   'Zoek welke zijden bij elkaar horen. AB hoort bij DE, en BC hoort bij EF.',
+   'Van AB en DE ken je beide maten. De factor van ABC naar DEF is 6 : 4 = 1,5.',
+   'Leg BC langs EF. EF is anderhalf keer zo lang: 1,5 × 6 = 9 cm.'
   ],
   valkuil: 'Gebruik niet zomaar de zijden die even lang lijken of in de tekening even ver weg staan. Kijk naar de hoeken. Let ook op de richting: van DEF naar ABC is de factor 4/6 = 2/3.',
   oefenen: 'Je zoekt de overeenkomstige zijde, of je bepaalt eerst de factor en berekent daarmee een zijde. Bij de opgaven hoort een tekening.',
@@ -340,9 +341,9 @@ export default {
   uitleg: 'Vermenigvuldig je alle lengtes met een factor? Dan wordt de oppervlakte factor × factor zo groot. De inhoud wordt factor × factor × factor zo groot. Bereken zo nodig eerst de lengtefactor: deel de lengte in de kopie door de bijbehorende oorspronkelijke lengte.',
   voorbeeld: 'Een balk heeft een inhoud van 12 cm³. Alle lengtes worden 3 keer zo groot. Wat wordt de inhoud? En hoeveel keer zo groot wordt de oppervlakte van een zijvlak?',
   stappen: [
-   'De lengtefactor is 3.',
-   'Oppervlakte: 3 × 3 = 9 keer zo groot.',
-   'Inhoud: 3 × 3 × 3 = 27 keer zo groot. 12 × 27 = 324 cm³.'
+   'De lengtefactor is 3. In de lengte passen er 3 balken naast elkaar.',
+   'Een zijvlak groeit in twee richtingen: 3 × 3 = 9 keer zo groot.',
+   'De inhoud groeit in drie richtingen: 3 × 3 × 3 = 27 keer zo groot. 12 × 27 = 324 cm³.'
   ],
   valkuil: 'De inhoud wordt niet 3 keer zo groot. De balk groeit in drie richtingen tegelijk. Daarom gebruik je de factor drie keer.',
   oefenen: 'Je berekent een nieuwe oppervlakte of inhoud, of de factor waarmee die verandert. Geef exacte antwoorden. Een breuk mag.',
@@ -372,8 +373,9 @@ export default {
   uitleg: 'Reken voor elke aanbieding de prijs per kilo uit: prijs : aantal kilo. Bij een actie zoals "3 halen, 2 betalen" reken je eerst uit hoeveel je betaalt en hoeveel kilo je krijgt. Controleer of de actie past bij wat je koopt.',
   voorbeeld: 'Zak A: 500 g havermout voor 2,40 euro, met "3 halen, 2 betalen". Zak B: 750 g voor 3,30 euro. Je koopt 3 zakken. Wat is per kilo het goedkoopst?',
   stappen: [
-   'Zak A: je betaalt 2 × 2,40 = 4,80 euro voor 3 × 500 g = 1,5 kg. Per kilo: 4,80 : 1,5 = 3,20 euro.',
-   'Zak B: 750 g = 0,75 kg. Per kilo: 3,30 : 0,75 = 4,40 euro.',
+   'Zak A: je krijgt 3 zakken en betaalt er 2. Dat is 2 × 2,40 = 4,80 euro voor 1,5 kg.',
+   'Verdeel 4,80 over de 3 zakken: 1,60 per 500 g. Een kilo is 2 zakken: 3,20 euro.',
+   'Zak B: 750 g is 3 stukken van 250 g. Eén stuk kost 3,30 : 3 = 1,10. Een kilo is 4 stukken: 4,40 euro.',
    'Zak A met de actie is het goedkoopst per kilo. Zonder actie zou A 4,80 euro per kilo kosten.'
   ],
   valkuil: 'Vergelijk niet de prijs per zak. De zakken zijn niet even groot. Vergelijk altijd per kilo of per liter.',
@@ -387,9 +389,9 @@ export default {
   uitleg: 'Bij een constante snelheid geldt: afstand = snelheid × tijd. Ook geldt: tijd = afstand : snelheid en snelheid = afstand : tijd. Zorg eerst dat de eenheden bij elkaar passen. Bij km/uur reken je met km en uren.',
   voorbeeld: 'Een fietser rijdt 18 km/uur. Hoeveel km legt hij af in 20 minuten?',
   stappen: [
-   '20 minuten = 20/60 uur = 1/3 uur.',
-   'Afstand = snelheid × tijd = 18 × 1/3.',
-   '18 × 1/3 = 6 km.'
+   'Een uur is 60 minuten. Daar passen 3 stukken van 20 minuten in. Dus 20 minuten = 1/3 uur.',
+   'In een heel uur rijd je 18 km. Verdeel die afstand ook in 3 stukken: 18 : 3 = 6 km.',
+   'Afstand = snelheid × tijd = 18 × 1/3 = 6 km.'
   ],
   valkuil: 'Reken niet 18 × 20 = 360 km. De snelheid is per uur, dus de tijd moet ook in uren. Denk ook aan 1 uur = 60 minuten, niet 100.',
   oefenen: 'Je berekent de afstand, de reistijd of de snelheid. Soms staat de afstand in meters en de snelheid in km/uur. Reken dan eerst om.',
@@ -402,9 +404,9 @@ export default {
   uitleg: 'Een prijs per maat zegt wat 1 kg, 1 m of 1 l kost. Zet de hoeveelheid eerst in dezelfde eenheid als de prijs. Kosten = hoeveelheid × prijs per maat. Ken je de kosten? Dan is hoeveelheid = kosten : prijs per maat.',
   voorbeeld: 'Noten kosten 9,50 euro per kg. Je koopt 1600 g. Wat betaal je?',
   stappen: [
-   'Zet gram om naar kilogram. 1600 g = 1,6 kg.',
-   'Kosten = 1,6 × 9,50.',
-   '1,6 × 9,50 = 15,20 euro.'
+   'Zet gram om naar kilogram. 1600 g is 1 kg en nog 0,6 kg. Dus 1,6 kg.',
+   '1 kg kost 9,50 euro. De andere 0,6 kg kost 0,6 × 9,50 = 5,70 euro.',
+   'Samen is dat 15,20 euro. In één keer: 1,6 × 9,50 = 15,20.'
   ],
   valkuil: 'Reken niet 1600 × 9,50. De prijs is per kilo, niet per gram. Zet de hoeveelheid eerst om.',
   oefenen: 'Je berekent de kosten, de hoeveelheid of de prijs per maat. De eenheden verschillen soms, zoals cm en m of ml en l.',
@@ -418,7 +420,7 @@ export default {
   voorbeeld: 'In deze opgave is 1 euro = 1,10 dollar. Je wisselt 50 euro. Wisselen kost 2,50 euro. Die kosten gaan eraf voordat je wisselt. Hoeveel dollar krijg je?',
   stappen: [
    'Haal eerst de kosten eraf. 50 − 2,50 = 47,50 euro.',
-   'Van euro naar dollar vermenigvuldig je. 47,50 × 1,10.',
+   'Voor elke euro krijg je 1 dollar en nog 0,10 dollar. Er komt dus een tiende bij. Dat is × 1,10.',
    '47,50 × 1,10 = 52,25 dollar.'
   ],
   valkuil: 'Haal de kosten in de goede munt en op het goede moment eraf. Kosten in euro trek je af van een bedrag in euro. Ga je van dollar naar euro? Deel dan door de koers. Vermenigvuldigen is daar fout.',

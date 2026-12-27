@@ -234,9 +234,10 @@ export default {
   uitleg: 'Wisselgeld bereken je met aanvullen: tel vanaf de prijs door tot het bedrag dat je betaalt. Spring eerst naar een rond bedrag. Gepast betalen betekent dat je precies het bedrag geeft.',
   voorbeeld: 'Iets kost € 7,35. Je betaalt met € 11,00. Hoeveel krijg je terug?',
   stappen: [
-   'Van € 7,35 naar € 7,40 is 5 cent. Van € 7,40 naar € 8,00 is 60 cent.',
+   'Spring eerst naar een rond bedrag. Van € 7,35 naar € 7,40 is 5 cent. Van € 7,40 naar € 8,00 is 60 cent.',
    'Van € 8,00 naar € 11,00 is € 3,00.',
-   'Samen: € 0,05 + € 0,60 + € 3,00 = € 3,65.'
+   'Samen: € 0,05 + € 0,60 + € 3,00 = € 3,65.',
+   'Controleer: 7,35 + 3,65 = 11,00.'
   ],
   valkuil: 'Reken met centen goed door. 11,00 − 7,35 is geen 4,35. Controleer: 7,35 + 3,65 = 11,00.',
   oefenen: 'Je geeft hoeveel hele euro en losse cent je gepast betaalt, of je berekent het wisselgeld.',

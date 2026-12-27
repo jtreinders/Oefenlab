@@ -513,5 +513,60 @@ ${anim('rk-sneeuwbal')}
   snap:`<p>“1 procentpunt erbij” en “100% meer” kunnen over <b>hetzelfde</b> gaan. Hoe kan dat?</p>
 ${anim('rk-robothond')}
 <p>Procentpunt vergelijkt met alle mensen. Procent vergelijkt met de groep van eerst. Let daarop bij nieuws.</p>`
+ },
+ // ---- Snelheid en prijs ----
+ 'rk.v.024': {
+  snap:`<p>80 km per uur, maar je rijdt geen heel uur. Wat dan? <b>Halveer</b> de tijd en kijk wat de weg doet.</p>
+${anim('rk-halve-uren')}
+<p>Zet minuten altijd eerst om naar een deel van een uur. 30 minuten is 1/2 uur, 15 minuten is 1/4 uur.</p>`
+ },
+ 'rk.v.025': {
+  snap:`<p>Het kaartje zegt “per kilo”. Jij koopt minder dan een kilo. Kijk naar deze <b>kaas</b>.</p>
+${anim('rk-kaas')}
+<p>Schat eerst: is het meer of minder dan een kilo? Dan weet je of je meer of minder betaalt.</p>`
+ },
+ 'rk.v.023': {
+  snap:`<p>De kleinste prijs is niet altijd het goedkoopst. Zet eerst <b>evenveel</b> naast elkaar.</p>
+${anim('rk-shampoo')}
+<p>In plaats van evenveel kopen kun je ook allebei per liter of per kilo uitrekenen. Dat is hetzelfde idee.</p>`,
+  voorkennis:[{stap:'rk.v.025', tekst:'Prijzen per maat', waarom:'Daar reken je met een prijs per kilo.'}]
+ },
+ 'rk.v.026': {
+  snap:`<p>Wanneer doe je keer en wanneer delen? Bij <b>festivalmuntjes</b> zie je het verschil.</p>
+${anim('rk-festivalmunten')}
+<p>Schrijf eerst op: 1 van de ene munt is zoveel van de andere. Kijk dan welke kant je op gaat.</p>`
+ },
+ // ---- Geld en budget ----
+ 'rk.m.023': {
+  snap:`<p>Aftrekken met centen gaat snel mis. Doe het zoals bij de <b>kassa</b>: tel door.</p>
+${anim('rk-doortellen')}
+<p>Eerst de centen tot een hele euro, daarna de hele euro’s.</p>`
+ },
+ 'rk.m.024': {
+  snap:`<p>Raak je de draad kwijt bij veel bedragen? Zie je geld als <b>water in een ton</b>.</p>
+${anim('rk-geldton')}
+<p>Schrijf na elke stap op hoeveel er in de ton zit. Zo vergeet je niets.</p>`
+ },
+ // ---- Schaal ----
+ 'rk.v.019': {
+  snap:`<p>Wat zegt 1 : 50 eigenlijk? Zet 50 <b>speelgoedauto’s</b> achter elkaar.</p>
+${anim('rk-speelgoedauto')}
+<p>Bedenk altijd of je antwoord kan kloppen. Een auto is een paar meter, geen paar kilometer.</p>`
+ },
+ 'rk.v.020': {
+  snap:`<p>Zoom je in op een driehoek, dan groeien <b>alle zijden even hard</b>. Leg ze maar langs elkaar.</p>
+${anim('rk-inzoomen')}
+<p>Zoek dus twee zijden die bij elkaar horen en die je allebei kent. Daaruit haal je de factor.</p>`,
+  voorkennis:[{stap:'rk.m.036', tekst:'Vergroten en verkleinen', waarom:'Daar zie je wanneer de vorm gelijk blijft.'}]
+ },
+ 'rk.v.021': {
+  snap:`<p>Zijden 4 keer zo lang. Waarom is het vierkant dan meer dan 4 keer zo groot? Leg <b>tegels</b>.</p>
+${anim('rk-tegelfactor')}
+<p>Tel de richtingen. Een lijn heeft er 1, een vlak 2 en een blok 3. Zo vaak gebruik je de factor.</p>`
+ },
+ 'rk.m.036': {
+  snap:`<p>Wanneer blijft de vorm gelijk? Rek een <b>foto van een bal</b> uit en kijk of het een bal blijft.</p>
+${anim('rk-bal-of-ei')}
+<p>Reken de factor voor de breedte en voor de hoogte apart uit. Zijn ze gelijk? Dan klopt de vorm.</p>`
  }
 };
