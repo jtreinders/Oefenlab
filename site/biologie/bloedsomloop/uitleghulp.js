@@ -19,12 +19,16 @@ window.HULP_BLOEDSOMLOOP = {
   'langzaam': {
     snap: '<p>Als je een tuinslang dichtknijpt, gaat het water juist <b>sneller</b>. Waarom gaat het bloed in dunne haarvaten dan langzamer? Omdat er heel veel naast elkaar liggen. Kijk naar een beek.</p><div data-uh-anim="bloed-beek"></div>'
   },
-  'bouw-vaten': { geen: 'twijfelpunt over de spieren in de slagaderwand (issue #2520)' },
+  'bouw-vaten': {
+    snap: '<p>Hoe stroomt het bloed door als het hart even niet knijpt? Denk aan een ballon. Blaas je erin, dan rekt de wand uit. Laat je los, dan veert de wand terug en duwt de lucht eruit.</p><p>Zo werkt de wand van een slagader ook. Tussen twee hartslagen duwt hij het bloed verder. Die golf voel je bij je pols.</p>'
+  },
   'aderkleppen': {
     meer: '<p>Hoe komt het bloed uit je voeten eigenlijk omhoog? Je beenspieren helpen mee.</p><div data-uh-anim="bloed-kuit"></div><p>Sta je lang stil, dan werkt die pomp niet. Er blijft bloed in je benen. Daarom vallen soldaten op wacht soms flauw.</p>'
   },
   'namen': { geen: 'zet de regel al in een tabel met voorbeelden' },
-  'uitzonderingen': { geen: 'twijfelpunt over voedingsstoffen en afvalstoffen in slagaders en aders (issue #2520)' },
+  'uitzonderingen': {
+    snap: '<p>Een slagader herken je niet aan het bloed dat erin zit. Je herkent hem aan de <b>richting</b>.</p><ul><li>Slagader: het bloed stroomt <b>van het hart af</b>.</li><li>Ader: het bloed stroomt <b>naar het hart toe</b>.</li></ul><p>Dat klopt altijd, ook bij de longen. Dan zijn het geen uitzonderingen meer om te onthouden.</p>'
+  },
   'holle-spier': {
     snap: '<p>Waarom staat <b>links</b> in de tekening aan de rechterkant? Het gaat om links en rechts van de persoon zelf, niet van jou.</p><div data-uh-anim="bloed-omdraaien"></div><p>In de tekening kijkt de persoon jou ook aan.</p>'
   },
@@ -38,12 +42,16 @@ window.HULP_BLOEDSOMLOOP = {
   'kransvaten': {
     snap: '<p>Het hart zit vol bloed. Waarom heeft het dan nog <b>eigen</b> bloedvaten nodig? Vergelijk het met een tankwagen.</p><div data-uh-anim="bloed-tankwagen"></div><p>De wand van het hart is te dik. Zuurstof uit het bloed in de kamers komt niet diep genoeg in de spier.</p>'
   },
-  'verkalking': { geen: 'twijfelpunt over wat een hartinfarct is (issue #2520)' },
+  'verkalking': {
+    snap: '<p>Een hartinfarct en een hartstilstand zijn niet hetzelfde.</p><ul><li><b>Hartinfarct:</b> een bloedvat van het hart zit dicht. Het hart klopt meestal nog. Iemand heeft vaak pijn op de borst.</li><li><b>Hartstilstand:</b> het hart pompt niet meer. Iemand valt neer en moet gereanimeerd worden.</li></ul><p>Een infarct kan wel een hartstilstand veroorzaken.</p>'
+  },
   'bestanddelen': { geen: 'noemt de vier bestanddelen' },
   'hoeveel': {
     meer: '<p>Rode bloedcellen gaan maar een paar maanden mee. Daarom maakt je lichaam steeds nieuwe, ook als je slaapt.</p><p>Hoeveel? Ongeveer <b>2 miljoen per seconde</b>. In de tijd dat je deze zin leest, zijn er dus al miljoenen bij gekomen.</p>'
   },
-  'wat-doen': { geen: 'twijfelpunt over waarom bloedplaatjes geen cellen zijn (issue #2520)' },
+  'wat-doen': {
+    meer: '<p>Bloedplaatjes komen van reuzencellen in het rode beenmerg. Zo’n cel is veel groter dan een gewone bloedcel. Hij valt uiteen in een paar duizend kleine stukjes: de bloedplaatjes.</p><p>Een bloedplaatje leeft maar ongeveer tien dagen. Je beenmerg maakt er dus steeds nieuwe bij.</p>'
+  },
   'stolling': { geen: 'vier korte stappen; het beeld laat ze zien' },
   'hemoglobine': { geen: 'één stof met één taak; het beeld laat het vastzitten en loslaten zien' },
   'gaswisseling': { geen: 'het lab Ademhaling legt dit uitgebreid uit' },
@@ -67,7 +75,9 @@ window.HULP_BLOEDSOMLOOP = {
   'geheugen': {
     meer: '<p>Je afweer onthoudt een ziekteverwekker. Waarom kun je dan toch <b>elk jaar griep</b> krijgen?</p><p>Het griepvirus verandert steeds een beetje van buiten. Je afweer zoekt naar het oude uiterlijk en herkent het nieuwe virus niet goed. Het is als een dief die elk jaar een andere jas aantrekt.</p>'
   },
-  'vaccinatie': { geen: 'twijfelpunt over het percentage gevaccineerde kinderen (issue #2520)' },
+  'vaccinatie': {
+    meer: '<p>Een prik beschermt niet alleen jou. Sommige mensen kunnen geen prik krijgen, zoals baby’s die nog te jong zijn.</p><p>Zijn bijna alle mensen om hen heen gevaccineerd, dan kan de ziekte hen moeilijk bereiken. Dat heet <b>groepsbescherming</b>. Die werkt alleen als genoeg mensen meedoen.</p>'
+  },
   'voorkomen': { geen: 'noemt vier gewoonten' },
   'kleine-ongelukjes': { geen: 'vaste handelingen; extra tekst leidt af' },
   'vier-stappen': { geen: 'vaste handelingen; extra tekst leidt af' },
@@ -76,10 +86,14 @@ window.HULP_BLOEDSOMLOOP = {
   'aed': { geen: 'vaste handelingen; extra tekst leidt af' },
   'vwo-twee-gassen': { geen: 'vwo-stap; bouwt voort op Zuurstofrijk en zuurstofarm' },
   'vwo-slagaders': { geen: 'vwo-stap; het lab Hart en bloeddruk gaat hier verder op in' },
-  'vwo-voedingsstoffen': { geen: 'twijfelpunt over het woord altijd en de leverader (issue #2520)' },
+  'vwo-voedingsstoffen': {
+    snap: '<p>De lever werkt als een voorraadkast. Volg de glucose op twee momenten.</p><ul><li><b>Net na het eten:</b> de poortader zit vol glucose. De lever slaat een deel op. In de leverader zit dus minder glucose dan in de poortader.</li><li><b>Uren later:</b> uit de darm komt weinig glucose. De lever haalt glucose uit de voorraad. In de leverader zit nu meer glucose dan in de poortader.</li></ul>'
+  },
   'vwo-hartbouw': { geen: 'vwo-stap; het lab Hart en bloeddruk gaat hier verder op in' },
   'vwo-inspanning': { geen: 'vwo-stap; het lab Hart en bloeddruk gaat hier verder op in' },
-  'vwo-kransvaten': { geen: 'twijfelpunt over het zuurstofverbruik van het hart bij sporten (issue #2520)' },
+  'vwo-kransvaten': {
+    snap: '<p>Het hart zit vol bloed. Waarom heeft het dan eigen bloedvaten nodig? Het bloed in de kamers en boezems stroomt alleen langs de <b>binnenkant</b> van de wand.</p><p>De hartspier is dik. Zuurstof komt vanaf de binnenkant niet ver genoeg de spier in. De kransslagaders brengen het bloed daarom tot in de spier zelf, via haarvaten tussen de spiercellen.</p>'
+  },
   'vwo-rode-bloedcellen': { geen: 'vwo-stap; bij elk kenmerk staat al waar het goed voor is' },
   'vwo-bloedplasma': { geen: 'vwo-stap; het lab Haarvaten, lymfe en stolling gaat hier verder op in' },
   'vwo-lymfeknopen': { geen: 'vwo-stap; het lab Haarvaten, lymfe en stolling gaat hier verder op in' },
