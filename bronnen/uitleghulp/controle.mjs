@@ -46,6 +46,7 @@ const stoffen = (naam, bestand, delen) => { const hoort = id => delen.includes(i
 
 /* Rekenlabs: een stap is hier een vaardigheid (één knop per vaardigheid). Hulp voor alle rekenlabs staat in één bestand; vaardigheden uit site/rekenen/labs.js. */
 const { labPerId } = await laad('site/rekenen/labs.js'), REKENHULP = (await laad('site/wiskunde/rekenlab/uitleg/hulp.mjs')).HULP;
+Object.assign(window.UitlegHulp.animaties, (await laad('site/wiskunde/rekenlab/uitleg/hulp-animaties.mjs')).ANIMATIES);
 const rekenen = id => { const lab = labPerId.get(id); return { naam: 'Rekenen, ' + lab.titel, vak: 'rekenen', pagina: `rekenen/${id}.html`,
   stappen: () => lab.vaardigheden,
   hulp: async () => Object.fromEntries(Object.entries(REKENHULP).filter(([k]) => lab.vaardigheden.includes(k))) }; };

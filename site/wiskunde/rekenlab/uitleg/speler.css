@@ -12,6 +12,9 @@
 .sb-markeer{fill:none;stroke:#8a5a00;stroke-width:3;stroke-dasharray:6 4}
 .sb-deel{stroke:var(--ol-ink);stroke-width:1.5}
 .sb-as,.sb-streep{stroke:var(--ol-ink);stroke-width:2}
+/* Dekkend, met een dun randje in dezelfde kleur: zo zie je geen naad tussen stukken die nog vastzitten. */
+.sb-stukvul{fill:var(--vak);fill:color-mix(in srgb,var(--vak) 60%,#fff);stroke:var(--vak);stroke:color-mix(in srgb,var(--vak) 60%,#fff);stroke-width:2}
+.sb-snede{stroke:#8a5a00;stroke-width:4}
 .sb-as-punt{fill:var(--ol-ink)}
 .sb-sprong{fill:none;stroke:var(--vak);stroke-width:2.5}
 .sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}

@@ -428,7 +428,57 @@ function graaf(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
+// ---- losse stukken die kunnen schuiven, gesneden en samengevoegd worden (sinds de uitgebreide animaties, 12-2026) ----
+const r2 = getal => Math.round(getal * 100) / 100;
+
+// Eén rechthoekig stuk. kleur: 0 = wit, 1 = vol. rand: 0 = geen lijn (het stuk zit nog vast aan de rest). wit: 0 = doorzichtig.
+function stuk(it){
+ const {x=0,y=0,b=40,h=40,kleur=0,rand=1,wit=1,zicht=1} = it;
+ const vak = `x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${r(h)}"`;
+ return `<g opacity="${r2(zicht)}"><rect class="sb-leeg" ${vak} style="opacity:${r2(wit)}"/><rect class="sb-stukvul" ${vak} style="opacity:${r2(kleur)}"/><rect class="sb-rand" ${vak} style="opacity:${r2(rand)}"/></g>`;
+}
+
+// Eén punt van een taart, van hoek `van` tot `tot` (graden, 0 = boven). uit: zo ver schuift de punt naar buiten.
+function taartpunt(it){
+ const {cx=100,cy=100,straal=60,van=0,tot=90,uit=0,kleur=0,rand=1,wit=1,zicht=1} = it;
+ const g = (van + tot) / 2 * Math.PI / 180;
+ const d = tot - van > 359.5 ? `M${r(cx)} ${r(cy - straal)} a${r(straal)} ${r(straal)} 0 1 1 -.01 0 Z` : sector(cx + uit * Math.sin(g), cy - uit * Math.cos(g), straal, van, tot);
+ return `<g opacity="${r2(zicht)}"><path class="sb-leeg" d="${d}" style="opacity:${r2(wit)}"/><path class="sb-stukvul" d="${d}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${d}" stroke-linejoin="round" style="opacity:${r2(rand)}"/></g>`;
+}
+
+// Snijlijn. Laat hem groeien met begin:{x2:x1, y2:y1, zicht:1}.
+function snede(it){
+ const {x1=0,y1=0,x2=0,y2=0,nadruk=0,zicht=1} = it;
+ return `<g opacity="${r2(zicht)}"><line class="sb-as" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}"/><line class="sb-snede" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" style="opacity:${r2(nadruk)}"/></g>`;
+}
+
+// Stippellijn om een groep: een rechthoek, of een ring als er een straal is.
+function kader(it){
+ const {x=0,y=0,b=100,h=60,cx=0,cy=0,straal=0,zicht=1} = it;
+ return straal > 0
+  ? `<circle class="sb-markeer" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal)}" opacity="${r2(zicht)}"/>`
+  : `<rect class="sb-markeer" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${r(h)}" rx="8" opacity="${r2(zicht)}"/>`;
+}
+
+// Een punt dat over de getallenlijn springt: v loopt van 0 naar 1, met `stukken` sprongen op de hele lijn.
+function springer(it){
+ const {x=30,y=120,b=340,stukken=4,v=0,hoog=34,zicht=1} = it;
+ const w = b / stukken, n = v * stukken, heel = Math.floor(n + 1e-6), f = Math.max(0, n - heel);
+ const boog = (i, tot) => { let d = ''; for(let k = 0; k <= 12; k++){ const q = tot * k / 12; d += `${k ? 'L' : 'M'}${r(x + (i + q) * w)} ${r(y - 10 - Math.sin(Math.PI * q) * hoog)}`; } return `<path class="sb-sprong" d="${d}"/>`; };
+ let s = `<g opacity="${r2(zicht)}">`;
+ for(let i = 0; i < heel; i++) s += boog(i, 1);
+ if(f > .01) s += boog(heel, f);
+ return s + `<circle class="sb-punt" cx="${r(x + n * w)}" cy="${r(y - Math.sin(Math.PI * f) * (hoog + 10))}" r="10"/></g>`;
+}
+
+// Een poppetje, met of zonder bril.
+function poppetje(it){
+ const {x=0,y=0,maat=1,bril=0,kleur=0,zicht=1} = it;
+ const lijf = 'M-15 32 Q-15 11 0 11 Q15 11 15 32 Z';
+ return `<g opacity="${r2(zicht)}" transform="translate(${r(x)} ${r(y)}) scale(${r2(maat)})"><path class="sb-leeg" d="${lijf}"/><path class="sb-stukvul" d="${lijf}" style="opacity:${r2(kleur)}"/><path class="sb-rand" d="${lijf}"/><circle class="sb-leeg" r="11"/><circle class="sb-rand" r="11"/>${bril ? '<path class="sb-rand" d="M-9 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>' : ''}</g>`;
+}
+
+export const bouwers = {stuk, taartpunt, snede, kader, springer, poppetje, strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
@@ -454,14 +504,20 @@ function mengWaarde(a, b, t){
 }
 const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...it, zicht: 0} : it;
 
+// Extra velden op een item in `naar`:
+// fase:[a,b]  het item beweegt alleen in dat deel van de overgang, zodat dingen na elkaar gebeuren;
+// begin:{...} waar een nieuw item begint (anders verschijnt het op zijn eigen plek).
 export function mengScenes(van, naar, t){
+ // Oude tekst verdwijnt voordat nieuwe verschijnt; anders staan ze even door elkaar.
+ const isTekst = it => it.soort === 'tekst' || it.soort === 'breuk';
+ const eigen = it => it.fase ? Math.max(0, Math.min(1, (t - it.fase[0]) / (it.fase[1] - it.fase[0]))) : t;
  const oud = new Map((van?.items || []).map(it => [it.id, it]));
  const items = [];
  for(const it of naar?.items || []){
   const vorig = oud.get(it.id);
-  items.push(vorig && vorig.soort === it.soort ? mengWaarde(vorig, it, t) : mengWaarde({...it, zicht: 0}, it, t));
+  items.push(vorig && vorig.soort === it.soort ? mengWaarde(vorig, it, eigen(it)) : mengWaarde({...it, zicht: 0, ...it.begin}, it, isTekst(it) && !it.fase ? Math.max(0, 2 * t - 1) : eigen(it)));
   oud.delete(it.id);
  }
- for(const it of oud.values()) items.push({...it, zicht: (it.zicht ?? 1) * (1 - t)});
+ for(const it of oud.values()) items.push({...it, zicht: (it.zicht ?? 1) * (isTekst(it) ? Math.max(0, 1 - 2 * t) : 1 - t)});
  return {items};
 }

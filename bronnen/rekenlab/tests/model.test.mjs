@@ -139,3 +139,4 @@ import '../integratie5c/integration.test.mjs';
 import '../integratie5d/integration.test.mjs';
 import '../bouwronde5d-a/model.test.mjs';
 import './kwaliteitsronde.test.mjs';
+import './uitleganimaties.test.mjs';
