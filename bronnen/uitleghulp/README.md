@@ -245,7 +245,7 @@ simpele vergelijkingen (LABSTIJL §7a). Lees elke hulptekst na op zulke woorden.
   heuvel voor de spierkracht en de schrijfwijze van een druk komen uit `site/biologie/klepregel.js`. De druk tussen de kleppen wordt
   nergens ingevuld: ze volgt uit hoe hard de spier knijpt en hoe vol het vat is.
   De getallen zijn vastgelegd in `bronnen/tests/spierpomp.test.mjs`.
-- *Scherpstellen* (Zintuigen, stap Scherpstellen): straalspier, lensbandjes en lens samen in beeld, links van voren en rechts van
+- *Scherpstellen* (Zintuigen, stap Scherpstellen): kringspier, lensbandjes en lens samen in beeld, links van voren en rechts van
   opzij, van ver naar dichtbij. De spier is een ring: trekt hij samen, dan wordt de opening nauwer, hebben de bandjes lengte over
   en veert de lens terug naar zijn eigen bolle vorm. Het beeld valt eerst achter het netvlies en schuift ernaartoe. De code en het
   rekenmodel staan in `site/biologie/zintuigen/scherpstellen.js`; het lab registreert de animatie met
