@@ -14152,5 +14152,24 @@
       "natuurkunde/elektriciteit-in-huis/foto/aardlekschakelaar.webp",
       "natuurkunde/warmtelab/foto/brugvoeg.webp"
     ]
+  },
+  {
+    "id": "techniek-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Techniek: uitleg en vragen nagekeken",
+    "omschrijving": "De uitleg in tien technieklabs is met bronnen vergeleken. De cameravragen bij Productietechniek laten nu ook zien wanneer een instelling wél verschil maakt.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2603
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/oefenvragen.js"
+    ]
   }
 ]

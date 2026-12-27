@@ -200,7 +200,7 @@ export const ONDERDELEN = {
     zuigerstang: {naam: 'zuigerstang', wat: 'Verbindt de zuiger met het kruishoofd.'},
     pakkingbus: {naam: 'pakkingbus', wat: 'Dichting waar de zuigerstang de cilinder uit gaat. Zo lekt er geen stoom.'},
     kruk: {naam: 'kruk', wat: 'Arm op de as. Maakt van heen en weer een draaiing.'},
-    veiligheidsklep: {naam: 'veiligheidsklep', wat: 'Gaat open als de druk in de ketel te hoog wordt. Zo kan de ketel niet ontploffen.'},
+    veiligheidsklep: {naam: 'veiligheidsklep', wat: 'Gaat open als de druk in de ketel te hoog wordt. Dat helpt een ontploffing voorkomen.'},
     manometer: {naam: 'manometer', wat: 'Meet de druk van de stoom.'},
   },
   stirling: {

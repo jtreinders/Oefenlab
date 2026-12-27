@@ -162,7 +162,7 @@ export function epsOordeel(m, eps) {
     if (eps > 22) return {soort: 'hint', tekst: 'Hoger dan bij de meeste dieselmotoren. De druk wordt erg hoog en de motor moet zwaar gebouwd zijn.'};
     return {soort: 'good', tekst: 'Gebruikelijk voor een dieselmotor (ongeveer 12 tot 22).'};
   }
-  if (eps > 12) return {soort: 'bad', tekst: 'Te hoog voor een benzinemotor. Het mengsel kan vanzelf ontbranden vóór de vonk: de motor gaat pingelen (klopt).'};
+  if (eps > 12) return {soort: 'bad', tekst: 'Te hoog voor een gewone benzinemotor. Het mengsel kan vanzelf ontbranden vóór de vonk: de motor gaat pingelen (klopt).'};
   if (eps < 7) return {soort: 'hint', tekst: 'Laag. De motor werkt, maar haalt minder arbeid uit de brandstof.'};
   return {soort: 'good', tekst: 'Gebruikelijk voor een benzinemotor (ongeveer 8 tot 12).'};
 }
@@ -442,7 +442,7 @@ export const KENMERKEN = [
   {t: 'De brandstof ontbrandt vanzelf in hete lucht.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Dat heet zelfontbranding (compressieontsteking).'},
   {t: 'Compressieverhouding van ongeveer 18.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Een diesel moet de lucht heel sterk samenpersen om hem heet genoeg te maken.'},
   {t: 'Compressieverhouding van ongeveer 10.', goed: 'benzinemotor', fout: 'dieselmotor', w: 'Veel hoger gaat bij benzine niet: dan ontbrandt het mengsel vanzelf en gaat de motor pingelen. Moderne benzinemotoren met directe inspuiting halen ongeveer 11 tot 14.'},
-  {t: 'Heeft een verstuiver in de cilinderkop.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De verstuiver spuit dieselolie direct in de cilinder.'},
+  {t: 'Heeft wel een verstuiver, maar geen bougie.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De verstuiver spuit dieselolie in de hete lucht. Een vonk is niet nodig. Sommige benzinemotoren hebben ook een verstuiver in de cilinder, maar altijd met een bougie.'},
   {t: 'Eén arbeidsslag per omwenteling van de krukas.', goed: 'tweetakt', fout: 'viertakt', w: 'Bij een viertakt is dat één arbeidsslag per twee omwentelingen.'},
   {t: 'Heeft kleppen en een nokkenas.', goed: 'viertakt', fout: 'tweetakt', w: 'Een eenvoudige tweetakt heeft poorten in de cilinderwand in plaats van kleppen.'},
   {t: 'Het vers mengsel gaat eerst door het carter.', goed: 'tweetakt', fout: 'viertakt', w: 'Dat heet carterspoeling.'},
