@@ -3,6 +3,9 @@
    `snap` = Ik snap het nog niet, `meer` = Leg me meer uit, `geen` = waarom een stap geen knop heeft.
    De knoppen komen uit gedeeld/uitleghulp.js. Links zijn relatief vanaf de pagina natuurkunde/quantummechanicalab.html. */
 import '../../gedeeld/uitleghulp.js';
+import { golvenAnimatie } from './twee-golven.js';
+import { lopersAnimatie } from './hardlopers.js';
+import { schilAnimatie } from './bolschil.js';
 
 export const HULP = {
   /* ---------- Dubbelespleetexperiment ---------- */
@@ -21,6 +24,7 @@ export const HULP = {
 <ul><li><b>Berg op berg</b> (of dal op dal): de golven versterken elkaar. Het water gaat daar extra hoog en laag.</li>
 <li><b>Berg op dal</b>: de golven heffen elkaar op. Het water blijft daar vlak.</li></ul>
 <p>Wat het wordt, hangt af van de afstand tot de twee plonzen. Is de ene weg precies een hele golflengte langer dan de andere, dan komt berg weer op berg. Is hij een halve golflengte langer, dan komt berg op dal.</p>
+<div data-uh-anim="twee-golven"></div>
 <p>De twee spleten zijn de twee plonzen. Het scherm laat zien waar de golven elkaar versterken en waar ze uitdoven.</p>`,
     meer: `<p>Welke golf is dit eigenlijk? Geen watergolf en geen geluidsgolf. Het is de <b>golffunctie</b> Ψ van het deeltje.</p>
 <p>Belangrijk is de volgorde van rekenen:</p>
@@ -140,6 +144,7 @@ export const HULP = {
     snap: `<p>Denk aan een groep hardlopers die tegelijk start. Niet iedereen loopt even hard. Bij de start staan ze dicht bij elkaar. Na een uur is de groep lang uitgerekt: de snelsten voorop, de langzaamsten achteraan.</p>
 <p>Een golfpakket is zo'n groep. Het bestaat uit golven met verschillende impulsen, en dus verschillende snelheden. Het pakket rekt daardoor uit.</p>
 <p>Nu de verrassing. Een pakket dat <b>smal</b> begint, heeft veel verschillende impulsen nodig (zie Onbepaaldheid). De snelheden lopen dus ver uiteen. Zo'n pakket loopt juist het snelst uit elkaar.</p>
+<div data-uh-anim="hardlopers"></div>
 <p>De oppervlakte onder |Ψ|² blijft daarbij 1. Het pakket wordt breder en daardoor lager.</p>`,
     meer: `<p>Het breder worden betekent niet dat het deeltje zelf uitsmeert. Bij een meting vind je altijd één heel deeltje op één plek. Wat breder wordt, is het gebied waarin je het kunt vinden.</p>
 <p>Hoe snel gaat dat? Twee voorbeelden:</p>
@@ -304,7 +309,9 @@ export const HULP = {
 <li>"Wat is de kans op deze <b>afstand</b> van de kern, in welke richting dan ook?" Dat is P(r).</li></ol>
 <p>Voor de tweede vraag tel je alle blokjes op dezelfde afstand bij elkaar op. Die blokjes vormen samen een dunne bolschil.</p>
 <p>Vergelijk het met een stad. In het centrum wonen de meeste mensen per straat. Toch wonen er meer mensen in de ring op 5 km van het centrum, want die ring is veel groter.</p>
-<p>Dicht bij de kern is de bolschil heel klein. Ver weg is de schil groot, maar daar is |Ψ|² bijna nul. Ertussenin ligt een top.</p>`,
+<p>Dicht bij de kern is de bolschil heel klein. Ver weg is de schil groot, maar daar is |Ψ|² bijna nul. Ertussenin ligt een top.</p>
+<p>Kijk wat er gebeurt als de schil groter wordt.</p>
+<div data-uh-anim="bolschil"></div>`,
     meer: `<p>Voor het 1s-orbitaal van waterstof ligt de top van P(r) precies bij r = a₀, de bohrstraal van 0,053 nm.</p>
 <p>Dat is dezelfde afstand als de straal van de binnenste baan in het oude model van Bohr. Bohr had dus de goede afstand, maar een verkeerd beeld. Het elektron draait niet op die afstand rond. Het is de afstand waarop je het elektron het <b>vaakst</b> vindt. Het kan ook dichterbij of verder weg zijn.</p>
 <p>De factor r² komt van de oppervlakte van een bol: 4πr². Een schil met een twee keer zo grote straal heeft een vier keer zo grote oppervlakte, en dus vier keer zoveel ruimte.</p>`
@@ -370,3 +377,10 @@ export const HULP = {
     { naar: '../scheikunde/periodiek-systeem/index.html', tekst: 'Periodiek systeem: ontstaan en grenzen', waarom: 'Daar zie je hoe de quantumgetallen de vorm van het periodiek systeem bepalen.' }
   ]
 };
+
+/* Verklarende animaties bij de hulpknoppen (issue #2266, ronde 5). Elk bestand heeft een rekenmodel zonder DOM, gebouwd op
+   model.js en orbitaalmodel.js van dit lab; de getallen zijn vastgelegd in bronnen/tests/quantum-animaties.test.mjs.
+   Bij Een piek uit golven (ob-piek) staat geen animatie: het labbeeld telt de golven daar al op, met een eigen schuif. */
+golvenAnimatie('twee-golven');
+lopersAnimatie('hardlopers');
+schilAnimatie('bolschil');

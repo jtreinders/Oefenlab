@@ -530,3 +530,23 @@ en bladert de leerling zelf door de beelden.
     botst op een telefoon met de zijtak.
   - **Let op bij tests die een breedte uit de svg lezen:** zoek op ` width="` met een spatie ervoor, anders lees je `stroke-width`.
 - **`hervat()` wist zichzelf.** Lees hem één keer in een variabele en zoek daarna de stap; niet binnen `findIndex`.
+- **Natuurkunde vwo, ronde 5 van #2266** (Impuls en botsingen, Gravitatie, Quantummechanica). Twaalf animaties, elk in een eigen
+  bestand in de map van het lab, met een rekenmodel zonder DOM dat op `model.js` van het lab bouwt. Elk bestand exporteert `FASEN`,
+  `teksten(instelling)` en `beeld(t, instelling)`, zodat `keur()` uit `bronnen/tests/animatie-keuring.mjs` het kan keuren.
+  De getallen staan vast in `bronnen/tests/impuls-animaties.test.mjs`, `gravitatie-animaties.test.mjs` en `quantum-animaties.test.mjs`.
+  - Impuls en botsingen: *De overboeking* (`overboeking.js`, stap Impulsbehoud: blokjes impuls gaan tijdens de botsing van A naar B;
+    de snelheden komen uit `botsing()`), *Platstrijken* en *Breder en lager* (`stootvlak.js`, stappen Oppervlakte onder de grafiek en
+    Airbag en kreukelzone: de bult van `stoot()`; de oppervlakte wordt geteld uit strookjes), *Kop aan staart* (`kop-aan-staart.js`,
+    stap Impuls als vector: de pijlen uit `schuin()` sluiten de driehoek).
+  - Gravitatie: *Vallen en wegbuigen* (`vallen-en-wegbuigen.js`, stap Precies snel genoeg; de bocht is overdreven en dat staat in het
+    beeld), *De overgangsbaan* (`overgangsbaan.js`, stap Nog sneller, onder Leg me meer uit: twee stoten, met `vCirkel` en `visviva`),
+    *De perkenwet* (`perken.js`: twee vlakken die tegelijk worden geveegd; de oppervlakte is opgeteld uit driehoekjes),
+    *Een te grote tijdstap* (`tijdstap.js`: `modelStap()` van het lab met 12, 50 en 500 stappen) en *De bal en de trein*
+    (`bal-en-trein.js`, stap Gezien vanaf de zon: dezelfde botsing in twee stelsels, met één klok en één schaal).
+  - Quantummechanica: *Twee golven* (`twee-golven.js`, stap Twee doorgangen: de som wordt gemeten aan de opgetelde lijn en past bij
+    `spleetProfiel`), *De hardlopers* (`hardlopers.js`, stap Het pakket wordt breder: negen lopers met de spreiding van het pakket uit
+    `pakketMaten`; dat de groep even breed wordt als het pakket is een uitkomst) en *De bolschil* (`bolschil.js`, stap Plaats en
+    afstand: |Ψ|² uit `orbitaalGolf`, zonder getallen op de assen omdat de afstand van de top bij de verdieping hoort).
+  - Niet gebouwd: *Een piek uit golven* (`ob-piek`). Het labbeeld telt de golven bij die stap al op, met een eigen schuif.
+  - Een stilstaand beeld (t = 0, 1/(fasen − 1), …) mag niet midden in een overgang vallen: laat een stoot of een schuif af zijn
+    vóór dat moment, anders staat er bij *minder beweging* een tussenwaarde naast een zin met de eindwaarde.

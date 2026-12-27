@@ -48,7 +48,7 @@ TOETSLAB.add({
  /* ---------- uitstoot ---------- */
  {id:'br16',rtti:'T1',ld:'uitstoot',type:'mc',q:'2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O. De molecuulmassa van C₈H₁₈ is 114 u en van CO₂ 44,0 u. Wat is de massaverhouding C₈H₁₈ : CO₂?',opts:['228 : 704','114 : 44','2 : 16','704 : 228'],a:0,ftag:'verhouding',uitleg:'2 × 114 = 228 en 16 × 44,0 = 704.'},
  {id:'br17',rtti:'T2',ld:'uitstoot',type:'getal',q:'Een auto verbrandt 28 kg benzine (octaan). De massaverhouding octaan : CO₂ is 228 : 704. Bereken hoeveel kg CO₂ er ontstaat.',a:86.5,tol:0.6,eenheid:'kg',ftag:'verhouding',uitleg:'28 × 704 : 228 = 86,5 kg.'},
- {id:'br18',rtti:'T2',ld:'uitstoot',type:'getal',q:'CH₄ + 2 O₂ → CO₂ + 2 H₂O. De massaverhouding methaan : CO₂ is 16,0 : 44,0. Bereken hoeveel kg CO₂ ontstaat bij het verbranden van 10 kg methaan.',a:27.5,tol:0.1,eenheid:'kg',ftag:'verhouding',uitleg:'10 × 44,0 : 16,0 = 27,5 kg.'},
+ {id:'br18',rtti:'T2',ld:'uitstoot',type:'getal',q:'CH₄ + 2 O₂ → CO₂ + 2 H₂O. De massaverhouding methaan : CO₂ is 16,0 : 44,0. Bereken hoeveel kg CO₂ ontstaat bij het verbranden van 10 kg methaan.',a:27.5,tol:0.5,eenheid:'kg',ftag:'verhouding',uitleg:'10 × 44,0 : 16,0 = 27,5 kg (afgerond 28 kg).'},
  {id:'br19',rtti:'T1',ld:'uitstoot',type:'getal',q:'Benzine heeft een dichtheid van 0,70 kg/L. Hoeveel kg is 40 L benzine?',a:28,tol:0.05,eenheid:'kg',uitleg:'40 × 0,70 = 28 kg.'},
  {id:'br20',rtti:'I',ld:'uitstoot',type:'mc',q:'Uit 28 kg benzine ontstaat meer dan 80 kg CO₂. Hoe kan dat?',opts:['Er reageert ook zuurstof uit de lucht mee; die zit in het CO₂.','De benzine wordt zwaarder in de tank.','Er wordt koolstof uit de lucht gehaald.','Dat kan niet, de massa blijft gelijk.'],a:0,uitleg:'Massabehoud: benzine + zuurstof = CO₂ + water. De zuurstof telt mee.'},
 

@@ -1,0 +1,21 @@
+// Rekenmodellen, vragen, uitleg en tekeningen van het lab Landschapszones en landdegradatie.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, readFileSync } from 'node:fs';
+const P = '../../site/aardrijkskunde/landschapszones/';
+const m = await import(P + 'model.js'), { UITLEG, ONDERDELEN } = await import(P + 'inhoud.js'), { FOTO } = await import(P + 'foto.js'), b = await import(P + 'beeld.js');
+test('bekende plaatsen krijgen het juiste landschap', () => { const W = { barrow: 'toendra', jakoetsk: 'naaldbos', winterswijk: 'loofbos', denver: 'grassteppe', sevilla: 'hardloof', cairo: 'woestijn', niamey: 'droogsteppe', manaus: 'regenwoud' }; for (const [k, l] of Object.entries(W)) assert.equal(m.landschap(m.PLEK[k][1], m.PLEK[k][2]), l, k); });
+test('nuttige neerslag is nooit negatief en daalt als het warmer wordt', () => { for (let P = 0; P <= 3000; P += 250) for (let T = -12; T < 30; T += 3) { assert.ok(m.nuttig(T, P) >= 0); assert.ok(m.nuttig(T + 3, P) <= m.nuttig(T, P) + 1e-9); } });
+test('regenwoudgrond raakt het snelst uitgeput; mest helpt', () => { assert.ok(m.oogst('tropisch', 4, false) < m.oogst('loof', 4, false) / 2); assert.ok(m.oogst('tropisch', 4, true) > m.oogst('tropisch', 4, false)); });
+test('erosie: bedekken en remmen helpen', () => { const o = { helling: 15, regen: 5, dek: 'kaal', maat: 'geen' }, e = m.erosie(o).ton; assert.ok(m.erosie({ ...o, dek: 'gras' }).ton < e / 50); assert.ok(m.erosie({ ...o, maat: 'terras' }).ton < e / 5); assert.equal(m.erosie({ ...o, dek: 'bos' }).jaren, Infinity); });
+test('Sahel: matig gaat goed, te veel wordt kaal, rondtrekken helpt, kappen schaadt', () => { const o = (vee, trek = false, hout = false) => m.oordeel(m.sahel({ vee, trek, hout })); assert.equal(o(20), 'goed'); assert.equal(o(38), 'woestijn'); assert.equal(o(38, true), 'goed'); assert.equal(o(30), 'goed'); assert.equal(o(30, false, true), 'woestijn'); });
+test('zout: geul op klei verzilt, drainage en druppelen niet', () => { const a = (wijze, grond, drain) => m.akker({ wijze, grond, drain }, 30).oogst; assert.ok(a('geul', 'klei', false) < 10); assert.ok(a('geul', 'zand', false) > a('geul', 'klei', false)); assert.ok(a('geul', 'klei', true) > 90); assert.ok(a('druppel', 'klei', false) > 90); });
+test('permafrost: op palen zakt een flat minder', () => { for (let w = 0; w <= 6; w++) assert.ok(m.dooi(w, 'palen').zak < m.dooi(w, 'grond').zak); });
+test('vragen, uitleg en beelden zijn compleet', () => {
+  for (const o of ONDERDELEN) { if (o.id !== 'mix') assert.ok(o.vragen.length >= 6, o.id); for (const v of o.vragen) { assert.equal(new Set(v.opties).size, 4); assert.ok(!v.foto || FOTO[v.foto], v.foto); assert.ok(v.hint && v.uitleg); } }
+  for (const u of UITLEG) assert.ok(u.film || FOTO[u.foto], u.t); for (const f of Object.values(FOTO)) assert.ok(existsSync(new URL(P + 'foto/' + f.f, import.meta.url)), f.f); for (const f of m.FOTOS) { assert.ok(FOTO[f.foto] && m.ZONE[f.zone]); assert.ok(!/toendra|taiga|steppe|savanne|woestijn|tropisch|regenwoud|boreaal/i.test(FOTO[f.foto].zie + FOTO[f.foto].f.replace('.webp', '').slice(0, 0)), f.foto); }
+  const csv = readFileSync(new URL(P + 'foto/bronnen.csv', import.meta.url), 'utf8'); for (const f of Object.values(FOTO)) assert.ok(csv.includes(f.f + ';'), f.f);
+});
+test('tekeningen bevatten geen NaN of undefined', () => {
+  const A = []; for (let t = 0; t < 14; t += 1.7) { for (let T = -12; T <= 30; T += 6) for (const P of [0, 200, 900, 3000]) A.push(b.zone(m.landschap(T, P), T, P, t)); for (const k in m.BOS) for (const j of [0, 6]) A.push(b.kringloop(k, j, false, m.oogst(k, j, false), t)); for (const dek in m.DEK) for (const maat in m.MAAT) { const o = { helling: 20, regen: 6, dek, maat }; A.push(b.helling(o, m.erosie(o), t)); }
+    A.push(b.weide(m.sahel({ vee: 36, trek: false, hout: true }), { vee: 36, hout: true }, t * 3, t), b.banden(t)); for (const w of [0, 6]) for (const q of ['geen', 'grond', 'palen']) A.push(b.permafrost(m.dooi(w, q), w, q, t)); for (const wijze in m.WIJZE) for (const grond in m.GROND) { const o = { wijze, grond, drain: t > 7 }; A.push(b.zoutakker(m.akker(o, 20), o, 20, t)); } }
+  for (const a of A) assert.ok(!/NaN|undefined|Infinity/.test(a));
+});

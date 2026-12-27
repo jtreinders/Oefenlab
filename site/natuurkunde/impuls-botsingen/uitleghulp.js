@@ -2,6 +2,9 @@
    Sleutel = de vaste stap-ID uit REEKSEN in index.html. `snap` = Ik snap het nog niet, `meer` = Leg me meer uit,
    `geen` = waarom een stap geen knop heeft. De knoppen komen uit gedeeld/uitleghulp.js. */
 import '../../gedeeld/uitleghulp.js';
+import { overboekAnimatie } from './overboeking.js';
+import { strijkAnimatie, rekAnimatie } from './stootvlak.js';
+import { vectorAnimatie } from './kop-aan-staart.js';
 
 export const HULP = {
   /* ---------- Impuls ---------- */
@@ -49,6 +52,8 @@ export const HULP = {
   /* ---------- Botsen ---------- */
   'bo-behoud': {
     snap: `<p>Zie impuls als geld en de botsing als een overboeking. Wat van de ene rekening af gaat, komt er op de andere bij. Het totaal op de twee rekeningen samen blijft gelijk.</p>
+<p>Kijk hoe dat gaat. Elk blokje is een beetje impuls.</p>
+<div data-uh-anim="overboeking"></div>
 <p>Waarom is dat zo? Tijdens de botsing duwen A en B op elkaar.</p>
 <ul><li>De krachten zijn <b>even groot</b> en tegengesteld (derde wet van Newton).</li>
 <li>Ze duren <b>even lang</b>: zolang de karretjes elkaar raken.</li></ul>
@@ -169,6 +174,8 @@ export const HULP = {
 <li>de breedte is de tijd Δt.</li></ul>
 <p>De oppervlakte van een rechthoek is hoogte maal breedte: F·Δt. Dat is de stoot. Voorbeeld: 200 N gedurende 0,010 s geeft 200 × 0,010 = 2,0 N s.</p>
 <p>Bij een echte botsing is de kracht niet constant. Hij loopt op tot een top en zakt weer. De grafiek is een bult. De regel blijft hetzelfde: de oppervlakte onder de bult is de stoot.</p>
+<p>Kijk wat er gebeurt als je de bult platstrijkt.</p>
+<div data-uh-anim="platstrijken"></div>
 <p>De <b>gemiddelde kracht</b> is de hoogte van de rechthoek die even breed is als de bult en dezelfde oppervlakte heeft. De top van de bult steekt daarbovenuit.</p>`,
     meer: `<p>Je kent dit idee al van een ander diagram. In een (v,t)-diagram is de oppervlakte onder de grafiek de afgelegde afstand. Snelheid maal tijd is afstand.</p>
 <p>Hier is het: kracht maal tijd is verandering van impuls.</p>
@@ -198,7 +205,8 @@ export const HULP = {
 <tr><td>0,010 s (hard)</td><td>60 000 N</td></tr>
 <tr><td>0,10 s (zacht)</td><td>6000 N</td></tr></tbody></table></div>
 <p>De kracht is hier de gemiddelde kracht. Tien keer zo lang betekent tien keer zo weinig kracht.</p>
-<p>In de grafiek: de oppervlakte moet gelijk blijven. Maak je de bult breder, dan moet hij lager worden.</p>`,
+<p>In de grafiek: de oppervlakte moet gelijk blijven. Maak je de bult breder, dan moet hij lager worden.</p>
+<div data-uh-anim="breder-en-lager"></div>`,
     meer: `<p>Dit idee zit in bijna alles wat met veiligheid te maken heeft:</p>
 <ul><li>een <b>kreukelzone</b> vouwt in en geeft de auto meer tijd om te stoppen;</li>
 <li>een <b>fietshelm</b> heeft schuim dat indeukt;</li>
@@ -293,6 +301,7 @@ export const HULP = {
   'td-vector': {
     snap: `<p>Een vector is een pijl: hij heeft een grootte en een richting. Pijlen tel je op door ze <b>kop aan staart</b> te leggen. De pijl van het begin van de eerste naar de punt van de laatste is de som.</p>
 <p>Impulsbehoud in twee richtingen betekent: leg de pijlen p₁ en p₂ van na de botsing kop aan staart. Je komt dan precies uit bij de punt van de pijl van vóór de botsing. De drie pijlen vormen een driehoek.</p>
+<div data-uh-anim="kop-aan-staart"></div>
 <p>Let op: je mag de <b>groottes</b> niet zomaar optellen. Stel dat de impuls vóór de botsing 3,0 kg m/s is. Na de botsing kunnen de twee impulsen 2,4 en 1,8 kg m/s zijn. Samen is dat 4,2: meer dan 3,0. Toch klopt het, omdat ze in verschillende richtingen wijzen.</p>`,
     meer: `<p>Waarom staan de twee pijlen loodrecht op elkaar? Dat volgt uit de twee behoudswetten samen.</p>
 <ol><li><b>Impulsbehoud:</b> de pijlen p₁ en p₂ vormen met de pijl van vóór de botsing een driehoek.</li>
@@ -309,3 +318,11 @@ export const HULP = {
     { naar: '../gaslab.html', tekst: 'Gassen en druk', waarom: 'De druk van een gas komt door moleculen die tegen de wand botsen.' }
   ]
 };
+
+/* Verklarende animaties bij de hulpknoppen (issue #2266, ronde 5). Elk bestand heeft een rekenmodel zonder DOM;
+   de getallen zijn vastgelegd in bronnen/tests/impuls-animaties.test.mjs.
+   Getallen die ook in de hulptekst staan (600 kg m/s, 3,0 en 2,4 en 1,8 kg m/s) bewaakt de test. */
+overboekAnimatie('overboeking');
+strijkAnimatie('platstrijken');
+rekAnimatie('breder-en-lager');
+vectorAnimatie('kop-aan-staart');

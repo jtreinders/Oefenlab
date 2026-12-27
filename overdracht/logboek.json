@@ -16406,6 +16406,99 @@
     ]
   },
   {
+    "id": "reactievergelijkingen-fietsenfabriek",
+    "publicatiedatum": null,
+    "titel": "Reactievergelijkingen: van fietsenfabriek naar moleculen",
+    "omschrijving": "Koop frames en wielsets in, maak fietsen, skelters en driewielers en tel de onderdelen in een tabel. Pas dezelfde methode toe op de vorming van water en vind de kleinste gehele verhouding.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": "scheikunde/reactielab.html?tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      2523
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactielab.html",
+      "scheikunde/reactielab-fabriek.js"
+    ]
+  },
+  {
+    "id": "2026-12-27-landschapszones",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Landschapszones en landdegradatie",
+    "omschrijving": "Nieuw lab bij Aardrijkskunde: maak zelf een landschap met warmte en regen, houd de bodem op een helling vast en ontdek hoe zout, vee en dooi het land aantasten.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/landschapszones/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2524
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/landschapszones/lab.js",
+      "aardrijkskunde/landschapszones/model.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-scheikunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen scheikunde nagekeken",
+    "omschrijving": "Alle oefentoetsen voor scheikunde zijn vraag voor vraag nagekeken. Bij negen rekenvragen werd een goed afgerond antwoord fout gerekend; dat is hersteld. Ook zijn een paar vakfouten en onduidelijke vragen verbeterd.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2526
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/evenwicht.vragen.js",
+      "toetslab/banken/stoffen-en-mengsels.vragen.js",
+      "toetslab/banken/zuren-basen-vwo.vragen.js"
+    ]
+  },
+  {
+    "id": "animaties-natuurkunde-hulp-ronde-5",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde: animaties onder de hulpknoppen",
+    "omschrijving": "In Impuls en botsingen, Gravitatie en Quantummechanica staan nu twaalf korte animaties onder de hulpknoppen. Je ziet bijvoorbeeld hoe impuls bij een botsing van het ene karretje naar het andere gaat, waarom een satelliet valt zonder dichterbij te komen en waarom een smal golfpakket het snelst breder wordt. Elke animatie speelt één keer. Je kunt pauzeren en opnieuw kijken.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Natuurkunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2527
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/overboeking.js",
+      "natuurkunde/impuls-botsingen/stootvlak.js",
+      "natuurkunde/impuls-botsingen/kop-aan-staart.js",
+      "natuurkunde/impuls-botsingen/uitleghulp.js",
+      "natuurkunde/gravitatielab/vallen-en-wegbuigen.js",
+      "natuurkunde/gravitatielab/overgangsbaan.js",
+      "natuurkunde/gravitatielab/perken.js",
+      "natuurkunde/gravitatielab/tijdstap.js",
+      "natuurkunde/gravitatielab/bal-en-trein.js",
+      "natuurkunde/gravitatielab/uitleghulp.js",
+      "natuurkunde/quantummechanicalab/twee-golven.js",
+      "natuurkunde/quantummechanicalab/hardlopers.js",
+      "natuurkunde/quantummechanicalab/bolschil.js",
+      "natuurkunde/quantummechanicalab/uitleghulp.js"
+    ]
+  },
+  {
     "id": "animaties-scheikunde-hulp-ronde-6",
     "publicatiedatum": null,
     "titel": "Scheikunde: elf nieuwe animaties onder de hulpknoppen",
