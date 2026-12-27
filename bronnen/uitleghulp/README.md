@@ -39,6 +39,8 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Scheikunde vmbo (uitrol #2276, ronde 3): Atomen en ionen, Materiaaleigenschappen | Zelfde bron als Stoffen: `bronnen/stoffenlab/src/uitleghulp.js`; de stappen staan in `deeltjes.js`, `deel3d.js`, `isotopen.js` en `walks.js`. Daarna bouwen. De animaties gebruiken `site/scheikunde/uitlegbeeld.js` (`HULP_BEELD` in `build.py`) |
 | Formules en namen, Reactievergelijkingen (ronde 3) | `site/scheikunde/formulelab-uitleghulp.js` en `reactielab-uitleghulp.js`; de stappen staan in `FL_WALK` en `RL_WALK` in de html. Een zelfgekozen stof of reactie gebruikt dezelfde stap-ID's, dus schrijf de hulp zo dat hij bij elke stof klopt |
 | Verbranden en blussen, Ontleden en aantonen (ronde 3) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')` |
+| Massa en massapercentage (uitrol #2276, ronde 9) | `site/scheikunde/massalab-uitleghulp.js`; de stappen staan met een `uid` in `ML_WALK` in `massalab.html`. In `controle.mjs` één regel `skLos(…)` |
+| Zouten, Metalen, Zeep en schoonmaken, Aardolie en kunststoffen, Broeikaseffect (ronde 9) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`; Zeep is `schoonmaak`, Aardolie is `koolstof`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')`. Zouten voor havo/vwo heeft een eigen bestand: `zouten/vwo-uitleghulp.js`, met de stappen in `vwo-app.js` |
 | Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
 | Logische schakelingen | De stappen staan per niveau in `WALK` in `site/techniek/logische-schakelingen/index.html`, met ID's `sb-…` (Systeembord), `ba-…` (Booleaanse algebra) en `dt-…` (Digitale techniek). Teksten: `uitleghulp-basis.js` (`HULP1` en `HULP2`, ronde 10) en `uitleghulp.js` (niveau 3). Elk niveau heeft een eigen `vervolg` |
 | Techniek (uitrol #2276, ronde 10): Verbrandingsmotoren, Stoom en warmte, Warmtepomp en koelkast, Lassen, Besturen met een PLC | `uitleghulp.js` in de map van het lab (`site/techniek/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `techWalk('Naam', 'map')` |
@@ -553,6 +555,15 @@ en bladert de leerling zelf door de beelden.
   - Formules en namen: `fn-torens`, `fn-dambord`, `fn-tasjes`. Reactievergelijkingen: `rv-fietsen`, `rv-pakken`, `rv-recept`.
     De torens komen uit `UitlegBeeld.torens({ a, b, … })`: bruikbaar bij elk kleinste gemeenschappelijke veelvoud.
   - Verbranden en blussen: `vb-kruk` (branddriehoek), `vb-co` (CO₂, CO of roet), `vb-bus` (CO in je bloed) en `vb-oppervlak` (*Meer oppervlak* uit Vertering, met steenkool).
+- **Scheikunde vmbo, ronde 9 van #2276.** Ook met `site/scheikunde/uitlegbeeld.js`, in het hulpbestand van het lab. Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-9.test.mjs`.
+  - Gedeeld: `site/scheikunde/fietsdelen.js` geeft een los frame en losse wielen, en `fietsenAnimatie(naam)` voor overmaat (5 frames, 6 wielen).
+  - Massa: `ma-ballen` (aantal of massa), `ma-recept` (factor), `ma-fietsen` (overmaat), `ma-pot` (kaars met en zonder deksel).
+  - Zouten: `zt-geleiden`, `zt-fiets` (oplosvergelijking), `zt-dans` (nieuwe combinaties), `zt-tribune`, `zt-vlam`; havo/vwo: `zv-fietsen`, `zv-overmaat`, `zv-siroop` (verdunnen).
+  - Metalen: `mt-koud`, `mt-lagen` (brons), `mt-karaat`, `mt-kwik` (ophopen), `mt-roest`, `mt-kras` (zink of tin), `mt-blikjes`.
+  - Zeep: `sm-magneet` (polair), `sm-bacterien` (99%), `sm-luier` (gel).
+  - Aardolie: `ks-trap` (destillatie), `ks-trein` (2n + 2), `ks-handen` (dubbele binding), `ks-kraken`, `ks-plastic`; uit Polymeren: *Openklappen* en *Spaghetti en visnet*.
+  - Broeikaseffect: `bk-schommel` (ritme van infrarood), `bk-deken`, `bk-bad` (nieuw evenwicht), `bk-piep` (versterkt zichzelf), `bk-zwaar` (12 wordt 44).
+  - **Bijschriften in het beeld:** geef de tekst onderin in elke scène hetzelfde id en dezelfde plek. Dan wisselt hij in één keer; met een nieuw id lopen de oude en de nieuwe tekst even door elkaar.
 - **Natuurkunde, ronde 4** (issue #2276). Getekend met `scheikunde/uitlegbeeld.js`. `site/natuurkunde/hulpbeeld.js` geeft de kleuren van natuurkunde, een
   meelopende teller (`getal`) en een klok (`klok.s`) voor dingen die blijven bewegen. Noem een eigen getal in een ding niet `s`, `x`, `y` of `o`: die gebruikt de motor zelf.
   Test: `bronnen/tests/uitleghulp-ronde-4.test.mjs`.
