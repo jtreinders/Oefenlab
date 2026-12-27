@@ -159,9 +159,9 @@ export default {
   uitleg: 'De inhoud van een balk is lengte × breedte × hoogte. Je telt eigenlijk hoeveel blokjes erin passen: blokjes per laag × aantal lagen. Ken je de inhoud en twee maten? Deel dan de inhoud door die twee maten.',
   voorbeeld: 'Een balk heeft een inhoud van 10 L. Hij is 2,5 dm lang en 2 dm hoog. Hoe breed is hij?',
   stappen: [
-   '10 L = 10 dm³.',
-   'Lengte × hoogte = 2,5 × 2 = 5 dm².',
-   'Breedte = 10 : 5 = 2 dm.'
+   'Zet liters om: 1 L = 1 dm³. Dus 10 L = 10 dm³.',
+   'Reken de voorkant uit: lengte × hoogte = 2,5 × 2 = 5 dm².',
+   'Een schijf van 1 dm diep heeft een inhoud van 5 dm³. Er passen 10 : 5 = 2 schijven in. De balk is 2 dm breed.'
   ],
   valkuil: 'Gebruik dezelfde maat voor alle drie de zijden. Reken liters eerst om: 1 L = 1 dm³.',
   oefenen: 'Je telt blokjes en leest de drie maten af, of je berekent de inhoud uit de maten. Op hogere niveaus zoek je een ontbrekende maat.',
@@ -175,8 +175,9 @@ export default {
   voorbeeld: 'De doorsnede van een prisma is een driehoek met grondlijn 5 cm en hoogte 3 cm. Het prisma is 6 cm lang. Wat is de inhoud?',
   stappen: [
    'Oppervlakte van de driehoek: 5 × 3 : 2 = 7,5 cm².',
-   'Inhoud: 7,5 × 6 = 45 cm³.',
-   'Samengesteld lichaam? Blok A 7 × 4 × 5 = 140 cm³ en blok B 6 × 3 × 1 = 18 cm³. Samen 158 cm³.'
+   'Snijd er een plak van 1 cm dik af. Die heeft een inhoud van 7,5 cm³.',
+   'Het prisma is 6 cm lang. Dat zijn 6 plakken: 6 × 7,5 = 45 cm³.',
+   'Bestaat een lichaam uit losse blokken? Reken elk blok apart uit. Blok A is 140 cm³ en blok B is 18 cm³. Samen 158 cm³.'
   ],
   valkuil: 'Vergeet bij een driehoekige doorsnede niet te delen door 2.',
   oefenen: 'Je berekent de inhoud van een prisma met een driehoek of parallellogram als doorsnede, of van twee blokken op elkaar.',
@@ -281,9 +282,9 @@ export default {
   uitleg: 'Kijk naar de vlakken. Kubus: 6 gelijke vierkanten. Balk: 6 rechthoeken. Prisma: twee gelijke grondvlakken met rechthoeken ertussen. Piramide: een grondvlak en driehoeken die in een punt samenkomen. Cilinder: 2 cirkels en 1 gebogen vlak. Kegel: 1 cirkel en 1 gebogen vlak. Bol: alleen een gebogen vlak.',
   voorbeeld: 'Een lichaam heeft 2 cirkels als grondvlakken en daartussen een gebogen vlak. Welke naam past?',
   stappen: [
-   'Er zijn 2 vlakke oppervlakken: de cirkels.',
-   'Er is 1 gebogen oppervlak.',
-   'Dat is een cilinder.'
+   'Zoek de platte vlakken. Het zijn er 2: de cirkels.',
+   'Zoek de gebogen vlakken. Het is er 1: de zijkant. Uitgerold is het een rechthoek.',
+   '2 cirkels en 1 gebogen vlak: dat is een cilinder.'
   ],
   valkuil: 'Een kubus is ook een balk. Kies bij "het preciesst" de naam die het meest zegt.',
   oefenen: 'Je kiest de naam van een lichaam, of je telt de vlakke en gebogen oppervlakken. Je kunt het lichaam draaien.',
@@ -296,8 +297,8 @@ export default {
   uitleg: 'Bij een aanzicht zie je alleen de hoogste stapel in elke rij die je ziet. Van voren kijk je langs de kolommen: per kolom zie je de hoogste stapel. Van opzij kijk je langs de rijen. Bij een kijklijn zie je het eerste blokje dat op die lijn staat.',
   voorbeeld: 'Een bouwplan heeft van voren gezien twee kolommen. De eerste kolom heeft stapels van 1 en 3 hoog. De tweede kolom heeft stapels van 2 en 0 hoog. Hoe ziet het vooraanzicht eruit?',
   stappen: [
-   'In kolom 1 is de hoogste stapel 3.',
-   'In kolom 2 is de hoogste stapel 2.',
+   'Kijk naar kolom 1. Daar staan stapels van 1 en 3. De hoogste is 3, dus die zie je.',
+   'Kijk naar kolom 2. Daar staan stapels van 2 en 0. De hoogste is 2.',
    'Het vooraanzicht is een stapel van 3 hoog naast een stapel van 2 hoog.'
   ],
   valkuil: 'Tel de stapels in één kolom niet op. Je ziet alleen de hoogste, want de andere staan erachter.',
@@ -312,8 +313,9 @@ export default {
   voorbeeld: 'Vouwt een rij van 4 vierkanten met boven en onder het tweede vierkant nog één vierkant tot een kubus?',
   stappen: [
    'Neem het tweede vierkant als bodem.',
-   'De rij vormt de bodem en drie zijkanten. De twee losse vierkanten worden de laatste twee zijkanten.',
-   'Er is niets dubbel. Dit is dus een kubusuitslag.'
+   'Klap de rij omhoog. Vierkant 1 en 3 worden zijkanten. Vierkant 4 wordt straks het deksel.',
+   'Klap ook de twee losse vierkanten omhoog. Zij worden de voorkant en de achterkant.',
+   'Doe het deksel dicht. Er is niets dubbel en niets open. Dit is dus een kubusuitslag.'
   ],
   valkuil: 'Zes vierkanten is niet genoeg. Vier vierkanten in een blok van 2 bij 2 vouwen nooit tot een kubus.',
   oefenen: 'Je kiest welke uitslag tot een kubus vouwt, of je bouwt een stapeling volgens een plan. Een 0 betekent dat er niets staat.',

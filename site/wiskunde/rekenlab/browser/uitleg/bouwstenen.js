@@ -92,6 +92,14 @@ export function klok(cx, cy, r, uur, min){
   wijzer('klku', (uur % 12) * 30 + min / 2, r * .48, {dik:7}), wijzer('klkm', min * 6, r * .7, {dik:5, tint:2}), stip('klkp', cx, cy, {straal:4})];
 }
 
+/** Balk in scheve projectie, x y = hoek linksonder voor. d: hoe ver hij naar achteren loopt. Drie vlakken met de ids <id>v, <id>b en <id>z. */
+export function doos(id, x, y, l, h, d, {tint = 1, kleur = [.75, .35, .55], vlak = {}, ...extra} = {}){
+ const a = d * .55, o = d * .45, v = (naam, punten, k) => ({soort:'veelhoek', id:id + naam, punten, kleur:kleur[k], tint, ...extra, ...vlak[naam]});
+ return [v('v', [[x, y], [x + l, y], [x + l, y - h], [x, y - h]], 0), v('b', [[x, y - h], [x + l, y - h], [x + l + a, y - h - o], [x + a, y - h - o]], 1), v('z', [[x + l, y], [x + l + a, y - o], [x + l + a, y - h - o], [x + l, y - h]], 2)];
+}
+/** Ovaal als veelhoek: grondvlak van een cilinder, kegel of bol. */
+export const ovaal = (id, cx, cy, rx, ry, extra = {}) => ({soort:'veelhoek', id, punten:reeks(48).map(i => [cx + rx * Math.cos(i * Math.PI / 24), cy + ry * Math.sin(i * Math.PI / 24)]), kleur:.35, ...extra});
+
 // ---- animatie onder de knop ----
 const STAP = 4200;       // ms per scène
 const STIL = .5;         // eerste deel van een scène staat het beeld stil, daarna volgt de overgang

@@ -658,5 +658,44 @@ ${anim('rk-geit')}
 ${anim('rk-pizzadoos')}
 <p>Een rand meet je met een lengte: π keer de diameter. Een vlak meet je met vierkanten: π keer straal keer straal.</p>`,
   voorkennis:[{stap:'rk.m.029', tekst:'Straal en diameter', waarom:'Daar zie je hoe die twee bij elkaar horen.'}]
+ },
+ // ---- Inhoud en buitenoppervlak ----
+ 'rk.m.017': {
+  snap:`<p>Waarom doe je drie keer keer? Vul een doosje met <b>suikerklontjes</b>.</p>
+${anim('rk-suikerklontjes')}
+<p>Mis je één maat? Dan weet je al hoeveel er in totaal in past. Deel dat door wat er in één laag gaat.</p>`
+ },
+ 'rk.m.018': {
+  snap:`<p>Een prisma is net een <b>brood</b>: snijd het in plakken en elke plak ziet er hetzelfde uit.</p>
+${anim('rk-sneetjes')}
+<p>Zoek dus eerst de kant die overal hetzelfde is. Dat is de doorsnede, ook als het een driehoek is.</p>`,
+  voorkennis:[{stap:'rk.m.017', tekst:'Inhoud van balk en kubus', waarom:'Daar tel je laag voor laag.'}]
+ },
+ 'rk.m.019': {
+  snap:`<p>Buitenoppervlak is wat je zou <b>inpakken</b>. Vouw het doosje open en kijk hoeveel papier je hebt.</p>
+${anim('rk-cadeau')}
+<p>Inhoud is wat erin past, buitenoppervlak is wat eromheen zit. Daarom hier cm² en geen cm³.</p>`
+ },
+ 'rk.m.040': {
+  snap:`<p>Hoe onthoud je die formules? Zet een kegel, een bol en een cilinder <b>naast elkaar</b>.</p>
+${anim('rk-een-twee-drie')}
+<p>Dit klopt alleen als ze even breed en even hoog zijn. Reken dus altijd eerst de cilinder uit.</p>`,
+  voorkennis:[{stap:'rk.m.018', tekst:'Inhoud van een prisma', waarom:'Een cilinder werkt hetzelfde: grondvlak keer hoogte.'}]
+ },
+ // ---- Ruimtefiguren ----
+ 'rk.m.030': {
+  snap:`<p>Weet je de naam niet? Vraag je af: <b>rolt het</b>, of blijft het staan?</p>
+${anim('rk-rolt-het')}
+<p>Tel daarna de platte vlakken en kijk naar hun vorm. Komt het boven in een punt samen? Denk dan aan een piramide of kegel.</p>`
+ },
+ 'rk.m.031': {
+  snap:`<p>Waarom tel je stapels die achter elkaar staan niet op? Denk aan een <b>klassenfoto</b>.</p>
+${anim('rk-klassenfoto')}
+<p>Doe het per kolom: wat is hier het hoogste? Teken alleen dat.</p>`
+ },
+ 'rk.m.032': {
+  snap:`<p>Zes vierkanten zijn niet altijd genoeg. Kijk waar het bij het vouwen <b>misgaat</b>.</p>
+${anim('rk-vouw-mislukt')}
+<p>Kies altijd één vierkant als bodem en geef elk vierkant een plek: links, rechts, voor, achter of boven.</p>`
  }
 };
