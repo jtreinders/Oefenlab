@@ -16040,6 +16040,27 @@
     ]
   },
   {
+    "id": "afweer-antistoffentest",
+    "publicatiedatum": null,
+    "titel": "Afweer: een bloedtest lezen",
+    "omschrijving": "Zie hoe een laboratorium antistoffen zichtbaar maakt en lees de uitslag van een test op de ziekte van Pfeiffer. Ontdek waarom IgM iets anders zegt dan IgG. Met nieuwe uitleg en vragen.",
+    "vak": "biologie",
+    "lab": "biologie/afweer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2497
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/afweer/bloedtest.js",
+      "biologie/afweer/inhoud.js",
+      "biologie/afweer/vragen.js"
+    ]
+  },
+  {
     "id": "rekenanimaties-ronde-4",
     "publicatiedatum": null,
     "titel": "Nieuwe animaties bij tafels, delen en kommagetallen",
