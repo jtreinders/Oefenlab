@@ -16264,13 +16264,57 @@
     ]
   },
   {
+    "id": "hulpknoppen-vmbo-ronde-3",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes labs, met negentien nieuwe animaties",
+    "omschrijving": "In Atomen en ionen, Materiaaleigenschappen, Formules en namen, Reactievergelijkingen, Verbranden en blussen en Ontleden en aantonen staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld, zoals uitzoomen van een knikker tot een atoom van 1 kilometer of een kruk die omvalt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2509
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html",
+      "natuurkunde/materialenlab.html",
+      "scheikunde/formulelab-uitleghulp.js",
+      "scheikunde/reactielab-uitleghulp.js",
+      "scheikunde/verbranding/uitleghulp.js",
+      "scheikunde/ontleden/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "rekenanimaties-ronde-13",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij Diagrammen en Gemiddelde",
+    "omschrijving": "In Diagrammen en Gemiddelde laten nieuwe animaties elke denkstap zien. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals zakjes snoep eerlijk verdelen. Alle rekenlabs hebben nu zulke animaties.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2511
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-data.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-data.mjs"
+    ]
+  },
+  {
     "id": "hulpknoppen-techniek-ronde-7",
     "publicatiedatum": null,
     "titel": "Hulpknoppen bij zes onderdelen van Techniek",
     "omschrijving": "Snap je een stap in de uitleg niet? Bij Fiets, Kranen, Overbrengingen, Lagers, Hydrauliek en Pompen staat nu bij de lastige stappen een knop met een andere uitleg, vaak met een korte animatie. Soms is er ook een knop met iets verrassends.",
-    "vak": "techniek",
+    "vak": null,
     "lab": null,
-    "onderdeel": null,
+    "onderdeel": "Techniek",
     "url": null,
     "type": "verbeterd",
     "prs": [

@@ -36,6 +36,9 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | NaSk-start (uitrol #2276, ronde 1): Starten met NaSk, Veilig werken, Meetinstrumenten, Onderzoeken, Gereedschap en machines | `uitleghulp.js` in de map van het lab; de stappen staan per onderdeel in `UITLEG` in `kern.js`. Starten met NaSk wordt gebouwd: pas `bronnen/nask-startlab/src/uitleghulp.js` aan |
 | Dichtheid | `site/natuurkunde/dichtheid/uitleghulp.js`; de stappen staan in `WALK` in `index.html` |
 | Rest onderbouw (uitrol #2276, ronde 2): Stoffen (alle niveaus), Scheidingsmethoden, Meten en eenheden | Eén bron: `bronnen/stoffenlab/src/uitleghulp.js`, met de `uid` van de stap als sleutel. Daarna bouwen (`bronnen/stoffenlab/BOUWEN.md`). Volume bepalen (`ev-…`) staat in twee labs |
+| Scheikunde vmbo (uitrol #2276, ronde 3): Atomen en ionen, Materiaaleigenschappen | Zelfde bron als Stoffen: `bronnen/stoffenlab/src/uitleghulp.js`; de stappen staan in `deeltjes.js`, `deel3d.js`, `isotopen.js` en `walks.js`. Daarna bouwen. De animaties gebruiken `site/scheikunde/uitlegbeeld.js` (`HULP_BEELD` in `build.py`) |
+| Formules en namen, Reactievergelijkingen (ronde 3) | `site/scheikunde/formulelab-uitleghulp.js` en `reactielab-uitleghulp.js`; de stappen staan in `FL_WALK` en `RL_WALK` in de html. Een zelfgekozen stof of reactie gebruikt dezelfde stap-ID's, dus schrijf de hulp zo dat hij bij elke stof klopt |
+| Verbranden en blussen, Ontleden en aantonen (ronde 3) | `uitleghulp.js` in de map van het lab (`site/scheikunde/<lab>/`); de stappen staan in `WALK` in `index.html`. In `controle.mjs` één regel `skIndex('Naam', 'map')` |
 | Hoger onderwijs (uitrol #2275): Spectroscopie, Additie aan alkenen, Aromatische substitutie, Orbitalen en elektronenconfiguratie | `uitleghulp.js` in de map van het lab (`site/hoger-onderwijs/<lab>/`); de stappen staan in `WALK` in `index.html`. Het lab heeft zelf al een `HULP` (de hulpstanden van Oefenen): de teksten worden daarom geïmporteerd als `UITLEGHULP` |
 | Digitale techniek (niveau 3 van Logische schakelingen) | `site/techniek/logische-schakelingen/uitleghulp.js`; de stappen staan in `WALK[3]` in `index.html`. Alleen niveau 3 heeft stap-ID's (`dt-…`); niveau 1 en 2 volgen in #2276 en krijgen dan hun eigen ID's in dezelfde `WALK` en hetzelfde hulpbestand |
 | Water | `site/natuurkunde/waterlab/uitleghulp.js`; de stappen staan in `WALKS` in `waterlab.js` |
@@ -456,3 +459,13 @@ en bladert de leerling zelf door de beelden.
   - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
   - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
   - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
+
+- **Scheikunde vmbo, ronde 3 van #2276.** Deze vergelijkingen zijn gemaakt met `site/scheikunde/uitlegbeeld.js`: je schrijft scènes met één zin en een lijst dingen
+  (`blok`, `bol`, `tekst`, `lijn`, `pijl`, `mens` of een eigen soort). Een ding met hetzelfde id schuift naar zijn nieuwe plek. Uitleg staat bovenin dat bestand.
+  Test van alles, ook van de rekenvoorbeelden: `bronnen/tests/uitleghulp-ronde-3.test.mjs`. Gebruik in de eigenschappen van een ding niet de namen `s`, `x`, `y` en `o`.
+  - Atomen en ionen: `sv-bouwsels` (scheiden of ontleden), `ps-kalender` (groep en periode), `at-zoom` (knikker tot 1 km), `at-theater` (ringen vullen),
+    `gam-wip` (gewogen gemiddelde), `io-fiches` (min weg, plus over), `io-trap` (kortste weg naar 0 of 8), `sz-barst` (een zout breekt).
+  - Materiaaleigenschappen: `co-keten` (capillaire werking), `spa-touwtjes` (spanning).
+  - Formules en namen: `fn-torens`, `fn-dambord`, `fn-tasjes`. Reactievergelijkingen: `rv-fietsen`, `rv-pakken`, `rv-recept`.
+    De torens komen uit `UitlegBeeld.torens({ a, b, … })`: bruikbaar bij elk kleinste gemeenschappelijke veelvoud.
+  - Verbranden en blussen: `vb-kruk` (branddriehoek), `vb-co` (CO₂, CO of roet), `vb-bus` (CO in je bloed) en `vb-oppervlak` (*Meer oppervlak* uit Vertering, met steenkool).

@@ -79,6 +79,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {werkblad,statief,reageerbuis,glasbak,brander,lamp,schaal,statiefSchaal,geleiding,voeding} from './labbeeld.js';
 import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
 
@@ -333,18 +335,18 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Een chemische reactie',reactie:'ontl-hout',p:'Bij een <b>chemische reactie</b> verdwijnen de beginstoffen en ontstaan nieuwe stoffen. Verhit je hout in een reageerbuis, dan ontstaan koolstof, water en witte rook.',b:{modus:'labtafel',stof:'hout',energie:'warmte'},na:{klaar:true},f:'hout(s) → koolstof(s) + water(l) + witte rook(g)'},
-  {t:'2. Reactieverschijnselen',p:'Een reactie merk je aan <b>reactieverschijnselen</b>. Voorbeelden zijn: verandering van kleur, geur en smaak, warmte, rook, vlammen en licht.',b:{modus:'labtafel',stof:'hout',energie:'vlam'},na:{klaar:true},f:'kleur · geur · smaak · warmte · rook · vlammen · licht'},
-  {t:'3. Ontleding of verbranding',reactie:'verbr-hout',p:'Bij een <b>ontleding</b> valt één stof uiteen in twee of meer nieuwe stoffen. Er is geen zuurstof nodig, maar je moet blijven verhitten. Bij een <b>verbranding</b> is <b>zuurstof</b> nodig; die gaat vanzelf door.',b:{modus:'labtafel',stof:'papier',energie:'warmte'},na:{klaar:true},f:'één beginstof → twee of meer producten'},
-  {t:'4. Organische stoffen',p:'Hout, brood, papier en suiker zijn <b>organische stoffen</b>. Bij ontleden ontstaan steeds koolstof, water en witte rook.',b:{modus:'labtafel',stof:'brood',energie:'warmte'},na:{klaar:true},f:'organische stof(s) → koolstof(s) + water(l) + witte rook(g)'},
-  {t:'5. Drie soorten ontleding',reactie:'ontl-agcl',p:'Voor ontleden is energie nodig. Met warmte: <b>thermolyse</b>. Met licht: <b>fotolyse</b> (zilverchloride op fotopapier). Met elektrische stroom: <b>elektrolyse</b> (water).',b:{modus:'labtafel',stof:'agcl',energie:'licht'},na:{klaar:true},f:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)'},
-  {t:'6. Elektrolyse van water',reactie:'ontl-water',p:'Leid je stroom door water, dan ontstaan <b>waterstof</b> en <b>zuurstof</b>. Er ontstaat twee keer zoveel waterstof als zuurstof.',b:{modus:'labtafel',stof:'water',energie:'stroom'},na:{klaar:true},f:'2 H₂O(l) → 2 H₂(g) + O₂(g)'},
-  {t:'7. Ontleedbaar of niet',p:'<b>Elementen</b> (één atoomsoort) kun je niet ontleden: niet-ontleedbare stoffen. <b>Verbindingen</b> (twee of meer atoomsoorten) wel. Let op: Co is kobalt (één atoomsoort), CO is koolstofmonoxide (twee).',b:{modus:'formule',f:'CO',naam:'koolstofmonoxide',toon:true},f:'Co ≠ CO'},
-  {t:'8. Dynamiet',reactie:'nitro',p:'De werkzame stof in dynamiet is <b>nitroglycerine</b>. Bij de ontleding ontstaan alleen gassen. Uit een beetje vloeistof ontstaat heel snel veel gas: een grote <b>explosieve kracht</b>.',b:{modus:'toepassing',wat:'dynamiet',stap:0},na:{stap:1},f:'4 C₃H₅N₃O₉(l) → 12 CO₂(g) + 10 H₂O(g) + 6 N₂(g) + O₂(g)'},
-  {t:'9. Groene waterstof',p:'Waterstof maak je met de elektrolyse van water. Dat kost veel elektrische energie. Komt die stroom van wind of zon, dan heet het <b>groene waterstof</b>.',b:{modus:'toepassing',wat:'waterstof',stap:1},na:{stap:2},f:'groene waterstof'},
-  {t:'10. Aluminium uit bauxiet',reactie:'ontl-al2o3',p:'Uit <b>bauxiet</b> haal je eerst de andere stoffen, vooral ijzeroxide (<b>rode modder</b>). Het aluminiumoxide smelt je en ontleed je met <b>elektrolyse</b>.',b:{modus:'toepassing',wat:'aluminium',stap:5},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
-  {t:'11. Aantonen',reactie:'aant-co2',p:'Zuurstof: een gloeiende houtspaander gaat <b>feller gloeien</b>. Waterstof: een <b>plofje</b>. Koolstofdioxide: helder kalkwater wordt <b>troebel</b>. Water: wit kopersulfaat wordt <b>blauw</b>.',b:{modus:'aantonen',gas:'co2',test:'kalkwater'},na:{klaar:true},f:'kalkwater wordt troebel'},
-  {t:'12. Verbrandingsproducten',reactie:'brand-methaan',p:'Kijk naar de atoomsoorten in de brandstof. <b>C</b> wordt koolstofdioxide, <b>H</b> wordt water en <b>S</b> wordt zwaveldioxide.',b:{modus:'formule',f:'CH₄',naam:'methaan',toon:true},f:'CH₄ + 2 O₂ → CO₂ + 2 H₂O'},
+  {id:'on-reactie',t:'1. Een chemische reactie',reactie:'ontl-hout',p:'Bij een <b>chemische reactie</b> verdwijnen de beginstoffen en ontstaan nieuwe stoffen. Verhit je hout in een reageerbuis, dan ontstaan koolstof, water en witte rook.',b:{modus:'labtafel',stof:'hout',energie:'warmte'},na:{klaar:true},f:'hout(s) → koolstof(s) + water(l) + witte rook(g)'},
+  {id:'on-verschijnselen',t:'2. Reactieverschijnselen',p:'Een reactie merk je aan <b>reactieverschijnselen</b>. Voorbeelden zijn: verandering van kleur, geur en smaak, warmte, rook, vlammen en licht.',b:{modus:'labtafel',stof:'hout',energie:'vlam'},na:{klaar:true},f:'kleur · geur · smaak · warmte · rook · vlammen · licht'},
+  {id:'on-soorten',t:'3. Ontleding of verbranding',reactie:'verbr-hout',p:'Bij een <b>ontleding</b> valt één stof uiteen in twee of meer nieuwe stoffen. Er is geen zuurstof nodig, maar je moet blijven verhitten. Bij een <b>verbranding</b> is <b>zuurstof</b> nodig; die gaat vanzelf door.',b:{modus:'labtafel',stof:'papier',energie:'warmte'},na:{klaar:true},f:'één beginstof → twee of meer producten'},
+  {id:'on-organisch',t:'4. Organische stoffen',p:'Hout, brood, papier en suiker zijn <b>organische stoffen</b>. Bij ontleden ontstaan steeds koolstof, water en witte rook.',b:{modus:'labtafel',stof:'brood',energie:'warmte'},na:{klaar:true},f:'organische stof(s) → koolstof(s) + water(l) + witte rook(g)'},
+  {id:'on-drie',t:'5. Drie soorten ontleding',reactie:'ontl-agcl',p:'Voor ontleden is energie nodig. Met warmte: <b>thermolyse</b>. Met licht: <b>fotolyse</b> (zilverchloride op fotopapier). Met elektrische stroom: <b>elektrolyse</b> (water).',b:{modus:'labtafel',stof:'agcl',energie:'licht'},na:{klaar:true},f:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)'},
+  {id:'on-water',t:'6. Elektrolyse van water',reactie:'ontl-water',p:'Leid je stroom door water, dan ontstaan <b>waterstof</b> en <b>zuurstof</b>. Er ontstaat twee keer zoveel waterstof als zuurstof.',b:{modus:'labtafel',stof:'water',energie:'stroom'},na:{klaar:true},f:'2 H₂O(l) → 2 H₂(g) + O₂(g)'},
+  {id:'on-ontleedbaar',t:'7. Ontleedbaar of niet',p:'<b>Elementen</b> (één atoomsoort) kun je niet ontleden: niet-ontleedbare stoffen. <b>Verbindingen</b> (twee of meer atoomsoorten) wel. Let op: Co is kobalt (één atoomsoort), CO is koolstofmonoxide (twee).',b:{modus:'formule',f:'CO',naam:'koolstofmonoxide',toon:true},f:'Co ≠ CO'},
+  {id:'on-dynamiet',t:'8. Dynamiet',reactie:'nitro',p:'De werkzame stof in dynamiet is <b>nitroglycerine</b>. Bij de ontleding ontstaan alleen gassen. Uit een beetje vloeistof ontstaat heel snel veel gas: een grote <b>explosieve kracht</b>.',b:{modus:'toepassing',wat:'dynamiet',stap:0},na:{stap:1},f:'4 C₃H₅N₃O₉(l) → 12 CO₂(g) + 10 H₂O(g) + 6 N₂(g) + O₂(g)'},
+  {id:'on-groen',t:'9. Groene waterstof',p:'Waterstof maak je met de elektrolyse van water. Dat kost veel elektrische energie. Komt die stroom van wind of zon, dan heet het <b>groene waterstof</b>.',b:{modus:'toepassing',wat:'waterstof',stap:1},na:{stap:2},f:'groene waterstof'},
+  {id:'on-aluminium',t:'10. Aluminium uit bauxiet',reactie:'ontl-al2o3',p:'Uit <b>bauxiet</b> haal je eerst de andere stoffen, vooral ijzeroxide (<b>rode modder</b>). Het aluminiumoxide smelt je en ontleed je met <b>elektrolyse</b>.',b:{modus:'toepassing',wat:'aluminium',stap:5},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
+  {id:'on-aantonen',t:'11. Aantonen',reactie:'aant-co2',p:'Zuurstof: een gloeiende houtspaander gaat <b>feller gloeien</b>. Waterstof: een <b>plofje</b>. Koolstofdioxide: helder kalkwater wordt <b>troebel</b>. Water: wit kopersulfaat wordt <b>blauw</b>.',b:{modus:'aantonen',gas:'co2',test:'kalkwater'},na:{klaar:true},f:'kalkwater wordt troebel'},
+  {id:'on-producten',t:'12. Verbrandingsproducten',reactie:'brand-methaan',p:'Kijk naar de atoomsoorten in de brandstof. <b>C</b> wordt koolstofdioxide, <b>H</b> wordt water en <b>S</b> wordt zwaveldioxide.',b:{modus:'formule',f:'CH₄',naam:'methaan',toon:true},f:'CH₄ + 2 O₂ → CO₂ + 2 H₂O'},
 ];
 let W=0,speel=null;
 function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
@@ -353,6 +355,7 @@ function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Soorten ontleding</h2><table><thead><tr><th>energie</th><th>naam</th><th>voorbeeld</th></tr></thead><tbody>
     <tr><td>warmte</td><td>thermolyse</td><td>suiker(s) → koolstof(s) + water(g) + brandbare walm(g)</td></tr>
@@ -363,13 +366,16 @@ function renderUitleg(){const w=WALK[W];
   <section class="card uitleg"><h2>Stappenplan: verbrandingsproducten</h2><ol><li>Schrijf de formule van de brandstof op.</li><li>Kijk welke atoomsoorten erin zitten.</li><li>C → koolstofdioxide (CO₂), H → water (H₂O), S → zwaveldioxide (SO₂).</li><li>Zuurstof (O) in de brandstof geeft geen extra product.</li></ol></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)ga(i);}});}
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop')){clearTimeout(speel);naStap(WALK[W].na);}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>
