@@ -15577,5 +15577,26 @@
       "aardrijkskunde/vulkanen/uitleghulp.js",
       "aardrijkskunde/vulkanen/beeldspraak.js"
     ]
+  },
+  {
+    "id": "redox-letter-z",
+    "publicatiedatum": null,
+    "titel": "Redoxreacties: meer reacties kloppen",
+    "omschrijving": "Broomwater met zwaveldioxide reageert nu ook in het lab. De uitleg zegt duidelijker wat de letter z in de redoxtabel betekent, met extra hulp bij die stap.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Redoxreacties",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/model.js",
+      "scheikunde/redox/app.js",
+      "scheikunde/redox/uitleghulp.js"
+    ]
   }
 ]
