@@ -15,6 +15,13 @@ UNECE, de VN-organisatie achter GHS. De ISO-norm zelf is niet vrij; we gebruiken
 | GHS-pictogram-rondflam.svg | GHS03 oxiderend | 2010-07-08 | https://commons.wikimedia.org/wiki/File:GHS-pictogram-rondflam.svg |
 | GHS-pictogram-silhouette.svg | GHS08 op lange termijn gezondheidsgevaarlijk | 2016-01-22 | https://commons.wikimedia.org/wiki/File:GHS-pictogram-silhouette.svg |
 | GHS-pictogram-skull.svg | GHS06 giftig | 2016-01-22 | https://commons.wikimedia.org/wiki/File:GHS-pictogram-skull.svg |
+| ISO_7010_M004.svg | Oogbescherming verplicht (kopie uit bronnen/gereedschap/borden) | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_M004.svg |
+| ISO_7010_M011.svg | Handen wassen verplicht | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_M011.svg |
+| ISO_7010_P002.svg | Roken verboden | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_P002.svg |
+| ISO_7010_P003.svg | Vuur, open vlam en roken verboden | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_P003.svg |
+| ISO_7010_P011.svg | Niet met water blussen | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_P011.svg |
+| ISO_7010_E011.svg | Oogspoelfles | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_E011.svg |
+| ISO_7010_F001.svg | Brandblusser | 2026-12-27 | https://commons.wikimedia.org/wiki/File:ISO_7010_F001.svg |
 | ISO_7010_E002.svg | Nooduitgang (rechts), ISO 7010 E002; tekening MaxxL | 2026-04-03 | https://commons.wikimedia.org/wiki/File:ISO_7010_E002.svg |
 
 ## Waar ze staan
@@ -29,7 +36,9 @@ UNECE, de VN-organisatie achter GHS. De ISO-norm zelf is niet vrij; we gebruiken
 
 De borden van Gereedschap en machines hebben hun eigen map: `bronnen/gereedschap/borden/`.
 
-**Stoffen doet nog niet mee.** `bronnen/stoffenlab/src/ghs.js` moet nog worden omgezet (#1864).
+| Stoffen (alle negen GHS-symbolen en de borden) | `bronnen/stoffenlab/src/ghs.js`, daarna `python3 bronnen/stoffenlab/build.py` |
+
+**Borden in Stoffen (27-12-2026).** De zeven nieuwe ISO 7010-bestanden zijn op 27-12-2026 opgehaald via upload.wikimedia.org, uit dezelfde reeks als E002 en de borden van Gereedschap (publiek domein). De licentiepagina's konden die dag niet worden geopend door de limiet van Wikimedia (HTTP 429); controleer ze bij de volgende gelegenheid. Nog niet opgehaald (zelfde limiet): M013 (gelaatsbescherming), E003 (eerste hulp), E012 (veiligheidsdouche) en F016 (blusdeken). Die vier tonen nog de oude tekening. Zet het bestand in `svg/` en draai `bouw.py`; de koppeling staat al in `BORDEN_STOFFEN`.
 
 ## Bouwen
 

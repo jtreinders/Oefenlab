@@ -5,7 +5,8 @@ import { PROCES, proces } from '../processen.js';
 import { ZINTUIG, prent, VERH } from './processen.js';
 import { zenuw, impuls, spoor, SENS } from '../zenuwstelsel/processen.js';
 import { klem, F, meng, INK, TAU, ovaal, vlak, label, doorzicht, rond, maat } from '../tekenhulp.js';
-Object.assign(PROCES, ZINTUIG);
+import { DWARS } from './dwars.js';
+Object.assign(PROCES, ZINTUIG, DWARS);
 void spoor; void F; void klem;
 const letter = (g, l, x, y) => { g.bol(x, y, 12, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5, { uitlijn: 'center', grootte: 14 }); };
 

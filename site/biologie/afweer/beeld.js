@@ -3,7 +3,8 @@ import { loep } from '../../gedeeld/regelkring.js';
 import * as M from './model.js';
 import { PROCES, proces, venster } from '../processen.js';
 import { AFWEER } from './processen.js';
-Object.assign(PROCES, AFWEER);
+import { ZIEK } from './ziekmakers.js';
+Object.assign(PROCES, AFWEER, ZIEK);
 
 const KL = { apc: '#f6b26b', th: '#8cc4ec', tc: '#7a9be0', b: '#a9da8e', plasma: '#6cbf6c', geheugen: '#c3b1e1', macro: '#f6d28b', nk: '#e59ac0', virus: '#d5524a', bact: '#7a9a3a', eigen: '#4a86d8' };
 function cel(g, x, y, r, kleur, { kern = true, uit = 0, dof = false } = {}) {

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import * as M from '../../site/biologie/vertering/model.js';
 import { LEVELS } from '../../site/biologie/vertering/vragen.js';
 import { VERTERING } from '../../site/biologie/vertering/processen.js';
+import { IJZER } from '../../site/biologie/vertering/ijzer.js';
+import { PROCES } from '../../site/biologie/processen.js';
 import { controleerLab } from './biologie-lab.mjs';
 import { beweging, nepBrowser, tekenAlles } from './beweging.mjs';
 
@@ -17,9 +19,9 @@ test('de lever vlakt de glucosepiek af', () => { let hoog = 0, laag = 99, poort 
 test('ADI', () => { assert.equal(M.inname({ stof: 'benzoe', glazen: 4, kg: 30 }).mg, 150); assert.equal(M.inname({ stof: 'benzoe', glazen: 4, kg: 30 }).deel, 1); assert.equal(M.inname({ stof: 'benzoe', glazen: 1, kg: 30 }).grens, 4); });
 test('alle vragen zijn compleet en eerlijk', () => controleerLab(LEVELS));
 test('processen: oplopende stappen en niets verspringt', () => {
-  for (const [id, p] of Object.entries(VERTERING)) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i}`));
-  assert.deepEqual(beweging(VERTERING), []);
+  for (const [id, p] of Object.entries({ ...VERTERING, ...IJZER })) p.s.forEach(([t, z], i) => assert.ok((i ? t > p.s[i - 1][0] : t === 0) && t < p.l - 1.5 && z.length < 110, `${id} ${i}`));
+  assert.deepEqual(beweging({ ...VERTERING, ...IJZER }), []);
 });
 test('elk beeld is over de hele looptijd te tekenen', async () => {
-  nepBrowser(); const { SCENES, laadLijf } = await import('../../site/biologie/vertering/beeld.js'), I = await import('../../site/biologie/vertering/inhoud.js'); await laadLijf(); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: VERTERING }) > 80);
+  nepBrowser(); const { SCENES, laadLijf } = await import('../../site/biologie/vertering/beeld.js'), I = await import('../../site/biologie/vertering/inhoud.js'); await laadLijf(); assert.ok(tekenAlles({ SCENES, LEVELS, ...I, PROCES: { ...VERTERING, ...IJZER, hsVertering: PROCES.hsVertering } }) > 80);
 });

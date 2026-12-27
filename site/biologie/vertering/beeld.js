@@ -5,7 +5,9 @@ import { PROCES, proces, venster } from '../processen.js';
 import { VERTERING, enzym } from './processen.js';
 import { klem, F, ran, meng, INK, TAU, ovaal, vlak, zweef, doorzicht, rond, maat } from '../tekenhulp.js';
 import { glucose } from '../kringlopen/stikstof.js';
-Object.assign(PROCES, VERTERING);
+import { IJZER } from './ijzer.js';
+import '../hormonen/signalen.js';
+Object.assign(PROCES, VERTERING, IJZER);
 const letter = (g, l, x, y) => { g.bol(x, y, 13, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5.5, { uitlijn: 'center', grootte: 15 }); };
 /* ---------- spijsverteringsstelsel ---------- */
 let LIJF = null;

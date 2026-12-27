@@ -3,6 +3,7 @@ import { FOTO, CLIP } from './foto.js';
 import { STATIONS, PAREN, STROMEN } from './data.js';
 import { dichtheid, OMGEVING } from './model.js';
 import { UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP } from './uitleghulp.js';
 import { filmvak, film, klok, vaart, vaartknop } from '../beweging.js';
 import { bak } from './beeld.js';
 
@@ -65,7 +66,7 @@ function zinken(el) {
 }
 
 for (const u of UITLEG) if (u.paar) { const p = PAREN.find(x => x.id === u.paar); u.grafiek = () => grafiek(p); }
-startLab({ app: 'zeestromen', foto: FOTO, clip: CLIP, begin: 'jan', uitleg: UITLEG, onderdelen: ONDERDELEN,
+startLab({ app: 'zeestromen', foto: FOTO, clip: CLIP, begin: 'jan', uitleg: UITLEG, hulp: HULP, onderdelen: ONDERDELEN,
   proeven: [['kaart', 'Zeestromen op de kaart', kaart], ['plaatsen', 'Vergelijk twee kusten', plaatsen], ['zinken', 'Zinkt het water?', zinken]],
   samen: [['Warme zeestroom', 'komt van de evenaar · maakt de kust milder'], ['Koude zeestroom', 'komt uit het koude gebied · maakt de kust koeler en droger']],
   verder: [['../weerlab/index.html', 'Weer en klimaat: berg en regen'], ['../weerlab/index.html?deel=wereld', 'Klimaten van de wereld'], ['../verdieping/index.html?proef=klimaat', 'Klimaatverandering']] });
