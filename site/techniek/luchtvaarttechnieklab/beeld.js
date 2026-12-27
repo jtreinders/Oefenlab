@@ -172,13 +172,13 @@ function controls(p,r,t) {
     ${arrow(...project([0,0,14]),...project([0,0,104]),'#7b4272',2)}
     ${p.speed?stream('M28 246H150M489 289H610',t*p.speed/65):''}
     ${(([x,y])=>label(x-6,y-8,'Langsas · rol','end'))(project([-170,0,14]))}
-    ${(([x,y])=>label(x-10,y+18,'Dwarsas · stamp','end'))(project([0,175,14]))}
+    ${(([x,y])=>label(x+10,y+18,'Dwarsas · stamp'))(project([0,175,14]))}
     ${(([x,y])=>label(x+8,y-6,'Topas · gier'))(project([0,0,104]))}
     ${label(320,327,'Oranje · beweegbare stuurvlakken','middle')}`;
 }
 function jet(p,r,t) {
   const svg=gasView(p,r,t,{overlay:'Doorsnede',flow:true,labels:true},p.type==='Turboprop'?'prop':'jet');
-  return frame()+svg+label(38,334,'Lucht → compressie → warmte → expansie');
+  return frame()+svg+label(320,353,'Lucht → compressie → warmte → expansie','middle');
 }
 // Vier cilinders boven de as: de zuigers duwen via de drijfstangen de krukas rond.
 function zuigers(graden) {

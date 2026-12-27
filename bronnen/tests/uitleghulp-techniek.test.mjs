@@ -58,3 +58,7 @@ test('Pompen: wagons, en de getallen in de teksten', async () => {
   bijna(.5 * 1000 * 1 ** 2 / 1000 + 20, .5 * 1000 * 4 ** 2 / 1000 + 12.5); bijna(1000 * .1 * .015 / .001, 1500, 1e-9);
   assert.equal(Math.round(rhoWater * waveSpeed * 1.3 / 1e5), 13); assert.equal(Math.sqrt(2 * 9.81 * 1.25).toFixed(0), '5'); bijna(8 / 10 ** 2 * 20 ** 2, 32, 1e-9);
 });
+const { afwas: AFWASBEELD } = await laad('productielab/uitleganimaties.js');
+test('afwas: de stapels wachten bij de getallen uit de zin', () => {
+  for (const [t, wil] of [[.5, [10, 6, 4]], [.6, [10, 6, 4]], [.74, [10, 6, 4]], [1, [20, 12, 8]]]) { const s = AFWASBEELD.beeld(t).svg; assert.deepEqual([...s.matchAll(/font-size="17"[^>]*>(\d+)</g)].map(m => +m[1]), wil); }
+});
