@@ -15537,5 +15537,25 @@
       "aardrijkskunde/continenten-op-drift/uitleghulp.js",
       "aardrijkskunde/continenten-op-drift/beeldspraak.js"
     ]
+  },
+  {
+    "id": "gesteente-beeldspraak-20261227",
+    "publicatiedatum": null,
+    "titel": "Gesteentekringloop: animaties bij de vergelijkingen",
+    "omschrijving": "Bij de extra uitleg in Gesteentekringloop horen nu twaalf nieuwe animaties: onder andere een koekje dat verkruimelt, een ei in de pan, een zandkasteel in de wind en spaghetti tussen twee planken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/gesteentekringloop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2474
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/gesteentekringloop/uitleghulp.js",
+      "aardrijkskunde/gesteentekringloop/beeldspraak.js"
+    ]
   }
 ]
