@@ -13691,5 +13691,25 @@
       "wiskunde/procentenlab/uitleghulp.js",
       "wiskunde/imaginaire-getallen.html"
     ]
+  },
+  {
+    "id": "techniek-uitleg-verbeterd-2554",
+    "publicatiedatum": null,
+    "titel": "Duidelijkere uitleg bij camera en verspanen",
+    "omschrijving": "Bij Productielijn staat nu precies wanneer een pixel wit wordt, met een animatie. Bij Draaien en frezen lees je waar de warmte blijft en wat een blauwe spaan betekent.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2574
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/camera.js",
+      "techniek/verspaningslab/uitleghulp.js"
+    ]
   }
 ]
