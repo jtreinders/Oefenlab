@@ -42,7 +42,7 @@ TOETSLAB.add({
 
  /* ---------- alkenen ---------- */
  {id:'ng09',rtti:'T1',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₃–CH=CH–CH₃?',opts:['but-2-een','but-1-een','buteen','butaan'],a:0,uitleg:'De dubbele binding begint bij C2. Zonder nummer is de naam niet eenduidig.'},
- {id:'ng10',rtti:'T1',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₂=CH–CH₂–CH₂–CH₃?',opts:['pent-1-een','pent-4-een','pent-2-een','penteen-1'],a:0,ftag:{1:'nummer'},uitleg:'Nummer zo dat de dubbele binding een zo laag mogelijk nummer krijgt.'},
+ {id:'ng10',rtti:'T1',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₂=CH–CH₂–CH₂–CH₃?',opts:['pent-1-een','pent-4-een','pent-2-een','pent-3-een'],a:0,ftag:{1:'nummer'},uitleg:'Nummer zo dat de dubbele binding een zo laag mogelijk nummer krijgt.'},
  {id:'ng11',rtti:'T2',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₂=C(CH₃)–CH₃?',opts:['methylpropeen','2-methylprop-2-een','but-1-een','methylpropaan'],a:0,uitleg:'Hoofdketen van 3 C met de dubbele binding op C1 en een methylgroep op C2: 2-methylprop-1-een. De nummers mogen weg: methylpropeen.'},
  {id:'ng12',rtti:'R',ld:'alkenen',type:'mc',q:'Wat is de molecuulformule van ethyn (vwo)?',opts:['C₂H₂','C₂H₄','C₂H₆','CH₂'],a:0,uitleg:'Een alkyn is CₙH₂ₙ₋₂: H–C≡C–H.'},
 
@@ -52,9 +52,9 @@ TOETSLAB.add({
  {id:'ng15',rtti:'T1',ld:'halogeen',type:'mc',q:'Wat is de naam van CH₂Br–CH₂–CH₂–CH₂Cl?',opts:['1-broom-4-chloorbutaan','4-broom-1-chloorbutaan','1-chloor-4-broombutaan','broomchloorbutaan'],a:0,ftag:{1:'nummer',2:'alfabet'},uitleg:'Nummers 1 en 4 van beide kanten; broom komt alfabetisch eerst en krijgt 1.'},
 
  /* ---------- alkanolen en amines ---------- */
- {id:'ng16',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(OH)–CH₃?',opts:['propaan-2-ol','propaan-1-ol','propanol','2-propanol'],a:0,uitleg:'De OH-groep zit op C2. Het plaatsnummer staat vlak voor de uitgang -ol.'},
+ {id:'ng16',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(OH)–CH₃?',opts:['propaan-2-ol','propaan-1-ol','propanol','propaan-2-on'],a:0,uitleg:'De OH-groep zit op C2. Het plaatsnummer staat vlak voor de uitgang -ol. De oudere naam 2-propanol is ook goed.'},
  {id:'ng17',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van HO–CH₂–CH₂–OH?',opts:['ethaan-1,2-diol','ethanol','diethanol','ethaan-1,2-ol'],a:0,uitleg:'Twee OH-groepen: -diol, met beide plaatsnummers.'},
- {id:'ng18',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(NH₂)–CH₂–CH₃?',opts:['butaan-2-amine','butaan-3-amine','2-aminobutaan','butanamine'],a:0,ftag:{1:'nummer'},uitleg:'De NH₂-groep krijgt een zo laag mogelijk nummer: 2.'},
+ {id:'ng18',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(NH₂)–CH₂–CH₃?',opts:['butaan-2-amine','butaan-3-amine','butaan-2-ol','butanamine'],a:0,ftag:{1:'nummer'},uitleg:'De NH₂-groep krijgt een zo laag mogelijk nummer: 2. De oudere naam 2-aminobutaan is ook goed.'},
  {id:'ng19',rtti:'T2',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–C(CH₃)(OH)–CH₂–CH₃?',opts:['2-methylbutaan-2-ol','3-methylbutaan-3-ol','2-methylbutaan-3-ol','pentaan-2-ol'],a:0,ftag:{1:'nummer'},uitleg:'Hoofdketen van 4 C met de OH op een zo laag mogelijk nummer: C2. Daar zit ook de methylgroep.'},
 
  /* ---------- zuren en esters ---------- */
