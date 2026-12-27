@@ -104,6 +104,8 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import * as K from './kern.js';
 import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
 import {maakDampkring,maakMolecuulLab,samenstelling,MOLECULEN,STRALING,MOL_VOLGORDE,reactie,REACTIETEKST} from './straling.js';
@@ -330,24 +332,25 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Straling van de zon',p:'De zon straalt energie naar de aarde: de korte gele golfjes. Dat zonlicht gaat dwars door de dampkring en <b>warmt het aardoppervlak op</b>.',b:{modus:'model',stap:1},f:'zon → aarde'},
-  {t:'2. De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt <b>warmte</b> uit: infrarode straling, de lange rode golfjes. Stikstof en zuurstof, het grootste deel van de lucht, laten die warmte gewoon door.',b:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},f:'aarde → ruimte'},
-  {t:'3. Welke moleculen nemen warmte op?',p:'<b>Stikstof</b> (N₂) en <b>zuurstof</b> (O₂) laten infrarood door. Broeikasgassen zoals <b>CO₂</b> nemen bepaalde golflengtes van infrarood op: ze gaan even trillen (buigen of strekken) en zenden daarna een nieuw golfje uit, in een <b>willekeurige richting</b>. Zichtbaar licht gaat er wel doorheen. Probeer het zelf bij Vrij proberen.',b:{modus:'mol',straling:'ir',mol:'co2'},f:'N₂ en O₂ laten door · CO₂ neemt op'},
-  {t:'4. Broeikasgassen',p:'<b>Broeikasgassen</b> nemen een deel van die warmte op (absorberen). Even later zenden ze de warmte weer uit, in een willekeurige richting. Een deel gaat dus <b>terug naar de aarde</b>. Daardoor is het op aarde gemiddeld 15 °C in plaats van −18 °C: het broeikaseffect. Broeikasgassen zijn <b>koolstofdioxide, methaan en lachgas</b>, en ook waterdamp.',b:{modus:'model',stap:3,co2:0},f:'H₂O · CO₂ · CH₄ · N₂O'},
-  {t:'5. Meer broeikasgassen',reactie:'brand-methaan',p:'Door het verbranden van <b>fossiele brandstoffen</b> stijgt het CO₂-gehalte: van 0,028 vol.% naar ruim 0,04 vol.%. Methaan komt vooral uit de landbouw (koeien).',b:{modus:'model',stap:3,co2:1},na:{co2:2},f:'0,028 → 0,041 vol.% CO₂'},
-  {t:'6. Het versterkte broeikaseffect',p:'Er gaat meer warmte terug naar de aarde. Even gaat er minder warmte de ruimte in dan er zonlicht binnenkomt: de aarde warmt op. Het deel dat door de mens komt, heet het <b>versterkte broeikaseffect</b>. In warmere lucht kan gemiddeld meer waterdamp zitten. Die waterdamp versterkt de opwarming. Dat heet een terugkoppeling.',b:{modus:'model',stap:5,co2:2},f:'versterkt broeikaseffect'},
-  {t:'7. Gevolg: ijs smelt',p:'Wit ijs weerkaatst zonlicht. Smelt het, dan neemt het donkere water meer zonlicht op en wordt het nog warmer. Zo <b>versterkt het proces zichzelf</b>.',b:{modus:'ijs',stap:0},na:{stap:3},f:'temperatuur stijgt ↔ ijs smelt'},
-  {t:'8. Andere gevolgen',p:'De <b>zeespiegel stijgt</b>: warm water zet uit en landijs smelt. In sommige gebieden neemt langdurige <b>droogte</b> toe.',b:{modus:'model',stap:5,co2:2},f:'zeespiegel · droogte'},
-  {t:'9. Maatregelen',p:'Minder fossiele brandstoffen verbranden: isoleren, de thermostaat lager, minder elektriciteit, fietsen. Minder <b>rundvlees en kaas</b> geeft minder methaan.',b:{modus:'model',stap:5,co2:1},na:{co2:0},f:'minder uitstoot'},
-  {t:'10. Uitstoot berekenen',reactie:'brand-octaan',p:'Met de kloppende vergelijking bepaal je de <b>massaverhouding</b>. 2 C₈H₁₈ : 16 CO₂ = 228 : 704. Dus 28 kg benzine (40 L) geeft 86,5 kg CO₂.',b:{modus:'reken',b:'octaan',kg:28,toon:2},f:'28 kg benzine → 86,5 kg CO₂'},
+  {id:'bk-zon',t:'1. Straling van de zon',p:'De zon straalt energie naar de aarde: de korte gele golfjes. Dat zonlicht gaat dwars door de dampkring en <b>warmt het aardoppervlak op</b>.',b:{modus:'model',stap:1},f:'zon → aarde'},
+  {id:'bk-aarde',t:'2. De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt <b>warmte</b> uit: infrarode straling, de lange rode golfjes. Stikstof en zuurstof, het grootste deel van de lucht, laten die warmte gewoon door.',b:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},f:'aarde → ruimte'},
+  {id:'bk-moleculen',t:'3. Welke moleculen nemen warmte op?',p:'<b>Stikstof</b> (N₂) en <b>zuurstof</b> (O₂) laten infrarood door. Broeikasgassen zoals <b>CO₂</b> nemen bepaalde golflengtes van infrarood op: ze gaan even trillen (buigen of strekken) en zenden daarna een nieuw golfje uit, in een <b>willekeurige richting</b>. Zichtbaar licht gaat er wel doorheen. Probeer het zelf bij Vrij proberen.',b:{modus:'mol',straling:'ir',mol:'co2'},f:'N₂ en O₂ laten door · CO₂ neemt op'},
+  {id:'bk-gassen',t:'4. Broeikasgassen',p:'<b>Broeikasgassen</b> nemen een deel van die warmte op (absorberen). Even later zenden ze de warmte weer uit, in een willekeurige richting. Een deel gaat dus <b>terug naar de aarde</b>. Daardoor is het op aarde gemiddeld 15 °C in plaats van −18 °C: het broeikaseffect. Broeikasgassen zijn <b>koolstofdioxide, methaan en lachgas</b>, en ook waterdamp.',b:{modus:'model',stap:3,co2:0},f:'H₂O · CO₂ · CH₄ · N₂O'},
+  {id:'bk-meer',t:'5. Meer broeikasgassen',reactie:'brand-methaan',p:'Door het verbranden van <b>fossiele brandstoffen</b> stijgt het CO₂-gehalte: van 0,028 vol.% naar ruim 0,04 vol.%. Methaan komt vooral uit de landbouw (koeien).',b:{modus:'model',stap:3,co2:1},na:{co2:2},f:'0,028 → 0,041 vol.% CO₂'},
+  {id:'bk-versterkt',t:'6. Het versterkte broeikaseffect',p:'Er gaat meer warmte terug naar de aarde. Even gaat er minder warmte de ruimte in dan er zonlicht binnenkomt: de aarde warmt op. Het deel dat door de mens komt, heet het <b>versterkte broeikaseffect</b>. In warmere lucht kan gemiddeld meer waterdamp zitten. Die waterdamp versterkt de opwarming. Dat heet een terugkoppeling.',b:{modus:'model',stap:5,co2:2},f:'versterkt broeikaseffect'},
+  {id:'bk-ijs',t:'7. Gevolg: ijs smelt',p:'Wit ijs weerkaatst zonlicht. Smelt het, dan neemt het donkere water meer zonlicht op en wordt het nog warmer. Zo <b>versterkt het proces zichzelf</b>.',b:{modus:'ijs',stap:0},na:{stap:3},f:'temperatuur stijgt ↔ ijs smelt'},
+  {id:'bk-gevolgen',t:'8. Andere gevolgen',p:'De <b>zeespiegel stijgt</b>: warm water zet uit en landijs smelt. In sommige gebieden neemt langdurige <b>droogte</b> toe.',b:{modus:'model',stap:5,co2:2},f:'zeespiegel · droogte'},
+  {id:'bk-maatregelen',t:'9. Maatregelen',p:'Minder fossiele brandstoffen verbranden: isoleren, de thermostaat lager, minder elektriciteit, fietsen. Minder <b>rundvlees en kaas</b> geeft minder methaan.',b:{modus:'model',stap:5,co2:1},na:{co2:0},f:'minder uitstoot'},
+  {id:'bk-uitstoot',t:'10. Uitstoot berekenen',reactie:'brand-octaan',p:'Met de kloppende vergelijking bepaal je de <b>massaverhouding</b>. 2 C₈H₁₈ : 16 CO₂ = 228 : 704. Dus 28 kg benzine (40 L) geeft 86,5 kg CO₂.',b:{modus:'reken',b:'octaan',kg:28,toon:2},f:'28 kg benzine → 86,5 kg CO₂'},
 ];
-let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
+let W=0,speel=null,speelt=false;
+function gaWalk(i,stil){clearTimeout(speel);speelt=false;W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
   if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:900);if(!stil)renderUitleg();}
 function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Broeikasgassen</h2><table><thead><tr><th>gas</th><th>formule</th><th>belangrijkste bron</th></tr></thead><tbody>${[...K.BROEIKASGASSEN,K.WATERDAMP].map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.f)}</td><td>${esc(g.bron)}</td></tr>`).join('')}</tbody></table><p class="small">Waterdamp is een natuurlijk broeikasgas. De mens stoot vooral koolstofdioxide, methaan en lachgas uit. Stikstof en zuurstof zijn geen broeikasgassen.</p></section>
   <section class="card uitleg"><h2>Temperatuur op de thermometer</h2><p>Bij de thermometer staat een schatting van de gemiddelde temperatuur op aarde. Het is geen voorspelling.</p><table><thead><tr><th>stand</th><th>temperatuur</th></tr></thead><tbody>${K.IJKPUNTEN.map(p=>`<tr><td>${esc(p.naam)}</td><td>≈ ${K.graden(p.c)}</td></tr>`).join('')}<tr><td>meer uitstoot dan nu</td><td>warmer dan nu; het lab geeft geen getal</td></tr></tbody></table><p class="small">Bronnen: KNMI (−18 °C zonder broeikasgassen, nu ongeveer 15 °C), WMO (nu 1,3 à 1,4 °C warmer dan vóór de industrie) en IPCC (ijstijd 5 à 7 °C kouder). Het model is eenvoudig: de getallen tussen deze standen zijn een schatting.</p></section>
@@ -356,13 +359,16 @@ function renderUitleg(){const w=WALK[W];
   <section class="card uitleg"><h2>Stappenplan: CO₂-uitstoot berekenen</h2><ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Bereken de massaverhouding: coëfficiënt × molecuulmassa (Binas).</li><li>Zet de verhouding in een verhoudingstabel.</li><li>Reken via 1 uit hoeveel kg CO₂ er ontstaat.</li></ol><p class="small">Meer oefenen: <a href="../chemisch-rekenlab/">Chemisch rekenen</a>.</p></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speelt=true,speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)gaWalk(i);}});}
+document.addEventListener('click',e=>{if(speelt&&e.target.closest('.uh-knop')){clearTimeout(speel);speelt=false;}});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
 
 /* ---------- start ---------- */
+{const id=UitlegHulp.hervat(),i=WALK.findIndex(s=>s.id===id);if(i>=0){W=i;TAB='uitleg';}}   // terug van een ander lab: verder bij dezelfde stap
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
-if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(W,true);
 render();
 </script>
 <script src="../../terug.js" defer></script>
