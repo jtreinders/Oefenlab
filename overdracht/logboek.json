@@ -16600,5 +16600,31 @@
       "natuurkunde/druk.html",
       "natuurkunde/druk-uitleghulp.js"
     ]
+  },
+  {
+    "id": "wiskunde-uitleg-twijfelpunten",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: uitleg en beelden kloppen beter bij elkaar",
+    "omschrijving": "In Vlakke figuren, Oppervlakte, Statistiek en Pythagoras zijn zeven stappen verbeterd. De vlieger heeft nu twee paar even lange zijden, het gewone trapezium is echt scheef en het beeld blijft staan terwijl je de delen optelt. Het histogram gaat nu over wachttijd in klassen. Bij drie stappen staat een nieuwe hulpknop.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2536
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/door-elkaar.html",
+      "wiskunde/vlakke-figuren/namen.html",
+      "wiskunde/vlakke-figuren/uitleghulp.js",
+      "wiskunde/oppervlaktelab.html",
+      "wiskunde/oppervlaktelab-uitleghulp.js",
+      "wiskunde/statistieklab.html",
+      "wiskunde/statistieklab-uitleghulp.js",
+      "wiskunde/pythagoraslab.html"
+    ]
   }
 ]
