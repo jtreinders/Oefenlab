@@ -145,6 +145,8 @@
 <script type="module">
 import {maakBrander, branderSVG, branderToestand} from '../../gedeeld/brander.js';
 import {maakExplosie} from './explosie.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -497,17 +499,17 @@ function renderVrij(){
    UITLEG: stap voor stap
    ============================================================ */
 const WALK=[
- {t:'1. Wat is een verbranding?',p:'Een verbranding is een reactie van een brandstof met zuurstof. Je kunt <b>verbrandingsverschijnselen</b> zien, zoals vlammen, vonken, rook of asresten. Je ziet ze niet bij elke verbranding allemaal.',b:()=>toonBrander({lucht:.5,labels:true,extra:false})},
- {t:'2. De branddriehoek',p:'Voor een verbranding zijn drie dingen nodig: <b>brandstof</b>, <b>zuurstof</b> en de <b>ontbrandingstemperatuur</b>. Ontbreekt er één, dan is er geen brand.',b:()=>toonDriehoek()},
- {t:'3. Lucht',p:'Droge lucht bestaat uit ongeveer 78% stikstof, 21% zuurstof en 1% andere gassen. Bij die andere gassen hoort vooral argon. Ook de ongeveer 0,04% koolstofdioxide in droge lucht zit al in die 1%. De zuurstof reageert met de brandstof.',b:()=>{leegBeeld();$('#stage').innerHTML=`<div class="paneel"><h3>Samenstelling van droge lucht</h3><div class="luchtbar"><div style="background:#e9eef2">stikstof<br><b>78%</b></div><div style="background:#fbe5e4">zuurstof<br><b>21%</b></div><div>andere gassen<br><b>1%</b></div></div><svg viewBox="0 0 300 26" style="width:100%" role="img" aria-label="Afgeronde samenstelling droge lucht: 78% stikstof, 21% zuurstof en 1% andere gassen, inclusief koolstofdioxide"><rect x="0" y="2" width="234" height="22" fill="#cfd6de" stroke="#1d211c"/><rect x="234" y="2" width="63" height="22" fill="#ef6a6a" stroke="#1d211c"/><rect x="297" y="2" width="3" height="22" fill="#fff" stroke="#1d211c"/></svg><p class="small">De 1% andere gassen bestaat vooral uit argon en bevat ook CO<sub>2</sub> (ongeveer 0,04% van alle droge lucht). In echte lucht zit meestal ook waterdamp.</p></div>`;}},
- {t:'4. Brandstoffen',p:'De bekendste brandstoffen: <b>aardgas</b> (verwarmen, koken), <b>steenkool</b> (centrales), <b>benzine</b> (auto’s), <b>diesel</b> (vrachtwagens), <b>kerosine</b> (vliegtuigen) en <b>lpg</b>. Aardolie, aardgas en steenkool zijn <b>fossiele brandstoffen</b>: ze komen uit de aardkorst en raken op. Bij verbranding ontstaat CO₂, dat het broeikaseffect versterkt.',b:()=>toonBrandstoffen()},
- {t:'5. Een groot stuk brandt langzaam',ms:15000,p:'Je ziet een stuk steenkool in een bak met lucht. Steenkool bestaat vooral uit koolstof. De zuurstof komt alleen bij de <b>buitenkant</b>. Daar verbrandt de koolstof. De binnenkant moet wachten. Daarom brandt een groot stuk langzaam.',b:()=>toonExplosie(['blok'])},
- {t:'6. Een explosie',ms:15000,p:'Rechts is evenveel steenkool fijn stof geworden. Rond elk stofje zit zuurstof. Na één vonk verbrandt <b>bijna alle brandstof tegelijk</b>. Alle warmte komt in één klap vrij. De gassen worden heet en zetten heel snel uit. Dat is een <b>explosie</b>. Ook meel of zaagsel in de lucht kan zo’n <b>stofexplosie</b> geven. Gas dat met lucht is gemengd, kan ook exploderen.',b:()=>toonExplosie(['blok','stof'])},
- {t:'7. Explosies in het echt',p:'In een molen, silo of houtfabriek zweeft soms veel <b>fijn stof</b> in de lucht. Bij het eerste beeld is het meel goed gemengd met zuurstof. Er is nog geen brand. Eén vonk kan genoeg zijn voor een <b>stofexplosie</b>, zoals bij de silo. Daarom zuigen bedrijven het stof weg en is open vuur daar verboden.',b:()=>toonExplosieEcht()},
- {t:'8. Blussen',p:'Blussen = een verbrandingsvoorwaarde wegnemen. Koelen met water haalt de temperatuur weg. Een deken of schuim sluit de zuurstof af. De gaskraan dichtdraaien haalt de brandstof weg. Kies het blusmiddel bij de brandklasse.',b:()=>toonTabel()},
- {t:'9. Volledig of onvolledig',p:'Bij <b>volledige</b> verbranding van een koolwaterstof ontstaan koolstofdioxide en water. Bij zuurstoftekort kan de verbranding <b>onvolledig</b> zijn: er kan onder meer <b>koolstofmonoxide</b> (CO) en/of <b>roet</b> (C) ontstaan. Bij deze gasbrander wijst de gele vlam op onvolledige verbranding, maar de vlamkleur is geen betrouwbare CO-meting.',b:()=>toonBrander({lucht:.05})},
- {t:'10. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
- {t:'11. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
+ {id:'vb-verbranding',t:'1. Wat is een verbranding?',p:'Een verbranding is een reactie van een brandstof met zuurstof. Je kunt <b>verbrandingsverschijnselen</b> zien, zoals vlammen, vonken, rook of asresten. Je ziet ze niet bij elke verbranding allemaal.',b:()=>toonBrander({lucht:.5,labels:true,extra:false})},
+ {id:'vb-driehoek',t:'2. De branddriehoek',p:'Voor een verbranding zijn drie dingen nodig: <b>brandstof</b>, <b>zuurstof</b> en de <b>ontbrandingstemperatuur</b>. Ontbreekt er één, dan is er geen brand.',b:()=>toonDriehoek()},
+ {id:'vb-lucht',t:'3. Lucht',p:'Droge lucht bestaat uit ongeveer 78% stikstof, 21% zuurstof en 1% andere gassen. Bij die andere gassen hoort vooral argon. Ook de ongeveer 0,04% koolstofdioxide in droge lucht zit al in die 1%. De zuurstof reageert met de brandstof.',b:()=>{leegBeeld();$('#stage').innerHTML=`<div class="paneel"><h3>Samenstelling van droge lucht</h3><div class="luchtbar"><div style="background:#e9eef2">stikstof<br><b>78%</b></div><div style="background:#fbe5e4">zuurstof<br><b>21%</b></div><div>andere gassen<br><b>1%</b></div></div><svg viewBox="0 0 300 26" style="width:100%" role="img" aria-label="Afgeronde samenstelling droge lucht: 78% stikstof, 21% zuurstof en 1% andere gassen, inclusief koolstofdioxide"><rect x="0" y="2" width="234" height="22" fill="#cfd6de" stroke="#1d211c"/><rect x="234" y="2" width="63" height="22" fill="#ef6a6a" stroke="#1d211c"/><rect x="297" y="2" width="3" height="22" fill="#fff" stroke="#1d211c"/></svg><p class="small">De 1% andere gassen bestaat vooral uit argon en bevat ook CO<sub>2</sub> (ongeveer 0,04% van alle droge lucht). In echte lucht zit meestal ook waterdamp.</p></div>`;}},
+ {id:'vb-brandstoffen',t:'4. Brandstoffen',p:'De bekendste brandstoffen: <b>aardgas</b> (verwarmen, koken), <b>steenkool</b> (centrales), <b>benzine</b> (auto’s), <b>diesel</b> (vrachtwagens), <b>kerosine</b> (vliegtuigen) en <b>lpg</b>. Aardolie, aardgas en steenkool zijn <b>fossiele brandstoffen</b>: ze komen uit de aardkorst en raken op. Bij verbranding ontstaat CO₂, dat het broeikaseffect versterkt.',b:()=>toonBrandstoffen()},
+ {id:'vb-groot-stuk',t:'5. Een groot stuk brandt langzaam',ms:15000,p:'Je ziet een stuk steenkool in een bak met lucht. Steenkool bestaat vooral uit koolstof. De zuurstof komt alleen bij de <b>buitenkant</b>. Daar verbrandt de koolstof. De binnenkant moet wachten. Daarom brandt een groot stuk langzaam.',b:()=>toonExplosie(['blok'])},
+ {id:'vb-explosie',t:'6. Een explosie',ms:15000,p:'Rechts is evenveel steenkool fijn stof geworden. Rond elk stofje zit zuurstof. Na één vonk verbrandt <b>bijna alle brandstof tegelijk</b>. Alle warmte komt in één klap vrij. De gassen worden heet en zetten heel snel uit. Dat is een <b>explosie</b>. Ook meel of zaagsel in de lucht kan zo’n <b>stofexplosie</b> geven. Gas dat met lucht is gemengd, kan ook exploderen.',b:()=>toonExplosie(['blok','stof'])},
+ {id:'vb-explosie-echt',t:'7. Explosies in het echt',p:'In een molen, silo of houtfabriek zweeft soms veel <b>fijn stof</b> in de lucht. Bij het eerste beeld is het meel goed gemengd met zuurstof. Er is nog geen brand. Eén vonk kan genoeg zijn voor een <b>stofexplosie</b>, zoals bij de silo. Daarom zuigen bedrijven het stof weg en is open vuur daar verboden.',b:()=>toonExplosieEcht()},
+ {id:'vb-blussen',t:'8. Blussen',p:'Blussen = een verbrandingsvoorwaarde wegnemen. Koelen met water haalt de temperatuur weg. Een deken of schuim sluit de zuurstof af. De gaskraan dichtdraaien haalt de brandstof weg. Kies het blusmiddel bij de brandklasse.',b:()=>toonTabel()},
+ {id:'vb-volledig',t:'9. Volledig of onvolledig',p:'Bij <b>volledige</b> verbranding van een koolwaterstof ontstaan koolstofdioxide en water. Bij zuurstoftekort kan de verbranding <b>onvolledig</b> zijn: er kan onder meer <b>koolstofmonoxide</b> (CO) en/of <b>roet</b> (C) ontstaan. Bij deze gasbrander wijst de gele vlam op onvolledige verbranding, maar de vlamkleur is geen betrouwbare CO-meting.',b:()=>toonBrander({lucht:.05})},
+ {id:'vb-koolstofmonoxide',t:'10. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
+ {id:'vb-milieu',t:'11. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
 ];
 let WI=0,speel=null;
 function renderUitleg(){
@@ -515,6 +517,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WI===WALK.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Begrippen</h2><table class="telling"><tbody>
       <tr><td>verbranding</td><td>reactie met zuurstof, met verbrandingsverschijnselen</td></tr>
@@ -529,14 +532,17 @@ function renderUitleg(){
   $('#wvor').onclick=()=>ga(WI-1);$('#wvol').onclick=()=>ga(WI+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WI<WALK.length-1){speel=setTimeout(()=>{ga(WI+1);door();},WALK[WI].ms||8000);}};door();};
+  UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(s=>s.id===id);if(i>=0)ga(i);}});
   if(!renderUitleg.klaar){renderUitleg.klaar=true;WALK[WI].b();caption(WALK[WI].t.replace(/^\d+\.\s*/,''),'Stap '+(WI+1)+' van '+WALK.length);}
 }
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(speel);});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
 window.VL={OPST,vergelijking};
 // Begin op Vrij proberen (besluit JT 31-10-2026). Een tab in de link (#oefen, #vrij, #uitleg) gaat voor; wie al geoefend heeft, gaat verder met Oefenen.
-{const h=location.hash.slice(1).replace('oefenen','oefen'),start=['oefen','vrij','uitleg'].includes(h)?h:(Object.keys(PROG||{}).length?'oefen':'vrij');if(start==='oefen')render();else document.querySelector('nav.tabs [data-tab="'+start+'"]').click();}
+{const id=UitlegHulp.hervat(),terug=WALK.findIndex(s=>s.id===id);if(terug>=0)WI=terug;   // terug van een ander lab: verder bij dezelfde stap
+ const h=terug>=0?'uitleg':location.hash.slice(1).replace('oefenen','oefen'),start=['oefen','vrij','uitleg'].includes(h)?h:(Object.keys(PROG||{}).length?'oefen':'vrij');if(start==='oefen')render();else document.querySelector('nav.tabs [data-tab="'+start+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
