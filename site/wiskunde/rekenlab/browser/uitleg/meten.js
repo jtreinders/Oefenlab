@@ -253,9 +253,11 @@ export default {
   uitleg: 'Tel de hoekpunten voor de soort veelhoek. Bij vierhoeken kijk je naar evenwijdige zijden, gelijke zijden en rechte hoeken. Een figuur kan meer namen hebben. Een vierkant is ook een rechthoek, een ruit, een parallellogram en een trapezium.',
   voorbeeld: 'Welke namen horen bij een vierkant?',
   stappen: [
-   'Het heeft 4 hoeken: vierhoek. Het heeft twee paar evenwijdige zijden: parallellogram en trapezium.',
-   'Alle hoeken zijn recht: rechthoek. Alle zijden zijn even lang: ruit.',
-   'Een vierkant is dus vierhoek, trapezium, parallellogram, rechthoek, ruit én vierkant.'
+   'Tel de hoekpunten. Het zijn er 4, dus het is een vierhoek.',
+   'Kijk naar evenwijdige zijden. Er zijn twee paar. Dan is het ook een trapezium en een parallellogram.',
+   'Alle hoeken zijn recht. Dan is het ook een rechthoek.',
+   'Alle zijden zijn even lang. Dan is het ook een ruit.',
+   'Rechte hoeken én gelijke zijden: een vierkant. Alle zes de namen kloppen.'
   ],
   valkuil: 'Kies niet alleen de meest bekende naam. Bij "selecteer alle namen" horen ook de algemene namen erbij.',
   oefenen: 'Je telt hoekpunten en kiest de naam, of je selecteert alle figuren van een soort. Op hogere niveaus selecteer je alle namen die passen.',
@@ -268,8 +270,8 @@ export default {
   uitleg: 'Evenwijdige lijnen snijden elkaar nooit. Loodrechte lijnen snijden elkaar in een rechte hoek. Hoeken: scherp is kleiner dan 90°, recht is 90°, stomp ligt tussen 90° en 180°, gestrekt is 180°.',
   voorbeeld: 'Een hoek van 120° wordt door een lijn verdeeld in 80° en 40°. Benoem de drie hoeken.',
   stappen: [
-   '120° ligt tussen 90° en 180°: stomp.',
-   '80° is kleiner dan 90°: scherp.',
+   'Vergelijk met een rechte hoek. 120° gaat voorbij de 90°, maar is minder dan 180°: stomp.',
+   '80° komt net niet tot de 90°: scherp.',
    '40° is ook kleiner dan 90°: scherp.'
   ],
   valkuil: 'Lijnen die nu niet snijden, zijn niet altijd evenwijdig. Verleng ze in gedachten. Komen ze ergens samen? Dan zijn ze niet evenwijdig.',

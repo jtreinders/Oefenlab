@@ -697,5 +697,60 @@ ${anim('rk-klassenfoto')}
   snap:`<p>Zes vierkanten zijn niet altijd genoeg. Kijk waar het bij het vouwen <b>misgaat</b>.</p>
 ${anim('rk-vouw-mislukt')}
 <p>Kies altijd één vierkant als bodem en geef elk vierkant een plek: links, rechts, voor, achter of boven.</p>`
+ },
+ // ---- Hoeken en figuren ----
+ 'rk.m.025': {
+  snap:`<p>Waarom heeft een vierkant zoveel namen? <b>Trek eraan</b> en kijk welke namen verdwijnen.</p>
+${anim('rk-vierkant-trekken')}
+<p>Een naam klopt zolang de figuur aan de regel van die naam voldoet. Meer mag altijd.</p>`
+ },
+ 'rk.m.026': {
+  snap:`<p>Scherp, recht, stomp, gestrekt. Je hebt ze alle vier als je een <b>laptop openklapt</b>.</p>
+${anim('rk-laptop')}
+<p>Zoek steeds eerst de rechte hoek. Zit je eronder, dan is het scherp. Zit je erboven, dan is het stomp.</p>`
+ },
+ 'rk.m.027': {
+  snap:`<p>Twee getallen bij één streep. Welke moet je hebben? Pak een <b>blaadje papier</b>.</p>
+${anim('rk-blaadje')}
+<p>Of begin bij het been dat langs de nul ligt en tel vanaf daar omhoog.</p>`,
+  voorkennis:[{stap:'rk.m.026', tekst:'Lijnen en hoeken herkennen', waarom:'Daar zie je het verschil tussen scherp en stomp.'}]
+ },
+ 'rk.m.028': {
+  snap:`<p>Een hoek aanvullen is kijken wat er <b>overblijft</b>. Net als bij een taart.</p>
+${anim('rk-taart-360')}
+<p>Vraag je eerst af wat het geheel is: een volle draai is 360°, een rechte lijn of een driehoek is 180°.</p>`
+ },
+ 'rk.m.042': {
+  snap:`<p>Soms passen de maten niet bij elkaar. Probeer het met <b>drie latjes</b>.</p>
+${anim('rk-latjes')}
+<p>Bij tekenen begin je met de zijde waarvan je alles weet. De rest bouw je daaraan vast.</p>`
+ },
+ // ---- Plaats en symmetrie ----
+ 'rk.m.033': {
+  snap:`<p>Kom je steeds één vak te hoog uit? Dan tel je misschien de tegels in plaats van de <b>stappen</b>.</p>
+${anim('rk-stappen-tellen')}
+<p>Onthoud ook: noord is boven, zuid is beneden, oost is rechts en west is links.</p>`
+ },
+ 'rk.m.034': {
+  snap:`<p>Spiegelen is <b>dubbelvouwen</b>. Kijk wat er met een paar inktvlekken gebeurt.</p>
+${anim('rk-inktvlek')}
+<p>Ligt een punt precies op de vouw? Dan blijft het op zijn plek.</p>`
+ },
+ 'rk.m.035': {
+  snap:`<p>Verschuiven of draaien? Kijk naar een <b>tram en een reuzenrad</b>.</p>
+${anim('rk-reuzenrad')}
+<p>Draai een punt altijd vanaf het draaipunt: hoeveel opzij en hoeveel omhoog? Draai die twee stukken apart.</p>`
+ },
+ // ---- Pythagoras ----
+ 'rk.m.037': {
+  snap:`<p>Waarom kwadraten, en niet gewoon optellen? <b>Verhuis de tegels</b> maar eens.</p>
+${anim('rk-tegels-verhuizen')}
+<p>De schuine zijde is altijd de langste, maar korter dan de twee andere samen. Zo controleer je je antwoord.</p>`
+ },
+ 'rk.m.038': {
+  snap:`<p>Wat is een tangens eigenlijk? Een getal dat zegt hoe <b>steil</b> een helling is.</p>
+${anim('rk-hellingen')}
+<p>Sinus en cosinus werken net zo: ook een deling van twee zijden die bij elke hoek vastligt.</p>`,
+  voorkennis:[{stap:'rk.m.037', tekst:'De stelling van Pythagoras', waarom:'Daar vind je de schuine zijde.'}]
  }
 };

@@ -111,51 +111,53 @@ export default {
  },
  'rk.m.027': {
   stappen: [
-   'Leg het midden van de geodriehoek op het hoekpunt.',
-   'Leg de nullijn langs het horizontale been.',
-   'Lees af waar het andere been de schaal kruist: 50°.'
+   'Leg het midden van de gradenboog op het hoekpunt. Leg de rechte kant langs het eerste been.',
+   'Het eerste been wijst naar links. Begin dus bij de 0° aan de linkerkant. Dat is hier de binnenste schaal.',
+   'Volg die schaal tot het tweede been: 35°. Het getal 145 hoort bij de andere schaal.',
+   'Tekenen gaat net zo. Zet een punt bij 35° en trek een lijn vanuit het hoekpunt.'
   ]
  },
  'rk.m.028': {
   stappen: [
-   'De drie hoeken van een driehoek zijn samen 180°.',
-   'Tel de bekende hoeken op: 70° + 45° = 115°.',
-   'De derde hoek is 180° − 115° = 65°.'
+   'Scheur in gedachten de drie hoeken af en leg ze naast elkaar. Ze vormen een rechte lijn: samen 180°.',
+   'Tel de bekende hoeken op: 48° + 57° = 105°.',
+   'De derde hoek is 180° − 105° = 75°.'
   ]
  },
  'rk.m.042': {
   stappen: [
-   'AB loopt recht omhoog, van A(1; −1) naar B(1; 2).',
-   'De hoek bij B is recht. Dan loopt BC horizontaal.',
-   'C ligt 2 eenheden links van B. C is (−1; 2).'
+   'Teken eerst AB. Van A (1; 1) naar B (5; 1) is 4 vakjes naar rechts.',
+   'BC staat loodrecht op AB. Ga vanaf B 3 vakjes recht omhoog.',
+   'C ligt recht boven B: x blijft 5 en y wordt 1 + 3 = 4. C is (5; 4). Verbind C met A.'
   ]
  },
  'rk.m.034': {
   stappen: [
-   'A en B liggen even ver van de y-as: bij −3 en bij 3.',
-   'C ligt precies op de y-as, bij x = 0.',
-   'De symmetrieas is de lijn x = 0.'
+   'Tel de stappen van het punt naar de spiegelas. Van x = 6 naar x = 4 is 2 stappen.',
+   'Ga aan de andere kant van de as ook 2 stappen verder. Je komt bij x = 2.',
+   'De hoogte verandert niet: y blijft 2. Het spiegelbeeld is (2; 2).'
   ]
  },
  'rk.m.035': {
   stappen: [
-   'P is (4; 1). De vector (2; −2) betekent: 2 naar rechts en 2 omlaag.',
-   'x: 4 + 2 = 6. y: 1 − 2 = −1.',
-   'P′ is (6; −1).'
+   'Het punt ligt 4 naar rechts en 1 omhoog. Draai eerst de 4: naar rechts wordt omhoog.',
+   'Draai ook de 1 mee: omhoog wordt naar links.',
+   'Vanaf (0; 0) ga je nu 4 omhoog en 1 naar links. Het beeldpunt is (−1; 4). De afstand tot het draaipunt is gelijk gebleven.'
   ]
  },
  'rk.m.037': {
   stappen: [
-   'Kwadrateer de rechthoekszijden: 15² = 225 en 8² = 64.',
-   'Tel op: 225 + 64 = 289.',
-   'De schuine zijde is √289 = 17 cm.'
+   'Zet op elke rechthoekszijde een vierkant. De oppervlaktes zijn 9² = 81 en 12² = 144.',
+   'Het vierkant op de schuine zijde is even groot als die twee samen: 81 + 144 = 225.',
+   'Neem de wortel om van het vierkant terug te gaan naar de zijde: √225 = 15 cm.'
   ]
  },
  'rk.m.038': {
   stappen: [
-   'Zoek bij hoek A de overstaande zijde (tegenover A) en de aanliggende zijde (langs A).',
-   'Overstaand gedeeld door aanliggend: dat is de tangens.',
-   'tan A = overstaand : aanliggend. Sinus = overstaand : schuin. Cosinus = aanliggend : schuin.'
+   'Zoek bij hoek A de overstaande zijde. Die ligt tegenover A: 5 cm. De aanliggende zijde ligt langs A: 12 cm.',
+   'Overstaand gedeeld door aanliggend is de tangens: tan A = 5 : 12.',
+   'Zoek je de hoek? Gebruik dan de inverse tangens op je rekenmachine: A ≈ 22,6°.',
+   'Hoort de schuine zijde erbij? Sinus = overstaand : schuin. Cosinus = aanliggend : schuin.'
   ]
  },
  'c.read': {
