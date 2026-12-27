@@ -6,7 +6,16 @@ import { langsAnimatie } from './langs-de-binding.js';
 langsAnimatie('langs-de-binding');
 
 export const HULP = {
-  'cf-draaien': { geen: 'Twijfelpunt over "geen isomeer" en "vrij draaien": wacht op JT (#2484).' },
+  'cf-draaien': {
+    snap: `<p>Vraag bij twee tekeningen: wat moet ik doen om van de ene naar de andere te komen?</p>
+<div class="tabelvak"><table><thead><tr><th>nodig</th><th>het zijn</th></tr></thead><tbody>
+<tr><td>alleen draaien om een enkele binding</td><td>conformaties van één stof</td></tr><tr><td>een binding breken en opnieuw maken</td><td>twee verschillende stoffen</td></tr></tbody></table></div>
+<p>Teken je pentaan recht of met een knik, dan is het dus dezelfde stof. De atomen zitten in dezelfde volgorde aan elkaar.</p>
+<p>'Bijna vrij' betekent: draaien kost een beetje energie, maar bij kamertemperatuur is er ruim genoeg. Een molecuul wisselt voortdurend van stand.</p>`,
+    meer: `<p>Niet elke conformatie is een conformeer. Onderweg komt een molecuul ook standen tegen met een hoge energie. Daar blijft het niet staan, het gaat er alleen doorheen. Een conformeer ligt in een dal, waar het molecuul even blijft.</p>
+<p>IUPAC rekent conformeren tot de <b>stereo-isomeren</b>: de volgorde van de atomen is gelijk, de plaats in de ruimte niet. De grens met 'gewone' isomeren hangt af van de drempel. Zitten er dikke groepen in de weg, dan kan die boven 100 kJ/mol komen. Dan lukt draaien bij kamertemperatuur bijna niet meer en kun je de twee vormen wél apart bewaren.</p>`,
+    voorkennis: [{ naar: '../stereolab/index.html', tekst: 'Stereochemie', waarom: 'Daar staan de isomeren die niet door draaien in elkaar overgaan.' }]
+  },
   'cf-newman': {
     snap: `<p>Een Newman-projectie is gewoon een aanzicht: je kijkt recht langs de binding. Kijk hoe je daar komt.</p>
 <div data-uh-anim="langs-de-binding"></div>

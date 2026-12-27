@@ -15757,6 +15757,27 @@
     ]
   },
   {
+    "id": "vijf-zinnen-ronde-8",
+    "publicatiedatum": null,
+    "titel": "Enzymen, Conformaties en Poolvorm: vijf zinnen verbeterd",
+    "omschrijving": "In drie labs zijn vijf zinnen in de uitleg verbeterd die niet helemaal klopten, zoals over het aantal stappen van een enzymreactie. Bij die stappen staan nu ook de hulpknoppen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Enzymen, Conformaties, Poolvorm en Euler",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2493
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/enzymen/index.html",
+      "hoger-onderwijs/conformaties/index.html",
+      "wiskunde/poolvorm-euler.html"
+    ]
+  },
+  {
     "id": "hormonen-glucosetest",
     "publicatiedatum": null,
     "titel": "Hormonen: zwangerschap en de glucosetest",

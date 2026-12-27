@@ -156,7 +156,17 @@ const HULP={
 <p>De derde oplossing, −1 − √3 · i, is de geconjugeerde. Dat moet ook wel: z³ − 8 = 0 heeft alleen gewone getallen als coëfficiënten, en dan komen complexe oplossingen in paren.</p>`,
     voorkennis:[{stap:'pe-moivre',tekst:'Stap: De Moivre',waarom:'Daar staat waarom de hoek keer n gaat.'}]
   },
-  'pe-nhoek':{geen:'Twijfelpunt over "altijd n oplossingen" (w = 0): wacht op JT (#2484).'},
+  'pe-nhoek':{
+    snap:`<p>Zoek één oplossing en zet daarna steeds dezelfde stap. Neem z⁸ = 256 · e^(i·40°).</p>
+<ol><li><b>Afstand:</b> de achtste-machtswortel van 256 is 2, want 2⁸ = 256.</li><li><b>Eerste hoek:</b> 40° : 8 = 5°.</li><li><b>Stap:</b> 360° : 8 = 45°.</li></ol>
+<p class="uh-som">5°, 50°, 95°, 140°, 185°, 230°, 275°, 320°</p>
+<p>Nog een stap geeft 365°, en dat is weer 5°. Je hebt er dus precies acht.</p>
+<p>Verwar de twee delingen niet. De eerste hoek hangt af van w. De stap hangt alleen af van n.</p>`,
+    meer:`<p>Bij kleine n ziet de figuur er anders uit. Bij n = 2 liggen de oplossingen recht tegenover elkaar, 180° uit elkaar. Dat ken je: een getal heeft twee wortels, met plus en met min.</p>
+<p>Waarom moet w ≠ 0 zijn? Alleen 0 heeft macht 0, dus zⁿ = 0 heeft één oplossing. Laat je w naar 0 gaan, dan krimpt de n-hoek tot één punt. De n oplossingen vallen dan samen.</p>
+<p>Draai je w een heel rondje om 0, dan draait de n-hoek maar 1/n rondje. Elk hoekpunt schuift dan één plek op. De figuur ziet er weer precies hetzelfde uit.</p>`,
+    voorkennis:[{stap:'pe-drie',tekst:'Stap: Drie wortels',waarom:'Daar staat waarom een hele ronde extra een nieuwe oplossing geeft.'}]
+  },
   'pe-eenheid':{
     snap:`<p>Neem zⁿ = 1 met n = 8. Je hebt maar twee vragen nodig:</p>
 <ol><li><b>Waar begin ik?</b> Bij 1, want 1⁸ = 1. Hoek 0°.</li><li><b>Hoe ver is het naar de volgende?</b> 360° : 8 = 45°.</li></ol>
