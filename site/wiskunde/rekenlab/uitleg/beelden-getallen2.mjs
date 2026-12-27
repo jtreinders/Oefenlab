@@ -13,52 +13,9 @@ const komma = (na = 2, x = 140, cel = 64, rijen = 1) => ({soort:'tekst', id:'kom
 const som = (extra) => ({soort:'kolomsom', id:'s', x:380, y:110, ...extra});
 
 // ---- Rekenregels en volgorde ----
-const volgorde = [
- {items:[tekst('v','Welke bewerking eerst?'), bord(['15 + 6 × 2 − 2'], 1)]},
- {items:[tekst('v','Keer gaat voor plus en min'), bord([['15 + ','6 × 2',' − 2'], ['= 15 + ','12',' − 2']], 2)]},
- {items:[tekst('v','Nu staan er alleen plus en min'), bord([['15 + ','6 × 2',' − 2'], ['= ','15 + 12',' − 2']], 2)]},
- {items:[tekst('v','Van links naar rechts'), bord([['15 + ','6 × 2',' − 2'], ['= 15 + 12 − 2'], ['= ','27 − 2',''], ['= 25']], 4, {y:62, afstand:40})]}
-];
 
 export default {
- 'a.order': volgorde,
- 'rk.g.018': [
-  {items:[tekst('v','7 × 38 handig'), {soort:'vlak', id:'v', x:110, y:80, b:380, h:100, hoogteLabel:'7', delen:[{w:38,label:'38'}]}]},
-  {items:[tekst('v','38 = 40 − 2'), {soort:'vlak', id:'v', x:110, y:80, b:380, h:100, hoogteLabel:'7', delen:[{w:38,label:'38'},{w:2,label:'2'}]}, {soort:'tekst', id:'t40', x:300, y:206, t:'40 − 2', vet:true}]},
-  {items:[tekst('v','7 × 40 − 7 × 2 = 280 − 14'), {soort:'vlak', id:'v', x:110, y:80, b:380, h:100, hoogteLabel:'7', delen:[{w:38,label:'38',waarde:'280 − 14'},{w:2,label:'2',waarde:''}]}, {soort:'tekst', id:'t40', x:300, y:206, t:'7 × 40 = 280, 7 × 2 = 14', vet:true}]},
-  {items:[tekst('v','280 − 14 = 266'), {soort:'vlak', id:'v', x:110, y:80, b:380, h:100, hoogteLabel:'7', delen:[{w:38,label:'38',waarde:'266'},{w:2,label:'2',waarde:''}]}, {soort:'tekst', id:'t40', x:300, y:206, t:'7 × 38 = 266', vet:true}]}
- ],
- 'rk.g.019': [
-  {items:[tekst('v','Zelfde getallen, andere volgorde'), bord(['3 + 4 × 5', '(3 + 4) × 5'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','Keer voor plus: 4 × 5 = 20'), bord([['3 + ','4 × 5',''], '(3 + 4) × 5'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','3 + 20 = 23'), bord([['3 + 4 × 5 = ','23',''], '(3 + 4) × 5'], 2, {y:100, afstand:70})]},
-  {items:[tekst('v','Haakjes eerst: 7 × 5 = 35'), bord(['3 + 4 × 5 = 23', ['','(3 + 4)',' × 5 = 35']], 2, {y:100, afstand:70})]}
- ],
- 'a.context': [
-  {items:[tekst('v','6 dozen met elk 2 boeken'), {soort:'rooster', id:'r', x:210, y:60, rijen:2, kolommen:6, cel:30, groepKolommen:1}]},
-  {items:[tekst('v','Stap 1: 6 × 2 = 12 boeken'), {soort:'rooster', id:'r', x:210, y:60, rijen:2, kolommen:6, cel:30, groepKolommen:1, gekleurd:12}, onder('a','6 × 2 = 12')]},
-  {items:[tekst('v','Stap 2: er gaan 6 af'), {soort:'rooster', id:'r', x:210, y:60, rijen:2, kolommen:6, cel:30, groepKolommen:1, gekleurd:6}, onder('a','12 − 6 = 6')]},
-  {items:[tekst('v','Er blijven 6 boeken over'), {soort:'rooster', id:'r', x:210, y:60, rijen:2, kolommen:6, cel:30, groepKolommen:1, gekleurd:6}, onder('a','6 boeken', {grootte:28})]}
- ],
- 'rk.g.020': [
-  {items:[tekst('v','63 kaartjes, 9 per doos'), {soort:'rooster', id:'r', x:165, y:44, rijen:7, kolommen:9, cel:24}]},
-  {items:[tekst('v','Groepen van 9 maken = delen'), {soort:'rooster', id:'r', x:165, y:44, rijen:7, kolommen:9, cel:24, groepRijen:true}]},
-  {items:[tekst('v','De som is 63 : 9'), {soort:'rooster', id:'r', x:165, y:44, rijen:7, kolommen:9, cel:24, groepRijen:true, rijlabels:true}]},
-  {items:[tekst('v','63 : 9 = 7 dozen'), {soort:'rooster', id:'r', x:165, y:44, rijen:7, kolommen:9, cel:24, groepRijen:true, rijlabels:true, gekleurd:63}]}
- ],
  // ---- Delers en veelvouden ----
- 'rk.g.022': [
-  {items:[tekst('v','Is 44 deelbaar door 12?'), lijn({min:0,max:60,stappen:5,labels:[0,12,24,36,48,60].map(v => ({v,t:String(v)})),punten:[{v:44,t:'44'}]})]},
-  {items:[tekst('v','44 ligt tussen 36 en 48'), lijn({min:0,max:60,stappen:5,labels:[0,12,24,36,48,60].map(v => ({v,t:String(v)})),punten:[{v:44,t:'44'}],sprongen:[{van:0,naar:36,aantal:3,t:'3 × 12'}]})]},
-  {items:[tekst('v','44 − 36 = 8: rest 8, niet deelbaar'), lijn({min:0,max:60,stappen:5,labels:[0,12,24,36,48,60].map(v => ({v,t:String(v)})),punten:[{v:44,t:'44'}],sprongen:[{van:0,naar:36,aantal:3,t:'3 × 12'},{van:36,naar:44,aantal:1,t:'rest 8'}]})]},
-  {items:[tekst('v','Eerstvolgende veelvoud: 48'), lijn({min:0,max:60,stappen:5,labels:[0,12,24,36,48,60].map(v => ({v,t:String(v)})),punten:[{v:48,t:'48'}],sprongen:[{van:0,naar:48,aantal:4,t:'4 × 12'}]})]}
- ],
- 'rk.g.023': [
-  {items:[tekst('v','ggd van 12 en 18, kgv van 4 en 6'), bord(['12: 1, 2, 3, 4, 6, 12', '18: 1, 2, 3, 6, 9, 18'], 0, {grootte:24})]},
-  {items:[tekst('v','Schrijf alle delers op'), bord(['12: 1, 2, 3, 4, 6, 12', '18: 1, 2, 3, 6, 9, 18'], 2, {grootte:24})]},
-  {items:[tekst('v','Grootste deler in beide rijen: 6'), bord([['12: 1, 2, 3, 4, ','6',', 12'], ['18: 1, 2, 3, ','6',', 9, 18'], 'ggd = 6'], 3, {grootte:24})]},
-  {items:[tekst('v','Eerste veelvoud in beide rijen: 12'), bord([['4: 4, 8, ','12',', 16 …'], ['6: 6, ','12',', 18 …'], 'kgv = 12'], 3, {grootte:24})]}
- ],
  // ---- Rekenen met breuken ----
  'b.add': {
   strook: [

@@ -40,6 +40,62 @@ ${anim('rk-sprongen')}
 ${anim('rk-rollen')}
 <p>De regel met het cijfer ernaast zegt hetzelfde: 0 tot en met 4 rolt terug, 5 tot en met 9 rolt vooruit.</p>`
  },
+ // ---- Optellen en aftrekken ----
+ 'rk.g.007': {
+  snap:`<p>Ken je de dubbele sommen al, zoals 6 + 6? Dan kun je die gebruiken voor sommen die er <b>vlakbij</b> liggen.</p>
+${anim('rk-dubbel')}
+<p>Kies zelf wat je handig vindt: via de 10 of via een dubbele. Het antwoord is hetzelfde.</p>`
+ },
+ 'rk.g.008': {
+  snap:`<p>Waarom moet je een 1 onthouden? Kijk wat er gebeurt met <b>geld</b>. Tien losse euro's zijn samen één tientje.</p>
+${anim('rk-wissel-munten')}
+<p>De 1 die je onthoudt, is dus geen 1 maar een <b>tientje</b>. Daarom hoort hij in de kolom ernaast.</p>`
+ },
+ 'rk.g.009': {
+  snap:`<p>Staat er bovenaan een nul? Dan kun je daar niets weghalen. Je moet eerst <b>wisselen</b>, net als met geld.</p>
+${anim('rk-lenen')}
+<p>Let op de tientjes. Je kreeg er 10, maar je wisselde er meteen weer 1. Daarom reken je met <b>9</b>.</p>`,
+  voorkennis:[{stap:'rk.g.008', tekst:'Hele getallen optellen', waarom:'Daar wissel je de andere kant op.'}]
+ },
+ // ---- Rekenregels en volgorde ----
+ 'a.order': {
+  snap:`<p>Waarom gaat keer voor plus? Kijk wat er <b>bij elkaar hoort</b>. In 5 + 3 × 2 hoort de 3 bij de 2.</p>
+${anim('rk-winkel')}
+<p>Zet in gedachten een kringetje om de keersom. Dat stuk reken je eerst uit.</p>`
+ },
+ 'rk.g.018': {
+  snap:`<p>Bij 4 × 19 denk je al snel: 4 × 20, en dan 1 eraf. Dat gaat mis. Kijk <b>hoe vaak</b> je iets terugkrijgt.</p>
+${anim('rk-kassa')}
+<p>Je deed bij elk kaartje 1 euro te veel. Dus haal je er bij elk kaartje ook weer 1 af.</p>`
+ },
+ 'rk.g.019': {
+  snap:`<p>Haakjes veranderen wat er bij elkaar hoort. Denk aan een <b>zak</b>. Alles tussen de haakjes zit in de zak.</p>
+${anim('rk-zakken')}
+<p>1 + 2 × 4 = 9, maar (1 + 2) × 4 = 12. Zonder haakjes geldt de 4 alleen voor de peren.</p>`,
+  voorkennis:[{stap:'a.order', tekst:'Bewerkingsvolgorde', waarom:'Daar zie je waarom keer voor plus gaat.'}]
+ },
+ 'a.context': {
+  snap:`<p>Zie je veel getallen door elkaar? Reken nog niet. <b>Speel het verhaal na</b>, met fiches of een tekening.</p>
+${anim('rk-verhaal')}
+<p>Vraag je bij elke stap af: wat weet ik nu wat ik eerst nog niet wist? Schrijf dat getal op.</p>`
+ },
+ 'rk.g.020': {
+  snap:`<p>Kijk niet naar de getallen, maar naar wat er <b>gebeurt</b>. Met dezelfde getallen kun je vier verschillende verhalen maken.</p>
+${anim('rk-kiezen')}
+<p>Teken bij twijfel het verhaal met stippen. Dan zie je of er iets bij komt, af gaat, herhaald wordt of verdeeld wordt.</p>`
+ },
+ // ---- Delers en veelvouden ----
+ 'rk.g.022': {
+  snap:`<p>Deelbaar betekent: het past <b>precies</b>. Leg tegels in rijen. Krijg je een rechthoek zonder gat?</p>
+${anim('rk-tegels')}
+<p>De tegels in een rij die niet vol is, zijn de rest. Is de rest 0? Dan is het getal deelbaar.</p>`
+ },
+ 'rk.g.023': {
+  snap:`<p>De ggd en het kgv lijken op elkaar, maar ze doen iets anders. Bij de ggd ga je iets <b>verdelen</b>. Bij het kgv <b>wacht</b> je tot twee dingen samenvallen.</p>
+${anim('rk-samen')}
+<p>De ggd is dus nooit groter dan het kleinste getal. Het kgv is nooit kleiner dan het grootste getal.</p>`,
+  voorkennis:[{stap:'rk.g.022', tekst:'Deelbaarheid en veelvouden', waarom:'Daar zie je wat een deler en een veelvoud zijn.'}]
+ },
  // ---- Breuken ----
  'b.recognize': {
   snap:`<p>Je eet 1 punt van een pizza. Er liggen er nog 3. Heb je dan 1/3 gegeten? Kijk mee.</p>

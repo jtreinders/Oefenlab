@@ -56,9 +56,11 @@ export default {
   uitleg: 'Bij optellen voeg je aantallen samen. Reken je onder elkaar op papier? Zet eenheden onder eenheden, tientallen onder tientallen en begin rechts. Onthoud telkens wat je naar de volgende kolom doorschuift.',
   voorbeeld: 'Bereken 286 + 47.',
   stappen: [
-   'Zet de 7 onder de 6 en de 4 onder de 8. Bij de eenheden is 6 + 7 = 13. Schrijf 3 op en onthoud 1 tiental.',
-   'Bij de tientallen is 8 + 4 + 1 = 13. Schrijf 3 op en onthoud 1 honderdtal.',
-   'Bij de honderdtallen is 2 + 1 = 3. Je leest de cijfers van links naar rechts. De som is 333.'
+   'Begin rechts, bij de eenheden: 6 + 7 = 13.',
+   'Dat is te veel voor één plek. Wissel 10 eenheden voor 1 tiental. Schrijf 3 op en onthoud 1.',
+   'Ga naar de tientallen. Vergeet de 1 niet: 8 + 4 + 1 = 13.',
+   'Wissel 10 tientallen voor 1 honderdtal. Schrijf 3 op en onthoud 1.',
+   'Bij de honderdtallen is 2 + 1 = 3. De som is 333.'
   ],
   valkuil: 'Krijg je 223? Dan ben je beide overdrachten vergeten. Zet het kleine cijfer 1 boven de volgende kolom en tel het daar mee.',
   oefenen: 'Begin met sommen zonder overdracht. Daarna volgen sommen met één of meer overdrachten. Bij een ontbrekend getal, zoals 286 + ? = 333, reken je terug met 333 − 286. Vul in het lab je antwoord in.',
@@ -71,9 +73,12 @@ export default {
   uitleg: 'Bij aftrekken haal je iets weg of zoek je het verschil. Zet op papier dezelfde plaatsen onder elkaar en begin rechts. Kom je bovenaan tekort? Wissel één groep van de plek links in. Dat heet lenen.',
   voorbeeld: 'Bereken 500 − 68.',
   stappen: [
-   'Zet de 8 onder de eenheden en de 6 onder de tientallen. Er zijn bovenaan geen eenheden en geen tientallen. Wissel 1 van de 5 honderdtallen in voor 10 tientallen.',
-   'Wissel 1 van die 10 tientallen in voor 10 eenheden. Bovenaan heb je nu 4 honderdtallen, 9 tientallen en 10 eenheden.',
-   'Reken van rechts naar links. 10 − 8 = 2, 9 − 6 = 3 en er blijven 4 honderdtallen. Het verschil is 432.'
+   'Begin rechts. Je hebt 0 eenheden en je moet er 8 weghalen. Er zijn ook geen tientallen.',
+   'Wissel 1 honderdtal voor 10 tientallen. Er blijven 4 honderdtallen over.',
+   'Wissel 1 tiental voor 10 eenheden. Er blijven 9 tientallen over.',
+   'Nu kan het. Haal 8 eenheden weg: 10 − 8 = 2.',
+   'Haal 6 tientallen weg: 9 − 6 = 3.',
+   'Er blijven 4 honderdtallen staan. Het verschil is 432. Controle: 432 + 68 = 500.'
   ],
   valkuil: 'Laat na de tweede wissel geen 10 tientallen staan. Eén tiental is naar de eenheden gegaan, dus bij de tientallen reken je met 9. Controleer met 432 + 68 = 500.',
   oefenen: 'Begin met sommen zonder lenen. Oefen daarna met één wissel en met lenen over een nul. Bij een ontbrekend getal helpt de controlesom. Vul in het lab het gevraagde getal in.',
@@ -176,9 +181,10 @@ export default {
   uitleg: 'In een som met meer bewerkingen reken je in een vaste volgorde. Eerst wat tussen haakjes staat. Dan keer en delen. Daarna plus en min, van links naar rechts.',
   voorbeeld: 'Bereken 15 + 6 × 2 − 2.',
   stappen: [
-   'Zoek keer en delen: 6 × 2. Reken dat eerst uit: 12.',
-   'De som wordt 15 + 12 − 2.',
-   'Reken van links naar rechts: 15 + 12 = 27 en 27 − 2 = 25.'
+   'Zoek keer en delen. Hier staat 6 × 2. Dat zijn 6 groepjes van 2, dus 12.',
+   'Schrijf de som opnieuw op: 15 + 12 − 2.',
+   'Reken nu van links naar rechts: 15 + 12 = 27.',
+   'Haal er 2 af: 27 − 2 = 25.'
   ],
   valkuil: 'Reken niet zomaar van links naar rechts. 15 + 6 = 21 en 21 × 2 = 42 is fout. Keer gaat voor plus.',
   oefenen: 'Je rekent sommen met plus, min en keer uit. Soms staan er haakjes. Die reken je dan als eerste uit.',
@@ -274,9 +280,11 @@ export default {
   uitleg: 'Ga bij sommen over de 10 eerst naar 10. Daarna tel je de rest erbij of haal je de rest eraf. Bij een ontbrekend getal draai je de som om.',
   voorbeeld: 'Bereken 8 + 7. Bereken ook 15 − 7.',
   stappen: [
-   'Splits 7 in 2 en 5. 8 + 2 = 10.',
-   '10 + 5 = 15. Dus 8 + 7 = 15.',
-   'Voor 15 − 7 ga je eerst naar 10: 15 − 5 = 10. Daarna 10 − 2 = 8.'
+   'Splits 7 in 2 en 5. Je hebt er 2 nodig om van 8 naar 10 te gaan.',
+   'Leg die 2 bij de 8. Het vak is vol: 8 + 2 = 10.',
+   'Leg de andere 5 erbij: 10 + 5 = 15. Dus 8 + 7 = 15.',
+   'Nu 15 − 7. Haal er eerst 5 weg. Dan zit je op 10.',
+   'Je moet er nog 2 weghalen: 10 − 2 = 8. Dus 15 − 7 = 8.'
   ],
   valkuil: 'Bij 11 − ? = 6 is het antwoord niet 6. Vraag je af: wat haal je van 11 af om op 6 te komen? Dat is 5.',
   oefenen: 'Je rekent een som uit, of je vult een ontbrekend getal in. Probeer snel te antwoorden zonder op je vingers te tellen.',
@@ -334,9 +342,10 @@ export default {
   uitleg: 'Bij optellen en vermenigvuldigen mag je de getallen verwisselen. Bij aftrekken en delen niet. Je mag een vermenigvuldiging ook splitsen: 7 × 38 = 7 × 40 − 7 × 2. Dat heet de verdeeleigenschap.',
   voorbeeld: 'Bereken 7 × 38 handig.',
   stappen: [
-   '38 ligt dicht bij 40. Schrijf 38 als 40 − 2.',
-   '7 × 38 = 7 × 40 − 7 × 2 = 280 − 14.',
-   '280 − 14 = 266.'
+   '38 ligt dicht bij 40. Maak elke rij 2 langer. Dan heb je 7 rijen van 40.',
+   '7 × 40 = 280. Dat reken je makkelijk uit.',
+   'Maar je hebt er te veel bij gedaan. In elke rij 2, dus 7 × 2 = 14.',
+   'Haal die 14 eraf: 280 − 14 = 266. Dus 7 × 38 = 266.'
   ],
   valkuil: 'Vergeet niet ook de 2 met 7 te vermenigvuldigen. 7 × 40 − 2 = 278 is fout.',
   oefenen: 'Je vult een leeg vak in zodat twee sommen gelijk zijn, en je kiest de rekenregel. Of je beoordeelt of verwisselen mag.',
@@ -350,8 +359,9 @@ export default {
   voorbeeld: 'Bereken 3 + 4 × 5. Bereken ook (3 + 4) × 5.',
   stappen: [
    'In 3 + 4 × 5 gaat keer voor plus. Eerst 4 × 5 = 20.',
-   'Dan 3 + 20 = 23.',
-   'In (3 + 4) × 5 gaan de haakjes voor. 3 + 4 = 7 en 7 × 5 = 35.'
+   'Tel dan de 3 erbij: 3 + 20 = 23.',
+   'In (3 + 4) × 5 gaan de haakjes voor. Eerst 3 + 4 = 7.',
+   'Nu krijgen alle 7 rijen er 5: 7 × 5 = 35. Dezelfde getallen, een ander antwoord.'
   ],
   valkuil: 'Reken niet zomaar van links naar rechts. 3 + 4 × 5 is niet 35.',
   oefenen: 'Je kiest welke bewerking eerst gaat en rekent de uitkomst uit. Of je vergelijkt twee sommen met en zonder haakjes.',
@@ -364,9 +374,10 @@ export default {
   uitleg: 'Lees het verhaal en vraag je af wat er gebeurt. Komt er iets bij? Plus. Gaat er iets af, of zoek je het verschil? Min. Zijn er meer gelijke groepen? Keer. Verdeel je of maak je groepen? Delen.',
   voorbeeld: 'Er zijn 63 kaartjes. In een doos passen 9 kaartjes. Hoeveel volle dozen kun je maken?',
   stappen: [
-   'Je maakt groepen van 9 uit 63. Dat is delen.',
-   'De som is 63 : 9.',
-   '63 : 9 = 7 dozen.'
+   'Wat gebeurt er? Je maakt groepjes van 9. In de eerste doos gaan 9 kaartjes.',
+   'Gelijke groepjes maken is delen. De som is 63 : 9.',
+   'Vul steeds een nieuwe doos tot alle kaartjes op zijn.',
+   'Tel de dozen: 63 : 9 = 7 dozen.'
   ],
   valkuil: 'Kies niet de bewerking alleen om de getallen. Het woord "samen" kan bij plus horen, maar ook bij keer. Kijk wat er in het verhaal gebeurt.',
   oefenen: 'Je kiest de bewerking bij een verhaal, of je kiest een verhaal bij een som.',
@@ -379,9 +390,10 @@ export default {
   uitleg: 'Lees wat er gevraagd wordt. Zoek welke stappen je nodig hebt. Reken elke stap apart uit en schrijf de tussenuitkomst op. Controleer of je antwoord past bij de vraag.',
   voorbeeld: 'Er zijn 6 dozen met elk 2 boeken. Er worden 6 boeken uitgedeeld. Hoeveel boeken blijven over?',
   stappen: [
-   'Stap 1: hoeveel boeken zijn er? 6 × 2 = 12.',
-   'Stap 2: er gaan er 6 af. 12 − 6 = 6.',
-   'Er blijven 6 boeken over.'
+   'Stap 1: hoeveel boeken zijn er? 6 dozen met elk 2 boeken: 6 × 2 = 12.',
+   'Haal de boeken uit de dozen. Je hebt 12 boeken.',
+   'Stap 2: er worden er 6 uitgedeeld. Er gaan er dus 6 af.',
+   '12 − 6 = 6. Er blijven 6 boeken over.'
   ],
   valkuil: 'Gebruik niet alleen de getallen die je ziet. Bij 6 − 2 vergeet je dat er 6 dozen zijn met elk 2 boeken.',
   oefenen: 'Je rekent eerst een keer- of deelsom uit. Op hogere niveaus komt er een tweede stap bij, zoals iets weghalen of eerst apart leggen.',
@@ -394,9 +406,9 @@ export default {
   uitleg: 'Een getal is deelbaar door een ander getal als de deling geen rest heeft. Snelle kenmerken: door 2 als het getal even is, door 5 als het eindigt op 0 of 5, door 10 als het eindigt op 0, door 3 als de som van de cijfers deelbaar is door 3.',
   voorbeeld: 'Is 44 deelbaar door 12? Wat is het eerstvolgende veelvoud van 12?',
   stappen: [
-   '3 × 12 = 36 en 4 × 12 = 48. 44 ligt ertussen.',
-   '44 − 36 = 8. Er is een rest van 8, dus 44 is niet deelbaar door 12.',
-   'Het eerstvolgende veelvoud is 48.'
+   'Leg rijen van 12. Je krijgt 3 volle rijen: 3 × 12 = 36.',
+   'De laatste rij is niet vol. 44 − 36 = 8. Er is een rest, dus 44 is niet deelbaar door 12.',
+   'Vul de rij aan. Met 4 erbij heb je 4 × 12 = 48. Dat is het eerstvolgende veelvoud.'
   ],
   valkuil: 'Een even getal is niet altijd deelbaar door 4 of 12. Reken de rest echt uit.',
   oefenen: 'Je onderzoekt of een getal deelbaar is, met de rest erbij. Of je zoekt het kleinste veelvoud dat even groot is als het getal of groter.',
@@ -409,9 +421,11 @@ export default {
   uitleg: 'De grootste gemeenschappelijke deler (ggd) is het grootste getal waar alle getallen door deelbaar zijn. Het kleinste gemeenschappelijke veelvoud (kgv) is het kleinste getal dat in alle tafels voorkomt.',
   voorbeeld: 'Bepaal de ggd van 12 en 18. Bepaal ook het kgv van 4 en 6.',
   stappen: [
-   'Delers van 12: 1, 2, 3, 4, 6, 12. Delers van 18: 1, 2, 3, 6, 9, 18.',
-   'De grootste deler die in beide rijen staat is 6. De ggd is 6.',
-   'Veelvouden van 4: 4, 8, 12, 16 … Veelvouden van 6: 6, 12, 18 … Het eerste getal in beide is 12. Het kgv is 12.'
+   'Een deler past er precies in. Knip 12 en 18 in stukken van 2. Dat past allebei.',
+   'Stukken van 3 passen ook allebei.',
+   'Stukken van 6 passen ook. Een groter stuk past niet in allebei. De ggd van 12 en 18 is 6.',
+   'Nu het kgv van 4 en 6. Spring met de tafel van 4: 4, 8, 12.',
+   'Spring ook met de tafel van 6: 6, 12. Bij 12 komen ze voor het eerst samen. Het kgv is 12.'
   ],
   valkuil: 'Het kgv is niet altijd de getallen keer elkaar. 4 × 6 = 24 is een veelvoud, maar 12 is kleiner.',
   oefenen: 'Je bepaalt de ggd of het kgv van twee of drie getallen. Op hogere niveaus zijn de getallen groter.',
