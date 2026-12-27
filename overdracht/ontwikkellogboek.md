@@ -14,7 +14,9 @@ De bovenbalk van de homepage heeft een knop **Wat is nieuw** (besluit JT 1 decem
 
 ## Van live publicatie naar openbaar bericht
 
-Na een geslaagde automatische SFTP-publicatie of een volledige ZIP-extractie in Plesk: noteer de werkelijke publicatiedag in Nederlandse tijd. Een merge, een ZIP-datum of een latere controle is geen bewijs van de eerste publicatiedag.
+Bevestig concepten één keer per week, in één PR voor alle labs samen (besluit JT 27 december 2026).
+
+Zoek per bericht de eerste geslaagde automatische SFTP-publicatie of volledige ZIP-extractie waar de wijziging in zat. Noteer de werkelijke publicatiedag in Nederlandse tijd. Een merge, een ZIP-datum of een latere controle is geen bewijs van de eerste publicatiedag.
 
 Haal `origin/main` op en draai op een eigen branch eerst de volgende controle:
 
@@ -44,7 +46,7 @@ Er zijn acht oorspronkelijke historische berichten. De labpagina's geven live HT
 
 - `site/index.html` en `site/sitemap.xml` ontsluiten het logboek. `site/homepage.js` houdt de zoekresultaten vooraan bij actieve filters. De pagina, gedeelde weergave, stijl en openbare JSON staan in `site/wat-is-er-nieuw/`.
 - `overdracht/logboek.json` bewaart de redactiebron. `tools/logboek.py` valideert, exporteert en bevestigt. `tools/controleer.py` en de bestaande audit- en SEO-fixtures bewaken de koppeling.
-- `AGENTS.md`, `ONTWIKKELAFSPRAKEN.md` en `handmatige-plesk-publicatie.md` leggen de werkwijze vast. Claude leest de centrale afspraak automatisch via `CLAUDE.md`.
+- `AGENTS.md` en `handmatige-plesk-publicatie.md` leggen de werkwijze vast. Claude leest de centrale afspraak automatisch via `CLAUDE.md`.
 - `tests/logboek/test_logboek.py` controleert geldigheid, sortering, catalogusverwijzingen, dubbele ID's en groepen, uitsluiting van concepten, mislukte publicatie en herhaling. De basiscontrole en bestaande audit-, SEO- en indexeringscontroles zijn uitgevoerd. Chromium is gericht getest op 1366, 768 en 390 px, met toetsenbordbediening, gecombineerde filters, zoeken op de homepage, lege resultaten en het laden van extra berichten. Het Plesk-pakket is lokaal gecontroleerd op een geldige manifesthash, uitsluitend openbare berichten en de afwezigheid van de redactiebron. De oudere homepage-browsersuite heeft op ongewijzigde main al afwijkingen met het olifantenpaadje. Zie [#604](https://github.com/jtreinders/Oefenlab/issues/604) en [#684](https://github.com/jtreinders/Oefenlab/issues/684).
 
 Screenshots van de homepage tot en met het logboek en van de volledige archiefpagina staan in [controles/logboek](../controles/logboek/).

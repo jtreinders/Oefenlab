@@ -3,7 +3,7 @@
 > **Actualisatie 31 oktober 2026 — latere besluiten zijn leidend.** Voor bestaande labs geldt vanaf PR #316 standaard **Vrij proberen** als eerste werkvorm (behalve deeplinks, hervatten en expliciet beoordeelde uitzonderingen). De knopvolgorde is sinds 16 december 2026 **Vrij proberen · Uitleg · Oefenen** (besluit JT, sitebreed doorgevoerd); de eerdere voorkeur Uitleg → Oefenen → Vrij proberen hieronder is vervallen. Actiekleur = vakkleur, conform het besluit van 28 oktober; de werkvormkleuren hieronder zijn historische proefkleuren, geen huidige productienorm. Zie `LABSTIJL.md` en `AGENTS.md`. Elke oudere, hiermee strijdige passage in dit document is historisch.
 
 
-Vastgelegd: 23 oktober 2026. Status: Afgesproken. Dit is de centrale bron voor ontwerpafspraken. Uitvoering en bewijs staan in [het werkregister](ONTWERP-WERKREGISTER.md); het [implementatieplan](HOMEPAGE-B-IMPLEMENTATIEPLAN.md) beschrijft fase 2. De [ontwikkelafspraken](ONTWIKKELAFSPRAKEN.md) blijven gelden voor scope en goedkeuring. Een afspraak betekent geen automatische aanpassing van bestaande apps.
+Vastgelegd: 23 oktober 2026. Status: Afgesproken. Dit is de centrale bron voor ontwerpafspraken. Uitvoering en bewijs staan in [het werkregister](ONTWERP-WERKREGISTER.md); het [implementatieplan](HOMEPAGE-B-IMPLEMENTATIEPLAN.md) beschrijft fase 2. Voor werkwijze en goedkeuring geldt [AGENTS.md](../AGENTS.md). Een afspraak betekent geen automatische aanpassing van bestaande apps.
 
 ## Algemene vormgeving
 

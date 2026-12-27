@@ -132,7 +132,7 @@ bevat.
 | [HOMEPAGE-B2-STAP9-ACCEPTATIE-20261025.md](../overdracht/HOMEPAGE-B2-STAP9-ACCEPTATIE-20261025.md) | Historisch | Gedateerd resultaat | Homepage. |
 | [KWALITEITSSTATUS-ONDERDELEN.md](../overdracht/KWALITEITSSTATUS-ONDERDELEN.md) | Ondersteunend | Momentopname; niet verwarren met live catalogusstatus | Kaarten. |
 | [LABINVENTARISATIE-DIDACTISCHE-NAVIGATIE-20261027.md](../overdracht/LABINVENTARISATIE-DIDACTISCHE-NAVIGATIE-20261027.md) | Ondersteunend | Gedateerde inventarisatie | Labs en navigatie. |
-| [ONTWIKKELAFSPRAKEN.md](../overdracht/ONTWIKKELAFSPRAKEN.md) | Status onduidelijk | Lees eerst actuele AGENTS.md; mogelijke oudere afspraken | Ontwikkelproces. |
+| [ONTWIKKELAFSPRAKEN.md](../overdracht/ONTWIKKELAFSPRAKEN.md) | Vervallen (27-12-2026) | AGENTS.md | Ontwikkelproces. |
 | [VERWERKING.md](../overdracht/VERWERKING.md) | Ondersteunend | Historisch verwerkingsverslag | Overdracht/integratie. |
 | [audit-publicatie-20261027/METHODE.md](../overdracht/audit-publicatie-20261027/METHODE.md) | Ondersteunend | Methode van een gedateerde audit | Publicatie. |
 | [crawler-bereikbaarheid/RAPPORT.md](../overdracht/crawler-bereikbaarheid/RAPPORT.md) | Ondersteunend | Rapportmomentopname | Crawlers en bereikbaarheid. |
