@@ -23,7 +23,7 @@ export const BEGIN = { L: { metaal: 1, min: 1 }, R: { metaal: 3, min: 3 }, brug:
     ionen uit de brug volgen en wanneer de volgende zin komt. De stilstaande beelden (0, 1/3, 2/3 en 1) vallen elk in hun eigen zin. */
 export const ronden = brug => brug
   ? { over: [[.07, .3], [.72, .86]], bij: [[.38, .56], [.78, .95]], zin: [.3, .56, .72] }
-  : { over: [[.07, .3], [.36, .45], [.45, .54]], bij: [], terug: [.74, .95], zin: [.3, .54, .72] };
+  : { over: [[.05, .26], [.49, .57], [.57, .65]], bij: [], terug: [.74, .95], zin: [.26, .48, .72] };
 const VERTREK = .15, AANKOMST = .85;   // deel van een ronde waarop links het ion loskomt en rechts het ion verdwijnt
 const maak = inst => ({ ...STANDAARD, ...inst });
 
@@ -51,7 +51,7 @@ export function teksten(inst) {
   return [
     `Er is een draad, maar geen zoutbrug. Beide oplossingen zijn neutraal: de lading is ${alsLading(q[0].L)}. Dan reageert er een atoom ${m.links.metaal}.`,
     `Er gaan 2 elektronen door de draad. Links is de lading nu ${alsLading(q[1].L)}, rechts ${alsLading(q[1].R)}. Er komt niets bij om dat te herstellen.`,
-    `Na ${n} atomen is de lading links ${alsLading(q[2].L)} en rechts ${alsLading(q[2].R)}. In het echt is een onmeetbaar klein beetje al genoeg.`,
+    `Er reageren nog ${n - 1} atomen. Dan is de lading links ${alsLading(q[2].L)} en rechts ${alsLading(q[2].R)}. In het echt is een onmeetbaar klein beetje al genoeg.`,
     `De positieve oplossing trekt het volgende elektron terug. De negatieve oplossing duwt het weg. De stroom stopt.`
   ];
 }

@@ -13741,6 +13741,27 @@
     ]
   },
   {
+    "id": "animaties-scheikunde-20261227",
+    "publicatiedatum": null,
+    "titel": "Animaties bij Scheikunde lopen gelijk met de tekst",
+    "omschrijving": "Bij Meten en eenheden, Elektrochemie en Buffers wacht het beeld in de uitleganimaties nu tot je de zin hebt gelezen. De getallen in de tekst kloppen steeds met wat je ziet.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2584
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/meetlab.html",
+      "scheikunde/elektrochemielab/zoutbrug.js",
+      "scheikunde/buffers/spons.mjs"
+    ]
+  },
+  {
     "id": "krachten-kabels-botsproef",
     "publicatiedatum": null,
     "titel": "Duidelijker: kracht in kabels en de botsproef",
@@ -13758,6 +13779,27 @@
     "bewijsbestanden": [
       "natuurkunde/krachten/krachten-samenstellen.html",
       "natuurkunde/verkeerslab-app.js"
+    ]
+  },
+  {
+    "id": "animaties-techniek-20261227",
+    "publicatiedatum": null,
+    "titel": "Duidelijkere animaties bij Techniek",
+    "omschrijving": "Bij Kranen, takels en liften begint de krachtpijl nu op de tas. Bij Productielijn wachten de stapels bij het getal uit de tekst. Bij Vliegtuig en helikopter staan de namen niet meer over elkaar.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2586
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hijstechnieklab/uitleganimaties.js",
+      "techniek/productielab/uitleganimaties.js",
+      "techniek/luchtvaarttechnieklab/beeld.js"
     ]
   },
   {
@@ -13866,6 +13908,27 @@
       "techniek/stoomlab/index.html",
       "techniek/warmtepomplab/index.html",
       "techniek/laslab/index.html"
+    ]
+  },
+  {
+    "id": "uitleg-zeep-en-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Preciezere uitleg over zeep en broeikasgassen",
+    "omschrijving": "Bij Zeep en schoonmaken lees je wat warm water echt doet en waarom tandpasta een mengsel blijft. Bij Broeikaseffect staat duidelijker waar methaan vandaan komt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zeep en schoonmaken en Broeikaseffect",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2585
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/recepten.js",
+      "scheikunde/broeikaseffect/index.html"
     ]
   },
   {

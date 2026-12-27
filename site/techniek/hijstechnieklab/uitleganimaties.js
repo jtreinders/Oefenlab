@@ -4,6 +4,7 @@ import { INKT, VAK, ZACHT, TWEE, DONKER, f1, komma, tekst, lijn, vlak, rond, pij
 /** Moment = kracht × arm, in N·m. */
 export const TAS = { kracht: 50, dichtbij: 0.2, gestrekt: 0.6 };
 export const moment = arm => TAS.kracht * arm;
+/* De pijl begint op de tas. Schaal: 40 px = 50 N. */
 export const tas = maak({
   hoogte: 246, naam: 'Iemand strekt zijn arm met een tas. De tas blijft even zwaar, de draaikracht in de schouder wordt drie keer zo groot.',
   teksten: [
@@ -16,7 +17,7 @@ export const tas = maak({
     const dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy), h = Math.sqrt(Math.max(0, L * L - d * d / 4)), ex = sx + dx / 2 - dy / d * h, ey = sy + dy / 2 + dx / d * h;
     let s = lijn(0, 215, 360, 215, INKT, 3) + `<g transform="translate(${sx} 213) scale(1.5)">${mens(0, 0)}</g>`;
     s += lijn(sx, sy, ex, ey, '#e0ac85', 11) + lijn(ex, ey, hx, hy, '#e0ac85', 11) + rond(sx, sy, 5, INKT);
-    s += `<path d="M${f1(hx - 11)} ${f1(hy + 22)}Q${f1(hx)} ${f1(hy - 12)} ${f1(hx + 11)} ${f1(hy + 22)}" fill="none" stroke="${INKT}" stroke-width="3"/>` + vlak(hx - 17, hy + 22, 34, 24, TWEE, 4) + pijl(hx + 26, hy + 20, 0, 32, INKT) + tekst(hx + 35, hy + 40, '50 N', { a: 'start', b: 1 });
+    s += `<path d="M${f1(hx - 11)} ${f1(hy + 22)}Q${f1(hx)} ${f1(hy - 12)} ${f1(hx + 11)} ${f1(hy + 22)}" fill="none" stroke="${INKT}" stroke-width="3"/>` + vlak(hx - 17, hy + 22, 34, 24, TWEE, 4) + pijl(hx, hy + 34, 0, 40, INKT) + tekst(hx + 12, hy + 70, '50 N', { a: 'start', b: 1 }) + lijn(262, 196, 302, 196, INKT, 3) + tekst(309, 201, '= 50 N', { a: 'start' });
     s += maat(sx, hx, 50, `arm ${komma(arm * 100, 0)} cm`);
     return s + tekst(12, 20, `draaikracht: 50 N × ${komma(arm, 2)} m = ${komma(moment(arm), 0)} N·m`, { a: 'start', b: 1, k: DONKER }) + (k(2) > .01 ? `<g opacity="${f1(k(2))}">${tekst(12, 238, 'arm = giek · tas = last · schouder = mast', { a: 'start', b: 1, k: VAK })}</g>` : '');
   }
