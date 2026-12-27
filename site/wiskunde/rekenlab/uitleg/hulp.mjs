@@ -567,5 +567,49 @@ ${anim('rk-tegelfactor')}
   snap:`<p>Wanneer blijft de vorm gelijk? Rek een <b>foto van een bal</b> uit en kijk of het een bal blijft.</p>
 ${anim('rk-bal-of-ei')}
 <p>Reken de factor voor de breedte en voor de hoogte apart uit. Zijn ze gelijk? Dan klopt de vorm.</p>`
+ },
+ // ---- Maten omrekenen ----
+ 'rk.m.003': {
+  snap:`<p>Waarom wordt het getal groter als de maat kleiner wordt? Meet een <b>lint</b> met twee stokjes.</p>
+${anim('rk-meetstokken')}
+<p>Vraag je bij elke som af: heb ik er straks meer of minder nodig? Dan weet je of je keer of delen doet.</p>`
+ },
+ 'rk.m.004': {
+  snap:`<p>Bij gewicht is de stap 1000. Kijk naar <b>zakken meel</b> van 1 kilo.</p>
+${anim('rk-meel')}
+<p>Kilo betekent duizend, dus een kilogram is duizend gram. Milli betekent een duizendste.</p>`
+ },
+ 'rk.m.005': {
+  snap:`<p>Hoeveel is een deciliter? Vul een <b>pan van 1 liter</b> met een klein bekertje.</p>
+${anim('rk-pannetje')}
+<p>Deci betekent een tiende. Een deciliter is dus een tiende liter.</p>`
+ },
+ 'rk.m.006': {
+  snap:`<p>1 meter is 10 dm. Waarom is 1 m² dan geen 10 dm²? Leg het <b>vierkant vol tegels</b>.</p>
+${anim('rk-plaatsje')}
+<p>Het kleine tweetje bij m² herinnert je eraan: doe de stap twee keer, dus × 10 en nog eens × 10.</p>`,
+  voorkennis:[{stap:'rk.m.003', tekst:'Lengtematen omrekenen', waarom:'Daar is één stap keer 10.'}]
+ },
+ 'rk.m.007': {
+  snap:`<p>Wat hebben blokjes met liters te maken? Bouw een <b>literpak</b> van blokjes van 1 cm.</p>
+${anim('rk-literpak')}
+<p>Onthoud de twee paren: klein bij klein (cm³ en ml), groot bij groot (dm³ en liter).</p>`,
+  voorkennis:[{stap:'rk.m.005', tekst:'Litermaten omrekenen', waarom:'Daar zie je hoe liter en milliliter samenhangen.'}]
+ },
+ // ---- Tijd ----
+ 'rk.m.020': {
+  snap:`<p>Waarom schrijf je 20 uur als de klok op 8 staat? De wijzers gaan <b>twee keer rond</b> op een dag.</p>
+${anim('rk-rondjes')}
+<p>Weet je het niet zeker? Bedenk wat je op dat moment doet: ontbijten of avondeten.</p>`
+ },
+ 'rk.m.021': {
+  snap:`<p>Met tijden kun je niet gewoon aftrekken zoals met kommagetallen. Loop mee met de <b>grote wijzer</b>.</p>
+${anim('rk-lesuur')}
+<p>Stop altijd even bij het hele uur. Dan hoef je nooit over de 60 heen te rekenen.</p>`
+ },
+ 'rk.m.022': {
+  snap:`<p>Weet je niet hoeveel dagen een maand heeft? Dat zit in je <b>vuist</b>.</p>
+${anim('rk-knokkels')}
+<p>Tel de dag van vandaag niet mee. Morgen is dag 1.</p>`
  }
 };

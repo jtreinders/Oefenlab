@@ -16142,5 +16142,25 @@
       "wiskunde/rekenlab/uitleg/beelden-schaal.mjs",
       "wiskunde/rekenlab/uitleg/hulp-animaties-schaal.mjs"
     ]
+  },
+  {
+    "id": "rekenanimaties-ronde-7",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij maten en tijd",
+    "omschrijving": "In Maten omrekenen en Tijd zie je nu elke denkstap als bewegend beeld. Onder de knop Ik snap het nog niet staat een ander voorbeeld, zoals een vierkante meter vol tegels of maanden tellen op je knokkels.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2503
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/beelden-maten.mjs",
+      "wiskunde/rekenlab/uitleg/hulp-animaties-maten.mjs"
+    ]
   }
 ]

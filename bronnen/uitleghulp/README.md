@@ -128,7 +128,7 @@ Zo bouw je ze (voorbeeld: *Breuken*, in `site/wiskunde/rekenlab/uitleg/`):
 - Voor sommen: `somrij` zet losse delen van een som op een rij, zodat ze kunnen schuiven en een kleur kunnen krijgen. `kolomsom` rekent
   onder elkaar, met `tinten` per regel.
 - Sommen met breuken: `breuksom` (een deel `['id', ['3', '4'], extra]` wordt een breuk). Getallenlijn: `getallenlijn({min, max, per, kort})` geeft
-  `items` en `pos(v)`; `hop` springt van x1 naar x2, ook naar links (zet altijd `v:1`, met `begin:{v:0, zicht:1}`). Verder `thermometer`, `streep`, `kader` en `metMaat`.
+  `items` en `pos(v)`; `hop` springt van x1 naar x2, ook naar links (zet altijd `v:1`, met `begin:{v:0, zicht:1}`). `klok(cx, cy, r, uur, min)` tekent een klok met wijzers. Verder `thermometer`, `streep`, `kader` en `metMaat`.
 - Een item dat verdwijnt, wordt bovenop getekend. Geef lege vakjes dus `wit:0`, anders dekken ze even de kleur af. Verandert een som van vorm, geef
   de delen dan nieuwe id's: dan vervaagt de oude som in plaats van door de nieuwe heen te schuiven.
 - `hulp-animaties-<lab>.mjs`, samengevoegd in `hulp-animaties.mjs`: de animaties onder de knop. Een lijst scènes met elk een korte zin; zet ze met `anim('naam')` in `hulp.mjs`.
