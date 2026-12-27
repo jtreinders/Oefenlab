@@ -6,7 +6,8 @@ import { HART } from '../hart-en-bloeddruk/processen.js';
 import { VATEN, rode, eiwit, plaatje, vat, PROP, lek, FIB } from './processen.js';
 import { klem, F, ran, meng, INK, TAU, ovaal, vlak, zweef, doorzicht, pad } from '../tekenhulp.js';
 import { mol } from '../kringlopen/stikstof.js';
-Object.assign(PROCES, VATEN, { kring: HART.kring });
+import { VATEN as MEER } from './vaten.js';
+Object.assign(PROCES, VATEN, MEER, { kring: HART.kring });
 const letter = (g, l, x, y) => { g.bol(x, y, 13, '#fff', g.K.ink, 2); g.tekst(l, x, y + 5.5, { uitlijn: 'center', grootte: 15 }); }, water = (g, x, y, s = .55) => mol(g, 'H2O', x, y, { s, tx: false });
 /* ---------- drie soorten vaten ---------- */
 const KLA = { bind: '#ead9b8', spier: '#d98275', dek: '#f7cfc4' };

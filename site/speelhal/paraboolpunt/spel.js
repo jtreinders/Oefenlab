@@ -671,8 +671,12 @@ $('knopFormule').addEventListener('click', () => {
 $('bewaar').onclick = () => { SH.voegToe('paraboolpunt', $('letters').value, wed.score); $('eindRecord').hidden = true; vulRecords(); $('opnieuw').focus(); };
 $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar').click(); });
 
-function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(frame); }
-if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
+maat();
+SH.draaiScherm();
+toonMenu();
+requestAnimationFrame(frame);
+// Lettertypen mogen de indeling bijwerken, ook als de training al loopt.
+if (document.fonts) document.fonts.ready.then(maat);
 
 cv.addEventListener('pointerdown', () => { if (scherm === 'spel' && wed && wed.proef && wed.proef.einde && wed.proef.einde.t > 0.35) opnieuwAanval(); });
 window.__pp = { SPR, get bal() { return bal; }, startProef, opnieuwAanval, get laad() { return laad; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, RING, schiet };

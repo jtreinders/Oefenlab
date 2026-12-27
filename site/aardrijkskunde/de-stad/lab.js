@@ -3,6 +3,7 @@ import { FOTO } from './foto.js';
 import { PERIODEN, BOUW, DEEL, JAREN, LANDEN } from './data.js';
 import { PLAN, wijk } from './model.js';
 import { WIJKEN, UITLEG, ONDERDELEN } from './inhoud.js';
+import { HULP } from './uitleghulp.js';
 import { filmvak, film, echt, legenda } from '../beweging.js';
 import { straat, KL } from './beeld.js';
 
@@ -73,7 +74,7 @@ function opknap(el) {
 }
 
 for (const u of UITLEG) if (u.land) u.grafiek = () => lijnen(...u.land);
-startLab({ app: 'destad', foto: FOTO, begin: 'stad', uitleg: UITLEG, onderdelen: ONDERDELEN,
+startLab({ app: 'destad', foto: FOTO, begin: 'stad', uitleg: UITLEG, hulp: HULP, onderdelen: ONDERDELEN,
   proeven: [['groei', 'Zie een stad groeien', groei], ['oud', 'Hoe oud is deze wijk?', oud], ['wereld', 'Steden in de wereld', wereld], ['opknap', 'Een wijk opknappen', opknap]],
   samen: [['Van binnen naar buiten', 'oude binnenstad · rond 1900 · flats · woonerven · nieuwe wijken'], ['Groei', 'graad: hoeveel mensen in de stad · tempo: hoe snel dat verandert']],
   verder: [['../verdieping/index.html?proef=migratie', 'Migratie en verstedelijking'], ['../bevolkingslab/index.html', 'Bevolking'], ['../wereldcijferslab/index.html#landen', 'Vergelijk twee landen op meer cijfers']] });

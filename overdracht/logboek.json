@@ -2065,6 +2065,27 @@
     ]
   },
   {
+    "id": "haarvaten-vaten",
+    "publicatiedatum": null,
+    "titel": "Haarvaten: aneurysma en begin van stolling",
+    "omschrijving": "Zie hoe een zwakke plek in een slagader uitstulpt, hoe bloed de korte weg neemt in een orgaan in rust en welke stoffen de bloedstolling starten.",
+    "vak": "biologie",
+    "lab": "biologie/haarvaten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2450
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/haarvaten/vaten.js",
+      "biologie/haarvaten/inhoud.js",
+      "biologie/haarvaten/vragen.js"
+    ]
+  },
+  {
     "id": "hist-nederlands-grammaticalab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Grammatica: alles",
@@ -2654,6 +2675,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "vertering-ijzer",
+    "publicatiedatum": null,
+    "titel": "Vertering: ijzer en zuur",
+    "omschrijving": "Zie hoe je lever ijzer uit oude rode bloedcellen hergebruikt en hoe bilirubine ontstaat. Volg ook hoe gastrine en secretine het maagzuur regelen.",
+    "vak": "biologie",
+    "lab": "biologie/vertering/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2454
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/vertering/ijzer.js",
+      "biologie/vertering/inhoud.js",
+      "biologie/vertering/vragen.js"
+    ]
+  },
+  {
     "id": "zelf-uitleggen-pilot",
     "publicatiedatum": "2026-12-06",
     "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
@@ -3221,6 +3263,27 @@
     "bewijsbestanden": []
   },
   {
+    "id": "kringlopen-duurzaam",
+    "publicatiedatum": null,
+    "titel": "Kringlopen: duurzaam gebruik",
+    "omschrijving": "Vergelijk visserij met en zonder quotum of zeereservaat, drie soorten boerenbedrijven en een harde of zachte bosrand. Zie ook hoe een stof uit plastic een hormoon nadoet.",
+    "vak": "biologie",
+    "lab": "biologie/kringlopen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/kringlopen/duurzaam.js",
+      "biologie/kringlopen/inhoud.js",
+      "biologie/kringlopen/vragen.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-voorlezen",
     "publicatiedatum": "2026-12-06",
     "titel": "Beter voor te lezen en te bedienen zonder muis",
@@ -3786,6 +3849,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-08, GitHub Actions-run 48137462104 (8d9871f01587). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zenuwstelsel-beloning",
+    "publicatiedatum": null,
+    "titel": "Zenuwstelsel: het beloningscentrum",
+    "omschrijving": "Volg wat er in je hersenen gebeurt als je mooie muziek hoort: van gehoorcentrum tot dopamine in het beloningscentrum.",
+    "vak": "biologie",
+    "lab": "biologie/zenuwstelsel/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2459
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zenuwstelsel/beloning.js",
+      "biologie/zenuwstelsel/inhoud.js",
+      "biologie/zenuwstelsel/vragen.js"
+    ]
   },
   {
     "id": "schakelingenlab-voorwerpen-meetpennen",
@@ -4361,6 +4445,27 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-10, GitHub Actions-run 48572427038 (4bd55a3bf6e8). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "zintuigen-netvlies",
+    "publicatiedatum": null,
+    "titel": "Zintuigen: contrast in je netvlies",
+    "omschrijving": "Zie hoe cellen in je netvlies hun buren remmen. Daardoor valt een rand tussen licht en donker extra op.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2457
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/zintuigen/dwars.js",
+      "biologie/zintuigen/inhoud.js",
+      "biologie/zintuigen/vragen.js"
+    ]
   },
   {
     "id": "homepage-tegels-gelijk-20261210",
@@ -15175,6 +15280,125 @@
     "bewijsbestanden": [
       "aardrijkskunde/waterbalans/inhoud.js",
       "aardrijkskunde/waterbalans/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "de-stad-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "De stad: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over wijken, verstedelijking, zelfbouwwijken en gentrificatie. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zit ook een animatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/de-stad/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2439
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/de-stad/inhoud.js",
+      "aardrijkskunde/de-stad/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hoe-nederland-ontstond-dieper-20261227",
+    "publicatiedatum": null,
+    "titel": "Hoe Nederland ontstond: meer uitleg en hulpknoppen",
+    "omschrijving": "De uitleg in dit lab is uitgebreid: meer over landijs, zeespiegel, veen, dijken en bodemdaling. Snap je een stap niet, dan is er een knop met een eenvoudiger uitleg. Wil je meer weten, dan is er een knop met verdieping. In de hulp zitten ook animaties.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/hoe-nederland-ontstond/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2441
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/hoe-nederland-ontstond/inhoud.js",
+      "aardrijkskunde/hoe-nederland-ontstond/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "schematisch-samenvatten",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Schematisch samenvatten",
+    "omschrijving": "Nieuw lab bij Nederlands: vat een informatieve tekst samen in een schema. Kies per alinea het deelonderwerp, zet ze in de volgorde van de tekst en kies steekwoorden in plaats van hele zinnen. Bij Vrij proberen maak je zelf een schema en vergelijk je het met een voorbeeld, als boom of als woordweb.",
+    "vak": "nederlands",
+    "lab": "nederlands/schematisch-samenvatten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2448
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/schematisch-samenvatten/index.html",
+      "nederlands/schematisch-samenvatten/steekwoorden.js"
+    ]
+  },
+  {
+    "bewijsbestanden": [
+      "gedeeld/taallab.js"
+    ],
+    "id": "frans-spatie-voor-leesteken",
+    "lab": null,
+    "omschrijving": "In de Franse grammaticalabs staat nu, zoals in het Frans gebruikelijk, een smalle spatie vóór ? ! en :. Bij het typen van een antwoord hoeft die spatie niet.",
+    "onderdeel": "Frans",
+    "prs": [
+      2440
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Franse leestekens met spatie",
+    "type": "verbeterd",
+    "url": "frans/grammatica/index.html",
+    "vak": "frans"
+  },
+  {
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ],
+    "id": "stoffen-officiele-pictogrammen",
+    "lab": null,
+    "omschrijving": "In Stoffen zijn de gevarensymbolen en de meeste veiligheidsborden nu de officiële tekeningen (GHS en ISO 7010), scherp op elk scherm.",
+    "onderdeel": "Stoffen",
+    "prs": [
+      2461
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Officiële gevarensymbolen en borden in Stoffen",
+    "type": "verbeterd",
+    "url": "scheikunde/stoffenlab.html",
+    "vak": "scheikunde"
+  },
+  {
+    "id": "gesteentekringloop-20261227",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
+    "omschrijving": "Nieuw lab over gesteente: herken elf gesteenten op foto’s, laat magma snel of langzaam stollen, begraaf klei tot het gneis is, stuur een steen door de kringloop en laat een gebergte opveren.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/gesteentekringloop/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2451
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/gesteentekringloop/index.html",
+      "aardrijkskunde/gesteentekringloop/lab.js",
+      "aardrijkskunde/gesteentekringloop/inhoud.js"
     ]
   },
   {

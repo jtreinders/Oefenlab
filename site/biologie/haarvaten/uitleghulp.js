@@ -356,6 +356,33 @@ export const HULP = {
     voorkennis: [{ stap: 's-prop', tekst: 'Stap: Eerst een prop', waarom: 'Daar staat hoe bloedplaatjes op een beschadigde wand reageren.' }]
   },
 
+  'b-voorkeur': {
+    snap: `<p>Vergelijk het met een snelweg langs een dorp. Zijn de afslagen dicht, dan rijdt al het verkeer rechtdoor.</p>
+<ul><li>Afslagen open: bloed gaat door de haarvaten. De cellen krijgen O₂ en glucose.</li>
+<li>Afslagen dicht: bloed gaat door het voorkeurskanaal. Er is weinig uitwisseling.</li></ul>`,
+    meer: `<p>In je huid regelt dit ook je temperatuur. Heb je het koud, dan gaat er weinig bloed door de haarvaten vlak onder je huid. Je wordt bleek en verliest minder warmte.</p>
+<p>Niet elk orgaan heeft zulke duidelijke voorkeurskanalen. Ze zijn vooral bekend van het darmvlies.</p>`
+  },
+  's-begin': {
+    snap: `<p>Bloed en tromboplastine zijn normaal van elkaar gescheiden. De vaatwand zit ertussen.</p>
+<ol><li>De wand gaat kapot. Bloed komt bij de weefselcellen.</li>
+<li>Tromboplastine op die cellen zet de eerste stollingsfactor aan.</li>
+<li>Bloedplaatjes plakken vast en leveren plaatjesfactor. Op hun membraan gaat de rest van de stappen veel sneller.</li></ol>
+<p>Zo begint de stolling alleen op de plek van de wond.</p>`,
+    meer: `<p>Tromboplastine heet in nieuwere boeken <b>weefselfactor</b> (<i>tissue factor</i>). Plaatjesfactor is geen eiwit, maar een vetachtig oppervlak op het membraan van actieve bloedplaatjes. Daar hechten de stollingsfactoren aan vast, met Ca²⁺ ertussen.</p>
+<p>In een ziekenhuis meet men hoe snel plasma stolt na toevoegen van tromboplastine. Zo ziet een arts of een stollingsremmer goed is ingesteld.</p>`
+  },
+  'o-aneurysma': {
+    snap: `<p>Denk aan een fietsband met een zwakke plek. De binnenband perst zich daar naar buiten en vormt een bult.</p>
+<ol><li>Een deel van de elastische laag is verzwakt.</li>
+<li>De bloeddruk rekt die plek steeds verder op.</li>
+<li>Een wijder vat heeft een dunnere wand. Die rekt nog makkelijker uit.</li></ol>
+<p>Het proces versterkt dus zichzelf.</p>`,
+    meer: `<p>De spanning in de wand hangt af van de druk <b>en</b> van de straal. Bij dezelfde bloeddruk staat een wijd vat dus onder meer spanning dan een smal vat. Daarom groeit een groot aneurysma sneller.</p>
+<p>Een chirurg kan een buisje van kunststof in het vat plaatsen. Het bloed stroomt dan door het buisje en duwt niet meer op de zwakke wand.</p>`
+  },
+  'o-aneurysma-foto': { geen: 'Foto bij de stap ervoor; daar staan de hulpteksten.' },
+
   vervolg: [
     { naar: '../hart-en-bloeddruk/index.html', tekst: 'Hart en bloeddruk', waarom: 'Daar zie je waar de bloeddruk vandaan komt en hoe je lichaam die regelt.' },
     { naar: '../nieren/index.html', tekst: 'Nieren', waarom: 'Daar werken dezelfde twee krachten in een haarvat dat is gebouwd om te filteren.' },
