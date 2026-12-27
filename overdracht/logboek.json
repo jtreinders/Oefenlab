@@ -15297,5 +15297,29 @@
     "type": "verbeterd",
     "url": "frans/grammatica/index.html",
     "vak": "frans"
+  },
+  {
+    "id": "hulpknoppen-scheikunde-ronde-7",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes scheikundelabs",
+    "omschrijving": "In Polymeren, Chemie van het leven, Buffers, Amfolyten, Elektrochemie en Redoxreacties staan nu twee knoppen onder bijna elke uitlegstap. Ik snap het nog niet legt de stap anders uit, met een eigen voorbeeld. Leg me meer uit vertelt hoe het verder zit.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2467
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/polymeren/uitleghulp.js",
+      "scheikunde/biochemie/uitleghulp.js",
+      "scheikunde/buffers/uitleghulp.js",
+      "scheikunde/amfolyten/uitleghulp.js",
+      "scheikunde/elektrochemielab/uitleghulp.js",
+      "scheikunde/redox/uitleghulp.js"
+    ]
   }
 ]
