@@ -37,6 +37,12 @@ concurrency:
   group: mijndomein-handmatig
   cancel-in-progress: false
 
+# Valt de verbinding met GitHub stil, dan breekt git na 2 minuten af en probeert checkout het opnieuw.
+# Zonder dit bleef een job hangen tot de tijdslimiet (nachtrun 27-12-2026).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1'
+  GIT_HTTP_LOW_SPEED_TIME: '120'
+
 jobs:
   wijzigingen:
     if: github.ref == 'refs/heads/main' && vars.SFTP_PUBLICATIE_ACTIEF == 'true'
@@ -75,7 +81,7 @@ jobs:
             echo 'doorgaan=false' >> "$GITHUB_OUTPUT"
             echo "Overgeslagen: dit schema ($SCHEMA) hoort bij de andere tijd van het jaar." >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.tijd.outputs.doorgaan == 'true'
       - name: Relevante controles selecteren
         if: steps.tijd.outputs.doorgaan == 'true'
@@ -157,12 +163,12 @@ jobs:
       onbereikbaar: ${{ steps.upload.outputs.onbereikbaar }}
     # Dezelfde stappen gebruikt de tweede poging hieronder (YAML-anker).
     steps: &publicatiestappen
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Geschiedenis zonder bestandsinhoud: genoeg voor lastmod per pagina.
           fetch-depth: 0
           filter: blob:none
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Sitemap voorzien van datum per pagina

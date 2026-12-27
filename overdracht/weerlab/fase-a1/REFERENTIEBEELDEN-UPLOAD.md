@@ -74,3 +74,5 @@ Beoogde downloadlink (nog niet gepubliceerd of geverifieerd):
 https://github.com/jtreinders/Oefenlab/releases/download/weerlab-referentiebeelden-2026-10-28/weerlab-referentiebeelden-2026-10-28.zip
 
 Het grotere `weerlab-beeldarchief-2026-10-31.zip` blijft openstaand.
+
+**Bijgewerkt 27-12-2026:** de workflow is nooit gestart en is verwijderd (besluit JT). De originele ZIP blijft in `overdracht/weerlab/archief/` staan.

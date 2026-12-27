@@ -15,14 +15,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Diagnoseregressies testen zonder extern verkeer
         run: python3 bronnen/tests/http-diagnose.py
       - name: GET, HEAD, user-agents, DNS en IP-families meten
         run: python3 .github/scripts/http_diagnose.py
       - name: Meetresultaten bewaren
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: http-diagnose
           path: |
