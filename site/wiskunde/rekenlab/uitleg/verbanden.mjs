@@ -67,9 +67,9 @@ export default {
   uitleg: 'Bepaal per as wat je meet en in welke eenheid. Neem daarna twee labels op dezelfde as. Deel hun verschil door het aantal ruimtes ertussen. Dat is de stapgrootte. Ligt een punt halverwege? Tel een halve stap op bij het onderste label.',
   voorbeeld: 'De verticale as begint bij 0 en heeft 7 streepjes. Het hoogste gegeven is 120. Welke stap kies je?',
   stappen: [
-   '6 stappen moeten samen minstens 120 zijn.',
-   '120 : 6 = 20.',
-   'Een stap van 20 is handig en het past precies: 0, 20, 40 … 120.'
+   'Tel de ruimtes tussen de streepjes. 7 streepjes geven 6 stappen.',
+   'Die 6 stappen moeten samen minstens 120 zijn: 120 : 6 = 20.',
+   'Een stap van 20 is handig en past precies: 0, 20, 40 … 120.'
   ],
   valkuil: 'Tijd in seconden op de horizontale as en inhoud in milliliter op de verticale as? Dan is 30 verticaal 30 mL. Als de labels 20 en 40 zijn, staat 30 halverwege. Drie vakjes betekenen alleen 3 eenheden bij een stap van 1.',
   oefenen: 'Je bepaalt grootheid, eenheid en stap per as. Je leest een meetpunt tussen twee labels af of kiest een schaal waar alle waarden op passen.',
@@ -82,9 +82,9 @@ export default {
   uitleg: 'Een punt schrijf je als (x; y). Lees eerst x: hoe ver naar rechts of links ligt het punt? Lees daarna y: hoe ver omhoog of omlaag? Eerst horizontaal, dan verticaal.',
   voorbeeld: 'Punt P ligt 4 stappen rechts van de oorsprong en 2 stappen omhoog. Wat zijn de coördinaten?',
   stappen: [
-   'x is 4.',
-   'y is 2.',
-   'P = (4; 2).'
+   'Lees eerst x. Van de oorsprong naar P ga je 4 stappen naar rechts. x is 4.',
+   'Lees dan y. Je gaat 2 stappen omhoog. y is 2.',
+   'Schrijf eerst x, dan y: P = (4; 2).'
   ],
   valkuil: 'Verwissel x en y niet. (4; 2) en (2; 4) zijn verschillende punten.',
   oefenen: 'Je leest de coördinaten van een punt af, of je kiest het goede paar en leest een tweede punt af.',
@@ -97,7 +97,7 @@ export default {
   uitleg: 'Begin in de oorsprong. Ga eerst het x-getal naar rechts, of naar links bij een negatief getal. Ga daarna het y-getal omhoog, of omlaag bij een negatief getal. Zet daar het punt.',
   voorbeeld: 'Plaats (5; 3).',
   stappen: [
-   'Start bij (0; 0).',
+   'Start in de oorsprong: (0; 0).',
    'Ga 5 stappen naar rechts.',
    'Ga 3 stappen omhoog en zet het punt.'
   ],
@@ -164,8 +164,8 @@ export default {
   voorbeeld: 'Wat is de grootste y-waarde tussen x = 8 en x = 20?',
   stappen: [
    'Kijk alleen naar het stuk van de grafiek tussen x = 8 en x = 20.',
-   'Zoek het hoogste punt in dat stuk.',
-   'Lees de y-waarde van dat punt af op de y-as.'
+   'Zoek het hoogste punt in dat stuk. De top bij x = 4 is hoger, maar ligt erbuiten.',
+   'Lees de y-waarde van dat punt af op de y-as. Hier is dat 7.'
   ],
   valkuil: 'Neem niet het hoogste punt van de hele grafiek. Het gaat alleen om het gevraagde gebied, en de grenzen tellen mee.',
   oefenen: 'Je leest y af bij een gegeven x, of je zoekt de grootste waarde in een gebied.',
@@ -178,9 +178,9 @@ export default {
   uitleg: 'Lees van links naar rechts. Gaat de lijn omhoog? Dan stijgt de grafiek. Omlaag: dalend. Horizontaal: constant. Herhaalt een patroon zich? Meet dan de afstand op de x-as tot hetzelfde punt in het volgende patroon. Dat is de periode.',
   voorbeeld: 'Een grafiek heeft een top bij x = 2, een top bij x = 6 en een top bij x = 10. Wat is de periode?',
   stappen: [
-   'De toppen herhalen zich.',
-   'Van x = 2 tot x = 6 is 4 eenheden. Van 6 tot 10 ook.',
-   'De periode is 4.'
+   'Lees van links naar rechts. De lijn stijgt en daalt om de beurt.',
+   'Hetzelfde komt steeds terug. De toppen liggen bij x = 2, x = 6 en x = 10.',
+   'Meet van top tot top. Van 2 tot 6 is 4, van 6 tot 10 ook. De periode is 4.'
   ],
   valkuil: 'Lees altijd van links naar rechts. Van rechts naar links lijkt stijgen op dalen.',
   oefenen: 'Je beschrijft hoe de grafiek verloopt in een gebied, of je bepaalt na hoeveel eenheden een patroon opnieuw begint.',
@@ -193,9 +193,9 @@ export default {
   uitleg: 'Lees y af aan het begin en aan het eind. Verandering = y aan het eind − y aan het begin. Een min betekent een daling. Voor de gemiddelde verandering per eenheid deel je de verandering door de lengte van het interval.',
   voorbeeld: 'Bij x = 12 is y = 30. Bij x = 20 is y = 18. Bereken de verandering en de gemiddelde verandering per x-eenheid.',
   stappen: [
-   'Verandering: 18 − 30 = −12.',
+   'Verandering is eind − begin: 18 − 30 = −12. De grafiek daalt.',
    'Lengte van het interval: 20 − 12 = 8.',
-   'Per eenheid: −12 : 8 = −3/2 = −1,5.'
+   'Verdeel de daling over die 8 stapjes: −12 : 8 = −1,5 per x-eenheid.'
   ],
   valkuil: 'Doe niet begin − eind. Dan krijg je +12, maar de grafiek daalt.',
   oefenen: 'Je berekent de verandering met teken, en soms ook de gemiddelde verandering per eenheid. Een breuk mag.',
@@ -268,8 +268,8 @@ export default {
   uitleg: 'Kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Je kunt een kans schrijven als breuk, kommagetal of percentage. In woorden: onmogelijk, kleine kans, even grote kans (1/2), grote kans, zeker.',
   voorbeeld: 'In een zak zitten 12 fiches. Er zijn 3 sterren. Je trekt blind één fiche. Wat is de kans op een ster?',
   stappen: [
-   'Gunstig: 3. Mogelijk: 12.',
-   'Kans = 3/12 = 1/4.',
+   'Tel de gunstige fiches: 3 sterren. Tel alle fiches: 12.',
+   'Kans = 3/12. Van elke 4 fiches is er 1 een ster, dus 3/12 = 1/4.',
    '1/4 = 0,25 = 25%. Dat is een kleine kans.'
   ],
   valkuil: 'Schrijf een kans nooit groter dan 1 of 100%. Deel het gunstige aantal door het totale aantal, niet door het aantal andere fiches.',
@@ -283,8 +283,8 @@ export default {
   uitleg: 'Schrijf alle mogelijke uitkomsten op. Tel hoeveel ervan gunstig zijn. Kans = gunstig : mogelijk. Bij twee dobbelstenen zijn er 6 × 6 = 36 uitkomsten.',
   voorbeeld: 'Je gooit met twee dobbelstenen. Wat is de kans dat de som 8 is?',
   stappen: [
-   'Mogelijke uitkomsten: 6 × 6 = 36.',
-   'Som 8: (2,6), (3,5), (4,4), (5,3) en (6,2). Dat zijn 5 uitkomsten.',
+   'Zet alle worpen in een rooster. De ene dobbelsteen boven, de andere opzij. Dat zijn 6 × 6 = 36 uitkomsten.',
+   'Zoek de vakjes met som 8: (2,6), (3,5), (4,4), (5,3) en (6,2). Dat zijn er 5.',
    'Kans = 5/36.'
   ],
   valkuil: '(2,6) en (6,2) zijn twee verschillende uitkomsten. De ene dobbelsteen is niet de andere.',
@@ -298,9 +298,9 @@ export default {
   uitleg: 'Verwacht aantal = kans × aantal keer. Voor de gemiddelde opbrengst per keer vermenigvuldig je elke opbrengst met zijn kans. Die bijdragen tel je daarna op.',
   voorbeeld: 'Een rad heeft 4 gelijke vakken: 0, 0, 2 en 10 euro. Wat is de gemiddelde opbrengst per draai?',
   stappen: [
-   'Elk vak heeft kans 1/4.',
-   'Bijdragen: 0 × 1/4 + 0 × 1/4 + 2 × 1/4 + 10 × 1/4 = 0 + 0 + 0,50 + 2,50.',
-   'Gemiddeld 3 euro per draai.'
+   'Het rad heeft 4 gelijke vakken. Elk vak heeft kans 1/4.',
+   'Stel dat je 4 keer draait en elk vak één keer raakt. Dan krijg je 0 + 0 + 2 + 10 = 12 euro.',
+   'Verdeel dat over de 4 draaien: 12 : 4 = 3 euro per draai. Met kansen is het hetzelfde: 2 × 1/4 + 10 × 1/4 = 0,50 + 2,50 = 3.'
   ],
   valkuil: 'Een verwacht aantal is een gemiddelde. Bij 24 keer draaien met kans 3/4 verwacht je 18 keer blauw, maar het kan ook 17 of 20 worden.',
   oefenen: 'Je berekent hoe vaak je een uitkomst verwacht, of de gemiddelde opbrengst per draai via gewogen bijdragen.',
