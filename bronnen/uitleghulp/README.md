@@ -79,6 +79,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen nog niet; dat staat i
 | Osmose (uitrol #2276, ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/biologie/osmose/`; de id is het vierde veld van een stap in `inhoud.js`. Een les kan in twee niveaus staan: `gaNaarStap` in `osmose.js` zoekt eerst in het gekozen niveau |
 | Temperatuurregeling (ronde 13) | `temperatuur-uitleghulp.js` en `temperatuur-hulpbeelden.js` in `site/biologie/ademhaling/`; de id is het vierde veld van een stap in `lessen` in `temperatuur.js`. De knoppen komen eronder met `koppelProefHulp` uit `biologie-proeven/hulpknoppen.js` |
 | Sluizen, dijken en polders, Bevolking, Rivier, kust, gletsjer en bodem (ronde 13) | `uitleghulp.js` en `hulpbeelden.js` in `site/aardrijkskunde/waterbouwlab/`, `bevolkingslab/` en `verdieping/`. De ID's staan in `steps` in `inhoud.js` (derde veld), in `lessons.js` en in `step('id', …)` in `inhoud.js`. In `controle.mjs` één regel `aard('Naam', 'map', stappen)`. De pagina `verdieping` heeft vier thema's met samen negen proeven; alle 27 stappen staan in hetzelfde hulpbestand |
+| Voetbal, Volleybal, Basketbal, Handbal, Hockey, Korfbal (#2276) | `uitleghulp.js` in `site/lo/<sport>/`; elke kaart in `kaarten` in `inhoud.js` heeft een `id`. `lo/sportapp.js` toont de knoppen (`hulp: HULP` in `app.js`). De animaties maak je met `site/lo/hulpveld.js` (`maakVeld`: spelers en bal in meters op het echte veld) en `site/gedeeld/scenebeeld.js` |
 | Topografie | Doet niet mee: dit onderdeel heeft geen *Uitleg*, alleen *Vrij proberen* en *Oefenen*. Het ?-knopje bij de kaart blijft zoals het is (`LABSTIJL.md` §7a) |
 
 ## Een lab toevoegen
@@ -138,6 +139,14 @@ De uitleg van een taallab heeft geen losse stappen. De knoppen staan daarom op d
    en springt over een ander heen. Zo zie je een uitgang verhuizen of een woordvolgorde veranderen. Er zijn ruim 70 beeldjes (hond, huis, klok, mond …)
    en een `tijdlijn`. De uitleg staat bovenin het bestand.
 5. Draai `node bronnen/uitleghulp/controle.mjs` en `node --test bronnen/tests/uitleghulp-taal.test.mjs`, en bekijk elk beeld.
+
+### Animaties met `gedeeld/scenebeeld.js`
+
+`SceneBeeld.maak(sleutel, {naam, h, duur, scenes, teken})` maakt een animatie uit een rij scènes `[zin, staat]`. Een staat is een rijtje getallen,
+plekken `[x, y]` of teksten; wat je niet noemt, blijft zoals het was. `teken(s, nu)` tekent één moment: de motor schuift de getallen van scène naar
+scène en houdt elke zin bij zijn eigen beeld. Er zijn bouwstenen voor een persoon (`mens`, `lijf`), pijl, vink, kruis, denkwolk en kaartje.
+Voor een sportveld gebruik je `maakVeld(sport)` uit `lo/hulpveld.js`: je geeft alleen plekken in meters. Een gewone pagina laadt `scenebeeld.js` met een
+`<script>`; een module importeert het bestand. Keur elke animatie met `keur()` uit `bronnen/tests/animatie-keuring.mjs`.
 
 ### Een technieklab
 
