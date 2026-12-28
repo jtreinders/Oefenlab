@@ -93,6 +93,7 @@ export function lab(weergave) {
   const tabs = [...document.querySelectorAll('nav.tabs button')];
   let tab = new URLSearchParams(location.search).get('tab');
   if (!tabs.some(b => b.dataset.tab === tab)) tab = 'vrij';
+  if (weergave.hulp && window.UitlegHulp?.hervat()) tab = 'uitleg'; // terug van een hulplink naar een ander lab
   // Een lab zonder opgenomen voorbeelden (zoals de Klankmaker) zet geenAudio: dan geen voorlezer en geen stemkeuze.
   const audio = weergave.geenAudio ? { speel() {}, stop() {} } : voorlezer('audio');
   let afspelen = false, timer;
@@ -149,6 +150,12 @@ export function lab(weergave) {
         timer = klok.timeout(() => weergave.actie(`uitleg-stap:${index+1}`,context),3500);
       }
     }
+    // Hulpknoppen: het lab geeft `hulp` mee (alle teksten) en per uitlegstap de ID in inhoud.hulp.
+    if (tab === 'uitleg' && weergave.hulp && inhoud.hulp && window.UitlegHulp) {
+      const { index = 0, aantal = 1 } = inhoud.stappen || {};
+      paneel.querySelector('section').insertAdjacentHTML('beforeend',window.UitlegHulp.html(inhoud.hulp,weergave.hulp,{ groep: 'uitleg', laatste: index === aantal - 1 }));
+      window.UitlegHulp.koppel();
+    }
     $('#beeld').hidden = !inhoud.beeld;
     $('#beeld').innerHTML = inhoud.beeld || '';
     weergave.naTekenen?.(context);
@@ -170,6 +177,11 @@ export function lab(weergave) {
     };
   });
   document.querySelector('.wrap').addEventListener('click', e => {
+    // Wie hulp opent, wil lezen: de uitleg speelt dan niet verder.
+    if (afspelen && e.target.closest('.uh-knop')) {
+      stopUitleg();
+      $('[data-actie="uitleg-afspelen"]').textContent = 'Speel stappen af';
+    }
     const b = e.target.closest('[data-actie]');
     if (!b) return;
     if (b.dataset.actie.startsWith('audio:')) {

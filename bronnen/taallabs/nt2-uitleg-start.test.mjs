@@ -31,7 +31,7 @@ test('iedere route gebruikt de eigen bestaande eerste kaart, maximaal drie echte
 test('werkelijke NT2-app toont bij elke eerste uitleg de audio vóór de rest; de oude routes blijven bestaan',()=>{
   const source=readFileSync(new URL('../../site/nederlands/taallabs/nt2/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
   let config;
-  const scope={...taal,...koppelen,lessen,uitlegStart,arabisch,syrisch,oekraiens,russisch,engels,spaans,lab:v=>{config=v;},localStorage:{getItem:()=>'',setItem(){}}};
+  const scope={...taal,...koppelen,lessen,uitlegStart,arabisch,syrisch,oekraiens,russisch,engels,spaans,lab:v=>{config=v;},HULP:{},localStorage:{getItem:()=>'',setItem(){}}};
   new Function(...Object.keys(scope),source)(...Object.values(scope));
   for(const les of lessen){
     config.kies('niveau',les.niveau);config.kies('les',les.id);config.kies('steun','ar');

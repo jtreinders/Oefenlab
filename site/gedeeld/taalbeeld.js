@@ -92,7 +92,7 @@ const plaatjes = {
   raam: r => vak(-17, -36, 34, 34, r.nacht ? '#33456b' : '#dff0ff') + pad('M0 -36V-2M-17 -19H17'),
   kop: r => pad('M13 -18q10 0 8 7t-10 4') + pad('M-14 -22h27l-2 18q-1 4 -5 4h-13q-4 0 -5 -4z', kl(r.k, 0)) + pad('M-6 -27q-3 -4 0 -7M4 -27q-3 -4 0 -7'),
   glas: r => { const v = r.v ?? .7, h = 26 * v; return (h > 0 ? `<path d="M${f(-9 - 2 * v)} ${f(-1 - h)}h${f(18 + 4 * v)}L9 -1H-9z" fill="${r.k ? kl(r.k) : '#9cc9ee'}"/>` : '') + pad('M-12 -32L-9 0H9L12 -32'); },
-  fles: r => pad('M-4 -44h8v10q6 4 6 10v21q0 3 -3 3h-14q-3 0 -3 -3v-21q0 -6 6 -10z', kl(r.k, 3)) + vak(-10, -20, 20, 10, '#fff', 0),
+  fles: r => pad('M-4 -44h8v10q6 4 6 10v21q0 3 -3 3h-14q-3 0 -3 -3v-21q0 -6 6 -10z', r.v === undefined ? kl(r.k, 3) : '#fff') + (r.v === undefined ? vak(-10, -20, 20, 10, '#fff', 0) : r.v > 0 ? `<rect x="-9" y="${f(-1.5 - 26 * r.v)}" width="18" height="${f(26 * r.v)}" rx="2" fill="#9cc9ee"/>` : ''), // v = hoe vol (0 tot 1): dan zonder etiket
   brood: r => pad('M-22 0v-12q-5 -9 6 -11h30q12 1 8 11v12z', kl(r.k, '#d9a05b')) + pad('M-9 -18l4 8M2 -18l4 8M12 -18l3 8'),
   kaas: r => pad('M-20 -14L14 -28q8 4 8 14v14h-42z', kl(r.k, '#f2c230')) + pad('M-20 -14H22') + rond(-7, -6, 3, '#d99c1b') + rond(9, -8, 2.5, '#d99c1b'),
   pizza: r => { const n = r.n ?? 8; let uit = ''; for (let i = 0; i < n; i++) { const a = i * Math.PI / 4, b = a + Math.PI / 4; uit += pad(`M0 -20L${f(19 * Math.sin(a))} ${f(-20 - 19 * Math.cos(a))}A19 19 0 0 1 ${f(19 * Math.sin(b))} ${f(-20 - 19 * Math.cos(b))}z`, '#f2c25a') + `<circle cx="${f(12 * Math.sin(a + .39))}" cy="${f(-20 - 12 * Math.cos(a + .39))}" r="2.8" fill="#c8313e"/>`; } return uit || '<g></g>'; },

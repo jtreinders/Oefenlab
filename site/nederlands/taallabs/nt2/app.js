@@ -8,6 +8,8 @@ import oekraiens from './oekraiens.js';
 import russisch from './russisch.js';
 import engels from './engels.js';
 import spaans from './spaans.js';
+import '../../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const steuntalen = { ar: arabisch, 'ar-sy': syrisch, uk: oekraiens, ru: russisch, en: engels, es: spaans };
 // De gekozen taalsteun blijft bewaard op dit apparaat.
@@ -37,6 +39,7 @@ const getLes = () => lessen.find(l => l.id === s.les);
 const groepen = [...niveaus.map(n => [n,n]), ['vak','Vakwoorden vmbo 3–4']];
 
 lab({
+  hulp: HULP,
   docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; ook voor de vakwoorden. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken geredigeerde keuzemogelijkheden en zinsblokken. Bij vakzinnen is ook een dictee mogelijk met dezelfde Nederlandse opnames.</p>
   <p>Bij woordlessen kan de leerling ook woorden aan hun betekenis koppelen en daarna zelf een zin maken.</p>
   <p><b>Vakwoorden vmbo 3–4</b> (Zorg en welzijn, Economie en ondernemen, Media en ICT) is gebaseerd op <i>NT2 Taalspellen</i> van collega Herman Boerma (hbdocent), met toestemming. De woorden en zinnen zijn nagelezen en waar nodig herschreven.</p>
@@ -126,7 +129,7 @@ lab({
         ${q.resultaat === true ? feedback('good',`<b>Goed!</b> ${esc(kaart.voorbeeld)} ${dictee ? '' : les.tip}`) : q.resultaat === false ? feedback('bad',`<b>Niet goed.</b> Goed is: ${esc(kaart.antwoord)} ${dictee ? 'Vergelijk deze zin woord voor woord met jouw zin.' : les.tip}`) : q.bericht || ''}
         ${klaar ? acties(knop('verder',ronde.i === ronde.vragen.length - 1 ? 'Bekijk je resultaat' : 'Volgende vraag →',true)) : acties(knop('hint','Hint'))}</section>`;
     }
-    return { instellingen, werkblad, beeld, stappen: { index: stap, aantal: voorbeelden.length } };
+    return { instellingen, werkblad, beeld, hulp: les.id, stappen: { index: stap, aantal: voorbeelden.length } };
   },
   naTekenen() {
     const koppels = s.koppelen[s.les];

@@ -3,6 +3,8 @@ import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, wo
   vraagOnderwerp, vraagLv, vraagMv, subtype } from './uitleg.js';
 import { meng, registreer } from '../taallabs/grammatica/mengen.js';
 import { UITLEG_NIVEAUS, NIVEAU_BESCHRIJVING, markeerHtml, zonderMarkering, controleVraag } from './uitleg-niveaus.js';
+import '../../gedeeld/uitleghulp.js'; // hulpknoppen in Uitleg
+import { HULP as UITLEGHULP } from './uitleghulp.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,6 +34,7 @@ for (const k of ['oefen', 'vrij', 'uitleg']) S[k] = Object.assign(standaard()[k]
 S.ronde = Object.assign({ oefen: null, vrij: null }, S.ronde);
 const tabUitUrl = new URLSearchParams(location.search).get('tab');
 if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+if (UitlegHulp.hervat()) S.tab = 'uitleg'; // terug van een hulplink naar een ander lab
 if (VAST) {
   for (const k of ['oefen', 'vrij', 'uitleg']) if (S[k].onderwerp !== VAST) S[k] = { ...standaard()[k], onderwerp: VAST };
   for (const k of ['oefen', 'vrij']) if (S.ronde[k] && S.ronde[k].onderwerp !== VAST) S.ronde[k] = null;
@@ -438,16 +441,17 @@ function renderUitleg() {
   const u = S.uitleg, o = PER_ID[u.onderwerp], vb = VOORBEELDEN[o.id];
   const s = maakZin(vb[Math.min(u.vb, vb.length - 1)]), st = stappen(s, o.id), k = Math.min(u.stap, st.length - 1);
   tekenZin(s, { markeer: st[k].markeer, soorten: st[k].soorten }); bijschrift(st[k].titel, '');
+  const hulp = (id, opt) => UitlegHulp.html(id, UITLEGHULP[o.id], opt);
   $('#left').innerHTML = `<section class="card"><h2>Uitleg</h2>
       ${VAST ? '' : `<div class="pick keuze"><label for="u-ond">Welk onderwerp wil je uitgelegd krijgen?<select id="u-ond">${opties(o.id,false)}</select></label></div>`}
       <span class="tag" style="justify-self:start">${o.soort === 'woordsoort' ? 'Woordsoort: je benoemt losse woorden' : 'Zinsdeel: je benoemt een woord of een groep woorden'}</span>
-      <h3>${o.naam}</h3><p>${o.def}</p></section>
+      <h3>${o.naam}</h3><p>${o.def}</p>${hulp('wat', { groep: 'wat' })}</section>
     <section class="card walk"><h2>Stap voor stap</h2>
       <div class="wex" role="group" aria-label="Kies een voorbeeld">${vb.map((x, i) => `<button type="button" class="chipbtn" data-vb="${i}" aria-pressed="${i === u.vb}">Voorbeeld ${i + 1}</button>`).join('')}</div>
       ${walkHtml(st, k)}</section>
     ${niveauKaart(o)}
     <section class="card naslag"><h2>Zo herken je het</h2><ol>${o.stappen.map(x => `<li>${x}</li>`).join('')}</ol>
-      <h3>Let op</h3><ul>${o.letop.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h3>Let op</h3><ul>${o.letop.map(x => `<li>${x}</li>`).join('')}</ul>${hulp('herken', { groep: 'herken', laatste: true })}
       <div class="actions"><button type="button" class="btn" id="u-oefen">Oefen ${o.naam.toLowerCase()} →</button></div></section>`;
   $('#un-niv').querySelectorAll('button').forEach(b => b.onclick = () => { u.niveau = b.dataset.niv; render(); $(`#un-niv [data-niv="${u.niveau}"]`)?.focus(); });
   document.querySelectorAll('details[data-vbn]').forEach(d => d.addEventListener('toggle', () => {
@@ -456,8 +460,9 @@ function renderUitleg() {
     u.open[sl] = [...lijst]; opslaan();
   }));
   document.querySelectorAll('[data-un-keuze]').forEach(b => b.onclick = () => { u.antw[`${o.id}:${u.niveau}`] = +b.dataset.unKeuze; render(); $(`[data-un-keuze="${b.dataset.unKeuze}"]`)?.focus(); meld($('#un-fb').textContent); });
-  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { ...S.uitleg, onderwerp: e.target.value, vb: 0, stap: 0 }; }));
+  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); UitlegHulp.sluit(); S.uitleg = { ...S.uitleg, onderwerp: e.target.value, vb: 0, stap: 0 }; }));
   document.querySelectorAll('[data-vb]').forEach(b => b.onclick = () => { stopSpeel(); u.vb = +b.dataset.vb; u.stap = 0; render(); $(`[data-vb="${u.vb}"]`)?.focus(); });
+  UitlegHulp.koppel();
   bindWalk(st, () => u.stap, v => { u.stap = v; });
   $('#u-oefen').onclick = () => { S.oefen.onderwerp = o.id; S.ronde.oefen = null; demo = null; kiesTab('oefen'); };
 }

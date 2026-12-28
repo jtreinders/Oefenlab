@@ -153,6 +153,13 @@ De uitleg van een taallab heeft geen losse stappen. De knoppen staan daarom op d
    en een `tijdlijn`. De uitleg staat bovenin het bestand.
 5. Draai `node bronnen/uitleghulp/controle.mjs` en `node --test bronnen/tests/uitleghulp-taal.test.mjs`, en bekijk elk beeld.
 
+Het **Grammaticalab** (`nederlands/grammaticalab/`) heeft een eigen `app.js`. Alle hulp staat per onderwerp in `uitleghulp.js` in die map, met vier vaste plekken
+(`wat`, `stappen`, `niveau`, `herken`). Knoppen staan alleen onder `wat` (de uitleg) en `herken` (*Zo herken je het*). De test is `bronnen/tests/uitleghulp-grammaticalab.test.mjs`.
+
+**NT2, Gesprekken voeren, Uitspraak en Klankmaker** draaien op `nederlands/taallabs/taal.js`. Een lab geeft `hulp: HULP` mee aan `lab({ … })` en
+per uitlegstap de ID in `hulp` bij wat `teken()` teruggeeft. De teksten staan in `uitleghulp.js` naast `app.js`; de test is `bronnen/taallabs/uitleghulp.test.mjs`.
+De hulp bij NT2 is in heel eenvoudig Nederlands, zonder vertaling.
+
 ### Animaties met `gedeeld/scenebeeld.js`
 
 `SceneBeeld.maak(sleutel, {naam, h, duur, scenes, teken})` maakt een animatie uit een rij scènes `[zin, staat]`. Een staat is een rijtje getallen,

@@ -2,6 +2,8 @@ import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, schud, sta
 import { teken as tekenMond } from '../uitspraak/mond.js';
 import { schema, zetMotor, motorStand, lipProefStand, lipProefMotor } from './stand.js';
 import { standen } from './klinkers.js';
+import '../../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 // Klinkers met een voorbeeldwoord per taal. Zonder woord komt de klinker in die taal niet (als losse klinker) voor.
 const KLINKERS = {
@@ -156,6 +158,7 @@ const UITLEG = [
   ['Tong hoog of laag', 'Zeg <i>ie</i> en daarna <i>aa</i>. Bij <i>aa</i> zakt je tong en gaat je mond verder open. Een lage tong maakt de laagste toon van de klank (de eerste formant) hoger. Daarom klinkt <i>aa</i> zo anders dan <i>ie</i>.', ['i', 'a']],
   ['Lippen gespreid of rond', 'Zeg <i>ie</i> hardop. Houd je tong op dezelfde plaats, hoog en voor in je mond. Rond nu alleen je lippen en luister hoe de klank in de richting van <i>uu</i> verandert. De opening wordt kleiner en het spraakkanaal verandert van vorm.', ['i', 'y']]
 ];
+const HULP_IDS = ['tong-voor', 'tong-hoog', 'lippen']; // hulp bij de drie stappen hierboven
 
 function nieuweRonde() {
   const lijst = schud(beschikbaar()).slice(0, 6);
@@ -180,6 +183,7 @@ function controleer() {
 
 lab({
   geenAudio: true,
+  hulp: HULP,
   docent: `<p>De Klankmaker laat zien en horen hoe de stand van tong en lippen een klinker maakt. Het geluid komt uit een natuurkundig model van het spraakkanaal: een buis waarin geluidsgolven heen en weer kaatsen (digitale golfgeleider). Per klinker is de stand van het model zo gekozen dat de eerste twee formanten (F1 en F2) dicht bij die van Nederlandse mannenstemmen liggen. De klank blijft kunstmatig. Gebruik het lab om te ontdekken hoe klinkers ontstaan, en Uitspraak om echte uitspraak te oefenen.</p>
   <p>Het schema volgt de gewone indeling van het klinkerschema (IPA): voor links, achter rechts, hoog boven, laag onder. Schuin gedrukte klinkers zijn rond. Toonhoogte en de klinkerstand zijn los van elkaar: een hogere stem verandert de klinker niet.</p>
   <ul><li><a href="https://dood.al/pinktrombone/">Pink Trombone</a> · klankmodel door Neil Thapen (2017), MIT-licentie; bewerkte versie <a href="https://github.com/chdh/pink-trombone-mod">pink-trombone-mod</a> (Christian d'Heureuse). De licentietekst staat in <code>motor/LICENSE.md</code>.</li>
@@ -233,7 +237,7 @@ lab({
         <p id="km-lijkt" class="km-lijkt" role="status"></p>
         <h3>Kies een klinker</h3>${klinkerKnoppen()}</section>`;
     }
-    return { instellingen, beeld, werkblad, stappen: ctx.tab === 'uitleg' ? { index: uitleg, aantal: 3 } : null };
+    return { instellingen, beeld, werkblad, hulp: HULP_IDS[uitleg], stappen: ctx.tab === 'uitleg' ? { index: uitleg, aantal: 3 } : null };
   },
   naTekenen(ctx) {
     const s = stand[ctx.tab];
