@@ -14662,5 +14662,29 @@
       "maatschappijleer/nieuws/uitleghulp.js",
       "maatschappijleer/rijksbegroting/uitleghulp.js"
     ]
+  },
+  {
+    "id": "hulpknoppen-techniek-energie-voertuigen",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties in zes technieklabs",
+    "omschrijving": "Snap je een stap nog niet? In Installaties in huis, Auto, Zonnepanelen, Beton en bruggen, Elektrische auto en Procestechniek leggen nieuwe knoppen het anders uit. Je ziet het in 99 korte animaties, van een brekend krijtje tot een strakke waslijn.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2630
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/index.html",
+      "techniek/autotechnieklab/index.html",
+      "techniek/duurzame-energielab/index.html",
+      "techniek/bouwtechnieklab/index.html",
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/procesindustrielab/index.html"
+    ]
   }
 ]

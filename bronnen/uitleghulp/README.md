@@ -56,6 +56,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Kranen, takels en liften (ronde 7) | `site/techniek/hijstechnieklab/uitleghulp.js`; de stappen staan in `examples` in `content.js`, met de ID als vijfde element van elke stap |
 | Techniek (uitrol #2276, ronde 11): Turbines en centrales, Perslucht en pneumatiek, Productielijn en kwaliteit, Draaien, frezen en CNC, Gieten, vormen en 3D-printen | `uitleghulp.js` en `uitleganimaties.js` in de map van het lab; de ID's staan in `stapIds` bij `steps` per module (ook in de losse modulebestanden, zoals `wkk.js`). In `controle.mjs` één regel `machines('Naam', 'map')` |
 | Trein en spoor (ronde 11) | `site/techniek/spoorwegtechnieklab/uitleghulp.js`; de stappen staan in `demo` in `proeven.js`, met de ID in het vierde element, net als bij Fiets |
+| Techniek (uitrol #2276, ronde 16): Installaties in huis (warmte), Auto, Zonnepanelen, wind en waterstof, Beton, balken en bruggen, Elektrische auto, Procestechniek | `uitleghulp.js` en `uitleganimaties.js` in de map van het lab. Deze labs hebben een eigen `app.js`. De ID's staan in `stapIds`, naast de stappen in `lessen.js`, `lesstof.js` (Beton) of `inhoud.js` (Procestechniek); bij de Elektrische auto per voorbeeld. In `controle.mjs` één regel `techLessen('Naam', 'map', 'bestand', m => onderdelen)` |
 | Biologie onderbouw en vmbo (uitrol #2276, ronde 6): Fotosynthese, Hart en bloedsomloop, Ademhaling, Voortplanting | `uitleghulp.js` in de map van het lab, met de animaties in `hulpbeelden.js` (gewone scripts). De stappen staan met een `id` in `ademhaling-uitleg.js`, `vp-uitleg.js`, `bloedsomloop-uitleg.js` en `bloedsomloop-vwo.js`; bij Fotosynthese is de id het vierde veld van een stap in `lessen` |
 | Spijsvertering (ronde 6) | Teksten en animaties los in `site/biologie/spijsvertering/` (`uitleghulp.js`, `hulpbeelden.js`); de stappen staan in `STEPS` in `bronnen/spijsverteringslab/src/d_svs.js`. Daarna bouwen |
 | Ecosystemen (ronde 6) | `site/biologie/ecosysteemlab-hulp/`. Elk blok van *Uitleg* heeft een `data-hulp` in `bron/shell.html`; de voedselketen heeft `keten-1`, `keten-2` en `keten-3`. Daarna bouwen |
@@ -172,9 +173,12 @@ De technieklabs hebben vier soorten uitleg. Kijk eerst welke het is:
 - **`fietstechnieklab/werkbank.js`** (Fiets, Trein en spoor): geef elke stap in `demo` een `{id:'…'}` als vierde element, importeer in `app.js`
   `gedeeld/uitleghulp.js` en geef `hulp: HULP` mee aan `startLab`.
   Zonder `hulp` verandert er niets.
-- **Een eigen `app.js`** (Kranen): volg `renderLesson` en `goToStep` in `hijstechnieklab/app.js`.
+- **Een eigen `app.js`** (Kranen): volg `renderLesson` en `goToStep` in `hijstechnieklab/app.js`. Voor een lab met `stapIds` naast de stappen
+  (Auto, Procestechniek): volg `naarStap` in `procesindustrielab/app.js`.
 
 Bouwstenen voor animaties in de technieklabs staan in `techniek/mechanismenlab/animatiebasis.js` (`maak`, pijl, maatlijn, poppetje).
+Getekende voorwerpen staan in `techniek/mechanismenlab/animatiedelen.js`: veer, tandwiel, wiel, auto, hand, vlam, klok, lamp, vat, staaf, grafiek en stromende bolletjes.
+`op([a, b, c, d], k)` geeft per beeld een waarde en loopt daar vloeiend tussen.
 
 ### Een rekenlab
 
@@ -530,6 +534,9 @@ en bladert de leerling zelf door de beelden.
   - *Vakjes van 1 cm²* en *De spuit* (Hydrauliek, De wet van Pascal en De last bepaalt de druk).
   - *Eén blok vloeistof*: `hydraulieklab/volumeblok.js`, `volumeblok({ a1, l1, a2, … })`. Ook gebruikt in Pompen (Volg het water).
   - *De rij wagons* (Pompen, Waterslag, De klep remt de vloeistof).
+- **Techniek, ronde 16 van #2276.** Elke hulptekst met een beeld in de woorden heeft een animatie (afspraak JT 28-12-2026): 99 in zes labs, in `uitleganimaties.js`
+  van het lab, met de voorvoegsels `inst-`, `auto-`, `duur-`, `bouw-`, `ev-` en `proces-`. Na de animatie staat één zin die het beeld terugbrengt naar het lab.
+  Test, ook van de getallen: `bronnen/tests/uitleghulp-techniek-voertuigen-energie.test.mjs`. Let op: noem in die slotzin nooit het antwoord van een onderzoeksopdracht.
 - **Techniek, ronde 10** (issue #2276). Zelfde opzet: `uitleganimaties.js` in de map van het lab. In `animatiebasis.js` staan nu ook `popje` (geschaald poppetje) en
   `thermometer`. Test, ook van de getallen in de hulpteksten: `bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs`.
   - Verbrandingsmotoren: *De nokkenas* (half zo snel), *Dieselpomp* (samenpersen maakt heet), *De knijpfles* (carter als pomp).

@@ -13,6 +13,7 @@ export const modules = {
     start: { P: 26, q: 0, staal: 1000 },
     velden: { P: last(400), q, staal: bereik('Betonstaal onderin', 0, 2200, 50, 'mm²') },
     grafieken: ['Spanning langs de balk', 'Doorbuiging langs de balk'],
+    stapIds: ['beton-buigen', 'beton-scheur', 'beton-staal', 'beton-grens'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Buig de balk', 'Duw midden op de balk. De bovenkant wordt korter en de onderkant wordt langer. Boven ontstaat druk. Onder ontstaat trek.', { P: 12, staal: 0 }],
       ['Ga voorbij de scheurgrens', 'Beton kan veel minder trek aan dan druk. Zodra de trekspanning onderaan de treksterkte bereikt, kan een ongewapende balk bros breken.', { P: 22, staal: 0 }],
@@ -30,6 +31,7 @@ export const modules = {
     velden: { P: last(200), q, voorspanning: bereik('Aangebrachte voorspanning', 0, 1100, 10, 'kN'),
       excentriciteit: bereik('Kabel onder het midden', 0, 180, 5, 'mm'), verlies: bereik('Voorspanverlies', 0, 55, 1, '%') },
     grafieken: ['Spanning langs de balk', 'Doorbuiging langs de balk'],
+    stapIds: ['vsp-voordruk', 'vsp-omlaag', 'vsp-last', 'vsp-verlies'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Geef het beton voordruk', 'Een gespannen kabel drukt op zijn eindankers. Ligt hij in het midden, dan geeft hij zonder andere belasting overal evenveel druk.', { P: 0, excentriciteit: 0 }],
       ['Verplaats de kabel omlaag', 'Een kabel onder het midden drukt de onderzijde extra samen. Door deze ongelijke verdeling buigt het midden van de balk omhoog.', { P: 0, excentriciteit: 105 }],
@@ -49,6 +51,7 @@ export const modules = {
       breedte: bereik('Breedte van de voet of plaat', 0.6, 4, 0.1, 'm'),
       palen: bereik('Aantal palen', 1, 5, 1, 'palen'), diepte: bereik('Paallengte', 2, 8, 0.25, 'm') },
     grafieken: ['Kracht of druk met de diepte', 'Belasting en zetting'],
+    stapIds: ['fund-strook', 'fund-plaat', 'fund-paal', 'fund-laag'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Spreid de last van een muur', 'Een strook heeft meer oppervlak dan de muur. Deel de last van één meter muur door het voetoppervlak. Hoe breder de voet, hoe lager de gronddruk.', { type: 'strook', P: 160, breedte: 2 }],
       ['Vergelijk een plaat', 'De plaat spreidt de last in twee richtingen. Daardoor groeit het contactoppervlak sneller als je de breedte groter maakt.', { type: 'plaat', P: 160, breedte: 2 }],
@@ -67,6 +70,7 @@ export const modules = {
       L: bereik('Overspanning', 2, 10, 0.25, 'm'), b: bereik('Breedte doorsnede', 80, 320, 10, 'mm'),
       h: bereik('Hoogte doorsnede', 100, 650, 10, 'mm'), materiaal: keuze('Materiaal', { hout: 'Hout', staal: 'Staal' }) },
     grafieken: ['Moment en dwarskracht', 'Doorbuiging langs de balk'],
+    stapIds: ['balk-reacties', 'balk-snede', 'balk-doorsnede', 'balk-uitkraging'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Verdeel de reacties', 'Een puntlast midden tussen twee steunen geeft gelijke reacties. Schuif de last naar links. De linker steun draagt dan meer.', { P: 20, q: 0, positie: 25 }],
       ['Lees een snede', 'Dwarskracht V springt ter hoogte van de puntlast. Het buigend moment M blijft daar doorlopend. De helling van de momentlijn is V.', { P: 20, q: 0, positie: 50 }],
@@ -83,6 +87,7 @@ export const modules = {
     start: { P: 230, positie: 50, profiel: 190, v1: '\\', v2: '\\', v3: '/', v4: '/', staaf: 2 },
     velden: { P: last(900), positie, profiel: bereik('Stalen koker, buitenmaat', 80, 320, 5, 'mm') },
     grafieken: ['Staafkrachten per staaf', 'Doorbuiging van het dek'],
+    stapIds: ['vak-driehoek', 'vak-schoor', 'vak-verplaatsen', 'vak-knik'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Verdeel een last over driehoeken', 'De staven zijn scharnierend verbonden. Daardoor trekt of drukt een staaf alleen in zijn eigen lengterichting. Een driehoek houdt zijn vorm.', { P: 230 }],
       ['Haal één schoor weg', 'Een rechthoek van scharnierende staven kan scheef schuiven. Het rekenmodel vindt dan geen unieke statische oplossing en toont een mogelijke mechanismevorm.', { v2: '-' }],
@@ -100,6 +105,7 @@ export const modules = {
     velden: { P: last(1000), positie, type: keuze('Brugtype', { ligger: 'Liggerbrug', boog: 'Boogbrug', vakwerk: 'Vakwerkbrug', hang: 'Hangbrug' }),
       hoogte: bereik('Booghoogte of kabeldoorhang', 2, 8, 0.25, 'm') },
     grafieken: ['Staafkrachten per staaf', 'Doorbuiging langs het dek'],
+    stapIds: ['brug-ligger', 'brug-boog', 'brug-vakwerk', 'brug-hang'],   // horen bij uitleghulp.js, in dezelfde volgorde als les
     les: [
       ['Liggerbrug', 'Het dek draagt de last via buiging. Het materiaal onderin wordt langer en bovenin korter. Beide opleggingen geven een verticale reactie.', { type: 'ligger' }],
       ['Boogbrug', 'De boog leidt veel van de last als druk naar de landhoofden. De landhoofden moeten ook horizontale kracht opnemen. Verkeer buiten het midden geeft buiging in de boog.', { type: 'boog', positie: 30 }],
