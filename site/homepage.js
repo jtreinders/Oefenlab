@@ -114,12 +114,14 @@ function mountHome(){
  for(const item of catalog)perVak.get(item.vak)?.push(item);
  const visibleSubjects=original.filter(s=>perVak.get(s.id).length);
  const onderwerpNamen=new Map(original.flatMap(s=>(s.onderwerpen||[]).map(t=>[s.id+"/"+t.id,t.naam])));
+ // Duitse ß en ss zijn voor het zoeken gelijk: de hoofdletter van ß is SS.
+ const zoekvorm=v=>String(v||"").toLowerCase().replaceAll("ß","ss");
  const zoekvelden=new WeakMap();
  function komtOvereen(item,s,needle){
   if(!zoekvelden.has(item)){
    const velden=[item.titel,item.tekst,item.soort,item.zoektekst,window.HOME_NIVEAUS.zoekLabels(item),s.naam,
     onderwerpNamen.get(s.id+"/"+item.onderwerp),...(item.varianten||[]).map(v=>v.naam)];
-   zoekvelden.set(item,velden.map(v=>String(v||"").toLowerCase()));
+   zoekvelden.set(item,velden.map(v=>zoekvorm(v)));
   }
   return zoekvelden.get(item).some(veld=>veld.includes(needle));
  }
@@ -256,7 +258,7 @@ function mountHome(){
   kop.textContent="Oefenmateriaal";resetKnop.hidden=false;
   const content=document.createDocumentFragment();let count=0;
   const volgendeKaarten=new Map();
-  const needle=q.value.trim().toLowerCase();
+  const needle=zoekvorm(q.value).trim();
   const vrijBladeren=!needle&&!aantalFilters();
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
