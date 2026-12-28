@@ -9,7 +9,7 @@ export default {
   'NL-c0476c66a7b2a7': ['sikkel of volle maan · maan zelf verandert niet', 'geen eigen licht · zon verlicht één helft', 'maan draait om aarde · ander deel van verlichte helft zichtbaar', 'ongeveer 29,5 dag · donker deel = geen zonlicht'],
   'NL-5971b78d368305': ['december: winter hier, zomer in Australië · schuine aarde', 'aardas scheef · wijst steeds dezelfde kant op', 'zon hoger · licht rechter · langere dagen', 'andere kant evenaar · omgekeerd seizoen'],
   'NL-ccb2f4c99cd44a': ['water zakt · zand- en slikplaten droog', 'geulen dieper · water stroomt via geulen', 'wormen en schelpdieren · vogels prikken met snavel', 'afwisseling nat en droog · getij bepaalt'],
-  'NL-66c88b33260cc2': ['groep op drooggevallen zandplaat · droge plek nodig', 'vis eten in water · uitrusten op plaat', 'jongen zwemmen snel · melk op droge plek', 'vloed · geen vast huis · tijdelijke rustplek'],
+  'NL-66c88b33260cc2': ['groep op drooggevallen zandplaat · droge plek nodig', 'vis eten in water · uitrusten op plaat', 'jongen zwemmen kort na geboorte · melk op droge plek', 'vloed · geen vast huis · tijdelijke rustplek'],
   'NL-83344666edafca': ['takken dwars in beek · huis ligt elders', 'takken, hout, modder · water hoger', 'ingang onder water · veilig voor roofdieren', 'diep water · geen dam nodig'],
   'NL-e4f22329e575d4': ['roffel en losse tikken · contact met andere spechten', 'snelle reeks slagen · voorjaar · eigen gebied', 'gaten in schors · larven · zaden uit kegels', 'nestholte maken · ritme en plek als aanwijzing'],
   'NL-f4caa8341ed7e0': ['overdag verborgen · actief in schemering', 'wormen, rupsen, kevers · vetvoorraad opbouwen', 'nest onder heg · lichaam trager · teren op vet', 'soms wakker · vaker in nest'],
