@@ -15342,5 +15342,25 @@
     "bewijsbestanden": [
       "toetslab/banken/duits-grammatica.vragen.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-frans-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Frans nagekeken",
+    "omschrijving": "Alle vragen bij Frans zijn nagelezen. Drie zinnen zijn verbeterd, zodat er precies één goed antwoord is.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2691
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/frans-onderbouw.vragen.js",
+      "toetslab/banken/frans-bovenbouw.vragen.js"
+    ]
   }
 ]
