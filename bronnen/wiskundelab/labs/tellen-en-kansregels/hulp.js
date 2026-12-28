@@ -153,7 +153,7 @@ const HULP={
     snap:`<p>Een goede melder kan toch vaak <b>vals alarm</b> geven. Dat gebeurt als het echte gevaar zeldzaam is.</p><div data-uh-anim="tk-melder"></div><p>Reken daarom met aantallen. Tel eerst alle meldingen. Kijk dan pas welk deel terecht is.</p>`,
     meer:`<p>In een formule is de regel van Bayes: P(Z | M) = P(M | Z) × P(Z) : P(M). Hier is Z ziek en M een melding.</p><p>Je ziet dat <b>P(Z)</b> meetelt: hoe vaak de ziekte voorkomt. Doet iemand een tweede, onafhankelijke test, dan begin je niet meer bij 1% maar bij 15,4%. Daarom helpt een tweede test zoveel.</p>`},
   'voortbrengend':{
-    snap:`<p>Bij machten tel je exponenten op als je vermenigvuldigt. Dat is precies wat je doet met <b>aantallen fruit</b>.</p><div data-uh-anim="tk-menu"></div>`,
+    snap:`<p>Bij machten tel je exponenten op als je vermenigvuldigt. Dat is precies wat je doet met <b>aantallen fruit</b>.</p><div data-uh-anim="tk-menu"></div><p>De exponent telt dus de stukken fruit. Het getal ervoor telt op hoeveel manieren dat kan.</p>`,
     meer:`<p>Mag je van een soort <b>onbeperkt</b> pakken, dan staat er 1 + x + x² + x³ + … Die oneindige som schrijf je korter als 1 : (1 − x).</p><p>Zo wordt een telprobleem een som met functies. Voor drie soorten zonder maximum is het getal voor xⁿ gelijk aan (n + 2) nCr 2.</p>`},
   'fout-volgorde':{geen:'fout en goed staan naast elkaar; de animatie staat bij Combinaties'},
   'fout-dubbel':{geen:'fout en goed staan naast elkaar; de animatie staat bij Somregel'},
