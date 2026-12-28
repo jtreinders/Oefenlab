@@ -15222,6 +15222,27 @@
     ]
   },
   {
+    "id": "oefentoetsen-biologie-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen biologie nagekeken",
+    "omschrijving": "Alle vragen bij biologie zijn nagelezen en nagerekend. Enkele antwoorden zijn verbeterd en onduidelijke vragen zijn ook op papier te maken.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2686
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/bloedgroepen.vragen.js",
+      "toetslab/banken/ecosystemen.vragen.js",
+      "toetslab/banken/hart-en-bloeddruk.vragen.js"
+    ]
+  },
+  {
     "id": "trillingen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Trillingen",

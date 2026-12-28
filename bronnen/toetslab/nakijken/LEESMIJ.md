@@ -21,7 +21,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | natuurkunde (22 vaste banken, 668 vragen) | nagekeken 24-12-2026 | #2272; twijfelpunten in #2273 |
 | scheikunde (37 vaste banken, 1414 vragen) | nagekeken 27-12-2026 | #2526; twijfelpunten uit #2525 verwerkt 27-12-2026 |
 | wiskunde (26 vaste banken) | nagekeken 28-12-2026 | #2684 |
-| biologie | nog niet | |
+| biologie (27 vaste banken) | nagekeken 28-12-2026 | #2686 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -69,3 +69,11 @@ Herstel fouten dáár, niet in de bank.
   deel je), Imaginaire getallen ima1, Complexe getallen com1, Vergelijkingen met complexe oplossingen com8.
 - **Schrijfwijze:** = alleen als het precies uitkomt, anders ≈ met het gevraagde aantal decimalen; bedragen met
   centen; grote getallen met spaties; btw alleen 9% en 21%.
+
+## Wat bij biologie is hersteld
+- **Vakinhoud:** Ademhaling en verbranding v10 (een kaars gaat uit bij te weinig zuurstof, niet bij geen zuurstof);
+  Bloedgroepen bg20 (de moeder maakt anti-D, niet het kind); Eiwitten in de cel eic13 (cholesterol is een vetachtige
+  stof, geen vet); Voortplanting vpa71 (afmeting met "ongeveer").
+- **Afronding:** Hart en bloeddruk hbd14, Haarvaten hv23 en Nieren ni22 keurden een goed afgerond antwoord af.
+- **Op papier te begrijpen:** Ecosystemen ec16, ec25, ec26 en ec27 steunden op het lab of op een andere vraag;
+  Voeding en vertering g5 vroeg om te klikken; Ademhaling en verbranding f3 verwees naar "je boek".

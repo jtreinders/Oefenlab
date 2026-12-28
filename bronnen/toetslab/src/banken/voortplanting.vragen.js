@@ -157,7 +157,7 @@ TOETSLAB.add({
  {id:'vpa63',rtti:'T1',ld:'zwangerschap',type:'mc',fig:PLACENTA,q:'Welk deel beschermt het kind tegen stoten?',opts:nrOpts(2,[1,4,3]),a:0,uitleg:'Het vruchtwater (2). Het kind drijft erin, zoals in een waterkussen.'},
 
  /* ---------- bevalling in beeld ---------- */
- {id:'vpa71',rtti:'T1',ld:'geboorte',type:'mc',familie:'vp-fase',fig:FASE1,q:'Welke fase van de bevalling zie je?',opts:['ontsluiting','uitdrijving','nageboorte','innesteling'],a:0,uitleg:'De baarmoedermond gaat open tot ruim 10 cm: de ontsluiting.'},
+ {id:'vpa71',rtti:'T1',ld:'geboorte',type:'mc',familie:'vp-fase',fig:FASE1,q:'Welke fase van de bevalling zie je?',opts:['ontsluiting','uitdrijving','nageboorte','innesteling'],a:0,uitleg:'De baarmoedermond gaat open tot ongeveer 10 cm: de ontsluiting.'},
  {id:'vpa72',rtti:'T1',ld:'geboorte',type:'mc',familie:'vp-fase',fig:FASE2,q:'Welke fase van de bevalling zie je?',opts:['uitdrijving','ontsluiting','nageboorte','innesteling'],a:0,uitleg:'Het kind wordt naar buiten geduwd: eerst het hoofd, dan de schouders. Dat is de uitdrijving.'},
  {id:'vpa73',rtti:'T1',ld:'geboorte',type:'mc',familie:'vp-fase',fig:FASE3,q:'Welke fase van de bevalling zie je?',opts:['nageboorte','uitdrijving','ontsluiting','innesteling'],a:0,uitleg:'Na het kind laat de placenta los en komt naar buiten: de nageboorte.'},
  {id:'vpa74',rtti:'T1',ld:'geboorte',type:'mc',fig:FASE1,q:'Welk nummer is de baarmoedermond?',opts:nrOpts(2,[1,3]),a:0,uitleg:'De baarmoedermond (2) zit onderaan de baarmoeder. Bij de ontsluiting gaat hij wijd open. 1 is vruchtwater, 3 de vagina.'},
