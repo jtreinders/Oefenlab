@@ -44,7 +44,7 @@ TOETSLAB.add({
  /* ---------- reagens ---------- */
  {id:'ad15',rtti:'T1',ld:'reagens',type:'mc',q:'Je wilt van propeen propaan-1-ol maken. Welk reagens kies je?',opts:['BH₃, daarna H₂O₂ en OH⁻','H₂O met een beetje H₂SO₄','HBr','H₂ met Pt'],a:0,ftag:{1:'markovnikov'},uitleg:'Je hebt de OH aan het eind-C nodig: anti-Markovnikov, dus hydroboratie-oxidatie.'},
  {id:'ad16',rtti:'T1',ld:'reagens',type:'mc',q:'Je wilt van but-1-een 2-broombutaan maken. Welk reagens kies je?',opts:['HBr','Br₂','BH₃, daarna H₂O₂','H₂ met Pd'],a:0,uitleg:'HBr addeert volgens Markovnikov: Br aan C2.'},
- {id:'ad17',rtti:'T1',ld:'reagens',type:'mc',q:'Hoe toon je in het lab aan dat een stof een C=C-binding heeft?',opts:['Broomwater ontkleurt: Br₂ addeert aan de dubbele binding.','Je laat de stof verbranden.','Je voegt water toe en meet de pH.','Je voegt BH₃ toe en kijkt of het gaat bruisen.'],a:0,uitleg:'Bruin broomwater wordt kleurloos omdat Br₂ wordt verbruikt.'},
+ {id:'ad17',rtti:'T1',ld:'reagens',type:'mc',q:'Hoe toon je met een proef aan dat een stof een C=C-binding heeft?',opts:['Broomwater ontkleurt: Br₂ addeert aan de dubbele binding.','Je laat de stof verbranden.','Je voegt water toe en meet de pH.','Je voegt BH₃ toe en kijkt of het gaat bruisen.'],a:0,uitleg:'Bruin broomwater wordt kleurloos omdat Br₂ wordt verbruikt.'},
  ]
 });
 })();

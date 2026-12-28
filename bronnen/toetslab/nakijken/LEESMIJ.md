@@ -27,7 +27,11 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #2689 |
 | Duits (2 vaste banken) | nagekeken 28-12-2026 | #2690 |
 | Frans (3 vaste banken) | nagekeken 28-12-2026 | #2691 |
-| de rest | nog niet | |
+| hoger onderwijs (7 vaste banken) | nagekeken 28-12-2026 | #2692 |
+| maatschappijleer (2 vaste banken) | nagekeken 28-12-2026 | #2692 |
+| Engels (1 vaste bank) | nagekeken 28-12-2026, geen fouten | #2692 |
+| natuurkunde, 3 banken van na #2272 (Drijven en vloeistofdruk, Energie en vermogen, Warmte) | nagekeken 28-12-2026, geen fouten | #2692 |
+| de 30 techniekbanken uit #2671 | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
 eigen modeltests in `bronnen/toetslab/tests/`. Die zijn niet vraag voor vraag gelezen.
@@ -113,3 +117,9 @@ Alle rekenvragen kloppen.
 - **Vakinhoud:** Onderbouw fr26 en fr27: voor een bijvoeglijk naamwoord vóór het zelfstandig naamwoord wordt des
   meestal de; de zinnen gebruiken nu les.
 - **Twee goede antwoorden:** Bovenbouw fb17: "le téléphone sonne" kon ook; de zin staat nu duidelijk in het verleden.
+
+## Wat bij hoger onderwijs is hersteld
+Alle rekenvragen en antwoorden kloppen. Alleen Additie ad17 verwees naar "het lab".
+
+## Wat bij maatschappijleer is hersteld
+Politiek en democratie pd42: de uitleg noemde elke bestuurslaag gekozen, maar een dijkgraaf wordt benoemd.
