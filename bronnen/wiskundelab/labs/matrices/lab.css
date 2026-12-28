@@ -7,3 +7,4 @@
 .vlakrooster{stroke:#b9c6e6;stroke-width:1.5}
 .m-gebied{fill:#f4b03c;fill-opacity:.35;stroke:none}.m-gebied2{fill:#b3261e;fill-opacity:.2;stroke:none}
 .m-fig{fill:var(--green);fill-opacity:.35;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round}.m-fig0{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
+.schuif{grid-template-columns:6.4em minmax(0,1fr) 3.4em}.schuif b{font-size:1rem;font-style:normal}

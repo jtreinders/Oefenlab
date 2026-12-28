@@ -44,6 +44,7 @@
 .voorbeeld-stap h3:focus{outline:2px solid var(--vak);outline-offset:3px}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/niveau.js"></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
@@ -100,9 +101,10 @@ const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catc
 const zonderTags=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'');
 
 /* ---------- niveau ---------- */
-let NV=lees('niveau','gt');
+const {Niveau}=window;
+let NV=Niveau.start(K.NIVEAUS,lees('niveau','gt'));
 $('#niv').innerHTML=K.NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===NV?'selected':''}>${n.naam}</option>`).join('');
-$('#niv').onchange=e=>{NV=e.target.value;bewaar('niveau',NV);R=null;Q=null;VQ=null;voorbeeldStap=0;zoekterm='';render();};
+$('#niv').onchange=e=>{NV=e.target.value;bewaar('niveau',NV);Niveau.bewaar(K.NIVEAUS,NV);R=null;Q=null;VQ=null;voorbeeldStap=0;zoekterm='';render();};
 const BN=()=>K.BINAS[K.niveau(NV).binas];
 const TABELLEN=()=>K.BINAS_TABELLEN[K.niveau(NV).binas];
 

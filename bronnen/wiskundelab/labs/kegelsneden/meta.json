@@ -1,0 +1,9 @@
+{
+ "titel": "Kegelsneden",
+ "paginatitel": "Kegelsneden – parabool, ellips en hyperbool",
+ "ondertitel": "parabool, ellips en hyperbool",
+ "beschrijving": "Herken een parabool, ellips en hyperbool aan de vergelijking. Bereken brandpunten, asymptoten en raaklijnen en werk met een parameter t.",
+ "beeldnaam": "De kromme",
+ "delen": ["meetvlak"],
+ "scripts": ["uitlegbeeld.js"]
+}

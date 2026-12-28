@@ -3,7 +3,8 @@ import { M, IDS, WINTERS, GASPRIJS, START, SPAAR, nieuw, gas, binnen, koop, teru
 const $ = s => document.querySelector(s), nl = x => Math.round(x).toLocaleString('nl-NL').replace(/\./g,'\u00a0'), eur = x => '€ ' + nl(x);
 const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hv = false, S, fase = 'kies', cam = false, lens = [250, 330], gezien = {}, hand = null, stil = false, W = null, sneeuw = 0;
-try { hv = localStorage.getItem('warmhuis-niveau') === 'hv'; } catch (e) {}
+const NIVEAUS = [{ id: 'vmbo', naam: 'vmbo' }, { id: 'hv', naam: 'havo/vwo' }];
+try { hv = window.Niveau.start(NIVEAUS, localStorage.getItem('warmhuis-niveau')) === 'hv'; } catch (e) {}
 const lek = i => S.heeft[i] ? M[i].gas * .15 : M[i].gas;
 
 /* ---------- tekening ---------- */
@@ -104,7 +105,7 @@ function tik(t) {
   let v = ''; for (const q of vlok) { q[1] += dt * (W ? 120 : 26) * q[2] / 2.5; q[0] += Math.sin(q[3] + q[1] / 30) * dt * 16; if (q[1] > 456 || (q[0] > 112 && q[0] < 648 && q[1] > 52 + Math.abs(q[0] - 380) * .582)) { q[1] = -8; q[0] = Math.random() * 760; } v += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${q[2].toFixed(1)}"/>`; } $('#vlokken').innerHTML = v;
 }
 $('#stil').onclick = e => { stil = !stil; e.target.textContent = stil ? 'Verder' : 'Pauze'; e.target.setAttribute('aria-pressed', stil); document.body.classList.toggle('stil', stil); };
-document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { hv = b.dataset.n === 'hv'; try { localStorage.setItem('warmhuis-niveau', b.dataset.n); } catch (e) {} begin(); });
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { hv = b.dataset.n === 'hv'; window.Niveau.bewaar(NIVEAUS, b.dataset.n); try { localStorage.setItem('warmhuis-niveau', b.dataset.n); } catch (e) {} begin(); });
 function begin() { S = nieuw(); fase = 'kies'; cam = false; W = null; hand = null; gezien = {}; sneeuw = 0; DB.hoe = null; $('#uitslag').hidden = true; document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.n === 'hv') === hv)); $('#hvuitleg').hidden = !hv; teken(); paneel(); zin(`<b>Waar lekt de warmte?</b> Pak de warmtecamera en zoek de lekken. ${hv ? 'Doe je twee grote klussen in één jaar, dan krijg je dubbel subsidie.' : 'Sleep daarna isolatie naar het huis.'}`); }
 $('#utabel').innerHTML = IDS.filter(i => M[i].u).map(i => `<tr><th scope="row">${M[i].kort}</th>${M[i].u.map(v => `<td>${String(v).replace('.', ',')}</td>`).join('')}</tr>`).join('');
 begin(); requestAnimationFrame(tik);

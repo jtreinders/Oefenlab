@@ -18,9 +18,11 @@ const komma = x => String(x).replace('.', ',');
 const minder = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- niveau ---------- */
-let NIVEAU = lees('niveau', 'havo');
+const { Niveau } = window;
+const NIVEAUS = [{ id: 'vmbo', naam: 'vmbo' }, { id: 'havo', naam: 'havo', extra: 'bindingsenergie, reactievergelijkingen en fusie op aarde' }, { id: 'vwo', naam: 'vwo', extra: 'bindingsenergie, reactievergelijkingen en fusie op aarde; alleen vwo: de energie berekenen uit het massaverschil' }];
+let NIVEAU = Niveau.start(NIVEAUS, lees('niveau', null));
 const vwo = () => NIVEAU === 'vwo';
-function zetNiveau(n) { NIVEAU = n; bewaar('niveau', n); document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === n))); R = null; Q = null; U = 0; render(); }
+function zetNiveau(n) { NIVEAU = n; bewaar('niveau', n); Niveau.bewaar(NIVEAUS, n); Niveau.regel(NIVEAUS, n); document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === n))); R = null; Q = null; U = 0; render(); }
 document.querySelectorAll('[data-niveau]').forEach(b => b.onclick = () => zetNiveau(b.dataset.niveau));
 
 /* ---------- het beeld ---------- */
@@ -287,7 +289,7 @@ function renderUitleg() {
   const w = L[U];
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${U + 1} van ${L.length}<span class="wdots">${L.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < U ? 'done' : ''} ${i === U ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${w.t}${Niveau.label(NIVEAUS, NIVEAU, n => w.niv.includes(n))}</h3><p>${w.p}</p></div>
     ${UitlegHulp.html(w.id, HULP, { titel: w.t, laatste: U === L.length - 1 })}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>`;
   const ga = i => { U = i; bewaar('uitleg', U); renderUitleg(); };
@@ -322,7 +324,7 @@ function renderOefen() {
     <p class="hand">Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder.${NIVEAU === 'vmbo' ? '' : ' Getallen mag je typen als 1,2e-3 of 1,2·10^-3.'}</p>
     <ol class="path">${L.map((l, nr) => { const p = PROG[sleutel(l.id)] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : nr + 1}</span>
-      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.titel}${Niveau.label(NIVEAUS, NIVEAU, n => l.niv.includes(n))}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -421,6 +423,7 @@ function renderResultaat() {
 }
 
 document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === NIVEAU)));
+Niveau.regel(NIVEAUS, NIVEAU);
 const start = { '#uitleg': 'uitleg', '#oefenen': 'oefen', '#oefen': 'oefen' }[location.hash];
 if (start) { TAB = start; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === start))); }
 if (terugNaar) { const i = stappen().findIndex(s => s.id === terugNaar); if (i >= 0) { U = i; TAB = 'uitleg'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'uitleg'))); } }
