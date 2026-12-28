@@ -1,6 +1,6 @@
-import { proeven, getal } from './elektronica-proeven.mjs';
-import { circuit, detail, graph, phasor, neutralPhasor } from './elektronica-beeld.mjs';
-import { vragen, vraagvolgorde, rekenvragen } from './elektronica-vragen.mjs';
+import { proeven, getal } from './elektronica-proeven.js';
+import { circuit, detail, graph, phasor, neutralPhasor } from './elektronica-beeld.js';
+import { vragen, vraagvolgorde, rekenvragen } from './elektronica-vragen.js';
 
 const $ = id => document.getElementById(id);
 const clock = window.OefenlabAnimatie;

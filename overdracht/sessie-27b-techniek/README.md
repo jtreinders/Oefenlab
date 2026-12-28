@@ -39,6 +39,8 @@ De uitgangsstatus volgt uit de [actualisatie van sessie 27](../sessie-22-technie
 
 ## Regressie en resterend uit #2181
 
+Op de productiehosting krijgen browsermodules met extensie `.mjs` het MIME-type `application/octet-stream`. De interne modules van deze route gebruiken daarom `.js`, dat als `application/javascript` wordt geleverd. De HTML-routes en deeplinks zijn gelijk gebleven.
+
 - Na bijwerken met `main` zijn 36 gerichte Node-tests geslaagd, inclusief Stroomnet, Schakelingen berekenen, de doorsnede van het relais en de stroomanimaties.
 - De drie gegenereerde Schakelingenlab-uitvoerbestanden stemmen byte voor byte overeen met de bouw uit bron. De reeds gemergde relaisdoorsnede en de pauzeknop op het opdrachtenoverzicht staan ook in de bouwbronnen, zodat herbouw die verbeteringen behoudt.
 - De nieuwe Chromium-suite doorliep alle dertien proeven, uitlegstappen en oefenrondes op 1280 en 390 px. De bestaande Stroomnet-suite slaagde ook op 320 px en met geblokkeerde lokale opslag.
