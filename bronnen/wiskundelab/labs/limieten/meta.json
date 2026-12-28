@@ -1,0 +1,11 @@
+{
+ "titel": "Limieten en reeksen",
+ "paginatitel": "Limieten en reeksen – van 0/0 tot Taylor",
+ "ondertitel": "van steeds dichterbij naar een oneindige som",
+ "beschrijving": "Bereken limieten en asymptoten, onderzoek of een oneindige reeks convergeert, en benader een functie met een machtreeks van Taylor of Maclaurin.",
+ "beeldnaam": "De grafiek met de limiet of de reeks",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
+}

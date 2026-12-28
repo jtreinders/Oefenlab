@@ -15278,6 +15278,40 @@
     ]
   },
   {
+    "id": "duits-bovenbouw-alles",
+    "publicatiedatum": null,
+    "titel": "Duits: twaalf grammaticalabs voor de bovenbouw, met oefentoets",
+    "omschrijving": "Oefen de verleden tijd, würde en hätte, alle naamvallen, het bijvoeglijk naamwoord en vergelijken. Alle twaalf onderdelen staan ook samen in één lab, met een oefentoets van 47 vragen en Zo leer je dit.",
+    "vak": "duits",
+    "lab": "duits/grammatica/bovenbouw.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2732
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/bovenbouw.html",
+      "duits/grammatica/praeteritum-regelmatig.html",
+      "duits/grammatica/praeteritum-modaal.html",
+      "duits/grammatica/sterke-werkwoorden-vormen.html",
+      "duits/grammatica/wuerde-haette.html",
+      "duits/grammatica/naamval-kiezen.html",
+      "duits/grammatica/dieser-jeder-welcher.html",
+      "duits/grammatica/mein-kein-naamvallen.html",
+      "duits/grammatica/genitiv.html",
+      "duits/grammatica/bijvoeglijk-na-der.html",
+      "duits/grammatica/bijvoeglijk-na-ein.html",
+      "duits/grammatica/vergelijken.html",
+      "duits/grammatica/welk-voorzetsel.html",
+      "toetslab/banken/duits-bovenbouw.vragen.js",
+      "leren/labs.js",
+      "img/duits-bovenbouw.jpg"
+    ]
+  },
+  {
     "id": "duits-spelling-getallen",
     "publicatiedatum": null,
     "titel": "Duits: getallen, klok, vraagwoorden en meer",
@@ -16145,6 +16179,106 @@
     "bewijsbestanden": [
       "natuurkunde/radioactief-verval/app.js",
       "geschiedenis/lab.js"
+    ]
+  },
+  {
+    "id": "steekproef-en-toetsen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Steekproef en toetsen",
+    "omschrijving": "Nieuw bij wiskunde: Steekproef en toetsen. Trek steekproeven en kijk hoe vaak een betrouwbaarheidsinterval klopt, vergelijk groepen, toets een hypothese en onderzoek een verband met correlatie en regressie. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/steekproef-en-toetsen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2730
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/steekproef-en-toetsen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "rente-en-beleggen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rente en beleggen",
+    "omschrijving": "Nieuw bij wiskunde: Rente en beleggen. Vergelijk enkelvoudige rente met rente op rente, schrijf een bus af, reken terug naar percentage en looptijd en ontdek hoe je de prijs van een optie berekent. Met oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/rente-en-beleggen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2730
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rente-en-beleggen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "rijen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rijen en sommen",
+    "omschrijving": "Nieuw bij wiskunde voor de bovenbouw van havo en vwo: Rijen en sommen. Je ziet hoe een rij groeit, stelt formules op en telt een hele rij in één keer op. Er is ook een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/rijen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rijen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "limieten-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Limieten en reeksen",
+    "omschrijving": "Nieuw bij wiskunde, bij Verdieping: Limieten en reeksen. Je ziet wat er gebeurt als x steeds dichter bij een punt komt en rekent limieten uit. Voor hbo en wo zijn er ook oneindige sommen en benaderingen met Taylor. Er is een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/limieten.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/limieten.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "differentiaalvergelijkingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Differentiaalvergelijkingen",
+    "omschrijving": "Nieuw bij wiskunde, bij Verdieping: Differentiaalvergelijkingen. Je volgt een richtingsveld, zoekt het evenwicht en benadert een oplossing in kleine stappen. Voor hbo en wo los je ze ook echt op. Er is een oefentoets.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/differentiaalvergelijkingen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2737
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/differentiaalvergelijkingen.html",
+      "onderdelen.js"
     ]
   },
   {

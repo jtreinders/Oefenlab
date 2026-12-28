@@ -1,0 +1,3 @@
+.puntvak{display:block;margin:12px 0}.puntvak span{display:block;font-weight:700;margin-bottom:6px}
+.puntvak textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid var(--ol-line);border-radius:12px;background:#fff;color:var(--ol-ink);resize:vertical}
+.puntvak textarea:focus-visible{outline:3px solid var(--vak);outline-offset:2px}

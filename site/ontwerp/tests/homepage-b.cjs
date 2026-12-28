@@ -193,7 +193,7 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#results').innerText(),/Geen resultaten/);
     await reset();
   });
-  const DEKT = {vmbo:['vmbo','beide'],havo:['havo','havo/vwo','beide'],vwo:['vwo','havo/vwo','beide'],mbo:['mbo'],hoger:['hoger'],geen:['geen']};
+  const DEKT = {vmbo:['vmbo','vmbo/vwo','beide'],havo:['havo','havo/vwo','beide'],vwo:['vwo','havo/vwo','vmbo/vwo','beide'],mbo:['mbo'],hoger:['hoger'],geen:['geen']};
   const matches = (item, school, bouw) =>
     (school === 'all' || DEKT[school].includes(item.schooltype) || (school === 'mbo' && item.mbo === true) || (school === 'hoger' && item.hogeronderwijs === true)) &&
     (bouw === 'all' || item.bouw === bouw || (['onderbouw','bovenbouw'].includes(bouw) && item.bouw === 'beide'));
@@ -243,7 +243,7 @@ function contrast(foreground, background) {
     assert.deepEqual(details,{missing:false,unclassified:true,deliberate:false,unknownSchool:0,unknownBouw:'',invalid:false});
     await reset();
     // Besluit JT 10-12-2026: een label per niveau, bouw alleen als die beperkt, alleen nog "In ontwikkeling".
-    const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],beide:['Alle niveaus'],mbo:['Mbo'],hoger:['Hoger onderwijs']};
+    const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],'vmbo/vwo':['Vmbo','Vwo'],beide:['Alle niveaus'],mbo:['Mbo'],hoger:['Hoger onderwijs']};
     const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw'};
     const kwaliteitLabels={ontwikkeling:'In ontwikkeling'};
     for(const item of opHome(catalog)){
