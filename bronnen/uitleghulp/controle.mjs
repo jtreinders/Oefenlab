@@ -449,6 +449,7 @@ const LABS = [
   walk('Medische beeldvorming', 'medische-beeldvorming/index.html', 'medische-beeldvorming/uitleghulp.js', 'medische-beeldvorming/uitleg.js'),
   walk('Sensoren en automaten', 'sensoren-en-automaten/index.html', 'sensoren-en-automaten/uitleghulp.js', 'sensoren-en-automaten/uitleg.js'),
   walk('Luchtdruk', 'luchtdruk/index.html', 'luchtdruk/uitleghulp.js', 'luchtdruk/uitleg.js'),
+  walk('Energiebronnen en opslag', 'energiebronnen/index.html', 'energiebronnen/uitleghulp.js', 'energiebronnen/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),

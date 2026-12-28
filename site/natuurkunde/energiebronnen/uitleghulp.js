@@ -1,0 +1,35 @@
+/* Hulpteksten bij Uitleg van Energiebronnen en opslag (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). */
+import './hulpbeelden.js';
+const beeld = n => `<div data-uh-anim="${n}"></div>`;
+export const HULP = {
+  'bronnen': { snap: `<p>Een pot met snoep raakt leeg als je steeds pakt. Een kraan niet: er komt steeds nieuw water. Fossiel is de pot. Hernieuwbaar is de kraan.</p>${beeld('eb-pot')}`,
+    meer: '<p>Ook fossiele brandstof groeit aan, maar dat duurt miljoenen jaren. Wij gebruiken het veel sneller op. Hout zit er tussenin. Het is alleen hernieuwbaar als je net zoveel bomen plant als je kapt.</p>' },
+  'centrale': { snap: `<p>Denk aan een fluitketel met een molentje voor de tuit. De stoom blaast het molentje rond. In een centrale is dat molentje zo groot als een vrachtwagen.</p>${beeld('eb-ketel')}`,
+    meer: '<p>In een moderne gascentrale draait het hete verbrandingsgas zelf ook een turbine rond. Met de warmte die overblijft, maakt hij daarna nog stoom. Daardoor is het rendement hoger dan bij kolen.</p>' },
+  'kern': { snap: `<p>Zie het als dezelfde waterkoker op een andere kookplaat. Wat eronder zit, is anders. Wat erna komt, blijft gelijk.</p>${beeld('eb-kookplaat')}`,
+    meer: '<p>Uit 1 kg uraan-235 kan ongeveer 80 miljoen MJ komen. Uit 1 kg steenkool ongeveer 30 MJ. Meer over splijten staat bij <a href="../kernsplijting-kernfusie/index.html">Kernsplijting en kernfusie</a>.</p>' },
+  'draaien': { snap: `<p>Draai een magneet rond bij een spoel en er gaat een lampje branden. Het maakt niet uit wie er draait: je been, de wind of vallend water.</p>${beeld('eb-dynamo')}`,
+    meer: '<p>Waarom ontstaat er spanning als een magneet draait? Dat zie je bij <a href="../magnetismelab/index.html">Magnetisme</a>.</p>' },
+  'zon': { snap: `<p>Licht geeft een lading een schop omhoog. Daarna kan hij door de draad terug naar beneden. Onderweg laat hij een lampje branden.</p>${beeld('eb-schop')}`,
+    meer: '<p>Waarom lukt dat alleen in een halfgeleider? Dat zie je bij <a href="../energiebanden/index.html">Energiebanden en halfgeleiders</a> (vwo).</p>' },
+  'brandstof': { snap: `<p>Reken met één stuk tegelijk. Eén blok hout maakt één pan warm. Met drie blokken doe je dat drie keer.</p>${beeld('eb-hout')}`,
+    meer: '<p>Niet alle warmte komt waar je hem wilt. Bij een open haard gaat veel warmte door de schoorsteen naar buiten. Het <b>rendement</b> vertelt welk deel nuttig is.</p>' },
+  'co2': { snap: `<p>Een windturbine geeft één keer CO₂, bij het bouwen. Een kolencentrale doet dat elke dag weer. Na een tijd is het verschil enorm.</p>${beeld('eb-wolkjes')}`,
+    meer: '<p>De getallen zijn middenwaarden uit heel veel onderzoeken. Voor één zonnepaneel kan het hoger of lager zijn. Dat hangt af van de fabriek en van hoeveel zon er schijnt.</p>' },
+  'dag': { snap: `<p>Een regenton doet hetzelfde. Als het regent, loopt hij vol. Als het droog is, geef je er de planten water mee.</p>${beeld('eb-ton')}`,
+    meer: '<p>Je kunt ook je verbruik verschuiven. Zet de wasmachine aan als de zon schijnt. Dan heb je minder opslag nodig.</p>' },
+  'capaciteit': { snap: `<p>Zie de accu als een bak water en de stroom als een kraan. Bij een grote straal is de bak eerder leeg. De bak wordt niet kleiner.</p>${beeld('eb-bak')}`,
+    meer: '<p>Een oude accu heeft minder capaciteit dan een nieuwe. Ook in de kou levert een accu minder. Bij een heel grote stroom is hij nog iets eerder leeg dan je uitrekent.</p>' },
+  'wattuur': { snap: `<p>Laat evenveel ballen vallen, maar van een twee keer zo hoge plank. Elke bal geeft twee keer zoveel energie. De spanning is de hoogte van de plank. De capaciteit is het aantal ballen.</p>${beeld('eb-plank')}`,
+    meer: '<p>Op een powerbank staat vaak 10 000 mAh. Dat geldt bij 3,7 V, de spanning van de cel binnenin. Je telefoon krijgt 5 V of meer. Daarom kun je er minder mAh uit halen dan erop staat.</p>' },
+  'waterstof': { snap: `<p>Wissel euro’s om naar vreemd geld en weer terug. Bij elke keer wisselen betaal je kosten. Je eindigt met minder.</p>${beeld('eb-wissel')}`,
+    meer: '<p>Waarom doe je het dan toch? In grote tanks of ondergrondse holtes kun je waterstof maandenlang bewaren. Voor zoveel energie zijn accu’s veel te duur en te zwaar.</p>' },
+  'dichtheid': { snap: `<p>Je wilt evenveel energie meenemen in een koffer. Met benzine is de koffer licht. Met accu’s kun je hem bijna niet tillen.</p>${beeld('eb-koffer')}`,
+    meer: '<p>Een elektromotor zet ongeveer 90 % van de energie om in beweging. Een benzinemotor ongeveer 25 %. Daardoor is het verschil in de praktijk kleiner. Kijk bij Vrij proberen naar <i>Een auto vol energie</i>.</p>' },
+  'liter': { snap: `<p>Een kilogram veren en een kilogram stenen wegen evenveel. De zak met veren is veel groter. Waterstof lijkt op de veren.</p>${beeld('eb-veren')}`,
+    meer: '<p>In een auto zit waterstof onder een druk van 700 bar. De tank moet daarom heel sterk zijn. Zo’n tank weegt veel meer dan de waterstof die erin zit.</p>' },
+  'stuwmeer': { snap: `<p>Til een emmer water naar zolder. Dat kost jou energie. Laat je hem zakken, dan kan hij iets anders optillen of ronddraaien.</p>${beeld('eb-emmer')}`,
+    meer: '<p>Er is veel water nodig. Een gezin gebruikt ongeveer 7 kWh per dag. Daarvoor moet ruim 21 ton water 120 m omlaag. Dat is meer dan honderd badkuipen.</p>' },
+  'kiezen': { snap: `<p>Een voetbalteam met alleen keepers wint niet. Je hebt verschillende spelers nodig. De een kan wat de ander niet kan.</p>${beeld('eb-team')}`,
+    meer: '<p>Probeer zelf een heel land van stroom te voorzien bij <a href="../../aardrijkskunde/energietransitie/index.html">Energietransitie</a>.</p>' }
+};
