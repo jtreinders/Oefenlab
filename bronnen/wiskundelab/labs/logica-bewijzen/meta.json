@@ -1,0 +1,7 @@
+{
+ "titel": "Logica, verzamelingen en bewijzen",
+ "ondertitel": "redeneren zonder gaten",
+ "beschrijving": "Werk met waarheidstabellen en Venndiagrammen. Bouw daarna zelf bewijzen: direct, uit het ongerijmde en met inductie. Tot en met Hilberts hotel en Cantor.",
+ "beeldnaam": "Het beeld bij de redenering",
+ "scripts": ["uitlegbeeld.js"]
+}

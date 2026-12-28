@@ -1,0 +1,12 @@
+.prompt .big{font-size:clamp(1.25rem,3vw,1.85rem)}
+.choice{flex:1 1 210px}
+.l-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.l-in label{font-weight:700;min-width:6.5em}
+.l-in input{flex:1 1 10em;min-width:0;width:100%;min-height:48px;font-size:1.25rem;padding:4px 10px;border:2px solid var(--ol-veldrand,#6b7a90);border-radius:10px;background:var(--paper,#fff);box-sizing:border-box}
+.l-in input[aria-invalid="true"]{border-style:dashed}
+.toetsen .chipbtn{min-width:44px;min-height:44px;font-size:1.1rem}
+.chipbtn[data-vb]{min-height:44px}
+.v-geb{cursor:pointer;outline:none}
+.v-geb:focus-visible .v-ring{stroke:var(--ink);stroke-width:3.5}
+.l-tel{overflow-wrap:anywhere}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}}
