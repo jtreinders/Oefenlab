@@ -2041,6 +2041,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Energiebronnen en opslag", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg de energie van bron naar stopcontact, laat een accu leeglopen en vergelijk CO₂ per kWh.", zoektekst: "Energiebronnen en opslag: kolencentrale, gascentrale, kerncentrale, waterkracht, windturbine, zonnepaneel, brandstofcel, generator, turbine, fossiel, hernieuwbaar, duurzaam, CO₂, verbrandingswarmte, capaciteit, ampère-uur, Ah, mAh, wattuur, Wh, accu, batterij, thuisaccu, waterstof, elektrolyse, energiedichtheid, stuwmeer. Vmbo, havo en vwo.",
+    plaatje: "img/energiebronnen.jpg",
+    bestand: "natuurkunde/energiebronnen/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Elektriciteit in huis", schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Laat de stroom uitvallen in een huis. Ontdek wat de automaat en de aardlekschakelaar doen.", zoektekst: "Zet apparaten aan in een huis met drie groepen en zie wanneer de groepsautomaat, zekering of aardlekschakelaar uitschakelt. Over overbelasting, kortsluiting, lekstroom, aarddraad, randaarde, fasedraad, nuldraad, dubbele isolatie en de meterkast.",

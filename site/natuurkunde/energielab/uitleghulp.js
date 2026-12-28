@@ -75,6 +75,7 @@ export const HULP = {
 <div data-uh-anim="ev-betz"></div>`
   },
   vervolg: [
+    { naar: '../energiebronnen/index.html', tekst: 'Energiebronnen en opslag', waarom: 'Vergelijk bronnen, accu’s en waterstof.' },
     { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Zie hoe de energie van de centrale bij jou thuis komt.' },
     { naar: '../../techniek/duurzame-energielab/index.html', tekst: 'Zonnepanelen, wind en waterstof', waarom: 'Zie hoe je zelf stroom opwekt en opslaat.' }
   ]
