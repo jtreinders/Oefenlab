@@ -1,0 +1,65 @@
+/* Niveau — één niveaukeuze voor alle labs (besluit JT 28-12-2026, zie LABSTIJL.md §4a).
+
+   De leerling kiest één keer. De browser onthoudt dat in localStorage (oefenlab_niveau) en elk volgend lab opent daarop.
+   Volgorde bij het openen: ?niveau= in de link, dan de keuze op de site, dan de laatste keuze in dit lab, dan het eerste (laagste) niveau.
+
+   Gebruik (gewoon script of `import '../gedeeld/niveau.js'`). LIJST is de lijst niveaus van het lab, van laag naar hoog:
+     const LIJST = [{id: 'vmbo', naam: 'vmbo'}, {id: 'hv', naam: 'havo/vwo', extra: 'brekingsindex en de wet van Snellius'}];
+     let NIV = Niveau.start(LIJST, eigenKeuze);   // eigenKeuze: het id dat dit lab zelf bewaarde, of null
+     Niveau.bewaar(LIJST, NIV);                   // na een klik op een niveauknop
+     Niveau.regel(LIJST, NIV);                    // zet of ververst de regel "Extra op havo/vwo: …" onder de kop
+     Niveau.label(LIJST, NIV, id => boolean);     // label bij een stap of oefening; de functie zegt of hij op dat niveau voorkomt
+   Een samengevoegd niveau houdt zijn oude ids in `ook`, zodat links en voortgang blijven werken: {id: 'havo', naam: 'havo/vwo', ook: ['vwo']}.
+   Het naamveld bepaalt bij welk schooltype een niveau hoort; met `soort: ['gt']` geef je dat zelf op. */
+(function () {
+  const SLEUTEL = 'oefenlab_niveau';
+  const VMBO = ['basis', 'kader', 'gt'];
+  function soorten(n) {
+    if (n.soort) return n.soort;
+    const t = String(n.naam).toLowerCase(), uit = [];
+    if (/klas ?1|onderbouw/.test(t)) uit.push('klas12');
+    if (/basis|\bbb\b|\bb\/k/.test(t)) uit.push('basis');
+    if (/kader|\bkb\b|\bb\/k/.test(t)) uit.push('kader');
+    if (/\b(gl|tl|gt)\b/.test(t)) uit.push('gt');
+    if (/vmbo/.test(t) && !uit.length) uit.push(...VMBO);
+    if (/havo/.test(t)) uit.push('havo');
+    if (/vwo/.test(t)) uit.push('vwo');
+    if (/mbo/.test(t.replace(/vmbo/g, ''))) uit.push('mbo');
+    if (/hbo|\bwo\b/.test(t)) uit.push('hbo');
+    return uit;
+  }
+  function gekozen() {
+    try { const x = JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; }
+  }
+  const vind = (lijst, id) => lijst.find(n => n.id === id || (n.ook || []).includes(id));
+  function start(lijst, eigen) {
+    let link = null;
+    try { link = new URLSearchParams(location.search).get('niveau'); } catch (e) { /* geen link */ }
+    const site = gekozen(), past = lijst.filter(n => soorten(n).some(s => site.includes(s)));
+    const eigenN = vind(lijst, eigen);
+    return (vind(lijst, link) || (past.includes(eigenN) ? eigenN : past[0]) || eigenN || lijst[0]).id;
+  }
+  /* Kiest een leerling "havo/vwo" nadat hij eerder "vwo" koos, dan blijft de site vwo onthouden. */
+  function bewaar(lijst, id) {
+    const n = vind(lijst, id), nieuw = n ? soorten(n) : [];
+    if (!nieuw.length) return;
+    const oud = gekozen();
+    if (oud.length && oud.every(s => nieuw.includes(s))) return;
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(nieuw)); } catch (e) { /* zonder opslag werkt het lab ook */ }
+  }
+  function regel(lijst, id, kop = document.querySelector('header.top')) {
+    if (!kop) return;
+    let p = document.getElementById('nivextra');
+    if (!p) { p = document.createElement('p'); p.id = 'nivextra'; p.className = 'nivextra'; kop.after(p); }
+    const n = vind(lijst, id);
+    p.hidden = !n?.extra;
+    p.textContent = '';
+    if (n?.extra) { const b = document.createElement('b'); b.textContent = `Extra op ${n.naam}: `; p.append(b, n.extra.replace(/\.?$/, '.')); }
+  }
+  function label(lijst, id, heeft) {
+    const i = lijst.findIndex(n => heeft(n.id));
+    if (i < 1 || !vind(lijst, id)) return '';
+    return ` <span class="nivlabel">${i === lijst.length - 1 ? '' : 'vanaf '}${lijst[i].naam}</span>`;
+  }
+  window.Niveau = {start, bewaar, regel, label, soorten, gekozen};
+})();
