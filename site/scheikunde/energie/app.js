@@ -88,7 +88,7 @@ function speel() {
     const q = Math.min(1, t), pt = baan.getPointAtLength(q * L);
     bal.setAttribute('cx', pt.x); bal.setAttribute('cy', pt.y);
     fase.textContent = pt.x < 160 ? 'bindingen verbreken: energie nodig' : pt.x < 184 ? 'geactiveerde toestand' : q < 1 ? 'nieuwe bindingen vormen: energie komt vrij' : (exo() ? 'klaar: er is energie vrijgekomen (ΔE < 0)' : 'klaar: er is energie opgenomen (ΔE > 0)');
-    if (q < 1) anim = requestAnimationFrame(stap);
+    if (q < 1) anim = requestAnimationFrame(stap); else window.OefenlabAfspeel?.klaar('#vspeel,#speel');
   };
   anim = requestAnimationFrame(stap);
 }

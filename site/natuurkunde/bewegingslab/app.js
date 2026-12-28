@@ -66,7 +66,7 @@ function speel() {
     const oud = P.t; P.t = Math.min(P.T, P.t + (nu - laatst) / 1000 * P.tempo); laatst = nu;
     if (toonFlitsen && P.fl.some(f => f > oud + 1e-9 && f <= P.t + 1e-9)) flitsTot = nu + 110;
     teken_(nu);
-    if (P.t >= P.T) { stopSpel(); setTimeout(() => teken_(), 160); return; }
+    if (P.t >= P.T) { stopSpel(); window.OefenlabAfspeel?.klaar('#vgo'); setTimeout(() => teken_(), 160); return; }
     raf = requestAnimationFrame(stapje);
   };
   raf = requestAnimationFrame(stapje);

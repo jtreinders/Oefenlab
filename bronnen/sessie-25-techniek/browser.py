@@ -52,7 +52,7 @@ with sync_playwright() as pw:
         def open_lab(route,onderdeel):
             page.goto(f"{args.url}/techniek/{route}#{onderdeel}/vrij")
             expect(page.locator("#module")).to_have_value(onderdeel)
-            expect(page.locator("#play")).to_have_text("Speel af")
+            expect(page.locator("#play")).to_have_text("Afspelen")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(breedte,onderdeel)
             page.locator("#reset").click()
 

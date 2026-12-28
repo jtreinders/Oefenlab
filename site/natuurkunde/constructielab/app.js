@@ -268,7 +268,7 @@ function frame(nu) {
     if (S.scene === 'balk' && balkNu !== null && balkNu !== balkDoel) { const v = balkDoel - balkNu; balkNu = Math.abs(v) < .3 ? balkDoel : balkNu + v * Math.min(1, dt * 7); opnieuw = true; }
     if (S.rijden) {
       S.pos += dt * 3; opnieuw = true;
-      if (S.pos >= OVERSPANNING) { S.pos = OVERSPANNING; S.rijden = false; }
+      if (S.pos >= OVERSPANNING) { S.pos = OVERSPANNING; S.rijden = false; window.OefenlabAfspeel?.klaar('#vRij'); }
       const r = $('#vPos'); if (r) { r.value = S.pos; $('#vPosw').textContent = nl(S.pos) + ' m'; }
     }
     if (opnieuw) teken();
