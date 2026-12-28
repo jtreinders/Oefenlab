@@ -53,6 +53,7 @@ export const klimaatlessen = [
       R('temp2', 'Temperatuur tweede inlaat', '°C', 14, 8, 34), R('rh2', 'Vochtigheid tweede inlaat', '%', 55, 15, 99),
       R('fractie', 'Aandeel tweede luchtstroom (droge massa)', '%', 40, 0, 100)],
     overlays: ['Diagram', 'Procesdoorsnede'],
+    stapIds: ['psy-toestand', 'psy-dauwpunt', 'psy-mengen', 'psy-rekenmodel'],
     steps: [
       ['Lees een luchttoestand', 'De horizontale as toont drogeboltemperatuur. De verticale as toont gram water per kg droge lucht. De gebogen lijnen geven relatieve luchtvochtigheid. Absolute vochtigheid is gram waterdamp per m³ vochtige lucht.', .5, 'Diagram'],
       ['Koelen tot het dauwpunt', 'Eerst blijft het vochtgehalte gelijk. Bij verzadiging condenseert water en daalt het vochtgehalte mee met de temperatuur. De warmtebalans telt de enthalpie van het afgetapte condensaat mee.', 1.5, 'Diagram', {proces:'Koelen en ontvochtigen', temp:24, rh:65, stap:55}],
@@ -75,6 +76,7 @@ export const klimaatlessen = [
       R('oppervlak', 'Temperatuur aan het oppervlak', '°C', 14, 2, 32),
       R('vent', 'Toevoer van drogere lucht (badkamer)', '%', 0, 0, 100, 5)],
     overlays: ['Doorsnede'],
+    stapIds: ['cond-grens', 'cond-badkamer', 'cond-marge'],
     steps: [
       ['Zoek de grens', 'Lucht bij een koud oppervlak koelt af. Bij het dauwpunt is de lucht verzadigd. Onder het dauwpunt kan vloeibaar water ontstaan.', .2],
       ['Badkamer verversen', 'Deze proef mengt vochtige binnenlucht met even warme toevoerlucht van 40% relatieve vochtigheid. Bij 100% toevoer tellen beide luchtstromen even zwaar mee. Het getal stelt geen ventilatievoud voor.', .6, 'Doorsnede', {voorbeeld:'Badkamer'}],
@@ -99,6 +101,7 @@ export const klimaatlessen = [
     inputs: [R('toeren', 'Toerental', 'omw/min', 1500, 0, 2300, 50), R('filter', 'Filtervervuiling', '%', 20, 0, 100, 5),
       R('klep', 'Klepstand', '%', 100, 0, 100, 5)],
     overlays: ['Luchtkanaal', 'Rotorfront', 'Karakteristieken'],
+    stapIds: ['vko-lucht', 'vko-werkpunt', 'vko-relaties'],
     steps: [
       ['Volg de lucht', 'Gekromde schoepen geven lucht energie. Verderop zet de vorm van het kanaal een deel van de snelheid om in statische druk. Stof blijft bij het filter achter. Een volledig gesloten klep houdt de stroming tegen.', .3, 'Luchtkanaal'],
       ['Kies het werkpunt', 'Kun je met hetzelfde toerental meer lucht leveren na een filterwissel? Vergelijk het snijpunt tussen ventilator- en kanaalkromme.', .5, 'Karakteristieken'],
@@ -124,6 +127,7 @@ export const klimaatlessen = [
       R('wand','Oppervlaktetemperatuur','°C',45,5,85), R('lucht','Luchttemperatuur','°C',20,5,40),
       R('area','Effectief oppervlak','m²',.8,.1,3,.1), R('wind','Opgelegde luchtsnelheid','m/s',0,0,6,.1)],
     overlays: ['Doorsnede'],
+    stapIds: ['conv-natuurlijk', 'conv-gedwongen', 'conv-warmtestroom'],
     steps: [
       ['Natuurlijke stroming', 'Lucht wisselt warmte uit met het oppervlak. Daardoor verandert lokaal de dichtheid. Warme lucht stijgt in een koudere omgeving. Bij een kouder oppervlak zakt lucht.', .3, 'Doorsnede', {wind:0}],
       ['Gedwongen stroming', 'Een ventilator voert lucht sneller langs het metaal. Verhoog de snelheid en vergelijk h. De kleine pijlen aan het metaal geven warmteoverdracht aan.', .7, 'Doorsnede', {wind:3}],
@@ -149,6 +153,7 @@ export const klimaatlessen = [
       R('lift','Koude zijde boven T₀ (motor en wisselaar)','K',10,0,25), R('warmte','Warmtestroom aan de warme zijde','kW',12,1,25),
       R('prestatie','Prestatie t.o.v. omkeerbaar (motor en pomp)','%',65,40,100,5)],
     overlays: ['Energie en exergie'],
+    stapIds: ['ex-potentieel', 'ex-wisselaar', 'ex-machines'],
     steps: [
       ['Arbeidspotentieel', 'Een stroom warmte Q̇ bij temperatuur T heeft exergie Q̇(1 − T₀/T). T en T₀ staan in kelvin. Arbeid bestaat volledig uit exergie. Lees de dikte van de stromen in beide schema’s op dezelfde schaal af.', .3],
       ['Warmtewisselaar en entropie', 'Warmte verlaat een warm reservoir en komt bij een kouder reservoir. De som van de entropieveranderingen is Q̇/Tkoud − Q̇/Twarm. De exergievernietiging is die som maal T₀. De overdracht van energie is aan beide zijden even groot.', .6, 'Energie en exergie', {proces:'Warmtewisselaar'}],

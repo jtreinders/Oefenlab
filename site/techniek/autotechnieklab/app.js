@@ -4,6 +4,8 @@ import { draw, viewBox } from './beeld.js';
 import { graphs, simulation, spatialContext, number, readings, describe } from './meting.js';
 import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, decimalen } from './oefenmodel.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -410,6 +412,7 @@ function renderLesson() {
     <div class="wstep" id="staptekst" aria-live="polite">
       <p>Stap ${s.step + 1} van ${l.steps.length}</p><h3>${title}</h3><p>${body}</p>
     </div>
+    ${UitlegHulp.html(l.stapIds[s.step], HULP, { titel: title, laatste: s.step === l.steps.length - 1 })}
     <div class="acties"><button type="button" class="btn sec" id="vorige-stap"${s.step === 0 ? ' disabled' : ''}>← Vorige</button>
       <button type="button" class="btn" id="volgende-stap"${s.step === l.steps.length - 1 ? ' disabled' : ''}>Volgende →</button>
       <button type="button" class="btn sec" id="speel-uitleg"${reduced.matches ? ' hidden' : ''}>${running === 'lessen' ? 'Pauzeren' : 'Speel alle stappen af'}</button>
@@ -428,6 +431,12 @@ function renderLesson() {
       event.preventDefault();
       selectStep(clamp(i + (event.key === 'ArrowRight' ? 1 : -1), 0, l.steps.length - 1));
     };
+  });
+  UitlegHulp.koppel({ gaNaar: naarStap });
+  // wie hulp opent, leest: het automatisch afspelen stopt dan
+  work.querySelector('.uhulp')?.addEventListener('click', event => {
+    if (running !== 'lessen' || !event.target.closest('.uh-knop')) return;
+    stop();
   });
   $('#vorige-stap').onclick = () => selectStep(s.step - 1, '#vorige-stap');
   $('#volgende-stap').onclick = () => selectStep(s.step + 1, '#volgende-stap');
@@ -455,6 +464,14 @@ function renderLesson() {
     };
     job = clock.frame(advance);
   };
+}
+
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  const doel = ids.find(key => lessons[key].stapIds.includes(stapId));
+  if (!doel) return;
+  navigate(doel, 'uitleg');
+  selectStep(lessons[doel].stapIds.indexOf(stapId));
 }
 
 function selectStep(step, focus = null, automatic = false) {
@@ -544,4 +561,6 @@ if ('IntersectionObserver' in window) {
 }
 window.addEventListener('hashchange', readLocation);
 readLocation();
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);
 updateMotionPreference();

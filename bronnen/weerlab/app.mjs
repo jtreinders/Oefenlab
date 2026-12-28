@@ -5,8 +5,10 @@ import {tekenLandschap, sneeuwInfo} from './beeld/landschap.mjs';
 import {UITLEG, ONDERDELEN, IDEEEN, vochtWoord, warmteZin, statusTekst} from './didactiek/basis.mjs';
 
 import {tekenIllustratie, startProef} from './beeld/illustratie.mjs';
+import {HULP} from './uitleghulp.mjs';
 import {huidigeWerkvorm, zetWerkvorm, opWerkvorm} from './werkvorm.mjs';
 
+const {UitlegHulp} = window;
 const $ = s => document.querySelector(s);
 const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
 // De normale route laadt de nieuwe proefmodules niet.
@@ -98,6 +100,7 @@ function paneel(s, res) {
     p.innerHTML = `${infoBlok()}<h2>Waarom is het achter de berg droog?</h2>
       <ol class="ol-steps">${UITLEG.map((u, i) => `<li${i === st.stap ? ' aria-current="step"' : ''}>${u.tekst}</li>`).join('')}</ol>
       <p class="ol-muted">Stap ${st.stap + 1} van ${UITLEG.length}. De blauwe stippellijn in het landschap wijst aan waar het over gaat.</p>
+      ${UitlegHulp.html(UITLEG[st.stap].id, HULP, {titel: UITLEG[st.stap].titel, laatste})}
       <div class="ol-row">
         <button type="button" class="ol-btn-ghost" id="vorige"${st.stap === 0 ? ' disabled' : ''}>Vorige</button>
         ${laatste ? '<button type="button" class="ol-btn" id="zelf">Probeer het zelf</button>' : '<button type="button" class="ol-btn" id="volgende">Volgende stap</button>'}
@@ -159,5 +162,8 @@ if (proef) startProef(keuze => {
   st.berg = keuze.invoer.berghoogte; st.wind = keuze.invoer.wind;
   Object.assign(extraInvoer, {rvLand:50}, keuze.invoer); delete extraInvoer.berghoogte; delete extraInvoer.wind; render();
 }, render);
+UitlegHulp.koppel({gaNaar: id => { st.stap = UITLEG.findIndex(u => u.id === id); render(); }});
+const vervolg = proef ? -1 : UITLEG.findIndex(u => u.id === UitlegHulp.hervat());
+if (vervolg >= 0) { st.stap = vervolg; zetWerkvorm('uitleg'); }
 if (proef) startWaterkringloop(keuze => { Object.assign(st, keuze); render(); }, render);
 render();

@@ -98,6 +98,8 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APP='lenzenlab';
@@ -127,10 +129,12 @@ function pijl(x,y0,h,k,stip=false,dik=3.2){
   const xx=X(x),ya=Y(y0),yb=Y(y0+h),r=Math.sign(h)*-1;
   return `<g stroke="${k}" fill="${k}" stroke-linecap="round">${lijn(xx,ya,xx,yb+(r*-7),k,`stroke-width="${dik}" ${stip?'stroke-dasharray="5 4"':''}`)}<path d="M${f1(xx-6)} ${f1(yb+r*-9)} L${f1(xx)} ${f1(yb)} L${f1(xx+6)} ${f1(yb+r*-9)} Z" ${stip?'fill-opacity=".5"':''}/></g>`;
 }
-function lensVorm(type,hoog=6.5){
-  const t=Y(hoog),b=Y(-hoog),x=X(0);
-  if(type==='bol')return `<path d="M${x} ${t} Q${x+15} ${AY} ${x} ${b} Q${x-15} ${AY} ${x} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
-  return `<path d="M${x-9} ${t} L${x+9} ${t} Q${x+2} ${AY} ${x+9} ${b} L${x-9} ${b} Q${x-2} ${AY} ${x-9} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+/* De bolling hoort bij f: een twee keer zo kleine brandpuntsafstand geeft een twee keer zo bolle lens (1/f = (n-1)·2/R). */
+const bolling=f=>Math.max(5,Math.min(34,150/f));
+function lensVorm(type,hoog=6.5,f=10){
+  const t=Y(hoog),b=Y(-hoog),x=X(0),d=bolling(f);
+  if(type==='bol')return `<path d="M${x} ${t} Q${f1(x+d)} ${AY} ${x} ${b} Q${f1(x-d)} ${AY} ${x} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+  return `<path d="M${f1(x-2-d/2)} ${t} L${f1(x+2+d/2)} ${t} Q${f1(x+2-d/2)} ${AY} ${f1(x+2+d/2)} ${b} L${f1(x-2-d/2)} ${b} Q${f1(x-2+d/2)} ${AY} ${f1(x-2-d/2)} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
 }
 function letter(px,py,l){return `<g><circle cx="${f1(px)}" cy="${f1(py)}" r="13" fill="#fff" stroke="${VAK}" stroke-width="2.5"/><text x="${f1(px)}" y="${f1(py+5.5)}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}" class="mtxt">${l}</text></g>`;}
 function tekst(px,py,t,k=INK,anchor='middle',size=13,extra=''){return `<text x="${f1(px)}" y="${f1(py)}" text-anchor="${anchor}" font-size="${size}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
@@ -183,11 +187,11 @@ function tekenBeeld(){
     }
   }
   // lens
-  g+=B.lensVerborgen?`<rect x="${X(0)-22}" y="${Y(6.5)}" width="44" height="${13*SY}" rx="8" fill="#f1f5f9" stroke="${GRIJS}" stroke-width="1.5"/>${tekst(X(0),AY+10,'?',INK,'middle',34,'font-weight="700"')}`:lensVorm(B.lens);
+  g+=B.lensVerborgen?`<rect x="${X(0)-22}" y="${Y(6.5)}" width="44" height="${13*SY}" rx="8" fill="#f1f5f9" stroke="${GRIJS}" stroke-width="1.5"/>${tekst(X(0),AY+10,'?',INK,'middle',34,'font-weight="700"')}`:lensVorm(B.lens,6.5,B.practicum?10:B.f);
   // scherm (of fotochip / muur)
   if(s!=null&&v!=null){
     const naam=B.app==='camera'?'fotochip':B.app==='beamer'?'muur':'scherm';
-    g+=`<g class="sleep" data-sleep="scherm"><rect x="${X(s)-3}" y="${Y(8.6)}" width="8" height="${17.2*SY}" fill="#cbd5e1" stroke="${GRIJS}" stroke-width="1.2"/>${tekst(X(s)+2,Y(8.6)-6,naam,GRIJS)}</g>`;
+    g+=`<g class="sleep" data-sleep="scherm"><rect x="${X(s)-3}" y="${Y(8.6)}" width="8" height="${17.2*SY}" fill="#cbd5e1" stroke="${GRIJS}" stroke-width="1.2"/>${tekst(X(s)+2,Y(8.6)-(B.app==='camera'?14:6),naam,GRIJS)}</g>`;
     const vl=K.vlek(fS,v,s),hs=K.schermHoogte(v,s,h);
     if(fS>0&&v>B.f&&Math.abs(hs)<8.6){
       const blur=Math.min(vl*SY*0.6,14);
@@ -201,7 +205,7 @@ function tekenBeeld(){
   if(v!=null){
     g+=`<g class="sleep" data-sleep="voorwerp">${pijl(-v,0,h,INK,false,4)}<rect x="${X(-v)-12}" y="${Y(h)-6}" width="24" height="${h*SY+12}" fill="transparent"/></g>`;
     if(B.app!=='camera')g+=tekst(X(-v),AY+40,'voorwerp',INK);
-    if(B.app==='camera')g+=tekst(X(-v)+8,Y(h)+4,'voorwerp (ver weg)',INK,'start');
+    if(B.app==='camera')g+=tekst(X(-v)-6,Y(h)-10,'voorwerp (ver weg)',INK,'start');
   }
   // constructiestralen
   if(v!=null&&B.stralen&&!B.teken){
@@ -234,7 +238,7 @@ function tekenBeeld(){
   }
   // app-tekeningen
   if(B.app==='loep')g+=oogje(X(Math.min(XMAX()-6,B.f+12)),AY,'oog');
-  if(B.app==='camera'&&B.scherm!=null)g+=`<rect x="${X(-3)}" y="${Y(8.9)}" width="${X(B.scherm+2)-X(-3)}" height="${17.8*SY}" rx="10" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-3)+6,Y(8.9)-6,'camera',GRIJS,'start')}`;
+  if(B.app==='camera'&&B.scherm!=null)g+=`<rect x="${X(-3)}" y="${Y(8.9)}" width="${X(B.scherm+2)-X(-3)}" height="${17.8*SY}" rx="10" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst((X(-3)+X(B.scherm+2))/2,Y(-8.9)+18,'camera',GRIJS)}`;
   if(B.app==='beamer')g+=`<rect x="${X(-B.v-5)}" y="${Y(4)}" width="${X(2)-X(-B.v-5)}" height="${8*SY}" rx="8" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-B.v-5)+4,Y(4)-8,'beamer',GRIJS,'start')}<circle cx="${X(-B.v-3)}" cy="${AY}" r="7" fill="#fde68a" stroke="${GRIJS}"/>`;
   // letters bij Begrippen
   if(B.labels){
@@ -555,21 +559,21 @@ function legUit(){
    UITLEG: stap voor stap
    ===================================================================== */
 const WALK=[
-  {t:'Licht breekt bij een lens',p:'Een lens is een stuk glas met een gebogen kant. Licht dat erdoor gaat, verandert van richting: het <b>breekt</b>.',s:{lens:'bol',f:12,v:null}},
-  {t:'De bolle lens en het brandpunt',p:'Een <b>bolle lens</b> is in het midden dikker. Evenwijdige stralen komen samen in één punt: het <b>brandpunt F</b>. De afstand van de lens tot F is de <b>brandpuntsafstand f</b>.',s:{lens:'bol',f:12,v:null,waarden:false}},
-  {t:'De holle lens',p:'Een <b>holle lens</b> is in het midden dunner. Evenwijdige stralen <b>waaieren uit</b>: de lens is divergerend. Verleng je de stralen terug, dan komen ze uit het brandpunt vóór de lens.',s:{lens:'hol',f:12,v:null}},
-  {t:'Een beeld op het scherm',p:'Een lamp met een pijl is het <b>voorwerp</b>. Het licht uit de top komt achter de lens samen. Zet je daar een scherm, dan zie je een scherp <b>beeld</b>.',s:{lens:'bol',f:10,v:30,scherm:15,beeld:false}},
-  {t:'Drie bijzondere stralen',min:'kb',p:'Je kunt het beeld tekenen met drie stralen uit de top van het voorwerp: <b>evenwijdig</b> → na de lens door F; door het <b>optisch midden</b> → rechtdoor; <b>door F</b> → na de lens evenwijdig. Waar ze elkaar snijden, ligt de top van het beeld.',s:{lens:'bol',f:10,v:30,stralen:true,beeld:true,bundel:false}},
-  {t:'Verder dan 2F: kleiner',p:'Staat het voorwerp verder dan 2F, dan is het beeld <b>kleiner</b> en <b>omgekeerd</b>. Zo werkt een fototoestel.',s:{lens:'bol',f:10,v:35,stralen:true,beeld:true,bundel:false,F2:true}},
-  {t:'Tussen F en 2F: groter',p:'Staat het voorwerp tussen F en 2F, dan is het beeld <b>groter</b> en <b>omgekeerd</b>. Zo werkt een beamer. Precies op 2F is het beeld even groot.',s:{lens:'bol',f:10,v:15,stralen:true,beeld:true,bundel:false,F2:true}},
-  {t:'Binnen F: de loep',p:'Staat het voorwerp binnen F, dan komt er geen beeld op een scherm. Kijk je door de lens, dan zie je het voorwerp <b>groter</b> en <b>rechtop</b>. Dat beeld heet <b>virtueel</b>.',s:{lens:'bol',f:10,v:6,h:1.5,stralen:true,beeld:true,bundel:false,app:'loep'}},
-  {t:'Holle lens: altijd kleiner',min:'hv',p:'Bij een holle lens snijden alleen de <b>verlengden</b> van de stralen elkaar. Het beeld is altijd virtueel, kleiner en rechtop.',s:{lens:'hol',f:10,v:20,stralen:true,beeld:true,bundel:false}},
-  {t:'Vergroting',p:'De vergroting N zegt hoeveel keer zo groot het beeld is: <b>N = beeldgrootte : voorwerpsgrootte</b>. Dat geldt ook voor een foto en een poster, of een gebouw op een foto. Is het beeld kleiner, dan is N kleiner dan 1.',vgr:'poster'},
-  {t:'Vergroting: gebouw op een foto',p:'Een toren van 24 m staat op een foto 8 cm hoog. Maak eerst de eenheden gelijk: 24 m = 2400 cm. N = 8 : 2400 = 0,0033. Het beeld is veel kleiner.',vgr:'gebouw'},
-  {t:'De lenzenformule',min:'kb',p:'Voor een scherp beeld geldt <b>1/f = 1/v + 1/b</b>. Voorbeeld: f = 10 cm en v = 30 cm. Dan 1/b = 1/10 − 1/30 = 0,0667, dus b = 15 cm. De vergroting is ook <b>N = b : v</b> = 15 : 30 = 0,5.',s:{lens:'bol',f:10,v:30,scherm:15,stralen:true,beeld:true,bundel:false,waarden:true}},
-  {t:'Sterkte',min:'hv',p:'De sterkte van een lens is <b>S = 1/f</b>, met f in meter. De eenheid is dioptrie (dpt). Een bolle lens met f = 25 cm heeft S = 1/0,25 = +4 dpt. Een holle lens heeft een negatieve sterkte.',s:{lens:'bol',f:25,v:null,waarden:false}},
-  {t:'Het oog',p:'Het oog werkt als een camera: de ooglens maakt een beeld op het <b>netvlies</b>. Kijk je dichtbij, dan wordt de ooglens boller. Dat heet <b>accommoderen</b>.',oog:{oog:'normaal',afstand:K.NABIJ}},
-  {t:'Bijziend en verziend',p:'Bij een <b>bijziend</b> oog valt het beeld van iets ver weg vóór het netvlies. Een <b>holle</b> bril helpt. Bij een <b>verziend</b> oog valt het beeld van iets dichtbij achter het netvlies. Een <b>bolle</b> bril helpt.',oog:{oog:'bijziend',afstand:Infinity,bril:true}},
+  {id:'lz-breken',t:'Licht breekt bij een lens',p:'Een lens is een stuk glas met een gebogen kant. Licht dat erdoor gaat, verandert van richting: het <b>breekt</b>.',s:{lens:'bol',f:12,v:null}},
+  {id:'lz-bol',t:'De bolle lens en het brandpunt',p:'Een <b>bolle lens</b> is in het midden dikker. Evenwijdige stralen komen samen in één punt: het <b>brandpunt F</b>. De afstand van de lens tot F is de <b>brandpuntsafstand f</b>.',s:{lens:'bol',f:12,v:null,waarden:false}},
+  {id:'lz-hol',t:'De holle lens',p:'Een <b>holle lens</b> is in het midden dunner. Evenwijdige stralen <b>waaieren uit</b>: de lens is divergerend. Verleng je de stralen terug, dan komen ze uit het brandpunt vóór de lens.',s:{lens:'hol',f:12,v:null}},
+  {id:'lz-scherm',t:'Een beeld op het scherm',p:'Een lamp met een pijl is het <b>voorwerp</b>. Het licht uit de top komt achter de lens samen. Zet je daar een scherm, dan zie je een scherp <b>beeld</b>.',s:{lens:'bol',f:10,v:30,scherm:15,beeld:false}},
+  {id:'lz-stralen',t:'Drie bijzondere stralen',min:'kb',p:'Je kunt het beeld tekenen met drie stralen uit de top van het voorwerp: <b>evenwijdig</b> → na de lens door F; door het <b>optisch midden</b> → rechtdoor; <b>door F</b> → na de lens evenwijdig. Waar ze elkaar snijden, ligt de top van het beeld.',s:{lens:'bol',f:10,v:30,stralen:true,beeld:true,bundel:false}},
+  {id:'lz-ver',t:'Verder dan 2F: kleiner',p:'Staat het voorwerp verder dan 2F, dan is het beeld <b>kleiner</b> en <b>omgekeerd</b>. Zo werkt een fototoestel.',s:{lens:'bol',f:10,v:35,stralen:true,beeld:true,bundel:false,F2:true}},
+  {id:'lz-tussen',t:'Tussen F en 2F: groter',p:'Staat het voorwerp tussen F en 2F, dan is het beeld <b>groter</b> en <b>omgekeerd</b>. Zo werkt een beamer. Precies op 2F is het beeld even groot.',s:{lens:'bol',f:10,v:15,stralen:true,beeld:true,bundel:false,F2:true}},
+  {id:'lz-loep',t:'Binnen F: de loep',p:'Staat het voorwerp binnen F, dan komt er geen beeld op een scherm. Kijk je door de lens, dan zie je het voorwerp <b>groter</b> en <b>rechtop</b>. Dat beeld heet <b>virtueel</b>.',s:{lens:'bol',f:10,v:6,h:1.5,stralen:true,beeld:true,bundel:false,app:'loep'}},
+  {id:'lz-holbeeld',t:'Holle lens: altijd kleiner',min:'hv',p:'Bij een holle lens snijden alleen de <b>verlengden</b> van de stralen elkaar. Het beeld is altijd virtueel, kleiner en rechtop.',s:{lens:'hol',f:10,v:20,stralen:true,beeld:true,bundel:false}},
+  {id:'lz-vergroting',t:'Vergroting',p:'De vergroting N zegt hoeveel keer zo groot het beeld is: <b>N = beeldgrootte : voorwerpsgrootte</b>. Dat geldt ook voor een foto en een poster, of een gebouw op een foto. Is het beeld kleiner, dan is N kleiner dan 1.',vgr:'poster'},
+  {id:'lz-gebouw',t:'Vergroting: gebouw op een foto',p:'Een toren van 24 m staat op een foto 8 cm hoog. Maak eerst de eenheden gelijk: 24 m = 2400 cm. N = 8 : 2400 = 0,0033. Het beeld is veel kleiner.',vgr:'gebouw'},
+  {id:'lz-formule',t:'De lenzenformule',min:'kb',p:'Voor een scherp beeld geldt <b>1/f = 1/v + 1/b</b>. Voorbeeld: f = 10 cm en v = 30 cm. Dan 1/b = 1/10 − 1/30 = 0,0667, dus b = 15 cm. De vergroting is ook <b>N = b : v</b> = 15 : 30 = 0,5.',s:{lens:'bol',f:10,v:30,scherm:15,stralen:true,beeld:true,bundel:false,waarden:true}},
+  {id:'lz-sterkte',t:'Sterkte',min:'hv',p:'De sterkte van een lens is <b>S = 1/f</b>, met f in meter. De eenheid is dioptrie (dpt). Een bolle lens met f = 25 cm heeft S = 1/0,25 = +4 dpt. Een holle lens heeft een negatieve sterkte.',s:{lens:'bol',f:25,v:null,waarden:false}},
+  {id:'lz-oog',t:'Het oog',p:'Het oog werkt als een camera: de ooglens maakt een beeld op het <b>netvlies</b>. Kijk je dichtbij, dan wordt de ooglens boller. Dat heet <b>accommoderen</b>.',oog:{oog:'normaal',afstand:K.NABIJ}},
+  {id:'lz-bril',t:'Bijziend en verziend',p:'Bij een <b>bijziend</b> oog valt het beeld van iets ver weg vóór het netvlies. Een <b>holle</b> bril helpt. Bij een <b>verziend</b> oog valt het beeld van iets dichtbij achter het netvlies. Een <b>bolle</b> bril helpt.',oog:{oog:'bijziend',afstand:Infinity,bril:true}},
 ];
 let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
 const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
@@ -579,6 +583,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WS+1}. ${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:WS===L.length-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="status"><tr><td>Verder dan 2F</td><td>kleiner, omgekeerd (camera, oog)</td></tr><tr><td>Op 2F</td><td>even groot, omgekeerd</td></tr><tr><td>Tussen F en 2F</td><td>groter, omgekeerd (beamer)</td></tr><tr><td>Binnen F</td><td>groter, rechtop, virtueel (loep)</td></tr></table>
@@ -591,6 +596,8 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WS<walk().length-1){SPEEL=setTimeout(()=>{if(TAB!=='uitleg')return;WS++;toonStap();renderUitleg();door();},PAUZE?600000:6000);}};door();};
   toonStap();
 }
+UitlegHulp.koppel({gaNaar:id=>{const i=walk().findIndex(s=>s.id===id);if(i>=0){clearTimeout(SPEEL);WS=i;renderUitleg();}}});
+document.addEventListener('click',e=>{if(e.target.closest('.uh-knop'))clearTimeout(SPEEL);});
 function toonStap(){
   const w=walk()[WS];
   if(w.oog)zetBeeld({oog:w.oog.oog,afstand:w.oog.afstand,bril:!!w.oog.bril});
@@ -730,6 +737,8 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 if(zoek.has('selftest'))window.__lenzen={Q:()=>Q,B:()=>B};
+const terugNaar=UitlegHulp.hervat();
+if(terugNaar){const i=walk().findIndex(s=>s.id===terugNaar);if(i>=0){WS=i;TAB='uitleg';}}
 nivKnoppen();pauzeKnop();
 document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
 render();

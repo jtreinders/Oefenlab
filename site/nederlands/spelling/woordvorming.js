@@ -1,5 +1,8 @@
 // Lab "Woordvorming" (leerjaar 2): morfemen, samenstelling en afleiding, voor- en achtervoegsels. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/woordvorming.js';
+
 export default {
+  hulp: HULP,
   titel: 'Woordvorming',
   regels: {
     samenstelling: 'Een <b>samenstelling</b> bestaat uit twee (of meer) woorden die ook los kunnen staan: <i>zon + bril = zonnebril</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Knip het woord in stukjes met een eigen betekenis.', 'Kunnen alle stukjes ook los als woord staan? Dan is het een samenstelling.', 'Zit er een stukje bij dat niet los kan staan, zoals <i>on-</i>, <i>ver-</i>, <i>-heid</i> of <i>-baar</i>? Dan is het een afleiding.', 'Bij een samenstelling bepaalt het laatste deel wat het is.'],
     letop: ['Soms komt er een tussenletter in een samenstelling: <i>zon<b>ne</b>bril, boek<b>en</b>kast, dorp<b>s</b>plein</i>. Die tussenletter maakt van een samenstelling geen afleiding.', 'Een woord kan allebei zijn: <i>voetbalschoen</i> is een samenstelling, <i>onvriendelijkheid</i> een afleiding met drie voegsels.'],
     voorbeelden: [
-      { zin: 'Ik draag een [zonnebril].', tekst: 'Samenstelling: zon + bril. Het is een soort bril.' },
-      { zin: 'Wat een [schoonheid]!', tekst: 'Afleiding met het achtervoegsel <i>-heid</i>. Het woord wordt een zelfstandig naamwoord.' },
-      { zin: 'Die handtekening is [onecht].', tekst: 'Afleiding met het voorvoegsel <i>on-</i>. Het betekent: niet echt.' }
+      { id: 'vb-zonnebril', zin: 'Ik draag een [zonnebril].', tekst: 'Samenstelling: zon + bril. Het is een soort bril.' },
+      { id: 'vb-schoonheid', zin: 'Wat een [schoonheid]!', tekst: 'Afleiding met het achtervoegsel <i>-heid</i>. Het woord wordt een zelfstandig naamwoord.' },
+      { id: 'vb-onecht', zin: 'Die handtekening is [onecht].', tekst: 'Afleiding met het voorvoegsel <i>on-</i>. Het betekent: niet echt.' }
     ]
   },
   stappen: [

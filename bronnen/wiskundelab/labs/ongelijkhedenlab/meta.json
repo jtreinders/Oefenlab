@@ -3,5 +3,9 @@
  "paginatitel": "Ongelijkheden – lineair en kwadratisch",
  "ondertitel": "lineair, kwadratisch en met grafieken",
  "beschrijving": "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
- "beeldnaam": "De grafiek"
+ "beeldnaam": "De grafiek",
+ "scripts": [
+  "uitlegbeeld.js",
+  "uitlegrooster.js"
+ ]
 }

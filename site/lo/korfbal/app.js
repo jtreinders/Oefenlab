@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, ARM, verdedigd, balUit, sanctie, vrijeLijnen, kleurNaam, geslacht, geslachtNaam, paalVan, puntVan} from './regels.js';
 import {modules, kaarten, vragen, rondes} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -80,7 +81,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren korfbal vanaf het begin: het veld met twee vakken, vier dames en vier heren, vakwissel, speeltijd en uitworp, bal uit (de lijn is uit), niet lopen met de bal, niet alleen spelen, niet uit handen slaan, verdedigd schieten (de vier voorwaarden, dame tegen dame en heer tegen heer), de paal en de schotklok, spelhervatting, vrije worp, strafworp en kaarten, en eenvoudig samenspelen (schutter, aangever, rebounder, doorloopbal, voor- en achterverdedigen).</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen met een Uitleg in stappen en een leerpad van twee rondes (${Object.values(vragen).flat().length} vragen). In Vrij proberen: bal uit, staat de schutter verdedigd, welke straf volgt, en passlijnen.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen, regelende taken). Conceptkerndoel 43A beweegthema doelspelen (SLO 2025, nog niet vastgesteld).</p>
-  <p><strong>Spelregels.</strong> Volgens de IKF/KNKV-spelregels (geldig vanaf 1 september 2024). Bij de jeugd (4Korfbal: 4 tegen 4 in één vak, lagere paal, 10-secondenregel) gelden andere regels; die staan hier niet. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de IKF/KNKV-spelregels (geldig vanaf 1 september 2024). Bij de jeugd (4Korfbal: 4 tegen 4 in één vak, lagere paal, 10-secondenregel) gelden andere regels; die staan hier niet. Uitleg en vragen zijn op 27 december 2026 door een AI-assistent naast de officiële spelregels gelegd.</p>
   <p><strong>Tactiek.</strong> Korfbal staat (nog) niet in Tactiek bij teamsporten: de gevonden bronnen over opstellingen (4-0, 3-1, 2-2) en verdedigingssystemen zijn te dun om er net zo'n onderdeel van te maken als bij de andere sporten. De basis staat in onderdeel 5.</p>
   <p><strong>Modelgrenzen.</strong> Het bord rekent een armlengte als 1 meter. Of een verdediger actief verdedigt en de schutter aankijkt, kies je zelf; dat ziet het bord niet. Een passlijn is vrij als geen tegenstander binnen 1 meter van de rechte lijn staat. D en H bij een speler betekenen dame en heer.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien.</p>
@@ -89,7 +90,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'korfbal', naam: 'Korfbal', store: 'lokorfbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
+  sportId: 'korfbal', naam: 'Korfbal', store: 'lokorfbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
   stap: 1, balMarge: 2, zoomAltijd: true, spelerMarge: SPELER_MARGE,
   versier: actors => ({geslacht: geslachtVan(actors)}),
   rustbord: {stand: {A1: [.66, .28], A2: [.68, .74], A3: [.62, .55], A4: [.86, .6], B1: [.69, .32], B2: [.71, .71], B3: [.655, .55], B4: [.85, .56]}},

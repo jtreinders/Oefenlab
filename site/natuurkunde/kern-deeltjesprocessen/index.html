@@ -92,6 +92,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import { tekenKernOpbouw, tekenProces, kernOpbouw } from './procesbeeld.js';
 import '../../gedeeld/uitleghulp.js';
 import { HULP } from './uitleghulp.js';
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
@@ -324,23 +325,44 @@ function tekenDetector() {
   if (verb) tekst('?', pts.at(-1)[0] + 14, pts.at(-1)[1], { grootte: 22, kleur: K.vak });
 }
 /* ---------- lineaire versneller ---------- */
+/* Lineaire versneller. In een buis is de snelheid constant, in de spleet versnelt het deeltje eenparig.
+   De snelheid per buis volgt uit de energie (relativistisch), dus een snel elektron krijgt bijna even lange buizen.
+   De tijd in elke buis is gelijk; de spleten zijn vergroot getekend. */
+function linacPlan(g, U, n, w) {
+  const E0 = g.m * M.c * M.c, v = k => { const y = 1 + (k + 0.6) * M.e * U / E0; return Math.sqrt(1 - 1 / (y * y)); };
+  const sp = Math.min(34, w * 0.42 / n), som = Array.from({ length: n + 1 }, (_, k) => v(k)).reduce((a, b) => a + b, 0), schaal = (w - sp * n) / som, TB = 0.9;
+  const delen = []; let x = 0, t = 0;
+  for (let k = 0; k <= n; k++) {
+    const L = v(k) * schaal, u0 = L / TB; delen.push({ soort: 'buis', k, x, L, t, duur: TB, u0, u1: u0 }); x += L; t += TB;
+    if (k < n) { const u1 = v(k + 1) * schaal / TB, duur = 2 * sp / (u0 + u1); delen.push({ soort: 'spleet', k, x, L: sp, t, duur, u0, u1 }); x += sp; t += duur; }
+  }
+  return { delen, duur: t, sp, traag: v(n) / v(0) < 1.15 };
+}
+function linacOp(plan, t) {
+  const tt = Math.max(0, Math.min(plan.duur, t)), d = plan.delen.findLast(d => tt >= d.t), s = Math.min(d.duur, tt - d.t), a = (d.u1 - d.u0) / d.duur;
+  return { deel: d, x: d.x + d.u0 * s + a * s * s / 2, u: d.u0 + a * s, spleten: d.k, fase: d.soort === 'spleet' ? d.k : s < d.duur / 2 ? d.k - 1 : d.k };
+}
 function tekenLinac() {
-  const g = M.GELADEN[S.id], n = S.n, x0 = 30, w = W - 60, y = H * 0.42, t = S.tijd || 0;
-  const v = k => Math.sqrt(k + 0.6), som = Array.from({ length: n + 1 }, (_, k) => v(k)).reduce((a, b) => a + b, 0), sp = 14, schaal = (w - sp * n) / som;
-  let x = x0; const buizen = [];
-  for (let k = 0; k <= n; k++) { const L = v(k) * schaal; buizen.push([x, L]); x += L + sp; }
-  const T = 1.4, fase = Math.floor(t / (T / 2)) % 2, tot = n * T / 2 + 0.6, p = Math.min(1, t / tot);
-  if (p < 1 && !S.stil) DIRTY = true;
-  buizen.forEach(([bx, L], k) => { ctx.fillStyle = '#e5e7eb'; rrect(bx, y - 18, L, 36, 6); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke(); const plus = ((k + fase) % 2 === 0) === (g.q > 0); tekst(plus ? '+' : '−', bx + L / 2, y - 24, { uitlijn: 'center', grootte: 16, kleur: plus ? K.rood : K.blauw }); });
-  // positie: per buis even lang (halve periode)
-  const kNu = Math.min(n, Math.floor(p * (n + 0.999))), f = p * (n + 0.999) - kNu, [bx, L] = buizen[kNu], px = bx + L * Math.min(1, f);
-  bol(px, y, 6, g.q > 0 ? '#fca5a5' : '#93c5fd'); tekst(g.s, px, y + 34, { uitlijn: 'center', grootte: 13 });
-  const E = M.ekNaSpanning(M.e, S.U, kNu);
+  const g = M.GELADEN[S.id], n = S.n, x0 = 30, w = W - 60, y = H * 0.42, plan = linacPlan(g, S.U, n, w), nu = linacOp(plan, S.tijd || 0), klaar = (S.tijd || 0) >= plan.duur;
+  if (!klaar && !S.stil) DIRTY = true;
+  const teken = k => ((k + nu.fase + 100) % 2 === 0) === (g.q > 0), buizen = plan.delen.filter(d => d.soort === 'buis');
+  // het veld staat in elke spleet, van plus naar min
+  plan.delen.filter(d => d.soort === 'spleet').forEach(d => {
+    const actief = nu.deel === d, r = teken(d.k) ? 1 : -1, a = x0 + d.x + 2, b = a + d.L - 4, kl = actief ? '#b45309' : '#e7c9a5';
+    [-12, 0, 12].forEach(dy => { lijn([[a, y + dy], [b, y + dy]], kl, actief ? 1.8 : 1.2); const t = r > 0 ? b : a; if (d.L > 10) lijn([[t - r * 5, y + dy - 3.5], [t, y + dy], [t - r * 5, y + dy + 3.5]], kl, actief ? 1.8 : 1.2); });
+  });
+  buizen.forEach(d => { ctx.fillStyle = '#e5e7eb'; rrect(x0 + d.x, y - 18, d.L, 36, 6); ctx.fill(); ctx.strokeStyle = K.ink; ctx.lineWidth = 1.2; ctx.stroke(); const plus = teken(d.k); tekst(plus ? '+' : '−', x0 + d.x + d.L / 2, y - 24, { uitlijn: 'center', grootte: 16, kleur: plus ? K.rood : K.blauw }); });
+  const px = x0 + nu.x, inSpleet = nu.deel.soort === 'spleet' && !klaar;
+  bol(px, y, 6, g.q > 0 ? '#fca5a5' : '#93c5fd');
+  if (inSpleet) pijl(px + 7, y, px + 41, y, K.vak, 'F');
+  tekst(g.s, px, y + 34, { uitlijn: 'center', grootte: 13 });
+  const kNu = nu.spleten, E = M.ekNaSpanning(M.e, S.U, kNu);
   tekst(`${g.n} · ${fmt(S.U / 1000, 3)} kV per spleet · ${n} spleten`, 10, 24, { grootte: 14, kleur: K.vak });
+  tekst(inSpleet ? 'in de spleet: het veld duwt, het deeltje versnelt' : 'in de buis: geen veld, de snelheid blijft gelijk', W / 2, y + 60, { uitlijn: 'center', grootte: 13, kleur: inSpleet ? K.vak : K.soft });
+  tekst(plan.traag ? 'bijna de lichtsnelheid: de buizen worden nauwelijks langer' : 'de buizen worden langer: het deeltje gaat steeds sneller', W / 2, y + 80, { uitlijn: 'center', grootte: 12, vet: false });
   tekst(`na ${kNu} spleten: E<sub>k</sub> = ${kNu} × ${fmt(S.U / 1000, 3)} keV = ${fmt(kNu * S.U / 1000, 3)} keV`, 10, H - 40, { grootte: 13 });
   const vk = kNu ? M.vKlassiek(E, g.m) : 0;
   tekst(`klassiek: v = ${kNu ? fmt(vk, 3) + ' m/s' + (vk > M.c ? ' > c ?!' : '') : '0'}`, 10, H - 18, { grootte: 13, kleur: vk > M.c ? K.rood : K.ink });
-  tekst('de buizen worden langer: het deeltje gaat steeds sneller', W / 2, y + 62, { uitlijn: 'center', grootte: 12, vet: false });
 }
 /* ---------- kosmische straling ---------- */
 function tekenShower() {
@@ -393,6 +415,9 @@ function tekenCurve() {
   M.CURVE.forEach(([a, e_]) => bol(A.X(a), A.Y(e_), 2.4, K.blauw, K.blauw));
   const top = M.CURVE.reduce((m, x) => x[1] > m[1] ? x : m);
   tekst(`top: ${top[2]} (${fmt(top[1], 3)} MeV)`, A.X(top[0]) + 6, A.Y(top[1]) - 10, { grootte: 12, achter: true });
+  if (S.k && !S.verberg && !S.pijl) { const bb = M.bindingsenergie(S.k), t = S.tijd || 0, e_ = bb.perN * kernOpbouw(bb.Z, bb.A, t).f;   // de kern wordt opgebouwd, de stip stijgt mee
+    lijn([[A.X(bb.A), A.Y(0)], [A.X(bb.A), A.Y(e_)]], K.vak, 1.4, [4, 4]); if (e_ < bb.perN - 0.01) bol(A.X(bb.A), A.Y(e_), 6, K.vak);
+    tekenKernOpbouw(ctx, { x: A.X(28), y: A.Y(bb.perN < 5 ? 6.6 : 5.9), w: A.X(222) - A.X(28), h: A.Y(0.4) - A.Y(bb.perN < 5 ? 6.6 : 5.9) }, bb, t, { tekst, fmt, K }); if (e_ < bb.perN - 0.01) return; }
   if (S.k) { const bb = M.bindingsenergie(S.k), verb = S.verberg && S.stil; bol(A.X(bb.A), A.Y(bb.perN), 6, K.vak); tekst(verb ? `${S.k}: ?` : `${S.k}: ${fmt(bb.perN, 3)} MeV`, A.X(bb.A) + (bb.A > 180 ? -10 : 10), A.Y(bb.perN) + 22, { uitlijn: bb.A > 180 ? 'right' : 'left', grootte: 13, kleur: K.vak, achter: true }); }
   if (S.pijl === 'fusie' || S.pijl === 'beide') { pijl(A.X(2.5), A.Y(1.4), A.X(4), A.Y(6.9), K.rood, 'fusie', 2.5); }
   if (S.pijl === 'splijting' || S.pijl === 'beide') { pijl(A.X(236), A.Y(7.55), A.X(118), A.Y(8.45), K.rood, 'splijting', 2.5); }
@@ -401,20 +426,25 @@ function tekenCurve() {
 /* ---------- behoudswetten ---------- */
 function tekenBehoud() {
   const L = S.L, R = S.R.concat(S.mis ? ['?'] : []), alle = L.concat(['→'], R), verb = S.verberg && S.stil;
-  const kolW = Math.min(64, (W - 120) / (alle.length + 2)), x0 = 110, yv = 46;
+  const kolW = Math.min(64, (W - 120) / (alle.length + 2)), x0 = 110, yv = 46, rh = H < 360 ? 25 : 30;
   alle.forEach((id, i) => tekst(id === '→' ? '→' : id === '?' ? '?' : M.sym(id), x0 + kolW * (i + 0.5), yv, { uitlijn: 'center', grootte: 20, kleur: id === '?' ? K.vak : K.ink }));
   const rijen = S.tabel ? [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>'], ['m', 'massa (MeV/c²)']] : [['Q', 'lading'], ['B', 'baryongetal'], ['Le', 'L<sub>e</sub>'], ['Lm', 'L<sub>μ</sub>']];
   const b = M.behoud(S.L, S.R, { kern: S.kern });
   rijen.forEach(([k, n], j) => {
-    const y = yv + 40 + j * 30; tekst(n, x0 - 8, y, { uitlijn: 'right', grootte: 13 });
+    const y = yv + 40 + j * rh; tekst(n, x0 - 8, y, { uitlijn: 'right', grootte: 13 });
     lijn([[x0 - 100, y + 9], [W - 10, y + 9]], '#e6ebf3', 1);
     alle.forEach((id, i) => { if (id === '→') return; const v = id === '?' ? '?' : k === 'm' ? fmt(M.deeltje(id).m, 4) : M.breuk(M.deeltje(id)[k]); tekst(v, x0 + kolW * (i + 0.5), y, { uitlijn: 'center', grootte: 14, vet: false, kleur: id === '?' ? K.vak : K.ink }); });
     if (k !== 'm' && !S.mis && !S.tabel) { const w = b.wetten.find(x => x.k === k); tekst(verb ? '?' : w.ok ? '✓' : '✗', x0 + kolW * (alle.length + 0.6), y, { grootte: 16, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); }
   });
   if (!S.mis && !S.tabel) {
-    const y = yv + 40 + rijen.length * 30 + 16;
-    [[b.energie, 'massa-energie'], [b.impuls, 'impuls']].forEach(([w, n], j) => { tekst(`${verb ? '?' : w.ok ? '✓' : '✗'} ${n}: ${verb ? '' : w.tekst}`, 14, y + j * 22, { grootte: 12, vet: false, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); });
-    if (!verb) tekst(b.ok ? 'Dit proces kan.' : `Dit proces kan niet: ${kaal(b.fout)} is niet behouden.`, W / 2, H - 18, { uitlijn: 'center', grootte: 15, kleur: b.ok ? K.groen : K.rood });
+    let y = yv + 40 + rijen.length * rh + 16; ctx.font = '12px "Atkinson Hyperlegible", sans-serif';
+    [[b.energie, 'massa-energie'], [b.impuls, 'impuls']].forEach(([w, n]) => {
+      const regels = ['']; for (const wd of `${verb ? '?' : w.ok ? '✓' : '✗'} ${n}: ${verb ? '' : w.tekst}`.split(' ')) { const r = `${regels.at(-1)} ${wd}`.trim(); if (ctx.measureText(r).width > W - 36 && regels.at(-1)) regels.push(wd); else regels[regels.length - 1] = r; }
+      regels.forEach((r, j) => { tekst(r, j ? 28 : 14, y, { grootte: 12, vet: false, kleur: verb ? K.soft : w.ok ? K.groen : K.rood }); ctx.font = '12px "Atkinson Hyperlegible", sans-serif'; y += j < regels.length - 1 ? 16 : 22; });
+    });
+    const yp = y - 8, hp = Math.min(190, H - 44 - yp);
+    if (!S.verberg && S.L.length && S.R.length && hp >= 90) tekenProces(ctx, { x: 14, y: yp, w: W - 28, h: hp }, { L: S.L, R: S.R, ok: b.ok }, RM ? 3.9 : S.tijd || 0, { tekst, K, sym: M.sym, massa: id => M.deeltje(id)?.m || 0 });
+    if (!verb) tekst(b.ok ? 'Dit proces kan.' : `${W < 460 ? 'Kan' : 'Dit proces kan'} niet: ${kaal(b.fout)} is niet behouden.`, W / 2, H - (H < 360 ? 10 : 18), { uitlijn: 'center', grootte: 15, kleur: b.ok ? K.groen : K.rood });
   }
 }
 /* ---------- quarks ---------- */
@@ -456,7 +486,7 @@ function tekenStandaard() {
 }
 /* ---------- feynmandiagram ---------- */
 function tekenFeynman() {
-  const f = M.FEYNMAN.find(x => x.id === S.f), b = { x: 70, y: 40, w: Math.min(W - 140, 360), h: H - 110 }, P = ([u_, v]) => [b.x + u_ * b.w, b.y + b.h - v * b.h];
+  const f = M.FEYNMAN.find(x => x.id === S.f), b = { x: 70, y: 62, w: Math.min(W - 140, 360), h: H - 132 }, P = ([u_, v]) => [b.x + u_ * b.w, b.y + b.h - v * b.h];
   pijl(30, b.y + b.h, 30, b.y, K.soft, '', 2); tekst('tijd', 26, b.y - 8, { grootte: 12, kleur: K.soft });
   const knopen = new Set();
   f.lijnen.forEach(([id, a, z]) => {
@@ -467,6 +497,10 @@ function tekenFeynman() {
     const lab = id === 'd' || id === 'u' ? id + '-quark' : M.sym(id), [lx, ly] = z[1] >= 0.98 ? [x2, y2 - 10] : a[1] <= 0.02 ? [x1, y1 + 20] : [(x1 + x2) / 2 + 10, (y1 + y2) / 2 - 8];
     tekst(lab, lx, ly, { uitlijn: 'center', grootte: 14, kleur: golf ? (id === 'W-' ? K.paars : '#b45309') : K.ink, achter: true });
   });
+  // de tijd schuift omhoog: op elk moment zie je welke deeltjes er zijn
+  if (!RM) { const v = Math.min(1, (S.tijd || 0) % 6 / 5), y = b.y + b.h - v * b.h; lijn([[24, y], [b.x + b.w + 20, y]], K.vak, 1.4, [5, 4]);
+    f.lijnen.forEach(([id, a, z]) => { const [p, q] = a[1] <= z[1] ? [a, z] : [z, a]; if (q[1] === p[1] ? Math.abs(v - p[1]) > 0.02 : v < p[1] || v > q[1]) return;
+      const s = q[1] === p[1] ? (v - p[1] + 0.02) / 0.04 : (v - p[1]) / (q[1] - p[1]), [x] = P([p[0] + s * (q[0] - p[0]), v]); bol(x, y, 6, id === 'W-' ? K.paars : id === 'g' ? '#f59e0b' : K.vak, K.ink); }); }
   knopen.forEach(k => { const [u_, v] = k.split(',').map(Number); bol(...P([u_, v]), 4.5, K.ink); });
   tekst(f.n, W / 2, 22, { uitlijn: 'center', grootte: 15, kleur: K.vak });
   if (!(S.verberg && S.stil)) tekst(`${f.proces} · ${f.kracht}`, W / 2, H - 18, { uitlijn: 'center', grootte: 13 });

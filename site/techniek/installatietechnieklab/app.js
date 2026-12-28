@@ -4,6 +4,8 @@ import { mountDiagram, updateDiagram, moveDiagram, caption } from './beeld.js';
 import { maakOefenen } from '../oefenen/oefenen.js';
 import { oefenmodules, naarLab } from './oefenmodel.js';
 import { keuzeHtml } from './installaties.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -190,6 +192,7 @@ function renderLesson() {
       </div>
       <h3 id="step-title" tabindex="-1">${selected.title}</h3>
       <p>${selected.text}</p>
+      ${UitlegHulp.html(module.stapIds[current.lesson], HULP, { titel: selected.title, laatste: current.lesson === module.steps.length - 1 })}
       <div class="actions">
         <button class="btn sec" type="button" id="previous" ${current.lesson === 0 ? 'disabled' : ''}>← Vorige</button>
         <button class="btn" type="button" id="next" ${current.lesson === module.steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -218,6 +221,14 @@ function renderLesson() {
     $('#autolesson').focus();
     updateViewer();
   });
+  UitlegHulp.koppel({ gaNaar: naarStap });
+  // wie hulp opent, leest: de automatische uitleg stopt dan
+  panel.querySelector('.walk').addEventListener('click', event => {
+    if (!lessonPlay || !event.target.closest('.uh-knop')) return;
+    lessonPlay = false;
+    $('#autolesson').textContent = 'Speel alles af';
+    $('#autolesson').setAttribute('aria-pressed', 'false');
+  });
   panel.querySelector('.walk').addEventListener('keydown', event => {
     if (event.target.tagName === 'SELECT') return;
     const delta = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
@@ -226,6 +237,16 @@ function renderLesson() {
       lessonStep(current.lesson + delta);
     }
   });
+}
+
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId, focus = true) {
+  const doel = Object.keys(modules).find(key => modules[key].stapIds.includes(stapId));
+  if (!doel) return;
+  states[doel].lesson = modules[doel].stapIds.indexOf(stapId);
+  id = undefined;
+  go(doel, 'uitleg');
+  if (focus) $('#step-title').focus();
 }
 
 function lessonStep(index, focus) {
@@ -493,5 +514,7 @@ reduced.addEventListener('change', () => {
   updateViewer();
 });
 addEventListener('hashchange', route);
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij, false);
 route();
 requestAnimationFrame(frame);

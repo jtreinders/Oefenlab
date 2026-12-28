@@ -5074,6 +5074,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-nederlands-grammatica",
+    "publicatiedatum": null,
+    "titel": "Extra hulp bij grammatica, NT2 en uitspraak",
+    "omschrijving": "Lukt het nog niet met de uitleg over zinsdelen, woordsoorten of klanken? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een korte animatie. Ook bij Nederlands leren (NT2) en Gesprekken voeren.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2645
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/uitleghulp.js",
+      "nederlands/taallabs/nt2/uitleghulp.js"
+    ]
+  },
+  {
     "id": "bouwtechnieklab-nieuw",
     "publicatiedatum": "2026-12-13",
     "titel": "Bouwtechnieklab",
@@ -5445,6 +5465,29 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in vijf wiskundelabs",
+    "omschrijving": "In Kwadratische vergelijkingen, Meetkundig construeren, Gelijkvormigheid, Periodieke functies en machten en Sinus, cosinus, tangens staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan hetzelfde idee met een ander voorbeeld en een animatie, zoals een vierkant dat je aanvult, een hoek die je dubbelvouwt of een reuzenrad dat een grafiek tekent.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in vijf labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2628
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kwadratische-vergelijkingen/uitleghulp.js",
+      "wiskunde/construeren/uitleghulp.js",
+      "wiskunde/gelijkvormigheidslab.html",
+      "wiskunde/verbandenlab.html",
+      "wiskunde/goniometrielab.html"
+    ]
   },
   {
     "id": "aardrijkskunde-onderzoeken",
@@ -6259,6 +6302,29 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Eerste geslaagde SFTP-publicatie 2026-12-14, GitHub Actions-run 49399647706 (884eebdcaebf). Op 15-12-2026 nog live: manifest van Git-versie 9e6fef9cf16e op beide adressen, bewijsbestanden en steekproef van bytes gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "animaties-complexe-getallen",
+    "publicatiedatum": null,
+    "titel": "Animaties bij complexe getallen en andere wiskunde",
+    "omschrijving": "Bij Rekenen met complexe getallen, Vergelijkingen met complexe oplossingen en Poolvorm en Euler laten 44 nieuwe animaties zien wat er in het vlak gebeurt. Ook bij Geodriehoek, Oppervlakte, Statistiek, Kans, Vlakke figuren, Vergelijkingen en Pythagoras zijn animaties toegevoegd.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wiskunde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2636
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/uitlegvlak.js",
+      "wiskunde/complexe-getallen.html",
+      "wiskunde/complexe-vergelijkingen.html",
+      "wiskunde/poolvorm-euler.html",
+      "wiskunde/statistieklab-uitleghulp.js"
+    ]
   },
   {
     "id": "uitspraak-lipstand",
@@ -7555,6 +7621,26 @@
     "publicatiebewijs": "Geslaagde publicatierun 49847570987 (versie f05f0ba8ffe37090ac167b1687ed1de1a305774e) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/titreerlab.html"
+    ]
+  },
+  {
+    "id": "hulpknoppen-nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Extra hulp met animaties bij Nederlands",
+    "omschrijving": "Snap je de uitleg over spelling, werkwoorden, zinsbouw of stijl nog niet? Onder de uitleg staat nu een knop die het anders uitlegt, met een korte animatie erbij. Soms kun je ook meer uitleg vragen.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2633
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/hulp/verleden-tijd-zwak.js",
+      "gedeeld/taalbeeld.js"
     ]
   },
   {
@@ -9408,6 +9494,26 @@
     "type": "verbeterd",
     "url": "nederlands/taal-herkennen/index.html",
     "vak": "nederlands"
+  },
+  {
+    "id": "hulpknoppen-klassiek-rekenen",
+    "publicatiedatum": null,
+    "titel": "Hulp met animaties bij klassiek rekenen en Machten van 10",
+    "omschrijving": "Bij Staartdelen, Priemgetallen, Klassiek cijferen, Negenproef en elfproef, Klassiek rekenen met breuken, Worteltrekken en Machten van 10 staat nu de knop Ik snap het nog niet. Je krijgt dan dezelfde stof op een andere manier, met een animatie.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2636
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/klassiek-uitleghulp.js",
+      "natuurkunde/schaallab/uitleghulp.js"
+    ]
   },
   {
     "id": "waterbalans",
@@ -12947,6 +13053,25 @@
     "vak": "scheikunde"
   },
   {
+    "id": "stoffen-veiligheidsborden-compleet",
+    "publicatiedatum": null,
+    "titel": "Alle veiligheidsborden in Stoffen zijn officieel",
+    "omschrijving": "Ook de borden voor gelaatsbescherming, eerste hulp, de veiligheidsdouche en de blusdeken zijn nu officiële tekeningen (ISO 7010).",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Stoffen",
+    "url": "scheikunde/stoffenlab.html",
+    "type": "verbeterd",
+    "prs": [
+      2600
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ]
+  },
+  {
     "id": "gesteentekringloop-20261227",
     "publicatiedatum": "2026-12-27",
     "titel": "Nieuw lab: Gesteentekringloop (havo/vwo)",
@@ -14074,6 +14199,358 @@
     ]
   },
   {
+    "id": "hulpknoppen-natuurkunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in vijf natuurkundelabs",
+    "omschrijving": "In Stroomnet en transformator, Rekenen met formules, Oefenen in Binas, Bruggen en constructies en Elektromotoren staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals een draaideur, een kop thee of een vierkant dat scheef zakt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2625
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/hulpbouw.js",
+      "natuurkunde/elektriciteitsnetlab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-natuurkunde-ronde-17",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen met animaties in zes natuurkundelabs",
+    "omschrijving": "In Lenzen, Radioactief verval, Kernsplijting en kernfusie, Schaal van het universum, Sterren en planeten en Gassen en druk staat onder de uitlegstappen nu de knop Ik snap het nog niet. Je ziet dan een animatie met een ander voorbeeld, zoals popcorn, een fietspomp of een voetbal als zon.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2632
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/uitleghulp.js",
+      "natuurkunde/gaslab-hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpanimaties-natuurkunde-onderbouw",
+    "publicatiedatum": null,
+    "titel": "Animaties bij de hulp in zes onderbouwlabs",
+    "omschrijving": "In Dichtheid, Drijven en zinken, Veilig werken, Meetinstrumenten, Onderzoeken en Starten met NaSk hoort bij elke hulptekst nu een animatie. Je ziet bijvoorbeeld een schip dat volloopt, een spattende druppel op een bril en een spijker die roest.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2638
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/hulpbeelden.js",
+      "natuurkunde/veilig-werken/hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpanimaties-natuurkunde-veertien",
+    "publicatiedatum": null,
+    "titel": "Bewegend beeld bij de hulp in veertien natuurkundelabs",
+    "omschrijving": "Bij Water, Warmte, Elektriciteit in huis, Geluid en tien andere natuurkundelabs staan nu animaties onder de knoppen 'Ik snap het nog niet' en 'Leg me meer uit'.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2646
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/hulpbeelden.js",
+      "natuurkunde/warmtelab/hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpanimaties-natuurkunde-vwo",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij quantum, kernen en natuurwetten",
+    "omschrijving": "Onder de hulpknoppen van Natuurwetten en modellen, Quantummechanica en Kern- en deeltjesprocessen staan nu 155 animaties. Ze laten het voorbeeld uit de tekst stap voor stap zien.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2648
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab/hulpbeelden.js",
+      "natuurkunde/kern-deeltjesprocessen/hulpbeelden.js",
+      "natuurkunde/natuurwetten-modellen/hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpanimaties-natuurkunde-gravitatie-botsingen-banden",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij gravitatie, botsingen en energiebanden",
+    "omschrijving": "Bij de hulpknoppen in Gravitatie, Impuls en botsingen en Energiebanden zie je nu bewegende tekeningen. Zo zie je bijvoorbeeld hoe een maan valt zonder neer te komen, en waarom een halfgeleider beter geleidt als hij warm wordt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2651
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/hulpbeelden.js",
+      "natuurkunde/energiebanden/hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpanimaties-natuurkunde-relativiteit-spectrum-materialen",
+    "publicatiedatum": null,
+    "titel": "Bewegende uitleg bij relativiteit, spectrum en materialen",
+    "omschrijving": "Bij de hulpknoppen in Relativiteit, Spectrum van waterstof en Materiaaleigenschappen zie je nu bewegende tekeningen. Bijvoorbeeld waarom een rijdende klok langzamer tikt, en waarom een paperclip op water blijft liggen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2652
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/relativiteit/hulpbeelden.js",
+      "natuurkunde/spectrumlab/hulpbeelden.js",
+      "natuurkunde/materialenlab-hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-1",
+    "publicatiedatum": null,
+    "titel": "Zie hoe het werkt: warmte, straling, duikboot en oor",
+    "omschrijving": "Bij Warmte zie je lucht rondgaan en stoffen smelten en koken. Bij Radioactief verval gaan losse deeltjes door een scherm. De ballasttank van de duikboot loopt vol en leeg, en de gehoorbeentjes in je oor bewegen mee met het geluid.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2653
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/proces.js",
+      "natuurkunde/radioactief-verval/deeltjes.js",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-2",
+    "publicatiedatum": null,
+    "titel": "Botsen, bruggen, hefbomen en stroomnet komen in beweging",
+    "omschrijving": "Zie hoe een veer indeukt bij een botsing, hoe een te zware vrachtwagen een brug laat doorzakken en hoe een flessenopener draait. Bij het stroomnet zie je waarom een hoge spanning minder warmte geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2654
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/impuls-botsingen/contact.js",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/hefbomen-katrollen.html",
+      "natuurkunde/elektriciteitsnetlab/visuals.js",
+      "natuurkunde/kracht-en-beweging/app.js"
+    ]
+  },
+  {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-3",
+    "publicatiedatum": null,
+    "titel": "Meer natuurkunde in beweging",
+    "omschrijving": "In Energiebanden, Relativiteit, Dichtheid, Schakelingen, Lenzen en Gravitatie zie je nu beter wat er gebeurt. Een deeltje versnelt zichtbaar in de spleet van een versneller, en in de krachtmeter zie je de veer uitrekken.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2655
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/kern-deeltjesprocessen/index.html"
+    ]
+  },
+  {
+    "id": "water-brander-werking-zichtbaar",
+    "publicatiedatum": null,
+    "titel": "Zie hoe sneeuw, dauw en een vlam ontstaan",
+    "omschrijving": "Bij Water zie je nu watermoleculen van fase wisselen en hoe zes soorten neerslag ontstaan. Bij Veilig werken kijk je in de gasbrander: gas en lucht mengen zich terwijl je aan de knoppen draait.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2656
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/veilig-werken/index.html"
+    ]
+  },
+  {
+    "id": "kerncentrale-dubbelespleet-uitdijing",
+    "publicatiedatum": null,
+    "titel": "Kijk in een kerncentrale en zie de ruimte uitdijen",
+    "omschrijving": "In Kernsplijting en kernfusie werkt de reactorkern nu met water en regelstaven, en je volgt de drie kringen van de centrale. Bij Quantummechanica zie je de golven achter de dubbele spleet. In Schaal van het universum rekt een lichtgolf uit terwijl de ruimte groeit.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2657
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kernsplijting-kernfusie/reactorkern.js",
+      "natuurkunde/quantummechanicalab/spleetgolven.js",
+      "natuurkunde/schaal-universum/uitdijing.js"
+    ]
+  },
+  {
+    "id": "natuurkunde-beelden-duidelijker",
+    "publicatiedatum": null,
+    "titel": "Duidelijker beelden in tien natuurkundelabs",
+    "omschrijving": "De wielen rollen in de botsproef, bij de windmolen zie je de generator en je kunt de krachten op een gewichtje aan een veer bekijken. Ook bij Geluid, Gravitatie, Druk, Drijven en Lenzen zijn beelden duidelijker gemaakt.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2658
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab-beeld.js",
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/krachten/veren-krachtmeters.html",
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "relais-spoel-verbanden-proefbeeld",
+    "publicatiedatum": null,
+    "titel": "Kijk in een relais en zie de proef bij de grafiek",
+    "omschrijving": "In Schakelingen bouwen zie je het relais open schakelen. Bij Natuurwetten en modellen beweegt de proef mee met de meetpunten in de grafiek. Op een telefoon is het werkblad van Schakelingen nu vrij: de panelen open je met een knop.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2659
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelhulp.js",
+      "natuurkunde/natuurwetten-modellen/verbandproef.js",
+      "natuurkunde/magnetismelab/index.html"
+    ]
+  },
+  {
+    "id": "gascilinder-ventiel",
+    "publicatiedatum": null,
+    "titel": "Gas door een ventiel laten stromen",
+    "omschrijving": "Bij Gassen en druk zie je het gas nu door een ventiel naar binnen en naar buiten gaan. De drukmeter loopt mee en de thermometer meet echt in het gas.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2660
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/gaslab.html"
+    ]
+  },
+  {
+    "id": "elektronen-fotonen-golven",
+    "publicatiedatum": null,
+    "titel": "Zie elektronen, fotonen en geluidsgolven bewegen",
+    "omschrijving": "Bij Schakelingen berekenen schuiven elektronen door de draad. Bij Energiebanden zie je welk licht door zonnebrandcrème komt. Ook decibel en het feynmandiagram bewegen nu.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2661
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingen-berekenen/beeld.js",
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/geluidlab.html",
+      "natuurkunde/kern-deeltjesprocessen/index.html"
+    ]
+  },
+  {
+    "id": "kern-opbouwen-warmte-rand",
+    "publicatiedatum": null,
+    "titel": "Bouw een kern op en kijk naar de rand van een warm blok",
+    "omschrijving": "Bij Kern- en deeltjesprocessen vormen losse deeltjes samen een kern en zie je processen echt gebeuren. Bij Warmte zie je hoe een warm blok zijn warmte aan het water geeft.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2663
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kern-deeltjesprocessen/procesbeeld.js",
+      "natuurkunde/warmtelab/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",
@@ -14170,6 +14647,478 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "techniek/productielab/oefenvragen.js"
+    ]
+  },
+  {
+    "id": "nask-basis-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Veilig werken, Meetinstrumenten en Onderzoeken nagekeken",
+    "omschrijving": "De uitleg en vragen van drie basislabs zijn met bronnen nagekeken. Bij Veilig werken staat nu duidelijker hoe lang je een oog spoelt en wanneer je de nooddouche gebruikt. Het label In ontwikkeling is eraf.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2605
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/kern.js",
+      "natuurkunde/onderzoeken/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "biologie-vwo-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Biologie vwo bovenbouw nagekeken",
+    "omschrijving": "De uitleg en vragen voor vwo bovenbouw zijn met bronnen nagekeken. Er zijn kleine verbeteringen bij Zintuigen, Spieren, Zenuwstelsel en Dissimilatie.",
+    "vak": "biologie",
+    "lab": "biologie/zintuigen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2607
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/dissimilatie/inhoud.js",
+      "biologie/spieren/processen.js",
+      "biologie/spieren/uitleghulp.js",
+      "biologie/zenuwstelsel/vragen.js",
+      "biologie/zintuigen/inhoud.js"
+    ]
+  },
+  {
+    "id": "nederlands-vakinhoud-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Kleine labs Nederlands nagekeken",
+    "omschrijving": "Alle oefenzinnen en begrippen in de kleine labs Nederlands zijn nagekeken. Foute antwoorden en onduidelijke zinnen zijn verbeterd, onder andere bij beeldspraak en stijlfiguren.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/beeldspraak.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2609
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "nederlands/schematisch-samenvatten/steekwoorden.js",
+      "nederlands/stijlfiguren-in-gedichten/gedichten.js"
+    ]
+  },
+  {
+    "id": "voetbal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Voetbal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. De regel over rood of geel bij hands in het strafschopgebied is verbeterd.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2611
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/inhoud.js"
+    ]
+  },
+  {
+    "id": "volleybal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Volleybal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. Nieuw: het team dat opslaat, mag bij de opslag overal in het eigen veld staan.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/volleybal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2612
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/volleybal/inhoud.js"
+    ]
+  },
+  {
+    "id": "korfbal-spelregels-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Korfbal: spelregels nagekeken",
+    "omschrijving": "De uitleg en vragen zijn naast de officiële spelregels gelegd. De uitleg over de rust en over spelen buiten je eigen vak is verbeterd.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/korfbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2613
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/korfbal/inhoud.js"
+    ]
+  },
+  {
+    "id": "scheikunde-uitlegknoppen-ronde-14",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties in vier scheikundelabs",
+    "omschrijving": "Bij Reactiesnelheid, Chemisch rekenen, Zuren en basen en Titreren staan onder de uitleg nu de knoppen Ik snap het nog niet en Leg me meer uit. Je ziet er animaties bij, zoals ballen over een hek, tosti’s maken en gooien en vangen met H⁺.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Reactiesnelheid, Chemisch rekenen, Zuren en basen en Titreren",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2620
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/uitleghulp.js",
+      "scheikunde/chemisch-rekenlab/uitleghulp.js",
+      "scheikunde/zuren-basen/uitleghulp.js",
+      "scheikunde/titreerlab-uitleghulp.js"
+    ]
+  },
+  {
+    "id": "stoffen-animaties-hulpknoppen",
+    "publicatiedatum": null,
+    "titel": "Stoffen: animaties bij alle hulpteksten",
+    "omschrijving": "Onder Ik snap het nog niet en Leg me meer uit zie je nu bij elke tekst een korte animatie. Bijvoorbeeld een krant achter een glas mondwater, of een flesje medicijn dat je moet schudden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?onderdeel=zm",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2618
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "scheikunde/stoffen-hulpbeelden.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-wiskunde-ronde-15",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in zes wiskundelabs voor havo en vwo",
+    "omschrijving": "In Lijnen en stelsels, Parabolen, Ongelijkheden, Herleiden, Rekenen met letters en Groei staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan een ander voorbeeld met een animatie, zoals een parabool die verschuift, zakjes met knikkers of twee kweekjes bacteriën die even snel verdubbelen.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2623
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/lijnenlab.html",
+      "wiskunde/parabolenlab.html",
+      "wiskunde/ongelijkhedenlab.html",
+      "wiskunde/herleidlab.html",
+      "wiskunde/letterslab.html",
+      "wiskunde/groeilab.html",
+      "wiskunde/uitlegrooster.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-engels-grammatica",
+    "publicatiedatum": null,
+    "titel": "Engels: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Engels onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld de s van swims naar does springen, of een n die als brug tussen a en apple schuift.",
+    "vak": "engels",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2624
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/index.html",
+      "gedeeld/taalbeeld.js",
+      "engels/grammatica/hulp/to-be.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-zes-sporten",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij zes sporten",
+    "omschrijving": "Bij Voetbal, Volleybal, Basketbal, Handbal, Hockey en Korfbal staat onder lastige regels nu de knop Ik snap het nog niet. Je ziet dan een korte animatie, zoals een sprongworp boven het doelgebied, een strafcorner in vier beelden of hoe je draaivoet bij korfbal werkt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij zes sporten",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2626
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/uitleghulp.js",
+      "lo/volleybal/uitleghulp.js",
+      "lo/basketbal/uitleghulp.js",
+      "lo/handbal/uitleghulp.js",
+      "lo/hockey/uitleghulp.js",
+      "lo/korfbal/uitleghulp.js",
+      "lo/sportapp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-duits-grammatica",
+    "publicatiedatum": null,
+    "titel": "Duits: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Duits onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld een vis die het water in gaat en daarna rondzwemt. Zo leer je het verschil tussen ins Wasser en im Wasser.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2627
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/index.html",
+      "duits/grammatica/hulp/keuzevoorzetsels.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-frans-grammatica",
+    "publicatiedatum": null,
+    "titel": "Frans: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Frans onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld hoe à en le samen au worden, of waarom je une pizza zegt voor een hele en de la pizza voor een stuk.",
+    "vak": "frans",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/index.html",
+      "frans/grammatica/hulp/delend-lidwoord.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-bewegen-trainen",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij bewegen, tactiek en trainen",
+    "omschrijving": "Bij Sportbewegingen, Tactiek bij teamsporten en Trainen en conditie staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie laat bijvoorbeeld zien waarom een last dicht bij je lichaam lichter voelt, of hoe een team een speler vrijspeelt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": null,
+    "onderdeel": "Uitleg bij bewegen, tactiek en trainen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2629
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/uitleghulp.js",
+      "natuurkunde/tactieklab/uitleghulp.js",
+      "biologie/trainingslab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-lezen-literatuur",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij lezen en literatuur",
+    "omschrijving": "Bij acht onderdelen over lezen, verhalen, gedichten en literatuur staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je de kernzin als paraplu, of een flashback als sprong op een tijdlijn.",
+    "vak": "nederlands",
+    "lab": null,
+    "onderdeel": "Uitleg bij lezen en literatuur",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2635
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/lezen/uitleghulp.js",
+      "nederlands/taal-herkennen/uitleghulp.js",
+      "nederlands/tekstverbanden/uitleghulp.js",
+      "nederlands/verhalen-lezen/uitleghulp.js",
+      "nederlands/stijlfiguren-in-gedichten/uitleghulp.js",
+      "nederlands/spelling/bronkaarten/uitleghulp.js",
+      "frans/literatuur/uitleghulp.js",
+      "engels/engelse-literatuur-uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-maatschappijleer",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij maatschappijleer",
+    "omschrijving": "Bij zes onderdelen van maatschappijleer staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je de kiesdeler als prijs van een zetel, en het verschil tussen tekort en schuld als een stapel leningen.",
+    "vak": "maatschappijleer",
+    "lab": null,
+    "onderdeel": "Uitleg bij maatschappijleer",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2639
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/zetels-verdelen/uitleghulp.js",
+      "maatschappijleer/wetgeving/uitleghulp.js",
+      "maatschappijleer/bestuurslagen/uitleghulp.js",
+      "maatschappijleer/gemeente/uitleghulp.js",
+      "maatschappijleer/nieuws/uitleghulp.js",
+      "maatschappijleer/rijksbegroting/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-energie-voertuigen",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties in zes technieklabs",
+    "omschrijving": "Snap je een stap nog niet? In Installaties in huis, Auto, Zonnepanelen, Beton en bruggen, Elektrische auto en Procestechniek leggen nieuwe knoppen het anders uit. Je ziet het in 99 korte animaties, van een brekend krijtje tot een strakke waslijn.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2630
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/index.html",
+      "techniek/autotechnieklab/index.html",
+      "techniek/duurzame-energielab/index.html",
+      "techniek/bouwtechnieklab/index.html",
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/procesindustrielab/index.html"
+    ]
+  },
+  {
+    "id": "hulpknoppen-geschiedenis-weer",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen bij geschiedenis en Weer en klimaat",
+    "omschrijving": "Bij Grenzen door de tijd, Handelsroutes, Industriële revolutie en Weer en klimaat staat onder lastige stappen nu de knop Ik snap het nog niet. Een korte animatie legt de stof anders uit. Zo zie je waarom lucht afkoelt als ze over een berg gaat.",
+    "vak": "geschiedenis",
+    "lab": null,
+    "onderdeel": "Uitleg bij geschiedenis en weer",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2642
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/uitleghulp.js",
+      "geschiedenis/handelslab/uitleghulp.js",
+      "geschiedenis/industriele-revolutie/uitleghulp.js",
+      "aardrijkskunde/weerlab/uitleghulp.js"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-varen-vliegen-regelen",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg met animaties bij Schepen, Vliegtuig, Robotica en meer",
+    "omschrijving": "Snap je een stap nog niet? In Schepen, Vliegtuig en helikopter, Robotica, Regeltechniek, Storingzoeken en Sensoren leggen nieuwe knoppen het anders uit. Je ziet het in 114 korte animaties, van een feesttoeter tot een lekke fietsband.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Uitleg in zes labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2644
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/index.html",
+      "techniek/luchtvaarttechnieklab/index.html",
+      "techniek/roboticalab/index.html",
+      "techniek/regeltechnieklab/index.html",
+      "techniek/storingsdiagnoselab/index.html",
+      "techniek/industriele-meettechniek/index.html"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-meer-animaties",
+    "publicatiedatum": null,
+    "titel": "Meer animaties bij de uitleg van techniek",
+    "omschrijving": "In negentien labs van techniek hebben de knoppen Ik snap het nog niet en Leg me meer uit nu meer animaties. Je ziet bijvoorbeeld waarom een trein zo'n lange remweg heeft, hoe een pomp water kan laten koken en waarom een vrachtwagen twee cardankoppelingen heeft.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2647
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gereedschap/index.html",
+      "techniek/fabricagelab/index.html",
+      "techniek/fietstechnieklab/index.html",
+      "techniek/hijstechnieklab/index.html",
+      "techniek/hydraulieklab/index.html",
+      "techniek/laslab/index.html",
+      "techniek/mechanismenlab/index.html",
+      "techniek/motorenlab/index.html",
+      "techniek/plclab/index.html",
+      "techniek/pneumatieklab/index.html",
+      "techniek/pompenlab/index.html",
+      "techniek/productielab/index.html",
+      "techniek/transmissielab/index.html",
+      "techniek/spoorwegtechnieklab/index.html",
+      "techniek/stoomlab/index.html",
+      "techniek/turbinelab/index.html",
+      "techniek/verspaningslab/index.html",
+      "techniek/warmtepomplab/index.html",
+      "techniek/logische-schakelingen/index.html"
+    ]
+  },
+  {
+    "id": "hulpknoppen-techniek-ventilatie-riool",
+    "publicatiedatum": null,
+    "titel": "Extra uitleg bij ventilatie, riool en isolatie",
+    "omschrijving": "Bij Installaties in huis kun je nu ook bij ventilatie, riool, isolatie, vochtige lucht en elektrische beveiliging op Ik snap het nog niet drukken. Je krijgt dan dezelfde stof op een andere manier uitgelegd, met een animatie erbij.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Installaties in huis",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2649
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gebouwinstallatielab/index.html"
     ]
   }
 ]

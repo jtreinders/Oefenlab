@@ -142,29 +142,29 @@ function vrijBeeld(){
 const lijn=(o,v={x0:-8,x1:8,y0:-3,y1:3})=>grafiek({v,xinterval:oplInt(o),alt:'Getallenlijn'});
 const WALKS=[
   {n:'Lineair',s:[
-    {t:'Net als een vergelijking',p:'Los op: 4x − 3 &lt; 2x + 5. Breng de x\'en naar links: 2x − 3 &lt; 5. Dan 2x &lt; 8, dus <b>x &lt; 4</b>.',sc:()=>lijn({soort:'links',a:4,open:true})},
-    {t:'Teken omklappen',p:'Los op: −3x ≤ 12. Deel door −3. Delen of vermenigvuldigen met een <b>negatief</b> getal klapt het teken om: <b>x ≥ −4</b>. Controleer: x = 0 geeft 0 ≤ 12. Klopt.',sc:()=>lijn({soort:'rechts',a:-4,open:false})}]},
+    {id:'lineair',t:'Net als een vergelijking',p:'Los op: 4x − 3 &lt; 2x + 5. Breng de x\'en naar links: 2x − 3 &lt; 5. Dan 2x &lt; 8, dus <b>x &lt; 4</b>.',sc:()=>lijn({soort:'links',a:4,open:true})},
+    {id:'omklappen',t:'Teken omklappen',p:'Los op: −3x ≤ 12. Deel door −3. Delen of vermenigvuldigen met een <b>negatief</b> getal klapt het teken om: <b>x ≥ −4</b>. Controleer: x = 0 geeft 0 ≤ 12. Klopt.',sc:()=>lijn({soort:'rechts',a:-4,open:false})}]},
   {n:'Intervalnotatie',s:[
-    {t:'Grens doet mee of niet',p:'Bij ≤ of ≥ doet de grens mee: dicht rondje en een rechte haak [ of ]. Bij &lt; of &gt; doet de grens niet mee: open rondje en een punthaak ⟨ of ⟩.',sc:()=>grafiek({v:{x0:-8,x1:8,y0:-3,y1:3},xinterval:[{van:-2,tot:5,openL:true,openR:false}],alt:'Interval van −2 tot 5'})},
-    {t:'Voorbeelden',p:'−2 &lt; x ≤ 5 is <b>⟨−2, 5]</b>.<br>x ≥ 3 is <b>[3, →⟩</b>.<br>x &lt; 1 is <b>⟨←, 1⟩</b>.',sc:()=>lijn({soort:'rechts',a:3,open:false})}]},
+    {id:'grens',t:'Grens doet mee of niet',p:'Bij ≤ of ≥ doet de grens mee: dicht rondje en een rechte haak [ of ]. Bij &lt; of &gt; doet de grens niet mee: open rondje en een punthaak ⟨ of ⟩.',sc:()=>grafiek({v:{x0:-8,x1:8,y0:-3,y1:3},xinterval:[{van:-2,tot:5,openL:true,openR:false}],alt:'Interval van −2 tot 5'})},
+    {id:'intervallen',t:'Voorbeelden',p:'−2 &lt; x ≤ 5 is <b>⟨−2, 5]</b>.<br>x ≥ 3 is <b>[3, →⟩</b>.<br>x &lt; 1 is <b>⟨←, 1⟩</b>.',sc:()=>lijn({soort:'rechts',a:3,open:false})}]},
   {n:'Aflezen',s:[
-    {t:'Snijpunten',p:'f(x) = x² − 2 en g(x) = x. De grafieken snijden elkaar bij x = −1 en x = 2.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>x*x-2},{f:x=>x,cls:'g-f2'}],punten:[{x:-1,y:-1,t:'(−1, −1)'},{x:2,y:2,t:'(2, 2)'}]})},
-    {t:'Boven of onder',p:'f(x) &lt; g(x): waar ligt f <b>onder</b> g? Tussen de snijpunten. Dus <b>−1 &lt; x &lt; 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>x*x-2},{f:x=>x,cls:'g-f2'}],band:[{van:-1,tot:2}],xinterval:[{van:-1,tot:2,openL:true,openR:true}],punten:[{x:-1,y:-1,t:'(−1, −1)'},{x:2,y:2,t:'(2, 2)'}]})}]},
+    {id:'snijpunten',t:'Snijpunten',p:'f(x) = x² − 2 en g(x) = x. De grafieken snijden elkaar bij x = −1 en x = 2.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>x*x-2},{f:x=>x,cls:'g-f2'}],punten:[{x:-1,y:-1,t:'(−1, −1)'},{x:2,y:2,t:'(2, 2)'}]})},
+    {id:'boven-onder',t:'Boven of onder',p:'f(x) &lt; g(x): waar ligt f <b>onder</b> g? Tussen de snijpunten. Dus <b>−1 &lt; x &lt; 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>x*x-2},{f:x=>x,cls:'g-f2'}],band:[{van:-1,tot:2}],xinterval:[{van:-1,tot:2,openL:true,openR:true}],punten:[{x:-1,y:-1,t:'(−1, −1)'},{x:2,y:2,t:'(2, 2)'}]})}]},
   {n:'Kwadratisch',s:[
-    {t:'Rechts 0',p:'Los op: x² − 5 &lt; x + 1. Maak rechts 0: <b>x² − x − 6 &lt; 0</b>.',sc:()=>leegBeeld({x0:-5,x1:6,y0:-8,y1:8},'x² − x − 6 < 0')},
-    {t:'De vergelijking',p:'Los op: x² − x − 6 = 0. Ontbinden: (x + 2)(x − 3) = 0, dus x = −2 of x = 3.',sc:()=>grafiek({v:{x0:-5,x1:6,y0:-8,y1:8},punten:[{x:-2,y:0,t:'x = −2',plaats:'onder'},{x:3,y:0,t:'x = 3',plaats:'onder'}]})},
-    {t:'Schets en lees af',p:'Een dalparabool door −2 en 3. Hij ligt <b>onder</b> de x-as tussen de nulpunten. Oplossing: <b>−2 &lt; x &lt; 3</b>.',sc:()=>startBeeld()}]},
+    {id:'rechts-nul',t:'Rechts 0',p:'Los op: x² − 5 &lt; x + 1. Maak rechts 0: <b>x² − x − 6 &lt; 0</b>.',sc:()=>leegBeeld({x0:-5,x1:6,y0:-8,y1:8},'x² − x − 6 < 0')},
+    {id:'vergelijking',t:'De vergelijking',p:'Los op: x² − x − 6 = 0. Ontbinden: (x + 2)(x − 3) = 0, dus x = −2 of x = 3.',sc:()=>grafiek({v:{x0:-5,x1:6,y0:-8,y1:8},punten:[{x:-2,y:0,t:'x = −2',plaats:'onder'},{x:3,y:0,t:'x = 3',plaats:'onder'}]})},
+    {id:'schets',t:'Schets en lees af',p:'Een dalparabool door −2 en 3. Hij ligt <b>onder</b> de x-as tussen de nulpunten. Oplossing: <b>−2 &lt; x &lt; 3</b>.',sc:()=>startBeeld()}]},
   {n:'Bijzonder',s:[
-    {t:'Altijd positief',p:'x² + 4 &gt; 0 geldt voor <b>elke x</b>, want x² is nooit negatief. x² + 4 &lt; 0 geldt voor <b>geen enkele x</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:14},f:[{f:x=>x*x+4}],band:[{}],xinterval:[{}]})},
-    {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})},
-    {t:'x² < c exact',p:'Los op: x² &lt; 5. Los eerst x² = 5 op: x = √5 of x = −√5. De dalparabool y = x² ligt onder de lijn y = 5 <b>tussen</b> die waarden. Dus <b>−√5 &lt; x &lt; √5</b>.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{van:-Math.sqrt(5),tot:Math.sqrt(5),openL:true,openR:true}]})},
-    {t:'x² > c exact',p:'Los op: x² &gt; 5. Nu ligt de parabool <b>boven</b> de lijn: buiten de snijpunten. Dus <b>x &lt; −√5 of x &gt; √5</b>. Let op: x² &gt; −3 geldt voor elke x, en x² &lt; −3 voor geen enkele x.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{tot:-Math.sqrt(5),openR:true},{van:Math.sqrt(5),openL:true}]})}]},
+    {id:'altijd-positief',t:'Altijd positief',p:'x² + 4 &gt; 0 geldt voor <b>elke x</b>, want x² is nooit negatief. x² + 4 &lt; 0 geldt voor <b>geen enkele x</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:14},f:[{f:x=>x*x+4}],band:[{}],xinterval:[{}]})},
+    {id:'kwadraat',t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})},
+    {id:'x2-kleiner',t:'x² < c exact',p:'Los op: x² &lt; 5. Los eerst x² = 5 op: x = √5 of x = −√5. De dalparabool y = x² ligt onder de lijn y = 5 <b>tussen</b> die waarden. Dus <b>−√5 &lt; x &lt; √5</b>.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{van:-Math.sqrt(5),tot:Math.sqrt(5),openL:true,openR:true}]})},
+    {id:'x2-groter',t:'x² > c exact',p:'Los op: x² &gt; 5. Nu ligt de parabool <b>boven</b> de lijn: buiten de snijpunten. Dus <b>x &lt; −√5 of x &gt; √5</b>. Let op: x² &gt; −3 geldt voor elke x, en x² &lt; −3 voor geen enkele x.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{tot:-Math.sqrt(5),openR:true},{van:Math.sqrt(5),openL:true}]})}]},
   {n:'Veelgemaakte fouten',s:[
-    {t:"Delen door een negatief getal",p:"−2x < 6. Deel je door −2, dan <b>draait het teken om</b>: x > −3. Controleer met x = 0: −2 · 0 < 6 klopt.",sc:()=>foutBeeld("−2x < 6\nx < −3","−2x < 6\nx > −3")},
-    {t:"Twee kanten",p:"x² > 9 geldt voor x < −3 <b>of</b> x > 3. Vergeet de negatieve kant niet.",sc:()=>foutBeeld("x² > 9\nx > 3","x² > 9\nx < −3 ∨ x > 3")},
-    {t:"Open of dicht",p:"Bij &lt; en &gt; hoort de grens er <b>niet</b> bij: open bolletje. Bij ≤ en ≥ wel: dicht bolletje.",sc:()=>foutBeeld("x < 4: 4 hoort erbij","x < 4: 4 hoort er niet bij\nx ≤ 4: 4 hoort erbij")}]},
+    {id:'fout-delen',t:"Delen door een negatief getal",p:"−2x < 6. Deel je door −2, dan <b>draait het teken om</b>: x > −3. Controleer met x = 0: −2 · 0 < 6 klopt.",sc:()=>foutBeeld("−2x < 6\nx < −3","−2x < 6\nx > −3")},
+    {id:'fout-twee-kanten',t:"Twee kanten",p:"x² > 9 geldt voor x < −3 <b>of</b> x > 3. Vergeet de negatieve kant niet.",sc:()=>foutBeeld("x² > 9\nx > 3","x² > 9\nx < −3 ∨ x > 3")},
+    {id:'fout-open-dicht',t:"Open of dicht",p:"Bij &lt; en &gt; hoort de grens er <b>niet</b> bij: open bolletje. Bij ≤ en ≥ wel: dicht bolletje.",sc:()=>foutBeeld("x < 4: 4 hoort erbij","x < 4: 4 hoort er niet bij\nx ≤ 4: 4 hoort erbij")}]},
 ];
-const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
+const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,HULP,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een ongelijkheid?','Een ongelijkheid is een uitspraak met <, >, ≤ of ≥, zoals 2x + 1 < 7. De oplossing is meestal een heel stuk van de getallenlijn, niet één getal.'],
   doelen:['Je kunt lineaire ongelijkheden oplossen.','Je kunt de intervalnotatie gebruiken.','Je kunt bij grafieken de oplossing van een ongelijkheid aflezen.','Je kunt kwadratische ongelijkheden oplossen.','Je kunt ongelijkheden oplossen waarvan elke x, geen enkele x of x ≠ p de oplossing is.','Je kunt x² < c en x² > c exact oplossen.'],

@@ -152,6 +152,8 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
 <!-- /over-dit-onderdeel -->
 <script src="../../gedeeld/animatie-bediening.js"></script>
 <script type="module">
+import '../../gedeeld/uitleghulp.js';
+import {HULP,STAPPEN,stapIds} from './uitleghulp.js';
 import * as K from './kern.js';
 
 /* ---------- hulpjes ---------- */
@@ -610,6 +612,10 @@ function lijstUitleg(){const v=VB[VI],rx=K.REACTIES.find(r=>r.id===v.rx);
     ].map((stap,fase)=>({...stap,model:{vraag,fase}}));
   }
   return v.soort==='een'?K.fasenEen({rx,a:v.a,b:v.b,m:v.m,eenheid:'g'}):K.overmaatFasen(K.overmaatInfo({...v,rx,eenheid:'g'}));}
+/* Zoekt een stap-ID eerst in het gekozen voorbeeld en anders in het eerste voorbeeld van de goede soort. */
+function zetStap(id){const soort=Object.keys(STAPPEN).find(s=>STAPPEN[s].includes(id));if(!soort)return false;
+  if(VB[VI].soort!==soort)VI=VB.findIndex(v=>v.soort===soort);W=Math.max(0,stapIds(soort,lijstUitleg()).indexOf(id));return true;}
+function naarStap(id){stopSpelen();if(zetStap(id))renderUitleg();}
 function renderUitleg(){
   const focus=document.activeElement?.id;
   const L=lijstUitleg(),N=L.length;if(W>=N)W=N-1;const w=L[W],speelt=SP&&SP.uitleg,soort=VB[VI].soort,over=soort==='over',pct=soort==='pct';
@@ -617,6 +623,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Kies een voorbeeld">${VB.map((v,i)=>`<button type="button" class="chipbtn" aria-pressed="${i===VI}" data-vb="${i}">${v.label}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${N}<span class="wdots">${Array.from({length:N},(_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}" aria-current="${i===W?'step':'false'}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(stapIds(soort,L)[W],HULP,{titel:w.t,laatste:W===N-1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===N-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${soort==='deeltje'||soort==='aanpak'?'':`<section class="card uitleg"><div class="kop"><h2>Stappenplan</h2>
       <details class="info"><summary aria-label="Waarom via 1?"><span aria-hidden="true">?</span></summary><div><p>Via 1 werk je altijd op dezelfde manier: eerst delen door het getal uit de eerste kolom, dan vermenigvuldigen met de echte massa. In elke rij gebruik je dezelfde pijlen.</p></div></details></div>
@@ -643,10 +650,13 @@ function renderUitleg(){
   $('#wspeel').onclick=e=>{
     if(SP&&SP.uitleg){speel(SP.knop,'▶ Speel alles af');return;}
     speel(e.currentTarget,'▶ Speel alles af',i=>{W=i;if(TAB==='uitleg')renderUitleg();},N,null,{uitleg:true});};
+  UitlegHulp.koppel({gaNaar:naarStap});
 }
+document.addEventListener('click',e=>{if(SP&&SP.uitleg&&e.target.closest('.uh-knop'))stopSpelen();});   // wie hulp opent, krijgt niet vanzelf de volgende stap
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.defaultPrevented||e.target.closest('input,select,textarea,nav.tabs'))return;
   if(e.key==='ArrowRight'&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor').disabled)$('#wvor').click();});
 
+if(zetStap(UitlegHulp.hervat()))TAB='uitleg';   // terug van een ander lab: verder bij dezelfde stap
 zetTab(TAB);
 if(TAB==='oefen'&&K.LEVELS.some(l=>l.id===onderdeel))startRonde(onderdeel);
 </script>

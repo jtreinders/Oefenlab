@@ -2,6 +2,8 @@
 // Het materiaal komt uit de Tekstenbank (../tekstenbank/data/leerjaar-1.json, sleutel hoofd_bijzaken).
 // Niets wordt verstuurd; voortgang alleen in localStorage.
 
+import { HULP } from './uitleghulp.js';
+const { UitlegHulp } = window;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schud = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -207,21 +209,29 @@ function dias() {
   const vb = n => FRAG.find(r => r.verband === n);
   const t = TEKST[0];
   return [
-    { kop: 'Tekstverbanden en signaalwoorden', tekst: `Zinnen en alinea’s hangen met elkaar samen. Dat heet een <b>tekstverband</b>. Een <b>signaalwoord</b> laat zien welk verband er is. Als je het verband herkent, begrijp je de tekst beter.<table class="verbandtabel"><tr><th>verband</th><th>signaalwoorden</th></tr>${NAMEN.map(n => `<tr><td>${n}</td><td>${esc(VERBAND[n].sw)}</td></tr>`).join('')}</table>`, beeld: () => tekenFrag(vb('tegenstellend'), { toon: true, caption: ['Voorbeeld', 'Het signaalwoord is gemarkeerd.'] }) },
-    ...NAMEN.filter(vb).map(n => ({ kop: `${n[0].toUpperCase() + n.slice(1)} verband`, tekst: `Het tweede deel geeft ${esc(VERBAND[n].wat)}. Signaalwoorden: <i>${esc(VERBAND[n].sw)}</i>.${n === 'oorzakelijk' ? ' Let op: bij een oorzaak gebeurt iets <b>vanzelf</b>. Niemand kiest het.' : n === 'redengevend' ? ' Let op: bij een reden <b>kiest</b> iemand iets of zegt iets, en legt uit waarom.' : ''}`, beeld: () => tekenFrag(vb(n), { toon: true, caption: [n, 'Het signaalwoord is gemarkeerd.'] }) })),
-    { kop: 'Hoofd- en bijzaken', tekst: 'De <b>hoofdzaak</b> is de belangrijkste informatie: wat moet de lezer weten of doen? <b>Bijzaken</b> zijn details, voorbeelden of extra informatie. Laat je een bijzaak weg, dan blijft de boodschap hetzelfde. In een samenvatting zet je alleen de hoofdzaken.', beeld: () => tekenTekst(t, { toon: { hoofd: true, bij: true }, feedback: true, caption: ['Hoofd- en bijzaken', 'Hoofdzaak en bijzaken gemarkeerd.'] }) }
+    { uid: 'tv-wat', kop: 'Tekstverbanden en signaalwoorden', tekst: `Zinnen en alinea’s hangen met elkaar samen. Dat heet een <b>tekstverband</b>. Een <b>signaalwoord</b> laat zien welk verband er is. Als je het verband herkent, begrijp je de tekst beter.<table class="verbandtabel"><tr><th>verband</th><th>signaalwoorden</th></tr>${NAMEN.map(n => `<tr><td>${n}</td><td>${esc(VERBAND[n].sw)}</td></tr>`).join('')}</table>`, beeld: () => tekenFrag(vb('tegenstellend'), { toon: true, caption: ['Voorbeeld', 'Het signaalwoord is gemarkeerd.'] }) },
+    ...NAMEN.filter(vb).map(n => ({ uid: `tv-${n}`, kop: `${n[0].toUpperCase() + n.slice(1)} verband`, tekst: `Het tweede deel geeft ${esc(VERBAND[n].wat)}. Signaalwoorden: <i>${esc(VERBAND[n].sw)}</i>.${n === 'oorzakelijk' ? ' Let op: bij een oorzaak gebeurt iets <b>vanzelf</b>. Niemand kiest het.' : n === 'redengevend' ? ' Let op: bij een reden <b>kiest</b> iemand iets of zegt iets, en legt uit waarom.' : ''}`, beeld: () => tekenFrag(vb(n), { toon: true, caption: [n, 'Het signaalwoord is gemarkeerd.'] }) })),
+    { uid: 'tv-hoofdzaken', kop: 'Hoofd- en bijzaken', tekst: 'De <b>hoofdzaak</b> is de belangrijkste informatie: wat moet de lezer weten of doen? <b>Bijzaken</b> zijn details, voorbeelden of extra informatie. Laat je een bijzaak weg, dan blijft de boodschap hetzelfde. In een samenvatting zet je alleen de hoofdzaken.', beeld: () => tekenTekst(t, { toon: { hoofd: true, bij: true }, feedback: true, caption: ['Hoofd- en bijzaken', 'Hoofdzaak en bijzaken gemarkeerd.'] }) }
   ];
 }
 let UITLEG = 0;
+// Komt de leerling terug uit een ander lab, dan gaat de uitleg verder bij dezelfde stap.
+function hervatUitleg() {
+  const terug = UitlegHulp.hervat();
+  const i = dias().findIndex(d => d.uid === terug);
+  if (i >= 0) { UITLEG = i; S.tab = 'uitleg'; }
+}
 function renderUitleg() {
   const D = dias(), k = Math.min(UITLEG, D.length - 1), d = D[k];
   d.beeld();
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><p>${d.tekst}</p></div>
+      ${UitlegHulp.html(d.uid, HULP, { titel: esc(d.kop), laatste: k === D.length - 1 })}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card"><h2>Zo doe je het</h2><ol><li>Zoek het signaalwoord.</li><li>Kijk wat het tweede deel doet met het eerste: volgorde, toevoeging, tegenstelling, vergelijking, voorbeeld, gevolg, reden, doel, conclusie of samenvatting.</li><li>Twijfel tussen oorzaak en reden? Kiest iemand iets? Dan is het een reden.</li></ol>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
+  UitlegHulp.koppel({ gaNaar: id => ga(D.findIndex(x => x.uid === id)) });
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };
   $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -252,6 +262,7 @@ $('#wis-voortgang').onclick = () => {
 try {
   await laad();
   if (!FRAG.length || !INVUL.length || !TEKST.length) throw new Error('geen materiaal');
+  hervatUitleg();
   render();
 } catch {
   $('#left').innerHTML = '<section class="card"><div class="fb bad"><b>Het oefenmateriaal kon niet worden geladen.</b> Open deze pagina via de website (niet als los bestand) en probeer het opnieuw.</div></section>';

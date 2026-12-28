@@ -1,5 +1,8 @@
 // Lab "Samengestelde zin" (leerjaar 2): hoofdzin en bijzin, nevenschikkend en onderschikkend, persoonsvorm in de bijzin. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/samengestelde-zin.js';
+
 export default {
+  hulp: HULP,
   titel: 'Samengestelde zin',
   regels: {
     bijzin: 'Een <b>bijzin</b> kan niet alleen staan. Hij begint met een onderschikkend voegwoord (omdat, als, dat, toen, terwijl, …) of een betrekkelijk voornaamwoord (die, dat, wie, wat, waar…). De persoonsvorm staat in de bijzin <b>achteraan</b>.',
@@ -16,10 +19,10 @@ export default {
     stappen: ['Zoek alle persoonsvormen. Elke persoonsvorm hoort bij een eigen (deel)zin.', 'Zoek het woord dat de zinnen verbindt.', 'Staat de persoonsvorm daarna achteraan? Dan is het een bijzin en is het verbindingswoord onderschikkend of een betrekkelijk voornaamwoord.', 'Kan het tweede deel alleen staan? Dan is het een hoofdzin en is het voegwoord nevenschikkend.', 'Verwijst het verbindingswoord naar een woord ervoor? Dan is het een betrekkelijk voornaamwoord.'],
     letop: ['<i>Want</i> is nevenschikkend, <i>omdat</i> onderschikkend: <i>want het <b>regent</b></i> tegenover <i>omdat het <b>regent</b></i>.', '<i>Dat</i> kan een voegwoord zijn (<i>Ik hoop dat je komt</i>) of een betrekkelijk voornaamwoord (<i>het huis dat daar staat</i>).', 'Een bijzin kan ook vooraan staan: <i>Als het regent, blijf ik thuis.</i> Na de bijzin volgt dan de persoonsvorm van de hoofdzin.'],
     voorbeelden: [
-      { zin: 'Ik blijf thuis [omdat] [het] [regent].', tekst: '<i>Omdat het regent</i> is een bijzin: de persoonsvorm <i>regent</i> staat achteraan.' },
-      { zin: 'Ik blijf thuis, [want] het regent.', tekst: '<i>Want</i> is nevenschikkend: <i>het regent</i> kan alleen staan.' },
-      { zin: 'De fiets [die] ik kreeg, is rood.', tekst: '<i>Die</i> verwijst naar <i>de fiets</i>: betrekkelijk voornaamwoord.' },
-      { zin: '[Als] [het] [regent], blijf ik thuis.', tekst: 'De bijzin staat vooraan. Daarna komt de persoonsvorm van de hoofdzin: <i>blijf</i>.' }
+      { id: 'vb-omdat', zin: 'Ik blijf thuis [omdat] [het] [regent].', tekst: '<i>Omdat het regent</i> is een bijzin: de persoonsvorm <i>regent</i> staat achteraan.' },
+      { id: 'vb-want', zin: 'Ik blijf thuis, [want] het regent.', tekst: '<i>Want</i> is nevenschikkend: <i>het regent</i> kan alleen staan.' },
+      { id: 'vb-die', zin: 'De fiets [die] ik kreeg, is rood.', tekst: '<i>Die</i> verwijst naar <i>de fiets</i>: betrekkelijk voornaamwoord.' },
+      { id: 'vb-als', zin: '[Als] [het] [regent], blijf ik thuis.', tekst: 'De bijzin staat vooraan. Daarna komt de persoonsvorm van de hoofdzin: <i>blijf</i>.' }
     ]
   },
   stappen: [

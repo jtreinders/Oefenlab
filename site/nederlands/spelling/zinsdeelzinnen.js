@@ -1,5 +1,8 @@
 // Lab "Zinsdeelzinnen" (leerjaar 2, vooral havo): onderwerpszin, lijdendvoorwerpszin, meewerkendvoorwerpszin en bijwoordelijke bijzin. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/zinsdeelzinnen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Zinsdeelzinnen',
   regels: {
     bijzin: 'De <b>bijzin</b> begint met een voegwoord (<i>dat, of, als, toen, omdat</i>) of een woord als <i>wie, wat, waar, hoe</i>. De persoonsvorm staat achteraan. Na een bijzin vooraan volgt meteen de persoonsvorm van de hoofdzin.',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Zoek de persoonsvorm van de hoofdzin.', 'Geef het begin en het einde van de bijzin aan.', 'Vervang de bijzin door een woord of woordgroep.', 'Ontleed de hoofdzin: welk zinsdeel is dat woord?', 'De bijzin is hetzelfde zinsdeel: ow-zin, lv-zin, mv-zin of bwb-zin.'],
     letop: ['Een bijzin met <i>dat</i> of <i>of</i> na <i>zeggen, weten, hopen, vragen</i> is meestal een lv-zin.', 'Een bijzin met <i>als, toen, omdat, doordat, nadat, zodra, terwijl</i> is meestal een bwb-zin.', 'Een bijzin met <i>wie</i> of <i>wat</i> vooraan kan een ow-zin, lv-zin of mv-zin zijn: ontleed de hoofdzin.'],
     voorbeelden: [
-      { zin: '[Wie] [het] [eerst] [komt], mag kiezen.', tekst: 'De eerste mag kiezen: de bijzin is het onderwerp (ow-zin).' },
-      { zin: 'Hij vertelde [dat] [hij] [gaat] [verhuizen].', tekst: 'Hij vertelde het nieuws: de bijzin is het lijdend voorwerp (lv-zin).' },
-      { zin: '[Als] [het] [vriest], drinken we chocolademelk.', tekst: 'Bij vorst drinken we chocolademelk: bijwoordelijke bijzin (bwb-zin).' }
+      { id: 'vb-wie', zin: '[Wie] [het] [eerst] [komt], mag kiezen.', tekst: 'De eerste mag kiezen: de bijzin is het onderwerp (ow-zin).' },
+      { id: 'vb-dat', zin: 'Hij vertelde [dat] [hij] [gaat] [verhuizen].', tekst: 'Hij vertelde het nieuws: de bijzin is het lijdend voorwerp (lv-zin).' },
+      { id: 'vb-als', zin: '[Als] [het] [vriest], drinken we chocolademelk.', tekst: 'Bij vorst drinken we chocolademelk: bijwoordelijke bijzin (bwb-zin).' }
     ]
   },
   stappen: [

@@ -3,5 +3,8 @@
  "paginatitel": "Herleiden – haakjes wegwerken en vereenvoudigen",
  "ondertitel": "haakjes, breuken en wortels",
  "beschrijving": "Werk haakjes weg, gebruik merkwaardige producten, vereenvoudig breuken en wortels, en los gebroken vergelijkingen op.",
- "beeldnaam": "Het rekenblad"
+ "beeldnaam": "Het rekenblad",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
 }

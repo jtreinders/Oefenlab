@@ -1,7 +1,10 @@
 // Lab "Bijvoeglijk naamwoord". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const P = b => `${b},${b}e,${b}s,${b}es`;
 const metOpties = z => `${z}|${P(z.match(/\(([^)]+)\)[.?!]?\|/)[1])}`;
+import HULP from './hulp/bijvoeglijk-naamwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bijvoeglijk naamwoord',
   regels: {
     m: '<b>Mannelijk enkelvoud</b>: het bijvoeglijk naamwoord krijgt geen uitgang.',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Over wie of wat zegt het woord iets?', 'Is dat mannelijk of vrouwelijk?', 'Is het enkelvoud of meervoud?', 'Zet de goede uitgang erachter: niets, -e, -s of -es.'],
     letop: ['Eindigt het woord al op -e (rouge, jeune)? Dan komt er geen extra e bij.', 'De -e maakt de laatste medeklinker hoorbaar: <i lang="fr">petit</i> ("peti") – <i lang="fr">petite</i> ("petiet").', 'De meeste bijvoeglijke naamwoorden staan in het Frans <b>achter</b> het zelfstandig naamwoord: <i lang="fr">un livre intéressant</i>.'],
     voorbeelden: [
-      { zin: 'Il est [petit].', tekst: '<i>Il</i> is mannelijk enkelvoud. Geen uitgang: <b>petit</b>.' },
-      { zin: 'Elle est [petite].', tekst: '<i>Elle</i> is vrouwelijk enkelvoud. Met -e: <b>petite</b>.' },
-      { zin: 'Elles sont [contentes].', tekst: '<i>Elles</i> is vrouwelijk meervoud. Met -es: <b>contentes</b>.' }
+      { id: 'vb-petit', zin: 'Il est [petit].', tekst: '<i>Il</i> is mannelijk enkelvoud. Geen uitgang: <b>petit</b>.' },
+      { id: 'vb-petite', zin: 'Elle est [petite].', tekst: '<i>Elle</i> is vrouwelijk enkelvoud. Met -e: <b>petite</b>.' },
+      { id: 'vb-contentes', zin: 'Elles sont [contentes].', tekst: '<i>Elles</i> is vrouwelijk meervoud. Met -es: <b>contentes</b>.' }
     ]
   },
   stappen: [

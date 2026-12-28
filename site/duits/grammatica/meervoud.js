@@ -1,5 +1,8 @@
 // Lab "Meervoud". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/meervoud.js';
+
 export default {
+  hulp: HULP,
   titel: 'Meervoud',
   regels: {
     e: 'Dit woord krijgt in het meervoud <b>-e</b>, soms met een umlaut: <i lang="de">der Hund → die Hunde, der Stuhl → die Stühle</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Is het een vrouwelijk woord? Meestal <b>-n</b> of <b>-en</b>.', 'Eindigt het op -er, -el, -en of -chen? Meestal geen uitgang.', 'Is het een leenwoord of eindigt het op -o, -a, -y? Meestal <b>-s</b>.', 'Korte mannelijke woorden: vaak <b>-e</b>. Korte onzijdige woorden: vaak <b>-er</b>.'],
     letop: ['De umlaut (ä, ö, ü) hoort bij het meervoud: <i lang="de">Buch → Bücher, Hand → Hände</i>.', 'Bij het typen kun je de knoppen ä, ö, ü gebruiken.', 'Een Duits zelfstandig naamwoord schrijf je altijd met een <b>hoofdletter</b>: <i lang="de">Hunde</i>, niet <i lang="de">hunde</i>. Bij Invullen telt de hoofdletter mee.', 'Dit zijn vuistregels. Er zijn uitzonderingen.'],
     voorbeelden: [
-      { zin: 'Die [Hunde] spielen im Garten.', tekst: '<i>Hund</i> krijgt <b>-e</b>: Hunde.' },
-      { zin: 'Die [Kinder] lachen.', tekst: '<i>Kind</i> krijgt <b>-er</b>: Kinder.' },
-      { zin: 'Ich habe zwei [Schwestern].', tekst: '<i>Schwester</i> is vrouwelijk en krijgt <b>-n</b>: Schwestern.' }
+      { id: 'vb-hunde', zin: 'Die [Hunde] spielen im Garten.', tekst: '<i>Hund</i> krijgt <b>-e</b>: Hunde.' },
+      { id: 'vb-kinder', zin: 'Die [Kinder] lachen.', tekst: '<i>Kind</i> krijgt <b>-er</b>: Kinder.' },
+      { id: 'vb-schwestern', zin: 'Ich habe zwei [Schwestern].', tekst: '<i>Schwester</i> is vrouwelijk en krijgt <b>-n</b>: Schwestern.' }
     ]
   },
   stappen: [

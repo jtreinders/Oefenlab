@@ -1,5 +1,8 @@
 // Lab "Woordvolgorde". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/woordvolgorde.js';
+
 export default {
+  hulp: HULP,
   titel: 'Woordvolgorde',
   regels: {
     svo: 'De vaste volgorde is: <b>onderwerp – werkwoord – rest</b>. Het onderwerp staat vóór het werkwoord.',
@@ -12,9 +15,9 @@ export default {
     stappen: ['Begin met het onderwerp: wie of wat?', 'Zet het werkwoord erachter.', 'Zet woorden als always en never vóór het werkwoord (maar achter am, is, are).', 'Sluit af met de plaats en daarna de tijd.'],
     letop: ['Anders dan in het Nederlands: <i lang="en">Tomorrow <b>I go</b></i>, niet <i>Tomorrow go I</i>.', '<i lang="en">I often play</i>, maar <i lang="en">I am often tired</i>.', 'Plaats vóór tijd: <i lang="en">at school on Monday</i>.'],
     voorbeelden: [
-      { zin: 'She [often] plays tennis.', tekst: '<i>Often</i> staat vóór het werkwoord <i>plays</i>.' },
-      { zin: 'He is [always] late.', tekst: 'Bij <i>is</i> staat <i>always</i> erachter.' },
-      { zin: 'We play football in the park on Saturday.', tekst: 'Onderwerp – werkwoord – rest – plaats – tijd.' }
+      { id: 'vb-often', zin: 'She [often] plays tennis.', tekst: '<i>Often</i> staat vóór het werkwoord <i>plays</i>.' },
+      { id: 'vb-always', zin: 'He is [always] late.', tekst: 'Bij <i>is</i> staat <i>always</i> erachter.' },
+      { id: 'vb-zin', zin: 'We play football in the park on Saturday.', tekst: 'Onderwerp – werkwoord – rest – plaats – tijd.' }
     ]
   },
   stappen: [

@@ -1,5 +1,6 @@
 /* Hulpteksten bij Uitleg van Remweg en veiligheid (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in verkeerslab-app.js.
    Spaarzaam: alleen bij een echt struikelpunt. De rekenvoorbeelden gebruiken getallen die niet in Oefenen voorkomen. */
+import './verkeerslab-hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, WIT, BRUIN, f, nl, klem, klok, letter } from './hulpbeeld.js';
 const ROOD = '#c2410c', GRAS = '#b9d8a8';
 
@@ -70,7 +71,8 @@ export const HULP = {
   'veilige-snelheid': { geen: 'een korte opsomming van regels' },
   kreukelzone: { snap: `<p>Waarom is kapotgaan goed? Omdat de auto dan <b>langer</b> doet over het stoppen. Dat ken je van springen.</p><div data-uh-anim="rv-springen"></div><p>De kreukelzone is dus eigenlijk de knieën van de auto.</p>` },
   gordel: { snap: `<p>Wat duwt je naar voren bij een botsing? <b>Niets!</b> Het lijkt alleen zo. In een bus merk je hetzelfde.</p><div data-uh-anim="rv-bus"></div><p>De gordel trekt je wél: naar achteren, zodat je samen met de auto stopt.</p>` },
-  botsingstijd: { snap: `<p>Δt staat <b>onder</b> de deelstreep. Deel je door een groter getal, dan komt er minder uit. Stel: 50 kg gaat van 8 m/s naar 0. Dan is m · Δv = 400.</p><div class="tabelvak"><table><thead><tr><th>Δt</th><th>kracht</th></tr></thead><tbody><tr><td>0,02 s</td><td>400 : 0,02 = 20 000 N</td></tr><tr><td>0,08 s</td><td>400 : 0,08 = 5000 N</td></tr></tbody></table></div><p>Vier keer zo lang remmen geeft een vier keer zo kleine kracht.</p>` },
+  botsingstijd: { snap: `<p>Δt staat <b>onder</b> de deelstreep. Deel je door een groter getal, dan komt er minder uit. Stel: 50 kg gaat van 8 m/s naar 0. Dan is m · Δv = 400.</p><div class="tabelvak"><table><thead><tr><th>Δt</th><th>kracht</th></tr></thead><tbody><tr><td>0,02 s</td><td>400 : 0,02 = 20 000 N</td></tr><tr><td>0,08 s</td><td>400 : 0,08 = 5000 N</td></tr></tbody></table></div><p>Vier keer zo lang remmen geeft een vier keer zo kleine kracht.</p>
+<div data-uh-anim="rv-uitsmeren"></div>` },
   'remweg-v2': { geen: 'de formule volgt uit stap 3 en 4, waar de hulp al staat' },
   vervolg: [
     { naar: 'kracht-en-beweging/index.html', tekst: 'Kracht, beweging en energie', waarom: 'Daar leer je meer over F = m · a en traagheid.' },

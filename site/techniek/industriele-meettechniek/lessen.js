@@ -235,3 +235,11 @@ export const bySensor = {
   calibrator: ['referencePoint'], spectro: ['wavelength', 'concentration', 'path'], ph: ['ph', 'sampleTemp'],
   ec: ['conductivity', 'sampleTemp', 'compensate'], optical: ['distance']
 };
+
+// Vaste ID's van de uitlegstappen: eerst elke sensor, dan de formule en het onderzoek. Ze horen bij uitleghulp.js en de volgorde van uitlegStappen.
+for (const m of modules) m.stapIds = [...m.sensors.map(s => `${m.id}-${s.id}`), `${m.id}-formule`, `${m.id}-onderzoek`];
+
+/** De uitlegstappen van een module: [titel, tekst, sensor in beeld]. */
+export const uitlegStappen = m => [...m.sensors.map(s => [s.name, s.explanation, s.id]),
+  ['Van meting naar waarde', m.formula, m.sensors[0].id],
+  ['Zelf onderzoeken', m.task, m.sensors[0].id]];

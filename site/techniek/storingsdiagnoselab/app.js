@@ -4,6 +4,8 @@ import {investigation,measure,compatible,diagnose,repair,quality} from '../mecha
 import {machine, ladderDrawing} from './beeld.js';
 import {vibrations} from './scenario-model.js';
 import {systems} from './scenarios.js';
+import '../../gedeeld/uitleghulp.js';
+import {HULP} from './uitleghulp.js';
 import {oefenvragenVoor, storingStappen, waarde} from './oefenvragen.js';
 
 storingStappen();
@@ -234,9 +236,10 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
 start(systems.map(system=>({
   ...system,...oefenvragenVoor(system),practiceTitle:'Open onderzoek: zoek zelf de storing (met beoordeling van je methode)',
   mount:ctx=>mount(system,ctx),action:'Bouw een storing in en meet',
+  stapIds:['diag-volg','diag-hypothese','diag-toets'], // bij elke installatie dezelfde drie stappen
   steps:[
     ['Volg de installatie',system.summary+' Begin bij de klacht en bepaal welke onderdelen normaal samenwerken.'],
     ['Leg hypotheses naast elkaar','Meet eerst bij een punt dat twee mogelijke oorzaken verschillend zou laten reageren. Vergelijk met de normale referentie. Noteer een hypothese en sluit een alternatief uit zodra je meetbewijs hebt.'],
     ['Toets je diagnose','Kies een oorzaak en controleer het bewijs. Voer de virtuele herstelactie uit. Meet daarna op een punt waar de storing eerder zichtbaar was.']
   ]
-})));
+})),{hulp:HULP});

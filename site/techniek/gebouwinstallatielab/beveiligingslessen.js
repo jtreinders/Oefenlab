@@ -1,6 +1,7 @@
 export const lessons = {
   overstroom: {
     title: 'Overbelasting of kortsluiting?',
+    stapIds: ['bev-normaal', 'bev-overbelasting', 'bev-foutstroom', 'bev-zekering'],
     steps: [
       ['Normale belasting', 'Bij 10 A blijft de 16 A-automaat dicht. De bimetaalstrook warmt iets op. Warmteafgifte voorkomt dat zij de uitschakelgrens bereikt.', { amps: 10 }],
       ['Langdurige overbelasting', 'Bij 24 A buigt het bimetaal door opwarming. Het ontgrendelt de veer en het contact opent.', { amps: 24 }],
@@ -18,6 +19,7 @@ export const lessons = {
   },
   aardlek: {
     title: 'Welke stroom komt terug?',
+    stapIds: ['aard-gelijk', 'aard-verschil', 'aard-uitschakelen', 'aard-drempel'],
     steps: [
       ['Gelijke stromen', 'De fase en de nul voeren elk 4 A. Door hun tegengestelde richting is de somstroom nul.', { insulation: false }],
       ['Verschil door lekstroom', 'Een deel van de stroom loopt via PE terug. PE gaat buiten de kern om. Door de kern loopt in de fase meer stroom dan in de nul.', { insulation: true, resistance: 4600 }],
@@ -35,6 +37,7 @@ export const lessons = {
   },
   isolatie: {
     title: 'Volg de route via de kast',
+    stapIds: ['isf-intact', 'isf-kast', 'isf-pe', 'isf-goed'],
     steps: [
       ['Isolatie intact', 'De fasegeleider blijft gescheiden van de metalen kast. De beschermingsleiding voert hier geen stroom.', { insulation: false }],
       ['Fase raakt de kast', 'Bij deze isolatiefout ontstaat via de kast en PE een tweede retourpad naar de bron. Aan de vertakking splitst de stroom.', { insulation: true, earth: true, resistance: 4600 }],
@@ -52,6 +55,7 @@ export const lessons = {
   },
   selectiviteit: {
     title: 'Welke beveiliging opent eerst?',
+    stapIds: ['sel-groep', 'sel-snel', 'sel-verdeler'],
     steps: [
       ['Fout achter de groep', 'De fouttak voert 120 A. De hoofdautomaat voert daarnaast 4 A voor de gezonde groep. Vergelijk de twee punten in de grafiek.', { amps: 120, fault: 'groep' }],
       ['Snellere hoofdautomaat', 'Kies de snelle hoofdautomaat. Bij dezelfde foutstroom kan nu de hoofdautomaat eerder openen. De fout onderbreekt dan de voeding van de hele verdeler.', { amps: 120, fault: 'groep', upstream: 'snel' }],

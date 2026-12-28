@@ -275,9 +275,11 @@ function tekenOpwekken(){
     const L=160;let pos=M.oauto?Math.sin(2*Math.PI*t*M.snel/2)*1.25:M.positie;
     const x=pos,xm=300+x*L;
     const U=K.inductie(M.ON,x,snelheid,1);
-    for(let k=0;k<12;k++){const xx=230+k*12.7;s+=`<ellipse cx="${xx}" cy="170" rx="6" ry="46" fill="none" stroke="url(#mg-copper)" stroke-width="3"/>`;}
-    s+=tekst(300,112,`spoel (${M.ON} windingen)`,{fs:12});
-    s+=staafmagneet(xm,170,0);
+    // De veldlijnen horen bij de magneet en bewegen mee. De achterkant van de windingen ligt achter de magneet, de voorkant ervoor.
+    s+=`<defs><clipPath id="mg-spoelveld"><rect x="0" y="0" width="600" height="264"/></clipPath></defs><g clip-path="url(#mg-spoelveld)" opacity=".6"><g data-veld="magneet" transform="translate(${(xm-300).toFixed(1)} 0)">${tekenLijnen(lijnenVoor('opwekken',K.magneet(300,170,0),10))}</g></g>`;
+    const wikkel=voor=>Array.from({length:12},(_,k)=>`<path d="M${(230+k*12.7).toFixed(1)} 124a6 46 0 0 ${voor?1:0} 0 92" fill="none" stroke="${voor?'url(#mg-copper)':'#8a5a2b'}" stroke-width="3"/>`).join('');
+    s+=wikkel(false)+staafmagneet(xm,170,0)+wikkel(true);
+    s+=`<rect x="232" y="98" width="136" height="19" rx="4" fill="#fff" opacity=".85"/>`+tekst(300,112,`spoel (${M.ON} windingen)`,{fs:13});
     s+=`<path d="M230 216 L230 300 L250 300 M370 216 L370 300 L350 300" fill="none" stroke="${ink}" stroke-width="2"/>`;
     const Umax=Math.max(2,1.71*M.ON*(M.oauto?3.93*M.snel:4)/100);
     s+=meter(300,320,U,Umax);

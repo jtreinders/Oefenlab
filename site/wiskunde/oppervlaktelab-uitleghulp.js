@@ -1,9 +1,9 @@
-/* Hulpteksten bij Uitleg van Oppervlakte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met elf animaties (uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Oppervlakte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijftien animaties (uitlegbeeld.js).
    Stap-ID's: WALKS in oppervlaktelab.html. De maten in de voorbeelden liggen buiten de maten die Oefenen trekt.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
   const { maak, zet, T, L, V, R, C, boog, haak, pijl, lijnpad, draai, loop, pk, rij, nl, klem, BRUIN, VAK, INKT } = globalThis.WisBeeld;
-  const anim = n => `<div data-uh-anim="${n}"></div>`;
+  const anim = n => `<div data-uh-anim="${n}"></div>`, tussen = (a, b, u) => a + (b - a) * u;
   const BEELD = 'het beeld laat dit zien', SOM = 'alleen invullen en uitrekenen', WACHT = 'wacht op JT: twijfelpunt in de gewone uitleg (#2516)';
 
   /* Tuin van 10 bij 4 m: 28 m hek en 40 graszoden van 1 m². 26 px = 1 m. */
@@ -82,6 +82,34 @@
   teken: (s, i) => { const { d, h, x, y } = ET, b = Math.PI * d * s.v, el = (cy, k) => `<ellipse cx="${x + d / 2}" cy="${cy}" rx="${d / 2}" ry="11" fill="${k}" stroke="${INKT}" stroke-width="2"/>`; return el(y + h, '#d5dbe5') + R(x, y, d, h, { k: s.v > .97 ? 'grijs' : 1, r: false }) + L(x, y, x, y + h) + L(x + d, y, x + d, y + h) + el(y, '#d5dbe5') + (s.v ? R(x + d, y, b, h, { k: 1 }) : T(x + d / 2, y + 62, 'soep', { m: 18 })) + (s.v > .5 ? T(x + d + b / 2, y + 56, 'soep', { m: 18 }) : '') + (i === 2 ? L(x + d, y + h + 14, x + d + b, y + h + 14, { k: BRUIN, d: 4 }) + T(x + d + b / 2, y + h + 38, 'omtrek ≈ 25,1 cm', { k: BRUIN }) + L(x + d + b, y, x + d + b, y + h, { k: BRUIN, d: 4 }) + T(x + d + b - 10, y + 56, '11 cm', { k: BRUIN, a: 'end' }) : ''); } }));
 
   /* De schil van een sinaasappel vult vier cirkels met dezelfde straal: 4 × π × r × r. */
+  /* Een hectare (100 bij 100 m) met daarin voetbalvelden van 105 bij 68 m, als strook van even veel m². 1 m = 1,7 px. */
+  zet('op-hectare', maak({ naam: 'In een vierkant van een hectare past een heel voetbalveld en nog bijna een half', hoog: 214, scenes: [
+    ['Dit is één hectare: 100 bij 100 meter, dus 10 000 m².', { a: 0, b: 0 }],
+    ['Een voetbalveld is 7140 m². Vorm het om tot een strook die precies past. Er blijft ruimte over.', { a: 1 }],
+    ['In de rest gaat nog 2860 m². Dat is 0,4 veld. Samen bijna anderhalf voetbalveld.', { b: 1 }]],
+  teken: s => { const X = 40, Y = 16, m = 1.7, h = 71.4 * m; return R(X, Y, 170, 170, { k: '#fff' }) + (s.a > 0 ? R(X, Y, 170 * s.a, h, { k: '#86c58c' }) + (s.a > .95 ? L(X + 85, Y, X + 85, Y + h, { k: '#fff', d: 2 }) + C(X + 85, Y + h / 2, 18, { k: '#86c58c', r: '#fff' }) : '') : '') + (s.b > 0 ? R(X, Y + h, 170 * s.b, 170 - h, { k: '#b9dfbd' }) : '') + T(X + 85, 204, '100 m', { m: 15 }) + T(282, 84, s.a > .5 ? '1 veld' : '1 hectare', { m: 19 }) + (s.b > .5 ? T(282, 166, '+ 0,4 veld', { m: 19 }) : ''); } }));
+
+  /* Een trapezium wordt langs twee lijnen losgeknipt. */
+  zet('op-knippen', maak({ naam: 'Een trapezium wordt langs twee rechte lijnen in twee driehoeken en een rechthoek geknipt', hoog: 200, scenes: [
+    ['Een trapezium. De korte zijde ligt boven.', { l: 0, u: 0 }],
+    ['Trek vanuit de twee bovenste hoekpunten een lijn recht naar beneden.', { l: 1 }],
+    ['Knip los. Je hebt een rechthoek en twee rechthoekige driehoeken.', { u: 1 }]],
+  teken: s => { const u = 26 * s.u, a = [[50 - u, 156], [110 - u, 156], [110 - u, 50]], c = [[230 + u, 50], [230 + u, 156], [310 + u, 156]]; return V(a, { k: 2, r: s.l > .9 ? INKT : false }) + V([[110, 50], [230, 50], [230, 156], [110, 156]], { k: 1, r: s.l > .9 ? INKT : false }) + V(c, { k: 2, r: s.l > .9 ? INKT : false }) + (s.u < .02 ? V([[50, 156], [110, 50], [230, 50], [310, 156]], { k: 'none' }) : '') + (s.l > 0 ? L(110, 50, 110, 50 + 106 * s.l, { k: BRUIN, s: 1 }) + L(230, 50, 230, 50 + 106 * s.l, { k: BRUIN, s: 1 }) : '') + (s.u > .9 ? haak(a[0], a[1], a[2]) + haak(c[0], c[1], c[2]) + T(170, 110, 'rechthoek') : ''); } }));
+
+  /* De hoekdriehoek in een lijst van 7 bij 5 hokjes. */
+  zet('op-lijst', maak({ naam: 'In de hoek van een lijst licht één driehoek op; de hokjes langs de twee rechte zijden worden geteld', hoog: 214, scenes: [
+    ['Een vierhoek in een lijst. In elke hoek blijft een driehoek over. Kijk naar deze ene.', { b: 0, h: 0 }],
+    ['De rechte hoek zit in de hoek van de lijst. Tel langs de onderkant: 3 hokjes.', { b: 3 }],
+    ['Tel langs de zijkant: 2 hokjes. Dit zijn de basis en de hoogte. De schuine zijde heb je niet nodig.', { h: 2 }]],
+  teken: s => { const g = 34, p = (x, y) => [60 + x * g, 184 - y * g]; return rij(8, i => L(...p(i, 0), ...p(i, 5), { k: '#c9d2e0', d: 1 })) + rij(6, i => L(...p(0, i), ...p(7, i), { k: '#c9d2e0', d: 1 })) + V([p(3, 0), p(7, 1), p(5, 5), p(0, 2)], { k: 'licht' }) + V([p(0, 0), p(3, 0), p(0, 2)], { k: 2 }) + R(...p(0, 5), 7 * g, 5 * g, { k: 'none', d: 3 }) + haak(p(3, 0), p(0, 0), p(0, 2)) + (s.b > 0 ? L(...p(0, 0), ...p(s.b, 0), { k: VAK, d: 6 }) + T(p(1.5, 0)[0], 206, Math.round(s.b), { k: VAK, m: 18 }) : '') + (s.h > 0 ? L(...p(0, 0), ...p(0, s.h), { k: VAK, d: 6 }) + T(42, p(0, .8)[1], Math.round(s.h), { k: VAK, m: 18 }) : ''); } }));
+
+  /* Omtrek is een touwtje (cm), oppervlakte zijn vierkantjes (cm²). */
+  zet('op-eenheid', maak({ naam: 'De rand van een cirkel wordt een recht touwtje; het binnenste wordt gevuld met vierkantjes', hoog: 224, scenes: [
+    ['Een cirkel. Je kunt twee dingen meten: de rand en het binnenste.', { u: 0, v: 0 }],
+    ['De rand is een touwtje. Een touwtje meet je in cm. Dat is de omtrek.', { u: 1 }],
+    ['Het binnenste vul je met vierkantjes. Die tel je in cm². Dat is de oppervlakte.', { v: 1 }]],
+  teken: s => { const r = 50, e = 12.5; return C(76, 84, r, { k: 2, r: s.u > .02 ? '#c9d2e0' : BRUIN, d: 4 }) + C(272, 84, r, { k: 'licht', d: 1.5 }) + rij(8, i => rij(8, j => { const x = -r + i * e, y = -r + j * e, q = Math.hypot(Math.max(Math.abs(x), Math.abs(x + e)), Math.max(Math.abs(y), Math.abs(y + e))) <= r + 1, o = klem(s.v * 9 - j); return q && o > 0 ? R(272 + x, 84 + y, e, e, { k: 1, d: 1, o }) : ''; })) + (s.u > .02 ? (() => { const lang = 2 * Math.PI * r, krom = (1 - s.u) / r, n = 60, p = Array.from({ length: n + 1 }, (_, i) => { const l = lang * i / n; return krom < 1e-4 ? [20 + l, 176] : [tussen(76, 20, s.u) + Math.sin(l * krom) / krom, tussen(134, 176, s.u) - (1 - Math.cos(l * krom)) / krom]; }); return lijnpad(p, { k: BRUIN, d: 5 }); })() : '') + (s.u > .95 ? T(180, 206, 'omtrek in cm', { k: BRUIN }) : '') + (s.v > .95 ? T(272, 156, 'oppervlakte in cm²', { k: VAK, m: 15 }) : ''); } }));
+
   zet('op-schil', maak({ naam: 'De schil van een sinaasappel vult vier cirkels die even breed zijn als de sinaasappel', hoog: 214, scenes: [
     ['Snijd een sinaasappel door en trek vier keer om de helft. Je hebt vier cirkels met dezelfde straal.', { v: 0 }],
     ['Pel hem. Leg de schil in stukjes in de cirkels. De helft van de schil vult er twee.', { v: 2 }],
@@ -98,7 +126,7 @@
     },
     'rechthoek-hectare': {
       meer: `<p>Een hectare klinkt klein, maar het is een flink stuk. Een voetbalveld van 105 bij 68 m is 7140 m². Dat is ongeveer 0,7 ha.</p>
-<p>Op één hectare past dus bijna <b>anderhalf voetbalveld</b>. Boeren en boswachters rekenen in hectares, omdat het aantal m² al snel heel groot wordt.</p>`
+<p>Op één hectare past dus bijna <b>anderhalf voetbalveld</b>. Boeren en boswachters rekenen in hectares, omdat het aantal m² al snel heel groot wordt.</p>${anim('op-hectare')}`
     },
     'driehoek-hoogte': { geen: 'het beeld toont het teken van de rechte hoek; het echte struikelpunt (hoogte buiten de figuur) staat bij Stomphoekige driehoek' },
     'driehoek-rechthoek': {
@@ -121,11 +149,11 @@
 <p>De rechthoek bestaat dus uit de vlieger en nog eens evenveel lege ruimte. Daarom staat er 0,5 in de formule.</p>${anim('op-hoekjes')}`
     },
     'ruit-uitrekenen': { geen: SOM },
-    'verdelen-figuur': { snap: '<p>Waar zet je de lijnen? Begin bij de <b>korte</b> evenwijdige zijde. Trek vanuit elk hoekpunt daarvan een lijn recht naar de overkant.</p><p>Zo krijg je alleen rechte hoeken. In het midden staat een rechthoek. Aan elke kant blijft een rechthoekige driehoek over, en daar ken je de formule van.</p>' }, 'verdelen-delen': { geen: SOM }, 'verdelen-optellen': { geen: SOM },
+    'verdelen-figuur': { snap: `<p>Waar zet je de lijnen? Begin bij de <b>korte</b> evenwijdige zijde. Trek vanuit elk hoekpunt daarvan een lijn recht naar de overkant.</p><p>Zo krijg je alleen rechte hoeken. In het midden staat een rechthoek. Aan elke kant blijft een rechthoekige driehoek over, en daar ken je de formule van.</p>${anim('op-knippen')}` }, 'verdelen-delen': { geen: SOM }, 'verdelen-optellen': { geen: SOM },
     'lijst-rechthoek': { geen: BEELD },
     'lijst-hoeken': {
       snap: `<p>Welke maten hoor je te nemen? Kijk naar één driehoek tegelijk. De rechte hoek zit in de <b>hoek van de lijst</b>. Tel de hokjes langs de twee zijden die daar samenkomen.</p>
-<p>De schuine zijde heb je niet nodig. Die is van de vierhoek zelf.</p>`
+<p>De schuine zijde heb je niet nodig. Die is van de vierhoek zelf.</p>${anim('op-lijst')}`
     },
     'lijst-aftrekken': { geen: SOM },
     'cirkel-straal': { geen: 'legt twee woorden uit; het beeld wijst ze aan' },
@@ -134,7 +162,7 @@
     },
     'cirkel-oppervlakte': {
       snap: `<p>Twee formules met π: welke hoort waarbij? Kijk naar de <b>eenheid</b>.</p>
-<ul><li>Oppervlakte is in cm². Daarvoor heb je cm × cm nodig, dus twee keer de straal: π × straal × straal.</li><li>Omtrek is in cm. Daar komt maar één maat in voor: π × diameter.</li></ul>`,
+<ul><li>Oppervlakte is in cm². Daarvoor heb je cm × cm nodig, dus twee keer de straal: π × straal × straal.</li><li>Omtrek is in cm. Daar komt maar één maat in voor: π × diameter.</li></ul>${anim('op-eenheid')}`,
       meer: `<p>Waarom is het π × straal × straal? Snijd een pizza in punten en leg ze om en om. Dan krijg je bijna een rechthoek. Hoe smaller de punten, hoe rechter hij wordt.</p>${anim('op-pizza')}`
     },
     'balk-buitenkant': { geen: BEELD }, 'balk-uitslag': { geen: BEELD }, 'balk-optellen': { geen: SOM },

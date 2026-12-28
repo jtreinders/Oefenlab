@@ -339,6 +339,7 @@ function tekenBaan() {
   if (!S.stil) tekst(`t = ${fmtTijd(st.t)}`, 10, 20, { grootte: 13, kleur: K.soft, vet: false });
   if (S.status === 'neer') tekst('Neergestort', W - 10, 20, { uitlijn: 'right', kleur: K.rood });
   if (S.status === 'weg') tekst('Ontsnapt: hij komt niet meer terug', W - 10, 20, { uitlijn: 'right', kleur: K.ek });
+  if (S.body === 'phobos') tekst('Het model rekent met een bol', 10, H - 10, { grootte: 12, kleur: K.soft, vet: false, achter: true });
   if (vergroot) tekst(`${b.N} vergroot getekend`, 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
 }
 function tekenEnergie() {
@@ -383,13 +384,15 @@ function tekenTwee() {
     const Lf = schaalF * rij.f;
     if (PIJLEN) {
       const { links, rechts, aLinks, aRechts } = M.pijlenPaar(rij.m1, rij.m2, S.duwt);
-      const start1 = x1 + r1 * links, start2 = x2 + r2 * rechts;
-      pijl(start2, y, start2 + Lf * rechts, y, K.vak, '');
-      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, start2 + Lf * rechts / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      // De kracht begint in het zwaartepunt; het label staat net buiten de bol.
+      const start1 = x1, start2 = x2, naast1 = x1 + (r1 + 16) * links, naast2 = x2 + (r2 + 16) * rechts;
+      const vanuit = (x, dx) => { pijl(x, y, x + dx, y, '#fff', '', 6); pijl(x, y, x + dx, y, K.vak, ''); bol(x, y, 3.5, K.vak, '#fff'); };
+      vanuit(start2, Lf * rechts);
+      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, naast2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
       if (S.paar || S.vergelijk) {
-        pijl(start1, y, start1 + Lf * links, y, K.vak, '');
-        tekst('F', start1 + Lf * links / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
-      } else if (S.half) tekst('?', start1 + 16 * links, y - 12, { grootte: 20, kleur: K.vak });
+        vanuit(start1, Lf * links);
+        tekst('F', naast1, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      } else if (S.half) tekst('?', naast1, y - 12, { grootte: 20, kleur: K.vak });
       if (S.versnelling) {
         pijl(x1, y - r1 - 10, x1 + basisL * aLinks, y - r1 - 10, K.v, 'a', 2.5);
         pijl(x2, y - r2 - 10, x2 + basisL * aRechts, y - r2 - 10, K.v, 'a', 2.5);
@@ -441,6 +444,10 @@ function tekenSlinger() {
   if (zon && PIJLEN) pijl(X(q.x), Y(q.y) - rpx - 6, X(q.x) - 38, Y(q.y) - rpx - 6, K.soft, 'v<sub>J</sub>', 2.5);
   const p = pos(i), v = Math.hypot(p.vx, p.vy);
   if (PIJLEN) pijl(X(p.x), Y(p.y), X(p.x) + p.vx / 3e4 * 70, Y(p.y) - p.vy / 3e4 * 70, K.v, 'v');
+  // Fg op de sonde: naar het midden van Jupiter, lengte evenredig met 1/r². Bij de kleinste afstand 90 px.
+  const rx = q.x - p.x, ry = q.y - p.y, r2 = rx * rx + ry * ry, r1 = Math.sqrt(r2), Fkg = M.gm(b) / r2, FL = 90 * D.rp * D.rp / r2;
+  if (PIJLEN && FL >= 2) pijl(X(p.x), Y(p.y), X(p.x) + rx / r1 * FL, Y(p.y) - ry / r1 * FL, K.vak, FL > 12 ? 'F<sub>g</sub>' : '');
+  tekst(`F<sub>g</sub> = ${fmt(Fkg, 2)} N per kg`, W - 10, 40, { uitlijn: 'right', grootte: 13, kleur: K.vak });
   tekenSatelliet(ctx, X(p.x), Y(p.y), Math.atan2(Y(q.y) - Y(p.y), X(q.x) - X(p.x)), 0.9); tekst('sonde', X(p.x) + 8, Y(p.y) - 8, { grootte: 12, achter: true });
   tekst(zon ? 'Gezien vanaf de zon' : 'Gezien vanaf Jupiter', 10, 20, { grootte: 13, kleur: K.soft });
   tekst(`v = ${fmt(v / 1e3, 3)} km/s`, W - 10, 20, { uitlijn: 'right', kleur: K.v });

@@ -55,7 +55,7 @@ export const REEKSEN = [
     { id: 'o-gele-vlek', t: 'De gele vlek', p: 'Recht achter de pupil ligt de <b>gele vlek</b>. Daar zitten alleen kegeltjes, heel dicht op elkaar.', sc: D('oog', 'gele') },
     { id: 'o-blinde-vlek', t: 'De blinde vlek', p: 'Waar de oogzenuw het oog verlaat, is geen plaats voor zintuigcellen: de <b>blinde vlek</b>.', sc: W('fundus') },
     { id: 'o-macula', t: 'Als de gele vlek kapot is', p: 'Bij <b>maculadegeneratie</b> werkt de gele vlek niet goed meer. Lezen en gezichten herkennen worden moeilijk.', sc: W('macula') }] },
-  { n: 'Staafjes, kegeltjes en kleur', legUit: ['Rode, groene en blauwe kegeltjes zijn genoemd naar het licht waarvoor ze het gevoeligst zijn.', 'Binas 27A.'], stappen: [
+  { n: 'Staafjes, kegeltjes en kleur', legUit: ['Rode, groene en blauwe kegeltjes zijn genoemd naar het deel van het spectrum dat ze opvangen. De top van de rode kegeltjes ligt eigenlijk bij geelgroen licht.', 'Binas 27A.'], stappen: [
     { id: 's-twee', t: 'Twee soorten zintuigcellen', p: '<b>Staafjes</b> werken al bij weinig licht, maar zien geen kleur. <b>Kegeltjes</b> zien kleur, maar hebben meer licht nodig.', sc: W('mozaiek') },
     { id: 's-licht', t: 'Licht zet poorten dicht', p: 'Staafjes en kegeltjes doen het andersom dan de meeste zintuigcellen. Licht geeft <b>hyperpolarisatie</b> en minder neurotransmitter.', sc: P('staaf') },
     { id: 's-donker', t: 'Wennen aan het donker', p: '<b>Rodopsine</b> valt uiteen door licht. Opbouwen kost tijd en <b>vitamine A</b>.', sc: P('donker') },

@@ -3,6 +3,7 @@ import {startSportApp} from '../sportapp.js';
 import {VELD, POS, landing, naRally, setKlaar, opstellingsfouten, kleurNaam} from './regels.js';
 import {spelerOp} from '../../natuurkunde/tactieklab/opstellingen.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, bordVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -75,7 +76,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren volleybal vanaf het begin: het veld en de posities, punten tellen, opslag en rotatie, de opstellingsfout, de bal spelen (drie keer, dubbel raken, vangen), regels aan het net (net, middenlijn, antenne, blok, achterspelers) en eenvoudig samenspelen. Tactiek (5-1, 6-2, 4-2, vaste plekken, verdedigingszones) staat als verdieping in <a href="${TACTIEK}">Tactiek bij teamsporten</a>.</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen met een Uitleg in stappen en een leerpad van twee rondes (${Object.values(vragen).flat().length} vragen). In Vrij proberen: waar valt de bal (wie krijgt het punt), een set naspelen met punten en rotatie, en de opstellingsfout van het ontvangende team.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (terugslagspelen, regelende taken). Conceptkerndoel 43A beweegthema terugslagspelen (SLO 2025, nog niet vastgesteld).</p>
-  <p><strong>Spelregels.</strong> Volgens de Nevobo-spelregels (FIVB 2025-2028). Nieuw sinds 2025: het serverende team maakt geen opstellingsfout meer in links-rechts, alleen in voor-achter; het ontvangende team wel in beide. De app laat de opstellingsfout daarom steeds zien bij het ontvangende team. Op school speel je vaak met eenvoudigere regels; de app noemt de officiële regel. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de Nevobo-spelregels (FIVB 2025-2028). Nieuw sinds 2025: het serverende team mag bij de opslag op elke plek in het eigen veld staan (regel 7.4). Alleen het ontvangende team kan nog een opstellingsfout maken. De serveervolgorde blijft wel gelden. De app laat de opstellingsfout daarom steeds zien bij het ontvangende team. Op school speel je vaak met eenvoudigere regels; de app noemt de officiële regel. Uitleg en vragen zijn op 27 december 2026 door een AI-assistent naast de officiële spelregels gelegd.</p>
   <p><strong>Modelgrenzen.</strong> Het bord kijkt naar het midden van de speler, niet naar de voeten. Hoogte (boven de netrand, het blok) kan het bord niet tonen; dat komt aan bod in de vragen. In <em>Punten en rotatie</em> gaan de spelers na elke rally terug naar hun positie.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien.</p>
   <p><strong>Voortgang.</strong> Alleen in deze browser (localStorage), niets gaat naar een server.</p>
@@ -83,7 +84,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'volleybal', naam: 'Volleybal', store: 'lovolleybal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'volleybal', naam: 'Volleybal', store: 'lovolleybal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: .5, balMarge: 2, spelerMarge: SPELER_MARGE, rustbord: {stand: {...A, ...B}},
   legenda: 'Blauw staat links, oranje rechts. Het net staat in het midden.',
   pijlLegenda: 'Stippelpijl = de bal, doorgetrokken pijl = looproute, groene pijl = doordraaien.',

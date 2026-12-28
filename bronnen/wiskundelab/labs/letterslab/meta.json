@@ -2,5 +2,8 @@
  "titel": "Rekenen met letters",
  "ondertitel": "termen, haakjes en machten",
  "beschrijving": "Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg, reken met machten en breuken met letters, en reken in de wetenschappelijke notatie.",
- "beeldnaam": "Het rekenblad"
+ "beeldnaam": "Het rekenblad",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
 }

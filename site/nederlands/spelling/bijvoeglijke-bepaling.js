@@ -1,5 +1,8 @@
 // Lab "Bijvoeglijke bepaling" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/bijvoeglijke-bepaling.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bijvoeglijke bepaling',
   regels: {
     bep: 'Een <b>bijvoeglijke bepaling</b> geeft binnen een zinsdeel extra informatie over de <b>kern</b>: een zelfstandig naamwoord of voornaamwoord. Ze kan vóór de kern staan (<i>de <b>oude</b> dirigent</i>) of erachter (<i>de jongen <b>uit 2b</b></i>).',
@@ -12,11 +15,11 @@ export default {
     wat: '<b>Leerjaar 2.</b> Een <b>bijvoeglijke bepaling</b> geeft extra informatie over de <b>kern</b> van een zinsdeel: een zelfstandig naamwoord of voornaamwoord. Je kunt haar meestal weglaten: <i>De (oude) dirigent kreeg een (daverend) applaus.</i>',
     tabel: [['vóór de kern', 'de oude dirigent', 'een daverend applaus'], ['achter de kern', 'de jongen uit 2b', 'de trein naar Utrecht'], ['geen bijv. bep.', 'de, het, een, mijn, dit, drie, sommige', 'Het water is koud. (naamwoordelijk deel)']],
     stappen: ['Zet streepjes tussen de zinsdelen.', 'Zoek in elk zinsdeel van meer woorden de kern: een zelfstandig naamwoord of voornaamwoord.', 'Welke woorden geven extra informatie over die kern? Dat zijn de bijvoeglijke bepalingen.', 'Lidwoorden, voornaamwoorden en telwoorden tel je niet mee.'],
-    letop: ['<i>Het boek <b>op tafel</b> is van mij</i>: bijvoeglijke bepaling bij boek. <i>Het boek ligt <b>op tafel</b></i>: een eigen zinsdeel.', 'Er kunnen meer bijvoeglijke bepalingen bij één kern horen: <i>een <b>lekkere</b> taart <b>met aardbeien</b></i>.', 'Ook een voornaamwoord kan een kern zijn: <i>Wie <b>van jullie</b> wil helpen?</i>'],
+    letop: ['<i>Het boek <b>op tafel</b> is van mij</i>: bijvoeglijke bepaling bij boek. <i>Het boek ligt <b>op tafel</b></i>: een eigen zinsdeel.', 'Sommige boeken tellen woorden als <i>mijn</i>, <i>die</i> en <i>drie</i> wel mee als bijvoeglijke bepaling. In dit lab doen we dat niet.', 'Er kunnen meer bijvoeglijke bepalingen bij één kern horen: <i>een <b>lekkere</b> taart <b>met aardbeien</b></i>.', 'Ook een voornaamwoord kan een kern zijn: <i>Wie <b>van jullie</b> wil helpen?</i>'],
     voorbeelden: [
-      { zin: 'Ik zag een [enorme] spin.', tekst: '<i>Enorme</i> zegt iets over de kern <i>spin</i>: bijvoeglijke bepaling.' },
-      { zin: 'De [oude] dirigent kreeg een [daverend] applaus.', tekst: '<i>Oude</i> zegt iets over dirigent, <i>daverend</i> over applaus.' },
-      { zin: 'De trein [naar] [Utrecht] heeft vertraging.', tekst: '<i>Naar Utrecht</i> staat achter de kern <i>trein</i>.' }
+      { id: 'vb-enorme', zin: 'Ik zag een [enorme] spin.', tekst: '<i>Enorme</i> zegt iets over de kern <i>spin</i>: bijvoeglijke bepaling.' },
+      { id: 'vb-oude', zin: 'De [oude] dirigent kreeg een [daverend] applaus.', tekst: '<i>Oude</i> zegt iets over dirigent, <i>daverend</i> over applaus.' },
+      { id: 'vb-naar', zin: 'De trein [naar] [Utrecht] heeft vertraging.', tekst: '<i>Naar Utrecht</i> staat achter de kern <i>trein</i>.' }
     ]
   },
   stappen: [

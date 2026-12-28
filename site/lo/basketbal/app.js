@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, schotWaarde, balUit, inBucket, opVoorhelft, foutGevolg, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -61,7 +62,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren basketbal vanaf het begin: het veld, punten (1, 2 en 3), begin en speeltijd, dribbelen, lopen, de pivot, dubbel dribbelen, uit (de lijn is uit), de tijdregels (3, 5, 8, 24 en 14 seconden), terugspelen, persoonlijke fouten, teamfouten, vrije worpen en eenvoudig samenspelen. Tactiek (5-out, backdoor, 2-3 zone, helpverdediging) staat als verdieping in <a href="${TACTIEK}">Tactiek bij teamsporten</a>.</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen met een Uitleg in stappen en een leerpad van twee rondes (${Object.values(vragen).flat().length} vragen). In Vrij proberen: is een schot 2 of 3 punten, bal uit, wat volgt na een fout (inbrengen, vrije worpen, doelpunt + 1), en passlijnen.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen, regelende taken). Conceptkerndoel 43A beweegthema doelspelen (SLO 2025, nog niet vastgesteld).</p>
-  <p><strong>Spelregels.</strong> Volgens de FIBA Official Basketball Rules 2026 (geldig vanaf 1 oktober 2026), die de NBB volgt. Nieuw in 2026: de onsportieve fout is vervangen door de verstorende fout en de flagrante fout. Voor de basisregels in deze app is verder niets veranderd. De NBB wijkt bij de jeugd (U10, U12) op punten af; de app noemt de officiële regel. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de FIBA Official Basketball Rules 2026 (geldig vanaf 1 oktober 2026), die de NBB volgt. Nieuw in 2026: de onsportieve fout is vervangen door de verstorende fout en de flagrante fout. Voor de basisregels in deze app is verder niets veranderd. De NBB wijkt bij de jeugd (U10, U12) op punten af; de app noemt de officiële regel. Uitleg en vragen zijn op 27 december 2026 door een AI-assistent naast de officiële spelregels gelegd.</p>
   <p><strong>Modelgrenzen.</strong> Het bord kijkt naar het midden van de bal en van de speler. Binnen 10 cm van de driepuntslijn geldt "op de lijn" (2 punten). Tijd, passen en contact kan het bord niet meten; die komen aan bod in de vragen. Een passlijn is vrij als geen tegenstander binnen 1 meter van de rechte lijn staat.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien.</p>
   <p><strong>Voortgang.</strong> Alleen in deze browser (localStorage), niets gaat naar een server.</p>
@@ -69,7 +70,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'basketbal', naam: 'Basketbal', store: 'lobasketbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
+  sportId: 'basketbal', naam: 'Basketbal', store: 'lobasketbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tools, docent,
   stap: .7, balMarge: 1.5, spelerMarge: SPELER_MARGE, rustbord: {stand: {A1: [.66, .5], A2: [.78, .12], A3: [.78, .88], A4: [.92, .08], A5: [.88, .68], B1: [.7, .5], B2: [.81, .2], B3: [.81, .8], B4: [.92, .2], B5: [.9, .6]}},
   legenda: 'Blauw valt aan op de basket rechts, oranje op de basket links.',
   pijlLegenda: 'Stippelpijl = pass of schot, doorgetrokken pijl = looproute of dribbel, rode pijl = verdedigen.',

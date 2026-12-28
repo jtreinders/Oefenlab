@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { keur, tel } from './animatie-keuring.mjs';
 globalThis.window = globalThis; window.UitlegHulp = { animaties: {} }; globalThis.document = { addEventListener() {} };
 const lees = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8'), draai = p => vm.runInThisContext(lees(p));
-['site/wiskunde/uitlegbeeld.js', 'site/wiskunde/geodriehoek-uitleghulp.js', 'site/wiskunde/vlakke-figuren/uitleghulp.js', 'site/wiskunde/oppervlaktelab-uitleghulp.js', 'site/wiskunde/statistieklab-uitleghulp.js', 'site/wiskunde/kanslab/uitleghulp.js'].forEach(draai);
+['site/wiskunde/uitlegbeeld.js', 'site/wiskunde/meetinstrumenten.js', 'site/wiskunde/geodriehoek-uitleghulp.js', 'site/wiskunde/vlakke-figuren/uitleghulp.js', 'site/wiskunde/oppervlaktelab-uitleghulp.js', 'site/wiskunde/statistieklab-uitleghulp.js', 'site/wiskunde/kanslab/uitleghulp.js'].forEach(draai);
 const PY = new Function(lees('bronnen/wiskundelab/labs/pythagoraslab/hulp.js') + ';return { HULP, PYTHANIM };')();
 const A = window.UitlegHulp.animaties, bij = (k, i) => A[k].teken(i / (A[k].fasen - 1)).svg, zin = (k, i) => A[k].teken(i / (A[k].fasen - 1)).tekst;
 const plat = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

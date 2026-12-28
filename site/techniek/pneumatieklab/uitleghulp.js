@@ -1,6 +1,7 @@
 // Hulpteksten bij Uitleg (issue #2276, ronde 11). Sleutel: een ID uit `stapIds` naast `steps` in de modules van dit lab.
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   aanzuigen: { geen: 'Het beeld laat zien hoe de kamer zich vult.' },
@@ -11,10 +12,12 @@ export const HULP = {
   },
   afvoeren: {
     snap: `<p>Hoe kan er minder lucht uitkomen dan erin gaat? Er verdwijnt niets. Je telt <strong>liters</strong>, en samengeperste lucht heeft minder liters nodig.</p>
+      <div data-uh-anim="pneu-samenpersen"></div>
       <p>Neem 4 L buitenlucht van 1 bar. Pers je die samen tot 4 bar absoluut, dan past alles in 1 L (bij dezelfde temperatuur). Het zijn nog evenveel deeltjes. Daarom rekent men in <em>vrije lucht</em>: het aantal liters dat de lucht buiten zou innemen.</p>`
   },
   'filter-afscheider': {
     snap: `<p>Druppels en waterdamp zijn allebei water, maar je haalt ze anders weg. <strong>Druppels</strong> kun je opvangen. <strong>Waterdamp</strong> is een gas. Het zweeft tussen de lucht en gaat gewoon door het filter heen.</p>
+      <div data-uh-anim="pneu-damp"></div>
       <p>Je merkt pas dat er damp in de lucht zit als het afkoelt, zoals op een koud glas frisdrank. In een persluchtleiding gebeurt dat ook: verderop koelt de lucht af en ontstaan er toch druppels.</p>`
   },
   'reservoir-regelaar': { geen: 'Over het filter en de regelaar gaan oefenvragen.' },
@@ -22,6 +25,7 @@ export const HULP = {
   'cilinder-soorten': { geen: 'Het beeld laat het verschil zien: een veer, of lucht aan twee kanten.' },
   'twee-oppervlakken': {
     snap: `<p>Aan de stangkant kan de lucht niet overal duwen: daar zit de stang in de weg. Neem een zuiger van 50 cm² en een stang van 10 cm², bij 4 bar. Elke bar duwt met 10 N op elke cm².</p>
+      <div data-uh-anim="pneu-stangkant"></div>
       <div class="tabelvak"><table><thead><tr><th>Kant</th><th>Oppervlak</th><th>Kracht</th><th>Snelheid bij 400 cm³/s</th></tr></thead><tbody>
       <tr><td>volle kant</td><td>50 cm²</td><td>2000 N</td><td>8 cm/s</td></tr>
       <tr><td>stangkant</td><td>50 − 10 = 40 cm²</td><td>1600 N</td><td>10 cm/s</td></tr></tbody></table></div>
@@ -41,6 +45,7 @@ export const HULP = {
   },
   ejector: {
     snap: `<p>Hoe kun je zuigen door te <strong>blazen</strong>? Een snelle luchtstraal neemt de lucht ernaast mee. Dat voel je als er een vrachtwagen vlak langs je rijdt: de lucht wordt meegetrokken.</p>
+      <div data-uh-anim="pneu-blazen"></div>
       <p>In de mengkamer gebeurt dat ook. De straal sleept lucht mee naar de uitlaat. In de kamer blijft minder lucht over, dus de druk daalt daar. De lucht uit de zuignap stroomt ernaartoe.</p>`
   },
   'vacuum-kracht': {
@@ -48,6 +53,7 @@ export const HULP = {
       <div data-uh-anim="pneu-zuignap"></div>
       <p>Het verschil is hier 60 kPa. Dat is 6 N op elke cm². Bij een nap van 20 cm² is de kracht 6 × 20 = 120 N.</p>`,
     meer: `<p>In de zeventiende eeuw liet Otto von Guericke in Duitsland zien hoe sterk de buitenlucht is. Hij legde twee holle halve bollen tegen elkaar en pompte de lucht eruit. Twee teams <strong>paarden</strong> kregen ze niet uit elkaar.</p>
+      <div data-uh-anim="pneu-paarden"></div>
       <p>Reken maar mee. Bij een bol van 50 cm breed duwt de lucht op ongeveer 2000 cm². Met 10 N per cm² is dat 20 000 N, het gewicht van ongeveer 2000 kg. Liet hij er weer lucht in, dan vielen de helften vanzelf uit elkaar.</p>`
   },
   'vacuum-lekkage': { geen: 'De stap noemt oorzaken van lekken. Daar gaan ook oefenvragen over.' },

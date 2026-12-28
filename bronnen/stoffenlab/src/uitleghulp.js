@@ -1,6 +1,7 @@
 /* Hulpteksten bij Uitleg van Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen en Materiaaleigenschappen (site/gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a).
    Kort: alleen bij een echt struikelpunt. De sleutel is de uid van de stap (walks.js, rekenen.js, concentratie.js, onderbouw.js, deeltjes.js, deel3d.js, isotopen.js).
    build.py zet dit bestand alleen in de labs hierboven. Voorbeelden hebben eigen getallen: die komen niet in Oefenen voor.
+   De animaties van Stoffen (st-…) staan in site/scheikunde/stoffen-hulpbeelden.js.
    Er is geen blok vervolg: onder de laatste stap staan al links naar verwante labs. */
 (function () {
 const NOEMT = 'noemt en toont één ding; het beeld is genoeg', EEN = 'één duidelijke regel of handeling', ZELFDE = 'volgt uit de vorige stap';
@@ -24,7 +25,7 @@ function kubusTeken(t) {
 }
 if (window.UitlegHulp) window.UitlegHulp.animaties.kubus = { duur: 9000, fasen: 5, naam: 'Kubusjes van 1 cm³ vullen een kubus van 1 dm³', teken: kubusTeken };
 
-/* ---------- Animaties bij Atomen en ionen en Materiaaleigenschappen (tekenmotor: site/scheikunde/uitlegbeeld.js, alleen in die twee labs) ---------- */
+/* ---------- Animaties bij Atomen en ionen en Materiaaleigenschappen (tekenmotor: site/scheikunde/uitlegbeeld.js) ---------- */
 if (window.UitlegBeeld) {
   const { maak, zet } = window.UitlegBeeld, rij = (n, f) => Object.fromEntries(Array.from({ length: n }, (_, i) => f(i)));
   /* Scheiden of ontleden: torentjes van twee blokjes en losse blokjes. */
@@ -117,31 +118,31 @@ window.HULP_STOFFEN = {
   'vw-ontvlambaar': { geen: NOEMT }, 'vw-explosief': { geen: NOEMT }, 'vw-corrosief': { geen: NOEMT }, 'vw-schadelijk': { geen: NOEMT },
   'vw-giftig': {
     snap: `<p>Wat is het verschil met <i>schadelijk</i>? Kijk naar de <b>hoeveelheid</b> en naar hoe erg het is.</p>
-<ul><li><b>Schadelijk:</b> je kunt er last van krijgen, zoals een rode huid of hoofdpijn.</li><li><b>Giftig:</b> een klein beetje kan je al heel ziek maken of doden.</li></ul>`
+<ul><li><b>Schadelijk:</b> je kunt er last van krijgen, zoals een rode huid of hoofdpijn.</li><li><b>Giftig:</b> een klein beetje kan je al heel ziek maken of doden.</li></ul><div data-uh-anim="st-giftig"></div>`
   },
   'vw-binas': {
     meer: `<p>Waarom geen water op brandend magnesium? Water blust meestal, omdat het afkoelt. Magnesium brandt zo heet dat het zelfs <b>met water reageert</b>. Daarbij ontstaat waterstof. Dat gas brandt ook.</p>
-<p>Het vuur wordt dan juist groter. Zand dekt het af, zodat er geen zuurstof meer bij kan.</p>`
+<p>Het vuur wordt dan juist groter. Zand dekt het af, zodat er geen zuurstof meer bij kan.</p><div data-uh-anim="st-magnesiumbrand"></div>`
   },
   'vw-chemiekaart': { geen: 'zegt alleen wat erop staat; het beeld laat het zien' },
   'vw-veilig': {
     snap: `<p>Waarom houd je het etiket naar je <b>handpalm</b>? Bij het schenken loopt er vaak een druppel langs de fles naar beneden. Zit het etiket aan die kant, dan wordt het nat en onleesbaar.</p>
-<p>Een fles zonder leesbaar etiket is gevaarlijk: niemand weet dan nog wat erin zit.</p>`
+<p>Een fles zonder leesbaar etiket is gevaarlijk: niemand weet dan nog wat erin zit.</p><div data-uh-anim="st-etiket"></div>`
   },
   'vw-borden': {
     snap: `<p>Groen en rood vierkant lijken allebei op <i>hulp</i>. Zo houd je ze uit elkaar:</p>
 <ul><li><b>Groen</b> gaat over <b>mensen</b>: waar kun je heen, waar vind je hulp?</li><li><b>Rood vierkant</b> gaat over <b>vuur</b>: waar hangt iets om te blussen?</li></ul>
-<p>Rood en <b>rond</b> is weer iets anders: dat verbiedt iets.</p>`
+<p>Rood en <b>rond</b> is weer iets anders: dat verbiedt iets.</p><div data-uh-anim="st-borden"></div>`
   },
   'vw-materiaal': { geen: NOEMT },
   'vw-geel': {
     snap: `<p>Waarom is geel de <b>pauzevlam</b>? Een blauwe vlam zie je bijna niet. Je kunt er zo met je mouw in komen. Een gele vlam valt meteen op.</p>
-<p>Je verwarmt er niet mee, want hij maakt je glas zwart van het roet.</p>`
+<p>Je verwarmt er niet mee, want hij maakt je glas zwart van het roet.</p><div data-uh-anim="st-pauzevlam"></div>`
   },
   'vw-blauw': { geen: NOEMT },
   'vw-ruisend': {
     meer: `<p>Waarom is de vlam niet in de blauwe kern het heetst? Daar is het gas nog <b>niet verbrand</b>. Het stroomt nog omhoog en mengt met lucht.</p>
-<p>Net boven de kern verbrandt het gas. Daar komt de meeste warmte vrij. Houd je glas dus niet te laag in de vlam.</p>`
+<p>Net boven de kern verbrandt het gas. Daar komt de meeste warmte vrij. Houd je glas dus niet te laag in de vlam.</p><div data-uh-anim="st-ruisend"></div>`
   },
   /* ---------- Stoffen: stofeigenschappen ---------- */
   'eig-scheikundige': { geen: 'zegt alleen waar het vak over gaat' },
@@ -149,219 +150,219 @@ window.HULP_STOFFEN = {
   'eig-kleur': { geen: NOEMT }, 'eig-geur': { geen: NOEMT }, 'eig-brandbaar': { geen: NOEMT }, 'eig-stroom': { geen: NOEMT },
   'eig-magnetisch': {
     meer: `<p>Houd een magneet bij je kleingeld. Een munt van 5 cent plakt eraan vast, maar een munt van 50 cent niet. Toch ziet 5 cent eruit als <b>koper</b>.</p>
-<p>Het is een munt van staal met een heel dun laagje koper. In staal zit ijzer. De magneet vertelt je dus wat er <b>binnenin</b> zit.</p>`
+<p>Het is een munt van staal met een heel dun laagje koper. In staal zit ijzer. De magneet vertelt je dus wat er <b>binnenin</b> zit.</p><div data-uh-anim="st-munten"></div>`
   },
   'eig-oplosbaar': {
     snap: `<p>Is de opgeloste stof weg? Nee, je ziet hem alleen niet meer. Dat kun je <b>wegen</b>. Doe 5 g suiker in 100 g water en roer. Samen weegt het 105 g.</p>
-<p>De suiker is dus nog helemaal aanwezig. Hij is verdeeld in stukjes die te klein zijn om te zien.</p>`
+<p>De suiker is dus nog helemaal aanwezig. Hij is verdeeld in stukjes die te klein zijn om te zien.</p><div data-uh-anim="st-suikerweging"></div>`
   },
   'eig-smeltpunt': { geen: 'noemt ze alleen; ze komen terug in eigen onderdelen' },
   'eig-geen': {
     snap: `<p>Doe in gedachten deze test: <b>breek het ding in tweeën</b>. Neem een krijtje.</p>
-<ul><li>Het halve krijtje is kleiner en lichter. Grootte en gewicht horen dus bij het <b>voorwerp</b>.</li><li>Het is nog steeds wit en lost nog steeds niet op. Dat hoort bij de <b>stof</b>.</li></ul>`
+<ul><li>Het halve krijtje is kleiner en lichter. Grootte en gewicht horen dus bij het <b>voorwerp</b>.</li><li>Het is nog steeds wit en lost nog steeds niet op. Dat hoort bij de <b>stof</b>.</li></ul><div data-uh-anim="st-krijtje"></div>`
   },
   'eig-herkennen': {
     snap: `<p>Het werkt als het spel <i>Wie is het?</i>. Met elke eigenschap <b>streep je stoffen weg</b>. Lost het op? Dan vallen alle stoffen af die niet oplossen.</p>
-<p>Eén vraag is bijna nooit genoeg. Ga door tot er één stof over is.</p>`
+<p>Eén vraag is bijna nooit genoeg. Ga door tot er één stof over is.</p><div data-uh-anim="st-wie-is-het"></div>`
   },
   /* ---------- Stoffen: dichtheid ---------- */
   'rho-wat': {
     snap: `<p>De formule zegt: neem de massa en deel door het volume. Je krijgt dan de massa van <b>één kubusje van 1 cm³</b>.</p>
-<p>Verzonnen stof: 24 g en 6 cm³. Eén kubusje weegt dan 24 : 6 = 4 g. De dichtheid is 4 g/cm³. De letter ρ spreek je uit als <i>ro</i>.</p>`,
+<p>Verzonnen stof: 24 g en 6 cm³. Eén kubusje weegt dan 24 : 6 = 4 g. De dichtheid is 4 g/cm³. De letter ρ spreek je uit als <i>ro</i>.</p><div data-uh-anim="st-kubusjes"></div>`,
     voorkennis: [DICHTHEID]
   },
   'rho-wegen': { geen: EEN },
   'rho-begin': { geen: 'het waarom staat bij de volgende stap' },
   'rho-steen': {
     snap: `<p>Denk aan een vol bad. Stap je erin, dan stijgt het water. Jij neemt plaats in, en het water moet <b>opzij</b>.</p>
-<p>Bij de steen is het net zo. Het water stijgt precies zoveel als de steen ruimte inneemt. Daarom heb je twee getallen nodig: vóór en na.</p>`
+<p>Bij de steen is het net zo. Het water stijgt precies zoveel als de steen ruimte inneemt. Daarom heb je twee getallen nodig: vóór en na.</p><div data-uh-anim="st-bad-steen"></div>`
   },
   'rho-berekenen': {
     snap: `<p>Weet je niet wat je door wat deelt? Kijk naar de <b>eenheid</b>: g/cm³. De streep betekent <i>gedeeld door</i>. Er staat dus: gram gedeeld door cm³.</p>
-<p>Het getal met gram gaat voorop. Het getal met cm³ komt erachter.</p>`
+<p>Het getal met gram gaat voorop. Het getal met cm³ komt erachter.</p><div data-uh-anim="st-eenheid"></div>`
   },
   'rho-opzoeken': {
     snap: `<p>Je antwoord staat vaak <b>niet precies</b> in de tabel. Dat is niet erg. Elke meting zit er een klein beetje naast.</p>
-<p>Kies de stof die het dichtst in de buurt ligt. Vind je 4,2 en staan er 4,1 en 5,3 in de tabel? Dan kies je 4,1.</p>`
+<p>Kies de stof die het dichtst in de buurt ligt. Vind je 4,2 en staan er 4,1 en 5,3 in de tabel? Dan kies je 4,1.</p><div data-uh-anim="st-dichtstbij"></div>`
   },
   'rho-blok': { geen: 'zelfde stof als bij Volume bepalen; het beeld laat de maten zien' },
   'rho-blok-rekenen': { geen: 'herhaalt stap 4 en 5 met andere getallen' },
   'rho-drijft': {
     snap: `<p>Let niet op hoe zwaar het hele ding is. Een boomstam is zwaar en drijft toch. Een muntje is licht en zinkt.</p>
-<p>Vergelijk <b>één kubusje van de stof</b> met <b>één kubusje van de vloeistof</b>. Het lichtste komt boven.</p>`,
+<p>Vergelijk <b>één kubusje van de stof</b> met <b>één kubusje van de vloeistof</b>. Het lichtste komt boven.</p><div data-uh-anim="st-boomstam"></div>`,
     voorkennis: [DICHTHEID]
   },
   /* ---------- Stoffen: fasen ---------- */
   'fa-model': {
     snap: `<p><i>Zit er dan geen lucht tussen de moleculen?</i> Nee. Lucht bestaat zelf ook uit moleculen. Die zijn ongeveer even groot als die van water.</p>
-<p>Tussen de moleculen is dus <b>echt niets</b>: een lege ruimte. Dat voelt gek, maar zo is het in elke stof.</p>`
+<p>Tussen de moleculen is dus <b>echt niets</b>: een lege ruimte. Dat voelt gek, maar zo is het in elke stof.</p><div data-uh-anim="st-tussenruimte"></div>`
   },
   'fa-vast': { geen: 'het beeld laat het zien; de vergelijking staat bij Gas' },
   'fa-vloeibaar': { geen: 'het beeld laat het zien; de vergelijking staat bij Gas' },
   'fa-gas': {
     snap: `<p>Vergelijk de drie fasen met je klas:</p>
 <ul><li><b>Vast:</b> iedereen zit op zijn eigen stoel en wiebelt een beetje.</li><li><b>Vloeibaar:</b> iedereen loopt dicht langs elkaar door het lokaal.</li><li><b>Gas:</b> iedereen rent los over een groot plein.</li></ul>
-<p>Het zijn steeds dezelfde leerlingen.</p>`
+<p>Het zijn steeds dezelfde leerlingen.</p><div data-uh-anim="st-klas"></div>`
   },
   'fa-snelheid': {
     snap: `<p>Denk aan twee magneetjes die aan elkaar plakken. Schud je zacht, dan blijven ze bij elkaar. Schud je hard, dan schieten ze los.</p>
-<p>Zo is het ook met moleculen. Een hogere temperatuur betekent: <b>harder schudden</b>. De aantrekking is er nog wel, maar wint het niet meer.</p>`
+<p>Zo is het ook met moleculen. Een hogere temperatuur betekent: <b>harder schudden</b>. De aantrekking is er nog wel, maar wint het niet meer.</p><div data-uh-anim="st-magneetjes"></div>`
   },
   'fa-aanduiding': {
     snap: `<p>Haal <b>(l)</b> en <b>(aq)</b> niet door elkaar. Neem keukenzout:</p>
 <ul><li>Zout <b>(l)</b> is gesmolten zout. Er is geen water bij. Dat lukt pas boven 800 °C.</li><li>Zout <b>(aq)</b> is opgelost in water. Dat kan in een glas op tafel.</li></ul>
-<p>Het is allebei vloeibaar om te zien, maar bij (aq) zijn het twee stoffen samen.</p>`
+<p>Het is allebei vloeibaar om te zien, maar bij (aq) zijn het twee stoffen samen.</p><div data-uh-anim="st-zout-l-aq"></div>`
   },
   'fa-smelten': {
     snap: `<p>Twee namen voor <b>dezelfde temperatuur</b>? Zie het als een deur. Je kunt er naar binnen en naar buiten, maar het is één deur.</p>
-<p>Gaat er warmte bij, dan smelt de stof. Gaat er warmte af, dan stolt hij. De temperatuur waarbij het gebeurt, is gelijk.</p>`
+<p>Gaat er warmte bij, dan smelt de stof. Gaat er warmte af, dan stolt hij. De temperatuur waarbij het gebeurt, is gelijk.</p><div data-uh-anim="st-deur"></div>`
   },
   'fa-stollen': { geen: ZELFDE },
   'fa-verdampen': {
     snap: `<p>Een vloeistof hoeft <b>niet te koken</b> om te verdampen. Een plas op straat is na een paar uur weg. Toch werd hij nooit 100 °C.</p>
-<p>Aan het oppervlak ontsnappen steeds een paar snelle moleculen. Hoe warmer het is, hoe sneller dat gaat.</p>`
+<p>Aan het oppervlak ontsnappen steeds een paar snelle moleculen. Hoe warmer het is, hoe sneller dat gaat.</p><div data-uh-anim="st-plas"></div>`
   },
   'fa-condenseren': { geen: ZELFDE },
   'fa-sublimeren': {
     snap: `<p>De naam <b>droogijs</b> helpt je. Een gewoon ijsblokje laat een plasje water achter. Droogijs laat niets achter: de tafel blijft droog.</p>
-<p>Er is nooit vloeistof geweest. De vaste stof werd meteen gas. Vervluchtigen is een ander woord voor sublimeren.</p>`
+<p>Er is nooit vloeistof geweest. De vaste stof werd meteen gas. Vervluchtigen is een ander woord voor sublimeren.</p><div data-uh-anim="st-droogijs"></div>`
   },
   'fa-rijpen': { geen: ZELFDE },
   'fa-mist': {
     snap: `<p>Kijk goed naar een fluitketel die kookt. Vlak bij de tuit zie je <b>niets</b>. Een stukje verder begint het witte wolkje.</p>
-<p>In dat lege stukje zit de waterdamp. Die is onzichtbaar. Daarna koelt hij af tot kleine druppeltjes, en die zie je wel.</p>`
+<p>In dat lege stukje zit de waterdamp. Die is onzichtbaar. Daarna koelt hij af tot kleine druppeltjes, en die zie je wel.</p><div data-uh-anim="st-fluitketel"></div>`
   },
   /* ---------- Stoffen: zuivere stof of mengsel ---------- */
   'zm-water': { geen: 'het beeld laat het zien; de volgende stap maakt het verschil duidelijk' },
   'zm-suiker': {
     snap: `<p>Tel de <b>soorten</b>, niet de deeltjes. Een bak met honderd witte knikkers heeft één soort. Dat is zuiver. Leg je er één rode bij, dan zijn er twee soorten. Nu is het een mengsel.</p>
-<p>Ook als er maar heel weinig van de tweede soort in zit.</p>`
+<p>Ook als er maar heel weinig van de tweede soort in zit.</p><div data-uh-anim="st-knikkers"></div>`
   },
   'zm-homogeen': {
     snap: `<p>Neem in gedachten een slokje van boven en een slokje van onderen. Smaken ze <b>precies hetzelfde</b>? Dan is het mengsel homogeen.</p>
-<p>Homo betekent <i>gelijk</i>. Hetero betekent <i>verschillend</i>. Bij een heterogeen mengsel is niet elk slokje gelijk.</p>`
+<p>Homo betekent <i>gelijk</i>. Hetero betekent <i>verschillend</i>. Bij een heterogeen mengsel is niet elk slokje gelijk.</p><div data-uh-anim="st-slokjes"></div>`
   },
   'zm-krijt': { geen: 'het tegendeel van de vorige stap; het beeld laat het zien' },
   'zm-kraanwater': {
     snap: `<p>Hoe weet je dat er iets in zit, als je het niet ziet? Kijk in een oude waterkoker. Op de bodem zit een witte laag: <b>kalk</b>.</p>
-<p>Het water is verdampt, maar de kalk bleef achter. Die zat dus al die tijd in het heldere water.</p>`
+<p>Het water is verdampt, maar de kalk bleef achter. Die zat dus al die tijd in het heldere water.</p><div data-uh-anim="st-waterkoker"></div>`
   },
   'zm-winkel': { geen: 'legt het verschil met gewone taal al uit' },
   /* ---------- Stoffen: kookpunt en kooktraject ---------- */
   'kt-ijs': { geen: 'begin van de proef' }, 'kt-opwarmen': { geen: 'het beeld laat het zien' },
   'kt-smelten': {
     snap: `<p>De brander staat aan. Waarom stijgt de temperatuur dan niet? De warmte wordt ergens anders voor gebruikt: om de moleculen van hun <b>vaste plek los te maken</b>.</p>
-<p>Pas als het laatste stukje ijs weg is, gaat de warmte weer naar sneller bewegen. Dan stijgt de lijn weer.</p>`
+<p>Pas als het laatste stukje ijs weg is, gaat de warmte weer naar sneller bewegen. Dan stijgt de lijn weer.</p><div data-uh-anim="st-warmte-los"></div>`
   },
   'kt-vloeibaar': { geen: ZELFDE },
   'kt-koken': {
     snap: `<p>Zet je het gas hoger, dan wordt kokend water <b>niet heter</b>. Het blijft 100 °C. Het verdampt alleen sneller.</p>
-<p>Aardappels worden dus niet sneller gaar van een hoge vlam. Als het water maar blijft koken, is een lage vlam genoeg.</p>`
+<p>Aardappels worden dus niet sneller gaar van een hoge vlam. Als het water maar blijft koken, is een lage vlam genoeg.</p><div data-uh-anim="st-aardappels"></div>`
   },
   'kt-damp': { geen: 'het beeld laat het zien' },
   'kt-mengsel': {
     snap: `<p>Waarom loopt de lijn schuin? Kook zout water. Het water verdampt, het zout blijft. Wat overblijft, wordt <b>steeds zouter</b>. Zouter water kookt pas bij een hogere temperatuur.</p>
-<p>Het mengsel verandert dus tijdens het koken. Daarom verandert ook de temperatuur.</p>`
+<p>Het mengsel verandert dus tijdens het koken. Daarom verandert ook de temperatuur.</p><div data-uh-anim="st-zouter"></div>`
   },
   'kt-conclusie': { geen: 'samenvatting; het beeld zet de twee grafieken naast elkaar' },
   /* ---------- Stoffen: soorten mengsels ---------- */
   'mg-oplossing': {
     snap: `<p><b>Helder</b> is niet hetzelfde als <b>kleurloos</b>. Blauw mondwater heeft een kleur, maar je kijkt er zo doorheen. Dat is helder.</p>
-<p>Houd er in gedachten een krant achter. Kun je de letters lezen? Dan is het helder. Zie je alleen een waas? Dan is het troebel.</p>`
+<p>Houd er in gedachten een krant achter. Kun je de letters lezen? Dan is het helder. Zie je alleen een waas? Dan is het troebel.</p><div data-uh-anim="st-krant"></div>`
   },
   'mg-suspensie': {
     snap: `<p>Op sommige flesjes medicijn staat: <i>schudden voor gebruik</i>. Dat is een suspensie. Het medicijn is niet opgelost. Het zakt naar de bodem.</p>
-<p>Schud je niet, dan krijg je eerst bijna niets binnen en later veel te veel. Bij een <b>oplossing</b> hoeft schudden niet.</p>`
+<p>Schud je niet, dan krijg je eerst bijna niets binnen en later veel te veel. Bij een <b>oplossing</b> hoeft schudden niet.</p><div data-uh-anim="st-schudden"></div>`
   },
   'mg-emulsie': { geen: 'de volgende stap gaat verder op hetzelfde voorbeeld' },
   'mg-emulgator': {
     snap: `<p>Zie een emulgator als iemand met <b>twee handen</b>. De ene hand houdt water vast, de andere hand houdt olie vast.</p>
-<p>Rond elk druppeltje olie staan heel veel van die deeltjes. Zo kunnen de druppeltjes niet meer samenvloeien tot één laag.</p>`
+<p>Rond elk druppeltje olie staan heel veel van die deeltjes. Zo kunnen de druppeltjes niet meer samenvloeien tot één laag.</p><div data-uh-anim="st-twee-handen"></div>`
   },
   'mg-schuim': { geen: NOEMT }, 'mg-rook': { geen: NOEMT },
   'mg-nevel': {
     snap: `<p>Rook en nevel zweven allebei in de lucht. Vraag je af: wat blijft er achter op een koud raam?</p>
-<ul><li>Zijn het natte druppeltjes? Dan was het <b>nevel</b>.</li><li>Is het een droog, zwart laagje? Dan was het <b>rook</b>.</li></ul>`
+<ul><li>Zijn het natte druppeltjes? Dan was het <b>nevel</b>.</li><li>Is het een droog, zwart laagje? Dan was het <b>rook</b>.</li></ul><div data-uh-anim="st-raam"></div>`
   },
   'mg-overzicht': {
     snap: `<p>Je hoeft de namen niet los te leren. Stel steeds twee vragen:</p>
 <ol><li><b>Wat</b> is er verdeeld: een vaste stof, een vloeistof of een gas?</li><li><b>Waarin</b> zit het: in een vloeistof of in een gas?</li></ol>
-<p>Met die twee antwoorden vind je de naam in het overzicht.</p>`
+<p>Met die twee antwoorden vind je de naam in het overzicht.</p><div data-uh-anim="st-twee-vragen"></div>`
   },
   /* ---------- Stoffen: chemische reacties ---------- */
   're-nieuw': { geen: 'een voorbeeld als begin; de volgende stap legt het uit' },
   're-wat': {
     snap: `<p><i>Verdwijnen</i> klinkt alsof er iets weg is. Dat is niet zo. Denk aan een huisje van bouwblokjes. Je haalt het uit elkaar en maakt er een auto van.</p>
-<p>Het huisje is weg. Alle <b>blokjes</b> zijn er nog. Bij een reactie zijn de blokjes de atomen.</p>`
+<p>Het huisje is weg. Alle <b>blokjes</b> zijn er nog. Bij een reactie zijn de blokjes de atomen.</p><div data-uh-anim="st-bouwblokjes"></div>`
   },
   're-fase': { geen: 'het beeld zet de twee gevallen naast elkaar' },
   're-schema': {
     snap: `<p>Lees het als een recept: bloem + ei + melk → pannenkoek. Links staat wat je <b>erin stopt</b>. Rechts staat wat je <b>krijgt</b>.</p>
-<p>De pijl is geen =-teken. Links en rechts staan juist verschillende stoffen. De pijl betekent dat er iets gebeurt.</p>`
+<p>De pijl is geen =-teken. Links en rechts staan juist verschillende stoffen. De pijl betekent dat er iets gebeurt.</p><div data-uh-anim="st-recept"></div>`
   },
   're-toestand': { geen: 'staat bij Fasen; hier alleen toegepast' },
   're-papier': {
     snap: `<p>Bij verbranden vergeet je snel een beginstof, want je ziet hem niet: <b>zuurstof</b> uit de lucht. Schrijf die dus altijd links.</p>
-<p>Rechts vergeet je snel de gassen. Er blijft maar een beetje as over. De rest van het papier is als gas de lucht in gegaan.</p>`
+<p>Rechts vergeet je snel de gassen. Er blijft maar een beetje as over. De rest van het papier is als gas de lucht in gegaan.</p><div data-uh-anim="st-papier"></div>`
   },
   're-gisting': {
     meer: `<p>In brooddeeg ontstaat ook <b>alcohol</b>, net als in wijn. Word je dan dronken van brood? Nee. In de hete oven verdampt bijna alle alcohol.</p>
-<p>De belletjes koolstofdioxide zie je nog wel terug. Dat zijn de gaatjes in je boterham.</p>`
+<p>De belletjes koolstofdioxide zie je nog wel terug. Dat zijn de gaatjes in je boterham.</p><div data-uh-anim="st-brood"></div>`
   },
   're-roesten': {
     meer: `<p>Aluminium reageert ook met zuurstof. Waarom zie je dan nooit een doorgeroest blikje? Op aluminium ontstaat een heel dun, hard laagje. Dat sluit het metaal af, zodat er <b>geen zuurstof meer bij kan</b>.</p>
-<p>Roest op ijzer is brokkelig. Daar komt steeds weer zuurstof doorheen.</p>`
+<p>Roest op ijzer is brokkelig. Daar komt steeds weer zuurstof doorheen.</p><div data-uh-anim="st-laagje"></div>`
   },
   're-zelf': {
     snap: `<p>Oefen het met een voorbeeld. Een zinken dakgoot wordt dof. Het zink reageert met zuurstof tot zinkoxide.</p>
 <ol><li>Wat had je eerst? Zink en zuurstof.</li><li>Wat is er nieuw? Zinkoxide.</li></ol>
-<p class="uh-som">zink (s) + zuurstof (g) → zinkoxide (s)</p>`
+<p class="uh-som">zink (s) + zuurstof (g) → zinkoxide (s)</p><div data-uh-anim="st-dakgoot"></div>`
   },
   /* ---------- Stoffen onderbouw: oplossen en filteren ---------- */
   'oopl-mengsel': { geen: 'stelt alleen de vraag' }, 'oopl-oplossen': { geen: EEN },
   'oopl-filtreren': {
     snap: `<p>Haal je de twee woorden door elkaar? Denk aan koffiezetten.</p>
-<ul><li><b>Residu</b> lijkt op <i>rest</i>. Dat is de koffiedik in het filter.</li><li><b>Filtraat</b> is wat door het <i>filter</i> gaat. Dat is de koffie in de kan.</li></ul>`
+<ul><li><b>Residu</b> lijkt op <i>rest</i>. Dat is de koffiedik in het filter.</li><li><b>Filtraat</b> is wat door het <i>filter</i> gaat. Dat is de koffie in de kan.</li></ul><div data-uh-anim="st-koffie"></div>`
   },
   'oopl-indampen': { geen: EEN },
   'oopl-alcohol': {
     meer: `<p>Heb je per ongeluk met een watervaste stift op het whiteboard geschreven? Met water krijg je het er niet af. De inkt lost niet op in water. Met <b>alcohol</b> wel.</p>
-<p>Zo kies je altijd een oplosmiddel dat bij de vlek past. Een schilder gebruikt om die reden terpentine.</p>`
+<p>Zo kies je altijd een oplosmiddel dat bij de vlek past. Een schilder gebruikt om die reden terpentine.</p><div data-uh-anim="st-whiteboard"></div>`
   },
   /* ---------- Stoffen onderbouw: massa meten ---------- */
   'omas-weegschaal': { geen: EEN }, 'omas-leeg': { geen: 'het waarom staat bij de volgende stap' },
   'omas-inhoud': {
     snap: `<p>Hoe weeg je een kat die niet stil blijft zitten? Je gaat zelf op de weegschaal staan <b>met</b> de kat: 58 kg. Daarna <b>zonder</b> de kat: 54 kg.</p>
-<p>Het verschil is de kat: 58 − 54 = 4 kg. Met een glas en water werkt het net zo.</p>`
+<p>Het verschil is de kat: 58 − 54 = 4 kg. Met een glas en water werkt het net zo.</p><div data-uh-anim="st-kat"></div>`
   },
   'omas-tarra': { geen: 'zelfde idee als de vorige stap; de weegschaal trekt het nu zelf af' },
   /* ---------- Volume bepalen (Stoffen onderbouw en Meten en eenheden) ---------- */
   'ev-liter': { geen: 'het beeld van de trap laat het zien' },
   'ev-ml': {
     snap: `<p>Eén milliliter is heel klein: ongeveer 20 druppels. Je hebt er dus <b>veel</b> van nodig om een liter te vullen. Daarom wordt het getal groter.</p>
-<p>Op een grote fles frisdrank staat 1,5 L. Dat is 1,5 × 1000 = 1500 mL.</p>`
+<p>Op een grote fles frisdrank staat 1,5 L. Dat is 1,5 × 1000 = 1500 mL.</p><div data-uh-anim="st-milliliter"></div>`
   },
   'ev-cm3': {
     snap: `<p>1 dm is 10 cm. Waarom is 1 dm³ dan geen 10 cm³, maar <b>1000</b>? Een kubus is lang, breed én hoog. Je hebt dus drie keer een factor 10.</p><div data-uh-anim="kubus"></div>`
   },
   'ev-aflezen': {
-    snap: `<p>Het water kruipt langs het glas een beetje omhoog. Dat randje is heel dun. Bijna al het water staat lager, in het midden. Daarom lees je <b>onderaan</b> de holle lijn af.</p>`,
+    snap: `<p>Het water kruipt langs het glas een beetje omhoog. Dat randje is heel dun. Bijna al het water staat lager, in het midden. Daarom lees je <b>onderaan</b> de holle lijn af.</p><div data-uh-anim="st-holle-lijn"></div>`,
     voorkennis: [AFLEZEN]
   },
   'ev-blok': {
     snap: `<p>Vul het blok in gedachten met kubusjes van 1 cm³. Neem een blok van 6 cm lang, 3 cm breed en 4 cm hoog.</p>
 <ol><li>Onderste laag: 6 × 3 = 18 kubusjes.</li><li>Er passen 4 lagen op elkaar: 18 × 4 = 72.</li></ol>
-<p>Het volume is dus 72 cm³.</p>`
+<p>Het volume is dus 72 cm³.</p><div data-uh-anim="st-lagen"></div>`
   },
   'ev-onderdompelen': {
     snap: `<p>Stap je in een vol bad, dan stijgt het water. Het gaat <b>opzij</b> voor jou. Het stijgt precies zoveel als jij ruimte inneemt.</p>
-<p>De eindstand is dus water én voorwerp samen. Trek het water eraf, dan houd je het voorwerp over.</p>`
+<p>De eindstand is dus water én voorwerp samen. Trek het water eraf, dan houd je het voorwerp over.</p><div data-uh-anim="st-bad-verschil"></div>`
   },
   /* ---------- Stoffen onderbouw: eerlijk vergelijken ---------- */
   'over-zwaarder': { geen: 'stelt alleen de vraag' }, 'over-eerlijk': { geen: 'het beeld laat het verschil zien' },
   'over-cm3': {
     snap: `<p>Het gaat net als een <b>prijs per stuk</b>. Zes broodjes kosten 12 euro. Eén broodje kost dan 12 : 6 = 2 euro.</p>
-<p>Verzonnen stof: 12 cm³ weegt 60 g. Eén cm³ weegt dan 60 : 12 = 5 g. Deel dus de gram door het aantal cm³.</p>`,
+<p>Verzonnen stof: 12 cm³ weegt 60 g. Eén cm³ weegt dan 60 : 12 = 5 g. Deel dus de gram door het aantal cm³.</p><div data-uh-anim="st-per-stuk"></div>`,
     voorkennis: [DICHTHEID]
   },
   'over-eigenschap': { geen: ZELFDE },
@@ -369,15 +370,15 @@ window.HULP_STOFFEN = {
   'ouit-kogel': { geen: 'begin van de proef' },
   'ouit-uitzetten': {
     snap: `<p>Worden de deeltjes zelf groter? <b>Nee.</b> De deeltjes blijven even groot. Er komt alleen meer ruimte tussen.</p>
-<p>Denk aan mensen op een dansvloer. Staan ze stil, dan passen ze dicht op elkaar. Gaan ze wild dansen, dan heeft iedereen meer ruimte nodig.</p>`
+<p>Denk aan mensen op een dansvloer. Staan ze stil, dan passen ze dicht op elkaar. Gaan ze wild dansen, dan heeft iedereen meer ruimte nodig.</p><div data-uh-anim="st-dansvloer"></div>`
   },
   'ouit-massa': {
     snap: `<p>Je klas verhuist naar een groter lokaal. Er zijn nog evenveel leerlingen. Maar het is er <b>minder vol</b>.</p>
-<p>Zo is het ook hier. Het aantal deeltjes blijft gelijk, dus de massa ook. In elke cm³ zitten er nu minder. Eén cm³ weegt dus minder.</p>`
+<p>Zo is het ook hier. Het aantal deeltjes blijft gelijk, dus de massa ook. In elke cm³ zitten er nu minder. Eén cm³ weegt dus minder.</p><div data-uh-anim="st-groter-lokaal"></div>`
   },
   'ouit-praktijk': {
     meer: `<p>Krijg je een pot jam niet open? Houd het metalen deksel even onder de warme kraan. Metaal zet bij dezelfde verwarming <b>meer uit</b> dan glas. Het deksel wordt een heel klein beetje ruimer.</p>
-<p>Dat is minder dan een millimeter, maar vaak net genoeg.</p>`
+<p>Dat is minder dan een millimeter, maar vaak net genoeg.</p><div data-uh-anim="st-jampot"></div>`
   },
   /* ---------- Scheidingsmethoden ---------- */
   'sf-sorteren': {
@@ -702,38 +703,44 @@ window.HULP_STOFFEN = {
   'co-aantrekken': { geen: 'twee begrippen met een ezelsbruggetje; de voorbeelden volgen' },
   'co-druppels': {
     meer: `<p>Leg een paperclip heel voorzichtig <b>plat</b> op water. Hij blijft liggen, terwijl metaal zou moeten zinken.</p>
-<p>De watermoleculen aan het oppervlak trekken elkaar aan. Samen vormen ze een soort strak vel. De paperclip maakt er een kuiltje in, maar komt er niet doorheen. Met een druppel afwasmiddel zinkt hij meteen.</p>`
+<p>De watermoleculen aan het oppervlak trekken elkaar aan. Samen vormen ze een soort strak vel. De paperclip maakt er een kuiltje in, maar komt er niet doorheen. Met een druppel afwasmiddel zinkt hij meteen.</p>
+<div data-uh-anim="ma-paperclip"></div>`
   },
   'co-hol': {
     snap: `<p>Zie het als <b>touwtrekken</b> om de watermoleculen aan de rand. Aan de ene kant trekt het glas. Aan de andere kant trekt de rest van het water.</p>
-<p>Wint de wand, dan kruipt de rand omhoog. Winnen de eigen moleculen, dan trekt de vloeistof zich juist terug.</p>`
+<p>Wint de wand, dan kruipt de rand omhoog. Winnen de eigen moleculen, dan trekt de vloeistof zich juist terug.</p>
+<div data-uh-anim="ma-touwtrekken"></div>`
   },
   'co-kwik': { geen: 'het tegendeel van de vorige stap; het beeld laat het zien' },
   'co-capillair': {
     snap: `<p>Water dat vanzelf omhoog gaat, lijkt vreemd. Er zijn twee helpers. Het <b>glas</b> trekt de voorste moleculen omhoog. Die laten hun <b>buren</b> niet los.</p>
 <p>In een dun buisje zit weinig water. Er hoeft dus minder gewicht mee omhoog.</p><div data-uh-anim="co-keten"></div>`,
     meer: `<p>Een hoge boom redt het hier niet mee. In zijn dunne vaten komt het water zo nog geen <b>meter</b> hoog. De top zit soms op 30 meter.</p>
-<p>De bladeren doen de rest. Daar verdampt water. Door de cohesie trekt elk molecuul dat verdwijnt het volgende omhoog. Zo hangt er één lange draad water van de wortel tot het blad.</p>`
+<p>De bladeren doen de rest. Daar verdampt water. Door de cohesie trekt elk molecuul dat verdwijnt het volgende omhoog. Zo hangt er één lange draad water van de wortel tot het blad.</p>
+<div data-uh-anim="ma-boom"></div>`
   },
   /* ---------- Materiaaleigenschappen: rek (havo/vwo) ---------- */
   'rek-verlenging': { geen: 'één aftreksom' },
   'rek-relatief': {
     snap: `<p>Waarom deel je door de beginlengte? Twee elastieken worden allebei 10 cm langer.</p>
 <ul><li>Het ene was 20 cm: 10 / 20 = 0,50. Dat is flink uitgerekt.</li><li>Het andere was 200 cm: 10 / 200 = 0,050. Dat merk je amper.</li></ul>
-<p>Met de rek kun je ze eerlijk vergelijken.</p>`
+<p>Met de rek kun je ze eerlijk vergelijken.</p>
+<div data-uh-anim="ma-rek"></div>`
   },
   'rek-procent': { geen: EEN },
   'rek-andersom': {
     snap: `<p>Het gaat vaak mis bij kleine percentages. Procent betekent <b>gedeeld door 100</b>, ook als het getal al kleiner is dan 1.</p>
 <ul><li>3% = 3 / 100 = 0,03</li><li>0,3% = 0,3 / 100 = 0,003</li></ul>
-<p>Vul in de formule altijd dit decimale getal in, nooit het percentage.</p>`
+<p>Vul in de formule altijd dit decimale getal in, nooit het percentage.</p>
+<div data-uh-anim="ma-procent"></div>`
   },
   /* ---------- Materiaaleigenschappen: spanning (havo/vwo) ---------- */
   'spa-draad': { geen: 'stelt de vraag en noemt de gegevens' }, 'spa-kracht': { geen: EEN },
   'spa-doorsnede': {
     snap: `<p>Doe het in een vaste volgorde. Voorbeeld: d = 4,0 mm.</p>
 <ol><li>Halveer: r = 2,0 mm.</li><li>Reken om naar meter: r = 2,0·10⁻³ m.</li><li>Kwadrateer en doe × π: A = π · (2,0·10⁻³)² = 1,3·10⁻⁵ m².</li></ol>
-<p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>`
+<p>Reken je pas na het kwadraat om, dan moet je delen door 1000², niet door 1000.</p>
+<div data-uh-anim="ma-doorsnede"></div>`
   },
   'spa-spanning': {
     snap: `<p>De kracht zegt niet genoeg. Het gaat erom hoeveel materiaal die kracht moet <b>dragen</b>. Zie een draad als een bundel dunne touwtjes. Een dikke draad heeft er veel. Dan krijgt elk touwtje maar een klein deel.</p><div data-uh-anim="spa-touwtjes"></div>`
@@ -743,12 +750,14 @@ window.HULP_STOFFEN = {
   'emod-wat': {
     snap: `<p>Stijf is niet hetzelfde als <b>sterk</b>.</p>
 <ul><li><b>Stijf</b> (grote E): het rekt bijna niet uit.</li><li><b>Sterk</b> (grote treksterkte): het breekt niet snel.</li></ul>
-<p>Een elastiek is niet stijf: E is klein. Glas is wel stijf, maar het breekt snel. E vertelt je dus niets over breken.</p>`
+<p>Een elastiek is niet stijf: E is klein. Glas is wel stijf, maar het breekt snel. E vertelt je dus niets over breken.</p>
+<div data-uh-anim="ma-stijf"></div>`
   },
   'emod-draad': { geen: 'stelt de vraag en noemt de gegevens' },
   'emod-rek': {
     snap: `<p>Twijfel je bij het ombouwen? Probeer het eerst met <b>makkelijke getallen</b>. Neem 3 = 12 / 4. Dan geldt ook 4 = 12 / 3.</p>
-<p>De 3 en de 4 wisselen van plaats. De 12 blijft boven staan. Bij E = σ / ε gaat het precies zo: E en ε wisselen, σ blijft boven.</p>`
+<p>De 3 en de 4 wisselen van plaats. De 12 blijft boven staan. Bij E = σ / ε gaat het precies zo: E en ε wisselen, σ blijft boven.</p>
+<div data-uh-anim="ma-driehoek"></div>`
   },
   'emod-verlenging': { geen: 'zelfde formule als bij Rek' }, 'emod-welk-metaal': { geen: 'één keer invullen en opzoeken' }
 };

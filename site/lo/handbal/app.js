@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, inDoelgebied, binnenNegen, balUit, vrijeWorp, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor, SPELER_MARGE} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -76,7 +77,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren handbal vanaf het begin: het veld (doelgebied, vrijeworplijn, 7 meter), speeltijd en beginworp, bal uit (inworp, uitworp, inworp vanuit de hoek), drie passen en drie seconden, dubbel dribbelen, niet met de voet, het doelgebied en de keeper, overtredingen, de vrije worp (ook binnen 9 meter), de 7-meterworp, straffen, passief spel en eenvoudig samenspelen. Tactiek (6-0, 5-1, 3-2-1, kruisen) staat als verdieping in <a href="${TACTIEK}">Tactiek bij teamsporten</a>.</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen met een Uitleg in stappen en een leerpad van twee rondes (${Object.values(vragen).flat().length} vragen). In Vrij proberen: bal uit, waar neem je de vrije worp (ook de verschuiving naar de stippellijn), wie staat er in het doelgebied, en passlijnen.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen, regelende taken). Conceptkerndoel 43A beweegthema doelspelen (SLO 2025, nog niet vastgesteld).</p>
-  <p><strong>Spelregels.</strong> Volgens de NHV-spelregels zaal (uitgave 1 juli 2025, afgeleid van de IHF-regels). Het beginworp-gebied (cirkel van 4 m) geldt in Nederland alleen in de hoogste divisies; de app spreekt daarom van een beginworp vanaf het midden. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de NHV-spelregels zaal (uitgave 1 juli 2025, afgeleid van de IHF-regels). Het beginworp-gebied (cirkel van 4 m) geldt in Nederland alleen in de hoogste divisies; de app spreekt daarom van een beginworp vanaf het midden. Uitleg en vragen zijn op 27 december 2026 door een AI-assistent naast de officiële spelregels gelegd.</p>
   <p><strong>Modelgrenzen.</strong> Het bord kijkt naar het midden van de bal en van de speler. Of iemand voordeel heeft of meedoet, beslist de scheidsrechter; dat komt aan bod in de vragen. Een passlijn is vrij als geen tegenstander binnen 1,5 meter van de rechte lijn staat.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien.</p>
   <p><strong>Voortgang.</strong> Alleen in deze browser (localStorage), niets gaat naar een server.</p>
@@ -84,7 +85,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'handbal', naam: 'Handbal', store: 'lohandbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'handbal', naam: 'Handbal', store: 'lohandbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: 1, balMarge: 2, spelerMarge: SPELER_MARGE,
   rustbord: {stand: {A2: [.93, .06], A3: [.7, .25], A4: [.68, .5], A5: [.7, .75], A6: [.93, .94], A7: [.84, .5], B1: [.985, .5], B2: [.83, .12], B3: [.81, .32], B4: [.81, .45], B5: [.81, .58], B6: [.81, .72], B7: [.83, .9]}},
   legenda: 'Blauw valt aan op het doel rechts, oranje op het doel links.',

@@ -25,14 +25,14 @@ export const modules = [
       ['onzeker','Hiel of voorvoet?','Er is geen beste voetlanding. Op de voorvoet belast je je knie minder, maar je kuit en achillespees meer. Overstappen maakt je eerst minder zuinig (Anderson e.a. 2020).']
     ],
     steps:[
-      {title:'Lopen gaat in fasen',text:'Eén been doorloopt steeds dezelfde fasen. Eerst **landen en opvangen**, dan **afzetten**. Daarna zwaait het been door de lucht naar voren: de **zwaaifase**.',scene:{a:'gewoon',at:'opvang',lijnen:false}},
-      {title:'Landen: de voorkant van je dij remt',text:'Bij het landen buigt je knie een beetje. De **vierhoofdige dijbeenspier** remt dat buigen af. De spier wordt langer terwijl hij spant. Dat zie je aan de strepen.',scene:{a:'gewoon',at:'opvang',zoom:'knie',spieren:true,gewrichten:true}},
-      {title:'Afzetten: kuit en bilspieren',text:'Daarna duw je je weg. De **kuitspier** trekt via de **achillespees** aan je hiel. Je **bilspieren** strekken je heup. Deze spieren worden korter: ze leveren kracht.',scene:{a:'gewoon',at:'afzet',zoom:'voet',spieren:true,gewrichten:true}},
-      {title:'Zwaaien: heupbuigers en hamstrings',text:'De **heupbuigers** trekken je been naar voren. Vlak voor de landing remmen de **hamstrings** je onderbeen af. Daar raken hardlopers soms geblesseerd.',scene:{a:'gewoon',at:'voorbereiding',spieren:true}},
-      {title:'Even snel, maar andere passen',text:'Snelheid = paslengte × pasfrequentie. Bij **dezelfde snelheid** kun je kleine, snelle passen of grote, trage passen maken. Kijk waar de voet landt.',scene:{a:'kort',b:'lang',at:'contact',lijnen:true}},
-      {title:'Overstrekken remt je af',text:'Bij grote passen landt de voet ver vóór je heup, met een bijna gestrekte knie. Dat heet **overstrekken**. De vloer duwt je dan naar achteren: je remt. In onderzoek met 45 lopers gaf 10 % meer passen bij hetzelfde tempo minder remmen en minder belasting op de knie.',scene:{a:'kort',b:'lang',at:'contact',lijnen:true,gewrichten:true}},
-      {title:'Hiel of voorvoet?',text:'Er is **geen beste voetlanding**. Op de voorvoet gaat er minder belasting naar je knie en meer naar je kuit en achillespees. Belangrijker: laat je voet niet ver vóór je lichaam landen.',scene:{a:'gewoon',b:'voorvoet',at:'contact',zoom:'voet',spieren:true,gewrichten:true}},
-      {title:'Sneller lopen: kortere steunfase',text:'Hoe sneller je loopt, hoe korter je voet op de grond staat. Bij joggen ongeveer een derde van de pascyclus, bij sprinten veel minder. Vergelijk de **contacttijd** in de meetwaarden.',scene:{a:'gewoon',b:'sprint',at:'afzet',lijnen:true}}
+      {id:'lo-fasen', title:'Lopen gaat in fasen',text:'Eén been doorloopt steeds dezelfde fasen. Eerst **landen en opvangen**, dan **afzetten**. Daarna zwaait het been door de lucht naar voren: de **zwaaifase**.',scene:{a:'gewoon',at:'opvang',lijnen:false}},
+      {id:'lo-remmen', title:'Landen: de voorkant van je dij remt',text:'Bij het landen buigt je knie een beetje. De **vierhoofdige dijbeenspier** remt dat buigen af. De spier wordt langer terwijl hij spant. Dat zie je aan de strepen.',scene:{a:'gewoon',at:'opvang',zoom:'knie',spieren:true,gewrichten:true}},
+      {id:'lo-afzetten', title:'Afzetten: kuit en bilspieren',text:'Daarna duw je je weg. De **kuitspier** trekt via de **achillespees** aan je hiel. Je **bilspieren** strekken je heup. Deze spieren worden korter: ze leveren kracht.',scene:{a:'gewoon',at:'afzet',zoom:'voet',spieren:true,gewrichten:true}},
+      {id:'lo-zwaaien', title:'Zwaaien: heupbuigers en hamstrings',text:'De **heupbuigers** trekken je been naar voren. Vlak voor de landing remmen de **hamstrings** je onderbeen af. Daar raken hardlopers soms geblesseerd.',scene:{a:'gewoon',at:'voorbereiding',spieren:true}},
+      {id:'lo-passen', title:'Even snel, maar andere passen',text:'Snelheid = paslengte × pasfrequentie. Bij **dezelfde snelheid** kun je kleine, snelle passen of grote, trage passen maken. Kijk waar de voet landt.',scene:{a:'kort',b:'lang',at:'contact',lijnen:true}},
+      {id:'lo-overstrekken', title:'Overstrekken remt je af',text:'Bij grote passen landt de voet ver vóór je heup, met een bijna gestrekte knie. Dat heet **overstrekken**. De vloer duwt je dan naar achteren: je remt. In onderzoek met 45 lopers gaf 10 % meer passen bij hetzelfde tempo minder remmen en minder belasting op de knie.',scene:{a:'kort',b:'lang',at:'contact',lijnen:true,gewrichten:true}},
+      {id:'lo-landing', title:'Hiel of voorvoet?',text:'Er is **geen beste voetlanding**. Op de voorvoet gaat er minder belasting naar je knie en meer naar je kuit en achillespees. Belangrijker: laat je voet niet ver vóór je lichaam landen.',scene:{a:'gewoon',b:'voorvoet',at:'contact',zoom:'voet',spieren:true,gewrichten:true}},
+      {id:'lo-steunfase', title:'Sneller lopen: kortere steunfase',text:'Hoe sneller je loopt, hoe korter je voet op de grond staat. Bij joggen ongeveer een derde van de pascyclus, bij sprinten veel minder. Vergelijk de **contacttijd** in de meetwaarden.',scene:{a:'gewoon',b:'sprint',at:'afzet',lijnen:true}}
     ],
     vragen:[
       {type:'mc',vraag:'Welke fase zie je bij het voorste been?',scene:{a:'gewoon',at:'opvang'},opties:[
@@ -122,12 +122,12 @@ export const modules = [
       ['minder','Knieën naar binnen','Als je knieën naar elkaar toe zakken, wordt de voorste kruisband extra belast (Hewett e.a. 2005).']
     ],
     steps:[
-      {title:'Afzetten tegen de vloer',text:'Bij de afzet duwt de vloer harder omhoog dan de zwaartekracht omlaag trekt. Je **bilspieren**, **vierhoofdige dijbeenspier** en **kuitspier** worden korter en leveren kracht.',scene:{a:'zacht',at:'afzet',lijnen:true,spieren:true}},
-      {title:'In de lucht',text:'In de **zweeffase** werkt alleen de zwaartekracht. Je zwaartepunt (de groene stip) gaat omhoog, staat even stil en valt terug.',scene:{a:'zacht',at:'zweef',lijnen:true}},
-      {title:'Landen is afremmen',text:'Bij het landen moet je snelheid naar nul. Dezelfde spieren werken nu andersom: ze **remmen af** en worden langer terwijl ze spannen.',scene:{a:'zacht',at:'landen',spieren:true,gewrichten:true}},
-      {title:'Zacht of stijf landen',text:'Bij een zachte landing buig je meer en duurt het afremmen langer. Dan is de kracht van de vloer kleiner. Kracht × tijd blijft gelijk: **langere tijd = kleinere kracht**.',scene:{a:'zacht',b:'stijf',at:'landen',lijnen:true,gewrichten:true}},
-      {title:'Knieën boven je voeten',text:'Bekijk de landing van voren. Bij een goede landing blijven je knieën **boven je voeten**. Zakken ze naar binnen, dan wordt de **voorste kruisband** in je knie extra belast.',scene:{a:'zacht',b:'binnen',at:'landen',voor:true,lijnen:true,gewrichten:true}},
-      {title:'Verschillen tussen mannen en vrouwen',text:'Meisjes en vrouwen krijgen in sporten als voetbal, basketbal en hockey **vaker een kruisbandblessure** dan jongens en mannen. Ze landen gemiddeld vaker met de knieën naar binnen. Een **andere beste techniek** voor vrouwen is niet aangetoond: de adviezen gelden voor iedereen. Lees meer onder de stappen.',scene:{a:'binnen',at:'landen',voor:true,gewrichten:true}}
+      {id:'sp-afzetten', title:'Afzetten tegen de vloer',text:'Bij de afzet duwt de vloer harder omhoog dan de zwaartekracht omlaag trekt. Je **bilspieren**, **vierhoofdige dijbeenspier** en **kuitspier** worden korter en leveren kracht.',scene:{a:'zacht',at:'afzet',lijnen:true,spieren:true}},
+      {id:'sp-lucht', title:'In de lucht',text:'In de **zweeffase** werkt alleen de zwaartekracht. Je zwaartepunt (de groene stip) gaat omhoog, staat even stil en valt terug.',scene:{a:'zacht',at:'zweef',lijnen:true}},
+      {id:'sp-landen', title:'Landen is afremmen',text:'Bij het landen moet je snelheid naar nul. Dezelfde spieren werken nu andersom: ze **remmen af** en worden langer terwijl ze spannen.',scene:{a:'zacht',at:'landen',spieren:true,gewrichten:true}},
+      {id:'sp-zacht', title:'Zacht of stijf landen',text:'Bij een zachte landing buig je meer en duurt het afremmen langer. Dan is de kracht van de vloer kleiner. Kracht × tijd blijft gelijk: **langere tijd = kleinere kracht**.',scene:{a:'zacht',b:'stijf',at:'landen',lijnen:true,gewrichten:true}},
+      {id:'sp-knie', title:'Knieën boven je voeten',text:'Bekijk de landing van voren. Bij een goede landing blijven je knieën **boven je voeten**. Zakken ze naar binnen, dan wordt de **voorste kruisband** in je knie extra belast.',scene:{a:'zacht',b:'binnen',at:'landen',voor:true,lijnen:true,gewrichten:true}},
+      {id:'sp-verschillen', title:'Verschillen tussen mannen en vrouwen',text:'Meisjes en vrouwen krijgen in sporten als voetbal, basketbal en hockey **vaker een kruisbandblessure** dan jongens en mannen. Ze landen gemiddeld vaker met de knieën naar binnen. Een **andere beste techniek** voor vrouwen is niet aangetoond: de adviezen gelden voor iedereen. Lees meer onder de stappen.',scene:{a:'binnen',at:'landen',voor:true,gewrichten:true}}
     ],
     vragen:[
       {type:'mc',vraag:'Welke fase zie je?',scene:{a:'zacht',at:'afzet'},opties:[
@@ -202,12 +202,12 @@ export const modules = [
       ['minder','Alleen uit de arm gooien','Zonder heup- en rompdraai gaat de bal minder hard. Je schouder moet veel harder werken om dat goed te maken.']
     ],
     steps:[
-      {title:'Een stap naar voren',text:'Een goede worp begint bij de benen. Je zet een **pas naar voren** met het been aan de andere kant dan je werparm. Je **bilspieren** en **vierhoofdige dijbeenspier** zetten af.',scene:{a:'keten',at:'pas',spieren:true}},
-      {title:'Eerst de heup, dan de romp',text:'Je heup draait eerst naar het doel. Je schouders blijven nog even achter. Zo worden de **schuine buikspieren** en de **grote borstspier** uitgerekt, als een elastiek. Kijk naar het bovenaanzicht.',scene:{a:'keten',at:'opspannen',spieren:true,gewrichten:true}},
-      {title:'Van groot naar klein',text:'Daarna draait de romp, dan strekt de **driehoofdige armspier** je elleboog en klapt je pols door. Elk deel versnelt als het vorige op topsnelheid is. Dit heet de **kinetische keten**.',scene:{a:'keten',at:'versnellen',zoom:'schouder',spieren:true,gewrichten:true}},
-      {title:'Afremmen na het loslaten',text:'Na het loslaten moet je arm stoppen. De **schouderspieren aan de achterkant** (rotatorenmanchet) en de biceps remmen af. Ze worden langer terwijl ze spannen.',scene:{a:'keten',at:'uitzwaaien',zoom:'schouder',spieren:true,gewrichten:true}},
-      {title:'Alleen de arm',text:'Zonder heup- en rompdraai gaat de bal minder hard en minder ver. Je schouder moet het goedmaken. Als heup en romp 20 % minder energie leveren, moet je schouder ongeveer een derde sneller draaien voor dezelfde bal.',scene:{a:'keten',b:'arm',at:'versnellen',spieren:true,gewrichten:true}},
-      {title:'De afwerphoek',text:'Zonder luchtweerstand en vanaf de grond is 45° de beste hoek. Jij laat de bal hoger los dan hij landt en er is luchtweerstand. Daarom ligt de beste hoek meestal **lager dan 45°**.',scene:{a:'keten',at:'uitzwaaien'}}
+      {id:'we-stap', title:'Een stap naar voren',text:'Een goede worp begint bij de benen. Je zet een **pas naar voren** met het been aan de andere kant dan je werparm. Je **bilspieren** en **vierhoofdige dijbeenspier** zetten af.',scene:{a:'keten',at:'pas',spieren:true}},
+      {id:'we-elastiek', title:'Eerst de heup, dan de romp',text:'Je heup draait eerst naar het doel. Je schouders blijven nog even achter. Zo worden de **schuine buikspieren** en de **grote borstspier** uitgerekt, als een elastiek. Kijk naar het bovenaanzicht.',scene:{a:'keten',at:'opspannen',spieren:true,gewrichten:true}},
+      {id:'we-keten', title:'Van groot naar klein',text:'Daarna draait de romp, dan strekt de **driehoofdige armspier** je elleboog en klapt je pols door. Elk deel versnelt als het vorige op topsnelheid is. Dit heet de **kinetische keten**.',scene:{a:'keten',at:'versnellen',zoom:'schouder',spieren:true,gewrichten:true}},
+      {id:'we-remmen', title:'Afremmen na het loslaten',text:'Na het loslaten moet je arm stoppen. De **schouderspieren aan de achterkant** (rotatorenmanchet) en de biceps remmen af. Ze worden langer terwijl ze spannen.',scene:{a:'keten',at:'uitzwaaien',zoom:'schouder',spieren:true,gewrichten:true}},
+      {id:'we-arm', title:'Alleen de arm',text:'Zonder heup- en rompdraai gaat de bal minder hard en minder ver. Je schouder moet het goedmaken. Als heup en romp 20 % minder energie leveren, moet je schouder ongeveer een derde sneller draaien voor dezelfde bal.',scene:{a:'keten',b:'arm',at:'versnellen',spieren:true,gewrichten:true}},
+      {id:'we-hoek', title:'De afwerphoek',text:'Zonder luchtweerstand en vanaf de grond is 45° de beste hoek. Jij laat de bal hoger los dan hij landt en er is luchtweerstand. Daarom ligt de beste hoek meestal **lager dan 45°**.',scene:{a:'keten',at:'uitzwaaien'}}
     ],
     vragen:[
       {type:'mc',vraag:'Welke fase van de worp zie je?',scene:{a:'keten',at:'pas'},opties:[
@@ -283,11 +283,11 @@ export const modules = [
       ['minder','Last ver van je lichaam','Dezelfde last geeft dan een groter moment. Vooral je onderrug moet het opvangen.']
     ],
     steps:[
-      {title:'Een last trekt omlaag',text:'De last trekt recht naar beneden. Die lijn heet de **werklijn**: de gestippelde lijn.',scene:{a:'deadDicht',at:'keerpunt',lijnen:true}},
-      {title:'De momentarm',text:'De **momentarm** is de afstand van het gewricht tot de werklijn, loodrecht gemeten. De groene lijn hoort bij de heup.',scene:{a:'deadDicht',at:'keerpunt',lijnen:true,zoom:'heup'}},
-      {title:'Moment = kracht × arm',text:'Hoe groter de momentarm, hoe groter het **moment**. Je spieren moeten dat moment tegenhouden. Bij een deadlift doen vooral je **bilspieren**, **hamstrings** en **rugspieren** dat.',scene:{a:'deadDicht',at:'keerpunt',spieren:true,gewrichten:true}},
-      {title:'Dicht bij of ver weg',text:'Hang de stang ver vóór je voeten en de arm wordt groter. Dan wordt je **onderrug** veel zwaarder belast. Houd de stang langs je benen.',scene:{a:'deadDicht',b:'deadVer',at:'keerpunt',lijnen:true,gewrichten:true}},
-      {title:'Squat: romp rechtop',text:'Bij een squat werken vooral de **vierhoofdige dijbeenspier** en de **bilspieren**. Je rugspieren houden je rug recht. Ga je ver voorover, dan komt de stang verder van je heup.',scene:{a:'squatGoed',b:'squatVoor',at:'keerpunt',spieren:true,lijnen:true}}
+      {id:'kr-last', title:'Een last trekt omlaag',text:'De last trekt recht naar beneden. Die lijn heet de **werklijn**: de gestippelde lijn.',scene:{a:'deadDicht',at:'keerpunt',lijnen:true}},
+      {id:'kr-arm', title:'De momentarm',text:'De **momentarm** is de afstand van het gewricht tot de werklijn, loodrecht gemeten. De groene lijn hoort bij de heup.',scene:{a:'deadDicht',at:'keerpunt',lijnen:true,zoom:'heup'}},
+      {id:'kr-moment', title:'Moment = kracht × arm',text:'Hoe groter de momentarm, hoe groter het **moment**. Je spieren moeten dat moment tegenhouden. Bij een deadlift doen vooral je **bilspieren**, **hamstrings** en **rugspieren** dat.',scene:{a:'deadDicht',at:'keerpunt',spieren:true,gewrichten:true}},
+      {id:'kr-dicht', title:'Dicht bij of ver weg',text:'Hang de stang ver vóór je voeten en de arm wordt groter. Dan wordt je **onderrug** veel zwaarder belast. Houd de stang langs je benen.',scene:{a:'deadDicht',b:'deadVer',at:'keerpunt',lijnen:true,gewrichten:true}},
+      {id:'kr-squat', title:'Squat: romp rechtop',text:'Bij een squat werken vooral de **vierhoofdige dijbeenspier** en de **bilspieren**. Je rugspieren houden je rug recht. Ga je ver voorover, dan komt de stang verder van je heup.',scene:{a:'squatGoed',b:'squatVoor',at:'keerpunt',spieren:true,lijnen:true}}
     ],
     vragen:[
       {type:'mc',vraag:'Welke deadlift is beter, en waarom?',scene:{a:'deadDicht',b:'deadVer',at:'keerpunt',lijnen:true,wissel:true},opties:[
@@ -353,10 +353,10 @@ export const modules = [
       ['minder','Klein steunvlak','Op één voet of met je voeten tegen elkaar is je marge klein. Je enkel moet steeds bijsturen.']
     ],
     steps:[
-      {title:'Het steunvlak',text:'Het **steunvlak** is de ruimte onder en tussen je voeten. In dit zijaanzicht zie je de voor- en achterkant ervan (groene balk).',scene:{a:'breed',at:'begin',lijnen:true}},
-      {title:'Het zwaartepunt',text:'Je **zwaartepunt** is de groene stip. De stippellijn wijst recht naar beneden. Zolang die lijn binnen het steunvlak valt, blijf je staan.',scene:{a:'breed',at:'eind',lijnen:true}},
-      {title:'Spieren sturen bij',text:'Leun je naar voren, dan houdt je **kuitspier** je tegen. Leun je naar achteren, dan werkt je **voorste scheenbeenspier**. **Buik- en rugspieren** houden je romp stil.',scene:{a:'breed',at:'eind',spieren:true,gewrichten:true}},
-      {title:'Groot of klein steunvlak',text:'Op één voet is je steunvlak veel kleiner. Bij dezelfde beweging valt je zwaartepunt er sneller buiten. Dan moet je een stap zetten.',scene:{a:'breed',b:'een',at:'eind',lijnen:true}}
+      {id:'ba-steunvlak', title:'Het steunvlak',text:'Het **steunvlak** is de ruimte onder en tussen je voeten. In dit zijaanzicht zie je de voor- en achterkant ervan (groene balk).',scene:{a:'breed',at:'begin',lijnen:true}},
+      {id:'ba-zwaartepunt', title:'Het zwaartepunt',text:'Je **zwaartepunt** is de groene stip. De stippellijn wijst recht naar beneden. Zolang die lijn binnen het steunvlak valt, blijf je staan.',scene:{a:'breed',at:'eind',lijnen:true}},
+      {id:'ba-spieren', title:'Spieren sturen bij',text:'Leun je naar voren, dan houdt je **kuitspier** je tegen. Leun je naar achteren, dan werkt je **voorste scheenbeenspier**. **Buik- en rugspieren** houden je romp stil.',scene:{a:'breed',at:'eind',spieren:true,gewrichten:true}},
+      {id:'ba-klein', title:'Groot of klein steunvlak',text:'Op één voet is je steunvlak veel kleiner. Bij dezelfde beweging valt je zwaartepunt er sneller buiten. Dan moet je een stap zetten.',scene:{a:'breed',b:'een',at:'eind',lijnen:true}}
     ],
     vragen:[
       {type:'mc',vraag:'Bij welke stand blijf je makkelijker in balans, en waarom?',scene:{a:'breed',b:'een',at:'eind',lijnen:true,wissel:true},opties:[
@@ -403,10 +403,10 @@ export const modules = [
     help:'Afstand is hier de afgelegde weg langs de baan. Bij de sprong telt de weg omhoog én omlaag. Tijd nul is het begin van elke meting.',
     task:'Kies Hardlopen en Springen. Zoek op beide grafieken het hoogste punt van de sprong. Leg uit waarom de snelheid even nul wordt terwijl de afstand steeds groter wordt.',
     steps:[
-      {title:'Lees dezelfde tijd',text:'De verticale lijn wijst bij beide proeven hetzelfde moment aan.',grafiek:{grootheid:'afstand',t:0}},
-      {title:'Lees de helling',text:'Hoe steiler de afstandslijn, hoe groter de snelheid. Bij lopen is de lijn recht: de snelheid is constant.',grafiek:{grootheid:'afstand',t:.35}},
-      {title:'Bekijk de omkeer',text:'Op het hoogste punt van de sprong is de snelheid even nul. De afgelegde weg loopt toch verder op.',grafiek:{grootheid:'snelheid',t:.27}},
-      {title:'Vergelijk bewegingen',text:'Een bal heeft bovenin zijn baan nog snelheid naar voren. Een sprong recht omhoog niet.',grafiek:{grootheid:'snelheid',t:.36}}
+      {id:'pr-tijd', title:'Lees dezelfde tijd',text:'De verticale lijn wijst bij beide proeven hetzelfde moment aan.',grafiek:{grootheid:'afstand',t:0}},
+      {id:'pr-helling', title:'Lees de helling',text:'Hoe steiler de afstandslijn, hoe groter de snelheid. Bij lopen is de lijn recht: de snelheid is constant.',grafiek:{grootheid:'afstand',t:.35}},
+      {id:'pr-omkeer', title:'Bekijk de omkeer',text:'Op het hoogste punt van de sprong is de snelheid even nul. De afgelegde weg loopt toch verder op.',grafiek:{grootheid:'snelheid',t:.27}},
+      {id:'pr-vergelijk', title:'Vergelijk bewegingen',text:'Een bal heeft bovenin zijn baan nog snelheid naar voren. Een sprong recht omhoog niet.',grafiek:{grootheid:'snelheid',t:.36}}
     ],
     vragen:[
       ['Wat geeft de helling van een afstand-tijdgrafiek?','Snelheid','Massa','Hoogte boven de vloer','De helling heeft de eenheid meter per seconde.','Afgelegde weg per seconde is snelheid.','afstand'],

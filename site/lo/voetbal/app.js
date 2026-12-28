@@ -2,6 +2,7 @@
 import {startSportApp} from '../sportapp.js';
 import {VELD, inGebied, balUit, vrijeTrap, buitenspel, redenTekst, vrijeLijnen, kleurNaam} from './regels.js';
 import {modules, kaarten, vragen, rondes, bronnen, TACTIEK} from './inhoud.js';
+import {HULP} from './uitleghulp.js';
 import {extraVoor} from './bord.js';
 
 const L = VELD.lengte, W = VELD.breedte;
@@ -82,7 +83,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren voetbal vanaf het begin: het doel van het spel, het veld en de posities, wanneer de bal uit is en wie hem krijgt, overtredingen en kaarten, buitenspel en eenvoudig samenspelen (aanspeelbaar zijn, breed en diep, verdedigen). Tactiek (opstellingen, overtal, druk zetten) staat als verdieping in <a href="${TACTIEK}">Tactiek bij teamsporten</a>.</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen, elk met een Uitleg in stappen op het speelbord en een leerpad van twee rondes (Basis en Verder, ${Object.values(vragen).flat().length} vragen samen). Vragen die beginnen met <em>Fluit jij?</em> laten een situatie zien waarin de leerling als scheidsrechter beslist. In Vrij proberen sleept de leerling de bal of spelers en ziet direct de beslissing: bal uit, vrije trap of strafschop, buitenspelpositie, vrije passlijnen.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen, regelende taken zoals scheidsrechteren). Conceptkerndoel 43A beweegthema doelspelen (SLO 2025, nog niet vastgesteld). Welk niveau en examenprogramma de sectie aanhoudt, is nog niet vastgesteld.</p>
-  <p><strong>Spelregels.</strong> Volgens de spelregels veldvoetbal van de KNVB en de IFAB voor seizoen 2026/’27, inclusief de nieuwe regels: de keeper die de bal langer dan acht seconden vasthoudt geeft een hoekschop (sinds 2025/26), en bij talmen bij een ingooi of doelschop kan de scheidsrechter vijf seconden aftellen (sinds 2026/27). Op school spreek je vaak eenvoudigere regels af; de app noemt de officiële regel. Dat staat ook voor de leerling onder de titel. Direct of indirect hangt niet af van contact: ook een poging tot trappen of laten struikelen is direct, protesteren is indirect. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de spelregels veldvoetbal van de KNVB en de IFAB voor seizoen 2026/’27, inclusief de nieuwe regels: de keeper die de bal langer dan acht seconden vasthoudt geeft een hoekschop (sinds 2025/26), en bij talmen bij een ingooi of doelschop kan de scheidsrechter vijf seconden aftellen (sinds 2026/27). Op school spreek je vaak eenvoudigere regels af; de app noemt de officiële regel. Dat staat ook voor de leerling onder de titel. Direct of indirect hangt niet af van contact: ook een poging tot trappen of laten struikelen is direct, protesteren is indirect. Uitleg en vragen zijn op 27 december 2026 door een AI-assistent naast de officiële spelregels gelegd.</p>
   <p><strong>Modelgrenzen.</strong> Het bord kijkt naar het midden van de bal en van de speler. "Helemaal over de lijn" betekent op het bord: het midden van de bal ligt voorbij de lijn. Een speler binnen 25 cm van de buitenspellijn geldt als gelijk. Volgens de regels staat een speler al op de helft van de tegenstander als een deel van zijn hoofd, romp of voeten over de middenlijn is; het bord kijkt naar het midden van de speler. Het bord weet niet of een speler "meedoet"; dat is een beslissing van de scheidsrechter en komt aan bod in de vragen. Een passlijn is vrij als geen tegenstander binnen 3 meter van de rechte lijn staat; dat zegt niets over snelheid of de hoogte van de bal.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in op de spelers waar de vraag over gaat; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien; rechtop op een telefoon staat het een kwartslag gedraaid. Liggend staan bord en vragen naast elkaar.</p>
   <p><strong>Voortgang.</strong> Alleen in deze browser (localStorage), niets gaat naar een server.</p>
@@ -90,7 +91,7 @@ const docent = `
   <ul>${bronnen.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 
 startSportApp({
-  sportId: 'voetbal', naam: 'Voetbal', store: 'lovoetbal_', modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
+  sportId: 'voetbal', naam: 'Voetbal', store: 'lovoetbal_', hulp: HULP, modules, kaarten, vragen, rondes, extraVoor, plekken, plekNaam, tekenGebied, tools, docent,
   stap: 2, rustbord: {opstelling: '4-4-2', B: '4-3-3'},
   pijlLegenda: 'Doorgetrokken pijl = looproute, stippelpijl = pass, rode pijl = druk zetten.',
   oplosNoot: bord => [bord.buitenspel && 'De stippellijn is de buitenspellijn; een rode ring = buitenspelpositie.', bord.toonLijnen && 'Groen = vrije passlijn, rood = een tegenstander staat in de weg.'].filter(Boolean).join(' '),

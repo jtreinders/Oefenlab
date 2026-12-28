@@ -3,6 +3,8 @@
 // Niets wordt verstuurd; voortgang alleen in localStorage.
 import DATA from './data.js';
 
+import { HULP } from './uitleghulp.js';
+const { UitlegHulp } = window;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schud = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -162,30 +164,38 @@ function renderVrij() {
 const vind = id => DATA.find(f => f.id === id);
 function dias() {
   return [
-    { kop: 'Beeldspraak in gedichten', tekst: `Dichters zeggen iets vaak met een <b>beeld</b>: woorden die je niet letterlijk moet nemen. Er zijn drie soorten beeldspraak.<table class="begrippen"><tr><th>vergelijking</th><td>${BEGRIP.vergelijking}</td></tr><tr><th>metafoor</th><td>${BEGRIP.metafoor}</td></tr><tr><th>personificatie</th><td>${BEGRIP.personificatie}</td></tr></table>`,
+    { uid: 'sg-beeldspraak', kop: 'Beeldspraak in gedichten', tekst: `Dichters zeggen iets vaak met een <b>beeld</b>: woorden die je niet letterlijk moet nemen. Er zijn drie soorten beeldspraak.<table class="begrippen"><tr><th>vergelijking</th><td>${BEGRIP.vergelijking}</td></tr><tr><th>metafoor</th><td>${BEGRIP.metafoor}</td></tr><tr><th>personificatie</th><td>${BEGRIP.personificatie}</td></tr></table>`,
       beeld: () => tekenFragment(vind('maan-appel'), { markeer: [2], caption: ['Vergelijking', 'De maan als een appel van goud.'] }) },
-    { kop: 'Vergelijking: met of zonder als', tekst: '<i>Haar lokken als de nacht</i> is een vergelijking met <i>als</i>. <i>Haar mondje was een roosje</i> is ook een vergelijking: het object (haar mondje) en het beeld (een roosje) staan er allebei. Sommige methodes noemen dit een metafoor; in de oefening is dat ook goed. In oude gedichten staat vaak <i>gelijk</i>: dat betekent <i>zoals</i>.',
+    { uid: 'sg-vergelijking', kop: 'Vergelijking: met of zonder als', tekst: '<i>Haar lokken als de nacht</i> is een vergelijking met <i>als</i>. <i>Haar mondje was een roosje</i> is ook een vergelijking: het object (haar mondje) en het beeld (een roosje) staan er allebei. Sommige mensen noemen dit een metafoor; in de oefening is dat ook goed. In oude gedichten staat vaak <i>gelijk</i>: dat betekent <i>zoals</i>.',
       beeld: () => tekenFragment(vind('mondje-roosje'), { markeer: [0], caption: ['Vergelijking zonder als', 'Object en beeld staan er allebei.'] }) },
-    { kop: 'Metafoor', tekst: 'Bij een metafoor staat <b>alleen het beeld</b>. Je moet zelf bedenken wat er bedoeld wordt. <i>Een parel van liefde op uw aanschijn</i> is een traan op een gezicht.',
+    { uid: 'sg-metafoor', kop: 'Metafoor', tekst: 'Bij een metafoor staat <b>alleen het beeld</b>. Je moet zelf bedenken wat er bedoeld wordt. <i>Een parel van liefde op uw aanschijn</i> is een traan op een gezicht.',
       beeld: () => tekenFragment(vind('parel-van-liefde'), { markeer: [3], caption: ['Metafoor', 'Alleen het beeld: een parel.'] }) },
-    { kop: 'Personificatie', tekst: 'Bij personificatie doet iets wat geen mens is iets menselijks. <i>De zonne lacht</i>: de zon lacht als een mens.',
+    { uid: 'sg-personificatie', kop: 'Personificatie', tekst: 'Bij personificatie doet iets wat geen mens is iets menselijks. <i>De zonne lacht</i>: de zon lacht als een mens.',
       beeld: () => tekenFragment(vind('zonne-lacht'), { markeer: [0], caption: ['Personificatie', 'De zon lacht.'] }) },
-    { kop: 'Stijlfiguren', tekst: `Stijlfiguren maken een gedicht sterker.<table class="begrippen">${['herhaling', 'opsomming', 'climax', 'tegenstelling', 'overdrijving'].map(b => `<tr><th>${b}</th><td>${BEGRIP[b]}</td></tr>`).join('')}</table>`,
+    { uid: 'sg-stijlfiguren', kop: 'Stijlfiguren', tekst: `Stijlfiguren maken een gedicht sterker.<table class="begrippen">${['herhaling', 'opsomming', 'climax', 'tegenstelling', 'overdrijving'].map(b => `<tr><th>${b}</th><td>${BEGRIP[b]}</td></tr>`).join('')}</table>`,
       beeld: () => tekenFragment(vind('haasje'), { markeer: [3, 4, 5], caption: ['Herhaling', 'Klonk daar niet …'] }) },
-    { kop: 'Oude gedichten lezen', tekst: 'Deze gedichten zijn meer dan honderd jaar oud. Daarom staat de strofe in <b>moderne spelling</b>: <i>zoo</i> wordt <i>zo</i>, <i>oogen</i> wordt <i>ogen</i>. De woorden zelf zijn niet veranderd. Met de knop <b>Originele spelling</b> zie je hoe de dichter het schreef. Moeilijke woorden staan onder de strofe uitgelegd.',
+    { uid: 'sg-oud', kop: 'Oude gedichten lezen', tekst: 'Deze gedichten zijn meer dan honderd jaar oud. Daarom staat de strofe in <b>moderne spelling</b>: <i>zoo</i> wordt <i>zo</i>, <i>oogen</i> wordt <i>ogen</i>. De woorden zelf zijn niet veranderd. Met de knop <b>Originele spelling</b> zie je hoe de dichter het schreef. Moeilijke woorden staan onder de strofe uitgelegd.',
       beeld: () => tekenFragment(vind('dageraad'), { caption: ['Oude spelling', 'Probeer de knop Originele spelling.'] }) }
   ];
 }
 let UITLEG = 0;
+// Komt de leerling terug uit een ander lab, dan gaat de uitleg verder bij dezelfde stap.
+function hervatUitleg() {
+  const terug = UitlegHulp.hervat();
+  const i = dias().findIndex(d => d.uid === terug);
+  if (i >= 0) { UITLEG = i; S.tab = 'uitleg'; }
+}
 function renderUitleg() {
   const D = dias(), k = Math.min(UITLEG, D.length - 1), d = D[k];
   d.beeld();
   $('#left').innerHTML = `<section class="card walk"><h2>Uitleg</h2><div class="wprog">${k + 1} van ${D.length}<span class="wdots">${D.map((_, i) => `<button type="button" aria-label="Uitleg ${i + 1}: ${esc(D[i].kop)}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><h3>${esc(d.kop)}</h3><div>${d.tekst}</div></div>
+      ${UitlegHulp.html(d.uid, HULP, { titel: esc(d.kop), laatste: k === D.length - 1 })}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === D.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card"><h2>Zo doe je het</h2><ol><li>Lees de strofe twee keer. Kijk bij de moeilijke woorden.</li><li>Zoek woorden die je niet letterlijk moet nemen: dat is beeldspraak.</li><li>Kijk daarna naar de vorm: komt iets terug, staat er een rij, wordt het steeds sterker, of staan twee dingen tegenover elkaar?</li></ol>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>`;
   const ga = i => { UITLEG = Math.max(0, Math.min(D.length - 1, i)); render(); };
+  UitlegHulp.koppel({ gaNaar: id => ga(D.findIndex(x => x.uid === id)) });
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); };
   $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
@@ -212,4 +222,5 @@ $('#wis-voortgang').onclick = () => {
   try { localStorage.removeItem(SLEUTEL); } catch { /* geen opslag */ }
   wisMoment = 0; S = { tab: S.tab, voortgang: {}, vrij: { i: 0 }, origineel: false }; R = { oefen: null }; render(); st.textContent = 'Voortgang gewist.';
 };
+hervatUitleg();
 render();

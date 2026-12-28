@@ -1,5 +1,8 @@
 // Lab "Laatste letter: d of t". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/d-of-t.js';
+
 export default {
+  hulp: HULP,
   titel: 'Laatste letter: d of t',
   regels: {
     d: 'Verleng het woord: zet er -e, -en, -eren of -ig achter. Je hoort een <b>d</b>. Dus schrijf je een <b>d</b> aan het eind.',
@@ -11,11 +14,11 @@ export default {
     stappen: ['Hoor je aan het eind van een woord een t-klank? Doe dan de verlengproef.', 'Maak het woord langer: zet er -e, -en, -eren of -ig achter. <i>Hond → honden.</i>', 'Hoor je nu een d? Schrijf dan een <b>d</b>: hond.', 'Hoor je een t? Schrijf dan een <b>t</b>: olifant.'],
     letop: ['Is het woord een <b>persoonsvorm</b>? Dan werkt de verlengproef niet. Gebruik dan de regels van de werkwoordspelling: <i>hij vindt</i>.', 'Sommige woorden klinken hetzelfde, maar betekenen iets anders: <i>de graad</i> (graden) en <i>de graat</i> (graten).', 'Twijfel je nog? Kijk in een woordenboek.'],
     voorbeelden: [
-      { zin: 'Het [paard] staat in de wei.', tekst: 'Verleng: paarden. Je hoort een d. Dus: <b>paard</b>.' },
-      { zin: 'De [olifant] drinkt water.', tekst: 'Verleng: olifanten. Je hoort een t. Dus: <b>olifant</b>.' },
-      { zin: 'Het [kind] speelt buiten.', tekst: 'Verleng: kinderen. Je hoort een d. Dus: <b>kind</b>.' },
-      { zin: 'Het is [koud] buiten.', tekst: 'Verleng: koude. Je hoort een d. Dus: <b>koud</b>.' },
-      { zin: 'De vis heeft een scherpe [graat].', tekst: 'Verleng: graten. Je hoort een t. Dus: <b>graat</b>. Bij temperatuur is het <i>graad</i>, want: graden.' }
+      { id: 'vb-paard', zin: 'Het [paard] staat in de wei.', tekst: 'Verleng: paarden. Je hoort een d. Dus: <b>paard</b>.' },
+      { id: 'vb-olifant', zin: 'De [olifant] drinkt water.', tekst: 'Verleng: olifanten. Je hoort een t. Dus: <b>olifant</b>.' },
+      { id: 'vb-kind', zin: 'Het [kind] speelt buiten.', tekst: 'Verleng: kinderen. Je hoort een d. Dus: <b>kind</b>.' },
+      { id: 'vb-koud', zin: 'Het is [koud] buiten.', tekst: 'Verleng: koude. Je hoort een d. Dus: <b>koud</b>.' },
+      { id: 'vb-graat', zin: 'De vis heeft een scherpe [graat].', tekst: 'Verleng: graten. Je hoort een t. Dus: <b>graat</b>. Bij temperatuur is het <i>graad</i>, want: graden.' }
     ]
   },
   stappen: [

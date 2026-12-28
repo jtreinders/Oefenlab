@@ -69,6 +69,7 @@ export const wandvocht = {
     layers('laag1','Pleister'),layers('laag2','Baksteen'),layers('laag3','Luchtspouw'),layers('laag4','Geen'),layers('laag5','Geen'),
     C('afvoer','Condensafvoer',['Open','Dicht'])],
   overlays:['Wanddoorsnede','Temperatuur en dampdruk'], resetOnInput:true,
+  stapIds: ['wand-grenslagen', 'wand-volgorde', 'wand-condens'],
   steps:[['Grenslagen langs de wand','Bij de wand is een dunne luchtlaag. In die laag veranderen luchttemperatuur en dampdruk. Vergelijk binnen en buiten.',.6],
     ['Materiaalvolgorde','Bij dezelfde lagen is de totale droge warmteweerstand gelijk. De temperatuur op de aansluitvlakken kan wel veranderen. Daar verandert ook de kans op condens.',1.4,'Temperatuur en dampdruk',{laag2:'Steenwol',laag3:'Baksteen'}],
     ['Condens en afvoer','Condensatie geeft warmte af aan de wand. Aan een zichtbaar oppervlak loopt een deel van de druppels naar de afvoer. Condens tussen lagen blijft hier op de plek waar het ontstaat.',4,'Wanddoorsnede',{laag1:'Baksteen',laag2:'Geen',laag3:'Geen',rvbinnen:96}]],

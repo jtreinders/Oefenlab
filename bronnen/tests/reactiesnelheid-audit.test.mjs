@@ -7,7 +7,7 @@ import {Model, standaard, TEMP} from '../../site/scheikunde/reactiesnelheid/mode
 const read = path => readFileSync(new URL('../../site/scheikunde/'+path, import.meta.url), 'utf8');
 const reactiesnelheid = read('reactiesnelheid/index.html');
 const step = (html, title) => {
-  const line = html.split('\n').find(l => l.includes("{t:'"+title+"'"));
+  const line = html.split('\n').find(l => /^\s*\{id:'/.test(l) && l.includes(",t:'"+title+"'"));
   assert.ok(line, 'Uitlegstap '+title+' ontbreekt');
   return line;
 };

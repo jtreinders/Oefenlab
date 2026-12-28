@@ -174,7 +174,7 @@ function stilAlles(){clearTimeout(PTIMER);stopToon();stopMic();stopCheck();}
 
 /* ================= vaste gegevens ================= */
 const STOFFEN={
-  lucht:{n:'lucht',v:343,vis:55,dx:24,r:'#9cc3e6'},
+  lucht:{n:'lucht',v:343,vis:80,dx:15,r:'#9cc3e6'},
   water:{n:'water',v:1484,vis:120,dx:17,r:'#5aa0d8'},
   ijzer:{n:'ijzer',v:5100,vis:230,dx:13,r:'#9aa1aa'},
   vacuum:{n:'vacuüm',v:0}
@@ -311,7 +311,7 @@ function scope(c,x0,y0,w,h,p){
 /* --- deeltjes in een stof --- */
 function deeltjes(c,x0,y0,w,h,t,p){
   const S=STOFFEN[p.stof||'lucht'];
-  const fvis=.45+1.4*clamp(Math.log10((p.f||440)/20)/3,0,1);
+  const fvis=.4+.75*clamp(Math.log10((p.f||440)/20)/3,0,1);
   const a=p.amp??.6;
   const bx=x0+10,by=y0+h/2,hh=Math.min(h*.36,70);
   const kegel=a*6*Math.sin(2*Math.PI*fvis*t);
@@ -339,7 +339,7 @@ function deeltjes(c,x0,y0,w,h,t,p){
   }
   for(let i=0;i<=kolom;i++){
     const rel=i*dx,act=rel<front?1:0;
-    const d=act*a*dx*.42*Math.sin(2*Math.PI*(fvis*t-rel/lam));
+    const d=act*a*dx*.5*Math.sin(2*Math.PI*(fvis*t-rel/lam));
     for(let j=0;j<rijen;j++){
       const jit=((i*7+j*13)%5-2)*.6;
       const x=xa+rel+d,y=y1+j*dx+jit;
@@ -463,6 +463,24 @@ const OORLBL={
   stijgbeugel:[528,280,590,84],trommelholte:[505,335,505,560],slakkenhuis:[600,320,690,420],evenwicht:[575,200,700,130],
   gehoorzenuw:[720,298,738,352],eustachius:[640,438,690,520]
 };
+/* Bewegende delen (#2147): trommelvlies en gehoorbeentjes schuiven samen heen en weer in het ritme van de golven in de gehoorgang; in het slakkenhuis loopt een golf.
+   De uitwijking is sterk vergroot. [kleur, uitwijking in eenheden van de tekening] */
+const OORDEEL={trommelvlies:['#4e9a06',5],hamer:['#729fcf',4.6],aambeeld:['#3465a4',4.2],stijgbeugel:['#204a87',3.6]};
+const OORGOLF={v:90,afstand:70,van:150,tot:430};
+const oorUit=t=>Math.sin(2*Math.PI*t*OORGOLF.v/OORGOLF.afstand);
+const OORSPIRAAL=Array.from({length:161},(_,i)=>{const u=i/160,a=Math.PI*(1.02+u*4.6),r=40-31*u;return [604+r*1.02*Math.cos(a),324+r*Math.sin(a),u,a];});
+function oorBeweeg(c,t){
+  const uit=oorUit(t);
+  const dek=(id,kl,x0,x1,b)=>{c.save();c.beginPath();c.rect(x0,0,x1-x0,600);c.clip();c.strokeStyle=c.fillStyle=kl;c.lineWidth=b;for(const q of OORPAD[id]){c.fill(q);c.stroke(q);}c.restore();};
+  // eerst de stilstaande vorm wegwerken met de kleur van de omgeving, dan het deel op zijn nieuwe plek tekenen
+  c.save();c.clip(OORPAD.trommelholte[0]);for(const id of ['hamer','aambeeld','stijgbeugel'])dek(id,'#cc0000',0,546,7.5);c.restore();
+  dek('stijgbeugel','#ad7fa8',546,800,7);dek('trommelvlies','#a1e95c',0,452,6.5);dek('trommelvlies','#fff',452,800,5);
+  for(const id of ['trommelvlies','aambeeld','hamer','stijgbeugel']){const [kl,A]=OORDEEL[id];
+    c.save();c.translate(uit*A,0);c.fillStyle=kl;c.strokeStyle='#000';c.lineWidth=id==='trommelvlies'?4.4:3.2;c.lineJoin='round';for(const q of OORPAD[id]){c.fill(q);c.stroke(q);}c.restore();}
+  const huis=new Path2D();for(const q of OORPAD.slakkenhuis)huis.addPath(q);c.save();c.clip(huis);c.beginPath();
+  for(const [x,y,u,a] of OORSPIRAAL){const g=5*Math.sin(Math.PI*Math.min(1,u*1.25+.12))*Math.sin(2*Math.PI*(t*OORGOLF.v/OORGOLF.afstand-u*6)),X=x+g*Math.cos(a),Y=y+g*Math.sin(a);u?c.lineTo(X,Y):c.moveTo(X,Y);}
+  c.strokeStyle='#fff';c.lineWidth=4.5;c.lineJoin='round';c.stroke();c.strokeStyle='#d62d20';c.lineWidth=2.4;c.stroke();c.restore();
+}
 const OORTEST=document.createElement('canvas').getContext('2d');
 function oorDeelOp(x,y){
   const volg=['stijgbeugel','aambeeld','hamer','trommelvlies','gehoorzenuw','slakkenhuis','evenwicht','trommelholte','eustachius','gehoorgang'];
@@ -481,6 +499,7 @@ function oor(c,w,h,t,p){
   const hl=new Set([].concat(p.hl||[]));
   const an=p.anim!==false;
   c.save();c.translate(ox,oy);c.scale(s,s);
+  if(an)oorBeweeg(c,t);
   const puls=an?.8+.2*Math.sin(2*Math.PI*1.2*t):1;
   if(hl.size){
     /* alles wat niet oplicht wordt lichter; het gekozen deel blijft in volle kleur met een rand in de vakkleur */
@@ -488,7 +507,9 @@ function oor(c,w,h,t,p){
     for(const id of hl){
       if(!OORPAD[id])continue;
       c.save();const r=OORCLIP[id];if(r){c.beginPath();c.rect(r[0],r[1],r[2]-r[0],r[3]-r[1]);c.clip();}
-      if(OORLIJN.has(id)){c.drawImage(OORIMG,0,0,800,600);}
+      const deel=an&&OORDEEL[id];if(deel){c.translate(oorUit(t)*deel[1],0);c.fillStyle=deel[0];for(const pad of OORPAD[id])c.fill(pad);}
+      else if(id==='slakkenhuis'&&an){c.save();c.clip(OORPAD[id][0]);c.drawImage(OORIMG,0,0,800,600);c.restore();oorBeweeg(c,t);}
+      else if(OORLIJN.has(id)){c.drawImage(OORIMG,0,0,800,600);}
       else for(const pad of OORPAD[id]){c.save();c.clip(pad);c.drawImage(OORIMG,0,0,800,600);c.restore();}
       c.globalAlpha=puls;c.strokeStyle=KL.vak;c.lineJoin='round';
       for(const pad of OORPAD[id]){c.lineWidth=(OORLIJN.has(id)?3:4)/s;c.stroke(pad);if(OORLIJN.has(id)){c.fillStyle=KL.vak;c.fill(pad);}}
@@ -497,11 +518,12 @@ function oor(c,w,h,t,p){
   }
   if(an){
     c.lineWidth=3/s*Math.max(.8,s);c.strokeStyle='rgba(214,45,32,.9)';
-    for(let k=0;k<4;k++){const x=150+((t*90+k*70)%280);if(x<425){c.beginPath();c.arc(x,320,18,-.9,.9);c.stroke();}}
+    for(let k=0;k<4;k++){const x=OORGOLF.van+((t*OORGOLF.v+k*OORGOLF.afstand)%280);if(x<425){c.beginPath();c.arc(x,320,18,-.9,.9);c.stroke();}}
     for(let k=0;k<3;k++){const u=((t*.6+k/3)%1);const x=655+u*135,y=300-u*18;c.fillStyle='#e0a800';c.strokeStyle=KL.ink;c.lineWidth=1/s;c.beginPath();c.arc(x,y,6,0,2*Math.PI);c.fill();c.stroke();}
   }
   c.restore();
   const fs=w<480?12:14;
+  if(an&&h>=250)tekst(c,'De beweging is sterk vergroot en vertraagd.',8,h-8,{px:fs-1,kl:KL.soft});
   if(w>=480&&p.labels!==false){const [x,y]=S(795,205);tekst(c,'naar de hersenen →',Math.min(x,w-4),y,{px:fs-1,al:'right',kl:KL.soft});}
   for(const [id,[ax,ay,tx,ty]] of Object.entries(OORLBL)){
     const toon=p.labels!==false||(p.toonIds&&p.toonIds.includes(id));
@@ -548,6 +570,10 @@ function decibel(c,w,h,t,p){
   c.fillStyle='#fbe5e4';c.fillRect(L,Y(150),26,Y(80)-Y(150));
   c.fillStyle='#e3f0dd';c.fillRect(L,Y(80),26,Y(0)-Y(80));
   c.strokeStyle=KL.ink;c.lineWidth=1.5;c.strokeRect(L,top,26,bot-top);
+  if(p.bronnen){                                   // geluidsgolven vanaf de zangers; meer bronnen geeft grotere drukverschillen
+    const rijen=Math.ceil(Math.min(p.bronnen,32)/8),gx=w-8-Math.min(p.bronnen,8)*8,gy=bot-rijen*8-4;c.save();c.beginPath();c.rect(L+30,0,w,h);c.clip();
+    for(let k=0;k<7;k++){const r=24+((k+t*.9)%7)*30;c.beginPath();c.arc(gx,gy,r,Math.PI*.95,Math.PI*1.75);c.strokeStyle='#e7a37f';c.globalAlpha=Math.max(0,.55*(1-r/240));c.lineWidth=1.5+Math.log2(p.bronnen)*.9;c.stroke();}
+    c.restore();}
   for(let d=0;d<=150;d+=10){const y=Y(d);c.beginPath();c.moveTo(L-6,y);c.lineTo(L,y);c.stroke();if(d%20===0)tekst(c,String(d),L-10,y+5,{px:12,al:'right',kl:KL.soft});}
   tekst(c,'dB',L+13,top-6,{px:12,w:700,al:'center'});
   const tx=L+40,maxw=w-tx-8;
@@ -562,8 +588,9 @@ function decibel(c,w,h,t,p){
     tekst(c,p.niveauTekst||`${nl(p.niveau,0)} dB`,bx+bw/2,by+22,{px:16,w:700,al:'center',kl:KL.vak});}
   }
   if(p.bronnen){
-    const n=Math.min(p.bronnen,32),kol=8,r=6,bx=w-8-kol*16,by=bot-Math.ceil(n/kol)*16-4;
-    for(let i=0;i<n;i++){const x=bx+(i%kol)*16+8,y=by+Math.floor(i/kol)*16+8;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle='#e7a37f';c.fill();c.strokeStyle=KL.ink;c.lineWidth=1;c.stroke();}
+    const n=Math.min(p.bronnen,32),kol=8,r=6,bx=w-8-Math.min(n,kol)*16,by=bot-Math.ceil(n/kol)*16-4;
+    for(let i=0;i<n;i++){const x=bx+(i%kol)*16+8,y=by+Math.floor(i/kol)*16+8;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle='#e7a37f';c.fill();c.strokeStyle=KL.ink;c.lineWidth=1;c.stroke();
+      c.beginPath();c.ellipse(x,y+1.5,2,1+1.4*Math.abs(Math.sin(t*4+i*1.7)),0,0,2*Math.PI);c.fillStyle=KL.ink;c.fill();}   // zingende mond
     tekst(c,`${p.bronnen} ${p.bronnen===1?'bron':'bronnen'}`,w-8,by-6,{px:12,w:700,al:'right'});
   }
 }

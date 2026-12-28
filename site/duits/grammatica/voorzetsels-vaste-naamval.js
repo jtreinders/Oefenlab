@@ -1,7 +1,10 @@
 // Lab "Voorzetsels met een vaste naamval". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const O = { m: 'den,dem', v: 'die,der', o: 'das,dem' };
 const metOpties = z => `${z}|${O[z.match(/\((m|v|o)\)/)[1]]}`;
+import HULP from './hulp/voorzetsels-vaste-naamval.js';
+
 export default {
+  hulp: HULP,
   titel: 'Voorzetsels met een vaste naamval',
   regels: {
     akk: 'Na <b>für, ohne, durch, gegen</b> en <b>um</b> komt altijd de <b>Akkusativ</b> (4e naamval): <b>den, die, das</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Zoek het voorzetsel.', 'Hoort het bij de Akkusativ-groep of bij de Dativ-groep?', 'Kies het lidwoord dat bij de naamval en het geslacht hoort.'],
     letop: ['Ezelsbruggetje Dativ: <i lang="de">aus, bei, mit, nach, seit, von, zu</i>.', 'Vaak trekken voorzetsel en lidwoord samen: <i lang="de">zu dem → zum, zu der → zur, von dem → vom, bei dem → beim</i>.', 'Bij vrouwelijk en onzijdig zie je de Akkusativ niet: <i lang="de">für die Mutter, für das Kind</i>.'],
     voorbeelden: [
-      { zin: 'Das Geschenk ist [für] den Vater.', tekst: '<b>Für</b> krijgt altijd Akkusativ. <i>Vater</i> is mannelijk: <b>den</b>.' },
-      { zin: 'Ich fahre [mit] dem Bus.', tekst: '<b>Mit</b> krijgt altijd Dativ. <i>Bus</i> is mannelijk: <b>dem</b>.' },
-      { zin: 'Sie kommt [aus] der Schule.', tekst: '<b>Aus</b> krijgt altijd Dativ. <i>Schule</i> is vrouwelijk: <b>der</b>.' }
+      { id: 'vb-fur', zin: 'Das Geschenk ist [für] den Vater.', tekst: '<b>Für</b> krijgt altijd Akkusativ. <i>Vater</i> is mannelijk: <b>den</b>.' },
+      { id: 'vb-mit', zin: 'Ich fahre [mit] dem Bus.', tekst: '<b>Mit</b> krijgt altijd Dativ. <i>Bus</i> is mannelijk: <b>dem</b>.' },
+      { id: 'vb-aus', zin: 'Sie kommt [aus] der Schule.', tekst: '<b>Aus</b> krijgt altijd Dativ. <i>Schule</i> is vrouwelijk: <b>der</b>.' }
     ]
   },
   stappen: [

@@ -132,3 +132,24 @@ test('alle gegenereerde oefenvragen hebben een eindig, controleerbaar antwoord',
   }
   assert.ok(correctAnswer('3 600,5', 3600.5));
 });
+
+test('beeld volgt het model: elektronen, warmte, generator en frequentiemeter', async () => {
+  const v = await import('../../../site/natuurkunde/elektriciteitsnetlab/visuals.js');
+  const m = await import('../../../site/natuurkunde/elektriciteitsnetlab/model.js');
+  const lijn = voltage => m.transport({ voltage, power: 100, distance: 100, factor: 1 });
+  const laag = lijn(110), hoog = lijn(380);
+  assert.ok(Math.abs(v.swing(laag.current) / v.swing(hoog.current) - 380 / 110) < 1e-9);
+  assert.ok(v.heatWaves(laag.loss) > v.heatWaves(hoog.loss) && v.heatGlow(laag.loss) > v.heatGlow(hoog.loss));
+  // Een spoel onder hoek a krijgt spanning evenredig met sin(stand van de magneet − a).
+  for (const ms of [0, 3, 7.5, 16]) {
+    const top = 400 * Math.SQRT2 / m.ROOT3;
+    m.phaseInstant(ms, 400).forEach((u, i) =>
+      assert.ok(Math.abs(u - top * Math.sin((v.rotorAngle(ms) - 120 * i) * Math.PI / 180)) < 1e-6));
+    for (const connection of ['ster', 'driehoek']) {
+      const som = v.branchCurrents({ time: ms, voltage: 400, connection, resistance: 40 }).reduce((a, b) => a + b, 0);
+      assert.ok(Math.abs(som) < 1e-9);
+    }
+  }
+  assert.ok(v.dial({ residual: 5, load: 100 }) < 0 && v.dial({ residual: -5, load: 100 }) > 0);
+  assert.equal(v.dial({ residual: 0, load: 100 }), 0);
+});

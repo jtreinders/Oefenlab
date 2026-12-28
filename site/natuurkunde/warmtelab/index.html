@@ -98,6 +98,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import * as PR from './proces.js';
 import '../../gedeeld/uitleghulp.js';
 import {HULP} from './uitleghulp.js';
 const $=s=>document.querySelector(s);
@@ -135,11 +136,37 @@ function deeltjesVak(id,x,y,w,h,fase,T,kleur,n=24){
   Object.assign(v,{x,y,fase,T,kleur});
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${GRIJS}" stroke-width="1.5"/><g id="dv-${id}">${v.p.map(p=>`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="5" fill="${kleur}" stroke="${INK}" stroke-width="1"/>`).join('')}</g>`;
 }
+// smelten en koken: elk deeltje heeft een eigen toestand (vast, los of gas); proces.js bepaalt hoeveel er los zijn
+function mengStap(v,dt){
+  const S=12,V=v.verdeling,bodem=v.y+v.h,kol=Math.max(1,Math.floor((v.w-6)/S)),top=Math.min(bodem-Math.ceil((V.vast+V.los)/kol)*S-8,bodem-20),snel=0.5+Math.max(-20,v.T+20)/45;
+  PR.verdeel(v.p,V);
+  for(const p of v.p){
+    if(p.st==='vast'){const a=1+snel*1.1;p.x=p.hx+(Math.random()-.5)*a;p.y=p.hy+(Math.random()-.5)*a;continue;}
+    const gas=p.st==='gas',mx=gas?snel*1.5:snel*.9;p.vx+=(Math.random()-.5)*mx*.6;p.vy+=(Math.random()-.5)*mx*.6+(gas?0:.12);
+    const s=Math.hypot(p.vx,p.vy);if(s>mx){p.vx*=mx/s;p.vy*=mx/s;}p.x+=p.vx*dt*40;p.y+=p.vy*dt*40;
+  }
+  for(let k=0;k<3;k++)for(let i=0;i<v.p.length;i++)for(let j=i+1;j<v.p.length;j++){
+    const a=v.p[i],b=v.p[j];if(a.st==='gas'||b.st==='gas'||(a.st==='vast'&&b.st==='vast'))continue;
+    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=11)continue;if(d<.01){dx=Math.random()-.5;dy=-.5;d=Math.hypot(dx,dy);}
+    const duw=(11-d)/2;dx/=d;dy/=d;if(a.st==='los'){a.x-=dx*duw;a.y-=dy*duw;}if(b.st==='los'){b.x+=dx*duw;b.y+=dy*duw;}
+  }
+  for(const p of v.p){if(p.st==='vast')continue;const t=p.st==='gas'?v.y+6:top+6;
+    if(p.x<v.x+6){p.x=v.x+6;p.vx=Math.abs(p.vx);}if(p.x>v.x+v.w-6){p.x=v.x+v.w-6;p.vx=-Math.abs(p.vx);}
+    if(p.y<t){p.y=p.st==='gas'?t:Math.min(t,p.y+90*dt);p.vy=Math.abs(p.vy);}if(p.y>bodem-6){p.y=bodem-6;p.vy=-Math.abs(p.vy);}}
+}
+function mengVak(id,x,y,w,h,V,T,kleur,n){
+  let v=DEEL.vakken.find(z=>z.id===id);
+  if(!v){deeltjesVak(id,x,y,w,h,'meng',T,kleur,n);v=DEEL.vakken.find(z=>z.id===id);}
+  v.verdeling=V;v.T=T;
+  if(!v.klaar||PAUZE||MINDER){for(let i=0;i<(v.klaar?25:90);i++)mengStap(v,.05);v.klaar=true;}   // meteen in de goede stand, ook zonder beweging
+  return deeltjesVak(id,x,y,w,h,'meng',T,kleur,n);
+}
 function deeltjesStap(dt){
   for(const v of DEEL.vakken){
     const g=document.getElementById('dv-'+v.id);if(!g)continue;
     const snel=v.snel??(0.5+Math.max(-20,v.T+20)/45)*(v.fase==='gas'?3:1);
     const cs=g.children,vl=v.fase==='vloeibaar';
+    if(v.fase==='meng'){mengStap(v,dt);v.p.forEach((p,i)=>{if(cs[i]){cs[i].setAttribute('cx',f1(p.x));cs[i].setAttribute('cy',f1(p.y));}});continue;}
     v.p.forEach(p=>{
       if(v.fase==='vast'){const a=1+snel*1.1;p.x=p.hx+(Math.random()-.5)*a;p.y=p.hy+(Math.random()-.5)*a;}
       else{const k=vl?0.5:1;p.vx+=(Math.random()-.5)*snel*0.9*k;p.vy+=(Math.random()-.5)*snel*0.9*k;const s=Math.hypot(p.vx,p.vy),mx=snel*1.6*k;if(s>mx){p.vx*=mx/s;p.vy*=mx/s;}
@@ -170,7 +197,10 @@ const STD={scene:'opwarmen',stof:'water',stof2:null,vergelijk:false,m:500,P:1000
   blok:'koper',m1:300,T1:90,m2:400,T2:20,f:1,fase:null,tijd:0,wand:'baksteen',A:10,d:0.25,dT:15,metaal:'koper',L:10,T:20,klaar:false};
 let B={...STD};
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
-function tekenBeeld(){DEEL.vakken=[];({opwarmen:tekenOpwarmen,transport:tekenTransport,mengen:tekenMengen,smelten:tekenSmelten,wand:tekenWand,uitzetten:tekenUitzetten,kelvin:tekenKelvin})[B.scene]();svg.classList.toggle('gepauzeerd',PAUZE);}
+// LEEFT geeft per beeld het bewegende deel; de lus ververst alleen dat deel
+let LEEFT=null,KLOK=2.6;
+const laag=f=>{LEEFT=f;return `<g id="leeft">${f(KLOK)}</g>`;};
+function tekenBeeld(){LEEFT=null;if(B.scene!=='smelten')DEEL.vakken=[];({opwarmen:tekenOpwarmen,transport:tekenTransport,mengen:tekenMengen,smelten:tekenSmelten,wand:tekenWand,uitzetten:tekenUitzetten,kelvin:tekenKelvin})[B.scene]();svg.classList.toggle('gepauzeerd',PAUZE);}
 const KOOK={water:100,alcohol:78};
 function Tvan(stof,t){const s=K.STOFFEN[stof];return K.opwarmen(B.P,t,B.m,s.c,B.Tb,KOOK[stof]??Infinity);}
 
@@ -209,6 +239,8 @@ function tekenOpwarmen(){
       g+=`<circle cx="${f1(gx+gw*Math.min(1,B.t/tmax))}" cy="${f1(gy-Math.min(1,(T1+10)/(Tmax+10))*gh)}" r="6" fill="${VAK}"/>`;}
     g+=tekst(gx+gw,gy+18,'tijd',GRIJS,'end',12)+tekst(gx-4,gy-gh-8,'T (°C)',GRIJS,'start',12);
   }
+  const kookt=B.toonT?[[130,B.stof,T1],...(B.vergelijk&&B.stof2?[[370,B.stof2,Tvan(B.stof2,B.t)]]:[])].filter(([,s,T])=>KOOK[s]&&T>=KOOK[s]):[];
+  if(kookt.length)g+=laag(t=>kookt.map(([x])=>PR.koken(x,t)).join(''))+kookt.map(([x])=>tekst(x,118,'kookt',INK,'middle',13,'font-weight="700"')).join('');
   svg.innerHTML=g;svg.setAttribute('aria-label',`${B.stof}${B.vergelijk?' en '+B.stof2:''} op een kookplaat${B.toonT?`, ${komma(Math.round(T1))} °C`:''}.`);
 }
 
@@ -226,36 +258,34 @@ function paneel(modus,x,y,w,h,klein){
     if(!klein)g+=tekst(cx,cy+60,`staaf van ${stof}: de deeltjes geven hun trilling door`,GRIJS,'middle',13);
   }
   if(modus==='stroming'){
-    const r=Math.min(w,h)*0.3;
-    g+=`<rect x="${cx-r-18*s}" y="${cy+r-24*s}" width="${36*s}" height="${30*s}" rx="3" fill="#fca5a5" stroke="${INK}" stroke-width="1.5"/>`;
-    g+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*0.8}" fill="none" stroke="${WARM}" stroke-width="${3*s}" class="stroomlijn"/>`;
-    g+=`<path d="M${cx-r} ${cy-6} l-6 12 l12 0 z" fill="${WARM}"/>`;
+    g+=PR.kamer(x,y,w,h,klein);LEVEND.push(t=>PR.lucht(x,y,w,h,t,klein));
     if(!klein)g+=tekst(cx,y+h-14,'warme lucht stijgt op, koude lucht zakt: de lucht stroomt rond',GRIJS,'middle',13);
   }
   if(modus==='straling'){
-    g+=`<circle cx="${x+w*0.22}" cy="${cy}" r="${24*s}" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>`;
-    for(let i=-1;i<=1;i++)g+=`<path d="M${x+w*0.36} ${cy+i*22*s} q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="${WARM}" stroke-width="${2.5*s}" class="stroomlijn"/>`;
-    g+=`<circle cx="${x+w*0.82}" cy="${cy-14*s}" r="${10*s}" fill="#fde68a" stroke="${INK}"/><rect x="${x+w*0.82-8*s}" y="${cy-4*s}" width="${16*s}" height="${30*s}" rx="5" fill="#93c5fd" stroke="${INK}"/>`;
+    g+=`<circle cx="${x+w*0.17}" cy="${cy}" r="${26*s}" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>`;LEVEND.push(t=>PR.straling(x,y,w,h,t,klein));
     if(!klein)g+=tekst(cx,y+h-14,'straling gaat ook door lege ruimte, zonder stof',GRIJS,'middle',13);
   }
   if(modus==='isoleren'){
-    const hx=cx-90*s,hy=cy-50*s,hw=180*s,hh=110*s,iso=B.iso;
-    g+=`<path d="M${hx-10*s} ${hy} L${cx} ${hy-55*s} L${hx+hw+10*s} ${hy} Z" fill="#fecaca" stroke="${INK}" stroke-width="${iso.dak?5:1.5}"/>`;
+    const hx=klein?cx-90*s:x+50,hy=cy-50*s,hw=180*s,hh=110*s,iso=B.iso;
+    g+=`<path d="M${hx-10*s} ${hy} L${hx+hw/2} ${hy-55*s} L${hx+hw+10*s} ${hy} Z" fill="#fecaca" stroke="${INK}" stroke-width="${iso.dak?5:1.5}"/>`;
     g+=`<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="#fff7ed" stroke="${INK}" stroke-width="${iso.muur?6:1.5}"/>`;
     g+=`<rect x="${hx+20*s}" y="${hy+25*s}" width="${45*s}" height="${40*s}" fill="#e0f2fe" stroke="${INK}" stroke-width="${iso.glas?4:1.5}"/>`;
     const pijl=(x1,y1,x2,y2,d)=>d>0.05?`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${WARM}" stroke-width="${f1(2+d*14*s)}" stroke-linecap="butt" opacity=".75" class="stroomlijn"/>`:'';
-    g+=pijl(cx,hy-30*s,cx,hy-80*s,iso.dak?0.25:1)+pijl(hx+hw,hy+hh*0.6,hx+hw+50*s,hy+hh*0.6,iso.muur?0.25:0.8)+pijl(hx+42*s,hy+45*s,hx-30*s,hy+45*s,iso.glas?0.4:0.7);
+    g+=pijl(hx+hw/2,hy-30*s,hx+hw/2,hy-80*s,iso.dak?0.25:1)+pijl(hx+hw,hy+hh*0.6,hx+hw+50*s,hy+hh*0.6,iso.muur?0.25:0.8)+pijl(hx+42*s,hy+45*s,hx-30*s,hy+45*s,iso.glas?0.4:0.7);
+    if(!klein)LEVEND.push(t=>PR.doorsnede('muur',x+332,y+46,t,iso.muur)+PR.doorsnede('glas',x+332,y+176,t,iso.glas));
     if(!klein){const v=verliesHuis();g+=tekst(cx,y+h-12,`warmteverlies: ${v}% van een huis zonder isolatie (voorbeeld)`,GRIJS,'middle',13);}
   }
   g+=tekst(cx,y+18,klein&&!B.klaar&&B.verberg?'':modus,INK,'middle',klein?13:15,'font-weight="700"');
   return g;
 }
 const verliesHuis=()=>{const i=B.iso;return 100-(i.dak?25:0)-(i.muur?20:0)-(i.glas?12:0);};
+let LEVEND=[];
 function tekenTransport(){
-  let g='';
+  let g='';LEVEND=[];
   if(B.verberg||B.drie){['geleiding','stroming','straling'].forEach((m,i)=>g+=paneel(m,14+i*206,90,198,200,true));
     g+=tekst(W/2,50,B.klaar?`Hier: ${B.modus}`:'Drie manieren van warmtetransport',INK,'middle',16,'font-weight="700"');}
   else g+=paneel(B.modus,20,20,600,320,false);
+  if(LEVEND.length){const l=LEVEND;g+=laag(t=>l.map(f=>f(t)).join(''));}
   svg.innerHTML=g;svg.setAttribute('aria-label',B.verberg&&!B.klaar?'Drie manieren van warmtetransport: geleiding, stroming en straling.':`Warmtetransport: ${B.modus}.`);
 }
 
@@ -274,7 +304,19 @@ function tekenMengen(){
   g+=tekst(320,by-10,`${B.blok||'warm'}: ${komma(Math.round(Ta*10)/10)} °C`,INK,'middle',14,'font-weight="700"');
   g+=tekst(320,330,`water: ${komma(Math.round(Tw*10)/10)} °C`,INK,'middle',14,'font-weight="700"');
   // warmtepijl
-  if(f>0&&f<1)g+=`<path d="M320 ${by+60} L320 ${by+90}" stroke="${WARM}" stroke-width="5" class="stroomlijn"/>`;
+  if(f>0&&f<1)g+=`<path d="M360 ${by+22} h34 M280 ${by+34} h-34" stroke="${WARM}" stroke-width="5" class="stroomlijn"/>`;
+  // vergrootglas op de rand van het blok: snelle deeltjes stoten langzame aan
+  if(B.blok&&f>0){
+    const X=98,Y=215,R=74,am=T=>.6+Math.max(0,T)/22,verschil=Math.max(0,Math.min(1,(Ta-Tw)/50));
+    g+=`<path d="M285 ${by+12}L${X+66} ${Y-34}M285 ${by+18}L${X+66} ${Y+34}" stroke="${GRIJS}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${X}" cy="${Y}" r="${R}" fill="#fff"/><clipPath id="mengloep"><circle cx="${X}" cy="${Y}" r="${R}"/></clipPath>`;
+    LEEFT=t=>{let s=`<g clip-path="url(#mengloep)"><rect x="${X-R}" y="${Y-R}" width="${R}" height="${2*R}" fill="${tempKleur(Ta)}" opacity=".25"/><rect x="${X}" y="${Y-R}" width="${R}" height="${2*R}" fill="${tempKleur(Tw)}" opacity=".25"/>`;
+      const bol=(x,y,k)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="${k}" stroke="${INK}" stroke-width="1"/>`,a=am(Ta),w=am(Tw);
+      for(let i=0;i<5;i++)for(let j=-5;j<=5;j++)s+=bol(X-9-i*16+a*Math.sin(t*13+i*2.1+j*1.3),Y+j*16+a*Math.cos(t*12+i*1.7+j*2.3),'#d98c5f');
+      for(let i=0;i<4;i++)for(let j=-4;j<=4;j++)s+=bol(X+13+i*19+(j%2?7:0)+w*1.7*Math.sin(t*(4+i%3)+i*2.7+j*1.9),Y+j*18+w*1.7*Math.cos(t*(3.6+j%2)+i*1.1+j*2.9),'#93c5fd');
+      if(verschil>.01)for(let k=0;k<3;k++){const u=(t*.7+k/3)%1,x=X-34+u*68,y=Y-34+k*34;s+=`<path d="M${f1(x)} ${y}h16m-6-5l6 5l-6 5" fill="none" stroke="${WARM}" stroke-width="3" opacity="${f1(Math.min(1,.25+verschil)*Math.sin(Math.PI*u))}"/>`;}
+      return s+'</g>';};
+    g+=`<g id="leeft">${LEEFT(KLOK)}</g><circle cx="${X}" cy="${Y}" r="${R}" fill="none" stroke="${INK}" stroke-width="2.5"/>`+tekst(X-8,Y-R-10,B.blok,INK,'end',14,'font-weight="700"')+tekst(X+8,Y-R-10,'water',INK,'start',14,'font-weight="700"')+tekst(X,Y+R+20,verschil>.01?'warmte gaat naar het water':'even warm',INK,'middle',14);
+  }
   // balken Q
   if(reken()&&B.blok){
     const Qaf=B.m1*cb*(B.T1-Ta),Qop=B.m2*cw*(Tw-B.T2),max=B.m1*cb*(B.T1-Te)||1;
@@ -306,9 +348,8 @@ function tekenSmelten(){
   if(!dicht)g+=`<circle cx="${f1(gx+gw*Math.min(1,t/tEind))}" cy="${f1(yT(Math.min(Tmax,c.T)))}" r="7" fill="${VAK}"/>`;
   g+=tekst(gx+gw,gy+20,'tijd (verwarmen)',GRIJS,'end',12)+tekst(gx,gy-gh-10,'T (°C)',GRIJS,'start',12);
   if(!dicht&&tNu>0)g+=tekst(gx+gw*0.22,yT(0)-10,'smelten',INK,'middle',12,'font-weight="700"')+(c.fase==='koken'||c.fase==='gas'?tekst(gx+gw*0.75,yT(100)-10,'koken',INK,'middle',12,'font-weight="700"'):'');
-  const fase=c.fase==='smelten'?'vast':c.fase==='koken'?'vloeibaar':c.fase;
   g+=tekst(530,40,dicht?'deeltjes':{vast:'vast (ijs)',smelten:'smelten',vloeibaar:'vloeibaar (water)',koken:'koken',gas:'gas (stoom)'}[c.fase],INK,'middle',15,'font-weight="700"');
-  g+=deeltjesVak('s',450,55,160,150,fase,c.T,'#93c5fd',20);
+  g+=mengVak('s',450,55,160,150,PR.verdeling(c.fase,c.deel,39),c.T,'#93c5fd',39);
   g+=tekst(530,240,dicht?'? °C':`${komma(Math.round(c.T))} °C`,INK,'middle',22,'font-weight="700"');
   if(!dicht&&(c.fase==='smelten'||c.fase==='koken'))g+=tekst(530,268,'temperatuur blijft gelijk',VAK,'middle',13,'font-weight="700"');
   svg.innerHTML=g;svg.setAttribute('aria-label',dicht?'Grafiek van de temperatuur van ijs dat verwarmd wordt, met de deeltjes.':`Grafiek van de temperatuur van ijs dat verwarmd wordt. Nu: ${c.fase}, ${komma(Math.round(c.T))} °C.`);
@@ -401,6 +442,7 @@ function lus(t){
   const dt=laatst==null?0:Math.min(0.1,(t-laatst)/1000);laatst=t;
   if(!PAUZE&&!MINDER){
     deeltjesStap(dt);
+    if(LEEFT){KLOK+=dt;const g=$('#leeft');if(g)g.innerHTML=LEEFT(KLOK);}
     if(B.speelt){
       if(B.scene==='opwarmen'){B.t+=dt*20;if(B.t>=(B.tmax||300)){B.t=B.tmax||300;B.speelt=false;}vrijBij(false);}
       if(B.scene==='mengen'){B.f=Math.min(1,B.f+dt*0.35);if(B.f>=1)B.speelt=false;vrijBij(false);}
@@ -526,7 +568,7 @@ function start(){
     wand:{scene:'wand',wand:V.wand,A:V.A,d:V.dmm/1000,dT:V.dT},
     uitzetten:{scene:'uitzetten',modus:V.uz,metaal:V.metaal,L:V.Lu,T:V.uz==='staaf'?V.Tu:V.Tbi},
     kelvin:{scene:'kelvin',T:V.Tk}}[s.id];
-  zetBeeld({...o,klaar:true});vrijBij(true);speelKnop();
+  zetBeeld({...o,klaar:s.id!=='mengen'});vrijBij(true);speelKnop();   // mengen begint met het blok boven het water
 }
 function vrijBij(volledig=true){
   const s=SCENES[V.i];let rijen=[],cap=['',''],uit='';

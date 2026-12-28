@@ -16,6 +16,7 @@ export const modules = {
         ['noordoost', 'Noordoost'], ['noordwest', 'Noordwest'], ['noord', 'Noord']])],
     examples: [['Koele zon', { sun: 1000, temperature: 15 }], ['Heet dak', { sun: 1000, temperature: 65 }],
       ['Halve schaduw', { sun: 1000, temperature: 25, shade: 50 }], ['Plat dak', { tilt: 0 }], ['Dak op het oosten', { facing: 'oost' }]],
+    stapIds: ['zon-licht', 'zon-stroom', 'zon-uren', 'zon-dak', 'zon-oost'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Vang zonlicht op', 'Instraling geeft aan hoeveel stralingsvermogen één vierkante meter ontvangt. Het blauwe vlak stelt de zonnecellen voor. Het donkere vlak krijgt in dit model geen licht.', { sun: 1000, temperature: 25, shade: 25 }],
       ['Zet licht om in stroom', 'Bij 25 °C zet het model 21% van het licht op het onbeschaduwde deel om in elektrisch vermogen. De rest verlaat het paneel vooral als warmte of weerkaatst licht. Bij een warmere cel daalt het rendement.', { sun: 1000, temperature: 65 }],
@@ -40,6 +41,7 @@ export const modules = {
       slider('sun', 'Instraling overige groepen', 'W/m²', 0, 1200, 25), slider('temperature', 'Celtemperatuur', '°C', -10, 85)],
     examples: [['Serie zonder schaduw', { shade: 0 }], ['Parallel met schaduw', { wiring: 'parallel' }],
       ['Vast werkpunt', { tracking: 'vast', voltage: 26 }]],
+    stapIds: ['pv-serie', 'pv-bypass', 'pv-mppt'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Tel op in serie en parallel', 'In serie loopt dezelfde stroom door alle celgroepen en tel je de spanningen op. Parallel hebben beide panelen dezelfde spanning en tel je hun stromen op. Vergelijk de spannings- en stroomcurve.', { shade: 0, wiring: 'parallel' }],
       ['Leid stroom om bij schaduw', 'Een donkere celgroep kan de stroom begrenzen. Een bypassdiode kan de stroom om die groep leiden. De groep levert dan geen spanning en de diode kost ongeveer 0,5 V.', { shade: 80, bypass: 'aan' }],
@@ -57,6 +59,7 @@ export const modules = {
     settings: [slider('speed', 'Windsnelheid', 'm/s', 0, 30, 0.5), slider('diameter', 'Rotordiameter', 'm', 10, 160, 2),
       slider('pitch', 'Ingestelde bladhoek', '°', 0, 60)],
     examples: [['Matige wind', { speed: 8 }], ['Boven nominaal', { speed: 17 }], ['Stormstop', { speed: 26 }]],
+    stapIds: ['wind-rotor', 'wind-vermogen', 'wind-regelen'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Vang wind met de rotor', 'Het rotoroppervlak is de cirkel die de bladen bestrijken. Maak de diameter twee keer zo groot. Het oppervlak en het windvermogen gaan dan maal vier bij dezelfde windsnelheid.', { speed: 7, diameter: 80 }],
       ['Vergelijk windvermogen en asvermogen', 'In de luchtstroom zit vermogen dat evenredig is met windsnelheid tot de derde macht. De rotor haalt daar een deel uit. Als de bladen uit de wind draaien, neemt dat deel af.', { speed: 9, pitch: 30 }],
@@ -74,6 +77,7 @@ export const modules = {
     settings: [slider('current', 'Gelijkstroom door de stack', 'A', 0, 160), slider('faradaic', 'Ladingsrendement', '%', 85, 100),
       slider('hours', 'Bedrijfstijd', 'h', 0, 24, 0.5)],
     examples: [['Lage stroom', { current: 30 }], ['Volle belasting', { current: 150 }], ['Minder lading benut', { faradaic: 85 }]],
+    stapIds: ['elek-anode', 'elek-kathode', 'elek-rendement'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Splits water aan de anode', 'De positieve anode geeft zuurstof af. Waterstofionen gaan door het protongeleidende membraan. Elektronen volgen de buitenkring via de voeding.', { current: 50 }],
       ['Vang waterstof op aan de kathode', 'Aan de negatieve kathode vormen waterstofionen en elektronen H₂. Per mol H₂ is twee mol elektronen nodig. In twintig cellen loopt dezelfde stroom en telt de productie van alle cellen samen.', { current: 100, faradaic: 100 }],
@@ -95,6 +99,7 @@ export const modules = {
       slider('temperatureLift', 'Temperatuurverschil warmtevat', '°C', 10, 70)],
     examples: [['Kort in een accu', { hours: 6 }], ['Een week waterstof', { technology: 'waterstof', hours: 168 }],
       ['Warm water bewaren', { technology: 'warmte', hours: 168 }], ['Water omhoog pompen', { technology: 'pomp', hours: 24 }]],
+    stapIds: ['opslag-laden', 'opslag-verlies', 'opslag-ontladen'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Laad de opslag', 'Opslag zet elektriciteit om in een andere vorm. Het waterstofpad gebruikt elektrolyse en compressie. Bij pompaccumulatie pompt een motor water omhoog naar een bassin.', { technology: 'pomp', hours: 0 }],
       ['Wacht en meet het verlies', 'Een warm vat koelt langzaam af. In dit voorbeeld blijft na ieder etmaal 97% van de resterende warmte over. Dat maakt wachten zichtbaar in de verliesgrafiek.', { technology: 'warmte', phase: 'bewaren', hours: 168 }],
@@ -117,6 +122,7 @@ export const modules = {
       slider('limit', 'Laad- en ontlaadlimiet', 'kW', 0, 25), slider('initial', 'Opslag bij aanvang', '%', 0, 100, 5)],
     examples: [['Avondtekort', { technology: 'accu', hour: 19 }], ['Vol rond de middag', { capacity: 12, hour: 13 }],
       ['Geen opslag', { capacity: 0, hour: 12 }], ['Meer wind', { day: 'bewolkt', windSize: 15 }]],
+    stapIds: ['systeem-uur', 'systeem-overschot', 'systeem-avond'],   // horen bij uitleghulp.js, in dezelfde volgorde als steps
     steps: [
       ['Meet per uur', 'De lijnen tonen het gemiddelde vermogen per uur. De brede gele pijl toont productie. De blauwe pijl naar de verbruikers toont de vraag die werkelijk wordt geleverd.', { hour: 10 }],
       ['Laad van het overschot', 'Direct verbruik gaat voor. Alleen wat overblijft gaat naar de opslag. Een volle opslag of een lage laadlimiet geeft ongebruikte productie.', { hour: 13, capacity: 12, pvSize: 22 }],

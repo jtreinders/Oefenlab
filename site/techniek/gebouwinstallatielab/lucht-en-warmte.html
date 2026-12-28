@@ -118,6 +118,9 @@
   <script type="module">
     import {start} from '../machines/app.js';
     import {klimaatlessen} from './klimaatlessen.js';
+    import {hulpknoppen} from '../mechanismenlab/uitlegknoppen.js';
+    import {HULP} from './uitleghulp.js';
+    hulpknoppen(klimaatlessen,HULP);
     start(klimaatlessen);
   </script>
   <script src="../../terug.js" defer></script>

@@ -766,14 +766,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Welke regels rijmen? Gepaard, gekruist of omarmend? Oefen met echte oude gedichten.", zoektekst: "Eindrijm, rijmschema met letters (aabb, abab, abba), gepaard rijm, gekruist rijm, omarmend rijm, beginrijm (alliteratie), versregel, strofe, kwatrijn, terzet en sonnet. Zet zelf rijmletters bij echte oude gedichten.",
     plaatje: "img/rijm-en-vorm.jpg",
     bestand: "nederlands/rijm-en-vorm/index.html"
   },
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Vat een tekst samen in een schema: onderwerp, deelonderwerpen en steekwoorden.", zoektekst: "Schematische samenvatting maken bij een informatieve tekst: onderwerp bovenaan, per alinea het deelonderwerp, de volgorde van de tekst en steekwoorden in plaats van hele zinnen. Ook als woordweb.",
     plaatje: "img/schematisch-samenvatten.jpg",
     bestand: "nederlands/schematisch-samenvatten/index.html"
@@ -1896,7 +1896,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Veilig werken en practicummateriaal",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",
@@ -1905,7 +1905,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Meetinstrumenten aflezen",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Kies het juiste instrument, reken uit wat één streepje is en lees precies af.", zoektekst: "Kies het juiste meetinstrument, leer grootheid, meetwaarde en eenheid, reken uit hoeveel één streepje is en lees liniaal, maatcilinder, thermometer, stopwatch en weegschaal precies af. Met ooghoogte, holle waterspiegel, nulpunt, analoog en digitaal.",
     plaatje: "img/meetinstrumenten.jpg",
@@ -1913,7 +1913,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Doe zelf onderzoek met een stuiterbal, slinger en ballonnen: van vraag tot conclusie.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.",
     plaatje: "img/onderzoeken.jpg",
@@ -2727,7 +2727,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "basis",
     titel: "Veilig werken en practicummateriaal",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
     plaatje: "img/veilig-werken.jpg",

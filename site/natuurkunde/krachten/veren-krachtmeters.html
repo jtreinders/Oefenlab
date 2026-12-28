@@ -124,6 +124,7 @@ body:not(.niv-vwo) .alleen-vwo{display:none!important}
           <label class="rij" for="vrijPlaneet">Plaats <select id="vrijPlaneet"></select></label>
         </div>
         <label class="vink" for="vrijL0"><input type="checkbox" id="vrijL0"> Lengte zonder gewicht tonen</label>
+        <label class="vink" for="vrijKr"><input type="checkbox" id="vrijKr"> Krachten op het gewicht tonen</label>
         <label class="vink" for="vrijLijn"><input type="checkbox" id="vrijLijn"> Verplaatsbare lijn</label>
         <div class="actions"><button type="button" class="btn sec" id="vrijHerstel">Alles terug op de plank</button></div>
         <dl class="gegevens" id="vrijMeting"></dl>
@@ -280,6 +281,9 @@ function kmeter(x,yTop,R,d,v,last){
   var t='<circle class="lijn" cx="'+x+'" cy="'+(yTop-12)+'" r="8"/>'+L4(x,yTop-4,x,yTop)+'<rect class="f-rood rand" x="'+(x-15)+'" y="'+yTop+'" width="30" height="340" rx="6" stroke="#6e2d27" stroke-width="1.2"/><path d="M'+(x-12)+' '+(yTop+10)+'V'+(yTop+330)+'" fill="none" stroke="#fff" opacity=".37" stroke-width="1.5"/><rect class="f-canvas rand" x="'+(x-9)+'" y="'+(yTop+12)+'" width="18" height="316" rx="2"/>',k;
   for(k=0;k<=50;k++){var y=yTop+20+k*6;t+=L4(x-9,y,x-9+(k%5===0?14:7),y,'dun');if(k%5===0)t+=T(x+20,y+4,nl(k*d),'t-klein')}
   if(v!=null){var yw=yTop+20+v/d*6;t+=L4(x-11,yw,x+9,yw,'wijzer')+'<path d="M'+(x-11)+' '+yw+'l-8 -5v10z" style="fill:var(--rood)"/>'}
+  // de spiraalveer: boven vast, onderaan de wijzer; de haak hangt aan dezelfde veer
+  if(v!=null){var n=12,y0=yTop+12,y1=yTop+20+v/d*6,dv='M'+(x+4)+' '+y0,i;for(i=1;i<n*2;i++)dv+='L'+(x+4+(i%2?4:-4))+' '+r1(y0+(y1-y0)*i/(n*2));
+    t+='<path class="lijn" style="stroke-width:1.3;stroke:#8594a3" d="'+dv+'L'+(x+4)+' '+r1(y1)+'"/><path class="dun" d="M'+(x+4)+' '+r1(y1)+'V'+(yTop+328)+'"/>'}
   t+=L4(x,yTop+340,x,yTop+356)+'<path class="lijn" d="M'+x+' '+(yTop+356)+'q0 10 -8 10"/>';
   if(last)t+=L4(x,yTop+364,x,yTop+372)+last(x,yTop+372);
   return t+T(x,yTop-26,'bereik '+nl(R)+' N','t-klein','middle')}
@@ -697,18 +701,26 @@ function vrijTeken(){
   var alle=pts[0].concat(pts[1]),Fm=Math.max(2,Math.ceil(Math.max.apply(null,alle.map(function(q){return q[0]}))+0.5)),um=Math.max(4,Math.ceil(Math.max.apply(null,alle.map(function(q){return q[1]}))+0.5));
   t+='<rect x="380" y="56" width="212" height="300" rx="8" class="f-canvas" style="stroke:var(--line)"/>'+grafiek(426,306,150,210,Fm,um,Fm>6?2:1,um>8?4:2,[{f:null,kleur:'var(--k1)',punten:pts[0]},{f:null,kleur:'var(--k2)',punten:pts[1]}],'Meetpunten')+
     '<circle cx="398" cy="74" r="0"/>'+T(586,74,'● veer 1','t-klein','end').replace('class="t-klein"','class="t-klein" style="fill:var(--k1)"')+T(586,90,'● veer 2','t-klein','end').replace('class="t-klein"','class="t-klein" style="fill:var(--k2)"');
-  /* gewichtjes: eerst op de plank, dan aan de veren, het gesleepte als laatste */
+  /* gewichtjes: eerst op de plank, dan aan de veren, het gesleepte als laatste; daarna de krachtpijlen */
   var sleep=VV.sleep&&VV.sleep.id;
   VV.gewichten.forEach(function(g){if(g.plek==='plank'){g.x=g.thuis.x;g.y=g.thuis.y}});
   VV.gewichten.filter(function(g){return g.id!==sleep}).forEach(function(g){t+=gewichtSvg(g,g.x,g.y)});
   if(VV.lijn)t+='<g class="sleepbaar" id="rodeLijn" tabindex="0" role="slider" aria-label="Verplaatsbare lijn. Omhoog en omlaag met de pijltjestoetsen." aria-valuenow="'+r1((VV.lijnY-Y0)/VPX)+'"><line x1="60" y1="'+VV.lijnY+'" x2="370" y2="'+VV.lijnY+'" style="stroke:var(--rood);stroke-width:2;stroke-dasharray:8 5"/><rect x="60" y="'+(VV.lijnY-10)+'" width="310" height="20" fill="#000" fill-opacity="0"/><circle cx="366" cy="'+VV.lijnY+'" r="7" style="fill:var(--rood)"/></g>';
   if(sleep){var g=VV.gewichten.filter(function(q){return q.id===sleep})[0];t+=gewichtSvg(g,g.x,g.y)}
+  if(VV.krachten){info.forEach(function(z,i){if(z.M>0&&!z.geheim)t+=krachtPaar(VX[i],Y0+z.L*VPX,z.F)});
+    t+='<path d="M400 583v10m0 -5h'+2*NPX+'m0 -5v10" style="stroke:#1d2433;stroke-width:2.5;fill:none"/>'+T(400+2*NPX+8,593,'is 2 N','t-klein')}
   $('tekening').innerHTML=t;lensPut();
   /* meetgegevens */
   var m='';info.forEach(function(z,i){m+='<div><dt>Veer '+(i+1)+': massa</dt><dd>'+(z.M?(z.geheim?'?':z.M+' g'):'0 g')+'</dd></div><div><dt>Veer '+(i+1)+': zwaartekracht</dt><dd>'+(z.geheim?'?':nl(Math.round(z.F*1000)/1000)+' N')+'</dd></div><div><dt>Veer '+(i+1)+': lengte en uitrekking</dt><dd>'+nl(z.L,1)+' cm · '+nl(z.u,1)+' cm</dd></div>'});
   $('vrijMeting').innerHTML=m;
   var mld=[];info.forEach(function(z,i){if(VV.blijvend[i]>0)mld.push('Veer '+(i+1)+' is overrekt: hij wordt niet meer zo kort als eerst. Dat is plastische vervorming.');else if(z.uE>z.V.max+1)mld.push('Veer '+(i+1)+' kan niet verder uitrekken.')});
   $('vrijMelding').textContent=mld.join(' ');
+}
+/* In rust zijn de veerkracht en de zwaartekracht op de gewichtjes samen even groot. 1 N = 15 beeldpunten. */
+var NPX=15;
+function krachtPaar(x,y,F){
+  var pijl=function(ri,kl,naam){var e=y+ri*F*NPX,k=Math.min(9,F*NPX*.5);return '<line x1="'+x+'" y1="'+r1(y)+'" x2="'+x+'" y2="'+r1(e-ri*k*.8)+'" style="stroke:#fff;stroke-width:8"/><line x1="'+x+'" y1="'+r1(y)+'" x2="'+x+'" y2="'+r1(e-ri*k*.8)+'" style="stroke:'+kl+';stroke-width:4"/><path d="M'+x+' '+r1(e)+'l'+(-k*.7)+' '+(-ri*k)+'h'+k*1.4+'z" style="fill:'+kl+';stroke:#fff;stroke-width:1"/><text x="'+(x-32)+'" y="'+r1(y+ri*Math.max(14,F*NPX/2)+5)+'" text-anchor="end" style="fill:'+kl+';stroke:#fff;stroke-width:4;paint-order:stroke;font-size:15px;font-weight:700">'+naam+'</text>'};
+  return '<g class="krachtpaar" pointer-events="none">'+pijl(-1,'#1d4fd8','F<tspan dy="4" font-size="11">veer</tspan>')+pijl(1,'#c2410c','F<tspan dy="4" font-size="11">z</tspan>')+'<circle cx="'+x+'" cy="'+r1(y)+'" r="4.5" style="fill:#1d2433;stroke:#fff;stroke-width:1.5"/></g>';
 }
 function vrijFocus(id){var e=document.querySelector('.gewicht[data-id="'+id+'"]');if(e)e.focus({preventScroll:true})}
 function hang(g,plek){
@@ -754,6 +766,7 @@ svg.addEventListener('keydown',function(e){
   $(id).addEventListener('change',function(){VV.veer[i]=+this.value;VV.blijvend[i]=0;vrijTeken()})});
 $('vrijPlaneet').innerHTML=PLAATSEN.map(function(p,i){return '<option value="'+i+'">'+hoofd(p.naam)+' (g = '+nl(p.g)+' N/kg)</option>'}).join('');
 $('vrijPlaneet').addEventListener('change',function(){VV.plaats=+this.value;vrijTeken()});
+$('vrijKr').addEventListener('change',function(){VV.krachten=this.checked;vrijTeken()});
 $('vrijL0').addEventListener('change',function(){VV.l0=this.checked;vrijTeken()});
 $('vrijLijn').addEventListener('change',function(){VV.lijn=this.checked;vrijTeken()});
 $('vrijHerstel').addEventListener('click',function(){VV.gewichten.forEach(function(g){g.plek='plank'});VV.blijvend=[0,0];vrijTeken()});

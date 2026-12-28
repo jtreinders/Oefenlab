@@ -280,3 +280,9 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 @media (max-width:520px){.frow{grid-template-columns:minmax(0,1fr);gap:4px}.frow+.frow{border-top:1px solid var(--line);padding-top:8px}}
 /* telefoon: past een beeld of tabel niet, dan kun je erin schuiven */
 @media (max-width:880px){body.vraag-actief #view{overflow:auto;place-items:safe center}.tblcard{overflow-x:auto}}
+/* capillair buisje: het peil loopt van het oude naar het nieuwe peil, de deeltjes trillen */
+@keyframes cap-klim{from{transform:translateY(var(--cap,0px))}to{transform:none}}
+@keyframes cap-tril{from{transform:translate(-.7px,.5px)}to{transform:translate(.7px,-.5px)}}
+.cap-klim{animation:cap-klim 1.8s ease-out}
+.cap-tril{animation:cap-tril .45s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cap-klim,.cap-tril{animation:none}}

@@ -2,7 +2,7 @@ import { voorwerpen } from '../van-atoom-tot-heelal/voorwerpen.js';
 import { macht, wetenschappelijk, getal, exponent } from './metingen.js';
 
 // Een stap met een getal zoomt naar die macht van tien; een stap met een id zoomt naar die maat.
-const routes = {
+export const routes = {
  stappen: [
    [0,'10⁰ is gelijk aan 1. Het beeld is nu ongeveer 1 meter breed. Wat je ziet, past op een tafel.'],
    [1,'10¹ is 10. Het beeld is 10 meter breed. Eén erbij in de exponent betekent 10 keer zo groot.'],
@@ -157,7 +157,8 @@ export function maakVraag(soort, ids = oefenvoorwerpen, vermijd = []) {
 
 const $ = selector => document.querySelector(selector);
 
-export function maakWerkvormen(ids,focusObject,zoomapp) {
+// uitleghulp: de hulpteksten uit uitleghulp.js, met als sleutel de route en het stapnummer.
+export function maakWerkvormen(ids,focusObject,zoomapp,uitleghulp) {
  let stap = 0, speler = null, nummer = 0, beoordeeld = false, foutloos = 0, hadFout = false, hulp = 2;
  let vraag = null, klaar = false, tab = 'vrij', gekozen = null;
  const recent = [];
@@ -175,6 +176,12 @@ export function maakWerkvormen(ids,focusObject,zoomapp) {
    $('#route-stap').textContent = 'Stap '+(stap+1)+' van '+route.length;
    $('#route-naam').textContent = o.naam;
    $('#route-tekst').textContent = tekst;
+   if (uitleghulp) {
+     const keuze = $('#route').value;
+     $('#route-hulp').innerHTML = UitlegHulp.html(keuze+'-'+stap,uitleghulp,{ titel:o.naam, laatste:keuze==='kosmos' && stap===route.length-1 });
+     UitlegHulp.koppel();
+     $('#route-hulp').querySelectorAll('.uh-knop').forEach(b => b.addEventListener('click',stopRoute));
+   }
    $('#route-terug').disabled = stap===0;
    $('#route-verder').disabled = stap===route.length-1;
    if (typeof id === 'number') { zoomapp.kies(null); zoomapp.breedte(id); }
@@ -325,5 +332,13 @@ export function maakWerkvormen(ids,focusObject,zoomapp) {
  $('#soort-opgave').onchange = reset;
  $('#nieuwe-ronde').onclick = reset;
  toonVraag();
- return { klik, open(id) { tab = id; stopRoute(); if (id!=='oefenen') zoomapp.toets(false); if (id==='uitleg') toonStap(); if (id==='oefenen') beeld(); } };
+ // Terug uit een ander lab via een link in de hulp: zet de route weer op dezelfde stap.
+ function hervat(id) {
+   const [route,nr] = id.split('-');
+   if (!routes[route]?.[nr]) return false;
+   $('#route').value = route;
+   stap = Number(nr);
+   return true;
+ }
+ return { klik, hervat, open(id) { tab = id; stopRoute(); if (id!=='oefenen') zoomapp.toets(false); if (id==='uitleg') toonStap(); if (id==='oefenen') beeld(); } };
 }

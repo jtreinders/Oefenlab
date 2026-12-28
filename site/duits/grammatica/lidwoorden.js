@@ -1,6 +1,9 @@
 // Lab "Lidwoorden": der, die, das en ein, eine. Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 // (m) = mannelijk, (v) = vrouwelijk, (o) = onzijdig, (mv) = meervoud. Alleen de eerste naamval (het onderwerp).
+import HULP from './hulp/lidwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Lidwoorden: der, die, das, ein, eine',
   regels: {
     m: 'Het woord is <b>mannelijk</b>: <b>der</b> (de/het) of <b>ein</b> (een).',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Zoek het zelfstandig naamwoord. Je herkent het aan de hoofdletter.', 'Staat het in het meervoud? Kies <b>die</b>.', 'Enkelvoud: is het mannelijk (m), vrouwelijk (v) of onzijdig (o)?', 'Kies <b>der</b>, <b>die</b> of <b>das</b>. Voor <i>een</i>: <b>eine</b> bij vrouwelijk, anders <b>ein</b>.'],
     letop: ['Leer elk woord met zijn lidwoord: <i lang="de">der Tisch, die Lampe, das Fenster</i>.', 'Het geslacht is vaak anders dan in het Nederlands: <i lang="de">das Auto, das Mädchen, die Uhr</i>.', 'In het meervoud is er geen woord voor <i>een</i>: <i lang="de">Das sind Bücher.</i>'],
     voorbeelden: [
-      { zin: '[Der] Hund schläft.', tekst: '<i>Hund</i> is mannelijk. Dus <b>der</b>.' },
-      { zin: '[Die] Katze trinkt Milch.', tekst: '<i>Katze</i> is vrouwelijk. Dus <b>die</b>.' },
-      { zin: '[Das] Buch ist neu.', tekst: '<i>Buch</i> is onzijdig. Dus <b>das</b>.' },
-      { zin: '[Die] Kinder spielen draußen.', tekst: '<i>Kinder</i> staat in het meervoud. Dus <b>die</b>.' }
+      { id: 'vb-der', zin: '[Der] Hund schläft.', tekst: '<i>Hund</i> is mannelijk. Dus <b>der</b>.' },
+      { id: 'vb-die', zin: '[Die] Katze trinkt Milch.', tekst: '<i>Katze</i> is vrouwelijk. Dus <b>die</b>.' },
+      { id: 'vb-das', zin: '[Das] Buch ist neu.', tekst: '<i>Buch</i> is onzijdig. Dus <b>das</b>.' },
+      { id: 'vb-die-2', zin: '[Die] Kinder spielen draußen.', tekst: '<i>Kinder</i> staat in het meervoud. Dus <b>die</b>.' }
     ]
   },
   stappen: [

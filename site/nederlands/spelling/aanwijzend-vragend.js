@@ -1,5 +1,8 @@
 // Lab "Aanwijzend en vragend voornaamwoord" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/aanwijzend-vragend.js';
+
 export default {
+  hulp: HULP,
   titel: 'Aanwijzend en vragend voornaamwoord',
   regels: {
     aanwijzend: 'Een <b>aanwijzend voornaamwoord</b> wijst iets of iemand aan: <i>deze, die, dit, dat, zulk(e), zo’n, dergelijk(e), zelf, hetzelfde, dezelfde</i>. Het kan voor een zelfstandig naamwoord staan (<i>deze fiets</i>) of alleen (<i>Ik neem deze.</i>). Het kan ook terugwijzen naar een hele zin: <i>Ik vind <b>dat</b> storend.</i>',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Begint het woord een vraag (of een zin die van een vraag is gemaakt)? Dan is het een vragend voornaamwoord.', 'Wijst het woord iets aan? Kun je <i>dat</i> of <i>die</i> vervangen door <i>dit</i> of <i>deze</i>? Dan is het een aanwijzend voornaamwoord.', 'Wijst <i>die, dat, wie</i> of <i>wat</i> terug naar een woord ervoor? Dan is het een betrekkelijk voornaamwoord.', 'Is het <i>dat</i> na een werkwoord als <i>weten, zeggen, hopen</i>? Dan is het meestal een voegwoord.'],
     letop: ['<i>Daar</i> en <i>daarheen</i> zijn bijwoorden, geen aanwijzend voornaamwoord.', 'Een aanwijzend voornaamwoord kan alleen staan: <i>Ik neem <b>deze</b>.</i>', 'Ook in een ingebedde vraag is het een vragend voornaamwoord: <i>Ik weet niet <b>welke</b> bus ik moet nemen.</i>'],
     voorbeelden: [
-      { zin: '[Deze] fiets is sneller dan [die] scooter.', tekst: '<i>Deze</i> en <i>die</i> wijzen iets aan: aanwijzende voornaamwoorden.' },
-      { zin: '[Welke] sport doe jij?', tekst: '<i>Welke</i> begint de vraag: vragend voornaamwoord.' },
-      { zin: 'Ik weet [dat] je komt.', tekst: 'Hier kun je <i>dat</i> niet vervangen door <i>dit</i>: het is een voegwoord.' }
+      { id: 'vb-deze', zin: '[Deze] fiets is sneller dan [die] scooter.', tekst: '<i>Deze</i> en <i>die</i> wijzen iets aan: aanwijzende voornaamwoorden.' },
+      { id: 'vb-welke', zin: '[Welke] sport doe jij?', tekst: '<i>Welke</i> begint de vraag: vragend voornaamwoord.' },
+      { id: 'vb-dat', zin: 'Ik weet [dat] je komt.', tekst: 'Hier kun je <i>dat</i> niet vervangen door <i>dit</i>: het is een voegwoord.' }
     ]
   },
   stappen: [

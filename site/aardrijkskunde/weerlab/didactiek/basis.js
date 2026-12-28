@@ -2,19 +2,19 @@
 // Taal: B1, korte zinnen, één instructie per zin. Begrippen: zie overdracht/weerlab/04-didactiek.md.
 
 export const UITLEG = [
-  {doel: 'zee', lagen: ['stromen'],
+  {id: 'wk-zee', titel: 'Water verdampt', doel: 'zee', lagen: ['stromen'],
    tekst: 'De zon verwarmt de zee. Water verdampt. Het wordt waterdamp. Waterdamp is een gas. Je ziet het niet.'},
-  {doel: 'wind', lagen: ['stromen'],
+  {id: 'wk-wind', titel: 'De wind neemt waterdamp mee', doel: 'wind', lagen: ['stromen'],
    tekst: 'De wind blaast de lucht met waterdamp naar het land.'},
-  {doel: 'berg', lagen: ['stromen'],
+  {id: 'wk-berg', titel: 'Lucht stijgt en koelt af', doel: 'berg', lagen: ['stromen'],
    tekst: 'De lucht moet over de berg. Hoe hoger de lucht komt, hoe kouder het wordt.'},
-  {doel: 'wolk', lagen: ['wolken'],
+  {id: 'wk-wolk', titel: 'Er ontstaat een wolk', doel: 'wolk', lagen: ['wolken'],
    tekst: 'Als vochtige lucht voldoende afkoelt, condenseert waterdamp. Er ontstaan heel kleine druppeltjes. Samen vormen ze een wolk.'},
-  {doel: 'regen', lagen: ['wolken'],
+  {id: 'wk-regen', titel: 'Het gaat regenen', doel: 'regen', lagen: ['wolken'],
    tekst: 'Als de druppeltjes groot genoeg worden, vallen ze als regen. In dit voorbeeld gebeurt dat aan de loefzijde, aan de kant van de zee.'},
-  {doel: 'rivier', lagen: ['wolken', 'grond'],
+  {id: 'wk-rivier', titel: 'Terug naar zee', doel: 'rivier', lagen: ['wolken', 'grond'],
    tekst: 'Regenwater stroomt via de rivier terug naar zee. Een deel zakt in de grond. Dat wordt grondwater.'},
-  {doel: 'achter', lagen: ['wolken', 'temp'],
+  {id: 'wk-achter', titel: 'Droog achter de berg', doel: 'achter', lagen: ['wolken', 'temp'],
    tekst: 'Een deel van het water is als regen gevallen. Achter de berg daalt de lucht en warmt die op. De relatieve vochtigheid (hoe dicht de lucht bij verzadiging is) daalt. Daardoor is het er vaak droger.'}
 ];
 

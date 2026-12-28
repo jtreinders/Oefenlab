@@ -1,6 +1,7 @@
 /* Hulpteksten bij Uitleg van Energie en vermogen (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). De stappen staan in WALK in index.html.
    Spaarzaam: alleen bij een echt struikelpunt. De getallen in de voorbeelden komen niet in Oefenen voor.
    Schrijf × en : in de teksten; index.html maakt daar buiten vmbo-basis · en / van, net als in de uitleg. */
+import './hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, f, rij, klok, getal } from '../hulpbeeld.js';
 
 /* Twee kranen en twee emmers: liter per minuut × minuten = liter. */
@@ -33,36 +34,45 @@ export const RUGZAK = zet('en-rugzak', maak({ naam: 'Drie koeriers met een rugza
 export const HULP = {
   omzetten: { geen: 'benoemt alleen welke energie erin gaat en eruit komt' },
   behoud: {
-    snap: `<p>Het woord <b>verlies</b> is verwarrend. Het klinkt alsof de energie weg is. Dat is niet zo: jij hebt er alleen niets aan.</p><p>Vergelijk het met morsen. Schenk je thee in en gaat er wat naast, dan is die thee er nog. Hij zit alleen niet in je kopje.</p>`,
-    meer: `<p>Een televisie van 100 W verwarmt je kamer bijna net zo goed als een <b>kacheltje</b> van 100 W. Ook het licht en het geluid worden uiteindelijk warmte: de muren en je kleren nemen ze op.</p><p>Daarom wordt een kamer vol computers zo warm.</p>`
+    snap: `<p>Het woord <b>verlies</b> is verwarrend. Het klinkt alsof de energie weg is. Dat is niet zo: jij hebt er alleen niets aan.</p><p>Vergelijk het met morsen. Schenk je thee in en gaat er wat naast, dan is die thee er nog. Hij zit alleen niet in je kopje.</p>
+<div data-uh-anim="ev-morsen"></div>`,
+    meer: `<p>Een televisie van 100 W verwarmt je kamer bijna net zo goed als een <b>kacheltje</b> van 100 W. Ook het licht en het geluid worden uiteindelijk warmte: de muren en je kleren nemen ze op.</p><p>Daarom wordt een kamer vol computers zo warm.</p>
+<div data-uh-anim="ev-kacheltje"></div>`
   },
   vermogen: {
-    snap: `<p>Vermogen is niet <b>hoeveel</b> energie, maar <b>hoe snel</b>. In watt zit de tijd er al in: 1 W is 1 J <b>per seconde</b>. Neem een apparaat van 500 W:</p><ul><li>in 1 seconde gebruikt het 500 J;</li><li>in 3 seconden 3 × 500 = 1500 J.</li></ul><p>Het vermogen blijft al die tijd 500 W.</p>`
+    snap: `<p>Vermogen is niet <b>hoeveel</b> energie, maar <b>hoe snel</b>. In watt zit de tijd er al in: 1 W is 1 J <b>per seconde</b>. Neem een apparaat van 500 W:</p><ul><li>in 1 seconde gebruikt het 500 J;</li><li>in 3 seconden 3 × 500 = 1500 J.</li></ul><p>Het vermogen blijft al die tijd 500 W.</p>
+<div data-uh-anim="ev-seconde"></div>`
   },
   energie: {
     snap: `<p>Vermogen lijkt op de straal uit een kraan. Energie is het water in de emmer. Hoeveel erin komt, hangt af van de <b>straal</b> én van de <b>tijd</b>.</p><div data-uh-anim="en-kraan"></div><p>Een klein vermogen dat lang aan staat, kan dus net zoveel energie gebruiken als een groot vermogen dat kort aan staat.</p>`
   },
   kwh: {
-    snap: `<p>kWh betekent kilowatt <b>maal</b> uur, niet kilowatt per uur. Zet het vermogen dus eerst in kW. Een kacheltje van 3000 W staat 2 uur aan:</p><ol><li>3000 : 1000 = 3 kW</li><li>3 × 2 = 6 kWh</li></ol><p>Vergeet je stap 1, dan krijg je 6000. Dat is duizend keer te veel.</p>`,
+    snap: `<p>kWh betekent kilowatt <b>maal</b> uur, niet kilowatt per uur. Zet het vermogen dus eerst in kW. Een kacheltje van 3000 W staat 2 uur aan:</p><ol><li>3000 : 1000 = 3 kW</li><li>3 × 2 = 6 kWh</li></ol><p>Vergeet je stap 1, dan krijg je 6000. Dat is duizend keer te veel.</p>
+<div data-uh-anim="ev-kwh"></div>`,
     meer: `<p>Hoeveel is 1 kWh eigenlijk? Maak het maar eens zelf op een hometrainer. Een sportief iemand houdt 100 W wel even vol. Hoelang moet je dan trappen?</p><div data-uh-anim="en-fietser"></div>`
   },
   'kwh-joule': {
-    snap: `<p>Waarom zo'n groot getal? Een joule is heel <b>klein</b>. Van iets kleins heb je er veel nodig, net als bij meter en millimeter. Zo weet je ook of je moet vermenigvuldigen of delen: naar J wordt het getal <b>groter</b>, naar kWh wordt het <b>kleiner</b>.</p><p class="uh-som">3 kWh = 3 × 3 600 000 = 10 800 000 J</p>`
+    snap: `<p>Waarom zo'n groot getal? Een joule is heel <b>klein</b>. Van iets kleins heb je er veel nodig, net als bij meter en millimeter. Zo weet je ook of je moet vermenigvuldigen of delen: naar J wordt het getal <b>groter</b>, naar kWh wordt het <b>kleiner</b>.</p><p class="uh-som">3 kWh = 3 × 3 600 000 = 10 800 000 J</p>
+<div data-uh-anim="ev-klein"></div>`
   },
   kosten: { geen: 'één vermenigvuldiging met een voorbeeld; het struikelpunt (eerst naar kW) staat bij de kilowattuur' },
   'p-is-ui': {
-    snap: `<p>Weet je niet hoe je moet terugrekenen? Vul makkelijke getallen in. Je weet dat 6 = 3 × 2. Dan is 2 = 6 : 3.</p><p>P staat op de plek van de 6, U op de plek van de 3 en I op de plek van de 2. Dus I = P : U. Bij 24 W en 12 V loopt er 24 : 12 = 2 A.</p>`
+    snap: `<p>Weet je niet hoe je moet terugrekenen? Vul makkelijke getallen in. Je weet dat 6 = 3 × 2. Dan is 2 = 6 : 3.</p><p>P staat op de plek van de 6, U op de plek van de 3 en I op de plek van de 2. Dus I = P : U. Bij 24 W en 12 V loopt er 24 : 12 = 2 A.</p>
+<div data-uh-anim="ev-driehoek"></div>`
   },
   groepen: { geen: 'één optelling, en het beeld laat de te grote stroom zien' },
   rendement: {
-    snap: `<p>Rendement is net als een score: hoeveel van de 100 zijn raak? Er gaat 50 J in een apparaat. Daarvan is 20 J nuttig.</p><p class="uh-som">20 : 50 × 100% = 40%</p><p>Van elke 100 J zijn er dus 40 nuttig. Deel altijd door wat <b>erin</b> gaat. Kom je boven de 100% uit? Dan heb je de getallen omgedraaid.</p>`
+    snap: `<p>Rendement is net als een score: hoeveel van de 100 zijn raak? Er gaat 50 J in een apparaat. Daarvan is 20 J nuttig.</p><p class="uh-som">20 : 50 × 100% = 40%</p><p>Van elke 100 J zijn er dus 40 nuttig. Deel altijd door wat <b>erin</b> gaat. Kom je boven de 100% uit? Dan heb je de getallen omgedraaid.</p>
+<div data-uh-anim="ev-raak"></div>`
   },
   spanning: {
     snap: `<p>Zie elke coulomb lading als een koerier met een rugzak vol energie. De <b>spanning</b> zegt hoeveel joule er in <b>elke</b> rugzak zit. De <b>stroomsterkte</b> zegt hoeveel koeriers er per seconde langskomen.</p><div data-uh-anim="en-rugzak"></div><p class="uh-som">ΔE = 6 × 3 = 18 J</p>`
   },
   wind: {
-    snap: `<p>Waarom acht keer, en niet twee keer? De snelheid telt op twee plekken mee.</p><ol><li><b>Meer lucht.</b> Bij een twee keer zo hoge snelheid komt er elke seconde twee keer zoveel lucht door de wieken.</li><li><b>Meer energie per kilogram.</b> De bewegingsenergie is ½ · m · v². Elke kilogram lucht heeft dus 2 × 2 = 4 keer zoveel energie.</li></ol><p class="uh-som">2 × 4 = 8 keer zoveel vermogen</p><p>Bij een drie keer zo hoge snelheid is het 3 × 9 = 27 keer zoveel.</p>`,
-    meer: `<p>Een windmolen kan nooit alle energie uit de wind halen. Dan zou de lucht achter de wieken stilstaan en kon er geen nieuwe lucht meer bij.</p><p>De natuurkundige Betz rekende in 1919 uit dat een molen hoogstens <b>59%</b> van het windvermogen kan benutten. Moderne windturbines halen ongeveer 45 tot 50%.</p>`
+    snap: `<p>Waarom acht keer, en niet twee keer? De snelheid telt op twee plekken mee.</p><ol><li><b>Meer lucht.</b> Bij een twee keer zo hoge snelheid komt er elke seconde twee keer zoveel lucht door de wieken.</li><li><b>Meer energie per kilogram.</b> De bewegingsenergie is ½ · m · v². Elke kilogram lucht heeft dus 2 × 2 = 4 keer zoveel energie.</li></ol><p class="uh-som">2 × 4 = 8 keer zoveel vermogen</p><p>Bij een drie keer zo hoge snelheid is het 3 × 9 = 27 keer zoveel.</p>
+<div data-uh-anim="ev-acht"></div>`,
+    meer: `<p>Een windmolen kan nooit alle energie uit de wind halen. Dan zou de lucht achter de wieken stilstaan en kon er geen nieuwe lucht meer bij.</p><p>De natuurkundige Betz rekende in 1919 uit dat een molen hoogstens <b>59%</b> van het windvermogen kan benutten. Moderne windturbines halen ongeveer 45 tot 50%.</p>
+<div data-uh-anim="ev-betz"></div>`
   },
   vervolg: [
     { naar: '../elektriciteitsnetlab/index.html', tekst: 'Stroomnet en transformator', waarom: 'Zie hoe de energie van de centrale bij jou thuis komt.' },

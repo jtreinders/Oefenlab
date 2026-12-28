@@ -301,35 +301,35 @@ export const levels = [
 ];
 
 export const lessons = [
-  {short:'Machines',title:'Werken met machines',text:`Rond 1780 kwamen er in Groot-Brittannië spinmachines. Die deden het werk van veel handspinners. Machines kwamen samen in een <strong>fabriek</strong>.
+  {id:'ir-machines',short:'Machines',title:'Werken met machines',text:`Rond 1780 kwamen er in Groot-Brittannië spinmachines. Die deden het werk van veel handspinners. Machines kwamen samen in een <strong>fabriek</strong>.
       <span class="bronvergelijking"><span class="bronkaart"><strong>Model</strong><br>Stel: we vergelijken kinderarbeid met weinig en veel fabriekstoezicht. In 1870 geeft het model bij veel toezicht ${fmt(T.children)} kinderen in fabrieken, bij weinig toezicht ${fmt(B.children)}. Dat laat zien wat volgens de rekenregels kan veranderen, niet wat er echt is gemeten.</span>
       <span class="bronkaart"><strong>Historische bron</strong><br>In de Britse fabriekswet van 1833 stond dat kinderen onder negen jaar niet in textielfabrieken mochten werken. Er kwamen inspecteurs. Dit is een samenvatting van de wet, naar <a href="https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/">UK Parliament</a>. Een wet vertelt welke regels zijn opgeschreven, niet of iedereen zich eraan hield.</span></span>
       <span class="broncontrole"><strong>Controle:</strong> Welke bron heb je nodig om te weten of de wet in de praktijk werkte? Bijvoorbeeld inspectieverslagen en historische tellingen, niet alleen de modelgrafiek.</span>`,
     look:'Je ziet een reconstructie van de Britse stad in 1800. Vroege spinmachines werden ook door waterkracht aangedreven; het stadsbeeld is geen archieffoto.',
     term:['Mechanisatie','werk dat eerst met de hand ging, gaat nu met machines.'],state:at(1800,presets.basis,'city')},
-  {short:'Urbanisatie',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Mensen van het platteland trekken naar de stad. Het deel van de mensen dat in de stad woont, groeit.',
+  {id:'ir-urbanisatie',short:'Urbanisatie',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Mensen van het platteland trekken naar de stad. Het deel van de mensen dat in de stad woont, groeit.',
     look:'De lijn van de inwoners stijgt snel. De fabrieksbanen groeien mee.',
     term:['Urbanisatie','het deel van de bevolking dat in steden woont, wordt groter.'],state:at(1850,presets.spoor,'chart','growth'),
     advanced:'Migratie is in dit model verhuizen uit het ommeland. Natuurlijke groei staat er los van.'},
-  {short:'Woningnood',title:'Te weinig huizen',text:'De stad groeit sneller dan er huizen bij komen. Gezinnen wonen dan met te veel mensen in één huis of kelder. Dat heet <strong>overbewoning</strong>.',
+  {id:'ir-woningnood',short:'Woningnood',title:'Te weinig huizen',text:'De stad groeit sneller dan er huizen bij komen. Gezinnen wonen dan met te veel mensen in één huis of kelder. Dat heet <strong>overbewoning</strong>.',
     look:'Bij elk huis staan poppetjes. Bij weinig woningbouw zijn het er veel meer dan er passen.',
     term:['Overbewoning','er wonen meer mensen in een huis dan er ruimte is.'],state:at(1870,proef.weinigWonen,'city')},
-  {short:'Loon en huur',title:'Meer loon, toch armer?',text:'Het <strong>geldloon</strong> stijgt in de groeiende stad. Maar door de woningnood stijgt de huur ook. Wat je overhoudt, heet hier het loon na huurdruk.',
+  {id:'ir-loon',short:'Loon en huur',title:'Meer loon, toch armer?',text:'Het <strong>geldloon</strong> stijgt in de groeiende stad. Maar door de woningnood stijgt de huur ook. Wat je overhoudt, heet hier het loon na huurdruk.',
     look:'De doorgetrokken lijnen horen bij weinig woningbouw, de stippellijnen bij veel woningbouw. Het geldloon is gelijk; de huur niet.',
     term:['Koopkracht','wat je echt kunt kopen van je loon, na vaste lasten zoals huur.'],state:at(1870,proef.weinigWonen,'chart','income',proef.veelWonen,'veel woningbouw'),
     advanced:'Een woonplek is in dit model een vijfde woning. Echte huishoudens verschilden in grootte.'},
-  {short:'Kinderarbeid',title:'Kinderen in de fabriek',text:'Veel arbeidersgezinnen hadden het loon van hun kinderen nodig. Kinderen werkten lange dagen in fabrieken. De slechte leef- en werkomstandigheden van arbeiders heten de <strong>sociale kwestie</strong>.',
+  {id:'ir-kinderarbeid',short:'Kinderarbeid',title:'Kinderen in de fabriek',text:'Veel arbeidersgezinnen hadden het loon van hun kinderen nodig. Kinderen werkten lange dagen in fabrieken. De slechte leef- en werkomstandigheden van arbeiders heten de <strong>sociale kwestie</strong>.',
     look:'De kleine poppetjes bij de fabrieken zijn kinderen. Het aantal groeit mee met de fabrieken. Vergelijk met de echte foto onder Feiten en berekeningen: kinderarbeid in de VS in 1908.',
     term:['Sociale kwestie','de vraag hoe je de armoede en slechte omstandigheden van arbeiders oplost.'],state:at(1830,presets.basis,'city')},
-  {short:'Wetten',title:'Wetten tegen kinderarbeid',text:'In 1833 kwam in Groot-Brittannië de <strong>Factory Act</strong>: geen kinderen onder 9 in textielfabrieken. Nederland volgde in 1874 met het <strong>Kinderwetje van Van Houten</strong>: geen fabriekswerk onder 12.',
+  {id:'ir-wetten',short:'Wetten',title:'Wetten tegen kinderarbeid',text:'In 1833 kwam in Groot-Brittannië de <strong>Factory Act</strong>: geen kinderen onder 9 in textielfabrieken. Nederland volgde in 1874 met het <strong>Kinderwetje van Van Houten</strong>: geen fabriekswerk onder 12.',
     look:'De doorgetrokken lijn toont een stad met sterk toezicht. Na 1833 daalt de kinderarbeid. De stippellijn toont weinig toezicht.',
     term:['Toezicht','controle of mensen zich aan de wet houden, bijvoorbeeld door inspecteurs.'],state:at(1870,proef.toezicht,'chart','labour',presets.basis,'weinig toezicht'),
     advanced:'Inspectieverslagen laten zien waarom een wet en de praktijk uit elkaar liepen.'},
-  {short:'Transport',title:'Kanaal en spoor',text:'Fabrieken hadden kolen en katoen nodig, en moesten hun producten verkopen. Eerst ging dat over kanalen. In 1830 opende de spoorlijn Liverpool–Manchester. Vervoer werd goedkoper en sneller.',
+  {id:'ir-transport',short:'Transport',title:'Kanaal en spoor',text:'Fabrieken hadden kolen en katoen nodig, en moesten hun producten verkopen. Eerst ging dat over kanalen. In 1830 opende de spoorlijn Liverpool–Manchester. Vervoer werd goedkoper en sneller.',
     look:'De doorgetrokken lijn toont een stad met spoor, de stippellijn met weg en wagen. Met spoor groeit de productie sneller.',
     term:['Spoorlijn','een weg met rails waarover treinen met een stoomlocomotief rijden.'],state:at(1870,proef.spoor,'chart','production',proef.weg,'weg en wagen'),
     advanced:'In Nederland reed de eerste trein in 1839 (Amsterdam–Haarlem). De industrie groeide hier vooral na 1850, bijvoorbeeld in Twente en Tilburg.'},
-  {short:'Twente',title:'Nederland komt later: Enschede',text:'In Twente werkten lang veel wevers thuis. Dat heet <strong>huisnijverheid</strong>. De eerste stoomspinnerij kwam in 1830. Fabrieken groeiden vooral na 1850. Spoor kwam in 1866. Het Kinderwetje van 1874 had geen controleurs; pas vanaf 1890 was er een arbeidsinspectie.',
+  {id:'ir-twente',short:'Twente',title:'Nederland komt later: Enschede',text:'In Twente werkten lang veel wevers thuis. Dat heet <strong>huisnijverheid</strong>. De eerste stoomspinnerij kwam in 1830. Fabrieken groeiden vooral na 1850. Spoor kwam in 1866. Het Kinderwetje van 1874 had geen controleurs; pas vanaf 1890 was er een arbeidsinspectie.',
     look:`De doorgetrokken lijnen horen bij Enschede, de stippellijnen bij de Britse stad. In 1870 heeft Enschede ${fmt(E1870.jobs)} fabrieksbanen, de Britse stad ${fmt(B1870.jobs)}.`,
     term:['Huisnijverheid','werk dat mensen thuis doen, zoals weven aan een eigen weefgetouw.'],state:at(1870,twente,'chart','growth',presets.basis,'Britse stad'),
     advanced:'Kies bij Vrij proberen de stad Enschede. Bewaar een proef met de Britse stad en vergelijk.'}

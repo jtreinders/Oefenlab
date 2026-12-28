@@ -1,4 +1,6 @@
 /* Constructielab — schermen en beeld. De mechanica staat in model.js. */
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 import {
   los, soortKracht, vakwerkbrug, VAKWERKEN, tuibrug, eigenGewicht, staafNaam, voertuigLast, MATERIALEN, benutting,
   balk, BALK, leesGetal, nl, klopt, puntAanwijzing, maakVraag, LEVELS, constructieVan, G, OVERSPANNING,
@@ -26,6 +28,9 @@ const S = {
   markeer: null, vraagteken: false,        // staaf die in een opgave gemarkeerd is
   rijden: false,
 };
+/* Doorzakken bij breuk of bij een brug zonder schoren: 0 = heel, 1 = eindstand. `zakSoort` onthoudt waarvoor de teller loopt. */
+const BREUK_ZAK = 34, INKLAP = 46;
+let zakDeel = 0, zakSoort = '', balkNu = null, balkDoel = 0;
 let gepauzeerd = RUSTIG, klok = 0, laatste = performance.now();
 
 function constructie() { return S.scene === 'tui' ? tuibrug() : vakwerkbrug(S.diag); }
@@ -94,9 +99,9 @@ function steun(k) {
   if (k.steun === 'rol') return `<path d="M${x} ${y + 5} L${x - 13} ${y + 20} L${x + 13} ${y + 20} Z" fill="#e2e8f0" stroke="${KL.inkt}" stroke-width="2"/><circle cx="${x - 7}" cy="${y + 24}" r="4" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/><circle cx="${x + 7}" cy="${y + 24}" r="4" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/>`;
   return '';
 }
-function vrachtwagen(x, ton) {
+function vrachtwagen(x, ton, zak = 0, hoek = 0) {
   if (!ton) return '';
-  const X = px(x), y = Y0() - 6, w = 3.4 * SC;
+  const X = px(x), y = Y0() - 6 + zak, w = 3.4 * SC;
   const x0 = X - w / 2, h = w * 169 / 420;
   const wagen = wagenKlaar
     ? `<image href="${WAGEN_URL}" x="${x0}" y="${y + 4 - h}" width="${w}" height="${h}" data-voertuig="foto"/>`
@@ -107,18 +112,32 @@ function vrachtwagen(x, ton) {
       <path d="M56 -24H63L68 -18H56Z" fill="#bde1ed" stroke="#465b64"/><path d="M67 -10h6" stroke="#ffe0a2" stroke-width="2"/>
       <circle cx="12" cy="2" r="6" fill="#202c35"/><circle cx="62" cy="2" r="6" fill="#202c35"/>
       <circle cx="12" cy="2" r="2.7" fill="#9aa5aa"/><circle cx="62" cy="2" r="2.7" fill="#9aa5aa"/></g>`;
-  // Lastpijl op schaal; de punt raakt de wagen, de lengte volgt de kracht.
-  const lang = ton * G * LAST_PX, van = y - 34 - lang;
-  return `<g aria-hidden="true">${wagen}</g>
-    ${lang > 0 ? pijl(X, van, X, y - 34, KL.inkt, 3, Math.min(10, lang * .6)) : ''}<text x="${X}" y="${van - 6}" font-size="16" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
+  // Lastpijl op schaal: hij begint in het zwaartepunt van de wagen en de lengte volgt de kracht.
+  const lang = ton * G * LAST_PX, van = y - h * .45, tot = van + lang;
+  const last = lang > 0 ? `<line x1="${X}" y1="${van}" x2="${X}" y2="${tot}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="${X}" cy="${van}" r="5" fill="${KL.inkt}" stroke="#fff" stroke-width="2"/>${pijl(X, van, X, tot, KL.inkt, 3, Math.min(10, lang * .6))}` : '';
+  const links = X > 560;
+  return `<g aria-hidden="true" transform="rotate(${hoek} ${X} ${y + 4})">${wagen}</g>
+    ${last}<text x="${X + (links ? -10 : 10)}" y="${Math.max(tot, Y0() + zak + 24)}" font-size="16" font-weight="700" text-anchor="${links ? 'end' : 'start'}" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
 }
 
 /** Teken een vakwerk of tuibrug met de krachten. */
 function tekenConstructie() {
   const c = constructie(), res = los(c, lasten(c));
   const max = Math.max(300, ...res.krachten.map(Math.abs));
-  const mode = res.stabiel ? null : res.mode, amp = RUSTIG ? 10 : 14 * Math.sin(klok * 2.2);
-  const pos = c.knopen.map((k, i) => ({x: px(k.x) + (mode ? mode[2 * i] * amp : 0), y: py(k.y) - (mode ? mode[2 * i + 1] * amp : 0)}));
+  const mode = res.stabiel ? null : res.mode;
+  // Welke staven zijn te zwaar belast? Dan zakt de brug door bij de zwaarst belaste staaf. Tijdens een vraag blijft het beeld neutraal.
+  const teZwaar = res.stabiel && c.soort === 'vakwerk' && !S.vraagteken ? c.staven.map((_, n) => n).filter(n => benutting(res.krachten[n], S.mat) > 1) : [];
+  const soortZak = mode ? 'los' + S.diag : teZwaar.length ? 'breuk' + S.diag + S.mat : '';
+  if (soortZak !== zakSoort) { zakSoort = soortZak; zakDeel = 0; }
+  if (soortZak && S.rijden) S.rijden = false;               // de rit stopt zodra de brug het begeeft
+  const deel = gepauzeerd && !zakDeel ? 1 : zakDeel, eind = 1 - (1 - deel) ** 2;
+  const ergste = teZwaar.length ? teZwaar.reduce((a, n) => benutting(res.krachten[n], S.mat) > benutting(res.krachten[a], S.mat) ? n : a) : -1;
+  const knik = ergste < 0 ? 12 : Math.min(20, Math.max(4, (c.knopen[c.staven[ergste][0]].x + c.knopen[c.staven[ergste][1]].x) / 2));
+  const doorzak = x => ergste < 0 ? 0 : BREUK_ZAK * eind * Math.max(0, x < knik ? x / knik : (OVERSPANNING - x) / (OVERSPANNING - knik));
+  // Een brug zonder schoren zakt naar beneden weg, nooit omhoog: kies de kant waar de wagen daalt.
+  const naar = mode ? c.dek.reduce((som, i) => som + mode[2 * i + 1] * Math.exp(-(((c.knopen[i].x - S.pos) / 4) ** 2)), 0) : 0;
+  const amp = mode ? (naar > 0 ? -1 : 1) * INKLAP * eind : 0;
+  const pos = c.knopen.map((k, i) => ({x: px(k.x) + (mode ? mode[2 * i] * amp : 0), y: py(k.y) + doorzak(k.x) - (mode ? mode[2 * i + 1] * amp : 0)}));
   let s = omgeving(c) + titel(c.soort === 'tuibrug' ? 'Tuibrug' : `Vakwerkbrug · ${MATERIALEN[S.mat].naam}`);
   const dek = c.dek.map(i => `${pos[i].x} ${pos[i].y + 3}`).join(' L');
   s += `<path d="M${dek}" fill="none" stroke="#293640" stroke-width="13"/><path d="M${dek}" fill="none" stroke="#a3adb2" stroke-width="9"/>`;
@@ -159,18 +178,25 @@ function tekenConstructie() {
   }
   c.knopen.forEach((k, i) => { s += `<circle cx="${pos[i].x}" cy="${pos[i].y}" r="5" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/>`; if (!mode) s += steun(k); });
   if (mode) c.knopen.forEach(k => { s += steun(k); });
-  s += vrachtwagen(S.pos, S.ton);
+  // De wagen volgt het wegdek: hoogte en helling komen uit de getekende knopen.
+  const opDek = c.dek.map(i => pos[i]).sort((a, b) => a.x - b.x), wx = px(S.pos);
+  const na = Math.max(1, opDek.findIndex(q => q.x >= wx - .01)), [da, db] = [opDek[na - 1], opDek[na]];
+  const helling = (db.y - da.y) / (db.x - da.x || 1);
+  s += vrachtwagen(S.pos, S.ton, da.y + helling * (wx - da.x) - Y0(), Math.atan(helling) * 180 / Math.PI);
   if (S.ton) s += krachtenschaal(515, VB[S.scene][1] + 20);
-  if (!res.stabiel) s += `<text x="320" y="${Y0() + 70}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Niet stevig: deze brug klapt in</text>`;
-  else if (breuk.length) s += `<text x="320" y="${Y0() + 70}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Te zwaar: ${breuk.length === 1 ? 'een staaf' : `${breuk.length} staven`} ${breuk.some(b => b.f < 0) ? 'knikt of breekt' : 'breekt'}</text>`;
+  if (!res.stabiel) s += `<text x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Niet stevig: deze brug klapt in</text>`;
+  else if (breuk.length) s += `<text x="320" y="${Y0() + 118}" font-size="20" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>Te zwaar: ${breuk.length === 1 ? 'een staaf' : `${breuk.length} staven`} ${breuk.length === 1 ? (breuk[0].f < 0 ? 'knikt of breekt' : 'breekt') : (breuk.some(b => b.f < 0) ? 'knikken of breken' : 'breken')}</text>`;
+  if (soortZak) s += `<text x="320" y="${Y0() + 140}" font-size="14" text-anchor="middle" fill="${KL.inkt}" ${halo}>Hoe ver de brug zakt, is schematisch getekend.</text>`;
   return {s, res, c, breuk};
 }
 
+/** De balk zakt in ongeveer een halve seconde naar zijn nieuwe doorbuiging; het blok zakt mee. */
+function balkStand(doel) { balkDoel = doel; if (balkNu === null || gepauzeerd) balkNu = doel; return balkNu; }
 function tekenBalk() {
   const r = balk(S.balkMat, S.opKant, S.kg), m = MATERIALEN[S.balkMat];
   const x0 = 80, x1 = 560, L = x1 - x0, h = (S.opKant ? BALK.b : BALK.h) * 0.22, y0 = 230;
   const vergroot = 3, pxPerMm = L / BALK.L;
-  const d = Math.min(90, r.doorbuiging * pxPerMm * vergroot);
+  const d = balkStand(Math.min(90, r.doorbuiging * pxPerMm * vergroot));
   const zak = t => { const x = t <= .5 ? t : 1 - t; return d * (3 * x - 4 * x ** 3) / 1; };   // vorm van de doorbuiging, max d in het midden
   let s = titel(`Balk van ${m.naam} · ${S.opKant ? 'op zijn kant' : 'plat'}`);
   s += `<rect x="${x0 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${beton}" stroke="#737b7b" stroke-width="1.5"/><rect x="${x1 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${beton}" stroke="#737b7b" stroke-width="1.5"/>`;
@@ -182,13 +208,13 @@ function tekenBalk() {
   // trek en druk in de balk
   if (S.kg > 0) {
     const ym = y0 + d;
-    s += pijl(320 - 40, ym - h / 2 - 12, 320 - 8, ym - h / 2 - 12, KL.druk, 3, 9) + pijl(320 + 40, ym - h / 2 - 12, 320 + 8, ym - h / 2 - 12, KL.druk, 3, 9);
-    s += `<text x="${370}" y="${ym - h / 2 - 7}" font-size="16" font-weight="700" fill="${KL.druk}" ${halo}>druk (ingedrukt)</text>`;
+    const blok = Math.min(80, 56 + Math.sqrt(S.kg) * 0.5), rand = blok / 2 + 8, yb = x => y0 + zak((x - x0) / L) - h / 2 - 10;
+    s += pijl(320 - rand - 34, yb(320 - rand - 34), 320 - rand, yb(320 - rand), KL.druk, 3, 9) + pijl(320 + rand + 34, yb(320 + rand + 34), 320 + rand, yb(320 + rand), KL.druk, 3, 9);
+    s += `<text x="${320 + rand + 42}" y="${yb(320 + rand + 34) - 6}" font-size="16" font-weight="700" fill="${KL.druk}" ${halo}>druk (ingedrukt)</text>`;
     s += pijl(320 - 8, ym + h / 2 + 14, 320 - 40, ym + h / 2 + 14, KL.trek, 3, 9) + pijl(320 + 8, ym + h / 2 + 14, 320 + 40, ym + h / 2 + 14, KL.trek, 3, 9);
     s += `<text x="${370}" y="${ym + h / 2 + 20}" font-size="16" font-weight="700" fill="${KL.trek}" ${halo}>trek (uitgerekt)</text>`;
     // last
-    const blok = Math.min(80, 56 + Math.sqrt(S.kg) * 0.5);
-    s += `<rect x="${320 - blok / 2}" y="${ym - h / 2 - 34 - blok}" width="${blok}" height="${blok}" rx="4" fill="#64748b"/><text x="320" y="${ym - h / 2 - 34 - blok / 2 + 6}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">${S.kg} kg</text>`;
+    s += `<rect x="${320 - blok / 2}" y="${ym - h / 2 - blok}" width="${blok}" height="${blok}" rx="4" fill="#64748b"/><text x="320" y="${ym - h / 2 - blok / 2 + 6}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">${S.kg} kg</text>`;
   }
   s += `<path d="M${x0} ${y0 + h / 2} L${x0 - 14} ${y0 + h / 2 + 24} L${x0 + 14} ${y0 + h / 2 + 24} Z" fill="#e2e8f0" stroke="${KL.inkt}" stroke-width="2"/><path d="M${x1} ${y0 + h / 2} L${x1 - 14} ${y0 + h / 2 + 24} L${x1 + 14} ${y0 + h / 2 + 24} Z" fill="#e2e8f0" stroke="${KL.inkt}" stroke-width="2"/>`;
   if (r.breekt) {
@@ -237,7 +263,9 @@ function frame(nu) {
   const dt = Math.min(64, nu - laatste) / 1000; laatste = nu;
   if (!gepauzeerd && !document.hidden) {
     klok += dt;
-    let opnieuw = laatsteRes && laatsteRes.res && !laatsteRes.res.stabiel && !RUSTIG;
+    let opnieuw = false;
+    if (zakSoort && zakDeel < 1 && S.scene !== 'balk') { zakDeel = Math.min(1, zakDeel + dt / 1.4); opnieuw = true; }
+    if (S.scene === 'balk' && balkNu !== null && balkNu !== balkDoel) { const v = balkDoel - balkNu; balkNu = Math.abs(v) < .3 ? balkDoel : balkNu + v * Math.min(1, dt * 7); opnieuw = true; }
     if (S.rijden) {
       S.pos += dt * 3; opnieuw = true;
       if (S.pos >= OVERSPANNING) { S.pos = OVERSPANNING; S.rijden = false; }
@@ -502,16 +530,16 @@ function renderResultaat() {
    ===================================================================== */
 const brug = (diag, ton = 20, pos = 12, mat = 'staal') => { zetScene('vakwerk', false); Object.assign(S, {diag, ton, pos, mat, getallen: true}); };
 const WALK = [
-  {t: '1. Trek en druk', p: 'Een kracht kan een voorwerp <b>uitrekken</b>: dat heet <b>trek</b>. Denk aan een touw of een kabel. Een kracht kan een voorwerp ook <b>indrukken</b>: dat heet <b>druk</b>. Denk aan een pilaar die een dak draagt. Bij de tuibrug trekken de kabels (blauw) en wordt de pyloon ingedrukt (rood).', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 20, pos: 8, getallen: true}); }},
-  {t: '2. Een balk buigt door', p: 'Leg je een last op een plank, dan buigt hij door. De <b>bovenkant</b> wordt korter: druk. De <b>onderkant</b> wordt langer: trek. In het midden zit een laag zonder trek of druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: false, kg: 100}); }},
-  {t: '3. Plat of op zijn kant', p: 'Dezelfde plank op zijn kant buigt veel minder door. Een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn balken in een huis hoog en smal.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: true, kg: 100}); }},
-  {t: '4. Beton en gewapend beton', p: '<b>Beton</b> kan veel druk aan, maar weinig trek. Een betonnen balk scheurt al snel aan de onderkant. Daarom legt men onderin <b>staven van staal</b>: dat is <b>gewapend beton</b>. Het staal neemt de trek op, het beton de druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'beton', opKant: false, kg: 60}); }},
-  {t: '5. Een vierkant klapt in', p: 'Maak je een frame van staven met scharnieren in de vorm van een <b>vierkant</b>, dan kan het scheef gaan staan. Geen enkele staaf wordt dan langer of korter. Het frame is niet stevig.', doe: () => brug('----', 10)},
-  {t: '6. Een driehoek is stevig', p: 'Zet je een schuine staaf in het vierkant, een <b>schoor</b>, dan maak je twee <b>driehoeken</b>. Een driehoek kan niet van vorm veranderen zonder dat een staaf langer of korter wordt. Daarom zie je driehoeken in bruggen, kranen, dakspanten en hoogspanningsmasten.', doe: () => brug(VAKWERKEN.pratt.diag)},
-  {t: '7. De vakwerkbrug', p: 'Een vakwerkbrug is een balk van driehoeken. Net als bij de plank wordt de <b>bovenrand</b> ingedrukt en de <b>onderrand</b> uitgerekt. Hoe zwaarder de last, hoe groter alle krachten. Een last in het midden geeft de grootste krachten.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12)},
-  {t: '8. De tuibrug', p: 'Bij een <b>tuibrug</b> hangt het dek aan kabels. Een kabel kan alleen trekken. De kabels hangen aan een hoge <b>pyloon</b>, die wordt ingedrukt. De schuine kabels trekken het dek ook naar de pyloon toe: het dek wordt ingedrukt.', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 30, pos: 4, getallen: true}); }},
-  {t: '9. Het juiste materiaal', p: 'Kies voor trek een materiaal dat sterk is op trek, zoals <b>staal</b>. Voor druk kun je ook <b>beton</b> of <b>baksteen</b> nemen. <b>Hout</b> is licht, isoleert goed en groeit na, maar is brandbaar. Lange staven op druk kunnen opzij uitbuigen: <b>knikken</b>.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12, 'hout')},
-  {t: '10. Ontwerpen', p: 'Een ontwerper kijkt eerst welke <b>lasten</b> er op een constructie komen. Daaruit volgen de krachten in elk onderdeel. Dan kiest hij een vorm en een materiaal. Hij let op <b>sterkte</b>, <b>dichtheid</b>, <b>prijs</b>, <b>uiterlijk</b>, <b>isolatie</b>, <b>brandbaarheid</b>, <b>duurzaamheid</b> en het <b>milieu</b>. En hij rekent met een ruime veiligheidsmarge.', doe: () => brug(VAKWERKEN.pratt.diag, 20, 12, 'staal')},
+  {id: 'br-trekdruk', t: '1. Trek en druk', p: 'Een kracht kan een voorwerp <b>uitrekken</b>: dat heet <b>trek</b>. Denk aan een touw of een kabel. Een kracht kan een voorwerp ook <b>indrukken</b>: dat heet <b>druk</b>. Denk aan een pilaar die een dak draagt. Bij de tuibrug trekken de kabels (blauw) en wordt de pyloon ingedrukt (rood).', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 20, pos: 8, getallen: true}); }},
+  {id: 'br-balk', t: '2. Een balk buigt door', p: 'Leg je een last op een plank, dan buigt hij door. De <b>bovenkant</b> wordt korter: druk. De <b>onderkant</b> wordt langer: trek. In het midden zit een laag zonder trek of druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: false, kg: 100}); }},
+  {id: 'br-kant', t: '3. Plat of op zijn kant', p: 'Dezelfde plank op zijn kant buigt veel minder door. Een balk die twee keer zo hoog is, is acht keer zo stijf. Daarom zijn balken in een huis hoog en smal.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'hout', opKant: true, kg: 100}); }},
+  {id: 'br-beton', t: '4. Beton en gewapend beton', p: '<b>Beton</b> kan veel druk aan, maar weinig trek. Een betonnen balk scheurt al snel aan de onderkant. Daarom legt men onderin <b>staven van staal</b>: dat is <b>gewapend beton</b>. Het staal neemt de trek op, het beton de druk.', doe: () => { zetScene('balk', false); Object.assign(S, {balkMat: 'beton', opKant: false, kg: 60}); }},
+  {id: 'br-vierkant', t: '5. Een vierkant klapt in', p: 'Maak je een frame van staven met scharnieren in de vorm van een <b>vierkant</b>, dan kan het scheef gaan staan. Geen enkele staaf wordt dan langer of korter. Het frame is niet stevig.', doe: () => brug('----', 10)},
+  {id: 'br-driehoek', t: '6. Een driehoek is stevig', p: 'Zet je een schuine staaf in het vierkant, een <b>schoor</b>, dan maak je twee <b>driehoeken</b>. Een driehoek kan niet van vorm veranderen zonder dat een staaf langer of korter wordt. Daarom zie je driehoeken in bruggen, kranen, dakspanten en hoogspanningsmasten.', doe: () => brug(VAKWERKEN.pratt.diag)},
+  {id: 'br-vakwerk', t: '7. De vakwerkbrug', p: 'Een vakwerkbrug is een balk van driehoeken. Net als bij de plank wordt de <b>bovenrand</b> ingedrukt en de <b>onderrand</b> uitgerekt. Hoe zwaarder de last, hoe groter alle krachten. Een last in het midden geeft de grootste krachten.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12)},
+  {id: 'br-tui', t: '8. De tuibrug', p: 'Bij een <b>tuibrug</b> hangt het dek aan kabels. Een kabel kan alleen trekken. De kabels hangen aan een hoge <b>pyloon</b>, die wordt ingedrukt. De schuine kabels trekken het dek ook naar de pyloon toe: het dek wordt ingedrukt.', doe: () => { zetScene('tui', false); Object.assign(S, {ton: 30, pos: 4, getallen: true}); }},
+  {id: 'br-materiaal', t: '9. Het juiste materiaal', p: 'Kies voor trek een materiaal dat sterk is op trek, zoals <b>staal</b>. Voor druk kun je ook <b>beton</b> of <b>baksteen</b> nemen. <b>Hout</b> is licht, isoleert goed en groeit na, maar is brandbaar. Lange staven op druk kunnen opzij uitbuigen: <b>knikken</b>.', doe: () => brug(VAKWERKEN.pratt.diag, 30, 12, 'hout')},
+  {id: 'br-ontwerp', t: '10. Ontwerpen', p: 'Een ontwerper kijkt eerst welke <b>lasten</b> er op een constructie komen. Daaruit volgen de krachten in elk onderdeel. Dan kiest hij een vorm en een materiaal. Hij let op <b>sterkte</b>, <b>dichtheid</b>, <b>prijs</b>, <b>uiterlijk</b>, <b>isolatie</b>, <b>brandbaarheid</b>, <b>duurzaamheid</b> en het <b>milieu</b>. En hij rekent met een ruime veiligheidsmarge.', doe: () => brug(VAKWERKEN.pratt.diag, 20, 12, 'staal')},
 ];
 let W = 0, speelUit = null;
 function renderUitleg() {
@@ -519,6 +547,7 @@ function renderUitleg() {
   $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    ${UitlegHulp.html(w.id, HULP, {titel: w.t.replace(/^\d+\. /, ''), laatste: W === WALK.length - 1})}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Trek of druk?</h2><div class="decide trekdruk"><div class="a"><b>Trek</b><br>uitgerekt · kabel, touw, onderrand van een brug</div><div class="b"><b>Druk</b><br>ingedrukt · pilaar, pyloon, bovenrand van een brug</div></div>
     <p class="small">Tip: denk de staaf weg. Gaan de uiteinden uit elkaar? Dan hield de staaf ze bij elkaar: trek. Gaan ze naar elkaar toe? Dan duwde de staaf ze uit elkaar: druk.</p></section>`;
@@ -526,8 +555,10 @@ function renderUitleg() {
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 7000); }; door(); };
+  UitlegHulp.koppel({gaNaar: id => { const i = WALK.findIndex(x => x.id === id); if (i >= 0) ga(i); }});
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
+document.addEventListener('click', e => { if (e.target.closest('.uh-knop')) clearTimeout(speelUit); });   // lezen gaat voor afspelen
 document.addEventListener('keydown', e => {
   if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav.tabs')) return;
   if (e.key === 'ArrowRight' && W < WALK.length - 1) $('#wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('#wvor').click();
@@ -539,8 +570,10 @@ document.addEventListener('keydown', e => {
 let qs = ''; try { qs = (new URLSearchParams(location.search).get('scene') || '').toLowerCase(); } catch (e) {}
 zetScene(['vakwerk', 'tui', 'balk'].includes(qs) ? qs : S.scene, false);
 const start = (location.hash || '').slice(1);
-const begin = ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
-if (begin === 'uitleg') WALK[0].doe();
+const vandaan = UitlegHulp.hervat(), terug = WALK.findIndex(x => x.id === vandaan);   // terug van een ander lab
+if (terug >= 0) W = terug;
+const begin = terug >= 0 ? 'uitleg' : ['oefen', 'vrij', 'uitleg'].includes(start) ? start : 'vrij';
+if (begin === 'uitleg') WALK[W].doe();
 kiesTab(begin);
 requestAnimationFrame(t => { laatste = t; frame(t); });
 

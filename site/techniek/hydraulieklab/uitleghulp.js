@@ -1,10 +1,12 @@
 // Hulpteksten bij Uitleg (issue #2276, ronde 7). Sleutel: de id van de stap in WALK in index.html.
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 export const HULP = {
   druk: {
     snap: `<p>Waar komt de oppervlakte vandaan? Een zuiger is rond. Je rekent met de <strong>straal</strong>: de helft van de diameter. Reken in centimeters, dan komt de druk uit in N/cm².</p>
+      <div data-uh-anim="hydr-cirkel"></div>
       <p>Neem een zuiger van 20 mm. De straal is 1 cm.</p>
       <p class="uh-som">A = π × 1 × 1 = 3,14 cm² &nbsp;·&nbsp; p = 314 : 3,14 = 100 N/cm² = 10 bar</p>`
   },
@@ -27,6 +29,7 @@ export const HULP = {
   overdrukventiel: { geen: 'Met de knoppen in deze stap zie je het ventiel dichtblijven en opengaan.' },
   'debiet-snelheid': {
     snap: `<p>De formule is kort, de eenheden zijn lastig. Zet alles eerst om naar cm en seconden. Neem 12 L/min en een zuiger van 40 cm².</p>
+      <div data-uh-anim="hydr-laag"></div>
       <ol><li>12 L is 12.000 cm³. Per seconde is dat 12.000 : 60 = 200 cm³.</li>
       <li>v = 200 : 40 = 5 cm/s.</li></ol>
       <p>Elke seconde komt er dus een laag olie van 5 cm onder de zuiger bij.</p>`

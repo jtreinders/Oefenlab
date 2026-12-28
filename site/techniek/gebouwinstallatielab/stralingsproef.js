@@ -64,6 +64,7 @@ export const stralingsproef = {
     R('wand','Temperatuur van de platen','°C',65,0,145),R('omgeving','Temperatuur van de omgeving','°C',20,0,45),
     R('area','Oppervlak per plaat','m²',.8,.1,3,.1)],
   overlays:['Twee oppervlakken','Vermogen tegen temperatuur'],
+  stapIds: ['str-materialen', 'str-kleur', 'str-netto'],
   steps:[
     ['Vergelijk materialen','Emissiviteit ε geeft aan hoeveel warmtestraling een voorwerp uitzendt ten opzichte van een zwarte straler op dezelfde temperatuur. Glanzend metaal kan in het thermisch infrarood veel minder sterk stralen dan matte lak.', .2],
     ['Zichtbare kleur en warmte','Witte en zwarte verf kunnen vergelijkbare thermische emissiviteiten hebben. De kleur die je ziet, beschrijft vooral zichtbaar licht. Gebruik bij een echt oppervlak data voor temperatuur en golflengtegebied.', .7],

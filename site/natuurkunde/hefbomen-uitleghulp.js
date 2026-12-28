@@ -1,6 +1,7 @@
 /* Hulpteksten bij Uitleg van Hefbomen en katrollen (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a). Eén hulpblok per onderwerp, in de volgorde
    van topics in bronnen/hefbomen/hefbomen-work/app.js. De vier zinnen in de tekening horen bij dat onderwerp en krijgen geen eigen knop.
    Spaarzaam: alleen bij een echt struikelpunt. De voorbeelden komen niet in Oefenen of bij de controlevraag voor. */
+import './hefbomen-hulpbeelden.js';
 import { maak, zet, INKT, VAK, BLAUW, GRIJS, WIT, BRUIN, f, nl, rij } from './hulpbeeld.js';
 const ROOD = '#c2410c', HOUT = '#e4c79a';
 const tafel = (x, b, y) => ['blok', x + b / 2, y + 7, { b, h: 14, k: HOUT, rond: 0 }];
@@ -61,7 +62,8 @@ export const HULP = {
   arm: { snap: `<p>De arm is de <b>kortste</b> afstand van D tot de werklijn. Maar hoe vind je die? Denk dat jij op D staat en dat de werklijn een straat is.</p><div data-uh-anim="hk-straat"></div>` },
   moment: { snap: `<p>Kracht en arm tellen <b>allebei</b>. Dat merk je aan een deur. Probeer het straks zelf eens.</p><div data-uh-anim="hk-deur"></div><p>Daarom zit een deurklink zo ver mogelijk van het scharnier.</p>` },
   evenwicht: {
-    snap: `<p>Vergelijk nooit alleen de krachten. Reken eerst aan elke kant <b>kracht × arm</b> uit. Een voorbeeld met een onbekende arm:</p><ol><li>Links: 300 N op 0,4 m. Dat is 300 × 0,4 = 120 N·m.</li><li>Rechts moet dus ook 120 N·m zijn.</li><li>Rechts werkt 150 N. De arm is 120 : 150 = 0,8 m.</li></ol>`,
+    snap: `<p>Vergelijk nooit alleen de krachten. Reken eerst aan elke kant <b>kracht × arm</b> uit. Een voorbeeld met een onbekende arm:</p><ol><li>Links: 300 N op 0,4 m. Dat is 300 × 0,4 = 120 N·m.</li><li>Rechts moet dus ook 120 N·m zijn.</li><li>Rechts werkt 150 N. De arm is 120 : 150 = 0,8 m.</li></ol>
+<div data-uh-anim="hk-arm"></div>`,
     voorkennis: [{ stap: 'moment', tekst: 'Moment en draairichting', waarom: 'Daar zie je waarom kracht én arm tellen.' }]
   },
   werktuigen: { snap: `<p>Tel niet de handvatten, maar de <b>losse delen</b>. Dat gaat zo:</p><div data-uh-anim="hk-tang"></div><p>Blijft er maar één stuk over? Dan is het een enkele hefboom, hoeveel kanten hij ook heeft.</p>` },

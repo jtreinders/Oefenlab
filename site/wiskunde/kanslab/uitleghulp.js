@@ -1,4 +1,4 @@
-/* Hulpteksten bij Uitleg van Kans (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijf animaties (../uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Kans (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met zes animaties (../uitlegbeeld.js).
    Stap-ID's: lessons in app.js. De voorbeelden komen niet in vragen.js voor (som 3, 3 personen, 3 rijen, 5 letters).
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
@@ -41,6 +41,13 @@
   /* Galtonbord met 3 rijen: naar vak 0 gaat één route, naar vak 1 gaan er drie. */
   const GA = { rijen: 3, vak1: ['RLL', 'LRL', 'LLR'] }; globalThis.KA_ROUTES = GA;
   GA.pad = r => { let k = 0; return [[180, 26], ...[...r].map((c, i) => { k += c === 'R'; return [180 + (2 * k - i - 1) * 34, 26 + (i + 1) * 44]; })]; };
+  /* 12 enveloppen, 3 met een prijs: wat gunstig is, hangt af van de vraag. */
+  zet('ka-enveloppen', maak({ naam: 'Twaalf enveloppen; eerst kleuren de drie met een prijs, daarna de negen zonder prijs', hoog: 206, scenes: [
+    ['Twaalf enveloppen. In drie ervan zit een prijs: de ster.', { p: 0, g: 0 }],
+    ['Vraag: hoe groot is de kans op een prijs? Dan zijn deze 3 gunstig: 3 van de 12.', { p: 1 }],
+    ['Vraag: hoe groot is de kans op géén prijs? Dan zijn juist de andere 9 gunstig: 9 van de 12.', { p: 0, g: 1 }]],
+  teken: s => rij(12, i => { const x = 34 + (i % 4) * 76, y = 14 + Math.floor(i / 4) * 52, prijs = [1, 6, 11].includes(i), o = prijs ? s.p : s.g; return R(x, y, 62, 40, { k: '#fff' }) + (o > 0 ? R(x, y, 62, 40, { k: 2, o }) : '') + lijnpad([[x, y], [x + 31, y + 22], [x + 62, y]], { d: 1.5 }) + (prijs ? T(x + 31, y + 36, '★', { m: 20, k: VAK }) : ''); }) + T(180, 194, s.p > .5 ? '3 van de 12' : s.g > .5 ? '9 van de 12' : '', { m: 20, k: BRUIN }) }));
+
   zet('ka-routes', maak({ naam: 'Een bord met drie rijen: één route naar het buitenste vak en drie routes naar het vak ernaast', hoog: 214, scenes: [
     ['Een klein bord met 3 rijen. Bij elke pin gaat het balletje links (L) of rechts (R).', {}],
     ['Naar vak 0 is er maar één route: L, L, L.', {}],
@@ -51,7 +58,7 @@
     'toeval': { geen: 'legt één woord uit, met een voorbeeld' }, 'uitkomst': { geen: BEELD },
     'theoretisch': {
       snap: `<p>Het woord <b>gunstig</b> is verwarrend. Het betekent niet dat je het leuk vindt. Het betekent: de uitkomsten die je <b>zoekt</b>.</p>
-<p class="uh-som">12 enveloppen, in 3 zit een prijs. Vraag je naar een prijs, dan zijn er 3 gunstig: 3/12 = 25%. Vraag je naar géén prijs, dan zijn er 9 gunstig: 9/12 = 75%.</p>`
+<p class="uh-som">12 enveloppen, in 3 zit een prijs. Vraag je naar een prijs, dan zijn er 3 gunstig: 3/12 = 25%. Vraag je naar géén prijs, dan zijn er 9 gunstig: 9/12 = 75%.</p>${anim('ka-enveloppen')}`
     },
     'experimenteel': { geen: BEELD }, 'relatief': { geen: 'de som staat voorgedaan bij het beeld' },
     'herhalingen': {

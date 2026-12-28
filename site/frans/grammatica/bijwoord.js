@@ -1,5 +1,8 @@
 // Lab "Bijwoord". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/bijwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Bijwoord',
   regels: {
     klinker: 'Het bijvoeglijk naamwoord eindigt op een <b>klinker</b>: zet er <b>-ment</b> achter: <i lang="fr">vrai → vraiment</i>.',
@@ -14,9 +17,9 @@ export default {
     stappen: ['Zegt het woord iets over een <b>werkwoord</b> of over een bijvoeglijk naamwoord? Dan heb je een bijwoord nodig.', 'Eindigt het bijvoeglijk naamwoord op een klinker? Zet er <b>-ment</b> achter.', 'Is het een langer woord op <b>-ent</b> of <b>-ant</b>? Dan wordt het <b>-emment</b> of <b>-amment</b>. Eindigt het op een andere medeklinker? Neem de vrouwelijke vorm en zet er <b>-ment</b> achter.'],
     letop: ['Een bijwoord verandert nooit: <i lang="fr">elles parlent lentement</i>.', 'Na <i lang="fr">être</i> komt meestal een bijvoeglijk naamwoord: <i lang="fr">il est lent</i>.', '<i lang="fr">-emment</i> en <i lang="fr">-amment</i> klinken hetzelfde.', 'Een paar bijwoorden krijgen een extra accent: <i lang="fr">énorme → énormément, précis → précisément</i>.', 'Een kort bijwoord staat meestal direct <b>achter de persoonsvorm</b>.'],
     voorbeelden: [
-      { zin: 'Le train roule [lentement].', tekst: '<i>Lent</i> → vrouwelijk <i>lente</i> → <b>lentement</b>.' },
-      { zin: 'Elle chante [bien].', tekst: '<i>Bon</i> wordt bij een werkwoord <b>bien</b>.' },
-      { zin: 'Il attend [patiemment].', tekst: '<i>Patient</i> eindigt op -ent: <b>patiemment</b>.' }
+      { id: 'vb-lentement', zin: 'Le train roule [lentement].', tekst: '<i>Lent</i> → vrouwelijk <i>lente</i> → <b>lentement</b>.' },
+      { id: 'vb-bien', zin: 'Elle chante [bien].', tekst: '<i>Bon</i> wordt bij een werkwoord <b>bien</b>.' },
+      { id: 'vb-patiemment', zin: 'Il attend [patiemment].', tekst: '<i>Patient</i> eindigt op -ent: <b>patiemment</b>.' }
     ]
   },
   stappen: [

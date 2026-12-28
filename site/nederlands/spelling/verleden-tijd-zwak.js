@@ -1,6 +1,9 @@
 // Lab "Verleden tijd: zwakke werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/verleden-tijd-zwak.js';
+
 export default {
+  hulp: HULP,
   titel: 'Verleden tijd: zwakke werkwoorden',
   regels: {
     te: 'Haal -en van het hele werkwoord af. De laatste letter zit in <b>’t ex-fokschaap</b> (t, x, f, k, s, ch, p). Enkelvoud: <b>ik-vorm + te</b>.',
@@ -15,11 +18,11 @@ export default {
     stappen: ['Neem het hele werkwoord en haal -en eraf: <i>werken → werk</i>, <i>leven → lev</i>.', 'Zit de laatste letter in ’t ex-fokschaap (t, x, f, k, s, ch, p)? Dan wordt het <b>-te</b>.', 'Zit de laatste letter er niet in? Dan wordt het <b>-de</b>.', 'Zet -te of -de achter de <b>ik-vorm</b>. Meervoud? Dan -ten of -den.'],
     letop: ['Kijk naar het hele werkwoord zonder -en, niet naar de ik-vorm: <i>leven → lev → leefde</i>, <i>verhuizen → verhuiz → verhuisde</i>.', 'Eindigt de ik-vorm al op een t of d? Dan krijg je twee keer die letter: <i>praatte</i>, <i>antwoordde</i>.', 'Dubbele medeklinkers: <i>vloggen → vlogg</i>. De g zit niet in ’t ex-fokschaap: <i>vlogde</i>.'],
     voorbeelden: [
-      { zin: 'Ik [werkte] in de tuin.', tekst: 'Werken → werk. De k zit in ’t ex-fokschaap. Ik-vorm + te: <b>werkte</b>.' },
-      { zin: 'Wij [speelden] een spel.', tekst: 'Spelen → spel. De l zit er niet in. Meervoud: ik-vorm + den: <b>speelden</b>.' },
-      { zin: 'Mijn opa [leefde] op een boerderij.', tekst: 'Leven → lev. De v zit er niet in. Dus <b>leefde</b>, ook al eindigt de ik-vorm <i>leef</i> op een f.' },
-      { zin: 'Zij [praatte] met de juf.', tekst: 'Praten → praat. De t zit erin. Ik-vorm + te: <b>praatte</b>, met twee t’s.' },
-      { zin: 'Hij [antwoordde] meteen.', tekst: 'Antwoorden → antwoord. De d zit er niet in. Ik-vorm + de: <b>antwoordde</b>, met twee d’s.' }
+      { id: 'vb-werkte', zin: 'Ik [werkte] in de tuin.', tekst: 'Werken → werk. De k zit in ’t ex-fokschaap. Ik-vorm + te: <b>werkte</b>.' },
+      { id: 'vb-speelden', zin: 'Wij [speelden] een spel.', tekst: 'Spelen → spel. De l zit er niet in. Meervoud: ik-vorm + den: <b>speelden</b>.' },
+      { id: 'vb-leefde', zin: 'Mijn opa [leefde] op een boerderij.', tekst: 'Leven → lev. De v zit er niet in. Dus <b>leefde</b>, ook al eindigt de ik-vorm <i>leef</i> op een f.' },
+      { id: 'vb-praatte', zin: 'Zij [praatte] met de juf.', tekst: 'Praten → praat. De t zit erin. Ik-vorm + te: <b>praatte</b>, met twee t’s.' },
+      { id: 'vb-antwoordde', zin: 'Hij [antwoordde] meteen.', tekst: 'Antwoorden → antwoord. De d zit er niet in. Ik-vorm + de: <b>antwoordde</b>, met twee d’s.' }
     ],
     boom
   },

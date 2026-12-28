@@ -99,6 +99,7 @@
 import {staartdeling, hapmethode, antwoordTekst, controleerInvoer, decimalenTotExact, leesGetal} from './staartdelen-kern.js';
 import {tekenSvg} from './staartdelen-beeld.js';
 import {rekenreeks} from './rekenreeks.js';
+import {HULP,staartStap} from './klassiek-uitleghulp.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -449,13 +450,14 @@ function walkVoor(sd){
 }
 function renderUitleg(){
   const [a,d,dec]=VOORBEELDEN[U],sd=staartdeling(a,d,dec),WALK=walkVoor(sd);W=Math.min(W,WALK.length-1);
-  const w=WALK[W];
+  const w=WALK[W],hulpId=staartStap(sd,W);
   zetBeeld(sd,w.toon,w.p);
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>
       <details class="info"><summary aria-label="Waarom werkt de staartdeling?"><span aria-hidden="true">?</span></summary><div><p>Elk cijfer van het deeltal heeft een plaatswaarde. Bij 1234 : 7 begin je met 12 honderdtallen. 7 past 1 keer: dat is 100 keer 7. De 5 honderdtallen die overblijven, zijn 50 tientallen. Met de 3 erbij heb je 53 tientallen. Zo werk je van groot naar klein.</p></div></details></div>
     <div class="wex" role="group" aria-label="Voorbeelden">${VOORBEELDEN.map(([a,d,dec,lab],i)=>`<button type="button" class="chipbtn" data-u="${i}" aria-pressed="${i===U}">${nl(a)} : ${d} <span class="small">${lab}</span></button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    ${hulpId?UitlegHulp.html(hulpId,HULP.staartdelen,{titel:w.t,laatste:W===WALK.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card"><h2>Stappenplan</h2><ol>
     <li>Schrijf de som op: deler / deeltal \\ uitkomst.</li>
@@ -475,12 +477,16 @@ function renderUitleg(){
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
   $('#left').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{stop();U=+b.dataset.u;W=0;renderUitleg();});
   $('#wspeel').onclick=()=>{ga(0);speel(()=>ga(W+1),()=>W>=WALK.length-1,3500);};
+  UitlegHulp.koppel();
+  $('#left').querySelectorAll('.uh-knop').forEach(b=>b.addEventListener('click',stop));
 }
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs,.uhulp'))return;
   if(e.key==='ArrowRight'&&!$('#wvol')?.disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor')?.disabled)$('#wvor').click();});
 
 /* Deeplink: staartdelen.html?tab=oefen|vrij|uitleg */
-const vraagTab=new URLSearchParams(location.search).get('tab');
+let vraagTab=new URLSearchParams(location.search).get('tab');
+/* Terug uit een ander lab via een link in de hulp: open Uitleg bij de eerste stap met die ID. */
+{const terug=UitlegHulp.hervat();if(terug)zoek:for(let u=0;u<VOORBEELDEN.length;u++){const sd=staartdeling(...VOORBEELDEN[u]);for(let w=0;w<=sd.stappen.length+1;w++)if(staartStap(sd,w)===terug){vraagTab='uitleg';U=u;W=w;break zoek;}}}
 if(['oefen','vrij','uitleg'].includes(vraagTab)){TAB=vraagTab;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
 render();
 </script>

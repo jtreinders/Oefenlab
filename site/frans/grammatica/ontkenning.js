@@ -1,5 +1,8 @@
 // Lab "Ontkenning: ne … pas". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/ontkenning.js';
+
 export default {
+  hulp: HULP,
   titel: 'Ontkenning: ne … pas',
   regels: {
     ne: 'Zet <b>ne</b> vóór het werkwoord en <b>pas</b> erachter.',
@@ -11,10 +14,10 @@ export default {
     stappen: ['Zoek het werkwoord met de persoonsvorm.', 'Zet <b>ne</b> ervoor.', 'Begint het werkwoord met een klinker of een stomme h? Maak van <i>ne</i>: <b>n\'</b>.', 'Zet <b>pas</b> direct achter het werkwoord.'],
     letop: ['<b>N\'</b> schrijf je vast aan het werkwoord: <i lang="fr">n\'aime, n\'est, n\'habite</i>.', 'Vergeet <b>ne</b> niet als je schrijft. In gesproken Frans hoor je het vaak niet.', 'Het onderwerp verandert niet: <i lang="fr">je <b>ne</b> suis <b>pas</b></i>, maar <i lang="fr">je <b>n\'</b>ai <b>pas</b></i>.', 'Na <b>pas</b> wordt <i lang="fr">un, une, des</i> (en <i lang="fr">du, de la</i>) gewoon <b>de</b>: <i lang="fr">j\'ai un chien → je n\'ai pas <b>de</b> chien</i>. Voor een klinker wordt het <b>d\'</b>: <i lang="fr">pas <b>d\'</b>amis</i>. Na <i lang="fr">être</i> blijft het lidwoord: <i lang="fr">ce n\'est pas <b>un</b> chien</i>.'],
     voorbeelden: [
-      { zin: 'Je [ne] parle [pas] anglais.', tekst: 'Het werkwoord is <i>parle</i>. <b>Ne</b> staat ervoor, <b>pas</b> erachter.' },
-      { zin: 'Nous [ne] sommes [pas] fatigués.', tekst: 'Het werkwoord is <i>sommes</i>. <b>Ne</b> en <b>pas</b> staan eromheen.' },
-      { zin: 'Tu [ne] fais [pas] tes devoirs?', tekst: 'Ook in een vraag staan <b>ne</b> en <b>pas</b> om het werkwoord.' },
-      { zin: 'Le bus [ne] passe [pas] ici.', tekst: 'Het werkwoord is <i>passe</i>. De bus komt hier niet langs.' }
+      { id: 'vb-ne', zin: 'Je [ne] parle [pas] anglais.', tekst: 'Het werkwoord is <i>parle</i>. <b>Ne</b> staat ervoor, <b>pas</b> erachter.' },
+      { id: 'vb-ne-2', zin: 'Nous [ne] sommes [pas] fatigués.', tekst: 'Het werkwoord is <i>sommes</i>. <b>Ne</b> en <b>pas</b> staan eromheen.' },
+      { id: 'vb-ne-3', zin: 'Tu [ne] fais [pas] tes devoirs?', tekst: 'Ook in een vraag staan <b>ne</b> en <b>pas</b> om het werkwoord.' },
+      { id: 'vb-ne-4', zin: 'Le bus [ne] passe [pas] ici.', tekst: 'Het werkwoord is <i>passe</i>. De bus komt hier niet langs.' }
     ]
   },
   stappen: [

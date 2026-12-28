@@ -135,6 +135,7 @@ details .theorie{padding-top:4px}
 .tekenvenster:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .beeld{position:relative;min-width:600px}
 .beeld.met-geo,#beeld.met-geo #veld{min-width:1040px}
+@media(min-width:900px){#beeld.uitleg-past,#beeld.uitleg-past #veld{min-width:0}}
 .mobieltip{margin:0;color:var(--muted);font-size:1rem}
 #keuzes{display:flex;flex-direction:column;gap:14px}
 .keuzegroep{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -205,7 +206,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 #km-vwo .f-water{fill:url(#km-water);fill-opacity:.38}
 #km-vwo .f-licht{fill:url(#km-licht)}
 </style>
-<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#tekenvenster" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
 
@@ -1270,6 +1271,8 @@ function focusBox(pts,m){
   var w=Math.min(F.w,Math.max(420,F.w*0.45,(x2-x1)+2*m,((y2-y1)+2*m)*asp)),h=w/asp,cx=(x1+x2)/2,cy=(y1+y2)/2;
   return{x:Math.max(F.x,Math.min(F.x+F.w-w,cx-w/2)),y:Math.max(F.y,Math.min(F.y+F.h-h,cy-h/2)),w:w,h:h};
 }
+/* De hele opstelling blijft in beeld: anders zijn bijvoorbeeld de krachtmeter en het statief afgesneden. */
+function sceneHoeken(){var b=$('scene').getBBox();return b.width?[{x:b.x,y:b.y},{x:b.x+b.width,y:b.y+b.height}]:[]}
 function zoom(pts,m){return function(kl){camNaar(focusBox(pts,m||110),1000,kl)}}
 function volleBox(){return metGeo()?{x:-140,y:TOP,w:1040,h:580-TOP}:{x:300,y:TOP,w:600,h:580-TOP}}
 /* Snijd lege ruimte boven de tekening weg: de bak schuift mee naar boven de tekening. */
@@ -1298,7 +1301,7 @@ function bouwStappen(){
     return st;
   }
   var naam=t.kracht.split(' op ')[0];naam=naam.charAt(0).toUpperCase()+naam.slice(1);
-  stap('Welke kracht teken je? De '+t.kracht+'.',na(zoom([p,tip],100),mk(p,46),wacht(600),schrijfF(naam)));
+  stap('Welke kracht teken je? De '+t.kracht+'.',na(function(kl){zoom([p,tip].concat(sceneHoeken()),24)(kl)},mk(p,46),wacht(600),schrijfF(naam)));
   stap('Zoek het aangrijpingspunt. '+t.puntHint,na(doe(function(){S.toonPunt=true;tekenPunt()}),mk(p,14),wacht(400),schrijfF('← aangrijpingspunt '+t.label,{x:p.x+24,y:p.y+8})));
   if(t.soort==='gegeven')stap('De kracht is gegeven: '+F+'.',schrijfF('F = '+F+' (gegeven)'));
   else{
@@ -1328,8 +1331,14 @@ function bouwSomStappen(){
   stap('De resultante is ongeveer '+nl(t.mm/10,1)+' cm lang. Reken om met de krachtenschaal.',na(stapLengte(t.mm),schrijfF('Fres ≈ '+nl(t.F,1)+' N'),doe(function(){$('somKracht').value=nl(t.F,t.som.schuin?1:2)})));
   return st;
 }
+/* Past de tekening niet, zoals op een telefoon? Schuif dan bij elke stap naar het voorwerp met de kracht. */
+function toonPunt(){
+  var v=$('tekenvenster');if(!S.taak||!S.taak.punt||v.scrollWidth<=v.clientWidth+2)return;
+  v.scrollLeft=(S.taak.punt.x-svg.viewBox.baseVal.x)*svg.getScreenCTM().a-v.clientWidth/2;
+}
 function volgendeStap(){
   var d=S.demo;if(!d||d.bezig)return;
+  toonPunt();
   var s=d.st[d.i],li=document.createElement('li');li.textContent=s.tekst;$('stappenlijst').appendChild(li);wisMarkering();ondertitel(s.tekst);
   d.bezig=true;$('doevoor').disabled=true;
   s.doe(function(){
@@ -1386,6 +1395,7 @@ function zetModus(m,metHash){
   S.modus=m;GEN++;S.demo=null;
   [].forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));b.tabIndex=b.dataset.m===m?0:-1});
   var oef=m==='oefenen',uit=m==='uitleg',vrij=m==='vrij';
+  $('beeld').classList.toggle('uitleg-past',uit);
   $('niveaus').hidden=!oef;$('blokUitleg').hidden=!uit;$('blokVrij').hidden=!vrij;
   ['kop','tekst','opdracht','gegevens','knoppen','feedback'].forEach(function(id){$(id).hidden=vrij});
   ['tip','controleer','volgende','opnieuw','score'].forEach(function(id){$(id).hidden=!oef});

@@ -110,12 +110,12 @@ export const WERKEN = [
 
 // Uitleg: [titel, tekst, gemarkeerde stromingen]
 export const VERHAAL = [
-  ['Van voordragen naar lezen', 'In de <b>middeleeuwen</b> kunnen weinig mensen lezen. Verhalen worden voorgedragen. Ze gaan over ridders, liefde en slimme dieren.', ['me']],
-  ['De mens centraal', 'In de <b>renaissance</b> maakt de boekdrukkunst boeken goedkoper. Schrijvers kijken naar de oude Grieken en Romeinen, en naar zichzelf. Het Frans krijgt aanzien.', ['re']],
-  ['Regels en de koning', 'Lodewijk XIV wil orde, ook in de kunst. Het <b>classicisme</b> heeft strenge regels. Kritiek mag alleen verpakt, bijvoorbeeld in een fabel.', ['cl']],
-  ['Eerst het verstand, dan het gevoel', 'De <b>verlichting</b> vertrouwt op het verstand en vecht tegen onrecht. De <b>romantiek</b> reageert daarop: nu gaat het gevoel voor.', ['lu', 'ro']],
-  ['De werkelijkheid of de droom', 'Na 1850 kiest het <b>realisme</b> juist weer voor de echte wereld. Het <b>symbolisme</b> vindt dat te plat en zoekt sfeer en klank. Ze bestaan naast elkaar.', ['ra', 'sy']],
-  ['Oorlog verandert alles', 'De Eerste Wereldoorlog laat zien wat “verstandige” landen kunnen aanrichten. <b>Dada en surrealisme</b> kiezen droom en toeval. Het <b>modernisme</b> duikt in iemands herinnering. De <b>négritude</b> keert zich tegen het kolonialisme.', ['da', 'mo']],
-  ['Vrij, maar waarvoor?', 'Na de Duitse bezetting vraagt het <b>existentialisme</b>: wat doe je met je vrijheid? Tegelijk vraagt de <b>nouveau roman</b>: heeft een roman wel een verhaal nodig?', ['ex', 'nr']],
-  ['Veel waarheden, veel stemmen', 'Het <b>postmodernisme</b> gelooft niet in één waarheid. De <b>hedendaagse literatuur</b> gaat vaak over echte levens, met stemmen die eerder weinig gehoord werden.', ['pm', 'he']]
+  ['Van voordragen naar lezen', 'In de <b>middeleeuwen</b> kunnen weinig mensen lezen. Verhalen worden voorgedragen. Ze gaan over ridders, liefde en slimme dieren.', ['me'], 'fl-voordragen'],
+  ['De mens centraal', 'In de <b>renaissance</b> maakt de boekdrukkunst boeken goedkoper. Schrijvers kijken naar de oude Grieken en Romeinen, en naar zichzelf. Het Frans krijgt aanzien.', ['re'], 'fl-mens'],
+  ['Regels en de koning', 'Lodewijk XIV wil orde, ook in de kunst. Het <b>classicisme</b> heeft strenge regels. Kritiek mag alleen verpakt, bijvoorbeeld in een fabel.', ['cl'], 'fl-regels'],
+  ['Eerst het verstand, dan het gevoel', 'De <b>verlichting</b> vertrouwt op het verstand en vecht tegen onrecht. De <b>romantiek</b> reageert daarop: nu gaat het gevoel voor.', ['lu', 'ro'], 'fl-gevoel'],
+  ['De werkelijkheid of de droom', 'Na 1850 kiest het <b>realisme</b> juist weer voor de echte wereld. Het <b>symbolisme</b> vindt dat te plat en zoekt sfeer en klank. Ze bestaan naast elkaar.', ['ra', 'sy'], 'fl-werkelijkheid'],
+  ['Oorlog verandert alles', 'De Eerste Wereldoorlog laat zien wat “verstandige” landen kunnen aanrichten. <b>Dada en surrealisme</b> kiezen droom en toeval. Het <b>modernisme</b> duikt in iemands herinnering. De <b>négritude</b> keert zich tegen het kolonialisme.', ['da', 'mo'], 'fl-oorlog'],
+  ['Vrij, maar waarvoor?', 'Na de Duitse bezetting vraagt het <b>existentialisme</b>: wat doe je met je vrijheid? Tegelijk vraagt de <b>nouveau roman</b>: heeft een roman wel een verhaal nodig?', ['ex', 'nr'], 'fl-vrij'],
+  ['Veel waarheden, veel stemmen', 'Het <b>postmodernisme</b> gelooft niet in één waarheid. De <b>hedendaagse literatuur</b> gaat vaak over echte levens, met stemmen die eerder weinig gehoord werden.', ['pm', 'he'], 'fl-stemmen']
 ];

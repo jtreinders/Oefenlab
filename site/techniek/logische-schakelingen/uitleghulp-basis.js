@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 // De getallen worden nagerekend in bronnen/tests/uitleghulp-techniek-ronde-10.test.mjs.
 import './uitleganimaties.js';
+import './hulpanimaties.js';
 
 /* Niveau 1 · Systeembord */
 export const HULP1 = {
@@ -68,6 +69,7 @@ export const HULP2 = {
   },
   'ba-opteller': {
     snap: `<p>De carry is het onthouden dat je kent van optellen onder elkaar. Gewoon: 5 + 8 = 13, schrijf 3 op en onthoud 1. Binair is 1 + 1 = 10: schrijf 0 op en onthoud 1.</p>
+      <div data-uh-anim="log-onthouden"></div>
       <p>Tel 0110 (6) en 0111 (7) op, van rechts naar links:</p>
       <div class="tabelvak"><table><thead><tr><th>Kolom</th><th>A</th><th>B</th><th>Cᵢₙ</th><th>S</th><th>Cᵤᵢₜ</th></tr></thead><tbody>
       <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>

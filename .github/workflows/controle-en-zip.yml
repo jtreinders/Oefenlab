@@ -84,6 +84,7 @@ jobs:
           python3 bronnen/tests/crawler-diagnose.py
           python3 bronnen/tests/browserselectie.py
           python3 -m unittest discover -s tests/logboek
+          python3 bronnen/gedichtenlab/bouw_rijm.py --check
 
   publicatietests:
     needs: controle

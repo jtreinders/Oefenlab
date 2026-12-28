@@ -5,6 +5,8 @@ import { oefenmodules, naarLab } from './oefenmodel.js';
 import { paintScene, paintGraph, graphData, graphLegend } from './visuals.js';
 import { phaseInstant } from './model.js';
 import { readings } from './metingen.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = id => document.getElementById(id);
 const modes = ['vrij', 'uitleg', 'oefenen'];
@@ -86,6 +88,7 @@ function renderLesson() {
       <h3>${steps[step][0]}</h3><p>${steps[step][1]}</p>
       ${hasDay() ? `<p>Kwartier vanaf ${timeLabel(lessonSettings().time, id === 'netcongestie' ? 12 : 0)}.</p>` : ''}
     </div>
+    ${UitlegHulp.html(steps[step][3], HULP, { titel: steps[step][0], laatste: step === steps.length - 1 })}
     <div class="net-actions">
       <button class="btn sec" data-move="-1" ${step === 0 ? 'disabled' : ''}>← Vorige</button>
       <button class="btn" data-move="1" ${step === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>
@@ -93,6 +96,22 @@ function renderLesson() {
     </div>
   </article><article class="card"><h2>Meetwaarden</h2><dl class="net-measures"></dl></article>
   <article class="card"><h2>Rekenregels</h2><ul>${module().formulas.map(rule => `<li>${rule}</li>`).join('')}</ul></article></div>`;
+  UitlegHulp.koppel({ gaNaar: gaNaarStap });
+}
+
+/* Naar een uitlegstap springen: vanuit een hulptekst, of terug uit een ander lab. */
+function zoekStap(doel) {
+  for (const [naam, m] of Object.entries(modules)) for (const [e, [, steps]] of m.examples.entries()) {
+    const s = steps.findIndex(step => step[3] === doel);
+    if (s >= 0) return { naam, e, s };
+  }
+}
+function gaNaarStap(doel) {
+  const plek = zoekStap(doel);
+  if (!plek) return;
+  Object.assign(states[plek.naam], { example: plek.e, step: plek.s });
+  show(plek.naam, 'uitleg');
+  $('uitleg').querySelector('.net-step-text').focus();
 }
 
 // ---------- Oefenen op het model (gedeelde techniekmotor, zie ../../techniek/oefenen/LEESMIJ.md) ----------
@@ -168,7 +187,8 @@ function updateModel() {
   }
   $('scene-caption').textContent = module().caption;
   $('scene-key').textContent = id === 'transformator' ? '● Lading · gestreepte lijn = flux · 1 lus = 50 windingen' :
-    id === 'driefasen' ? 'L1, L2, L3 = fasen' :
+    id === 'transport' ? '» Energie · ● elektronen · rood = warmte' :
+    id === 'driefasen' ? 'L1, L2, L3 = fasen · zwarte pijl = stroom in de tak' :
     id === 'faseverschil' ? 'Oranje: U · Blauw gestreept: I' :
     id === 'arbeidsfactor' ? 'Oranje: P · Blauw: Q en stroompijlen · Groen gestreept: S' :
     id === 'harmonischen' ? 'Oranje: grondgolf · Blauw: hogere harmonischen' : '» Richting van energieoverdracht';
@@ -345,7 +365,7 @@ $('uitleg').addEventListener('click', event => {
       }, 5000);
     }
     lessonStep('#auto-lesson');
-  }
+  } else if (wasPlaying) $('auto-lesson').textContent = 'Speel alles af'; // een hulpknop stopt het afspelen
 });
 $('uitleg').addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -365,5 +385,7 @@ $('oefenen').addEventListener('change', event => {
 });
 
 if (matchMedia('(max-width: 879px)').matches) $('chart-panel').open = false;
+const terugBij = zoekStap(UitlegHulp.hervat());
+if (terugBij) { id = terugBij.naam; mode = 'uitleg'; Object.assign(states[id], { example: terugBij.e, step: terugBij.s }); }
 show(id, mode, true);
 document.fonts.ready.then(() => draw());

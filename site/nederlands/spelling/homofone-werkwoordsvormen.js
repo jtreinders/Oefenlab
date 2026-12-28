@@ -1,6 +1,9 @@
 // Lab "Homofone werkwoordsvormen" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/homofone-werkwoordsvormen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Homofone werkwoordsvormen',
   regels: {
     'pv-tt': 'Het is de <b>persoonsvorm</b> in de tegenwoordige tijd (tijdproef). Onderwerp enkelvoud: <b>ik-vorm + t</b>: het gebeurt, hij beantwoordt, zij verhuist.',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Zoek de persoonsvorm met de tijdproef.', 'Is het twijfelwoord de persoonsvorm? Gebruik het schema: tegenwoordige tijd → ik-vorm (+ t), verleden tijd → ’t ex-fokschaap.', 'Is het geen persoonsvorm, maar staat het bij hebben, zijn of worden? Dan is het een voltooid deelwoord. Doe de verlengproef: de gebeurde zaak → gebeurd.', 'Verleden tijd: let op enkelvoud (-te/-de) of meervoud (-ten/-den).'],
     letop: ['Werkwoorden met be-, ge-, her-, ont- of ver- hebben geen extra ge- in het voltooid deelwoord. Daarom lijken pv en vd zo op elkaar: <i>het gebeurt</i> (pv) – <i>het is gebeurd</i> (vd).', 'Eindigt de ik-vorm op d of t? Dan krijg je in de verleden tijd dd of tt: <i>antwoordde, landde, wachtte</i>.', 'Het meervoud eindigt op -n, ook al hoor je die vaak niet: <i>wij wachtten</i>.'],
     voorbeelden: [
-      { zin: 'Wat [gebeurt] er op het plein?', tekst: 'Tijdproef: <i>Wat gebeurde er?</i> Het verandert: het is de persoonsvorm. Onderwerp <i>wat</i>: ik-vorm + t: <b>gebeurt</b>.' },
-      { zin: 'Er is iets raars [gebeurd].', tekst: 'Persoonsvorm is <i>is</i>. Het twijfelwoord hoort bij <i>is</i>: voltooid deelwoord. Verleng: de gebeurde zaak. Dus <b>gebeurd</b>.' },
-      { zin: 'Zij [verhuist] volgende maand.', tekst: 'Persoonsvorm, tegenwoordige tijd, onderwerp <i>zij</i>: ik-vorm verhuis + t: <b>verhuist</b>.' },
-      { zin: 'Wij [wachtten] lang op de bus.', tekst: 'Verleden tijd, meervoud. Wacht + ten: <b>wachtten</b>.' }
+      { id: 'vb-gebeurt', zin: 'Wat [gebeurt] er op het plein?', tekst: 'Tijdproef: <i>Wat gebeurde er?</i> Het verandert: het is de persoonsvorm. Onderwerp <i>wat</i>: ik-vorm + t: <b>gebeurt</b>.' },
+      { id: 'vb-gebeurd', zin: 'Er is iets raars [gebeurd].', tekst: 'Persoonsvorm is <i>is</i>. Het twijfelwoord hoort bij <i>is</i>: voltooid deelwoord. Verleng: de gebeurde zaak. Dus <b>gebeurd</b>.' },
+      { id: 'vb-verhuist', zin: 'Zij [verhuist] volgende maand.', tekst: 'Persoonsvorm, tegenwoordige tijd, onderwerp <i>zij</i>: ik-vorm verhuis + t: <b>verhuist</b>.' },
+      { id: 'vb-wachtten', zin: 'Wij [wachtten] lang op de bus.', tekst: 'Verleden tijd, meervoud. Wacht + ten: <b>wachtten</b>.' }
     ],
     boom
   },

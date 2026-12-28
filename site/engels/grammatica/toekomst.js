@@ -1,5 +1,8 @@
 // Lab "Toekomst: will en going to". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/toekomst.js';
+
 export default {
+  hulp: HULP,
   titel: 'Toekomst: will en going to',
   regels: {
     will: '<b>Will</b> + het hele werkwoord. <i>Will</i> is voor alle personen gelijk: <i lang="en">I will help, she will help</i>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Kies will of going to (in dit lab staat erbij welke).', 'Bij going to: kies <b>am</b>, <b>is</b> of <b>are</b> bij het onderwerp.', 'Zet het hele werkwoord erachter, zonder -s of -ing.'],
     letop: ['Na <i>will</i> nooit <i>to</i>: <i lang="en">I will go</i>, niet <i>I will to go</i>.', 'Kort mag ook: <i lang="en">I\'ll, she\'ll, we\'ll</i>.', 'Ontkenning van will: <i lang="en">won\'t</i> (will not).'],
     voorbeelden: [
-      { zin: 'I [will] help you.', tekst: '<b>Will</b> + help. Voor alle personen gelijk.' },
-      { zin: 'She [is] [going] [to] visit her aunt.', tekst: 'Bij <b>she</b>: <b>is going to</b> + visit.' },
-      { zin: 'We [are] [going] [to] play tennis.', tekst: 'Bij <b>we</b>: <b>are going to</b> + play.' }
+      { id: 'vb-will', zin: 'I [will] help you.', tekst: '<b>Will</b> + help. Voor alle personen gelijk.' },
+      { id: 'vb-is', zin: 'She [is] [going] [to] visit her aunt.', tekst: 'Bij <b>she</b>: <b>is going to</b> + visit.' },
+      { id: 'vb-are', zin: 'We [are] [going] [to] play tennis.', tekst: 'Bij <b>we</b>: <b>are going to</b> + play.' }
     ]
   },
   stappen: [

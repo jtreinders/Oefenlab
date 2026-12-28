@@ -1,6 +1,7 @@
 import { berekenBanen, namen } from './banen.js';
 import { H0, C, kosmologie } from './kosmologie.js';
 import { tekenBanen, grafiek, spectrum } from './kosmische-beelden.js';
+import { maakUitdijing } from './uitdijing.js';
 import { maakKosmischeWerkvormen } from './kosmische-werkvormen.js';
 
 const $ = id => document.getElementById('kos-'+id);
@@ -39,6 +40,7 @@ function prepareCatalog() {
  }
  return opening;
 }
+const tidalCaption='Buitenste sterren bewegen anders dan de kern. Bekijk de uitgerekte stromen.';
 function prepareEncounter() {
  if (encounter || encounterLoading) return;
  $('banen-caption').textContent='De banen van de teststerren worden berekend…';
@@ -47,7 +49,10 @@ function prepareEncounter() {
    encounter=event.data;
    encounterLoading.terminate();
    encounterLoading=null;
-   if (getijden()) draw();
+   if (getijden()) {
+     $('banen-caption').textContent=tidalCaption;
+     draw();
+   }
  };
  encounterLoading.onerror=()=>{
    encounterLoading.terminate();
@@ -107,6 +112,7 @@ const timelinePoints=Array.from({length:161},(_,i)=>{
  return [snapshot.ageThen,snapshot.a];
 });
 
+const uitdijing=maakUitdijing({canvas:$('uitdijing'),knop:$('uitdijing-speel'),schuif:$('uitdijing-reis'),uitleg:$('uitdijing-tekst'),getal:decimal});
 function drawDistant() {
  const timeline=look.value==='tijdlijn', epoch=$('epoch').value;
  const z=timeline && epoch!=='eigen' ? Number(epoch) : Math.expm1(Number(zRange.value));
@@ -133,6 +139,7 @@ function drawDistant() {
    'Ver weg liggen spectraallijnen op langere golflengtes. Verander z en vergelijk de tijden en afstanden.';
  $('spectrum-tekst').textContent='Blauw: uitgezonden golf van 500 nm. Rood: ontvangen golf van '+decimal(500*(1+z),1)+' nm.';
  spectrum($('spectrum'),model.a);
+ uitdijing.zet(z);
  const graph=$('ver-grafiek');
  if (timeline) {
    graph.setAttribute('aria-label','Schaalfactor tegen leeftijd van het heelal');
@@ -164,6 +171,7 @@ function draw() {
  else drawDistant();
 }
 function pause() {
+ uitdijing.pauze();
  playing=false;
  cancelAnimationFrame(animation);
  $('speel').textContent='Start tijd';
@@ -171,7 +179,7 @@ function pause() {
 }
 function advance(now) {
  if (!playing) return;
- t=Math.min(Number(tRange.max),t+Math.min(.06,(now-previous)/1000)*Number($('tempo').value));
+ t=Math.min(Number(tRange.max),t+Math.max(0,Math.min(.06,(now-previous)/1000))*Number($('tempo').value));
  previous=now;
  tRange.value=t;
  drawLocal();
@@ -190,7 +198,7 @@ function experiment() {
  $('epoch-wrap').hidden=scene!=='tijdlijn';
  $('banen').setAttribute('aria-label',descriptor());
  $('banen-caption').textContent=tidal ?
-   'Buitenste sterren bewegen anders dan de kern. Bekijk de uitgerekte stromen.' :
+   tidalCaption :
    'Volle lijnen: gekozen banen. Streepjes: vergelijkingsbanen. Pijlen: snelheidsrichting. 1 kpc ≈ 3262 lichtjaar.';
  $('lokale-titel').textContent=tidal?'Getijdenstaarten':'Toekomst van de Lokale Groep';
  $('lokale-tip').textContent=tidal ?
