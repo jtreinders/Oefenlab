@@ -7,7 +7,7 @@
      import {startLab} from '../../gedeeld/stappenlab.js';
      startLab({
        app: 'naam',                    // voorvoegsel in localStorage
-       kern: K,                        // NIVEAUS, vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
+       kern: K,                        // NIVEAUS (van laag naar hoog, met extra: zie niveau.js), vanaf, levelsVoor(niv), maakVraag(level,niv), komma, leesGetal, kloptStap(stap,getal,niv), puntAanwijzing
        walk: WALK,                     // [{id, t, p, b: beeld, min?, voor?: [niveaus]}]; p mag een functie van het niveau zijn
        hulp: HULP,                     // teksten voor gedeeld/uitleghulp.js
        teken: (B, niv) => ({vast, los, label, legenda, eind}),   // los(t) is optioneel: de bewegende laag, t in seconden; eind = tijd van de eindstand bij een stil beeld
@@ -28,6 +28,7 @@
    'getal' (vraag, antwoord, eenheid, rel, fouten: [[waarde, tekst]]), met hint en toon (wat het beeld na deze stap laat zien).
    Het beeld krijgt open: true zolang de vraag loopt; teken() laat dan niet zien wat de leerling nog moet vinden. */
 import './uitleghulp.js';
+import './niveau.js';
 import {metIndex} from './letterindex.js';
 
 const RONDE = 6, BEHEERST = 5, HULPSTAND = ['full', 'medium', 'none'], HULPNAAM = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
@@ -41,8 +42,8 @@ export function startLab(o) {
   const bewaar = (k, v) => { try { localStorage.setItem(o.app + '-' + k, JSON.stringify(v)); } catch (e) { /* zonder opslag werkt het lab ook */ } };
   const MINDER = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const schrijf = t => metIndex(o.schrijf ? o.schrijf(t, NIV) : t);
-  let NIV = K.NIVEAUS.some(n => n.id === zoek.get('niveau')) ? zoek.get('niveau') : lees('niveau', o.niveau || 'gt');
-  if (!K.NIVEAUS.some(n => n.id === NIV)) NIV = K.NIVEAUS[0].id;
+  const {Niveau} = window;
+  let NIV = Niveau.start(K.NIVEAUS, lees('niveau', null));
 
   /* ---------- beeld: een vaste laag en een bewegende laag ---------- */
   let PAUZE = MINDER || lees('pauze', false), klok = 0, vorig = null, los = null, scene = null;
@@ -77,8 +78,9 @@ export function startLab(o) {
     const i = tabs.findIndex(b => b.dataset.tab === TAB), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
   });
   $('#niv').innerHTML = K.NIVEAUS.map(n => `<button type="button" data-n="${n.id}">${n.naam}</button>`).join('');
-  const nivKnoppen = () => document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === NIV)));
-  document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { clearTimeout(SPEEL); NIV = b.dataset.n; bewaar('niveau', NIV); nivKnoppen(); R = Q = null; WS = 0; render(); });
+  if (K.NIVEAUS.length < 2) $('#niv').closest('.nivwrap').hidden = true;   // één niveau: niets te kiezen
+  const nivKnoppen = () => { document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === NIV))); Niveau.regel(K.NIVEAUS, NIV); };
+  document.querySelectorAll('#niv button').forEach(b => b.onclick = () => { clearTimeout(SPEEL); NIV = b.dataset.n; bewaar('niveau', NIV); Niveau.bewaar(K.NIVEAUS, NIV); nivKnoppen(); R = Q = null; WS = 0; render(); });
   function render() {
     document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
     document.body.classList.toggle('vrij-actief', TAB === 'vrij');
@@ -87,7 +89,7 @@ export function startLab(o) {
   }
 
   /* ---------- Vrij proberen ---------- */
-  const past = x => (!x.min || K.vanaf(NIV, x.min)) && (!x.voor || x.voor.includes(NIV));
+  const pastOp = (x, niv) => (!x.min || K.vanaf(niv, x.min)) && (!x.voor || x.voor.includes(niv)), past = x => pastOp(x, NIV);
   let V = {...o.vrij.begin, ...lees('vrij', {})};
   if (o.vrij.scenes.some(s => s.id === zoek.get('scene'))) V.scene = zoek.get('scene');
   const sceneNu = () => { const zicht = o.vrij.scenes.filter(past), s = zicht.find(x => x.id === V.scene) || zicht[0]; V.scene = s.id; return s; };
@@ -139,7 +141,7 @@ export function startLab(o) {
     const L = walk(); if (WS >= L.length) WS = 0; const w = L[WS];
     links.innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
       <div class="wprog">Stap ${WS + 1} van ${L.length}<span class="wdots">${L.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === WS ? 'aria-current="step"' : ''} class="${i < WS ? 'done' : ''} ${i === WS ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
-      <div class="wstep" aria-live="polite"><h3>${WS + 1}. ${schrijf(w.t)}</h3><p>${tekstVan(w)}</p></div>
+      <div class="wstep" aria-live="polite"><h3>${WS + 1}. ${schrijf(w.t)}${Niveau.label(K.NIVEAUS, NIV, n => pastOp(w, n))}</h3><p>${tekstVan(w)}</p></div>
       ${schrijf(window.UitlegHulp.html(w.id, o.hulp, {titel: w.t, laatste: WS === L.length - 1}))}
       <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>${o.naslag ? o.naslag(NIV) : ''}`;
     const ga = i => { clearTimeout(SPEEL); WS = i; renderUitleg(); };
@@ -159,6 +161,7 @@ export function startLab(o) {
   /* ---------- Oefenen ---------- */
   let PROG = lees('voortgang', {}), R = null, Q = null;
   const sleutel = id => NIV + ':' + id;
+  for (const n of K.NIVEAUS) for (const oud of n.ook || []) for (const k in PROG) if (k.startsWith(oud + ':')) PROG[n.id + k.slice(oud.length)] ??= PROG[k];   // samengevoegd niveau: voortgang blijft
   function renderOefen() {
     if (R?.klaar) return renderResultaat();
     if (Q) { zetBeeld(vraagBeeld()); bijschrift(T(Q.groot || Q.tag), T(Q.prompt)); return renderVraag(); }
@@ -167,7 +170,7 @@ export function startLab(o) {
     links.innerHTML = `<section class="card"><h2>Leerpad</h2>
       <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
       <ol class="path">${LV.map((l, i) => { const p = PROG[sleutel(l.id)] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === volgende ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : i + 1}</span>
-        <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${schrijf(l.ex)}</span></div>
+        <div class="lvtxt"><strong>${l.titel}${Niveau.label(K.NIVEAUS, NIV, n => K.levelsVoor(n).some(x => x.id === l.id))}</strong><span class="small">${l.desc}</span><span class="ex">${schrijf(l.ex)}</span></div>
         <div class="lvact"><button type="button" class="btn ${l === volgende ? '' : 'sec'}" data-start="${l.id}" aria-label="Start ${esc(l.titel)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${RONDE}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
       <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
     links.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { R = {level: b.dataset.start, i: 0, goed: 0, fout: 0, hints: 0, stand: 'full', reeks: 0, res: [], gezien: new Set()}; $('#score').textContent = ''; nieuweVraag(); });

@@ -46,6 +46,11 @@ nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--v
 .leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
 .leren-link:hover{border-color:var(--vak)}
 .nivwrap{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.nivwrap[hidden]{display:none}
+/* Eén regel onder de kop: wat er op dit niveau bij komt; en het label bij een stap of oefening (gedeeld/niveau.js) */
+.nivextra{margin:0 0 14px;padding:8px 14px;border-left:4px solid var(--vak);background:var(--vak-soft);border-radius:6px;font-size:.95rem;max-width:none}
+.nivextra[hidden]{display:none}
+.nivlabel{display:inline-block;margin-left:6px;padding:1px 9px;border:2px solid var(--vak);border-radius:99px;background:var(--card);color:var(--vak);font:700 .8rem/1.5 "Atkinson Hyperlegible",sans-serif;vertical-align:middle;white-space:nowrap}
 
 .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
 .left{min-width:0;display:grid;gap:14px}

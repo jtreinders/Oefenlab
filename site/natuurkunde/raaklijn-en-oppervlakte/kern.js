@@ -4,7 +4,7 @@
 import {komma, kies, keuze, getal} from '../../gedeeld/vraagbouw.js';
 export {leesGetal, puntAanwijzing} from '../../gedeeld/nakijken.js';
 export {komma, kloptStap} from '../../gedeeld/vraagbouw.js';
-export const NIVEAUS = [{id: 'havo', naam: 'havo'}, {id: 'vwo', naam: 'vwo'}];
+export const NIVEAUS = [{id: 'havo', naam: 'havo/vwo', ook: ['vwo']}];
 export const vanaf = (nv, min) => nv === 'vwo' || min !== 'vwo';
 const k = komma, min = x => k(x).replace('-', '−');
 
