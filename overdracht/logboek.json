@@ -14183,6 +14183,27 @@
     ]
   },
   {
+    "id": "elektrische-velden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Elektrische velden",
+    "omschrijving": "Nieuw bij natuurkunde: Elektrische velden. Wrijf een ballon op, laat ladingen elkaar aantrekken of afstoten en bekijk hoe een elektron in een veld versnelt. Klas 3 havo/vwo begint bij statische elektriciteit; vwo bovenbouw rekent ook aan velden. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektrische-velden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2694
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektrische-velden/index.html",
+      "natuurkunde/elektrische-velden/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
