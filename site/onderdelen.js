@@ -604,6 +604,14 @@ window.ONDERDELEN = [
     plaatje: "img/geluidlab.jpg",
     bestand: "natuurkunde/geluidlab.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Trillingen", schooltype: "vwo", bouw: "boven", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat een massa aan een veer trillen. Volg het diagram, reken met T en zoek de resonantie.", zoektekst: "Trillingen: amplitude, trillingstijd, frequentie, evenwichtsstand, uitwijking, (u,t)-diagram, massa-veersysteem, veerconstante, slinger, harmonische trilling, fase, gereduceerde fase, faseverschil, demping, eigenfrequentie, resonantie en trillingsenergie.",
+    plaatje: "img/trillingen.jpg",
+    bestand: "natuurkunde/trillingen/index.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "lezen",

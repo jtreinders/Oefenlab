@@ -15159,5 +15159,25 @@
       "natuurkunde/schakelingenlab/elektronica.html",
       "natuurkunde/schakelingenlab/elektronica-dragers.js"
     ]
+  },
+  {
+    "id": "trillingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Trillingen",
+    "omschrijving": "Laat een massa aan een veer en een slinger trillen en zie het diagram ontstaan. Onderzoek demping en resonantie, bijvoorbeeld met een auto op een ribbelweg. Voor vwo ook fase en energie. Met een oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/trillingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2685
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/trillingen/index.html",
+      "natuurkunde/trillingen/beeld.js"
+    ]
   }
 ]

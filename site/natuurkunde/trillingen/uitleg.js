@@ -1,0 +1,30 @@
+/* Trillingen – stap voor stap. De beelden komen uit beeld.js, de getallen uit kern.js. */
+const vwo = (a, b) => nv => nv === 'vwo' ? a + ' ' + b : a;
+export const WALK = [
+  {id: 'trilling', t: 'Wat is een trilling?', p: 'Een massa aan een veer beweegt steeds op en neer om dezelfde plek. Zo’n beweging heet een <b>trilling</b>. De plek in het midden is de <b>evenwichtsstand</b>. De afstand tot die plek heet de <b>uitwijking</b> u. De grootste uitwijking is de <b>amplitude</b> A.',
+    b: {scene: 'veer', m: 200, C: 8, A: 6}, zie: 'De stip in het diagram staat steeds op dezelfde hoogte als de massa.'},
+  {id: 'tijd', t: 'Trillingstijd en frequentie', p: 'De tijd van één hele trilling is de <b>trillingstijd</b> T. Dat is van boven naar beneden én weer terug naar boven. De <b>frequentie</b> f is het aantal trillingen per seconde, in hertz (Hz). Er geldt <b>f = 1/T</b>. Duurt een trilling 0,5 s, dan is f = 1/0,5 = 2 Hz.',
+    b: {scene: 'veer', m: 253, C: 40, A: 6}, zie: 'Twee hele trillingen per seconde: f = 2 Hz.'},
+  {id: 'diagram', t: 'Een (u,t)-diagram aflezen', p: 'In een <b>(u,t)-diagram</b> staat de uitwijking tegen de tijd. De amplitude lees je af van het midden tot een top. De trillingstijd lees je af van top tot top. Dat gaat nauwkeuriger als je meer trillingen neemt en deelt door het aantal.',
+    b: {scene: 'diagram', T: 1.25, A: 3, W: 4}, zie: 'A = 3 cm en T = 1,25 s.'},
+  {id: 'kracht', t: 'De kracht wijst naar het midden', p: vwo('Hoe verder de massa van de evenwichtsstand is, hoe groter de kracht terug. De kracht wijst altijd <b>naar de evenwichtsstand</b>. In het midden is de resulterende kracht nul. De massa schiet daar door, want hij heeft snelheid.', 'Is de kracht evenredig met de uitwijking, dus F = −C·u, dan is de trilling <b>harmonisch</b>. Het diagram is dan een sinus.'),
+    b: {scene: 'veer', m: 300, C: 5, A: 6, toon: 'F'}, zie: 'De oranje pijl wijst steeds naar de evenwichtsstand.'},
+  {id: 'snelheid', t: 'Het snelst in het midden', p: vwo('Op de keerpunten staat de massa heel even stil. De snelheid is daar nul en de kracht het grootst. In het midden is het precies andersom: de snelheid is het <b>grootst</b> en de kracht nul.', 'De grootste snelheid is <b>v_max = 2π·A/T</b>. In het diagram is dat de steilheid van de raaklijn in de evenwichtsstand.'),
+    b: {scene: 'veer', m: 300, C: 5, A: 6, toon: 'beide'}, zie: 'De twee pijlen zijn nooit tegelijk op hun langst.'},
+  {id: 'veer', t: 'De trillingstijd van een massa aan een veer', p: 'Een zwaardere massa trilt langzamer. Een stuggere veer trilt sneller. Er geldt <b>T = 2π·√(m/C)</b>, met m in kg en C in N/m. De amplitude staat er niet in. Door de wortel moet de massa vier keer zo groot zijn om T twee keer zo groot te maken.',
+    b: {scene: 'duo', a: {m: 100, C: 10}, b: {m: 400, C: 10}, A: 4}, zie: 'Vier keer zoveel massa: twee keer zo langzaam.'},
+  {id: 'slinger', t: 'De slinger', min: 'vwo', p: 'Een slinger trilt ook. Voor kleine hoeken geldt <b>T = 2π·√(ℓ/g)</b>. De lengte ℓ meet je tot het <b>midden van het gewicht</b>. De massa staat niet in de formule. Een zwaarder gewicht wordt harder getrokken, maar is ook moeilijker in beweging te krijgen. Dat heft elkaar op.',
+    b: {scene: 'duoslinger', a: {l: .5, m: 1, hoek: 8}, b: {l: 2, m: 1, hoek: 8}}, zie: 'Vier keer zo lang: twee keer zo langzaam.'},
+  {id: 'cirkel', t: 'Fase: hoe ver is de trilling?', min: 'vwo', p: 'De <b>fase</b> φ telt het aantal trillingen sinds de start: <b>φ = t/T</b>. Vergelijk het met een wijzer die per trilling één ronde draait. De stand van de wijzer is de <b>gereduceerde fase</b>: het stuk achter de komma. De hoogte van de punt is de uitwijking. Zo ontstaat <b>u = A·sin(2π·t/T)</b>. Zet je rekenmachine op radialen.',
+    b: {scene: 'cirkel', T: 4, A: 4}, zie: 'De punt van de wijzer en de massa staan steeds even hoog.'},
+  {id: 'faseverschil', t: 'Faseverschil', min: 'vwo', p: 'Twee massa’s met dezelfde T hoeven niet gelijk te bewegen. Het <b>faseverschil</b> is Δφ = Δt/T. Bij Δφ = 0 bewegen ze gelijk: <b>in fase</b>. Bij Δφ = 0,5 gaat de een omhoog als de ander omlaag gaat: <b>in tegenfase</b>.',
+    b: {scene: 'fase', T: 1.6, d: .25, A: 4}, zie: 'Massa 2 doet een kwart trilling later hetzelfde als massa 1.'},
+  {id: 'energie', t: 'Energie wisselt heen en weer', min: 'vwo', p: 'Op de keerpunten zit alle energie in de veer: <b>E = ½·C·A²</b>. In het midden is alles bewegingsenergie: <b>½·m·v_max²</b>. Daartussen is het een mengsel. Zonder wrijving blijft de som gelijk.',
+    b: {scene: 'energie', T: 2, A: 7, d: 0}, zie: 'De blauwe en de oranje staaf zijn samen steeds even hoog.'},
+  {id: 'demping', t: 'Demping', p: 'Door wrijving verdwijnt er steeds energie als warmte. De amplitude wordt kleiner. Dat heet <b>demping</b>. De trillingstijd blijft vrijwel gelijk. Schokdempers van een auto zorgen voor veel demping: de auto deint maar even na.',
+    b: {scene: 'demping', T: 1, A: 6, d: .35}, zie: 'De toppen worden lager, maar de afstand ertussen blijft gelijk.'},
+  {id: 'resonantie', t: 'Resonantie', p: 'Geef je de massa een duwtje en laat je los, dan trilt hij met zijn <b>eigenfrequentie</b> f₀. Je kunt een trilling ook aandrijven, bijvoorbeeld met je hand. Is de frequentie van je hand gelijk aan de eigenfrequentie, dan komt elk duwtje op het goede moment. De amplitude wordt heel groot: <b>resonantie</b>.',
+    b: {scene: 'resonantie', f: 1, f0: 1, d: .3, a: .6}, zie: 'Een kleine beweging van de hand geeft een grote trilling.'},
+  {id: 'ribbels', t: 'Resonantie bij een auto', p: 'Een auto op veren heeft ook een eigenfrequentie. Bij ribbels in de weg krijgt hij steeds een duwtje. Bij één snelheid is het aantal ribbels per seconde gelijk aan de eigenfrequentie. Dan schudt de auto het hardst. Rijd je langzamer of juist sneller, dan is het minder.',
+    b: {scene: 'ribbels', s: 6, v: 9, f0: 1.5}, zie: '9 m/s en 6 m tussen de ribbels: 1,5 duwtje per seconde.'}
+];
