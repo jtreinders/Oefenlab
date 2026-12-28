@@ -189,5 +189,12 @@
     "Een Venndiagram met de aantallen in vier gebieden",
     "Een kruistabel met de gekozen rij gekleurd",
     "Een kansboom met aantallen op 10.000 gevallen"
+  ],
+  "wiskunde/kansverdelingen.html": [
+    "Staafdiagram van een binomiale verdeling met een klokvorm eroverheen",
+    "Een klokvorm met het vlak tussen twee grenzen gekleurd",
+    "Een tabel met kansen en een staafdiagram met de verwachtingswaarde",
+    "Een klokvorm met 68 en 95 procent rond het gemiddelde",
+    "Een Poissonverdeling met één staaf gekleurd"
   ]
 }
