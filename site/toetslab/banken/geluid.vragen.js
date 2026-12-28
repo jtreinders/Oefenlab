@@ -7,7 +7,7 @@ const LAB=['../natuurkunde/geluidlab.html?tab=uitleg','Oefen dit in het lab Gelu
 
 TOETSLAB.add({
  id:'geluid', vak:'natuurkunde', titel:'Geluid', jaren:[2,3], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Trillingen en geluid: frequentie en toonhoogte, amplitude en geluidssterkte, klankkleur, trillingstijd, golflengte en het gehoor.',
+ omschrijving:'Trillingen en geluid: frequentie en toonhoogte, amplitude en geluidssterkte, klankkleur, trillingstijd, golflengte, het gehoor en antigeluid.',
  foutsoorten:{
   heenterug:{t:'Je vergeet dat een echo heen en terug gaat',tip:'Bij een echo legt het geluid de afstand twee keer af. Deel de totale weg door 2.'},
   hoogsterk:{t:'Je haalt toonhoogte en geluidssterkte door elkaar',tip:'Frequentie bepaalt hoe hoog een toon klinkt. Amplitude bepaalt hoe hard hij klinkt.'},
@@ -27,6 +27,7 @@ TOETSLAB.add({
   {id:'oscilloscoop',t:'Je kunt op een oscilloscoop de trillingstijd aflezen en daaruit de frequentie berekenen.',lab:LAB},
   {id:'decibel',t:'Je kunt geluidsniveaus in dB vergelijken: gehoordrempel, pijngrens, en wat er gebeurt bij twee keer zoveel bronnen of twee keer zo ver weg.',lab:LAB},
   {id:'schade',t:'Je kunt uitleggen hoe gehoorschade ontstaat en hoe je je gehoor beschermt tegen geluidshinder.',lab:LAB},
+  {id:'antigeluid',t:'Je kunt uitleggen hoe antigeluid werkt en bij welke geluiden het goed helpt.',lab:LAB},
  ],
  vragen:[
  /* ---------- trilling ---------- */
@@ -92,6 +93,10 @@ TOETSLAB.add({
  {id:'ge43',rtti:'R',ld:'schade',type:'mc',q:'Hoe ontstaat blijvende gehoorschade door hard geluid?',opts:['De haarcellen in het slakkenhuis raken beschadigd en groeien niet terug.','Het trommelvlies wordt dikker.','De gehoorgang raakt verstopt.','De gehoorbeentjes groeien vast.'],a:0,uitleg:'Hard geluid beschadigt de haarcellen. Die herstellen niet: de schade blijft.'},
  {id:'ge44',rtti:'T1',ld:'schade',type:'jo',p:2,q:'Juist of onjuist?',rij:[['Hoe harder het geluid, hoe korter je het veilig kunt horen.',true],['Oordopjes op een concert verminderen de kans op gehoorschade.',true],['Een piep in je oor na een feest is altijd onschuldig.',false],['Afstand houden van de luidspreker helpt.',true]],uitleg:'Bij 80–85 dB kun je ongeveer 8 uur veilig luisteren; bij harder geluid veel korter. Een piep (oorsuizen) is een waarschuwing.'},
  {id:'ge45',rtti:'T2',ld:'schade',type:'mc',q:'Een buurman klaagt over een bladblazer van 75 dB. Op welke drie plekken kun je geluidshinder aanpakken?',opts:['Bij de bron, onderweg en bij de ontvanger.','Alleen bij de bron.','Alleen bij de ontvanger, met oordopjes.','Dat kan niet: geluid gaat overal doorheen.'],a:0,uitleg:'Bij de bron: een stillere machine. Onderweg: een muur of afstand. Bij de ontvanger: dubbel glas of oordopjes.'},
+ /* ---------- antigeluid ---------- */
+ {id:'ge58',rtti:'R',ld:'antigeluid',type:'mc',q:'Wat is antigeluid?',opts:['Geluid dat precies omgekeerd is aan het lawaai.','Geluid dat harder is dan het lawaai.','Geluid met een veel hogere toon dan het lawaai.','Een laag schuim die geluid opneemt.'],a:0,uitleg:'Waar het lawaai een top heeft, heeft het antigeluid een dal. Samen heffen ze elkaar bijna op.'},
+ {id:'ge59',rtti:'T1',ld:'antigeluid',type:'mc',q:'Bij welk geluid helpt een koptelefoon met antigeluid het best?',opts:['het gebrom van een vliegtuigmotor','een plotselinge gil','een hoog fluitje','brekend glas'],a:0,uitleg:'Lage, gelijkmatige geluiden zijn goed na te maken. Hoge en plotselinge geluiden gaan te snel.'},
+ {id:'ge60',rtti:'T2',ld:'antigeluid',type:'jo',q:'Een luidspreker speelt een toon. Een tweede luidspreker speelt antigeluid. Juist of onjuist?',rij:[['Waar het lawaai een top heeft, moet het antigeluid een dal hebben.',true],['Is het antigeluid half zo sterk, dan is het helemaal stil.',false],['Komt het antigeluid een halve trilling te laat, dan wordt het geluid harder.',true],['Antigeluid maakt de toon hoger.',false]],uitleg:'Bij een halve trilling te laat vallen de toppen samen. Dan versterken de golven elkaar.'},
  ]
 });
 })();

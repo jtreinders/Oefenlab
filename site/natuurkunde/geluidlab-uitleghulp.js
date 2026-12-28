@@ -66,7 +66,13 @@ export const HULP = {
     snap: `<p>Dit voelt vreemd: twee stofzuigers van 70 dB zijn samen <b>niet</b> 140 dB. Je mag decibels niet zomaar optellen. Elke keer dat het aantal bronnen <b>verdubbelt</b>, komt er 3 dB bij.</p><div data-uh-anim="ge-verdubbel"></div>`
   },
   hinder: { geen: 'drie duidelijke plekken met een voorbeeld, en het beeld laat ze zien' },
+  antigeluid: {
+    snap: `<p>Hoe kan geluid erbij het juist <b>stiller</b> maken? Denk aan een kuil in het zand en een berg zand van precies dezelfde grootte. Schuif de berg in de kuil en het zand is weer vlak.</p><div data-uh-anim="ge-kuil"></div>`,
+    meer: `<p>De koptelefoon moet eerst meten en rekenen. Het antigeluid komt daardoor een klein beetje te laat, bijvoorbeeld 0,1 ms. Bij een toon van 100 Hz duurt een trilling 10 ms. Dan merk je dat bijna niet. Bij 2000 Hz duurt een trilling maar 0,5 ms. Dan passen de golven niet meer.</p>
+<p class="uh-som">0,1 / 10 = 0,01</p><p class="uh-som">0,1 / 0,5 = 0,2</p><div data-uh-anim="ge-telaat"></div>`
+  },
   vervolg: [
+    { naar: 'golven/index.html?tab=uitleg', tekst: 'Golven', waarom: 'Voor havo en vwo: hoe een snaar of een fluit precies één toon geeft.' },
     { naar: 'magnetismelab/index.html?tab=uitleg&stap=8', tekst: 'Magnetisme: de luidspreker', waarom: 'Zie hoe een magneet en een spoel geluid maken.' },
     { naar: '../nederlands/taallabs/klankmaker/index.html', tekst: 'Klankmaker', waarom: 'Maak zelf klinkers met je tong en lippen.' }
   ]
