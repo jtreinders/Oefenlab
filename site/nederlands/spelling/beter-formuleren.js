@@ -1,5 +1,8 @@
 // Lab "Beter formuleren" (leerjaar 2): variatie in woordgebruik (synoniemen), voorbeelden gebruiken en bij elkaar zetten wat bij elkaar hoort. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/beter-formuleren.js';
+
 export default {
+  hulp: HULP,
   titel: 'Beter formuleren',
   regels: {
     synoniem: 'Een <b>synoniem</b> is een woord met (ongeveer) dezelfde betekenis. Gebruik synoniemen en verwijswoorden om niet steeds hetzelfde woord te herhalen: <i>huis – woning</i>.',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Herhaal je steeds hetzelfde woord? Gebruik een synoniem of een verwijswoord.', 'Is iets moeilijk of abstract? Geef een voorbeeld en kondig het aan met <i>bijvoorbeeld</i>, <i>zoals</i> of <i>neem nou</i>.', 'Staat er veel tussen lidwoord en zelfstandig naamwoord? Maak er een bijzin van.', 'Staan onderwerp, persoonsvorm en andere werkwoorden ver uit elkaar? Zet ze dichter bij elkaar.'],
     letop: ['Een synoniem moet in de zin passen: <i>huis</i> en <i>woning</i> zijn synoniemen, <i>huis</i> en <i>tuin</i> niet.', '<i>Zo</i> en <i>als</i> kondigen soms een voorbeeld aan, maar niet altijd. Kijk of er een voorbeeld volgt.', 'Een scheidbaar werkwoord is een werkwoord als <i>weggeven, opgeven, inleveren</i>.'],
     voorbeelden: [
-      { zin: '[Neem] [nou] de egel.', tekst: '<i>Neem nou</i> kondigt een voorbeeld aan: de egel is een dier dat een winterslaap houdt.' },
-      { zin: 'Ik eet graag fruit, [zoals] appels en peren.', tekst: '<i>Zoals</i> kondigt de voorbeelden appels en peren aan.' },
-      { zin: 'Ik zal mijn fiets niet zomaar [weg] kunnen [geven].', tekst: 'Het scheidbare werkwoord <i>weggeven</i> is gesplitst. Beter: <i>niet zomaar kunnen weggeven</i>.' }
+      { id: 'vb-neem', zin: '[Neem] [nou] de egel.', tekst: '<i>Neem nou</i> kondigt een voorbeeld aan: de egel is een dier dat een winterslaap houdt.' },
+      { id: 'vb-zoals', zin: 'Ik eet graag fruit, [zoals] appels en peren.', tekst: '<i>Zoals</i> kondigt de voorbeelden appels en peren aan.' },
+      { id: 'vb-weg', zin: 'Ik zal mijn fiets niet zomaar [weg] kunnen [geven].', tekst: 'Het scheidbare werkwoord <i>weggeven</i> is gesplitst. Beter: <i>niet zomaar kunnen weggeven</i>.' }
     ]
   },
   stappen: [

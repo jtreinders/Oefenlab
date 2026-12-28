@@ -25,13 +25,17 @@ export const lessen = {
     help: 'De dunne lijn in de rijgrafiek is de doelsnelheid. De dikke lijn is de gemeten snelheid. Een verschil wijst bijvoorbeeld op een grens aan het motortoerental of de grip.',
     velden: [route, ratio, massa, soc],
     voorbeelden: [
-      { naam: 'Optrekken in de stad', instellingen: {}, stappen: [
+      { naam: 'Optrekken in de stad', instellingen: {},
+        stapIds: ['rijden-accu', 'rijden-inverter', 'rijden-tandwielen', 'rijden-stop'],
+        stappen: [
         [6, 'Accu levert gelijkstroom', 'De accu voedt de inverter. De doorsnede toont de richting van elektrisch vermogen. Lees het vermogen af in kW.'],
         [9, 'Inverter en motor', 'De inverter schakelt gelijkspanning om naar driefasenspanning. Die maakt in de motor een draaiend magneetveld. De as voert mechanisch vermogen af.'],
         [15, 'Tandwielen en wielen', 'De overbrenging verlaagt het toerental en vergroot het koppel. Bij 9 : 1 draait de motor negen keer voor één wielomwenteling.'],
         [36, 'Na een stop', 'De wielen staan stil. De boordelektronica en verwarming blijven vermogen vragen. Daarom kan het accuvermogen groter zijn dan nul.']
       ] },
-      { naam: 'Korte overbrenging', instellingen: { route:'snelweg', i: 17 }, stappen: [
+      { naam: 'Korte overbrenging', instellingen: { route:'snelweg', i: 17 },
+        stapIds: ['kort-koppel', 'kort-grens', 'kort-rendement'],
+        stappen: [
         [10, 'Koppel aan het wiel', 'Met een grote overbrengingsverhouding kan de motor meer koppel aan het wiel geven. De band kan alleen kracht overbrengen zolang er voldoende grip is.'],
         [44, 'Toerentalgrens', 'Bij deze verhouding bereikt de motor zijn hoogste toerental vóór het snelwegdoel. Vergelijk doel en meting in de grafiek.'],
         [110, 'Rendement van de keten', 'Bij aandrijven is het rendement van deze keten 0,97 × 0,92 × 0,97, ongeveer 87%. Het overige vermogen komt als warmte vrij.']
@@ -50,12 +54,16 @@ export const lessen = {
       schuif('stroom','Belastingstroom', 0, 30, 1, 'A', 8)
     ],
     voorbeelden: [
-      { naam: 'Klein proefpakket', instellingen: {serie: 4, parallel: 3, stroom: 6}, stappen: [
+      { naam: 'Klein proefpakket', instellingen: {serie: 4, parallel: 3, stroom: 6},
+        stapIds: ['pakket-parallel', 'pakket-serie', 'pakket-energie'],
+        stappen: [
         [0, 'Eerst parallel', 'Koppel in het schema gelijke plussen aan elkaar en gelijke minnen aan elkaar. Eén groep van drie cellen van 3 Ah levert 9 Ah bij dezelfde spanning.'],
         [0, 'Dan in serie', 'Verbind de plus van een groep met de min van de volgende. Vier groepen van 3,6 V leveren samen 14,4 V. De capaciteit in Ah blijft 9 Ah.'],
         [0, 'Energie uit spanning en capaciteit', '14,4 V × 9 Ah = 129,6 Wh. Een ampère-uur is een hoeveelheid lading. Een wattuur is een hoeveelheid energie.']
       ] },
-      { naam: 'Spanningsval meten', instellingen: {serie: 8, parallel: 2, stroom: 24}, stappen: [
+      { naam: 'Spanningsval meten', instellingen: {serie: 8, parallel: 2, stroom: 24},
+        stapIds: ['belast-spanning', 'belast-stroom', 'belast-weerstand'],
+        stappen: [
         [0, 'Van nullast naar belasting', 'Elke cel heeft een interne weerstand. Stroom door die weerstand maakt warmte. Onder belasting is de klemspanning daarom lager dan de nominale spanning.'],
         [0, 'Stroom verdelen', 'De 24 A splitst in elke groep over twee gelijke cellen. Elke cel voert 12 A. De seriegroepen voeren allemaal dezelfde totale stroom.'],
         [0, 'Interne weerstand', 'Het pakket heeft 8 × 0,022 / 2 = 0,088 Ω. De spanningsval is ongeveer 2,11 V bij 24 A.']
@@ -77,12 +85,16 @@ export const lessen = {
       kies('balanceren','Passief balanceren', [['aan','Aan'],['uit','Uit']], 'aan')
     ],
     voorbeelden: [
-      { naam: 'Balanceren in rust', instellingen: {}, stappen: [
+      { naam: 'Balanceren in rust', instellingen: {},
+        stapIds: ['bms-meten', 'bms-weerstand', 'bms-spreiding'],
+        stappen: [
         [0, 'Elke groep meten', 'De meetdraden lopen naar alle zes groepen. Het BMS volgt spanning en temperatuur. De SOC in deze proef volgt uit de hoeveelheid lading in iedere groep.'],
         [300, 'Weerstand laat de hoogste groepen dalen', 'Passief balanceren leidt bij een hogere groep een kleine stroom door een weerstand. Die maakt van elektrische energie warmte.'],
         [900, 'Spreiding kleiner maken', 'Vergelijk de hoogste en laagste balk. De laagste groep ontvangt geen extra lading door passief balanceren.']
       ] },
-      { naam: 'Eerste groep tegen de laadgrens', instellingen: {actie:'laden',soc:86,verschil:12,ampere:2}, stappen: [
+      { naam: 'Eerste groep tegen de laadgrens', instellingen: {actie:'laden',soc:86,verschil:12,ampere:2},
+        stapIds: ['laad-ongelijk', 'laad-relais', 'laad-wachten'],
+        stappen: [
         [0, 'Begin met ongelijke groepen', 'De groepen krijgen stroom in dezelfde serieketen. Als de laadstanden verschillen, bereikt de hoogste groep de spanningsgrens het eerst.'],
         [345, 'Relais kan openen', 'Bij 4,20 V opent het modelrelais. Kijk op het spanningsverloop en zoek waar het eerst stopt met laden.'],
         [900, 'Beveiligd wachten', 'Na de fout is de stroom nul en kan de spanning terugvallen. In deze proef blijft het relais open tot je een nieuwe proef begint.']
@@ -97,12 +109,16 @@ export const lessen = {
     help: 'Pijlen terug naar de accu tellen het vermogen op de gelijkstroombus. De verwarming en boordelektronica nemen daar eerst ook energie van af.',
     velden: [{...route, waarde:'noodstop'}, soc, temp, grip, regen],
     voorbeelden: [
-      { naam: 'Warm pakket met ruimte', instellingen: {}, stappen: [
+      { naam: 'Warm pakket met ruimte', instellingen: {},
+        stapIds: ['rem-vooraf', 'rem-generator', 'rem-schijven'],
+        stappen: [
         [24, 'Vlak voor de remactie', 'Bij 70 km/h zit energie in de bewegende auto. Lucht en banden nemen onderweg al een deel daarvan weg.'],
         [27, 'Van wiel naar generator', 'Het wiel voert de motor aan. De inverter stuurt de elektrische energie naar de gelijkstroombus. Bekijk de drie vermogens in de remgrafiek.'],
         [31, 'Remschijven vullen aan', 'De remschijven zetten het deel dat de generator niet kan opvangen om in warmte. Bij lage snelheid valt het generatorvermogen terug.']
       ] },
-      { naam: 'Bijna volle accu op glad wegdek', instellingen: {soc:99,temp:0,grip:'0.12'}, stappen: [
+      { naam: 'Bijna volle accu op glad wegdek', instellingen: {soc:99,temp:0,grip:'0.12'},
+        stapIds: ['vol-ruimte', 'vol-grip', 'vol-vergelijken'],
+        stappen: [
         [24, 'Weinig laadruimte', 'Bij een hoge laadstand beperkt het model de laadstroom. Een koud pakket kan ook minder vermogen opnemen.'],
         [28, 'Grip begrenst de vertraging', 'Op glad wegdek kan de werkelijke snelheid achterblijven bij het remdoel. Zowel de generator als de remschijven moeten de beperkte bandkracht delen.'],
         [48, 'Energie vergelijken', 'Lees de totale teruggewonnen energie en de schijfwarmte af. Vergelijk met de warme proef onder droge omstandigheden.']
@@ -122,12 +138,16 @@ export const lessen = {
       temp, warmte, accu, soc, route
     ],
     voorbeelden: [
-      { naam: 'Sneller rijden', instellingen: {snelheid:65,heat:0}, stappen: [
+      { naam: 'Sneller rijden', instellingen: {snelheid:65,heat:0},
+        stapIds: ['snel-krachten', 'snel-verdubbelen', 'snel-energie'],
+        stappen: [
         [20, 'Krachten bij 65 km/h', 'Rolweerstand hangt hier af van massa en rolweerstandscoëfficiënt. Luchtweerstand groeit met het kwadraat van de snelheid.'],
         [20, 'Naar 130 km/h', 'De luchtsnelheid verdubbelt. De luchtkracht wordt vier keer zo groot. Het vermogen voor luchtweerstand wordt acht keer zo groot.'],
         [120, 'Energie per 100 km', 'De snellere auto doet korter over dezelfde afstand. Daarom verviervoudigt de energie voor luchtweerstand per 100 km, terwijl het luchtweerstandsvermogen acht keer zo groot wordt.']
       ] },
-      { naam: 'Verwarming in de winter', instellingen: {temp:-10,heat:5,snelheid:60}, stappen: [
+      { naam: 'Verwarming in de winter', instellingen: {temp:-10,heat:5,snelheid:60},
+        stapIds: ['winter-lucht', 'winter-verwarming', 'winter-stops'],
+        stappen: [
         [17, 'Koude lucht', 'Koude lucht is dichter. Bij dezelfde snelheid neemt de luchtweerstand wat toe. De verwarming vraagt tegelijk extra elektrisch vermogen.'],
         [17, 'Verwarming per kilometer', 'Elke seconde verwarmen kost energie. Bij een lagere snelheid kost dezelfde verwarming per kilometer meer energie, omdat je langer onderweg bent.'],
         [120, 'Bij een rit met stops', 'Tijdens stilstand gebruikt de auto nog energie voor hulpverbruik. Tijdens rijden telt ook het veranderen van bewegingsenergie mee.']
@@ -143,12 +163,16 @@ export const lessen = {
     velden: [kies('type','Getoonde aandrijving',Object.entries(hybrides).map(([id,h])=>[id,h.naam]),'serie'),
       route, {...soc, waarde: 45}, massa, temp, warmte],
     voorbeelden: [
-      { naam: 'Dezelfde rit, andere route voor de energie', instellingen: {route:'snelweg'}, stappen: [
+      { naam: 'Dezelfde rit, andere route voor de energie', instellingen: {route:'snelweg'},
+        stapIds: ['hybride-serie', 'hybride-parallel', 'hybride-plugin'],
+        stappen: [
         [22, 'Seriehybride', 'De brandstofmotor drijft een generator aan. Alleen de elektromotor drijft de wielen aan. De accu kan bijspringen of energie opnemen.'],
         [22, 'Parallelhybride', 'De brandstofmotor heeft ook een mechanische route naar de wielen. De elektromotor kan meehelpen en bij remmen terugwinnen.'],
         [22, 'Plug-inhybride', 'De grotere accu is vooraf geladen. Dit model rijdt eerst elektrisch wanneer de laadstand hoog genoeg is. Bekijk het brandstofverbruik én de accuafname.']
       ] },
-      { naam: 'Lage laadstand', instellingen: {soc:18}, stappen: [
+      { naam: 'Lage laadstand', instellingen: {soc:18},
+        stapIds: ['laag-motor', 'laag-stop', 'laag-vergelijken'],
+        stappen: [
         [17, 'Brandstofmotor springt bij', 'Bij een lage laadstand activeert de regelaar ook in de plug-instand de brandstofmotor. De auto kan rijden en tegelijk de accu bijladen.'],
         [38, 'Stop na afremmen', 'De brandstofmotor valt tijdens remmen en stilstand uit in deze proeven. De elektrische hulpvraag blijft aanwezig.'],
         [120, 'Energie eerlijk vergelijken', 'Vergelijk liters en eindstand van de accu. Eenzelfde procentpunt staat bij een grote accu voor meer kWh. Een korte rit met weinig brandstof kan veel vooraf geladen energie gebruiken.']

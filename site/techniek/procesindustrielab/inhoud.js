@@ -27,6 +27,7 @@ export const modules = [
       range('split', 'Destillaatdeel van voeding', '%', 20, 75, 1, 42, 2)],
     fault: ['koeling', 'Minder terugvoer uit de condensor', 'De terugvoerklep laat minder condensaat teruglopen. Minder vloeistof ontmoet de damp, waardoor de productsamenstellingen dichter bij elkaar komen.'],
     parts: ['Voedingsleiding', 'Schotels', 'Condensor'],
+    stapIds: ['dest-voeding', 'dest-schotels', 'dest-reflux'],
     steps: [
       'De voeding (1) stroomt vanuit een voorraadvat op de middenschotel. Vloeistof uit de kolombodem (6) gaat naar de verdamper (3). Stoom verwarmt de vloeistof door een afgesloten buis (4) en condenseert daarin tot water. De procesdamp stijgt vanuit de verdamper (2) terug naar de kolom. De twee vloeistoffen mengen niet.',
       'De procesdamp stroomt omhoog door de openingen in de schotels; de procesvloeistof loopt via de neerlaatkanalen naar beneden. Op elke schotel raken ze elkaar. In de damp zit bij evenwicht meer lichte stof dan in de vloeistof op diezelfde schotel.',
@@ -47,6 +48,7 @@ export const modules = [
       range('recovery', 'Teruggewonnen voelbare warmte', '%', 0, 65, 5, 35, 2)],
     fault: ['oven', 'Oven levert minder warmte', 'De voeding komt 70 °C kouder binnen. Minder zware bestanddelen bereiken de gasoliesnede. Meer blijft in het residu.'],
     parts: ['Verhittingsoven', 'Fractioneerkolom', 'Productstromen', 'Verder verwerken', 'Kooktrajecten'],
+    stapIds: ['raff-oven', 'raff-kolom', 'raff-producten', 'raff-kraken', 'raff-kooktraject'],
     steps: [
       'Ruwe aardolie stroomt door gesloten buizen in de oven. De olie raakt de vlammen niet. De verhitte voeding komt onder in de kolom: een deel verdampt, een deel blijft vloeibaar. In de praktijk kunnen hete producten de voeding vooraf verwarmen.',
       'In de kolom stijgt damp op en loopt vloeistof omlaag over schotels. Bovenin is het koeler. De topdamp gaat naar een koeler en scheiding voor gas en de benzinefractie. Lager volgen nafta, kerosine, gasolie en zware destillaten. Wat niet verdampt, gaat onderaan weg als residu.',
@@ -68,6 +70,7 @@ export const modules = [
       range('temp', 'Vattemperatuur', '°C', 25, 80, 1, 48), range('volume', 'Werkvolume', 'L', 40, 200, 5, 120, 1), concentration],
     fault: ['roerder', 'Toerentalverlies roerwerk', 'Het roerwerk draait trager. Het onderwijsmodel vertaalt slechter mengen in een lagere effectieve reactiesnelheid. De verblijftijd verandert niet.'],
     parts: ['Toevoer', 'Roerwerk', 'Afvoer'],
+    stapIds: ['meng-toevoer', 'meng-roeren', 'meng-tijd'],
     steps: [
       'Voeding met stof A komt continu binnen. Bij vaste vatinhoud loopt evenveel mengsel weg als er binnenkomt.',
       'Het roerwerk verdeelt het mengsel. In een ideale mengtank is de concentratie overal gelijk en heeft de afvoer diezelfde concentratie.',
@@ -87,6 +90,7 @@ export const modules = [
       range('jacket', 'Temperatuur warmtemantel', '°C', 55, 100, 1, 76), concentration],
     fault: ['verwarming', 'Warmtemantel te koud', 'De mantel wordt 25 °C kouder. De vloeistof warmt minder op, waardoor A langzamer verdwijnt langs de buis.'],
     parts: ['Inlaat', 'Mantel en reactiebuis', 'Uitlaat'],
+    stapIds: ['buis-inlaat', 'buis-verder', 'buis-lengte'],
     steps: [
       'De vloeistof komt de buis in bij 25 °C. De warmtemantel voert warmte toe door de buiswand.',
       'Verderop is de vloeistof warmer. De reactie versnelt wanneer de temperatuur stijgt, maar ondertussen raakt A op.',
@@ -106,6 +110,7 @@ export const modules = [
       range('hold', 'Reactietijd op temperatuur', 'min', 5, 35, 1, 18), concentration],
     fault: ['verwarming', 'Verwarming haalt doel niet', 'De batch bereikt een lagere temperatuur. De reactiefase duurt even lang, maar de omzetting blijft lager.'],
     parts: ['Vullen en verwarmen', 'Reageren op temperatuur', 'Koelen en legen'],
+    stapIds: ['batch-vullen', 'batch-reageren', 'batch-legen'],
     steps: [
       'De inlaat opent tijdens het vullen. Daarna stijgt de temperatuur door warmte uit de mantel.',
       'Tijdens de houdtijd blijft het model op de ingestelde reactietemperatuur. Stof A wordt in product B omgezet.',
@@ -126,6 +131,7 @@ export const modules = [
       range('solids', 'Vaste stof in voeding', '%', 2, 12, 1, 6, 2)],
     fault: ['aandrijving', 'Aandrijving verliest toerental', 'De centrifuge bereikt slechts 58% van het ingestelde toerental. De versnelling valt sterker terug, omdat die afhangt van het kwadraat van het toerental.'],
     parts: ['Voeding langs de as', 'Trommel en schroef', 'Uitlaten'],
+    stapIds: ['cent-voeding', 'cent-deeltjes', 'cent-schroef'],
     steps: [
       'De toevoer loopt langs de draai-as de trommel in. De trommel brengt het mengsel op hoge snelheid.',
       'Zwaardere deeltjes bewegen door de vloeistof naar de buitenwand. Een grotere diameter of een groter dichtheidsverschil helpt ze sneller naar buiten.',
@@ -146,6 +152,7 @@ export const modules = [
       range('solids', 'Vaste stof per m³ filtraatwater', 'kg/m³', 3, 65, 1, 21, 1)],
     fault: ['verstopping', 'Filtermedium verstopt', 'Het medium heeft viermaal zoveel beginweerstand. Bij gelijk drukverschil levert het minder filtraat per minuut.'],
     parts: ['Suspensie-inlaat', 'Filtermedium en koek', 'Filtraatuitlaat'],
+    stapIds: ['filt-druk', 'filt-koek', 'filt-debiet'],
     steps: [
       'Druk stuwt de suspensie naar het filtermedium. Een filterpers gebruikt kamers tussen platen. Een filterbed gebruikt lagen korrels.',
       'Deeltjes blijven achter in en op het medium. De achtergebleven laag heet filterkoek. Die laag verhoogt de weerstand.',
@@ -165,6 +172,7 @@ export const modules = [
       range('solute', 'Beginmassa opgeloste stof', 'kg', 15, 39, 1, 36, 1), range('seed', 'Entkristallen', 'kg', 1, 8, 1, 3, 1)],
     fault: ['koeling', 'Koelmiddel te warm', 'Warm koelmiddel verlaagt de oplosbaarheid minder sterk. Daardoor ontstaat minder oververzadiging en groeien er minder kristallen.'],
     parts: ['Koelmantel', 'Entkristallen in oplossing', 'Kristalafvoer'],
+    stapIds: ['krist-afkoelen', 'krist-entkristal', 'krist-moederloog'],
     steps: [
       'In warm water kan meer van de fictieve stof oplossen. Tijdens afkoeling daalt de oplosbaarheid.',
       'De oplossing raakt oververzadigd zodra er meer stof in zit dan bij die temperatuur oplosbaar is. Stof slaat neer op de al aanwezige entkristallen.',
@@ -186,6 +194,7 @@ export const modules = [
       range('ua', 'Warmtedoorgang verdamper', 'kW/K', 0.45, 3, 0.05, 2.2, 2)],
     fault: ['aanslag', 'Aanslag op verwarmingsbuizen', 'Aanslag verlaagt de warmtedoorgang. Bij dezelfde druk en hetzelfde drogervermogen verlaat meer vocht de lijn in het product.'],
     parts: ['Verwarmingsbundel', 'Dampafvoer', 'Banddroger'],
+    stapIds: ['damp-druk', 'damp-afvoer', 'damp-band'],
     steps: [
       'Verwarmingsstoom gaat door één gesloten buizentraject. Op de buiswand condenseert de stoom en stroomt als vloeibaar condensaat verder door dezelfde buis; het condensaat verlaat het vat apart. De warmte gaat door de buiswand naar de voeding, zonder dat beide stromen mengen. Bij lagere absolute druk kookt water op lagere temperatuur.',
       'Waterdamp uit de voeding verlaat de verdamper bovenaan, apart van het condensaat uit de verwarmingsbuizen. De droge stof blijft in het concentraat. De vacuüm- en condensatie-installatie buiten het vat is niet getekend.',
@@ -205,6 +214,7 @@ export const modules = [
       range('stages', 'Effectieve contacttrappen', '', 1, 8, 1, 4, 1), range('load', 'Gascomponent in voeding', 'g/kg dragergas', 3, 40, 1, 24, 1)],
     fault: ['verdeling', 'Sproeier verdeelt water slecht', 'Een deel van de pakking wordt slecht bevochtigd. Minder contact verlaagt de effectieve absorptiefactor en laat meer gascomponent ontsnappen.'],
     parts: ['Gas onderaan', 'Bevochtigde pakking', 'Schoon gas en waswater'],
+    stapIds: ['gas-toevoer', 'gas-pakking', 'gas-boven'],
     steps: [
       'Verontreinigd gas komt onderin. Schoon waswater wordt boven over de pakking verdeeld.',
       'Pakking geeft een groot nat contactoppervlak. Een deel van de gascomponent gaat naar het water. Het gas en water stromen tegen elkaar in.',
@@ -225,6 +235,7 @@ export const modules = [
       feed(180, 680, 10, 410, 1), range('load', 'Doelstof in voeding', 'g/kg drager', 3, 35, 1, 22, 1)],
     fault: ['contact', 'Mengers maken weinig contact', 'De vloeistoffen bereiken minder verdeling in de mengers. De effectieve verdelingscoëfficiënt is lager en meer doelstof blijft in het raffinaat.'],
     parts: ['Menger', 'Bezinkkamer', 'Volgende contacttrap'],
+    stapIds: ['extr-menger', 'extr-lagen', 'extr-trappen'],
     steps: [
       'De voeding bevat een kleine hoeveelheid doelstof. De menger brengt de voedende vloeistof in contact met vers oplosmiddel.',
       'De vloeistoffen vormen twee lagen in de bezinkkamer. De oplosmiddellaag met opgenomen doelstof heet extract. De andere laag heet raffinaat.',
@@ -253,6 +264,7 @@ export const modules = [
       ['filter', 'Filterweerstand stijgt', 'Het pompwerkpunt verschuift naar lager debiet en een hogere drukstijging. Vergelijk FT en PT vóórdat je een conclusie trekt.']
     ],
     parts: ['Tank, LT en LIC', 'Pomp, wisselaar en omloop', 'Filter en producttank'],
+    stapIds: ['fabriek-peil', 'fabriek-buffer', 'fabriek-meten'],
     steps: [
       'LT meet het peil van de buffertank. LIC vergelijkt het peil met het doel en stuurt de aanvoerklep. Een extra afvoer opent na twaalf seconden bij de bijbehorende storing.',
       'Een tweede tank ontkoppelt de ontvangst van de productie. De productiepomp levert druk en debiet. Zet de omloopklep open om de warmtewisselaar over te slaan.',
@@ -273,6 +285,7 @@ export const modules = [
     fault: ['wisselaar', 'Platenwisselaar vervuild', 'De wisselaar draagt minder warmte over naar koud sap. De naverwarmer moet het tekort aanvullen.'],
     faults: [['zeef', 'Fijner zeefpakket geplaatst', 'Er komt minder grove pulp in het sap. De natte perskoek voert tegelijk meer vloeistof mee.']],
     parts: ['Pers en zeef', 'Regeneratief plaatpakket', 'Naverwarmer en sapafvoer'],
+    stapIds: ['sap-pers', 'sap-platen', 'sap-naverwarmer'],
     steps: [
       'Appelmoes gaat door de pers. Vloeibaar sap gaat verder door de zeef. De uitgeworpen pulp neemt aanhangend sap mee.',
       'Koud sap stroomt langs platen met heet sap aan de andere kant. Warmte gaat door de plaat. De twee stromen blijven gescheiden.',

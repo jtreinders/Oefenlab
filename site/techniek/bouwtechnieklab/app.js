@@ -3,6 +3,8 @@ import { opgaven } from './oefenen.js';
 import { balkModel, betonModel, brugModel, funderingModel, vakwerkModel } from './model.js';
 import { f, grafiek, teken } from './beeld.js';
 import { grafiekData, metingen } from './meting.js';
+import '../../gedeeld/uitleghulp.js';
+import { HULP } from './uitleghulp.js';
 
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -114,6 +116,7 @@ function uitleg() {
     <ol class="bouw-stappen" aria-label="Uitlegstappen">${stappen.map(([naam], j) =>
       `<li><button type="button" class="btn sec" data-stap="${j}" aria-label="Stap ${j + 1}: ${naam}"${i === j ? ' aria-current="step"' : ''}>${j + 1}</button></li>`).join('')}</ol>
     <h3 id="les-titel" tabindex="-1">${stappen[i][0]}</h3><p>${stappen[i][1]}</p>
+    ${UitlegHulp.html(actueel().stapIds[i], HULP, { titel: stappen[i][0], laatste: i === stappen.length - 1 })}
     <div class="bouw-proefknoppen">
       <button class="btn sec" type="button" data-stap="${i - 1}"${i === 0 ? ' disabled' : ''}>← Vorige</button>
       <button class="btn sec" type="button" data-stap="${i + 1}"${i === stappen.length - 1 ? ' disabled' : ''}>Volgende →</button>
@@ -167,6 +170,7 @@ function renderWerkblad() {
   });
   document.body.dataset.werkvorm = modus;
   tabPanel.innerHTML = { vrij, uitleg, oefen: oefenen }[modus]();
+  if (modus === 'uitleg') UitlegHulp.koppel({ gaNaar: naarStap });
   if (modus === 'oefen' && ronde() && !ronde().klaar) {
     const invoer = $('reken-antwoord');
     if (invoer) invoer.value = ronde().antwoord;
@@ -367,6 +371,15 @@ function wissel(onderdeel, werkvorm) {
   render();
 }
 
+// Naar een stap via zijn vaste id: vanuit een hulptekst, of terug van een ander lab.
+function naarStap(stapId) {
+  const doel = ids.find(key => modules[key].stapIds.includes(stapId));
+  if (!doel) return;
+  lessen[doel] = modules[doel].stapIds.indexOf(stapId);
+  wissel(doel, 'uitleg');
+  $('les-titel').focus();
+}
+
 function werkSchuifBij(invoer) {
   const waarde = toonWaarde(Number(invoer.value), invoer.dataset.eenheid);
   tekst(`waarde-${invoer.dataset.regel}`, waarde);
@@ -424,6 +437,7 @@ tabPanel.addEventListener('submit', e => {
 });
 tabPanel.addEventListener('click', e => {
   const knop = e.target.closest('button');
+  if (knop?.matches('.uh-knop')) stopAnimatie();   // wie hulp opent, leest: het automatisch afspelen stopt dan
   if (!knop || (!knop.dataset.actie && knop.dataset.stap === undefined)) return;
   stopAnimatie();
   const r = ronde();
@@ -476,3 +490,5 @@ minderBeweging.addEventListener('change', () => {
 });
 window.addEventListener('hashchange', () => wissel(...leesRoute()));
 render();
+const terugBij = UitlegHulp.hervat();
+if (terugBij) naarStap(terugBij);

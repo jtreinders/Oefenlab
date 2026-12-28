@@ -1,6 +1,9 @@
 // Lab "Voltooid deelwoord". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/voltooid-deelwoord.js';
+
 export default {
+  hulp: HULP,
   titel: 'Voltooid deelwoord',
   regels: {
     'vd-t': 'Zwak werkwoord. Verleng met -e: je hoort een <b>t</b> (gefietste). Of: de laatste letter van het hele werkwoord zonder -en zit in ’t ex-fokschaap. Dus <b>-t</b>.',
@@ -15,11 +18,11 @@ export default {
     stappen: ['Zoek het voltooid deelwoord: het staat bij een vorm van hebben, zijn of worden.', 'Is het werkwoord sterk? Dan eindigt het meestal op -en: <i>gelopen, geschreven</i>.', 'Is het werkwoord zwak? Doe de verlengproef: zet er -e achter. Hoor je een d? Schrijf -d. Hoor je een t? Schrijf -t.', 'Hoor je het niet goed? Gebruik ’t ex-fokschaap: hele werkwoord zonder -en. Letter uit ’t ex-fokschaap? Dan -t. Anders -d.'],
     letop: ['Eindigt de stam al op een t of d? Dan komt er geen letter bij: <i>gezet, gebrand</i>.', 'Werkwoorden met be-, ge-, her-, ont-, ver- of er- krijgen geen extra ge-: <i>betaald, gebruikt, herhaald, verhuisd</i>.', 'Kijk naar het hele werkwoord, niet naar de ik-vorm: <i>verhuizen → verhuiz → verhuisd</i>.'],
     voorbeelden: [
-      { zin: 'Ik heb naar school [gefietst].', tekst: 'Fietsen → fiets. Verleng: gefietste. Je hoort een t: <b>gefietst</b>.' },
-      { zin: 'Mijn oma heeft [gebeld].', tekst: 'Bellen → bel. Verleng: gebelde. Je hoort een d: <b>gebeld</b>.' },
-      { zin: 'Wij hebben vijf kilometer [gelopen].', tekst: 'Lopen is sterk. Het voltooid deelwoord eindigt op -en: <b>gelopen</b>.' },
-      { zin: 'Hij heeft de rekening [betaald].', tekst: 'Betalen begint met be-: geen ge- ervoor. Verleng: betaalde. Dus <b>betaald</b>.' },
-      { zin: 'Zij zijn naar Breda [verhuisd].', tekst: 'Verhuizen → verhuiz. De z zit niet in ’t ex-fokschaap: <b>verhuisd</b>.' }
+      { id: 'vb-gefietst', zin: 'Ik heb naar school [gefietst].', tekst: 'Fietsen → fiets. Verleng: gefietste. Je hoort een t: <b>gefietst</b>.' },
+      { id: 'vb-gebeld', zin: 'Mijn oma heeft [gebeld].', tekst: 'Bellen → bel. Verleng: gebelde. Je hoort een d: <b>gebeld</b>.' },
+      { id: 'vb-gelopen', zin: 'Wij hebben vijf kilometer [gelopen].', tekst: 'Lopen is sterk. Het voltooid deelwoord eindigt op -en: <b>gelopen</b>.' },
+      { id: 'vb-betaald', zin: 'Hij heeft de rekening [betaald].', tekst: 'Betalen begint met be-: geen ge- ervoor. Verleng: betaalde. Dus <b>betaald</b>.' },
+      { id: 'vb-verhuisd', zin: 'Zij zijn naar Breda [verhuisd].', tekst: 'Verhuizen → verhuiz. De z zit niet in ’t ex-fokschaap: <b>verhuisd</b>.' }
     ],
     boom
   },

@@ -1,5 +1,8 @@
 // Lab "Gebiedende wijs" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/gebiedende-wijs.js';
+
 export default {
+  hulp: HULP,
   titel: 'Gebiedende wijs',
   regels: {
     gw: 'De gebiedende wijs is de <b>ik-vorm</b>: Kom! Lees! Pak je jas!',
@@ -14,11 +17,11 @@ export default {
     stappen: ['Is de zin een opdracht of verzoek zonder onderwerp? Dan staat er een gebiedende wijs, meestal vooraan.', 'Bepaal de ik-vorm: wat zeg je na <i>ik</i>? Ik kom, ik word, ik houd.', 'Schrijf de ik-vorm. Ook als die op een d eindigt: <i>Word, Houd, Vind</i>.', 'Staat er <i>u</i> achter het werkwoord? Dan ik-vorm + t: <i>Komt u, Wordt u</i>.'],
     letop: ['<i>Zijn</i> wordt <b>Wees</b>: Wees voorzichtig! <i>Hebben</i> wordt <b>Heb</b>: Heb geduld!', 'Met u: ik-vorm + t. Eindigt de ik-vorm al op een t, dan komt er geen t bij: <i>Wacht u maar even.</i>', 'Een vraag met jij of je is geen gebiedende wijs: <i>Vind jij het leuk?</i> Daar is <i>vind</i> de persoonsvorm.', 'Na een gebiedende wijs zet je een uitroepteken of een punt.', 'Bij <i>houden</i> mag je ook <b>Hou</b> schrijven: <i>Hou je vast!</i> Houd en Hou zijn allebei goed.'],
     voorbeelden: [
-      { zin: '[Kom] even hier!', tekst: 'Een opdracht zonder onderwerp. Ik-vorm: <b>Kom</b>.' },
-      { zin: '[Word] niet boos, het was een grapje.', tekst: 'Ik-vorm <i>word</i>. In de gebiedende wijs komt er geen t bij: <b>Word</b>.' },
-      { zin: '[Komt] u maar binnen.', tekst: 'Met <i>u</i>: ik-vorm + t. Dus <b>Komt</b>.' },
-      { zin: '[Wees] voorzichtig op de fiets.', tekst: '<i>Zijn</i> heeft een eigen vorm: <b>Wees</b>.' },
-      { zin: '[Houd] je goed vast.', tekst: 'Ik-vorm <i>houd</i>, zonder t: <b>Houd</b>.' }
+      { id: 'vb-kom', zin: '[Kom] even hier!', tekst: 'Een opdracht zonder onderwerp. Ik-vorm: <b>Kom</b>.' },
+      { id: 'vb-word', zin: '[Word] niet boos, het was een grapje.', tekst: 'Ik-vorm <i>word</i>. In de gebiedende wijs komt er geen t bij: <b>Word</b>.' },
+      { id: 'vb-komt', zin: '[Komt] u maar binnen.', tekst: 'Met <i>u</i>: ik-vorm + t. Dus <b>Komt</b>.' },
+      { id: 'vb-wees', zin: '[Wees] voorzichtig op de fiets.', tekst: '<i>Zijn</i> heeft een eigen vorm: <b>Wees</b>.' },
+      { id: 'vb-houd', zin: '[Houd] je goed vast.', tekst: 'Ik-vorm <i>houd</i>, zonder t: <b>Houd</b>.' }
     ]
   },
   stappen: [

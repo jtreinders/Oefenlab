@@ -1,5 +1,8 @@
 // Lab "Stijlfiguren" (leerjaar 2): opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/stijlfiguren.js';
+
 export default {
+  hulp: HULP,
   titel: 'Stijlfiguren',
   regels: {
     opsomming: 'Een <b>opsomming</b> noemt een rij dingen achter elkaar: <i>herten, zwijnen, vossen en uilen</i>.',
@@ -15,9 +18,9 @@ export default {
     stappen: ['Staat er een rij dingen? Tel ze: drie of meer.', 'Wordt de rij steeds sterker? Dan is het een climax.', 'Zijn het er precies drie? Opsomming in drieën. Is het een vaste combinatie? Drieslag.', 'Is het niet letterlijk waar, maar groter gemaakt? Overdrijving.', 'Staan er twee dingen tegenover elkaar? Tegenstelling.'],
     letop: ['Elke drieslag is een opsomming in drieën, maar niet andersom: in dit lab is alleen een bekende, vaste combinatie een drieslag. Soms wordt <i>drieslag</i> gebruikt voor elke opsomming van drie.', 'Een climax kan ook drie delen hebben. Wordt het steeds sterker, dan kies je climax.', 'Overdrijving is geen leugen: iedereen begrijpt dat het niet letterlijk bedoeld is.'],
     voorbeelden: [
-      { zin: 'Proef, ruik en geniet!', tekst: 'Opsomming in drieën.' },
-      { zin: 'Eerst regende het, toen stormde het, daarna raasde er een orkaan over het dorp.', tekst: 'Climax: steeds erger.' },
-      { zin: '[Klein] van stuk, [groot] van hart.', tekst: 'Tegenstelling: klein tegenover groot.' }
+      { id: 'vb-zin', zin: 'Proef, ruik en geniet!', tekst: 'Opsomming in drieën.' },
+      { id: 'vb-zin-2', zin: 'Eerst regende het, toen stormde het, daarna raasde er een orkaan over het dorp.', tekst: 'Climax: steeds erger.' },
+      { id: 'vb-klein', zin: '[Klein] van stuk, [groot] van hart.', tekst: 'Tegenstelling: klein tegenover groot.' }
     ]
   },
   stappen: [

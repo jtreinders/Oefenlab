@@ -1,5 +1,8 @@
 // Lab "Schooltaalwoorden" (leerjaar 1): opdrachtwoorden en begrippen die in alle vakken voorkomen. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/schooltaalwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Schooltaalwoorden',
   regels: {
     noemen: '<b>Noemen</b>: je geeft alleen de namen of punten, zonder uitleg. Een korte opsomming is genoeg.',
@@ -61,11 +64,11 @@ export default {
     stappen: ['Lees de toetsvraag en zoek het opdrachtwoord. Meestal staat het vooraan.', 'Bedenk wat dat woord van je vraagt. Kijk zo nodig in de tabel.', 'Zoek de begrippen in de vraag, zoals <i>oorzaak</i> of <i>kenmerk</i>. Weet je wat ze betekenen?', 'Maak je antwoord. Doe precies wat het opdrachtwoord zegt.', 'Lees je antwoord terug. Heb je bij <i>verklaar</i> een reden gegeven? Bij <i>vergelijk</i> overeenkomsten én verschillen?'],
     letop: ['<i>Noem</i> is iets anders dan <i>leg uit</i>. Bij <i>noem</i> is een korte opsomming genoeg. Uitleg geven kost dan alleen tijd.', 'Bij <i>vergelijk</i> geef je overeenkomsten én verschillen. Alleen verschillen is maar de helft.', 'Bij <i>verklaar</i> geef je een reden. Gebruik in je antwoord <i>doordat</i> of <i>omdat</i>.', 'Een <i>hypothese</i> schrijf je op vóór de proef. Een <i>conclusie</i> schrijf je op ná de proef.', 'Sommige woorden betekenen buiten school iets anders. Een <i>verband</i> om je arm is iets anders dan een verband tussen twee dingen.'],
     voorbeelden: [
-      { zin: '[Verklaar] waarom ijs drijft.', tekst: 'Opdrachtwoord <i>verklaar</i>: geef de reden. IJs drijft doordat de dichtheid van ijs kleiner is dan die van water.' },
-      { zin: '[Vergelijk] een kikker met een pad.', tekst: 'Opdrachtwoord <i>vergelijk</i>: noem overeenkomsten (allebei amfibieën) en verschillen (huid glad of ruw).' },
-      { zin: '[Noem] drie metalen.', tekst: 'Opdrachtwoord <i>noem</i>: een korte opsomming is genoeg. IJzer, koper, goud.' },
-      { zin: 'Een [gevolg] van regen is een natte straat.', tekst: 'Begrip <i>gevolg</i>: wat er gebeurt door iets anders. De regen is de oorzaak.' },
-      { zin: 'Mijn [hypothese] is dat de plant groeit.', tekst: 'Begrip <i>hypothese</i>: een verwachting die je nog moet testen.' }
+      { id: 'vb-verklaar', zin: '[Verklaar] waarom ijs drijft.', tekst: 'Opdrachtwoord <i>verklaar</i>: geef de reden. IJs drijft doordat de dichtheid van ijs kleiner is dan die van water.' },
+      { id: 'vb-vergelijk', zin: '[Vergelijk] een kikker met een pad.', tekst: 'Opdrachtwoord <i>vergelijk</i>: noem overeenkomsten (allebei amfibieën) en verschillen (huid glad of ruw).' },
+      { id: 'vb-noem', zin: '[Noem] drie metalen.', tekst: 'Opdrachtwoord <i>noem</i>: een korte opsomming is genoeg. IJzer, koper, goud.' },
+      { id: 'vb-gevolg', zin: 'Een [gevolg] van regen is een natte straat.', tekst: 'Begrip <i>gevolg</i>: wat er gebeurt door iets anders. De regen is de oorzaak.' },
+      { id: 'vb-hypothese', zin: 'Mijn [hypothese] is dat de plant groeit.', tekst: 'Begrip <i>hypothese</i>: een verwachting die je nog moet testen.' }
     ]
   },
   stappen: [

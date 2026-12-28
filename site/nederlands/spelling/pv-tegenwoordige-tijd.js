@@ -1,6 +1,9 @@
 // Lab "Persoonsvorm: tegenwoordige tijd". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
 import boom from './schema-werkwoordspelling.js';
+import HULP from './hulp/pv-tegenwoordige-tijd.js';
+
 export default {
+  hulp: HULP,
   titel: 'Persoonsvorm: tegenwoordige tijd',
   regels: {
     ik: 'Het onderwerp is <b>ik</b>. Schrijf de <b>ik-vorm</b>: ik loop, ik vind.',
@@ -16,12 +19,12 @@ export default {
     stappen: ['Zoek de persoonsvorm. Zet de zin in een andere tijd: het werkwoord dat verandert, is de persoonsvorm.', 'Zoek het onderwerp: wie of wat + persoonsvorm?', 'Bepaal de ik-vorm: wat zeg je na <i>ik</i>? Ik loop, ik vind, ik word.', 'Ik? Dan de ik-vorm. Jij achter de persoonsvorm? Ook de ik-vorm. Ander enkelvoud? Ik-vorm + t. Meervoud? Het hele werkwoord.'],
     letop: ['Eindigt de ik-vorm op een d? Dan schrijf je bij hij, zij en het toch een t erachter: <i>hij vindt, het wordt</i>.', 'Eindigt de ik-vorm al op een t? Dan komt er geen t bij: <i>hij zit, zij zet</i>.', 'Twijfel je over de t? Vervang het werkwoord door <i>lopen</i>. Hoor je een t (hij loopt)? Dan schrijf je een t.', 'Bij <i>u</i> schrijf je meestal ook ik-vorm + t: <i>u wordt</i>.'],
     voorbeelden: [
-      { zin: 'Ik [fiets] elke dag naar school.', tekst: 'Het onderwerp is <i>ik</i>. Je schrijft de ik-vorm: <b>fiets</b>.' },
-      { zin: 'Mijn zus [fietst] ook naar school.', tekst: 'Het onderwerp is <i>mijn zus</i>: enkelvoud. Ik-vorm + t: <b>fietst</b>.' },
-      { zin: 'Hij [vindt] de toets moeilijk.', tekst: 'De ik-vorm is <i>vind</i>. Bij <i>hij</i> komt er een t bij: <b>vindt</b>.' },
-      { zin: '[Word] jij morgen dertien?', tekst: '<i>Jij</i> staat achter de persoonsvorm. Dan schrijf je alleen de ik-vorm: <b>word</b>.' },
-      { zin: 'Jij [wordt] morgen dertien.', tekst: 'Nu staat <i>jij</i> vóór de persoonsvorm. Ik-vorm + t: <b>wordt</b>.' },
-      { zin: 'Wij [vinden] de film spannend.', tekst: 'Het onderwerp is <i>wij</i>: meervoud. Je schrijft het hele werkwoord: <b>vinden</b>.' }
+      { id: 'vb-fiets', zin: 'Ik [fiets] elke dag naar school.', tekst: 'Het onderwerp is <i>ik</i>. Je schrijft de ik-vorm: <b>fiets</b>.' },
+      { id: 'vb-fietst', zin: 'Mijn zus [fietst] ook naar school.', tekst: 'Het onderwerp is <i>mijn zus</i>: enkelvoud. Ik-vorm + t: <b>fietst</b>.' },
+      { id: 'vb-vindt', zin: 'Hij [vindt] de toets moeilijk.', tekst: 'De ik-vorm is <i>vind</i>. Bij <i>hij</i> komt er een t bij: <b>vindt</b>.' },
+      { id: 'vb-word', zin: '[Word] jij morgen dertien?', tekst: '<i>Jij</i> staat achter de persoonsvorm. Dan schrijf je alleen de ik-vorm: <b>word</b>.' },
+      { id: 'vb-wordt', zin: 'Jij [wordt] morgen dertien.', tekst: 'Nu staat <i>jij</i> vóór de persoonsvorm. Ik-vorm + t: <b>wordt</b>.' },
+      { id: 'vb-vinden', zin: 'Wij [vinden] de film spannend.', tekst: 'Het onderwerp is <i>wij</i>: meervoud. Je schrijft het hele werkwoord: <b>vinden</b>.' }
     ],
     boom
   },

@@ -1,5 +1,8 @@
 // Lab "Meervouden". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/meervouden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Meervouden',
   regels: {
     en: 'Je zet <b>-en</b> achter het enkelvoud. Verder verandert er niets: vriend → vrienden.',
@@ -17,11 +20,11 @@ export default {
     stappen: ['Zeg het meervoud hardop: <i>één brief, twee brieven</i>.', 'Hoor je een v of z waar het enkelvoud een f of s heeft? Schrijf die v of z.', 'Is de klinker kort (jas)? Verdubbel dan de medeklinker: jassen.', 'Is de klinker lang en dubbel geschreven (muur)? Haal dan een klinker weg: muren.'],
     letop: ['Een lange klinker aan het eind van een lettergreep schrijf je met één letter: <i>mu-ren, bo-men</i>.', 'Bij <b>-s</b> verandert er niets aan het woord: <i>tafel → tafels</i>.', 'Twijfel je? Kijk in een woordenboek.'],
     voorbeelden: [
-      { zin: 'Ik heb twee [brieven] gekregen.', tekst: 'Brief → <b>brieven</b>. De f wordt een v.' },
-      { zin: 'In de wei lopen veel [ganzen].', tekst: 'Gans → <b>ganzen</b>. De s wordt een z.' },
-      { zin: 'Aan de kapstok hangen drie [jassen].', tekst: 'Jas → <b>jassen</b>. De s verdubbelt, zodat de a kort blijft.' },
-      { zin: 'De [muren] zijn wit geverfd.', tekst: 'Muur → <b>muren</b>. Er gaat een u weg. Mu-ren: de u blijft lang.' },
-      { zin: 'De [wielrenners] rijden heel snel.', tekst: 'Wielrenner → <b>wielrenners</b>. Er komt alleen een -s achter.' }
+      { id: 'vb-brieven', zin: 'Ik heb twee [brieven] gekregen.', tekst: 'Brief → <b>brieven</b>. De f wordt een v.' },
+      { id: 'vb-ganzen', zin: 'In de wei lopen veel [ganzen].', tekst: 'Gans → <b>ganzen</b>. De s wordt een z.' },
+      { id: 'vb-jassen', zin: 'Aan de kapstok hangen drie [jassen].', tekst: 'Jas → <b>jassen</b>. De s verdubbelt, zodat de a kort blijft.' },
+      { id: 'vb-muren', zin: 'De [muren] zijn wit geverfd.', tekst: 'Muur → <b>muren</b>. Er gaat een u weg. Mu-ren: de u blijft lang.' },
+      { id: 'vb-wielrenners', zin: 'De [wielrenners] rijden heel snel.', tekst: 'Wielrenner → <b>wielrenners</b>. Er komt alleen een -s achter.' }
     ]
   },
   stappen: [

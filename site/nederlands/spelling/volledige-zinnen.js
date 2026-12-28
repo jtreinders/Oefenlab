@@ -1,5 +1,8 @@
 // Lab "Volledige zinnen". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/volledige-zinnen.js';
+
 export default {
+  hulp: HULP,
   titel: 'Volledige zinnen',
   regels: {
     vol: 'Dit is een <b>volledige zin</b>: er staan een <b>onderwerp</b> en een <b>persoonsvorm</b> in, met een hoofdletter aan het begin en een leesteken aan het eind.',
@@ -13,10 +16,10 @@ export default {
     stappen: ['Zoek de persoonsvorm. Is er geen? Dan is het geen volledige zin.', 'Zoek het onderwerp: wie of wat + persoonsvorm? Ontbreekt het? Dan is het geen volledige zin.', 'Maak een volledige zin: gebruik woorden uit de vraag en vul aan met een onderwerp en een persoonsvorm.', 'Begin met een hoofdletter en eindig met een punt, vraagteken of uitroepteken.'],
     letop: ['Een antwoord als <i>Al gedaan!</i> is in een gesprek prima. In een verslag of een e-mail schrijf je: <i>Ik heb het al gedaan.</i>', 'Gebruik nooit twee leestekens na elkaar.', 'In een gewone zin staat de persoonsvorm op de tweede plaats: <i>Morgen <b>ga</b> ik zwemmen.</i>'],
     voorbeelden: [
-      { zin: '[Ik] [trakteer] vanwege mijn verjaardag.', tekst: 'Onderwerp: <b>ik</b>. Persoonsvorm: <b>trakteer</b>. Dit is een volledige zin.' },
-      { zin: '[Niek] [slaapt] tot twaalf uur uit.', tekst: 'Het korte antwoord <i>Tot twaalf uur</i> is nu een volledige zin, met onderwerp en persoonsvorm.' },
-      { zin: '[Vitesse] [heeft] de wedstrijd gewonnen.', tekst: 'Onderwerp: <b>Vitesse</b>. Persoonsvorm: <b>heeft</b>.' },
-      { zin: '[Ik] [kan] best een kwartier eerder komen.', tekst: 'Van <i>Kan best</i> maak je een volledige zin: het onderwerp <b>ik</b> komt erbij.' }
+      { id: 'vb-ik', zin: '[Ik] [trakteer] vanwege mijn verjaardag.', tekst: 'Onderwerp: <b>ik</b>. Persoonsvorm: <b>trakteer</b>. Dit is een volledige zin.' },
+      { id: 'vb-niek', zin: '[Niek] [slaapt] tot twaalf uur uit.', tekst: 'Het korte antwoord <i>Tot twaalf uur</i> is nu een volledige zin, met onderwerp en persoonsvorm.' },
+      { id: 'vb-vitesse', zin: '[Vitesse] [heeft] de wedstrijd gewonnen.', tekst: 'Onderwerp: <b>Vitesse</b>. Persoonsvorm: <b>heeft</b>.' },
+      { id: 'vb-ik-2', zin: '[Ik] [kan] best een kwartier eerder komen.', tekst: 'Van <i>Kan best</i> maak je een volledige zin: het onderwerp <b>ik</b> komt erbij.' }
     ]
   },
   stappen: [

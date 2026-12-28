@@ -66,6 +66,22 @@ const lees5 = (naam, map, js, reeks = {}) => ({ naam, vak: 'nederlands', pagina:
   stappen: () => alle(stuk(lees(`site/nederlands/${map}/${js}`), 'const SLEUTEL', 'let UITLEG'), /uid: ['`]([^'`]+)['`]/g).flatMap(id => reeks[id] || [id]),
   hulp: async () => (await laad(`site/nederlands/${map}/uitleghulp.js`)).HULP });
 
+/* Grammaticalab: per onderwerp een kleine pagina met vier vaste plekken; index.html laat dezelfde hulp zien. */
+const grammatica = (naam, id, bestand) => ({ naam, vak: 'nederlands', pagina: `nederlands/grammaticalab/${bestand}.html`,
+  stappen: async () => (await laad('site/nederlands/grammaticalab/uitleghulp.js')).PLEKKEN,
+  hulp: async () => (await laad('site/nederlands/grammaticalab/uitleghulp.js')).HULP[id] });
+const GRAMMATICA = (await laad('site/nederlands/grammaticalab/uitleg.js')).ONDERWERPEN.map(o => grammatica(o.naam, o.id, o.naam.toLowerCase().replaceAll(' ', '-')));
+
+/* Taallabs op nederlands/taallabs/taal.js: per lab een eigen soort stap. */
+const taal = (naam, map, stappen) => ({ naam, vak: 'nederlands', pagina: `nederlands/taallabs/${map}/index.html`, stappen,
+  hulp: async () => (await laad(`site/nederlands/taallabs/${map}/uitleghulp.js`)).HULP });
+const TAALJS = [
+  taal('Nederlands leren (NT2)', 'nt2', async () => (await laad('site/nederlands/taallabs/nt2/lessen.js')).lessen.map(l => l.id)),
+  taal('Gesprekken voeren', 'gesprek', () => ['kort', 'lang'].flatMap(s => [1, 2, 3].map(i => `${s}-${i}`))),
+  taal('Uitspraak', 'uitspraak', async () => [...new Set(Object.values((await laad('site/nederlands/taallabs/uitspraak/voorbeelden.js')).voorbeelden).flat().map(v => v.soort.split(' ')[0].toLowerCase()))]),
+  taal('Klankmaker', 'klankmaker', () => alle(stuk(lees('site/nederlands/taallabs/klankmaker/app.js'), 'const HULP_IDS = [', '];'), /'([^']+)'/g))
+];
+
 /* Wiskundelabs uit bronnen/wiskundelab/: stappen uit WALKS in lab.js, hulp uit hulp.js in dezelfde map. */
 const wis = (naam, id) => ({ naam, vak: 'wiskunde', pagina: `wiskunde/${id}.html`,
   stappen: () => alle(stuk(lees(`bronnen/wiskundelab/labs/${id}/lab.js`), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
@@ -111,6 +127,10 @@ const stoffen = (naam, bestand, delen, vak = 'scheikunde') => { const hoort = id
 
 /* Technieklabs (#2276, ronde 7). `techWalk`: stappen in WALK in index.html (Overbrengingen, Hydrauliek en ronde 10). `machines`: labs op techniek/machines/app.js,
    met de ID's in `stapIds` naast `steps`; elke stap moet een ID hebben. */
+/* Technieklab met `stapIds` naast de stappen in een los lesbestand: geef de lijst onderdelen; elk onderdeel heeft evenveel IDs als stappen. */
+const techLessen = (naam, map, bestand, delen) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
+  stappen: async () => delen(await laad(`site/techniek/${map}/${bestand}`)).flatMap(d => d.stapIds?.length === (d.steps ?? d.stappen ?? d.les).length ? d.stapIds : [`${naam}: aantal IDs klopt niet`]),
+  hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
 const techWalk = (naam, map) => ({ naam, vak: 'techniek', pagina: `techniek/${map}/index.html`,
   stappen: () => alle(stuk(lees(`site/techniek/${map}/index.html`), 'const WALK=[', '\n];'), /\{id:'([^']+)',t:/g),
   hulp: async () => (await laad(`site/techniek/${map}/uitleghulp.js`)).HULP });
@@ -149,6 +169,8 @@ const LABS = [
     stappen: () => alle(stuk(lees('bronnen/wiskundelab/labs/complexe-getallen/lab.js'), 'const WALKS=[', 'const LAB='), /\{id:'([^']+)',t:/g),
     hulp: async () => new Function(lees('bronnen/wiskundelab/labs/complexe-getallen/hulp.js') + ';return HULP;')() },
   ...TAALLABS,
+  ...GRAMMATICA,
+  ...TAALJS,
   { naam: 'Literaire begrippen', vak: 'frans', pagina: 'frans/literaire-begrippen/index.html',
     stappen: async () => (await laad('site/frans/literaire-begrippen/inhoud.js')).WALK.map(w => w.id),
     hulp: async () => (await laad('site/frans/literaire-begrippen/uitleghulp.js')).HULP },
@@ -349,6 +371,12 @@ const LABS = [
   { naam: 'Schematisch samenvatten', vak: 'nederlands', pagina: 'nederlands/schematisch-samenvatten/index.html',
     stappen: () => alle(stuk(lees('site/nederlands/schematisch-samenvatten/schema.js'), 'const DIAS = [', '// einde DIAS'), /\{ id: '([^']+)', kop:/g),
     hulp: async () => (await laad('site/nederlands/schematisch-samenvatten/uitleghulp.js')).HULP },
+  techLessen('Installaties in huis', 'installatietechnieklab', 'lessen.js', m => Object.values(m.modules)),
+  techLessen('Auto: remmen, sturen en veren', 'autotechnieklab', 'lessen.js', m => Object.values(m.lessons)),
+  techLessen('Zonnepanelen, wind en waterstof', 'duurzame-energielab', 'lessen.js', m => Object.values(m.modules)),
+  techLessen('Beton, balken en bruggen', 'bouwtechnieklab', 'lesstof.js', m => Object.values(m.modules)),
+  techLessen('Elektrische auto', 'elektrische-voertuigenlab', 'lessen.js', m => Object.values(m.lessen).flatMap(l => l.voorbeelden)),
+  techLessen('Procestechniek', 'procesindustrielab', 'inhoud.js', m => m.modules),
   { naam: 'Fiets', vak: 'techniek', pagina: 'techniek/fietstechnieklab/index.html',
     stappen: async () => (await laad('site/techniek/fietstechnieklab/proeven.js')).modules.flatMap(m => m.demo.map(d => d[3]?.id ?? `${m.id}: '${d[0]}' heeft geen ID`)),
     hulp: async () => (await laad('site/techniek/fietstechnieklab/uitleghulp.js')).HULP },

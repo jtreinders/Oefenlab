@@ -1,5 +1,8 @@
 // Lab "Engelse werkwoorden" (leerjaar 2). Eigen zinnen (geschreven voor Oefenlab, 2026). Vormen volgens de Woordenlijst (Taalunie). Zie taallab.js voor de notatie.
+import HULP from './hulp/engelse-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Engelse werkwoorden',
   regels: {
     'eng-stam': 'Tegenwoordige tijd. De ik-vorm is het Engelse werkwoord zoals je het in het Engels schrijft: ik <b>update</b>, ik <b>like</b>. Bij hij, zij en jij vóór de pv komt er een <b>t</b> achter: hij <b>updatet</b>. Meervoud: het hele werkwoord.',
@@ -13,11 +16,11 @@ export default {
     stappen: ['Schrijf de stam zoals in het Engels: <i>update, like, download, game</i>. De e aan het eind hoor je niet, maar hij blijft staan.', 'Tegenwoordige tijd: dezelfde regels als altijd. Ik-vorm, ik-vorm + t of het hele werkwoord.', 'Verleden tijd en voltooid deelwoord: spreek de stam uit. Hoor je aan het eind een klank uit ’t ex-fokschaap? Dan -te of -t. Anders -de of -d.', 'Twijfel je? Kijk in de Woordenlijst (woordenlijst.org).'],
     letop: ['Je kijkt naar de <b>klank</b>, niet naar de letter: <i>skate</i> eindigt op een t-klank → skatete. <i>Game</i> eindigt op een m-klank → gamede.', '<i>Racen</i> spreek je uit met een s-klank: racete, geracet.', '<i>Crashen</i> eindigt op een sj-klank. Die hoort bij ’t ex-fokschaap: crashte, gecrasht.', 'Na ge- met een klinker: <i>geüpdatet</i> (trema) en <i>ge-e-maild</i> (streepje).'],
     voorbeelden: [
-      { zin: 'Mijn broer [updatet] zijn telefoon.', tekst: 'Stam <i>update</i>, onderwerp hij: + t. Dus <b>updatet</b>.' },
-      { zin: 'Gisteren [downloadde] ik een spel.', tekst: 'Download eindigt op een d-klank. Niet in ’t ex-fokschaap: -de. Dus <b>downloadde</b>.' },
-      { zin: 'Zij [skatete] de hele middag.', tekst: 'Skate klinkt als [skeet]: een t-klank. Dus -te: <b>skatete</b>.' },
-      { zin: 'Hij heeft de foto [geliket].', tekst: 'Like klinkt als [laik]: een k-klank. Dus ge- + like + t: <b>geliket</b>.' },
-      { zin: 'Wij hebben de hele avond [gegamed].', tekst: 'Game klinkt als [geem]: een m-klank. Dus ge- + game + d: <b>gegamed</b>.' }
+      { id: 'vb-updatet', zin: 'Mijn broer [updatet] zijn telefoon.', tekst: 'Stam <i>update</i>, onderwerp hij: + t. Dus <b>updatet</b>.' },
+      { id: 'vb-downloadde', zin: 'Gisteren [downloadde] ik een spel.', tekst: 'Download eindigt op een d-klank. Niet in ’t ex-fokschaap: -de. Dus <b>downloadde</b>.' },
+      { id: 'vb-skatete', zin: 'Zij [skatete] de hele middag.', tekst: 'Skate klinkt als [skeet]: een t-klank. Dus -te: <b>skatete</b>.' },
+      { id: 'vb-geliket', zin: 'Hij heeft de foto [geliket].', tekst: 'Like klinkt als [laik]: een k-klank. Dus ge- + like + t: <b>geliket</b>.' },
+      { id: 'vb-gegamed', zin: 'Wij hebben de hele avond [gegamed].', tekst: 'Game klinkt als [geem]: een m-klank. Dus ge- + game + d: <b>gegamed</b>.' }
     ]
   },
   stappen: [

@@ -1,5 +1,8 @@
 // Lab "Stijlfouten" (leerjaar 2): pleonasme, tautologie en contaminatie. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/stijlfouten.js';
+
 export default {
+  hulp: HULP,
   titel: 'Stijlfouten',
   regels: {
     pleonasme: 'Een <b>pleonasme</b> is dubbelop: je noemt een eigenschap die al in het woord zit. Het gaat om twee verschillende woordsoorten, zoals <i>een <b>ronde</b> bal</i> (een bal is altijd rond) of <i><b>weer</b> herbouwen</i>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Lees de zin en zoek woorden die hetzelfde zeggen.', 'Zit de eigenschap al in het andere woord (rond bij bal)? Dan is het een pleonasme.', 'Zijn het twee woorden van dezelfde soort met dezelfde betekenis? Dan is het een tautologie.', 'Lijkt het op twee uitdrukkingen tegelijk? Dan is het een contaminatie.', 'Verbeter de zin: schrap het overbodige woord of kies één uitdrukking.'],
     letop: ['Vaste combinaties zoals <i>vast en zeker</i> en <i>paal en perk</i> zijn geen fout, maar een stijlfiguur.', 'Een pleonasme om iets te benadrukken (<i>met mijn eigen ogen</i>) is ook een stijlfiguur.', 'Een contaminatie is altijd een fout. Een bewust grapje met taal heet een woordspeling.'],
     voorbeelden: [
-      { zin: 'De keeper ving de [ronde] bal.', tekst: 'Pleonasme: een bal is altijd rond.' },
-      { zin: 'Ik was [blij] en [verheugd].', tekst: 'Tautologie: twee bijvoeglijke naamwoorden met dezelfde betekenis.' },
-      { zin: 'Die jas [kost] [duur].', tekst: 'Contaminatie van <i>kost veel</i> en <i>is duur</i>.' }
+      { id: 'vb-ronde', zin: 'De keeper ving de [ronde] bal.', tekst: 'Pleonasme: een bal is altijd rond.' },
+      { id: 'vb-blij', zin: 'Ik was [blij] en [verheugd].', tekst: 'Tautologie: twee bijvoeglijke naamwoorden met dezelfde betekenis.' },
+      { id: 'vb-kost', zin: 'Die jas [kost] [duur].', tekst: 'Contaminatie van <i>kost veel</i> en <i>is duur</i>.' }
     ]
   },
   stappen: [

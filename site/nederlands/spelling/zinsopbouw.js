@@ -1,5 +1,8 @@
 // Lab "Zinsopbouw en zinslengte" (leerjaar 2): variatie in zinsopbouw (OPA, APO, POA, PA) en in zinslengte. Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/zinsopbouw.js';
+
 export default {
+  hulp: HULP,
   titel: 'Zinsopbouw en zinslengte',
   regels: {
     OPA: '<b>OPA</b>: de zin begint met het <b>o</b>nderwerp, dan de <b>p</b>ersoonsvorm, dan de <b>a</b>ndere zinsdelen: <i>De bus vertrekt om acht uur.</i>',
@@ -16,9 +19,9 @@ export default {
     stappen: ['Zoek de persoonsvorm.', 'Zoek het onderwerp: wie of wat + persoonsvorm?', 'Wat staat er vooraan: het onderwerp (OPA), een ander zinsdeel (APO) of de persoonsvorm (POA of PA)?', 'Geen onderwerp? Dan is het de gebiedende wijs: PA.', 'Tel de persoonsvormen: één is een enkelvoudige zin, twee of meer een samengestelde zin.'],
     letop: ['Korte zinnen geven tempo en passen bij actie. Lange zinnen zijn moeilijker te lezen: maak ze niet te lang.', 'In een APO-zin staat het onderwerp achter de persoonsvorm: <i>Gisteren <b>vond</b> <b>mijn buurjongen</b> een portemonnee.</i>', 'Meer werkwoorden betekent niet meer persoonsvormen: <i>Ik <b>wil</b> morgen gaan zwemmen</i> is een enkelvoudige zin.'],
     voorbeelden: [
-      { zin: '[Om] [acht] [uur] vertrekt de bus.', tekst: 'APO: de zin begint met een ander zinsdeel. De persoonsvorm <i>vertrekt</i> staat op de tweede plaats.' },
-      { zin: '[Vertrekt] de bus om acht uur?', tekst: 'POA: een vraagzin begint met de persoonsvorm.' },
-      { zin: 'Het [regent], maar de zon [schijnt].', tekst: 'Twee persoonsvormen: een samengestelde zin.' }
+      { id: 'vb-om', zin: '[Om] [acht] [uur] vertrekt de bus.', tekst: 'APO: de zin begint met een ander zinsdeel. De persoonsvorm <i>vertrekt</i> staat op de tweede plaats.' },
+      { id: 'vb-vertrekt', zin: '[Vertrekt] de bus om acht uur?', tekst: 'POA: een vraagzin begint met de persoonsvorm.' },
+      { id: 'vb-regent', zin: 'Het [regent], maar de zon [schijnt].', tekst: 'Twee persoonsvormen: een samengestelde zin.' }
     ]
   },
   stappen: [
