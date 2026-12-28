@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrices en determinanten – stelsels oplossen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/matrices.html">
+<meta name="description" content="Reken met matrices, bepaal een determinant en een inverse en los stelsels op met twee en drie onbekenden.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/matrices/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.x-g{fill:var(--ink);font-variant-numeric:tabular-nums}.x-v{fill:var(--green);font-weight:700}.x-b{fill:#8a4a06;font-weight:700}.x-z{fill:var(--muted)}
+.x-haak{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.x-vv{fill:var(--wash)}.x-vb{fill:#f4b03c;fill-opacity:.3}
+.x-tl{font-size:19px;fill:var(--muted)}
+.mtx{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;padding:0 .4em;margin:0 .15em;border:solid currentColor;border-width:0 2px;background:linear-gradient(currentColor,currentColor) 0 0/6px 2px,linear-gradient(currentColor,currentColor) 0 100%/6px 2px,linear-gradient(currentColor,currentColor) 100% 0/6px 2px,linear-gradient(currentColor,currentColor) 100% 100%/6px 2px;background-repeat:no-repeat;column-gap:.8em;font-variant-numeric:tabular-nums}
+.vlakrooster{stroke:#b9c6e6;stroke-width:1.5}
+.m-gebied{fill:#f4b03c;fill-opacity:.35;stroke:none}.m-gebied2{fill:#b3261e;fill-opacity:.2;stroke:none}
+.m-fig{fill:var(--green);fill-opacity:.35;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round}.m-fig0{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Matrices en determinanten <small>rekenen met rijen en kolommen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=matrices">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het bord">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het bord" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab is verdieping voor vwo bovenbouw en een start voor het hoger onderwijs. Het bouwt voort op <a href="lijnenlab.html">Lijnen en stelsels</a> en <a href="vectoren.html">Vectoren en coördinaten</a>. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Notatie: een matrix heeft rechte haken, een determinant heeft rechte strepen. Vectoren zijn kolommen, en de matrix staat altijd links van de vector. Een matrix met m rijen en n kolommen heet een m × n-matrix. Bij invoer vult de leerling elk getal apart in, met de rij en de kolom erbij.</p>
+    <p>De inverse is uitgewerkt voor 2 × 2. Bij drie onbekenden gebruikt het lab vegen en de regel van Cramer. De determinant van een 3 × 3-matrix gaat met de regel van Sarrus. Die regel werkt niet voor grotere matrices. Eigenwaarden, rang en vectorruimten zitten niet in dit lab. Alle opgaven komen uit op hele getallen of korte decimalen, zodat het om de methode gaat. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Matrices optellen en vermenigvuldigen, de determinant, de inverse, een stelsel met twee of drie onbekenden oplossen, de regel van Cramer en vegen. Zie wat een matrix met het vlak doet: draaien, spiegelen en vergroten.</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt matrices optellen en met een getal vermenigvuldigen.</li><li>Je kunt een matrix met een vector of een matrix vermenigvuldigen.</li><li>Je kunt uitleggen wat een matrix met het vlak doet.</li><li>Je kunt een determinant van 2 × 2 en 3 × 3 berekenen.</li><li>Je kunt de inverse van een 2 × 2-matrix berekenen.</li><li>Je kunt een stelsel met twee onbekenden oplossen met een matrix.</li><li>Je kunt de regel van Cramer gebruiken.</li><li>Je kunt een stelsel met drie onbekenden oplossen door te vegen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een rooster met de letter F dat meebeweegt als je de twee kolommen van de matrix versleept</li><li>Een rij en een kolom gekleurd in twee matrices: samen geven ze één getal van de uitkomst</li><li>Een parallellogram in een rechthoek: de oppervlakte is de determinant</li><li>Twee lijnen die snijden, evenwijdig lopen of samenvallen, met hun determinant</li><li>Een blok van drie bij vier getallen waarin stap voor stap nullen verschijnen</li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='matrices';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Matrices en determinanten ---------- */
+/* Gedeeld deel van de wiskundelabs: tekenen in een plat vlak waar één stap opzij even groot is als één stap omhoog.
+   Zo blijven cirkels rond en hoeken echt. Voor meetkunde, vectoren en kegelsneden. Hoeken in graden.
+   meetvlak(venster, K=>svg, {alt, assen, rooster, marge}) geeft een scène voor toon(); venster = {x0,x1,y0,y1} of een lijst punten.
+   K heeft: S, lijn, vorm, cirkel, boog, hoek, recht, tekst, punt, zijde, pijl, kromme, greep. */
+const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
+const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan2=(y,x)=>Math.atan2(y,x)/RAD;
+const f1=n=>+n.toFixed(1),rondaf=x=>nl(r1(x)),graden=g=>`${nl(r1(g))}°`;
+const plus=(p,q)=>[p[0]+q[0],p[1]+q[1]],min=(p,q)=>[p[0]-q[0],p[1]-q[1]],maal=(k,p)=>[k*p[0],k*p[1]],lengte=p=>Math.hypot(p[0],p[1]),afst=(p,q)=>lengte(min(q,p)),pool=(r,g)=>[r*cos(g),r*sin(g)],midden=(p,q)=>maal(.5,plus(p,q));
+const draaiP=(p,g)=>[p[0]*cos(g)-p[1]*sin(g),p[0]*sin(g)+p[1]*cos(g)];
+function meetvlak(v,teken,{alt='Tekening',assen=false,rooster=assen,marge=assen?26:58,B=560,H=520,stap=1}={}){
+  if(Array.isArray(v)){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);v={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
+  const s=Math.min((B-2*marge)/((v.x1-v.x0)||1),(H-2*marge)/((v.y1-v.y0)||1)),ox=(B-(v.x1-v.x0)*s)/2,oy=(H-(v.y1-v.y0)*s)/2;
+  const S=p=>[ox+(p[0]-v.x0)*s,oy+(v.y1-p[1])*s],xy=p=>S(p).map(f1).join(',');
+  const txt=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const lijn=(p,q,c='m-lijn')=>{const a=S(p),b=S(q);return `<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;};
+  const pad=(ps,c)=>`<polyline class="${c}" fill="none" points="${ps.map(xy).join(' ')}"/>`;
+  const K={s,S,lijn,pad,
+    vorm:(ps,c='m-vlak')=>`<polygon class="${c}" points="${ps.map(xy).join(' ')}"/>`,
+    cirkel:(m,r,c='m-cirkel')=>{const a=S(m);return `<circle class="${c}" cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r*s)}"/>`;},
+    boog:(m,r,g1,g2,c='m-boog')=>pad(Array.from({length:49},(_,i)=>plus(m,pool(r,g1+(g2-g1)*i/48))),c),
+    // hoek bij p tussen de richtingen naar a en b (de kleinste); r in beeldpunten
+    hoek:(p,a,b,t,{r=36,c='m-boog',vul=true,ct='m-hoektxt',ver=0}={})=>{const g1=atan2(a[1]-p[1],a[0]-p[0]);let d=atan2(b[1]-p[1],b[0]-p[0])-g1;while(d>180)d-=360;while(d<-180)d+=360;
+      const ps=Array.from({length:25},(_,i)=>plus(p,pool(r/s,g1+d*i/24))),af=r+22+(Math.abs(d)<28?34:Math.abs(d)<45?14:0)+ver,q=S(plus(p,pool(af/s,g1+d/2)));
+      return (vul?`<polygon class="m-hoekvlak" points="${[p,...ps].map(xy).join(' ')}"/>`:'')+pad(ps,c)+(t?txt(q[0],q[1]+7,t,ct):'');},
+    recht:(p,a,b,m=15)=>{const e=q=>{const w=min(q,p);return maal(m/s/(lengte(w)||1),w);},u=e(a),w=e(b);return pad([plus(p,u),plus(plus(p,u),w),plus(p,w)],'m-recht');},
+    tekst:(p,t,{dx=0,dy=0,c='m-txt',a='middle'}={})=>{const q=S(p);return txt(q[0]+dx,q[1]+dy,t,c,a);},
+    punt:(p,t,{dx=0,dy=-14,c='m-pt',r=6,a='middle',ct='m-letter'}={})=>{const q=S(p);return `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}"/>`+(t?txt(q[0]+dx,q[1]+dy,t,ct,a):'');},
+    // tekst naast het midden van pq, aan de kant die van `weg` af ligt
+    zijde:(p,q,t,{weg=null,af=22,c='m-zijtxt'}={})=>{const a=S(p),b=S(q),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];
+      if(weg){const w=S(weg);if(n[0]*(w[0]-m[0])+n[1]*(w[1]-m[1])>0)n=[-n[0],-n[1]];}const br=String(t).length*4.4;
+      return txt(m[0]+n[0]*(af+br*Math.abs(n[0])),m[1]+n[1]*af+7,t,c);},
+    pijl:(p,q,c='m-pijl')=>{const a=S(p),b=S(q),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)return '';const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=Math.min(17,l*.6),z=[b[0]-u[0]*k,b[1]-u[1]*k];
+      return `<g class="${c}"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(z[0])}" y2="${f1(z[1])}"/><path d="M${f1(b[0])} ${f1(b[1])}L${f1(z[0]-u[1]*k*.5)} ${f1(z[1]+u[0]*k*.5)}L${f1(z[0]+u[1]*k*.5)} ${f1(z[1]-u[0]*k*.5)}Z"/></g>`;},
+    kromme:(fn,t0,t1,c='m-kromme',n=160)=>{let d='',aan=false;for(let i=0;i<=n;i++){const p=fn(t0+(t1-t0)*i/n);if(!p||!p.every(Number.isFinite)||Math.abs(p[0])>1e4||Math.abs(p[1])>1e4){aan=false;continue;}d+=(aan?'L':'M')+S(p).map(f1).join(' ');aan=true;}return `<path class="${c}" fill="none" clip-path="url(#m-knip)" d="${d}"/>`;},
+    greep:(k,p,naam)=>{const q=S(p),w=`(${nl(p[0])}, ${nl(p[1])})`;return `<circle class="handle" data-k="${k}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="14" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${p[0]}" aria-valuetext="${esc(naam)} ${w}" aria-label="${esc(naam)}, nu ${w}. Verplaats met de pijltjes."/>`;}};
+  // Het hele beeld is het venster, ook als de tekening smaller is dan het vak.
+  const vv={x0:v.x0-(ox-marge)/s,x1:v.x1+(ox-marge)/s,y0:v.y0-(oy-marge)/s,y1:v.y1+(oy-marge)/s};let o=`<defs><clipPath id="m-knip"><rect x="${f1(marge-4)}" y="${f1(marge-4)}" width="${f1(B-2*marge+8)}" height="${f1(H-2*marge+8)}"/></clipPath></defs>`;
+  if(rooster)for(const [as,a0,a1] of [[0,vv.x0,vv.x1],[1,vv.y0,vv.y1]])for(let g=Math.ceil(a0/stap-1e-6)*stap;g<=a1+1e-6;g+=stap)o+=as?lijn([vv.x0,g],[vv.x1,g],'m-rooster'):lijn([g,vv.y0],[g,vv.y1],'m-rooster');
+  if(assen){const h=stap*(s*stap<24?2:1),X0=klem(0,vv.x0,vv.x1),Y0=klem(0,vv.y0,vv.y1);o+=K.pijl([vv.x0,Y0],[vv.x1,Y0],'m-as')+K.pijl([X0,vv.y0],[X0,vv.y1],'m-as');
+    for(let g=Math.ceil(vv.x0/h)*h;g<vv.x1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([g,Y0],nl(g),{dy:18,c:'m-num'});
+    for(let g=Math.ceil(vv.y0/h)*h;g<vv.y1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([X0,g],nl(g),{dx:-8,dy:5,c:'m-num',a:'end'});
+    o+=K.tekst([X0,Y0],'O',{dx:-10,dy:18,c:'m-num'})+K.tekst([vv.x1,Y0],'x',{dx:-6,dy:-12,c:'m-asnaam'})+K.tekst([X0,vv.y1],'y',{dx:14,dy:10,c:'m-asnaam'});}
+  return {svg:o+teken(K),vb:`0 0 ${B} ${H}`,alt,venster:vv,omzet:(x,y)=>[v.x0+(x-ox)/s,v.y1-(y-oy)/s]};
+}
+/* Matrices en determinanten — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const MATRIXANIM=(()=>{
+  const {maak,zet,T,L,V,R,C,lijnpad,pijl,rij,nl:n1,VAK,BRUIN}=globalThis.WisBeeld,uit={},ROOD='#c2410c',GRIJS='#8a94a6',GROEN='#17703f';
+  const haken=(x,y,b,h,o={})=>lijnpad([[x+7,y],[x,y],[x,y+h],[x+7,y+h]],{d:2.5,...o})+lijnpad([[x+b-7,y],[x+b,y],[x+b,y+h],[x+b-7,y+h]],{d:2.5,...o});
+  const vak=(x,y,t,{k='none',b=40,h=34,m=18,c,o,r}={})=>R(x-b/2,y-h/2,b,h,{k,r:r||false,o})+T(x,y+6,t,{m,k:c||'#16233b',o});
+  const FIG=[[0,0],[0,3],[2,3],[2,2.4],[.7,2.4],[.7,1.8],[1.6,1.8],[1.6,1.2],[.7,1.2],[.7,0]],bld=(A,[x,y])=>[A[0]*x+A[1]*y,A[2]*x+A[3]*y];
+  /* Vlak met rooster en letter F. A = [a, b, c, d] rij voor rij. */
+  const vlakF=(A,{O=[180,130],m=27,n=4,fig=true,cel=false,kol=true}={})=>{const P=p=>{const q=bld(A,p);return [O[0]+m*q[0],O[1]-m*q[1]];};return rij(2*n+1,i=>L(...P([i-n,-n]),...P([i-n,n]),{k:'#b9c6e6',d:1.5})+L(...P([-n,i-n]),...P([n,i-n]),{k:'#b9c6e6',d:1.5}))+(cel?V([[0,0],[1,0],[1,1],[0,1]].map(P),{k:2,o:.7,r:false}):'')+(fig?V(FIG.map(p=>P([p[0]*.9,p[1]*.9])),{k:1,o:.8}):'')+(kol?pijl(...P([0,0]),...P([1,0]),{k:VAK,d:5})+pijl(...P([0,0]),...P([0,1]),{k:BRUIN,d:5}):'');};
+
+  /* Boodschappen: 2 broden en 3 pakken melk; prijzen 4 en 1 euro. */
+  zet('mx-winkel',maak({naam:'Een boodschappenlijst als rij wordt vermenigvuldigd met een prijslijst als kolom',hoog:216,scenes:[
+    ['Je koopt 2 broden en 3 pakken melk. Dat is een rij.',{u:0,s:0}],
+    ['De prijzen staan in een kolom: brood 4 euro, melk 1 euro.',{u:0,s:0}],
+    ['Leg de rij op de kolom. Brood hoort bij brood, melk hoort bij melk.',{u:1}],
+    ['Vermenigvuldig en tel op: 2 · 4 + 3 · 1 = 11 euro.',{u:1,s:1}]],
+  teken:(q,i)=>{const kx=236,p=[[70,60],[130,60]],d=[[176,74],[176,134]],w=(a,b)=>a+(b-a)*q.u;return (q.u<.05?T(100,30,'boodschappen',{m:15,k:VAK})+haken(44,40,112,40):'')+vak(w(70,176),w(60,74),'2',{k:1})+vak(w(130,176),w(60,134),'3',{k:1})+(i>=1?T(kx+20,30,'prijs',{m:15,k:BRUIN})+haken(kx-12,52,64,104)+vak(kx+20,74,'€ 4',{k:2,b:44})+vak(kx+20,134,'€ 1',{k:2,b:44}):'')+(q.u<.5?T(70,100,'brood',{m:14,k:GRIJS})+T(130,100,'melk',{m:14,k:GRIJS}):T(120,80,'brood',{m:15,k:GRIJS})+T(120,140,'melk',{m:15,k:GRIJS})+T(210,80,'·')+T(210,140,'·'))+(q.s>.5?T(312,80,'= 8')+T(312,140,'= 3')+T(180,198,'8 + 3 = 11 euro',{k:ROOD,m:20}):'');}}));
+
+  /* Passen de maten? */
+  zet('mx-maten',maak({naam:'Twee kaartjes met de maten van matrices schuiven tegen elkaar; de binnenste getallen moeten gelijk zijn',hoog:190,scenes:[
+    ['A is 2 × 3 en B is 3 × 4. Past A · B?',{x:0,f:3}],
+    ['Schuif de kaartjes tegen elkaar. De binnenste getallen zijn gelijk: 3 en 3. Het past.',{x:1}],
+    ['De buitenste getallen geven de grootte van de uitkomst: 2 × 4.',{x:1}],
+    ['Andersom, B · A, zijn de binnenste getallen 4 en 2. Dat past niet.',{x:1}]],
+  teken:(q,i)=>{const om=i===3,a=om?['3','4','B']:['2','3','A'],b=om?['2','3','A']:['3','4','B'],g=22*(1-q.x),kaart=(x,t,k)=>R(x,44,130,64,{k})+T(x+34,86,t[0],{m:28})+T(x+65,84,'×',{m:20})+T(x+96,86,t[1],{m:28})+T(x+65,34,t[2],{m:20});return kaart(48-g,a,1)+kaart(182+g,b,2)+(i>=1?lijnpad([[144,112],[144,128],[216,128],[216,112]],{k:om?ROOD:GROEN,d:3})+T(180,150,om?'niet gelijk':'gelijk',{k:om?ROOD:GROEN,m:18}):'')+(i===2?T(180,178,'uitkomst: 2 × 4',{k:VAK,m:20}):'');}}));
+
+  /* Volgorde: draaien en spiegelen. */
+  const dr=g=>{const h=g*Math.PI/180;return [Math.cos(h),-Math.sin(h),Math.sin(h),Math.cos(h)];},mm=(A,B)=>[A[0]*B[0]+A[1]*B[2],A[0]*B[1]+A[1]*B[3],A[2]*B[0]+A[3]*B[2],A[2]*B[1]+A[3]*B[3]];uit.mm=mm;uit.dr=dr;
+  zet('mx-volgorde',maak({naam:'De letter F wordt links eerst gedraaid en dan gespiegeld, rechts andersom; de uitkomst verschilt',hoog:226,scenes:[
+    ['Twee keer dezelfde letter F.',{l:0,ls:1,r:0,rs:1}],
+    ['Links: eerst een kwartslag draaien. Rechts: eerst spiegelen in de staande as.',{l:90,rs:-1}],
+    ['Nu de andere stap. Links spiegelen, rechts draaien.',{ls:-1,r:90}],
+    ['De uitkomst is verschillend. Bij matrices is dat ook zo: A · B is niet B · A.',{r:90}]],
+  teken:q=>{const a=mm([q.ls,0,0,1],dr(q.l)),b=mm(dr(q.r),[q.rs,0,0,1]),f=(A,O,k)=>L(O[0]-78,O[1],O[0]+78,O[1],{k:GRIJS,d:1.5})+L(O[0],O[1]-78,O[0],O[1]+78,{k:GRIJS,d:1.5})+V(FIG.map(p=>{const w=bld(A,p);return [O[0]+24*w[0],O[1]-24*w[1]];}),{k});return f(a,[90,108],1)+f(b,[270,108],2)+L(180,16,180,200,{k:GRIJS,s:1})+T(90,214,'draaien, dan spiegelen',{m:14})+T(270,214,'spiegelen, dan draaien',{m:14});}}));
+
+  /* Matrix als beweging: het rooster schuift mee. */
+  zet('mx-rooster',maak({naam:'Een vierkant rooster met de letter F verandert mee met de matrix',hoog:262,scenes:[
+    ['Het gewone rooster. De blauwe pijl is (1, 0), de oranje is (0, 1).',{a:1,b:0,c:0,d:1}],
+    ['Kolom 1 wordt (2, 1). De blauwe pijl gaat daarheen en het rooster gaat mee.',{a:2,c:1}],
+    ['Kolom 2 wordt (−1, 1). Nu gaat ook de oranje pijl naar zijn nieuwe plek.',{b:-1,d:1}],
+    ['Twee pijlen bepalen alles. Elk ander punt loopt vanzelf mee.',{a:2,b:-1,c:1,d:1}]],
+  teken:q=>vlakF([q.a,q.b,q.c,q.d],{m:24,O:[180,150]})+R(0,0,104,62,{k:'#fff',r:false})+haken(14,10,78,46)+T(38,29,n1(q.a,Math.abs(q.a%1)>.02?1:0),{k:VAK})+T(38,51,n1(q.c,Math.abs(q.c%1)>.02?1:0),{k:VAK})+T(70,29,n1(q.b,Math.abs(q.b%1)>.02?1:0),{k:BRUIN})+T(70,51,n1(q.d,Math.abs(q.d%1)>.02?1:0),{k:BRUIN})}));
+
+  /* ad − bc: a = 3, b = 1, c = 1, d = 2. Grote rechthoek (a+b)(c+d) = 12. */
+  uit.stukken={groot:12,driehoekAC:3,driehoekBD:2,vakjes:2,vlak:5};
+  zet('mx-oppervlakte',maak({naam:'Uit een rechthoek van 4 bij 3 worden driehoeken en vakjes weggehaald; het parallellogram van 5 blijft over',hoog:250,scenes:[
+    ['De kolommen (3, 1) en (1, 2) maken een parallellogram. Hoe groot is dat?',{r:0,t:0,h:0}],
+    ['Zet er een rechthoek omheen: 4 bij 3. Dat is 12.',{r:1}],
+    ['Haal de vier driehoeken weg. Twee aan twee zijn ze samen 3 en 2.',{t:1}],
+    ['Haal de twee hoekvakjes van 1 bij 1 weg. Over: 12 − 3 − 2 − 2 = 5.',{h:1}],
+    ['Dat is precies ad − bc = 3 · 2 − 1 · 1 = 5.',{h:1}]],
+  teken:(q,i)=>{const m=58,P=(x,y)=>[64+m*x,204-m*y],A=[0,0],a=[3,1],b=[1,2],s=[4,3];return rij(5,k=>L(...P(k,0),...P(k,3),{k:'#dfe5ef',d:1.5}))+rij(4,k=>L(...P(0,k),...P(4,k),{k:'#dfe5ef',d:1.5}))+(q.r>.05?V([P(0,0),P(4,0),P(4,3),P(0,3)],{k:'none',d:3,o:q.r}):'')+(q.t>.05?V([P(0,0),P(3,0),P(3,1)],{k:3,o:q.t})+V([P(4,3),P(1,3),P(1,2)],{k:3,o:q.t})+V([P(0,0),P(1,2),P(0,2)],{k:'#9cc9a8',o:q.t})+V([P(4,3),P(3,1),P(4,1)],{k:'#9cc9a8',o:q.t}):'')+(q.h>.05?R(...P(3,1),m,m,{k:'grijs',o:q.h})+R(...P(0,3),m,m,{k:'grijs',o:q.h}):'')+V([P(...A),P(...a),P(...s),P(...b)],{k:1,o:.8,d:3})+pijl(...P(...A),...P(...a),{k:VAK,d:5})+pijl(...P(...A),...P(...b),{k:BRUIN,d:5})+T(...P(2,1.4),i>=3?'5':'?',{m:26})+T(180,236,['','rechthoek: 4 · 3 = 12','12 − 3 − 2','12 − 3 − 2 − 2 = 5','ad − bc = 6 − 1 = 5'][i],{k:VAK,m:18});}}));
+
+  /* Plat: kolom 2 draait naar kolom 1. */
+  zet('mx-plat',maak({naam:'Het vlak wordt platgedrukt als de tweede kolom op dezelfde lijn komt als de eerste',hoog:256,scenes:[
+    ['Kolommen (2, 1) en (0, 2). De determinant is 4. Het gele vakje heeft oppervlakte 4.',{b:0,d:2}],
+    ['Draai de oranje kolom naar de blauwe toe. Het vakje wordt smaller.',{b:1.4,d:1.4}],
+    ['Nu liggen ze op één lijn. Het vakje is weg: de determinant is 0.',{b:2.4,d:1.2}],
+    ['Alle punten liggen op één lijn. Je ziet niet meer waar ze vandaan kwamen. Terug kan niet.',{b:2.4,d:1.2}]],
+  teken:q=>vlakF([2,q.b,1,q.d],{fig:false,cel:true,m:26,n:3,O:[170,130]})+R(180,216,180,40,{k:'#fff',r:false})+T(350,244,`det = ${n1(2*q.d-q.b,1).replace('−0,0','0').replace(',0','')}`,{k:VAK,a:'end',m:20})}));
+
+  /* Heen en terug. */
+  zet('mx-terug',maak({naam:'De letter F wordt door A vervormd en door de inverse weer teruggezet',hoog:256,scenes:[
+    ['Hier is de letter F. Nu doet matrix A zijn werk.',{a:1,b:0,c:0,d:1}],
+    ['A heeft de F scheef gemaakt.',{a:1,b:1,c:0,d:1}],
+    ['A heeft hem ook groter gemaakt. Klaar.',{a:2,b:1,c:0,d:1}],
+    ['De inverse doet precies het omgekeerde. De F staat weer zoals eerst.',{a:1,b:0,c:0,d:1}]],
+  teken:(q,i)=>vlakF([q.a,q.b,q.c,q.d],{m:22,n:3,O:[100,150],kol:false})+R(258,0,102,256,{k:'#fff',r:false})+T(308,110,['F','A · F','A · F','A⁻¹ · A · F'][i],{k:VAK,m:18})+(i===3?T(308,136,'= F',{k:VAK,m:18}):'')}));
+
+  /* Cramer: oppervlakten vergelijken. v1 = (3, 0,5), v2 = (1, 2), b = 1,6 v1 + 0,8 v2. */
+  uit.cramer=()=>{const o=(p,q)=>p[0]*q[1]-p[1]*q[0],a=[3,.5],b=[1,2],x=1.6,y=.8,r=[x*a[0]+y*b[0],x*a[1]+y*b[1]];return {D:o(a,b),Dx:o(r,b),x,y,r,a,b};};
+  zet('mx-cramer',maak({naam:'Twee parallellogrammen met dezelfde zijde worden vergeleken; hun verhouding is x',hoog:240,scenes:[
+    ['Gezocht: hoeveel keer kolom 1 (blauw) en kolom 2 (oranje) samen de rode pijl geven.',{f:0,s:0}],
+    ['Het parallellogram van blauw en oranje heeft oppervlakte D.',{f:1}],
+    ['Vervang blauw door x keer blauw. De oppervlakte wordt x keer zo groot.',{f:2,s:0}],
+    ['Schuif de bovenkant langs de oranje richting naar de rode pijl. De oppervlakte blijft gelijk. Dit is Dx.',{s:1}],
+    ['Dus Dx is x keer D. En dan is x = Dx : D.',{s:1}]],
+  teken:(q,i)=>{const X=uit.cramer(),m=44,P=p=>[34+m*p[0],186-m*p[1]],a=X.a,b=X.b,u=[X.x*a[0]+q.s*X.y*b[0],X.x*a[1]+q.s*X.y*b[1]],S=(p,w)=>[p[0]+w[0],p[1]+w[1]],O=[0,0];return (i>=2?V([O,u,S(u,b),b].map(P),{k:3,o:.7}):'')+(i>=1?V([O,a,S(a,b),b].map(P),{k:1,o:i>=2?.45:.7}):'')+pijl(...P(O),...P(X.r),{k:ROOD,d:5})+pijl(...P(O),...P(a),{k:VAK,d:5})+pijl(...P(O),...P(b),{k:BRUIN,d:5})+(i>=1?T(...P([1.7,.95]),'D',{m:22,k:VAK}):'')+(i>=2?T(...P(i===2?[4,1]:[4.4,2.7]),i===2?'x · D':'Dx',{m:22,k:'#9d2f74'}):'')+T(180,228,i===4?'x = Dx : D':'',{m:20,k:VAK});}}));
+
+  /* Lijnen: snijden, evenwijdig, samenvallen. */
+  zet('mx-lijnen',maak({naam:'Een lijn draait tot hij evenwijdig is met een andere lijn en schuift er dan overheen',hoog:230,scenes:[
+    ['Twee vergelijkingen, twee lijnen. Ze snijden elkaar: één oplossing.',{h:-30,s:40}],
+    ['Draai de oranje lijn. Het snijpunt schuift ver weg.',{h:12,s:40}],
+    ['Nu lopen ze evenwijdig: D = 0. Er is geen snijpunt en dus geen oplossing.',{h:25,s:40}],
+    ['Schuif de oranje lijn op de blauwe. Elk punt is nu een oplossing: oneindig veel.',{h:25,s:0}]],
+  teken:(q,i)=>{const M=[180,110],ln=(h,dy,k,d)=>{const t=h*Math.PI/180;return L(M[0]-150*Math.cos(t),M[1]+dy+150*Math.sin(t),M[0]+150*Math.cos(t),M[1]+dy-150*Math.sin(t),{k,d});},t1=Math.tan(25*Math.PI/180),t2=Math.tan(q.h*Math.PI/180),x=Math.abs(t2-t1)>.02?q.s/(t2-t1):null;return ln(25,0,VAK,q.s<2?9:5)+ln(q.h,q.s,'#e08a00',4)+(x!==null&&Math.abs(x)<130&&q.s>2?C(M[0]+x,M[1]-t1*x,7,{k:ROOD}):'')+T(180,220,['1 oplossing','','geen oplossing','oneindig veel oplossingen'][i],{k:VAK,m:20});}}));
+
+  /* Sarrus. */
+  zet('mx-sarrus',maak({naam:'Schuine lijnen over een blok van drie bij vijf getallen; drie naar rechts en drie naar links',hoog:230,scenes:[
+    ['Een matrix van 3 bij 3.',{e:0,p:0,n:0}],
+    ['Schrijf de eerste twee kolommen er nog een keer achter.',{e:1}],
+    ['Trek drie lijnen schuin naar rechts. Vermenigvuldig op elke lijn. Tel op: 18 + 2 + 1 = 21.',{p:3}],
+    ['Trek drie lijnen schuin naar links. Vermenigvuldig en tel op: 3 + 4 + 3 = 10.',{n:3}],
+    ['Trek af: 21 − 10 = 11. Dat is de determinant.',{p:3,n:3}]],
+  teken:(q,i)=>{const M=[[2,1,1],[1,3,2],[1,1,3]],X=j=>64+58*j,Y=k=>44+54*k,ln=(j,s,u,k)=>u>.02?L(X(j)-s*14,Y(0)-14,X(j)-s*14+s*(144*Math.min(1,u)),Y(0)-14+(136*Math.min(1,u)),{k,d:9,o:.4}):'';return rij(3,j=>ln(j,1,q.p-j,VAK))+rij(3,j=>ln(4-j,-1,q.n-j,'#e08a00'))+rij(3,k=>rij(5,j=>j<3?T(X(j),Y(k)+7,M[k][j],{m:22}):q.e>.05?T(X(j),Y(k)+7,M[k][j-3],{m:22,k:GRIJS,o:q.e}):''))+lijnpad([[36,20],[36,178]])+lijnpad([[208,20],[208,178]])+T(180,216,['','','blauw: 21','blauw: 21, oranje: 10','21 − 10 = 11'][i],{k:VAK,m:20});}}));
+
+  /* Vegen. */
+  const ST=uit.vegen=[[[1,1,1,6],[2,3,1,11],[1,2,3,14]],[[1,1,1,6],[0,1,-1,-1],[1,2,3,14]],[[1,1,1,6],[0,1,-1,-1],[0,1,2,8]],[[1,1,1,6],[0,1,-1,-1],[0,0,3,9]]];
+  zet('mx-vegen',maak({naam:'In een blok getallen verschijnen stap voor stap nullen onder de diagonaal',hoog:226,scenes:[
+    ['Drie vergelijkingen, alleen de getallen. Rechts staan de uitkomsten.',{a:0}],
+    ['Rij 2 min 2 keer rij 1. De eerste 0 is er.',{a:1}],
+    ['Rij 3 min rij 1. Nu is x weg uit rij 2 en rij 3.',{a:1}],
+    ['Rij 3 min de nieuwe rij 2. Er staat een trap van nullen.',{a:1}],
+    ['Rij 3 zegt nu: 3z = 9, dus z = 3. Klim zo omhoog: y = 2 en x = 1.',{a:1}]],
+  teken:(q,i,u)=>{const s=ST[Math.min(i,3)],doel=[-1,1,2,2,-1][i],bron=[-1,0,0,1,-1][i],X=[74,130,186,262],Y=k=>50+50*k;return (doel>=0?R(44,Y(doel)-22,250,44,{k:2,o:.45,r:false})+R(44,Y(bron)-22,250,44,{k:1,o:.35,r:false})+pijl(312,Y(bron),312,Y(doel)-4,{k:ROOD,d:4}):'')+['x','y','z'].map((t,j)=>T(X[j],20,t,{m:16,k:GRIJS})).join('')+L(224,28,224,172,{k:GRIJS,d:2})+haken(44,28,250,144)+rij(3,k=>rij(4,j=>T(X[j],Y(k)+7,n1(s[k][j]),{m:22,k:j<k&&s[k][j]===0?ROOD:'#16233b'})))+T(180,208,['','rij 2 − 2 · rij 1','rij 3 − rij 1','rij 3 − rij 2','z = 3, y = 2, x = 1'][i],{k:VAK,m:20});}}));
+  return uit;
+})();
+
+const HULP={
+  'wat-is-een-matrix':{
+    snap:`<p>Een matrix is gewoon een <b>tabel zonder kopjes</b>. Je laat de woorden weg en zet er haken omheen.</p><p>Onthoud de volgorde met een bioscoop: eerst de <b>rij</b>, dan de <b>stoel</b>. Rij 2, kolom 3 is in het voorbeeld het getal 7.</p>`},
+  'optellen':{geen:'plek voor plek optellen staat helemaal uitgewerkt op het bord'},
+  'keer-vector':{
+    snap:`<p>Denk aan een <b>boodschappenlijst</b> en een prijslijst. De boodschappen zijn de rij, de prijzen zijn de kolom.</p><div data-uh-anim="mx-winkel"></div><p>Een matrix met twee rijen is een lijst van twee klanten. Je krijgt dan twee bedragen.</p>`,
+    voorkennis:[{naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Rij keer kolom is hetzelfde als het inproduct.'}]},
+  'keer-matrix':{
+    snap:`<p>Controleer eerst of de matrices <b>passen</b>. Schrijf de maten naast elkaar op, zoals dominostenen.</p><div data-uh-anim="mx-maten"></div><p>Wijs bij het rekenen met je linkerhand de rij aan en met je rechterhand de kolom.</p>`,
+    meer:`<p>Waarom deze vreemde regel? A · B betekent: doe <b>eerst B, dan A</b>. Kolom 1 van B is de plek waar (1, 0) na B terechtkomt. Laat A daarop los en je krijgt kolom 1 van A · B. Rij keer kolom is dus precies twee bewegingen na elkaar.</p>`},
+  'volgorde':{
+    snap:`<p>Eerst je sokken aan en dan je schoenen is iets anders dan <b>andersom</b>. Met bewegingen is dat ook zo.</p><div data-uh-anim="mx-volgorde"></div><p>Let op: A · B betekent <b>eerst B, dan A</b>. Je leest dus van rechts naar links.</p>`,
+    meer:`<p>Soms maakt de volgorde niet uit. Twee draaiingen om hetzelfde punt mag je omwisselen: eerst 30° en dan 50° geeft hetzelfde als eerst 50° en dan 30°. Ook de eenheidsmatrix I kun je altijd omwisselen: A · I = I · A = A.</p>`},
+  'beweging':{
+    snap:`<p>Je hoeft maar <b>twee pijlen</b> te volgen. De rest van het vlak gaat vanzelf mee.</p><div data-uh-anim="mx-rooster"></div><p>Kijk dus altijd eerst naar de kolommen: kolom 1 is de blauwe pijl, kolom 2 de oranje.</p>`,
+    meer:`<p>Een draaiing over een willekeurige hoek φ heeft ook een matrix. Kolom 1 is (cos φ, sin φ) en kolom 2 is (−sin φ, cos φ). Vul maar 90° in: dan krijg je de kwartslag. Een computerspel gebruikt zulke matrices voor elk beeldje dat je ziet.</p>`},
+  'determinant':{
+    snap:`<p>Waarom is die oppervlakte <b>ad − bc</b>? Reken het na met een rechthoek eromheen.</p><div data-uh-anim="mx-oppervlakte"></div><p>Zo hoef je nooit driehoeken weg te knippen. Vermenigvuldig schuin en trek af.</p>`,
+    meer:`<p>Een negatieve determinant betekent dat het vlak ook <b>gespiegeld</b> is. De blauwe en de oranje pijl zijn dan van kant gewisseld. De oppervlakte zelf blijft positief: neem de determinant zonder minteken. Bij 3 × 3 is de determinant een inhoud.</p>`},
+  'det-nul':{
+    snap:`<p>Bij determinant 0 blijft er van een vakje <b>niets</b> over.</p><div data-uh-anim="mx-plat"></div><p>Je herkent het ook aan de getallen: de ene kolom is een veelvoud van de andere.</p>`},
+  'inverse':{
+    snap:`<p>De inverse is de <b>terugknop</b>. Alles wat A doet, maakt A⁻¹ ongedaan.</p><div data-uh-anim="mx-terug"></div><p>Bij getallen ken je dit al: het omgekeerde van 5 is 1/5, want 5 · 1/5 = 1.</p>`,
+    meer:`<p>Reken na waarom de formule klopt. Vermenigvuldig de matrix met rijen (a, b) en (c, d) met de matrix met rijen (d, −b) en (−c, a). Linksboven komt ad − bc, rechtsonder ook. Op de andere plekken valt alles weg: 0. Deel door ad − bc en je hebt de eenheidsmatrix I.</p>`},
+  'stelsel':{
+    snap:`<p>Vergelijk het met een gewone vergelijking: 5x = 10. Je doet links en rechts keer 1/5, en dan staat er x = 2.</p><p>Met een matrix gaat het net zo. A · v = b. Doe links en rechts keer A⁻¹. Links blijft alleen v over.</p><p>Let op de volgorde: A⁻¹ staat <b>voor</b> b.</p>`,
+    voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar los je een stelsel op zonder matrix.'}]},
+  'cramer':{
+    snap:`<p>Doe steeds hetzelfde: <b>verwissel één kolom</b> voor de rechterkant.</p><ol><li>D: de gewone getallen.</li><li>Dx: kolom x eruit, rechterkant erin.</li><li>Dy: kolom y eruit, rechterkant erin.</li><li>Deel: x = Dx : D en y = Dy : D.</li></ol>`,
+    meer:`<p>Waarom werkt dit? Een determinant is een <b>oppervlakte</b>. Vergelijk twee parallellogrammen.</p><div data-uh-anim="mx-cramer"></div><p>Schuiven langs een zijde verandert de oppervlakte niet: de basis en de hoogte blijven gelijk.</p>`},
+  'aantal':{
+    snap:`<p>Zie de twee vergelijkingen als <b>twee lijnen</b> en draai er één.</p><div data-uh-anim="mx-lijnen"></div><p>D = 0 zegt alleen dat de lijnen dezelfde kant op lopen. Kijk daarna pas naar de rechterkant.</p>`},
+  'sarrus':{
+    snap:`<p>Leg je liniaal schuin over de getallen en ga <b>lijn voor lijn</b>.</p><div data-uh-anim="mx-sarrus"></div><p>Staat er ergens een 0 op een lijn? Dan is dat hele product 0. Dat scheelt rekenwerk.</p>`,
+    meer:`<p>De regel van Sarrus werkt <b>alleen bij 3 × 3</b>. Voor grotere matrices ontwikkel je naar een rij. Je maakt dan van een 4 × 4 vier kleinere determinanten van 3 × 3. Een computer gebruikt meestal vegen: daarna is de determinant het product van de diagonaal.</p>`},
+  'vegen':{
+    snap:`<p>Je maakt een <b>trap van nullen</b>. Daarna klim je de trap weer op.</p><div data-uh-anim="mx-vegen"></div><p>Vergeet de rechterkant niet. Die doet bij elke stap gewoon mee.</p>`,
+    meer:`<p>Krijg je een rij met alleen nullen? Is de rechterkant ook 0, dan zegt die rij niets en zijn er oneindig veel oplossingen, of soms geen door een andere rij. Staat er 0 = 5, dan is er geen oplossing. Staat er een 0 op de plek waar je mee wilt vegen, verwissel dan twee rijen.</p>`},
+  'cramer-drie':{geen:'het idee is hetzelfde als bij De regel van Cramer; daar staat de hulp'},
+  'fout-plek':{geen:'fout en goed staan naast elkaar; rij keer kolom staat in de animatie bij Matrix keer vector'},
+  'fout-teken':{geen:'fout en goed staan naast elkaar met dezelfde getallen'},
+  'fout-inverse':{geen:'fout en goed staan naast elkaar met dezelfde matrix'},
+  vervolg:[
+    {naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Een kolom van een matrix is een vector.'},
+    {naar:'complexe-getallen.html',tekst:'Complexe getallen',waarom:'Ook daarmee kun je het vlak draaien en vergroten.'}]
+};
+/* Matrices en determinanten: rekenen met matrices, determinant, inverse, stelsels met twee en drie onbekenden, Cramer en matrices als afbeelding. */
+const O=[0,0],nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x;},hk=x=>x<0?`(${nl(x)})`:nl(x);
+const mat=(r,k,a=-4,b=6)=>Array.from({length:r},()=>Array.from({length:k},()=>rnd(a,b)));
+const mmaal=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,i)=>s+x*B[i][j],0))),mv=(A,v)=>A.map(r=>r.reduce((s,x,i)=>s+x*v[i],0)),mcomb=(p,A,q,B)=>A.map((r,i)=>r.map((x,j)=>p*x+q*B[i][j]));
+const det2=A=>A[0][0]*A[1][1]-A[0][1]*A[1][0],det3=A=>A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]),det=A=>A.length===2?det2(A):det3(A);
+const vk=(A,j,b)=>A.map((r,i)=>r.map((x,k)=>k===j?b[i]:x)),kolomV=b=>b.map(x=>[x]),ij=(A,B)=>A.every((r,i)=>r.every((x,j)=>x===B[i][j]));
+const mt=A=>`[${A.map(r=>r.map(nl).join(' ')).join(' | ')}]`,mh=(A,klas='')=>`<span class="mtx" style="grid-template-columns:repeat(${A[0].length},auto)">${A.flat().map(x=>`<span>${typeof x==='number'?nl(x):x}</span>`).join('')}</span>`;
+const LET=['x','y','z'];
+const term=(k,l,eerst)=>k===0?'':(eerst?(k<0?'−':''):(k<0?' − ':' + '))+(Math.abs(k)===1&&l?'':nl(Math.abs(k)))+l;
+const verg=(r,b)=>{let t='';r.forEach((k,i)=>t+=term(k,LET[i],!t));return `${t||'0'} = ${nl(b)}`;};
+/* Bord: regels met tekst en matrices naast elkaar. Item = tekst of {m:[[…]], d:true (strepen), h:(i,j)=>'v'|'b'|'z'|'', n:'naam eronder'}. */
+function bord(regels,alt,{fs=30,tek=''}={}){
+  const br=(t,s)=>String(t).length*s*.56+4,meet=(it,s)=>{if(typeof it==='string')return {w:br(it,s)+s*.35,h:s*1.4};const kb=it.m[0].map((_,j)=>Math.max(...it.m.map(r=>br(typeof r[j]==='number'?nl(r[j]):r[j],s)))+s*.62);return {kb,w:kb.reduce((a,b)=>a+b,0)+s*.75,h:it.m.length*s*1.42+(it.n?s*1.1:0)};};
+  let s=fs,M;for(;;){M=regels.map(r=>r.map(it=>meet(it,s)));const w=Math.max(...M.map(r=>r.reduce((a,b)=>a+b.w,0))),h=M.reduce((a,r)=>a+Math.max(...r.map(q=>q.h))+s*.7,0);if((w<=524&&h<=490)||s<13)break;s-=1;}
+  const hh=M.map(r=>Math.max(...r.map(q=>q.h))),tot=hh.reduce((a,b)=>a+b+s*.7,-s*.7);let y=(520-tot)/2,o='';
+  regels.forEach((r,ri)=>{let x=(560-M[ri].reduce((a,b)=>a+b.w,0))/2;const cy=y+hh[ri]/2;r.forEach((it,k)=>{const q=M[ri][k];if(typeof it==='string')o+=`<text x="${f1(x+q.w/2)}" y="${f1(cy+s*.35)}" font-size="${s}" text-anchor="middle" class="x-g">${esc(it)}</text>`;else{
+      const mhh=it.m.length*s*1.42,y0=cy-q.h/2,x0=x+s*.18,x1=x+q.w-s*.18,t=s*.28;let cx=x+s*.375;
+      it.m[0].forEach((_,j)=>{it.m.forEach((rij_,i)=>{const kl=it.h?it.h(i,j):'';if(kl==='v'||kl==='b')o+=`<rect x="${f1(cx+2)}" y="${f1(y0+i*s*1.42+2)}" width="${f1(q.kb[j]-4)}" height="${f1(s*1.42-4)}" rx="6" class="x-v${kl}"/>`;o+=`<text x="${f1(cx+q.kb[j]/2)}" y="${f1(y0+i*s*1.42+s*1.06)}" font-size="${s}" text-anchor="middle" class="x-${kl||'g'}">${esc(typeof rij_[j]==='number'?nl(rij_[j]):rij_[j])}</text>`;});cx+=q.kb[j];});
+      o+=`<path class="x-haak" d="${it.d?`M${f1(x0)} ${f1(y0)}V${f1(y0+mhh)}M${f1(x1)} ${f1(y0)}V${f1(y0+mhh)}`:`M${f1(x0+t)} ${f1(y0)}H${f1(x0)}V${f1(y0+mhh)}H${f1(x0+t)}M${f1(x1-t)} ${f1(y0)}H${f1(x1)}V${f1(y0+mhh)}H${f1(x1-t)}`}"/>`+(it.n?`<text x="${f1(x+q.w/2)}" y="${f1(y0+mhh+s*.85)}" font-size="${f1(s*.72)}" text-anchor="middle" class="x-tl">${esc(it.n)}</text>`:'');}
+    x+=q.w;});y+=hh[ri]+s*.7;});
+  return {vb:'0 0 560 520',svg:o+tek,alt};}
+const rijH=(r,kl='v')=>i=>i===r?kl:'',kolH=(k,kl='b')=>(i,j)=>j===k?kl:'',vraagM=(A,t='?')=>A.map(r=>r.map(()=>t));
+const plek=(i,j)=>`rij ${i+1}, kolom ${j+1}`,velden=A=>A.flatMap((r,i)=>r.map((x,j)=>({l:r.length===1?`rij ${i+1}`:plek(i,j),a:x})));
+const zelfde=(w,A)=>A.flat().every((x,i)=>Math.abs(x-w[i])<1e-9);
+
+/* ---------- 1. Optellen en veelvoud ---------- */
+function vOptellen(){
+  const [r,k]=kies([[2,2],[2,2],[2,3]]),A=mat(r,k),B=mat(r,k),[p,q]=kies([[1,1],[1,-1],[2,1],[3,1],[1,2],[2,-1],[1,-2]]),PA=mcomb(p,A,0,A),QB=mcomb(Math.abs(q),B,0,B),S=mcomb(p,A,q,B),naam=`${p===1?'':p}A ${q<0?'−':'+'} ${Math.abs(q)===1?'':Math.abs(q)}B`,steps=[];
+  if(p>1)steps.push({t:`Bereken ${p}A`,tussen:true,type:'getal',hint:`Vermenigvuldig elk getal van A met ${p}.`,velden:velden(PA),tip:`elk getal van A keer ${p}`,uit:`${p}A = ${mt(PA)}`});
+  if(Math.abs(q)>1)steps.push({t:`Bereken ${Math.abs(q)}B`,tussen:true,type:'getal',hint:`Vermenigvuldig elk getal van B met ${Math.abs(q)}.`,velden:velden(QB),tip:`elk getal van B keer ${Math.abs(q)}`,uit:`${Math.abs(q)}B = ${mt(QB)}`});
+  steps.push({t:`Bereken ${naam}`,type:'getal',hint:`${q<0?'Trek af':'Tel op'} per plek: rij 1 kolom 1 bij rij 1 kolom 1, enzovoort.`,velden:velden(S),diagFn:w=>zelfde(w,mcomb(p,A,-q,B))?`Je hebt ${q<0?'opgeteld':'afgetrokken'}. Kijk naar het teken.`:p*Math.abs(q)!==1&&zelfde(w,mcomb(1,A,Math.sign(q),B))?'Je bent het getal voor de matrix vergeten.':'',tip:'werk plek voor plek',uit:`${naam} = ${mt(S)}`});
+  return {tag:'optellen en veelvoud',ask:'Gegeven zijn de matrices A en B.',big:`Bereken ${naam}.`,cap:['Plek voor plek','Matrices tel je alleen op als ze even groot zijn.'],scene:fa=>bord([['A =',{m:A}],['B =',{m:B}],...(fa>=steps.length?[[`${naam} =`,{m:S,h:()=>'v'}]]:[])],`Matrix A = ${mt(A)} en matrix B = ${mt(B)}`),steps,res:`${naam} = ${mt(S)}`};
+}
+/* ---------- 2. Matrix keer vector ---------- */
+function vVector(){
+  const [r,k]=kies([[2,2],[2,2],[2,3],[3,2]]),A=mat(r,k,-4,5),v=Array.from({length:k},()=>nz(-4,5)),u=mv(A,v),som=i=>A[i].map((x,j)=>`${hk(x)} · ${hk(v[j])}`).join(' + ');
+  const alles=r===3?[[0],[1,2]]:[[0],[1]];
+  return {tag:'matrix keer vector',ask:'Gegeven zijn matrix A en vector v.',big:'Bereken A · v.',cap:['Rij keer kolom','Vermenigvuldig de rij met de kolom, plek voor plek. Tel de uitkomsten op.'],scene:fa=>bord([[{m:A,h:fa<r?rijH(Math.min(fa,r-1)):null,n:'A'},{m:kolomV(v),h:fa<2?()=>'b':null,n:'v'},'=',{m:u.map((x,i)=>[fa>=2||(fa===1&&i===0)?x:'?']),h:(i)=>fa>=2||(fa===1&&i===0)?'v':''}]],`Matrix ${mt(A)} keer vector ${mt(kolomV(v))}`),
+    steps:alles.map((is,n)=>({t:is.length>1?'De andere getallen':n?'Het tweede getal':'Het eerste getal',type:'getal',hint:is.map(i=>`Neem rij ${i+1} van A: ${som(i)}.`).join(' '),velden:is.map(i=>({l:`rij ${i+1}`,a:u[i]})),diagFn:w=>r===k&&is.every((i,z)=>w[z]===A.reduce((s,q,j)=>s+q[i]*v[j],0))&&is.some(i=>u[i]!==A.reduce((s,q,j)=>s+q[i]*v[j],0))?'Je hebt een kolom van A genomen. Neem een rij.':'',tip:is.map(som).join(' en '),uit:is.map(i=>`rij ${i+1}: ${som(i)} = ${nl(u[i])}`).join('; ')})),res:`A · v = ${mt(kolomV(u))}`};
+}
+/* ---------- 3. Matrix keer matrix ---------- */
+function vProduct(){
+  if(Math.random()<.35){const m=rnd(1,4),n=rnd(2,4),q=rnd(1,4),kan=Math.random()<.6;let p=n;if(!kan)do p=rnd(1,4);while(p===n);const goed=kan?`ja: een ${m} × ${q}-matrix`:'nee, dat kan niet',fout=hussel([`ja: een ${m} × ${q}-matrix`,`ja: een ${n} × ${p}-matrix`,'nee, dat kan niet',`ja: een ${q} × ${m}-matrix`].filter((t,i,L)=>t!==goed&&L.indexOf(t)===i)).slice(0,2);
+    return {tag:'afmetingen',ask:`A is een ${m} × ${n}-matrix. B is een ${p} × ${q}-matrix.`,big:'Kun je A · B uitrekenen? Hoe groot is de uitkomst?',cap:['Passen ze?','Het aantal kolommen van A moet gelijk zijn aan het aantal rijen van B.'],scene:()=>bord([[{m:Array.from({length:m},()=>Array(n).fill('•')),n:`A: ${m} × ${n}`,h:rijH(0)},{m:Array.from({length:p},()=>Array(q).fill('•')),n:`B: ${p} × ${q}`,h:kolH(0)}]],`Een ${m} bij ${n} matrix en een ${p} bij ${q} matrix`,{fs:34}),
+      steps:[{t:'Kies het antwoord',type:'keuze',hint:'Een rij van A moet even lang zijn als een kolom van B. De uitkomst heeft de rijen van A en de kolommen van B.',opts:hussel([{t:goed,ok:true},...fout.map(t=>({t,f:kan?`De binnenste getallen zijn gelijk: ${n} en ${p}. De buitenste geven de grootte: ${m} × ${q}.`:`A heeft ${n} kolommen en B heeft ${p} rijen. Dat past niet.`}))]),uit:kan?`${m} × ${n} keer ${p} × ${q} geeft ${m} × ${q}.`:`${n} is niet gelijk aan ${p}.`}],res:goed};}
+  let A,B,C;do{A=mat(2,2,-3,5);B=mat(2,2,-3,5);C=mmaal(A,B);}while(ij(C,mmaal(B,A))||A.flat().filter(x=>!x).length>1||B.flat().filter(x=>!x).length>1);const D=mmaal(B,A),som=(i,j)=>`${hk(A[i][0])} · ${hk(B[0][j])} + ${hk(A[i][1])} · ${hk(B[1][j])}`,el=C.map((r,i)=>r.map((x,j)=>A[i][j]*B[i][j]));
+  return {tag:'matrix keer matrix',ask:'Gegeven zijn de matrices A en B.',big:'Bereken A · B.',cap:['Rij van A, kolom van B','De plek zegt welke rij en welke kolom je neemt.'],scene:fa=>bord([[{m:A,n:'A',h:fa<2?rijH(fa):null},{m:B,n:'B'},'=',{m:C.map((r,i)=>r.map(x=>i<fa?x:'?')),h:i=>i<fa?'v':''}]],`Matrix ${mt(A)} keer matrix ${mt(B)}`),
+    steps:[0,1].map(i=>({t:`Rij ${i+1} van A · B`,type:'getal',hint:`Neem rij ${i+1} van A. Vermenigvuldig met kolom 1 van B: ${som(i,0)}. Doe dan hetzelfde met kolom 2.`,velden:[0,1].map(j=>({l:plek(i,j),a:C[i][j]})),diagFn:w=>w[0]===el[i][0]&&w[1]===el[i][1]?'Je hebt plek voor plek vermenigvuldigd. Neem een hele rij keer een hele kolom.':w[0]===D[i][0]&&w[1]===D[i][1]?'Dit hoort bij B · A. De volgorde is belangrijk.':'',tip:`${som(i,0)} en ${som(i,1)}`,uit:`${som(i,0)} = ${nl(C[i][0])} en ${som(i,1)} = ${nl(C[i][1])}`})),res:`A · B = ${mt(C)}`};
+}
+/* ---------- 4. Determinant 2 x 2 ---------- */
+function vDet(){
+  if(Math.random()<.7){let A;do A=mat(2,2,-6,8);while(A.flat().filter(x=>!x).length>1);const [[a,b],[c,d]]=A,D=det2(A);
+    return {tag:'determinant',ask:'Gegeven is matrix A.',big:'Bereken de determinant van A.',cap:['ad − bc','Vermenigvuldig schuin. Trek de tweede diagonaal van de eerste af.'],scene:fa=>bord([[{m:A,d:true,h:(i,j)=>i===j?'v':'b'},...(fa?[`= ${nl(a*d)} − ${hk(b*c)} = ${nl(D)}`]:['= ?'])]],`Determinant van ${mt(A)}`,{fs:38}),
+      steps:[{t:'De determinant',type:'getal',hint:`De blauwe diagonaal: ${hk(a)} · ${hk(d)}. De oranje: ${hk(b)} · ${hk(c)}. Trek af.`,velden:[{l:'det A',a:D}],diag:[[a*d+b*c,'Je hebt opgeteld. Het is ad min bc.'],[b*c-a*d,'De volgorde is omgekeerd. Het is ad min bc.'],[a*b-c*d,'Vermenigvuldig schuin, niet langs de rij.'],[a*c-b*d,'Vermenigvuldig schuin, niet langs de kolom.']],tip:`${hk(a)} · ${hk(d)} − ${hk(b)} · ${hk(c)}`,uit:`${hk(a)} · ${hk(d)} − ${hk(b)} · ${hk(c)} = ${nl(a*d)} − ${hk(b*c)} = ${nl(D)}`}],res:`det A = ${nl(D)}`};}
+  const a=nz(-4,5),m=nz(-3,4),d=nz(-4,5),k=m*d,c=nz(-4,5); // [a m*?]: kies b zo dat det 0 bij hele k
+  const b=nz(-4,4),K=b*c,A=[['k',b],[c*a,a]]; // k*a - b*c*a = 0 => k = b*c
+  return {tag:'determinant nul',ask:`Matrix A heeft op rij 1 de getallen k en ${nl(b)}, en op rij 2 de getallen ${nl(c*a)} en ${nl(a)}.`,big:'Voor welke k is de determinant 0?',cap:['Determinant nul','Dan heeft de matrix geen inverse.'],scene:fa=>bord([[{m:fa?[[K,b],A[1]]:A,d:true,h:(i,j)=>i===j?'v':'b'},'= 0']],'Determinant met onbekende k',{fs:38}),
+    steps:[{t:'Stel de vergelijking op',tussen:true,type:'keuze',hint:'Neem ad − bc en stel die gelijk aan 0.',opts:hussel([{t:`${nl(a)}k − ${hk(b*c*a)} = 0`,ok:true},{t:`${nl(a)}k + ${hk(b*c*a)} = 0`,f:'Tussen de twee producten staat een min.'},{t:`${nl(c*a)}k − ${hk(a*b)} = 0`,f:'Vermenigvuldig schuin: k met het getal rechtsonder.'}].filter((o,i,L)=>i===0||o.t!==L[0].t)),uit:`k · ${hk(a)} − ${hk(b)} · ${hk(c*a)} = 0`},{t:'Bereken k',type:'getal',hint:`Los op: ${nl(a)}k = ${nl(b*c*a)}.`,velden:[{l:'k',a:K}],diag:[[-K,'Let op het minteken.']],tip:`${nl(b*c*a)} : ${hk(a)}`,uit:`k = ${nl(b*c*a)} : ${hk(a)} = ${nl(K)}`}],res:`k = ${nl(K)}`};
+}
+/* ---------- 5. Inverse ---------- */
+function vInverse(){
+  if(Math.random()<.25){const nul=Math.random()<.5;let A;if(nul){const u=[nz(-3,4),nz(-3,4)],m=nz(-3,3);A=[u,u.map(x=>x*m)];}else do A=mat(2,2,-4,6);while(!det2(A));const D=det2(A);
+    return {tag:'bestaat de inverse?',ask:'Gegeven is matrix A.',big:'Heeft A een inverse?',cap:['Bestaat de inverse?','Een inverse bestaat alleen als de determinant niet 0 is.'],scene:()=>bord([['A =',{m:A}]],`Matrix ${mt(A)}`,{fs:38}),steps:[{t:'Bereken de determinant',type:'getal',hint:'Gebruik ad − bc.',velden:[{l:'det A',a:D}],tip:`${hk(A[0][0])} · ${hk(A[1][1])} − ${hk(A[0][1])} · ${hk(A[1][0])}`,uit:`det A = ${nl(A[0][0]*A[1][1])} − ${hk(A[0][1]*A[1][0])} = ${nl(D)}`},{t:'Heeft A een inverse?',type:'keuze',hint:'Kijk of de determinant 0 is.',opts:[{t:'ja',ok:!nul,f:'De determinant is 0. Je kunt niet door 0 delen.'},{t:'nee',ok:nul,f:`De determinant is ${nl(D)}, dus niet 0.`}],uit:nul?'det A = 0: geen inverse.':`det A = ${nl(D)}: de inverse bestaat.`}],res:nul?'nee, det A = 0':'ja'};}
+  let A,D;do{A=mat(2,2,-5,7);D=det2(A);}while(![1,-1,2,-2,4,-4,5,-5,10].includes(D)||A.flat().some(x=>!x));const [[a,b],[c,d]]=A,W=[[d,-b],[-c,a]],I=W.map(r=>r.map(x=>x/D+0));
+  return {tag:'inverse',ask:'Gegeven is matrix A.',big:'Bereken de inverse A⁻¹.',cap:['De inverse','Verwissel a en d. Draai het teken van b en c om. Deel alles door de determinant.'],scene:fa=>bord([['A =',{m:A,h:(i,j)=>i===j?'v':'b'}],...(fa?[[`det A = ${nl(D)}`]]:[]),...(fa>1?[[`A⁻¹ = 1/${hk(D)} ·`,{m:W,h:(i,j)=>i===j?'v':'b'},...(fa>2&&D!==1?['=',{m:I}]:[])]]:[])],`Matrix ${mt(A)}`,{fs:34}),
+    steps:[{t:'De determinant',type:'getal',hint:'Gebruik ad − bc.',velden:[{l:'det A',a:D}],diag:[[a*d+b*c,'Het is ad min bc.']],tip:`${hk(a)} · ${hk(d)} − ${hk(b)} · ${hk(c)}`,uit:`det A = ${nl(a*d)} − ${hk(b*c)} = ${nl(D)}`},
+      {t:'Verwissel en draai de tekens om',tussen:true,type:'getal',hint:`Verwissel ${nl(a)} en ${nl(d)}. Maak van ${nl(b)} en ${nl(c)} het tegengestelde. Ze blijven op hun plek.`,velden:velden(W),diagFn:w=>zelfde(w,[[d,-c],[-b,a]])?'De getallen b en c blijven op hun eigen plek staan.':zelfde(w,[[d,b],[c,a]])?'Draai ook de tekens van b en c om.':zelfde(w,[[-a,b],[c,-d]])||zelfde(w,[[a,-b],[-c,d]])?'Verwissel a en d nog.':'',tip:'[d −b | −c a]',uit:mt(W)},
+      {t:'Deel door de determinant',type:'getal',hint:`Deel elk getal door ${nl(D)}.`,velden:velden(I),diagFn:w=>D!==1&&zelfde(w,W)?`Deel nog door ${nl(D)}.`:'',tip:`elk getal gedeeld door ${nl(D)}`,uit:`A⁻¹ = ${mt(I)}. Controle: A · A⁻¹ = [1 0 | 0 1].`}],res:`A⁻¹ = ${mt(I)}`};
+}
+/* ---------- 6. Stelsel van twee ---------- */
+function stelsel2(ds=null){let A,x,b,D;do{A=mat(2,2,-5,6);x=[nz(-5,6),nz(-5,6)];b=mv(A,x);D=det2(A);}while(!D||A.flat().some(q=>!q)||(ds&&!ds.includes(Math.abs(D)))||Math.abs(D)>30||x[0]===x[1]);return {A,x,b,D};}
+const stB=(A,b)=>A.map((r,i)=>[verg(r,b[i])]);
+function vStelsel(){
+  const {A,x,b,D}=stelsel2([1,2,4,5,10]),[[a,p],[c,d]]=A,W=[[d,-p],[-c,a]],w=mv(W,b);
+  return {tag:'stelsel met de inverse',ask:`${verg(A[0],b[0])} en ${verg(A[1],b[1])}`,big:'Los het stelsel op met een matrix.',cap:['A · v = b','Vermenigvuldig met de inverse: v = A⁻¹ · b.'],scene:fa=>bord([...stB(A,b),...(fa?[[{m:A},{m:[['x'],['y']]},'=',{m:kolomV(b)}]]:[]),...(fa>=2?[[{m:[['x'],['y']]},`= 1/${hk(D)} ·`,{m:W},{m:kolomV(b)}]]:[]),...(fa>=4?[[`x = ${nl(x[0])}, y = ${nl(x[1])}`]]:[])],'Stelsel van twee vergelijkingen',{fs:30}),
+    steps:[{t:'Welke matrix hoort bij het stelsel?',tussen:true,type:'keuze',hint:'Rij 1 komt uit de eerste vergelijking. Kolom 1 hoort bij x, kolom 2 bij y.',opts:(()=>{const g=mt(A),L=[mt([[a,c],[p,d]]),mt([[a,p],[c,b[1]]]),mt([[p,a],[d,c]])].filter((t,i,Q)=>t!==g&&Q.indexOf(t)===i).slice(0,2);return hussel([{t:g,ok:true},...L.map(t=>({t,f:'Zet per vergelijking een rij: eerst het getal voor x, dan het getal voor y.'}))]);})(),uit:`A = ${mt(A)}`},
+      {t:'De determinant',type:'getal',hint:'Gebruik ad − bc.',velden:[{l:'det A',a:D}],tip:`${hk(a)} · ${hk(d)} − ${hk(p)} · ${hk(c)}`,uit:`det A = ${nl(D)}`},
+      {t:'Vermenigvuldig de omgebouwde matrix met b',tussen:true,type:'getal',hint:`Reken ${mt(W)} keer ${mt(kolomV(b))}. Deel nog niet door de determinant.`,velden:[{l:'rij 1',a:w[0]},{l:'rij 2',a:w[1]}],tip:`${hk(d)} · ${hk(b[0])} + ${hk(-p)} · ${hk(b[1])} en ${hk(-c)} · ${hk(b[0])} + ${hk(a)} · ${hk(b[1])}`,uit:`${nl(w[0])} en ${nl(w[1])}`},
+      {t:'Bereken x en y',type:'getal',hint:`Bereken A⁻¹ · b. Deel dus ook door de determinant ${nl(D)}.`,velden:[{l:'x',a:x[0]},{l:'y',a:x[1]}],diagFn:q=>q[0]===w[0]&&q[1]===w[1]&&D!==1?`Deel nog door ${nl(D)}.`:q[0]===x[1]&&q[1]===x[0]?'Je hebt x en y verwisseld.':'',tip:`${nl(w[0])} : ${hk(D)} en ${nl(w[1])} : ${hk(D)}`,uit:`x = ${nl(w[0])} : ${hk(D)} = ${nl(x[0])} en y = ${nl(w[1])} : ${hk(D)} = ${nl(x[1])}`}],res:`x = ${nl(x[0])}, y = ${nl(x[1])}`};
+}
+/* ---------- 7. Cramer met twee onbekenden ---------- */
+function vCramer(){
+  if(Math.random()<.3){const s=rnd(0,2);let A,b;if(s===1){({A,b}=stelsel2());}else{const u=[nz(-4,5),nz(-4,5)],m=kies([-3,-2,2,3]),e=nz(-6,8);A=[u,u.map(x=>x*m)];b=[e,s===2?e*m:e*m+nz(-3,3)];}const D=det2(A),Dx=det2(vk(A,0,b));
+    return {tag:'hoeveel oplossingen?',ask:`${verg(A[0],b[0])} en ${verg(A[1],b[1])}`,big:'Hoeveel oplossingen heeft het stelsel?',cap:['Twee lijnen','Snijden: één oplossing. Evenwijdig: geen. Dezelfde lijn: oneindig veel.'],scene:fa=>fa>=2?lijnenB(A,b):bord(stB(A,b),'Stelsel van twee vergelijkingen',{fs:36}),
+      steps:[{t:'De determinant',type:'getal',hint:'Zet de getallen voor x en y in een matrix. Gebruik ad − bc.',velden:[{l:'D',a:D}],tip:`${hk(A[0][0])} · ${hk(A[1][1])} − ${hk(A[0][1])} · ${hk(A[1][0])}`,uit:`D = ${nl(D)}`},{t:'Hoeveel oplossingen?',type:'keuze',hint:'Is D niet 0? Dan is er precies één. Is D wel 0? Kijk dan of de ene vergelijking een veelvoud is van de andere, ook rechts.',opts:['geen','precies één','oneindig veel'].map((t,i)=>({t,ok:i===s,f:s===1?`D = ${nl(D)}, dus niet 0.`:s===0?'Links is rij 2 een veelvoud van rij 1, maar rechts klopt dat niet. De lijnen zijn evenwijdig.':'De tweede vergelijking is een veelvoud van de eerste, ook rechts. Het is dezelfde lijn.'})),uit:['De lijnen zijn evenwijdig: geen oplossing.','De lijnen snijden elkaar in één punt.','Het is twee keer dezelfde lijn: oneindig veel oplossingen.'][s]}],res:['geen oplossing','precies één oplossing','oneindig veel oplossingen'][s]};}
+  const {A,x,b,D}=stelsel2(),Ax=vk(A,0,b),Ay=vk(A,1,b),Dx=det2(Ax),Dy=det2(Ay),so=M=>`${hk(M[0][0])} · ${hk(M[1][1])} − ${hk(M[0][1])} · ${hk(M[1][0])}`;
+  return {tag:'regel van Cramer',ask:`${verg(A[0],b[0])} en ${verg(A[1],b[1])}`,big:'Los het stelsel op met de regel van Cramer.',cap:['Regel van Cramer','x = Dx : D en y = Dy : D. Vervang steeds één kolom door de rechterkant.'],scene:fa=>bord([...stB(A,b),['D =',{m:A,d:true},`= ${fa?nl(D):'?'}`],...(fa?[['Dx =',{m:Ax,d:true,h:kolH(0)},`= ${fa>1?nl(Dx):'?'}`],['Dy =',{m:Ay,d:true,h:kolH(1)},`= ${fa>1?nl(Dy):'?'}`]]:[]),...(fa>2?[[`x = ${nl(x[0])}, y = ${nl(x[1])}`]]:[])],'Stelsel met drie determinanten',{fs:30}),
+    steps:[{t:'Bereken D',type:'getal',hint:'D is de determinant van de getallen voor x en y.',velden:[{l:'D',a:D}],tip:so(A),uit:`D = ${so(A)} = ${nl(D)}`},{t:'Bereken Dx en Dy',tussen:true,type:'getal',hint:`Voor Dx vervang je de kolom van x door ${nl(b[0])} en ${nl(b[1])}. Voor Dy de kolom van y.`,velden:[{l:'Dx',a:Dx},{l:'Dy',a:Dy}],diagFn:w=>w[0]===Dy&&w[1]===Dx?'Je hebt Dx en Dy verwisseld.':'',tip:`${so(Ax)} en ${so(Ay)}`,uit:`Dx = ${so(Ax)} = ${nl(Dx)} en Dy = ${so(Ay)} = ${nl(Dy)}`},
+      {t:'Bereken x en y',type:'getal',hint:'x = Dx : D en y = Dy : D. Vervang voor Dx de kolom van x door de rechterkant, en voor Dy de kolom van y.',velden:[{l:'x',a:x[0]},{l:'y',a:x[1]}],diagFn:q=>q[0]===x[1]&&q[1]===x[0]?'Je hebt x en y verwisseld.':q[0]===Dx&&q[1]===Dy&&D!==1?'Deel nog door D.':'',tip:`${nl(Dx)} : ${hk(D)} en ${nl(Dy)} : ${hk(D)}`,uit:`x = ${nl(Dx)} : ${hk(D)} = ${nl(x[0])} en y = ${nl(Dy)} : ${hk(D)} = ${nl(x[1])}`}],res:`x = ${nl(x[0])}, y = ${nl(x[1])}`};
+}
+const lijnP=(K,n,c,kl)=>{const l=n[0]*n[0]+n[1]*n[1];if(!l)return '';const p=[n[0]*c/l,n[1]*c/l],r=[-n[1]/Math.sqrt(l),n[0]/Math.sqrt(l)];return K.kromme(t=>plus(p,maal(t,r)),-60,60,kl,2);};
+function lijnenB(A,b,g=null){const D=det2(A),x=D?[det2(vk(A,0,b))/D,det2(vk(A,1,b))/D]:null,m=g||Math.max(6,x?Math.ceil(Math.max(Math.abs(x[0]),Math.abs(x[1])))+2:0);return meetvlak({x0:-m,x1:m,y0:-m,y1:m},K=>lijnP(K,A[0],b[0],'m-kromme')+lijnP(K,A[1],b[1],'m-kromme2')+(x&&Math.max(Math.abs(x[0]),Math.abs(x[1]))<m?K.punt(x,'',{r:8}):''),{assen:true,stap:m>12?2:1,alt:x?`Twee lijnen snijden elkaar in ${rondaf(x[0])}, ${rondaf(x[1])}`:'Twee lijnen met dezelfde richting'});}
+/* ---------- 8. Determinant 3 x 3 ---------- */
+const sarrus=A=>{const m=(i,s)=>A[0][(i+3)%3]*A[1][(i+s+6)%3]*A[2][(i+2*s+6)%3];return {p:[0,1,2].map(i=>m(i,1)),n:[2,1,0].map(i=>m(i,-1))};},opt=L=>L.map((x,i)=>i?hk(x):nl(x)).join(' + '),som=L=>L.reduce((a,b)=>a+b,0);
+const sarB=(A,fa,D)=>{const S=sarrus(A),W=A.map(r=>[...r,r[0],r[1]]);return bord([[{m:W,h:(i,j)=>j-i>=0&&j-i<=2?'v':'z'}],[`blauw: ${fa>0?`${opt(S.p)} = ${nl(som(S.p))}`:'?'}`],[{m:W,h:(i,j)=>i+j>=2&&i+j<=4?'b':'z'}],[`oranje: ${fa>1?`${opt(S.n)} = ${nl(som(S.n))}`:'?'}`]],`Determinant van ${mt(A)} met de regel van Sarrus`,{fs:28});};
+function mat3(max=40){let A;do A=mat(3,3,-3,4);while(A.flat().filter(x=>!x).length>2||!det3(A)||Math.abs(det3(A))>max);return A;}
+function vDet3(){const A=mat3(),D=det3(A),S=sarrus(A);return {tag:'determinant 3 × 3',ask:`Matrix A heeft de rijen (${A.map(r=>r.map(nl).join(', ')).join('), (')}).`,big:'Bereken de determinant van A.',cap:['Regel van Sarrus','Zet de eerste twee kolommen er nog een keer achter. Vermenigvuldig langs de schuine lijnen.'],scene:fa=>sarB(A,fa,D),
+  steps:[{t:'De drie blauwe producten samen',tussen:true,type:'getal',hint:'Ga schuin naar beneden, naar rechts. Vermenigvuldig steeds drie getallen en tel de drie uitkomsten op.',velden:[{l:'blauw samen',a:som(S.p)}],tip:opt(S.p),uit:`${opt(S.p)} = ${nl(som(S.p))}`},{t:'De drie oranje producten samen',tussen:true,type:'getal',hint:'Ga nu schuin naar beneden, naar links. Vermenigvuldig steeds drie getallen en tel op.',velden:[{l:'oranje samen',a:som(S.n)}],tip:opt(S.n),uit:`${opt(S.n)} = ${nl(som(S.n))}`},
+    {t:'De determinant',type:'getal',hint:'Neem blauw samen min oranje samen. Blauw loopt schuin naar rechts, oranje schuin naar links.',velden:[{l:'det A',a:D}],diag:[[som(S.p)+som(S.n),'Trek oranje van blauw af.'],[-D,'De volgorde is omgekeerd. Neem blauw min oranje.']],tip:`${nl(som(S.p))} − ${hk(som(S.n))}`,uit:`det A = ${nl(som(S.p))} − ${hk(som(S.n))} = ${nl(D)}`}],res:`det A = ${nl(D)}`};}
+/* ---------- 9. Vegen met drie onbekenden ---------- */
+function vVegen(){
+  const f=kies([1,-1,2,-2,3]),U=[[1,nz(-2,3),nz(-2,3)],[0,1,nz(-3,3)],[0,0,f]],x=[nz(-4,5),nz(-4,5),nz(-3,4)],u=U.map((r,i)=>[...r,som(r.map((q,j)=>q*x[j]))]),k=kies([2,3,-1,-2]),l=kies([1,2,3,-1].filter(q=>q!==k)),m=nz(-3,3),opw=(p,a,q)=>p.map((z,j)=>z+a*q[j]);
+  const R1=u[0],T2=u[1],T3=opw(u[2],m,T2),R2=opw(T2,k,R1),R3=opw(T3,l,R1),rk=(n,a,b)=>`rij ${n} ${a<0?'+':'−'} ${Math.abs(a)===1?'':Math.abs(a)+' · '}rij ${b}`,vv=r=>r.map((a,j)=>({l:j<3?LET[j]:'rechts',a})),blok=(rs,h)=>({m:rs.map(r=>[...r.slice(0,3),'|',r[3]]),h});
+  const st=[[R1,R2,R3],[R1,T2,R3],[R1,T2,T3],u];
+  return {tag:'vegen',ask:`${verg(R1.slice(0,3),R1[3])}; ${verg(R2.slice(0,3),R2[3])}; ${verg(R3.slice(0,3),R3[3])}`,big:'Los het stelsel op door te vegen.',cap:['Vegen','Trek een veelvoud van een rij af. Zo maak je nullen onder de diagonaal.'],scene:fa=>bord([[blok(st[Math.min(fa,3)],(i,j)=>i>j&&j<2?(st[Math.min(fa,3)][i][j]?'b':'v'):'')],...(fa>=4?[[`z = ${nl(x[2])}, y = ${nl(x[1])}, x = ${nl(x[0])}`]]:[[[['rij 2 wordt',rk(2,k,1),''],['rij 3 wordt',rk(3,l,1),''],['rij 3 wordt',rk(3,m,2),''],['Werk nu van onder naar boven.']][fa].filter(Boolean).join(' ')]])],'Stelsel met drie onbekenden als matrix',{fs:34}),
+    steps:[{t:`Nieuwe rij 2: ${rk(2,k,1)}`,type:'getal',hint:'Doe het voor elk getal in de rij, ook rechts. De x moet 0 worden.',velden:vv(T2),diagFn:w=>zelfde(w,[opw(R2,k,R1)])?'Let op het teken: de x moet 0 worden.':'',tip:`${rk(2,k,1)}, getal voor getal`,uit:`0, ${T2.slice(1).map(nl).join(', ')}`},{t:`Nieuwe rij 3: ${rk(3,l,1)}`,tussen:true,type:'getal',hint:'Ook hier moet de x 0 worden.',velden:vv(T3),tip:`${rk(3,l,1)}, getal voor getal`,uit:T3.map(nl).join(', ')},{t:`Nieuwe rij 3: ${rk(3,m,2)}`,tussen:true,type:'getal',hint:'Gebruik de nieuwe rij 2. Nu wordt ook de y 0.',velden:vv(u[2]),tip:`${rk(3,m,2)}, getal voor getal`,uit:u[2].map(nl).join(', ')},
+      {t:'Reken terug',type:'getal',hint:`Maak in rij 3 ook de x en de y nul: eerst ${rk(3,l,1)}, dan ${rk(3,m,2)}. Rij 3 geeft dan z. Vul z in rij 2 in: dat geeft y. Vul ze allebei in rij 1 in: dat geeft x.`,velden:[2,1,0].map(i=>({l:LET[i],a:x[i]})),tip:`${nl(f)}z = ${nl(u[2][3])}`,uit:`${verg(u[2].slice(0,3),u[2][3])}, dus z = ${nl(x[2])}. Dan is y = ${nl(T2[3])} − ${hk(T2[2])} · ${hk(x[2])} = ${nl(x[1])} en x = ${nl(R1[3])} − ${hk(R1[1])} · ${hk(x[1])} − ${hk(R1[2])} · ${hk(x[2])} = ${nl(x[0])}.`}],res:`x = ${nl(x[0])}, y = ${nl(x[1])}, z = ${nl(x[2])}`};
+}
+/* ---------- 10. Cramer met drie onbekenden ---------- */
+function vCramer3(){
+  const A=mat3(20),x=[nz(-3,4),nz(-3,4),nz(-3,4)],b=mv(A,x),D=det3(A),j=rnd(0,2),B=vk(A,j,b),Dj=det3(B),l=LET[j],S=sarrus(B),T=sarrus(A);
+  return {tag:'Cramer met drie',ask:A.map((r,i)=>verg(r,b[i])).join('; '),big:`Bereken alleen ${l}, met de regel van Cramer.`,cap:['Regel van Cramer',`Vervang de kolom van ${l} door de rechterkant. Deel dan de twee determinanten.`],scene:fa=>bord([...stB(A,b),['D =',{m:A,d:true},`= ${fa?nl(D):'?'}`],...(fa?[[`D${l} =`,{m:B,d:true,h:kolH(j)},`= ${fa>1?nl(Dj):'?'}`]]:[]),...(fa>2?[[`${l} = ${nl(x[j])}`]]:[])],'Stelsel met drie onbekenden',{fs:28}),
+    steps:[{t:'Bereken D',type:'getal',hint:'Gebruik de regel van Sarrus op de getallen voor x, y en z. Staat een letter er niet, dan is het getal 0.',velden:[{l:'D',a:D}],diag:[[-D,'Neem blauw (naar rechts) min oranje (naar links).']],tip:`(${opt(T.p)}) − (${opt(T.n)})`,uit:`D = (${opt(T.p)}) − (${opt(T.n)}) = ${nl(D)}`},{t:`Bereken D${l}`,tussen:true,type:'getal',hint:`Zet ${b.map(nl).join(', ')} in de kolom van ${l}. Gebruik weer Sarrus.`,velden:[{l:`D${l}`,a:Dj}],tip:`(${opt(S.p)}) − (${opt(S.n)})`,uit:`D${l} = (${opt(S.p)}) − (${opt(S.n)}) = ${nl(Dj)}`},{t:`Bereken ${l}`,type:'getal',hint:`${l} = D${l} : D. Voor D${l} zet je de rechterkant in de kolom van ${l}.`,velden:[{l,a:x[j]}],diag:[[Dj,'Deel nog door D.']],tip:`${nl(Dj)} : ${hk(D)}`,uit:`${l} = ${nl(Dj)} : ${hk(D)} = ${nl(x[j])}`}],res:`${l} = ${nl(x[j])}`};
+}
+/* ---------- 11. Matrix als afbeelding ---------- */
+const FIG=[[0,0],[0,3],[2,3],[2,2.4],[.7,2.4],[.7,1.8],[1.6,1.8],[1.6,1.2],[.7,1.2],[.7,0]];
+const AFB=[['een kwartslag linksom draaien',[[0,-1],[1,0]]],['een kwartslag rechtsom draaien',[[0,1],[-1,0]]],['een halve slag draaien',[[-1,0],[0,-1]]],['spiegelen in de x-as',[[1,0],[0,-1]]],['spiegelen in de y-as',[[-1,0],[0,1]]],['2 keer zo groot maken',[[2,0],[0,2]]],['spiegelen in de lijn y = x',[[0,1],[1,0]]],['alleen de breedte 2 keer zo groot maken',[[2,0],[0,1]]]];
+function afbB(A,{fig=true,rooster=true,vlak=true,m=6.5,alt='',e=true,extra=()=>''}={}){const k1=[A[0][0],A[1][0]],k2=[A[0][1],A[1][1]],P=(x,y)=>plus(maal(x,k1),maal(y,k2)),D=det2(A);return meetvlak({x0:-m,x1:m,y0:-m,y1:m},K=>(rooster?`<g clip-path="url(#m-knip)">${Array.from({length:21},(_,i)=>i-10).map(i=>K.lijn(P(i,-10),P(i,10),'vlakrooster')+K.lijn(P(-10,i),P(10,i),'vlakrooster')).join('')}</g>`:'')+(vlak?K.vorm([O,k1,plus(k1,k2),k2],D<0?'m-gebied2':'m-gebied'):'')+(fig?K.vorm(FIG,'m-fig0')+`<g clip-path="url(#m-knip)">${K.vorm(FIG.map(p=>P(...p)),'m-fig')}</g>`:'')+(e?K.pijl(O,k1)+K.pijl(O,k2,'m-pijl2'):'')+extra(K,k1,k2),{assen:true,rooster:!rooster,alt:alt||`Beeld van een rooster door matrix ${mt(A)}`});}
+function vAfbeelding(){
+  const s=rnd(0,2);
+  if(s===0){const [naam,A]=kies(AFB),and=hussel(AFB.filter(a=>a[0]!==naam)).slice(0,2);return {tag:'matrix herkennen',ask:'Matrix A verplaatst elk punt van het vlak.',big:'Wat doet A met de figuur?',cap:['Kolommen zijn beelden','Kolom 1 is het beeld van (1, 0). Kolom 2 is het beeld van (0, 1).'],scene:fa=>fa?afbB(A,{rooster:false,vlak:false}):bord([['A =',{m:A,h:(i,j)=>j?'b':'v'}]],`Matrix ${mt(A)}`,{fs:44}),steps:[{t:'Kies de beweging',type:'keuze',hint:`(1, 0) gaat naar (${nl(A[0][0])}, ${nl(A[1][0])}). (0, 1) gaat naar (${nl(A[0][1])}, ${nl(A[1][1])}). Maak een schets.`,opts:hussel([{t:naam,ok:true},...and.map(([t,B])=>({t,f:`Dan zou (1, 0) naar (${nl(B[0][0])}, ${nl(B[1][0])}) gaan en (0, 1) naar (${nl(B[0][1])}, ${nl(B[1][1])}).`}))]),uit:`A betekent: ${naam}.`}],res:naam};}
+  if(s===1){const [naam,A]=kies(AFB);return {tag:'matrix opstellen',ask:`Je wilt ${naam}.`,big:'Welke matrix hoort daarbij?',cap:['Waar gaan (1, 0) en (0, 1) heen?','Zet die twee beelden als kolommen naast elkaar.'],scene:fa=>fa>=2?bord([['A =',{m:A,h:(i,j)=>j?'b':'v'}]],`Matrix ${mt(A)}`,{fs:44}):meetvlak({x0:-3.2,x1:3.2,y0:-3.2,y1:3.4},K=>K.pijl(O,[1,0])+K.pijl(O,[0,1],'m-pijl2')+K.tekst([1,0],'(1, 0)',{dy:30,c:'m-hoektxt'})+K.tekst([0,1],'(0, 1)',{dx:14,dy:-2,a:'start',c:'m-hoektxt2'}),{assen:true,alt:'De pijlen (1, 0) en (0, 1)'}),
+    steps:[{t:'Het beeld van (1, 0)',type:'getal',hint:`Teken de pijl (1, 0). Waar komt hij als je de figuur gaat ${naam}?`,velden:[{l:'x',a:A[0][0]},{l:'y',a:A[1][0]}],tip:'dit wordt kolom 1',uit:`(1, 0) gaat naar (${nl(A[0][0])}, ${nl(A[1][0])}): kolom 1`},{t:'Het beeld van (0, 1)',type:'getal',hint:'Doe hetzelfde met de pijl (0, 1).',velden:[{l:'x',a:A[0][1]},{l:'y',a:A[1][1]}],tip:'dit wordt kolom 2',uit:`(0, 1) gaat naar (${nl(A[0][1])}, ${nl(A[1][1])}): kolom 2`}],res:`A = ${mt(A)}`};}
+  let A;do A=mat(2,2,-3,4);while(Math.abs(det2(A))<2);const D=det2(A),o=rnd(2,12);
+  return {tag:'oppervlakte',ask:`Een figuur heeft oppervlakte ${o}. Je past matrix A toe.`,big:'Hoe groot is de oppervlakte van het beeld?',cap:['Determinant en oppervlakte','De determinant zegt hoeveel keer zo groot de oppervlakte wordt. Een min betekent: ook gespiegeld.'],scene:fa=>fa>=1?afbB(A,{fig:false}):bord([['A =',{m:A}]],`Matrix ${mt(A)}`,{fs:44}),steps:[{t:'De determinant',type:'getal',hint:'Gebruik ad − bc.',velden:[{l:'det A',a:D}],tip:`${hk(A[0][0])} · ${hk(A[1][1])} − ${hk(A[0][1])} · ${hk(A[1][0])}`,uit:`det A = ${nl(D)}`},{t:'De oppervlakte',type:'getal',hint:`Vermenigvuldig ${o} met de determinant, zonder minteken.`,velden:[{l:'oppervlakte',a:o*Math.abs(D)}],diag:[[-o*Math.abs(D),'Een oppervlakte is nooit negatief.'],[o+Math.abs(D),'Vermenigvuldig in plaats van optellen.']],tip:`${o} · ${Math.abs(D)}`,uit:`${o} · ${Math.abs(D)} = ${o*Math.abs(D)}`}],res:`oppervlakte ${o*Math.abs(D)}`};
+}
+
+/* ---------- Leerpad ---------- */
+const ALLE=[vOptellen,vVector,vProduct,vDet,vInverse,vStelsel,vCramer,vDet3,vVegen,vCramer3,vAfbeelding];
+const LEVELS=[
+  {id:1,title:'Optellen en veelvoud',ex:'2A + B',desc:'Reken plek voor plek.',maak:vOptellen},
+  {id:2,title:'Matrix keer vector',ex:'rij keer kolom',desc:'Vermenigvuldig elke rij met de vector.',maak:vVector},
+  {id:3,title:'Matrix keer matrix',ex:'A · B',desc:'Kijk of het past en reken het uit.',maak:vProduct},
+  {id:4,title:'Matrix als beweging',ex:'draaien, spiegelen, vergroten',desc:'Zie wat een matrix met het vlak doet.',maak:vAfbeelding},
+  {id:5,title:'Determinant',ex:'ad − bc',desc:'Bereken de determinant van een 2 × 2-matrix.',maak:vDet},
+  {id:6,title:'Inverse',ex:'A · A⁻¹ = I',desc:'Bereken de matrix die alles terugdraait.',maak:vInverse},
+  {id:7,title:'Stelsel met de inverse',ex:'v = A⁻¹ · b',desc:'Los twee vergelijkingen op met een matrix.',maak:vStelsel},
+  {id:8,title:'Regel van Cramer',ex:'x = Dx : D',desc:'Los een stelsel op met determinanten.',maak:vCramer},
+  {id:9,title:'Determinant 3 × 3',ex:'regel van Sarrus',desc:'Vermenigvuldig langs de schuine lijnen.',maak:vDet3},
+  {id:10,title:'Vegen',ex:'nullen maken',desc:'Los een stelsel met drie onbekenden op.',maak:vVegen},
+  {id:11,title:'Cramer met drie onbekenden',ex:'z = Dz : D',desc:'Bereken één onbekende zonder de rest.',maak:vCramer3},
+  {id:12,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies(ALLE)()}];
+const startBeeld=()=>bord([[{m:[[1,2],[3,4]],n:'A',h:rijH(0)},{m:[[5],[6]],n:'v',h:()=>'b'},'=',{m:[[17],[39]],h:i=>i?'':'v'}]],'Matrix keer vector',{fs:40});
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({soort:'vlak',a:[1.5,.5],b:[-1,1],v:[2,1],s:[[1,1,4],[1,-1,2]]},lees('vrij',{}));
+const PROEF={vlak:['Beweeg het vlak','Versleep de blauwe en de oranje pijl. Dat zijn de kolommen van de matrix. Wanneer wordt de oppervlakte 0?'],stelsel:['Twee vergelijkingen','Verander de getallen. Lukt het je om de lijnen evenwijdig te maken?']};
+if(!PROEF[V.soort])V.soort='vlak';
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Sleep de punt van een pijl, of kies de punt en gebruik de pijltjes. Het rooster, de letter F en de matrix rekenen mee.</p>',PROEF[V.soort][1])}
+    <div class="pick"><h3>Kies een proef</h3><span class="seg" role="group" aria-label="Proef">${Object.entries(PROEF).map(([k,[t]])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    ${V.soort==='vlak'?`<div class="pick"><h3>Of kies een beweging</h3><select id="kant" aria-label="Beweging"><option value="">kies …</option>${AFB.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')}</select></div>`:V.s.map((r,i)=>`<fieldset class="pick"><legend><b>${i?'oranje':'blauwe'} lijn</b></legend>${['x','y','rechts'].map((l,j)=>schuif(`${i}${j}`,j<2?`getal voor ${l}`:'rechterkant',-6,6,1,r[j])).join('')}</fieldset>`).join('')}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling vtab"><tbody id="vtab"></tbody></table><p id="vzin"></p></section>`;
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();$(`[data-soort="${V.soort}"]`).focus();});
+  TK=null;if(V.soort==='vlak'){TK={stap:.5,get:k=>V[k],zet:(k,x,y)=>{V[k]=[klem(x,-5,5),klem(y,-5,5)];$('#kant').value='';vrijBeeld();}};$('#kant').onchange=e=>{if(e.target.value==='')return;const A=AFB[+e.target.value][1];V.a=[A[0][0],A[1][0]];V.b=[A[0][1],A[1][1]];vrijBeeld();};}
+  else V.s.forEach((r,i)=>r.forEach((_,j)=>$(`#s_${i}${j}`).oninput=e=>{V.s[i][j]=+e.target.value;$(`#o_${i}${j}`).textContent=nl(V.s[i][j]);vrijBeeld();}));
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rij=r=>$('#vtab').innerHTML=r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''),zin=t=>$('#vzin').textContent=t;
+  if(V.soort==='vlak'){const A=[[V.a[0],V.b[0]],[V.a[1],V.b[1]]],D=r2(det2(A));toon(afbB(A,{extra:(K,p,q)=>K.greep('a',p,'Beeld van (1, 0)')+K.greep('b',q,'Beeld van (0, 1)')}));
+    $('#vform').innerHTML=`A = ${mh(A)}`;rij([['(1, 0) gaat naar',`(${nl(V.a[0])}, ${nl(V.a[1])})`],['(0, 1) gaat naar',`(${nl(V.b[0])}, ${nl(V.b[1])})`],['determinant ad − bc',`${nl(V.a[0])} · ${hk(V.b[1])} − ${hk(V.b[0])} · ${hk(V.a[1])} = ${nl(D)}`],['oppervlakte wordt',`${nl(Math.abs(D))} keer zo groot`]]);
+    zin(D===0?'De determinant is 0. Het hele vlak is platgedrukt tot een lijn of een punt. Terug kan niet meer: er is geen inverse.':D<0?'De determinant is negatief. De letter F is ook gespiegeld.':'De determinant is positief. De letter F is niet gespiegeld.');caption('Matrix als beweging','Gestreept: de letter F vóór de beweging. Het gekleurde vlak was eerst 1 bij 1.');return;}
+  const A=V.s.map(r=>r.slice(0,2)),b=V.s.map(r=>r[2]),D=det2(A),Dx=det2(vk(A,0,b)),Dy=det2(vk(A,1,b)),leeg=A.some(r=>!r[0]&&!r[1]);toon(lijnenB(A,b,9));$('#vform').textContent=A.map((r,i)=>verg(r,b[i])).join('  en  ');
+  rij([['D',nl(D)],['Dx',nl(Dx)],['Dy',nl(Dy)],['oplossing',leeg?'–':D?`x ${Number.isInteger(r2(Dx/D))||r2(Dx/D)===Dx/D?'=':'≈'} ${nl(r2(Dx/D))}, y ${r2(Dy/D)===Dy/D?'=':'≈'} ${nl(r2(Dy/D))}`:Dx||Dy?'geen':'oneindig veel']]);
+  zin(leeg?'Een vergelijking zonder x en y is geen lijn.':D?'D is niet 0. De lijnen snijden elkaar in één punt.'+(Math.max(Math.abs(Dx/D),Math.abs(Dy/D))>9?' Het snijpunt ligt buiten het beeld.':''):Dx||Dy?'D is 0. De lijnen zijn evenwijdig. Er is geen oplossing.':'D, Dx en Dy zijn 0. Het is twee keer dezelfde lijn.');caption('Twee vergelijkingen, twee lijnen','Het snijpunt is de oplossing.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Rekenen met matrices',s:[
+    {id:'wat-is-een-matrix',t:'Een matrix is een blok getallen',p:'Een <b>matrix</b> heeft <b>rijen</b> (naast elkaar) en <b>kolommen</b> (onder elkaar). Noem altijd eerst de rijen: dit is een <b>2 × 3</b>-matrix. Hier staat per winkel (rij) hoeveel brood, melk en kaas er verkocht is.',sc:()=>bord([[{m:[['','brood','melk','kaas'],['winkel 1',12,8,5],['winkel 2',9,14,7]],h:(i,j)=>!i||!j?'z':i===1?'v':''}]],'Verkooptabel als matrix',{fs:28})},
+    {id:'optellen',t:'Optellen en vermenigvuldigen met een getal',p:'Even grote matrices tel je op <b>plek voor plek</b>. Keer een getal? Dan doe je <b>elk</b> getal keer dat getal.',sc:()=>bord([[{m:[[1,2],[3,4]]},'+',{m:[[5,0],[-1,2]]},'=',{m:[[6,2],[2,6]],h:()=>'v'}],['3 ·',{m:[[1,2],[3,4]]},'=',{m:[[3,6],[9,12]],h:()=>'v'}]],'Optellen en vermenigvuldigen met 3')},
+    {id:'keer-vector',t:'Matrix keer vector',p:'Neem een <b>rij</b> van de matrix en de <b>kolom</b> ernaast. Vermenigvuldig plek voor plek en tel op. Rij 1: 1 · 5 + 2 · 6 = <b>17</b>. Rij 2: 3 · 5 + 4 · 6 = <b>39</b>.',sc:()=>startBeeld()},
+    {id:'keer-matrix',t:'Matrix keer matrix',p:'Doe dit voor <b>elke kolom</b> van de tweede matrix. Rij 1 keer kolom 2 komt op plek rij 1, kolom 2: 1 · 0 + 2 · 7 = <b>14</b>. Het past alleen als een rij van A even lang is als een kolom van B.',sc:()=>bord([[{m:[[1,2],[3,4]],n:'A',h:rijH(0)},{m:[[5,0],[6,7]],n:'B',h:kolH(1)},'=',{m:[[17,14],[39,28]],n:'A · B',h:(i,j)=>!i&&j?'v':''}]],'Rij 1 keer kolom 2 geeft 14')},
+    {id:'volgorde',t:'De volgorde telt',p:'Bij getallen is 2 · 3 hetzelfde als 3 · 2. Bij matrices niet: <b>A · B is meestal iets anders dan B · A</b>. Verwissel ze dus nooit.',sc:()=>bord([[{m:[[1,2],[3,4]]},{m:[[0,1],[1,0]]},'=',{m:[[2,1],[4,3]],h:()=>'v'}],[{m:[[0,1],[1,0]]},{m:[[1,2],[3,4]]},'=',{m:[[3,4],[1,2]],h:()=>'b'}]],'Twee volgordes met een verschillende uitkomst')}]},
+  {n:'Matrix als beweging',s:[
+    {id:'beweging',t:'Een matrix verplaatst punten',p:'Vermenigvuldig elk punt met een matrix. Dan beweegt het hele vlak. <b>Kolom 1</b> zegt waar (1, 0) heen gaat, <b>kolom 2</b> waar (0, 1) heen gaat. Hier is dat (0, 1) en (−1, 0): een kwartslag linksom.',sc:()=>afbB([[0,-1],[1,0]],{rooster:false,vlak:false,m:4.5})},
+    {id:'determinant',t:'De determinant',p:'De <b>determinant</b> van een 2 × 2-matrix is <b>ad − bc</b>. Hij zegt hoeveel keer zo groot een <b>oppervlakte</b> wordt. Hier: 3 · 2 − 1 · 1 = 5. Het vakje van 1 bij 1 krijgt oppervlakte 5.',sc:()=>afbB([[3,1],[1,2]],{fig:false,m:5.5})},
+    {id:'det-nul',t:'Determinant nul',p:'Is de determinant <b>0</b>? Dan liggen de twee kolommen op één lijn. Het hele vlak wordt <b>platgedrukt</b>. Hier: 2 · 2 − 4 · 1 = 0. Je kunt dan niet meer terug.',sc:()=>afbB([[2,4],[1,2]],{fig:false,m:5.5})}]},
+  {n:'Inverse en stelsels',s:[
+    {id:'inverse',t:'De inverse draait alles terug',p:'De <b>inverse</b> A⁻¹ maakt de beweging van A ongedaan: A⁻¹ · A = I. Hierbij is <b>I</b> de eenheidsmatrix, die niets verandert. Zo maak je hem: verwissel a en d, draai het teken van b en c om, en deel door de determinant.',sc:()=>bord([['A =',{m:[['a','b'],['c','d']],h:(i,j)=>i===j?'v':'b'}],['A⁻¹ = 1/(ad − bc) ·',{m:[['d','−b'],['−c','a']],h:(i,j)=>i===j?'v':'b'}],[{m:[[3,1],[5,2]]},'heeft inverse',{m:[[2,-1],[-5,3]]}]],'Formule voor de inverse',{fs:32})},
+    {id:'stelsel',t:'Een stelsel als matrix',p:'Twee vergelijkingen passen in één regel: <b>A · v = b</b>. Vermenigvuldig links met de inverse: <b>v = A⁻¹ · b</b>. Hier is de determinant 3 · 2 − 1 · 5 = 1. Dus x = 2 en y = 1.',sc:()=>bord([['3x + y = 7'],['5x + 2y = 12'],[{m:[[3,1],[5,2]]},{m:[['x'],['y']]},'=',{m:[[7],[12]]}],[{m:[['x'],['y']]},'=',{m:[[2,-1],[-5,3]]},{m:[[7],[12]]},'=',{m:[[2],[1]],h:()=>'v'}]],'Stelsel oplossen met de inverse')},
+    {id:'cramer',t:'De regel van Cramer',p:'Soms wil je de inverse niet helemaal maken. Vervang dan de kolom van x door de rechterkant: dat geeft <b>Dx</b>. Vervang de kolom van y: dat geeft <b>Dy</b>. Dan is <b>x = Dx : D</b> en <b>y = Dy : D</b>.',sc:()=>bord([['2x + 3y = 13'],['4x − y = 5'],['D =',{m:[[2,3],[4,-1]],d:true},'= −14'],['Dx =',{m:[[13,3],[5,-1]],d:true,h:kolH(0)},'= −28'],['Dy =',{m:[[2,13],[4,5]],d:true,h:kolH(1)},'= −42'],['x = 2 en y = 3']],'Cramer bij twee vergelijkingen')},
+    {id:'aantal',t:'Geen of oneindig veel oplossingen',p:'Elke vergelijking is een lijn. Is <b>D niet 0</b>, dan snijden de lijnen elkaar één keer. Is <b>D = 0</b>, dan lopen ze dezelfde kant op. Ze zijn evenwijdig (geen oplossing) of het is dezelfde lijn (oneindig veel).',sc:()=>lijnenB([[1,-2],[2,-4]],[4,-6],7)}]},
+  {n:'Drie onbekenden',s:[
+    {id:'sarrus',t:'Determinant van 3 × 3',p:'Schrijf de eerste twee kolommen er nog een keer achter. Tel de drie producten <b>schuin naar rechts</b> op. Trek de drie producten <b>schuin naar links</b> ervan af. Hier: 21 − 10 = <b>11</b>. Dit heet de <b>regel van Sarrus</b>.',sc:()=>sarB([[2,1,1],[1,3,2],[1,1,3]],2,0)},
+    {id:'vegen',t:'Vegen',p:'Schrijf alleen de getallen op. Trek een veelvoud van een rij van een andere rij af, tot er <b>nullen onder de diagonaal</b> staan. De oplossing verandert daardoor niet. Reken dan van <b>onder naar boven</b>: z = 3, dan y = 2, dan x = 1.',sc:()=>bord([[{m:[[1,1,1,'|',6],[2,3,1,'|',11],[1,2,3,'|',14]],h:(i,j)=>i>j&&j<2?'b':''}],['↓'],[{m:[[1,1,1,'|',6],[0,1,-1,'|',-1],[0,0,3,'|',9]],h:(i,j)=>i>j&&j<2?'v':''}]],'Een stelsel voor en na het vegen',{fs:32})},
+    {id:'cramer-drie',t:'Cramer met drie onbekenden',p:'Ook hier geldt x = Dx : D, y = Dy : D en z = Dz : D. Je hebt vier determinanten van 3 × 3 nodig. Handig als je maar <b>één</b> onbekende zoekt. Wil je ze alle drie? Dan is vegen meestal sneller.',sc:()=>bord([['x + y + z = 6'],['2x + 3y + z = 11'],['x + 2y + 3z = 14'],['D =',{m:[[1,1,1],[2,3,1],[1,2,3]],d:true},'= 3'],['Dz =',{m:[[1,1,6],[2,3,11],[1,2,14]],d:true,h:kolH(2)},'= 9'],['z = 9 : 3 = 3']],'Cramer voor z bij drie onbekenden')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-plek',t:'Plek voor plek vermenigvuldigen',p:'Optellen gaat plek voor plek. <b>Vermenigvuldigen niet.</b> Neem steeds een hele rij keer een hele kolom. De streep in [1 2 | 3 4] begint een nieuwe rij.',sc:()=>foutBeeld('[1 2 | 3 4] · [5 0 | 6 7]\n= [5 0 | 18 28]','[1 2 | 3 4] · [5 0 | 6 7]\n= [17 14 | 39 28]')},
+    {id:'fout-teken',t:'Een min te weinig',p:'Is b · c negatief? Dan trek je een negatief getal af. Min min wordt plus. Schrijf altijd <b>haakjes</b>.',sc:()=>foutBeeld('a = 2, b = −3, c = 4, d = 5\n10 − 12 = −2','a = 2, b = −3, c = 4, d = 5\n10 − (−12) = 22')},
+    {id:'fout-inverse',t:'De determinant vergeten',p:'Na het verwisselen ben je nog niet klaar. <b>Deel elk getal door de determinant.</b> Controleer met A · A⁻¹: daar komt I uit.',sc:()=>foutBeeld('A = [4 2 | 1 1]\nA⁻¹ = [1 −2 | −1 4]','A = [4 2 | 1 1], det A = 2\nA⁻¹ = [0,5 −1 | −0,5 2]')}]}
+];
+
+const LAB={id:'matrices',titel:'Matrices en determinanten',LEVELS,startBeeld,startCap:'Een matrix keer een vector',WALKS,HULP,renderVrij,
+  leerpadNoot:'Stelsels zonder matrix oefen je bij <a href="lijnenlab.html">Lijnen en stelsels</a>. Zo schrijft het lab een matrix in één regel: [1 2 | 3 4]. De streep begint een nieuwe rij.',
+  uitlegInfo:['Waarvoor gebruik je matrices?','Voor alles met veel getallen tegelijk: beelden draaien in een game, een zoekmachine, een weermodel of een stroomnet. Een computer rekent met matrices.'],
+  doelen:['Je kunt matrices optellen en met een getal vermenigvuldigen.','Je kunt een matrix met een vector of een matrix vermenigvuldigen.','Je kunt uitleggen wat een matrix met het vlak doet.','Je kunt een determinant van 2 × 2 en 3 × 3 berekenen.','Je kunt de inverse van een 2 × 2-matrix berekenen.','Je kunt een stelsel met twee onbekenden oplossen met een matrix.','Je kunt de regel van Cramer gebruiken.','Je kunt een stelsel met drie onbekenden oplossen door te vegen.'],
+  opRij:`<table><thead><tr><th>wat</th><th>zo</th></tr></thead><tbody><tr><td>optellen</td><td>plek voor plek</td></tr><tr><td>vermenigvuldigen</td><td>rij keer kolom</td></tr><tr><td>past A · B?</td><td>kolommen van A = rijen van B</td></tr><tr><td>determinant 2 × 2</td><td>ad − bc</td></tr><tr><td>inverse</td><td>1/(ad − bc) · ${mh([['d','−b'],['−c','a']])}</td></tr><tr><td>stelsel</td><td>v = A⁻¹ · b</td></tr><tr><td>Cramer</td><td>x = Dx : D</td></tr><tr><td>D = 0</td><td>geen inverse, niet precies één oplossing</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>

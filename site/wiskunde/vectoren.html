@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectoren en coördinaten – lijnen en cirkels | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/vectoren.html">
+<meta name="description" content="Tel vectoren op, ontbind ze en gebruik het inproduct. Bereken afstanden, hoeken, lijnen, cirkels en poolcoördinaten.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/vectoren/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
+.kol{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .45em;margin:0 .15em;border:solid currentColor;border-width:0 2px;border-radius:.7em/50%;font-variant-numeric:tabular-nums}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}
+.m-klein{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-cirkelk{fill:var(--green);fill-opacity:.07;stroke:var(--green);stroke-width:3.5}
+.m-ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.m-water{fill:#cfe3f7}
+.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Vectoren en coördinaten <small>pijlen, lijnen en cirkels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=vectoren">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het assenstelsel">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het assenstelsel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij meetkunde met coördinaten in de bovenbouw van vwo en bij de start van een technische studie. Het bouwt voort op <a href="pythagoraslab.html">Stelling van Pythagoras</a>, <a href="goniometrielab.html">Sinus, cosinus, tangens</a> en <a href="lijnenlab.html">Lijnen en stelsels</a>. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Notatie: in de uitleg staan de kentallen onder elkaar. In opgaven en invoervelden staan ze naast elkaar, zoals (3, −2), omdat dat beter leest op een telefoon en met een schermlezer. Een vector heeft een vette letter of de namen van begin- en eindpunt (AB). Een richtingshoek en een poolhoek tellen vanaf de positieve x-as, tegen de klok in, van 0° tot 360°.</p>
+    <p>Lengtes en hoeken rond je af op één decimaal. Een antwoord telt goed tot 0,06 naast de niet-afgeronde waarde. Bij vergelijkingen van lijnen staat de normaalvector al in de opgave, zodat er maar één goed antwoord is. Alle tekeningen hebben op beide assen dezelfde schaal: hoeken en cirkels zijn dus echt.</p>
+    <p>Alles gebeurt in het platte vlak. Vectoren in de ruimte, het uitproduct en vlakken zitten niet in dit lab. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Reken met vectoren en kentallen: optellen, aftrekken, lengte, richting en ontbinden. Gebruik het inproduct voor een hoek, stel een vergelijking op van een lijn, cirkel of raaklijn, bereken een afstand en reken om naar poolcoördinaten.</p>
+<p>Wiskunde · Rekenen in driehoeken · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt vectoren aflezen, optellen en aftrekken.</li><li>Je kunt de lengte en de richtingshoek van een vector berekenen.</li><li>Je kunt een vector ontbinden in twee loodrechte delen.</li><li>Je kunt het inproduct gebruiken voor een rechte of een andere hoek.</li><li>Je kunt een lijn beschrijven met een richtingsvector of een normaalvector.</li><li>Je kunt een afstand en een midden berekenen.</li><li>Je kunt werken met de vergelijking van een cirkel en een raaklijn.</li><li>Je kunt omrekenen tussen x en y en poolcoördinaten.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Twee vectoren in een assenstelsel die je kunt verslepen, met hun som als diagonaal</li><li>Een cirkel en een lijn; een stippellijn geeft de kortste afstand van het middelpunt tot de lijn</li><li>Een punt P op een ring rond de oorsprong met afstand r en hoek φ</li><li>Een slee aan een touw: de kracht is verdeeld in een deel vooruit en een deel omhoog</li><li>Een lijn als wandeling: een steunpunt met gelijke stappen van de richtingsvector</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/gelijkvormigheidslab.html">Gelijkvormigheid</a></li><li><a href="../wiskunde/goniometrielab.html">Sinus, cosinus, tangens</a></li><li><a href="../wiskunde/pythagoraslab.html">Stelling van Pythagoras</a></li><li><a href="../wiskunde/sinusregel-cosinusregel.html">Sinusregel en cosinusregel</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='vectoren';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Vectoren en coördinaten ---------- */
+/* Gedeeld deel van de wiskundelabs: tekenen in een plat vlak waar één stap opzij even groot is als één stap omhoog.
+   Zo blijven cirkels rond en hoeken echt. Voor meetkunde, vectoren en kegelsneden. Hoeken in graden.
+   meetvlak(venster, K=>svg, {alt, assen, rooster, marge}) geeft een scène voor toon(); venster = {x0,x1,y0,y1} of een lijst punten.
+   K heeft: S, lijn, vorm, cirkel, boog, hoek, recht, tekst, punt, zijde, pijl, kromme, greep. */
+const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
+const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan2=(y,x)=>Math.atan2(y,x)/RAD;
+const f1=n=>+n.toFixed(1),rondaf=x=>nl(r1(x)),graden=g=>`${nl(r1(g))}°`;
+const plus=(p,q)=>[p[0]+q[0],p[1]+q[1]],min=(p,q)=>[p[0]-q[0],p[1]-q[1]],maal=(k,p)=>[k*p[0],k*p[1]],lengte=p=>Math.hypot(p[0],p[1]),afst=(p,q)=>lengte(min(q,p)),pool=(r,g)=>[r*cos(g),r*sin(g)],midden=(p,q)=>maal(.5,plus(p,q));
+const draaiP=(p,g)=>[p[0]*cos(g)-p[1]*sin(g),p[0]*sin(g)+p[1]*cos(g)];
+function meetvlak(v,teken,{alt='Tekening',assen=false,rooster=assen,marge=assen?26:58,B=560,H=520,stap=1}={}){
+  if(Array.isArray(v)){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);v={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
+  const s=Math.min((B-2*marge)/((v.x1-v.x0)||1),(H-2*marge)/((v.y1-v.y0)||1)),ox=(B-(v.x1-v.x0)*s)/2,oy=(H-(v.y1-v.y0)*s)/2;
+  const S=p=>[ox+(p[0]-v.x0)*s,oy+(v.y1-p[1])*s],xy=p=>S(p).map(f1).join(',');
+  const txt=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const lijn=(p,q,c='m-lijn')=>{const a=S(p),b=S(q);return `<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;};
+  const pad=(ps,c)=>`<polyline class="${c}" fill="none" points="${ps.map(xy).join(' ')}"/>`;
+  const K={s,S,lijn,pad,
+    vorm:(ps,c='m-vlak')=>`<polygon class="${c}" points="${ps.map(xy).join(' ')}"/>`,
+    cirkel:(m,r,c='m-cirkel')=>{const a=S(m);return `<circle class="${c}" cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r*s)}"/>`;},
+    boog:(m,r,g1,g2,c='m-boog')=>pad(Array.from({length:49},(_,i)=>plus(m,pool(r,g1+(g2-g1)*i/48))),c),
+    // hoek bij p tussen de richtingen naar a en b (de kleinste); r in beeldpunten
+    hoek:(p,a,b,t,{r=36,c='m-boog',vul=true,ct='m-hoektxt',ver=0}={})=>{const g1=atan2(a[1]-p[1],a[0]-p[0]);let d=atan2(b[1]-p[1],b[0]-p[0])-g1;while(d>180)d-=360;while(d<-180)d+=360;
+      const ps=Array.from({length:25},(_,i)=>plus(p,pool(r/s,g1+d*i/24))),af=r+22+(Math.abs(d)<28?34:Math.abs(d)<45?14:0)+ver,q=S(plus(p,pool(af/s,g1+d/2)));
+      return (vul?`<polygon class="m-hoekvlak" points="${[p,...ps].map(xy).join(' ')}"/>`:'')+pad(ps,c)+(t?txt(q[0],q[1]+7,t,ct):'');},
+    recht:(p,a,b,m=15)=>{const e=q=>{const w=min(q,p);return maal(m/s/(lengte(w)||1),w);},u=e(a),w=e(b);return pad([plus(p,u),plus(plus(p,u),w),plus(p,w)],'m-recht');},
+    tekst:(p,t,{dx=0,dy=0,c='m-txt',a='middle'}={})=>{const q=S(p);return txt(q[0]+dx,q[1]+dy,t,c,a);},
+    punt:(p,t,{dx=0,dy=-14,c='m-pt',r=6,a='middle',ct='m-letter'}={})=>{const q=S(p);return `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}"/>`+(t?txt(q[0]+dx,q[1]+dy,t,ct,a):'');},
+    // tekst naast het midden van pq, aan de kant die van `weg` af ligt
+    zijde:(p,q,t,{weg=null,af=22,c='m-zijtxt'}={})=>{const a=S(p),b=S(q),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];
+      if(weg){const w=S(weg);if(n[0]*(w[0]-m[0])+n[1]*(w[1]-m[1])>0)n=[-n[0],-n[1]];}const br=String(t).length*4.4;
+      return txt(m[0]+n[0]*(af+br*Math.abs(n[0])),m[1]+n[1]*af+7,t,c);},
+    pijl:(p,q,c='m-pijl')=>{const a=S(p),b=S(q),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)return '';const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=Math.min(17,l*.6),z=[b[0]-u[0]*k,b[1]-u[1]*k];
+      return `<g class="${c}"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(z[0])}" y2="${f1(z[1])}"/><path d="M${f1(b[0])} ${f1(b[1])}L${f1(z[0]-u[1]*k*.5)} ${f1(z[1]+u[0]*k*.5)}L${f1(z[0]+u[1]*k*.5)} ${f1(z[1]-u[0]*k*.5)}Z"/></g>`;},
+    kromme:(fn,t0,t1,c='m-kromme',n=160)=>{let d='',aan=false;for(let i=0;i<=n;i++){const p=fn(t0+(t1-t0)*i/n);if(!p||!p.every(Number.isFinite)||Math.abs(p[0])>1e4||Math.abs(p[1])>1e4){aan=false;continue;}d+=(aan?'L':'M')+S(p).map(f1).join(' ');aan=true;}return `<path class="${c}" fill="none" clip-path="url(#m-knip)" d="${d}"/>`;},
+    greep:(k,p,naam)=>{const q=S(p),w=`(${nl(p[0])}, ${nl(p[1])})`;return `<circle class="handle" data-k="${k}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="14" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${p[0]}" aria-valuetext="${esc(naam)} ${w}" aria-label="${esc(naam)}, nu ${w}. Verplaats met de pijltjes."/>`;}};
+  // Het hele beeld is het venster, ook als de tekening smaller is dan het vak.
+  const vv={x0:v.x0-(ox-marge)/s,x1:v.x1+(ox-marge)/s,y0:v.y0-(oy-marge)/s,y1:v.y1+(oy-marge)/s};let o=`<defs><clipPath id="m-knip"><rect x="${f1(marge-4)}" y="${f1(marge-4)}" width="${f1(B-2*marge+8)}" height="${f1(H-2*marge+8)}"/></clipPath></defs>`;
+  if(rooster)for(const [as,a0,a1] of [[0,vv.x0,vv.x1],[1,vv.y0,vv.y1]])for(let g=Math.ceil(a0/stap-1e-6)*stap;g<=a1+1e-6;g+=stap)o+=as?lijn([vv.x0,g],[vv.x1,g],'m-rooster'):lijn([g,vv.y0],[g,vv.y1],'m-rooster');
+  if(assen){const h=stap*(s*stap<24?2:1),X0=klem(0,vv.x0,vv.x1),Y0=klem(0,vv.y0,vv.y1);o+=K.pijl([vv.x0,Y0],[vv.x1,Y0],'m-as')+K.pijl([X0,vv.y0],[X0,vv.y1],'m-as');
+    for(let g=Math.ceil(vv.x0/h)*h;g<vv.x1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([g,Y0],nl(g),{dy:18,c:'m-num'});
+    for(let g=Math.ceil(vv.y0/h)*h;g<vv.y1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([X0,g],nl(g),{dx:-8,dy:5,c:'m-num',a:'end'});
+    o+=K.tekst([X0,Y0],'O',{dx:-10,dy:18,c:'m-num'})+K.tekst([vv.x1,Y0],'x',{dx:-6,dy:-12,c:'m-asnaam'})+K.tekst([X0,vv.y1],'y',{dx:14,dy:10,c:'m-asnaam'});}
+  return {svg:o+teken(K),vb:`0 0 ${B} ${H}`,alt,venster:vv,omzet:(x,y)=>[v.x0+(x-ox)/s,v.y1-(y-oy)/s]};
+}
+/* Vectoren en coördinaten — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const VECTORANIM=(()=>{
+  const {maak,zet,T,L,V,R,C,lijnpad,boog,punt,haak,pijl,mens,pk,rij,nl:n1,VAK,BRUIN}=globalThis.WisBeeld,uit={},G=Math.PI/180,ROOD='#c2410c',GRIJS='#8a94a6',GROEN='#17703f';
+  const rooster=(x0,y0,b,h,m)=>rij(b+1,i=>L(x0+i*m,y0,x0+i*m,y0-h*m,{k:'#dfe5ef',d:1.5}))+rij(h+1,i=>L(x0,y0-i*m,x0+b*m,y0-i*m,{k:'#dfe5ef',d:1.5}));
+
+  /* Een routebeschrijving: 3 naar rechts, 2 omhoog, vanaf drie plekken. */
+  zet('vc-route',maak({naam:'Dezelfde looproute wordt vanaf verschillende plekken gelopen',hoog:236,scenes:[
+    ['Een vector is een looproute: 3 naar rechts en 2 omhoog.',{x:0,y:0,v:0}],
+    ['De pijl is de rechte weg van begin naar eind.',{v:1}],
+    ['Begin ergens anders en loop dezelfde route. De pijl schuift mee.',{x:4,y:1}],
+    ['Lengte en richting blijven gelijk. Het is dus dezelfde vector. Waar je begint, maakt niet uit.',{x:3,y:3}]],
+  teken:q=>{const m=34,P=(x,y)=>[40+m*(q.x+x),216-m*(q.y+y)],a=P(0,0),h=P(3,0),e=P(3,2);return rooster(40,216,8,6,m)+L(...a,...h,{k:BRUIN,d:4,s:1})+L(...h,...e,{k:BRUIN,d:4,s:1})+T((a[0]+h[0])/2,a[1]+(q.y<.5?-8:18),'3',{k:BRUIN,m:18})+T(h[0]+14,(h[1]+e[1])/2+6,'2',{k:BRUIN,m:18})+(q.v>.02?pijl(...a,a[0]+(e[0]-a[0])*q.v,a[1]+(e[1]-a[1])*q.v,{k:VAK,d:5}):'')+C(...a,5,{k:0});}}));
+
+  /* Lopen op een varend schip: verplaatsing van het schip plus de eigen wandeling. */
+  uit.som=[[150,0],[60,90]];
+  zet('vc-schip',maak({naam:'Iemand steekt het dek over terwijl het schip vaart; de twee verplaatsingen tellen op',hoog:236,scenes:[
+    ['Je staat aan de rand van een dek. Het schip ligt stil.',{s:0,w:0}],
+    ['Het schip vaart. Jij staat stil op het dek en gaat vanzelf mee: vector a.',{s:1}],
+    ['Nu loop je schuin over het dek: vector b. Die begint waar a ophoudt.',{w:1}],
+    ['Vanaf de kade gezien ging je in één rechte lijn: a + b.',{w:1}]],
+  teken:(q,i)=>{const [a,b]=uit.som,x=20+a[0]*q.s,p=[70,190],A=[p[0]+a[0]*q.s,190],E=[A[0]+b[0]*q.w,190-b[1]*q.w];return R(0,30,360,196,{k:'#e1edf9',r:false})+V([[x,70],[x+120,70],[x+160,135],[x+120,200],[x,200]],{k:'#fff',d:3})+(q.s>.05?pijl(...p,...A,{k:VAK,d:5}):'')+(q.w>.05?pijl(...A,...E,{k:BRUIN,d:5}):'')+(i===3?pijl(...p,...E,{k:ROOD,d:5}):'')+(q.s>.6?T(130,216,'a',{k:VAK,m:20}):'')+(q.w>.6?T(268,152,'b',{k:BRUIN,m:20}):'')+(i===3?T(150,130,'a + b',{k:ROOD,m:20}):'')+mens(E[0],E[1]+4,2);}}));
+
+  /* Fiets 5 vakjes, wind 2 vakjes: mee, tegen. */
+  zet('vc-wind',maak({naam:'Een fietser heeft wind mee en daarna wind tegen; de windpijl klapt om',hoog:206,scenes:[
+    ['Een fietser rijdt 5 m/s: vector a. De wind waait met 2 m/s: vector b.',{b:1,k:0}],
+    ['Wind mee: a + b. Zet de pijlen achter elkaar. Samen 7 m/s.',{b:1,k:1}],
+    ['De wind draait om. De pijl b klapt om en heet nu −b. Even lang, andere kant op.',{b:-1}],
+    ['Wind tegen: a + (−b) = a − b. Je houdt 3 m/s over.',{b:-1}]],
+  teken:(q,i)=>{const m=40,A=[36,70],E=[A[0]+5*m,70],y=100;return rooster(36,190,7,3,m)+pijl(...A,...E,{k:VAK,d:6})+T(136,58,'a',{k:VAK,m:20})+(q.k<.5?pijl(36,y+20,116,y+20,{k:BRUIN,d:6})+T(130,y+26,'b',{k:BRUIN,m:20}):(Math.abs(q.b)>.12?pijl(E[0],y,E[0]+2*m*q.b,y,{k:BRUIN,d:6}):'')+T(E[0]+m*q.b,y-8,q.b<0?'−b':'b',{k:BRUIN,m:20})+pijl(36,150,36+m*(5+2*q.b),150,{k:ROOD,d:6})+T(120,176,i<2?'a + b':i===3?'a − b':'',{k:ROOD,m:20}));}}));
+
+  /* Een slee met een touw van vaste kracht 50 N. */
+  uit.slee=h=>[50*Math.cos(h*G),50*Math.sin(h*G)];
+  zet('vc-slee',maak({naam:'Een touw trekt een slee; bij een steilere hoek wordt het horizontale deel kleiner',hoog:226,scenes:[
+    ['Je trekt een slee met 50 N. Het touw hangt schuin: 20°. Bijna alle kracht gaat vooruit.',{h:20}],
+    ['Trek steiler: 50°. Het deel vooruit wordt kleiner. Het deel omhoog groeit.',{h:50}],
+    ['Nog steiler: 75°. Je tilt de slee bijna op, maar hij gaat nauwelijks vooruit.',{h:75}],
+    ['Vooruit is 50 · cos α. Omhoog is 50 · sin α. Samen zijn ze even sterk als het schuine touw.',{h:35}]],
+  teken:q=>{const A=[90,190],[x,y]=uit.slee(q.h),m=3.3,P=[A[0]+m*x,A[1]-m*y];return L(6,206,354,206,{k:GRIJS,d:3})+R(20,176,70,14,{k:2})+lijnpad([[14,206],[90,206],[102,196]],{d:4})+L(34,190,34,206)+L(76,190,76,206)+L(P[0],A[1],...P,{s:1,k:GRIJS})+L(A[0],P[1],...P,{s:1,k:GRIJS})+pijl(...A,P[0],A[1],{k:GROEN,d:5})+pijl(...A,A[0],P[1],{k:ROOD,d:5})+pijl(...A,...P,{k:VAK,d:6})+T(Math.max(P[0]+8,150),A[1]-8,`${n1(x)} N`,{k:GROEN,a:'start',m:18})+T(A[0]-8,Math.max(P[1]+18,30),`${n1(y)} N`,{k:ROOD,a:'end',m:18})+T(P[0]+8,P[1]+4,'50 N',{k:VAK,a:'start',m:18})+T(200,24,`α = ${n1(q.h)}°`,{a:'start'});}}));
+
+  /* De schaduw van b op a. a = 5, b = 4 eenheden van 40 px. */
+  uit.schaduw=h=>5*4*Math.cos(h*G);
+  zet('vc-schaduw',maak({naam:'De schaduw van vector b op vector a wordt korter, nul en daarna negatief als b draait',hoog:246,scenes:[
+    ['Schijn met een lamp recht op a. De schaduw van b valt op a.',{h:30}],
+    ['Het inproduct is: de lengte van a keer de lengte van de schaduw.',{h:30}],
+    ['Draai b verder. De schaduw wordt korter, dus het inproduct wordt kleiner.',{h:60}],
+    ['Bij 90° is er geen schaduw. Het inproduct is 0.',{h:90}],
+    ['Verder dan 90°: de schaduw valt aan de andere kant. Het inproduct is negatief.',{h:125}]],
+  teken:q=>{const A=[130,176],P=pk(...A,130,q.h),w=uit.schaduw(q.h);return rij(9,i=>L(40+i*34,30,40+i*34,42,{k:'#f4b03c',d:3}))+L(20,176,345,176,{k:GRIJS,s:1,d:2})+L(...P,P[0],176,{s:1,k:'#f4b03c'})+pijl(...A,A[0]+190,176,{k:VAK,d:5})+(Math.abs(P[0]-A[0])>3?L(A[0],182,P[0],182,{k:'#16233b',d:9,o:.45}):'')+pijl(...A,...P,{k:BRUIN,d:5})+T(300,166,'a',{k:VAK,m:20})+T(P[0]+(q.h>90?-14:16),P[1]+2,'b',{k:BRUIN,m:20})+T(180,228,`5 · ${n1(4*Math.cos(q.h*G),1).replace('−0,0','0,0')} = ${n1(w,1).replace('−0,0','0,0')}`,{m:20,k:w<-.05?ROOD:VAK});}}));
+
+  /* Een wandeling langs een lijn: steunpunt plus t keer de richtingsvector. */
+  zet('vc-stappen',maak({naam:'Een mannetje loopt in gelijke stappen langs een rechte lijn',hoog:236,scenes:[
+    ['Spring eerst van O naar het steunpunt. Daar begint de wandeling: t = 0.',{t:0}],
+    ['Zet één stap: 2 opzij en 1 omhoog. Nu is t = 1.',{t:1}],
+    ['Nog twee stappen in dezelfde richting: t = 3.',{t:3}],
+    ['Achteruit kan ook: t = −1. Alle punten samen vormen de lijn.',{t:-1}]],
+  teken:(q,i)=>{const m=32,P=(x,y)=>[70+x*m,216-y*m],S=P(1,2),U=P(1+2*q.t,2+q.t);return rooster(38,216,9,6,m)+(i===3?L(...P(-1,1),...P(8,5.5),{k:'#7795e8',d:4}):'')+pijl(...P(0,0),...S,{k:GRIJS,d:3})+T(58,212,'O')+[-1,0,1,2,3].filter(t=>i===3||t<=q.t+.02&&t>=0).map(t=>C(...P(1+2*t,2+t),5,{k:t?VAK:2})).join('')+(Math.abs(q.t)>.05?pijl(...S,...U,{k:VAK,d:5}):'')+mens(U[0],U[1]-6,2)+T(S[0]+22,S[1]+26,'steunpunt',{m:15,a:'start',k:BRUIN})+T(300,206,`t = ${n1(q.t,Number.isInteger(q.t)?0:1)}`,{m:20,k:VAK});}}));
+
+  /* Een kwartslag: het driehoekje 2 bij 1 draait mee. */
+  zet('vc-kwart',maak({naam:'Een pijl met zijn driehoekje draait een kwartslag; de kentallen wisselen om',hoog:246,scenes:[
+    ['De pijl (2, 1). Het trapje eronder is 2 opzij en 1 omhoog.',{h:0}],
+    ['Draai alles een kwartslag. De pijlen staan nu loodrecht op elkaar.',{h:90}],
+    ['Het trapje ligt op zijn kant. Nu is het 1 opzij en 2 omhoog. Opzij gaat naar links, dus er komt een min.',{h:90}],
+    ['Zo wordt (2, 1) de pijl (−1, 2). Verwissel de kentallen en verander één teken.',{h:90}]],
+  teken:(q,i)=>{const m=70,A=[150,216],p=[[0,0],[2*m,0],[2*m,-m]].map(([x,y])=>[A[0]+x,A[1]+y]),d=WisBeeld.draai(p,A,q.h);return L(20,216,340,216,{k:GRIJS,d:2})+V(p,{k:'licht',r:false})+lijnpad(p,{k:'#7795e8',s:1})+pijl(...p[0],...p[2],{k:VAK,d:5})+T(p[2][0]+4,p[2][1]-10,'(2, 1)',{k:VAK,m:18})+(q.h>1?V(d,{k:2,o:.35,r:false})+lijnpad(d,{k:BRUIN,s:1})+pijl(...d[0],...d[2],{k:ROOD,d:5}):'')+(q.h>89?haak(p[2],A,d[2],16):'')+(i>=2?T(116,58,'1',{k:BRUIN,m:18})+T(166,140,'2',{k:BRUIN,m:18}):'')+(i===3?T(66,56,'(−1, 2)',{k:ROOD,m:18}):'');}}));
+
+  /* Evenwijdige lijnen 3x + 4y = c. Eén stap loodrecht verder maakt c 5 groter. Zonder assen getekend. */
+  zet('vc-lijnen',maak({naam:'Een lijn schuift evenwijdig op naar punt P; de uitkomst van 3x plus 4y groeit met 5 per stap',hoog:240,scenes:[
+    ['Op deze lijn is 3x + 4y overal 5. Punt P ligt er niet op.',{d:0}],
+    ['Schuif de lijn 1 stap loodrecht op. Nu is 3x + 4y overal 10. Er kwam 5 bij.',{d:1}],
+    ['Elke stap geeft er 5 bij. Dat is de lengte van de normaalvector (3, 4).',{d:3}],
+    ['Bij P is de uitkomst 35. Dat is 30 meer, dus 30 : 5 = 6 stappen.',{d:6}]],
+  teken:q=>{const m=26,u=[.6,-.8],w=[.8,.6],B=[95,186],l=d=>{const c=[B[0]+u[0]*m*d,B[1]+u[1]*m*d];return [c[0]-w[0]*78,c[1]-w[1]*78,c[0]+w[0]*78,c[1]+w[1]*78];},P=[B[0]+u[0]*m*6,B[1]+u[1]*m*6],e=[B[0]+u[0]*m*q.d,B[1]+u[1]*m*q.d];return L(...l(0),{k:VAK,d:4})+rij(7,i=>i&&i<=q.d+.02?L(...l(i),{k:'#b9c6e6',d:2}):'')+(q.d>.02?L(...l(q.d),{k:BRUIN,d:4})+L(...B,...e,{k:ROOD,d:4}):'')+rij(7,i=>i<=q.d+.02?C(B[0]+u[0]*m*i,B[1]+u[1]*m*i,4,{k:0}):'')+C(...P,6,{k:ROOD})+T(P[0]+16,P[1]+2,'P',{m:20})+T(345,196,`3x + 4y = ${n1(5+5*q.d)}`,{m:20,k:BRUIN,a:'end'})+T(345,222,`afstand ${n1(q.d)}`,{m:18,k:ROOD,a:'end'});}}));
+
+  /* Kwadraat afsplitsen: x² + 6x. */
+  zet('vc-vierkant',maak({naam:'Een vierkant en twee stroken worden met een hoekje aangevuld tot een groter vierkant',hoog:246,scenes:[
+    ['Een vierkant van x bij x, en een strook van x bij 6. Samen x² + 6x.',{s:0,h:0}],
+    ['Knip de strook in tweeën: twee stroken van x bij 3. Leg er één onder.',{s:1}],
+    ['Er mist een hoekje van 3 bij 3. Dat is 9.',{s:1,h:0}],
+    ['Leg de 9 erbij. Nu is het een vierkant: (x + 3)². Dus x² + 6x = (x + 3)² − 9.',{h:1}]],
+  teken:(q,i)=>{const x=110,d=48,X=70,Y=34,w=[X+x+d+(X-X-x-d)*q.s,Y+(x)*q.s];return R(X,Y,x,x,{k:1})+T(X+x/2,Y+x/2+6,'x²',{m:22})+R(X+x,Y,d,x,{k:2})+T(X+x+d/2,Y+x/2+6,'3x',{m:18})+(q.s<.5?R(w[0],w[1],d,x,{k:2,o:1-q.s*2})+T(X+x+d*1.5,Y+x/2+6,'3x',{m:18,o:1-q.s*2}):R(X,Y+x,x,d,{k:2,o:q.s*2-1})+T(X+x/2,Y+x+d/2+6,'3x',{m:18,o:q.s*2-1}))+(q.s>.95?(q.h>.05?R(X+x,Y+x,d,d,{k:3,o:q.h}):R(X+x,Y+x,d,d,{k:'none',s:1}))+T(X+x+d/2,Y+x+d/2+6,i>=2?'9':'?',{m:18}):'')+T(X+x/2,Y-10,'x',{m:18})+T(X+x+d/2,Y-10,'3',{m:18})+T(X-14,Y+x/2+6,'x',{m:18})+(q.s>.9?T(X-14,Y+x+d/2+6,'3',{m:18}):T(X+x+d*1.5,Y-10,'3',{m:18}))+(i===3?T(X+(x+d)/2,Y+x+d+26,'(x + 3)² = x² + 6x + 9',{k:VAK,m:18}):'');}}));
+
+  /* Een wiel op een weg: de spaak naar het raakpunt staat loodrecht op de weg. */
+  zet('vc-wiel',maak({naam:'Een wiel staat op een weg; ook op een helling staat de spaak loodrecht op de weg',hoog:240,scenes:[
+    ['Een wiel raakt de weg in één punt. De weg is de raaklijn.',{h:0,s:0}],
+    ['De spaak naar dat punt is de kortste weg van de as naar de weg. Die staat loodrecht.',{s:1}],
+    ['Op een helling geldt hetzelfde. De spaak draait mee en blijft loodrecht op de weg.',{h:25}],
+    ['Ken je de spaak, dan ken je dus een normaalvector van de weg.',{h:25}]],
+  teken:q=>{const Q=[180,186],M=pk(...Q,82,90+q.h),a=pk(...Q,170,q.h),b=pk(...Q,170,180+q.h);return L(...a,...b,{k:GRIJS,d:6})+C(...M,82,{k:'#e1edf9',d:7})+rij(8,i=>{const e=pk(...M,79,q.h+45*i+22);return L(...M,...e,{k:'#b9c6e6',d:2});})+(q.s>.02?pijl(...M,M[0]+(Q[0]-M[0])*q.s,M[1]+(Q[1]-M[1])*q.s,{k:ROOD,d:5}):'')+(q.s>.95?haak(M,Q,a,16):'')+C(...M,7,{k:2})+T(M[0]-16,M[1]-10,'M',{m:20})+C(...Q,6,{k:VAK})+T(Q[0]+10,Q[1]+28,'P',{m:20,k:VAK});}}));
+
+  /* Radar: hoek en afstand. */
+  zet('vc-radar',maak({naam:'Een radar draait en ziet een schip: eerst de hoek, dan de afstand',hoog:246,scenes:[
+    ['Een radar begint naar rechts te kijken. Daar is de hoek 0°.',{h:0,r:0}],
+    ['De straal draait tegen de klok in. Bij 150° ziet hij een schip.',{h:150,r:0}],
+    ['De ringen geven de afstand: 4. Hoek en afstand zijn genoeg om het schip te vinden.',{r:1}],
+    ['Je kunt ook lopen: 4 · cos 150° opzij en 4 · sin 150° omhoog. Dat is 3,5 naar links en 2 omhoog.',{r:1}]],
+  teken:(q,i)=>{const O=[190,196],m=38,P=pk(...O,4*m,150),e=pk(...O,4.6*m,q.h);return rij(4,k=>boog(...O,(k+1)*m,0,180,{k:'#b9c6e6',d:2}))+L(10,196,352,196,{k:GRIJS,d:2})+[1,2,3,4].map(k=>T(O[0]+k*m,216,k,{m:15,k:GRIJS})).join('')+(q.h>1?punt(...O,28,0,q.h,{k:2,r:false,o:.7}):'')+L(...O,...e,{k:GROEN,d:4})+(q.r>.05?L(...O,O[0]+(P[0]-O[0])*q.r,O[1]+(P[1]-O[1])*q.r,{k:ROOD,d:5}):'')+(i===3?pijl(...O,P[0],196,{k:VAK,d:4})+pijl(P[0],196,...P,{k:VAK,d:4})+T(118,190,'3,5',{k:VAK,m:18})+T(P[0]-8,164,'2',{k:VAK,m:18,a:'end'}):'')+(q.h>140?C(...P,8,{k:ROOD}):'')+C(...O,5,{k:0})+T(250,150,`${n1(q.h)}°`,{k:BRUIN,m:20})+(i===2?T(140,142,'4',{k:ROOD,m:20}):'');}}));
+  return uit;
+})();
+
+const HULP={
+  'wat-is-een-vector':{
+    snap:`<p>Denk aan een <b>routebeschrijving</b>: 3 straten naar rechts, dan 2 omhoog. Die kun je overal in de stad volgen.</p><div data-uh-anim="vc-route"></div><p>Schuif je de pijl op, dan blijven de kentallen gelijk.</p>`,
+    voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar oefen je met punten in een assenstelsel.'}]},
+  'optellen':{
+    snap:`<p>Je loopt over een varend schip. Dan maak je <b>twee verplaatsingen</b> tegelijk.</p><div data-uh-anim="vc-schip"></div><p>Leg de tweede pijl aan de punt van de eerste. De som gaat rechtstreeks van begin naar eind.</p>`,
+    meer:`<p>De volgorde maakt niet uit: a + b = b + a. Teken je beide routes, dan ontstaat een <b>parallellogram</b>. De som is de diagonaal vanaf het begin.</p><p>Je mag de lengtes meestal niet optellen. De weg langs a en b is een omweg. De som is korter, behalve als beide pijlen precies dezelfde kant op wijzen.</p>`},
+  'aftrekken':{
+    snap:`<p>Aftrekken is optellen met een <b>omgeklapte pijl</b>. Denk aan fietsen met wind mee en wind tegen.</p><div data-uh-anim="vc-wind"></div><p>Een min voor een vector betekent dus: even lang, maar de andere kant op.</p>`,
+    meer:`<p>Waarom is AB = B − A? Loop van A naar B via de oorsprong. Eerst van A terug naar O: dat is −A. Dan van O naar B: dat is B. Samen: B − A.</p>`},
+  'lengte':{
+    snap:`<p>De kentallen vormen een trapje: 4 opzij en 3 omhoog. De pijl is de schuine zijde.</p><ol><li>4² + 3² = 25, dus de lengte is √25 = 5.</li><li>De hoek vind je met de tangens: 3 : 4.</li><li>Wijst de pijl naar links? Neem dan 180° min of plus de scherpe hoek.</li><li>Wijst hij naar rechtsonder? Neem 360° min de scherpe hoek.</li></ol>`,
+    voorkennis:[{naar:'pythagoraslab.html',tekst:'Stelling van Pythagoras',waarom:'Daar oefen je het berekenen van de schuine zijde.'},{naar:'goniometrielab.html',tekst:'Sinus, cosinus, tangens',waarom:'De hoek bereken je met de tangens.'}]},
+  'ontbinden':{
+    snap:`<p>Trek een <b>slee</b> met een touw. Een deel van je kracht gaat vooruit, een deel omhoog.</p><div data-uh-anim="vc-slee"></div><p>De cosinus hoort bij het deel dat aan de hoek vastzit. Hier is dat vooruit.</p>`,
+    meer:`<p>Waarom is 43,3 + 25 niet 50? Omdat de delen loodrecht op elkaar staan. Dan geldt Pythagoras: 43,3² + 25² ≈ 50².</p><p>Je mag een vector in elke twee richtingen ontbinden, niet alleen horizontaal en verticaal. Op een helling kies je vaak langs de helling en loodrecht erop.</p>`},
+  'inproduct':{
+    snap:`<p>Wat <b>betekent</b> dat getal? Kijk naar de schaduw van de ene pijl op de andere.</p><div data-uh-anim="vc-schaduw"></div><p>Hoe meer de pijlen dezelfde kant op wijzen, hoe langer de schaduw en hoe groter het inproduct.</p>`,
+    meer:`<p>In de natuurkunde kom je het inproduct tegen bij <b>arbeid</b>. Arbeid is het inproduct van kracht en verplaatsing. Alleen het deel van de kracht langs de weg telt mee. Trek je loodrecht op de weg, dan is de arbeid 0.</p>`},
+  'loodrecht':{geen:'de schaduw die nul en negatief wordt, staat in de animatie bij Het inproduct'},
+  'hoek':{
+    snap:`<p>Doe het in vier stappen.</p><ol><li>Inproduct: 5 · 2 + 1 · 3 = 13.</li><li>Lengte van a: √(25 + 1) = √26.</li><li>Lengte van b: √(4 + 9) = √13.</li><li>13 : (√26 · √13) ≈ 0,707, en cos⁻¹(0,707) ≈ 45°.</li></ol><p>Zet haakjes om de noemer. Anders deelt je rekenmachine alleen door √26.</p>`,
+    meer:`<p>Dit is de <b>cosinusregel</b> in een andere vorm. Teken de driehoek met zijden a, b en a − b. Werk |a − b|² uit met kentallen. Vergelijk dat met |a|² + |b|² − 2 · |a| · |b| · cos(hoek). Dan zie je dat |a| · |b| · cos(hoek) gelijk is aan a₁b₁ + a₂b₂.</p>`},
+  'vectorvoorstelling':{
+    snap:`<p>Zie de lijn als een <b>wandeling</b> met gelijke stappen. De letter t telt je stappen.</p><div data-uh-anim="vc-stappen"></div><p>Een halve stap mag ook: dan is t = 0,5.</p>`,
+    meer:`<p>Eén lijn heeft veel voorstellingen. Je mag elk punt van de lijn als steunpunt nemen. De richtingsvector mag je langer maken of omdraaien. Alleen hoort er dan een andere t bij hetzelfde punt.</p>`},
+  'normaalvector':{
+    snap:`<p>Waarom <b>verwissel</b> je de kentallen? Draai een pijl een kwartslag en kijk naar het trapje.</p><div data-uh-anim="vc-kwart"></div><p>Controleer het met het inproduct: 2 · (−1) + 1 · 2 = 0.</p>`,
+    meer:`<p>Waarom staan die getallen in de vergelijking? Kies een vast punt A op de lijn. Voor elk ander punt P van de lijn staat AP loodrecht op de normaalvector. Het inproduct is dus 0. Werk je dat uit, dan krijg je x − 2y = −1.</p>`},
+  'afstand-lijn':{
+    snap:`<p>Waarom deel je door <b>5</b>? Schuif de lijn stap voor stap naar P.</p><div data-uh-anim="vc-lijnen"></div><p>De uitkomst telt dus vijf keer zo snel als de echte afstand. Daarom deel je door 5.</p>`},
+  'cirkel':{
+    snap:`<p>Pak een touw van 3 lang en zet één kant vast in (2, 1). Het potlood aan de andere kant tekent de cirkel.</p><ol><li>Hoe ver ben je opzij? x − 2.</li><li>Hoe ver omhoog? y − 1.</li><li>Het touw is de schuine zijde: (x − 2)² + (y − 1)² = 3².</li></ol><p>Test met het punt (5, 1): 3² + 0² = 9. Dat klopt.</p>`},
+  'afsplitsen':{
+    snap:`<p><b>Kwadraat afsplitsen</b> kun je echt neerleggen. Hier met x² + 6x.</p><div data-uh-anim="vc-vierkant"></div><p>Neem steeds de helft van het getal voor x. Het hoekje is die helft in het kwadraat.</p>`,
+    meer:`<p>Rechts kan ook 0 of een negatief getal komen te staan. Bij 0 is de cirkel gekrompen tot één punt. Bij een negatief getal is er geen enkel punt: een kwadraat plus een kwadraat is nooit negatief.</p>`,
+    voorkennis:[{naar:'herleidlab.html',tekst:'Herleiden',waarom:'Daar oefen je (x + 3)² uitwerken.'}]},
+  'raaklijn':{
+    snap:`<p>Denk aan een <b>wiel op de weg</b>. De weg raakt het wiel in één punt.</p><div data-uh-anim="vc-wiel"></div><p>Teken bij een raaklijn dus altijd eerst de straal naar het raakpunt.</p>`,
+    meer:`<p>Twijfel je of een lijn raakt? Bereken de afstand van het middelpunt tot de lijn. Is die precies de straal, dan raakt de lijn. Is die kleiner, dan zijn er twee snijpunten. Is die groter, dan is er geen.</p>`},
+  'pool':{
+    snap:`<p>Zo werkt een <b>radar</b>: hij kent een hoek en een afstand.</p><div data-uh-anim="vc-radar"></div><p>Heb je x en y nodig? Dan maak je er weer een rechthoekige driehoek van.</p>`,
+    meer:`<p>In poolcoördinaten worden sommige krommen heel eenvoudig. De cirkel om O met straal 3 is gewoon r = 3. En maak je r steeds groter terwijl φ draait, dan krijg je een spiraal.</p>`},
+  'fout-volgorde':{geen:'fout en goed staan naast elkaar; waarom het B − A is, staat bij Aftrekken en vermenigvuldigen'},
+  'fout-kwadrant':{
+    snap:`<p>Maak eerst een <b>schetsje</b> van de pijl. Reken dan zonder mintekens: tan⁻¹(2 : 3) ≈ 33,7°.</p><ul><li>rechtsboven: 33,7°</li><li>linksboven: 180° − 33,7° = 146,3°</li><li>linksonder: 180° + 33,7° = 213,7°</li><li>rechtsonder: 360° − 33,7° = 326,3°</li></ul>`},
+  'fout-teken':{geen:'fout en goed staan naast elkaar met dezelfde vergelijking'},
+  vervolg:[
+    {naar:'sinusregel-cosinusregel.html',tekst:'Sinusregel en cosinusregel',waarom:'Daar reken je met hoeken en zijden zonder assenstelsel.'},
+    {naar:'../natuurkunde/krachten-samenstellen.html',tekst:'Krachten samenstellen',waarom:'Daar tel je echte krachten op en ontbind je ze.'}]
+};
+/* Vectoren en coördinaten: kentallen, optellen, lengte en richting, ontbinden, inproduct, lijnen, afstanden, cirkels en poolcoördinaten. */
+const TOL=.061,kt=v=>`(${nl(v[0])}, ${nl(v[1])})`,kol=(x,y)=>`<span class="kol"><span>${typeof x==='number'?nl(x):x}</span><span>${typeof y==='number'?nl(y):y}</span></span>`;
+const inp=(a,b)=>a[0]*b[0]+a[1]*b[1],gelijk=(p,q)=>p[0]===q[0]&&p[1]===q[1],O=[0,0];
+const rh=v=>(atan2(v[1],v[0])+360)%360; // richtingshoek van 0 tot 360 graden
+const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x;},hk=x=>x<0?`(${nl(x)})`:nl(x);
+const term=(k,l,eerst)=>k===0?'':(eerst?(k<0?'−':''):(k<0?' − ':' + '))+(Math.abs(k)===1&&l?'':nl(Math.abs(k)))+l;
+const lijnV=(n,c)=>`${term(n[0],'x',true)}${term(n[1],'y',n[0]===0)} = ${nl(c)}`;
+const kwad=(l,c)=>c===0?`${l}²`:`(${l} ${c>0?'−':'+'} ${nl(Math.abs(c))})²`,cirkV=(M,r2)=>`${kwad('x',M[0])} + ${kwad('y',M[1])} = ${nl(r2)}`;
+const wortel=x=>{const w=Math.sqrt(x);return Number.isInteger(w)?`√${nl(x)} = ${w}`:`√${nl(x)} ≈ ${rondaf(w)}`;};
+/* Assenstelsel dat alle punten en de oorsprong laat zien, met ruimte eromheen. */
+function vlak(ps,teken,alt,m=1.5){const xs=[0,...ps.map(p=>p[0])],ys=[0,...ps.map(p=>p[1])];let x0=Math.floor(Math.min(...xs)-m),x1=Math.ceil(Math.max(...xs)+m),y0=Math.floor(Math.min(...ys)-m),y1=Math.ceil(Math.max(...ys)+m);
+  while(x1-x0<9){x1++;if(x1-x0<9)x0--;}while(y1-y0<8){y1++;if(y1-y0<8)y0--;}const g=Math.max(x1-x0,y1-y0);return meetvlak({x0,x1,y0,y1},teken,{assen:true,alt,stap:g>40?5:g>22?2:1});}
+/* Pijl met een naam ernaast. */
+const pijlT=(K,p,q,t,c='m-pijl',ct='m-hoektxt',links=true)=>{const v=min(q,p),l=lengte(v)||1,n=[-v[1]/l,v[0]/l],s=links?1:-1,m=midden(p,q);return K.pijl(p,q,c)+(t?K.tekst(m,t,{dx:n[0]*s*(16+t.length*3.5),dy:-n[1]*s*20+7,c:ct}):'');};
+// Een lijn n·x = c dwars door het beeld
+const lijnDoor=(K,p,r,c='m-kromme')=>K.kromme(t=>plus(p,maal(t,r)),-60,60,c,2);
+const tweeVelden=(v,namen=['eerste kental','tweede kental'],tol)=>namen.map((l,i)=>({l,a:v[i],...(tol?{tol,toon:rondaf(v[i])}:{})}));
+const wissel=(v,anders=()=>'')=>w=>w[0]===v[1]&&w[1]===v[0]&&v[0]!==v[1]?'Je hebt de kentallen verwisseld. Eerst opzij, dan omhoog.':anders(w)||'';
+
+/* ---------- 1. Kentallen ---------- */
+function vKentallen(){
+  const A=[rnd(-4,3),rnd(-3,3)],v=[nz(-6,6),nz(-5,5)],B=plus(A,v),[a,b]=kies([['A','B'],['P','Q'],['K','L']]);
+  if(Math.random()<.5)return {tag:'kentallen aflezen',ask:`De pijl loopt van ${a}${kt(A)} naar ${b}${kt(B)}.`,big:`Wat zijn de kentallen van vector ${a}${b}?`,cap:['Vector '+a+b,'Hoeveel stappen opzij, en hoeveel omhoog of omlaag?'],
+    scene:fa=>vlak([A,B],K=>(fa?K.lijn(A,[B[0],A[1]],'m-hulp')+K.lijn([B[0],A[1]],B,'m-hulp'):'')+K.pijl(A,B)+K.punt(A,a,{dy:v[1]>0?28:-14})+K.punt(B,b,{dy:v[1]>0?-14:28}),`Pijl van ${a}${kt(A)} naar ${b}${kt(B)}`),
+    steps:[{t:`Vector ${a}${b}`,type:'getal',hint:`Trek af: eindpunt min beginpunt. Dus ${b} − ${a}.`,velden:tweeVelden(v),diagFn:wissel(v,w=>w[0]===-v[0]&&w[1]===-v[1]?`Dit is vector ${b}${a}, de andere kant op. Neem eindpunt min beginpunt.`:w[0]===B[0]&&w[1]===B[1]?`Dit zijn de coördinaten van ${b}. Trek ${a} er nog af.`:''),tip:`opzij: ${nl(B[0])} − ${hk(A[0])}; omhoog: ${nl(B[1])} − ${hk(A[1])}`,uit:`${a}${b} = (${nl(B[0])} − ${hk(A[0])}, ${nl(B[1])} − ${hk(A[1])}) = ${kt(v)}`}],res:`${a}${b} = ${kt(v)}`};
+  const start=plus(A,[v[0]===1?2:1,0]);
+  return {tag:'vector tekenen',ask:`Een pijl begint in ${a}${kt(A)}.`,big:`Teken vector ${kt(v)}.`,cap:['Vector tekenen','Sleep het eindpunt, of kies het punt en gebruik de pijltjes.'],
+    scene:()=>vlak([A,B],K=>K.pijl(A,B)+K.punt(A,a,{dy:v[1]>0?28:-14}),`Vector ${kt(v)} vanaf ${a}`,3),
+    steps:[{t:'Teken de vector',type:'teken',hint:`Het eerste kental is ${nl(v[0])}: ga ${Math.abs(v[0])} naar ${v[0]>0?'rechts':'links'}. Het tweede is ${nl(v[1])}: ga ${Math.abs(v[1])} ${v[1]>0?'omhoog':'omlaag'}. Begin bij ${a}.`,tk:{start,doel:B},
+      beeld:p=>vlak([A,B],K=>K.pijl(A,p)+K.punt(A,a,{dy:28})+K.greep('p',p,'Eindpunt'),`Pijl vanaf ${a} naar ${kt(p)}`,3),
+      fout:p=>{const w=min(p,A);return gelijk(p,v)?'Je begon te tellen bij de oorsprong. De pijl begint in '+a+'.':w[0]===v[1]&&w[1]===v[0]?'Eerst opzij, dan omhoog. Je hebt ze omgewisseld.':`Jouw pijl is nu ${kt(w)}.`;},uit:`Vanaf ${a}: ${nl(v[0])} opzij en ${nl(v[1])} omhoog. Je komt uit in ${kt(B)}.`}],res:`${kt(v)} vanaf ${a}`};
+}
+/* ---------- 2. Optellen, aftrekken, vermenigvuldigen ---------- */
+function vSom(){
+  let a,b,p,q;do{a=[nz(-4,5),rnd(-4,4)];b=[rnd(-4,4),nz(-4,4)];[p,q]=kies([[1,1],[1,1],[1,-1],[1,-1],[2,1],[1,2],[1,-2],[3,1]]);}while(a[0]*b[1]===a[1]*b[0]||gelijk(plus(maal(p,a),maal(q,b)),O));
+  const pa=maal(p,a),qb=maal(q,b),s=plus(pa,qb),naam=`${p===1?'':p}a ${q<0?'−':'+'} ${Math.abs(q)===1?'':Math.abs(q)}b`,steps=[];
+  if(q<0)steps.push({t:`Bereken ${nl(q)===('−1')?'−':nl(q)}b`,tussen:true,type:'getal',hint:`Aftrekken is de omgekeerde vector optellen. Vermenigvuldig beide kentallen van b met ${nl(q)}.`,velden:tweeVelden(qb),tip:`b = ${kt(b)}; keer ${nl(q)}`,uit:`${q===-1?'−b':nl(q)+'b'} = ${kt(qb)}`});
+  else if(p>1||q>1){const [k,l,u]=p>1?[p,'a',pa]:[q,'b',qb];steps.push({t:`Bereken ${k}${l}`,tussen:true,type:'getal',hint:`Vermenigvuldig beide kentallen van ${l} met ${k}.`,velden:tweeVelden(u),tip:`beide kentallen keer ${k}`,uit:`${k}${l} = ${kt(u)}`});}
+  steps.push({t:`Bereken ${naam}`,type:'getal',hint:'Tel de eerste kentallen bij elkaar op. Doe dat ook met de tweede kentallen.',velden:tweeVelden(s),diagFn:wissel(s,w=>q<0&&gelijk(w,min(pa,qb))?'Je hebt opgeteld. Er staat een min.':''),tip:`opzij: ${nl(pa[0])} + ${hk(qb[0])}; omhoog: ${nl(pa[1])} + ${hk(qb[1])}`,uit:`${naam} = ${kt(s)}`});
+  return {tag:'rekenen met vectoren',ask:`a = ${kt(a)} en b = ${kt(b)}.`,big:`Bereken ${naam}.`,cap:['Kop aan staart','Leg de tweede pijl met zijn begin aan de punt van de eerste.'],
+    scene:fa=>vlak(fa>=steps.length?[pa,s,a,b]:[a,b],K=>fa>=steps.length?pijlT(K,O,pa,`${p===1?'':p}a`)+pijlT(K,pa,s,`${q===1?'':q===-1?'−':nl(q)}b`,'m-pijl2','m-hoektxt2')+K.pijl(O,s,'m-pijl3')+K.tekst(s,naam,{dy:s[1]>=0?-14:28}):pijlT(K,O,a,'a')+pijlT(K,O,b,'b','m-pijl2','m-hoektxt2'),`Vectoren a = ${kt(a)} en b = ${kt(b)}`),steps,res:`${naam} = ${kt(s)}`};
+}
+/* ---------- 3. Lengte en richting ---------- */
+const kwadrant=v=>v[0]>0?(v[1]>0?'rechts omhoog':'rechts omlaag'):(v[1]>0?'links omhoog':'links omlaag');
+const vol=(v,s)=>v[0]>0?(v[1]>0?[s,`${rondaf(s)}°`]:[360-s,`360° − ${rondaf(s)}°`]):(v[1]>0?[180-s,`180° − ${rondaf(s)}°`]:[180+s,`180° + ${rondaf(s)}°`]);
+function vLengte(){
+  const v=[nz(-8,8),nz(-7,7)],l=lengte(v),s=atan2(Math.abs(v[1]),Math.abs(v[0])),[h,t]=vol(v,s);
+  return {tag:'lengte en richting',ask:`Gegeven is vector v = ${kt(v)}.`,big:'Bereken de lengte en de richtingshoek van v. Rond af op één decimaal.',cap:['Lengte en richting','De richtingshoek telt vanaf de positieve x-as, tegen de klok in.'],
+    scene:fa=>vlak([v],K=>K.lijn([v[0],0],v,'m-hulp')+K.pijl(O,v)+K.tekst(v,'v',{dy:v[1]>0?-12:26,c:'m-hoektxt'})+(fa===2?K.hoek(O,[v[0],0],v,graden(s),{r:40,ct:'m-hoektxt2',c:'m-boog2'}):'')+(fa>=3?K.boog(O,Math.min(1.3,l*.5),0,h,'m-boog2')+K.tekst(pool(Math.min(1.3,l*.5)+(h<40?1.7:.9),h/2),graden(h),{c:'m-hoektxt2'}):''),`Vector v = ${kt(v)}`),
+    steps:[{t:'De lengte',type:'getal',hint:`De kentallen zijn de rechthoekszijden. Gebruik Pythagoras: √(${hk(v[0])}² + ${hk(v[1])}²).`,velden:[{l:'lengte van v',a:l,tol:TOL,toon:rondaf(l)}],diag:[[Math.abs(v[0])+Math.abs(v[1]),'Tel de kwadraten op, niet de kentallen. Neem dan de wortel.'],[l*l,'Neem nog de wortel.']],tip:`√(${v[0]*v[0]} + ${v[1]*v[1]})`,uit:`√(${v[0]*v[0]} + ${v[1]*v[1]}) = ${wortel(v[0]*v[0]+v[1]*v[1])}`},
+      {t:'De scherpe hoek met de x-as',tussen:true,type:'getal',hint:`Reken zonder mintekens: tan = ${Math.abs(v[1])} : ${Math.abs(v[0])}.`,velden:[{l:'scherpe hoek',a:s,tol:TOL,e:'°',toon:rondaf(s)}],diag:[[90-s,'Dit is de hoek met de y-as. Deel het tweede kental door het eerste.',TOL]],tip:`tan⁻¹(${Math.abs(v[1])} : ${Math.abs(v[0])})`,uit:`tan⁻¹(${Math.abs(v[1])} : ${Math.abs(v[0])}) ≈ ${graden(s)}`},
+      {t:'De richtingshoek',type:'getal',hint:`De pijl wijst naar ${kwadrant(v)}. Links van de y-as werk je vanaf 180°. Rechtsonder werk je vanaf 360°.`,velden:[{l:'richtingshoek',a:h,tol:TOL,e:'°',toon:rondaf(h)}],diag:[[s,`Dit is alleen de scherpe hoek. De pijl wijst naar ${kwadrant(v)}.`,TOL],[-s,'Reken door tot een hoek tussen 0° en 360°.',TOL],[90-s,'Deel het tweede kental door het eerste.',TOL]],tip:t,uit:`richtingshoek = ${t}${v[0]>0&&v[1]>0?'':` = ${graden(h)}`}`}],res:`lengte ≈ ${rondaf(l)}, richting ≈ ${graden(h)}`};
+}
+/* ---------- 4. Ontbinden en samenstellen ---------- */
+function vOntbinden(){
+  if(Math.random()<.6){const al=kies([15,20,25,30,35,40,50,55,60,65,70]),[F,e,zin,wat]=kies([[kies([40,50,60,80,120]),'N','Een kind trekt een slee met een touw. De kracht is','De kracht'],[kies([12,15,18,20,25]),'m/s','Een bal wordt weggeschoten. De beginsnelheid is','De snelheid'],[kies([5,6,8,10]),'km','Een drone vliegt recht omhoog weg vanaf de grond. De afgelegde weg is','De weg']]);const [x,y]=pool(F,al);
+    return {tag:'ontbinden',ask:`${zin.replace(' recht omhoog weg',' schuin omhoog')} ${F} ${e}, onder een hoek van ${al}° met de grond.`,big:'Bereken het horizontale en het verticale deel. Rond af op één decimaal.',cap:['Ontbinden',`${wat} is de schuine zijde. De twee delen staan loodrecht op elkaar.`],
+      scene:fa=>meetvlak([O,[x,0],[x,y]],K=>K.lijn(O,[x*1.08,0],'m-hulp')+(fa?K.pijl(O,[x,0],'m-pijl2')+K.pijl([x,0],[x,y],'m-pijl2')+K.zijde(O,[x,0],`≈ ${rondaf(x)}`,{weg:[x,y],c:'m-hoektxt2'})+K.zijde([x,0],[x,y],`≈ ${rondaf(y)}`,{weg:O,c:'m-hoektxt2',af:14}):K.zijde(O,[x,0],'?',{weg:[x,y]})+K.lijn([x,0],[x,y],'m-hulp')+K.zijde([x,0],[x,y],'?',{weg:O}))+K.recht([x,0],O,[x,y])+K.pijl(O,[x,y])+K.hoek(O,[1,0],[x,y],`${al}°`,{r:46})+K.zijde(O,[x,y],`${F} ${e}`,{weg:[x,0]}),{alt:`Vector van ${F} ${e} onder ${al} graden`,marge:74}),
+      steps:[{t:'Horizontaal en verticaal',type:'getal',hint:`Horizontaal ligt aan de hoek: ${F} · cos ${al}°. Verticaal ligt ertegenover: ${F} · sin ${al}°.`,velden:[{l:'horizontaal',a:x,tol:TOL,e,toon:rondaf(x)},{l:'verticaal',a:y,tol:TOL,e,toon:rondaf(y)}],diagFn:w=>Math.abs(w[0]-y)<TOL&&Math.abs(w[1]-x)<TOL?'Je hebt sinus en cosinus verwisseld. Horizontaal zit vast aan de hoek: cosinus.':Math.abs(w[0]-F*Math.cos(al))<TOL?'Staat je rekenmachine op graden?':'',tip:`${F} · cos ${al}° en ${F} · sin ${al}°`,uit:`horizontaal ${F} · cos ${al}° ≈ ${rondaf(x)}, verticaal ${F} · sin ${al}° ≈ ${rondaf(y)}`}],res:`≈ (${rondaf(x)}; ${rondaf(y)}) ${e}`};}
+  const v=r1(rnd(20,50)/10),w=r1(rnd(8,30)/10),R=Math.hypot(v,w),h=atan2(w,v);
+  return {tag:'samenstellen',ask:`Een zwemmer steekt een rivier over. De zwemmer zwemt recht naar de overkant met ${nl(v)} km/u. De stroom duwt opzij met ${nl(w)} km/u.`,big:'Hoe snel gaat de zwemmer echt? En hoeveel graden wijkt de route af?',cap:['Twee snelheden samen','De echte snelheid is de som van de twee vectoren.'],
+    scene:fa=>meetvlak([O,[w,0],[w,v],[0,v]],K=>K.vorm([[-9,0],[9,0],[9,v],[-9,v]],'m-water')+K.lijn([-9,0],[9,0])+K.lijn([-9,v],[9,v])+K.pijl(O,[0,v])+K.pijl([0,v],[w,v],'m-pijl2')+K.pijl(O,[w,v],'m-pijl3')+K.zijde(O,[0,v],nl(v),{weg:[w,v]})+K.tekst([w/2,v],nl(w),{dy:-14,c:'m-hoektxt2'})+K.zijde(O,[w,v],fa?`≈ ${rondaf(R)}`:'?',{weg:[0,v]})+(fa>=2?K.hoek(O,[0,v],[w,v],graden(h),{r:70}):''),{alt:'Een zwemmer steekt een rivier over en drijft opzij',marge:60}),
+    steps:[{t:'De echte snelheid',type:'getal',hint:'De twee snelheden staan loodrecht op elkaar. De som is de schuine zijde.',velden:[{l:'snelheid',a:R,tol:TOL,e:'km/u',toon:rondaf(R)}],diag:[[v+w,'De snelheden staan loodrecht op elkaar. Gebruik Pythagoras.',.01]],tip:`√(${nl(v)}² + ${nl(w)}²)`,uit:`√(${nl(v)}² + ${nl(w)}²) ≈ ${rondaf(R)} km/u`},
+      {t:'De afwijking',type:'getal',hint:`Gevraagd is de hoek tussen de route en recht oversteken. tan = ${nl(w)} : ${nl(v)}.`,velden:[{l:'hoek',a:h,tol:TOL,e:'°',toon:rondaf(h)}],diag:[[90-h,'Dit is de hoek met de oever.',TOL]],tip:`tan⁻¹(${nl(w)} : ${nl(v)})`,uit:`tan⁻¹(${nl(w)} : ${nl(v)}) ≈ ${graden(h)}`}],res:`≈ ${rondaf(R)} km/u, ${graden(h)} opzij`};
+}
+/* ---------- 5. Inproduct ---------- */
+const tweeP=(a,b,hoek='')=>vlak([a,b],K=>(hoek?K.hoek(O,a,b,hoek,{r:44,ct:'m-hoektxt',c:'m-boog'}):'')+pijlT(K,O,a,'a','m-pijl','m-hoektxt',a[0]*b[1]-a[1]*b[0]<0)+pijlT(K,O,b,'b','m-pijl2','m-hoektxt2',a[0]*b[1]-a[1]*b[0]>0),`Vectoren a = ${kt(a)} en b = ${kt(b)}`);
+function vInproduct(){
+  if(Math.random()<.6){let a,b;do{a=[nz(-6,6),nz(-5,5)];b=[nz(-6,6),nz(-5,5)];if(Math.random()<.3)b=maal(kies([1,-1]),[-a[1],a[0]]);}while(a[0]*b[1]===a[1]*b[0]);const p=inp(a,b),s=p>0?0:p<0?2:1;
+    return {tag:'inproduct',ask:`a = ${kt(a)} en b = ${kt(b)}.`,big:'Bereken het inproduct a · b. Wat weet je dan over de hoek?',cap:['Inproduct','Positief: scherpe hoek. Nul: rechte hoek. Negatief: stompe hoek.'],scene:fa=>tweeP(a,b,fa>=2?graden(acos(p/lengte(a)/lengte(b))):''),
+      steps:[{t:'Het inproduct',type:'getal',hint:'Vermenigvuldig de eerste kentallen. Vermenigvuldig de tweede kentallen. Tel de uitkomsten op.',velden:[{l:'a · b',a:p}],diag:[[a[0]*b[0]-a[1]*b[1],'Tel de twee producten op.'],[a[0]*b[1]+a[1]*b[0],'Je hebt kruislings vermenigvuldigd. Neem eerste keer eerste, en tweede keer tweede.'],[(a[0]+a[1])*(b[0]+b[1]),'Vermenigvuldig eerst per kental, en tel daarna op.']],tip:`${hk(a[0])} · ${hk(b[0])} + ${hk(a[1])} · ${hk(b[1])}`,uit:`${nl(a[0])} · ${hk(b[0])} + ${hk(a[1])} · ${hk(b[1])} = ${nl(a[0]*b[0])} ${a[1]*b[1]<0?'−':'+'} ${nl(Math.abs(a[1]*b[1]))} = ${nl(p)}`},
+        {t:'De hoek tussen a en b',type:'keuze',hint:'Kijk naar het teken van het inproduct.',opts:[{t:'scherp (kleiner dan 90°)',ok:s===0},{t:'recht (precies 90°)',ok:s===1},{t:'stomp (groter dan 90°)',ok:s===2}].map(o=>({...o,f:s===0?'Het inproduct is positief. De pijlen wijzen ongeveer dezelfde kant op.':s===1?'Het inproduct is 0. Dan staan de vectoren loodrecht op elkaar.':'Het inproduct is negatief. De pijlen wijzen van elkaar af.'})),uit:`a · b = ${nl(p)}: de hoek is ${['scherp','recht','stomp'][s]}.`}],res:`a · b = ${nl(p)}`};}
+  const a=[nz(-5,5),kies([1,2,3,4,-1,-2,-3])],m=nz(-3,3),b=maal(m,[-a[1],a[0]]),eerste=Math.random()<.5,g=Math.abs(a[0])>1?b:b,x=eerste?b[0]:b[1];
+  return {tag:'loodrecht',ask:`a = ${kt(a)} en b = ${eerste?`(k, ${nl(g[1])})`:`(${nl(g[0])}, k)`}. De vectoren staan loodrecht op elkaar.`,big:'Bereken k.',cap:['Loodrecht','Staan twee vectoren loodrecht op elkaar? Dan is het inproduct 0.'],scene:fa=>fa>=2?vlak([a,b],K=>K.recht(O,a,b)+K.pijl(O,a)+K.pijl(O,b,'m-pijl2'),'Twee loodrechte vectoren'):vlak([a],K=>pijlT(K,O,a,'a'),`Vector a = ${kt(a)}`),
+    steps:[{t:'Stel de vergelijking op',tussen:true,type:'keuze',hint:'Schrijf het inproduct op en stel het gelijk aan 0.',opts:(()=>{const g2=eerste?`${nl(a[0])}k ${a[1]*b[1]<0?'−':'+'} ${nl(Math.abs(a[1]*b[1]))} = 0`:`${nl(a[0]*b[0])} ${a[1]<0?'−':'+'} ${nl(Math.abs(a[1]))}k = 0`,f1_=eerste?`${nl(a[1])}k ${a[0]*b[1]<0?'−':'+'} ${nl(Math.abs(a[0]*b[1]))} = 0`:`${nl(a[1]*b[0])} ${a[0]<0?'−':'+'} ${nl(Math.abs(a[0]))}k = 0`;return hussel([{t:g2,ok:true},{t:f1_===g2?g2.replace('= 0','= −1'):f1_,f:'Hier zijn de kentallen kruislings vermenigvuldigd.'},{t:g2.replace('= 0','= 1'),f:'Bij een rechte hoek is het inproduct 0.'}]);})(),uit:'inproduct = 0'},
+      {t:'Bereken k',type:'getal',hint:'Los de vergelijking inproduct = 0 op.',velden:[{l:'k',a:x}],diag:[[-x,'Let op het minteken.']],tip:`${hk(a[0])} · ${eerste?'k':hk(b[0])} + ${hk(a[1])} · ${eerste?hk(b[1]):'k'} = 0`,uit:`k = ${nl(x)}. Controle: ${nl(a[0])} · ${hk(b[0])} + ${hk(a[1])} · ${hk(b[1])} = 0`}],res:`k = ${nl(x)}`};
+}
+/* ---------- 6. Hoek tussen vectoren ---------- */
+function vHoek(){
+  let a,b,c;do{a=[nz(-6,6),rnd(-5,5)];b=[rnd(-6,6),nz(-5,5)];c=inp(a,b)/lengte(a)/lengte(b);}while(Math.abs(c)>.985||Math.abs(c)<.03);const p=inp(a,b),A2=inp(a,a),B2=inp(b,b),h=acos(c);
+  return {tag:'hoek tussen vectoren',ask:`a = ${kt(a)} en b = ${kt(b)}.`,big:'Bereken de hoek tussen a en b. Rond af op één decimaal.',cap:['Hoek tussen vectoren','cos(hoek) = inproduct : (lengte van a · lengte van b)'],scene:fa=>tweeP(a,b,fa>=3?graden(h):'?'),
+    steps:[{t:'Het inproduct',tussen:true,type:'getal',hint:'Eerste keer eerste, plus tweede keer tweede.',velden:[{l:'a · b',a:p}],tip:`${hk(a[0])} · ${hk(b[0])} + ${hk(a[1])} · ${hk(b[1])}`,uit:`a · b = ${nl(p)}`},
+      {t:'De cosinus',tussen:true,type:'getal',hint:`De lengtes zijn √${A2} en √${B2}. Deel het inproduct door het product van de lengtes.`,velden:[{l:'cos(hoek)',a:c,tol:.0051,toon:nl(Math.round(c*1000)/1000)}],diag:[[p/(A2*B2),'Neem de wortels: gebruik de lengtes, niet de kwadraten.',.004],[Math.abs(c),'Let op het minteken van het inproduct.',.005]],tip:`${nl(p)} : (√${A2} · √${B2})`,uit:`cos(hoek) = ${nl(p)} : (√${A2} · √${B2}) ≈ ${nl(Math.round(c*1000)/1000)}`},
+      {t:'De hoek',type:'getal',hint:`Gebruik cos⁻¹. De cosinus is ${nl(p)} : (√${A2} · √${B2}).`,velden:[{l:'hoek',a:h,tol:TOL,e:'°',toon:rondaf(h)}],diag:[[180-h,`Let op het teken. Het inproduct is ${p<0?'negatief, dus de hoek is stomp':'positief, dus de hoek is scherp'}.`,TOL],[c,'Dit is de cosinus. Gebruik nog cos⁻¹.',.006]],tip:`cos⁻¹(${nl(p)} : (√${A2} · √${B2}))`,uit:`cos⁻¹(${nl(Math.round(c*1000)/1000)}) ≈ ${graden(h)}`}],res:`hoek ≈ ${graden(h)}`};
+}
+/* ---------- 7. Lijnen ---------- */
+function vLijn(){
+  const A=[rnd(-4,4),rnd(-4,4)];let r;do r=[nz(-4,4),nz(-4,4)];while(ggd(r[0],r[1])!==1);
+  if(Math.random()<.45){const t=kies([-2,-1,2,3]),op=Math.random()<.5,P0=plus(A,maal(t,r)),P=op?P0:plus(P0,[0,kies([1,-1,2])]),wy=A[1]+t*r[1];
+    return {tag:'punt op een lijn?',ask:`Lijn k heeft vectorvoorstelling (x, y) = ${kt(A)} + t · ${kt(r)}.`,big:`Ligt P${kt(P)} op k?`,cap:['Vectorvoorstelling','Begin in het steunpunt en neem t keer de richtingsvector.'],
+      scene:fa=>vlak([A,P,plus(A,r)],K=>(fa>=2?lijnDoor(K,A,r):'')+K.pijl(A,plus(A,r))+K.punt(A,'steunpunt',{dy:r[1]>0?28:-14})+K.punt(P,'P',{c:'m-pt2',dx:18,dy:6}),`Steunpunt ${kt(A)}, richtingsvector ${kt(r)} en punt P${kt(P)}`),
+      steps:[{t:'Welke t past bij de x van P?',type:'getal',hint:`Los op: ${nl(A[0])} ${r[0]<0?'−':'+'} ${Math.abs(r[0])===1?'':Math.abs(r[0])}t = ${nl(P[0])}.`,velden:[{l:'t',a:t}],diag:[[-t,'Let op het minteken.']],tip:`(${nl(P[0])} − ${hk(A[0])}) : ${hk(r[0])}`,uit:`t = ${nl(t)}`},
+        {t:'Klopt de y ook?',type:'keuze',hint:`Vul t = ${nl(t)} in bij de tweede kentallen: ${nl(A[1])} + ${hk(t)} · ${hk(r[1])}.`,opts:[{t:'ja, P ligt op k',ok:op,f:`Bij t = ${nl(t)} is y = ${nl(wy)}. P heeft y = ${nl(P[1])}.`},{t:'nee, P ligt niet op k',ok:!op,f:`Bij t = ${nl(t)} is y = ${nl(wy)}. Dat is precies de y van P.`}],uit:`y = ${nl(A[1])} + ${hk(t)} · ${hk(r[1])} = ${nl(wy)}. ${op?'Dat klopt met P.':`Maar P heeft y = ${nl(P[1])}.`}`}],res:op?'P ligt op k':'P ligt niet op k'};}
+  const n=r[1]>0?[r[1],-r[0]]:[-r[1],r[0]],c=inp(n,A),B=plus(A,r);
+  return {tag:'vergelijking van een lijn',ask:`Lijn k gaat door A${kt(A)} en B${kt(B)}.`,big:`Stel een vergelijking op: ${lijnV(n,0).replace('= 0','= c')}. Wat is c?`,cap:['Normaalvector','De normaalvector staat loodrecht op de lijn. Zijn kentallen staan voor x en y.'],
+    scene:fa=>vlak([A,B,plus(A,n)],K=>lijnDoor(K,A,r)+(fa>=1?K.pijl(A,B,'m-pijl3'):'')+(fa>=2?K.pijl(A,plus(A,n),'m-pijl2')+K.recht(A,B,plus(A,n)):'')+K.punt(A,'A',{dx:-16,dy:-10})+K.punt(B,'B',{dx:16,dy:24}),`Lijn door A${kt(A)} en B${kt(B)}`),
+    steps:[{t:'Een richtingsvector',tussen:true,type:'getal',hint:'De vector AB loopt langs de lijn. Neem B − A.',velden:tweeVelden(r),diagFn:wissel(r,w=>w[0]===-r[0]&&w[1]===-r[1]?'Dit is BA. Neem B − A.':''),tip:'eindpunt min beginpunt',uit:`AB = ${kt(r)}`},
+      {t:'Een normaalvector',tussen:true,type:'keuze',hint:'Verwissel de kentallen en verander één teken. Het inproduct moet 0 zijn.',opts:hussel([{t:kt(n),ok:true},{t:kt(r),f:'Dit is de richtingsvector zelf.'},...(()=>{const g=[n[0],-n[1]];return gelijk(g,r)||gelijk(g,n)||gelijk(g,maal(-1,r))?[{t:kt([n[0]+r[0],n[1]+r[1]]),f:'Het inproduct met de richtingsvector is niet 0.'}]:[{t:kt(g),f:'Verander maar één teken. Het inproduct is nu niet 0.'}];})()]),uit:`${kt(n)} · ${kt(r)} = 0`},
+      {t:'Vul A in',type:'getal',hint:`Vul A in bij ${lijnV(n,0).replace(' = 0','')}: x = ${nl(A[0])} en y = ${nl(A[1])}.`,velden:[{l:'c',a:c}],diag:[[-c,'Let op de mintekens.'],[n[0]*A[1]+n[1]*A[0],'Je hebt x en y verwisseld.']],tip:`${hk(n[0])} · ${hk(A[0])} + ${hk(n[1])} · ${hk(A[1])}`,uit:`c = ${nl(n[0])} · ${hk(A[0])} + ${hk(n[1])} · ${hk(A[1])} = ${nl(c)}. Dus ${lijnV(n,c)}.`}],res:lijnV(n,c)};
+}
+/* ---------- 8. Afstanden ---------- */
+function vAfstand(){
+  if(Math.random()<.3){let A,B;do{A=[rnd(-6,6),rnd(-5,5)];B=[rnd(-6,6),rnd(-5,5)];}while(A[0]===B[0]||A[1]===B[1]);const v=min(B,A),M=midden(A,B),d=lengte(v);
+    return {tag:'afstand en midden',ask:`A${kt(A)} en B${kt(B)}.`,big:'Bereken de afstand AB en het midden M van AB.',cap:['Afstand en midden','De afstand is de lengte van vector AB.'],scene:fa=>vlak([A,B],K=>K.lijn(A,B)+(fa?K.lijn(A,[B[0],A[1]],'m-hulp')+K.lijn([B[0],A[1]],B,'m-hulp'):'')+K.punt(A,'A')+K.punt(B,'B')+(fa>=2?K.punt(M,'M',{c:'m-pt2'}):''),`Lijnstuk van A${kt(A)} naar B${kt(B)}`),
+      steps:[{t:'De afstand',type:'getal',hint:`AB = ${kt(v)}. Neem de lengte met Pythagoras.`,velden:[{l:'AB',a:d,tol:TOL,toon:rondaf(d)}],diag:[[Math.abs(v[0])+Math.abs(v[1]),'Tel de kwadraten op en neem de wortel.'],[d*d,'Neem nog de wortel.']],tip:`√(${v[0]**2} + ${v[1]**2})`,uit:`AB = ${wortel(d*d<1e9?Math.round(d*d):0)}`},
+        {t:'Het midden',type:'getal',hint:'Neem het gemiddelde van de twee x-coördinaten, en het gemiddelde van de twee y-coördinaten.',velden:tweeVelden(M,['x','y']),diagFn:w=>w[0]===v[0]/2&&w[1]===v[1]/2?'Dit is de halve vector AB. Tel de coördinaten op en deel door 2.':w[0]===M[0]*2?'Deel nog door 2.':'',tip:`(${nl(A[0])} + ${hk(B[0])}) : 2 en (${nl(A[1])} + ${hk(B[1])}) : 2`,uit:`M${kt(M)}`}],res:`AB ≈ ${rondaf(d)}, M${kt(M)}`};}
+  let n,A,P,c,q;do{n=kies([[3,4],[4,-3],[4,3],[3,-4],[5,12],[1,2],[2,-1],[1,-1],[1,3]]);A=[rnd(-3,3),rnd(-3,3)];P=[rnd(-6,6),rnd(-6,6)];c=inp(n,A);q=inp(n,P)-c;}while(Math.abs(q)<3||Math.abs(q)/lengte(n)>8);const ln=lengte(n),d=Math.abs(q)/ln,F=min(P,maal(q/ln/ln,n));
+  return {tag:'afstand tot een lijn',ask:`Lijn k heeft vergelijking ${lijnV(n,c)}. Verder is P${kt(P)}.`,big:'Bereken de afstand van P tot k. Rond af op één decimaal.',cap:['Afstand tot een lijn','De kortste weg staat loodrecht op de lijn.'],scene:fa=>vlak([P,A,F],K=>lijnDoor(K,A,[-n[1],n[0]])+K.lijn(P,F,'m-lijn2')+K.recht(F,P,plus(F,[-n[1],n[0]]))+K.punt(P,'P')+(fa>=2?K.zijde(P,F,`≈ ${rondaf(d)}`,{weg:O,c:'m-hoektxt2'}):K.zijde(P,F,'?',{weg:O,c:'m-hoektxt2'})),`Punt P${kt(P)} en lijn ${lijnV(n,c)}`),
+    steps:[{t:'Vul P in',tussen:true,type:'getal',hint:`Bereken ${lijnV(n,0).replace(' = 0','')} voor P, en trek ${hk(c)} eraf.`,velden:[{l:'uitkomst',a:q}],diag:[[q+c,`Trek ${hk(c)} er nog af.`],[q+2*c,`Je telde ${nl(c)} op. Trek het af.`],[-q,'Dat is precies andersom afgetrokken. Neem de uitkomst voor P min c.']],tip:`${hk(n[0])} · ${hk(P[0])} + ${hk(n[1])} · ${hk(P[1])} − ${hk(c)}`,uit:`${nl(inp(n,P))} − ${hk(c)} = ${nl(q)}`},
+      {t:'De afstand',type:'getal',hint:`Maak de uitkomst positief. Deel door de lengte van de normaalvector ${kt(n)}.`,velden:[{l:'afstand',a:d,tol:TOL,toon:rondaf(d)}],diag:[[Math.abs(q),`Deel nog door de lengte van de normaalvector: ${wortel(ln*ln<1e6?Math.round(ln*ln):0)}.`,.001],[-d,'Een afstand is nooit negatief.',TOL],[Math.abs(q)/(ln*ln),'Deel door de lengte, niet door het kwadraat van de lengte.',.03]],tip:`|${nl(q)}| : √(${n[0]**2} + ${n[1]**2})`,uit:`afstand = ${nl(Math.abs(q))} : √${Math.round(ln*ln)} ≈ ${rondaf(d)}`}],res:`afstand ≈ ${rondaf(d)}`};
+}
+/* ---------- 9. Cirkels ---------- */
+const cirkelB=(M,r,ps,extra,alt)=>vlak([plus(M,[r,r]),min(M,[r,r]),...ps],K=>K.cirkel(M,r,'m-cirkelk')+extra(K),alt,1);
+function vCirkel(){
+  const M=[nz(-5,5),nz(-4,4)],soort=kies(['door','afsplits','afsplits','ligging']);
+  if(soort==='door'){const u=kies([[3,4],[4,3],[-3,4],[1,2],[2,-3],[-1,3],[0,4],[5,0]]),P=plus(M,u),r2_=inp(u,u);
+    return {tag:'vergelijking opstellen',ask:`Een cirkel heeft middelpunt M${kt(M)} en gaat door P${kt(P)}.`,big:'Stel de vergelijking van de cirkel op.',cap:['Cirkel','(x − a)² + (y − b)² = r², met middelpunt (a, b)'],scene:fa=>cirkelB(M,Math.sqrt(r2_),[P],K=>K.lijn(M,P,'m-lijn2')+K.punt(M,'M',{dy:28})+K.punt(P,'P',{c:'m-pt2'}),`Cirkel met middelpunt M${kt(M)} door P${kt(P)}`),
+      steps:[{t:'Bereken r²',type:'getal',hint:`r is de afstand MP. MP = ${kt(u)}. Je hebt r² nodig, dus de wortel is niet nodig.`,velden:[{l:'r²',a:r2_}],diag:[[Math.sqrt(r2_),'Dit is r. In de vergelijking staat r².']],tip:`${hk(u[0])}² + ${hk(u[1])}²`,uit:`r² = ${hk(u[0])}² + ${hk(u[1])}² = ${r2_}`},
+        {t:'De vergelijking',type:'keuze',hint:'In de vergelijking staat x min de x van M, en y min de y van M. Min een negatief getal wordt plus.',opts:hussel([{t:cirkV(M,r2_),ok:true},{t:cirkV(maal(-1,M),r2_),f:'De tekens staan verkeerd. Het is x min de x van M.'},{t:cirkV(M,r2_*r2_),f:'Rechts staat r², niet nog een keer in het kwadraat.'}]),uit:cirkV(M,r2_)}],res:cirkV(M,r2_)};}
+  const r=rnd(2,6),k=r*r;
+  if(soort==='ligging'){const u=[rnd(-6,6),rnd(-6,6)];let P=plus(M,u),d2=inp(u,u);if(Math.random()<.3||d2<1){const w=kies([[r,0],[0,-r],[-r,0],[0,r]]);P=plus(M,w);d2=k;}const s=Math.sign(d2-k)+1;
+    return {tag:'punt en cirkel',ask:`De cirkel heeft vergelijking ${cirkV(M,k)}.`,big:`Ligt P${kt(P)} binnen, op of buiten de cirkel?`,cap:['Punt en cirkel','Vergelijk de afstand tot het middelpunt met de straal.'],scene:fa=>fa>=2?cirkelB(M,r,[P],K=>K.lijn(M,P,'m-lijn2')+K.punt(M,'M',{dy:28})+K.punt(P,'P',{c:'m-pt2'}),'Cirkel met punt P'):vlak([M,P],K=>K.punt(P,'P',{c:'m-pt2'}),`Punt P${kt(P)}`,3),
+      steps:[{t:'Vul P in aan de linkerkant',type:'getal',hint:`Vul x = ${nl(P[0])} en y = ${nl(P[1])} in bij ${cirkV(M,k).split(' = ')[0]}.`,velden:[{l:'uitkomst',a:d2}],tip:`${hk(P[0]-M[0])}² + ${hk(P[1]-M[1])}²`,uit:`${hk(P[0]-M[0])}² + ${hk(P[1]-M[1])}² = ${d2}`},{t:'Waar ligt P?',type:'keuze',hint:`Vergelijk je uitkomst met ${k}.`,opts:['binnen de cirkel','op de cirkel','buiten de cirkel'].map((t,i)=>({t,ok:i===s,f:`De uitkomst is ${d2} en r² is ${k}.`})),uit:`${d2} is ${['kleiner dan','gelijk aan','groter dan'][s]} ${k}.`}],res:`P ligt ${['binnen','op','buiten'][s]} de cirkel`};}
+  const p=-2*M[0],q=-2*M[1],c=inp(M,M)-k,V_=`x² + y²${term(p,'x')}${term(q,'y')}${c?term(c,''):''} = 0`;
+  return {tag:'kwadraat afsplitsen',ask:`Een cirkel heeft vergelijking ${V_}.`,big:'Bereken het middelpunt en de straal.',cap:['Middelpunt en straal zoeken','Maak van x² en x samen een kwadraat. Doe dat ook met y.'],scene:fa=>fa>=2?cirkelB(M,r,[],K=>K.lijn(M,plus(M,[r,0]),'m-lijn2')+K.zijde(M,plus(M,[r,0]),`r = ${r}`,{weg:plus(M,[0,-3])})+K.punt(M,`M${kt(M)}`,{dy:28}),`Cirkel met middelpunt ${kt(M)} en straal ${r}`):vlak([M],()=>'','Leeg assenstelsel',3),
+    steps:[{t:'Het middelpunt',type:'getal',hint:`x²${term(p,'x')} hoort bij ${kwad('x',M[0])}. Neem dus de helft van ${nl(p)} en draai het teken om.`,velden:tweeVelden(M,['x van M','y van M']),diagFn:w=>w[0]===-M[0]&&w[1]===-M[1]?'De tekens zijn omgekeerd. (x − 3)² hoort bij middelpunt 3.':Math.abs(w[0])===Math.abs(p)?'Neem de helft.':'',tip:`${nl(p)} : −2 en ${nl(q)} : −2`,uit:`${kwad('x',M[0])} en ${kwad('y',M[1])}, dus M${kt(M)}`},
+      {t:'De straal',type:'getal',hint:`Door de kwadraten kwam er ${M[0]**2} en ${M[1]**2} bij. Tel die rechts ook op, en breng ${hk(c)} naar rechts.`,velden:[{l:'r',a:r}],diag:[[k,'Dit is r². Neem nog de wortel.']],tip:`r² = ${M[0]**2} + ${M[1]**2} ${c<=0?'+':'−'} ${nl(Math.abs(c))}`,uit:`r² = ${M[0]**2} + ${M[1]**2} ${c<=0?'+':'−'} ${nl(Math.abs(c))} = ${k}, dus r = ${r}`}],res:`M${kt(M)}, r = ${r}`};
+}
+/* ---------- 10. Cirkel en lijn ---------- */
+function vRaak(){
+  if(Math.random()<.5){const u=kies([[3,4],[4,-3],[-3,4],[4,3],[1,2],[2,1],[-1,3],[3,-2],[2,-1]]),M=[rnd(-4,4),rnd(-4,4)],P=plus(M,u),n=u[0]<0?maal(-1,u):u,c=inp(n,P),r=lengte(u);
+    return {tag:'raaklijn',ask:`Een cirkel heeft middelpunt M${kt(M)}. Punt P${kt(P)} ligt op de cirkel. Lijn k raakt de cirkel in P.`,big:`Stel een vergelijking van k op: ${lijnV(n,0).replace('= 0','= c')}. Wat is c?`,cap:['Raaklijn','De straal naar het raakpunt staat loodrecht op de raaklijn.'],scene:fa=>cirkelB(M,r,[plus(P,[u[1]/2,-u[0]/2]),min(P,[u[1]/2,-u[0]/2])],K=>K.lijn(M,P,'m-lijn2')+lijnDoor(K,P,[-u[1],u[0]])+(fa>=1?K.recht(P,M,plus(P,[-u[1],u[0]])):'')+K.punt(M,'M',{dx:-16,dy:-8})+K.punt(P,'P',{c:'m-pt2',dx:18,dy:-10}),`Cirkel met raaklijn in P${kt(P)}`),
+      steps:[{t:'Welke vector is een normaalvector van k?',tussen:true,type:'keuze',hint:'De raaklijn staat loodrecht op de straal.',opts:hussel([{t:`MP = ${kt(u)}`,ok:true},{t:`een vector loodrecht op MP, zoals ${kt([-u[1],u[0]])}`,f:'Die loopt juist langs de raaklijn.'},{t:`de vector van O naar P: ${kt(P)}`,f:'Dat klopt alleen als M in de oorsprong ligt.'}]),uit:`MP = ${kt(u)}. Daarom staat er ${lijnV(n,0).replace(' = 0','')} in de vergelijking.`},
+        {t:'Vul P in',type:'getal',hint:`P ligt op de raaklijn. Vul x = ${nl(P[0])} en y = ${nl(P[1])} in.`,velden:[{l:'c',a:c}],diag:[[inp(n,M),'Je vulde M in. M ligt niet op de raaklijn.'],[-c,'Let op de mintekens.']],tip:`${hk(n[0])} · ${hk(P[0])} + ${hk(n[1])} · ${hk(P[1])}`,uit:`c = ${nl(c)}. Dus ${lijnV(n,c)}.`}],res:lijnV(n,c)};}
+  const n=kies([[3,4],[4,-3],[4,3],[3,-4]]),M=[rnd(-4,4),rnd(-3,3)],d=rnd(1,6),wil=kies([0,1,2]),c=inp(n,M)+5*d*kies([1,-1]),r=wil===2?d+rnd(1,2):wil===1?d:d>1?d-1:d;if(wil===0&&d===1)return vRaak();
+  const F=plus(M,maal((c-inp(n,M))/25,n));
+  return {tag:'snijden of raken',ask:`Lijn k: ${lijnV(n,c)}. Cirkel: ${cirkV(M,r*r)}.`,big:'Hoeveel gemeenschappelijke punten hebben k en de cirkel?',cap:['Cirkel en lijn','Vergelijk de afstand van M tot de lijn met de straal.'],scene:fa=>fa>=2?cirkelB(M,r,[F],K=>lijnDoor(K,F,[-n[1],n[0]])+K.lijn(M,F,'m-lijn2')+K.recht(F,M,plus(F,[-n[1],n[0]]))+K.punt(M,'M',{dy:28}),'Cirkel en lijn'):vlak([M],K=>K.punt(M,'M'),`Middelpunt M${kt(M)}`,3),
+    steps:[{t:'De afstand van M tot k',type:'getal',hint:`Vul M${kt(M)} in bij de lijn. Trek ${hk(c)} eraf, maak het positief en deel door √(${n[0]**2} + ${n[1]**2}) = 5.`,velden:[{l:'afstand',a:d}],diag:[[5*d,'Deel nog door 5, de lengte van de normaalvector.']],tip:`|${hk(n[0])} · ${hk(M[0])} + ${hk(n[1])} · ${hk(M[1])} − ${hk(c)}| : 5`,uit:`afstand = ${5*d} : 5 = ${d}`},
+      {t:'Hoeveel punten?',type:'keuze',hint:'Is de afstand kleiner dan de straal, dan gaat de lijn door de cirkel heen.',opts:['geen','één: de lijn raakt de cirkel','twee'].map((t,i)=>({t,ok:i===wil,f:`De afstand is ${d} en de straal is ${r}.`})),uit:`afstand ${d} is ${wil===0?'groter dan':wil===1?'gelijk aan':'kleiner dan'} straal ${r}.`}],res:['geen punten','de lijn raakt de cirkel','twee punten'][wil]};
+}
+/* ---------- 11. Poolcoördinaten ---------- */
+function poolB(r,h,fa,terug){const p=pool(r,h),m=Math.ceil(r)+1;return meetvlak({x0:-m,x1:m,y0:-m,y1:m},K=>Array.from({length:m-1},(_,i)=>K.cirkel(O,i+1,'m-ring')).join('')+(fa||terug?K.boog(O,Math.min(1.4,r*.5),0,h)+K.tekst(pool(Math.min(1.4,r*.5)+m*.13,h/2),graden(h),{c:'m-hoektxt',dy:6}):'')+(terug&&!fa?'':K.lijn([p[0],0],p,'m-hulp'))+K.lijn(O,p,'m-lijn2')+K.punt(p,'P',{c:'m-pt2',dx:p[0]<0?-18:18,dy:p[1]<0?22:-8}),{assen:true,rooster:false,alt:`Punt P op afstand ${rondaf(r)} van O`,stap:m>12?2:1});}
+function vPool(){
+  if(Math.random()<.5){const r=rnd(2,10),h=kies([20,30,40,50,75,100,120,135,150,160,200,225,240,260,290,300,330,345]),p=pool(r,h);
+    return {tag:'van pool naar x en y',ask:`P heeft poolcoördinaten r = ${r} en φ = ${h}°.`,big:'Bereken x en y. Rond af op één decimaal.',cap:['Poolcoördinaten','r is de afstand tot O. φ is de hoek vanaf de positieve x-as.'],scene:fa=>poolB(r,h,fa,true),
+      steps:[{t:'Bereken x en y',type:'getal',hint:`x = r · cos φ en y = r · sin φ. Vul r = ${r} en φ = ${h}° in.`,velden:tweeVelden(p,['x','y'],TOL),diagFn:w=>Math.abs(w[0]-p[1])<TOL&&Math.abs(w[1]-p[0])<TOL?'Je hebt sinus en cosinus verwisseld.':Math.abs(w[0]-r*Math.cos(h))<TOL?'Staat je rekenmachine op graden?':'',tip:`${r} · cos ${h}° en ${r} · sin ${h}°`,uit:`x = ${r} · cos ${h}° ≈ ${rondaf(p[0])} en y = ${r} · sin ${h}° ≈ ${rondaf(p[1])}`}],res:`P ≈ (${rondaf(p[0])}; ${rondaf(p[1])})`};}
+  const v=[nz(-7,7),nz(-7,7)],l=lengte(v),s=atan2(Math.abs(v[1]),Math.abs(v[0])),[h,t]=vol(v,s);
+  return {tag:'van x en y naar pool',ask:`P heeft coördinaten ${kt(v)}.`,big:'Bereken de poolcoördinaten r en φ. Rond af op één decimaal.',cap:['Poolcoördinaten','r is de afstand tot O. φ is de hoek vanaf de positieve x-as.'],scene:fa=>poolB(l,h,fa>=2?1:0,false),
+    steps:[{t:'Bereken r',type:'getal',hint:'r is de afstand van O tot P. Gebruik Pythagoras.',velden:[{l:'r',a:l,tol:TOL,toon:rondaf(l)}],diag:[[l*l,'Neem nog de wortel.']],tip:`√(${v[0]**2} + ${v[1]**2})`,uit:`r = ${wortel(v[0]**2+v[1]**2)}`},{t:'Bereken φ',type:'getal',hint:`De scherpe hoek is tan⁻¹(${Math.abs(v[1])} : ${Math.abs(v[0])}). P ligt ${v[0]>0?'rechts':'links'}${v[1]>0?'boven':'onder'}. Werk vanaf 0°, 180° of 360°.`,velden:[{l:'φ',a:h,tol:TOL,e:'°',toon:rondaf(h)}],diag:[[s,'Dit is de scherpe hoek. Kijk in welk deel van het vlak P ligt.',TOL],[atan2(v[1]/v[0],1),'Je rekenmachine kent alleen de verhouding. Kijk waar P ligt.',TOL]],tip:t,uit:`φ = ${t}${v[0]>0&&v[1]>0?'':` = ${graden(h)}`}`}],res:`r ≈ ${rondaf(l)}, φ ≈ ${graden(h)}`};
+}
+
+/* ---------- Leerpad ---------- */
+const LEVELS=[
+  {id:1,title:'Kentallen',ex:'AB = B − A',desc:'Lees een vector af en teken hem.',maak:vKentallen},
+  {id:2,title:'Optellen en aftrekken',ex:'2a + b · a − b',desc:'Reken met vectoren: kop aan staart.',maak:vSom},
+  {id:3,title:'Lengte en richting',ex:'√(x² + y²)',desc:'Bereken hoe lang een vector is en welke kant hij op wijst.',maak:vLengte},
+  {id:4,title:'Ontbinden',ex:'F · cos α en F · sin α',desc:'Verdeel een kracht of snelheid in twee richtingen, en andersom.',maak:vOntbinden},
+  {id:5,title:'Inproduct',ex:'a · b = 0: loodrecht',desc:'Bereken het inproduct en gebruik het bij een rechte hoek.',maak:vInproduct},
+  {id:6,title:'Hoek tussen vectoren',ex:'cos = a · b : (|a| · |b|)',desc:'Bereken de hoek met het inproduct.',maak:vHoek},
+  {id:7,title:'Lijnen',ex:'(x, y) = (1, 2) + t · (3, −1)',desc:'Gebruik een vectorvoorstelling of een normaalvector.',maak:vLijn},
+  {id:8,title:'Afstanden',ex:'van punt tot punt of lijn',desc:'Bereken een afstand en een midden.',maak:vAfstand},
+  {id:9,title:'Cirkels',ex:'(x − 3)² + (y + 1)² = 25',desc:'Stel een vergelijking op en vind middelpunt en straal.',maak:vCirkel},
+  {id:10,title:'Cirkel en lijn',ex:'snijden, raken of niets',desc:'Stel een raaklijn op en tel de gemeenschappelijke punten.',maak:vRaak},
+  {id:11,title:'Poolcoördinaten',ex:'afstand r en hoek φ',desc:'Reken om tussen (x, y) en afstand met hoek.',maak:vPool},
+  {id:12,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vKentallen,vSom,vLengte,vOntbinden,vInproduct,vHoek,vLijn,vAfstand,vCirkel,vRaak,vPool])()}];
+const startBeeld=()=>somB([4,1],[1,3]);
+function somB(a,b){const s=plus(a,b);return vlak([a,b,s],K=>K.pijl(b,s,'m-pijldun')+pijlT(K,O,a,'a')+pijlT(K,a,s,'b','m-pijl2','m-hoektxt2',false)+K.pijl(O,s,'m-pijl3')+K.tekst(s,'a + b',{dy:-14}),`Vector a = ${kt(a)}, vector b = ${kt(b)} en hun som`);}
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({soort:'som',a:[4,1],b:[1,4],M:[2,1],r:3,A:[-4,-2],B:[5,4],P:[3,4]},lees('vrij',{}));
+const PROEF={som:['Twee vectoren','Versleep de punten van a en b. Voorspel eerst: waar komt de som uit?'],cirkel:['Cirkel en lijn','Versleep M, A en B. Wanneer raakt de lijn de cirkel?'],pool:['Poolcoördinaten','Versleep P. Let op wat er met de hoek gebeurt.']};
+if(!PROEF[V.soort])V.soort='som';
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Sleep een blauw punt, of kies het punt en gebruik de pijltjes. De tabel rekent mee.</p><p>Maak bij <b>Twee vectoren</b> het inproduct 0 en kijk naar de hoek.</p>',PROEF[V.soort][1])}
+    <div class="pick"><h3>Kies een proef</h3><span class="seg" role="group" aria-label="Proef">${Object.entries(PROEF).map(([k,[t]])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    ${V.soort==='cirkel'?schuif('r','straal',1,6,.5,V.r):''}<p class="formule" id="vform" aria-live="polite"></p><table class="telling vtab"><tbody id="vtab"></tbody></table><p id="vzin"></p></section>`;
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();$(`[data-soort="${V.soort}"]`).focus();});
+  if($('#s_r'))$('#s_r').oninput=e=>{V.r=+e.target.value;$('#o_r').textContent=nl(V.r);vrijBeeld();};
+  TK={get:k=>V[k],zet:(k,x,y)=>{V[k]=[x,y];vrijBeeld();},stap:1};vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rij=r=>$('#vtab').innerHTML=r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''),W={x0:-9,x1:9,y0:-8,y1:8},veld=(f,alt,extra={})=>toon(meetvlak(W,f,{assen:true,alt,...extra}));
+  if(V.soort==='som'){const {a,b}=V,s=plus(a,b),p=inp(a,b),la=lengte(a),lb=lengte(b),h=la&&lb?acos(klem(p/la/lb,-1,1)):null;
+    veld(K=>K.pijl(b,s,'m-pijldun')+K.pijl(a,s,'m-pijldun')+(h>3&&h<177?K.hoek(O,a,b,'',{r:40}):'')+K.pijl(O,s,'m-pijl3')+K.pijl(O,a)+K.pijl(O,b,'m-pijl2')+K.tekst(s,'a + b',{dy:s[1]<0?28:-14})+K.greep('a',a,'Punt van a')+K.tekst(a,'a',{dx:22,dy:22,c:'m-hoektxt'})+K.greep('b',b,'Punt van b')+K.tekst(b,'b',{dx:-22,dy:-12,c:'m-hoektxt2'}),'Vectoren a en b met hun som');
+    $('#vform').textContent=`a + b = ${kt(a)} + ${kt(b)} = ${kt(s)}`;rij([['lengte van a',rondaf(la)],['lengte van b',rondaf(lb)],['lengte van a + b',rondaf(lengte(s))],['inproduct a · b',nl(p)],['hoek tussen a en b',h==null?'bestaat niet':graden(h)]]);
+    $('#vzin').textContent=h==null?'Een vector met lengte 0 heeft geen richting.':p===0?'Het inproduct is 0. De vectoren staan loodrecht op elkaar.':p>0?'Het inproduct is positief. De hoek is kleiner dan 90°.':'Het inproduct is negatief. De hoek is groter dan 90°.';
+    caption('Optellen','De som is de diagonaal van het parallellogram.');return;}
+  if(V.soort==='cirkel'){const {M,r,A,B}=V,u=min(B,A),ok=lengte(u)>0,n=[u[1],-u[0]],c=inp(n,A),d=ok?Math.abs(inp(n,M)-c)/lengte(n):0,F=ok?plus(M,maal((c-inp(n,M))/inp(n,n),n)):M,k=ok?maal(1/(ggd(n[0],n[1])||1)*(n[0]<0||(n[0]===0&&n[1]<0)?-1:1),n):n,q=Math.abs(d-r)<.005?1:d<r?2:0,w=Math.sqrt(Math.max(0,r*r-d*d)),e=ok?maal(1/lengte(u),u):O;
+    veld(K=>K.cirkel(M,r,'m-cirkelk')+(ok?lijnDoor(K,A,u,'m-kromme2')+K.lijn(M,F,'m-hulp')+(d>.6?K.recht(F,M,plus(F,u)):''):'')+(ok&&q?[w,-w].slice(0,q).map(t=>K.punt(plus(F,maal(t,e)),'',{c:'m-pt2'})).join(''):'')+K.greep('M',M,'Middelpunt M')+K.tekst(M,'M',{dx:22,dy:22})+K.greep('A',A,'Punt A')+K.tekst(A,'A',{dy:-18})+K.greep('B',B,'Punt B')+K.tekst(B,'B',{dy:-18}),'Cirkel en lijn door A en B');
+    $('#vform').textContent=cirkV(M,r*r);rij([['lijn door A en B',ok?lijnV(k,inp(k,A)):'leg A en B uit elkaar'],['afstand van M tot de lijn',ok?nl(r2(d)):'–'],['straal',nl(r)],['gemeenschappelijke punten',ok?q:'–']]);
+    $('#vzin').textContent=!ok?'A en B liggen op dezelfde plek. Dan is er geen lijn.':q===2?'De afstand is kleiner dan de straal. De lijn snijdt de cirkel.':q===1?'De afstand is gelijk aan de straal. De lijn raakt de cirkel.':'De afstand is groter dan de straal. De lijn mist de cirkel.';caption('Cirkel en lijn','De stippellijn is de kortste weg van M naar de lijn.');return;}
+  const p=V.P,r=lengte(p),h=rh(p);
+  veld(K=>Array.from({length:8},(_,i)=>K.cirkel(O,i+1,'m-ring')).join('')+(r?K.boog(O,Math.min(1.6,r*.6),0,h)+K.lijn(O,p,'m-lijn2')+K.lijn([p[0],0],p,'m-hulp'):'')+K.greep('P',p,'Punt P')+K.tekst(p,'P',{dx:22,dy:-10}),'Punt P met afstand en hoek',{rooster:false});
+  $('#vform').textContent=r?`P: r ≈ ${rondaf(r)} en φ ≈ ${graden(h)}`:'P ligt in de oorsprong';rij([['x en y',kt(p)],['x = r · cos φ',r?`${rondaf(r)} · cos ${graden(h)} ≈ ${nl(p[0])}`:'0'],['y = r · sin φ',r?`${rondaf(r)} · sin ${graden(h)} ≈ ${nl(p[1])}`:'0']]);
+  $('#vzin').textContent=r?'Loop je één keer rond, dan begint de hoek weer bij 0°.':'In de oorsprong is de afstand 0. Daar heeft de hoek geen betekenis.';caption('Poolcoördinaten','Elke ring ligt één stap verder van O.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Vectoren',s:[
+    {id:'wat-is-een-vector',t:'Een vector is een pijl',p:`Een vector heeft een <b>lengte</b> en een <b>richting</b>. De <b>kentallen</b> zeggen hoe je loopt: eerst opzij, dan omhoog. Hier gaat <b>a</b> = ${kol(3,2)} vanaf drie plekken. Het is steeds dezelfde vector.`,sc:()=>vlak([[-4,-3],[6,4]],K=>[[-4,-2],[1,1],[2,-3]].map((p,i)=>pijlT(K,p,plus(p,[3,2]),'a')).join(''),'Drie gelijke pijlen op verschillende plekken')},
+    {id:'optellen',t:'Optellen: kop aan staart',p:`Leg het begin van <b>b</b> tegen de punt van <b>a</b>. De som loopt van het begin naar het eind. In kentallen: ${kol(4,1)} + ${kol(1,3)} = ${kol(5,4)}.`,sc:()=>startBeeld()},
+    {id:'aftrekken',t:'Aftrekken en vermenigvuldigen',p:`<b>−b</b> is even lang als b, maar wijst de andere kant op. Dus <b>a − b = a + (−b)</b>. Met 2a wordt de pijl twee keer zo lang. Zo vind je ook <b>AB = B − A</b>.`,sc:()=>vlak([[4,1],[1,3],[3,-2]],K=>pijlT(K,O,[4,1],'a','m-pijl','m-hoektxt')+pijlT(K,O,[1,3],'b','m-pijldun','m-txt')+pijlT(K,[4,1],[3,-2],'−b','m-pijl2','m-hoektxt2',true)+K.pijl(O,[3,-2],'m-pijl3')+K.tekst([3,-2],'a − b',{dy:26}),'a min b is a plus de omgekeerde van b')},
+    {id:'lengte',t:'Lengte en richtingshoek',p:'De lengte vind je met Pythagoras: √(4² + 3²) = <b>5</b>. De <b>richtingshoek</b> tel je vanaf de positieve x-as, tegen de klok in. Hier is tan⁻¹(3 : 4) ≈ <b>36,9°</b>.',sc:()=>vlak([[4,3]],K=>K.lijn(O,[4,0],'m-lijn2')+K.lijn([4,0],[4,3],'m-lijn2')+K.recht([4,0],O,[4,3])+K.hoek(O,[1,0],[4,3],'36,9°',{r:50})+K.pijl(O,[4,3])+K.tekst([2,1.5],'5',{dx:-14,dy:-12,c:'m-hoektxt'})+K.tekst([4,1.5],'3',{dx:16,dy:7,c:'m-hoektxt2'})+K.tekst([2,0],'4',{dy:-10,c:'m-hoektxt2'}),'Vector (4, 3) met lengte 5')},
+    {id:'ontbinden',t:'Ontbinden',p:'Andersom kan ook. Een kracht van 50 N onder 30° verdeel je in een <b>horizontaal</b> deel 50 · cos 30° ≈ 43,3 N en een <b>verticaal</b> deel 50 · sin 30° = 25 N.',sc:()=>{const [x,y]=pool(50,30);return meetvlak([O,[x,0],[x,y]],K=>K.pijl(O,[x,0],'m-pijl2')+K.pijl([x,0],[x,y],'m-pijl2')+K.recht([x,0],O,[x,y])+K.pijl(O,[x,y])+K.hoek(O,[1,0],[x,y],'30°',{r:54})+K.zijde(O,[x,0],'≈ 43,3 N',{weg:[x,y],c:'m-hoektxt2'})+K.zijde([x,0],[x,y],'25 N',{weg:O,c:'m-hoektxt2',af:12})+K.zijde(O,[x,y],'50 N',{weg:[x,0]}),{alt:'Kracht van 50 N ontbonden in twee delen',marge:78});}}]},
+  {n:'Inproduct',s:[
+    {id:'inproduct',t:'Het inproduct',p:`Vermenigvuldig eerste met eerste, en tweede met tweede. Tel op: ${kol(5,1)} · ${kol(2,3)} = 5 · 2 + 1 · 3 = <b>13</b>. De uitkomst is een <b>getal</b>, geen pijl. Wijzen de pijlen dezelfde kant op, dan is het getal groot.`,sc:()=>tweeP([5,1],[2,3],'')},
+    {id:'loodrecht',t:'Nul betekent loodrecht',p:`${kol(4,2)} · ${kol(-1,2)} = −4 + 4 = <b>0</b>. Is het inproduct 0, dan staan de vectoren <b>loodrecht</b> op elkaar. Bij een positief getal is de hoek scherp, bij een negatief getal stomp.`,sc:()=>vlak([[4,2],[-1,2]],K=>K.recht(O,[4,2],[-1,2],20)+K.pijl(O,[4,2])+K.pijl(O,[-1,2],'m-pijl2'),'Twee vectoren die loodrecht op elkaar staan')},
+    {id:'hoek',t:'De hoek berekenen',p:'Er geldt ook: <b>a · b = |a| · |b| · cos(hoek)</b>. Dus cos(hoek) = 13 : (√26 · √13) ≈ 0,707. De hoek is <b>45°</b>. Met |a| bedoelen we de lengte van a.',sc:()=>tweeP([5,1],[2,3],'45°')}]},
+  {n:'Lijnen en afstand',s:[
+    {id:'vectorvoorstelling',t:'Een lijn als wandeling',p:`Begin in een punt van de lijn: het <b>steunpunt</b>. Neem dan <b>t</b> keer de <b>richtingsvector</b>: ${kol('x','y')} = ${kol(-3,-1)} + t · ${kol(2,1)}. Elke t geeft een punt van de lijn.`,sc:()=>vlak([[-3,-1],[5,3]],K=>lijnDoor(K,[-3,-1],[2,1])+K.pijl([-3,-1],[-1,0],'m-pijl2')+[0,1,2,3].map(t=>K.punt([-3+2*t,-1+t],`t = ${t}`,{dy:-16,ct:'m-klein'})).join(''),'Lijn met punten bij t = 0, 1, 2 en 3')},
+    {id:'normaalvector',t:'De normaalvector',p:`Een <b>normaalvector</b> staat loodrecht op de lijn. Verwissel de kentallen van ${kol(2,1)} en verander één teken: ${kol(1,-2)}. Die getallen staan voor x en y: <b>x − 2y = c</b>. Vul een punt in: −3 + 2 = −1. Dus <b>x − 2y = −1</b>.`,sc:()=>vlak([[-3,-1],[4,3]],K=>lijnDoor(K,[-3,-1],[2,1])+K.pijl([1,1],[3,2],'m-pijl3')+K.pijl([1,1],[2,-1],'m-pijl2')+K.recht([1,1],[3,2],[2,-1])+K.tekst([2,-1],'(1, −2)',{dx:42,dy:12,c:'m-hoektxt2'})+K.tekst([3,2],'(2, 1)',{dx:6,dy:-14}),'Richtingsvector en normaalvector van de lijn')},
+    {id:'afstand-lijn',t:'Afstand van een punt tot een lijn',p:'Neem lijn 3x + 4y = 5 en P(5, 5). Vul P in: 15 + 20 − 5 = <b>30</b>. Deel door de lengte van de normaalvector: √(3² + 4²) = 5. De afstand is 30 : 5 = <b>6</b>.',sc:()=>{const P=[5,5],F=[5-18/5,5-24/5];return vlak([P,[-1,2],F],K=>lijnDoor(K,[-1,2],[4,-3])+K.lijn(P,F,'m-lijn2')+K.recht(F,P,plus(F,[-4,3]))+K.zijde(P,F,'6',{weg:[9,0],c:'m-hoektxt2'})+K.punt(P,'P'),'Loodlijn van P naar de lijn');}}]},
+  {n:'Cirkels',s:[
+    {id:'cirkel',t:'De vergelijking van een cirkel',p:'Elk punt van de cirkel ligt even ver van het middelpunt. Met Pythagoras: <b>(x − 2)² + (y − 1)² = 3²</b>. Het middelpunt is (2, 1) en de straal is 3.',sc:()=>{const M=[2,1],P=plus(M,pool(3,50));return cirkelB(M,3,[],K=>K.lijn(M,[P[0],1],'m-lijn2')+K.lijn([P[0],1],P,'m-lijn2')+K.recht([P[0],1],M,P)+K.lijn(M,P)+K.punt(M,'M',{dx:-18,dy:22})+K.punt(P,'(x, y)',{c:'m-pt2',dx:14,a:'start'})+K.tekst([(2+P[0])/2,1],'x − 2',{dy:26,c:'m-hoektxt2'})+K.tekst([P[0],(1+P[1])/2],'y − 1',{dx:10,dy:7,a:'start',c:'m-hoektxt2'}),'Cirkel met middelpunt (2, 1) en straal 3');}},
+    {id:'afsplitsen',t:'Middelpunt en straal terugvinden',p:'Staat er x² + y² − 6x + 4y − 3 = 0? Dan hoort x² − 6x bij (x − 3)² en y² + 4y bij (y + 2)². Er komt 9 en 4 bij, ook rechts. Dus <b>(x − 3)² + (y + 2)² = 16</b>: middelpunt (3, −2) en straal 4.',sc:()=>cirkelB([3,-2],4,[],K=>K.lijn([3,-2],[7,-2],'m-lijn2')+K.tekst([5,-2],'4',{dy:-10,c:'m-hoektxt2'})+K.punt([3,-2],'(3, −2)',{dy:28}),'Cirkel met middelpunt (3, −2) en straal 4')},
+    {id:'raaklijn',t:'De raaklijn',p:`Een <b>raaklijn</b> staat loodrecht op de straal naar het raakpunt. MP is dus een normaalvector. Bij M(1, 0) en P(4, 4) is MP = ${kol(3,4)}. De raaklijn is 3x + 4y = 3 · 4 + 4 · 4, dus <b>3x + 4y = 28</b>.`,sc:()=>cirkelB([1,0],5,[],K=>lijnDoor(K,[4,4],[-4,3],'m-kromme2')+K.pijl([1,0],[4,4],'m-pijl')+K.recht([4,4],[1,0],[0,7])+K.punt([1,0],'M',{dx:-16,dy:24})+K.punt([4,4],'P',{c:'m-pt2',dx:18,dy:-8}),'Cirkel met raaklijn in P')}]},
+  {n:'Poolcoördinaten',s:[
+    {id:'pool',t:'Afstand en hoek',p:'Je kunt een punt ook aangeven met de <b>afstand r</b> tot O en de <b>hoek φ</b>. Reken om met <b>x = r · cos φ</b> en <b>y = r · sin φ</b>. Hier is r = 4 en φ = 150°. Dan is x ≈ −3,5 en y = 2.',sc:()=>poolB(4,150,1,true)}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-volgorde',t:'Begin en eind omgewisseld',p:'Vector AB loopt van A naar B. Neem dus <b>eindpunt min beginpunt</b>. Doe je het andersom, dan wijst de pijl de verkeerde kant op.',sc:()=>foutBeeld('A(1, 2) en B(5, 3)\nAB = (−4, −1)','A(1, 2) en B(5, 3)\nAB = (4, 1)')},
+    {id:'fout-kwadrant',t:'De rekenmachine ziet het verschil niet',p:'De pijlen (3, −2) en (−3, 2) hebben dezelfde verhouding. De rekenmachine geeft dus bij allebei −33,7°. <b>Kijk altijd waar de pijl heen wijst.</b>',sc:()=>foutBeeld('(−3, 2): tan⁻¹(2 : −3)\n= −33,7°','(−3, 2) wijst naar links\n180° − 33,7° = 146,3°')},
+    {id:'fout-teken',t:'Het teken bij een cirkel',p:'In de vergelijking staat x <b>min</b> de x van het middelpunt. Bij (x + 3)² is het middelpunt dus −3, want x − (−3) = x + 3.',sc:()=>foutBeeld('(x + 3)² + (y − 1)² = 4\nM(3, −1)','(x + 3)² + (y − 1)² = 4\nM(−3, 1)')}]}
+];
+
+const LAB={id:'vectoren',titel:'Vectoren en coördinaten',LEVELS,startBeeld,startCap:'Twee vectoren en hun som',WALKS,HULP,renderVrij,
+  leerpadNoot:'Lijnen met y = ax + b oefen je bij <a href="lijnenlab.html">Lijnen en stelsels</a>.',
+  uitlegInfo:['Waarvoor gebruik je vectoren?','Voor alles met een grootte én een richting: krachten, snelheden, stroming en wind. Een computerspel rekent er elke beweging mee uit.'],
+  doelen:['Je kunt vectoren aflezen, tekenen, optellen en aftrekken.','Je kunt de lengte en de richtingshoek van een vector berekenen.','Je kunt een vector ontbinden in twee loodrechte delen.','Je kunt het inproduct gebruiken voor een rechte hoek of een andere hoek.','Je kunt een lijn beschrijven met een richtingsvector of een normaalvector.','Je kunt de afstand tussen twee punten en van een punt tot een lijn berekenen.','Je kunt een cirkelvergelijking opstellen en middelpunt en straal vinden.','Je kunt een raaklijn aan een cirkel opstellen.','Je kunt omrekenen tussen x en y en poolcoördinaten.'],
+  opRij:`<table><thead><tr><th>wat</th><th>zo</th></tr></thead><tbody><tr><td>vector AB</td><td>B − A</td></tr><tr><td>lengte van (x, y)</td><td>√(x² + y²)</td></tr><tr><td>ontbinden</td><td>x = r · cos φ, y = r · sin φ</td></tr><tr><td>inproduct</td><td>a₁ · b₁ + a₂ · b₂</td></tr><tr><td>hoek</td><td>cos = inproduct : (|a| · |b|)</td></tr><tr><td>loodrecht op (p, q)</td><td>(q, −p)</td></tr><tr><td>afstand tot px + qy = c</td><td>|p · x + q · y − c| : √(p² + q²)</td></tr><tr><td>cirkel</td><td>(x − a)² + (y − b)² = r²</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>

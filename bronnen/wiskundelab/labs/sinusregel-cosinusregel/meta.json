@@ -1,0 +1,9 @@
+{
+ "titel": "Sinusregel en cosinusregel",
+ "paginatitel": "Sinusregel en cosinusregel – elke driehoek",
+ "ondertitel": "rekenen in elke driehoek",
+ "beschrijving": "Bereken zijden, hoeken en de oppervlakte van elke driehoek met de sinusregel en de cosinusregel. Ook met hoogtes en koersen.",
+ "beeldnaam": "De driehoek",
+ "delen": ["meetvlak"],
+ "scripts": ["uitlegbeeld.js"]
+}

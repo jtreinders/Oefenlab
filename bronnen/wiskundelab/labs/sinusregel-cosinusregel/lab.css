@@ -1,0 +1,5 @@
+.m-klein{font-size:17px;fill:var(--ink)}
+.m-toren{fill:#d5dbe5;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.m-water{fill:#cfe3f7}
+.m-vlaklicht{fill:var(--wash);fill-opacity:.6}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}

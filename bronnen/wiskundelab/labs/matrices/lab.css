@@ -1,0 +1,9 @@
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.x-g{fill:var(--ink);font-variant-numeric:tabular-nums}.x-v{fill:var(--green);font-weight:700}.x-b{fill:#8a4a06;font-weight:700}.x-z{fill:var(--muted)}
+.x-haak{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.x-vv{fill:var(--wash)}.x-vb{fill:#f4b03c;fill-opacity:.3}
+.x-tl{font-size:19px;fill:var(--muted)}
+.mtx{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;padding:0 .4em;margin:0 .15em;border:solid currentColor;border-width:0 2px;background:linear-gradient(currentColor,currentColor) 0 0/6px 2px,linear-gradient(currentColor,currentColor) 0 100%/6px 2px,linear-gradient(currentColor,currentColor) 100% 0/6px 2px,linear-gradient(currentColor,currentColor) 100% 100%/6px 2px;background-repeat:no-repeat;column-gap:.8em;font-variant-numeric:tabular-nums}
+.vlakrooster{stroke:#b9c6e6;stroke-width:1.5}
+.m-gebied{fill:#f4b03c;fill-opacity:.35;stroke:none}.m-gebied2{fill:#b3261e;fill-opacity:.2;stroke:none}
+.m-fig{fill:var(--green);fill-opacity:.35;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round}.m-fig0{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
