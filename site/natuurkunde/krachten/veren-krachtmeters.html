@@ -280,6 +280,9 @@ function kmeter(x,yTop,R,d,v,last){
   var t='<circle class="lijn" cx="'+x+'" cy="'+(yTop-12)+'" r="8"/>'+L4(x,yTop-4,x,yTop)+'<rect class="f-rood rand" x="'+(x-15)+'" y="'+yTop+'" width="30" height="340" rx="6" stroke="#6e2d27" stroke-width="1.2"/><path d="M'+(x-12)+' '+(yTop+10)+'V'+(yTop+330)+'" fill="none" stroke="#fff" opacity=".37" stroke-width="1.5"/><rect class="f-canvas rand" x="'+(x-9)+'" y="'+(yTop+12)+'" width="18" height="316" rx="2"/>',k;
   for(k=0;k<=50;k++){var y=yTop+20+k*6;t+=L4(x-9,y,x-9+(k%5===0?14:7),y,'dun');if(k%5===0)t+=T(x+20,y+4,nl(k*d),'t-klein')}
   if(v!=null){var yw=yTop+20+v/d*6;t+=L4(x-11,yw,x+9,yw,'wijzer')+'<path d="M'+(x-11)+' '+yw+'l-8 -5v10z" style="fill:var(--rood)"/>'}
+  // de spiraalveer: boven vast, onderaan de wijzer; de haak hangt aan dezelfde veer
+  if(v!=null){var n=12,y0=yTop+12,y1=yTop+20+v/d*6,dv='M'+(x+4)+' '+y0,i;for(i=1;i<n*2;i++)dv+='L'+(x+4+(i%2?4:-4))+' '+r1(y0+(y1-y0)*i/(n*2));
+    t+='<path class="lijn" style="stroke-width:1.3;stroke:#8594a3" d="'+dv+'L'+(x+4)+' '+r1(y1)+'"/><path class="dun" d="M'+(x+4)+' '+r1(y1)+'V'+(yTop+328)+'"/>'}
   t+=L4(x,yTop+340,x,yTop+356)+'<path class="lijn" d="M'+x+' '+(yTop+356)+'q0 10 -8 10"/>';
   if(last)t+=L4(x,yTop+364,x,yTop+372)+last(x,yTop+372);
   return t+T(x,yTop-26,'bereik '+nl(R)+' N','t-klein','middle')}

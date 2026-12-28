@@ -14386,6 +14386,26 @@
     ]
   },
   {
+    "id": "simulaties-natuurkunde-werking-zichtbaar-3",
+    "publicatiedatum": null,
+    "titel": "Meer natuurkunde in beweging",
+    "omschrijving": "In Energiebanden, Relativiteit, Dichtheid, Schakelingen, Lenzen en Gravitatie zie je nu beter wat er gebeurt. Een deeltje versnelt zichtbaar in de spleet van een versneller, en in de krachtmeter zie je de veer uitrekken.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Hulpknoppen in de uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2655
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html",
+      "natuurkunde/kern-deeltjesprocessen/index.html"
+    ]
+  },
+  {
     "id": "natuurkunde-drie-oefentoetsen",
     "publicatiedatum": null,
     "titel": "Drie nieuwe oefentoetsen bij natuurkunde",

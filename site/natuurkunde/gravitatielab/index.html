@@ -441,6 +441,10 @@ function tekenSlinger() {
   if (zon && PIJLEN) pijl(X(q.x), Y(q.y) - rpx - 6, X(q.x) - 38, Y(q.y) - rpx - 6, K.soft, 'v<sub>J</sub>', 2.5);
   const p = pos(i), v = Math.hypot(p.vx, p.vy);
   if (PIJLEN) pijl(X(p.x), Y(p.y), X(p.x) + p.vx / 3e4 * 70, Y(p.y) - p.vy / 3e4 * 70, K.v, 'v');
+  // Fg op de sonde: naar het midden van Jupiter, lengte evenredig met 1/r². Bij de kleinste afstand 90 px.
+  const rx = q.x - p.x, ry = q.y - p.y, r2 = rx * rx + ry * ry, r1 = Math.sqrt(r2), Fkg = M.gm(b) / r2, FL = 90 * D.rp * D.rp / r2;
+  if (PIJLEN && FL >= 2) pijl(X(p.x), Y(p.y), X(p.x) + rx / r1 * FL, Y(p.y) - ry / r1 * FL, K.vak, FL > 12 ? 'F<sub>g</sub>' : '');
+  tekst(`F<sub>g</sub> = ${fmt(Fkg, 2)} N per kg`, W - 10, 40, { uitlijn: 'right', grootte: 13, kleur: K.vak });
   tekenSatelliet(ctx, X(p.x), Y(p.y), Math.atan2(Y(q.y) - Y(p.y), X(q.x) - X(p.x)), 0.9); tekst('sonde', X(p.x) + 8, Y(p.y) - 8, { grootte: 12, achter: true });
   tekst(zon ? 'Gezien vanaf de zon' : 'Gezien vanaf Jupiter', 10, 20, { grootte: 13, kleur: K.soft });
   tekst(`v = ${fmt(v / 1e3, 3)} km/s`, W - 10, 20, { uitlijn: 'right', kleur: K.v });
