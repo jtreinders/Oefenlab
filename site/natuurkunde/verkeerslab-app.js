@@ -194,7 +194,7 @@ function brake() {
   advance(now); if (!run) return; run.r = run.t - run.signalT; $('phase').textContent = 'Remweg'; $('brake').disabled = true; feedback('Reactie gemeten: <strong>' + fmt(run.r, 2) + ' s</strong>. Je remt nu af.');
 }
 function finish(blocked, t, v) {
-  const q = run; stopAnimation(); run = null; lock(false); $('brake').disabled = true; $('phase').textContent = blocked ? 'Beeld gestopt vóór de grens' : 'Stilstand'; $('signal').className = 'signal'; $('signal').textContent = blocked ? 'Onvoldoende stopruimte' : 'Stilstand';
+  const q = run; stopAnimation(); run = null; lock(false); $('brake').disabled = true; $('phase').textContent = blocked ? 'Beeld gestopt vóór de grens' : 'Stilstand'; window.OefenlabAfspeel?.klaar('#start'); $('signal').className = 'signal'; $('signal').textContent = blocked ? 'Onvoldoende stopruimte' : 'Stilstand';
   if (q.r === null) { feedback('<strong>Je bereikte de stopgrens vóór je reactie.</strong> Het beeld is vlak vóór de grens bevroren bij ' + fmt(v * 3.6) + ' km/h. De poging telt niet mee.', 'hint'); return; }
   const s = physics.summary(q.c.v, q.c.a, q.r); lastResult = {c: q.c, r: q.r, ...s, blocked, endTime: t, remainingSpeed: v, trace: []};
   for (let time = 0; time < t; time += .05) { const p = physics.at(q.c.v, q.c.a, q.r, time); lastResult.trace.push({t: time, x: p.x, v: p.v}); }
@@ -267,7 +267,7 @@ function animStop() { if (anim) { A().cancelFrame(anim.raf); anim = null; } $('p
 function animPauze() { if (!anim) return; anim.pauze = !anim.pauze; $('pause').textContent = anim.pauze ? 'Verder' : 'Pauze'; if (!anim.pauze) { anim.last = A().now(); anim.raf = A().frame(animStap); } }
 function animStart(o) { animStop(); cancel(); anim = {...o, t: 0, last: A().now(), pauze: false}; $('pause').disabled = false; $('start').disabled = true; if (REDUCED) { anim.t = anim.T; anim.teken(anim.t); animKlaar(); return; } anim.raf = A().frame(animStap); }
 function animStap(now) { if (!anim || anim.pauze) return; anim.t = Math.min(anim.T, anim.t + (now - anim.last) / 1000 * (anim.tempo || 1)); anim.last = now; anim.teken(anim.t); if (anim.t >= anim.T) { animKlaar(); return; } anim.raf = A().frame(animStap); }
-function animKlaar() { const k = anim?.klaar; animStop(); k && k(); }
+function animKlaar() { const k = anim?.klaar; animStop(); k && k(); window.OefenlabAfspeel?.klaar('#start'); }
 
 /* --- tweesecondenregel --- */
 function tweeTeken(t, v, d, slot) {

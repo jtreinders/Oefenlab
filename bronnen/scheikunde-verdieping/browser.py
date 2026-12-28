@@ -73,10 +73,10 @@ def beproef(page, lab):
         expect(page.locator("#beeld")).to_contain_text("Z-vorm")
     elif lab == "reacties":
         kies(page, "soort", "eliminatie")
-        page.get_by_role("button", name="Speel af").click()
+        page.get_by_role("button", name="Afspelen").click()
         expect(page.locator("#veld-fase")).to_have_value("100", timeout=6000)
         expect(page.locator("#meetwaarden")).to_contain_text("Producten")
-        page.get_by_role("button", name="Opnieuw").click()
+        page.get_by_role("button", name="Opnieuw", exact=True).click()
         expect(page.locator("#veld-fase")).to_have_value("0")
     elif lab == "polymeren":
         kies(page, "m", "rubber")

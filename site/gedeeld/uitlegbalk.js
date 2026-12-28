@@ -6,6 +6,7 @@
       Een lab hoeft daar niets voor te doen: een teller "Stap 1 van 7" (.wprog) en een knop "Volgende →" (#wvol) zijn genoeg.
       Een oude eigen knop (#wspeel, "Speel alles af") verdwijnt uit beeld. In een nieuw lab zet je er geen meer.
       Duurt een stap langer dan het lezen van de tekst, zet dan data-duur="12" (seconden) op het blok van de stap.
+      Heeft een lab geen knop Vorige, zet dan data-naar-begin op de knop die naar stap 1 gaat.
       Hoort een teller niet bij de uitleg, zet dan data-geen-uitlegbalk op het blok eromheen.
 
    2. Onderdeel kiezen. Heeft de uitleg meer onderdelen, dan kies je die overal met een menu met pijlen:
@@ -45,7 +46,7 @@
   const TEL = /^\s*(?:stap|voorbeeld|les)\s+(\d+)\s*(?:van|\/)\s*(\d+)/i;
   const VOLG = /^volgende?( stap| voorbeeld)?\s*[→▶]?$/i, VORIG = /^[←◀]?\s*vorige?( stap| voorbeeld)?$/i;
   const OUD = /^\W*(speel (alles|alle stappen|stappen|de stappen|(de )?uitleg|de hele uitleg|de(ze| hele) reeks) af|speel (de )?uitleg|speel alles opnieuw af)$/i;
-  const spelers = new Map();       // sleutel van de knop Volgende -> {stand, over, klok, knop, volg, blok}
+  const spelers = new Map();       // volgnummer op de pagina -> {stand, over, klok, knop, volg, blok}
   const kaalTekst = b => (b.textContent || '').replace(/\s+/g, ' ').trim();
 
   /* De teller: "Stap 1 van 7", of anders de stipjes. */
@@ -69,17 +70,20 @@
   const inUitleg = e => !!e.closest('.walk') || [...document.querySelectorAll('[role=tab],nav button,.tabs button')].some(t => /^uitleg$/i.test(kaalTekst(t)) && (t.getAttribute('aria-selected') === 'true' || t.getAttribute('aria-pressed') === 'true' || t.hasAttribute('aria-current') || t.classList.contains('actief') || t.classList.contains('active') || t.classList.contains('on')));
 
   function zoekSpelers() {
-    const gevonden = [];
-    for (const v of document.querySelectorAll('button')) {
-      if (!(v.id === 'wvol' || VOLG.test(kaalTekst(v))) || v.closest('[data-geen-uitlegbalk],.uhulp,.ol-onderdeelrij,dialog') || v.dataset.ffNext != null || !zichtbaar(v)) continue;
+    const gevonden = [], mag = v => !v.closest('[data-geen-uitlegbalk],.uhulp,.ol-onderdeelrij,.bar,.dbar,.ff-content,dialog') && zichtbaar(v);
+    const proef = (v, volg) => {
       let blok = v.parentElement, t = null;
       for (let k = 0; k < 6 && blok && blok !== document.body; k++, blok = blok.parentElement) { t = teller(blok); if (t) break; if (blok.matches('.card,.ol-card,section,article')) break; }
-      if (!t || t.van < 2 || gevonden.some(g => g.t.el === t.el) || !inUitleg(v)) continue;
+      if (!t || t.van < 2 || gevonden.some(g => g.t.el === t.el) || !inUitleg(v)) return;
       const kaart = v.closest('.walk') || v.closest('.card,.ol-card,section,article') || blok;
-      gevonden.push({ volg: v, blok: kaart.contains(t.el) ? kaart : blok, klein: blok, t });
-    }
+      gevonden.push({ anker: v, volg, blok: kaart.contains(t.el) ? kaart : blok, klein: blok, t });
+    };
+    const alle = [...document.querySelectorAll('button')];
+    alle.forEach(v => { if ((v.id === 'wvol' || VOLG.test(kaalTekst(v))) && mag(v)) proef(v, v); });
+    /* Op de laatste stap heet Volgende soms anders of is hij weg. Dan wijst Vorige de weg. */
+    alle.forEach(v => { if ((v.id === 'wvor' || VORIG.test(kaalTekst(v))) && mag(v)) proef(v, null); });
     /* Meer uitlegblokken in één kaart: elk blok houdt zijn eigen knop. */
-    gevonden.forEach(g => { if (gevonden.some(h => h !== g && g.blok.contains(h.volg))) g.apart = true; });
+    gevonden.forEach(g => { if (gevonden.some(h => h !== g && g.blok.contains(h.anker))) g.apart = true; });
     gevonden.forEach(g => { if (g.apart) g.blok = g.klein; });
     return gevonden;
   }
@@ -94,21 +98,22 @@
 
   /* Zo lang blijft een stap staan: genoeg om de tekst te lezen en het beeld te bekijken. */
   function duur(s) {
-    const eigen = s.blok.querySelector('[data-duur]'); if (eigen && +eigen.dataset.duur) return +eigen.dataset.duur * 1000;
+    const eigen = s.blok.querySelector('[data-duur]'); const min = eigen && +eigen.dataset.duur * 1000 || 6000;
     let n = 0; const vak = s.blok.querySelector('.wstep') || s.blok;
     for (const e of vak.querySelectorAll('p,h3,li')) if (!e.closest('.uhulp,[hidden],.ol-onderdeel,details:not([open])')) n += e.textContent.length;
-    return Math.min(25000, Math.max(6000, 5000 + 45 * n));
+    return Math.max(min, Math.min(25000, 5000 + 45 * n));
   }
   const klokStil = () => document.hidden || !!window.OefenlabAnimatie?.paused;
   function loop(s) {
     clearInterval(s.klok); let vorig = performance.now();
     s.klok = setInterval(() => {
       const nu = performance.now(), dt = nu - vorig; vorig = nu;
-      if (!zichtbaar(s.volg) || !s.knop?.isConnected) { bij(); if (!zichtbaar(s.volg)) return zet(s, 'begin'); }
+      if (!zichtbaar(s.knop) || s.volg && !zichtbaar(s.volg)) { bij(); if (!zichtbaar(s.knop)) return zet(s, 'begin'); }
       if (klokStil()) return;
       s.over -= dt; if (s.over > 0) return;
       const t = teller(s.blok); if (!t) return zet(s, 'begin');
       if (t.n >= t.van) return zet(s, 'klaar');
+      if (!s.volg || s.volg.disabled) return zet(s, 'wacht');       // eerst moet de leerling zelf iets doen
       zelf(s, () => s.volg.click()); s.over = duur(s);
     }, 100);
   }
@@ -120,6 +125,7 @@
     if (scrollY !== y || scrollX !== x) scrollTo({ left: x, top: y, behavior: 'instant' });
   }
   function naarBegin(s) {
+    const begin = s.blok.querySelector('[data-naar-begin]'); if (begin) { begin.click(); bij(); return; }
     const stip = s.blok.querySelector('.wdots button');
     for (let k = 0; k < 60; k++) {
       const t = teller(s.blok); if (!t || t.n <= 1) return;
@@ -141,11 +147,11 @@
     try {
       const lijst = zoekSpelers();
       lijst.forEach((g, i) => {
-        const sl = (g.volg.id || g.volg.className) + '/' + i; let s = spelers.get(sl);
+        const sl = i; let s = spelers.get(sl);
         if (!s) spelers.set(sl, s = { stand: 'begin', over: 0, klok: null });
         s.volg = g.volg; s.blok = g.blok;
         /* Een oude eigen knop van het lab blijft bestaan (het lab zet er soms nog tekst op), maar is niet meer te zien. */
-        const oud = [...g.blok.querySelectorAll('button')].filter(b => !b.closest('.uhulp') && !b.classList.contains('ol-alles') && (OUD.test(kaalTekst(b)) || b.id === 'wspeel' || b.id === 'walles' || b.id === 'wplay'));
+        const oud = [...g.blok.querySelectorAll('button')].filter(b => !b.closest('.uhulp') && !b.classList.contains('ol-alles') && (OUD.test(kaalTekst(b)) || b.id === 'wspeel' || b.id === 'wplay'));
         if (oud.some(b => b.hidden)) return;       // het lab verbergt hem bewust
         oud.forEach(x => x.classList.add('ol-oud-afspelen'));
         let rij = g.t.el.parentElement;
@@ -199,7 +205,7 @@
   let pijl = null;      // na een klik op een pijl blijft de focus daar, ook als het lab alles opnieuw tekent
   function maakMenu(sel) {
     if (sel.closest('.ol-onderdeelrij')) { stel(sel); return; }
-    if (sel.closest('[data-geen-uitlegbalk]')) return;
+    if (sel.closest('[data-geen-uitlegbalk],#setup')) return;
     const oudvak = sel.closest('.pick');
     if (oudvak && oudvak.querySelectorAll('button').length > 1) { sel.parentElement.classList.add('ol-pijlenrij'); return; }   // heeft al een menu met pijlen
     const naam = sel.dataset.onderdeel || 'onderdeel', meer = sel.dataset.meervoud || (naam === 'onderdeel' ? 'onderdelen' : naam + 'en');

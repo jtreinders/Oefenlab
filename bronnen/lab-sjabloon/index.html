@@ -71,7 +71,7 @@ function legenda(){
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 document.querySelectorAll('.hseg button').forEach(b=>b.onclick=()=>{zetHModus(b.dataset.h);
   document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));legenda();});
-$('#pauze').onclick=()=>{const aan=!vat.gepauzeerd();vat.pauzeer(aan);$('#pauze').setAttribute('aria-pressed',String(aan));$('#pauze').textContent=aan?'Verder':'Pauzeren';};
+$('#pauze').onclick=()=>{const aan=!vat.gepauzeerd();vat.pauzeer(aan);$('#pauze').setAttribute('aria-pressed',String(aan));$('#pauze').textContent=aan?'Afspelen':'Pauzeren';};
 const leeg={hz:0,z:0,h:0,oh:0,cl:0,na:0};
 const zet=(hz,z,soort,extra={})=>vat.sync({...leeg,hz,z,...extra},soort);
 
@@ -240,24 +240,21 @@ UitlegHulp.animaties['sj-vangen']={duur:7000,fasen:3,naam:'Een vanger met een le
     <text x="180" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#16233b">${vast?'volle hand: HZ':'lege hand: Z⁻'}</text></svg>`,
     tekst:vast?'Gevangen! Van Z⁻ met H⁺ is HZ geworden.':u>0?'De bal H⁺ vliegt naar de lege hand.':'Z⁻ staat klaar met een lege hand. De bal is H⁺.'};}};
 
-let W=0,speel=null;
+let W=0;   // Alle uitleg afspelen komt uit gedeeld/uitlegbalk.js
 function renderUitleg(){
   const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     ${UitlegHulp.html(w.id,HULP,{titel:w.t,laatste:W===WALK.length-1})}
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
     <section class="card"><h2>Samengevat</h2><div class="decide"><div class="a"><b>Zuur erbij</b><br>H⁺ + Z⁻ → HZ</div><div class="b"><b>Base erbij</b><br>OH⁻ + HZ → Z⁻ + H₂O</div></div></section>`;
-  const ga=i=>{clearTimeout(speel);W=i;const x=WALK[W];
+  const ga=i=>{W=i;const x=WALK[W];
     if(x.soort){zet(x.soort==='zuur'?5:6,x.soort==='zuur'?5:4);setTimeout(()=>zet(x.s[0],x.s[1],x.soort),300);}else zet(x.s[0],x.s[1]);
     caption(x.t,x.p);renderUitleg();};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},3500);}};door();};
   UitlegHulp.koppel({gaNaar:id=>{const i=WALK.findIndex(x=>x.id===id);if(i>=0)ga(i);}});
-  /* Hulp openen stopt het afspelen, anders bladert de uitleg weg onder het lezen. */
-  $('#left').querySelectorAll('.uh-knop').forEach(b=>b.addEventListener('click',()=>clearTimeout(speel)));
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,.uhulp'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
@@ -266,5 +263,8 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 const terug=UitlegHulp.hervat();if(terug){W=Math.max(0,WALK.findIndex(x=>x.id===terug));TAB='uitleg';}
 legenda();render();
 </script>
+<!-- In een echt lab laadt ../terug.js deze twee. -->
+<script src="../../site/gedeeld/afspeelknop.js" defer></script>
+<script src="../../site/gedeeld/uitlegbalk.js" defer></script>
 </body>
 </html>

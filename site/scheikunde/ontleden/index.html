@@ -195,7 +195,7 @@ function tekenDeeltjes(){
   caption(esc(r.vgl),esc(r.naam+(r.model?'. '+r.model:'')));
 }
 function speelDeeltjes(){stopDeeltjes();if(B.gepauzeerd)$('#pauze').click();const el=$('#dsvg');if(!el)return;
-  stopDeeltjes=speelReactie(el,scene(B.reactie),{klaar(){B.t=1;$('#beeld').querySelectorAll('[data-d=voor],[data-d=na]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d==='na')));}});}
+  stopDeeltjes=speelReactie(el,scene(B.reactie),{klaar(){B.t=1;$('#beeld').querySelectorAll('[data-d=voor],[data-d=na]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d==='na')));window.OefenlabAfspeel?.klaar(`[data-deeltjes="${B.reactie}"]`);}});}
 function toonDeeltjes(id,speel=true){if(!K.reactie(id))return;B.modus='deeltjes';B.reactie=id;B.t=0;tekenBeeld();
   if(matchMedia('(max-width:880px)').matches)$('.viewer-card').scrollIntoView({block:'start',behavior:'smooth'});if(speel)speelDeeltjes();}
 const deeltjesKnop=id=>id&&K.reactie(id)?`<button type="button" class="btn sec deeltjesknop" data-deeltjes="${id}">▶ Bekijk de deeltjes</button>`:'';

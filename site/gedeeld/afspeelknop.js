@@ -12,6 +12,7 @@
    Weet het lab het beter, dan kan het de stand zelf doorgeven:
      knop.dataset.afspeel = 'speel' | 'pauze' | 'opnieuw';   // een vaste stand; dit bestand laat de knop dan met rust
      knop.dataset.afspeel = 'uit';                           // dit is geen afspeelknop
+     window.OefenlabAfspeel?.klaar('#start');                // de animatie bij deze knop is afgelopen: ↻
 
    Bij 'minder beweging' en in spellen (zonder terug.js) verandert er niets. */
 (function () {
@@ -20,6 +21,7 @@
   const svg = p => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">' + p + '</svg>') + '")';
   const stijl = document.createElement('style');
   stijl.textContent = `[data-afspeel-teken]::before{content:"";display:inline-block;flex:none;width:.95em;height:.95em;margin-right:.45em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--afspeel-teken) center/contain no-repeat;mask:var(--afspeel-teken) center/contain no-repeat}
+[data-afspeel-weg]{display:none!important}
 [data-afspeel-teken][data-afspeel-kaal]::before{margin-right:0}
 [data-afspeel-teken="speel"]{--afspeel-teken:${svg('<path d="M3 1.5v13l11-6.5z"/>')}}
 [data-afspeel-teken="pauze"]{--afspeel-teken:${svg('<path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/>')}}
@@ -32,7 +34,7 @@
   const OPNIEUW = /^(opnieuw afspelen|speel opnieuw( af)?|speel nog een keer af|speel de uitleg opnieuw af)$/i;
   const SPEEL = /^(afspelen|speel af|speel .+ af|alle uitleg afspelen)$/i;
   const NIEUW = 'Opnieuw afspelen';
-  const ALGEMEEN = /^(opnieuw afspelen$|afspelen$|speel |bekijk )/i;       // 'Verwarm' of 'Start rit' houdt na afloop zijn eigen woord: ↻ Verwarm
+  const ALGEMEEN = /^(opnieuw afspelen$|afspelen$|speel |bekijk |alle uitleg )/i;       // 'Verwarm' of 'Start rit' houdt na afloop zijn eigen woord: ↻ Verwarm
   const standen = new Map();          // sleutel van de knop -> {stand, tijd}
   let gedaan = -1e9;                  // laatste moment waarop de leerling zelf iets deed
   const nu = () => Date.now();
@@ -87,9 +89,51 @@
     if (!g.tekst) b.setAttribute('aria-label', stand === 'opnieuw' ? NIEUW : stand === 'pauze' ? 'Pauzeren' : (/pauze|opnieuw/i.test(b.getAttribute('aria-label') || '') || !b.getAttribute('aria-label')) ? 'Afspelen' : b.getAttribute('aria-label'));
   }
 
+  /* Het lab meldt zelf dat een animatie is afgelopen, voor een startknop die onderweg niet op 'Pauzeren' springt. */
+  function klaar(kiezer) {
+    (typeof kiezer === 'string' ? document.querySelectorAll(kiezer) : [kiezer]).forEach(b => {
+      if (b.tagName !== 'BUTTON' || b.firstElementChild || b.dataset.afspeel) return;
+      if (b._afspeelGewoon == null || b.dataset.afspeelTeken !== 'opnieuw') b._afspeelGewoon = b.textContent.replace(TEKEN, '').trim();
+      b._afspeelBron = b.textContent; b._afspeelKlaar = true;
+      standen.set(sleutel(b), { stand: 'opnieuw', tijd: nu() });
+      toon(b, 'opnieuw', PAUZE.test(b._afspeelGewoon) || ALGEMEEN.test(b._afspeelGewoon) ? NIEUW : b._afspeelGewoon);
+    });
+  }
+  function nietMeerKlaar(b) {
+    b._afspeelKlaar = false; const pauze = PAUZE.test(b._afspeelGewoon);
+    standen.set(sleutel(b), { stand: pauze ? 'pauze' : 'speel', tijd: nu() }); toon(b, pauze ? 'pauze' : 'speel', b._afspeelGewoon);
+  }
+
+  /* Pauzeren en Opnieuw naast elkaar: beweegt het beeld 3 seconden niet meer, dan is de animatie afgelopen.
+     De twee knoppen worden dan één knop, ↻ Opnieuw afspelen, die doet wat Opnieuw deed. */
+  const doek = document.createElement('canvas'); doek.width = 160; doek.height = 90;
+  const stift = doek.getContext('2d', { willReadFrequently: true });
+  let beeld = null, bewoog = false, stil = 0;
+  function foto(b) {
+    let vak = b.parentElement; while (vak && !vak.querySelector('svg,canvas')) vak = vak.parentElement;
+    if (!vak || vak.querySelector('animate,animateTransform,animateMotion,video') || (vak.getAnimations?.({ subtree: true }) || []).some(a => a.playState === 'running')) return Math.random();
+    let t = '';
+    vak.querySelectorAll('svg').forEach(e => { t += e.outerHTML; });
+    try { vak.querySelectorAll('canvas').forEach(c => { if (!c.width || !c.height) return; stift.clearRect(0, 0, 160, 90); stift.drawImage(c, 0, 0, 160, 90); t += stift.getImageData(0, 0, 160, 90).data.join(); }); } catch (e) { return Math.random(); }
+    return t;
+  }
+  function weerSpelen(b) { b._afspeelHerstart?.removeAttribute('data-afspeel-weg'); b._afspeelHerstart = null; bewoog = false; stil = 0; nietMeerKlaar(b); }
+  setInterval(() => {
+    if (document.hidden) return;
+    const b = [...document.querySelectorAll('button[data-afspeel-teken]')].find(x => !x.disabled && !x.dataset.afspeel && x.getClientRects().length && (x._afspeelHerstart || x.dataset.afspeelTeken === 'pauze' && PAUZE.test(x.textContent.trim()) && broer(x)));
+    if (!b) { beeld = null; bewoog = false; stil = 0; return; }
+    const nieuw = foto(b);
+    if (beeld !== null && nieuw !== beeld) { bewoog = true; stil = 0; if (b._afspeelHerstart) weerSpelen(b); } else stil++;
+    beeld = nieuw;
+    if (bewoog && stil >= 5 && !b._afspeelHerstart) { const o = broer(b); klaar(b); b._afspeelHerstart = o; o.setAttribute('data-afspeel-weg', ''); }
+  }, 600);
+  const broer = b => [...b.parentElement.children].find(x => x.tagName === 'BUTTON' && x !== b && !x.disabled && x.dataset.afspeelTeken === 'opnieuw' && !x._afspeelKlaar);
+
   /* De leerling doet iets. Verandert hij een instelling of kiest hij iets anders, dan is 'opnieuw' niet meer waar. */
   function terugNaarSpeel(behalve) {
     document.querySelectorAll('button[data-afspeel-teken="opnieuw"]').forEach(b => {
+      if (b._afspeelHerstart) { weerSpelen(b); return; }
+      if (b._afspeelKlaar) { nietMeerKlaar(b); return; }
       if (b === behalve || b._afspeelGewoon == null || b.dataset.afspeel || OPNIEUW.test(b._afspeelBron.replace(TEKEN, '').trim())) return;
       standen.set(sleutel(b), { stand: 'speel', tijd: nu() });
       toon(b, 'speel', b._afspeelGewoon);
@@ -98,6 +142,8 @@
   }
   for (const s of ['pointerdown', 'keydown', 'click', 'input', 'change']) addEventListener(s, e => {
     gedaan = nu();
+    const zelf = s === 'click' && e.target.closest?.('button'); if (zelf?._afspeelKlaar && !zelf._afspeelHerstart) document.querySelectorAll('button[data-afspeel-teken="opnieuw"]').forEach(b => b._afspeelKlaar && nietMeerKlaar(b));
+    if (zelf?._afspeelHerstart) { const o = zelf._afspeelHerstart; e.stopImmediatePropagation(); weerSpelen(zelf); o.click(); return; }
     if (s === 'input' || s === 'change') terugNaarSpeel();
     else if (s === 'click') { const b = e.target.closest?.('button,[role=tab]'); if (b && !b.closest('.uhulp') && !b.dataset.afspeelTeken) terugNaarSpeel(b); }
   }, { capture: true, passive: true });
@@ -115,5 +161,5 @@
   document.querySelectorAll('button').forEach(werk);
   // Tweede ronde: 'Opnieuw' staat soms vóór de pauzeknop in de pagina.
   document.querySelectorAll('button').forEach(werk);
-  window.OefenlabAfspeel = { werk };
+  window.OefenlabAfspeel = { werk, klaar };
 })();

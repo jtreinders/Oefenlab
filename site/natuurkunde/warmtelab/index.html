@@ -552,7 +552,7 @@ function renderVrij(){
   L.querySelectorAll('[data-iso]').forEach(b=>b.onclick=()=>{V.iso={...V.iso,[b.dataset.iso]:!V.iso[b.dataset.iso]};renderVrij();});
   L.querySelectorAll('[data-blok]').forEach(b=>b.onclick=()=>{V.blok=b.dataset.blok;renderVrij();});
   L.querySelectorAll('[data-wand]').forEach(b=>b.onclick=()=>{V.wand=b.dataset.wand;V.dmm=V.wand==='glas'?4:V.wand==='baksteen'?250:80;V.A=V.wand==='glas'?2:V.wand==='baksteen'?10:4;renderVrij();});
-  if($('#speel'))$('#speel').onclick=()=>{if(s.id==='mengen'&&B.f>=1)B.f=0;B.speelt=!B.speelt;if(MINDER||PAUZE){/* zonder beweging: meteen naar het eind */
+  if($('#speel'))$('#speel').onclick=()=>{if(!B.speelt){if(s.id==='mengen'&&B.f>=1)B.f=0;if(s.id==='opwarmen'&&B.t>=(B.tmax||300))B.t=0;if(s.id==='smelten'&&B.tEind&&B.tijd>=B.tEind)B.tijd=0;}B.speelt=!B.speelt;if(MINDER||PAUZE){/* zonder beweging: meteen naar het eind */
       if(s.id==='opwarmen')B.t=B.tmax||300;if(s.id==='mengen')B.f=1;if(s.id==='smelten')B.tijd+=B.m*400;B.speelt=false;}vrijBij(false);speelKnop();};
   if($('#reset'))$('#reset').onclick=()=>{if(s.id==='uitzetten'){V.Tu=V.Tbi=20;renderVrij();$('#reset').focus();}else start();};
   $('#leguit').onclick=()=>{V.legUit=!V.legUit;$('#vuitleg').hidden=!V.legUit;vrijBij(false);};

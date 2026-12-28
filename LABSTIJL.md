@@ -31,7 +31,7 @@ Bij twijfel over **stijl**: open het sjabloon of Buffers. Bij twijfel over **did
    (8 foutloos = beheerst) of 6 vragen (5 foutloos) bij kortere onderdelen. De hulp past zich aan: goed gaat → minder hulp, fout → weer meer hulp.
 5. **Elke vraag in stappen**, met per stap een nummerbol, een korte instructie en een hint.
 6. **Vrij proberen = geen score.** Een opvallende keuzelijst ("Kies een stof"), zelf bouwen, eerst voorspellen.
-7. **Uitleg = Stap voor stap.** Een paar voorbeelden, stipjes voor de voortgang, Vorige/Volgende/Speel alles af.
+7. **Uitleg = Stap voor stap.** Een paar voorbeelden, stipjes voor de voortgang, *Alle uitleg afspelen*, Vorige/Volgende.
    Het beeld rechts loopt mee.
 8. **Het beeld laat het mechanisme zien**, niet alleen de uitkomst: atomen hergroeperen, een H⁺ springt over,
    een geel kringetje waar iets reageert. Altijd pauzeerbaar; met "minder beweging" staat het stil.
@@ -161,7 +161,7 @@ Regels:
 | Legenda | `.legend` / `.plegend` + `.dot`/`.pk` | Gekleurde bolletjes met een woord. Klein, onder het beeld. |
 | Bijschrift | `.caption` | Onder de stippellijn: de formule groot en vet, daaronder 1–2 zinnen in actiekleur die zeggen wat je ziet. |
 | Lege staat beeld | `.stage-msg` | Grote lichte **?** met "Hier verschijnen de deeltjes" of "Kies deeltjes. Ze verschijnen hier." |
-| Stap voor stap | `.walk` | Kaart met actiekleur-rand: voorbeeldchips (`.wex`), "Stap 1 van 6" + stipjes (`.wdots`, klikbaar), wash-vlak met de stap (`.wstep`), knoppen ← Vorige · **Volgende →** · ▶ Speel alles af. |
+| Stap voor stap | `.walk` | Kaart met actiekleur-rand: voorbeeldchips (`.wex`), "Stap 1 van 6" + stipjes (`.wdots`, klikbaar), wash-vlak met de stap (`.wstep`), knoppen ← Vorige · **Volgende →**. Rechts van "Stap 1 van 6" staat vanzelf ▶ *Alle uitleg afspelen* (§7). |
 | Beslisschema | `.decide` | Twee vlakken naast elkaar in metaal-blauw en niet-metaal-geel: "Metaal + niet-metaal → ionen → zout" tegenover "Alleen niet-metalen → moleculen". |
 | Tabel | `.uitleg table` | Kop in kleine hoofdletters, grijs; lijnen alleen onder de rijen. |
 | ?-knopje | `.kop` + `details.info` | **Verplicht patroon.** Rond vraagteken naast een kop; klapt een wash-vlak met extra uitleg open. Voor tekst die niet iedereen nodig heeft. Het mag nooit een antwoord verklappen. |
@@ -225,14 +225,24 @@ Eén lab per onderwerp. Splits alleen als minder dan de helft van de uitleg gede
 - Een **tabel die meetelt** (atoomsoort · vóór · na · ✓/✗) of een lading die naar 0 moet.
 - Hulpknoppen: *Geef een tip*, *Alle getallen op 1*, *Maak de reactie kloppend*.
 - **Voorspel eerst** voordat een animatie afspeelt (Reactielab): drie of vier keuzes, plus *Sla over en speel af*. Voorspellen is nooit verplicht.
-- Bij labs met meerdere onderdelen (Stoffenlab): keuzelijst *Onderdeel* rechtsboven in de kaart, onderaan *Uitleg* en *Oefenen*, en ← vorige / volgende → onderdeel.
+- Bij labs met meerdere onderdelen: het menu met pijlen uit §7 (*Kies een onderdeel*), onderaan *Uitleg* en *Oefenen*, en ← vorige / volgende → onderdeel.
 - Bij labs met meerdere weergaven (Buffers): één segmentknop in de beeldkaart (*Deeltjes · Grafieken · Berekening · Structuur*). Instellingen blijven staan als je wisselt.
 
 ## 7. Uitleg
 
 - **Stap voor stap** bovenaan (`.walk`): 2–3 voorbeelden als chips + "Andere … kiezen".
   "Stap 1 van 6" met klikbare stipjes. Elke stap: genummerde titel, 2–3 korte zinnen, vetgedrukte kernwoorden.
-  Knoppen ← Vorige · **Volgende →** · ▶ *Speel alles af*. Pijltjestoetsen werken ook.
+  Knoppen ← Vorige · **Volgende →**. Pijltjestoetsen werken ook.
+- **Alle uitleg afspelen (besluit JT 28-12-2026):** elke uitleg met twee of meer stappen heeft deze knop. Hij staat **boven, rechts naast "Stap 1 van 6"**
+  (op de telefoon eronder als er geen plek is), omlijnd in de vakkleur met ▶ ervoor. Niet gevuld en niet knipperend: *Volgende* blijft de hoofdknop.
+  - De knop speelt alle stappen van het gekozen onderdeel af: ▶ *Alle uitleg afspelen* → ‖ *Pauzeren* → ▶ *Verder afspelen* → ↻ *Opnieuw afspelen*.
+    Bladert de leerling zelf, opent hij hulp of zet hij het beeld stil, dan wacht de uitleg.
+  - Je bouwt hem niet zelf. `gedeeld/uitlegbalk.js` (via `terug.js`) zet hem neer zodra er een teller "Stap 1 van 6" (`.wprog`) en een knop *Volgende* zijn.
+    Elke stap blijft lang genoeg staan om de tekst te lezen. Duurt de animatie langer, zet dan `data-duur="12"` (seconden) op het blok van de stap.
+- **Onderdelen kiezen (besluit JT 28-12-2026):** heeft de uitleg meer onderdelen, dan kies je die altijd met **een menu met pijlen**, ook bij twee of drie:
+  *Kies een onderdeel (9 onderdelen)* met daaronder **← [menu] →**. Op de telefoon staan de pijlen onder het menu. Geen rij knoppen of tabbladen.
+  Schrijf alleen `<select data-onderdeel aria-label="Kies een onderdeel">`; kop, vak en pijlen komen uit `gedeeld/uitlegbalk.js`.
+  Voorbeelden *binnen* één uitleg (`.wex`) mogen knoppen blijven.
 - Het beeld rechts **loopt mee**: bovenin een korte titel van de stap, het beeld past zich per stap aan.
 - Daaronder naslagkaarten: stappenplan (genummerde lijst), beslisschema (`.decide`), tabellen, ionenlijst.
 - Voorbeelden in de tekst zijn klikbaar (`.see`) en tonen de stof in het beeld.
@@ -250,12 +260,12 @@ Onder de tekst van een uitlegstap staan, altijd op dezelfde plek en standaard di
 | **Leg me meer uit** | Alleen bij echte verdieping. | Het mechanisme, een verband met andere stof, een uitzondering of een toepassing. Meer moeilijke woorden is geen verdieping. Basisstof hoort in de gewone uitleg. |
 
 **Regels**
-- De hulp is vooraf geschreven en vrijwillig. **Er klapt nooit iets vanzelf open**, ook niet na een fout, na een tijd of bij *Speel alles af*. De site doet niet alsof ze meet of een leerling het begrijpt.
+- De hulp is vooraf geschreven en vrijwillig. **Er klapt nooit iets vanzelf open**, ook niet na een fout, na een tijd of bij *Alle uitleg afspelen*. De site doet niet alsof ze meet of een leerling het begrijpt.
 - Een stap zonder knop is goed. Geen lege knoppen, opvulteksten of standaardteksten. Leg de reden vast in het hulpbestand (`geen: '…'`).
 - **Verklap nooit het antwoord** van een oefen- of toetsvraag. Gebruik in voorbeelden eigen getallen en eigen zinnen.
 - Richtlijn: ongeveer 100 woorden per tekst, B1. Vraagt de stof om precieze vaktaal (bovenbouw vwo), gebruik die dan en leg haar uit. Vereenvoudig de inhoud niet.
 - **Eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026): spaarzaam.** *Ik snap het nog niet* alleen bij een echt struikelpunt, in ongeveer 50 woorden. *Leg me meer uit* alleen als er iets verrassends te vertellen is. Een stap die alleen iets benoemt, krijgt geen knop.
-- **Beeld en animatie:** zoek bij elke hulptekst of een beeld meer helpt dan woorden. Een animatie toont het echte mechanisme, start pas als de leerling de hulp opent, speelt één keer, heeft *Pauzeren* en *Opnieuw* en staat stil bij *minder beweging* (de leerling bladert dan zelf). Ze volgt §8 en de [simulatiestandaard](docs/SIMULATIESTANDAARD.md). Hergebruik eerst het beeld en de bouwstenen van het lab zelf.
+- **Beeld en animatie:** zoek bij elke hulptekst of een beeld meer helpt dan woorden. Een animatie toont het echte mechanisme, start pas als de leerling de hulp opent, speelt één keer, heeft één knop (*Pauzeren*, na afloop ↻ *Opnieuw afspelen*) en staat stil bij *minder beweging* (de leerling bladert dan zelf). Ze volgt §8 en de [simulatiestandaard](docs/SIMULATIESTANDAARD.md). Hergebruik eerst het beeld en de bouwstenen van het lab zelf.
 - **Woorden die een beeld oproepen (besluit JT 27-12-2026):** *"Als de woorden een beeld oproepen wil ik dat je probeert een animatie ervan toe te voegen."* Dit geldt ook voor simpele vergelijkingen en voorbeelden, zoals een krant die je verscheurt of een continent dat als een deken werkt, en onder beide knoppen. Zo'n animatie helpt de leerling de aandacht bij de tekst te houden. Teken wat er in de zin staat, in dezelfde volgorde en met dezelfde woorden, en laat zien waar de vergelijking voor staat (de deken is het continent). Lukt het niet of voegt het niets toe, laat haar dan weg en noem dat in de pull request.
 - **Voorkennis** (*Eerst iets herhalen?*): een link naar een eerdere stap of een bestaand lab, met één zin waarom dat helpt. De leerling komt terug bij de stap waar hij was.
 - **Vervolg:** bij de laatste stap *Waar kun je hierna verder mee?* met één tot drie links naar bestaande stof die er echt op aansluit. Is er niets passends, laat het blok weg. Geen "Uitbreiding volgt" en geen oproep om te mailen; ontbrekende onderwerpen gaan naar #2265.
@@ -299,12 +309,16 @@ Volg bij nieuwe of gewijzigde simulaties ook de [simulatiestandaard](docs/SIMULA
 - Een deeltje dat gaat reageren **vliegt gericht** naar zijn partner (~70 px/s). Nieuwe deeltjes komen **bovenin** binnen, alsof ze uit de buret of pipet vallen.
 - Waar iets reageert: een **geel kringetje** (`rgba(240,180,20)`) dat in ongeveer drie seconden vervaagt.
 - Reactie afspelen (Reactielab): atomen laten los en hergroeperen in ±2,6 s.
-- Stap-voor-stap-uitleg: het beeld wisselt per stap; *Speel alles af* loopt de stappen vanzelf door.
+- Stap-voor-stap-uitleg: het beeld wisselt per stap; *Alle uitleg afspelen* loopt de stappen vanzelf door.
   (Natuurkunde- en wiskunde-apps gebruiken daarvoor `gedeeld/uitleg-animatie.js`.)
 
 ### 8.4 Regels
 - **Elke animatie toont het mechanisme.** Geen decoratieve beweging, geen confetti.
-- **Pauze en opnieuw** via `gedeeld/animatie-bediening.js` (`<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage">`).
+- **Eén afspeelknop, overal gelijk (besluit JT 28-12-2026):** ▶ *Afspelen* als het beeld stilstaat, ‖ *Pauzeren* als het loopt en
+  **↻ *Opnieuw afspelen* als de animatie is afgelopen**. `gedeeld/afspeelknop.js` (via `terug.js`) zet het teken erbij en maakt de woorden gelijk; zet zelf alleen
+  'Afspelen' of 'Pauzeren' op de knop, zonder teken. Een startknop met een eigen woord (*Rij over de brug*) houdt dat woord en krijgt na afloop ↻.
+  Springt zo'n knop onderweg niet op 'Pauzeren', meld het einde dan met `window.OefenlabAfspeel?.klaar('#knop')`. Een animatie die eindeloos doorloopt, houdt *Pauzeren*.
+- **Alles tegelijk pauzeren** via `gedeeld/animatie-bediening.js` (`<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage">`).
   Gebruik de klok `OefenlabAnimatie.now()/timeout()/frame()`, dan pauzeert alles tegelijk.
 - **Minder beweging** (`prefers-reduced-motion`): duur ≈ 0, deeltjes staan stil, reacties worden direct afgerond.
 - Animatie loopt alleen als het beeld zichtbaar is (verborgen tab, verborgen pagina = stilstand).
@@ -332,7 +346,7 @@ Voor schema's, rekenbeelden en andere getekende uitleg, in de gewone uitleg en o
 - Vakterm bij eerste gebruik uitleggen: *"Een geconjugeerde base is het zuur zonder één H⁺."*
 - Zinnen in de hint- en bijschriftstijl zijn kort en concreet: *"Tel de bolletjes per kleur, links en rechts van de pijl."*
 - Vaste knopteksten: **Start** · **Controleer** · **Hint** · **Volgende vraag →** · **Bekijk je resultaat** · **Stoppen** ·
-  **← Vorige** · **Volgende →** · **▶ Speel alles af** · **Opnieuw** · **Pauzeren**.
+  **← Vorige** · **Volgende →** · **▶ Alle uitleg afspelen** · **▶ Afspelen** · **‖ Pauzeren** · **↻ Opnieuw afspelen**. *Opnieuw* betekent: terug naar het begin.
 - Feedback: ✓ **Goed!** + waarom · ✗ **Niet goed.** + wat er mis is + wat je nu doet · ! voor een hint of waarschuwing.
 - Getallen: komma als decimaalteken, wetenschappelijk als **1,7 × 10⁻⁵** (invoer met `e` mag wel), pH in 2 decimalen.
 - Geen "proefversie", "ontwikkelversie" of technische modeltaal in beeld voor leerlingen; dat hoort in *Voor de docent*.
@@ -374,7 +388,7 @@ Voor schema's, rekenbeelden en andere getekende uitleg, in de gewone uitleg en o
 ## 12. Omgezette voorbeeldlabs (16 december 2026)
 
 Buffers, Formules en namen, Reactievergelijkingen, Stoffen, Massa en Titreren zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
-*Doe alles voor*, *Speel alles af* en rechtstreeks starten op Vrij proberen, zonder klikscript.
+*Doe alles voor*, *Alle uitleg afspelen* en rechtstreeks starten op Vrij proberen, zonder klikscript.
 Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en namen.
 
 **Geleerd bij het omzetten**
@@ -395,9 +409,11 @@ Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en 
 - [ ] Werkblad links, beeld rechts en plakkend; onder 880 px beeld bovenaan.
 - [ ] Oefenen: leerpadlijst, rondes van 10 (of 6), 8 (of 5) foutloos = beheerst, adaptieve hulp met stipjes, vragen in stappen, *Stoppen*.
 - [ ] Vrij proberen: "geen opgaven en geen score", opvallende keuzelijst, zelf bouwen, voorspellen optioneel.
-- [ ] Uitleg: Stap voor stap met voorbeelden, stipjes, Vorige/Volgende/Speel alles af, beeld loopt mee.
+- [ ] Uitleg: Stap voor stap met voorbeelden, stipjes, Vorige/Volgende, beeld loopt mee. *Alle uitleg afspelen* staat naast "Stap 1 van …" en loopt door tot ↻.
+- [ ] Meer onderdelen: het menu met pijlen (`data-onderdeel`), geen rij knoppen.
 - [ ] Beeld: deeltjesvat uit `gedeeld/deeltjes.js` of dezelfde kleuren uit §8, legenda, bijschrift, "1 deeltje = …", geel kringetje bij een reactie.
 - [ ] Kleur in tekeningen volgens §8.5: een tweede kleur waar je twee dingen uit elkaar moet houden, met dezelfde kleur in de som.
+- [ ] De afspeelknop toont ▶, ‖ en na afloop ↻ (§8.4).
 - [ ] Animatie pauzeerbaar (eigen pauzeknop of `animatie-bediening.js`), stil bij minder beweging, verklapt geen antwoord.
 - [ ] Feedback met ✓/✗/!, vet oordeel en volgende stap; knoppen ≥ 44 px; focus zichtbaar.
 - [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.

@@ -794,7 +794,7 @@ function wireWalk(examples){
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
-    document.getElementById('wstep').innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;
+    document.getElementById('wstep').innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`; document.getElementById('wstep').dataset.duur=st[i].dur||'';
     WALK.hulp();
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
