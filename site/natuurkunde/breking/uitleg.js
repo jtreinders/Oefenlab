@@ -1,0 +1,27 @@
+/* Breking – stap voor stap. De beelden komen uit beeld.js, de getallen uit kern.js. */
+export const WALK = [
+  {id: 'breken', t: 'Licht verandert van richting', p: 'Een lichtstraal gaat rechtdoor zolang hij in dezelfde stof blijft. Gaat hij schuin van lucht naar water, dan knikt hij bij het oppervlak. Dat heet <b>breking</b>. Een klein deel van het licht kaatst terug. Dat zie je als een spiegeling op het water.',
+    b: {scene: 'vlak', van: 'lucht', naar: 'water', i: 50}, zie: 'De dikke straal breekt. De dunne straal kaatst terug.'},
+  {id: 'normaal', t: 'Hoeken meet je vanaf de normaal', p: 'Teken eerst een stippellijn loodrecht op het oppervlak: de <b>normaal</b>. De <b>hoek van inval</b> i zit tussen de straal die aankomt en de normaal. De <b>hoek van breking</b> r zit tussen de gebroken straal en de normaal. Meet dus nooit vanaf het oppervlak.',
+    b: {scene: 'vlak', van: 'lucht', naar: 'water', i: 50}, zie: 'i en r zitten allebei tegen de stippellijn aan.'},
+  {id: 'langzamer', t: 'Waarom breekt licht?', p: 'Licht gaat in glas <b>langzamer</b> dan in lucht. Valt het schuin in, dan komt één kant van de bundel als eerste in het glas. Die kant remt af, terwijl de andere kant nog even snel gaat. Daardoor draait de bundel. Hij breekt <b>naar de normaal toe</b>.',
+    b: {scene: 'vlak', van: 'lucht', naar: 'glas', i: 42, fronten: true}, zie: 'In het glas liggen de golven dichter bij elkaar, want ze gaan langzamer.'},
+  {id: 'eruit', t: 'Van glas naar lucht', p: 'Gaat het licht van glas naar lucht, dan wordt het <b>sneller</b>. Het breekt dan <b>van de normaal af</b>. Valt een straal loodrecht op het oppervlak, dan is i = 0°. Zo’n straal gaat gewoon rechtdoor.',
+    b: {scene: 'vlak', van: 'glas', naar: 'lucht', i: 30}, zie: 'r is nu groter dan i.'},
+  {id: 'plaat', t: 'Door een ruit', p: 'In een ruit breekt het licht twee keer. Eerst naar de normaal toe, daarna even ver van de normaal af. De straal komt er <b>evenwijdig</b> weer uit. Hij is alleen een klein stukje opzij geschoven. Daarom ziet de wereld er door een raam gewoon uit.',
+    b: {scene: 'plaat', stof: 'glas', i: 50, d: 110}, zie: 'De stippellijn is de weg zonder glas.'},
+  {id: 'water', t: 'Water lijkt ondiep', p: 'Licht van een munt op de bodem breekt als het uit het water komt. Je ogen weten dat niet. Ze volgen de straal recht terug. Daarom zie je de munt <b>hoger</b> dan hij ligt. Water is dus altijd dieper dan het lijkt.',
+    b: {scene: 'water', d: 100, wat: 'munt'}, zie: 'De bleke munt is de plek waar je hem ziet.'},
+  {id: 'index', t: 'De brekingsindex', min: 'hv', p: 'De <b>brekingsindex</b> n zegt hoe sterk een stof het licht breekt. Water heeft n = 1,33, glas ongeveer 1,5 en diamant 2,42. Gaat licht van lucht naar een stof, dan geldt de <b>wet van Snellius: sin i / sin r = n</b>. In glas met n = 1,5 gaat licht ook 1,5 keer zo langzaam als in lucht.',
+    b: {scene: 'vlak', van: 'lucht', naar: 'diamant', i: 50}, zie: 'Diamant breekt veel sterker dan water: r is maar 18,5°.'},
+  {id: 'rekenen', t: 'Rekenen met Snellius', min: 'hv', p: 'Een straal valt met i = 50° op glas met n = 1,52. Dan is sin r = sin 50°/1,52 = 0,504. Met de knop sin⁻¹ vind je <b>r = 30,3°</b>. Van glas naar lucht is het andersom. Dan geldt sin i / sin r = 1/n, dus <b>sin r = n · sin i</b>.',
+    b: {scene: 'vlak', van: 'lucht', naar: 'glas', i: 50}, zie: 'Controleer altijd: in de langzame stof is de hoek het kleinst.'},
+  {id: 'grens', t: 'Totale terugkaatsing', p: 'Van glas naar lucht wordt r groter dan i. Maak je i steeds groter, dan ligt de gebroken straal op een gegeven moment plat langs het oppervlak. Die hoek van inval heet de <b>grenshoek</b>. Is i nog groter, dan kan het licht er niet meer uit. Alles kaatst terug: <b>totale terugkaatsing</b>.',
+    b: {scene: 'vlak', van: 'glas', naar: 'lucht', i: 55}, zie: 'De grenshoek van dit glas is 41°. Bij 55° komt er geen licht naar buiten.'},
+  {id: 'grensreken', t: 'De grenshoek berekenen', min: 'hv', p: 'Bij de grenshoek is r precies 90°. Omdat sin 90° = 1, geldt <b>sin g = 1/n</b>. Voor water: sin g = 1/1,33 = 0,752, dus g = 48,8°. Hoe groter n, hoe kleiner de grenshoek. Bij diamant is g maar 24,4°. Licht kaatst daarin vaak rond. Daarom schittert een diamant.',
+    b: {scene: 'vlak', van: 'diamant', naar: 'lucht', i: 24}, zie: 'Net onder de grenshoek loopt de straal bijna langs het oppervlak.'},
+  {id: 'vezel', t: 'Licht in een glasvezel', p: 'Een <b>glasvezel</b> is een dunne draad van glas. Licht valt schuin op de wand. De hoek van inval is groter dan de grenshoek. Dus kaatst alles terug, steeds opnieuw. Zo komt het licht aan de andere kant. Internet werkt met flitsen licht door glasvezels. Een arts kijkt ermee in je lichaam.',
+    b: {scene: 'vezel', i: 62}, zie: 'Er lekt geen licht uit de wand.'},
+  {id: 'prisma', t: 'Wit licht valt uiteen', p: 'Wit licht is een mengsel van kleuren. Glas breekt niet elke kleur even sterk. <b>Rood</b> breekt het minst, <b>violet</b> het sterkst. In een prisma breekt het licht twee keer dezelfde kant op. Daardoor waaieren de kleuren uit. Dit heet <b>kleurschifting</b>. De rij kleuren heet een <b>spectrum</b>.',
+    b: {scene: 'prisma', i: 50}, zie: 'Rood, oranje, geel, groen, blauw, violet. De waaier is hier breder getekend dan in het echt.'}
+];

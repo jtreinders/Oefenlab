@@ -443,6 +443,7 @@ const LABS = [
   walk('Magnetische velden', 'magnetische-velden/index.html', 'magnetische-velden/uitleghulp.js', 'magnetische-velden/uitleg.js'),
   walk('Raaklijn en oppervlakte', 'raaklijn-en-oppervlakte/index.html', 'raaklijn-en-oppervlakte/uitleghulp.js', 'raaklijn-en-oppervlakte/uitleg.js'),
   walk('Arbeid en energie', 'arbeid-en-energie/index.html', 'arbeid-en-energie/uitleghulp.js', 'arbeid-en-energie/uitleg.js'),
+  walk('Breking', 'breking/index.html', 'breking/uitleghulp.js', 'breking/uitleg.js'),
   walk('Licht en schaduw', 'licht-en-schaduw/index.html', 'licht-en-schaduw/uitleghulp.js', 'licht-en-schaduw/uitleg.js'),
   walk('Elektriciteit in huis', 'elektriciteit-in-huis/index.html', 'elektriciteit-in-huis/uitleghulp.js', 'elektriciteit-in-huis/uitleg.js'),
   walk('Bewegingsdiagrammen', 'bewegingslab/index.html', 'bewegingslab/uitleghulp.js', 'bewegingslab/app.js'),
