@@ -1,0 +1,10 @@
+{
+ "titel": "Optimaliseren met voorwaarden",
+ "paginatitel": "Optimaliseren met voorwaarden – lineair programmeren",
+ "ondertitel": "het beste resultaat binnen de grenzen",
+ "beschrijving": "Teken het toegestane gebied, schuif een isolijn naar het beste punt en gebruik gemiddelden en de discriminant om een grootste of kleinste waarde te vinden.",
+ "beeldnaam": "Grafiek met het toegestane gebied of een figuur bij de som",
+ "scripts": [
+  "uitlegbeeld.js"
+ ]
+}

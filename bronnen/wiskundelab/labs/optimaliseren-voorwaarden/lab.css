@@ -1,0 +1,10 @@
+.prompt .big{font-size:clamp(1.15rem,2.7vw,1.7rem)}
+.choice{flex:1 1 210px}
+.ov-grens{stroke:var(--vak,#1d4fd8);stroke-width:3.2}
+.ov-iso{stroke:#8a5a00;stroke-width:4;stroke-dasharray:11 6}
+.ov-isodun{stroke:#8a5a00;stroke-width:1.8;stroke-dasharray:5 6}
+.ov-vrij .schuif{grid-template-columns:2.2em minmax(0,1fr) 2.8em}
+.ov-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ov-rij .chipbtn{min-height:44px}
+.ov-vrij .telling{width:100%}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}}
