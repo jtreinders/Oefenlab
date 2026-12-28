@@ -1,5 +1,8 @@
 // Lab "Sterke werkwoorden: klinkerwissel". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/sterke-werkwoorden.js';
+
 export default {
+  hulp: HULP,
   titel: 'Sterke werkwoorden: klinkerwissel',
   regels: {
     a: 'Bij <b>du</b> en <b>er/sie/es</b> wordt de <b>a</b> een <b>ä</b>: <i lang="de">fahren → du fährst, er fährt</i>.',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'Is het <b>du</b>, <b>er</b>, <b>sie</b>, <b>es</b> of één persoon of ding? Dan verandert de klinker.', 'a wordt ä, au wordt äu, e wordt i of ie. Welke het is, leer je per werkwoord.', 'Bij ich, wir, ihr en sie (meervoud) blijft de klinker gelijk.'],
     letop: ['<i>Ihr</i> krijgt géén klinkerwissel: <i lang="de">ihr fahrt, ihr lest, ihr esst</i>.', 'Bij <i>essen</i>, <i>lesen</i> en <i>vergessen</i> zijn de vormen van du en er gelijk: <i lang="de">du isst, er isst</i>.', '<i>Nehmen</i> verandert meer: <i lang="de">du nimmst, er nimmt</i>.'],
     voorbeelden: [
-      { zin: 'Er [fährt] mit dem Bus.', tekst: '<i>Fahren</i> bij <b>er</b>: de a wordt ä. Dus <b>fährt</b>.' },
-      { zin: 'Du [gibst] mir das Buch.', tekst: '<i>Geben</i> bij <b>du</b>: de e wordt i. Dus <b>gibst</b>.' },
-      { zin: 'Mein Bruder [liest] ein Buch.', tekst: '<i>Lesen</i> bij één persoon: de e wordt ie. Dus <b>liest</b>.' },
-      { zin: 'Wir [essen] Pizza.', tekst: 'Bij <b>wir</b> verandert de klinker niet: <b>essen</b>.' }
+      { id: 'vb-fahrt', zin: 'Er [fährt] mit dem Bus.', tekst: '<i>Fahren</i> bij <b>er</b>: de a wordt ä. Dus <b>fährt</b>.' },
+      { id: 'vb-gibst', zin: 'Du [gibst] mir das Buch.', tekst: '<i>Geben</i> bij <b>du</b>: de e wordt i. Dus <b>gibst</b>.' },
+      { id: 'vb-liest', zin: 'Mein Bruder [liest] ein Buch.', tekst: '<i>Lesen</i> bij één persoon: de e wordt ie. Dus <b>liest</b>.' },
+      { id: 'vb-essen', zin: 'Wir [essen] Pizza.', tekst: 'Bij <b>wir</b> verandert de klinker niet: <b>essen</b>.' }
     ]
   },
   stappen: [

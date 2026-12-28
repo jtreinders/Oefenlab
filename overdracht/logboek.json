@@ -14427,6 +14427,26 @@
     ]
   },
   {
+    "id": "hulpknoppen-duits-grammatica",
+    "publicatiedatum": null,
+    "titel": "Duits: hulpknoppen met animaties bij de uitleg",
+    "omschrijving": "Snap je de uitleg van een Duits onderdeel nog niet? Klik op Ik snap het nog niet. Je krijgt een andere uitleg met een animatie. Je ziet bijvoorbeeld een vis die het water in gaat en daarna rondzwemt. Zo leer je het verschil tussen ins Wasser en im Wasser.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Uitleg",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2627
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/index.html",
+      "duits/grammatica/hulp/keuzevoorzetsels.js"
+    ]
+  },
+  {
     "id": "hulpknoppen-wiskunde-ronde-16",
     "publicatiedatum": null,
     "titel": "Hulpknoppen in vijf wiskundelabs",

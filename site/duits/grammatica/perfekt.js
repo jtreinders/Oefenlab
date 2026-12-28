@@ -1,5 +1,8 @@
 // Lab "Perfekt". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/perfekt.js';
+
 export default {
+  hulp: HULP,
   titel: 'Perfekt: haben/sein + voltooid deelwoord',
   regels: {
     haben: 'De meeste werkwoorden krijgen een vorm van <b>haben</b>.',
@@ -13,9 +16,9 @@ export default {
     stappen: ['Kies haben of sein. Denk bij sein aan verplaatsing, verandering van toestand of vaste werkwoorden zoals sein, werden en bleiben.', 'Zet de goede vorm op de tweede plaats: habe, hast, hat … of bin, bist, ist …', 'Maak het voltooid deelwoord en zet het aan het einde.'],
     letop: ['Het voltooid deelwoord staat helemaal achteraan: <i lang="de">Ich habe gestern Fußball <b>gespielt</b>.</i>', 'Net als in het Nederlands: <i>ik <b>ben</b> gegaan</i> = <i lang="de">ich <b>bin</b> gegangen</i>. Ook zonder verplaatsing: <i lang="de">ich bin geblieben; ich bin aufgewacht</i>.', 'Onregelmatig: <i lang="de">gegessen, getrunken, geschrieben, gelesen, gefunden, genommen, geholfen, gesprochen, geschlafen</i>.'],
     voorbeelden: [
-      { zin: 'Ich [habe] Fußball [gespielt].', tekst: '<b>Habe</b> + <b>gespielt</b> (ge + spiel + t), aan het einde.' },
-      { zin: 'Wir [sind] nach Berlin [gefahren].', tekst: '<i>Fahren</i> is een verplaatsing: <b>sind</b> + <b>gefahren</b>.' },
-      { zin: 'Sie [hat] einen Apfel [gegessen].', tekst: '<i>Essen</i> is onregelmatig: <b>gegessen</b>.' }
+      { id: 'vb-habe', zin: 'Ich [habe] Fußball [gespielt].', tekst: '<b>Habe</b> + <b>gespielt</b> (ge + spiel + t), aan het einde.' },
+      { id: 'vb-sind', zin: 'Wir [sind] nach Berlin [gefahren].', tekst: '<i>Fahren</i> is een verplaatsing: <b>sind</b> + <b>gefahren</b>.' },
+      { id: 'vb-hat', zin: 'Sie [hat] einen Apfel [gegessen].', tekst: '<i>Essen</i> is onregelmatig: <b>gegessen</b>.' }
     ]
   },
   stappen: [

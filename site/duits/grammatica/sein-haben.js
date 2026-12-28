@@ -1,7 +1,10 @@
 // Lab "sein en haben". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
 const S = 'bin,bist,ist,sind,seid', H = 'habe,hast,hat,haben,habt';
 const metOpties = z => `${z}|${z.includes('(sein)') ? S : H}`;
+import HULP from './hulp/sein-haben.js';
+
 export default {
+  hulp: HULP,
   titel: 'sein en haben',
   regels: {
     ich: 'Bij <b>ich</b>: ich <b>bin</b> (sein) en ich <b>habe</b> (haben).', du: 'Bij <b>du</b>: du <b>bist</b> (sein) en du <b>hast</b> (haben).',
@@ -14,10 +17,10 @@ export default {
     stappen: ['Welk werkwoord is het: <i>sein</i> (zijn) of <i>haben</i> (hebben)?', 'Zoek het onderwerp van de zin.', 'Kies de vorm uit de tabel.'],
     letop: ['<b>Ihr seid</b> schrijf je met een d. <i>Seit</i> met een t betekent <i>sinds</i>.', 'Bij <i>du</i> en <i>er</i> valt de b van haben weg: <i lang="de">du hast, er hat</i>.', 'Honger, dorst en gelijk heb je met haben: <i lang="de">ich habe Hunger, du hast recht</i>.'],
     voorbeelden: [
-      { zin: 'Ich [bin] müde.', tekst: '<i>Sein</i> bij <b>ich</b>: <b>bin</b>.' },
-      { zin: 'Du [hast] einen Hund.', tekst: '<i>Haben</i> bij <b>du</b>: <b>hast</b>.' },
-      { zin: 'Ihr [seid] zu spät.', tekst: '<i>Sein</i> bij <b>ihr</b>: <b>seid</b>.' },
-      { zin: 'Die Kinder [haben] Durst.', tekst: '<i>Die Kinder</i> zijn er meer (sie). <i>Haben</i>: <b>haben</b>.' }
+      { id: 'vb-bin', zin: 'Ich [bin] müde.', tekst: '<i>Sein</i> bij <b>ich</b>: <b>bin</b>.' },
+      { id: 'vb-hast', zin: 'Du [hast] einen Hund.', tekst: '<i>Haben</i> bij <b>du</b>: <b>hast</b>.' },
+      { id: 'vb-seid', zin: 'Ihr [seid] zu spät.', tekst: '<i>Sein</i> bij <b>ihr</b>: <b>seid</b>.' },
+      { id: 'vb-haben', zin: 'Die Kinder [haben] Durst.', tekst: '<i>Die Kinder</i> zijn er meer (sie). <i>Haben</i>: <b>haben</b>.' }
     ]
   },
   stappen: [
