@@ -1,12 +1,14 @@
 /* kern.js – leerstof, proefmodellen, vragen en nakijken van Onderzoeken.
    Geen DOM: te testen met Node (bronnen/tests/onderzoeken-lab.test.mjs). */
 
+import {ontwerpVragen,ONTWERPUITLEG} from './ontwerp.js';
 export const ONDERDELEN=[
   {id:'waarnemen',titel:'Waarnemen en concluderen',desc:'Wat zie of meet je echt, en wat bedenk je erbij?',ex:'“ik zie belletjes” is een waarneming'},
   {id:'vraag',titel:'Een goede onderzoeksvraag',desc:'Van “kan het?” naar een vraag die je kunt meten.',ex:'één ding veranderen, één ding meten'},
   {id:'eerlijk',titel:'Eerlijk onderzoeken',desc:'Verander één ding. Houd de rest gelijk.',ex:'zelfde bal, zelfde vloer, andere hoogte'},
   {id:'meten',titel:'Meten en een tabel maken',desc:'Meet vaker, reken het gemiddelde uit en zoek een uitschieter.',ex:'(41 + 43 + 42) : 3 = 42'},
   {id:'grafiek',titel:'Grafiek en conclusie',desc:'Lees de grafiek af en geef antwoord op je vraag.',ex:'lijn loopt vlak → het maakt niets uit'},
+  {id:'ontwerpen',titel:'Een ontwerp maken',desc:'Eisen stellen, maken, testen en verbeteren.',ex:'na 20 minuten nog minstens 75 °C'},
 ];
 export const nl=(x,d=0)=>(d?x.toFixed(d):String(Math.round(x*1000)/1000)).replace('.',',').replace('-','−');
 export const lees=t=>{const s=String(t).trim().replace('−','-').replace(',','.').replace(/\s*(cm|s|°C|g|korrels)$/,'');return /^[-+]?\d+(\.\d+)?$/.test(s)?Number(s):NaN;};
@@ -180,11 +182,12 @@ export function vragenVoor(ond,r=Math.random){
     st.push(keuze('Welke conclusie past bij de grafiek?',[ok[1],...opt.filter(o=>o!==ok).map(o=>o[1])],f.soort==='getal'?'Loopt de lijn omhoog, omlaag of vlak?':'Vergelijk de hoogte van de staven.',p.waarom[f.id],'Dat zie je niet in de grafiek.',r));
     if(p.effect[f.id]==='gelijk')st.push(keuze('Je had voorspeld dat het wél uitmaakt. Is je onderzoek mislukt?',['Nee, je hebt nu een antwoord op je vraag','Ja, je moet meten tot je voorspelling klopt','Ja, een onderzoek moet een verschil laten zien'],'Waar gaat een onderzoek om: gelijk hebben of iets te weten komen?','“Het maakt niets uit” is ook een conclusie.','Een voorspelling mag fout zijn.',r));
     return {id:`r-${p.id}-${f.id}`,soort:`r-${p.id}-${f.id}`,ond,label:f.soort,tag:f.soort==='getal'?'lijngrafiek':'staafdiagram',vraag:onderzoeksvraag(p,f),groot:'Wat zegt de grafiek?',beeld,kort:ok[1],stappen:st};});
+  if(ond==='ontwerpen')return ontwerpVragen(ond,r,{keuze,schud});
   return [];
 }
 export const ROUND_LEN=6,MASTER=5;
 export function maakRonde(ond,r=Math.random){
-  if(ond==='mix'){const l=ONDERDELEN.map(o=>schud(vragenVoor(o.id,r),r)),i=Math.floor(r()*l.length);return schud([...l.map(x=>x[0]),l[i].find(q=>q.soort!==l[i][0].soort)],r);}
+  if(ond==='mix'){const l=ONDERDELEN.map(o=>schud(vragenVoor(o.id,r),r)),i=Math.floor(r()*l.length);return schud([...l.map(x=>x[0]),l[i].find(q=>q.soort!==l[i][0].soort)].slice(0,ROUND_LEN),r);}
   const alle=schud(vragenVoor(ond,r),r),uit=[],soort=new Set(),label={};
   for(const max of [2,3,6])for(const q of alle){if(uit.length>=ROUND_LEN)break;if(soort.has(q.soort)||(label[q.label]||0)>=max)continue;uit.push(q);soort.add(q.soort);label[q.label]=(label[q.label]||0)+1;}
   return schud(uit,r);
@@ -235,4 +238,5 @@ export const UITLEG={
     {id:'grafiek-antwoord',h:'De lijn vertelt het antwoord',p:'<b>Omhoog:</b> meer van het één geeft meer van het ander. <b>Omlaag:</b> juist minder. <b>Vlak:</b> het maakt niets uit. Hier duurt oplossen korter in warm water.',b:{k:'grafiek',id:'oplossen',fid:'temperatuur',c:{temperatuur:20,vorm:'klontje',roeren:'nee'},punten:waarden(proef('oplossen').factoren[0]).map(x=>({x,y:proef('oplossen').model({temperatuur:x,vorm:'klontje',roeren:'nee'})})),lijn:true}},
     {id:'grafiek-conclusie',h:'De conclusie',p:'Geef <b>antwoord op je onderzoeksvraag</b>. “Hoe hoger ik de bal laat vallen, hoe hoger hij stuitert.” Vergelijk met je voorspelling. Die mag fout zijn.',b:{k:'stappen'}},
   ],
+  ontwerpen:ONTWERPUITLEG,
 };
