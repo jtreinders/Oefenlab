@@ -232,6 +232,8 @@ test('volleybal: rotatie, opstellingsfout en systemen', () => {
   const opslag = {...actors, A1: {x: 0, y: 3}};
   assert.ok(opstellingsfouten(opslag, 'A', 0).length > 0);
   assert.deepEqual(opstellingsfouten(opslag, 'A', 0, {serveert: true}), []);
+  // Spelregels 2025-2028, regel 7.4: het serverende team mag overal in het eigen veld staan.
+  assert.deepEqual(opstellingsfouten({...actors, A3: {x: 1.5, y: 3.8}}, 'A', 0, {serveert: true}), []);
   // Spiegeling: dezelfde fout bij team B.
   const b = {...actors, B3: {x: 18 - 1.5, y: 9 - 3.8}};
   assert.deepEqual(opstellingsfouten(b, 'B', 0).map(f => f.spelers), [['B3', 'B6']]);

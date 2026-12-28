@@ -15161,6 +15161,46 @@
     ]
   },
   {
+    "id": "pompen-oefenen-waterslag-leidingnet",
+    "publicatiedatum": null,
+    "titel": "Pompen: nu ook oefenen met waterslag en leidingnetten",
+    "omschrijving": "Bij Waterslag met demping en Leidingnet vrij monteren kun je nu oefenen met voorspellen, testen en rekenen. Eerst waren er bij deze twee onderdelen alleen begripsvragen.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2683
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/waterslag-oefenen.js",
+      "techniek/pompenlab/net-oefenen.js"
+    ]
+  },
+  {
+    "id": "tactiek-volleybal-opstellingsfout",
+    "publicatiedatum": null,
+    "titel": "Volleybal: de nieuwe regel voor de opstelling",
+    "omschrijving": "Bij Tactiek bij teamsporten kies je nu welk team opslaat. Alleen het team dat ontvangt kan nog een opstellingsfout maken, zoals in de spelregels van 2025.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2683
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/app.js",
+      "natuurkunde/tactieklab/opstellingen.js"
+    ]
+  },
+  {
     "id": "oefentoetsen-wiskunde-nagekeken",
     "publicatiedatum": null,
     "titel": "Oefentoetsen wiskunde nagekeken",
