@@ -266,7 +266,7 @@ const WALKS=[
     {id:'fout-verhouding',t:"De goede verhouding",p:"Kijk vanuit de hoek: <b>s</b>in = <b>o</b>verstaand : <b>s</b>chuin, <b>c</b>os = <b>a</b>anliggend : <b>s</b>chuin, <b>t</b>an = <b>o</b>verstaand : <b>a</b>anliggend.",sc:()=>foutBeeld("sin α = aanliggend : schuin","sin α = overstaand : schuin")},
     {id:'fout-inverse',t:"Hoek terugrekenen",p:"tan α = 0,75. De hoek vind je met de <b>inverse</b>: α = tan⁻¹(0,75) ≈ 36,9°.",sc:()=>foutBeeld("α = tan(0,75)","α = tan⁻¹(0,75) ≈ 36,9°")}]},
 ];
-const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Sinus, cosinus, tangens',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,HULP,renderVrij,
+const LAB={id:'goniometrielab',uitlegNiv:{havo:['geen-rechte-hoek','hoogtelijn','in-stappen']},NIVEAUS:[['vmbo','vmbo'],['havo','havo'],['vwo','vwo']],titel:'Sinus, cosinus, tangens',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,HULP,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>.',
   uitlegInfo:['Wat is goniometrie?','Goniometrie betekent hoekmeting. Je rekent met de verhoudingen tussen de zijden van een rechthoekige driehoek om hoeken en zijden te vinden.'],
   doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.','Je kunt hoeken berekenen in een balk.'],

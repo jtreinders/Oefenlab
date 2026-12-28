@@ -14,3 +14,13 @@
 .r-pt{fill:var(--vak,#1d4fd8)}
 /* Smalle telefoon: de tabel bij Op een rij past, lange woorden breken af. */
 @media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}}
+.r-rooster{stroke:#b9c9dd;stroke-width:1.2}
+.r-vlakvul{fill:rgba(29,79,216,.1)}
+.r-tek{stroke:#8a5a00;stroke-width:4;stroke-linecap:round}
+.r-maat{stroke:#8a5a00;stroke-width:3.5}
+.r-leeg{stroke:none}
+.r-snede{fill:rgba(244,176,60,.62);stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.r-scheid{stroke:var(--line);stroke-width:2}
+.r-groot{font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.r-land{fill:#d9e8cf;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.schuif{grid-template-columns:5.6em minmax(0,1fr) 2.6em}

@@ -16,7 +16,8 @@ TOETSLAB.add({
   {id:'oppinh',t:'Je kunt eenheden van oppervlakte en inhoud omrekenen.',lab:L},
   {id:'tijd',t:'Je kunt rekenen met tijd.',lab:L},
   {id:'snelheid',t:'Je kunt snelheid omrekenen en afstand berekenen.',lab:L},
-  {id:'vuistregel',t:'Je kunt een vuistregel gebruiken om te schatten.',lab:L}
+  {id:'vuistregel',t:'Je kunt een vuistregel gebruiken om te schatten.',lab:L},
+  {id:'opslag',t:'Je kunt eenheden van digitale opslag en downloadsnelheid omrekenen.',lab:L}
  ],
  vragen:[
   {ld:'afronden',type:'getal',q:'Rond 951,4592 af op één decimaal.',a:951.5,tol:0.025,uitleg:'Kijk naar het eerste cijfer dat wegvalt: 951,4592 ≈ 951,5.',rtti:'R',id:'een1',familie:'een1'},
@@ -88,7 +89,27 @@ TOETSLAB.add({
   {ld:'vuistregel',type:'getal',q:'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt 6 seconden. Hoe ver weg is het onweer?',a:2.0,tol:0.01,uitleg:'6 : 3 = 2 km.',rtti:'T2',eenheid:'km',id:'een14-2',familie:'een14'},
   {ld:'vuistregel',type:'getal',q:'Per 100 m hoger wordt het ongeveer 0,6 °C kouder. Beneden is het 15 °C. Hoe warm is het op 1500 m hoogte?',a:6.0,tol:0.01,uitleg:'15 − 15 × 0,6 = 6 °C.',rtti:'T2',eenheid:'°C',id:'een14-3',familie:'een14'},
   {ld:'vuistregel',type:'getal',q:'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt 3 seconden. Hoe ver weg is het onweer?',a:1.0,tol:0.01,uitleg:'3 : 3 = 1 km.',rtti:'T2',eenheid:'km',id:'een14-4',familie:'een14'},
-  {ld:'vuistregel',type:'getal',q:'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt 9 seconden. Hoe ver weg is het onweer?',a:3.0,tol:0.01,uitleg:'9 : 3 = 3 km.',rtti:'T2',eenheid:'km',id:'een14-5',familie:'een14'}
+  {ld:'vuistregel',type:'getal',q:'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt 9 seconden. Hoe ver weg is het onweer?',a:3.0,tol:0.01,uitleg:'9 : 3 = 3 km.',rtti:'T2',eenheid:'km',id:'een14-5',familie:'een14'},
+  {ld:'opslag',type:'getal',q:'Hoeveel MB is 3,6 GB?',a:3600.0,tol:0.05,uitleg:'1 GB = 1000 MB. 3,6 × 1000 = 3600.',rtti:'T1',eenheid:'MB',fouten:[[0.0036,'MB is kleiner dan GB. Je krijgt dus meer.']],id:'een15',familie:'een15'},
+  {ld:'opslag',type:'getal',q:'Hoeveel MB is 4,8 GB?',a:4800.0,tol:0.05,uitleg:'1 GB = 1000 MB. 4,8 × 1000 = 4800.',rtti:'T1',eenheid:'MB',fouten:[[0.0048,'MB is kleiner dan GB. Je krijgt dus meer.']],id:'een15-2',familie:'een15'},
+  {ld:'opslag',type:'getal',q:'Hoeveel GB is 7,5 TB?',a:7500.0,tol:0.05,uitleg:'1 TB = 1000 GB. 7,5 × 1000 = 7500.',rtti:'T1',eenheid:'GB',fouten:[[0.0075,'GB is kleiner dan TB. Je krijgt dus meer.']],id:'een15-3',familie:'een15'},
+  {ld:'opslag',type:'getal',q:'Hoeveel kB is 1,2 MB?',a:1200.0,tol:0.05,uitleg:'1 MB = 1000 kB. 1,2 × 1000 = 1200.',rtti:'T1',eenheid:'kB',fouten:[[0.0012,'kB is kleiner dan MB. Je krijgt dus meer.']],id:'een15-4',familie:'een15'},
+  {ld:'opslag',type:'getal',q:'Hoeveel kB is 4,8 MB?',a:4800.0,tol:0.05,uitleg:'1 MB = 1000 kB. 4,8 × 1000 = 4800.',rtti:'T1',eenheid:'kB',fouten:[[0.0048,'kB is kleiner dan MB. Je krijgt dus meer.']],id:'een15-5',familie:'een15'},
+  {ld:'opslag',type:'getal',q:'Hoeveel KiB is 4 MiB?',a:4096,tol:0,uitleg:'1 MiB = 1024 KiB. 4 × 1024 = 4096.',rtti:'T1',eenheid:'KiB',fouten:[[4000,'Met een i in de eenheid (GiB, MiB) reken je met 1024.']],id:'een16',familie:'een16'},
+  {ld:'opslag',type:'getal',q:'Hoeveel KiB is 6 MiB?',a:6144,tol:0,uitleg:'1 MiB = 1024 KiB. 6 × 1024 = 6144.',rtti:'T1',eenheid:'KiB',fouten:[[6000,'Met een i in de eenheid (GiB, MiB) reken je met 1024.']],id:'een16-2',familie:'een16'},
+  {ld:'opslag',type:'getal',q:'Hoeveel MiB is 6 GiB?',a:6144,tol:0,uitleg:'1 GiB = 1024 MiB. 6 × 1024 = 6144.',rtti:'T1',eenheid:'MiB',fouten:[[6000,'Met een i in de eenheid (GiB, MiB) reken je met 1024.']],id:'een16-3',familie:'een16'},
+  {ld:'opslag',type:'getal',q:'Hoeveel MiB is 5 GiB?',a:5120,tol:0,uitleg:'1 GiB = 1024 MiB. 5 × 1024 = 5120.',rtti:'T1',eenheid:'MiB',fouten:[[5000,'Met een i in de eenheid (GiB, MiB) reken je met 1024.']],id:'een16-4',familie:'een16'},
+  {ld:'opslag',type:'getal',q:'Hoeveel MiB is 2 GiB?',a:2048,tol:0,uitleg:'1 GiB = 1024 MiB. 2 × 1024 = 2048.',rtti:'T1',eenheid:'MiB',fouten:[[2000,'Met een i in de eenheid (GiB, MiB) reken je met 1024.']],id:'een16-5',familie:'een16'},
+  {ld:'opslag',type:'getal',q:'Een verbinding is 56 Mbit/s. Hoeveel MB/s is dat?',a:7.0,tol:0.05,uitleg:'1 byte = 8 bit. 56 : 8 = 7 MB/s.',rtti:'T1',eenheid:'MB/s',fouten:[[448,'Een byte is groter dan een bit. Deel door 8.'],[56,'Mbit en MB zijn niet hetzelfde.']],id:'een17',familie:'een17'},
+  {ld:'opslag',type:'getal',q:'Een verbinding is 160 Mbit/s. Hoeveel MB/s is dat?',a:20.0,tol:0.05,uitleg:'1 byte = 8 bit. 160 : 8 = 20 MB/s.',rtti:'T1',eenheid:'MB/s',fouten:[[1280,'Een byte is groter dan een bit. Deel door 8.'],[160,'Mbit en MB zijn niet hetzelfde.']],id:'een17-2',familie:'een17'},
+  {ld:'opslag',type:'getal',q:'Een verbinding is 136 Mbit/s. Hoeveel MB/s is dat?',a:17.0,tol:0.05,uitleg:'1 byte = 8 bit. 136 : 8 = 17 MB/s.',rtti:'T1',eenheid:'MB/s',fouten:[[1088,'Een byte is groter dan een bit. Deel door 8.'],[136,'Mbit en MB zijn niet hetzelfde.']],id:'een17-3',familie:'een17'},
+  {ld:'opslag',type:'getal',q:'Een verbinding is 64 Mbit/s. Hoeveel MB/s is dat?',a:8.0,tol:0.05,uitleg:'1 byte = 8 bit. 64 : 8 = 8 MB/s.',rtti:'T1',eenheid:'MB/s',fouten:[[512,'Een byte is groter dan een bit. Deel door 8.'],[64,'Mbit en MB zijn niet hetzelfde.']],id:'een17-4',familie:'een17'},
+  {ld:'opslag',type:'getal',q:'Een verbinding is 80 Mbit/s. Hoeveel MB/s is dat?',a:10.0,tol:0.05,uitleg:'1 byte = 8 bit. 80 : 8 = 10 MB/s.',rtti:'T1',eenheid:'MB/s',fouten:[[640,'Een byte is groter dan een bit. Deel door 8.'],[80,'Mbit en MB zijn niet hetzelfde.']],id:'een17-5',familie:'een17'},
+  {ld:'opslag',type:'getal',q:'Je downloadt een bestand van 0,36 GB. De snelheid is 72 Mbit/s. Hoeveel seconden duurt dat?',a:40,tol:0.5,uitleg:'72 : 8 = 9 MB/s en 0,36 GB = 360 MB. 360 : 9 = 40 seconden.',rtti:'T2',eenheid:'s',fouten:[[5.0,'Reken Mbit eerst om naar MB: deel door 8.']],id:'een18',familie:'een18'},
+  {ld:'opslag',type:'getal',q:'Je downloadt een bestand van 0,99 GB. De snelheid is 72 Mbit/s. Hoeveel seconden duurt dat?',a:110,tol:0.5,uitleg:'72 : 8 = 9 MB/s en 0,99 GB = 990 MB. 990 : 9 = 110 seconden.',rtti:'T2',eenheid:'s',fouten:[[13.75,'Reken Mbit eerst om naar MB: deel door 8.']],id:'een18-2',familie:'een18'},
+  {ld:'opslag',type:'getal',q:'Je downloadt een bestand van 0,48 GB. De snelheid is 96 Mbit/s. Hoeveel seconden duurt dat?',a:40,tol:0.5,uitleg:'96 : 8 = 12 MB/s en 0,48 GB = 480 MB. 480 : 12 = 40 seconden.',rtti:'T2',eenheid:'s',fouten:[[5.0,'Reken Mbit eerst om naar MB: deel door 8.']],id:'een18-3',familie:'een18'},
+  {ld:'opslag',type:'getal',q:'Je downloadt een bestand van 0,12 GB. De snelheid is 16 Mbit/s. Hoeveel seconden duurt dat?',a:60,tol:0.5,uitleg:'16 : 8 = 2 MB/s en 0,12 GB = 120 MB. 120 : 2 = 60 seconden.',rtti:'T2',eenheid:'s',fouten:[[7.5,'Reken Mbit eerst om naar MB: deel door 8.']],id:'een18-4',familie:'een18'},
+  {ld:'opslag',type:'getal',q:'Je downloadt een bestand van 0,2 GB. De snelheid is 16 Mbit/s. Hoeveel seconden duurt dat?',a:100,tol:0.5,uitleg:'16 : 8 = 2 MB/s en 0,2 GB = 200 MB. 200 : 2 = 100 seconden.',rtti:'T2',eenheid:'s',fouten:[[12.5,'Reken Mbit eerst om naar MB: deel door 8.']],id:'een18-5',familie:'een18'}
  ]
 });
 })();

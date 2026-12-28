@@ -1,0 +1,25 @@
+.c-rond{fill:none;stroke:var(--ink);stroke-width:2.5}
+.c-tik{stroke:var(--muted);stroke-width:1.5}
+.c-straal{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.c-hoek{fill:none;stroke:var(--ink);stroke-width:2}
+.c-boogdik{fill:none;stroke:var(--vak,#1d4fd8);stroke-width:7;stroke-linecap:round;opacity:.55}
+.c-cos{stroke:var(--vak,#1d4fd8);stroke-width:6}
+.c-sin{stroke:#b45309;stroke-width:6}
+.c-cos.dun,.c-sin.dun{stroke-width:2;stroke-dasharray:5 4}
+.c-sinlijn{stroke:#b45309;stroke-width:2.5;stroke-dasharray:8 5}
+.c-coslijn{stroke:var(--vak,#1d4fd8);stroke-width:2;stroke-dasharray:8 5}
+.c-golfsin{fill:none;stroke:#b45309;stroke-width:4;stroke-linejoin:round}
+.c-g1{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:9 5}
+.c-g2{fill:none;stroke:#7c3aed;stroke-width:2.5;stroke-dasharray:3 5;stroke-linecap:round}
+.c-maat{fill:none;stroke:var(--ink);stroke-width:2.5}
+.c-groot{stroke:#b9c4d6}
+.c-txt,.c-hoekt,.c-sint,.c-cost,.c-num,.c-kop{paint-order:stroke;stroke:#fff;stroke-width:5px;fill:var(--ink)}
+.c-txt{font-size:18px;font-weight:700}
+.c-hoekt{font-size:19px;font-weight:700}
+.c-kop{font-size:28px;font-weight:700}
+.c-num{font-size:16px}
+.c-sint{font-size:18px;font-weight:700;fill:#8f4207}
+.c-cost{font-size:18px;font-weight:700;fill:var(--vak,#1d4fd8)}
+.uitleg thead th{text-transform:none;letter-spacing:0}
+.uitleg table{margin-bottom:.8em}
+@media (max-width:480px){.uitleg table{width:100%;font-size:.88rem}.uitleg th,.uitleg td{padding-left:3px;padding-right:3px}}

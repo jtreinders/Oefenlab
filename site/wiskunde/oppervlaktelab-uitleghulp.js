@@ -1,8 +1,8 @@
-/* Hulpteksten bij Uitleg van Oppervlakte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met vijftien animaties (uitlegbeeld.js).
+/* Hulpteksten bij Uitleg van Oppervlakte (gedeeld/uitleghulp.js, regels: LABSTIJL.md §7a), met achttien animaties (uitlegbeeld.js).
    Stap-ID's: WALKS in oppervlaktelab.html. De maten in de voorbeelden liggen buiten de maten die Oefenen trekt.
    Getest in bronnen/tests/uitleghulp-wiskunde.test.mjs */
 (function () {
-  const { maak, zet, T, L, V, R, C, boog, haak, pijl, lijnpad, draai, loop, pk, rij, nl, klem, BRUIN, VAK, INKT } = globalThis.WisBeeld;
+  const { maak, zet, T, L, V, R, C, boog, punt, haak, pijl, lijnpad, draai, loop, pk, rij, nl, klem, BRUIN, VAK, INKT } = globalThis.WisBeeld;
   const anim = n => `<div data-uh-anim="${n}"></div>`, tussen = (a, b, u) => a + (b - a) * u;
   const BEELD = 'het beeld laat dit zien', SOM = 'alleen invullen en uitrekenen', WACHT = 'wacht op JT: twijfelpunt in de gewone uitleg (#2516)';
 
@@ -65,6 +65,27 @@
     ['Leg de punten om en om naast elkaar: punt omhoog, punt omlaag. Het wordt bijna een rechthoek.', { v: 1 }],
     ['De hoogte is de straal. De breedte is de halve omtrek: π × straal. Samen: π × straal × straal.', { v: 1 }]],
   teken: (s, i) => { const r = 76, n = 16, w = Math.PI * r / n, h = 180 / n; return rij(n, k => { const g = (k + .5) * 22.5, op = k % 2 === 0, doel = op ? 90 : 270, g0 = g > 270 && !op ? g : g, x1 = 180 + (k - 7.5) * w, y1 = op ? 100 + r / 2 : 100 - r / 2, x = 180 + (x1 - 180) * s.v, y = 92 + (y1 - 92) * s.v, a = g0 + (doel - g0) * s.v; return V([[x, y], ...Array.from({ length: 5 }, (_, j) => pk(x, y, r, a - h + j * h / 2))], { k: op ? 1 : 2, d: 1.2 }); }) + (i === 2 ? T(180, 172, 'halve omtrek = π × straal', { k: BRUIN }) + T(34, 104, 'straal', { k: BRUIN, m: 15 }) + T(180, 200, 'π × straal × straal') : ''); } }));
+
+  /* Taart in punten van 45°: hoeveel punten maken de taart vol? */
+  zet('op-taart', maak({ naam: 'Een taartpunt van 45 graden wordt steeds een plek verder gelegd tot de taart vol is', hoog: 210, scenes: [
+    ['Eén taartpunt met een hoek van 45°.', { n: 1 }],
+    ['Leg er steeds zo een punt naast. De hoeken tel je op: 45°, 90°, 135°, …', { n: 5 }],
+    ['Na 8 punten is de taart rond: 8 × 45° = 360°. Eén punt is dus een achtste deel.', { n: 8 }]],
+  teken: s => { const X = 120, Y = 104, r = 84, n = Math.max(1, Math.floor(s.n + 1e-6)); return C(X, Y, r, { k: '#fff', r: '#8a94a6' }) + rij(n, i => V([[X, Y], ...Array.from({ length: 10 }, (_, j) => pk(X, Y, r, 45 * i + 5 * j))], { k: i ? 1 : 2, d: 1.8 })) + T(284, 92, `${n} × 45°`, { m: 20 }) + T(284, 122, `= ${45 * n}°`, { m: 20, k: VAK }); } }));
+
+  /* Pizza met diameter 30 cm in 6 punten: de korst wordt rechtgetrokken. 6,6 px = 1 cm rond, uitgerekt langs een lijn van 311 px. */
+  zet('op-korst', maak({ naam: 'De korst van een pizza met zes punten wordt rechtgebogen; één punt heeft een zesde van de korst', hoog: 212, scenes: [
+    ['Een pizza van 30 cm breed, in 6 punten van 60°. Kijk alleen naar de korst.', { u: 0 }],
+    ['Buig de hele korst recht. Hij is even lang als de omtrek: π × 30 ≈ 94,2 cm.', { u: 1 }],
+    ['Bij één punt hoort een zesde van de korst: 94,2 : 6 ≈ 15,7 cm. Dat is de cirkelboog.', { u: 1 }]],
+  teken: (s, i) => { const r = 49.5, om = 2 * Math.PI * r, X = 180, Y = 78, kr = (1 - s.u) / r, plek = l => { const m = l - om / 2; return kr < 1e-4 ? [X + m, 168] : [X + Math.sin(m * kr) / kr, tussen(Y - r, 168, s.u) + (1 - Math.cos(m * kr)) / kr]; }; const stuk = (a, b, o) => lijnpad(Array.from({ length: 61 }, (_, j) => plek(om * (a + (b - a) * j / 60))), o); return (s.u < .02 || s.u > .98 ? C(X, Y, r, { k: 'licht', r: false }) + rij(6, j => L(X, Y, ...pk(X, Y, r, 90 + 60 * j), { k: '#8a94a6', d: 1.5 })) : '') + stuk(0, 1, { k: BRUIN, d: 7 }) + (i === 2 ? stuk(3 / 6, 4 / 6, { k: '#f4b03c', d: 11 }) + V([[X, Y], ...Array.from({ length: 13 }, (_, j) => pk(X, Y, r, 90 - 5 * j))], { k: 2 }) : '') + (i ? rij(7, j => L(X - om / 2 + om * j / 6, 158, X - om / 2 + om * j / 6, 178, { d: 1.5, o: klem(s.u * 10 - 9) })) + T(X, 204, i === 2 ? '15,7 cm is 1 van de 6 stukken' : 'hele korst ≈ 94,2 cm') : ''); } }));
+
+  /* Een touwtje om een wiel: hoeveel graden loopt het rond? Omtrek 100 cm, touw 35 cm: 126°. */
+  zet('op-touwtje', maak({ naam: 'Een touwtje van 35 centimeter wordt langs een wiel met een omtrek van 100 centimeter gelegd', hoog: 206, scenes: [
+    ['Een wiel met een omtrek van 100 cm. Je hebt een touwtje van 35 cm.', { b: 0 }],
+    ['Leg het touwtje langs de rand. Het bedekt 35 van de 100 cm: 35% van het rondje.', { b: 1 }],
+    ['Een heel rondje is 360°. Neem ook daarvan 35%: 0,35 × 360 = 126°.', { b: 1 }]],
+  teken: (s, i) => { const X = 110, Y = 104, r = 78, g = 126 * s.b; return C(X, Y, r, { k: 'licht', d: 3 }) + (i === 2 ? punt(X, Y, 34, 0, 126, { k: 1 }) + L(X, Y, X + r, Y) + L(X, Y, ...pk(X, Y, r, 126)) + T(...pk(X, Y, 50, 63), '126°', { m: 17 }) : '') + (s.b ? boog(X, Y, r, 0, g, { k: '#c2410c', d: 8 }) : '') + (s.b < .98 ? L(218, 180, 218 + 171 * .72 * (1 - s.b), 180, { k: '#c2410c', d: 8 }) : '') + T(280, 70, 'touwtje: 35 cm', { k: '#c2410c' }) + T(280, 100, 'rondje: 100 cm') + (i ? T(280, 130, '35 : 100 = 35%', { k: VAK }) : ''); } }));
 
   /* Piramide met grondvlak 10 m en hoogte 12 m: langs de schuine kant is het 13 m. 14 px = 1 m. */
   zet('op-klimmer', maak({ naam: 'In een piramide gaat een lift recht omhoog; buiten klimt iemand langs de schuine kant', hoog: 232, scenes: [
@@ -164,6 +185,17 @@
       snap: `<p>Twee formules met π: welke hoort waarbij? Kijk naar de <b>eenheid</b>.</p>
 <ul><li>Oppervlakte is in cm². Daarvoor heb je cm × cm nodig, dus twee keer de straal: π × straal × straal.</li><li>Omtrek is in cm. Daar komt maar één maat in voor: π × diameter.</li></ul>${anim('op-eenheid')}`,
       meer: `<p>Waarom is het π × straal × straal? Snijd een pizza in punten en leg ze om en om. Dan krijg je bijna een rechthoek. Hoe smaller de punten, hoe rechter hij wordt.</p>${anim('op-pizza')}`
+    },
+    'sector-deel': {
+      snap: `<p>Waarom deel je door <b>360</b>? Omdat een heel rondje 360° is. Leg maar eens taartpunten naast elkaar tot de taart vol is.</p>
+<p>De straal doet er hier niet toe. Bij een grote en een kleine taart is een punt van 45° altijd een achtste deel.</p>${anim('op-taart')}`
+    },
+    'sector-boog': {
+      snap: `<p>Haal je de boog en de sector door elkaar? De boog is de <b>korst</b> van een pizzapunt. Dat is een lengte, in cm. De twee rechte snijkanten horen er niet bij.</p>${anim('op-korst')}`
+    },
+    'sector-oppervlakte': { geen: 'zelfde deel als in de vorige stappen; alleen invullen' },
+    'sector-hoek': {
+      snap: `<p>Terugrekenen gaat ook via het <b>deel</b>. Vraag je af: welk deel van het rondje bedekt de boog? De hoek is hetzelfde deel van 360°.</p>${anim('op-touwtje')}`
     },
     'balk-buitenkant': { geen: BEELD }, 'balk-uitslag': { geen: BEELD }, 'balk-optellen': { geen: SOM },
     'prisma-wat': { geen: BEELD }, 'prisma-uitslag': { geen: SOM },

@@ -20,7 +20,8 @@ TOETSLAB.add({
   {id:'medmod',t:'Je kunt de mediaan en de modus bepalen.',lab:L},
   {id:'kwartiel',t:'Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.',lab:L},
   {id:'boxplot',t:'Je kunt een boxplot aflezen.',lab:L},
-  {id:'klassen',t:'Je kunt werken met een klassenindeling.',lab:L}
+  {id:'klassen',t:'Je kunt werken met een klassenindeling.',lab:L},
+  {id:'steelmaak',t:'Je kunt een steelbladdiagram maken.',lab:L}
  ],
  vragen:[
   {ld:'aflezen',type:'getal',q:'In een cirkeldiagram hoort bij "fiets" een sector van 90°. Hoeveel procent van de leerlingen komt op de fiets?',a:25.0,tol:0.05,uitleg:'90 : 360 × 100% = 25%.',rtti:'T1',eenheid:'%',fouten:[[90,'Een hele cirkel is 360°, niet 100°.']],id:'sta1',familie:'sta1'},
@@ -115,7 +116,17 @@ TOETSLAB.add({
   {ld:'klassen',type:'mc',q:'Klassen: 0 – < 5, 5 – < 10, enzovoort. In welke klasse valt de waarneming 20?',opts:['20 – < 25','15 – < 20','in allebei'],a:0,uitleg:'– < 20 betekent: kleiner dan 20. Dus 20 hoort bij de volgende klasse.',rtti:'R',id:'sta19-2',familie:'sta19'},
   {ld:'klassen',type:'mc',q:'Klassen: 0 – < 5, 5 – < 10, enzovoort. In welke klasse valt de waarneming 5?',opts:['5 – < 10','0 – < 5','in allebei'],a:0,uitleg:'– < 5 betekent: kleiner dan 5. Dus 5 hoort bij de volgende klasse.',rtti:'R',id:'sta19-3',familie:'sta19'},
   {ld:'klassen',type:'mc',q:'Klassen: 10 – < 20, 20 – < 30, enzovoort. In welke klasse valt de waarneming 20?',opts:['20 – < 30','10 – < 20','in allebei'],a:0,uitleg:'– < 20 betekent: kleiner dan 20. Dus 20 hoort bij de volgende klasse.',rtti:'R',id:'sta19-4',familie:'sta19'},
-  {ld:'klassen',type:'mc',q:'Klassen: 0 – < 10, 10 – < 20, enzovoort. In welke klasse valt de waarneming 30?',opts:['30 – < 40','20 – < 30','in allebei'],a:0,uitleg:'– < 30 betekent: kleiner dan 30. Dus 30 hoort bij de volgende klasse.',rtti:'R',id:'sta19-5',familie:'sta19'}
+  {ld:'klassen',type:'mc',q:'Klassen: 0 – < 10, 10 – < 20, enzovoort. In welke klasse valt de waarneming 30?',opts:['30 – < 40','20 – < 30','in allebei'],a:0,uitleg:'– < 30 betekent: kleiner dan 30. Dus 30 hoort bij de volgende klasse.',rtti:'R',id:'sta19-5',familie:'sta19'},
+  {ld:'steelmaak',type:'getal',q:'Je maakt een steelbladdiagram van 28, 30, 30, 25, 31, 25. De steel is het tiental. Hoeveel bladeren komen er achter steel 2?',a:3,tol:0,uitleg:'Achter steel 2 staan de bladeren 5 5 8: dat zijn er 3.',rtti:'R',id:'sta20',familie:'sta20'},
+  {ld:'steelmaak',type:'getal',q:'Je maakt een steelbladdiagram van 43, 56, 55, 43, 57. De steel is het tiental. Hoeveel bladeren komen er achter steel 4?',a:2,tol:0,uitleg:'Achter steel 4 staan de bladeren 3 3: dat zijn er 2.',rtti:'R',id:'sta20-2',familie:'sta20'},
+  {ld:'steelmaak',type:'getal',q:'Je maakt een steelbladdiagram van 58, 44, 56, 50, 45, 44. De steel is het tiental. Hoeveel bladeren komen er achter steel 4?',a:3,tol:0,uitleg:'Achter steel 4 staan de bladeren 4 4 5: dat zijn er 3.',rtti:'R',id:'sta20-3',familie:'sta20'},
+  {ld:'steelmaak',type:'getal',q:'Je maakt een steelbladdiagram van 45, 50, 52, 42, 49, 59, 48. De steel is het tiental. Hoeveel bladeren komen er achter steel 4?',a:4,tol:0,uitleg:'Achter steel 4 staan de bladeren 2 5 8 9: dat zijn er 4.',rtti:'R',id:'sta20-4',familie:'sta20'},
+  {ld:'steelmaak',type:'getal',q:'Je maakt een steelbladdiagram van 65, 64, 78, 69, 76, 74, 67. De steel is het tiental. Hoeveel bladeren komen er achter steel 6?',a:4,tol:0,uitleg:'Achter steel 6 staan de bladeren 4 5 7 9: dat zijn er 4.',rtti:'R',id:'sta20-5',familie:'sta20'},
+  {ld:'steelmaak',type:'mc',q:'Waarnemingen: 55, 55, 57, 51. Welke rij hoort in het steelbladdiagram?',opts:['5 | 1 5 5 7','5 | 1 5 7','5 | 5 5 7 1'],a:0,uitleg:'Zet de bladeren op volgorde. Een getal dat twee keer voorkomt, schrijf je twee keer op.',rtti:'T1',id:'sta21',familie:'sta21'},
+  {ld:'steelmaak',type:'mc',q:'Waarnemingen: 58, 53, 52, 53. Welke rij hoort in het steelbladdiagram?',opts:['5 | 2 3 3 8','5 | 2 3 8','5 | 8 3 2 3'],a:0,uitleg:'Zet de bladeren op volgorde. Een getal dat twee keer voorkomt, schrijf je twee keer op.',rtti:'T1',id:'sta21-2',familie:'sta21'},
+  {ld:'steelmaak',type:'mc',q:'Waarnemingen: 49, 49, 47, 48. Welke rij hoort in het steelbladdiagram?',opts:['4 | 7 8 9 9','4 | 7 8 9','4 | 9 9 7 8'],a:0,uitleg:'Zet de bladeren op volgorde. Een getal dat twee keer voorkomt, schrijf je twee keer op.',rtti:'T1',id:'sta21-3',familie:'sta21'},
+  {ld:'steelmaak',type:'mc',q:'Waarnemingen: 50, 58, 56, 50. Welke rij hoort in het steelbladdiagram?',opts:['5 | 0 0 6 8','5 | 0 6 8','5 | 0 8 6 0'],a:0,uitleg:'Zet de bladeren op volgorde. Een getal dat twee keer voorkomt, schrijf je twee keer op.',rtti:'T1',id:'sta21-4',familie:'sta21'},
+  {ld:'steelmaak',type:'mc',q:'Waarnemingen: 59, 54, 59, 52. Welke rij hoort in het steelbladdiagram?',opts:['5 | 2 4 9 9','5 | 2 4 9','5 | 9 4 9 2'],a:0,uitleg:'Zet de bladeren op volgorde. Een getal dat twee keer voorkomt, schrijf je twee keer op.',rtti:'T1',id:'sta21-5',familie:'sta21'}
  ]
 });
 })();
