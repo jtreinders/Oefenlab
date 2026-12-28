@@ -6,6 +6,8 @@ import {turbineCalculations} from '../machines/rekenvragen.js';
 import {range as R,choice as C,metric as M} from '../machines/gegevens.js';
 import {steam,brayton,propulsion,water,plant} from './model.js';
 import {steamView,gasView,waterView,cycleChart,plantView} from './beeld.js';
+import {schoepView} from './schoepbeeld.js';
+import {raketlessen} from './raketles.js';
 import {questions} from './vragen.js';
 import {oefenvragen} from './oefenvragen.js';
 
@@ -22,12 +24,13 @@ const locations={
   'Riviercentrale':{head:8,flow:40}
 };
 const waterMetrics=r=>[M('Doorstromend debiet',r.flow,'m³/s',2),M('Hydraulisch vermogen',r.hydraulic,'kW'),M('Mechanisch vermogen',r.mechanical,'kW'),M('Rendement in dit model',100*r.efficiency,'%')];
+const schoepen=(p,t,v)=>v.overlay==='Compressorschoepen'?schoepView('compressor',t,v,p.flow>0):v.overlay==='Turbineschoepen'?schoepView('reactie',t,v,p.flow>0):null;
 function aircraft(propeller) {
   return {
     id:propeller?'turboprop':'straalmotor',title:propeller?'Turboprop':'Straalmotor',
     summary:propeller?'De gasturbine levert asvermogen aan de propeller via een reductiekast.':'Een turbojet versnelt vooral de kernlucht. De turbofan versnelt daarnaast een grotere massa bypasslucht.',
     inputs:[...(propeller?[]:[C('type','Motortype',['Turbojet','Turbofan']),R('bypass','Bypassverhouding','kg/kg',5,0,12,0.5)]),air,fuel,ambient,ambientPressure,speed],
-    overlays:['Geen','Temperatuur'],
+    overlays:['Geen','Temperatuur','Compressorschoepen','Turbineschoepen'],
     stapIds:propeller?['prop-aandrijving','prop-reductiekast','prop-bijdragen']:['jet-kern','jet-bypass','jet-stuwkracht'],
     steps:propeller?[
       ['Aandrijfvermogen','Na de compressie en verbranding zet gas uit in de turbine. Een deel van het turbinevermogen gaat naar de compressor. Een aparte vermogenturbine drijft via een as de reductiekast aan.',0.2],
@@ -43,7 +46,7 @@ function aircraft(propeller) {
       M(propeller?'Stuwkracht propeller':'Stuwkracht bypass',r.secondaryThrust/1000,'kN',2),M('Totale stuwkracht',r.thrust/1000,'kN',2),
       ...(propeller?[M('Luchtvermogen propeller',r.propPower/1000,'kW')]:[M('Uitlaatsnelheid bypass',r.secondaryExit,'m/s')]),
       M('Chemisch vermogen',r.thermal/1000,'kW')],
-    draw:(p,r,t,v)=>gasView(p,r,t,v,propeller?'prop':'jet')
+    draw:(p,r,t,v)=>schoepen(p,t,v)??gasView(p,r,t,v,propeller?'prop':'jet')
   };
 }
 export const modules = [
@@ -51,31 +54,33 @@ export const modules = [
     id:'stoomturbine',title:'Stoomturbine',
     summary:'Stoom zet uit over vier trappen. Leidschoepen richten de stoom op de rotor, die asvermogen levert.',
     inputs:[C('type','Trappenprincipe',['Impuls','Reactie']),R('inlet','Inlaatdruk','bar absoluut',18,6,36,0.5),R('outlet','Uitlaatdruk','bar absoluut',2,1.1,5,0.1),R('temp','Inlaattemperatuur','°C',490,440,620,5),R('flow','Stoommassastroom','kg/s',18,0,36)],
-    overlays:['Geen','Druk','Temperatuur'],
-    stapIds:['stoom-inlaat','impuls-reactie','stoom-generator'],
+    overlays:['Geen','Druk','Temperatuur','Schoepen'],
+    stapIds:['stoom-inlaat','impuls-reactie','schoep-driehoek','stoom-generator'],
     steps:[
       ['Inlaat en uitlaat','De inlaat voert warme stoom aan onder hoge druk. De doorsnede wordt ruimer per trap, omdat de stoom bij expansie meer ruimte inneemt. De stoom passeert de schoepkanalen rond de as en verlaat de behuizing via de uitlaat; de massieve aandrijfas voert zelf geen stoom.',0.2,'Druk'],
       ['Impuls en reactie','In een impulstrap valt de druk vooral over de vaste leidschoepen. In een reactietrap zet stoom ook verder uit in de rotorkanalen. Bij beide ontwerpen verandert de impuls van de stoom.',0.6],
+      ['Kijken langs de schoepen','Hier zijn de schoepen van één trap uitgerold tot een plat vlak. De vaste leidschoepen buigen de stoom en maken hem sneller. De draaiende schoepen buigen de stoom weer terug. Daardoor duwt de stoom de rotor vooruit. Wissel van trappenprincipe en vergelijk de vorm.',0.75,'Schoepen'],
       ['Naar de generator','Het stromende gas levert koppel op de rotor. De aandrijfas brengt het vermogen naar de generator. De stoom verlaat de laatste trap met een lagere temperatuur en druk.',0.9,'Temperatuur']
     ],
     model:steam,speed:p=>p.flow/24,
     metrics:r=>[M('Temperatuur uitlaat',r.temperatures.at(-1)-273.15,'°C'),M('Uitlaatdruk',r.pressures.at(-1),'bar absoluut',2),M('Asvermogen',r.power,'kW',0),M('Elektrisch vermogen',r.electric,'kW',0)],
-    draw:steamView
+    draw:(p,r,t,v)=>v.overlay==='Schoepen'?schoepView(p.type==='Reactie'?'reactie':'impuls',t,v,p.flow>0):steamView(p,r,t,v)
   },
   {
     id:'gasturbine',title:'Gasturbine',
     summary:'De turbine drijft de compressor aan via dezelfde as. Het overblijvende vermogen is voor de generator.',
     inputs:[ambient,R('hot','Inlaattemperatuur turbine','°C',1150,940,1400,10),ratio,R('flow','Luchtmassastroom','kg/s',48,0,100),cycle],
-    overlays:['Geen','Temperatuur','T-s-diagram'],
-    stapIds:['gas-verbranding','turbine-as','brayton'],
+    overlays:['Geen','Temperatuur','Compressorschoepen','Turbineschoepen','T-s-diagram'],
+    stapIds:['gas-verbranding','schoep-compressor','turbine-as','brayton'],
     steps:[
       ['Compressor en verbranding','De compressor verhoogt de lucht­druk. In de verbrandingskamer wordt energie toegevoegd bij ongeveer constante druk.',0.2,'Temperatuur'],
+      ['Schoepen in de compressor','Een compressor werkt andersom dan een turbine. De as drijft hier de draaiende schoepen aan. Die geven de lucht snelheid en energie. De vaste schoepen erachter remmen de lucht af. Daarbij stijgt de druk. Eén trap geeft maar een klein beetje druk, dus zitten er veel achter elkaar.',0.35,'Compressorschoepen'],
       ['Turbine en as','De turbine onttrekt arbeid aan de hete gassen. Trek het compressorvermogen af van het turbinevermogen om het netto asvermogen te vinden.',0.5],
       ['Braytoncyclus','In het ideale T-s-diagram zijn compressie en expansie isentropisch. Bij werkelijke trappen groeit de entropie tijdens die veranderingen. Het diagram verbindt berekende toestandspunten.',0.7,'T-s-diagram']
     ],
     model:brayton,speed:p=>p.flow/75,
     metrics:r=>[M('Compressorvermogen',r.compressor,'kW',0),M('Turbinevermogen',r.turbine,'kW',0),M('Netto asvermogen',r.net,'kW',0),M('Toegevoerde warmte',r.input,'kW',0),M('Rendement',r.efficiency*100,'%')],
-    draw:(p,r,t,v)=>v.overlay==='T-s-diagram'?cycleChart(r):gasView(p,r,t,v)
+    draw:(p,r,t,v)=>v.overlay==='T-s-diagram'?cycleChart(r):schoepen(p,t,v)??gasView(p,r,t,v)
   },
   aircraft(false),
   aircraft(true),
@@ -118,7 +123,7 @@ export const modules = [
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];module.oefenen=oefenvragen[module.id];});
 
-modules.push(wkkModule, ...gasproceslessen, phaseExchanger, rankineLesson);
+modules.push(wkkModule, ...gasproceslessen, phaseExchanger, rankineLesson, ...raketlessen);
 
 const onderzoek = {
   "stoomturbine": {

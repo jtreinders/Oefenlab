@@ -84,7 +84,9 @@ export function gasView(p,r,t,v,mode='gas') {
     ${brander(spinning&&p.fuel!==0,t)}
     ${repeat(8,i=>`<path d="M${300+i*7} 132 v12 M${300+i*7} 205 v12" stroke="#ead1a8" stroke-width="1.5"/>`)}
     ${stationary?pipe('M480 204 V246',22,'#ffd3b1'):''}
-    ${v.flow&&spinning?flow(turboFan?'M4 214 H76 Q165 207 250 201':'M44 212 Q165 205 250 201',t,blue,2.3)+flow(stationary?'M250 201 Q309 213 354 205 H480 V290 H602':'M250 201 Q309 213 354 205 Q465 199 612 212',t,orange,2.4):''}
+    ${v.flow&&spinning?flow(turboFan?'M4 214 H76 Q165 207 250 201':'M44 212 Q165 205 250 201',t,blue,2.3)+flow(turboFan?'M4 146 H76 Q165 153 250 159':'M44 148 Q165 155 250 159',t,blue,2.3)
+      +flow(stationary?'M250 201 Q266 204 282 209 H346 Q364 207 385 204 H480 V290 H602':'M250 201 Q266 204 282 209 H346 Q372 206 400 204 Q500 202 612 212',t,orange,2.4)
+      +flow(stationary?'M250 159 Q266 156 282 150 H346 Q364 153 385 156 H470':'M250 159 Q266 156 282 150 H346 Q372 154 400 156 Q500 158 612 148',t,orange,2.4):''}
     ${propeller?shaft(98,180,400,17):shaft(61,180,stationary?452:437,17)}${bearing(127,180,15)}${bearing(476,180,17)}
     ${stages([155,181,207,232],[49,42,33,27],t,180,false,gasWall)}${stages([385,414,444],[35,43,49],t,180,false,gasWall)}
     ${turboFan?`${shaft(38,180,30,17)}${waaier(40,180,26,97)}`:''}

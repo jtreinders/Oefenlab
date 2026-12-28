@@ -2,6 +2,7 @@
 // Spaarzaam: alleen een knop bij een echt struikelpunt of bij iets verrassends. Eigen getallen, geen antwoorden van oefenvragen.
 import './uitleganimaties.js';
 import './hulpanimaties.js';
+import './raketanimaties.js';
 
 export const HULP = {
   'stoom-inlaat': { geen: 'De stap beschrijft de weg van de stoom. Het beeld laat die zien.' },
@@ -10,8 +11,14 @@ export const HULP = {
       <div data-uh-anim="turbine-sproeier"></div>
       <p>In de turbine is het stoom in plaats van water.</p>`
   },
+  'schoep-driehoek': {
+    snap: `<p>Waarom staan er twee snelheden in het beeld, c en w? Dezelfde stoom ziet er anders uit voor iemand die meebeweegt. Dat ken je van de regen.</p>
+      <div data-uh-anim="turb-regen"></div>
+      <p>De rotorschoep is de loper. Zijn voorkant wijst precies in de richting waarin de stoom voor hem aankomt. Zo stroomt de stoom zonder klap het kanaal in.</p>`
+  },
   'stoom-generator': { geen: 'De stap vat samen waar het vermogen heen gaat.' },
   'gas-verbranding': { geen: 'De stap noemt twee onderdelen en wat ze doen.' },
+  'schoep-compressor': { geen: 'Het beeld laat het verschil met een turbinetrap zien. Kies ook Turbineschoepen en vergelijk.' },
   'turbine-as': {
     snap: `<p>Waarom houdt de turbine iets over? Hij drijft zelf de compressor aan, en die perst weer lucht voor de turbine. Het verschil zit in de vlam. Heet gas neemt veel meer ruimte in dan de koude lucht die erin ging. Daarom levert het uitzetten meer op dan het samenpersen kostte.</p>
       <div data-uh-anim="turb-verdeling"></div>
@@ -95,6 +102,19 @@ export const HULP = {
       <div data-uh-anim="turb-liter"></div>
       <p>Eén kilo water is 1 liter. Dezelfde kilo als stoom bij gewone luchtdruk is ongeveer <strong>1700 liter</strong>. Al die liters samenpersen zou bijna alles kosten wat de turbine oplevert. Eén litertje water op druk brengen kost bijna niets. Daarom kan de pomp klein zijn, ook in een grote centrale.</p>`
   },
+  'ra-tanks': { geen: 'De stap vergelijkt met de straalmotor. Die staat in dit lab bij Onderdeel.' },
+  'ra-pompen': { geen: 'Volg de pijlen van de gasgenerator naar de turbine. Een extra beeld voegt niets toe.' },
+  'ra-keel': {
+    meer: `<p>Langzaam gas versnelt in een nauwer kanaal, net als water in een tuinslang. Gaat het gas sneller dan het geluid, dan draait dat om. De dichtheid daalt dan sneller dan de snelheid stijgt. Het gas heeft daarom een <strong>wijder</strong> kanaal nodig om verder te versnellen.</p>
+      <p class="uh-som">massa per seconde = dichtheid × oppervlak × snelheid, en die blijft overal gelijk</p>`
+  },
+  'ra-koeling': { geen: 'Het koelkanaal in de wand is in de tekening te volgen.' },
+  'ra-hoogte': {
+    snap: `<p>Waarom telt de buitenlucht mee? Kijk naar een weerballon die opstijgt.</p>
+      <div data-uh-anim="ra-ballon"></div>
+      <p>Zo gaat het ook met de straal van de raket. Hoog in de lucht wil het gas verder uitzetten. Dan is er een grotere straalpijp nodig om al dat gas netjes naar achteren te sturen.</p>`
+  },
+  'ra-stuwkracht': { geen: 'Bij Straalmotor, stap Stuwkracht, staat een animatie over weggooien en teruggeduwd worden. Die geldt hier ook.' },
   vervolg: [
     { naar: '../stoomlab/index.html', tekst: 'Stoom en warmte', waarom: 'Hier volg je de stoom van de ketel tot de machine.' },
     { naar: '../warmtepomplab/index.html', tekst: 'Warmtepomp en koelkast', waarom: 'Ook een kringloop met verdampen en condenseren, maar dan andersom gebruikt.' }
