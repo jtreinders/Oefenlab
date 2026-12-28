@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/grafiek.js"></script>
 <script src="../gedeeld/uitleghulp.js"></script>
 <script src="uitlegbeeld.js"></script>
@@ -51,7 +52,6 @@
 @media (max-width:880px) and (max-height:640px){body.vraag-actief .viewer-card{position:relative}}
 @media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;overflow-wrap:break-word;hyphens:auto}}
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
-.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -59,6 +59,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Grafen en netwerken <small>punten, lijnen en slimme routes</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -84,6 +85,20 @@
     <p>Bron van de kaart van Koningsbergen: Merian-Erben, 1652, publiek domein, via <a href="https://commons.wikimedia.org/wiki/File:Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg" rel="noopener">Wikimedia Commons</a>. De nummers en letters zijn toegevoegd.</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>grafen grafentheorie netwerk knoop tak graad Euler Eulerwandeling Eulerkring Koningsbergen bruggen Hamilton handelsreiziger kortste route Dijkstra boom minimale opspannende boom Kruskal Prim vlakke graaf K5 K3,3 kleuren vierkleurenstelling rooster buurmatrix</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt knopen, takken en graden aanwijzen en rekenen met de som van de graden.</li><li>Je kunt met de graden bepalen of er een Eulerwandeling of Eulerkring is en er een lopen.</li><li>Je kunt een Hamiltonpad of Hamiltonkring zoeken en de kortste rondrit bij een kleine graaf.</li><li>Je kunt de kortste route vinden met het algoritme van Dijkstra.</li><li>Je kunt een minimale opspannende boom maken met Kruskal of Prim.</li><li>Je kunt uitleggen wat een vlakke graaf is en rekenen met V − E + F = 2 en E ≤ 3V − 6.</li><li>Je kunt een graaf kleuren met zo min mogelijk kleuren en er een rooster mee maken.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>een netwerk van zeven knopen met getallen op de takken. De kortste route van links naar rechts is blauw. In elke knoop staat de kortste afstand vanaf het begin.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/matrices.html">Matrices en determinanten</a></li><li><a href="../wiskunde/kegelsneden.html">Kegelsneden</a></li><li><a href="../wiskunde/getaltheorie.html">Getaltheorie</a></li><li><a href="../wiskunde/groepen-permutaties.html">Groepen en permutaties</a></li><li><a href="../wiskunde/logica-bewijzen.html">Logica, verzamelingen en bewijzen</a></li><li><a href="../wiskunde/optimaliseren-voorwaarden.html">Optimaliseren met voorwaarden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
 <script>
 const LAB_ID='grafen-netwerken';
@@ -165,25 +180,43 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
      teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG,R=null,Q=null,NIV=null;
-/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
-   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
-const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
 const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
 function renderOefen(){
   TK=null;
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
   toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
-  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){
@@ -247,7 +280,7 @@ function renderVraag(focus){
     if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
     Q.fout=true;
     const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
-    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
     $(`#in${i}_${mis}`).focus();
   }));
   $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
@@ -293,15 +326,16 @@ let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
 /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
 const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
-function gaNaarStap(id){LAB.WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
 function renderUitleg(){
   TK=null;
-  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
   toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
     ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
@@ -315,17 +349,16 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{
     if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
     if(W===wk.s.length-1)W=0;
-    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
     door();renderUitleg();$('#wspeel').focus();};
   if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
-  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
 function start(){PROG=lees('voortgang',{});
-  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
-    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  maakNiveaus();
   const hervat=HULP_AAN()?UitlegHulp.hervat():null;
   zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
 /* ---------- Grafen en netwerken ---------- */
@@ -470,7 +503,7 @@ const HULP={
     snap:`<p>Loop je vast? Dan heb je een rondje, maar nog niet alles. <b>Plak er een tweede rondje in.</b></p>${an('gn-lussen')}<p>Zijn er daarna nog takken over? Doe het nog een keer.</p>`,
     meer:`<p>Zijn er twee oneven knopen, dan werkt dezelfde truc. Loop eerst van de ene oneven knoop naar de andere. Plak daarna de rondjes erin.</p><p>Een straatveger die door alle straten moet, heeft vaak te veel oneven kruispunten. Hij moet dan straten dubbel rijden. Welke zijn het voordeligst? Dat heet het <b>Chinese postbodeprobleem</b>.</p>`},
   'gn-hamilton':{
-    snap:`<p>Haal Euler en Hamilton niet door elkaar. Denk aan een <b>veegwagen</b> en een <b>bezorger</b>.</p>${an('gn-wijk')}<p>Euler: elke tak. Hamilton: elke knoop.</p>`,
+    snap:`<p>Haal Euler en Hamilton niet door elkaar. Denk aan een <b>veegwagen</b> en een <b>bezorger</b>.</p>${an('gn-wijk')}<p>Euler: elke tak. Hamilton: elke knoop.</p><p>Vraag je dus steeds af: gaat het om de straten of om de adressen?</p>`,
     meer:`<p>Een bekend voorbeeld is de <b>paardensprong</b>. De 64 velden van een schaakbord zijn de knopen. Een tak loopt van het ene veld naar het andere als een paard zo kan springen. Er bestaat een route langs alle 64 velden.</p><p>De naam komt van William Rowan Hamilton. Hij bedacht in 1857 een puzzel: een rondje langs de 20 hoekpunten van een twaalfvlak.</p>`},
   'gn-hamlastig':{
     snap:`<p>Zo zie je soms snel dat het niet kan:</p><ul><li>Een knoop heeft maar 1 tak. Je komt er wel in, maar niet uit.</li><li>Zonder één bepaalde knoop valt de graaf uit elkaar. Je moet dan twee keer door die knoop.</li></ul><p>Vind je zoiets niet? Dan weet je het nog niet. Zoek dan zelf een rondje.</p>`,
@@ -479,10 +512,10 @@ const HULP={
     snap:`<p>Begin altijd bij A. Schrijf alle volgordes van B, C en D op: BCD, BDC, CBD, CDB, DBC, DCB. Dat zijn er 6.</p><p>Elke ronde staat er twee keer in: ABCDA is achterstevoren ADCBA. Dus zijn er 6 : 2 = <b>3</b> rondritten. Reken ze alle drie uit en neem de kleinste.</p>`,
     meer:`<p>Bij 20 steden zijn er ongeveer 6 · 10¹⁶ rondritten. Kijkt een computer er een miljard per seconde na, dan duurt dat bijna twee jaar. Er bestaan slimmere methoden, maar ook die worden heel traag bij veel steden.</p><p>In de praktijk is een <b>goede</b> route vaak genoeg. Bezorgdiensten zoeken daarom een route die bijna de kortste is.</p>`},
   'gn-gewicht':{
-    snap:`<p>Laat twee <b>fietsers</b> tegelijk vertrekken. Eén neemt de directe weg, één de omweg.</p>${an('gn-omweg')}<p>Tel dus geen takken, maar tel de getallen op.</p>`,
+    snap:`<p>Laat twee <b>fietsers</b> tegelijk vertrekken. Eén neemt de directe weg, één de omweg.</p>${an('gn-omweg')}<p>Tel dus geen takken, maar tel de getallen op.</p><p>Minder takken betekent niet altijd een kortere weg.</p>`,
     meer:`<p>Een gewicht hoeft geen afstand te zijn. Een routeplanner kan er ook de reistijd in zetten. Bij een file wordt het gewicht hoger. Dan verandert de kortste route, terwijl de wegen gelijk blijven.</p>`},
   'gn-dijkstra':{
-    snap:`<p>Zie de takken als <b>buizen</b>. Zet bij het begin de kraan open.</p>${an('gn-water')}<p>Dijkstra rekent precies dit uit: welke knoop wordt als volgende nat?</p>`,
+    snap:`<p>Zie de takken als <b>buizen</b>. Zet bij het begin de kraan open.</p>${an('gn-water')}<p>Dijkstra rekent precies dit uit: welke knoop wordt als volgende nat?</p><p>Het water komt altijd eerst aan bij de knoop die het dichtst bij is.</p>`,
     meer:`<p>Edsger Dijkstra was een Nederlandse informaticus. Hij bedacht het algoritme in 1956. Naar eigen zeggen kostte dat twintig minuten, op een terras in Amsterdam, zonder pen en papier.</p><p>Het werkt alleen als geen gewicht negatief is. Anders kan een omweg later toch nog korter worden. Dan is een vaste knoop niet echt zeker.</p>`},
   'gn-bijwerken':{
     snap:`<p>Vraag bij elke buur: <b>is het via de nieuwe knoop korter?</b></p><div class="tabelvak"><table><tr><th>buur van C</th><th>stond er</th><th>via C</th><th>wordt</th></tr><tr><td>B</td><td>7</td><td>3 + 2 = 5</td><td>5</td></tr><tr><td>D</td><td>∞</td><td>3 + 8 = 11</td><td>11</td></tr></table></div><p>Het teken ∞ betekent: nog geen route gevonden. Elke echte route is korter.</p>`},
@@ -522,7 +555,7 @@ const HULP={
     snap:`<p>Zet vijf <b>kinderen in een kring</b> en kleur om en om.</p>${an('gn-omenom')}<p>Bij zes kinderen krijgt de laatste kleur 2, en die staat naast een 1. Dan klopt het wel.</p>`,
     meer:`<p>Een graaf die je met twee kleuren kunt kleuren, heet <b>bipartiet</b>. Je kunt de knopen in twee groepen verdelen, met alleen takken tussen de groepen. Denk aan leerlingen en stageplekken: een tak loopt altijd van een leerling naar een plek.</p><p>Elke boom is bipartiet, want er zit geen enkele kring in.</p>`},
   'gn-vier':{
-    snap:`<p>Zo maak je van een <b>landkaart</b> een graaf.</p>${an('gn-landen')}<p>Landen die elkaar alleen in één punt raken, tellen niet als buren.</p>`,
+    snap:`<p>Zo maak je van een <b>landkaart</b> een graaf.</p>${an('gn-landen')}<p>Landen die elkaar alleen in één punt raken, tellen niet als buren.</p><p>Een lange grens telt net zo zwaar als een korte grens.</p>`,
     meer:`<p>In het beeld van deze stap zijn er vier kleuren nodig. Rond het midden ligt een kring van 5. Die kost er al drie, en het midden raakt ze allemaal.</p><p>In 1976 lieten Kenneth Appel en Wolfgang Haken een computer bijna 2000 gevallen nakijken. Het was een van de eerste grote bewijzen met een computer. Met <b>vijf</b> kleuren is het bewijs veel korter.</p>`},
   'gn-matrix':{
     snap:`<p>Lees de rij van A: 0 1 1 0 0 1. De enen staan onder B, C en F. Dat zijn de <b>buren van A</b>. Er zijn drie enen, dus de graad van A is 3.</p><p>Op de schuine lijn van linksboven naar rechtsonder staan nullen. Een knoop heeft hier geen tak naar zichzelf.</p>`,

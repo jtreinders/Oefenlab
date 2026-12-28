@@ -273,5 +273,22 @@
     "Een schotelantenne waarin evenwijdige signalen naar het brandpunt kaatsen",
     "Een hyperbool met een rechthoek en twee diagonalen als asymptoten",
     "Een punt dat rond een ellips loopt met een hoek t"
+  ],
+  "wiskunde/getaltheorie.html": [
+    "een restenklok met de getallen 0 tot en met 11. Pijlen van steeds 5 verder maken een ster langs alle plekken."
+  ],
+  "wiskunde/grafen-netwerken.html": [
+    "een netwerk van zeven knopen met getallen op de takken. De kortste route van links naar rechts is blauw. In elke knoop staat de kortste afstand vanaf het begin."
+  ],
+  "wiskunde/groepen-permutaties.html": [
+    "links een driehoek die is omgeklapt en gedraaid, met drie gestippelde spiegelassen en vaste plekken. Rechts de groepstabel van de driehoek, met de draaiingen blauw en de spiegelingen oranje."
+  ],
+  "wiskunde/logica-bewijzen.html": [
+    "links een Venndiagram met drie kringen A, B en C, waarin het deel van C dat ook in A of B ligt gestreept is. Rechts een waarheidstabel waarin p → q en ¬q → ¬p in elke rij dezelfde waarde hebben."
+  ],
+  "wiskunde/optimaliseren-voorwaarden.html": [
+    "een gekleurd gebied tussen twee lijnen en de assen. Een stippellijn schuift evenwijdig op tot hij nog net één hoekpunt raakt.",
+    "een halve cirkel waarin de straal en de hoogte twee gemiddelden laten zien. Verschuif het punt en de hoogte verandert.",
+    "de grafiek van x³ + px + q boven een kaart met p en q. Binnen de kromme zijn er drie oplossingen, erbuiten één."
   ]
 }

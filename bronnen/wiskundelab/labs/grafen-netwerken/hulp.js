@@ -139,7 +139,7 @@ const HULP={
     snap:`<p>Loop je vast? Dan heb je een rondje, maar nog niet alles. <b>Plak er een tweede rondje in.</b></p>${an('gn-lussen')}<p>Zijn er daarna nog takken over? Doe het nog een keer.</p>`,
     meer:`<p>Zijn er twee oneven knopen, dan werkt dezelfde truc. Loop eerst van de ene oneven knoop naar de andere. Plak daarna de rondjes erin.</p><p>Een straatveger die door alle straten moet, heeft vaak te veel oneven kruispunten. Hij moet dan straten dubbel rijden. Welke zijn het voordeligst? Dat heet het <b>Chinese postbodeprobleem</b>.</p>`},
   'gn-hamilton':{
-    snap:`<p>Haal Euler en Hamilton niet door elkaar. Denk aan een <b>veegwagen</b> en een <b>bezorger</b>.</p>${an('gn-wijk')}<p>Euler: elke tak. Hamilton: elke knoop.</p>`,
+    snap:`<p>Haal Euler en Hamilton niet door elkaar. Denk aan een <b>veegwagen</b> en een <b>bezorger</b>.</p>${an('gn-wijk')}<p>Euler: elke tak. Hamilton: elke knoop.</p><p>Vraag je dus steeds af: gaat het om de straten of om de adressen?</p>`,
     meer:`<p>Een bekend voorbeeld is de <b>paardensprong</b>. De 64 velden van een schaakbord zijn de knopen. Een tak loopt van het ene veld naar het andere als een paard zo kan springen. Er bestaat een route langs alle 64 velden.</p><p>De naam komt van William Rowan Hamilton. Hij bedacht in 1857 een puzzel: een rondje langs de 20 hoekpunten van een twaalfvlak.</p>`},
   'gn-hamlastig':{
     snap:`<p>Zo zie je soms snel dat het niet kan:</p><ul><li>Een knoop heeft maar 1 tak. Je komt er wel in, maar niet uit.</li><li>Zonder één bepaalde knoop valt de graaf uit elkaar. Je moet dan twee keer door die knoop.</li></ul><p>Vind je zoiets niet? Dan weet je het nog niet. Zoek dan zelf een rondje.</p>`,
@@ -148,10 +148,10 @@ const HULP={
     snap:`<p>Begin altijd bij A. Schrijf alle volgordes van B, C en D op: BCD, BDC, CBD, CDB, DBC, DCB. Dat zijn er 6.</p><p>Elke ronde staat er twee keer in: ABCDA is achterstevoren ADCBA. Dus zijn er 6 : 2 = <b>3</b> rondritten. Reken ze alle drie uit en neem de kleinste.</p>`,
     meer:`<p>Bij 20 steden zijn er ongeveer 6 · 10¹⁶ rondritten. Kijkt een computer er een miljard per seconde na, dan duurt dat bijna twee jaar. Er bestaan slimmere methoden, maar ook die worden heel traag bij veel steden.</p><p>In de praktijk is een <b>goede</b> route vaak genoeg. Bezorgdiensten zoeken daarom een route die bijna de kortste is.</p>`},
   'gn-gewicht':{
-    snap:`<p>Laat twee <b>fietsers</b> tegelijk vertrekken. Eén neemt de directe weg, één de omweg.</p>${an('gn-omweg')}<p>Tel dus geen takken, maar tel de getallen op.</p>`,
+    snap:`<p>Laat twee <b>fietsers</b> tegelijk vertrekken. Eén neemt de directe weg, één de omweg.</p>${an('gn-omweg')}<p>Tel dus geen takken, maar tel de getallen op.</p><p>Minder takken betekent niet altijd een kortere weg.</p>`,
     meer:`<p>Een gewicht hoeft geen afstand te zijn. Een routeplanner kan er ook de reistijd in zetten. Bij een file wordt het gewicht hoger. Dan verandert de kortste route, terwijl de wegen gelijk blijven.</p>`},
   'gn-dijkstra':{
-    snap:`<p>Zie de takken als <b>buizen</b>. Zet bij het begin de kraan open.</p>${an('gn-water')}<p>Dijkstra rekent precies dit uit: welke knoop wordt als volgende nat?</p>`,
+    snap:`<p>Zie de takken als <b>buizen</b>. Zet bij het begin de kraan open.</p>${an('gn-water')}<p>Dijkstra rekent precies dit uit: welke knoop wordt als volgende nat?</p><p>Het water komt altijd eerst aan bij de knoop die het dichtst bij is.</p>`,
     meer:`<p>Edsger Dijkstra was een Nederlandse informaticus. Hij bedacht het algoritme in 1956. Naar eigen zeggen kostte dat twintig minuten, op een terras in Amsterdam, zonder pen en papier.</p><p>Het werkt alleen als geen gewicht negatief is. Anders kan een omweg later toch nog korter worden. Dan is een vaste knoop niet echt zeker.</p>`},
   'gn-bijwerken':{
     snap:`<p>Vraag bij elke buur: <b>is het via de nieuwe knoop korter?</b></p><div class="tabelvak"><table><tr><th>buur van C</th><th>stond er</th><th>via C</th><th>wordt</th></tr><tr><td>B</td><td>7</td><td>3 + 2 = 5</td><td>5</td></tr><tr><td>D</td><td>∞</td><td>3 + 8 = 11</td><td>11</td></tr></table></div><p>Het teken ∞ betekent: nog geen route gevonden. Elke echte route is korter.</p>`},
@@ -191,7 +191,7 @@ const HULP={
     snap:`<p>Zet vijf <b>kinderen in een kring</b> en kleur om en om.</p>${an('gn-omenom')}<p>Bij zes kinderen krijgt de laatste kleur 2, en die staat naast een 1. Dan klopt het wel.</p>`,
     meer:`<p>Een graaf die je met twee kleuren kunt kleuren, heet <b>bipartiet</b>. Je kunt de knopen in twee groepen verdelen, met alleen takken tussen de groepen. Denk aan leerlingen en stageplekken: een tak loopt altijd van een leerling naar een plek.</p><p>Elke boom is bipartiet, want er zit geen enkele kring in.</p>`},
   'gn-vier':{
-    snap:`<p>Zo maak je van een <b>landkaart</b> een graaf.</p>${an('gn-landen')}<p>Landen die elkaar alleen in één punt raken, tellen niet als buren.</p>`,
+    snap:`<p>Zo maak je van een <b>landkaart</b> een graaf.</p>${an('gn-landen')}<p>Landen die elkaar alleen in één punt raken, tellen niet als buren.</p><p>Een lange grens telt net zo zwaar als een korte grens.</p>`,
     meer:`<p>In het beeld van deze stap zijn er vier kleuren nodig. Rond het midden ligt een kring van 5. Die kost er al drie, en het midden raakt ze allemaal.</p><p>In 1976 lieten Kenneth Appel en Wolfgang Haken een computer bijna 2000 gevallen nakijken. Het was een van de eerste grote bewijzen met een computer. Met <b>vijf</b> kleuren is het bewijs veel korter.</p>`},
   'gn-matrix':{
     snap:`<p>Lees de rij van A: 0 1 1 0 0 1. De enen staan onder B, C en F. Dat zijn de <b>buren van A</b>. Er zijn drie enen, dus de graad van A is 3.</p><p>Op de schuine lijn van linksboven naar rechtsonder staan nullen. Een knoop heeft hier geen tak naar zichzelf.</p>`,

@@ -203,13 +203,13 @@ const HULP={
     snap:`<p>Een ongelijkheid heeft heel veel oplossingen. De lijn is de plek waar het <b>precies gelijk</b> is. Teken x + 2y = 8 in drie stappen:</p><ol><li>Neem y = 0. Dan is x = 8. Zet een punt bij (8, 0).</li><li>Neem x = 0. Dan is 2y = 8, dus y = 4. Zet een punt bij (0, 4).</li><li>Trek de lijn door de twee punten.</li></ol>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar teken je een lijn bij ax + by = c.'}]},
   'ov-kant':{
-    snap:`<p>Zie de grens als een <b>hek</b> in een wei. Eén schaap vertelt je welke kant goed is.</p>${an('ov-hek')}`,
+    snap:`<p>Zie de grens als een <b>hek</b> in een wei. Eén schaap vertelt je welke kant goed is.</p>${an('ov-hek')}<p>Klopt het voor dit ene punt, dan klopt het voor de hele kant.</p>`,
     meer:`<p>Waarom is één punt genoeg? Loop van (0, 0) in een rechte lijn naar een ander punt. De uitkomst van x + 2y verandert dan geleidelijk. Hij kan alleen van onder de 8 naar boven de 8 gaan door ergens precies 8 te zijn. Dat is op de lijn.</p><p>Aan één kant van de lijn verandert het antwoord dus nooit.</p>`},
   'ov-gebied':{
-    snap:`<p>Zie elke voorwaarde als een <b>doorzichtig vel</b>.</p>${an('ov-lagen')}<p>Op papier kun je ook de <b>foute</b> kant arceren. Wat dan wit blijft, is het gebied.</p>`,
+    snap:`<p>Zie elke voorwaarde als een <b>doorzichtig vel</b>.</p>${an('ov-lagen')}<p>Op papier kun je ook de <b>foute</b> kant arceren. Wat dan wit blijft, is het gebied.</p><p>Leg alle vellen op elkaar. Alleen waar ze allemaal liggen, is het goed.</p>`,
     meer:`<p>Het gebied heeft nooit een deuk naar binnen. Neem twee punten in het gebied en trek er een lijnstuk tussen. Dat ligt ook helemaal in het gebied. Zo’n vorm heet <b>convex</b>.</p><p>Dat komt doordat elk halfvlak convex is, en een overlap van convexe vormen is dat ook. Daarom kun je bij het zoeken naar het beste punt niet vastlopen in een deuk.</p>`},
   'ov-hoekpunt':{
-    snap:`<p>Aftrekken werkt omdat je iets <b>gelijks</b> wegstreept. Denk aan twee zakken fruit.</p>${an('ov-weg')}<p>Is er nog niets gelijk? Vermenigvuldig dan eerst een van de vergelijkingen.</p>`,
+    snap:`<p>Aftrekken werkt omdat je iets <b>gelijks</b> wegstreept. Denk aan twee zakken fruit.</p>${an('ov-weg')}<p>Is er nog niets gelijk? Vermenigvuldig dan eerst een van de vergelijkingen.</p><p>Wat overblijft, heeft nog maar één onbekende.</p>`,
     meer:`<p>Niet elk snijpunt van twee grenzen is een hoekpunt van het gebied. De lijn x + y = 11 snijdt de y-as in (0, 11). Maar daar is 2x + 5y = 55, en dat is meer dan 40. Dat snijpunt valt dus af.</p><p>Controleer elk snijpunt daarom met <b>alle</b> voorwaarden. Met 4 grenzen zijn er hoogstens 6 snijpunten. Bij dit probleem blijven er 4 over.</p>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar los je stelsels op.'}]},
   'ov-doel':{
@@ -222,7 +222,7 @@ const HULP={
     snap:`<p>Bij een minimum werk je precies zo, maar je neemt de <b>kleinste</b> uitkomst. Maak een tabel:</p><div class="tabelvak"><table><thead><tr><th>hoekpunt</th><th>4x + 3y</th></tr></thead><tbody><tr><td>(0, 9)</td><td>0 + 27 = 27</td></tr><tr><td>(2, 3)</td><td>8 + 9 = 17 ✓</td></tr><tr><td>(8, 0)</td><td>32 + 0 = 32</td></tr></tbody></table></div><p>(0, 0) doet niet mee. Daar is 3x + y = 0, en dat is te weinig.</p>`,
     meer:`<p>Een bekend voorbeeld is het <b>dieetprobleem</b>: zoek het goedkoopste menu met genoeg eiwit, vitamines en energie. Elke voedingsstof geeft een voorwaarde met ≥. In 1945 werkte de econoom George Stigler eraan, zonder computer. Zijn goedkope menu bestond uit maar vijf producten. Lekker was het niet: “lekker” stond niet in de voorwaarden.</p>`},
   'ov-iso':{
-    snap:`<p>Zie de isolijn als een <b>lineaal</b> die je over het gebied schuift. Niet draaien, alleen schuiven.</p>${an('ov-lineaal')}`,
+    snap:`<p>Zie de isolijn als een <b>lineaal</b> die je over het gebied schuift. Niet draaien, alleen schuiven.</p>${an('ov-lineaal')}<p>Het laatste punt dat de lineaal nog raakt, is het beste punt.</p>`,
     meer:`<p>Je kent isolijnen al van de weerkaart. Een isotherm verbindt plekken met dezelfde temperatuur. Een isobaar verbindt plekken met dezelfde luchtdruk. Op een wandelkaart staan hoogtelijnen.</p><p>Schrijf 3x + 5y = Z als y = −0,6x + Z : 5. Het getal voor x hangt niet af van Z. Daarom zijn alle isolijnen evenwijdig.</p>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar staat wat een richtingscoëfficiënt is.'}]},
   'ov-zijde':{
@@ -242,7 +242,7 @@ const HULP={
     snap:`<p>Neem een <b>touw</b> en leg er een veld mee.</p>${an('ov-touw')}<p>Met 20 meter touw is de halve omtrek 10. De twee zijden zijn samen dus altijd 10.</p>`,
     meer:`<p>Hoeft het geen rechthoek te zijn? Dan wint de <b>cirkel</b>. Met 24 meter touw om een cirkel krijg je 24² : (4π) ≈ 45,8 vierkante meter. Een vierkant haalt maar 36.</p><p>In een oude sage mag koningin Dido zo veel land hebben als ze met een ossenhuid kan omspannen. Ze snijdt de huid in smalle repen en legt die in een boog langs de kust. Zo zou Carthago zijn ontstaan.</p>`},
   'ov-som':{
-    snap:`<p>Nu blijft de <b>oppervlakte</b> gelijk, zoals bij een lap deeg.</p>${an('ov-deeg')}<p>Hoe verder de zijden uit elkaar liggen, hoe groter hun som.</p>`,
+    snap:`<p>Nu blijft de <b>oppervlakte</b> gelijk, zoals bij een lap deeg.</p>${an('ov-deeg')}<p>Hoe verder de zijden uit elkaar liggen, hoe groter hun som.</p><p>Bij gelijke zijden is de som het kleinst.</p>`,
     meer:`<p>Dit werkt bij elke som van twee positieve termen waarvan het <b>product niet verandert</b>. Bij x + 49/x is het product altijd 49, dus de som is minstens 2√49 = 14.</p><p>Bij x + 5 + 49/x tel je er gewoon 5 bij op: minstens 19. Bij x² + 49/x werkt het niet zo direct, want x² · 49/x = 49x hangt van x af. Dan moet je de termen slimmer splitsen.</p>`},
   'ov-cauchy':{
     snap:`<p>Denk aan een stok en zijn <b>schaduw</b>. De schaduw is nooit langer dan de stok.</p>${an('ov-schaduw')}<p>De stok is de pijl naar (x, y). De grond is de richting (1, 2). De waarde x + 2y is de lengte van de schaduw keer √5. Hij is het grootst als de pijl zelf in de richting (1, 2) wijst.</p>`,
@@ -273,7 +273,7 @@ const HULP={
     meer:`<p>Waar komt D vandaan? Noem de oplossingen r, s en t. Dan is</p><p class="uh-som">D = (r − s)²(r − t)²(s − t)²</p><p>Vallen er twee samen, dan is een factor 0. Bij de tweedegraadsvergelijking x² + bx + c = 0 is het net zo: b² − 4c = (r − s)².</p><p>In de formule van Cardano, uit de zestiende eeuw, staat ook zo’n uitdrukking onder de wortel. Juist bij drie reële oplossingen krijg je daar de wortel uit een negatief getal. Zo kwamen wiskundigen de complexe getallen op het spoor.</p>`,
     voorkennis:[{naar:'kwadratische-vergelijkingen/index.html',tekst:'Kwadratische vergelijkingen',waarom:'Daar staat de discriminant van de tweedegraadsvergelijking.'}]},
   'ov-kaart':{
-    snap:`<p>Volg de oplossingen terwijl je op de kaart recht omhoog loopt, van (−3, 0) naar (−3, 3).</p>${an('ov-samen')}`,
+    snap:`<p>Volg de oplossingen terwijl je op de kaart recht omhoog loopt, van (−3, 0) naar (−3, 3).</p>${an('ov-samen')}<p>Op de grens vallen twee oplossingen samen. Daarna is er nog maar één over.</p>`,
     meer:`<p>De kromme heeft een scherpe punt. Zo’n punt heet een <b>keerpunt</b>, in het Engels <i>cusp</i>. In de catastrofetheorie beschrijft deze kaart plotselinge sprongen. Je verandert p en q heel rustig, en toch verdwijnt een oplossing ineens als je de kromme passeert.</p><p>Een deksel dat onder je duim opeens naar binnen klikt, is een voorbeeld van zo’n sprong.</p>`},
   'ov-drie':{
     snap:`<p>Vergelijk twee vergelijkingen met D = 0:</p><div class="tabelvak"><table><thead><tr><th>vergelijking</th><th>ontbonden</th><th>oplossingen</th></tr></thead><tbody><tr><td>x³ − 12x + 16 = 0</td><td>(x − 2)²(x + 4)</td><td>2 en −4</td></tr><tr><td>x³ = 0</td><td>x · x · x</td><td>alleen 0</td></tr></tbody></table></div><p>D = 0 zegt alleen: minstens twee vallen samen. Bij x³ = 0 vallen ze alle drie samen.</p>`,

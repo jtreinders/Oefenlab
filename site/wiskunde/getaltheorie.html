@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/grafiek.js"></script>
 <script src="../gedeeld/uitleghulp.js"></script>
 <script src="uitlegbeeld.js"></script>
@@ -40,7 +41,6 @@
 .gt-cijfers button{min-width:44px;min-height:48px;font-size:1.3rem;padding:0 8px;justify-content:center;border-radius:10px}
 @media (max-width:480px){.uitleg table{width:100%;font-size:.92rem}.uitleg th,.uitleg td{padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}}
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
-.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -48,6 +48,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Getaltheorie <small>rekenen met resten en gehele getallen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -72,6 +73,20 @@
     <p>Grenzen: stellingen worden uitgelegd met een voorbeeld en een korte redenering, niet volledig bewezen. RSA staat er met kleine getallen; echte sleutels hebben honderden cijfers en extra beveiliging. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>getaltheorie modulo modulorekenen klokrekenen rest congruentie binair hexadecimaal talstelsel grondtal Euclides ggd kgv diophantische vergelijking inverse Chinese reststelling Fermat Euler phi RSA ISBN IBAN cryptografie</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een getal omzetten tussen grondtal 10 en een ander grondtal, zoals binair en hexadecimaal.</li><li>Je kunt rekenen met resten (modulo n), ook met negatieve getallen en machten.</li><li>Je kunt de ggd vinden met het algoritme van Euclides, en daarmee het kgv.</li><li>Je kunt bepalen of ax + by = c gehele oplossingen heeft en ze allemaal opschrijven.</li><li>Je kunt een inverse modulo n vinden en ax ≡ b (mod n) oplossen.</li><li>Je kunt een getal vinden bij twee of drie gegeven resten (Chinese reststelling).</li><li>Je kunt grote machten modulo n berekenen met de stelling van Fermat of Euler.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>een restenklok met de getallen 0 tot en met 11. Pijlen van steeds 5 verder maken een ster langs alle plekken.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/matrices.html">Matrices en determinanten</a></li><li><a href="../wiskunde/kegelsneden.html">Kegelsneden</a></li><li><a href="../wiskunde/grafen-netwerken.html">Grafen en netwerken</a></li><li><a href="../wiskunde/groepen-permutaties.html">Groepen en permutaties</a></li><li><a href="../wiskunde/logica-bewijzen.html">Logica, verzamelingen en bewijzen</a></li><li><a href="../wiskunde/optimaliseren-voorwaarden.html">Optimaliseren met voorwaarden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
 <script>
 const LAB_ID='getaltheorie';
@@ -153,25 +168,43 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
      teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG,R=null,Q=null,NIV=null;
-/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
-   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
-const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
 const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
 function renderOefen(){
   TK=null;
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
   toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
-  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){
@@ -235,7 +268,7 @@ function renderVraag(focus){
     if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
     Q.fout=true;
     const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
-    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
     $(`#in${i}_${mis}`).focus();
   }));
   $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
@@ -281,15 +314,16 @@ let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
 /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
 const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
-function gaNaarStap(id){LAB.WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
 function renderUitleg(){
   TK=null;
-  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
   toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
     ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
@@ -303,17 +337,16 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{
     if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
     if(W===wk.s.length-1)W=0;
-    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
     door();renderUitleg();$('#wspeel').focus();};
   if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
-  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
 function start(){PROG=lees('voortgang',{});
-  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
-    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  maakNiveaus();
   const hervat=HULP_AAN()?UitlegHulp.hervat():null;
   zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
 /* ---------- Getaltheorie ---------- */
@@ -534,7 +567,7 @@ const HULP={
     meer:`<p>Welke machten heb je nodig? Schrijf de exponent <b>binair</b>. 13 = 1101₂, dus je gebruikt a⁸, a⁴ en a¹. Een computer doet het precies zo.</p><p>Dat scheelt enorm. Bij een exponent van 600 cijfers heb je zo ongeveer 2000 keer kwadrateren en hoogstens 2000 keer vermenigvuldigen nodig. Eén voor één vermenigvuldigen zou nooit klaar zijn.</p>`,
     voorkennis:[{stap:'gt-delen',tekst:'Stap: Omzetten met delen',waarom:'Daar staat hoe je een exponent binair schrijft.'}]},
   'gt-ggd':{
-    snap:`<p>Je bent een <b>tegelzetter</b>. Je wilt de grootste vierkante tegel die de hele vloer precies vult.</p>${an('gt-tegels')}`,
+    snap:`<p>Je bent een <b>tegelzetter</b>. Je wilt de grootste vierkante tegel die de hele vloer precies vult.</p>${an('gt-tegels')}<p>De zijde van die tegel is de ggd. Hij past precies in de lengte én in de breedte.</p>`,
     meer:`<p>Bij welke rechthoek duurt het leggen het langst? Bij twee <b>Fibonaccigetallen</b> naast elkaar, zoals 34 bij 21. Er past dan steeds maar één vierkant in, tot het eind.</p><p class="uh-som">34, 21, 13, 8, 5, 3, 2, 1</p><p>Zelfs dan gaat het snel. Het aantal delingen is nooit meer dan vijf keer het aantal cijfers van het kleinste getal. Dat bewees Gabriel Lamé in 1844.</p>`,
     voorkennis:[{naar:'../rekenen/delers-veelvouden.html',tekst:'Delers en veelvouden',waarom:'Daar staat wat een gemeenschappelijke deler is.'}]},
   'gt-euclides':{
@@ -567,7 +600,7 @@ const HULP={
     meer:`<p>Zo reken je het uit. Deel <b>alles</b> door de ggd, ook n. Uit 6x ≡ 9 (mod 15) wordt 2x ≡ 3 (mod 5). De inverse van 2 is 3, dus x ≡ 9 ≡ 4 (mod 5).</p><p>Van 0 tot en met 14 zijn dat 4, 9 en 14. De nieuwe klok is drie keer zo klein. Daarom past hij drie keer in de oude.</p>`,
     voorkennis:[{stap:'gt-kan',tekst:'Stap: Wanneer is er een oplossing?',waarom:'Dezelfde voorwaarde met de ggd.'}]},
   'gt-crt':{
-    snap:`<p>Zie de twee resten als twee <b>ritmes</b>. Zoek het moment waarop ze samenvallen.</p>${an('gt-ritme')}`,
+    snap:`<p>Zie de twee resten als twee <b>ritmes</b>. Zoek het moment waarop ze samenvallen.</p>${an('gt-ritme')}<p>Na een tijd begint alles opnieuw. Daarom komt het moment steeds terug.</p>`,
     meer:`<p>De naam komt uit een Chinees rekenboek van Sunzi, ongeveer 1600 jaar oud. Daarin staat dit raadsel: een onbekend aantal dingen geeft rest 2 bij 3, rest 3 bij 5 en rest 2 bij 7. Hoeveel zijn het er? Het kleinste antwoord is 23.</p><p>Waarom heeft elk getal een eigen vakje? Stel dat x en y dezelfde resten hebben bij 4 en bij 9. Dan is x − y een veelvoud van 4 én van 9, dus van 36. Onder de 36 kan dat alleen als x = y. Er zijn 36 getallen en 36 vakjes, dus elk vakje wordt gevuld.</p>`},
   'gt-crt-rekenen':{
     snap:`<p>Begin met de <b>grootste</b> deler. Dan is je rij het kortst. Neem rest 2 bij 3 en rest 4 bij 7.</p><div class="tabelvak"><table><thead><tr><th>rest 4 bij 7</th><th>rest bij 3</th></tr></thead><tbody><tr><td>4</td><td>1</td></tr><tr><td>11</td><td>2 ✓</td></tr></tbody></table></div><p>x = 11 is de eerste. Hoe ver moet je zoeken? Hoogstens 3 getallen: de rest bij 3 is elke keer anders.</p>`,
@@ -585,7 +618,7 @@ const HULP={
     meer:`<p>Hiermee vind je ook een inverse. Er geldt a · aᵖ⁻² = aᵖ⁻¹ ≡ 1. Dus aᵖ⁻² is de inverse van a. Voorbeeld met p = 7 en a = 3:</p><p class="uh-som">3⁵ = 243 = 34 · 7 + 5, dus de inverse is 5</p><p>Dat klopt: 3 · 5 = 15 ≡ 1 (mod 7).</p>`,
     voorkennis:[{stap:'gt-rest',tekst:'Stap: De rest op een klok',waarom:'Hele rondjes weghalen gaat hier net zo.'}]},
   'gt-phi':{
-    snap:`<p>φ(n) vind je altijd door te <b>strepen</b>. Streep weg wat een deler met n deelt.</p>${an('gt-streep')}<p>Vergeet de 1 niet. Die telt altijd mee.</p>`,
+    snap:`<p>φ(n) vind je altijd door te <b>strepen</b>. Streep elk getal weg dat met n een deler groter dan 1 deelt.</p>${an('gt-streep')}<p>Vergeet de 1 niet. Die telt altijd mee.</p><p>Bij een priemgetal streep je alleen het getal zelf weg.</p>`,
     meer:`<p>Er is een formule voor elk getal. Neem voor elk priemgetal p dat n deelt een factor (1 − 1/p). Bij 12 zijn dat 2 en 3:</p><p class="uh-som">φ(12) = 12 · ½ · ⅔ = 4</p><p>Elke factor is het deel dat na het strepen overblijft. Van de getallen valt eerst de helft weg, en daarna een derde van wat er nog staat. Dat dit zo mooi past, volgt uit de Chinese reststelling.</p>`},
   'gt-euler':{
     snap:`<p>Reken in drie stappen. Neem 3²⁶ mod 10. Dat is het laatste cijfer van 3²⁶.</p><ol><li>φ(10) = 4, want 1, 3, 7 en 9 blijven over.</li><li>26 = 4 · 6 + 2. De nieuwe exponent is 2.</li><li>3² = 9. Dus 3²⁶ eindigt op een 9.</li></ol><p>Controleer eerst of de ggd 1 is. Hier is ggd(3, 10) = 1, dus het mag.</p>`,

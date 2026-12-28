@@ -215,7 +215,7 @@ const HULP={
     meer:`<p>Welke machten heb je nodig? Schrijf de exponent <b>binair</b>. 13 = 1101₂, dus je gebruikt a⁸, a⁴ en a¹. Een computer doet het precies zo.</p><p>Dat scheelt enorm. Bij een exponent van 600 cijfers heb je zo ongeveer 2000 keer kwadrateren en hoogstens 2000 keer vermenigvuldigen nodig. Eén voor één vermenigvuldigen zou nooit klaar zijn.</p>`,
     voorkennis:[{stap:'gt-delen',tekst:'Stap: Omzetten met delen',waarom:'Daar staat hoe je een exponent binair schrijft.'}]},
   'gt-ggd':{
-    snap:`<p>Je bent een <b>tegelzetter</b>. Je wilt de grootste vierkante tegel die de hele vloer precies vult.</p>${an('gt-tegels')}`,
+    snap:`<p>Je bent een <b>tegelzetter</b>. Je wilt de grootste vierkante tegel die de hele vloer precies vult.</p>${an('gt-tegels')}<p>De zijde van die tegel is de ggd. Hij past precies in de lengte én in de breedte.</p>`,
     meer:`<p>Bij welke rechthoek duurt het leggen het langst? Bij twee <b>Fibonaccigetallen</b> naast elkaar, zoals 34 bij 21. Er past dan steeds maar één vierkant in, tot het eind.</p><p class="uh-som">34, 21, 13, 8, 5, 3, 2, 1</p><p>Zelfs dan gaat het snel. Het aantal delingen is nooit meer dan vijf keer het aantal cijfers van het kleinste getal. Dat bewees Gabriel Lamé in 1844.</p>`,
     voorkennis:[{naar:'../rekenen/delers-veelvouden.html',tekst:'Delers en veelvouden',waarom:'Daar staat wat een gemeenschappelijke deler is.'}]},
   'gt-euclides':{
@@ -248,7 +248,7 @@ const HULP={
     meer:`<p>Zo reken je het uit. Deel <b>alles</b> door de ggd, ook n. Uit 6x ≡ 9 (mod 15) wordt 2x ≡ 3 (mod 5). De inverse van 2 is 3, dus x ≡ 9 ≡ 4 (mod 5).</p><p>Van 0 tot en met 14 zijn dat 4, 9 en 14. De nieuwe klok is drie keer zo klein. Daarom past hij drie keer in de oude.</p>`,
     voorkennis:[{stap:'gt-kan',tekst:'Stap: Wanneer is er een oplossing?',waarom:'Dezelfde voorwaarde met de ggd.'}]},
   'gt-crt':{
-    snap:`<p>Zie de twee resten als twee <b>ritmes</b>. Zoek het moment waarop ze samenvallen.</p>${an('gt-ritme')}`,
+    snap:`<p>Zie de twee resten als twee <b>ritmes</b>. Zoek het moment waarop ze samenvallen.</p>${an('gt-ritme')}<p>Na een tijd begint alles opnieuw. Daarom komt het moment steeds terug.</p>`,
     meer:`<p>De naam komt uit een Chinees rekenboek van Sunzi, ongeveer 1600 jaar oud. Daarin staat dit raadsel: een onbekend aantal dingen geeft rest 2 bij 3, rest 3 bij 5 en rest 2 bij 7. Hoeveel zijn het er? Het kleinste antwoord is 23.</p><p>Waarom heeft elk getal een eigen vakje? Stel dat x en y dezelfde resten hebben bij 4 en bij 9. Dan is x − y een veelvoud van 4 én van 9, dus van 36. Onder de 36 kan dat alleen als x = y. Er zijn 36 getallen en 36 vakjes, dus elk vakje wordt gevuld.</p>`},
   'gt-crt-rekenen':{
     snap:`<p>Begin met de <b>grootste</b> deler. Dan is je rij het kortst. Neem rest 2 bij 3 en rest 4 bij 7.</p><div class="tabelvak"><table><thead><tr><th>rest 4 bij 7</th><th>rest bij 3</th></tr></thead><tbody><tr><td>4</td><td>1</td></tr><tr><td>11</td><td>2 ✓</td></tr></tbody></table></div><p>x = 11 is de eerste. Hoe ver moet je zoeken? Hoogstens 3 getallen: de rest bij 3 is elke keer anders.</p>`,
@@ -266,7 +266,7 @@ const HULP={
     meer:`<p>Hiermee vind je ook een inverse. Er geldt a · aᵖ⁻² = aᵖ⁻¹ ≡ 1. Dus aᵖ⁻² is de inverse van a. Voorbeeld met p = 7 en a = 3:</p><p class="uh-som">3⁵ = 243 = 34 · 7 + 5, dus de inverse is 5</p><p>Dat klopt: 3 · 5 = 15 ≡ 1 (mod 7).</p>`,
     voorkennis:[{stap:'gt-rest',tekst:'Stap: De rest op een klok',waarom:'Hele rondjes weghalen gaat hier net zo.'}]},
   'gt-phi':{
-    snap:`<p>φ(n) vind je altijd door te <b>strepen</b>. Streep weg wat een deler met n deelt.</p>${an('gt-streep')}<p>Vergeet de 1 niet. Die telt altijd mee.</p>`,
+    snap:`<p>φ(n) vind je altijd door te <b>strepen</b>. Streep elk getal weg dat met n een deler groter dan 1 deelt.</p>${an('gt-streep')}<p>Vergeet de 1 niet. Die telt altijd mee.</p><p>Bij een priemgetal streep je alleen het getal zelf weg.</p>`,
     meer:`<p>Er is een formule voor elk getal. Neem voor elk priemgetal p dat n deelt een factor (1 − 1/p). Bij 12 zijn dat 2 en 3:</p><p class="uh-som">φ(12) = 12 · ½ · ⅔ = 4</p><p>Elke factor is het deel dat na het strepen overblijft. Van de getallen valt eerst de helft weg, en daarna een derde van wat er nog staat. Dat dit zo mooi past, volgt uit de Chinese reststelling.</p>`},
   'gt-euler':{
     snap:`<p>Reken in drie stappen. Neem 3²⁶ mod 10. Dat is het laatste cijfer van 3²⁶.</p><ol><li>φ(10) = 4, want 1, 3, 7 en 9 blijven over.</li><li>26 = 4 · 6 + 2. De nieuwe exponent is 2.</li><li>3² = 9. Dus 3²⁶ eindigt op een 9.</li></ol><p>Controleer eerst of de ggd 1 is. Hier is ggd(3, 10) = 1, dus het mag.</p>`,

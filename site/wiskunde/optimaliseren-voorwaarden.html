@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
 <script src="../gedeeld/grafiek.js"></script>
 <script src="../gedeeld/uitleghulp.js"></script>
 <script src="uitlegbeeld.js"></script>
@@ -48,7 +49,6 @@
 svg .handle[data-k="z"]{fill:#8a5a00}
 .ov-vrij .schuif b{white-space:nowrap}
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
-.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -56,6 +56,7 @@ svg .handle[data-k="z"]{fill:#8a5a00}
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Optimaliseren met voorwaarden <small>het beste resultaat binnen de grenzen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -80,6 +81,20 @@ svg .handle[data-k="z"]{fill:#8a5a00}
     <p>Grenzen: lineair programmeren gaat hier over twee variabelen. Met meer variabelen gebruik je een computer, bijvoorbeeld met de simplexmethode. Dat een optimum in een hoekpunt ligt, legt het lab uit met schuiven en niet met een volledig bewijs. De multiplicator van Lagrange staat er alleen als beeld: de niveaulijn raakt de voorwaarde. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>optimaliseren met voorwaarden, lineair programmeren, toegestaan gebied, hoekpunten, doelfunctie, isolijn, niveaulijn, maximum, minimum, ongelijkheden, rekenkundig en meetkundig gemiddelde, Cauchy-Schwarz, driehoeksongelijkheid, discriminant, parameter, bereik, derdegraadsvergelijking, x³ + px + q, Lagrange</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bij een verhaal voorwaarden opstellen, ook x ≥ 0 en y ≥ 0.</li><li>Je kunt het toegestane gebied tekenen en de hoekpunten berekenen.</li><li>Je kunt met de hoekpunten de grootste en de kleinste waarde van een lineaire formule vinden.</li><li>Je kunt met isolijnen zien welk punt het beste is, ook bij gehele getallen en bijzondere gebieden.</li><li>Je kunt ongelijkheden gebruiken om een grootste of kleinste waarde te vinden (gemiddelden, Cauchy-Schwarz, driehoek).</li><li>Je kunt met de discriminant een parameter of een bereik bepalen.</li><li>Je kunt met D = −4p³ − 27q² bepalen hoeveel reële oplossingen x³ + px + q = 0 heeft.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>een gekleurd gebied tussen twee lijnen en de assen. Een stippellijn schuift evenwijdig op tot hij nog net één hoekpunt raakt.</li><li>een halve cirkel waarin de straal en de hoogte twee gemiddelden laten zien. Verschuif het punt en de hoogte verandert.</li><li>de grafiek van x³ + px + q boven een kaart met p en q. Binnen de kromme zijn er drie oplossingen, erbuiten één.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/matrices.html">Matrices en determinanten</a></li><li><a href="../wiskunde/kegelsneden.html">Kegelsneden</a></li><li><a href="../wiskunde/getaltheorie.html">Getaltheorie</a></li><li><a href="../wiskunde/grafen-netwerken.html">Grafen en netwerken</a></li><li><a href="../wiskunde/groepen-permutaties.html">Groepen en permutaties</a></li><li><a href="../wiskunde/logica-bewijzen.html">Logica, verzamelingen en bewijzen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
 <script>
 const LAB_ID='optimaliseren-voorwaarden';
@@ -161,25 +176,43 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
      teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG,R=null,Q=null,NIV=null;
-/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
-   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
-const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
 const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
 function renderOefen(){
   TK=null;
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
   toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
-  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){
@@ -243,7 +276,7 @@ function renderVraag(focus){
     if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
     Q.fout=true;
     const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
-    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
     $(`#in${i}_${mis}`).focus();
   }));
   $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
@@ -289,15 +322,16 @@ let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
 /* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
 const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
-function gaNaarStap(id){LAB.WALKS.forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
 function renderUitleg(){
   TK=null;
-  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
   toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
     ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
@@ -311,17 +345,16 @@ function renderUitleg(){
   $('#wspeel').onclick=()=>{
     if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
     if(W===wk.s.length-1)W=0;
-    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
     door();renderUitleg();$('#wspeel').focus();};
   if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
-  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
 function start(){PROG=lees('voortgang',{});
-  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
-    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  maakNiveaus();
   const hervat=HULP_AAN()?UitlegHulp.hervat():null;
   zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
 /* ---------- Optimaliseren met voorwaarden ---------- */
@@ -530,13 +563,13 @@ const HULP={
     snap:`<p>Een ongelijkheid heeft heel veel oplossingen. De lijn is de plek waar het <b>precies gelijk</b> is. Teken x + 2y = 8 in drie stappen:</p><ol><li>Neem y = 0. Dan is x = 8. Zet een punt bij (8, 0).</li><li>Neem x = 0. Dan is 2y = 8, dus y = 4. Zet een punt bij (0, 4).</li><li>Trek de lijn door de twee punten.</li></ol>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar teken je een lijn bij ax + by = c.'}]},
   'ov-kant':{
-    snap:`<p>Zie de grens als een <b>hek</b> in een wei. Eén schaap vertelt je welke kant goed is.</p>${an('ov-hek')}`,
+    snap:`<p>Zie de grens als een <b>hek</b> in een wei. Eén schaap vertelt je welke kant goed is.</p>${an('ov-hek')}<p>Klopt het voor dit ene punt, dan klopt het voor de hele kant.</p>`,
     meer:`<p>Waarom is één punt genoeg? Loop van (0, 0) in een rechte lijn naar een ander punt. De uitkomst van x + 2y verandert dan geleidelijk. Hij kan alleen van onder de 8 naar boven de 8 gaan door ergens precies 8 te zijn. Dat is op de lijn.</p><p>Aan één kant van de lijn verandert het antwoord dus nooit.</p>`},
   'ov-gebied':{
-    snap:`<p>Zie elke voorwaarde als een <b>doorzichtig vel</b>.</p>${an('ov-lagen')}<p>Op papier kun je ook de <b>foute</b> kant arceren. Wat dan wit blijft, is het gebied.</p>`,
+    snap:`<p>Zie elke voorwaarde als een <b>doorzichtig vel</b>.</p>${an('ov-lagen')}<p>Op papier kun je ook de <b>foute</b> kant arceren. Wat dan wit blijft, is het gebied.</p><p>Leg alle vellen op elkaar. Alleen waar ze allemaal liggen, is het goed.</p>`,
     meer:`<p>Het gebied heeft nooit een deuk naar binnen. Neem twee punten in het gebied en trek er een lijnstuk tussen. Dat ligt ook helemaal in het gebied. Zo’n vorm heet <b>convex</b>.</p><p>Dat komt doordat elk halfvlak convex is, en een overlap van convexe vormen is dat ook. Daarom kun je bij het zoeken naar het beste punt niet vastlopen in een deuk.</p>`},
   'ov-hoekpunt':{
-    snap:`<p>Aftrekken werkt omdat je iets <b>gelijks</b> wegstreept. Denk aan twee zakken fruit.</p>${an('ov-weg')}<p>Is er nog niets gelijk? Vermenigvuldig dan eerst een van de vergelijkingen.</p>`,
+    snap:`<p>Aftrekken werkt omdat je iets <b>gelijks</b> wegstreept. Denk aan twee zakken fruit.</p>${an('ov-weg')}<p>Is er nog niets gelijk? Vermenigvuldig dan eerst een van de vergelijkingen.</p><p>Wat overblijft, heeft nog maar één onbekende.</p>`,
     meer:`<p>Niet elk snijpunt van twee grenzen is een hoekpunt van het gebied. De lijn x + y = 11 snijdt de y-as in (0, 11). Maar daar is 2x + 5y = 55, en dat is meer dan 40. Dat snijpunt valt dus af.</p><p>Controleer elk snijpunt daarom met <b>alle</b> voorwaarden. Met 4 grenzen zijn er hoogstens 6 snijpunten. Bij dit probleem blijven er 4 over.</p>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar los je stelsels op.'}]},
   'ov-doel':{
@@ -549,7 +582,7 @@ const HULP={
     snap:`<p>Bij een minimum werk je precies zo, maar je neemt de <b>kleinste</b> uitkomst. Maak een tabel:</p><div class="tabelvak"><table><thead><tr><th>hoekpunt</th><th>4x + 3y</th></tr></thead><tbody><tr><td>(0, 9)</td><td>0 + 27 = 27</td></tr><tr><td>(2, 3)</td><td>8 + 9 = 17 ✓</td></tr><tr><td>(8, 0)</td><td>32 + 0 = 32</td></tr></tbody></table></div><p>(0, 0) doet niet mee. Daar is 3x + y = 0, en dat is te weinig.</p>`,
     meer:`<p>Een bekend voorbeeld is het <b>dieetprobleem</b>: zoek het goedkoopste menu met genoeg eiwit, vitamines en energie. Elke voedingsstof geeft een voorwaarde met ≥. In 1945 werkte de econoom George Stigler eraan, zonder computer. Zijn goedkope menu bestond uit maar vijf producten. Lekker was het niet: “lekker” stond niet in de voorwaarden.</p>`},
   'ov-iso':{
-    snap:`<p>Zie de isolijn als een <b>lineaal</b> die je over het gebied schuift. Niet draaien, alleen schuiven.</p>${an('ov-lineaal')}`,
+    snap:`<p>Zie de isolijn als een <b>lineaal</b> die je over het gebied schuift. Niet draaien, alleen schuiven.</p>${an('ov-lineaal')}<p>Het laatste punt dat de lineaal nog raakt, is het beste punt.</p>`,
     meer:`<p>Je kent isolijnen al van de weerkaart. Een isotherm verbindt plekken met dezelfde temperatuur. Een isobaar verbindt plekken met dezelfde luchtdruk. Op een wandelkaart staan hoogtelijnen.</p><p>Schrijf 3x + 5y = Z als y = −0,6x + Z : 5. Het getal voor x hangt niet af van Z. Daarom zijn alle isolijnen evenwijdig.</p>`,
     voorkennis:[{naar:'lijnenlab.html',tekst:'Lijnen en stelsels',waarom:'Daar staat wat een richtingscoëfficiënt is.'}]},
   'ov-zijde':{
@@ -569,7 +602,7 @@ const HULP={
     snap:`<p>Neem een <b>touw</b> en leg er een veld mee.</p>${an('ov-touw')}<p>Met 20 meter touw is de halve omtrek 10. De twee zijden zijn samen dus altijd 10.</p>`,
     meer:`<p>Hoeft het geen rechthoek te zijn? Dan wint de <b>cirkel</b>. Met 24 meter touw om een cirkel krijg je 24² : (4π) ≈ 45,8 vierkante meter. Een vierkant haalt maar 36.</p><p>In een oude sage mag koningin Dido zo veel land hebben als ze met een ossenhuid kan omspannen. Ze snijdt de huid in smalle repen en legt die in een boog langs de kust. Zo zou Carthago zijn ontstaan.</p>`},
   'ov-som':{
-    snap:`<p>Nu blijft de <b>oppervlakte</b> gelijk, zoals bij een lap deeg.</p>${an('ov-deeg')}<p>Hoe verder de zijden uit elkaar liggen, hoe groter hun som.</p>`,
+    snap:`<p>Nu blijft de <b>oppervlakte</b> gelijk, zoals bij een lap deeg.</p>${an('ov-deeg')}<p>Hoe verder de zijden uit elkaar liggen, hoe groter hun som.</p><p>Bij gelijke zijden is de som het kleinst.</p>`,
     meer:`<p>Dit werkt bij elke som van twee positieve termen waarvan het <b>product niet verandert</b>. Bij x + 49/x is het product altijd 49, dus de som is minstens 2√49 = 14.</p><p>Bij x + 5 + 49/x tel je er gewoon 5 bij op: minstens 19. Bij x² + 49/x werkt het niet zo direct, want x² · 49/x = 49x hangt van x af. Dan moet je de termen slimmer splitsen.</p>`},
   'ov-cauchy':{
     snap:`<p>Denk aan een stok en zijn <b>schaduw</b>. De schaduw is nooit langer dan de stok.</p>${an('ov-schaduw')}<p>De stok is de pijl naar (x, y). De grond is de richting (1, 2). De waarde x + 2y is de lengte van de schaduw keer √5. Hij is het grootst als de pijl zelf in de richting (1, 2) wijst.</p>`,
@@ -600,7 +633,7 @@ const HULP={
     meer:`<p>Waar komt D vandaan? Noem de oplossingen r, s en t. Dan is</p><p class="uh-som">D = (r − s)²(r − t)²(s − t)²</p><p>Vallen er twee samen, dan is een factor 0. Bij de tweedegraadsvergelijking x² + bx + c = 0 is het net zo: b² − 4c = (r − s)².</p><p>In de formule van Cardano, uit de zestiende eeuw, staat ook zo’n uitdrukking onder de wortel. Juist bij drie reële oplossingen krijg je daar de wortel uit een negatief getal. Zo kwamen wiskundigen de complexe getallen op het spoor.</p>`,
     voorkennis:[{naar:'kwadratische-vergelijkingen/index.html',tekst:'Kwadratische vergelijkingen',waarom:'Daar staat de discriminant van de tweedegraadsvergelijking.'}]},
   'ov-kaart':{
-    snap:`<p>Volg de oplossingen terwijl je op de kaart recht omhoog loopt, van (−3, 0) naar (−3, 3).</p>${an('ov-samen')}`,
+    snap:`<p>Volg de oplossingen terwijl je op de kaart recht omhoog loopt, van (−3, 0) naar (−3, 3).</p>${an('ov-samen')}<p>Op de grens vallen twee oplossingen samen. Daarna is er nog maar één over.</p>`,
     meer:`<p>De kromme heeft een scherpe punt. Zo’n punt heet een <b>keerpunt</b>, in het Engels <i>cusp</i>. In de catastrofetheorie beschrijft deze kaart plotselinge sprongen. Je verandert p en q heel rustig, en toch verdwijnt een oplossing ineens als je de kromme passeert.</p><p>Een deksel dat onder je duim opeens naar binnen klikt, is een voorbeeld van zo’n sprong.</p>`},
   'ov-drie':{
     snap:`<p>Vergelijk twee vergelijkingen met D = 0:</p><div class="tabelvak"><table><thead><tr><th>vergelijking</th><th>ontbonden</th><th>oplossingen</th></tr></thead><tbody><tr><td>x³ − 12x + 16 = 0</td><td>(x − 2)²(x + 4)</td><td>2 en −4</td></tr><tr><td>x³ = 0</td><td>x · x · x</td><td>alleen 0</td></tr></tbody></table></div><p>D = 0 zegt alleen: minstens twee vallen samen. Bij x³ = 0 vallen ze alle drie samen.</p>`,

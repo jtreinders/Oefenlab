@@ -21,8 +21,8 @@ const [id, map, extra] = process.argv.slice(2), URL_ = `${process.env.BASIS || '
     await p.goto(URL_); await p.waitForTimeout(300); await foto('vrij');
     await tab('uitleg');
     const n = await p.locator('[data-wi]').count();
-    for (let i = 0; i < n; i++) { await p.click(`[data-wi="${i}"]`); const m = await p.locator('[data-w]').count();
-      for (let j = 0; j < m; j++) { await p.click(`[data-w="${j}"]`); await foto(`uitleg-${i}-${j}`);
+    for (let i = 0; i < n; i++) { await p.$eval(`[data-wi="${i}"]`, b => b.click()); const m = await p.locator('[data-w]').count();
+      for (let j = 0; j < m; j++) { await p.$eval(`[data-w="${j}"]`, b => b.click()); await foto(`uitleg-${i}-${j}`);
         if (extra === 'hulp' && w === 1280) for (let k = 0, a = await p.locator('.uh-knop').count(); k < a; k++) { await p.locator('.uh-knop').nth(k).click(); await p.waitForTimeout(150); await p.locator('.uhulp').first().screenshot({ path: path.join(map, `hulp-${i}-${j}-${k}.png`) }); await p.locator('.uh-knop').nth(k).click(); } } }
     await tab('oefen'); await foto('leerpad');
     for (let i = 0, m = await p.locator('[data-start]').count(); i < m; i++) { await p.locator('[data-start]').nth(i).click(); await foto(`oefen-${i}`);

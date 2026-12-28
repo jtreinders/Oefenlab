@@ -189,13 +189,13 @@ const HULP={
     snap:`<p>Hoe maak je twee dingen na elkaar ongedaan? Denk aan je <b>sok en je schoen</b>.</p>${an('gp-schoenen')}<p>In tekens: (a ∘ b)⁻¹ = b⁻¹ ∘ a⁻¹. De volgorde draait om.</p>`,
     meer:`<p>In kringen is de inverse heel makkelijk: lees elke kring <b>achterstevoren</b>. De inverse van (1 5 4)(2 3) is (4 5 1)(3 2). Netjes opgeschreven: (1 4 5)(2 3).</p><p>Een verwisseling is zijn eigen inverse. Hetzelfde geldt voor een spiegeling.</p>`},
   'gp-faculteit':{
-    snap:`<p>Tel het na met 3 <b>boeken</b> op een plank.</p>${an('gp-plank')}`,
+    snap:`<p>Tel het na met 3 <b>boeken</b> op een plank.</p>${an('gp-plank')}<p>Na elke keuze is er één boek minder over. Daarom vermenigvuldig je met een getal dat steeds 1 kleiner wordt.</p>`,
     meer:`<p>n! groeit enorm. 10! is al 3.628.800. Een stapel van 52 speelkaarten kan op 52! manieren liggen. Dat is een getal van 68 cijfers. Schud je goed, dan is jouw volgorde vrijwel zeker nog nooit voorgekomen.</p><p>Er geldt 0! = 1. Er is precies één manier om niets op een rij te zetten.</p>`},
   'gp-kring':{
     snap:`<p>Vijf vrienden trekken <b>lootjes</b>. Wie geeft aan wie?</p>${an('gp-lootjes')}<p>Je mag een kring overal beginnen. (1 3 4), (3 4 1) en (4 1 3) zijn dezelfde kring. (1 4 3) is een andere: die loopt de andere kant op.</p>`,
     meer:`<p>Bij twee kringen die elkaar niet raken, maakt de volgorde niet uit: (1 5 4)(2 3) = (2 3)(1 5 4). Ze werken op verschillende dingen.</p><p>Hebben kringen wel een getal gemeen, dan moet je ze echt samenstellen. (1 2) ∘ (2 3) = (1 2 3), maar (2 3) ∘ (1 2) = (1 3 2).</p>`},
   'gp-ordekring':{
-    snap:`<p>Elke kring is een <b>draaimolen</b>. Per beurt schuift alles één plaats door.</p>${an('gp-molens')}`,
+    snap:`<p>Elke kring is een <b>draaimolen</b>. Per beurt schuift alles één plaats door.</p>${an('gp-molens')}<p>Alles staat pas weer goed als alle molens tegelijk terug zijn bij het begin.</p>`,
     meer:`<p>Bij 7 dingen is 12 de grootste orde die kan, met kringen van 4 en 3. Eén kring van 7 geeft maar orde 7. Bij 8 dingen is het 15, met kringen van 5 en 3.</p><p>Zo werkt een kaarttruc: schud je een spel van 52 kaarten 8 keer <b>perfect</b> (steeds precies om en om, met de bovenste kaart boven), dan ligt alles weer op zijn plek. Die schudbeweging heeft orde 8.</p>`,
     voorkennis:[{stap:'gp-kring',tekst:'Stap: Kringnotatie',waarom:'Je moet eerst de kringen vinden.'},{naar:'../rekenen/delers-veelvouden.html',tekst:'Delers en veelvouden',waarom:'Daar oefen je het kgv.'}]},
   'gp-even':{
@@ -240,7 +240,7 @@ const HULP={
     meer:`<p>Bij een groep die niet abels is, kan <b>a ∘ H</b> anders zijn dan <b>H ∘ a</b>. Bij de driehoek met H = {e, s₁} is r ∘ H = {r, s₃}, maar H ∘ r = {r, s₂}.</p><p>Zijn ze voor elke a wel gelijk, dan heet H een <b>normale</b> ondergroep. Dan kun je met de nevenklassen zelf rekenen en krijg je een nieuwe, kleinere groep. ℤₙ ontstaat zo uit de gehele getallen: de nevenklassen van de veelvouden van n. Je ziet het in de groepstabel bij Vrij proberen: de kleuren vormen dan nette blokken.</p>`,
     voorkennis:[{stap:'gp-onder',tekst:'Stap: Een groep in een groep',waarom:'Je hebt een ondergroep H nodig om mee te beginnen.'}]},
   'gp-lagrange':{
-    snap:`<p>Breek een <b>reep</b> in gelijke stukken.</p>${an('gp-reep')}<p>Maak bij een groep dus eerst een lijst met delers. Alleen die getallen komen in aanmerking.</p>`,
+    snap:`<p>Breek een <b>reep</b> in gelijke stukken.</p>${an('gp-reep')}<p>Maak bij een groep dus eerst een lijst met delers. Alleen die getallen komen in aanmerking.</p><p>Een stuk dat niet past, kan geen ondergroep zijn.</p>`,
     meer:`<p>Het bewijs in het kort. Vermenigvuldigen met a heeft een inverse, dus a ∘ H heeft even veel elementen als H. Hebben a ∘ H en b ∘ H een element gemeen, dan zijn ze helemaal gelijk. En elk element g zit in g ∘ H. Dus de groep valt uiteen in stukken ter grootte van H.</p><p>Een mooi gevolg: heeft een groep een <b>priemgetal</b> als orde, dan is hij cyclisch. En de kleine stelling van Fermat is Lagrange voor de getallen 1 tot en met p − 1.</p>`,
     voorkennis:[{stap:'gp-neven',tekst:'Stap: Nevenklassen',waarom:'De stukken van de reep zijn de nevenklassen.'}]},
   'gp-a4':{
@@ -249,7 +249,7 @@ const HULP={
     voorkennis:[{stap:'gp-even',tekst:'Stap: Even en oneven',waarom:'A₄ bestaat uit de even permutaties.'}]},
   'gp-f-volgorde':{geen:'fout en goed staan naast elkaar; de hulp staat bij Twee bewegingen na elkaar'},
   'gp-f-as':{
-    snap:`<p>Teken de as op het <b>papier</b>, niet op de driehoek.</p>${an('gp-as')}`,
+    snap:`<p>Teken de as op het <b>papier</b>, niet op de driehoek.</p>${an('gp-as')}<p>Draait de driehoek, dan draait de as niet mee. De as blijft dus gewoon liggen waar hij lag.</p>`,
     meer:`<p>Wat gebeurt er als de assen wél meedraaien? Dan krijg je precies de omgekeerde volgorde. Eerst r en dan spiegelen in de as die is meegedraaid, geeft r ∘ s₁ in plaats van s₁ ∘ r. Daarom moet je vooraf één afspraak kiezen en je daar aan houden.</p>`},
   'gp-f-orde':{geen:'fout en goed staan naast elkaar; de hulp staat bij Orde: wanneer is alles terug?'},
   'gp-f-even':{geen:'fout en goed staan naast elkaar; de hulp staat bij Even en oneven'},
