@@ -1,5 +1,8 @@
 // Lab "present simple: de -s". Eigen zinnen (geschreven voor Oefenlab, 2026). Zie taallab.js voor de notatie.
+import HULP from './hulp/present-simple-s.js';
+
 export default {
+  hulp: HULP,
   titel: 'Present simple: he, she, it + s',
   regels: {
     geen: 'Bij <b>I</b>, <b>you</b>, <b>we</b> en <b>they</b> (en bij meervoud) krijgt het werkwoord geen -s.',
@@ -14,11 +17,11 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'Is het <b>he</b>, <b>she</b>, <b>it</b> of één persoon of ding? Zet dan <b>-s</b> achter het werkwoord.', 'Kijk naar het einde van het werkwoord: na -s, -sh, -ch, -x en -o schrijf je <b>-es</b>; medeklinker + y wordt <b>-ies</b>.', 'Is het I, you, we, they of meervoud? Dan verandert het werkwoord niet.'],
     letop: ['Een naam of één ding telt als he, she of it: <i lang="en">Tom play<b>s</b>, the train leave<b>s</b></i>.', 'Klinker + y krijgt gewoon -s: <i lang="en">play → plays, buy → buys</i>.', '<i lang="en">Have</i> wordt <b>has</b>, niet <i>haves</i>.'],
     voorbeelden: [
-      { zin: 'I [play] football on Saturday.', tekst: 'Het onderwerp is <b>I</b>. Het werkwoord krijgt geen -s.' },
-      { zin: 'My sister [plays] the piano.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>plays</b>.' },
-      { zin: 'He [watches] TV every evening.', tekst: '<i>Watch</i> eindigt op -ch. Dan komt er <b>-es</b> achter.' },
-      { zin: 'She [studies] French.', tekst: '<i>Study</i> eindigt op een medeklinker + y. De y wordt <b>-ies</b>.' },
-      { zin: 'Our dog [has] a new ball.', tekst: '<i>Our dog</i> is één dier (it). <i>Have</i> wordt <b>has</b>.' }
+      { id: 'vb-play', zin: 'I [play] football on Saturday.', tekst: 'Het onderwerp is <b>I</b>. Het werkwoord krijgt geen -s.' },
+      { id: 'vb-plays', zin: 'My sister [plays] the piano.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>plays</b>.' },
+      { id: 'vb-watches', zin: 'He [watches] TV every evening.', tekst: '<i>Watch</i> eindigt op -ch. Dan komt er <b>-es</b> achter.' },
+      { id: 'vb-studies', zin: 'She [studies] French.', tekst: '<i>Study</i> eindigt op een medeklinker + y. De y wordt <b>-ies</b>.' },
+      { id: 'vb-has', zin: 'Our dog [has] a new ball.', tekst: '<i>Our dog</i> is één dier (it). <i>Have</i> wordt <b>has</b>.' }
     ]
   },
   stappen: [

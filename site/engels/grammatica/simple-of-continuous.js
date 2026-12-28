@@ -1,5 +1,8 @@
 // Lab "Present simple of present continuous?". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/simple-of-continuous.js';
+
 export default {
+  hulp: HULP,
   titel: 'Present simple of present continuous?',
   regels: {
     gewoonte: 'Het gebeurt <b>altijd, vaak, nooit</b> of op een vaste dag, of het is een feit. Gebruik de <b>present simple</b>: <i lang="en">She plays tennis every Monday.</i>',
@@ -11,9 +14,9 @@ export default {
     stappen: ['Bedenk eerst wat de zin betekent, ook zonder signaalwoord.', 'Gaat het om een gewoonte of een feit? Present simple.', 'Is het nu bezig? Present continuous: am/is/are + -ing.'],
     letop: ['Present simple bij he, she, it: vergeet de <b>-s</b> niet.', 'Present continuous: vergeet <b>am, is of are</b> niet.', 'Signaalwoorden zijn aanwijzingen. <i lang="en">Mia rides to school.</i> is een gewoonte, ook zonder <i>every day</i>. <i lang="en">Look at Mia. She is riding to school.</i> gaat over wat je nu ziet.'],
     voorbeelden: [
-      { zin: 'She plays tennis [every] [Monday].', tekst: '<i>Every Monday</i>: een gewoonte. Dus present simple: <b>plays</b>.' },
-      { zin: 'She is playing tennis [now].', tekst: '<i>Now</i>: het is nu bezig. Dus present continuous: <b>is playing</b>.' },
-      { zin: 'I [never] eat fish.', tekst: '<i>Never</i>: een gewoonte. Dus present simple: <b>eat</b>.' }
+      { id: 'vb-every', zin: 'She plays tennis [every] [Monday].', tekst: '<i>Every Monday</i>: een gewoonte. Dus present simple: <b>plays</b>.' },
+      { id: 'vb-now', zin: 'She is playing tennis [now].', tekst: '<i>Now</i>: het is nu bezig. Dus present continuous: <b>is playing</b>.' },
+      { id: 'vb-never', zin: 'I [never] eat fish.', tekst: '<i>Never</i>: een gewoonte. Dus present simple: <b>eat</b>.' }
     ]
   },
   stappen: [
