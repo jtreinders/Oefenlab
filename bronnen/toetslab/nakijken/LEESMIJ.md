@@ -26,6 +26,7 @@ node bronnen/toetslab/nakijken/tolerantie.cjs bronnen/toetslab/src/banken/*.vrag
 | techniek (10 vaste banken van vóór #2671) | nagekeken 28-12-2026 | #2688 |
 | Nederlands (9 vaste banken) | nagekeken 28-12-2026 | #2689 |
 | Duits (2 vaste banken) | nagekeken 28-12-2026 | #2690 |
+| Frans (3 vaste banken) | nagekeken 28-12-2026 | #2691 |
 | de rest | nog niet | |
 
 De banken met een generator (Krachten, Vergelijkingen, Vlakke figuren, Stoffenlab, Scheidingslab) hebben
@@ -107,3 +108,8 @@ Alle rekenvragen kloppen.
   einem of eine paste. Er staat nu "(de)" bij.
 - **Uitleg:** dg14 (musst krijgt alleen -t) en dg27 (die geldt voor het onderwerp, niet voor elke naamval).
 - **Vraagtekst:** bij dg65 t/m dg67 staat keine nu ook als keuze genoemd.
+
+## Wat bij Frans is hersteld
+- **Vakinhoud:** Onderbouw fr26 en fr27: voor een bijvoeglijk naamwoord vóór het zelfstandig naamwoord wordt des
+  meestal de; de zinnen gebruiken nu les.
+- **Twee goede antwoorden:** Bovenbouw fb17: "le téléphone sonne" kon ook; de zin staat nu duidelijk in het verleden.
