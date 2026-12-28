@@ -6,12 +6,13 @@ const L=['../natuurkunde/energiebanden/index.html?tab=uitleg','Oefen dit bij Ene
 const C='h = 6,63 × 10⁻³⁴ J s, c = 3,00 × 10⁸ m/s, e = 1,60 × 10⁻¹⁹ C';
 TOETSLAB.add({
  id:'energiebanden', vak:'natuurkunde', titel:'Energiebanden en halfgeleiders', jaren:[6], niveaus:['vwo'],
- omschrijving:'Fotonen en elektronen tellen, energiebanden, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel, led en Planck bepalen.',
+ omschrijving:'Fotonen en elektronen tellen, energiebanden, geleiders, halfgeleiders en isolatoren, NTC en LDR, dotering, pn-overgang, zonnecel, led en Planck bepalen.',
  leerdoelen:[
   {id:'tellen',t:'Je kunt rekenen met de energie van een foton in J en eV en met het aantal fotonen of elektronen per seconde.',lab:L},
   {id:'banden',t:'Je kunt uitleggen hoe uit discrete toestanden van atomen energiebanden ontstaan.',lab:L},
   {id:'soort',t:'Je kunt met de band-gap geleiders, halfgeleiders en isolatoren onderscheiden en de bijbehorende golflengte berekenen.',lab:L},
   {id:'ntcldr',t:'Je kunt de werking van een NTC en een LDR uitleggen met het bandenmodel en ermee rekenen in een schakeling.',lab:L},
+  {id:'pn',t:'Je kunt uitleggen wat doteren doet en hoe de grenslaag van een pn-overgang werkt in een diode, een led en een zonnecel.',lab:L},
   {id:'zonnecel',t:'Je kunt uitleggen wat een zonnecel en een led met de band-gap doen, en h bepalen uit een meting aan leds.',lab:L},
  ],
  vragen:[
@@ -31,6 +32,11 @@ TOETSLAB.add({
  {id:'eb14',rtti:'T2',ld:'zonnecel',type:'mc',q:'Je stapelt drie lagen met verschillende band-gaps op een zonnecel. Welke volgorde (van boven naar beneden) geeft het hoogste rendement?',opts:['grootste gap bovenaan, kleinste onderaan','kleinste gap bovenaan, grootste onderaan','de volgorde maakt niet uit','de middelste gap bovenaan'],a:0,uitleg:'Bovenaan pakt de grote gap de energierijke fotonen; de andere gaan door naar de lagen eronder.'},
  {id:'eb15',rtti:'T1',ld:'zonnecel',type:'getal',q:'De halfgeleider in een led heeft een band-gap van 1,97 eV. Bereken de golflengte van het licht. Gebruik hc = 1240 eV nm.',a:629,tol:1,eenheid:'nm',uitleg:'λ = 1240/1,97 = 629 nm: rood licht.'},
  {id:'eb16',rtti:'T2',ld:'zonnecel',type:'getal',q:'In een grafiek van de kniespanning van leds tegen de frequentie is de richtingscoëfficiënt 4,1 × 10⁻¹⁵ V s. Bereken h. Geef het getal vóór × 10⁻³⁴.',a:6.56,tol:0.05,eenheid:'× 10⁻³⁴ J s',uitleg:'e·U = h·f, dus rc = h/e en h = 4,1 × 10⁻¹⁵ × 1,60 × 10⁻¹⁹ = 6,6 × 10⁻³⁴ J s.'},
+ {id:'eb17',rtti:'R',ld:'pn',type:'mc',q:'Je vervangt een paar siliciumatomen door fosfor. Fosfor heeft vijf valentie-elektronen. Wat ontstaat er?',opts:['n-type: er komen vrije elektronen bij.','p-type: er komen gaten bij.','n-type: het kristal wordt negatief geladen.','Een isolator: alle elektronen zitten vast.'],a:0,uitleg:'Vier elektronen passen in de bindingen, het vijfde komt los. Het kristal blijft neutraal, want elk fosforion heeft lading +.'},
+ {id:'eb18',rtti:'T1',ld:'pn',type:'mc',q:'Wat gebeurt er vlak na het contact tussen p-type en n-type silicium bij de grens?',opts:['Elektronen vullen gaten; geladen ionen blijven achter.','De ionen van fosfor en boor steken over.','Protonen gaan van de p-kant naar de n-kant.','Er gebeurt pas iets als je een spanning aansluit.'],a:0,uitleg:'De vrije deeltjes bij de grens verdwijnen. De ionen zitten vast in het rooster en geven een elektrisch veld.'},
+ {id:'eb19',rtti:'T1',ld:'pn',type:'mc',q:'Hoe sluit je een diode aan om hem te laten geleiden?',opts:['de p-kant aan de plus en de n-kant aan de min','de p-kant aan de min en de n-kant aan de plus','de richting maakt niet uit','beide kanten aan de plus'],a:0,uitleg:'Zo duwt de bron elektronen en gaten naar de grens. De grenslaag wordt smaller en de drempel lager.'},
+ {id:'eb20',rtti:'T2',ld:'pn',type:'mc',q:'Je draait de spanningsbron van een geleidende diode om. Wat verandert er aan de grenslaag?',opts:['Die wordt breder: elektronen en gaten worden van de grens weggetrokken.','Die wordt smaller: elektronen en gaten worden naar de grens geduwd.','Die verdwijnt helemaal.','Die blijft gelijk; alleen de stroom keert om.'],a:0,uitleg:'In sperrichting ontstaat een breder gebied zonder vrije ladingdragers. Er loopt dan vrijwel geen stroom.'},
+ {id:'eb21',rtti:'I',ld:'pn',type:'mc',q:'Een foton maakt in een zonnecel een elektron en een gat vrij. Waarom levert dat vooral stroom op als het in of dicht bij de grenslaag gebeurt?',opts:['Het elektrische veld haalt het elektron en het gat uit elkaar voordat ze weer samenvallen.','Alleen daar hebben fotonen genoeg energie.','Alleen daar zitten siliciumatomen.','Daar is geen elektrisch veld dat de elektronen tegenhoudt.'],a:0,uitleg:'Het elektron gaat naar de n-kant, het gat naar de p-kant. Ver van de grenslaag vallen ze meestal weer samen en ontstaat warmte.'},
  ]
 });
 })();

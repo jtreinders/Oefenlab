@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elektronica en netwerken – meten en verklaren | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/schakelingenlab/elektronica.html">
 <meta name="description" content="Verken elektrische netwerken, componenten en filters. Meet in het schema, bekijk doorsneden en vergelijk grafieken.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -13,7 +14,7 @@
 <body data-vak="natuurkunde">
 <main class="wrap elektronica">
   <header class="top">
-    <h1 class="logo">Elektronica en netwerken <small>Schakelingen bouwen</small></h1>
+    <h1 class="logo">Elektronica en netwerken <small>diode, transistor, spoel en filter</small></h1>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-selected="true" aria-controls="werkblad">Vrij proberen</button>
       <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-selected="false" aria-controls="werkblad" tabindex="-1">Uitleg</button>
@@ -43,7 +44,7 @@
   </div>
   <details class="card docent uitklap">
     <summary>Voor de docent</summary>
-    <p>De tijd van een staprespons of wisselperiode is in beeld vertraagd. Veldlijnen en dragers zijn schematisch. De blauwe pijlen tonen conventionele stroom. In de doorsneden van halfgeleiders tonen de blauwe stippen elektronen. Begintoestanden voor laden en ontladen zijn vooraf ingesteld.</p>
+    <p>De tijd van een staprespons of wisselperiode is in beeld vertraagd. Veldlijnen zijn schematisch. De blauwe pijlen tonen conventionele stroom. In de doorsneden van halfgeleiders volg je losse elektronen en gaten. Hun tempo volgt de berekende stroom. Het aantal deeltjes, de dikte van de basis en het kanaal, en het deel van de elektronen dat in de basis een gat vult (1 op de 8), zijn uitvergroot. Begintoestanden voor laden en ontladen zijn vooraf ingesteld.</p>
     <p>De proeven gebruiken vaste topologieën, ideale voedingen en compacte componentmodellen. Bij RLC zie je stationair sinusbedrijf. De opamp heeft ideale ingangen en vaste rails. Led en diode gebruiken een temperatuurcoëfficiënt zonder doorslag. De BJT heeft drie stukgewijs benaderde gebieden. De NMOS heeft constante gatecapaciteit. Het EMC-model rekent met voorbeeldkoppelingen per frequentie. Driefasen gebruikt een ideale sinusbron en zuiver ohmse takken.</p>
     <ul>
       <li><a href="https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules">OpenStax · De wetten van Kirchhoff</a></li>
@@ -58,6 +59,16 @@
   </details>
   <p><a href="schakelingenlab.html">Schakelingen bouwen</a> · <a href="../elektriciteitsnetlab/#driefasen/vrij">Stroomnet en transformator</a></p>
 </main>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Elektronica: halfgeleiders van binnen, pn-overgang, diode, led, NPN-transistor (BJT), MOSFET, basis, emitter, collector, gate, source, drain, grenslaag, condensator laden en ontladen (RC), spoel en zelfinductie (RL), RLC en resonantie, wetten van Kirchhoff, opamp, comparator, filters, EMC en driefasen met onbalans.</p>
+<p>Natuurkunde · Elektriciteit · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../natuurkunde/elektrische-velden/index.html">Elektrische velden</a></li><li><a href="../../natuurkunde/magnetische-velden/index.html">Magnetische velden</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#beeld" defer></script>
 <script src="../../gedeeld/uitleghulp.js" defer></script>
 <script src="../../terug.js" defer></script>

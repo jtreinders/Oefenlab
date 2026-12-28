@@ -32,8 +32,8 @@ woord('22',2,'aller-faire','Vul alleen de vorm van aller in: “Tu … à vélo.
 woord('23',2,'aller-faire','Vul alleen de vorm van faire in: “Nous … nos devoirs.”','faisons','Faire bij nous wordt faisons.');
 woord('24',2,'aller-faire','Vul alleen de vorm van faire in: “Vous … du sport.”','faites','Faire bij vous wordt faites, niet faisez.');
 woord('25',2,'bijvoeglijk','Vul de passende vorm van petit in: “une … maison”.','petite','Maison is vrouwelijk enkelvoud. Petit krijgt een e: petite.');
-woord('26',2,'bijvoeglijk','Vul de passende vorm van grand in: “des garçons …”.','grands','Garçons is mannelijk meervoud. Grand krijgt een s: grands.');
-woord('27',2,'bijvoeglijk','Vul de passende vorm van petit in: “des … filles”.','petites','Filles is vrouwelijk meervoud. Petit krijgt -es: petites.');
+woord('26',2,'bijvoeglijk','Vul de passende vorm van grand in: “Les garçons sont …”.','grands','Garçons is mannelijk meervoud. Grand krijgt een s: grands.');
+woord('27',2,'bijvoeglijk','Vul de passende vorm van petit in: “les … filles”.','petites','Filles is vrouwelijk meervoud. Petit krijgt -es: petites.');
 volgorde('28',2,'bijvoeglijk','Maak een mededelende zin. Begin met Marie en zet de kleur direct achter het zelfstandig naamwoord.',['Marie','porte','une robe','rouge.'],'Marie porte une robe rouge. De kleur rouge staat hier achter robe.');
 woord('29',2,'ontkenning-vragen','Vul alleen het ontbrekende ontkenningswoord in: “Je … parle pas allemand.”','ne','In deze geschreven ontkenning staan ne en pas om de persoonsvorm: ne parle pas.');
 woord('30',2,'ontkenning-vragen','Vervang de puntjes door twee woorden met een apostrof: “Je … pas le lait.” Gebruik aimer in de tegenwoordige tijd en maak de zin ontkennend.',"n'aime","Vóór de klinker van aime wordt ne verkort tot n’. Je n’aime pas le lait.");

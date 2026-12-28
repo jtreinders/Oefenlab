@@ -197,6 +197,99 @@ export const HULP = {
 <div data-uh-anim="en-kleurkeuze"></div>`
   },
 
+  /* ---------- Doteren ---------- */
+  'dt-gat': {
+    snap: `<p>Een gat is geen deeltje. Het is een plek waar een elektron <b>hoort te zitten</b>, maar ontbreekt.</p>
+<p>Denk aan een rij stoelen met één lege stoel. Schuift de buurman op, dan is zijn stoel leeg. De lege plek is een stoel opgeschoven, terwijl de mensen de andere kant op gingen.</p>
+<p>Volg in het beeld één gat. Het verspringt steeds doordat een elektron uit een buurbinding erin springt.</p>
+<div data-uh-anim="en-gat"></div>`,
+    voorkennis: [{ stap: 'gh-halfgeleider', tekst: 'Stap: Halfgeleider', waarom: 'Daar zie je waarom warmte bij silicium af en toe een elektron losmaakt.' }]
+  },
+  'dt-fosfor': {
+    snap: `<p>Tel de elektronen. Elk atoom in het rooster heeft vier buren en dus vier bindingen. In elke binding levert het één elektron.</p>
+<div class="tabelvak"><table><thead><tr><th>atoom</th><th>valentie-elektronen</th><th>over of te weinig</th></tr></thead><tbody>
+<tr><td>silicium</td><td>4</td><td>past precies</td></tr>
+<tr><td>fosfor</td><td>5</td><td>1 over</td></tr>
+<tr><td>boor</td><td>3</td><td>1 te weinig</td></tr></tbody></table></div>
+<p>Het elektron dat over is, zit heel los. Bij kamertemperatuur is het al vrij.</p>
+<div data-uh-anim="dt-vijfde"></div>`,
+    meer: `<p>In het bandschema krijgt fosfor een eigen niveau, vlak <b>onder</b> de geleidingsband. De sprong is maar ongeveer 0,045 eV. Dat is veel kleiner dan de gap van 1,1 eV. Warmte is daarom genoeg.</p>
+<p>Hoe weinig is er nodig? In zuiver silicium zijn bij kamertemperatuur ongeveer 10¹⁰ vrije elektronen per cm³. Vervang je 1 op de miljoen atomen door fosfor, dan zijn het er ongeveer 5 × 10¹⁶. Dat is vijf miljoen keer zo veel.</p>
+<p>Het hele kristal blijft neutraal. Bij elk vrij elektron hoort een fosforion met lading +.</p>`
+  },
+  'dt-boor': {
+    snap: `<p>Boor heeft drie elektronen voor vier bindingen. In één binding blijft dus een plek leeg. Dat is een gat.</p>
+<ol><li>Eerst zit het gat bij het booratoom. Alles is daar neutraal.</li>
+<li>Een buurelektron springt in het gat. Boor heeft nu een elektron te veel: lading −.</li>
+<li>Het gat zit nu bij de buur en kan verder schuiven.</li></ol>
+<p>De boorionen blijven op hun plek. Alleen de gaten verplaatsen zich.</p>
+<div data-uh-anim="en-gat"></div>`,
+    meer: `<p>De namen komen van de vrije ladingdragers die erbij komen. <b>n</b> is van negatief: elektronen. <b>p</b> is van positief: gaten.</p>
+<p>Let op: p-type silicium is als geheel <b>niet</b> positief geladen. Bij elk gat hoort een boorion met lading −. Ook n-type is als geheel neutraal.</p>
+<p>In het bandschema ligt het niveau van boor vlak <b>boven</b> de valentieband. Een elektron uit de valentieband kan daar makkelijk heen. Het laat een gat achter.</p>`
+  },
+  'dt-stroom': {
+    snap: `<p>Kijk naar één elektron. Het springt naar het gat dat dichter bij de pluspool zit. Een elektron is negatief en gaat dus naar de plus.</p>
+<p>Kijk daarna naar het gat. Dat zit na elke sprong een plek dichter bij de <b>minpool</b>.</p>
+<p>Elektronen en gaten gaan dus tegengesteld. Voor de stroom komt het op hetzelfde neer: min naar plus is hetzelfde als plus naar min.</p>`,
+    meer: `<p>Een elektron in een vrije baan beweegt makkelijker dan een gat, want bij een gat moeten steeds andere elektronen springen. In silicium bewegen vrije elektronen bij dezelfde spanning ongeveer drie keer zo snel als gaten.</p>
+<p>In snelle chips gebruik je daarom liever onderdelen waarin elektronen de stroom dragen.</p>`
+  },
+  /* ---------- De pn-overgang ---------- */
+  'pn-los': {
+    snap: `<p>Er zijn hier vier soorten ladingen. Twee bewegen, twee zitten vast.</p>
+<div class="tabelvak"><table><thead><tr><th>kant</th><th>beweegt</th><th>zit vast</th></tr></thead><tbody>
+<tr><td>p-type</td><td>gaten (+)</td><td>boorionen (−)</td></tr>
+<tr><td>n-type</td><td>elektronen (−)</td><td>fosforionen (+)</td></tr></tbody></table></div>
+<p>Aan elke kant zijn het er evenveel. Daarom is elke kant neutraal.</p>`,
+    voorkennis: [{ stap: 'dt-fosfor', tekst: 'Stap: n-type, fosfor erbij', waarom: 'Daar zie je waar de vrije elektronen vandaan komen.' }]
+  },
+  'pn-grenslaag': {
+    snap: `<ol><li>Rechts zijn veel vrije elektronen, links bijna geen. Door hun beweging komen er een paar over de grens.</li>
+<li>Daar vullen ze een gat. Elektron en gat zijn dan allebei weg als vrij deeltje.</li>
+<li>Rechts blijft een fosforion over met lading +. Links blijft een boorion over met lading −.</li>
+<li>Het volgende elektron wordt door de − links afgestoten en door de + rechts aangetrokken. Het komt er moeilijker door.</li></ol>
+<p>Hoe meer er zijn overgestoken, hoe sterker het veld. Uiteindelijk komt er niets meer bij.</p>
+<div data-uh-anim="pn-kruiend"></div>`,
+    meer: `<p>In het bandschema zie je dit als een helling. Voor een elektron ligt de geleidingsband aan de p-kant hoger. Dat verschil heet de <b>drempel</b>. Bij silicium is die ongeveer 0,7 eV.</p>
+<p>In echt materiaal staat het oversteken nooit helemaal stil. Af en toe komt er een elektron met veel energie over de drempel. Er gaan er dan evenveel terug. Netto verandert er niets. Dat heet evenwicht.</p>
+<p>De grenslaag is erg dun: vaak minder dan een duizendste millimeter. Daardoor is het veld er heel sterk.</p>`
+  },
+  'pn-doorlaat': {
+    snap: `<p>Zie de grenslaag als een heuvel waar de elektronen overheen moeten. De bron maakt de heuvel lager.</p>
+<ul><li>Bij 0,2 V is de heuvel iets lager. Bijna niemand komt eroverheen.</li>
+<li>Bij 0,7 V is de heuvel bijna weg. Elektronen stromen erover.</li></ul>
+<p>Elk elektron dat oversteekt, vult een gat. De bron levert rechts een nieuw elektron en haalt er links een weg. Zo komt daar weer een gat bij. Daarom blijft de stroom lopen.</p>
+<div data-uh-anim="pn-heuvel"></div>`,
+    meer: `<p>De stroom groeit heel snel met de spanning. Een klein beetje extra spanning geeft al veel meer stroom. Een diode gehoorzaamt dus niet aan de wet van Ohm.</p>
+<p>Daarom zet je altijd een <b>weerstand</b> in serie met een diode of led. Zonder weerstand wordt de stroom te groot en gaat hij stuk.</p>`
+  },
+  'pn-sper': {
+    snap: `<p>De p-kant zit nu aan de min en de n-kant aan de plus.</p>
+<ul><li>De plus trekt de elektronen naar rechts, weg van de grens.</li>
+<li>De min trekt de gaten naar links, weg van de grens.</li></ul>
+<p>In het midden ontstaat een breed gebied zonder vrije deeltjes. Dat geleidt niet. De heuvel is nu juist hoger.</p>
+<p>Bij het omdraaien schuiven de elektronen in de draad heel even op. Daarna staan ze stil.</p>
+<div data-uh-anim="pn-heuvel"></div>`,
+    meer: `<p>Wisselstroom verandert steeds van richting. Een diode laat alleen de ene helft door. Met vier diodes kun je beide helften dezelfde kant op sturen. Zo maakt een oplader gelijkstroom uit het stopcontact.</p>
+<p>In het echt loopt er in sperrichting een heel klein lekstroompje. En bij een te hoge spanning slaat de diode door. Het model hiernaast laat dat weg.</p>`
+  },
+  'pn-led': {
+    snap: `<p>Een elektron in de geleidingsband heeft meer energie dan een elektron in de valentieband. Een gat is een lege plek in de valentieband.</p>
+<ol><li>Het elektron steekt over.</li><li>Het valt in een gat.</li><li>De energie van de gap komt vrij als één foton.</li></ol>
+<p>Kijk in het bandschema: het elektron zakt van de bovenste naar de onderste band en dan vertrekt er een foton.</p>`,
+    meer: `<p>Niet elke keer komt er een foton uit. Soms wordt de energie warmte: de atomen gaan harder trillen. Bij silicium gebeurt dat bijna altijd. Daarom maak je leds van andere stoffen, zoals galliumnitride voor blauw.</p>
+<p>Een witte led is meestal een blauwe led met een geel poeder erop. Het poeder zet een deel van het blauwe licht om. Blauw en geel samen zien we als wit.</p>`
+  },
+  'pn-zonnecel': {
+    snap: `<p>Een foton maakt een elektron los. Daar is nog geen stroom mee: het elektron kan zo terugvallen in het gat.</p>
+<p>In de grenslaag is een elektrisch veld. Dat werkt als een helling. Het elektron gaat naar de n-kant, het gat naar de p-kant. Ze kunnen niet meer bij elkaar komen.</p>
+<p>Er is maar één weg terug: buitenom, door de draad en de lamp.</p>
+<div data-uh-anim="pn-scheiden"></div>`,
+    meer: `<p>Let in het beeld op fotonen die ver van de grenslaag vallen. Daar is geen veld. Het elektron en het gat vallen weer samen en je houdt alleen warmte over. Makers van zonnecellen zorgen daarom dat elektronen de grenslaag makkelijk kunnen bereiken.</p>
+<p>Een led en een zonnecel zijn dezelfde schakeling, maar dan omgekeerd. Bij een led gaat er stroom in en komt er licht uit. Bij een zonnecel gaat er licht in en komt er stroom uit.</p>`
+  },
+
   /* ---------- Zonnecel en led ---------- */
   'zl-te-weinig': {
     snap: `<p>De gap werkt als een drempel. Het is alles of niets.</p>

@@ -312,24 +312,23 @@ const voorAchter = [[4, 5], [3, 6], [2, 1]];
 const naast = [[4, 3], [3, 2], [5, 6], [6, 1]];
 const posNaam = {1:'rechtsachter', 2:'rechtsvoor', 3:'midvoor', 4:'linksvoor', 5:'linksachter', 6:'midachter'};
 
-// Controleert de opstelling op het moment van de opslag (FIVB-regel 7.4).
+// Controleert de opstelling op het moment van de opslag (FIVB-regel 7.4, spelregels 2025-2028).
+// Alleen het ontvangende team kan een opstellingsfout maken. Het serverende team mag overal in het eigen veld staan.
 // Voor team A ligt het net rechts (grotere x) en is links boven in beeld (kleinere y); team B is gespiegeld.
-// Geeft een lijst met fouten; elke fout noemt de twee spelers. De opslaggever telt niet mee als serveert = true.
+// Geeft een lijst met fouten; elke fout noemt de twee spelers. Met serveert = true is de lijst altijd leeg.
 export function opstellingsfouten(actors, team = 'A', rot = 0, {serveert = false} = {}) {
+  if (serveert) return [];
   const {length: L, width: W} = sports.volleybal;
   const diepte = p => team === 'A' ? p.x : L - p.x;
   const opzij = p => team === 'A' ? p.y : W - p.y;
   const id = positie => team + spelerOp(positie, rot);
-  const telt = positie => !(serveert && positie === 1);
   const fouten = [];
   for (const [voor, achter] of voorAchter) {
-    if (!telt(voor) || !telt(achter)) continue;
     const a = actors[id(voor)], b = actors[id(achter)];
     if (a && b && !(diepte(a) > diepte(b))) fouten.push({spelers:[id(voor), id(achter)],
       tekst:`Speler ${id(voor).slice(1)} (${posNaam[voor]}) moet dichter bij het net staan dan speler ${id(achter).slice(1)} (${posNaam[achter]}).`});
   }
   for (const [links, rechts] of naast) {
-    if (!telt(links) || !telt(rechts)) continue;
     const a = actors[id(links)], b = actors[id(rechts)];
     if (a && b && !(opzij(a) < opzij(b))) fouten.push({spelers:[id(links), id(rechts)],
       tekst:`Speler ${id(links).slice(1)} (${posNaam[links]}) moet links staan van speler ${id(rechts).slice(1)} (${posNaam[rechts]}).`});

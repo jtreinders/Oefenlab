@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videometen: meet een beweging in je filmpje | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/videometen/index.html">
+<meta name="description" content="Klik een beweging aan in je eigen filmpje en maak er een tabel en diagrammen van. Het filmpje blijft op je eigen apparaat.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit hulpmiddel hoort; de rest staat in gedeeld/lab.css. */
+.vm-beeld{position:relative;background:#16233b}
+.vm-beeld canvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;touch-action:manipulation;cursor:crosshair}
+.vm-balk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+.vm-balk input[type=range]{flex:1 1 140px;min-height:44px;accent-color:var(--vak)}
+.vm-veld{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}
+.vm-veld input[type=text]{width:6.5em;min-height:44px;border:2px solid var(--line);border-radius:8px;font:inherit;padding:0 8px;background:#fff}
+.vm-stap[data-klaar="1"] h2::after{content:" ✓";color:var(--ol-good)}
+.vm-stap .btn[aria-pressed=true]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.vm-stap h2{margin:0 0 4px}
+.vm-tabel{max-height:300px;overflow:auto}
+.vm-tabel table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+.vm-tabel th,.vm-tabel td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+#bestand{position:absolute;opacity:0;width:1px;height:1px}
+#bestand:focus-visible+label{outline:3px solid var(--vak);outline-offset:2px}
+label.btn{display:inline-flex;align-items:center;cursor:pointer}
+#diagram{display:block;width:100%;height:auto;background:#fff}
+</style>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Videometen <small>van filmpje naar diagram</small></h1></div>
+  </header>
+  <div class="layout">
+    <main class="left" id="left">
+      <section class="card vm-stap" id="s1"><h2>1. Kies een filmpje</h2>
+        <p>Het filmpje blijft op je eigen apparaat. Er wordt niets verstuurd.</p>
+        <div class="row"><input type="file" id="bestand" accept="video/*"><label class="btn" for="bestand">Kies een filmpje</label></div>
+        <p class="small">Of oefen eerst met een getekend voorbeeld:</p>
+        <div class="row"><button type="button" class="btn sec" data-film="worp">Bal rolt van een tafel</button><button type="button" class="btn sec" data-film="kar">Karretje trekt op</button></div>
+        <div class="vm-veld"><label for="fps">Beeldjes per seconde</label><input type="text" id="fps" inputmode="decimal" value="25"><span class="small" id="fpsuit"></span></div>
+      </section>
+      <section class="card vm-stap" id="s2"><h2>2. Zet de schaal</h2>
+        <p>Klik in het beeld op het begin en het eind van iets waarvan je de lengte weet.</p>
+        <div class="vm-veld"><label for="lengte">Lengte in meter</label><input type="text" id="lengte" inputmode="decimal" value="1,00"></div>
+        <div class="row"><button type="button" class="btn sec" id="schaal" aria-pressed="false">Schaal aanklikken</button><span id="schaaluit" class="small"></span></div>
+      </section>
+      <section class="card vm-stap" id="s3"><h2>3. Klik de beweging aan</h2>
+        <p>Klik in elk beeldje op hetzelfde punt van het voorwerp. Het filmpje springt daarna vanzelf verder.</p>
+        <div class="vm-veld"><label for="sprong">Sprong</label><select id="sprong" class="btn sec"><option value="1">1 beeldje</option><option value="2">2 beeldjes</option><option value="5">5 beeldjes</option></select></div>
+        <div class="row"><button type="button" class="btn sec" id="meten" aria-pressed="false">Punten aanklikken</button><button type="button" class="btn sec" id="terugpunt">Laatste punt weg</button><button type="button" class="btn sec" id="leeg">Alles wissen</button></div>
+      </section>
+      <section class="card vm-stap" id="s4"><h2>4. Tabel</h2>
+        <div class="vm-tabel" id="tabel" tabindex="0" role="region" aria-label="Tabel met metingen"></div>
+        <div class="row"><button type="button" class="btn sec" id="kopieer">Kopieer voor een rekenblad</button><span id="kopieeruit" class="small" aria-live="polite"></span></div>
+      </section>
+    </main>
+    <aside class="viewer-card" aria-label="Filmpje en diagram">
+      <div class="vm-beeld"><canvas id="doek" width="640" height="360" tabindex="0" role="application" aria-label="Beeld van het filmpje. Verplaats het kruis met de pijltjestoetsen, met Shift grotere stappen. Enter zet een punt."></canvas></div>
+      <div class="vm-balk"><button type="button" class="chipbtn" id="vorig" aria-label="Eén beeldje terug">◀</button><button type="button" class="chipbtn" id="volgend" aria-label="Eén beeldje verder">▶</button><input type="range" id="tijd" min="0" max="10" step="1" value="0" aria-label="Beeldje"><span id="tijduit" class="small"></span></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <div class="vm-balk" role="group" aria-label="Kies het diagram"><button type="button" class="chipbtn" data-d="x" aria-pressed="true">(x,t)</button><button type="button" class="chipbtn" data-d="y" aria-pressed="false">(y,t)</button><button type="button" class="chipbtn" data-d="vx" aria-pressed="false">(v<sub>x</sub>,t)</button><button type="button" class="chipbtn" data-d="vy" aria-pressed="false">(v<sub>y</sub>,t)</button><button type="button" class="chipbtn" id="trend" aria-pressed="false">Rechte lijn</button></div>
+      <svg id="diagram" viewBox="0 0 480 270" role="img" aria-label="Nog geen metingen"></svg>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: gebruik en nauwkeurigheid</summary>
+    <p><b>Filmen.</b> Zet de camera stil en recht van opzij. Leg een meterstok in het vlak van de beweging. Gebruik een gewone opname, geen vertraagde: bij een vertraagde opname klopt de tijd in het bestand niet.</p>
+    <p><b>Bestanden.</b> De browser speelt het filmpje af. Mp4 (H.264) werkt bijna overal. Sommige telefoons maken HEVC-films; die openen niet in elke browser. Het filmpje wordt niet bewaard en niet verstuurd. Sluit je de pagina, dan zijn de metingen weg.</p>
+    <p><b>Rekenen.</b> De plaats is de afstand tot het eerste punt: x naar rechts, y omhoog. De snelheid in een punt volgt uit het punt ervoor en het punt erna. Daarom hebben het eerste en het laatste punt geen snelheid. De rechte lijn is de kleinstekwadratenlijn door alle punten.</p>
+    <p><b>Voorbeelden.</b> De voorbeelden zijn getekend en niet gefilmd. De bal heeft v<sub>x</sub> = 2,4 m/s en een versnelling van 9,81 m/s² omlaag. Het karretje heeft een versnelling van 1,2 m/s².</p>
+  </details>
+  <nav class="row small" aria-label="Andere apps"><a href="../raaklijn-en-oppervlakte/index.html">Raaklijn en oppervlakte (havo, vwo)</a> <a href="../bewegingslab/index.html">Bewegingsdiagrammen</a></nav>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Videometing van een beweging: schaal instellen, punten aanklikken, (x,t)-, (y,t)- en (v,t)-diagram, steilheid bepalen en kopiëren naar een rekenblad. Het filmpje blijft op je eigen apparaat.</p>
+<p>Natuurkunde · Beweging · beide</p>
+<p>Wat je ziet:</p>
+<ul><li>Een bal rolt van een tafel; in elk beeldje is de plaats aangeklikt</li><li>Een (v,t)-diagram van de gemeten punten met een rechte lijn</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/bewegingslab/index.html">Bewegingsdiagrammen</a></li><li><a href="../../natuurkunde/raaklijn-en-oppervlakte/index.html">Raaklijn en oppervlakte</a></li><li><a href="../../natuurkunde/verkeerslab.html">Remweg en veiligheid</a></li><li><a href="../../natuurkunde/kracht-en-beweging/index.html">Kracht, beweging en energie</a></li><li><a href="../../natuurkunde/arbeid-en-energie/index.html">Arbeid en energie</a></li><li><a href="../../natuurkunde/impuls-botsingen/index.html">Impuls en botsingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

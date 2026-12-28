@@ -14142,6 +14142,131 @@
     ]
   },
   {
+    "id": "trillingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Trillingen",
+    "omschrijving": "Laat een massa aan een veer en een slinger trillen en zie het diagram ontstaan. Onderzoek demping en resonantie, bijvoorbeeld met een auto op een ribbelweg. Voor vwo ook fase en energie. Met een oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/trillingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2685
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/trillingen/index.html",
+      "natuurkunde/trillingen/beeld.js"
+    ]
+  },
+  {
+    "id": "golven-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Golven",
+    "omschrijving": "Nieuw bij natuurkunde: Golven. Zie hoe een golf door een touw en door de lucht loopt, laat een snaar en een buis klinken en kijk hoe golven elkaar versterken of uitdoven. Voor havo en vwo bovenbouw, met uitleg, oefeningen en een oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/golven/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2693
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/golven/index.html",
+      "natuurkunde/golven/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "elektrische-velden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Elektrische velden",
+    "omschrijving": "Nieuw bij natuurkunde: Elektrische velden. Wrijf een ballon op, laat ladingen elkaar aantrekken of afstoten en bekijk hoe een elektron in een veld versnelt. Klas 3 havo/vwo begint bij statische elektriciteit; vwo bovenbouw rekent ook aan velden. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektrische-velden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2694
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektrische-velden/index.html",
+      "natuurkunde/elektrische-velden/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "magnetische-velden-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Magnetische velden",
+    "omschrijving": "Nieuw bij natuurkunde: Magnetische velden. Zie kompassen draaien rond een stroomdraad, laat een draad opspringen en wek spanning op met een magneet en een spoel. Voor havo en vwo bovenbouw; vwo rekent ook aan geladen deeltjes, flux en inductie. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetische-velden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2695
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetische-velden/index.html",
+      "natuurkunde/magnetische-velden/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "raaklijn-en-oppervlakte-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Raaklijn en oppervlakte",
+    "omschrijving": "Nieuw bij natuurkunde voor havo en vwo: bepaal de snelheid met een raaklijn en de afstand met de oppervlakte onder een (v,t)-diagram. Met Videometen klik je een beweging aan in je eigen filmpje en krijg je een tabel en diagrammen. Het filmpje blijft op je eigen apparaat.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/raaklijn-en-oppervlakte/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2696
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/raaklijn-en-oppervlakte/index.html",
+      "natuurkunde/raaklijn-en-oppervlakte/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "arbeid-en-energie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Arbeid en energie",
+    "omschrijving": "Nieuw bij natuurkunde voor havo en vwo: Arbeid en energie. Trek een slee schuin voort, schiet een karretje weg met een veer, zoek de topsnelheid van een auto en volg hoe energie in warmte verandert. Voor vwo ook de baan van een bal. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/arbeid-en-energie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2697
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/arbeid-en-energie/index.html",
+      "natuurkunde/arbeid-en-energie/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
@@ -15119,6 +15244,228 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "techniek/gebouwinstallatielab/index.html"
+    ]
+  },
+  {
+    "id": "energiebanden-dotering-pn",
+    "publicatiedatum": null,
+    "titel": "Kijk in een diode, een led en een zonnecel",
+    "omschrijving": "Bij Energiebanden en halfgeleiders zie je nu elk elektron en elk gat bewegen. Stop fosfor of boor in silicium, maak een pn-overgang en ontdek waarom een diode maar één kant op geleidt. Er is ook uitleg en een nieuw onderdeel bij Oefenen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energiebanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2681
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energiebanden/index.html"
+    ]
+  },
+  {
+    "id": "elektronica-halfgeleiders-van-binnen",
+    "publicatiedatum": null,
+    "titel": "Elektronica: kijk in een transistor",
+    "omschrijving": "Elektronica en netwerken heeft nu een eigen tegel bij natuurkunde. Bij de diode, de led, de NPN-transistor en de MOSFET zie je losse elektronen en gaten bewegen terwijl je de spanning verandert. Bij de uitleg horen nieuwe hulpanimaties.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/elektronica.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2682
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/elektronica.html",
+      "natuurkunde/schakelingenlab/elektronica-dragers.js"
+    ]
+  },
+  {
+    "id": "pompen-oefenen-waterslag-leidingnet",
+    "publicatiedatum": null,
+    "titel": "Pompen: nu ook oefenen met waterslag en leidingnetten",
+    "omschrijving": "Bij Waterslag met demping en Leidingnet vrij monteren kun je nu oefenen met voorspellen, testen en rekenen. Eerst waren er bij deze twee onderdelen alleen begripsvragen.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2683
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/waterslag-oefenen.js",
+      "techniek/pompenlab/net-oefenen.js"
+    ]
+  },
+  {
+    "id": "tactiek-volleybal-opstellingsfout",
+    "publicatiedatum": null,
+    "titel": "Volleybal: de nieuwe regel voor de opstelling",
+    "omschrijving": "Bij Tactiek bij teamsporten kies je nu welk team opslaat. Alleen het team dat ontvangt kan nog een opstellingsfout maken, zoals in de spelregels van 2025.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      2683
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/app.js",
+      "natuurkunde/tactieklab/opstellingen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-wiskunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen wiskunde nagekeken",
+    "omschrijving": "Alle vragen bij wiskunde en rekenen zijn nagelezen en nagerekend. Foute antwoorden zijn hersteld en onduidelijke vragen zijn ook op papier te maken.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2684
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/kans.vragen.js",
+      "toetslab/banken/procenten.vragen.js",
+      "toetslab/banken/gelijkvormigheid.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-biologie-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen biologie nagekeken",
+    "omschrijving": "Alle vragen bij biologie zijn nagelezen en nagerekend. Enkele antwoorden zijn verbeterd en onduidelijke vragen zijn ook op papier te maken.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2686
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/bloedgroepen.vragen.js",
+      "toetslab/banken/ecosystemen.vragen.js",
+      "toetslab/banken/hart-en-bloeddruk.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-aardrijkskunde-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen aardrijkskunde nagekeken",
+    "omschrijving": "Alle vragen bij aardrijkskunde zijn nagelezen en nagerekend. Uitleg over regen bij bergen en over steden is preciezer gemaakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2687
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/weer-en-klimaat.vragen.js",
+      "toetslab/banken/de-stad.vragen.js",
+      "toetslab/banken/zuid-amerika.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-techniek-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen techniek nagekeken",
+    "omschrijving": "De vragen bij tien technieklabs zijn nagelezen en nagerekend. Vijf vragen zijn duidelijker, ook als je ze op papier maakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2688
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/hydrauliek.vragen.js",
+      "toetslab/banken/warmtepomp.vragen.js",
+      "toetslab/banken/lassen.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-nederlands-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Nederlands nagekeken",
+    "omschrijving": "Alle vragen bij Nederlands zijn nagelezen. Vragen over sterke werkwoorden en over het onderwerp zijn preciezer gemaakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2689
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-grammatica.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-duits-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Duits nagekeken",
+    "omschrijving": "Alle vragen bij Duits zijn nagelezen. Bij vragen over lidwoorden staat nu duidelijk welk lidwoord je moet invullen.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2690
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/duits-grammatica.vragen.js"
+    ]
+  },
+  {
+    "id": "oefentoetsen-frans-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Frans nagekeken",
+    "omschrijving": "Alle vragen bij Frans zijn nagelezen. Drie zinnen zijn verbeterd, zodat er precies één goed antwoord is.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2691
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/frans-onderbouw.vragen.js",
+      "toetslab/banken/frans-bovenbouw.vragen.js"
     ]
   }
 ]

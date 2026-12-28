@@ -223,56 +223,10 @@ function coil(i, e) {
     + text(180, 175, `Magnetisch veld · ${getal(e * 1000)} mJ`);
 }
 
-function diodeDetail(id, a, r, phase) {
-  const width = Math.min(120, r.width * 38);
-  const half = width / 2, pos = (phase * 2) % 1;
-  const forward = r.i > 1e-7;
-  const colour = { rood: '#b82822', groen: '#19843f', blauw: '#2b53c0' }[a.colour] ?? orange;
-  const light = Math.min(1, Math.sqrt(Math.max(0, r.i) / .006));
-  return box(55, 61, 125, 70, '#f7d8c8') + box(180, 61, 125, 70, '#d6e5fa')
-    + box(180 - half, 61, width, 70, '#fffaed', 'stroke="none"')
-    + line(180, 61, 180, 131, 'stroke-dasharray="4 4"') + path('M19 97H55 M305 97H341')
-    + text(105, 50, 'p · gaten') + text(254, 50, 'n · elektronen')
-    + [0, 1, 2].map(n => {
-      const y = 78 + n * 17;
-      return text(180 - half * .55, y, '−') + text(180 + half * .55, y, '+')
-        + dot(forward ? 74 + pos * 105 : 74 + n * 12, y - 4, 4, '#a54624')
-        + dot(forward ? 286 - pos * 105 : 286 - n * 12, y - 4, 4, blue);
-    }).join('')
-    + (id === 'led' && forward ? path(`M179 67q-10 -8 0 -16t0 -16t0 -16 M193 66q8 -5 5 -14t5 -17`, `stroke="${colour}" opacity="${light * (.25 + .75 * pos)}" stroke-width="4"`) : '')
-    + text(180, 154, forward && id === 'led' ? 'Recombinatie → fotonen' : 'Ruimteladingslaag');
-}
-
-function bipolar(r, phase) {
-  const on = r.state !== 'afsnijding';
-  const density = Math.min(1, .2 + r.ic * 40);
-  return box(74, 34, 214, 45, '#d5e6fb') + box(74, 79, 214, 30, '#f3cbb9') + box(74, 109, 214, 46, '#d5e6fb')
-    + path('M180 11V34 M74 94H26 M180 155V174')
-    + text(233, 59, 'n-collector') + text(240, 99, 'p-basis') + text(233, 136, 'n-emitter')
-    + (on ? [0, .28, .63].map((p, n) => dot(149 + n * 10, 143 - 96 * ((phase + p) % 1), 3 + 2 * density, blue)).join('')
-      + dot(61 + 38 * phase, 94, 4, orange) + (r.state === 'verzadiging' ? dot(123, 86 + 15 * phase, 5, blue) : '') : '')
-    + text(180, 186, r.state);
-}
-
-function fieldEffect(r, phase) {
-  const opacity = Math.min(1, r.vgs / 5);
-  return box(46, 81, 268, 71, '#f3d9ca') + box(61, 81, 66, 31, '#cfdef6') + box(233, 81, 66, 31, '#cfdef6')
-    + box(125, 72, 110, 9, '#fff0cd') + box(135, 52, 90, 20, '#a6b7cd')
-    + path('M94 41V81 M267 41V81 M180 26V52')
-    + text(93, 32, 'Source') + text(267, 32, 'Drain') + text(180, 17, 'Gate')
-    + text(180, 137, 'p-substraat') + text(180, 65, 'oxide eronder')
-    + [144, 162, 180, 198, 216].map(x => path(`M${x} 70v38m-4 -6l4 6 4 -6`, `stroke="${orange}" stroke-dasharray="3 4" opacity="${opacity}"`)).join('')
-    + (r.overdrive > 0 ? box(124, 81, 112, Math.min(9, 2 + r.overdrive * 2), '#6599d8', 'stroke="none"')
-      + [0, .33, .66].map(p => dot(95 + 170 * ((phase + p) % 1), 85, 3.5, blue)).join('') : '')
-    + text(180, 172, r.overdrive > 0 ? 'Inversiekanaal · elektronen naar drain' : 'Onder drempel · kanaal spert');
-}
-
 export function detail(id, component, a, r, phase) {
   if (component === 'Condensator') return svg('Condensatorplaten en elektrisch veld', capacitor(r.uC ?? r.u, r.electric ?? r.energy));
   if (component === 'Spoel') return svg('Spoelwikkeling en magnetisch veld', coil(r.iL ?? r.i, r.magnetic ?? r.energy));
-  if (id === 'diode' || id === 'led') return svg('Doorsnede van de pn-overgang', diodeDetail(id, a, r, phase));
-  if (id === 'bjt') return svg('Doorsnede van een NPN-transistor', bipolar(r, phase));
-  return svg('Doorsnede van een NMOS met gateoxide', fieldEffect(r, phase));
+  return '';       // diode, led, NPN en NMOS: zie elektronica-dragers.js
 }
 
 const plotColours = [blue, orange, violet, '#24664a'];

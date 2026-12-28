@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golven | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/golven/index.html">
+<meta name="description" content="Volg een golf in een touw, een snaar en een buis. Reken met v = f·λ en boventonen, en onderzoek interferentie, het tralie en het dopplereffect.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Golven <small>lopend, staand en samen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=golven">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een golf loopt door een touw"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde bovenbouw. Havo: transversale en longitudinale golven, v = f·λ, staande golven, grondtoon en boventonen in een snaar en een buis. Vwo ook: faseverschil, interferentie, het tralie en het dopplereffect bij licht. Het dopplereffect bij geluid staat voor beide in Vrij proberen en Uitleg, zonder rekenwerk.</p>
+    <p><b>Model.</b> Golven zonder demping, met overal dezelfde snelheid. Geluid in lucht: 343 m/s bij 20 °C. Bij een buis ligt de buik precies in het open uiteinde; de kleine correctie is weggelaten. Bij interferentie zijn beide golven in P even sterk. Bij het dopplereffect geldt Δλ/λ = v/c, dus voor snelheden die veel kleiner zijn dan de lichtsnelheid.</p>
+    <p><b>Beeld.</b> Geluid, snaren en licht zijn sterk vertraagd getekend. De uitwijking van de deeltjes is uitvergroot. Links bij het tralie zijn twee van de vele spleten vergroot; de hoeken en het wegverschil kloppen met de berekening. De ster beweegt in beeld veel sneller dan in de opgave.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Lopende golven, transversaal en longitudinaal, golflengte, golfsnelheid, v = f · λ, faseverschil, staande golf, snaar, open en gesloten buis, knopen en buiken, boventonen, interferentie, twee spleten, tralie en het dopplereffect. Havo en vwo bovenbouw.</p>
+<p>Natuurkunde · Geluid en golven · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt rekenen met golflengte, frequentie en golfsnelheid.</li><li>Je kunt uitleggen hoe deeltjes bewegen in een transversale en een longitudinale golf.</li><li>Je kunt met knopen en buiken de tonen van een snaar berekenen.</li><li>Je kunt met knopen en buiken de tonen van een buis met lucht berekenen.</li><li>Je kunt het faseverschil tussen twee punten in een golf berekenen.</li><li>Je kunt met het wegverschil bepalen of golven elkaar versterken of uitdoven.</li><li>Je kunt rekenen met d · sin α = n · λ.</li><li>Je kunt met het dopplereffect de snelheid van een ster berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een lopende golf in een touw, met de golflengte</li><li>Deeltjes in lucht die heen en weer trillen bij een geluidsgolf</li><li>Een staande golf in een snaar of buis, met knopen en buiken</li><li>Twee bronnen met golven die elkaar versterken of uitdoven</li><li>Een rijdende geluidsbron met golffronten die voor de bron dichter op elkaar liggen</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/geluidlab.html">Geluid</a></li><li><a href="../../natuurkunde/trillingen/index.html">Trillingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const eh = e => x => `${k(x)} ${e}`, toon = n => n === 1 ? 'grondtoon' : `${['', '', 'eerste', 'tweede', 'derde', 'vierde'][n]} boventoon`;
+startLab({
+  app: 'golven', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'golf', soort: 'trans', lam: 1.2, f: .5, n: 2, L: .65, v: 200, bs: 'dicht', bn: 1, bL: .5, ilam: .8, D: 2, px: 4, py: 1, N: 500, nm: 633, o: 1, rel: .35},
+    scenes: [
+      {id: 'golf', n: 'Een lopende golf', t: 'Verander de golflengte en de frequentie. Volg de rode stip.'},
+      {id: 'terug', n: 'Twee golven tegen elkaar in', t: 'Tel een golf naar rechts en een golf naar links bij elkaar op.'},
+      {id: 'snaar', n: 'Een snaar', t: 'Laat de snaar met meer buiken trillen. Wat gebeurt er met de frequentie?'},
+      {id: 'buis', n: 'Een buis met lucht', t: 'Vergelijk een buis die aan één kant dicht is met een buis die aan twee kanten open is.'},
+      {id: 'doppler', n: 'Een bron die beweegt', t: 'Laat de bron bewegen. Kijk naar de afstand tussen de golven.'},
+      {id: 'interferentie', n: 'Twee luidsprekers', t: 'Verplaats punt P. Zoek plekken waar de golven elkaar uitdoven.', min: 'vwo'},
+      {id: 'tralie', n: 'Laser en tralie', t: 'Verander de kleur en het aantal lijnen. Waar komen de stippen?', min: 'vwo'}
+    ],
+    bediening: (V, nv, s) => ({
+      golf: [knoppen('soort', 'Golf', [['trans', 'touw'], ['long', 'geluid']]), schuif('lam', 'Golflengte', .6, 2.4, .1, eh('m')), schuif('f', 'Frequentie', .2, 1, .05, eh('Hz'))],
+      terug: [schuif('n', 'Aantal buiken', 1, 5, 1, x => x)],
+      snaar: [schuif('n', 'Aantal buiken', 1, 5, 1, x => `${x}, ${toon(x)}`), schuif('L', 'Lengte van de snaar', .3, 1.2, .05, eh('m')), schuif('v', 'Golfsnelheid in de snaar', 60, 400, 10, eh('m/s'))],
+      buis: [knoppen('bs', 'Uiteinden', [['dicht', 'één kant dicht'], ['open', 'twee kanten open']]), schuif('bn', 'Toon', 1, 4, 1, toon), schuif('bL', 'Lengte van de buis', .1, 1.5, .05, eh('m'))],
+      doppler: [schuif('rel', 'Snelheid van de bron', -.7, .7, .05, x => x ? `${k(Math.abs(x))} × de golfsnelheid, naar ${x > 0 ? 'rechts' : 'links'}` : 'staat stil')],
+      interferentie: [schuif('px', 'P naar voren', 1, 5, .1, eh('m')), schuif('py', 'P omhoog of omlaag', -2.4, 2.4, .1, eh('m')), schuif('ilam', 'Golflengte', .4, 1.6, .1, eh('m')), schuif('D', 'Afstand tussen de luidsprekers', 1, 4, .5, eh('m'))],
+      tralie: [schuif('nm', 'Golflengte van de laser', 405, 650, 5, x => `${x} nm`), schuif('N', 'Lijnen per mm', 300, 800, 50, x => x), schuif('o', 'Orde', 0, 3, 1, x => x)]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'golf') return {beeld: {scene: 'golf', soort: V.soort, lam: V.lam, f: V.f}, rijen: [['golflengte', `${k(V.lam)} m`], ['trillingstijd', `${k(1 / V.f)} s`], ['golfsnelheid', `${k(V.f * V.lam)} m/s`]], titel: `v = ${k(V.f * V.lam)} m/s`, tekst: V.soort === 'trans' ? 'De deeltjes gaan op en neer, dwars op de golf.' : 'De deeltjes gaan heen en weer, in de richting van de golf.', uit: `v = f·λ = ${k(V.f)}·${k(V.lam)} = ${k(V.f * V.lam)} m/s. De golf schuift in één trillingstijd één golflengte op. Bij een echt touw ligt v vast door het touw. Maak je f groter, dan wordt λ vanzelf kleiner.`};
+      if (s.id === 'terug') return {beeld: {scene: 'terug', n: V.n}, titel: 'Een staande golf', tekst: 'De witte stippen zijn knopen. Daar is de som altijd nul.', uit: 'De twee golven zijn even groot en hebben dezelfde frequentie. In een knoop is de ene golf steeds even hoog als de andere laag is. In een buik zijn ze samen twee keer zo hoog.'};
+      if (s.id === 'snaar') { const l = K.lamToon('snaar', V.n, V.L); return {beeld: {scene: 'snaar', n: V.n, L: V.L}, rijen: [['golflengte', `${k(l)} m`], ['frequentie', `${k(V.v / l)} Hz`], ['grondtoon', `${k(V.v / 2 / V.L)} Hz`]], titel: `f = ${k(V.v / l)} Hz`, tekst: `De ${toon(V.n)} met ${V.n} ${V.n === 1 ? 'buik' : 'buiken'}.`, uit: `ℓ = n·½λ, dus λ = 2·${k(V.L)}/${V.n} = ${k(l)} m. f = v/λ = ${k(V.v / l)} Hz. Dat is ${V.n} keer de grondtoon. Een gitarist maakt de snaar korter met een vinger. De toon wordt dan hoger.`}; }
+      if (s.id === 'buis') { const l = K.lamToon(V.bs, V.bn, V.bL); return {beeld: {scene: 'buis', soort: V.bs, n: V.bn, L: V.bL}, rijen: [['golflengte', `${k(l)} m`], ['frequentie', `${k(K.VG / l)} Hz`]], titel: `f = ${k(K.VG / l)} Hz`, tekst: 'De stippen zijn lucht. Bij een knoop staan ze stil.', uit: V.bs === 'dicht' ? `Bij het dichte eind zit een knoop, bij het open eind een buik. ${V.bn === 1 ? 'Er past een kwart golflengte' : `Er passen ${2 * V.bn - 1} kwart golflengtes`} in de buis. De frequenties zijn 1, 3, 5 … keer de grondtoon.` : `Bij beide open einden zit een buik. ${V.bn === 1 ? 'Er past 1 halve golflengte' : `Er passen ${V.bn} halve golflengtes`} in de buis. De frequenties zijn 1, 2, 3 … keer de grondtoon.`}; }
+      if (s.id === 'doppler') return {beeld: {scene: 'doppler', rel: V.rel}, titel: V.rel ? 'Voor de bron zijn de golven korter' : 'De bron staat stil', tekst: V.rel ? `Rechts hoor je een ${V.rel > 0 ? 'hogere' : 'lagere'} toon dan links.` : 'Links en rechts hoor je dezelfde toon.', uit: 'De golven gaan naar alle kanten even snel. De bron zelf schuift tussen twee golven een stukje op. Daardoor liggen de golven aan de voorkant dichter op elkaar. Er komen er meer per seconde aan: een hogere toon.'};
+      if (s.id === 'interferentie') { const a = Math.hypot(V.px, V.py - V.D / 2), b = Math.hypot(V.px, V.py + V.D / 2), q = Math.abs(a - b) / V.ilam, r = Math.abs(q - Math.round(q)); return {beeld: {scene: 'interferentie', lam: V.ilam, D: V.D, px: V.px, py: V.py}, rijen: [['afstand tot 1', `${k(a)} m`], ['afstand tot 2', `${k(b)} m`], ['wegverschil', `${k(Math.abs(a - b))} m = ${k(q)}·λ`]], titel: r < .04 ? 'Maximum: de golven versterken elkaar' : r > .46 ? 'Minimum: de golven doven elkaar uit' : 'Ertussenin', tekst: 'Op de groene lijnen is het geluid het sterkst.', uit: 'Kijk rechts naar de twee golven die in P aankomen. De zwarte lijn is de som. Op elke groene lijn is het wegverschil een heel aantal golflengtes. Midden tussen de luidsprekers is het wegverschil nul.'}; }
+      const al = K.tralieHoek(V.N, V.nm, V.o), kan = Number.isFinite(al); let o = V.o; while (!Number.isFinite(K.tralieHoek(V.N, V.nm, o))) o--;
+      return {beeld: {scene: 'tralie', N: V.N, nm: V.nm, n: o}, rijen: [['tralieconstante d', `${k(1000 / V.N)} µm`], ['hoek van orde ' + o, `${k(K.tralieHoek(V.N, V.nm, o))}°`], ['hoogste orde', `${Math.floor(1e6 / V.N / V.nm)}`]], titel: kan ? `Orde ${o} zit bij ${k(al)}°` : `Orde ${V.o} bestaat hier niet`, tekst: kan ? 'De cijfers bij het scherm zijn de ordes.' : 'sin α zou groter zijn dan 1.', uit: `d·sin α = n·λ. Meer lijnen per mm betekent een kleinere d en dus grotere hoeken. Rood licht heeft een grotere golflengte dan blauw en komt verder naar buiten.${kan ? '' : ` Je ziet daarom orde ${o}.`}`};
+    }
+  },
+  start: () => ({beeld: {scene: 'golf', soort: 'trans', lam: 1.6, f: .5}, titel: 'Volg de rode stip', tekst: 'De golf gaat vooruit. Het touw gaat alleen op en neer.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

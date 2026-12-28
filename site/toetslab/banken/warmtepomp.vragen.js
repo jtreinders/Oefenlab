@@ -39,13 +39,13 @@ TOETSLAB.add({
 
  /* ---------- cop ---------- */
  {id:'wp10',rtti:'R',ld:'cop',type:'getal',q:'Een warmtepomp levert 8 kJ warmte voor elke 2 kJ elektrische energie. Bereken de COP voor verwarmen.',a:4,tol:0.01,fouten:[[0.25,'Andersom: COP = Q_warm : W.']],uitleg:'COP = Q_warm : W = 8 : 2 = 4.'},
- {id:'wp11',rtti:'T1',ld:'cop',type:'getal',q:'Hetzelfde toestel heeft voor verwarmen een COP van 4. Wat is de COP als je het gebruikt om te koelen?',a:3,tol:0.01,fouten:[[5,'Het is min 1: COP_koud = COP_warm − 1.']],uitleg:'Q_warm = W + Q_koud. Deel door W: COP_warm = COP_koud + 1. Dus COP_koud = 3.'},
+ {id:'wp11',rtti:'T1',ld:'cop',type:'getal',q:'Een warmtepomp heeft voor verwarmen een COP van 4. Wat is de COP als je dit toestel gebruikt om te koelen? Neem dezelfde temperaturen.',a:3,tol:0.01,fouten:[[5,'Het is min 1: COP_koud = COP_warm − 1.']],uitleg:'Q_warm = W + Q_koud. Deel door W: COP_warm = COP_koud + 1. Dus COP_koud = 3.'},
  {id:'wp12',rtti:'T1',ld:'cop',type:'getal',q:'Een airco haalt 3,6 kW warmte uit de kamer en de compressor gebruikt 1,2 kW. Bereken de COP voor koelen.',a:3,tol:0.01,uitleg:'COP_koud = Q_koud : W = 3,6 : 1,2 = 3.'},
 
  /* ---------- kelvin ---------- */
  {id:'wp13',rtti:'R',ld:'kelvin',type:'getal',q:'Reken 35 °C om naar kelvin.',a:308,tol:0.5,eenheid:'K',uitleg:'T = 35 + 273 = 308 K.'},
  {id:'wp14',rtti:'T1',ld:'kelvin',type:'getal',q:'Een warmtepomp werkt tussen buitenlucht van 0 °C en vloerverwarming van 35 °C. Bereken de hoogst haalbare COP met COP_max = T_w : (T_w − T_k). Rond af op één decimaal.',a:8.8,tol:0.1,ftag:'kelvin',fouten:[[1,'Je rekende met graden Celsius: 35 : 35. Reken eerst om naar kelvin.']],uitleg:'T_w = 308 K, T_k = 273 K. COP_max = 308 : 35 ≈ 8,8.'},
- {id:'wp15',rtti:'T2',ld:'kelvin',type:'mc',q:'Dezelfde warmtepomp moet water van 55 °C maken in plaats van 35 °C. Wat gebeurt er met de COP?',opts:['De COP wordt lager, want het temperatuurverschil wordt groter.','De COP wordt hoger, want het water wordt warmer.','De COP blijft gelijk.','De COP wordt negatief.'],a:0,ftag:{1:'kelvin'},uitleg:'Hoe kleiner het temperatuurverschil, hoe hoger de COP. Daarom past een warmtepomp goed bij vloerverwarming.'},
+ {id:'wp15',rtti:'T2',ld:'kelvin',type:'mc',q:'Een warmtepomp moet water van 55 °C maken in plaats van 35 °C. Wat gebeurt er met de COP?',opts:['De COP wordt lager, want het temperatuurverschil wordt groter.','De COP wordt hoger, want het water wordt warmer.','De COP blijft gelijk.','De COP wordt negatief.'],a:0,ftag:{1:'kelvin'},uitleg:'Hoe kleiner het temperatuurverschil, hoe hoger de COP. Daarom past een warmtepomp goed bij vloerverwarming.'},
 
  /* ---------- kosten ---------- */
  {id:'wp16',rtti:'R',ld:'kosten',type:'getal',q:'Een warmtepomp met een COP van 4 gebruikt op een dag 10 kWh stroom. Hoeveel warmte krijgt het huis, in kWh?',a:40,tol:0.1,eenheid:'kWh',uitleg:'Warmte = COP × elektrische energie = 4 × 10 = 40 kWh.'},

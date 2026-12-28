@@ -582,7 +582,7 @@ window.ONDERDELEN = [
     titel: "Energiebanden en halfgeleiders",
     schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: NTC, LDR, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
+    tekst: "Geleiders, halfgeleiders en isolatoren met het bandenmodel: dotering, diode, zonnecel en led.", zoektekst: "Energiebanden en band-gap: hoe banden ontstaan uit atomen, geleiders, halfgeleiders en isolatoren, NTC en LDR, dotering of doping, n-type en p-type, gaten, fosfor en boor, pn-overgang, pn-junctie, grenslaag, diode, doorlaatrichting en sperrichting, zonnecel en gestapelde zonnecel, zonnebrandcrème, leds, fotonen en elektronen tellen, en het practicum de constante van Planck bepalen met leds.",
     plaatje: "img/energiebanden.jpg",
     bestand: "natuurkunde/energiebanden/index.html"
   },
@@ -603,6 +603,22 @@ window.ONDERDELEN = [
     tekst: "Onderzoek trillingen, toonhoogte, echo en decibel met een toongenerator en oscilloscoop.", zoektekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
     plaatje: "img/geluidlab.jpg",
     bestand: "natuurkunde/geluidlab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Trillingen", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat een massa aan een veer trillen. Volg het diagram, reken met T en zoek de resonantie.", zoektekst: "Trillingen: amplitude, trillingstijd, frequentie, evenwichtsstand, uitwijking, (u,t)-diagram, massa-veersysteem, veerconstante, slinger, harmonische trilling, fase, gereduceerde fase, faseverschil, demping, eigenfrequentie, resonantie en trillingsenergie.",
+    plaatje: "img/trillingen.jpg",
+    bestand: "natuurkunde/trillingen/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Golven", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat golven lopen, botsen en samenwerken. Reken met v = f · λ, staande golven en Doppler.", zoektekst: "Lopende golven, transversaal en longitudinaal, golflengte, golfsnelheid, v = f · λ, faseverschil, staande golf, snaar, open en gesloten buis, knopen en buiken, boventonen, interferentie, twee spleten, tralie en het dopplereffect. Havo en vwo bovenbouw.",
+    plaatje: "img/golven.jpg",
+    bestand: "natuurkunde/golven/index.html"
   },
 
   {
@@ -1956,6 +1972,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektronica en netwerken",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk in een diode, led en transistor en meet aan condensator, spoel, filter en opamp.", zoektekst: "Elektronica: halfgeleiders van binnen, pn-overgang, diode, led, NPN-transistor (BJT), MOSFET, basis, emitter, collector, gate, source, drain, grenslaag, condensator laden en ontladen (RC), spoel en zelfinductie (RL), RLC en resonantie, wetten van Kirchhoff, opamp, comparator, filters, EMC en driefasen met onbalans.",
+    plaatje: "img/elektronica-en-netwerken.jpg",
+    bestand: "natuurkunde/schakelingenlab/elektronica.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Practicum elektriciteit",
     schooltype: "vmbo", bouw: "beide", mobiel: false,
     soort: "Oefenen",
@@ -1971,6 +1996,22 @@ window.ONDERDELEN = [
     tekst: "Bekijk veldlijnen, bouw een elektromagneet en ontdek hoe een dynamo werkt.", zoektekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
     plaatje: "img/magnetismelab.jpg",
     bestand: "natuurkunde/magnetismelab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektrische velden", schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Wrijf een ballon op, bekijk veldlijnen en versnel een elektron tussen twee platen.", zoektekst: "Statische elektriciteit, lading, wrijven, aantrekken en afstoten, influentie, aarden, vonk, wet van Coulomb, veldlijnen, elektrische veldsterkte, homogeen veld, condensatorplaten, elektronvolt, versnelspanning en röntgenbuis. Klas 3 havo en vwo en vwo bovenbouw.",
+    plaatje: "img/elektrische-velden.jpg",
+    bestand: "natuurkunde/elektrische-velden/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Magnetische velden", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat een draad opspringen, buig deeltjes af en wek spanning op met een magneet.", zoektekst: "Magnetisch veld van een draad en een spoel, rechterhandregel, veldlijnen, tesla, lorentzkracht, F = B · I · ℓ, F = B · q · v, cirkelbaan, magnetische flux, weber, inductie, inductiespanning, wet van Lenz, wisselspanning en dynamo. Havo en vwo bovenbouw.",
+    plaatje: "img/magnetische-velden.jpg",
+    bestand: "natuurkunde/magnetische-velden/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
@@ -2016,6 +2057,22 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Raaklijn en oppervlakte", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bepaal de snelheid met een raaklijn en de afstand met de oppervlakte onder een (v,t)-diagram.", zoektekst: "Rekenen met (s,t)- en (v,t)-diagrammen voor havo en vwo: snijlijn, raaklijn, steilheid, gemiddelde snelheid, snelheid op een moment, oppervlakte onder de grafiek, hokjes tellen, versnelling, s = ½ · a · t², vrije val, remweg en meten in een filmpje.",
+    plaatje: "img/raaklijn-en-oppervlakte.jpg",
+    bestand: "natuurkunde/raaklijn-en-oppervlakte/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Videometen", schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Hulpmiddel",
+    tekst: "Klik een beweging aan in je eigen filmpje en maak er een tabel en diagrammen van.", zoektekst: "Videometing van een beweging: schaal instellen, punten aanklikken, (x,t)-, (y,t)- en (v,t)-diagram, steilheid bepalen en kopiëren naar een rekenblad. Het filmpje blijft op je eigen apparaat.",
+    plaatje: "img/videometen.jpg",
+    bestand: "natuurkunde/videometen/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
     titel: "Remweg en veiligheid",
     schooltype: "vmbo", bouw: "beide",
     soort: "Lab",
@@ -2031,6 +2088,14 @@ window.ONDERDELEN = [
     tekst: "Zie hoe de nettokracht een beweging verandert. Reken met kracht, arbeid en energie.", zoektekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
     plaatje: "img/kracht-en-beweging.jpg",
     bestand: "natuurkunde/kracht-en-beweging/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Arbeid en energie", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Trek een slee schuin voort, schiet een karretje weg met een veer en volg de energie.", zoektekst: "Arbeid onder een hoek, W = F · s · cos α, positieve en negatieve arbeid, bewegingsenergie, zwaarte-energie, behoud van energie, warmte door wrijving, veerconstante, veerenergie, vermogen, P = W / t, P = F · v, topsnelheid, horizontale worp en kogelbaan. Havo en vwo bovenbouw.",
+    plaatje: "img/arbeid-en-energie.jpg",
+    bestand: "natuurkunde/arbeid-en-energie/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "krachten",

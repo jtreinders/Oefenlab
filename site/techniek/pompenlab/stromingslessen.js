@@ -1,5 +1,6 @@
 import {range as R, choice as C, metric as M, bank} from '../machines/gegevens.js';
 import {hammerExperiment, vaporPressure} from './waterslag-demping.js';
+import {dempingOefenen} from './waterslag-oefenen.js';
 import {centrifugalView} from './beeld.js';
 import {bernoulli, reynolds, lineLoss, parallelNetwork, reservoirDischarge, waterHammer, waveSpeed, rhoWater, g} from './stromingsmodel.js';
 import {venturiView, reynoldsView, lossView, networkView, dischargeView, hammerView} from './stromingsbeeld.js';
@@ -268,9 +269,10 @@ export const stromingslessen = [
     resetOnInput:true, model:advancedHammer, speed:(_p,r)=>r.advancing?1:0,
     metrics:(r,p)=>[M('Tijd na start',r.seconds,'s',3), M('Gemeten absolute druk',r.absolute/1000,'kPa abs.',1),
       M('Drukverandering',r.dp/1000,'kPa',1), M('Vloeistofsnelheid',r.v,'m/s',3),
+      M('Drukval vóór sluiten',rhoWater*p.demping*p.snelheid*p.lengte*p.meet/4/1000,'kPa',1), M('Looptijd heen en terug',2*p.lengte/waveSpeed,'s',3),
       M('Dampdruk bij 20 °C',vaporPressure/1000,'kPa abs.',2),
       M('Toestand',r.limit && r.finished ? `Modelgrens bij ${Math.round(p.lengte*r.limit.fraction)} m vanaf reservoir` : 'Volle leiding')],
-    oefenen:{tijd:0,metingen:['Dampdruk bij 20 °C','Gemeten absolute druk']},
+    oefenen:dempingOefenen,
     draw:hammerView
   }
 ];

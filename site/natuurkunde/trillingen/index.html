@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trillingen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/trillingen/index.html">
+<meta name="description" content="Laat een massa aan een veer en een slinger trillen. Lees het diagram af, bereken de trillingstijd en onderzoek fase, energie en resonantie.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/stappenlab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/vraag-in-beeld.js"></script>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Trillingen <small>veer, slinger en resonantie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=trillingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 480 330" role="img" aria-label="Een massa trilt aan een veer"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Natuurkunde bovenbouw. Havo: amplitude, trillingstijd, frequentie, het (u,t)-diagram, T = 2π·√(m/C), demping, eigenfrequentie en resonantie. Vwo ook: de slinger, fase en faseverschil, u = A·sin(2π·t/T), de grootste snelheid en de trillingsenergie.</p>
+    <p><b>Model.</b> Massa aan een veer: harmonische trilling, massaloze veer, geen wrijving. Slinger: puntmassa en de formule voor kleine hoeken; bij 20° is de echte trillingstijd ongeveer 0,8 % groter. Resonantie: gedwongen trilling met demping evenredig met de snelheid, vanaf rust. Bij demping is de kleine verandering van de trillingstijd weggelaten.</p>
+    <p><b>Beeld.</b> De beweging loopt in echte tijd. De massa en de stip in het diagram staan op dezelfde hoogte. De pijlen voor kracht en snelheid hebben elk een eigen schaal. De grootte van het blokje hoort bij de massa, maar niet op schaal. De kleine beweging van de auto over de ribbels is uitvergroot.</p>
+    <p><b>Nakijken.</b> Antwoorden mogen 2 % afwijken. Afgeronde antwoorden vanaf twee cijfers zijn ook goed.</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Trillingen: amplitude, trillingstijd, frequentie, evenwichtsstand, uitwijking, (u,t)-diagram, massa-veersysteem, veerconstante, slinger, harmonische trilling, fase, gereduceerde fase, faseverschil, demping, eigenfrequentie, resonantie en trillingsenergie.</p>
+<p>Natuurkunde · Geluid en golven · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt amplitude, trillingstijd en frequentie bepalen, ook uit een (u,t)-diagram.</li><li>Je kunt uitleggen hoe kracht en snelheid veranderen tijdens een trilling.</li><li>Je kunt rekenen met de trillingstijd van een massa aan een veer.</li><li>Je kunt demping, eigenfrequentie en resonantie uitleggen en ermee rekenen.</li><li>Je kunt rekenen met de trillingstijd van een slinger.</li><li>Je kunt rekenen met fase en faseverschil en met u = A·sin(2π·t/T).</li><li>Je kunt rekenen met de grootste snelheid en de energie van een trilling.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een massa trilt aan een veer. Ernaast ontstaat het (u,t)-diagram: de stip staat steeds even hoog als de massa.</li><li>Een slinger, twee trillingen met een faseverschil en een draaiende wijzer waaruit de sinus ontstaat.</li><li>Een hand die een massa aandrijft, met de resonantiegrafiek, en een auto op veren die over ribbels rijdt.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/geluidlab.html">Geluid</a></li><li><a href="../../natuurkunde/golven/index.html">Golven</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+import {startLab} from '../../gedeeld/stappenlab.js';
+import {teken} from './beeld.js';
+import {WALK} from './uitleg.js';
+import {HULP} from './uitleghulp.js';
+const {komma: k} = K, schuif = (k, label, min, max, step, toon) => ({soort: 'schuif', k, label, min, max, step, toon}), knoppen = (k, label, opties) => ({soort: 'knoppen', k, label, opties});
+const eh = e => x => `${k(x)} ${e}`, f0 = V => 1 / K.Tveer(V.rm / 1000, V.rC);
+startLab({
+  app: 'trillingen', niveau: 'havo', kern: K, walk: WALK, hulp: HULP, teken,
+  vrij: {
+    begin: {scene: 'veer', m: 200, C: 10, A: 5, toon: 'geen', l: 1, hoek: 10, g: 9.81, sm: 1, d: .25, Tf: 1.6, eA: 7, eT: 2, ed: 0, rf: 1, rd: .4, rm: 250, rC: 10, v: 6, s: 6},
+    scenes: [
+      {id: 'veer', n: 'Massa aan een veer', t: 'Verander de massa, de veer en de amplitude. Wat verandert de trillingstijd?'},
+      {id: 'slinger', n: 'De slinger', t: 'Wat heeft invloed op de trillingstijd van een slinger? En wat niet?'},
+      {id: 'fase', n: 'Twee trillingen vergelijken', t: 'Laat massa 2 later beginnen.', min: 'vwo'},
+      {id: 'energie', n: 'Energie en demping', t: 'Volg hoe de energie heen en weer gaat. Voeg daarna wrijving toe.'},
+      {id: 'resonantie', n: 'Resonantie', t: 'Zoek de frequentie waarbij de massa het verst uitslaat.'},
+      {id: 'ribbels', n: 'Auto op een ribbelweg', t: 'De eigenfrequentie van de auto is 1,5 Hz. Bij welke snelheid schudt hij het hardst?'}
+    ],
+    bediening: (V, nv, s) => ({
+      veer: [schuif('m', 'Massa', 50, 500, 10, eh('g')), schuif('C', 'Veerconstante', 5, 40, 1, eh('N/m')), schuif('A', 'Amplitude', 1, 8, .5, eh('cm')), knoppen('toon', 'Pijlen', [['geen', 'geen'], ['F', 'kracht'], ['v', 'snelheid'], ['beide', 'allebei']])],
+      slinger: [schuif('l', 'Lengte', .2, 2, .05, eh('m')), schuif('hoek', 'Uitwijking', 2, 20, 1, x => `${x}°`), schuif('sm', 'Massa', .5, 3, .5, eh('kg')), knoppen('g', 'Plaats', [[9.81, 'aarde'], [3.71, 'Mars'], [1.62, 'maan']])],
+      fase: [schuif('d', 'Massa 2 loopt achter', 0, 1, .05, eh('trilling')), schuif('Tf', 'Trillingstijd', .8, 3, .1, eh('s'))],
+      energie: [schuif('eA', 'Amplitude', 2, 8, .5, eh('cm')), schuif('ed', 'Wrijving', 0, .6, .05, x => x ? k(x) + ' (1/s)' : 'geen')],
+      resonantie: [schuif('rf', 'Frequentie van de hand', .2, 3, .02, eh('Hz')), schuif('rd', 'Demping', .2, 2, .1, eh('(1/s)')), schuif('rm', 'Massa', 100, 500, 10, eh('g')), {soort: 'doe', label: 'Zet de hand op de eigenfrequentie', doe: V => { V.rf = +f0(V).toFixed(2); }}],
+      ribbels: [schuif('v', 'Snelheid', 1, 25, .5, x => `${k(x)} m/s = ${k(3.6 * x)} km/h`), schuif('s', 'Afstand tussen de ribbels', 4, 12, 1, eh('m'))]
+    })[s.id],
+    toestand: (V, nv, s) => {
+      if (s.id === 'veer') { const T = K.Tveer(V.m / 1000, V.C), vm = 2 * Math.PI * V.A / 100 / T; return {beeld: {scene: 'veer', m: V.m, C: V.C, A: V.A, toon: V.toon}, rijen: [['trillingstijd', `${k(T)} s`], ['frequentie', `${k(1 / T)} Hz`], ...(nv === 'vwo' ? [['grootste snelheid', `${k(vm)} m/s`]] : [])], titel: `T = ${k(T)} s`, tekst: 'Links trilt de massa, rechts ontstaat het diagram.', uit: `T = 2π·√(m/C) = 2π·√(${k(V.m / 1000)}/${k(V.C)}) = ${k(T)} s. Verander de amplitude maar eens: de trillingstijd blijft gelijk. De massa moet verder, maar gaat ook sneller.`}; }
+      if (s.id === 'slinger') { const T = K.Tslinger(V.l, V.g); return {beeld: {scene: 'slinger', l: V.l, hoek: V.hoek, g: V.g, r: 9 + 3 * V.sm}, rijen: [['trillingstijd', `${k(T)} s`], ['tien trillingen', `${k(10 * T)} s`]], titel: `T = ${k(T)} s`, tekst: 'Alleen de lengte en de plaats maken verschil.', uit: `${nv === 'vwo' ? `T = 2π·√(ℓ/g) = 2π·√(${k(V.l)}/${k(V.g)}) = ${k(T)} s. ` : ''}Een langere slinger is langzamer. De massa en een kleine verandering van de uitwijking maken niets uit. Op de maan is de zwaartekracht kleiner. Daar gaat de slinger langzamer.`}; }
+      if (s.id === 'fase') { const bij = V.d === 0 || V.d === 1 ? 'in fase: ze bewegen gelijk' : V.d === .5 ? 'in tegenfase: de een omhoog, de ander omlaag' : `massa 2 is ${k(V.d * V.Tf)} s later`; return {beeld: {scene: 'fase', T: V.Tf, d: V.d}, rijen: [['faseverschil', k(V.d)], ['tijdverschil', `${k(V.d * V.Tf)} s`]], titel: `Δφ = ${k(V.d)}`, tekst: bij[0].toUpperCase() + bij.slice(1) + '.', uit: 'Het faseverschil is Δφ = Δt/T. Verander je de trillingstijd, dan verandert Δt mee, maar het faseverschil niet.'}; }
+      if (s.id === 'energie') return {beeld: {scene: 'energie', T: V.eT, A: V.eA, d: V.ed}, titel: V.ed ? 'De energie verdwijnt als warmte' : 'De totale energie blijft gelijk', tekst: 'Blauw is beweging, oranje zit in de veer.', uit: V.ed ? 'Door wrijving wordt steeds een deel van de energie warmte. De groene lijn zakt. Hij zakt het snelst als het blok snel gaat, want dan is er de meeste wrijving.' : 'Op de keerpunten staat het blok stil en is de veer het verst uitgerekt of ingedrukt. In het midden is de veer ontspannen en gaat het blok het snelst. Samen is het steeds evenveel.'};
+      if (s.id === 'resonantie') { const e = f0(V), r = K.respons(V.rf, e, V.rd, .6), bij = Math.abs(V.rf / e - 1) < .06; return {beeld: {scene: 'resonantie', f: V.rf, f0: e, d: V.rd, a: .6}, rijen: [['eigenfrequentie', `${k(e)} Hz`], ['amplitude van de hand', '0,6 cm'], ['amplitude van de massa', `${k(r.A)} cm`]], titel: bij ? 'Resonantie' : V.rf < e ? 'De hand is te langzaam' : 'De hand is te snel', tekst: bij ? 'Elk duwtje komt op het goede moment.' : 'De duwtjes komen niet op het goede moment.', uit: `De eigenfrequentie hangt af van de massa en de veer. Hier is C = ${k(V.rC)} N/m. Met meer demping wordt de top in de grafiek lager. Beweeg je de hand heel langzaam, dan gaat de massa gewoon met de hand mee.`}; }
+      const fr = V.v / V.s, r = K.respons(fr, 1.5, 1.1, 1); return {beeld: {scene: 'ribbels', s: V.s, v: V.v, f0: 1.5}, rijen: [['ribbels per seconde', `${k(fr)} Hz`], ['eigenfrequentie van de auto', '1,5 Hz'], ['snelheid met resonantie', `${k(1.5 * V.s)} m/s`]], titel: Math.abs(fr / 1.5 - 1) < .08 ? 'Resonantie: de auto schudt hevig' : fr < 1.5 ? 'De auto gaat mee met de ribbels' : 'De auto merkt weinig van de ribbels', tekst: `De auto krijgt ${k(fr)} duwtjes per seconde.`, uit: `Bij resonantie is v = s·f₀ = ${k(V.s)}·1,5 = ${k(1.5 * V.s)} m/s. Rijd je veel harder, dan heeft de auto geen tijd om mee te bewegen. De wielen gaan dan wel op en neer.`};
+    }
+  },
+  start: () => ({beeld: {scene: 'veer', m: 200, C: 8, A: 6}, titel: 'Volg de massa', tekst: 'De stip in het diagram beweegt met de massa mee.'})
+});
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

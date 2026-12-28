@@ -298,6 +298,52 @@ function b6Zon() {
     scene: { type: 'zonnecel', l: 600, gapVast: 1.1, stil: true }, naScene: { type: 'zonnecel', l: 600, gapVast: g_ }, res: g_ > 1.1 ? 'minder stroom, meer spanning' : 'meer stroom, minder spanning' };
 }
 
+/* ===== 7. Dotering en de pn-overgang ===== */
+const VREEMD = [['fosfor', 'P', 5], ['arseen', 'As', 5], ['antimoon', 'Sb', 5], ['boor', 'B', 3], ['aluminium', 'Al', 3], ['gallium', 'Ga', 3]];
+function b7Soort() {
+  const [n, f, v] = kies(VREEMD), isN = v === 5, dop = isN ? 'n' : 'p';
+  return { tag: 'doteren', ask: `Je vervangt in silicium een paar atomen door ${n} (${f}). Dat heeft ${v} valentie-elektronen. Silicium heeft er 4.`, big: 'Wat voor halfgeleider krijg je?',
+    steps: [
+      { t: 'choice', titel: 'Elektronen en bindingen', hint: 'Elk atoom zit met vier bindingen aan zijn buren. In elke binding levert het zelf één elektron.', ...opties(isN ? 'Er is één elektron over' : 'Er mist één elektron', [isN ? 'Er mist één elektron' : 'Er is één elektron over', 'Het past precies']), uitw: isN ? '5 − 4 = 1 elektron over: dat komt los.' : '4 − 3 = 1 elektron te weinig: dat is een gat.' },
+      { t: 'choice', kern: true, titel: 'Soort halfgeleider', hint: 'De n is van negatief, de p van positief: het teken van de vrije ladingdragers die erbij komen.', ...opties(isN ? 'n-type: vooral vrije elektronen' : 'p-type: vooral gaten', [isN ? 'p-type: vooral gaten' : 'n-type: vooral vrije elektronen', 'nog steeds zuiver silicium']), uitw: isN ? 'Extra vrije elektronen: n-type.' : 'Extra gaten: p-type.' }],
+    scene: { type: 'kristal', dop: 'geen', T: 100, U: 0, sleutel: 'q' }, naScene: { type: 'kristal', dop: isN ? 'n' : 'p', aantal: 4, T: 200, U: 0, sleutel: 'q' }, res: dop + '-type' };
+}
+function b7Aantal() {
+  const m = kies([6, 7, 8]), n = 5.0e22 / 10 ** m, i = 1.0e10;
+  return { tag: 'doteren', ask: `Silicium heeft 5,0 × 10²² atomen per cm³. In zuiver silicium zijn er bij kamertemperatuur ongeveer 1,0 × 10¹⁰ vrije elektronen per cm³. Een fabriek vervangt 1 op de 10${supStr(m)} atomen door fosfor.`, big: 'Hoeveel keer zo veel vrije elektronen zijn er daarna ongeveer?',
+    steps: [
+      { t: 'num', titel: 'Fosforatomen per cm³', hint: `Deel het aantal siliciumatomen door 10${supStr(m)}.`, label: 'n =', eenheid: 'per cm³', ans: n, uitw: `n = 5,0 × 10²² / 10${supStr(m)} = ${fmt(n, 2)} per cm³. Elk fosforatoom geeft één vrij elektron.` },
+      { t: 'num', kern: true, titel: 'Hoeveel keer zo veel?', hint: 'Deel door het aantal vrije elektronen in zuiver silicium.', label: 'factor =', eenheid: '', ans: n / i, uitw: `${fmt(n, 2)} / 1,0 × 10¹⁰ = ${fmt(n / i, 2)}. Een heel klein beetje fosfor maakt dus een enorm verschil.` }],
+    scene: { type: 'kristal', dop: 'geen', T: 300, U: 1, sleutel: 'q' }, naScene: { type: 'kristal', dop: 'n', aantal: 5, T: 300, U: 1, sleutel: 'q' }, res: `${fmt(n / i, 2)} keer zo veel` };
+}
+function b7Grenslaag() {
+  const v = kies([
+    ['Aan de n-kant van de grenslaag blijft een lading over. Welke, en waarom?', 'Positief: de vaste fosforionen zijn hun elektron kwijt', ['Negatief: daar zitten veel elektronen', 'Positief: daar zitten veel gaten', 'Geen: de grenslaag is overal neutraal'], 'Er zijn elektronen vertrokken naar de p-kant. De fosforionen (+) zitten vast en blijven achter.'],
+    ['Aan de p-kant van de grenslaag blijft een lading over. Welke, en waarom?', 'Negatief: de gaten bij de booratomen zijn gevuld met een elektron', ['Positief: daar zitten veel gaten', 'Negatief: daar zitten veel vrije elektronen', 'Geen: de grenslaag is overal neutraal'], 'Elektronen uit de n-kant hebben de gaten gevuld. De boorionen (−) zitten vast en blijven achter.'],
+    ['Waarom stopt het oversteken van elektronen vanzelf?', 'De achtergebleven ladingen maken een veld dat elektronen terugduwt', ['De elektronen zijn op', 'De gaten zijn op', 'De temperatuur daalt'], 'Het veld wijst van n naar p. De kracht op een elektron (negatief) wijst andersom: terug naar n.'],
+    ['Welke kant wijst het elektrisch veld in de grenslaag op?', 'Van de n-kant naar de p-kant', ['Van de p-kant naar de n-kant', 'Er is geen veld'], 'Een veld wijst van plus naar min. De n-kant heeft de vaste + ladingen, de p-kant de vaste − ladingen.']]);
+  return { tag: 'grenslaag', ask: 'Een stuk p-type en een stuk n-type silicium zitten tegen elkaar. Elektronen zijn overgestoken en hebben gaten gevuld. Er is nu een grenslaag.', big: v[0],
+    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: 'De losse deeltjes verdwijnen bij de grens. Fosforionen (+) en boorionen (−) zitten vast in het rooster.', ...opties(v[1], v[2]), uitw: v[3] }],
+    scene: { type: 'junctie', los: true, onder: '', sleutel: 'q' }, naScene: { type: 'junctie', klaar: false, onder: 'banden', sleutel: 'q' }, res: v[1] };
+}
+function b7Diode() {
+  const U = kies([-6, -3, 0.2, 0.75]), p = U > 0 ? 'plus' : 'min', ander = U > 0 ? 'min' : 'plus', loopt = U > .6;
+  return { tag: 'diode', ask: `De p-kant van een siliciumdiode zit aan de ${p}pool en de n-kant aan de ${ander}pool. Over de diode staat ${fmt(Math.abs(U), 2)} V. Een siliciumdiode geleidt vanaf ongeveer 0,7 V.`, big: 'Loopt er stroom?',
+    steps: [
+      { t: 'choice', titel: 'Welke richting?', hint: 'Doorlaat: p aan de plus. Sper: p aan de min.', ...opties(U > 0 ? 'doorlaatrichting' : 'sperrichting', [U > 0 ? 'sperrichting' : 'doorlaatrichting']), uitw: `p aan de ${p}: ${U > 0 ? 'doorlaatrichting' : 'sperrichting'}.` },
+      { t: 'choice', titel: 'Wat doet de grenslaag?', hint: 'Duwt de bron elektronen en gaten naar de grens toe, of trekt hij ze ervan weg?', ...opties(U > 0 ? 'wordt smaller' : 'wordt breder', [U > 0 ? 'wordt breder' : 'wordt smaller', 'blijft gelijk']), uitw: U > 0 ? 'De bron duwt de dragers naar de grens: de grenslaag wordt smaller.' : 'De bron trekt de dragers weg: de grenslaag wordt breder.' },
+      { t: 'choice', kern: true, titel: 'Stroom?', hint: 'In doorlaat moet de spanning ook nog groot genoeg zijn.', ...opties(loopt ? 'Ja, er loopt stroom' : 'Nee, (bijna) geen stroom', [loopt ? 'Nee, (bijna) geen stroom' : 'Ja, er loopt stroom']), uitw: loopt ? '0,75 V is genoeg: de drempel is bijna weg.' : U > 0 ? '0,2 V is te weinig: de drempel is nog te hoog.' : 'In sperrichting is de drempel juist hoger.' }],
+    scene: { type: 'junctie', U: 0, onder: 'kring', sleutel: 'q', stil: true }, naScene: { type: 'junctie', U: Math.max(-5, U), onder: 'kring', sleutel: 'q' }, res: loopt ? 'stroom' : 'geen stroom' };
+}
+function b7Toepassing() {
+  const led = rnd() < .5;
+  return { tag: led ? 'led' : 'zonnecel', ask: led ? 'Een led is een pn-overgang in doorlaatrichting.' : 'Een zonnecel is een pn-overgang waar licht op valt. Er is geen batterij aangesloten.', big: led ? 'Waar komt het licht vandaan?' : 'Waardoor gaat er een stroom lopen?',
+    steps: [{ t: 'choice', kern: true, titel: 'Kies', hint: led ? 'Een elektron in de geleidingsband heeft meer energie dan in de valentieband.' : 'Kijk wat het veld in de grenslaag doet met een los elektron en een gat.',
+      ...(led ? opties('Elektronen vullen gaten en geven hun energie af als foton', ['De draad gloeit door de stroom', 'Gaten zenden licht uit als ze bewegen', 'Fotonen komen uit de batterij']) : opties('Het veld in de grenslaag trekt elektron en gat uit elkaar', ['Het licht duwt elektronen door de draad', 'De fotonen worden elektronen', 'De zonnecel wordt warm en dat geeft stroom'])),
+      uitw: led ? 'Het elektron valt over de gap; die energie komt vrij als foton.' : 'Het elektron gaat naar de n-kant, het gat naar de p-kant. Door de draad komt het elektron terug bij een gat.' }],
+    scene: { type: 'junctie', soort: led ? 'led' : 'zonnecel', U: 0, licht: 0, onder: 'kring', sleutel: 'q', stil: true }, naScene: { type: 'junctie', soort: led ? 'led' : 'zonnecel', U: led ? .75 : 0, licht: .9, kleur: '#e02a1f', onder: 'kring', sleutel: 'q' }, res: led ? 'recombinatie' : 'veld scheidt de ladingen' };
+}
+
 const S_ = t => t.replace(/_([a-z]+|gap|max|elek)/g, '<sub>$1</sub>');
 export const LEGUIT = Object.fromEntries(Object.entries({
   b1Fotonen: ['Licht bestaat uit fotonen: energiepakketjes E = h·f = h·c/λ.', 'Het vermogen is de energie per seconde. Delen door de energie per foton geeft het aantal fotonen per seconde.', 'Het zijn er zoveel dat je het quantumkarakter van licht in het dagelijks leven niet merkt.'],
@@ -315,6 +361,11 @@ export const LEGUIT = Object.fromEntries(Object.entries({
   b5Stapel: ['Elke laag absorbeert de fotonen boven zijn gap en levert per foton alleen zijn gap.', 'Zet de grootste gap bovenaan: dan pakken de bovenste lagen de energierijke fotonen en gaan de andere door.'],
   b5Zonnebrand: ['Een stof met een band-gap absorbeert alle fotonen boven de gap, niet alleen bepaalde lijnen.', 'De gap bepaalt de grens: λ = h·c/E_gap.'],
   b5Led: ['Een led werkt andersom als een zonnecel: elektronen vallen over de gap en zenden een foton uit.', 'De kleur hangt af van de gap.'],
+  b7Soort: ['Tel de valentie-elektronen: vier zijn er nodig voor de vier bindingen.', 'Eén te veel: vrij elektron, n-type. Eén te weinig: gat, p-type.'],
+  b7Aantal: ['Bijna elk fosforatoom geeft bij kamertemperatuur één vrij elektron.', 'Zuiver silicium heeft er zo weinig dat een heel klein beetje fosfor al een groot verschil maakt.'],
+  b7Grenslaag: ['Elektronen en gaten verdwijnen samen bij de grens. De ionen zitten vast en blijven over.', 'Aan de n-kant + en aan de p-kant −: dat geeft een veld van n naar p.', 'Een elektron is negatief. Het wordt door dit veld teruggeduwd naar n.'],
+  b7Diode: ['p aan de plus: de bron werkt tegen het veld in en de drempel wordt lager.', 'p aan de min: de bron helpt het veld en de drempel wordt hoger.', 'Bij silicium is ongeveer 0,7 V nodig.'],
+  b7Toepassing: ['Led: elektron valt in gat, er ontstaat een foton.', 'Zonnecel: foton maakt een elektron en een gat, het veld scheidt ze.'],
   b6Planck: ['Bij de kniespanning krijgt een elektron net genoeg energie voor één foton: e·U = h·f.', 'Zet U tegen f: de rc is h/e.'],
   b6Magnetron: ['Microgolven hebben een heel kleine fotonenergie.', 'Daarom zijn er enorm veel fotonen per seconde.'],
   b6Zon: ['P = U·I. Een grote gap geeft een grote spanning maar een kleine stroom, een kleine gap andersom.', 'Daartussen ligt een optimum. Gestapelde cellen omzeilen dat.']
@@ -326,9 +377,10 @@ export const LEVELS = [
   { id: 3, title: 'Geleider, halfgeleider, isolator', ex: 'E<sub>gap</sub>', desc: 'Herken het soort materiaal aan de band-gap en reken met de golflengte die bij de gap hoort.', gens: [b3Soort, b3Lambda, b3Lambda, b3Waarom] },
   { id: 4, title: 'NTC en LDR', ex: 'meer warmte of licht → kleinere R', desc: 'Leg uit waarom de weerstand daalt en reken aan een NTC in een schakeling.', gens: [b4Richting, b4Richting, b4Deler, b4Deler] },
   { id: 5, title: 'Zonnecel, zonnebrand en led', ex: 'E<sub>elek</sub> = E<sub>gap</sub>', desc: 'Wat een foton oplevert, gestapelde zonnecellen, zonnebrandcrème en de kleur van een led.', gens: [b5Foton, b5Stapel, b5Zonnebrand, b5Led] },
+  { id: 7, title: 'Dotering en de pn-overgang', ex: 'n-type | p-type', desc: 'Welke vreemde atomen geven elektronen of gaten, hoe ontstaat de grenslaag en wanneer geleidt een diode?', gens: [b7Soort, b7Soort, b7Aantal, b7Grenslaag, b7Grenslaag, b7Diode, b7Toepassing] },
   { id: 6, title: 'Practicum en contexten', ex: 'e·U = h·f', desc: 'De constante van Planck bepalen met leds, en contexten, afgewisseld met vragen uit de andere onderdelen.', gens: [b6Planck, b6Magnetron, b6Zon], mix: true }
 ];
-export const ALLE_GENS = LEVELS.slice(0, 5).flatMap(l => l.gens);
+export const ALLE_GENS = LEVELS.filter(l => !l.mix).flatMap(l => l.gens);
 export function maakVraag(levelId, i = 0, vermijd = []) {
   const L = LEVELS.find(l => l.id === levelId);
   const uit = lijst => { const vrij = lijst.filter(g_ => !vermijd.includes(g_.name)); return kies(vrij.length ? vrij : lijst); };

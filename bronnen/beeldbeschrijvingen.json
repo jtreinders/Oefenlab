@@ -77,5 +77,48 @@
     "Een lamp, een voorwerp en een scherm. De lichtstralen langs de randen laten zien waar de schaduw komt. Met twee lampen ontstaan een kernschaduw en een halfschaduw.",
     "Een spiegel met een invallende en een teruggekaatste straal, de normaal en de twee hoeken.",
     "Een vlag met het spiegelbeeld achter de spiegel, en een kamer van boven met het gezichtsveld van het oog."
+  ],
+  "natuurkunde/trillingen/index.html": [
+    "Een massa trilt aan een veer. Ernaast ontstaat het (u,t)-diagram: de stip staat steeds even hoog als de massa.",
+    "Een slinger, twee trillingen met een faseverschil en een draaiende wijzer waaruit de sinus ontstaat.",
+    "Een hand die een massa aandrijft, met de resonantiegrafiek, en een auto op veren die over ribbels rijdt."
+  ],
+  "natuurkunde/golven/index.html": [
+    "Een lopende golf in een touw, met de golflengte",
+    "Deeltjes in lucht die heen en weer trillen bij een geluidsgolf",
+    "Een staande golf in een snaar of buis, met knopen en buiken",
+    "Twee bronnen met golven die elkaar versterken of uitdoven",
+    "Een rijdende geluidsbron met golffronten die voor de bron dichter op elkaar liggen"
+  ],
+  "natuurkunde/elektrische-velden/index.html": [
+    "Een ballon die door wrijven elektronen van een trui krijgt",
+    "Twee geladen ballonnen aan draden die elkaar afstoten of aantrekken",
+    "Veldlijnen rond een positieve en een negatieve lading",
+    "Een elektron dat tussen twee geladen platen versnelt",
+    "Een vacuümbuis waarin elektronen versnellen"
+  ],
+  "natuurkunde/magnetische-velden/index.html": [
+    "Kompassen rond een draad waar stroom door loopt",
+    "Een spoel met veldlijnen, een noordpool en een zuidpool",
+    "Een stroomdraad die in een magnetisch veld opzij wordt geduwd",
+    "Een geladen deeltje dat in een magnetisch veld een halve cirkel maakt",
+    "Een magneet die een spoel in en uit gaat, met de flux en de spanning"
+  ],
+  "natuurkunde/raaklijn-en-oppervlakte/index.html": [
+    "Een rijdende auto met een (s,t)-diagram en een raaklijn die meedraait",
+    "Een (v,t)-diagram waarvan de oppervlakte onder de lijn meegroeit met de afstand",
+    "Het (s,t)-diagram en het (v,t)-diagram van dezelfde rit onder elkaar",
+    "Beeldjes uit een film met een meterstok en een rollende bal"
+  ],
+  "natuurkunde/videometen/index.html": [
+    "Een bal rolt van een tafel; in elk beeldje is de plaats aangeklikt",
+    "Een (v,t)-diagram van de gemeten punten met een rechte lijn"
+  ],
+  "natuurkunde/arbeid-en-energie/index.html": [
+    "Een slee die aan een schuin touw wordt voortgetrokken, met de kracht en het deel langs de grond",
+    "Een karretje op een heuvel, met staven voor zwaarte-energie, bewegingsenergie en warmte",
+    "Een ingedrukte veer die een karretje wegschiet, met een (F,u)-diagram",
+    "Een auto met motorkracht en weerstand en een diagram van het vermogen",
+    "De baan van een bal met pijlen voor de horizontale en de verticale snelheid"
   ]
 }

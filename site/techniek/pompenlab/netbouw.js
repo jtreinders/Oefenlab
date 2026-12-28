@@ -2,6 +2,7 @@ import {blue, flow, pipe, text, valveCheck} from '../machines/beeld.js';
 import {bank, metric as M} from '../machines/gegevens.js';
 import {centrifugalView} from './beeld.js';
 import {networkExample, solveNetwork} from './netmodel.js';
+import {maakNetOefenen} from './net-oefenen.js';
 import {connectionGeometry} from './netroutes.js';
 
 const number = (v, d = 2) => v.toLocaleString('nl-NL', {maximumFractionDigits:d});
@@ -174,6 +175,7 @@ export const netbouw = {
   model:() => solveNetwork(networkExample.nodes,networkExample.edges),
   metrics:r=>[M('Balans bij de knooppunten',r.error,'m³/h',6)],
   speed:()=>1,
+  oefenen:maakNetOefenen(overview),
   questions:bank(`Waar kan water tussen twee takken wisselen?|Bij een gedeeld knooppunt|Bij elke getekende kruising|Ook zonder verbinding|Een getekende kruising vormt pas een verbinding als daar een knooppunt staat.
 Wat betekent een debiet van −3 m³/h?|3 m³/h tegen de montagerichting in|De buis is leeg|De waterhoogte is negatief|Het teken geeft de richting aan.
 Wat doet de terugslagklep als de druk aan de perszijde te groot is?|Hij sluit|Hij draait de pomp om|Hij vergroot de leiding|Een terugslagklep blokkeert terugstroming.`)[0],

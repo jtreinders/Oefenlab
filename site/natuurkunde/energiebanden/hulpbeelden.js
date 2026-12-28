@@ -195,3 +195,25 @@ film('en-middelen', 'Eén meetpunt kan er flink naast zitten. Een lijn door zes 
   ['Eén led. De fout van die ene meting zit volledig in je antwoord.', { m: bl(218, 78, 6, VAK), l: L(50, 175, 280, -161.7, { k: O, d: 3 }) }],
   ['Zes leds. De ene meting zit te hoog, de andere te laag.', { ...pk }],
   ['De lijn middelt de fouten uit. En je ziet dat de punten echt op een rechte lijn liggen.', { ...pk, l: L(50, 175, 280, -140, { k: B, d: 3 }) }], X);
+/* ---------- Doteren en de pn-overgang ---------- */
+const kruis = (k, t, m = {}) => ({ h: L(100, 105, 160, 0, { d: 4 }), v: L(180, 40, 0, 130, { d: 4 }), z1: bl(100, 105, 14, BLAUW), z2: bl(260, 105, 14, BLAUW), z3: bl(180, 40, 14, BLAUW), z4: bl(180, 172, 14, BLAUW), c: bl(180, 105, 20, k), n: T(180, 111, t, { m: 17 }), e1: e(140, 105), e2: e(220, 105), e3: e(180, 73), ...m });
+film('dt-vijfde', 'Fosfor heeft vijf elektronen voor vier bindingen: één komt los. Boor heeft er drie: in één binding blijft een plek leeg.', 215, {},
+  ['Silicium heeft vier elektronen, een voor elke binding. Alles past.', kruis(WIT, 'Si', { e4: e(180, 138) })],
+  ['Fosfor heeft er vijf. Vier passen er in de bindingen. Het vijfde blijft over.', kruis('#bcd0ff', 'P', { e4: e(180, 138), x: e(214, 72) })],
+  ['Het vijfde elektron gaat ervandoor. Fosfor blijft achter met lading +.', kruis('#bcd0ff', 'P+', { e4: e(180, 138), x: e(310, 40), q: P(230, 66, 62, -20) })],
+  ['Boor heeft er maar drie. Eén plek blijft leeg: een gat.', kruis('#ffc9c2', 'B', { x: bl(180, 138, 8, WIT) })]);
+const berg = h => pad(`M20 ${190 - h}H130C165 ${190 - h} 175 190 210 190H345`, { k: INKT, b: 5 });
+film('pn-heuvel', 'De grenslaag is een heuvel voor elektronen. In doorlaat wordt de heuvel laag, in sper wordt hij hoger.', 220, {},
+  ['Voor een elektron uit de n-kant is de grenslaag een heuvel. Zonder spanning is die te hoog.', { b: berg(80), e1: e(250, 178), e2: e(280, 178), e3: e(310, 178), t: T(75, 98, 'p-kant', { m: 17 }), u: T(290, 212, 'n-kant', { m: 17 }) }],
+  ['Doorlaat: de bron maakt de heuvel laag. Elektronen komen er steeds overheen.', { b: berg(14), e1: e(60, 164), e2: e(140, 165), e3: e(290, 178), q: P(260, 140, -90, 0), t: T(75, 98, 'p aan de plus', { m: 17 }) }],
+  ['Sper: de bron maakt de heuvel nog hoger. Er komt geen elektron overheen.', { b: berg(150), e1: e(290, 178), e2: e(312, 178), e3: e(334, 178), t: T(240, 60, 'p aan de min', { m: 17 }) }]);
+film('pn-kruiend', 'Bij de grens verdwijnen elektronen en gaten samen. De vaste ladingen blijven over en duwen nieuwe elektronen terug.', 215, { g: L(180, 20, 0, 150, { d: 3 }) },
+  ['Links gaten, rechts elektronen. Bij elk deeltje hoort een vaste lading. Alles is neutraal.', { m1: T(140, 80, '−', { m: 26 }), m2: T(140, 140, '−', { m: 26 }), p1: T(220, 80, '+', { m: 26 }), p2: T(220, 140, '+', { m: 26 }), h1: bl(110, 72, 8, WIT), h2: bl(110, 132, 8, WIT), e1: e(250, 72), e2: e(250, 132) }],
+  ['Een elektron steekt over en vult een gat. Samen verdwijnen ze als vrije deeltjes.', { m1: T(140, 80, '−', { m: 26 }), m2: T(140, 140, '−', { m: 26 }), p1: T(220, 80, '+', { m: 26 }), p2: T(220, 140, '+', { m: 26 }), h1: bl(172, 72, 8, WIT), h2: bl(172, 132, 8, WIT), e1: e(188, 72), e2: e(188, 132) }],
+  ['De vaste ladingen blijven over: − links en + rechts. Dat geeft een elektrisch veld.', { m1: T(140, 80, '−', { m: 34 }), m2: T(140, 140, '−', { m: 34 }), p1: T(220, 80, '+', { m: 34 }), p2: T(220, 140, '+', { m: 34 }), q: P(212, 104, -64, 0), t: T(180, 196, 'elektrisch veld', { m: 17 }) }],
+  ['Een nieuw elektron wordt teruggeduwd. Het oversteken stopt.', { m1: T(140, 80, '−', { m: 34 }), m2: T(140, 140, '−', { m: 34 }), p1: T(220, 80, '+', { m: 34 }), p2: T(220, 140, '+', { m: 34 }), e3: e(262, 105), q2: P(276, 105, 50, 0), t: T(290, 196, 'terug naar n', { m: 17 }) }]);
+film('pn-scheiden', 'Licht maakt een elektron en een gat. Op vlak terrein vallen ze weer samen. Op de helling van de grenslaag gaan ze uit elkaar.', 215, {},
+  ['Buiten de grenslaag is het vlak. Een elektron en een gat blijven bij elkaar en vallen weer samen.', { b: L(60, 160, 240, 0, { d: 5 }), a: e(172, 148), g: bl(188, 148, 8, WIT) }],
+  ['In de grenslaag is een helling, door het elektrisch veld. Hier maakt het foton een elektron en een gat.', { b: pad('M20 70H110L250 170H340', { b: 5 }), a: e(180, 104), g: bl(180, 128, 8, WIT), l: Li(60, 40, 90, 24) }],
+  ['Het elektron rolt naar de n-kant. Het gat gaat de andere kant op, naar de p-kant.', { b: pad('M20 70H110L250 170H340', { b: 5 }), a: e(300, 158), g: bl(60, 84, 8, WIT), q: P(200, 100, 62, 44) }],
+  ['Door de helling kan het elektron niet terug. Het moet buitenom, door de draad.', { b: pad('M20 70H110L250 170H340', { b: 5 }), a: e(180, 26), g: bl(60, 84, 8, WIT), d: pad('M330 158V26H36V56', { k: GRIJS }) }], X);
