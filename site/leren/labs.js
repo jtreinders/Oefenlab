@@ -237,6 +237,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'licht-en-schaduw', ld: ['bron', 'schaduw', 'half', 'spiegelwet', 'beeld'] }] },
   { id: 'lenzenlab', titel: 'Lenzen', vak: 'natuurkunde', bestand: '../natuurkunde/lenzenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'lenzen', ld: ['bolhol', 'beeld', 'stralen', 'vergroting', 'formule', 'oog', 'sterkte', 'twee'] }] },
+  { id: 'sterrenlicht', titel: 'Sterrenlicht', vak: 'natuurkunde', bestand: '../natuurkunde/sterrenlicht/index.html', oefen: 'tab',
+    banken: [{ bank: 'sterrenlicht', ld: ['kromme', 'wien', 'lijnen', 'hr', 'stefan', 'kwadraat', 'doppler'] }] },
   { id: 'energiebanden', titel: 'Energiebanden en halfgeleiders', vak: 'natuurkunde', bestand: '../natuurkunde/energiebanden/index.html', oefen: 'tab',
     banken: [{ bank: 'energiebanden', ld: ['tellen', 'banden', 'soort', 'ntcldr', 'pn', 'zonnecel'] }] },
   { id: 'kern-deeltjesprocessen', titel: 'Kern- en deeltjesprocessen', vak: 'natuurkunde', bestand: '../natuurkunde/kern-deeltjesprocessen/index.html', oefen: 'tab',

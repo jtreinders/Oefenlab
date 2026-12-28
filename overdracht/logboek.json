@@ -14329,6 +14329,27 @@
     ]
   },
   {
+    "id": "sterrenlicht-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Sterrenlicht",
+    "omschrijving": "Nieuw bij natuurkunde: Sterrenlicht. Verhit een ster en zie de planckkromme verschuiven. Zoek uit welke stoffen in een ster zitten, zet je eigen ster in het HR-diagram en bekijk een echte foto van een sterrenhoop. Voor vwo ook met uitgestraald vermogen, afstand en het dopplereffect. Met oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/sterrenlicht/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2704
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/sterrenlicht/index.html",
+      "natuurkunde/sterrenlicht/kern.js",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",

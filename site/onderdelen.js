@@ -2300,6 +2300,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/heelallab/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Sterrenlicht", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontdek uit licht hoe heet een ster is, hoe groot hij is en uit welke stoffen hij bestaat.", zoektekst: "Sterrenlicht en astrofysica: planckkromme, zwart lichaam, wet van Wien, oppervlaktetemperatuur, kleur van sterren, spectraallijnen, absorptiespectrum en emissiespectrum, fraunhoferlijnen, Hertzsprung-Russelldiagram, HR-diagram, hoofdreeks, rode reus, witte dwerg, wet van Stefan-Boltzmann, uitgestraald vermogen, intensiteit en kwadratenwet, dopplereffect, roodverschuiving en radiale snelheid. Havo en vwo bovenbouw.",
+    plaatje: "img/sterrenlicht.jpg",
+    bestand: "natuurkunde/sterrenlicht/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "gravitatie",
     titel: "Gravitatie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
