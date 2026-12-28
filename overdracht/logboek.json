@@ -14494,6 +14494,26 @@
     ]
   },
   {
+    "id": "onderzoeken-ontwerpen",
+    "publicatiedatum": null,
+    "titel": "Onderzoeken: zelf ontwerpen",
+    "omschrijving": "Bij Onderzoeken kun je nu ook ontwerpen. Bedenk een beker die thee warm houdt. Je krijgt vier eisen, test je beker en ziet per versie wat beter wordt. Met uitleg, animaties, oefenvragen en toetsvragen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/onderzoeken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2721
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/onderzoeken/index.html",
+      "natuurkunde/onderzoeken/ontwerp.js"
+    ]
+  },
+  {
     "id": "elektriciteit-in-huis-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektriciteit in huis",
