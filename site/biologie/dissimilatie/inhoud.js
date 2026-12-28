@@ -35,7 +35,7 @@ export const REEKSEN = [
     { id: 'a-adp', t: 'Van ATP naar ADP', p: 'ATP geeft een <b>fosfaatgroep</b> af. Dan blijft <b>ADP</b> over. Het eiwit dat de fosfaatgroep krijgt, verandert van vorm.', sc: P('werk', { stap: 2 }) },
     { id: 'a-energie', t: 'Waar komt de energie vandaan?', p: 'Een binding verbreken kost juist energie. Toch levert de hele reactie energie op. De eindstoffen, ADP en fosfaat, hebben samen <b>minder energie</b> dan ATP en water.', sc: P('werk', { stap: 3 }) },
     { id: 'a-opladen', t: 'Opnieuw opladen', p: 'Een cel heeft maar een kleine voorraad ATP. Hij maakt steeds nieuw ATP van ADP en fosfaat. De energie komt uit <b>dissimilatie</b>: het afbreken van brandstof.', sc: P('werk', { stap: 5 }) },
-    { id: 'a-accu', t: 'De fosfaataccu', p: 'Spieren hebben een extra voorraad: <b>creatinefosfaat</b>. Samen met ATP is dat genoeg voor ongeveer een halve minuut.', sc: P('accu') }] },
+    { id: 'a-accu', t: 'De fosfaataccu', p: 'Spieren hebben een extra voorraad: <b>creatinefosfaat</b>. Bij een sprint is die na ongeveer tien seconden bijna op. Bij lichte inspanning duurt dat langer.', sc: P('accu') }] },
   { n: 'Glycolyse en gisting', legUit: ['Grijs: C-atoom. Geel: fosfaat. Paars: NADH.', 'Binas 68B (glycolyse en gisting).'], stappen: [
     { id: 'g-glycolyse', t: 'Glycolyse', p: 'De <b>glycolyse</b> gebeurt in het grondplasma. Er is geen zuurstof voor nodig.', sc: P('glycolyse', { stap: 1 }) },
     { id: 'g-betalen', t: 'Eerst betalen', p: 'Twee ATP geven een fosfaatgroep aan glucose. Daarna breekt de keten in twee stukken.', sc: P('glycolyse', { stap: 2 }) },

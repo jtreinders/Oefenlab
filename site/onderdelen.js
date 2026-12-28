@@ -766,14 +766,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Rijm en vorm in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Welke regels rijmen? Gepaard, gekruist of omarmend? Oefen met echte oude gedichten.", zoektekst: "Eindrijm, rijmschema met letters (aabb, abab, abba), gepaard rijm, gekruist rijm, omarmend rijm, beginrijm (alliteratie), versregel, strofe, kwatrijn, terzet en sonnet. Zet zelf rijmletters bij echte oude gedichten.",
     plaatje: "img/rijm-en-vorm.jpg",
     bestand: "nederlands/rijm-en-vorm/index.html"
   },
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Schematisch samenvatten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Vat een tekst samen in een schema: onderwerp, deelonderwerpen en steekwoorden.", zoektekst: "Schematische samenvatting maken bij een informatieve tekst: onderwerp bovenaan, per alinea het deelonderwerp, de volgorde van de tekst en steekwoorden in plaats van hele zinnen. Ook als woordweb.",
     plaatje: "img/schematisch-samenvatten.jpg",
     bestand: "nederlands/schematisch-samenvatten/index.html"
