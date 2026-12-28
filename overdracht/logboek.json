@@ -15283,5 +15283,25 @@
       "toetslab/banken/warmtepomp.vragen.js",
       "toetslab/banken/lassen.vragen.js"
     ]
+  },
+  {
+    "id": "oefentoetsen-nederlands-nagekeken",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen Nederlands nagekeken",
+    "omschrijving": "Alle vragen bij Nederlands zijn nagelezen. Vragen over sterke werkwoorden en over het onderwerp zijn preciezer gemaakt.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2689
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-grammatica.vragen.js"
+    ]
   }
 ]
