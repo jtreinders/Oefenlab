@@ -16039,5 +16039,85 @@
       "wiskunde/integreren.html",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "sinusregel-cosinusregel-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Sinusregel en cosinusregel",
+    "omschrijving": "Je kunt nu ook rekenen in driehoeken zonder rechte hoek. Versleep een driehoek, ontdek waarom de sinusregel en de cosinusregel kloppen en bereken een toren, een rivier of een koers.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/sinusregel-cosinusregel.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2713
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/sinusregel-cosinusregel.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "vectoren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Vectoren en coördinaten",
+    "omschrijving": "Er is een nieuw onderdeel over vectoren. Versleep pijlen, lijnen en cirkels en zie de getallen meeveranderen. Animaties met een slee, een radar en een wiel leggen uit waarom de regels kloppen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vectoren.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2713
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vectoren.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "cirkels-bewijzen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Cirkels en bewijzen",
+    "omschrijving": "Nieuw is een onderdeel over hoeken in cirkels en bewijzen. Loop met een voetballer over een cirkel, vouw een figuur dubbel en zet daarna zelf de stappen van een bewijs in de goede volgorde.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/cirkels-bewijzen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2713
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/cirkels-bewijzen.html",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "matrices-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Matrices en determinanten",
+    "omschrijving": "Er is een nieuw onderdeel over matrices en determinanten. Versleep twee pijlen en zie hoe een matrix het hele vlak vervormt. Animaties laten zien waarom rij keer kolom, de determinant en de regel van Cramer werken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/matrices.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      2713
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/matrices.html",
+      "onderdelen.js"
+    ]
   }
 ]

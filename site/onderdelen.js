@@ -1704,6 +1704,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/symmetrie-en-verplaatsen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "figuren",
+    titel: "Cirkels en bewijzen",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontdek de vaste hoeken in een cirkel en bouw zelf een bewijs op.", zoektekst: "Reken met de middelpuntshoek, de omtrekshoek, de stelling van Thales, de koordenvierhoek en raaklijnen. Beslis of driehoeken congruent zijn met ZZZ, ZHZ, HZH, ZHH of ZZR en zet de stappen van een bewijs in de goede volgorde. Extra: Ceva, Menelaos en de negenpuntscirkel.",
+    plaatje: "img/cirkels-bewijzen.jpg",
+    bestand: "wiskunde/cirkels-bewijzen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "oppervlakte",
     titel: "Oppervlakte",
     schooltype: "beide", bouw: "onderbouw",
@@ -1911,6 +1920,24 @@ window.ONDERDELEN = [
     bestand: "wiskunde/pythagoraslab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Sinusregel en cosinusregel",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bereken zijden, hoeken en oppervlakte in elke driehoek. Ook met hoogtes en koersen.", zoektekst: "Reken in driehoeken zonder rechte hoek met de sinusregel en de cosinusregel. Beslis of er nul, één of twee driehoeken passen, bereken de oppervlakte met de sinus en los opgaven op over de hoogte van een toren, de breedte van een rivier en de koers van een boot.",
+    plaatje: "img/sinusregel-cosinusregel.jpg",
+    bestand: "wiskunde/sinusregel-cosinusregel.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Vectoren en coördinaten",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Tel pijlen op, ontbind ze en reken met lijnen, cirkels en hoeken.", zoektekst: "Reken met vectoren en kentallen: optellen, aftrekken, lengte, richting en ontbinden. Gebruik het inproduct voor een hoek, stel een vergelijking op van een lijn, cirkel of raaklijn, bereken een afstand en reken om naar poolcoördinaten.",
+    plaatje: "img/vectoren.jpg",
+    bestand: "wiskunde/vectoren.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "procenten",
     titel: "Procenten",
     schooltype: "havo/vwo", bouw: "onderbouw",
@@ -1962,6 +1989,15 @@ window.ONDERDELEN = [
     tekst: "Vind uitleg over je Casio fx-82NL+ en oefen met dertig veelgebruikte handelingen.", zoektekst: "Vind uitleg over je Casio fx-82NL+. Bekijk de knopstappen en oefen met dertig veelgebruikte handelingen.",
     plaatje: "img/rekenmachine.jpg",
     bestand: "wiskunde/rekenmachine.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "verdieping",
+    titel: "Matrices en determinanten",
+    schooltype: "vwo", bouw: "bovenbouw", hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Reken met blokken getallen, vervorm het vlak en los stelsels op.", zoektekst: "Matrices optellen en vermenigvuldigen, de determinant, de inverse, een stelsel met twee of drie onbekenden oplossen, de regel van Cramer en vegen. Zie wat een matrix met het vlak doet: draaien, spiegelen en vergroten.",
+    plaatje: "img/matrices.jpg",
+    bestand: "wiskunde/matrices.html"
   },
 
   /* ================= Natuurkunde ================= */
