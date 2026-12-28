@@ -237,8 +237,17 @@ const LABS = [
   wis('Herleiden', 'herleidlab'),
   wis('Rekenen met letters', 'letterslab'),
   wis('Groei', 'groeilab'),
+  wis('Periodieke functies en machten', 'verbandenlab'),
+  wis('Gelijkvormigheid', 'gelijkvormigheidslab'),
+  wis('Sinus, cosinus, tangens', 'goniometrielab'),
   wisLos('Procenten', 'procentenlab/index.html', 'procentenlab/uitleghulp.js', 'HULP_PROCENTEN',
     () => { const t = lees('site/wiskunde/procentenlab/index.html'); return [...alle(stuk(t, 'const VOORBEELDEN=[', 'let U={'), /\{id:'([^']+)',t:/g), ...alle(t, /hulp\('(kaart-[a-z]+)'/g)]; }),
+  /* Elk uitgewerkt voorbeeld in uitleg.js heeft een eigen ID; klopt het aantal per onderwerp niet, dan zijn er geen stappen en faalt de controle. */
+  wisLos('Kwadratische vergelijkingen', 'kwadratische-vergelijkingen/index.html', 'kwadratische-vergelijkingen/uitleghulp.js', 'HULP_KWADRATISCH',
+    async () => { await laad('site/wiskunde/kwadratische-vergelijkingen/uitleghulp.js'); const S = window.HULP_KWADRATISCH_STAPPEN, uit = new Function(['formules.js', 'uitleg.js'].map(b => lees('site/wiskunde/kwadratische-vergelijkingen/' + b)).join(';') + ';return onderwerpUitleg;')();
+      return Object.keys(uit).every(k => (S[k] || []).length === (uit[k].match(/class="voorbeeld"/g) || []).length) ? Object.values(S).flat() : []; }),
+  { naam: 'Meetkundig construeren', vak: 'wiskunde', pagina: 'wiskunde/construeren/index.html', stappen: () => alle(stuk(lees('site/wiskunde/construeren/app.js'), 'const WALK = [', '\n];'), /\{id: '([^']+)', t:/g),
+    hulp: async () => (await laad('site/wiskunde/construeren/uitleghulp.js')).HULP },
   wisLos('Koershoekmeter', 'koershoekmeter.html', 'koershoekmeter-uitleghulp.js', 'HULP_KOERSHOEKMETER',
     () => { const t = lees('site/wiskunde/koershoekmeter.html'); return [...alle(stuk(t, 'const STEPS=[', '];'), /\{id:'([^']+)',t:/g), ...alle(t, /html\('(koers-kaart)'/g)]; }),
   /* Tien pagina's met één hulpbestand: stukken uitleg (H('id') in build2.py) en stappen van de voorbeelden (hid in p1.js t/m pl.js). */

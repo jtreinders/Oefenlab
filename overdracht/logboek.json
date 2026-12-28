@@ -5447,6 +5447,29 @@
     "bewijsbestanden": []
   },
   {
+    "id": "hulpknoppen-wiskunde-ronde-16",
+    "publicatiedatum": null,
+    "titel": "Hulpknoppen in vijf wiskundelabs",
+    "omschrijving": "In Kwadratische vergelijkingen, Meetkundig construeren, Gelijkvormigheid, Periodieke functies en machten en Sinus, cosinus, tangens staat onder lastige uitlegstappen nu de knop Ik snap het nog niet. Je krijgt dan hetzelfde idee met een ander voorbeeld en een animatie, zoals een vierkant dat je aanvult, een hoek die je dubbelvouwt of een reuzenrad dat een grafiek tekent.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Uitleg in vijf labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      2628
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kwadratische-vergelijkingen/uitleghulp.js",
+      "wiskunde/construeren/uitleghulp.js",
+      "wiskunde/gelijkvormigheidslab.html",
+      "wiskunde/verbandenlab.html",
+      "wiskunde/goniometrielab.html"
+    ]
+  },
+  {
     "id": "aardrijkskunde-onderzoeken",
     "publicatiedatum": "2026-12-13",
     "titel": "Negen aardrijkskundeproeven",
