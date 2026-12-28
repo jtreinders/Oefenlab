@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kegelsneden – parabool, ellips en hyperbool | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/kegelsneden.html">
+<meta name="description" content="Herken een parabool, ellips en hyperbool aan de vergelijking. Bereken brandpunten, asymptoten en raaklijnen en werk met een parameter t.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/kegelsneden/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/niveau.js"></script>
+<script src="../gedeeld/grafiek.js"></script>
+<script src="../gedeeld/uitleghulp.js"></script>
+<script src="uitlegbeeld.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.m-rooster{stroke:var(--line);stroke-width:1}
+.m-as line{stroke:var(--ink);stroke-width:2}.m-as path{fill:var(--ink)}
+.m-num{font-size:15px;fill:var(--muted);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-asnaam{font-size:19px;font-style:italic;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-vlak{fill:var(--wash);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.m-vlak2{fill:#f4b03c;fill-opacity:.3;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.m-lijn{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.m-lijn2{stroke:#b45309;stroke-width:3;stroke-linecap:round}
+.m-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round}
+.m-hulp{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 6;fill:none}
+.m-cirkel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.m-cirkel2{fill:none;stroke:#b45309;stroke-width:2.5;stroke-dasharray:7 6}
+.m-kromme{stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
+.m-kromme2{stroke:#b45309;stroke-width:3;stroke-linejoin:round}
+.m-boog{stroke:var(--green);stroke-width:3}
+.m-boog2{stroke:#b45309;stroke-width:3}
+.m-hoekvlak{fill:var(--green);fill-opacity:.12}
+.m-recht{stroke:var(--ink);stroke-width:2}
+.m-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-pt2{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-letter,.m-txt,.m-zijtxt,.m-hoektxt,.m-hoektxt2{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-hoektxt{fill:var(--green)}
+.m-hoektxt2,.m-txt2{fill:#8a4a06}
+.m-txt2{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.m-pijl line{stroke:var(--green);stroke-width:4.5}.m-pijl path{fill:var(--green)}
+.m-pijl2 line{stroke:#b45309;stroke-width:4.5}.m-pijl2 path{fill:#b45309}
+.m-pijl3 line{stroke:var(--ink);stroke-width:4.5}.m-pijl3 path{fill:var(--ink)}
+.m-pijldun line{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}.m-pijldun path{fill:var(--muted)}
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.m-klein{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-bp{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-kegel{fill:var(--wash);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.m-kegel0{fill:none;stroke:var(--muted);stroke-width:1.5}
+.m-snede{fill:#f4b03c;fill-opacity:.55;stroke:#b45309;stroke-width:4;stroke-linejoin:round}
+.m-ring{fill:none;stroke:var(--line);stroke-width:2}
+.schuif{grid-template-columns:6.4em minmax(0,1fr) 3.4em}.schuif b{font-size:1rem;font-style:normal}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kegelsneden <small>parabool, ellips en hyperbool</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap" hidden><span id="niv-lbl">Niveau</span> <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl"></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=kegelsneden">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De kromme">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De kromme" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab is verdieping voor vwo bovenbouw en een start voor het hoger onderwijs. Het bouwt voort op <a href="vectoren.html">Vectoren en coördinaten</a> (cirkels en kwadraat afsplitsen) en <a href="parabolenlab.html">Parabolen</a>. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Notatie: bij een ellips is a de helft van de lange as en b de helft van de korte as. Bij een hyperbool hoort a bij de term met de plus. De afstand van het middelpunt tot een brandpunt heet c. Een parabool schrijven we als y² = 4px of x² = 4py. De assen van alle krommen lopen evenwijdig aan de x-as en de y-as; gedraaide kegelsneden (met een term xy) zitten niet in dit lab.</p>
+    <p>Afronden staat in de opgave. Een antwoord op één decimaal telt goed tot 0,06 naast de niet-afgeronde waarde. Hoeken en de parameter t staan in graden, behalve bij de parabool: daar is t een gewoon getal. Alle tekeningen hebben op beide assen dezelfde schaal.</p>
+    <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Herken kegelsneden aan de vergelijking. Bereken brandpunt, richtlijn, halve assen, asymptoten en excentriciteit. Werk met verschoven krommen, een parametervoorstelling, een raaklijn en snijpunten met een lijn.</p>
+<p>Wiskunde · Verdieping · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een kegelsnede herkennen aan de vergelijking.</li><li>Je kunt het brandpunt en de richtlijn van een parabool berekenen.</li><li>Je kunt de halve assen en de brandpunten van een ellips berekenen.</li><li>Je kunt de toppen, asymptoten en brandpunten van een hyperbool berekenen.</li><li>Je kunt de vergelijking opstellen en de excentriciteit berekenen.</li><li>Je kunt werken met een verschoven kegelsnede.</li><li>Je kunt rekenen met een parametervoorstelling.</li><li>Je kunt een raaklijn en snijpunten met een lijn berekenen.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een dubbele kegel die door een schuin vlak wordt gesneden; de rand van de snede is een ellips</li><li>Twee spelden en een touwtje: een potlood tekent een ellips en de som van de afstanden blijft gelijk</li><li>Een schotelantenne waarin evenwijdige signalen naar het brandpunt kaatsen</li><li>Een hyperbool met een rechthoek en twee diagonalen als asymptoten</li><li>Een punt dat rond een ellips loopt met een hoek t</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/matrices.html">Matrices en determinanten</a></li><li><a href="../wiskunde/limieten.html">Limieten en reeksen</a></li><li><a href="../wiskunde/differentiaalvergelijkingen.html">Differentiaalvergelijkingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='kegelsneden';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel, LABSTIJL.md §4a): LAB.NIVEAUS=[[sleutel,knoptekst],…] van laag naar hoog, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. LAB.uitlegNiv={sleutel:[stap-ID's]}: deze uitlegstappen beginnen pas op dat niveau.
+   De knoppen staan in de kop. Niveaus met precies dezelfde stof worden vanzelf één knop. De regel "Extra op …" komt uit de titels in het leerpad. */
+let NIVS=null;
+const opNiv=(x,n)=>!NIVS||!x.niv||[n,...(NIVS.find(y=>y.id===n)?.ook||[])].some(k=>x.niv.includes(k));
+const zichtbaar=(n=NIV)=>LAB.LEVELS.filter(l=>opNiv(l,n));
+const stapOp=(s,n)=>{if(!NIVS||!LAB.uitlegNiv)return true;const v=Object.keys(LAB.uitlegNiv).find(k=>LAB.uitlegNiv[k].includes(s.id));
+  return !v||NIVS.findIndex(x=>x.id===n)>=NIVS.findIndex(x=>x.id===v||x.ook.includes(v));};
+const walks=()=>LAB.WALKS.map(w=>({...w,s:w.s.filter(s=>stapOp(s,NIV))})).filter(w=>w.s.length);
+const nivLabel=heeft=>NIVS?Niveau.label(NIVS,NIV,heeft):'';
+function maakNiveaus(){
+  if(!LAB.NIVEAUS)return;
+  const stof=n=>LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(n)).map(l=>l.id).join();
+  NIVS=[];LAB.NIVEAUS.forEach(([id,naam])=>{const v=NIVS.at(-1);if(v&&stof(v.id)===stof(id)&&!LAB.uitlegNiv?.[id]){v.ook.push(id);v.naam+='/'+naam;}else NIVS.push({id,naam,ook:[]});});
+  const laag=zichtbaar(NIVS[0].id).map(l=>l.title),klein=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)&&!/^Newton/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+  NIVS.slice(1).forEach(n=>{n.extra=zichtbaar(n.id).map(l=>l.title).filter(t=>!laag.includes(t)).map(t=>klein(t.replace(/ \(plus\)$/,''))).join(', ')||undefined;});
+  NIV=Niveau.start(NIVS,lees('niveau'));
+  $('.nivwrap').hidden=NIVS.length<2;
+  $('#niv').innerHTML=NIVS.map(n=>`<button type="button" data-niv="${n.id}">${esc(n.naam)}</button>`).join('');
+  document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiveau(b.dataset.niv);Niveau.bewaar(NIVS,NIV);stopSpeel();R=null;Q=null;WI=0;W=0;render();});
+  zetNiveau(NIV);
+}
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.niv===n)));if(NIVS.length>1)Niveau.regel(NIVS,n);}
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),laag=new Set(NIVS?zichtbaar(NIVS[0].id).map(l=>l.title):[]),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}${laag.has(l.title)?'':nivLabel(n=>opNiv(l,n))}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+(s.tip||s.hint||'')))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+/* Hulpknoppen onder een stap (gedeeld/uitleghulp.js): alleen in labs met LAB.HULP en een `id` per stap. */
+const HULP_AAN=()=>!!(LAB.HULP&&window.UitlegHulp);
+function gaNaarStap(id){const w=LAB.WALKS.flatMap(x=>x.s).find(y=>y.id===id);if(w&&!stapOp(w,NIV))zetNiveau(NIVS.find(n=>stapOp(w,n.id)).id);
+  walks().forEach((x,i)=>x.s.forEach((y,j)=>{if(y.id===id){stopSpeel();WI=i;W=j;renderUitleg();}}));}
+function renderUitleg(){
+  TK=null;
+  const WALKS=walks(),wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}${nivLabel(n=>stapOp(w,n))}</h3><p>${w.p}</p></div>
+    ${HULP_AAN()?UitlegHulp.html(w.id,LAB.HULP,{titel:w.t,laatste:WI===WALKS.length-1&&W===wk.s.length-1}):''}
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<walks()[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+  if(HULP_AAN())UitlegHulp.koppel({gaNaar:gaNaarStap});
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<walks()[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  maakNiveaus();
+  const hervat=HULP_AAN()?UitlegHulp.hervat():null;
+  zetTab(hervat?'uitleg':TAB);if(hervat)gaNaarStap(hervat);}
+/* ---------- Kegelsneden ---------- */
+/* Gedeeld deel van de wiskundelabs: tekenen in een plat vlak waar één stap opzij even groot is als één stap omhoog.
+   Zo blijven cirkels rond en hoeken echt. Voor meetkunde, vectoren en kegelsneden. Hoeken in graden.
+   meetvlak(venster, K=>svg, {alt, assen, rooster, marge}) geeft een scène voor toon(); venster = {x0,x1,y0,y1} of een lijst punten.
+   K heeft: S, lijn, vorm, cirkel, boog, hoek, recht, tekst, punt, zijde, pijl, kromme, greep. */
+const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
+const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan2=(y,x)=>Math.atan2(y,x)/RAD;
+const f1=n=>+n.toFixed(1),rondaf=x=>nl(r1(x)),graden=g=>`${nl(r1(g))}°`;
+const plus=(p,q)=>[p[0]+q[0],p[1]+q[1]],min=(p,q)=>[p[0]-q[0],p[1]-q[1]],maal=(k,p)=>[k*p[0],k*p[1]],lengte=p=>Math.hypot(p[0],p[1]),afst=(p,q)=>lengte(min(q,p)),pool=(r,g)=>[r*cos(g),r*sin(g)],midden=(p,q)=>maal(.5,plus(p,q));
+const draaiP=(p,g)=>[p[0]*cos(g)-p[1]*sin(g),p[0]*sin(g)+p[1]*cos(g)];
+function meetvlak(v,teken,{alt='Tekening',assen=false,rooster=assen,marge=assen?26:58,B=560,H=520,stap=1}={}){
+  if(Array.isArray(v)){const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);v={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
+  const s=Math.min((B-2*marge)/((v.x1-v.x0)||1),(H-2*marge)/((v.y1-v.y0)||1)),ox=(B-(v.x1-v.x0)*s)/2,oy=(H-(v.y1-v.y0)*s)/2;
+  const S=p=>[ox+(p[0]-v.x0)*s,oy+(v.y1-p[1])*s],xy=p=>S(p).map(f1).join(',');
+  const txt=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const lijn=(p,q,c='m-lijn')=>{const a=S(p),b=S(q);return `<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;};
+  const pad=(ps,c)=>`<polyline class="${c}" fill="none" points="${ps.map(xy).join(' ')}"/>`;
+  const K={s,S,lijn,pad,
+    vorm:(ps,c='m-vlak')=>`<polygon class="${c}" points="${ps.map(xy).join(' ')}"/>`,
+    cirkel:(m,r,c='m-cirkel')=>{const a=S(m);return `<circle class="${c}" cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(r*s)}"/>`;},
+    boog:(m,r,g1,g2,c='m-boog')=>pad(Array.from({length:49},(_,i)=>plus(m,pool(r,g1+(g2-g1)*i/48))),c),
+    // hoek bij p tussen de richtingen naar a en b (de kleinste); r in beeldpunten
+    hoek:(p,a,b,t,{r=36,c='m-boog',vul=true,ct='m-hoektxt',ver=0}={})=>{const g1=atan2(a[1]-p[1],a[0]-p[0]);let d=atan2(b[1]-p[1],b[0]-p[0])-g1;while(d>180)d-=360;while(d<-180)d+=360;
+      const ps=Array.from({length:25},(_,i)=>plus(p,pool(r/s,g1+d*i/24))),af=r+22+(Math.abs(d)<28?34:Math.abs(d)<45?14:0)+ver,q=S(plus(p,pool(af/s,g1+d/2)));
+      return (vul?`<polygon class="m-hoekvlak" points="${[p,...ps].map(xy).join(' ')}"/>`:'')+pad(ps,c)+(t?txt(q[0],q[1]+7,t,ct):'');},
+    recht:(p,a,b,m=15)=>{const e=q=>{const w=min(q,p);return maal(m/s/(lengte(w)||1),w);},u=e(a),w=e(b);return pad([plus(p,u),plus(plus(p,u),w),plus(p,w)],'m-recht');},
+    tekst:(p,t,{dx=0,dy=0,c='m-txt',a='middle'}={})=>{const q=S(p);return txt(q[0]+dx,q[1]+dy,t,c,a);},
+    punt:(p,t,{dx=0,dy=-14,c='m-pt',r=6,a='middle',ct='m-letter'}={})=>{const q=S(p);return `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}"/>`+(t?txt(q[0]+dx,q[1]+dy,t,ct,a):'');},
+    // tekst naast het midden van pq, aan de kant die van `weg` af ligt
+    zijde:(p,q,t,{weg=null,af=22,c='m-zijtxt'}={})=>{const a=S(p),b=S(q),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];
+      if(weg){const w=S(weg);if(n[0]*(w[0]-m[0])+n[1]*(w[1]-m[1])>0)n=[-n[0],-n[1]];}const br=String(t).length*4.4;
+      return txt(m[0]+n[0]*(af+br*Math.abs(n[0])),m[1]+n[1]*af+7,t,c);},
+    pijl:(p,q,c='m-pijl')=>{const a=S(p),b=S(q),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<1)return '';const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],k=Math.min(17,l*.6),z=[b[0]-u[0]*k,b[1]-u[1]*k];
+      return `<g class="${c}"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(z[0])}" y2="${f1(z[1])}"/><path d="M${f1(b[0])} ${f1(b[1])}L${f1(z[0]-u[1]*k*.5)} ${f1(z[1]+u[0]*k*.5)}L${f1(z[0]+u[1]*k*.5)} ${f1(z[1]-u[0]*k*.5)}Z"/></g>`;},
+    kromme:(fn,t0,t1,c='m-kromme',n=160)=>{let d='',aan=false;for(let i=0;i<=n;i++){const p=fn(t0+(t1-t0)*i/n);if(!p||!p.every(Number.isFinite)||Math.abs(p[0])>1e4||Math.abs(p[1])>1e4){aan=false;continue;}d+=(aan?'L':'M')+S(p).map(f1).join(' ');aan=true;}return `<path class="${c}" fill="none" clip-path="url(#m-knip)" d="${d}"/>`;},
+    greep:(k,p,naam)=>{const q=S(p),w=`(${nl(p[0])}, ${nl(p[1])})`;return `<circle class="handle" data-k="${k}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="14" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${p[0]}" aria-valuetext="${esc(naam)} ${w}" aria-label="${esc(naam)}, nu ${w}. Verplaats met de pijltjes."/>`;}};
+  // Het hele beeld is het venster, ook als de tekening smaller is dan het vak.
+  const vv={x0:v.x0-(ox-marge)/s,x1:v.x1+(ox-marge)/s,y0:v.y0-(oy-marge)/s,y1:v.y1+(oy-marge)/s};let o=`<defs><clipPath id="m-knip"><rect x="${f1(marge-4)}" y="${f1(marge-4)}" width="${f1(B-2*marge+8)}" height="${f1(H-2*marge+8)}"/></clipPath></defs>`;
+  if(rooster)for(const [as,a0,a1] of [[0,vv.x0,vv.x1],[1,vv.y0,vv.y1]])for(let g=Math.ceil(a0/stap-1e-6)*stap;g<=a1+1e-6;g+=stap)o+=as?lijn([vv.x0,g],[vv.x1,g],'m-rooster'):lijn([g,vv.y0],[g,vv.y1],'m-rooster');
+  if(assen){const h=stap*(s*stap<24?2:1),X0=klem(0,vv.x0,vv.x1),Y0=klem(0,vv.y0,vv.y1);o+=K.pijl([vv.x0,Y0],[vv.x1,Y0],'m-as')+K.pijl([X0,vv.y0],[X0,vv.y1],'m-as');
+    for(let g=Math.ceil(vv.x0/h)*h;g<vv.x1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([g,Y0],nl(g),{dy:18,c:'m-num'});
+    for(let g=Math.ceil(vv.y0/h)*h;g<vv.y1-h*.6;g+=h)if(Math.abs(g)>1e-6)o+=K.tekst([X0,g],nl(g),{dx:-8,dy:5,c:'m-num',a:'end'});
+    o+=K.tekst([X0,Y0],'O',{dx:-10,dy:18,c:'m-num'})+K.tekst([vv.x1,Y0],'x',{dx:-6,dy:-12,c:'m-asnaam'})+K.tekst([X0,vv.y1],'y',{dx:14,dy:10,c:'m-asnaam'});}
+  return {svg:o+teken(K),vb:`0 0 ${B} ${H}`,alt,venster:vv,omzet:(x,y)=>[v.x0+(x-ox)/s,v.y1-(y-oy)/s]};
+}
+/* Kegelsneden — hulpteksten bij de uitlegstappen (LABSTIJL.md §7a), met animaties.
+   Sleutel = de vaste stap-ID uit WALKS in lab.js. `geen` = waarom een stap geen knop heeft. Tekenhulp: site/wiskunde/uitlegbeeld.js. */
+const KEGELANIM=(()=>{
+  const {maak,zet,T,L,V,R,C,lijnpad,pijl,rij,nl:n1,VAK,BRUIN}=globalThis.WisBeeld,ROOD='#c2410c',GRIJS='#8a94a6',ORANJE='#e08a00',D=Math.PI/180,co=g=>Math.cos(g*D),si=g=>Math.sin(g*D),ab=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  /* As: punt (x, y) naar beeldpunten. */
+  const as=(ox,oy,m)=>(x,y)=>[ox+m*x,oy-m*y],kr=(P,fn,t0,t1,o={},n=90)=>lijnpad(rij2(n+1,i=>P(...fn(t0+(t1-t0)*i/n))),o),rij2=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const pt=(P,x,y,k=ROOD,r=7)=>C(...P(x,y),r,{k}),tx=(P,x,y,t,o={},dx=0,dy=0)=>{const q=P(x,y);return T(q[0]+dx,q[1]+dy,t,o);},ln=(P,a,b,o)=>L(...P(...a),...P(...b),o);
+
+  /* Kegel x² + y² = z² met het vlak z = h + m·x, schuin van voren gezien. */
+  function kegelP(m,h=1.2){const pr=(x,y,z)=>[x,z*.95+y*.28],ps=[[],[]];for(let i=0;i<=360;i++){const n=1-m*co(i),r=Math.abs(n)<1e-3?1e3:h/n;if(Math.abs(r)<=3.4)ps[r>0?0:1].push(pr(r*co(i),r*si(i),r));else ps[r>0?0:1].push(null);}
+    return ps.map(l=>{const k=l.findIndex((p,i)=>!p&&l[i+1]);return (k<0?l:[...l.slice(k+1),...l.slice(0,k+1)]).filter(Boolean);}).filter(l=>l.length>2);}
+  const naamM=m=>m<.02?'cirkel':m<.995?'ellips':m<1.005?'parabool':'hyperbool';
+  /* Kegel in kamerbeeld: het vlak wordt schuiner. */
+  zet('ks-kegel',maak({naam:'Een vlak snijdt een kegel; het vlak wordt steeds schuiner en de snede verandert van cirkel naar hyperbool',hoog:310,scenes:[
+    ['Snij de kegel recht door. De snede is een cirkel.',{m:0}],
+    ['Houd het vlak schuin. De cirkel rekt uit tot een ellips.',{m:.55}],
+    ['Nu is het vlak even schuin als de kegel. De kromme loopt open: een parabool.',{m:1}],
+    ['Nog schuiner. Het vlak raakt ook de andere kegel: een hyperbool.',{m:1.7}]],
+  teken:q=>{const P=(x,y)=>[180+38*x,146-34*y],pr=(x,y,z)=>P(x,z*.95+y*.28),ring=z=>rij2(49,i=>pr(z*co(i*7.5),z*si(i*7.5),z));
+    return [1,-1].map(s=>V([P(0,0),...rij2(25,i=>{const g=180-i*7.5;return pr(3.2*co(g),-3.2*si(g),s*3.2);})],{k:1,o:.25,d:2})+lijnpad(ring(s*3.2),{d:2})).join('')+kegelP(q.m).map(l=>V(l.map(p=>P(...p)),{k:2,o:.8,d:4})).join('')+T(180,304,naamM(q.m),{k:VAK,m:20});}}));
+
+  /* Lamp op de muur. */
+  zet('ks-lamp',maak({naam:'Een zaklamp schijnt op een muur; de lichtvlek wordt een ellips als je de lamp kantelt',hoog:230,scenes:[
+    ['Schijn met een zaklamp recht op de muur. De lichtvlek is een cirkel.',{g:0}],
+    ['Kantel de lamp. De vlek wordt lang: een ellips.',{g:35}],
+    ['Kantel nog verder. Het bovenste licht raakt de muur net niet meer: een parabool.',{g:65}]],
+  teken:q=>{const mx=170,ly=165,lx=100,h=25,d=mx-lx,W=g=>ly-d*Math.tan(g*D),bo=q.g+h>89?-1e4:W(q.g+h),on=W(q.g-h),e=[co(q.g),-si(q.g)],top=Math.max(6,bo),X=275;
+    /* Halve breedte van de vlek op hoogte y: de punten waar de richting hoek h maakt met de as van de lamp. */
+    const S=y=>{const z=(ly-y)/d,A=co(q.g)+z*si(q.g),w=A*A/co(h)**2-1-z*z;return w>0?Math.min(72,d*Math.sqrt(w)):0;},ys=rij2(81,i=>top+(on-top)*(1-co(i*2.25))/2);
+    return V([[lx,ly],...(bo<6?[[lx+(ly-6)/Math.tan(Math.min(89.9,q.g+h)*D),6],[mx,6]]:[[mx,bo]]),[mx,on]],{k:2,o:.4,d:0,r:false})+L(mx,6,mx,206,{d:5,k:GRIJS})
+      +V([[lx-34*e[0]-9*e[1],ly-34*e[1]+9*e[0]],[lx-34*e[0]+9*e[1],ly-34*e[1]-9*e[0]],[lx+13*e[1],ly-13*e[0]],[lx-13*e[1],ly+13*e[0]]],{k:'grijs'})
+      +R(200,6,150,200,{k:'#eef1f6'})+V([...ys.map(y=>[X-S(y),y]),...ys.slice().reverse().map(y=>[X+S(y),y])],{k:2,o:.8})+T(110,226,'van opzij',{m:14,k:GRIJS})+T(275,226,'op de muur',{m:14,k:GRIJS});}}));
+
+  /* Parabool: twee gelijke afstanden. y = x²/4 (F(0,1), richtlijn y = −1). */
+  zet('ks-even-ver',maak({naam:'Een punt loopt over een parabool; de afstand tot het brandpunt is steeds even lang als de afstand tot de richtlijn',hoog:250,scenes:[
+    ['Hier is het brandpunt F en onderaan de richtlijn. Punt P begint in de top.',{x:0}],
+    ['P loopt over de parabool. Meet naar F en meet recht omlaag naar de lijn.',{x:2}],
+    ['Verder weg worden beide afstanden groter. Ze blijven gelijk.',{x:3.4}],
+    ['Ook aan de andere kant klopt het.',{x:-3}]],
+  teken:q=>{const P=as(180,190,36),y=q.x*q.x/4,d=y+1;return ln(P,[-4.6,-1],[4.6,-1],{k:GRIJS,s:1,d:3})+kr(P,t=>[t,t*t/4],-4.3,4.3,{k:VAK,d:4})+ln(P,[q.x,y],[0,1],{k:ROOD,d:4})+ln(P,[q.x,y],[q.x,-1],{k:ORANJE,d:4})+pt(P,0,1,BRUIN)+tx(P,0,1,'F',{k:BRUIN},q.x>0?-16:16,-4)+pt(P,q.x,y)+tx(P,q.x,y,'P',{k:ROOD},q.x<0?-18:18,-8)+T(90,30,`PF = ${n1(d,1)}`,{k:ROOD,m:17})+T(272,30,`naar de lijn = ${n1(d,1)}`,{k:'#8a4a06',m:17});}}));
+
+  /* Schotel: evenwijdige stralen komen samen in F. */
+  zet('ks-schotel',maak({naam:'Signalen vallen recht in een schotelantenne en kaatsen allemaal naar het brandpunt',hoog:240,scenes:[
+    ['Een schotelantenne heeft de vorm van een parabool.',{u:0}],
+    ['De signalen van de satelliet komen evenwijdig binnen.',{u:1}],
+    ['Ze kaatsen en komen allemaal samen in het brandpunt F. Daar zit de ontvanger.',{u:2}]],
+  teken:q=>{const P=as(180,200,36);return kr(P,t=>[t,t*t/6],-4.2,4.2,{k:VAK,d:6})+[-3.4,-2.2,-1,1,2.2,3.4].map(x=>{const y=x*x/6,a=Math.min(1,q.u),b=Math.max(0,q.u-1);return (a>.02?ln(P,[x,5.2],[x,5.2+(y-5.2)*a],{k:ORANJE,d:3}):'')+(b>.02?ln(P,[x,y],[x*(1-b),y+(1.5-y)*b],{k:ROOD,d:3}):'');}).join('')+pt(P,0,1.5,BRUIN,8)+tx(P,0,1.5,'F',{k:BRUIN},0,-14);}}));
+
+  /* Touwtje. */
+  const touw=(P,a,b,g,o={})=>{const c=Math.sqrt(a*a-b*b),p=[a*co(g),b*si(g)];return ln(P,[c,0],p,{k:ROOD,d:4})+ln(P,[-c,0],p,{k:ORANJE,d:4})+pt(P,c,0,BRUIN)+pt(P,-c,0,BRUIN)+pt(P,...p);};
+  zet('ks-touw',maak({naam:'Een potlood trekt een touwtje strak om twee spelden en tekent een ellips',hoog:240,scenes:[
+    ['Twee spelden, een touwtje en een potlood.',{g:20}],
+    ['Trek het touwtje strak en ga rond.',{g:150}],
+    ['Het ene stuk wordt korter, het andere langer. Het touwtje zelf blijft even lang.',{g:260}],
+    ['Rond! De som van de twee afstanden was steeds 10.',{g:380}]],
+  teken:q=>{const P=as(180,120,28),p=[5*co(q.g),3*si(q.g)],d=ab(p,[4,0]),e=ab(p,[-4,0]);return kr(P,t=>[5*co(t),3*si(t)],20,Math.max(21,q.g),{k:VAK,d:4})+touw(P,5,3,q.g)+T(180,232,`${n1(d,1)} + ${n1(10-+d.toFixed(1),1)} = 10`,{m:19,k:VAK});}}));
+
+  /* Driehoek a, b, c. */
+  zet('ks-driehoek',maak({naam:'Het potlood staat boven het midden; twee gelijke stukken touw van lengte a maken een rechthoekige driehoek met b en c',hoog:250,scenes:[
+    ['Zet het potlood helemaal rechts. Het touw gaat naar beide spelden: samen 2a.',{g:0,t:0}],
+    ['Zet het potlood nu bovenaan. De twee stukken zijn even lang: elk a.',{g:90,t:0}],
+    ['Kijk naar de gekleurde driehoek. De zijden zijn b, c en a.',{t:1}],
+    ['Pythagoras: a² = b² + c². Dus c² = a² − b².',{t:1}]],
+  teken:(q,i)=>{const P=as(180,128,30);return kr(P,t=>[5*co(t),3*si(t)],0,360,{k:VAK,d:3})+(q.t>.05?V([P(0,0),P(4,0),P(0,3)],{k:2,o:.6*q.t}):'')+touw(P,5,3,q.g)+(q.t>.5?tx(P,2,1.5,'a',{k:ROOD,m:22},14,-6)+tx(P,0,1.4,'b',{m:22},-14,6)+tx(P,2,0,'c',{m:22},0,22):'')+T(180,244,['','','','c² = a² − b²'][i],{k:VAK,m:20});}}));
+
+  /* Excentriciteit: brandpunten schuiven uit elkaar. */
+  zet('ks-plat',maak({naam:'De brandpunten schuiven naar buiten en de ellips wordt steeds platter',hoog:270,scenes:[
+    ['De brandpunten liggen op dezelfde plek. Het is een cirkel: e = 0.',{e:0}],
+    ['Schuif ze uit elkaar. Bij e = 0,5 zie je nog bijna geen verschil.',{e:.5}],
+    ['Bij e = 0,8 is de ellips duidelijk plat.',{e:.8}],
+    ['Bij e = 0,98 is het een dunne sigaar. Zo ziet de baan van veel kometen eruit.',{e:.98}]],
+  teken:q=>{const P=as(180,122,22),b=5*Math.sqrt(1-q.e*q.e);return kr(P,t=>[5*co(t),5*si(t)],0,360,{k:'#c9d3ea',d:2})+kr(P,t=>[5*co(t),b*si(t)],0,360,{k:VAK,d:4})+pt(P,5*q.e,0,BRUIN)+pt(P,-5*q.e,0,BRUIN)+T(180,262,`e = ${n1(q.e,2)}`,{k:VAK,m:20});}}));
+
+  /* Hyperbool: vast verschil; a = 1,5, b = 2, c = 2,5. */
+  zet('ks-verschil',maak({naam:'Een punt loopt over een tak van een hyperbool; het verschil van de afstanden blijft 3',hoog:260,scenes:[
+    ['P staat in de top. Naar F₁ is het 1, naar F₂ is het 4. Verschil: 3.',{t:0}],
+    ['P loopt omhoog. Beide afstanden worden groter.',{t:45}],
+    ['Nog verder. Het verschil blijft 3.',{t:62}],
+    ['Ook onder de as klopt het.',{t:-55}]],
+  teken:q=>{const P=as(150,120,26),h=(s,t)=>[s*1.5/co(t),2*Math.tan(t*D)],p=h(1,q.t),d=ab(p,[2.5,0]),e=ab(p,[-2.5,0]);return kr(P,t=>h(1,t),-65,65,{k:VAK,d:4})+kr(P,t=>h(-1,t),-65,65,{k:VAK,d:4})+ln(P,p,[2.5,0],{k:ROOD,d:4})+ln(P,p,[-2.5,0],{k:ORANJE,d:4})+pt(P,2.5,0,BRUIN)+pt(P,-2.5,0,BRUIN)+tx(P,2.5,0,'F₁',{k:BRUIN},14,24)+tx(P,-2.5,0,'F₂',{k:BRUIN},0,26)+pt(P,...p)+tx(P,...p,'P',{k:ROOD},Math.abs(p[1])<.6?0:20,Math.abs(p[1])<.6?-14:0)+T(180,254,`${n1(e,1)} − ${n1(+e.toFixed(1)-3,1)} = 3`,{m:19,k:VAK});}}));
+
+  /* Uitzoomen: hyperbool en asymptoten. */
+  zet('ks-ver-weg',maak({naam:'De camera gaat verder weg en de hyperbool lijkt steeds meer op twee kruisende lijnen',hoog:260,scenes:[
+    ['Dichtbij zie je de bocht goed. De stippellijnen zijn de asymptoten.',{m:30}],
+    ['Ga verder weg staan. De bocht wordt klein.',{m:12}],
+    ['Nog verder. De hyperbool en de lijnen vallen bijna samen.',{m:4}]],
+  teken:q=>{const m=q.m,P=as(180,120,m),X=175/m,Y=115/m,k=(s)=>lijnpad(rij2(121,i=>{const y=-Y+2*Y*i/120,x=s*3*Math.sqrt(1+y*y/16);return Math.abs(x)<=X?P(x,y):null;}).filter(Boolean),{k:VAK,d:4}),w=Math.min(X,Y*.75);return ln(P,[-w,-w*4/3],[w,w*4/3],{k:ORANJE,s:1,d:2.5})+ln(P,[-w,w*4/3],[w,-w*4/3],{k:ORANJE,s:1,d:2.5})+k(1)+k(-1)+T(180,254,'helling 4 : 3 en −4 : 3',{m:16,k:'#8a4a06'});}}));
+
+  /* Verschuiven. */
+  zet('ks-schuif',maak({naam:'Een ellips schuift naar rechts en omlaag; de vergelijking verandert mee',hoog:260,scenes:[
+    ['De ellips heeft middelpunt O.',{x:0,y:0}],
+    ['Schuif hem 3 naar rechts. In de vergelijking wordt x nu x − 3.',{x:3}],
+    ['Schuif hem 1 omlaag. Nu wordt y dus y + 1.',{y:-1}],
+    ['Vul het middelpunt in: 3 − 3 = 0 en −1 + 1 = 0. De haakjes zijn daar nul.',{x:3,y:-1}]],
+  teken:(q,i)=>{const P=as(140,110,28),v=['x²/16 + y²/4 = 1','(x − 3)²/16 + y²/4 = 1','(x − 3)²/16 + (y + 1)²/4 = 1','(x − 3)²/16 + (y + 1)²/4 = 1'][i];return ln(P,[-4.7,0],[7.5,0],{k:GRIJS,d:2})+ln(P,[0,-3.6],[0,3.6],{k:GRIJS,d:2})+kr(P,t=>[4*co(t),2*si(t)],0,360,{k:'#c9d3ea',d:2})+kr(P,t=>[q.x+4*co(t),q.y+2*si(t)],0,360,{k:VAK,d:4})+pijl(...P(0,0),...P(q.x,q.y),{k:ORANJE,d:4})+pt(P,q.x,q.y)+T(180,250,v,{m:17,k:VAK});}}));
+
+  /* Lijn schuift langs parabool y² = 4x: y = x − c. */
+  zet('ks-lijn',maak({naam:'Een lijn schuift naar links langs een parabool: twee snijpunten, dan een raakpunt, dan geen',hoog:260,scenes:[
+    ['De lijn snijdt de parabool in twee punten.',{c:3}],
+    ['Schuif de lijn naar links. De snijpunten kruipen naar elkaar toe.',{c:0}],
+    ['Nu vallen ze samen. De lijn raakt de parabool: D = 0.',{c:-1}],
+    ['Nog verder naar links. Er is geen gemeenschappelijk punt: D is negatief.',{c:-3}]],
+  teken:(q,i)=>{const P=as(110,150,20),w=1+q.c;return kr(P,t=>[t*t/4,t],-4.1,6.6,{k:VAK,d:4})+ln(P,[Math.max(-5,q.c-5),Math.max(-5,q.c-5)-q.c],[Math.min(12,7+q.c),Math.min(12,7+q.c)-q.c],{k:ORANJE,d:4})+(w>=-.004?[1,-1].map(s=>{const y=2+s*2*Math.sqrt(Math.max(0,w));return pt(P,y*y/4,y);}).join(''):'')+T(180,254,['2 punten','2 punten','1 punt: raken','geen punten'][i],{k:VAK,m:20});}}));
+
+  /* Raaklijn: loep. */
+  zet('ks-loep',maak({naam:'Twee snijpunten op een ellips schuiven naar elkaar toe tot de lijn een raaklijn is',hoog:250,scenes:[
+    ['Een lijn door twee punten van de ellips.',{g:85}],
+    ['Schuif het tweede punt naar P toe.',{g:40}],
+    ['Vallen ze samen, dan heb je de raaklijn in P.',{g:0}]],
+  teken:q=>{const P=as(180,130,30),f=t=>[4.6*co(t),3.2*si(t)],a=f(40),b=f(40+q.g),r=q.g<1?[-4.6*si(40),3.2*co(40)]:[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...r),e=[r[0]/l,r[1]/l];return kr(P,f,0,360,{k:VAK,d:4})+ln(P,[a[0]-2.6*e[0],a[1]-2.6*e[1]],[a[0]+6*e[0],a[1]+6*e[1]],{k:ORANJE,d:4})+(q.g>=1?pt(P,...b,ORANJE):'')+pt(P,...a)+tx(P,...a,'P',{k:ROOD},18,-8);}}));
+
+  /* Route in de tijd. */
+  zet('ks-route',maak({naam:'Een bootje vaart een ellips; bij elk tijdstip hoort een punt',hoog:250,scenes:[
+    ['Bij t = 0° begint het bootje rechts: x = 5 en y = 0.',{t:0}],
+    ['Bij t = 90° is het boven: x = 0 en y = 3.',{t:90}],
+    ['Bij t = 180° is het links: x = −5 en y = 0.',{t:180}],
+    ['Bij t = 360° is het rond. Eén letter t bepaalt x én y.',{t:360}]],
+  teken:q=>{const P=as(180,112,28),p=[5*co(q.t),3*si(q.t)];return ln(P,[-5.8,0],[5.8,0],{k:GRIJS,d:2})+ln(P,[0,-3.6],[0,3.6],{k:GRIJS,d:2})+kr(P,t=>[5*co(t),3*si(t)],0,360,{k:'#c9d3ea',d:2})+(q.t>1?kr(P,t=>[5*co(t),3*si(t)],0,q.t,{k:VAK,d:5}):'')+pt(P,...p,ROOD,9)+T(180,242,`t = ${Math.round(q.t)}°: x = ${n1(p[0],1).replace('−0,0','0,0')} en y = ${n1(p[1],1).replace('−0,0','0,0')}`,{m:17,k:VAK});}}));
+
+  /* Twee cirkels. */
+  zet('ks-cirkels',maak({naam:'De grote cirkel geeft de x en de kleine cirkel geeft de y; samen tekenen ze een ellips',hoog:280,scenes:[
+    ['Een grote cirkel met straal 5 en een kleine met straal 3. Draai een straal over hoek t.',{t:35}],
+    ['Ga vanaf de grote cirkel recht omlaag. Dat is de x van P.',{t:35}],
+    ['Ga vanaf de kleine cirkel recht opzij. Dat is de y van P.',{t:35}],
+    ['Draai rond. P tekent de ellips.',{t:395}]],
+  teken:(q,i)=>{const P=as(180,140,25),A=[5*co(q.t),5*si(q.t)],B=[3*co(q.t),3*si(q.t)],p=[A[0],B[1]];return C(...P(0,0),125,{k:'none',d:2})+C(...P(0,0),75,{k:'none',d:2})+(q.t>36?kr(P,t=>[5*co(t),3*si(t)],35,q.t,{k:VAK,d:5}):'')+ln(P,[0,0],A,{d:3})+pt(P,...A,VAK)+pt(P,...B,ORANJE)+(i>=1?ln(P,A,[A[0],i>=2?B[1]:0],{k:VAK,d:3,s:1}):'')+(i>=2?ln(P,B,p,{k:ORANJE,d:3,s:1})+pt(P,...p)+tx(P,...p,'P',{k:ROOD},18,6):'')+tx(P,0,0,'t',{m:18},24,-5);}}));
+  return {kegelP,naamM};
+})();
+
+const HULP={
+  'doorsnede':{
+    snap:`<p>Kijk wat er gebeurt als het vlak steeds <b>schuiner</b> wordt.</p><div data-uh-anim="ks-kegel"></div><p>Er zijn dus maar vier soorten. De hoek van het vlak bepaalt welke je krijgt.</p>`,
+    meer:`<p>Je kunt het thuis zien met een <b>zaklamp</b>. Het licht is de kegel, de muur is het vlak.</p><div data-uh-anim="ks-lamp"></div><p>Zet je de lamp evenwijdig aan de muur, dan zie je een hyperbool. Kijk maar eens naar het licht van een lamp met een kap.</p>`},
+  'herkennen':{
+    snap:`<p>Stel jezelf <b>twee vragen</b>.</p><ol><li>Staan x² en y² er allebei? Zo nee: parabool.</li><li>Hebben ze aan dezelfde kant hetzelfde teken? Zo nee: hyperbool. Zo ja: ellips of cirkel.</li></ol><p>Zet eerst alles met x² en y² links. Anders lees je het teken verkeerd.</p>`},
+  'parabool-afstand':{
+    snap:`<p>Volg punt P en vergelijk de <b>twee afstanden</b>.</p><div data-uh-anim="ks-even-ver"></div><p>De ene meet je naar een punt. De andere meet je recht naar een lijn, dus loodrecht. Ze zijn altijd even lang.</p>`,
+    meer:`<p>Waarom heet F het <b>brandpunt</b>? Door deze eigenschap kaatst alles naar één plek.</p><div data-uh-anim="ks-schotel"></div><p>Een schotel, een zonnespiegel en een koplamp werken zo. Bij een koplamp gaat het licht de andere kant op: van F naar buiten.</p>`,
+    voorkennis:[{naar:'parabolenlab.html',tekst:'Parabolen',waarom:'Daar oefen je met de top en de vorm van een parabool.'}]},
+  'parabool-formule':{
+    snap:`<p>Doe het in twee stappen.</p><ol><li>Lees het getal voor x af. Dat is <b>4p</b>. Deel door 4.</li><li>Zet F op afstand p van de top. De richtlijn ligt even ver aan de <b>andere kant</b>.</li></ol><p>Is het getal negatief? Dan opent de parabool naar links.</p>`,
+    meer:`<p>De formule volgt uit de afstanden. Voor P(x, y) is de afstand tot de lijn x + p. De afstand tot F is de wortel van (x − p)² + y². Maak ze gelijk en neem het kwadraat: (x − p)² + y² = (x + p)². Werk uit en streep weg. Er blijft y² = 4px over.</p>`},
+  'ellips-touw':{
+    snap:`<p>Het geheim is dat een touwtje <b>niet langer of korter</b> wordt.</p><div data-uh-anim="ks-touw"></div><p>Probeer het zelf met twee punaises, een stuk karton en een lus van draad.</p>`},
+  'ellips-formule':{
+    snap:`<p>Zoek de punten op de assen. Op de x-as is <b>y = 0</b>. Dan staat er x²/25 = 1, dus x² = 25 en x = 5 of x = −5.</p><p>Op de y-as is <b>x = 0</b>. Dan is y = 3 of y = −3. Teken door die vier punten een vloeiende kromme.</p>`,
+    voorkennis:[{naar:'vectoren.html',tekst:'Vectoren en coördinaten',waarom:'Daar staat de vergelijking van een cirkel uitgelegd.'}]},
+  'brandpunten':{
+    snap:`<p>Gebruik weer het <b>touwtje</b>. Zet het potlood eerst rechts en dan bovenaan.</p><div data-uh-anim="ks-driehoek"></div><p>De schuine zijde is de halve lange as. Daarom is a het grootste getal, en trek je b² van a² af.</p>`},
+  'excentriciteit':{
+    snap:`<p>Kijk wat er gebeurt als de brandpunten <b>uit elkaar</b> schuiven.</p><div data-uh-anim="ks-plat"></div><p>De lange as blijft gelijk. Alleen de hoogte verandert. Hoe dichter e bij 1 komt, hoe platter.</p>`,
+    meer:`<p>De excentriciteit werkt voor elke kegelsnede. Bij een cirkel is e = 0, bij een ellips ligt e tussen 0 en 1, bij een parabool is e = 1 en bij een hyperbool is e groter dan 1. Een komeet met e groter dan 1 komt één keer langs de zon en keert nooit terug.</p>`},
+  'hyperbool-verschil':{
+    snap:`<p>Reken steeds de <b>lange afstand min de korte</b> uit.</p><div data-uh-anim="ks-verschil"></div><p>Bij een ellips tel je de afstanden op, bij een hyperbool trek je ze af. De uitkomst blijft gelijk.</p>`,
+    meer:`<p>Met dit verschil kun je een <b>plek vinden</b>. Twee ontvangers horen dezelfde knal, maar de ene iets later. Uit het tijdsverschil volgt een verschil in afstand. De bron ligt dus ergens op een hyperbool. Met een derde ontvanger krijg je een tweede hyperbool, en daarmee de precieze plek.</p>`},
+  'hyperbool-formule':{
+    snap:`<p>Probeer <b>y = 0</b>: dan is x²/9 = 1, dus x = 3 of x = −3. Dat zijn de toppen.</p><p>Probeer nu <b>x = 0</b>: dan is −y²/16 = 1. Dat kan niet, want links staat een negatief getal. De kromme komt dus nooit bij de y-as. Daarom zijn er twee losse takken.</p>`},
+  'asymptoten':{
+    snap:`<p>Ga steeds <b>verder weg</b> staan en kijk wat er van de bocht overblijft.</p><div data-uh-anim="ks-ver-weg"></div><p>De hyperbool komt steeds dichter bij de lijnen, maar raakt ze nooit.</p>`},
+  'verschuiven':{
+    snap:`<p>Het teken voelt <b>verkeerd om</b>. Kijk daarom waar de haakjes nul worden.</p><div data-uh-anim="ks-schuif"></div><p>Daar ligt het nieuwe middelpunt. De maten van de ellips veranderen niet.</p>`,
+    meer:`<p>Staat de vergelijking er zonder haakjes, dan moet je <b>kwadraat afsplitsen</b>. Neem y² − 4y = 8x − 12. Links hoort bij (y − 2)², maar dan heb je er 4 bij gedaan. Doe dat rechts ook: (y − 2)² = 8x − 8 = 8(x − 1). De top is (1, 2).</p>`},
+  'raaklijn':{
+    snap:`<p>Een raaklijn ontstaat als twee snijpunten <b>samenvallen</b>.</p><div data-uh-anim="ks-loep"></div><p>De regel met x₀ en y₀ geeft die lijn meteen. Vul P in ter controle: er moet 1 uit komen.</p>`},
+  'snijden':{
+    snap:`<p>Snijpunten liggen op de lijn <b>én</b> op de kromme. Daarom mag je de ene vergelijking in de andere invullen.</p><div data-uh-anim="ks-lijn"></div><p>De discriminant zegt hoeveel punten er zijn.</p>`},
+  'parameter':{
+    snap:`<p>Zie t als een <b>klok</b>. Op elk moment vraag je: waar ben ik nu?</p><div data-uh-anim="ks-route"></div><p>Vul dus één t in bij allebei de formules. Dat geeft één punt.</p>`},
+  'twee-cirkels':{
+    snap:`<p>Splits het punt in een <b>x en een y</b>. Elke cirkel regelt er één.</p><div data-uh-anim="ks-cirkels"></div><p>De x komt van de grote cirkel, de y van de kleine.</p>`},
+  't-wegwerken':{
+    snap:`<p>Je zoekt een vergelijking <b>zonder t</b>. Maak eerst cos t en sin t los, elk aan één kant. Neem dan van allebei het kwadraat en tel op. Links staat x²/25 + y²/9. Rechts staat cos² t + sin² t, en dat is altijd 1.</p>`,
+    meer:`<p>Ook een <b>hyperbool</b> heeft een parametervoorstelling: x = a / cos t en y = b · tan t. Deel cos² t + sin² t = 1 door cos² t. Je krijgt 1 + tan² t = 1/cos² t. Dus x²/a² − y²/b² = 1. Bij t = 90° deel je door nul: daar springt het punt naar de andere tak.</p>`},
+  'fout-wortel':{geen:'fout en goed staan naast elkaar; de uitleg staat bij De vergelijking van een ellips'},
+  'fout-c':{geen:'fout en goed staan naast elkaar; het waarom staat in de animatie bij Waar liggen de brandpunten?'},
+  'fout-teken':{geen:'fout en goed staan naast elkaar; de animatie staat bij Een ander middelpunt'},
+  vervolg:[
+    {naar:'matrices.html',tekst:'Matrices en determinanten',waarom:'Een matrix maakt van een cirkel een ellips.'},
+    {naar:'poolvorm-euler.html',tekst:'Poolvorm en Euler',waarom:'Ook daar loopt een punt rond met een hoek.'}]
+};
+/* Kegelsneden: parabool, ellips en hyperbool herkennen, brandpunten, excentriciteit, verschuiven, parametervoorstelling, raaklijn en snijpunten. */
+const TOL=.061,O=[0,0],kt=v=>`(${nl(v[0])}, ${nl(v[1])})`,ka=v=>`(${rondaf(v[0])}; ${rondaf(v[1])})`,hk=x=>x<0?`(${nl(x)})`:nl(x);
+const term=(k,l,eerst)=>k===0?'':(eerst?(k<0?'−':''):(k<0?' − ':' + '))+(Math.abs(k)===1&&l?'':nl(Math.abs(k)))+l;
+const kwad=(l,c)=>c===0?`${l}²`:`(${l} ${c>0?'−':'+'} ${nl(Math.abs(c))})²`,deel=(t,n)=>n===1?t:`${t}/${nl(n)}`;
+const ellV=(A,B,M=O)=>`${deel(kwad('x',M[0]),A)} + ${deel(kwad('y',M[1]),B)} = 1`;
+// staand: de term met y² heeft de plus. A hoort bij de plus, B bij de min.
+const hypV=(A,B,staand)=>staand?`${deel('y²',A)} − ${deel('x²',B)} = 1`:`${deel('x²',A)} − ${deel('y²',B)} = 1`;
+const parV=(q,om)=>om?`x² = ${term(q,'y',true)}`:`y² = ${term(q,'x',true)}`,lijnR=(q,om)=>`${om?'y':'x'} = ${nl(-q/4)}`;
+const wortel=x=>{const w=Math.sqrt(x);return Number.isInteger(w)?`√${nl(x)} = ${w}`:`√${nl(x)} ≈ ${rondaf(w)}`;};
+const is2=x=>`${Math.abs(x*100-Math.round(x*100))<1e-9?'=':'≈'} ${nl(r2(x))}`;
+const optel=(goed,...fout)=>hussel([{t:goed,ok:true},...fout.filter(([t],i,L)=>t!==goed&&L.findIndex(x=>x[0]===t)===i).slice(0,3).map(([t,f])=>({t,f}))]);
+
+/* ---------- Tekenen ---------- */
+const ELL=(K,a,b,M=O,c='m-kromme')=>K.kromme(t=>[M[0]+a*cos(t),M[1]+b*sin(t)],0,360,c);
+const HYP=(K,a,b,staand,c='m-kromme')=>[1,-1].map(s=>K.kromme(t=>{const u=s*a/cos(t),w=b*tan(t);return staand?[w,u]:[u,w];},-88,88,c,400)).join('');
+const PAR=(K,q,om,T=O,c='m-kromme')=>K.kromme(t=>om?[T[0]+t,T[1]+t*t/q]:[T[0]+t*t/q,T[1]+t],-30,30,c,400);
+const LIJN=(K,p,r,c='m-hulp')=>K.kromme(t=>plus(p,maal(t,r)),-60,60,c,2);
+const F_=(K,p,t='F',o={})=>K.punt(p,t,{c:'m-bp',ct:'m-hoektxt2',dy:26,...o});
+/* Vierkant assenstelsel om het middelpunt M, met halve breedte m. */
+const veld=(m,teken,alt,M=O,extra={})=>meetvlak({x0:M[0]-m,x1:M[0]+m,y0:M[1]-m,y1:M[1]+m},teken,{assen:true,alt,stap:m>26?5:m>11?2:1,...extra});
+const leeg=(t='Leeg assenstelsel')=>veld(6,()=>'',t);
+function ellB(a,b,extra=()=>'',alt=`Ellips met halve breedte ${rondaf(a)} en halve hoogte ${rondaf(b)}`,M=O){return veld(Math.ceil(Math.max(a,b)+1.4+Math.max(Math.abs(M[0]),Math.abs(M[1]))*.0),K=>ELL(K,a,b,M)+extra(K),alt,M);}
+function hypB(a,b,st,extra=()=>'',{as=true,m}={}){const c=Math.hypot(a,b);return veld(m||Math.ceil(Math.max(c*1.25,a*2)+1),K=>(as?LIJN(K,O,st?[b,a]:[a,b])+LIJN(K,O,st?[-b,a]:[-a,b]):'')+HYP(K,a,b,st)+extra(K),'Hyperbool met twee takken');}
+function parB(q,om,extra=()=>'',{T=O,m,rl=true}={}){const p=q/4,g=m||Math.ceil(Math.max(Math.abs(p)*3,5)+1);return veld(g,K=>(rl?LIJN(K,om?[T[0],T[1]-p]:[T[0]-p,T[1]],om?[1,0]:[0,1]):'')+PAR(K,q,om,T)+extra(K),'Parabool met brandpunt',T);}
+const {kegelP,naamM}=KEGELANIM; // kegel en snede: gedeeld met de animatie in hulp.js
+function kegelB(m){const pr=(x,y,z)=>[x,z*.95+y*.28],R=3.2,ring=z=>Array.from({length:73},(_,i)=>pr(z*cos(i*5),z*sin(i*5),z));
+  return meetvlak({x0:-3.6,x1:3.6,y0:-4.1,y1:4.1},K=>[1,-1].map(s=>K.vorm([O,...Array.from({length:37},(_,i)=>pr(R*cos(s>0?-i*5+180:i*5-180),(s>0?-1:-1)*Math.abs(R*sin(i*5)),s*R))],'m-kegel')+K.vorm(ring(s*R),s>0?'m-kegel':'m-kegel0')).join('')+K.lijn([0,-3.9],[0,3.9],'m-hulp')+kegelP(m).map(l=>K.vorm(l,'m-snede')).join(''),{alt:`Dubbele kegel met een snede: ${naamM(m)}`,marge:14});}
+
+/* ---------- 1. Herkennen ---------- */
+const NAMEN=['cirkel','ellips','parabool','hyperbool'];
+function vHerken(){
+  const s=rnd(0,3);let t,scene,waarom,reden;
+  if(s===0){const k=rnd(1,5),r=rnd(2,6);t=`${term(k,'x²',true)} + ${term(k,'y²',true)} = ${k*r*r}`;scene=()=>ellB(r,r);reden='x² en y² hebben hetzelfde getal en hetzelfde teken.';waarom=0;}
+  if(s===1){let a,b;do{a=rnd(2,6);b=rnd(2,6);}while(a===b);const g=ggd(a*a,b*b);t=`${term(b*b/g,'x²',true)} + ${term(a*a/g,'y²',true)} = ${a*a*b*b/g}`;scene=()=>ellB(a,b);reden='x² en y² hebben hetzelfde teken, maar een ander getal.';waarom=0;}
+  if(s===2){const q=kies([-8,-6,-4,-3,2,3,4,6,8,10]),om=Math.random()<.5;t=kies([`${om?'x²':'y²'}${term(-q,om?'y':'x')} = 0`,`${term(q,om?'y':'x',true)} = ${om?'x²':'y²'}`]);scene=()=>parB(q,om,()=>'',{rl:false});reden='Er is maar één kwadraat.';waarom=2;}
+  if(s===3){const a=rnd(1,5),b=rnd(1,5),st=Math.random()<.5,g=ggd(a*a,b*b),A=b*b/g,B=a*a/g;t=st?`${term(A,'y²',true)} − ${term(B,'x²',true)} = ${a*a*b*b/g}`:`${term(A,'x²',true)} − ${term(B,'y²',true)} = ${a*a*b*b/g}`;scene=()=>hypB(a,b,st,()=>'',{as:false});reden='x² en y² hebben een verschillend teken.';waarom=1;}
+  return {tag:'herkennen',ask:t,big:'Welke kromme hoort bij deze vergelijking?',cap:['Kijk naar x² en y²','Het teken en het getal ervoor verraden de kromme.'],scene:fa=>fa>=2?scene():leeg(),
+    steps:[{t:'Wat zie je bij x² en y²?',tussen:true,type:'keuze',hint:'Zet x² en y² in gedachten aan dezelfde kant. Let op plus en min.',opts:['allebei, met hetzelfde teken','allebei, met een verschillend teken','maar één kwadraat'].map((o,i)=>({t:o,ok:i===waarom,f:reden})),uit:reden},
+      {t:'Welke kromme is het?',type:'keuze',hint:'Eén kwadraat: parabool. Verschillend teken: hyperbool. Zelfde teken: ellips, en bij gelijke getallen een cirkel.',opts:NAMEN.map((n,i)=>({t:n,ok:i===s,f:reden})),uit:`${reden} Het is een ${NAMEN[s]}.`}],res:NAMEN[s]};
+}
+/* ---------- 2. Parabool ---------- */
+function vParabool(){
+  const p=kies([-4,-3,-2,-1,1,2,3,4,5]),q=4*p,om=Math.random()<.5,F=om?[0,p]:[p,0],s=rnd(0,2);
+  if(s===0)return {tag:'brandpunt en richtlijn',ask:`Een parabool heeft vergelijking ${parV(q,om)}.`,big:'Bereken het brandpunt F en de richtlijn.',cap:['Parabool',om?'x² = 4py heeft brandpunt (0, p) en richtlijn y = −p.':'y² = 4px heeft brandpunt (p, 0) en richtlijn x = −p.'],scene:fa=>parB(q,om,K=>fa>=2?F_(K,F,'F',{dx:om?20:0,dy:om?6:26}):'',{rl:fa>=3}),
+    steps:[{t:'Bereken p',tussen:true,type:'getal',hint:`Vergelijk met ${om?'x² = 4py':'y² = 4px'}. Dus 4p = ${nl(q)}.`,velden:[{l:'p',a:p}],diag:[[q,'Dit is 4p. Deel nog door 4.']],tip:`${nl(q)} : 4`,uit:`4p = ${nl(q)}, dus p = ${nl(p)}`},
+      {t:'Het brandpunt',type:'getal',hint:`Het getal ${nl(q)} is 4p. Er staat ${om?'x²':'y²'}, dus de as van de parabool is de ${om?'y':'x'}-as. Daar ligt F, op ${om?'hoogte':'plek'} p.`,velden:[{l:'x van F',a:F[0]},{l:'y van F',a:F[1]}],diagFn:w=>w[0]===F[1]&&w[1]===F[0]?`F ligt op de ${om?'y':'x'}-as.`:w[om?1:0]===q?'Deel nog door 4.':'',tip:`p = ${nl(q)} : 4`,uit:`F${kt(F)}`},
+      {t:'De richtlijn',type:'keuze',hint:'De top ligt midden tussen het brandpunt en de richtlijn.',opts:optel(lijnR(q,om),[lijnR(-q,om),'Die lijn gaat door F. De richtlijn ligt aan de andere kant van de top.'],[lijnR(q,!om),'De richtlijn staat loodrecht op de as van de parabool.']),uit:`De richtlijn is ${lijnR(q,om)}.`}],res:`F${kt(F)}, richtlijn ${lijnR(q,om)}`};
+  if(s===1)return {tag:'vergelijking opstellen',ask:`Een parabool heeft brandpunt F${kt(F)} en richtlijn ${lijnR(q,om)}.`,big:'Welke vergelijking hoort daarbij?',cap:['Parabool opstellen','De top ligt midden tussen het brandpunt en de richtlijn.'],scene:fa=>fa>=1?parB(q,om,K=>F_(K,F,'F',{dx:om?20:0,dy:om?6:26})):veld(Math.max(6,Math.abs(p)*3+1),K=>LIJN(K,om?[0,-p]:[-p,0],om?[1,0]:[0,1])+F_(K,F,'F',{dx:om?20:0,dy:om?6:26}),'Brandpunt en richtlijn'),
+    steps:[{t:'Kies de vergelijking',type:'keuze',hint:`p = ${nl(p)}. F ligt op de ${om?'y':'x'}-as, dus het kwadraat hoort bij de andere letter. Voor die as staat 4p.`,opts:optel(parV(q,om),[parV(q,!om),`F ligt op de ${om?'y':'x'}-as. Dan staat het kwadraat bij ${om?'x':'y'}.`],[parV(p,om),'Er staat 4p, niet p.'],[parV(-q,om),'De parabool opent naar het brandpunt toe.']),uit:`4p = ${nl(q)}, dus ${parV(q,om)}`}],res:parV(q,om)};
+  const P_=Math.abs(p),k=rnd(1,8),y=Math.sqrt(4*P_*k);
+  return {tag:'afstand tot het brandpunt',ask:`Punt P ligt op de parabool y² = ${4*P_}x. De x-coördinaat van P is ${k}.`,big:'Hoe ver ligt P van het brandpunt F?',cap:['Even ver','Elk punt van de parabool ligt even ver van F als van de richtlijn.'],scene:fa=>parB(4*P_,false,K=>K.lijn([-P_,y],[k,y],'m-lijn2')+(fa?K.lijn([k,y],[P_,0],'m-lijn2'):'')+F_(K,[P_,0])+K.punt([k,y],'P'),{m:Math.ceil(Math.max(k,y,P_*3))+1}),
+    steps:[{t:'Bereken p',type:'getal',hint:`4p = ${4*P_}.`,velden:[{l:'p',a:P_}],diag:[[4*P_,'Deel nog door 4.']],tip:`${4*P_} : 4`,uit:`p = ${P_}. De richtlijn is x = −${P_}.`},{t:'De afstand PF',type:'getal',hint:`PF is even lang als de afstand van P tot de richtlijn x = −${P_}.`,velden:[{l:'PF',a:k+P_}],diag:[[Math.abs(k-P_),'Tel op: de richtlijn ligt links van de y-as.'],[k,'Dit is de afstand tot de y-as. De richtlijn ligt nog verder naar links.']],tip:`${k} + ${P_}`,uit:`PF = ${k} + ${P_} = ${k+P_}`}],res:`PF = ${k+P_}`};
+}
+/* ---------- 3. Ellips: halve assen ---------- */
+function vEllips(){
+  let a,b;do{a=rnd(1,8);b=rnd(1,8);}while(a===b);const g=ggd(a*a,b*b),vorm=Math.random()<.45,C=a*a*b*b/g,t=vorm?`${term(b*b/g,'x²',true)} + ${term(a*a/g,'y²',true)} = ${C}`:ellV(a*a,b*b),steps=[];
+  if(vorm)steps.push({t:'Maak rechts 1',type:'getal',hint:`Deel alles door ${C}. Welke getallen komen onder x² en y²?`,velden:[{l:'onder x²',a:a*a},{l:'onder y²',a:b*b}],diagFn:w=>w[0]===b*b&&w[1]===a*a?'Precies omgewisseld. Reken per letter: rechterkant gedeeld door het getal ervoor.':'',tip:`${C} : ${b*b/g} en ${C} : ${a*a/g}`,uit:ellV(a*a,b*b)});
+  steps.push({t:'De halve breedte en de halve hoogte',type:'getal',hint:`Onder x² staat ${a*a} en onder y² staat ${b*b}. Neem van allebei de wortel.`,velden:[{l:'halve breedte',a},{l:'halve hoogte',a:b}],diagFn:w=>w[0]===a*a||w[1]===b*b&&b>1?'Neem nog de wortel.':w[0]===b&&w[1]===a?'Omgewisseld. Het getal onder x² hoort bij de breedte.':'',tip:`√${a*a} en √${b*b}`,uit:`halve breedte ${a}, halve hoogte ${b}`},
+    {t:'Een top op de lange as',type:'keuze',hint:'De lange as loopt langs de kant met het grootste getal.',opts:optel(kt(a>b?[a,0]:[0,b]),[kt(a>b?[0,b]:[a,0]),'Dit is een top op de korte as.'],[kt(a>b?[0,a]:[b,0]),'Dit punt ligt niet op de ellips. Kijk welk getal bij x hoort.']),uit:`De lange as loopt langs de ${a>b?'x':'y'}-as.`});
+  return {tag:'halve assen',ask:`Een ellips heeft vergelijking ${t}.`,big:'Hoe breed en hoe hoog is de ellips?',cap:['Ellips','x²/a² + y²/b² = 1. De wortel van het getal onder x² is de halve breedte.'],scene:fa=>fa>=steps.length-1?ellB(a,b,K=>K.lijn(O,[a,0],'m-lijn2')+K.lijn(O,[0,b],'m-lijn2')+K.tekst([a/2,0],nl(a),{dy:-10,c:'m-hoektxt2'})+K.tekst([0,b/2],nl(b),{dx:12,dy:6,a:'start',c:'m-hoektxt2'})):leeg(),steps,res:`halve breedte ${a}, halve hoogte ${b}`};
+}
+/* ---------- 4. Brandpunten van een ellips ---------- */
+function vBrand(){
+  if(Math.random()<.35){let a,b;do{a=rnd(3,9);b=rnd(2,8);}while(b>=a);const c=Math.sqrt(a*a-b*b),lo=Math.ceil((a-c)*2)/2+.5,d=Math.min(2*a-1,kies([lo,lo+.5,lo+1,a+.5,a+1])),x=(a*a-a*d)/c*1,xx=klem((a-d)*a/c,-a,a),P=[xx,b*Math.sqrt(Math.max(0,1-xx*xx/a/a))];
+    return {tag:'som van de afstanden',ask:`Punt P ligt op de ellips ${ellV(a*a,b*b)}. De afstand van P tot brandpunt F₁ is ${nl(d)}.`,big:'Hoe ver ligt P van het andere brandpunt F₂?',cap:['Vaste som','PF₁ + PF₂ is voor elk punt gelijk aan de lengte van de lange as.'],scene:fa=>ellB(a,b,K=>K.lijn(P,[c,0],'m-lijn2')+K.lijn(P,[-c,0],'m-lijn')+F_(K,[c,0],'F₁')+F_(K,[-c,0],'F₂')+K.punt(P,'P')),
+      steps:[{t:'De lange as',type:'getal',hint:`Het grootste getal is ${a*a}. De halve lange as is de wortel daarvan. De hele as is twee keer zo lang.`,velden:[{l:'lange as',a:2*a}],diag:[[a,'Dit is de halve as. Neem het dubbele.'],[a*a,'Neem eerst de wortel, dan het dubbele.']],tip:`2 · √${a*a}`,uit:`2a = ${2*a}`},{t:'De afstand PF₂',type:'getal',hint:`Samen zijn de twee afstanden even lang als de lange as.`,velden:[{l:'PF₂',a:2*a-d}],diag:[[a-d,'Gebruik de hele lange as, niet de halve.']],tip:`${2*a} − ${nl(d)}`,uit:`PF₂ = ${2*a} − ${nl(d)} = ${nl(2*a-d)}`}],res:`PF₂ = ${nl(2*a-d)}`};}
+  let a,b;do{[a,b]=Math.random()<.4?hussel(kies([[5,4],[5,3],[10,6],[10,8],[13,12],[13,5]])):[rnd(1,8),rnd(1,8)];}while(a===b);const A=a*a,B=b*b,k=Math.abs(A-B),c=Math.sqrt(k),x=a>b,F=x?[c,0]:[0,c];
+  return {tag:'brandpunten',ask:`Een ellips heeft vergelijking ${ellV(A,B)}.`,big:'Bereken de brandpunten. Rond af op één decimaal.',cap:['Brandpunten','c² = groot getal − klein getal. De brandpunten liggen op de lange as.'],scene:fa=>ellB(a,b,K=>fa>=3?F_(K,F,'F₁',x?{}:{dx:26,dy:7})+F_(K,maal(-1,F),'F₂',x?{}:{dx:26,dy:7}):''),
+    steps:[{t:'Bereken c²',tussen:true,type:'getal',hint:`Trek het kleine getal van het grote af. Onder x² staat ${A}, onder y² staat ${B}.`,velden:[{l:'c²',a:k}],diag:[[A+B,'Optellen hoort bij een hyperbool. Trek bij een ellips af.']],tip:`${Math.max(A,B)} − ${Math.min(A,B)}`,uit:`c² = ${k}`},
+      {t:'Bereken c',type:'getal',hint:`c is de afstand van het middelpunt tot een brandpunt. c² is ${Math.max(A,B)} − ${Math.min(A,B)}.`,velden:[{l:'c',a:c,tol:TOL,toon:rondaf(c)}],diag:[[k,'Dit is c². Neem nog de wortel.'],[Math.sqrt(A+B),'Trek af in plaats van optellen.',TOL],[Math.max(a,b)-Math.min(a,b),'Trek de kwadraten van elkaar af, niet a en b zelf.']],tip:`√${k}`,uit:`c = ${wortel(k)}`},
+      {t:'Waar liggen de brandpunten?',type:'keuze',hint:'De brandpunten liggen altijd op de lange as.',opts:[{t:'op de x-as',ok:x,f:'Onder y² staat het grootste getal. De ellips is hoger dan breed.'},{t:'op de y-as',ok:!x,f:'Onder x² staat het grootste getal. De ellips is breder dan hoog.'}],uit:`F₁ ≈ ${ka(F)} en F₂ ≈ ${ka(maal(-1,F))}`}],res:`${ka(F)} en ${ka(maal(-1,F))}`};
+}
+/* ---------- 5. Vergelijking opstellen ---------- */
+function vOpstel(){
+  const st=Math.random()<.4,H=Math.random()<.45;let a,c;do{a=rnd(2,8);c=rnd(1,10);}while(H?c<=a:c>=a);const T=st?[0,a]:[a,0],F=st?[0,c]:[c,0],k=Math.abs(a*a-c*c);
+  if(H){const goed=hypV(a*a,k,st);return {tag:'hyperbool opstellen',ask:`Een hyperbool heeft middelpunt O, top T${kt(T)} en brandpunt F${kt(F)}.`,big:'Stel de vergelijking op.',cap:['Hyperbool opstellen','Bij een hyperbool is c² = a² + b².'],scene:fa=>fa>=2?hypB(a,Math.sqrt(k),st,K=>F_(K,F,'F',st?{dx:24,dy:-4}:{})+K.punt(T,'T',st?{dx:22}:{dx:-14})):veld(c+2,K=>F_(K,F,'F',st?{dx:24,dy:-4}:{})+K.punt(T,'T',st?{dx:22}:{dx:-14}),'Een top en een brandpunt'),
+    steps:[{t:'Bereken b²',type:'getal',hint:`a = ${a} en c = ${c}. Bij een hyperbool ligt F verder weg dan T: c² = a² + b².`,velden:[{l:'b²',a:k}],diag:[[a*a+c*c,'c² is de som. Trek dus af om b² te vinden.']],tip:`${c}² − ${a}²`,uit:`b² = ${c*c} − ${a*a} = ${k}`},{t:'De vergelijking',type:'keuze',hint:`De top ligt op de ${st?'y':'x'}-as. Die letter krijgt de plus, met a² eronder.`,opts:optel(goed,[hypV(k,a*a,st),'De getallen zijn omgewisseld. a² hoort bij de plus.'],[hypV(a*a,k,!st),`De top ligt op de ${st?'y':'x'}-as. Die letter krijgt de plus.`],[st?ellV(k,a*a):ellV(a*a,k),'Met een plus is het een ellips.']),uit:goed}],res:goed};}
+  const goed=st?ellV(k,a*a):ellV(a*a,k);return {tag:'ellips opstellen',ask:`Een ellips heeft middelpunt O, top T${kt(T)} op de lange as en brandpunt F${kt(F)}.`,big:'Stel de vergelijking op.',cap:['Ellips opstellen','Bij een ellips is c² = a² − b².'],scene:fa=>fa>=2?ellB(st?Math.sqrt(k):a,st?a:Math.sqrt(k),K=>F_(K,F,'F',st?{dx:24,dy:7}:{})+K.punt(T,'T',st?{dx:20,dy:-8}:{dx:16})):veld(a+2,K=>F_(K,F,'F',st?{dx:24,dy:7}:{})+K.punt(T,'T',st?{dx:20,dy:-8}:{dx:16}),'Een top en een brandpunt'),
+    steps:[{t:'Bereken b²',type:'getal',hint:`a = ${a} en c = ${c}. Bij een ellips ligt F tussen O en T: b² = a² − c².`,velden:[{l:'b²',a:k}],diag:[[a*a+c*c,'Trek af. De korte as is korter dan de lange.']],tip:`${a}² − ${c}²`,uit:`b² = ${a*a} − ${c*c} = ${k}`},{t:'De vergelijking',type:'keuze',hint:`De lange as loopt langs de ${st?'y':'x'}-as. Zet a² onder die letter.`,opts:optel(goed,[st?ellV(a*a,k):ellV(k,a*a),`De getallen zijn omgewisseld. T ligt op de ${st?'y':'x'}-as.`],[st?ellV(k,a):ellV(a,k),'Onder de letter staat het kwadraat van a.'],[hypV(a*a,k,st),'Met een min is het een hyperbool.']),uit:goed}],res:goed};
+}
+/* ---------- 6. Hyperbool ---------- */
+function vHyper(){
+  const a=rnd(1,7),b=rnd(1,7),st=Math.random()<.5,A=a*a,B=b*b,c=Math.hypot(a,b),h=st?a/b:b/a,T=st?[0,a]:[a,0];
+  return {tag:'toppen, asymptoten en brandpunten',ask:`Een hyperbool heeft vergelijking ${hypV(A,B,st)}.`,big:'Bereken de toppen, de helling van de asymptoten en c.',cap:['Hyperbool','De letter met de plus wijst de as met de toppen aan. c² = a² + b².'],scene:fa=>fa>=2?hypB(a,b,st,K=>K.vorm(st?[[-b,-a],[b,-a],[b,a],[-b,a]]:[[-a,-b],[a,-b],[a,b],[-a,b]],'m-hulp')+K.punt(T,'T',{dx:st?20:-14})+(fa>=3?F_(K,st?[0,c]:[c,0],'F',st?{dx:24}:{}):'')):leeg(),
+    steps:[{t:'Waar ligt een top?',type:'keuze',hint:`De letter met de plus is ${st?'y':'x'}. Neem de wortel van het getal eronder.`,opts:optel(kt(T),[kt([T[1],T[0]]),`De plus staat bij ${st?'y²':'x²'}. De toppen liggen dus op de ${st?'y':'x'}-as.`],[kt(st?[b,0]:[0,b]),'Dit getal hoort bij de min. Daar zijn geen toppen.'],[kt(st?[0,A]:[A,0]),'Neem nog de wortel.']),uit:`De toppen zijn ${kt(T)} en ${kt(maal(-1,T))}.`},
+      {t:'De helling van de asymptoten',type:'getal',hint:`Teken een rechthoek: ${st?b:a} naar opzij en ${st?a:b} omhoog. De asymptoot is de diagonaal. Rond af op twee decimalen en geef het positieve getal.`,velden:[{l:'helling',a:h,tol:.011,toon:nl(r2(h))}],diag:[[1/h,'Omhoog gedeeld door opzij, niet andersom.',.011],[h*h,'Neem de wortels, niet de kwadraten.',.011]],tip:`${st?a:b} : ${st?b:a}`,uit:`helling ${st?a:b} : ${st?b:a} ${is2(h)}, en ook −${nl(r2(h))}`},
+      {t:'De afstand c tot een brandpunt',type:'getal',hint:`c² = ${A} + ${B}. Rond af op één decimaal.`,velden:[{l:'c',a:c,tol:TOL,toon:rondaf(c)}],diag:[[A+B,'Dit is c². Neem nog de wortel.'],[Math.sqrt(Math.abs(A-B)),'Aftrekken hoort bij een ellips. Tel bij een hyperbool op.',TOL],[a+b,'Tel de kwadraten op en neem dan de wortel.']],tip:`√(${A} + ${B})`,uit:`c = ${wortel(A+B)}`}],res:`top ${kt(T)}, helling ${nl(r2(h))}, c ≈ ${rondaf(c)}`};
+}
+/* ---------- 7. Excentriciteit ---------- */
+const BANEN=[['Een komeet',18,.95],['Een komeet',12,.9],['Een ruimtesonde',2,.4],['Een ruimtesonde',3,.6],['Een dwergplaneet',40,.25],['Een dwergplaneet',68,.45],['Een planetoïde',2.5,.2],['Een planetoïde',3,.1],['Een komeet',4,.65],['Een komeet',6,.7]];
+function vExc(){
+  if(Math.random()<.4){const [n,a,e]=kies(BANEN),ver=Math.random()<.5,c=a*e,d=ver?a+c:a-c,s=5/a,b=5*Math.sqrt(1-e*e);
+    return {tag:'baan om de zon',ask:`${n} draait in een ellips om de zon. De zon staat in een brandpunt. De halve lange as is ${nl(a)} AE en de excentriciteit is ${nl(e)}.`,big:`Hoe ${ver?'groot is de grootste':'klein is de kleinste'} afstand tot de zon? Rond af op één decimaal.`,cap:['Excentriciteit','e = c/a. AE is de afstand van de aarde tot de zon.'],scene:fa=>meetvlak({x0:-5.6,x1:5.6,y0:-5.2,y1:5.2},K=>K.lijn([-5,0],[5,0],'m-hulp')+ELL(K,5,b)+F_(K,[c*s,0],'zon',{r:11})+K.punt([ver?-5:5,0],'')+(fa>=1?K.lijn([ver?-5:5,0],[c*s,0],'m-lijn2'):''),{alt:'Ellipsbaan met de zon in een brandpunt'}),
+      steps:[{t:'Bereken c',type:'getal',hint:'e = c/a, dus c = a · e. c is de afstand van het midden van de baan tot de zon.',velden:[{l:'c',a:c,tol:.011}],diag:[[a/e,'Vermenigvuldig in plaats van delen.',.02]],tip:`${nl(a)} · ${nl(e)}`,uit:`c = ${nl(a)} · ${nl(e)} = ${nl(+c.toFixed(3))}`},{t:'De afstand',type:'getal',hint:ver?'Het verste punt ligt aan de andere kant: a + c.':'Het dichtste punt ligt aan de kant van de zon: a − c.',velden:[{l:'afstand (AE)',a:d,tol:TOL,toon:rondaf(d)}],diag:[[ver?a-c:a+c,ver?'Dit is de kleinste afstand.':'Dit is de grootste afstand.',TOL]],tip:`${nl(a)} ${ver?'+':'−'} ${nl(+c.toFixed(3))}`,uit:`${nl(a)} ${ver?'+':'−'} ${nl(+c.toFixed(3))} = ${nl(+d.toFixed(3))} AE`}],res:`ongeveer ${rondaf(d)} AE`};}
+  const H=Math.random()<.4;let a,b;do{a=rnd(2,8);b=rnd(1,8);}while(!H&&b>=a);const k=H?a*a+b*b:a*a-b*b,c=Math.sqrt(k),e=c/a,st=Math.random()<.4,V_=H?hypV(a*a,b*b,st):st?ellV(b*b,a*a):ellV(a*a,b*b);
+  return {tag:'excentriciteit',ask:`Een ${H?'hyperbool':'ellips'} heeft vergelijking ${V_}.`,big:'Bereken de excentriciteit e. Rond af op twee decimalen.',cap:['Excentriciteit','e = c/a. Ellips: tussen 0 en 1. Parabool: 1. Hyperbool: groter dan 1.'],scene:fa=>H?hypB(a,b,st,K=>fa?F_(K,st?[0,c]:[c,0],'F',st?{dx:24}:{}):''):ellB(st?b:a,st?a:b,K=>fa?F_(K,st?[0,c]:[c,0],'F',st?{dx:24}:{}):''),
+    steps:[{t:'Bereken c²',type:'getal',hint:H?`Bij een hyperbool tel je op: ${a*a} + ${b*b}.`:`Bij een ellips trek je af: ${a*a} − ${b*b}.`,velden:[{l:'c²',a:k}],diag:[[H?Math.abs(a*a-b*b):a*a+b*b,H?'Tel bij een hyperbool op.':'Trek bij een ellips af.']],tip:H?`${a*a} + ${b*b}`:`${a*a} − ${b*b}`,uit:`c² = ${k}`},{t:'Bereken e',type:'getal',hint:H?`a hoort bij de term met de plus: a = ${a}. Deel c door a.`:`a is de halve lange as: a = ${a}. Deel c door a.`,velden:[{l:'e',a:e,tol:.011,toon:nl(r2(e))}],diag:[[k/a,'Neem eerst de wortel van c².',.011],[a/c,'Deel c door a, niet andersom.',.011],[c,'Dit is c. Deel nog door a.',.02]],tip:`√${k} : ${a}`,uit:`e = √${k} : ${a} ≈ ${nl(r2(e))}`}],res:`e ≈ ${nl(r2(e))}`};
+}
+/* ---------- 8. Verschoven ---------- */
+function vVerschoven(){
+  const nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x;},M=[nz(-5,5),nz(-5,5)];
+  if(Math.random()<.5){let a,b;do{a=rnd(1,6);b=rnd(1,6);}while(a===b);const V_=ellV(a*a,b*b,M),x=a>b,T=plus(M,x?[a,0]:[0,b]);
+    return {tag:'verschoven ellips',ask:`Een ellips heeft vergelijking ${V_}.`,big:`Bereken het middelpunt en de ${x?'meest rechtse':'hoogste'} top.`,cap:['Verschoven ellips','(x − 3)² betekent: 3 naar rechts. (y + 2)² betekent: 2 omlaag.'],scene:fa=>fa?veld(Math.max(a,b)+2,K=>ELL(K,a,b,M)+K.punt(M,'M',{dy:26})+(fa>=2?K.punt(T,'T',{c:'m-pt2'}):''),'Verschoven ellips',M):leeg(),
+      steps:[{t:'Het middelpunt',type:'getal',hint:'Kijk waar de haakjes 0 worden.',velden:[{l:'x van M',a:M[0]},{l:'y van M',a:M[1]}],diagFn:w=>w[0]===-M[0]||w[1]===-M[1]?'Let op het teken: (x − 3)² is 0 bij x = 3.':'',tip:`${kwad('x',M[0])} = 0 en ${kwad('y',M[1])} = 0`,uit:`M${kt(M)}`},{t:`De ${x?'meest rechtse':'hoogste'} top`,type:'getal',hint:`Ga vanaf M ${x?`√${a*a} naar rechts`:`√${b*b} omhoog`}.`,velden:[{l:'x',a:T[0]},{l:'y',a:T[1]}],diagFn:w=>w[x?0:1]===M[x?0:1]+(x?a*a:b*b)?'Neem nog de wortel.':w[x?0:1]===(x?a:b)?'Tel vanaf het middelpunt, niet vanaf O.':'',tip:x?`${nl(M[0])} + ${a}`:`${nl(M[1])} + ${b}`,uit:`T${kt(T)}`}],res:`M${kt(M)}, top ${kt(T)}`};}
+  const p=nz(-3,3),q=4*p,[m,n]=M,k=n*n+q*m,F=[m+p,n],goed=`${kwad('y',n)} = ${nl(q)}(x ${m>0?'−':'+'} ${Math.abs(m)})`;
+  return {tag:'kwadraat afsplitsen',ask:`Een parabool heeft vergelijking y²${term(-2*n,'y')}${term(-q,'x')}${k?term(k,''):''} = 0.`,big:'Bereken de top en het brandpunt.',cap:['Verschoven parabool','Maak van y² en y samen één kwadraat. Zet de rest rechts.'],scene:fa=>fa?parB(q,false,K=>K.punt(M,'T',{dx:p>0?-18:18})+(fa>=2?F_(K,F):''),{T:M,rl:fa>=2}):leeg(),
+    steps:[{t:'Kies de vergelijking met haakjes',type:'keuze',hint:`y²${term(-2*n,'y')} hoort bij ${kwad('y',n)}. Daardoor komt er links ${n*n} bij, dus rechts ook.`,opts:optel(goed,[`${kwad('y',-n)} = ${nl(q)}(x ${m>0?'−':'+'} ${Math.abs(m)})`,'Werk het kwadraat uit: de term met y heeft dan het verkeerde teken.'],[`${kwad('y',n)} = ${nl(q)}(x ${m>0?'+':'−'} ${Math.abs(m)})`,'Controleer het losse getal door de haakjes weg te werken.'],[`${kwad('y',n)} = ${nl(-q)}(x ${m>0?'−':'+'} ${Math.abs(m)})`,'Let op het teken als je de term met x naar rechts brengt.']),uit:`${goed}. De top is ${kt(M)}.`},
+      {t:'Het brandpunt',type:'getal',hint:`4p = ${nl(q)}. Ga vanaf de top p opzij.`,velden:[{l:'x van F',a:F[0]},{l:'y van F',a:F[1]}],diagFn:w=>w[0]===m+q?'Deel nog door 4.':w[0]===m-p?'Je ging de verkeerde kant op.':w[0]===p?'Tel vanaf de top, niet vanaf O.':'',tip:`${nl(m)} + ${hk(p)}`,uit:`F${kt(F)}`}],res:`top ${kt(M)}, F${kt(F)}`};
+}
+/* ---------- 9. Parametervoorstelling ---------- */
+const plusM=(t,m)=>m?`${nl(m)} + ${t}`:t,keerT=(k,f)=>k===1?`${f} t`:`${k} ${f} t`,parT=(a,b,M=O)=>`x = ${plusM(keerT(a,'cos'),M[0])} en y = ${plusM(keerT(b,'sin'),M[1])}`;
+const tweeC=(a,b,t,fa=1)=>veld(Math.max(a,b)+1.4,K=>K.cirkel(O,a,'m-ring')+K.cirkel(O,b,'m-ring')+ELL(K,a,b)+(fa?K.lijn(O,pool(Math.max(a,b),t),'m-hulp')+K.lijn([a*cos(t),0],pool(a,t),'m-hulp')+K.lijn([0,b*sin(t)],pool(b,t),'m-hulp')+K.lijn([a*cos(t),b*sin(t)],pool(b,t),'m-hulp')+K.punt(pool(a,t),'',{r:5})+K.punt(pool(b,t),'',{r:5})+K.punt([a*cos(t),b*sin(t)],'P',{c:'m-pt2',dx:20,dy:6}):''),'Ellips met twee hulpcirkels');
+function vParam(){
+  const s=rnd(0,3);let a,b;do{a=rnd(1,8);b=rnd(1,8);}while(a===b);
+  if(s===0){const t=kies([20,30,45,60,70,120,135,150,210,240,300,330]),M=Math.random()<.5?O:[rnd(-3,3),rnd(-3,3)],P=[M[0]+a*cos(t),M[1]+b*sin(t)];
+    return {tag:'punt bij een t',ask:`${parT(a,b,M)}`,big:`Bereken het punt bij t = ${t}°. Rond af op één decimaal.`,cap:['Parametervoorstelling','Elke t geeft één punt van de kromme.'],scene:fa=>veld(Math.max(a,b)+1.5,K=>ELL(K,a,b,M)+(fa?K.punt(P,'P',{c:'m-pt2'}):''),'Ellips met een punt',M),steps:[{t:'Vul t in',type:'getal',hint:`Vul t = ${t}° in bij x en bij y. Zet je rekenmachine op graden.`,velden:[{l:'x',a:P[0],tol:TOL,toon:rondaf(P[0])},{l:'y',a:P[1],tol:TOL,toon:rondaf(P[1])}],diagFn:w=>Math.abs(w[0]-M[0]-a*Math.cos(t))<TOL?'Staat je rekenmachine op graden?':Math.abs(w[0]-M[0]-a*sin(t))<TOL&&Math.abs(w[1]-M[1]-b*cos(t))<TOL?'Je hebt sinus en cosinus verwisseld.':'',tip:`${plusM(`${a} · cos ${t}°`,M[0])} en ${plusM(`${b} · sin ${t}°`,M[1])}`,uit:`P ≈ ${ka(P)}`}],res:`P ≈ ${ka(P)}`};}
+  if(s===1)return {tag:'t wegwerken',ask:parT(a,b),big:'Welke vergelijking hoort bij deze kromme?',cap:['t wegwerken','Gebruik cos² t + sin² t = 1.'],scene:fa=>fa>=2?tweeC(a,b,50):leeg(),steps:[{t:'Maak cos t en sin t vrij',tussen:true,type:'keuze',hint:'Deel bij x en bij y door het getal ervoor.',opts:optel(`cos t = ${deel('x',a)} en sin t = ${deel('y',b)}`,[`cos t = ${deel('x',b)} en sin t = ${deel('y',a)}`,'De getallen zijn omgewisseld.'],[`cos t = ${a===1?'x':a+'x'} en sin t = ${b===1?'y':b+'y'}`,'Deel, niet vermenigvuldigen.']),uit:`cos t = ${deel('x',a)} en sin t = ${deel('y',b)}`},{t:'De vergelijking',type:'keuze',hint:`Neem de kwadraten van x : ${a} en y : ${b}. Samen zijn ze 1.`,opts:optel(ellV(a*a,b*b),[ellV(b*b,a*a),'De getallen zijn omgewisseld. Het getal bij x hoort onder x².'],[ellV(a,b),'Neem ook het kwadraat van de getallen.'],[hypV(a*a,b*b),'Bij cosinus en sinus hoort een plus.']),uit:ellV(a*a,b*b)}],res:ellV(a*a,b*b)};
+  if(s===2){const p=rnd(1,5),k=nzP(),P=[p*k*k,2*p*k];return {tag:'parabool met een parameter',ask:`x = ${term(p,'t²',true)} en y = ${2*p}t`,big:`Bereken het punt bij t = ${nl(k)}, en maak de vergelijking af: y² = … · x`,cap:['Parabool met een parameter','x = pt² en y = 2pt horen bij y² = 4px.'],scene:fa=>parB(4*p,false,K=>fa?K.punt(P,'P',{c:'m-pt2'}):'',{rl:false,m:Math.max(P[0],Math.abs(P[1]))+2}),steps:[{t:'Het punt',type:'getal',hint:`Vul t = ${nl(k)} in. Doe eerst het kwadraat, dan keer ${p}.`,velden:[{l:'x',a:P[0]},{l:'y',a:P[1]}],diagFn:w=>w[0]===(p*k)**2&&p>1?`Alleen t staat in het kwadraat, niet ${p}.`:w[0]===-P[0]?'Een kwadraat is nooit negatief.':'',tip:`${p} · ${hk(k)}² en ${2*p} · ${hk(k)}`,uit:`P${kt(P)}`},{t:'Het getal voor x',type:'getal',hint:`y² = (${2*p}t)² = ${4*p*p}t². Hoeveel keer x = ${term(p,'t²',true)} is dat?`,velden:[{l:'getal',a:4*p}],diag:[[4*p*p,`Dit is het getal voor t². Deel nog door ${p}.`],[2*p,'Neem het kwadraat van y.']],tip:`${4*p*p} : ${p}`,uit:`y² = ${4*p}x`}],res:`P${kt(P)}, y² = ${4*p}x`};}
+  const M=[rnd(-4,4)||2,rnd(-4,4)||-3];return {tag:'parametervoorstelling opstellen',ask:`Een ellips heeft vergelijking ${ellV(a*a,b*b,M)}.`,big:'Welke parametervoorstelling hoort daarbij?',cap:['Parametervoorstelling opstellen','Middelpunt plus halve as keer cosinus of sinus.'],scene:fa=>fa?veld(Math.max(a,b)+2,K=>ELL(K,a,b,M)+K.punt(M,'M',{dy:26}),'Verschoven ellips',M):leeg(),steps:[{t:'Kies de parametervoorstelling',type:'keuze',hint:`Zoek eerst het middelpunt. Neem dan √${a*a} en √${b*b}.`,opts:optel(parT(a,b,M),[parT(a,b,maal(-1,M)),'De tekens van het middelpunt zijn verkeerd.'],[parT(b,a,M),'De halve breedte en hoogte zijn omgewisseld.'],[parT(a*a,b*b,M),'Neem de wortels van de getallen.']),uit:parT(a,b,M)}],res:parT(a,b,M)};
+}
+const nzP=()=>kies([-3,-2,-1,1,2,3]);
+/* ---------- 10. Raaklijn ---------- */
+function vRaakK(){
+  if(Math.random()<.4){const q=kies([2,4,6,8,10,12]),L=[];for(let y=-12;y<=12;y++)if(y&&Number.isInteger(y*y/q)&&y*y/q<=18)L.push(y);const y=kies(L),x=y*y/q,h=q/2/y,P=[x,y];
+    return {tag:'raaklijn aan een parabool',ask:`Punt P${kt(P)} ligt op de parabool y² = ${q}x.`,big:'Bereken de helling van de raaklijn in P. Rond af op twee decimalen.',cap:['Raaklijn aan een parabool','Vervang y² door y₀ · y en x door ½(x₀ + x).'],scene:fa=>parB(q,false,K=>(fa>=2?LIJN(K,P,[1,h],'m-kromme2'):'')+K.punt(P,'P'),{rl:false,m:Math.max(x,Math.abs(y))+2}),
+      steps:[{t:'Kies de raaklijn',type:'keuze',hint:`y² wordt ${nl(y)} · y. En ${q}x wordt ${q/2} · (x + ${x}).`,opts:optel(`${term(y,'y',true)} = ${term(q/2,'',true)}(x + ${x})`,[`${term(y,'y',true)} = ${q}(x + ${x})`,`Neem de helft van ${q}.`],[`${term(y,'y',true)} = ${q/2}(x − ${x})`,'Er komt een plus: het gaat om het gemiddelde van x₀ en x.'],[`${term(x,'y',true)} = ${q/2}(x + ${nl(y)})`,'De coördinaten zijn omgewisseld.']),uit:`${term(y,'y',true)} = ${q/2}(x + ${x})`},{t:'De helling',type:'getal',hint:`Deel ${q/2} door het getal voor y.`,velden:[{l:'helling',a:h,tol:.011,toon:nl(r2(h))}],diag:[[1/h,'Deel door het getal voor y, niet andersom.',.011],[-h,'Let op het teken.',.011],[2*h,'Neem de helft van het getal voor x.',.011]],tip:`${q/2} : ${hk(y)}`,uit:`helling = ${q/2} : ${hk(y)} ${is2(h)}`}],res:`helling ${is2(h)}`};}
+  // x₀²/A + y₀²/B = 1 met gehele getallen: het eerste deel is 1/n
+  let x,y,n,A,B;do{n=rnd(2,5);x=nzP();y=kies([-4,-3,-2,-1,1,2,3,4]);A=n*x*x;B=n*y*y/(n-1);}while(!Number.isInteger(B)||A===B||A>60||B>60);const P=[x,y],h=-(x*B)/(y*A),stuk=(l,c,N)=>{const g=ggd(Math.abs(c),N),c2=c/g,n2=N/g;return n2===1?term(c2,l,true):`${term(c2,l,true)}/${n2}`;},lijnT=(X,Y,A2,B2)=>`${stuk('x',X,A2)} ${Y<0?'−':'+'} ${stuk('y',Math.abs(Y),B2)} = 1`;
+  return {tag:'raaklijn aan een ellips',ask:`Punt P${kt(P)} ligt op de ellips ${ellV(A,B)}.`,big:'Bereken de helling van de raaklijn in P. Rond af op twee decimalen.',cap:['Raaklijn aan een ellips','Vervang x² door x₀ · x en y² door y₀ · y.'],scene:fa=>ellB(Math.sqrt(A),Math.sqrt(B),K=>(fa>=2?LIJN(K,P,[1,h],'m-kromme2'):'')+K.punt(P,'P',{dx:Math.sign(x)*16,dy:y>0?-10:24}),'Ellips met punt P'),
+    steps:[{t:'Kies de raaklijn',type:'keuze',hint:`x² wordt ${nl(x)} · x en y² wordt ${nl(y)} · y. De getallen eronder blijven. Vereenvoudig de breuken.`,opts:optel(lijnT(x,y,A,B),[lijnT(y,x,A,B),'De coördinaten van P zijn omgewisseld.'],[lijnT(x,-y,A,B),'Let op het teken van y₀.'],[lijnT(x,y,B,A),'Het getal onder x² blijft bij x.']),uit:lijnT(x,y,A,B)},
+      {t:'De helling',type:'getal',hint:'Maak y vrij. Of gebruik: helling = − (x₀ · getal onder y²) : (y₀ · getal onder x²).',velden:[{l:'helling',a:h,tol:.011,toon:nl(r2(h))}],diag:[[-h,'Het teken klopt niet. Breng de term met x naar rechts.',.011],[1/h,'Deel door het getal voor y, niet andersom.',.011]],tip:`−(${hk(x)} · ${B}) : (${hk(y)} · ${A})`,uit:`helling = ${nl(-x*B)} : ${hk(y*A)} ${is2(h)}`}],res:`helling ${is2(h)}`};
+}
+/* ---------- 11. Snijden met een lijn ---------- */
+const SNIJ=(()=>{const L=[];for(let u=-12;u<=16;u++)for(let w=u+1;w<=20;w++){const q=u+w;if(u&&w&&q>=1&&q<=16&&Number.isInteger(u*w/q)&&Math.abs(u*w/q)<=12&&Math.max(u*u,w*w)/q<=25)L.push([u,w,q,-u*w/q]);}return L;})();
+function vSnij(){
+  const lijnT=c=>`y = x${c?term(-c,''):''}`;
+  if(Math.random()<.4){const s=rnd(0,2);let q,c;do{q=2*rnd(1,6);c=s===1?-q/4:rnd(-8,6);}while(!Number.isInteger(c)||Math.sign(q*q+4*q*c)!==[-1,0,1][s]);const D=q*q+4*q*c,m=Math.max(8,Math.abs(c)+4,q);
+    return {tag:'hoeveel punten?',ask:`Parabool: y² = ${q}x. Lijn: ${lijnT(c)}.`,big:'Hoeveel gemeenschappelijke punten zijn er?',cap:['Discriminant','D > 0: twee punten. D = 0: raken. D < 0: geen punten.'],scene:fa=>fa>=2?parB(q,false,K=>LIJN(K,[c,0],[1,1],'m-kromme2'),{rl:false,m}):leeg(),steps:[{t:'De discriminant',type:'getal',hint:`Uit de lijn volgt x = y${c?term(c,''):''}. Invullen geeft y²${term(-q,'y')}${c?term(-q*c,''):''} = 0. Bereken D = b² − 4ac.`,velden:[{l:'D',a:D}],diag:[[q*q-4*q*c,'Let op het teken van het losse getal.']],tip:`(${nl(-q)})² − 4 · 1 · ${hk(-q*c)}`,uit:`D = ${D<0?'':''}${nl(D)}`},{t:'Het aantal punten',type:'keuze',hint:'Kijk of D positief, nul of negatief is.',opts:['geen','één: de lijn raakt de parabool','twee'].map((t,i)=>({t,ok:i===s,f:`D is ${D>0?'positief':D<0?'negatief':'nul'}.`})),uit:`D is ${D>0?'positief: twee punten':D<0?'negatief: geen punten':'nul: de lijn raakt'}.`}],res:['geen punten','de lijn raakt de parabool','twee punten'][s]};}
+  const [u,w,q,c]=kies(SNIJ),X=[u*u/q,w*w/q],goed=`y²${term(-q,'y')}${c?term(-q*c,''):''} = 0`;
+  return {tag:'snijpunten berekenen',ask:`Parabool: y² = ${q}x. Lijn: ${lijnT(c)}.`,big:'Bereken de snijpunten.',cap:['Snijpunten','Schrijf x met behulp van y. Vul dat in de parabool in.'],scene:fa=>fa>=2?parB(q,false,K=>LIJN(K,[c,0],[1,1],'m-kromme2')+(fa>=3?[0,1].map(i=>K.punt([X[i],[u,w][i]],'',{c:'m-pt2'})).join(''):''),{rl:false,m:Math.max(...X,Math.abs(u),Math.abs(w))+2}):leeg(),
+    steps:[{t:'Welke vergelijking krijg je?',tussen:true,type:'keuze',hint:`x = y${c?term(c,''):''}. Vul dat in bij y² = ${q}x en maak rechts 0.`,opts:optel(goed,[`y²${term(q,'y')}${c?term(q*c,''):''} = 0`,'Breng de termen naar links: hun teken draait om.'],[`y²${term(-q,'y')}${c?term(q*c,''):term(-q,'')} = 0`,`Vermenigvuldig ook het losse getal met ${q}.`],[`y² − y${term(-q*c||q,'')} = 0`,`Vermenigvuldig ook y met ${q}.`]),uit:goed},
+      {t:'Los op naar y',type:'getal',hint:`Vul x = y${c?term(c,''):''} in bij de parabool. Je krijgt y²${term(-q,'y')}${c?term(-q*c,''):''} = 0. Ontbind in factoren of gebruik de abc-formule.`,velden:[{l:'kleinste y',a:u},{l:'grootste y',a:w}],diagFn:v=>v[0]===w&&v[1]===u?'Goede getallen. Zet de kleinste eerst.':v[0]===-w&&v[1]===-u?'De tekens zijn omgekeerd.':'',tip:`twee getallen met som ${q} en product ${nl(-q*c)}`,uit:`y = ${nl(u)} of y = ${nl(w)}`},
+      {t:'Bereken x',type:'getal',hint:`Gebruik de lijn: x = y${c?term(c,''):''}.`,velden:[{l:`x bij y = ${nl(u)}`,a:X[0]},{l:`x bij y = ${nl(w)}`,a:X[1]}],tip:`${nl(u)} + ${hk(c)} en ${nl(w)} + ${hk(c)}`,uit:`${kt([X[0],u])} en ${kt([X[1],w])}`}],res:`${kt([X[0],u])} en ${kt([X[1],w])}`};
+}
+
+/* ---------- Leerpad ---------- */
+const LEVELS=[
+  {id:1,title:'Herkennen',ex:'x² + 4y² = 36',desc:'Zie aan de vergelijking welke kromme het is.',maak:vHerken},
+  {id:2,title:'Parabool',ex:'y² = 4px',desc:'Werk met het brandpunt en de richtlijn.',maak:vParabool},
+  {id:3,title:'Ellips',ex:'x²/25 + y²/9 = 1',desc:'Lees af hoe breed en hoe hoog een ellips is.',maak:vEllips},
+  {id:4,title:'Brandpunten',ex:'c² = a² − b²',desc:'Bereken de brandpunten van een ellips.',maak:vBrand},
+  {id:5,title:'Hyperbool',ex:'x²/9 − y²/16 = 1',desc:'Bereken toppen, asymptoten en brandpunten.',maak:vHyper},
+  {id:6,title:'Vergelijking opstellen',ex:'van top en brandpunt',desc:'Maak de vergelijking van een ellips of hyperbool.',maak:vOpstel},
+  {id:7,title:'Excentriciteit',ex:'e = c/a',desc:'Bereken hoe plat een kromme is, ook bij een komeet.',maak:vExc},
+  {id:8,title:'Verschoven krommen',ex:'(x − 3)²/16 + (y + 1)²/4 = 1',desc:'Vind het middelpunt of de top.',maak:vVerschoven},
+  {id:9,title:'Parametervoorstelling',ex:'x = 5 cos t en y = 3 sin t',desc:'Reken met een kromme die van t afhangt.',maak:vParam},
+  {id:10,title:'Raaklijn',ex:'x₀x/a² + y₀y/b² = 1',desc:'Bereken de helling van een raaklijn.',maak:vRaakK},
+  {id:11,title:'Snijden met een lijn',ex:'twee punten, raken of niets',desc:'Bereken snijpunten en gebruik de discriminant.',maak:vSnij},
+  {id:12,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHerken,vParabool,vEllips,vBrand,vHyper,vOpstel,vExc,vVerschoven,vParam,vRaakK,vSnij])()}];
+const startBeeld=()=>kegelB(.55);
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({soort:'kegel',m:.5,a:5,b:3,ha:3,hb:2,p:1.5,te:50,th:40,tp:4},lees('vrij',{}));
+const PROEF={kegel:['Snij de kegel','Zet het vlak steeds schuiner. Wanneer gaat de ellips over in een andere kromme?'],ellips:['Ellips','Versleep P. Wat gebeurt er met de twee afstanden, en met hun som?'],hyperbool:['Hyperbool','Versleep P. Welk getal blijft gelijk?'],parabool:['Parabool','Versleep P. Vergelijk de afstand tot F met de afstand tot de stippellijn.']};
+if(!PROEF[V.soort])V.soort='kegel';
+function renderVrij(){
+  const S={kegel:()=>schuif('m','schuinte',0,2,.1,V.m),ellips:()=>schuif('a','halve breedte',1,7,.5,V.a)+schuif('b','halve hoogte',1,7,.5,V.b),hyperbool:()=>schuif('ha','a',1,5,.5,V.ha)+schuif('hb','b',1,5,.5,V.hb),parabool:()=>schuif('p','p',.5,3,.5,V.p)};
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Schuif aan de getallen. Sleep daarna punt P over de kromme, of kies P en gebruik de pijltjes. De tabel rekent mee.</p>',PROEF[V.soort][1])}
+    <div class="pick"><h3>Kies een proef</h3><span class="seg" role="group" aria-label="Proef">${Object.entries(PROEF).map(([k,[t]])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</span></div>
+    ${S[V.soort]()}<p class="formule" id="vform" aria-live="polite"></p><table class="telling vtab"><tbody id="vtab"></tbody></table><p id="vzin"></p></section>`;
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();$(`[data-soort="${V.soort}"]`).focus();});
+  for(const k of ['m','a','b','ha','hb','p'])if($('#s_'+k))$('#s_'+k).oninput=e=>{V[k]=+e.target.value;$('#o_'+k).textContent=nl(V[k]);vrijBeeld();};
+  // P blijft op de kromme: uit (x, y) volgt de parameter. Met de pijltjes schuift P steeds een stukje door.
+  TK=V.soort==='kegel'?null:{stap:.5,get:()=>pV(),zet:(k,x,y)=>{const o=pV(),dx=x-o[0],dy=y-o[1],toets=Math.abs(Math.abs(dx)+Math.abs(dy)-.5)<.002&&(Math.abs(dx)<.002||Math.abs(dy)<.002);
+    if(V.soort==='ellips')V.te=toets?(V.te+(dx<0||dy>0?5:-5)+360)%360:Math.round((atan2(y/V.b,x/V.a)+360)%360);
+    if(V.soort==='hyperbool')V.th=klem(toets?V.th+(dx>0||dy>0?3:-3):Math.round(atan2(y/V.hb,1)),-70,70);
+    if(V.soort==='parabool')V.tp=klem(toets?V.tp+(dx>0||dy>0?.5:-.5):Math.round(y*2)/2,-7,7);vrijBeeld();}};
+  vrijBeeld();
+}
+const pV=()=>(V.soort==='ellips'?[V.a*cos(V.te),V.b*sin(V.te)]:V.soort==='hyperbool'?[V.ha/cos(V.th),V.hb*tan(V.th)]:[V.tp*V.tp/4/V.p,V.tp]).map(x=>+x.toFixed(3));
+function vrijBeeld(){
+  bewaar('vrij',V);const rij=r=>$('#vtab').innerHTML=r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''),zin=t=>$('#vzin').textContent=t,fm=t=>$('#vform').textContent=t;
+  if(V.soort==='kegel'){const m=V.m,n=naamM(m);toon(kegelB(m));fm(`De snede is een ${n}.`);rij([['schuinte van het vlak',nl(m)],['schuinte van de kegel','1'],['excentriciteit',nl(r2(Math.SQRT2*m/Math.hypot(1,m)))]]);zin(m===0?'Het vlak ligt recht. Elke richting is gelijk: een cirkel.':m<1?'Het vlak is minder schuin dan de kegel. De kromme sluit zich: een ellips.':m===1?'Het vlak is even schuin als de kegel. De kromme sluit zich net niet: een parabool.':'Het vlak is schuiner dan de kegel. Het raakt ook de onderste kegel: een hyperbool met twee takken.');caption('Een kegel doorsnijden','De oranje rand is de kegelsnede.');return;}
+  const P=pV(),g=K=>K.greep('P',P,'Punt P op de kromme')+K.tekst(P,'P',{dy:P[1]<0?34:-20});
+  if(V.soort==='ellips'){const {a,b}=V,x=a>=b,c=Math.sqrt(Math.abs(a*a-b*b)),F=x?[c,0]:[0,c],d=afst(P,F),e=afst(P,maal(-1,F)),L=Math.max(a,b);toon(veld(8,K=>ELL(K,a,b)+K.lijn(P,F,'m-lijn2')+K.lijn(P,maal(-1,F),'m-lijn')+F_(K,F,c?'F₁':'F',x?{}:{dx:26,dy:7})+(c?F_(K,maal(-1,F),'F₂',x?{}:{dx:26,dy:7}):'')+g(K),'Ellips met twee brandpunten'));
+    fm(ellV(r2(a*a),r2(b*b)));rij([['PF₁',nl(r2(d))],['PF₂',nl(r2(e))],['PF₁ + PF₂',nl(r2(d+e))],['lange as (hele)',nl(2*L)],['c',nl(r2(c))],['excentriciteit',nl(r2(c/L))]]);zin(c===0?'De twee brandpunten vallen samen. Je hebt een cirkel.':'De som blijft gelijk, waar je P ook neerzet. Hij is even groot als de lange as.');caption('Ellips','Twee brandpunten, één vaste som.');return;}
+  if(V.soort==='hyperbool'){const {ha:a,hb:b}=V,c=Math.hypot(a,b),d=afst(P,[c,0]),e=afst(P,[-c,0]);toon(veld(12,K=>LIJN(K,O,[a,b])+LIJN(K,O,[-a,b])+HYP(K,a,b)+K.lijn(P,[c,0],'m-lijn2')+K.lijn(P,[-c,0],'m-lijn')+F_(K,[c,0],'F₁')+F_(K,[-c,0],'F₂')+g(K),'Hyperbool met asymptoten en brandpunten'));
+    fm(hypV(r2(a*a),r2(b*b)));rij([['PF₁',nl(r2(d))],['PF₂',nl(r2(e))],['PF₂ − PF₁',nl(r2(e-d))],['afstand tussen de toppen',nl(2*a)],['c',nl(r2(c))],['helling asymptoten',`${nl(r2(b/a))} en ${nl(-r2(b/a))}`]]);zin('Het verschil blijft gelijk. Hoe verder P weggaat, hoe dichter hij bij de stippellijn komt.');caption('Hyperbool','De stippellijnen zijn de asymptoten.');return;}
+  const p=V.p,d=afst(P,[p,0]);toon(veld(9,K=>LIJN(K,[-p,0],[0,1])+PAR(K,4*p)+K.lijn(P,[p,0],'m-lijn2')+K.lijn(P,[-p,P[1]],'m-lijn')+F_(K,[p,0])+g(K),'Parabool met brandpunt en richtlijn',[5,0]));
+  fm(parV(4*p));rij([['afstand PF',nl(r2(d))],['afstand tot de richtlijn',nl(r2(P[0]+p))],['brandpunt',kt([p,0])],['richtlijn',`x = ${nl(-p)}`]]);zin('De twee afstanden zijn steeds gelijk. Dat is precies wat een parabool is.');caption('Parabool','De stippellijn is de richtlijn.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Kegelsneden',s:[
+    {id:'doorsnede',t:'Snij een kegel door',p:'Snij je een kegel recht door, dan zie je een <b>cirkel</b>. Houd je het vlak schuin, dan wordt het een <b>ellips</b>. Is het vlak even schuin als de kegel, dan krijg je een <b>parabool</b>. Nog schuiner geeft een <b>hyperbool</b>. Samen heten ze <b>kegelsneden</b>.',sc:()=>kegelB(.55)},
+    {id:'herkennen',t:'Herken ze aan de vergelijking',p:'Kijk naar x² en y². <b>Maar één kwadraat</b>: parabool. Een <b>verschillend teken</b>: hyperbool. Hetzelfde teken: ellips. Zijn de getallen dan ook gelijk, dan is het een cirkel.',sc:()=>veld(6,K=>ELL(K,5,3)+PAR(K,4,false,O,'m-kromme2')+K.tekst([-3.2,-4.2],'x²/25 + y²/9 = 1',{c:'m-hoektxt'})+K.tekst([3.7,4.6],'y² = 4x',{c:'m-hoektxt2',dx:28}),'Een ellips en een parabool')}]},
+  {n:'Parabool',s:[
+    {id:'parabool-afstand',t:'Even ver van een punt als van een lijn',p:'Bij een parabool hoort een <b>brandpunt F</b> en een <b>richtlijn</b>. Elk punt P van de parabool ligt <b>even ver</b> van F als van die lijn. De top ligt er precies tussenin.',sc:()=>parB(4,false,K=>{const P=[4,4];return K.lijn(P,[1,0],'m-lijn2')+K.lijn(P,[-1,4],'m-lijn2')+K.recht([-1,4],P,[-1,0])+F_(K,[1,0])+K.punt(P,'P')+K.tekst([1.5,4],'5',{dy:-10,c:'m-hoektxt2'})+K.tekst([2.5,2],'5',{dx:18,dy:12,c:'m-hoektxt2'});},{m:6})},
+    {id:'parabool-formule',t:'De vergelijking y² = 4px',p:'Ligt F in <b>(p, 0)</b> en is de richtlijn <b>x = −p</b>, dan is de vergelijking <b>y² = 4px</b>. Bij y² = 12x is 4p = 12, dus p = 3 en F(3, 0). Staat er x² = 4py, dan opent de parabool omhoog.',sc:()=>parB(12,false,K=>F_(K,[3,0],'F(3, 0)')+K.tekst([-3,-6],'x = −3',{dx:-8,a:'end',c:'m-klein'}),{m:9})}]},
+  {n:'Ellips',s:[
+    {id:'ellips-touw',t:'Tekenen met een touwtje',p:'Prik twee spelden in papier en leg er een touwtje omheen. Trek het strak met een potlood en ga rond: je tekent een <b>ellips</b>. De spelden zijn de <b>brandpunten</b>. De twee afstanden zijn <b>samen altijd even lang</b>.',sc:()=>ellB(5,3,K=>{const P=[5*cos(60),3*sin(60)];return K.lijn(P,[4,0],'m-lijn2')+K.lijn(P,[-4,0],'m-lijn2')+F_(K,[4,0],'F₁')+F_(K,[-4,0],'F₂')+K.punt(P,'P');})},
+    {id:'ellips-formule',t:'De vergelijking van een ellips',p:'<b>x²/a² + y²/b² = 1</b>. Hier is a de halve breedte en b de halve hoogte. Bij x²/25 + y²/9 = 1 ga je √25 = <b>5</b> opzij en √9 = <b>3</b> omhoog.',sc:()=>ellB(5,3,K=>K.lijn(O,[5,0],'m-lijn2')+K.lijn(O,[0,3],'m-lijn2')+K.tekst([2.5,0],'5',{dy:-10,c:'m-hoektxt2'})+K.tekst([0,1.5],'3',{dx:14,dy:6,c:'m-hoektxt2'}))},
+    {id:'brandpunten',t:'Waar liggen de brandpunten?',p:'Ze liggen op de <b>lange as</b>, op afstand c van het midden. Er geldt <b>c² = a² − b²</b>, met a de halve lange as. Hier is c² = 25 − 9 = 16, dus <b>c = 4</b>.',sc:()=>ellB(5,3,K=>K.lijn(O,[4,0],'m-lijn2')+K.lijn(O,[0,3],'m-lijn2')+K.lijn([0,3],[4,0],'m-hl')+F_(K,[4,0],'F₁')+F_(K,[-4,0],'F₂')+K.tekst([2,1.5],'5',{dx:14,dy:-8,c:'m-hoektxt'})+K.tekst([1.7,0],'4',{dy:-8,c:'m-hoektxt2'})+K.tekst([0,1.5],'3',{dx:-14,dy:6,c:'m-hoektxt2'}))},
+    {id:'excentriciteit',t:'Hoe plat is de ellips?',p:'De <b>excentriciteit</b> is <b>e = c/a</b>. Hier is e = 4 : 5 = 0,8. Bij e = 0 heb je een cirkel. Bijna 1 is heel plat. De baan van de aarde heeft e ≈ 0,02: bijna een cirkel. De zon staat in een brandpunt.',sc:()=>meetvlak({x0:-5.8,x1:5.8,y0:-5.4,y1:5.4},K=>ELL(K,5,5,O,'m-hulp')+ELL(K,5,3)+ELL(K,5,1.56,O,'m-kromme2')+K.tekst([0,5],'e = 0',{dy:-8,c:'m-klein'})+K.tekst([0,3],'e = 0,8',{dy:-8,c:'m-hoektxt'})+K.tekst([0,1.56],'e = 0,95',{dy:26,c:'m-hoektxt2'}),{alt:'Drie ellipsen met dezelfde lange as'})}]},
+  {n:'Hyperbool',s:[
+    {id:'hyperbool-verschil',t:'Een vast verschil',p:'Bij een <b>hyperbool</b> is niet de som maar het <b>verschil</b> van de afstanden tot F₁ en F₂ steeds gelijk. Dat verschil is <b>2a</b>: de afstand tussen de toppen. Er zijn twee losse <b>takken</b>.',sc:()=>hypB(3,4,false,K=>{const P=[3/cos(45),4];return K.lijn(P,[5,0],'m-lijn2')+K.lijn(P,[-5,0],'m-lijn')+F_(K,[5,0],'F₁')+F_(K,[-5,0],'F₂')+K.punt(P,'P');},{as:false})},
+    {id:'hyperbool-formule',t:'De vergelijking van een hyperbool',p:'<b>x²/a² − y²/b² = 1</b>. De letter met de <b>plus</b> wijst de as met de toppen aan. Bij x²/9 − y²/16 = 1 zijn de toppen (3, 0) en (−3, 0). Nu <b>tel je op</b>: c² = 9 + 16 = 25, dus c = 5.',sc:()=>hypB(3,4,false,K=>F_(K,[5,0],'F₁')+F_(K,[-5,0],'F₂')+K.punt([3,0],'3',{dx:-12})+K.punt([-3,0],'−3',{dx:14}),{as:false})},
+    {id:'asymptoten',t:'Asymptoten',p:'Ver weg lijkt de hyperbool op twee rechte lijnen: de <b>asymptoten</b>. Teken een rechthoek van a opzij en b omhoog. De <b>diagonalen</b> zijn de asymptoten. Hier is de helling 4 : 3 ≈ 1,33 en −1,33.',sc:()=>hypB(3,4,false,K=>K.vorm([[-3,-4],[3,-4],[3,4],[-3,4]],'m-vlak2')+K.tekst([1.5,4],'3',{dy:-8,c:'m-hoektxt2'})+K.tekst([3,2],'4',{dx:-14,dy:6,c:'m-hoektxt2'}))}]},
+  {n:'Verschuiven en snijden',s:[
+    {id:'verschuiven',t:'Een ander middelpunt',p:'(x − 3)² betekent: 3 naar <b>rechts</b>. (y + 1)² betekent: 1 <b>omlaag</b>. De ellips <b>(x − 3)²/16 + (y + 1)²/4 = 1</b> heeft dus middelpunt (3, −1). De maten 4 en 2 blijven gelijk.',sc:()=>veld(7,K=>ELL(K,4,2,O,'m-hulp')+ELL(K,4,2,[3,-1])+K.pijl(O,[3,-1],'m-pijl2')+K.punt([3,-1],'(3, −1)',{dy:28}),'Ellips die is verschoven',[1.5,0])},
+    {id:'raaklijn',t:'De raaklijn',p:'Vervang in de vergelijking <b>één x door x₀ en één y door y₀</b>. Bij P(3, 2) op x²/18 + y²/8 = 1 wordt dat 3x/18 + 2y/8 = 1, dus <b>x/6 + y/4 = 1</b>. De helling is −4/6 ≈ −0,67.',sc:()=>ellB(Math.sqrt(18),Math.sqrt(8),K=>LIJN(K,[3,2],[-3,2],'m-kromme2')+K.punt([3,2],'P',{dx:16,dy:-10}))},
+    {id:'snijden',t:'Snijpunten met een lijn',p:'Neem y² = 4x en de lijn y = x − 3. Dan is x = y + 3. <b>Vul in</b>: y² = 4y + 12, dus y² − 4y − 12 = 0. Dat geeft y = −2 en y = 6. De snijpunten zijn <b>(1, −2)</b> en <b>(9, 6)</b>.',sc:()=>veld(8,K=>PAR(K,4)+LIJN(K,[3,0],[1,1],'m-kromme2')+K.punt([1,-2],'(1, −2)',{dx:36,dy:20})+K.punt([9,6],'(9, 6)',{dx:4,dy:-14}),'Parabool en lijn met twee snijpunten',[4,1])}]},
+  {n:'Parametervoorstelling',s:[
+    {id:'parameter',t:'Een kromme als route',p:'Laat x en y allebei afhangen van een derde letter <b>t</b>: de <b>parameter</b>. Denk aan tijd. Bij elke t hoort één punt. Bij <b>x = 5 cos t en y = 3 sin t</b> loopt het punt één keer rond een ellips.',sc:()=>ellB(5,3,K=>[0,30,60,90,150,210,270].map(t=>K.punt([5*cos(t),3*sin(t)],`${t}°`,{ct:'m-klein',dx:t>90&&t<270?-22:t===90||t===270?0:20,dy:t>180?26:-12})).join(''))},
+    {id:'twee-cirkels',t:'Twee cirkels maken een ellips',p:'Teken een cirkel met straal 5 en een met straal 3. Trek een lijn onder hoek t. De <b>grote</b> cirkel geeft de x, de <b>kleine</b> geeft de y. Zo vind je P. Let op: t is dus <b>niet</b> de hoek van OP.',sc:()=>tweeC(5,3,50)},
+    {id:'t-wegwerken',t:'De t wegwerken',p:'Uit x = 5 cos t volgt cos t = x/5. Uit y = 3 sin t volgt sin t = y/3. Er geldt altijd <b>cos² t + sin² t = 1</b>. Dus <b>x²/25 + y²/9 = 1</b>. Bij een parabool: x = pt² en y = 2pt geeft y² = 4px.',sc:()=>tweeC(5,3,50,0)}]},
+  {n:'Veelgemaakte fouten',s:[
+    {id:'fout-wortel',t:'De wortel vergeten',p:'Onder x² staat <b>a²</b>, niet a. Neem dus nog de <b>wortel</b> voordat je gaat tekenen.',sc:()=>foutBeeld('x²/16 + y²/9 = 1\nhalve breedte 16','x²/16 + y²/9 = 1\nhalve breedte √16 = 4')},
+    {id:'fout-c',t:'Optellen of aftrekken?',p:'Bij een ellips liggen de brandpunten <b>binnen</b> de toppen: trek af. Bij een hyperbool liggen ze <b>verder weg</b> dan de toppen: tel op.',sc:()=>foutBeeld('ellips x²/25 + y²/9 = 1\nc² = 25 + 9 = 34','ellips x²/25 + y²/9 = 1\nc² = 25 − 9 = 16')},
+    {id:'fout-teken',t:'Het teken bij verschuiven',p:'Kijk wanneer de haakjes <b>nul</b> worden. (x + 2)² is nul bij x = −2.',sc:()=>foutBeeld('(x + 2)²/9 + (y − 5)²/4 = 1\nM(2, −5)','(x + 2)²/9 + (y − 5)²/4 = 1\nM(−2, 5)')}]}
+];
+
+const LAB={id:'kegelsneden',titel:'Kegelsneden',LEVELS,startBeeld,startCap:'Een kegel met een schuine snede',WALKS,HULP,renderVrij,
+  leerpadNoot:'Cirkels en kwadraat afsplitsen oefen je bij <a href="vectoren.html">Vectoren en coördinaten</a>.',
+  uitlegInfo:['Waar zie je kegelsneden?','Een schotelantenne is een parabool. De baan van een planeet is een ellips. Een lamp met een kap maakt een hyperbool op de muur.'],
+  doelen:['Je kunt een kegelsnede herkennen aan de vergelijking.','Je kunt het brandpunt en de richtlijn van een parabool berekenen.','Je kunt de halve assen en de brandpunten van een ellips berekenen.','Je kunt de toppen, asymptoten en brandpunten van een hyperbool berekenen.','Je kunt de vergelijking opstellen en de excentriciteit berekenen.','Je kunt werken met een verschoven kegelsnede.','Je kunt rekenen met een parametervoorstelling.','Je kunt een raaklijn en snijpunten met een lijn berekenen.'],
+  opRij:`<table><thead><tr><th>wat</th><th>zo</th></tr></thead><tbody><tr><td>parabool</td><td>y² = 4px, F(p, 0)</td></tr><tr><td>ellips</td><td>x²/a² + y²/b² = 1</td></tr><tr><td>brandpunt ellips</td><td>c² = a² − b²</td></tr><tr><td>hyperbool</td><td>x²/a² − y²/b² = 1</td></tr><tr><td>brandpunt hyperbool</td><td>c² = a² + b²</td></tr><tr><td>asymptoten</td><td>helling b/a en −b/a</td></tr><tr><td>excentriciteit</td><td>e = c/a</td></tr><tr><td>ellips met t</td><td>x = a cos t, y = b sin t</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>

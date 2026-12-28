@@ -1,0 +1,8 @@
+.vtab{width:100%}.vtab th,.vtab td{text-align:left}.vtab th{text-transform:none;letter-spacing:0;font-size:1rem}
+.m-klein{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-bp{fill:#b45309;stroke:#fff;stroke-width:2}
+.m-kegel{fill:var(--wash);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.m-kegel0{fill:none;stroke:var(--muted);stroke-width:1.5}
+.m-snede{fill:#f4b03c;fill-opacity:.55;stroke:#b45309;stroke-width:4;stroke-linejoin:round}
+.m-ring{fill:none;stroke:var(--line);stroke-width:2}
+.schuif{grid-template-columns:6.4em minmax(0,1fr) 3.4em}.schuif b{font-size:1rem;font-style:normal}
