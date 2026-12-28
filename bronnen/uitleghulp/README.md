@@ -16,6 +16,7 @@ Het labsjabloon (`bronnen/lab-sjabloon/`) heeft de knoppen ook, met één uitgew
 | Zenuwcellen en impulsen | `site/biologie/zenuwcellen/uitleghulp.js` (via `biologie/labschil.js`, optie `hulp`) |
 | Rekenen met complexe getallen | `bronnen/wiskundelab/labs/complexe-getallen/hulp.js` (gebouwd met `bouw.py`); bovenin staat de animatie *De halve draai* |
 | Passé composé of imparfait | `HULP` in `site/frans/grammatica/passe-compose-imparfait.js` |
+| Taallabs op `gedeeld/taallab.js` (uitrol #2277): Engels, Frans, Duits en de spellinglabs van Nederlands | `hulp/<lab>.js` naast het databestand (`site/<vak>/<map>/`). Zie *Een taallab* hieronder. `controle.mjs` vindt het lab daarna vanzelf |
 | Franse teksten door de eeuwen | `site/frans/teksten-door-de-eeuwen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Literaire begrippen (Frans) | `site/frans/literaire-begrippen/uitleghulp.js`; de stappen staan in `WALK` in `inhoud.js` |
 | Platentektoniek en aardbevingen | `site/aardrijkskunde/platentektonieklab/uitleghulp.js` |
@@ -126,6 +127,19 @@ Bij eenvoudige stof (onderbouw en vmbo, besluit JT 26-12-2026) is de hulp **spaa
 struikelpunt, in ongeveer 50 woorden; *Leg me meer uit* alleen als er iets verrassends te vertellen is; een stap die alleen iets
 benoemt of één duidelijke regel geeft, krijgt geen knop maar een reden (`geen`). Een lab met `UITLEG` per onderdeel in `kern.js`
 is in `controle.mjs` één regel `kern('Naam', 'vak/map')`. In deze labs stopt *Speel alles af* zodra een leerling een hulpknop opent.
+
+### Een taallab
+
+De uitleg van een taallab heeft geen losse stappen. De knoppen staan daarom op drie vaste plekken: `wat` (onder de uitleg en de tabel), elk voorbeeld
+(de `id` van het voorbeeld, zoals `vb-apple`) en `zo-doe-je-het` (onder het stappenplan en *Let op*). Heeft het lab een beslisboom, geef dan ook `boom` een reden.
+
+1. Geef elk voorbeeld in `uitleg.voorbeelden` een vaste `id`.
+2. Schrijf `hulp/<lab>.js` naast het databestand en zet in het databestand `import HULP from './hulp/<lab>.js';` en `hulp: HULP`.
+3. Spaarzaam, met een animatie bij **elke** tekst (JT, 28-12-2026). Gebruik eigen zinnen: de test weigert een zin die ook in Oefenen staat.
+4. Teken met `site/gedeeld/taalbeeld.js`. `Z(y, 'he swim +s*2')` zet woordkaartjes op een rij; een kaartje dat zijn naam houdt, schuift naar zijn nieuwe plek
+   en springt over een ander heen. Zo zie je een uitgang verhuizen of een woordvolgorde veranderen. Er zijn ruim 70 beeldjes (hond, huis, klok, mond …)
+   en een `tijdlijn`. De uitleg staat bovenin het bestand.
+5. Draai `node bronnen/uitleghulp/controle.mjs` en `node --test bronnen/tests/uitleghulp-taal.test.mjs`, en bekijk elk beeld.
 
 ### Een technieklab
 

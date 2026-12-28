@@ -390,6 +390,7 @@ async function kiesOnderdeel(id, focus) {
   rondes.set(labId,R);
   try {
     if (!await laadLab(o.id, o.extra)) return;
+    UitlegHulp.sluit(); // hulp van het vorige onderdeel klapt niet open bij het nieuwe
   } catch {
     $('#onderdeel').value = labId;
     meld('Het onderdeel kon niet laden. Probeer het opnieuw.');

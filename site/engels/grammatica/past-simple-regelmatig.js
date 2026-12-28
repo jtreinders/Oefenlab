@@ -1,5 +1,8 @@
 // Lab "Past simple: regelmatige werkwoorden". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/past-simple-regelmatig.js';
+
 export default {
+  hulp: HULP,
   titel: 'Past simple: regelmatig (-ed)',
   regels: {
     ed: 'Zet <b>-ed</b> achter het werkwoord: <i lang="en">play → played</i>. Dat geldt voor alle personen.',
@@ -13,10 +16,10 @@ export default {
     stappen: ['Kijk naar het einde van het werkwoord.', 'Eindigt het op -e? Zet er <b>-d</b> achter.', 'Medeklinker + y? Maak er <b>-ied</b> van.', 'Kort woord, één klinker + één medeklinker? Verdubbel de medeklinker. Anders: <b>-ed</b>.'],
     letop: ['Geen -s bij he, she, it: <i lang="en">she played</i>.', 'Klinker + y krijgt gewoon -ed: <i lang="en">play → played</i>.', 'Signaalwoorden: <i lang="en">yesterday, last week, two days ago, in 2020</i>.'],
     voorbeelden: [
-      { zin: 'We [played] football yesterday.', tekst: '<i>Play</i> + ed = <b>played</b>.' },
-      { zin: 'She [liked] the film.', tekst: '<i>Like</i> eindigt op -e. Alleen -d erbij: <b>liked</b>.' },
-      { zin: 'He [studied] for the test.', tekst: '<i>Study</i>: medeklinker + y wordt -ied: <b>studied</b>.' },
-      { zin: 'The bus [stopped] here.', tekst: '<i>Stop</i>: korte klank, dus dubbele p: <b>stopped</b>.' }
+      { id: 'vb-played', zin: 'We [played] football yesterday.', tekst: '<i>Play</i> + ed = <b>played</b>.' },
+      { id: 'vb-liked', zin: 'She [liked] the film.', tekst: '<i>Like</i> eindigt op -e. Alleen -d erbij: <b>liked</b>.' },
+      { id: 'vb-studied', zin: 'He [studied] for the test.', tekst: '<i>Study</i>: medeklinker + y wordt -ied: <b>studied</b>.' },
+      { id: 'vb-stopped', zin: 'The bus [stopped] here.', tekst: '<i>Stop</i>: korte klank, dus dubbele p: <b>stopped</b>.' }
     ]
   },
   stappen: [

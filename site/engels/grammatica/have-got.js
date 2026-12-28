@@ -1,5 +1,8 @@
 // Lab "have got". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/have-got.js';
+
 export default {
+  hulp: HULP,
   titel: 'have got / has got',
   regels: {
     have: 'Bij <b>I</b>, <b>you</b>, <b>we</b> en <b>they</b> (en bij meervoud) gebruik je <b>have got</b>.',
@@ -11,9 +14,9 @@ export default {
     stappen: ['Zoek het onderwerp van de zin.', 'Is het he, she, it of één persoon of ding? Kies <b>has got</b>.', 'Anders kies je <b>have got</b>.'],
     letop: ['In een vraag staat <i>have</i> of <i>has</i> vooraan: <i lang="en">Have you got a pen?</i>', '<i>Got</i> verandert nooit.', 'Kort mag ook: <i lang="en">I\'ve got, she\'s got</i>. In de oefeningen typ je de lange vorm.'],
     voorbeelden: [
-      { zin: 'I [have] [got] two brothers.', tekst: 'Het onderwerp is <b>I</b>. Dus <b>have got</b>.' },
-      { zin: 'My sister [has] [got] a cat.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>has got</b>.' },
-      { zin: '[Have] you [got] a pen?', tekst: 'In een vraag staat <b>have</b> vooraan. <b>Got</b> staat achter het onderwerp.' }
+      { id: 'vb-have', zin: 'I [have] [got] two brothers.', tekst: 'Het onderwerp is <b>I</b>. Dus <b>have got</b>.' },
+      { id: 'vb-has', zin: 'My sister [has] [got] a cat.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>has got</b>.' },
+      { id: 'vb-have-2', zin: '[Have] you [got] a pen?', tekst: 'In een vraag staat <b>have</b> vooraan. <b>Got</b> staat achter het onderwerp.' }
     ]
   },
   stappen: [

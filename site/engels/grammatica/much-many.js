@@ -1,5 +1,8 @@
 // Lab "much en many". Eigen zinnen (geschreven voor Oefenlab, 2026). Notatie: zie gedeeld/taallab.js.
+import HULP from './hulp/much-many.js';
+
 export default {
+  hulp: HULP,
   titel: 'much en many',
   regels: {
     many: 'Het zelfstandig naamwoord kun je <b>tellen</b> en het staat in het meervoud. Gebruik <b>many</b>: <i lang="en">many books</i>.',
@@ -11,9 +14,9 @@ export default {
     stappen: ['Zoek het zelfstandig naamwoord achter much of many.', 'Kun je het tellen (één boek, twee boeken)? Kies <b>many</b>.', 'Kun je het niet tellen (water, geld)? Kies <b>much</b>.'],
     letop: ['Niet telbaar zijn onder andere: <i lang="en">water, milk, money, time, homework, bread, sugar, rain, music, information</i>.', 'Een niet-telbaar woord heeft geen meervoud: <i lang="en">much homework</i>, niet <i>many homeworks</i>.', '<i lang="en">How much?</i> vraagt naar een hoeveelheid of prijs. <i lang="en">How many?</i> vraagt naar een aantal.'],
     voorbeelden: [
-      { zin: 'How many [books] do you have?', tekst: '<i>Books</i> kun je tellen. Dus <b>many</b>.' },
-      { zin: 'We don\'t have much [time].', tekst: '<i>Time</i> kun je niet tellen. Dus <b>much</b>.' },
-      { zin: 'There aren\'t many [people] here.', tekst: '<i>People</i> kun je tellen. Dus <b>many</b>.' }
+      { id: 'vb-books', zin: 'How many [books] do you have?', tekst: '<i>Books</i> kun je tellen. Dus <b>many</b>.' },
+      { id: 'vb-time', zin: 'We don\'t have much [time].', tekst: '<i>Time</i> kun je niet tellen. Dus <b>much</b>.' },
+      { id: 'vb-people', zin: 'There aren\'t many [people] here.', tekst: '<i>People</i> kun je tellen. Dus <b>many</b>.' }
     ]
   },
   stappen: [
